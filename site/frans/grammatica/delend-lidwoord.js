@@ -1,5 +1,8 @@
 // Lab "Delend lidwoord". Eigen zinnen (geschreven voor Oefenlab, 2026). Notatie: zie gedeeld/taallab.js.
+import HULP from './hulp/delend-lidwoord.js';
+
 export default {
+  hulp: HULP,
   titel: 'Delend lidwoord: du, de la, de l\', des',
   regels: {
     m: 'Het woord is <b>mannelijk</b>: <b>du</b>.',
@@ -13,9 +16,9 @@ export default {
     stappen: ['Zoek het zelfstandig naamwoord.', 'Staat het in het meervoud? Kies <b>des</b>.', 'Begint het met een klinker of stomme h? Kies <b>de l\'</b>.', 'Anders: <b>du</b> bij mannelijk, <b>de la</b> bij vrouwelijk.'],
     letop: ['<b>Du</b> is een samentrekking van <i>de + le</i>. Je schrijft nooit <i>de le</i>.', 'Na een ontkenning wordt het <b>de</b>: <i lang="fr">je ne mange pas <b>de</b> pain</i>. Dat komt in dit lab niet voor.'],
     voorbeelden: [
-      { zin: 'Je mange [du] pain.', tekst: '<i>Pain</i> is mannelijk. Dus <b>du</b>.' },
-      { zin: 'Tu veux [de] [la] soupe?', tekst: '<i>Soupe</i> is vrouwelijk. Dus <b>de la</b>.' },
-      { zin: 'Nous mangeons [des] frites.', tekst: '<i>Frites</i> is meervoud. Dus <b>des</b>. Vergelijk wat je bedoelt:<br><span lang="fr"><b>une</b> pomme</span> — één appel;<br><span lang="fr"><b>des</b> pommes</span> — appels, aantal niet genoemd;<br><span lang="fr"><b>du</b> pain</span> — een hoeveelheid brood.' }
+      { id: 'vb-du', zin: 'Je mange [du] pain.', tekst: '<i>Pain</i> is mannelijk. Dus <b>du</b>.' },
+      { id: 'vb-de', zin: 'Tu veux [de] [la] soupe?', tekst: '<i>Soupe</i> is vrouwelijk. Dus <b>de la</b>.' },
+      { id: 'vb-des', zin: 'Nous mangeons [des] frites.', tekst: '<i>Frites</i> is meervoud. Dus <b>des</b>. Vergelijk wat je bedoelt:<br><span lang="fr"><b>une</b> pomme</span> — één appel;<br><span lang="fr"><b>des</b> pommes</span> — appels, aantal niet genoemd;<br><span lang="fr"><b>du</b> pain</span> — een hoeveelheid brood.' }
     ]
   },
   stappen: [

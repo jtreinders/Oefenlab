@@ -1,6 +1,9 @@
 // Lab "Onregelmatig 1: pouvoir, vouloir, devoir …". Eigen zinnen (geschreven voor Oefenlab, 2026). Notatie: zie gedeeld/taallab.js.
 const metOpties = z => { const V = { 'pouvoir': 'peux peux peut pouvons pouvez peuvent', 'vouloir': 'veux veux veut voulons voulez veulent', 'devoir': 'dois dois doit devons devez doivent', 'savoir': 'sais sais sait savons savez savent', 'prendre': 'prends prends prend prenons prenez prennent', 'venir': 'viens viens vient venons venez viennent' }, v = z.match(/\((.+?)\)/)[1], a = z.split('|')[1], f = V[v].split(' '), rij = [...new Set([a, ...(f.indexOf(a) < 3 ? [f[0], f[2], f[5], f[1]] : [f[3], f[4], f[5]])])].slice(0, 3); return `${z}|${rij.sort().join(',')}`; };
+import HULP from './hulp/onregelmatig-1.js';
+
 export default {
+  hulp: HULP,
   titel: 'Onregelmatig 1: pouvoir, vouloir, devoir …',
   regels: {
     'pouvoir': '<b>Pouvoir</b> (kunnen, mogen): <i lang="fr">je peux, tu peux, il peut, nous pouvons, vous pouvez, ils peuvent</i>.',
@@ -16,9 +19,9 @@ export default {
     stappen: ['Kijk welk werkwoord je nodig hebt.', 'Zoek het onderwerp: <b>je, tu, il, nous, vous</b> of <b>ils</b>.', 'Kies de vorm uit de tabel. Leer per werkwoord eerst <b>je, nous</b> en <b>ils</b>: die drie vormen verschillen het meest.'],
     letop: ['<i lang="fr">Je peux, tu peux, je veux</i> en <i lang="fr">tu veux</i> hebben een <b>x</b>, geen s.', '<i lang="fr">Savoir</i> + werkwoord betekent dat je iets hebt geleerd: <i lang="fr">je sais nager</i> = ik kan zwemmen. <i lang="fr">Pouvoir</i> gaat over mogelijk zijn of mogen.', 'Net zo als prendre: <i lang="fr">apprendre</i> (leren), <i lang="fr">comprendre</i> (begrijpen). Let op <i lang="fr">ils pre<b>nn</b>ent</i>.', 'Net zo als venir: <i lang="fr">revenir</i> (terugkomen), <i lang="fr">devenir</i> (worden).'],
     voorbeelden: [
-      { zin: 'Ils [peuvent] jouer dehors.', tekst: '<i>Pouvoir</i>: bij <i>ils</i> hoort <b>peuvent</b>.' },
-      { zin: 'Nous [devons] travailler.', tekst: '<i>Devoir</i>: bij <i>nous</i> hoort <b>devons</b>.' },
-      { zin: 'Elles [prennent] le train.', tekst: '<i>Prendre</i>: bij <i>elles</i> hoort <b>prennent</b>, met dubbel n.' }
+      { id: 'vb-peuvent', zin: 'Ils [peuvent] jouer dehors.', tekst: '<i>Pouvoir</i>: bij <i>ils</i> hoort <b>peuvent</b>.' },
+      { id: 'vb-devons', zin: 'Nous [devons] travailler.', tekst: '<i>Devoir</i>: bij <i>nous</i> hoort <b>devons</b>.' },
+      { id: 'vb-prennent', zin: 'Elles [prennent] le train.', tekst: '<i>Prendre</i>: bij <i>elles</i> hoort <b>prennent</b>, met dubbel n.' }
     ]
   },
   stappen: [

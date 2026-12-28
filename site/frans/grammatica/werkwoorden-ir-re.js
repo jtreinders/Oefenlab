@@ -6,7 +6,10 @@ const metOpties = z => {
   if (ir && a.endsWith('ez')) u[1] = 'ez';
   return `${z}|${u.map(x => st + x).join(',')}`;
 };
+import HULP from './hulp/werkwoorden-ir-re.js';
+
 export default {
+  hulp: HULP,
   titel: 'Werkwoorden op -ir en -re',
   regels: {
     ir_ev: 'Werkwoord op <b>-ir</b>, enkelvoud: stam + <b>-is, -is, -it</b>: <i lang="fr">je finis, tu finis, il finit</i>.',
@@ -20,9 +23,9 @@ export default {
     stappen: ['Kijk naar het hele werkwoord: eindigt het op <b>-ir</b> of <b>-re</b>?', 'Haal die letters eraf. Je houdt de stam over: <i lang="fr">fin-, vend-</i>.', 'Zet de uitgang erachter die bij het onderwerp hoort.'],
     letop: ['Bij <i lang="fr">il vend</i> komt er <b>geen t</b> achter de d.', 'Niet alle werkwoorden op -ir doen zo. <i lang="fr">Partir, dormir, venir</i> en <i lang="fr">ouvrir</i> hebben eigen vormen.', 'Ook <i lang="fr">prendre</i> is onregelmatig: <i lang="fr">nous prenons</i>.', 'Net zo als finir: <i lang="fr">choisir, réussir, grandir, remplir, réfléchir, obéir</i>. Net zo als vendre: <i lang="fr">attendre, perdre, répondre, entendre, descendre, rendre</i>.'],
     voorbeelden: [
-      { zin: 'Nous [choisissons] un cadeau.', tekst: '<i>Choisir</i>: stam <i>chois-</i> + <b>-issons</b>.' },
-      { zin: 'Il [attend] le bus.', tekst: '<i>Attendre</i>: stam <i>attend-</i>. Bij <i>il</i> komt er niets achter.' },
-      { zin: 'Elles [finissent] à cinq heures.', tekst: '<i>Finir</i>: stam <i>fin-</i> + <b>-issent</b>.' }
+      { id: 'vb-choisissons', zin: 'Nous [choisissons] un cadeau.', tekst: '<i>Choisir</i>: stam <i>chois-</i> + <b>-issons</b>.' },
+      { id: 'vb-attend', zin: 'Il [attend] le bus.', tekst: '<i>Attendre</i>: stam <i>attend-</i>. Bij <i>il</i> komt er niets achter.' },
+      { id: 'vb-finissent', zin: 'Elles [finissent] à cinq heures.', tekst: '<i>Finir</i>: stam <i>fin-</i> + <b>-issent</b>.' }
     ]
   },
   stappen: [

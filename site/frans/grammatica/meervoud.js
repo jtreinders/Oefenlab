@@ -1,5 +1,8 @@
 // Lab "Meervoud". Eigen zinnen (geschreven voor Oefenlab, 2026). Notatie: zie gedeeld/taallab.js.
+import HULP from './hulp/meervoud.js';
+
 export default {
+  hulp: HULP,
   titel: 'Meervoud',
   regels: {
     s: 'Het meervoud krijgt meestal een <b>-s</b>: <i lang="fr">un chat → des chats</i>. Die -s hoor je niet.',
@@ -13,9 +16,9 @@ export default {
     stappen: ['Kijk naar het einde van het woord.', 'Eindigt het op -eau of -eu? Dan <b>-x</b>.', 'Eindigt het op -al? Dan <b>-aux</b>.', 'Eindigt het op -s, -x of -z? Dan verandert het niet. Anders: <b>-s</b>.'],
     letop: ['Je hoort het meervoud vooral aan het lidwoord: <i lang="fr">le chat – les chats</i>.', 'Ook het bijvoeglijk naamwoord krijgt een meervoud: <i lang="fr">les petits chats</i>.'],
     voorbeelden: [
-      { zin: 'J\'ai deux [chats].', tekst: '<i>Chat</i> + s = <b>chats</b>.' },
-      { zin: 'Il mange trois [gâteaux].', tekst: '<i>Gâteau</i> eindigt op -eau. Dus <b>gâteaux</b>.' },
-      { zin: 'Elle aime les [animaux].', tekst: '<i>Animal</i> eindigt op -al. Dus <b>animaux</b>.' }
+      { id: 'vb-chats', zin: 'J\'ai deux [chats].', tekst: '<i>Chat</i> + s = <b>chats</b>.' },
+      { id: 'vb-gateaux', zin: 'Il mange trois [gâteaux].', tekst: '<i>Gâteau</i> eindigt op -eau. Dus <b>gâteaux</b>.' },
+      { id: 'vb-animaux', zin: 'Elle aime les [animaux].', tekst: '<i>Animal</i> eindigt op -al. Dus <b>animaux</b>.' }
     ]
   },
   stappen: [
