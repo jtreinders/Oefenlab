@@ -14300,6 +14300,26 @@
     ]
   },
   {
+    "id": "hulpanimaties-natuurkunde-gravitatie-botsingen-banden",
+    "publicatiedatum": null,
+    "titel": "Bewegende uitleg bij gravitatie, botsingen en energiebanden",
+    "omschrijving": "Bij de hulpknoppen in Gravitatie, Impuls en botsingen en Energiebanden zie je nu bewegende tekeningen. Zo zie je bijvoorbeeld hoe een maan valt zonder neer te komen, en waarom een halfgeleider beter geleidt als hij warm wordt.",
+    "vak": "natuurkunde",
+    "lab": null,
+    "onderdeel": "Hulpknoppen in de uitleg",
+    "url": null,
+    "type": "verbeterd",
+    "prs": [
+      2651
+    ],
+    "status": "concept",
+    "publicatiebewijs": null,
+    "bewijsbestanden": [
+      "natuurkunde/gravitatielab/hulpbeelden.js",
+      "natuurkunde/energiebanden/hulpbeelden.js"
+    ]
+  },
+  {
     "id": "natuurkunde-drie-oefentoetsen",
     "publicatiedatum": null,
     "titel": "Drie nieuwe oefentoetsen bij natuurkunde",
