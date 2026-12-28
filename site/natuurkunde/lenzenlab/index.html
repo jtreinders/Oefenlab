@@ -57,6 +57,7 @@
       <button type="button" role="tab" data-tab="uitleg" aria-selected="false">Uitleg</button>
       <button type="button" role="tab" data-tab="oefen" aria-selected="false">Oefenen</button>
     </nav>
+    <a class="leren-link" href="../../leren/index.html?lab=lenzenlab">Zo leer je dit</a>
   </header>
 
   <div class="layout">
@@ -83,6 +84,7 @@
     <p><b>Oog.</b> Ooglens als één dunne lens. Netvlies op 2,3 cm (normaal), 2,45 cm (bijziend) en 2,15 cm (verziend). Het oog kan 4 dpt accommoderen: net genoeg voor 25 cm. Bril op 1,2 cm voor de ooglens: bijziend −2,7 dpt (voor ver weg), verziend +3,2 dpt (voor 25 cm). De getallen zijn een model, geen oogmeting.</p>
     <p><b>Vergroting.</b> N = beeldgrootte : voorwerpsgrootte, in dezelfde eenheid. Ook voor foto → poster en gebouw → foto, waar geen lensformule bij hoort. Bij een lens is N ook b : v.</p>
     <p><b>Holle lens.</b> Op alle niveaus te zien in Vrij proberen en de Uitleg (divergerend). Het tekenen van de constructie bij een holle lens hoort bij havo/vwo.</p>
+    <p><b>Twee lenzen.</b> Alleen bij havo/vwo, als verdieping. Het tussenbeeld ligt precies in het brandpunt van het oculair, zodat het oog ontspannen kijkt. De vergroting van het oculair is 25 cm/f. Een echte microscoop heeft kortere brandpuntsafstanden en vergroot daardoor veel meer.</p>
   </details>
 </div>
 
@@ -90,8 +92,10 @@
 <!-- over-dit-onderdeel: gemaakt door tools/over_onderdeel.py -->
 <details class="over-onderdeel" style="max-width:68ch;margin:32px auto 16px;padding:0 16px;font-size:15px;line-height:1.5;color:#4a5568">
 <summary style="cursor:pointer;padding:12px 0">Over dit onderdeel</summary>
-<p>Maak een scherp beeld op een optische bank met een bolle of holle lens. Teken de constructiestralen, reken met de vergroting (ook foto, poster en gebouw), de lenzenformule en de sterkte. Met het oog, bijziend en verziend, de bril, de loep, het fototoestel, de beamer en een practicum om f te bepalen.</p>
+<p>Maak een scherp beeld op een optische bank met een bolle of holle lens. Teken de constructiestralen, reken met de vergroting (ook foto, poster en gebouw), de lenzenformule en de sterkte. Met het oog, bijziend en verziend, de bril, de loep, het fototoestel, de beamer en een practicum om f te bepalen. Voor havo en vwo ook twee lenzen: de microscoop en de telescoop.</p>
 <p>Natuurkunde · Licht · beide</p>
+<p>Wat je hier leert:</p>
+<ul><li>Je kunt uitleggen wat een bolle en een holle lens met licht doen.</li><li>Je kunt voorspellen hoe het beeld van een bolle lens eruitziet.</li><li>Je kunt de bijzondere stralen bij een lens tekenen.</li><li>Je kunt de vergroting berekenen.</li><li>Je kunt rekenen met de lenzenformule.</li><li>Je kunt uitleggen hoe het oog werkt en welke bril iemand nodig heeft.</li><li>Je kunt rekenen met de sterkte van een lens.</li><li>Je kunt uitleggen hoe een microscoop en een telescoop vergroten en daarmee rekenen.</li></ul>
 <p>Verwante onderdelen:</p>
 <ul><li><a href="../../natuurkunde/reflections.html">Reflections</a></li><li><a href="../../natuurkunde/reflections-kleur.html">Reflections Kleur</a></li><li><a href="../../natuurkunde/licht-en-schaduw/index.html">Licht en schaduw</a></li><li><a href="../../natuurkunde/breking/index.html">Breking</a></li><li><a href="../../natuurkunde/kleur-en-spectrum/index.html">Kleur en spectrum</a></li></ul>
 </details>
@@ -151,13 +155,14 @@ function verlengde(yL,mU,k,xe){return straal(0,yL,mU,Math.max(XMIN(),xe??XMIN())
 /* Toestand van het beeld. Alle tabbladen tekenen hiermee. */
 const STD={lens:'bol',f:10,v:30,h:2,scherm:null,F:true,F2:false,stralen:false,bundel:true,beeld:false,waarden:false,
   labels:null,lensVerborgen:false,verberg:false,app:null,zoom:6,teken:false,getekend:[],kandidaten:null,voorbeeld:null,
-  oog:null,afstand:Infinity,bril:false,vergroting:null,vgrB:null,practicum:false};
+  oog:null,afstand:Infinity,bril:false,twee:null,vergroting:null,vgrB:null,practicum:false};
 let B={...STD};
 function zetBeeld(o){B={...STD,...o};tekenBeeld();}
 function wijzig(o){Object.assign(B,o);tekenBeeld();}
 
 function tekenBeeld(){
   if(B.oog)return tekenOog();
+  if(B.twee)return tekenTwee();
   if(B.vergroting)return tekenVergroting();
   SX=B.zoom||6;
   const fS=B.lens==='bol'?B.f:-B.f,s=B.scherm,v=B.v,h=B.h;
@@ -257,6 +262,7 @@ function maat(x1,x2,yy,t){return `<g>${lijn(X(x1),yy,X(x2),yy,GRIJS,'stroke-widt
 function oogje(px,py,t){return `<g><path d="M${px-16} ${py} Q${px} ${py-13} ${px+16} ${py} Q${px} ${py+13} ${px-16} ${py} Z" fill="#fff" stroke="${INK}" stroke-width="2"/><circle cx="${px-4}" cy="${py}" r="5" fill="${INK}"/>${tekst(px,py+28,t,GRIJS)}</g>`;}
 function beschrijf(){
   if(B.oog)return `Oog (${B.oog}) dat kijkt naar iets ${Number.isFinite(B.afstand)?'dichtbij':'ver weg'}${B.bril?', met bril':''}.`;
+  if(B.twee){const T=B.twee,mic=T.soort==='microscoop';return `Een ${T.soort} met twee bolle lenzen. Het objectief (f = ${komma(T.f1)} cm) maakt een omgekeerd tussenbeeld. Door het oculair (f = ${komma(T.f2)} cm) kijk je naar dat tussenbeeld.`;}
   if(B.vergroting)return 'Voorwerp en beeld naast elkaar, met hun grootte.';
   const lens=B.lensVerborgen?'een onbekende lens':B.lens==='bol'?'een bolle lens':'een holle lens';
   if(B.v==null)return `Een evenwijdige lichtbundel valt op ${lens}.`;
@@ -297,6 +303,29 @@ function tekenOog(){
   g+=tekst(20,H-18,o.max?'De ooglens is zo bol als hij kan.':o.accommodeert?'De ooglens is boller gemaakt (accommoderen).':'De ooglens is ontspannen.',GRIJS,'start',13);
   svg.innerHTML=g;svg.classList.toggle('gepauzeerd',PAUZE);svg.setAttribute('aria-label',beschrijf()+(o.scherp?' Het beeld is scherp.':' Het beeld is wazig.'));
   return o;
+}
+
+/* ---------- twee lenzen: microscoop en telescoop ---------- */
+function tekenTwee(){
+  const T=B.twee,mic=T.soort==='microscoop',h=mic?.3:1,t=K.tweeStralen(T,h),L=t.lengte,x0=mic?-T.v:-L*.35,yA=172;
+  const sx=560/(t.eind-x0),sy=mic?58:52,xo=x=>38+(x-x0)*sx,yo=y=>yA-y*sy;
+  const lens=(x,hoog,dik)=>`<path d="M${f1(xo(x))} ${f1(yo(hoog))} Q${f1(xo(x)+dik)} ${yA} ${f1(xo(x))} ${f1(yo(-hoog))} Q${f1(xo(x)-dik)} ${yA} ${f1(xo(x))} ${f1(yo(hoog))} Z" fill="${GLAS}" fill-opacity=".85" stroke="${GLASRAND}" stroke-width="1.6"/>`;
+  const pijltje=(x,y,k)=>{const r=y>0?1:-1;return `<g stroke="${k}" stroke-width="4" fill="none" stroke-linecap="round" stroke-linejoin="round">${lijn(xo(x),yA,xo(x),yo(y),k)}<path d="M${f1(xo(x)-5)} ${f1(yo(y)+r*8)} L${f1(xo(x))} ${f1(yo(y))} L${f1(xo(x)+5)} ${f1(yo(y)+r*8)}"/></g>`;};
+  let g=`<rect width="${W}" height="${H}" fill="#fff"/>`+lijn(0,yA,W,yA,'#94a3b8','stroke-width="1.2" stroke-dasharray="8 5"');
+  for(const s of t.stralen)g+=`<path d="M${s.p.map(([x,y])=>`${f1(xo(x))} ${f1(yo(y))}`).join('L')}" fill="none" stroke="${KLEUR.bundel}" stroke-width="2" class="lichtstroom"/>`;
+  const h1=mic?1.05:1.35,h2=Math.max(...t.stralen.map(s=>Math.abs(s.p[3][1])))+.3;
+  g+=lens(0,h1,Math.min(20,8+40/T.f1))+lens(L,h2,Math.min(20,8+40/T.f2));
+  if(mic)g+=pijltje(x0,h,INK)+tekst(xo(x0)-24,yA+24,'voorwerp',INK,'start');
+  g+=pijltje(t.b,t.hb,VAK)+tekst(xo(t.b),yA-10,'tussenbeeld',VAK,'middle',13,'font-weight="700"');
+  g+=tekst(xo(0),yo(h1)-24,'objectief',GLASRAND,'middle',14,'font-weight="700"')+tekst(xo(0),yo(h1)-8,`f = ${komma(T.f1)} cm`,GLASRAND);
+  g+=tekst(xo(L),yo(h2)-24,'oculair',GLASRAND,'middle',14,'font-weight="700"')+tekst(xo(L),yo(h2)-8,`f = ${komma(T.f2)} cm`,GLASRAND);
+  g+=oogje(xo(t.eind)+4,yA,'oog');
+  const band=(a,b,y,naam)=>`${lijn(xo(a),y,xo(b),y,GRIJS,'stroke-width="1.2"')}${lijn(xo(a),y-5,xo(a),y+5,GRIJS)}${lijn(xo(b),y-5,xo(b),y+5,GRIJS)}${tekst((xo(a)+xo(b))/2,y+16,naam,INK,'middle',12.5)}`;
+  if(mic)g+=band(x0,0,312,`v = ${komma(T.v)}`);
+  g+=band(0,t.b,312,`${komma(t.b)} cm`)+band(t.b,L,312,`${komma(T.f2)}`);
+  if(!mic)g+=tekst(20,30,'licht van een ver punt van de maan',GRIJS,'start');
+  g+=tekst(W-8,H-4,'hoogte overdreven getekend',GRIJS,'end',12);
+  svg.innerHTML=g;svg.classList.toggle('gepauzeerd',PAUZE);svg.setAttribute('aria-label',beschrijf());
 }
 
 /* ---------- vergroting ---------- */
@@ -395,9 +424,10 @@ const SCENES=[
   {id:'oog',n:'Het oog en de bril',t:'Kies een oog. Kijk ver weg en dichtbij. Zet de bril op.'},
   {id:'vergroting',n:'Vergroting',t:'Vergelijk de grootte van voorwerp en beeld. Kies een voorbeeld.'},
   {id:'practicum',n:'Practicum: bepaal f',t:'De brandpuntsafstand is onbekend. Meet v en b en bereken f.',min:'kb',set:{lens:'bol',v:30,scherm:20,practicum:true}},
+  {id:'twee',n:'Twee lenzen: microscoop en telescoop',min:'hv',t:'Kies een instrument. Verander de lenzen en maak de vergroting zo groot mogelijk.'},
 ];
 let V=lees('vrij',null)||{};
-V={i:0,lens:'bol',f:10,v:30,scherm:25,stralen:false,bundel:true,waarden:false,oog:'normaal',afstand:'ver',bril:false,ctx:'poster',schaal:1,metingen:[],fGeheim:null,legUit:false,...V};
+V={i:0,tw:'microscoop',mv:4,mf:5,tf1:20,tf2:5,lens:'bol',f:10,v:30,scherm:25,stralen:false,bundel:true,waarden:false,oog:'normaal',afstand:'ver',bril:false,ctx:'poster',schaal:1,metingen:[],fGeheim:null,legUit:false,...V};
 {const sc=zoek.get('scene');const i=SCENES.findIndex(s=>s.id===sc);if(i>=0)V.i=i;}
 function scene(){return SCENES[V.i];}
 function kiesScene(i){
@@ -410,6 +440,7 @@ function vrijStaat(){
   const s=scene(),st=s.set||{};
   if(s.id==='practicum'&&!V.fGeheim)V.fGeheim=[8,12,15,18][Math.floor(Math.random()*4)];
   if(s.id==='oog')return {oog:V.oog,afstand:V.afstand==='ver'?Infinity:K.NABIJ,bril:V.bril};
+  if(s.id==='twee')return {twee:V.tw==='microscoop'?{soort:'microscoop',f1:3,v:V.mv,f2:V.mf}:{soort:'telescoop',f1:V.tf1,f2:V.tf2}};
   if(s.id==='vergroting'){const c0=K.VERGROTING.find(c=>c.id===V.ctx);const ctx={...c0,B:[+(c0.B[0]*V.schaal).toPrecision(3),c0.B[1]]};return {vergroting:V.ctx,ctx};}
   return {...st,lens:V.lens,f:s.id==='practicum'?V.fGeheim:V.f,v:V.v,scherm:V.scherm,stralen:V.stralen&&s.id!=='practicum',bundel:V.bundel,waarden:V.waarden,
     beeld:V.stralen&&s.id!=='practicum',F:s.id!=='practicum',F2:K.vanaf(NIV,'kb')&&s.id==='bank'};
@@ -429,6 +460,10 @@ function renderVrij(){
     bediening+=`<div class="knoprij"><span class="seg" role="group" aria-label="Soort oog">${['normaal','bijziend','verziend'].map(t=>`<button type="button" data-oog="${t}" aria-pressed="${V.oog===t}">${t}</button>`).join('')}</span></div>
       <div class="knoprij"><span class="seg" role="group" aria-label="Kijkafstand"><button type="button" data-af="ver" aria-pressed="${V.afstand==='ver'}">ver weg</button><button type="button" data-af="dicht" aria-pressed="${V.afstand==='dicht'}">dichtbij (25 cm)</button></span></div>
       <div class="knoprij"><button type="button" class="btn sec" id="bril" aria-pressed="${V.bril}" ${V.oog==='normaal'?'disabled':''}>${V.bril?'Bril af':'Bril op'}</button><button type="button" class="btn sec" id="leguit">Leg uit</button></div>`;
+  }
+  if(s.id==='twee'){
+    const seg=(naam,attr,lijst,nu)=>`<div class="knoprij"><span class="small">${naam}</span><span class="seg" role="group" aria-label="${naam}">${lijst.map(([w,t])=>`<button type="button" data-${attr}="${w}" aria-pressed="${nu===w}">${t}</button>`).join('')}</span></div>`,cm=L=>L.map(x=>[x,`${komma(x)} cm`]);
+    bediening+=seg('Instrument','tw',[['microscoop','microscoop'],['telescoop','telescoop']],V.tw)+(V.tw==='microscoop'?`<div class="schuif"><label for="smv">Voorwerp tot objectief (f = 3 cm): <span class="waarde" id="smvw"></span></label><input type="range" id="smv" min="3.75" max="6" step="0.05"></div>${seg('f van het oculair','mf',cm([2.5,5]),V.mf)}`:seg('f van het objectief','tf1',cm([10,20,40]),V.tf1)+seg('f van het oculair','tf2',cm([4,5,10]),V.tf2))+'<div class="knoprij"><button type="button" class="btn sec" id="leguit">Leg uit</button></div>';
   }
   if(s.id==='vergroting'){
     bediening+=`<div class="knoprij"><span class="seg" role="group" aria-label="Voorbeeld">${K.VERGROTING.map(c=>`<button type="button" data-ctx="${c.id}" aria-pressed="${V.ctx===c.id}">${c.naam}</button>`).join('')}</span></div>
@@ -466,6 +501,9 @@ function renderVrij(){
   L.querySelectorAll('[data-af]').forEach(b=>b.onclick=()=>{V.afstand=b.dataset.af;renderVrij();});
   L.querySelectorAll('[data-ctx]').forEach(b=>b.onclick=()=>{V.ctx=b.dataset.ctx;V.schaal=1;renderVrij();});
   if($('#sschaal')){$('#sschaal').value=V.schaal;$('#sschaal').oninput=e=>{V.schaal=+e.target.value;vrijBijwerken();};}
+  L.querySelectorAll('[data-tw]').forEach(b=>b.onclick=()=>{V.tw=b.dataset.tw;renderVrij();});
+  for(const k of ['mf','tf1','tf2'])L.querySelectorAll(`[data-${k}]`).forEach(b=>b.onclick=()=>{V[k]=+b.dataset[k];renderVrij();});
+  if($('#smv')){$('#smv').value=V.mv;$('#smv').oninput=e=>{V.mv=+e.target.value;vrijBijwerken();};}
   if($('#bril'))$('#bril').onclick=()=>{V.bril=!V.bril;renderVrij();};
   if($('#holv'))$('#holv').onclick=()=>{V.v=V.v==null?25:null;V.scherm=null;renderVrij();};
   if($('#leguit'))$('#leguit').onclick=()=>{V.legUit=!V.legUit;$('#vuitleg').hidden=!V.legUit;vrijBijwerken();};
@@ -497,6 +535,12 @@ function vrijBijwerken(){
     if(isHV())rijen.push(['Sterkte ooglens',`${komma(K.dpt(o.lensS))} dpt`]);
     cap=[o.scherp?'Scherp':'Wazig',oogTekst(o)];
     legenda([[KLEUR.bundel,'lichtstralen']]);
+  }else if(s.id==='twee'){
+    const T=B.twee,mic=T.soort==='microscoop',m=mic?K.microscoop(T.f1,T.v,T.f2):K.telescoop(T.f1,T.f2);
+    if($('#smvw'))$('#smvw').textContent=`${komma(V.mv)} cm`;
+    rijen=[...(mic?[['Vergroting objectief',`b/v = ${komma(m.b)}/${komma(T.v)} = ${komma(m.N1)}`],['Vergroting oculair',`25/f = ${komma(m.N2)}`]]:[]),['Totale vergroting',komma(m.N)],['Afstand tussen de lenzen',`${komma(m.lengte)} cm`]];
+    cap=[`${komma(m.N)} keer zo groot`,mic?'Het objectief maakt een groot tussenbeeld. Het oculair is een loep waarmee je naar dat tussenbeeld kijkt.':'Het tussenbeeld van de maan is klein. Je kijkt er met een loep van heel dichtbij naar.'];
+    legenda([[KLEUR.bundel,'licht uit één punt'],[VAK,'tussenbeeld']]);
   }else if(s.id==='vergroting'){
     const c=CTX(),N=K.vergrotingVan(c);
     rijen=[['Voorwerpsgrootte',`${komma(c.V[0])} ${c.V[1]} = ${komma(K.inCm(c.V))} cm`],['Beeldgrootte',`${komma(c.B[0])} ${c.B[1]} = ${komma(K.inCm(c.B))} cm`],['Vergroting N',komma(N)]];
@@ -543,6 +587,7 @@ function legUit(){
       verziend:'Een verziend oog is te kort. Van iets dichtbij valt het beeld <b>achter</b> het netvlies, ook als de ooglens zo bol is als hij kan. Een <b>bolle</b> bril helpt de stralen samen te brengen.'}[V.oog];
     return basis+(isHV()&&V.oog!=='normaal'?` De bril heeft een sterkte van ${K.BRIL[V.oog]>0?'+':''}${komma(Math.round(K.dpt(K.BRIL[V.oog])*10)/10)} dpt.`:'')+(o.scherp?'':' Zet de bril op of kies een andere afstand.');
   }
+  if(s.id==='twee')return V.tw==='microscoop'?'Het voorwerp ligt net buiten het brandpunt van het objectief. Dat geeft een vergroot, omgekeerd <b>tussenbeeld</b>. Dit ligt in het brandpunt van het oculair. Je kijkt er dus naar als door een loep. De vergrotingen vermenigvuldig je. Breng het voorwerp dichter bij het objectief: het tussenbeeld wordt groter en de buis langer.':'Licht van de maan komt bijna evenwijdig binnen. Het tussenbeeld ligt daarom in het brandpunt van het objectief. Het oculair is de loep. Er geldt <b>N = f(objectief)/f(oculair)</b>. Een echte sterrenkijker heeft ook een brede eerste lens of spiegel. Die vangt meer licht, zodat je zwakke sterren ziet.';
   const fS=V.lens==='bol'?V.f:-V.f;
   if(V.v==null)return V.lens==='hol'?'Een holle lens is in het midden dunner dan aan de rand. Evenwijdige stralen waaieren uit (<b>divergerend</b>). Als je de stralen terug verlengt, komen ze uit het brandpunt vóór de lens.':'Een bolle lens is in het midden dikker. Evenwijdige stralen komen samen in het <b>brandpunt</b> (<b>convergerend</b>).';
   if(fS<0)return 'De stralen uit de top van het voorwerp waaieren uit na de lens. Ze komen nergens samen. Kijk je door de lens, dan lijken ze te komen uit een punt vóór de lens: een <b>virtueel</b> beeld, kleiner en rechtop.';
@@ -572,6 +617,8 @@ const WALK=[
   {id:'lz-gebouw',t:'Vergroting: gebouw op een foto',p:'Een toren van 24 m staat op een foto 8 cm hoog. Maak eerst de eenheden gelijk: 24 m = 2400 cm. N = 8 : 2400 = 0,0033. Het beeld is veel kleiner.',vgr:'gebouw'},
   {id:'lz-formule',t:'De lenzenformule',min:'kb',p:'Voor een scherp beeld geldt <b>1/f = 1/v + 1/b</b>. Voorbeeld: f = 10 cm en v = 30 cm. Dan 1/b = 1/10 − 1/30 = 0,0667, dus b = 15 cm. De vergroting is ook <b>N = b : v</b> = 15 : 30 = 0,5.',s:{lens:'bol',f:10,v:30,scherm:15,stralen:true,beeld:true,bundel:false,waarden:true}},
   {id:'lz-sterkte',t:'Sterkte',min:'hv',p:'De sterkte van een lens is <b>S = 1/f</b>, met f in meter. De eenheid is dioptrie (dpt). Een bolle lens met f = 25 cm heeft S = 1/0,25 = +4 dpt. Een holle lens heeft een negatieve sterkte.',s:{lens:'bol',f:25,v:null,waarden:false}},
+  {id:'lz-twee',t:'Twee lenzen: de microscoop',min:'hv',p:'Een microscoop heeft twee bolle lenzen. Het <b>objectief</b> zit bij het voorwerp en maakt een vergroot <b>tussenbeeld</b>. Met het <b>oculair</b> kijk je naar dat tussenbeeld, als door een loep. Vergroot het objectief 3 keer en het oculair 5 keer, dan zie je alles <b>3 · 5 = 15 keer</b> zo groot.',s:{twee:{soort:'microscoop',f1:3,v:4,f2:5}}},
+  {id:'lz-telescoop',t:'Twee lenzen: de telescoop',min:'hv',p:'Een <b>telescoop</b> is er voor dingen die ver weg zijn. Het licht komt evenwijdig binnen. Het tussenbeeld ligt in het brandpunt van het objectief. Met het oculair bekijk je het van dichtbij. Er geldt <b>N = f(objectief)/f(oculair)</b> = 20/5 = 4. De maan staat ondersteboven.',s:{twee:{soort:'telescoop',f1:20,f2:5}}},
   {id:'lz-oog',t:'Het oog',p:'Het oog werkt als een camera: de ooglens maakt een beeld op het <b>netvlies</b>. Kijk je dichtbij, dan wordt de ooglens boller. Dat heet <b>accommoderen</b>.',oog:{oog:'normaal',afstand:K.NABIJ}},
   {id:'lz-bril',t:'Bijziend en verziend',p:'Bij een <b>bijziend</b> oog valt het beeld van iets ver weg vóór het netvlies. Een <b>holle</b> bril helpt. Bij een <b>verziend</b> oog valt het beeld van iets dichtbij achter het netvlies. Een <b>bolle</b> bril helpt.',oog:{oog:'bijziend',afstand:Infinity,bril:true}},
 ];
@@ -640,6 +687,7 @@ function nieuweVraag(){
 function vraagBeeld(){
   const b={...Q.bank};
   if(b.vergroting){return {vergroting:b.vergroting,ctx:Q.ctx,toonN:false,toonB:Q.tag!=='beeldgrootte'};}
+  if(b.twee)return {twee:b.twee};
   if(b.oog)return {oog:b.oog,afstand:b.afstand,bril:!!b.bril};
   const o={...b,bundel:b.bundel??false,beeld:false,stralen:false,getekend:Q.getekend};
   for(let i=0;i<Q.stap;i++)Object.assign(o,Q.stappen[i].toon||{});

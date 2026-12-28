@@ -93,6 +93,19 @@ film('lz-bril', 'Een bijziend oog: het licht komt te vroeg samen. Een holle bril
   ['Een bijziend oog kijkt ver weg. Het licht komt vóór het netvlies samen. Daarna gaat het weer uit elkaar: een vlek.', { o: ['oogbol', 200, 84, { brand: 55, d: 8 }] }],
   ['Zet er een holle lens voor. Die laat het licht eerst een beetje uitwaaieren.', { o: ['oogbol', 200, 84, { brand: 70, d: 8, bril: -1 }] }],
   ['Daardoor komt het pas verderop samen, precies op het netvlies. Bij een verziend oog moet het andersom.', { o: ['oogbol', 200, 84, { brand: 84, d: 8, bril: -1 }] }], E);
+/* Buis met twee lenzen: objectief in (0,0), oculair op 190. Een klein vlekje licht reist mee: het tussenbeeld verschijnt bij toon. */
+const buis = r => `<rect x="-14" y="-50" width="222" height="100" rx="8" fill="#eef0f5" ${R}/>${r.toon > .5 ? pijltjeOp(150, -26, TERUG) : ''}${glas(38, 10)}<g transform="translate(190 0)">${glas(44, 11)}</g>`;
+const pijltjeOp = (x, h, k) => `<g transform="translate(${x} 0)">${pijltje(0, h, k)}</g>`;
+const E2 = { soorten: { buis, pijlding: r => pijltje(0, r.h, r.k) } };
+film('lz-buis', 'Een klein pijltje wordt in twee stappen vergroot: eerst door het objectief, dan door het oculair.', 200, { b: ['buis', 90, 96, { toon: 0 }] },
+  ['Links ligt iets heel kleins. Vlak ernaast zit de eerste lens: het objectief.', { p: ['pijlding', 50, 96, { h: 9, k: '#c2410c' }], t: T(90, 176, 'objectief') }],
+  ['Het objectief maakt in de buis een groter beeld. Het staat ondersteboven. Dat is het tussenbeeld.', { p: ['pijlding', 50, 96, { h: 9, k: '#c2410c' }], b: ['buis', 90, 96, { toon: 1 }], t: T(240, 176, 'tussenbeeld') }],
+  ['Je kijkt door de tweede lens: het oculair. Dat is een loep. Je ziet het tussenbeeld nog groter.', { p: ['pijlding', 50, 96, { h: 9, k: '#c2410c' }], b: ['buis', 90, 96, { toon: 1 }], o: ['oog', 334, 96, { g: 1.1 }], t: T(280, 176, 'oculair') }], E2);
+film('lz-maan', 'De maan is ver weg en klein. Een beeldje dichtbij je oog lijkt groter.', 190, {},
+  ['De maan is ver weg. Je ziet haar klein, al is ze heel groot.', { m: ['schijf', 280, 60, { r: 10 }], o: ['oog', 50, 96, { g: 1.2, spiegel: 1 }], t: T(280, 100, 'ver weg') }],
+  ['Het objectief haalt een beeldje van de maan de buis in. Dat beeldje is klein, maar ligt vlak bij je.', { m: ['schijf', 280, 60, { r: 10 }], n: ['schijf', 130, 96, { r: 10 }], o: ['oog', 50, 96, { g: 1.2, spiegel: 1 }], t: T(140, 140, 'dichtbij') }],
+  ['Door het oculair zie je dat beeldje groot. Daarom zie je kraters.', { n: ['schijf', 200, 90, { r: 62 }], o: ['oog', 50, 96, { g: 1.2, spiegel: 1 }] }],
+  { soorten: { schijf: r => `<circle r="${f(r.r)}" fill="#e5e7eb" ${R}/>${[[-.4, -.3, .2], [.3, .1, .25], [-.1, .5, .15], [.35, -.5, .12]].map(([x, y, q]) => `<circle cx="${f(x * r.r)}" cy="${f(y * r.r)}" r="${f(q * r.r)}" fill="#c3c9d3" stroke="${INKT}" stroke-width=".8"/>`).join('')}` } });
 
 const h = (tekst, naam, na = '') => `<p>${tekst}</p>${beeld(naam)}${na ? `<p>${na}</p>` : ''}`;
 export const HULP = {
@@ -110,7 +123,9 @@ export const HULP = {
   'lz-gebouw': { snap: h('Hier gaat het vaak mis met de <b>eenheden</b>. Reken altijd eerst alles om naar centimeter. Kijk daarna of je antwoord kan kloppen. Een gebouw hoort groter te zijn dan zijn foto.', 'lz-boom') },
   'lz-formule': { snap: h('Met deze formule reken je met <b>breuken</b>. Je zoekt niet b, maar eerst 1/b. Pas helemaal aan het eind draai je de breuk om.', 'lz-stukjes', 'Op je rekenmachine kan het ook, met de knop <b>x⁻¹</b> of <b>1/x</b>.') },
   'lz-sterkte': { snap: h('Een sterke lens klinkt als een grote brandpuntsafstand, maar het is net andersom. Een sterke lens buigt het licht <b>snel</b> samen. Dus kleine f, grote S.', 'lz-sterk') },
+  'lz-twee': { snap: h('Eén lens vergroot maar een beetje. Zet je er een tweede achter, dan vergroot die het <b>vergrote beeld</b> nog een keer.', 'lz-buis') , meer: '<p>Zit er ergens een grens? Ja. Details die kleiner zijn dan ongeveer 200 nm, de helft van de golflengte van licht, kun je met een gewone lichtmicroscoop niet zien. Een elektronenmicroscoop kan wel verder.</p>' },
+  'lz-telescoop': { snap: h('Een telescoop haalt de maan niet echt dichterbij. Hij maakt een klein beeld <b>vlak bij je oog</b>. Daar kijk je met een loep naar.', 'lz-maan'), meer: '<p>Een lens breekt blauw licht iets sterker dan rood. Daardoor krijgt een ster een gekleurd randje: <b>kleurschifting</b>. Grote telescopen gebruiken daarom een holle spiegel. Een spiegel kaatst elke kleur hetzelfde terug. Bij <a href="../breking/index.html?tab=uitleg">Breking</a> zie je waarom kleuren anders breken.</p>' },
   'lz-oog': { snap: h('Bij een camera schuift de lens naar voren of naar achteren. In je oog kan dat niet: het netvlies zit vast. Daarom verandert de ooglens zelf van <b>vorm</b>.', 'lz-oog') },
   'lz-bril': { snap: h('Welke bril hoort bij wie? Kijk alleen naar de plek waar het licht samenkomt. Ligt die te dichtbij, dan moet hij naar achteren. Een holle lens doet dat.', 'lz-bril') },
-  vervolg: [{ naar: '../licht-en-schaduw/index.html', tekst: 'Licht en schaduw', waarom: 'Oefen met lichtstralen, spiegels en schaduw.' }]
+  vervolg: [{ naar: '../breking/index.html', tekst: 'Breking', waarom: 'Daar zie je waarom licht in glas van richting verandert.' }, { naar: '../licht-en-schaduw/index.html', tekst: 'Licht en schaduw', waarom: 'Oefen met lichtstralen, spiegels en schaduw.' }]
 };

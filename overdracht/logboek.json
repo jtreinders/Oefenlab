@@ -14309,6 +14309,26 @@
     ]
   },
   {
+    "id": "lenzen-twee-lenzen",
+    "publicatiedatum": null,
+    "titel": "Lenzen: microscoop, telescoop en oefentoetsen",
+    "omschrijving": "Bij Lenzen kun je nu op niveau havo/vwo ook een microscoop en een telescoop bouwen met twee lenzen. Je ziet het tussenbeeld en berekent de vergroting. Bij Lenzen en bij Licht en schaduw staat ook een oefentoets, met hulp bij het leren.",
+    "vak": "natuurkunde",
+    "lab": "natuurkunde/lenzenlab/index.html",
+    "onderdeel": null,
+    "url": null,
+    "type": "nieuw",
+    "prs": [
+      2703
+    ],
+    "status": "concept",
+    "publicatiebewijs": null,
+    "bewijsbestanden": [
+      "natuurkunde/lenzenlab/index.html",
+      "natuurkunde/lenzenlab/kern.js"
+    ]
+  },
+  {
     "id": "elektriciteit-in-huis-nieuw",
     "publicatiedatum": null,
     "titel": "Nieuw: Elektriciteit in huis",

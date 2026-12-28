@@ -62,7 +62,7 @@ test('niveaus: welke onderdelen waar',()=>{
   const ids=nv=>K.levelsVoor(nv).map(l=>l.id);
   assert.deepEqual(ids('bb'),['begrip','bolhol','beeld','vergroting','toepassing','mix']);
   assert.ok(ids('kb').includes('formule')&&ids('kb').includes('teken')&&!ids('kb').includes('sterkte'));
-  assert.ok(ids('hv').includes('sterkte'));
+  assert.ok(ids('hv').includes('sterkte')&&ids('hv').includes('twee')&&!ids('gt').includes('twee'));
 });
 
 test('alle opgaven zijn oplosbaar en klopten met het model',()=>{
@@ -78,6 +78,14 @@ test('alle opgaven zijn oplosbaar en klopten met het model',()=>{
     if(q.level==='formule'){const g=q.stappen.find(s=>s.soort==='getal');assert.ok(g.antwoord>0);}
     if(!K.vanaf(nv,'kb'))assert.ok(!q.stappen.some(s=>/1\/f|1\/b/.test(s.vraag)),'basis: geen lenzenformule');
   }
+});
+
+test('twee lenzen: tussenbeeld in het brandpunt van het oculair, licht komt er evenwijdig uit',()=>{
+  const m=K.microscoop(3,4,5);dicht(m.b,12);dicht(m.N,15);dicht(m.lengte,17);dicht(K.telescoop(20,5).N,4);dicht(K.telescoop(20,5).lengte,25);
+  for(const T of [{soort:'microscoop',f1:3,v:4,f2:5},{soort:'microscoop',f1:3,v:6,f2:2.5},{soort:'telescoop',f1:40,f2:4},{soort:'telescoop',f1:10,f2:10}]){
+    const t=K.tweeStralen(T,.3);for(const s of t.stralen){dicht(s.mUit,t.stralen[0].mUit);dicht(s.p[1][1]+(s.p[2][1]-s.p[1][1])/t.b*t.lengte,s.p[3][1]);}
+    dicht(t.stralen[1].p[4][1],0);assert.ok(t.hb<0);
+    if(T.soort==='telescoop')dicht(t.stralen[0].mUit/(.3/T.f1),t.N);}
 });
 
 test('tekenen: hoekverschil op het scherm',()=>{

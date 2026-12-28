@@ -113,6 +113,22 @@ function brilVoor(type){
 export const BRIL={bijziend:brilVoor('bijziend'),verziend:brilVoor('verziend')};
 export const dpt=Scm=>Scm*100;
 
+/* ---------- twee lenzen ----------
+   De eerste lens (objectief) maakt een echt tussenbeeld. Dat ligt precies in het brandpunt van de tweede lens (oculair).
+   Het licht komt er dan evenwijdig uit en je oog kijkt ontspannen. Afstanden in cm. */
+export const microscoop=(f1,v,f2)=>{const b=bUit(f1,v),N1=b/v,N2=NABIJ/f2;return {b,N1,N2,N:N1*N2,lengte:b+f2};};
+export const telescoop=(f1,f2)=>({b:f1,N:f1/f2,lengte:f1+f2});
+// Plek achter het oculair waar alle bundels elkaar kruisen: daar houd je je oog.
+export const oogplek=(lengte,f2)=>1/(1/f2-1/lengte);
+/* Stralen van één punt van het voorwerp door beide lenzen. T={soort,f1,v,f2}. Geeft per straal de punten [x,y] in cm, eerste lens op x = 0. */
+export function tweeStralen(T,h){
+  const mic=T.soort==='microscoop',m=mic?microscoop(T.f1,T.v,T.f2):telescoop(T.f1,T.f2),L=m.lengte,hb=mic?-h*m.b/T.v:-h,oog=oogplek(L,T.f2),eind=L+oog;
+  const stralen=(mic?[-.7,0,.7]:[-1,0,1]).map(y=>{
+    const voor=mic?[-T.v,h]:[-L*.35,y+h/T.f1*L*.35],m2=(hb-y)/m.b,y2=y+m2*L,mu=uitHelling(m2,y2,T.f2);
+    return {p:[voor,[0,y],[m.b,hb],[L,y2],[eind,y2+mu*oog]],mUit:mu};});
+  return {...m,hb,oog,eind,stralen};
+}
+
 /* ---------- vergroting: contexten ---------- */
 // V = voorwerpsgrootte, B = beeldgrootte. N = B : V (zelfde eenheid!).
 export const VERGROTING=[
@@ -135,6 +151,7 @@ export const LEVELS=[
   {id:'vergroting',titel:'Vergroting',ex:'N = beeldgrootte : voorwerpsgrootte',desc:'Foto en poster, gebouw en foto, voorwerp en fotochip.',min:'bb'},
   {id:'formule',titel:'Lenzenformule',ex:'1/f = 1/v + 1/b',desc:'Bereken beeldafstand, voorwerpsafstand of brandpuntsafstand.',min:'kb'},
   {id:'sterkte',titel:'Sterkte',ex:'S = 1/f',desc:'Reken met dioptrie, ook bij een bril.',min:'hv'},
+  {id:'twee',titel:'Twee lenzen',ex:'microscoop · telescoop',desc:'Bereken de vergroting met een objectief en een oculair.',min:'hv'},
   {id:'toepassing',titel:'Oog, bril en apparaten',ex:'loep · camera · beamer · bril',desc:'Welke lens, en waar staat het voorwerp?',min:'bb'},
   {id:'mix',titel:'Alles door elkaar',ex:'alles van dit lab',desc:'Vragen uit alle onderdelen van jouw niveau.',min:'bb'},
 ];
@@ -355,6 +372,28 @@ function genSterkte(r,nv){
     samen:`${type}: ${S>0?'+':''}${komma(S)} dpt`};
 }
 
+/* 7a. Twee lenzen (havo/vwo) */
+function genTwee(r,nv){
+  if(r()<.5){
+    const [f1,v,b]=kies(r,[[3,4,12],[3,3.75,15],[2,2.4,12],[4,5,20],[4,6,12]]),f2=kies(r,[2.5,5]),m=microscoop(f1,v,f2);
+    return {tag:'microscoop',prompt:`Bij een microscoop ligt het voorwerp ${komma(v)} cm voor het objectief. Het tussenbeeld ligt ${komma(b)} cm erachter. Het oculair heeft f = ${komma(f2)} cm.`,groot:'Bereken de totale vergroting',
+      bank:{twee:{soort:'microscoop',f1,v,f2}},stappen:[
+        getal('Hoeveel keer vergroot het objectief?',m.N1,'',{hint:`N = b/v = ${komma(b)}/${komma(v)}`}),
+        getal('Hoeveel keer vergroot het oculair? Reken met N = 25/f, met f in cm.',m.N2,'',{hint:`Het oculair is een loep. Met een normaal oog kun je iets op 25 cm nog scherp zien. N = 25/${komma(f2)}`}),
+        getal('Bereken de totale vergroting.',m.N,'',{hint:'De tweede lens vergroot het tussenbeeld nog een keer. Vermenigvuldig dus.'})],
+      samen:`N = ${komma(m.N1)} · ${komma(m.N2)} = ${komma(m.N)}`};
+  }
+  const f1=kies(r,[20,30,40]),f2=kies(r,[4,5,10]),m=telescoop(f1,f2),twee={soort:'telescoop',f1,f2};
+  if(r()<.35)return {tag:'tussenbeeld',prompt:'Een telescoop bestaat hier uit twee bolle lenzen.',groot:'Wat doen de twee lenzen?',bank:{twee},stappen:[
+    keuze(r,'Waar ligt het tussenbeeld van een ster?','in het brandpunt van het objectief',['in het optisch midden van het objectief','vlak voor je oog'],{hint:'Licht van een ster komt evenwijdig binnen. Waar komt evenwijdig licht samen?'}),
+    keuze(r,'Hoe zie je de maan door deze telescoop?','ondersteboven',['rechtop','op ware grootte'],{hint:'Het tussenbeeld is een echt beeld. Een echt beeld staat omgekeerd. Het oculair draait het niet terug.'})],
+    samen:'tussenbeeld in het brandpunt, beeld ondersteboven'};
+  return {tag:'telescoop',prompt:`Een telescoop heeft een objectief met f = ${komma(f1)} cm en een oculair met f = ${komma(f2)} cm.`,groot:'Bereken de lengte en de vergroting',bank:{twee},stappen:[
+    getal('Hoe ver staan de lenzen uit elkaar?',m.lengte,'cm',{hint:'Het tussenbeeld ligt in het brandpunt van allebei de lenzen. Tel de brandpuntsafstanden op.'}),
+    getal('Hoeveel keer zo groot zie je de maan?',m.N,'',{hint:'Bij een telescoop is N = f van het objectief / f van het oculair.'})],
+    samen:`lengte ${komma(m.lengte)} cm, N = ${komma(f1)}/${komma(f2)} = ${komma(m.N)}`};
+}
+
 /* 8. Oog, bril en apparaten */
 const TOEPASSING=[
   {min:'bb',v:'Welke lens zit in een loep?',g:'een bolle lens',f:['een holle lens','een vlakke glasplaat'],h:'Een loep vergroot. Dat kan alleen een bolle lens.',bank:{lens:'bol',f:10,v:6,h:1.5,F:true,app:'loep'}},
@@ -379,7 +418,7 @@ function genToepassing(r,nv){
 }
 export const AANTAL_TOEPASSINGEN=nv=>TOEPASSING.filter(x=>vanaf(nv,x.min)).length;
 
-const GEN={begrip:genBegrip,bolhol:genBolHol,beeld:genBeeld,teken:genTeken,vergroting:genVergroting,formule:genFormule,sterkte:genSterkte,toepassing:genToepassing};
+const GEN={begrip:genBegrip,bolhol:genBolHol,beeld:genBeeld,teken:genTeken,vergroting:genVergroting,formule:genFormule,sterkte:genSterkte,twee:genTwee,toepassing:genToepassing};
 export function maakVraag(level,nv,r=Math.random){
   let id=level;
   if(level==='mix')id=kies(r,levelsVoor(nv).filter(l=>l.id!=='mix').map(l=>l.id));
