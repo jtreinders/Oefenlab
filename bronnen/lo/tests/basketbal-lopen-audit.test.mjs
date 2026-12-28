@@ -48,6 +48,6 @@ test('de HTML start de echte basketbal-app en het docentblok behoudt bron en keu
   const app = readFileSync(new URL('../../../site/lo/basketbal/app.js', import.meta.url), 'utf8');
   assert.match(html, /data-module="app\.js"/);
   assert.match(app, /import \{modules, kaarten, vragen, rondes, bronnen, TACTIEK\} from '\.\/inhoud\.js'/);
-  assert.match(app, /Nog niet gekeurd door de LO-sectie/);
+  assert.match(app, /naast de officiële spelregels gelegd/);
   assert.ok(bronnen.some(([t, url]) => t.includes('artikel 25.2.1') && url === 'https://www.fiba.basketball/en/news/euroleague-women-tough-calls-gameday-7'));
 });
