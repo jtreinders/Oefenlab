@@ -1,0 +1,851 @@
+<!DOCTYPE html>
+<html lang="nl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Kansverdelingen – binomiaal en normaal | Oefenlab</title>
+<link rel="canonical" href="https://jtreinders.nl/wiskunde/kansverdelingen.html">
+<meta name="description" content="Bereken verwachtingswaarde en standaardafwijking, en reken met de binomiale en de normale verdeling. Ook Poisson en wachttijden.">
+<!-- Gebouwd uit bronnen/wiskundelab/labs/kansverdelingen/ met bouw.py. Pas de bron aan, niet dit bestand. -->
+<link rel="stylesheet" href="../gedeeld/oefenlab.css">
+<link rel="stylesheet" href="../gedeeld/lab.css">
+<link rel="icon" href="data:,">
+<script src="../gedeeld/onderwijsvisie.js" defer></script>
+<script src="../gedeeld/niveau.js"></script>
+<script src="../gedeeld/grafiek.js"></script>
+<script src="../gedeeld/uitleghulp.js"></script>
+<script src="uitlegbeeld.js"></script>
+<style>
+/* Alleen opmaak die bij de wiskundelabs hoort. De rest staat in gedeeld/lab.css. */
+.stage{background:var(--card,#fff)}
+.stage svg text{font-family:inherit}
+.handle{fill:var(--green);stroke:#fff;stroke-width:3;cursor:grab;touch-action:none}
+.handle:focus-visible{outline:3px solid var(--ink);outline-offset:2px}
+.velden{display:grid;gap:8px;margin:8px 0}
+.veld{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+.veld>span:first-child{flex:1 1 7em;min-width:0}
+.veld input{width:6.5em;min-height:44px;font-size:1.15rem;padding:4px 8px;border:2px solid var(--line);border-radius:10px;background:var(--paper,#fff);font-variant-numeric:tabular-nums}
+.veld input:focus{border-color:var(--green)}
+.veld .eenh{min-width:2em}
+.toetsen{margin:4px 0}
+.formule{font-size:1.35rem;font-weight:700;margin:6px 0;overflow-wrap:anywhere}
+.schuif{display:grid;grid-template-columns:2.6em minmax(0,1fr) 3.4em;gap:8px;align-items:center;margin:6px 0}
+.schuif b{font-size:1.1rem;font-style:italic}
+.schuif output{font-variant-numeric:tabular-nums;font-weight:700;text-align:right}
+.schuif input{min-height:44px}
+.telling td:last-child{font-variant-numeric:tabular-nums}
+.doelen li{margin:.25em 0}
+@media (max-width:880px){body.vraag-actief .stage{height:280px}}
+
+.vtabel{border-collapse:collapse;margin:.6em 0 0;font-variant-numeric:tabular-nums;width:100%;max-width:30em;table-layout:fixed}.vtabel th,.vtabel td{border:1px solid var(--line);padding:.25em .1em;text-align:center}.vtabel th{background:var(--wash)}
+</style>
+</head>
+<body data-vak="wiskunde">
+<div class="wrap">
+  <header class="top">
+    <div style="min-width:0"><h1 class="logo">Kansverdelingen <small>hoe toeval zich verdeelt</small></h1><oefenlab-visie></oefenlab-visie></div>
+    <span class="score" id="score" aria-live="polite"></span>
+    <div class="nivwrap" hidden><span id="niv-lbl">Niveau</span> <div class="seg" id="niv" role="group" aria-labelledby="niv-lbl"></div></div>
+    <nav class="tabs" role="tablist" aria-label="Werkvorm">
+      <button type="button" role="tab" data-tab="vrij" aria-selected="true">Vrij proberen</button>
+      <button type="button" role="tab" data-tab="uitleg" aria-selected="false">Uitleg</button>
+      <button type="button" role="tab" data-tab="oefen" aria-selected="false">Oefenen</button>
+    </nav>
+    <a class="leren-link" href="../leren/index.html?lab=kansverdelingen">Zo leer je dit</a>
+  </header>
+
+  <div class="layout">
+    <main class="left" id="left"></main>
+    <aside class="viewer-card" aria-label="De kansverdeling">
+      <div class="stage" id="stage"><svg id="beeld" role="img" aria-label="De kansverdeling" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 560 520"></svg></div>
+      <div class="caption" id="caption" aria-live="polite"></div>
+    </aside>
+  </div>
+
+  <details class="card docent uitklap">
+    <summary>Voor de docent: leerdoelen en keuzes</summary>
+<p>Dit lab hoort bij kansverdelingen in de bovenbouw van havo en vwo, met een uitbreiding voor hbo en wo. Het bouwt voort op Tellen en kansregels en bereidt voor op Steekproef en toetsen. De leerdoelen staan op het tabblad Uitleg onder <i>Dit leer je</i>.</p>
+<p>Niveaus: op havo doet de leerling verwachtingswaarde, de binomiale verdeling en de normale verdeling. Op vwo komen de standaardafwijking uit een kansverdeling, het optellen van toevalsvariabelen (wortel-n-wet) en de normale benadering met continuïteitscorrectie erbij. Hbo en wo heeft ook Poisson, wachttijden (geometrisch en exponentieel) en het kiezen van een verdeling. Welke onderdelen bij jouw klas horen, bepaal je zelf.</p>
+<p>Rekenmachine: de leerling kan de kansen met de grafische rekenmachine berekenen, of met <i>Vrij proberen</i>. Daar staan de binomiale, de normale en de Poissonverdeling met schuifjes. De vraag blijft staan als je van tabblad wisselt. Het lab gebruikt de namen binompdf, binomcdf, normalcdf en invNorm; op andere rekenmachines heten ze soms anders.</p>
+<p>Afronden: kansen op drie decimalen. Bij de normale verdeling telt een antwoord goed tot 0,002 ernaast, zodat rekenen met een afgeronde z-waarde ook mag. De vuistregels 68% en 95% zijn afgerond; precies is het 68,3% en 95,4%. Alle gegevens in de opgaven zijn verzonnen. Oefenen: een ronde heeft 6 vragen, 5 foutloos is beheerst.</p>
+  </details>
+</div>
+
+<!-- over-dit-onderdeel: gemaakt door tools/over_onderdeel.py -->
+<details class="over-onderdeel" style="max-width:68ch;margin:32px auto 16px;padding:0 16px;font-size:15px;line-height:1.5;color:#4a5568">
+<summary style="cursor:pointer;padding:12px 0">Over dit onderdeel</summary>
+<p>Kansverdeling, toevalsvariabele, verwachtingswaarde, variantie, sigma, binompdf, binomcdf, klokvorm, vuistregels, normalcdf, invNorm, z-waarde, wortel-n-wet, continuïteitscorrectie, Poisson, geometrische en exponentiële verdeling.</p>
+<p>Wiskunde · Procenten en statistiek · havo/vwo</p>
+<p>Wat je hier leert:</p>
+<ul><li>Je kunt een verwachtingswaarde berekenen.</li><li>Je kunt zeggen of een spel eerlijk is.</li><li>Je kunt de standaardafwijking van een kansverdeling berekenen (vwo).</li><li>Je kunt de wortel-n-wet gebruiken (vwo).</li><li>Je kunt een binomiale verdeling herkennen en een kans berekenen.</li><li>Je kunt rekenen met hoogstens en minstens.</li><li>Je kunt μ en σ van een binomiale verdeling berekenen.</li><li>Je kunt de vuistregels van de normale verdeling gebruiken.</li><li>Je kunt een kans berekenen bij een normale verdeling.</li><li>Je kunt een grens berekenen bij een gegeven kans.</li><li>Je kunt de continuïteitscorrectie gebruiken (vwo).</li><li>Je kunt rekenen met Poisson en wachttijden (hbo/wo).</li></ul>
+<p>Wat je ziet:</p>
+<ul><li>Staafdiagram van een binomiale verdeling met een klokvorm eroverheen</li><li>Een klokvorm met het vlak tussen twee grenzen gekleurd</li><li>Een tabel met kansen en een staafdiagram met de verwachtingswaarde</li><li>Een klokvorm met 68 en 95 procent rond het gemiddelde</li><li>Een Poissonverdeling met één staaf gekleurd</li></ul>
+<p>Verwante onderdelen:</p>
+<ul><li><a href="../wiskunde/procentenlab/index.html">Procenten</a></li><li><a href="../wiskunde/statistieklab.html">Statistiek</a></li><li><a href="../wiskunde/kanslab/index.html">Kans</a></li><li><a href="../wiskunde/tellen-en-kansregels.html">Tellen en kansregels</a></li></ul>
+</details>
+<!-- /over-dit-onderdeel -->
+<script src="../terug.js" defer></script>
+<script>
+const LAB_ID='kansverdelingen';
+/* ---------- motor van de wiskundelabs (bronnen/wiskundelab) ----------
+   Gedeeld door alle labs die met bouw.py worden gebouwd. Het lab zelf (labs/<id>/lab.js)
+   maakt een object LAB met: id, LEVELS, startBeeld(), startCap, leerpadNoot, WALKS,
+   doelen, opRij, uitlegInfo, renderVrij(). Zie README.md. */
+'use strict';
+/* ---------- hulpjes ---------- */
+const $=s=>document.querySelector(s);
+const esc=t=>String(t).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const lees=(k,f)=>{try{return JSON.parse(localStorage.getItem(LAB_ID+'-'+k)||'null')??f;}catch(e){return f;}};
+const bewaar=(k,v)=>{try{localStorage.setItem(LAB_ID+'-'+k,JSON.stringify(v));}catch(e){}};
+const rnd=(a,b)=>a+Math.floor(Math.random()*(b-a+1));
+const kies=a=>a[rnd(0,a.length-1)];
+const hussel=a=>{a=a.slice();for(let i=a.length-1;i>0;i--){const j=rnd(0,i);[a[i],a[j]]=[a[j],a[i]];}return a;};
+const nl=n=>{const r=Math.round(n*1000)/1000;return (Object.is(r,-0)?'0':String(r)).replace('.',',').replace('-','−');};
+const klem=(x,a,b)=>Math.max(a,Math.min(b,x));
+const r1=x=>Math.round(x*10)/10;
+const r2=x=>Math.round(x*100)/100;
+const pt=(x,y)=>`(${nl(x)}, ${nl(y)})`;
+const ggd=(a,b)=>{a=Math.abs(a);b=Math.abs(b);while(b){[a,b]=[b,a%b];}return a;};
+// Invoer lezen: 1,5 · 1.5 · 3/2 · −3/2 · ½ · "x = 4" mag allemaal.
+function getal(s){
+  s=String(s).replace(/\s/g,'').replace(/[−–]/g,'-').replace(/^[a-z]*=/i,'').replace('½','.5').replace(/^(-?)\.5$/,'$10.5').replace(/(°|%|cm|m|km)$/i,'');
+  if(s==='')return null;
+  let m=s.match(/^(-?\d+(?:[.,]\d+)?)\/(-?\d+(?:[.,]\d+)?)$/);if(m){const t=+m[1].replace(',','.'),n=+m[2].replace(',','.');return n?t/n:null;}
+  if(/^-?\d*[.,]?\d+$/.test(s))return Number(s.replace(',','.'));
+  return null;
+}
+
+/* ---------- het beeld ---------- */
+const svg=$('#beeld');
+let SCENE=null;
+function toon(sc){SCENE=sc;svg.setAttribute('viewBox',sc.vb||LAB.vb||'0 0 560 520');svg.innerHTML=sc.svg;svg.setAttribute('aria-label',sc.alt||'Beeld');}
+/* Beeld voor een veelgemaakte fout: links de fout, rechts de goede aanpak. Nooit alleen kleur: ✗ en ✓ staan erbij. */
+function foutBeeld(fout,goed){
+  const e=t=>String(t).replace(/&/g,'&amp;').replace(/</g,'&lt;'),r=(y,c,kop,tekst)=>`<rect x="30" y="${y}" width="500" height="200" rx="14" fill="#fff" stroke="${c}" stroke-width="4"/><text x="56" y="${y+44}" font-size="26" font-weight="700" fill="${c}">${kop}</text>`+
+    String(tekst).split('\n').map((t,i)=>`<text x="280" y="${y+100+i*40}" font-size="30" text-anchor="middle" fill="currentColor">${e(t)}</text>`).join('');
+  return {svg:r(40,'#b3261e','✗ Fout',fout)+r(280,'#17703f','✓ Goed',goed),vb:'0 0 560 520',alt:`Fout: ${String(fout).replace(/\n/g,'; ')}. Goed: ${String(goed).replace(/\n/g,'; ')}.`};
+}
+function caption(f,t){$('#caption').innerHTML=`<div class="f">${f}</div><div class="hand">${t}</div>`;}
+const leegBeeld=(v,titel)=>OefenGrafiek.grafiek({v,titel,leeg:'De grafiek verschijnt als je klaar bent.',alt:'Leeg assenstelsel'});
+
+/* ---------- slepen of pijltjes ----------
+   TK = {get(k)→[x,y], zet(k,x,y), stap: 1, alleenX:{k:true}, alleenY:{k:true}}
+   De scène moet omzet(sx,sy)→[x,y] hebben (OefenGrafiek doet dat al). */
+let TK=null,sleepK=null;
+function verplaats(k,x,y){
+  const s=TK.stap||1,v=SCENE&&SCENE.venster;x=Math.round(x/s)*s;y=Math.round(y/s)*s;
+  if(v){x=klem(x,Math.ceil(v.x0/s)*s,Math.floor(v.x1/s)*s);y=klem(y,Math.ceil(v.y0/s)*s,Math.floor(v.y1/s)*s);}
+  if(TK.alleenX&&TK.alleenX[k])y=TK.get(k)[1];if(TK.alleenY&&TK.alleenY[k])x=TK.get(k)[0];
+  const [ox,oy]=TK.get(k);if(Math.abs(ox-x)<1e-9&&Math.abs(oy-y)<1e-9)return;
+  TK.zet(k,x,y);
+}
+function puntIn(e){const m=svg.getScreenCTM();if(!m||!SCENE||!SCENE.omzet)return null;return SCENE.omzet((e.clientX-m.e)/m.a,(e.clientY-m.f)/m.d);}
+svg.addEventListener('pointerdown',e=>{const h=e.target.closest('.handle');if(!h||!TK)return;sleepK=h.dataset.k;svg.setPointerCapture(e.pointerId);e.preventDefault();});
+svg.addEventListener('pointermove',e=>{if(sleepK==null||!TK)return;const p=puntIn(e);if(p)verplaats(sleepK,p[0],p[1]);});
+const losLaten=()=>{sleepK=null;};svg.addEventListener('pointerup',losLaten);svg.addEventListener('pointercancel',losLaten);
+svg.addEventListener('keydown',e=>{const h=e.target.closest('.handle');if(!h||!TK)return;
+  const d={ArrowUp:[0,1],ArrowDown:[0,-1],ArrowRight:[1,0],ArrowLeft:[-1,0]}[e.key];if(!d)return;e.preventDefault();
+  const k=h.dataset.k,[x,y]=TK.get(k),s=TK.stap||1;verplaats(k,x+d[0]*s,y+d[1]*s);svg.querySelector(`.handle[data-k="${k}"]`)?.focus();});
+
+/* ---------- tabbladen ---------- */
+let TAB=(new URLSearchParams(location.search).get('tab')||'').replace('oefenen','oefen');
+if(!['oefen','vrij','uitleg'].includes(TAB))TAB='vrij';
+const tabs=[...document.querySelectorAll('nav.tabs button')];
+function zetTab(t){TAB=t;stopSpeel();TK=null;tabs.forEach(x=>x.setAttribute('aria-selected',String(x.dataset.tab===t)));render();}
+tabs.forEach((b,i)=>{b.onclick=()=>zetTab(b.dataset.tab);
+  b.onkeydown=e=>{if(e.key==='ArrowRight'||e.key==='ArrowLeft'){const n=tabs[(i+(e.key==='ArrowRight'?1:tabs.length-1))%tabs.length];n.focus();n.click();}};});
+function render(){document.body.classList.toggle('vraag-actief',TAB==='oefen'&&!!Q);$('#score').hidden=!(TAB==='oefen'&&Q);
+  ({oefen:renderOefen,vrij:()=>{TK=null;LAB.renderVrij();},uitleg:renderUitleg})[TAB]();}
+
+/* ---------- Oefenen ----------
+   Een vraag: {tag, ask, big, cap:[kop,zin], scene(fase), steps:[...], res}
+   Een stap:  {t, hint, tussen, type:'getal'|'keuze'|'teken', ...}
+     getal: velden:[{l,a,tol}], diag:[[waarde,melding,tol]], diagFn(w)→melding, paar, tip, uit
+     keuze: opts:[{t,ok,f}]
+     teken: tk:{start:[x,y],doel:[x,y]}, beeld([x,y])→scène met handle, fout([x,y])→melding, uit */
+const SUPPORT=['full','medium','none'],SUP_LABEL={full:'Met hulp',medium:'Minder hulp',none:'Zelfstandig'};
+let PROG,R=null,Q=null,NIV=null;
+/* Niveaus (optioneel, LABSTIJL.md §4a): LAB.NIVEAUS=[[sleutel,knoptekst],…] van laag naar hoog, en per onderdeel niv:[sleutels].
+   Een onderdeel zonder niv hoort bij elk niveau. LAB.uitlegNiv={sleutel:[stap-ID's]}: deze uitlegstappen beginnen pas op dat niveau.
+   De knoppen staan in de kop. Niveaus met precies dezelfde stof worden vanzelf één knop. De regel "Extra op …" komt uit de titels in het leerpad. */
+let NIVS=null;
+const opNiv=(x,n)=>!NIVS||!x.niv||[n,...(NIVS.find(y=>y.id===n)?.ook||[])].some(k=>x.niv.includes(k));
+const zichtbaar=(n=NIV)=>LAB.LEVELS.filter(l=>opNiv(l,n));
+const stapOp=(s,n)=>{if(!NIVS||!LAB.uitlegNiv)return true;const v=Object.keys(LAB.uitlegNiv).find(k=>LAB.uitlegNiv[k].includes(s.id));
+  return !v||NIVS.findIndex(x=>x.id===n)>=NIVS.findIndex(x=>x.id===v||x.ook.includes(v));};
+const walks=()=>LAB.WALKS.map(w=>({...w,s:w.s.filter(s=>stapOp(s,NIV))})).filter(w=>w.s.length);
+const nivLabel=heeft=>NIVS?Niveau.label(NIVS,NIV,heeft):'';
+function maakNiveaus(){
+  if(!LAB.NIVEAUS)return;
+  const stof=n=>LAB.LEVELS.filter(l=>!l.niv||l.niv.includes(n)).map(l=>l.id).join();
+  NIVS=[];LAB.NIVEAUS.forEach(([id,naam])=>{const v=NIVS.at(-1);if(v&&stof(v.id)===stof(id)&&!LAB.uitlegNiv?.[id]){v.ook.push(id);v.naam+='/'+naam;}else NIVS.push({id,naam,ook:[]});});
+  const laag=zichtbaar(NIVS[0].id).map(l=>l.title),klein=t=>/^[A-ZÀ-Ý][a-zà-ÿ]/.test(t)&&!/^Newton/.test(t)?t[0].toLowerCase()+t.slice(1):t;
+  NIVS.slice(1).forEach(n=>{n.extra=zichtbaar(n.id).map(l=>l.title).filter(t=>!laag.includes(t)).map(t=>klein(t.replace(/ \(plus\)$/,''))).join(', ')||undefined;});
+  NIV=Niveau.start(NIVS,lees('niveau'));
+  $('.nivwrap').hidden=NIVS.length<2;
+  $('#niv').innerHTML=NIVS.map(n=>`<button type="button" data-niv="${n.id}">${esc(n.naam)}</button>`).join('');
+  document.querySelectorAll('#niv button').forEach(b=>b.onclick=()=>{zetNiveau(b.dataset.niv);Niveau.bewaar(NIVS,NIV);stopSpeel();R=null;Q=null;WI=0;W=0;render();});
+  zetNiveau(NIV);
+}
+function zetNiveau(n){NIV=n;bewaar('niveau',n);document.querySelectorAll('#niv button').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.niv===n)));if(NIVS.length>1)Niveau.regel(NIVS,n);}
+const RL=()=>LAB.ROUND_LEN||6,MS=()=>LAB.MASTER||5;
+function renderOefen(){
+  TK=null;
+  if(R&&R.klaar)return renderResultaat();
+  if(Q)return renderVraag();
+  const L=zichtbaar(),laag=new Set(NIVS?zichtbaar(NIVS[0].id).map(l=>l.title):[]),next=L.find(l=>!PROG[l.id]?.mastered)||L.at(-1);
+  toon(LAB.startBeeld());caption(LAB.startCap||LAB.titel,'Kies een onderdeel in het leerpad.');
+  $('#left').innerHTML=`<section class="card"><h2>Leerpad</h2>
+    <p class="hand">Werk van boven naar beneden. Je begint met veel hulp. Gaat het goed, dan wordt de hulp minder. Maak je een fout, dan krijg je weer meer hulp.</p>
+    <ol class="path">${L.map(l=>{const p=PROG[l.id]||{};return `<li class="${p.mastered?'mastered':''} ${l===next?'next':''}">
+      <span class="lvnum">${p.mastered?'✓':L.indexOf(l)+1}</span>
+      <div class="lvtxt"><strong>${esc(l.title)}${laag.has(l.title)?'':nivLabel(n=>opNiv(l,n))}</strong><span class="small">${esc(l.desc)}</span><span class="ex">${esc(l.ex)}</span></div>
+      <div class="lvact"><button type="button" class="btn sec" data-start="${l.id}" aria-label="Start ${esc(l.title)}">Start</button><span class="small">${p.mastered?'beheerst':p.best?`beste: ${p.best} van ${RL()}`:'nog niet gedaan'}</span></div></li>`;}).join('')}</ol>
+    <p class="small">${LAB.leerpadNoot||''} Je voortgang blijft bewaard in deze browser.</p></section>`;
+  $('#left').querySelectorAll('[data-start]').forEach(b=>b.onclick=()=>{R={level:+b.dataset.start,i:0,goed:0,fout:0,hints:0,support:'full',streak:0,res:[]};nieuweVraag();});
+}
+function nieuweVraag(){
+  const L=LAB.LEVELS.find(l=>l.id===R.level),v=L.maak();
+  v.steps.forEach((s,i)=>s.idx=i);
+  Q={...v,steps:R.support==='none'?v.steps.filter(s=>!s.tussen):v.steps,stap:0,fout:false,inv:{},fbs:{},klaar:false,melding:'',tk:null};
+  render();
+}
+// Optionele tabel bij een vraag: {rijen:[[kop, cel, cel…], …]}; lege cel = null (toont '…').
+function vraagTabel(t){return `<table class="vtabel">${t.rijen.map(r=>`<tr><th scope="row">${esc(r[0])}</th>${r.slice(1).map(c=>`<td>${c==null?'…':esc(typeof c==='number'?nl(c):c)}</td>`).join('')}</tr>`).join('')}</table>`;}
+const fase=()=>Q.stap===0?0:Q.steps[Q.stap-1].idx+1;
+function supportDots(){const i=SUPPORT.indexOf(R.support);return `<span class="sup" title="Hoeveel hulp je krijgt">${[0,1,2].map(k=>`<i class="${k<=2-i?'on':''}"></i>`).join('')} ${SUP_LABEL[R.support]}</span>`;}
+function hint(tekst){
+  if(R.support==='none')return '';
+  if(R.support==='medium')return `<div><button class="link hintbtn" type="button" data-hint>Hint</button><p class="hand" hidden>${tekst}</p></div>`;
+  return `<p class="hand">${tekst}</p>`;
+}
+function stapHTML(s,i){
+  const done=i<Q.stap,fb=Q.fbs[i]||{c:'fb',h:''};
+  let h=`<section class="card step ${done?'done':''}"><h3><span class="num">${i+1}</span>${esc(s.t)}</h3>${done?'':hint(esc(s.hint))}`;
+  if(s.type==='keuze')h+=`<div class="choices">${s.opts.map((o,k)=>`<button type="button" class="choice ${done&&o.ok?'ok':''}" data-stap="${i}" data-k="${k}" ${done?'disabled':''}>${esc(o.t)}</button>`).join('')}</div>`;
+  else if(s.type==='teken')h+=`<div class="actions"><button type="button" class="btn" data-tc="${i}" ${done?'disabled':''}>Controleer</button><button type="button" class="btn sec" data-tv="${i}" ${done?'disabled':''}>Doe voor</button></div>`;
+  else h+=`<form data-f="${i}" novalidate><div class="velden">${s.velden.map((v,k)=>`<label class="veld"><span>${esc(v.l)}</span><input id="in${i}_${k}" ${v.tekst?'':'inputmode="decimal"'} autocomplete="off" spellcheck="false" value="${esc(Q.inv[i]?.[k]??'')}" ${done?'disabled':''}>${v.e?`<span class="eenh">${esc(v.e)}</span>`:''}</label>`).join('')}</div>
+      ${s.knoppen&&!done?`<div class="actions toetsen">${s.knoppen.map(t=>`<button type="button" class="chipbtn" data-ins="${esc(t)}" data-stapk="${i}">${esc(t)}</button>`).join('')}</div>`:''}
+      <div class="actions"><button class="btn" ${done?'disabled':''}>Controleer</button><button type="button" class="btn sec" data-voor="${i}" ${done?'disabled':''}>Doe voor</button></div></form>`;
+  h+=`<div class="${fb.c}" id="fb${i}" aria-live="polite">${fb.h}</div>`;
+  if(Q.klaar&&i===Q.steps.length-1)h+=`<div id="nextwrap">${Q.melding}<div class="actions" style="margin-top:10px"><button class="btn" id="verder">${R.i===RL()-1?'Bekijk je resultaat':'Volgende vraag →'}</button></div></div>`;
+  return h+'</section>';
+}
+// Een veld met eigen controle (v.check) leest de tekst zelf; anders verwachten we een getal.
+const pastVeld=(v,inv,w)=>v.check?v.check(inv):(w!=null&&Math.abs(w-v.a)<=(v.tol??0.005));
+function beeldVraag(){
+  const s=Q.steps[Q.stap];
+  if(s&&s.type==='teken'&&!Q.klaar){if(!Q.tk)Q.tk=s.tk.start.slice();TK={get:()=>Q.tk,zet:(k,x,y)=>{Q.tk=[x,y];toon(s.beeld(Q.tk));},stap:s.tk.stap||1};toon(s.beeld(Q.tk));}
+  else{TK=null;toon(Q.scene(fase()));}
+}
+let laatsteVeld=null;
+function renderVraag(focus){
+  const L=LAB.LEVELS.find(l=>l.id===R.level);
+  $('#left').innerHTML=`<div class="qhead"><span>${(zichtbaar().indexOf(L)+1)||LAB.LEVELS.indexOf(L)+1}. ${esc(L.title)} · vraag ${R.i+1} van ${RL()}</span><span class="tag">${esc(Q.tag)}</span>${supportDots()}<span class="grow"></span><button type="button" class="link" id="stop">Stoppen</button></div>
+    <div class="prompt"><div class="ask">${esc(Q.ask)}</div><div class="big">${esc(Q.big)}</div>${Q.tabel?vraagTabel(Q.tabel):''}</div>${Q.steps.map((s,i)=>i<=Q.stap?stapHTML(s,i):'').join('')}`;
+  beeldVraag();caption(esc(Q.cap[0]),esc(Q.cap[1]));
+  $('#score').textContent=R.i||Q.klaar?`${R.goed} van ${R.i+(Q.klaar?1:0)} foutloos`:'';
+  $('#stop').onclick=()=>{R=null;Q=null;TK=null;render();};
+  $('#left').querySelectorAll('[data-hint]').forEach(b=>b.onclick=()=>{b.nextElementSibling.hidden=false;b.remove();R.hints++;});
+  $('#left').querySelectorAll('input').forEach(el=>el.addEventListener('focus',()=>laatsteVeld=el));
+  $('#left').querySelectorAll('[data-ins]').forEach(b=>b.onclick=()=>{const i=b.dataset.stapk,el=(laatsteVeld&&laatsteVeld.id.startsWith('in'+i+'_'))?laatsteVeld:$(`#in${i}_0`);
+    const p=el.selectionStart??el.value.length;el.value=el.value.slice(0,p)+b.dataset.ins+el.value.slice(el.selectionEnd??p);el.focus();el.setSelectionRange(p+b.dataset.ins.length,p+b.dataset.ins.length);});
+  $('#left').querySelectorAll('.choice').forEach(b=>b.onclick=()=>{
+    const i=+b.dataset.stap,o=Q.steps[i].opts[+b.dataset.k];
+    if(o.ok){Q.fbs[i]={c:'fb good',h:`<b>Goed!</b> ${esc(Q.steps[i].uit||o.t)}`};verder(i);}
+    else{b.classList.add('no');b.disabled=true;Q.fout=true;const fb=$('#fb'+i);fb.className='fb bad';fb.innerHTML=`<b>Niet goed.</b> ${esc(o.f||'')} Kies opnieuw.`;}
+  });
+  $('#left').querySelectorAll('form[data-f]').forEach(f=>f.addEventListener('submit',e=>{e.preventDefault();
+    const i=+f.dataset.f,s=Q.steps[i],fb=$('#fb'+i),inv=s.velden.map((_,k)=>$(`#in${i}_${k}`).value),w=inv.map(getal);
+    Q.inv[i]=inv;
+    if(s.velden.some((v,k)=>v.check?!inv[k].trim():w[k]==null)){fb.className='fb hint';fb.textContent=s.velden.some(v=>v.check)?'Vul overal iets in.':(s.velden.length>1?'Vul overal een getal in.':'Vul een getal in.');return;}
+    let mis;
+    if(s.paar){const a=s.velden.map(v=>v.a).sort((x,y)=>x-y),b=w.slice().sort((x,y)=>x-y);mis=a.every((x,k)=>Math.abs(b[k]-x)<=(s.velden[k].tol??0.005))?-1:0;}
+    else mis=s.velden.findIndex((v,k)=>!pastVeld(v,inv[k],w[k]));
+    if(mis<0){Q.fbs[i]={c:'fb good',h:`<b>Goed!</b> ${esc(s.uit)}`};verder(i);return;}
+    Q.fout=true;
+    const d=(s.diagFn&&s.diagFn(w,inv))||(s.velden.length===1&&w[0]!=null&&((s.diag||[]).find(x=>Math.abs(w[0]-x[0])<=(x[2]??0.005))||[])[1]);
+    fb.className='fb bad';fb.innerHTML=`<b>Niet goed.</b> ${esc(d||((s.velden.length>1&&!s.paar?`Kijk nog eens naar: ${s.velden[mis].l}. `:'')+(s.tip||s.hint||'')))} Probeer het nog eens.`;
+    $(`#in${i}_${mis}`).focus();
+  }));
+  $('#left').querySelectorAll('[data-voor]').forEach(b=>b.onclick=()=>{const i=+b.dataset.voor,s=Q.steps[i];
+    Q.fout=true;Q.inv[i]=s.velden.map(v=>v.toon??nl(v.a));Q.fbs[i]={c:'fb info',h:`<b>Zo doe je het.</b> ${esc(s.uit)}`};verder(i);});
+  $('#left').querySelectorAll('[data-tc]').forEach(b=>b.onclick=()=>{const i=+b.dataset.tc,s=Q.steps[i],fb=$('#fb'+i);
+    if(Math.abs(Q.tk[0]-s.tk.doel[0])<1e-9&&Math.abs(Q.tk[1]-s.tk.doel[1])<1e-9){Q.fbs[i]={c:'fb good',h:`<b>Goed!</b> ${esc(s.uit)}`};verder(i);return;}
+    Q.fout=true;fb.className='fb bad';fb.innerHTML=`<b>Niet goed.</b> ${esc(s.fout(Q.tk))} Probeer het nog eens.`;});
+  $('#left').querySelectorAll('[data-tv]').forEach(b=>b.onclick=()=>{const i=+b.dataset.tv,s=Q.steps[i];
+    Q.fout=true;Q.tk=s.tk.doel.slice();Q.fbs[i]={c:'fb info',h:`<b>Zo doe je het.</b> ${esc(s.uit)}`};verder(i);});
+  if($('#verder')){$('#verder').onclick=()=>{R.i++;if(R.i>=RL()){R.klaar=true;Q=null;TK=null;bewaarRonde();render();}else nieuweVraag();};}
+  if(focus){const el=Q.klaar?$('#verder'):$('#left').querySelector('section.step:not(.done) input, section.step:not(.done) .choice, section.step:not(.done) [data-tc]');el?.focus();}
+}
+function verder(i){
+  Q.stap=i+1;
+  if(Q.stap>=Q.steps.length){Q.klaar=true;const schoon=!Q.fout;R.res.push({ok:schoon,t:Q.res});schoon?R.goed++:R.fout++;Q.melding=adapt(schoon);}
+  renderVraag(true);
+}
+function adapt(schoon){
+  const i=SUPPORT.indexOf(R.support);
+  if(schoon){R.streak++;const nodig=R.support==='full'?2:3;if(i<2&&R.streak>=nodig){R.support=SUPPORT[i+1];R.streak=0;return `<div class="fb good">Goed bezig! Bij de volgende vraag krijg je minder hulp: <b>${SUP_LABEL[R.support]}</b>.</div>`;}}
+  else{R.streak=0;if(i>0){R.support=SUPPORT[i-1];return `<div class="fb info">Bij de volgende vraag krijg je weer meer hulp: <b>${SUP_LABEL[R.support]}</b>.</div>`;}}
+  return '';
+}
+function bewaarRonde(){const p=PROG[R.level]||{};p.best=Math.max(p.best||0,R.goed);if(R.goed>=MS())p.mastered=true;PROG[R.level]=p;bewaar('voortgang',PROG);}
+function renderResultaat(){
+  $('#score').textContent='';
+  toon(LAB.startBeeld());caption('Klaar met deze ronde','Bekijk links je resultaat.');
+  $('#left').innerHTML=`<section class="card"><h2>Resultaat</h2>
+    <div class="sumgrid"><div><b>${R.goed}</b>goed</div><div><b>${R.fout}</b>met een fout</div><div><b>${R.hints}</b>hints</div></div>
+    ${R.goed>=MS()?`<div class="fb good"><b>Onderdeel beheerst.</b> Ga verder met het volgende onderdeel.</div>`:`<div class="fb bad"><b>Nog niet gehaald:</b> je hebt ${MS()} van de ${RL()} vragen foutloos nodig. Oefen dit onderdeel nog een keer.</div>`}
+    <ul class="reslist">${R.res.map(r=>`<li><span class="mk ${r.ok?'ok':'no'}">${r.ok?'✓':'✗'}</span>${esc(r.t)}</li>`).join('')}</ul>
+    <div class="actions"><button class="btn" id="terug">Naar het leerpad</button></div></section>`;
+  $('#terug').onclick=()=>{R=null;render();};
+}
+
+/* ---------- Vrij proberen: hulpjes voor het lab ---------- */
+function schuif(k,naam,min,max,stap,w){return `<label class="schuif"><b>${naam}</b><input type="range" id="s_${k}" min="${min}" max="${max}" step="${stap}" value="${w}" aria-label="${esc(naam)}"><output id="o_${k}">${nl(w)}</output></label>`;}
+function vrijKop(info,zin){return `<div class="kop"><h2>Vrij proberen</h2><details class="info"><summary aria-label="Hoe werkt het?"><span aria-hidden="true">?</span></summary><div>${info}</div></details></div>
+    <p>Hier zijn geen opgaven en geen score. ${zin}</p>`;}
+
+/* ---------- Uitleg: stap voor stap ---------- */
+let WI=0,W=0,speel=null;
+function stopSpeel(){if(speel){clearTimeout(speel);speel=null;}}
+/* Hulpknoppen onder een stap (gedeeld/uitleghulp.js): alleen in labs met LAB.HULP en een `id` per stap. */
+const HULP_AAN=()=>!!(LAB.HULP&&window.UitlegHulp);
+function gaNaarStap(id){const w=LAB.WALKS.flatMap(x=>x.s).find(y=>y.id===id);if(w&&!stapOp(w,NIV))zetNiveau(NIVS.find(n=>stapOp(w,n.id)).id);
+  walks().forEach((x,i)=>x.s.forEach((y,j)=>{if(y.id===id){stopSpeel();WI=i;W=j;renderUitleg();}}));}
+function renderUitleg(){
+  TK=null;
+  const WALKS=walks(),wk=WALKS[WI],w=wk.s[W];
+  toon(w.sc());caption(`${wk.n}: ${w.t}`,'Het beeld loopt mee met de stappen.');
+  $('#left').innerHTML=`<section class="card walk"><h2>Stap voor stap</h2>
+    <div class="wex" role="group" aria-label="Kies een onderwerp">${WALKS.map((x,i)=>`<button type="button" class="chipbtn" data-wi="${i}" aria-pressed="${i===WI}">${x.n}</button>`).join('')}</div>
+    <div class="wprog">Stap ${W+1} van ${wk.s.length}<span class="wdots">${wk.s.map((_,i)=>`<button type="button" aria-label="Stap ${i+1}" class="${i<W?'done':''} ${i===W?'on':''}" data-w="${i}"></button>`).join('')}</span></div>
+    <div class="wstep" aria-live="polite"><h3>${W+1}. ${w.t}${nivLabel(n=>stapOp(w,n))}</h3><p>${w.p}</p></div>
+    ${HULP_AAN()?UitlegHulp.html(w.id,LAB.HULP,{titel:w.t,laatste:WI===WALKS.length-1&&W===wk.s.length-1}):''}
+    <div class="actions"><button type="button" class="btn sec" id="wvor" ${W===0?'disabled':''}>← Vorige</button><button type="button" class="btn" id="wvol" ${W===wk.s.length-1?'disabled':''}>Volgende →</button><button type="button" class="btn sec" id="wspeel">${speel?'Pauzeren':'▶ Speel alles af'}</button></div></section>
+    <section class="card uitleg"><div class="kop"><h2>Dit leer je</h2>
+      <details class="info"><summary aria-label="${esc(LAB.uitlegInfo[0])}"><span aria-hidden="true">?</span></summary><div><p>${LAB.uitlegInfo[1]}</p></div></details></div>
+      <ul class="doelen">${LAB.doelen.map(d=>`<li>${d}</li>`).join('')}</ul></section>
+    <section class="card uitleg"><h2>Op een rij</h2>${LAB.opRij}</section>`;
+  const ga=i=>{stopSpeel();W=i;renderUitleg();};
+  $('#wvor').onclick=()=>ga(W-1);$('#wvol').onclick=()=>ga(W+1);
+  $('#left').querySelectorAll('[data-w]').forEach(b=>b.onclick=()=>ga(+b.dataset.w));
+  $('#left').querySelectorAll('[data-wi]').forEach(b=>b.onclick=()=>{stopSpeel();WI=+b.dataset.wi;W=0;renderUitleg();});
+  $('#wspeel').onclick=()=>{
+    if(speel){stopSpeel();renderUitleg();$('#wspeel').focus();return;}
+    if(W===wk.s.length-1)W=0;
+    const door=()=>{speel=setTimeout(()=>{if(W<walks()[WI].s.length-1){W++;door();renderUitleg();}else{speel=null;renderUitleg();}},5000);};
+    door();renderUitleg();$('#wspeel').focus();};
+  if(HULP_AAN())UitlegHulp.koppel({gaNaar:gaNaarStap});
+}
+document.addEventListener('keydown',e=>{if(TAB!=='uitleg'||e.target.closest('input,select,textarea,nav.tabs'))return;
+  if(e.key==='ArrowRight'&&W<walks()[WI].s.length-1){$('#wvol').click();$('#wvol').focus();}
+  if(e.key==='ArrowLeft'&&W>0){$('#wvor').click();$('#wvor').focus();}});
+
+function start(){PROG=lees('voortgang',{});
+  maakNiveaus();
+  const hervat=HULP_AAN()?UitlegHulp.hervat():null;
+  zetTab(hervat?'uitleg':TAB);if(hervat)gaNaarStap(hervat);}
+/* ---------- Kansverdelingen ---------- */
+/* Gedeeld door de labs over kans en statistiek: rekenkern en tekenhulp. Tekent met uitlegbeeld.js (WisBeeld) op een vel van 360 breed,
+   zodat het grote beeld en de animaties onder de hulpknoppen er hetzelfde uitzien. Zet in meta.json "scripts": ["uitlegbeeld.js"]. */
+const KB=(()=>{
+  const {T,L,V,R,C,lijnpad,boog,rij,INKT,BRUIN,VAK}=globalThis.WisBeeld,GRIJS='#8a94a6',ROOD='#c2410c';
+  /* ---------- rekenen ---------- */
+  const fac=n=>{let u=1;for(let i=2;i<=n;i++)u*=i;return u;};
+  const nPr=(n,k)=>{let u=1;for(let i=0;i<k;i++)u*=n-i;return u;};
+  const nCr=(n,k)=>{if(k<0||k>n)return 0;let u=1;for(let i=1;i<=k;i++)u=u*(n-k+i)/i;return Math.round(u);};
+  const kd=(x,d=3)=>(Math.abs(x)<.5*10**-d?0:x).toFixed(d).replace('.',',').replace('-','−');
+  const rond=(x,d=3)=>Math.round((x+Number.EPSILON)*10**d)/10**d;
+  const SUPS='⁰¹²³⁴⁵⁶⁷⁸⁹',SUBS='₀₁₂₃₄₅₆₇₈₉',sup=n=>String(n).replace('-','⁻').replace(/\d/g,d=>SUPS[d]),sub=n=>String(n).replace(/\d/g,d=>SUBS[d]);
+  /* Een invoerveld voor een kans: afgerond op d decimalen; een breuk of een nauwkeuriger antwoord mag ook. */
+  const kans=(l,a,d=3)=>({l,a,tol:.5001*10**-d+1e-9,toon:kd(a,d)});
+  /* Veelgemaakte fout bij kansen: een percentage of een getal buiten 0 tot 1. */
+  const kansDiag=(a,extra)=>w=>{const x=w[0];if(x==null)return null;if(Math.abs(x-100*a)<.06)return 'Geef de kans als getal tussen 0 en 1, niet als percentage.';if(x>1)return 'Een kans is nooit groter dan 1.';if(x<0)return 'Een kans is nooit negatief.';return (extra||[]).reduce((u,[g,t])=>u||(Math.abs(x-g)<.0011?t:null),null);};
+  /* ---------- tekenen ---------- */
+  const beeld=(svg,alt,h=300)=>({svg,alt,vb:`0 0 360 ${h}`});
+  const tekst=(regels,y=120,o={})=>[].concat(regels).map((t,i)=>T(180,y+i*30,t,{m:20,...o})).join('');
+  /* Vakjes met het aantal keuzes: 5 × 4 × 3. toon = hoeveel er al ingevuld zijn. */
+  function vakjes(a,{y=60,toon=a.length,onder,k=1,m=22}={}){const n=a.length,b=Math.min(54,300/n-14),st=b+16,x0=180-(n*st-16)/2;
+    return a.map((g,i)=>R(x0+i*st,y,b,50,{k:i<toon?k:0})+T(x0+i*st+b/2,y+33,i<toon?g:'?',{m:String(g).length>2?16:m})+(i<n-1?T(x0+i*st+b+8,y+32,'×',{m:18}):'')+(onder?T(x0+i*st+b/2,y+70,onder[i]??'',{m:14,k:BRUIN}):'')).join('');}
+  /* Gekleurde ballen met een letter. lijst: [[letter, kleur], …] */
+  const bal=(x,y,t,k,r=13,o)=>C(x,y,r,{k,o})+T(x,y+5,t,{m:14,o});
+  function vaas(groepen,{x=70,y=40,b=220,per=8,r=11}={}){const l=groepen.flatMap(([n,k,t])=>Array.from({length:n},()=>[t,k])),rijen=Math.ceil(l.length/per),h=rijen*(2*r+6)+26;
+    return `<path d="M${x} ${y}v${h-14}q0 14 14 14h${b-28}q14 0 14 -14v${-(h-14)}" fill="#f7f9fd" stroke="${INKT}" stroke-width="3"/>`+l.map(([t,k],i)=>{const c=i%per,q=Math.floor(i/per);return bal(x+b/2+(c-(Math.min(per,l.length-q*per)-1)/2)*Math.min(2*r+4,(b-2*r-12)/(per-1)),y+h-10-r-q*(2*r+6),t,k,r);}).join('');}
+  /* Rooster met kortste routes van linksonder naar rechtsboven. getal(i,j) geeft tekst of null; route is een tekst als 'RROOR'. */
+  function rooster(b,h,{getal=()=>null,route='',u=Math.min(52,280/b,190/h),y=34,hl=()=>null}={}){const x0=180-b*u/2,Y=j=>y+(h-j)*u,X=i=>x0+i*u;let i=0,j=0;const p=[[X(0),Y(0)]];for(const s of route){s==='R'?i++:j++;p.push([X(i),Y(j)]);}
+    return rij(b+1,q=>L(X(q),Y(0),X(q),Y(h),{k:GRIJS,d:1.5}))+rij(h+1,q=>L(X(0),Y(q),X(b),Y(q),{k:GRIJS,d:1.5}))+(route?lijnpad(p,{k:ROOD,d:5}):'')
+      +rij(b+1,q=>rij(h+1,w=>{const t=getal(q,w),k=hl(q,w);return t==null?'':C(X(q),Y(w),u<40?13:15,{k:k||'licht',d:1.5})+T(X(q),Y(w)+5,t,{m:String(t).length>2?14:15});}))+(getal(0,0)==null?C(X(0),Y(0),6,{k:VAK}):'')+(getal(b,h)==null?C(X(b),Y(h),6,{k:ROOD}):'')+T(X(0)-6,Y(0)+28,'start',{m:14})+T(X(b)+4,Y(h)-19,'eind',{m:14});}
+  /* Driehoek van Pascal tot en met rij n. toon(r,k) → getal of null, hl(r,k) → kleur. */
+  function pascal(n,{toon=(r,k)=>nCr(r,k),hl=()=>null,y=24,dy=32,dx=42,rand=true}={}){const X=(r,k)=>180+(k-r/2)*dx+(rand?10:0);
+    return rij(n+1,r=>(rand?T(16,y+r*dy+5,r,{m:14,k:BRUIN}):'')+rij(r+1,k=>{const t=toon(r,k),c=hl(r,k);return (c?C(X(r,k),y+r*dy,15,{k:c}):'')+(t==null?'':T(X(r,k),y+r*dy+5,t,{m:15}));}));}
+  /* Tabel op het vel. rijen: arrays met tekst; hl: {'r,k': kleur}. De eerste rij en kolom zijn koppen. */
+  function tabel(rijen,{y=30,h=40,hl={},b0=100,m=16}={}){const n=rijen[0].length,b=(344-b0)/(n-1),X=k=>8+(k?b0+(k-1)*b:0),B=k=>k?b:b0;
+    return rijen.map((r,i)=>r.map((c,k)=>R(X(k),y+i*h,B(k),h,{k:hl[i+','+k]??(i&&k?0:'licht'),d:1.2})+(c==null?'':T(X(k)+B(k)/2,y+i*h+h/2+6,c,{m:i&&k?m:14}))).join('')).join('');}
+  /* Venndiagram. t: teksten voor de vier gebieden; hl: 'A','B','en','of','A-','B-','niet' */
+  function venn({a,ab,b,buiten,A='A',B='B',hl='',y=0,kl=2}){const cy=138+y,h=63.7,lens=`M180 ${cy-h}A78 78 0 0 1 180 ${cy+h}A78 78 0 0 1 180 ${cy-h}`,links=`M180 ${cy-h}A78 78 0 1 0 180 ${cy+h}A78 78 0 0 1 180 ${cy-h}`,rechts=`M180 ${cy-h}A78 78 0 1 1 180 ${cy+h}A78 78 0 0 0 180 ${cy-h}`;
+    const F=(d,aan)=>`<path d="${d}" fill="${aan?globalThis.WisBeeld.KLEUR[kl]:'#fff'}" stroke="${INKT}" stroke-width="2"/>`,heeft=(...x)=>x.includes(hl);
+    return R(14,30+y,332,212,{k:heeft('niet')?kl:'#f7f9fd'})+F(links,heeft('A','of','A-'))+F(rechts,heeft('B','of','B-'))+F(lens,heeft('A','B','of','en'))
+      +T(76,50+y,A,{m:15,k:VAK})+T(284,50+y,B,{m:15,k:BRUIN})+T(108,cy+7,a??'?',{m:20})+T(180,cy+7,ab??'?',{m:20})+T(252,cy+7,b??'?',{m:20})+T(326,232+y,buiten??'?',{m:18,a:'end'});}
+  /* Kansboom met twee lagen. t1: [[naam, bij de tak]], t2: per tak [[naam, bij de tak, uitkomst achteraan]] */
+  function boom(wortel,t1,t2,{hl=[],y=20,h=250}={}){const n=t2.reduce((s,x)=>s+x.length,0),st=h/n,xa=26,xb=138,xc=252;let i=0,uit='';const y0=y+h/2;
+    t1.forEach(([naam,p],q)=>{const e=t2[q].length,ym=y+(i+e/2)*st,aan=hl.some(z=>z[0]===q);uit+=L(xa+28,y0,xb-28,ym,{k:aan?ROOD:GRIJS,d:aan?4:2})+T((xa+xb)/2+2,(y0+ym)/2+(ym<y0?-10:18),p??'?',{m:15,k:BRUIN});
+      t2[q].forEach(([nm,p2,u],w)=>{const yk=y+(i+.5)*st,a=hl.some(z=>z[0]===q&&(z[1]===undefined||z[1]===w));uit+=L(xb+28,ym,xc-22,yk,{k:a?ROOD:GRIJS,d:a?4:2})+T((xb+xc)/2+2,(ym+yk)/2+(yk<ym?-7:17),p2??'?',{m:14,k:BRUIN})+R(xc-24,yk-14,48,28,{k:a?2:0,d:1.5})+T(xc,yk+5,nm,{m:14})+(u!=null?T(xc+30,yk+6,u,{m:15,a:'start',k:a?ROOD:INKT}):'');i++;});
+      uit+=R(xb-29,ym-14,58,28,{k:aan?2:'licht',d:1.5})+T(xb,ym+5,naam,{m:14});});
+    return uit+R(2,y0-15,52,30,{k:'licht',d:1.5})+T(28,y0+5,wortel,{m:14});}
+  return {T,L,V,R,C,lijnpad,boog,rij,INKT,BRUIN,VAK,GRIJS,ROOD,fac,nPr,nCr,kd,rond,sup,sub,kans,kansDiag,beeld,tekst,vakjes,bal,vaas,rooster,pascal,tabel,venn,boom};
+})();
+/* Kansverdelingen voor de labs Kansverdelingen en Steekproef en toetsen: rekenkern en grafieken. Zet in meta.json na "kans" in "delen". */
+const VD=(()=>{
+  const {T,L,R,V,C,lijnpad,INKT,BRUIN,VAK,GRIJS,ROOD,nCr}=KB;
+  /* ---------- rekenen ---------- */
+  const dicht=z=>Math.exp(-z*z/2)/Math.sqrt(2*Math.PI);
+  const phi=z=>{if(z>8)return 1;if(z<-8)return 0;let t=z,s=z;for(let i=3;i<400&&Math.abs(t)>1e-17;i+=2){t*=z*z/i;s+=t;}return .5+s*dicht(z);};
+  const omkeer=(f,p,a,b)=>{for(let i=0;i<200;i++){const m=(a+b)/2;f(m)<p?a=m:b=m;}return (a+b)/2;};
+  const phiInv=p=>omkeer(phi,p,-8,8),norm=(l,r,mu,sd)=>(r===Infinity?1:phi((r-mu)/sd))-(l===-Infinity?0:phi((l-mu)/sd));
+  const bin=(n,p,k)=>k<0||k>n?0:nCr(n,k)*p**k*(1-p)**(n-k),som=(f,a,b)=>{let s=0;for(let k=a;k<=b;k++)s+=f(k);return s;},binCum=(n,p,k)=>som(i=>bin(n,p,i),0,Math.min(k,n));
+  const pois=(l,k)=>{if(k<0)return 0;let u=Math.exp(-l);for(let i=1;i<=k;i++)u*=l/i;return u;},poisCum=(l,k)=>som(i=>pois(l,i),0,k);
+  const lnGamma=x=>{let s=0;while(x<8){s-=Math.log(x);x++;}return s+(x-.5)*Math.log(x)-x+.5*Math.log(2*Math.PI)+1/(12*x)-1/(360*x**3)+1/(1260*x**5);};
+  /* Chi-kwadraat: P(X ≤ x) met de reeks van de onvolledige gammafunctie. */
+  const chi=(x,v)=>{if(x<=0)return 0;const a=v/2,z=x/2;let t=1/a,s=t;for(let i=1;i<600&&t>1e-17*s;i++){t*=z/(a+i);s+=t;}return Math.min(1,s*Math.exp(-z+a*Math.log(z)-lnGamma(a)));};
+  const chiDicht=(x,v)=>x<=0?0:Math.exp((v/2-1)*Math.log(x)-x/2-v/2*Math.log(2)-lnGamma(v/2)),chiInv=(p,v)=>omkeer(x=>chi(x,v),p,0,400);
+  const tDicht=(t,v)=>Math.exp(lnGamma((v+1)/2)-lnGamma(v/2)-.5*Math.log(v*Math.PI)-(v+1)/2*Math.log(1+t*t/v));
+  const student=(t,v)=>{const n=400,h=Math.abs(t)/n;let s=tDicht(0,v)+tDicht(Math.abs(t),v);for(let i=1;i<n;i++)s+=(i%2?4:2)*tDicht(i*h,v);s*=h/3;return t<0?.5-s:.5+s;},tInv=(p,v)=>omkeer(t=>student(t,v),p,-60,60);
+  /* ---------- tekenen: vak van 300 bij h op het vel van 360 ---------- */
+  const l=34,w=310;
+  /* Staafdiagram. f(k) = kans; hl(k) = kleur of null; kromme: [mu, sd] tekent de klokvorm erbij; lijn: [[x, tekst], …] */
+  function staven({f,van=0,tot,hl=()=>null,kromme,lijn=[],b=24,h=190,xnaam='k',getal=false,max}){
+    const n=tot-van+1,st=w/n,X=k=>l+(k-van+.5)*st,ks=Array.from({length:n},(_,i)=>van+i),mx=max||Math.max(...ks.map(f),1e-9)*1.08,Y=p=>b+h*(1-p/mx),elk=Math.ceil(n/12);
+    return ks.map(k=>f(k)/mx*h<.3?'':R(X(k)-st*.42,Y(f(k)),st*.84,b+h-Y(f(k)),{k:hl(k)??1,d:st<10?.8:1.4})).join('')+(kromme?lijnpad(Array.from({length:91},(_,i)=>{const x=van-.5+n*i/90;return [X(x),Y(dicht((x-kromme[0])/kromme[1])/kromme[1])];}),{k:ROOD,d:3}):'')
+      +L(l-4,b+h,l+w+4,b+h,{d:2.5})+ks.filter(k=>(k-van)%elk===0).map(k=>T(X(k),b+h+18,k,{m:14})).join('')+(getal?ks.map(k=>T(X(k),Y(f(k))-6,KB.kd(f(k),2),{m:14})).join(''):'')+T(l+w+2,b+h+36,xnaam,{m:14,a:'end',k:BRUIN})
+      +lijn.map(([x,t])=>L(X(x),b-6,X(x),b+h,{k:ROOD,s:1,d:2.5})+T(X(x)+6,b+4,t,{m:14,k:ROOD,a:'start'})).join('');}
+  /* Klokvorm (of een andere dichtheid g). vlak: [[van, tot, kleur], …] in echte waarden; merk: [[x, tekst], …] onder de as. */
+  function klok({mu=0,sd=1,a=-3.6,z=3.6,vlak=[],merk=[],b=20,h=170,g,x0,x1,lijn=[],tweede,mx}){
+    const lo=x0??mu+a*sd,hi=x1??mu+z*sd,f=g||(x=>dicht((x-mu)/sd)/sd),X=x=>l+w*(x-lo)/(hi-lo),pt=(p,q,n=80)=>Array.from({length:n+1},(_,i)=>p+(q-p)*i/n),top=mx||Math.max(...pt(lo,hi,160).map(x=>Math.min(f(x),1e6)))*1.06,Y=y=>b+h*(1-Math.min(y,top)/top),kl=x=>Math.max(lo,Math.min(hi,x));
+    return vlak.map(([p,q,k=2])=>{const u=kl(p),v=kl(q);return v-u<1e-9?'':V([[X(u),b+h],...pt(u,v).map(x=>[X(x),Y(f(x))]),[X(v),b+h]],{k,r:false});}).join('')+(tweede?lijnpad(pt(lo,hi,160).map(x=>[X(x),Y(tweede(x))]),{k:ROOD,d:3,s:1}):'')+lijnpad(pt(lo,hi,240).filter(x=>f(x)>0&&f(x)<=top).map(x=>[X(x),Y(f(x))]),{k:VAK,d:3.5})+L(l-4,b+h,l+w+4,b+h,{d:2.5})
+      +merk.map(([x,t,k,dy=0])=>L(X(x),b+h-5,X(x),b+h+6,{d:2})+T(X(x),b+h+23+dy,t,{m:14,k:k||INKT})).join('')+lijn.map(([x,t])=>L(X(x),b-4,X(x),b+h,{k:ROOD,s:1,d:2.5})+(t?T(X(x)+(X(x)>250?-6:6),b+8,t,{m:14,k:ROOD,a:X(x)>250?'end':'start'}):'')).join('');}
+  return {dicht,phi,phiInv,norm,bin,binCum,pois,poisCum,chi,chiDicht,chiInv,tDicht,student,tInv,som,staven,klok};
+})();
+/* Kansverdelingen — hulpteksten bij de uitlegstappen, met animaties (regels in LABSTIJL.md §7a).
+   Sleutel = de vaste stap-ID uit WALKS in lab.js. Tekenhulp: site/wiskunde/uitlegbeeld.js. */
+const VERDANIM=(()=>{
+  const {zet,T,L,R,C,V,lijnpad,pijl,mens,rij,klem,VAK,BRUIN}=globalThis.WisBeeld,ROOD='#c2410c',GRIJS='#8a94a6',uit={};
+  /* Een getal dat pas in een latere scène genoemd wordt, begint op 0. */
+  const maak=o=>{const n={};o.scenes.forEach(([,g])=>Object.keys(g).forEach(k=>{n[k]??=0;}));o.scenes[0][1]={...n,...o.scenes[0][1]};return globalThis.WisBeeld.maak(o);};
+  const tus=(a,b,u)=>a+(b-a)*u,kg=(v,d=1)=>v.toFixed(d).replace('.',','),klokf=z=>Math.exp(-z*z/2);
+  /* Klokvorm met top op x = m, breedte s (px per σ) en hoogte h, op grondlijn y; vlak van z = p tot q. */
+  const klok=(m,s,h,y,p,q,k=2)=>{const pt=(a,b,n)=>Array.from({length:n+1},(_,i)=>{const z=a+(b-a)*i/n;return [m+z*s,y-h*klokf(z)];});return (q-p>.01?V([[m+p*s,y],...pt(p,q,40),[m+q*s,y]],{k,r:false}):'')+lijnpad(pt(-3.3,3.3,80),{d:3.5});};
+
+  /* Balans: kansen als gewichten op een plank; de steun staat bij de verwachtingswaarde. */
+  uit.balans=[.4,.3,.2,.1].reduce((s,p,i)=>s+i*p,0);
+  zet('vd-balans',maak({naam:'Kansen als gewichten op een wip; de steun zoekt het evenwicht',hoog:206,scenes:[
+    ['Leg de kansen als blokken op een plank, bij 0, 1, 2 en 3. Een grotere kans is een hogere stapel.',{s:2,k:0}],
+    ['Zet de steun bij 2. Links ligt dan te veel gewicht: de plank kantelt.',{s:2,k:-1}],
+    ['Schuif de steun naar links, naar 1. Nu is de plank in evenwicht.',{s:1,k:0}],
+    ['Dat evenwichtspunt is de verwachtingswaarde: E(X) = 1.',{s:1,k:0,e:1}]],
+  teken:s=>{const X=v=>75+70*v,px=X(s.s),py=140,h=s.k*8*Math.PI/180,dr=(x,y)=>[px+(x-px)*Math.cos(h)-(y-py)*Math.sin(h),py+(x-px)*Math.sin(h)+(y-py)*Math.cos(h)],blok=(x,y,b,g,k)=>V([dr(x,y),dr(x+b,y),dr(x+b,y+g),dr(x,y+g)],{k,d:1.6});
+    return [4,3,2,1].map((n,i)=>rij(n,j=>blok(X(i)-20,py-6-24*(j+1),40,24,1))).join('')+blok(40,py-6,280,8,'licht')+V([[px,py+4],[px-16,py+34],[px+16,py+34]],{k:2})+rij(4,i=>{const [x,y]=dr(X(i),py+22);return Math.abs(x-px)<18?'':T(x,y,i,{m:15});})+T(180,200,s.e>.5?'E(X) = 1':`steun bij ${kg(s.s)}`,{m:17,k:s.e>.5?VAK:BRUIN});}}));
+
+  /* Honderd loten: de pot gaat eerlijk terug. */
+  uit.pot=[100*2,50+10*5];
+  zet('vd-pot',maak({naam:'Van 200 euro inleg gaat 100 euro als prijs terug',hoog:206,scenes:[
+    ['Alle 100 loten worden verkocht voor € 2. In de pot zit € 200: tien stapels van € 20.',{n:0}],
+    ['Eén prijs van € 50 en tien van € 5: samen gaat er € 100 terug. De helft van de stapels.',{n:1}],
+    ['De andere € 100 houdt de loterij. Verdeeld over 100 loten is dat € 1 verlies per lot.',{n:1,v:1}]],
+  teken:s=>rij(10,i=>{const t=i<5,x=44+30*i,y=70+(t?0:0),nx=t?tus(x,36+26*i,s.n):tus(x,216+26*(i-5),s.n),ny=tus(y,96,s.n);return rij(4,j=>R(nx-11,ny-j*10,22,9,{k:t&&s.n>.5?2:1,d:1.2}));})+(s.n>.5?T(88,136,'prijzen: € 100',{m:16,k:ROOD})+T(268,136,'loterij: € 100',{m:16,k:VAK}):T(180,130,'pot: € 200',{m:18,k:VAK}))+T(180,186,s.v>.5?'€ 100 : 100 loten = € 1 per lot':'',{m:17,k:BRUIN})}));
+
+  /* Afstanden tot het gemiddelde worden vierkanten; het gemiddelde vierkant geeft σ. */
+  uit.vierkant=[-2,0,0,2].map(v=>v*v).reduce((a,b)=>a+b)/4;
+  zet('vd-vierkant',maak({naam:'Afwijkingen van het gemiddelde worden vierkanten',hoog:210,scenes:[
+    ['Vier even waarschijnlijke waarden: 3, 4, 6 en 7. Het gemiddelde is 5.',{a:0}],
+    ['De afwijkingen zijn −2, −1, 1 en 2. Tel je die op, dan krijg je 0. Daar heb je niets aan.',{a:1}],
+    ['Maak van elke afwijking een vierkant. De oppervlaktes zijn 4, 1, 1 en 4: nooit negatief.',{a:1,v:1}],
+    ['Het gemiddelde vierkant is 10 : 4 = 2,5. Dat is de variantie. De zijde ervan is σ ≈ 1,58.',{a:1,v:1,g:1}]],
+  teken:s=>{const X=v=>180+38*(v-5),y=128;return L(60,y,300,y)+rij(5,i=>L(X(3+i),y-4,X(3+i),y+4,{d:2})+T(X(3+i),y+22,3+i,{m:15}))+L(180,24,180,y,{k:ROOD,s:1,d:2.5})+[[3,0],[7,0],[4,1],[6,1]].map(([v,laag])=>{const z=38*Math.abs(v-5),x=Math.min(X(v),180);return (s.v>0?R(x,y-z,z,z,{k:laag?2:1,o:s.v*.9}):'')+(s.a>0?L(X(v),y-(laag?6:14),180,y-(laag?6:14),{k:BRUIN,d:3,o:s.a*(1-s.v)}):'')+C(X(v),y,6,{k:3});}).join('')+(s.v>.5?T(142,68,'4',{m:16})+T(218,68,'4',{m:16}):'')+T(180,182,s.g>.5?'gemiddeld 2,5 · zijde ≈ 1,58':s.v>.5?'4 + 1 + 1 + 4 = 10':s.a>.5?'−2 − 1 + 1 + 2 = 0':'gemiddelde 5',{m:17,k:VAK});}}));
+
+  /* Twee appels: te zwaar en te licht vallen weg; de pijlen staan haaks. */
+  uit.haaks=[3,4,Math.hypot(3,4)];
+  zet('vd-haaks',maak({naam:'Twee standaardafwijkingen als zijden van een rechthoekige driehoek',hoog:210,scenes:[
+    ['De ene appel is te zwaar, de andere juist te licht. Zulke afwijkingen vallen deels tegen elkaar weg.',{n:0}],
+    ['Daarom leg je twee standaardafwijkingen niet achter elkaar, maar haaks op elkaar. Hier 3 en 4.',{n:1}],
+    ['De schuine zijde is de standaardafwijking van de som: √(9 + 16) = 5, en niet 7.',{n:2}]],
+  teken:s=>{const app=(x,y,t)=>C(x,y,24,{k:3})+L(x,y-24,x+5,y-34,{d:3})+T(x,y+6,t,{m:16});if(s.n<.5)return app(110,90,'+8')+app(250,90,'−6')+T(180,97,'+',{m:26})+T(180,160,'samen maar +2 gram',{m:17,k:VAK})+T(110,140,'te zwaar',{m:14,k:BRUIN})+T(250,140,'te licht',{m:14,k:BRUIN});
+    const u=34,x=100,y=162;return L(x,y,x+4*u,y,{k:VAK,d:6})+L(x+4*u,y,x+4*u,y-3*u,{k:ROOD,d:6})+T(x+2*u,y+24,'σ = 4',{m:16})+T(x+4*u+34,y-1.5*u+6,'σ = 3',{m:16})+(s.n>1?L(x,y,tus(x,x+4*u,klem(s.n-1)),tus(y,y-3*u,klem(s.n-1)),{k:'#17703f',d:6}):'')+(s.n>1.9?T(x+40,y-2*u,'som: σ = 5',{m:17,k:'#17703f'}):'');}}));
+
+  /* Alle rijtjes met 2 keer raak uit 4. */
+  const RY=uit.rijtjes=[];for(let i=0;i<4;i++)for(let j=i+1;j<4;j++)RY.push([0,1,2,3].map(k=>k===i||k===j));
+  zet('vd-rijtjes',maak({naam:'De zes rijtjes van vier schoten met twee keer raak',hoog:206,scenes:[
+    ['Vier schoten, twee keer raak. Dit is één manier: eerst raak, raak en dan mis, mis.',{n:1}],
+    ['Er zijn meer rijtjes met twee keer raak. Alle zes staan hier.',{n:6}],
+    ['Elk rijtje heeft twee keer raak en twee keer mis. De kansen zijn dus allemaal even groot. Vermenigvuldig met 6.',{n:6,k:1}]],
+  teken:s=>RY.map((r,i)=>{const o=klem(s.n-i),x=30+165*(i%2),y=36+48*Math.floor(i/2);return o>0?R(x-4,y-20,146,40,{k:'#f7f9fd',d:1.5,o})+r.map((g,j)=>C(x+17+35*j,y,14,{k:g?2:0,o})+(g?C(x+17+35*j,y,5,{k:ROOD,r:false,o}):L(x+11+35*j,y-6,x+23+35*j,y+6,{d:2,o})+L(x+11+35*j,y+6,x+23+35*j,y-6,{d:2,o}))).join(''):'';}).join('')+T(180,190,s.k>.5?'6 × p² × (1 − p)²':`${Math.round(s.n)} ${Math.round(s.n)===1?'manier':'manieren'}`,{m:18,k:VAK})}));
+
+  /* Getallenlijn 0..8: minstens 5. */
+  zet('vd-knip',maak({naam:'Een rij getallen van 0 tot en met 8, geknipt tussen 4 en 5',hoog:176,scenes:[
+    ['Acht pogingen, dus 0 tot en met 8 keer raak. Alle kansen samen zijn 1.',{m:0,k:0}],
+    ['Minstens 5 is 5, 6, 7 en 8. Zet de schaar tussen 4 en 5, niet op de 5.',{m:1,k:0}],
+    ['Haal het linkerstuk weg: 0 tot en met 4. Dus P(X ≥ 5) = 1 − P(X ≤ 4).',{m:1,k:1}]],
+  teken:s=>rij(9,i=>{const x=36+36*i+(i>4?8:-8)*s.k,o=i<5?1-.7*s.k:1;return R(x-16,56,32,40,{k:s.m>.5&&i>4?2:1,o})+T(x,83,i,{m:18,o});})+(s.m>0?L(198,38,198,112,{k:ROOD,s:1,d:3,o:s.m})+T(198,32,'knip',{m:15,k:ROOD,o:s.m}):'')+T(180,154,s.k>.5?'1 − P(X ≤ 4)':s.m>.5?'minstens 5':'alles samen: 1',{m:18,k:VAK})}));
+
+  /* Meer pogingen: absoluut breder, naar verhouding smaller. */
+  uit.breed=[25,100,400].map(n=>[Math.sqrt(n)/2,100*Math.sqrt(n)/2/n]);
+  zet('vd-breed',maak({naam:'Bij meer worpen wordt de spreiding naar verhouding kleiner',hoog:206,scenes:[
+    ['25 keer een munt opgooien: gemiddeld 12,5 keer kop, met σ = 2,5. Dat is 10% van 25.',{n:0}],
+    ['100 keer: vier keer zoveel worpen, maar σ wordt maar twee keer zo groot: 5. Dat is 5% van 100.',{n:1}],
+    ['400 keer: σ = 10. Dat is nog maar 2,5%. Naar verhouding wordt de klok steeds smaller.',{n:2}]],
+  teken:s=>{const n=25*4**s.n,sg=Math.sqrt(n)/2,p=sg/n;return klok(180,p*312,3/p,146,-1,1)+L(20,146,340,146)+T(24,166,'0%',{m:14,a:'start'})+T(180,166,'50% kop',{m:14})+T(336,166,'100%',{m:14,a:'end'})+T(180,196,Math.abs(s.n-Math.round(s.n))<.01?`${Math.round(n)} worpen: σ = ${kg(sg)}`:'meer worpen …',{m:17,k:VAK});}}));
+
+  /* Mensen op lengte in rijen: de rijen vormen een klok. */
+  uit.rijen=[1,3,5,6,5,3,1];
+  zet('vd-mensen',maak({naam:'Mensen gaan op lengte in rijen staan en vormen een klokvorm',hoog:210,scenes:[
+    ['Vierentwintig mensen staan door elkaar.',{u:0}],
+    ['Ze gaan op lengte in rijen staan. In het midden, bij het gemiddelde, staan de meeste mensen.',{u:1}],
+    ['Teken een vloeiende lijn langs de bovenkant: de klokvorm. Hele kleine en hele lange mensen zijn zeldzaam.',{u:1,l:1}]],
+  teken:s=>{let t=0;const M=(x,y)=>C(x,y-10,4,{k:2,d:1.3})+R(x-5,y-6,10,12,{k:1,d:1.3});return L(24,176,336,176)+uit.rijen.map((n,k)=>rij(n,i=>{const j=t++,wx=40+(j*83)%285,wy=40+(j*59)%115;return M(tus(wx,72+36*k,s.u),tus(wy,166-23*i,s.u));})).join('')+(s.u>.9?T(72,196,'klein',{m:14})+T(180,196,'gemiddeld',{m:14})+T(288,196,'lang',{m:14}):'')+(s.l>0?lijnpad(Array.from({length:61},(_,i)=>{const z=-2.8+5.6*i/60;return [180+z*56,176-150*klokf(z)];}),{k:ROOD,d:4,o:s.l}):'');}}));
+
+  /* Vuistregels: het vlak groeit van 1σ naar 2σ. */
+  zet('vd-honderd',maak({naam:'Honderd stippen: 68 binnen één standaardafwijking, 95 binnen twee',hoog:210,scenes:[
+    ['Denk aan 100 mensen. Ongeveer 68 daarvan zitten minder dan één σ van het gemiddelde.',{n:68}],
+    ['Rek je dat op naar twee σ, dan horen er 95 bij.',{n:95}],
+    ['Er blijven 5 over: ongeveer de helft is erg klein en de helft erg groot. Aan één kant is dat 2,5%.',{n:95,r:1}]],
+  teken:s=>rij(100,i=>{const x=36+(i%20)*15.2,y=26+Math.floor(i/20)*22,k=i<68?2:i<95?1:3;return C(x,y,6,{k:i<s.n?k:s.r>.5?3:'#fff',d:1.2});})+[[2,'68: binnen 1σ',36],[1,'27: tussen 1σ en 2σ',180]].map(([k,t,x],i)=>i&&s.n<90?'':C(x,146,8,{k})+T(x+14,151,t,{m:14,a:'start'})).join('')+(s.r>.5?C(36,174,8,{k:3})+T(50,179,'5: verder weg',{m:14,a:'start'}):'')+T(230,202,s.r>.5?'5 : 2 = 2,5 per kant':`${Math.round(s.n)} van de 100`,{m:16,k:VAK})}));
+
+  /* Twee toetsen: hetzelfde cijfer, andere z. */
+  uit.z=[(8-6)/1,(8-6)/2];
+  zet('vd-z',maak({naam:'Hetzelfde cijfer 8 bij een smalle en een brede klok',hoog:214,scenes:[
+    ['Twee toetsen met gemiddeld een 6. Bij toets A is σ = 1, bij toets B is σ = 2.',{n:0}],
+    ['Jij haalt een 8. Bij toets A zit je 2σ boven het gemiddelde: z = 2. Bijna niemand deed het beter.',{n:1}],
+    ['Bij toets B is dezelfde 8 maar 1σ hoger: z = 1. Daar haalden meer mensen dat cijfer.',{n:2}]],
+  teken:s=>{const D=(y,sg,t,a)=>klok(150,22*sg,72/Math.sqrt(sg),y,a>.5?2/sg:0,a>.5?3.3:0)+L(20,y,300,y)+L(194,y-50,194,y+4,{k:ROOD,s:1,o:a})+T(150,y+17,'6',{m:14})+T(194,y+17,'8',{m:14,k:ROOD,o:a})+T(18,y-52,t,{m:15,a:'start'})+T(348,y-24,`z = ${2/sg}`,{m:17,k:VAK,a:'end',o:a});return D(88,1,'toets A',klem(s.n))+D(190,2,'toets B',klem(s.n-1));}}));
+
+  /* Terugrekenen: vlak vullen tot 0,90. */
+  uit.vul=[1.2816,1.0364,.5244];
+  zet('vd-vul',maak({naam:'Een klokvorm wordt van links gevuld tot 90 procent',hoog:206,scenes:[
+    ['Vul de klok van links naar rechts, als een glas. Bij het gemiddelde is hij voor de helft vol: 0,50.',{z:0}],
+    ['Ga door tot 0,90 gevuld is. Daar ligt de grens: rechts blijft 0,10 over.',{z:1.2816}],
+    ['invNorm doet precies dit. Je geeft het gevulde deel, en krijgt de plek van de grens terug.',{z:1.2816,g:1}]],
+  teken:s=>klok(180,46,120,150,-3.3,s.z)+L(24,150,336,150)+L(180+46*s.z,28,180+46*s.z,156,{k:ROOD,d:3,s:1})+T(s.z<.1?130:160,132,s.z<.1?'0,50':s.z>1.27?'0,90':'',{m:18})+(s.z>1.27?T(284,120,'0,10',{m:16,k:BRUIN}):'')+T(180+46*s.z,176,s.g>.5?'grens: z ≈ 1,28':s.z<.1?'gemiddelde':'',{m:16,k:ROOD})}));
+
+  /* De staaf van 5 loopt van 4,5 tot 5,5. */
+  zet('vd-staaf',maak({naam:'Een staaf bij 5 loopt van 4,5 tot 5,5',hoog:206,scenes:[
+    ['Staven zijn hele getallen. De staaf van 5 is één breed: hij loopt van 4,5 tot 5,5.',{g:0}],
+    ['Zet je de grens op 5, dan snijd je die staaf doormidden. De halve staaf valt weg.',{g:5}],
+    ['Zet de grens op 5,5. Dan telt de hele staaf van 5 mee.',{g:5.5}]],
+  teken:s=>{const X=v=>36+48*(v-2.5),h=[34,66,100,118,100,66];return h.map((q,i)=>{const v=i+2.5,x=X(v),br=s.g<1?0:klem(s.g-v)*48;return R(x,150-q,48,q,{k:s.g<1&&i===2?2:0,d:1.6})+(br>0?R(x,150-q,br,q,{k:2,d:1.2}):'')+T(x+24,170,i+3,{m:15});}).join('')+(s.g>1?L(X(s.g),26,X(s.g),156,{k:ROOD,d:3.5})+T(X(s.g)+8,30,`grens ${kg(s.g)}`,{m:15,k:ROOD,a:'start'}):T(X(4),30,'4,5 tot 5,5',{m:15,k:BRUIN}))+T(180,196,'P(X ≤ 5)',{m:16,k:VAK});}}));
+
+  /* Een uur in steeds kleinere stukjes: van binomiaal naar Poisson. */
+  uit.punten=[.13,.42,.78];
+  zet('vd-uur',maak({naam:'Een uur met drie telefoontjes, verdeeld in steeds kleinere stukjes',hoog:190,scenes:[
+    ['Een uur met drie telefoontjes, op willekeurige momenten.',{n:1}],
+    ['Knip het uur in 12 stukjes. In elk stukje gebeurt iets, of niets. Dat lijkt op binomiaal.',{n:12}],
+    ['Maak de stukjes steeds kleiner. Het aantal pogingen groeit, de kans per stukje krimpt. Het gemiddelde blijft 3.',{n:60}]],
+  teken:s=>{const n=Math.round(s.n),b=320/n;return rij(n,i=>R(20+b*i,64,b,42,{k:n>1&&uit.punten.some(p=>Math.floor(p*n)===i)?2:0,d:n>25?.6:1.6}))+uit.punten.map(p=>C(20+320*p,50,8,{k:3})+L(20+320*p,58,20+320*p,64,{d:2})).join('')+T(20,128,'0 min',{m:14,a:'start'})+T(340,128,'60 min',{m:14,a:'end'})+T(180,168,n===1?'λ = 3 per uur':`${n} stukjes, gemiddeld 3 keer raak`,{m:17,k:VAK});}}));
+
+  /* Geen geheugen: steeds hetzelfde deel valt af. */
+  uit.over=[64,32,16,8];
+  zet('vd-over',maak({naam:'Van 64 spelers valt bij elke worp de helft af',hoog:206,scenes:[
+    ['64 spelers gooien een munt tot ze kop hebben. Iedereen wacht nog.',{n:0}],
+    ['Na één worp heeft ongeveer de helft kop. Er wachten er nog 32.',{n:1}],
+    ['Na de tweede worp wachten er nog 16. Weer is de helft klaar.',{n:2}],
+    ['Zo gaat het door: steeds valt hetzelfde deel af. De munt weet niet hoe lang je al wacht.',{n:3}]],
+  teken:s=>{const o=64/2**s.n;return rij(64,i=>C(36+(i%16)*19.2,30+Math.floor(i/16)*28,8,{k:i<o-.5?1:'#fff',d:1.2,o:i<o-.5?1:.35}))+T(180,160,`na ${Math.round(s.n)} ${Math.round(s.n)===1?'worp':'worpen'}`,{m:15,k:BRUIN})+T(180,190,`nog ${Math.round(o)} spelers wachten`,{m:18,k:VAK});}}));
+  return uit;
+})();
+/* Wie tijdens het afspelen de hulp opent, wil lezen: het afspelen stopt. */
+document.addEventListener('click',e=>{if(typeof speel!=='undefined'&&speel&&e.target.closest('.uh-knop')&&typeof stopSpeel==='function')stopSpeel();});
+
+const HULP={
+  'verwachting':{
+    snap:`<p>Zie de kansen als <b>gewichten</b> op een plank. De verwachtingswaarde is het punt waar de plank in evenwicht is.</p><div data-uh-anim="vd-balans"></div><p>De verwachtingswaarde hoeft zelf geen mogelijke uitkomst te zijn. Bij een dobbelsteen is hij 3,5.</p>`,
+    voorkennis:[{naar:'kanslab/index.html',tekst:'Kans',waarom:'Daar oefen je kansen bij munten, dobbelstenen en vazen.'}]},
+  'eerlijk':{
+    snap:`<p>Stel dat iemand <b>alle loten</b> koopt. Wat krijgt die persoon dan terug?</p><div data-uh-anim="vd-pot"></div><p>Een spel met kansen is alleen eerlijk als al het geld weer terugkomt bij de spelers.</p>`},
+  'spreiding':{
+    snap:`<p>Je wilt weten hoe ver de waarden meestal van het gemiddelde liggen. Daarom maak je van elke afwijking een <b>vierkant</b>.</p><div data-uh-anim="vd-vierkant"></div><p>Bij een kansverdeling neem je het gemiddelde met de kansen: elk vierkant keer zijn kans.</p>`,
+    meer:`<p>Er is een kortere formule voor de variantie: E(X²) − μ². Je neemt dus eerst het gemiddelde van de <b>kwadraten</b>. Daarna trek je het kwadraat van het gemiddelde eraf.</p><p>Bij de kapper: 0 × 0,4 + 1 × 0,3 + 4 × 0,2 + 9 × 0,1 = 2. Min 1² geeft weer variantie 1.</p>`},
+  'optellen':{
+    snap:`<p>Een zware appel wordt vaak goedgemaakt door een lichte. De spreiding van de som groeit daarom <b>langzamer</b> dan je denkt.</p><div data-uh-anim="vd-haaks"></div><p>Bij vier gelijke appels wordt σ dus twee keer zo groot, en niet vier keer.</p>`,
+    meer:`<p>Dit werkt ook bij een <b>verschil</b>. Trek je twee onafhankelijke variabelen van elkaar af, dan tel je de varianties nog steeds op. Er komt immers onzekerheid bij.</p><p>Hangen twee variabelen met elkaar samen, dan klopt de regel niet meer. Denk aan de lengte van je linkerbeen en je rechterbeen: die wijken samen naar dezelfde kant af.</p>`},
+  'binomiaal':{
+    snap:`<p>Bereken eerst de kans op <b>één rijtje</b>. Tel daarna hoeveel zulke rijtjes er zijn.</p><div data-uh-anim="vd-rijtjes"></div><p>Je hoeft de rijtjes niet uit te schrijven. De knop nCr telt ze voor je.</p>`,
+    voorkennis:[{naar:'tellen-en-kansregels.html',tekst:'Tellen en kansregels',waarom:'Daar leer je wat nCr telt en waarom de volgorde niet meedoet.'}]},
+  'cumulatief':{
+    snap:`<p>Schrijf de aantallen op een rij en <b>knip</b> die door. Zo zie je welk stuk weg moet.</p><div data-uh-anim="vd-knip"></div><p>Schrijf bij twijfel de getallen echt op. Dan zie je of de grens zelf meedoet.</p>`},
+  'binomiaal-ev':{
+    snap:`<p>Gooi je vaker, dan wordt σ groter. Maar <b>naar verhouding</b> wordt de spreiding juist kleiner.</p><div data-uh-anim="vd-breed"></div><p>Daarom ligt het percentage bij veel worpen dichter bij de echte kans.</p>`,
+    meer:`<p>Waar komt σ = √(np(1 − p)) vandaan? Kijk naar <b>één</b> poging: 1 bij raak, 0 bij mis. Het gemiddelde is p.</p><p>De variantie is E(X²) − μ² = p − p² = p(1 − p). Bij n onafhankelijke pogingen tel je de varianties op: np(1 − p). Neem daarna de wortel.</p>`},
+  'klokvorm':{
+    snap:`<p>Laat een groep mensen <b>op lengte</b> in rijen staan. Dan zie je de klok vanzelf ontstaan.</p><div data-uh-anim="vd-mensen"></div><p>Niet alles is klokvormig. Inkomens bijvoorbeeld niet: enkele mensen verdienen heel veel meer dan de rest.</p>`},
+  'vuistregels':{
+    snap:`<p>Denk bij de klok aan <b>100 mensen</b>. Dan kun je de percentages gewoon tellen.</p><div data-uh-anim="vd-honderd"></div><p>De klok is symmetrisch. Van het gemiddelde tot één σ ligt dus de helft van 68%: 34%.</p>`},
+  'normaal-kans':{
+    snap:`<p>Is een 8 een hoog cijfer? Dat hangt af van de <b>spreiding</b>. De z-waarde houdt daar rekening mee.</p><div data-uh-anim="vd-z"></div><p>Een negatieve z betekent: onder het gemiddelde.</p>`,
+    meer:`<p>Vroeger zocht je de kans op in een <b>tabel</b>. Die was er alleen voor de standaardnormale verdeling, met μ = 0 en σ = 1. Met de z-waarde maak je van elke normale verdeling die ene.</p><p>Er bestaat geen formule waarmee je de oppervlakte met gewone functies precies uitrekent. Ook je rekenmachine benadert hem.</p>`},
+  'grens':{
+    snap:`<p>Bij een kans weet je de grens en zoek je het vlak. Nu weet je het <b>vlak</b> en zoek je de grens.</p><div data-uh-anim="vd-vul"></div><p>Gaat het om de hoogste 10%? Reken dan eerst uit hoeveel er links ligt.</p>`},
+  'benadering':{
+    snap:`<p>Een staaf heeft een <b>breedte</b>. De klok meet oppervlakte, dus moet de hele staaf meedoen.</p><div data-uh-anim="vd-staaf"></div><p>Bij P(X ≥ 5) gaat het andersom: dan neem je 4,5 als grens.</p>`,
+    meer:`<p>Wanneer mag je benaderen? Een veelgebruikte regel: np en n(1 − p) zijn allebei <b>minstens 10</b>. Anders is de verdeling te scheef. Sommige boeken nemen 5 als grens.</p><p>Dat de klok verschijnt, is geen toeval. Tel je veel onafhankelijke stukjes toeval op, dan wordt de som bijna normaal verdeeld. Dat heet de centrale limietstelling.</p>`},
+  'poisson':{
+    snap:`<p>Knip de tijd in kleine stukjes. In elk stukje gebeurt er <b>één</b> ding, of niets.</p><div data-uh-anim="vd-uur"></div><p>Let op de periode. Is het gemiddelde per uur gegeven, en gaat de vraag over twee uur? Verdubbel dan λ.</p>`,
+    meer:`<p>Neem in de binomiale formule p = λ : n en maak n heel groot. Dan nadert (1 − λ : n)ⁿ naar <b>e<sup>−λ</sup></b>. Dat is de factor vooraan bij Poisson.</p><p>Bij Poisson zijn het gemiddelde en de variantie even groot. Is in je gegevens de variantie veel groter, dan komen de gebeurtenissen waarschijnlijk in groepjes.</p>`},
+  'wachten':{
+    snap:`<p>Bij elke poging valt <b>hetzelfde deel</b> af. Daarom worden de staven steeds met dezelfde factor kleiner.</p><div data-uh-anim="vd-over"></div><p>Raak bij poging 4 betekent dus: eerst drie keer mis, en dan raak.</p>`,
+    meer:`<p>Wachten heeft hier <b>geen geheugen</b>. Heb je al 10 keer misgegooid, dan is de kans bij de volgende worp nog steeds even groot.</p><p>Bij de exponentiële verdeling geldt dat ook in echte tijd: P(T > s + t, als je weet dat T > s) = P(T > t). Een gloeilamp die slijt, voldoet daar dus niet aan.</p>`},
+  'hypergeometrisch':{
+    snap:`<p>Pak een rode bal uit een vaas met 4 rode en 6 witte. Daarna zijn er nog maar 3 rode van de 9. De kans is <b>veranderd</b>.</p><p>Neem nu een stad met 400.000 fietsers en 600.000 anderen. Eén persoon eruit halen merk je niet. Daar mag je dus binomiaal rekenen.</p>`,
+    voorkennis:[{naar:'tellen-en-kansregels.html',tekst:'Tellen en kansregels',waarom:'Daar bereken je zo’n kans met combinaties.'}]},
+  'fout-minstens':{geen:'fout en goed staan naast elkaar; de animatie staat bij Hoogstens en minstens'},
+  'fout-sd':{geen:'fout en goed staan naast elkaar; de animatie staat bij Optellen en middelen'},
+  'fout-precies':{
+    snap:`<p>Denk aan een lat van precies 180 cm. Meet je nauwkeuriger, dan is hij misschien 180,0003 cm. <b>Exact</b> 180 komt nooit voor.</p><p>Daarom reken je bij een normale verdeling altijd met een stuk: van een grens tot een andere grens. Dan maakt het ook niet uit of je ≤ of &lt; schrijft.</p>`},
+  vervolg:[
+    {naar:'tellen-en-kansregels.html',tekst:'Tellen en kansregels',waarom:'Oefen combinaties en voorwaardelijke kansen.'},
+    {naar:'statistieklab.html',tekst:'Statistiek',waarom:'Daar vat je echte gegevens samen met gemiddelde, mediaan en boxplot.'}]
+};
+/* Kansverdelingen: verwachtingswaarde, standaardafwijking, binomiaal, normaal, Poisson en wachttijden. */
+const {kd,sup,nCr,kans,kansDiag,beeld,rond}=KB,{norm,phiInv,bin,binCum,pois,poisCum,staven,klok}=VD;
+const HV=['vwo','ho'],HO=['ho'],REK='Gebruik je grafische rekenmachine, of het tabblad Vrij proberen.';
+const veld=(l,a,d=2)=>({l,a,tol:.5001*10**-d+1e-9,toon:kd(a,d)});
+const normVeld=(l,a)=>({l,a,tol:.0021,toon:kd(a)});
+
+/* ---------- toevalsvariabele ---------- */
+const VERD=[[.1,.2,.4,.3],[.2,.3,.3,.2],[.5,.3,.1,.1],[.4,.3,.2,.1],[.1,.4,.3,.2],[.3,.3,.3,.1],[.2,.5,.2,.1],[.1,.1,.3,.5]];
+const VCTX=[{w:'Een kapper telt hoeveel klanten er per kwartier binnenkomen',e:'klanten',x:[0,1,2,3]},{w:'Een spelcomputer geeft per beurt een aantal sterren',e:'sterren',x:[0,1,2,5]},{w:'Een fabriek telt het aantal krassen op een telefoon',e:'krassen',x:[0,1,2,4]},{w:'Een voetbalclub telt het aantal doelpunten per wedstrijd',e:'doelpunten',x:[0,1,2,3]}];
+const tabelBeeld=(xs,ps,extra,kop)=>KB.tabel([['x',...xs.map(x=>nl(x))],['P(X = x)',...ps.map(p=>nl(p))],...(extra?[[kop,...extra.map(x=>nl(x))]]:[])],{y:20,h:38,b0:92});
+const stavenTabel=(xs,ps,o)=>staven({f:k=>{const i=xs.indexOf(k);return i<0?0:ps[i];},van:Math.min(0,xs[0]),tot:xs.at(-1),xnaam:'x',b:160,h:88,...o});
+function vVerwacht(){
+  const c=kies(VCTX),p=kies(VERD),x=c.x,mu=rond(x.reduce((s,v,i)=>s+v*p[i],0),3),i=rnd(1,2),term=x.map((v,k)=>rond(v*p[k],3));
+  return {tag:'verwachtingswaarde',ask:`${c.w}. De tabel geeft de kansen. Eén kans ontbreekt.`,big:'Bereken de verwachtingswaarde.',cap:['Verwachtingswaarde','Het gemiddelde op de lange duur: elke waarde keer zijn kans, en dan optellen.'],
+    tabel:{rijen:[['x',...x],['P(X = x)',...p.map((q,k)=>k===i?'?':q)]]},
+    scene:f=>beeld(KB.tabel([['x',...x],['P(X = x)',...p.map((q,k)=>k===i&&f<1?'?':nl(q))],['keer',...term.map(t=>f>=2?nl(t):'…')]],{y:20,h:38,b0:92})+stavenTabel(x,f>=1?p:p.map((q,k)=>k===i?0:q),f>=2?{lijn:[[mu,`E(X) = ${nl(mu)}`]]}:{}),'Tabel en staafdiagram van de kansen',306),
+    steps:[{t:'Vul de tabel aan',tussen:true,type:'getal',hint:'Alle kansen samen zijn 1.',velden:[{l:`P(X = ${x[i]})`,a:p[i]}],diag:[[rond(1-p[i]),'Dat is de som van de andere kansen. Trek die af van 1.']],tip:`1 − ${p.filter((_,k)=>k!==i).map(q=>nl(q)).join(' − ')}`,uit:`1 − ${p.filter((_,k)=>k!==i).map(q=>nl(q)).join(' − ')} = ${nl(p[i])}`},
+      {t:'Verwachtingswaarde',type:'getal',hint:'Vermenigvuldig elke waarde met zijn kans. Tel de uitkomsten op.',velden:[{l:'E(X)',a:mu,tol:.0051}],diag:[[rond(x.reduce((s,v)=>s+v,0)/4,3),'Dat is het gewone gemiddelde van de waarden. Neem de kansen mee.'],[1,'Dat is de som van de kansen. Vermenigvuldig eerst met x.']].filter(d=>Math.abs(d[0]-mu)>.006),tip:x.map((v,k)=>`${v} × ${nl(p[k])}`).join(' + '),uit:`${x.map((v,k)=>`${v} × ${nl(p[k])}`).join(' + ')} = ${nl(mu)} ${c.e} per keer`}],
+    res:`E(X) = ${nl(mu)}`};
+}
+function vSpel(){
+  const inleg=kies([1,2,3,5]),N=kies([50,100,200]),a=kies([10,20,25,50]),b=kies([2,5]),na=rnd(1,3),nb=rnd(5,12),uit=(na*a+nb*b)/N,w=rond(uit-inleg,3);
+  return {tag:'winst per spel',ask:`Een loterij heeft ${N} loten van € ${inleg}. Er zijn ${na} prijzen van € ${a} en ${nb} prijzen van € ${b}. De rest wint niets.`,big:'Hoeveel win of verlies je gemiddeld per lot?',cap:['Eerlijk spel?','Een spel is eerlijk als de gemiddelde winst 0 is.'],
+    scene:f=>beeld(KB.tabel([['uitkering','0',`€ ${b}`,`€ ${a}`],['kans',nl((N-na-nb)/N),nl(nb/N),nl(na/N)]],{y:40,h:44,b0:92})+KB.tekst([...(f>=1?[`gemiddeld terug: € ${kd(uit,2)}`]:['inleg: € '+inleg]),...(f>=2?[`€ ${kd(uit,2)} − € ${inleg} = € ${kd(w,2)}`]:[])],185,{m:18}),'Tabel met de uitkering per lot'),
+    steps:[{t:'Gemiddelde uitkering',tussen:true,type:'getal',hint:'Tel al het prijzengeld op en deel door het aantal loten.',velden:[veld('per lot (€)',uit)],diag:[[(a+b)/N,'Neem ook het aantal prijzen mee.']],tip:`(${na} × ${a} + ${nb} × ${b}) : ${N}`,uit:`(${na} × ${a} + ${nb} × ${b}) : ${N} = € ${kd(uit,2)}`},
+      {t:'Gemiddelde winst',type:'getal',hint:'Trek de inleg eraf. Verlies je geld, zet dan een minteken.',velden:[veld('winst (€)',w)],diag:[[uit,'Je hebt de inleg er nog niet afgetrokken.'],[-w,'Let op het teken: winst is uitkering min inleg.']].filter(d=>Math.abs(d[0]-w)>.006),tip:`${kd(uit,2)} − ${inleg}`,uit:`${kd(uit,2)} − ${inleg} = ${kd(w,2)}`},
+      {t:'Is het spel eerlijk?',tussen:true,type:'keuze',hint:'Eerlijk betekent: gemiddelde winst 0.',opts:[{t:'ja',ok:Math.abs(w)<1e-9,f:`Je ${w<0?'verliest':'wint'} gemiddeld € ${kd(Math.abs(w),2)} per lot.`},{t:'nee, je verliest gemiddeld',ok:w<-1e-9,f:'Kijk naar het teken van de gemiddelde winst.'},{t:'nee, je wint gemiddeld',ok:w>1e-9,f:'Kijk naar het teken van de gemiddelde winst.'}],uit:Math.abs(w)<1e-9?'De gemiddelde winst is 0.':`Gemiddeld ${w<0?'verlies':'winst'}: € ${kd(Math.abs(w),2)} per lot.`}],
+    res:`gemiddelde winst € ${kd(w,2)}`};
+}
+function vSd(){
+  const [x,p]=kies([[[0,1,2,3],[.1,.2,.3,.4]],[[0,1,2,3],[.4,.3,.2,.1]],[[0,2,4,6],[.1,.3,.1,.5]],[[1,2,3,4],[.4,.1,.1,.4]],[[1,2,3,4],[.1,.4,.4,.1]],[[0,5,10,20],[.2,.4,.2,.2]],[[0,1,2,5],[.3,.3,.2,.2]],[[2,4,6,8],[.2,.3,.3,.2]],[[0,10,20,30],[.3,.4,.2,.1]],[[1,2,5,10],[.5,.2,.2,.1]],[[0,1,3,4],[.2,.3,.3,.2]],[[0,2,3,5],[.1,.4,.4,.1]],[[-1,0,1,4],[.4,.3,.2,.1]],[[-2,0,2,4],[.3,.3,.3,.1]]]),mu=rond(x.reduce((s,v,i)=>s+v*p[i],0),4),va=rond(x.reduce((s,v,i)=>s+(v-mu)**2*p[i],0),4),sd=Math.sqrt(va);
+  return {tag:'standaardafwijking',ask:'De tabel geeft een kansverdeling.',big:'Bereken de standaardafwijking van X. Rond af op twee decimalen.',cap:['Standaardafwijking','Hoe ver liggen de waarden meestal van het gemiddelde?'],tabel:{rijen:[['x',...x],['P(X = x)',...p]]},
+    scene:f=>beeld((f>=1?tabelBeeld(x,p,x.map(v=>f>=2?rond((v-mu)**2,3):rond(v-mu,3)),f>=2?'(x − μ)²':'x − μ'):tabelBeeld(x,p))+KB.tekst([...(f>=1?[`μ = ${nl(mu)}`]:['σ = ?']),...(f>=2?[`variantie = ${nl(va)}`]:[]),...(f>=3?[`σ = √${nl(va)} ≈ ${kd(sd,2)}`]:[])],175,{m:18}),'Tabel met de kansverdeling'),
+    steps:[{t:'Verwachtingswaarde',tussen:true,type:'getal',hint:'Elke waarde keer zijn kans, en optellen.',velden:[{l:'μ',a:mu,tol:.0051}],tip:x.map((v,k)=>`${nl(v)} × ${nl(p[k])}`).join(' + '),uit:`μ = ${nl(mu)}`},
+      {t:'Variantie',tussen:true,type:'getal',hint:`Neem van elke waarde het verschil met ${nl(mu)}. Kwadrateer dat, keer de kans, en tel op.`,velden:[{l:'variantie',a:va,tol:.0051}],diag:[[0,'Kwadrateer eerst de verschillen. Anders vallen plus en min tegen elkaar weg.']],tip:x.map((v,k)=>`${nl(rond((v-mu)**2,3))} × ${nl(p[k])}`).join(' + '),uit:`${x.map((v,k)=>`${nl(rond((v-mu)**2,3))} × ${nl(p[k])}`).join(' + ')} = ${nl(va)}`},
+      {t:'Standaardafwijking',type:'getal',hint:`Neem de wortel van ${nl(va)}.`,velden:[veld('σ',sd)],diag:[[va,'Dat is de variantie. Neem nog de wortel.']].filter(d=>Math.abs(d[0]-sd)>.006),tip:`√${nl(va)}`,uit:`σ = √${nl(va)} ≈ ${kd(sd,2)}`}],
+    res:`σ ≈ ${kd(sd,2)}`};
+}
+function vOptellen(){
+  const c=kies([['Een appel weegt','gram',[120,150,180],[8,10,12,15],'In een zak zitten N appels'],['Een klant staat aan de kassa','seconden',[60,80,90],[15,20,25],'Er zijn N klanten'],['Een pak rijst weegt','gram',[500,1000],[4,5,6,8],'In een doos zitten N pakken']]),mu=kies(c[2]),sd=kies(c[3]),n=kies([4,9,16,25,10,20]),gem=Math.random()<.45,s=gem?sd/Math.sqrt(n):sd*Math.sqrt(n),m=gem?mu:mu*n;
+  return {tag:gem?'gemiddelde van n':'som van n',ask:`${c[0]} gemiddeld ${mu} ${c[1]}, met standaardafwijking ${sd} ${c[1]}. ${c[4].replace('N',n)}. Ze zijn onafhankelijk van elkaar.`,big:gem?`Bereken gemiddelde en standaardafwijking van het gemiddelde van die ${n}.`:`Bereken gemiddelde en standaardafwijking van het totaal van die ${n}.`,cap:['Wortel-n-wet',gem?'Bij een gemiddelde deel je de standaardafwijking door √n.':'Bij een som gaat de standaardafwijking keer √n.'],
+    scene:f=>beeld(f>=2?klok({mu:m,sd:s,merk:[[m-s,nl(rond(m-s,1))],[m,nl(m)],[m+s,nl(rond(m+s,1))]],vlak:[[m-s,m+s,2]]})+KB.tekst(`μ = ${nl(m)} en σ ≈ ${kd(s,2)}`,265,{m:18}):klok({mu,sd,merk:[[mu-sd,nl(mu-sd)],[mu,nl(mu)],[mu+sd,nl(mu+sd)]],vlak:[[mu-sd,mu+sd,1]]})+KB.tekst('verdeling van één',265,{m:18}),f>=2?'Klokvorm van de som of het gemiddelde':'Klokvorm van één waarneming'),
+    steps:[{t:'Gemiddelde',type:'getal',hint:gem?'Het gemiddelde van een gemiddelde blijft gelijk.':`Tel ${n} keer ${mu} op.`,velden:[{l:'μ',a:m,tol:.051}],diag:gem?[[mu*n,'Dat is het gemiddelde van de som.'],[mu/n,'Je middelt: de verwachting blijft gelijk.']]:[[mu,'Dat is het gemiddelde van één.']],tip:gem?`${mu}`:`${n} × ${mu}`,uit:gem?`μ = ${mu}`:`μ = ${n} × ${mu} = ${nl(m)}`},
+      {t:'Standaardafwijking',type:'getal',hint:gem?`Deel ${sd} door √${n}. Rond af op twee decimalen.`:`Doe ${sd} keer √${n}. Rond af op twee decimalen.`,velden:[veld('σ',s)],diag:gem?[[sd/n,'Deel door de wortel van n, niet door n.'],[sd,'Een gemiddelde schommelt minder dan één waarneming.']]:[[sd*n,'Afwijkingen vallen deels tegen elkaar weg. Neem keer √n, niet keer n.']],tip:gem?`${sd} : √${n}`:`${sd} × √${n}`,uit:gem?`${sd} : √${n} ≈ ${kd(s,2)}`:`${sd} × √${n} ≈ ${kd(s,2)}`}],
+    res:`μ = ${nl(m)}, σ ≈ ${kd(s,2)}`};
+}
+/* ---------- binomiaal ---------- */
+const BCTX=[['Van alle fietsers in een stad rijdt PP% zonder licht. Je bekijkt N willekeurige fietsers.','fietsers zonder licht'],['Een speler scoort PP% van de strafschoppen. Zij neemt er N. De kans blijft steeds gelijk.','doelpunten'],['Een zaadje ontkiemt met kans PP%. Je plant N zaadjes.','ontkiemde zaadjes'],['Van een grote partij lampen is PP% kapot. Je test N lampen.','kapotte lampen'],['Een bus is met kans PP% te laat. Je neemt N keer de bus.','keer te laat']];
+const bctx=()=>{const c=kies(BCTX),n=rnd(6,20),pp=c[1]==='doelpunten'||c[1]==='ontkiemde zaadjes'?kies([60,70,75,80]):kies([5,10,15,20,25,30,40]);return {w:c[0].replace('PP',pp).replace('N',n),x:c[1],n,p:pp/100};};
+const binBeeld=(n,p,hl,o={})=>{const s=Math.sqrt(n*p*(1-p)),van=Math.max(0,Math.floor(n*p-4.5*s)),tot=Math.min(n,Math.ceil(n*p+4.5*s));return staven({f:k=>bin(n,p,k),van,tot,hl,...o});};
+function vBinPrecies(){
+  const {w,x,n,p}=bctx(),k=klem(Math.round(n*p)+rnd(-2,2),1,n-1),a=bin(n,p,k);
+  return {tag:'precies k',ask:w,big:`Hoe groot is de kans op precies ${k} ${x}?`,cap:[`n = ${n} en p = ${nl(p)}`,'P(X = k) = (n nCr k) × pᵏ × (1 − p)ⁿ⁻ᵏ'],
+    scene:f=>beeld(f>=2?binBeeld(n,p,i=>i===k?2:1)+KB.tekst(`P(X = ${k}) ≈ ${kd(a)}`,284,{m:18}):KB.vakjes([f>=1?nCr(n,k):'?',`${nl(p)}${sup(k)}`,`${nl(1-p)}${sup(n-k)}`],{y:90,onder:['aantal','raak','mis'],m:14})+KB.tekst('drie factoren',220,{m:16,k:KB.BRUIN}),'Binomiale kans'),
+    steps:[{t:'Aantal volgordes',tussen:true,type:'getal',hint:`Op welke ${k} van de ${n} plekken is het raak?`,velden:[{l:'volgordes',a:nCr(n,k)}],tip:`${n} nCr ${k}`,uit:`${n} nCr ${k} = ${nCr(n,k)}`},
+      {t:'De kans',type:'getal',hint:`${nCr(n,k)} × ${nl(p)}${sup(k)} × ${nl(1-p)}${sup(n-k)}. Of binompdf(${n}; ${nl(p)}; ${k}).`,velden:[kans('kans',a)],diagFn:kansDiag(a,[[p**k*(1-p)**(n-k),'Dat is de kans op één volgorde. Vermenigvuldig met het aantal volgordes.'],[binCum(n,p,k),`Dat is de kans op hoogstens ${k}.`]].filter(d=>Math.abs(d[0]-a)>.0011)),tip:`binompdf(${n}; ${nl(p)}; ${k})`,uit:`${nCr(n,k)} × ${nl(p)}${sup(k)} × ${nl(1-p)}${sup(n-k)} ≈ ${kd(a)}`}],
+    res:`P(X = ${k}) ≈ ${kd(a)}`};
+}
+function vBinCum(){
+  const {w,x,n,p}=bctx(),m=Math.round(n*p),k=klem(m+rnd(-1,2),1,n-2),s=kies(['hoogstens','minstens','meer dan','minder dan','tussen']),cum=i=>binCum(n,p,i);
+  const van={hoogstens:0,'minder dan':0,minstens:k,'meer dan':k+1,tussen:Math.max(1,k-1)}[s],tot={hoogstens:k,'minder dan':k-1,minstens:n,'meer dan':n,tussen:Math.min(n-1,k+1)}[s],a=cum(tot)-(van?cum(van-1):0);
+  const zin=s==='tussen'?`${van} tot en met ${tot}`:`${s} ${k}`,uitk=(a1,b1)=>a1===b1?`${a1}`:`${a1} tot en met ${b1}`,v=van===0?`P(X ≤ ${tot})`:tot===n?`1 − P(X ≤ ${van-1})`:`P(X ≤ ${tot}) − P(X ≤ ${van-1})`;
+  const fout=van===0?[`P(X ≤ ${tot+1})`,`1 − P(X ≤ ${tot})`]:tot===n?[`1 − P(X ≤ ${van})`,`P(X ≤ ${van-1})`]:[`P(X ≤ ${tot}) − P(X ≤ ${van})`,`P(X ≤ ${tot-1}) − P(X ≤ ${van-1})`];
+  return {tag:'cumulatief',ask:w,big:`Hoe groot is de kans op ${zin} ${x}?`,cap:[`n = ${n} en p = ${nl(p)}`,'De rekenmachine geeft alleen P(X ≤ k). Schrijf je vraag dus om.'],
+    scene:f=>beeld(binBeeld(n,p,i=>f>=1&&i>=van&&i<=tot?2:1)+(f>=2?KB.tekst(v+(f>=3?` ≈ ${kd(a)}`:''),284,{m:v.length>24?15:18}):''),'Staafdiagram van de binomiale verdeling'),
+    steps:[{t:'Welke aantallen horen erbij?',tussen:true,type:'getal',hint:`Het laagste en het hoogste aantal dat past bij "${zin}".`,velden:[{l:'van',a:van},{l:'tot en met',a:tot}],diagFn:g=>s==='meer dan'&&g[0]===k?`Meer dan ${k} begint bij ${k+1}.`:s==='minder dan'&&g[1]===k?`Minder dan ${k} stopt bij ${k-1}.`:g[1]>n?`Er zijn maar ${n} pogingen.`:null,tip:`Hoort ${k} er zelf bij?`,uit:uitk(van,tot)},
+      {t:'Schrijf om naar P(X ≤ …)',type:'keuze',hint:'P(X ≤ k) telt alles vanaf 0 tot en met k.',opts:hussel([{t:v,ok:true},...fout.map(t=>({t,f:'Kijk welke staaf nu te veel of te weinig meetelt.'}))]),uit:v},
+      {t:'De kans',type:'getal',hint:`Gebruik binomcdf(${n}; ${nl(p)}; …). ${REK}`,velden:[kans('kans',a)],diagFn:kansDiag(a,[[1-a,'Dat is juist de kans op de andere aantallen.']].filter(d=>Math.abs(d[0]-a)>.0011)),tip:v,uit:`${v} ≈ ${kd(a)}`}],
+    res:`P(${zin}) ≈ ${kd(a)}`};
+}
+function vBinEV(){
+  const n=kies([20,25,40,50,80,100,150,200,400]),p=kies([.1,.2,.25,.3,.4,.5,.6,.8]),mu=n*p,s=Math.sqrt(n*p*(1-p)),w=kies([`Een quiz heeft ${n} vragen. Per vraag is de kans ${nl(p)} dat je hem goed gokt.`,`Bij ${n} bezoekers is de kans steeds ${nl(p)} dat iemand een folder meeneemt.`,`Je gooit ${n} keer met een oneerlijke munt. De kans op kop is ${nl(p)}.`]);
+  if(!Number.isInteger(rond(mu,6)))return vBinEV();
+  return {tag:'μ en σ',ask:w,big:'Bereken de verwachtingswaarde en de standaardafwijking.',cap:['Binomiaal','μ = n × p en σ = √(n × p × (1 − p))'],
+    scene:f=>beeld(f>=1?binBeeld(n,p,i=>f>=2&&Math.abs(i-mu)<=s?2:1,{lijn:[[mu,`μ = ${nl(mu)}`]]})+(f>=2?KB.tekst(`σ ≈ ${kd(s,2)}`,284,{m:18}):''):KB.tekst([`n = ${n}`,`p = ${nl(p)}`],130),'Binomiale verdeling'),
+    steps:[{t:'Verwachtingswaarde',type:'getal',hint:`Neem ${nl(p)} deel van ${n}.`,velden:[{l:'μ',a:rond(mu,6)}],tip:`${n} × ${nl(p)}`,uit:`${n} × ${nl(p)} = ${nl(mu)}`},
+      {t:'Standaardafwijking',type:'getal',hint:`Neem de wortel van ${nl(mu)} × ${nl(rond(1-p))}. Rond af op twee decimalen.`,velden:[veld('σ',s)],diag:[[s*s,'Neem nog de wortel.'],[Math.sqrt(mu),'Vermenigvuldig ook nog met 1 − p, onder de wortel.']].filter(d=>Math.abs(d[0]-s)>.006),tip:`√(${n} × ${nl(p)} × ${nl(rond(1-p))})`,uit:`√(${n} × ${nl(p)} × ${nl(rond(1-p))}) ≈ ${kd(s,2)}`}],
+    res:`μ = ${nl(mu)}, σ ≈ ${kd(s,2)}`};
+}
+/* ---------- normaal ---------- */
+const NCTX=[['De lengte van volwassen mannen in een groep','cm',[178,180,182],[6,7,8]],['De inhoud van een fles','ml',[500,752,1005],[3,4,5]],['De levensduur van een batterij','uur',[40,60,90],[4,5,8]],['Het gewicht van een brood','gram',[400,810],[10,12,15]],['De reistijd naar school','minuten',[25,32,40],[3,4,5]]];
+const nctx=()=>{const c=kies(NCTX);return {w:c[0],e:c[1],mu:kies(c[2]),sd:kies(c[3])};};
+function vVuist(){
+  const {w,e,mu,sd}=nctx(),V=kies([[-1,1,68],[-2,2,95],[0,1,34],[-1,0,34],[1,9,16],[-9,-1,16],[2,9,2.5],[-9,-2,2.5],[-9,1,84],[-9,2,97.5],[-1,2,81.5],[1,2,13.5],[-2,1,81.5]]),[a,b,pc]=V,x=z=>mu+z*sd,tk=z=>`${z>0?'+':'−'}${Math.abs(z)===1?'':'2'}σ`;
+  const zin=a===-9?`minder dan ${x(b)} ${e}`:b===9?`meer dan ${x(a)} ${e}`:`tussen ${x(a)} en ${x(b)} ${e}`,grens=[a,b].filter(z=>Math.abs(z)<9&&z!==0),z1=grens.at(-1);
+  return {tag:'vuistregels',ask:`${w} is normaal verdeeld met gemiddelde ${mu} en standaardafwijking ${sd} ${e}.`,big:`Hoeveel procent is ${zin}? Gebruik de vuistregels.`,cap:['Vuistregels','68% ligt binnen 1σ van het gemiddelde, 95% binnen 2σ.'],
+    scene:f=>beeld(klok({mu,sd,vlak:f>=2?[[a===-9?-Infinity:x(a),b===9?Infinity:x(b),2]]:[],merk:[-2,-1,0,1,2].map(z=>[x(z),nl(x(z))]).concat(f>=1?[-2,-1,0,1,2].map(z=>[x(z),z?tk(z):'μ',KB.BRUIN,20]):[])})+(f>=2?KB.tekst(`${nl(pc)}%`,272):''),'Klokvorm met grenzen'),
+    steps:[{t:`Hoeveel σ ligt ${x(z1)} van het gemiddelde?`,tussen:true,type:'getal',hint:`Het verschil met ${mu} is ${Math.abs(x(z1)-mu)}. Deel door ${sd}.`,velden:[{l:'aantal σ',a:Math.abs(z1)}],diag:[[Math.abs(x(z1)-mu),`Deel dat verschil nog door de standaardafwijking ${sd}.`]],tip:`${Math.abs(x(z1)-mu)} : ${sd}`,uit:`${x(z1)} = μ ${z1>0?'+':'−'} ${Math.abs(z1)}σ`},
+      {t:'Percentage',type:'getal',hint:'De klokvorm is symmetrisch. Van μ tot 1σ is 34%, van 1σ tot 2σ is 13,5% en voorbij 2σ is 2,5%.',velden:[{l:'percentage',a:pc,tol:.051,e:'%'}],diag:[[100-pc,'Dat is het andere deel van de klok.'],...(pc===16?[[32,'32% ligt aan twee kanten buiten 1σ. Je hebt maar één kant nodig.']]:[]),...(pc===2.5?[[5,'5% ligt aan twee kanten. Je hebt maar één kant nodig.']]:[]),...(pc===34?[[68,'Dat is aan twee kanten van het gemiddelde.']]:[])],tip:'Tel de stukken 34%, 13,5% en 2,5% op die erbij horen.',uit:`${nl(pc)}%`}],
+    res:`${zin}: ${nl(pc)}%`};
+}
+function vNormaal(){
+  const {w,e,mu,sd}=nctx(),s=kies(['links','rechts','tussen']),z1=kies([-1.6,-1.2,-.8,-.4,.4,.8,1.2,1.5]),l=rond(mu+z1*sd,1),r=rond(l+kies([.8,1.2,1.5])*sd,1),z=(l-mu)/sd,zr=(r-mu)/sd,a=s==='links'?norm(-Infinity,l,mu,sd):s==='rechts'?norm(l,Infinity,mu,sd):norm(l,r,mu,sd);
+  const zin=s==='links'?`onder ${nl(l)} ${e}`:s==='rechts'?`boven ${nl(l)} ${e}`:`tussen ${nl(l)} en ${nl(r)} ${e}`,cd=s==='links'?`normalcdf(−10⁹⁹; ${nl(l)}; ${mu}; ${sd})`:s==='rechts'?`normalcdf(${nl(l)}; 10⁹⁹; ${mu}; ${sd})`:`normalcdf(${nl(l)}; ${nl(r)}; ${mu}; ${sd})`;
+  const st=s==='links'?[-Infinity,l]:s==='rechts'?[l,Infinity]:[l,r];
+  return {tag:'normale verdeling',ask:`${w} is normaal verdeeld met μ = ${mu} en σ = ${sd} ${e}.`,big:`Hoe groot is de kans op een waarde ${zin}?`,cap:['Oppervlakte is kans','De hele oppervlakte onder de klok is 1.'],
+    scene:f=>beeld(klok({mu,sd,vlak:f>=1?[[...st,2]]:[],merk:[[mu,nl(mu)],[l,nl(l),KB.BRUIN,s==='tussen'||Math.abs(z)>.7?0:20],...(s==='tussen'?[[r,nl(r),KB.BRUIN,Math.abs(zr)>.7?0:20]]:[])]})+(f>=2?KB.tekst(`z = ${kd(z,2)}${s==='tussen'?` en ${kd(zr,2)}`:''}`,250,{m:16,k:KB.BRUIN}):'')+(f>=3?KB.tekst(`kans ≈ ${kd(a)}`,280,{m:18}):''),'Klokvorm met een gekleurd vlak'),
+    steps:[{t:'Welk vlak?',tussen:true,type:'keuze',hint:'Schets de klok en zet de grens erin.',opts:[{t:`links van ${nl(l)}`,ok:s==='links',f:'Kijk nog eens naar de vraag: welke waarden doen mee?'},{t:`rechts van ${nl(l)}`,ok:s==='rechts',f:'Kijk nog eens naar de vraag: welke waarden doen mee?'},{t:`tussen ${nl(l)} en ${nl(r)}`,ok:s==='tussen',f:'Er is hier maar één grens.'}],uit:zin},
+      {t:s==='tussen'?'De twee z-waarden':'De z-waarde',tussen:true,type:'getal',hint:`z = (grens − ${mu}) : ${sd}. Rond af op twee decimalen.`,velden:s==='tussen'?[veld(`z bij ${nl(l)}`,z),veld(`z bij ${nl(r)}`,zr)]:[veld('z',z)],diag:[[-z,'Let op het teken: grens min gemiddelde.'],[l-mu,'Deel nog door de standaardafwijking.']],tip:`(${nl(l)} − ${mu}) : ${sd}`,uit:`z = ${kd(z,2)}${s==='tussen'?` en ${kd(zr,2)}`:''}`},
+      {t:'De kans',type:'getal',hint:`${cd}. ${REK}`,velden:[normVeld('kans',a)],diagFn:kansDiag(a,[[1-a,'Dat is het andere deel van de oppervlakte.']].filter(d=>Math.abs(d[0]-a)>.003)),tip:cd,uit:`${cd} ≈ ${kd(a)}`}],
+    res:`kans op een waarde ${zin} ≈ ${kd(a)}`};
+}
+function vGrens(){
+  const {w,e,mu,sd}=nctx(),pc=kies([1,2.5,5,10,20,25,30]),hoog=Math.random()<.5,links=hoog?1-pc/100:pc/100,z=phiInv(links),g=mu+z*sd;
+  return {tag:'grens zoeken',ask:`${w} is normaal verdeeld met μ = ${mu} en σ = ${sd} ${e}.`,big:`Bij welke grens hoort de ${hoog?'hoogste':'laagste'} ${nl(pc)}%?`,cap:['Van kans naar grens','invNorm wil de oppervlakte aan de linkerkant weten.'],
+    scene:f=>beeld(klok({mu,sd,vlak:[hoog?[g,Infinity,2]:[-Infinity,g,2]],merk:[[mu,nl(mu)],[g,f>=2?kd(g,1):'?',KB.BRUIN,Math.abs(z)>.7?0:20]]})+KB.tekst(f>=1?`links van de grens: ${nl(rond(links,4))}`:`gekleurd: ${nl(pc)}%`,265,{m:17}),'Klokvorm met een staart'),
+    steps:[{t:'Oppervlakte links van de grens',type:'getal',hint:hoog?`Rechts ligt ${nl(pc/100)}. Alles samen is 1.`:'De laagste waarden liggen links.',velden:[{l:'links',a:links,tol:.00051}],diag:hoog?[[pc/100,'Dat is de oppervlakte rechts. Neem 1 min dat getal.'],[100-pc,'Geef een getal tussen 0 en 1.']]:[[1-pc/100,'De laagste waarden liggen links van de grens.'],[pc,'Geef een getal tussen 0 en 1.']],tip:hoog?`1 − ${nl(pc/100)}`:`${nl(pc)} : 100`,uit:`links: ${nl(rond(links,4))}`},
+      {t:'De grens',type:'getal',hint:`invNorm(${nl(rond(links,4))}; ${mu}; ${sd}). Rond af op één decimaal.`,velden:[{l:`grens (${e})`,a:g,tol:.0701,toon:kd(g,1)}],diag:[[mu-z*sd,`Die grens ligt aan de andere kant van het gemiddelde.`]],tip:`z ≈ ${kd(z,2)}, dus ${mu} ${z<0?'−':'+'} ${kd(Math.abs(z),2)} × ${sd}`,uit:`${mu} ${z<0?'−':'+'} ${kd(Math.abs(z),3)} × ${sd} ≈ ${kd(g,1)} ${e}`}],
+    res:`${hoog?'hoogste':'laagste'} ${nl(pc)}%: ${kd(g,1)} ${e}`};
+}
+function vBenader(){
+  const n=kies([60,80,100,120,150]),p=kies([.25,.3,.4,.5]),mu=n*p,s=Math.sqrt(mu*(1-p)),k=Math.round(mu+kies([-1.3,-.8,.6,1.1,1.5])*s),hoog=Math.random()<.5,g=hoog?k-.5:k+.5,a=hoog?1-VD.phi((g-mu)/s):VD.phi((g-mu)/s);
+  if(!Number.isInteger(rond(mu,6)))return vBenader();
+  return {tag:'normale benadering',ask:`X is binomiaal verdeeld met n = ${n} en p = ${nl(p)}. Je benadert X met een normale verdeling.`,big:`Benader P(X ${hoog?'≥':'≤'} ${k}).`,cap:['Normale benadering',`De staaf van ${k} loopt van ${nl(k-.5)} tot ${nl(k+.5)}.`],
+    scene:f=>beeld(binBeeld(n,p,i=>f>=2&&(hoog?i>=k:i<=k)?2:1,{kromme:f>=1?[mu,s]:null})+(f>=2?KB.tekst(`grens ${nl(g)}`,268,{m:16,k:KB.BRUIN}):'')+(f>=3?KB.tekst(`kans ≈ ${kd(a)}`,294,{m:17}):''),'Binomiale staven met klokvorm',304),
+    steps:[{t:'μ en σ',tussen:true,type:'getal',hint:'μ = n × p en σ = √(n × p × (1 − p)). Rond σ af op twee decimalen.',velden:[{l:'μ',a:rond(mu,6)},veld('σ',s)],tip:`${n} × ${nl(p)} en √(${nl(mu)} × ${nl(rond(1-p))})`,uit:`μ = ${nl(mu)} en σ ≈ ${kd(s,2)}`},
+      {t:'Grens met continuïteitscorrectie',type:'getal',hint:`De hele staaf van ${k} moet meedoen. Neem een halve ${hoog?'eraf':'erbij'}.`,velden:[{l:'grens',a:g}],diag:[[k,'Dan snijd je de staaf middendoor.'],[hoog?k+.5:k-.5,`Dan valt de staaf van ${k} er helemaal buiten.`]],tip:`${k} ${hoog?'−':'+'} 0,5`,uit:`grens ${nl(g)}`},
+      {t:'De kans',type:'getal',hint:`${hoog?`normalcdf(${nl(g)}; 10⁹⁹; ${nl(mu)}; ${kd(s,2)})`:`normalcdf(−10⁹⁹; ${nl(g)}; ${nl(mu)}; ${kd(s,2)})`}. ${REK}`,velden:[normVeld('kans',a)],diagFn:kansDiag(a,[[1-a,'Dat is de andere kant.']].filter(d=>Math.abs(d[0]-a)>.003)),tip:`z = (${nl(g)} − ${nl(mu)}) : ${kd(s,2)} ≈ ${kd((g-mu)/s,2)}`,uit:`P(X ${hoog?'≥':'≤'} ${k}) ≈ ${kd(a)}`}],
+    res:`P(X ${hoog?'≥':'≤'} ${k}) ≈ ${kd(a)}`};
+}
+/* ---------- hoger onderwijs ---------- */
+function vPoisson(){
+  const c=kies([['Bij een helpdesk komen gemiddeld','telefoontjes per uur binnen','telefoontjes'],['Op een weg gebeuren gemiddeld','pechgevallen per dag','pechgevallen'],['Een website krijgt gemiddeld','bestellingen per uur','bestellingen']]),dag=c[1].includes('dag'),l0=kies([1.5,2,3,4]),t=kies([.5,1,2]),l=l0*t,k=rnd(0,Math.ceil(l)+1),cum=Math.random()<.5&&k>0,a=cum?poisCum(l,k):pois(l,k),tw=t===.5?`een half ${dag?'etmaal':'uur'}`:t===1?`één ${dag?'dag':'uur'}`:`twee ${dag?'dagen':'uur'}`;
+  return {tag:'Poisson',ask:`${c[0]} ${nl(l0)} ${c[1]}. Ze komen onafhankelijk van elkaar.`,big:`Hoe groot is de kans op ${cum?'hoogstens':'precies'} ${k} ${c[2]} in ${tw}?`,cap:['Poissonverdeling','P(X = k) = e^(−λ) × λᵏ : k!'],
+    scene:f=>beeld(f>=1?staven({f:i=>pois(l,i),van:0,tot:Math.ceil(l+3.5*Math.sqrt(l)+1),hl:i=>f>=2&&(cum?i<=k:i===k)?2:1})+KB.tekst(f>=2?`kans ≈ ${kd(a)}`:`λ = ${nl(l)}`,284,{m:18}):KB.tekst([`λ = ?`,`per ${dag?'dag':'uur'}: ${nl(l0)}`],130),'Poissonverdeling'),
+    steps:[{t:'Het gemiddelde λ voor deze periode',tussen:t===1,type:'getal',hint:`Gemiddeld ${nl(l0)} per ${dag?'dag':'uur'}. Hoeveel verwacht je in ${tw}?`,velden:[{l:'λ',a:l}],diag:t===1?[]:[[l0,`Dat is per ${dag?'dag':'uur'}. Pas het aan de periode aan.`]],tip:`${nl(l0)} × ${nl(t)}`,uit:`λ = ${nl(l0)} × ${nl(t)} = ${nl(l)}`},
+      {t:'De kans',type:'getal',hint:cum?`Tel de kansen op 0 tot en met ${k} op. ${REK}`:`e^(−${nl(l)}) × ${nl(l)}${sup(k)} : ${k}!`,velden:[kans('kans',a)],diagFn:kansDiag(a,[[pois(l,k),`Dat is de kans op precies ${k}.`],[poisCum(l,k),`Dat is de kans op hoogstens ${k}.`]].filter(d=>Math.abs(d[0]-a)>.0011)),tip:cum?`poissoncdf(${nl(l)}; ${k})`:`poissonpdf(${nl(l)}; ${k})`,uit:cum?`P(X ≤ ${k}) ≈ ${kd(a)}`:`e^(−${nl(l)}) × ${nl(l)}${sup(k)} : ${k}! ≈ ${kd(a)}`}],
+    res:`λ = ${nl(l)}: kans ≈ ${kd(a)}`};
+}
+function vWachten(){
+  if(Math.random()<.5){
+    const p=kies([.1,.2,.25,.3,.5]),k=rnd(2,6),pas=Math.random()<.5,a=pas?(1-p)**(k-1)*p:(1-p)**k,w=kies([`Je gooit tot je raak hebt. De kans op raak is steeds ${nl(p)}.`,`Je opent pakjes tot je een zeldzame kaart vindt. De kans per pakje is ${nl(p)}.`]);
+    return {tag:'geometrisch',ask:w,big:pas?`Hoe groot is de kans dat het precies bij poging ${k} voor het eerst lukt?`:`Hoe groot is de kans dat het na ${k} pogingen nog niet gelukt is?`,cap:['Geometrische verdeling','Eerst alleen missers, dan raak.'],
+      scene:f=>beeld(staven({f:i=>(1-p)**(i-1)*p,van:1,tot:12,hl:i=>f>=2&&(pas?i===k:i>k)?2:1,xnaam:'poging'})+(f>=2?KB.tekst(`kans ≈ ${kd(a)}`,284,{m:18}):''),'Geometrische verdeling'),
+      steps:[{t:'Hoeveel missers eerst?',tussen:true,type:'getal',hint:pas?`Poging ${k} is raak. Wat was er daarvoor?`:'Alle pogingen zijn mis.',velden:[{l:'missers',a:pas?k-1:k}],tip:pas?`${k} − 1`:`${k}`,uit:`${pas?k-1:k} missers, elk met kans ${nl(rond(1-p))}`},
+        {t:'De kans',type:'getal',hint:pas?`${nl(rond(1-p))}${sup(k-1)} × ${nl(p)}`:`${nl(rond(1-p))}${sup(k)}`,velden:[kans('kans',a)],diagFn:kansDiag(a,[[(1-p)**k*p,'Je telde één misser te veel.'],[nCr(k,1)*p*(1-p)**(k-1),'Dat is precies één keer raak op een willekeurige plek. Hier is de laatste poging raak.']].filter(d=>Math.abs(d[0]-a)>.0011)),tip:'Vermenigvuldig de kansen van alle pogingen.',uit:`${nl(rond(1-p))}${sup(pas?k-1:k)}${pas?` × ${nl(p)}`:''} ≈ ${kd(a)}`}],
+      res:`kans ≈ ${kd(a)}`};
+  }
+  const g=kies([4,5,8,10,20]),t=kies([2,3,5,8,10,12]),links=Math.random()<.5,a=links?1-Math.exp(-t/g):Math.exp(-t/g);
+  return {tag:'exponentieel',ask:`De wachttijd tot de volgende klant is exponentieel verdeeld. Gemiddeld wacht je ${g} minuten.`,big:`Hoe groot is de kans dat je ${links?'korter':'langer'} dan ${t} minuten wacht?`,cap:['Exponentiële verdeling','P(T > t) = e^(−λt), met λ = 1 : gemiddelde.'],
+    scene:f=>beeld(klok({g:x=>Math.exp(-x/g)/g,x0:0,x1:Math.max(3.5*g,t*1.3),vlak:f>=2?[links?[0,t,2]:[t,1e9,2]]:[],merk:[[0,'0'],[t,`${t}`]]})+(f>=2?KB.tekst(`kans ≈ ${kd(a)}`,265,{m:18}):''),'Exponentiële verdeling'),
+    steps:[{t:'Bereken λ',tussen:true,type:'getal',hint:'λ is het gemiddelde aantal klanten per minuut.',velden:[{l:'λ',a:1/g,tol:.0005}],diag:[[g,'Dat is de gemiddelde wachttijd. λ is 1 gedeeld door dat getal.']],tip:`1 : ${g}`,uit:`λ = 1 : ${g} = ${nl(1/g)}`},
+      {t:'De kans',type:'getal',hint:`P(T > ${t}) = e^(−${nl(1/g)} × ${t}).${links?' Je hebt juist de andere kant nodig.':''}`,velden:[kans('kans',a)],diagFn:kansDiag(a,[[1-a,'Dat is de andere kant.']].filter(d=>Math.abs(d[0]-a)>.0011)),tip:links?`1 − e^(−${nl(t/g)})`:`e^(−${nl(t/g)})`,uit:`${links?`1 − e^(−${nl(t/g)})`:`e^(−${nl(t/g)})`} ≈ ${kd(a)}`}],
+    res:`kans ≈ ${kd(a)}`};
+}
+const SOORT={binomiaal:'vast aantal onafhankelijke pogingen met dezelfde kans',hypergeometrisch:'trekken zonder terugleggen uit een kleine groep',Poisson:'aantal gebeurtenissen in een vaste tijd',geometrisch:'aantal pogingen tot het eerste succes',exponentieel:'tijd tot de volgende gebeurtenis'};
+function vWelke(){
+  const s=kies(Object.keys(SOORT)),n=rnd(5,20),p=kies([.1,.2,.25,.4,.5]),N=kies([20,30,40]),K=N*kies([.1,.2,.5]),h=rnd(3,8),l=kies([2,3,5]),t=rnd(2,4);
+  const d={binomiaal:[`Je gooit ${n} keer op een doel. De kans op raak is steeds ${nl(p)}. X is het aantal keer raak.`,n*p,`${n} × ${nl(p)}`],hypergeometrisch:[`In een doos zitten ${N} pennen, waarvan ${K} leeg. Je pakt er ${h} tegelijk. X is het aantal lege pennen.`,h*K/N,`${h} × ${K} : ${N}`],Poisson:[`Op een balie komen gemiddeld ${l} mensen per uur af. X is het aantal mensen in ${t} uur.`,l*t,`${l} × ${t}`],geometrisch:[`Je gooit door tot het raak is. De kans op raak is steeds ${nl(p)}. X is het nummer van de poging die raak is.`,1/p,`1 : ${nl(p)}`],exponentieel:[`Er komen gemiddeld ${l} berichten per uur binnen. X is de tijd in uren tot het volgende bericht.`,1/l,`1 : ${l}`]}[s];
+  return {tag:'welke verdeling?',ask:d[0],big:'Welke verdeling past erbij, en wat is de verwachtingswaarde?',cap:['Kies het model','Tel je iets, of wacht je ergens op?'],
+    scene:f=>beeld(KB.tekst(f>=1?[s,...(SOORT[s].length>34?[SOORT[s].slice(0,SOORT[s].lastIndexOf(' ',34)),SOORT[s].slice(SOORT[s].lastIndexOf(' ',34)+1)]:[SOORT[s]]),...(f>=2?[`E(X) = ${kd(d[1],2)}`]:[])]:['aantal of tijd?','vast aantal pogingen?','terugleggen?'],90,{m:17}),'Kernwoorden van de verdeling'),
+    steps:[{t:'Kies de verdeling',type:'keuze',hint:'Let op: staat het aantal pogingen vast? Leg je terug? Gaat het om tijd?',opts:Object.keys(SOORT).map(q=>({t:q,ok:q===s,f:`Bij ${q}: ${SOORT[q]}.`})),uit:`${s}: ${SOORT[s]}`},
+      {t:'Verwachtingswaarde',type:'getal',hint:`Wat verwacht je gemiddeld? Rond zo nodig af op twee decimalen.`,velden:[veld('E(X)',d[1])],tip:d[2],uit:`${d[2]} = ${nl(rond(d[1],3))}`}],
+    res:`${s}, E(X) = ${kd(d[1],2)}`};
+}
+const BASIS=[vVerwacht,vSpel,vBinPrecies,vBinCum,vBinEV,vVuist,vNormaal,vGrens],MEER=[vSd,vOptellen,vBenader];
+const LEVELS=[
+  {id:1,title:'Verwachtingswaarde',ex:'waarde × kans, optellen',desc:'Bereken het gemiddelde op de lange duur.',maak:vVerwacht},
+  {id:2,title:'Eerlijk spel?',ex:'uitkering − inleg',desc:'Bereken de gemiddelde winst van een loterij.',maak:vSpel},
+  {id:3,niv:HV,title:'Standaardafwijking',ex:'μ → variantie → σ',desc:'Meet de spreiding van een kansverdeling.',maak:vSd},
+  {id:4,niv:HV,title:'Optellen en middelen',ex:'σ × √n of σ : √n',desc:'Bereken μ en σ van een som of een gemiddelde.',maak:vOptellen},
+  {id:5,title:'Binomiaal: precies k',ex:'10 nCr 3 × p³ × (1 − p)⁷',desc:'Bereken de kans op een precies aantal keer raak.',maak:vBinPrecies},
+  {id:6,title:'Binomiaal: hoogstens en minstens',ex:'P(X ≥ 5) = 1 − P(X ≤ 4)',desc:'Schrijf de vraag om en gebruik cumulatieve kansen.',maak:vBinCum},
+  {id:7,title:'Binomiaal: μ en σ',ex:'μ = n × p',desc:'Bereken verwachting en standaardafwijking.',maak:vBinEV},
+  {id:8,title:'Vuistregels van de klokvorm',ex:'68% en 95%',desc:'Schat percentages met hele standaardafwijkingen.',maak:vVuist},
+  {id:9,title:'Normale verdeling: kans',ex:'oppervlakte = kans',desc:'Bereken een kans bij elke grens.',maak:vNormaal},
+  {id:10,title:'Normale verdeling: grens',ex:'laagste 5% → grens',desc:'Reken van een kans terug naar een grens.',maak:vGrens},
+  {id:11,niv:HV,title:'Normale benadering',ex:'grens op ,5',desc:'Benader een binomiale kans met de klokvorm.',maak:vBenader},
+  {id:12,niv:HO,title:'Poisson',ex:'λ per periode',desc:'Tel gebeurtenissen in een vaste tijd.',maak:vPoisson},
+  {id:13,niv:HO,title:'Wachten',ex:'geometrisch en exponentieel',desc:'Bereken kansen op een wachttijd.',maak:vWachten},
+  {id:14,niv:HO,title:'Welke verdeling?',ex:'kies uit vijf',desc:'Herken de verdeling in een verhaal.',maak:vWelke},
+  {id:15,title:'Alles door elkaar',ex:'kies zelf de aanpak',desc:'Alle onderdelen van jouw niveau door elkaar.',maak:()=>kies(NIV==='havo'?BASIS:NIV==='ho'?[...BASIS,...MEER,vPoisson,vWachten,vWelke]:[...BASIS,...MEER])()},
+];
+const startBeeld=()=>beeld(staven({f:k=>bin(20,.4,k),van:0,tot:17,hl:k=>k<=6?2:1,kromme:[8,Math.sqrt(4.8)]}),'Binomiale verdeling met een klokvorm eroverheen',260);
+
+/* ---------- Vrij proberen ---------- */
+let V=Object.assign({modus:'bin',n:20,p:40,a:5,b:9,klok:true,mu:180,sd:7,l:170,r:190,la:3,k:2},lees('vrij',{}));
+const VMODI=[['bin','Binomiaal'],['norm','Normaal'],['pois','Poisson']];
+function renderVrij(){
+  const m=V.modus;
+  $('#left').innerHTML=`<section class="card">${vrijKop('<p>Kies een verdeling en verander de getallen. Het gekleurde deel is de kans van <i>van</i> tot en met <i>tot</i>. Je kunt dit ook als rekenmachine gebruiken bij Oefenen: je vraag blijft daar staan.</p>','Verander de getallen en kijk hoe de verdeling verandert.')}
+    <div class="pick"><h3>Kies een verdeling</h3><span class="seg" role="group" aria-label="Verdeling">${VMODI.map(([k,t])=>`<button type="button" data-modus="${k}" aria-pressed="${m===k}">${t}</button>`).join('')}</span></div>
+    ${m==='bin'?schuif('n','n',1,150,1,V.n)+schuif('p','p (%)',1,99,1,V.p)+schuif('a','van',0,150,1,V.a)+schuif('b','tot',0,150,1,V.b)+`<div class="actions"><button type="button" class="chipbtn" id="klokknop" aria-pressed="${V.klok}">Klokvorm erbij</button></div>`
+      :m==='norm'?`<form id="nvelden" class="velden">${[['mu','gemiddelde μ'],['sd','standaardafwijking σ'],['l','van'],['r','tot']].map(([k,t])=>`<label class="veld"><span>${t}</span><input id="v_${k}" inputmode="decimal" autocomplete="off" value="${nl(V[k])}"></label>`).join('')}</form><p class="small">Geen ondergrens of bovengrens? Maak het vak leeg.</p>`
+      :`<form id="nvelden" class="velden"><label class="veld"><span>gemiddelde λ</span><input id="v_la" inputmode="decimal" autocomplete="off" value="${nl(V.la)}"></label></form>`+schuif('k','k',0,30,1,V.k)}
+    <p class="formule" id="vform" aria-live="polite"></p><table class="telling"><tbody id="vtab"></tbody></table></section>`;
+  $('#left').querySelectorAll('[data-modus]').forEach(b=>b.onclick=()=>{V.modus=b.dataset.modus;renderVrij();$(`[data-modus="${V.modus}"]`).focus();});
+  $('#left').querySelectorAll('input[type=range]').forEach(s=>s.oninput=()=>{V[s.id.slice(2)]=+s.value;$('#o_'+s.id.slice(2)).textContent=nl(+s.value);vrijBeeld();});
+  if($('#klokknop'))$('#klokknop').onclick=()=>{V.klok=!V.klok;$('#klokknop').setAttribute('aria-pressed',String(V.klok));vrijBeeld();};
+  if($('#nvelden')){$('#nvelden').onsubmit=e=>e.preventDefault();$('#left').querySelectorAll('#nvelden input').forEach(i=>i.oninput=()=>{const k=i.id.slice(2),w=getal(i.value);if(w==null&&k!=='l'&&k!=='r')return;V[k]=w;vrijBeeld();});}
+  vrijBeeld();
+}
+function vrijBeeld(){
+  bewaar('vrij',V);const rw=(a,b)=>`<tr><td>${a}</td><td>${b}</td></tr>`,zet=(f,t)=>{$('#vform').textContent=f;$('#vtab').innerHTML=t;};
+  if(V.modus==='bin'){const {n,a}=V,b=Math.min(V.b,n),p=V.p/100,mu=n*p,s=Math.sqrt(mu*(1-p)),k=b<a?0:binCum(n,p,b)-(a?binCum(n,p,a-1):0);
+    toon(beeld(binBeeld(n,p,i=>i>=a&&i<=b?2:1,V.klok?{kromme:[mu,s]}:{}),`Binomiale verdeling met n ${n} en p ${V.p} procent`,260));
+    zet(b<a?'Kies "van" kleiner dan "tot".':`P(${a} ≤ X ≤ ${b}) = ${kd(k,4)}`,rw('verwachtingswaarde μ',kd(mu,2))+rw('standaardafwijking σ',kd(s,2))+rw(`precies ${b}`,kd(bin(n,p,b),4))+rw(`hoogstens ${b}`,kd(binCum(n,p,b),4))+rw(`minstens ${a}`,kd(a>n?0:1-(a?binCum(n,p,a-1):0),4)));
+    caption('Binomiale verdeling','Maak n groter. De staven gaan steeds meer op de klokvorm lijken.');return;}
+  if(V.modus==='norm'){const {mu,sd}=V,l=V.l??-Infinity,r=V.r??Infinity;if(!(sd>0)){zet('σ moet groter zijn dan 0.','');return;}const k=r>l?norm(l,r,mu,sd):0,mk=[[mu,nl(mu)]];[l,r].forEach(x=>{if(Number.isFinite(x)&&Math.abs(x-mu)<3.6*sd&&x!==mu)mk.push([x,nl(x),KB.BRUIN,20]);});
+    toon(beeld(klok({mu,sd,vlak:r>l?[[l,r,2]]:[],merk:mk}),`Normale verdeling met gemiddelde ${nl(mu)} en standaardafwijking ${nl(sd)}`,250));
+    zet(r>l?`kans ≈ ${kd(k,4)}`:'Kies "van" kleiner dan "tot".',(Number.isFinite(l)?rw(`z bij ${nl(l)}`,kd((l-mu)/sd,3)):'')+(Number.isFinite(r)?rw(`z bij ${nl(r)}`,kd((r-mu)/sd,3))+rw(`links van ${nl(r)}`,kd(norm(-Infinity,r,mu,sd),4)):'')+rw('laagste 2,5% tot',nl(rond(mu+phiInv(.025)*sd,2)))+rw('hoogste 2,5% vanaf',nl(rond(mu+phiInv(.975)*sd,2))));
+    caption('Normale verdeling','De oppervlakte van het gekleurde vlak is de kans.');return;}
+  const la=klem(V.la,.1,30),k=V.k;toon(beeld(staven({f:i=>pois(la,i),van:0,tot:Math.max(6,Math.ceil(la+4*Math.sqrt(la))),hl:i=>i===k?2:1}),`Poissonverdeling met gemiddelde ${nl(la)}`,260));
+  zet(`P(X = ${k}) = ${kd(pois(la,k),4)}`,rw('gemiddelde λ',nl(la))+rw('standaardafwijking √λ',kd(Math.sqrt(la),2))+rw(`hoogstens ${k}`,kd(poisCum(la,k),4))+rw(`meer dan ${k}`,kd(1-poisCum(la,k),4)));
+  caption('Poissonverdeling',V.la===la?'Zo tel je zeldzame gebeurtenissen in een vaste tijd.':'λ mag hier van 0,1 tot en met 30 lopen.');
+}
+
+/* ---------- Uitleg ---------- */
+const DOBBEL=[0,1,2,3],DP=[.4,.3,.2,.1];
+const WALKS=[
+  {n:'Gemiddeld',s:[
+    {id:'verwachting',t:'Verwachtingswaarde',p:'Een kapper krijgt per kwartier 0, 1, 2 of 3 klanten, met kansen 0,4 · 0,3 · 0,2 · 0,1. Het gemiddelde op de lange duur is 0 × 0,4 + 1 × 0,3 + 2 × 0,2 + 3 × 0,1 = <b>1</b>. Dat heet de <b>verwachtingswaarde</b> E(X) of μ.',sc:()=>beeld(tabelBeeld(DOBBEL,DP)+stavenTabel(DOBBEL,DP,{lijn:[[1,'E(X) = 1']],b:140,h:105}),'Kansverdeling met verwachtingswaarde 1',306)},
+    {id:'eerlijk',t:'Eerlijk spel',p:'Een lot kost € 2. Er zijn 100 loten, met één prijs van € 50 en tien van € 5. Gemiddeld krijg je (50 + 50) : 100 = € 1 terug. Per lot verlies je gemiddeld <b>€ 1</b>. Bij een <b>eerlijk spel</b> is dat 0.',sc:()=>beeld(KB.tabel([['uitkering','€ 0','€ 5','€ 50'],['kans','0,89','0,1','0,01']],{y:50,h:44,b0:92})+KB.tekst(['gemiddeld terug: € 1','1 − 2 = −1'],190,{m:18}),'Tabel van een loterij')},
+    {id:'spreiding',t:'Standaardafwijking',p:'Neem dezelfde kapper met μ = 1. De verschillen met 1 zijn −1, 0, 1 en 2. Kwadrateer ze, neem ze keer de kans en tel op: 0,4 + 0 + 0,2 + 0,4 = 1. Dat is de <b>variantie</b>. De wortel daarvan is de <b>standaardafwijking</b> σ = 1.',sc:()=>beeld(tabelBeeld(DOBBEL,DP,[1,0,1,4],'(x − μ)²')+KB.tekst(['variantie = 1','σ = √1 = 1'],190,{m:19}),'Tabel met gekwadrateerde verschillen')},
+    {id:'optellen',t:'Optellen en middelen',p:'Een appel weegt 150 gram met σ = 10. Vier appels wegen samen gemiddeld 600 gram. De standaardafwijking is niet 40, maar 10 × √4 = <b>20</b>. Bij het gemiddelde van vier appels is hij 10 : √4 = <b>5</b>. Dit is de <b>wortel-n-wet</b>. De appels moeten onafhankelijk zijn.',sc:()=>beeld(klok({mu:600,sd:20,vlak:[[580,620,2]],merk:[[580,'580'],[600,'600'],[620,'620']]})+KB.tekst('σ = 10 × √4 = 20',262,{m:18}),'Klokvorm rond 600 gram')}]},
+  {n:'Binomiaal',s:[
+    {id:'binomiaal',t:'Binomiale verdeling',p:'Je neemt 5 strafschoppen. De kans op raak is steeds 0,6. Precies 3 keer raak: er zijn 5 nCr 3 = 10 volgordes, elk met kans 0,6³ × 0,4². Samen 10 × 0,03456 ≈ <b>0,346</b>. Het aantal keer raak is <b>binomiaal verdeeld</b>.',sc:()=>beeld(staven({f:k=>bin(5,.6,k),tot:5,hl:k=>k===3?2:1,getal:true,xnaam:'aantal raak'}),'Binomiale verdeling met n 5 en p 0,6',270)},
+    {id:'cumulatief',t:'Hoogstens en minstens',p:'De rekenmachine geeft met binomcdf alleen P(X ≤ k). Schrijf je vraag dus om. Minstens 4 van de 5 is alles <b>behalve</b> 0 tot en met 3: P(X ≥ 4) = 1 − P(X ≤ 3) ≈ 1 − 0,663 = <b>0,337</b>.',sc:()=>beeld(staven({f:k=>bin(5,.6,k),tot:5,hl:k=>k>=4?2:1,xnaam:'aantal raak'})+KB.tekst('1 − P(X ≤ 3)',290,{m:17}),'Binomiale verdeling, 4 en 5 gekleurd',302)},
+    {id:'binomiaal-ev',t:'μ en σ bij binomiaal',p:'Bij 100 strafschoppen met kans 0,6 verwacht je 100 × 0,6 = <b>60</b> doelpunten. De standaardafwijking is √(100 × 0,6 × 0,4) = √24 ≈ <b>4,90</b>. Korter: μ = np en σ = √(np(1 − p)).',sc:()=>beeld(binBeeld(100,.6,k=>Math.abs(k-60)<=4.9?2:1,{lijn:[[60,'μ = 60']]}),'Binomiale verdeling rond 60',260)}]},
+  {n:'Normaal',s:[
+    {id:'klokvorm',t:'De klokvorm',p:'Lengtes, gewichten en meetfouten liggen vaak in een <b>klokvorm</b> rond het gemiddelde. Dat heet een <b>normale verdeling</b>. Je hebt er twee getallen voor nodig: μ (waar de top ligt) en σ (hoe breed de klok is). De <b>oppervlakte</b> onder de grafiek is de kans.',sc:()=>beeld(klok({mu:180,sd:7,vlak:[[180,187,2]],merk:[[166,'166'],[173,'173'],[180,'180'],[187,'187'],[194,'194']]})+KB.tekst('μ = 180 en σ = 7',262,{m:18}),'Klokvorm rond 180')},
+    {id:'vuistregels',t:'Vuistregels',p:'Ongeveer <b>68%</b> ligt minder dan 1σ van het gemiddelde. Ongeveer <b>95%</b> ligt minder dan 2σ van het gemiddelde. Boven μ + 2σ ligt dus nog maar 2,5%.',sc:()=>beeld(klok({mu:180,sd:7,vlak:[[166,194,1],[173,187,2]],merk:[[166,'166'],[173,'173'],[180,'180'],[187,'187'],[194,'194']]})+KB.tekst('68% oranje, samen met blauw 95%',262,{m:16}),'Klokvorm met 68 en 95 procent')},
+    {id:'normaal-kans',t:'Een kans berekenen',p:'Hoeveel deel is langer dan 190 cm? De z-waarde zegt hoeveel σ je van μ zit: (190 − 180) : 7 ≈ 1,43. De rekenmachine geeft normalcdf(190; 10⁹⁹; 180; 7) ≈ <b>0,077</b>.',sc:()=>beeld(klok({mu:180,sd:7,vlak:[[190,Infinity,2]],merk:[[180,'180'],[190,'190']]})+KB.tekst('z ≈ 1,43 · kans ≈ 0,077',262,{m:17}),'Klokvorm met de rechterstaart gekleurd')},
+    {id:'grens',t:'Een grens zoeken',p:'Vanaf welke lengte hoor je bij de langste 10%? Links van die grens ligt 0,90. Dan is invNorm(0,90; 180; 7) ≈ <b>189,0</b> cm. Je rekent dus van kans naar grens.',sc:()=>beeld(klok({mu:180,sd:7,vlak:[[188.97,Infinity,2]],merk:[[180,'180'],[188.97,'189,0']]})+KB.tekst('links 0,90 · rechts 0,10',262,{m:17}),'Klokvorm met de hoogste 10 procent')},
+    {id:'benadering',t:'Normale benadering',p:'Bij grote n lijkt de binomiale verdeling op een klok. Neem n = 100 en p = 0,6: μ = 60 en σ ≈ 4,90. Voor P(X ≤ 55) neem je als grens <b>55,5</b>, want de hele staaf van 55 doet mee. Dat heet de <b>continuïteitscorrectie</b>. De kans is ≈ 0,179.',sc:()=>beeld(binBeeld(100,.6,k=>k<=55?2:1,{kromme:[60,Math.sqrt(24)]}),'Binomiale staven met klokvorm',260)}]},
+  {n:'Hbo en wo',s:[
+    {id:'poisson',t:'Poissonverdeling',p:'Een helpdesk krijgt gemiddeld 3 telefoontjes per uur, onafhankelijk van elkaar. Het aantal in een uur is <b>Poissonverdeeld</b> met λ = 3. De kans op precies 2 is e⁻³ × 3² : 2! ≈ <b>0,224</b>. De standaardafwijking is √λ.',sc:()=>beeld(staven({f:k=>pois(3,k),tot:9,hl:k=>k===2?2:1})+KB.tekst('λ = 3',284,{m:18}),'Poissonverdeling met gemiddelde 3')},
+    {id:'wachten',t:'Wachten op het eerste succes',p:'De kans op raak is 0,3. Pas raak bij poging 4: 0,7³ × 0,3 ≈ <b>0,103</b>. Dat is de <b>geometrische</b> verdeling. Wacht je in echte tijd, dan gebruik je de <b>exponentiële</b> verdeling: P(T > t) = e<sup>−λt</sup>.',sc:()=>beeld(staven({f:k=>.7**(k-1)*.3,van:1,tot:12,hl:k=>k===4?2:1,xnaam:'poging'}),'Geometrische verdeling',260)},
+    {id:'hypergeometrisch',t:'Zonder terugleggen',p:'Trek je zonder terugleggen uit een kleine groep, dan verandert de kans steeds. Dan geldt de <b>hypergeometrische</b> verdeling. Die reken je uit met combinaties. Is de groep heel groot, dan maakt terugleggen bijna niets uit en mag je binomiaal rekenen.',sc:()=>beeld(KB.vaas([[4,3,'R'],[6,0,'W']],{y:30})+KB.tekst(['P(1 rood bij 3) = 0,5','met terugleggen: 0,432'],190,{m:17}),'Vaas met 4 rode en 6 witte ballen')}]},
+  {n:'Veelgemaakte fouten',s:[
+    {id:'fout-minstens',t:'Minstens',p:'P(X ≥ 4) is 1 min alles wat <b>kleiner</b> is dan 4. De 4 zelf moet blijven staan.',sc:()=>foutBeeld('P(X ≥ 4)\n= 1 − P(X ≤ 4)','P(X ≥ 4)\n= 1 − P(X ≤ 3)')},
+    {id:'fout-sd',t:'Standaardafwijkingen optellen',p:'Tel nooit standaardafwijkingen op. Tel de <b>varianties</b> op en neem dan de wortel.',sc:()=>foutBeeld('vier appels, σ = 10\n10 + 10 + 10 + 10 = 40','√(100 + 100 + 100 + 100)\n= 20')},
+    {id:'fout-precies',t:'Precies één waarde',p:'Bij een normale verdeling is de kans op <b>precies</b> 180 cm gelijk aan 0. Een lijn heeft geen oppervlakte. Bedoel je afgerond 180, neem dan het stuk van 179,5 tot 180,5.',sc:()=>foutBeeld('normalpdf bij 180\nis de kans op 180','van 179,5 tot 180,5:\nkans ≈ 0,057')}]},
+];
+const LAB={id:'kansverdelingen',NIVEAUS:[['havo','havo'],['vwo','vwo'],['ho','hbo/wo']],uitlegNiv:{vwo:['spreiding','optellen','benadering','fout-sd'],ho:['poisson','wachten','hypergeometrisch']},titel:'Kansverdelingen',LEVELS,startBeeld,startCap:'Binomiaal en normaal',WALKS,HULP,renderVrij,
+  leerpadNoot:'Heb je een rekenhulp nodig? Bij <i>Vrij proberen</i> kun je elke kans aflezen. Je vraag blijft dan staan.',
+  uitlegInfo:['Wat is een kansverdeling?','Een kansverdeling laat zien welke uitkomsten er zijn en hoe groot de kans op elke uitkomst is. Alle kansen samen zijn 1.'],
+  doelen:['Je kunt een verwachtingswaarde berekenen en zeggen of een spel eerlijk is.','Je kunt binomiale kansen berekenen: precies, hoogstens en minstens.','Je kunt μ en σ van een binomiale verdeling berekenen.','Je kunt de vuistregels van de normale verdeling gebruiken.','Je kunt bij een normale verdeling een kans of een grens berekenen.','Vwo: je kunt de standaardafwijking berekenen en de wortel-n-wet gebruiken.','Vwo: je kunt een binomiale kans benaderen met de normale verdeling.','Hbo/wo: je kunt rekenen met Poisson en wachttijden, en de juiste verdeling kiezen.'],
+  opRij:`<table><thead><tr><th>Verdeling</th><th>Wanneer</th><th>μ</th><th>σ</th></tr></thead><tbody>
+    <tr><td>binomiaal</td><td>n pogingen, vaste kans p</td><td>np</td><td>√(np(1 − p))</td></tr><tr><td>normaal</td><td>klokvorm</td><td>μ</td><td>σ</td></tr><tr><td>som van n</td><td>onafhankelijk</td><td>nμ</td><td>σ√n</td></tr><tr><td>gemiddelde van n</td><td>onafhankelijk</td><td>μ</td><td>σ : √n</td></tr>
+    <tr><td>Poisson</td><td>aantal in vaste tijd</td><td>λ</td><td>√λ</td></tr><tr><td>geometrisch</td><td>poging van het eerste succes</td><td>1 : p</td><td>√(1 − p) : p</td></tr><tr><td>exponentieel</td><td>wachttijd</td><td>1 : λ</td><td>1 : λ</td></tr></tbody></table>
+    <p class="hand">P(X ≥ k) = 1 − P(X ≤ k − 1). Bij een continue verdeling is de kans op precies één waarde 0.</p>`};
+start();
+</script>
+</body>
+</html>

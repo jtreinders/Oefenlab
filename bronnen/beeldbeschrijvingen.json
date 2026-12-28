@@ -226,5 +226,12 @@
     "Een vierkant met zijn vier symmetrieassen",
     "Een propeller met drie bladen die om zijn midden draait",
     "Zeshoekige tegels die rond een punt precies passen"
+  ],
+  "wiskunde/kansverdelingen.html": [
+    "Staafdiagram van een binomiale verdeling met een klokvorm eroverheen",
+    "Een klokvorm met het vlak tussen twee grenzen gekleurd",
+    "Een tabel met kansen en een staafdiagram met de verwachtingswaarde",
+    "Een klokvorm met 68 en 95 procent rond het gemiddelde",
+    "Een Poissonverdeling met één staaf gekleurd"
   ]
 }
