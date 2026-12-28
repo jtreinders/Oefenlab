@@ -1,4 +1,4 @@
-/* Hulpteksten bij Uitleg van Geodriehoek (gedeeld/uitleghulp.js, regels: LABSTIJL.md §7a), met drie animaties (uitlegbeeld.js).
+/* Hulpteksten bij Uitleg van Geodriehoek (gedeeld/uitleghulp.js, regels: LABSTIJL.md §7a), met vijf animaties (uitlegbeeld.js).
    Stap-ID's: STEPS in geodriehoek.html, plus het blok Twee getallenbogen. Getest in bronnen/tests/uitleghulp-wiskunde.test.mjs */
 (function () {
   const { maak, zet, T, L, V, C, boog, lijnpad, pk, rij, BRUIN, VAK, INKT } = globalThis.WisBeeld;
@@ -20,6 +20,20 @@
   teken: (s, i) => { const X = 180, Y = 180, e = pk(X, Y, s.l, 40), k = pk(X, Y, 62, 40); return half(X, Y, 118) + T(...pk(X, Y + 5, 134, 90), '90', { m: 14, k: VAK }) + (s.l > 62.5 ? L(...k, ...e, { k: BRUIN, d: 3 }) + L(X + 62, Y, X + s.l, Y, { k: BRUIN, d: 3 }) : '') + L(X, Y, ...k, { d: 4 }) + L(X, Y, X + 62, Y, { d: 4 }) + boog(X, Y, 30, 0, 40, { k: BRUIN }) + T(...pk(X, Y + 6, 48, 20), i ? '40°' : '?', { m: 16 }); } }));
 
   /* Dezelfde hoek van 60°, een keer vanaf rechts en een keer vanaf links geteld. */
+  /* De echte geodriehoek (meetinstrumenten.js) schuift met de nul naar het hoekpunt en draait dan. */
+  zet('geo-schuif', maak({ naam: 'Een geodriehoek schuift met de nul naar het hoekpunt en draait daarna tot de lange kant op een been ligt', hoog: 252, scenes: [
+    ['De geodriehoek ligt ergens op het blad. De nul zit in het midden van de lange kant.', { x: 236, y: 112, d: -25 }],
+    ['Eerst schuiven: leg de nul precies op het hoekpunt. Houd hem daar vast.', { x: 130, y: 196 }],
+    ['Dan draaien: tot de lange kant op een been ligt.', { d: 0 }]],
+  teken: s => L(130, 196, 330, 196, { d: 4 }) + L(130, 196, ...pk(130, 196, 170, 65), { d: 4 }) + globalThis.WisMeet.geodriehoek({ x: s.x, y: s.y, rot: 180 - s.d, m: .42, o: .9 }) + C(s.x, s.y, 4.5, { k: 2 }) }));
+
+  /* Twee kleuren vullen samen de halve cirkel: 30 + 150, 60 + 120. */
+  zet('geo-samen', maak({ naam: 'Een wijzer verdeelt een halve cirkel in twee stukken die samen steeds 180 graden zijn', hoog: 206, scenes: [
+    ['Een halve cirkel is 180°. De wijzer staat op 60 van rechts. Van links is dat 120.', { h: 60 }],
+    ['Zet de wijzer op 30. Rechts wordt het stuk kleiner, links wordt het precies zo veel groter: 150.', { h: 30 }],
+    ['Op 90 zijn ze even groot. Samen blijft het altijd 180.', { h: 90 }]],
+  teken: s => { const vlak = (a, b, k) => V([[180, 176], ...Array.from({ length: 31 }, (_, i) => pk(180, 176, 128, a + (b - a) * i / 30))], { k }), q = (h, t) => T(...pk(180, 182, 82, h), t, { m: 20 }); return vlak(0, s.h, 2) + vlak(s.h, 180, 1) + L(180, 176, ...pk(180, 176, 146, s.h), { d: 4 }) + q(s.h / 2, Math.round(s.h) + '°') + q((180 + s.h) / 2, 180 - Math.round(s.h) + '°'); } }));
+
   zet('geo-kanten', maak({ naam: 'Een hoek van 60 graden wordt vanaf rechts en vanaf links geteld op de gradenboog', hoog: 220, scenes: [
     ['Twee rijen getallen. De blauwe rij begint rechts bij 0. De bruine rij begint links bij 0.', {}],
     ['Het been ligt rechts. Daar begin je. Loop langs de blauwe rij: 0, 10, 20 … tot 60.', {}],
@@ -35,7 +49,7 @@
     },
     'neerleggen': {
       snap: `<p>De nul zit <b>niet</b> op een punt van de geodriehoek. Hij zit in het midden van de lange kant.</p>
-<p>Doe het in twee keer. <b>Eerst schuiven:</b> de nul op het hoekpunt. Houd hem daar vast. <b>Dan draaien:</b> tot de lange kant op een been ligt. Zie je het andere been niet onder de geodriehoek? Draai dan een halve slag.</p>`,
+<p>Doe het in twee keer. <b>Eerst schuiven:</b> de nul op het hoekpunt. Houd hem daar vast. <b>Dan draaien:</b> tot de lange kant op een been ligt. Zie je het andere been niet onder de geodriehoek? Draai dan een halve slag.</p>${anim('geo-schuif')}`,
       meer: `<p>Is een been te kort om af te lezen? Maak het gewoon <b>langer</b>. De hoek verandert daar niet van.</p>
 <p>Een hoek zegt hoe ver de benen <b>openstaan</b>. Hoe lang ze zijn, maakt niet uit.</p>${anim('geo-benen')}`
     },
@@ -43,7 +57,7 @@
     'aflezen': { geen: 'het beeld vergroot de plek; de controle met scherp of stomp staat in de stap' },
     'getallenbogen': {
       snap: `<p>Kijk niet eerst naar het antwoord, maar naar het <b>begin</b>. Zet je vinger op het been langs de lange kant. Welke rij heeft daar een 0? Die rij gebruik je.</p>${anim('geo-kanten')}`,
-      meer: `<p>De twee getallen op één plek zijn <b>samen altijd 180</b>. Waar 60 staat, staat ook 120. Waar 30 staat, staat ook 150.</p>
+      meer: `<p>De twee getallen op één plek zijn <b>samen altijd 180</b>. Waar 60 staat, staat ook 120. Waar 30 staat, staat ook 150.</p>${anim('geo-samen')}
 <p>Dat komt doordat een halve cirkel 180° is. Wat je van rechts telt en wat je van links telt, vult samen de hele boog.</p>`
     },
     vervolg: [
