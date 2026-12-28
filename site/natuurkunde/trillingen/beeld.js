@@ -1,6 +1,6 @@
 /* Trillingen – het beeld. Geen DOM. Elke beweging komt uit kern.js; de tijd loopt gelijk met de klok.
    De massa en de stip in de grafiek staan steeds op dezelfde hoogte: links gebeurt het, rechts wordt het getekend. */
-import {komma as k, Tveer, Tslinger, uitwijking, snelheid, gedempt, gedwongen, respons} from './kern.js';
+import {komma as k, hart, Tveer, Tslinger, uitwijking, snelheid, gedempt, gedwongen, respons} from './kern.js';
 import {INKT, VAK, BLAUW, GRIJS, GROEN, LICHT, LUCHT, TAU, f, klem, tx, lijn, stip, bol, pijl, maat, GR, assen, spoor} from '../../gedeeld/tekenbouw.js';
 /** Trekveer van (x, y0) naar (x, y1); de windingen gaan mee uit elkaar. */
 const veer = (x, y0, y1, b = 11, d = 2.4, n = 11) => { const a = y0 + 8, e = y1 - 6, p = [[x, y0], [x, a]]; for (let i = 0; i < n; i++) p.push([x + (i % 2 ? -b : b), a + (e - a) * (i + .5) / n]); p.push([x, e], [x, y1]); return lijn(p, INKT, d); };
@@ -29,6 +29,16 @@ const S = {
     if (a || B.toonA) vast += pijl(X(B.T / 4), y, 0, -B.A * sch, BLAUW, 4) + tx(X(B.T / 4) + 14, y - B.A * sch / 2 + 6, 'A', 'start', 18, BLAUW);
     if (a || B.toonT) vast += maat(X(B.T / 4), y - B.A * sch - 12, X(B.T * 1.25), y - B.A * sch - 12) + tx(X(B.T * .75), y - B.A * sch - 18, 'T', 'middle', 18);
     return {vast, label: `Diagram van de uitwijking tegen de tijd.${a ? ` Amplitude ${k(B.A)} centimeter, trillingstijd ${k(B.T)} seconde.` : ` De tijdas loopt van 0 tot ${B.W} seconde.`}`, legenda: []};
+  },
+  /* Kloppend hart links, cardiogram rechts. In een opgave ligt het hele diagram er al. */
+  hart(B) {
+    const {T, W} = B, a = !B.open || B.klaar || B.toonT, g = {x0: 168, x1: 466}, y = 214, sch = 128, X = s => g.x0 + (g.x1 - g.x0) * s / W, piek = i => (.3 + i) * T;
+    const blad = Array.from({length: W * 10 + 1}, (_, i) => lijn([[X(i / 10), 50], [X(i / 10), 258]], i % 5 ? '#f3d9d2' : '#e5aa9b', 1)).join('') + Array.from({length: 11}, (_, i) => lijn([[g.x0, 50 + i * 20.8], [g.x1, 50 + i * 20.8]], '#f3d9d2', 1)).join('') + Array.from({length: W * 2 + 1}, (_, i) => i % 2 ? '' : tx(X(i / 2), 278, k(i / 2), 'middle', 14)).join('') + tx(466, 302, 't (s)', 'end', 14) + tx(g.x0, 26, 'spanning', 'start', 14);
+    const p = Array.from({length: 501}, (_, i) => [X(W * i / 500), y - sch * hart(W * i / 500, T)]), maatT = a ? maat(X(piek(0)), 62, X(piek(1)), 62) + tx((X(piek(0)) + X(piek(1))) / 2, 48, 'T', 'middle', 17) : '';
+    const klop = t => { const u = ((t - .3 * T) % T + T) % T, s = 1 - .16 * Math.exp(-(((u - .14) / .09) ** 2)); return `<g transform="translate(76 160) scale(${f(s * 100) / 100})"><path d="M0 48C-66 4 -50 -46 -20 -44C-6 -43 0 -30 0 -26C0 -30 6 -43 20 -44C50 -46 66 4 0 48z" fill="${VAK}" stroke="${INKT}" stroke-width="2.6" stroke-linejoin="round"/></g>`; };
+    return {vast: blad + maatT + tx(76, 240, 'hart', 'middle', 14) + (B.open ? lijn(p, INKT, 2.4) : '') + (a ? tx(6, 316, `T = ${k(T)} s · ${k(60 / T)} slagen per minuut`, 'start', 15) : ''),
+      los: t => { const nu = t % W, n = Math.max(1, Math.round(500 * nu / W)); return klop(t) + (B.open ? bol(X(nu), y - sch * hart(nu, T), 5) : lijn(p.slice(0, n + 1), INKT, 2.4) + bol(...p[n], 5)); }, eind: W * .97,
+      label: `Een cardiogram met om de zoveel tijd een scherpe piek.${a ? ` De periode is ${k(T)} seconde.` : ` De tijdas loopt tot ${W} seconde.`}`, legenda: []};
   },
   stand(B) {
     const x = 240, m = 170, A = 78, u = uitwijking(B.fase, 1, 1), v = snelheid(B.fase, 1, 1) / TAU, y = m - A * u, a = !B.open;
