@@ -65,11 +65,11 @@ Een deel is al gemeld. De aantallen vragen zijn nieuw gemeten.
 
 | Plek | Wat is er mis | Gemeld in |
 |---|---|---|
-| Leidingnet vrij monteren (T-177) | 3 vaste vragen, geen vragen uit het model | Nog niet apart gemeld |
+| Leidingnet vrij monteren (T-177) | 3 vaste vragen, geen vragen uit het model | #2668 |
 | Waterslag met demping (T-179) | 7 vaste vragen, geen vragen uit het model | #2650 |
 | Warmtebehandeling (T-057) | 7 modelvragen en de hint bij de oven verklapt het antwoord | #2145, #2650 |
 | Plasmasnijden (T-047) | 10 modelvragen, de eigen test vraagt 12 | #2145 |
-| Vacuümtechniek (T-070) | 11 modelvragen, de eigen test vraagt 12 | Nog niet apart gemeld |
+| Vacuümtechniek (T-070) | 11 modelvragen, de eigen test vraagt 12 | #2668 |
 | Vermogenselektronicalab | 3 opdrachten per proef en nog geen hulpknoppen | #2604 |
 | Technieklabs in Zo leer je dit | 10 van de labs in `site/techniek/` hebben een koppeling met leerdoelen | #2089, #1545, opdracht C6 |
 
@@ -130,7 +130,7 @@ Voor sessie 31, omdat deze opdracht centrale bestanden niet mag wijzigen:
 - **Beide ideeënregisters:** status en vindplaats overnemen bij de onderwerpen uit *Wijzigingen ten opzichte van de centrale audit*.
 - **Nieuwe ideeën:** pas een T-nummer geven als JT ze kiest. Ze staan nu met een eigen C5-nummer in [curriculum.md](curriculum.md).
 - **`docs/OVERDRACHT-INDEX.md`:** deze map toevoegen.
-- **#2142, #2145, #2181 en #2650:** bijwerken met de bevindingen hierboven.
+- **#2142, #2145, #2181, #2650 en #2668:** bijwerken met de bevindingen hierboven.
 
 ## Hoe is dit gecontroleerd
 
