@@ -54,6 +54,7 @@
 .ptab th,.ptab td{border:1px solid var(--line);padding:4px 8px;text-align:center}
 .ptab th{background:var(--wash)}
 .ptabwrap{overflow-x:auto;max-width:100%}
+#left,#left>*{min-width:0;max-width:100%}
 .data{display:grid;gap:6px;margin:8px 0}
 .data label{display:flex;align-items:center;gap:8px}
 .data label span{flex:1 1 6em}
@@ -307,7 +308,7 @@ function vAflezen(){
           tip:`Tel de poppetjes en doe keer ${per}.`,uit:`${nl(vals[i]/per)} × ${per} = ${nl(vals[i])} ${c.eenheid}`}],
       res:`Beelddiagram: ${cats[i]} = ${nl(vals[i])} ${c.eenheid}`};}
   if(soort==='staaf'||soort==='lijn'){const c=soort==='staaf'?kies(STAAF):kies(LIJN),cats=c.cats;
-    const {stap,ymax}=schaal(soort==='staaf'?rnd(12,90):c.hi),h=stap>=10?stap/2:stap;
+    const {stap,ymax}=schaal(soort==='staaf'?rnd(12,90):c.hi),h=stap>=10&&stap%2===0?stap/2:stap;
     const vals=cats.map(()=>soort==='lijn'?klem(Math.round(rnd(c.lo||0,c.hi)/h)*h,0,ymax):rnd(1,Math.floor(ymax/h))*h);
     if(c.stijgend)vals.sort((a,b)=>a-b);
     const d={titel:c.titel,cats,vals,ymax,stap,ylab:c.ylab},sc=()=>soort==='staaf'?dStaaf(d):dLijn(d);
@@ -333,7 +334,7 @@ function vAflezen(){
     res:`Cirkeldiagram: ${pct[i]}% van ${totaal} = ${nl(aantal)}`};
 }
 function vStaafTeken(){
-  const c=kies(STAAF),cats=c.cats.length>5?c.cats.slice(0,5):c.cats,{stap,ymax}=schaal(rnd(15,80)),e=stap>=10?stap/2:1;
+  const c=kies(STAAF),cats=c.cats.length>5?c.cats.slice(0,5):c.cats,{stap,ymax}=schaal(rnd(15,80)),e=stap>=10?(stap%2?stap/5:stap/2):1;
   const vals=cats.map(()=>rnd(1,Math.floor(ymax/e))*e),max=Math.max(...vals),d={titel:c.titel,cats,vals,ymax,stap,ylab:c.ylab};
   return {tag:'staafdiagram tekenen',ask:`Teken een staafdiagram bij de tabel.${tabelLiggend([['',...cats],[c.eenheid,...vals.map(nl)]])}`,big:'Teken het staafdiagram.',cap:[c.titel,'Sleep de bovenkant van elke staaf naar de goede hoogte.'],
     scene:(f)=>f>=2?dStaaf(d):dStaaf({...d,vals:cats.map(()=>0),titel:f>=1?c.titel:''}),
@@ -354,7 +355,7 @@ function vHisto(){
     res:`Histogram: ${opt.titel}`};
 }
 function vLijnTeken(){
-  const c=kies(LIJN),{stap,ymax}=schaal(c.hi),e=stap>=10?stap/2:1;
+  const c=kies(LIJN),{stap,ymax}=schaal(c.hi),e=stap>=10?(stap%2?stap/5:stap/2):1;
   let vals=c.cats.map(()=>klem(Math.round(rnd(c.lo,c.hi)/e)*e,0,ymax));if(c.stijgend)vals.sort((a,b)=>a-b);
   const d={titel:c.titel,cats:c.cats,vals,ymax,stap,ylab:c.ylab};
   return {tag:'lijndiagram tekenen',ask:`Teken een lijndiagram bij de tabel.${tabelLiggend([['',...c.cats],[c.eenheid,...vals.map(nl)]])}`,big:'Teken het lijndiagram.',cap:[c.titel,'Sleep elk punt naar de goede hoogte. De lijn verbindt de punten.'],
