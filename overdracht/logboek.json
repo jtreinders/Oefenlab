@@ -14225,6 +14225,27 @@
     ]
   },
   {
+    "id": "raaklijn-en-oppervlakte-nieuw",
+    "publicatiedatum": null,
+    "titel": "Nieuw: Raaklijn en oppervlakte",
+    "omschrijving": "Nieuw bij natuurkunde voor havo en vwo: bepaal de snelheid met een raaklijn en de afstand met de oppervlakte onder een (v,t)-diagram. Met Videometen klik je een beweging aan in je eigen filmpje en krijg je een tabel en diagrammen. Het filmpje blijft op je eigen apparaat.",
+    "vak": "natuurkunde",
+    "lab": "natuurkunde/raaklijn-en-oppervlakte/index.html",
+    "onderdeel": null,
+    "url": null,
+    "type": "nieuw",
+    "prs": [
+      2696
+    ],
+    "status": "concept",
+    "publicatiebewijs": null,
+    "bewijsbestanden": [
+      "natuurkunde/raaklijn-en-oppervlakte/index.html",
+      "natuurkunde/raaklijn-en-oppervlakte/kern.js",
+      "onderdelen.js"
+    ]
+  },
+  {
     "id": "elektriciteit-in-huis-nieuw",
     "publicatiedatum": null,
     "titel": "Nieuw: Elektriciteit in huis",
