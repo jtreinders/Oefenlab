@@ -1,7 +1,10 @@
 // Lab "Persoonlijke voornaamwoorden". Eigen zinnen (geschreven voor Oefenlab, 2026). Notatie: zie gedeeld/taallab.js.
 const T = { ik: 'ich,mich,mir', jij: 'du,dich,dir', hij: 'er,ihn,ihm', 'zij': 'sie,ihr', wij: 'wir,uns', jullie: 'ihr,euch', 'zij, meervoud': 'sie,ihnen' };
 const metOpties = z => `${z}|${T[z.match(/\((ik|jij|hij|zij, meervoud|zij|wij|jullie)\)/)[1]]}`;
+import HULP from './hulp/persoonlijke-voornaamwoorden.js';
+
 export default {
+  hulp: HULP,
   titel: 'Persoonlijke voornaamwoorden: ich, mich, mir …',
   regels: {
     nom: 'Het voornaamwoord is het <b>onderwerp</b> (1e naamval): <b>ich, du, er, sie, es, wir, ihr, sie</b>.',
@@ -14,9 +17,9 @@ export default {
     stappen: ['Is het voornaamwoord het onderwerp? Eerste kolom.', 'Hoort er de 3e naamval bij (helfen, danken, antworten, gehören, gefallen, geben; mit, bei, von, zu)? Derde kolom.', 'Anders, bij een lijdend voorwerp of na für, ohne, gegen: tweede kolom.'],
     letop: ['<i lang="de">Ich helfe <b>dir</b></i> (3e naamval), maar <i lang="de">ich sehe <b>dich</b></i> (4e naamval).', '<i lang="de">Ihr</i> kan <i>jullie</i> (onderwerp) zijn, of <i>haar</i> (3e naamval).', 'Bij <i>wir</i> en <i>ihr</i> zijn de 3e en 4e naamval gelijk: <i lang="de">uns, euch</i>.'],
     voorbeelden: [
-      { zin: 'Der Lehrer sieht [mich].', tekst: 'Lijdend voorwerp bij <i>sehen</i>: 4e naamval van ich: <b>mich</b>.' },
-      { zin: 'Meine Oma hilft [mir].', tekst: 'Na <i>helfen</i> komt de 3e naamval: <b>mir</b>.' },
-      { zin: 'Das Geschenk ist für [dich].', tekst: 'Na <i>für</i> komt de 4e naamval: <b>dich</b>.' }
+      { id: 'vb-mich', zin: 'Der Lehrer sieht [mich].', tekst: 'Lijdend voorwerp bij <i>sehen</i>: 4e naamval van ich: <b>mich</b>.' },
+      { id: 'vb-mir', zin: 'Meine Oma hilft [mir].', tekst: 'Na <i>helfen</i> komt de 3e naamval: <b>mir</b>.' },
+      { id: 'vb-dich', zin: 'Das Geschenk ist für [dich].', tekst: 'Na <i>für</i> komt de 4e naamval: <b>dich</b>.' }
     ]
   },
   stappen: [

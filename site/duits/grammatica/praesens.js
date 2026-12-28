@@ -1,7 +1,10 @@
 // Lab "Präsens: regelmatige werkwoorden". Eigen zinnen (geschreven voor Oefenlab, 2026). Notatie: zie gedeeld/taallab.js.
 const R = (wie, uit, vb) => `Bij <b>${wie}</b> komt <b>${uit}</b> achter de stam: <i lang="de">${vb}</i>.`;
 const E = 'De stam eindigt op <b>-t</b> of <b>-d</b>. Dan komt er een extra <b>e</b> voor de uitgang: <i lang="de">du arbeit<b>e</b>st, er arbeit<b>e</b>t, ihr arbeit<b>e</b>t</i>.';
+import HULP from './hulp/praesens.js';
+
 export default {
+  hulp: HULP,
   titel: 'Präsens: regelmatige werkwoorden',
   regels: { ich: R('ich', '-e', 'ich spiele'), du: R('du', '-st', 'du spielst'), er: R('er, sie, es (of één persoon of ding)', '-t', 'er spielt'), wir: R('wir', '-en', 'wir spielen'), ihr: R('ihr', '-t', 'ihr spielt'), sie: R('sie (meervoud, of meer personen of dingen)', '-en', 'sie spielen'), du_e: E, er_e: E, ihr_e: E },
   uitleg: {
@@ -10,10 +13,10 @@ export default {
     stappen: ['Haal <b>-en</b> van het werkwoord af. Je houdt de stam over: <i lang="de">spielen → spiel-</i>.', 'Zoek het onderwerp van de zin.', 'Zet de uitgang erachter die bij het onderwerp hoort.', 'Eindigt de stam op -t of -d? Zet dan bij du, er en ihr een extra <b>e</b> ervoor.'],
     letop: ['<i>Wir</i> en <i>sie</i> (meervoud) hebben dezelfde vorm als het hele werkwoord.', '<i>Er</i> en <i>ihr</i> hebben dezelfde uitgang: <b>-t</b>.', 'Anders dan in het Nederlands krijgt <i>ich</i> een <b>-e</b>: <i lang="de">ich spiel<b>e</b></i>.'],
     voorbeelden: [
-      { zin: 'Ich [spiele] Fußball.', tekst: 'Stam <i>spiel-</i>. Bij <b>ich</b> hoort <b>-e</b>: spiele.' },
-      { zin: 'Du [wohnst] in Köln.', tekst: 'Stam <i>wohn-</i>. Bij <b>du</b> hoort <b>-st</b>: wohnst.' },
-      { zin: 'Er [macht] Hausaufgaben.', tekst: 'Stam <i>mach-</i>. Bij <b>er</b> hoort <b>-t</b>: macht.' },
-      { zin: 'Meine Mutter [arbeitet] im Büro.', tekst: 'Stam <i>arbeit-</i> eindigt op -t. Dan komt er een extra e voor: arbeit<b>e</b>t.' }
+      { id: 'vb-spiele', zin: 'Ich [spiele] Fußball.', tekst: 'Stam <i>spiel-</i>. Bij <b>ich</b> hoort <b>-e</b>: spiele.' },
+      { id: 'vb-wohnst', zin: 'Du [wohnst] in Köln.', tekst: 'Stam <i>wohn-</i>. Bij <b>du</b> hoort <b>-st</b>: wohnst.' },
+      { id: 'vb-macht', zin: 'Er [macht] Hausaufgaben.', tekst: 'Stam <i>mach-</i>. Bij <b>er</b> hoort <b>-t</b>: macht.' },
+      { id: 'vb-arbeitet', zin: 'Meine Mutter [arbeitet] im Büro.', tekst: 'Stam <i>arbeit-</i> eindigt op -t. Dan komt er een extra e voor: arbeit<b>e</b>t.' }
     ]
   },
   stappen: [
