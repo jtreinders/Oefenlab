@@ -116,6 +116,11 @@ const rekenen = id => { const lab = labPerId.get(id); return { naam: 'Rekenen, '
   hulp: async () => Object.fromEntries(Object.entries(REKENHULP).filter(([k]) => lab.vaardigheden.includes(k))) }; };
 const REKENLABS = ['hele-getallen', 'optellen-aftrekken', 'tafels', 'delen', 'rekenregels', 'delers-veelvouden', 'breuken', 'rekenen-met-breuken', 'kommagetallen', 'rekenen-met-kommagetallen', 'negatieve-getallen', 'machten-wortels', 'schatten-rekenmachine', 'procenten', 'verhoudingen', 'breuk-van-hoeveelheid', 'procentuele-verandering', 'snelheid-prijs', 'geld-budget', 'schaal', 'maten-omrekenen', 'tijd', 'omtrek-oppervlakte', 'cirkel', 'inhoud', 'ruimtefiguren', 'hoeken-figuren', 'plaats-symmetrie', 'pythagoras', 'tabellen', 'groei', 'patronen', 'grafieken', 'diagrammen', 'gemiddelde', 'kans', 'meten', 'formules', 'vergelijkingen'];
 
+/* Zes sporten op lo/sportapp.js: stappen uit kaarten in inhoud.js, hulp uit uitleghulp.js in dezelfde map. */
+const sport = (naam, map) => ({ naam, vak: 'lichamelijke opvoeding', pagina: `lo/${map}/index.html`,
+  stappen: async () => Object.values((await laad(`site/lo/${map}/inhoud.js`)).kaarten).flat().map(k => k.id ?? `'${k.titel}' heeft geen ID`),
+  hulp: async () => (await laad(`site/lo/${map}/uitleghulp.js`)).HULP });
+
 const LABS = [
   { naam: 'Relativiteit', vak: 'natuurkunde', pagina: 'natuurkunde/relativiteit/index.html',
     stappen: () => alle(stuk(lees('site/natuurkunde/relativiteit/index.html'), 'const REEKSEN = [', 'const REEKS_LU'), /\{ id: '([^']+)', t:/g),
@@ -365,6 +370,7 @@ const LABS = [
     stappen: () => alle(stuk(lees('site/natuurkunde/kracht-en-beweging/app.js'), 'const WALK = [', 'const WL ='), /\{id: '([^']+)', (?:vwo: true, )?t: '/g),
     hulp: async () => (await laad('site/natuurkunde/kracht-en-beweging/uitleghulp.js')).HULP },
   walk('Remweg en veiligheid', 'verkeerslab.html', 'verkeerslab-uitleghulp.js', 'verkeerslab-app.js'),
+  ...[['Voetbal', 'voetbal'], ['Volleybal', 'volleybal'], ['Basketbal', 'basketbal'], ['Handbal', 'handbal'], ['Hockey', 'hockey'], ['Korfbal', 'korfbal']].map(s => sport(...s)),
   ...REKENLABS.map(rekenen)
 ];
 

@@ -27,7 +27,7 @@ test('werkelijke gedeelde Uitleg toont vergroting bij bal uit en doelpunt, elder
   const source=readFileSync(new URL('../../../site/lo/sportapp.js',import.meta.url),'utf8');
   const begin=source.indexOf('  function renderExplanation('),end=source.indexOf('  // ---------- Oefenen',begin);
   assert.ok(begin>=0&&end>begin);
-  const fn=new Function('sections','module','kaarten','uitlegStap','modules','$','naarBeeld','paintExplanation',source.slice(begin,end)+'\nreturn renderExplanation;');
+  const fn=new Function('sections','module','kaarten','uitlegStap','modules','$','naarBeeld','paintExplanation',"const cfg={},gaNaarStap=()=>{},UitlegHulp={html:()=>'',koppel(){}};"+source.slice(begin,end)+'\nreturn renderExplanation;');
   for(const [id,stap,antwoord] of [['hervatten',0,'C: uit'],['spel',5,'C: doelpunt']]){
     const root={innerHTML:'',querySelectorAll:()=>[]},module=modules.find(m=>m.id===id),uitlegStap={[id]:stap};
     const render=fn({uitleg:root},module,kaarten,uitlegStap,modules,()=>({}),()=>{},()=>{});

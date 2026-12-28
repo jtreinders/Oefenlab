@@ -14402,6 +14402,7 @@
     ]
   },
   {
+<<<<<<< HEAD
     "id": "hulpknoppen-duits-grammatica",
     "publicatiedatum": null,
     "titel": "Duits: hulpknoppen met animaties bij de uitleg",
@@ -14413,12 +14414,35 @@
     "type": "verbeterd",
     "prs": [
       2627
+=======
+    "id": "hulpknoppen-zes-sporten",
+    "publicatiedatum": null,
+    "titel": "Hulpknoppen bij zes sporten",
+    "omschrijving": "Bij Voetbal, Volleybal, Basketbal, Handbal, Hockey en Korfbal staat onder lastige regels nu de knop Ik snap het nog niet. Je ziet dan een korte animatie, zoals een sprongworp boven het doelgebied, een strafcorner in vier beelden of hoe je draaivoet bij korfbal werkt.",
+    "vak": "lichamelijke-opvoeding",
+    "lab": null,
+    "onderdeel": "Uitleg bij zes sporten",
+    "url": null,
+    "type": "verbeterd",
+    "prs": [
+      2626
+>>>>>>> origin/main
     ],
     "status": "concept",
     "publicatiebewijs": null,
     "bewijsbestanden": [
+<<<<<<< HEAD
       "duits/grammatica/index.html",
       "duits/grammatica/hulp/keuzevoorzetsels.js"
+=======
+      "lo/voetbal/uitleghulp.js",
+      "lo/volleybal/uitleghulp.js",
+      "lo/basketbal/uitleghulp.js",
+      "lo/handbal/uitleghulp.js",
+      "lo/hockey/uitleghulp.js",
+      "lo/korfbal/uitleghulp.js",
+      "lo/sportapp.js"
+>>>>>>> origin/main
     ]
   }
 ]
