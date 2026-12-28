@@ -14523,8 +14523,8 @@
     "status": "concept",
     "publicatiebewijs": null,
     "bewijsbestanden": [
-      "site/nederlands/spelling/hulp/verleden-tijd-zwak.js",
-      "site/gedeeld/taalbeeld.js"
+      "nederlands/spelling/hulp/verleden-tijd-zwak.js",
+      "gedeeld/taalbeeld.js"
     ]
   }
 ]
