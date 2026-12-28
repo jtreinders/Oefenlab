@@ -15673,5 +15673,25 @@
       "toetslab/banken/frans-onderbouw.vragen.js",
       "toetslab/banken/frans-bovenbouw.vragen.js"
     ]
+  },
+  {
+    "id": "niveaukeuze-onthouden",
+    "publicatiedatum": null,
+    "titel": "Kies één keer je niveau",
+    "omschrijving": "In vijftien natuurkundelabs zie je nu wat er op een hoger niveau bij komt. De site onthoudt je niveau voor het volgende lab.",
+    "vak": "natuurkunde",
+    "lab": "natuurkunde/breking/index.html",
+    "onderdeel": null,
+    "url": null,
+    "type": "verbeterd",
+    "prs": [
+      2716
+    ],
+    "status": "concept",
+    "publicatiebewijs": null,
+    "bewijsbestanden": [
+      "gedeeld/niveau.js",
+      "gedeeld/stappenlab.js"
+    ]
   }
 ]
