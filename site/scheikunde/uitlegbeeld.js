@@ -3,6 +3,8 @@
    Houdt een ding zijn id, dan schuift het naar zijn nieuwe plek. Nieuwe dingen verschijnen, oude vervagen.
      const A = UitlegBeeld.maak({ naam: 'Wat je ziet', hoog: 220, scenes: [{ tekst: '…', items: { … } }] });
      UitlegBeeld.zet('naam', A);            // registreert bij UitlegHulp.animaties
+   Een ding met `tril: 3` beweegt steeds een beetje (3 px). `snel` maakt dat sneller; dingen met hetzelfde `ritme` bewegen samen.
+   Een eigen soort krijgt als tweede getal de tijd mee (1 = één scène verder), voor een vlam of een stroom die doorloopt.
    Werkt als gewoon script en als `import '../uitlegbeeld.js'`. Geen DOM: de tests rekenen elk beeld na.
    Getest met: node --test bronnen/tests/uitleghulp-ronde-3.test.mjs */
 (function () {
@@ -37,9 +39,11 @@
       return { fase: i, u, dingen: uit };
     }
     const teksten = () => scenes.map(s => s.tekst);
+    /* Trillen: een vaste wiebel om de eigen plek. Dingen zonder `tril` staan precies waar de scène ze zet. */
+    const plek = (d, n) => { if (!d.tril) return [d.x, d.y]; const h = [...String(d.ritme || d.id)].reduce((a, c) => a * 31 + c.charCodeAt(0), 7) % 97, w = n * 38 * (d.snel || 1); return [d.x + d.tril * Math.sin(w + h), d.y + d.tril * .8 * Math.cos(w * .83 + h * 1.7)]; };
     function beeld(t) {
-      const T = toestand(t);
-      return { svg: `<svg viewBox="0 0 360 ${hoog}" xmlns="http://www.w3.org/2000/svg" font-family="inherit">${achter}${T.dingen.map(d => `<g data-id="${d.id}" data-soort="${d.s}" opacity="${d.o.toFixed(2)}" transform="translate(${f(d.x)} ${f(d.y)})">${S[d.s](d)}</g>`).join('')}</svg>`, tekst: scenes[T.fase].tekst };
+      const T = toestand(t), n = klem(t) * (FASEN - 1);
+      return { svg: `<svg viewBox="0 0 360 ${hoog}" xmlns="http://www.w3.org/2000/svg" font-family="inherit">${achter}${T.dingen.map(d => `<g data-id="${d.id}" data-soort="${d.s}" opacity="${d.o.toFixed(2)}" transform="translate(${plek(d, n).map(f).join(' ')})">${S[d.s](d, n)}</g>`).join('')}</svg>`, tekst: scenes[T.fase].tekst };
     }
     return { naam, FASEN, duur: duur || FASEN * 5500, scenes, teksten, toestand, beeld };
   }
