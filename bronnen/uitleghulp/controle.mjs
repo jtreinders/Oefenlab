@@ -384,6 +384,15 @@ const LABS = [
     hulp: async () => (await laad('site/natuurkunde/kracht-en-beweging/uitleghulp.js')).HULP },
   walk('Remweg en veiligheid', 'verkeerslab.html', 'verkeerslab-uitleghulp.js', 'verkeerslab-app.js'),
   ...[['Voetbal', 'voetbal'], ['Volleybal', 'volleybal'], ['Basketbal', 'basketbal'], ['Handbal', 'handbal'], ['Hockey', 'hockey'], ['Korfbal', 'korfbal']].map(s => sport(...s)),
+  { naam: 'Sportbewegingen', vak: 'lichamelijke opvoeding', pagina: 'natuurkunde/bewegingsanalyselab/index.html',
+    stappen: async () => (await laad('site/natuurkunde/bewegingsanalyselab/inhoud.js')).modules.flatMap(m => m.steps.map(s => s.id ?? `'${s.title}' heeft geen ID`)),
+    hulp: async () => (await laad('site/natuurkunde/bewegingsanalyselab/uitleghulp.js')).HULP },
+  { naam: 'Tactiek bij teamsporten', vak: 'lichamelijke opvoeding', pagina: 'natuurkunde/tactieklab/index.html',
+    stappen: async () => Object.values((await laad('site/natuurkunde/tactieklab/kaarten.js')).kaarten).flat().flatMap(k => k.stappen.map(s => s.id ?? `'${s.titel}' heeft geen ID`)),
+    hulp: async () => (await laad('site/natuurkunde/tactieklab/uitleghulp.js')).vulAan((await laad('site/natuurkunde/tactieklab/kaarten.js')).kaarten) },
+  { naam: 'Trainen en conditie', vak: 'lichamelijke opvoeding', pagina: 'biologie/trainingslab/index.html',
+    stappen: async () => (await laad('site/biologie/trainingslab/inhoud.js')).UITLEG.map(s => s.id ?? `'${s.titel}' heeft geen ID`),
+    hulp: async () => (await laad('site/biologie/trainingslab/uitleghulp.js')).HULP },
   ...REKENLABS.map(rekenen)
 ];
 
