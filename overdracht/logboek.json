@@ -14473,6 +14473,27 @@
     ]
   },
   {
+    "id": "energiebronnen-nieuw",
+    "publicatiedatum": null,
+    "titel": "Nieuw: Energiebronnen en opslag",
+    "omschrijving": "Nieuw bij natuurkunde: Energiebronnen en opslag. Volg de energie door een centrale, windturbine of zonnecel. Laat een accu leeglopen, geef een huis een thuisaccu en ontdek waarom waterstof handig is maar ook veel verlies geeft. Vergelijk bronnen op CO₂ en energiedichtheid. Met oefentoets.",
+    "vak": "natuurkunde",
+    "lab": "natuurkunde/energiebronnen/index.html",
+    "onderdeel": null,
+    "url": null,
+    "type": "nieuw",
+    "prs": [
+      2718
+    ],
+    "status": "concept",
+    "publicatiebewijs": null,
+    "bewijsbestanden": [
+      "natuurkunde/energiebronnen/index.html",
+      "natuurkunde/energiebronnen/kern.js",
+      "onderdelen.js"
+    ]
+  },
+  {
     "id": "elektriciteit-in-huis-nieuw",
     "publicatiedatum": null,
     "titel": "Nieuw: Elektriciteit in huis",
