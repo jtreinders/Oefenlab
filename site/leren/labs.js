@@ -553,6 +553,8 @@ window.LEREN_LABS = [
     banken: [{ bank: 'kansverdelingen', ld: ['ev', 'spel', 'sd', 'wortel', 'binomiaal', 'cumulatief', 'musigma', 'vuist', 'normaal', 'grens', 'benader', 'hoger'] }] },
   { id: 'steekproef-en-toetsen', titel: "Steekproef en toetsen", vak: 'wiskunde', bestand: '../wiskunde/steekproef-en-toetsen.html',
     banken: [{ bank: 'steekproef-en-toetsen', ld: ['steekproef', 'interval', 'omvang', 'phi', 'effect', 'verband', 'regressie', 'hypothese', 'toets', 'hoger'] }] },
+  { id: 'rente-en-beleggen', titel: "Rente en beleggen", vak: 'wiskunde', bestand: '../wiskunde/rente-en-beleggen.html',
+    banken: [{ bank: 'rente-en-beleggen', ld: ['winst', 'enkelvoudig', 'samengesteld', 'afschrijving', 'rendement', 'terug', 'maand', 'contant', 'optie'] }] },
   { id: 'construeren', titel: 'Meetkundig construeren', vak: 'wiskunde', bestand: '../wiskunde/construeren/', oefen: 'hash',
     banken: [{ bank: 'construeren', ld: ['afstand', 'middelloodlijn', 'bissectrice', 'zwaartehoogte', 'plaatsen'] }] },
 

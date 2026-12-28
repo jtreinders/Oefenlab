@@ -1963,6 +1963,15 @@ window.ONDERDELEN = [
     plaatje: "img/rekenmachine.jpg",
     bestand: "wiskunde/rekenmachine.html"
   },
+  {
+    vak: "wiskunde", onderwerp: "verdieping",
+    titel: "Rente en beleggen",
+    schooltype: "havo/vwo", bouw: "bovenbouw", kwaliteitsstatus: "ontwikkeling",
+    soort: "Lab",
+    tekst: "Reken met rente op rente, afschrijving, vaste inleg en een eenvoudig model voor opties.", zoektekst: "Financiële wiskunde, winst en verlies, enkelvoudige rente, samengestelde rente, groeifactor, effectieve rente, contante waarde, meetkundige reeks, sparen, lenen, rendement, calloptie, putoptie, binomiaal model.",
+    plaatje: "img/rente-en-beleggen.jpg",
+    bestand: "wiskunde/rente-en-beleggen.html"
+  },
 
   /* ================= Natuurkunde ================= */
   {
