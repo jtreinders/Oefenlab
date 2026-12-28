@@ -1,5 +1,8 @@
 // Lab "Past simple: onregelmatige werkwoorden". Eigen zinnen (geschreven voor Oefenlab, 2026). Notatie: zie gedeeld/taallab.js.
+import HULP from './hulp/past-simple-onregelmatig.js';
+
 export default {
+  hulp: HULP,
   titel: 'Past simple: onregelmatige werkwoorden',
   regels: { onr: 'Dit werkwoord is <b>onregelmatig</b>. Het krijgt geen -ed: de verleden tijd is een eigen vorm die je uit je hoofd leert. De vorm is voor alle personen gelijk.' },
   uitleg: {
@@ -8,9 +11,9 @@ export default {
     stappen: ['Kijk of het werkwoord onregelmatig is.', 'Zo ja: gebruik de eigen vorm van de verleden tijd.', 'De vorm is gelijk voor I, you, he, she, it, we en they.'],
     letop: ['Geen -ed erachter: <i lang="en">went</i>, dus niet <i lang="en">wented</i>.', '<i lang="en">Read</i> schrijf je hetzelfde, maar je spreekt het uit als "red".', 'In een vraag of ontkenning met <i>did</i> gebruik je weer het hele werkwoord: <i lang="en">Did you go?</i>'],
     voorbeelden: [
-      { zin: 'We [went] to the beach.', tekst: '<i>Go</i> is onregelmatig. De verleden tijd is <b>went</b>.' },
-      { zin: 'She [saw] a good film.', tekst: '<i>See</i> wordt <b>saw</b>.' },
-      { zin: 'I [bought] new shoes.', tekst: '<i>Buy</i> wordt <b>bought</b>.' }
+      { id: 'vb-went', zin: 'We [went] to the beach.', tekst: '<i>Go</i> is onregelmatig. De verleden tijd is <b>went</b>.' },
+      { id: 'vb-saw', zin: 'She [saw] a good film.', tekst: '<i>See</i> wordt <b>saw</b>.' },
+      { id: 'vb-bought', zin: 'I [bought] new shoes.', tekst: '<i>Buy</i> wordt <b>bought</b>.' }
     ]
   },
   stappen: [

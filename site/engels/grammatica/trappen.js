@@ -1,5 +1,8 @@
 // Lab "Trappen van vergelijking". Eigen zinnen (geschreven voor Oefenlab, 2026). Notatie: zie gedeeld/taallab.js.
+import HULP from './hulp/trappen.js';
+
 export default {
+  hulp: HULP,
   titel: 'Trappen van vergelijking',
   regels: {
     er: 'Kort woord, vergrotende trap: <b>-er</b> (+ than): <i lang="en">tall → taller</i>. Let op: <i lang="en">big → bigger, happy → happier, nice → nicer</i>.',
@@ -14,9 +17,9 @@ export default {
     stappen: ['Vergelijk je twee dingen (met <i>than</i>)? Vergrotende trap.', 'Is iets het meest van allemaal (met <i>the</i>)? Overtreffende trap.', 'Kort woord: <b>-er</b> of <b>-est</b>. Lang woord: <b>more</b> of <b>most</b>.'],
     letop: ['Korte klank: de medeklinker verdubbelt: <i lang="en">big → bigger, hot → hotter</i>.', 'Een -y wordt -i: <i lang="en">easy → easier → easiest</i>.', 'Nooit allebei: <i lang="en">more taller</i> is fout.'],
     voorbeelden: [
-      { zin: 'Tom is [taller] than Ben.', tekst: '<i>Tall</i> is kort. Twee personen vergelijken: <b>taller</b>.' },
-      { zin: 'This is the [most] [expensive] phone.', tekst: '<i>Expensive</i> is lang. Het meest van allemaal: <b>the most expensive</b>.' },
-      { zin: 'Your idea is [better] than mine.', tekst: '<i>Good</i> is onregelmatig: <b>better</b>.' }
+      { id: 'vb-taller', zin: 'Tom is [taller] than Ben.', tekst: '<i>Tall</i> is kort. Twee personen vergelijken: <b>taller</b>.' },
+      { id: 'vb-most', zin: 'This is the [most] [expensive] phone.', tekst: '<i>Expensive</i> is lang. Het meest van allemaal: <b>the most expensive</b>.' },
+      { id: 'vb-better', zin: 'Your idea is [better] than mine.', tekst: '<i>Good</i> is onregelmatig: <b>better</b>.' }
     ]
   },
   stappen: [

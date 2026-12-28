@@ -196,5 +196,8 @@
     } catch (e) { return null; }
   }
 
-  window.UitlegHulp = { html, koppel, hervat, animaties };
+  /* Alles weer dicht: voor een pagina die een ander onderdeel laadt met dezelfde stap-ID's (Grammatica: alles). */
+  function sluit() { stopAlle(); open = {}; terug = null; }
+
+  window.UitlegHulp = { html, koppel, hervat, sluit, animaties };
 })();

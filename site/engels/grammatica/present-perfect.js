@@ -1,5 +1,8 @@
 // Lab "Present perfect". Eigen zinnen (geschreven voor Oefenlab, 2026). Notatie: zie gedeeld/taallab.js.
+import HULP from './hulp/present-perfect.js';
+
 export default {
+  hulp: HULP,
   titel: 'Present perfect: have/has + voltooid deelwoord',
   regels: {
     have: 'Bij <b>I</b>, <b>you</b>, <b>we</b> en <b>they</b>: <b>have</b> + voltooid deelwoord.',
@@ -13,9 +16,9 @@ export default {
     stappen: ['Kies eerst de tijd: gaat het om een ervaring of resultaat tot nu, zonder afgesloten tijdstip? Dan past de present perfect. Noem je gisteren of vorige week als afgesloten tijdstip van de gebeurtenis? Kies de past simple.', 'Zoek het onderwerp: <b>have</b> of <b>has</b>?', 'Regelmatig werkwoord: zet er <b>-ed</b> achter.', 'Onregelmatig werkwoord: gebruik de derde vorm.'],
     letop: ['Signaalwoorden: <i lang="en">just, already, ever, never, yet</i>.', 'Noem je een moment in het verleden (<i lang="en">yesterday, last week</i>)? Dan gebruik je de past simple.', 'Kort mag ook: <i lang="en">I\'ve finished, she\'s gone</i>. In de oefeningen typ je de lange vorm.'],
     voorbeelden: [
-      { zin: 'I [have] [finished] my homework.', tekst: 'Bij <b>I</b>: <b>have</b>. <i>Finish</i> is regelmatig: <b>finished</b>. Vergelijk dezelfde handeling:<br><span lang="en"><b>I have finished</b> my homework.</span> — resultaat <b>tot nu</b>.<br><span lang="en"><b>I finished</b> my homework yesterday.</span> — één afgesloten moment: gisteren. Kies eerst de betekenis, daarna de vorm.' },
-      { zin: 'She [has] [seen] that film.', tekst: 'Bij <b>she</b>: <b>has</b>. <i>See</i> is onregelmatig: <b>seen</b>.' },
-      { zin: '[Have] you ever [eaten] sushi?', tekst: 'In een vraag staat <b>have</b> vooraan. <i>Eat</i> wordt <b>eaten</b>.' }
+      { id: 'vb-have', zin: 'I [have] [finished] my homework.', tekst: 'Bij <b>I</b>: <b>have</b>. <i>Finish</i> is regelmatig: <b>finished</b>. Vergelijk dezelfde handeling:<br><span lang="en"><b>I have finished</b> my homework.</span> — resultaat <b>tot nu</b>.<br><span lang="en"><b>I finished</b> my homework yesterday.</span> — één afgesloten moment: gisteren. Kies eerst de betekenis, daarna de vorm.' },
+      { id: 'vb-has', zin: 'She [has] [seen] that film.', tekst: 'Bij <b>she</b>: <b>has</b>. <i>See</i> is onregelmatig: <b>seen</b>.' },
+      { id: 'vb-have-2', zin: '[Have] you ever [eaten] sushi?', tekst: 'In een vraag staat <b>have</b> vooraan. <i>Eat</i> wordt <b>eaten</b>.' }
     ]
   },
   stappen: [

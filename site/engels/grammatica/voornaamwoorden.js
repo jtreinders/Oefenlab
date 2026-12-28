@@ -1,5 +1,8 @@
 // Lab "Persoonlijke en bezittelijke voornaamwoorden". Eigen zinnen (geschreven voor Oefenlab, 2026). Notatie: zie gedeeld/taallab.js.
+import HULP from './hulp/voornaamwoorden.js';
+
 export default {
+  hulp: HULP,
   titel: 'Voornaamwoorden: I, me, my …',
   regels: {
     ond: 'Het voornaamwoord is het <b>onderwerp</b> (wie doet het?): <b>I, you, he, she, it, we, they</b>.',
@@ -12,9 +15,9 @@ export default {
     stappen: ['Doet de persoon iets (onderwerp)? Kies de eerste vorm: I, he, she, we, they.', 'Staat het achter een werkwoord of voorzetsel? Kies de tweede vorm: me, him, her, us, them.', 'Staat het vóór een zelfstandig naamwoord en zegt het van wie iets is? Kies de derde vorm: my, his, her, our, their.'],
     letop: ['<b>I</b> schrijf je altijd met een hoofdletter.', '<i>Its</i> (bezit) heeft geen apostrof. <i>It\'s</i> betekent <i>it is</i>.', '<i>Their</i> (hun), <i>there</i> (daar) en <i>they\'re</i> (zij zijn) klinken bijna hetzelfde.'],
     voorbeelden: [
-      { zin: '[She] lives in London.', tekst: '<i>She</i> is het onderwerp: zij doet het.' },
-      { zin: 'I see [him] every day.', tekst: 'Achter het werkwoord <i>see</i>: <b>him</b>.' },
-      { zin: 'This is [my] bike.', tekst: 'Vóór <i>bike</i>, het zegt van wie: <b>my</b>.' }
+      { id: 'vb-she', zin: '[She] lives in London.', tekst: '<i>She</i> is het onderwerp: zij doet het.' },
+      { id: 'vb-him', zin: 'I see [him] every day.', tekst: 'Achter het werkwoord <i>see</i>: <b>him</b>.' },
+      { id: 'vb-my', zin: 'This is [my] bike.', tekst: 'Vóór <i>bike</i>, het zegt van wie: <b>my</b>.' }
     ]
   },
   stappen: [
