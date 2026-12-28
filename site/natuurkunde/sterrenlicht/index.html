@@ -1,0 +1,120 @@
+<!DOCTYPE html>
+<html lang="nl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Sterrenlicht | Oefenlab</title>
+<link rel="canonical" href="https://jtreinders.nl/natuurkunde/sterrenlicht/index.html">
+<meta name="description" content="Meet met alleen licht hoe heet, hoe groot en waarvan een ster is: planckkromme, wet van Wien, spectraallijnen, HR-diagram en dopplereffect.">
+<link rel="stylesheet" href="../../gedeeld/oefenlab.css">
+<link rel="stylesheet" href="../../gedeeld/lab.css">
+<link rel="stylesheet" href="../../gedeeld/stappenlab.css">
+<link rel="icon" href="data:,">
+<script src="../../gedeeld/vraag-in-beeld.js"></script>
+<script src="../../gedeeld/onderwijsvisie.js" defer></script>
+</head>
+<body data-vak="natuurkunde">
+<div class="wrap">
+  <header class="top">
+    <div style="min-width:0"><h1 class="logo">Sterrenlicht <small>wat je leert uit het licht van een ster</small></h1><oefenlab-visie></oefenlab-visie></div>
+    <span class="score" id="score" aria-live="polite"></span>
+    <div class="nivwrap"><span>niveau</span><div class="seg" id="niv" role="group" aria-label="Niveau"></div></div>
+    <nav class="tabs" role="tablist" aria-label="Werkvorm">
+      <button type="button" role="tab" data-tab="vrij" aria-selected="true">Vrij proberen</button>
+      <button type="button" role="tab" data-tab="uitleg" aria-selected="false">Uitleg</button>
+      <button type="button" role="tab" data-tab="oefen" aria-selected="false">Oefenen</button>
+    </nav>
+    <a class="leren-link" href="../../leren/index.html?lab=sterrenlicht">Zo leer je dit</a>
+  </header>
+
+  <div class="layout">
+    <main class="left" id="left"></main>
+    <aside class="viewer-card" aria-label="Beeld">
+      <div class="stage" id="stage"><svg id="beeld" viewBox="0 0 480 330" role="img" aria-label="Een blauwe ster naast de zon"></svg></div>
+      <div class="vbar"><button type="button" class="chipbtn" id="pauze" aria-pressed="false">Pauzeren</button></div>
+      <div class="legend plegend" id="legenda"></div>
+      <div class="caption" id="caption" aria-live="polite"></div>
+    </aside>
+  </div>
+
+  <details class="card uitklap" id="foto-sterrenhoop">
+    <summary>Bekijk echte sterren in alle kleuren</summary>
+    <p>Dit is een klein stukje van de sterrenhoop <b>Omega Centauri</b>. Zoek een felblauwe en een felrode ster. De blauwe sterren zijn het heetst. De felrode zijn koele reuzen. Al deze sterren staan ongeveer even ver weg. Een ster die hier helderder is, straalt dus echt meer uit.</p>
+    <figure style="margin:12px 0">
+      <img src="foto/omega-centauri.webp" width="960" height="556" loading="lazy" alt="Honderden sterren op een zwarte achtergrond. De meeste zijn geelwit. Enkele zijn felblauw, oranje of rood." style="display:block;width:min(100%,720px);height:auto">
+      <figcaption class="small">De kleuren zijn sterker dan je met je eigen ogen zou zien: de telescoop heeft ook ultraviolet en infrarood gemeten. Foto: NASA, Hubble Space Telescope, publiek domein, via <a href="https://commons.wikimedia.org/wiki/File:Omega_Centauri_-_WFC3_(27414028014).jpg">Wikimedia Commons</a>.</figcaption>
+    </figure>
+  </details>
+
+  <details class="card docent uitklap">
+    <summary>Voor de docent: model en bronnen</summary>
+    <p><b>Leerstof.</b> Astrofysica voor havo en vwo bovenbouw. Bij havo: planckkromme, wet van Wien, spectraallijnen en het HR-diagram. Bij vwo ook: wet van Stefan-Boltzmann, kwadratenwet en dopplereffect. Kijk in de syllabus welke onderdelen je dit jaar nodig hebt.</p>
+    <p><b>Model.</b> Een ster straalt als een zwart lichaam. De krommen zijn berekend met de formule van Planck. Constanten: kW = 2,898·10⁻³ m·K, σ = 5,67·10⁻⁸ W/(m²·K⁴), vermogen van de zon 3,85·10²⁶ W. Voor doppler geldt v veel kleiner dan c.</p>
+    <p><b>Sterren.</b> Temperatuur, straal en afstand van de genoemde sterren zijn afgeronde waarden. Het vermogen is daaruit berekend. Bij Betelgeuze lopen de metingen ver uiteen. De bleke stippen in het HR-diagram zijn een schets van de groepen, geen meetpunten.</p>
+    <p><b>Beeld.</b> De kleuren van de sterren zijn een benadering op een beeldscherm. De grootte van sterren is samengedrukt getekend. Van de spectraallijnen staan alleen de sterkste in het zichtbare deel getekend. Bij doppler is de verschuiving berekend en is de golf erboven overdreven.</p>
+    <p><b>Nakijken.</b> Antwoorden mogen 2 % afwijken. Afgeronde antwoorden vanaf twee cijfers zijn ook goed.</p>
+  </details>
+</div>
+
+
+
+<!-- over-dit-onderdeel: gemaakt door tools/over_onderdeel.py -->
+<details class="over-onderdeel" style="max-width:68ch;margin:32px auto 16px;padding:0 16px;font-size:15px;line-height:1.5;color:#4a5568">
+<summary style="cursor:pointer;padding:12px 0">Over dit onderdeel</summary>
+<p>Sterrenlicht en astrofysica: planckkromme, zwart lichaam, wet van Wien, oppervlaktetemperatuur, kleur van sterren, spectraallijnen, absorptiespectrum en emissiespectrum, fraunhoferlijnen, Hertzsprung-Russelldiagram, HR-diagram, hoofdreeks, rode reus, witte dwerg, wet van Stefan-Boltzmann, uitgestraald vermogen, intensiteit en kwadratenwet, dopplereffect, roodverschuiving en radiale snelheid. Havo en vwo bovenbouw.</p>
+<p>Natuurkunde · Heelal · havo/vwo</p>
+<p>Wat je hier leert:</p>
+<ul><li>Je kunt een planckkromme lezen en kleur koppelen aan temperatuur.</li><li>Je kunt rekenen met de wet van Wien.</li><li>Je kunt uitleggen hoe donkere lijnen in een spectrum ontstaan en wat ze vertellen.</li><li>Je kunt sterren plaatsen en vergelijken in een HR-diagram.</li><li>Je kunt rekenen met de wet van Stefan-Boltzmann.</li><li>Je kunt rekenen met intensiteit en afstand.</li><li>Je kunt uit verschoven lijnen de snelheid van een ster of sterrenstelsel bepalen.</li></ul>
+<p>Wat je ziet:</p>
+<ul><li>De planckkromme van een ster met de top in het zichtbare licht</li><li>Een blauwe ster naast de zon</li><li>Licht dat in een wolk waterstofgas wordt opgenomen</li><li>Donkere lijnen in het spectrum van een ster onder de lijnen van vier stoffen</li><li>Een HR-diagram met hoofdreeks, reuzen en witte dwergen</li><li>Lijnen die naar rood schuiven als een sterrenstelsel van ons af beweegt</li></ul>
+<p>Verwante onderdelen:</p>
+<ul><li><a href="../../natuurkunde/schaal-universum/index.html">Schaal van het universum</a></li><li><a href="../../natuurkunde/van-atoom-tot-heelal/index.html">Van atoom tot heelal</a></li><li><a href="../../natuurkunde/heelallab/index.html">Zon, maan en sterren</a></li></ul>
+</details>
+<!-- /over-dit-onderdeel -->
+<script type="module">
+import * as K from './kern.js';
+import {startLab} from '../../gedeeld/stappenlab.js';
+import {teken} from './beeld.js';
+import {WALK} from './uitleg.js';
+import {HULP} from './uitleghulp.js';
+const {komma: k, STER} = K, schuif = (k, label, min, max, step, toon) => ({soort: 'schuif', k, label, min, max, step, toon}), knoppen = (k, label, opties) => ({soort: 'knoppen', k, label, opties});
+const kelvin = x => `${K.duizend(x)} K`, hoofd = s => s[0].toUpperCase() + s.slice(1), NAMEN = [['zelf', 'zelf instellen'], ...Object.entries(STER).filter(([id]) => id !== 'zon').map(([id, s]) => [id, s.naam])];
+const rond = x => +x.toPrecision(2);
+startLab({
+  app: 'sterrenlicht', niveau: 'havo', kern: K, walk: WALK, hulp: HULP, teken,
+  vrij: {
+    begin: {scene: 'kromme', T: 5000, zon: 'ja', stof: 'waterstof', stof2: 'geen', hT: 5800, hL: 0, sT: 8000, sR: 0.3, r: 2, v: 3},
+    scenes: [
+      {id: 'kromme', n: 'De planckkromme', t: 'Maak de ster heter en koeler. Let op de top en op de hoogte.'},
+      {id: 'gas', n: 'Licht door een gaswolk', t: 'Volg de blauwgroene golf. Waar blijft dat licht?'},
+      {id: 'lijnen', n: 'Lijnen in het spectrum', t: 'Kies stoffen voor de buitenste laag van de ster. Welke lijnen verschijnen er?'},
+      {id: 'hr', n: 'Het HR-diagram', t: 'Zet je eigen ster in het diagram. Maak een rode reus en daarna een witte dwerg.'},
+      {id: 'ster', n: 'Hoeveel straalt een ster uit?', t: 'Kies een echte ster of stel er zelf een in. Wat telt zwaarder: de straal of de temperatuur?', min: 'vwo'},
+      {id: 'afstand', n: 'Intensiteit en afstand', t: 'Ga verder weg. Over hoeveel vakken verdeelt hetzelfde licht zich?', min: 'vwo'},
+      {id: 'doppler', n: 'Een bewegend sterrenstelsel', t: 'Laat het stelsel van ons af en naar ons toe bewegen. Kijk naar de lijnen.', min: 'vwo'}
+    ],
+    bediening: (V, nv, s) => ({
+      kromme: [schuif('T', 'Temperatuur van de ster', 3000, 12000, 100, kelvin), knoppen('zon', 'Vergelijk met de zon', [['ja', 'ja'], ['nee', 'nee']])],
+      gas: [],
+      lijnen: [knoppen('stof', 'Eerste stof', Object.keys(K.STOF).map(q => [q, q])), knoppen('stof2', 'Tweede stof', [['geen', 'geen'], ...Object.keys(K.STOF).map(q => [q, q])])],
+      hr: [schuif('hT', 'Temperatuur', 2800, 35000, 100, kelvin), schuif('hL', 'Vermogen, vergeleken met de zon', -3.5, 5.7, .1, x => `${K.keer(10 ** x)} ×`)],
+      ster: [{soort: 'lijst', k: 'wie', label: 'Ster', opties: NAMEN}, ...((V.wie || 'zelf') === 'zelf' ? [schuif('sT', 'Temperatuur', 3000, 25000, 100, kelvin), schuif('sR', 'Straal, vergeleken met de zon', -2, 3, .05, x => `${K.keer(10 ** x)} ×`)] : [])],
+      afstand: [schuif('r', 'Afstand', 1, 3, .1, x => `${k(x)} r`)],
+      doppler: [schuif('v', 'Snelheid (van ons af is positief)', -5, 5, .5, x => `${k(x)} % van c`.replace('-', '−'))]
+    })[s.id],
+    toestand: (V, nv, s) => {
+      if (s.id === 'kromme') { const nm = K.top(V.T); return {beeld: {scene: 'kromme', T: V.T, top: true, zon: V.zon === 'ja'}, rijen: [['λmax', `${Math.round(nm)} nm`], ['straling per m², vergeleken met de zon', `${K.keer((V.T / K.ZON.T) ** 4)} ×`]], titel: `Kleur: ${K.kleurnaam(V.T)}`, tekst: nm < 380 ? 'De top ligt in het ultraviolet.' : nm > 780 ? 'De top ligt in het infrarood.' : 'De top ligt in het zichtbare licht.', uit: `λmax = kW/T = 2,898·10⁻³/${K.duizend(V.T)} = ${K.macht(nm * 1e-9)} m. Heter betekent een kortere golflengte en een veel hogere kromme.`}; }
+      if (s.id === 'gas') return {beeld: {scene: 'gas'}, titel: 'Eén kleur verdwijnt', tekst: 'Waterstof neemt licht van 486 nm op.', uit: 'Het atoom gaat naar een hoger energieniveau en valt daarna terug. Het licht gaat dan alle kanten op. In onze richting blijft weinig over. Daar zit een donkere lijn.'};
+      if (s.id === 'lijnen') { const L = [...new Set([V.stof, V.stof2])].filter(q => q !== 'geen'); return {beeld: {scene: 'lijnen', in: L}, rijen: L.map(q => [q, K.STOF[q].map(x => String(x).replace('.', ',')).join(' · ') + ' nm']), titel: `In de ster: ${L.join(' en ')}`, tekst: 'De donkere lijnen liggen precies onder de lichte lijnen uit het lab.', uit: 'Gloeiend gas zendt lijnen uit. Koeler gas voor een hete bron neemt dezelfde lijnen op. De twee lijnen van natrium liggen zo dicht bij elkaar dat je er hier maar één ziet.'}; }
+      if (s.id === 'hr') { const L = 10 ** V.hL, g = K.gebied(V.hT, L), R = Math.sqrt(L) * (K.ZON.T / V.hT) ** 2; return {beeld: {scene: 'hr', T: V.hT, L}, rijen: [['kleur', K.kleurnaam(V.hT)], ['straal, vergeleken met de zon', `${K.keer(R)} ×`]], titel: hoofd(g), tekst: R > 5 ? 'Deze ster is veel groter dan de zon.' : R < .1 ? 'Deze ster is veel kleiner dan de zon.' : 'Deze ster is ongeveer zo groot als de zon.', uit: 'Naar links is heter. Naar boven is meer vermogen. Ga je bij dezelfde temperatuur omhoog, dan wordt de ster groter. De grenzen tussen de groepen zijn niet scherp.'}; }
+      if (s.id === 'ster') { const S = STER[V.wie], T = S ? S.T : V.sT, R = S ? S.R : rond(10 ** V.sR), P = K.vermogen(R * K.ZON.R, T); return {beeld: {scene: 'ster', T, R}, rijen: [['straal', `${K.macht(R * K.ZON.R)} m`], ['uitgestraald vermogen', `${K.macht(P)} W`], ['per vierkante meter', `${K.macht(K.SIGMA * T ** 4)} W`]], titel: S ? hoofd(S.naam) : 'Jouw ster', tekst: `Straalt ${K.keer(K.maalZon(R, T))} keer zoveel uit als de zon.`, uit: 'P = σ · 4πR² · T⁴. Twee keer zo groot geeft 4 keer zoveel vermogen. Twee keer zo heet geeft 16 keer zoveel.'}; }
+      if (s.id === 'afstand') return {beeld: {scene: 'afstand', r: V.r}, rijen: [['afstand', `${k(V.r)} r`], ['oppervlak', `${k(V.r ** 2)} × zo groot`], ['intensiteit', `${k(100 / V.r ** 2)} %`]], titel: `${k(V.r ** 2)} keer zo zwak`, tekst: 'Door elk vlak gaat evenveel licht.', uit: 'I = P/(4πr²). De ster straalt alle kanten op. Al zijn licht gaat door een bol met oppervlakte 4πr².'};
+      const p = V.v / 100, l = 656.3 * (1 + p); return {beeld: {scene: 'doppler', v: p}, rijen: [['snelheid', `${K.macht(Math.abs(p) * K.C)} m/s`], ['rode waterstoflijn', `656,3 nm wordt ${l.toFixed(1).replace('.', ',')} nm`]], titel: p > 0 ? 'Roodverschuiving' : p < 0 ? 'Blauwverschuiving' : 'Geen verschuiving', tekst: p > 0 ? 'De golven komen uitgerekt aan.' : p < 0 ? 'De golven komen samengedrukt aan.' : 'De lijnen liggen op dezelfde plek als in het lab.', uit: 'Δλ/λ = v/c. Een lijn met een grotere golflengte schuift dus meer op. Sterren in de buurt bewegen veel langzamer dan dit. Dan is de verschuiving kleiner dan 0,1 %.'};
+    }
+  },
+  start: () => ({beeld: {scene: 'kromme', T: 5780}, titel: 'De straling van de zon', tekst: 'Elke golflengte doet mee, maar niet even sterk.'})
+});
+</script>
+<script src="../../terug.js" defer></script>
+</body>
+</html>
