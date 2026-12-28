@@ -680,7 +680,7 @@ function werkBij(nu){
     if(v.soort==='zon'){
       const L=H.licht();const p=L.hoogte<0?'zon onder':komma(L.bedekt*100)+' %';txt('lbedekt',p);
       caption(v.soort==='zon'?'Zonsverduistering':'Maansverduistering',
-        L.hoogte<0?'Op jouw plek staat de zon onder de horizon. Kies een andere plek.':L.bedekt>=.999?'Jij staat in de kernschaduw van de maan: de zon is helemaal bedekt.':L.bedekt>0?'Jij staat in de halfschaduw van de maan: een deel van de zon is bedekt.':'Op jouw plek valt geen schaduw van de maan.');
+        L.hoogte<0?'Op jouw plek staat de zon onder de horizon. Kies een andere plek.':L.bedekt>=.999?'Jij staat in de kernschaduw van de maan: de zon is helemaal bedekt.':L.bedekt>0?'Jij staat in de halfschaduw van de maan: een deel van de zon is bedekt.':v.f<-.5?'De schaduw van de maan heeft jouw plek nog niet bereikt. Laat de tijd lopen.':'Op jouw plek valt geen schaduw van de maan.');
     }else{
       const m=H.maanInSchaduw();txt('lbedekt',komma(m*100)+' %');
       caption('Maansverduistering',m>=.999?'De maan staat helemaal in de kernschaduw van de aarde. Hij wordt donker en rood.':m>0?'Een deel van de maan staat in de kernschaduw van de aarde.':'De maan staat niet in de kernschaduw van de aarde.');

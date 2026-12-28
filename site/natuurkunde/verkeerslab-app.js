@@ -283,6 +283,8 @@ function tweeTeken(t, v, d, slot) {
   s += rijkVoertuig('auto', {x: VX, y: WEG + 25, schaal: 4.1 * px / 184, wiel: (v * t) / .32, wielblur: .6}, teken);
   // afstand tussen de auto's
   const xa = VX + 4.1 / 2 * px, xb = sx(voor + v * t) - 4.1 / 2 * px;
+  const mx = (xa + xb) / 2;
+  s += `<path d="M${xa} ${WEG - 40} H${xb} M${xa} ${WEG - 46} v12 M${xb} ${WEG - 46} v12" stroke="#fff" stroke-width="7" stroke-linecap="round"/><rect x="${mx - 26}" y="${WEG - 64}" width="52" height="21" rx="5" fill="#fff"/>`;
   s += `<path d="M${xa} ${WEG - 40} H${xb}" stroke="#1d4fd8" stroke-width="2"/><path d="M${xa} ${WEG - 46} v12 M${xb} ${WEG - 46} v12" stroke="#1d4fd8" stroke-width="2"/><text x="${(xa + xb) / 2}" y="${WEG - 48}" text-anchor="middle" style="font-size:14px;font-weight:700;fill:#1d4fd8">${G(d, 0)} m</text>`;
   // stopwatch
   const tStart = (paal - voor + 4.1 / 2) / v, tEind = (paal - 4.1 / 2) / v; let klok = 0;
@@ -355,7 +357,7 @@ function botsTeken(t, B) {
   // de auto uit gedeeld/voertuigen.js, groot getekend; wat voorbij de ingedeukte voorkant valt, wordt weggeknipt
   const sc = lang / 184, cx = autoX + lang / 2;
   s += `<defs><clipPath id="vl-deuk"><path d="M0 0 H${voorkant} ${deuk > .005 ? `l-14 120 l10 18 l-12 16 l10 18 l-8 20` : ''} V300 H0 Z"/></clipPath></defs>`;
-  const autoBeeld = decor ? crashkooi(autoX, 236-150, lang, 150) :
+  const autoBeeld = decor ? crashkooi(autoX, 236-150, lang, 150, xa * px) :
     teken('auto', {x: cx, y: 236, schaal: sc, wiel: xa / .32, remlicht: va < B.v && va > 0});
   s += `<g clip-path="url(#vl-deuk)">${autoBeeld}</g>${decor ? crashfiguren({x:autoX, rel, gordel:B.gordel, bag:B.bag, bots:t-tc, deuk, muur}) : '' }`;
   if (deuk > .005) s += `<path d="M${voorkant} ${236 - 75 * sc} l-14 ${40 * sc} l10 ${12 * sc} l-12 ${10 * sc} l10 ${12 * sc}" stroke="#1d2433" stroke-width="2.5" fill="none"/><text x="${voorkant - 150}" y="${236 - 82 * sc}" style="font-size:13px;font-weight:700;fill:#b3261e">kreukelzone: ${fmt(deuk * 100, 0)} cm</text>`;

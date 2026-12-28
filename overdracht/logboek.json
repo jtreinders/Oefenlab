@@ -14447,6 +14447,28 @@
     ]
   },
   {
+    "id": "natuurkunde-beelden-duidelijker",
+    "publicatiedatum": null,
+    "titel": "Duidelijker beelden in tien natuurkundelabs",
+    "omschrijving": "De wielen rollen in de botsproef, bij de windmolen zie je de generator en je kunt de krachten op een gewichtje aan een veer bekijken. Ook bij Geluid, Gravitatie, Druk, Drijven en Lenzen zijn beelden duidelijker gemaakt.",
+    "vak": "natuurkunde",
+    "lab": null,
+    "onderdeel": "Hulpknoppen in de uitleg",
+    "url": null,
+    "type": "verbeterd",
+    "prs": [
+      2658
+    ],
+    "status": "concept",
+    "publicatiebewijs": null,
+    "bewijsbestanden": [
+      "natuurkunde/verkeerslab-beeld.js",
+      "natuurkunde/energielab/index.html",
+      "natuurkunde/krachten/veren-krachtmeters.html",
+      "natuurkunde/geluidlab.html"
+    ]
+  },
+  {
     "id": "natuurkunde-drie-oefentoetsen",
     "publicatiedatum": null,
     "titel": "Drie nieuwe oefentoetsen bij natuurkunde",

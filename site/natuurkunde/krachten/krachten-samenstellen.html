@@ -656,7 +656,7 @@ function kabelLabels(P,E1,E2){
 }
 function haakblok(P){return L4(P.x,64,P.x,P.y-32)+'<rect class="f-staal rand" x="'+(P.x-14)+'" y="'+(P.y-34)+'" width="28" height="18" rx="3"/>'+L4(P.x,P.y-16,P.x,P.y,'lijn dik')}
 function giek(){return '<rect class="f-staal rand" x="300" y="62" width="600" height="10"/>'}
-function plafond(y){var t='<rect class="f-grond rand" x="300" y="'+(y-10)+'" width="600" height="10"/>';for(var x=306;x<900;x+=18)t+=L4(x,y-10,x+8,y-18,'dun');return t}
+function plafond(y,van,tot){van=Math.min(300,van||300);tot=Math.max(900,tot||900);var t='<rect class="f-grond rand" x="'+r1(van)+'" y="'+(y-10)+'" width="'+r1(tot-van)+'" height="10"/>';for(var x=van+6;x<tot;x+=18)t+=L4(x,y-10,x+8,y-18,'dun');return t}
 function bordTekening(g){var P=g.P;return plafond(80)+L4(P.x,P.y,g.E1.x,g.E1.y)+L4(P.x,P.y,g.E2.x,g.E2.y)+L4(P.x,P.y,P.x,P.y+22)+
   '<rect class="f-licht rand" style="fill-opacity:.5" x="'+(P.x-62)+'" y="'+(P.y+22)+'" width="124" height="52" rx="4"/><text class="scenetekst" style="opacity:.6" text-anchor="middle" x="'+P.x+'" y="'+(P.y+53)+'">OPEN</text>'+kabelLabels(P,g.E1,g.E2)}
 var KABEL={
@@ -1440,7 +1440,7 @@ function vrijTeken(){
     var gA=S.vrij.exA,gB=S.vrij.exB,pF=R[0],TF=pF.tip(),Fv={x:TF.x-O.x,y:TF.y-O.y},dA=180-gA,dB=gB;
     var EA=pol(O,dA,(O.y-80)/Math.sin(rad(gA))),EB=pol(O,dB,(O.y-80)/Math.sin(rad(gB))),k=ontbindLangs(Fv,dA,dB);
     var CA=pol(O,dA,k.ca),CB=pol(O,dB,k.cb),FA=Math.abs(k.ca)/U*s,FB=Math.abs(k.cb)/U*s,ea={x:O.x-(EA.x-O.x)*0.7,y:O.y-(EA.y-O.y)*0.7},eb={x:O.x-(EB.x-O.x)*0.7,y:O.y-(EB.y-O.y)*0.7};
-    h+=plafond(80)+L4(O.x,O.y,EA.x,EA.y,'lijn dik')+L4(O.x,O.y,EB.x,EB.y,'lijn dik')+kabelLabels(O,EA,EB)+L4(O.x,O.y,ea.x,ea.y,'richtlijn')+L4(O.x,O.y,eb.x,eb.y,'richtlijn');
+    h+=plafond(80,EA.x-24,EB.x+24)+L4(O.x,O.y,EA.x,EA.y,'lijn dik')+L4(O.x,O.y,EB.x,EB.y,'lijn dik')+kabelLabels(O,EA,EB)+L4(O.x,O.y,ea.x,ea.y,'richtlijn')+L4(O.x,O.y,eb.x,eb.y,'richtlijn');
     h+='<line class="werklijn" x1="'+r1(TF.x)+'" y1="'+r1(TF.y)+'" x2="'+r1(CA.x)+'" y2="'+r1(CA.y)+'"/><line class="werklijn" x1="'+r1(TF.x)+'" y1="'+r1(TF.y)+'" x2="'+r1(CB.x)+'" y2="'+r1(CB.y)+'"/>';
     if(Math.abs(k.ca)>=U/10)h+=vastePijl({x:O.x,y:O.y,hoek:hoekVan(O,CA),mm:Math.abs(k.ca)/U*10,kl:'res',label:'FA = '+Math.round(FA)+' N'});
     if(Math.abs(k.cb)>=U/10)h+=vastePijl({x:O.x,y:O.y,hoek:hoekVan(O,CB),mm:Math.abs(k.cb)/U*10,kl:'res',label:'FB = '+Math.round(FB)+' N'});

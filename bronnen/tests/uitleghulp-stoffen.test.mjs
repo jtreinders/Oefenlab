@@ -4,7 +4,7 @@ import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
 import { keur, tel } from './animatie-keuring.mjs';
 globalThis.window = globalThis; window.UitlegHulp = { animaties: {} };
-await import('../../site/scheikunde/uitlegbeeld.js'); await import('../../site/scheikunde/stoffen-hulpbeelden.js'); await import('../stoffenlab/src/uitleghulp.js');
+await import('../../site/scheikunde/uitlegbeeld.js'); await import('../../site/scheikunde/stoffen-hulpbeelden.js'); await import('../../site/natuurkunde/materialenlab-hulpbeelden.js'); await import('../stoffenlab/src/uitleghulp.js');
 const A = window.UitlegHulp.animaties, S = window.STOFFEN_HULPBEELDEN, H = window.HULP_STOFFEN, EIGEN = Object.keys(S);
 const DELEN = ['vw', 'eig', 'rho', 'fa', 'zm', 'kt', 'mg', 're', 'oopl', 'omas', 'ev', 'over', 'ouit'];
 const bij = (k, i) => A[k].teken(i / (A[k].fasen - 1)), aantal = (k, i, id) => [...bij(k, i).svg.matchAll(new RegExp(`data-id="${id}\\d+" data-soort="[a-z]+" opacity="([\\d.]+)"`, 'g'))].filter(m => +m[1] > .5).length;
