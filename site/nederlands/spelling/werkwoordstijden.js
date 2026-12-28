@@ -10,7 +10,10 @@ for (const a of ['o', 'v']) {
     for (const k of [a + b + 't', a + b + 'tt']) knopen[k] = { eind: `<b>${k}</b>: ${NAAM[k]}. Voorbeeld: <i>${VB[k]}</i>` };
   }
 }
+import HULP from './hulp/werkwoordstijden.js';
+
 export default {
+  hulp: HULP,
   titel: 'Werkwoordstijden',
   regels: Object.fromEntries(Object.entries(NAAM).map(([k, n]) => [k, `<b>${k}</b> = ${n}. ${{ o: 'Geen hebben of zijn bij een voltooid deelwoord', v: 'Een vorm van hebben of zijn bij een voltooid deelwoord' }[k[0]]}; de persoonsvorm staat in de ${k[1] === 't' ? 'tegenwoordige' : 'verleden'} tijd${k.length === 4 ? '; er staat een vorm van zullen' : ''}. Zoals: <i>${VB[k]}</i>`])),
   uitleg: {
@@ -19,11 +22,11 @@ export default {
     stappen: ['Staat er een vorm van <b>hebben</b> of <b>zijn</b> bij een voltooid deelwoord? Ja: schrijf een <b>v</b>. Nee: schrijf een <b>o</b>.', 'Zoek de persoonsvorm. Tegenwoordige tijd: schrijf een <b>t</b>. Verleden tijd: schrijf een <b>v</b>.', 'Staat er een vorm van <b>zullen</b> (zal, zullen, zou, zouden) als hulpwerkwoord? Schrijf dan een <b>t</b> van toekomend.', 'Schrijf tot slot een <b>t</b> van tijd. Zo krijg je bijvoorbeeld o + v + t = <b>ovt</b>, of v + t + t + t = <b>vttt</b>.'],
     letop: ['<i>Ik ben ziek</i> is ott: <i>ben</i> staat hier niet bij een voltooid deelwoord.', '<i>Morgen gaan we naar oma</i> gaat over de toekomst, maar er staat geen vorm van zullen. Het is dus ott.', 'Een hulpwerkwoord als <i>kunnen</i> of <i>moeten</i> verandert de tijd niet: <i>Ik heb het niet kunnen vinden</i> is vtt.', 'De vier toekomende tijden (ottt, ovtt, vttt, vvtt) zijn vooral voor havo.'],
     voorbeelden: [
-      { zin: 'Wij [hebben] lang gewacht.', tekst: 'Hebben bij een voltooid deelwoord: v. Pv <i>hebben</i> in de tegenwoordige tijd: t. Geen zullen. Dus <b>vtt</b>.' },
-      { zin: 'Zij [was] al vertrokken.', tekst: 'Zijn bij een voltooid deelwoord: v. Pv <i>was</i> verleden tijd: v. Dus <b>vvt</b>.' },
-      { zin: 'Ik [zal] je morgen helpen.', tekst: 'Geen voltooid deelwoord: o. Pv <i>zal</i> tegenwoordige tijd: t. Vorm van zullen: t. Dus <b>ottt</b>.' },
-      { zin: 'Hij [zou] het gedaan hebben.', tekst: 'Hebben bij een voltooid deelwoord: v. Pv <i>zou</i> verleden tijd: v. Vorm van zullen: t. Dus <b>vvtt</b>.' },
-      { zin: 'Mijn zus [is] heel aardig.', tekst: 'Geen voltooid deelwoord: o. Pv <i>is</i> tegenwoordige tijd: t. Dus <b>ott</b>.' }
+      { id: 'vb-hebben', zin: 'Wij [hebben] lang gewacht.', tekst: 'Hebben bij een voltooid deelwoord: v. Pv <i>hebben</i> in de tegenwoordige tijd: t. Geen zullen. Dus <b>vtt</b>.' },
+      { id: 'vb-was', zin: 'Zij [was] al vertrokken.', tekst: 'Zijn bij een voltooid deelwoord: v. Pv <i>was</i> verleden tijd: v. Dus <b>vvt</b>.' },
+      { id: 'vb-zal', zin: 'Ik [zal] je morgen helpen.', tekst: 'Geen voltooid deelwoord: o. Pv <i>zal</i> tegenwoordige tijd: t. Vorm van zullen: t. Dus <b>ottt</b>.' },
+      { id: 'vb-zou', zin: 'Hij [zou] het gedaan hebben.', tekst: 'Hebben bij een voltooid deelwoord: v. Pv <i>zou</i> verleden tijd: v. Vorm van zullen: t. Dus <b>vvtt</b>.' },
+      { id: 'vb-is', zin: 'Mijn zus [is] heel aardig.', tekst: 'Geen voltooid deelwoord: o. Pv <i>is</i> tegenwoordige tijd: t. Dus <b>ott</b>.' }
     ],
     boom: { titel: 'Bepaal de werkwoordstijd', start: 'start', knopen }
   },

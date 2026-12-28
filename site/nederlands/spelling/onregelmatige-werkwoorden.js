@@ -1,6 +1,9 @@
 // Lab "Onregelmatige werkwoorden". Eigen zinnen (geschreven voor Oefenlab, 2026). Zie taallab.js voor de notatie.
 import boom from './schema-werkwoordspelling.js';
+import HULP from './hulp/onregelmatige-werkwoorden.js';
+
 export default {
+  hulp: HULP,
   titel: 'Onregelmatige werkwoorden',
   regels: {
     'tt-ik': 'Tegenwoordige tijd met <b>ik</b>: ik ben, ik heb, ik wil, ik kan, ik zal, ik mag.',
@@ -17,13 +20,13 @@ export default {
     stappen: ['Zoek de persoonsvorm en het onderwerp.', 'Is het een vorm van zijn, hebben, willen, kunnen, zullen of mogen? Dan gebruik je de tabel. Zeggen, kopen, brengen of zoeken in de verleden tijd? Dan zei, kocht, bracht of zocht.', 'Tegenwoordige of verleden tijd? Enkelvoud of meervoud?', 'Staat <i>jij</i> achter de persoonsvorm? Let op: <i>ben jij, heb jij, kun jij</i>.'],
     letop: ['Bij hij, zij en het: <i>hij wil</i>, <i>hij kan</i> en <i>hij mag</i>, zonder t. Ook <i>jij mag</i> heeft geen t.', 'Zeggen, kopen, brengen en zoeken: de tegenwoordige tijd gaat gewoon (ik koop, hij koopt). De verleden tijd niet: <i>zei, kocht, bracht, zocht</i>, meervoud <i>zeiden, kochten, brachten, zochten</i>. Niet <i>koopte</i> of <i>zoekte</i>. Het voltooid deelwoord: <i>gezegd, gekocht, gebracht, gezocht</i>.', '<i>Jij kan, jij zal, jij wil</i> en <i>jij wou</i> zijn ook goed, maar minder formeel. In een nette tekst kies je vaak <i>jij kunt, jij zult, jij wilt, jij wilde</i>.', 'In de verleden tijd is er geen t bij jij of hij: <i>jij was, hij had</i>.'],
     voorbeelden: [
-      { zin: 'Ik [ben] twaalf jaar.', tekst: 'Zijn, met ik: <b>ben</b>.' },
-      { zin: 'Mijn broer [heeft] een nieuwe fiets.', tekst: 'Hebben, met hij: <b>heeft</b>. Dat is niet volgens de gewone regel.' },
-      { zin: 'Jij [kunt] goed tekenen.', tekst: 'Kunnen, jij vóór de persoonsvorm: <b>kunt</b>.' },
-      { zin: '[Kun] jij mij helpen?', tekst: 'Jij staat achter de persoonsvorm: <b>kun</b>.' },
-      { zin: 'Gisteren [wilden] wij naar het strand.', tekst: 'Willen, verleden tijd, meervoud: <b>wilden</b>.' },
-      { zin: 'Jij [mag] als eerste.', tekst: 'Mogen, jij vóór de persoonsvorm: <b>mag</b>, zonder t.' },
-      { zin: 'Vorige week [kocht] ik een boek.', tekst: 'Kopen, verleden tijd: <b>kocht</b>. Niet <i>koopte</i>.' }
+      { id: 'vb-ben', zin: 'Ik [ben] twaalf jaar.', tekst: 'Zijn, met ik: <b>ben</b>.' },
+      { id: 'vb-heeft', zin: 'Mijn broer [heeft] een nieuwe fiets.', tekst: 'Hebben, met hij: <b>heeft</b>. Dat is niet volgens de gewone regel.' },
+      { id: 'vb-kunt', zin: 'Jij [kunt] goed tekenen.', tekst: 'Kunnen, jij vóór de persoonsvorm: <b>kunt</b>.' },
+      { id: 'vb-kun', zin: '[Kun] jij mij helpen?', tekst: 'Jij staat achter de persoonsvorm: <b>kun</b>.' },
+      { id: 'vb-wilden', zin: 'Gisteren [wilden] wij naar het strand.', tekst: 'Willen, verleden tijd, meervoud: <b>wilden</b>.' },
+      { id: 'vb-mag', zin: 'Jij [mag] als eerste.', tekst: 'Mogen, jij vóór de persoonsvorm: <b>mag</b>, zonder t.' },
+      { id: 'vb-kocht', zin: 'Vorige week [kocht] ik een boek.', tekst: 'Kopen, verleden tijd: <b>kocht</b>. Niet <i>koopte</i>.' }
     ],
     boom
   },

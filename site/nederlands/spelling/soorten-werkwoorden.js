@@ -1,5 +1,8 @@
 // Lab "Soorten werkwoorden" (leerjaar 2): zelfstandig werkwoord, hulpwerkwoord en koppelwerkwoord. Eigen zinnen (geschreven voor Oefenlab, 2026). Zie taallab.js voor de notatie.
+import HULP from './hulp/soorten-werkwoorden.js';
+
 export default {
+  hulp: HULP,
   titel: 'Soorten werkwoorden',
   regels: {
     zelfstandig: 'Een <b>zelfstandig werkwoord</b> heeft een eigen betekenis en kan alleen staan: <i>Ik heb een fiets. Wij willen een ijsje. Ik kan goed zwemmen</i> (zwemmen).',
@@ -14,11 +17,11 @@ export default {
     stappen: ['Zoek alle werkwoorden in de zin.', 'Staat er een voltooid deelwoord of een heel werkwoord bij? Dan zijn de werkwoorden ervoor meestal hulpwerkwoorden.', 'Is het werkwoord zijn, worden, blijven, lijken, blijken, schijnen of heten, en zegt de zin iets over hoe het onderwerp is of wat het is? Dan is het een koppelwerkwoord.', 'Het werkwoord met de eigen betekenis is het zelfstandig werkwoord.'],
     letop: ['<i>Zijn</i> kan alle drie zijn: <i>Ik ben moe</i> (koppel), <i>Ik ben gevallen</i> (hulp), <i>Ik ben thuis</i> (zelfstandig).', '<i>Worden</i> + voltooid deelwoord is een hulpwerkwoord: <i>Het huis wordt geverfd.</i> <i>Worden</i> + eigenschap is een koppelwerkwoord: <i>Het wordt koud.</i>', '<i>Lijken op</i> is geen koppelwerkwoord: <i>Zij lijkt op haar vader.</i>'],
     voorbeelden: [
-      { zin: 'Ik [heb] mijn huiswerk gemaakt.', tekst: '<i>Heb</i> helpt <i>gemaakt</i>: hulpwerkwoord. <i>Gemaakt</i> is het zelfstandig werkwoord.' },
-      { zin: 'Mijn broer [is] ziek.', tekst: '<i>Is</i> koppelt <i>mijn broer</i> aan de eigenschap <i>ziek</i>: koppelwerkwoord.' },
-      { zin: 'Mijn moeder [is] thuis.', tekst: '<i>Thuis</i> is een plaats, geen eigenschap. <i>Is</i> is hier een zelfstandig werkwoord.' },
-      { zin: 'Zij wil later dokter [worden].', tekst: '<i>Worden</i> koppelt <i>zij</i> aan <i>dokter</i>: koppelwerkwoord. <i>Wil</i> is een hulpwerkwoord.' },
-      { zin: 'De taart [wordt] gebakken.', tekst: '<i>Wordt</i> staat bij een voltooid deelwoord: hulpwerkwoord.' }
+      { id: 'vb-heb', zin: 'Ik [heb] mijn huiswerk gemaakt.', tekst: '<i>Heb</i> helpt <i>gemaakt</i>: hulpwerkwoord. <i>Gemaakt</i> is het zelfstandig werkwoord.' },
+      { id: 'vb-is', zin: 'Mijn broer [is] ziek.', tekst: '<i>Is</i> koppelt <i>mijn broer</i> aan de eigenschap <i>ziek</i>: koppelwerkwoord.' },
+      { id: 'vb-is-2', zin: 'Mijn moeder [is] thuis.', tekst: '<i>Thuis</i> is een plaats, geen eigenschap. <i>Is</i> is hier een zelfstandig werkwoord.' },
+      { id: 'vb-worden', zin: 'Zij wil later dokter [worden].', tekst: '<i>Worden</i> koppelt <i>zij</i> aan <i>dokter</i>: koppelwerkwoord. <i>Wil</i> is een hulpwerkwoord.' },
+      { id: 'vb-wordt', zin: 'De taart [wordt] gebakken.', tekst: '<i>Wordt</i> staat bij een voltooid deelwoord: hulpwerkwoord.' }
     ]
   },
   stappen: [

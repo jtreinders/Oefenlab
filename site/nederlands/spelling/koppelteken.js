@@ -1,5 +1,8 @@
 // Lab "Koppelteken en weglatingsstreepje" (leerjaar 2). Eigen zinnen (geschreven voor Oefenlab, 2026). Spelling volgens de Woordenlijst (Taalunie). Zie taallab.js voor de notatie.
+import HULP from './hulp/koppelteken.js';
+
 export default {
+  hulp: HULP,
   titel: 'Koppelteken en weglatingsstreepje',
   regels: {
     klinker: 'Twee klinkers botsen: je zou ze samen als één klank kunnen lezen (aa, ee, oe, ui, ie …). Zet een <b>koppelteken</b>: zee-egel, auto-ongeluk, radio-uitzending.',
@@ -19,11 +22,11 @@ export default {
     stappen: ['Schrijf een samenstelling in principe aan elkaar.', 'Botsen er twee klinkers? Of staat er een letter, cijfer of afkorting, een windrichting, ex- of oud-, een hoofdletter, of twee gelijkwaardige delen? Zet dan een koppelteken.', 'Laat je een deel van een woord weg? Zet dan een weglatingsstreepje: op- en aanmerkingen.', 'Laat je een heel woord weg? Dan geen streepje.'],
     letop: ['Klinkers botsen als je ze samen als één klank zou lezen: <i>zee-egel</i> (ee + e), <i>milieu-inspectie</i> (u + i). Bij <i>politieacademie</i> lees je ie + a niet als één klank: aan elkaar.', 'Een afkorting die je als woord uitspreekt, krijgt geen koppelteken: <i>pincode, simkaart</i>.', 'Een weglatingsstreepje mag alleen als het weggelaten stuk precies hetzelfde is: <i>kerstbomen en -ballen</i>. Bij <i>krantenkop en koffiekop</i> kan het niet.'],
     voorbeelden: [
-      { zin: 'Op het strand vonden we een [zee-egel].', tekst: 'ee + e botsen. Daarom een koppelteken.' },
-      { zin: 'Hij haalde zijn [rijexamen].', tekst: 'Tussen ij en e staat een j: geen botsing. Aan elkaar.' },
-      { zin: 'Mijn tante woont in [Noord-Italië].', tekst: 'Windrichting + plaatsnaam: koppelteken.' },
-      { zin: 'Gebruik de [in-] en uitgang.', tekst: 'Ingang en uitgang: het stuk <i>gang</i> is weggelaten. Weglatingsstreepje.' },
-      { zin: 'Ik heb [hoge] en lage cijfers.', tekst: 'Hier is het hele woord <i>cijfers</i> weggelaten. Geen streepje.' }
+      { id: 'vb-zee-egel', zin: 'Op het strand vonden we een [zee-egel].', tekst: 'ee + e botsen. Daarom een koppelteken.' },
+      { id: 'vb-rijexamen', zin: 'Hij haalde zijn [rijexamen].', tekst: 'Tussen ij en e staat een j: geen botsing. Aan elkaar.' },
+      { id: 'vb-noord-italie', zin: 'Mijn tante woont in [Noord-Italië].', tekst: 'Windrichting + plaatsnaam: koppelteken.' },
+      { id: 'vb-in', zin: 'Gebruik de [in-] en uitgang.', tekst: 'Ingang en uitgang: het stuk <i>gang</i> is weggelaten. Weglatingsstreepje.' },
+      { id: 'vb-hoge', zin: 'Ik heb [hoge] en lage cijfers.', tekst: 'Hier is het hele woord <i>cijfers</i> weggelaten. Geen streepje.' }
     ]
   },
   stappen: [

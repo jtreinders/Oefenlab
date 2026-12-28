@@ -1,5 +1,8 @@
 // Lab "Tussenletters in samenstellingen" (leerjaar 2). Eigen zinnen (geschreven voor Oefenlab, 2026). Spelling volgens de Woordenlijst (Taalunie). Zie taallab.js voor de notatie.
+import HULP from './hulp/tussenletters.js';
+
 export default {
+  hulp: HULP,
   titel: 'Tussenletters in samenstellingen',
   regels: {
     's-hoor': 'Je <b>hoort</b> een s tussen de twee delen. Dan schrijf je die ook: onweersbui, stadsbus, dorpsplein.',
@@ -14,11 +17,11 @@ export default {
     stappen: ['Hoor je een s tussen de delen? Schrijf hem. Begint het rechterdeel met een s-klank? Vervang dat deel en luister opnieuw.', 'Hoor je een e-klank tussen de delen? Kijk naar het linkerdeel.', 'Heeft het linkerdeel alleen een meervoud op -en (lampen, boeken)? Schrijf -en-.', 'Heeft het linkerdeel geen meervoud, is er maar één van, of heeft het ook een meervoud op -s? Schrijf alleen -e- of niets.', 'Twijfel je? Kijk in de Woordenlijst.'],
     letop: ['Ook als het om één ding gaat, schrijf je -en-: <i>pannenkoek</i> (één pan), <i>boekenkast</i>.', '<i>Zon</i> en <i>maan</i> zijn er maar één: <i>zonnebloem, maneschijn</i>.', '<i>Groente</i> heeft het meervoud groenten én groentes: <i>groentesoep</i>.', 'Bij een s-klank achter: <i>kapperszaak</i> (kappersopleiding), maar <i>sportschool</i> (sportwedstrijd).'],
     voorbeelden: [
-      { zin: 'Er komt een [onweersbui] aan.', tekst: 'Je hoort de s: onweer<b>s</b>bui.' },
-      { zin: 'Hij werkt in een [kapperszaak].', tekst: 'Vervang zaak door opleiding: kappersopleiding. Je hoort een s, dus <b>kapperszaak</b>.' },
-      { zin: 'De [lampenkap] is kapot.', tekst: 'Lamp heeft alleen het meervoud lampen: <b>lampenkap</b>.' },
-      { zin: 'In de tuin staat een [zonnebloem].', tekst: 'Er is maar één zon. Dus alleen -e-: <b>zonnebloem</b>.' },
-      { zin: 'We eten [groentesoep].', tekst: 'Groente heeft ook het meervoud groentes. Geen n: <b>groentesoep</b>.' }
+      { id: 'vb-onweersbui', zin: 'Er komt een [onweersbui] aan.', tekst: 'Je hoort de s: onweer<b>s</b>bui.' },
+      { id: 'vb-kapperszaak', zin: 'Hij werkt in een [kapperszaak].', tekst: 'Vervang zaak door opleiding: kappersopleiding. Je hoort een s, dus <b>kapperszaak</b>.' },
+      { id: 'vb-lampenkap', zin: 'De [lampenkap] is kapot.', tekst: 'Lamp heeft alleen het meervoud lampen: <b>lampenkap</b>.' },
+      { id: 'vb-zonnebloem', zin: 'In de tuin staat een [zonnebloem].', tekst: 'Er is maar één zon. Dus alleen -e-: <b>zonnebloem</b>.' },
+      { id: 'vb-groentesoep', zin: 'We eten [groentesoep].', tekst: 'Groente heeft ook het meervoud groentes. Geen n: <b>groentesoep</b>.' }
     ]
   },
   stappen: [

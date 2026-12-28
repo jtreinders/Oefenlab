@@ -1,5 +1,8 @@
 // Lab "Hoofdletters en leestekens". Eigen zinnen (geschreven voor Oefenlab, 2026). Zie taallab.js voor de notatie.
+import HULP from './hulp/hoofdletters-leestekens.js';
+
 export default {
+  hulp: HULP,
   titel: 'Hoofdletters en leestekens',
   regels: {
     begin: 'Elke zin begint met een <b>hoofdletter</b>.',
@@ -19,11 +22,11 @@ export default {
     stappen: ['Begin elke zin met een hoofdletter. Begint de zin met ’s? Dan krijgt het volgende woord de hoofdletter.', 'Geef namen en woorden die van een naam komen een hoofdletter.', 'Schrijf dagen, maanden, seizoenen en windstreken met een kleine letter.', 'Sluit af met een punt, vraagteken of uitroepteken. Gebruik er maar één.'],
     letop: ['Tussenvoegsels: <i>mevrouw Van der Vlis</i>, maar <i>Martine van der Vlis</i> en <i>M. van der Vlis</i>.', 'In een nette tekst zet je geen twee leestekens na elkaar, zoals <i>?!</i> of <i>!!</i>.', 'Talen krijgen een hoofdletter: <i>Frans, Engels</i>.'],
     voorbeelden: [
-      { zin: '[Bjorn] woont in [Tilburg].', tekst: '<b>Bjorn</b> begint de zin en is een naam. <b>Tilburg</b> is de naam van een plaats.' },
-      { zin: '’s [Morgens] eet ik yoghurt.', tekst: 'De zin begint met ’s. Daarom krijgt <b>Morgens</b> de hoofdletter.' },
-      { zin: 'Ik koop [Engelse] drop.', tekst: '<b>Engelse</b> komt van de naam Engeland. Daarom een hoofdletter.' },
-      { zin: 'Wij gaan in [juli] op vakantie.', tekst: 'Maanden schrijf je met een <b>kleine letter</b>: juli.' },
-      { zin: 'Ik heb les van mevrouw [Van] der Vlis.', tekst: 'Er staat geen voornaam voor. Het eerste tussenvoegsel krijgt dan een hoofdletter: <b>Van</b> der Vlis.' }
+      { id: 'vb-bjorn', zin: '[Bjorn] woont in [Tilburg].', tekst: '<b>Bjorn</b> begint de zin en is een naam. <b>Tilburg</b> is de naam van een plaats.' },
+      { id: 'vb-morgens', zin: '’s [Morgens] eet ik yoghurt.', tekst: 'De zin begint met ’s. Daarom krijgt <b>Morgens</b> de hoofdletter.' },
+      { id: 'vb-engelse', zin: 'Ik koop [Engelse] drop.', tekst: '<b>Engelse</b> komt van de naam Engeland. Daarom een hoofdletter.' },
+      { id: 'vb-juli', zin: 'Wij gaan in [juli] op vakantie.', tekst: 'Maanden schrijf je met een <b>kleine letter</b>: juli.' },
+      { id: 'vb-van', zin: 'Ik heb les van mevrouw [Van] der Vlis.', tekst: 'Er staat geen voornaam voor. Het eerste tussenvoegsel krijgt dan een hoofdletter: <b>Van</b> der Vlis.' }
     ]
   },
   stappen: [
