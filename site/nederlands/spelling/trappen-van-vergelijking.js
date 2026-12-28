@@ -1,5 +1,8 @@
 // Lab "Trappen van vergelijking". Eigen zinnen (geschreven voor Oefenlab, 2026). Zie taallab.js voor de notatie.
+import HULP from './hulp/trappen-van-vergelijking.js';
+
 export default {
+  hulp: HULP,
   titel: 'Trappen van vergelijking',
   regels: {
     er: 'Vergrotende trap: zet <b>-er</b> achter het woord: diep → dieper.',
@@ -18,11 +21,11 @@ export default {
     stappen: ['Vergrotende trap: zet -er achter het woord. Eindigt het op een r? Dan -der.', 'Let op de spelling: sneller, leger, braver.', 'Overtreffende trap: zet -st erachter. Eindigt het woord op -st of -sch? Gebruik dan <i>meest</i>.', 'Vergelijk je met <i>even</i> of <i>net zo</i>? Gebruik <b>als</b>. Gebruik je de vergrotende trap? Gebruik <b>dan</b>.'],
     letop: ['Fout: <i>groter als</i>. Goed: <i>groter <b>dan</b></i>.', 'Welk woord komt na als of dan? Vul de zin aan met de persoonsvorm: <i>Hij is ouder dan ik (ben)</i>.', 'Sommige woorden veranderen helemaal: <i>goed, beter, best</i>.'],
     voorbeelden: [
-      { zin: 'Het meer is [dieper] dan het zwembad.', tekst: 'Vergrotende trap: diep + er = <b>dieper</b>. Daarna <b>dan</b>.' },
-      { zin: 'De ketting is [duurder] dan de armband.', tekst: 'Duur eindigt op een r. Daarom <b>-der</b>: duurder.' },
-      { zin: 'De zee is het [diepst].', tekst: 'Overtreffende trap: diep + st = <b>diepst</b>.' },
-      { zin: 'De boom is even hoog [als] het huis.', tekst: '<i>Even hoog</i> is de stellende trap. Dan gebruik je <b>als</b>.' },
-      { zin: 'Femke rent sneller dan [ik].', tekst: 'Vul aan: sneller dan ik (ren). Dus <b>ik</b>, niet <i>mij</i>.' }
+      { id: 'vb-dieper', zin: 'Het meer is [dieper] dan het zwembad.', tekst: 'Vergrotende trap: diep + er = <b>dieper</b>. Daarna <b>dan</b>.' },
+      { id: 'vb-duurder', zin: 'De ketting is [duurder] dan de armband.', tekst: 'Duur eindigt op een r. Daarom <b>-der</b>: duurder.' },
+      { id: 'vb-diepst', zin: 'De zee is het [diepst].', tekst: 'Overtreffende trap: diep + st = <b>diepst</b>.' },
+      { id: 'vb-als', zin: 'De boom is even hoog [als] het huis.', tekst: '<i>Even hoog</i> is de stellende trap. Dan gebruik je <b>als</b>.' },
+      { id: 'vb-ik', zin: 'Femke rent sneller dan [ik].', tekst: 'Vul aan: sneller dan ik (ren). Dus <b>ik</b>, niet <i>mij</i>.' }
     ]
   },
   stappen: [

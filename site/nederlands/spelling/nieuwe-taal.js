@@ -1,5 +1,8 @@
 // Lab "Nieuwe taal" (leerjaar 2): taalvarianten en neologismen. Eigen zinnen (geschreven voor Oefenlab, 2026). Zie taallab.js voor de notatie.
+import HULP from './hulp/nieuwe-taal.js';
+
 export default {
+  hulp: HULP,
   titel: 'Nieuwe taal',
   regels: {
     standaard: 'De <b>standaardtaal</b> is de taal die je altijd en overal kunt gebruiken: bij de dokter, in een brief, tegen je oma.',
@@ -20,9 +23,9 @@ export default {
     stappen: ['Wie praat er, en waar? Een streek wijst op dialect, een beroep op vaktaal.', 'Praten jongeren onderling? Dan is het jongerentaal; met veel woorden uit Sranan, Arabisch of Turks: straattaal.', 'Bij een nieuw woord: bestaat het uit twee woorden (samenstelling), heeft het een voor- of achtervoegsel (afleiding), komt het uit een andere taal (ontlening), of kreeg een bestaand woord een nieuwe betekenis?'],
     letop: ['Een taalvariant is niet fout. Kies de taal die past bij de situatie: met vrienden jongerentaal, in een sollicitatiebrief standaardtaal.', 'Een woord als <i>gamen</i> komt uit het Engels en krijgt de Nederlandse uitgang <i>-en</i>. Dat is een ontlening, geen afleiding: <i>-en</i> is geen achtervoegsel.', 'Er zijn ook compleet nieuwe woorden, die niet uit bestaande delen zijn opgebouwd.'],
     voorbeelden: [
-      { zin: 'Ik heb geen [doekoe] meer.', tekst: 'Straattaal (uit het Sranan): geld.' },
-      { zin: 'Ik ga die influencer [ontvolgen].', tekst: 'Neologisme: een afleiding met <i>ont-</i>.' },
-      { zin: 'Klik met de [muis] op de knop.', tekst: 'Betekenisverandering: een muis was eerst alleen een dier.' }
+      { id: 'vb-doekoe', zin: 'Ik heb geen [doekoe] meer.', tekst: 'Straattaal (uit het Sranan): geld.' },
+      { id: 'vb-ontvolgen', zin: 'Ik ga die influencer [ontvolgen].', tekst: 'Neologisme: een afleiding met <i>ont-</i>.' },
+      { id: 'vb-muis', zin: 'Klik met de [muis] op de knop.', tekst: 'Betekenisverandering: een muis was eerst alleen een dier.' }
     ]
   },
   stappen: [

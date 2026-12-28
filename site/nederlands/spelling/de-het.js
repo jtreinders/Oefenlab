@@ -1,5 +1,8 @@
 // Lab "De- en het-woorden". Eigen zinnen (geschreven voor Oefenlab, 2026). Zie taallab.js voor de notatie.
+import HULP from './hulp/de-het.js';
+
 export default {
+  hulp: HULP,
   titel: 'De- en het-woorden',
   regels: {
     de: 'Dit is een <b>de-woord</b>. De-woorden zijn mannelijk of vrouwelijk. Twijfel je? Kijk in een woordenboek: daar staat <i>de</i> of <i>het</i> achter het woord.',
@@ -14,11 +17,11 @@ export default {
     stappen: ['Staat het woord in het meervoud? Dan is het altijd <b>de</b>.', 'Is het een verkleinwoord? Dan is het altijd <b>het</b>.', 'Eindigt het woord op -ing, -heid of -tie? Dan is het <b>de</b>.', 'Twijfel je nog? Zoek het woord op. In het woordenboek staat <i>de</i> of <i>het</i>, en vaak ook (m), (v) of (o).'],
     letop: ['Bij een de-woord gebruik je <i>deze</i> en <i>die</i>, bij een het-woord <i>dit</i> en <i>dat</i>: deze fiets, dit boek.', 'Het woordgeslacht bepaalt ook de vorm van het bijvoeglijk naamwoord: <i>een groot huis</i>, maar <i>een grote tuin</i>.', 'Sommige woorden zijn in België anders dan in Nederland. Volg het woordenboek.'],
     voorbeelden: [
-      { zin: '[De] fiets staat in de schuur.', tekst: 'Fiets is een <b>de-woord</b>.' },
-      { zin: '[Het] boek ligt op tafel.', tekst: 'Boek is een <b>het-woord</b>: onzijdig.' },
-      { zin: '[De] boeken liggen op tafel.', tekst: 'Boeken is <b>meervoud</b>. Dan is het altijd <b>de</b>.' },
-      { zin: '[Het] stoeltje is te klein.', tekst: 'Stoeltje is een <b>verkleinwoord</b>. Dat is altijd een het-woord.' },
-      { zin: '[De] wandeling duurt een uur.', tekst: 'Woorden op <b>-ing</b> zijn altijd de-woorden.' }
+      { id: 'vb-de', zin: '[De] fiets staat in de schuur.', tekst: 'Fiets is een <b>de-woord</b>.' },
+      { id: 'vb-het', zin: '[Het] boek ligt op tafel.', tekst: 'Boek is een <b>het-woord</b>: onzijdig.' },
+      { id: 'vb-de-2', zin: '[De] boeken liggen op tafel.', tekst: 'Boeken is <b>meervoud</b>. Dan is het altijd <b>de</b>.' },
+      { id: 'vb-het-2', zin: '[Het] stoeltje is te klein.', tekst: 'Stoeltje is een <b>verkleinwoord</b>. Dat is altijd een het-woord.' },
+      { id: 'vb-de-3', zin: '[De] wandeling duurt een uur.', tekst: 'Woorden op <b>-ing</b> zijn altijd de-woorden.' }
     ]
   },
   stappen: [

@@ -1,6 +1,9 @@
 // Lab "Persoonsvorm in een samengestelde zin" (leerjaar 2). Eigen zinnen (geschreven voor Oefenlab, 2026). Zie taallab.js voor de notatie.
 import boom from './schema-werkwoordspelling.js';
+import HULP from './hulp/pv-samengestelde-zin.js';
+
 export default {
+  hulp: HULP,
   titel: 'Persoonsvorm in een samengestelde zin',
   regels: {
     ik: 'Het onderwerp is <b>ik</b>. Schrijf de <b>ik-vorm</b>, ook in een bijzin: … omdat ik ziek ben.',
@@ -20,11 +23,11 @@ export default {
     stappen: ['Zoek de bijzin: het stuk na <i>dat, of, omdat, als, toen, die</i> enzovoort.', 'Zoek in de bijzin de persoonsvorm. Die staat meestal achteraan. Doe de tijdproef: welk werkwoord verandert?', 'Zoek het onderwerp van de bijzin: wie of wat + persoonsvorm?', 'Gebruik het schema: ik → ik-vorm, ander enkelvoud (ook jij) → ik-vorm + t, meervoud → hele werkwoord. Verleden tijd → sterk of ’t ex-fokschaap.'],
     letop: ['In een bijzin staat <i>jij</i> nooit achter de persoonsvorm. Dus altijd ik-vorm + t: <i>Ik weet dat jij het <b>vindt</b>.</i> Vergelijk de hoofdzin: <i>Vind jij het leuk?</i>', 'Het onderwerp van de bijzin is vaak anders dan dat van de hoofdzin: <i>Ik weet dat <b>mijn broer</b> komt.</i>', 'Een scheidbaar werkwoord staat in de bijzin aan elkaar: <i>… of ik <b>meeging</b>.</i>', 'Na <i>die</i> of <i>dat</i> (betrekkelijk voornaamwoord) zoek je het onderwerp goed: <i>Het boek dat <b>jij</b> leest</i> → leest.'],
     voorbeelden: [
-      { zin: 'Ik weet dat jij dat leuk [vindt].', tekst: 'Bijzin: <i>dat jij dat leuk vindt</i>. Onderwerp <i>jij</i>, vóór de persoonsvorm. Ik-vorm vind + t: <b>vindt</b>.' },
-      { zin: 'Ik blijf thuis, omdat ik ziek [ben].', tekst: 'Bijzin: <i>omdat ik ziek ben</i>. Onderwerp <i>ik</i>: ik-vorm <b>ben</b>.' },
-      { zin: 'Het boek dat jij [leest], is spannend.', tekst: 'Bijzin: <i>dat jij leest</i>. Onderwerp <i>jij</i>: ik-vorm lees + t: <b>leest</b>.' },
-      { zin: 'Toen wij [wachtten], begon het te regenen.', tekst: 'Verleden tijd, wachten → wacht. De t zit in ’t ex-fokschaap: -ten. Dus <b>wachtten</b>.' },
-      { zin: 'Ik hoop dat het morgen niet [regent].', tekst: 'Onderwerp <i>het</i>: ik-vorm regen + t: <b>regent</b>.' }
+      { id: 'vb-vindt', zin: 'Ik weet dat jij dat leuk [vindt].', tekst: 'Bijzin: <i>dat jij dat leuk vindt</i>. Onderwerp <i>jij</i>, vóór de persoonsvorm. Ik-vorm vind + t: <b>vindt</b>.' },
+      { id: 'vb-ben', zin: 'Ik blijf thuis, omdat ik ziek [ben].', tekst: 'Bijzin: <i>omdat ik ziek ben</i>. Onderwerp <i>ik</i>: ik-vorm <b>ben</b>.' },
+      { id: 'vb-leest', zin: 'Het boek dat jij [leest], is spannend.', tekst: 'Bijzin: <i>dat jij leest</i>. Onderwerp <i>jij</i>: ik-vorm lees + t: <b>leest</b>.' },
+      { id: 'vb-wachtten', zin: 'Toen wij [wachtten], begon het te regenen.', tekst: 'Verleden tijd, wachten → wacht. De t zit in ’t ex-fokschaap: -ten. Dus <b>wachtten</b>.' },
+      { id: 'vb-regent', zin: 'Ik hoop dat het morgen niet [regent].', tekst: 'Onderwerp <i>het</i>: ik-vorm regen + t: <b>regent</b>.' }
     ],
     boom
   },

@@ -1,6 +1,9 @@
 // Lab "Verleden tijd: sterke werkwoorden". Eigen zinnen (geschreven voor Oefenlab, 2026). Zie taallab.js voor de notatie.
 import boom from './schema-werkwoordspelling.js';
+import HULP from './hulp/verleden-tijd-sterk.js';
+
 export default {
+  hulp: HULP,
   titel: 'Verleden tijd: sterke werkwoorden',
   regels: {
     ev: 'Sterk werkwoord, <b>enkelvoud</b>: de klank verandert. Schrijf de vorm <b>zo kort mogelijk</b>, zonder -de of -te.',
@@ -13,11 +16,11 @@ export default {
     stappen: ['Zet het werkwoord in de verleden tijd: hoe klinkt het? <i>Ik kijk → ik keek</i>.', 'Schrijf het enkelvoud zo kort mogelijk, zonder -de of -te.', 'Meervoud? Zet er -en achter: <i>keek → keken</i>. Gebruik alleen een dubbele letter als je die nodig hebt voor de klank: <i>schrok → schrokken</i>.', 'Twijfel je bij het enkelvoud over een d of t aan het eind? Luister naar het meervoud: <i>werden → werd</i>.'],
     letop: ['Sterke werkwoorden krijgen nooit -de of -te: <i>ik liep</i>, niet <i>ik loopte</i>.', 'Bij <i>jij</i> en <i>hij</i> komt er in de verleden tijd geen t bij: <i>jij liep, hij las</i>.', 'Twijfel je over de vorm? Kijk in een woordenboek.'],
     voorbeelden: [
-      { zin: 'Gisteren [keek] ik naar de sterren.', tekst: 'Kijken → <b>keek</b>. Kort geschreven, zonder -de of -te.' },
-      { zin: 'Wij [keken] naar een film.', tekst: 'Meervoud: <b>keken</b>. De ee wordt e, want de lettergreep eindigt op de klinker: ke-ken.' },
-      { zin: 'Ik [schrok] van de knal.', tekst: 'Schrikken → <b>schrok</b>. In het enkelvoud één k.' },
-      { zin: 'Zij [schrokken] allemaal.', tekst: 'Meervoud: <b>schrokken</b>. Hier zijn twee k’s nodig voor de korte o.' },
-      { zin: 'Hij [werd] boos.', tekst: 'Je hoort een t, maar het meervoud is <i>werden</i>. Daarom schrijf je <b>werd</b>.' }
+      { id: 'vb-keek', zin: 'Gisteren [keek] ik naar de sterren.', tekst: 'Kijken → <b>keek</b>. Kort geschreven, zonder -de of -te.' },
+      { id: 'vb-keken', zin: 'Wij [keken] naar een film.', tekst: 'Meervoud: <b>keken</b>. De ee wordt e, want de lettergreep eindigt op de klinker: ke-ken.' },
+      { id: 'vb-schrok', zin: 'Ik [schrok] van de knal.', tekst: 'Schrikken → <b>schrok</b>. In het enkelvoud één k.' },
+      { id: 'vb-schrokken', zin: 'Zij [schrokken] allemaal.', tekst: 'Meervoud: <b>schrokken</b>. Hier zijn twee k’s nodig voor de korte o.' },
+      { id: 'vb-werd', zin: 'Hij [werd] boos.', tekst: 'Je hoort een t, maar het meervoud is <i>werden</i>. Daarom schrijf je <b>werd</b>.' }
     ],
     boom
   },

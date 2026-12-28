@@ -1,5 +1,8 @@
 // Lab "Betrekkelijk voornaamwoord" (leerjaar 2). Eigen zinnen (geschreven voor Oefenlab, 2026). Zie taallab.js voor de notatie.
+import HULP from './hulp/betrekkelijk-voornaamwoord.js';
+
 export default {
+  hulp: HULP,
   titel: 'Betrekkelijk voornaamwoord',
   regels: {
     betr: 'Een <b>betrekkelijk voornaamwoord</b> (die, dat, wie, wat, waar, waarmee, waarin, …) begint een bijzin en verwijst naar een woord ervoor: <i>de fiets <b>die</b> ik kreeg</i>.',
@@ -13,10 +16,10 @@ export default {
     stappen: ['Zoek de bijzin: de persoonsvorm staat achteraan.', 'Kijk naar het eerste woord van de bijzin.', 'Verwijst het naar een woord vlak ervoor? Dan is het een betrekkelijk voornaamwoord.', 'Verwijst het nergens naar (<i>Ik weet dat …</i>)? Dan is het een voegwoord.'],
     letop: ['Woorden als <i>waar</i> en <i>waarmee</i> heten officieel bijwoorden. Ze doen hetzelfde als een betrekkelijk voornaamwoord, dus in dit lab tellen ze mee.', '<i>Dat</i> is lang niet altijd een betrekkelijk voornaamwoord: <i>Ik hoop dat je komt</i> (voegwoord).', 'Bij een het-woord hoort <i>dat</i>, niet <i>die</i>: <i>het meisje dat</i>.', 'Een bijzin met een betrekkelijk voornaamwoord midden in de zin staat vaak tussen komma’s of met een komma erna.'],
     voorbeelden: [
-      { zin: 'De fiets [die] ik kreeg, is rood.', tekst: '<i>Die</i> verwijst naar <i>de fiets</i>.' },
-      { zin: 'Het boek [dat] ik lees, is dik.', tekst: '<i>Dat</i> verwijst naar <i>het boek</i>: betrekkelijk voornaamwoord.' },
-      { zin: 'Ik weet [dat] je komt.', tekst: '<i>Dat</i> verwijst nergens naar: voegwoord.' },
-      { zin: 'De pen [waarmee] ik schrijf, is leeg.', tekst: '<i>Waarmee</i> verwijst naar <i>de pen</i>.' }
+      { id: 'vb-die', zin: 'De fiets [die] ik kreeg, is rood.', tekst: '<i>Die</i> verwijst naar <i>de fiets</i>.' },
+      { id: 'vb-dat', zin: 'Het boek [dat] ik lees, is dik.', tekst: '<i>Dat</i> verwijst naar <i>het boek</i>: betrekkelijk voornaamwoord.' },
+      { id: 'vb-dat-2', zin: 'Ik weet [dat] je komt.', tekst: '<i>Dat</i> verwijst nergens naar: voegwoord.' },
+      { id: 'vb-waarmee', zin: 'De pen [waarmee] ik schrijf, is leeg.', tekst: '<i>Waarmee</i> verwijst naar <i>de pen</i>.' }
     ]
   },
   stappen: [

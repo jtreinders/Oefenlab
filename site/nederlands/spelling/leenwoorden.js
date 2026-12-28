@@ -1,5 +1,8 @@
 // Lab "Leenwoorden" (leerjaar 2). Eigen zinnen (geschreven voor Oefenlab, 2026). Spelling volgens de Woordenlijst (Taalunie). Zie taallab.js voor de notatie.
+import HULP from './hulp/leenwoorden.js';
+
 export default {
+  hulp: HULP,
   titel: 'Leenwoorden',
   regels: {
     'eng-samen': 'Een <b>Engelse samenstelling</b> schrijf je in het Nederlands <b>aan elkaar</b>: babysitter, airbag, eyecatcher.',
@@ -15,11 +18,11 @@ export default {
     stappen: ['Is het een Engelse samenstelling? Schrijf hem aan elkaar.', 'Eindigt hij op een Engels voorzetsel (up, by, in, out, off)? Zet dan een koppelteken.', 'Is het een vaste Engelse woordgroep (intensive care)? Schrijf de delen los.', 'Frans woord: zonder accent, tenzij je het accent nodig hebt voor de uitspraak van de e.', 'Twijfel je? Kijk in de Woordenlijst (woordenlijst.org).'],
     letop: ['<i>Diner</i> (avondeten) heeft geen accent, maar <i>café</i> wel.', '<i>Elektricien</i> schrijf je zonder accent; <i>conciërge</i> heeft een trema.', 'Het verschil tussen samenstelling en woordgroep moet je soms leren. Kijk dan in de Woordenlijst.'],
     voorbeelden: [
-      { zin: 'Onze [babysitter] komt om zeven uur.', tekst: 'Engelse samenstelling: aan elkaar. <b>babysitter</b>' },
-      { zin: 'Maak een [back-up] van je werk.', tekst: 'Het rechterdeel <i>up</i> is een voorzetsel: koppelteken. <b>back-up</b>' },
-      { zin: 'Hij ligt op de [intensive] [care].', tekst: 'Een vaste woordgroep: los. <b>intensive care</b>' },
-      { zin: 'Wij drinken thee in het [café].', tekst: 'Het accent is nodig voor de uitspraak: <b>café</b>.' },
-      { zin: 'Het [hotel] ligt aan zee.', tekst: 'Frans woord zonder accent: <b>hotel</b>.' }
+      { id: 'vb-babysitter', zin: 'Onze [babysitter] komt om zeven uur.', tekst: 'Engelse samenstelling: aan elkaar. <b>babysitter</b>' },
+      { id: 'vb-back-up', zin: 'Maak een [back-up] van je werk.', tekst: 'Het rechterdeel <i>up</i> is een voorzetsel: koppelteken. <b>back-up</b>' },
+      { id: 'vb-intensive', zin: 'Hij ligt op de [intensive] [care].', tekst: 'Een vaste woordgroep: los. <b>intensive care</b>' },
+      { id: 'vb-cafe', zin: 'Wij drinken thee in het [café].', tekst: 'Het accent is nodig voor de uitspraak: <b>café</b>.' },
+      { id: 'vb-hotel', zin: 'Het [hotel] ligt aan zee.', tekst: 'Frans woord zonder accent: <b>hotel</b>.' }
     ]
   },
   stappen: [

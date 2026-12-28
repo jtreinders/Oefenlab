@@ -1,6 +1,9 @@
 // Lab "Sterk of zwak?". Eigen zinnen (geschreven voor Oefenlab, 2026). Zie taallab.js voor de notatie.
 import boom from './schema-werkwoordspelling.js';
+import HULP from './hulp/sterk-zwak.js';
+
 export default {
+  hulp: HULP,
   titel: 'Sterk of zwak?',
   regels: {
     sterk: 'Dit werkwoord is <b>sterk</b>: de klank verandert in de verleden tijd. Je plakt er geen -de of -te achter.',
@@ -12,11 +15,11 @@ export default {
     stappen: ['Neem het hele werkwoord, bijvoorbeeld <i>drinken</i>.', 'Zet het in de verleden tijd: gisteren … ik.', 'Verandert de klank (drinken → dronk)? Dan is het werkwoord <b>sterk</b>.', 'Blijft de klank hetzelfde en komt er -de of -te achter (werken → werkte)? Dan is het werkwoord <b>zwak</b>.'],
     letop: ['Je kunt een sterk werkwoord niet met een regel maken. Leer de vormen en kijk bij twijfel in een woordenboek.', 'Kijk naar de klank, niet alleen naar de letters: <i>spelen → speelde</i> is zwak. De klank blijft <i>ee</i>.', 'De meeste werkwoorden zijn zwak. Nieuwe werkwoorden, zoals <i>appen</i> en <i>vloggen</i>, zijn altijd zwak.'],
     voorbeelden: [
-      { zin: 'Gisteren [liep] ik naar school.', tekst: '<i>Lopen</i> wordt <b>liep</b>. De klank verandert: dit werkwoord is <b>sterk</b>.' },
-      { zin: 'Gisteren [speelde] ik voetbal.', tekst: '<i>Spelen</i> wordt <b>speelde</b>. De klank blijft hetzelfde en er komt -de achter: <b>zwak</b>.' },
-      { zin: 'Mijn zus [dronk] een glas melk.', tekst: '<i>Drinken</i> wordt <b>dronk</b>. De i wordt een o: <b>sterk</b>.' },
-      { zin: 'Wij [werkten] de hele dag in de tuin.', tekst: '<i>Werken</i> wordt <b>werkten</b>. De klank blijft hetzelfde: <b>zwak</b>.' },
-      { zin: 'Hij [schreef] een lange brief.', tekst: '<i>Schrijven</i> wordt <b>schreef</b>. De ij wordt ee: <b>sterk</b>.' }
+      { id: 'vb-liep', zin: 'Gisteren [liep] ik naar school.', tekst: '<i>Lopen</i> wordt <b>liep</b>. De klank verandert: dit werkwoord is <b>sterk</b>.' },
+      { id: 'vb-speelde', zin: 'Gisteren [speelde] ik voetbal.', tekst: '<i>Spelen</i> wordt <b>speelde</b>. De klank blijft hetzelfde en er komt -de achter: <b>zwak</b>.' },
+      { id: 'vb-dronk', zin: 'Mijn zus [dronk] een glas melk.', tekst: '<i>Drinken</i> wordt <b>dronk</b>. De i wordt een o: <b>sterk</b>.' },
+      { id: 'vb-werkten', zin: 'Wij [werkten] de hele dag in de tuin.', tekst: '<i>Werken</i> wordt <b>werkten</b>. De klank blijft hetzelfde: <b>zwak</b>.' },
+      { id: 'vb-schreef', zin: 'Hij [schreef] een lange brief.', tekst: '<i>Schrijven</i> wordt <b>schreef</b>. De ij wordt ee: <b>sterk</b>.' }
     ],
     boom
   },
