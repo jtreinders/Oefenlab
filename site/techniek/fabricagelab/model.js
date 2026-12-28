@@ -82,7 +82,9 @@ export function fdm(p,t) {
   const seconden=lagen*pad/p.snelheid;
   const volume=lagen*pad*p.nozzle*hoogte/lagen;
   const voort=begrens(t/(5+12*seconden/(seconden+450)));
-  return {hoogte,lagen,pad,seconden,volume,voort,boven:Math.floor(voort*lagen),staand,steun,padfase:(voort*lagen)%1};
+  // Fictieve trekproef langs de lange as, met dezelfde buitenwand.
+  const index=(staand?.6:1)*(40+.6*p.infill);
+  return {index,hoogte,lagen,pad,seconden,volume,voort,boven:Math.floor(voort*lagen),staand,steun,padfase:(voort*lagen)%1};
 }
 
 export const vergelijking = {
@@ -110,4 +112,11 @@ export function keuze(p) {
     gekozen:m.naam===p.eigen, kosten:m.setup+p.aantal*m.stuk,productietijd:p.aantal*m.minuten
   })).sort((a,b)=>Number(b.geldig)-Number(a.geldig) ||
     ({Kosten:a.kosten-b.kosten,'Productietijd':a.productietijd-b.productietijd,'Materiaalverlies':a.verlies-b.verlies}[p.prioriteit]));
+}
+
+// Voorbeeldscores van drie offertes op een schaal van één tot vijf.
+export function matrix(p){
+  const gewicht=p.stijfheid??3;
+  return [['Metaal',5,1],['Kunststof',2,5],['Hars',3,2]].map(([naam,stijf,licht])=>
+    ({naam,score:gewicht*stijf+(5-gewicht)*licht}));
 }

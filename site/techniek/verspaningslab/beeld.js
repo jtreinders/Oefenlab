@@ -139,7 +139,7 @@ export function snijkant(p,s,t,v) {
   const u=[Math.cos(g),Math.sin(g)], n=[Math.sin(g),-Math.cos(g)];
   const vlak=[ax+138*u[0],ay+138*u[1]];
   // Afschuifvlak van de snijkant naar het vrije oppervlak; de spaandikte volgt uit laagdikte, schuifhoek en spaanhoek.
-  const laag=26, schuif=rad(30+p.spaanhoek/2), sx=ax+laag, sy=ay-laag/Math.tan(schuif);
+  const laag=20+40*(p.voeding??.15), schuif=rad(30+p.spaanhoek/2), sx=ax+laag, sy=ay-laag/Math.tan(schuif);
   const dik=laag*Math.cos(schuif-g)/Math.sin(schuif), tempo=26*p.snelheid/100, traag=laag/dik;
   const breekt=s.type==='Onderbroken spaan', lang=108;
   const op=(langs,hoog)=>[ax+langs*u[0]+hoog*n[0],ay+langs*u[1]+hoog*n[1]].map(w=>w.toFixed(1)).join(' ');

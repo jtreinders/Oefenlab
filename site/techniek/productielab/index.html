@@ -76,7 +76,9 @@
 <!-- /over-dit-onderdeel -->
 <script type="module">
     import {start} from '../machines/app.js';
-    import {modules} from './modules.js';
+    import {modules as basis} from './modules.js';
+    import {kanban,kwaliteit,assembleren} from './dienst.js';
+    const modules=[...basis,kanban,kwaliteit,assembleren];
     import {hulpknoppen} from '../mechanismenlab/uitlegknoppen.js';
     import {HULP} from './uitleghulp.js';
     hulpknoppen(modules,HULP);
