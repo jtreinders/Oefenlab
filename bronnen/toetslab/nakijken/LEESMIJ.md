@@ -26,7 +26,7 @@ node bronnen/toetslab/nakijken/tolerantie.cjs bronnen/toetslab/src/banken/*.vrag
 | techniek (10 vaste banken van vóór #2671) | nagekeken 28-12-2026 | #2688 |
 | Nederlands (9 vaste banken) | nagekeken 28-12-2026 | #2689 |
 | Duits (2 vaste banken) | nagekeken 28-12-2026 | #2690 |
-| Frans (3 vaste banken) | nagekeken 28-12-2026 | #PRNR |
+| Frans (3 vaste banken) | nagekeken 28-12-2026 | #2691 |
 | de rest | nog niet | |
 
 De banken met een generator (Krachten, Vergelijkingen, Vlakke figuren, Stoffenlab, Scheidingslab) hebben
