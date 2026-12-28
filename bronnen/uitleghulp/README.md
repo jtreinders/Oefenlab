@@ -89,6 +89,7 @@ Het labsjabloon (`bronnen/lab-sjabloon/`) heeft de knoppen ook, met één uitgew
 | Bronnen en reclame (#2276) | `site/nederlands/spelling/bronkaarten/uitleghulp.js`; de ID is het derde veld van een stap in `uitleg` in `bronnen-en-reclame-bronnen.js`. Deze pagina draait niet op `taallab.js` |
 | Franse literatuur (#2276) | `site/frans/literatuur/uitleghulp.js`; de ID is het vierde veld van een stap in `VERHAAL` in `gegevens.js` |
 | Engelse literatuur (#2276) | `site/engels/engelse-literatuur-uitleghulp.js` (gewoon script). Het lab heeft geen *Uitleg*: de knoppen staan onder de blokken van *Overzicht*, in `<div data-hulp="el-…">` |
+| Zetels verdelen, Hoe een wet ontstaat, Bestuurslagen, De gemeente, Nieuws en desinformatie, De Rijksbegroting (#2276) | `uitleghulp.js` in `site/maatschappijleer/<lab>/`; de stappen staan in `WALK` (bij de wet: `STAPPEN`) in `index.html`. Test: `bronnen/tests/uitleghulp-maatschappijleer.test.mjs` |
 | Topografie | Doet niet mee: dit onderdeel heeft geen *Uitleg*, alleen *Vrij proberen* en *Oefenen*. Het ?-knopje bij de kaart blijft zoals het is (`LABSTIJL.md` §7a) |
 
 ## Een lab toevoegen
