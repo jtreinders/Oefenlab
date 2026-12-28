@@ -18,6 +18,8 @@ const LABS = [
   ['natuurkunde/schaal-universum/index.html', 'natuurkunde/schaal-universum/uitleghulp.js'],
   ['natuurkunde/heelallab/index.html', 'natuurkunde/heelallab/uitleghulp.js'],
   ['natuurkunde/gaslab.html', 'natuurkunde/gaslab-hulpbeelden.js', '../bronnen/stoffenlab/src/uitleghulp-gas.js'],
+  // Labs die al hulpteksten hadden: teksten in uitleghulp.js, animaties in hulpbeelden.js in dezelfde map.
+  ...['dichtheid', 'drijvenlab', 'veilig-werken', 'meetinstrumenten', 'onderzoeken', 'nask-startlab'].map(m => [`natuurkunde/${m}/index.html`, `natuurkunde/${m}/hulpbeelden.js`, `natuurkunde/${m}/uitleghulp.js`]),
 ];
 const A = window.UitlegHulp.animaties, getal = s => Number(s.replace(/\.(?=\d{3})/g, '').replace(/ (?=\d{3})/g, '').replace(',', '.'));
 /** Sommen als '12 : 2 = 6' en '1,2 × 1000 = 1200' uit een tekst; afgeronde uitkomsten mogen 1% schelen. */
@@ -32,7 +34,8 @@ export function sommen(tekst) {
   return uit;
 }
 for (const [pagina, hulp, los] of LABS) test(hulp, async t => {
-  const voor = new Set(Object.keys(A)), { HULP = (await import(S + los)) && window.HULP_STOFFEN } = await import(S + hulp), bron = lees(pagina), tekst = lees(hulp), nieuw = Object.keys(A).filter(k => !voor.has(k));
+  const voor = new Set(Object.keys(A)); await import(S + hulp);
+  const nieuw = Object.keys(A).filter(k => !voor.has(k)), { HULP = window.HULP_STOFFEN } = await import(S + (los || hulp)), bron = lees(pagina), tekst = lees(hulp);
   assert.ok(nieuw.length); sommen(tekst); if (los) sommen(lees(los));
   for (const k of nieuw) await t.test(k, () => {
     const a = A[k], T = Array.from({ length: a.fasen }, (_, i) => a.teken(i / (a.fasen - 1)).tekst);

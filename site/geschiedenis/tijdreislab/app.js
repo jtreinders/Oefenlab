@@ -3,6 +3,7 @@ import {map,palette,point,text,path,routeLine,legendDot,clipToLand,projection} f
 import {snapshots,views,visiblePlaces,inView} from './atlas.js';
 import {laagVoor,zichtbaar,tekenWater,tekenRivieren,tekenRelief,opReliefGeladen,routeInBeeld,historischeKust,kaartbronnen} from './ondergrond.js';
 import {camera,koppel} from './zoom.js';
+import {HULP} from './uitleghulp.js';
 import {levels,lessons} from './oefenen.js';
 import {heeftOudeKaart,openOudeKaart} from './kaartvenster.js';
 import {atlasBron,oudeKaarten} from './oude-kaarten.js';
@@ -360,7 +361,7 @@ const tijdbalk = `<section class="card"><h2>De tien tijdvakken</h2>
   }).join('')}</ol>
   <p class="small">Bron: ${sourceLink(sources.periods)}. Een peiljaar hoort bij het tijdvak waarin het valt.</p></section>`;
 
-mount({
+mount({hulp:HULP,
   restore,paint,caption,explore,sync,bind,lessons,levels,project,
   attach(api) {
     zoomStand = koppel(api,cam);

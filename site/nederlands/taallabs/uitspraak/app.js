@@ -3,6 +3,8 @@ import { voorbeelden } from './voorbeelden.js';
 import { mond } from './mond.js';
 import { analyseer, tekenSignaal } from './signaal.js';
 import { recorder } from './opnemen.js';
+import '../../../gedeeld/uitleghulp.js';
+import { HULP } from './uitleghulp.js';
 
 const s = {
   taal: 'nl', soort: 'Klanken en minimale paren', item: 'a', kant: 0,
@@ -81,6 +83,7 @@ function klankroute(v, stap) {
     <p class="small">Synthetische voorbeeldspraak, geen automatische beoordeling.</p>`;
 }
 lab({
+  hulp: HULP,
   docent: `<p>De doorsnede vereenvoudigt de stand van lippen, tong en zacht gehemelte. De animatie vertaalt twee posities naar een vloeiende overgang. De positie en snelheid zijn schematisch. Voor luistervragen gebruiken we synthetische voorbeeldspraak. Bij zinsritme kun je soms dezelfde tekst met verschillende nadruk inspreken.</p>
   <p>Het spectrogram toont relatieve energie per frequentie en tijd. De punten geven een schatting van 70 tot 450 Hz op hoorbaar periodieke delen. De kolommen geven de relatieve sterkte binnen de clip. Ruis, korte klanken en zachte passages kunnen gaten of verkeerde schattingen geven. De grafiek geeft geen uitspraakoordeel.</p>
   <p><b>Onderzoek.</b> Meet beide woorden van een minimaal paar. Noteer de duur en vergelijk waar de meeste energie zit. Neem daarna dezelfde zin op als mededeling en als vraag. Volg in beide gevallen de richting van de punten aan het einde van de grafiek.</p>
@@ -136,7 +139,7 @@ lab({
          ${opgelost ? feedback('info',voorbeeld.uitleg) : acties(knop('vergelijk','Toon de vergelijking',true))}`}
       ${opgelost ? acties(knop('verder',r.i === r.vragen.length-1 ? 'Bekijk je resultaat' : 'Volgende vraag →',true)) : ''}</section>`;
     }
-    return { instellingen, stemtaal: s.taal, beeld, werkblad: werkblad + opnameBediening(), stappen: { index: s.uitleg, aantal: 3 } };
+    return { instellingen, stemtaal: s.taal, beeld, werkblad: werkblad + opnameBediening(), hulp: s.soort.split(' ')[0].toLowerCase(), stappen: { index: s.uitleg, aantal: 3 } };
   },
   naTekenen(ctx) {
     verwerkOpname = o => { ctx.meld(o.bericht); ctx.teken(o.fase === 'opname' || o.fase === 'toestemming' ? 'opname-stop' : o.fase === 'klaar' ? 'analyse-opname' : 'opname-vraag'); };

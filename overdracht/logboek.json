@@ -5074,6 +5074,26 @@
     ]
   },
   {
+    "id": "hulpknoppen-nederlands-grammatica",
+    "publicatiedatum": null,
+    "titel": "Extra hulp bij grammatica, NT2 en uitspraak",
+    "omschrijving": "Lukt het nog niet met de uitleg over zinsdelen, woordsoorten of klanken? Klik op Ik snap het nog niet. Je krijgt een andere uitleg met een korte animatie. Ook bij Nederlands leren (NT2) en Gesprekken voeren.",
+    "vak": "nederlands",
+    "lab": null,
+    "onderdeel": "Uitleg",
+    "url": null,
+    "type": "verbeterd",
+    "prs": [
+      2645
+    ],
+    "status": "concept",
+    "publicatiebewijs": null,
+    "bewijsbestanden": [
+      "nederlands/grammaticalab/uitleghulp.js",
+      "nederlands/taallabs/nt2/uitleghulp.js"
+    ]
+  },
+  {
     "id": "bouwtechnieklab-nieuw",
     "publicatiedatum": "2026-12-13",
     "titel": "Bouwtechnieklab",
@@ -14219,6 +14239,26 @@
     ]
   },
   {
+    "id": "hulpanimaties-natuurkunde-onderbouw",
+    "publicatiedatum": null,
+    "titel": "Animaties bij de hulp in zes onderbouwlabs",
+    "omschrijving": "In Dichtheid, Drijven en zinken, Veilig werken, Meetinstrumenten, Onderzoeken en Starten met NaSk hoort bij elke hulptekst nu een animatie. Je ziet bijvoorbeeld een schip dat volloopt, een spattende druppel op een bril en een spijker die roest.",
+    "vak": "natuurkunde",
+    "lab": null,
+    "onderdeel": "Hulpknoppen in de uitleg",
+    "url": null,
+    "type": "verbeterd",
+    "prs": [
+      2638
+    ],
+    "status": "concept",
+    "publicatiebewijs": null,
+    "bewijsbestanden": [
+      "natuurkunde/dichtheid/hulpbeelden.js",
+      "natuurkunde/veilig-werken/hulpbeelden.js"
+    ]
+  },
+  {
     "id": "natuurkunde-drie-oefentoetsen",
     "publicatiedatum": null,
     "titel": "Drie nieuwe oefentoetsen bij natuurkunde",
@@ -14685,6 +14725,28 @@
       "techniek/bouwtechnieklab/index.html",
       "techniek/elektrische-voertuigenlab/index.html",
       "techniek/procesindustrielab/index.html"
+    ]
+  },
+  {
+    "id": "hulpknoppen-geschiedenis-weer",
+    "publicatiedatum": null,
+    "titel": "Hulpknoppen bij geschiedenis en Weer en klimaat",
+    "omschrijving": "Bij Grenzen door de tijd, Handelsroutes, Industriële revolutie en Weer en klimaat staat onder lastige stappen nu de knop Ik snap het nog niet. Een korte animatie legt de stof anders uit. Zo zie je waarom lucht afkoelt als ze over een berg gaat.",
+    "vak": "geschiedenis",
+    "lab": null,
+    "onderdeel": "Uitleg bij geschiedenis en weer",
+    "url": null,
+    "type": "verbeterd",
+    "prs": [
+      2642
+    ],
+    "status": "concept",
+    "publicatiebewijs": null,
+    "bewijsbestanden": [
+      "geschiedenis/tijdreislab/uitleghulp.js",
+      "geschiedenis/handelslab/uitleghulp.js",
+      "geschiedenis/industriele-revolutie/uitleghulp.js",
+      "aardrijkskunde/weerlab/uitleghulp.js"
     ]
   },
   {

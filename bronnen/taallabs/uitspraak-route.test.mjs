@@ -8,7 +8,7 @@ const script=readFileSync(new URL('app.js',root),'utf8').replace(/^import .*;$/g
 function app(){
   let cfg, micStarts=0;
   const recorder=()=>({toestand:{fase:'gereed',bericht:''},stop(){},start(){micStarts++}});
-  const scope={...T,voorbeelden,mond(){},analyseer(){},tekenSignaal(){},recorder,startTaal:()=> 'nl',lab:c=>cfg=c};
+  const scope={...T,voorbeelden,mond(){},analyseer(){},tekenSignaal(){},recorder,startTaal:()=> 'nl',HULP:{},lab:c=>cfg=c};
   new Function(...Object.keys(scope),script)(...Object.values(scope));
   const ctx={tab:'uitleg',stopAudio(){},teken(){},meld(){},zetTab(t){this.tab=t}};
   return {cfg,ctx,micStarts:()=>micStarts};

@@ -1,6 +1,8 @@
 import { $, esc, lab, kieslijst, talen, knop, acties, info, feedback, audioPlus, norm, schud, startTaal } from '../taal.js';
 import { gesprekken, vergelijk } from './situaties.js';
 import { langeGesprekken, TALEN, zegtId, keuzeId } from './lang.js';
+import '../../../gedeeld/uitleghulp.js';
+import { HULP } from './uitleghulp.js';
 
 let taal = startTaal(), situatie = gesprekken[taal][0].id;
 const bewaard = new Map();
@@ -321,6 +323,7 @@ const lang = {
 };
 
 lab({
+  hulp: HULP,
   docent: kort.docent.replace('</p>', ` Daarnaast zijn er ${langeGesprekken.length} lange gesprekken met vertakkingen (A2 en B1, keuze <i>Soort gesprek</i>). Elke goede reactie leidt naar een ander vervolg, met per gesprek drie of vier aflopen. Bij elke beurt staat één reactie met een grammaticafout of een verkeerde toon; de leerling krijgt daar uitleg bij. Welke aflopen de leerling vond, staat alleen in deze browser. De situaties sluiten aan bij open lesmateriaal (Everyday Conversations van het U.S. Department of State, publiek domein; Français interactif, CC BY 3.0, en Deutsch im Blick, CC BY, beide University of Texas); de teksten zijn voor Oefenlab geschreven.</p>`),
   kies(id, waarde, ctx) {
     if (id === 'soort') { soort = waarde; try { localStorage.setItem('gesprek_soort', soort); } catch { /* zonder opslag */ } return; }
@@ -329,6 +332,7 @@ lab({
   },
   teken(ctx) {
     const r = soort === 'lang' ? lang.teken(ctx) : kort.teken(ctx);
+    r.hulp = `${soort}-${r.stappen?.index + 1}`; // hulpknoppen in Uitleg
     r.instellingen = kieslijst('soort', 'Soort gesprek', SOORTEN, soort) + r.instellingen;
     return r;
   },

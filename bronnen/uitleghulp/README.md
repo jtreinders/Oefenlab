@@ -94,6 +94,8 @@ Het labsjabloon (`bronnen/lab-sjabloon/`) heeft de knoppen ook, met één uitgew
 | Franse literatuur (#2276) | `site/frans/literatuur/uitleghulp.js`; de ID is het vierde veld van een stap in `VERHAAL` in `gegevens.js` |
 | Engelse literatuur (#2276) | `site/engels/engelse-literatuur-uitleghulp.js` (gewoon script). Het lab heeft geen *Uitleg*: de knoppen staan onder de blokken van *Overzicht*, in `<div data-hulp="el-…">` |
 | Zetels verdelen, Hoe een wet ontstaat, Bestuurslagen, De gemeente, Nieuws en desinformatie, De Rijksbegroting (#2276) | `uitleghulp.js` in `site/maatschappijleer/<lab>/`; de stappen staan in `WALK` (bij de wet: `STAPPEN`) in `index.html`. Test: `bronnen/tests/uitleghulp-maatschappijleer.test.mjs` |
+| Grenzen door de tijd, Handelsroutes, Industriële revolutie (#2276) | `uitleghulp.js` in `site/geschiedenis/<lab>/`; de stappen staan in `lessons` in `oefenen.js`. `app.js` geeft `HULP` door aan `mount()` in `site/geschiedenis/lab.js`, dat de knoppen neerzet. Test: `bronnen/tests/uitleghulp-geschiedenis-weer.test.mjs` |
+| Weer en klimaat (#2276) | Bron: `bronnen/weerlab/uitleghulp.mjs`; de stappen staan in `UITLEG` in `didactiek/basis.mjs` (onderzoek *Berg en regen*). Bouw daarna met `python3 bronnen/weerlab/build.py`. De andere onderzoeken hebben geen stappen, dus geen knoppen |
 | Topografie | Doet niet mee: dit onderdeel heeft geen *Uitleg*, alleen *Vrij proberen* en *Oefenen*. Het ?-knopje bij de kaart blijft zoals het is (`LABSTIJL.md` §7a) |
 
 ## Een lab toevoegen
@@ -153,6 +155,13 @@ De uitleg van een taallab heeft geen losse stappen. De knoppen staan daarom op d
    en springt over een ander heen. Zo zie je een uitgang verhuizen of een woordvolgorde veranderen. Er zijn ruim 70 beeldjes (hond, huis, klok, mond …)
    en een `tijdlijn`. De uitleg staat bovenin het bestand.
 5. Draai `node bronnen/uitleghulp/controle.mjs` en `node --test bronnen/tests/uitleghulp-taal.test.mjs`, en bekijk elk beeld.
+
+Het **Grammaticalab** (`nederlands/grammaticalab/`) heeft een eigen `app.js`. Alle hulp staat per onderwerp in `uitleghulp.js` in die map, met vier vaste plekken
+(`wat`, `stappen`, `niveau`, `herken`). Knoppen staan alleen onder `wat` (de uitleg) en `herken` (*Zo herken je het*). De test is `bronnen/tests/uitleghulp-grammaticalab.test.mjs`.
+
+**NT2, Gesprekken voeren, Uitspraak en Klankmaker** draaien op `nederlands/taallabs/taal.js`. Een lab geeft `hulp: HULP` mee aan `lab({ … })` en
+per uitlegstap de ID in `hulp` bij wat `teken()` teruggeeft. De teksten staan in `uitleghulp.js` naast `app.js`; de test is `bronnen/taallabs/uitleghulp.test.mjs`.
+De hulp bij NT2 is in heel eenvoudig Nederlands, zonder vertaling.
 
 ### Animaties met `gedeeld/scenebeeld.js`
 
@@ -653,6 +662,7 @@ en bladert de leerling zelf door de beelden.
   - Bewegingsdiagrammen: *Hamer en veer* (vallen), *Remweg* (vertraagd), *Eén rit, drie grafieken*.
   - Druk: *Kracht verdelen* (groter oppervlak), *Een vierkante meter vullen*, *Het spijkerbed*.
 - **Natuurkunde, bouwdoos** (ronde 16, issue #2276). `site/natuurkunde/hulpbouw.js` maakt van een animatie een paar regels: `film(naam, titel, hoogte, wat blijft staan,
+- **Natuurkunde, animaties bij bestaande hulpteksten** (issue #2276). In `hulpbeelden.js` naast `uitleghulp.js` staan de animaties van labs die al hulpteksten hadden. Voorvoegsels: Dichtheid `di-`, Drijven `dv-`, Veilig werken `vw-`, Meetinstrumenten `mi-`, Onderzoeken `oz-`, Starten met NaSk `ns-` (bron in `bronnen/nask-startlab/src/`).
   [zin, dingen], [zin, dingen], …)` en daarna `beeld(naam)` in de hulptekst. Er zijn zo'n dertig kant-en-klare dingen (persoon, auto, huis, lamp, stroomkring met
   lopende deeltjes, golf, deeltjesvat, thermometer, magneet, spoel, atoomkern, planeet, grafiek, lens, wip); een lab kan met `{ soorten }` eigen dingen toevoegen.
   De voorvoegsels: `en-` Stroomnet, `rf-` Rekenen met formules, `bi-` Oefenen in Binas, `br-` Bruggen, `mo-` Elektromotoren.
