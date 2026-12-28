@@ -1,7 +1,8 @@
 import { DECOR } from './kaart.js';
 import { V, BOUW, MENSEN, MID, DOEL, WEER, mag, effect, stand, dekking } from './model.js';
 const $ = s => document.querySelector(s), nl = (x, d = 0) => Number(x).toLocaleString('nl-NL', { minimumFractionDigits: d, maximumFractionDigits: d }), rustig = matchMedia('(prefers-reduced-motion: reduce)').matches;
-let niv = 'vmbo', S = {}, hand = 'zee', oud = null, stil = false, fase = 'bouw', focus = null, sleep = 0; try { if (localStorage.getItem('waarzet-niveau') === 'hv') niv = 'hv'; } catch (e) {}
+const NIVEAUS = [{ id: 'vmbo', naam: 'vmbo' }, { id: 'hv', naam: 'havo/vwo' }];
+let niv = 'vmbo', S = {}, hand = 'zee', oud = null, stil = false, fase = 'bouw', focus = null, sleep = 0; try { niv = window.Niveau.start(NIVEAUS, localStorage.getItem('waarzet-niveau')); } catch (e) {}
 const X0 = 32, HX = Array.from({ length: 6 }, (_, k) => [Math.sin(k * Math.PI / 3) * 12, -Math.cos(k * Math.PI / 3) * 12]), HEX = 'M' + HX.map(p => p.map(q => q.toFixed(2)).join(' ')).join('L') + 'Z';
 const toeval = (i, k) => { const x = Math.sin(i * 12.9898 + k * 78.233) * 43758.5453; return x - Math.floor(x); };
 const KL = { z: '#6fa9c9', v: '#5f97b8', d: '#c9c391', k: '#e3d3a0', l: '#a9c98a', n: '#7fae6c', s: '#d8cfc3', h: '#bcb7b0', w: '#8cc3da' };
@@ -75,6 +76,6 @@ function tik(t) {
   $('#boten').innerHTML = h; pl = pl.filter(p => (p.t += dt * 2) < 1); $('#pluis').innerHTML = pl.map(p => `<circle cx="${(p.x + Math.cos(p.a) * p.t * 15).toFixed(1)}" cy="${(p.y + Math.sin(p.a) * p.t * 8).toFixed(1)}" r="${(3 * (1 - p.t)).toFixed(1)}" fill="#fff" opacity=".85"/>`).join('');
 }
 $('#stil').onclick = e => { stil = !stil; e.target.textContent = stil ? 'Verder' : 'Pauze'; e.target.setAttribute('aria-pressed', stil); document.body.classList.toggle('stil', stil); };
-document.querySelectorAll('[data-n]').forEach(b => b.onclick = () => { niv = b.dataset.n; try { localStorage.setItem('waarzet-niveau', niv); } catch (e) {} begin(); });
+document.querySelectorAll('[data-n]').forEach(b => b.onclick = () => { niv = b.dataset.n; window.Niveau.bewaar(NIVEAUS, niv); try { localStorage.setItem('waarzet-niveau', niv); } catch (e) {} begin(); });
 function begin() { S = {}; hand = 'zee'; fase = 'bouw'; W = null; $('#uitslag').hidden = true; $('#weerbord').hidden = true; document.querySelectorAll('[data-n]').forEach(b => b.setAttribute('aria-pressed', b.dataset.n === niv)); bouwkaart(); boten = zeeen.filter((_, i) => i % 9 === 4).slice(0, 5).map(v => ({ x: v.x, y: v.y })); boten.forEach(kies); mensen(); meters(); palet(); kabels(); zeg(`<b>Zet Nederland aan.</b> Haal ${DOEL[niv].twh} TWh stroom per jaar zonder dat iemand echt boos wordt. Tik op een licht vak in zee.`); }
 begin(); requestAnimationFrame(tik);

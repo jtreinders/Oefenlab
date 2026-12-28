@@ -30,20 +30,19 @@ body.vraag-actief .ps-stage{height:min(52vh,460px)}
 .teller .rij{display:flex;gap:8px}
 .status{border-radius:10px;padding:10px 12px;margin-top:10px;background:#f7f9fc;border:1px solid var(--line)}
 
-.niveau{display:inline-flex;gap:4px;align-items:center}
-.niveau .lbl{font-size:.9rem;color:var(--muted)}
 input[type=range]{width:100%;accent-color:var(--vak);min-height:44px}
 .reeks li .small{margin-left:auto}
 </style>
 <script src="../../gedeeld/onderwijsvisie.js" defer></script>
 <script src="../../gedeeld/animatie-bediening.js" data-animatie-anchor="#stage"></script>
+<script src="../../gedeeld/niveau.js"></script>
 </head>
 <body data-vak="natuurkunde">
 <div class="wrap">
   <header class="top">
     <div style="min-width:0"><h1 class="logo">Radioactief verval <small>straling, halveringstijd en dosis</small></h1><oefenlab-visie></oefenlab-visie></div>
     <span class="score" id="score" aria-live="polite"></span>
-    <span class="niveau"><span class="lbl" id="nivlbl">Niveau</span><span class="seg" role="group" aria-labelledby="nivlbl"><button type="button" data-niveau="vmbo" aria-pressed="false">Vmbo</button><button type="button" data-niveau="havo" aria-pressed="true">Havo</button><button type="button" data-niveau="vwo" aria-pressed="false">Vwo</button></span></span>
+    <span class="nivwrap"><span id="nivlbl">Niveau</span><span class="seg" role="group" aria-labelledby="nivlbl"><button type="button" data-niveau="vmbo" aria-pressed="false">vmbo</button><button type="button" data-niveau="havo" aria-pressed="true">havo</button><button type="button" data-niveau="vwo" aria-pressed="false">vwo</button></span></span>
     <nav class="tabs" role="tablist" aria-label="Werkvorm">
       <button type="button" role="tab" data-tab="vrij" aria-selected="true">Vrij proberen</button>
       <button type="button" role="tab" data-tab="uitleg" aria-selected="false">Uitleg</button>

@@ -16026,5 +16026,25 @@
       "natuurkunde/elektrische-velden/vwo.html",
       "natuurkunde/elektrische-velden/lab.js"
     ]
+  },
+  {
+    "id": "niveaukeuze-geschiedenis-kernfysica-bloedsomloop",
+    "publicatiedatum": null,
+    "titel": "Je niveau wordt nu in meer labs onthouden",
+    "omschrijving": "Onder meer bij Radioactief verval, Hart en bloedsomloop, Rekenen met formules en de geschiedenislabs kies je je niveau nog maar één keer. Je ziet ook wat er op een hoger niveau bij komt.",
+    "vak": "natuurkunde",
+    "lab": "natuurkunde/radioactief-verval/index.html",
+    "onderdeel": null,
+    "url": null,
+    "type": "verbeterd",
+    "prs": [
+      2724
+    ],
+    "status": "concept",
+    "publicatiebewijs": null,
+    "bewijsbestanden": [
+      "natuurkunde/radioactief-verval/app.js",
+      "geschiedenis/lab.js"
+    ]
   }
 ]
