@@ -48,6 +48,7 @@ export const modules = {
       (p.system === 'fan' ? 'De ventilator voert lucht af. Evenveel buitenlucht komt door het lage rooster binnen.' :
         m.signedFlow > 0 ? 'Lucht komt laag binnen en gaat via de hoge opening naar buiten.' :
           'De netto druk werkt omgekeerd. Lucht komt hoog binnen en gaat laag naar buiten.'),
+    stapIds: ['vent-luchtweg', 'vent-wind', 'vent-voud', 'vent-co2'],
     steps: [
       ['Volg de lucht', 'Twee openingen vormen samen een luchtweg. Bij koud weer is de binnenlucht lichter en kan die boven wegstromen. Bekijk de onderste opening.', 0],
       ['Keer de wind om', 'Wind kan de stroming door het temperatuurverschil versterken of omkeren. Een negatieve drijvende druk geeft hier toevoer boven.', 1],
@@ -95,6 +96,7 @@ export const modules = {
     caption: (m, p) => !p.flow ? 'Beide ventilatoren staan stil.' :
       p.bypass ? 'De lucht gaat om het platenpakket heen. Beide luchtstromen houden hun eigen temperatuur.' :
         'De twee luchtstromen lopen gescheiden langs de platen. Warmte kan door de platen heen.',
+    stapIds: ['wtw-luchtwegen', 'wtw-rendement', 'wtw-bypass', 'wtw-zomer'],
     steps: [
       ['Volg twee aparte luchtwegen', 'De toevoerventilator blaast verse lucht naar woon- en slaapkamers. De andere ventilator zuigt lucht af uit keuken en badkamer.', 0],
       ['Meet vóór en na de platen', 'Bij 80% rendement overbrugt de verse lucht 80% van het verschil tussen buiten- en binnentemperatuur. De afvoerlucht koelt evenveel af bij gelijke debieten.', 0],
@@ -142,6 +144,7 @@ export const modules = {
         + (m.queued > 0.00001 ? 'De lozing overschrijdt de halfvol-capaciteit. ' : '')
         + (p.vent === 'blocked' ? 'De dakbeluchting is afgesloten.' : 'Via het dak stroomt lucht de standleiding in. Daarna herstelt de druk zich.');
     },
+    stapIds: ['riool-lozing', 'riool-afschot', 'riool-beluchting', 'riool-herstel'],
     steps: [
       ['Volg de lozing', 'Water valt door de standleiding en stroomt daarna onderin de afvoerbuis. Boven het water blijft ruimte voor lucht.', 0],
       ['Vergelijk afschot en diameter', 'Afschot is het hoogteverschil per meter. Bij 1% loopt de buis één centimeter per meter omlaag. De halfvol-capaciteit neemt toe met diameter en afschot.', 2],
@@ -185,6 +188,7 @@ export const modules = {
       m.broken ? (p.pressure < 0 ? 'Door de onderdruk kan kamerlucht de sifon passeren naar het riool.' :
         'Door de overdruk kan rioollucht de sifon passeren naar de kamer.') :
         'Het water sluit de buis af. Een drukverschil maakt de twee waterpeilen ongelijk.',
+    stapIds: ['sifon-waterslot', 'sifon-peilen', 'sifon-verdampen', 'sifon-doorslag'],
     steps: [
       ['Vind het waterslot', 'Na gebruik blijft er water in de bocht staan. Dat water onderbreekt de open weg van riool naar kamer.', 0],
       ['Lees beide peilen', 'De hoogste druk duwt het water omlaag aan die kant. Daardoor komt aan de andere kant het peil hoger te staan.', 0],
@@ -227,6 +231,7 @@ export const modules = {
     caption: (m, p) => (m.flux === 0 ? 'Binnen en buiten zijn even warm. Er is geen netto warmtestroom.' :
       'Warmte stroomt van ' + (m.flux > 0 ? 'binnen naar buiten.' : 'buiten naar binnen.'))
       + (p.thickness ? ' De doorsnede toont de isolatielaag tussen binnen- en buitenblad.' : ' In deze gevel zit geen isolatielaag.'),
+    stapIds: ['iso-lagen', 'iso-weerstand', 'iso-u-waarde', 'iso-kwh'],
     steps: [
       ['Herken de lagen', 'Van binnen naar buiten zie je pleister, baksteen, isolatie en gevelsteen. Volg de meetpunten aan de grenzen tussen de lagen.', 0],
       ['Meet de weerstand', 'Warmte gaat moeilijker door een dikke laag of een materiaal met lage warmtegeleiding. De laagweerstand is de dikte gedeeld door λ.', 2],
@@ -270,6 +275,7 @@ export const modules = {
       return location + (m.margin <= 0 ? ' Een deel van het binnenoppervlak bereikt het dauwpunt.' :
         ' Het binnenoppervlak blijft boven het dauwpunt.');
     },
+    stapIds: ['brug-vloerrand', 'brug-dauwpunt', 'brug-onderbreking', 'brug-doorlopen'],
     steps: [
       ['Volg de vloerrand', 'Waar beton de isolatie onderbreekt, kan lokaal meer warmte naar buiten. Aan de binnenkant kan het oppervlak daar kouder zijn.', 0],
       ['Vergelijk met het dauwpunt', 'Koelt lucht bij een oppervlak af tot het dauwpunt, dan kan waterdamp daar condenseren. Meer vocht geeft bij dezelfde luchttemperatuur een hoger dauwpunt.', 0],

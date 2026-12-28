@@ -14870,5 +14870,24 @@
       "techniek/warmtepomplab/index.html",
       "techniek/logische-schakelingen/index.html"
     ]
+  },
+  {
+    "id": "hulpknoppen-techniek-ventilatie-riool",
+    "publicatiedatum": null,
+    "titel": "Extra uitleg bij ventilatie, riool en isolatie",
+    "omschrijving": "Bij Installaties in huis kun je nu ook bij ventilatie, riool, isolatie, vochtige lucht en elektrische beveiliging op Ik snap het nog niet drukken. Je krijgt dan dezelfde stof op een andere manier uitgelegd, met een animatie erbij.",
+    "vak": "techniek",
+    "lab": null,
+    "onderdeel": "Installaties in huis",
+    "url": null,
+    "type": "verbeterd",
+    "prs": [
+      2649
+    ],
+    "status": "concept",
+    "publicatiebewijs": null,
+    "bewijsbestanden": [
+      "techniek/gebouwinstallatielab/index.html"
+    ]
   }
 ]
