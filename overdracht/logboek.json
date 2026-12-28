@@ -15964,5 +15964,23 @@
       "wiskunde/kansverdelingen.html",
       "onderdelen.js"
     ]
+  },
+  {
+    "id": "steekproef-en-toetsen-nieuw",
+    "publicatiedatum": null,
+    "titel": "Nieuw: Steekproef en toetsen",
+    "omschrijving": "Nieuw bij wiskunde: Steekproef en toetsen. Trek steekproeven en kijk hoe vaak een betrouwbaarheidsinterval klopt, vergelijk groepen, toets een hypothese en onderzoek een verband met correlatie en regressie. Met oefentoets.",
+    "vak": "wiskunde",
+    "lab": "wiskunde/steekproef-en-toetsen.html",
+    "onderdeel": null,
+    "url": null,
+    "type": "nieuw",
+    "prs": [],
+    "status": "concept",
+    "publicatiebewijs": null,
+    "bewijsbestanden": [
+      "wiskunde/steekproef-en-toetsen.html",
+      "onderdelen.js"
+    ]
   }
 ]

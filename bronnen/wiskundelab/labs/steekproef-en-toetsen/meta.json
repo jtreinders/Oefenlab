@@ -1,0 +1,9 @@
+{
+ "titel": "Steekproef en toetsen",
+ "paginatitel": "Steekproef en toetsen – interval en correlatie",
+ "ondertitel": "van een klein deel naar het geheel",
+ "beschrijving": "Bereken een betrouwbaarheidsinterval, toets een hypothese, vergelijk groepen en onderzoek een verband met correlatie en regressie.",
+ "beeldnaam": "Het beeld bij de gegevens",
+ "delen": ["kans", "verdeling"],
+ "scripts": ["uitlegbeeld.js"]
+}

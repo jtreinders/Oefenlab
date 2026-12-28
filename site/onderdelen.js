@@ -1946,6 +1946,15 @@ window.ONDERDELEN = [
     bestand: "wiskunde/kansverdelingen.html"
   },
   {
+    vak: "wiskunde", onderwerp: "procenten",
+    titel: "Steekproef en toetsen",
+    schooltype: "havo/vwo", bouw: "bovenbouw", kwaliteitsstatus: "ontwikkeling",
+    soort: "Lab",
+    tekst: "Zeg iets over een grote groep met een steekproef. Toets een vermoeden en onderzoek een verband.", zoektekst: "Statistiek, betrouwbaarheidsinterval, aselect, phi, effectgrootte, spreidingsdiagram, correlatie, regressielijn, residu, nulhypothese, overschrijdingskans, p-waarde, significantie, t-toets, chi-kwadraat, onderscheidend vermogen, kleinste kwadraten.",
+    plaatje: "img/steekproef-en-toetsen.jpg",
+    bestand: "wiskunde/steekproef-en-toetsen.html"
+  },
+  {
     vak: "rekenen", onderwerp: "rekenen",
     titel: "Rekenmachine fx-82NL+",
     schooltype: "geen", bouw: "geen",
