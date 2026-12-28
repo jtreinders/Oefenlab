@@ -1932,7 +1932,7 @@ window.ONDERDELEN = [
     vak: "natuurkunde", onderwerp: "basis",
     titel: "Onderzoeken", schooltype: "beide", bouw: "onderbouw",
     soort: "Lab",
-    tekst: "Doe zelf onderzoek met een stuiterbal, slinger en ballonnen: van vraag tot conclusie.", zoektekst: "Doe zelf onderzoek: waarnemen, een onderzoeksvraag maken, voorspellen, eerlijk meten, tabel, gemiddelde, uitschieter, grafiek en conclusie. Met een stuiterbal, slinger, suiker oplossen, heliumballon met rijstkorrels en ballonproeven: ballon in een fles, spiekbriefje, twee ballonnen, doorprikken en statische elektriciteit. Met verslaghulp.",
+    tekst: "Doe zelf onderzoek: van vraag tot conclusie. Of ontwerp een beker, test hem en maak hem beter.", zoektekst: "Doe zelf onderzoek: waarnemen, een onderzoeksvraag maken, voorspellen, eerlijk meten, tabel, gemiddelde, uitschieter, grafiek en conclusie. Met een stuiterbal, slinger, suiker oplossen, heliumballon met rijstkorrels en ballonproeven: ballon in een fles, spiekbriefje, twee ballonnen, doorprikken en statische elektriciteit. Met verslaghulp. Ook ontwerpen: eisen, randvoorwaarden, prototype, testen en verbeteren van een theebeker.",
     plaatje: "img/onderzoeken.jpg",
     bestand: "natuurkunde/onderzoeken/index.html"
   },

@@ -25,6 +25,8 @@
 .mtab th,.mtab td{border:1.5px solid var(--line);padding:8px 16px;text-align:center}
 .mtab .fout{background:var(--badwash);outline:3px solid var(--bad);outline-offset:-3px}
 .mtab .gem{background:var(--wash);font-weight:700}
+.ontwerptab{font-size:.95rem}.ontwerptab th,.ontwerptab td{padding:7px 10px;text-align:left}.ontwerptab small{display:block;font-weight:400}.ontwerptab .ja{color:var(--good);font-weight:700}.ontwerptab .nee{color:var(--bad);font-weight:700;background:var(--badwash)}
+.eisen{margin:0;padding-left:1.3em;display:grid;gap:4px}
 .meetvak{overflow-x:auto;max-width:100%}
 .resul{border-collapse:collapse;width:100%;font-size:.95rem;font-variant-numeric:tabular-nums}
 .resul th,.resul td{border-bottom:1px solid var(--line);padding:5px 6px;text-align:right}
@@ -54,10 +56,13 @@ textarea{width:100%;min-height:15em;font:inherit;font-size:.92rem;border:2px sol
 @media (max-width:880px){
   .duo ul{font-size:.72rem;line-height:1.25;padding:2px}
   body.vraag-actief .stage:has(.duo){height:auto;min-height:230px}
+  .ontwerptab{font-size:.85rem}.ontwerptab th,.ontwerptab td{padding:4px 6px}
   .duo{height:auto}.duo svg{height:150px}
   .mtab{font-size:.95rem}.mtab th,.mtab td{padding:4px 9px}
   .stage{height:auto;min-height:0;aspect-ratio:1.45}
   body.vraag-actief .stage{height:230px;aspect-ratio:auto}
+  body.vraag-actief .viewer-card:has(.ontwerptab){position:static}
+  .stage:has(.ontwerptab),body.vraag-actief .stage:has(.ontwerptab){height:auto;min-height:0;aspect-ratio:auto}
   body.vrij-actief .viewer-card{position:sticky;top:0;z-index:6;box-shadow:0 4px 10px rgba(0,0,0,.08)}
   body.vrij-actief .caption{font-size:.85rem;min-height:0;padding:6px 12px 8px}
   body.vrij-actief .caption .f{font-size:1rem}
@@ -87,14 +92,15 @@ textarea{width:100%;min-height:15em;font:inherit;font-size:.92rem;border:2px sol
   </div>
   <details class="card docent uitklap">
     <summary>Voor de docent: inhoud, modellen en links</summary>
-    <p><b>Inhoud.</b> Vijf onderdelen voor de onderbouw: waarnemen, een onderzoeksvraag maken, eerlijk onderzoeken, meten met een tabel, en grafiek met conclusie. In Vrij proberen staan vier meetproeven, zes ballonproeven en twee proefjes over zintuigen.</p>
+    <p><b>Inhoud.</b> Zes onderdelen voor de onderbouw: waarnemen, een onderzoeksvraag maken, eerlijk onderzoeken, meten met een tabel, grafiek met conclusie, en een ontwerp maken. In Vrij proberen staan vier meetproeven, zes ballonproeven, twee proefjes over zintuigen en een ontwerpopdracht.</p>
     <p><b>De meetproeven zijn modellen.</b> Elke meting krijgt een kleine toevallige fout, zodat herhalen zin heeft. De slinger volgt de slingerformule. Bij de stuiterbal is de veerkracht per bal een vaste, gekozen waarde. De oplostijden zijn voorbeeldwaarden: ze laten de richting zien, niet wat jouw suiker precies doet.</p>
     <p><b>Heliumballon.</b> Het model rekent met 1,02 g draagkracht per liter helium, een ballon van 3 g, een lint van 0,5 g, een bakje van 1 g en 0,022 g per rijstkorrel. Jouw ballon en rijst wijken daarvan af. Weeg 100 korrels om het na te rekenen.</p>
+    <p><b>Theebeker.</b> Het model rekent met 250 mL thee van 85 °C in een kamer van 20 °C. Per materiaal is er een vaste warmtegeleiding: karton 0,06, kurk 0,045, piepschuim 0,035 en massief kunststof 0,20 W/(m·K). De warmteafgifte aan de lucht is geschat. De prijzen zijn verzonnen. Er zijn vier ontwerpen die alle eisen halen. Dat is bewust: een ontwerp heeft zelden één goed antwoord.</p>
     <p><b>Foto.</b> De foto van het zwevende bakje komt uit een les van JT. Er staan geen leerlingen op.</p>
     <p><b>Twee ballonnen.</b> Meestal blaast de kleine ballon de grote op. Zit de grote ballon bijna op springen, of is de kleine nog bijna niet uitgerekt, dan kan het anders lopen.</p>
     <p><b>Zelf doen.</b> Adem geen helium in. Satéprikkers zijn scherp en een knal is hard: draag een bril. Let op leerlingen met een latexallergie.</p>
     <p><b>Nakijken.</b> Een ronde heeft 6 vragen; 5 foutloos is beheerst. <i>Doe alles voor</i> telt niet als foutloos. De verslaghulp maakt tekst om te kopiëren; er wordt niets verstuurd.</p>
-    <p><b>Rechtstreeks linken.</b> Zet achter het adres bijvoorbeeld <code>?doe=ballon</code>, <code>?proef=slinger</code> of <code>?onderdeel=grafiek&amp;tab=oefen</code>. Onderdelen: waarnemen, vraag, eerlijk, meten, grafiek. Proeven: stuiterbal, slinger, oplossen, rijst.</p>
+    <p><b>Rechtstreeks linken.</b> Zet achter het adres bijvoorbeeld <code>?doe=ballon</code>, <code>?proef=slinger</code> of <code>?onderdeel=grafiek&amp;tab=oefen</code>. Onderdelen: waarnemen, vraag, eerlijk, meten, grafiek, ontwerpen. Proeven: stuiterbal, slinger, oplossen, rijst.</p>
   </details>
 </div>
 
@@ -103,15 +109,16 @@ textarea{width:100%;min-height:15em;font:inherit;font-size:.92rem;border:2px sol
 <!-- over-dit-onderdeel: gemaakt door tools/over_onderdeel.py -->
 <details class="over-onderdeel" style="max-width:68ch;margin:32px auto 16px;padding:0 16px;font-size:15px;line-height:1.5;color:#4a5568">
 <summary style="cursor:pointer;padding:12px 0">Over dit onderdeel</summary>
-<p>Doe zelf onderzoek: waarnemen, een onderzoeksvraag maken, voorspellen, eerlijk meten, tabel, gemiddelde, uitschieter, grafiek en conclusie. Met een stuiterbal, slinger, suiker oplossen, heliumballon met rijstkorrels en ballonproeven: ballon in een fles, spiekbriefje, twee ballonnen, doorprikken en statische elektriciteit. Met verslaghulp.</p>
+<p>Doe zelf onderzoek: waarnemen, een onderzoeksvraag maken, voorspellen, eerlijk meten, tabel, gemiddelde, uitschieter, grafiek en conclusie. Met een stuiterbal, slinger, suiker oplossen, heliumballon met rijstkorrels en ballonproeven: ballon in een fles, spiekbriefje, twee ballonnen, doorprikken en statische elektriciteit. Met verslaghulp. Ook ontwerpen: eisen, randvoorwaarden, prototype, testen en verbeteren van een theebeker.</p>
 <p>Natuurkunde · NaSk basis · beide</p>
 <p>Verwante onderdelen:</p>
 <ul><li><a href="../../natuurkunde/waterlab/index.html">Water</a></li><li><a href="../../natuurkunde/nask-startlab/index.html">Starten met NaSk</a></li><li><a href="../../natuurkunde/veilig-werken/index.html">Veilig werken en practicummateriaal</a></li><li><a href="../../natuurkunde/meetinstrumenten/index.html">Meetinstrumenten aflezen</a></li><li><a href="../../natuurkunde/dichtheid/index.html">Dichtheid</a></li><li><a href="../../natuurkunde/rekenen-met-formules/index.html">Rekenen met formules</a></li></ul>
 </details>
 <!-- /over-dit-onderdeel -->
 <script type="module">
-import {proefBeeld,ballonBeeld,lijnen,handen,woorden,stappen,grafiek} from './beeld.js';
+import {tekening,proefBeeld,ballonBeeld,lijnen,handen,woorden,stappen,grafiek} from './beeld.js';
 import {toonGem,ONDERDELEN,PROEVEN,BALLONNEN,UITLEG,proef,factor,waarden,beginstand,toonFactor,meet,toonMeet,kortMeet,onderzoeksvraag,conclusies,juisteConclusie,isEerlijk,tabel,ballon,verslag,nl,lees as leesGetal,maakRonde,klopt,ROUND_LEN,MASTER} from './kern.js';
+import {MATERIAAL,DIKTES,EISEN,ZELF,cyclus,beker,keuringTabel,eisenLijst,naamOntwerp,oordeel,haalt} from './ontwerp.js';
 import '../../gedeeld/uitleghulp.js';
 import {HULP} from './uitleghulp.js';
 
@@ -132,6 +139,7 @@ function toon(b,bar=''){
     foto:()=>`<figure class="echtfoto"><img src="foto-zwevend-bakje.jpg" alt="Een bakje van een waxinelichtje hangt aan drie draadjes onder een heliumballon. Het zweeft boven de vloer." width="360" height="360"><figcaption>Zo zag het eruit in de klas</figcaption></figure>`,
     proef:()=>proefBeeld(b.id,b.c,b.p,b.w),ballon:()=>ballonBeeld(b.id,b.keus,b.p,`${ballon(b.id).titel}: ${ballon(b.id).keuzes.find(k=>k[0]===b.keus)[1]}. ${b.p>=1?'Na de proef.':'Voor de proef.'}`),
     lijnen:()=>lijnen(b.liniaal),handen:()=>handen(b.fase),woorden:()=>woorden(),stappen:()=>stappen(),
+    cyclus:()=>cyclus(tekening,b.op),beker:()=>beker(tekening,b.o,b.p),eisen:()=>eisenLijst(),keuring:()=>`<div class="meetvak" tabindex="0" role="region" aria-label="Testresultaten">${keuringTabel(b.versies,{kaal:b.kaal,woord:b.versies.length===3&&TAB==='oefen'?'beker':'versie'})}</div>`,
     grafiek:()=>grafiek(b.id,b.fid,b.c,b.punten,{lijn:b.lijn!==false,los:b.los,raar:b.raar}),
     duo:()=>`<div class="duo">${b.c.map((c,i)=>`<figure>${proefBeeld(b.id,c,0)}<ul aria-label="Proef ${i+1}">${proef(b.id).factoren.map(f=>`<li>${f.naam}: <b>${toonFactor(f,c[f.id])}</b></li>`).join('')}</ul></figure>`).join('')}</div>`,
     tabel:()=>`<table class="mtab"><thead><tr><th>meting</th><th>${b.kop}</th></tr></thead><tbody>${b.w.map((w,i)=>`<tr class="${b.fout===i?'fout':''}"><td>${i+1}</td><td>${w}${b.fout===i?' ✗':''}</td></tr>`).join('')}${b.gem?`<tr class="gem"><td>gemiddelde</td><td>${b.gem}</td></tr>`:''}</tbody></table>`,
@@ -158,23 +166,23 @@ function kiesTab(t,focus){TAB=t;$$('nav.tabs button').forEach(x=>{const a=x.data
 $$('nav.tabs button').forEach(b=>{b.onclick=()=>kiesTab(b.dataset.tab);b.onkeydown=e=>{const i=TABS.indexOf(TAB),n={ArrowRight:(i+1)%3,ArrowLeft:(i+2)%3,Home:0,End:2}[e.key];if(n===undefined)return;e.preventDefault();e.stopPropagation();kiesTab(TABS[n],true);};});
 function render(){stopSpeel();cancelAnimationFrame(loopt);V.bezig=false;document.body.classList.toggle('vraag-actief',TAB==='oefen'&&!!Q);document.body.classList.toggle('vrij-actief',TAB==='vrij');$('#score').hidden=!(TAB==='oefen'&&R);({oefen:renderOefen,vrij:renderVrij,uitleg:renderUitleg})[TAB]();}
 const kiezer=(id,label)=>`<div class="pick"><label class="picklabel" for="ondkies">${label} <span>(${ONDERDELEN.length} onderdelen)</span></label><div class="pickrow"><button type="button" class="btn sec" id="ovor" aria-label="Vorig onderdeel">←</button><select id="ondkies">${ONDERDELEN.map((o,i)=>`<option value="${o.id}" ${o.id===id?'selected':''}>${i+1}. ${o.titel}</option>`).join('')}</select><button type="button" class="btn sec" id="ovol" aria-label="Volgend onderdeel">→</button></div></div>`;
-function koppelKiezer(fn){const s=$('#ondkies'),stap=d=>{const i=ONDERDELEN.findIndex(o=>o.id===s.value);fn(ONDERDELEN[(i+d+5)%5].id);$(d<0?'#ovor':'#ovol').focus();};s.onchange=()=>{fn(s.value);$('#ondkies').focus();};$('#ovor').onclick=()=>stap(-1);$('#ovol').onclick=()=>stap(1);}
+function koppelKiezer(fn){const s=$('#ondkies'),stap=d=>{const i=ONDERDELEN.findIndex(o=>o.id===s.value);fn(ONDERDELEN[(i+d+ONDERDELEN.length)%ONDERDELEN.length].id);$(d<0?'#ovor':'#ovol').focus();};s.onchange=()=>{fn(s.value);$('#ondkies').focus();};$('#ovor').onclick=()=>stap(-1);$('#ovol').onclick=()=>stap(1);}
 const verder=(a,b)=>`<div class="onderdeelnav">${a?`<button type="button" class="btn sec" id="naarA">${a}</button>`:''}<button type="button" class="btn sec" id="naarB">${b}</button></div>`;
 
 /* ---------- Vrij proberen ---------- alles blijft staan als je van tabblad wisselt */
-const DOEN=[['proef','Een proef uitvoeren'],['ballon','Ballonproeven'],['zintuig','Fop je zintuigen']];
-const NAAR={waarnemen:'zintuig',vraag:'ballon',eerlijk:'proef',meten:'proef',grafiek:'proef'},TERUG={zintuig:'waarnemen',ballon:'vraag',proef:'eerlijk'};
+const DOEN=[['proef','Een proef uitvoeren'],['ballon','Ballonproeven'],['zintuig','Fop je zintuigen'],['ontwerp','Een ontwerp maken']];
+const NAAR={waarnemen:'zintuig',vraag:'ballon',eerlijk:'proef',meten:'proef',grafiek:'proef',ontwerpen:'ontwerp'},TERUG={zintuig:'waarnemen',ballon:'vraag',proef:'eerlijk',ontwerp:'ontwerpen'};
 const nieuw=(id,fid)=>{const p=proef(id);return {fid:fid||p.factoren[0].id,c:beginstand(p),basis:null,m:[],voor:'',concl:'',fb:null,open:false};};
-const V={schat:null,doe:'proef',id:'stuiterbal',P:{},toonG:false,bezig:false,b:'fles',bk:{},bv:{},bk_klaar:{},z:'lijn',lin:false,fase:1};
+const V={schat:null,doe:'proef',id:'stuiterbal',P:{},toonG:false,bezig:false,b:'fles',bk:{},bv:{},bk_klaar:{},z:'lijn',lin:false,fase:1,o:{materiaal:'karton',dikte:4,deksel:'nee'},ov:[]};
 const st=()=>V.P[V.id]||=nieuw(V.id);
 const fbHTML=f=>f?`<div class="fb ${f[0]}">${f[1]}</div>`:'';
 function renderVrij(){
-  const zin={proef:'Kies een proef, verander één ding en meet.',ballon:'Zes vragen over ballonnen. Voorspel eerst. Doe dan de proef.',zintuig:'Kun je je ogen en je huid vertrouwen?'}[V.doe];
+  const zin={proef:'Kies een proef, verander één ding en meet.',ballon:'Zes vragen over ballonnen. Voorspel eerst. Doe dan de proef.',zintuig:'Kun je je ogen en je huid vertrouwen?',ontwerp:'Ontwerp een beker die thee warm houdt. Test hem en maak hem beter.'}[V.doe];
   $('#left').innerHTML=`<section class="card"><h2>Vrij proberen</h2><p>Hier zijn geen opgaven en geen score. ${zin}</p><div class="pick"><label class="picklabel" for="doe">Wat ga je doen? <span>(${DOEN.length} keuzes)</span></label><select id="doe">${DOEN.map(([id,t])=>`<option value="${id}" ${id===V.doe?'selected':''}>${t}</option>`).join('')}</select></div></section><div id="vrij" style="display:grid;gap:14px;min-width:0"></div>${verder('Uitleg hierbij','Oefenen →')}`;
   $('#doe').onchange=e=>{V.doe=e.target.value;V.bezig=false;renderVrij();$('#doe').focus();};
   $('#naarA').onclick=()=>{U.ond=TERUG[V.doe];U.i=0;kiesTab('uitleg');};
   $('#naarB').onclick=()=>{kiesTab('oefen');};
-  ({proef:vrijProef,ballon:vrijBallon,zintuig:vrijZintuig})[V.doe]();
+  ({proef:vrijProef,ballon:vrijBallon,zintuig:vrijZintuig,ontwerp:vrijOntwerp})[V.doe]();
 }
 const veld=(f,w,lock)=>f.soort==='getal'?`<label class="schuif">${f.naam}: <b data-t="${f.id}">${toonFactor(f,w)}</b><input type="range" data-f="${f.id}" min="${f.min}" max="${f.max}" step="${f.stap}" value="${w}" aria-valuetext="${toonFactor(f,w)}"></label>`:`<label>${f.naam}<select data-f="${f.id}">${f.opties.map(([id,t])=>`<option value="${id}" ${id===w?'selected':''}>${t}</option>`).join('')}</select></label>`;
 function beeldProef(p=0,w){
@@ -245,6 +253,20 @@ function vrijZintuig(){
   if($('#zh'))$('#zh').onclick=()=>{V.fase=3-V.fase;vrijZintuig();$('#zh').focus({preventScroll:true});};
 }
 
+/* Een theebeker ontwerpen: kiezen, testen, verbeteren. Elke test wordt een versie in de tabel. */
+function vrijOntwerp(){
+  const o=V.o,n=V.ov.length,klaar=n&&naamOntwerp(V.ov[n-1])===naamOntwerp(o);
+  $('#vrij').innerHTML=`<section class="card"><h3><span class="num">1</span>De eisen</h3><p>Je thee wordt snel koud en je brandt je vingers. Ontwerp een laag om de beker.</p><ul class="eisen">${EISEN.map(e=>`<li>${e.eis}</li>`).join('')}<li><b>Wens:</b> zo dun mogelijk.</li></ul></section>
+    <section class="card"><h3><span class="num">2</span>Jouw ontwerp</h3><div class="instel"><label>materiaal van de laag<select data-o="materiaal">${Object.entries(MATERIAAL).map(([id,m])=>`<option value="${id}" ${id===o.materiaal?'selected':''}>${m.naam}</option>`).join('')}</select></label><label class="schuif">dikte van de laag: <b id="odik">${o.dikte} mm</b><input type="range" data-o="dikte" min="${DIKTES[0]}" max="${DIKTES.at(-1)}" step="2" value="${o.dikte}" aria-valuetext="${o.dikte} mm"></label><label>deksel<select data-o="deksel"><option value="nee" ${o.deksel==='nee'?'selected':''}>zonder deksel</option><option value="ja" ${o.deksel==='ja'?'selected':''}>met deksel</option></select></label></div><div class="actions"><button type="button" class="btn" id="otest">▶ Test dit ontwerp</button></div><div id="ofb" aria-live="polite">${klaar?fbHTML(oordeel(o,V.ov[n-2])):''}</div></section>
+    <section class="card"><h3><span class="num">3</span>Jouw versies</h3>${n?`<div class="meetvak" tabindex="0" role="region" aria-label="Tabel met versies">${keuringTabel(V.ov.slice(-3)).replace(/versie (\d)/g,(x,i)=>`versie ${Math.max(0,n-3)+ +i}`)}</div>${n>3?'<p class="small">Je ziet de laatste drie versies.</p>':''}<div class="actions"><button type="button" class="btn sec" id="owis">Begin opnieuw</button></div>`:'<p>Nog niets getest.</p>'}</section>
+    <details class="card uitklap"><summary>Ontwerp iets in het echt</summary><table class="telling"><thead><tr><th>maak</th><th>eis</th><th>randvoorwaarde</th></tr></thead><tbody>${ZELF.map(z=>`<tr><td><b>${z[0]}</b></td><td>${z[1]}</td><td>${z[2]}</td></tr>`).join('')}</tbody></table><p>Bedenk zelf nog één toetsbare eis. Schrijf bij elke versie op wat je veranderde en wat je mat.</p></details>`;
+  const zie=p=>{toon({k:'beker',o,p});caption(p>=1?'Na 20 minuten':'Net ingeschonken',p>=1?'De pijlen laten zien waar warmte weglekt.':'Test je ontwerp. Hoe warm is de thee over 20 minuten?');};
+  zie(klaar?1:0);
+  $$('#vrij [data-o]').forEach(i=>i.oninput=()=>{const k=i.dataset.o;o[k]=k==='dikte'?+i.value:i.value;$('#odik').textContent=`${o.dikte} mm`;$('#vrij [data-o="dikte"]').setAttribute('aria-valuetext',`${o.dikte} mm`);$('#ofb').innerHTML='';zie(0);});
+  $('#otest').onclick=()=>{$('#otest').disabled=true;$$('#vrij [data-o],#vrij #owis').forEach(x=>x.disabled=true);const v={...o};speelProef(2600,p=>beker(tekening,v,p),()=>{const l=V.ov.at(-1);if(!l||naamOntwerp(l)!==naamOntwerp(v))V.ov.push(v);if(TAB==='vrij'&&V.doe==='ontwerp'){vrijOntwerp();$('#otest').focus({preventScroll:true});}});};
+  if($('#owis'))$('#owis').onclick=()=>{V.ov=[];vrijOntwerp();$('#otest').focus({preventScroll:true});};
+}
+
 /* ---------- Uitleg ---------- */
 const U={ond:'waarnemen',i:0};let speel=null;
 function stopSpeel(){if(speel){clearInterval(speel);speel=null;const b=$('#wspeel');if(b)b.textContent='▶ Speel alles af';}}
@@ -271,7 +293,7 @@ document.addEventListener('keydown',e=>{if(TAB!=='uitleg'||e.altKey||e.ctrlKey||
 
 /* ---------- Oefenen ---------- */
 const SUPPORT=['full','medium','none'],SUP={full:'Met hulp',medium:'Minder hulp',none:'Zelfstandig'};
-const NIVEAUS=[...ONDERDELEN,{id:'mix',titel:'Alles door elkaar',desc:'Vragen uit alle vijf onderdelen.',ex:'van vraag tot conclusie'}];
+const NIVEAUS=[...ONDERDELEN,{id:'mix',titel:'Alles door elkaar',desc:'Vragen uit alle zes onderdelen.',ex:'van vraag tot conclusie'}];
 let PROG=lees('voortgang',{}),R=null,Q=null;
 function renderOefen(){
   if(R?.klaar)return renderResultaat();if(Q)return renderVraag();

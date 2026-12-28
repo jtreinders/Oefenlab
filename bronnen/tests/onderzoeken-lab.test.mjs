@@ -3,6 +3,7 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import * as K from '../../site/natuurkunde/onderzoeken/kern.js';
 import * as B from '../../site/natuurkunde/onderzoeken/beeld.js';
+import * as W from '../../site/natuurkunde/onderzoeken/ontwerp.js';
 const ids=K.ONDERDELEN.map(o=>o.id);
 
 test('effect in de tekst klopt met het model, bij elke stand van de andere factoren',()=>{
@@ -38,7 +39,7 @@ test('gemiddelde: het antwoord is precies het gemiddelde van de tabel',()=>{
   for(let n=0;n<100;n++)for(const q of K.vragenVoor('meten').filter(q=>q.label==='gemiddelde')){const w=q.beeld.w.map(K.lees);assert.equal(new Set(w).size,3,q.id);assert(Math.abs(K.gemiddelde(w)-q.stappen[1].goed)<1e-6,q.id);}
 });
 test('rondes: zes verschillende vragen; de mix bevat alle onderdelen',()=>{
-  for(const id of [...ids,'mix'])for(let n=0;n<200;n++){const r=K.maakRonde(id);assert.equal(r.length,6,id);assert.equal(new Set(r.map(q=>q.soort)).size,6,id);if(id==='mix')assert.equal(new Set(r.map(q=>q.ond)).size,5);}
+  for(const id of [...ids,'mix'])for(let n=0;n<200;n++){const r=K.maakRonde(id);assert.equal(r.length,6,id);assert.equal(new Set(r.map(q=>q.soort)).size,6,id);if(id==='mix')assert.equal(new Set(r.map(q=>q.ond)).size,ids.length);}
 });
 test('verslag bevat vraag, gelijk gehouden factoren, tabel met tabs en conclusie',()=>{
   const p=K.proef('stuiterbal'),f=p.factoren[0],c=K.beginstand(p),t=K.verslag(p,f,c,K.tabel([{c,w:80},{c,w:82}],'hoogte',c),'','Hoe hoger');
@@ -49,4 +50,19 @@ test('tekeningen: geen lege waarden, alle verlopen bestaan, alles op elk moment'
   for(const p of K.PROEVEN){const c=K.beginstand(p);for(const f of p.factoren)for(const w of K.waarden(f))for(const t of [0,.3,.7,1])b.push(B.proefBeeld(p.id,{...c,[f.id]:w},t));for(const f of p.factoren)b.push(B.grafiek(p.id,f.id,c,[]),B.grafiek(p.id,f.id,c,K.waarden(f).map(x=>({x,y:p.model({...c,[f.id]:x})})),{lijn:true}));}
   for(const x of K.BALLONNEN)for(const [k] of x.keuzes){assert(k in x.lukt&&x.waarom[k],x.id);for(const t of [0,.4,.8,1])b.push(B.ballonBeeld(x.id,k,t));}
   for(const s of b){assert(!/undefined|NaN|Infinity/.test(s),s.slice(0,160));for(const [,u] of s.matchAll(/url\(#([^)]+)\)/g))assert(s.includes(`id="${u}"`),u);}
+});
+test('theebeker: dikker, minder geleidend en een deksel houden warmte beter vast',()=>{
+  const o={materiaal:'karton',dikte:4,deksel:'nee'};
+  assert(W.theeNa({...o,deksel:'ja'})>W.theeNa(o)+5);assert(W.theeNa({...o,dikte:10})>W.theeNa(o));assert(W.theeNa({...o,materiaal:'schuim'})>W.theeNa(o));
+  assert(W.buitenkant({...o,dikte:10})<W.buitenkant(o));assert.equal(W.theeNa(o,0),85);
+  const goed=W.ALLE.filter(W.haalt);assert.equal(goed.length,4);assert(goed.every(g=>g.deksel==='ja'));
+});
+test('ontwerpvragen: precies één juist antwoord volgens het model',()=>{
+  for(let n=0;n<300;n++)for(const q of K.vragenVoor('ontwerpen')){
+    if(q.label==='verbeter'){const [o]=q.beeld.versies,[,b]=q.na.versies,k=W.keuring(o);assert.equal(k.findIndex(x=>!x.ok),q.stappen[0].goed);assert.equal(k.filter(x=>!x.ok).length,1);assert(W.haalt(b));assert.equal(W.verschil(o,b).length,1);assert.equal(new Set(q.stappen[1].opties.map(x=>x.t)).size,3);}
+    if(q.label==='kiezen')assert.deepEqual(q.beeld.versies.map(W.haalt),[0,1,2].map(i=>i===q.stappen[0].goed));}
+});
+test('ontwerpen: tekeningen en tabellen zonder lege waarden',()=>{
+  const b=[W.eisenLijst(),W.cyclus(B.tekening),W.cyclus(B.tekening,2),W.keuringTabel(W.ALLE.slice(0,3)),...W.ALLE.flatMap(o=>[0,.5,1].map(p=>W.beker(B.tekening,o,p)))];
+  for(const s of b)assert(!/undefined|NaN|Infinity/.test(s),s.slice(0,160));
 });
