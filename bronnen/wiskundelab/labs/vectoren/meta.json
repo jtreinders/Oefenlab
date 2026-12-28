@@ -1,0 +1,9 @@
+{
+ "titel": "Vectoren en coördinaten",
+ "paginatitel": "Vectoren en coördinaten – lijnen en cirkels",
+ "ondertitel": "pijlen, lijnen en cirkels",
+ "beschrijving": "Tel vectoren op, ontbind ze en gebruik het inproduct. Bereken afstanden, hoeken, lijnen, cirkels en poolcoördinaten.",
+ "beeldnaam": "Het assenstelsel",
+ "delen": ["meetvlak"],
+ "scripts": ["uitlegbeeld.js"]
+}

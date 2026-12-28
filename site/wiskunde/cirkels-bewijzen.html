@@ -1,0 +1,862 @@
+<!DOCTYPE html>
+<html lang="nl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Cirkels en bewijzen – omtrekshoek en congruentie | Oefenlab</title>
+<link rel="canonical" href="https://jtreinders.nl/wiskunde/cirkels-bewijzen.html">
+<meta name="description" content="Reken met hoeken in een cirkel, beslis of driehoeken congruent zijn en bouw zelf een bewijs op, stap voor stap.">
+<!-- Gebouwd uit bronnen/wiskundelab/labs/cirkels-bewijzen/ met bouw.py. Pas de bron aan, niet dit bestand. -->
+<link rel="stylesheet" href="../gedeeld/oefenlab.css">
+<link rel="stylesheet" href="../gedeeld/lab.css">
+<link rel="icon" href="data:,">
+<script src="../gedeeld/onderwijsvisie.js" defer></script>
+<script src="../gedeeld/niveau.js"></script>
+<script src="../gedeeld/grafiek.js"></script>
+<script src="../gedeeld/uitleghulp.js"></script>
+<script src="uitlegbeeld.js"></script>
+<style>
+/* Alleen opmaak die bij de wiskundelabs hoort. De rest staat in gedeeld/lab.css. */
+.stage{background:var(--card,#fff)}
+.stage svg text{font-family:inherit}
+.handle{fill:var(--green);stroke:#fff;stroke-width:3;cursor:grab;touch-action:none}
+.handle:focus-visible{outline:3px solid var(--ink);outline-offset:2px}
+.velden{display:grid;gap:8px;margin:8px 0}
+.veld{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+.veld>span:first-child{flex:1 1 7em;min-width:0}
+.veld input{width:6.5em;min-height:44px;font-size:1.15rem;padding:4px 8px;border:2px solid var(--line);border-radius:10px;background:var(--paper,#fff);font-variant-numeric:tabular-nums}
+.veld input:focus{border-color:var(--green)}
+.veld .eenh{min-width:2em}
+.toetsen{margin:4px 0}
+.formule{font-size:1.35rem;font-weight:700;margin:6px 0;overflow-wrap:anywhere}
+.schuif{display:grid;grid-template-columns:2.6em minmax(0,1fr) 3.4em;gap:8px;align-items:center;margin:6px 0}
+.schuif b{font-size:1.1rem;font-style:italic}
+.schuif output{font-variant-numeric:tabular-nums;font-weight:700;text-align:right}
+.schuif input{min-height:44px}
+.telling td:last-child{font-variant-numeric:tabular-nums}
+.doelen li{margin:.25em 0}
+@media (max-width:880px){body.vraag-actief .stage{height:280px}}
+.m-rooster{stroke:var(--line);stroke-width:1}
+.m-as line{stroke:var(--ink);stroke-width:2}.m-as path{fill:var(--ink)}
+.m-num{font-size:15px;fill:var(--muted);paint-order:stroke;stroke:#fff;stroke-width:4px}
+.m-asnaam{font-size:19px;font-style:italic;font-weight:700;fill:var(--ink);paint-order:stroke;stroke:#fff;stroke-width:4px}
+.m-vlak{fill:var(--wash);stroke:var(--ink);stroke-width:3;stroke-linejoin:round}
+.m-vlak2{fill:#f4b03c;fill-opacity:.3;stroke:#8a5a00;stroke-width:2.5;stroke-linejoin:round}
+.m-lijn{stroke:var(--ink);stroke-width:2.5;stroke-linecap:round}
+.m-lijn2{stroke:#b45309;stroke-width:3;stroke-linecap:round}
+.m-hl{stroke:var(--green);stroke-width:6;stroke-linecap:round}
+.m-hulp{stroke:var(--muted);stroke-width:2;stroke-dasharray:7 6;fill:none}
+.m-cirkel{fill:none;stroke:var(--ink);stroke-width:2.5}
+.m-cirkel2{fill:none;stroke:#b45309;stroke-width:2.5;stroke-dasharray:7 6}
+.m-kromme{stroke:var(--green);stroke-width:3.5;stroke-linejoin:round}
+.m-kromme2{stroke:#b45309;stroke-width:3;stroke-linejoin:round}
+.m-boog{stroke:var(--green);stroke-width:3}
+.m-boog2{stroke:#b45309;stroke-width:3}
+.m-hoekvlak{fill:var(--green);fill-opacity:.12}
+.m-recht{stroke:var(--ink);stroke-width:2}
+.m-pt{fill:var(--ink);stroke:#fff;stroke-width:2}
+.m-pt2{fill:#b45309;stroke:#fff;stroke-width:2}
+.m-letter,.m-txt,.m-zijtxt,.m-hoektxt,.m-hoektxt2{font-size:20px;font-weight:700;fill:var(--ink);paint-order:stroke;stroke:#fff;stroke-width:5px;stroke-linejoin:round}
+.m-hoektxt{fill:var(--green)}
+.m-hoektxt2,.m-txt2{fill:#8a4a06}
+.m-txt2{font-size:20px;font-weight:700;paint-order:stroke;stroke:#fff;stroke-width:5px;stroke-linejoin:round}
+.m-pijl line{stroke:var(--green);stroke-width:4.5}.m-pijl path{fill:var(--green)}
+.m-pijl2 line{stroke:#b45309;stroke-width:4.5}.m-pijl2 path{fill:#b45309}
+.m-pijl3 line{stroke:var(--ink);stroke-width:4.5}.m-pijl3 path{fill:var(--ink)}
+.m-pijldun line{stroke:var(--muted);stroke-width:2.5;stroke-dasharray:7 6}.m-pijldun path{fill:var(--muted)}
+.vtab{width:100%}.vtab th,.vtab td{text-align:left}.vtab th{text-transform:none;letter-spacing:0;font-size:1rem}
+.bewijs{padding-left:1.3em}.bewijs li{margin:.35em 0}
+.m-streep{stroke:var(--ink);stroke-width:3;stroke-linecap:round}
+.m-fel{stroke:var(--green);stroke-width:6;stroke-linecap:round;fill:none}
+.m-fel2{stroke:#b45309;stroke-width:6;stroke-linecap:round;fill:none}
+.m-pt3{fill:var(--green);stroke:#fff;stroke-width:2}
+.m-vlak3{fill:var(--green);fill-opacity:.14;stroke:none}
+.m-cirkelk{fill:var(--green);fill-opacity:.07;stroke:var(--green);stroke-width:3.5}
+.vtabel{border-collapse:collapse;margin:.6em 0 0;font-variant-numeric:tabular-nums;width:100%;max-width:30em;table-layout:fixed}.vtabel th,.vtabel td{border:1px solid var(--line);padding:.25em .1em;text-align:center}.vtabel th{background:var(--wash)}
+</style>
+</head>
+<body data-vak="wiskunde">
+<div class="wrap">
+  <header class="top">
+    <div style="min-width:0"><h1 class="logo">Cirkels en bewijzen <small>van hoeken naar een bewijs</small></h1><oefenlab-visie></oefenlab-visie></div>
+    <span class="score" id="score" aria-live="polite"></span>
+    <div class="nivwrap" hidden><span id="niv-lbl">Niveau</span> <div class="seg" id="niv" role="group" aria-labelledby="niv-lbl"></div></div>
+    <nav class="tabs" role="tablist" aria-label="Werkvorm">
+      <button type="button" role="tab" data-tab="vrij" aria-selected="true">Vrij proberen</button>
+      <button type="button" role="tab" data-tab="uitleg" aria-selected="false">Uitleg</button>
+      <button type="button" role="tab" data-tab="oefen" aria-selected="false">Oefenen</button>
+    </nav>
+    <a class="leren-link" href="../leren/index.html?lab=cirkels-bewijzen">Zo leer je dit</a>
+  </header>
+
+  <div class="layout">
+    <main class="left" id="left"></main>
+    <aside class="viewer-card" aria-label="De tekening">
+      <div class="stage" id="stage"><svg id="beeld" role="img" aria-label="De tekening" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 560 520"></svg></div>
+      <div class="caption" id="caption" aria-live="polite"></div>
+    </aside>
+  </div>
+
+  <details class="card docent uitklap">
+    <summary>Voor de docent: leerdoelen en keuzes</summary>
+    <p>Dit lab hoort bij meetkunde in de bovenbouw van vwo. Het bouwt voort op <a href="vlakke-figuren.html">Vlakke figuren</a> en <a href="gelijkvormigheidslab.html">Gelijkvormigheid</a>. De leerdoelen staan op het tabblad Uitleg onder <i>Dit leer je</i>. De laatste twee onderdelen, over Ceva, Menelaos en de negenpuntscirkel, gaan verder dan het examenprogramma. Ze tellen niet mee bij <i>Alles door elkaar</i>.</p>
+    <p>Bij <i>Een bewijs opbouwen</i> kiest de leerling steeds de volgende stap. Een foute keuze is echt onwaar of komt te vroeg: de stap klopt, maar steunt op iets wat nog niet bewezen is. De melding zegt welke van de twee het is. Vaak kan een bewijs ook op een andere manier. Het lab volgt één route. Laat leerlingen daarna het bewijs zelf op papier zetten.</p>
+    <p>Kenmerken van congruentie: ZZZ, ZHZ, HZH, ZHH en ZZR. Bij de omtrekshoek bewijst de uitleg het geval waarin M binnen de hoek ligt. De andere gevallen staan bij <i>Leg me meer uit</i>. Bij Ceva en Menelaos rekent het lab met lengtes zonder teken. Hoeken in de tekeningen zijn echt, tenzij er een vraagteken staat waar de leerling nog moet rekenen. Oefenen: een ronde heeft 6 vragen, 5 foutloos is beheerst.</p>
+  </details>
+</div>
+
+<!-- over-dit-onderdeel: gemaakt door tools/over_onderdeel.py -->
+<details class="over-onderdeel" style="max-width:68ch;margin:32px auto 16px;padding:0 16px;font-size:15px;line-height:1.5;color:#4a5568">
+<summary style="cursor:pointer;padding:12px 0">Over dit onderdeel</summary>
+<p>Reken met de middelpuntshoek, de omtrekshoek, de stelling van Thales, de koordenvierhoek en raaklijnen. Beslis of driehoeken congruent zijn met ZZZ, ZHZ, HZH, ZHH of ZZR en zet de stappen van een bewijs in de goede volgorde. Extra: Ceva, Menelaos en de negenpuntscirkel.</p>
+<p>Wiskunde · Vlakke figuren · vwo</p>
+<p>Wat je hier leert:</p>
+<ul><li>Je kunt rekenen met een middelpuntshoek en een omtrekshoek.</li><li>Je kunt omtrekshoeken bij dezelfde koorde vergelijken.</li><li>Je kunt de stelling van Thales gebruiken.</li><li>Je kunt hoeken in een koordenvierhoek berekenen.</li><li>Je kunt stralen en raaklijnen gebruiken in een berekening.</li><li>Je kunt beslissen of twee driehoeken congruent zijn.</li><li>Je kunt bij een stap de goede reden geven.</li><li>Je weet hoe je een bewijs opbouwt.</li></ul>
+<p>Wat je ziet:</p>
+<ul><li>Een cirkel met de punten A, B en P die je kunt verslepen, met een middelpuntshoek en een omtrekshoek op dezelfde boog</li><li>Een koordenvierhoek in een cirkel; hoeken tegenover elkaar hebben dezelfde kleur</li><li>Een driehoek met negen bijzondere punten op één cirkel</li><li>Twee raaklijnen vanuit punt P met twee congruente driehoeken</li><li>Een voetballer die over een cirkel loopt en het doel steeds onder dezelfde hoek ziet</li></ul>
+<p>Verwante onderdelen:</p>
+<ul><li><a href="../wiskunde/vlakke-figuren/index.html">Vlakke figuren</a></li><li><a href="../wiskunde/construeren/index.html">Meetkundig construeren</a></li><li><a href="../wiskunde/symmetrie-en-verplaatsen.html">Symmetrie en verplaatsen</a></li></ul>
+</details>
+<!-- /over-dit-onderdeel -->
+<script src="../terug.js" defer></script>
+<script>
+const LAB_ID='cirkels-bewijzen';
+/* ---------- motor van de wiskundelabs (bronnen/wiskundelab) ----------
+   Gedeeld door alle labs die met bouw.py worden gebouwd. Het lab zelf (labs/<id>/lab.js)
+   maakt een object LAB met: id, LEVELS, startBeeld(), startCap, leerpadNoot, WALKS,
+   doelen, opRij, uitlegInfo, renderVrij(). Zie README.md. */
+'use strict';
+/* ---------- hulpjes ---------- */
+const $=s=>document.querySelector(s);
+const esc=t=>String(t).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const lees=(k,f)=>{try{return JSON.parse(localStorage.getItem(LAB_ID+'-'+k)||'null')??f;}catch(e){return f;}};
+const bewaar=(k,v)=>{try{localStorage.setItem(LAB_ID+'-'+k,JSON.stringify(v));}catch(e){}};
+const rnd=(a,b)=>a+Math.floor(Math.random()*(b-a+1));
+const kies=a=>a[rnd(0,a.length-1)];
+const hussel=a=>{a=a.slice();for(let i=a.length-1;i>0;i--){const j=rnd(0,i);[a[i],a[j]]=[a[j],a[i]];}return a;};
+const nl=n=>{const r=Math.round(n*1000)/1000;return (Object.is(r,-0)?'0':String(r)).replace('.',',').replace('-','−');};
+const klem=(x,a,b)=>Math.max(a,Math.min(b,x));
+const r1=x=>Math.round(x*10)/10;
+const r2=x=>Math.round(x*100)/100;
+const pt=(x,y)=>`(${nl(x)}, ${nl(y)})`;
+const ggd=(a,b)=>{a=Math.abs(a);b=Math.abs(b);while(b){[a,b]=[b,a%b];}return a;};
+// Invoer lezen: 1,5 · 1.5 · 3/2 · −3/2 · ½ · "x = 4" mag allemaal.
+function getal(s){
+  s=String(s).replace(/\s/g,'').replace(/[−–]/g,'-').replace(/^[a-z]*=/i,'').replace('½','.5').replace(/^(-?)\.5$/,'$10.5').replace(/(°|%|cm|m|km)$/i,'');
+  if(s==='')return null;
+  let m=s.match(/^(-?\d+(?:[.,]\d+)?)\/(-?\d+(?:[.,]\d+)?)$/);if(m){const t=+m[1].replace(',','.'),n=+m[2].replace(',','.');return n?t/n:null;}
+  if(/^-?\d*[.,]?\d+$/.test(s))return Number(s.replace(',','.'));
+  return null;
+}
+
+/* ---------- het beeld ---------- */
+const svg=$('#beeld');
+let SCENE=null;
+function toon(sc){SCENE=sc;svg.setAttribute('viewBox',sc.vb||LAB.vb||'0 0 560 520');svg.innerHTML=sc.svg;svg.setAttribute('aria-label',sc.alt||'Beeld');}
+/* Beeld voor een veelgemaakte fout: links de fout, rechts de goede aanpak. Nooit alleen kleur: ✗ en ✓ staan erbij. */
+function foutBeeld(fout,goed){
+  const e=t=>String(t).replace(/&/g,'&amp;').replace(/</g,'&lt;'),r=(y,c,kop,tekst)=>`<rect x="30" y="${y}" width="500" height="200" rx="14" fill="#fff" stroke="${c}" stroke-width="4"/><text x="56" y="${y+44}" font-size="26" font-weight="700" fill="${c}">${kop}</text>`+
+    String(tekst).split('\n').map((t,i)=>`<text x="280" y="${y+100+i*40}" font-size="30" text-anchor="middle" fill="currentColor">${e(t)}</text>`).join('');
+  return {svg:r(40,'#b3261e','✗ Fout',fout)+r(280,'#17703f','✓ Goed',goed),vb:'0 0 560 520',alt:`Fout: ${String(fout).replace(/\n/g,'; ')}. Goed: ${String(goed).replace(/\n/g,'; ')}.`};
+}
+function caption(f,t){$('#caption').innerHTML=`<div class="f">${f}</div><div class="hand">${t}</div>`;}
+const leegBeeld=(v,titel)=>OefenGrafiek.grafiek({v,titel,leeg:'De grafiek verschijnt als je klaar bent.',alt:'Leeg assenstelsel'});
+
+/* ---------- slepen of pijltjes ----------
+   TK = {get(k)→[x,y], zet(k,x,y), stap: 1, alleenX:{k:true}, alleenY:{k:true}}
+   De scène moet omzet(sx,sy)→[x,y] hebben (OefenGrafiek doet dat al). */
+let TK=null,sleepK=null;
+function verplaats(k,x,y){
+  const s=TK.stap||1,v=SCENE&&SCENE.venster;x=Math.round(x/s)*s;y=Math.round(y/s)*s;
+  if(v){x=klem(x,Math.ceil(v.x0/s)*s,Math.floor(v.x1/s)*s);y=klem(y,Math.ceil(v.y0/s)*s,Math.floor(v.y1/s)*s);}
+  if(TK.alleenX&&TK.alleenX[k])y=TK.get(k)[1];if(TK.alleenY&&TK.alleenY[k])x=TK.get(k)[0];
+  const [ox,oy]=TK.get(k);if(Math.abs(ox-x)<1e-9&&Math.abs(oy-y)<1e-9)return;
+  TK.zet(k,x,y);
+}
+function puntIn(e){const m=svg.getScreenCTM();if(!m||!SCENE||!SCENE.omzet)return null;return SCENE.omzet((e.clientX-m.e)/m.a,(e.clientY-m.f)/m.d);}
+svg.addEventListener('pointerdown',e=>{const h=e.target.closest('.handle');if(!h||!TK)return;sleepK=h.dataset.k;svg.setPointerCapture(e.pointerId);e.preventDefault();});
+svg.addEventListener('pointermove',e=>{if(sleepK==null||!TK)return;const p=puntIn(e);if(p)verplaats(sleepK,p[0],p[1]);});
+const losLaten=()=>{sleepK=null;};svg.addEventListener('pointerup',losLaten);svg.addEventListener('pointercancel',losLaten);
+svg.addEventListener('keydown',e=>{const h=e.target.closest('.handle');if(!h||!TK)return;
+  const d={ArrowUp:[0,1],ArrowDown:[0,-1],ArrowRight:[1,0],ArrowLeft:[-1,0]}[e.key];if(!d)return;e.preventDefault();
+  const k=h.dataset.k,[x,y]=TK.get(k),s=TK.stap||1;verplaats(k,x+d[0]*s,y+d[1]*s);svg.querySelector(`.handle[data-k="${k}"]`)?.focus();});
+
+/* ---------- tabbladen ---------- */
+let TAB=(new URLSearchParams(location.search).get('tab')||'').replace('oefenen','oefen');
+if(!['oefen','vrij','uitleg'].includes(TAB))TAB='vrij';
+const tabs=[...document.querySelectorAll('nav.tabs button')];
+function zetTab(t){TAB=t;stopSpeel();TK=null;tabs.forEach(x=>x.setAttribute('aria-selected',String(x.dataset.tab===t)));render();}
+tabs.forEach((b,i)=>{b.onclick=()=>zetTab(b.dataset.tab);
+  b.onkeydown=e=>{if(e.key==='ArrowRight'||e.key==='ArrowLeft'){const n=tabs[(i+(e.key==='ArrowRight'?1:tabs.length-1))%tabs.length];n.focus();n.click();}};});
+function render(){document.body.classList.toggle('vraag-actief',TAB==='oefen'&&!!Q);$('#score').hidden=!(TAB==='oefen'&&Q);
+  ({oefen:renderOefen,vrij:()=>{TK=null;LAB.renderVrij();},uitleg:renderUitleg})[TAB]();}
+
+/* ---------- Oefenen ----------
+   Een vraag: {tag, ask, big, cap:[kop,zin], scene(fase), steps:[...], res}
+   Een stap:  {t, hint, tussen, type:'getal'|'keuze'|'teken', ...}
+     getal: velden:[{l,a,tol}], diag:[[waarde,melding,tol]], diagFn(w)→melding, paar, tip, uit
+     keuze: opts:[{t,ok,f}]
+     teken: tk:{start:[x,y],doel:[x,y]}, beeld([x,y])→scène met handle, fout([x,y])→melding, uit */
+const SUPPORT=['full','medium','none'],SUP_LABEL={full:'Met hulp',medium:'Minder hulp',none:'Zelfstandig'};
+let PROG,R=null,Q=null,NIV=null;
+/* Niveaus (optioneel, LABSTIJL.md §4a): LAB.NIVEAUS=[[sleutel,knoptekst],…] van laag naar hoog, en per onderdeel niv:[sleutels].
+   Een onderdeel zonder niv hoort bij elk niveau. LAB.uitlegNiv={sleutel:[stap-ID's]}: deze uitlegstappen beginnen pas op dat niveau.
+   De knoppen staan in de kop. Niveaus met precies dezelfde stof worden vanzelf één knop. De regel "Extra op …" komt uit de titels in het leerpad. */
+let NIVS=null;
+const opNiv=(x,n)=>!NIVS||!x.niv||[n,...(NIVS.find(y=>y.id===n)?.ook||[])].some(k=>x.niv.includes(k));
+const zichtbaar=(n=NIV)=>LAB.LEVELS.filter(l=>opNiv(l,n));
+const stapOp=(s,n)=>{if(!NIVS||!LAB.uitlegNiv)return true;const v=Object.keys(LAB.uitlegNiv).find(k=>LAB.uitlegNiv[k].includes(s.id));
+  return !v||NIVS.findIndex(x=>x.id===n)>=NIVS.findIndex(x=>x.id===v||x.ook.includes(v));};
+const walks=()=>LAB.WALKS.map(w=>({...w,s:w.s.filter(s=>stapOp(s,NIV))})).filter(w=>w.s.length);
+const nivLabel=heeft=>NIVS?Niveau.label(NIVS,NIV,heeft):'';
+function maakNiveaus(){
+  if(!LAB.NIVEAUS)return;
+  const stof=n=>LAB.LEVELS.filter(l=>!l.niv||l.niv.includes(n)).map(l=>l.id).join();
+  NIVS=[];LAB.NIVEAUS.forEach(([id,naam])=>{const v=NIVS.at(-1);if(v&&stof(v.id)===stof(id)&&!LAB.uitlegNiv?.[id]){v.ook.push(id);v.naam+='/'+naam;}else NIVS.push({id,naam,ook:[]});});
+  const laag=zichtbaar(NIVS[0].id).map(l=>l.title),klein=t=>/^[A-ZÀ-Ý][a-zà-ÿ]/.test(t)&&!/^Newton/.test(t)?t[0].toLowerCase()+t.slice(1):t;
+  NIVS.slice(1).forEach(n=>{n.extra=zichtbaar(n.id).map(l=>l.title).filter(t=>!laag.includes(t)).map(t=>klein(t.replace(/ \(plus\)$/,''))).join(', ')||undefined;});
+  NIV=Niveau.start(NIVS,lees('niveau'));
+  $('.nivwrap').hidden=NIVS.length<2;
+  $('#niv').innerHTML=NIVS.map(n=>`<button type="button" data-niv="${n.id}">${esc(n.naam)}</button>`).join('');
+  document.querySelectorAll('#niv button').forEach(b=>b.onclick=()=>{zetNiveau(b.dataset.niv);Niveau.bewaar(NIVS,NIV);stopSpeel();R=null;Q=null;WI=0;W=0;render();});
+  zetNiveau(NIV);
+}
+function zetNiveau(n){NIV=n;bewaar('niveau',n);document.querySelectorAll('#niv button').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.niv===n)));if(NIVS.length>1)Niveau.regel(NIVS,n);}
+const RL=()=>LAB.ROUND_LEN||6,MS=()=>LAB.MASTER||5;
+function renderOefen(){
+  TK=null;
+  if(R&&R.klaar)return renderResultaat();
+  if(Q)return renderVraag();
+  const L=zichtbaar(),laag=new Set(NIVS?zichtbaar(NIVS[0].id).map(l=>l.title):[]),next=L.find(l=>!PROG[l.id]?.mastered)||L.at(-1);
+  toon(LAB.startBeeld());caption(LAB.startCap||LAB.titel,'Kies een onderdeel in het leerpad.');
+  $('#left').innerHTML=`<section class="card"><h2>Leerpad</h2>
+    <p class="hand">Werk van boven naar beneden. Je begint met veel hulp. Gaat het goed, dan wordt de hulp minder. Maak je een fout, dan krijg je weer meer hulp.</p>
+    <ol class="path">${L.map(l=>{const p=PROG[l.id]||{};return `<li class="${p.mastered?'mastered':''} ${l===next?'next':''}">
+      <span class="lvnum">${p.mastered?'✓':L.indexOf(l)+1}</span>
+      <div class="lvtxt"><strong>${esc(l.title)}${laag.has(l.title)?'':nivLabel(n=>opNiv(l,n))}</strong><span class="small">${esc(l.desc)}</span><span class="ex">${esc(l.ex)}</span></div>
+      <div class="lvact"><button type="button" class="btn sec" data-start="${l.id}" aria-label="Start ${esc(l.title)}">Start</button><span class="small">${p.mastered?'beheerst':p.best?`beste: ${p.best} van ${RL()}`:'nog niet gedaan'}</span></div></li>`;}).join('')}</ol>
+    <p class="small">${LAB.leerpadNoot||''} Je voortgang blijft bewaard in deze browser.</p></section>`;
+  $('#left').querySelectorAll('[data-start]').forEach(b=>b.onclick=()=>{R={level:+b.dataset.start,i:0,goed:0,fout:0,hints:0,support:'full',streak:0,res:[]};nieuweVraag();});
+}
+function nieuweVraag(){
+  const L=LAB.LEVELS.find(l=>l.id===R.level),v=L.maak();
+  v.steps.forEach((s,i)=>s.idx=i);
+  Q={...v,steps:R.support==='none'?v.steps.filter(s=>!s.tussen):v.steps,stap:0,fout:false,inv:{},fbs:{},klaar:false,melding:'',tk:null};
+  render();
+}
+// Optionele tabel bij een vraag: {rijen:[[kop, cel, cel…], …]}; lege cel = null (toont '…').
+function vraagTabel(t){return `<table class="vtabel">${t.rijen.map(r=>`<tr><th scope="row">${esc(r[0])}</th>${r.slice(1).map(c=>`<td>${c==null?'…':esc(typeof c==='number'?nl(c):c)}</td>`).join('')}</tr>`).join('')}</table>`;}
+const fase=()=>Q.stap===0?0:Q.steps[Q.stap-1].idx+1;
+function supportDots(){const i=SUPPORT.indexOf(R.support);return `<span class="sup" title="Hoeveel hulp je krijgt">${[0,1,2].map(k=>`<i class="${k<=2-i?'on':''}"></i>`).join('')} ${SUP_LABEL[R.support]}</span>`;}
+function hint(tekst){
+  if(R.support==='none')return '';
+  if(R.support==='medium')return `<div><button class="link hintbtn" type="button" data-hint>Hint</button><p class="hand" hidden>${tekst}</p></div>`;
+  return `<p class="hand">${tekst}</p>`;
+}
+function stapHTML(s,i){
+  const done=i<Q.stap,fb=Q.fbs[i]||{c:'fb',h:''};
+  let h=`<section class="card step ${done?'done':''}"><h3><span class="num">${i+1}</span>${esc(s.t)}</h3>${done?'':hint(esc(s.hint))}`;
+  if(s.type==='keuze')h+=`<div class="choices">${s.opts.map((o,k)=>`<button type="button" class="choice ${done&&o.ok?'ok':''}" data-stap="${i}" data-k="${k}" ${done?'disabled':''}>${esc(o.t)}</button>`).join('')}</div>`;
+  else if(s.type==='teken')h+=`<div class="actions"><button type="button" class="btn" data-tc="${i}" ${done?'disabled':''}>Controleer</button><button type="button" class="btn sec" data-tv="${i}" ${done?'disabled':''}>Doe voor</button></div>`;
+  else h+=`<form data-f="${i}" novalidate><div class="velden">${s.velden.map((v,k)=>`<label class="veld"><span>${esc(v.l)}</span><input id="in${i}_${k}" ${v.tekst?'':'inputmode="decimal"'} autocomplete="off" spellcheck="false" value="${esc(Q.inv[i]?.[k]??'')}" ${done?'disabled':''}>${v.e?`<span class="eenh">${esc(v.e)}</span>`:''}</label>`).join('')}</div>
+      ${s.knoppen&&!done?`<div class="actions toetsen">${s.knoppen.map(t=>`<button type="button" class="chipbtn" data-ins="${esc(t)}" data-stapk="${i}">${esc(t)}</button>`).join('')}</div>`:''}
+      <div class="actions"><button class="btn" ${done?'disabled':''}>Controleer</button><button type="button" class="btn sec" data-voor="${i}" ${done?'disabled':''}>Doe voor</button></div></form>`;
+  h+=`<div class="${fb.c}" id="fb${i}" aria-live="polite">${fb.h}</div>`;
+  if(Q.klaar&&i===Q.steps.length-1)h+=`<div id="nextwrap">${Q.melding}<div class="actions" style="margin-top:10px"><button class="btn" id="verder">${R.i===RL()-1?'Bekijk je resultaat':'Volgende vraag →'}</button></div></div>`;
+  return h+'</section>';
+}
+// Een veld met eigen controle (v.check) leest de tekst zelf; anders verwachten we een getal.
+const pastVeld=(v,inv,w)=>v.check?v.check(inv):(w!=null&&Math.abs(w-v.a)<=(v.tol??0.005));
+function beeldVraag(){
+  const s=Q.steps[Q.stap];
+  if(s&&s.type==='teken'&&!Q.klaar){if(!Q.tk)Q.tk=s.tk.start.slice();TK={get:()=>Q.tk,zet:(k,x,y)=>{Q.tk=[x,y];toon(s.beeld(Q.tk));},stap:s.tk.stap||1};toon(s.beeld(Q.tk));}
+  else{TK=null;toon(Q.scene(fase()));}
+}
+let laatsteVeld=null;
+function renderVraag(focus){
+  const L=LAB.LEVELS.find(l=>l.id===R.level);
+  $('#left').innerHTML=`<div class="qhead"><span>${(zichtbaar().indexOf(L)+1)||LAB.LEVELS.indexOf(L)+1}. ${esc(L.title)} · vraag ${R.i+1} van ${RL()}</span><span class="tag">${esc(Q.tag)}</span>${supportDots()}<span class="grow"></span><button type="button" class="link" id="stop">Stoppen</button></div>
+    <div class="prompt"><div class="ask">${esc(Q.ask)}</div><div class="big">${esc(Q.big)}</div>${Q.tabel?vraagTabel(Q.tabel):''}</div>${Q.steps.map((s,i)=>i<=Q.stap?stapHTML(s,i):'').join('')}`;
+  beeldVraag();caption(esc(Q.cap[0]),esc(Q.cap[1]));
+  $('#score').textContent=R.i||Q.klaar?`${R.goed} van ${R.i+(Q.klaar?1:0)} foutloos`:'';
+  $('#stop').onclick=()=>{R=null;Q=null;TK=null;render();};
+  $('#left').querySelectorAll('[data-hint]').forEach(b=>b.onclick=()=>{b.nextElementSibling.hidden=false;b.remove();R.hints++;});
+  $('#left').querySelectorAll('input').forEach(el=>el.addEventListener('focus',()=>laatsteVeld=el));
+  $('#left').querySelectorAll('[data-ins]').forEach(b=>b.onclick=()=>{const i=b.dataset.stapk,el=(laatsteVeld&&laatsteVeld.id.startsWith('in'+i+'_'))?laatsteVeld:$(`#in${i}_0`);
+    const p=el.selectionStart??el.value.length;el.value=el.value.slice(0,p)+b.dataset.ins+el.value.slice(el.selectionEnd??p);el.focus();el.setSelectionRange(p+b.dataset.ins.length,p+b.dataset.ins.length);});
+  $('#left').querySelectorAll('.choice').forEach(b=>b.onclick=()=>{
+    const i=+b.dataset.stap,o=Q.steps[i].opts[+b.dataset.k];
+    if(o.ok){Q.fbs[i]={c:'fb good',h:`<b>Goed!</b> ${esc(Q.steps[i].uit||o.t)}`};verder(i);}
+    else{b.classList.add('no');b.disabled=true;Q.fout=true;const fb=$('#fb'+i);fb.className='fb bad';fb.innerHTML=`<b>Niet goed.</b> ${esc(o.f||'')} Kies opnieuw.`;}
+  });
+  $('#left').querySelectorAll('form[data-f]').forEach(f=>f.addEventListener('submit',e=>{e.preventDefault();
+    const i=+f.dataset.f,s=Q.steps[i],fb=$('#fb'+i),inv=s.velden.map((_,k)=>$(`#in${i}_${k}`).value),w=inv.map(getal);
+    Q.inv[i]=inv;
+    if(s.velden.some((v,k)=>v.check?!inv[k].trim():w[k]==null)){fb.className='fb hint';fb.textContent=s.velden.some(v=>v.check)?'Vul overal iets in.':(s.velden.length>1?'Vul overal een getal in.':'Vul een getal in.');return;}
+    let mis;
+    if(s.paar){const a=s.velden.map(v=>v.a).sort((x,y)=>x-y),b=w.slice().sort((x,y)=>x-y);mis=a.every((x,k)=>Math.abs(b[k]-x)<=(s.velden[k].tol??0.005))?-1:0;}
+    else mis=s.velden.findIndex((v,k)=>!pastVeld(v,inv[k],w[k]));
+    if(mis<0){Q.fbs[i]={c:'fb good',h:`<b>Goed!</b> ${esc(s.uit)}`};verder(i);return;}
+    Q.fout=true;
+    const d=(s.diagFn&&s.diagFn(w,inv))||(s.velden.length===1&&w[0]!=null&&((s.diag||[]).find(x=>Math.abs(w[0]-x[0])<=(x[2]??0.005))||[])[1]);
+    fb.className='fb bad';fb.innerHTML=`<b>Niet goed.</b> ${esc(d||((s.velden.length>1&&!s.paar?`Kijk nog eens naar: ${s.velden[mis].l}. `:'')+(s.tip||s.hint||'')))} Probeer het nog eens.`;
+    $(`#in${i}_${mis}`).focus();
+  }));
+  $('#left').querySelectorAll('[data-voor]').forEach(b=>b.onclick=()=>{const i=+b.dataset.voor,s=Q.steps[i];
+    Q.fout=true;Q.inv[i]=s.velden.map(v=>v.toon??nl(v.a));Q.fbs[i]={c:'fb info',h:`<b>Zo doe je het.</b> ${esc(s.uit)}`};verder(i);});
+  $('#left').querySelectorAll('[data-tc]').forEach(b=>b.onclick=()=>{const i=+b.dataset.tc,s=Q.steps[i],fb=$('#fb'+i);
+    if(Math.abs(Q.tk[0]-s.tk.doel[0])<1e-9&&Math.abs(Q.tk[1]-s.tk.doel[1])<1e-9){Q.fbs[i]={c:'fb good',h:`<b>Goed!</b> ${esc(s.uit)}`};verder(i);return;}
+    Q.fout=true;fb.className='fb bad';fb.innerHTML=`<b>Niet goed.</b> ${esc(s.fout(Q.tk))} Probeer het nog eens.`;});
+  $('#left').querySelectorAll('[data-tv]').forEach(b=>b.onclick=()=>{const i=+b.dataset.tv,s=Q.steps[i];
+    Q.fout=true;Q.tk=s.tk.doel.slice();Q.fbs[i]={c:'fb info',h:`<b>Zo doe je het.</b> ${esc(s.uit)}`};verder(i);});
+  if($('#verder')){$('#verder').onclick=()=>{R.i++;if(R.i>=RL()){R.klaar=true;Q=null;TK=null;bewaarRonde();render();}else nieuweVraag();};}
+  if(focus){const el=Q.klaar?$('#verder'):$('#left').querySelector('section.step:not(.done) input, section.step:not(.done) .choice, section.step:not(.done) [data-tc]');el?.focus();}
+}
+function verder(i){
+  Q.stap=i+1;
+  if(Q.stap>=Q.steps.length){Q.klaar=true;const schoon=!Q.fout;R.res.push({ok:schoon,t:Q.res});schoon?R.goed++:R.fout++;Q.melding=adapt(schoon);}
+  renderVraag(true);
+}
+function adapt(schoon){
+  const i=SUPPORT.indexOf(R.support);
+  if(schoon){R.streak++;const nodig=R.support==='full'?2:3;if(i<2&&R.streak>=nodig){R.support=SUPPORT[i+1];R.streak=0;return `<div class="fb good">Goed bezig! Bij de volgende vraag krijg je minder hulp: <b>${SUP_LABEL[R.support]}</b>.</div>`;}}
+  else{R.streak=0;if(i>0){R.support=SUPPORT[i-1];return `<div class="fb info">Bij de volgende vraag krijg je weer meer hulp: <b>${SUP_LABEL[R.support]}</b>.</div>`;}}
+  return '';
+}
+function bewaarRonde(){const p=PROG[R.level]||{};p.best=Math.max(p.best||0,R.goed);if(R.goed>=MS())p.mastered=true;PROG[R.level]=p;bewaar('voortgang',PROG);}
+function renderResultaat(){
+  $('#score').textContent='';
+  toon(LAB.startBeeld());caption('Klaar met deze ronde','Bekijk links je resultaat.');
+  $('#left').innerHTML=`<section class="card"><h2>Resultaat</h2>
+    <div class="sumgrid"><div><b>${R.goed}</b>goed</div><div><b>${R.fout}</b>met een fout</div><div><b>${R.hints}</b>hints</div></div>
+    ${R.goed>=MS()?`<div class="fb good"><b>Onderdeel beheerst.</b> Ga verder met het volgende onderdeel.</div>`:`<div class="fb bad"><b>Nog niet gehaald:</b> je hebt ${MS()} van de ${RL()} vragen foutloos nodig. Oefen dit onderdeel nog een keer.</div>`}
+    <ul class="reslist">${R.res.map(r=>`<li><span class="mk ${r.ok?'ok':'no'}">${r.ok?'✓':'✗'}</span>${esc(r.t)}</li>`).join('')}</ul>
+    <div class="actions"><button class="btn" id="terug">Naar het leerpad</button></div></section>`;
+  $('#terug').onclick=()=>{R=null;render();};
+}
+
+/* ---------- Vrij proberen: hulpjes voor het lab ---------- */
+function schuif(k,naam,min,max,stap,w){return `<label class="schuif"><b>${naam}</b><input type="range" id="s_${k}" min="${min}" max="${max}" step="${stap}" value="${w}" aria-label="${esc(naam)}"><output id="o_${k}">${nl(w)}</output></label>`;}
+function vrijKop(info,zin){return `<div class="kop"><h2>Vrij proberen</h2><details class="info"><summary aria-label="Hoe werkt het?"><span aria-hidden="true">?</span></summary><div>${info}</div></details></div>
+    <p>Hier zijn geen opgaven en geen score. ${zin}</p>`;}
+
+/* ---------- Uitleg: stap voor stap ---------- */
+let WI=0,W=0,speel=null;
+function stopSpeel(){if(speel){clearTimeout(speel);speel=null;}}
+/* Hulpknoppen onder een stap (gedeeld/uitleghulp.js): alleen in labs met LAB.HULP en een `id` per stap. */
+const HULP_AAN=()=>!!(LAB.HULP&&window.UitlegHulp);
+function gaNaarStap(id){const w=LAB.WALKS.flatMap(x=>x.s).find(y=>y.id===id);if(w&&!stapOp(w,NIV))zetNiveau(NIVS.find(n=>stapOp(w,n.id)).id);
+  walks().forEach((x,i)=>x.s.forEach((y,j)=>{if(y.id===id){stopSpeel();WI=i;W=j;renderUitleg();}}));}
+function renderUitleg(){
+  TK=null;
+  const WALKS=walks(),wk=WALKS[WI],w=wk.s[W];
+  toon(w.sc());caption(`${wk.n}: ${w.t}`,'Het beeld loopt mee met de stappen.');
+  $('#left').innerHTML=`<section class="card walk"><h2>Stap voor stap</h2>
+    <div class="wex" role="group" aria-label="Kies een onderwerp">${WALKS.map((x,i)=>`<button type="button" class="chipbtn" data-wi="${i}" aria-pressed="${i===WI}">${x.n}</button>`).join('')}</div>
+    <div class="wprog">Stap ${W+1} van ${wk.s.length}<span class="wdots">${wk.s.map((_,i)=>`<button type="button" aria-label="Stap ${i+1}" class="${i<W?'done':''} ${i===W?'on':''}" data-w="${i}"></button>`).join('')}</span></div>
+    <div class="wstep" aria-live="polite"><h3>${W+1}. ${w.t}${nivLabel(n=>stapOp(w,n))}</h3><p>${w.p}</p></div>
+    ${HULP_AAN()?UitlegHulp.html(w.id,LAB.HULP,{titel:w.t,laatste:WI===WALKS.length-1&&W===wk.s.length-1}):''}
+    <div class="actions"><button type="button" class="btn sec" id="wvor" ${W===0?'disabled':''}>← Vorige</button><button type="button" class="btn" id="wvol" ${W===wk.s.length-1?'disabled':''}>Volgende →</button><button type="button" class="btn sec" id="wspeel">${speel?'Pauzeren':'▶ Speel alles af'}</button></div></section>
+    <section class="card uitleg"><div class="kop"><h2>Dit leer je</h2>
+      <details class="info"><summary aria-label="${esc(LAB.uitlegInfo[0])}"><span aria-hidden="true">?</span></summary><div><p>${LAB.uitlegInfo[1]}</p></div></details></div>
+      <ul class="doelen">${LAB.doelen.map(d=>`<li>${d}</li>`).join('')}</ul></section>
+    <section class="card uitleg"><h2>Op een rij</h2>${LAB.opRij}</section>`;
+  const ga=i=>{stopSpeel();W=i;renderUitleg();};
+  $('#wvor').onclick=()=>ga(W-1);$('#wvol').onclick=()=>ga(W+1);
+  $('#left').querySelectorAll('[data-w]').forEach(b=>b.onclick=()=>ga(+b.dataset.w));
+  $('#left').querySelectorAll('[data-wi]').forEach(b=>b.onclick=()=>{stopSpeel();WI=+b.dataset.wi;W=0;renderUitleg();});
+  $('#wspeel').onclick=()=>{
+    if(speel){stopSpeel();renderUitleg();$('#wspeel').focus();return;}
+    if(W===wk.s.length-1)W=0;
+    const door=()=>{speel=setTimeout(()=>{if(W<walks()[WI].s.length-1){W++;door();renderUitleg();}else{speel=null;renderUitleg();}},5000);};
+    door();renderUitleg();$('#wspeel').focus();};
+  if(HULP_AAN())UitlegHulp.koppel({gaNaar:gaNaarStap});
+}
+document.addEventListener('keydown',e=>{if(TAB!=='uitleg'||e.target.closest('input,select,textarea,nav.tabs'))return;
+  if(e.key==='ArrowRight'&&W<walks()[WI].s.length-1){$('#wvol').click();$('#wvol').focus();}
+  if(e.key==='ArrowLeft'&&W>0){$('#wvor').click();$('#wvor').focus();}});
+
+function start(){PROG=lees('voortgang',{});
+  maakNiveaus();
+  const hervat=HULP_AAN()?UitlegHulp.hervat():null;
+  zetTab(hervat?'uitleg':TAB);if(hervat)gaNaarStap(hervat);}
+/* ---------- Cirkels en bewijzen ---------- */
+/* Gedeeld deel van de wiskundelabs: tekenen in een plat vlak waar één stap opzij even groot is als één stap omhoog.
+   Zo blijven cirkels rond en hoeken echt. Voor meetkunde, vectoren en kegelsneden. Hoeken in graden.
+   meetvlak(venster, K=>svg, {alt, assen, rooster, marge}) geeft een scène voor toon(); venster = {x0,x1,y0,y1} of een lijst punten.
+   K heeft: S, lijn, vorm, cirkel, boog, hoek, recht, tekst, punt, zijde, pijl, kromme, greep. */
+const RAD=Math.PI/180,sin=g=>Math.sin(g*RAD),cos=g=>Math.cos(g*RAD),tan=g=>Math.tan(g*RAD);
+const asin=x=>Math.asin(x)/RAD,acos=x=>Math.acos(x)/RAD,atan2=(y,x)=>Math.atan2(y,x)/RAD;
+const f1=n=>+n.toFixed(1),rondaf=x=>nl(r1(x)),graden=g=>`${nl(r1(g))}°`;
+const plus=(p,q)=>[p[0]+q[0],p[1]+q[1]],min=(p,q)=>[p[0]-q[0],p[1]-q[1]],maal=(k,p)=>[k*p[0],k*p[1]],lengte=p=>Math.hypot(p[0],p[1]),afst=(p,q)=>lengte(min(q,p)),pool=(r,g)=>[r*cos(g),r*sin(g)],midden=(p,q)=>maal(.5,plus(p,q));
+const draaiP=(p,g)=>[p[0]*cos(g)-p[1]*sin(g),p[0]*sin(g)+p[1]*cos(g)];
+function meetvlak(v,teken,{alt='Tekening',assen=false,rooster=assen,marge=assen?26:58,B=560,H=520,stap=1}={}){
+  if(Array.isArray(v)){const xs=v.map(p=>p[0]),ys=v.map(p=>p[1]);v={x0:Math.min(...xs),x1:Math.max(...xs),y0:Math.min(...ys),y1:Math.max(...ys)};}
+  const s=Math.min((B-2*marge)/((v.x1-v.x0)||1),(H-2*marge)/((v.y1-v.y0)||1)),ox=(B-(v.x1-v.x0)*s)/2,oy=(H-(v.y1-v.y0)*s)/2;
+  const S=p=>[ox+(p[0]-v.x0)*s,oy+(v.y1-p[1])*s],xy=p=>S(p).map(f1).join(',');
+  const txt=(x,y,t,c,a='middle')=>`<text x="${f1(x)}" y="${f1(y)}" text-anchor="${a}" class="${c}">${esc(t)}</text>`;
+  const lijn=(p,q,c='m-lijn')=>{const a=S(p),b=S(q);return `<line class="${c}" x1="${f1(a[0])}" y1="${f1(a[1])}" x2="${f1(b[0])}" y2="${f1(b[1])}"/>`;};
+  const pad=(ps,c)=>`<polyline class="${c}" fill="none" points="${ps.map(xy).join(' ')}"/>`;
+  const K={s,S,lijn,pad,
+    vorm:(ps,c='m-vlak')=>`<polygon class="${c}" points="${ps.map(xy).join(' ')}"/>`,
+    cirkel:(m,r,c='m-cirkel')=>{const a=S(m);return `<circle class="${c}" cx="${f1(a[0])}" cy="${f1(a[1])}" r="${f1(r*s)}"/>`;},
+    boog:(m,r,g1,g2,c='m-boog')=>pad(Array.from({length:49},(_,i)=>plus(m,pool(r,g1+(g2-g1)*i/48))),c),
+    // hoek bij p tussen de richtingen naar a en b (de kleinste); r in beeldpunten
+    hoek:(p,a,b,t,{r=36,c='m-boog',vul=true,ct='m-hoektxt',ver=0}={})=>{const g1=atan2(a[1]-p[1],a[0]-p[0]);let d=atan2(b[1]-p[1],b[0]-p[0])-g1;while(d>180)d-=360;while(d<-180)d+=360;
+      const ps=Array.from({length:25},(_,i)=>plus(p,pool(r/s,g1+d*i/24))),af=r+22+(Math.abs(d)<28?34:Math.abs(d)<45?14:0)+ver,q=S(plus(p,pool(af/s,g1+d/2)));
+      return (vul?`<polygon class="m-hoekvlak" points="${[p,...ps].map(xy).join(' ')}"/>`:'')+pad(ps,c)+(t?txt(q[0],q[1]+7,t,ct):'');},
+    recht:(p,a,b,m=15)=>{const e=q=>{const w=min(q,p);return maal(m/s/(lengte(w)||1),w);},u=e(a),w=e(b);return pad([plus(p,u),plus(plus(p,u),w),plus(p,w)],'m-recht');},
+    tekst:(p,t,{dx=0,dy=0,c='m-txt',a='middle'}={})=>{const q=S(p);return txt(q[0]+dx,q[1]+dy,t,c,a);},
+    punt:(p,t,{dx=0,dy=-14,c='m-pt',r=6,a='middle',ct='m-letter'}={})=>{const q=S(p);return `<circle class="${c}" cx="${f1(q[0])}" cy="${f1(q[1])}" r="${r}"/>`+(t?txt(q[0]+dx,q[1]+dy,t,ct,a):'');},
+    // tekst naast het midden van pq, aan de kant die van `weg` af ligt
+    zijde:(p,q,t,{weg=null,af=22,c='m-zijtxt'}={})=>{const a=S(p),b=S(q),m=[(a[0]+b[0])/2,(a[1]+b[1])/2],l=Math.hypot(b[0]-a[0],b[1]-a[1])||1;let n=[(b[1]-a[1])/l,-(b[0]-a[0])/l];
+      if(weg){const w=S(weg);if(n[0]*(w[0]-m[0])+n[1]*(w[1]-m[1])>0)n=[-n[0],-n[1]];}const br=String(t).length*4.4;
+      return txt(m[0]+n[0]*(af+br*Math.abs(n[0])),m[1]+n[1]*af+7,t,c);},
+    pijl:(p,q,c='m-pijl')=>{const a=S(p),b=S(q),l=Math.hypot(b[0]-a[0],b[1]-a[1]);if(l<1)return '';const u=[(b[0]-a[0])/l,(b[1]-a[1])/l],k=Math.min(17,l*.6),z=[b[0]-u[0]*k,b[1]-u[1]*k];
+      return `<g class="${c}"><line x1="${f1(a[0])}" y1="${f1(a[1])}" x2="${f1(z[0])}" y2="${f1(z[1])}"/><path d="M${f1(b[0])} ${f1(b[1])}L${f1(z[0]-u[1]*k*.5)} ${f1(z[1]+u[0]*k*.5)}L${f1(z[0]+u[1]*k*.5)} ${f1(z[1]-u[0]*k*.5)}Z"/></g>`;},
+    kromme:(fn,t0,t1,c='m-kromme',n=160)=>{let d='',aan=false;for(let i=0;i<=n;i++){const p=fn(t0+(t1-t0)*i/n);if(!p||!p.every(Number.isFinite)||Math.abs(p[0])>1e4||Math.abs(p[1])>1e4){aan=false;continue;}d+=(aan?'L':'M')+S(p).map(f1).join(' ');aan=true;}return `<path class="${c}" fill="none" clip-path="url(#m-knip)" d="${d}"/>`;},
+    greep:(k,p,naam)=>{const q=S(p),w=`(${nl(p[0])}, ${nl(p[1])})`;return `<circle class="handle" data-k="${k}" cx="${f1(q[0])}" cy="${f1(q[1])}" r="14" tabindex="0" role="slider" aria-roledescription="verplaatsbaar punt" aria-valuenow="${p[0]}" aria-valuetext="${esc(naam)} ${w}" aria-label="${esc(naam)}, nu ${w}. Verplaats met de pijltjes."/>`;}};
+  // Het hele beeld is het venster, ook als de tekening smaller is dan het vak.
+  const vv={x0:v.x0-(ox-marge)/s,x1:v.x1+(ox-marge)/s,y0:v.y0-(oy-marge)/s,y1:v.y1+(oy-marge)/s};let o=`<defs><clipPath id="m-knip"><rect x="${f1(marge-4)}" y="${f1(marge-4)}" width="${f1(B-2*marge+8)}" height="${f1(H-2*marge+8)}"/></clipPath></defs>`;
+  if(rooster)for(const [as,a0,a1] of [[0,vv.x0,vv.x1],[1,vv.y0,vv.y1]])for(let g=Math.ceil(a0/stap-1e-6)*stap;g<=a1+1e-6;g+=stap)o+=as?lijn([vv.x0,g],[vv.x1,g],'m-rooster'):lijn([g,vv.y0],[g,vv.y1],'m-rooster');
+  if(assen){const h=stap*(s*stap<24?2:1),X0=klem(0,vv.x0,vv.x1),Y0=klem(0,vv.y0,vv.y1);o+=K.pijl([vv.x0,Y0],[vv.x1,Y0],'m-as')+K.pijl([X0,vv.y0],[X0,vv.y1],'m-as');
+    for(let g=Math.ceil(vv.x0/h)*h;g<vv.x1-h*.6;g+=h)if(Math.abs(g)>1e-6)o+=K.tekst([g,Y0],nl(g),{dy:18,c:'m-num'});
+    for(let g=Math.ceil(vv.y0/h)*h;g<vv.y1-h*.6;g+=h)if(Math.abs(g)>1e-6)o+=K.tekst([X0,g],nl(g),{dx:-8,dy:5,c:'m-num',a:'end'});
+    o+=K.tekst([X0,Y0],'O',{dx:-10,dy:18,c:'m-num'})+K.tekst([vv.x1,Y0],'x',{dx:-6,dy:-12,c:'m-asnaam'})+K.tekst([X0,vv.y1],'y',{dx:14,dy:10,c:'m-asnaam'});}
+  return {svg:o+teken(K),vb:`0 0 ${B} ${H}`,alt,venster:vv,omzet:(x,y)=>[v.x0+(x-ox)/s,v.y1-(y-oy)/s]};
+}
+/* Cirkels en bewijzen — hulpteksten bij de uitlegstappen (LABSTIJL.md §7a), met animaties.
+   Sleutel = de vaste stap-ID uit WALKS in lab.js. `geen` = waarom een stap geen knop heeft. Tekenhulp: site/wiskunde/uitlegbeeld.js. */
+const CIRKELANIM=(()=>{
+  const {maak,zet,T,L,V,R,C,lijnpad,boog,punt,haak,pijl,mens,draai,pk,rij,nl:n1,VAK,BRUIN}=globalThis.WisBeeld,uit={},G=Math.PI/180,ROOD='#c2410c',GRIJS='#8a94a6',GROEN='#17703f';
+  const M=[180,124],r=96,op=g=>pk(...M,r,g),hk=(p,a,b)=>{const x=Math.atan2(p[1]-a[1],a[0]-p[0])/G,y=Math.atan2(p[1]-b[1],b[0]-p[0])/G;let d=y-x;while(d>180)d-=360;while(d<-180)d+=360;return [x,d];};
+  const tekenhoek=(p,a,b,s,k=2)=>{const [x,d]=hk(p,a,b);return punt(...p,s,x,x+d,{k,r:false});},grootte=uit.grootte=(p,a,b)=>Math.abs(hk(p,a,b)[1]),ring=(o={})=>C(...M,r,{k:'none',d:2.5,...o});
+  const naam=(g,t,o)=>{const q=pk(...M,r+17,g);return T(q[0],q[1]+6,t,o);};
+
+  /* Pizza: punt in het midden, en een snee vanaf de rand. */
+  zet('cb-pizza',maak({naam:'Een hoekpunt schuift van het middelpunt van een cirkel naar de rand; de hoek wordt smaller',hoog:248,scenes:[
+    ['Zet je oog in het midden M. Je ziet boog AB onder een hoek van 90°.',{y:0}],
+    ['Loop achteruit, weg van de boog. De boog lijkt kleiner: de hoek krimpt.',{y:.5}],
+    ['Sta je op de rand van de cirkel, dan is de hoek precies de helft: 45°.',{y:1}]],
+  teken:q=>{const A=op(225),B=op(315),P=[M[0],M[1]-r*q.y],h=grootte(P,A,B);return ring()+boog(...M,r,225,315,{k:VAK,d:7})+tekenhoek(P,A,B,42)+L(...P,...A,{d:3})+L(...P,...B,{d:3})+C(...M,4,{k:0})+C(...P,6,{k:ROOD})+naam(225,'A')+naam(315,'B')+T(M[0]+15,M[1]+18,q.y>.3?'M':'',{k:GRIJS,m:15})+T(P[0]+50,P[1]+18,`${n1(h)}°`,{k:BRUIN,m:20});}}));
+
+  /* Een voetballer loopt over een cirkelboog en ziet het doel steeds even breed. */
+  zet('cb-doel',maak({naam:'Een voetballer loopt over een cirkel en ziet het doel steeds onder dezelfde hoek',hoog:250,scenes:[
+    ['Een speler ziet het doel onder een hoek van 40°.',{g:290}],
+    ['De speler loopt over de cirkel. De hoek blijft 40°, ook schuin voor het doel.',{g:215}],
+    ['Ook aan de andere kant. Zolang de speler op de cirkel blijft, verandert er niets.',{g:335}],
+    ['Stapt de speler naar binnen, dichter bij het doel? Dan wordt de hoek groter.',{g:300,b:1}]],
+  teken:q=>{const A=op(130),B=op(50),S=op(q.g),P=q.b?[S[0]+(M[0]-S[0])*.4*q.b,S[1]+(M[1]-S[1])*.4*q.b]:S;return ring({r:GRIJS})+R(A[0],A[1]-18,B[0]-A[0],18,{k:'#e1edf9'})+rij(6,i=>L(A[0]+(B[0]-A[0])*i/5,A[1]-18,A[0]+(B[0]-A[0])*i/5,A[1],{d:1,k:GRIJS}))+L(...A,...B,{d:5})+tekenhoek(P,A,B,40)+L(...P,...A,{k:BRUIN,d:3})+L(...P,...B,{k:BRUIN,d:3})+mens(P[0],P[1]+12,1)+T(P[0]+(q.g<270?-34:40),P[1]+4,`${n1(grootte(P,A,B))}°`,{k:BRUIN,m:20});}}));
+
+  /* Thales: driehoek plus een halve slag gedraaide kopie = rechthoek. */
+  zet('cb-thales',maak({naam:'Een driehoek in een halve cirkel krijgt een gedraaide kopie; samen vormen ze een rechthoek',hoog:248,scenes:[
+    ['AB is een middellijn en P ligt op de cirkel. Is de hoek bij P recht?',{d:0}],
+    ['Maak een kopie en draai die een halve slag om M. P komt aan de overkant.',{d:180}],
+    ['Nu heb je een vierhoek met twee even lange diagonalen, die elkaar in het midden snijden. Dat is een rechthoek.',{d:180}],
+    ['Een rechthoek heeft vier rechte hoeken. De hoek bij P is dus 90°.',{d:180}]],
+  teken:(q,i)=>{const A=op(180),B=op(0),P=op(60),k=draai([A,B,P],M,q.d);return ring()+(q.d>1?V(k,{k:2,o:.6}):'')+V([A,B,P],{k:1,o:.7,d:3})+(i>=2?L(...P,...k[2],{k:ROOD,d:4})+L(...A,...B,{k:ROOD,d:4}):'')+(i===3?haak(A,P,B,16)+haak(A,k[2],B,16)+haak(P,A,k[2],16)+haak(P,B,k[2],16):'')+C(...M,5,{k:0})+naam(180,'A')+naam(0,'B')+naam(60,'P')+T(M[0]-4,M[1]+24,'M');}}));
+
+  /* Koordenvierhoek: twee bogen vormen samen de cirkel. */
+  zet('cb-bogen',maak({naam:'Hoek A kijkt naar de ene boog en hoek C naar de andere; samen is dat de hele cirkel',hoog:248,scenes:[
+    ['Vier punten op een cirkel. Let op de hoeken bij A en C.',{a:0,c:0}],
+    ['Vanuit A zie je de oranje boog. Hoek A is daar de helft van.',{a:1}],
+    ['Vanuit C zie je de blauwe boog. Hoek C is daar de helft van.',{c:1}],
+    ['Samen zijn de bogen de hele cirkel: 360°. De hoeken zijn dus samen 180°.',{a:1,c:1}]],
+  teken:(q,i)=>{const g=[120,200,290,35],[A,B,D,E]=g.map(op);return ring({r:GRIJS})+(q.a>.05?boog(...M,r,200,200+195*q.a,{k:'#e08a00',d:9}):'')+(q.c>.05?boog(...M,r,35,35+165*q.c,{k:VAK,d:9}):'')+tekenhoek(A,B,E,34,2)+tekenhoek(D,B,E,34,1)+V([A,B,D,E],{k:'none',d:3})+naam(120,'A')+naam(200,'B')+naam(290,'C')+naam(35,'D')+(i===3?T(M[0],M[1]+6,'180° samen',{k:VAK,m:18}):'');}}));
+
+  /* P schuift naar A: de koorde PA wordt de raaklijn, de hoek blijft 50°. */
+  zet('cb-schuif',maak({naam:'Punt P schuift over de cirkel naar A; de lijn PA draait en wordt de raaklijn, de hoek blijft gelijk',hoog:250,scenes:[
+    ['Een omtrekshoek op boog AB: 50°.',{g:80}],
+    ['Schuif P naar A toe. De hoek bij P blijft 50°.',{g:150}],
+    ['P is bijna bij A. De lijn door P en A raakt de cirkel nu bijna.',{g:198}],
+    ['Valt P op A, dan is de lijn een raaklijn. De hoek tussen raaklijn en koorde is ook 50°.',{g:209.5}]],
+  teken:q=>{const A=op(210),B=op(310),P=op(q.g),u=[A[0]-P[0],A[1]-P[1]],l=Math.hypot(...u)||1,e=[A[0]+u[0]/l*(q.g>140?95:0),A[1]+u[1]/l*(q.g>140?95:0)],b=[P[0]-u[0]/l*(q.g>140?60:0),P[1]-u[1]/l*(q.g>140?60:0)];return ring()+boog(...M,r,210,310,{k:VAK,d:7})+tekenhoek(P,A,B,38)+L(...b,...e,{k:ROOD,d:4})+L(...P,...B,{d:3,k:BRUIN})+C(...A,5,{k:0})+C(...B,5,{k:0})+C(...P,6,{k:ROOD})+naam(310,'B')+T(A[0]-16,A[1]+20,'A')+(q.g<205?naam(q.g,'P',{k:ROOD}):'')+T(330,30,`${n1(grootte(P,A,B))}°`,{k:BRUIN,m:20,a:'end'});}}));
+
+  /* Congruent: schuiven, draaien, omklappen. */
+  zet('cb-passen',maak({naam:'Een driehoek schuift, draait en klapt om tot hij precies op een andere past',hoog:220,scenes:[
+    ['Twee driehoeken van karton. Zijn ze congruent?',{x:0,d:0,s:-1}],
+    ['Schuif de oranje driehoek naar de andere toe.',{x:1}],
+    ['Draai hem. Hij past nog niet: hij ligt gespiegeld.',{d:1}],
+    ['Klap hem om. Nu past hij precies. Dus ja: congruent.',{s:1}]],
+  teken:q=>{const P=[[-60,36],[60,36],[-24,-54]],m1=[92,120],m2=[266-174*q.x,120],k=draai(P.map(([x,y])=>[x*q.s,y]),[0,0],130*(1-q.d)).map(([x,y])=>[x+m2[0],y+m2[1]]);return V(P.map(([x,y])=>[x+m1[0],y+m1[1]]),{k:1,d:3})+V(k,{k:2,o:.75,d:3});}}));
+
+  /* Twee latten met een vaste hoek: de derde zijde ligt vast. */
+  zet('cb-latten',maak({naam:'Twee latten met een scharnier; pas als de hoek vaststaat, ligt de derde zijde vast',hoog:226,scenes:[
+    ['Twee latten met een scharnier. Hun lengtes staan vast: Z en Z.',{h:60}],
+    ['De hoek kan nog veranderen. Er zijn dus veel verschillende driehoeken.',{h:105}],
+    ['Of deze. Twee zijden zijn niet genoeg.',{h:35}],
+    ['Zet de hoek vast op 60°. Nu past er maar één derde zijde. Dat is ZHZ.',{h:60}]],
+  teken:(q,i)=>{const A=[90,186],B=[270,186],P=pk(...A,140,q.h);return punt(...A,36,0,q.h,{k:2,r:false})+(i===3?V([A,B,P],{k:1,o:.4,r:false}):'')+L(...A,...B,{k:VAK,d:8})+L(...A,...P,{k:VAK,d:8})+L(...P,...B,{k:ROOD,d:4,s:i!==3})+C(...A,7,{k:i===3?ROOD:0})+T(180,210,'Z',{m:20,k:VAK})+T((A[0]+P[0])/2-18,(A[1]+P[1])/2,'Z',{m:20,k:VAK})+T(A[0]+52,A[1]-12,i===3?'H':'?',{k:BRUIN,m:20});}}));
+
+  /* Foto vergroten: hoeken gelijk, zijden niet. */
+  zet('cb-foto',maak({naam:'Een driehoek wordt vergroot; de hoeken blijven gelijk en de zijden worden langer',hoog:226,scenes:[
+    ['Twee gelijke driehoeken. Elke hoek heeft een eigen kleur.',{f:1}],
+    ['Vergroot hem, zoals een foto op je telefoon. De hoeken blijven hetzelfde.',{f:2.1}],
+    ['De zijden zijn nu wel langer. Gelijke hoeken zeggen dus niets over de grootte.',{f:2.1}]],
+  teken:q=>{const b=80,s=g=>Math.sin(g*G),vorm=(x,f)=>{const A=[x,196],B=[x+b*f,196],P=pk(...A,b*f*s(60)/s(50),70);return [A,B,P];},d=vorm(130,q.f),e=vorm(20,1);return V(e,{k:1,d:3})+punt(...d[0],24,0,70,{k:2,r:false})+punt(...d[1],24,120,180,{k:3,r:false})+punt(...d[2],24,250,300,{k:'#9cc9a8',r:false})+V(d,{k:'none',d:3})+(q.f>1.6?T(d[0][0]+34,186,'70°',{m:15})+T(d[1][0]-34,186,'60°',{m:15})+T(d[2][0]+4,d[2][1]+42,'50°',{m:15}):'')+T((d[0][0]+d[1][0])/2,216,`${n1(3*q.f,1)} cm`,{k:ROOD,m:17})+T(60,216,'3 cm',{k:VAK,m:17});}}));
+
+  /* Dominostenen: elke stap duwt de volgende om; een gat stopt alles. */
+  zet('cb-domino',maak({naam:'Dominostenen vallen om; bij een ontbrekende steen stopt de rij',hoog:200,scenes:[
+    ['Een bewijs is een rij dominostenen. De eerste steen is wat gegeven is.',{v:0,w:0}],
+    ['Elke steen duwt de volgende om. Zo kom je bij de conclusie.',{v:6}],
+    ['Mist er een steen? Dan stopt de rij. Je conclusie blijft staan zonder reden.',{v:0,w:2}],
+    ['Vraag dus bij elke stap: waarom mag dit? Is er een reden, dan staat de steen goed.',{v:6,w:0}]],
+  teken:(q,i)=>{const gat=i===2,n=gat?q.w:q.v,x0=42;return L(10,166,350,166,{k:GRIJS,d:3})+rij(6,j=>{if(gat&&j===2)return R(x0+j*44-8,82,16,82,{k:'none',s:1,r:GRIJS})+T(x0+j*44,130,'?',{k:ROOD,m:22});const u=Math.max(0,Math.min(1,n-j+ (j===0?.0:0)));const h=gat&&j>2?0:-62*u,p=draai([[x0+j*44-8,164],[x0+j*44+8,164],[x0+j*44+8,82],[x0+j*44-8,82]],[x0+j*44+8,164],h);return V(p,{k:j===5?3:j===0?2:1,d:2});})+T(x0-8,190,'gegeven',{m:15,k:BRUIN})+T(x0+224,190,'conclusie',{m:15,k:'#9d2f74'});}}));
+
+  /* Buitenhoek: knip de twee gelijke hoeken en leg ze bij M. */
+  zet('cb-buiten',maak({naam:'De twee gelijke hoeken van een driehoek passen samen precies in de buitenhoek',hoog:236,scenes:[
+    ['Driehoek AMP heeft twee stralen als zijden. De hoeken bij A en P zijn even groot: α.',{u:0}],
+    ['De drie hoeken zijn samen 180°. De hoek bij M is dus 180° − 2α.',{u:0}],
+    ['Trek PM door tot Q. Rechtdoor is ook 180°. Naast de hoek bij M past dus precies 2α.',{u:1}],
+    ['De hoek bij M is dus het dubbele van de hoek bij P.',{u:1}]],
+  teken:(q,i)=>{const N=[190,120],a=32,s=112,P=pk(...N,s,0),A=pk(...N,s,180-2*a+0),Q=pk(...N,s,180);return L(...P,...N,{d:3.5})+(q.u>.02?L(...N,N[0]-s*q.u,N[1],{d:3,s:1}):'')+tekenhoek(P,N,A,38,2)+tekenhoek(A,P,N,38,2)+(q.u>.9?punt(...N,34,180-2*a,180,{k:2,r:false})+L(...N,...pk(...N,34,180-a),{d:1.5}):'')+(i===1?punt(...N,24,0,180-2*a,{k:1,r:false})+T(N[0]+20,N[1]+26,'180° − 2α',{k:VAK}):'')+V([P,N,A],{k:'none',d:3.5})+T(P[0]+14,P[1]+6,'P')+T(A[0]-4,A[1]-10,'A')+T(N[0],N[1]+(i===1?48:26),'M')+T(P[0]-54,P[1]-8,'α',{k:BRUIN,m:18})+T(A[0]+36,A[1]+38,'α',{k:BRUIN,m:18})+(q.u>.9?T(Q[0]-12,Q[1]+6,'Q')+T(N[0]-54,N[1]-18,'2α',{k:BRUIN,m:18}):'')+(i===3?T(180,196,'∠AMQ = 2 · ∠APM',{k:VAK,m:20}):'');}}));
+
+  /* Twee raaklijnen: vouwen over MP. */
+  zet('cb-vouw',maak({naam:'De figuur met twee raaklijnen wordt gevouwen over de lijn van M naar P',hoog:236,scenes:[
+    ['Twee raaklijnen uit P. Je vermoedt: PA en PB zijn even lang.',{v:1}],
+    ['Vouw het papier over de lijn MP. De onderste helft klapt naar boven.',{v:0}],
+    ['B komt precies op A. Maar dat zie je alleen bij déze tekening.',{v:-1}],
+    ['Het bewijs met ZZR zegt waarom het altijd past: rechte hoek, MP = MP en MA = MB.',{v:1}]],
+  teken:(q,i)=>{const N=[100,118],s=72,P=[330,118],h=Math.acos(s/230)/G,A=pk(...N,s,h),B0=pk(...N,s,-h),B=[B0[0],118+(B0[1]-118)*q.v];return C(...N,s,{k:'#e1edf9'})+V([N,A,P],{k:1,o:.55})+V([N,B,P],{k:2,o:.65})+L(...N,...P,{k:ROOD,d:4})+(i===3?haak(N,A,P,14)+haak(N,B,P,14):'')+C(...A,5,{k:0})+C(...B,5,{k:0})+T(A[0]+8,A[1]-10,'A')+(q.v>.3?T(B[0]+8,B[1]+24,'B',{k:BRUIN}):q.v<-.95?T(A[0]+34,A[1]-10,'= B',{k:BRUIN}):'')+T(N[0]-14,124,'M')+T(P[0]+14,124,'P');}}));
+
+  /* Ceva: S beweegt, het product blijft 1. */
+  uit.ceva=(S,[A,B,D])=>{const o=(a,b,c)=>(b[0]-a[0])*(c[1]-a[1])-(b[1]-a[1])*(c[0]-a[0]),t=o(A,B,D),w=[o(S,B,D)/t,o(A,S,D)/t,o(A,B,S)/t],m=(p,q,u,v)=>[(p[0]*u+q[0]*v)/(u+v),(p[1]*u+q[1]*v)/(u+v)];return {F:m(A,B,w[0],w[1]),D:m(B,D,w[1],w[2]),E:m(D,A,w[2],w[0]),v:[w[1]/w[0],w[2]/w[1],w[0]/w[2]]};};
+  const CE=[[40,176],[320,176],[150,20]];
+  zet('cb-ceva',maak({naam:'Drie lijnen door een bewegend punt in een driehoek; het product van de verhoudingen blijft 1',hoog:246,scenes:[
+    ['Drie lijnen door één punt S. Ze verdelen elke zijde in twee stukken.',{x:170,y:124}],
+    ['Schuif S naar rechts. AF wordt langer en FB korter. De eerste verhouding groeit.',{x:222,y:136}],
+    ['Een andere verhouding wordt kleiner. Het product blijft steeds 1.',{x:222,y:136}],
+    ['Waar S ook ligt: de drie verhoudingen houden elkaar in balans.',{x:128,y:92}]],
+  teken:q=>{const [A,B,D]=CE,X=uit.ceva([q.x,q.y],CE);return V(CE,{k:'licht',d:3})+L(...A,...X.D,{k:BRUIN,d:3})+L(...B,...X.E,{k:BRUIN,d:3})+L(...D,...X.F,{k:BRUIN,d:3})+C(q.x,q.y,6,{k:ROOD})+T(q.x+14,q.y-8,'S',{k:ROOD})+[X.F,X.D,X.E].map(p=>C(...p,4,{k:0})).join('')+T(26,188,'A')+T(334,188,'B')+T(150,14,'C',{m:15})+T(X.F[0],200,'F',{k:BRUIN})+T(X.D[0]+14,X.D[1]-4,'D',{k:BRUIN})+T(X.E[0]-14,X.E[1]-4,'E',{k:BRUIN})+T(180,232,`${X.v.map(x=>n1(x,2)).join(' · ')} ≈ 1`,{k:VAK,m:20});}}));
+
+  /* Menelaos: drie hoogtes tot één lijn. Afstanden 60, 30 en 40 geven 60/30 · 30/40 · 40/60 = 1. */
+  uit.mene=[60,30,40];
+  zet('cb-hoogtes',maak({naam:'Uit de drie hoekpunten vallen loodlijnen op één rechte lijn; de verhoudingen heffen elkaar op',hoog:246,scenes:[
+    ['Leg de snijlijn waterpas. Meet hoe ver A, B en C van die lijn liggen: 60, 30 en 40.',{f:0}],
+    ['Bij F horen twee gelijkvormige driehoeken. Dus AF : FB = 60 : 30.',{f:1}],
+    ['Zo is ook BD : DC = 30 : 40 en CE : EA = 40 : 60.',{f:2}],
+    ['Vermenigvuldig: 60/30 · 30/40 · 40/60. Alles valt weg. Er blijft 1 over.',{f:3}]],
+  teken:(q,i)=>{const y=92,A=[50,y+84],B=[110,y-42],D=[142,y+56],s=(p,z)=>{const t=(y-p[1])/(z[1]-p[1]);return [p[0]+(z[0]-p[0])*t,y];},F=s(A,B),Dd=s(B,D),E=s(D,A);const voet=(p,t,k,z)=>L(p[0],p[1],p[0],y,{k,s:1,d:3})+T(p[0]+(z||16),(p[1]+y)/2+6,t,{k,m:17});return (i===1?V([A,[A[0],y],F],{k:2,o:.6,r:false})+V([B,[B[0],y],F],{k:2,o:.6,r:false}):'')+V([A,B,D],{k:'none',d:3})+L(...D,...E,{s:1,k:GRIJS})+L(10,y,350,y,{k:VAK,d:4})+voet(A,'60',ROOD,-18)+voet(B,'30',GROEN,34)+voet(D,'40',BRUIN,18)+[F,Dd,E].map(p=>C(...p,5,{k:VAK})).join('')+T(F[0]-12,y-8,'F',{k:VAK})+T(Dd[0]-10,y+22,'D',{k:VAK})+T(E[0],y-10,'E',{k:VAK})+T(A[0]-10,A[1]+18,'A')+T(B[0]+8,B[1]-8,'B')+T(D[0]+14,D[1]+14,'C')+T(180,222,['','60/30','60/30 · 30/40 · 40/60','60/30 · 30/40 · 40/60 = 1'][i],{k:VAK,m:20});}}));
+
+  /* Negenpuntscirkel in groepjes van drie. */
+  const NP=[[50,196],[322,196],[146,24]],bij=uit.negen=(()=>{const [A,B,D]=NP,mi=(p,q)=>[(p[0]+q[0])/2,(p[1]+q[1])/2],vt=(p,a,b)=>{const u=[b[0]-a[0],b[1]-a[1]],t=((p[0]-a[0])*u[0]+(p[1]-a[1])*u[1])/(u[0]**2+u[1]**2);return [a[0]+u[0]*t,a[1]+u[1]*t];};
+    const H=[D[0],196-(D[0]-A[0])*(B[0]-D[0])/(196-D[1])],m=[mi(A,B),mi(B,D),mi(D,A)],x=(A[0]+B[0])/2,c=(D[0]-A[0])*(B[0]-D[0]),h=196-D[1],yM=(h*h-c)/(2*h),Mo=[x,196-yM],N=mi(H,Mo);return {H,N,m,v:[vt(A,B,D),vt(B,D,A),vt(D,A,B)],h:[mi(H,A),mi(H,B),mi(H,D)],r:Math.hypot(m[0][0]-N[0],m[0][1]-N[1])};})();
+  zet('cb-negen',maak({naam:'Negen punten in een driehoek verschijnen in groepjes van drie en blijken op één cirkel te liggen',hoog:236,scenes:[
+    ['Neem een driehoek. Zet een punt in het midden van elke zijde.',{f:1,c:0}],
+    ['Teken de drie hoogtelijnen. Zet een punt waar ze de zijden raken.',{f:2}],
+    ['De hoogtelijnen snijden elkaar in H. Zet punten halverwege H en elk hoekpunt.',{f:3}],
+    ['Trek nu een cirkel. Alle negen punten liggen erop.',{c:360}]],
+  teken:(q,i)=>V(NP,{k:'licht',d:3})+(i>=1?NP.map((p,j)=>L(...p,...bij.v[j],{k:GRIJS,s:1,d:2})).join(''):'')+(q.c>2?boog(...bij.N,bij.r,90,90+q.c,{k:VAK,d:4}):'')+bij.m.map(p=>C(...p,6,{k:VAK})).join('')+(i>=1?bij.v.map(p=>C(...p,6,{k:2})).join(''):'')+(i>=2?bij.h.map(p=>C(...p,6,{k:'#16233b'})).join('')+C(...bij.H,4,{k:0})+T(bij.H[0]+16,bij.H[1]+2,'H'):'')}));
+  return uit;
+})();
+
+const HULP={
+  'twee-hoeken':{
+    snap:`<p>Het verschil zit in de plek van het <b>hoekpunt</b>. Kijk eens naar de boog vanaf twee plekken.</p><div data-uh-anim="cb-pizza"></div><p>De letter in het midden vertelt waar de hoek zit: ∠APB heeft zijn punt bij P.</p>`,
+    voorkennis:[{naar:'vlakke-figuren.html',tekst:'Vlakke figuren',waarom:'Daar oefen je met hoeken in driehoeken en vierhoeken.'}]},
+  'helft':{
+    snap:`<p>Vergeet je steeds welke hoek de grote is? Denk aan een <b>televisie</b>. Zit je er dicht op, dan vult hij je hele beeld. Zit je ver weg, dan lijkt hij klein.</p><p>M ligt dichter bij de boog dan P. De hoek bij M is dus de grote: het dubbele.</p>`},
+  'zelfde-boog':{
+    snap:`<p>Denk aan een <b>voetballer</b> die naar het doel kijkt. Hoe breed ziet de speler het doel?</p><div data-uh-anim="cb-doel"></div><p>Elke omtrekshoek op dezelfde boog is de helft van dezelfde middelpuntshoek. Daarom zijn ze gelijk.</p>`,
+    meer:`<p>Zeelieden gebruikten dit vroeger. Zie je twee vuurtorens onder een bekende hoek, dan ligt je schip op een cirkel door die torens. Meet je nog een tweede hoek, naar een andere toren, dan krijg je een tweede cirkel. Waar de cirkels elkaar snijden, is je schip.</p>`},
+  'thales':{
+    snap:`<p>Dat de hoek <b>precies</b> recht is, zie je als je een kopie van de driehoek maakt.</p><div data-uh-anim="cb-thales"></div><p>Dit lukt voor elk punt P op de cirkel, behalve A en B zelf.</p>`,
+    voorkennis:[{naar:'pythagoraslab.html',tekst:'Stelling van Pythagoras',waarom:'Met de rechte hoek kun je zijden berekenen.'}]},
+  'koordenvierhoek':{
+    snap:`<p>Waarom samen <b>180°</b>? Kijk welke boog elke hoek ziet.</p><div data-uh-anim="cb-bogen"></div><p>De helft van de hele cirkel is 180°. Zo groot zijn de twee hoeken samen.</p>`,
+    meer:`<p>Een rechthoek is altijd een koordenvierhoek: overstaande hoeken zijn 90° en 90°. Een scheef parallellogram nooit. Daar zijn overstaande hoeken gelijk, dus samen alleen 180° als ze allebei 90° zijn.</p>`},
+  'raaklijn-koorde':{
+    snap:`<p>Zoek eerst de <b>stralen</b>. Kleur MA en MB. Je ziet dan een gelijkbenige driehoek.</p><ol><li>Raaklijn en straal: 90°. Dus ∠MAB = 90° − 50° = 40°.</li><li>MA = MB, dus ∠MBA is ook 40°.</li><li>Samen 180°, dus ∠AMB = 180° − 80° = 100°.</li></ol>`,
+    meer:`<p>De hoek tussen raaklijn en koorde is even groot als een <b>omtrekshoek</b> op dezelfde boog. Kijk maar.</p><div data-uh-anim="cb-schuif"></div><p>Hier: 50° bij de raaklijn, en ook 50° bij elk punt P op de andere boog.</p>`},
+  'congruent':{
+    snap:`<p>Knip de driehoeken in gedachten uit en leg ze <b>op elkaar</b>.</p><div data-uh-anim="cb-passen"></div><p>Passen ze precies, dan zijn alle drie de zijden en alle drie de hoeken gelijk.</p>`,
+    voorkennis:[{naar:'gelijkvormigheidslab.html',tekst:'Gelijkvormigheid',waarom:'Daar gaat het om dezelfde vorm in een andere grootte.'}]},
+  'kenmerken':{
+    snap:`<p>Bouw een driehoek van <b>latten</b>. Wanneer kan er niets meer bewegen?</p><div data-uh-anim="cb-latten"></div><p>Bij ZZZ heb je drie latten. Ook dan zit alles muurvast. Daarom zie je in bruggen en kranen zoveel driehoeken.</p>`,
+    meer:`<p>Waarom telt ZHH ook? Ken je twee hoeken, dan ken je de derde: samen zijn ze 180°. ZHH kun je dus altijd omzetten in HZH. En ZZR werkt door Pythagoras. Uit de schuine zijde en een andere zijde volgt de derde zijde, en dan heb je ZZZ.</p>`},
+  'niet-genoeg':{
+    snap:`<p>Bij HHH denk je aan een <b>foto</b> die je groter maakt. De vorm blijft precies hetzelfde.</p><div data-uh-anim="cb-foto"></div><p>Voor congruentie heb je dus altijd minstens één zijde nodig.</p>`,
+    voorkennis:[{naar:'sinusregel-cosinusregel.html',tekst:'Sinusregel en cosinusregel',waarom:'Daar zie je waarom ZZH soms twee driehoeken geeft.'}]},
+  'wat-is-bewijs':{
+    snap:`<p>Een bewijs is een <b>ketting van stappen</b>. Er mag er geen een missen.</p><div data-uh-anim="cb-domino"></div><p>Schrijf daarom achter elke stap het woord “want” en maak de zin af.</p>`},
+  'bewijs-helft':{
+    snap:`<p>De lastigste stap is de <b>buitenhoek</b>. Kijk eerst naar één helft van de tekening.</p><div data-uh-anim="cb-buiten"></div><p>Aan de andere kant van PQ gebeurt hetzelfde met β.</p>`,
+    meer:`<p>In dit bewijs ligt M binnen de hoek bij P. Er zijn nog twee gevallen. Ligt M <b>op</b> een been, dan heb je maar één driehoek nodig. Ligt M <b>buiten</b> de hoek, dan trek je de hoeken van elkaar af: 2β − 2α = 2 · (β − α). De uitkomst blijft de helft. Pas met alle drie de gevallen is het bewijs compleet.</p>`},
+  'bewijs-raak':{
+    snap:`<p>Je kunt de figuur <b>dubbelvouwen</b>. Dat geeft een idee, maar het is nog geen bewijs.</p><div data-uh-anim="cb-vouw"></div><p>Zijn de driehoeken congruent, dan zijn alle zijden die bij elkaar horen gelijk. Ook PA en PB.</p>`},
+  'zelf-beginnen':{
+    snap:`<p>Gebruik deze vragen bij elk bewijs.</p><ol><li>Wat is gegeven? Zet het in de tekening.</li><li>Wat moet ik bewijzen: gelijke zijden, een hoek, een rechte hoek?</li><li>Welke stelling gaat daarover?</li><li>Wat mist er nog om die stelling te gebruiken?</li></ol><p>Gaat het om gelijke zijden? Zoek dan twee congruente driehoeken.</p>`},
+  'ceva':{
+    snap:`<p>Beweeg punt S en let op de drie <b>verhoudingen</b>.</p><div data-uh-anim="cb-ceva"></div><p>Loop altijd rond in dezelfde richting. Anders draai je een verhouding om en klopt het niet.</p>`,
+    meer:`<p>Drie bekende gevallen volgen hier direct uit. Bij <b>zwaartelijnen</b> zijn alle verhoudingen 1, dus het product is 1. Ze gaan dus altijd door één punt. Ook voor bissectrices en hoogtelijnen kun je het zo bewijzen.</p>`},
+  'menelaos':{
+    snap:`<p>Waarom komt er weer <b>1</b> uit? Meet de afstand van elk hoekpunt tot de lijn.</p><div data-uh-anim="cb-hoogtes"></div><p>Elke afstand staat één keer boven en één keer onder de streep.</p>`},
+  'negenpunt':{
+    snap:`<p>Bouw de cirkel op in <b>drie rondes</b> van drie punten.</p><div data-uh-anim="cb-negen"></div><p>Bij een bijzondere driehoek vallen punten samen. Bij een gelijkzijdige driehoek zie je er nog zes.</p>`,
+    meer:`<p>Drie punten liggen altijd op één cirkel, als ze niet op een rechte lijn liggen. Een vierde punt meestal niet. Dat hier <b>negen</b> punten op één cirkel liggen, is dus heel bijzonder. Het middelpunt N ligt precies tussen H en het middelpunt M van de cirkel door de hoekpunten. Deze lijn heet de <b>lijn van Euler</b>.</p>`},
+  'fout-kant':{geen:'fout en goed staan naast elkaar; de twee bogen staan in de animatie bij De koordenvierhoek'},
+  'fout-meten':{geen:'fout en goed staan naast elkaar; het bewijs met de drie stralen oefen je bij Een bewijs opbouwen'},
+  'fout-cirkel':{geen:'fout en goed staan naast elkaar met dezelfde stelling'},
+  vervolg:[
+    {naar:'vectoren.html',tekst:'Vectoren en coördinaten',waarom:'Daar bereken je cirkels en raaklijnen met een vergelijking.'},
+    {naar:'gelijkvormigheidslab.html',tekst:'Gelijkvormigheid',waarom:'Ook gelijkvormige driehoeken gebruik je vaak in een bewijs.'}]
+};
+/* Cirkels en bewijzen: middelpunts- en omtrekshoek, koordenvierhoek, congruentie, bewijzen opbouwen, en extra: Ceva, Menelaos en de negenpuntscirkel. */
+const O=[0,0],RR=5,co=g=>pool(RR,g),TOL=.061,norm=g=>(g%360+360)%360;
+/* Een cirkel met middelpunt M. K krijgt er let(g, naam) bij: een letter net buiten de cirkel. */
+function kring(teken,alt,{M=true,ruim=1.25}={}){const w=RR+ruim;return meetvlak({x0:-w,x1:w,y0:-w,y1:w},K=>{K.let=(g,t,c='m-pt')=>K.punt(co(g),t,{dx:22*cos(g),dy:7-22*sin(g),c});return K.cirkel(O,RR)+teken(K)+(M?K.punt(O,'M',{dx:16,dy:20}):'');},{marge:14,alt});}
+const hoekIn=(K,p,a,b,t,o)=>K.hoek(co(p),a===null?O:co(a),b===null?O:co(b),t,o),lijnC=(K,a,b,c)=>K.lijn(co(a),co(b),c);
+const HL={c:'m-boog2',ct:'m-hoektxt2'};
+/* Boog AB met middelpuntshoek m, en een punt P aan de overkant. */
+function boogP(m){const s=rnd(0,35)*10,ruimte=Math.max(0,180-m/2-28);return {a:s-m/2,b:s+m/2,p:s+180+rnd(-Math.floor(ruimte*.6),Math.floor(ruimte*.6)),s,ruimte};}
+/* p en q minstens 28 graden uit elkaar op de grote boog */
+function tweeBoven(m){const s=rnd(0,35)*10,r=180-m/2-36;let p,q;do{p=rnd(-r,r);q=rnd(-r,r);}while(q-p<34);return {a:s-m/2,b:s+m/2,p:s+180+p,q:s+180+q,s};}
+
+/* ---------- 1. Middelpuntshoek en omtrekshoek ---------- */
+function vHelft(){
+  const o=2*0+rnd(20,75),m=2*o,{a,b,p}=boogP(m),soort=rnd(0,2);
+  const beeld=(tm,tp)=>kring(K=>(lijnC(K,a,p)+lijnC(K,b,p)+K.lijn(O,co(a),'m-lijn2')+K.lijn(O,co(b),'m-lijn2')+K.boog(O,RR,a,b,'m-fel')+K.hoek(O,co(a),co(b),tm,{r:34,...HL})+hoekIn(K,p,a,b,tp,{r:44})+K.let(a,'A')+K.let(b,'B')+K.let(p,'P')),'Cirkel met middelpuntshoek AMB en omtrekshoek APB op boog AB');
+  if(soort===2){const n=kies([3,4,5,6,8,9,10,12]),M=360/n,w=boogP(M);
+    return {tag:'deel van de cirkel',ask:`Boog AB is precies 1/${n} deel van de cirkel. P ligt op de rest van de cirkel.`,big:'Hoe groot zijn ∠AMB en ∠APB?',cap:['Van boog naar hoek','De hele cirkel is 360°.'],scene:fa=>kring(K=>lijnC(K,w.a,w.p)+lijnC(K,w.b,w.p)+K.lijn(O,co(w.a),'m-lijn2')+K.lijn(O,co(w.b),'m-lijn2')+K.boog(O,RR,w.a,w.b,'m-fel')+K.hoek(O,co(w.a),co(w.b),fa>0?graden(M):'',{r:34,...HL})+hoekIn(K,w.p,w.a,w.b,fa>1?graden(M/2):'',{r:44})+K.let(w.a,'A')+K.let(w.b,'B')+K.let(w.p,'P'),`Boog AB is 1/${n} van de cirkel`),
+      steps:[{t:'De middelpuntshoek',type:'getal',hint:`De hoeken rond M zijn samen 360°. Neem 1/${n} deel.`,velden:[{l:'∠AMB',a:M,e:'°'}],tip:`360° : ${n}`,uit:`∠AMB = 360° : ${n} = ${graden(M)}`},{t:'De omtrekshoek',type:'getal',hint:'Een omtrekshoek is half zo groot als de middelpuntshoek op dezelfde boog.',velden:[{l:'∠APB',a:M/2,e:'°'}],diag:[[M,'Dit is de middelpuntshoek. Neem de helft.'],[2*M,'Neem de helft, niet het dubbele.']],tip:`${graden(M)} : 2`,uit:`∠APB = ${graden(M)} : 2 = ${graden(M/2)}`}],res:`∠AMB = ${graden(M)}, ∠APB = ${graden(M/2)}`};}
+  const [geg,x,nG,nX]=soort?[m,o,'∠AMB','∠APB']:[o,m,'∠APB','∠AMB'];
+  return {tag:soort?'omtrekshoek':'middelpuntshoek',ask:`A, B en P liggen op een cirkel met middelpunt M. ${nG} = ${geg}°.`,big:`Bereken ${nX}.`,cap:['Dezelfde boog','Beide hoeken staan op boog AB.'],scene:fa=>beeld(soort||fa?`${m}°`:'?',!soort||fa?`${o}°`:'?'),
+    steps:[{t:'Welke hoek is het grootst?',tussen:true,type:'keuze',hint:'De ene hoek heeft zijn punt in M, de andere op de cirkel. Wie staat dichter bij de boog?',opts:[{t:'∠AMB, die is 2 keer zo groot',ok:true},{t:'∠APB, die is 2 keer zo groot',f:'P ligt verder van de boog. Vanaf daar lijkt de boog kleiner.'},{t:'ze zijn even groot',f:'Hun hoekpunten liggen niet op dezelfde plek: M is het middelpunt en P ligt op de cirkel.'}],uit:'∠AMB = 2 · ∠APB'},
+      {t:`Bereken ${nX}`,type:'getal',hint:soort?'De omtrekshoek is de helft van de middelpuntshoek.':'De middelpuntshoek is het dubbele van de omtrekshoek.',velden:[{l:nX,a:x,e:'°'}],diag:[[soort?2*geg:geg/2,'Precies andersom. De middelpuntshoek is de grote.'],[180-geg,'Deze hoeken zijn samen geen 180°.'],[geg,'De hoeken zijn niet even groot.']],tip:soort?`${geg}° : 2`:`2 · ${geg}°`,uit:`${nX} = ${soort?`${geg}° : 2`:`2 · ${geg}°`} = ${x}°`}],res:`${nX} = ${x}°`};
+}
+/* ---------- 2. Zelfde boog ---------- */
+function vBoog(){
+  const o=rnd(25,65),{a,b,p,q,s}=tweeBoven(2*o),over=Math.random()<.45,r=over?s+rnd(-Math.floor(o*.4),Math.floor(o*.4)):q,x=over?180-o:o;
+  return {tag:over?'andere kant van de koorde':'zelfde boog',ask:`A, B, P en Q liggen op een cirkel. ∠APB = ${o}°.`,big:'Bereken ∠AQB.',cap:['Omtrekshoeken','Let op: aan welke kant van koorde AB liggen P en Q?'],scene:fa=>kring(K=>lijnC(K,a,b)+lijnC(K,a,p)+lijnC(K,b,p)+lijnC(K,a,r,'m-lijn2')+lijnC(K,b,r,'m-lijn2')+hoekIn(K,p,a,b,`${o}°`,{r:42})+hoekIn(K,r,a,b,fa>1?`${x}°`:'?',{r:over?26:42,...HL})+K.let(a,'A')+K.let(b,'B')+K.let(p,'P')+K.let(r,'Q','m-pt2'),'Twee omtrekshoeken bij koorde AB'),
+    steps:[{t:'Waar liggen P en Q?',type:'keuze',hint:'Koorde AB verdeelt de cirkel in twee stukken.',opts:[{t:'aan dezelfde kant van AB',ok:!over,f:'Q ligt aan de andere kant van AB dan P.'},{t:'elk aan een andere kant van AB',ok:over,f:'P en Q liggen allebei aan dezelfde kant van AB.'}],uit:over?'De hoeken staan op verschillende bogen. Samen vormen die de hele cirkel.':'De hoeken staan op dezelfde boog.'},
+      {t:'Bereken ∠AQB',type:'getal',hint:over?'De twee bogen zijn samen 360°. De omtrekshoeken zijn elk de helft. Samen zijn ze dus 180°.':'Omtrekshoeken op dezelfde boog zijn even groot.',velden:[{l:'∠AQB',a:x,e:'°'}],diag:[[180-x,over?'P en Q liggen aan verschillende kanten van AB. De hoeken zijn dan samen 180°.':'P en Q liggen aan dezelfde kant. De hoeken zijn dan even groot.'],[2*o,'Q ligt op de cirkel, niet in het middelpunt.']],tip:over?`180° − ${o}°`:'dezelfde boog',uit:over?`∠AQB = 180° − ${o}° = ${x}°`:`∠AQB = ∠APB = ${o}°`}],res:`∠AQB = ${x}°`};
+}
+/* ---------- 3. Halve cirkel ---------- */
+function vThales(){
+  const s=rnd(0,35)*10,al=rnd(20,70),p=s+180-2*al,a=s+180,b=s; // ∠PAB = al
+  if(Math.random()<.55){const be=90-al;return {tag:'halve cirkel',ask:`AB is een middellijn. P ligt op de cirkel. ∠PAB = ${al}°.`,big:'Bereken ∠PBA.',cap:['Stelling van Thales','Een omtrekshoek op een middellijn is altijd recht.'],scene:fa=>kring(K=>lijnC(K,a,b)+lijnC(K,a,p)+lijnC(K,b,p)+hoekIn(K,a,b,p,`${al}°`,{r:46})+hoekIn(K,b,a,p,fa>1?`${be}°`:'?',{r:46,...HL})+(fa?K.recht(co(p),co(a),co(b)):'')+K.let(a,'A')+K.let(b,'B')+K.let(p,'P'),'Driehoek ABP op middellijn AB'),
+    steps:[{t:'Hoe groot is ∠APB?',type:'getal',hint:'AB gaat door M. De middelpuntshoek AMB is dus 180°. De omtrekshoek is de helft.',velden:[{l:'∠APB',a:90,e:'°'}],diag:[[180,'Dat is de middelpuntshoek. Neem de helft.'],[al,'Dit is de hoek bij A.']],tip:'180° : 2',uit:'∠APB = 180° : 2 = 90°'},{t:'Bereken ∠PBA',type:'getal',hint:'De drie hoeken van driehoek ABP zijn samen 180°.',velden:[{l:'∠PBA',a:be,e:'°'}],diag:[[180-al,'Trek ook nog de rechte hoek eraf.'],[2*al,'P ligt op de cirkel. Gebruik de hoekensom van driehoek ABP.']],tip:`180° − 90° − ${al}°`,uit:`∠PBA = 180° − 90° − ${al}° = ${be}°`}],res:`∠PBA = ${be}°`};}
+  const [x,y,z]=kies([[6,8,10],[5,12,13],[8,15,17],[9,12,15],[12,16,20],[7,24,25],[4,7,0],[5,9,0],[6,7,0]]),d=z||Math.sqrt(x*x+y*y),g=atan2(y,x),pp=s+180-2*g; // PA = x, PB = y
+  const dt=z?String(z):`√${x*x+y*y}`;
+  return {tag:'middellijn zoeken',ask:`P ligt op de cirkel met middellijn AB. PA = ${x} en PB = ${y}.`,big:'Bereken de straal van de cirkel.'+(z?'':' Rond af op één decimaal.'),cap:['Stelling van Thales','Weet je dat AB een middellijn is? Dan ken je ∠APB.'],scene:fa=>kring(K=>lijnC(K,a,b,'m-lijn2')+lijnC(K,a,pp)+lijnC(K,b,pp)+(fa?K.recht(co(pp),co(a),co(b)):'')+K.zijde(co(a),co(pp),String(x),{weg:plus(co(a),co(pp))})+K.zijde(co(b),co(pp),String(y),{weg:plus(co(b),co(pp))})+K.zijde(co(a),co(b),fa>1?(z?dt:`≈ ${rondaf(d)}`):'?',{weg:co(pp),c:'m-hoektxt2',af:30})+K.let(a,'A')+K.let(b,'B')+K.let(pp,'P'),'Driehoek ABP op middellijn AB',{M:false}),
+    steps:[{t:'Wat weet je over ∠APB?',tussen:true,type:'keuze',hint:'AB gaat door het middelpunt.',opts:[{t:'∠APB = 90°',ok:true},{t:'∠APB = 180°',f:'Dat is de middelpuntshoek AMB. De omtrekshoek is de helft.'},{t:'niets',f:'AB is een middellijn. Dan is de omtrekshoek altijd recht.'}],uit:'∠APB = 90° (Thales)'},
+      {t:'De middellijn AB',type:'getal',hint:`De hoek bij P is recht. Gebruik Pythagoras met ${x} en ${y}.`,velden:[{l:'AB',a:d,tol:TOL,toon:rondaf(d)}],diag:[[x+y,'Tel de kwadraten op, niet de zijden.',.01]],tip:`√(${x}² + ${y}²)`,uit:`AB = √(${x}² + ${y}²) ${z?`= ${z}`:`≈ ${rondaf(d)}`}`},{t:'De straal',type:'getal',hint:'De straal is de helft van de middellijn.',velden:[{l:'straal',a:d/2,tol:TOL,toon:rondaf(d/2)}],diag:[[d,'Dit is de middellijn. Neem de helft.',TOL]],tip:`${dt} : 2`,uit:`straal = ${dt} : 2 ${Number.isInteger(d*2)?`= ${nl(d/2)}`:`≈ ${rondaf(d/2)}`}`}],res:`straal ${Number.isInteger(d*2)?'=':'≈'} ${rondaf(d/2)}`};
+}
+/* ---------- 4. Koordenvierhoek ---------- */
+const vierhoek=(gs,namen,ts,alt,kl=[])=>kring(K=>K.vorm(gs.map(co),'m-vlak')+gs.map((g,i)=>ts[i]?hoekIn(K,g,gs[(i+3)%4],gs[(i+1)%4],ts[i],{r:28,...(kl[i]?HL:{})}):'').join('')+gs.map((g,i)=>K.let(g,namen[i])).join(''),alt,{M:false});
+function bogen(){let b;do b=Array.from({length:4},()=>rnd(23,75)*2);while(b.reduce((x,y)=>x+y)!==360);const s=rnd(0,35)*10,g=[s,s+b[0],s+b[0]+b[1],s+b[0]+b[1]+b[2]];return {g,h:[(b[1]+b[2])/2,(b[2]+b[3])/2,(b[3]+b[0])/2,(b[0]+b[1])/2]};}
+function vKoorden(){
+  const L=kies([['A','B','C','D'],['K','L','M','N'],['P','Q','R','S']]);
+  if(Math.random()<.6){const {g,h}=bogen();return {tag:'koordenvierhoek',ask:`${L.join('')} is een koordenvierhoek. ∠${L[0]} = ${h[0]}° en ∠${L[1]} = ${h[1]}°.`,big:`Bereken ∠${L[2]} en ∠${L[3]}.`,cap:['Koordenvierhoek','Alle vier de hoekpunten liggen op één cirkel.'],scene:fa=>vierhoek(g,L,[`${h[0]}°`,`${h[1]}°`,fa?`${h[2]}°`:'?',fa?`${h[3]}°`:'?'],'Vierhoek met vier hoekpunten op de cirkel',[0,1,0,1]),
+    steps:[{t:'De twee andere hoeken',type:'getal',hint:`Overstaande hoeken zijn samen 180°. ∠${L[2]} ligt tegenover ∠${L[0]}. ∠${L[3]} ligt tegenover ∠${L[1]}.`,velden:[{l:`∠${L[2]}`,a:h[2],e:'°'},{l:`∠${L[3]}`,a:h[3],e:'°'}],diagFn:w=>w[0]===h[3]&&w[1]===h[2]&&h[2]!==h[3]?'Je hebt de hoeken naast elkaar genomen. Kijk naar de hoek ertegenover.':w[0]===h[0]&&w[1]===h[1]?'Overstaande hoeken zijn samen 180°, niet even groot.':'',tip:`180° − ${h[0]}° en 180° − ${h[1]}°`,uit:`∠${L[2]} = 180° − ${h[0]}° = ${h[2]}° en ∠${L[3]} = 180° − ${h[1]}° = ${h[3]}°`}],res:`∠${L[2]} = ${h[2]}°, ∠${L[3]} = ${h[3]}°`};}
+  const wel=Math.random()<.5;let h;if(wel)h=bogen().h;else do{h=[rnd(60,125),rnd(60,125),rnd(60,125)];h.push(360-h[0]-h[1]-h[2]);}while(h[3]<55||h[3]>130||Math.abs(h[0]+h[2]-180)<8);
+  const s=h[0]+h[2];return {tag:'wel of niet op een cirkel?',ask:`Van vierhoek ${L.join('')} weet je: ∠${L[0]} = ${h[0]}°, ∠${L[1]} = ${h[1]}° en ∠${L[2]} = ${h[2]}°.`,big:'Past er een cirkel door alle vier de hoekpunten?',cap:['De omgekeerde stelling','Zijn twee overstaande hoeken samen 180°? Dan is het een koordenvierhoek.'],scene:()=>foutloosSchema(L,h),
+    steps:[{t:'Tel de overstaande hoeken op',type:'getal',hint:`Tegenover ∠${L[0]} ligt ∠${L[2]}.`,velden:[{l:`∠${L[0]} + ∠${L[2]}`,a:s,e:'°'}],diag:[[h[0]+h[1],`∠${L[0]} en ∠${L[1]} liggen naast elkaar. Neem de hoek ertegenover.`]],tip:`${h[0]}° + ${h[2]}°`,uit:`∠${L[0]} + ∠${L[2]} = ${s}°`},{t:'Past er een cirkel?',type:'keuze',hint:'Vergelijk met 180°.',opts:[{t:'ja',ok:wel,f:`${s}° is geen 180°.`},{t:'nee',ok:!wel,f:'De overstaande hoeken zijn samen precies 180°. Dan past er een cirkel.'}],uit:wel?'Samen 180°: het is een koordenvierhoek.':`${s}° is geen 180°. Het is geen koordenvierhoek.`}],res:wel?'ja, een koordenvierhoek':'nee, geen koordenvierhoek'};
+}
+/* Schets van een vierhoek met de echte hoeken, zonder cirkel. */
+function foutloosSchema(L,h){const A=[0,0],B=[6,0],rB=180-h[1];let best=null;for(let q=1.2;q<12;q+=.05){const D=pool(q,h[0]),r=h[0]+h[3]-180; /* richting DC */const u=pool(1,-(180-h[3]-h[0])),v=pool(1,rB),w=min(B,D),det=u[0]*-v[1]+v[0]*u[1];if(Math.abs(det)<.05)continue;const t=(w[0]*-v[1]+v[0]*w[1])/det,z=(u[0]*w[1]-u[1]*w[0])/det;if(t>1&&z>1){const f=Math.abs(t-6)+Math.abs(z-q);if(!best||f<best.f)best={f,D,C:plus(D,maal(t,u))};}}
+  const P=best?[A,B,best.C,best.D]:[A,B,[6,5],[0,5]],m=maal(.25,P.reduce(plus));return meetvlak(P,K=>K.vorm(P)+P.map((p,i)=>K.hoek(p,P[(i+3)%4],P[(i+1)%4],i<3?`${h[i]}°`:'',{r:30,...(i%2?HL:{})})).join('')+P.map((p,i)=>{const u=min(p,m),l=lengte(u);return K.punt(p,L[i],{dx:24*u[0]/l,dy:7-24*u[1]/l});}).join(''),{alt:`Vierhoek ${L.join('')} met drie gegeven hoeken`,marge:70});}
+/* ---------- 5. Stralen en raaklijnen ---------- */
+function vStraal(){
+  const al=rnd(18,62),m=180-2*al,{a,b,p,s}=boogP(m),raak=Math.random()<.5;
+  if(raak){const o=rnd(25,65),w=boogP(2*o),ra=co(w.a),dir=pool(1,w.a+90),be=90-o; // raaklijn in A, hoek met koorde AB is o
+    return {tag:'raaklijn en koorde',ask:`Lijn k raakt de cirkel in A. De hoek tussen k en koorde AB is ${o}°.`,big:'Bereken ∠MAB en ∠AMB.',cap:['Raaklijn','Een raaklijn staat loodrecht op de straal naar het raakpunt.'],scene:fa=>kring(K=>K.lijn(plus(ra,maal(-4.2,dir)),plus(ra,maal(4.2,dir)),'m-kromme2')+K.lijn(O,ra)+K.lijn(O,co(w.b))+lijnC(K,w.a,w.b,'m-lijn2')+K.hoek(ra,plus(ra,dir),co(w.b),`${o}°`,{r:40,...HL})+(fa?K.recht(ra,O,plus(ra,maal(-1,dir))):'')+K.hoek(ra,O,co(w.b),fa>0?`${be}°`:'?',{r:58})+K.hoek(O,ra,co(w.b),fa>1?`${2*o}°`:'?',{r:34})+K.let(w.a,'A')+K.let(w.b,'B')+K.tekst(plus(ra,maal(-3.6,dir)),'k',{dx:18*cos(w.a),dy:-18*sin(w.a)+6}),'Raaklijn k in A en koorde AB',{ruim:1.6}),
+      steps:[{t:'Bereken ∠MAB',type:'getal',hint:'MA staat loodrecht op k. De hoek tussen k en AB en de hoek MAB zijn dus samen 90°.',velden:[{l:'∠MAB',a:be,e:'°'}],diag:[[180-o,'De straal staat loodrecht op de raaklijn: reken met 90°.'],[o,'Dit is de hoek tussen k en AB.']],tip:`90° − ${o}°`,uit:`∠MAB = 90° − ${o}° = ${be}°`},{t:'Bereken ∠AMB',type:'getal',hint:'MA = MB. Driehoek MAB is dus gelijkbenig: de hoeken bij A en B zijn even groot.',velden:[{l:'∠AMB',a:2*o,e:'°'}],diag:[[180-be,'Trek ook de hoek bij B eraf.'],[be,'De hoeken bij A en B zijn gelijk, niet die bij M.']],tip:`180° − 2 · ${be}°`,uit:`∠AMB = 180° − 2 · ${be}° = ${2*o}°`}],res:`∠MAB = ${be}°, ∠AMB = ${2*o}°`};}
+  return {tag:'stralen',ask:`A, B en P liggen op een cirkel met middelpunt M. ∠MAB = ${al}°.`,big:'Bereken ∠APB.',cap:['Stralen zijn gelijk','MA = MB. Zo ontstaat een gelijkbenige driehoek.'],scene:fa=>kring(K=>K.vorm([O,co(a),co(b)],'m-vlak3')+K.lijn(O,co(a),'m-lijn2')+K.lijn(O,co(b),'m-lijn2')+lijnC(K,a,b)+lijnC(K,a,p)+lijnC(K,b,p)+hoekIn(K,a,null,b,`${al}°`,{r:46,...HL})+(fa?K.hoek(O,co(a),co(b),`${m}°`,{r:30,...HL}):'')+hoekIn(K,p,a,b,fa>1?`${m/2}°`:'?',{r:42})+K.let(a,'A')+K.let(b,'B')+K.let(p,'P'),'Driehoek MAB met twee stralen, en omtrekshoek APB'),
+    steps:[{t:'Bereken ∠AMB',type:'getal',hint:'MA en MB zijn stralen, dus even lang. ∠MBA is dan ook even groot als ∠MAB.',velden:[{l:'∠AMB',a:m,e:'°'}],diag:[[180-al,'Trek de hoek bij B er ook af.'],[2*al,'Dit zijn de twee basishoeken samen. Trek ze af van 180°.']],tip:`180° − 2 · ${al}°`,uit:`∠AMB = 180° − 2 · ${al}° = ${m}°`},{t:'Bereken ∠APB',type:'getal',hint:'∠APB is een omtrekshoek op dezelfde boog als ∠AMB.',velden:[{l:'∠APB',a:m/2,e:'°'}],diag:[[2*m,'Neem de helft, niet het dubbele.'],[al,'Dit is ∠MAB.']],tip:`${m}° : 2`,uit:`∠APB = ${m}° : 2 = ${nl(m/2)}°`}],res:`∠APB = ${nl(m/2)}°`};
+}
+/* ---------- 6. Congruentie ---------- */
+/* Driehoek met hoeken bij hoekpunt 0, 1 en 2; zijde i ligt tegenover hoekpunt i. */
+const KENMERK={
+  ZZZ:{z:[0,1,2],h:[],u:'Drie zijden zijn gelijk.'},ZHZ:{z:[2,0],h:[1],u:'Twee zijden en de hoek ertussen zijn gelijk.'},HZH:{z:[2],h:[0,1],u:'Een zijde en de twee hoeken aan die zijde zijn gelijk.'},
+  ZHH:{z:[2],h:[0,2],u:'Een zijde, een hoek aan die zijde en de hoek ertegenover zijn gelijk.'},ZZR:{z:[1,2],h:[1],r:true,u:'Een rechte hoek, de schuine zijde en nog een zijde zijn gelijk.'},
+  ZZH:{z:[2,0],h:[0],nee:true,u:'De hoek ligt niet tussen de twee zijden. Er passen soms twee driehoeken.'},HHH:{z:[],h:[0,1,2],nee:true,u:'Gelijke hoeken geven dezelfde vorm, maar niet dezelfde grootte.'}};
+function tweeling(k,schaal=1,spiegel=rnd(0,1)){const K_=KENMERK[k];let h;do{h=K_.r?[rnd(30,60),90]:[rnd(38,80),rnd(38,100)];h.push(180-h[0]-h[1]);}while(h[2]<30||(!K_.r&&h.some(x=>Math.abs(x-90)<8))||Math.abs(h[0]-h[1])<8||Math.abs(h[1]-h[2])<8||Math.abs(h[0]-h[2])<8||(k==='ZZH'&&h[2]<h[0]+12));
+  const z=h.map(x=>sin(x)),g=Math.max(...z),q=z.map(x=>4.4*x/g),P=[[0,0],[q[2],0],pool(q[1],h[0])],c=maal(1/3,P.reduce(plus)),zet=(ps,dr,sp,m,f)=>ps.map(p=>{let u=maal(f,min(p,c));if(sp)u=[-u[0],u[1]];return plus(draaiP(u,dr),m);});
+  return {h,P:zet(P,rnd(-3,3)*10,0,[-3,0],1),Q:zet(P,rnd(3,15)*20,spiegel,[3,0],schaal)};}
+function merk(K,P,def,L){const m=maal(1/3,P.reduce(plus)),o=def;return K.vorm(P)+o.h.map((i,n)=>o.r&&i===1?K.recht(P[1],P[0],P[2],16):K.hoek(P[i],P[(i+1)%3],P[(i+2)%3],'',{r:24+n*0,...(n?HL:{})})+(n===1?K.hoek(P[i],P[(i+1)%3],P[(i+2)%3],'',{r:31,vul:false,...HL}):n===2?[31,38].map(r=>K.hoek(P[i],P[(i+1)%3],P[(i+2)%3],'',{r,vul:false,...HL})).join(''):'')).join('')
+    +o.z.map((i,n)=>{const a=P[(i+1)%3],b=P[(i+2)%3],q=midden(a,b),u=maal(1/lengte(min(b,a)),min(b,a)),v=[-u[1],u[0]],e=9/K.s;return Array.from({length:n+1},(_,j)=>{const c=plus(q,maal((j-n/2)*7/K.s,u));return K.lijn(plus(c,maal(e,v)),plus(c,maal(-e,v)),'m-streep');}).join('');}).join('')
+    +P.map((p,i)=>{const u=min(p,m),l=lengte(u);return K.tekst(p,L[i],{dx:20*u[0]/l,dy:7-20*u[1]/l,c:'m-letter'});}).join('');}
+const zN=(L,i)=>[L[(i+1)%3],L[(i+2)%3]].sort().join(''),zP=(L,i)=>L[(i+1)%3]+L[(i+2)%3];
+const congB=(T,def,L1,L2,alt)=>meetvlak([[-6.3,-3.6],[6.3,3.6]],K=>merk(K,T.P,def,L1)+merk(K,T.Q,def,L2),{marge:20,alt});
+function vCongruent(){
+  const k=kies(['ZZZ','ZHZ','HZH','ZHH','ZZR','ZZH','HHH']),def=KENMERK[k],T=tweeling(k,k==='HHH'?.7:1),L1=hussel(['A','B','C']),L2=hussel(kies([['D','E','F'],['K','L','M'],['P','Q','R']])),h=i=>`∠${L1[i]} = ∠${L2[i]}`;
+  const geg=[...def.z.map(i=>`${zP(L1,i)} = ${zP(L2,i)}`),...def.h.map(i=>def.r?`${h(i)} = 90°`:h(i))],n1=[...L1].sort().join(''),ord=[...L1].sort().map(x=>L2[L1.indexOf(x)]).join('');
+  const goed=def.nee?'niet genoeg':k,and=hussel(['ZZZ','ZHZ','HZH','ZHH','ZZR'].filter(x=>x!==goed&&!(k==='ZZR'&&x==='ZHZ'))).slice(0,def.nee?3:2),opts=[...hussel([...(def.nee?[]:[k]),...and]),'niet genoeg'];
+  const steps=[{t:'Zijn de driehoeken zeker congruent?',type:'keuze',hint:'Tel de gelijke zijden (Z) en hoeken (H). Kijk dan of de hoek tussen de zijden ligt, of de zijde tussen de hoeken. R is een rechte hoek.',opts:opts.map(t=>({t:t==='niet genoeg'?'nee, dit is niet genoeg':`ja: ${t}`,ok:t===goed,f:def.u+(def.nee?'':` Dat is ${k}.`)})),uit:def.nee?`Niet genoeg. ${def.u}`:`${k}: ${def.u.charAt(0).toLowerCase()+def.u.slice(1)}`}];
+  if(!def.nee){const over=[0,1,2].filter(i=>!def.z.includes(i)),i=over.length?kies(over):-1,j=rnd(0,2);steps.push(i>=0?{t:`Welke zijde is even lang als ${zN(L1,i)}?`,type:'keuze',hint:'Zoek bij elk hoekpunt het hoekpunt dat erbij hoort.',opts:hussel([0,1,2]).map(x=>({t:zN(L2,x),ok:x===i,f:`${L1[(i+1)%3]} hoort bij ${L2[(i+1)%3]}, en ${L1[(i+2)%3]} hoort bij ${L2[(i+2)%3]}.`})),uit:`${zN(L1,i)} = ${zP(L2,i)}`}
+    :{t:`Welke hoek is even groot als ∠${L1[j]}?`,type:'keuze',hint:'Kijk welke zijde tegenover de hoek ligt.',opts:hussel([0,1,2]).map(x=>({t:`∠${L2[x]}`,ok:x===j,f:`Tegenover ∠${L1[j]} ligt ${zP(L1,j)}. Die is gelijk aan ${zP(L2,j)}.`})),uit:`∠${L1[j]} = ∠${L2[j]}`});}
+  return {tag:'congruentie',ask:`Van twee driehoeken weet je: ${geg.slice(0,-1).join(', ')}${geg.length>1?' en ':''}${geg.at(-1)}.`,big:`Zijn driehoek ${n1} en driehoek ${ord} congruent?`,cap:['Congruent','Congruent betekent: precies dezelfde vorm en dezelfde grootte. Gelijke delen hebben hetzelfde teken.'],scene:()=>congB(T,def,L1,L2,`Twee driehoeken met gelijke delen: ${geg.join(', ')}`),steps,res:def.nee?'niet genoeg gegevens':`congruent, ${k}`};
+}
+/* ---------- 7. Redenen ---------- */
+const letterP=(K,P,L)=>{const m=maal(1/P.length,P.reduce(plus));return P.map((p,i)=>{const u=min(p,m),l=lengte(u)||1;return K.punt(p,L[i],{dx:22*u[0]/l,dy:7-22*u[1]/l});}).join('');};
+const vlakje=(P,f,alt,marge=60)=>meetvlak(P,f,{alt,marge});
+const REDEN=[
+  ()=>{const {a,b,p,q}=tweeBoven(80);return ['A, B, P en Q liggen op een cirkel.','∠APB = ∠AQB',K=>kring(K=>lijnC(K,a,p)+lijnC(K,b,p)+lijnC(K,a,q,'m-lijn2')+lijnC(K,b,q,'m-lijn2')+hoekIn(K,p,a,b,'',{r:40})+hoekIn(K,q,a,b,'',{r:40,...HL})+K.let(a,'A')+K.let(b,'B')+K.let(p,'P')+K.let(q,'Q'),'Twee omtrekshoeken op boog AB'),'omtrekshoeken op dezelfde boog',['overstaande hoeken','Bij overstaande hoeken liggen de hoekpunten op dezelfde plek. P en Q zijn verschillende punten.'],['hoeken in een gelijkbenige driehoek','De twee hoeken zitten niet in dezelfde driehoek.']];},
+  ()=>{const s=rnd(0,11)*30,p=s+rnd(60,120);return ['AB is een middellijn en P ligt op de cirkel.','∠APB = 90°',()=>kring(K=>lijnC(K,s+180,s)+lijnC(K,s+180,p)+lijnC(K,s,p)+K.recht(co(p),co(s),co(s+180))+K.let(s+180,'A')+K.let(s,'B')+K.let(p,'P'),'Driehoek op een middellijn'),'de stelling van Thales',['raaklijn staat loodrecht op straal','Er is hier geen raaklijn getekend.'],['de stelling van Pythagoras','Pythagoras gaat over zijden. Hij vertelt niet dat deze hoek recht is.']];},
+  ()=>{const {a,b}=boogP(kies([70,90,110,130]));return ['A en B liggen op een cirkel met middelpunt M.','MA = MB',()=>kring(K=>K.lijn(O,co(a),'m-lijn2')+K.lijn(O,co(b),'m-lijn2')+lijnC(K,a,b)+K.let(a,'A')+K.let(b,'B'),'Twee stralen en een koorde'),'stralen van dezelfde cirkel',['driehoek MAB is gelijkzijdig','Dan zou AB ook even lang zijn. Dat is niet gegeven.'],['raaklijnstukken uit één punt','MA en MB raken de cirkel niet. Ze lopen naar het middelpunt.']];},
+  ()=>{const {g}=bogen();return ['A, B, C en D liggen op een cirkel, in deze volgorde.','∠A + ∠C = 180°',()=>vierhoek(g,['A','B','C','D'],['','','',''],'Koordenvierhoek ABCD'),'overstaande hoeken in een koordenvierhoek',['hoekensom van een driehoek','∠A en ∠C zitten niet in één driehoek.'],['een gestrekte hoek','∠A en ∠C liggen niet naast elkaar op een rechte lijn.']];},
+  ()=>{const g=rnd(0,11)*30,A=co(g),d=pool(1,g+90);return ['Lijn k raakt de cirkel in A.','MA staat loodrecht op k',()=>kring(K=>K.lijn(plus(A,maal(-4,d)),plus(A,maal(4,d)),'m-kromme2')+K.lijn(O,A)+K.recht(A,O,plus(A,d))+K.let(g,'A')+K.tekst(plus(A,maal(3.4,d)),'k',{dx:18*cos(g),dy:6-18*sin(g)}),'Raaklijn in A',{ruim:1.6}),'raaklijn staat loodrecht op de straal naar het raakpunt',['de stelling van Thales','Thales gaat over een punt op de cirkel en een middellijn.'],['de hoogtelijn in een driehoek','Er is hier geen driehoek.']];},
+  ()=>{const h=rnd(35,65);return ['In driehoek ABC is AC = BC.','∠A = ∠B',()=>{const P=[[-3,0],[3,0],[0,3*tan(h)]];return vlakje(P,K=>K.vorm(P)+K.hoek(P[0],P[1],P[2],'')+K.hoek(P[1],P[0],P[2],'')+letterP(K,P,'ABC'),'Gelijkbenige driehoek ABC');},'basishoeken van een gelijkbenige driehoek',['overstaande hoeken','Overstaande hoeken ontstaan als twee lijnen elkaar snijden.'],['hoekensom van een driehoek','De hoekensom geeft alleen dat de drie hoeken samen 180° zijn.']];},
+  ()=>{const g=rnd(35,70);return ['Lijn k is evenwijdig met lijn m. Lijn AB snijdt ze allebei.','∠A = ∠B',()=>{const A=[0,2],B=plus(A,pool(-4/sin(g),g));return meetvlak([[-5,-3],[5,3]],K=>K.lijn([-5,2],[5,2])+K.lijn([-5,-2],[5,-2])+K.lijn(plus(A,pool(1.2,g)),plus(B,pool(-1.2,g)),'m-lijn2')+K.hoek(A,[-5,2],B,'')+K.hoek(B,[5,-2],A,'')+K.punt(A,'A',{dx:18,dy:26})+K.punt(B,'B',{dx:-18,dy:-14})+K.tekst([4.7,2],'k',{dy:-10})+K.tekst([4.7,-2],'m',{dy:26}),{alt:'Twee evenwijdige lijnen met een snijlijn',marge:40});},'Z-hoeken bij evenwijdige lijnen',['basishoeken van een gelijkbenige driehoek','Er is hier geen driehoek.'],['overstaande hoeken','De hoeken liggen bij twee verschillende punten.']];},
+  ()=>{const g=rnd(30,75);return ['Twee lijnen snijden elkaar in S.','∠ASB = ∠CSD',()=>{const w=rnd(0,5)*10,p=[w,w+g,w+180,w+180+g].map(x=>pool(4,x));return meetvlak([[-4,-4],[4,4]],K=>K.lijn(p[0],p[2])+K.lijn(p[1],p[3])+K.hoek(O,p[0],p[1],'')+K.hoek(O,p[2],p[3],'')+letterP(K,p,'ABCD')+K.punt(O,'S',{dx:0,dy:32}),{alt:'Twee snijdende lijnen',marge:46});},'overstaande hoeken',['Z-hoeken bij evenwijdige lijnen','De lijnen snijden elkaar. Ze zijn dus niet evenwijdig.'],['omtrekshoeken op dezelfde boog','Er is hier geen cirkel, en S is een snijpunt.']];},
+  ()=>{const m=kies([60,80,100,130]),{a,b,p}=boogP(m);return ['A, B en P liggen op een cirkel met middelpunt M.','∠AMB = 2 · ∠APB',()=>kring(K=>lijnC(K,a,p)+lijnC(K,b,p)+K.lijn(O,co(a),'m-lijn2')+K.lijn(O,co(b),'m-lijn2')+K.hoek(O,co(a),co(b),'',{r:30,...HL})+hoekIn(K,p,a,b,'',{r:40})+K.let(a,'A')+K.let(b,'B')+K.let(p,'P'),'Middelpuntshoek en omtrekshoek'),'middelpuntshoek en omtrekshoek op dezelfde boog',['omtrekshoeken op dezelfde boog','Omtrekshoeken zijn even groot. Hier ligt M in het middelpunt.'],['buitenhoek van driehoek ABP','M ligt niet op een zijde van driehoek ABP.']];}];
+function vReden(){const [geg,claim,sc,goed,...fout]=kies(REDEN)(),beeld=sc();return {tag:'reden zoeken',ask:geg,big:`Waarom geldt ${claim}?`,cap:['Elke stap heeft een reden','Kies de stelling die je hier echt mag gebruiken.'],scene:()=>beeld,steps:[{t:'Kies de reden',type:'keuze',hint:'Kijk naar de gegevens. Waar liggen de punten? Zie je een cirkel, evenwijdige lijnen of gelijke zijden?',opts:hussel([{t:goed,ok:true},...fout.map(([t,f])=>({t,f}))]),uit:`${claim}, want ${goed}.`}],res:goed};}
+/* ---------- 8. Bewijs opbouwen ---------- */
+/* Elke stap: g = goede stap, x = onware stappen met uitleg, v = nummers van latere stappen die nu echt te vroeg zijn. */
+const BEWIJS={
+  omtrek:{geg:'A, B en P liggen op een cirkel met middelpunt M. Verleng PM tot Q op de cirkel.',tb:'∠AMB = 2 · ∠APB',
+    st:[{g:'MA = MP (stralen), dus ∠MAP = ∠MPA',x:[['MA = AP, want driehoek MAP is gelijkzijdig','Alleen MA en MP zijn stralen. Over AP weet je niets.']],v:[2,3]},
+      {g:'∠AMQ = ∠MAP + ∠MPA = 2 · ∠MPA (buitenhoek)',x:[['∠AMQ = ∠MPA (Z-hoeken)','Er zijn geen evenwijdige lijnen.']],v:[3]},
+      {g:'zo is ook ∠BMQ = 2 · ∠MPB',x:[['∠BMQ = ∠AMQ, want PQ deelt de hoek doormidden','Dat hoeft niet. P kan overal op de boog liggen.']],v:[3]},
+      {g:'tel op: ∠AMB = 2 · ∠APB',x:[['tel op: ∠AMB = ∠APB','Beide delen zijn 2 keer zo groot. Het geheel dus ook.'],['∠AMB = 2 · ∠APB, want dat is de stelling','Dat moet je juist bewijzen. Je mag het niet gebruiken.']]}],
+    sc:fa=>{const a=-140,b=-50,p=75,q=p+180;return kring(K=>(fa>=1?K.vorm([co(a),O,co(p)],'m-vlak3'):'')+(fa>=3?K.vorm([co(b),O,co(p)],'m-vlak2'):'')+lijnC(K,a,p)+lijnC(K,b,p)+K.lijn(O,co(a),'m-lijn2')+K.lijn(O,co(b),'m-lijn2')+K.lijn(co(p),co(q),'m-hulp')+(fa>=1?hoekIn(K,a,null,p,'α',{r:44})+hoekIn(K,p,a,null,'α',{r:52}):'')+(fa>=2?K.hoek(O,co(a),co(q),'2α',{r:32}):'')+(fa>=3?hoekIn(K,p,null,b,'β',{r:66,...HL})+K.hoek(O,co(q),co(b),'2β',{r:40,...HL}):'')+K.let(a,'A')+K.let(b,'B')+K.let(p,'P')+K.let(q,'Q'),'Hulplijn PQ door het middelpunt');}},
+  thales:{geg:'AB is een middellijn van een cirkel met middelpunt M. P ligt op de cirkel.',tb:'∠APB = 90°',
+    st:[{g:'MA = MP = MB, want het zijn stralen',x:[['PA = PB, want P ligt op de cirkel','P kan dichter bij A liggen dan bij B.'],['∠APB = 90°, want dat is Thales','Dat moet je juist bewijzen. Je mag het niet gebruiken.']]},
+      {g:'∠MPA = ∠MAP en ∠MPB = ∠MBP (gelijkbenige driehoeken)',x:[['∠MPA = ∠MPB, want MP deelt ∠P doormidden','Dat klopt alleen als P precies boven M ligt.']],v:[2]},
+      {g:'in driehoek ABP is ∠A + ∠B + ∠P = 180°, dus 2 · ∠MPA + 2 · ∠MPB = 180°',x:[['∠MPA + ∠MPB = 180° (gestrekte hoek)','Deze hoeken liggen bij P. Daar is geen rechte lijn.']],v:[3]},
+      {g:'∠APB = ∠MPA + ∠MPB = 90°',x:[['∠APB = 2 · ∠MPA + 2 · ∠MPB = 180°','∠APB bestaat uit één keer ∠MPA en één keer ∠MPB.']]}],
+    sc:fa=>{const p=62;return kring(K=>(fa>=2?K.vorm([co(180),O,co(p)],'m-vlak3')+K.vorm([co(0),O,co(p)],'m-vlak2'):'')+lijnC(K,180,0)+lijnC(K,180,p)+lijnC(K,0,p)+K.lijn(O,co(p),fa?'m-lijn2':'m-hulp')+(fa>=2?hoekIn(K,180,0,p,'α',{r:46})+hoekIn(K,p,180,null,'α',{r:46})+hoekIn(K,0,180,p,'β',{r:40,...HL})+hoekIn(K,p,null,0,'β',{r:46,...HL}):'')+(fa>=4?K.recht(co(p),co(0),co(180)):'')+K.let(180,'A')+K.let(0,'B')+K.let(p,'P'),'Driehoek ABP met straal MP');}},
+  koorden:{geg:'A, B, C en D liggen op een cirkel met middelpunt M, in deze volgorde.',tb:'∠A + ∠C = 180°',
+    st:[{g:'trek de stralen MB en MD: rond M ontstaan twee hoeken die samen 360° zijn',x:[['trek diagonaal BD: die gaat door M','Een diagonaal hoeft niet door het middelpunt te gaan.']],v:[2]},
+      {g:'∠A en ∠C zijn omtrekshoeken: elk is de helft van een van de hoeken bij M',x:[['∠A en ∠C zijn even groot (omtrekshoeken op dezelfde boog)','A en C liggen aan verschillende kanten van BD. Ze staan op verschillende bogen.']],v:[2]},
+      {g:'∠A + ∠C = de helft van 360° = 180°',x:[['∠A + ∠C = 360°, want samen zijn ze een volle cirkel','De hoeken bij M zijn samen 360°. ∠A en ∠C zijn daar de helft van.']]}],
+    sc:fa=>{const g=[110,200,300,20];return kring(K=>K.vorm(g.map(co),'m-vlak')+(fa>=1?K.lijn(O,co(g[1]),'m-lijn2')+K.lijn(O,co(g[3]),'m-lijn2')+K.boog(O,1,g[1],g[3]+360)+K.boog(O,1.25,g[3],g[1],'m-boog2'):'')+(fa>=2?hoekIn(K,g[0],g[1],g[3],'α',{r:34})+hoekIn(K,g[2],g[1],g[3],'γ',{r:34,...HL})+K.tekst(pool(1.9,290),'2α',{c:'m-hoektxt',dy:7})+K.tekst(pool(2.1,110),'2γ',{c:'m-hoektxt2',dy:7}):'')+g.map((x,i)=>K.let(x,'ABCD'[i])).join(''),'Koordenvierhoek ABCD met stralen MB en MD');}},
+  raak:{geg:'Vanuit punt P trek je twee raaklijnen aan een cirkel met middelpunt M. A en B zijn de raakpunten.',tb:'PA = PB',
+    st:[{g:'∠MAP = ∠MBP = 90° (raaklijn staat loodrecht op straal)',x:[['∠MAP = ∠MBP = 90° (stelling van Thales)','Voor Thales heb je een middellijn nodig. Hier gaat het om raaklijnen.'],['PA = PB, want de tekening is symmetrisch','Dat moet je juist bewijzen. Een tekening is geen bewijs.']]},
+      {g:'MA = MB (stralen) en MP = MP (dezelfde zijde)',x:[['MA = PA, want APBM is een vierkant','Dat klopt alleen op één bijzondere plek van P.']],v:[2,3]},
+      {g:'driehoek MAP en driehoek MBP zijn congruent (ZZR)',x:[['driehoek MAP en driehoek MBP zijn congruent (HHH)','Met alleen hoeken weet je de grootte niet.']],v:[3]},
+      {g:'dus PA = PB',x:[['dus PA = MA','MA hoort bij MB. PA hoort bij PB.']]}],
+    sc:fa=>{const P=[9,0],h=acos(4/9),A=pool(4,h),B=pool(4,-h);return meetvlak([[-4.2,-4.6],[9.4,4.6]],K=>K.cirkel(O,4)+(fa>=3?K.vorm([O,A,P],'m-vlak3')+K.vorm([O,B,P],'m-vlak2'):'')+K.lijn(P,plus(A,maal(.35,min(A,P))),fa>=4?'m-fel':'m-lijn')+K.lijn(P,plus(B,maal(.35,min(B,P))),fa>=4?'m-fel':'m-lijn')+K.lijn(O,A,fa>=2?'m-lijn2':'m-hulp')+K.lijn(O,B,fa>=2?'m-lijn2':'m-hulp')+K.lijn(O,P,fa>=2?'m-lijn2':'m-hulp')+(fa>=1?K.recht(A,O,P)+K.recht(B,O,P):'')+K.punt(O,'M',{dx:-20,dy:7})+K.punt(P,'P',{dx:4,dy:-14})+K.punt(A,'A',{dx:14,dy:-12})+K.punt(B,'B',{dx:14,dy:26}),{alt:'Twee raaklijnen vanuit P',marge:20});}},
+  koorde:{geg:'AB is een koorde van een cirkel met middelpunt M. MN staat loodrecht op AB, met N op AB.',tb:'AN = BN',
+    st:[{g:'MA = MB (stralen)',x:[['AN = BN, want N ligt in het midden','Dat moet je juist bewijzen. Gegeven is alleen dat MN loodrecht staat.'],['MA = AB, want driehoek MAB is gelijkzijdig','Alleen de stralen zijn zeker gelijk.']],v:[2]},
+      {g:'MN = MN (dezelfde zijde) en ∠MNA = ∠MNB = 90° (gegeven)',x:[['∠MNA = ∠MNB = 90° (stelling van Thales)','Er is geen middellijn. De rechte hoek is gewoon gegeven.']],v:[2,3]},
+      {g:'driehoek MNA en driehoek MNB zijn congruent (ZZR)',x:[['driehoek MNA en driehoek MNB zijn congruent (ZZZ)','Van de derde zijde weet je nog niets. Je gebruikt de rechte hoek.']],v:[3]},
+      {g:'dus AN = BN',x:[['dus AN = MN','MN is de gemeenschappelijke zijde. AN hoort bij BN.']]}],
+    sc:fa=>{const a=205,b=335,N=midden(co(a),co(b));return kring(K=>(fa>=3?K.vorm([O,co(a),N],'m-vlak3')+K.vorm([O,co(b),N],'m-vlak2'):'')+lijnC(K,a,b)+K.lijn(O,co(a),fa>=1?'m-lijn2':'m-hulp')+K.lijn(O,co(b),fa>=1?'m-lijn2':'m-hulp')+K.lijn(O,N,fa>=2?'m-lijn2':'m-lijn')+K.recht(N,O,co(b))+(fa>=4?K.lijn(co(a),N,'m-fel')+K.lijn(N,co(b),'m-fel'):'')+K.let(a,'A')+K.let(b,'B')+K.punt(N,'N',{dy:28}),'Koorde AB met loodlijn MN');}},
+  parallel:{geg:'ABCD is een parallellogram. De diagonalen snijden elkaar in S.',tb:'AS = CS',
+    st:[{g:'AB = CD en AB is evenwijdig met CD (eigenschap van een parallellogram)',x:[['AC = BD, want het zijn diagonalen','Dat klopt alleen bij een rechthoek.'],['AS = CS, want S ligt in het midden','Dat moet je juist bewijzen.']],v:[2]},
+      {g:'∠SAB = ∠SCD en ∠SBA = ∠SDC (Z-hoeken)',x:[['∠SAB = ∠SBA (gelijkbenige driehoek)','Je weet niet dat AS en BS even lang zijn.']],v:[2,3]},
+      {g:'driehoek ABS en driehoek CDS zijn congruent (HZH)',x:[['driehoek ABS en driehoek CDS zijn congruent (ZZZ)','Je kent maar één paar gelijke zijden.']],v:[3]},
+      {g:'dus AS = CS',x:[['dus AS = BS','A hoort bij C, en B hoort bij D. Dus AS hoort bij CS.']]}],
+    sc:fa=>{const P=[[0,0],[7,0],[9.4,4.6],[2.4,4.6]],S=midden(P[0],P[2]);return vlakje(P,K=>K.vorm(P)+(fa>=3?K.vorm([P[0],P[1],S],'m-vlak3')+K.vorm([P[2],P[3],S],'m-vlak2'):'')+(fa>=1?K.lijn(P[0],P[1],'m-fel')+K.lijn(P[2],P[3],'m-fel'):'')+K.lijn(P[0],P[2],'m-lijn')+K.lijn(P[1],P[3],'m-lijn')+(fa>=2?K.hoek(P[0],P[1],S,'',{r:44})+K.hoek(P[2],P[3],S,'',{r:44})+K.hoek(P[1],P[0],S,'',{r:34,...HL})+K.hoek(P[3],P[2],S,'',{r:34,...HL}):'')+(fa>=4?K.lijn(P[0],S,'m-fel2')+K.lijn(S,P[2],'m-fel2'):'')+letterP(K,P,'ABCD')+K.punt(S,'S',{dx:4,dy:-14}),'Parallellogram met diagonalen',50);}}};
+function vBewijs(wie){const B=BEWIJS[typeof wie==='string'?wie:kies(Object.keys(BEWIJS))],n=B.st.length;
+  return {tag:'bewijs opbouwen',ask:`Gegeven: ${B.geg}`,big:`Bewijs: ${B.tb}`,cap:['Bouw het bewijs','Elke stap steunt op de gegevens, een stelling of een vorige stap.'],scene:fa=>B.sc(fa),
+    steps:B.st.map((s,i)=>{const w=hussel([...s.x.map(([t,f])=>({t,f})),...(s.v||[]).map(j=>({t:B.st[j].g,f:'Dit is waar, maar je weet het nog niet. Er mist een stap ervoor.'}))]).slice(0,2);return {t:i===n-1?'De laatste stap':`Stap ${i+1} van het bewijs`,type:'keuze',hint:i===0?'Begin bij de gegevens. Wat weet je meteen zeker?':i===n-1?'Wat volgt er nu direct uit de vorige stap?':'Wat kun je zeggen met wat je nu weet? Kies nog niet de conclusie.',opts:hussel([{t:s.g,ok:true},...w]),uit:s.g};}),res:`${B.tb} is bewezen`};}
+/* ---------- 9. Extra: Ceva en Menelaos ---------- */
+const driehoekZ=(c,a,b)=>{const g=acos((b*b+c*c-a*a)/(2*b*c));return [[0,0],[c,0],pool(b,g)];},opz=(P,Q,p,q)=>plus(P,maal(p/(p+q),min(Q,P)));
+function vCeva(){
+  const men=Math.random()<.45;let AF,FB,BD,DC,CE,EA,k=0;
+  for(;;){[AF,FB,BD,DC]=[rnd(2,9),rnd(2,9),rnd(2,9),rnd(2,9)];const v=AF*BD/(FB*DC);EA=rnd(2,men?20:10);CE=EA/v;if(!Number.isInteger(CE)||CE<2||CE>14)continue;if(men?(CE>EA-3||CE>8):false)continue;if(AF===FB&&BD===DC)continue;const c=AF+FB,a=BD+DC,b=men?EA-CE:CE+EA,hk=[acos((b*b+c*c-a*a)/(2*b*c)),acos((a*a+c*c-b*b)/(2*a*c))];if(hk.some(x=>!(x>35&&x<100))||hk[0]+hk[1]>145)continue;break;}
+  const [A,B,C]=driehoekZ(AF+FB,BD+DC,men?EA-CE:CE+EA),F=opz(A,B,AF,FB),D=opz(B,C,BD,DC),E=men?plus(C,maal(CE/(EA-CE),min(C,A))):opz(C,A,CE,EA),z=r=>nl(r),p=AF/FB*BD/DC;
+  const beeld=fa=>meetvlak(men?[A,B,C,E]:[A,B,C],K=>K.vorm([A,B,C])+(men?K.lijn(C,E,'m-hulp')+K.lijn(plus(F,maal(.12,min(F,E))),plus(E,maal(.06,min(E,F))),'m-lijn2'):K.lijn(A,D,'m-lijn2')+K.lijn(B,E,'m-lijn2')+K.lijn(C,F,'m-lijn2'))+K.zijde(A,F,z(AF),{weg:C})+K.zijde(F,B,z(FB),{weg:C})+K.zijde(B,D,z(BD),{weg:A})+K.zijde(D,C,z(DC),{weg:men?E:A})+K.zijde(C,E,fa>1?z(CE):'?',{weg:B,c:'m-hoektxt2'})+(men?'':K.zijde(E,A,z(EA),{weg:B}))+K.punt(A,'A',{dx:-16,dy:20})+K.punt(B,'B',{dx:16,dy:20})+K.punt(C,'C',men?{dx:-18,dy:-6}:{})+K.punt(D,'D',{c:'m-pt2',dx:-18,dy:men?20:14})+K.punt(E,'E',{c:'m-pt2',...(men?{}:{dx:20,dy:14})})+K.punt(F,'F',{c:'m-pt2',dy:-14}),{alt:men?'Een lijn snijdt de zijden van driehoek ABC':'Drie lijnen door één punt in driehoek ABC',marge:46});
+  return {tag:men?'Menelaos':'Ceva',ask:`${men?'Eén rechte lijn snijdt AB in F, BC in D en het verlengde van AC in E.':'De lijnen AD, BE en CF gaan door één punt.'} AF = ${AF}, FB = ${FB}, BD = ${BD}, DC = ${DC} en EA = ${EA}.`,big:'Bereken CE.',cap:[men?'Stelling van Menelaos':'Stelling van Ceva','AF : FB · BD : DC · CE : EA = 1. Loop de driehoek rond: A, F, B, D, C, E, A.'],scene:beeld,
+    steps:[{t:'Vul de vergelijking in',type:'keuze',hint:'Loop rond: A naar F naar B, dan B naar D naar C, dan C naar E naar A.',opts:hussel([{t:`${AF}/${FB} · ${BD}/${DC} · CE/${EA} = 1`,ok:true},{t:`${AF}/${FB} · ${DC}/${BD} · CE/${EA} = 1`,f:'Bij BC is de volgorde omgedraaid. Loop van B naar D naar C.'},{t:`${AF}/${FB} + ${BD}/${DC} + CE/${EA} = 1`,f:'Je vermenigvuldigt de verhoudingen. Je telt ze niet op.'}].filter((o,i,L)=>L.findIndex(q=>q.t===o.t)===i)),uit:`${AF}/${FB} · ${BD}/${DC} · CE/${EA} = 1`},
+      {t:'Bereken CE',type:'getal',hint:`CE = ${EA} · (${FB} · ${DC}) : (${AF} · ${BD}).`,velden:[{l:'CE',a:CE}],diag:[[EA*p,'Je hebt de verhouding omgekeerd. Deel door AF · BD.',.006]],tip:`${EA} · ${FB*DC} : ${AF*BD}`,uit:`CE = ${EA} · ${FB*DC} : ${AF*BD} = ${CE}`}],res:`CE = ${CE}`};
+}
+/* ---------- 10. Extra: negenpuntscirkel ---------- */
+function bijzonder([A,B,C]){const d=2*(A[0]*(B[1]-C[1])+B[0]*(C[1]-A[1])+C[0]*(A[1]-B[1])),q=p=>p[0]*p[0]+p[1]*p[1],M=[(q(A)*(B[1]-C[1])+q(B)*(C[1]-A[1])+q(C)*(A[1]-B[1]))/d,(q(A)*(C[0]-B[0])+q(B)*(A[0]-C[0])+q(C)*(B[0]-A[0]))/d],H=min(plus(plus(A,B),C),maal(2,M)),Z=maal(1/3,plus(plus(A,B),C)),N=midden(H,M),voet=(p,a,b)=>{const u=min(b,a);return plus(a,maal(((p[0]-a[0])*u[0]+(p[1]-a[1])*u[1])/(u[0]*u[0]+u[1]*u[1]),u));};
+  return {M,H,Z,N,R:afst(M,A),mid:[midden(B,C),midden(C,A),midden(A,B)],voet:[voet(A,B,C),voet(B,C,A),voet(C,A,B)],half:[midden(H,A),midden(H,B),midden(H,C)]};}
+const NPD=[[-5,-3],[6,-3],[-1.5,5.2]];
+function negenB(P,fa=3,{euler=false,omg=false}={}){const X=bijzonder(P);return (K,extra='')=>(omg?K.cirkel(X.M,X.R,'m-cirkel2'):'')+K.vorm(P,'m-vlak')+(fa>=2?P.map((p,i)=>K.lijn(p,X.voet[i],'m-hulp')).join(''):'')+(fa>=3?K.cirkel(X.N,X.R/2,'m-cirkelk'):'')+(euler?K.lijn(X.H,X.M,'m-lijn2'):'')+(fa>=1?X.mid.map(p=>K.punt(p,'',{c:'m-pt3',r:8})).join(''):'')+(fa>=2?X.voet.map(p=>K.punt(p,'',{c:'m-pt2',r:8})).join('')+K.punt(X.H,'H',{dx:16,dy:-10}):'')+(fa>=3?X.half.map(p=>K.punt(p,'',{r:8})).join(''):'')+(euler?K.punt(X.M,'M',{dx:-16,dy:22})+K.punt(X.N,'N',{c:'m-pt3',dx:-16,dy:-4})+K.punt(X.Z,'Z',{c:'m-pt2',dx:18,dy:-8}):'')+extra;}
+function vNegen(){
+  const s=rnd(0,2),P=NPD,L=[[-6.4,-4.2],[6.8,6.2]],bld=(fa,o,alt)=>meetvlak(L,K=>negenB(P,fa,o)(K)+K.punt(P[0],'A',{dx:-14,dy:20})+K.punt(P[1],'B',{dx:14,dy:20})+K.punt(P[2],'C'),{marge:20,alt});
+  if(s===0){const N=rnd(3,20)/ (rnd(0,1)?1:2),om=Math.random()<.5,[g,a]=om?[2*N,N]:[N,2*N];return {tag:'straal',ask:om?`De cirkel door A, B en C heeft straal ${nl(g)}.`:`De negenpuntscirkel van driehoek ABC heeft straal ${nl(g)}.`,big:om?'Bereken de straal van de negenpuntscirkel.':'Bereken de straal van de cirkel door A, B en C.',cap:['Half zo groot','De negenpuntscirkel gaat door de middens van de zijden. De stippellijn is de cirkel door A, B en C.'],scene:()=>meetvlak([[-7,-5.2],[7,6.4]],K=>negenB(P,3,{omg:true})(K),{marge:20,alt:'Driehoek met de cirkel door de hoekpunten en de negenpuntscirkel'}),
+    steps:[{t:'Bereken de straal',type:'getal',hint:'De middens van de zijden vormen een driehoek die half zo groot is. De cirkel daardoor is dus ook half zo groot.',velden:[{l:'straal',a}],diag:[[om?2*g:g/2,'Precies andersom. De negenpuntscirkel is de kleine.']],tip:om?`${nl(g)} : 2`:`2 · ${nl(g)}`,uit:`straal = ${om?`${nl(g)} : 2`:`2 · ${nl(g)}`} = ${nl(a)}`}],res:`straal = ${nl(a)}`};}
+  if(s===1){const d=6*rnd(1,8);return {tag:'lijn van Euler',ask:`H is het hoogtepunt van driehoek ABC en M het middelpunt van de cirkel door A, B en C. HM = ${d}. N is het middelpunt van de negenpuntscirkel en Z het zwaartepunt.`,big:'Bereken HN en HZ.',cap:['Lijn van Euler','H, N, Z en M liggen op één lijn. N is het midden van HM, en HZ is 2 keer ZM.'],scene:()=>bld(3,{euler:true},'Driehoek met H, N, Z en M op één lijn'),
+    steps:[{t:'Bereken HN',type:'getal',hint:'N is het midden van HM.',velden:[{l:'HN',a:d/2}],diag:[[d*2/3,'Dit is HZ. N ligt precies in het midden.']],tip:`${d} : 2`,uit:`HN = ${d} : 2 = ${d/2}`},{t:'Bereken HZ',type:'getal',hint:'HZ is 2 delen en ZM is 1 deel. Samen zijn dat 3 delen.',velden:[{l:'HZ',a:d*2/3}],diag:[[d/3,'Dit is ZM. HZ is 2 keer zo lang.'],[d/2,'Dit is HN.']],tip:`2/3 · ${d}`,uit:`HZ = 2/3 · ${d} = ${d*2/3}`}],res:`HN = ${d/2}, HZ = ${d*2/3}`};}
+  const goed=[['de middens van de zijden',1],['de voetpunten van de hoogtelijnen',2],['de middens tussen het hoogtepunt en de hoekpunten',3]],fout=[['de hoekpunten van de driehoek','De hoekpunten liggen op de omgeschreven cirkel. Die is 2 keer zo groot.'],['het zwaartepunt en het hoogtepunt','Die liggen op de lijn van Euler, niet op de cirkel.'],['de voetpunten van de bissectrices','Die liggen meestal niet op deze cirkel.']],g=kies(goed),w=hussel(fout).slice(0,2);
+  return {tag:'welke punten?',ask:'De negenpuntscirkel gaat door drie groepjes van drie punten.',big:'Welk groepje hoort erbij?',cap:['Negen punten','Bij elke driehoek liggen deze negen punten op één cirkel.'],scene:fa=>bld(fa?3:0,{},'Driehoek ABC'),steps:[{t:'Kies het groepje',type:'keuze',hint:'De punten hebben te maken met middens en hoogtelijnen.',opts:hussel([{t:g[0],ok:true},...w.map(([t,f])=>({t,f}))]),uit:`Op de cirkel liggen: ${goed.map(q=>q[0]).join('; ')}.`}],res:g[0]};
+}
+
+/* ---------- Leerpad ---------- */
+const BASIS=[vHelft,vBoog,vThales,vKoorden,vStraal,vCongruent,vReden,vBewijs];
+const LEVELS=[
+  {id:1,title:'Middelpuntshoek en omtrekshoek',ex:'∠AMB = 2 · ∠APB',desc:'Reken van de ene hoek naar de andere.',maak:vHelft},
+  {id:2,title:'Hoeken op dezelfde boog',ex:'∠APB = ∠AQB',desc:'Kijk aan welke kant van de koorde een punt ligt.',maak:vBoog},
+  {id:3,title:'Driehoek in een halve cirkel',ex:'∠APB = 90°',desc:'Gebruik de rechte hoek van Thales.',maak:vThales},
+  {id:4,title:'Koordenvierhoek',ex:'∠A + ∠C = 180°',desc:'Bereken hoeken en beslis of er een cirkel past.',maak:vKoorden},
+  {id:5,title:'Stralen en raaklijnen',ex:'MA = MB',desc:'Gebruik gelijkbenige driehoeken en rechte hoeken.',maak:vStraal},
+  {id:6,title:'Congruente driehoeken',ex:'ZZZ · ZHZ · HZH · ZHH · ZZR',desc:'Beslis of twee driehoeken zeker gelijk zijn.',maak:vCongruent},
+  {id:7,title:'De goede reden',ex:'… want het zijn stralen',desc:'Kies de stelling die bij een stap hoort.',maak:vReden},
+  {id:8,title:'Een bewijs opbouwen',ex:'gegeven → stappen → conclusie',desc:'Kies steeds de volgende stap van een bewijs.',maak:vBewijs},
+  {id:9,title:'Alles door elkaar',ex:'welke stelling past?',desc:'De onderdelen 1 tot en met 8 door elkaar.',maak:()=>kies(BASIS)()},
+  {id:10,title:'Extra: Ceva en Menelaos',ex:'AF : FB · BD : DC · CE : EA = 1',desc:'Verder dan het examen: drie lijnen door één punt, of drie punten op één lijn.',maak:vCeva},
+  {id:11,title:'Extra: de negenpuntscirkel',ex:'9 punten op één cirkel',desc:'Verder dan het examen: een verrassende cirkel in elke driehoek.',maak:vNegen}];
+const helftB=(a,b,p,m=norm(b-a))=>kring(K=>lijnC(K,a,p)+lijnC(K,b,p)+K.lijn(O,co(a),'m-lijn2')+K.lijn(O,co(b),'m-lijn2')+K.boog(O,RR,a,a+m,'m-fel')+K.hoek(O,co(a),co(b),`${m}°`,{r:34,...HL})+hoekIn(K,p,a,b,`${nl(m/2)}°`,{r:46})+K.let(a,'A')+K.let(b,'B')+K.let(p,'P'),`Middelpuntshoek van ${m} graden en omtrekshoek van ${nl(m/2)} graden`);
+const startBeeld=()=>helftB(-140,-40,80);
+
+/* ---------- Vrij proberen ---------- */
+let V=Object.assign({soort:'boog',A:210,B:310,P:80,k:[200,290,20,110],T:NPD.map(p=>p.map(x=>Math.round(x))),C:[0,0]},lees('vrij',{}));
+const PROEF={boog:['Omtrekshoek','Sleep P over de cirkel. Voorspel eerst: wordt de hoek bij P groter of kleiner?'],vier:['Koordenvierhoek','Versleep de hoekpunten over de cirkel. Tel steeds de hoeken tegenover elkaar op.'],negen:['Negen punten','Versleep A, B en C. Lukt het je om een van de negen punten van de cirkel te krijgen?'],ceva:['Drie lijnen','Versleep S. De drie verhoudingen veranderen. Wat gebeurt er met hun product?']};
+if(!PROEF[V.soort])V.soort='boog';
+const CD=[[-5,-4],[6,-4],[-1,5]],bary=p=>{const [A,B,C]=CD,o=(a,b,c)=>(b[0]-a[0])*(c[1]-a[1])-(b[1]-a[1])*(c[0]-a[0]),t=o(A,B,C);return [o(p,B,C)/t,o(A,p,C)/t,o(A,B,p)/t];};
+function renderVrij(){
+  $('#left').innerHTML=`<section class="card">${vrijKop('<p>Sleep een blauw punt, of kies het punt en gebruik de pijltjes. De tabel rekent mee.</p><p>Meten is nog geen bewijs. Bij <b>Uitleg</b> zie je waarom het altijd klopt.</p>',PROEF[V.soort][1])}
+    <div class="pick"><h3>Kies een proef</h3><span class="seg" role="group" aria-label="Proef">${Object.entries(PROEF).map(([k,[t]])=>`<button type="button" data-soort="${k}" aria-pressed="${V.soort===k}">${t}</button>`).join('')}</span></div>
+    <p class="formule" id="vform" aria-live="polite"></p><table class="telling vtab"><tbody id="vtab"></tbody></table><p id="vzin"></p></section>`;
+  $('#left').querySelectorAll('[data-soort]').forEach(b=>b.onclick=()=>{V.soort=b.dataset.soort;renderVrij();$(`[data-soort="${V.soort}"]`).focus();});
+  const op=(x,y)=>norm(Math.round(atan2(y,x)));
+  TK=V.soort==='boog'?{stap:.2,get:k=>co(V[k]),zet:(k,x,y)=>{const g=op(x,y);if(['A','B','P'].every(q=>q===k||Math.abs(norm(g-V[q]+180)-180)>=8))V[k]=g;vrijBeeld();}}
+    :V.soort==='vier'?{stap:.2,get:k=>co(V.k[k]),zet:(k,x,y)=>{const g=op(x,y),i=+k,v=V.k[(i+3)%4],n=V.k[(i+1)%4];if(norm(g-v)>=15&&norm(n-g)>=15&&norm(g-v)+norm(n-g)<=norm(n-v)+1e-6)V.k[i]=g;vrijBeeld();}}
+    :V.soort==='negen'?{stap:1,get:k=>V.T[k],zet:(k,x,y)=>{const t=V.T.map((p,i)=>i===+k?[klem(x,-6,6),klem(y,-5,6)]:p),X=Math.abs((t[1][0]-t[0][0])*(t[2][1]-t[0][1])-(t[1][1]-t[0][1])*(t[2][0]-t[0][0]));if(X>=16)V.T=t;vrijBeeld();}}
+    :{stap:.5,get:()=>V.C,zet:(k,x,y)=>{if(bary([x,y]).every(w=>w>.05))V.C=[x,y];vrijBeeld();}};
+  vrijBeeld();
+}
+function vrijBeeld(){
+  bewaar('vrij',V);const rij=r=>$('#vtab').innerHTML=r.map(([a,b])=>`<tr><th scope="row">${a}</th><td>${b}</td></tr>`).join(''),zin=t=>$('#vzin').textContent=t,form=t=>$('#vform').textContent=t,hk=(p,a,b)=>{const u=min(a,p),w=min(b,p);return acos(klem((u[0]*w[0]+u[1]*w[1])/lengte(u)/lengte(w),-1,1));};
+  const greepL=(K,k,g,naam)=>K.greep(k,co(g),'Punt '+naam)+K.tekst(co(g),naam,{dx:28*cos(g),dy:7-28*sin(g),c:'m-letter'});
+  if(V.soort==='boog'){const {A,B,P}=V,ab=norm(B-A),pin=norm(P-A)<ab,[s,m]=pin?[B,360-ab]:[A,ab],o=hk(co(P),co(A),co(B));
+    toon(kring(K=>K.boog(O,RR,s,s+m,'m-fel')+lijnC(K,A,P)+lijnC(K,B,P)+K.lijn(O,co(A),'m-lijn2')+K.lijn(O,co(B),'m-lijn2')+K.boog(O,.95,s,s+m,'m-boog2')+K.tekst(pool(1.6,s+m/2),graden(m),{dy:7,c:'m-hoektxt2'})+hoekIn(K,P,A,B,graden(o),{r:46})+greepL(K,'A',A,'A')+greepL(K,'B',B,'B')+greepL(K,'P',P,'P'),'Cirkel met punten A, B en P die je kunt verslepen'));
+    form(`${graden(m)} : 2 = ${graden(o)}`);rij([['hoek bij M op de blauwe boog',graden(m)],['hoek bij P',graden(o)],['boog als deel van de cirkel',`${nl(r1(m/3.6))}%`]]);
+    zin(m===180?'AB is een middellijn. De hoek bij P is precies recht.':m>180?'De blauwe boog is meer dan een halve cirkel. De hoek bij P is stomp.':'De hoek bij P is de helft van de hoek bij M. Waar P op zijn eigen boog ligt, maakt niet uit.');caption('Omtrekshoek','De blauwe boog is de boog waar P niet op ligt.');return;}
+  if(V.soort==='vier'){const g=V.k,h=g.map((x,i)=>hk(co(x),co(g[(i+3)%4]),co(g[(i+1)%4])));
+    toon(kring(K=>K.vorm(g.map(co))+g.map((x,i)=>hoekIn(K,x,g[(i+3)%4],g[(i+1)%4],graden(h[i]),{r:32,...(i%2?HL:{})})).join('')+g.map((x,i)=>greepL(K,String(i),x,'ABCD'[i])).join(''),'Koordenvierhoek met verplaatsbare hoekpunten',{M:false}));
+    form(`∠A + ∠C = ${graden(h[0])} + ${graden(h[2])} = 180°`);rij([['∠A + ∠C',graden(h[0]+h[2])],['∠B + ∠D',graden(h[1]+h[3])],['∠A + ∠B',graden(h[0]+h[1])]]);zin('Hoeken tegenover elkaar zijn samen altijd 180°. Hoeken naast elkaar meestal niet.');caption('Koordenvierhoek','Gelijke kleur: hoeken tegenover elkaar.');return;}
+  if(V.soort==='negen'){const P=V.T,X=bijzonder(P),e=afst(X.H,X.M)>.05;toon(meetvlak({x0:-8,x1:8,y0:-7.4,y1:7.4},K=>negenB(P,3,{euler:e})(K)+P.map((p,i)=>{const u=min(p,X.Z),l=lengte(u);return K.greep(String(i),p,'Hoekpunt '+'ABC'[i])+K.tekst(p,'ABC'[i],{dx:26*u[0]/l,dy:7-26*u[1]/l,c:'m-letter'});}).join(''),{marge:8,alt:'Driehoek met negenpuntscirkel'}));
+    form(`straal ${nl(r2(X.R/2))} is de helft van ${nl(r2(X.R))}`);rij([['3 blauwe punten','middens van de zijden'],['3 oranje punten','voetpunten van de hoogtelijnen'],['3 zwarte punten','midden tussen H en een hoekpunt']]);zin(e?'H is het hoogtepunt, N het middelpunt van de blauwe cirkel, Z het zwaartepunt en M het middelpunt van de cirkel door A, B en C. Ze liggen op één lijn.':'Bij een gelijkzijdige driehoek vallen H, N, Z en M samen.');caption('Negenpuntscirkel','Soms vallen punten samen. Dan zie je er minder dan negen.');return;}
+  const [A,B,C]=CD,w=bary(V.C),D=opz(B,C,w[2],w[1]),E=opz(C,A,w[0],w[2]),F=opz(A,B,w[1],w[0]),q=[w[1]/w[0],w[2]/w[1],w[0]/w[2]].map(r2);
+  toon(meetvlak(CD,K=>K.vorm(CD)+K.lijn(A,D,'m-lijn2')+K.lijn(B,E,'m-lijn2')+K.lijn(C,F,'m-lijn2')+K.punt(A,'A',{dx:-16,dy:20})+K.punt(B,'B',{dx:16,dy:20})+K.punt(C,'C')+K.punt(D,'D',{c:'m-pt2',dx:18,dy:-6})+K.punt(E,'E',{c:'m-pt2',dx:-18,dy:-6})+K.punt(F,'F',{c:'m-pt2',dy:28})+K.greep('S',V.C,'Punt S')+K.tekst(V.C,'S',{dx:26,dy:-8,c:'m-letter'}),{marge:46,alt:'Driehoek met drie lijnen door punt S'}));
+  form(`${nl(q[0])} · ${nl(q[1])} · ${nl(q[2])} ≈ 1`);rij([['AF : FB',nl(q[0])],['BD : DC',nl(q[1])],['CE : EA',nl(q[2])]]);zin('De verhoudingen zijn afgerond op twee decimalen. Het echte product is precies 1.');caption('Stelling van Ceva','Zolang de drie lijnen door één punt gaan, is het product 1.');
+}
+
+/* ---------- Uitleg ---------- */
+const tekstB=(titel,regels,alt)=>({vb:'0 0 560 520',alt,svg:`<rect x="30" y="30" width="500" height="460" rx="18" fill="#fff" stroke="var(--green)" stroke-width="4"/><text x="280" y="86" text-anchor="middle" class="m-letter" style="font-size:27px">${esc(titel)}</text>${regels.map((r,i)=>`<text x="60" y="${142+i*46}" class="m-txt" style="font-size:20px;font-weight:${/:$/.test(r)?700:400}">${esc(r)}</text>`).join('')}`});
+const WALKS=[
+  {n:'Hoeken in een cirkel',s:[
+    {id:'twee-hoeken',t:'Twee soorten hoeken',p:'Een <b>middelpuntshoek</b> heeft zijn hoekpunt in het middelpunt M. Een <b>omtrekshoek</b> heeft zijn hoekpunt op de cirkel, zoals P. Beide hoeken kunnen op dezelfde <b>boog</b> AB staan: het stuk van de cirkel tussen de benen.',sc:()=>startBeeld()},
+    {id:'helft',t:'De omtrekshoek is de helft',p:'Staan een middelpuntshoek en een omtrekshoek op <b>dezelfde boog</b>? Dan is de omtrekshoek precies de <b>helft</b>. Hier is ∠AMB = 84°, dus ∠APB = 42°. Het bewijs staat verderop.',sc:()=>helftB(190,274,60)},
+    {id:'zelfde-boog',t:'Zelfde boog, zelfde hoek',p:'Schuif P over de cirkel naar Q. De boog AB blijft gelijk, dus de hoek ook: <b>∠APB = ∠AQB</b>. Ligt een punt aan de <b>andere kant</b> van koorde AB? Dan zijn de hoeken samen 180°. Een <b>koorde</b> is een lijnstuk tussen twee punten van de cirkel.',sc:()=>{const a=205,b=335,p=60,q=125,r=265;return kring(K=>lijnC(K,a,b)+lijnC(K,a,p)+lijnC(K,b,p)+lijnC(K,a,q)+lijnC(K,b,q)+lijnC(K,a,r,'m-lijn2')+lijnC(K,b,r,'m-lijn2')+hoekIn(K,p,a,b,'65°',{r:40})+hoekIn(K,q,a,b,'65°',{r:40})+hoekIn(K,r,a,b,'115°',{r:22,...HL})+K.let(a,'A')+K.let(b,'B')+K.let(p,'P')+K.let(q,'Q')+K.let(r,'R','m-pt2'),'Hoeken bij P en Q zijn gelijk, de hoek bij R is 115 graden');}},
+    {id:'thales',t:'De stelling van Thales',p:'Is AB een <b>middellijn</b>? Dan is de middelpuntshoek 180°. De omtrekshoek is de helft: <b>90°</b>. Het maakt niet uit waar P op de cirkel ligt. Andersom geldt het ook: bij een rechte hoek in P is AB de middellijn.',sc:()=>kring(K=>lijnC(K,180,0)+[50,110,150].map((p,i)=>lijnC(K,180,p,i?'m-hulp':'m-lijn')+lijnC(K,0,p,i?'m-hulp':'m-lijn')+K.recht(co(p),co(0),co(180))+K.let(p,'P')).join('')+K.let(180,'A')+K.let(0,'B'),'Drie rechte hoeken op dezelfde middellijn')},
+    {id:'koordenvierhoek',t:'De koordenvierhoek',p:'Liggen alle vier de hoekpunten op één cirkel? Dan heet het een <b>koordenvierhoek</b>. De hoeken tegenover elkaar zijn samen <b>180°</b>. Andersom ook: zijn ze samen 180°, dan past er een cirkel om de vierhoek.',sc:()=>vierhoek([200,290,30,120],['A','B','C','D'],['95°','90°','85°','90°'],'Koordenvierhoek met hoeken 95, 90, 85 en 90 graden',[0,1,0,1])},
+    {id:'raaklijn-koorde',t:'Raaklijn en stralen',p:'Twee dingen gebruik je steeds. <b>Stralen zijn even lang</b>, dus driehoek MAB is gelijkbenig. En een <b>raaklijn staat loodrecht op de straal</b>. Hier is ∠MAB = 90° − 50° = 40° en ∠AMB = 180° − 2 · 40° = 100°.',sc:()=>{const a=200,b=300,A=co(a),d=pool(1,a+90);return kring(K=>K.lijn(plus(A,maal(-3.6,d)),plus(A,maal(4.6,d)),'m-kromme2')+K.lijn(O,A)+K.lijn(O,co(b))+lijnC(K,a,b,'m-lijn2')+K.recht(A,O,plus(A,maal(-1,d)))+K.hoek(A,plus(A,d),co(b),'50°',{r:42,...HL})+K.hoek(A,O,co(b),'40°',{r:58})+K.hoek(O,A,co(b),'100°',{r:32})+K.let(a,'A')+K.let(b,'B'),'Raaklijn in A met koorde AB',{ruim:1.6});}}]},
+  {n:'Congruentie',s:[
+    {id:'congruent',t:'Congruent is precies gelijk',p:'Twee driehoeken zijn <b>congruent</b> als ze precies op elkaar passen. Draaien, schuiven en omklappen mag. Bij <b>gelijkvormig</b> is alleen de vorm gelijk. Bij congruent ook de grootte.',sc:()=>congB(VAST(-20,150,1),{z:[0,1,2],h:[]},['A','B','C'],['K','L','M'],'Twee congruente driehoeken, de tweede gedraaid en omgeklapt')},
+    {id:'kenmerken',t:'Drie gegevens zijn genoeg',p:'Je hoeft niet alle zes de delen te kennen. Deze drietallen zijn genoeg: <b>ZZZ</b>, <b>ZHZ</b> (hoek ertussen), <b>HZH</b> (zijde ertussen), <b>ZHH</b> en <b>ZZR</b> (rechte hoek, schuine zijde en nog een zijde). Z is zijde, H is hoek, R is rechte hoek.',sc:()=>congB(VAST(0,-70,0),KENMERK.ZHZ,['A','B','C'],['K','L','M'],'Twee driehoeken met twee zijden en de hoek ertussen gelijk: ZHZ')},
+    {id:'niet-genoeg',t:'Wat niet genoeg is',p:'<b>HHH</b>: drie gelijke hoeken geven alleen dezelfde vorm. De ene driehoek kan groter zijn. <b>ZZH</b>: ligt de hoek niet tussen de zijden, dan passen er soms twee verschillende driehoeken.',sc:()=>congB(VAST(0,40,0,.62),KENMERK.HHH,['A','B','C'],['K','L','M'],'Twee driehoeken met gelijke hoeken maar een andere grootte')}]},
+  {n:'Een bewijs opbouwen',s:[
+    {id:'wat-is-bewijs',t:'Wat is een bewijs?',p:'Een <b>bewijs</b> laat zien dat iets <b>altijd</b> klopt, en waarom. Schrijf eerst op wat <b>gegeven</b> is en wat je moet <b>bewijzen</b>. Zet dan stappen. Elke stap heeft een <b>reden</b>: een gegeven, een stelling of een vorige stap.',sc:()=>tekstB('Zo ziet een bewijs eruit',['Gegeven:','wat je zeker weet','Te bewijzen:','wat je wilt laten zien','Bewijs:','stap 1, want …','stap 2, want …'],'Schema van een bewijs')},
+    {id:'bewijs-helft',t:'Bewijs: de omtrekshoek is de helft',p:'Trek PM door tot Q. MA en MP zijn stralen, dus de hoeken bij A en P zijn gelijk: <b>α</b>. De buitenhoek bij M is <b>2α</b>. Aan de andere kant gaat het net zo met β. Samen: ∠AMB = 2α + 2β = <b>2 · ∠APB</b>.',sc:()=>BEWIJS.omtrek.sc(4)},
+    {id:'bewijs-raak',t:'Bewijs met congruentie',p:'Vanuit P gaan twee raaklijnen naar A en B. Te bewijzen: PA = PB.<ol class="bewijs"><li>De hoeken bij A en B zijn recht (raaklijn en straal).</li><li>MA = MB (stralen) en MP = MP.</li><li>De driehoeken zijn dus congruent (ZZR).</li><li>Dus PA = PB.</li></ol>',sc:()=>BEWIJS.raak.sc(4)},
+    {id:'zelf-beginnen',t:'Zelf een bewijs vinden',p:'Weet je niet hoe je begint? Teken alle gelijke delen in de figuur. Trek bij een cirkel <b>stralen</b> naar de punten. Zoek twee driehoeken met de zijden of hoeken die je wilt vergelijken. Werk ook eens <b>terug</b>: wat heb je nodig voor de laatste stap?',sc:()=>BEWIJS.koorde.sc(3)}]},
+  {n:'Extra: bijzondere stellingen',s:[
+    {id:'ceva',t:'De stelling van Ceva',p:'Dit gaat verder dan het examen. Trek vanuit elk hoekpunt een lijn door één punt S. Loop dan de driehoek rond. Er geldt altijd: <b>AF/FB · BD/DC · CE/EA = 1</b>. Is het product 1, dan gaan de lijnen andersom ook door één punt.',sc:()=>{const P=CD,S=[.4,-1],w=bary(S),D=opz(P[1],P[2],w[2],w[1]),E=opz(P[2],P[0],w[0],w[2]),F=opz(P[0],P[1],w[1],w[0]);return meetvlak(P,K=>K.vorm(P)+K.lijn(P[0],D,'m-lijn2')+K.lijn(P[1],E,'m-lijn2')+K.lijn(P[2],F,'m-lijn2')+K.punt(P[0],'A',{dx:-16,dy:20})+K.punt(P[1],'B',{dx:16,dy:20})+K.punt(P[2],'C')+K.punt(D,'D',{c:'m-pt2',dx:18,dy:-6})+K.punt(E,'E',{c:'m-pt2',dx:-18,dy:-6})+K.punt(F,'F',{c:'m-pt2',dy:28})+K.punt(S,'S',{dx:26,dy:-8}),{marge:46,alt:'Drie lijnen door punt S'});}},
+    {id:'menelaos',t:'De stelling van Menelaos',p:'Nu snijdt <b>één rechte lijn</b> de zijden, of hun verlengde. De snijpunten zijn F, D en E. Met lengtes is het product weer <b>AF/FB · BD/DC · CE/EA = 1</b>. Hier: 6/3 · 4/4 · 6/12 = 1.',sc:()=>{const [A,B,C]=driehoekZ(9,8,6),F=opz(A,B,6,3),D=midden(B,C),E=plus(C,min(C,A));return meetvlak([A,B,C,E],K=>K.vorm([A,B,C])+K.lijn(C,E,'m-hulp')+K.lijn(plus(F,maal(.12,min(F,E))),E,'m-lijn2')+K.zijde(A,F,'6',{weg:C})+K.zijde(F,B,'3',{weg:C})+K.zijde(B,D,'4',{weg:A})+K.zijde(D,C,'4',{weg:E})+K.zijde(C,E,'6',{weg:B})+K.zijde(A,C,'6',{weg:B})+K.punt(A,'A',{dx:-16,dy:20})+K.punt(B,'B',{dx:16,dy:20})+K.punt(C,'C',{dx:-18,dy:-6})+K.punt(D,'D',{c:'m-pt2',dx:-18,dy:20})+K.punt(E,'E',{c:'m-pt2'})+K.punt(F,'F',{c:'m-pt2',dx:-16,dy:-10}),{marge:46,alt:'Een lijn snijdt twee zijden en een verlengde'});}},
+    {id:'negenpunt',t:'De negenpuntscirkel',p:'In elke driehoek liggen negen punten op één cirkel: de <b>middens</b> van de zijden (blauw), de <b>voetpunten</b> van de hoogtelijnen (oranje) en de middens tussen het <b>hoogtepunt</b> H en de hoekpunten (zwart). De straal is de helft van de cirkel door A, B en C.',sc:()=>meetvlak([[-6.4,-4.2],[6.8,6.2]],K=>negenB(NPD,3)(K)+K.punt(NPD[0],'A',{dx:-14,dy:20})+K.punt(NPD[1],'B',{dx:14,dy:20})+K.punt(NPD[2],'C'),{marge:20,alt:'Driehoek met negen punten op één cirkel'})}]},
+  {n:'Veelgemaakte fouten',s:[
+    {id:'fout-kant',t:'De verkeerde boog',p:'Kijk altijd aan welke kant van de koorde het punt ligt. Aan <b>dezelfde</b> kant zijn omtrekshoeken gelijk. Aan de <b>andere</b> kant zijn ze samen 180°.',sc:()=>foutBeeld('Q ligt aan de andere kant\n∠APB = 65°, dus ∠AQB = 65°','Q ligt aan de andere kant\n∠AQB = 180° − 65° = 115°')},
+    {id:'fout-meten',t:'Meten is geen bewijs',p:'Je tekening is maar <b>één voorbeeld</b>. En meten is nooit precies. Een bewijs geldt voor alle gevallen, ook die je niet tekende.',sc:()=>foutBeeld('Ik heb het gemeten:\nde hoek is 90°','MA = MP = MB (stralen)\ndus …')},
+    {id:'fout-cirkel',t:'Gebruiken wat je moet bewijzen',p:'Moet je bewijzen dat N het midden is? Dan mag je dat <b>niet gebruiken</b> in je bewijs. Dit heet een cirkelredenering: je draait in een rondje.',sc:()=>foutBeeld('N is het midden,\ndus AN = BN, dus …','MN staat loodrecht op AB\n(gegeven), dus …')}]}
+];
+/* Een vaste tweeling voor de uitleg. */
+function VAST(d1,d2,sp,f=1){const P=[[0,0],[4.6,0],pool(3.4,62)],c=maal(1/3,P.reduce(plus)),z=(dr,s,m,q)=>P.map(p=>{let u=maal(q,min(p,c));if(s)u=[-u[0],u[1]];return plus(draaiP(u,dr),m);});return {P:z(d1,0,[-3,0],1),Q:z(d2,sp,[3,0],f)};}
+
+const LAB={id:'cirkels-bewijzen',titel:'Cirkels en bewijzen',LEVELS,startBeeld,startCap:'Een middelpuntshoek en een omtrekshoek',WALKS,HULP,renderVrij,
+  leerpadNoot:'De vergelijking van een cirkel oefen je bij <a href="vectoren.html">Vectoren en coördinaten</a>.',
+  uitlegInfo:['Waarom leer je bewijzen?','Een bewijs laat zien waarom iets altijd klopt. Zo leer je ook buiten de wiskunde scherp redeneren: wat weet ik zeker, en wat volgt daaruit?'],
+  doelen:['Je kunt rekenen met een middelpuntshoek en een omtrekshoek.','Je kunt omtrekshoeken op dezelfde boog vergelijken.','Je kunt de stelling van Thales gebruiken.','Je kunt hoeken in een koordenvierhoek berekenen.','Je kunt stralen en raaklijnen gebruiken om een hoek te berekenen.','Je kunt beslissen of twee driehoeken congruent zijn.','Je kunt bij een stap in een bewijs de reden geven.','Je kunt een bewijs in de goede volgorde opbouwen.','Extra: je kent Ceva, Menelaos en de negenpuntscirkel.'],
+  opRij:`<table><thead><tr><th>wat</th><th>stelling</th></tr></thead><tbody><tr><td>zelfde boog</td><td>omtrekshoek = middelpuntshoek : 2</td></tr><tr><td>omtrekshoeken, zelfde kant</td><td>even groot</td></tr><tr><td>omtrekshoeken, andere kant</td><td>samen 180°</td></tr><tr><td>middellijn (Thales)</td><td>omtrekshoek = 90°</td></tr><tr><td>koordenvierhoek</td><td>overstaande hoeken samen 180°</td></tr><tr><td>raaklijn</td><td>loodrecht op de straal</td></tr><tr><td>congruent</td><td>ZZZ, ZHZ, HZH, ZHH, ZZR</td></tr><tr><td>Ceva en Menelaos (extra)</td><td>AF/FB · BD/DC · CE/EA = 1</td></tr></tbody></table>`};
+start();
+</script>
+</body>
+</html>
