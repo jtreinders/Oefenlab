@@ -6,6 +6,8 @@ import { chart, drawings, lossData, metrics, reactions } from './beeld.js';
 
 import { BREED, HOOG, binnentekst, tekenBinnenin } from './binnenin.js';
 import { maakDetailkaart } from '../machines/detailkaart.js';
+import '../../gedeeld/uitleghulp.js';
+import { HULP } from './uitleghulp.js';
 
 const $ = selector => document.querySelector(selector);
 const ids = Object.keys(modules);
@@ -286,6 +288,15 @@ function showStep(step, focus) {
   if (focus) $('.step-index [aria-current=step]')?.focus();
 }
 
+// Naar een stap via zijn vaste id: vanuit een hulptekst, of terug van een ander lab.
+function naarStap(stapId) {
+  const doel = ids.find(key => modules[key].stapIds.includes(stapId));
+  if (!doel) return;
+  stopPlayback();
+  if (doel !== id || tab !== 'uitleg') go(doel, 'uitleg');
+  showStep(modules[doel].stapIds.indexOf(stapId), true);
+}
+
 function renderLesson() {
   const m = modules[id];
   const { step, example } = lessons[id];
@@ -298,6 +309,7 @@ function renderLesson() {
     <div class="lesson-body" aria-live="polite"><p class="small">${example === null ? `Stap ${step + 1} van ${m.steps.length}` : 'Meetvoorbeeld'}</p>
     <h3>${example === null ? title : m.examples[example][0]}</h3>
     <p>${example === null ? body : m.goal + ' Bekijk de doorsnede en lees de meetwaarden af.'}</p></div>
+    ${example === null ? UitlegHulp.html(m.stapIds[step], HULP, { titel: title, laatste: step === m.steps.length - 1 }) : ''}
     <div class="actions">
       <button id="lesson-prev" class="btn sec" ${step === 0 && example === null ? 'disabled' : ''}>← Vorige</button>
       <button id="lesson-next" class="btn" ${step === m.steps.length - 1 && example === null ? 'disabled' : ''}>Volgende →</button>
@@ -322,6 +334,9 @@ function renderLesson() {
     stopPlayback();
     showStep(example === null ? Math.max(0, Math.min(step + diff, m.steps.length - 1)) : 0, true);
   };
+  UitlegHulp.koppel({ gaNaar: naarStap });
+  // wie hulp opent, leest: het automatisch afspelen stopt dan
+  $('#werkblad .uhulp')?.addEventListener('click', event => { if (playback && event.target.closest('.uh-knop')) stopPlayback(); });
   $('#lesson-prev').onclick = () => move(-1);
   $('#lesson-next').onclick = () => move(1);
   $('#werkblad').onkeydown = event => {
@@ -456,5 +471,7 @@ clock.restart = () => {
   draw();
 };
 restoreRoute();
+const terugBij = UitlegHulp.hervat();
+if (terugBij) naarStap(terugBij);
 binnenkaart = maakDetailkaart($('#binnenin'), { titel: binnentitels.zon, breed: BREED, hoog: HOOG, teken: tekenBinnenin, tekst: binnentekst, haal: binnenin });
 werkBinnenBij();

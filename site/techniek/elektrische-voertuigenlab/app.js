@@ -7,6 +7,8 @@ import { formatteer as n } from './taal.js';
 import { maakDetailkaart } from '../machines/detailkaart.js';
 import { BREED, HOOG, motortekst, tekenMotor } from '../machines/motordetail.js';
 import { klopt, leesGetal } from '../elektromotorlab/model.js';
+import '../../gedeeld/uitleghulp.js';
+import { HULP } from './uitleghulp.js';
 
 const $ = id => document.getElementById(id);
 const werk = $('werkblad');
@@ -161,6 +163,7 @@ function renderUitleg() {
       <h3>${titel}</h3>
       <p>${tekst}</p>
     </div>
+    ${UitlegHulp.html(voorbeelden[u.voorbeeld].stapIds[u.stap], HULP, { titel, laatste: u.stap === stappen.length-1 && u.voorbeeld === voorbeelden.length-1 })}
     ${['accupakket','bms'].includes(id)?'':`<p class="small">${TEKENAFSPRAAK}</p>`}
     <div class="actions">
       ${knop('vorige','← Vorige',u.stap===0?'disabled':'')}
@@ -168,6 +171,7 @@ function renderUitleg() {
       ${knop('speel-uitleg',afspeel==='uitleg'?'Pauzeren':'Speel alles af')}
     </div>
   </section>${meetkaart()}`;
+  UitlegHulp.koppel({ gaNaar: naarStap });
 }
 
 function renderOefenKaart() {
@@ -412,6 +416,18 @@ function scrub(t) {
   tekenBeeld();
 }
 
+// Naar een stap via zijn vaste id: vanuit een hulptekst, of terug van een ander lab.
+function naarStap(stapId) {
+  for (const deel of moduleIds) {
+    const voorbeeld = lessen[deel].voorbeelden.findIndex(v => v.stapIds.includes(stapId));
+    if (voorbeeld < 0) continue;
+    navigeer(deel, 'uitleg');
+    uitleg().voorbeeld = voorbeeld;
+    zetUitlegstap(lessen[deel].voorbeelden[voorbeeld].stapIds.indexOf(stapId));
+    return;
+  }
+}
+
 function zetUitlegstap(stap, focus = true) {
   stop();
   uitleg().stap=Math.max(0,Math.min(stap,les().voorbeelden[uitleg().voorbeeld].stappen.length-1));
@@ -577,6 +593,13 @@ werk.addEventListener('change',e=>{
   }
 });
 
+// Wie hulp opent, leest: het automatisch afspelen stopt dan.
+werk.addEventListener('click',e=>{
+  if (afspeel!=='uitleg' || !e.target.closest('.uh-knop')) return;
+  stop();
+  werk.querySelector('[data-actie="speel-uitleg"]').textContent='Speel alles af';
+});
+
 werk.addEventListener('click',e=>{
   const btn=e.target.closest('button[data-actie]');
   if (!btn) return;
@@ -654,5 +677,7 @@ new ResizeObserver(()=>{
 }).observe($('stage'));
 
 routeLezen();
+const terugBij = UitlegHulp.hervat();
+if (terugBij) naarStap(terugBij);
 document.fonts.ready.then(()=>{ tekenBeeld(); tekenGrafiek(); });
 motorkaart=maakDetailkaart($('motordetail'),{ titel:'Kijk in de inverter en de motor', breed:BREED, hoog:HOOG, teken:tekenMotor, tekst:motortekst, haal:motorNu });

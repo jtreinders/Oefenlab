@@ -16,6 +16,7 @@ export const lessons = {
     presets: [['Zacht remmen', { pressure: 20 }], ['Hard remmen', { pressure: 90 }]],
     research: 'Speel dezelfde proef met 30 en 60 bar. Vergelijk bij 1 s de zuigerkracht en het remkoppel. Verander alleen de druk.',
     limit: 'Één wiel op een testrol met aandrijving. Blokken raken de schijf zodra druk opbouwt. Slijtage, speling, temperatuur en bandengrip zijn weggelaten. De slag is uitvergroot.',
+    stapIds: ['schijf-draait', 'schijf-klauw', 'schijf-koppel', 'schijf-los'],   // horen bij uitleghulp.js, in dezelfde volgorde als steps
     steps: [
       [0, 'De schijf draait mee', 'De schijf zit aan de wielnaaf. De klauw zit aan de wielophanging en draait niet mee. De twee blokken staan aan weerszijden van de schijf.'],
       [0.26, 'Remdruk bereikt de zuiger', 'Via de remleiding komt druk bij de zuiger. De zuiger drukt het binnenblok aan. De klauw schuift op zijn geleidepennen en trekt het buitenblok tegen de andere kant.'],
@@ -31,6 +32,7 @@ export const lessons = {
     presets: [['Weinig wrijving', { friction: 0.2 }], ['Veel wrijving', { friction: 0.5 }]],
     research: 'Vergelijk de kracht op beide schoenen bij 1 s. Verhoog alleen de wrijving. Welke schoen verandert het sterkst?',
     limit: 'Leidende en volgende schoen met vaste onderste steun. De zelfbekrachtiging volgt uit één vaste geometriefactor. De verplaatsing is uitvergroot. De trommel draait in één richting.',
+    stapIds: ['trommel-delen', 'trommel-uitzetten', 'trommel-oplopend', 'trommel-veren'],   // horen bij uitleghulp.js, in dezelfde volgorde als steps
     steps: [
       [0, 'Trommel en schoenen', 'De trommel draait met het wiel. De schoenen zitten aan de vaste remankerplaat. De terugtrekveren houden de schoenen vrij van de trommel.'],
       [0.28, 'Wielcilinder zet de schoenen uit', 'Remdruk duwt de twee zuigers uit elkaar. De schoenen draaien om hun steunpunten. Hun voeringen raken de binnenkant van de trommel.'],
@@ -50,6 +52,7 @@ export const lessons = {
     presets: [['Nat asfalt', { surface: 'nat' }], ['Los grind', { surface: 'grind' }], ['Glad ijs', { surface: 'ijs' }]],
     research: 'Vergelijk nat asfalt en los grind. Houd beginsnelheid en pedaalvraag gelijk. Zet de tijdschuif helemaal rechts voor de remwegen. Bekijk ook de slip tijdens beide proeven.',
     limit: 'Rechte weg met vier gelijke banden en vaste wielbelasting. Er is geen reactietijd. Vereenvoudigde bandcurven en een ideale voertuigsnelheidsschatting. De regelaar stopt bij lage snelheid met ingrijpen. Grindophoping is verwerkt in de bandcurve. De modelwaarden voorspellen geen echte remweg.',
+    stapIds: ['abs-sensor', 'abs-slip', 'abs-regelaar', 'abs-vergelijken'],   // horen bij uitleghulp.js, in dezelfde volgorde als steps
     steps: [
       [0, 'Sensor meet wieltoerental', 'Ieder wiel heeft een toerentalsensor. De regelaar vergelijkt in deze proef de snelheid van de wielomtrek met een schatting van de voertuigsnelheid.'],
       [0.65, 'Slip loopt op', 'Bij remmen draait het wiel langzamer dan bij vrij rollen. Met 0% slip rolt het vrij. Bij 100% slip staat het wiel stil terwijl de auto nog schuift.'],
@@ -70,6 +73,7 @@ export const lessons = {
     presets: [['Onderstuur links', { balance: 'onderstuur', steer: 6 }], ['Overstuur links', { balance: 'overstuur', steer: 6 }], ['Overstuur rechts', { balance: 'overstuur', steer: -6 }]],
     research: 'Vergelijk onderstuur met overstuur bij dezelfde snelheid. Welk wiel remt bij 1,9 s? Draai daarna de stuurhoek om en controleer of het remwiel van kant wisselt.',
     limit: 'Tweesporentekening met een tweewielmodel voor de dwarskrachten en een dwarsarm voor selectief remmen. Vaste aslasten en vereenvoudigde wrijvingsgrens. De stuurwens kan buiten het gripbereik vallen. Geen ingreep in aandrijfkoppel, lastwissel of volledig bandenmodel. Bij grote slip blijft de uitkomst kwalitatief.',
+    stapIds: ['esp-gieren', 'esp-afwijking', 'esp-remt', 'esp-grens'],   // horen bij uitleghulp.js, in dezelfde volgorde als steps
     steps: [
       [0.75, 'Stuurwens en meting', 'De stuurhoeksensor geeft de stuurwens. Een giersensor meet hoe snel de auto om zijn verticale as draait. In het beeld zie je ook waarheen de auto werkelijk beweegt.'],
       [1.9, 'Onderstuur of overstuur', 'Bij onderstuur draait de auto te weinig de bocht in, vaak doordat de voorbanden hun gripgrens bereiken. Bij overstuur draait hij te ver in en gaat de achterkant naar buiten.'],
@@ -90,6 +94,7 @@ export const lessons = {
     presets: [['Parkeren', { speed: 0 }], ['Hogere snelheid', { speed: 100 }], ['Hulp uit', { type: 'uit' }]],
     research: 'Lees bij 1,25 s het handkoppel af. Vergelijk de drie soorten hulp met gelijke snelheid en weerstand. Verhoog daarna alleen de snelheid.',
     limit: 'Het stuur volgt een opgelegde slag. Weerstand en hulp volgen eenvoudige onderwijsfuncties. Alleen een elektrische variant krijgt in dit model snelheidsafhankelijke hulpversterking. Geen voorspelling van pompdebiet, energieverbruik of stuurgevoel.',
+    stapIds: ['stuur-tandheugel', 'stuur-hulp', 'stuur-omkeren', 'stuur-snelheid'],   // horen bij uitleghulp.js, in dezelfde volgorde als steps
     steps: [
       [0, 'Stuurwiel en tandheugel', 'Het rondsel zet de draaiing van het stuur om in een schuifbeweging. De tandheugel beweegt de spoorstangen die de wielen verdraaien.'],
       [1.25, 'De bestuurder krijgt hulp', 'De hulp levert een deel van de kracht op de tandheugel. De bestuurder levert het resterende deel. Vergelijk dit met de stand Zonder hulp.'],
@@ -112,6 +117,7 @@ export const lessons = {
     presets: [['Drempel', { profile: 'drempel' }], ['Golvend, weinig demping', { profile: 'golvend', damping: 300, height: 20 }]],
     research: 'Speel een drempelproef met lage en hoge demping. Vergelijk de beweging vanaf 1 s. Kies daarna Golvend en onderzoek de omgeving van de geschatte eigenfrequentie.',
     limit: 'Kwartauto rond de statische rijhoogte. Twee massa’s, lineaire veer, lineaire demper en band als tweede veer. De band kan in het model trekken en contactverlies ontbreekt. Geen aanslag of links-rechtsbeweging. Grote uitslagen en nul demping zijn onderwijsgrensgevallen.',
+    stapIds: ['veer-delen', 'veer-wiel', 'veer-demper', 'veer-golven'],   // horen bij uitleghulp.js, in dezelfde volgorde als steps
     steps: [
       [0, 'Eén hoek van de auto', 'De veer draagt een deel van de carrosserie. De schokdemper zit tussen dezelfde twee bewegende delen. De band veert ook een beetje.'],
       [0.66, 'Het wiel gaat omhoog', 'Op de drempel gaat eerst het wiel omhoog. De veer wordt korter en drukt de carrosserie omhoog. Hoe meer de veer wordt ingedrukt, hoe groter de veerkracht.'],
@@ -132,6 +138,7 @@ export const lessons = {
     presets: [['Losse beweging carrosserie', { coupling: 0 }], ['Eén wiel omhoog', { side: 'rechts', coupling: 35 }], ['Beide wielen omhoog', { side: 'beide', coupling: 35 }]],
     research: 'Zet volgen op 0% en ga naar 0,72 s. Vergelijk de wielstand van beide armtypen. Zet volgen terug op 35% en vergelijk één drempel met twee gelijke drempels.',
     limit: 'Vlakke projectie van stijve draagarmen en fusees. Wielhoogte is opgelegd. De carrosserie volgt een instelbaar deel van de hoogte en helling, zonder traagheid. Het is een meetkundig model zonder stuurgeometrie, bandvervorming of voorspelling van rijkrachten.',
+    stapIds: ['oph-armen', 'oph-camber', 'oph-rollen', 'oph-drempels'],   // horen bij uitleghulp.js, in dezelfde volgorde als steps
     steps: [
       [0, 'Draagarmen leiden het wiel', 'Een bovenarm en onderarm verbinden de carrosserie met de fusee. De fusee is het deel waaraan het wiel is bevestigd. Elke arm draait om zijn binnenste draaipunt.'],
       [0.72, 'Wielstand verandert bij inveren', 'Door een korte bovenarm beschrijft het bovenste gewricht een andere boog. Het wiel kan bovenaan naar binnen kantelen. Dat noemen we negatief camber of negatieve wielvlucht.'],

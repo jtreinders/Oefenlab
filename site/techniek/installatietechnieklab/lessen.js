@@ -32,6 +32,7 @@ export const modules = {
       { title: 'Cv-water en kamer', y: 'Temperatuur (°C)', curves: [series('supply', 'Aanvoer'), series('ret', 'Retour'), series('room', 'Kamer')] },
       { title: 'Warmte en verlies', y: 'Vermogen (kW)', curves: [series('heat', 'Radiator'), series('loss', 'Verlies kamer'), series('gas', 'Gas')] },
     ],
+    stapIds: ['cv-vraag', 'cv-ketel', 'cv-radiator', 'cv-condens'],   // horen bij uitleghulp.js, in dezelfde volgorde als steps
     steps: [
       step('Thermostaat vraagt warmte', 'De thermostaat vergelijkt de kamertemperatuur met de ingestelde temperatuur. Bij warmtevraag start de pomp.', 'thermostaat'),
       step('Ketel verwarmt het water', 'Verbrandingsgassen geven warmte af door de wand van de warmtewisselaar. Het water blijft in een gesloten kring.', 'ketel'),
@@ -73,6 +74,7 @@ export const modules = {
       meter('coldHeat', 'Warmte opgenomen door koude stroom', 'kW'), meter('effect', 'Effectiviteit', '%'), meter('ua', 'Werkelijke UA', 'kW/K', 2), meter('ntu', 'Overdrachtsgetal NTU', '', 2), meter('lmtd', 'Logaritmisch gemiddeld temperatuurverschil', 'K', 2), meter('correction', 'LMTD-correctiefactor F', '', 3)],
     charts: [{ title: 'Temperaturen langs de wisselaar', x: 'Afstand vanaf warme ingang (%)', y: 'Temperatuur (°C)',
       curves: [series('hot', 'Warme stroom'), series('cold', 'Koude stroom')], labels: ['Warme ingang', 'Warme uitgang'] }],
+    stapIds: ['wis-wand', 'wis-meestroom', 'wis-tegenstroom', 'wis-mantelbuis', 'wis-kruisstroom', 'wis-platen'],   // horen bij uitleghulp.js, in dezelfde volgorde als steps
     steps: [
       step('Twee gescheiden stromen', 'De vloeistoffen stromen langs een metalen wand. Door de wand gaat warmte van warm naar koud.', 'wand'),
       step('Meestroom', 'Beide stromen gaan naar rechts. Dicht bij de ingang is het temperatuurverschil groot. Verderop komen de temperaturen bij elkaar.', 'warm'),
@@ -117,6 +119,7 @@ export const modules = {
       meter('shortage', 'Tekort', 'kW'), meter('fraction', 'Aandeel nuttig geleverd', '%')],
     charts: [{ title: 'Temperaturen langs het net', x: 'Afstand vanaf warmtebron (%)', y: 'Temperatuur (°C)',
       curves: [series('supply', 'Aanvoer'), series('return', 'Retour')], labels: ['Warmtebron', 'Woningen'] }],
+    stapIds: ['net-bron', 'net-leidingen', 'net-afleverset', 'net-retour'],   // horen bij uitleghulp.js, in dezelfde volgorde als steps
     steps: [
       step('De warmtebron', 'Een centrale bron verwarmt netwater. Het water neemt energie mee in de aanvoerleiding.', 'bron'),
       step('Twee transportleidingen', 'De pomp laat water heen en terug stromen. Door de isolatie ontsnapt onderweg nog steeds een deel van de warmte.', 'leiding', { length: 3 }),
@@ -161,6 +164,7 @@ export const modules = {
       { title: 'Collector en voorraadvat', y: 'Temperatuur (°C)', curves: [series('collector', 'Collector'), series('tank', 'Vat')] },
       { title: 'Warmte in en uit het vat', y: 'Vermogen (kW)', curves: [series('collected', 'Van collector'), series('draw', 'Afname'), series('stored', 'Netto opslag')] },
     ],
+    stapIds: ['zon-collector', 'zon-pomp', 'zon-spiraal', 'zon-vat'],   // horen bij uitleghulp.js, in dezelfde volgorde als steps
     steps: [
       step('De collector vangt zonlicht', 'Een donkere plaat neemt zonnestraling op. De vloeistof in de buizen krijgt een deel van de warmte.', 'collector'),
       step('Pomp aan als het zin heeft', 'De pomp voert warmte van de collector naar het vat. Bij weinig zon kan de collector kouder zijn dan het vat. De pomp blijft dan uit.', 'pomp', { sun: 100 }),
@@ -204,6 +208,7 @@ export const modules = {
       { title: 'Kamer en koudemiddel', y: 'Temperatuur (°C)', curves: [series('room', 'Kamer'), series('evaporator', 'Verdamper'), series('condenser', 'Condensor')] },
       { title: 'Energiebalans airco', y: 'Vermogen (kW)', curves: [series('heatIn', 'Koeling binnen'), series('power', 'Stroom'), series('heatOut', 'Warmte buiten')] },
     ],
+    stapIds: ['airco-verdamper', 'airco-compressor', 'airco-condensor', 'airco-ventiel'],   // horen bij uitleghulp.js, in dezelfde volgorde als steps
     steps: [
       step('Verdamper in de kamer', ONDERDELEN.verdamper.wat, 'verdamper'),
       step('Compressor buiten', ONDERDELEN.compressor.wat, 'compressor'),
