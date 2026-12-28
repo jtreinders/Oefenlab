@@ -25,7 +25,7 @@
 
    Een animatie in een hulptekst: zet `<div data-uh-anim="naam"></div>` in de tekst en registreer
      UitlegHulp.animaties.naam = { duur: 9000, fasen: 4, naam: 'Wat je ziet', teken: t => ({ svg: '<svg …>', tekst: 'toestand in woorden' }) };
-   t loopt van 0 tot 1. De animatie speelt één keer, kan op pauze en opnieuw. Ze begint pas als ze voor de helft in beeld is
+   t loopt van 0 tot 1. De animatie speelt één keer en kan op pauze. Na afloop wordt de afspeelknop *Opnieuw afspelen*. Ze begint pas als ze voor de helft in beeld is
    (besluit JT 27-12-2026, #2473); tot dan staat het eerste beeld er al. Bij "minder beweging" staat ze stil
    en bladert de leerling zelf door de fasen.
 
@@ -69,6 +69,7 @@
 .uh-anim .uh-bediening{display:flex;flex-wrap:wrap;gap:8px}
 .uh-anim .uh-bediening button{min-height:44px;border:2px solid var(--line,#c9d3e0);background:var(--card,#fff);color:var(--ink,#16233b);border-radius:10px;padding:.2em .9em;font:inherit;font-weight:700;cursor:pointer}
 .uh-anim .uh-bediening button:hover{border-color:var(--vak,#1d4fd8)}
+.uh-anim .uh-bediening [hidden]{display:none}
 .uh-anim .uh-bediening button[disabled]{opacity:.5;cursor:default}
 .uh-anim figcaption{font-size:.95rem}
 .uhulp :focus-visible{outline:3px solid var(--ink,var(--ol-ink,#16233b));outline-offset:2px}`;
@@ -127,7 +128,7 @@
         if (!el.isConnected) { stop(); return; }
         if (!pauze && !document.hidden) t = Math.min(1, t + (nu - vorige) / def.duur);
         vorige = nu; teken();
-        if (t >= 1) { raf = 0; if (knop('pauze')) knop('pauze').disabled = true; return; }
+        if (t >= 1) { raf = 0; if (knop('pauze')) { knop('pauze').textContent = 'Opnieuw afspelen'; if (document.activeElement === knop('opnieuw')) knop('pauze').focus(); knop('opnieuw').hidden = true; } return; }
         raf = requestAnimationFrame(stap);
       };
       let kijker = null;   // wacht tot de animatie in beeld komt
@@ -140,8 +141,9 @@
         knop('volgende').onclick = () => { fase = Math.min(fasen - 1, fase + 1); zet(); };
         zet();
       } else {
-        knop('pauze').onclick = e => { pauze = !pauze; e.currentTarget.textContent = pauze ? 'Afspelen' : 'Pauzeren'; };
-        knop('opnieuw').onclick = () => { t = 0; pauze = false; knop('pauze').textContent = 'Pauzeren'; knop('pauze').disabled = false; begin(); };
+        const opnieuw = () => { t = 0; pauze = false; knop('pauze').textContent = 'Pauzeren'; knop('opnieuw').hidden = false; begin(); };
+        knop('pauze').onclick = e => { if (t >= 1) { opnieuw(); return; } pauze = !pauze; e.currentTarget.textContent = pauze ? 'Afspelen' : 'Pauzeren'; };
+        knop('opnieuw').onclick = opnieuw;
         teken();
         if ('IntersectionObserver' in window) { kijker = new IntersectionObserver(l => { if (l.some(x => x.intersectionRatio >= .5)) begin(); }, { threshold: .5 }); kijker.observe(doek); }
         else begin();
