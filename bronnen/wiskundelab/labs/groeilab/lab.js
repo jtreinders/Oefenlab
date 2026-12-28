@@ -1,6 +1,6 @@
 /* Groeilab: groeifactor, exponentiële groei, andere tijdseenheden, lineair of exponentieel. */
 const G=OefenGrafiek,grafiek=G.grafiek;
-const nlx=(x,d)=>nl(Math.round(x*10**d)/10**d);
+const nlx=(x,d)=>String(Math.round(x*10**d)/10**d).replace('.',',').replace('-','−');
 // Venster voor groei: t van 0 tot tmax, N van 0 tot boven het maximum.
 function gv(tmax,vals){const mx=Math.max(...vals,1),st=G.stapVoor(mx*1.15);return {x0:0,x1:tmax,y0:0,y1:Math.ceil(mx*1.15/st)*st,xnaam:'t',ynaam:'N'};}
 const CONTEXT=[
