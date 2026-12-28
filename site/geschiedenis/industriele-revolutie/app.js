@@ -2,6 +2,7 @@ import {mount,$,fmt,option,field,range,controls,button,head} from '../lab.js';
 import {firstYear,lastYear,presets,transports,laws,grow,historical,steden,stadVan} from './model.js';
 import {graphs,series,value,paintTrend,trendLegend,paintCity} from './stadsbeeld.js';
 import {context,contextKey,contextHref,laadStadsbeelden,tijdlijnFiguur,kinderarbeidBron} from './historisch-beeld.js';
+import {HULP} from './uitleghulp.js';
 import {levels,lessons} from './oefenen.js';
 
 const sources = {
@@ -239,7 +240,7 @@ $('#bronnen').innerHTML = `<p>Leerdoelen: urbanisatie verklaren, productie onder
   <p><strong>Nederlandse stad: Enschede in Twente (vmbo GS/K/6).</strong> Gekozen boven Tilburg (wol) omdat Twente het bekendste voorbeeld van late Nederlandse industrialisatie in de textiel is en de bronnen er duidelijke ijkjaren voor geven. Startwaarden en regels: (1) rond 1795 werkten in Twente zo'n 6.000 wevers thuis (huisnijverheid): het model start daarom zonder fabrieken, met een groot ommeland (26.000) en 8.300 inwoners; (2) de eerste stoomspinnerij van Twente kwam in 1830 in Almelo, de Enschedese katoenspinnerij in 1835; vóór 1830 werkt mechanisatie in het model niet en tussen 1830 en 1850 groeien fabrieken half zo snel; (3) vóór de stadsbrand van 1862 hadden 16 fabrieken in en rond Enschede een stoommachine; na 1850 groeien fabrieken sneller (factor 1,5); (4) de gemeente Enschede (huidige grenzen) telde 11.750 inwoners in 1850; het model is daarop afgesteld (ongeveer 11.700 in 1850 bij de standaardinstellingen); (5) spoor Zutphen–Hengelo–Enschede vanaf 1 juli 1866; (6) in 1854 werkten bij de Enschedese katoenspinnerij 77 jongens en 73 meisjes naast 79 mannen en 5 vrouwen; het model rekent voorzichtig met een kinderaandeel van 30% (Britse stad 25%), omdat niet alle jongens en meisjes jonger dan twaalf waren; (7) het Kinderwetje van Van Houten (1874) werkt vanaf modeljaar 1875, maar het voorzag niet in toezicht: zonder inspectie werkt een wet in het model hoogstens als de beperkte fabriekswet; (8) de Arbeidswet van 1889 en de arbeidsinspectie van 1890 geven vanaf 1890 het volle effect. Er wordt in Twente niet naar het platteland teruggetrokken (geen negatieve migratie): wie geen fabriekswerk had, bleef thuis weven. Bronnen: ${sourceLink('mip-enschede')}, ${sourceLink('mip-twente')}, ${sourceLink('canon-kinder')}, ${sourceLink('cbs-kinderwet')}, ${sourceLink('techniek-nl')}. De cijfers zijn afgerond; de modelwaarden na 1850 zijn geen statistiek van Enschede.</p>
   <ul>${Object.keys(sources).map(id=>`<li>${sourceLink(id)}</li>`).join('')}</ul>`;
 
-mount({
+mount({hulp:HULP,
   restore,paint,caption,explore,sync,bind,lessons,levels,
   attach: api=>laadStadsbeelden(()=>api.repaint()),
   reference:`<section class="card"><h2>Feiten en berekeningen</h2><p>Een wetstekst vertelt welke regel werd afgesproken. Een inspectieverslag kan vertellen hoe die regel in de praktijk werkte. De grafiek hoort bij jouw instellingen en de regels van dit model.</p>${kinderarbeidBron()}</section>`

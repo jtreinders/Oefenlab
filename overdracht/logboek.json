@@ -14726,5 +14726,27 @@
       "techniek/elektrische-voertuigenlab/index.html",
       "techniek/procesindustrielab/index.html"
     ]
+  },
+  {
+    "id": "hulpknoppen-geschiedenis-weer",
+    "publicatiedatum": null,
+    "titel": "Hulpknoppen bij geschiedenis en Weer en klimaat",
+    "omschrijving": "Bij Grenzen door de tijd, Handelsroutes, Industriële revolutie en Weer en klimaat staat onder lastige stappen nu de knop Ik snap het nog niet. Een korte animatie legt de stof anders uit. Zo zie je waarom lucht afkoelt als ze over een berg gaat.",
+    "vak": "geschiedenis",
+    "lab": null,
+    "onderdeel": "Uitleg bij geschiedenis en weer",
+    "url": null,
+    "type": "verbeterd",
+    "prs": [
+      2642
+    ],
+    "status": "concept",
+    "publicatiebewijs": null,
+    "bewijsbestanden": [
+      "geschiedenis/tijdreislab/uitleghulp.js",
+      "geschiedenis/handelslab/uitleghulp.js",
+      "geschiedenis/industriele-revolutie/uitleghulp.js",
+      "aardrijkskunde/weerlab/uitleghulp.js"
+    ]
   }
 ]
