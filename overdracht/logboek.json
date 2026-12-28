@@ -15243,6 +15243,27 @@
     ]
   },
   {
+    "id": "oefentoetsen-aardrijkskunde-nagekeken",
+    "publicatiedatum": null,
+    "titel": "Oefentoetsen aardrijkskunde nagekeken",
+    "omschrijving": "Alle vragen bij aardrijkskunde zijn nagelezen en nagerekend. Uitleg over regen bij bergen en over steden is preciezer gemaakt.",
+    "vak": "toetslab",
+    "lab": "toetslab/toetslab.html",
+    "onderdeel": null,
+    "url": null,
+    "type": "verbeterd",
+    "prs": [
+      2687
+    ],
+    "status": "concept",
+    "publicatiebewijs": null,
+    "bewijsbestanden": [
+      "toetslab/banken/weer-en-klimaat.vragen.js",
+      "toetslab/banken/de-stad.vragen.js",
+      "toetslab/banken/zuid-amerika.vragen.js"
+    ]
+  },
+  {
     "id": "trillingen-nieuw",
     "publicatiedatum": null,
     "titel": "Nieuw: Trillingen",
