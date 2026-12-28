@@ -4,6 +4,8 @@ import { plot } from './grafiek.js';
 import { maakOefenen } from '../oefenen/oefenen.js';
 import { oefenmodules, naarLab, oplossen } from './oefenmodel.js';
 import { keuzeHtml } from '../installatietechnieklab/installaties.js';
+import '../../gedeeld/uitleghulp.js';
+import { HULP } from './uitleghulp.js';
 
 const $ = selector => document.querySelector(selector);
 const keys = Object.keys(modules);
@@ -270,6 +272,7 @@ function renderLesson() {
       <div class="knoppen wdots" role="group" aria-label="Stap kiezen">${lab.steps.map(([title], i) =>
         `<button class="chipbtn" type="button" data-step="${i}" aria-label="Stap ${i + 1}, ${title}" aria-pressed="false">${i + 1}</button>`).join('')}</div>
       <div class="wstep" id="uitlegtekst" aria-live="polite"></div>
+      <div id="uitleghulp"></div>
       <div class="knoppen">
         <button id="vorigestap" class="btn sec" type="button">← Vorige</button>
         <button id="volgendestap" class="btn sec" type="button">Volgende →</button>
@@ -333,11 +336,25 @@ function stopAutoplay() {
   button.textContent = '▶ Speel alles af';
   button.setAttribute('aria-pressed', 'false');
 }
+// Naar een stap via zijn vaste id: vanuit een hulptekst, of terug van een ander lab.
+function naarStap(stapId, push = true) {
+  const onderdeel = keys.find(key => modules[key].stapIds.includes(stapId));
+  if (!onderdeel) return;
+  stopAutoplay();
+  experiments[onderdeel].step = modules[onderdeel].stapIds.indexOf(stapId);
+  experiments[onderdeel].example = null;
+  if (onderdeel === id && mode === 'uitleg') updateLesson(true);
+  else setRoute(onderdeel, 'uitleg', push);
+}
+// Wie hulp opent, leest: de automatische uitleg stopt dan.
+work.addEventListener('click', event => { if (event.target.closest('#uitleghulp')) stopAutoplay(); });
 function updateLesson(reset) {
   const { step, example } = experiment();
   const [title, description, preset] = lesson().steps[step];
   $('#uitlegnummer').textContent = 'Stap ' + (step + 1) + ' van ' + lesson().steps.length;
   $('#uitlegtekst').innerHTML = '<h3>' + title + '</h3><p>' + description + '</p>';
+  $('#uitleghulp').innerHTML = UitlegHulp.html(lesson().stapIds[step], HULP, { titel: title, laatste: step === lesson().steps.length - 1 });
+  UitlegHulp.koppel({ gaNaar: naarStap });
   work.querySelectorAll('[data-step]').forEach(b => b.setAttribute('aria-pressed', String(Number(b.dataset.step) === step)));
   work.querySelectorAll('[data-example]').forEach(b => b.setAttribute('aria-pressed', String(Number(b.dataset.example) === (example ?? preset))));
   $('#vorigestap').disabled = step === 0;
@@ -490,4 +507,8 @@ new IntersectionObserver(([entry]) => {
 window.addEventListener('popstate', () => setRoute(...route(), false));
 window.addEventListener('hashchange', () => setRoute(...route(), false));
 setMotion();
-setRoute(...route(), false);
+const terugBij = UitlegHulp.hervat();
+if (keys.some(key => modules[key].stapIds.includes(terugBij))) {
+  naarStap(terugBij, false);
+  history.replaceState(null, '', '#' + id + '/uitleg');
+} else setRoute(...route(), false);
