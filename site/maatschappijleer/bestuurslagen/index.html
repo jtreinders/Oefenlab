@@ -34,6 +34,7 @@ table.over td{padding:5px;border-bottom:1px solid var(--line);vertical-align:top
 @media (max-width:520px){dl.feiten{grid-template-columns:1fr}dl.feiten dd{margin-bottom:6px}ul.taken{columns:1}}
 </style>
 <script src="../../gedeeld/onderwijsvisie.js" defer></script>
+<script src="../../gedeeld/niveau.js"></script>
 </head>
 <body data-vak="maatschappijleer">
 <div class="wrap">
@@ -140,15 +141,16 @@ const ORGANEN=[
 ];
 
 /* ---------- niveau en tabbladen ---------- */
-let NIV=lees('niveau','vmbo')==='havo'?'havo':'vmbo';
+const NIVEAUS=[{id:'vmbo',naam:'vmbo'},{id:'havo',naam:'havo/vwo'}];
+let NIV=Niveau.start(NIVEAUS,lees('niveau',null));
 const zetNiv=n=>{NIV=n;bewaar('niveau',n);document.querySelectorAll('#niv button').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.n===n)));};
 zetNiv(NIV);
-document.querySelectorAll('#niv button').forEach(b=>b.onclick=()=>{if(TAB==='oefen'&&OEF.bezig())return;zetNiv(b.dataset.n);render();});
+document.querySelectorAll('#niv button').forEach(b=>b.onclick=()=>{if(TAB==='oefen'&&OEF.bezig())return;Niveau.bewaar(NIVEAUS,b.dataset.n);zetNiv(b.dataset.n);render();});
 let TAB='vrij';const qp=new URLSearchParams(location.search).get('tab');if(['oefen','vrij','uitleg'].includes(qp))TAB=qp;
 function kiesTab(t){TAB=t;clearTimeout(speel);speel=null;document.querySelectorAll('nav.tabs button').forEach(x=>x.setAttribute('aria-selected',String(x.dataset.tab===t)));render();}
 document.querySelectorAll('nav.tabs button').forEach(b=>{b.onclick=()=>kiesTab(b.dataset.tab);
   b.onkeydown=e=>{const t=['vrij','uitleg','oefen'],i=t.indexOf(b.dataset.tab);if(e.key==='ArrowRight'||e.key==='ArrowLeft'){e.preventDefault();const n=t[(i+(e.key==='ArrowRight'?1:2))%3];kiesTab(n);document.querySelector(`nav.tabs [data-tab="${n}"]`).focus();}};});
-function render(){document.body.classList.remove('vraag-actief');$('#score').hidden=true;document.querySelectorAll('#niv button').forEach(b=>b.disabled=TAB==='oefen'&&OEF.bezig());({oefen:()=>OEF.render(),vrij:renderVrij,uitleg:renderUitleg})[TAB]();}
+function render(){Niveau.moeilijkheid(TAB==='oefen');document.body.classList.remove('vraag-actief');$('#score').hidden=true;document.querySelectorAll('#niv button').forEach(b=>b.disabled=TAB==='oefen'&&OEF.bezig());({oefen:()=>OEF.render(),vrij:renderVrij,uitleg:renderUitleg})[TAB]();}
 function caption(f,t){$('#caption').innerHTML=`<div class="f">${f}</div><div class="hand">${t}</div>`;}
 
 /* ---------- het beeld: vijf lagen ---------- */
@@ -189,7 +191,7 @@ function renderVrij(){
       ${l.gekozen2?`<dt>Ook gekozen</dt><dd><b>${esc(l.gekozen2.naam)}</b>, door ${esc(l.gekozen2.door)}, ${esc(l.gekozen2.termijn)}.</dd>`:''}
       <dt>Bestuur</dt><dd><b>${esc(l.bestuur.naam)}</b>. ${esc(l.bestuur.uitleg)}</dd>
       <dt>Voorzitter</dt><dd><b>${esc(l.voorzitter.naam)}</b>, ${esc(l.voorzitter.door)}.</dd>
-      ${l.extra&&NIV==='havo'?`<dt>Let op</dt><dd>${esc(l.extra)}</dd>`:''}
+      ${l.extra?`<dt>Let op <span class="nivlabel">havo/vwo</span></dt><dd>${esc(l.extra)}</dd>`:''}
       <dt>Eigen belasting</dt><dd>${l.belasting.length?l.belasting.map(esc).join(', '):'Geen belasting die burgers rechtstreeks aan de EU betalen.'}</dd>
     </dl>
     <h3>Voorbeelden van taken</h3><ul class="taken">${l.taken.map(t=>`<li>${esc(t)}</li>`).join('')}</ul></section>

@@ -39,6 +39,7 @@
 @media (max-width:520px){.meter .rij{grid-template-columns:7em minmax(0,1fr) 5em}}
 </style>
 <script src="../../gedeeld/onderwijsvisie.js" defer></script>
+<script src="../../gedeeld/niveau.js"></script>
 </head>
 <body data-vak="maatschappijleer">
 <div class="wrap">
@@ -103,9 +104,11 @@ const KLEUR_UIT=['#0f766e','#15803d','#4d7c0f','#a16207','#c2410c','#b91c1c','#9
 const logo=p=>`<span class="logo-p" style="background:${p.kleur}">${esc(p.id)}</span>`;
 
 /* ---------- niveau en tabbladen ---------- */
-let NIV=lees('niveau','vmbo')==='havo'?'havo':'vmbo';
+const NIVEAUS=[{id:'vmbo',naam:'vmbo'},{id:'havo',naam:'havo/vwo',extra:'de officiële namen van de uitgaven, preventief toezicht, kapitaallasten en dualisme'}];
+let NIV=Niveau.start(NIVEAUS,lees('niveau',null));
+Niveau.regel(NIVEAUS,NIV);
 let W=lees('wijz',{});
-document.querySelectorAll('#niv button').forEach(b=>{b.setAttribute('aria-pressed',String(b.dataset.n===NIV));b.onclick=()=>{NIV=b.dataset.n;bewaar('niveau',NIV);document.querySelectorAll('#niv button').forEach(x=>x.setAttribute('aria-pressed',String(x===b)));render();};});
+document.querySelectorAll('#niv button').forEach(b=>{b.setAttribute('aria-pressed',String(b.dataset.n===NIV));b.onclick=()=>{NIV=b.dataset.n;bewaar('niveau',NIV);Niveau.bewaar(NIVEAUS,NIV);Niveau.regel(NIVEAUS,NIV);document.querySelectorAll('#niv button').forEach(x=>x.setAttribute('aria-pressed',String(x===b)));render();};});
 let TAB='vrij';const qp=new URLSearchParams(location.search).get('tab');if(['oefen','vrij','uitleg'].includes(qp))TAB=qp;
 function kiesTab(t){TAB=t;stop();document.querySelectorAll('nav.tabs button').forEach(x=>x.setAttribute('aria-selected',String(x.dataset.tab===t)));render();}
 document.querySelectorAll('nav.tabs button').forEach(b=>{b.onclick=()=>kiesTab(b.dataset.tab);

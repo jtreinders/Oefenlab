@@ -45,6 +45,7 @@
 @media (max-width:520px){.meter .rij{grid-template-columns:7.5em minmax(0,1fr) 4em}}
 </style>
 <script src="../../gedeeld/onderwijsvisie.js" defer></script>
+<script src="../../gedeeld/niveau.js"></script>
 </head>
 <body data-vak="maatschappijleer">
 <div class="wrap">
@@ -106,11 +107,12 @@ const KLEUR_IN=['#86198f','#a21caf','#c026d3','#7e22ce','#6d28d9','#4338ca','#1d
 const KLEUR_UIT=['#0f766e','#15803d','#4d7c0f','#a16207','#c2410c','#b91c1c','#9d174d','#475569','#64748b','#334155','#0e7490','#78716c','#1e293b'];
 
 /* ---------- niveau en tabbladen ---------- */
-let NIV=lees('niveau','vmbo')==='havo'?'havo':'vmbo';
+const NIVEAUS=[{id:'vmbo',naam:'vmbo'},{id:'havo',naam:'havo/vwo',extra:'alle posten van de begroting apart, het budgetrecht en het EMU-saldo'}];
+let NIV=Niveau.start(NIVEAUS,lees('niveau',null));
 let W=lees('wijz-'+NIV,{});
-const zetNiv=n=>{NIV=n;bewaar('niveau',n);W=lees('wijz-'+n,{});document.querySelectorAll('#niv button').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.n===n)));};
+const zetNiv=n=>{NIV=n;Niveau.regel(NIVEAUS,n);bewaar('niveau',n);W=lees('wijz-'+n,{});document.querySelectorAll('#niv button').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.n===n)));};
 zetNiv(NIV);
-document.querySelectorAll('#niv button').forEach(b=>b.onclick=()=>{zetNiv(b.dataset.n);render();});
+document.querySelectorAll('#niv button').forEach(b=>b.onclick=()=>{Niveau.bewaar(NIVEAUS,b.dataset.n);zetNiv(b.dataset.n);render();});
 let TAB='vrij';const qp=new URLSearchParams(location.search).get('tab');if(['oefen','vrij','uitleg'].includes(qp))TAB=qp;
 function kiesTab(t){TAB=t;stop();document.querySelectorAll('nav.tabs button').forEach(x=>x.setAttribute('aria-selected',String(x.dataset.tab===t)));render();}
 document.querySelectorAll('nav.tabs button').forEach(b=>{b.onclick=()=>kiesTab(b.dataset.tab);

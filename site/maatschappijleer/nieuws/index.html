@@ -36,6 +36,7 @@
 @media (max-width:520px){.bar{grid-template-columns:minmax(6em,auto) minmax(0,1fr) 2.6em}.teller b{font-size:1.15rem}}
 </style>
 <script src="../../gedeeld/onderwijsvisie.js" defer></script>
+<script src="../../gedeeld/niveau.js"></script>
 </head>
 <body data-vak="maatschappijleer">
 <div class="wrap">
@@ -95,15 +96,16 @@ const B=id=>BERICHTEN.find(b=>b.id===id);
 const BRONNAAM={betrouwbaar:'bekende afzender',onbekend:'onbekende afzender',anoniem:'anoniem'};
 
 /* ---------- niveau en tabbladen ---------- */
-let NIV=lees('niveau','vmbo')==='havo'?'havo':'vmbo';
+const NIVEAUS=[{id:'vmbo',naam:'vmbo'},{id:'havo',naam:'havo/vwo'}];
+let NIV=Niveau.start(NIVEAUS,lees('niveau',null));
 const zetNiv=n=>{NIV=n;bewaar('niveau',n);document.querySelectorAll('#niv button').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.n===n)));};
 zetNiv(NIV);
-document.querySelectorAll('#niv button').forEach(b=>b.onclick=()=>{if(TAB==='oefen'&&OEF.bezig())return;zetNiv(b.dataset.n);render();});
+document.querySelectorAll('#niv button').forEach(b=>b.onclick=()=>{if(TAB==='oefen'&&OEF.bezig())return;Niveau.bewaar(NIVEAUS,b.dataset.n);zetNiv(b.dataset.n);render();});
 let TAB='vrij';const qp=new URLSearchParams(location.search).get('tab');if(['oefen','vrij','uitleg'].includes(qp))TAB=qp;
 function kiesTab(t){TAB=t;stopAlles();document.querySelectorAll('nav.tabs button').forEach(x=>x.setAttribute('aria-selected',String(x.dataset.tab===t)));render();}
 document.querySelectorAll('nav.tabs button').forEach(b=>{b.onclick=()=>kiesTab(b.dataset.tab);
   b.onkeydown=e=>{const t=['vrij','uitleg','oefen'],i=t.indexOf(b.dataset.tab);if(e.key==='ArrowRight'||e.key==='ArrowLeft'){e.preventDefault();const n=t[(i+(e.key==='ArrowRight'?1:2))%3];kiesTab(n);document.querySelector(`nav.tabs [data-tab="${n}"]`).focus();}};});
-function render(){document.body.classList.remove('vraag-actief');$('#score').hidden=true;document.querySelectorAll('#niv button').forEach(b=>b.disabled=TAB==='oefen'&&OEF.bezig());({oefen:()=>OEF.render(),vrij:renderVrij,uitleg:renderUitleg})[TAB]();}
+function render(){Niveau.moeilijkheid(TAB==='oefen');document.body.classList.remove('vraag-actief');$('#score').hidden=true;document.querySelectorAll('#niv button').forEach(b=>b.disabled=TAB==='oefen'&&OEF.bezig());({oefen:()=>OEF.render(),vrij:renderVrij,uitleg:renderUitleg})[TAB]();}
 function caption(f,t){$('#caption').innerHTML=`<div class="f">${f}</div><div class="hand">${t}</div>`;}
 
 /* ---------- het netwerk tekenen ---------- */

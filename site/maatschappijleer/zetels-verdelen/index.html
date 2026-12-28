@@ -43,6 +43,7 @@ table.uitslag tfoot td{font-weight:700;border-bottom:0}
 @media (max-width:520px){table.uitslag td input{width:7em}.gem div{grid-template-columns:5.5em minmax(0,1fr) 5.5em}}
 </style>
 <script src="../../gedeeld/onderwijsvisie.js" defer></script>
+<script src="../../gedeeld/niveau.js"></script>
 </head>
 <body data-vak="maatschappijleer">
 <div class="wrap">
@@ -139,9 +140,10 @@ function legenda(items){ // items: [{i,tekst}]
 function caption(f,t){$('#caption').innerHTML=`<div class="f">${f}</div><div class="hand">${t}</div>`;}
 
 /* ---------- niveau ---------- */
-let NIV=lees('niveau','vmbo');if(NIV!=='havo')NIV='vmbo';
-function zetNiveau(n){NIV=n;bewaar('niveau',n);document.querySelectorAll('#niv button').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.n===n)));}
-document.querySelectorAll('#niv button').forEach(b=>b.onclick=()=>{if(Q)return; zetNiveau(b.dataset.n);render();});
+const NIVEAUS=[{id:'vmbo',naam:'vmbo'},{id:'havo',naam:'havo/vwo',extra:'rekenen met echte stemmenaantallen en alle restzetels zelf verdelen'}];
+let NIV=Niveau.start(NIVEAUS,lees('niveau',null));
+function zetNiveau(n){NIV=n;Niveau.regel(NIVEAUS,n);bewaar('niveau',n);document.querySelectorAll('#niv button').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.n===n)));}
+document.querySelectorAll('#niv button').forEach(b=>b.onclick=()=>{if(Q)return; Niveau.bewaar(NIVEAUS,b.dataset.n);zetNiveau(b.dataset.n);render();});
 zetNiveau(NIV);
 
 /* ---------- tabbladen ---------- */
