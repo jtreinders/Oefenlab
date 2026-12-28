@@ -1,4 +1,4 @@
-/* Vergelijkingen oplossen — hulpteksten bij de uitleg van de tien onderdelen (uitrol #2276, regels in LABSTIJL.md §7a), met twaalf animaties.
+/* Vergelijkingen oplossen — hulpteksten bij de uitleg van de tien onderdelen (uitrol #2276, regels in LABSTIJL.md §7a), met dertien animaties.
    Sleutel = de vaste ID van een stuk uitleg (data-hulp in build2.py) of van een stap in een voorbeeld (hid in p1.js t/m pl.js).
    `geen` = waarom er geen knop staat. Gewoon script: zet window.HULP_VERGELIJKINGEN. De knoppen komen uit gedeeld/uitleghulp.js,
    de tekenhulp uit wiskunde/uitlegbeeld.js. Pas alleen dit bestand in bronnen/vergelijkingen/ aan en bouw daarna met build2.py.
@@ -101,6 +101,14 @@
 
   /* Van (1, 2) naar (4, 11): 3 naar rechts, 9 omhoog. Drie gelijke treden van 3. */
   D.trap = { p: [1, 2], q: [4, 11], a: 3, b: -1 };
+  /* −(9 − 2): eerst 2 cadeau, dan alles omkeren. Op een getallenlijn. */
+  D.spiegel = [9, -2, -9, 2];
+  zet('ve-spiegel', maak({ naam: 'Een wandeling van 9 vooruit en 2 terug wordt gespiegeld in 0: 9 terug en 2 vooruit', hoog: 200, scenes: [
+    ['9 − 2: loop vanaf 0 eerst 9 naar rechts en dan 2 terug. Je staat op 7.', { m: 1 }],
+    ['De min keert de hele wandeling om. Rechts wordt links, en terug wordt vooruit.', { m: -1 }],
+    ['Je loopt nu 9 naar links en 2 naar rechts: −9 + 2 = −7. Beide tekens zijn dus omgedraaid.', { t: 1 }]],
+  teken: s => { const x = v => 180 + v * 16.5 * s.m, y = 116; return L(16, y, 344, y, { d: 3 }) + rij(5, i => { const v = -10 + i * 5; return L(180 + v * 16.5, y - 6, 180 + v * 16.5, y + 6) + T(180 + v * 16.5, y + 28, nl(v)); }) + (Math.abs(s.m) > .25 ? pijl(x(0), y - 34, x(9), y - 34, { k: VAK, d: 4 }) + pijl(x(9), y - 62, x(7), y - 62, { k: ROOD, d: 4 }) : '') + C(x(7), y, 7, { k: 2 }) + (s.m > .98 ? T(x(4.5), 70, '+ 9', { k: VAK, m: 18 }) + T(x(8), 42, '− 2', { k: ROOD, m: 18 }) : s.m < -.98 ? T(x(4.5), 70, '− 9', { k: VAK, m: 18 }) + T(x(8), 42, '+ 2', { k: ROOD, m: 18 }) : '') + (s.t > .5 ? T(180, 186, '−(9 − 2) = −9 + 2 = −7', { m: 18 }) : ''); } }));
+
   zet('ve-trap', maak({ naam: 'Tussen twee punten van een lijn worden drie gelijke traptreden getekend', hoog: 262, scenes: [
     ['Twee punten op een lijn: (1, 2) en (4, 11).', { h: 0, v: 0, t: 0 }],
     ['Van het ene naar het andere punt ga je 3 naar rechts en 9 omhoog.', { h: 1, v: 1 }],
@@ -172,7 +180,7 @@
     'haakjes-keer': {
       snap: `<p>Vaak gaat het <b>tweede</b> stuk mis: 3(<i>x</i> + 4) is geen 3<i>x</i> + 4. Denk aan drie dezelfde tassen.</p><div data-uh-anim="ve-tassen"></div><p>Trek in gedachten een boogje naar elk stuk tussen de haakjes.</p>` },
     'haakjes-min': {
-      snap: `<p>Een min voor de haakjes geldt voor <b>alles</b> tussen de haakjes. Elk teken draait dus om. Probeer het met gewone getallen.</p><p class="uh-som">−(9 − 2) = −7<br>−9 + 2 = −7: dat klopt<br>−9 − 2 = −11: dat klopt niet</p>` },
+      snap: `<p>Een min voor de haakjes geldt voor <b>alles</b> tussen de haakjes. Elk teken draait dus om. Probeer het met gewone getallen.</p><p class="uh-som">−(9 − 2) = −7<br>−9 + 2 = −7: dat klopt<br>−9 − 2 = −11: dat klopt niet</p><div data-uh-anim="ve-spiegel"></div>` },
     'haakjes-schema': { geen: 'zelfde stappen als eerder, met de haakjes ervoor' },
     'p6-start': { geen: 'wijst de haakjes aan' }, 'p6-haakjes': { geen: doetVoor }, 'p6-herleid': { geen: doetVoor }, 'p6-over': { geen: doetVoor }, 'p6-samen': { geen: doetVoor }, 'p6-deel': { geen: doetVoor },
     /* Formules en lijnen */

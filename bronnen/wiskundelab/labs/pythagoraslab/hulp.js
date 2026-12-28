@@ -1,4 +1,4 @@
-/* Stelling van Pythagoras — hulpteksten bij de uitlegstappen (uitrol #2276, regels in LABSTIJL.md §7a), met zeven animaties.
+/* Stelling van Pythagoras — hulpteksten bij de uitlegstappen (uitrol #2276, regels in LABSTIJL.md §7a), met negen animaties.
    Sleutel = de vaste stap-ID uit WALKS in lab.js. `geen` = waarom een stap geen knop heeft. De knoppen komen uit gedeeld/uitleghulp.js,
    de tekenhulp uit site/wiskunde/uitlegbeeld.js ("scripts" in meta.json). Getest in bronnen/tests/uitleghulp-wiskunde.test.mjs */
 const PYTHANIM=(()=>{
@@ -54,6 +54,22 @@ const PYTHANIM=(()=>{
   /* Balk van 2 bij 3 bij 6. De paal CG staat loodrecht op de vloer, dus ook op de streep AC. Aan het eind kijk je recht op driehoek ACG. */
   const PA=uit.paal={l:2,b:3,h:6,m:23},DR=Math.atan2(3,2)*180/Math.PI;
   PA.plek=(p,dr,ka)=>{const g=Math.PI/180,c=Math.cos(dr*g),s=Math.sin(dr*g),x=p[0]-1,y=p[1]-1.5,X=x*c+y*s,Y=-x*s+y*c;return [180+PA.m*X,112-PA.m*((p[2]-3)*Math.cos(ka*g)+Y*Math.sin(ka*g))];};
+  /* 7² is een vierkant van 7 rijen van 7, geen twee rijen van 7. */
+  uit.kwadraat=[7,49,14];
+  zet('py-tegels',maak({naam:'Rijen van zeven tegels worden een vierkant van zeven bij zeven',hoog:226,scenes:[
+    ['Eén rij van 7 tegels.',{n:1}],
+    ['Twee rijen: dat is 7 × 2 = 14. Nog geen vierkant.',{n:2}],
+    ['Pas bij 7 rijen is het een vierkant. 7² = 7 × 7 = 49 tegels.',{n:7}]],
+  teken:s=>rij(7,r=>{const o=klem(s.n-r);return o<=0?'':rij(7,k=>R(36+k*27,18+r*27,27,27,{k:r<2?2:1,d:1.5,o}));})+T(290,110,Math.round(s.n)*7+' tegels',{m:19,k:BRUIN})}));
+
+  /* 81 tegels: leg er een vierkant van en lees de zijde af. */
+  uit.wortel=[81,9];
+  zet('py-wortel',maak({naam:'Losse tegels vormen een vierkant; de zijde blijkt negen tegels lang',hoog:232,scenes:[
+    ['81 losse tegels. Je wilt er een vierkant van leggen. Hoe lang wordt de zijde?',{u:0}],
+    ['Leg ze in een vierkant.',{u:1}],
+    ['De zijde is 9 tegels lang, want 9 × 9 = 81. Dat is de wortel: √81 = 9.',{t:1}]],
+  teken:s=>rij(81,i=>{const a=[22+(i%18)*18,28+Math.floor(i/18)*34],b=[70+(i%9)*20,16+Math.floor(i/9)*20],m=a.map((v,k)=>v+(b[k]-v)*s.u),w=14+5*s.u;return R(...m,w,w,{k:s.t>.5&&i>71?2:1,d:1.2});})+(s.t>.5?T(160,220,'9',{k:BRUIN,m:20})+T(300,110,'√81 = 9',{k:BRUIN,m:19}):'')}));
+
   zet('py-paal',maak({naam:'In een doos staat een paal rechtop in de hoek; de doos draait tot je recht op de driehoek kijkt',hoog:232,scenes:[
     ['Een doos van 2 bij 3 bij 6. Over de vloer loopt een streep van A naar C.',{dr:20,ka:24,o:1}],
     ['In hoek C staat een paal rechtop. Rechtop betekent: loodrecht op de vloer, dus ook op de streep.',{o:1}],
@@ -69,14 +85,14 @@ const HULP={
   'zijden':{
     snap:`<p>De <b>schuine zijde</b> hoeft er niet schuin uit te zien. Draai je blaadje maar eens. Zoek altijd eerst het <b>hokje</b> van de rechte hoek. De zijde die het hokje niet raakt, is de schuine zijde.</p><div data-uh-anim="py-draaien"></div>`},
   'vierkanten':{
-    snap:`<p>Let op: 7² is niet 7 × 2. Het is de oppervlakte van een <b>vierkant</b> met zijde 7. Dat zijn 7 rijen van 7 hokjes.</p><p class="uh-som">7² = 7 × 7 = 49, en niet 14.</p>`,
+    snap:`<p>Let op: 7² is niet 7 × 2. Het is de oppervlakte van een <b>vierkant</b> met zijde 7. Dat zijn 7 rijen van 7 hokjes.</p><p class="uh-som">7² = 7 × 7 = 49, en niet 14.</p><div data-uh-anim="py-tegels"></div>`,
     voorkennis:[{naar:'../rekenen/machten-wortels.html',tekst:'Machten en wortels',waarom:'Daar oefen je met kwadraten.'}]},
   'stelling':{
     meer:`<p>Waarom klopt dit bij <b>elke</b> rechthoekige driehoek? Je kunt het bewijzen door te schuiven. Je hebt er geen enkel getal voor nodig.</p><p>Neem vier dezelfde driehoeken en leg ze in een vierkante lijst. Let steeds op het stuk dat <b>leeg</b> blijft.</p><div data-uh-anim="py-bewijs"></div>`},
   'schuin-weten':{geen:'zet alleen de gegevens klaar'},
   'schuin-kwadraat':{geen:'invullen in de stelling; het beeld toont de drie kwadraten'},
   'schuin-wortel':{
-    snap:`<p>De <b>wortel</b> is kwadrateren terug. Je weet hoe groot het vierkant is en je zoekt de zijde. Vraag: welk getal keer zichzelf geeft dit?</p><p class="uh-som">Een vierkant van 81 tegels: 9 × 9 = 81, dus √81 = 9.</p>`,
+    snap:`<p>De <b>wortel</b> is kwadrateren terug. Je weet hoe groot het vierkant is en je zoekt de zijde. Vraag: welk getal keer zichzelf geeft dit?</p><p class="uh-som">Een vierkant van 81 tegels: 9 × 9 = 81, dus √81 = 9.</p><div data-uh-anim="py-wortel"></div>`,
     voorkennis:[{naar:'../rekenen/worteltrekken.html',tekst:'Worteltrekken',waarom:'Daar zie je stap voor stap wat een wortel is.'}]},
   'recht-weten':{geen:'zet alleen de gegevens klaar'},
   'recht-aftrekken':{

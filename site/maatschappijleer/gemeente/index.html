@@ -86,6 +86,8 @@
 </details>
 <!-- /over-dit-onderdeel -->
 <script type="module">
+import {HULP} from './uitleghulp.js';
+const {UitlegHulp}=window;
 import {INKOMSTEN,UITGAVEN,PARTIJEN,RAADSZETELS,MEERDERHEID,INWONERS,START,bereken,stemming} from './gemeente.js';
 import {halfrond,stoelStraal} from '../zetels-verdelen/zetels.js';
 const $=s=>document.querySelector(s);
@@ -212,13 +214,13 @@ function renderOefen(){
 
 /* ---------- Uitleg ---------- */
 const WALK=[
-  {t:'Wat doet de gemeente?',p:'De gemeente is de bestuurslaag die het dichtst bij je staat. Ze regelt onder andere jeugdzorg, hulp in huis voor ouderen, de bijstand, het ophalen van afval, het riool, sportvelden, de bibliotheek en waar nieuwe huizen komen.',n:'uit'},
-  {t:'Waar komt het geld vandaan?',p:'Het meeste geld krijgt de gemeente van het Rijk: via het <b>Gemeentefonds</b> en geld voor een bepaald doel. Ongeveer een vijfde haalt de gemeente zelf op met <b>lokale heffingen</b>: de <b>ozb</b> (belasting op huizen en panden), de afvalstoffenheffing, de rioolheffing, parkeergeld en leges.',n:'in'},
-  {t:'De begroting moet sluiten',p:'Een gemeente moet een <b>sluitende begroting</b> maken: de uitgaven mogen niet hoger zijn dan de inkomsten. Anders dan het Rijk mag een gemeente geen tekort hebben. De <b>provincie</b> houdt daar toezicht op. Is de begroting niet sluitend, dan kan de provincie <b>preventief toezicht</b> instellen.',n:null},
-  {t:'College en gemeenteraad',p:'Het <b>college van burgemeester en wethouders</b> bestuurt de gemeente elke dag en stelt de begroting op. De <b>gemeenteraad</b> stelt de begroting vast: die beslist. Dat heet het <b>budgetrecht</b>. De raad controleert ook of het college doet wat is afgesproken.',n:null},
-  {t:'Coalitie en oppositie',p:'Net als in de Tweede Kamer werken in de gemeenteraad een paar partijen samen in een <b>coalitie</b>. Zij leveren de wethouders. De andere partijen zijn de <b>oppositie</b>. Veel gemeenteraden hebben ook <b>lokale partijen</b>, die alleen in die gemeente meedoen.',n:null},
-  {t:'Keuzes: wie merkt het?',p:'Een hogere ozb op woningen raakt vooral huiseigenaren. Een hogere afvalstoffenheffing raakt alle huishoudens. Bezuinigen op jeugdzorg of de bibliotheek merken de mensen die die hulp of voorziening gebruiken. Daarom kiezen partijen verschillend.',n:null},
-  {t:'Jouw invloed',p:'Je kiest de gemeenteraad elke vier jaar. Dat mag vanaf 18 jaar. Ook inwoners uit andere EU-landen mogen meestemmen, en andere buitenlanders na vijf jaar legaal verblijf in Nederland. Daarnaast kun je <b>inspreken</b> bij een vergadering van de raad, een raadslid mailen of met een <b>burgerinitiatief</b> een onderwerp op de agenda zetten.',n:null},
+  {id:'gm-taken',t:'Wat doet de gemeente?',p:'De gemeente is de bestuurslaag die het dichtst bij je staat. Ze regelt onder andere jeugdzorg, hulp in huis voor ouderen, de bijstand, het ophalen van afval, het riool, sportvelden, de bibliotheek en waar nieuwe huizen komen.',n:'uit'},
+  {id:'gm-inkomsten',t:'Waar komt het geld vandaan?',p:'Het meeste geld krijgt de gemeente van het Rijk: via het <b>Gemeentefonds</b> en geld voor een bepaald doel. Ongeveer een vijfde haalt de gemeente zelf op met <b>lokale heffingen</b>: de <b>ozb</b> (belasting op huizen en panden), de afvalstoffenheffing, de rioolheffing, parkeergeld en leges.',n:'in'},
+  {id:'gm-sluitend',t:'De begroting moet sluiten',p:'Een gemeente moet een <b>sluitende begroting</b> maken: de uitgaven mogen niet hoger zijn dan de inkomsten. Anders dan het Rijk mag een gemeente geen tekort hebben. De <b>provincie</b> houdt daar toezicht op. Is de begroting niet sluitend, dan kan de provincie <b>preventief toezicht</b> instellen.',n:null},
+  {id:'gm-college-raad',t:'College en gemeenteraad',p:'Het <b>college van burgemeester en wethouders</b> bestuurt de gemeente elke dag en stelt de begroting op. De <b>gemeenteraad</b> stelt de begroting vast: die beslist. Dat heet het <b>budgetrecht</b>. De raad controleert ook of het college doet wat is afgesproken.',n:null},
+  {id:'gm-coalitie',t:'Coalitie en oppositie',p:'Net als in de Tweede Kamer werken in de gemeenteraad een paar partijen samen in een <b>coalitie</b>. Zij leveren de wethouders. De andere partijen zijn de <b>oppositie</b>. Veel gemeenteraden hebben ook <b>lokale partijen</b>, die alleen in die gemeente meedoen.',n:null},
+  {id:'gm-keuzes',t:'Keuzes: wie merkt het?',p:'Een hogere ozb op woningen raakt vooral huiseigenaren. Een hogere afvalstoffenheffing raakt alle huishoudens. Bezuinigen op jeugdzorg of de bibliotheek merken de mensen die die hulp of voorziening gebruiken. Daarom kiezen partijen verschillend.',n:null},
+  {id:'gm-invloed',t:'Jouw invloed',p:'Je kiest de gemeenteraad elke vier jaar. Dat mag vanaf 18 jaar. Ook inwoners uit andere EU-landen mogen meestemmen, en andere buitenlanders na vijf jaar legaal verblijf in Nederland. Daarnaast kun je <b>inspreken</b> bij een vergadering van de raad, een raadslid mailen of met een <b>burgerinitiatief</b> een onderwerp op de agenda zetten.',n:null},
 ];
 let WI=0,speel=null;const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
 function stop(){clearTimeout(speel);speel=null;}
@@ -227,6 +229,7 @@ function renderUitleg(){
   $('#left').innerHTML=`<section class="card walk"><h2>Stap voor stap</h2>
     <div class="wprog">Stap ${WI+1} van ${WALK.length}<span class="wdots">${WALK.map((_,i)=>`<button type="button" aria-label="Stap ${i+1}" class="${i<WI?'done':''} ${i===WI?'on':''}" data-w="${i}"></button>`).join('')}</span></div>
     <div class="wstep"><h3>${WI+1}. ${esc(w.t)}</h3><p>${w.p}</p></div>
+    ${UitlegHulp.html(w.id,HULP,{titel:w.t,laatste:WI===WALK.length-1})}
     <div class="actions"><button type="button" class="btn sec" id="wvor" ${WI===0?'disabled':''}>← Vorige</button><button type="button" class="btn" id="wvol" ${WI===WALK.length-1?'disabled':''}>Volgende →</button><button type="button" class="btn sec" id="wspeel">${speel?'Pauzeren':'▶ Speel alles af'}</button></div></section>
     <section class="card"><h2>Begrippen</h2><ul>
       <li><b>Begroting:</b> het plan voor de inkomsten en uitgaven van volgend jaar.</li>
@@ -239,12 +242,16 @@ function renderUitleg(){
     </ul></section>`;
   beeld(r,{nadruk:w.n,raad:WI>=3});caption(w.t,`Lindedam: inkomsten ${mln(r.inkomsten)}, uitgaven ${mln(r.uitgaven)} miljoen.`);
   const ga=i=>{WI=Math.max(0,Math.min(WALK.length-1,i));renderUitleg();};
+  UitlegHulp.koppel({gaNaar:id=>ga(WALK.findIndex(x=>x.id===id))});
   $('#wvor').onclick=()=>{stop();ga(WI-1);};$('#wvol').onclick=()=>{stop();ga(WI+1);};
   document.querySelectorAll('[data-w]').forEach(b=>b.onclick=()=>{stop();ga(+b.dataset.w);});
   $('#wspeel').onclick=()=>{if(speel){stop();renderUitleg();return;}WI=0;const door=()=>{if(TAB!=='uitleg'){stop();return;}if(WI<WALK.length-1)speel=setTimeout(()=>{WI++;renderUitleg();door();},reduce?1500:5000);else{stop();renderUitleg();}};speel=1;renderUitleg();door();};
 }
 document.addEventListener('keydown',e=>{if(TAB!=='uitleg'||e.target.closest('input,select,textarea,[role=tab]'))return;
   if(e.key==='ArrowRight'&&WI<WALK.length-1){stop();WI++;renderUitleg();}if(e.key==='ArrowLeft'&&WI>0){stop();WI--;renderUitleg();}});
+// Hulp openen zet automatisch afspelen stil.
+$('#left').addEventListener('click',e=>{if(speel&&e.target.closest('.uh-knop')){stop();$('#wspeel').textContent='▶ Speel alles af';}});
+{const vervolg=UitlegHulp.hervat();const i=vervolg?WALK.findIndex(x=>x.id===vervolg):-1;if(i>=0){WI=i;kiesTab('uitleg');}}
 render();
 </script>
 <script src="../../terug.js" defer></script>
