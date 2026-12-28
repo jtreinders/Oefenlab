@@ -17,6 +17,13 @@
   var vl = document.createElement('script');
   vl.src = start + 'gedeeld/voorlezen.js'; vl.defer = true;
   document.head.appendChild(vl);
+  // Overal dezelfde afspeelknop, "Alle uitleg afspelen" en het menu met onderdelen;
+  // zie gedeeld/afspeelknop.js en gedeeld/uitlegbalk.js
+  ['afspeelknop', 'uitlegbalk'].forEach(function (naam) {
+    var s = document.createElement('script');
+    s.src = start + 'gedeeld/' + naam + '.js'; s.async = false;
+    document.head.appendChild(s);
+  });
   if (window.top !== window.self) return;            // niet als de pagina in een andere pagina is ingebed
   var rest = location.href.indexOf(start) === 0 ? location.href.slice(start.length) : '';
   var map = rest.indexOf('/') > 0 ? rest.split('/')[0] : '';

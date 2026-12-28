@@ -30,7 +30,7 @@ def exercise(page, route, width, images):
     expect(play).to_have_text("Pauzeren")
     page.wait_for_function("parseFloat(document.querySelector('#clock').textContent.split(' ')[1].replace(',', '.')) > 0.06")
     play.click()
-    expect(play).to_have_text("Verder spelen")
+    expect(play).to_have_text("Afspelen")
     snapshot("automaat-bimetaal")
     for _ in range(3):
         step.click()

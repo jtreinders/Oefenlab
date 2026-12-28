@@ -1839,6 +1839,15 @@ window.ONDERDELEN = [
     bestand: "wiskunde/logaritmen.html"
   },
   {
+    vak: "wiskunde", onderwerp: "functies",
+    titel: "Integreren",
+    schooltype: "vwo", bouw: "bovenbouw", hogeronderwijs: true, kwaliteitsstatus: "ontwikkeling",
+    soort: "Lab",
+    tekst: "Zoek een primitieve en bereken oppervlakten, inhouden en gemiddelden met een integraal.", zoektekst: "Primitiveren en integreren: bepaalde integraal, oppervlakte onder en tussen grafieken, omwentelingslichaam, gemiddelde waarde, effectieve waarde, trapeziumregel, Simpson, zwaartepunt, partieel integreren, breuksplitsen en traagheidsmoment.",
+    plaatje: "img/integreren.jpg",
+    bestand: "wiskunde/integreren.html"
+  },
+  {
     vak: "wiskunde", onderwerp: "vergelijkingen",
     titel: "Ongelijkheden",
     schooltype: "beide", bouw: "beide",
@@ -1935,6 +1944,15 @@ window.ONDERDELEN = [
     tekst: "Tel met combinaties en Pascal, en reken met Venndiagrammen en voorwaardelijke kansen.", zoektekst: "Permutaties, combinaties, faculteit, nCr, driehoek van Pascal, binomium van Newton, routes in een rooster, Venndiagram, somregel, voorwaardelijke kans, onafhankelijk, regel van Bayes en voortbrengende functies.",
     plaatje: "img/tellen-en-kansregels.jpg",
     bestand: "wiskunde/tellen-en-kansregels.html"
+  },
+  {
+    vak: "wiskunde", onderwerp: "procenten",
+    titel: "Kansverdelingen",
+    schooltype: "havo/vwo", bouw: "bovenbouw", kwaliteitsstatus: "ontwikkeling",
+    soort: "Lab",
+    tekst: "Reken met verwachtingswaarde, standaardafwijking, en de binomiale en normale verdeling.", zoektekst: "Kansverdeling, toevalsvariabele, verwachtingswaarde, variantie, sigma, binompdf, binomcdf, klokvorm, vuistregels, normalcdf, invNorm, z-waarde, wortel-n-wet, continuïteitscorrectie, Poisson, geometrische en exponentiële verdeling.",
+    plaatje: "img/kansverdelingen.jpg",
+    bestand: "wiskunde/kansverdelingen.html"
   },
   {
     vak: "rekenen", onderwerp: "rekenen",

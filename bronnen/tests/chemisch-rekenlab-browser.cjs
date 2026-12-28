@@ -122,12 +122,12 @@ async function controle(engine,w,h,uitgebreid){
       assert.equal(await page.locator('.vraagkop').innerText(),eerst);
       await geenOverflow(page,'Uitleg');
     }
-    await page.locator('#wspeel').click();
-    await page.locator('#beeldpauze').click();
+    await page.locator('.ol-alles').click();      // Alle uitleg afspelen
+    await page.locator('.ol-alles').click();      // Pauzeren
     const fase=await page.locator('.wprog').innerText();
     await page.waitForTimeout(2400);
     assert.equal(await page.locator('.wprog').innerText(),fase);
-    await page.locator('#beeldopnieuw').click();
+    await page.locator('[data-w]').first().click();
     assert.match(await page.locator('.wprog').innerText(),/^Stap 1 /);
     const oefen=page.getByRole('tab',{name:'Oefenen'});
     await oefen.focus();

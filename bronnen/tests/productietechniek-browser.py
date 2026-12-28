@@ -23,7 +23,7 @@ with sync_playwright() as pw:
             page.goto(f'{ROOT}/techniek/{lab}/')
             page.wait_for_selector('#module option',state='attached')
             assert page.locator('#tab-vrij').get_attribute('aria-selected')=='true'
-            assert page.locator('#play').inner_text()=='Speel af'
+            assert page.locator('#play').inner_text()=='Afspelen'
             assert page.get_by_role('link',name='Terug naar Techniek').count()==1
             modules=page.locator('#module option').evaluate_all('(opts)=>opts.map(o=>[o.value,o.textContent])')
             sheet=Image.new('RGB',(960,((len(modules)+1)//2)*301),'#f4f7fb')
