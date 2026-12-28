@@ -23,6 +23,7 @@ node bronnen/toetslab/nakijken/tolerantie.cjs bronnen/toetslab/src/banken/*.vrag
 | wiskunde (26 vaste banken) | nagekeken 28-12-2026 | #2684 |
 | biologie (27 vaste banken) | nagekeken 28-12-2026 | #2686 |
 | aardrijkskunde (20 vaste banken) | nagekeken 28-12-2026 | #2687 |
+| techniek (10 vaste banken van vóór #2671) | nagekeken 28-12-2026 | #PRNR |
 | de rest | nog niet | |
 
 De banken met een generator (Krachten, Vergelijkingen, Vlakke figuren, Stoffenlab, Scheidingslab) hebben
@@ -84,3 +85,10 @@ Herstel fouten dáár, niet in de bank.
   ds05 en Wereldsteden in de VS us17 (de uitleg zei meer dan je uit de gegevens kunt halen).
 - **Op papier te begrijpen:** Weer en klimaat wk17 verwees naar het Weerlab.
 - **Punten:** Zuid-Amerika za14 gaf 3 punten voor twee koppels; dat zijn er nu 2.
+
+## Wat bij techniek is hersteld
+Alle rekenvragen kloppen.
+- **Op papier te begrijpen:** Hydrauliek hy14, Warmtepomp wp11 en wp15 en PLC pl18 begonnen met "dezelfde krik",
+  "hetzelfde toestel" of "dezelfde regel", terwijl de vorige vraag er niet altijd bij staat.
+- **Vraagtekst:** Lassen ls16 vroeg "hoeveel meer", maar het antwoord is "hoeveel keer zo veel".
+- **Niet gelezen:** de 30 nieuwe techniekbanken uit #2671.
