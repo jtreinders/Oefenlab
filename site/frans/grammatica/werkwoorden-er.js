@@ -1,6 +1,9 @@
 // Lab "Werkwoorden op -er". Eigen zinnen (geschreven voor Oefenlab, 2026). Notatie: zie gedeeld/taallab.js.
 const R = (wie, uit, vb) => `Bij <b>${wie}</b> komt <b>${uit}</b> achter de stam: <i lang="fr">${vb}</i>.`;
+import HULP from './hulp/werkwoorden-er.js';
+
 export default {
+  hulp: HULP,
   titel: 'Werkwoorden op -er',
   regels: { je: R('je', '-e', 'je parle'), tu: R('tu', '-es', 'tu parles'), il: R('il, elle, on (of één persoon of ding)', '-e', 'il parle'), nous: R('nous', '-ons', 'nous parlons'), vous: R('vous', '-ez', 'vous parlez'), ils: R('ils, elles (of meer personen of dingen)', '-ent', 'ils parlent') },
   uitleg: {
@@ -9,10 +12,10 @@ export default {
     stappen: ['Haal <b>-er</b> van het werkwoord af. Je houdt de stam over: <i lang="fr">parler → parl-</i>.', 'Zoek het onderwerp van de zin.', 'Zet de uitgang erachter die bij het onderwerp hoort.'],
     letop: ['<b>Je</b> wordt <b>j\'</b> voor een klinker of stomme h: <i lang="fr">j\'aime, j\'habite</i>.', 'De uitgangen -e, -es en -ent hoor je niet. Je moet ze wel schrijven.', 'Eén persoon of ding krijgt de vorm van il: <i lang="fr">Paul parl<b>e</b></i>. Meer personen krijgen de vorm van ils: <i lang="fr">mes amis parl<b>ent</b></i>.'],
     voorbeelden: [
-      { zin: 'Je [parle] français.', tekst: 'Stam <i>parl-</i>. Bij <b>je</b> hoort <b>-e</b>: parle.' },
-      { zin: 'Tu [regardes] la télé.', tekst: 'Stam <i>regard-</i>. Bij <b>tu</b> hoort <b>-es</b>: regardes.' },
-      { zin: 'Nous [habitons] à Zwolle.', tekst: 'Stam <i>habit-</i>. Bij <b>nous</b> hoort <b>-ons</b>: habitons.' },
-      { zin: 'Ils [écoutent] de la musique.', tekst: 'Stam <i>écout-</i>. Bij <b>ils</b> hoort <b>-ent</b>: écoutent.' }
+      { id: 'vb-parle', zin: 'Je [parle] français.', tekst: 'Stam <i>parl-</i>. Bij <b>je</b> hoort <b>-e</b>: parle.' },
+      { id: 'vb-regardes', zin: 'Tu [regardes] la télé.', tekst: 'Stam <i>regard-</i>. Bij <b>tu</b> hoort <b>-es</b>: regardes.' },
+      { id: 'vb-habitons', zin: 'Nous [habitons] à Zwolle.', tekst: 'Stam <i>habit-</i>. Bij <b>nous</b> hoort <b>-ons</b>: habitons.' },
+      { id: 'vb-ecoutent', zin: 'Ils [écoutent] de la musique.', tekst: 'Stam <i>écout-</i>. Bij <b>ils</b> hoort <b>-ent</b>: écoutent.' }
     ]
   },
   stappen: [

@@ -15,7 +15,7 @@ Het labsjabloon (`bronnen/lab-sjabloon/`) heeft de knoppen ook, met één uitgew
 | Chemisch evenwicht | `site/scheikunde/evenwicht/uitleghulp.js` |
 | Zenuwcellen en impulsen | `site/biologie/zenuwcellen/uitleghulp.js` (via `biologie/labschil.js`, optie `hulp`) |
 | Rekenen met complexe getallen | `bronnen/wiskundelab/labs/complexe-getallen/hulp.js` (gebouwd met `bouw.py`); bovenin staat de animatie *De halve draai* |
-| Passé composé of imparfait | `HULP` in `site/frans/grammatica/passe-compose-imparfait.js` |
+| Passé composé of imparfait | `site/frans/grammatica/hulp/passe-compose-imparfait.js` |
 | Taallabs op `gedeeld/taallab.js` (uitrol #2277): Engels, Frans, Duits en de spellinglabs van Nederlands | `hulp/<lab>.js` naast het databestand (`site/<vak>/<map>/`). Zie *Een taallab* hieronder. `controle.mjs` vindt het lab daarna vanzelf |
 | Franse teksten door de eeuwen | `site/frans/teksten-door-de-eeuwen/uitleghulp.js`; de stappen staan in `WALK` in `inhoud.js` |
 | Literaire begrippen (Frans) | `site/frans/literaire-begrippen/uitleghulp.js`; de stappen staan in `WALK` in `inhoud.js` |
@@ -78,6 +78,7 @@ Het labsjabloon (`bronnen/lab-sjabloon/`) heeft de knoppen ook, met één uitgew
 | Krachten tekenen (ronde 8) | `site/natuurkunde/krachten/krachten-tekenen-uitleghulp.js`. De uitleg is één blad met kopjes: onder elk stuk staat `<div data-hulp="…">`, de module onderaan de pagina vult die |
 | Krachten samenstellen, Hefbomen en katrollen (ronde 8) | `krachten/krachten-samenstellen-uitleghulp.js` en `hefbomen-uitleghulp.js` in `site/natuurkunde/`. Eén hulpblok per onderdeel, onder de theorie. Het voordoen in de tekening kiest zelf een opgave en heeft geen eigen knoppen. Hefbomen wordt gebouwd: pas `bronnen/hefbomen/hefbomen-work/` aan |
 | Kracht, beweging en energie, Remweg en veiligheid (ronde 8) | `kracht-en-beweging/uitleghulp.js` en `verkeerslab-uitleghulp.js` in `site/natuurkunde/`; de stappen staan in `WALK` in `app.js` en `verkeerslab-app.js` |
+| Stroomnet en transformator, Rekenen met formules, Oefenen in Binas, Bruggen en constructies, Elektromotoren (uitrol #2276, ronde 16) | `uitleghulp.js` in de map van het lab (Elektromotoren staat onder `site/techniek/`). Bij het Stroomnet is de id het vierde veld van een stap in `modules.js`; bij Binas staan de id's in `STAP_IDS`; bij de andere drie in `WALK` of `walkStappen()` |
 | Osmose (uitrol #2276, ronde 13) | `uitleghulp.js` en `hulpbeelden.js` in `site/biologie/osmose/`; de id is het vierde veld van een stap in `inhoud.js`. Een les kan in twee niveaus staan: `gaNaarStap` in `osmose.js` zoekt eerst in het gekozen niveau |
 | Temperatuurregeling (ronde 13) | `temperatuur-uitleghulp.js` en `temperatuur-hulpbeelden.js` in `site/biologie/ademhaling/`; de id is het vierde veld van een stap in `lessen` in `temperatuur.js`. De knoppen komen eronder met `koppelProefHulp` uit `biologie-proeven/hulpknoppen.js` |
 | Sluizen, dijken en polders, Bevolking, Rivier, kust, gletsjer en bodem (ronde 13) | `uitleghulp.js` en `hulpbeelden.js` in `site/aardrijkskunde/waterbouwlab/`, `bevolkingslab/` en `verdieping/`. De ID's staan in `steps` in `inhoud.js` (derde veld), in `lessons.js` en in `step('id', …)` in `inhoud.js`. In `controle.mjs` één regel `aard('Naam', 'map', stappen)`. De pagina `verdieping` heeft vier thema's met samen negen proeven; alle 27 stappen staan in hetzelfde hulpbestand |
@@ -622,6 +623,11 @@ en bladert de leerling zelf door de beelden.
   - Energie en vermogen: *Twee kranen* (E = P × t), *Hometrainer* (kWh), *Koeriers met een rugzak* (spanning).
   - Bewegingsdiagrammen: *Hamer en veer* (vallen), *Remweg* (vertraagd), *Eén rit, drie grafieken*.
   - Druk: *Kracht verdelen* (groter oppervlak), *Een vierkante meter vullen*, *Het spijkerbed*.
+- **Natuurkunde, bouwdoos** (ronde 16, issue #2276). `site/natuurkunde/hulpbouw.js` maakt van een animatie een paar regels: `film(naam, titel, hoogte, wat blijft staan,
+  [zin, dingen], [zin, dingen], …)` en daarna `beeld(naam)` in de hulptekst. Er zijn zo'n dertig kant-en-klare dingen (persoon, auto, huis, lamp, stroomkring met
+  lopende deeltjes, golf, deeltjesvat, thermometer, magneet, spoel, atoomkern, planeet, grafiek, lens, wip); een lab kan met `{ soorten }` eigen dingen toevoegen.
+  De voorvoegsels: `en-` Stroomnet, `rf-` Rekenen met formules, `bi-` Oefenen in Binas, `br-` Bruggen, `mo-` Elektromotoren.
+  Test: `bronnen/tests/uitleghulp-natuurkunde.test.mjs` (elk beeld gekeurd, elke som nagerekend, geen animatie die nergens staat).
 - **Scheikunde, ronde 6** (issue #2266). Elf animaties in zes labs, elk in de map van het lab, met het rekenmodel in hetzelfde bestand.
   Tests: `bronnen/tests/<lab>-animaties.test.mjs` (bindingen, energie, industriele-chemie, naamgeving, organische-reacties, reactiemechanismen).
   - Bindingen: *Dezelfde duw* (`zelfde-duw.js`, bij Metalen zijn vervormbaar én Zouten zijn bros: één registratie, twee stappen),

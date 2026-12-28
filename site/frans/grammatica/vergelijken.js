@@ -1,5 +1,8 @@
 // Lab "Vergelijken". Eigen zinnen (geschreven voor Oefenlab, 2026). Notatie: zie gedeeld/taallab.js.
+import HULP from './hulp/vergelijken.js';
+
 export default {
+  hulp: HULP,
   titel: 'Vergelijken',
   regels: {
     bn: 'Vergelijken met een <b>bijvoeglijk naamwoord</b>: <b>plus</b> (+), <b>moins</b> (−) of <b>aussi</b> (=) + bijvoeglijk naamwoord + <b>que</b>. Het bijvoeglijk naamwoord past zich aan: <i lang="fr">elle est plus grand<b>e</b> que Luc</i>.',
@@ -13,9 +16,9 @@ export default {
     stappen: ['Wat vergelijk je: een <b>eigenschap</b> (groot) of een <b>aantal</b> (boeken)?', 'Eigenschap: <i lang="fr">plus, moins, aussi</i>. Aantal: <i lang="fr">plus de, moins de, autant de</i>.', 'Pas het bijvoeglijk naamwoord aan en zet <b>que</b> vóór het tweede deel.'],
     letop: ['Zeg nooit <i lang="fr">plus bon</i> of <i lang="fr">plus bien</i>: het is <b>meilleur</b> en <b>mieux</b>.', '<i lang="fr">Meilleur</i> past zich aan: <i lang="fr">une meilleur<b>e</b> idée</i>. <i lang="fr">Mieux</i> verandert nooit.', 'Vóór een klinker of stomme h wordt <i lang="fr">que</i> <b>qu\'</b>: <i lang="fr">plus grand qu\'elle</i>.', 'Bij de overtreffende trap zeg je de groep met <b>de</b>: <i lang="fr">le plus grand <b>de</b> la classe</i>.'],
     voorbeelden: [
-      { zin: 'Marie est [plus] [grande] [que] Paul.', tekst: 'Een eigenschap: <b>plus … que</b>. <i>Grande</i> hoort bij Marie.' },
-      { zin: 'J\'ai [autant] [de] livres [que] toi.', tekst: 'Een aantal: <b>autant de … que</b>.' },
-      { zin: 'Ce gâteau est [meilleur] [que] l\'autre.', tekst: '<i>Bon</i> wordt <b>meilleur</b>.' }
+      { id: 'vb-plus', zin: 'Marie est [plus] [grande] [que] Paul.', tekst: 'Een eigenschap: <b>plus … que</b>. <i>Grande</i> hoort bij Marie.' },
+      { id: 'vb-autant', zin: 'J\'ai [autant] [de] livres [que] toi.', tekst: 'Een aantal: <b>autant de … que</b>.' },
+      { id: 'vb-meilleur', zin: 'Ce gâteau est [meilleur] [que] l\'autre.', tekst: '<i>Bon</i> wordt <b>meilleur</b>.' }
     ]
   },
   stappen: [

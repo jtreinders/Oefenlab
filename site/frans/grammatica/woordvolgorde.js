@@ -1,5 +1,8 @@
 // Lab "Woordvolgorde". Eigen zinnen (geschreven voor Oefenlab, 2026). Notatie: zie gedeeld/taallab.js.
+import HULP from './hulp/woordvolgorde.js';
+
 export default {
+  hulp: HULP,
   titel: 'Woordvolgorde',
   regels: {
     basis: '<b>Onderwerp + hele gezegde + rest</b>. Alle werkwoorden staan bij elkaar: <i lang="fr">je veux acheter un vélo</i>.',
@@ -16,9 +19,9 @@ export default {
     stappen: ['Begin met het <b>onderwerp</b>.', 'Zet daar <b>alle werkwoorden</b> achter. Een ontkenning gaat om de persoonsvorm heen.', 'Dan de <b>rest</b>: meestal eerst het lijdend voorwerp, dan <i>à + persoon</i>, dan plaats en tijd.'],
     letop: ['Tijd en plaats mogen ook vooraan: <i lang="fr">demain, Marie va à Lyon</i>. Het onderwerp blijft dan toch <b>vóór</b> het werkwoord. Dat is anders dan in het Nederlands.', '<i>Ik heb een boek gelezen</i> → <i lang="fr">j\'ai lu un livre</i>: de werkwoorden staan samen.', 'In de passé composé staat <i lang="fr">pas</i> achter het hulpwerkwoord: <i lang="fr">je n\'ai <b>pas</b> mangé</i>.', 'Ook getallen als <i lang="fr">premier</i> staan vóór het zelfstandig naamwoord.'],
     voorbeelden: [
-      { zin: 'Paul [veut] [acheter] un vélo.', tekst: 'De twee werkwoorden staan bij elkaar.' },
-      { zin: 'Elle [n\'a] [pas] [mangé] la soupe.', tekst: '<b>Ne … pas</b> staat om de persoonsvorm <i>a</i> heen.' },
-      { zin: 'J\'ai un [petit] chat [noir].', tekst: '<i>Petit</i> staat ervoor, <i>noir</i> erachter.' }
+      { id: 'vb-veut', zin: 'Paul [veut] [acheter] un vélo.', tekst: 'De twee werkwoorden staan bij elkaar.' },
+      { id: 'vb-n-a', zin: 'Elle [n\'a] [pas] [mangé] la soupe.', tekst: '<b>Ne … pas</b> staat om de persoonsvorm <i>a</i> heen.' },
+      { id: 'vb-petit', zin: 'J\'ai un [petit] chat [noir].', tekst: '<i>Petit</i> staat ervoor, <i>noir</i> erachter.' }
     ]
   },
   stappen: [

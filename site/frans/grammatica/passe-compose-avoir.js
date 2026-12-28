@@ -1,7 +1,10 @@
 // Lab "Passé composé met avoir". Eigen zinnen (geschreven voor Oefenlab, 2026). Notatie: zie gedeeld/taallab.js.
 const A = 'ai,as,a,avons,avez,ont';
 const R = (wie, vorm) => `Bij <b>${wie}</b> hoort <b>${vorm}</b> (van avoir). Daarachter komt het voltooid deelwoord.`;
+import HULP from './hulp/passe-compose-avoir.js';
+
 export default {
+  hulp: HULP,
   titel: 'Passé composé met avoir',
   regels: {
     je: R('je', 'ai'), tu: R('tu', 'as'), il: R('il, elle, on (of één persoon of ding)', 'a'), nous: R('nous', 'avons'), vous: R('vous', 'avez'), ils: R('ils, elles (of meer personen of dingen)', 'ont'),
@@ -15,9 +18,9 @@ export default {
     stappen: ['Kies de vorm van <i>avoir</i> bij het onderwerp: ai, as, a, avons, avez, ont.', 'Maak het voltooid deelwoord: -er wordt <b>-é</b>, -ir wordt <b>-i</b>.', 'Is het werkwoord onregelmatig? Gebruik de eigen vorm.'],
     letop: ['Het voltooid deelwoord verandert bij avoir niet: <i lang="fr">elle a mangé, ils ont mangé</i>.', '<b>-é</b> en <b>-er</b> klinken hetzelfde. Na avoir schrijf je <b>-é</b>.', 'Ontkenning: <i lang="fr">je <b>n\'</b>ai <b>pas</b> mangé</i>.'],
     voorbeelden: [
-      { zin: '[J\'ai] [mangé] une pomme.', tekst: '<b>Ai</b> van avoir + <b>mangé</b> (manger: -er wordt -é).' },
-      { zin: 'Nous [avons] [fini] le travail.', tekst: '<b>Avons</b> + <b>fini</b> (finir: -ir wordt -i).' },
-      { zin: 'Elle [a] [fait] un gâteau.', tekst: '<b>A</b> + <b>fait</b>. <i>Faire</i> is onregelmatig.' }
+      { id: 'vb-j-ai', zin: '[J\'ai] [mangé] une pomme.', tekst: '<b>Ai</b> van avoir + <b>mangé</b> (manger: -er wordt -é).' },
+      { id: 'vb-avons', zin: 'Nous [avons] [fini] le travail.', tekst: '<b>Avons</b> + <b>fini</b> (finir: -ir wordt -i).' },
+      { id: 'vb-a', zin: 'Elle [a] [fait] un gâteau.', tekst: '<b>A</b> + <b>fait</b>. <i>Faire</i> is onregelmatig.' }
     ]
   },
   stappen: [

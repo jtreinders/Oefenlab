@@ -1,5 +1,8 @@
 // Lab "Vragen stellen". Eigen zinnen (geschreven voor Oefenlab, 2026). Notatie: zie gedeeld/taallab.js.
+import HULP from './hulp/vragen.js';
+
 export default {
+  hulp: HULP,
   titel: 'Vragen stellen: est-ce que',
   regels: {
     estce: 'Zet <b>Est-ce que</b> vóór een gewone zin. Dan is het een vraag. De volgorde van de zin verandert niet.',
@@ -13,9 +16,9 @@ export default {
     stappen: ['Maak eerst de gewone zin: onderwerp – werkwoord – rest.', 'Zet <b>Est-ce que</b> ervoor.', 'Wil je vragen waar, wanneer, hoe of waarom? Zet het vraagwoord helemaal vooraan.'],
     letop: ['Voor een klinker wordt <i>que</i>: <b>qu\'</b>: <i lang="fr">Est-ce qu\'il vient?</i>', '<b>Où</b> (waar) heeft een accent. <i>Ou</i> zonder accent betekent <i>of</i>.', 'Na <i>est-ce que</i> blijft de volgorde gewoon: eerst het onderwerp, dan het werkwoord.'],
     voorbeelden: [
-      { zin: 'Est-ce que tu aimes le chocolat?', tekst: '<b>Est-ce que</b> + de gewone zin <i>tu aimes le chocolat</i>.' },
-      { zin: '[Où] est-ce que tu habites?', tekst: 'Vraagwoord <b>où</b> (waar) + est-ce que + <i>tu habites</i>.' },
-      { zin: '[Quand] est-ce que vous partez?', tekst: 'Vraagwoord <b>quand</b> (wanneer) + est-ce que + <i>vous partez</i>.' }
+      { id: 'vb-zin', zin: 'Est-ce que tu aimes le chocolat?', tekst: '<b>Est-ce que</b> + de gewone zin <i>tu aimes le chocolat</i>.' },
+      { id: 'vb-ou', zin: '[Où] est-ce que tu habites?', tekst: 'Vraagwoord <b>où</b> (waar) + est-ce que + <i>tu habites</i>.' },
+      { id: 'vb-quand', zin: '[Quand] est-ce que vous partez?', tekst: 'Vraagwoord <b>quand</b> (wanneer) + est-ce que + <i>vous partez</i>.' }
     ]
   },
   stappen: [
