@@ -1,0 +1,7 @@
+.kol{display:inline-grid;vertical-align:middle;text-align:center;line-height:1.15;padding:0 .45em;margin:0 .15em;border:solid currentColor;border-width:0 2px;border-radius:.7em/50%;font-variant-numeric:tabular-nums}
+.vtab{width:100%}.vtab th,.vtab td{text-align:left}
+.m-klein{font-size:17px;fill:var(--ink);paint-order:stroke;stroke:#fff;stroke-width:4px}
+.m-cirkelk{fill:var(--green);fill-opacity:.07;stroke:var(--green);stroke-width:3.5}
+.m-ring{fill:none;stroke:var(--line);stroke-width:1.5}
+.m-water{fill:#cfe3f7}
+.vtab th{text-transform:none;letter-spacing:0;font-size:1rem}

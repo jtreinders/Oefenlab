@@ -1,0 +1,9 @@
+{
+ "titel": "Matrices en determinanten",
+ "paginatitel": "Matrices en determinanten – stelsels oplossen",
+ "ondertitel": "rekenen met rijen en kolommen",
+ "beschrijving": "Reken met matrices, bepaal een determinant en een inverse en los stelsels op met twee en drie onbekenden.",
+ "beeldnaam": "Het bord",
+ "delen": ["meetvlak"],
+ "scripts": ["uitlegbeeld.js"]
+}

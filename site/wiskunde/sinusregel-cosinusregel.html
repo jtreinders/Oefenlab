@@ -1,0 +1,819 @@
+<!DOCTYPE html>
+<html lang="nl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Sinusregel en cosinusregel – elke driehoek | Oefenlab</title>
+<link rel="canonical" href="https://jtreinders.nl/wiskunde/sinusregel-cosinusregel.html">
+<meta name="description" content="Bereken zijden, hoeken en de oppervlakte van elke driehoek met de sinusregel en de cosinusregel. Ook met hoogtes en koersen.">
+<!-- Gebouwd uit bronnen/wiskundelab/labs/sinusregel-cosinusregel/ met bouw.py. Pas de bron aan, niet dit bestand. -->
+<link rel="stylesheet" href="../gedeeld/oefenlab.css">
+<link rel="stylesheet" href="../gedeeld/lab.css">
+<link rel="icon" href="data:,">
+<script src="../gedeeld/onderwijsvisie.js" defer></script>
+<script src="../gedeeld/niveau.js"></script>
+<script src="../gedeeld/grafiek.js"></script>
+<script src="../gedeeld/uitleghulp.js"></script>
+<script src="uitlegbeeld.js"></script>
+<style>
+/* Alleen opmaak die bij de wiskundelabs hoort. De rest staat in gedeeld/lab.css. */
+.stage{background:var(--card,#fff)}
+.stage svg text{font-family:inherit}
+.handle{fill:var(--green);stroke:#fff;stroke-width:3;cursor:grab;touch-action:none}
+.handle:focus-visible{outline:3px solid var(--ink);outline-offset:2px}
+.velden{display:grid;gap:8px;margin:8px 0}
+.veld{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+.veld>span:first-child{flex:1 1 7em;min-width:0}
+.veld input{width:6.5em;min-height:44px;font-size:1.15rem;padding:4px 8px;border:2px solid var(--line);border-radius:10px;background:var(--paper,#fff);font-variant-numeric:tabular-nums}
+.veld input:focus{border-color:var(--green)}
+.veld .eenh{min-width:2em}
+.toetsen{margin:4px 0}
+.formule{font-size:1.35rem;font-weight:700;margin:6px 0;overflow-wrap:anywhere}
+.schuif{display:grid;grid-template-columns:2.6em minmax(0,1fr) 3.4em;gap:8px;align-items:center;margin:6px 0}
+.schuif b{font-size:1.1rem;font-style:italic}
+.schuif output{font-variant-numeric:tabular-nums;font-weight:700;text-align:right}
+.schuif input{min-height:44px}
+.telling td:last-child{font-variant-numeric:tabular-nums}
+.doelen li{margin:.25em 0}
+@media (max-width:880px){body.vraag-actief .stage{height:280px}}
+.m-rooster{stroke:var(--line);stroke-width:1}
+.m-as line{stroke:var(--ink);stroke-width:2}.m-as path{fill:var(--ink)}
+.m-num{font-size:15px;fill:var(--muted);paint-order:stroke;stroke:#fff;stroke-width:4px}
+.m-asnaam{font-size:19px;font-style:italic;font-weight:700;fill:var(--ink);paint-order:stroke;stroke:#fff;stroke-width:4px}
+.m-vlak{fill:var(--wash);stroke:var(--ink);stroke-width:3;stroke-linejoin:round}
+.m-vlak2{fill:#f4b03c;fill-opacity:.3;stroke:#8a5a00;stroke-width:2.5;stroke-linejoin:round}
+.m-lijn{stroke:var(--ink);stroke-width:2.5;stroke-linecap:round}
+.m-lijn2{stroke:#b45309;stroke-width:3;stroke-linecap:round}
+.m-hl{stroke:var(--green);stroke-width:6;stroke-linecap:round}
+.m-hulp{stroke:var(--muted);stroke-width:2;stroke-dasharray:7 6;fill:none}
+.m-cirkel{fill:none;stroke:var(--ink);stroke-width:2.5}
+.m-cirkel2{fill:none;stroke:#b45309;stroke-width:2.5;stroke-dasharray:7 6}
+.m-kromme{stroke:var(--green);stroke-width:3.5;stroke-linejoin:round}
+.m-kromme2{stroke:#b45309;stroke-width:3;stroke-linejoin:round}
+.m-boog{stroke:var(--green);stroke-width:3}
+.m-boog2{stroke:#b45309;stroke-width:3}
+.m-hoekvlak{fill:var(--green);fill-opacity:.12}
+.m-recht{stroke:var(--ink);stroke-width:2}
+.m-pt{fill:var(--ink);stroke:#fff;stroke-width:2}
+.m-pt2{fill:#b45309;stroke:#fff;stroke-width:2}
+.m-letter,.m-txt,.m-zijtxt,.m-hoektxt,.m-hoektxt2{font-size:20px;font-weight:700;fill:var(--ink);paint-order:stroke;stroke:#fff;stroke-width:5px;stroke-linejoin:round}
+.m-hoektxt{fill:var(--green)}
+.m-hoektxt2,.m-txt2{fill:#8a4a06}
+.m-txt2{font-size:20px;font-weight:700;paint-order:stroke;stroke:#fff;stroke-width:5px;stroke-linejoin:round}
+.m-pijl line{stroke:var(--green);stroke-width:4.5}.m-pijl path{fill:var(--green)}
+.m-pijl2 line{stroke:#b45309;stroke-width:4.5}.m-pijl2 path{fill:#b45309}
+.m-pijl3 line{stroke:var(--ink);stroke-width:4.5}.m-pijl3 path{fill:var(--ink)}
+.m-pijldun line{stroke:var(--muted);stroke-width:2.5;stroke-dasharray:7 6}.m-pijldun path{fill:var(--muted)}
+.m-klein{font-size:17px;fill:var(--ink)}
+.m-toren{fill:#d5dbe5;stroke:var(--ink);stroke-width:2;stroke-linejoin:round}
+.m-water{fill:#cfe3f7}
+.m-vlaklicht{fill:var(--wash);fill-opacity:.6}
+.vtab{width:100%}.vtab th,.vtab td{text-align:left}
+.vtabel{border-collapse:collapse;margin:.6em 0 0;font-variant-numeric:tabular-nums;width:100%;max-width:30em;table-layout:fixed}.vtabel th,.vtabel td{border:1px solid var(--line);padding:.25em .1em;text-align:center}.vtabel th{background:var(--wash)}
+</style>
+</head>
+<body data-vak="wiskunde">
+<div class="wrap">
+  <header class="top">
+    <div style="min-width:0"><h1 class="logo">Sinusregel en cosinusregel <small>rekenen in elke driehoek</small></h1><oefenlab-visie></oefenlab-visie></div>
+    <span class="score" id="score" aria-live="polite"></span>
+    <div class="nivwrap" hidden><span id="niv-lbl">Niveau</span> <div class="seg" id="niv" role="group" aria-labelledby="niv-lbl"></div></div>
+    <nav class="tabs" role="tablist" aria-label="Werkvorm">
+      <button type="button" role="tab" data-tab="vrij" aria-selected="true">Vrij proberen</button>
+      <button type="button" role="tab" data-tab="uitleg" aria-selected="false">Uitleg</button>
+      <button type="button" role="tab" data-tab="oefen" aria-selected="false">Oefenen</button>
+    </nav>
+    <a class="leren-link" href="../leren/index.html?lab=sinusregel-cosinusregel">Zo leer je dit</a>
+  </header>
+
+  <div class="layout">
+    <main class="left" id="left"></main>
+    <aside class="viewer-card" aria-label="De driehoek">
+      <div class="stage" id="stage"><svg id="beeld" role="img" aria-label="De driehoek" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 560 520"></svg></div>
+      <div class="caption" id="caption" aria-live="polite"></div>
+    </aside>
+  </div>
+
+  <details class="card docent uitklap">
+    <summary>Voor de docent: leerdoelen en keuzes</summary>
+    <p>Dit lab hoort bij meetkunde in de bovenbouw van havo en vwo: de sinusregel, de cosinusregel en de oppervlakte met de sinus in driehoeken zonder rechte hoek. Het bouwt voort op <a href="goniometrielab.html">Sinus, cosinus, tangens</a>. De leerdoelen staan op het tabblad Uitleg onder <i>Dit leer je</i>.</p>
+    <p>Afspraak: zijde a ligt tegenover hoek A, b tegenover B en c tegenover C. In opgaven met andere letters geldt hetzelfde (p tegenover P). Lengtes, oppervlaktes en hoeken rond je af op één decimaal. Een antwoord telt goed tot 0,06 naast de waarde die je krijgt zonder tussentijds afronden. Wie tussendoor afrondt op één decimaal, kan er dus net naast zitten; de hint zegt dat ook.</p>
+    <p>Bij <i>Twee driehoeken?</i> zijn een hoek, de overstaande zijde en nog een zijde gegeven. De leerling beslist of er nul, één of twee driehoeken bestaan. Grensgevallen (precies één rechthoekige driehoek) komen niet voor. Bij <i>Hoogte en koers</i> is een koers de hoek met het noorden, met de klok mee, in drie cijfers. De aarde is in deze opgaven vlak.</p>
+    <p>Oefenen: een ronde heeft 6 vragen, 5 foutloos is beheerst. De driehoeken in Oefenen staan gedraaid en soms gespiegeld. Ze zijn op schaal getekend, maar meten in het beeld is niet nauwkeurig genoeg.</p>
+  </details>
+</div>
+
+<!-- over-dit-onderdeel: gemaakt door tools/over_onderdeel.py -->
+<details class="over-onderdeel" style="max-width:68ch;margin:32px auto 16px;padding:0 16px;font-size:15px;line-height:1.5;color:#4a5568">
+<summary style="cursor:pointer;padding:12px 0">Over dit onderdeel</summary>
+<p>Reken in driehoeken zonder rechte hoek met de sinusregel en de cosinusregel. Beslis of er nul, één of twee driehoeken passen, bereken de oppervlakte met de sinus en los opgaven op over de hoogte van een toren, de breedte van een rivier en de koers van een boot.</p>
+<p>Wiskunde · Rekenen in driehoeken · havo/vwo</p>
+<p>Wat je hier leert:</p>
+<ul><li>Je weet welke zijde bij welke hoek hoort en kent de sinusregel.</li><li>Je kunt met de sinusregel een zijde berekenen.</li><li>Je kunt met de sinusregel een hoek berekenen.</li><li>Je kunt beslissen of er nul, één of twee driehoeken passen.</li><li>Je kunt met de cosinusregel een zijde of een hoek berekenen.</li><li>Je kunt de oppervlakte berekenen met twee zijden en de hoek ertussen.</li><li>Je kunt kiezen welke regel past.</li><li>Je kunt een hoogte, afstand of koers berekenen met een driehoek.</li></ul>
+<p>Wat je ziet:</p>
+<ul><li>Driehoek ABC op een rooster met drie hoekpunten die je kunt verslepen</li><li>Zijde a zwaait als een touw om punt C en raakt de onderlijn op twee plekken</li><li>Een toren die vanaf twee plekken onder een andere hoek te zien is</li><li>Een boot die van A naar B en dan naar C vaart, met de koersen erbij</li><li>Een rivier met een boom aan de overkant, gemeten vanaf twee punten</li></ul>
+<p>Verwante onderdelen:</p>
+<ul><li><a href="../wiskunde/gelijkvormigheidslab.html">Gelijkvormigheid</a></li><li><a href="../wiskunde/goniometrielab.html">Sinus, cosinus, tangens</a></li><li><a href="../wiskunde/pythagoraslab.html">Stelling van Pythagoras</a></li><li><a href="../wiskunde/vectoren.html">Vectoren en coördinaten</a></li></ul>
+</details>
+<!-- /over-dit-onderdeel -->
+<script src="../terug.js" defer></script>
+<script>
+const LAB_ID='sinusregel-cosinusregel';
+/* ---------- motor van de wiskundelabs (bronnen/wiskundelab) ----------
+   Gedeeld door alle labs die met bouw.py worden gebouwd. Het lab zelf (labs/<id>/lab.js)
+   maakt een object LAB met: id, LEVELS, startBeeld(), startCap, leerpadNoot, WALKS,
+   doelen, opRij, uitlegInfo, renderVrij(). Zie README.md. */
+'use strict';
+/* ---------- hulpjes ---------- */
+const $=s=>document.querySelector(s);
+const esc=t=>String(t).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const lees=(k,f)=>{try{return JSON.parse(localStorage.getItem(LAB_ID+'-'+k)||'null')??f;}catch(e){return f;}};
+const bewaar=(k,v)=>{try{localStorage.setItem(LAB_ID+'-'+k,JSON.stringify(v));}catch(e){}};
+const rnd=(a,b)=>a+Math.floor(Math.random()*(b-a+1));
+const kies=a=>a[rnd(0,a.length-1)];
+const hussel=a=>{a=a.slice();for(let i=a.length-1;i>0;i--){const j=rnd(0,i);[a[i],a[j]]=[a[j],a[i]];}return a;};
+const nl=n=>{const r=Math.round(n*1000)/1000;return (Object.is(r,-0)?'0':String(r)).replace('.',',').replace('-','−');};
+const klem=(x,a,b)=>Math.max(a,Math.min(b,x));
+const r1=x=>Math.round(x*10)/10;
+const r2=x=>Math.round(x*100)/100;
+const pt=(x,y)=>`(${nl(x)}, ${nl(y)})`;
+const ggd=(a,b)=>{a=Math.abs(a);b=Math.abs(b);while(b){[a,b]=[b,a%b];}return a;};
+// Invoer lezen: 1,5 · 1.5 · 3/2 · −3/2 · ½ · "x = 4" mag allemaal.
+function getal(s){
+  s=String(s).replace(/\s/g,'').replace(/[−–]/g,'-').replace(/^[a-z]*=/i,'').replace('½','.5').replace(/^(-?)\.5$/,'$10.5').replace(/(°|%|cm|m|km)$/i,'');
+  if(s==='')return null;
+  let m=s.match(/^(-?\d+(?:[.,]\d+)?)\/(-?\d+(?:[.,]\d+)?)$/);if(m){const t=+m[1].replace(',','.'),n=+m[2].replace(',','.');return n?t/n:null;}
+  if(/^-?\d*[.,]?\d+$/.test(s))return Number(s.replace(',','.'));
+  return null;
+}
+
+/* ---------- het beeld ---------- */
+const svg=$('#beeld');
+let SCENE=null;
+function toon(sc){SCENE=sc;svg.setAttribute('viewBox',sc.vb||LAB.vb||'0 0 560 520');svg.innerHTML=sc.svg;svg.setAttribute('aria-label',sc.alt||'Beeld');}
+/* Beeld voor een veelgemaakte fout: links de fout, rechts de goede aanpak. Nooit alleen kleur: ✗ en ✓ staan erbij. */
+function foutBeeld(fout,goed){
+  const e=t=>String(t).replace(/&/g,'&amp;').replace(/</g,'&lt;'),r=(y,c,kop,tekst)=>`<rect x="30" y="${y}" width="500" height="200" rx="14" fill="#fff" stroke="${c}" stroke-width="4"/><text x="56" y="${y+44}" font-size="26" font-weight="700" fill="${c}">${kop}</text>`+
+    String(tekst).split('\n').map((t,i)=>`<text x="280" y="${y+100+i*40}" font-size="30" text-anchor="middle" fill="currentColor">${e(t)}</text>`).join('');
+  return {svg:r(40,'#b3261e','✗ Fout',fout)+r(280,'#17703f','✓ Goed',goed),vb:'0 0 560 520',alt:`Fout: ${String(fout).replace(/\n/g,'; ')}. Goed: ${String(goed).replace(/\n/g,'; ')}.`};
+}
+function caption(f,t){$('#caption').innerHTML=`<div class="f">${f}</div><div class="hand">${t}</div>`;}
+const leegBeeld=(v,titel)=>OefenGrafiek.grafiek({v,titel,leeg:'De grafiek verschijnt als je klaar bent.',alt:'Leeg assenstelsel'});
+
+/* ---------- slepen of pijltjes ----------
+   TK = {get(k)→[x,y], zet(k,x,y), stap: 1, alleenX:{k:true}, alleenY:{k:true}}
+   De scène moet omzet(sx,sy)→[x,y] hebben (OefenGrafiek doet dat al). */
+let TK=null,sleepK=null;
+function verplaats(k,x,y){
+  const s=TK.stap||1,v=SCENE&&SCENE.venster;x=Math.round(x/s)*s;y=Math.round(y/s)*s;
+  if(v){x=klem(x,Math.ceil(v.x0/s)*s,Math.floor(v.x1/s)*s);y=klem(y,Math.ceil(v.y0/s)*s,Math.floor(v.y1/s)*s);}
+  if(TK.alleenX&&TK.alleenX[k])y=TK.get(k)[1];if(TK.alleenY&&TK.alleenY[k])x=TK.get(k)[0];
+  const [ox,oy]=TK.get(k);if(Math.abs(ox-x)<1e-9&&Math.abs(oy-y)<1e-9)return;
+  TK.zet(k,x,y);
+}
+function puntIn(e){const m=svg.getScreenCTM();if(!m||!SCENE||!SCENE.omzet)return null;return SCENE.omzet((e.clientX-m.e)/m.a,(e.clientY-m.f)/m.d);}
+svg.addEventListener('pointerdown',e=>{const h=e.target.closest('.handle');if(!h||!TK)return;sleepK=h.dataset.k;svg.setPointerCapture(e.pointerId);e.preventDefault();});
+svg.addEventListener('pointermove',e=>{if(sleepK==null||!TK)return;const p=puntIn(e);if(p)verplaats(sleepK,p[0],p[1]);});
+const losLaten=()=>{sleepK=null;};svg.addEventListener('pointerup',losLaten);svg.addEventListener('pointercancel',losLaten);
+svg.addEventListener('keydown',e=>{const h=e.target.closest('.handle');if(!h||!TK)return;
+  const d={ArrowUp:[0,1],ArrowDown:[0,-1],ArrowRight:[1,0],ArrowLeft:[-1,0]}[e.key];if(!d)return;e.preventDefault();
+  const k=h.dataset.k,[x,y]=TK.get(k),s=TK.stap||1;verplaats(k,x+d[0]*s,y+d[1]*s);svg.querySelector(`.handle[data-k="${k}"]`)?.focus();});
+
+/* ---------- tabbladen ---------- */
+let TAB=(new URLSearchParams(location.search).get('tab')||'').replace('oefenen','oefen');
+if(!['oefen','vrij','uitleg'].includes(TAB))TAB='vrij';
+const tabs=[...document.querySelectorAll('nav.tabs button')];
+function zetTab(t){TAB=t;stopSpeel();TK=null;tabs.forEach(x=>x.setAttribute('aria-selected',String(x.dataset.tab===t)));render();}
+tabs.forEach((b,i)=>{b.onclick=()=>zetTab(b.dataset.tab);
+  b.onkeydown=e=>{if(e.key==='ArrowRight'||e.key==='ArrowLeft'){const n=tabs[(i+(e.key==='ArrowRight'?1:tabs.length-1))%tabs.length];n.focus();n.click();}};});
+function render(){document.body.classList.toggle('vraag-actief',TAB==='oefen'&&!!Q);$('#score').hidden=!(TAB==='oefen'&&Q);
+  ({oefen:renderOefen,vrij:()=>{TK=null;LAB.renderVrij();},uitleg:renderUitleg})[TAB]();}
+
+/* ---------- Oefenen ----------
+   Een vraag: {tag, ask, big, cap:[kop,zin], scene(fase), steps:[...], res}
+   Een stap:  {t, hint, tussen, type:'getal'|'keuze'|'teken', ...}
+     getal: velden:[{l,a,tol}], diag:[[waarde,melding,tol]], diagFn(w)→melding, paar, tip, uit
+     keuze: opts:[{t,ok,f}]
+     teken: tk:{start:[x,y],doel:[x,y]}, beeld([x,y])→scène met handle, fout([x,y])→melding, uit */
+const SUPPORT=['full','medium','none'],SUP_LABEL={full:'Met hulp',medium:'Minder hulp',none:'Zelfstandig'};
+let PROG,R=null,Q=null,NIV=null;
+/* Niveaus (optioneel, LABSTIJL.md §4a): LAB.NIVEAUS=[[sleutel,knoptekst],…] van laag naar hoog, en per onderdeel niv:[sleutels].
+   Een onderdeel zonder niv hoort bij elk niveau. LAB.uitlegNiv={sleutel:[stap-ID's]}: deze uitlegstappen beginnen pas op dat niveau.
+   De knoppen staan in de kop. Niveaus met precies dezelfde stof worden vanzelf één knop. De regel "Extra op …" komt uit de titels in het leerpad. */
+let NIVS=null;
+const opNiv=(x,n)=>!NIVS||!x.niv||[n,...(NIVS.find(y=>y.id===n)?.ook||[])].some(k=>x.niv.includes(k));
+const zichtbaar=(n=NIV)=>LAB.LEVELS.filter(l=>opNiv(l,n));
+const stapOp=(s,n)=>{if(!NIVS||!LAB.uitlegNiv)return true;const v=Object.keys(LAB.uitlegNiv).find(k=>LAB.uitlegNiv[k].includes(s.id));
+  return !v||NIVS.findIndex(x=>x.id===n)>=NIVS.findIndex(x=>x.id===v||x.ook.includes(v));};
+const walks=()=>LAB.WALKS.map(w=>({...w,s:w.s.filter(s=>stapOp(s,NIV))})).filter(w=>w.s.length);
+const nivLabel=heeft=>NIVS?Niveau.label(NIVS,NIV,heeft):'';
+function maakNiveaus(){
+  if(!LAB.NIVEAUS)return;
+  const stof=n=>LAB.LEVELS.filter(l=>!l.niv||l.niv.includes(n)).map(l=>l.id).join();
+  NIVS=[];LAB.NIVEAUS.forEach(([id,naam])=>{const v=NIVS.at(-1);if(v&&stof(v.id)===stof(id)&&!LAB.uitlegNiv?.[id]){v.ook.push(id);v.naam+='/'+naam;}else NIVS.push({id,naam,ook:[]});});
+  const laag=zichtbaar(NIVS[0].id).map(l=>l.title),klein=t=>/^[A-ZÀ-Ý][a-zà-ÿ]/.test(t)&&!/^Newton/.test(t)?t[0].toLowerCase()+t.slice(1):t;
+  NIVS.slice(1).forEach(n=>{n.extra=zichtbaar(n.id).map(l=>l.title).filter(t=>!laag.includes(t)).map(t=>klein(t.replace(/ \(plus\)$/,''))).join(', ')||undefined;});
+  NIV=Niveau.start(NIVS,lees('niveau'));
+  $('.nivwrap').hidden=NIVS.length<2;
+  $('#niv').innerHTML=NIVS.map(n=>`<button type="button" data-niv="${n.id}">${esc(n.naam)}</button>`).join('');
+  document.querySelectorAll('#niv button').forEach(b=>b.onclick=()=>{zetNiveau(b.dataset.niv);Niveau.bewaar(NIVS,NIV);stopSpeel();R=null;Q=null;WI=0;W=0;render();});
+  zetNiveau(NIV);
+}
+function zetNiveau(n){NIV=n;bewaar('niveau',n);document.querySelectorAll('#niv button').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.niv===n)));if(NIVS.length>1)Niveau.regel(NIVS,n);}
+const RL=()=>LAB.ROUND_LEN||6,MS=()=>LAB.MASTER||5;
+function renderOefen(){
+  TK=null;
+  if(R&&R.klaar)return renderResultaat();
+  if(Q)return renderVraag();
+  const L=zichtbaar(),laag=new Set(NIVS?zichtbaar(NIVS[0].id).map(l=>l.title):[]),next=L.find(l=>!PROG[l.id]?.mastered)||L.at(-1);
+  toon(LAB.startBeeld());caption(LAB.startCap||LAB.titel,'Kies een onderdeel in het leerpad.');
+  $('#left').innerHTML=`<section class="card"><h2>Leerpad</h2>
+    <p class="hand">Werk van boven naar beneden. Je begint met veel hulp. Gaat het goed, dan wordt de hulp minder. Maak je een fout, dan krijg je weer meer hulp.</p>
+    <ol class="path">${L.map(l=>{const p=PROG[l.id]||{};return `<li class="${p.mastered?'mastered':''} ${l===next?'next':''}">
+      <span class="lvnum">${p.mastered?'✓':L.indexOf(l)+1}</span>
+      <div class="lvtxt"><strong>${esc(l.title)}${laag.has(l.title)?'':nivLabel(n=>opNiv(l,n))}</strong><span class="small">${esc(l.desc)}</span><span class="ex">${esc(l.ex)}</span></div>
+      <div class="lvact"><button type="button" class="btn sec" data-start="${l.id}" aria-label="Start ${esc(l.title)}">Start</button><span class="small">${p.mastered?'beheerst':p.best?`beste: ${p.best} van ${RL()}`:'nog niet gedaan'}</span></div></li>`;}).join('')}</ol>
+    <p class="small">${LAB.leerpadNoot||''} Je voortgang blijft bewaard in deze browser.</p></section>`;
+  $('#left').querySelectorAll('[data-start]').forEach(b=>b.onclick=()=>{R={level:+b.dataset.start,i:0,goed:0,fout:0,hints:0,support:'full',streak:0,res:[]};nieuweVraag();});
+}
+function nieuweVraag(){
+  const L=LAB.LEVELS.find(l=>l.id===R.level),v=L.maak();
+  v.steps.forEach((s,i)=>s.idx=i);
+  Q={...v,steps:R.support==='none'?v.steps.filter(s=>!s.tussen):v.steps,stap:0,fout:false,inv:{},fbs:{},klaar:false,melding:'',tk:null};
+  render();
+}
+// Optionele tabel bij een vraag: {rijen:[[kop, cel, cel…], …]}; lege cel = null (toont '…').
+function vraagTabel(t){return `<table class="vtabel">${t.rijen.map(r=>`<tr><th scope="row">${esc(r[0])}</th>${r.slice(1).map(c=>`<td>${c==null?'…':esc(typeof c==='number'?nl(c):c)}</td>`).join('')}</tr>`).join('')}</table>`;}
+const fase=()=>Q.stap===0?0:Q.steps[Q.stap-1].idx+1;
+function supportDots(){const i=SUPPORT.indexOf(R.support);return `<span class="sup" title="Hoeveel hulp je krijgt">${[0,1,2].map(k=>`<i class="${k<=2-i?'on':''}"></i>`).join('')} ${SUP_LABEL[R.support]}</span>`;}
+function hint(tekst){
+  if(R.support==='none')return '';
+  if(R.support==='medium')return `<div><button class="link hintbtn" type="button" data-hint>Hint</button><p class="hand" hidden>${tekst}</p></div>`;
+  return `<p class="hand">${tekst}</p>`;
+}
+function stapHTML(s,i){
+  const done=i<Q.stap,fb=Q.fbs[i]||{c:'fb',h:''};
+  let h=`<section class="card step ${done?'done':''}"><h3><span class="num">${i+1}</span>${esc(s.t)}</h3>${done?'':hint(esc(s.hint))}`;
+  if(s.type==='keuze')h+=`<div class="choices">${s.opts.map((o,k)=>`<button type="button" class="choice ${done&&o.ok?'ok':''}" data-stap="${i}" data-k="${k}" ${done?'disabled':''}>${esc(o.t)}</button>`).join('')}</div>`;
+  else if(s.type==='teken')h+=`<div class="actions"><button type="button" class="btn" data-tc="${i}" ${done?'disabled':''}>Controleer</button><button type="button" class="btn sec" data-tv="${i}" ${done?'disabled':''}>Doe voor</button></div>`;
+  else h+=`<form data-f="${i}" novalidate><div class="velden">${s.velden.map((v,k)=>`<label class="veld"><span>${esc(v.l)}</span><input id="in${i}_${k}" ${v.tekst?'':'inputmode="decimal"'} autocomplete="off" spellcheck="false" value="${esc(Q.inv[i]?.[k]??'')}" ${done?'disabled':''}>${v.e?`<span class="eenh">${esc(v.e)}</span>`:''}</label>`).join('')}</div>
+      ${s.knoppen&&!done?`<div class="actions toetsen">${s.knoppen.map(t=>`<button type="button" class="chipbtn" data-ins="${esc(t)}" data-stapk="${i}">${esc(t)}</button>`).join('')}</div>`:''}
+      <div class="actions"><button class="btn" ${done?'disabled':''}>Controleer</button><button type="button" class="btn sec" data-voor="${i}" ${done?'disabled':''}>Doe voor</button></div></form>`;
+  h+=`<div class="${fb.c}" id="fb${i}" aria-live="polite">${fb.h}</div>`;
+  if(Q.klaar&&i===Q.steps.length-1)h+=`<div id="nextwrap">${Q.melding}<div class="actions" style="margin-top:10px"><button class="btn" id="verder">${R.i===RL()-1?'Bekijk je resultaat':'Volgende vraag →'}</button></div></div>`;
+  return h+'</section>';
+}
+// Een veld met eigen controle (v.check) leest de tekst zelf; anders verwachten we een getal.
+const pastVeld=(v,inv,w)=>v.check?v.check(inv):(w!=null&&Math.abs(w-v.a)<=(v.tol??0.005));
+function beeldVraag(){
+  const s=Q.steps[Q.stap];
+  if(s&&s.type==='teken'&&!Q.klaar){if(!Q.tk)Q.tk=s.tk.start.slice();TK={get:()=>Q.tk,zet:(k,x,y)=>{Q.tk=[x,y];toon(s.beeld(Q.tk));},stap:s.tk.stap||1};toon(s.beeld(Q.tk));}
+  else{TK=null;toon(Q.scene(fase()));}
+}
+let laatsteVeld=null;
+function renderVraag(focus){
+  const L=LAB.LEVELS.find(l=>l.id===R.level);
+  $('#left').innerHTML=`<div class="qhead"><span>${(zichtbaar().indexOf(L)+1)||LAB.LEVELS.indexOf(L)+1}. ${esc(L.title)} · vraag ${R.i+1} van ${RL()}</span><span class="tag">${esc(Q.tag)}</span>${supportDots()}<span class="grow"></span><button type="button" class="link" id="stop">Stoppen</button></div>
+    <div class="prompt"><div class="ask">${esc(Q.ask)}</div><div class="big">${esc(Q.big)}</div>${Q.tabel?vraagTabel(Q.tabel):''}</div>${Q.steps.map((s,i)=>i<=Q.stap?stapHTML(s,i):'').join('')}`;
+  beeldVraag();caption(esc(Q.cap[0]),esc(Q.cap[1]));
+  $('#score').textContent=R.i||Q.klaar?`${R.goed} van ${R.i+(Q.klaar?1:0)} foutloos`:'';
+  $('#stop').onclick=()=>{R=null;Q=null;TK=null;render();};
+  $('#left').querySelectorAll('[data-hint]').forEach(b=>b.onclick=()=>{b.nextElementSibling.hidden=false;b.remove();R.hints++;});
+  $('#left').querySelectorAll('input').forEach(el=>el.addEventListener('focus',()=>laatsteVeld=el));
+  $('#left').querySelectorAll('[data-ins]').forEach(b=>b.onclick=()=>{const i=b.dataset.stapk,el=(laatsteVeld&&laatsteVeld.id.startsWith('in'+i+'_'))?laatsteVeld:$(`#in${i}_0`);
+    const p=el.selectionStart??el.value.length;el.value=el.value.slice(0,p)+b.dataset.ins+el.value.slice(el.selectionEnd??p);el.focus();el.setSelectionRange(p+b.dataset.ins.length,p+b.dataset.ins.length);});
+  $('#left').querySelectorAll('.choice').forEach(b=>b.onclick=()=>{
+    const i=+b.dataset.stap,o=Q.steps[i].opts[+b.dataset.k];
+    if(o.ok){Q.fbs[i]={c:'fb good',h:`<b>Goed!</b> ${esc(Q.steps[i].uit||o.t)}`};verder(i);}
+    else{b.classList.add('no');b.disabled=true;Q.fout=true;const fb=$('#fb'+i);fb.className='fb bad';fb.innerHTML=`<b>Niet goed.</b> ${esc(o.f||'')} Kies opnieuw.`;}
+  });
+  $('#left').querySelectorAll('form[data-f]').forEach(f=>f.addEventListener('submit',e=>{e.preventDefault();
+    const i=+f.dataset.f,s=Q.steps[i],fb=$('#fb'+i),inv=s.velden.map((_,k)=>$(`#in${i}_${k}`).value),w=inv.map(getal);
+    Q.inv[i]=inv;
+    if(s.velden.some((v,k)=>v.check?!inv[k].trim():w[k]==null)){fb.className='fb hint';fb.textContent=s.velden.some(v=>v.check)?'Vul overal iets in.':(s.velden.length>1?'Vul overal een getal in.':'Vul een getal in.');return;}
+    let mis;
+    if(s.paar){const a=s.velden.map(v=>v.a).sort((x,y)=>x-y),b=w.slice().sort((x,y)=>x-y);mis=a.every((x,k)=>Math.abs(b[k]-x)<=(s.velden[k].tol??0.005))?-1:0;}
+    else mis=s.velden.findIndex((v,k)=>!pastVeld(v,inv[k],w[k]));
+    if(mis<0){Q.fbs[i]={c:'fb good',h:`<b>Goed!</b> ${esc(s.uit)}`};verder(i);return;}
+    Q.fout=true;
+    const d=(s.diagFn&&s.diagFn(w,inv))||(s.velden.length===1&&w[0]!=null&&((s.diag||[]).find(x=>Math.abs(w[0]-x[0])<=(x[2]??0.005))||[])[1]);
+    fb.className='fb bad';fb.innerHTML=`<b>Niet goed.</b> ${esc(d||((s.velden.length>1&&!s.paar?`Kijk nog eens naar: ${s.velden[mis].l}. `:'')+(s.tip||s.hint||'')))} Probeer het nog eens.`;
+    $(`#in${i}_${mis}`).focus();
+  }));
+  $('#left').querySelectorAll('[data-voor]').forEach(b=>b.onclick=()=>{const i=+b.dataset.voor,s=Q.steps[i];
+    Q.fout=true;Q.inv[i]=s.velden.map(v=>v.toon??nl(v.a));Q.fbs[i]={c:'fb info',h:`<b>Zo doe je het.</b> ${esc(s.uit)}`};verder(i);});
+  $('#left').querySelectorAll('[data-tc]').forEach(b=>b.onclick=()=>{const i=+b.dataset.tc,s=Q.steps[i],fb=$('#fb'+i);
+    if(Math.abs(Q.tk[0]-s.tk.doel[0])<1e-9&&Math.abs(Q.tk[1]-s.tk.doel[1])<1e-9){Q.fbs[i]={c:'fb good',h:`<b>Goed!</b> ${esc(s.uit)}`};verder(i);return;}
+    Q.fout=true;fb.className='fb bad';fb.innerHTML=`<b>Niet goed.</b> ${esc(s.fout(Q.tk))} Probeer het nog eens.`;});
+  $('#left').querySelectorAll('[data-tv]').forEach(b=>b.onclick=()=>{const i=+b.dataset.tv,s=Q.steps[i];
+    Q.fout=true;Q.tk=s.tk.doel.slice();Q.fbs[i]={c:'fb info',h:`<b>Zo doe je het.</b> ${esc(s.uit)}`};verder(i);});
+  if($('#verder')){$('#verder').onclick=()=>{R.i++;if(R.i>=RL()){R.klaar=true;Q=null;TK=null;bewaarRonde();render();}else nieuweVraag();};}
+  if(focus){const el=Q.klaar?$('#verder'):$('#left').querySelector('section.step:not(.done) input, section.step:not(.done) .choice, section.step:not(.done) [data-tc]');el?.focus();}
+}
+function verder(i){
+  Q.stap=i+1;
+  if(Q.stap>=Q.steps.length){Q.klaar=true;const schoon=!Q.fout;R.res.push({ok:schoon,t:Q.res});schoon?R.goed++:R.fout++;Q.melding=adapt(schoon);}
+  renderVraag(true);
+}
+function adapt(schoon){
+  const i=SUPPORT.indexOf(R.support);
+  if(schoon){R.streak++;const nodig=R.support==='full'?2:3;if(i<2&&R.streak>=nodig){R.support=SUPPORT[i+1];R.streak=0;return `<div class="fb good">Goed bezig! Bij de volgende vraag krijg je minder hulp: <b>${SUP_LABEL[R.support]}</b>.</div>`;}}
+  else{R.streak=0;if(i>0){R.support=SUPPORT[i-1];return `<div class="fb info">Bij de volgende vraag krijg je weer meer hulp: <b>${SUP_LABEL[R.support]}</b>.</div>`;}}
+  return '';
+}
+function bewaarRonde(){const p=PROG[R.level]||{};p.best=Math.max(p.best||0,R.goed);if(R.goed>=MS())p.mastered=true;PROG[R.level]=p;bewaar('voortgang',PROG);}
+function renderResultaat(){
+  $('#score').textContent='';
+  toon(LAB.startBeeld());caption('Klaar met deze ronde','Bekijk links je resultaat.');
+  $('#left').innerHTML=`<section class="card"><h2>Resultaat</h2>
+    <div class="sumgrid"><div><b>${R.goed}</b>goed</div><div><b>${R.fout}</b>met een fout</div><div><b>${R.hints}</b>hints</div></div>
+    ${R.goed>=MS()?`<div class="fb good"><b>Onderdeel beheerst.</b> Ga verder met het volgende onderdeel.</div>`:`<div class="fb bad"><b>Nog niet gehaald:</b> je hebt ${MS()} van de ${RL()} vragen foutloos nodig. Oefen dit onderdeel nog een keer.</div>`}
+    <ul class="reslist">${R.res.map(r=>`<li><span class="mk ${r.ok?'ok':'no'}">${r.ok?'✓':'✗'}</span>${esc(r.t)}</li>`).join('')}</ul>
+    <div class="actions"><button class="btn" id="terug">Naar het leerpad</button></div></section>`;
+  $('#terug').onclick=()=>{R=null;render();};
+}
+
+/* ---------- Vrij proberen: hulpjes voor het lab ---------- */
+function schuif(k,naam,min,max,stap,w){return `<label class="schuif"><b>${naam}</b><input type="range" id="s_${k}" min="${min}" max="${max}" step="${stap}" value="${w}" aria-label="${esc(naam)}"><output id="o_${k}">${nl(w)}</output></label>`;}
+function vrijKop(info,zin){return `<div class="kop"><h2>Vrij proberen</h2><details class="info"><summary aria-label="Hoe werkt het?"><span aria-hidden="true">?</span></summary><div>${info}</div></details></div>
+    <p>Hier zijn geen opgaven en geen score. ${zin}</p>`;}
+
+/* ---------- Uitleg: stap voor stap ---------- */
+let WI=0,W=0,speel=null;
+function stopSpeel(){if(speel){clearTimeout(speel);speel=null;}}
+/* Hulpknoppen onder een stap (gedeeld/uitleghulp.js): alleen in labs met LAB.HULP en een `id` per stap. */
+const HULP_AAN=()=>!!(LAB.HULP&&window.UitlegHulp);
+function gaNaarStap(id){const w=LAB.WALKS.flatMap(x=>x.s).find(y=>y.id===id);if(w&&!stapOp(w,NIV))zetNiveau(NIVS.find(n=>stapOp(w,n.id)).id);
+  walks().forEach((x,i)=>x.s.forEach((y,j)=>{if(y.id===id){stopSpeel();WI=i;W=j;renderUitleg();}}));}
+function renderUitleg(){
+  TK=null;
+  const WALKS=walks(),wk=WALKS[WI],w=wk.s[W];
+  toon(w.sc());caption(`${wk.n}: ${w.t}`,'Het beeld loopt mee met de stappen.');
+  $('#left').innerHTML=`<section class="card walk"><h2>Stap voor stap</h2>
+    <div class="wex" role="group" aria-label="Kies een onderwerp">${WALKS.map((x,i)=>`<button type="button" class="chipbtn" data-wi="${i}" aria-pressed="${i===WI}">${x.n}</button>`).join('')}</div>
+    <div class="wprog">Stap ${W+1} van ${wk.s.length}<span class="wdots">${wk.s.map((_,i)=>`<button type="button" aria-label="Stap ${i+1}" class="${i<W?'done':''} ${i===W?'on':''}" data-w="${i}"></button>`).join('')}</span></div>
+    <div class="wstep" aria-live="polite"><h3>${W+1}. ${w.t}${nivLabel(n=>stapOp(w,n))}</h3><p>${w.p}</p></div>
+    ${HULP_AAN()?UitlegHulp.html(w.id,LAB.HULP,{titel:w.t,laatste:WI===WALKS.length-1&&W===wk.s.length-1}):''}
+    <div class="actions"><button type="button" class="btn sec" id="wvor" ${W===0?'disabled':''}>← Vorige</button><button type="button" class="btn" id="wvol" ${W===wk.s.length-1?'disabled':''}>Volgende →</button><button type="button" class="btn sec" id="wspeel">${speel?'Pauzeren':'▶ Speel alles af'}</button></div></section>
+    <section class="card uitleg"><div class="kop"><h2>Dit leer je</h2>
+      <details class="info"><summary aria-label="${esc(LAB.uitlegInfo[0])}"><span aria-hidden="true">?</span></summary><div><p>${LAB.uitlegInfo[1]}</p></div></details></div>
+      <ul class="doelen">${LAB.doelen.map(d=>`<li>${d}</li>`).join('')}</ul></section>
+    <section class="card uitleg"><h2>Op een rij</h2>${LAB.opRij}</section>`;
+  const ga=i=>{stopSpeel();W=i;renderUitleg();};
+  $('#wvor').onclick=()=>ga(W-1);$('#wvol').onclick=()=>ga(W+1);
+  $('#left').querySelectorAll('[data-w]').forEach(b=>b.onclick=()=>ga(+b.dataset.w));
+  $('#left').querySelectorAll('[data-wi]').forEach(b=>b.onclick=()=>{stopSpeel();WI=+b.dataset.wi;W=0;renderUitleg();});
+  $('#wspeel').onclick=()=>{
+    if(speel){stopSpeel();renderUitleg();$('#wspeel').focus();return;}
+    if(W===wk.s.length-1)W=0;
+    const door=()=>{speel=setTimeout(()=>{if(W<walks()[WI].s.length-1){W++;door();renderUitleg();}else{speel=null;renderUitleg();}},5000);};
+    door();renderUitleg();$('#wspeel').focus();};
+  if(HULP_AAN())UitlegHulp.koppel({gaNaar:gaNaarStap});
+}
+document.addEventListener('keydown',e=>{if(TAB!=='uitleg'||e.target.closest('input,select,textarea,nav.tabs'))return;
+  if(e.key==='ArrowRight'&&W<walks()[WI].s.length-1){$('#wvol').click();$('#wvol').focus();}
+  if(e.key==='ArrowLeft'&&W>0){$('#wvor').click();$('#wvor').focus();}});
+
+function start(){PROG=lees('voortgang',{});
+  maakNiveaus();
+  const hervat=HULP_AAN()?UitlegHulp.hervat():null;
+  zetTab(hervat?'uitleg':TAB);if(hervat)gaNaarStap(hervat);}
+/* ---------- Sinusregel en cosinusregel ---------- */
+/* Gedeeld deel van de wiskundelabs: tekenen in een plat vlak waar één stap opzij even groot is als één stap omhoog.
+   Zo blijven cirkels rond en hoeken echt. Voor meetkunde, vectoren en kegelsneden. Hoeken in graden.
+   meetvlak(venster, K=>svg, {alt, assen, rooster, marge}) geeft een scène voor toon(); venster = {x0,x1,y0,y1} of een lijst punten.
+   K heeft: S, lijn, vorm, cirkel, boog, hoek, recht, tekst, punt, zijde, pijl, kromme, greep. */
+const RAD=Math.PI/180,sin=g=>Math.sin(g*RAD),cos=g=>Math.cos(g*RAD),tan=g=>Math.tan(g*RAD);
+const asin=x=>Math.asin(x)/RAD,acos=x=>Math.acos(x)/RAD,atan2=(y,x)=>Math.atan2(y,x)/RAD;
+const f1=n=>+n.toFixed(1),rondaf=x=>nl(r1(x)),graden=g=>`${nl(r1(g))}°`;
+const plus=(p,q)=>[p[0]+q[0],p[1]+q[1]],min=(p,q)=>[p[0]-q[0],p[1]-q[1]],maal=(k,p)=>[k*p[0],k*p[1]],lengte=p=>Math.hypot(p[0],p[1]),afst=(p,q)=>lengte(min(q,p)),pool=(r,g)=>[r*cos(g),r*sin(g)],midden=(p,q)=>maal(.5,plus(p,q));
+const draaiP=(p,g)=>[p[0]*cos(g)-p[1]*sin(g),p[0]*sin(g)+p[1]*cos(g)];
+function meetvlak(v,teken,{alt='Tekening',assen=false,rooster=assen,marge=assen?26:58,B=560,H=520,stap=1}={}){
+  if(Array.isArray(v)){const xs=v.map(p=>p[0]),ys=v.map(p=>p[1]);v={x0:Math.min(...xs),x1:Math.max(...xs),y0:Math.min(...ys),y1:Math.max(...ys)};}
+  const s=Math.min((B-2*marge)/((v.x1-v.x0)||1),(H-2*marge)/((v.y1-v.y0)||1)),ox=(B-(v.x1-v.x0)*s)/2,oy=(H-(v.y1-v.y0)*s)/2;
+  const S=p=>[ox+(p[0]-v.x0)*s,oy+(v.y1-p[1])*s],xy=p=>S(p).map(f1).join(',');
+  const txt=(x,y,t,c,a='middle')=>`<text x="${f1(x)}" y="${f1(y)}" text-anchor="${a}" class="${c}">${esc(t)}</text>`;
+  const lijn=(p,q,c='m-lijn')=>{const a=S(p),b=S(q);return `<line class="${c}" x1="${f1(a[0])}" y1="${f1(a[1])}" x2="${f1(b[0])}" y2="${f1(b[1])}"/>`;};
+  const pad=(ps,c)=>`<polyline class="${c}" fill="none" points="${ps.map(xy).join(' ')}"/>`;
+  const K={s,S,lijn,pad,
+    vorm:(ps,c='m-vlak')=>`<polygon class="${c}" points="${ps.map(xy).join(' ')}"/>`,
+    cirkel:(m,r,c='m-cirkel')=>{const a=S(m);return `<circle class="${c}" cx="${f1(a[0])}" cy="${f1(a[1])}" r="${f1(r*s)}"/>`;},
+    boog:(m,r,g1,g2,c='m-boog')=>pad(Array.from({length:49},(_,i)=>plus(m,pool(r,g1+(g2-g1)*i/48))),c),
+    // hoek bij p tussen de richtingen naar a en b (de kleinste); r in beeldpunten
+    hoek:(p,a,b,t,{r=36,c='m-boog',vul=true,ct='m-hoektxt',ver=0}={})=>{const g1=atan2(a[1]-p[1],a[0]-p[0]);let d=atan2(b[1]-p[1],b[0]-p[0])-g1;while(d>180)d-=360;while(d<-180)d+=360;
+      const ps=Array.from({length:25},(_,i)=>plus(p,pool(r/s,g1+d*i/24))),af=r+22+(Math.abs(d)<28?34:Math.abs(d)<45?14:0)+ver,q=S(plus(p,pool(af/s,g1+d/2)));
+      return (vul?`<polygon class="m-hoekvlak" points="${[p,...ps].map(xy).join(' ')}"/>`:'')+pad(ps,c)+(t?txt(q[0],q[1]+7,t,ct):'');},
+    recht:(p,a,b,m=15)=>{const e=q=>{const w=min(q,p);return maal(m/s/(lengte(w)||1),w);},u=e(a),w=e(b);return pad([plus(p,u),plus(plus(p,u),w),plus(p,w)],'m-recht');},
+    tekst:(p,t,{dx=0,dy=0,c='m-txt',a='middle'}={})=>{const q=S(p);return txt(q[0]+dx,q[1]+dy,t,c,a);},
+    punt:(p,t,{dx=0,dy=-14,c='m-pt',r=6,a='middle',ct='m-letter'}={})=>{const q=S(p);return `<circle class="${c}" cx="${f1(q[0])}" cy="${f1(q[1])}" r="${r}"/>`+(t?txt(q[0]+dx,q[1]+dy,t,ct,a):'');},
+    // tekst naast het midden van pq, aan de kant die van `weg` af ligt
+    zijde:(p,q,t,{weg=null,af=22,c='m-zijtxt'}={})=>{const a=S(p),b=S(q),m=[(a[0]+b[0])/2,(a[1]+b[1])/2],l=Math.hypot(b[0]-a[0],b[1]-a[1])||1;let n=[(b[1]-a[1])/l,-(b[0]-a[0])/l];
+      if(weg){const w=S(weg);if(n[0]*(w[0]-m[0])+n[1]*(w[1]-m[1])>0)n=[-n[0],-n[1]];}const br=String(t).length*4.4;
+      return txt(m[0]+n[0]*(af+br*Math.abs(n[0])),m[1]+n[1]*af+7,t,c);},
+    pijl:(p,q,c='m-pijl')=>{const a=S(p),b=S(q),l=Math.hypot(b[0]-a[0],b[1]-a[1]);if(l<1)return '';const u=[(b[0]-a[0])/l,(b[1]-a[1])/l],k=Math.min(17,l*.6),z=[b[0]-u[0]*k,b[1]-u[1]*k];
+      return `<g class="${c}"><line x1="${f1(a[0])}" y1="${f1(a[1])}" x2="${f1(z[0])}" y2="${f1(z[1])}"/><path d="M${f1(b[0])} ${f1(b[1])}L${f1(z[0]-u[1]*k*.5)} ${f1(z[1]+u[0]*k*.5)}L${f1(z[0]+u[1]*k*.5)} ${f1(z[1]-u[0]*k*.5)}Z"/></g>`;},
+    kromme:(fn,t0,t1,c='m-kromme',n=160)=>{let d='',aan=false;for(let i=0;i<=n;i++){const p=fn(t0+(t1-t0)*i/n);if(!p||!p.every(Number.isFinite)||Math.abs(p[0])>1e4||Math.abs(p[1])>1e4){aan=false;continue;}d+=(aan?'L':'M')+S(p).map(f1).join(' ');aan=true;}return `<path class="${c}" fill="none" clip-path="url(#m-knip)" d="${d}"/>`;},
+    greep:(k,p,naam)=>{const q=S(p),w=`(${nl(p[0])}, ${nl(p[1])})`;return `<circle class="handle" data-k="${k}" cx="${f1(q[0])}" cy="${f1(q[1])}" r="14" tabindex="0" role="slider" aria-roledescription="verplaatsbaar punt" aria-valuenow="${p[0]}" aria-valuetext="${esc(naam)} ${w}" aria-label="${esc(naam)}, nu ${w}. Verplaats met de pijltjes."/>`;}};
+  // Het hele beeld is het venster, ook als de tekening smaller is dan het vak.
+  const vv={x0:v.x0-(ox-marge)/s,x1:v.x1+(ox-marge)/s,y0:v.y0-(oy-marge)/s,y1:v.y1+(oy-marge)/s};let o=`<defs><clipPath id="m-knip"><rect x="${f1(marge-4)}" y="${f1(marge-4)}" width="${f1(B-2*marge+8)}" height="${f1(H-2*marge+8)}"/></clipPath></defs>`;
+  if(rooster)for(const [as,a0,a1] of [[0,vv.x0,vv.x1],[1,vv.y0,vv.y1]])for(let g=Math.ceil(a0/stap-1e-6)*stap;g<=a1+1e-6;g+=stap)o+=as?lijn([vv.x0,g],[vv.x1,g],'m-rooster'):lijn([g,vv.y0],[g,vv.y1],'m-rooster');
+  if(assen){const h=stap*(s*stap<24?2:1),X0=klem(0,vv.x0,vv.x1),Y0=klem(0,vv.y0,vv.y1);o+=K.pijl([vv.x0,Y0],[vv.x1,Y0],'m-as')+K.pijl([X0,vv.y0],[X0,vv.y1],'m-as');
+    for(let g=Math.ceil(vv.x0/h)*h;g<vv.x1-h*.6;g+=h)if(Math.abs(g)>1e-6)o+=K.tekst([g,Y0],nl(g),{dy:18,c:'m-num'});
+    for(let g=Math.ceil(vv.y0/h)*h;g<vv.y1-h*.6;g+=h)if(Math.abs(g)>1e-6)o+=K.tekst([X0,g],nl(g),{dx:-8,dy:5,c:'m-num',a:'end'});
+    o+=K.tekst([X0,Y0],'O',{dx:-10,dy:18,c:'m-num'})+K.tekst([vv.x1,Y0],'x',{dx:-6,dy:-12,c:'m-asnaam'})+K.tekst([X0,vv.y1],'y',{dx:14,dy:10,c:'m-asnaam'});}
+  return {svg:o+teken(K),vb:`0 0 ${B} ${H}`,alt,venster:vv,omzet:(x,y)=>[v.x0+(x-ox)/s,v.y1-(y-oy)/s]};
+}
+/* Sinusregel en cosinusregel — hulpteksten bij de uitlegstappen (LABSTIJL.md §7a), met animaties.
+   Sleutel = de vaste stap-ID uit WALKS in lab.js. `geen` = waarom een stap geen knop heeft. Tekenhulp: site/wiskunde/uitlegbeeld.js. */
+const SINUSANIM=(()=>{
+  const {maak,zet,T,L,V,C,lijnpad,boog,punt,haak,pijl,pk,nl:n1,VAK,BRUIN,INKT}=globalThis.WisBeeld,uit={},G=Math.PI/180,ROOD='#c2410c',GRIJS='#8a94a6',s=g=>Math.sin(g*G),c=g=>Math.cos(g*G);
+
+  /* Een schaar: benen van 150 lang, hoek h. De opening is 2 · 150 · sin(h/2). */
+  uit.schaar=h=>2*150*s(h/2);
+  zet('sr-schaar',maak({naam:'Een schaar gaat verder open; de afstand tussen de punten groeit mee met de hoek',hoog:230,scenes:[
+    ['Een schaar. De hoek bij het scharnier hoort bij de opening aan de overkant.',{h:30}],
+    ['Maak de hoek groter. De opening aan de overkant wordt ook groter.',{h:70}],
+    ['Bijna dicht: een kleine hoek en een kleine opening. Ze horen bij elkaar. Daarom krijgen ze dezelfde letter.',{h:14}]],
+  teken:q=>{const S=[70,115],a=pk(...S,190,q.h/2),b=pk(...S,190,-q.h/2);return punt(...S,46,-q.h/2,q.h/2,{k:2,r:false})+L(...S,...a,{d:7,k:GRIJS})+L(...S,...b,{d:7,k:GRIJS})+C(44,88,16,{k:'none',d:6,r:VAK})+C(44,142,16,{k:'none',d:6,r:VAK})+L(56,99,...S,{d:7,k:VAK})+L(56,131,...S,{d:7,k:VAK})+C(...S,5,{k:0})+L(...a,...b,{k:ROOD,d:4})+T(S[0]+68,121,'A',{k:BRUIN,m:18})+T(a[0]+22,121,'a',{k:ROOD,m:20});}}));
+
+  /* Eén hoogtelijn, twee rechthoekige driehoeken. A = 50°, B = 60°, AB = 260 px. */
+  const HD=uit.hoogte=(()=>{const al=50,be=60,l=260,b=l*s(be)/s(al+be),a=l*s(al)/s(al+be);return {al,be,l,a,b,h:b*s(al),voet:b*c(al)};})();
+  zet('sr-hoogte',maak({naam:'Een hoogtelijn verdeelt een driehoek in twee rechthoekige driehoeken met dezelfde hoogte',hoog:236,scenes:[
+    ['Een driehoek zonder rechte hoek. Sinus werkt hier nog niet.',{h:0,l:0,r:0}],
+    ['Zet een paal rechtop onder C. Nu heb je twee rechthoekige driehoeken.',{h:1}],
+    ['Links is b de schuine zijde. De paal is h = b · sin A.',{l:1,r:0}],
+    ['Rechts is a de schuine zijde. Dezelfde paal is h = a · sin B.',{l:0,r:1}],
+    ['Het is één paal. Dus b · sin A en a · sin B zijn even groot.',{l:1,r:1}]],
+  teken:(q,i)=>{const A=[50,206],B=[310,206],F=[50+HD.voet,206],P=[F[0],206-HD.h];return V([A,F,P],{k:1,r:false,o:.5*q.l+.12})+V([F,B,P],{k:2,r:false,o:.55*q.r+.12})+V([A,B,P],{k:'none',d:3})+(q.h>.02?L(F[0],206,F[0],206-HD.h*q.h,{k:ROOD,d:6}):'')+(q.h>.95?haak(A,F,P):'')+T(36,216,'A')+T(324,216,'B')+T(P[0],P[1]-8,'C')+T(82,110,'b')+T(272,110,'a')+(q.h>.95?T(F[0]+14,150,'h',{k:ROOD,m:18}):'')+(i===4?T(180,228,'b · sin A = a · sin B',{m:18,k:VAK}):'');}}));
+
+  /* Twee plattegronden die even breed zijn als hun sinus: hoek 30 en 60 is niet zijde 1 en 2. */
+  uit.zijden=[30,60].map(s);
+  zet('sr-dubbel',maak({naam:'Bij een vaste schuine zijde groeit de overstaande zijde niet even snel als de hoek',hoog:226,scenes:[
+    ['Een ladder van 10 m. Bij 30° komt hij 5 m hoog.',{h:30}],
+    ['Zet hem twee keer zo steil: 60°. Komt hij nu 10 m hoog?',{h:60}],
+    ['Nee: 8,7 m. De hoogte groeit mee met de sinus van de hoek, niet met de hoek zelf.',{h:60}]],
+  teken:(q,i)=>{const A=[80,200],P=pk(...A,180,q.h);return L(20,200,340,200)+punt(...A,40,0,q.h,{k:2,r:false})+L(...A,...P,{d:7,k:BRUIN})+L(P[0],200,...P,{k:ROOD,d:4})+T(A[0]+66,188,`${Math.round(q.h)}°`,{k:BRUIN})+T(P[0]+12,200-90*s(q.h)+6,`${n1(10*s(q.h),1)} m`,{k:ROOD,a:'start',m:18})+(i===2?L(80,20,330,20,{k:GRIJS,s:1,d:2})+T(330,38,'10 m',{k:GRIJS,a:'end'}):'');}}));
+
+  /* Een hek aan een paal C. Hoek A = 35°, b = 8, a = 5,5: het hek raakt de grond op twee plekken. */
+  const ZW=uit.zwaai=(()=>{const al=35,b=8,a=5.5,h=b*s(al),x=b*c(al),w=Math.sqrt(a*a-h*h);return {al,b,a,h,x,w,b1:180-Math.asin(b*s(al)/a)/G,b2:Math.asin(b*s(al)/a)/G};})();
+  zet('sr-zwaai',maak({naam:'Een touw van vaste lengte zwaait om C en raakt de grond op twee plekken',hoog:236,scenes:[
+    ['Aan punt C hangt een strak touw: zijde a. Het zwaait. Waar raakt het de grond?',{g:-20,p:0,r:0}],
+    ['Hier: de eerste driehoek. Hoek B is scherp.',{g:-Math.asin(ZW.h/ZW.a)/G,p:1}],
+    ['Zwaai verder. Het touw komt onder de grond en raakt de grond nog een keer.',{g:-180+Math.asin(ZW.h/ZW.a)/G,r:1}],
+    ['Twee plekken, twee driehoeken. De twee hoeken B zijn samen 180°.',{g:-180+Math.asin(ZW.h/ZW.a)/G}]],
+  teken:(q,i)=>{const m=27,A=[36,176],Q=[A[0]+m*ZW.x,A[1]-m*ZW.h],e=pk(...Q,m*ZW.a,q.g),B2=[A[0]+m*(ZW.x+ZW.w),176],B1=[A[0]+m*(ZW.x-ZW.w),176];return (i===3?V([A,B2,Q],{k:1,r:false,o:.35})+V([A,B1,Q],{k:2,r:false,o:.6}):'')+L(16,176,350,176,{k:GRIJS})+boog(...Q,m*ZW.a,-175,0,{k:GRIJS,s:1,d:1.8})+L(...A,...Q,{d:3.5})+L(...Q,...e,{k:ROOD,d:5})+(i===3?L(...Q,...B2,{k:ROOD,d:5}):'')+C(...Q,5,{k:0})+(q.p>.9?C(...B2,6,{k:VAK})+T(B2[0]+6,200,'B₂',{k:VAK}):'')+(q.r>.9?C(...B1,6,{k:2})+T(B1[0]-4,200,'B₁',{k:BRUIN}):'')+T(24,196,'A')+T(Q[0],Q[1]-12,'C')+T(80,114,'b')+(i===3?T(238,226,`${n1(ZW.b1,1)}° + ${n1(ZW.b2,1)}° = 180°`,{m:16}):'');}}));
+
+  /* Twee latten met een scharnier: b = 5, c = 8. Bij 60° is a = 7, bij 90° √89, bij 120° √129. */
+  uit.kwad=g=>89-80*c(g);
+  zet('sr-scharnier',maak({naam:'Twee latten aan een scharnier; de balk a in het kwadraat wordt vergeleken met b kwadraat plus c kwadraat',hoog:262,scenes:[
+    ['Twee latten, 5 en 8 lang, met een scharnier bij A. Bij 90° geldt Pythagoras: a² = 25 + 64 = 89.',{h:90}],
+    ['Knijp de latten naar elkaar toe: 60°. De overkant wordt korter. Er gaat 40 af: a² = 49.',{h:60}],
+    ['Duw ze uit elkaar: 120°. De overkant wordt langer. Er komt 40 bij: a² = 129.',{h:120}],
+    ['De correctie is 2 · b · c · cos A. Bij een stompe hoek is de cosinus negatief. Min min wordt plus.',{h:120}]],
+  teken:q=>{const m=19,A=[130,176],P=pk(...A,5*m,q.h),B=[130+8*m,176],k=uit.kwad(q.h);return punt(...A,28,0,q.h,{k:2,r:false})+L(...A,...B,{d:7,k:VAK})+L(...A,...P,{d:7,k:VAK})+L(...P,...B,{k:ROOD,d:4})+C(...A,5,{k:0})+T(210,198,'c = 8',{k:VAK})+T((A[0]+P[0])/2-14,(A[1]+P[1])/2-6,'b = 5',{k:VAK,a:'end'})+T((P[0]+B[0])/2+16,(P[1]+B[1])/2-12,'a',{k:ROOD,m:20})+T(118,198,`${Math.round(q.h)}°`,{k:BRUIN,a:'end'})+
+    L(40,244,40+1.7*89,244,{k:'#b9c6e6',d:16})+L(40,226,40+1.7*k,226,{k:ROOD,d:8})+L(191.3,216,191.3,254,{s:1,d:2})+T(48,250,'b² + c² = 89',{a:'start',m:14})+T(Math.max(54+1.7*k,200),231,`a² = ${n1(k,0)}`,{k:ROOD,a:'start',m:15});}}));
+
+  /* Hoogte bij een parallellogram: twee gelijke driehoeken. b = 5, c = 8, hoek 50°. */
+  zet('sr-helft',maak({naam:'Een driehoek wordt gekopieerd en gedraaid; samen vormen ze een parallellogram',hoog:220,scenes:[
+    ['Een driehoek met zijden b en c, en hoek A ertussen.',{d:0,h:0}],
+    ['Maak een kopie en draai die een halve slag. Samen: een parallellogram.',{d:180}],
+    ['Het parallellogram is c breed en b · sin A hoog. Oppervlakte: b · c · sin A.',{h:1}],
+    ['De driehoek is precies de helft: ½ · b · c · sin A.',{h:1}]],
+  teken:(q,i)=>{const A=[40,180],B=[220,180],P=pk(...A,150,52),M=[(P[0]+B[0])/2,(P[1]+B[1])/2],k=WisBeeld.draai([A,B,P],M,q.d);return (q.d>1?V(k,{k:2,o:i===3?.25:.7}):'')+V([A,B,P],{k:1,o:.75,d:3})+T(28,196,'A')+T(130,202,'c',{m:18})+T(70,112,'b',{m:18})+(q.h>.05?L(P[0],180,P[0],180-(180-P[1])*q.h,{k:ROOD,d:4}):'')+(q.h>.95?haak(A,[P[0],180],P)+T(P[0]+8,140,'b · sin A',{k:ROOD,a:'start'}):'');}}));
+
+  /* Naar een toren lopen: de hoek wordt groter. Toren 120 px hoog. */
+  uit.kijkhoek=(x,h=120)=>Math.atan2(h,250-x)/G;
+  zet('sr-lopen',maak({naam:'Iemand loopt naar een toren; de hoek naar de top wordt groter',hoog:214,scenes:[
+    ['Je staat ver weg. Je kijkt omhoog naar de top. Je ziet een kleine hoek.',{x:20}],
+    ['Loop naar de toren toe. Je hoofd moet verder omhoog. De hoek wordt groter.',{x:150}],
+    ['Eén meting is niet genoeg: je weet niet hoe ver de toren is. Twee metingen en de loopafstand wel.',{x:150}]],
+  teken:(q,i)=>{const X=30+q.x,T0=[280,66],y=186,h=Math.atan2(y-T0[1],T0[0]-X)/G;return L(10,y,350,y,{k:GRIJS})+V([[268,y],[271,86],[280,66],[289,86],[292,y]],{k:'grijs'})+(i===2?L(50,y,...T0,{k:GRIJS,s:1})+punt(50,y,36,0,Math.atan2(120,230)/G,{k:1,r:false,o:.6})+L(50,200,180,200,{k:ROOD,d:4})+T(115,212,'loopafstand',{k:ROOD,m:14}):'')+punt(X,y,38,0,h,{k:2,r:false})+L(X,y,...T0,{k:BRUIN,d:3})+WisBeeld.mens(X,y,1)+T(X+50,y-10,`${Math.round(h)}°`,{k:BRUIN,a:'start'});}}));
+
+  /* Koers 040° en dan 110°: de boot draait 70°; de hoek in de driehoek is 110°. */
+  const wijs=(p,l,k)=>[p[0]+l*s(k),p[1]-l*c(k)];uit.binnen=(k1,k2)=>180-(k2-k1);
+  zet('sr-draaien',maak({naam:'Een boot vaart koers 040, draait bij en vaart koers 110; de hoek in de driehoek is 180 graden min de draaiing',hoog:236,scenes:[
+    ['Een boot vaart met koers 040°: 40° rechts van het noorden.',{u:1,k:40,v:0,r:0}],
+    ['Zonder te sturen vaart hij rechtdoor. Dat is de streeplijn.',{r:1}],
+    ['Hij stuurt 70° naar rechts. Nu is de koers 110°.',{k:110,v:1}],
+    ['Tussen de streeplijn en de weg terug zit 180°. Daar gaat 70° af. In de driehoek zit 110°.',{k:110}]],
+  teken:(q,i)=>{const A=[60,206],B=wijs(A,150,40),D=wijs(B,86,40),E=wijs(B,150*q.v,q.k);return L(...A,A[0],110,{k:GRIJS,s:1})+T(A[0],102,'N')+punt(...A,46,50,90,{k:1,r:false})+L(...A,...B,{d:4,k:VAK})+(q.r>.05?L(...B,...D,{k:GRIJS,s:1,o:q.r}):'')+(i>=2?punt(...B,42,90-q.k,50,{k:2,r:false})+T(B[0]+50,B[1]+2,`${Math.round(q.k-40)}°`,{k:BRUIN,a:'start'}):'')+(q.v>.02?L(...B,...E,{d:4,k:VAK}):'')+(i===3?punt(...B,30,-130,-20,{k:3,r:false})+T(B[0]+4,B[1]+50,'110°',{k:'#9b2f6d'})+L(...A,...E,{k:INKT,s:1}):'')+T(92,150,'040°',{k:VAK,a:'start',m:15})+T(48,222,'A')+T(B[0]-14,B[1]-4,'B')+(q.v>.95?T(E[0]+20,E[1]+12,'C'):'')+V([[0,-11],[7,8],[-7,8]].map(p=>{const g=q.k*G,e=q.v>.02?E:B;return [e[0]+p[0]*Math.cos(g)-p[1]*Math.sin(g),e[1]+p[0]*Math.sin(g)+p[1]*Math.cos(g)];}),{k:2});}}));
+
+  /* De omgeschreven cirkel: a = 2R · sin A. Schuif A over de cirkel, de hoek blijft gelijk; zet a op de middellijn en de hoek is 90°. */
+  uit.straal=(a,A)=>a/s(A)/2;
+  zet('sr-cirkel',maak({naam:'Punt A schuift over de omgeschreven cirkel; de hoek bij A verandert niet',hoog:250,scenes:[
+    ['Door de drie hoekpunten past altijd één cirkel. Bij A zit een hoek van 50°.',{g:110}],
+    ['Schuif A over de cirkel. De hoek blijft 50°. Zijde a verandert ook niet.',{g:60}],
+    ['Schuif door tot AB een middellijn is. Dan is hoek C recht, en a = middellijn · sin 50°.',{g:140}]],
+  teken:(q,i)=>{const M=[180,128],R=100,B=pk(...M,R,-40),K=pk(...M,R,-140),A=pk(...M,R,q.g),h=x=>Math.atan2(A[1]-x[1],x[0]-A[0])/G;return C(...M,R,{k:'#f3f6fd'})+punt(...A,34,h(K),h(B),{k:2,r:false})+L(...K,...B,{k:ROOD,d:4.5})+L(...A,...K)+L(...A,...B,{d:i===2?4:2.5,k:i===2?VAK:INKT})+(i===2?C(...M,4,{k:VAK,r:false})+haak(A,K,B):'')+T(...pk(...M,R+14,q.g),'A')+T(B[0]+14,B[1]+10,'B')+T(K[0]-14,K[1]+10,'C')+T(180,214,'a',{k:ROOD,m:20})+T(...pk(...A,58,(h(K)+h(B))/2),'50°',{k:BRUIN,m:15})+(i===2?T(196,118,'middellijn',{k:VAK,a:'start',m:15}):'');}}));
+  return uit;
+})();
+/* Wie tijdens het afspelen de hulp opent, wil lezen: het afspelen stopt. */
+document.addEventListener('click',e=>{if(typeof speel!=='undefined'&&speel&&e.target.closest('.uh-knop'))stopSpeel();});
+
+const HULP={
+  'namen':{
+    snap:`<p>Waarom hoort een zijde bij de hoek aan de <b>overkant</b>? Denk aan een schaar. Hoe verder je hem opent, hoe groter de afstand tussen de punten.</p><div data-uh-anim="sr-schaar"></div>`},
+  'waarom-sinusregel':{
+    snap:`<p>De sinus werkt alleen met een rechte hoek. Die <b>maak</b> je zelf, met een paal rechtop onder C.</p><div data-uh-anim="sr-hoogte"></div><p>Zo krijg je twee gewone driehoeken naast elkaar, met dezelfde hoogte.</p>`,
+    meer:`<p>De uitkomst van a / sin A betekent echt iets. Het is de <b>middellijn</b> van de cirkel door de drie hoekpunten.</p><div data-uh-anim="sr-cirkel"></div><p>Voor b en c geldt hetzelfde, met dezelfde cirkel. Daarom zijn de drie breuken gelijk.</p>`,
+    voorkennis:[{naar:'goniometrielab.html',tekst:'Sinus, cosinus, tangens',waarom:'Daar oefen je de sinus in een rechthoekige driehoek.'}]},
+  'zijde':{
+    snap:`<p>Waarom deel je door de <b>sinus</b> en niet gewoon door de hoek? Omdat een zijde niet even snel groeit als de hoek.</p><div data-uh-anim="sr-dubbel"></div><p>Vergelijk dus altijd de sinussen van de hoeken, nooit de hoeken zelf.</p>`},
+  'hoek':{
+    snap:`<p>Doe het in kleine stappen, hier met andere getallen: a = 10, ∠A = 40° en b = 7.</p><ol><li>Paar: a en ∠A. Zoek ∠B bij b.</li><li>sin B = 7 · sin 40° : 10 ≈ 0,450.</li><li>Dit is nog geen hoek. Toets sin⁻¹(0,450) ≈ 26,7°.</li></ol>`},
+  'twee-driehoeken':{
+    snap:`<p>Stel je zijde a voor als een <b>touw</b> dat aan C hangt. De lengte staat vast. De plek op de grond niet.</p><div data-uh-anim="sr-zwaai"></div><p>Raakt het touw de grond twee keer? Dan zijn er twee goede driehoeken.</p>`,
+    meer:`<p>Vergelijk a met de hoogte h = b · sin A en met b.</p><div class="tabelvak"><table><thead><tr><th>lengte van a (hoek A scherp)</th><th>driehoeken</th></tr></thead><tbody><tr><td>korter dan h</td><td>0</td></tr><tr><td>precies h</td><td>1, met een rechte hoek</td></tr><tr><td>tussen h en b</td><td>2</td></tr><tr><td>b of langer</td><td>1</td></tr></tbody></table></div><p>Is hoek A recht of stomp, dan past er alleen een driehoek als a langer is dan b.</p>`},
+  'waarom-cosinusregel':{
+    snap:`<p>Bouw de driehoek van twee <b>latten met een scharnier</b>. Begin bij een rechte hoek en beweeg.</p><div data-uh-anim="sr-scharnier"></div><p>De som b² + c² verandert niet. Alleen het stuk met de cosinus verandert.</p>`,
+    meer:`<p>Zo bewijs je de regel. Teken de hoogte h uit C op c. Het stuk naast A is b · cos A.</p><ol><li>Het andere stuk is c − b · cos A.</li><li>a² = h² + (c − b · cos A)².</li><li>En h² = b² − (b · cos A)².</li><li>Invullen: de stukken (b · cos A)² vallen weg. Er blijft b² + c² − 2 · b · c · cos A over.</li></ol>`,
+    voorkennis:[{naar:'pythagoraslab.html',tekst:'Stelling van Pythagoras',waarom:'De cosinusregel is Pythagoras met een extra stuk.'}]},
+  'cos-zijde':{geen:'een uitgewerkt voorbeeld in vier rekenstappen; het idee staat bij de stap ervoor'},
+  'stompe-hoek':{geen:'dezelfde animatie van de latten staat bij Pythagoras met een correctie'},
+  'cos-hoek':{
+    snap:`<p>Dit is dezelfde regel, alleen omgebouwd. Kijk met kleine getallen: a² = 49 en b² + c² = 89.</p><ol><li>49 = 89 − 80 · cos A.</li><li>Er ging dus 89 − 49 = 40 af.</li><li>80 · cos A = 40, dus cos A = 40 : 80 = 0,5.</li><li>cos⁻¹(0,5) = 60°.</li></ol><p>De overstaande zijde staat dus altijd achter de min.</p>`},
+  'oppervlakte':{
+    snap:`<p>Waar komt die <b>½</b> vandaan? Leg een kopie van de driehoek ertegenaan.</p><div data-uh-anim="sr-helft"></div><p>Een parallellogram is basis keer hoogte. De driehoek is daar de helft van, dus zet je er ½ voor.</p>`},
+  'kiezen':{
+    snap:`<p>Stel jezelf steeds dezelfde drie vragen.</p><ol><li>Is er een rechte hoek? Dan heb je de nieuwe regels niet nodig.</li><li>Ken je een zijde én de hoek ertegenover? Sinusregel.</li><li>Anders: cosinusregel.</li></ol><p>Daarna mag je wisselen. Heb je één ding berekend, dan is er vaak wel een compleet paar.</p>`},
+  'toren':{
+    snap:`<p>Waarom meet je <b>twee keer</b>? Loop maar eens mee naar een toren.</p><div data-uh-anim="sr-lopen"></div><p>Eén hoek is niet genoeg, want je weet niet hoe ver de toren weg is. Twee hoeken en het stuk ertussen wel.</p>`,
+    meer:`<p>Zo maakten landmeters vroeger kaarten. Ze maten één afstand heel precies. Daarna maten ze alleen nog hoeken, van kerktoren naar kerktoren. Met de sinusregel berekenden ze alle andere afstanden. Dit heet <b>driehoeksmeting</b>. Snellius deed dat rond 1615 in Nederland.</p>`},
+  'koers':{
+    snap:`<p>De fout zit vaak bij de hoek in B. De boot <b>draait</b> 70°, maar dat is niet de hoek in de driehoek.</p><div data-uh-anim="sr-draaien"></div><p>Rechtdoor is 180°. Trek de draai daarvan af.</p>`},
+  'fout-paar':{geen:'fout en goed staan naast elkaar; de hulp staat bij Elke zijde hoort bij een hoek'},
+  'fout-volgorde':{geen:'fout en goed staan naast elkaar met dezelfde getallen'},
+  'fout-wortel':{geen:'fout en goed staan naast elkaar met dezelfde getallen'},
+  vervolg:[
+    {naar:'koershoekmeter.html',tekst:'Koershoekmeter',waarom:'Daar meet en teken je koersen op een kaart.'},
+    {naar:'gelijkvormigheidslab.html',tekst:'Gelijkvormigheid',waarom:'Nog een manier om een afstand te berekenen die je niet kunt meten.'}]
+};
+/* Sinusregel en cosinusregel: zijden, hoeken en oppervlakte in willekeurige driehoeken; het geval met twee driehoeken; hoogte en koers. */
+const TOL=.061,GR=['α','β','γ'];
+const NAMEN=[['A','B','C'],['A','B','C'],['P','Q','R'],['K','L','M'],['D','E','F']];
+/* ---------- een driehoek ----------
+   h = hoeken en z = zijden, zijde i ligt tegenover hoek i. */
+const metHoeken=(h0,h1,i,zi)=>{const h=[h0,h1,180-h0-h1],k=zi/sin(h[i]);return {h,z:h.map((g,j)=>j===i?zi:k*sin(g))};};
+const metZijden=z=>({z,h:[0,1,2].map(i=>{const [a,b,c]=[z[i],z[(i+1)%3],z[(i+2)%3]];return acos((b*b+c*c-a*a)/(2*b*c));})});
+const metZHZ=(b,c,al)=>metZijden([Math.sqrt(b*b+c*c-2*b*c*cos(al)),b,c]);
+function hoekpunten(d,rot=0,spiegel=1){return [[0,0],[d.z[2],0],[d.z[1]*cos(d.h[0]),d.z[1]*sin(d.h[0])*spiegel]].map(p=>draaiP(p,rot));}
+/* Teken driehoek d. o = {n: namen, z: teksten bij de zijden, h: teksten bij de hoeken, hl: gemarkeerde zijde, rot, spiegel, extra(K,P)} */
+function dhBeeld(d,o={}){
+  const P=hoekpunten(d,o.rot||0,o.spiegel||1),n=o.n||['A','B','C'],zw=maal(1/3,plus(plus(P[0],P[1]),P[2])),z=o.z||[],h=o.h||[];
+  return meetvlak(P.concat(o.mee?o.mee(P):[]),K=>K.vorm(P)+(o.hl!=null?K.lijn(P[(o.hl+1)%3],P[(o.hl+2)%3],'m-hl'):'')+
+    P.map((p,i)=>h[i]!=null?K.hoek(p,P[(i+1)%3],P[(i+2)%3],h[i],{r:34}):'').join('')+(o.extra?o.extra(K,P):'')+
+    P.map((p,i)=>z[i]!=null?K.zijde(P[(i+1)%3],P[(i+2)%3],z[i],{weg:p,af:19}):'').join('')+
+    P.map((p,i)=>{const w=min(p,zw),l=lengte(w)||1;return K.tekst(p,n[i],{dx:w[0]/l*24,dy:-w[1]/l*24+7,c:'m-letter'});}).join(''),{alt:o.alt||`Driehoek ${n.join('')}`,marge:64});
+}
+const stand=()=>({rot:kies([0,0,20,75,140,200,250,320]),spiegel:kies([1,-1])});
+const klein=(n,i)=>n[i].toLowerCase(),L3=f=>[0,1,2].map(f);
+const graadfout=(rad,juist,t=TOL)=>Number.isFinite(rad)&&Math.abs(rad-juist)>t*2?[[rad,'Staat je rekenmachine op graden? Zet hem op D (degrees).',t]]:[];
+const sinR=x=>Math.sin(x),cosR=x=>Math.cos(x);
+
+/* ---------- 1. De namen en de regel ---------- */
+function vNamen(){
+  const n=kies(NAMEN.slice(1)),d=metHoeken(rnd(40,80),rnd(35,65),0,6),st=stand(),i=rnd(0,2),j=(i+rnd(1,2))%3,k=3-i-j,z=x=>klein(n,x),br=(a,b)=>`${a} / sin ${b}`;
+  const zijdeNaam=x=>[n[(x+1)%3],n[(x+2)%3]].sort().join('');
+  return {tag:'namen en sinusregel',ask:`Bekijk driehoek ${n.join('')}.`,big:`Welke zijde heet ${z(i)}? En hoe schrijf je de sinusregel op?`,cap:['Namen in een driehoek','Een zijde en de hoek ertegenover hebben dezelfde letter.'],
+    scene:fa=>dhBeeld(d,{n,...st,h:L3(x=>x===i?'':null),z:fa?L3(z):[],hl:fa?i:null}),
+    steps:[{t:`Zijde ${z(i)}`,type:'keuze',hint:`Zijde ${z(i)} ligt tegenover hoek ${n[i]}. Hij raakt hoekpunt ${n[i]} dus niet.`,opts:hussel(L3(x=>({t:zijdeNaam(x),ok:x===i,f:`${zijdeNaam(x)} zit vast aan hoekpunt ${n[i]}. Zoek de zijde aan de overkant.`}))),uit:`${z(i)} = ${zijdeNaam(i)}, de zijde tegenover hoek ${n[i]}.`},
+      {t:'De sinusregel',type:'keuze',hint:'Elke zijde deel je door de sinus van de hoek ertegenover.',opts:hussel([{t:`${br(z(i),n[i])} = ${br(z(j),n[j])}`,ok:true},{t:`${br(z(i),n[j])} = ${br(z(j),n[i])}`,f:'Hier staan een zijde en een andere hoek bij elkaar. Een zijde hoort bij de hoek ertegenover.'},{t:`${z(i)} · sin ${n[i]} = ${z(j)} · sin ${n[j]}`,f:'Je deelt door de sinus. Bij een grotere hoek hoort een grotere zijde.'}]),uit:`${br(z(i),n[i])} = ${br(z(j),n[j])} = ${br(z(k),n[k])}`}],
+    res:`${z(i)} = ${zijdeNaam(i)}`};
+}
+/* ---------- 2. Zijde met de sinusregel ---------- */
+function vZijde(){
+  let h0,h1;do{h0=rnd(25,110);h1=rnd(25,100);}while(h0+h1>150||h0===90||h1===90||h0+h1===90||Math.min(Math.abs(h0-h1),Math.abs(180-h0-2*h1),Math.abs(180-2*h0-h1))<6);
+  const n=kies(NAMEN),st=stand(),p=hussel([0,1,2]),h=[];h[p[0]]=h0;h[p[1]]=h1;h[p[2]]=180-h0-h1;
+  const gz=r1(rnd(30,120)/10),i=p[0],derde=Math.random()<.45,j=derde?p[2]:p[1],bek=[p[0],p[1]],d=metHoeken(h[0],h[1],i,gz),x=d.z[j],z=y=>klein(n,y);
+  const som=`${nl(gz)} · sin ${h[j]}° : sin ${h[i]}°`;
+  const steps=[];
+  if(derde)steps.push({t:`Bereken hoek ${n[j]}`,tussen:true,type:'getal',hint:`Zijde ${z(j)} ligt tegenover hoek ${n[j]}. Die hoek ken je nog niet. Samen zijn de hoeken 180°.`,velden:[{l:`∠${n[j]}`,a:h[j],e:'°'}],diag:[[h0+h1,'Dit is de som van de twee andere hoeken. Trek die van 180 af.']],tip:`180 − ${h0} − ${h1}`,uit:`∠${n[j]} = 180° − ${h0}° − ${h1}° = ${h[j]}°`});
+  steps.push({t:'Vul de sinusregel in',tussen:true,type:'keuze',hint:`Je kent zijde ${z(i)} en hoek ${n[i]}: dat is een compleet paar. Zoek ${z(j)} bij hoek ${n[j]}.`,
+    opts:hussel([{t:`${z(j)} / sin ${h[j]}° = ${nl(gz)} / sin ${h[i]}°`,ok:true},{t:`${z(j)} / sin ${h[i]}° = ${nl(gz)} / sin ${h[j]}°`,f:'De hoeken staan verwisseld. Elke zijde hoort bij de hoek ertegenover.'},{t:`${z(j)} / ${h[j]} = ${nl(gz)} / ${h[i]}`,f:'Een hoek die twee keer zo groot is, geeft geen zijde die twee keer zo groot is. Je hebt de sinus nodig.'}]),uit:`${z(j)} = ${som}`});
+  steps.push({t:`Bereken ${z(j)}`,type:'getal',hint:`Vermenigvuldig links en rechts met de sinus van ${h[j]}°. Rond pas aan het eind af.`,velden:[{l:z(j),a:x,tol:TOL,toon:rondaf(x)}],
+    diag:[[gz*sin(h[i])/sin(h[j]),'De sinussen staan verwisseld. Controleer: bij de grootste hoek hoort de grootste zijde.',TOL],[gz*h[j]/h[i],'Je rekende met de hoeken zelf. Neem eerst de sinus.',TOL],...graadfout(gz*sinR(h[j])/sinR(h[i]),x)],tip:som,uit:`${z(j)} = ${som} ≈ ${rondaf(x)}`});
+  const nh=derde?1:0;
+  return {tag:'zijde met de sinusregel',ask:`In driehoek ${n.join('')} is ∠${n[bek[0]]} = ${h[bek[0]]}°, ∠${n[bek[1]]} = ${h[bek[1]]}° en ${z(i)} = ${nl(gz)}.`,big:`Bereken ${z(j)}. Rond af op één decimaal.`,cap:['Sinusregel','a / sin A = b / sin B = c / sin C'],
+    scene:fa=>dhBeeld(d,{n,...st,h:L3(y=>bek.includes(y)?h[y]+'°':nh&&fa>=1?h[y]+'°':null),z:L3(y=>y===i?nl(gz):y===j?(fa>=2+nh?`≈ ${rondaf(x)}`:'?'):null)}),steps,res:`${z(j)} ≈ ${rondaf(x)}`};
+}
+/* ---------- 3. Hoek met de sinusregel (de gegeven hoek ligt tegenover de langste van de twee zijden: één antwoord) ---------- */
+function vHoek(){
+  const n=kies(NAMEN),st=stand(),[i,j,k]=hussel([0,1,2]);let al,a,b,s,be;
+  do{al=rnd(35,125);a=r1(rnd(50,130)/10);b=r1(rnd(25,125)/10);s=b*sin(al)/a;be=asin(s);}while(al===90||b>a-.4||be<14||180-al-be<14);
+  const h=[];h[i]=al;h[j]=be;h[k]=180-al-be;const d=metHoeken(h[0],h[1],i,a),z=y=>klein(n,y),derde=Math.random()<.35;
+  const steps=[{t:`Bereken sin ${n[j]}`,tussen:true,type:'getal',hint:`${nl(b)} / sin ${n[j]} = ${nl(a)} / sin ${al}°. Dus sin ${n[j]} = ${nl(b)} · sin ${al}° : ${nl(a)}.`,velden:[{l:`sin ${n[j]}`,a:s,tol:.0051,toon:nl(Math.round(s*1000)/1000)}],
+      diag:[[a*sin(al)/b,'De zijden staan verwisseld. Een sinus is nooit groter dan 1.',.006]],tip:`${nl(b)} · sin ${al}° : ${nl(a)}`,uit:`sin ${n[j]} ≈ ${nl(Math.round(s*1000)/1000)}`},
+    {t:`Bereken ∠${n[j]}`,type:'getal',hint:`Gebruik sin⁻¹. Zijde ${z(j)} is korter dan ${z(i)}, dus ∠${n[j]} is kleiner dan ∠${n[i]}: een scherpe hoek.`,velden:[{l:`∠${n[j]}`,a:be,tol:TOL,e:'°',toon:rondaf(be)}],
+      diag:[[s,'Dit is de sinus van de hoek. Gebruik nog sin⁻¹.',.006],[180-be,`Die hoek past niet: samen met ${al}° kom je boven 180°.`,TOL],[al*b/a,'Je rekende met de hoeken zelf. Neem eerst de sinus.',TOL]],tip:`sin⁻¹(${nl(b)} · sin ${al}° : ${nl(a)})`,uit:`∠${n[j]} ≈ ${graden(be)}`}];
+  if(derde)steps.push({t:`Bereken ∠${n[k]}`,type:'getal',hint:'De drie hoeken zijn samen 180°.',velden:[{l:`∠${n[k]}`,a:h[k],tol:.11,e:'°',toon:rondaf(h[k])}],tip:`180 − ${al} − ${rondaf(be)}`,uit:`∠${n[k]} ≈ 180° − ${al}° − ${graden(be)} = ${graden(h[k])}`});
+  return {tag:'hoek met de sinusregel',ask:`In driehoek ${n.join('')} is ∠${n[i]} = ${al}°, ${z(i)} = ${nl(a)} en ${z(j)} = ${nl(b)}.`,big:`Bereken ∠${n[derde?k:j]}. Rond af op één decimaal.`,cap:['Hoek met de sinusregel','Eerst de sinus van de hoek, dan sin⁻¹.'],
+    scene:fa=>dhBeeld(d,{n,...st,h:L3(y=>y===i?al+'°':y===j?(fa>=2?graden(be):'?'):fa>=3?graden(h[k]):null),z:L3(y=>y===i?nl(a):y===j?nl(b):null)}),steps,res:`∠${n[derde?k:j]} ≈ ${graden(derde?h[k]:be)}`};
+}
+/* ---------- 4. Nul, één of twee driehoeken ---------- */
+// Hoek A links onder, C boven, zijde a hangt aan C en zwaait naar de onderlijn.
+function zwaaiBeeld(al,b,a,{toonB=true,cirkel=true,tekst=true,l=''}={}){
+  const A=[0,0],C=pool(b,al),hg=b*sin(al),w=Math.sqrt(Math.max(0,a*a-hg*hg)),r=a>=hg-1e-9?[C[0]-w,C[0]+w].filter((x,i,q)=>x>.02&&(i===0||Math.abs(x-q[0])>1e-6)):[],rechts=Math.max(b*1.25,(r.at(-1)||0)*1.12,C[0]+a*.6);
+  return meetvlak([[-.05*b,-.12*b],[rechts,C[1]*1.05],[C[0],C[1]*1.05]],K=>K.lijn(A,[rechts,0],'m-hulp')+(toonB?r.map((x,i)=>K.vorm([A,[x,0],C],i===0&&r.length>1?'m-vlak2':'m-vlak')).reverse().join(''):'')+
+    K.lijn(A,C)+K.hoek(A,[1,0],C,`${nl(al)}°`,{r:40})+(cirkel&&toonB?K.boog(C,a,-170,0,'m-hulp'):'')+(toonB&&!r.length?K.lijn(C,[C[0],C[1]-a],'m-lijn2'):'')+
+    (tekst?K.zijde(A,C,`b = ${nl(b)}`,{weg:[rechts,0]}):'')+(toonB?r.map((x,i)=>K.punt([x,0],r.length>1?`B${'₁₂'[i]}`:'B',{dy:28,c:i===0&&r.length>1?'m-pt2':'m-pt'})).join(''):'')+
+    (toonB&&r.length?K.zijde(C,[r.at(-1),0],`a = ${nl(a)}`,{weg:A}):toonB?K.tekst([C[0],C[1]-a/2],`a = ${nl(a)}`,{dx:14,a:'start',c:'m-txt2'}):K.tekst([C[0],C[1]],`a = ${nl(a)}, maar welke kant op?`,{dy:-42}))+
+    K.tekst(A,'A',{dx:-14,dy:22,c:'m-letter'})+K.punt(C,'C'),{alt:`Hoek A van ${nl(al)} graden, zijde b van ${nl(b)} en zijde a van ${nl(a)} die vanuit C naar de onderlijn zwaait${l}`,marge:52});
+}
+function vAantal(){
+  const wil=kies([2,2,2,1,0]);let al,a,b,s;
+  do{al=rnd(25,62);b=r1(rnd(60,120)/10);a=r1(rnd(25,150)/10);s=b*sin(al)/a;}while(wil===2?!(s<.96&&a<b-.5&&s>.4):wil===1?!(a>b+.6):!(s>1.06&&s<1.6));
+  const be=s<=1?asin(s):null,b2=be&&180-be;
+  const steps=[{t:'Bereken sin B',type:'getal',hint:`${nl(b)} / sin B = ${nl(a)} / sin ${al}°. Dus sin B = ${nl(b)} · sin ${al}° : ${nl(a)}.`,velden:[{l:'sin B',a:s,tol:.0051,toon:nl(Math.round(s*1000)/1000)}],diag:[[a*sin(al)/b,'De zijden staan verwisseld. Bij sin B hoort zijde b boven de streep.',.006]],tip:`${nl(b)} · sin ${al}° : ${nl(a)}`,uit:`sin B ≈ ${nl(Math.round(s*1000)/1000)}`},
+    {t:'Hoeveel driehoeken passen er?',type:'keuze',hint:'Is sin B groter dan 1, dan bestaat er geen driehoek. Anders: probeer ook 180° − ∠B. Past die nog naast hoek A?',opts:[
+      {t:'geen',ok:wil===0,f:'sin B is kleiner dan 1. Er bestaat dus wel een hoek B.'},
+      {t:'één',ok:wil===1,f:wil===2?`Ook 180° − ${graden(be)} = ${graden(b2)} heeft deze sinus. En ${al}° + ${graden(b2)} is minder dan 180°.`:'sin B is groter dan 1. Dat kan niet: zijde a is te kort.'},
+      {t:'twee',ok:wil===2,f:wil===1?`De andere hoek is ${graden(b2)}. Samen met ${al}° is dat meer dan 180°. Die past niet.`:'sin B is groter dan 1. Dat kan niet: zijde a is te kort.'}],uit:wil===0?'Geen: sin B is groter dan 1. Zijde a is te kort om de onderlijn te halen.':wil===1?`Eén: ${graden(b2)} past niet naast ${al}°.`:'Twee: een scherpe hoek B en een stompe hoek B.'}];
+  if(wil===1)steps.push({t:'Bereken ∠B',type:'getal',hint:'Gebruik sin⁻¹.',velden:[{l:'∠B',a:be,tol:TOL,e:'°',toon:rondaf(be)}],tip:'sin⁻¹ van je antwoord bij stap 1',uit:`∠B ≈ ${graden(be)}`});
+  if(wil===2)steps.push({t:'Bereken de twee hoeken B',type:'getal',hint:'De scherpe hoek vind je met sin⁻¹. De stompe hoek is 180° min de scherpe hoek.',velden:[{l:'scherpe hoek',a:be,tol:TOL,e:'°',toon:rondaf(be)},{l:'stompe hoek',a:b2,tol:TOL,e:'°',toon:rondaf(b2)}],
+    diagFn:w=>w[0]!=null&&Math.abs(w[0]-b2)<=TOL&&Math.abs(w[1]-be)<=TOL?'Je hebt ze omgewisseld: scherp is kleiner dan 90°.':'',tip:'sin⁻¹ geeft de scherpe hoek; 180 min die hoek geeft de stompe.',uit:`∠B ≈ ${graden(be)} of ∠B ≈ ${graden(b2)}`});
+  return {tag:'twee driehoeken?',ask:`Van driehoek ABC weet je ∠A = ${al}°, a = ${nl(a)} en b = ${nl(b)}.`,big:'Hoeveel verschillende driehoeken passen hierbij?',cap:['Nul, één of twee','Zijde a hangt aan C. Waar raakt hij de onderlijn?'],
+    scene:fa=>zwaaiBeeld(al,b,a,{toonB:fa>=2}),steps,res:`${['geen driehoek','één driehoek','twee driehoeken'][wil]}`};
+}
+/* ---------- 5. Zijde met de cosinusregel ---------- */
+function vCosZijde(){
+  const n=kies(NAMEN),st=stand(),[i,j,k]=hussel([0,1,2]),z=y=>klein(n,y);let b,c,al;do{b=rnd(3,12);c=rnd(3,12);al=rnd(25,140);}while(al===90||Math.abs(b-c)>6);
+  const d0=metZHZ(b,c,al),d={z:[],h:[]};[i,j,k].forEach((y,q)=>{d.z[y]=d0.z[q];d.h[y]=d0.h[q];});const a=d.z[i],a2=a*a,som=`${b}² + ${c}² − 2 · ${b} · ${c} · cos ${al}°`;
+  return {tag:'zijde met de cosinusregel',ask:`In driehoek ${n.join('')} is ${z(j)} = ${b}, ${z(k)} = ${c} en ∠${n[i]} = ${al}°.`,big:`Bereken ${z(i)}. Rond af op één decimaal.`,cap:['Cosinusregel','a² = b² + c² − 2bc · cos A'],
+    scene:fa=>dhBeeld(d,{n,...st,h:L3(y=>y===i?al+'°':null),z:L3(y=>y===i?(fa>=3?`≈ ${rondaf(a)}`:'?'):y===j?b:c)}),
+    steps:[{t:'Vul de cosinusregel in',tussen:true,type:'keuze',hint:`De hoek van ${al}° ligt tussen de zijden ${b} en ${c}. De zijde ertegenover staat alleen.`,opts:hussel([{t:`${z(i)}² = ${som}`,ok:true},{t:`${z(i)}² = ${b}² + ${c}² + 2 · ${b} · ${c} · cos ${al}°`,f:'Er staat een min. Hoe kleiner de hoek, hoe meer eraf gaat.'},{t:`${z(i)}² = ${b}² + ${c}²`,f:'Dat is Pythagoras. Die geldt alleen als de hoek 90° is.'}]),uit:`${z(i)}² = ${som}`},
+      {t:`Bereken ${z(i)}²`,tussen:true,type:'getal',hint:al>90?'De cosinus van een stompe hoek is negatief. Min keer min wordt plus.':'Reken eerst de vermenigvuldiging uit, dan pas aftrekken.',velden:[{l:`${z(i)}²`,a:a2,tol:.11,toon:rondaf(a2)}],diag:[[b*b+c*c+2*b*c*cos(al),al>90?'De cosinus is negatief. Dan komt er juist iets bij.':'Je hebt opgeteld. Er staat een min.',.11],[(b*b+c*c-2*b*c)*cos(al),'De cosinus hoort alleen bij 2 · b · c. Reken dat stuk eerst uit.',.2]],tip:som,uit:`${z(i)}² ≈ ${rondaf(a2)}`},
+      {t:`Bereken ${z(i)}`,type:'getal',hint:'Neem de wortel.',velden:[{l:z(i),a:a,tol:TOL,toon:rondaf(a)}],diag:[[a2,'Dit is het kwadraat. Neem nog de wortel.',.2],[Math.hypot(b,c),'Dit is Pythagoras. Die geldt alleen bij een rechte hoek.',TOL],[Math.sqrt(b*b+c*c+2*b*c*cos(al)),'Let op het minteken in de cosinusregel.',TOL],...graadfout(Math.sqrt(b*b+c*c-2*b*c*cosR(al)),a)],tip:`√(${som})`,uit:`${z(i)} = √${rondaf(a2)} ≈ ${rondaf(a)}`}],
+    res:`${z(i)} ≈ ${rondaf(a)}`};
+}
+/* ---------- 6. Hoek met de cosinusregel ---------- */
+function vCosHoek(){
+  const n=kies(NAMEN),st=stand(),[i,j,k]=hussel([0,1,2]),z=y=>klein(n,y);let Z,d;do{Z=[rnd(4,15),rnd(4,13),rnd(4,13)];d=null;if(2*Math.max(...Z)<Z[0]+Z[1]+Z[2]-1.5)d=metZijden([0,1,2].map(y=>Z[[i,j,k].indexOf(y)]));}while(!d||Math.min(...d.h)<16||Math.abs(d.h[i]-90)<1||new Set(Z).size<3);
+  const [a,b,c]=Z,ca=(b*b+c*c-a*a)/(2*b*c),al=d.h[i],br=`(${b}² + ${c}² − ${a}²) : (2 · ${b} · ${c})`;
+  return {tag:'hoek met de cosinusregel',ask:`In driehoek ${n.join('')} is ${[i,j,k].map((y,q)=>[y,Z[q]]).sort((p,q)=>p[0]-q[0]).map(([y,w])=>`${z(y)} = ${w}`).join(', ').replace(/, ([^,]*)$/,' en $1')}.`,big:`Bereken ∠${n[i]}. Rond af op één decimaal.`,cap:['Hoek met de cosinusregel','cos A = (b² + c² − a²) : (2bc)'],
+    scene:fa=>dhBeeld(d,{n,...st,h:L3(y=>y===i?(fa>=3?graden(al):'?'):null),z:L3(y=>nl(d.z[y])).map((t,y)=>nl(Z[[i,j,k].indexOf(y)])),hl:fa===0?null:i}),
+    steps:[{t:`Welke zijde ligt tegenover hoek ${n[i]}?`,tussen:true,type:'keuze',hint:'Die zijde staat in de cosinusregel alleen, en gaat er straks af.',opts:L3(y=>({t:`${z(y)} = ${Z[[i,j,k].indexOf(y)]}`,ok:y===i,f:`${z(y)} zit vast aan hoekpunt ${n[i]}.`})),uit:`${z(i)} = ${a}`},
+      {t:`Bereken cos ${n[i]}`,tussen:true,type:'getal',hint:`cos ${n[i]} = ${br}`,velden:[{l:`cos ${n[i]}`,a:ca,tol:.0051,toon:nl(Math.round(ca*1000)/1000)}],diag:[[-ca,'Let op de volgorde: de overstaande zijde gaat eraf.',.006],[(b*b+c*c-a*a)/2*b*c,'Zet haakjes om 2 · b · c.',.5],[b*b+c*c-a*a/(2*b*c),'Zet haakjes om de hele teller.',.5]],tip:br,uit:`cos ${n[i]} = ${b*b+c*c-a*a} : ${2*b*c} ≈ ${nl(Math.round(ca*1000)/1000)}`},
+      {t:`Bereken ∠${n[i]}`,type:'getal',hint:'Gebruik cos⁻¹. Is de cosinus negatief, dan is de hoek stomp.',velden:[{l:`∠${n[i]}`,a:al,tol:TOL,e:'°',toon:rondaf(al)}],diag:[[180-al,'De cosinus heeft het verkeerde teken. De overstaande zijde gaat eraf.',TOL],[ca,'Dit is de cosinus. Gebruik nog cos⁻¹.',.006],[d.h[j],`Dit is ∠${n[j]}. Begin met de zijde tegenover ${n[i]}.`,TOL],[d.h[k],`Dit is ∠${n[k]}. Begin met de zijde tegenover ${n[i]}.`,TOL]],tip:`cos⁻¹(${br})`,uit:`∠${n[i]} ≈ ${graden(al)}`}],
+    res:`∠${n[i]} ≈ ${graden(al)}`};
+}
+/* ---------- 7. Oppervlakte ---------- */
+function vOpp(){
+  const n=kies(NAMEN),st=stand(),[i,j,k]=hussel([0,1,2]),z=y=>klein(n,y),terug=Math.random()<.35;let b,c,al;do{b=rnd(4,14);c=rnd(4,14);al=rnd(25,150);}while(al===90);
+  const d0=metZHZ(b,c,al),d={z:[],h:[]};[i,j,k].forEach((y,q)=>{d.z[y]=d0.z[q];d.h[y]=d0.h[q];});
+  const extra=(K,P)=>{const v=P[i],w=P[k],u=P[j],t=((w[0]-v[0])*(u[0]-v[0])+(w[1]-v[1])*(u[1]-v[1]))/afst(v,u)**2,F=plus(v,maal(t,min(u,v)));return (t<0||t>1?K.lijn(F,t<0?v:u,'m-hulp'):'')+K.lijn(w,F,'m-hulp')+K.recht(F,w,t<.5?u:v);};
+  if(!terug){const O=.5*b*c*sin(al);return {tag:'oppervlakte',ask:`In driehoek ${n.join('')} is ${z(j)} = ${b}, ${z(k)} = ${c} en ∠${n[i]} = ${al}°.`,big:'Bereken de oppervlakte. Rond af op één decimaal.',cap:['Oppervlakte met de sinus','oppervlakte = ½ · zijde · zijde · sin(hoek ertussen)'],
+    scene:fa=>dhBeeld(d,{n,...st,h:L3(y=>y===i?al+'°':null),z:L3(y=>y===j?b:y===k?c:null),extra:fa?extra:null,alt:`Driehoek ${n.join('')}, twee zijden en de ingesloten hoek`}),
+    steps:[{t:`Bereken de hoogte op zijde ${z(k)}`,tussen:true,type:'getal',hint:`De hoogte staat loodrecht op ${z(k)}. In de rechthoekige driehoek is ${z(j)} de schuine zijde: hoogte = ${b} · sin ${al}°.`,velden:[{l:'hoogte',a:b*sin(al),tol:TOL,toon:rondaf(b*sin(al))}],diag:[[Math.abs(b*cos(al)),'Gebruik de sinus: de hoogte ligt tegenover de hoek.',TOL],[c*sin(al),`Dit is de hoogte op ${z(j)}. Gebruik ${b} als schuine zijde.`,TOL]],tip:`${b} · sin ${al}°`,uit:`hoogte = ${b} · sin ${al}° ≈ ${rondaf(b*sin(al))}`},
+      {t:'Bereken de oppervlakte',type:'getal',hint:`½ · ${b} · ${c} · sin ${al}°`,velden:[{l:'oppervlakte',a:O,tol:TOL,toon:rondaf(O)}],diag:[[2*O,'Vergeet de helft niet: dit is het hele parallellogram.',.12],[.5*b*c,'Dit klopt alleen bij een rechte hoek. Vermenigvuldig nog met de sinus.',.02],[.5*b*c*Math.abs(cos(al)),'Gebruik de sinus, niet de cosinus.',TOL],[.5*c*r1(b*sin(al)),'Bijna. Reken met de hoogte die je niet hebt afgerond.',.02]],tip:`½ · ${b} · ${c} · sin ${al}°`,uit:`½ · ${b} · ${c} · sin ${al}° ≈ ${rondaf(O)}`}],res:`oppervlakte ≈ ${rondaf(O)}`};}
+  const O=Math.round(.5*b*c*sin(al)),x=2*O/(b*sin(al));
+  return {tag:'zijde uit de oppervlakte',ask:`Driehoek ${n.join('')} heeft oppervlakte ${O}. Verder is ${z(j)} = ${b} en ∠${n[i]} = ${al}°.`,big:`Bereken ${z(k)}. Rond af op één decimaal.`,cap:['Oppervlakte met de sinus','oppervlakte = ½ · zijde · zijde · sin(hoek ertussen)'],
+    scene:fa=>dhBeeld(d,{n,...st,h:L3(y=>y===i?al+'°':null),z:L3(y=>y===j?b:y===k?(fa>=2?`≈ ${rondaf(x)}`:'?'):null)}),
+    steps:[{t:'Vul de formule in',tussen:true,type:'keuze',hint:'De bekende hoek ligt tussen de twee zijden uit de formule.',opts:hussel([{t:`${O} = ½ · ${b} · ${z(k)} · sin ${al}°`,ok:true},{t:`${O} = ${b} · ${z(k)} · sin ${al}°`,f:'Dit is de oppervlakte van een parallellogram. Een driehoek is de helft.'},{t:`${O} = ½ · ${b} · ${z(k)}`,f:'Dit klopt alleen bij een rechte hoek.'}]),uit:`${O} = ½ · ${b} · ${z(k)} · sin ${al}°`},
+      {t:`Bereken ${z(k)}`,type:'getal',hint:`Deel ${O} door ½ · ${b} · sin ${al}°.`,velden:[{l:z(k),a:x,tol:TOL,toon:rondaf(x)}],diag:[[x/2,'Vergeet de ½ niet.',TOL],[2*O/b,'Deel ook nog door de sinus van de hoek.',TOL]],tip:`${O} : (½ · ${b} · sin ${al}°)`,uit:`${z(k)} = ${O} : (½ · ${b} · sin ${al}°) ≈ ${rondaf(x)}`}],res:`${z(k)} ≈ ${rondaf(x)}`};
+}
+/* ---------- 8. Welke regel? ---------- */
+const REGELS={sin:'de sinusregel',cos:'de cosinusregel'};
+function vKies(){
+  const [f,r,w]=kies([[vZijde,'sin','Je kent een zijde én de hoek ertegenover. Dat is een compleet paar.'],[vHoek,'sin','Je kent een zijde én de hoek ertegenover. Dat is een compleet paar.'],[vCosZijde,'cos','Je kent twee zijden en de hoek ertussen. Er is geen compleet paar.'],[vCosHoek,'cos','Je kent drie zijden en geen enkele hoek.']]),v=f(),laatste=v.steps.filter(s=>!s.tussen);
+  // Zonder de tussenstappen; `gelijk` = hoeveel fasen van het oude beeld bij een afgeronde stap horen.
+  const oud=v.steps.map((s,i)=>s.tussen?-1:i+1).filter(x=>x>0);
+  return {...v,tag:'welke regel?',cap:['Welke regel past?','Zoek eerst een compleet paar: een zijde en de hoek ertegenover.'],
+    scene:fa=>v.scene(fa<=1?0:oud[fa-2]),
+    steps:[{t:'Kies de regel',type:'keuze',hint:'Compleet paar: sinusregel. Geen compleet paar: cosinusregel. Is er een rechte hoek, dan heb je geen van beide nodig.',opts:[
+      {t:'sinusregel',ok:r==='sin',f:w},{t:'cosinusregel',ok:r==='cos',f:w+' Dan gaat het sneller met de sinusregel.'},{t:'stelling van Pythagoras',f:'Die geldt alleen bij een rechte hoek. Die heb je hier niet.'}],uit:`${w} Gebruik ${REGELS[r]}.`},...laatste]};
+}
+/* ---------- 9. Hoogte en koers ---------- */
+const koers=g=>String(Math.round(g)).padStart(3,'0')+'°',richting=(k,r)=>[r*sin(k),r*cos(k)];
+function torenBeeld(al,be,d,{fa=0,h=null}={}){
+  const bt=d*sin(al)/sin(be-al),T=[d+bt*cos(be),bt*sin(be)],A=[0,0],B=[d,0],F=[T[0],0],br=T[1]*.09;
+  return meetvlak([A,[T[0]+T[1]*.42,0],[T[0],T[1]],[0,-T[1]*.1]],K=>K.vorm([[T[0]-br,0],[T[0]-br*.75,T[1]*.8],T,[T[0]+br*.75,T[1]*.8],[T[0]+br,0]],'m-toren')+K.lijn(A,[T[0]+br*2,0])+K.lijn(A,T)+K.lijn(B,T)+
+    K.hoek(A,F,T,`${al}°`,{r:44})+K.hoek(B,F,T,`${be}°`,{r:34})+(fa>=1?K.hoek(T,A,B,`${be-al}°`,{r:60,ct:'m-hoektxt2',c:'m-boog2',vul:false}):'')+K.zijde(A,B,`${d} m`,{weg:T})+K.tekst(A,'A',{dy:26,c:'m-letter',dx:-6})+K.tekst(B,'B',{dy:26,c:'m-letter'})+K.tekst(T,'T',{dy:-10,c:'m-letter'})+
+    (fa>=2?K.zijde(B,T,`≈ ${rondaf(bt)}`,{weg:F}):'')+(h?K.lijn(F,T,'m-hulp')+K.tekst([T[0],T[1]*.45],h,{dx:12,a:'start'}):''),{alt:`Vanuit A en B zie je de top van een toren onder ${al} en ${be} graden`,marge:50});
+}
+function vaarBeeld(k1,s1,k2,s2,{hoek=null,ac=null,labels=true}={}){
+  const A=[0,0],B=richting(k1,s1),C=plus(B,richting(k2,s2)),m=Math.max(s1,s2)*.42;
+  return meetvlak([A,B,C,plus(A,[0,m]),plus(B,[0,m]),plus(A,[-1,-.6]),plus(C,[1,0])],K=>K.vorm([A,B,C],'m-vlaklicht')+K.pijl(A,plus(A,[0,m]),'m-pijldun')+K.pijl(B,plus(B,[0,m]),'m-pijldun')+K.tekst(plus(A,[0,m]),'N',{dy:-8})+K.tekst(plus(B,[0,m]),'N',{dy:-8})+
+    (k1>8?K.boog(A,m*.55,90,90-k1):'')+K.boog(B,m*.55,90,90-k2)+(labels?K.tekst(plus(A,[0,m*.6]),koers(k1),{dx:-10,c:'m-hoektxt',a:'end'})+K.tekst(plus(B,richting(Math.min(k2/2,60),m*.55)),koers(k2),{dx:12,dy:-8,c:'m-hoektxt',a:'start'}):'')+
+    K.pijl(A,B)+K.pijl(B,C)+K.lijn(A,C,'m-hulp')+(hoek?K.hoek(B,A,C,hoek,{r:26,ct:'m-hoektxt2',c:'m-boog2',vul:false}):'')+K.zijde(A,B,`${s1} km`,{weg:C})+K.zijde(B,C,`${s2} km`,{weg:A})+(ac?K.zijde(A,C,ac,{weg:B}):'')+K.punt(A,'A',{dy:26,dx:-8})+K.punt(B,'B',{dx:-18,dy:6})+K.punt(C,'C',{dx:18,dy:6}),{alt:`Een boot vaart van A naar B met koers ${koers(k1)} en dan naar C met koers ${koers(k2)}`,marge:46});
+}
+function rivierBeeld(al,be,c,{ap=null,br=null}={}){
+  const d=metHoeken(al,be,2,c),P=[d.z[1]*cos(al),d.z[1]*sin(al)],y=P[1];
+  return meetvlak([[-.12*c,-.14*c],[c*1.12,y*1.12]],K=>K.vorm([[-.25*c,0],[c*1.25,0],[c*1.25,y],[-.25*c,y]],'m-water')+K.lijn([-.25*c,0],[c*1.25,0])+K.lijn([-.25*c,y],[c*1.25,y])+K.lijn([0,0],P,'m-lijn')+K.lijn([c,0],P,'m-lijn')+K.hoek([0,0],[c,0],P,`${al}°`)+K.hoek([c,0],[0,0],P,`${be}°`)+(ap?K.zijde([0,0],P,ap,{weg:[c,0]}):'')+(br?K.lijn(P,[P[0],0],'m-hulp')+K.recht([P[0],0],P,[c,0])+K.tekst([P[0],y*.38],br,{dx:10,a:'start'}):'')+K.zijde([0,0],[c,0],`${c} m`,{weg:P})+K.punt([0,0],'A',{dx:-18,dy:8})+K.punt([c,0],'B',{dx:18,dy:8})+K.punt(P,'boom'),{alt:`Een rivier; vanaf A en B zie je een boom aan de overkant onder ${al} en ${be} graden met de oever`,marge:44});
+}
+function vPraktijk(){
+  const soort=kies(['toren','boot','rivier']);
+  if(soort==='toren'){const al=rnd(20,38),be=al+rnd(12,26),d=kies([20,25,30,40,50,60]),bt=d*sin(al)/sin(be-al),h=bt*sin(be);
+    return {tag:'hoogte',ask:`Vanuit A zie je de top T van een toren onder een hoek van ${al}°. Je loopt ${d} m naar de toren toe, tot B. Nu is de hoek ${be}°.`,big:'Hoe hoog is de toren? Rond af op één decimaal.',cap:['Hoogte meten zonder erbij te kunnen','Eerst driehoek ABT, dan de rechthoekige driehoek bij de toren.'],
+      scene:fa=>torenBeeld(al,be,d,{fa,h:fa>=3?`≈ ${rondaf(h)} m`:'?'}),
+      steps:[{t:'Hoek ATB',tussen:true,type:'getal',hint:`In driehoek ABT is hoek B gelijk aan 180° − ${be}° = ${180-be}°. De hoeken zijn samen 180°.`,velden:[{l:'∠ATB',a:be-al,e:'°'}],diag:[[180-al-be,`Hoek B in driehoek ABT is niet ${be}°, maar 180° − ${be}°.`]],tip:`180 − ${al} − ${180-be}`,uit:`∠ATB = ${be-al}°`},
+        {t:'Bereken BT',tussen:true,type:'getal',hint:`BT ligt tegenover ${al}°. AB = ${d} ligt tegenover ${be-al}°. Gebruik de sinusregel.`,velden:[{l:'BT',a:bt,tol:.11,e:'m',toon:rondaf(bt)}],diag:[[d*sin(be-al)/sin(al),'De sinussen staan verwisseld.',.11],[d*sin(be)/sin(be-al),'Dit is AT. BT ligt tegenover de hoek bij A.',.11]],tip:`${d} · sin ${al}° : sin ${be-al}°`,uit:`BT = ${d} · sin ${al}° : sin ${be-al}° ≈ ${rondaf(bt)} m`},
+        {t:'De hoogte',type:'getal',hint:`Bij de toren zit een rechte hoek. Hoogte = BT · sin ${be}°. Reken met de niet-afgeronde BT.`,velden:[{l:'hoogte',a:h,tol:.11,e:'m',toon:rondaf(h)}],diag:[[bt*cos(be),'Dit is de afstand van B tot de toren. De hoogte ligt tegenover de hoek: sinus.',.11],[bt,'Dit is BT, de schuine zijde.',.11]],tip:`${rondaf(bt)} · sin ${be}°`,uit:`hoogte = BT · sin ${be}° ≈ ${rondaf(h)} m`}],res:`toren ≈ ${rondaf(h)} m`};}
+  if(soort==='boot'){const k1=rnd(2,14)*5,dk=rnd(8,24)*5,k2=k1+dk,s1=rnd(5,15),s2=rnd(5,15),B=180-dk,x=Math.sqrt(s1*s1+s2*s2-2*s1*s2*cos(B));if(B===90)return vPraktijk();
+    return {tag:'koers',ask:`Een boot vaart ${s1} km met koers ${koers(k1)} van A naar B. Daarna vaart hij ${s2} km met koers ${koers(k2)} naar C.`,big:'Hoe ver is C van A? Rond af op één decimaal.',cap:['Koers','De koers is de hoek met het noorden, met de klok mee.'],
+      scene:fa=>vaarBeeld(k1,s1,k2,s2,{hoek:fa>=1?`${B}°`:null,ac:fa>=2?`≈ ${rondaf(x)} km`:'?'}),
+      steps:[{t:'Hoek B in driehoek ABC',tussen:true,type:'getal',hint:`De boot draait bij B ${k2}° − ${k1}° = ${dk}°. Zonder draaien vaart hij rechtdoor: dat is een hoek van 180°.`,velden:[{l:'∠ABC',a:B,e:'°'}],diag:[[dk,'Dit is hoeveel de boot draait. De hoek in de driehoek is 180° min die draaiing.']],tip:`180 − (${k2} − ${k1})`,uit:`∠ABC = 180° − ${dk}° = ${B}°`},
+        {t:'Afstand AC',type:'getal',hint:`Je kent twee zijden en de hoek ertussen. Gebruik de cosinusregel met ${s1}, ${s2} en hoek B.`,velden:[{l:'AC',a:x,tol:TOL,e:'km',toon:rondaf(x)}],diag:[[x*x,'Dit is AC². Neem nog de wortel.',.2],[Math.sqrt(s1*s1+s2*s2-2*s1*s2*cos(dk)),`Gebruik de hoek in de driehoek: 180° − ${dk}°.`,TOL],[s1+s2,'Dit is de afgelegde weg. Gevraagd is de rechte afstand.',.01]],tip:`√(${s1}² + ${s2}² − 2 · ${s1} · ${s2} · cos(hoek B))`,uit:`AC = √(${s1}² + ${s2}² − 2 · ${s1} · ${s2} · cos ${B}°) ≈ ${rondaf(x)} km`}],res:`AC ≈ ${rondaf(x)} km`};}
+  let al,be;do{al=rnd(35,80);be=rnd(35,80);}while(al+be>140);const c=kies([20,30,40,50,60,80]),ga=180-al-be,ap=c*sin(be)/sin(ga),w=ap*sin(al);
+  return {tag:'breedte van een rivier',ask:`Je staat aan een rivier. A en B liggen ${c} m uit elkaar op jouw oever. Een boom staat precies op de andere oever. Je meet bij A een hoek van ${al}° en bij B een hoek van ${be}°.`,big:'Hoe breed is de rivier? Rond af op één decimaal.',cap:['Meten zonder over te steken','De breedte staat loodrecht op de oever.'],
+    scene:fa=>rivierBeeld(al,be,c,{ap:fa>=1?`≈ ${rondaf(ap)}`:null,br:fa>=2?`≈ ${rondaf(w)} m`:'?'}),
+    steps:[{t:'Afstand van A tot de boom',tussen:true,type:'getal',hint:`De hoek bij de boom is 180° − ${al}° − ${be}° = ${ga}°. Daartegenover ligt AB = ${c}. De gevraagde afstand ligt tegenover hoek B.`,velden:[{l:'A tot boom',a:ap,tol:.11,e:'m',toon:rondaf(ap)}],diag:[[c*sin(al)/sin(ga),'Dit is de afstand van B tot de boom.',.11],[c*sin(ga)/sin(be),'De sinussen staan verwisseld.',.11]],tip:`${c} · sin ${be}° : sin ${ga}°`,uit:`${c} · sin ${be}° : sin ${ga}° ≈ ${rondaf(ap)} m`},
+      {t:'De breedte',type:'getal',hint:`In de rechthoekige driehoek is breedte = afstand · sin ${al}°. Reken met de niet-afgeronde afstand.`,velden:[{l:'breedte',a:w,tol:.11,e:'m',toon:rondaf(w)}],diag:[[ap,'Dit is de schuine afstand. De breedte staat loodrecht op de oever.',.11],[ap*cos(al),'Gebruik de sinus: de breedte ligt tegenover de hoek bij A.',.11]],tip:`(${c} · sin ${be}° : sin ${ga}°) · sin ${al}°`,uit:`breedte ≈ ${rondaf(ap)} · sin ${al}° ≈ ${rondaf(w)} m`}],res:`rivier ≈ ${rondaf(w)} m`};
+}
+
+/* ---------- Leerpad ---------- */
+const LEVELS=[
+  {id:1,title:'Namen en sinusregel',ex:'a / sin A = b / sin B',desc:'Zoek de zijde bij een hoek en schrijf de regel goed op.',maak:vNamen},
+  {id:2,title:'Zijde met de sinusregel',ex:'b = a · sin B : sin A',desc:'Bereken een zijde als je een compleet paar kent.',maak:vZijde},
+  {id:3,title:'Hoek met de sinusregel',ex:'sin B = b · sin A : a',desc:'Bereken een hoek met sin⁻¹.',maak:vHoek},
+  {id:4,title:'Twee driehoeken?',ex:'∠B of 180° − ∠B',desc:'Beslis of er nul, één of twee driehoeken passen.',maak:vAantal},
+  {id:5,title:'Zijde met de cosinusregel',ex:'a² = b² + c² − 2bc · cos A',desc:'Twee zijden en de hoek ertussen zijn bekend.',maak:vCosZijde},
+  {id:6,title:'Hoek met de cosinusregel',ex:'cos A = (b² + c² − a²) : 2bc',desc:'Alleen de drie zijden zijn bekend.',maak:vCosHoek},
+  {id:7,title:'Oppervlakte',ex:'½ · b · c · sin A',desc:'Bereken de oppervlakte met twee zijden en de hoek ertussen.',maak:vOpp},
+  {id:8,title:'Welke regel?',ex:'compleet paar of niet',desc:'Kies zelf de regel en reken het uit.',maak:vKies},
+  {id:9,title:'Hoogte en koers',ex:'toren · boot · rivier',desc:'Maak van een verhaal een driehoek en bereken een hoogte of afstand.',maak:vPraktijk},
+  {id:10,title:'Alles door elkaar',ex:'welke aanpak past?',desc:'Alle onderdelen door elkaar.',maak:()=>kies([vZijde,vHoek,vAantal,vCosZijde,vCosHoek,vOpp,vPraktijk])()}];
+
+const VB1=metZijden([7,6,8]);
+const startBeeld=()=>dhBeeld(VB1,{h:['','',''],z:['a','b','c']});
+
+/* ---------- Vrij proberen ---------- */
+const VBN={scherp:['Scherpe driehoek',[[0,0],[7,0],[3,6]]],stomp:['Stompe driehoek',[[0,0],[5,0],[8.5,4]]],recht:['Rechthoekige driehoek',[[0,0],[4,0],[0,3]]],gelijk:['Gelijkbenige driehoek',[[0,0],[6,0],[3,5.5]]]};
+let V=Object.assign({soort:'bouw',P:VBN.scherp[1],al:35,b:8,a:5.5},lees('vrij',{}));
+if(!Array.isArray(V.P)||V.P.length!==3)V.P=VBN.scherp[1];
+function renderVrij(){
+  const bouw=V.soort==='bouw';
+  $('#left').innerHTML=`<section class="card">${vrijKop('<p><b>Driehoek bouwen:</b> sleep de hoekpunten, of kies een punt en gebruik de pijltjes. De tabel rekent mee.</p><p><b>Zwaaiende zijde:</b> hoek A, zijde b en zijde a staan vast. Kijk hoeveel driehoeken er passen.</p>',bouw?'Sleep een hoekpunt. Voorspel eerst: welke zijde wordt de langste?':'Maak zijde a langer en korter. Wanneer passen er twee driehoeken?')}
+    <div class="pick"><h3>Kies een proef</h3><span class="seg" role="group" aria-label="Proef">${[['bouw','Driehoek bouwen'],['zwaai','Zwaaiende zijde']].map(([k,t])=>`<button type="button" data-soort="${k}" aria-pressed="${V.soort===k}">${t}</button>`).join('')}</span></div>
+    ${bouw?`<div class="actions">${Object.entries(VBN).map(([k,[t]])=>`<button type="button" class="chipbtn" data-vb="${k}">${t}</button>`).join('')}</div>`:schuif('al','∠A',20,130,1,V.al)+schuif('b','b',3,10,.1,V.b)+schuif('a','a',1,14,.1,V.a)}
+    <p class="formule" id="vform" aria-live="polite"></p><table class="telling vtab"><thead id="vkop"></thead><tbody id="vtab"></tbody></table><p id="vzin"></p></section>`;
+  $('#left').querySelectorAll('[data-soort]').forEach(b=>b.onclick=()=>{V.soort=b.dataset.soort;TK=null;renderVrij();$(`[data-soort="${V.soort}"]`).focus();});
+  $('#left').querySelectorAll('[data-vb]').forEach(b=>b.onclick=()=>{V.P=VBN[b.dataset.vb][1].map(p=>p.slice());vrijBeeld();});
+  $('#left').querySelectorAll('input[type=range]').forEach(s=>s.oninput=()=>{const k=s.id.slice(2);V[k]=+s.value;$('#o_'+k).textContent=nl(+s.value);vrijBeeld();});
+  TK=bouw?{get:k=>V.P[+k],zet:(k,x,y)=>{V.P=V.P.map((p,i)=>i===+k?[x,y]:p);vrijBeeld();},stap:.5}:null;
+  vrijBeeld();
+}
+function vrijBeeld(){
+  bewaar('vrij',V);const rij=c=>`<tr>${c.map((x,i)=>i?`<td>${x}</td>`:`<th scope="row">${x}</th>`).join('')}</tr>`,D=(x,n=2)=>nl(Math.round(x*10**n)/10**n);
+  if(V.soort==='zwaai'){
+    const {al,a,b}=V,s=b*sin(al)/a,h=b*sin(al),nu=s>1+1e-9?0:al>=90?(a>b?1:0):a>=b||Math.abs(s-1)<1e-9?1:2,be=s<=1?asin(s):null;
+    toon(zwaaiBeeld(al,b,a));$('#vform').textContent=['Geen driehoek','Eén driehoek','Twee driehoeken'][nu];$('#vkop').innerHTML='';
+    $('#vtab').innerHTML=rij(['hoogte van C: b · sin A',D(h)])+rij(['sin B = b · sin A : a',D(s,3)])+(nu?rij([nu===2?'∠B₂ (scherp)':'∠B',graden(be)]):'')+(nu===2?rij(['∠B₁ (stomp)',graden(180-be)]):'');
+    $('#vzin').textContent=nu===0?(a<h?`Zijde a is korter dan de hoogte ${D(h)}. Hij raakt de onderlijn niet.`:'Hoek A is stomp of recht, en a is niet de langste zijde. Zo past er geen driehoek.'):nu===1?'Er is precies één plek waar a de onderlijn raakt, rechts van A.':'Zijde a raakt de onderlijn op twee plekken. Beide hoeken B hebben dezelfde sinus.';
+    caption('Zwaaiende zijde','Zijde a draait om C. De stippelboog laat zien waar het uiteinde kan komen.');return;}
+  const P=V.P,z=L3(i=>afst(P[(i+1)%3],P[(i+2)%3])),opp=Math.abs((P[1][0]-P[0][0])*(P[2][1]-P[0][1])-(P[2][0]-P[0][0])*(P[1][1]-P[0][1]))/2,ok=opp>.05,d=ok?metZijden(z):null,zw=maal(1/3,plus(plus(P[0],P[1]),P[2]));
+  toon(meetvlak({x0:-1,x1:11,y0:-1.5,y1:9.5},K=>K.vorm(P)+(ok?P.map((p,i)=>K.hoek(p,P[(i+1)%3],P[(i+2)%3],graden(d.h[i]),{r:30})+K.zijde(P[(i+1)%3],P[(i+2)%3],`${'abc'[i]} = ${D(z[i],1)}`,{weg:p,af:18})).join(''):'')+P.map((p,i)=>{const w=min(p,zw),l=lengte(w)||1;return K.greep(i,p,'Hoekpunt '+'ABC'[i])+K.tekst(p,'ABC'[i],{dx:w[0]/l*28,dy:-w[1]/l*28+7,c:'m-letter'});}).join(''),{rooster:true,marge:14,alt:'Driehoek ABC met verplaatsbare hoekpunten'}));
+  if(!ok){$('#vform').textContent='De punten liggen op één lijn.';$('#vkop').innerHTML=$('#vtab').innerHTML='';$('#vzin').textContent='Zo is het geen driehoek. Versleep een punt.';caption('Driehoek ABC','Versleep de hoekpunten.');return;}
+  $('#vform').textContent=`oppervlakte = ½ · b · c · sin A ≈ ${D(opp,1)}`;
+  $('#vkop').innerHTML='<tr><th>bij</th><th>zijde</th><th>hoek</th><th>zijde : sinus</th></tr>';
+  $('#vtab').innerHTML=L3(i=>rij(['ABC'[i],D(z[i]),graden(d.h[i]),D(z[i]/sin(d.h[i]))])).join('');
+  const v=z[1]**2+z[2]**2-z[0]**2;$('#vzin').textContent=`b² + c² = ${D(z[1]**2+z[2]**2,1)} en a² = ${D(z[0]**2,1)}. Het verschil is 2 · b · c · cos A = ${D(v,1)}. ${Math.abs(v)<.05?'Hoek A is recht.':v>0?'Hoek A is scherp.':'Hoek A is stomp.'}`;
+  caption('Driehoek ABC','De laatste kolom is steeds drie keer hetzelfde getal. Dat is de sinusregel.');
+}
+
+/* ---------- Uitleg ---------- */
+const HG=(d,o)=>dhBeeld(d,{extra:(K,P)=>{const F=[P[2][0],0];return K.lijn(P[2],F,'m-lijn2')+K.recht(F,P[2],P[1])+K.tekst([P[2][0],P[2][1]*.4],'h',{dx:10,a:'start',c:'m-txt2'});},...o});
+const UD=metHoeken(50,60,2,8),UK=metZHZ(5,8,60),US=metZHZ(5,8,120);
+const WALKS=[
+  {n:'Sinusregel',s:[
+    {id:'namen',t:'Elke zijde hoort bij een hoek',p:'Zijde <b>a</b> ligt <b>tegenover</b> hoek A. Zo ligt b tegenover B en c tegenover C. Een zijde en de hoek ertegenover noemen we samen een <b>paar</b>.',sc:()=>dhBeeld(UD,{h:['',null,null],z:['a','b','c'],hl:0})},
+    {id:'waarom-sinusregel',t:'Waarom de sinusregel klopt',p:'Teken de hoogtelijn h uit C. Links is h = b · sin A. Rechts is h = a · sin B. Het is dezelfde h, dus <b>b · sin A = a · sin B</b>. Deel door beide sinussen: <b>a / sin A = b / sin B</b>.',sc:()=>HG(UD,{h:['A','B',null],z:['a','b',null]})},
+    {id:'zijde',t:'Een zijde berekenen',p:'Zoek een paar dat compleet is. Hier is dat c = 8 met ∠C = 70°. Je zoekt a bij ∠A = 50°. Dus a / sin 50° = 8 / sin 70°. Dat geeft <b>a = 8 · sin 50° : sin 70° ≈ 6,5</b>.',sc:()=>dhBeeld(UD,{h:['50°',null,'70°'],z:['a = ?',null,'8']})},
+    {id:'hoek',t:'Een hoek berekenen',p:'Ken je a = 9, ∠A = 70° en b = 6? Dan is <b>sin B = 6 · sin 70° : 9 ≈ 0,626</b>. Met sin⁻¹ vind je ∠B ≈ 38,8°.',sc:()=>dhBeeld(metHoeken(70,asin(6*sin(70)/9),0,9),{h:['70°','?',null],z:['9','6',null]})},
+    {id:'twee-driehoeken',t:'Soms passen er twee',p:'Hier is ∠A = 35°, b = 8 en a = 5,5. Zijde a kan op <b>twee plekken</b> de onderlijn raken. Een hoek en <b>180° min die hoek</b> hebben dezelfde sinus. Controleer dus altijd of de stompe hoek ook past.',sc:()=>zwaaiBeeld(35,8,5.5)}]},
+  {n:'Cosinusregel',s:[
+    {id:'waarom-cosinusregel',t:'Pythagoras met een correctie',p:'Bij een rechte hoek geldt a² = b² + c². Is hoek A kleiner, dan is a korter. Er gaat iets af: <b>a² = b² + c² − 2 · b · c · cos A</b>. Bij 90° is cos A = 0 en houd je Pythagoras over.',sc:()=>dhBeeld(UK,{h:['A',null,null],z:['a','b','c']})},
+    {id:'cos-zijde',t:'Een zijde berekenen',p:'Je kent twee zijden en de hoek <b>ertussen</b>: b = 5, c = 8 en ∠A = 60°. Dan is a² = 25 + 64 − 2 · 5 · 8 · cos 60° = 89 − 40 = 49. Dus <b>a = 7</b>.',sc:()=>dhBeeld(UK,{h:['60°',null,null],z:['a = 7','5','8']})},
+    {id:'stompe-hoek',t:'Een stompe hoek',p:'Bij ∠A = 120° is de cosinus <b>negatief</b>: cos 120° = −0,5. Nu komt er iets bij: a² = 89 + 40 = 129. Dus a ≈ 11,4. Een grotere hoek geeft een langere zijde.',sc:()=>dhBeeld(US,{h:['120°',null,null],z:['a ≈ 11,4','5','8']})},
+    {id:'cos-hoek',t:'Een hoek berekenen',p:'Ken je alle drie de zijden? Maak dan de cosinus vrij: <b>cos A = (b² + c² − a²) : (2 · b · c)</b>. Bij a = 7, b = 6 en c = 8 is dat (36 + 64 − 49) : 96 ≈ 0,531. Dus ∠A ≈ 57,9°.',sc:()=>dhBeeld(VB1,{h:['?',null,null],z:['7','6','8'],hl:0})}]},
+  {n:'Oppervlakte en kiezen',s:[
+    {id:'oppervlakte',t:'Oppervlakte met de sinus',p:'De oppervlakte is ½ · basis · hoogte. De hoogte op c is b · sin A. Samen: <b>oppervlakte = ½ · b · c · sin A</b>. De hoek ligt <b>tussen</b> de twee zijden.',sc:()=>HG(UD,{h:['A',null,null],z:[null,'b','c']})},
+    {id:'kiezen',t:'Welke regel kies je?',p:'Is er een <b>rechte hoek</b>? Gebruik gewoon sinus, cosinus of tangens. Is er een <b>compleet paar</b>? Neem de sinusregel. Ken je drie zijden, of twee zijden en de hoek ertussen? Neem de <b>cosinusregel</b>.',sc:()=>kiesBeeld()}]},
+  {n:'Hoogte en koers',s:[
+    {id:'toren',t:'Een hoogte meten',p:'Je meet de hoek naar de top op <b>twee plekken</b>. In de schuine driehoek ABT ken je dan een zijde en alle hoeken. De sinusregel geeft BT. Daarna is de hoogte BT · sin 48°.',sc:()=>torenBeeld(30,48,40,{fa:1,h:'h'})},
+    {id:'koers',t:'Koers varen',p:'De <b>koers</b> is de hoek met het noorden, met de klok mee, in drie cijfers. Deze boot vaart eerst koers 040° en dan 110°. Hij draait dus 70°. De hoek in de driehoek is <b>180° − 70° = 110°</b>.',sc:()=>vaarBeeld(40,12,110,8,{hoek:'110°'})}]},
+  {n:'Veelgemaakte fouten',s:[
+    {id:'fout-paar',t:'Verkeerd paar',p:'Zet een zijde altijd bij de hoek <b>ertegenover</b>. Controleer aan het eind: ligt de langste zijde tegenover de grootste hoek?',sc:()=>foutBeeld('a / sin B = b / sin A','a / sin A = b / sin B')},
+    {id:'fout-volgorde',t:'Te vroeg aftrekken',p:'Reken 2 · b · c · cos A <b>eerst</b> helemaal uit. Trek dat getal daarna pas af. Vermenigvuldigen gaat voor aftrekken.',sc:()=>foutBeeld('89 − 80 · cos 60°\n= 9 · 0,5 = 4,5','89 − 80 · cos 60°\n= 89 − 40 = 49')},
+    {id:'fout-wortel',t:'De wortel vergeten',p:'De cosinusregel geeft a <b>in het kwadraat</b>. Neem nog de wortel. Past je antwoord bij de andere zijden? Een zijde is altijd korter dan de twee andere samen.',sc:()=>foutBeeld('a² = 49\na = 49','a² = 49\na = √49 = 7')}]}
+];
+// Drie kleine driehoeken naast elkaar: welke gegevens horen bij welke regel.
+function kiesBeeld(){
+  const D=[[0,0],[5,0],[1.6,3]],v=(x,y,h,z,t,u)=>K=>{const P=D.map(p=>plus(p,[x,y])),w=maal(1/3,plus(plus(P[0],P[1]),P[2]));return K.vorm(P)+P.map((p,i)=>h[i]?K.hoek(p,P[(i+1)%3],P[(i+2)%3],'',{r:26}):'').join('')+P.map((p,i)=>z[i]?K.lijn(P[(i+1)%3],P[(i+2)%3],'m-hl'):'').join('')+K.tekst([x+6,y+1.9],t,{a:'start'})+K.tekst([x+6,y+.9],u,{a:'start',c:'m-klein'});};
+  const r=[v(0,8.4,[1,0,0],[1,0,0],'sinusregel','zijde + hoek ertegenover'),v(0,4.2,[1,0,0],[0,1,1],'cosinusregel','twee zijden + hoek ertussen'),v(0,0,[0,0,0],[1,1,1],'cosinusregel','drie zijden')];
+  return meetvlak([[0,-.3],[13.6,11.6]],K=>r.map(f=>f(K)).join(''),{alt:'Een zijde met de hoek ertegenover: sinusregel. Twee zijden met de hoek ertussen of drie zijden: cosinusregel.',marge:24});
+}
+
+const LAB={id:'sinusregel-cosinusregel',titel:'Sinusregel en cosinusregel',LEVELS,startBeeld,startCap:'Driehoek ABC',WALKS,HULP,renderVrij,
+  leerpadNoot:'Rechthoekige driehoeken oefen je bij <a href="goniometrielab.html">Sinus, cosinus, tangens</a>.',
+  uitlegInfo:['Waarvoor heb je deze regels nodig?','Sinus, cosinus en tangens werken alleen in een rechthoekige driehoek. Met de sinusregel en de cosinusregel reken je in elke driehoek.'],
+  doelen:['Je weet welke zijde bij welke hoek hoort en kunt de sinusregel opschrijven.','Je kunt met de sinusregel een zijde of een hoek berekenen.','Je kunt beslissen of er nul, één of twee driehoeken bij de gegevens passen.','Je kunt met de cosinusregel een zijde of een hoek berekenen.','Je kunt de oppervlakte berekenen met twee zijden en de hoek ertussen.','Je kunt kiezen welke regel past.','Je kunt een hoogte, een afstand of een koersprobleem oplossen met een driehoek.'],
+  opRij:`<table><thead><tr><th>je kent</th><th>gebruik</th></tr></thead><tbody>
+    <tr><td>een zijde met de hoek ertegenover, en nog iets</td><td>a / sin A = b / sin B = c / sin C</td></tr>
+    <tr><td>twee zijden en de hoek ertussen</td><td>a² = b² + c² − 2bc · cos A</td></tr>
+    <tr><td>drie zijden</td><td>cos A = (b² + c² − a²) : (2bc)</td></tr>
+    <tr><td>twee zijden en de hoek ertussen, gevraagd: oppervlakte</td><td>½ · b · c · sin A</td></tr></tbody></table>
+    <p class="hand">Zoek je een hoek met de sinusregel? Probeer dan ook 180° min die hoek.</p>`};
+start();
+</script>
+</body>
+</html>

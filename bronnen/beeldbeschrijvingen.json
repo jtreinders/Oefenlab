@@ -239,6 +239,34 @@
     "De oppervlakte onder een grafiek groeit mee met x, en daarnaast ontstaat de grafiek van de primitieve.",
     "Een gebied onder een grafiek draait om de x-as en vormt een ruimtelijk lichaam van dunne schijven."
   ],
+  "wiskunde/sinusregel-cosinusregel.html": [
+    "Driehoek ABC op een rooster met drie hoekpunten die je kunt verslepen",
+    "Zijde a zwaait als een touw om punt C en raakt de onderlijn op twee plekken",
+    "Een toren die vanaf twee plekken onder een andere hoek te zien is",
+    "Een boot die van A naar B en dan naar C vaart, met de koersen erbij",
+    "Een rivier met een boom aan de overkant, gemeten vanaf twee punten"
+  ],
+  "wiskunde/vectoren.html": [
+    "Twee vectoren in een assenstelsel die je kunt verslepen, met hun som als diagonaal",
+    "Een cirkel en een lijn; een stippellijn geeft de kortste afstand van het middelpunt tot de lijn",
+    "Een punt P op een ring rond de oorsprong met afstand r en hoek φ",
+    "Een slee aan een touw: de kracht is verdeeld in een deel vooruit en een deel omhoog",
+    "Een lijn als wandeling: een steunpunt met gelijke stappen van de richtingsvector"
+  ],
+  "wiskunde/cirkels-bewijzen.html": [
+    "Een cirkel met de punten A, B en P die je kunt verslepen, met een middelpuntshoek en een omtrekshoek op dezelfde boog",
+    "Een koordenvierhoek in een cirkel; hoeken tegenover elkaar hebben dezelfde kleur",
+    "Een driehoek met negen bijzondere punten op één cirkel",
+    "Twee raaklijnen vanuit punt P met twee congruente driehoeken",
+    "Een voetballer die over een cirkel loopt en het doel steeds onder dezelfde hoek ziet"
+  ],
+  "wiskunde/matrices.html": [
+    "Een rooster met de letter F dat meebeweegt als je de twee kolommen van de matrix versleept",
+    "Een rij en een kolom gekleurd in twee matrices: samen geven ze één getal van de uitkomst",
+    "Een parallellogram in een rechthoek: de oppervlakte is de determinant",
+    "Twee lijnen die snijden, evenwijdig lopen of samenvallen, met hun determinant",
+    "Een blok van drie bij vier getallen waarin stap voor stap nullen verschijnen"
+  ],
   "wiskunde/rijen.html": [
     "Een grafiek met losse punten voor de termen van een rij; met schuiven kies je het begin, de factor en wat er steeds bij komt.",
     "De termen van een rij als staven die samen de som van de rij vormen.",
