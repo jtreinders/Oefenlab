@@ -12,7 +12,15 @@ export default {
         ['Is het ding mannelijk? Dan geen -e: sein Ball.', { ...Z(45, 'sein*3 Tasche:Ball'), p: ['pop', 130, 180], t: ['bal', 210, 180, { z: 1.3 }] }]
       ])
   },
-  ...geen({ 'vb-mein': 'Zelfde punt als bij de uitleg bovenaan, waar de hulp staat.', 'vb-meine': 'Zelfde punt als bij de uitleg bovenaan, waar de hulp staat.', 'vb-unsere': 'Zelfde punt als bij de uitleg bovenaan, waar de hulp staat.' }),
+  ...geen({ 'vb-mein': 'Zelfde punt als bij de uitleg bovenaan, waar de hulp staat.', 'vb-meine': 'Zelfde punt als bij de uitleg bovenaan, waar de hulp staat.', 'vb-unsere': 'Zelfde punt als bij de uitleg bovenaan, waar de hulp staat.', 'vb-ihr': 'De hoofdletter staat bij Let op.' }),
+  'vb-eure': {
+    snap: P(`${e('Euer')} heeft al twee keer een e. Komt er nog een ${e('-e')} achter, dan wordt het te veel: <i>eu-e-re</i>. De middelste e springt eruit: ${e('eure')}.`, `Achter ${e('euer')} zonder uitgang gebeurt niets: ${e('euer Boot')}. Bij ${e('eure Boote')} (meervoud) dus wel.`)
+      + anim('de-be-euer', 'Uit euer plus e valt de middelste e weg.', [
+        ['Eén boot van jullie: euer Boot.', { ...Z(45, 'eu*3 +e*1 +r*3 Boot'), b: ['boot', 180, 180, { z: 1.2 }] }],
+        ['Meer boten: er komt een -e achter. Nu zijn er te veel e\'s.', { ...Z(45, 'eu*3 +e*1 +r*3 +u:e*2 Boot:Boote'), b: ['boot', 130, 180, { z: 1.2 }], c: ['boot', 235, 180, { z: 1.2 }] }],
+        ['De middelste e springt eruit: eure Boote.', { ...Z(45, 'eu*3 +r*3 +u:e*2 Boot:Boote'), 'w.e': ['woord', 180, 100, { t: 'e', k: 1, b: 27, m: 17 }], b: ['boot', 130, 180, { z: 1.2 }], c: ['boot', 235, 180, { z: 1.2 }] }]
+      ])
+  },
   'zo-doe-je-het': {
     snap: P(`${e('Sein')} of ${e('ihr')}? Kijk naar de eigenaar. Is de fiets van een jongen: ${e('sein Fahrrad')}. Van een meisje: ${e('ihr Fahrrad')}. Van een hele groep: ook ${e('ihr Fahrrad')}.`, `Het Nederlands doet dat ook met <i>zijn</i> en <i>haar</i>. Alleen gebruikt het Duits voor <i>haar</i> en <i>hun</i> hetzelfde woord.`)
       + anim('de-be-eigenaar', 'De fiets krijgt een andere eigenaar: sein wordt ihr.', [

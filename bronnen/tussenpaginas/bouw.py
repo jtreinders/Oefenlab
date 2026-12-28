@@ -26,7 +26,7 @@ PAGINAS = {
     'frans/overzicht/grammatica.html': (('Alle onderdelen in één lab', 'frans/grammatica/index.html'), 'Kies één onderwerp uit de Franse grammatica.',
         'Franse grammatica per onderwerp', 'Kies een onderwerp uit de Franse grammatica: werkwoorden, woordsoorten of zinsbouw. Elk onderwerp heeft uitleg en oefeningen.'),
     'duits/overzicht/grammatica.html': (('Alle onderdelen in één lab', 'duits/grammatica/index.html'), 'Kies één onderwerp uit de Duitse grammatica.',
-        'Duitse grammatica per onderwerp', 'Kies een onderwerp uit de Duitse grammatica: werkwoorden, woordsoorten of zinsbouw. Elk onderwerp heeft uitleg en oefeningen.'),
+        'Duitse grammatica per onderwerp', 'Kies een onderwerp uit de Duitse grammatica: werkwoorden, woordsoorten, zinsbouw, spelling of getallen. Elk onderwerp heeft uitleg en oefeningen.'),
     'nederlands/overzicht/werkwoorden.html': (('Alles over spelling in één lab', 'nederlands/spelling/index.html'), 'Kies wat je wilt oefenen met werkwoorden.',
         'Werkwoorden en werkwoordspelling per onderwerp', 'Kies een onderwerp over werkwoorden: persoonsvorm, verleden tijd, voltooid deelwoord, gebiedende wijs en meer.'),
     'nederlands/overzicht/woordsoorten.html': (('Alles over grammatica in één lab', 'nederlands/grammaticalab/index.html'), 'Kies een woordsoort om te oefenen.',

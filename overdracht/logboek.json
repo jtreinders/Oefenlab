@@ -15216,6 +15216,55 @@
     ]
   },
   {
+    "id": "duits-spelling-getallen",
+    "publicatiedatum": null,
+    "titel": "Duits: getallen, klok, vraagwoorden en meer",
+    "omschrijving": "Zes nieuwe labs voor de onderbouw: getallen en data, hoe laat is het, vraagwoorden, hoofdletters en umlaut, regels voor der, die en das, en werden. Bij de klok draai je zelf aan de wijzers en lees je de tijd in het Duits.",
+    "vak": "duits",
+    "lab": null,
+    "onderdeel": "Grammatica Duits",
+    "url": null,
+    "type": "nieuw",
+    "prs": [
+      1
+    ],
+    "status": "concept",
+    "publicatiebewijs": null,
+    "bewijsbestanden": [
+      "duits/grammatica/getallen-en-data.html",
+      "duits/grammatica/kloktijden.html",
+      "duits/grammatica/vraagwoorden.html",
+      "duits/grammatica/hoofdletters-umlaut.html",
+      "duits/grammatica/geslacht-regels.html",
+      "duits/grammatica/werden.html",
+      "gedeeld/taalklok.js",
+      "toetslab/banken/duits-grammatica-2.vragen.js"
+    ]
+  },
+  {
+    "id": "duits-grammatica-onderbouw-2",
+    "publicatiedatum": null,
+    "titel": "Duits: vijf labs met meer oefenstof",
+    "omschrijving": "Bij Präsens, modale werkwoorden, bezittelijke en persoonlijke voornaamwoorden en voorzetsels zijn uitleg en oefenzinnen toegevoegd, zoals euer en de beleefde vorm Sie.",
+    "vak": "duits",
+    "lab": null,
+    "onderdeel": "Grammatica Duits",
+    "url": null,
+    "type": "verbeterd",
+    "prs": [
+      1
+    ],
+    "status": "concept",
+    "publicatiebewijs": null,
+    "bewijsbestanden": [
+      "duits/grammatica/praesens.js",
+      "duits/grammatica/modale-werkwoorden.js",
+      "duits/grammatica/bezittelijk.js",
+      "duits/grammatica/persoonlijke-voornaamwoorden.js",
+      "duits/grammatica/voorzetsels-vaste-naamval.js"
+    ]
+  },
+  {
     "id": "hulpknoppen-duits-grammatica",
     "publicatiedatum": null,
     "titel": "Duits: hulpknoppen met animaties bij de uitleg",

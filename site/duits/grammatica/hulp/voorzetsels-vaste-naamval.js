@@ -12,7 +12,15 @@ export default {
         ['Für ervoor: der wordt meteen den.', { ...Z(50, '…:für*2 l:den*2 Zug'), t: ['trein', 180, 178, { z: 1.4 }], g: ['geld', 280, 176] }]
       ])
   },
-  ...geen({ 'vb-fur': 'Zelfde punt als bij de uitleg bovenaan, waar de hulp staat.', 'vb-mit': 'Zelfde punt als bij de uitleg bovenaan, waar de hulp staat.', 'vb-aus': 'Dat der hier vrouwelijk is, staat bij Dativ.' }),
+  ...geen({ 'vb-fur': 'Zelfde punt als bij de uitleg bovenaan, waar de hulp staat.', 'vb-mit': 'Zelfde punt als bij de uitleg bovenaan, waar de hulp staat.', 'vb-aus': 'Dat der hier vrouwelijk is, staat bij Dativ.', 'vb-gegenuber': 'Zelfde punt als bij de uitleg bovenaan, waar de hulp staat.' }),
+  'vb-entlang': {
+    snap: P(`Bijna elk voorzetsel loopt voorop. ${e('Entlang')} loopt achteraan, als de wagon die het laatst komt. Het Nederlands kan dat ook: <i>het hek langs</i>.`, `De naamval verandert daar niet door. Je kijkt gewoon wat er achter het woord staat: ${e('den Zaun entlang')} is Akkusativ.`)
+      + anim('de-vv-entlang', 'Durch staat vooraan. Entlang gaat achteraan staan.', [
+        ['Durch staat vooraan: durch den Garten.', { ...Z(45, 'v:durch*2 den*3 Garten'), p: ['pop', 100, 182], h: ['hek', 230, 182] }],
+        ['Entlang gaat achteraan staan.', { ...Z(45, 'den*3 Garten:Zaun v:entlang*2'), p: ['pop', 150, 182], h: ['hek', 230, 182] }],
+        ['Den Zaun entlang: langs het hek. Nog steeds den.', { ...Z(45, 'den*3 Garten:Zaun v:entlang*2'), p: ['pop', 310, 182], h: ['hek', 230, 182] }]
+      ])
+  },
   'zo-doe-je-het': {
     snap: P(`Twee kleine woorden achter elkaar smelten vaak samen, omdat je ze snel uitspreekt. ${e('zu dem')} wordt ${e('zum')}. De laatste letter blijft over.`, `${e('zu der Post')} wordt ${e('zur Post')}: r van ${e('der')}. ${e('zu dem Arzt')} wordt ${e('zum Arzt')}: m van ${e('dem')}. Zo kun je de naamval nog steeds zien.`)
       + anim('de-vv-smelt', 'Zu en dem schuiven in elkaar tot zum.', [

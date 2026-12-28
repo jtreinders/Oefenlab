@@ -20,7 +20,15 @@ export default {
         ['Nu komen de puntjes erop: wir müssen.', { ...Z(50, 'o:wir m +k:ü*1 +ss +en*2 warten'), p: ['pop', 160, 182], q: ['pop', 205, 182, { k: 6 }], k: ['klok', 290, 180] }]
       ])
   },
-  ...geen({ 'vb-kann': 'De plaats van het tweede werkwoord staat bij de uitleg.', 'vb-durfen': 'Een vorm uit de tabel; de puntjes worden uitgelegd bij musst.', 'vb-sollt': 'Een vorm uit de tabel.' }),
+  ...geen({ 'vb-kann': 'De plaats van het tweede werkwoord staat bij de uitleg.', 'vb-durfen': 'Een vorm uit de tabel; de puntjes worden uitgelegd bij musst.', 'vb-sollt': 'Een vorm uit de tabel.', 'vb-weiss': 'Een vorm uit de tabel.' }),
+  'vb-mochte': {
+    snap: P(`${e('Mögen')} en ${e('möchte')} lijken op elkaar, maar ze zeggen iets anders. ${e('Ich mag Pizza')}: ik vind pizza lekker, altijd. ${e('Ich möchte eine Pizza')}: ik wil er nu graag een.`, `Sta je bij de bakker? Dan zeg je dus ${e('ich möchte')}. ${e('Ich will')} kan ook, maar dat klinkt als een klein kind dat stampvoet.`)
+      + anim('de-mo-pizza', 'Mag: pizza lekker vinden. Möchte: nu een pizza willen hebben.', [
+        ['Ich mag Pizza: pizza is lekker. Je hebt er nu geen nodig.', { ...Z(45, 'ich w:mag*3 Pizza'), p: ['pop', 120, 182], h: ['hart', 170, 165], z: ['pizza', 260, 180] }],
+        ['Ich möchte eine Pizza: je wilt er nu een.', { ...Z(45, 'ich w:möchte*2 eine Pizza'), p: ['pop', 120, 182, { wijst: 1 }], z: ['pizza', 260, 180] }],
+        ['Je krijgt hem.', { ...Z(45, 'ich w:möchte*2 eine Pizza'), p: ['pop', 120, 182, { arm: 1 }], z: ['pizza', 170, 180] }]
+      ])
+  },
   'zo-doe-je-het': {
     snap: P(`${e('Müssen')} en ${e('sollen')} betekenen allebei <i>moeten</i>. Vraag je af: van wie moet het?`, `Kun je echt niet anders? Dan ${e('müssen')}: ${e('Ich muss niesen')} (ik moet niezen). Wil iemand anders het van je? Dan ${e('sollen')}: ${e('Ich soll aufräumen')} (ik moet opruimen, van mijn moeder).`)
       + anim('de-mo-sollen', 'Niezen moet vanzelf. Opruimen moet van iemand anders.', [

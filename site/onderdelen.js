@@ -175,6 +175,7 @@ window.VAKKEN = [
     { id: "werkwoorden", naam: "Werkwoorden", icoon: "boek", tussenpagina: "duits/overzicht/grammatica.html", groep: "Grammatica" },
     { id: "woordsoorten", naam: "Woordsoorten", icoon: "boek", tussenpagina: "duits/overzicht/grammatica.html", groep: "Grammatica" },
     { id: "zinsbouw", naam: "Zinsbouw", icoon: "boek", tussenpagina: "duits/overzicht/grammatica.html", groep: "Grammatica" },
+    { id: "spelling", naam: "Spelling en getallen", icoon: "boek", tussenpagina: "duits/overzicht/grammatica.html", groep: "Grammatica" },
     { id: "spreken", naam: "Spreken en luisteren", icoon: "boek" }
   ]}
 ];
@@ -3982,7 +3983,7 @@ window.ONDERDELEN = [
   {
     vak: "duits", onderwerp: "grammatica",
     titel: "Grammatica per onderwerp", soort: "Overzicht", schooltype: "beide", bouw: "onderbouw",
-    tekst: "Kies één onderwerp: werkwoorden, woordsoorten of zinsbouw.", zoektekst: "Alle onderwerpen van de Duitse grammatica op een rij: werkwoorden, woordsoorten en zinsbouw. Elk onderwerp heeft een eigen lab.",
+    tekst: "Kies één onderwerp: werkwoorden, woordsoorten, zinsbouw, spelling of getallen.", zoektekst: "Alle onderwerpen van de Duitse grammatica op een rij: werkwoorden, woordsoorten, zinsbouw, spelling, getallen en kloktijden. Elk onderwerp heeft een eigen lab.",
     plaatje: "img/duits-overzicht-grammatica.jpg",
     bestand: "duits/overzicht/grammatica.html"
   },
@@ -4121,6 +4122,54 @@ window.ONDERDELEN = [
     tekst: "Niet of geen? Kies nicht, kein of keine.",
     plaatje: "img/duits-nicht-kein.jpg",
     bestand: "duits/grammatica/nicht-kein.html"
+  },
+
+  {
+    vak: "duits", onderwerp: "werkwoorden",
+    titel: "Werden (worden)", soort: "Lab", schooltype: "beide", bouw: "onderbouw", kwaliteitsstatus: "ontwikkeling",
+    tekst: "Es wird dunkel, gestern wurde Tim zwölf. Oefen wird, wurde en geworden.",
+    plaatje: "img/duits-werden.jpg",
+    bestand: "duits/grammatica/werden.html"
+  },
+
+  {
+    vak: "duits", onderwerp: "woordsoorten",
+    titel: "Der, die of das: de regels", soort: "Lab", schooltype: "beide", bouw: "onderbouw", kwaliteitsstatus: "ontwikkeling",
+    tekst: "Zie aan het eind van een woord of het der, die of das is: -ung, -chen, dagen en weer.", zoektekst: "Het geslacht van Duitse woorden herkennen aan de uitgang (-ung, -heit, -keit, -chen, -lein, -um) of de betekenis: dagen, maanden, seizoenen, weer en beroepen. Ook samengestelde woorden.",
+    plaatje: "img/duits-geslacht-regels.jpg",
+    bestand: "duits/grammatica/geslacht-regels.html"
+  },
+
+  {
+    vak: "duits", onderwerp: "zinsbouw",
+    titel: "Vraagwoorden: wer, was, wo, wann", soort: "Lab", schooltype: "beide", bouw: "onderbouw", kwaliteitsstatus: "ontwikkeling",
+    tekst: "Wer is wie, en wie is hoe. Oefen de Duitse vraagwoorden, ook wohin en woher.", zoektekst: "Vragen stellen in het Duits met wer, was, wann, warum, wie, wo, wohin, woher en welcher.",
+    plaatje: "img/duits-vraagwoorden.jpg",
+    bestand: "duits/grammatica/vraagwoorden.html"
+  },
+
+  {
+    vak: "duits", onderwerp: "spelling",
+    titel: "Hoofdletters, umlaut en ß", soort: "Lab", schooltype: "beide", bouw: "onderbouw", kwaliteitsstatus: "ontwikkeling",
+    tekst: "Wanneer een hoofdletter? Wanneer ß of ss? En wat doen de puntjes op ä, ö en ü?", zoektekst: "Duitse spelling: hoofdletters bij zelfstandige naamwoorden en bij Sie, de umlaut ä, ö en ü, ß of ss, en woorden opzoeken in het woordenboek.",
+    plaatje: "img/duits-hoofdletters-umlaut.jpg",
+    bestand: "duits/grammatica/hoofdletters-umlaut.html"
+  },
+
+  {
+    vak: "duits", onderwerp: "spelling",
+    titel: "Getallen en data", soort: "Lab", schooltype: "beide", bouw: "onderbouw", kwaliteitsstatus: "ontwikkeling",
+    tekst: "Van null tot hunderttausend, en van der erste Mai tot am dritten Juni.", zoektekst: "Duitse getallen, tellen, telwoorden, rangtelwoorden en de datum: vierunddreißig, zweihundert, der dritte, am zwanzigsten.",
+    plaatje: "img/duits-getallen-en-data.jpg",
+    bestand: "duits/grammatica/getallen-en-data.html"
+  },
+
+  {
+    vak: "duits", onderwerp: "spelling",
+    titel: "Hoe laat is het?", soort: "Lab", schooltype: "beide", bouw: "onderbouw", kwaliteitsstatus: "ontwikkeling",
+    tekst: "Draai zelf aan de klok en leer halb vier, Viertel nach acht en fünf vor halb.", zoektekst: "Klokkijken in het Duits: hele en halve uren, kwartieren, Viertel vor en nach, fünf vor halb, um acht Uhr. Met een klok die je zelf draait.",
+    plaatje: "img/duits-kloktijden.jpg",
+    bestand: "duits/grammatica/kloktijden.html"
   },
 
   {

@@ -653,5 +653,6 @@ window.LEREN_LABS = [
     banken: [{ bank: 'frans-bovenbouw', ld: ['werkwoorden-ir-re', 'onregelmatig-1', 'onregelmatig-2', 'imparfait', 'passe-compose-imparfait', 'wederkerend-verleden', 'futur-simple', 'conditionnel', 'imperatif', 'vergelijken', 'bijwoord', 'voorwerp', 'y', 'voorzetsels-landen', 'qui-que', 'wat-vertalen', 'woordvolgorde'] }] },
 
   { id: 'duits-grammatica', titel: 'Grammatica: alles (Duits)', vak: 'duits', bestand: '../duits/grammatica/index.html', oefen: 'tab',
-    banken: [{ bank: 'duits-grammatica', ld: ['sein-haben', 'praesens', 'sterke-werkwoorden', 'modale-werkwoorden', 'perfekt', 'praeteritum-sein-haben', 'lidwoorden', 'nominativ-akkusativ', 'dativ', 'voorzetsels-vaste-naamval', 'keuzevoorzetsels', 'bezittelijk', 'persoonlijke-voornaamwoorden', 'meervoud', 'scheidbare-werkwoorden', 'woordvolgorde', 'nicht-kein'] }] },
+    banken: [{ bank: 'duits-grammatica', ld: ['sein-haben', 'praesens', 'sterke-werkwoorden', 'modale-werkwoorden', 'perfekt', 'praeteritum-sein-haben', 'lidwoorden', 'nominativ-akkusativ', 'dativ', 'voorzetsels-vaste-naamval', 'keuzevoorzetsels', 'bezittelijk', 'persoonlijke-voornaamwoorden', 'meervoud', 'scheidbare-werkwoorden', 'woordvolgorde', 'nicht-kein'] },
+      { bank: 'duits-grammatica-2', ld: ['werden', 'geslacht-regels', 'vraagwoorden', 'hoofdletters-umlaut', 'getallen-en-data', 'kloktijden'] }] },
 ];

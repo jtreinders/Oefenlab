@@ -21,7 +21,7 @@ TOETSLAB.add({
   {id:'sein-haben',t:'Je kunt sein en haben vervoegen in de tegenwoordige tijd.',lab:L('sein-haben','sein en haben')},
   {id:'praesens',t:'Je kunt regelmatige werkwoorden in het Präsens vervoegen: stam + uitgang.',lab:L('praesens','Präsens')},
   {id:'sterke-werkwoorden',t:'Je kunt sterke werkwoorden met klinkerwissel vervoegen (fährt, gibt, liest).',lab:L('sterke-werkwoorden','sterke werkwoorden')},
-  {id:'modale-werkwoorden',t:'Je kunt modale werkwoorden vervoegen en gebruiken: können, müssen, wollen, dürfen, sollen.',lab:L('modale-werkwoorden','modale werkwoorden')},
+  {id:'modale-werkwoorden',t:'Je kunt modale werkwoorden vervoegen en gebruiken: können, müssen, wollen, dürfen, sollen, mögen en möchte.',lab:L('modale-werkwoorden','modale werkwoorden')},
   {id:'perfekt',t:'Je kunt het Perfekt maken: haben of sein + voltooid deelwoord.',lab:L('perfekt','Perfekt')},
   {id:'praeteritum-sein-haben',t:'Je kunt war en hatte vervoegen.',lab:L('praeteritum-sein-haben','Präteritum')},
   {id:'lidwoorden',t:'Je kunt der, die, das, ein en eine goed gebruiken.',lab:L('lidwoorden','lidwoorden')},
@@ -48,6 +48,7 @@ TOETSLAB.add({
  W('dg06','T1','praesens','Vul de goede vorm in: “Sie … (wohnen) in Berlin.” (zij, één persoon)','wohnt','Bij sie (één persoon): stam + -t.'),
  W('dg07','T2','praesens','Vul de goede vorm in: “Er … (arbeiten) im Garten.”','arbeitet','De stam eindigt op -t. Dan komt er een extra e voor de uitgang: arbeitet.'),
  K('dg08','T1','praesens','Welke vorm past? “Ihr … (lernen) Deutsch.”',['lernt','lernen','lernst','lerne'],'Bij ihr komt -t achter de stam.',{ftag:{1:'persoon',2:'persoon',3:'persoon'}}),
+ K('dg69','T2','praesens','Welke is goed? (Jij danst goed.)',['Du tanzt gut.','Du tanzst gut.','Du tanzest gut.','Du tanzen gut.'],'De stam eindigt op een sisklank: bij du alleen een -t.'),
 
  /* ---------- sterke werkwoorden ---------- */
  W('dg09','T2','sterke-werkwoorden','Vul de goede vorm in: “Er … (fahren) mit dem Bus.”','fährt','Bij er wordt de a een ä: fährt.'),
@@ -60,6 +61,8 @@ TOETSLAB.add({
  W('dg14','T2','modale-werkwoorden','Vul de goede vorm in: “Du … (müssen) jetzt gehen.”','musst','Bij du: de vorm van ich (muss) krijgt een -t: musst. Na ss komt er geen extra s.'),
  K('dg15','T2','modale-werkwoorden','Welke zin is goed?',['Er will heute Pizza essen.','Er will heute essen Pizza.','Er wollen heute Pizza essen.','Er will heute Pizza isst.'],'Het modale werkwoord staat op plaats twee. Het tweede werkwoord staat als heel werkwoord aan het einde.',{ftag:{2:'persoon'}}),
  W('dg16','T1','modale-werkwoorden','Vul de goede vorm in: “Wir … (dürfen) hier nicht spielen.”','dürfen','Bij wir is de vorm gelijk aan het hele werkwoord: dürfen.'),
+ W('dg70','T1','modale-werkwoorden','Vul de goede vorm van möchte in: “Wir … bitte zahlen.”','möchten','Bij wir: möchten.'),
+ K('dg71','T1','modale-werkwoorden','Welke is goed? (Ik weet het niet.)',['Ich weiß es nicht.','Ich weiße es nicht.','Ich wisse es nicht.','Ich weißt es nicht.'],'Wissen heeft bij ich geen uitgang: weiß.'),
 
  /* ---------- Perfekt ---------- */
  W('dg17','T1','perfekt','Vul het voltooid deelwoord in: “Ich habe Tennis … (spielen).”','gespielt','Regelmatig: ge- + stam + -t.'),
@@ -96,6 +99,7 @@ TOETSLAB.add({
  W('dg38','T2','voorzetsels-vaste-naamval','Vul het lidwoord in: “Das Geschenk ist für … Mutter (v).” (de)','die','Na für komt altijd de Akkusativ. Vrouwelijk: die.'),
  {id:'dg39',rtti:'R',ld:'voorzetsels-vaste-naamval',type:'koppel',q:'Koppel het voorzetsel aan de naamval die erna komt.',paren:[['ohne','Akkusativ'],['bei','Dativ']],p:2,uitleg:'Na für, ohne, durch, gegen, um: Akkusativ. Na mit, aus, nach, bei, von, zu, seit: Dativ.'},
  K('dg40','T2','voorzetsels-vaste-naamval','Welke is goed? “Er kommt aus … Küche (v).”',['der','die','den','dem'],'Na aus komt de Dativ. Vrouwelijk: der.',{ftag:{1:'naamval',3:'geslacht'}}),
+ K('dg74','T2','voorzetsels-vaste-naamval','Vul in: “Die Bäckerei liegt gegenüber … Park (m).”',['dem','den','der','das'],'Gegenüber krijgt altijd Dativ: dem.'),
 
  /* ---------- keuzevoorzetsels ---------- */
  W('dg41','T2','keuzevoorzetsels','Vul het lidwoord in: “Das Buch liegt auf … Tisch (m).” (de)','dem','Wo liegt das Buch? Geen verplaatsing: Dativ.'),
@@ -108,12 +112,14 @@ TOETSLAB.add({
  W('dg46','T1','bezittelijk','Vul in (jouw): “Wo ist … Handy (o)?”','dein','Onzijdig: geen uitgang: dein.'),
  W('dg47','T2','bezittelijk','Vul in (haar): “Das sind … Eltern (mv).”','ihre','Van haar = ihr. Meervoud: -e erachter: ihre.'),
  K('dg48','T2','bezittelijk','Hoe zeg je: “zijn vader” (de vader van Tim)?',['sein Vater','seine Vater','ihr Vater','seiner Vater'],'Van hem = sein. Vater is mannelijk: geen uitgang.',{ftag:{1:'geslacht'}}),
+ W('dg72','T2','bezittelijk','Vul in (jullie): “Wo ist … Lehrerin (v)?”','eure','Euer + e wordt eure.'),
 
  /* ---------- persoonlijke voornaamwoorden ---------- */
  W('dg49','T2','persoonlijke-voornaamwoorden','Vul in (ik): “Kannst du … helfen?”','mir','Na helfen komt de Dativ: mir.'),
  W('dg50','T2','persoonlijke-voornaamwoorden','Vul in (hij): “Ich besuche … morgen.”','ihn','Lijdend voorwerp (Akkusativ): ihn.'),
  W('dg51','T2','persoonlijke-voornaamwoorden','Vul in (wij): “Das Geschenk ist für ….”','uns','Na für komt de Akkusativ: uns.'),
  K('dg52','T2','persoonlijke-voornaamwoorden','Welke is goed? “Ich spiele mit … .” (jij)',['dir','dich','du','dein'],'Na mit komt de Dativ: dir.',{ftag:{1:'naamval'}}),
+ K('dg73','T2','persoonlijke-voornaamwoorden','Je zegt u. Vul in: “Ich helfe … gern.”',['Ihnen','Sie','ihnen','euch'],'Na helfen de 3e naamval. Beleefd met een hoofdletter: Ihnen.'),
 
  /* ---------- meervoud ---------- */
  W('dg53','R','meervoud','Schrijf het meervoud: der Hund → die …','Hunde','Hund krijgt -e: Hunde.'),
