@@ -14575,5 +14575,29 @@
       "frans/literatuur/uitleghulp.js",
       "engels/engelse-literatuur-uitleghulp.js"
     ]
+  },
+  {
+    "id": "hulpknoppen-maatschappijleer",
+    "publicatiedatum": null,
+    "titel": "Hulpknoppen bij maatschappijleer",
+    "omschrijving": "Bij zes onderdelen van maatschappijleer staat onder lastige stappen nu de knop Ik snap het nog niet. Een korte animatie legt de stof anders uit. Zo zie je de kiesdeler als prijs van een zetel, en het verschil tussen tekort en schuld als een stapel leningen.",
+    "vak": "maatschappijleer",
+    "lab": null,
+    "onderdeel": "Uitleg bij maatschappijleer",
+    "url": null,
+    "type": "verbeterd",
+    "prs": [
+      2639
+    ],
+    "status": "concept",
+    "publicatiebewijs": null,
+    "bewijsbestanden": [
+      "maatschappijleer/zetels-verdelen/uitleghulp.js",
+      "maatschappijleer/wetgeving/uitleghulp.js",
+      "maatschappijleer/bestuurslagen/uitleghulp.js",
+      "maatschappijleer/gemeente/uitleghulp.js",
+      "maatschappijleer/nieuws/uitleghulp.js",
+      "maatschappijleer/rijksbegroting/uitleghulp.js"
+    ]
   }
 ]
