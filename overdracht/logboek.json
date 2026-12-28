@@ -15323,5 +15323,24 @@
       "toetslab/banken/nederlands-spelling.vragen.js",
       "toetslab/banken/nederlands-grammatica.vragen.js"
     ]
+  },
+  {
+    "id": "oefentoetsen-duits-nagekeken",
+    "publicatiedatum": null,
+    "titel": "Oefentoetsen Duits nagekeken",
+    "omschrijving": "Alle vragen bij Duits zijn nagelezen. Bij vragen over lidwoorden staat nu duidelijk welk lidwoord je moet invullen.",
+    "vak": "toetslab",
+    "lab": "toetslab/toetslab.html",
+    "onderdeel": null,
+    "url": null,
+    "type": "verbeterd",
+    "prs": [
+      2690
+    ],
+    "status": "concept",
+    "publicatiebewijs": null,
+    "bewijsbestanden": [
+      "toetslab/banken/duits-grammatica.vragen.js"
+    ]
   }
 ]

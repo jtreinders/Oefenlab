@@ -57,7 +57,7 @@ TOETSLAB.add({
 
  /* ---------- modale werkwoorden ---------- */
  W('dg13','T1','modale-werkwoorden','Vul de goede vorm in: “Ich … (können) gut schwimmen.”','kann','Bij ich: geen uitgang en een andere klinker: ich kann.'),
- W('dg14','T2','modale-werkwoorden','Vul de goede vorm in: “Du … (müssen) jetzt gehen.”','musst','Bij du: de vorm van ich (muss) + -st: musst.'),
+ W('dg14','T2','modale-werkwoorden','Vul de goede vorm in: “Du … (müssen) jetzt gehen.”','musst','Bij du: de vorm van ich (muss) krijgt een -t: musst. Na ss komt er geen extra s.'),
  K('dg15','T2','modale-werkwoorden','Welke zin is goed?',['Er will heute Pizza essen.','Er will heute essen Pizza.','Er wollen heute Pizza essen.','Er will heute Pizza isst.'],'Het modale werkwoord staat op plaats twee. Het tweede werkwoord staat als heel werkwoord aan het einde.',{ftag:{2:'persoon'}}),
  W('dg16','T1','modale-werkwoorden','Vul de goede vorm in: “Wir … (dürfen) hier nicht spielen.”','dürfen','Bij wir is de vorm gelijk aan het hele werkwoord: dürfen.'),
 
@@ -76,7 +76,7 @@ TOETSLAB.add({
  /* ---------- lidwoorden ---------- */
  W('dg25','T1','lidwoorden','Vul der, die of das in: “… Buch (o) ist neu.”','das','Buch is onzijdig: das.'),
  W('dg26','T1','lidwoorden','Vul ein of eine in: “Das ist … Lampe (v).”','eine','Lampe is vrouwelijk: eine.'),
- W('dg27','T1','lidwoorden','Vul der, die of das in: “… Kinder (mv) spielen.”','die','In het meervoud is het lidwoord altijd die.'),
+ W('dg27','T1','lidwoorden','Vul der, die of das in: “… Kinder (mv) spielen.”','die','Het onderwerp is meervoud. Dan is het lidwoord altijd die.'),
  K('dg28','T1','lidwoorden','Welke is goed? “Das ist … Tisch (m).”',['ein','eine','einen','das'],'Tisch is mannelijk en hier het onderwerp: ein.',{ftag:{1:'geslacht'}}),
 
  /* ---------- Nominativ en Akkusativ ---------- */
@@ -92,14 +92,14 @@ TOETSLAB.add({
  K('dg36','T2','dativ','Welke is goed? “Das Fahrrad gehört … Freund (m).” (een)',['einem','einen','ein','einer'],'Na gehören komt de Dativ. Mannelijk: einem.',{ftag:{1:'naamval',3:'geslacht'}}),
 
  /* ---------- voorzetsels met vaste naamval ---------- */
- W('dg37','T2','voorzetsels-vaste-naamval','Vul het lidwoord in: “Ich fahre mit … Zug (m).”','dem','Na mit komt altijd de Dativ: dem.'),
- W('dg38','T2','voorzetsels-vaste-naamval','Vul het lidwoord in: “Das Geschenk ist für … Mutter (v).”','die','Na für komt altijd de Akkusativ. Vrouwelijk: die.'),
+ W('dg37','T2','voorzetsels-vaste-naamval','Vul het lidwoord in: “Ich fahre mit … Zug (m).” (de)','dem','Na mit komt altijd de Dativ: dem.'),
+ W('dg38','T2','voorzetsels-vaste-naamval','Vul het lidwoord in: “Das Geschenk ist für … Mutter (v).” (de)','die','Na für komt altijd de Akkusativ. Vrouwelijk: die.'),
  {id:'dg39',rtti:'R',ld:'voorzetsels-vaste-naamval',type:'koppel',q:'Koppel het voorzetsel aan de naamval die erna komt.',paren:[['ohne','Akkusativ'],['bei','Dativ']],p:2,uitleg:'Na für, ohne, durch, gegen, um: Akkusativ. Na mit, aus, nach, bei, von, zu, seit: Dativ.'},
  K('dg40','T2','voorzetsels-vaste-naamval','Welke is goed? “Er kommt aus … Küche (v).”',['der','die','den','dem'],'Na aus komt de Dativ. Vrouwelijk: der.',{ftag:{1:'naamval',3:'geslacht'}}),
 
  /* ---------- keuzevoorzetsels ---------- */
- W('dg41','T2','keuzevoorzetsels','Vul het lidwoord in: “Das Buch liegt auf … Tisch (m).”','dem','Wo liegt das Buch? Geen verplaatsing: Dativ.'),
- W('dg42','T2','keuzevoorzetsels','Vul het lidwoord in: “Ich lege das Buch auf … Tisch (m).”','den','Wohin lege ich das Buch? Een verplaatsing: Akkusativ.'),
+ W('dg41','T2','keuzevoorzetsels','Vul het lidwoord in: “Das Buch liegt auf … Tisch (m).” (de)','dem','Wo liegt das Buch? Geen verplaatsing: Dativ.'),
+ W('dg42','T2','keuzevoorzetsels','Vul het lidwoord in: “Ich lege das Buch auf … Tisch (m).” (de)','den','Wohin lege ich das Buch? Een verplaatsing: Akkusativ.'),
  K('dg43','T2','keuzevoorzetsels','Welke is goed? “Wir gehen in … Kino (o).”',['das','dem','den','der'],'Wohin gehen wir? Een verplaatsing: Akkusativ. Onzijdig: das.',{ftag:{1:'naamval'}}),
  K('dg44','I','keuzevoorzetsels','Welke vraag hoort bij: “Die Katze schläft unter dem Bett.”?',['Wo?','Wohin?','Wann?','Wer?'],'De kat beweegt niet naar een plek. De vraag is Wo? Daarom staat er Dativ (dem).'),
 
@@ -134,9 +134,9 @@ TOETSLAB.add({
  K('dg64','T1','woordvolgorde','Welke zin is goed?',['Im Sommer spielen wir Tennis.','Im Sommer wir spielen Tennis.','Im Sommer wir Tennis spielen.','Spielen im Sommer wir Tennis.'],'Het werkwoord staat op plaats twee. Het onderwerp komt erachter.'),
 
  /* ---------- nicht of kein ---------- */
- W('dg65','T1','nicht-kein','Vul nicht of kein in: “Das ist … Apfel (m).”','kein','Geen appel: kein. Apfel is mannelijk: kein.'),
- W('dg66','T1','nicht-kein','Vul nicht of kein in: “Das ist … Katze (v).”','keine','Geen kat: vrouwelijk, dus keine.'),
- W('dg67','T1','nicht-kein','Vul nicht of kein in: “Ich komme heute ….”','nicht','Je ontkent het werkwoord: nicht (niet).'),
+ W('dg65','T1','nicht-kein','Vul nicht, kein of keine in: “Das ist … Apfel (m).”','kein','Geen appel: kein. Apfel is mannelijk: kein.'),
+ W('dg66','T1','nicht-kein','Vul nicht, kein of keine in: “Das ist … Katze (v).”','keine','Geen kat: vrouwelijk, dus keine.'),
+ W('dg67','T1','nicht-kein','Vul nicht, kein of keine in: “Ich komme heute ….”','nicht','Je ontkent het werkwoord: nicht (niet).'),
  K('dg68','T2','nicht-kein','Welke is goed? (Ik vind de film niet goed.)',['Ich finde den Film nicht gut.','Ich finde den Film kein gut.','Ich finde keinen Film gut.','Ich finde den Film keine gut.'],'Je ontkent een bijvoeglijk naamwoord (gut): nicht.'),
  ]
 });

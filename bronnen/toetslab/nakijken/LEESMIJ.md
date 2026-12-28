@@ -25,6 +25,7 @@ node bronnen/toetslab/nakijken/tolerantie.cjs bronnen/toetslab/src/banken/*.vrag
 | aardrijkskunde (20 vaste banken) | nagekeken 28-12-2026 | #2687 |
 | techniek (10 vaste banken van vóór #2671) | nagekeken 28-12-2026 | #2688 |
 | Nederlands (9 vaste banken) | nagekeken 28-12-2026 | #2689 |
+| Duits (2 vaste banken) | nagekeken 28-12-2026 | #2690 |
 | de rest | nog niet | |
 
 De banken met een generator (Krachten, Vergelijkingen, Vlakke figuren, Stoffenlab, Scheidingslab) hebben
@@ -100,3 +101,9 @@ Alle rekenvragen kloppen.
 - **Twee goede antwoorden:** Spelling nf8 noemde "weg kunnen geven" fout; het is alleen minder prettig om te lezen.
 - **Op papier te begrijpen:** Grammatica gn35 verwees naar het lab; de uitleg bij gn04 was niet te volgen.
 - "Typ" in een vraag wordt op het papieren blad vanzelf "Noteer" (`word.js`).
+
+## Wat bij Duits is hersteld
+- **Twee goede antwoorden:** Grammatica dg37, dg38, dg41 en dg42 vroegen om "het lidwoord" zonder te zeggen welk; ook
+  einem of eine paste. Er staat nu "(de)" bij.
+- **Uitleg:** dg14 (musst krijgt alleen -t) en dg27 (die geldt voor het onderwerp, niet voor elke naamval).
+- **Vraagtekst:** bij dg65 t/m dg67 staat keine nu ook als keuze genoemd.
