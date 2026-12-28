@@ -252,3 +252,32 @@ film('qu-knopentellen', 'Bij n = 1 is er geen knoop, bij n = 2 precies één. Ee
   ['Bij n = 1 zijn er 0 knopen. Er is dus geen vlak. Alleen een bol: 1s.', { a: bolwolk(60), ta: T(60, 184, 'n = 1', { m: 17 }) }],
   ['Bij n = 2 is er één knoop. Dat kan een bol zijn (2s) of een vlak door de kern (2p).', { a: bolwolk(60), ta: T(60, 184, 'n = 1', { m: 17 }), b: bolwolk(180), b1: ['ring', 180, 90, { r: 20, streep: 1 }], c: ['halter', 290, 90, {}], c1: L(250, 90, 80, 0, { streep: 1 }), tb: T(236, 184, 'n = 2', { m: 17 }) }],
   ['l telt de vlakken. Je hebt nooit meer vlakken dan knopen: l is hoogstens n − 1.', { a: bolwolk(60), ta: T(60, 184, 'l = 0', { m: 17 }), b: bolwolk(180), b1: ['ring', 180, 90, { r: 20, streep: 1 }], tb: T(180, 184, 'l = 0', { m: 17 }), c: ['halter', 290, 90, {}], c1: L(250, 90, 80, 0, { streep: 1 }), tc: T(290, 184, 'l = 1', { m: 17 }) }], S);
+/* ---------- Foto-elektrisch effect en golflengte van een deeltje ---------- */
+const KUIL = 'M0 0H70Q84 0 90 40T120 80H150Q174 80 180 40T200 0H300';
+/* Bal in een kuil: e = hoogte van de sprong; boven 80 gaat hij eruit. */
+const kuilbal = r => { const u = (klok.s * .45) % 1, uit = r.e > 80, x = uit && u > .35 ? 135 + (u - .35) * 230 : 135, y = uit ? (u < .35 ? 70 - 90 * u / .35 : -20 + (u > .5 ? 10 : 0)) : 70 - r.e * Math.max(0, sin(u * pi * 2)); return `<path d="${KUIL}V110H0z" fill="${GRIJS}" ${RAND}/><circle cx="${f(x)}" cy="${f(y)}" r="10" fill="${BLAUW}" ${RAND}/>`; };
+const munt = r => { const u = (klok.s * .5) % 1, x = u < .5 ? -70 + 128 * u / .5 : r.past ? 58 : 58 - 128 * (u - .5) / .5, y = r.past && u >= .5 ? 80 * (u - .5) : u >= .5 ? 60 * (u - .5) : 0; return r.past && u > .72 ? '' : `<circle cx="${f(x)}" cy="${f(y)}" r="${r.r}" fill="${GEEL}" ${RAND}/><text x="${f(x)}" y="${f(y + 5)}" text-anchor="middle" font-size="14" font-weight="700" fill="${INKT}">${r.t}</text>`; };
+const helling = r => { const u = (klok.s * .35) % 1, top = r.v, s = r.v >= r.h + 1 ? (u < .5 ? u * 2 : 1) : 1 - Math.abs(2 * u - 1), q = r.v >= r.h + 1 ? s : s * top / r.h, x = 40 + 170 * q, y = -r.h * q, door = r.v >= r.h + 1 && u > .5 ? (u - .5) * 120 : 0; return `<path d="M0 0H40L210 ${-r.h}H280V0z" fill="${GRIJS}" ${RAND}/><circle cx="${f(x + door - 4)}" cy="${f(y - 10)}" r="9" fill="${BLAUW}" ${RAND}/>`; };
+/* Rooster van draden onder hoek a met twee vlekken; samen vormen de hoeken een ring. */
+const korrels = r => Array.from({ length: Math.round(r.n) }, (_, i) => { const a = i * pi / r.n; return [0, pi].map(b => `<circle cx="${f(r.r * cos(a + b))}" cy="${f(r.r * sin(a + b))}" r="4" fill="${VAK}"/>`).join(''); }).join('') + `<circle r="7" fill="${VAK}"/>`;
+Object.assign(S.soorten, { kuilbal, munt, helling, korrels });
+film('qu-kuil', 'Een bal in een kuil. Een kleine schop is niet genoeg, een harde schop wel.', 190, {},
+  ['Een kleine schop. De bal valt steeds terug in de kuil.', { b: ['kuilbal', 30, 60, { e: 45 }], t: T(180, 34, 'te weinig energie') }],
+  ['Een harde schop. De bal komt eruit en rolt nog door.', { b: ['kuilbal', 30, 60, { e: 100 }], t: T(180, 24, 'genoeg energie') }], S);
+const AUT = { a: ['pad', 190, 40, { d: 'M0 0H100V120H0z', k: BLAUW }], g: ['pad', 192, 72, { d: 'M0 0V30', r: INKT, b: 6 }], o: ['pad', 215, 128, { d: 'M0 0H56V20H0z', k: WIT }] };
+film('qu-automaat', 'Munten van 50 cent rollen terug uit een automaat. Een munt van 2 euro past.', 190, AUT,
+  ['Een munt van 50 cent rolt terug. Hoeveel je er ook in gooit, de automaat telt ze niet op.', { m: ['munt', 130, 87, { r: 17, t: '50c' }] }],
+  ['Eén munt van 2 euro is genoeg. Meteen komt er iets uit.', { m: ['munt', 130, 87, { r: 19, t: '€2', past: 1 }], u: ['bol', 243, 138, { r: 7, k: GROEN }] }], S);
+film('qu-helling', 'Een bal rolt een helling op. Bij een lage helling haalt hij de top, bij een hoge keert hij om.', 190, {},
+  ['Een lage helling. De bal haalt de top.', { h: ['helling', 40, 170, { h: 40, v: 80 }], t: T(180, 30, 'lage remspanning') }],
+  ['Een hoge helling. De bal keert om. Precies hier tussenin lees je zijn energie af.', { h: ['helling', 40, 170, { h: 110, v: 80 }], t: T(150, 30, 'hoge remspanning') }], S);
+film('qu-impulsgolf', 'Een elektron met weinig impuls heeft een lange golf. Met veel impuls is de golf kort.', 190, {},
+  ['Langzaam elektron: kleine impuls, lange golf.', { e: ['bol', 60, 60, { r: 8, k: BLAUW }], p: P(74, 60, 50, 0), t: T(200, 65, 'kleine p'), g: K(40, 135, 280, (u, t) => 24 * sin(u * 12.6 - t * 2)) }],
+  ['Snel elektron: impuls 3 keer zo groot, golf 3 keer zo kort.', { e: ['bol', 60, 60, { r: 8, k: BLAUW }], p: P(74, 60, 150, 0), t: T(280, 65, 'grote p'), g: K(40, 135, 280, (u, t) => 24 * sin(u * 37.7 - t * 6)) }], S);
+film('qu-korrels', 'Eén korrel geeft twee vlekken naast het midden. Veel korrels onder alle hoeken geven samen een ring.', 200, {},
+  ['Eén korrel buigt de golf af naar twee plekken.', { k: ['korrels', 180, 95, { n: 1, r: 66 }], t: T(180, 190, '1 korrel') }],
+  ['Zes korrels, elk onder een andere hoek.', { k: ['korrels', 180, 95, { n: 6, r: 66 }], t: T(180, 190, '6 korrels') }],
+  ['Heel veel korrels: de vlekken vormen een ring.', { k: ['korrels', 180, 95, { n: 48, r: 66 }], t: T(180, 190, 'heel veel korrels') }], S);
+film('qu-detail', 'Een lange golf loopt over kleine bobbels heen. Een korte golf kan ze wel onderscheiden.', 190, { ...rij(7, i => ['b' + i, ['bol', 60 + i * 40, 160, { r: 12, k: GRIJS }]]) },
+  ['Zichtbaar licht: de golf is veel langer dan de bobbels. Je ziet ze niet apart.', { g: K(40, 80, 280, (u, t) => 34 * sin(u * 6.3 - t * 2)), t: T(180, 24, 'lange golf') }],
+  ['Elektronen: de golf is korter dan de bobbels. Nu zie je ze wel.', { g: K(40, 80, 280, (u, t) => 26 * sin(u * 82 - t * 7), { n: 200, d: 2 }), t: T(180, 24, 'korte golf') }], S);

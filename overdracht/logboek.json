@@ -14350,6 +14350,26 @@
     ]
   },
   {
+    "id": "quantum-foton-en-materiegolf",
+    "publicatiedatum": null,
+    "titel": "Quantummechanica: foto-elektrisch effect en golflengte van een deeltje",
+    "omschrijving": "Quantummechanica heeft twee nieuwe onderdelen. Maak met licht elektronen los uit een metaal en rem ze af. Schiet daarna elektronen door grafiet en zie ringen ontstaan. Beide met uitleg, oefenvragen en extra vragen in de oefentoets.",
+    "vak": "natuurkunde",
+    "lab": "natuurkunde/quantummechanicalab.html",
+    "onderdeel": null,
+    "url": null,
+    "type": "verbeterd",
+    "prs": [
+      2705
+    ],
+    "status": "concept",
+    "publicatiebewijs": null,
+    "bewijsbestanden": [
+      "natuurkunde/quantummechanicalab/fotoelektrisch.js",
+      "natuurkunde/quantummechanicalab/materiegolf.js"
+    ]
+  },
+  {
     "id": "elektriciteit-in-huis-nieuw",
     "publicatiedatum": null,
     "titel": "Nieuw: Elektriciteit in huis",

@@ -9,6 +9,60 @@ import { lopersAnimatie } from './hardlopers.js';
 import { schilAnimatie } from './bolschil.js';
 
 export const HULP = {
+  /* ---------- Foto-elektrisch effect ---------- */
+  'fe-los': {
+    snap: `<p>Een bal ligt in een kuil. Hij komt er niet vanzelf uit. Je moet hem een schop geven die hard genoeg is. Zo zit een elektron vast in het metaal. De diepte van de kuil is de <b>uittree-energie</b>.</p>
+<div data-uh-anim="qu-kuil"></div>`,
+    meer: `<p>Heinrich Hertz zag het effect in 1887, per ongeluk. Vonken sprongen makkelijker over als er ultraviolet licht op het metaal viel.</p>
+<p>Elk metaal heeft een eigen uittree-energie. Bij natrium is die klein. Daar is violet licht al genoeg. Bij platina heb je ver ultraviolet nodig.</p>`
+  },
+  'fe-drempel': {
+    snap: `<p>Een automaat neemt alleen munten van 2 euro. Gooi je er een munt van 50 cent in, dan rolt die er weer uit. Ook honderd losse munten van 50 cent helpen niet. De automaat telt ze niet op.</p>
+<p>Een elektron is net zo. Het neemt één foton tegelijk. Is dat te klein, dan gebeurt er niets.</p>
+<div data-uh-anim="qu-automaat"></div>`,
+    meer: `<p>Volgens het golfmodel zou zwak licht na een tijdje genoeg energie moeten brengen. Je zou dan moeten wachten. Dat zie je nooit: elektronen komen meteen los, of helemaal niet.</p>
+<p>Albert Einstein legde dit in 1905 uit met lichtpakketjes. Daar kreeg hij de Nobelprijs voor, niet voor de relativiteitstheorie.</p>`
+  },
+  'fe-rest': {
+    snap: `<p>Je hebt 5 euro. De toegang kost 3 euro. Je houdt 2 euro over. Zo rekent een elektron ook: energie van het foton, min de uittree-energie, is wat overblijft om te bewegen.</p>
+<p>Reken eerst de energie van het foton uit. In eV gaat dat snel: E = 1240/λ, met λ in nm. Voor 300 nm is dat 1240/300 = 4,13 eV.</p>`,
+    meer: `<p>Niet elk elektron krijgt 1,67 eV mee. Zit het dieper in het metaal, dan verliest het onderweg nog energie. Daarom gaat de formule over de <b>snelste</b> elektronen.</p>
+<p>De grafiek van Eₖ tegen f is een rechte lijn. De helling is h. Robert Millikan mat zo in 1916 de constante van Planck.</p>`
+  },
+  'fe-rem': {
+    snap: `<p>Rol een bal een helling op. Hoe harder je rolt, hoe hoger hij komt. Maak de helling steeds hoger, tot de snelste bal het net niet meer haalt. Dan weet je hoeveel energie hij had.</p>
+<p>De remspanning is die helling. Eén volt remt een elektron precies 1 eV af.</p>
+<div data-uh-anim="qu-helling"></div>`,
+    meer: `<p>De eenheid eV is hier handig: 1 eV = 1,602 × 10⁻¹⁹ J. Het is de energie die een elektron wint of verliest bij 1 volt.</p>
+<p>Zonnecellen en de beeldchip in een camera gebruiken een verwant effect. Daar komt het elektron niet uit het materiaal, maar kan het er wel vrij in bewegen.</p>`,
+    voorkennis: [{ stap: 'fe-rest', tekst: 'Wat blijft er over?', waarom: 'Daar staat hoe je de energie van het elektron berekent.' }]
+  },
+  /* ---------- Golflengte van een deeltje ---------- */
+  'mg-golf': {
+    snap: `<p>Impuls is massa keer snelheid. Veel impuls hoort bij een korte golf, weinig impuls bij een lange golf. Maak je de impuls 2 keer zo groot, dan wordt de golf 2 keer zo kort.</p>
+<div data-uh-anim="qu-impulsgolf"></div>`,
+    meer: `<p>Reken het na voor een elektron van 1,0 × 10⁶ m/s: p = 9,11 × 10⁻³¹ × 1,0 × 10⁶ = 9,1 × 10⁻²⁵ kg·m/s. Dan is λ = 6,63 × 10⁻³⁴ / 9,1 × 10⁻²⁵ = 7,3 × 10⁻¹⁰ m.</p>
+<p>Dat is ongeveer de afmeting van een paar atomen. Daarom merk je de golf pas als er iets op atoomschaal in de weg zit.</p>`
+  },
+  'mg-ring': {
+    snap: `<p>Kijk door een dun gordijn naar een straatlamp. Je ziet extra lichtvlekken naast de lamp. Dat komt doordat de draden een regelmatig rooster vormen. Atomen in grafiet vormen ook zo’n rooster, maar dan voor elektronen.</p>
+<p>Het grafiet bestaat uit heel veel kleine korrels, die alle kanten op liggen. Alle vlekken samen vormen een ring.</p>
+<div data-uh-anim="qu-korrels"></div>`,
+    meer: `<p>In 1927 zagen Clinton Davisson en Lester Germer dit bij nikkel. George Thomson zag het bij dunne folies. Zijn vader J.J. Thomson had laten zien dat het elektron een deeltje is. De zoon liet zien dat het ook een golf is.</p>`,
+    voorkennis: [{ stap: 'sp-stip', tekst: 'Van stip naar patroon', waarom: 'Daar zie je hoe losse stippen samen een patroon vormen.' }]
+  },
+  'mg-sneller': {
+    snap: `<p>Volg de pijlen: hogere spanning, meer snelheid, meer impuls, kortere golf, minder afbuiging, kleinere ringen.</p>
+<p>Pas op met de wortel. De energie wordt 4 keer zo groot als U 4 keer zo groot wordt. De snelheid wordt dan maar 2 keer zo groot, want in ½mv² staat een kwadraat.</p>`,
+    meer: `<p>Een kleine golflengte is nuttig. Met een golf kun je geen details zien die veel kleiner zijn dan de golflengte. Zichtbaar licht heeft een golflengte van 400 tot 700 nm. Elektronen halen 0,004 nm.</p>
+<p>Daarom ziet een <b>elektronenmicroscoop</b> veel kleinere dingen dan een gewone microscoop.</p>
+<div data-uh-anim="qu-detail"></div>`
+  },
+  'mg-zwaar': {
+    snap: `<p>Een zwaar ding heeft al bij een kleine snelheid veel impuls. Dan is λ = h/p extreem klein. Je ziet buiging alleen als de opening ongeveer zo groot is als de golflengte. Voor een voetbal bestaat zo’n kleine opening niet.</p>`,
+    meer: `<p>Voor een voetbal van 0,43 kg met 20 m/s is p = 8,6 kg·m/s. Dan is λ = 6,63 × 10⁻³⁴ / 8,6 = 7,7 × 10⁻³⁵ m. Dat is veel kleiner dan een atoomkern (10⁻¹⁵ m).</p>
+<p>Met grote moleculen lukt het nog wel. In 1999 zagen onderzoekers in Wenen interferentie bij bolvormige moleculen van 60 koolstofatomen.</p>`
+  },
   /* ---------- Dubbelespleetexperiment ---------- */
   'sp-stip': {
     snap: `<p>Vergelijk het met een dobbelsteen. Je weet niet wat de volgende worp wordt. Toch weet je zeker dat na 6000 worpen elk getal ongeveer 1000 keer is gevallen.</p>

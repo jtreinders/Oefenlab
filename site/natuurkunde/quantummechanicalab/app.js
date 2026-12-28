@@ -1,5 +1,7 @@
 import { element, knop } from './beeld.js';
 import { spleten } from './spleten.js';
+import { fotoelektrisch } from './fotoelektrisch.js';
+import { materiegolf } from './materiegolf.js';
 import { onbepaaldheid } from './onbepaaldheid.js';
 import { golfpakket } from './golfpakket.js';
 import { tunneling } from './tunneling.js';
@@ -12,7 +14,7 @@ import '../../gedeeld/uitleghulp.js';
 import { HULP } from './uitleghulp.js';
 
 const $ = id => document.getElementById(id);
-const makers = { spleten, onbepaaldheid, golfpakket, tunneling, put, orbitalen, quantumgetallen };
+const makers = { spleten, fotoelektrisch, materiegolf, onbepaaldheid, golfpakket, tunneling, put, orbitalen, quantumgetallen };
 const tabs = [...document.querySelectorAll('[role=tab]')];
 const onderdelen = Object.keys(makers);
 const vormen = ['vrij', 'uitleg', 'oefenen'];

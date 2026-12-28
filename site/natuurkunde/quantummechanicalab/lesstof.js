@@ -30,6 +30,58 @@ export const lesstof = {
         'De plaats op het scherm is y = L tan θ. Het verschil in weglengte hangt af van sin θ.', 'Bij een kleine hoek θ zijn tan θ en sin θ bijna gelijk.')
     ]
   },
+  fotoelektrisch: {
+    verdieping: 'De lijn in de grafiek is Eₖ = h·f − W. De helling is voor elk metaal gelijk aan de constante van Planck. Het snijpunt met de frequentie-as is de grensfrequentie W/h. De remspanning waarbij de stroom precies nul wordt, volgt uit e·U = Eₖ. In eV en V zijn de getallen dus gelijk.',
+    doel: 'Zoek uit wanneer licht elektronen losmaakt uit een metaal.',
+    hulp: 'Druk op Afspelen. Verander eerst alleen het aantal fotonen, daarna alleen de golflengte. Zet tot slot de remspanning aan.',
+    grenzen: 'Controleer in de syllabus van het examenjaar of het foto-elektrisch effect bij de examenstof hoort. De uittree-energieën zijn typische waarden uit OpenStax. Binas kan iets andere waarden geven, want ze hangen af van het oppervlak. In het beeld maakt elk foton met genoeg energie een elektron los. In het echt gebeurt dat maar bij een klein deel van de fotonen. De snelheden zijn sterk vertraagd. Niet elk elektron krijgt de maximale energie; de grafiek en de uitlezing gaan over de snelste. Contactspanning tussen de platen is weggelaten.',
+    stappen: [
+      ['Licht maakt elektronen los', 'Schijn met ultraviolet licht op een metaal. Er springen elektronen uit. Dat heet het foto-elektrisch effect. Elk elektron zit vast in het metaal. De energie die minstens nodig is om het los te maken, heet de uittree-energie W.', { metaal: 'natrium', nm: 300 }, 'fe-los'],
+      ['Meer licht helpt niet altijd', 'Neem rood licht op natrium. Er gebeurt niets, ook niet als je de lamp feller zet. Licht komt in pakketjes: fotonen. Eén foton geeft zijn energie aan één elektron. De energie van een foton is E = h·f = h·c/λ. Is die kleiner dan W, dan komt er niets los.', { metaal: 'natrium', nm: 650, sterkte: 6 }, 'fe-drempel'],
+      ['Wat blijft er over?', 'Heeft het foton meer energie dan nodig is, dan houdt het elektron de rest als kinetische energie: Eₖ = h·f − W. Bij natrium is W = 2,46 eV. Een foton van 300 nm heeft 4,13 eV. Het snelste elektron krijgt dus 4,13 − 2,46 = 1,67 eV.', { metaal: 'natrium', nm: 300 }, 'fe-rest'],
+      ['Meten met een remspanning', 'Zet een spanning tussen de platen die de elektronen afremt. Bij een bepaalde spanning haalt zelfs het snelste elektron de overkant niet meer. Dan is de stroom nul. Is die spanning 1,67 V, dan was Eₖ gelijk aan 1,67 eV.', { metaal: 'natrium', nm: 300, rem: 1.8 }, 'fe-rem']
+    ],
+    vragen: [
+      kies('Voorspel', 'Rood licht maakt geen elektronen los uit zink. Je zet de lamp 10 keer zo fel. Wat gebeurt er?',
+        ['Er komen nog steeds geen elektronen los', 'Er komen 10 keer zoveel elektronen los', 'Er komen na een tijdje elektronen los'], 0, 'Eén elektron krijgt de energie van één foton.', 'Er komen meer fotonen, maar elk foton heeft nog steeds te weinig energie.'),
+      kies('Vergelijk', 'Je beschijnt één metaal met violet licht en met ultraviolet licht. Beide maken elektronen los. Bij welk licht zijn de snelste elektronen sneller?',
+        ['Violet', 'Ultraviolet', 'Even snel'], 1, 'Welk foton heeft de meeste energie?', 'Ultraviolet heeft een kleinere golflengte, dus meer energie per foton. De uittree-energie is gelijk.'),
+      kies('Verklaar', 'Bij dezelfde golflengte zet je de lamp feller. Er komen al elektronen los. Wat verandert er?',
+        ['Er komen meer elektronen los, met dezelfde maximale energie', 'Er komen evenveel elektronen los, met meer energie', 'Er verandert niets'], 0, 'Feller licht betekent meer fotonen per seconde.', 'Het aantal fotonen bepaalt het aantal elektronen. De energie per foton bepaalt de energie per elektron.'),
+      kies('Lees een grafiek', 'De grafiek toont twee metalen, A en B. Voor welk metaal is de uittree-energie het grootst?',
+        ['Metaal A', 'Metaal B', 'Dat kun je niet zien'], 1, 'Kijk bij welke frequentie elke lijn begint.', 'De lijn van B begint bij een hogere frequentie. Er is dus meer energie nodig: W = h·f op dat punt.'),
+      reken('Een foton heeft een energie van 5,2 eV. De uittree-energie van een metaal is 4,3 eV. Bereken de energie van het snelste elektron.', .9, 'eV', 'Trek de uittree-energie af van de energie van het foton.', '5,2 − 4,3 = 0,9 eV.'),
+      kies('Modelgrens', 'Welk verschijnsel kun je alleen verklaren als licht uit fotonen bestaat?',
+        ['Onder een bepaalde frequentie komt er niets los, hoe fel het licht ook is', 'Licht buigt om een smalle spleet heen', 'Twee lichtgolven kunnen elkaar uitdoven'], 0,
+        'Buiging en uitdoving passen bij golven.', 'Een golf zou genoeg energie kunnen opbouwen als je lang wacht. Dat gebeurt niet.')
+    ]
+  },
+  materiegolf: {
+    verdieping: 'Uit e·U = ½mv² en p = mv volgt p = √(2meU). Met λ = h/p wordt dat λ = h/√(2meU). Bij elektronen is λ ≈ 1,226 nm/√U, met U in volt. In grafiet kaatsen de golven op lagen atomen. Ze versterken elkaar als 2d·sin θ = λ. De bundel buigt dan over een hoek 2θ.',
+    doel: 'Ontdek dat deeltjes een golflengte hebben, en waar die van afhangt.',
+    hulp: 'Druk op Afspelen en bouw het patroon op uit losse stippen. Verander daarna de spanning. Kies tot slot een proton.',
+    grenzen: 'De golflengte is niet-relativistisch berekend. Bij 10 kV is de fout ongeveer 0,5 %. De ringen ontstaan doordat het grafiet uit heel veel kleine kristallen bestaat, die alle kanten op liggen. Hoe helder elke ring is en hoe breed, is een schets. Alleen de eerste orde van twee lagen is getekend. Het proton is een gedachte-experiment: in het echt komt een proton met deze energie niet goed door het grafiet.',
+    stappen: [
+      ['Deeltjes met een golflengte', 'Licht gedraagt zich soms als deeltje. Louis de Broglie bedacht in 1924 het omgekeerde: een deeltje gedraagt zich soms als golf. Bij elk deeltje hoort een golflengte: λ = h/p, met p = m·v. Hoe groter de massa of de snelheid, hoe kleiner de golflengte.', { n: 60 }, 'mg-golf'],
+      ['Het bewijs: ringen', 'Schiet elektronen door heel dun grafiet. De lagen atomen werken als een tralie. Op het scherm verschijnen ringen. Zo’n patroon ontstaat alleen bij golven. Toch komt elk elektron als één stip aan.', { n: 2500 }, 'mg-ring'],
+      ['Sneller geeft kleinere ringen', 'Een hogere spanning geeft de elektronen meer snelheid. De impuls wordt groter en de golflengte kleiner. Een kleinere golflengte buigt minder af. De ringen krimpen. Wordt U 4 keer zo groot, dan wordt λ 2 keer zo klein.', { U: 9000, n: 2500 }, 'mg-sneller'],
+      ['Waarom merk je er niets van?', 'Een proton is 1836 keer zo zwaar als een elektron. Bij dezelfde spanning is zijn golflengte 43 keer zo klein. De ringen vallen dan bijna samen met de middenvlek. Een voetbal heeft een golflengte van ongeveer 10⁻³⁴ m. Daar bestaat geen tralie voor.', { deeltje: 'proton', n: 2500 }, 'mg-zwaar']
+    ],
+    vragen: [
+      kies('Voorspel', 'Je verhoogt de versnelspanning. Wat gebeurt er met de ringen op het scherm?',
+        ['Ze worden kleiner', 'Ze worden groter', 'Ze blijven even groot'], 0, 'Een hogere spanning geeft een grotere impuls. Wat doet λ = h/p dan?', 'De golflengte wordt kleiner. De golven buigen minder af.'),
+      kies('Vergelijk', 'Een elektron en een proton hebben dezelfde snelheid. Welk deeltje heeft de grootste golflengte?',
+        ['Het proton', 'Het elektron', 'Ze zijn gelijk'], 1, 'λ = h/(m·v).', 'De massa van het elektron is veel kleiner. De impuls is dan ook kleiner en de golflengte groter.'),
+      kies('Verklaar', 'De elektronen gaan één voor één door het grafiet. Wat zie je na heel veel elektronen?',
+        ['Losse stippen zonder patroon', 'Ringen, opgebouwd uit losse stippen', 'Eén stip in het midden'], 1, 'Denk aan het dubbelespleetexperiment.', 'Elk elektron geeft één stip. De golf bepaalt waar de kans groot is.'),
+      kies('Lees een grafiek', 'De grafiek toont λ tegen de versnelspanning. Je gaat van 1000 V naar 4000 V. Wat gebeurt er met λ?',
+        ['λ wordt 4 keer zo klein', 'λ wordt 2 keer zo klein', 'λ wordt 2 keer zo groot'], 1, 'Lees λ af bij beide spanningen.', 'λ gaat van 38,8 pm naar 19,4 pm. λ is omgekeerd evenredig met √U.'),
+      reken('Een elektron heeft een impuls van 3,3 × 10⁻²⁴ kg·m/s. Bereken de golflengte. Gebruik h = 6,6 × 10⁻³⁴ J·s.', .2, 'nm', 'λ = h/p. Reken daarna om van m naar nm.', '6,6 × 10⁻³⁴ / 3,3 × 10⁻²⁴ = 2,0 × 10⁻¹⁰ m = 0,20 nm.', .004),
+      kies('Modelgrens', 'Waarom zie je geen buiging als je een voetbal door een deur schiet?',
+        ['Een voetbal heeft geen golflengte', 'De golflengte is onvoorstelbaar veel kleiner dan de deur', 'Een voetbal gaat te langzaam'], 1,
+        'Buiging zie je alleen als de opening ongeveer zo groot is als de golflengte.', 'De golflengte is ongeveer 10⁻³⁴ m. Elke opening is daarbij vergeleken reusachtig.')
+    ]
+  },
   onbepaaldheid: {
     verdieping: 'De spreidingen zijn standaardafwijkingen. Voor elke golf in de tijd geldt Δt·Δf ≥ 1/(4π). Voor elke golf in de ruimte geldt hetzelfde voor Δx en de spreiding in 1/λ. Met p = h/λ volgt Δx·Δp ≥ h/(4π). Een Gaussische golf haalt precies de kleinste waarde. Andere vormen zitten erboven.',
     doel: 'Ontdek waarom een golf niet tegelijk een scherpe plaats en een scherpe golflengte heeft.',
@@ -216,6 +268,16 @@ export function oefenvragen(onderdeel, vervolg) {
       const L = [1, 1.5, 3][i];
       return reken(`Bereken Δy bij λ = 600 nm, L = ${format(L)} m en d = 0,60 mm. Gebruik Δy ≈ λL/d (dat mag bij kleine hoeken).`,
         L, 'mm', vragen[4].hint, `λL/d = ${format(L)} mm.`);
+    },
+    fotoelektrisch() {
+      const [E, W, k] = [[4.1, 2.5, 1.6], [6.2, 4.7, 1.5], [7, 4.3, 2.7]][i];
+      return reken(`Een foton heeft een energie van ${format(E.toFixed(1))} eV. De uittree-energie is ${format(W.toFixed(1))} eV. Bereken de energie van het snelste elektron.`,
+        k, 'eV', vragen[4].hint, `${format(E.toFixed(1))} − ${format(W.toFixed(1))} = ${format(k.toFixed(1))} eV.`);
+    },
+    materiegolf() {
+      const [p, golf] = [['1,1', .6], ['6,6', .1], ['2,2', .3]][i];
+      return reken(`Een elektron heeft een impuls van ${p} × 10⁻²⁴ kg·m/s. Bereken de golflengte. Gebruik h = 6,6 × 10⁻³⁴ J·s.`,
+        golf, 'nm', vragen[4].hint, `6,6 × 10⁻³⁴ / ${p} × 10⁻²⁴ = ${format(golf)} × 10⁻⁹ m = ${format(golf)} nm.`, .004);
     },
     onbepaaldheid() {
       const [dx, dp] = [['0,10', 5.28], ['0,25', 2.11], ['0,50', 1.06]][i];
