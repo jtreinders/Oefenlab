@@ -1,0 +1,88 @@
+<!doctype html>
+<html lang="nl">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Compound-stoommachine: twee keer werken | Oefenlab</title>
+  <meta name="description" content="Laat stoom na elkaar werken in een hogedruk- en een lagedrukcilinder. Vergelijk druk, arbeid en temperatuurwisseling.">
+  <link rel="canonical" href="https://jtreinders.nl/techniek/stoomlab/compound.html">
+  <link rel="stylesheet" href="../../gedeeld/oefenlab.css">
+  <link rel="stylesheet" href="../../gedeeld/lab.css">
+  <link rel="stylesheet" href="../machines/stijl.css">
+  <link rel="stylesheet" href="../oefenen/oefenen.css">
+  <link rel="stylesheet" href="praktijkbeelden.css">
+</head>
+<body data-vak="techniek" data-lab="compoundmachine">
+  <main class="wrap">
+    <header class="top">
+      <h1 class="logo">Compound-stoommachine <small>Stoom en warmte</small></h1>
+      <nav class="tabs" role="tablist" aria-label="Werkvorm">
+        <button id="tab-vrij" type="button" role="tab" data-tab="vrij" aria-controls="work" aria-selected="true">Vrij proberen</button>
+        <button id="tab-uitleg" type="button" role="tab" data-tab="uitleg" aria-controls="work" aria-selected="false">Uitleg</button>
+        <button id="tab-oefen" type="button" role="tab" data-tab="oefen" aria-controls="work" aria-selected="false">Oefenen</button>
+      </nav>
+    </header>
+    <div class="machine-selector">
+      <label for="module">Onderdeel<select id="module"></select></label>
+      <label for="level">Niveau voor oefenen<select id="level" aria-describedby="level-help"></select></label>
+      <span class="small" id="level-help">Basis · vmbo en mbo 2–3. Gevorderd · mbo 4 en havo/vwo. Verdieping · hbo.</span>
+    </div>
+    <div class="layout">
+      <div id="work" class="left machine-work" role="tabpanel" aria-labelledby="tab-vrij"></div>
+      <section class="viewer-card" aria-labelledby="module-title">
+        <div class="machine-heading">
+          <h2 id="module-title">Compound-stoommachine</h2>
+          <p id="machine-summary" class="small">Laat stoom na elkaar werken in een hogedruk- en een lagedrukcilinder. Vergelijk druk, arbeid en temperatuurwisseling.</p>
+        </div>
+        <div class="machine-visual">
+          <svg id="machine" viewBox="0 0 640 362" role="img" aria-label="Compound-stoommachine"></svg>
+          <p id="machine-snapshot" class="machine-snapshot" hidden></p>
+        </div>
+        <div id="machine-controls" class="vbar machine-controls">
+          <button type="button" id="play" class="chipbtn">Pauzeer</button>
+          <button type="button" id="slow" class="chipbtn" aria-pressed="false">Vertraag</button>
+          <button type="button" id="step" class="chipbtn">Stap</button>
+          <button type="button" id="reset" class="chipbtn">Reset</button>
+          <button type="button" id="labels" class="chipbtn" aria-pressed="true">Labels</button>
+          <button type="button" id="flow" class="chipbtn" aria-pressed="true">Stroming</button>
+          <button type="button" id="zoom" class="chipbtn" aria-pressed="false">Inzoomen</button>
+        </div>
+        <label class="machine-overlay" for="overlay">Beeldweergave<select id="overlay"></select></label>
+        <div class="legend machine-legend"><span>Rood is hete stoom met hoge druk. Blauw is koelere stoom met lage druk.</span></div>
+        <div class="machine-measure">
+          <h3>Meetwaarden</h3>
+          <dl id="meting"></dl>
+        </div>
+      </section>
+    </div>
+    <p><a href="index.html">Naar Stoom en warmte</a> · <a href="../turbinelab/index.html">Naar Turbines en centrales</a></p>
+    <details class="card uitklap praktijkbeelden">
+      <summary>Een compoundmachine in het echt</summary>
+      <div class="praktijkpaar">
+        <figure>
+          <img src="beelden/compoundmachine-doorsnede.webp" width="960" height="640" loading="lazy" alt="Opengewerkte scheepsstoommachine met drie zwarte cilinders naast elkaar. Ze worden van links naar rechts groter.">
+          <figcaption>Een opengewerkte scheepsmachine. Hier staan de cilinders rechtop en werkt de stoom in meer dan twee stappen. Van links naar rechts worden de cilinders groter. De zuigers drijven onderaan één krukas aan.
+            <a href="https://commons.wikimedia.org/wiki/File:Compound_steam_engine_in_Deutsches_Museum.jpg">Olivier Cleynen, Wikimedia Commons</a> · <a href="https://creativecommons.org/licenses/by-sa/3.0/">CC BY-SA 3.0</a>.
+          </figcaption>
+        </figure>
+      </div>
+    </details>
+    <details class="card machine-docent"><summary>Voor de docent: model en bronnen</summary>
+      <p><b>Doelgroep.</b> Mbo werktuigbouw en energietechniek, en verdieping bij natuurkunde over druk, arbeid en warmte.</p>
+      <p><b>Model.</b> Twee dubbelwerkende cilinders met zuigerschuiven, slag 150 mm. De kleine zuiger is 100 mm in doorsnede. Uitzetten en samenpersen volgen p · V = constant, net als bij de gewone stoommachine in dit onderdeel. De lagedrukcilinder heeft een vaste vulling van 50%.</p>
+      <p><b>Receiver.</b> De druk in de receiver is constant. Hij volgt uit de stoombalans: de grote cilinder neemt evenveel stoom op als de kleine loslaat. In een echte machine schommelt die druk. De temperaturen horen bij verzadigde stoom. Bij een kleine vulling, een lage keteldruk en uitlaat naar buiten kan de arbeid van de grote cilinder negatief worden. De stoom is dan al te ver uitgezet en remt de zuiger.</p>
+      <p><b>Niet in het model.</b> Condensatie op de wand, lekkage en wrijving. Het voordeel van een kleinere temperatuurwisseling is dus wel te zien, maar zit niet in het vermogen.</p>
+      <p><b>Bronnen.</b> Stoomtemperaturen: afgeronde waarden uit de stoomtabel, zie Stoom en warmte. Opbouw: <a href="https://commons.wikimedia.org/wiki/File:Cross_compound_steam_engine,_diagram_(New_Catechism_of_the_Steam_Engine,_1904).jpg">New Catechism of the Steam Engine (1904), cross compound</a>.</p>
+    </details>
+  </main>
+  <script type="module">
+    import {start} from '../machines/app.js';
+    import {lessen} from './compoundlessen.js';
+    import {hulpknoppen} from '../mechanismenlab/uitlegknoppen.js';
+    import {HULP} from './compoundhulp.js';
+    hulpknoppen(lessen,HULP);
+    start(lessen);
+  </script>
+  <script src="../../terug.js" defer></script>
+</body>
+</html>
