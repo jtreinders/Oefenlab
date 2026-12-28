@@ -14506,5 +14506,26 @@
       "natuurkunde/tactieklab/uitleghulp.js",
       "biologie/trainingslab/uitleghulp.js"
     ]
+  },
+  {
+    "id": "hulpknoppen-wiskunde-ronde-16",
+    "publicatiedatum": null,
+    "titel": "Hulpknoppen in Gelijkvormigheid, Sinus, cosinus, tangens en Periodieke functies",
+    "omschrijving": "In Gelijkvormigheid, Sinus, cosinus, tangens en Periodieke functies en machten staat onder lastige uitlegstappen nu de knop Ik snap het nog niet. Je krijgt dan een ander voorbeeld met een animatie, zoals een reuzenrad dat een golf tekent, een zandloper die omdraait of een ladder van 1 meter.",
+    "vak": "wiskunde",
+    "lab": null,
+    "onderdeel": "Uitleg in drie labs",
+    "url": null,
+    "type": "verbeterd",
+    "prs": [
+      2634
+    ],
+    "status": "concept",
+    "publicatiebewijs": null,
+    "bewijsbestanden": [
+      "wiskunde/verbandenlab.html",
+      "wiskunde/gelijkvormigheidslab.html",
+      "wiskunde/goniometrielab.html"
+    ]
   }
 ]
