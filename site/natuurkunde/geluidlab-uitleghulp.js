@@ -1,5 +1,6 @@
 /* Hulpteksten bij Uitleg van Geluid (gedeeld/uitleghulp.js, regels: LABSTIJL.md §7a). De stappen staan in WALK in geluidlab.html.
    Spaarzaam: alleen bij een echt struikelpunt. De getallen in de voorbeelden komen niet in Oefenen voor. */
+import './geluidlab-hulpbeelden.js';
 import { maak, zet, INKT, VAK, BLAUW, GRIJS, f, rij, getal } from './hulpbeeld.js';
 
 /* De wave in een stadion. p = waar de golf is (nummer van de stoel). */
@@ -37,24 +38,29 @@ export const HULP = {
   },
   snelheid: {
     snap: `<p>In water legt geluid elke seconde 1480 m af. Na 3 seconden is dat drie keer zo ver. Zoek je de tijd? Kijk dan hoe vaak 1480 m in de afstand past.</p>
-<p class="uh-som">s = 1480 · 3 = 4440 m</p><p class="uh-som">t = 7400 / 1480 = 5 s</p>`,
+<p class="uh-som">s = 1480 · 3 = 4440 m</p><p class="uh-som">t = 7400 / 1480 = 5 s</p>
+<div data-uh-anim="ge-water"></div>`,
     meer: `<p>IJzer is veel zwaarder dan lucht. Toch gaat geluid er veel <b>sneller</b> doorheen. Hoe kan dat?</p>
-<p>In ijzer zitten de deeltjes stevig aan elkaar vast. Een duw komt daardoor meteen bij de buur aan. In lucht moet een deeltje eerst een stukje vliegen voordat het een ander deeltje raakt.</p>`
+<p>In ijzer zitten de deeltjes stevig aan elkaar vast. Een duw komt daardoor meteen bij de buur aan. In lucht moet een deeltje eerst een stukje vliegen voordat het een ander deeltje raakt.</p>
+<div data-uh-anim="ge-ijzer"></div>`
   },
   oor: {
-    snap: `<p>Zoveel namen! Verdeel ze in drie groepen:</p><ul><li><b>Opvangen:</b> oorschelp en gehoorgang.</li><li><b>Doorgeven:</b> trommelvlies en gehoorbeentjes. Zij trillen mee.</li><li><b>Vertalen:</b> het slakkenhuis. Daar wordt de trilling een signaal.</li></ul><p>De gehoorzenuw brengt dat signaal naar je hersenen. Kijk in het beeld mee van buiten naar binnen.</p>`
+    snap: `<p>Zoveel namen! Verdeel ze in drie groepen:</p><ul><li><b>Opvangen:</b> oorschelp en gehoorgang.</li><li><b>Doorgeven:</b> trommelvlies en gehoorbeentjes. Zij trillen mee.</li><li><b>Vertalen:</b> het slakkenhuis. Daar wordt de trilling een signaal.</li></ul><p>De gehoorzenuw brengt dat signaal naar je hersenen. Kijk in het beeld mee van buiten naar binnen.</p>
+<div data-uh-anim="ge-groepen"></div>`
   },
   frequentie: { geen: 'één duidelijke regel; het verschil met hard en zacht staat bij de amplitude' },
   trillingstijd: {
     snap: `<p>Het gaat vaak mis bij <b>ms</b>. De formule wil <b>seconden</b>. Stel: één trilling is 5 hokjes en elk hokje is 10 ms.</p>
-<ol><li>T = 5 · 10 = 50 ms</li><li>Deel door 1000: T = 0,05 s</li><li>f = 1 / 0,05 = 20 Hz</li></ol><p>Klopt dat? Een trilling duurt 0,05 s. Daarvan passen er 20 in één seconde. Ja dus.</p>`
+<ol><li>T = 5 · 10 = 50 ms</li><li>Deel door 1000: T = 0,05 s</li><li>f = 1 / 0,05 = 20 Hz</li></ol><p>Klopt dat? Een trilling duurt 0,05 s. Daarvan passen er 20 in één seconde. Ja dus.</p>
+<div data-uh-anim="ge-hokjes"></div>`
   },
   amplitude: {
     snap: `<p>Een <b>hoge</b> toon en een <b>harde</b> toon zijn niet hetzelfde. Denk aan een piano. Sla je dezelfde toets harder aan, dan wordt de toon harder. Neem je een andere toets, dan wordt de toon hoger of lager.</p><div data-uh-anim="ge-knop"></div>`
   },
   echo: {
     snap: `<p>De tijd die je meet, hoort bij de weg <b>heen én terug</b>. Stel: een muur staat op 102 m.</p><ol><li>Heen en terug: 2 · 102 = 204 m</li><li>Tijd: 204 / 340 = 0,6 s</li></ol>
-<p>Weet je juist de tijd? Reken dan eerst de hele weg uit. Deel daarna door 2, want de muur staat op de helft.</p>`
+<p>Weet je juist de tijd? Reken dan eerst de hele weg uit. Deel daarna door 2, want de muur staat op de helft.</p>
+<div data-uh-anim="ge-heenterug"></div>`
   },
   decibel: {
     snap: `<p>Dit voelt vreemd: twee stofzuigers van 70 dB zijn samen <b>niet</b> 140 dB. Je mag decibels niet zomaar optellen. Elke keer dat het aantal bronnen <b>verdubbelt</b>, komt er 3 dB bij.</p><div data-uh-anim="ge-verdubbel"></div>`

@@ -1,0 +1,22 @@
+/* Animaties onder de hulpknoppen van Veren en krachtmeters (LABSTIJL.md §7a). De teksten staan in veren-uitleghulp.js, de bouwstenen in hulpbouw.js. */
+import { film, rij, T, P, L, RAND, INKT, VAK, BLAUW, GRIJS, WIT, f } from '../hulpbouw.js';
+const schaal = r => `<path d="M-30 -80H30V80H-30z" fill="${WIT}" ${RAND}/>${[0, 1, 2, 3, 4].map(i => `<path d="M-30 ${-60 + i * 30}h${i % 4 ? 18 : 34}" stroke="${INKT}" stroke-width="${i % 4 ? 2 : 3}"/>`).join('')}<text x="7" y="-54" font-size="16" font-weight="700" fill="${INKT}">20</text><text x="7" y="66" font-size="16" font-weight="700" fill="${INKT}">40</text>`;
+const S = { soorten: { schaal } };
+film('vk-vakjes', 'Tussen 20 en 40 zitten vier vakjes. Elk vakje is 5 newton.', 205, { s: ['schaal', 110, 100, {}] },
+  ['Er staat 20 en 40 op de schaal. Het verschil is 40 − 20 = 20 N.', { p: P(170, 42, 0, 114), t: T(184, 104, '20 N', { a: 'start', m: 20 }) }],
+  ['Tel de vakjes ertussen, niet de streepjes. Het zijn er 4.', { ...rij(4, i => ['v' + i, ['blok', 88, 55 + i * 30, { b: 14, h: 26, k: i % 2 ? BLAUW : VAK, rond: 1 }]]), ...rij(4, i => ['n' + i, T(170, 61 + i * 30, String(i + 1), { m: 18 })]) }],
+  ['Eén vakje is 20 : 4 = 5 N.', { ...rij(4, i => ['v' + i, ['blok', 88, 55 + i * 30, { b: 14, h: 26, k: i % 2 ? BLAUW : VAK, rond: 1 }]]), ...rij(4, i => ['n' + i, T(176, 61 + i * 30, '5 N', { m: 18 })]), t: T(230, 106, '20 : 4 = 5 N', { a: 'start', m: 18 }) }], S);
+const lat = (m, w) => ({ l: ['blok', 180, 50, { b: 300, h: 26, k: WIT, rond: 1 }], u: ['blok', 30 + m * 150, 50, { b: m * 300, h: 26, k: VAK, rond: 1 }], a: T(180, 26, '1 meter', { m: 16 }), t: T(180, 110, w, { m: 21 }) });
+film('vk-deel', 'Een veer van 80 newton per meter. Bij een tiende meter hoort 8 newton, bij een twintigste 4 newton.', 190, {},
+  ['80 newton per meter. Zou je hem 1 m uitrekken, dan kost dat 80 N.', lat(1, '1 m: 80 N')],
+  ['Niemand rekt zo ver. Bij 0,1 m hoort een tiende deel: 8 N.', lat(.1, '0,1 m: 8 N')],
+  ['5 cm is 0,05 m. Daar hoort 4 N bij.', lat(.05, '0,05 m: 4 N')],
+  ['Vul je 5 in, dan reken je met 5 meter! Dan vind je 400 N, honderd keer te veel.', { ...lat(1, '5 m: 400 N'), a: T(180, 26, '5 meter', { m: 16 }), x: ['oordeel', 180, 150, { ja: 0 }] }], S);
+film('vk-fout', 'Een afleesfout van 1 newton op 5 newton is een groot deel. Op 50 newton is het maar een klein deel.', 200, {},
+  ['Je leest 5 N af, maar je zit er 1 N naast.', { a: ['blok', 45, 60, { b: 30, h: 34, k: BLAUW, rond: 0 }], n: T(45, 34, '5 N', { m: 17 }), f: ['blok', 57, 60, { b: 6, h: 34, k: VAK, rond: 0 }], t: T(90, 66, 'fout: 1 van de 5 = 20%', { a: 'start', m: 17 }) }],
+  ['Je leest 50 N af en zit er weer 1 N naast. Nu is de fout maar een klein deel.', { a: ['blok', 45, 60, { b: 30, h: 34, k: BLAUW, rond: 0 }], n: T(45, 34, '5 N', { m: 17 }), f: ['blok', 57, 60, { b: 6, h: 34, k: VAK, rond: 0 }], t: T(90, 66, 'fout: 1 van de 5 = 20%', { a: 'start', m: 17 }), b: ['blok', 180, 120, { b: 300, h: 34, k: BLAUW, rond: 0, t: '50 N', m: 17 }], g: ['blok', 327, 120, { b: 6, h: 34, k: VAK, rond: 0 }], u: T(180, 170, 'fout: 1 van de 50 = 2%', { m: 17 }) }], S);
+const as = (ty, tx) => ({ ax: P(110, 170, 190, 0, { k: INKT }), ay: P(110, 170, 0, -140, { k: INKT }), ty: T(118, 36, ty, { a: 'start', m: 16 }), tx: T(304, 190, tx, { a: 'end', m: 16 }) });
+film('vk-assen', 'Dezelfde twee veren in twee grafieken. Staat uitrekking verticaal, dan is de slappe steil. Staat kracht verticaal, dan is de stugge steil.', 205, {},
+  ['Uitrekking verticaal. De slappe veer is steil, want er komt veel uitrekking bij.', { ...as('uitrekking', 'kracht'), a: L(110, 170, 70, -120, { d: 5, k: VAK }), b: L(110, 170, 150, -40, { d: 5, k: '#2b6cb0' }), ta: T(190, 60, 'slap', { a: 'start', m: 18 }), tb: T(268, 128, 'stug', { a: 'start', m: 18 }) }],
+  ['Draai de assen om: kracht verticaal. Nu is de stugge veer steil, want er is veel kracht nodig.', { ...as('kracht', 'uitrekking'), a: L(110, 170, 150, -40, { d: 5, k: VAK }), b: L(110, 170, 70, -120, { d: 5, k: '#2b6cb0' }), ta: T(268, 128, 'slap', { a: 'start', m: 18 }), tb: T(190, 60, 'stug', { a: 'start', m: 18 }) }],
+  ['Het zijn dezelfde veren. Kijk dus altijd eerst wat er op de assen staat.', { ...as('kracht', 'uitrekking'), a: L(110, 170, 150, -40, { d: 5, k: VAK }), b: L(110, 170, 70, -120, { d: 5, k: '#2b6cb0' }), ta: T(268, 128, 'slap', { a: 'start', m: 18 }), tb: T(190, 60, 'stug', { a: 'start', m: 18 }), o: ['bol', 142, 30, { r: 27, k: 'none' }] }], S);
