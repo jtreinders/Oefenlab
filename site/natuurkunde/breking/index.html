@@ -1,0 +1,107 @@
+<!DOCTYPE html>
+<html lang="nl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Breking | Oefenlab</title>
+<link rel="canonical" href="https://jtreinders.nl/natuurkunde/breking/index.html">
+<meta name="description" content="Laat een lichtstraal breken in water, glas en diamant. Ontdek totale terugkaatsing, de glasvezel en de kleuren van een prisma, en reken met Snellius.">
+<link rel="stylesheet" href="../../gedeeld/oefenlab.css">
+<link rel="stylesheet" href="../../gedeeld/lab.css">
+<link rel="stylesheet" href="../../gedeeld/stappenlab.css">
+<link rel="icon" href="data:,">
+<script src="../../gedeeld/vraag-in-beeld.js"></script>
+<script src="../../gedeeld/onderwijsvisie.js" defer></script>
+</head>
+<body data-vak="natuurkunde">
+<div class="wrap">
+  <header class="top">
+    <div style="min-width:0"><h1 class="logo">Breking <small>licht dat van richting verandert</small></h1><oefenlab-visie></oefenlab-visie></div>
+    <span class="score" id="score" aria-live="polite"></span>
+    <div class="nivwrap"><span>niveau</span><div class="seg" id="niv" role="group" aria-label="Niveau"></div></div>
+    <nav class="tabs" role="tablist" aria-label="Werkvorm">
+      <button type="button" role="tab" data-tab="vrij" aria-selected="true">Vrij proberen</button>
+      <button type="button" role="tab" data-tab="uitleg" aria-selected="false">Uitleg</button>
+      <button type="button" role="tab" data-tab="oefen" aria-selected="false">Oefenen</button>
+    </nav>
+    <a class="leren-link" href="../../leren/index.html?lab=breking">Zo leer je dit</a>
+  </header>
+
+  <div class="layout">
+    <main class="left" id="left"></main>
+    <aside class="viewer-card" aria-label="Beeld">
+      <div class="stage" id="stage"><svg id="beeld" viewBox="0 0 480 330" role="img" aria-label="Een lichtstraal breekt bij het oppervlak van glas"></svg></div>
+      <div class="vbar"><button type="button" class="chipbtn" id="pauze" aria-pressed="false">Pauzeren</button></div>
+      <div class="legend plegend" id="legenda"></div>
+      <div class="caption" id="caption" aria-live="polite"></div>
+    </aside>
+  </div>
+
+  <details class="card docent uitklap">
+    <summary>Voor de docent: model en bronnen</summary>
+    <p><b>Leerstof.</b> Natuurkunde en NaSk1. Bij vmbo: normaal, hoek van inval, breken naar de normaal toe of ervan af, totale terugkaatsing, schijnbare plaats en kleurschifting, zonder rekenen. Bij havo/vwo ook: brekingsindex, wet van Snellius en grenshoek. Dat past bij klas 3. Kijk in je eigen programma welke onderdelen je nodig hebt.</p>
+    <p><b>Model.</b> Vlakke, gladde grensvlakken en geel licht. Brekingsindex: water 1,33, perspex 1,49, glas 1,52, diamant 2,42 en lucht 1,00. De sterkte van de teruggekaatste straal volgt uit de formules van Fresnel, met een ondergrens zodat hij zichtbaar blijft.</p>
+    <p><b>Beeld.</b> De streepjes in een straal gaan in een stof n keer zo langzaam als in lucht. In het prisma loopt n van 1,50 (rood) tot 1,60 (violet). Bij gewoon glas is dat verschil kleiner; de waaier is dus breder getekend. De golflengte bij <i>Waarom breekt licht?</i> is sterk vergroot.</p>
+    <p><b>Nakijken.</b> Antwoorden mogen 2 % afwijken. Afgeronde antwoorden vanaf twee cijfers zijn ook goed.</p>
+  </details>
+</div>
+
+
+
+<!-- over-dit-onderdeel: gemaakt door tools/over_onderdeel.py -->
+<details class="over-onderdeel" style="max-width:68ch;margin:32px auto 16px;padding:0 16px;font-size:15px;line-height:1.5;color:#4a5568">
+<summary style="cursor:pointer;padding:12px 0">Over dit onderdeel</summary>
+<p>Breking van licht: normaal, hoek van inval, hoek van breking, naar de normaal toe en van de normaal af, brekingsindex, wet van Snellius, grenshoek, totale terugkaatsing, glasvezel, schijnbare plaats onder water, prisma, kleurschifting en spectrum. Vmbo en klas 3 havo en vwo.</p>
+<p>Natuurkunde · Licht · beide</p>
+<p>Wat je hier leert:</p>
+<ul><li>Je kunt de hoek van inval en de hoek van breking aanwijzen en bepalen.</li><li>Je kunt voorspellen of licht naar de normaal toe of van de normaal af breekt.</li><li>Je kunt uitleggen hoe een prisma wit licht in kleuren verdeelt.</li><li>Je kunt uitleggen waarom iets onder water hoger lijkt te liggen.</li><li>Je kunt met de grenshoek voorspellen of licht volledig terugkaatst.</li><li>Je kunt de hoek van breking berekenen met de wet van Snellius.</li><li>Je kunt de brekingsindex van een stof bepalen.</li><li>Je kunt de grenshoek van een stof berekenen.</li></ul>
+<p>Wat je ziet:</p>
+<ul><li>Een lichtstraal die bij het oppervlak van glas naar de normaal toe breekt</li><li>Golven die in glas dichter bij elkaar lopen dan in lucht</li><li>Een munt onder water die hoger lijkt te liggen dan hij ligt</li><li>Licht dat in een glasvezel steeds terugkaatst</li><li>Wit licht dat in een prisma uiteenvalt in kleuren</li></ul>
+<p>Verwante onderdelen:</p>
+<ul><li><a href="../../natuurkunde/reflections.html">Reflections</a></li><li><a href="../../natuurkunde/reflections-kleur.html">Reflections Kleur</a></li><li><a href="../../natuurkunde/lenzenlab/index.html">Lenzen</a></li><li><a href="../../natuurkunde/licht-en-schaduw/index.html">Licht en schaduw</a></li></ul>
+</details>
+<!-- /over-dit-onderdeel -->
+<script type="module">
+import * as K from './kern.js';
+import {startLab} from '../../gedeeld/stappenlab.js';
+import {teken} from './beeld.js';
+import {WALK} from './uitleg.js';
+import {HULP} from './uitleghulp.js';
+const {komma: k, STOF} = K, schuif = (k, label, min, max, step, toon) => ({soort: 'schuif', k, label, min, max, step, toon}), knoppen = (k, label, opties) => ({soort: 'knoppen', k, label, opties});
+const gr = x => `${x}°`, STOFFEN = ['water', 'perspex', 'glas', 'diamant'].map(s => [s, s]);
+startLab({
+  app: 'breking', niveau: 'vmbo', kern: K, walk: WALK, hulp: HULP, teken,
+  vrij: {
+    begin: {scene: 'in', stof: 'glas', i: 45, uit: 30, golf: 'straal', pi: 50, pd: 110, vi: 62, di: 50, licht: 'wit', d: 100, x: 280, wat: 'munt'},
+    scenes: [
+      {id: 'in', n: 'Van lucht naar een stof', t: 'Verander de hoek van inval en de stof. Welke stof breekt het sterkst?'},
+      {id: 'uit', n: 'Van een stof naar lucht', t: 'Maak de hoek van inval steeds groter. Wanneer komt er geen licht meer naar buiten?'},
+      {id: 'plaat', n: 'Door een ruit', t: 'Hoe komt de straal er aan de andere kant uit?'},
+      {id: 'water', n: 'Kijken in water', t: 'Leg de munt dieper of verder weg. Waar zie je hem?'},
+      {id: 'vezel', n: 'De glasvezel', t: 'Zoek de kleinste hoek waarbij het licht nog in de vezel blijft.'},
+      {id: 'prisma', n: 'Het prisma', t: 'Vergelijk wit licht met het licht van een laser.'}
+    ],
+    bediening: (V, nv, s) => ({
+      in: [knoppen('stof', 'Stof', STOFFEN), schuif('i', 'Hoek van inval', 0, 85, 1, gr), knoppen('golf', 'Teken', [['straal', 'stralen'], ['golf', 'golven']])],
+      uit: [knoppen('stof', 'Stof', STOFFEN), schuif('uit', 'Hoek van inval', 0, 80, 1, gr)],
+      plaat: [schuif('pi', 'Hoek van inval', 0, 75, 1, gr), schuif('pd', 'Dikte van de ruit', 30, 130, 10, x => `${x / 10} mm`)],
+      water: [knoppen('wat', 'Voorwerp', [['munt', 'munt'], ['vis', 'vis'], ['steen', 'steen']]), schuif('d', 'Diepte van het water', 50, 125, 5, x => `${x} cm`), schuif('x', 'Afstand tot het voorwerp', 60, 340, 10, x => `${x} cm`)],
+      vezel: [schuif('vi', 'Hoek van inval op de wand', 25, 75, 1, gr)],
+      prisma: [knoppen('licht', 'Licht', [['wit', 'wit'], ['rood', 'rode laser'], ['groen', 'groene laser'], ['blauw', 'blauwe laser']]), schuif('di', 'Hoek van inval', 42, 58, 1, gr)]
+    })[s.id],
+    toestand: (V, nv, s) => {
+      const hv = nv === 'hv', n = STOF[V.stof].n;
+      if (s.id === 'in') { const r = K.breek(V.i, 1, n); return {beeld: {scene: 'vlak', van: 'lucht', naar: V.stof, i: V.i, fronten: V.golf === 'golf', zonderN: !hv}, rijen: [['hoek van inval', gr(V.i)], ['hoek van breking', `${k(r)}°`], ...(hv ? [['sin i / sin r', V.i ? k(n) : '–']] : [])], titel: V.i ? 'Naar de normaal toe' : 'Rechtdoor', tekst: V.i ? `In ${V.stof} gaat licht langzamer dan in lucht.` : 'Langs de normaal breekt het licht niet.', uit: `${hv ? `sin r = sin ${V.i}°/${k(n)}, dus r = ${k(r)}°. Wat je ook kiest voor i: sin i / sin r blijft ${k(n)}. ` : ''}Hoe langzamer het licht in de stof gaat, hoe sterker het breekt. Diamant breekt het sterkst.`}; }
+      if (s.id === 'uit') { const r = K.breek(V.uit, n, 1), g = K.grens(n), tot = Number.isNaN(r); return {beeld: {scene: 'vlak', van: V.stof, naar: 'lucht', i: V.uit, zonderN: !hv}, rijen: [['grenshoek', `${k(g)}°`], ['hoek van breking', tot ? 'geen' : `${k(r)}°`], ['licht dat terugkaatst', `${k(100 * K.terug(V.uit, n, 1))} %`]], titel: tot ? 'Totale terugkaatsing' : V.uit ? 'Van de normaal af' : 'Rechtdoor', tekst: tot ? 'Al het licht blijft in de stof.' : 'Een deel van het licht kaatst altijd terug.', uit: `${hv ? `sin g = 1/${k(n)}, dus g = ${k(g)}°. ` : ''}Boven de grenshoek kan het licht de stof niet uit. Kijk naar de teruggekaatste straal: vlak onder de grenshoek wordt hij snel sterker.`}; }
+      if (s.id === 'plaat') return {beeld: {scene: 'plaat', stof: 'glas', i: V.pi, d: V.pd}, rijen: [['verschuiving', V.pi ? `${k(K.schuif(V.pi, STOF.glas.n, V.pd / 10))} mm` : '0 mm']], titel: 'Evenwijdig verschoven', tekst: 'De richting voor en na de ruit is hetzelfde.', uit: 'Het licht breekt twee keer even sterk, maar in tegengestelde richting. Een dikkere ruit en een grotere hoek geven een grotere verschuiving.'};
+      if (s.id === 'water') return {beeld: {scene: 'water', d: V.d, x: V.x, wat: V.wat}, titel: `De ${V.wat} lijkt hoger te liggen`, tekst: 'Je oog volgt de straal recht terug.', uit: 'Het licht breekt van de normaal af als het uit het water komt. Hoe schuiner je kijkt, hoe ondieper het water lijkt. De gestreepte lijn laat zien waar je oog het voorwerp zet.'};
+      if (s.id === 'vezel') { const tot = V.vi > K.grens(STOF.glas.n); return {beeld: {scene: 'vezel', i: V.vi}, rijen: [['grenshoek', `${k(K.grens(STOF.glas.n))}°`]], titel: tot ? 'Het licht blijft binnen' : 'Het licht lekt weg', tekst: tot ? 'Bij elke wand is er totale terugkaatsing.' : 'Bij elke wand breekt er licht naar buiten.', uit: 'Buig je een echte vezel te sterk, dan valt het licht te recht op de wand. De hoek van inval is dan kleiner dan de grenshoek en er lekt licht weg.'}; }
+      return {beeld: {scene: 'prisma', i: V.di, alleen: V.licht === 'wit' ? '' : V.licht}, titel: V.licht === 'wit' ? 'Een spectrum' : 'Eén kleur blijft één kleur', tekst: V.licht === 'wit' ? 'Rood breekt het minst, violet het sterkst.' : 'Een laser geeft licht van één golflengte.', uit: 'Het prisma maakt geen kleuren. Ze zitten al in het witte licht. Elke kleur heeft zijn eigen brekingsindex en breekt dus een beetje anders.'};
+    }
+  },
+  start: () => ({beeld: {scene: 'vlak', van: 'lucht', naar: 'glas', i: 45, zonderN: true}, titel: 'Een straal valt op glas', tekst: 'In het glas gaat het licht langzamer. De straal knikt.'})
+});
+</script>
+<script src="../../terug.js" defer></script>
+</body>
+</html>

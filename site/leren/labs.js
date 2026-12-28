@@ -229,6 +229,8 @@ window.LEREN_LABS = [
     banken: [{ bank: 'raaklijn-en-oppervlakte', ld: ['gemiddeld', 'raaklijn', 'oppervlak', 'versnelling', 'vertalen', 'versneld', 'film'] }] },
   { id: 'arbeid-en-energie', titel: 'Arbeid en energie', vak: 'natuurkunde', bestand: '../natuurkunde/arbeid-en-energie/index.html', oefen: 'tab',
     banken: [{ bank: 'arbeid-en-energie', ld: ['arbeid', 'bewegingsenergie', 'behoud', 'veer', 'vermogen', 'worp'] }] },
+  { id: 'breking', titel: 'Breking', vak: 'natuurkunde', bestand: '../natuurkunde/breking/index.html', oefen: 'tab',
+    banken: [{ bank: 'breking', ld: ['hoeken', 'richting', 'kleur', 'schijn', 'grenshoek', 'snellius', 'index', 'grensreken'] }] },
   { id: 'energiebanden', titel: 'Energiebanden en halfgeleiders', vak: 'natuurkunde', bestand: '../natuurkunde/energiebanden/index.html', oefen: 'tab',
     banken: [{ bank: 'energiebanden', ld: ['tellen', 'banden', 'soort', 'ntcldr', 'pn', 'zonnecel'] }] },
   { id: 'kern-deeltjesprocessen', titel: 'Kern- en deeltjesprocessen', vak: 'natuurkunde', bestand: '../natuurkunde/kern-deeltjesprocessen/index.html', oefen: 'tab',

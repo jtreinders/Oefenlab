@@ -14267,6 +14267,27 @@
     ]
   },
   {
+    "id": "breking-nieuw",
+    "publicatiedatum": null,
+    "titel": "Nieuw: Breking",
+    "omschrijving": "Nieuw bij natuurkunde: Breking. Laat een lichtstraal breken in water, glas en diamant. Zie waarom water ondieper lijkt, hoe licht in een glasvezel blijft en hoe een prisma kleuren maakt. Voor vmbo zonder rekenen, voor havo en vwo ook met de brekingsindex. Met oefentoets.",
+    "vak": "natuurkunde",
+    "lab": "natuurkunde/breking/index.html",
+    "onderdeel": null,
+    "url": null,
+    "type": "nieuw",
+    "prs": [
+      2701
+    ],
+    "status": "concept",
+    "publicatiebewijs": null,
+    "bewijsbestanden": [
+      "natuurkunde/breking/index.html",
+      "natuurkunde/breking/kern.js",
+      "onderdelen.js"
+    ]
+  },
+  {
     "id": "elektriciteit-in-huis-nieuw",
     "publicatiedatum": null,
     "titel": "Nieuw: Elektriciteit in huis",

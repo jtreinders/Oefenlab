@@ -2201,6 +2201,14 @@ window.ONDERDELEN = [
     bestand: "natuurkunde/licht-en-schaduw/index.html"
   },
   {
+    vak: "natuurkunde", onderwerp: "licht",
+    titel: "Breking", schooltype: "beide", bouw: "beide", kwaliteitsstatus: "ontwikkeling",
+    soort: "Lab",
+    tekst: "Laat een lichtstraal breken in water, glas en diamant. Ontdek de glasvezel en het prisma.", zoektekst: "Breking van licht: normaal, hoek van inval, hoek van breking, naar de normaal toe en van de normaal af, brekingsindex, wet van Snellius, grenshoek, totale terugkaatsing, glasvezel, schijnbare plaats onder water, prisma, kleurschifting en spectrum. Vmbo en klas 3 havo en vwo.",
+    plaatje: "img/breking.jpg",
+    bestand: "natuurkunde/breking/index.html"
+  },
+  {
     vak: "natuurkunde", onderwerp: "straling",
     titel: "Straling",
     soort: "Animatie",
