@@ -5,7 +5,8 @@ import { runInNewContext } from 'node:vm';
 
 const bron = new URL('../../site/nederlands/taal-herkennen/taal.js', import.meta.url);
 const html = await readFile(new URL('index.html', bron), 'utf8');
-const script = await readFile(bron, 'utf8');
+// De hulpknoppen (gedeeld/uitleghulp.js) hebben een eigen test; hier staat een lege plaatsvervanger.
+const script = "const window = { UitlegHulp: { html: () => '', koppel() {}, hervat: () => null } }, HULP = {};\n" + (await readFile(bron, 'utf8')).replace(/^import \{ HULP \} from .*;$/m, '');
 const data = JSON.parse(await readFile(new URL('../tekstenbank/data/leerjaar-1.json', bron), 'utf8'));
 
 // Laad het werkelijke appscript en de centrale gepubliceerde bank. Een minimale
