@@ -1,0 +1,28 @@
+.m-rooster{stroke:var(--line);stroke-width:1}
+.m-as line{stroke:var(--ink);stroke-width:2}.m-as path{fill:var(--ink)}
+.m-num{font-size:15px;fill:var(--muted);paint-order:stroke;stroke:#fff;stroke-width:4px}
+.m-asnaam{font-size:19px;font-style:italic;font-weight:700;fill:var(--ink);paint-order:stroke;stroke:#fff;stroke-width:4px}
+.m-vlak{fill:var(--wash);stroke:var(--ink);stroke-width:3;stroke-linejoin:round}
+.m-vlak2{fill:#f4b03c;fill-opacity:.3;stroke:#8a5a00;stroke-width:2.5;stroke-linejoin:round}
+.m-lijn{stroke:var(--ink);stroke-width:2.5;stroke-linecap:round}
+.m-lijn2{stroke:#b45309;stroke-width:3;stroke-linecap:round}
+.m-hl{stroke:var(--green);stroke-width:6;stroke-linecap:round}
+.m-hulp{stroke:var(--muted);stroke-width:2;stroke-dasharray:7 6;fill:none}
+.m-cirkel{fill:none;stroke:var(--ink);stroke-width:2.5}
+.m-cirkel2{fill:none;stroke:#b45309;stroke-width:2.5;stroke-dasharray:7 6}
+.m-kromme{stroke:var(--green);stroke-width:3.5;stroke-linejoin:round}
+.m-kromme2{stroke:#b45309;stroke-width:3;stroke-linejoin:round}
+.m-boog{stroke:var(--green);stroke-width:3}
+.m-boog2{stroke:#b45309;stroke-width:3}
+.m-hoekvlak{fill:var(--green);fill-opacity:.12}
+.m-recht{stroke:var(--ink);stroke-width:2}
+.m-pt{fill:var(--ink);stroke:#fff;stroke-width:2}
+.m-pt2{fill:#b45309;stroke:#fff;stroke-width:2}
+.m-letter,.m-txt,.m-zijtxt,.m-hoektxt,.m-hoektxt2{font-size:20px;font-weight:700;fill:var(--ink);paint-order:stroke;stroke:#fff;stroke-width:5px;stroke-linejoin:round}
+.m-hoektxt{fill:var(--green)}
+.m-hoektxt2,.m-txt2{fill:#8a4a06}
+.m-txt2{font-size:20px;font-weight:700;paint-order:stroke;stroke:#fff;stroke-width:5px;stroke-linejoin:round}
+.m-pijl line{stroke:var(--green);stroke-width:4.5}.m-pijl path{fill:var(--green)}
+.m-pijl2 line{stroke:#b45309;stroke-width:4.5}.m-pijl2 path{fill:#b45309}
+.m-pijl3 line{stroke:var(--ink);stroke-width:4.5}.m-pijl3 path{fill:var(--ink)}
+.m-pijldun line{stroke:var(--muted);stroke-width:2.5;stroke-dasharray:7 6}.m-pijldun path{fill:var(--muted)}
