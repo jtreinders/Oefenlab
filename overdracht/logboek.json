@@ -14156,6 +14156,26 @@
     ]
   },
   {
+    "id": "hulpanimaties-natuurkunde-onderbouw",
+    "publicatiedatum": null,
+    "titel": "Animaties bij de hulp in zes onderbouwlabs",
+    "omschrijving": "In Dichtheid, Drijven en zinken, Veilig werken, Meetinstrumenten, Onderzoeken en Starten met NaSk hoort bij elke hulptekst nu een animatie. Je ziet bijvoorbeeld een schip dat volloopt, een spattende druppel op een bril en een spijker die roest.",
+    "vak": "natuurkunde",
+    "lab": null,
+    "onderdeel": "Hulpknoppen in de uitleg",
+    "url": null,
+    "type": "verbeterd",
+    "prs": [
+      2638
+    ],
+    "status": "concept",
+    "publicatiebewijs": null,
+    "bewijsbestanden": [
+      "natuurkunde/dichtheid/hulpbeelden.js",
+      "natuurkunde/veilig-werken/hulpbeelden.js"
+    ]
+  },
+  {
     "id": "natuurkunde-drie-oefentoetsen",
     "publicatiedatum": null,
     "titel": "Drie nieuwe oefentoetsen bij natuurkunde",

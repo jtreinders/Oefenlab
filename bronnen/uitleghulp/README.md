@@ -626,6 +626,7 @@ en bladert de leerling zelf door de beelden.
   - Bewegingsdiagrammen: *Hamer en veer* (vallen), *Remweg* (vertraagd), *Eén rit, drie grafieken*.
   - Druk: *Kracht verdelen* (groter oppervlak), *Een vierkante meter vullen*, *Het spijkerbed*.
 - **Natuurkunde, bouwdoos** (ronde 16, issue #2276). `site/natuurkunde/hulpbouw.js` maakt van een animatie een paar regels: `film(naam, titel, hoogte, wat blijft staan,
+- **Natuurkunde, animaties bij bestaande hulpteksten** (issue #2276). In `hulpbeelden.js` naast `uitleghulp.js` staan de animaties van labs die al hulpteksten hadden. Voorvoegsels: Dichtheid `di-`, Drijven `dv-`, Veilig werken `vw-`, Meetinstrumenten `mi-`, Onderzoeken `oz-`, Starten met NaSk `ns-` (bron in `bronnen/nask-startlab/src/`).
   [zin, dingen], [zin, dingen], …)` en daarna `beeld(naam)` in de hulptekst. Er zijn zo'n dertig kant-en-klare dingen (persoon, auto, huis, lamp, stroomkring met
   lopende deeltjes, golf, deeltjesvat, thermometer, magneet, spoel, atoomkern, planeet, grafiek, lens, wip); een lab kan met `{ soorten }` eigen dingen toevoegen.
   De voorvoegsels: `en-` Stroomnet, `rf-` Rekenen met formules, `bi-` Oefenen in Binas, `br-` Bruggen, `mo-` Elektromotoren.
