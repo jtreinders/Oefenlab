@@ -14426,6 +14426,27 @@
     ]
   },
   {
+    "id": "kerncentrale-dubbelespleet-uitdijing",
+    "publicatiedatum": null,
+    "titel": "Kijk in een kerncentrale en zie de ruimte uitdijen",
+    "omschrijving": "In Kernsplijting en kernfusie werkt de reactorkern nu met water en regelstaven, en je volgt de drie kringen van de centrale. Bij Quantummechanica zie je de golven achter de dubbele spleet. In Schaal van het universum rekt een lichtgolf uit terwijl de ruimte groeit.",
+    "vak": "natuurkunde",
+    "lab": null,
+    "onderdeel": "Hulpknoppen in de uitleg",
+    "url": null,
+    "type": "verbeterd",
+    "prs": [
+      2657
+    ],
+    "status": "concept",
+    "publicatiebewijs": null,
+    "bewijsbestanden": [
+      "natuurkunde/kernsplijting-kernfusie/reactorkern.js",
+      "natuurkunde/quantummechanicalab/spleetgolven.js",
+      "natuurkunde/schaal-universum/uitdijing.js"
+    ]
+  },
+  {
     "id": "natuurkunde-drie-oefentoetsen",
     "publicatiedatum": null,
     "titel": "Drie nieuwe oefentoetsen bij natuurkunde",

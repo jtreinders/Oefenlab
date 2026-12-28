@@ -1,6 +1,7 @@
 import { berekenBanen, namen } from './banen.js';
 import { H0, C, kosmologie } from './kosmologie.js';
 import { tekenBanen, grafiek, spectrum } from './kosmische-beelden.js';
+import { maakUitdijing } from './uitdijing.js';
 import { maakKosmischeWerkvormen } from './kosmische-werkvormen.js';
 
 const $ = id => document.getElementById('kos-'+id);
@@ -111,6 +112,7 @@ const timelinePoints=Array.from({length:161},(_,i)=>{
  return [snapshot.ageThen,snapshot.a];
 });
 
+const uitdijing=maakUitdijing({canvas:$('uitdijing'),knop:$('uitdijing-speel'),schuif:$('uitdijing-reis'),uitleg:$('uitdijing-tekst'),getal:decimal});
 function drawDistant() {
  const timeline=look.value==='tijdlijn', epoch=$('epoch').value;
  const z=timeline && epoch!=='eigen' ? Number(epoch) : Math.expm1(Number(zRange.value));
@@ -137,6 +139,7 @@ function drawDistant() {
    'Ver weg liggen spectraallijnen op langere golflengtes. Verander z en vergelijk de tijden en afstanden.';
  $('spectrum-tekst').textContent='Blauw: uitgezonden golf van 500 nm. Rood: ontvangen golf van '+decimal(500*(1+z),1)+' nm.';
  spectrum($('spectrum'),model.a);
+ uitdijing.zet(z);
  const graph=$('ver-grafiek');
  if (timeline) {
    graph.setAttribute('aria-label','Schaalfactor tegen leeftijd van het heelal');
@@ -168,6 +171,7 @@ function draw() {
  else drawDistant();
 }
 function pause() {
+ uitdijing.pauze();
  playing=false;
  cancelAnimationFrame(animation);
  $('speel').textContent='Start tijd';

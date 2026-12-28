@@ -2,6 +2,7 @@
 import { maakKernbeeld } from '../../gedeeld/kernbeeld.js';
 import { NUCLIDEN, atoomVoor, vervalInfo, macht } from '../../gedeeld/kernhulp.js';
 import * as P from './platen.js';
+import * as RK from './reactorkern.js';
 import { STAPPEN, LEVELS, REACTIES, energie } from './inhoud.js';
 import '../../gedeeld/uitleghulp.js';
 import { HULP } from './uitleghulp.js';
@@ -37,9 +38,19 @@ function toonKern(naam, { splijt: vanzelf } = {}) {
 function toonPlaat(spec) {
   stopKeten();
   const { plaat, ...o } = spec;
-  $('#plaat').innerHTML = P[plaat](o);
-  $('#plaat').hidden = false; $('#vbar').hidden = true;
+  const beweegt = P.BEWEEGT.includes(plaat), A = window.OefenlabAnimatie, t0 = A ? A.now() : performance.now(), vlak = $('#plaat'), nr = PLAATNR;
+  vlak.innerHTML = P[plaat](o);
+  vlak.hidden = false; $('#vbar').hidden = true;
+  if (!beweegt || minder()) return;
+  let vorig = 0;
+  const lus = nu => {
+    if (nr !== PLAATNR || vlak.hidden) return;
+    if (nu - vorig >= 32) { vorig = nu; vlak.innerHTML = P[plaat]({ ...o, t: (nu - t0) / 1000 }); }
+    A ? A.frame(lus) : requestAnimationFrame(lus);
+  };
+  A ? A.frame(lus) : requestAnimationFrame(lus);
 }
+let PLAATNR = 0;   // elk nieuw beeld stopt de vorige animatie
 function toonBeeld(b) { if (!b) return; if (b.plaat) toonPlaat(b); else toonKern(b.kern, b); }
 function caption(f, t = '') { $('#caption').innerHTML = `<div class="f">${f}</div>${t ? `<div class="hand">${t}</div>` : ''}`; }
 document.querySelectorAll('[data-w]').forEach(b => b.onclick = () => { beeld.weergave(b.dataset.w); document.querySelectorAll('[data-w]').forEach(x => x.setAttribute('aria-pressed', String(x === b))); });
@@ -84,18 +95,18 @@ function render() {
 }
 
 /* =================== Vrij proberen =================== */
-const V = Object.assign({ modus: 'keten', verrijking: 0.9, staven: 0, reactie: 'splijtBaKr' }, lees('vrij', {}));
+const V = Object.assign({ modus: 'keten', verrijking: 0.9, staven: 0, reactie: 'splijtBaKr', fusie: 'fusieZon', water: true, diep: .7, auto: false }, lees('vrij', {}));
 const bewaarV = () => bewaar('vrij', V);
 function renderVrij() {
   $('#left').innerHTML = `<section class="card"><div class="kop"><h2>Vrij proberen</h2>
-      <details class="info"><summary aria-label="Wat doe je hier?"><span aria-hidden="true">?</span></summary><div><p>Start een kettingreactie en regel hem met regelstaven. Of bekijk hoeveel energie er bij splijting en fusie vrijkomt.</p></div></details></div>
+      <details class="info"><summary aria-label="Wat doe je hier?"><span aria-hidden="true">?</span></summary><div><p>Start een kettingreactie en regel hem met regelstaven. Volg het water in een kerncentrale. Of bekijk hoeveel energie er bij splijting en fusie vrijkomt.</p></div></details></div>
     <p>Hier zijn geen opgaven en geen score.</p>
     <div class="pick"><div class="picklabel">Wat wil je doen?</div><div class="pickrow"><select id="vmodus" aria-label="Wat wil je doen?">
-      <option value="keten">Kettingreactie</option><option value="energie">Energie bij splijting en fusie</option><option value="kern">Een uraankern splijten</option></select></div></div>
+      <option value="keten">Kettingreactie</option><option value="centrale">In de kern van een kerncentrale</option><option value="schema">De hele kerncentrale</option><option value="fusie">Fusie: kernen smelten samen</option><option value="energie">Energie bij splijting en fusie</option><option value="kern">Een uraankern splijten</option></select></div></div>
     <div id="vinhoud"></div></section>`;
   $('#vmodus').value = V.modus;
   $('#vmodus').onchange = e => { V.modus = e.target.value; bewaarV(); renderVrij(); };
-  ({ keten: vrijKeten, energie: vrijEnergie, kern: vrijKern })[V.modus]();
+  ({ keten: vrijKeten, centrale: vrijCentrale, schema: vrijSchema, fusie: vrijFusie, energie: vrijEnergie, kern: vrijKern })[V.modus]();
 }
 function vrijKern() {
   $('#vinhoud').innerHTML = `<p class="small">Een langzaam neutron botst op uraan-235. Kies <b>Laat splijten</b> onder het beeld.</p><div class="actions"><button type="button" class="btn sec" id="ksplijt">Laat splijten</button></div>`;
@@ -119,13 +130,60 @@ function vrijEnergie() {
   toon();
 }
 
+function vrijSchema() {
+  $('#vinhoud').innerHTML = '<p class="small">Volg de drie waterkringen. Waar komt de warmte vandaan, en waar blijft ze?</p><p>Het water in kring 1 raakt het uraan. Daarom blijft het binnen. In de stoomgenerator gaat alleen de <b>warmte</b> naar kring 2.</p>';
+  toonPlaat({ plaat: 'centrale' }); caption('Kerncentrale', 'Schematisch: maten en snelheden zijn niet op schaal.');
+}
+function vrijFusie() {
+  $('#vinhoud').innerHTML = `<label class="small" for="fsoort">Waar?</label><select id="fsoort"><option value="fusieZon">in de zon</option><option value="fusieAarde">op aarde</option></select><p>Bij <b>fusie</b> smelten lichte kernen samen tot een zwaardere kern.</p>`;
+  $('#fsoort').value = V.fusie; const zet = () => { toonPlaat({ plaat: V.fusie }); caption(V.fusie === 'fusieZon' ? 'Fusie in de zon' : 'Fusie op aarde', 'Sterk vergroot en vertraagd.'); };
+  $('#fsoort').onchange = e => { V.fusie = e.target.value; bewaarV(); zet(); }; zet();
+}
+/* --- reactorkern: splijtstof, water en regelstaven (model in reactorkern.js) --- */
+function vrijCentrale() {
+  $('#vinhoud').innerHTML = `<p class="small">Houd de reactie aan de gang, maar laat haar niet te snel groeien.</p>
+    <label class="vinkje"><input type="checkbox" id="cwater"> Water tussen de staven</label>
+    <label class="small" for="cdiep">Regelstaven: <b id="cdiepw"></b></label><input type="range" id="cdiep" min="0" max="100" step="1">
+    <label class="vinkje"><input type="checkbox" id="cauto"> Laat de computer de regelstaven bijsturen</label>
+    <div class="actions"><button type="button" class="btn" id="cstart">Start</button><button type="button" class="btn sec" id="copnieuw">Opnieuw</button></div>
+    <div class="status" id="cstatus" aria-live="polite"></div>`;
+  stopKeten();
+  $('#plaat').innerHTML = '<canvas id="kerndoek" style="width:100%;height:100%;display:block" role="img"></canvas>';
+  $('#plaat').hidden = false; $('#vbar').hidden = true;
+  caption('In de kern van een kerncentrale', 'Klein stukje, sterk vertraagd. In het echt zijn er veel meer neutronen en is de regeling trager.');
+  const c = $('#kerndoek'), nr = PLAATNR, A = window.OefenlabAnimatie;
+  let k = RK.maakKern({ water: V.water, diep: V.diep, auto: V.auto }), tekst = '', frame = 0, loopt = false; C = k;
+  const maat = () => { const b = c.getBoundingClientRect(), d = Math.min(2, devicePixelRatio || 1); if (c.width !== Math.round(b.width * d) || c.height !== Math.round(b.height * d)) { c.width = Math.round(b.width * d); c.height = Math.round(b.height * d); } const g = c.getContext('2d'); g.setTransform(d, 0, 0, d, 0, 0); g.clearRect(0, 0, b.width, b.height); RK.teken(g, k, b.width, b.height); };
+  const toon = () => {
+    maat();
+    const s = $('#cdiep'); if (document.activeElement !== s || k.auto || k.nood) s.value = Math.round(k.diep * 100);
+    $('#cdiepw').textContent = Math.round(k.diep * 100) + ' % naar binnen'; $('#cauto').checked = k.auto; $('#cwater').checked = k.water; s.disabled = k.auto || k.nood;
+    if (frame % 30) return;
+    const [a, b] = RK.toestand(k), nieuw = `<b>${a}.</b> ${b}`;
+    if (nieuw !== tekst) { tekst = nieuw; $('#cstatus').innerHTML = nieuw; c.setAttribute('aria-label', `Reactorkern met splijtstofstaven${k.water ? ' en water' : ', zonder water'}. ${a}.`); }
+  };
+  const stap = () => {
+    if (nr !== PLAATNR) return;
+    frame++; const n = minder() ? 1 : 2; for (let i = 0; i < n; i++) RK.stap(k);
+    if (!k.n.length && !k.flits.length) { loopt = false; frame = 0; toon(); return; }
+    toon(); A ? A.frame(stap) : requestAnimationFrame(stap);
+  };
+  const bewaarC = () => { Object.assign(V, { water: k.water, diep: k.diep, auto: k.auto }); bewaarV(); };
+  $('#cwater').onchange = e => { k.water = e.target.checked; frame = 0; toon(); bewaarC(); };
+  $('#cauto').onchange = e => { k.auto = e.target.checked; frame = 0; toon(); bewaarC(); };
+  $('#cdiep').oninput = e => { k.diep = e.target.value / 100; frame = 0; toon(); bewaarC(); };
+  $('#cstart').onclick = () => { if (k.nood) { k.nood = false; k.diep = .7; } RK.start(k); frame = 0; toon(); if (!loopt) { loopt = true; A ? A.frame(stap) : requestAnimationFrame(stap); } };
+  $('#copnieuw').onclick = () => { V.water = true; V.diep = .7; V.auto = false; bewaarV(); vrijCentrale(); };
+  toon();
+}
+
 /* --- kettingreactie: eigen kleine simulatie op een canvas --- */
-let K = null;
-function stopKeten() { if (K && K.frame != null) { (window.OefenlabAnimatie ? window.OefenlabAnimatie.cancelFrame(K.frame) : cancelAnimationFrame(K.frame)); } if (K) K.frame = null; }
+let K = null, C = null;
+function stopKeten() { PLAATNR++; C = null; if (K && K.frame != null) { (window.OefenlabAnimatie ? window.OefenlabAnimatie.cancelFrame(K.frame) : cancelAnimationFrame(K.frame)); } if (K) K.frame = null; }
 function vrijKeten() {
   $('#vinhoud').innerHTML = `<p class="small">Groene bolletjes zijn uraan-235 (splijtbaar), grijze uraan-238. Schiet één neutron in het midden en kijk wat er gebeurt.</p>
     <label class="small" for="kverr">Hoeveel uraan-235 zit erin (verrijking)?</label>
-    <select id="kverr"><option value="0.04">4 % (kerncentrale)</option><option value="0.3">30 %</option><option value="0.9">90 %</option></select>
+    <select id="kverr"><option value="0.04">4 % (zonder water)</option><option value="0.3">30 %</option><option value="0.9">90 %</option></select>
     <label class="small" for="kstaven">Regelstaven: <b id="kstw"></b></label><input type="range" id="kstaven" min="0" max="6" step="1">
     <div class="actions"><button type="button" class="btn" id="kstart">Schiet een neutron</button><button type="button" class="btn sec" id="kreset">Opnieuw</button></div>
     <div class="status" id="kstatus" aria-live="polite"></div>`;
@@ -213,7 +271,7 @@ function status() {
     const u5 = K.kernen.filter(k => k.u5).length;
     t = K.splijt > 0.6 * u5
       ? `De kettingreactie is gestopt na ${K.splijt} splijtingen: bijna al het uraan-235 is gespleten. De reactie was superkritisch.`
-      : `De kettingreactie is uitgedoofd na ${K.splijt} splijtingen: onderkritisch. ${K.gevangen} neutronen zijn weggevangen.`;
+      : `De kettingreactie is uitgedoofd na ${K.splijt} splijtingen: onderkritisch.${V.verrijking < .1 ? ' In een kerncentrale lukt het wel met 4 %: daar remt water de neutronen af. Kies In de kern van een kerncentrale.' : ` ${K.gevangen} neutronen zijn weggevangen.`}`;
   }
   else if (K.n.length > 120) t = `De kettingreactie groeit snel: superkritisch. Schuif regelstaven naar binnen.`;
   else t = `De kettingreactie loopt: ${K.splijt} splijtingen.`;
