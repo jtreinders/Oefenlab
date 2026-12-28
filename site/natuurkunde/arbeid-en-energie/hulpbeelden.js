@@ -1,0 +1,27 @@
+/* Animaties onder de hulpknoppen van Arbeid en energie (LABSTIJL.md §7a). De teksten staan in uitleghulp.js, de bouwstenen in ../hulpbouw.js. */
+import { film, klok, T, P, L, RAND, INKT, VAK, BLAUW, GRIJS, f } from '../hulpbouw.js';
+const { sin, cos, min, max, PI } = Math, rij = (n, fn) => Array.from({ length: n }, (_, i) => fn(i)).join('');
+/* Koffer op wieltjes; h = hoek van de trekstang, op = recht omhoog tillen. */
+const koffer = r => { const u = (klok.s * .3) % 1, x = r.op ? 60 : 20 + 150 * u, y = r.op ? -34 * u : 0, h = r.h * PI / 180; return `<path d="M-20 0H330" stroke="${GRIJS}" stroke-width="3"/><g transform="translate(${f(x)} ${f(y)})"><rect x="0" y="-52" width="38" height="46" rx="5" fill="${VAK}" ${RAND}/><circle cx="7" cy="-4" r="4" fill="${INKT}"/><circle cx="31" cy="-4" r="4" fill="${INKT}"/><path d="M34 -50l${f(46 * cos(h))} ${f(-46 * sin(h))}" stroke="${INKT}" stroke-width="4"/><path d="M${f(34 + 46 * cos(h))} ${f(-50 - 46 * sin(h))}l${f(30 * cos(h))} ${f(-30 * sin(h))}" stroke="${BLAUW}" stroke-width="5"/></g>`; };
+/* Geld: potjes met munten die van het ene naar het andere potje gaan. n = verdeling over drie potjes. */
+const potjes = r => { const u = Math.floor(klok.s * 1.5) % 9, a = max(0, 8 - u), w = r.warm ? Math.floor(u / 3) : 0, V = [a, 8 - a - w, w], N = ['hoogte', 'snelheid', 'warmte'], K = ['#cfe3c4', BLAUW, VAK]; return rij(r.warm ? 3 : 2, i => `<g transform="translate(${i * 105} 0)"><path d="M0 -88V0H70V-88" fill="none" stroke="${INKT}" stroke-width="4"/>${rij(V[i], j => `<circle cx="${19 + (j % 2) * 32}" cy="${-13 - Math.floor(j / 2) * 20}" r="9" fill="${K[i]}" ${RAND}/>`)}<text x="35" y="20" font-size="14" font-weight="700" text-anchor="middle" fill="${INKT}">${N[i]}</text></g>`); };
+/* Elastiek of veer: elke centimeter kost meer moeite; de staven zijn de kracht per stukje. */
+const staafjes = () => { const n = min(6, Math.floor(klok.s * 1.4) % 9); return `<path d="M0 0H200" stroke="${INKT}" stroke-width="3"/>${rij(n, i => `<rect x="${i * 32}" y="${-(i + .5) * 15}" width="30" height="${(i + .5) * 15}" fill="${VAK}" ${RAND}/>`)}${n === 6 ? `<path d="M0 0L192 -90" stroke="${BLAUW}" stroke-width="4"/>` : ''}<text x="100" y="22" font-size="14" font-weight="700" text-anchor="middle" fill="${INKT}">elke centimeter verder</text>`; };
+/* Twee mensen brengen dozen naar boven: even veel arbeid, andere tijd. */
+const dozen = () => { const u = klok.s % 6; return rij(2, i => { const q = min(1, u / (i ? 5 : 2)), x = i * 150; return `<path d="M${x} 0V-90M${x + 60} 0V-90" stroke="${GRIJS}" stroke-width="3"/><rect x="${x + 10}" y="${f(-34 - 56 * q)}" width="40" height="32" rx="3" fill="#e8c795" ${RAND}/><path d="M${x + 6} ${f(-2 - 56 * q)}h48" stroke="${INKT}" stroke-width="4"/><text x="${x + 30}" y="20" font-size="14" font-weight="700" text-anchor="middle" fill="${INKT}">${i ? '5 s' : '2 s'}</text>`; }); };
+/* Twee ballen: één valt, één gaat ook opzij; steeds even hoog. */
+const samen = () => { const t = min(1, (klok.s % 2.6) / 1.5), y = 100 * t * t; return `<path d="M-20 12H40" stroke="#8a6a48" stroke-width="6"/><path d="M20 112H290" stroke="${GRIJS}" stroke-width="3"/><path d="M50 ${f(y)}H${f(66 + 190 * t)}" stroke="${GRIJS}" stroke-width="2" stroke-dasharray="4 5"/><circle cx="50" cy="${f(y)}" r="10" fill="${BLAUW}" ${RAND}/><circle cx="${f(66 + 190 * t)}" cy="${f(y)}" r="10" fill="${VAK}" ${RAND}/>`; };
+const S = { soorten: { koffer, potjes, staafjes, dozen, samen } };
+film('ae-koffer', 'Een koffer op wieltjes: schuin trekken helpt vooruit, recht omhoog trekken niet.', 160, {},
+  ['Je trekt een koffer op wieltjes schuin voort. Een deel van je kracht helpt vooruit.', { k: ['koffer', 50, 140, { h: 40 }] }],
+  ['Houd de stang lager. Nu helpt bijna al je kracht vooruit.', { k: ['koffer', 50, 140, { h: 12 }] }],
+  ['Trek je recht omhoog, dan gaat de koffer niet vooruit.', { k: ['koffer', 50, 140, { h: 90, op: 1 }] }], S);
+film('ae-potjes', 'Acht munten verhuizen van het potje hoogte naar het potje snelheid. Met wrijving gaat een deel naar warmte.', 150, {},
+  ['Boven op de heuvel zitten alle munten in het potje hoogte. Rijd je naar beneden, dan verhuizen ze naar snelheid.', { k: ['potjes', 70, 115, {}] }],
+  ['Met wrijving verhuist een deel naar warmte. Tel de munten: het blijven er acht.', { k: ['potjes', 30, 115, { warm: 1 }] }], S);
+film('ae-veer', 'Elke centimeter verder kost meer kracht. De staven samen vormen een driehoek.', 160, {},
+  ['Druk een veer steeds een centimeter verder in. Elke centimeter kost meer kracht dan de vorige. Samen vormen de staven een driehoek.', { k: ['staafjes', 80, 120, {}] }], ['De oppervlakte van die driehoek is de arbeid die je hebt verricht. Die zit nu als energie in de veer.', { k: ['staafjes', 80, 120, {}] }], S);
+film('ae-dozen', 'Twee liften tillen dezelfde doos even hoog. De ene doet het in 2 seconden, de andere in 5.', 150, {},
+  ['Twee liften tillen dezelfde doos even hoog. Ze verrichten evenveel arbeid.', { k: ['dozen', 70, 115, {}] }], ['De linker lift doet het sneller. Die heeft een groter vermogen.', { k: ['dozen', 70, 115, {}] }], S);
+film('ae-samen', 'Een bal valt en een bal gaat ook opzij. Ze zijn steeds even hoog.', 150, {},
+  ['De blauwe bal valt recht naar beneden. De oranje bal gaat ook opzij. Kijk naar de stippellijn.', { k: ['samen', 40, 20, {}] }], ['Ze zijn steeds even hoog en komen tegelijk op de grond.', { k: ['samen', 40, 20, {}] }], S);

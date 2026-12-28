@@ -227,6 +227,8 @@ window.LEREN_LABS = [
     banken: [{ bank: 'magnetische-velden', ld: ['draad', 'spoel', 'lorentz', 'inductie', 'deeltje', 'flux', 'inductiewet'] }] },
   { id: 'raaklijn-en-oppervlakte', titel: 'Raaklijn en oppervlakte', vak: 'natuurkunde', bestand: '../natuurkunde/raaklijn-en-oppervlakte/index.html', oefen: 'tab',
     banken: [{ bank: 'raaklijn-en-oppervlakte', ld: ['gemiddeld', 'raaklijn', 'oppervlak', 'versnelling', 'vertalen', 'versneld', 'film'] }] },
+  { id: 'arbeid-en-energie', titel: 'Arbeid en energie', vak: 'natuurkunde', bestand: '../natuurkunde/arbeid-en-energie/index.html', oefen: 'tab',
+    banken: [{ bank: 'arbeid-en-energie', ld: ['arbeid', 'bewegingsenergie', 'behoud', 'veer', 'vermogen', 'worp'] }] },
   { id: 'energiebanden', titel: 'Energiebanden en halfgeleiders', vak: 'natuurkunde', bestand: '../natuurkunde/energiebanden/index.html', oefen: 'tab',
     banken: [{ bank: 'energiebanden', ld: ['tellen', 'banden', 'soort', 'ntcldr', 'pn', 'zonnecel'] }] },
   { id: 'kern-deeltjesprocessen', titel: 'Kern- en deeltjesprocessen', vak: 'natuurkunde', bestand: '../natuurkunde/kern-deeltjesprocessen/index.html', oefen: 'tab',

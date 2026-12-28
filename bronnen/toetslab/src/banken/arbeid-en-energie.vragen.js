@@ -1,0 +1,38 @@
+/* Vragenbank: Arbeid en energie (natuurkunde, havo en vwo bovenbouw)
+   Eigen vragen bij het lab Arbeid en energie (natuurkunde/arbeid-en-energie/).
+   Velden: zie banken/LEESMIJ.txt. */
+(function(){
+const L=['../natuurkunde/arbeid-en-energie/index.html?tab=uitleg','Oefen dit bij Arbeid en energie'], V=['vwo'], g='g = 9,81 m/s²';
+TOETSLAB.add({
+ id:'arbeid-en-energie', vak:'natuurkunde', titel:'Arbeid en energie', jaren:[4,5,6], niveaus:['havo','vwo'],
+ omschrijving:'Arbeid onder een hoek, bewegingsenergie, behoud van energie, veerenergie en vermogen. Voor vwo ook de horizontale worp en de kogelbaan.',
+ leerdoelen:[
+  {id:'arbeid',t:'Je kunt de arbeid van een kracht berekenen, ook als de kracht schuin staat.',lab:L},
+  {id:'bewegingsenergie',t:'Je kunt met arbeid en bewegingsenergie een snelheid of remweg berekenen.',lab:L},
+  {id:'behoud',t:'Je kunt rekenen met behoud van energie, ook als er warmte ontstaat.',lab:L},
+  {id:'veer',t:'Je kunt rekenen met de veerconstante en de veerenergie.',lab:L},
+  {id:'vermogen',t:'Je kunt rekenen met P = W/t en P = F · v.',lab:L},
+  {id:'worp',t:'Je kunt rekenen aan een horizontale worp en een kogelbaan.',lab:L},
+ ],
+ vragen:[
+ {id:'ae01',rtti:'T1',ld:'arbeid',type:'getal',q:'Je trekt een koffer 25 m voort met een kracht van 40 N. De stang maakt een hoek van 50° met de vloer. Bereken de arbeid.',a:643,tol:7,eenheid:'J',fouten:[[1000,'Vermenigvuldig met cos α.','formule'],[766,'Gebruik de cosinus van de hoek.','formule']],uitleg:'W = F·s·cos α = 40 × 25 × cos 50° = 643 J.'},
+ {id:'ae02',rtti:'R',ld:'arbeid',type:'jo',q:'Een kist schuift over een vlakke vloer naar rechts. Juist of onjuist?',rij:[['De zwaartekracht verricht geen arbeid.',true],['De schuifweerstand verricht negatieve arbeid.',true],['De normaalkracht verricht positieve arbeid.',false],['Een duwkracht naar rechts verricht positieve arbeid.',true]],uitleg:'Krachten loodrecht op de beweging verrichten geen arbeid. Een kracht tegen de beweging in verricht negatieve arbeid.'},
+ {id:'ae03',rtti:'T2',ld:'arbeid',type:'mc',q:'Je trekt een slee met een schuin touw. Je houdt het touw lager, maar trekt even hard. Wat gebeurt er met de arbeid over dezelfde afstand?',opts:['Die wordt groter.','Die wordt kleiner.','Die blijft gelijk.','Die wordt nul.'],a:0,uitleg:'De hoek wordt kleiner, dus cos α wordt groter.'},
+ {id:'ae04',rtti:'T1',ld:'bewegingsenergie',type:'getal',q:'Een auto van 1100 kg rijdt 20 m/s en remt met een kracht van 5,5 kN tot stilstand. Bereken de remweg.',a:40,tol:0.5,eenheid:'m',fouten:[[80,'Vergeet ½ niet.','formule'],[2,'Kwadrateer de snelheid.','formule']],uitleg:'E_k = ½ × 1100 × 20² = 2,2 × 10⁵ J. s = 2,2 × 10⁵/5500 = 40 m.'},
+ {id:'ae05',rtti:'T2',ld:'bewegingsenergie',type:'mc',q:'Een fietser gaat drie keer zo snel rijden. Hoeveel keer zo groot wordt de bewegingsenergie?',opts:['9 keer','3 keer','6 keer','1,5 keer'],a:0,uitleg:'In E_k = ½·m·v² staat v in het kwadraat: 3² = 9.'},
+ {id:'ae06',rtti:'T2',ld:'bewegingsenergie',type:'getal',q:'Een nettokracht van 60 N werkt over 5,0 m op een kar van 24 kg die stilstaat. Bereken de snelheid daarna.',a:5,tol:0.06,eenheid:'m/s',fouten:[[25,'Trek nog de wortel.','formule'],[3.54,'Vergeet de 2 niet.','formule']],uitleg:'W = 60 × 5,0 = 300 J. v = √(2 × 300/24) = 5,0 m/s.'},
+ {id:'ae07',rtti:'T1',ld:'behoud',type:'getal',q:'Een karretje rijdt vanuit stilstand zonder wrijving van een heuvel van 16 m. '+g+'. Bereken de snelheid beneden.',a:17.7,tol:0.2,eenheid:'m/s',fouten:[[314,'Trek nog de wortel.','formule'],[12.5,'Vergeet de 2 niet.','formule']],uitleg:'v = √(2·g·h) = √(2 × 9,81 × 16) = 17,7 m/s.'},
+ {id:'ae08',rtti:'T2',ld:'behoud',type:'getal',q:'Een kind van 30 kg glijdt vanuit stilstand van een glijbaan van 2,5 m hoog. Beneden is de snelheid 5,0 m/s. '+g+'. Hoeveel energie is er omgezet in warmte?',a:361,tol:5,eenheid:'J',fouten:[[375,'Dat is de bewegingsenergie. Trek die af van de zwaarte-energie.','formule'],[736,'Trek de bewegingsenergie er nog af.','formule']],uitleg:'E_z = 30 × 9,81 × 2,5 = 736 J. E_k = ½ × 30 × 5,0² = 375 J. Q = 361 J.'},
+ {id:'ae09',rtti:'I',ld:'behoud',type:'mc',q:'Een licht en een zwaar karretje starten op dezelfde hoogte. Er is geen wrijving. Welk karretje is beneden het snelst?',opts:['Ze zijn even snel.','Het zware karretje.','Het lichte karretje.','Dat hangt af van de vorm van de heuvel.'],a:0,uitleg:'In m·g·h = ½·m·v² valt de massa weg.'},
+ {id:'ae10',rtti:'T1',ld:'veer',type:'getal',q:'Een veer rekt 8,0 cm uit door een kracht van 12 N. Bereken de veerconstante.',a:150,tol:1.5,eenheid:'N/m',fouten:[[1.5,'Reken cm om naar m.','omrekenen'],[0.96,'Deel de kracht door de uitrekking.','formule']],uitleg:'C = F/u = 12/0,080 = 150 N/m.'},
+ {id:'ae11',rtti:'T1',ld:'veer',type:'getal',q:'Een veer met C = 250 N/m is 12 cm ingedrukt. Bereken de veerenergie.',a:1.8,tol:0.02,eenheid:'J',fouten:[[3.6,'Vergeet ½ niet.','formule'],[15,'Kwadrateer de indrukking.','formule']],uitleg:'E = ½·C·u² = ½ × 250 × 0,12² = 1,8 J.'},
+ {id:'ae12',rtti:'I',ld:'veer',type:'mc',q:'Je drukt een veer twee keer zo ver in en schiet hetzelfde karretje weg. Er is geen wrijving. Wat gebeurt er met de snelheid van het karretje?',opts:['Die wordt twee keer zo groot.','Die wordt vier keer zo groot.','Die blijft gelijk.','Die wordt √2 keer zo groot.'],a:0,uitleg:'De energie wordt vier keer zo groot. In de bewegingsenergie staat v in het kwadraat, dus v wordt twee keer zo groot.'},
+ {id:'ae13',rtti:'T1',ld:'vermogen',type:'getal',q:'Een fietser rijdt met een constante snelheid van 27 km/h. De totale weerstand is 24 N. Bereken het vermogen dat de fietser levert.',a:180,tol:2,eenheid:'W',fouten:[[648,'Reken km/h om naar m/s.','omrekenen']],uitleg:'v = 27/3,6 = 7,5 m/s. P = F·v = 24 × 7,5 = 180 W.'},
+ {id:'ae14',rtti:'T1',ld:'vermogen',type:'getal',q:'Een lift tilt een last van 500 kg in 15 s met een constante snelheid 12 m omhoog. '+g+'. Bereken het vermogen in kW.',a:3.92,tol:0.05,eenheid:'kW',fouten:[[3924,'Dat is in W. Reken om naar kW.','omrekenen'],[58.9,'Deel de arbeid door de tijd.','formule']],uitleg:'W = 500 × 9,81 × 12 = 5,89 × 10⁴ J. P = W/t = 3,92 × 10³ W = 3,92 kW.'},
+ {id:'ae15',rtti:'T2',ld:'vermogen',type:'mc',q:'Een auto rijdt met zijn topsnelheid. Wat weet je van de krachten?',opts:['De motorkracht is even groot als de weerstand.','De motorkracht is groter dan de weerstand.','De weerstand is groter dan de motorkracht.','Er werken geen krachten meer.'],a:0,uitleg:'De snelheid is constant. De nettokracht is dan nul.'},
+ {id:'ae16',rtti:'T1',ld:'worp',niv:V,type:'getal',q:'Een kogeltje rolt met 1,5 m/s horizontaal van een tafel van 0,80 m hoog. '+g+'. Hoe ver van de tafelrand komt het op de grond? Verwaarloos de luchtweerstand.',a:0.606,tol:0.01,eenheid:'m',uitleg:'t = √(2 × 0,80/9,81) = 0,404 s. x = 1,5 × 0,404 = 0,61 m.'},
+ {id:'ae17',rtti:'R',ld:'worp',niv:V,type:'mc',q:'Een bal rolt horizontaal van een tafel. Tegelijk laat je een andere bal vanaf dezelfde hoogte vallen. Welke bal is het eerst op de grond? Verwaarloos de luchtweerstand.',opts:['Ze komen tegelijk aan.','De bal die je laat vallen.','De bal die van de tafel rolt.','De zwaarste bal.'],a:0,uitleg:'De verticale beweging is voor beide ballen dezelfde vrije val.'},
+ {id:'ae18',rtti:'T2',ld:'worp',niv:V,type:'getal',q:'Je gooit een bal met 14 m/s weg onder een hoek van 35° met de grond. Hoe groot is de snelheid in het hoogste punt? Verwaarloos de luchtweerstand.',a:11.5,tol:0.15,eenheid:'m/s',fouten:[[8.03,'Dat is de verticale beginsnelheid.','formule']],uitleg:'Boven is alleen de horizontale snelheid over: v_x = 14 × cos 35° = 11,5 m/s.'},
+ ]
+});
+})();

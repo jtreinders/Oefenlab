@@ -113,5 +113,12 @@
   "natuurkunde/videometen/index.html": [
     "Een bal rolt van een tafel; in elk beeldje is de plaats aangeklikt",
     "Een (v,t)-diagram van de gemeten punten met een rechte lijn"
+  ],
+  "natuurkunde/arbeid-en-energie/index.html": [
+    "Een slee die aan een schuin touw wordt voortgetrokken, met de kracht en het deel langs de grond",
+    "Een karretje op een heuvel, met staven voor zwaarte-energie, bewegingsenergie en warmte",
+    "Een ingedrukte veer die een karretje wegschiet, met een (F,u)-diagram",
+    "Een auto met motorkracht en weerstand en een diagram van het vermogen",
+    "De baan van een bal met pijlen voor de horizontale en de verticale snelheid"
   ]
 }

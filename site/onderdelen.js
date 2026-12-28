@@ -2090,6 +2090,14 @@ window.ONDERDELEN = [
     bestand: "natuurkunde/kracht-en-beweging/"
   },
   {
+    vak: "natuurkunde", onderwerp: "beweging",
+    titel: "Arbeid en energie", schooltype: "vwo", bouw: "boven", kwaliteitsstatus: "ontwikkeling",
+    soort: "Lab",
+    tekst: "Trek een slee schuin voort, schiet een karretje weg met een veer en volg de energie.", zoektekst: "Arbeid onder een hoek, W = F · s · cos α, positieve en negatieve arbeid, bewegingsenergie, zwaarte-energie, behoud van energie, warmte door wrijving, veerconstante, veerenergie, vermogen, P = W / t, P = F · v, topsnelheid, horizontale worp en kogelbaan. Havo en vwo bovenbouw.",
+    plaatje: "img/arbeid-en-energie.jpg",
+    bestand: "natuurkunde/arbeid-en-energie/index.html"
+  },
+  {
     vak: "natuurkunde", onderwerp: "krachten",
     titel: "Krachten tekenen",
     schooltype: "vmbo", bouw: "beide",
