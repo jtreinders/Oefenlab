@@ -14162,6 +14162,27 @@
     ]
   },
   {
+    "id": "golven-nieuw",
+    "publicatiedatum": null,
+    "titel": "Nieuw: Golven",
+    "omschrijving": "Nieuw bij natuurkunde: Golven. Zie hoe een golf door een touw en door de lucht loopt, laat een snaar en een buis klinken en kijk hoe golven elkaar versterken of uitdoven. Voor havo en vwo bovenbouw, met uitleg, oefeningen en een oefentoets.",
+    "vak": "natuurkunde",
+    "lab": "natuurkunde/golven/index.html",
+    "onderdeel": null,
+    "url": null,
+    "type": "nieuw",
+    "prs": [
+      2693
+    ],
+    "status": "concept",
+    "publicatiebewijs": null,
+    "bewijsbestanden": [
+      "natuurkunde/golven/index.html",
+      "natuurkunde/golven/kern.js",
+      "onderdelen.js"
+    ]
+  },
+  {
     "id": "elektriciteit-in-huis-nieuw",
     "publicatiedatum": null,
     "titel": "Nieuw: Elektriciteit in huis",

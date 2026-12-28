@@ -1,0 +1,47 @@
+/* Vragenbank: Golven (natuurkunde, havo en vwo bovenbouw)
+   Eigen vragen bij het lab Golven (natuurkunde/golven/).
+   Velden: zie banken/LEESMIJ.txt. */
+(function(){
+const L=['../natuurkunde/golven/index.html?tab=uitleg','Oefen dit bij Golven'], V=['vwo'];
+TOETSLAB.add({
+ id:'golven', vak:'natuurkunde', titel:'Golven', jaren:[4,5,6], niveaus:['havo','vwo'],
+ omschrijving:'Golflengte en golfsnelheid, transversale en longitudinale golven, staande golven in een snaar en een buis. Voor vwo ook faseverschil, interferentie, tralie en dopplereffect.',
+ leerdoelen:[
+  {id:'lopend',t:'Je kunt rekenen met golflengte, frequentie en golfsnelheid.',lab:L},
+  {id:'deeltjes',t:'Je kunt uitleggen hoe deeltjes bewegen in een transversale en een longitudinale golf.',lab:L},
+  {id:'snaar',t:'Je kunt met knopen en buiken de tonen van een snaar berekenen.',lab:L},
+  {id:'buis',t:'Je kunt met knopen en buiken de tonen van een buis met lucht berekenen.',lab:L},
+  {id:'fase',t:'Je kunt het faseverschil tussen twee punten in een golf berekenen.',lab:L},
+  {id:'interferentie',t:'Je kunt met het wegverschil bepalen of golven elkaar versterken of uitdoven.',lab:L},
+  {id:'tralie',t:'Je kunt rekenen met d · sin α = n · λ.',lab:L},
+  {id:'doppler',t:'Je kunt met het dopplereffect de snelheid van een ster berekenen.',lab:L},
+ ],
+ vragen:[
+ {id:'go01',rtti:'T1',ld:'lopend',type:'getal',q:'Een toon van 680 Hz gaat door lucht. De geluidssnelheid is 340 m/s. Bereken de golflengte.',a:0.5,tol:0.005,eenheid:'m',fouten:[[2,'Je hebt omgekeerd gedeeld.','formule']],uitleg:'λ = v/f = 340/680 = 0,50 m.'},
+ {id:'go02',rtti:'T2',ld:'lopend',type:'getal',q:'Tussen vijf opeenvolgende golftoppen op zee zit 24 m. Elke 4,0 s komt er een top langs. Bereken de golfsnelheid.',a:1.5,tol:0.01,eenheid:'m/s',fouten:[[1.2,'Tussen vijf toppen zitten vier golflengtes.','aflezen']],uitleg:'λ = 24/4 = 6,0 m. v = λ/T = 6,0/4,0 = 1,5 m/s.'},
+ {id:'go03',rtti:'I',ld:'lopend',type:'mc',q:'Geluid gaat van lucht naar water. Daar is de geluidssnelheid ongeveer vier keer zo groot. Wat gebeurt er met f en λ?',opts:['f blijft gelijk en λ wordt vier keer zo groot.','f wordt vier keer zo groot en λ blijft gelijk.','f en λ worden allebei twee keer zo groot.','f blijft gelijk en λ wordt vier keer zo klein.'],a:0,uitleg:'De bron bepaalt de frequentie. Uit λ = v/f volgt dat λ net zoveel keer groter wordt als v.'},
+ {id:'go04',rtti:'R',ld:'deeltjes',type:'mc',q:'Hoe bewegen de luchtdeeltjes bij geluid?',opts:['heen en weer, in de richting van de golf','op en neer, dwars op de golf','met de golf mee naar je oor','ze staan stil'],a:0,uitleg:'Geluid in lucht is een longitudinale golf. De deeltjes blijven rond hun plek.'},
+ {id:'go05',rtti:'T1',ld:'deeltjes',type:'jo',q:'Juist of onjuist?',rij:[['Een golf in een touw is transversaal.',true],['Een golf neemt de stof waar hij doorheen gaat mee.',false],['Een golf brengt energie over.',true],['Licht is een longitudinale golf.',false]],uitleg:'Een golf brengt energie over, geen stof. Licht is transversaal.'},
+ {id:'go06',rtti:'T2',ld:'deeltjes',type:'mc',q:'Een golf in een touw loopt naar rechts. Een punt van het touw ligt in de evenwichtsstand. Vlak links ervan ligt het touw hoger. Welke kant beweegt het punt op?',opts:['omhoog','omlaag','naar rechts','het staat stil'],a:0,uitleg:'Een moment later ligt het stuk van links bij dit punt. Dat is hoger, dus het punt gaat omhoog.'},
+ {id:'go07',rtti:'T1',ld:'snaar',type:'getal',q:'Een snaar van 0,60 m trilt in de grondtoon. De golfsnelheid is 180 m/s. Bereken de frequentie.',a:150,tol:1,eenheid:'Hz',fouten:[[300,'Op de snaar past een halve golflengte.','formule']],uitleg:'λ = 2 × 0,60 = 1,2 m. f = 180/1,2 = 150 Hz.'},
+ {id:'go08',rtti:'T1',ld:'snaar',type:'getal',q:'De grondtoon van een snaar is 196 Hz. Bereken de frequentie van de tweede boventoon.',a:588,tol:1,eenheid:'Hz',fouten:[[392,'Dat is de eerste boventoon.','verwisseling']],uitleg:'De tweede boventoon heeft drie buiken: 3 × 196 = 588 Hz.'},
+ {id:'go09',rtti:'R',ld:'snaar',type:'mc',q:'Wat zit er bij de vaste uiteinden van een snaar?',opts:['altijd een knoop','altijd een buik','een knoop of een buik'],a:0,uitleg:'Een vast punt kan niet bewegen. Dat is een knoop.'},
+ {id:'go10',rtti:'T2',ld:'snaar',type:'mc',q:'Een gitarist drukt een snaar in, zodat het trillende stuk half zo lang is. De spanning blijft gelijk. Wat gebeurt er met de grondtoon?',opts:['De frequentie wordt twee keer zo groot.','De frequentie wordt twee keer zo klein.','De frequentie blijft gelijk.','De frequentie wordt vier keer zo groot.'],a:0,uitleg:'λ wordt twee keer zo klein en v blijft gelijk. Dus f = v/λ wordt twee keer zo groot.'},
+ {id:'go11',rtti:'T1',ld:'buis',type:'getal',q:'Een buis van 0,25 m is aan één kant gesloten. De geluidssnelheid is 343 m/s. Bereken de frequentie van de grondtoon.',a:343,tol:3,eenheid:'Hz',fouten:[[686,'Bij één gesloten kant past er een kwart golflengte in.','formule']],uitleg:'λ = 4 × 0,25 = 1,0 m. f = 343/1,0 = 343 Hz.'},
+ {id:'go12',rtti:'R',ld:'buis',type:'mc',q:'Een buis is aan één kant gesloten. Waar zit een buik?',opts:['bij het open uiteinde','bij het gesloten uiteinde','bij beide uiteinden','bij geen van de uiteinden'],a:0,uitleg:'Bij het open uiteinde kan de lucht vrij bewegen. Bij het gesloten uiteinde zit een knoop.'},
+ {id:'go13',rtti:'T2',ld:'buis',type:'mc',q:'Een buis is aan één kant gesloten. De grondtoon is 100 Hz. Welke frequentie heeft de eerste boventoon?',opts:['300 Hz','200 Hz','150 Hz','400 Hz'],a:0,ftag:{1:'redenering'},uitleg:'Na ¼λ past pas weer ¾λ. De golflengte is drie keer zo klein, dus f is drie keer zo groot.'},
+ {id:'go14',rtti:'T1',ld:'fase',niv:V,type:'getal',q:'Twee punten in een golf liggen 0,90 m uit elkaar. De golflengte is 0,60 m. Bereken het faseverschil.',a:1.5,tol:0.01,eenheid:'',uitleg:'Δφ = 0,90/0,60 = 1,5.'},
+ {id:'go15',rtti:'T1',ld:'fase',niv:V,type:'mc',q:'Twee punten in een golf hebben een faseverschil van 2,5. Hoe bewegen ze?',opts:['in tegenfase','in fase','geen van beide'],a:0,uitleg:'Er zit een half bij het hele getal: tegenfase.'},
+ {id:'go16',rtti:'T1',ld:'interferentie',niv:V,type:'getal',q:'Twee luidsprekers trillen in fase. Punt P ligt op 3,20 m en 4,10 m van de luidsprekers. De golflengte is 0,60 m. Hoeveel golflengtes is het wegverschil?',a:1.5,tol:0.01,eenheid:'',uitleg:'(4,10 − 3,20)/0,60 = 1,5. In P is een minimum.'},
+ {id:'go17',rtti:'R',ld:'interferentie',niv:V,type:'mc',q:'Twee bronnen trillen in fase. Wanneer versterken de golven elkaar in een punt het meest?',opts:['Als het wegverschil een heel aantal golflengtes is.','Als het wegverschil een halve golflengte is.','Als het punt dicht bij één bron ligt.','Als de golflengtes verschillend zijn.'],a:0,uitleg:'De golven komen dan in fase aan.'},
+ {id:'go18',rtti:'T1',ld:'tralie',niv:V,type:'getal',q:'Een tralie heeft 250 lijnen per mm. Bereken de tralieconstante in µm.',a:4,tol:0.02,eenheid:'µm',uitleg:'d = 1000 µm/250 = 4,00 µm.'},
+ {id:'go19',rtti:'T2',ld:'tralie',niv:V,type:'getal',q:'Laserlicht van 633 nm valt op een tralie met d = 2,00 µm. Bereken de hoek van het maximum van de tweede orde.',a:39.3,tol:0.3,eenheid:'°',fouten:[[18.45,'Dat is de eerste orde. Vergeet n = 2 niet.','invullen']],uitleg:'sin α = 2 × 0,633/2,00 = 0,633. α = 39,3°.'},
+ {id:'go20',rtti:'I',ld:'tralie',niv:V,type:'mc',q:'Wit licht valt op een tralie. Welke kleur zit in de eerste orde het verst van het midden?',opts:['rood','groen','blauw','alle kleuren even ver'],a:0,uitleg:'sin α = n·λ/d. Rood heeft de grootste golflengte en dus de grootste hoek.'},
+ {id:'go21',rtti:'T1',ld:'doppler',niv:V,type:'getal',q:'Een spectraallijn heeft op aarde een golflengte van 500,0 nm. Bij een ster is dat 500,2 nm. c = 3,00 × 10⁵ km/s. Bereken de snelheid van de ster in km/s.',a:120,tol:1.5,eenheid:'km/s',uitleg:'v = Δλ/λ·c = 0,2/500,0 × 3,00 × 10⁵ = 1,2 × 10² km/s.'},
+ {id:'go22',rtti:'T1',ld:'doppler',niv:V,type:'mc',q:'De lijnen in het spectrum van een ster zijn naar kortere golflengtes verschoven. Wat weet je?',opts:['De ster beweegt naar ons toe.','De ster beweegt van ons af.','De ster staat stil.','De ster is blauw.'],a:0,uitleg:'Voor een bron die nadert, zitten de golven dichter op elkaar.'},
+ {id:'go23',rtti:'T2',ld:'fase',niv:V,type:'mc',q:'Twee punten in een golf bewegen op elk moment precies hetzelfde. Hoe ver liggen ze uit elkaar?',opts:['een heel aantal golflengten','een halve golflengte','een kwart golflengte','anderhalve golflengte'],a:0,uitleg:'Punten in fase hebben een faseverschil van 1, 2, 3 … Dat hoort bij een heel aantal golflengten.'},
+ {id:'go24',rtti:'T1',ld:'interferentie',niv:V,type:'mc',q:'Twee luidsprekers geven in fase dezelfde toon. In punt P is het verschil in weglengte precies anderhalve golflengte. Wat hoor je in P?',opts:['zacht geluid, want de golven doven elkaar uit','hard geluid, want de golven versterken elkaar','een hogere toon','een lagere toon'],a:0,uitleg:'Bij een half aantal golflengten verschil komen de golven in tegenfase aan. Ze doven elkaar (bijna) uit.'},
+ {id:'go25',rtti:'I',ld:'doppler',niv:V,type:'mc',q:'Een ambulance rijdt met een constante snelheid op je af, rijdt langs en rijdt weg. Wat hoor je?',opts:['Eerst een te hoge toon, daarna een te lage toon.','Eerst een te lage toon, daarna een te hoge toon.','Een toon die steeds hoger wordt.','Steeds de echte toon, alleen harder en zachter.'],a:0,uitleg:'Voor de bron liggen de golffronten dichter op elkaar, achter de bron verder uit elkaar.'},
+ ]
+});
+})();

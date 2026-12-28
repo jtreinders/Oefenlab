@@ -612,6 +612,14 @@ window.ONDERDELEN = [
     plaatje: "img/trillingen.jpg",
     bestand: "natuurkunde/trillingen/index.html"
   },
+  {
+    vak: "natuurkunde", onderwerp: "geluid",
+    titel: "Golven", schooltype: "vwo", bouw: "boven", kwaliteitsstatus: "ontwikkeling",
+    soort: "Lab",
+    tekst: "Laat golven lopen, botsen en samenwerken. Reken met v = f · λ, staande golven en Doppler.", zoektekst: "Lopende golven, transversaal en longitudinaal, golflengte, golfsnelheid, v = f · λ, faseverschil, staande golf, snaar, open en gesloten buis, knopen en buiken, boventonen, interferentie, twee spleten, tralie en het dopplereffect. Havo en vwo bovenbouw.",
+    plaatje: "img/golven.jpg",
+    bestand: "natuurkunde/golven/index.html"
+  },
 
   {
     vak: "nederlands", onderwerp: "lezen",

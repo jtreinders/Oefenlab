@@ -1,13 +1,7 @@
 /* Trillingen – het beeld. Geen DOM. Elke beweging komt uit kern.js; de tijd loopt gelijk met de klok.
    De massa en de stip in de grafiek staan steeds op dezelfde hoogte: links gebeurt het, rechts wordt het getekend. */
 import {komma as k, Tveer, Tslinger, uitwijking, snelheid, gedempt, gedwongen, respons} from './kern.js';
-const INKT = '#16233b', VAK = '#c2410c', BLAUW = '#1d4fd8', GRIJS = '#8b95a5', GROEN = '#17703f', LICHT = '#f0a27c', LUCHT = '#9cc2ea', TAU = 2 * Math.PI, f = x => (+x).toFixed(1);
-const klem = (x, a, b) => Math.max(a, Math.min(b, x));
-const tx = (x, y, t, a = 'middle', m = 16, c = INKT) => `<text x="${f(x)}" y="${f(y)}" font-size="${m}" font-weight="700" text-anchor="${a}" fill="${c}" paint-order="stroke" stroke="#fff" stroke-width="3" stroke-linejoin="round">${t}</text>`;
-const lijn = (p, c = INKT, b = 2, e = '') => `<path d="M${p.map(q => q.map(f).join(' ')).join('L')}" fill="none" stroke="${c}" stroke-width="${b}" stroke-linecap="round" stroke-linejoin="round" ${e}/>`;
-const stip = 'stroke-dasharray="5 6"', bol = (x, y, r, c = VAK) => `<circle cx="${f(x)}" cy="${f(y)}" r="${r}" fill="${c}" stroke="${INKT}" stroke-width="2"/>`;
-function pijl(x, y, dx, dy, c, b = 4) { const L = Math.hypot(dx, dy); if (L < 5) return ''; const ux = dx / L, uy = dy / L, p = Math.min(12, L * .6); return lijn([[x, y], [x + dx - ux * p * .8, y + dy - uy * p * .8]], c, b) + `<path d="M${f(x + dx)} ${f(y + dy)}L${f(x + dx - ux * p - uy * p * .55)} ${f(y + dy - uy * p + ux * p * .55)}L${f(x + dx - ux * p + uy * p * .55)} ${f(y + dy - uy * p - ux * p * .55)}Z" fill="${c}"/>`; }
-const maat = (x1, y1, x2, y2) => { const v = x1 === x2; return lijn([[x1, y1], [x2, y2]], INKT, 1.8) + [[x1, y1], [x2, y2]].map(([x, y]) => v ? lijn([[x - 6, y], [x + 6, y]], INKT, 1.8) : lijn([[x, y - 6], [x, y + 6]], INKT, 1.8)).join(''); };
+import {INKT, VAK, BLAUW, GRIJS, GROEN, LICHT, LUCHT, TAU, f, klem, tx, lijn, stip, bol, pijl, maat, GR, assen, spoor} from '../../gedeeld/tekenbouw.js';
 /** Trekveer van (x, y0) naar (x, y1); de windingen gaan mee uit elkaar. */
 const veer = (x, y0, y1, b = 11, d = 2.4, n = 11) => { const a = y0 + 8, e = y1 - 6, p = [[x, y0], [x, a]]; for (let i = 0; i < n; i++) p.push([x + (i % 2 ? -b : b), a + (e - a) * (i + .5) / n]); p.push([x, e], [x, y1]); return lijn(p, INKT, d); };
 const veerH = (y, x0, x1, b = 11, n = 11) => { const p = [[x0, y]]; for (let i = 0; i < n; i++) p.push([x0 + 8 + (x1 - x0 - 16) * (i + .5) / n, y + (i % 2 ? -b : b)]); p.push([x1, y]); return lijn(p, INKT, 2.4); };
@@ -16,16 +10,6 @@ const blok = (x, y, m, naam = '', c = LICHT) => { const s = 15 + 17 * Math.cbrt(
 const blokTop = m => (15 + 17 * Math.cbrt(m / 500)) * .75;
 const VENSTERS = [1, 2, 3, 4, 5, 6, 8, 10, 12, 15, 20];
 export const venster = T => VENSTERS.find(w => w >= 2.2 * T) || 20;
-const GR = {x0: 178, x1: 466, y: 160};
-/** Assen van een (u,t)-diagram. De getallen langs de tijdas staan in de bewegende laag, want het blad schuift door. */
-const assen = (o = {}) => { const g = {...GR, h: 104, naam: 'u', ...o}; return lijn([[g.x0, g.y - g.h - 8], [g.x0, g.y + g.h]], INKT, 2) + lijn([[g.x0, g.y], [g.x1 + 6, g.y]], INKT, 2) + tx(g.x0 + 8, g.y - g.h - 2, g.naam, 'start', 14) + tx(g.x1 + 6, g.y - 8, 't (s)', 'end', 14); };
-/** Lijn van fn(t) op het huidige blad van W seconden, tot nu; met de stip en de tijdschaal. */
-function spoor(t, W, fn, sch, o = {}) {
-  const g = {...GR, kleur: VAK, ...o}, bl = Math.floor(t / W + 1e-9), t0 = bl * W, u = t - t0, X = s => g.x0 + (g.x1 - g.x0) * s / W, n = Math.max(2, Math.ceil(150 * u / W)), p = [];
-  for (let i = 0; i <= n; i++) p.push([X(u * i / n), g.y - sch * fn(t0 + u * i / n)]);
-  const stap = W <= 3 ? .5 : W <= 6 ? 1 : W <= 12 ? 2 : 5, tik = o.tik === false ? '' : Array.from({length: Math.floor(W / stap)}, (_, i) => { const s = (i + 1) * stap; return lijn([[X(s), g.y - 4], [X(s), g.y + 4]], INKT, 1.6) + (i % (W / stap > 6 ? 2 : 1) ? '' : tx(X(s), g.y + (o.onder ?? 20), k(t0 + s), 'middle', 13, '#4a5568')); }).join('');
-  return tik + lijn(p, g.kleur, 3) + bol(...p.at(-1), 5, g.kleur);
-}
 const koppel = (x, y, x2 = GR.x0) => lijn([[x, y], [x2, y]], GRIJS, 1.4, 'stroke-dasharray="2 5"');
 const even = (x0, x1, y) => lijn([[x0, y], [x1, y]], GRIJS, 1.5, stip);
 const FV = [[VAK, 'resulterende kracht'], [BLAUW, 'snelheid']];
