@@ -14354,5 +14354,30 @@
       "scheikunde/stoffenlab.html",
       "scheikunde/stoffen-hulpbeelden.js"
     ]
+  },
+  {
+    "id": "hulpknoppen-wiskunde-ronde-15",
+    "publicatiedatum": null,
+    "titel": "Hulpknoppen in zes wiskundelabs voor havo en vwo",
+    "omschrijving": "In Lijnen en stelsels, Parabolen, Ongelijkheden, Herleiden, Rekenen met letters en Groei staat onder lastige uitlegstappen nu de knop Ik snap het nog niet. Je krijgt dan een ander voorbeeld met een animatie, zoals een parabool die verschuift, zakjes met knikkers of twee kweekjes bacteriën die even snel verdubbelen.",
+    "vak": "wiskunde",
+    "lab": null,
+    "onderdeel": "Uitleg in zes labs",
+    "url": null,
+    "type": "verbeterd",
+    "prs": [
+      2623
+    ],
+    "status": "concept",
+    "publicatiebewijs": null,
+    "bewijsbestanden": [
+      "wiskunde/lijnenlab.html",
+      "wiskunde/parabolenlab.html",
+      "wiskunde/ongelijkhedenlab.html",
+      "wiskunde/herleidlab.html",
+      "wiskunde/letterslab.html",
+      "wiskunde/groeilab.html",
+      "wiskunde/uitlegrooster.js"
+    ]
   }
 ]
