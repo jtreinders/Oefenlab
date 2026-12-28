@@ -27,10 +27,10 @@ node bronnen/toetslab/nakijken/tolerantie.cjs bronnen/toetslab/src/banken/*.vrag
 | Nederlands (9 vaste banken) | nagekeken 28-12-2026 | #2689 |
 | Duits (2 vaste banken) | nagekeken 28-12-2026 | #2690 |
 | Frans (3 vaste banken) | nagekeken 28-12-2026 | #2691 |
-| hoger onderwijs (7 vaste banken) | nagekeken 28-12-2026 | #PRNR |
-| maatschappijleer (2 vaste banken) | nagekeken 28-12-2026 | #PRNR |
-| Engels (1 vaste bank) | nagekeken 28-12-2026, geen fouten | #PRNR |
-| natuurkunde, 3 banken van na #2272 (Drijven en vloeistofdruk, Energie en vermogen, Warmte) | nagekeken 28-12-2026, geen fouten | #PRNR |
+| hoger onderwijs (7 vaste banken) | nagekeken 28-12-2026 | #2692 |
+| maatschappijleer (2 vaste banken) | nagekeken 28-12-2026 | #2692 |
+| Engels (1 vaste bank) | nagekeken 28-12-2026, geen fouten | #2692 |
+| natuurkunde, 3 banken van na #2272 (Drijven en vloeistofdruk, Energie en vermogen, Warmte) | nagekeken 28-12-2026, geen fouten | #2692 |
 | de 30 techniekbanken uit #2671 | nog niet | |
 
 De banken met een generator (Krachten, Vergelijkingen, Vlakke figuren, Stoffenlab, Scheidingslab) hebben
