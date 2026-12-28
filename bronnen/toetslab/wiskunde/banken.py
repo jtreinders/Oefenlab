@@ -6,9 +6,9 @@ ROOT = pathlib.Path(__file__).resolve().parents[3]
 # vraag: (ld, type, q, extra-dict, rtti)
 def mc(ld,q,opts,a,uitleg,rtti='T1'): return dict(ld=ld,type='mc',q=q,opts=opts,a=a,uitleg=uitleg,rtti=rtti)
 def gt(ld,q,a,uitleg,tol=0.05,eenheid='',rtti='T1',fouten=None):
-    d=dict(ld=ld,type='getal',q=q,a=a,tol=tol,uitleg=uitleg,rtti=rtti)
+    d=dict(ld=ld,type='getal',q=q,a=round(a,10),tol=tol,uitleg=uitleg,rtti=rtti)
     if eenheid: d['eenheid']=eenheid
-    if fouten: d['fouten']=fouten
+    if fouten: d['fouten']=[[round(w,10),t] for w,t in fouten]
     return d
 def jo(ld,q,rij,uitleg,rtti='R'): return dict(ld=ld,type='jo',q=q,rij=rij,uitleg=uitleg,rtti=rtti)
 B=[]
@@ -59,20 +59,20 @@ B.append(('goniometrie','Goniometrie','Zijden benoemen, hellingen, tangens, sinu
  gt('hoek','Een ladder van 4 m staat 1,2 m van de muur. Bereken de hoek met de grond op één decimaal.',72.5,'cos α = 1,2 / 4, α = cos⁻¹(0,3) ≈ 72,5°.',eenheid='°',rtti='T2'),
  gt('ruimte','Balk ABCD.EFGH: AB = 8, BC = 6, CG = 5. Bereken ∠GAC op één decimaal.',26.6,'AC = 10; tan ∠GAC = 5/10; ∠GAC ≈ 26,6°.',eenheid='°',rtti='T2'),
  gt('hoek','Je staat 30 m van een toren. Je ogen zijn op 1,5 m hoogte. De toren is 21,5 m hoog. Bereken de hoek waaronder je de top ziet, in graden op één decimaal.',33.7,'Hoogteverschil 21,5 − 1,5 = 20. tan(hoek) = 20 : 30, hoek ≈ 33,7°.',eenheid='°',fouten=[[35.6,'Trek eerst je ooghoogte van de hoogte af.']]),
- gt('sincos','Driehoek ABC is gelijkbenig met AC = BC = 10 en ∠A = ∠B = 40°. Bereken AB in één decimaal.',15.3,'Teken de hoogtelijn CD. AD = cos 40° × 10 ≈ 7,66. AB = 2 × AD ≈ 15,3.',tol=0.051,fouten=[[7.7,'Dat is AD, de helft van AB.']])]))
+ gt('sincos','Driehoek ABC is gelijkbenig met AC = BC = 10 en ∠A = ∠B = 40°. Bereken AB op één decimaal.',15.3,'Teken de hoogtelijn CD. AD = cos 40° × 10 ≈ 7,66. AB = 2 × AD ≈ 15,3.',tol=0.051,fouten=[[7.7,'Dat is AD, de helft van AB.']])]))
 B.append(('gelijkvormigheid','Gelijkvormigheid','Vergrotingsfactor, verhoudingstabel, gelijke hoeken, zandloper, snavel, x stellen en ruimtefiguren.','gelijkvormigheidslab',[
  ('factor','Je kunt de vergrotingsfactor berekenen en gebruiken.',1),('tabel','Je kunt kruislings vermenigvuldigen.',2),('hoeken','Je kunt overstaande hoeken, F-hoeken en Z-hoeken herkennen.',3),
  ('zand','Je kunt zijden berekenen in een zandloper.',4),('snavel','Je kunt zijden berekenen in een snavel.',5),('x','Je kunt een lengte berekenen door x te stellen.',6),('ruimte','Je kunt gelijkvormigheid gebruiken in de ruimte.',8)],[
  gt('factor','Driehoek PQR is een vergroting van ABC. AB = 4 en PQ = 10. Wat is de vergrotingsfactor?',2.5,'10 : 4 = 2,5.',fouten=[[0.4,'Omgekeerd: nieuw gedeeld door oud.']]),
- gt('factor','Factor 1,5; BC = 6. Hoe lang is QR?',9,'1,5 × 6 = 9.'),
- gt('tabel','Verhoudingstabel: 4 | 6 boven, 10 | x onder. Bereken x.',15,'4x = 60, x = 15.'),
+ gt('factor','Driehoek PQR is een vergroting van driehoek ABC met factor 1,5. BC = 6. Hoe lang is QR?',9,'1,5 × 6 = 9.'),
+ gt('tabel','In een verhoudingstabel staat in de bovenste rij 4 en 6. In de onderste rij staat 10 en x. Bereken x.',15,'4x = 60, x = 15.'),
  mc('hoeken','Twee evenwijdige lijnen en een snijlijn. Hoeken die aan verschillende kanten van de snijlijn tussen de evenwijdige lijnen liggen, heten …',['F-hoeken','Z-hoeken','overstaande hoeken'],1,'Z-hoeken: aan verschillende kanten, tussen de lijnen.','R'),
  gt('hoeken','Bij twee evenwijdige lijnen is een hoek 65°. Hoe groot is de hoek ernaast op dezelfde lijn?',115,'Samen 180°: 180 − 65 = 115°.',eenheid='°'),
  mc('zand','AB ∥ CD en AC en BD snijden in S. Waarom zijn △SAB en △SCD gelijkvormig?',['overstaande hoeken en Z-hoeken','twee gelijke zijden','F-hoeken bij A en B'],0,'∠S overstaand, ∠A = ∠C (Z-hoeken).','I'),
- gt('zand','Zandloper: SA = 5, SC = 7,5, AB = 6. Bereken CD.',9,'Factor 1,5: CD = 9.'),
- gt('snavel','DE ∥ BC, AD = 3, AB = 9, BC = 12. Bereken DE.',4,'Factor 3/9 = 1/3: DE = 4.',fouten=[[6,'AD hoort bij AB, niet bij DB.']]),
- gt('x','DE ∥ BC, AD = x, DB = 4, DE = 3, BC = 7. Bereken x.',3,'x : (x + 4) = 3 : 7 → 7x = 3x + 12 → x = 3.',rtti='T2'),
- gt('ruimte','Piramide T.ABCD, AB = 10, TA = 6, PQ ∥ AB met TP = 2,4. Bereken PQ.',4,'Factor 2,4/6 = 0,4: PQ = 4.',rtti='T2'),
+ gt('zand','AC en BD snijden elkaar in S en AB ∥ CD (een zandloper). SA = 5, SC = 7,5 en AB = 6. Bereken CD.',9,'Factor 1,5: CD = 9.'),
+ gt('snavel','In driehoek ABC ligt D op AB en E op AC, met DE ∥ BC. AD = 3, AB = 9, BC = 12. Bereken DE.',4,'Factor 3/9 = 1/3: DE = 4.',fouten=[[6,'AD hoort bij AB, niet bij DB.']]),
+ gt('x','In driehoek ABC ligt D op AB en E op AC, met DE ∥ BC. AD = x, DB = 4, DE = 3, BC = 7. Bereken x.',3,'x : (x + 4) = 3 : 7 → 7x = 3x + 12 → x = 3.',rtti='T2'),
+ gt('ruimte','In piramide T.ABCD ligt P op TA en Q op TB, met PQ ∥ AB. AB = 10, TA = 6 en TP = 2,4. Bereken PQ.',4,'Factor 2,4/6 = 0,4: PQ = 4.',rtti='T2'),
  gt('factor','Een kaart heeft schaal 1 : 25 000. Op de kaart is een weg 6 cm. Hoeveel km is de weg in het echt?',1.5,'6 × 25 000 = 150 000 cm = 1,5 km.',tol=0.005,eenheid='km',fouten=[[15,'150 000 cm is 1500 m, dus 1,5 km.']]),
  gt('factor','Een foto wordt vergroot met factor 3. De oppervlakte was 40 cm². Hoe groot is de oppervlakte nu?',360,'Oppervlakte × k² = 40 × 9 = 360 cm².',eenheid='cm²',fouten=[[120,'Bij oppervlakte vermenigvuldig je met k², niet met k.']]),
  gt('snavel','In driehoek ABC is P het midden van AC en Q het midden van BC. AB = 14. Hoe lang is PQ?',7,'PQ is een middenparallel: △CPQ ~ △CAB met factor ½. PQ = 7.',fouten=[[28,'De middenparallel is half zo lang als AB.']])]))
@@ -86,7 +86,7 @@ B.append(('herleiden','Herleiden','Haakjes wegwerken, merkwaardige producten, br
  mc('breuk','(x² − 9) / (x − 3) = …',['x − 3','x + 3','x − 9'],1,'x² − 9 = (x + 3)(x − 3).','T1'),
  gt('gebr','Los op: 18 / x = 4.',4.5,'4x = 18, x = 4,5.'),
  gt('gebr','Los op: 20 / (x + 2) = 4.',3,'4(x + 2) = 20, x + 2 = 5, x = 3.'),
- mc('wortel','√72 = …',['6√2','2√6','3√8'],0,'72 = 36 · 2, √36 = 6.','T1'),
+ mc('wortel','√72 = …',['6√2','2√6','36√2'],0,'72 = 36 · 2, √36 = 6.','T1'),
  mc('wortel','6 / √3 = …',['2√3','3√2','√2'],0,'6√3 / 3 = 2√3.','T1'),
  gt('wvgl','Los op: √(x + 3) = 5.',22,'x + 3 = 25, x = 22.'),
  mc('wvgl','√(x + 1) = −4. Wat is de oplossing?',['x = 15','x = 17','geen oplossing'],2,'Een wortel is nooit negatief.','I'),
@@ -148,7 +148,7 @@ B.append(('verbanden','Allerlei verbanden','Periodieke verbanden, machtsfuncties
  mc('vgl','Los op: x⁶ = −5.',['x ≈ −1,31','x ≈ ±1,31','geen oplossing'],2,'Een even macht is nooit negatief.','I'),
  mc('vorm','Bij een omgekeerd evenredig verband is x · y steeds even groot. Welke formule hoort erbij?',['y = 12 : x','y = 12x','y = x + 12'],0,'x · y = 12, dus y = 12 : x.','R'),
  gt('vgl','Los op: 3√x = 18.',36,'√x = 6, dus x = 36.',fouten=[[6,'Je moet nog kwadrateren: √x = 6, dus x = 36.']]),
- gt('vgl','Inklemmen: 2x³ = 100. Geef x in één decimaal.',3.7,'x = 3,6: 93,3. x = 3,7: 101,3. Dichter bij 100 is 3,7.',tol=0.05,rtti='T2'),
+ gt('vgl','Inklemmen: 2x³ = 100. Geef x op één decimaal.',3.7,'x = 3,6: 93,3. x = 3,7: 101,3. Dichter bij 100 is 3,7.',tol=0.05,rtti='T2'),
  gt('per','Een periodieke grafiek heeft evenwichtsstand 6, amplitude 4 en periode 8. Bij t = 0 zit hij op de evenwichtsstand en gaat hij omhoog. Op welk tijdstip zit het eerste dal?',6,'Een periode bestaat uit vier stukken van 2: top bij t = 2, evenwichtsstand bij 4, dal bij t = 6.',fouten=[[4,'Na een halve periode ben je terug op de evenwichtsstand.']])]))
 def js_(x):
     if isinstance(x,bool): return 'true' if x else 'false'

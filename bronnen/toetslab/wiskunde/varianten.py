@@ -7,13 +7,26 @@ from banken import B, schrijf, mc, gt, jo
 
 N_EXTRA = 4
 
+def r(x, d=1):
+    """Afronden zoals op school: een 5 gaat naar boven. De kleine marge vangt binaire resten op (57 / 400 = 14,25%)."""
+    y = math.floor(abs(x) * 10**d + 0.5 + 1e-9) / 10**d
+    return -y if x < 0 else y
 def nl(x, d=None):
-    if d is not None:
-        x = math.floor(x * 10**d + 0.5) / 10**d if x >= 0 else -math.floor(-x * 10**d + 0.5) / 10**d
-    if abs(x - round(x)) < 1e-9: s = str(int(round(x)))
-    else: s = ('%.6f' % x).rstrip('0').rstrip('.')
+    """Getal in Nederlandse schrijfwijze: komma, echt minteken en spaties vanaf 10 000."""
+    if d is not None: x = r(x, d)
+    if abs(x - round(x)) < 1e-9 and (x == 0 or abs(x) > 0.5):
+        k = int(round(x)); s = f'{k:,}'.replace(',', ' ') if abs(k) >= 10000 else str(k)
+    else: s = ('%.*f' % (10 if abs(x) < 1e-3 else 6, x)).rstrip('0').rstrip('.')
     return s.replace('-', '−').replace('.', ',')
-def r(x, d=1): return math.floor(x * 10**d + 0.5) / 10**d if x >= 0 else -math.floor(-x * 10**d + 0.5) / 10**d
+def nd(x, d):
+    """Afgerond met precies d decimalen: 14 op één decimaal is 14,0."""
+    return f'{r(x, d):.{d}f}'.replace('-', '−').replace('.', ',')
+def ca(x, d):
+    """'= 5' als het getal precies uitkomt, anders '≈ 4,98' met het gevraagde aantal decimalen."""
+    return f'= {nl(x)}' if abs(x - r(x, d)) < 1e-9 else f'≈ {nd(x, d)}'
+def eur(x):
+    """Bedrag: hele euro's kaal, anders met centen."""
+    return nl(x) if abs(x - round(x)) < 1e-9 else nd(x, 2)
 def sg(k, txt='', eerste=False):
     """term met teken: sg(-3,'x') -> ' − 3x'; coëfficiënt 1 weglaten bij een letter."""
     if k == 0: return ''
@@ -84,7 +97,7 @@ def _(R):
     d, e = nz(R, -6, 6), nz(R, -6, 6)
     while e == d or e == -d: e = nz(R, -6, 6)
     a = R.choice([-1, 2, -2, 3])
-    o = [f'x = {nl(d)} en x = {nl(e)}', f'x = {nl(-d)} en x = {nl(-e)}', f'x = {nl(a)}, x = {nl(d)} en x = {nl(e)}']
+    o = [f'x = {nl(d)} en x = {nl(e)}', f'x = {nl(-d)} en x = {nl(-e)}', f'x = {nl(next(k for k in (a, -a, 7) if k not in (d, e)))}, x = {nl(d)} en x = {nl(e)}']
     return mc('nul', f'Wat zijn de nulpunten van f(x) = {coef(a)}{hk(d)}{hk(e)}?', o, 0,
               f'Elk haakje is 0: {hk(d)[1:-1]} = 0 geeft x = {nl(d)}, {hk(e)[1:-1]} = 0 geeft x = {nl(e)}.', 'R')
 @gen('parabolen', 9)
@@ -139,7 +152,7 @@ def _(R):
         a, b = R.randint(2, 11), R.randint(2, 11)
         c = math.sqrt(a*a+b*b)
         if abs(c-round(c)) > 0.05: break
-    return gt('c', f'Hoek C is recht, AC = {a} en BC = {b}. Bereken AB op één decimaal.', r(c), f'AB = √({a*a} + {b*b}) = √{a*a+b*b} ≈ {nl(c,1)}.')
+    return gt('c', f'Hoek C is recht, AC = {a} en BC = {b}. Bereken AB op één decimaal.', r(c), f'AB = √({a*a} + {b*b}) = √{a*a+b*b} {ca(c, 1)}.')
 @gen('pythagoras', 5)
 def _(R):
     a, b, c = R.choice(TRIPELS)
@@ -152,7 +165,7 @@ def _(R):
         c, a = R.randint(6, 15), R.randint(2, 12)
         if a < c and abs(math.sqrt(c*c-a*a) % 1) > 0.05: break
     v = math.sqrt(c*c-a*a)
-    return gt('a', f'Hoek R is recht, PQ = {c} en QR = {a}. Bereken PR op één decimaal.', r(v), f'PR = √({c*c} − {a*a}) = √{c*c-a*a} ≈ {nl(v,1)}.')
+    return gt('a', f'Hoek R is recht, PQ = {c} en QR = {a}. Bereken PR op één decimaal.', r(v), f'PR = √({c*c} − {a*a}) = √{c*c-a*a} {ca(v, 1)}.')
 def _recht(R):
     if R.random() < .5:
         a, b, c = R.choice(TRIPELS); return a, b, c, True
@@ -170,7 +183,7 @@ def _(R):
     L, d = R.choice([3, 4, 5, 6, 7]), R.choice([0.8, 1.2, 1.5, 1.6, 1.8, 2])
     h = math.sqrt(L*L-d*d)
     return gt('toep', f'Een ladder van {L} m staat tegen een muur. De voet staat {nl(d)} m van de muur. Hoe hoog komt de ladder? Rond af op één decimaal.', r(h),
-              f'√({L*L} − {nl(d*d)}) = √{nl(L*L-d*d)} ≈ {nl(h,1)}.', eenheid='m', rtti='T2')
+              f'√({L*L} − {nl(d*d)}) = √{nl(L*L-d*d)} {ca(h, 1)}.', eenheid='m', rtti='T2')
 @gen('pythagoras', 10)
 def _(R):
     a, b, c = R.choice(TRIPELS[:5]); x1, y1 = R.randint(-3, 3), R.randint(-3, 3)
@@ -182,7 +195,7 @@ def _(R):
     l, b, h = R.randint(3, 9), R.randint(2, 7), R.randint(2, 10)
     d = math.sqrt(l*l+b*b+h*h)
     return gt('ruimte', f'Balk ABCD.EFGH heeft AB = {l}, BC = {b} en BF = {h}. Bereken AG op één decimaal.', r(d),
-              f'AC² = {l*l} + {b*b} = {l*l+b*b}; AG² = {l*l+b*b} + {h*h} = {l*l+b*b+h*h}; AG ≈ {nl(d,1)}.', rtti='T2')
+              f'AC² = {l*l} + {b*b} = {l*l+b*b}; AG² = {l*l+b*b} + {h*h} = {l*l+b*b+h*h}; AG {ca(d, 1)}.', rtti='T2')
 
 # ---------------- goniometrie ----------------
 S, C, T = (lambda g: math.sin(math.radians(g))), (lambda g: math.cos(math.radians(g))), (lambda g: math.tan(math.radians(g)))
@@ -206,49 +219,49 @@ def _(R):
 @gen('goniometrie', 4)
 def _(R):
     p = R.choice([5, 6, 10, 12, 15, 20]); g = deg(math.atan(p/100))
-    return gt('helling', f'Een helling is {p}%. Bereken de hellingshoek op één decimaal.', r(g), f'tan⁻¹({nl(p/100)}) ≈ {nl(g,1)}°.', eenheid='°',
+    return gt('helling', f'Een helling is {p}%. Bereken de hellingshoek op één decimaal.', r(g), f'tan⁻¹({nl(p/100)}) {ca(g, 1)}°.', eenheid='°',
               fouten=[[p, f'{p}% is geen hoek van {p}°. Gebruik tan⁻¹.']])
 @gen('goniometrie', 5)
 def _(R):
     a, b = R.choice([25, 30, 35, 40, 55, 62]), R.randint(4, 12); v = T(a)*b
-    return gt('tan', f'Hoek C is recht, ∠A = {a}° en AC = {b}. Bereken BC op één decimaal.', r(v), f'BC = tan {a}° × {b} ≈ {nl(v,1)}.',
+    return gt('tan', f'Hoek C is recht, ∠A = {a}° en AC = {b}. Bereken BC op één decimaal.', r(v), f'BC = tan {a}° × {b} {ca(v, 1)}.',
               fouten=[[r(b/T(a)), 'De onbekende staat boven de streep: vermenigvuldig.']])
 @gen('goniometrie', 6)
 def _(R):
     a, b = R.choice([28, 36, 50, 58, 65]), R.randint(4, 12); v = b/T(a)
-    return gt('tan', f'Hoek C is recht, ∠A = {a}° en BC = {b}. Bereken AC op één decimaal.', r(v), f'AC = {b} : tan {a}° ≈ {nl(v,1)}.',
+    return gt('tan', f'Hoek C is recht, ∠A = {a}° en BC = {b}. Bereken AC op één decimaal.', r(v), f'AC = {b} : tan {a}° {ca(v, 1)}.',
               fouten=[[r(b*T(a)), 'AC staat onder de streep: deel door tan A.']])
 @gen('goniometrie', 7)
 def _(R):
     a, c = R.choice([32, 38, 44, 52, 60]), R.randint(6, 15); v = S(a)*c
-    return gt('sincos', f'Hoek C is recht, ∠A = {a}° en AB = {c}. Bereken BC op één decimaal.', r(v), f'BC = sin {a}° × {c} ≈ {nl(v,1)}.',
+    return gt('sincos', f'Hoek C is recht, ∠A = {a}° en AB = {c}. Bereken BC op één decimaal.', r(v), f'BC = sin {a}° × {c} {ca(v, 1)}.',
               fouten=[[r(C(a)*c), 'Dat is AC (cosinus). BC is overstaand: sinus.']])
 @gen('goniometrie', 8)
 def _(R):
     a, b = R.choice([22, 34, 41, 48, 57]), R.randint(5, 12); v = b/C(a)
     return gt('sincos', f'Hoek C is recht, ∠A = {a}° en AC = {b}. Bereken AB op één decimaal.', r(v),
-              f'cos {a}° = {b} / AB, dus AB = {b} : cos {a}° ≈ {nl(v,1)}.', fouten=[[r(b*C(a)), 'AB staat onder de streep: deel door cos A.']])
+              f'cos {a}° = {b} / AB, dus AB = {b} : cos {a}° {ca(v, 1)}.', fouten=[[r(b*C(a)), 'AB staat onder de streep: deel door cos A.']])
 @gen('goniometrie', 9)
 def _(R):
     while True:
         o, s = R.randint(2, 9), R.randint(5, 14)
         if o < s: break
     g = deg(math.asin(o/s))
-    return gt('hoek', f'Hoek C is recht, BC = {o} en AB = {s}. Bereken ∠A op één decimaal.', r(g), f'sin A = {o}/{s}, ∠A = sin⁻¹({o}/{s}) ≈ {nl(g,1)}°.',
+    return gt('hoek', f'Hoek C is recht, BC = {o} en AB = {s}. Bereken ∠A op één decimaal.', r(g), f'sin A = {o}/{s}, ∠A = sin⁻¹({o}/{s}) {ca(g, 1)}°.',
               eenheid='°', fouten=[[r(90-g), 'Dat is ∠B. Kijk vanuit hoek A.']])
 @gen('goniometrie', 10)
 def _(R):
     L, d = R.choice([3, 4, 5, 6]), R.choice([0.8, 1, 1.2, 1.5])
     g = deg(math.acos(d/L))
     return gt('hoek', f'Een ladder van {L} m staat {nl(d)} m van de muur. Bereken de hoek met de grond op één decimaal.', r(g),
-              f'cos α = {nl(d)} / {L}, α = cos⁻¹({nl(d/L,3)}) ≈ {nl(g,1)}°.', eenheid='°', rtti='T2')
+              f'cos α = {nl(d)} / {L}, α = cos⁻¹({nl(d/L,3)}) {ca(g, 1)}°.', eenheid='°', rtti='T2')
 @gen('goniometrie', 11)
 def _(R):
     l, b, h = R.choice([(6,8,10),(9,12,15),(5,12,13),(8,15,17)])[0], None, None
     a, b2, c = R.choice([(6,8,10),(9,12,15),(5,12,13),(8,15,17),(3,4,5)])
     h = R.randint(3, 12); g = deg(math.atan(h/c))
     return gt('ruimte', f'Balk ABCD.EFGH: AB = {a}, BC = {b2}, CG = {h}. Bereken ∠GAC op één decimaal.', r(g),
-              f'AC = {c}; tan ∠GAC = {h}/{c}; ∠GAC ≈ {nl(g,1)}°.', eenheid='°', rtti='T2')
+              f'AC = {c}; tan ∠GAC = {h}/{c}; ∠GAC {ca(g, 1)}°.', eenheid='°', rtti='T2')
 
 # ---------------- gelijkvormigheid ----------------
 @gen('gelijkvormigheid', 1)
@@ -259,13 +272,13 @@ def _(R):
 @gen('gelijkvormigheid', 2)
 def _(R):
     k, a = R.choice([1.5, 2.5, 3, 0.5, 4]), R.choice([4, 6, 8, 10])
-    return gt('factor', f'Factor {nl(k)}; BC = {a}. Hoe lang is QR?', k*a, f'{nl(k)} × {a} = {nl(k*a)}.')
+    return gt('factor', f'Driehoek PQR is een vergroting van driehoek ABC met factor {nl(k)}. BC = {a}. Hoe lang is QR?', k*a, f'{nl(k)} × {a} = {nl(k*a)}.')
 @gen('gelijkvormigheid', 3)
 def _(R):
     while True:
         a, b, c = R.randint(2, 9), R.randint(2, 12), R.randint(3, 15)
         if a != b and (b*c) % a == 0: break
-    return gt('tabel', f'Verhoudingstabel: {a} | {b} boven, {c} | x onder. Bereken x.', b*c//a, f'{a}x = {b} · {c} = {b*c}, x = {nl(b*c//a)}.')
+    return gt('tabel', f'In een verhoudingstabel staat in de bovenste rij {a} en {b}. In de onderste rij staat {c} en x. Bereken x.', b*c//a, f'{a}x = {b} · {c} = {b*c}, x = {nl(b*c//a)}.')
 @gen('gelijkvormigheid', 4)
 def _(R):
     s = R.choice(['F', 'Z', 'O'])
@@ -280,12 +293,12 @@ def _(R):
 @gen('gelijkvormigheid', 7)
 def _(R):
     k, sa, ab = R.choice([1.5, 2, 2.5, 3]), R.choice([2, 4, 6]), R.choice([3, 4, 5, 6, 8])
-    return gt('zand', f'Zandloper: SA = {sa}, SC = {nl(sa*k)}, AB = {ab}. Bereken CD.', k*ab, f'Factor {nl(k)}: CD = {nl(k*ab)}.')
+    return gt('zand', f'AC en BD snijden elkaar in S en AB ∥ CD (een zandloper). SA = {sa}, SC = {nl(sa*k)} en AB = {ab}. Bereken CD.', k*ab, f'Factor {nl(k)}: CD = {nl(k*ab)}.')
 @gen('gelijkvormigheid', 8)
 def _(R):
     ad, k, de = R.choice([2, 3, 4, 5]), R.choice([2, 3, 4]), R.choice([3, 4, 5, 6])
     ab, bc = ad*k, de*k
-    return gt('snavel', f'DE ∥ BC, AD = {ad}, AB = {ab}, BC = {bc}. Bereken DE.', de, f'Factor {ad}/{ab}: DE = {bc} : {k} = {de}.',
+    return gt('snavel', f'In driehoek ABC ligt D op AB en E op AC, met DE ∥ BC. AD = {ad}, AB = {ab}, BC = {bc}. Bereken DE.', de, f'Factor {ad}/{ab}: DE = {bc} : {k} = {de}.',
               fouten=[[bc*ad/(ab-ad), 'AD hoort bij AB, niet bij DB.']])
 @gen('gelijkvormigheid', 9)
 def _(R):
@@ -293,12 +306,12 @@ def _(R):
         db, de, bc = R.randint(2, 8), R.randint(2, 7), R.randint(4, 12)
         if bc > de and (de*db) % (bc-de) == 0: break
     x = de*db//(bc-de)
-    return gt('x', f'DE ∥ BC, AD = x, DB = {db}, DE = {de}, BC = {bc}. Bereken x.', x,
-              f'x : (x + {db}) = {de} : {bc} → {bc}x = {de}x + {de*db} → {bc-de}x = {de*db} → x = {x}.', rtti='T2')
+    return gt('x', f'In driehoek ABC ligt D op AB en E op AC, met DE ∥ BC. AD = x, DB = {db}, DE = {de}, BC = {bc}. Bereken x.', x,
+              f'x : (x + {db}) = {de} : {bc} → {bc}x = {de}x + {de*db} → {f"{bc-de}x = {de*db} → " if bc-de > 1 else ""}x = {x}.', rtti='T2')
 @gen('gelijkvormigheid', 10)
 def _(R):
     ab, ta, k = R.choice([8, 10, 12]), R.choice([5, 6, 8, 10]), R.choice([0.25, 0.4, 0.5, 0.75])
-    return gt('ruimte', f'Piramide T.ABCD, AB = {ab}, TA = {ta}, PQ ∥ AB met TP = {nl(ta*k)}. Bereken PQ.', ab*k,
+    return gt('ruimte', f'In piramide T.ABCD ligt P op TA en Q op TB, met PQ ∥ AB. AB = {ab}, TA = {ta} en TP = {nl(ta*k)}. Bereken PQ.', ab*k,
               f'Factor {nl(ta*k)}/{ta} = {nl(k)}: PQ = {nl(ab*k)}.', rtti='T2')
 
 # ---------------- herleiden ----------------
@@ -354,11 +367,11 @@ def _(R):
 @gen('herleiden', 10)
 def _(R):
     c, k = nz(R, -5, 9), R.randint(2, 8)
-    return gt('wvgl', f'Los op: √(x {"+" if c>=0 else "−"} {abs(c)}) = {k}.', k*k-c, f'x {"+" if c>=0 else "−"} {abs(c)} = {k*k}, x = {k*k-c}.')
+    return gt('wvgl', f'Los op: √(x {"+" if c>=0 else "−"} {abs(c)}) = {k}.', k*k-c, f'x {"+" if c>=0 else "−"} {abs(c)} = {k*k}, x = {nl(k*k-c)}.')
 @gen('herleiden', 11)
 def _(R):
     c, k = R.randint(1, 9), R.randint(2, 6)
-    return mc('wvgl', f'√(x + {c}) = −{k}. Wat is de oplossing?', [f'x = {k*k-c}', f'x = {k*k+c}', 'geen oplossing'], 2, 'Een wortel is nooit negatief.', 'I')
+    return mc('wvgl', f'√(x + {c}) = −{k}. Wat is de oplossing?', [f'x = {nl(k*k-c)}', f'x = {k*k+c}', 'geen oplossing'], 2, 'Een wortel is nooit negatief.', 'I')
 @gen('herleiden', 12)
 def _(R):
     p, r_ = nz(R, -6, 6), R.randint(-9, 9)
@@ -482,24 +495,24 @@ def _(R):
     g = R.choice([0.95, 0.88, 0.75, 1.06, 1.15])
     p = round(abs(g-1)*100)
     return gt('factor', f'De groeifactor is {nl(g)}. Hoeveel procent {"af" if g<1 else "toe"}name is dat?', p,
-              f'{nl(g*100)}% − 100% = {"−" if g<1 else "+"}{p}%.', eenheid='%')
+              f'{nl(g*100)}% − 100% = {"−" if g<1 else "+"}{p}%, dus {p}% {"af" if g<1 else "toe"}name.', eenheid='%')
 @gen('groei', 4)
 def _(R):
     b, p, t = R.choice([500, 1500, 2500, 4000]), R.choice([2, 2.5, 4, 5]), R.choice([5, 8, 12, 15])
     v = round(b*(1+p/100)**t, 2)
     return gt('formule', f'Je zet € {b} op de bank tegen {nl(p)}% per jaar. Hoeveel staat er na {t} jaar? Rond af op centen.', v,
-              f'{b} · {nl(1+p/100)}^{t} ≈ {nl(v,2)}.', tol=0.005, eenheid='euro', fouten=[[b*(1+p/100*t), 'Dat is lineair. Elk jaar komt er een percentage van het nieuwe bedrag bij.']])
+              f'{b} · {nl(1+p/100)}^{t} {ca(b*(1+p/100)**t, 2)}.', tol=0.005, eenheid='euro', fouten=[[b*(1+p/100*t), 'Dat is lineair. Elk jaar komt er een percentage van het nieuwe bedrag bij.']])
 @gen('groei', 5)
 def _(R):
     g = R.choice([1.05, 1.2, 1.15, 0.9, 1.3])
     v = round(g**7, 3)
-    return gt('eenheid', f'De groeifactor per dag is {nl(g)}. Bereken de groeifactor per week op drie decimalen.', v, f'{nl(g)}^7 ≈ {nl(v)}.', tol=0.0005,
+    return gt('eenheid', f'De groeifactor per dag is {nl(g)}. Bereken de groeifactor per week op drie decimalen.', v, f'{nl(g)}^7 {ca(g**7, 3)}.', tol=0.0005,
               fouten=[[7*g, 'Het moet tot de macht 7.']])
 @gen('groei', 6)
 def _(R):
     g, (n, eenh) = R.choice([1.2, 1.3, 2, 0.8]), R.choice([(12, 'maand'), (4, 'kwartaal')])
     v = round(g**(1/n), 4)
-    return gt('eenheid', f'De groeifactor per jaar is {nl(g)}. Bereken de groeifactor per {eenh} op vier decimalen.', v, f'{nl(g)}^(1/{n}) ≈ {nl(v)}.', tol=0.00005,
+    return gt('eenheid', f'De groeifactor per jaar is {nl(g)}. Bereken de groeifactor per {eenh} op vier decimalen.', v, f'{nl(g)}^(1/{n}) {ca(g**(1/n), 4)}.', tol=0.00005,
               fouten=[[round(g/n, 4), f'Delen door {n} mag niet: neem de {n}e-machtswortel.']])
 @gen('groei', 7)
 def _(R):
@@ -572,7 +585,7 @@ def _(R):
     a, xt = R.choice([-0.02, -0.04, -0.05, -0.01]), R.choice([10, 15, 20, 25])
     b = -2 * a * xt; h = a * xt * xt + b * xt
     return gt('top', f'Een boogbrug heeft de formule h = −{nl(-a)}x² + {nl(b)}x. Hier is x de afstand in meter en h de hoogte in meter. Hoe hoog is de boog op het hoogste punt?', r(h, 2),
-              f'Top bij x = −{nl(b)} : (2 · −{nl(-a)}) = {nl(xt)}. h = {nl(r(h, 2))} m.', eenheid='m', rtti='T2')
+              f'Top bij x = −{nl(b)} : (2 · −{nl(-a)}) = {nl(xt)}. h {ca(h, 2)} m.', eenheid='m', rtti='T2')
 @gen('gelijkvormigheid', 11)
 def _(R):
     sc, cm = R.choice([10000, 25000, 50000, 20000]), R.choice([3, 4, 6, 8, 12])
@@ -589,7 +602,7 @@ def _(R):
     d, oog, h = R.choice([20, 25, 30, 40, 50]), R.choice([1.5, 1.6, 1.7]), R.choice([15, 18, 21.5, 25, 32])
     hk_ = math.degrees(math.atan((h - oog) / d)); fout = math.degrees(math.atan(h / d))
     return gt('hoek', f'Je staat {d} m van een toren. Je ogen zijn op {nl(oog)} m hoogte. De toren is {nl(h)} m hoog. Bereken de hoek waaronder je de top ziet, in graden op één decimaal.', r(hk_, 1),
-              f'Hoogteverschil {nl(h)} − {nl(oog)} = {nl(r(h-oog,2))}. tan(hoek) = {nl(r(h-oog,2))} : {d}, hoek ≈ {nl(r(hk_,1))}°.', eenheid='°', fouten=[[r(fout, 1), 'Trek eerst je ooghoogte van de hoogte af.']])
+              f'Hoogteverschil {nl(h)} − {nl(oog)} {ca(h-oog, 2)}. tan(hoek) {ca(h-oog, 2)} : {d}, hoek {ca(hk_, 1)}°.', eenheid='°', fouten=[[r(fout, 1), 'Trek eerst je ooghoogte van de hoogte af.']])
 @gen('pythagoras', 12)
 def _(R):
     l, b, h = R.randint(4, 12), R.randint(2, 8), R.randint(2, 8)
@@ -598,23 +611,26 @@ def _(R):
 @gen('lijnen', 10)
 def _(R):
     b0, a, jaar0, jaar = R.randint(3, 9), R.choice([0.5, 0.25, 1.5, 2]), R.choice([2015, 2018, 2020]), 0
-    dt = -R.randint(2, 5); jaar = jaar0 + dt; L = b0 + a * dt
-    return gt('fw', f'De lengte van een boom is L = {b0} + {nl(a)}t, met t in jaren en t = 0 in {jaar0}. Hoe lang was de boom in {jaar}?', L,
-              f'{jaar} is t = {nl(dt)}. L = {b0} + {nl(a)} · {nl(dt)} = {nl(L)}.', fouten=[[b0 - a * dt, 'Vóór ' + str(jaar0) + ' is t negatief.']])
+    dt = -R.randint(2, 5); jaar = jaar0 + dt
+    if b0 + a * dt < 1: b0 += 10   # een boom heeft geen negatieve lengte
+    L = b0 + a * dt
+    return gt('fw', f'De lengte van een boom is L = {b0} + {nl(a)}t, met L in meter, t in jaren en t = 0 in {jaar0}. Hoe lang was de boom in {jaar}?', L,
+              f'{jaar} is t = {nl(dt)}. L = {b0} + {nl(a)} · {nl(dt)} = {nl(L)} m.', eenheid='m', fouten=[[b0 - a * dt, 'Vóór ' + str(jaar0) + ' is t negatief.']])
 @gen('lijnen', 11)
 def _(R):
     a1, b1, a2, b2, t = R.randint(10, 30), R.randint(2, 5), R.randint(0, 9), R.randint(3, 6), R.choice([20, 30, 40, 50])
     if b1 == b2: b2 += 1
-    v = (a2 + b2 * t) - (a1 + b1 * t)
-    return gt('form', f'Bedrijf A rekent K = {a1} + {b1}t en bedrijf B rekent K = {a2} + {b2}t. Maak de verschilformule V = K(B) − K(A). Wat is V bij t = {t}?', v,
-              f'V = ({a2} + {b2}t) − ({a1} + {b1}t) = {nl(a2-a1)} {"+" if b2>b1 else "−"} {nl(abs(b2-b1))}t. Bij t = {t}: V = {nl(v)}.', fouten=[[(a2 + b2 * t) + (a1 + b1 * t), 'Dat is de som. Je zoekt het verschil.']])
+    v = (a2 + b2 * t) - (a1 + b1 * t); kb = f'{a2} + {b2}t' if a2 else f'{b2}t'
+    return gt('form', f'Bedrijf A rekent K = {a1} + {b1}t en bedrijf B rekent K = {kb}. Maak de verschilformule V = K(B) − K(A). Wat is V bij t = {t}?', v,
+              f'V = {kb if not a2 else f"({kb})"} − ({a1} + {b1}t) = {nl(a2-a1)} {"+" if b2>b1 else "−"} {nl(abs(b2-b1))}t. Bij t = {t}: V = {nl(v)}.', fouten=[[(a2 + b2 * t) + (a1 + b1 * t), 'Dat is de som. Je zoekt het verschil.']])
 @gen('groei', 10)
 def _(R):
     g = R.choice([1.1, 1.15, 1.2, 1.25, 1.3, 1.08])
     t = 1
     while g ** t < 2: t += 1
+    d = 2 if r(g ** (t-1), 2) < 2 else 3
     return gt('wanneer', f'Een bevolking groeit met factor {nl(g)} per jaar. Na hoeveel hele jaren is de bevolking voor het eerst verdubbeld?', t,
-              f'{nl(g)}^{t-1} ≈ {nl(r(g**(t-1),2))} en {nl(g)}^{t} ≈ {nl(r(g**t,2))}. Na {t} jaar.', rtti='T2')
+              f'{nl(g)}^{t-1} {ca(g**(t-1), d)} en {nl(g)}^{t} {ca(g**t, d)}. Na {t} jaar.', rtti='T2')
 @gen('groei', 11)
 def _(R):
     th, n, start = R.choice([2, 4, 5, 8, 10]), R.randint(2, 4), R.choice([400, 800, 1600, 960])
@@ -635,8 +651,8 @@ def _(R):
     a, c = R.choice([2, 3, 0.5]), R.choice([50, 100, 150, 200, 80])
     x = (c / a) ** (1 / 3); x1 = math.floor(x * 10) / 10; x2 = x1 + 0.1
     ant = x1 if abs(a * x1**3 - c) < abs(a * x2**3 - c) else x2
-    return gt('vgl', f'Inklemmen: {nl(a)}x³ = {c}. Geef x in één decimaal.', r(ant, 1),
-              f'x = {nl(r(x1,1))}: {nl(r(a*x1**3,1))}. x = {nl(r(x2,1))}: {nl(r(a*x2**3,1))}. Dichter bij {c} is {nl(r(ant,1))}.', tol=0.05, rtti='T2')
+    return gt('vgl', f'Inklemmen: {nl(a)}x³ = {c}. Geef x op één decimaal.', r(ant, 1),
+              f'x {ca(x1, 1)}: {nl(r(a*x1**3,1))}. x {ca(x2, 1)}: {nl(r(a*x2**3,1))}. Dichter bij {c} is {nl(r(ant,1))}.', tol=0.05, rtti='T2')
 
 # ---------------- vwo 3-audit (1-12-2026) ----------------
 @gen('herleiden', 13)
@@ -657,14 +673,14 @@ def _(R):
         t = m + n * n; a, b = vorm(t)
         if b > 1 and a > 1: break
     w = lambda a, b: (str(a) if a > 1 else '') + '√' + str(b)
-    o = [w(a, b), f'√{t} ≈ {nl(r(t ** .5, 1))}', w(b, a) if a != b else w(a + 1, b), f'√{m} + {n}']
+    o = [w(a, b), f'√{t} {ca(t ** .5, 1)}', w(b, a) if a != b else w(a + 1, b), f'√{m} + {n}']
     return mc('wortel', f'In driehoek ABC is ∠B = 90°, AB = √{m} en BC = {n}. Wat is AC exact?', o, 0, f'AC² = {m} + {n*n} = {t}, dus AC = √{t} = {w(a, b)}.', 'T1')
 @gen('goniometrie', 13)
 def _(R):
     s_, al = R.randint(6, 14), R.choice([30, 35, 40, 50, 55, 65])
     ad = s_ * math.cos(math.radians(al))
-    return gt('sincos', f'Driehoek ABC is gelijkbenig met AC = BC = {s_} en ∠A = ∠B = {al}°. Bereken AB in één decimaal.', r(2 * ad, 1),
-              f'Teken de hoogtelijn CD. AD = cos {al}° × {s_} ≈ {nl(r(ad, 2))}. AB = 2 × AD ≈ {nl(r(2*ad, 1))}.', tol=0.051, fouten=[[r(ad, 1), 'Dat is AD, de helft van AB.']])
+    return gt('sincos', f'Driehoek ABC is gelijkbenig met AC = BC = {s_} en ∠A = ∠B = {al}°. Bereken AB op één decimaal.', r(2 * ad, 1),
+              f'Teken de hoogtelijn CD. AD = cos {al}° × {s_} {ca(ad, 2)}. AB = 2 × AD {ca(2*ad, 1)}.', tol=0.051, fouten=[[r(ad, 1), 'Dat is AD, de helft van AB.']])
 @gen('gelijkvormigheid', 13)
 def _(R):
     ab = R.randint(6, 24)
@@ -679,7 +695,7 @@ def _(R):
         p, q = R.randint(1, 6), R.randint(1, 6); r_ = p * q * R.randint(1, 3)
         if p != q: break
     return gt('pqr', f'Gegeven is de lijn {p if p > 1 else ""}x + {q if q > 1 else ""}y = {r_}. In welk punt snijdt de lijn de x-as? Geef de x-coördinaat.', r_ // p,
-              f'Op de x-as is y = 0: {p if p > 1 else ""}x = {r_}, dus x = {r_ // p}.', fouten=[[r_ // q, 'Dat is het snijpunt met de y-as.']])
+              f'Op de x-as is y = 0: {p if p > 1 else ""}x = {r_}' + (f', dus x = {r_ // p}.' if p > 1 else '.'), fouten=[[r_ // q, 'Dat is het snijpunt met de y-as.']])
 @gen('lijnen', 13)
 def _(R):
     while True:

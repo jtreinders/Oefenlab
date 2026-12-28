@@ -20,7 +20,7 @@ node bronnen/toetslab/nakijken/tolerantie.cjs bronnen/toetslab/src/banken/*.vrag
 |---|---|---|
 | natuurkunde (22 vaste banken, 668 vragen) | nagekeken 24-12-2026 | #2272; twijfelpunten in #2273 |
 | scheikunde (37 vaste banken, 1414 vragen) | nagekeken 27-12-2026 | #2526; twijfelpunten uit #2525 verwerkt 27-12-2026 |
-| wiskunde | nog niet | |
+| wiskunde (26 vaste banken) | nagekeken 28-12-2026 | #2684 |
 | biologie | nog niet | |
 | de rest | nog niet | |
 
@@ -53,3 +53,19 @@ eigen modeltests in `bronnen/toetslab/tests/`. Die zijn niet vraag voor vraag ge
   zout-naam-bij-formule) en Reacties en reactievergelijkingen (controle-zilveroxide, fotosynthese-koolstofbron)
   noemden het lab bij naam.
 - **Niet gelezen:** de zeven banken met `vak:'hoger-onderwijs'` (onder meer Additie) horen bij "de rest".
+
+## Wat bij wiskunde is hersteld
+De meeste wiskundebanken komen uit een generator (`bronnen/toetslab/wiskunde/`, `bronnen/toetslab/rekenen/`).
+Herstel fouten dáár, niet in de bank.
+- **Fout antwoord of fout gegeven:** Kans kan3-3 (14,25% werd 14,2 in plaats van 14,3); Eenheden een5-3 en
+  een5-5 (0,0000091 stond er als 0,000009); Procenten pro7-4 (−6,25%); Lijnen lij10 (een boom met een
+  negatieve lengte); Procenten pro14 (de tweede staaf was niet twee keer zo hoog).
+- **Twee goede antwoorden:** Herleiden her8 (3√8 is ook √72); Parabolen par8-4; Vergelijkingen met complexe
+  oplossingen com3 ("twee complexe oplossingen" klopt strikt genomen ook bij reële oplossingen).
+- **Niet te beantwoorden zonder beeld of gegeven:** Gelijkvormigheid gel2, gel3 en gel7 t/m gel10; Kans kan9
+  (het aantal kleuren ontbrak).
+- **Haakjes en mintekens** bij kwadraten van negatieve getallen en bij delen in poolvorm.
+- **Uitleg en foutmeldingen** die niet bij het antwoord pasten: Eenheden een6 t/m een8 (van klein naar groot
+  deel je), Imaginaire getallen ima1, Complexe getallen com1, Vergelijkingen met complexe oplossingen com8.
+- **Schrijfwijze:** = alleen als het precies uitkomt, anders ≈ met het gevraagde aantal decimalen; bedragen met
+  centen; grote getallen met spaties; btw alleen 9% en 21%.

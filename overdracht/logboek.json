@@ -15201,6 +15201,27 @@
     ]
   },
   {
+    "id": "oefentoetsen-wiskunde-nagekeken",
+    "publicatiedatum": null,
+    "titel": "Oefentoetsen wiskunde nagekeken",
+    "omschrijving": "Alle vragen bij wiskunde en rekenen zijn nagelezen en nagerekend. Foute antwoorden zijn hersteld en onduidelijke vragen zijn ook op papier te maken.",
+    "vak": "toetslab",
+    "lab": "toetslab/toetslab.html",
+    "onderdeel": null,
+    "url": null,
+    "type": "verbeterd",
+    "prs": [
+      2684
+    ],
+    "status": "concept",
+    "publicatiebewijs": null,
+    "bewijsbestanden": [
+      "toetslab/banken/kans.vragen.js",
+      "toetslab/banken/procenten.vragen.js",
+      "toetslab/banken/gelijkvormigheid.vragen.js"
+    ]
+  },
+  {
     "id": "trillingen-nieuw",
     "publicatiedatum": null,
     "titel": "Nieuw: Trillingen",
