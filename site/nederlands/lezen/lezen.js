@@ -3,6 +3,8 @@
 // Niets wordt verstuurd; voortgang alleen in localStorage (prefix lezen_).
 import LEES from './leesgegevens.js';
 
+import { HULP } from './uitleghulp.js';
+const { UitlegHulp } = window;
 const $ = s => document.querySelector(s);
 const esc = t => String(t).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
 const schud = a => { const b = [...a]; for (let i = b.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [b[i], b[j]] = [b[j], b[i]]; } return b; };
@@ -251,36 +253,44 @@ function miniVoorbeeld() {
     bron: 'Kort bedacht uitlegvoorbeeld (geen bericht over een echte school).'
   };
   return [
-    { kop: 'Voorbeeld · Onderwerp', tekst: 'Het <b>onderwerp</b> is waar de hele tekst over gaat: <b>fietsen naar school</b>. De titel geeft een aanwijzing. Het onderwerp schrijf je in een paar woorden, nog niet als een hele boodschap.', beeld: () => tekenLang(fragment, { titelMarkeren: true, caption: ['Onderwerp', 'De titel wijst op fietsen naar school; beide alinea’s gaan daarover.'] }) },
-    { kop: 'Voorbeeld · Kernzin', tekst: 'De <b>kernzin</b> is de belangrijkste zin van één alinea. In alinea 1 staat die vooraan. De zin over het vrijliggende fietspad geeft een voorbeeld. Een kernzin hoeft niet voor de hele tekst te gelden.', beeld: () => tekenLang(fragment, { kern: {0: [0]}, caption: ['Kernzin alinea 1', esc(fragment.alineas[0][0]) + ' De tweede zin werkt dit uit.'] }) },
-    { kop: 'Voorbeeld · Hoofdgedachte en bewijs', tekst: 'De <b>hoofdgedachte</b> zegt in één zin wat de hele tekst over het onderwerp vertelt: <b>Een veilige route én een goede stalling maken fietsen naar school makkelijker.</b> Zoek bewijs in beide alinea’s. Alinea 1 ondersteunt de veilige route.', beeld: () => tekenLang(fragment, { kern: {0: [0]}, caption: ['Tekstbewijs 1 van 2', 'De gemarkeerde zin gaat over de veilige route, maar nog niet over de stalling.'] }) },
-    { kop: 'Voorbeeld · Controleer je hoofdgedachte', tekst: 'Alinea 2 ondersteunt de goede stalling. Samen onderbouwen beide alinea’s de hoofdgedachte. Alleen “een veilige route maakt fietsen makkelijker” is wel waar volgens de tekst, maar als hoofdgedachte te beperkt.', extra: '<details><summary>Zelfcheck: is “Je fiets staat droog” de hoofdgedachte?</summary><p>Nee. Dat is een detail uit alinea 2. Het zegt niets over de veilige route in alinea 1.</p></details>', beeld: () => tekenLang(fragment, { kern: {1: [0]}, caption: ['Tekstbewijs 2 van 2', 'De gemarkeerde zin gaat over de stalling; samen met alinea 1 ondersteunt dit de hoofdgedachte.'] }) }
+    { uid: 'lz-onderwerp', kop: 'Voorbeeld · Onderwerp', tekst: 'Het <b>onderwerp</b> is waar de hele tekst over gaat: <b>fietsen naar school</b>. De titel geeft een aanwijzing. Het onderwerp schrijf je in een paar woorden, nog niet als een hele boodschap.', beeld: () => tekenLang(fragment, { titelMarkeren: true, caption: ['Onderwerp', 'De titel wijst op fietsen naar school; beide alinea’s gaan daarover.'] }) },
+    { uid: 'lz-kern', kop: 'Voorbeeld · Kernzin', tekst: 'De <b>kernzin</b> is de belangrijkste zin van één alinea. In alinea 1 staat die vooraan. De zin over het vrijliggende fietspad geeft een voorbeeld. Een kernzin hoeft niet voor de hele tekst te gelden.', beeld: () => tekenLang(fragment, { kern: {0: [0]}, caption: ['Kernzin alinea 1', esc(fragment.alineas[0][0]) + ' De tweede zin werkt dit uit.'] }) },
+    { uid: 'lz-hoofd', kop: 'Voorbeeld · Hoofdgedachte en bewijs', tekst: 'De <b>hoofdgedachte</b> zegt in één zin wat de hele tekst over het onderwerp vertelt: <b>Een veilige route én een goede stalling maken fietsen naar school makkelijker.</b> Zoek bewijs in beide alinea’s. Alinea 1 ondersteunt de veilige route.', beeld: () => tekenLang(fragment, { kern: {0: [0]}, caption: ['Tekstbewijs 1 van 2', 'De gemarkeerde zin gaat over de veilige route, maar nog niet over de stalling.'] }) },
+    { uid: 'lz-controle', kop: 'Voorbeeld · Controleer je hoofdgedachte', tekst: 'Alinea 2 ondersteunt de goede stalling. Samen onderbouwen beide alinea’s de hoofdgedachte. Alleen “een veilige route maakt fietsen makkelijker” is wel waar volgens de tekst, maar als hoofdgedachte te beperkt.', extra: '<details><summary>Zelfcheck: is “Je fiets staat droog” de hoofdgedachte?</summary><p>Nee. Dat is een detail uit alinea 2. Het zegt niets over de veilige route in alinea 1.</p></details>', beeld: () => tekenLang(fragment, { kern: {1: [0]}, caption: ['Tekstbewijs 2 van 2', 'De gemarkeerde zin gaat over de stalling; samen met alinea 1 ondersteunt dit de hoofdgedachte.'] }) }
   ];
 }
 function dias() {
   const t = TEKSTEN[0], w = STRATEGIE.map(s => WOORD.find(x => x.strategie === s)).filter(Boolean), d = DOELEN.map(x => DOEL.find(y => y.antwoord === x)).filter(Boolean);
   const kern = Object.fromEntries(t.alineas.map((_, i) => [i, LEESKERN(t, i)]));
   return [
-    { kop: 'Het stappenplan lezen', tekst: 'Met het stappenplan begrijp je een tekst beter. Je leest in vier stappen, steeds preciezer: <b>oriënterend</b>, <b>globaal</b>, <b>precies</b> en tot slot de <b>afronding</b>.', beeld: () => tekenLang(t, { caption: ['Voorbeeldtekst', 'Deze tekst gebruiken we in de volgende stappen.'] }) },
-    { kop: 'Stap 1 · Oriënterend lezen', tekst: `Lees de titel en de eerste alinea. Kijk zo nodig naar tussenkopjes en plaatjes, als die er zijn. Vraag je af: <i>waarover gaat deze tekst?</i> Het antwoord in een paar woorden is het <b>onderwerp</b>. Hier: <b>${esc(t.onderwerp[0])}</b>.`, beeld: () => tekenLang(t, { modus: t.alineas.map((_, i) => i ? 'verborgen' : 'normaal'), caption: ['Oriënterend lezen', 'Alleen de titel en de eerste alinea.'] }) },
-    { kop: 'Stap 2 · Globaal lezen', tekst: 'Lees van elke alinea de eerste en de laatste zin. De eerste alinea is meestal de <b>inleiding</b>, de laatste het <b>slot</b>. De alinea’s daartussen zijn het <b>middenstuk</b>. Elke alinea heeft een eigen <b>deelonderwerp</b>.', beeld: () => tekenLang(t, { rand: true, modus: t.alineas.map(() => 'dim'), deel: t.alineas.map((_, i) => LEESDEEL(t, i)), caption: ['Globaal lezen', 'Gemarkeerd: de eerste en de laatste zin van elke alinea.'] }) },
-    { kop: 'Stap 3 · Precies lezen', tekst: 'Lees de hele tekst. Zoek per alinea de <b>kernzin</b>: de zin die zegt waar de alinea vooral over gaat. Die staat vaak aan het begin of aan het eind. Onderstreep woorden die je niet kent en gebruik een woordraadstrategie.', beeld: () => tekenLang(t, { kern, caption: ['Precies lezen', 'Groen: de kernzin van elke alinea.'] }) },
-    { kop: 'Stap 4 · Afronding', tekst: `Schrijf in één zin op wat het belangrijkste is dat de tekst over het onderwerp zegt. Dat is de <b>hoofdgedachte</b>. Hier: <i>${esc(t.hoofd[0])}</i> Bepaal ook het <b>tekstdoel</b> en de tekstsoort.`, beeld: () => tekenLang(t, { kern, deel: t.alineas.map((_, i) => LEESDEEL(t, i)), caption: ['Afronding', 'De hoofdgedachte past bij alle alinea’s samen.'] }) },
+    { uid: 'lz-plan', kop: 'Het stappenplan lezen', tekst: 'Met het stappenplan begrijp je een tekst beter. Je leest in vier stappen, steeds preciezer: <b>oriënterend</b>, <b>globaal</b>, <b>precies</b> en tot slot de <b>afronding</b>.', beeld: () => tekenLang(t, { caption: ['Voorbeeldtekst', 'Deze tekst gebruiken we in de volgende stappen.'] }) },
+    { uid: 'lz-orient', kop: 'Stap 1 · Oriënterend lezen', tekst: `Lees de titel en de eerste alinea. Kijk zo nodig naar tussenkopjes en plaatjes, als die er zijn. Vraag je af: <i>waarover gaat deze tekst?</i> Het antwoord in een paar woorden is het <b>onderwerp</b>. Hier: <b>${esc(t.onderwerp[0])}</b>.`, beeld: () => tekenLang(t, { modus: t.alineas.map((_, i) => i ? 'verborgen' : 'normaal'), caption: ['Oriënterend lezen', 'Alleen de titel en de eerste alinea.'] }) },
+    { uid: 'lz-globaal', kop: 'Stap 2 · Globaal lezen', tekst: 'Lees van elke alinea de eerste en de laatste zin. De eerste alinea is meestal de <b>inleiding</b>, de laatste het <b>slot</b>. De alinea’s daartussen zijn het <b>middenstuk</b>. Elke alinea heeft een eigen <b>deelonderwerp</b>.', beeld: () => tekenLang(t, { rand: true, modus: t.alineas.map(() => 'dim'), deel: t.alineas.map((_, i) => LEESDEEL(t, i)), caption: ['Globaal lezen', 'Gemarkeerd: de eerste en de laatste zin van elke alinea.'] }) },
+    { uid: 'lz-precies', kop: 'Stap 3 · Precies lezen', tekst: 'Lees de hele tekst. Zoek per alinea de <b>kernzin</b>: de zin die zegt waar de alinea vooral over gaat. Die staat vaak aan het begin of aan het eind. Onderstreep woorden die je niet kent en gebruik een woordraadstrategie.', beeld: () => tekenLang(t, { kern, caption: ['Precies lezen', 'Groen: de kernzin van elke alinea.'] }) },
+    { uid: 'lz-afronding', kop: 'Stap 4 · Afronding', tekst: `Schrijf in één zin op wat het belangrijkste is dat de tekst over het onderwerp zegt. Dat is de <b>hoofdgedachte</b>. Hier: <i>${esc(t.hoofd[0])}</i> Bepaal ook het <b>tekstdoel</b> en de tekstsoort.`, beeld: () => tekenLang(t, { kern, deel: t.alineas.map((_, i) => LEESDEEL(t, i)), caption: ['Afronding', 'De hoofdgedachte past bij alle alinea’s samen.'] }) },
     ...miniVoorbeeld(),
-    ...w.map(x => ({ kop: `Woorden raden · ${x.strategie}`, tekst: `${STRATTIP[x.strategie]} In deze tekst: <b>${esc(x.doelwoord)}</b> betekent <b>${esc(x.betekenis)}</b>. ${esc(x.uitleg)}`, beeld: () => tekenKort(x, { doelwoord: x.doelwoord, aanwijzing: x.aanwijzing, caption: ['Woorden raden', `Strategie: ${x.strategie}`] }) })),
-    ...d.map(x => ({ kop: `Tekstdoel · ${DOELNAAM[x.antwoord]}`, tekst: `${{ informeren: 'De schrijver wil dat je iets te weten komt.', instrueren: 'De schrijver wil dat je leert hoe je iets moet doen, zoals bij spelregels of een stappenplan.', overtuigen: 'De schrijver wil dat je zijn mening overneemt. Er staan argumenten in.', amuseren: 'De schrijver wil dat je je vermaakt: een grappig of spannend verhaal.', activeren: 'De schrijver wil dat je iets gaat doen, zoals bij een advertentie of oproep.' }[x.antwoord]} ${esc(x.feedback || '')}`, beeld: () => tekenKort(x, { aanwijzing: x.aanwijzing, caption: ['Tekstdoel', DOELNAAM[x.antwoord]] }) }))
+    ...w.map(x => ({ uid: `lz-raad-${x.strategie}`, kop: `Woorden raden · ${x.strategie}`, tekst: `${STRATTIP[x.strategie]} In deze tekst: <b>${esc(x.doelwoord)}</b> betekent <b>${esc(x.betekenis)}</b>. ${esc(x.uitleg)}`, beeld: () => tekenKort(x, { doelwoord: x.doelwoord, aanwijzing: x.aanwijzing, caption: ['Woorden raden', `Strategie: ${x.strategie}`] }) })),
+    ...d.map(x => ({ uid: `lz-doel-${x.antwoord}`, kop: `Tekstdoel · ${DOELNAAM[x.antwoord]}`, tekst: `${{ informeren: 'De schrijver wil dat je iets te weten komt.', instrueren: 'De schrijver wil dat je leert hoe je iets moet doen, zoals bij spelregels of een stappenplan.', overtuigen: 'De schrijver wil dat je zijn mening overneemt. Er staan argumenten in.', amuseren: 'De schrijver wil dat je je vermaakt: een grappig of spannend verhaal.', activeren: 'De schrijver wil dat je iets gaat doen, zoals bij een advertentie of oproep.' }[x.antwoord]} ${esc(x.feedback || '')}`, beeld: () => tekenKort(x, { aanwijzing: x.aanwijzing, caption: ['Tekstdoel', DOELNAAM[x.antwoord]] }) }))
   ];
 }
 let UITLEG = 0;
+// Komt de leerling terug uit een ander lab, dan gaat de uitleg verder bij dezelfde stap.
+function hervatUitleg() {
+  const terug = UitlegHulp.hervat();
+  const i = dias().findIndex(d => d.uid === terug);
+  if (i >= 0) { UITLEG = i; S.tab = 'uitleg'; }
+}
 function renderUitleg() {
   const D = dias(), k = Math.min(UITLEG, D.length - 1), d = D[k];
   d.beeld();
   $('#left').innerHTML = `<section class="card walk"><h2>Uitleg</h2><div class="wprog">${k + 1} van ${D.length}<span class="wdots">${D.map((_, i) => `<button type="button" aria-label="Uitleg ${i + 1}: ${esc(D[i].kop)}" class="${i < k ? 'done' : ''} ${i === k ? 'on' : ''}" data-w="${i}"></button>`).join('')}</span></div>
       <div class="wstep" aria-live="polite"><h3>${esc(d.kop)}</h3><p>${d.tekst}</p>${d.extra || ''}</div>
+      ${UitlegHulp.html(d.uid, HULP, { titel: esc(d.kop), laatste: k === D.length - 1 })}
       <div class="actions"><button type="button" class="btn sec" id="w-vor" ${k === 0 ? 'disabled' : ''}>← Vorige</button><button type="button" class="btn" id="w-vol" ${k === D.length - 1 ? 'disabled' : ''}>Volgende →</button></div></section>
     <section class="card"><h2>Zo doe je het</h2><ol><li><b>Oriënterend lezen:</b> titel, eerste alinea en eventuele tussenkopjes en plaatjes → het onderwerp.</li><li><b>Globaal lezen:</b> eerste en laatste zin van elke alinea → de deelonderwerpen.</li><li><b>Precies lezen:</b> de hele tekst, kernzinnen en moeilijke woorden.</li><li><b>Afronding:</b> de hoofdgedachte in één zin, het tekstdoel en de tekstsoort.</li></ol>
       <div class="actions"><button type="button" class="btn" id="u-oefen">Ga oefenen →</button></div></section>`;
   const ga = i => { UITLEG = Math.max(0, Math.min(D.length - 1, i)); render(); };
+  UitlegHulp.koppel({ gaNaar: id => ga(D.findIndex(x => x.uid === id)) });
   $('#w-vor').onclick = () => { ga(k - 1); $('#w-vor')?.focus(); };
   $('#w-vol').onclick = () => { ga(k + 1); ($('#w-vol')?.disabled ? $('#w-vor') : $('#w-vol'))?.focus(); };
   document.querySelectorAll('[data-w]').forEach(b => b.onclick = () => ga(+b.dataset.w));
@@ -310,6 +320,7 @@ $('#wis-voortgang').onclick = () => {
 try {
   await laad();
   if (!TEKSTEN.length) throw new Error('geen teksten');
+  hervatUitleg();
   render();
 } catch {
   $('#left').innerHTML = '<section class="card"><div class="fb bad"><b>De teksten konden niet worden geladen.</b> Open deze pagina via de website (niet als los bestand) en probeer het opnieuw.</div></section>';

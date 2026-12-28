@@ -100,9 +100,13 @@ blockquote{margin:8px 0;padding:6px 12px;border-left:3px solid var(--line);font-
 .theme{background:none;border:1px solid var(--line);color:var(--muted);border-radius:999px;padding:5px 10px;font:inherit;font-size:.8rem;cursor:pointer}
 .score{font-size:2.2rem;font-family:Georgia,serif}
 .hidden{display:none!important}
+.uhulp{--vak:var(--accent);--vak-soft:var(--accent-soft)}
 @media (max-width:420px){.kv{grid-template-columns:1fr}.kv dt{padding-top:6px}}
 </style>
 <script src="../gedeeld/onderwijsvisie.js" defer></script>
+<script src="../gedeeld/uitleghulp.js"></script>
+<script src="../gedeeld/scenebeeld.js"></script>
+<script src="engelse-literatuur-uitleghulp.js"></script>
 </head>
 <body>
 <div class="wrap">
@@ -437,6 +441,9 @@ function viewOverzicht(){
     store.set("ovSub", s);
     document.querySelectorAll("#ovchips .chip").forEach(c => c.classList.toggle("on", c.dataset.s === s));
     $("#ovbody").innerHTML = s === "tijd" ? TIJD : s === "strom" ? STROM : AUT();
+    /* Hulpknoppen onder de blokken (teksten in engelse-literatuur-uitleghulp.js). */
+    document.querySelectorAll("#ovbody [data-hulp]").forEach(d => { d.innerHTML = UitlegHulp.html(d.dataset.hulp, HULP_LITERATUUR, {titel: d.dataset.titel, groep: d.dataset.hulp, laatste: d.dataset.hulp === "el-tijdsbeeld"}); });
+    UitlegHulp.koppel({gaNaar: id => { render(id === "el-tijdlijn" ? "tijd" : "strom"); document.querySelector(`[data-hulp="${id}"]`).scrollIntoView(); }});
   };
   document.querySelectorAll("#ovchips .chip").forEach(c => c.onclick = () => render(c.dataset.s));
   render(sub);
@@ -454,7 +461,8 @@ const TIJD = `
  <div class="p"><span class="when">19e eeuw</span><b>Romantiek en Victoriaanse tijd</b>
   Walter Scott (Ivanhoe, Middeleeuwen geïdealiseerd) · Jane Austen (Pride and Prejudice: gevaar van emotie/intuïtie in relaties) · Brontës (Jane Eyre, Wuthering Heights: positie van de vrouw) · Dickens (Oliver Twist: kindonvriendelijke samenleving) · romantische dichters Wordsworth, Coleridge, Keats (Ode to Autumn, 1819) · Oscar Wilde (The Importance of Being Earnest: huichelachtige Victorianen).<br>
   <b style="display:inline">Amerika</b> (literatuur komt pas nu op): transcendentalisten (goedheid mens, eenheid met natuur, zelfontplooiing) · Edgar Allan Poe (griezelverhalen, onderbewustzijn) · Mark Twain, Huckleberry Finn (1884) · dime novels (stuiverromans, lopendebandwerk).</div>
-</div></div>`;
+</div>
+<div data-hulp="el-tijdlijn" data-titel="Tijdlijn tot 1900"></div></div>`;
 const STROM = `
 <div class="card">
  <h3 style="margin-top:0">Modernisme vs. postmodernisme</h3>
@@ -467,6 +475,7 @@ const STROM = `
   <tr><th>Vorm</th><td>Universele thema’s, observerende hoofdpersoon, experimenteren met vorm</td><td>Stemmen, perspectieven, media en stijlen door elkaar; geen chronologie</td></tr>
   <tr><th>Auteurs</th><td>Conrad, Owen, Hemingway, Fitzgerald, Orwell, Golding, Salinger</td><td>Rushdie (magisch realisme), Zadie Smith (hysterisch realisme)</td></tr>
  </tbody></table>
+ <div data-hulp="el-modern" data-titel="Modernisme vs. postmodernisme"></div>
 </div>
 <div class="card">
  <h3 style="margin-top:0">Stromingen en technieken binnen het modernisme</h3>
@@ -479,6 +488,7 @@ const STROM = `
   <li><b>Hard-boiled writing</b>: emotieloos, kort, zakelijk (Hemingway).</li>
   <li><b>Kubisme</b>: mensen als abstracte figuren. <b>Nieuwe Zakelijkheid</b>: functioneel, emotieloos.</li>
  </ul>
+ <div data-hulp="el-technieken" data-titel="Stromingen en technieken"></div>
 </div>
 <div class="card">
  <h3 style="margin-top:0">Tijdsbeeld 20e eeuw</h3>
@@ -489,6 +499,7 @@ const STROM = `
   <li><b>Literatuur 60–80</b>: afwijzen van gevestigde normen, intens leven, dagelijkse werkelijkheid, realistische/psychologische roman, democratisering (gewone taal, strips, SF, pockets), meer vrouwelijke schrijvers.</li>
   <li><b>The Troubles</b>: Noord-Ierland, katholieken vs. protestanten. <b>Faction</b>: feit + fictie.</li>
  </ul>
+ <div data-hulp="el-tijdsbeeld" data-titel="Tijdsbeeld 20e eeuw"></div>
 </div>`;
 function AUT(){
   return AUTEURS.map(a => `
@@ -657,7 +668,9 @@ function drawQuiz(){
   });
 }
 
-go("start");
+const hervat = UitlegHulp.hervat();
+if (hervat) { store.set("ovSub", hervat === "el-tijdlijn" ? "tijd" : "strom"); go("overzicht"); document.querySelector(`[data-hulp="${hervat}"]`)?.scrollIntoView(); }
+else go("start");
 </script>
 <script src="../terug.js" defer></script>
 </body>

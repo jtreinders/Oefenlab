@@ -1,4 +1,5 @@
 /* Meetkundig construeren — tekenblad, gereedschap, oefenen en uitleg. De meetkunde staat in model.js. */
+import { HULP } from './uitleghulp.js';
 import {
   BREED, HOOG, afst, midden, snijpunten, klikpunten, isRecht, afstandTotLijn, voetpunt, beschrijf, zelfde,
   maakOpdracht, demo, stapNu, LEVELS, driehoek, omMiddelpunt as omM, inMiddelpunt as inM,
@@ -447,16 +448,16 @@ function speelDemo(soort, tekstStappen) {
   demoTimers.push(setTimeout(volgendeStap, 600));
 }
 const WALK = [
-  {t: '1. Construeren', p: 'Construeren is precies tekenen met alleen een <b>passer</b> en een <b>liniaal</b>. Voor een loodlijn gebruik je de <b>geodriehoek</b>. Je meet geen hoeken en rekent niets uit: de bogen van de passer bepalen waar de lijnen komen. Laat de bogen altijd staan: zo zie je hoe je het gedaan hebt.', doe: () => { stopDemo(); zetBord(STARTFIGUREN.lijnstuk.maak(), ['passer', 'liniaal']); }},
-  {t: '2. Afstand van een punt tot een lijn', p: 'De <b>afstand</b> van punt P tot lijn l is de <b>kortste</b> afstand. Die meet je langs de <b>loodlijn</b>: de lijn door P die loodrecht op l staat. Elke andere weg van P naar l is langer.', doe: () => speelDemo('afstand')},
-  {t: '3. De middelloodlijn', p: 'Zet de passer in A en neem een opening van <b>meer dan de helft van AB</b>. Teken een boog. Doe hetzelfde in B, met <b>dezelfde opening</b>. Trek een lijn door de twee snijpunten van de bogen. Die lijn staat loodrecht op AB en gaat door het midden: de <b>middelloodlijn</b>.', doe: () => speelDemo('middelloodlijn', ['Een boog om A.', 'Met dezelfde opening een boog om B.', 'Een lijn door de twee snijpunten: de middelloodlijn.'])},
-  {t: '4. Even ver van A als van B', p: 'Elk punt op de middelloodlijn ligt <b>even ver van A als van B</b>. En elk punt dat even ver van A als van B ligt, ligt op de middelloodlijn. Daarom heet de middelloodlijn een <b>meetkundige plaats</b>. Probeer het in Vrij proberen met de meetlat.', doe: () => speelDemo('middelloodlijn')},
-  {t: '5. De bissectrice', p: 'Zet de passer in het hoekpunt A en teken een boog die beide benen snijdt. Zet de passer in die twee snijpunten en teken, met <b>dezelfde opening</b>, twee bogen die elkaar snijden. De lijn van A door dat snijpunt deelt de hoek in twee gelijke delen: de <b>bissectrice</b>.', doe: () => speelDemo('bissectrice', ['Een boog om het hoekpunt A.', 'Een boog vanuit het snijpunt op het ene been.', 'Met dezelfde opening een boog vanuit het andere been.', 'De lijn van A door het snijpunt: de bissectrice.'])},
-  {t: '6. Even ver van twee lijnen', p: 'Elk punt op de bissectrice ligt <b>even ver van de twee benen</b>. Je meet die afstanden langs de loodlijnen. De bissectrice is dus ook een meetkundige plaats.', doe: () => speelDemo('bissectrice')},
-  {t: '7. De omgeschreven cirkel', p: 'Construeer de middelloodlijnen van twee zijden. Hun snijpunt <b>M</b> ligt even ver van alle drie de hoekpunten. De cirkel om M door A gaat dus ook door B en C: de <b>omgeschreven cirkel</b>. Bij een stompe driehoek ligt M buiten de driehoek.', doe: () => speelDemo('omgeschreven', ['De middelloodlijn van AB.', 'De middelloodlijn van BC.', 'De cirkel om M door de hoekpunten.'])},
-  {t: '8. De ingeschreven cirkel', p: 'Construeer de bissectrices van twee hoeken. Hun snijpunt <b>I</b> ligt even ver van alle drie de zijden. Teken de loodlijn uit I op een zijde: het voetpunt geeft de straal. De cirkel om I raakt alle drie de zijden: de <b>ingeschreven cirkel</b>.', doe: () => speelDemo('ingeschreven', ['De bissectrice van hoek A.', 'De bissectrice van hoek B.', 'De cirkel om I die de zijden raakt.'])},
-  {t: '9. De zwaartelijn', p: 'Een <b>zwaartelijn</b> gaat van een hoekpunt naar het <b>midden</b> van de overstaande zijde. Het midden vind je met de middelloodlijn. De drie zwaartelijnen gaan door één punt: het <b>zwaartepunt</b>.', doe: () => speelDemo('zwaartelijn')},
-  {t: '10. De hoogtelijn', p: 'Een <b>hoogtelijn</b> is de loodlijn uit een hoekpunt op de overstaande zijde. Die teken je met de geodriehoek. Bij een stompe driehoek valt een hoogtelijn buiten de driehoek: dan teken je hem op het <b>verlengde</b> van de zijde.', doe: () => speelDemo('hoogtelijn')},
+  {id: 'construeren', t: '1. Construeren', p: 'Construeren is precies tekenen met alleen een <b>passer</b> en een <b>liniaal</b>. Voor een loodlijn gebruik je de <b>geodriehoek</b>. Je meet geen hoeken en rekent niets uit: de bogen van de passer bepalen waar de lijnen komen. Laat de bogen altijd staan: zo zie je hoe je het gedaan hebt.', doe: () => { stopDemo(); zetBord(STARTFIGUREN.lijnstuk.maak(), ['passer', 'liniaal']); }},
+  {id: 'afstand', t: '2. Afstand van een punt tot een lijn', p: 'De <b>afstand</b> van punt P tot lijn l is de <b>kortste</b> afstand. Die meet je langs de <b>loodlijn</b>: de lijn door P die loodrecht op l staat. Elke andere weg van P naar l is langer.', doe: () => speelDemo('afstand')},
+  {id: 'middelloodlijn', t: '3. De middelloodlijn', p: 'Zet de passer in A en neem een opening van <b>meer dan de helft van AB</b>. Teken een boog. Doe hetzelfde in B, met <b>dezelfde opening</b>. Trek een lijn door de twee snijpunten van de bogen. Die lijn staat loodrecht op AB en gaat door het midden: de <b>middelloodlijn</b>.', doe: () => speelDemo('middelloodlijn', ['Een boog om A.', 'Met dezelfde opening een boog om B.', 'Een lijn door de twee snijpunten: de middelloodlijn.'])},
+  {id: 'even-ver-punten', t: '4. Even ver van A als van B', p: 'Elk punt op de middelloodlijn ligt <b>even ver van A als van B</b>. En elk punt dat even ver van A als van B ligt, ligt op de middelloodlijn. Daarom heet de middelloodlijn een <b>meetkundige plaats</b>. Probeer het in Vrij proberen met de meetlat.', doe: () => speelDemo('middelloodlijn')},
+  {id: 'bissectrice', t: '5. De bissectrice', p: 'Zet de passer in het hoekpunt A en teken een boog die beide benen snijdt. Zet de passer in die twee snijpunten en teken, met <b>dezelfde opening</b>, twee bogen die elkaar snijden. De lijn van A door dat snijpunt deelt de hoek in twee gelijke delen: de <b>bissectrice</b>.', doe: () => speelDemo('bissectrice', ['Een boog om het hoekpunt A.', 'Een boog vanuit het snijpunt op het ene been.', 'Met dezelfde opening een boog vanuit het andere been.', 'De lijn van A door het snijpunt: de bissectrice.'])},
+  {id: 'even-ver-lijnen', t: '6. Even ver van twee lijnen', p: 'Elk punt op de bissectrice ligt <b>even ver van de twee benen</b>. Je meet die afstanden langs de loodlijnen. De bissectrice is dus ook een meetkundige plaats.', doe: () => speelDemo('bissectrice')},
+  {id: 'omgeschreven', t: '7. De omgeschreven cirkel', p: 'Construeer de middelloodlijnen van twee zijden. Hun snijpunt <b>M</b> ligt even ver van alle drie de hoekpunten. De cirkel om M door A gaat dus ook door B en C: de <b>omgeschreven cirkel</b>. Bij een stompe driehoek ligt M buiten de driehoek.', doe: () => speelDemo('omgeschreven', ['De middelloodlijn van AB.', 'De middelloodlijn van BC.', 'De cirkel om M door de hoekpunten.'])},
+  {id: 'ingeschreven', t: '8. De ingeschreven cirkel', p: 'Construeer de bissectrices van twee hoeken. Hun snijpunt <b>I</b> ligt even ver van alle drie de zijden. Teken de loodlijn uit I op een zijde: het voetpunt geeft de straal. De cirkel om I raakt alle drie de zijden: de <b>ingeschreven cirkel</b>.', doe: () => speelDemo('ingeschreven', ['De bissectrice van hoek A.', 'De bissectrice van hoek B.', 'De cirkel om I die de zijden raakt.'])},
+  {id: 'zwaartelijn', t: '9. De zwaartelijn', p: 'Een <b>zwaartelijn</b> gaat van een hoekpunt naar het <b>midden</b> van de overstaande zijde. Het midden vind je met de middelloodlijn. De drie zwaartelijnen gaan door één punt: het <b>zwaartepunt</b>.', doe: () => speelDemo('zwaartelijn')},
+  {id: 'hoogtelijn', t: '10. De hoogtelijn', p: 'Een <b>hoogtelijn</b> is de loodlijn uit een hoekpunt op de overstaande zijde. Die teken je met de geodriehoek. Bij een stompe driehoek valt een hoogtelijn buiten de driehoek: dan teken je hem op het <b>verlengde</b> van de zijde.', doe: () => speelDemo('hoogtelijn')},
 ];
 let W = 0;
 function renderUitleg() {
@@ -464,6 +465,7 @@ function renderUitleg() {
   $('#left').innerHTML = `<section class="card walk"><h2>Stap voor stap</h2>
     <div class="wprog">Stap ${W + 1} van ${WALK.length}<span class="wdots">${WALK.map((_, i) => `<button type="button" aria-label="Stap ${i + 1}" class="${i < W ? 'done' : ''} ${i === W ? 'on' : ''}" data-w="${i}"></button>`).join('')}</span></div>
     <div class="wstep"><h3>${w.t}</h3><p>${w.p}</p></div>
+    ${UitlegHulp.html(w.id, HULP, {titel: w.t, laatste: W === WALK.length - 1})}
     <div class="actions"><button type="button" class="btn sec" id="wvor" ${W === 0 ? 'disabled' : ''}>← Vorige</button><button type="button" class="btn" id="wvol" ${W === WALK.length - 1 ? 'disabled' : ''}>Volgende →</button><button type="button" class="btn sec" id="wopnieuw">↻ Nog eens tekenen</button></div></section>
     <section class="card"><h2>Op een rij</h2><div class="tabelvak" style="overflow-x:auto"><table class="meters" style="width:100%;border-collapse:collapse">
       <tr><th style="text-align:left">Even ver van…</th><th style="text-align:left">ligt op / is</th></tr>
@@ -474,6 +476,7 @@ function renderUitleg() {
   const ga = i => { W = i; renderUitleg(); WALK[W].doe(); caption(WALK[W].t, WALK[W].p.replace(/<[^>]+>/g, '')); };
   $('#wvor').onclick = () => ga(W - 1); $('#wvol').onclick = () => ga(W + 1); $('#wopnieuw').onclick = () => ga(W);
   $('#left').querySelectorAll('[data-w]').forEach(b => b.onclick = () => ga(+b.dataset.w));
+  UitlegHulp.koppel({gaNaar: id => { const i = WALK.findIndex(x => x.id === id); if (i >= 0) ga(i); }});
   caption(w.t, w.p.replace(/<[^>]+>/g, ''));
 }
 document.addEventListener('keydown', e => {
@@ -486,7 +489,9 @@ document.addEventListener('keydown', e => {
    ===================================================================== */
 raster();
 const start = (location.hash || '').slice(1);
-const begin = ['oefen', 'vrij', 'uitleg'].includes(start) ? start : 'vrij';
+const terug = UitlegHulp.hervat();
+if (terug) W = Math.max(0, WALK.findIndex(x => x.id === terug));
+const begin = terug ? 'uitleg' : ['oefen', 'vrij', 'uitleg'].includes(start) ? start : 'vrij';
 kiesTab(begin);
 
 /* testhaak (alleen lezen en sturen voor browsertests) */
