@@ -1,0 +1,7 @@
+{
+ "titel": "Functies en transformaties",
+ "ondertitel": "domein, verschuiven, inverse en asymptoten",
+ "beschrijving": "Bepaal domein en bereik, verschuif en rek grafieken, werk met samengestelde en inverse functies, asymptoten en absolute waarde, en deel polynomen.",
+ "beeldnaam": "De grafiek",
+ "scripts": ["uitlegbeeld.js", "uitlegrooster.js"]
+}

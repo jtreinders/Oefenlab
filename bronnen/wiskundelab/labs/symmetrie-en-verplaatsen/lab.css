@@ -1,0 +1,14 @@
+.s-fig{fill:#b8c8f3;stroke:var(--ink);stroke-width:2.5;stroke-linejoin:round}
+.s-beeld{fill:#f8d9a0;fill-opacity:.75;stroke:#8a5a00;stroke-width:2.5;stroke-linejoin:round;stroke-dasharray:8 4}
+.s-as{stroke:#8a5a00;stroke-width:3.5;stroke-dasharray:12 6}
+.s-hulp{stroke:var(--ink);stroke-width:2;stroke-dasharray:4 5;fill:none}
+.s-pijl{stroke:#8a5a00;stroke-width:3;fill:none}
+.s-punt{fill:var(--ink);stroke:#fff;stroke-width:2}
+.s-punt.mid{fill:#8a5a00}
+.s-letter{font-size:20px;font-weight:700;fill:var(--ink);paint-order:stroke;stroke:#fff;stroke-width:5px}
+.s-letter.b{fill:#7a4f00}
+.s-tekst{font-size:18px;font-weight:700;fill:var(--ink);paint-order:stroke;stroke:#fff;stroke-width:5px}
+.vrij-keuze select{min-height:44px;font:inherit;border:2px solid var(--line);border-radius:10px;padding:4px 10px;background:var(--paper,#fff);max-width:100%}
+.schuif b{font-style:normal;font-size:1rem}
+#left .schuif{grid-template-columns:minmax(5.5em,auto) minmax(0,1fr) 3.4em}
+@media (max-width:480px){.uitleg table{width:100%;font-size:.88rem}.uitleg th,.uitleg td{padding-left:3px;padding-right:3px;hyphens:auto;overflow-wrap:anywhere}}

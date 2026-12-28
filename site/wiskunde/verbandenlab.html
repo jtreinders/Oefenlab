@@ -11,6 +11,7 @@
 <link rel="stylesheet" href="../gedeeld/lab.css">
 <link rel="icon" href="data:,">
 <script src="../gedeeld/onderwijsvisie.js" defer></script>
+<script src="../gedeeld/niveau.js"></script>
 <script src="../gedeeld/grafiek.js"></script>
 <script src="../gedeeld/uitleghulp.js"></script>
 <script src="uitlegbeeld.js"></script>
@@ -38,7 +39,6 @@
 @media (max-width:880px){body.vraag-actief .stage{height:280px}}
 
 .vtabel{border-collapse:collapse;margin:.6em 0 0;font-variant-numeric:tabular-nums;width:100%;max-width:30em;table-layout:fixed}.vtabel th,.vtabel td{border:1px solid var(--line);padding:.25em .1em;text-align:center}.vtabel th{background:var(--wash)}
-.niv-keuze{display:flex;align-items:center;gap:.6em;flex-wrap:wrap;margin:0 0 .6em}
 </style>
 </head>
 <body data-vak="wiskunde">
@@ -46,6 +46,7 @@
   <header class="top">
     <div style="min-width:0"><h1 class="logo">Periodieke functies en machten <small>periodieke verbanden en machtsfuncties</small></h1><oefenlab-visie></oefenlab-visie></div>
     <span class="score" id="score" aria-live="polite"></span>
+    <div class="nivwrap" hidden><span id="niv-lbl">Niveau</span> <div class="seg" id="niv" role="group" aria-labelledby="niv-lbl"></div></div>
     <nav class="tabs" role="tablist" aria-label="Werkvorm">
       <button type="button" role="tab" data-tab="vrij" aria-selected="true">Vrij proberen</button>
       <button type="button" role="tab" data-tab="uitleg" aria-selected="false">Uitleg</button>
@@ -66,19 +67,19 @@
     <summary>Voor de docent: leerdoelen en keuzes</summary>
     <p>Dit lab hoort bij allerlei verbanden in de onderbouw (havo/vwo leerjaar 3): periodieke verbanden (periode, evenwichtsstand, amplitude), machtsfuncties f(x) = a(x − p)<sup>n</sup> + q met top of symmetriepunt, en hogeremachtsvergelijkingen x<sup>n</sup> = c. De leerdoelen staan op het tabblad Uitleg onder <i>Dit leer je</i>. Exponentiële groei staat bij <a href="groeilab.html">Groei</a>.</p>
     <p>Bij x<sup>n</sup> = c met een even n zijn er twee oplossingen (of geen, als c negatief is); met een oneven n precies één. Afgerond antwoorden op twee decimalen tellen goed. Oefenen: een ronde heeft 6 vragen, 5 foutloos is beheerst.</p>
-<p>Boven het leerpad kiest de leerling een niveau: <b>vmbo-TL</b>, <b>havo</b> of <b>vwo</b> (standaard havo). Bij vmbo-TL ziet de leerling periodiek, vooruit rekenen en de onderdelen uit 4 TL: machtsverband, wortelverband (tabel, kromme, inklemmen), omgekeerd evenredig, stippen- en trapgrafiek, welk verband bij een tabel past (7E), de verdeling van de verticale as (7G) en inklemmen, met een eigen <i>Alles door elkaar</i>. De machtsfuncties in vwo-stijl (transformaties, xⁿ = c) blijven havo/vwo. Met <code>?niveau=vmbo</code>, <code>?niveau=havo</code> of <code>?niveau=vwo</code> in de link zet je het niveau vast.</p>
+<p>Boven het leerpad kiest de leerling een niveau: <b>vmbo-TL</b>, <b>havo</b> of <b>vwo</b> (standaard havo). Bij vmbo-TL ziet de leerling periodiek, vooruit rekenen en de onderdelen uit 4 TL: machtsverband, wortelverband (tabel, kromme, inklemmen), omgekeerd evenredig, stippen- en trapgrafiek, welk verband bij een tabel past (7E), de verdeling van de verticale as (7G) en inklemmen, met een eigen <i>Alles door elkaar</i>. De machtsfuncties in vwo-stijl (transformaties, xⁿ = c) blijven havo/vwo. Het <i>wortelverband</i> staat ook bij havo: daar maakt de leerling de wortel vrij en kwadrateert, in plaats van inklemmen. Met <code>?niveau=vmbo</code>, <code>?niveau=havo</code> of <code>?niveau=vwo</code> in de link zet je het niveau vast.</p>
   </details>
 </div>
 
 <!-- over-dit-onderdeel: gemaakt door tools/over_onderdeel.py -->
 <details class="over-onderdeel" style="max-width:68ch;margin:32px auto 16px;padding:0 16px;font-size:15px;line-height:1.5;color:#4a5568">
 <summary style="cursor:pointer;padding:12px 0">Over dit onderdeel</summary>
-<p>Lees periode, evenwichtsstand en amplitude af, herken machtsfuncties met hun top of symmetriepunt en los vergelijkingen als x⁴ = 81 op.</p>
-<p>Wiskunde · Functies en grafieken · havo/vwo</p>
+<p>Lees periode, evenwichtsstand en amplitude af, herken machtsfuncties met hun top of symmetriepunt en los vergelijkingen als x⁴ = 81 op. Ook het wortelverband en de wortelvergelijking.</p>
+<p>Wiskunde · Functies en grafieken · beide</p>
 <p>Wat je hier leert:</p>
-<ul><li>Je kunt periode, evenwichtsstand en amplitude bepalen.</li><li>Je kunt met de periode vooruit rekenen.</li><li>Je kunt de grafiek van een machtsfunctie herkennen.</li><li>Je kunt de top of het symmetriepunt van y = a(x − p)ⁿ + q geven.</li><li>Je kunt vergelijkingen xⁿ = c oplossen.</li></ul>
+<ul><li>Je kunt periode, evenwichtsstand en amplitude bepalen.</li><li>Je kunt met de periode vooruit rekenen.</li><li>Je kunt de grafiek van een machtsfunctie herkennen.</li><li>Je kunt de top of het symmetriepunt van y = a(x − p)ⁿ + q geven.</li><li>Je kunt vergelijkingen xⁿ = c oplossen.</li><li>Je kunt rekenen met een wortelverband.</li></ul>
 <p>Verwante onderdelen:</p>
-<ul><li><a href="../wiskunde/parabolenlab.html">Parabolen</a></li><li><a href="../wiskunde/lijnenlab.html">Lijnen en stelsels</a></li><li><a href="../wiskunde/groeilab.html">Groei</a></li></ul>
+<ul><li><a href="../wiskunde/parabolenlab.html">Parabolen</a></li><li><a href="../wiskunde/lijnenlab.html">Lijnen en stelsels</a></li><li><a href="../wiskunde/groeilab.html">Groei</a></li><li><a href="../wiskunde/differentieren.html">Differentiëren</a></li><li><a href="../wiskunde/functies-en-transformaties.html">Functies en transformaties</a></li><li><a href="../wiskunde/goniometrische-functies.html">Goniometrische functies</a></li></ul>
 </details>
 <!-- /over-dit-onderdeel -->
 <script src="../terug.js" defer></script>
@@ -162,25 +163,43 @@ function render(){document.body.classList.toggle('vraag-actief',TAB==='oefen'&&!
      teken: tk:{start:[x,y],doel:[x,y]}, beeld([x,y])→scène met handle, fout([x,y])→melding, uit */
 const SUPPORT=['full','medium','none'],SUP_LABEL={full:'Met hulp',medium:'Minder hulp',none:'Zelfstandig'};
 let PROG,R=null,Q=null,NIV=null;
-/* Niveaus (optioneel): LAB.NIVEAUS=[[sleutel,knoptekst],…], LAB.standaardNiveau, en per onderdeel niv:[sleutels].
-   Een onderdeel zonder niv hoort bij elk niveau. Kies met de knop of met ?niveau=… in de link. */
-const zichtbaar=()=>LAB.NIVEAUS?LAB.LEVELS.filter(l=>!l.niv||l.niv.includes(NIV)):LAB.LEVELS;
+/* Niveaus (optioneel, LABSTIJL.md §4a): LAB.NIVEAUS=[[sleutel,knoptekst],…] van laag naar hoog, en per onderdeel niv:[sleutels].
+   Een onderdeel zonder niv hoort bij elk niveau. LAB.uitlegNiv={sleutel:[stap-ID's]}: deze uitlegstappen beginnen pas op dat niveau.
+   De knoppen staan in de kop. Niveaus met precies dezelfde stof worden vanzelf één knop. De regel "Extra op …" komt uit de titels in het leerpad. */
+let NIVS=null;
+const opNiv=(x,n)=>!NIVS||!x.niv||[n,...(NIVS.find(y=>y.id===n)?.ook||[])].some(k=>x.niv.includes(k));
+const zichtbaar=(n=NIV)=>LAB.LEVELS.filter(l=>opNiv(l,n));
+const stapOp=(s,n)=>{if(!NIVS||!LAB.uitlegNiv)return true;const v=Object.keys(LAB.uitlegNiv).find(k=>LAB.uitlegNiv[k].includes(s.id));
+  return !v||NIVS.findIndex(x=>x.id===n)>=NIVS.findIndex(x=>x.id===v||x.ook.includes(v));};
+const walks=()=>LAB.WALKS.map(w=>({...w,s:w.s.filter(s=>stapOp(s,NIV))})).filter(w=>w.s.length);
+const nivLabel=heeft=>NIVS?Niveau.label(NIVS,NIV,heeft):'';
+function maakNiveaus(){
+  if(!LAB.NIVEAUS)return;
+  const stof=n=>LAB.LEVELS.filter(l=>!l.niv||l.niv.includes(n)).map(l=>l.id).join();
+  NIVS=[];LAB.NIVEAUS.forEach(([id,naam])=>{const v=NIVS.at(-1);if(v&&stof(v.id)===stof(id)&&!LAB.uitlegNiv?.[id]){v.ook.push(id);v.naam+='/'+naam;}else NIVS.push({id,naam,ook:[]});});
+  const laag=zichtbaar(NIVS[0].id).map(l=>l.title),klein=t=>/^[A-ZÀ-Ý][a-zà-ÿ]/.test(t)&&!/^Newton/.test(t)?t[0].toLowerCase()+t.slice(1):t;
+  NIVS.slice(1).forEach(n=>{n.extra=zichtbaar(n.id).map(l=>l.title).filter(t=>!laag.includes(t)).map(t=>klein(t.replace(/ \(plus\)$/,''))).join(', ')||undefined;});
+  NIV=Niveau.start(NIVS,lees('niveau'));
+  $('.nivwrap').hidden=NIVS.length<2;
+  $('#niv').innerHTML=NIVS.map(n=>`<button type="button" data-niv="${n.id}">${esc(n.naam)}</button>`).join('');
+  document.querySelectorAll('#niv button').forEach(b=>b.onclick=()=>{zetNiveau(b.dataset.niv);Niveau.bewaar(NIVS,NIV);stopSpeel();R=null;Q=null;WI=0;W=0;render();});
+  zetNiveau(NIV);
+}
+function zetNiveau(n){NIV=n;bewaar('niveau',n);document.querySelectorAll('#niv button').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.niv===n)));if(NIVS.length>1)Niveau.regel(NIVS,n);}
 const RL=()=>LAB.ROUND_LEN||6,MS=()=>LAB.MASTER||5;
 function renderOefen(){
   TK=null;
   if(R&&R.klaar)return renderResultaat();
   if(Q)return renderVraag();
-  const L=zichtbaar(),next=L.find(l=>!PROG[l.id]?.mastered)||L.at(-1);
+  const L=zichtbaar(),laag=new Set(NIVS?zichtbaar(NIVS[0].id).map(l=>l.title):[]),next=L.find(l=>!PROG[l.id]?.mastered)||L.at(-1);
   toon(LAB.startBeeld());caption(LAB.startCap||LAB.titel,'Kies een onderdeel in het leerpad.');
-  const nivKeuze=LAB.NIVEAUS?`<div class="niv-keuze"><span class="small" id="niv-lbl">Niveau</span> <div class="seg" role="group" aria-labelledby="niv-lbl">${LAB.NIVEAUS.map(([k,t])=>`<button type="button" data-niv="${k}" aria-pressed="${k===NIV}">${esc(t)}</button>`).join('')}</div></div>`:'';
-  $('#left').innerHTML=`<section class="card"><h2>Leerpad</h2>${nivKeuze}
+  $('#left').innerHTML=`<section class="card"><h2>Leerpad</h2>
     <p class="hand">Werk van boven naar beneden. Je begint met veel hulp. Gaat het goed, dan wordt de hulp minder. Maak je een fout, dan krijg je weer meer hulp.</p>
     <ol class="path">${L.map(l=>{const p=PROG[l.id]||{};return `<li class="${p.mastered?'mastered':''} ${l===next?'next':''}">
       <span class="lvnum">${p.mastered?'✓':L.indexOf(l)+1}</span>
-      <div class="lvtxt"><strong>${esc(l.title)}</strong><span class="small">${esc(l.desc)}</span><span class="ex">${esc(l.ex)}</span></div>
+      <div class="lvtxt"><strong>${esc(l.title)}${laag.has(l.title)?'':nivLabel(n=>opNiv(l,n))}</strong><span class="small">${esc(l.desc)}</span><span class="ex">${esc(l.ex)}</span></div>
       <div class="lvact"><button type="button" class="btn sec" data-start="${l.id}" aria-label="Start ${esc(l.title)}">Start</button><span class="small">${p.mastered?'beheerst':p.best?`beste: ${p.best} van ${RL()}`:'nog niet gedaan'}</span></div></li>`;}).join('')}</ol>
     <p class="small">${LAB.leerpadNoot||''} Je voortgang blijft bewaard in deze browser.</p></section>`;
-  $('#left').querySelectorAll('[data-niv]').forEach(b=>b.onclick=()=>{NIV=b.dataset.niv;bewaar('niveau',NIV);renderOefen();$(`[data-niv="${NIV}"]`)?.focus();});
   $('#left').querySelectorAll('[data-start]').forEach(b=>b.onclick=()=>{R={level:+b.dataset.start,i:0,goed:0,fout:0,hints:0,support:'full',streak:0,res:[]};nieuweVraag();});
 }
 function nieuweVraag(){
@@ -290,15 +309,16 @@ let WI=0,W=0,speel=null;
 function stopSpeel(){if(speel){clearTimeout(speel);speel=null;}}
 /* Hulpknoppen onder een stap (gedeeld/uitleghulp.js): alleen in labs met LAB.HULP en een `id` per stap. */
 const HULP_AAN=()=>!!(LAB.HULP&&window.UitlegHulp);
-function gaNaarStap(id){LAB.WALKS.forEach((x,i)=>x.s.forEach((y,j)=>{if(y.id===id){stopSpeel();WI=i;W=j;renderUitleg();}}));}
+function gaNaarStap(id){const w=LAB.WALKS.flatMap(x=>x.s).find(y=>y.id===id);if(w&&!stapOp(w,NIV))zetNiveau(NIVS.find(n=>stapOp(w,n.id)).id);
+  walks().forEach((x,i)=>x.s.forEach((y,j)=>{if(y.id===id){stopSpeel();WI=i;W=j;renderUitleg();}}));}
 function renderUitleg(){
   TK=null;
-  const WALKS=LAB.WALKS,wk=WALKS[WI],w=wk.s[W];
+  const WALKS=walks(),wk=WALKS[WI],w=wk.s[W];
   toon(w.sc());caption(`${wk.n}: ${w.t}`,'Het beeld loopt mee met de stappen.');
   $('#left').innerHTML=`<section class="card walk"><h2>Stap voor stap</h2>
     <div class="wex" role="group" aria-label="Kies een onderwerp">${WALKS.map((x,i)=>`<button type="button" class="chipbtn" data-wi="${i}" aria-pressed="${i===WI}">${x.n}</button>`).join('')}</div>
     <div class="wprog">Stap ${W+1} van ${wk.s.length}<span class="wdots">${wk.s.map((_,i)=>`<button type="button" aria-label="Stap ${i+1}" class="${i<W?'done':''} ${i===W?'on':''}" data-w="${i}"></button>`).join('')}</span></div>
-    <div class="wstep" aria-live="polite"><h3>${W+1}. ${w.t}</h3><p>${w.p}</p></div>
+    <div class="wstep" aria-live="polite"><h3>${W+1}. ${w.t}${nivLabel(n=>stapOp(w,n))}</h3><p>${w.p}</p></div>
     ${HULP_AAN()?UitlegHulp.html(w.id,LAB.HULP,{titel:w.t,laatste:WI===WALKS.length-1&&W===wk.s.length-1}):''}
     <div class="actions"><button type="button" class="btn sec" id="wvor" ${W===0?'disabled':''}>← Vorige</button><button type="button" class="btn" id="wvol" ${W===wk.s.length-1?'disabled':''}>Volgende →</button><button type="button" class="btn sec" id="wspeel">${speel?'Pauzeren':'▶ Speel alles af'}</button></div></section>
     <section class="card uitleg"><div class="kop"><h2>Dit leer je</h2>
@@ -312,17 +332,16 @@ function renderUitleg(){
   $('#wspeel').onclick=()=>{
     if(speel){stopSpeel();renderUitleg();$('#wspeel').focus();return;}
     if(W===wk.s.length-1)W=0;
-    const door=()=>{speel=setTimeout(()=>{if(W<LAB.WALKS[WI].s.length-1){W++;door();renderUitleg();}else{speel=null;renderUitleg();}},5000);};
+    const door=()=>{speel=setTimeout(()=>{if(W<walks()[WI].s.length-1){W++;door();renderUitleg();}else{speel=null;renderUitleg();}},5000);};
     door();renderUitleg();$('#wspeel').focus();};
   if(HULP_AAN())UitlegHulp.koppel({gaNaar:gaNaarStap});
 }
 document.addEventListener('keydown',e=>{if(TAB!=='uitleg'||e.target.closest('input,select,textarea,nav.tabs'))return;
-  if(e.key==='ArrowRight'&&W<LAB.WALKS[WI].s.length-1){$('#wvol').click();$('#wvol').focus();}
+  if(e.key==='ArrowRight'&&W<walks()[WI].s.length-1){$('#wvol').click();$('#wvol').focus();}
   if(e.key==='ArrowLeft'&&W>0){$('#wvor').click();$('#wvor').focus();}});
 
 function start(){PROG=lees('voortgang',{});
-  if(LAB.NIVEAUS){const ks=LAB.NIVEAUS.map(n=>n[0]),u=new URLSearchParams(location.search).get('niveau');
-    NIV=ks.includes(u)?u:ks.includes(lees('niveau'))?lees('niveau'):(LAB.standaardNiveau||ks[0]);}
+  maakNiveaus();
   const hervat=HULP_AAN()?UitlegHulp.hervat():null;
   zetTab(hervat?'uitleg':TAB);if(hervat)gaNaarStap(hervat);}
 /* ---------- Periodieke functies en machten ---------- */
@@ -528,6 +547,9 @@ const HULP={
     snap:`<p>Waarom staat er een <b>macht</b> in een formule voor het gewicht van een vis? Een grotere vis groeit niet alleen in de lengte. Hij wordt ook hoger en dikker.</p><div data-uh-anim="vb-vis"></div><p>Daarom wordt de grafiek steeds steiler. Een rechte lijn past hier niet.</p>`},
   'wortelverband':{
     snap:`<p>Een wortelgrafiek gaat eerst snel omhoog en daarna steeds langzamer. Dat zie je als je een <b>vierkant</b> van tegels legt.</p><div data-uh-anim="vb-vierkant"></div><p>Voor een zijde die twee keer zo lang is, heb je vier keer zo veel tegels nodig. De zijde groeit dus steeds trager.</p>`},
+  'wortel-oplossen':{
+    snap:`<p>Een wortel en een kwadraat zijn elkaars <b>omgekeerde</b>, net als plus en min. Kijk eerst met een makkelijk getal.</p><p class="uh-som">7² = 49, en √49 = 7<br>√x = 7, dus x = 7² = 49</p><p>Staat er nog een getal voor de wortel? Dat moet eerst weg. Daarna pas kwadrateer je.</p>`,
+    voorkennis:[{naar:'../rekenen/machten-wortels.html',tekst:'Machten en wortels',waarom:'Daar oefen je met kwadraten en wortels.'}]},
   'inklemmen':{
     snap:`<p>Inklemmen lijkt op het spel <b>hoger of lager</b>. Je raadt een getal en kijkt of het te weinig of genoeg is. Zo schuiven de wanden naar elkaar toe.</p><div data-uh-anim="vb-klem"></div><p>Schrijf altijd beide getallen op: het laatste dat te weinig is en het eerste dat genoeg is.</p>`},
   'omgekeerd':{
@@ -606,7 +628,7 @@ function vVergelijking(){
     scene:fa=>fa>=steps.length?grafiek({v,f:[{f:x=>x**n},{f:()=>c,cls:'g-f2'}],punten:opl.map(x=>({x,y:c,t:`x ≈ ${nl(r2(x))}`})),alt:`Grafiek van y = x${SUP[n]} en y = ${nl(c)}`}):leegBeeld(v,opg),
     steps,res:`${opg}: ${opl.length?opl.map(x=>nl(r2(x))).join(' of '):'geen oplossing'}`};
 }
-/* ---------- vmbo-TL: formules in een context ---------- */
+/* ---------- vmbo-TL (en wortelverband ook havo): formules in een context ---------- */
 // Assenstelsel dat bij een tabel past; x vanaf 0.
 function tlVenster(xs,ys,xnaam,ynaam){const st=G.stapVoor(Math.max(...ys)*1.15),y1=Math.ceil(Math.max(...ys)*1.12/st)*st||1;return {x0:0,x1:Math.max(...xs),y0:0,y1,xnaam,ynaam};}
 // Inklemmen: de kleinste x op het rooster (stap) waarbij f(x) groter is dan doel. f moet stijgend zijn.
@@ -637,6 +659,21 @@ function tlTabelVraag(C,soort){
 }
 function vMachtsverband(){return tlTabelVraag(kies(CONTEXT_MACHT),'machtsverband');}
 function vWortelverband(){return tlTabelVraag(kies(CONTEXT_WORTEL),'wortel');}
+// Havo: dezelfde situaties, maar de vergelijking los je exact op door de wortel vrij te maken en te kwadrateren.
+const WORTEL_HAVO=[{a:3.6,w:[2.5,3.5,4.5]},{a:2,w:[1.5,1.8,2.2]},{a:4.4,w:[2.5,3.5,4.5]}];
+function vWortelHavo(){
+  const i=rnd(0,2),C=CONTEXT_WORTEL[i],{a,w}=WORTEL_HAVO[i],r1=x=>Math.round(x*10)/10,r4=x=>Math.round(x*1e4)/1e4,wortel=kies(w),doel=r4(a*wortel),xa=r4(wortel**2);
+  const xs=C.xs,ys=xs.map(C.f),i1=rnd(1,2),i2=rnd(3,xs.length-1),v=tlVenster(xs,ys,C.ex,C.ey),opg=`${nl(a)}√${C.x} = ${nl(doel)}`;
+  return {tag:'wortelverband',ask:`${C.wat}. Daarbij hoort de formule ${C.fx}.`,big:`Vul de tabel aan. Bij welke ${C.x} is ${C.y} gelijk aan ${nl(doel)}?`,cap:[C.fx,`De grafiek begint in (0, 0). Maak eerst √${C.x} vrij. Kwadrateer dan.`],
+    tabel:{rijen:[[C.ex,...xs],[C.ey,...ys.map((y,k)=>k===i1||k===i2?null:r1(y))]]},
+    scene:fa=>fa>=1?grafiek({v,f:[{f:C.f,van:0}],hlijn:fa>=2?[{y:doel,t:`${C.y} = ${nl(doel)}`}]:[],punten:xs.map((x,k)=>({x,y:ys[k]})).concat(fa>=4?[{x:xa,y:doel,t:`${C.x} = ${nl(xa)}`,cls:'top'}]:[]),alt:`Grafiek van ${C.fx}`}):leegBeeld(v,C.fx),
+    steps:[{t:'Vul de tabel aan',tussen:true,type:'getal',hint:`Vul ${C.x} = ${xs[i1]} en ${C.x} = ${xs[i2]} in de formule in. Rond af op één decimaal.`,velden:[i1,i2].map(k=>({l:`${C.x} = ${xs[k]}: ${C.y} =`,a:r1(ys[k]),tol:.051})),tip:`Neem eerst de wortel van ${C.x} en doe dan keer ${nl(a)}.`,uit:[i1,i2].map(k=>`${C.y}(${xs[k]}) ≈ ${nl(r1(ys[k]))}`).join(' en ')},
+      {t:'Hoe loopt de grafiek?',tussen:true,type:'keuze',hint:'Kijk naar de tabel. Komt er steeds evenveel bij?',opts:[{t:'Hij stijgt steeds langzamer.',ok:true},{t:'Hij stijgt steeds sneller.',f:'Dat hoort bij een kwadraat of een hogere macht. Kijk hoeveel er per stap bij komt.'},{t:'Het is een rechte lijn.',f:'Bij een rechte lijn komt er per stap steeds evenveel bij. Dat is hier niet zo.'}]},
+      {t:`Maak √${C.x} vrij`,tussen:true,type:'getal',hint:`${opg}. Deel links en rechts door ${nl(a)}.`,velden:[{l:`√${C.x} =`,a:wortel}],diag:[[r4(doel*a),`Er staat keer ${nl(a)}. Het omgekeerde is delen.`,.006],[r4(doel-a),`Er staat keer ${nl(a)}. Haal dat weg door te delen, niet door af te trekken.`]],tip:`${nl(doel)} : ${nl(a)}`,uit:`√${C.x} = ${nl(doel)} : ${nl(a)} = ${nl(wortel)}`},
+      {t:`Bereken ${C.x}`,type:'getal',hint:`Het omgekeerde van een wortel is het kwadraat: ${nl(wortel)}².`,velden:[{l:`${C.x} =`,a:xa}],diag:[[wortel,`Dat is √${C.x}. Kwadrateer nog.`],[r4(wortel*2),'Kwadrateren is keer zichzelf, niet keer 2.'],[r4(Math.sqrt(wortel)),'Je nam nog een keer de wortel. Je moet juist kwadrateren.',.006],[r4(doel**2/a),`Kwadrateer pas als √${C.x} alleen staat.`,.006]],tip:`${nl(wortel)} · ${nl(wortel)}`,uit:`${C.x} = ${nl(wortel)}² = ${nl(xa)} ${C.ve}`}],
+    res:`${opg} geeft ${C.x} = ${nl(xa)}`};
+}
+const isNiv=n=>typeof NIV!=='undefined'&&NIV===n;
 
 function vOmgekeerd(){
   const C=kies([
@@ -753,14 +790,14 @@ const LEVELS=[
   {id:3,niv:['havo', 'vwo'],title:'Vorm van machtsfuncties',ex:'even: dal · oneven: S',desc:'Herken de grafiek van y = axⁿ.',maak:vVorm},
   {id:4,niv:['havo', 'vwo'],title:'Top of symmetriepunt',ex:'a(x − p)ⁿ + q → (p, q)',desc:'Bepaal het bijzondere punt van een verschoven machtsfunctie.',maak:vTop},
   {id:5,niv:['havo', 'vwo'],title:'Hogeremachtsvergelijkingen',ex:'x⁴ = 81 → x = 3 of x = −3',desc:'Los xⁿ = c op, ook na eerst vrijmaken.',maak:vVergelijking},
-  {id:6,niv:['havo', 'vwo'],title:'Alles door elkaar',ex:'welke aanpak past?',desc:'Alle onderdelen door elkaar.',maak:()=>kies([vPeriodiek,vVooruit,vPeriodiekTekenen,vOmgekeerd,vVorm,vTop,vVergelijking])()},
   {id:8,niv:['vmbo'],title:'Machtsverband',ex:'G = 0,02L³: tabel, kromme, inklemmen',desc:'Vul een tabel in bij een machtsformule en zoek met inklemmen een waarde.',maak:vMachtsverband},
-  {id:9,niv:['vmbo'],title:'Wortelverband',ex:'k = 3,6√h',desc:'Vul een tabel in bij een wortelformule en zoek met inklemmen een waarde.',maak:vWortelverband},
+  {id:9,niv:['vmbo','havo'],title:'Wortelverband',ex:'k = 3,6√h',desc:'Vul een tabel in bij een wortelformule en zoek terug welke waarde erbij hoort.',maak:()=>isNiv('havo')?vWortelHavo():vWortelverband()},
   {id:10,title:'Omgekeerd evenredig',ex:'2 keer zo groot → 2 keer zo klein',desc:'Herken het vaste product, vul de tabel aan en kies de formule.',maak:vOmgekeerd},
   {id:11,niv:['vmbo'],title:'Stippen- en trapgrafiek',ex:'begonnen uur telt als heel uur',desc:'Lees prijzen af uit een trapgrafiek en een stippengrafiek.',maak:vTrap},
   {id:13,niv:['vmbo'],title:'Welk verband?',ex:'verschil · quotiënt · product',desc:'Kies bij een tabel het passende verband en reken verder.',maak:vKiesFormule},
   {id:14,niv:['vmbo'],title:'Verdeling van de as',ex:'10 hokjes, max 4300 → 500 per hokje',desc:'Kies een handige verdeling voor de verticale as.',maak:vAsVerdeling},
   {id:12,niv:['vmbo'],title:'Inklemmen',ex:'te weinig · te veel · dichtstbij',desc:'Los een vergelijking op door waarden te proberen.',maak:vInklemmen},
+  {id:6,niv:['havo', 'vwo'],title:'Alles door elkaar',ex:'welke aanpak past?',desc:'Alle onderdelen door elkaar.',maak:()=>kies([vPeriodiek,vVooruit,vPeriodiekTekenen,vOmgekeerd,vVorm,vTop,vVergelijking,...(isNiv('vwo')?[]:[vWortelHavo])])()},
   {id:7,niv:['vmbo'],title:'Alles door elkaar',ex:'welke aanpak past?',desc:'Periodiek, machts- en wortelverband, omgekeerd evenredig, trapgrafiek, inklemmen, verband kiezen en asverdeling door elkaar.',maak:()=>kies([vPeriodiek,vVooruit,vPeriodiekTekenen,vMachtsverband,vWortelverband,vOmgekeerd,vTrap,vInklemmen,vKiesFormule,vAsVerdeling])()},
 ];
 const startBeeld=()=>grafiek({v:{x0:0,x1:24,y0:0,y1:12,xnaam:'t',ynaam:'y'},f:[{f:golf('golf',8,6,4)}],hlijn:[{y:6,t:'evenwichtsstand'}],alt:'Periodieke grafiek'});
@@ -815,19 +852,21 @@ const WALKS=[
 ];
 WALKS.push({n:'Formules in een context',s:[
     {id:'machtsverband',t:'Machtsverband',p:'In G = 0,02L³ staat een macht bij de variabele L. Dat is een <b>machtsverband</b>. Maak een tabel, zet de punten in een assenstelsel en teken een <b>vloeiende kromme</b> erdoorheen.',sc:()=>grafiek({v:{x0:0,x1:25,y0:0,y1:350,xnaam:'L (cm)',ynaam:'G (gram)'},f:[{f:L=>0.02*L**3,van:0}],punten:[0,5,10,15,20,25].map(L=>({x:L,y:0.02*L**3}))})},
-    {id:'wortelverband',t:'Wortelverband',p:'In k = 3,6√h staat h onder het wortelteken: een <b>wortelverband</b>. Ook dat is een vloeiende kromme. Bij h = 0 is k = 0.',sc:()=>grafiek({v:{x0:0,x1:25,y0:0,y1:20,xnaam:'h (m)',ynaam:'k (km)'},f:[{f:h=>3.6*Math.sqrt(h),van:0}],punten:[0,1,4,9,16,25].map(h=>({x:h,y:3.6*Math.sqrt(h)}))})},
+    {id:'wortelverband',t:'Wortelverband',p:'In k = 3,6√h staat h onder het wortelteken: een <b>wortelverband</b>. Ook dat is een vloeiende kromme. Hij begint in (0, 0) en stijgt steeds langzamer. Een negatieve h kan niet: de wortel van een negatief getal bestaat niet.',sc:()=>grafiek({v:{x0:0,x1:25,y0:0,y1:20,xnaam:'h (m)',ynaam:'k (km)'},f:[{f:h=>3.6*Math.sqrt(h),van:0}],punten:[0,1,4,9,16,25].map(h=>({x:h,y:3.6*Math.sqrt(h)}))})},
+    {id:'wortel-oplossen',t:'Wortelvergelijking oplossen',p:'Bij welke h is k = 18? Los 3,6√h = 18 op. Deel eerst door 3,6: √h = 5. Het omgekeerde van een wortel is het <b>kwadraat</b>: h = 5² = <b>25</b>. Lukt dat niet, of hoeft het niet precies? Dan kun je inklemmen.',sc:()=>grafiek({v:{x0:0,x1:30,y0:0,y1:24,xnaam:'h (m)',ynaam:'k (km)'},f:[{f:h=>3.6*Math.sqrt(h),van:0}],hlijn:[{y:18,t:'k = 18'}],punten:[{x:25,y:18,t:'h = 25',cls:'top'}]})},
     {id:'inklemmen',t:'Inklemmen',p:'Bij welke h is k voor het eerst meer dan 12? Probeer: h = 11,1 geeft 11,99 (te weinig), h = 11,2 geeft 12,05 (meer dan 12). Dus bij <b>h = 11,2</b>.',sc:()=>grafiek({v:{x0:0,x1:25,y0:0,y1:20,xnaam:'h (m)',ynaam:'k (km)'},f:[{f:h=>3.6*Math.sqrt(h),van:0}],hlijn:[{y:12,t:'k = 12'}],punten:[{x:11.2,y:3.6*Math.sqrt(11.2),t:'h = 11,2',cls:'top'}]})},
     {id:'omgekeerd',t:'Omgekeerd evenredig',p:'Terras van 24 m²: diepte × breedte = 24. Twee keer zo diep is twee keer zo smal. De formule is b = 24 : d. De grafiek is een <b>hyperbool</b>. d = 0 kan niet: delen door 0 bestaat niet.',sc:()=>grafiek({v:{x0:0,x1:12,y0:0,y1:16,xnaam:'d (m)',ynaam:'b (m)'},f:[{f:d=>24/d,van:1.5}],punten:[2,3,4,6,8,12].map(d=>({x:d,y:24/d}))})},
     {id:'trapgrafiek',t:'Trapgrafiek',p:'Parkeren: € 2 voor het eerste uur, € 1,50 per volgend begonnen uur. Bij 2,5 uur betaal je 3 uur: € 5. Precies op een grens kies je de <b>lage</b> trede: daar staat het dichte rondje.',sc:()=>grafiek({v:{x0:0,x1:5,y0:0,y1:10,xnaam:'tijd (uur)',ynaam:'prijs (€)'},segment:[0,1,2,3,4].map(u=>({x1:u,y1:2+1.5*u,x2:u+1,y2:2+1.5*u})),punten:[0,1,2,3,4].flatMap(u=>[{x:u,y:2+1.5*u,open:true},{x:u+1,y:2+1.5*u}])})}]});
-const LAB={id:'verbandenlab',NIVEAUS:[['vmbo','vmbo-TL'],['havo','havo'],['vwo','vwo']],standaardNiveau:'havo',titel:'Periodieke functies en machten',LEVELS,startBeeld,startCap:'Allerlei verbanden',WALKS,HULP,renderVrij,
+const LAB={id:'verbandenlab',uitlegNiv:{havo:['even-macht','oneven-macht','verschuiven','xn-even','xn-oneven','vrijmaken']},NIVEAUS:[['vmbo','vmbo'],['havo','havo'],['vwo','vwo']],titel:'Periodieke functies en machten',LEVELS,startBeeld,startCap:'Allerlei verbanden',WALKS,HULP,renderVrij,
   leerpadNoot:'Lineaire en exponentiële groei oefen je bij <a href="groeilab.html">Groei</a>, parabolen bij <a href="parabolenlab.html">Parabolen</a>.',
   uitlegInfo:['Wat is een verband?','Een verband beschrijft hoe twee grootheden van elkaar afhangen, bijvoorbeeld met een formule, een tabel of een grafiek.'],
-  doelen:['Je kunt bij een periodiek verband de periode, de evenwichtsstand en de amplitude bepalen.','Je kunt met de periode ver vooruit rekenen.','Je kunt de grafiek van een machtsfunctie herkennen.','Je kunt de top of het symmetriepunt van y = a(x − p)ⁿ + q geven.','Je kunt vergelijkingen van de vorm xⁿ = c oplossen.','vmbo-TL: je kunt bij een machts- en wortelformule een tabel en grafiek maken en met inklemmen een waarde vinden.','vmbo-TL: je kunt een omgekeerd evenredig verband herkennen en gebruiken.','vmbo-TL: je kunt een stippengrafiek en een trapgrafiek aflezen.'],
+  doelen:['Je kunt bij een periodiek verband de periode, de evenwichtsstand en de amplitude bepalen.','Je kunt met de periode ver vooruit rekenen.','Je kunt de grafiek van een machtsfunctie herkennen.','Je kunt de top of het symmetriepunt van y = a(x − p)ⁿ + q geven.','Je kunt vergelijkingen van de vorm xⁿ = c oplossen.','vmbo-TL: je kunt bij een machts- en wortelformule een tabel en grafiek maken en met inklemmen een waarde vinden.','havo: je kunt bij een wortelformule een tabel maken en de vergelijking oplossen door te kwadrateren.','Je kunt een omgekeerd evenredig verband herkennen en gebruiken.','vmbo-TL: je kunt een stippengrafiek en een trapgrafiek aflezen.'],
   opRij:`<table><thead><tr><th></th><th>n even</th><th>n oneven</th></tr></thead><tbody>
     <tr><td>vorm van y = axⁿ</td><td>dal (a &gt; 0) of berg (a &lt; 0)</td><td>S-vorm</td></tr>
     <tr><td>bijzonder punt van a(x − p)ⁿ + q</td><td>top (p, q)</td><td>symmetriepunt (p, q)</td></tr>
     <tr><td>xⁿ = c</td><td>c &gt; 0: twee oplossingen · c &lt; 0: geen</td><td>altijd één oplossing</td></tr></tbody></table>
-    <p class="hand">Periodiek: evenwichtsstand = (hoogste + laagste) : 2 · amplitude = hoogste − evenwichtsstand.</p>`};
+    <p class="hand">Periodiek: evenwichtsstand = (hoogste + laagste) : 2 · amplitude = hoogste − evenwichtsstand.</p>
+    <p class="hand">Wortelverband: maak de wortel vrij en kwadrateer. 3,6√h = 18 → √h = 5 → h = 25.</p>`};
 start();
 </script>
 </body>

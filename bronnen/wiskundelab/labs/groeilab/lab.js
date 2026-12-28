@@ -146,7 +146,7 @@ const WALKS=[
     {id:'fout-optellen',t:"Procenten niet optellen",p:"3 jaar lang 10% erbij is niet 30%. 1,1³ = 1,331, dus <b>33,1%</b> erbij.",sc:()=>foutBeeld("3 × 10% = 30%","1,1³ = 1,331 → 33,1%")},
     {id:'fout-maand',t:"Per maand",p:"Groeifactor 1,12 per jaar. Per maand is dat 1,12<sup>1/12</sup> ≈ <b>1,0095</b>, niet 1,12 : 12.",sc:()=>foutBeeld("g per maand = 1,12 : 12","g per maand = 1,12^(1/12) ≈ 1,0095")}]},
 ];
-const LAB={id:'groeilab',NIVEAUS:[['vmbo','vmbo-TL'],['havo','havo'],['vwo','vwo']],standaardNiveau:'havo',titel:'Groei',LEVELS,startBeeld,startCap:'Groei',WALKS,HULP,renderVrij,
+const LAB={id:'groeilab',uitlegNiv:{havo:['fout-maand']},NIVEAUS:[['vmbo','vmbo'],['havo','havo'],['vwo','vwo']],titel:'Groei',LEVELS,startBeeld,startCap:'Groei',WALKS,HULP,renderVrij,
   leerpadNoot:'Procentuele veranderingen oefen je ook bij <a href="procentenlab/index.html">Procenten</a>.',
   uitlegInfo:['Wat is exponentiële groei?','Bij exponentiële groei vermenigvuldig je elke tijdstap met hetzelfde getal, de groeifactor. Bij lineaire groei tel je er elke stap hetzelfde getal bij op.'],
   doelen:['Je kunt bij een procentuele verandering de groeifactor bepalen, en omgekeerd.','Je kunt bij exponentiële groei de formule N = b · g^t opstellen en gebruiken.','Je kunt de groeifactor bij een andere tijdseenheid berekenen.','Je kunt aan een tabel zien of de groei lineair of exponentieel is, en de formule opstellen.','Je kunt berekenen wanneer een grens voor het eerst wordt gehaald.','Je kunt de verdubbelingstijd en de halveringstijd met inklemmen berekenen.'],

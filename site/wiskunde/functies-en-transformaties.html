@@ -1,0 +1,877 @@
+<!DOCTYPE html>
+<html lang="nl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Functies en transformaties | Oefenlab</title>
+<link rel="canonical" href="https://jtreinders.nl/wiskunde/functies-en-transformaties.html">
+<meta name="description" content="Bepaal domein en bereik, verschuif en rek grafieken, werk met samengestelde en inverse functies, asymptoten en absolute waarde, en deel polynomen.">
+<!-- Gebouwd uit bronnen/wiskundelab/labs/functies-en-transformaties/ met bouw.py. Pas de bron aan, niet dit bestand. -->
+<link rel="stylesheet" href="../gedeeld/oefenlab.css">
+<link rel="stylesheet" href="../gedeeld/lab.css">
+<link rel="icon" href="data:,">
+<script src="../gedeeld/onderwijsvisie.js" defer></script>
+<script src="../gedeeld/niveau.js"></script>
+<script src="../gedeeld/grafiek.js"></script>
+<script src="../gedeeld/uitleghulp.js"></script>
+<script src="uitlegbeeld.js"></script>
+<script src="uitlegrooster.js"></script>
+<style>
+/* Alleen opmaak die bij de wiskundelabs hoort. De rest staat in gedeeld/lab.css. */
+.stage{background:var(--card,#fff)}
+.stage svg text{font-family:inherit}
+.handle{fill:var(--green);stroke:#fff;stroke-width:3;cursor:grab;touch-action:none}
+.handle:focus-visible{outline:3px solid var(--ink);outline-offset:2px}
+.velden{display:grid;gap:8px;margin:8px 0}
+.veld{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+.veld>span:first-child{flex:1 1 7em;min-width:0}
+.veld input{width:6.5em;min-height:44px;font-size:1.15rem;padding:4px 8px;border:2px solid var(--line);border-radius:10px;background:var(--paper,#fff);font-variant-numeric:tabular-nums}
+.veld input:focus{border-color:var(--green)}
+.veld .eenh{min-width:2em}
+.toetsen{margin:4px 0}
+.formule{font-size:1.35rem;font-weight:700;margin:6px 0;overflow-wrap:anywhere}
+.schuif{display:grid;grid-template-columns:2.6em minmax(0,1fr) 3.4em;gap:8px;align-items:center;margin:6px 0}
+.schuif b{font-size:1.1rem;font-style:italic}
+.schuif output{font-variant-numeric:tabular-nums;font-weight:700;text-align:right}
+.schuif input{min-height:44px}
+.telling td:last-child{font-variant-numeric:tabular-nums}
+.doelen li{margin:.25em 0}
+@media (max-width:880px){body.vraag-actief .stage{height:280px}}
+.g-seg3{stroke:#b45309;stroke-width:3}
+@media (max-width:480px){.uitleg table{width:100%;font-size:.92rem}.uitleg th,.uitleg td{padding-left:4px;padding-right:4px;overflow-wrap:anywhere}}
+.vtabel{border-collapse:collapse;margin:.6em 0 0;font-variant-numeric:tabular-nums;width:100%;max-width:30em;table-layout:fixed}.vtabel th,.vtabel td{border:1px solid var(--line);padding:.25em .1em;text-align:center}.vtabel th{background:var(--wash)}
+</style>
+</head>
+<body data-vak="wiskunde">
+<div class="wrap">
+  <header class="top">
+    <div style="min-width:0"><h1 class="logo">Functies en transformaties <small>domein, verschuiven, inverse en asymptoten</small></h1><oefenlab-visie></oefenlab-visie></div>
+    <span class="score" id="score" aria-live="polite"></span>
+    <div class="nivwrap" hidden><span id="niv-lbl">Niveau</span> <div class="seg" id="niv" role="group" aria-labelledby="niv-lbl"></div></div>
+    <nav class="tabs" role="tablist" aria-label="Werkvorm">
+      <button type="button" role="tab" data-tab="vrij" aria-selected="true">Vrij proberen</button>
+      <button type="button" role="tab" data-tab="uitleg" aria-selected="false">Uitleg</button>
+      <button type="button" role="tab" data-tab="oefen" aria-selected="false">Oefenen</button>
+    </nav>
+    <a class="leren-link" href="../leren/index.html?lab=functies-en-transformaties">Zo leer je dit</a>
+  </header>
+
+  <div class="layout">
+    <main class="left" id="left"></main>
+    <aside class="viewer-card" aria-label="De grafiek">
+      <div class="stage" id="stage"><svg id="beeld" role="img" aria-label="De grafiek" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 560 520"></svg></div>
+      <div class="caption" id="caption" aria-live="polite"></div>
+    </aside>
+  </div>
+
+  <details class="card docent uitklap">
+    <summary>Voor de docent: leerdoelen en keuzes</summary>
+    <p>Dit onderdeel hoort bij functies en grafieken in de bovenbouw van havo en vwo: domein en bereik, transformaties, gebroken functies met asymptoten, samengestelde functies, absolute waarde, inverse functies en polynomen delen. De leerdoelen staan op het tabblad Uitleg onder <i>Dit leer je</i>.</p>
+    <p>Boven het leerpad kiest de leerling <b>havo</b> of <b>vwo</b> (standaard havo). Alleen bij vwo staan absolute waarde, inverse functie, polynomen delen (met scheve asymptoot) en de reststelling. Bij asymptoten krijgt vwo ook perforaties. Met <code>?niveau=havo</code> of <code>?niveau=vwo</code> in de link zet je het niveau vast.</p>
+    <p>Een transformatie schrijven we als g(x) = a · f(b(x − c)) + d. Rekken heet hier: vermenigvuldigen ten opzichte van de x-as (factor a) of de y-as (factor 1/b). Domein en bereik staan in de oefeningen met ongelijktekens. De intervalnotatie staat bij Uitleg. Bij <i>Transformaties na elkaar</i> telt de volgorde: de foute keuzes komen van een omgekeerd teken, een vergeten term of een verkeerde factor.</p>
+    <p>Grafieken zijn getekend op een vast rooster. Bij een verticale asymptoot stopt de lijn aan de rand van het beeld; in het echt loopt hij door. Een antwoord telt goed tot 0,005 naast de exacte waarde. Een ronde heeft 6 vragen, 5 foutloos is beheerst.</p>
+  </details>
+</div>
+
+<!-- over-dit-onderdeel: gemaakt door tools/over_onderdeel.py -->
+<details class="over-onderdeel" style="max-width:68ch;margin:32px auto 16px;padding:0 16px;font-size:15px;line-height:1.5;color:#4a5568">
+<summary style="cursor:pointer;padding:12px 0">Over dit onderdeel</summary>
+<p>Verschuif, rek en spiegel grafieken met a, b, c en d. Bepaal domein en bereik, vind asymptoten en reken met samengestelde functies. Voor vwo ook absolute waarde, inverse functie, scheve asymptoot, perforatie, staartdeling, polynomen delen, reststelling en factorstelling. Transformaties, translatie, vermenigvuldigen ten opzichte van de x-as en de y-as, gebroken functie, wortelfunctie, modulus, intervalnotatie, veelterm.</p>
+<p>Wiskunde · Functies en grafieken · havo/vwo</p>
+<p>Wat je hier leert:</p>
+<ul><li>Je kunt het domein en het bereik van een functie bepalen.</li><li>Je kunt een grafiek verschuiven en de nieuwe formule geven.</li><li>Je kunt een grafiek rekken ten opzichte van de x-as en de y-as.</li><li>Je kunt transformaties in de goede volgorde uitvoeren.</li><li>Je kunt de asymptoten van een gebroken functie vinden.</li><li>Je kunt rekenen met een samengestelde functie.</li><li>Je kunt rekenen met de absolute waarde (vwo).</li><li>Je kunt de inverse van een functie vinden (vwo).</li><li>Je kunt een polynoom delen en de reststelling gebruiken (vwo).</li></ul>
+<p>Wat je ziet:</p>
+<ul><li>Een parabool die is verschoven en gerekt, met de stippellijn van de gewone parabool ernaast</li><li>Een gebroken functie met een verticale en een horizontale asymptoot die je naar hun plek sleept</li><li>Twee functiemachines achter elkaar: eerst g, dan f</li><li>Een functie en haar inverse, gespiegeld in de lijn y = x</li><li>Een staartdeling van een polynoom met quotiënt en rest</li></ul>
+<p>Verwante onderdelen:</p>
+<ul><li><a href="../wiskunde/parabolenlab.html">Parabolen</a></li><li><a href="../wiskunde/verbandenlab.html">Periodieke functies en machten</a></li><li><a href="../wiskunde/lijnenlab.html">Lijnen en stelsels</a></li><li><a href="../wiskunde/groeilab.html">Groei</a></li><li><a href="../wiskunde/differentieren.html">Differentiëren</a></li><li><a href="../wiskunde/goniometrische-functies.html">Goniometrische functies</a></li></ul>
+</details>
+<!-- /over-dit-onderdeel -->
+<script src="../terug.js" defer></script>
+<script>
+const LAB_ID='functies-en-transformaties';
+/* ---------- motor van de wiskundelabs (bronnen/wiskundelab) ----------
+   Gedeeld door alle labs die met bouw.py worden gebouwd. Het lab zelf (labs/<id>/lab.js)
+   maakt een object LAB met: id, LEVELS, startBeeld(), startCap, leerpadNoot, WALKS,
+   doelen, opRij, uitlegInfo, renderVrij(). Zie README.md. */
+'use strict';
+/* ---------- hulpjes ---------- */
+const $=s=>document.querySelector(s);
+const esc=t=>String(t).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const lees=(k,f)=>{try{return JSON.parse(localStorage.getItem(LAB_ID+'-'+k)||'null')??f;}catch(e){return f;}};
+const bewaar=(k,v)=>{try{localStorage.setItem(LAB_ID+'-'+k,JSON.stringify(v));}catch(e){}};
+const rnd=(a,b)=>a+Math.floor(Math.random()*(b-a+1));
+const kies=a=>a[rnd(0,a.length-1)];
+const hussel=a=>{a=a.slice();for(let i=a.length-1;i>0;i--){const j=rnd(0,i);[a[i],a[j]]=[a[j],a[i]];}return a;};
+const nl=n=>{const r=Math.round(n*1000)/1000;return (Object.is(r,-0)?'0':String(r)).replace('.',',').replace('-','−');};
+const klem=(x,a,b)=>Math.max(a,Math.min(b,x));
+const r1=x=>Math.round(x*10)/10;
+const r2=x=>Math.round(x*100)/100;
+const pt=(x,y)=>`(${nl(x)}, ${nl(y)})`;
+const ggd=(a,b)=>{a=Math.abs(a);b=Math.abs(b);while(b){[a,b]=[b,a%b];}return a;};
+// Invoer lezen: 1,5 · 1.5 · 3/2 · −3/2 · ½ · "x = 4" mag allemaal.
+function getal(s){
+  s=String(s).replace(/\s/g,'').replace(/[−–]/g,'-').replace(/^[a-z]*=/i,'').replace('½','.5').replace(/^(-?)\.5$/,'$10.5').replace(/(°|%|cm|m|km)$/i,'');
+  if(s==='')return null;
+  let m=s.match(/^(-?\d+(?:[.,]\d+)?)\/(-?\d+(?:[.,]\d+)?)$/);if(m){const t=+m[1].replace(',','.'),n=+m[2].replace(',','.');return n?t/n:null;}
+  if(/^-?\d*[.,]?\d+$/.test(s))return Number(s.replace(',','.'));
+  return null;
+}
+
+/* ---------- het beeld ---------- */
+const svg=$('#beeld');
+let SCENE=null;
+function toon(sc){SCENE=sc;svg.setAttribute('viewBox',sc.vb||LAB.vb||'0 0 560 520');svg.innerHTML=sc.svg;svg.setAttribute('aria-label',sc.alt||'Beeld');}
+/* Beeld voor een veelgemaakte fout: links de fout, rechts de goede aanpak. Nooit alleen kleur: ✗ en ✓ staan erbij. */
+function foutBeeld(fout,goed){
+  const e=t=>String(t).replace(/&/g,'&amp;').replace(/</g,'&lt;'),r=(y,c,kop,tekst)=>`<rect x="30" y="${y}" width="500" height="200" rx="14" fill="#fff" stroke="${c}" stroke-width="4"/><text x="56" y="${y+44}" font-size="26" font-weight="700" fill="${c}">${kop}</text>`+
+    String(tekst).split('\n').map((t,i)=>`<text x="280" y="${y+100+i*40}" font-size="30" text-anchor="middle" fill="currentColor">${e(t)}</text>`).join('');
+  return {svg:r(40,'#b3261e','✗ Fout',fout)+r(280,'#17703f','✓ Goed',goed),vb:'0 0 560 520',alt:`Fout: ${String(fout).replace(/\n/g,'; ')}. Goed: ${String(goed).replace(/\n/g,'; ')}.`};
+}
+function caption(f,t){$('#caption').innerHTML=`<div class="f">${f}</div><div class="hand">${t}</div>`;}
+const leegBeeld=(v,titel)=>OefenGrafiek.grafiek({v,titel,leeg:'De grafiek verschijnt als je klaar bent.',alt:'Leeg assenstelsel'});
+
+/* ---------- slepen of pijltjes ----------
+   TK = {get(k)→[x,y], zet(k,x,y), stap: 1, alleenX:{k:true}, alleenY:{k:true}}
+   De scène moet omzet(sx,sy)→[x,y] hebben (OefenGrafiek doet dat al). */
+let TK=null,sleepK=null;
+function verplaats(k,x,y){
+  const s=TK.stap||1,v=SCENE&&SCENE.venster;x=Math.round(x/s)*s;y=Math.round(y/s)*s;
+  if(v){x=klem(x,Math.ceil(v.x0/s)*s,Math.floor(v.x1/s)*s);y=klem(y,Math.ceil(v.y0/s)*s,Math.floor(v.y1/s)*s);}
+  if(TK.alleenX&&TK.alleenX[k])y=TK.get(k)[1];if(TK.alleenY&&TK.alleenY[k])x=TK.get(k)[0];
+  const [ox,oy]=TK.get(k);if(Math.abs(ox-x)<1e-9&&Math.abs(oy-y)<1e-9)return;
+  TK.zet(k,x,y);
+}
+function puntIn(e){const m=svg.getScreenCTM();if(!m||!SCENE||!SCENE.omzet)return null;return SCENE.omzet((e.clientX-m.e)/m.a,(e.clientY-m.f)/m.d);}
+svg.addEventListener('pointerdown',e=>{const h=e.target.closest('.handle');if(!h||!TK)return;sleepK=h.dataset.k;svg.setPointerCapture(e.pointerId);e.preventDefault();});
+svg.addEventListener('pointermove',e=>{if(sleepK==null||!TK)return;const p=puntIn(e);if(p)verplaats(sleepK,p[0],p[1]);});
+const losLaten=()=>{sleepK=null;};svg.addEventListener('pointerup',losLaten);svg.addEventListener('pointercancel',losLaten);
+svg.addEventListener('keydown',e=>{const h=e.target.closest('.handle');if(!h||!TK)return;
+  const d={ArrowUp:[0,1],ArrowDown:[0,-1],ArrowRight:[1,0],ArrowLeft:[-1,0]}[e.key];if(!d)return;e.preventDefault();
+  const k=h.dataset.k,[x,y]=TK.get(k),s=TK.stap||1;verplaats(k,x+d[0]*s,y+d[1]*s);svg.querySelector(`.handle[data-k="${k}"]`)?.focus();});
+
+/* ---------- tabbladen ---------- */
+let TAB=(new URLSearchParams(location.search).get('tab')||'').replace('oefenen','oefen');
+if(!['oefen','vrij','uitleg'].includes(TAB))TAB='vrij';
+const tabs=[...document.querySelectorAll('nav.tabs button')];
+function zetTab(t){TAB=t;stopSpeel();TK=null;tabs.forEach(x=>x.setAttribute('aria-selected',String(x.dataset.tab===t)));render();}
+tabs.forEach((b,i)=>{b.onclick=()=>zetTab(b.dataset.tab);
+  b.onkeydown=e=>{if(e.key==='ArrowRight'||e.key==='ArrowLeft'){const n=tabs[(i+(e.key==='ArrowRight'?1:tabs.length-1))%tabs.length];n.focus();n.click();}};});
+function render(){document.body.classList.toggle('vraag-actief',TAB==='oefen'&&!!Q);$('#score').hidden=!(TAB==='oefen'&&Q);
+  ({oefen:renderOefen,vrij:()=>{TK=null;LAB.renderVrij();},uitleg:renderUitleg})[TAB]();}
+
+/* ---------- Oefenen ----------
+   Een vraag: {tag, ask, big, cap:[kop,zin], scene(fase), steps:[...], res}
+   Een stap:  {t, hint, tussen, type:'getal'|'keuze'|'teken', ...}
+     getal: velden:[{l,a,tol}], diag:[[waarde,melding,tol]], diagFn(w)→melding, paar, tip, uit
+     keuze: opts:[{t,ok,f}]
+     teken: tk:{start:[x,y],doel:[x,y]}, beeld([x,y])→scène met handle, fout([x,y])→melding, uit */
+const SUPPORT=['full','medium','none'],SUP_LABEL={full:'Met hulp',medium:'Minder hulp',none:'Zelfstandig'};
+let PROG,R=null,Q=null,NIV=null;
+/* Niveaus (optioneel, LABSTIJL.md §4a): LAB.NIVEAUS=[[sleutel,knoptekst],…] van laag naar hoog, en per onderdeel niv:[sleutels].
+   Een onderdeel zonder niv hoort bij elk niveau. LAB.uitlegNiv={sleutel:[stap-ID's]}: deze uitlegstappen beginnen pas op dat niveau.
+   De knoppen staan in de kop. Niveaus met precies dezelfde stof worden vanzelf één knop. De regel "Extra op …" komt uit de titels in het leerpad. */
+let NIVS=null;
+const opNiv=(x,n)=>!NIVS||!x.niv||[n,...(NIVS.find(y=>y.id===n)?.ook||[])].some(k=>x.niv.includes(k));
+const zichtbaar=(n=NIV)=>LAB.LEVELS.filter(l=>opNiv(l,n));
+const stapOp=(s,n)=>{if(!NIVS||!LAB.uitlegNiv)return true;const v=Object.keys(LAB.uitlegNiv).find(k=>LAB.uitlegNiv[k].includes(s.id));
+  return !v||NIVS.findIndex(x=>x.id===n)>=NIVS.findIndex(x=>x.id===v||x.ook.includes(v));};
+const walks=()=>LAB.WALKS.map(w=>({...w,s:w.s.filter(s=>stapOp(s,NIV))})).filter(w=>w.s.length);
+const nivLabel=heeft=>NIVS?Niveau.label(NIVS,NIV,heeft):'';
+function maakNiveaus(){
+  if(!LAB.NIVEAUS)return;
+  const stof=n=>LAB.LEVELS.filter(l=>!l.niv||l.niv.includes(n)).map(l=>l.id).join();
+  NIVS=[];LAB.NIVEAUS.forEach(([id,naam])=>{const v=NIVS.at(-1);if(v&&stof(v.id)===stof(id)&&!LAB.uitlegNiv?.[id]){v.ook.push(id);v.naam+='/'+naam;}else NIVS.push({id,naam,ook:[]});});
+  const laag=zichtbaar(NIVS[0].id).map(l=>l.title),klein=t=>/^[A-ZÀ-Ý][a-zà-ÿ]/.test(t)&&!/^Newton/.test(t)?t[0].toLowerCase()+t.slice(1):t;
+  NIVS.slice(1).forEach(n=>{n.extra=zichtbaar(n.id).map(l=>l.title).filter(t=>!laag.includes(t)).map(t=>klein(t.replace(/ \(plus\)$/,''))).join(', ')||undefined;});
+  NIV=Niveau.start(NIVS,lees('niveau'));
+  $('.nivwrap').hidden=NIVS.length<2;
+  $('#niv').innerHTML=NIVS.map(n=>`<button type="button" data-niv="${n.id}">${esc(n.naam)}</button>`).join('');
+  document.querySelectorAll('#niv button').forEach(b=>b.onclick=()=>{zetNiveau(b.dataset.niv);Niveau.bewaar(NIVS,NIV);stopSpeel();R=null;Q=null;WI=0;W=0;render();});
+  zetNiveau(NIV);
+}
+function zetNiveau(n){NIV=n;bewaar('niveau',n);document.querySelectorAll('#niv button').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.niv===n)));if(NIVS.length>1)Niveau.regel(NIVS,n);}
+const RL=()=>LAB.ROUND_LEN||6,MS=()=>LAB.MASTER||5;
+function renderOefen(){
+  TK=null;
+  if(R&&R.klaar)return renderResultaat();
+  if(Q)return renderVraag();
+  const L=zichtbaar(),laag=new Set(NIVS?zichtbaar(NIVS[0].id).map(l=>l.title):[]),next=L.find(l=>!PROG[l.id]?.mastered)||L.at(-1);
+  toon(LAB.startBeeld());caption(LAB.startCap||LAB.titel,'Kies een onderdeel in het leerpad.');
+  $('#left').innerHTML=`<section class="card"><h2>Leerpad</h2>
+    <p class="hand">Werk van boven naar beneden. Je begint met veel hulp. Gaat het goed, dan wordt de hulp minder. Maak je een fout, dan krijg je weer meer hulp.</p>
+    <ol class="path">${L.map(l=>{const p=PROG[l.id]||{};return `<li class="${p.mastered?'mastered':''} ${l===next?'next':''}">
+      <span class="lvnum">${p.mastered?'✓':L.indexOf(l)+1}</span>
+      <div class="lvtxt"><strong>${esc(l.title)}${laag.has(l.title)?'':nivLabel(n=>opNiv(l,n))}</strong><span class="small">${esc(l.desc)}</span><span class="ex">${esc(l.ex)}</span></div>
+      <div class="lvact"><button type="button" class="btn sec" data-start="${l.id}" aria-label="Start ${esc(l.title)}">Start</button><span class="small">${p.mastered?'beheerst':p.best?`beste: ${p.best} van ${RL()}`:'nog niet gedaan'}</span></div></li>`;}).join('')}</ol>
+    <p class="small">${LAB.leerpadNoot||''} Je voortgang blijft bewaard in deze browser.</p></section>`;
+  $('#left').querySelectorAll('[data-start]').forEach(b=>b.onclick=()=>{R={level:+b.dataset.start,i:0,goed:0,fout:0,hints:0,support:'full',streak:0,res:[]};nieuweVraag();});
+}
+function nieuweVraag(){
+  const L=LAB.LEVELS.find(l=>l.id===R.level),v=L.maak();
+  v.steps.forEach((s,i)=>s.idx=i);
+  Q={...v,steps:R.support==='none'?v.steps.filter(s=>!s.tussen):v.steps,stap:0,fout:false,inv:{},fbs:{},klaar:false,melding:'',tk:null};
+  render();
+}
+// Optionele tabel bij een vraag: {rijen:[[kop, cel, cel…], …]}; lege cel = null (toont '…').
+function vraagTabel(t){return `<table class="vtabel">${t.rijen.map(r=>`<tr><th scope="row">${esc(r[0])}</th>${r.slice(1).map(c=>`<td>${c==null?'…':esc(typeof c==='number'?nl(c):c)}</td>`).join('')}</tr>`).join('')}</table>`;}
+const fase=()=>Q.stap===0?0:Q.steps[Q.stap-1].idx+1;
+function supportDots(){const i=SUPPORT.indexOf(R.support);return `<span class="sup" title="Hoeveel hulp je krijgt">${[0,1,2].map(k=>`<i class="${k<=2-i?'on':''}"></i>`).join('')} ${SUP_LABEL[R.support]}</span>`;}
+function hint(tekst){
+  if(R.support==='none')return '';
+  if(R.support==='medium')return `<div><button class="link hintbtn" type="button" data-hint>Hint</button><p class="hand" hidden>${tekst}</p></div>`;
+  return `<p class="hand">${tekst}</p>`;
+}
+function stapHTML(s,i){
+  const done=i<Q.stap,fb=Q.fbs[i]||{c:'fb',h:''};
+  let h=`<section class="card step ${done?'done':''}"><h3><span class="num">${i+1}</span>${esc(s.t)}</h3>${done?'':hint(esc(s.hint))}`;
+  if(s.type==='keuze')h+=`<div class="choices">${s.opts.map((o,k)=>`<button type="button" class="choice ${done&&o.ok?'ok':''}" data-stap="${i}" data-k="${k}" ${done?'disabled':''}>${esc(o.t)}</button>`).join('')}</div>`;
+  else if(s.type==='teken')h+=`<div class="actions"><button type="button" class="btn" data-tc="${i}" ${done?'disabled':''}>Controleer</button><button type="button" class="btn sec" data-tv="${i}" ${done?'disabled':''}>Doe voor</button></div>`;
+  else h+=`<form data-f="${i}" novalidate><div class="velden">${s.velden.map((v,k)=>`<label class="veld"><span>${esc(v.l)}</span><input id="in${i}_${k}" ${v.tekst?'':'inputmode="decimal"'} autocomplete="off" spellcheck="false" value="${esc(Q.inv[i]?.[k]??'')}" ${done?'disabled':''}>${v.e?`<span class="eenh">${esc(v.e)}</span>`:''}</label>`).join('')}</div>
+      ${s.knoppen&&!done?`<div class="actions toetsen">${s.knoppen.map(t=>`<button type="button" class="chipbtn" data-ins="${esc(t)}" data-stapk="${i}">${esc(t)}</button>`).join('')}</div>`:''}
+      <div class="actions"><button class="btn" ${done?'disabled':''}>Controleer</button><button type="button" class="btn sec" data-voor="${i}" ${done?'disabled':''}>Doe voor</button></div></form>`;
+  h+=`<div class="${fb.c}" id="fb${i}" aria-live="polite">${fb.h}</div>`;
+  if(Q.klaar&&i===Q.steps.length-1)h+=`<div id="nextwrap">${Q.melding}<div class="actions" style="margin-top:10px"><button class="btn" id="verder">${R.i===RL()-1?'Bekijk je resultaat':'Volgende vraag →'}</button></div></div>`;
+  return h+'</section>';
+}
+// Een veld met eigen controle (v.check) leest de tekst zelf; anders verwachten we een getal.
+const pastVeld=(v,inv,w)=>v.check?v.check(inv):(w!=null&&Math.abs(w-v.a)<=(v.tol??0.005));
+function beeldVraag(){
+  const s=Q.steps[Q.stap];
+  if(s&&s.type==='teken'&&!Q.klaar){if(!Q.tk)Q.tk=s.tk.start.slice();TK={get:()=>Q.tk,zet:(k,x,y)=>{Q.tk=[x,y];toon(s.beeld(Q.tk));},stap:s.tk.stap||1};toon(s.beeld(Q.tk));}
+  else{TK=null;toon(Q.scene(fase()));}
+}
+let laatsteVeld=null;
+function renderVraag(focus){
+  const L=LAB.LEVELS.find(l=>l.id===R.level);
+  $('#left').innerHTML=`<div class="qhead"><span>${(zichtbaar().indexOf(L)+1)||LAB.LEVELS.indexOf(L)+1}. ${esc(L.title)} · vraag ${R.i+1} van ${RL()}</span><span class="tag">${esc(Q.tag)}</span>${supportDots()}<span class="grow"></span><button type="button" class="link" id="stop">Stoppen</button></div>
+    <div class="prompt"><div class="ask">${esc(Q.ask)}</div><div class="big">${esc(Q.big)}</div>${Q.tabel?vraagTabel(Q.tabel):''}</div>${Q.steps.map((s,i)=>i<=Q.stap?stapHTML(s,i):'').join('')}`;
+  beeldVraag();caption(esc(Q.cap[0]),esc(Q.cap[1]));
+  $('#score').textContent=R.i||Q.klaar?`${R.goed} van ${R.i+(Q.klaar?1:0)} foutloos`:'';
+  $('#stop').onclick=()=>{R=null;Q=null;TK=null;render();};
+  $('#left').querySelectorAll('[data-hint]').forEach(b=>b.onclick=()=>{b.nextElementSibling.hidden=false;b.remove();R.hints++;});
+  $('#left').querySelectorAll('input').forEach(el=>el.addEventListener('focus',()=>laatsteVeld=el));
+  $('#left').querySelectorAll('[data-ins]').forEach(b=>b.onclick=()=>{const i=b.dataset.stapk,el=(laatsteVeld&&laatsteVeld.id.startsWith('in'+i+'_'))?laatsteVeld:$(`#in${i}_0`);
+    const p=el.selectionStart??el.value.length;el.value=el.value.slice(0,p)+b.dataset.ins+el.value.slice(el.selectionEnd??p);el.focus();el.setSelectionRange(p+b.dataset.ins.length,p+b.dataset.ins.length);});
+  $('#left').querySelectorAll('.choice').forEach(b=>b.onclick=()=>{
+    const i=+b.dataset.stap,o=Q.steps[i].opts[+b.dataset.k];
+    if(o.ok){Q.fbs[i]={c:'fb good',h:`<b>Goed!</b> ${esc(Q.steps[i].uit||o.t)}`};verder(i);}
+    else{b.classList.add('no');b.disabled=true;Q.fout=true;const fb=$('#fb'+i);fb.className='fb bad';fb.innerHTML=`<b>Niet goed.</b> ${esc(o.f||'')} Kies opnieuw.`;}
+  });
+  $('#left').querySelectorAll('form[data-f]').forEach(f=>f.addEventListener('submit',e=>{e.preventDefault();
+    const i=+f.dataset.f,s=Q.steps[i],fb=$('#fb'+i),inv=s.velden.map((_,k)=>$(`#in${i}_${k}`).value),w=inv.map(getal);
+    Q.inv[i]=inv;
+    if(s.velden.some((v,k)=>v.check?!inv[k].trim():w[k]==null)){fb.className='fb hint';fb.textContent=s.velden.some(v=>v.check)?'Vul overal iets in.':(s.velden.length>1?'Vul overal een getal in.':'Vul een getal in.');return;}
+    let mis;
+    if(s.paar){const a=s.velden.map(v=>v.a).sort((x,y)=>x-y),b=w.slice().sort((x,y)=>x-y);mis=a.every((x,k)=>Math.abs(b[k]-x)<=(s.velden[k].tol??0.005))?-1:0;}
+    else mis=s.velden.findIndex((v,k)=>!pastVeld(v,inv[k],w[k]));
+    if(mis<0){Q.fbs[i]={c:'fb good',h:`<b>Goed!</b> ${esc(s.uit)}`};verder(i);return;}
+    Q.fout=true;
+    const d=(s.diagFn&&s.diagFn(w,inv))||(s.velden.length===1&&w[0]!=null&&((s.diag||[]).find(x=>Math.abs(w[0]-x[0])<=(x[2]??0.005))||[])[1]);
+    fb.className='fb bad';fb.innerHTML=`<b>Niet goed.</b> ${esc(d||((s.velden.length>1&&!s.paar?`Kijk nog eens naar: ${s.velden[mis].l}. `:'')+s.tip))} Probeer het nog eens.`;
+    $(`#in${i}_${mis}`).focus();
+  }));
+  $('#left').querySelectorAll('[data-voor]').forEach(b=>b.onclick=()=>{const i=+b.dataset.voor,s=Q.steps[i];
+    Q.fout=true;Q.inv[i]=s.velden.map(v=>v.toon??nl(v.a));Q.fbs[i]={c:'fb info',h:`<b>Zo doe je het.</b> ${esc(s.uit)}`};verder(i);});
+  $('#left').querySelectorAll('[data-tc]').forEach(b=>b.onclick=()=>{const i=+b.dataset.tc,s=Q.steps[i],fb=$('#fb'+i);
+    if(Math.abs(Q.tk[0]-s.tk.doel[0])<1e-9&&Math.abs(Q.tk[1]-s.tk.doel[1])<1e-9){Q.fbs[i]={c:'fb good',h:`<b>Goed!</b> ${esc(s.uit)}`};verder(i);return;}
+    Q.fout=true;fb.className='fb bad';fb.innerHTML=`<b>Niet goed.</b> ${esc(s.fout(Q.tk))} Probeer het nog eens.`;});
+  $('#left').querySelectorAll('[data-tv]').forEach(b=>b.onclick=()=>{const i=+b.dataset.tv,s=Q.steps[i];
+    Q.fout=true;Q.tk=s.tk.doel.slice();Q.fbs[i]={c:'fb info',h:`<b>Zo doe je het.</b> ${esc(s.uit)}`};verder(i);});
+  if($('#verder')){$('#verder').onclick=()=>{R.i++;if(R.i>=RL()){R.klaar=true;Q=null;TK=null;bewaarRonde();render();}else nieuweVraag();};}
+  if(focus){const el=Q.klaar?$('#verder'):$('#left').querySelector('section.step:not(.done) input, section.step:not(.done) .choice, section.step:not(.done) [data-tc]');el?.focus();}
+}
+function verder(i){
+  Q.stap=i+1;
+  if(Q.stap>=Q.steps.length){Q.klaar=true;const schoon=!Q.fout;R.res.push({ok:schoon,t:Q.res});schoon?R.goed++:R.fout++;Q.melding=adapt(schoon);}
+  renderVraag(true);
+}
+function adapt(schoon){
+  const i=SUPPORT.indexOf(R.support);
+  if(schoon){R.streak++;const nodig=R.support==='full'?2:3;if(i<2&&R.streak>=nodig){R.support=SUPPORT[i+1];R.streak=0;return `<div class="fb good">Goed bezig! Bij de volgende vraag krijg je minder hulp: <b>${SUP_LABEL[R.support]}</b>.</div>`;}}
+  else{R.streak=0;if(i>0){R.support=SUPPORT[i-1];return `<div class="fb info">Bij de volgende vraag krijg je weer meer hulp: <b>${SUP_LABEL[R.support]}</b>.</div>`;}}
+  return '';
+}
+function bewaarRonde(){const p=PROG[R.level]||{};p.best=Math.max(p.best||0,R.goed);if(R.goed>=MS())p.mastered=true;PROG[R.level]=p;bewaar('voortgang',PROG);}
+function renderResultaat(){
+  $('#score').textContent='';
+  toon(LAB.startBeeld());caption('Klaar met deze ronde','Bekijk links je resultaat.');
+  $('#left').innerHTML=`<section class="card"><h2>Resultaat</h2>
+    <div class="sumgrid"><div><b>${R.goed}</b>goed</div><div><b>${R.fout}</b>met een fout</div><div><b>${R.hints}</b>hints</div></div>
+    ${R.goed>=MS()?`<div class="fb good"><b>Onderdeel beheerst.</b> Ga verder met het volgende onderdeel.</div>`:`<div class="fb bad"><b>Nog niet gehaald:</b> je hebt ${MS()} van de ${RL()} vragen foutloos nodig. Oefen dit onderdeel nog een keer.</div>`}
+    <ul class="reslist">${R.res.map(r=>`<li><span class="mk ${r.ok?'ok':'no'}">${r.ok?'✓':'✗'}</span>${esc(r.t)}</li>`).join('')}</ul>
+    <div class="actions"><button class="btn" id="terug">Naar het leerpad</button></div></section>`;
+  $('#terug').onclick=()=>{R=null;render();};
+}
+
+/* ---------- Vrij proberen: hulpjes voor het lab ---------- */
+function schuif(k,naam,min,max,stap,w){return `<label class="schuif"><b>${naam}</b><input type="range" id="s_${k}" min="${min}" max="${max}" step="${stap}" value="${w}" aria-label="${esc(naam)}"><output id="o_${k}">${nl(w)}</output></label>`;}
+function vrijKop(info,zin){return `<div class="kop"><h2>Vrij proberen</h2><details class="info"><summary aria-label="Hoe werkt het?"><span aria-hidden="true">?</span></summary><div>${info}</div></details></div>
+    <p>Hier zijn geen opgaven en geen score. ${zin}</p>`;}
+
+/* ---------- Uitleg: stap voor stap ---------- */
+let WI=0,W=0,speel=null;
+function stopSpeel(){if(speel){clearTimeout(speel);speel=null;}}
+/* Hulpknoppen onder een stap (gedeeld/uitleghulp.js): alleen in labs met LAB.HULP en een `id` per stap. */
+const HULP_AAN=()=>!!(LAB.HULP&&window.UitlegHulp);
+function gaNaarStap(id){const w=LAB.WALKS.flatMap(x=>x.s).find(y=>y.id===id);if(w&&!stapOp(w,NIV))zetNiveau(NIVS.find(n=>stapOp(w,n.id)).id);
+  walks().forEach((x,i)=>x.s.forEach((y,j)=>{if(y.id===id){stopSpeel();WI=i;W=j;renderUitleg();}}));}
+function renderUitleg(){
+  TK=null;
+  const WALKS=walks(),wk=WALKS[WI],w=wk.s[W];
+  toon(w.sc());caption(`${wk.n}: ${w.t}`,'Het beeld loopt mee met de stappen.');
+  $('#left').innerHTML=`<section class="card walk"><h2>Stap voor stap</h2>
+    <div class="wex" role="group" aria-label="Kies een onderwerp">${WALKS.map((x,i)=>`<button type="button" class="chipbtn" data-wi="${i}" aria-pressed="${i===WI}">${x.n}</button>`).join('')}</div>
+    <div class="wprog">Stap ${W+1} van ${wk.s.length}<span class="wdots">${wk.s.map((_,i)=>`<button type="button" aria-label="Stap ${i+1}" class="${i<W?'done':''} ${i===W?'on':''}" data-w="${i}"></button>`).join('')}</span></div>
+    <div class="wstep" aria-live="polite"><h3>${W+1}. ${w.t}${nivLabel(n=>stapOp(w,n))}</h3><p>${w.p}</p></div>
+    ${HULP_AAN()?UitlegHulp.html(w.id,LAB.HULP,{titel:w.t,laatste:WI===WALKS.length-1&&W===wk.s.length-1}):''}
+    <div class="actions"><button type="button" class="btn sec" id="wvor" ${W===0?'disabled':''}>← Vorige</button><button type="button" class="btn" id="wvol" ${W===wk.s.length-1?'disabled':''}>Volgende →</button><button type="button" class="btn sec" id="wspeel">${speel?'Pauzeren':'▶ Speel alles af'}</button></div></section>
+    <section class="card uitleg"><div class="kop"><h2>Dit leer je</h2>
+      <details class="info"><summary aria-label="${esc(LAB.uitlegInfo[0])}"><span aria-hidden="true">?</span></summary><div><p>${LAB.uitlegInfo[1]}</p></div></details></div>
+      <ul class="doelen">${LAB.doelen.map(d=>`<li>${d}</li>`).join('')}</ul></section>
+    <section class="card uitleg"><h2>Op een rij</h2>${LAB.opRij}</section>`;
+  const ga=i=>{stopSpeel();W=i;renderUitleg();};
+  $('#wvor').onclick=()=>ga(W-1);$('#wvol').onclick=()=>ga(W+1);
+  $('#left').querySelectorAll('[data-w]').forEach(b=>b.onclick=()=>ga(+b.dataset.w));
+  $('#left').querySelectorAll('[data-wi]').forEach(b=>b.onclick=()=>{stopSpeel();WI=+b.dataset.wi;W=0;renderUitleg();});
+  $('#wspeel').onclick=()=>{
+    if(speel){stopSpeel();renderUitleg();$('#wspeel').focus();return;}
+    if(W===wk.s.length-1)W=0;
+    const door=()=>{speel=setTimeout(()=>{if(W<walks()[WI].s.length-1){W++;door();renderUitleg();}else{speel=null;renderUitleg();}},5000);};
+    door();renderUitleg();$('#wspeel').focus();};
+  if(HULP_AAN())UitlegHulp.koppel({gaNaar:gaNaarStap});
+}
+document.addEventListener('keydown',e=>{if(TAB!=='uitleg'||e.target.closest('input,select,textarea,nav.tabs'))return;
+  if(e.key==='ArrowRight'&&W<walks()[WI].s.length-1){$('#wvol').click();$('#wvol').focus();}
+  if(e.key==='ArrowLeft'&&W>0){$('#wvor').click();$('#wvor').focus();}});
+
+function start(){PROG=lees('voortgang',{});
+  maakNiveaus();
+  const hervat=HULP_AAN()?UitlegHulp.hervat():null;
+  zetTab(hervat?'uitleg':TAB);if(hervat)gaNaarStap(hervat);}
+/* ---------- Functies en transformaties ---------- */
+/* Functies en transformaties — hulpteksten bij de uitlegstappen (LABSTIJL.md §7a), met animaties.
+   Sleutel = de vaste stap-ID uit WALKS in lab.js. `geen` = waarom een stap geen knop heeft. De knoppen komen uit gedeeld/uitleghulp.js,
+   de tekenhulp uit site/wiskunde/uitlegbeeld.js en uitlegrooster.js ("scripts" in meta.json). */
+const FUNCTIEANIM=(()=>{
+  const {maak,zet,T,L,V,R,C,lijnpad,pijl,mens,rij,nl,klem,BRUIN,VAK,INKT}=globalThis.WisBeeld,{stelsel}=globalThis.WisRooster;
+  const ORANJE='#b45309',GRIJS='#8a94a6',GEEL='#f4b03c';
+  const stip=(S,x,y,k=ORANJE,o)=>C(S.X(x),S.Y(y),6,{k,r:'#fff',o});
+  const heel=x=>nl(x,Math.abs(x-Math.round(x))<.005?0:1);
+
+  /* Een poortje bij de ingang van de functie √(x − 3). */
+  zet('ft-poort',maak({naam:'Getallen lopen naar een poortje; alleen getallen vanaf 3 mogen door',hoog:204,scenes:[
+    ['Voor de functie √(x − 3) staat een poortje. Het getal 7 komt eraan: 7 − 3 = 4. Dat mag.',{x:7}],
+    ['Nu het getal 3: 3 − 3 = 0. De wortel van 0 is 0. Dat mag ook.',{x:3}],
+    ['Nu het getal 1: 1 − 3 = −2. Een wortel van een negatief getal kan niet. Het poortje blijft dicht.',{x:1}],
+    ['Alleen 3 en alles daarboven mag erin. Dat is het domein: x ≥ 3.',{x:3,d:1}]],
+  teken:(s,i)=>{const X=v=>30+34*v,mag=s.x>=2.98;return L(20,150,340,150,{d:2.5})+rij(9,v=>L(X(v),144,X(v),156,{d:2})+T(X(v),174,v,{m:14}))+(s.d>0?L(X(3),150,X(3)+(336-X(3))*s.d,150,{k:VAK,d:7}):'')
+    +R(X(2.35)-4,84,8,66,{k:2})+L(X(2.35),94,X(2.35)+(mag?14:0),mag?62:138,{k:mag?'#17703f':'#b3261e',d:6})+(i===3?'':C(X(s.x),118,19,{k:mag?1:0})+T(X(s.x),124,heel(s.x),{m:17}))+(i===3?T(238,130,'domein: x ≥ 3',{m:17,k:VAK}):T(180,40,`${heel(s.x)} − 3 = ${heel(s.x-3)}`,{m:22})+T(180,70,mag?'✓ mag door het poortje':'✗ mag niet',{m:17,k:mag?'#17703f':'#b3261e'}));}}));
+
+  /* Zonlicht van opzij: de schaduw van de grafiek op de y-as is het bereik. */
+  zet('ft-schaduw',maak({naam:'Licht van rechts werpt de schaduw van een grafiek op de y-as; die schaduw is het bereik',hoog:214,scenes:[
+    ['Een grafiek die begint in (1, 1) en eindigt in (6, 5).',{u:0}],
+    ['Schijn er van rechts een lamp op. Elk punt van de grafiek geeft een schaduw op de y-as.',{u:.5}],
+    ['Alle schaduwen samen lopen van 1 tot en met 5. Dat is het bereik: 1 ≤ y ≤ 5.',{u:1}]],
+  teken:s=>{const S=stelsel({x:[0,8],y:[0,6],h:170}),f=x=>1+4*Math.sqrt((x-1)/5),tot=1+5*s.u;
+    return S.raster({xs:[1,6],ys:[1,5]})+S.graf(f,{k:VAK},1,6)+(s.u>0?rij(6,j=>{const x=1+j;return x>tot+.01?'':pijl(S.X(8),S.Y(f(x)),S.X(.25),S.Y(f(x)),{k:GEEL,d:2});})+L(S.X(0),S.Y(1),S.X(0),S.Y(f(tot)),{k:ORANJE,d:9}):'')+stip(S,1,1,VAK)+stip(S,6,5,VAK);}}));
+
+  /* De bus rijdt dezelfde rit, maar vertrekt 3 uur later. */
+  zet('ft-later',maak({naam:'Een bus maakt dezelfde rit twee keer; de tweede keer vertrekt hij 3 uur later en ligt de grafiek 3 naar rechts',hoog:236,scenes:[
+    ['Een bus vertrekt om 0 uur. De grafiek laat zien hoe ver hij is.',{u:1,v:0}],
+    ['Een tweede bus rijdt precies dezelfde rit, maar vertrekt 3 uur later.',{v:.02}],
+    ['Zijn grafiek ligt dus 3 naar rechts.',{v:1}],
+    ['Om 5 uur is hij pas 5 − 3 = 2 uur onderweg. Daarom staat er x − 3: je haalt de 3 uur wachttijd eraf.',{v:1,m:1}]],
+  teken:s=>{const S=stelsel({x:[0,9],y:[0,5],h:160}),f=x=>x<0?0:4*(1-Math.cos(Math.PI*Math.min(x,4)/4))/2;
+    return S.raster({xs:[1,2,3,4,5,6,7,8],ys:[4],xnaam:'',ynaam:''})+T(326,210,'tijd (uur)',{m:14,a:'end'})+S.graf(f,{k:GRIJS,s:1},0,4)+(s.v>0?S.graf(x=>f(x-3),{k:VAK},3,3+4*s.v):'')+bus(S.X(4*s.u),S.Y(f(4*s.u)),0)+(s.v>0?bus(S.X(3+4*s.v),S.Y(f(4*s.v)),2):'')+(s.m>0?stip(S,2,f(2),GRIJS,s.m)+stip(S,5,f(2),VAK,s.m)+pijl(S.X(2.2),S.Y(f(2)),S.X(4.8),S.Y(f(2)),{o:s.m})+T(S.X(3.5),S.Y(f(2))-9,'3 later',{m:15,k:BRUIN,o:s.m}):'');}}));
+  function bus(x,y,k){return R(x-15,y-17,30,15,{k:k||'grijs',d:1.6})+R(x-11,y-14,6,5,{k:'#fff',d:1})+R(x-3,y-14,6,5,{k:'#fff',d:1})+R(x+5,y-14,6,5,{k:'#fff',d:1})+C(x-8,y-1,3.2,{k:INKT})+C(x+8,y-1,3.2,{k:INKT});}
+
+  /* Een tekening op elastiek, vastgeprikt op de x-as. */
+  zet('ft-elastiek',maak({naam:'Een grafiek op een elastische doek wordt omhoog getrokken; de punten op de x-as blijven vastgeprikt',hoog:216,scenes:[
+    ['Teken een grafiek op een stuk elastiek. Prik het vast op de x-as.',{a:1}],
+    ['Trek het elastiek uit tot het 2 keer zo hoog is. Hoogte 2 wordt hoogte 4.',{a:2}],
+    ['De punten op de x-as gaan niet mee: 2 keer 0 is nog steeds 0. Opzij verandert er niets.',{a:2,p:1}]],
+  teken:s=>{const S=stelsel({x:[0,8],y:[-1,5],h:180}),f=x=>2*Math.sin(Math.PI*x/8),top=s.a*2.2;
+    return V([[S.X(0),S.Y(0)],[S.X(8),S.Y(0)],[S.X(8),S.Y(top)],[S.X(0),S.Y(top)]],{k:'licht',r:GRIJS,d:1.5,s:1})+S.raster({xs:[],ys:[2,4],xnaam:''})+S.graf(f,{k:GRIJS,s:1,d:2})+S.graf(x=>s.a*f(x),{k:VAK})+stip(S,4,s.a*2)+[0,8].map(x=>C(S.X(x),S.Y(0),6+3*(s.p||0),{k:GEEL})).join('')+pijl(S.X(7.4),S.Y(1),S.X(7.4),S.Y(Math.max(1.3,s.a*1.9)));}}));
+
+  /* Een filmpje op dubbele snelheid: hetzelfde gebeurt in de helft van de tijd. */
+  zet('ft-snel',maak({naam:'Een filmpje van een sprong wordt op dubbele snelheid afgespeeld; de sprong duurt half zo lang en is even hoog',hoog:236,scenes:[
+    ['Een filmpje van een sprong. Na 4 tellen is de springer op het hoogste punt.',{k:1,x:4}],
+    ['Speel het filmpje twee keer zo snel af. Alles gebeurt nu in de helft van de tijd.',{k:2,x:2}],
+    ['Het hoogste punt komt al na 2 tellen, en is even hoog. De grafiek van f(2x) is dus smaller.',{k:2,x:2,m:1}]],
+  teken:s=>{const S=stelsel({x:[0,9],y:[0,5],h:170}),f=x=>4*Math.sin(Math.PI*klem(x/8));
+    return S.raster({xs:[2,4,8],ys:[4],xnaam:'tijd',ynaam:''})+S.graf(f,{k:GRIJS,s:1,d:2},0,8)+S.graf(x=>f(s.k*x),{k:VAK},0,8/s.k)+mens(S.X(s.x),S.Y(4)+2,2)+T(238,224,s.k>1.9?'2 × zo snel':'gewone snelheid',{k:VAK})+(s.m?pijl(S.X(3.9),S.Y(2.4),S.X(2.2),S.Y(2.4),{o:s.m})+T(S.X(4.1),S.Y(2.4)+5,'de helft',{m:15,k:BRUIN,a:'start',o:s.m}):'');}}));
+
+  /* Twee stapels blokjes: eerst + 3 dan × 2, of eerst × 2 dan + 3. */
+  zet('ft-stapel',maak({naam:'Twee stapels blokjes: eerst 3 erbij en dan verdubbelen geeft 8, eerst verdubbelen en dan 3 erbij geeft 5',hoog:236,scenes:[
+    ['Twee stapels van 1 blokje.',{l:1,r:1,f:0}],
+    ['Links leg je er eerst 3 bij: 4. Rechts verdubbel je eerst: 2.',{l:4,r:2,f:1}],
+    ['Links verdubbel je nu alles, ook de 3 die erbij kwam: 8. Rechts leg je er nu 3 bij: 5.',{l:8,r:5,f:2}],
+    ['Andere volgorde, andere uitkomst. Links zijn de 3 blokjes ook verdubbeld.',{f:3}]],
+  teken:(s,i)=>{const b=(x,y,k)=>R(x-24,y-18,48,17,{k,d:1.4}),st=(x,n,kl)=>rij(8,j=>{const o=klem(n-j);return o>.02?`<g opacity="${o.toFixed(2)}">${b(x,196-j*18,kl(j))}</g>`:'';});
+    return st(110,s.l,j=>j%4===0?1:2)+st(250,s.r,j=>j<2?1:2)+T(110,222,`${Math.round(s.l)}`,{m:20})+T(250,222,`${Math.round(s.r)}`,{m:20})+T(110,30,['1','+ 3','+ 3, dan × 2','(1 + 3) · 2'][i],{m:17,k:VAK})+T(250,30,['1','× 2','× 2, dan + 3','1 · 2 + 3'][i],{m:17,k:VAK});}}));
+
+  /* Een touw van 1 meter in steeds kleinere stukjes knippen. */
+  zet('ft-touw',maak({naam:'Een touw van 1 meter wordt in steeds kleinere stukken geknipt; het aantal stukken groeit snel',hoog:184,scenes:[
+    ['Een touw van 1 meter. Knip stukken van een halve meter: 1 : 0,5 = 2 stukken.',{n:2}],
+    ['Stukken van 0,1 meter: 1 : 0,1 = 10 stukken.',{n:10}],
+    ['Stukken van 0,02 meter: al 50 stukken. Hoe kleiner het stukje, hoe groter de uitkomst.',{n:50}],
+    ['En stukken van 0 meter? Dan ben je nooit klaar. Daarom bestaat 1 : 0 niet.',{n:50,z:1}]],
+  teken:(s,i)=>{const n=[2,10,50,50][i],w=300/n;return s.z>.5?L(30,90,330,90,{k:ORANJE,d:12})+T(180,60,'stukjes van 0 meter: ?',{m:18})+T(180,150,'1 : 0 bestaat niet',{m:20,k:'#b3261e'})
+      :rij(n,j=>L(30+j*w+(n>20?.8:3),90,30+(j+1)*w-(n>20?.8:3),90,{k:j%2?ORANJE:GEEL,d:n>20?9:11}).replace('stroke-linecap="round"','stroke-linecap="butt"'))+T(180,56,`stukjes van ${['0,5','0,1','0,02'][i]} meter`,{m:18})+T(180,150,`1 : ${['0,5','0,1','0,02'][i]} = ${n} stukjes`,{m:20,k:VAK});}}));
+
+  /* Een taart delen met steeds meer mensen; er staat 1 taart per persoon vast. */
+  zet('ft-taart',maak({naam:'Eén taart wordt onder steeds meer mensen verdeeld; ieders stuk wordt bijna niets',hoog:214,scenes:[
+    ['Elk kind heeft al 1 taart. Samen delen ze nog 1 extra taart. Met 2 kinderen krijgt elk 1 + ½.',{n:2}],
+    ['Met 8 kinderen krijgt elk 1 + ⅛ taart. Het extra stuk wordt kleiner.',{n:8}],
+    ['Met 60 kinderen is het extra stuk bijna niets. Elk kind heeft bijna 1 taart.',{n:60}],
+    ['Het wordt nooit precies 1. Er blijft altijd een kruimel over. De lijn y = 1 is de asymptoot.',{n:60,g:1}]],
+  teken:(s,i)=>{const n=[2,8,60,60][i],h=360/n,B=globalThis.WisBeeld;
+    if(s.g>.5){const S=stelsel({x:[0,12],y:[0,4],h:150});return S.raster({xs:[],ys:[1],xnaam:'',ynaam:''})+T(330,190,'aantal kinderen',{m:14,a:'end'})+L(S.X(0),S.Y(1),S.X(12),S.Y(1),{k:ORANJE,s:1})+S.graf(x=>1+1/x,{k:VAK},.34,12);}
+    return C(100,104,58,{k:1})+T(100,111,'1',{m:26})+T(180,112,'+',{m:28})+C(260,104,58,{k:'#fff',r:GRIJS})+B.punt(260,104,58,90-h,90,{k:2})+T(180,200,`${n} kinderen: elk 1 + ${n===2?'½':n===8?'⅛':'1/60'}`,{m:18,k:VAK});}}));
+
+  /* Twee machines: eerst schillen, dan persen. */
+  zet('ft-fabriek',maak({naam:'Het getal 3 gaat eerst door machine g, die maakt er 7 van, en daarna door machine f, die maakt er 49 van',hoog:194,scenes:[
+    ['Twee machines op een rij. Het getal 3 ligt klaar.',{x:0}],
+    ['Eerst door g: keer 2, plus 1. Uit de machine komt 7.',{x:1}],
+    ['Die 7 rolt door naar f: kwadraat. Er komt 49 uit.',{x:2}],
+    ['f(g(3)) = 49. In de formule staat g binnenin, want g is het eerst aan de beurt.',{x:2,m:1}]],
+  teken:(s,i)=>{const X=24+156*s.x,w=s.x<.5?'3':s.x<1.5?'7':'49';return L(6,122,354,122,{k:GRIJS,d:5})+C(X,102,17,{k:2})+T(X,108,w,{m:17})+[[64,'g','2x + 1'],[220,'f','x²']].map(([x,n,r])=>R(x,48,76,72,{k:'licht',o:1})+T(x+38,78,n,{m:24,k:VAK})+T(x+38,106,r,{m:17})).join('')+(s.m?T(180,168,'f( g( 3 ) ) = 49',{m:22,k:VAK,o:s.m}):T(180,168,['begin: 3','g(3) = 2 · 3 + 1 = 7','f(7) = 7² = 49',''][i],{m:18}));}}));
+
+  /* Sok en schoen: uit gaat in omgekeerde volgorde. */
+  zet('ft-schoen',maak({naam:'Sok aan en schoen aan; uittrekken gaat in omgekeerde volgorde, net als plus 6 en keer 2',hoog:210,scenes:[
+    ['Aankleden: eerst je sok aan.',{s:1,h:0}],
+    ['Daarna je schoen erover. Zo werkt f(x) = 2x + 6 ook: eerst keer 2, dan plus 6.',{h:1}],
+    ['Uittrekken gaat andersom. Eerst moet de schoen uit: min 6.',{h:0}],
+    ['Pas dan kan de sok uit: gedeeld door 2. De inverse is dus (x − 6)/2.',{s:0}]],
+  teken:(s,i)=>{const voet=(dx,dy,k,o,g=0)=>`<g transform="translate(${dx} ${dy})"${o<.995?` opacity="${o.toFixed(2)}"`:''}><path d="M${60-g} ${20-g*2} H${100+g} V${88} Q${104+g} 104 ${132+g} 110 Q${158+g} 118 ${152+g} ${134+g} H${60-g} Z" fill="${k}" stroke="${INKT}" stroke-width="2.2" stroke-linejoin="round"/></g>`,schoen=`<g transform="translate(${20+70*(1-s.h)} ${14-10*(1-s.h)})"${s.h<.995?` opacity="${s.h.toFixed(2)}"`:''}><path d="M54 92 H104 Q112 106 138 110 Q168 118 160 142 H52 Z" fill="#7795e8" stroke="${INKT}" stroke-width="2.2" stroke-linejoin="round"/><path d="M52 142 H161 V150 H52 Z" fill="${INKT}"/></g>`;
+    return voet(20,14,'#f6dfc8',1)+(s.s>.01?voet(20-60*(1-s.s),14-20*(1-s.s),'#f4b03c',s.s):'')+(s.h>.01?schoen:'')+T(272,60,['sok aan','schoen aan','schoen uit','sok uit'][i],{m:20})+T(272,104,['keer 2','plus 6','min 6','gedeeld door 2'][i],{m:20,k:VAK});}}));
+
+  /* Papier vouwen langs de x-as: wat eronder zit, klapt omhoog. */
+  zet('ft-vouw',maak({naam:'De lijn y = 2x − 6 wordt langs de x-as omgevouwen; het deel eronder klapt omhoog',hoog:222,scenes:[
+    ['De lijn y = 2x − 6. Links van x = 3 ligt hij onder de x-as.',{q:0}],
+    ['Vouw het papier langs de x-as. Het deel eronder klapt omhoog.',{q:1}],
+    ['Zo ontstaat de knik bij x = 3. Alle hoogtes zijn nu 0 of meer.',{q:1,m:1}]],
+  teken:s=>{const S=stelsel({x:[-1,7],y:[-8,8],h:190,ystap:2}),t=1-2*s.q;return V([[S.X(-1),S.Y(0)],[S.X(3),S.Y(0)],[S.X(3),S.Y(-8*t)],[S.X(-1),S.Y(-8*t)]],{k:'licht',r:GRIJS,d:1.2,o:s.m?.35:.9})+S.raster({xs:[1,5],ys:[-4,4]})+S.graf(x=>2*x-6,{k:VAK},3,7)+(s.q>.02?S.graf(x=>2*x-6,{k:GRIJS,s:1,d:2},-1,3):'')+S.graf(x=>t*(2*x-6),{k:ORANJE},-1,3)+stip(S,3,0,VAK)+(s.m?T(S.X(3)+4,S.Y(0)+34,'knik',{m:15}):'');}}));
+
+  /* |x − 3| = 2: twee stappen lopen vanaf 3, naar links en naar rechts. */
+  zet('ft-lopen',maak({naam:'Vanaf 3 op de getallenlijn loop je 2 naar rechts of 2 naar links; je komt uit op 5 of op 1',hoog:170,scenes:[
+    ['|x − 3| is de afstand van x tot 3. Ga op 3 staan.',{r:0,l:0}],
+    ['Welke getallen liggen op afstand 2? Loop 2 naar rechts: 5.',{r:2}],
+    ['Maar je kunt ook 2 naar links lopen: 1. Ook die afstand is 2.',{l:2}],
+    ['Dus |x − 3| = 2 heeft twee oplossingen: x = 1 of x = 5.',{r:2,l:2}]],
+  teken:s=>{const X=v=>30+43*v;return L(16,108,348,108,{d:2.5})+rij(8,v=>L(X(v),102,X(v),114,{d:2})+T(X(v),134,v,{m:16}))+mens(X(3),98,0,s.r+s.l>0?.35:1)+(s.r>.05?pijl(X(3),46,X(3+s.r),46,{k:VAK})+mens(X(3+s.r),98,1):'')+(s.l>.05?pijl(X(3),46,X(3-s.l),46,{k:ORANJE})+mens(X(3-s.l),98,2):'')+(s.r>1.9?T(X(4),34,'2',{k:VAK}):'')+(s.l>1.9?T(X(2),34,'2',{k:ORANJE}):'');}}));
+
+  /* 17 knikkers in rijen van 5: hetzelfde idee als delen met x. */
+  zet('ft-knikkers',maak({naam:'17 knikkers in rijen van 5: 3 volle rijen en 2 knikkers over',hoog:226,scenes:[
+    ['17 knikkers. Leg ze in rijen van 5.',{n:17,k:0}],
+    ['Er passen 3 volle rijen in. Dat is het quotiënt.',{k:1}],
+    ['Er blijven 2 knikkers over. Dat is de rest. Dus 17 = 5 · 3 + 2.',{k:2}],
+    ['Met x gaat het net zo: x² + 5x + 7 = (x + 2)(x + 3) + 1. Het quotiënt is x + 3, de rest is 1.',{k:3}]],
+  teken:(s,i)=>i===3?T(180,60,'17 = 5 · 3 + 2',{m:22})+T(180,120,'x² + 5x + 7',{m:22})+T(180,152,'= (x + 2)(x + 3) + 1',{m:22,k:VAK})+T(180,196,'deler · quotiënt + rest',{m:17,k:BRUIN})
+    :rij(17,j=>{const r=Math.floor(j/5),k=j%5;return C(80+34*k,28+34*r+(r===3?12:0),13,{k:r===3?(i===2?2:0):(i>=1?1:0)});})+(i>=1?T(268,66,'3 rijen',{m:18,k:VAK,a:'start'}):'')+(i===2?T(160,147,'rest 2',{m:18,k:BRUIN,a:'start'}):'')+(i===2?T(180,206,'17 = 5 · 3 + 2',{m:20}):'')}));
+
+  /* De rest gedeeld door de noemer: het verschil met de lijn wordt steeds kleiner. */
+  zet('ft-kier',maak({naam:'De kier tussen de grafiek en de lijn y = x + 3 wordt naar rechts steeds kleiner',hoog:236,scenes:[
+    ['De grafiek is x + 3 met nog een stukje erbij: 1 gedeeld door x + 2. Bij x = −1 is dat stukje 1.',{x:-1}],
+    ['Ga naar x = 0. Het stukje is nog maar 1 : 2 = 0,5.',{x:0}],
+    ['Bij x = 3 is het 1 : 5 = 0,2. De kier met de lijn wordt smaller.',{x:3}],
+    ['Bij x = 98 is het 1 : 100 = 0,01. Je ziet het verschil niet meer. De lijn is een scheve asymptoot.',{x:4.6}]],
+  teken:(s,i)=>{const S=stelsel({x:[-2,5],y:[0,9],h:170}),g=x=>x+3+1/(x+2);return S.raster({xs:[-1,3],ys:[6]})+S.graf(x=>x+3,{k:ORANJE,s:1})+S.graf(g,{k:VAK},-1.85,5)+(i===3?T(S.X(4),S.Y(1),'x = 98 →',{m:15}):L(S.X(s.x),S.Y(s.x+3),S.X(s.x),S.Y(g(s.x)),{k:INKT,d:6}))+T(180,226,['kier bij x = −1: 1','kier bij x = 0: 0,5','kier bij x = 3: 0,2','kier bij x = 98: 0,01'][i],{m:18,k:BRUIN});}}));
+  return {};
+})();
+/* Wie tijdens "Speel alles af" de hulp opent, wil lezen: het afspelen stopt. */
+document.addEventListener('click',e=>{if(typeof speel!=='undefined'&&speel&&e.target.closest('.uh-knop')){stopSpeel();$('#wspeel').textContent='▶ Speel alles af';}});
+
+const HULP={
+  'domein':{
+    snap:`<p>Denk aan een <b>poortje</b> bij de ingang. Een getal mag alleen naar binnen als de som daarna kan. Probeer een paar getallen uit. Zo ontdek je waar de grens ligt.</p><div data-uh-anim="ft-poort"></div><p>Bij een breuk staat er ook zo'n poortje: daar mag de noemer geen 0 worden.</p>`},
+  'bereik':{
+    snap:`<p>Bij het domein kijk je van links naar rechts. Bij het bereik kijk je van onder naar boven. Zie het als een <b>schaduw</b> van de grafiek op de y-as.</p><div data-uh-anim="ft-schaduw"></div><p>Let op een top: die kan lager of hoger liggen dan de eindpunten.</p>`},
+  'interval':{geen:'alleen een schrijfwijze; de grafiek toont het dichte en het open rondje'},
+  'verschuiven':{
+    snap:`<p>Waarom schuift x <b>−</b> 3 naar rechts? Denk aan twee bussen met dezelfde rit. De tweede vertrekt later.</p><div data-uh-anim="ft-later"></div><p>Je kunt het ook narekenen. Bij (x − 3)² komt er 0 uit als x = 3. Daar ligt dus de top.</p>`,
+    voorkennis:[{naar:'parabolenlab.html',tekst:'Parabolen',waarom:'Daar oefen je de top van een verschoven parabool.'}]},
+  'rek-hoog':{
+    snap:`<p>Stel je voor dat de grafiek op <b>elastiek</b> staat. Je prikt het vast op de x-as en trekt het omhoog.</p><div data-uh-anim="ft-elastiek"></div><p>Alleen de hoogte verandert. Een punt (x, y) wordt (x, 2y).</p>`},
+  'rek-breed':{
+    snap:`<p>Keer 2, en toch smaller? Denk aan een <b>filmpje</b> dat je twee keer zo snel afspeelt. Alles gebeurt eerder.</p><div data-uh-anim="ft-snel"></div><p>Voor dezelfde hoogte heb je maar de helft van x nodig.</p>`,
+    meer:`<p>Bij √x kun je opzij rekken ook zien als omhoog rekken. Want √(4x) = √4 · √x = <b>2√x</b>. Vier keer zo snel is hier hetzelfde als twee keer zo hoog.</p><p>Bij x² werkt dat ook: (2x)² = 4x². Bij de meeste functies kan het niet. Bij een golf bijvoorbeeld maakt opzij rekken de golven langer, maar nooit hoger.</p>`},
+  'volgorde':{
+    snap:`<p>Neem in plaats van een formule een stapel <b>blokjes</b>. Leg er 3 bij en verdubbel. Of verdubbel eerst en leg er dan 3 bij.</p><div data-uh-anim="ft-stapel"></div><p>Bij een formule gaat het net zo. Zet er in gedachten haakjes omheen voordat je vermenigvuldigt: 2 · (x² + 3).</p>`,
+    meer:`<p>Soms maakt de volgorde <b>niet</b> uit. Verschuif 3 naar rechts en 2 omhoog, of andersom: je komt op dezelfde plek uit. De ene stap verandert alleen x, de andere alleen y.</p><p>De volgorde telt pas als twee stappen dezelfde coördinaat veranderen. Dus bij omhoog schuiven en omhoog rekken, en bij opzij schuiven en opzij rekken.</p>`},
+  'verticaal':{
+    snap:`<p>Waarom wordt de uitkomst zo groot als je door iets kleins deelt? Knip een <b>touw</b> van 1 meter in steeds kleinere stukjes.</p><div data-uh-anim="ft-touw"></div><p>Vlak naast x = 3 is x − 3 heel klein. Dan schiet de grafiek omhoog of omlaag.</p>`,
+    meer:`<p>Is de noemer 0, dan is er niet altijd een asymptoot. Kijk naar (x² − 4)/(x − 2). Bij x = 2 zijn teller én noemer 0.</p><p>De teller is (x − 2)(x + 2). Voor elke andere x blijft dus gewoon x + 2 over. De grafiek is een rechte lijn met één <b>gat</b> bij (2, 4). Zo'n gat heet een <b>perforatie</b>.</p>`},
+  'horizontaal':{
+    snap:`<p>Hoe kan een grafiek steeds dichterbij komen en er toch nooit zijn? Denk aan een <b>taart</b> die je met steeds meer kinderen deelt.</p><div data-uh-anim="ft-taart"></div><p>Zo wordt ook 2/(x − 3) bijna 0 als x heel groot is.</p>`},
+  'samengesteld':{
+    snap:`<p>Zie elke functie als een <b>machine</b>. Wat uit de eerste komt, gaat de tweede in. De machine die binnen de haakjes staat, is het eerst aan de beurt.</p><div data-uh-anim="ft-fabriek"></div><p>Wissel je de machines om, dan krijg je iets anders: g(f(3)) = 2 · 9 + 1 = 19.</p>`},
+  'inverse':{
+    snap:`<p>De inverse is de <b>terugweg</b>. Gaat f van 1 naar 8, dan gaat f⁻¹ van 8 terug naar 1. Schrijf een paar punten van f op en wissel de twee getallen om:</p><table><tbody><tr><th>f</th><td>(0, 6)</td><td>(1, 8)</td><td>(2, 10)</td></tr><tr><th>f⁻¹</th><td>(6, 0)</td><td>(8, 1)</td><td>(10, 2)</td></tr></tbody></table><p>Wat opzij stond, staat nu omhoog. Daarom is het een spiegelbeeld in y = x.</p>`,
+    meer:`<p>Niet elke functie heeft een inverse. Bij f(x) = x² geven 3 en −3 allebei 9. Ga je terug vanaf 9, dan weet je niet waar je vandaan kwam.</p><p>De oplossing: gebruik alleen x ≥ 0. Dan hoort bij 9 alleen 3, en is de inverse √x. Daarom is een wortel ook altijd 0 of meer.</p>`},
+  'inverse-formule':{
+    snap:`<p>Iets ongedaan maken doe je in <b>omgekeerde volgorde</b>. Net als bij je sokken en schoenen.</p><div data-uh-anim="ft-schoen"></div><p>Controleer met een getal: f(1) = 8 en (8 − 6)/2 = 1. Je bent terug waar je begon.</p>`},
+  'knik':{
+    snap:`<p>De strepen maken van een negatief getal een positief getal. In de grafiek is dat <b>vouwen</b>: alles onder de x-as klapt omhoog.</p><div data-uh-anim="ft-vouw"></div><p>Het deel dat al boven de x-as lag, blijft gewoon liggen.</p>`},
+  'abs-vergelijking':{
+    snap:`<p>Waarom twee oplossingen? |x − 3| is een <b>afstand</b>: hoe ver ligt x van 3? Vanaf 3 kun je twee kanten op.</p><div data-uh-anim="ft-lopen"></div><p>Bij |x − 3| = −2 is er geen oplossing. Een afstand is nooit negatief.</p>`},
+  'staartdeling':{
+    snap:`<p>Delen met x werkt net als delen met gewone getallen. Je kijkt hoe vaak iets past en wat er <b>overblijft</b>.</p><div data-uh-anim="ft-knikkers"></div><p>Zo kun je elke staartdeling nakijken: deler keer quotiënt, plus de rest.</p>`,
+    voorkennis:[{naar:'herleidlab.html',tekst:'Herleiden',waarom:'Bij het nakijken werk je haakjes weg.'}]},
+  'scheef':{
+    snap:`<p>De grafiek is de lijn y = x + 3 met een klein beetje erbij. Dat beetje is de rest gedeeld door x + 2. Kijk hoe de <b>kier</b> tussen de grafiek en de lijn verandert.</p><div data-uh-anim="ft-kier"></div>`},
+  'reststelling':{
+    snap:`<p>Waarom vind je de rest door p in te vullen? Kijk naar 'deler keer quotiënt plus rest':</p><p>x² + 5x + 7 = (x + 2)(x + 3) + 1.</p><p>Vul x = −2 in. Dan is x + 2 gelijk aan 0. Het hele stuk met haakjes valt weg. Alleen de <b>rest</b> blijft over: 4 − 10 + 7 = 1.</p>`,
+    meer:`<p>Hoe vind je zelf de eerste oplossing van x³ − 7x + 6 = 0? Zijn alle getallen heel, dan deelt elke hele oplossing het <b>laatste getal</b>. Hier is dat 6.</p><p>Je hoeft dus alleen 1, 2, 3 en 6 te proberen, met plus en met min. Bij x = 1 krijg je 1 − 7 + 6 = 0: raak.</p>`},
+  'fout-teken':{geen:'fout en goed staan naast elkaar; de hulp staat bij Verschuiven'},
+  'fout-rek':{geen:'fout en goed staan naast elkaar; de hulp staat bij Opzij rekken'},
+  'fout-inverse':{geen:'fout en goed staan naast elkaar; de hulp staat bij De formule van de inverse'},
+  vervolg:[
+    {naar:'verbandenlab.html',tekst:'Periodieke functies en machten',waarom:'Daar gebruik je verschuiven en rekken bij machtsfuncties.'},
+    {naar:'groeilab.html',tekst:'Groei',waarom:'Daar werk je met exponentiële functies.'}]
+};
+/* Functies en transformaties: domein en bereik, verschuiven en rekken, absolute waarde, asymptoten, samengestelde en inverse functies, polynomen delen. */
+const G=OefenGrafiek,grafiek=G.grafiek;
+const VAK10={x0:-10,x1:10,y0:-10,y1:10},f1=n=>+n.toFixed(1);
+const tekst=(x,y,t,m=20,a='middle',k='var(--ink)')=>`<text x="${f1(x)}" y="${f1(y)}" text-anchor="${a}" font-size="${m}" font-weight="700" fill="${k}">${esc(t)}</text>`;
+const plus=(n,s='')=>n===0?'':`${n<0?' − ':' + '}${s&&Math.abs(n)===1?'':nl(Math.abs(n))}${s}`;      // ' + 3x'
+const co=(a,s)=>a===1?s:a===-1?'−'+s:nl(a)+s;                                                            // 1x → x
+const min=(x,p)=>p===0?x:`${x}${plus(-p)}`;                                                               // x − p
+const veelterm=c=>{let o='';c.forEach((k,i)=>{const n=c.length-1-i,s=n===0?'':n===1?'x':'x'+['','','²','³'][n];if(k===0)return;o+=o?plus(k,s):(s?co(k,s):nl(k));});return o||'0';};
+const waarde=(c,x)=>c.reduce((s,k)=>s*x+k,0);
+/* De basisfuncties. s(binnen, a) schrijft a · f(binnen); punt = het bijzondere punt in (0, 0). */
+const haakjes=b=>b==='x'?'x':`(${b})`;
+const BASIS={
+  kwadraat:{n:'x²',f:x=>x*x,s:(b,a)=>co(a,haakjes(b)+'²'),punt:'top',bij:[1,1]},
+  derde:{n:'x³',f:x=>x**3,s:(b,a)=>co(a,haakjes(b)+'³'),punt:'symmetriepunt',bij:[1,1]},
+  wortel:{n:'√x',f:x=>x<0?NaN:Math.sqrt(x),s:(b,a)=>co(a,'√'+haakjes(b)),punt:'randpunt',bij:[4,2]},
+  gebroken:{n:'1/x',f:x=>1/x,s:(b,a)=>`${nl(a)}/${haakjes(b)}`,punt:'snijpunt van de asymptoten',bij:[1,1]},
+  absoluut:{n:'|x|',f:x=>Math.abs(x),s:(b,a)=>co(a,`|${b}|`),punt:'knikpunt',bij:[2,2]},
+  macht:{n:'2^x',f:x=>2**x,s:(b,a)=>(a===1?'':a===-1?'−':nl(a)+' · ')+'2^'+haakjes(b),punt:'',bij:[1,2]}};
+const binnen=(b,c)=>b===1?min('x',c):c===0?co(b,'x'):`${b===-1?'−':nl(b)}(${min('x',c)})`;
+// g(x) = a · f(b(x − c)) + d als tekst en als functie
+const regel=(k,{a=1,b=1,c=0,d=0},naam='g(x)')=>`${naam?naam+' = ':''}${BASIS[k].s(binnen(b,c),a)}${plus(d)}`;
+const functie=(k,{a=1,b=1,c=0,d=0})=>x=>a*BASIS[k].f(b*(x-c))+d;
+// Teken in stukken, zodat een grafiek nooit over een verticale asymptoot heen loopt.
+const stukken=(f,gaten,cls,v=VAK10)=>{const g=[v.x0,...gaten.filter(x=>x>v.x0&&x<v.x1).sort((p,q)=>p-q),v.x1],o=[];for(let i=1;i<g.length;i++)if(g[i]-g[i-1]>.03)o.push({f,cls,van:g[i-1]+.015,tot:g[i]-.015});return o;};
+const kromme=(k,t,cls)=>k==='gebroken'?stukken(functie(k,t),[t.c||0],cls):[{f:functie(k,t),cls}];
+const uniek=o=>o.filter((x,i)=>o.findIndex(y=>y.t===x.t)===i);
+
+/* ---------- 1. Domein en bereik ---------- */
+function vDomein(){
+  if(Math.random()<.55){
+    const b=kies([1,1,2,-1,-2]),r=kies([-4,-3,-2,-1,1,2,3,4]),a=kies([1,1,2,-1,-2]),d=kies([-5,-3,-2,1,2,4,5]),onder=b>0?`${co(b,'x')}${plus(-b*r)}`:`${nl(-b*r)} − ${co(-b,'x')}`;
+    const onder2=-b*r>0||b>0?onder:`${co(b,'x')}${plus(-b*r)}`,fx=`f(x) = ${co(a,`√(${onder2})`)}${plus(d)}`,f=x=>b*(x-r)<0?NaN:a*Math.sqrt(b*(x-r))+d;
+    const dom=b>0?'x ≥ ':'x ≤ ',dat=a>0?'y ≥ ':'y ≤ ',weg=dom==='x ≥ '?'x ≤ ':'x ≥ ',weg2=a>0?'y ≤ ':'y ≥ ';
+    return {tag:'domein en bereik',ask:`Gegeven is ${fx}.`,big:'Bepaal het domein en het bereik.',cap:['Domein en bereik','Domein: welke x mag je invullen? Bereik: welke y komen eruit?'],
+      scene:fa=>fa>=3?grafiek({v:VAK10,titel:fx,f:[{f,...(b>0?{van:r}:{tot:r})}],punten:[{x:r,y:d,t:`randpunt ${pt(r,d)}`,cls:'top'}],alt:`Grafiek van ${fx}`}):leegBeeld(VAK10,fx),
+      steps:[{t:'Waar begint de grafiek?',tussen:true,type:'getal',hint:`Onder een wortelteken mag geen negatief getal staan. Los op: ${onder2} = 0.`,velden:[{l:'x',a:r}],diag:[[-r,'Let op het teken. Vul je antwoord in onder de wortel: komt er 0 uit?']],tip:`Los op: ${onder2} = 0.`,uit:`${onder2} = 0 geeft x = ${nl(r)}`},
+        {t:'Domein',type:'keuze',hint:`Vul een x in die groter is dan ${nl(r)}. Staat er dan een positief getal onder de wortel?`,opts:hussel([{t:dom+nl(r),ok:true},{t:weg+nl(r),f:`Vul x = ${nl(b>0?r-1:r+1)} in: onder de wortel komt ${nl(-Math.abs(b))}. Dat mag niet.`},{t:`x ≥ 0`,f:'Niet x zelf, maar alles onder de wortel moet 0 of meer zijn.'}]),uit:`Domein: ${dom}${nl(r)}`},
+        {t:'Bereik',type:'keuze',hint:`Een wortel is altijd 0 of meer. Wat gebeurt er als je daar ${a===1?'':`${a===-1?'een min voor zet':`${nl(a)} keer van neemt`} en `}${nl(Math.abs(d))} ${d>0?'bij optelt':'van aftrekt'}?`,opts:hussel(uniek([{t:dat+nl(d),ok:true},{t:weg2+nl(d),f:a>0?'De wortel telt iets op bij de beginwaarde. De grafiek gaat dus omhoog.':'Er staat een min voor de wortel. De grafiek gaat dus omlaag.'},{t:'y ≥ 0',f:`Dat geldt voor de wortel alleen. Er komt nog ${nl(Math.abs(d))} ${d>0?'bij':'af'}.`}])),uit:`Bereik: ${dat}${nl(d)}`}],
+      res:`${fx}: ${dom}${nl(r)}, ${dat}${nl(d)}`};
+  }
+  let a,p,q,l,r;do{a=kies([1,-1,.5,-.5]);p=rnd(-3,3);q=rnd(-5,5);l=kies(a%1?[2,4]:[1,2]);r=kies(a%1?[4,2]:[3,2]);if(Math.random()<.5)[l,r]=[r,l];}while(l===r||Math.abs(q+a*Math.max(l,r)**2)>9);
+  const f=x=>a*(x-p)**2+q,A=[p-l,f(p-l)],B=[p+r,f(p+r)],ys=[A[1],B[1],q],lo=Math.min(...ys),hi=Math.max(...ys),r0=Math.min(A[1],B[1]),r9=Math.max(A[1],B[1]);
+  return {tag:'domein en bereik aflezen',ask:'Je ziet de hele grafiek van f. Hij loopt van de ene stip tot de andere.',big:'Lees het domein en het bereik af.',cap:['Domein en bereik aflezen','Domein: van links naar rechts. Bereik: van onder naar boven.'],
+    scene:fa=>grafiek({v:VAK10,f:[{f,van:A[0],tot:B[0]}],punten:[{x:A[0],y:A[1],cls:'top'},{x:B[0],y:B[1],cls:'top'}],xinterval:fa>=1?[{van:A[0],tot:B[0]}]:[],hlijn:fa>=2?[{y:lo,t:`y = ${nl(lo)}`},{y:hi,t:`y = ${nl(hi)}`}]:[],alt:'Stuk van een parabool met twee eindpunten'}),
+    steps:[{t:'Domein',type:'getal',hint:'Kijk op de x-as: bij welke x begint de grafiek links en waar houdt hij rechts op?',velden:[{l:'van x =',a:A[0]},{l:'tot en met x =',a:B[0]}],diagFn:w=>w[0]===lo&&w[1]===hi?'Dat is het bereik. Het domein lees je af op de x-as.':w[0]===B[0]&&w[1]===A[0]?'Begin links, bij de kleinste x.':'',tip:'Lees de x van de twee eindpunten af.',uit:`Domein: ${nl(A[0])} ≤ x ≤ ${nl(B[0])}`},
+      {t:'Bereik',type:'getal',hint:'Kijk op de y-as: wat is het laagste punt van de hele grafiek? En het hoogste?',velden:[{l:'van y =',a:lo},{l:'tot en met y =',a:hi}],diagFn:w=>w[0]===r0&&w[1]===r9?`Je keek alleen naar de eindpunten. De top ligt ${a>0?'lager':'hoger'}.`:'',tip:'Kijk naar de eindpunten én naar de top.',uit:`Bereik: ${nl(lo)} ≤ y ≤ ${nl(hi)}`}],
+    res:`domein ${nl(A[0])} tot ${nl(B[0])}, bereik ${nl(lo)} tot ${nl(hi)}`};
+}
+
+/* ---------- 2. Verschuiven ---------- */
+const richting=(c,d)=>[c?`${Math.abs(c)} naar ${c>0?'rechts':'links'}`:'',d?`${Math.abs(d)} omh${d>0?'oog':'laag'}`.replace('omhlaag','omlaag'):''].filter(Boolean).join(' en ');
+function vVerschuif(){
+  const k=kies(['kwadraat','wortel','absoluut','derde','gebroken']),B=BASIS[k],c=kies([-5,-4,-3,-2,2,3,4,5]),d=kies([-5,-4,-3,-2,2,3,4,5]),t={c,d},gx=regel(k,t),fx=`f(x) = ${B.n}`;
+  const spook=kromme(k,{},'g-spook'),as=(x,y)=>k==='gebroken'?{vlijn:[{x}],hlijn:[{y}]}:{};
+  if(Math.random()<.5)return {tag:'grafiek verschuiven',ask:`De stippellijn is de grafiek van ${fx}.`,big:`Verschuif hem tot ${gx}.`,cap:[gx,'De grafiek schuift mee met het punt.'],
+    scene:fa=>grafiek({v:VAK10,titel:gx,f:fa>=1?[...spook,...kromme(k,t)]:spook,...(fa>=1?as(c,d):{}),punten:fa>=1?[{x:c,y:d,t:pt(c,d),cls:'top'}]:[],alt:`Grafiek van ${gx}`}),
+    steps:[{t:`Sleep het ${B.punt} naar de goede plek`,type:'teken',hint:'Sleep het blauwe punt. Met het toetsenbord: Tab naar het punt en dan de pijltjes. Wanneer is het deel tussen haakjes, onder de wortel of onder de breukstreep 0?',
+        tk:{start:[0,0],doel:[c,d]},beeld:([x,y])=>grafiek({v:VAK10,f:[...spook,...kromme(k,{c:x,d:y})],...as(x,y),handles:[{k:'p',x,y,naam:B.punt[0].toUpperCase()+B.punt.slice(1)}],alt:'Sleep de grafiek'}),
+        fout:([x,y])=>x===-c&&y===d?`Let op het teken: ${min('x',c)} is 0 bij x = ${nl(c)}. Dus ${Math.abs(c)} naar ${c>0?'rechts':'links'}.`:x===c&&y===-d?`${d>0?'Plus':'Min'} ${Math.abs(d)} buiten de functie: elke hoogte wordt ${Math.abs(d)} ${d>0?'groter':'kleiner'}.`:'Kijk apart naar opzij (bij x) en naar omhoog of omlaag (erachter).',
+        uit:`De grafiek schuift ${richting(c,d)}.`},
+      {t:'Waar komt een ander punt terecht?',type:'getal',hint:`Elk punt schuift evenveel: ${richting(c,d)}.`,velden:[{l:`${pt(...B.bij)} wordt x =`,a:B.bij[0]+c},{l:'y =',a:B.bij[1]+d}],diagFn:w=>w[0]===B.bij[0]-c?'De x gaat de verkeerde kant op.':'',tip:`Tel ${nl(c)} op bij x en ${nl(d)} bij y.`,uit:`${pt(...B.bij)} wordt ${pt(B.bij[0]+c,B.bij[1]+d)}`}],
+    res:`${gx}: ${richting(c,d)}`};
+  const opties=[{t:gx,ok:true},{t:regel(k,{c:-c,d}),f:`Vul x = ${nl(c)} in. Bij een verschuiving naar ${c>0?'rechts hoort x min':'links hoort x plus'} iets.`},{t:regel(k,{c,d:-d}),f:`De grafiek ligt ${d>0?'hoger':'lager'}. Dan komt er iets ${d>0?'bij':'af'}.`},{t:regel(k,{c:d,d:c}),f:'Je hebt opzij en omhoog verwisseld.'}];
+  return {tag:'formule bij een grafiek',ask:`De stippellijn is ${fx}. De blauwe grafiek g is daaruit ontstaan door te verschuiven.`,big:'Welke formule hoort bij g?',cap:['Verschuiven',`Let op het ${B.punt}.`],
+    scene:fa=>grafiek({v:VAK10,f:[...spook,...kromme(k,t)],...as(c,d),punten:k==='gebroken'?[]:[{x:0,y:0},{x:c,y:d,t:fa>=1?pt(c,d):'',cls:'top'}],alt:`${B.n} en een verschoven grafiek`}),
+    steps:[{t:'De verschuiving',tussen:true,type:'getal',hint:`Vergelijk het ${B.punt} van beide grafieken. Naar rechts en omhoog zijn plus, naar links en omlaag zijn min.`,velden:[{l:'opzij',a:c},{l:'omhoog of omlaag',a:d}],diagFn:w=>w[0]===-c&&w[1]===d?'Naar links is min, naar rechts is plus.':w[0]===d&&w[1]===c?'Eerst opzij, dan omhoog of omlaag.':'',tip:'Tel de hokjes vanaf (0, 0).',uit:`De grafiek schuift ${richting(c,d)}.`},
+      {t:'De formule',type:'keuze',hint:'Naar rechts schuiven: vervang x door x min iets. Omhoog: tel iets op bij het geheel.',opts:hussel(uniek(opties)),uit:gx}],
+    res:gx};
+}
+
+/* ---------- 3. Rekken en spiegelen ---------- */
+const zig=P=>x=>{for(let i=1;i<P.length;i++)if(x>=P[i-1][0]-1e-9&&x<=P[i][0]+1e-9)return P[i-1][1]+(P[i][1]-P[i-1][1])*(x-P[i-1][0])/(P[i][0]-P[i-1][0]);return NaN;};
+const lijnstukken=(P,cls)=>P.slice(1).map((p,i)=>({x1:P[i][0],y1:P[i][1],x2:p[0],y2:p[1],cls}));
+function vRekken(){
+  const P=[[-4,kies([0,2])],[-2,kies([-2,4])],[2,kies([-2,2,4])],[4,kies([0,-2])]],i=kies([1,2]),A=P[i];
+  const s=kies([
+    {g:'2f(x)',m:([x,y])=>[x,2*y],w:'Elke hoogte wordt 2 keer zo groot. De x blijft gelijk.',o:'vermenigvuldigen ten opzichte van de x-as met 2'},
+    {g:'½f(x)',m:([x,y])=>[x,y/2],w:'Elke hoogte wordt half zo groot. De x blijft gelijk.',o:'vermenigvuldigen ten opzichte van de x-as met ½'},
+    {g:'f(2x)',m:([x,y])=>[x/2,y],w:'Je bent er twee keer zo snel: elke x wordt half zo groot.',o:'vermenigvuldigen ten opzichte van de y-as met ½'},
+    {g:'f(½x)',m:([x,y])=>[2*x,y],w:'Je bent er twee keer zo langzaam: elke x wordt 2 keer zo groot.',o:'vermenigvuldigen ten opzichte van de y-as met 2'},
+    {g:'−f(x)',m:([x,y])=>[x,-y],w:'Elke hoogte krijgt een ander teken. De x blijft gelijk.',o:'spiegelen in de x-as'},
+    {g:'f(−x)',m:([x,y])=>[-x,y],w:'Elke x krijgt een ander teken. De hoogte blijft gelijk.',o:'spiegelen in de y-as'}]);
+  const Q=P.map(s.m),B=s.m(A),hor=/f\((2|½|−)/.test(s.g),anders={'f(2x)':([x,y])=>[2*x,y],'f(½x)':([x,y])=>[x/2,y],'2f(x)':([x,y])=>[2*x,y],'½f(x)':([x,y])=>[x/2,y],'−f(x)':([x,y])=>[-x,y],'f(−x)':([x,y])=>[x,-y]}[s.g](A);
+  const alle=['vermenigvuldigen ten opzichte van de x-as met 2','vermenigvuldigen ten opzichte van de x-as met ½','vermenigvuldigen ten opzichte van de y-as met ½','vermenigvuldigen ten opzichte van de y-as met 2','spiegelen in de x-as','spiegelen in de y-as'];
+  const spiegel=s.o.startsWith('sp'),fouten=spiegel?[...alle.slice(4).filter(x=>x!==s.o),kies(['draaien om (0, 0)','verschuiven naar links'])]:alle.slice(0,4).filter(x=>x!==s.o).sort((p,q)=>(p.includes(hor?'y-as':'x-as')?0:1)-(q.includes(hor?'y-as':'x-as')?0:1)).slice(0,2);
+  return {tag:'rekken en spiegelen',ask:`De grafiek van f gaat door A${pt(...A)}.`,big:`Waar ligt het bijbehorende punt op g(x) = ${s.g}?`,cap:['Rekken en spiegelen','Iets buiten f verandert de hoogte. Iets bij x verandert de plek opzij.'],
+    scene:fa=>grafiek({v:VAK10,segment:[...lijnstukken(P,fa>=1?'g-seg2':'g-seg'),...(fa>=1?lijnstukken(Q,'g-seg'):[])],punten:[{x:A[0],y:A[1],t:'A'},...(fa>=1?[{x:B[0],y:B[1],t:'B',cls:'top',plaats:'onder'}]:[])],alt:fa>=1?`Grafiek van f en van ${s.g}`:'Grafiek van f met punt A'}),
+    steps:[{t:'Het nieuwe punt B',type:'getal',hint:hor?`Voor welke x komt er ${nl(A[0])} tussen de haakjes te staan? Daar haalt g dezelfde hoogte.`:'Er verandert niets bij x. Reken alleen de hoogte om.',velden:[{l:'x',a:B[0]},{l:'y',a:B[1]}],diagFn:w=>w[0]===anders[0]&&w[1]===anders[1]?(s.g==='f(2x)'||s.g==='f(½x)'?`Controleer: vul x = ${nl(anders[0])} in bij ${s.g}. Staat er dan ${nl(A[0])} tussen de haakjes?`:hor?'Het getal staat bij x, tussen de haakjes. De x verandert, niet de y.':'Het getal staat buiten f. De y verandert, niet de x.'):'',tip:s.w,uit:`${s.w} B is ${pt(...B)}.`},
+      {t:'Wat gebeurt er met de hele grafiek?',type:'keuze',hint:'Kijk welke coördinaat verandert en met welke factor.',opts:hussel([{t:s.o,ok:true},...fouten.map(x=>({t:x,f:`Kijk naar A${pt(...A)} en B${pt(...B)}. Welke coördinaat is veranderd, en hoe?`}))]),uit:s.o}],
+    res:`g(x) = ${s.g}: ${pt(...A)} wordt ${pt(...B)}`};
+}
+
+/* ---------- 4. Transformaties na elkaar ---------- */
+const STAPPEN={
+  rechts:{maak:()=>{const p=kies([-4,-3,-2,2,3,4]);return {t:`verschuif ${Math.abs(p)} naar ${p>0?'rechts':'links'}`,doe:r=>({...r,c:r.c+p}),fout:[[r=>({...r,c:r.c-p}),`Naar ${p>0?'rechts':'links'} schuiven: vervang x door x ${p>0?'−':'+'} ${Math.abs(p)}.`],[r=>({...r,d:r.d+p}),'Opzij schuiven verandert iets bij x, niet erachter.']]};}},
+  omhoog:{maak:()=>{const q=kies([-4,-3,-1,1,3,4]);return {t:`verschuif ${Math.abs(q)} ${q>0?'omhoog':'omlaag'}`,doe:r=>({...r,d:r.d+q}),fout:[[r=>({...r,d:r.d-q}),`${q>0?'Omhoog: er komt iets bij':'Omlaag: er gaat iets af'}.`],[r=>({...r,c:r.c-q}),'Omhoog of omlaag verandert iets achter de functie, niet bij x.']]};}},
+  hoog:{maak:()=>{const k=kies([2,3,-1,.5]);return {t:k===-1?'spiegel in de x-as':`vermenigvuldig ten opzichte van de x-as met ${nl(k)}`,doe:r=>({...r,a:r.a*k,d:r.d*k}),fout:[[r=>({...r,a:r.a*k}),`Ook het losse getal hoort bij de hoogte. Vermenigvuldig dus alles met ${nl(k)}.`],[r=>({...r,a:r.a/k,d:r.d/k}),`De hoogte wordt ${nl(k)} keer zo groot, niet gedeeld.`],[r=>({...r,d:r.d+k}),'Vermenigvuldigen is iets anders dan optellen.']]};}},
+  breed:{maak:()=>{const k=kies([2,.5]);return {t:`vermenigvuldig ten opzichte van de y-as met ${nl(k)}`,doe:r=>({...r,b:r.b/k,c:r.c*k}),fout:[[r=>({...r,b:r.b*k,c:r.c/k}),`Vervang x door ${nl(1/k)}x. Vermenigvuldigen met ${nl(k)} wordt delen bij x.`],[r=>({...r,a:r.a*k,d:r.d*k}),'Ten opzichte van de y-as verandert de x, niet de hoogte.'],[r=>({...r,b:r.b/k}),`Vervang élke x door ${nl(1/k)}x. Ook de verschuiving verandert.`]]};}}};
+function vNaElkaar(){
+  let k,s,R,O;
+  for(let n=0;n<200;n++){
+    k=kies(['kwadraat','wortel','gebroken']);const soort=kies([['rechts','omhoog'],['omhoog','hoog'],['hoog','omhoog'],['rechts','hoog'],['omhoog','hoog'],['rechts','breed'],['breed','omhoog']]);
+    s=soort.map(x=>STAPPEN[x].maak());R=[{a:1,b:1,c:0,d:0}];s.forEach(x=>R.push(x.doe(R.at(-1))));
+    // Een foute keuze mag niet stiekem dezelfde functie zijn: 1/(0,5x) is gelijk aan 2/x.
+    const anders=(r,t)=>[.7,1.3,2.9,5.1,6.7,7.3].some(x=>{const p=functie(k,r)(x),q=functie(k,t)(x);return Number.isFinite(p)!==Number.isFinite(q)||Math.abs(p-q)>1e-6;});
+    O=s.map((x,i)=>uniek([{t:regel(k,R[i+1]),ok:true},...x.fout.map(([g,f])=>[g(R[i]),f]).filter(([r])=>anders(r,R[i+1])).map(([r,f])=>({t:regel(k,r),f}))]).slice(0,3));
+    if(O.every(o=>o.length===3)&&R[2].d%1===0&&R[2].c%1===0&&Math.abs(R[2].d)<9&&Math.abs(R[2].c)<9)break;}
+  const fx=`f(x) = ${BASIS[k].n}`;
+  return {tag:'na elkaar',ask:`Begin met ${fx}. Voer twee stappen uit, in deze volgorde.`,big:`Eerst: ${s[0].t}. Daarna: ${s[1].t}.`,cap:['Transformaties na elkaar','De volgorde doet ertoe. Werk stap voor stap.'],
+    scene:fa=>grafiek({v:VAK10,titel:fa?regel(k,R[fa]):fx,f:[...(fa?kromme(k,R[fa-1],'g-spook'):[]),...kromme(k,R[fa])],alt:`Grafiek na ${fa} ${fa===1?'stap':'stappen'}`}),
+    steps:s.map((x,i)=>({t:`Na: ${x.t}`,type:'keuze',tussen:i===0,hint:i===0?'Verandert de plek opzij? Dan gebeurt er iets bij x. Verandert de hoogte? Dan gebeurt er iets met het geheel.':`Ga verder met ${regel(k,R[1],'')}. Pas de stap toe op de hele formule.`,opts:hussel(O[i]),uit:regel(k,R[i+1])})),
+    res:regel(k,R[2])};
+}
+
+/* ---------- 5. Asymptoten ---------- */
+const asymBeeld=(f,p,q,titel,fa,extra=[])=>grafiek({v:VAK10,titel,f:fa>=2?stukken(f,[p]):[],vlijn:fa>=1?[{x:p,t:`x = ${nl(p)}`}]:[],hlijn:fa>=2?[{y:q,t:`y = ${nl(q)}`}]:[],punten:extra,leeg:fa>=2?'':'De grafiek verschijnt later.',alt:`Asymptoten van ${titel}`});
+function vAsymptoten(){
+  const soort=NIV==='vwo'?kies(['som','breuk','breuk','gat']):kies(['som','sleep','breuk','breuk']);
+  if(soort==='gat'){const p=kies([-3,-2,2,3]);let r;do r=rnd(-4,4);while(r===p||r===0);const fx=`f(x) = (${veelterm([1,-p-r,p*r])})/(${min('x',p)})`;
+    return {tag:'perforatie',ask:`Gegeven is ${fx}.`,big:'Deze grafiek heeft geen asymptoot, maar een gat. Waar?',cap:['Perforatie','Zijn teller en noemer allebei 0 bij dezelfde x? Dan kan er een gat zitten: een perforatie.'],
+      scene:fa=>fa>=2?grafiek({v:VAK10,titel:fx,f:[{f:x=>x-r}],punten:[{x:p,y:p-r,t:`gat ${pt(p,p-r)}`,open:true}],alt:'Lijn met een perforatie'}):leegBeeld(VAK10,fx),
+      steps:[{t:'Vereenvoudig',type:'keuze',hint:`Ontbind de teller: ${veelterm([1,-p-r,p*r])}. Eén factor is ${min('x',p)}.`,opts:hussel(uniek([{t:`${min('x',r)}, maar x mag niet ${nl(p)} zijn`,ok:true},{t:`${min('x',r)}, voor elke x`,f:`Bij x = ${nl(p)} deel je door 0. Dat verdwijnt niet door te vereenvoudigen.`},{t:`${min('x',-r)}, maar x mag niet ${nl(p)} zijn`,f:'Werk de haakjes uit: krijg je de teller terug?'}])),uit:`(${min('x',p)})(${min('x',r)}) / (${min('x',p)}) = ${min('x',r)}, met x ≠ ${nl(p)}`},
+        {t:'Coördinaten van het gat',type:'getal',hint:`Vul x = ${nl(p)} in bij de vereenvoudigde vorm.`,velden:[{l:'x',a:p},{l:'y',a:p-r}],tip:`Reken uit: ${nl(p)}${plus(-r)}.`,uit:`Het gat zit in ${pt(p,p-r)}.`}],res:`perforatie ${pt(p,p-r)}`};}
+  const p=kies([-5,-4,-3,-2,2,3,4,5]),q=kies([-4,-3,-2,2,3,4]);
+  if(soort==='som'||soort==='sleep'){const a=kies([1,2,3,4,6,-2,-3,-4]),fx=`f(x) = ${nl(a)}/(${min('x',p)})${plus(q)}`,f=x=>a/(x-p)+q;
+    if(soort==='sleep')return {tag:'asymptoten',ask:`Gegeven is ${fx}.`,big:'Zet de asymptoten op de goede plek.',cap:[fx,'Sleep het punt waar de twee asymptoten elkaar snijden. De grafiek schuift mee.'],
+      scene:fa=>asymBeeld(f,p,q,fx,fa?2:0),
+      steps:[{t:'Sleep het snijpunt van de asymptoten',type:'teken',hint:`Bij welke x is ${min('x',p)} gelijk aan 0? En welke waarde blijft over als x heel groot is?`,tk:{start:[0,0],doel:[p,q]},
+        beeld:([x,y])=>grafiek({v:VAK10,f:stukken(t=>a/(t-x)+y,[x]),vlijn:[{x}],hlijn:[{y}],handles:[{k:'s',x,y,naam:'Snijpunt van de asymptoten'}],alt:'Sleep de asymptoten'}),
+        fout:([x,y])=>x===-p?`De noemer ${min('x',p)} is 0 bij x = ${nl(p)}. Let op het teken.`:x===p?'De verticale asymptoot is goed. Kijk nu naar het getal achter de breuk.':'De verticale asymptoot ligt waar de noemer 0 is.',uit:`Verticaal x = ${nl(p)}, horizontaal y = ${nl(q)}`}],res:`x = ${nl(p)} en y = ${nl(q)}`};
+    return {tag:'asymptoten',ask:`Gegeven is ${fx}.`,big:'Geef de verticale en de horizontale asymptoot.',cap:[fx,'Een asymptoot is een lijn waar de grafiek steeds dichter bij komt.'],scene:fa=>asymBeeld(f,p,q,fx,fa),
+      steps:[{t:'Verticale asymptoot',type:'getal',hint:'Delen door 0 kan niet. Bij welke x is de noemer 0?',velden:[{l:'x =',a:p}],diag:[[-p,`Vul in: ${nl(-p)}${plus(-p)} is niet 0. Let op het teken.`],[q,'Dat is de horizontale asymptoot.']],tip:`Los op: ${min('x',p)} = 0.`,uit:`x = ${nl(p)}`},
+        {t:'Horizontale asymptoot',type:'getal',hint:`Vul een heel grote x in. De breuk wordt bijna 0. Wat blijft over?`,velden:[{l:'y =',a:q}],diag:[[0,'De breuk gaat naar 0, maar er staat nog een getal achter.'],[a,'De teller is niet de asymptoot. De hele breuk gaat naar 0.']],tip:'Het losse getal achter de breuk.',uit:`y = ${nl(q)}`}],res:`x = ${nl(p)} en y = ${nl(q)}`};}
+  let c,a,n;do{c=kies([1,1,2]);n=kies([-6,-4,-3,-2,-1,1,2,3,4,6]);a=q*c;}while(n===p);const b=-a*n,e=-c*p,fx=`f(x) = (${co(a,'x')}${plus(b)})/(${co(c,'x')}${plus(e)})`,f=x=>(a*x+b)/(c*x+e);
+  return {tag:'gebroken functie',ask:`Gegeven is ${fx}.`,big:'Geef de asymptoten en het snijpunt met de x-as.',cap:[fx,'Noemer 0: verticale asymptoot. Teller 0: snijpunt met de x-as.'],scene:fa=>asymBeeld(f,p,q,fx,fa,fa>=3?[{x:n,y:0,t:pt(n,0),cls:'top'}]:[]),
+    steps:[{t:'Verticale asymptoot',type:'getal',hint:`Bij welke x is de noemer ${co(c,'x')}${plus(e)} gelijk aan 0?`,velden:[{l:'x =',a:p}],diag:[[n,'Daar is de teller 0. Kijk naar de noemer.'],[-p,'Let op het teken. Vul je antwoord in bij de noemer.']],tip:`Los op: ${co(c,'x')}${plus(e)} = 0.`,uit:`x = ${nl(p)}`},
+      {t:'Horizontale asymptoot',type:'getal',hint:'Vul in gedachten x = 1 000 000 in. De losse getallen tellen dan bijna niet mee.',velden:[{l:'y =',a:q}],diag:[[0,'Teller en noemer worden allebei groot. Deel de getallen voor x op elkaar.'],[b/e,'Je deelde de losse getallen. Kijk juist naar de getallen voor x.'],[a,'Deel nog door het getal voor x in de noemer.']],tip:`${nl(a)}x gedeeld door ${co(c,'x')}`,uit:`y = ${nl(a)} : ${nl(c)} = ${nl(q)}`},
+      {t:'Snijpunt met de x-as',type:'getal',hint:'Een breuk is 0 als de teller 0 is.',velden:[{l:'x =',a:n}],diag:[[p,'Daar is de noemer 0: daar bestaat de functie niet.'],[-n,'Let op het teken. Vul je antwoord in bij de teller.']],tip:`Los op: ${co(a,'x')}${plus(b)} = 0.`,uit:`${co(a,'x')}${plus(b)} = 0 geeft x = ${nl(n)}`}],
+    res:`x = ${nl(p)}, y = ${nl(q)}, snijpunt ${pt(n,0)}`};
+}
+
+/* ---------- 6. Samengestelde functie ---------- */
+// Twee machines achter elkaar: x → eerste → tweede.
+function machines(namen,regels,w,alt){
+  const vak=(x,n,r)=>`<rect x="${x}" y="175" width="150" height="130" rx="16" fill="var(--vak-soft)" stroke="var(--vak)" stroke-width="3"/>`+tekst(x+75,225,n,32,'middle','var(--vak)')+tekst(x+75,272,r,r.length>9?18:22);
+  const pijl=(x1,x2)=>`<path d="M${x1} 240 H${x2-9}" stroke="var(--ink)" stroke-width="3"/><path d="M${x2} 240 l-13 -7 v14z" fill="var(--ink)"/>`;
+  const bol=(x,t)=>`<circle cx="${x}" cy="380" r="34" fill="#fff" stroke="var(--ink)" stroke-width="2.5"/>`+tekst(x,387,t,String(t).length>3?16:20)+`<path d="M${x} 345 V262" stroke="var(--ink)" stroke-width="1.5" stroke-dasharray="5 5"/>`;
+  return {svg:pijl(10,74)+vak(75,namen[0],regels[0])+pijl(226,324)+vak(325,namen[1],regels[1])+pijl(476,550)+bol(38,w[0])+bol(275,w[1])+bol(520,w[2])+tekst(280,110,'eerst '+namen[0]+', dan '+namen[1],24),vb:'0 0 560 520',alt};
+}
+function vSamen(){
+  const a=kies([2,3,-1,-2]),b=kies([-5,-3,-1,1,2,4,5]),c=kies([-4,-2,-1,1,3,5]),lin={n:'',r:`${co(a,'x')}${plus(b)}`,f:x=>a*x+b,in:u=>`${co(a,`(${u})`)}${plus(b)}`},kw={n:'',r:`x²${plus(c)}`,f:x=>x*x+c,in:u=>`(${u})²${plus(c)}`};
+  const wortel={n:'',r:'√x',f:x=>Math.sqrt(x),in:u=>`√(${u})`};
+  let eerst,dan,k;
+  if(Math.random()<.3){dan=wortel;eerst={r:`x²${plus(c)}`,f:x=>x*x+c,in:u=>u==='√x'?`x${plus(c)}`:kw.in(u)};k=null;for(const [cc,kk] of hussel([[5,2],[7,3],[-9,5],[9,4],[-16,5],[16,3],[3,1]])){eerst={r:`x²${plus(cc)}`,f:x=>x*x+cc,in:()=>`x${plus(cc)}`};k=kk;break;}}
+  else{[eerst,dan]=hussel([lin,kw]);k=kies([-3,-2,-1,1,2,3]);}
+  const [ne,nd]=kies([['g','f'],['f','g']]),u=eerst.f(k),y=dan.f(u),y2=eerst.f(dan.f(k)),naam=`${nd}(${ne}(x))`,goed=dan.in(eerst.r),om=eerst.in(dan.r),keer=dan===wortel?`√x · (${eerst.r})`:`(${dan.r})(${eerst.r})`;
+  const w=fa=>[nl(k),fa>=1?nl(u):'?',fa>=2?nl(y):'?'],R=[[ne,eerst.r],[nd,dan.r]].sort((p,q)=>p[0]<q[0]?-1:1).map(([n,r])=>`${n}(x) = ${r}`).join(' en ');
+  return {tag:'samengestelde functie',ask:`Gegeven: ${R}.`,big:`Bereken ${nd}(${ne}(${nl(k)})) en geef de formule van ${naam}.`,cap:['Samengestelde functie','Werk van binnen naar buiten. De uitkomst van de eerste functie gaat de tweede in.'],
+    scene:fa=>machines([ne,nd],[eerst.r,dan.r],w(fa),`Machine ${ne} en daarna machine ${nd}`),
+    steps:[{t:`Eerst de binnenste: ${ne}(${nl(k)})`,tussen:true,type:'getal',hint:`Vul ${nl(k)} in bij ${ne}(x) = ${eerst.r}.`,velden:[{l:`${ne}(${nl(k)})`,a:u}],diag:[[dan.f(k),`Dat is ${nd}(${nl(k)}). Begin met de functie die binnen de haakjes staat.`]],tip:`Neem ${eerst.r} met x = ${nl(k)}.`,uit:`${ne}(${nl(k)}) = ${nl(u)}`},
+      {t:`Dan de buitenste: ${nd}(${ne}(${nl(k)}))`,type:'getal',hint:`Vul de uitkomst in bij ${nd}(x) = ${dan.r}.`,velden:[{l:'uitkomst',a:y}],diag:[...(Number.isFinite(y2)?[[y2,`Dat is ${ne}(${nd}(${nl(k)})). Doe eerst ${ne}, dan ${nd}.`]]:[]),[u*dan.f(k),'Je hebt vermenigvuldigd. Vul de ene uitkomst in de andere functie in.']],tip:`Bereken ${nd}(${nl(u)}).`,uit:`${nd}(${nl(u)}) = ${nl(y)}`},
+      {t:`De formule van ${naam}`,type:'keuze',hint:`Neem ${dan.r}. Zet op de plek van x de hele formule ${eerst.r}.`,opts:hussel([{t:goed,ok:true},{t:om,f:`Dat is ${ne}(${nd}(x)). De volgorde is omgekeerd.`},{t:keer,f:'Dat is vermenigvuldigen. Hier vul je de ene functie in de andere in.'}]),uit:`${naam} = ${goed}`}],
+    res:`${naam} = ${goed}`};
+}
+
+/* ---------- 7. Absolute waarde (vwo) ---------- */
+function vAbsoluut(){
+  const a=kies([1,1,2,3]),m=rnd(-4,4),r=kies([1,2,3,4,5]),b=-a*m,c=a*r,binnenste=`${co(a,'x')}${plus(b)}`,F=`|${binnenste}|`,f=x=>Math.abs(a*x+b),x1=m-r,x2=m+r,v={x0:-10,x1:10,y0:-3,y1:17};
+  const ong=Math.random()<.45,t=kies(['<','>']),tek=ong?t:'=';
+  const steps=[{t:'Waar zit de knik?',tussen:true,type:'getal',hint:`De knik zit waar ${binnenste} = 0.`,velden:[{l:'x',a:m}],diag:[[-m,'Let op het teken. Vul je antwoord in: komt er 0 uit?']],tip:`Los op: ${binnenste} = 0.`,uit:`${binnenste} = 0 geeft x = ${nl(m)}`},
+    {t:`Los op: ${F} = ${c}`,type:'getal',hint:`Er zijn twee mogelijkheden: ${binnenste} = ${c} of ${binnenste} = −${c}.`,velden:[{l:'x =',a:x1},{l:'of x =',a:x2}],paar:true,tip:`Los allebei op: ${binnenste} = ${c} en ${binnenste} = −${c}.`,diagFn:w=>w[0]===w[1]?'Er zijn twee verschillende oplossingen.':w.includes(x2)&&w.includes(-x2)&&x1!==-x2?`Niet x wordt ${c} of −${c}, maar het deel tussen de strepen.`:'',uit:`x = ${nl(x1)} of x = ${nl(x2)}`}];
+  if(ong)steps.push({t:`Nu ${F} ${t} ${c}`,type:'keuze',hint:`Waar ligt de grafiek ${t==='<'?'onder':'boven'} de lijn y = ${c}?`,opts:hussel([{t:t==='<'?`${nl(x1)} < x < ${nl(x2)}`:`x < ${nl(x1)} of x > ${nl(x2)}`,ok:true},{t:t==='<'?`x < ${nl(x1)} of x > ${nl(x2)}`:`${nl(x1)} < x < ${nl(x2)}`,f:`Daar ligt de grafiek juist ${t==='<'?'boven':'onder'} de lijn.`},{t:t==='<'?`x < ${nl(x2)}`:`x > ${nl(x2)}`,f:'Je mist één kant. De grafiek heeft twee benen.'}]),uit:t==='<'?`${nl(x1)} < x < ${nl(x2)}`:`x < ${nl(x1)} of x > ${nl(x2)}`});
+  return {tag:'absolute waarde',ask:'De strepen |…| maken van elk getal de afstand tot 0. Die is nooit negatief.',big:`Los op: ${F} ${tek} ${c}`,cap:['Absolute waarde','|…| klapt alles onder de x-as omhoog. Zo ontstaat een knik.'],
+    scene:fa=>fa===0?leegBeeld(v,`y = ${F}`):grafiek({v,titel:`y = ${F}`,f:[{f},{f:()=>c,cls:'g-f2'}],punten:[{x:m,y:0,t:fa>=2?'':'knik',cls:'top'},...(fa>=2?[{x:x1,y:c,t:nl(x1)},{x:x2,y:c,t:nl(x2)}]:[])],alt:`Grafiek van y = ${F} en de lijn y = ${c}`}),
+    steps,res:`${F} ${tek} ${c}: ${ong?steps.at(-1).uit:steps[1].uit}`};
+}
+
+/* ---------- 8. Inverse functie (vwo) ---------- */
+function vInverse(){
+  const S=kies([
+    ()=>{const a=kies([2,3,4,-2]),b=kies([-4,-3,-1,1,3,5]);return {r:`${co(a,'x')}${plus(b)}`,f:x=>a*x+b,k:[-1,0,1,2],inv:`(x${plus(-b)})/${a<0?`(${nl(a)})`:a}`,g:x=>(x-b)/a,fout:[[`x/${a<0?`(${nl(a)})`:a}${plus(-b)}`,`Maak de stappen in omgekeerde volgorde ongedaan: eerst ${b>0?'− '+b:'+ '+-b}, dan delen.`],[`1/(${co(a,'x')}${plus(b)})`,'Dat is 1 gedeeld door f(x). De inverse is iets anders: die maakt f ongedaan.']],gat:[]};},
+    ()=>{const b=kies([-3,-2,2,3,4]);return {r:`x³${plus(b)}`,f:x=>x**3+b,k:[-1,1,-2,2],inv:`∛(x${plus(-b)})`,g:x=>Math.cbrt(x-b),fout:[[`∛x${plus(-b)}`,`De + of − ${Math.abs(b)} was de laatste stap. Maak die als eerste ongedaan.`],[`1/(x³${plus(b)})`,'Dat is 1 gedeeld door f(x). De inverse maakt f ongedaan.']],gat:[]};},
+    ()=>{const p=kies([-3,-2,-1,1,2,3]),q=kies([-3,-2,2,3]),a=kies([1,2,4]);return {r:`${a}/(x${plus(-p)})${plus(q)}`,f:x=>a/(x-p)+q,k:[p+1,p-1,p+a,p-a],inv:`${a}/(x${plus(-q)})${plus(p)}`,g:x=>a/(x-q)+p,fout:[[`(x${plus(-p)})/${a}${plus(q)}`,'Je hebt de breuk omgedraaid. Verwissel x en y en maak dan y vrij.'],[p===q?`${a}/(x${plus(p)})${plus(-q)}`:`${a}/(x${plus(q)})${plus(-p)}`,'De getallen staan op de goede plek, maar de tekens kloppen niet.']],gat:[p],gatg:[q]};}
+  ])();
+  let k;do k=kies(S.k);while(0);const y=S.f(k),fx=`f(x) = ${S.r}`,opties=[{t:S.inv,ok:true},...S.fout.map(([t,f])=>({t,f}))];
+  if(k===y||Math.abs(y)>9||Math.abs(k)>9)return vInverse();
+  const lijn=[{f:x=>x,cls:'g-spook'}];
+  return {tag:'inverse functie',ask:`Gegeven is ${fx}. Het punt A${pt(k,y)} ligt op de grafiek.`,big:'Teken het punt van de inverse en geef de formule.',cap:['Inverse functie','De inverse maakt f ongedaan: invoer en uitvoer wisselen van plek.'],
+    scene:fa=>grafiek({v:VAK10,titel:fx,f:[...lijn,...stukken(S.f,S.gat,fa>=2?'g-f2':'g-f'),...(fa>=2?stukken(S.g,S.gatg||[]):[])],punten:[{x:k,y,t:'A'},...(fa>=1?[{x:y,y:k,t:pt(y,k),cls:'top'}]:[])],alt:`Grafiek van ${fx} en de lijn y = x`}),
+    steps:[{t:'Zet het punt van de inverse neer',type:'teken',hint:'De inverse is het spiegelbeeld in de lijn y = x. Sleep het blauwe punt, of gebruik de pijltjes.',tk:{start:[0,0],doel:[y,k]},
+        beeld:([a,b])=>grafiek({v:VAK10,titel:fx,f:[...lijn,...stukken(S.f,S.gat)],punten:[{x:k,y,t:'A'}],handles:[{k:'i',x:a,y:b,naam:'Punt van de inverse'}],alt:'Sleep het punt van de inverse'}),
+        fout:([a,b])=>a===-k&&b===y?'Je hebt gespiegeld in de y-as. Spiegel in de schuine lijn y = x.':a===k&&b===-y?'Je hebt gespiegeld in de x-as. Spiegel in de schuine lijn y = x.':a===k&&b===y?'Dat is A zelf. Verwissel de twee coördinaten.':'Verwissel de coördinaten van A: de y wordt x en de x wordt y.',uit:`${pt(k,y)} wordt ${pt(y,k)}.`},
+      {t:'De formule van de inverse',type:'keuze',hint:'Schrijf y = f(x). Verwissel x en y. Maak daarna y weer vrij.',opts:hussel(opties),uit:`f⁻¹(x) = ${S.inv}`}],
+    res:`${fx}: inverse ${S.inv}`};
+}
+
+/* ---------- 9. Polynomen delen (vwo) ---------- */
+// Tekent de staartdeling c : (x − p). klaar = hoeveel termen van het quotiënt al bekend zijn.
+function staart(c,p,klaar,{rest=true}={}){
+  const n=c.length,q=[];let s=0;c.forEach((k,i)=>{s=i?s*p+k:k;q.push(s);});
+  const K=i=>205+i*82,m=n===4?19:23,mac=['','x','x²','x³'],deel=(k,g,i)=>{const st=mac[g];return (i===0||k<0?(k<0?'−':''):'+')+(i&&true?' ':'')+(k===0?'0'+st:(st&&Math.abs(k)===1?'':nl(Math.abs(k)))+st);};
+  let o=tekst(150,100,`x${plus(-p)}`,m,'end')+`<path d="M160 72 V112 M160 72 H${K(n-1)+50}" stroke="var(--ink)" stroke-width="2.5" fill="none"/>`;
+  c.forEach((k,i)=>o+=tekst(K(i),100,deel(k,n-1-i,i),m));
+  for(let i=0;i<n-1;i++)o+=tekst(K(i+1),58,i<klaar?deel(q[i],n-2-i,i):'?',m,'middle','var(--vak)');
+  let y=100;for(let i=0;i<Math.min(klaar,n-1);i++){const h=-q[i]*p;y+=38;o+=tekst(K(i),y,deel(q[i],n-1-i,0),m)+tekst(K(i+1),y,deel(h,n-2-i,1),m)+tekst(K(i)-46,y,'−',m,'middle','#8a5a00')+`<path d="M${K(i)-36} ${y+9} H${K(i+1)+40}" stroke="var(--ink)" stroke-width="2"/>`;y+=36;
+    const laatste=i===n-2;if(!laatste||rest)o+=tekst(K(i+1),y,laatste?nl(q[i+1]):deel(q[i+1],n-2-i,0),m)+(laatste?tekst(K(i+1)-50,y,'rest',17,'end','var(--muted)'):tekst(K(i+2),y,deel(c[i+2],n-3-i,1),m));}
+  return {svg:o,vb:'0 0 560 460',alt:`Staartdeling van ${veelterm(c)} door x${plus(-p)}`};
+}
+const horner=(c,p)=>{const q=[];c.forEach((k,i)=>q.push(i?q[i-1]*p+k:k));return q;};
+function vDelen(){
+  const p=kies([-3,-2,-1,1,2,3]),scheef=Math.random()<.45;
+  const q=scheef?[kies([1,1,2]),nzr(-5,5)]:[1,nzr(-4,4),nzr(-5,5)],rest=scheef?nzr(-6,6):kies([0,0,...[-5,-3,2,4,6]]);
+  const c=[...q,rest].map((k,i)=>k-(i?p*q[i-1]:0)),T=veelterm(c),d=`x${plus(-p)}`,Q=veelterm(q);
+  const steps=[{t:'Eerste term',tussen:true,type:'keuze',hint:`Deel de voorste termen: ${co(c[0],scheef?'x²':'x³')} : x.`,opts:hussel(uniek([{t:co(q[0],scheef?'x':'x²'),ok:true},{t:co(q[0],scheef?'x²':'x³'),f:'Je deelt door x. De macht wordt één lager.'},{t:scheef?nl(q[0]):co(q[0],'x'),f:'De macht gaat maar één omlaag.'}])),uit:`${co(c[0],scheef?'x²':'x³')} : x = ${co(q[0],scheef?'x':'x²')}`},
+    {t:'Het quotiënt',type:'getal',hint:`Vermenigvuldig de eerste term met ${d}, trek af en haal de volgende term erbij. Herhaal dit.`,velden:scheef?[{l:`${co(q[0],'x')} +`,a:q[1]}]:[{l:'x² + … x; het getal voor x',a:q[1]},{l:'het losse getal',a:q[2]}],diag:[[c[1]-p*q[0],'Let op bij het aftrekken: min een min wordt plus.']],diagFn:scheef?undefined:w=>w[0]===c[1]-p?'Let op bij het aftrekken: min een min wordt plus.':'',tip:`Controleer: (${d}) keer het quotiënt, plus de rest, moet ${T} zijn.`,uit:`quotiënt ${Q}`},
+    {t:'De rest',type:'getal',hint:'Wat blijft er over als je de laatste keer aftrekt?',velden:[{l:'rest',a:rest}],diag:[[waarde(c,-p),`Reken na met x = ${nl(p)}, niet met ${nl(-p)}.`]],tip:'Trek de laatste regel af.',uit:rest===0?'De rest is 0. De deling komt precies uit.':`rest ${nl(rest)}`}];
+  if(scheef)steps.push({t:'De scheve asymptoot',type:'keuze',hint:'Voor heel grote x wordt de rest gedeeld door de noemer bijna 0. Wat blijft er dan over?',opts:hussel(uniek([{t:`y = ${Q}`,ok:true},{t:`y = ${co(q[0],'x')}`,f:'Het losse getal van het quotiënt blijft ook over.'},{t:`x = ${nl(p)}`,f:'Dat is de verticale asymptoot.'},{t:`y = ${nl(rest)}`,f:'De rest wordt gedeeld door een steeds groter getal en verdwijnt.'}])),uit:`y = ${Q}`});
+  const f=x=>waarde(c,x)/(x-p),v={x0:-10,x1:10,y0:-20,y1:20};
+  return {tag:'polynomen delen',ask:'Maak een staartdeling, net als bij gewone getallen.',big:`(${T}) : (${d})`,cap:['Staartdeling','Deel de voorste termen, vermenigvuldig terug en trek af.'],
+    scene:fa=>fa>=4?grafiek({v,titel:`y = (${T})/(${d})`,f:[...stukken(f,[p],'g-f',v),{f:x=>waarde(q,x),cls:'g-f2'}],vlijn:[{x:p}],alt:'Grafiek met een scheve asymptoot'}):staart(c,p,fa>=2?9:fa,{rest:fa>=3}),
+    steps,res:`(${T}) : (${d}) = ${Q}${rest?`, rest ${nl(rest)}`:''}`};
+}
+function nzr(a,b){let k;do k=rnd(a,b);while(k===0);return k;}
+
+/* ---------- 10. Reststelling en vergelijkingen (vwo) ---------- */
+function vRest(){
+  if(Math.random()<.4){
+    let c,p;do{c=[1,nzr(-4,4),nzr(-6,6),nzr(-8,8)];p=kies([-3,-2,-1,1,2,3]);}while(waarde(c,p)===waarde(c,-p)||Math.abs(waarde(c,p))>60);const r=waarde(c,p),T=veelterm(c),d=`x${plus(-p)}`;
+    return {tag:'reststelling',ask:'Deze rest kun je vinden zonder staartdeling.',big:`Wat is de rest van (${T}) : (${d})?`,cap:['Reststelling','De rest bij delen door x − p is P(p).'],
+      scene:fa=>({svg:tekst(280,150,`P(x) = ${T}`,24)+tekst(280,220,`delen door ${d}`,24)+(fa>=1?tekst(280,310,`P(${nl(p)}) = ${fa>=2?nl(r):'?'}`,30,'middle','var(--vak)'):tekst(280,310,'P(?) = rest',30,'middle','var(--vak)')),vb:'0 0 560 460',alt:`Reststelling bij ${T}`}),
+      steps:[{t:'Welk getal vul je in?',tussen:true,type:'getal',hint:`Bij welke x is ${d} gelijk aan 0?`,velden:[{l:'x',a:p}],diag:[[-p,`Vul in: ${nl(-p)}${plus(-p)} is niet 0.`]],tip:`Los op: ${d} = 0.`,uit:`${d} = 0 bij x = ${nl(p)}`},
+        {t:'Bereken de rest',type:'getal',hint:`Vul x = ${nl(p)} in bij ${T}.`,velden:[{l:'rest',a:r}],diag:[[waarde(c,-p),`Je vulde ${nl(-p)} in. Dat hoort bij delen door x${plus(p)}.`]],tip:`Reken P(${nl(p)}) uit, macht voor macht.`,uit:`P(${nl(p)}) = ${[[p**3,1],[c[1]*p*p,0],[c[2]*p,0],[c[3],0]].map(([k,e])=>e?nl(k):plus(k)).join('')} = ${nl(r)}`}],res:`rest ${nl(r)}`};}
+  let p,q,r;do{p=kies([-3,-2,-1,1,2,3]);q=nzr(-4,4);r=nzr(-4,4);}while(q===r||p===q||p===r||Math.abs(p*q*r)>24||p+q+r===0);
+  const c=horner2([p,q,r]),T=veelterm(c),Q=horner(c,p).slice(0,3),f=x=>waarde(c,x),top=Math.max(12,...[...Array(81)].map((_,i)=>Math.abs(f(Math.min(p,q,r)+(Math.max(p,q,r)-Math.min(p,q,r))*i/80)))),h=Math.ceil(top/10)*10,v={x0:-6,x1:6,y0:-h,y1:h};
+  return {tag:'derdegraads vergelijking',ask:`Eén oplossing krijg je cadeau: x = ${nl(p)}.`,big:`Los op: ${T} = 0`,cap:['Factor en nulpunt',`P(${nl(p)}) = 0, dus x${plus(-p)} is een factor. Deel hem eruit.`],
+    scene:fa=>fa>=3?grafiek({v,titel:`y = ${T}`,f:[{f}],punten:[p,q,r].map(x=>({x,y:0,t:nl(x),cls:'top'})),alt:'Derdegraads functie met drie nulpunten'}):staart(c,p,fa>=2?9:0,{rest:true}),
+    steps:[{t:'Welke factor hoort erbij?',tussen:true,type:'keuze',hint:`Welke factor is 0 bij x = ${nl(p)}?`,opts:hussel([{t:`x${plus(-p)}`,ok:true},{t:`x${plus(p)}`,f:`Vul x = ${nl(p)} in: ${nl(p)}${plus(p)} is niet 0.`}]),uit:`x${plus(-p)} is een factor, want P(${nl(p)}) = 0.`},
+      {t:`Deel door x${plus(-p)}`,type:'getal',hint:'Maak de staartdeling. De rest moet 0 zijn.',velden:[{l:'x² + … x; het getal voor x',a:Q[1]},{l:'het losse getal',a:Q[2]}],diagFn:w=>w[0]===c[1]-p?'Let op bij het aftrekken: min een min wordt plus.':'',tip:`Het losse getal keer ${nl(-p)} moet ${nl(c[3])} zijn.`,uit:`${T} = (x${plus(-p)})(${veelterm(Q)})`},
+      {t:'De andere twee oplossingen',type:'getal',hint:`Los op: ${veelterm(Q)} = 0. Ontbind in factoren.`,paar:true,velden:[{l:'x =',a:q},{l:'of x =',a:r}],diagFn:w=>w.includes(-q)&&w.includes(-r)?'De tekens kloppen niet. Bij x − 2 hoort de oplossing 2.':'',tip:`Zoek twee getallen met product ${nl(Q[2])} en som ${nl(Q[1])}.`,uit:`${veelterm(Q)} = (x${plus(-q)})(x${plus(-r)}), dus x = ${nl(q)} of x = ${nl(r)}`}],
+    res:`x = ${[p,q,r].sort((m,n)=>m-n).map(nl).join(', ')}`};
+}
+const horner2=([p,q,r])=>[1,-(p+q+r),p*q+p*r+q*r,-p*q*r];
+
+/* ---------- Leerpad ---------- */
+const LEVELS=[
+  {id:1,title:'Domein en bereik',ex:'√(x − 3): domein x ≥ 3',desc:'Bepaal welke x je mag invullen en welke y eruit komen.',maak:vDomein},
+  {id:2,title:'Verschuiven',ex:'f(x − 3) + 2 → 3 naar rechts, 2 omhoog',desc:'Verschuif een grafiek en lees de formule van een verschoven grafiek af.',maak:vVerschuif},
+  {id:3,title:'Rekken en spiegelen',ex:'2f(x) · f(2x) · −f(x)',desc:'Bepaal waar een punt terechtkomt bij rekken en spiegelen.',maak:vRekken},
+  {id:4,title:'Transformaties na elkaar',ex:'eerst + 3, dan × 2: 2x² + 6',desc:'Voer twee stappen uit en geef de nieuwe formule.',maak:vNaElkaar},
+  {id:5,title:'Asymptoten',ex:'2/(x − 3) + 1 → x = 3 en y = 1',desc:'Vind de asymptoten van een gebroken functie.',maak:vAsymptoten},
+  {id:6,title:'Samengestelde functie',ex:'f(g(x)): eerst g, dan f',desc:'Zet twee functies achter elkaar.',maak:vSamen},
+  {id:7,niv:['vwo'],title:'Absolute waarde',ex:'|x − 3| = 2 → x = 1 of x = 5',desc:'Los vergelijkingen en ongelijkheden met absolute waarde op.',maak:vAbsoluut},
+  {id:8,niv:['vwo'],title:'Inverse functie',ex:'2x + 6 → (x − 6)/2',desc:'Spiegel in y = x en geef de formule van de inverse.',maak:vInverse},
+  {id:9,niv:['vwo'],title:'Polynomen delen',ex:'(x² + 5x + 7) : (x + 2)',desc:'Maak een staartdeling met x en vind een scheve asymptoot.',maak:vDelen},
+  {id:10,niv:['vwo'],title:'Reststelling',ex:'P(2) = 0 → x − 2 is een factor',desc:'Vind een rest zonder staartdeling en los derdegraads vergelijkingen op.',maak:vRest},
+  {id:11,niv:['havo'],title:'Alles door elkaar',ex:'welke aanpak past?',desc:'Alle onderdelen door elkaar.',maak:()=>kies([vDomein,vVerschuif,vRekken,vNaElkaar,vAsymptoten,vSamen])()},
+  {id:12,niv:['vwo'],title:'Alles door elkaar',ex:'welke aanpak past?',desc:'Alle onderdelen door elkaar.',maak:()=>kies([vDomein,vVerschuif,vRekken,vNaElkaar,vAsymptoten,vSamen,vAbsoluut,vInverse,vDelen,vRest])()}];
+const startBeeld=()=>grafiek({v:VAK10,titel:'g(x) = 2(x − 3)² − 4',f:[{f:x=>x*x,cls:'g-spook'},{f:x=>2*(x-3)**2-4}],punten:[{x:0,y:0},{x:3,y:-4,t:'(3, −4)',cls:'top',plaats:'onder'}],alt:'De parabool y = x² en een verschoven en gerekte parabool'});
+
+/* ---------- Vrij proberen ---------- */
+let V=Object.assign({k:'kwadraat',a:1,b:1,c:3,d:-2,inv:false},lees('vrij',{}));if(!BASIS[V.k])V.k='kwadraat';
+function renderVrij(){
+  const S=(k,n,lo,hi,st)=>schuif(k,n,lo,hi,st,V[k]);
+  $('#left').innerHTML=`<section class="card">${vrijKop('<p>De stippellijn is de functie f die je kiest. De blauwe lijn is g(x) = a · f(b(x − c)) + d. Met a rek je omhoog, met b opzij, met c schuif je opzij en met d omhoog.</p>','Kies een functie, verschuif hem en rek hem uit.')}
+    <div class="pick"><h3>Kies een functie</h3><span class="seg" role="group" aria-label="Functie f">${Object.entries(BASIS).map(([k,B])=>`<button type="button" data-k="${k}" aria-pressed="${V.k===k}">${B.n}</button>`).join('')}</span></div>
+    ${S('a','a',-3,3,.5)}${S('b','b',-3,3,.5)}${S('c','c',-6,6,1)}${S('d','d',-6,6,1)}
+    <div class="actions"><button type="button" class="chipbtn" id="vinv" aria-pressed="${V.inv}">Spiegel in y = x</button><button type="button" class="chipbtn" id="vnul">Terug naar f</button></div>
+    <p class="formule" id="vform" aria-live="polite"></p><table class="telling"><tbody id="vtab"></tbody></table></section>`;
+  $('#left').querySelectorAll('[data-k]').forEach(b=>b.onclick=()=>{V.k=b.dataset.k;$('#left').querySelectorAll('[data-k]').forEach(x=>x.setAttribute('aria-pressed',String(x.dataset.k===V.k)));vrijBeeld();});
+  $('#left').querySelectorAll('input[type=range]').forEach(s=>s.oninput=()=>{V[s.id.slice(2)]=+s.value;$('#o_'+s.id.slice(2)).textContent=nl(+s.value);vrijBeeld();});
+  $('#vinv').onclick=()=>{V.inv=!V.inv;$('#vinv').setAttribute('aria-pressed',String(V.inv));vrijBeeld();};
+  $('#vnul').onclick=()=>{Object.assign(V,{a:1,b:1,c:0,d:0});renderVrij();$('#vnul').focus();};
+  vrijBeeld();
+}
+// Domein, bereik en asymptoten van g, voor a en b ongelijk aan 0.
+function kenmerken(k,{a,b,c,d}){
+  const op=y=>a>0?`y ${y} ${nl(d)}`:`y ${y.replace('≥','≤').replace('>','<')} ${nl(d)}`;
+  if(k==='wortel')return [b>0?`x ≥ ${nl(c)}`:`x ≤ ${nl(c)}`,op('≥'),'geen'];
+  if(k==='gebroken')return [`alle x behalve ${nl(c)}`,`alle y behalve ${nl(d)}`,`x = ${nl(c)} en y = ${nl(d)}`];
+  if(k==='macht')return ['alle x',op('>'),`y = ${nl(d)}`];
+  if(k==='derde')return ['alle x','alle y','geen'];
+  return ['alle x',op('≥'),'geen'];
+}
+function vrijBeeld(){
+  bewaar('vrij',V);const rw=(a,b)=>`<tr><td>${a}</td><td>${b}</td></tr>`,{k,a,b,c,d}=V,B=BASIS[k];
+  if(!a||!b){const y=a?a*B.f(0)+d:d,ok=Number.isFinite(y);toon(grafiek({v:VAK10,f:[...kromme(k,{},'g-spook'),...(ok?[{f:()=>y}]:[])],alt:'Horizontale lijn'}));
+    $('#vform').textContent=ok?`g(x) = ${nl(y)}`:'g bestaat niet';$('#vtab').innerHTML=rw(a?'b = 0':'a = 0',ok?'overal dezelfde hoogte':'je deelt door 0');caption(ok?'Een horizontale lijn':'Delen door 0',ok?'Van f blijft niets over: elke hoogte is gelijk.':'1/0 bestaat niet. Kies een andere b.');return;}
+  const t={a,b,c,d},g=functie(k,t),[dom,ber,as]=kenmerken(k,t),x1=B.bij[0]/b+c,y1=a*B.bij[1]+d;
+  // het spiegelbeeld in y = x teken je als punten (g(t), t)
+  const beeld=grafiek({v:VAK10,titel:regel(k,t),f:[...kromme(k,{},'g-spook'),...kromme(k,t),...(V.inv?[{f:x=>x,cls:'g-f3'}]:[])],vlijn:k==='gebroken'?[{x:c}]:[],hlijn:['gebroken','macht'].includes(k)?[{y:d}]:[],
+    segment:V.inv?spiegel(g,k==='gebroken'?c:null):[],punten:[{x:B.bij[0],y:B.bij[1]},{x:x1,y:y1,t:pt(r2(x1),r2(y1)),cls:'top'}],alt:`Grafiek van ${regel(k,t)}`});
+  toon(beeld);$('#vform').textContent=regel(k,t);
+  $('#vtab').innerHTML=rw('domein',dom)+rw('bereik',ber)+rw('asymptoten',as)+rw(`punt ${pt(...B.bij)} van f`,`gaat naar ${pt(r2(x1),r2(y1))}`)+(V.inv?rw('inverse',['kwadraat','absoluut'].includes(k)?'geen functie: bij één x horen twee waarden':'wel een functie'):'');
+  caption(regel(k,t),V.inv?'De oranje streepjeslijn is het spiegelbeeld in y = x.':'De stippellijn is f. De blauwe lijn is g.');
+}
+function spiegel(g,gat){const o=[];let v=null;for(let i=0;i<=400;i++){const x=-10+i*.05,y=g(x),ok=Number.isFinite(y)&&Math.abs(y)<12&&!(gat!==null&&Math.abs(x-gat)<.03);if(ok){if(v&&Math.abs(v[1]-y)<6){if(i%4<2)o.push({x1:v[1],y1:v[0],x2:y,y2:x,cls:'g-seg3'});}v=[x,y];}else v=null;}return o;}
+
+/* ---------- Uitleg ---------- */
+const doos=(regels)=>({svg:regels.map(([t,m,k],i)=>tekst(280,120+i*62,t,m||26,'middle',k||'var(--ink)')).join(''),vb:'0 0 560 460',alt:regels.map(r=>r[0]).join('; ')});
+const WALKS=[
+  {n:'Domein en bereik',s:[
+    {id:'domein',t:'Domein: wat mag erin?',p:'Een functie maakt van een getal x een nieuw getal y. Het <b>domein</b> is alles wat je voor x mag invullen. Onder een wortel mag geen negatief getal staan. Bij f(x) = √(x − 3) + 1 moet x − 3 dus 0 of meer zijn: <b>x ≥ 3</b>.',sc:()=>grafiek({v:VAK10,titel:'f(x) = √(x − 3) + 1',f:[{f:x=>Math.sqrt(x-3)+1,van:3}],punten:[{x:3,y:1,t:'(3, 1)',cls:'top'}],xinterval:[{van:3}]})},
+    {id:'bereik',t:'Bereik: wat komt eruit?',p:'Het <b>bereik</b> is alles wat eruit kan komen: alle y-waarden. Een wortel is 0 of meer. Tel er 1 bij op en je krijgt <b>y ≥ 1</b>. Kijk in de grafiek van onder naar boven.',sc:()=>grafiek({v:VAK10,titel:'f(x) = √(x − 3) + 1',f:[{f:x=>Math.sqrt(x-3)+1,van:3}],punten:[{x:3,y:1,cls:'top'}],hlijn:[{y:1,t:'laagste y: 1'}]})},
+    {id:'interval',t:'Intervalnotatie',p:'x ≥ 3 schrijf je ook als <b>[3, →⟩</b>. De rechte haak betekent: 3 doet mee. De schuine haak betekent: het eindpunt doet niet mee. Bij −2 ≤ x &lt; 5 hoort [−2, 5⟩.',sc:()=>grafiek({v:{x0:-6,x1:8,y0:-4,y1:4},titel:'[−2, 5⟩',xinterval:[{van:-2,tot:5,openR:true}]})}]},
+  {n:'Transformaties',s:[
+    {id:'verschuiven',t:'Verschuiven',p:'g(x) = f(x − 3) + 2. Het getal <b>bij x</b> schuift opzij: x − 3 is 3 naar <b>rechts</b>. Het getal <b>erachter</b> schuift omhoog of omlaag: + 2 is 2 omhoog. De top gaat van (0, 0) naar (3, 2).',sc:()=>grafiek({v:VAK10,titel:'g(x) = (x − 3)² + 2',f:[{f:x=>x*x,cls:'g-spook'},{f:x=>(x-3)**2+2}],punten:[{x:0,y:0},{x:3,y:2,t:'(3, 2)',cls:'top'}]})},
+    {id:'rek-hoog',t:'Omhoog rekken: a · f(x)',p:'Bij g(x) = 2 · f(x) wordt elke hoogte 2 keer zo groot. Dat heet <b>vermenigvuldigen ten opzichte van de x-as</b> met 2. Punten op de x-as blijven liggen. Bij −f(x) klapt de grafiek om de x-as.',sc:()=>grafiek({v:VAK10,titel:'g(x) = 2√x',f:[{f:x=>Math.sqrt(x),cls:'g-spook',van:0},{f:x=>2*Math.sqrt(x),van:0}],punten:[{x:4,y:2,t:'(4, 2)',plaats:'onder'},{x:4,y:4,t:'(4, 4)',cls:'top'}]})},
+    {id:'rek-breed',t:'Opzij rekken: f(b · x)',p:'Bij g(x) = f(2x) heb je maar een half zo grote x nodig voor dezelfde hoogte. De grafiek wordt dus <b>smaller</b>: vermenigvuldigen ten opzichte van de y-as met <b>½</b>. Het punt (4, 2) gaat naar (2, 2).',sc:()=>grafiek({v:VAK10,titel:'g(x) = √(2x)',f:[{f:x=>Math.sqrt(x),cls:'g-spook',van:0},{f:x=>Math.sqrt(2*x),van:0}],punten:[{x:4,y:2,t:'(4, 2)',plaats:'onder'},{x:2,y:2,t:'(2, 2)',cls:'top'}]})},
+    {id:'volgorde',t:'De volgorde telt',p:'Begin met f(x) = x². Eerst 3 omhoog, dan keer 2: 2(x² + 3) = <b>2x² + 6</b>. Eerst keer 2, dan 3 omhoog: <b>2x² + 3</b>. Werk dus stap voor stap en pas elke stap toe op de hele formule.',sc:()=>grafiek({v:{x0:-6,x1:6,y0:-2,y1:14},f:[{f:x=>x*x,cls:'g-spook'},{f:x=>2*x*x+6},{f:x=>2*x*x+3,cls:'g-f2'}],punten:[{x:0,y:6,t:'2x² + 6',cls:'top'},{x:0,y:3,t:'2x² + 3',plaats:'onder'}]})}]},
+  {n:'Asymptoten',s:[
+    {id:'verticaal',t:'Verticale asymptoot',p:'Delen door 0 kan niet. Bij f(x) = 2/(x − 3) + 1 is de noemer 0 bij x = 3. Vlak bij 3 deel je door een heel klein getal en wordt de uitkomst heel groot. De lijn <b>x = 3</b> is een <b>verticale asymptoot</b>.',sc:()=>grafiek({v:VAK10,titel:'f(x) = 2/(x − 3) + 1',f:stukken(x=>2/(x-3)+1,[3]),vlijn:[{x:3,t:'x = 3'}]})},
+    {id:'horizontaal',t:'Horizontale asymptoot',p:'Vul een heel grote x in. Dan is 2/(x − 3) bijna 0. Er blijft bijna 1 over: <b>y = 1</b> is de <b>horizontale asymptoot</b>. Bij (6x + 1)/(2x − 5) deel je de getallen voor x: 6 : 2 = 3, dus y = 3.',sc:()=>grafiek({v:VAK10,titel:'f(x) = 2/(x − 3) + 1',f:stukken(x=>2/(x-3)+1,[3]),vlijn:[{x:3,t:'x = 3'}],hlijn:[{y:1,t:'y = 1'}]})}]},
+  {n:'Functies combineren',s:[
+    {id:'samengesteld',t:'Samengestelde functie',p:'Bij <b>f(g(x))</b> gaat x eerst door g. De uitkomst gaat daarna door f. Neem g(x) = 2x + 1 en f(x) = x². Dan is f(g(3)) = f(7) = 49 en f(g(x)) = <b>(2x + 1)²</b>.',sc:()=>machines(['g','f'],['2x + 1','x²'],['3','7','49'],'Eerst g, dan f')},
+    {id:'inverse',t:'Inverse functie',p:'De <b>inverse</b> f⁻¹ maakt f ongedaan. Invoer en uitvoer wisselen. Ligt (1, 8) op f, dan ligt (8, 1) op f⁻¹. De grafiek is het spiegelbeeld in de lijn <b>y = x</b>.',sc:()=>grafiek({v:VAK10,f:[{f:x=>x,cls:'g-spook'},{f:x=>2*x+6,cls:'g-f2'},{f:x=>(x-6)/2}],punten:[{x:1,y:8,t:'(1, 8)'},{x:8,y:1,t:'(8, 1)',cls:'top'}]})},
+    {id:'inverse-formule',t:'De formule van de inverse',p:'Neem y = 2x + 6. Verwissel x en y: x = 2y + 6. Maak y vrij: 2y = x − 6, dus y = (x − 6)/2. De inverse is <b>f⁻¹(x) = (x − 6)/2</b>.',sc:()=>doos([['y = 2x + 6'],['x = 2y + 6',26,'var(--vak)'],['x − 6 = 2y'],['y = (x − 6)/2',28,'var(--vak)']])}]},
+  {n:'Absolute waarde',s:[
+    {id:'knik',t:'De knik',p:'|x| is de afstand van x tot 0: |−4| = 4. In de grafiek klapt alles onder de x-as omhoog. y = |2x − 6| heeft een <b>knik</b> waar 2x − 6 = 0, dus bij x = 3.',sc:()=>grafiek({v:VAK10,titel:'y = |2x − 6|',f:[{f:x=>2*x-6,cls:'g-spook'},{f:x=>Math.abs(2*x-6)}],punten:[{x:3,y:0,t:'knik',plaats:'onder',cls:'top'}]})},
+    {id:'abs-vergelijking',t:'Vergelijkingen',p:'|2x − 6| = 4 geeft <b>twee</b> mogelijkheden: 2x − 6 = 4 of 2x − 6 = −4. Dus x = 5 of x = 1. Bij |2x − 6| &lt; 4 ligt de grafiek onder de lijn y = 4: 1 &lt; x &lt; 5.',sc:()=>grafiek({v:VAK10,titel:'|2x − 6| = 4',f:[{f:x=>Math.abs(2*x-6)},{f:()=>4,cls:'g-f2'}],punten:[{x:1,y:4,t:'x = 1'},{x:5,y:4,t:'x = 5'}]})}]},
+  {n:'Polynomen delen',s:[
+    {id:'staartdeling',t:'Staartdeling met x',p:'Deel x² + 5x + 7 door x + 2. Eerst x² : x = x. Dan x · (x + 2) = x² + 2x eraf: er blijft 3x + 7. Dan 3x : x = 3. Weer aftrekken: rest 1. Het <b>quotiënt</b> is x + 3 en de <b>rest</b> is 1.',sc:()=>staart([1,5,7],-2,9)},
+    {id:'scheef',t:'Scheve asymptoot',p:'(x² + 5x + 7)/(x + 2) is dus x + 3 + 1/(x + 2). Voor heel grote x wordt 1/(x + 2) bijna 0. De grafiek kruipt naar de lijn <b>y = x + 3</b>: een <b>scheve asymptoot</b>.',sc:()=>grafiek({v:VAK10,titel:'y = (x² + 5x + 7)/(x + 2)',f:[...stukken(x=>x+3+1/(x+2),[-2]),{f:x=>x+3,cls:'g-f2'}],vlijn:[{x:-2}]})},
+    {id:'reststelling',t:'Reststelling en factoren',p:'De <b>rest</b> bij delen door x − p is P(p). Is P(p) = 0, dan is x − p een <b>factor</b>. Bij P(x) = x³ − 7x + 6 is P(1) = 0. Deel door x − 1: x² + x − 6 = (x + 3)(x − 2). De oplossingen zijn 1, −3 en 2.',sc:()=>grafiek({v:{x0:-6,x1:6,y0:-15,y1:15},titel:'y = x³ − 7x + 6',f:[{f:x=>x**3-7*x+6}],punten:[-3,1,2].map(x=>({x,y:0,t:nl(x),plaats:x===1?'onder':'',cls:'top'}))})}]},
+  {n:'Veelgemaakte fouten',s:[
+    {id:'fout-teken',t:'Het teken bij x',p:'(x − 3)² schuift naar <b>rechts</b>, ook al staat er een min. De top ligt waar x − 3 = 0, dus bij x = 3.',sc:()=>foutBeeld('(x − 3)²: 3 naar links','x − 3 = 0 bij x = 3\n3 naar rechts')},
+    {id:'fout-rek',t:'Rekken bij x',p:'f(2x) maakt de grafiek <b>smaller</b>, niet breder. De factor ten opzichte van de y-as is ½.',sc:()=>foutBeeld('f(2x): (4, 2) wordt (8, 2)','f(2x): (4, 2) wordt (2, 2)')},
+    {id:'fout-inverse',t:'Inverse is geen breuk',p:'De −1 in f⁻¹ is geen macht. f⁻¹(x) betekent <b>niet</b> 1 gedeeld door f(x).',sc:()=>foutBeeld('f(x) = 2x + 6\nf⁻¹(x) = 1/(2x + 6)','f(x) = 2x + 6\nf⁻¹(x) = (x − 6)/2')}]},
+];
+
+const LAB={id:'functies-en-transformaties',uitlegNiv:{vwo:['inverse','inverse-formule','knik','abs-vergelijking','staartdeling','scheef','reststelling','fout-inverse']},NIVEAUS:[['havo','havo'],['vwo','vwo']],titel:'Functies en transformaties',LEVELS,startBeeld,startCap:'Functies en transformaties',WALKS,HULP,renderVrij,
+  leerpadNoot:'De top van een parabool oefen je bij <a href="parabolenlab.html">Parabolen</a>, haakjes en breuken met letters bij <a href="herleidlab.html">Herleiden</a>.',
+  uitlegInfo:['Wat is een transformatie?','Een transformatie verandert een grafiek: verschuiven, rekken of spiegelen. Aan de formule zie je wat er gebeurt.'],
+  doelen:['Je kunt het domein en het bereik van een functie bepalen.','Je kunt een grafiek verschuiven en de formule daarbij geven.','Je kunt een grafiek rekken en spiegelen ten opzichte van de x-as en de y-as.','Je kunt transformaties na elkaar uitvoeren, in de goede volgorde.','Je kunt de asymptoten van een gebroken functie bepalen.','Je kunt twee functies samenstellen tot f(g(x)).','vwo: je kunt vergelijkingen en ongelijkheden met absolute waarde oplossen.','vwo: je kunt de inverse van een functie tekenen en de formule opstellen.','vwo: je kunt polynomen delen en een scheve asymptoot vinden.','vwo: je kunt met de reststelling een factor vinden en een derdegraads vergelijking oplossen.'],
+  opRij:`<table><thead><tr><th>formule</th><th>wat gebeurt er?</th><th>(x, y) wordt</th></tr></thead><tbody>
+    <tr><td>f(x − c) + d</td><td>c naar rechts, d omhoog</td><td>(x + c, y + d)</td></tr>
+    <tr><td>a · f(x)</td><td>keer a ten opzichte van de x-as</td><td>(x, a · y)</td></tr>
+    <tr><td>f(b · x)</td><td>keer 1/b ten opzichte van de y-as</td><td>(x : b, y)</td></tr>
+    <tr><td>−f(x)</td><td>spiegelen in de x-as</td><td>(x, −y)</td></tr>
+    <tr><td>f(−x)</td><td>spiegelen in de y-as</td><td>(−x, y)</td></tr>
+    <tr><td>f⁻¹(x) (vwo)</td><td>spiegelen in y = x</td><td>(y, x)</td></tr></tbody></table>
+    <p class="hand">Noemer 0 (en teller niet): verticale asymptoot. Teller 0 (en noemer niet): snijpunt met de x-as. Heel grote x: horizontale of scheve asymptoot.</p>`};
+start();
+</script>
+</body>
+</html>

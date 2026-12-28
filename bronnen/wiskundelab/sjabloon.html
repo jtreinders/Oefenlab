@@ -11,6 +11,7 @@
 <link rel="stylesheet" href="../gedeeld/lab.css">
 <link rel="icon" href="data:,">
 <script src="../gedeeld/onderwijsvisie.js" defer></script>
+<script src="../gedeeld/niveau.js"></script>
 <script src="../gedeeld/grafiek.js"></script>{{HULPSCRIPT}}
 <style>
 /* Alleen opmaak die bij de wiskundelabs hoort. De rest staat in gedeeld/lab.css. */
@@ -35,7 +36,6 @@
 @media (max-width:880px){body.vraag-actief .stage{height:280px}}
 {{CSS}}
 .vtabel{border-collapse:collapse;margin:.6em 0 0;font-variant-numeric:tabular-nums;width:100%;max-width:30em;table-layout:fixed}.vtabel th,.vtabel td{border:1px solid var(--line);padding:.25em .1em;text-align:center}.vtabel th{background:var(--wash)}
-.niv-keuze{display:flex;align-items:center;gap:.6em;flex-wrap:wrap;margin:0 0 .6em}
 </style>
 </head>
 <body data-vak="wiskunde">
@@ -43,6 +43,7 @@
   <header class="top">
     <div style="min-width:0"><h1 class="logo">{{TITEL}} <small>{{ONDERTITEL}}</small></h1><oefenlab-visie></oefenlab-visie></div>
     <span class="score" id="score" aria-live="polite"></span>
+    <div class="nivwrap" hidden><span id="niv-lbl">Niveau</span> <div class="seg" id="niv" role="group" aria-labelledby="niv-lbl"></div></div>
     <nav class="tabs" role="tablist" aria-label="Werkvorm">
       <button type="button" role="tab" data-tab="vrij" aria-selected="true">Vrij proberen</button>
       <button type="button" role="tab" data-tab="uitleg" aria-selected="false">Uitleg</button>

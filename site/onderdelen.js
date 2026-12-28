@@ -1680,7 +1680,7 @@ window.ONDERDELEN = [
     titel: "Vlakke figuren",
     schooltype: "vmbo", bouw: "onderbouw",
     soort: "Leerpad",
-    tekst: "Namen van figuren, hoeken in driehoeken en vierhoeken, en driehoeken tekenen.", zoektekst: "Zes onderdelen en een herhaling: namen van figuren, hoeken in driehoeken en vierhoeken, driehoeken tekenen, parallellogram, ruit, vlieger en trapezium.",
+    tekst: "Namen van figuren, hoeken in driehoeken en vierhoeken, en driehoeken tekenen.", zoektekst: "Zes onderdelen en een herhaling: namen van figuren, hoeken in driehoeken en vierhoeken, driehoeken tekenen, parallellogram, ruit, vlieger en trapezium. Ook overstaande hoeken, gestrekte hoek, F-hoeken en Z-hoeken bij evenwijdige lijnen.",
     plaatje: "img/vlakke-figuren.jpg",
     bestand: "wiskunde/vlakke-figuren/index.html"
   },
@@ -1694,11 +1694,20 @@ window.ONDERDELEN = [
     bestand: "wiskunde/construeren/"
   },
   {
+    vak: "wiskunde", onderwerp: "figuren",
+    titel: "Symmetrie en verplaatsen",
+    schooltype: "beide", bouw: "onderbouw", kwaliteitsstatus: "ontwikkeling",
+    soort: "Lab",
+    tekst: "Spiegel, verschuif en draai figuren. Zoek symmetrieassen en ontdek welke tegels de vloer vullen.", zoektekst: "Spiegel, verschuif en draai figuren op een rooster. Zoek symmetrieassen en de kleinste draaihoek. Spiegelas, schuine spiegelas, lijnsymmetrie, draaisymmetrie, puntsymmetrie, schuifsymmetrie, spiegelen in een punt, rotatie, translatie, transformaties, congruent, patronen, vlakvulling, tegels, beeld en origineel.",
+    plaatje: "img/symmetrie-en-verplaatsen.jpg",
+    bestand: "wiskunde/symmetrie-en-verplaatsen.html"
+  },
+  {
     vak: "wiskunde", onderwerp: "oppervlakte",
     titel: "Oppervlakte",
     schooltype: "beide", bouw: "onderbouw",
     soort: "Lab",
-    tekst: "Bereken de oppervlakte van vlakke figuren en reken aan prisma, piramide, kegel en bol.", zoektekst: "Bereken de oppervlakte van vlakke figuren, van rechthoek en driehoek tot trapezium, ruit, vlieger en cirkel. Reken ook aan prisma, piramide, cilinder, kegel en bol.",
+    tekst: "Bereken de oppervlakte van vlakke figuren en reken aan prisma, piramide, kegel en bol.", zoektekst: "Bereken de oppervlakte van vlakke figuren, van rechthoek en driehoek tot trapezium, ruit, vlieger en cirkel. Bereken ook de cirkelboog en cirkelsector. Reken aan prisma, piramide, cilinder, kegel en bol.",
     plaatje: "img/oppervlaktelab.jpg",
     bestand: "wiskunde/oppervlaktelab.html"
   },
@@ -1714,7 +1723,7 @@ window.ONDERDELEN = [
   {
     vak: "wiskunde", onderwerp: "functies",
     titel: "Parabolen",
-    schooltype: "havo/vwo", bouw: "onderbouw",
+    schooltype: "beide", bouw: "beide",
     soort: "Lab",
     tekst: "Bereken functiewaarden en de top, lees nulpunten af en schets de grafiek van een parabool.", zoektekst: "Werk met kwadratische functies: bereken functiewaarden en de top, lees nulpunten af en schets de grafiek. Stel zelf formules van parabolen op.",
     plaatje: "img/parabolenlab.jpg",
@@ -1723,9 +1732,9 @@ window.ONDERDELEN = [
   {
     vak: "wiskunde", onderwerp: "functies",
     titel: "Periodieke functies en machten",
-    schooltype: "havo/vwo", bouw: "onderbouw",
+    schooltype: "beide", bouw: "beide",
     soort: "Lab",
-    tekst: "Lees periode, evenwichtsstand en amplitude af en werk met machtsfuncties.", zoektekst: "Lees periode, evenwichtsstand en amplitude af, herken machtsfuncties met hun top of symmetriepunt en los vergelijkingen als x⁴ = 81 op.",
+    tekst: "Lees periode, evenwichtsstand en amplitude af en werk met machtsfuncties.", zoektekst: "Lees periode, evenwichtsstand en amplitude af, herken machtsfuncties met hun top of symmetriepunt en los vergelijkingen als x⁴ = 81 op. Ook het wortelverband en de wortelvergelijking.",
     plaatje: "img/verbandenlab.jpg",
     bestand: "wiskunde/verbandenlab.html"
   },
@@ -1768,7 +1777,7 @@ window.ONDERDELEN = [
   {
     vak: "wiskunde", onderwerp: "driehoeken",
     titel: "Gelijkvormigheid",
-    schooltype: "havo/vwo", bouw: "onderbouw",
+    schooltype: "beide", bouw: "beide",
     soort: "Lab",
     tekst: "Reken met de vergrotingsfactor en bereken zijden in zandloper- en snavelfiguren.", zoektekst: "Reken met de vergrotingsfactor en de verhoudingstabel, herken F- en Z-hoeken en bereken zijden in zandloper- en snavelfiguren.",
     plaatje: "img/gelijkvormigheidslab.jpg",
@@ -1777,7 +1786,7 @@ window.ONDERDELEN = [
   {
     vak: "wiskunde", onderwerp: "functies",
     titel: "Lijnen en stelsels",
-    schooltype: "havo/vwo", bouw: "onderbouw",
+    schooltype: "beide", bouw: "beide",
     soort: "Lab",
     tekst: "Stel de formule van een lijn op, bereken snijpunten en los stelsels van vergelijkingen op.", zoektekst: "Werk met lineaire functies: stel de formule van een lijn op, bereken snijpunten, zet px + qy = r om en los stelsels van twee vergelijkingen op.",
     plaatje: "img/lijnenlab.jpg",
@@ -1786,16 +1795,52 @@ window.ONDERDELEN = [
   {
     vak: "wiskunde", onderwerp: "functies",
     titel: "Groei",
-    schooltype: "havo/vwo", bouw: "onderbouw",
+    schooltype: "beide", bouw: "beide",
     soort: "Lab",
     tekst: "Werk met groeifactoren en procenten en herken lineaire en exponentiële groei.", zoektekst: "Werk met groeifactoren en procenten, stel formules voor exponentiële groei op en herken lineaire en exponentiële groei in een tabel.",
     plaatje: "img/groeilab.jpg",
     bestand: "wiskunde/groeilab.html"
   },
   {
+    vak: "wiskunde", onderwerp: "functies",
+    titel: "Differentiëren",
+    schooltype: "havo/vwo", bouw: "bovenbouw", hogeronderwijs: true, kwaliteitsstatus: "ontwikkeling",
+    soort: "Lab",
+    tekst: "Maak van een snijlijn een raaklijn. Oefen de rekenregels en vind toppen met de afgeleide.", zoektekst: "Bepaal de helling van een grafiek met de afgeleide. Differentiëren, afgeleide, differentiequotiënt, differentiaalquotiënt, limiet, gemiddelde helling, snijlijn, raaklijn, hellinggrafiek, machtsregel, somregel, productregel, quotiëntregel, kettingregel, sin, cos, e-macht, ln, toppen, maximum, minimum, buigpunt, tweede afgeleide, optimaliseren, extremen, Newton-Raphson, parameterkromme, impliciet differentiëren, logaritmisch differentiëren, wiskunde B, analyse, calculus.",
+    plaatje: "img/differentieren.jpg",
+    bestand: "wiskunde/differentieren.html"
+  },
+  {
+    vak: "wiskunde", onderwerp: "functies",
+    titel: "Functies en transformaties",
+    schooltype: "havo/vwo", bouw: "bovenbouw", kwaliteitsstatus: "ontwikkeling",
+    soort: "Lab",
+    tekst: "Verschuif, rek en spiegel grafieken. Vind domein, bereik en asymptoten.", zoektekst: "Verschuif, rek en spiegel grafieken met a, b, c en d. Bepaal domein en bereik, vind asymptoten en reken met samengestelde functies. Voor vwo ook absolute waarde, inverse functie, scheve asymptoot, perforatie, staartdeling, polynomen delen, reststelling en factorstelling. Transformaties, translatie, vermenigvuldigen ten opzichte van de x-as en de y-as, gebroken functie, wortelfunctie, modulus, intervalnotatie, veelterm.",
+    plaatje: "img/functies-en-transformaties.jpg",
+    bestand: "wiskunde/functies-en-transformaties.html"
+  },
+  {
+    vak: "wiskunde", onderwerp: "functies",
+    titel: "Goniometrische functies",
+    schooltype: "havo/vwo", bouw: "bovenbouw", kwaliteitsstatus: "ontwikkeling",
+    soort: "Lab",
+    tekst: "Reken met radialen, sleep over de eenheidscirkel en lees en maak sinusgrafieken.", zoektekst: "goniometrische functies radialen graden booglengte eenheidscirkel sinus cosinus tangens exacte waarden evenwichtsstand amplitude periode beginpunt sinusgrafiek sinusoïde formule opstellen goniometrische vergelijkingen somformules verdubbelingsformules trillingen optellen fasehoek havo vwo wiskunde B",
+    plaatje: "img/goniometrische-functies.jpg",
+    bestand: "wiskunde/goniometrische-functies.html"
+  },
+  {
+    vak: "wiskunde", onderwerp: "functies",
+    titel: "Logaritmen en het getal e",
+    schooltype: "havo/vwo", bouw: "bovenbouw", kwaliteitsstatus: "ontwikkeling",
+    soort: "Lab",
+    tekst: "Zoek de exponent met een logaritme. Los vergelijkingen op en ontdek de log-schaal en het getal e.", zoektekst: "Leer wat een logaritme is en los exponentiële vergelijkingen op. Logaritme, log, grondtal, exponent, rekenregels voor logaritmen, logaritmische vergelijking, exponentiële vergelijking, inverse functie, spiegelbeeld in y = x, asymptoot, verdubbelingstijd, halveringstijd, logaritmische schaal, pH, decibel, getal e, natuurlijke logaritme, ln, enkellogaritmisch en dubbellogaritmisch papier, machtsverband.",
+    plaatje: "img/logaritmen.jpg",
+    bestand: "wiskunde/logaritmen.html"
+  },
+  {
     vak: "wiskunde", onderwerp: "vergelijkingen",
     titel: "Ongelijkheden",
-    schooltype: "havo/vwo", bouw: "onderbouw",
+    schooltype: "beide", bouw: "beide",
     soort: "Lab",
     tekst: "Los lineaire en kwadratische ongelijkheden op en gebruik de intervalnotatie.", zoektekst: "Los lineaire en kwadratische ongelijkheden op, gebruik de intervalnotatie en lees oplossingen af bij grafieken.",
     plaatje: "img/ongelijkhedenlab.jpg",
@@ -1804,7 +1849,7 @@ window.ONDERDELEN = [
   {
     vak: "wiskunde", onderwerp: "vergelijkingen",
     titel: "Herleiden",
-    schooltype: "havo/vwo", bouw: "onderbouw",
+    schooltype: "beide", bouw: "beide",
     soort: "Lab",
     tekst: "Werk haakjes weg, gebruik merkwaardige producten en vereenvoudig breuken en wortels.", zoektekst: "Werk haakjes weg, gebruik de merkwaardige producten, vereenvoudig breuken met letters en wortels en los gebroken vergelijkingen en wortelvergelijkingen op.",
     plaatje: "img/herleidlab.jpg",
@@ -1815,14 +1860,14 @@ window.ONDERDELEN = [
     titel: "Rekenen met letters",
     schooltype: "havo/vwo", bouw: "onderbouw",
     soort: "Lab",
-    tekst: "Neem termen samen, werk haakjes weg en reken met machten en breuken met letters.", zoektekst: "Neem gelijksoortige termen samen, vermenigvuldig termen, werk haakjes weg en reken met machten, breuken met letters en de wetenschappelijke notatie.",
+    tekst: "Neem termen samen, werk haakjes weg en reken met machten en breuken met letters.", zoektekst: "Neem gelijksoortige termen samen, vermenigvuldig termen, werk haakjes weg en reken met machten, breuken met letters en de wetenschappelijke notatie. Ook machten delen, exponent 0, negatieve exponenten en een letter vrijmaken in een formule.",
     plaatje: "img/letterslab.jpg",
     bestand: "wiskunde/letterslab.html"
   },
   {
     vak: "wiskunde", onderwerp: "driehoeken",
     titel: "Sinus, cosinus, tangens",
-    schooltype: "havo/vwo", bouw: "onderbouw",
+    schooltype: "beide", bouw: "beide",
     soort: "Lab",
     tekst: "Benoem de zijden bij een hoek en bereken zijden en hoeken met tangens, sinus en cosinus.", zoektekst: "Benoem de zijden bij een hoek, reken met hellingen en bereken zijden en hoeken met tangens, sinus en cosinus.",
     plaatje: "img/goniometrielab.jpg",
@@ -1833,7 +1878,7 @@ window.ONDERDELEN = [
     titel: "Ruimtefiguren",
     schooltype: "beide", bouw: "beide",
     soort: "Lab",
-    tekst: "Herken ruimtefiguren, controleer uitslagen en kies het juiste aanzicht.", zoektekst: "Herken ruimtefiguren, controleer uitslagen van een kubus en kies het juiste aanzicht. Werk met perspectief, diagonaalvlakken, coördinaten in de ruimte en hoogtelijnen.",
+    tekst: "Herken ruimtefiguren, controleer uitslagen en kies het juiste aanzicht.", zoektekst: "Teken een balk, kubus en piramide op roosterpapier. Herken uitslagen van kubus, balk, prisma, piramide, cilinder en kegel, en kies het juiste aanzicht. Bereken doorsneden op ware grootte, diagonaalvlakken en inhoud. Werk met perspectief, coördinaten in de ruimte, hoogtelijnen en het profiel van een landschap.",
     plaatje: "img/ruimtelab.jpg",
     bestand: "wiskunde/ruimtelab.html"
   },
@@ -1842,7 +1887,7 @@ window.ONDERDELEN = [
     titel: "Afronden en omrekenen",
     schooltype: "beide", bouw: "beide",
     soort: "Lab",
-    tekst: "Rond af, gebruik de wetenschappelijke notatie en reken eenheden om met de trap.", zoektekst: "Rond af, werk met grote getallen en de wetenschappelijke notatie, en reken eenheden om met de trap. Ook tijd, snelheid en vuistregels.",
+    tekst: "Rond af, gebruik de wetenschappelijke notatie en reken eenheden om met de trap.", zoektekst: "Rond af, werk met grote getallen en de wetenschappelijke notatie, en reken eenheden om met de trap. Ook tijd, snelheid en vuistregels. Reken met digitale opslag: kB, MB, GB, TB, MiB, bit, byte, Mbit/s en downloadsnelheid.",
     plaatje: "img/eenhedenlab.jpg",
     bestand: "wiskunde/eenhedenlab.html"
   },
@@ -1869,7 +1914,7 @@ window.ONDERDELEN = [
     titel: "Statistiek",
     schooltype: "beide", bouw: "onderbouw",
     soort: "Lab",
-    tekst: "Lees diagrammen af en teken ze zelf. Bereken het gemiddelde, de mediaan en de modus.", zoektekst: "Lees diagrammen af en teken ze zelf: staafdiagram, histogram, lijndiagram en cirkeldiagram. Bereken het gemiddelde, de mediaan en de modus.",
+    tekst: "Lees diagrammen af en teken ze zelf. Bereken het gemiddelde, de mediaan en de modus.", zoektekst: "Lees diagrammen af en teken ze zelf: staafdiagram, histogram, lijndiagram en cirkeldiagram. Bereken het gemiddelde, de mediaan en de modus. Maak zelf een steelbladdiagram.",
     plaatje: "img/statistieklab.jpg",
     bestand: "wiskunde/statistieklab.html"
   },

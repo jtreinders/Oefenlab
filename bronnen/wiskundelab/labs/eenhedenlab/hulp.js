@@ -1,4 +1,4 @@
-/* Afronden en omrekenen — hulpteksten bij de uitlegstappen (uitrol #2276, regels in LABSTIJL.md §7a), met acht animaties.
+/* Afronden en omrekenen — hulpteksten bij de uitlegstappen (uitrol #2276, regels in LABSTIJL.md §7a), met elf animaties.
    Sleutel = de vaste stap-ID uit WALKS in lab.js. `geen` = waarom een stap geen knop heeft. De knoppen komen uit gedeeld/uitleghulp.js,
    de tekenhulp uit site/wiskunde/uitlegbeeld.js ("scripts" in meta.json). Getest in bronnen/tests/uitleghulp-ronde-12.test.mjs */
 const EENHEIDANIM=(()=>{
@@ -65,6 +65,33 @@ const EENHEIDANIM=(()=>{
     ['Verdeel de meters eerlijk over de seconden: 10 800 : 3600 = 3. Elke seconde 3 m.',{t:4}],
     ['Keer 1000 en dan delen door 3600 is hetzelfde als in één keer delen door 3,6. En 10,8 : 3,6 = 3.',{t:4}]],
   teken:s=>{const x=m=>34+24*m,Y=104;return L(24,Y,340,Y,{d:3})+rij(5,k=>L(x(3*k),Y-6,x(3*k),Y+6)+T(x(3*k),Y+26,`${3*k} m`,{m:14})+(s.t>=k-.02?T(x(3*k),Y+46,`${k} s`,{m:14,k:ROOD}):''))+rij(4,k=>{const d=klem(s.t-k);return d>0?L(x(3*k),Y,x(3*(k+d)),Y,{k:k%2?'#f4b03c':'#7795e8',d:7}):'';})+mens(x(3*s.t),Y-8,2)+T(180,32,s.t>3.9?'3 m per seconde':'10 800 m in 3600 s',{m:18,k:VAK});}}));
+
+  /* Acht lampjes (bits) vormen samen één byte. 01000001 is de letter A. */
+  uit.letter={bits:'01000001',code:65};
+  zet('ee-lampjes',maak({naam:'Acht lampjes gaan aan of uit en vormen samen de letter A',hoog:176,scenes:[
+    ['Een computer werkt met schakelaars: aan of uit. Eén schakelaar is één bit: een 1 of een 0.',{n:1,a:0}],
+    ['Zet er acht naast elkaar. Dat is één byte. Met dit rijtje bedoelt de computer de letter A.',{n:8,a:1}],
+    ['Een berichtje van 1000 letters is dus 1000 bytes. Dat is 1 kB, of 8000 bits.',{n:8,a:1}]],
+  teken:(s,i)=>rij(8,k=>{const x=40+40*k,b=uit.letter.bits[i?k:1],o=klem(s.n-k);return o>0?C(x,62,15*o,{k:b==='1'?2:0,d:2.5})+(o>.9?T(x,100,b,{m:20}):''):'';})+(i?L(25,112,335,112,{k:VAK,d:3})+T(180,34,'8 bits = 1 byte',{m:18,k:VAK}):T(100,68,'aan = 1',{m:18,a:'start'}))+(i?T(180,146,i===1?'de letter A':'1000 letters = 1000 bytes = 1 kB',{m:18}):'')}));
+
+  /* Een schijf van 500 GB is 465,7 GiB: evenveel bytes, grotere bakjes. */
+  const SCH=uit.schijf={gb:500,gib:500e9/1024**3};
+  zet('ee-schijf',maak({naam:'Dezelfde schijf gevuld met bakjes van 50 GB en daaronder met grotere bakjes van 50 GiB',hoog:190,scenes:[
+    ['Je koopt een schijf. Op de doos staat 500 GB. Verdeel hem in bakjes van 50 GB: er passen er precies 10 in.',{n:0}],
+    ['Je computer gebruikt bakjes van 50 GiB. Die zijn iets groter. Er passen er maar ruim 9 in.',{n:10}],
+    ['De computer laat dus ongeveer 466 zien. Er is niets weg: het zijn evenveel bytes.',{n:10}]],
+  teken:s=>{const W=300,g=W/10*500/SCH.gib;return T(30,28,'op de doos',{m:16,a:'start'})+rij(10,k=>R(30+30*k,36,30,34,{k:1}))+T(330,28,'500 GB',{m:18,a:'end',k:VAK})+(s.n>.05?T(30,108,'op de computer',{m:16,a:'start'})+rij(10,k=>s.n>k?R(30+g*k,116,Math.min(g,330-30-g*k),34,{k:2}):'')+(s.n>9.9?T(330,108,'466 GiB',{m:18,a:'end',k:ROOD}):''):'')+T(180,178,'dezelfde schijf, evenveel bytes',{m:15});}}));
+
+  /* Bits stromen door een buis. Bij elke 8 is er een doosje (byte) vol. */
+  uit.buis={mbit:16,mb:2};
+  zet('ee-buis',maak({naam:'Zestien megabit komt uit een buis en vult twee dozen van één megabyte',hoog:196,scenes:[
+    ['Je internet haalt 16 Mbit per seconde. In één seconde komen er 16 van deze balletjes binnen.',{n:0}],
+    ['Acht balletjes vullen samen één doos. Een volle doos is 1 megabyte (MB).',{n:8}],
+    ['Zestien balletjes geven twee volle dozen. Dus 16 Mbit per seconde is 2 MB per seconde: 16 : 8 = 2.',{n:16}]],
+  teken:s=>{let o=R(10,30,340,34,{k:'grijs'})+T(180,20,'16 Mbit',{m:16,k:VAK});
+    o+=[0,1].map(d=>R(60+130*d,96,110,58,{k:s.n>8*d+7.9?'licht':0,d:3})).join('');
+    for(let k=0;k<16;k++){const v=klem(s.n-k),d=Math.floor(k/8),q=k%8,x0=22+k*21,y0=47,x1=75+130*d+27*(q%4),y1=q<4?139:113,x=x0+(x1-x0)*v,y=y0+(y1-y0)*v;o+=C(x,y,8,{k:d?2:1,d:1.8});}
+    return o+[0,1].map(d=>s.n>8*d+7.9?T(115+130*d,180,'1 MB',{m:18,k:ROOD}):'').join('');}}));
   return uit;
 })();
 /* Wie tijdens "Speel alles af" de hulp opent, wil lezen: het afspelen stopt. */
@@ -89,6 +116,15 @@ const HULP={
   'fout-tijd':{
     snap:`<p>0,3 uur is geen 30 minuten. 0,3 is een <b>deel van een uur</b>, en een uur heeft 60 minuten.</p><div data-uh-anim="ee-klok"></div><p class="uh-som">0,3 × 60 = 18 minuten</p>`},
   'fout-snelheid':{geen:'fout en goed staan naast elkaar; waar 3,6 vandaan komt, staat bij Tijd en snelheid'},
+  'opslag-trap':{
+    snap:`<p>Wat is een <b>byte</b> eigenlijk? Eén byte is ongeveer één letter in een berichtje.</p><div data-uh-anim="ee-lampjes"></div><p>Een foto heeft miljoenen bytes nodig. Daarom gebruik je daar MB.</p>`},
+  'opslag-1024':{
+    snap:`<p>Je koopt een schijf van 500 GB, maar je computer laat ongeveer <b>466</b> zien. Ben je opgelicht? Nee.</p><div data-uh-anim="ee-schijf"></div><p>GB en GiB zijn twee verschillende bakjes voor dezelfde bytes.</p>`,
+    meer:`<p>Waarom <b>1024</b>? Een computer telt met aan en uit. Elke extra schakelaar verdubbelt het aantal mogelijkheden: 2, 4, 8, 16, … Na tien keer verdubbelen kom je op 2¹⁰ = 1024. Dat ligt vlak bij 1000.</p>`,
+    voorkennis:[{naar:'../rekenen/machten-wortels.html',tekst:'Machten en wortels',waarom:'Daar zie je wat 2¹⁰ betekent.'}]},
+  'opslag-bits':{
+    snap:`<p>Bij een download horen <b>twee</b> woorden die op elkaar lijken: bit en byte. Een byte is een doos met 8 bits.</p><div data-uh-anim="ee-buis"></div><p>Let op de letter: kleine b of bit is bits, grote B is bytes.</p>`},
+  'fout-bits':{geen:'fout en goed staan naast elkaar; het beeld van de 8 bits staat bij Bits en bytes'},
   vervolg:[
     {naar:'oppervlaktelab.html',tekst:'Oppervlakte',waarom:'Daar gebruik je m² en cm² bij echte figuren.'},
     {naar:'../rekenen/snelheid-prijs.html',tekst:'Snelheid en prijs',waarom:'Daar oefen je verder met km/u en m/s.'}]

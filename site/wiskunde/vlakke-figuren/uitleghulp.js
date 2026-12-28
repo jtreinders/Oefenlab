@@ -1,5 +1,5 @@
-/* Hulpteksten bij Uitleg van Vlakke figuren (gedeeld/uitleghulp.js, regels: LABSTIJL.md §7a), met veertien animaties (../uitlegbeeld.js).
-   Bron: bronnen/vlakke-figuren/uitleghulp.js; build_vf.py zet hem in site/wiskunde/vlakke-figuren/. Eén bestand voor alle zeven pagina's.
+/* Hulpteksten bij Uitleg van Vlakke figuren (gedeeld/uitleghulp.js, regels: LABSTIJL.md §7a), met animaties (../uitlegbeeld.js).
+   Bron: bronnen/vlakke-figuren/uitleghulp.js; build_vf.py zet hem in site/wiskunde/vlakke-figuren/. Eén bestand voor alle acht pagina's.
    Stap-ID's: data-hulp="vf-…" in de uitlegteksten van build_vf.py, en de ID's van de stappen in vf1.js t/m vf4.js.
    Getest in bronnen/tests/uitleghulp-wiskunde.test.mjs */
 (function () {
@@ -136,6 +136,36 @@
     ['Elke driehoek is 180°. Samen: 7 × 180 = 1260°.', {}]],
   teken: (_, i, u) => { const P = NEGEN, n = i < 2 ? 0 : i === 2 ? Math.floor(7 * u + 1e-9) : 7; return V(P, { k: 'licht', d: 3 }) + rij(n, j => V([P[0], P[j + 1], P[j + 2]], { k: j % 2 ? 'licht' : 1 }) + T((P[0][0] + P[j + 1][0] + P[j + 2][0]) / 3 + (P[j + 1][0] + P[j + 2][0] - 360) / 9, (P[0][1] + P[j + 1][1] + P[j + 2][1]) / 3 - 2, j + 1, { m: 15 })) + (i ? L(...P[0], ...P[1], { k: '#c2410c', d: 6 }) + L(...P[0], ...P[8], { k: '#c2410c', d: 6 }) : '') + C(...P[0], 8, { k: 2 }) + (i === 3 ? T(180, 236, '7 × 180° = 1260°') : ''); } }));
 
+  /* ---------- hoeken bij lijnen ---------- */
+  /* Schaar: de twee overstaande hoeken zijn altijd gelijk. */
+  zet('vf-schaar', maak({ naam: 'Een schaar gaat open en dicht; de hoek links en de hoek rechts van het draaipunt zijn steeds even groot', hoog: 210, scenes: [
+    ['Kijk naar een schaar. De hoek bij de bladen is 30°. De hoek bij de handvatten ook.', { h: 30 }],
+    ['Doe de schaar verder open: aan beide kanten 70°. Het zijn twee rechte stukken om één draaipunt.', { h: 70 }],
+    ['Bijna dicht: aan beide kanten 16°. Overstaande hoeken blijven even groot.', { h: 16 }]],
+  teken: s => { const X = 180, Y = 100, u = s.h / 2, w = Math.round(s.h), oog = h => { const p = pk(X, Y, 118, h); return C(...p, 15, { k: 'licht', d: 4 }); };
+    return punt(X, Y, 54, -u, u, { k: 1, r: false }) + punt(X, Y, 54, 180 - u, 180 + u, { k: 1, r: false }) + L(...pk(X, Y, 140, u), ...pk(X, Y, 104, 180 + u), { d: 6 }) + L(...pk(X, Y, 140, -u), ...pk(X, Y, 104, 180 - u), { d: 6 }) + oog(180 + u) + oog(180 - u) + C(X, Y, 5, { k: 2 }) + T(X + 78, Y + 6, w + '°', { m: 17 }) + T(X - 78, Y + 6, w + '°', { m: 17 }) + T(X, 204, 'links ' + w + '°, rechts ' + w + '°'); } }));
+
+  /* F: de hoek schuift langs de snijlijn. Z: de hoek draait een halve slag om het midden M. */
+  const FZ = { h: 60, A: [180 + 100 / Math.sqrt(3) / 2 * 1.1, 45], B: [180 - 100 / Math.sqrt(3) / 2 * 1.1, 155] };
+  globalThis.VF_FZ = FZ;
+  const fzLijnen = () => L(20, FZ.A[1], 340, FZ.A[1], { d: 3 }) + L(20, FZ.B[1], 340, FZ.B[1], { d: 3 }) + L(...pk(...FZ.A, 40, 60), ...pk(...FZ.B, 40, 240), { d: 3 }) + [FZ.A[1], FZ.B[1]].map(y => lijnpad([[300, y - 7], [310, y], [300, y + 7]], { d: 3 })).join('');
+  zet('vf-fschuif', maak({ naam: 'Een hoek van 60 graden schuift langs de snijlijn van de bovenste naar de onderste evenwijdige lijn en past daar precies', hoog: 200, scenes: [
+    ['Knip de hoek van 60° bij de bovenste lijn uit, in gedachten.', { u: 0 }],
+    ['Schuif hem langs de snijlijn naar beneden. Je draait hem niet.', { u: .5 }],
+    ['Hij past precies bij de onderste lijn. Daarom zijn F-hoeken even groot.', { u: 1 }]],
+  teken: s => { const p = [0, 1].map(j => FZ.A[j] + (FZ.B[j] - FZ.A[j]) * s.u); return punt(...FZ.A, 46, 0, 60, { k: 'licht' }) + fzLijnen() + punt(...p, 46, 0, 60, { k: 2 }) + T(...pk(p[0], p[1] + 5, 66, 28), '60°', { m: 17 }) + (s.u > .97 ? T(FZ.A[0] + 58, FZ.A[1] - 12, '60°', { m: 17 }) : ''); } }));
+  zet('vf-zdraai', maak({ naam: 'Een hoek van 60 graden draait een halve slag om het midden van de snijlijn en past dan bij de andere evenwijdige lijn', hoog: 200, scenes: [
+    ['Punt M is het midden tussen de twee snijpunten.', { u: 0 }],
+    ['Draai de hoek om M. Je bent halverwege.', { u: .5 }],
+    ['Na een halve draai past hij precies in de andere knik van de Z. Dus ook 60°.', { u: 1 }]],
+  teken: s => { const r = Math.hypot(FZ.B[0] - 180, FZ.B[1] - 100), p = pk(180, 100, r, 240 - 180 * s.u), a = -180 * s.u; return punt(...FZ.B, 46, 0, 60, { k: 'licht' }) + fzLijnen() + L(...FZ.A, FZ.A[0] - 110, FZ.A[1], { k: VAK, d: 6 }) + L(...FZ.A, ...FZ.B, { k: VAK, d: 6 }) + L(...FZ.B, FZ.B[0] + 110, FZ.B[1], { k: VAK, d: 6 }) + punt(...p, 46, a, a + 60, { k: 2 }) + C(180, 100, 6, { k: 3 }) + T(200, 106, 'M') + (s.u < .03 || s.u > .97 ? T(...pk(FZ.B[0], FZ.B[1] + 5, 66, 28), '60°', { m: 17 }) : '') + (s.u > .97 ? T(...pk(FZ.A[0], FZ.A[1] + 5, 66, 208), '60°', { m: 17 }) : ''); } }));
+
+  /* Niet evenwijdig: de onderste lijn kantelt en de F-hoek verandert mee. */
+  zet('vf-scheef', maak({ naam: 'De onderste van twee lijnen kantelt; de hoek bij die lijn verandert van 60 naar 45 graden', hoog: 200, scenes: [
+    ['De lijnen lopen evenwijdig, zoals de rails van een trein. Boven 60° en onder 60°.', { q: 0 }],
+    ['Kantel de onderste lijn. Boven blijft het 60°. Onder is het nu 45°.', { q: 15 }]],
+  teken: s => { const A = FZ.A, B = FZ.B, o = Math.round(60 - s.q); return punt(...A, 46, 0, 60, { k: 1 }) + punt(...B, 46, s.q, 60, { k: 2 }) + L(20, A[1], 340, A[1], { d: 3 }) + L(...pk(...B, 150, s.q), ...pk(...B, 120, 180 + s.q), { d: 3 }) + L(...pk(...A, 40, 60), ...pk(...B, 40, 240), { d: 3 }) + T(...pk(A[0], A[1] + 5, 66, 28), '60°', { m: 17 }) + T(...pk(B[0], B[1] + 5, 68, (60 + s.q) / 2), o + '°', { m: 17 }) + T(268, 194, o === 60 ? 'evenwijdig: even groot' : 'niet evenwijdig'); } }));
+
   globalThis.HULP_VLAKKE_FIGUREN = {
     /* 1 · namen */
     'vf-beste-naam': {
@@ -209,6 +239,33 @@
     'vf-vier-vraag': { geen: 'alleen de vraag' }, 'vf-vier-diagonaal': { geen: BEELD }, 'vf-vier-180': { geen: 'bekend uit Hoeken in een driehoek' }, 'vf-vier-samen': { geen: BEELD },
     'vf-vier-veelhoek': {
       snap: `<p>Waarom haal je er <b>2</b> af? Kijk vanuit één hoekpunt. Bij bijna elke zijde kun je een driehoek maken. Alleen niet bij de twee zijden die aan jouw punt vastzitten.</p>${anim('vf-waaier')}`
+    },
+    /* 8 · hoeken bij lijnen (in het leerpad vóór Alles door elkaar) */
+    'vf-regels-snij': {
+      snap: `<p>Hoe weet je dat overstaande hoeken even groot zijn? Denk aan een <b>schaar</b>. Dat zijn twee rechte stukken om één draaipunt.</p>
+<p>Doe je de bladen verder open? Dan gaan de handvatten net zo ver open.</p>${anim('vf-schaar')}`,
+      meer: `<p>Je kunt het ook <b>bewijzen</b>, zonder te meten. Noem de hoeken op een rij A, B en C.</p>
+<ol><li>A en B liggen op een rechte lijn. Dus A = 180° − B.</li><li>B en C liggen ook op een rechte lijn. Dus C = 180° − B.</li></ol>
+<p>Er komt twee keer hetzelfde uit. Dus A en C zijn altijd even groot.</p>`
+    },
+    'vf-regels-evenwijdig': {
+      snap: `<p>Zie je de F niet? <b>Schuif</b> de hoek dan in gedachten langs de snijlijn. Komt hij precies op de andere hoek terecht? Dan zijn het F-hoeken.</p>${anim('vf-fschuif')}`,
+      meer: `<p>Waarom moeten de lijnen evenwijdig zijn? Kantel één lijn een beetje. De hoek bij die lijn verandert dan mee, maar de andere hoek niet.</p>
+<p>Je kunt het ook omdraaien. Zijn twee F-hoeken even groot? Dan weet je zeker dat de lijnen evenwijdig zijn. Zo kun je nameten of twee planken evenwijdig liggen.</p>${anim('vf-scheef')}`
+    },
+    'vf-regels-route': {
+      snap: `<p>Weet je niet waar je moet beginnen? Stel steeds deze vragen:</p>
+<ol><li>Ligt er bij <b>hetzelfde snijpunt</b> een hoek die je weet? Gebruik overstaande hoeken of een gestrekte hoek.</li><li>Zijn er <b>evenwijdige lijnen</b>? Zoek een F of een Z.</li><li>Zie je een <b>driehoek</b> met twee bekende hoeken? Gebruik de hoekensom.</li></ol>
+<p>Vul na elke stap de gevonden hoek in. Begin dan weer bij vraag 1.</p>`
+    },
+    'vf-snij-start': { geen: 'alleen de start' }, 'vf-snij-gestrekt': { geen: 'staat bij Hoeken in een driehoek' }, 'vf-snij-overstaand': { geen: 'de hulp staat bij de regels erboven' }, 'vf-snij-f': { geen: 'de hulp staat bij de regels erboven' },
+    'vf-snij-z': {
+      snap: `<p>Staat de Z gespiegeld, zoals een S met hoeken? Dan werkt de regel ook.</p>
+<p>Zoek het <b>midden</b> van de snijlijn, tussen de twee evenwijdige lijnen. Draai de hoek een halve slag om dat punt. Hij past dan precies op de andere hoek.</p>${anim('vf-zdraai')}`
+    },
+    'vf-snij-combi': {
+      snap: `<p>Kijk eerst alleen naar de <b>linkerkant</b>. De lijn door C, zijde AC en zijde AB vormen samen een Z. Dus de hoek links bij C is even groot als hoek A: 60°.</p>
+<p>Kijk dan alleen naar de <b>rechterkant</b>. Daar staat een gespiegelde Z. Dus de hoek rechts bij C is 50°. In het midden blijft 180 − 60 − 50 = 70° over.</p>`
     },
     /* 7 · alles door elkaar */
     'vf-herken-vragen': { geen: 'drie duidelijke vragen; het voorbeeld eronder doet ze voor' }, 'vf-herken-start': { geen: 'alleen de vraag' },

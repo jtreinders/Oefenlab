@@ -39,6 +39,7 @@
 .veld input{width:6.5em;min-height:44px;font-size:1.15rem;padding:4px 8px;border:2px solid var(--line);border-radius:10px;background:var(--paper,#fff);font-variant-numeric:tabular-nums}
 .veld input:focus{border-color:var(--green)}
 .veld .eenh{min-width:2.6em}
+.veld input[type=range]{flex:2 1 12em;width:auto;padding:0;border:0;background:none;accent-color:var(--vak)}
 .stepper{display:inline-flex;align-items:center;gap:6px}
 .stepper b{min-width:1.6em;text-align:center;font-variant-numeric:tabular-nums}
 .stepper .btn{min-width:44px;padding:0}
@@ -47,6 +48,7 @@
 .som{font-variant-numeric:tabular-nums}
 .doelen li{margin:.25em 0}
 .telling .som{white-space:nowrap}
+@media (max-width:480px){.telling .som{white-space:normal}}
 /* De figuur is hier de opgave zelf: houd hem op een telefoon leesbaar tijdens een vraag. */
 @media (max-width:880px){body.vraag-actief .stage{height:270px}}
 </style>
@@ -78,17 +80,17 @@
     <p>Dit lab hoort bij het onderwerp oppervlakte in leerjaar 2 (vmbo-kgt en vmbo-t/havo). De leerdoelen staan op het tabblad Uitleg onder <i>Dit leer je</i>.</p>
     <p>Op het rooster is één hokje 1 cm. Schuine zijden staan er afgerond bij (≈) en dienen als afleider: voor de oppervlakte heb je ze niet nodig. Ruimtefiguren zijn scheef getekend en niet op schaal; reken met de maten die erbij staan.</p>
     <p>Oefenen: een ronde heeft 6 vragen, 5 foutloos is beheerst. Een vraag telt als fout na een fout antwoord of na <i>Doe voor</i>. Bij <i>Zelfstandig</i> vervallen de tussenstappen en de hulplijnen in het beeld.</p>
-    <p>Het beeld laat de hulpfiguur (rechthoek eromheen, verschoven driehoek) pas zien nadat de leerling de eerste stap goed heeft. Bij de cirkel telt een antwoord goed met de π-knop én met π ≈ 3,14, afgerond op één decimaal. Grote getallen mogen met een punt (12.000). Afstanden (middelloodlijn, bissectrice) zitten niet in dit lab. Trapezium, ruit en vlieger hebben een formule; verdelen geeft hetzelfde antwoord. Bij de kegel is de formule voor de mantel gegeven. De kegel is gemarkeerd als <b>havo/vwo</b> (besluit JT 29-11-2026, #561); hij hoort niet bij de methode voor leerjaar 2.</p>
+    <p>Het beeld laat de hulpfiguur (rechthoek eromheen, verschoven driehoek) pas zien nadat de leerling de eerste stap goed heeft. Bij de cirkel telt een antwoord goed met de π-knop én met π ≈ 3,14, afgerond op één decimaal. Grote getallen mogen met een punt (12.000). Afstanden (middelloodlijn, bissectrice) zitten niet in dit lab. Bij de cirkelsector rekent de leerling met het deel van de cirkel (hoek : 360), ook terug naar de hoek. Trapezium, ruit en vlieger hebben een formule; verdelen geeft hetzelfde antwoord. Bij de kegel is de formule voor de mantel gegeven. De kegel is gemarkeerd als <b>havo/vwo</b> (besluit JT 29-11-2026, #561); hij hoort niet bij de methode voor leerjaar 2.</p>
   </details>
 </div>
 
 <!-- over-dit-onderdeel: gemaakt door tools/over_onderdeel.py -->
 <details class="over-onderdeel" style="max-width:68ch;margin:32px auto 16px;padding:0 16px;font-size:15px;line-height:1.5;color:#4a5568">
 <summary style="cursor:pointer;padding:12px 0">Over dit onderdeel</summary>
-<p>Bereken de oppervlakte van vlakke figuren, van rechthoek en driehoek tot trapezium, ruit, vlieger en cirkel. Reken ook aan prisma, piramide, cilinder, kegel en bol.</p>
+<p>Bereken de oppervlakte van vlakke figuren, van rechthoek en driehoek tot trapezium, ruit, vlieger en cirkel. Bereken ook de cirkelboog en cirkelsector. Reken aan prisma, piramide, cilinder, kegel en bol.</p>
 <p>Wiskunde · Oppervlakte · beide</p>
 <p>Wat je hier leert:</p>
-<ul><li>Je kunt de oppervlakte van een rechthoek berekenen, ook als je eerst de eenheden gelijk moet maken.</li><li>Je kunt de oppervlakte van een driehoek berekenen met de hoogte die bij de zijde hoort, ook als die buiten de driehoek ligt.</li><li>Je kunt de oppervlakte van een parallellogram en een trapezium berekenen.</li><li>Je kunt de oppervlakte van een ruit en een vlieger berekenen met de diagonalen.</li><li>Je kunt de oppervlakte van een vierhoek berekenen door hem te verdelen of in te lijsten.</li><li>Je kunt de omtrek en de oppervlakte van een cirkel berekenen.</li><li>Je kunt de oppervlakte van een balk, kubus, prisma en piramide berekenen door alle zijvlakken op te tellen.</li><li>Je kunt de oppervlakte van een cilinder, kegel en bol berekenen.</li><li>Je kunt zelf de goede aanpak kiezen, en rekenen met hectare en prijzen.</li></ul>
+<ul><li>Je kunt de oppervlakte van een rechthoek berekenen, ook als je eerst de eenheden gelijk moet maken.</li><li>Je kunt de oppervlakte van een driehoek berekenen met de hoogte die bij de zijde hoort, ook als die buiten de driehoek ligt.</li><li>Je kunt de oppervlakte van een parallellogram en een trapezium berekenen.</li><li>Je kunt de oppervlakte van een ruit en een vlieger berekenen met de diagonalen.</li><li>Je kunt de oppervlakte van een vierhoek berekenen door hem te verdelen of in te lijsten.</li><li>Je kunt de omtrek en de oppervlakte van een cirkel berekenen.</li><li>Je kunt de oppervlakte van een balk, kubus, prisma en piramide berekenen door alle zijvlakken op te tellen.</li><li>Je kunt de oppervlakte van een cilinder, kegel en bol berekenen.</li><li>Je kunt zelf de goede aanpak kiezen, en rekenen met hectare en prijzen.</li><li>Je kunt de lengte van een cirkelboog en de oppervlakte van een cirkelsector berekenen.</li></ul>
 </details>
 <!-- /over-dit-onderdeel -->
 <script src="../terug.js" defer></script>
@@ -230,6 +232,15 @@ function scCirkel({r,t,lab,grid,rand=false,vk=false}){
   if(t==='r'||t==='rd')it.push({k:'line',a:M,b:[r,0],c:'edge'},{k:'txt',p:[r/2,0],o:[0,1],t:(t==='rd'?'r = ':'')+lab.r,c:'maat'});
   it.push({k:'dot',p:M},{k:'txt',p:M,o:[-.8,.8],t:'M',c:'punt'});
   return {b:[-r-1,-r-1,r+1,r+1],grid,items:it,alt:'Cirkel met middelpunt M'+(lab.r?`, straal ${lab.r}`:'')+(lab.d?`, diameter ${lab.d}`:'')};
+}
+// Cirkelsector met middelpunt M, straal r en hoek g (graden). boog: de cirkelboog groen. lab.r en lab.g zijn de teksten erbij.
+function scSector({r,g,lab,grid,boogGroen=false}){
+  const M=[0,0],a=g*Math.PI/180,rand=boog(M,r,0,a,Math.max(8,Math.round(g/4))),h=a/2,v=g<50?.72:g<100?.45:.3,uit=1.05;
+  const it=[{k:'poly',p:boog(M,r,0,2*Math.PI,96).slice(0,-1),c:'hoek'},{k:'poly',p:[M,...rand],c:'fig'},
+    {k:'txt',p:[r*v*Math.cos(h),r*v*Math.sin(h)],o:[0,0],t:lab.g,c:'nr'},{k:'txt',p:[r/2,0],o:[0,-1],t:lab.r,c:'maat'},{k:'dot',p:M},{k:'txt',p:M,o:[-.8,-.8],t:'M',c:'punt'}];
+  if(boogGroen)it.push({k:'pl',p:rand,c:'hl'});
+  if(lab.b)it.push({k:'txt',p:[r*uit*Math.cos(h),r*uit*Math.sin(h)],o:[Math.cos(h),Math.sin(h)],t:lab.b,c:'maat'});
+  return {b:[-r-1,-r-1,r+(lab.b?2.4:1),r+1],grid,items:it,alt:`Cirkelsector met middelpunt M, straal ${lab.r} en hoek ${lab.g}`};
 }
 // Rechthoek met een halve cirkel aan de rechterkant. 1 hokje = 1 cm.
 function scSamen({l,b},fase,hulp=true){
@@ -553,6 +564,37 @@ function vCirkel(){
     cap:['Cirkel',klein?'1 hokje = 1 cm.':'De tekening is niet op schaal.'],
     scene:(fa)=>scCirkel({r:klein?r:3,t:geg,lab,grid:klein,rand:omtrek&&fa>=1}),steps,res:`Cirkel: ${som} ≈ ${pi1(a)} ${E}`};
 }
+/* Cirkelsector: de lengte van de boog of de oppervlakte. Soms terug: van boog naar hoek. */
+function vSector(){
+  const klein=Math.random()<.5,r=klein?rnd(3,5):rnd(6,12),d=2*r,eh=klein?'cm':kies(['cm','m']),grid=klein;
+  if(!klein&&Math.random()<.4){let g,b,hoek;do{g=rnd(20,300);b=rd1(g/360*PI*d);hoek=b/(PI*d)*360;}while(Math.round(hoek)!==g||Math.round(b/(3.14*d)*360)!==g);
+    const om=PI*d;
+    return {tag:'hoek terugrekenen',ask:`Een cirkelsector met een straal van ${r} ${eh}. De cirkelboog is ${nl(b)} ${eh} lang.`,big:'Bereken de hoek bij M. Rond af op hele graden.',cap:['Cirkelsector','De tekening is niet op schaal.'],
+      scene:()=>scSector({r:3,g:110,lab:{r:`${r} ${eh}`,g:'?',b:`${nl(b)} ${eh}`},grid:false,boogGroen:true}),
+      steps:[{t:'Bereken de omtrek van de hele cirkel',tussen:true,type:'getal',hint:'omtrek cirkel = π × diameter. De diameter is twee keer de straal.',velden:[{l:'omtrek hele cirkel',a:om,alt:[3.14*d],tol:.051,e:eh,toon:pi1(om)}],
+          diag:dg(q=>q*r,'Je hebt de straal gebruikt. Bij de omtrek gebruik je de diameter.'),tip:`Doe π × ${d}.`,uit:`π × ${d} = ${lang(om)} ≈ ${pi1(om)} ${eh}`},
+        {t:'Bereken de hoek',type:'getal',hint:'Welk deel van de omtrek is de boog? Neem datzelfde deel van 360°.',velden:[{l:'hoek bij M',a:g,tol:.6,e:'°',toon:String(g)}],
+          diag:[[Math.round(b/om*100),'Dit is het percentage van de cirkel. Doe keer 360 in plaats van keer 100.',.6],[Math.round(b/(PI*r)*360),'Je hebt de straal gebruikt. Bij de omtrek gebruik je de diameter.',.6]],
+          tip:'Doe boog : omtrek × 360.',uit:`${nl(b)} : (π × ${d}) × 360 ≈ ${g}°`}],
+      res:`Hoek van de sector: ${nl(b)} : (π × ${d}) × 360 ≈ ${g}°`};}
+  const g=kies([30,36,40,45,60,72,80,90,100,120,135,144,150,200,240,270]),isBoog=Math.random()<.5,E=isBoog?eh:eh+'²',f=isBoog?(q=>q*d):(q=>q*r*r),heel=f(PI),heel3=f(3.14),a=g/360*heel;
+  const som=isBoog?`π × ${d}`:`π × ${r} × ${r}`,wat=isBoog?'omtrek':'oppervlakte';
+  return {tag:isBoog?'cirkelboog':'cirkelsector',ask:`Een cirkelsector met een straal van ${r} ${eh} en een hoek van ${g}°.`+(klein?' '+HOK:''),big:(isBoog?'Hoe lang is de cirkelboog?':'Bereken de oppervlakte van de cirkelsector.')+' Rond af op één decimaal.',
+    cap:[isBoog?'Cirkelboog':'Cirkelsector',klein?'1 hokje = 1 cm.':'De tekening is niet op schaal.'],
+    scene:()=>scSector({r:klein?r:3,g,lab:{r:`${r} ${eh}`,g:g+'°'},grid,boogGroen:isBoog}),
+    steps:[{t:'Welk deel van de cirkel is dit?',tussen:true,type:'keuze',hint:'Een hele cirkel is 360°.',
+        opts:hussel([{t:`${g} : 360`,ok:true},{t:`${g} : 100`,f:'Dat hoort bij procenten. Een hele cirkel is 360°.'},{t:`${g} : 180`,f:'180° is een halve cirkel. Een hele cirkel is 360°.'}])},
+      {t:`Bereken de ${wat} van de hele cirkel`,tussen:true,type:'getal',hint:isBoog?'omtrek cirkel = π × diameter':'oppervlakte cirkel = π × straal × straal',velden:[{l:wat+' hele cirkel',a:heel,alt:[heel3],tol:.051,e:E,toon:pi1(heel)}],
+        diag:isBoog?[...dg(q=>q*r,'Je hebt de straal gebruikt. Bij de omtrek gebruik je de diameter.'),...dg(q=>q*r*r,'Dit is de oppervlakte. De boog is een stuk van de omtrek.')]:[...dg(q=>q*d,'Dit is de omtrek. Een sector is een stuk van de oppervlakte.'),...dg(q=>q*d*d,'Je hebt de diameter gebruikt. Gebruik de straal.')],
+        tip:`Doe ${som}.`,uit:`${som} = ${lang(heel)} ≈ ${pi1(heel)} ${E}`},
+      {t:isBoog?'Bereken de cirkelboog':'Bereken de cirkelsector',type:'getal',hint:`${isBoog?'cirkelboog':'oppervlakte sector'} = hoek : 360 × ${isBoog?'π × diameter':'π × straal × straal'}`,
+        velden:[{l:isBoog?'lengte cirkelboog':'oppervlakte cirkelsector',a,alt:[g/360*heel3,g/360*rd1(heel),g/360*rd1(heel3)],tol:.051,e:E,toon:pi1(a)}],
+        diag:[...dg(q=>f(q),`Dit is de hele cirkel. Neem nog het deel ${g} : 360.`),...dg(q=>f(q)-g/360*f(q),'Dit is het stuk van de cirkel dat niet bij de sector hoort.'),
+          ...dg(q=>g/360*(isBoog?q*r*r:q*d),isBoog?'Dit is de oppervlakte van de sector. De boog is een stuk van de omtrek.':'Dit is de lengte van de boog. Gebruik π × straal × straal.'),
+          ...dg(q=>g/360*(isBoog?q*r:q*d*d),isBoog?'Je hebt de straal gebruikt. Bij de omtrek gebruik je de diameter.':'Je hebt de diameter gebruikt. Gebruik de straal.'),...dg(q=>g/100*f(q),'Een hele cirkel is 360°, niet 100.')],
+        tip:`Neem ${g} : 360 deel van de ${wat} van de hele cirkel.`,uit:`${g} : 360 × ${som} = ${lang(a)} ≈ ${pi1(a)} ${E}`}],
+    res:`${isBoog?'Cirkelboog':'Cirkelsector'}: ${g} : 360 × ${som} ≈ ${pi1(a)} ${E}`};
+}
 /* Gemengd: rechthoek met een halve cirkel. */
 function vSamen(){
   const l=rnd(3,8),b=kies([2,4,6]),r=b/2,re=l*b,hc=.5*PI*r*r,hc3=.5*3.14*r*r,q={sp:Math.random()<.5,ka:Math.random()<.3},p={l,b};
@@ -695,11 +737,12 @@ const LEVELS=[
   {id:4,title:'Vierhoek verdelen',ex:'driehoek + rechthoek + driehoek',desc:'Verdeel een trapezium, vlieger of ruit in delen die je kunt berekenen.',maak:vVerdeel},
   {id:5,title:'Vierhoek inlijsten',ex:'rechthoek − driehoeken',desc:'Teken een rechthoek om de vierhoek. Haal de hoeken eraf.',maak:vLijst},
   {id:9,title:'Cirkel',ex:'π × diameter · π × straal × straal',desc:'Bereken de omtrek en de oppervlakte van een cirkel.',maak:vCirkel},
+  {id:14,title:'Cirkelsector en cirkelboog',ex:'hoek : 360 × de hele cirkel',desc:'Bereken de boog of de oppervlakte van een taartpunt. Of reken de hoek terug.',maak:vSector},
   {id:6,title:'Balk en kubus',ex:'alle zijvlakken optellen',desc:'Bereken de oppervlakte van een balk of een kubus.',maak:()=>vRuimte(['balk','kubus'])},
   {id:12,title:'Prisma en piramide',ex:'grondvlakken + zijvlakken',desc:'Bereken alle zijvlakken van een prisma of een piramide en tel ze op.',maak:()=>vRuimte(['prisma','prisma2','piramide'])},
   {id:13,title:'Cilinder, kegel (havo/vwo) en bol',ex:'grondvlak + mantel · 4 × π × r × r',desc:'Bereken de oppervlakte van ronde ruimtefiguren.',maak:()=>vRond()},
   {id:7,title:'Gemengde opgaven',ex:'welke aanpak past?',desc:'Vijfhoeken, halve cirkels, hectares en prijzen. Kies zelf de goede formule of methode.',
-    maak:()=>kies([vRechthoek,vDriehoek,vStomp,vPar,vTrapezium,vRuitVlieger,vVerdeel,vLijst,vCirkel,()=>vRuimte(),()=>vRuimte(),()=>vRond(),vVijf,vVijf,vSamen,vSamen,vContext,vContext,vContext])()},
+    maak:()=>kies([vRechthoek,vDriehoek,vStomp,vPar,vTrapezium,vRuitVlieger,vVerdeel,vLijst,vCirkel,vSector,()=>vRuimte(),()=>vRuimte(),()=>vRond(),vVijf,vVijf,vSamen,vSamen,vContext,vContext,vContext])()},
 ];
 const ROUND_LEN=6,MASTER=5,SUPPORT=['full','medium','none'],SUP_LABEL={full:'Met hulp',medium:'Minder hulp',none:'Zelfstandig'};
 let PROG=lees('voortgang',{}),R=null,Q=null;
@@ -799,13 +842,13 @@ function renderResultaat(){
 
 /* ---------- Vrij proberen ---------- */
 const FIG=[
-  {id:'rechthoek',n:'Rechthoek'},{id:'driehoek',n:'Driehoek'},{id:'par',n:'Parallellogram'},{id:'trapezium',n:'Trapezium'},{id:'vlieger',n:'Ruit en vlieger'},{id:'lijst',n:'Vierhoek inlijsten'},{id:'cirkel',n:'Cirkel'},{id:'balk',n:'Ruimtefiguren'}];
+  {id:'rechthoek',n:'Rechthoek'},{id:'driehoek',n:'Driehoek'},{id:'par',n:'Parallellogram'},{id:'trapezium',n:'Trapezium'},{id:'vlieger',n:'Ruit en vlieger'},{id:'lijst',n:'Vierhoek inlijsten'},{id:'cirkel',n:'Cirkel'},{id:'sector',n:'Cirkelsector'},{id:'balk',n:'Ruimtefiguren'}];
 const RF={balk:'Balk',kubus:'Kubus',prisma:'Prisma',piramide:'Piramide',cilinder:'Cilinder',kegel:'Kegel',bol:'Bol'};
 const MATEN={balk:[['l','lengte',1,8],['b','breedte',1,6],['h','hoogte',1,6]],kubus:[['a','ribbe',1,6]],prisma:[['a','zijde',1,6],['h','hoogte',1,6],['L','lengte',1,9]],
   piramide:[['z','zijde grondvlak',2,8],['s','hoogte driehoek',1,8]],cilinder:[['r','straal',1,5],['h','hoogte',1,9]],kegel:[['r','straal',1,5],['s','schuine zijde',2,9]],bol:[['r','straal',1,6]]};
 let V=Object.assign({i:0,tr:{b:7,t:3,o:2,h:4,dub:false},vl:{w:3,u:2,v:4,rh:false},
-  rf:{soort:'balk',uit:false,m:{balk:{l:6,b:3,h:4},kubus:{a:4},prisma:{a:4,h:3,L:6},piramide:{z:4,s:5},cilinder:{r:2,h:5},kegel:{r:2,s:5},bol:{r:3}}},re:{l:5,b:3},ci:{r:3,vk:false},dr:{ax:2,bx:8,cx:6,cy:4,rh:false},par:{b:5,s:2,h:4,rh:false},lijst:{k:2,l:2,m:5,n:3},balk:{l:6,b:3,h:4,uit:false}},lees('vrij',{}));
-// Deeplink: ?tab=vrij&fig=rechthoek|driehoek|par|trapezium|vlieger|lijst|cirkel|balk opent meteen die figuur (gebruikt door het Presentatielab).
+  rf:{soort:'balk',uit:false,m:{balk:{l:6,b:3,h:4},kubus:{a:4},prisma:{a:4,h:3,L:6},piramide:{z:4,s:5},cilinder:{r:2,h:5},kegel:{r:2,s:5},bol:{r:3}}},re:{l:5,b:3},ci:{r:3,vk:false},se:{r:3,g:60},dr:{ax:2,bx:8,cx:6,cy:4,rh:false},par:{b:5,s:2,h:4,rh:false},lijst:{k:2,l:2,m:5,n:3},balk:{l:6,b:3,h:4,uit:false}},lees('vrij',{}));
+// Deeplink: ?tab=vrij&fig=rechthoek|driehoek|par|trapezium|vlieger|lijst|cirkel|sector|balk opent meteen die figuur (gebruikt door het Presentatielab).
 // Een ruimtefiguur kan ook: fig=kubus|prisma|piramide|cilinder|kegel|bol.
 {const q=new URLSearchParams(location.search).get('fig'),f=FIG.findIndex(x=>x.id===q);if(f>=0)V.i=f;if(RF[q]){V.i=FIG.findIndex(x=>x.id==='balk');V.rf.soort=q;}}
 const klem=(x,a,b)=>Math.max(a,Math.min(b,x));
@@ -813,6 +856,7 @@ function vrijScene(){
   const f=FIG[V.i].id;
   if(f==='rechthoek'){const {l,b}=V.re,sc=scRechthoek({w:l,h:b,lt:l+' cm',bt:b+' cm',grid:true});sc.b=[-1,-1,12,8];sc.items.push({k:'pt',p:[l,b],id:'R',n:'rechtsboven'});sc.alt='Rechthoek die je kunt veranderen';return sc;}
   if(f==='cirkel'){const {r,vk}=V.ci,sc=scCirkel({r,t:'r',lab:{r:r+' cm'},grid:true,vk});sc.b=[-5,-5,5,5];sc.items.push({k:'pt',p:[r,0],id:'S',n:'op de rand'});sc.alt='Cirkel die je kunt veranderen';return sc;}
+  if(f==='sector'){const {r,g}=V.se,sc=scSector({r,g,lab:{r:r+' cm',g:g+'°'},grid:true,boogGroen:true});sc.b=[-5,-5,5,5];return sc;}
   if(f==='driehoek'){const {ax,bx,cx,cy,rh}=V.dr,A=[ax,0],B=[bx,0],C=[cx,cy],D=[cx,0],cen=zwaarte([A,B,C]),buiten=cx<ax||cx>bx;
     const it=[{k:'poly',p:[A,B,C],c:'fig'},{k:'line',a:C,b:D,c:'dash'},{k:'txt',p:midden(C,D),o:[cx>=(ax+bx)/2?.6:-.6,0],t:cy+' cm',c:'maat'},
       {k:'txt',p:midden(A,B),o:[0,-1.1],t:(bx-ax)+' cm',c:'maat'},
@@ -860,6 +904,7 @@ function vrijTabel(){
   const f=FIG[V.i].id,rij=(a,b)=>`<tr><td>${a}</td><td class="som">${b}</td></tr>`;
   if(f==='rechthoek'){const {l,b}=V.re;return rij('lengte',l+' cm')+rij('breedte',b+' cm')+rij('<b>oppervlakte</b>',`${l} × ${b} = <b>${l*b} cm²</b>`)+rij('omtrek',`2 × ${l} + 2 × ${b} = ${2*l+2*b} cm`);}
   if(f==='cirkel'){const r=V.ci.r,d=2*r;return rij('straal r',r+' cm')+rij('diameter d',`2 × ${r} = ${d} cm`)+rij('omtrek',`π × ${d} ≈ ${pi1(PI*d)} cm`)+rij('<b>oppervlakte</b>',`π × ${r} × ${r} ≈ <b>${pi1(PI*r*r)} cm²</b>`);}
+  if(f==='sector'){const {r,g}=V.se,dl=g/360;return rij('deel van de cirkel',`${g} : 360 = ${nl(dl*100)}%`)+rij('<b>cirkelboog</b>',`${g} : 360 × π × ${2*r} ≈ <b>${pi1(dl*2*PI*r)} cm</b>`)+rij('<b>oppervlakte sector</b>',`${g} : 360 × π × ${r} × ${r} ≈ <b>${pi1(dl*PI*r*r)} cm²</b>`);}
   if(f==='driehoek'){const z=V.dr.bx-V.dr.ax,h=V.dr.cy;return rij('zijde AB',z+' cm')+rij('hoogte bij AB',h+' cm')+rij('<b>oppervlakte</b>',`0,5 × ${z} × ${h} = <b>${nl(.5*z*h)} cm²</b>`);}
   if(f==='par'){const {b,h}=V.par;return rij('zijde AB',b+' cm')+rij('hoogte bij AB',h+' cm')+rij('<b>oppervlakte</b>',`${b} × ${h} = <b>${b*h} cm²</b>`);}
   if(f==='lijst'){const {k,l,m,n}=V.lijst,W=7,H=5,d=[[k,n],[W-k,l],[W-m,H-l],[m,H-n]],o=d.map(x=>.5*x[0]*x[1]);
@@ -881,6 +926,7 @@ function vrijBeeld(){
   const f=FIG[V.i].id;
   caption(FIG[V.i].n,f==='rechthoek'?'Sleep de hoek rechtsboven. Elk hokje is 1 cm².'
     :f==='cirkel'?(V.ci.vk?'De cirkel is iets meer dan 3 van de 4 vierkantjes van r × r. Precies is het π × r × r.':'Sleep het punt op de rand. 1 hokje = 1 cm.')
+    :f==='sector'?(V.se.g===180?'180° is precies een halve cirkel.':V.se.g===90?'90° is precies een kwart van de cirkel.':'De dikke lijn is de cirkelboog. Het gekleurde vlak is de cirkelsector.')
     :f==='driehoek'?(V.dr.cx<V.dr.ax||V.dr.cx>V.dr.bx?'De hoogte ligt nu buiten de driehoek. De formule blijft hetzelfde.':V.dr.rh?'De driehoek is precies de helft van de rechthoek.':'Sleep de punten A, B en C. 1 hokje = 1 cm.')
     :f==='par'?(V.par.rh&&V.par.s>0&&V.par.s<=V.par.b?'Het gele driehoekje past rechts. Zo krijg je een rechthoek met dezelfde zijde en hoogte.':'Sleep de punten B en D. 1 hokje = 1 cm.')
     :f==='trapezium'?(V.tr.dub?'Twee dezelfde trapezia vormen samen een parallellogram met zijde AB + DC. Eén trapezium is de helft.':'Sleep de punten B, C en D. AB en DC blijven evenwijdig.')
@@ -891,7 +937,7 @@ function vrijBeeld(){
 function renderVrij(){
   const f=FIG[V.i].id;
   const tekst={rechthoek:'Sleep de hoek. Vergelijk de oppervlakte met de omtrek: dat zijn twee verschillende dingen.',
-    cirkel:'Sleep het punt op de rand. Kijk hoe de omtrek en de oppervlakte veranderen als de straal groter wordt.',driehoek:'Sleep de punten. Kijk wat er met de zijde, de hoogte en de oppervlakte gebeurt.',par:'Sleep punt B of D. Kijk wat er met de oppervlakte gebeurt als het parallellogram schever wordt.',
+    cirkel:'Sleep het punt op de rand. Kijk hoe de omtrek en de oppervlakte veranderen als de straal groter wordt.',sector:'Verander de hoek en de straal. Maak de hoek twee keer zo groot en kijk naar de boog en de oppervlakte.',driehoek:'Sleep de punten. Kijk wat er met de zijde, de hoogte en de oppervlakte gebeurt.',par:'Sleep punt B of D. Kijk wat er met de oppervlakte gebeurt als het parallellogram schever wordt.',
     lijst:'Sleep de hoekpunten langs de rand. De rechthoek blijft even groot, de vierhoek verandert.',balk:'Kies een ruimtefiguur en de maten. Bekijk ook de uitslag.',
     trapezium:'Sleep de hoekpunten. Leg er daarna een tweede trapezium tegenaan.',vlieger:'Sleep M en N. Kijk hoe de diagonalen en de oppervlakte veranderen.'}[f];
   let extra='';
@@ -906,6 +952,7 @@ function renderVrij(){
   else if(f==='trapezium')extra=`<div class="actions"><button type="button" class="chipbtn" id="vdub" aria-pressed="${V.tr.dub}">Leg er een tweede trapezium tegen</button><button type="button" class="btn sec" id="vreset">Opnieuw</button></div>`;
   else if(f==='vlieger')extra=`<div class="actions"><button type="button" class="chipbtn" id="vrh2" aria-pressed="${V.vl.rh}">Rechthoek eromheen</button><button type="button" class="btn sec" id="vreset">Opnieuw</button></div>`;
   else if(f==='cirkel')extra=`<div class="actions"><button type="button" class="chipbtn" id="vvk" aria-pressed="${V.ci.vk}">Vierkantjes van r × r</button><button type="button" class="btn sec" id="vreset">Opnieuw</button></div>`;
+  else if(f==='sector')extra=[['g','hoek',5,355,5,'°'],['r','straal',1,4,1,' cm']].map(([k,n,a,b,st,e])=>`<label class="veld"><span>${n}: <b id="o_${k}">${V.se[k]}${e}</b></span><input type="range" data-se="${k}" data-e="${e}" min="${a}" max="${b}" step="${st}" value="${V.se[k]}" aria-label="${n}"></label>`).join('')+`<div class="actions"><button type="button" class="btn sec" id="vreset">Opnieuw</button></div>`;
   else extra=`<div class="actions"><button type="button" class="btn sec" id="vreset">Opnieuw</button></div>`;
   $('#left').innerHTML=`<section class="card"><div class="kop"><h2>Vrij proberen</h2>
       <details class="info"><summary aria-label="Hoe werkt slepen?"><span aria-hidden="true">?</span></summary><div><p>Sleep een rond punt in de figuur. Met het toetsenbord: ga met Tab naar een punt en gebruik de pijltjestoetsen.</p></div></details></div>
@@ -924,11 +971,12 @@ function renderVrij(){
     if(f==='driehoek')V.dr.cx=V.dr.cx+2<=11?V.dr.cx+2:V.dr.cx-2;else V.par.s=V.par.s+2<=5?V.par.s+2:V.par.s-2;
     vrijBeeld();fb.className='fb info';fb.textContent='De zijde en de hoogte zijn niet veranderd. De oppervlakte blijft dus gelijk.'+(p?(p==='gelijk'?' Je voorspelling klopt.':' Je voorspelling klopte niet.'):'');$('#vpred').value='';};
   if($('#vreset'))$('#vreset').onclick=()=>{if(f==='driehoek')V.dr={ax:2,bx:8,cx:6,cy:4,rh:false};else if(f==='par')V.par={b:5,s:2,h:4,rh:false};
-    else if(f==='rechthoek')V.re={l:5,b:3};else if(f==='cirkel')V.ci={r:3,vk:false};else if(f==='trapezium')V.tr={b:7,t:3,o:2,h:4,dub:false};
+    else if(f==='rechthoek')V.re={l:5,b:3};else if(f==='cirkel')V.ci={r:3,vk:false};else if(f==='sector')V.se={r:3,g:60};else if(f==='trapezium')V.tr={b:7,t:3,o:2,h:4,dub:false};
     else if(f==='vlieger')V.vl={w:3,u:2,v:4,rh:false};else V.lijst={k:2,l:2,m:5,n:3};renderVrij();};
   if($('#vdub'))$('#vdub').onclick=()=>{V.tr.dub=!V.tr.dub;$('#vdub').setAttribute('aria-pressed',String(V.tr.dub));vrijBeeld();};
   if($('#vrh2'))$('#vrh2').onclick=()=>{V.vl.rh=!V.vl.rh;$('#vrh2').setAttribute('aria-pressed',String(V.vl.rh));vrijBeeld();};
   if($('#vsoort'))$('#vsoort').onchange=e=>{V.rf.soort=e.target.value;renderVrij();$('#vsoort').focus();};
+  $('#left').querySelectorAll('[data-se]').forEach(x=>x.oninput=()=>{V.se[x.dataset.se]=+x.value;$('#o_'+x.dataset.se).textContent=x.value+x.dataset.e;vrijBeeld();});
   if($('#vvk'))$('#vvk').onclick=()=>{V.ci.vk=!V.ci.vk;$('#vvk').setAttribute('aria-pressed',String(V.ci.vk));vrijBeeld();};
   $('#left').querySelectorAll('[data-min],[data-plus]').forEach(b=>b.onclick=()=>{const k=b.dataset.min||b.dataset.plus,so=V.rf.soort,m=V.rf.m[so],g=MATEN[so].find(x=>x[0]===k);
     m[k]=klem(m[k]+(b.dataset.plus?1:-1),g[2],g[3]);if(so==='kegel'&&m.s<=m.r){if(k==='r')m.s=m.r+1;else m.r=m.s-1;}
@@ -1004,6 +1052,11 @@ const WALKS=[
     {id:'cirkel-straal',t:'Straal en diameter',p:'De <b>straal</b> r gaat van het middelpunt M naar de rand. De <b>diameter</b> d gaat door M, van rand tot rand. De diameter is twee keer de straal: d = 2 × r.',sc:()=>scCirkel({r:3,t:'rd',lab:{r:'3 cm',d:'6 cm'},grid:true})},
     {id:'cirkel-omtrek',t:'De omtrek',p:'De omtrek is de lengte van de rand. Bij cirkels reken je met het getal <b>π</b> (pi). π is ongeveer 3,14.<br><b>omtrek cirkel = π × diameter</b><br>π × 6 = 18,849... ≈ 18,8 cm',sc:()=>scCirkel({r:3,t:'d',lab:{d:'6 cm'},grid:true,rand:true})},
     {id:'cirkel-oppervlakte',t:'De oppervlakte',p:'Om de cirkel past een vierkant van vier vierkantjes van r × r. De cirkel is iets meer dan drie van die vierkantjes.<br><b>oppervlakte cirkel = π × straal × straal</b><br>π × 3 × 3 = 28,274... ≈ 28,3 cm²<br>Gebruik de π-knop op je rekenmachine.',sc:()=>scCirkel({r:3,t:'r',lab:{r:'3 cm'},grid:true,vk:true})}]},
+  {n:'Cirkelsector',s:[
+    {id:'sector-deel',t:'Een stuk van de cirkel',p:'Een <b>cirkelsector</b> is een taartpunt uit een cirkel. De ronde rand van dat stuk heet de <b>cirkelboog</b>. Een hele cirkel is 360°. Een hoek van 60° is dus 60 : 360 deel van de cirkel. Dat is een zesde.',sc:()=>scSector({r:3,g:60,lab:{r:'3 cm',g:'60°'},grid:true})},
+    {id:'sector-boog',t:'De cirkelboog',p:'De boog is hetzelfde deel van de <b>omtrek</b>.<br><b>cirkelboog = hoek : 360 × π × diameter</b><br>60 : 360 × π × 6 = 3,141... ≈ 3,1 cm',sc:()=>scSector({r:3,g:60,lab:{r:'3 cm',g:'60°'},grid:true,boogGroen:true})},
+    {id:'sector-oppervlakte',t:'De oppervlakte van de sector',p:'De sector is hetzelfde deel van de <b>oppervlakte</b>.<br><b>oppervlakte sector = hoek : 360 × π × straal × straal</b><br>60 : 360 × π × 3 × 3 = 4,712... ≈ 4,7 cm²',sc:()=>scSector({r:3,g:60,lab:{r:'3 cm',g:'60°'},grid:true})},
+    {id:'sector-hoek',t:'De hoek terugrekenen',p:'Weet je de boog, maar niet de hoek? Bereken dan welk deel van de omtrek de boog is.<br>De omtrek is π × 8 = 25,132... cm. De boog is 5 cm.<br>5 : 25,132... × 360 = 71,619... ≈ <b>72°</b>',sc:()=>scSector({r:4,g:71.6,lab:{r:'4 cm',g:'?',b:'5 cm'},grid:false,boogGroen:true})}]},
   {n:'Balk en kubus',s:[
     {id:'balk-buitenkant',t:'De buitenkant',p:'De <b>oppervlakte van een ruimtefiguur</b> is de oppervlakte van de hele buitenkant. Deze balk heeft <b>zes zijvlakken</b>. Elk zijvlak is een rechthoek.',sc:()=>scBalk(UB)},
     {id:'balk-uitslag',t:'Leg de zijvlakken plat',p:'Dit is de <b>uitslag</b> van de balk. Je ziet alle zes zijvlakken. Ze zijn twee aan twee gelijk: voor en achter, links en rechts, boven en onder.',sc:()=>scUitslag(UB)},
@@ -1050,6 +1103,8 @@ function renderUitleg(){
         <li>Je kunt de oppervlakte van een vierhoek berekenen met inlijsten.</li>
         <li>Je kunt de omtrek van een cirkel berekenen.</li>
         <li>Je kunt de oppervlakte van een cirkel berekenen.</li>
+        <li>Je kunt de lengte van een cirkelboog en de oppervlakte van een cirkelsector berekenen.</li>
+        <li>Je kunt uit de boog de hoek van de sector terugrekenen.</li>
         <li>Je kunt de oppervlakte van een balk en een kubus berekenen.</li>
         <li>Je kunt de oppervlakte van een prisma en een piramide berekenen.</li>
         <li>Je kunt de oppervlakte van een cilinder en een bol berekenen.</li>
@@ -1065,6 +1120,8 @@ function renderUitleg(){
         <tr><td>andere vierhoek</td><td>verdelen (delen optellen) of inlijsten (hoeken aftrekken)</td></tr>
         <tr><td>omtrek cirkel</td><td>π × diameter</td></tr>
         <tr><td>cirkel</td><td>π × straal × straal</td></tr>
+        <tr><td>cirkelboog</td><td>hoek : 360 × π × diameter</td></tr>
+        <tr><td>cirkelsector</td><td>hoek : 360 × π × straal × straal</td></tr>
         <tr><td>balk, kubus, prisma, piramide</td><td>alle zijvlakken optellen</td></tr>
         <tr><td>cilinder</td><td>2 × π × r × r + π × d × h</td></tr>
         <tr><td>kegel (havo/vwo)</td><td>π × r × r + π × r × schuine zijde</td></tr>
