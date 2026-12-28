@@ -29,7 +29,7 @@ if(typeof document!=='undefined'){
     ${route('M102 85V68',0)}
     <path d="M96 68V36H130V44M130 56V68H108" fill="#c5e7ee" stroke="#26495b" stroke-width="2"/>
     ${route('M130 50H213',0)}
-    
+
     <path d="M113 36${Array.from({length:6},(_,i)=>' L'+(i%2?108:118)+' '+(36+(y-36)*(i+1)/6)).join(' ')}" fill="none" stroke="#243445" stroke-width="2"/>
     <rect x="96" y="${y}" width="19" height="7" fill="#973825"/>
     ${lift?stroom(`M102 85V${68-6*lift}H123V50H213`,lift):''}
