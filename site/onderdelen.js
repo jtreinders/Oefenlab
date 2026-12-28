@@ -45,7 +45,8 @@ window.VAKKEN = [
     { id: "driehoeken", naam: "Rekenen in driehoeken", icoon: "hoek", groep: "Meetkunde" },
     { id: "ruimte",         naam: "Ruimtemeetkunde", icoon: "hoek", groep: "Meetkunde" },
     { id: "eenheden",       naam: "Getallen en eenheden", icoon: "rekenmachine", groep: "Getallen en vergelijkingen" },
-    { id: "complex",        naam: "Complexe getallen", icoon: "grafiek", groep: "Complexe getallen" }
+    { id: "complex",        naam: "Complexe getallen", icoon: "grafiek", groep: "Complexe getallen" },
+    { id: "verdieping",     naam: "Verdieping",     icoon: "grafiek", groep: "Verdieping" }
   ]},
   { id: "rekenen", naam: "Rekenen", kleur: "#0e7490", onderwerpen: [
     { id: "rekenen", naam: "Start", icoon: "rekenmachine" },
