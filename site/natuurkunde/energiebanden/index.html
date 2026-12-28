@@ -27,7 +27,7 @@
 .ctlrij{display:grid;grid-template-columns:minmax(0,10em) minmax(0,1fr) minmax(0,7em);gap:6px 10px;align-items:center}
 .ctlrij label{font-weight:700;font-size:.92rem}
 .ctlrij output{font-variant-numeric:tabular-nums;text-align:right;font-weight:700}
-@media (max-width:520px){.ctlrij{grid-template-columns:minmax(0,1fr) auto}.ctlrij input[type=range]{grid-column:1/-1;order:3}}
+@media (max-width:520px){.ctlrij{grid-template-columns:minmax(0,1fr) auto;grid-auto-flow:row dense}.ctlrij input[type=range]{grid-column:1/-1}}
 .telling td:last-child{text-align:right;font-variant-numeric:tabular-nums}
 .taalrij{display:flex;flex-wrap:wrap;gap:8px;align-items:center;font-size:.92rem}
 .taalvb{font-family:"Share Tech Mono",ui-monospace,monospace;background:var(--wash);border-radius:6px;padding:.25em .6em;font-size:.95rem}
@@ -79,8 +79,9 @@
 
   <details class="card docent uitklap">
     <summary>Voor de docent: leerdoelen, model en bronnen</summary>
-    <p><b>Leerdoelen (vwo bovenbouw, quantumwereld: vaste stoffen).</b> Benoemen dat in vaste stoffen de discrete atomaire toestanden combineren tot vrijwel continue energiebanden met daartussen band-gaps; materialen en componenten analyseren met het begrip band-gap; geleiders, halfgeleiders en isolatoren onderscheiden; de werking van een zonnecel, LDR en NTC beschrijven. Daarnaast: rekenen met de energie van fotonen en het aantal fotonen of elektronen per seconde, en het practicum <i>de constante van Planck bepalen met leds</i>.</p>
+    <p><b>Leerdoelen (vwo bovenbouw, quantumwereld: vaste stoffen).</b> Benoemen dat in vaste stoffen de discrete atomaire toestanden combineren tot vrijwel continue energiebanden met daartussen band-gaps; materialen en componenten analyseren met het begrip band-gap; geleiders, halfgeleiders en isolatoren onderscheiden; de werking van een zonnecel, LDR en NTC beschrijven. Als verdieping, buiten die leerdoelen: doteren met fosfor en boor, het ontstaan van de grenslaag, doorlaat- en sperrichting, en wat er binnen een led en een zonnecel gebeurt. Daarnaast: rekenen met de energie van fotonen en het aantal fotonen of elektronen per seconde, en het practicum <i>de constante van Planck bepalen met leds</i>.</p>
     <p><b>Model.</b> De banden in <i>Van atomen naar banden</i> zijn schematisch: de breedte groeit als de atomen dichter bij elkaar komen; de energieën hebben geen echte waarde. Het aantal getekende elektronen in de geleidingsband volgt e<sup>−E<sub>gap</sub>/2kT</sup> op een logaritmische schaal. NTC: R = R₂₅·e<sup>B(1/T − 1/298)</sup> met R₂₅ = 10 kΩ en B = 3500 K. LDR: een gangbare benadering R ≈ 5 × 10⁵ · (E + 0,5)<sup>−0,85</sup> Ω (E in lux). De gestapelde zonnecel rekent met tien fotonen van 0,9 tot 3,2 eV; elke laag levert per foton zijn gap. De kniespanning van de leds is h·f/e met een kleine meetfout; echte leds wijken iets meer af.</p>
+    <p><b>Model van het kristal en de pn-overgang.</b> Het rooster is plat getekend; echt silicium heeft een ruimtelijk rooster met vier buren per atoom. Het aantal vrije deeltjes en vreemde atomen is sterk vergroot: in echt materiaal is ongeveer 1 op de miljoen atomen vreemd. De breedte van de grenslaag volgt √(0,7 V − U); de stroom stijgt steil rond 0,7 V en is in sper nul (geen lekstroom, geen doorslag). De drempel in het bandschema is boven 1,35 eV afgekapt, zodat hij in beeld past. Lading blijft altijd behouden: elk bolletje in de draad schuift één plaats op per elektron. Bij de led staat de spanning als deel van wat die kleur nodig heeft.</p>
     <p><b>Band-gaps.</b> Afgeronde tabelwaarden: Ge 0,72 · Si 1,10 · GaAs 1,40 · CdTe 1,58 · ZnSe 2,70 · ZnS 3,60 · diamant 5,3 eV; zonnebrand: Ga₂O₃ 4,4 · TiO₂ 3,3 · Ag₂O 1,9 eV.</p>
     <p><b>Examens.</b> In eigen woorden en getallen naar vwo 2021-I (gestapelde zonnecel) en vwo 2019-I (zonnebrandcrème).</p>
     <p><b>Andere labs.</b> Energieniveaus en spectraallijnen: Spectrum van waterstof. Interferentie, golffuncties en tunneling: Quantummechanica. Het optimum van de band-gap: Natuurwetten en modellen (zonnecel). Voortgang blijft alleen in deze browser (localStorage).</p>
@@ -91,10 +92,10 @@
 <!-- over-dit-onderdeel: gemaakt door tools/over_onderdeel.py -->
 <details class="over-onderdeel" style="max-width:68ch;margin:32px auto 16px;padding:0 16px;font-size:15px;line-height:1.5;color:#4a5568">
 <summary style="cursor:pointer;padding:12px 0">Over dit onderdeel</summary>
-<p>Energiebanden en band-gap: hoe banden ontstaan uit atomen, geleiders, halfgeleiders en isolatoren, NTC en LDR, zonnecel en gestapelde zonnecel, zonnebrandcrème, leds, fotonen en elektronen tellen, en het practicum de constante van Planck bepalen met leds.</p>
+<p>Energiebanden en band-gap: hoe banden ontstaan uit atomen, geleiders, halfgeleiders en isolatoren, NTC en LDR, dotering of doping, n-type en p-type, gaten, fosfor en boor, pn-overgang, pn-junctie, grenslaag, diode, doorlaatrichting en sperrichting, zonnecel en gestapelde zonnecel, zonnebrandcrème, leds, fotonen en elektronen tellen, en het practicum de constante van Planck bepalen met leds.</p>
 <p>Natuurkunde · Quantum en atomen · vwo</p>
 <p>Wat je hier leert:</p>
-<ul><li>Je kunt rekenen met de energie van een foton in J en eV en met het aantal fotonen of elektronen per seconde.</li><li>Je kunt uitleggen hoe uit discrete toestanden van atomen energiebanden ontstaan.</li><li>Je kunt met de band-gap geleiders, halfgeleiders en isolatoren onderscheiden en de bijbehorende golflengte berekenen.</li><li>Je kunt de werking van een NTC en een LDR uitleggen met het bandenmodel en ermee rekenen in een schakeling.</li><li>Je kunt uitleggen wat een zonnecel en een led met de band-gap doen, en h bepalen uit een meting aan leds.</li></ul>
+<ul><li>Je kunt rekenen met de energie van een foton in J en eV en met het aantal fotonen of elektronen per seconde.</li><li>Je kunt uitleggen hoe uit discrete toestanden van atomen energiebanden ontstaan.</li><li>Je kunt met de band-gap geleiders, halfgeleiders en isolatoren onderscheiden en de bijbehorende golflengte berekenen.</li><li>Je kunt de werking van een NTC en een LDR uitleggen met het bandenmodel en ermee rekenen in een schakeling.</li><li>Je kunt uitleggen wat doteren doet en hoe de grenslaag van een pn-overgang werkt in een diode, een led en een zonnecel.</li><li>Je kunt uitleggen wat een zonnecel en een led met de band-gap doen, en h bepalen uit een meting aan leds.</li></ul>
 <p>Verwante onderdelen:</p>
 <ul><li><a href="../../natuurkunde/quantummechanicalab.html">Quantummechanica</a></li><li><a href="../../natuurkunde/spectrumlab/index.html">Spectrum van waterstof</a></li></ul>
 </details>
@@ -104,6 +105,7 @@
 import * as M from './model.js';
 import '../../gedeeld/uitleghulp.js';
 import { HULP } from './uitleghulp.js';
+import { Kristal, Junctie, tekenKristal, tekenJunctie } from '../../gedeeld/halfgeleider.js';
 const { fmt, fmtE } = M;
 
 /* ---------- hulpjes ---------- */
@@ -172,7 +174,17 @@ function assen(b, o) {
 function plotVak(boven = 0, hoogte = H, links = 58) { return { x: links, y: boven + 26, w: W - links - 20, h: hoogte - 26 - 40 }; }
 
 /* ---------- scène bouwen ---------- */
+/* Kristal en pn-overgang (gedeeld/halfgeleider.js): het model loopt in SIM. Dezelfde proef met een andere waarde gaat door waar hij was. */
+let SIM = null, SIMSLEUTEL = '';
+const isSim = d => d.type === 'kristal' || d.type === 'junctie';
+function maakSim(d, vers) {
+  const { type, stil, verberg, onder, banden, sleutel, vooraf, ...o } = d, nieuw = type + (sleutel || '') + (o.dop || '') + (o.aantal || '') + (o.soort || '') + (o.klaar === false ? 'vers' : '') + (o.zaad || '');
+  if (!vers && SIM && nieuw === SIMSLEUTEL) SIM.zet(o);
+  else { SIMSLEUTEL = nieuw; SIM = type === 'kristal' ? new Kristal(o) : new Junctie(o); for (let i = 0; i < (vooraf || 0) * 40; i++) SIM.stap(.025); }
+  if (RM) for (let i = 0; i < 320; i++) SIM.stap(.025);                                     // minder beweging: een stilstaand beeld van na 8 seconden
+}
 function toonScene(d, cap) {
+  if (isSim(d)) maakSim(d); else { SIM = null; SIMSLEUTEL = ''; }
   S = { ...d, tijd: 0 };
   if (cap) caption(cap[0], cap[1]);
   cv.setAttribute('aria-label', beschrijf());
@@ -180,30 +192,32 @@ function toonScene(d, cap) {
 }
 function beschrijf() {
   const m = S.mat ? M.materiaal(S.mat) : null;
-  return { band: `Energiebanden van ${m?.n || 'een materiaal'}, met de elektronen`, splitsen: `Energieniveaus van ${S.N} atomen naast elkaar`, ntc: 'NTC: banden en weerstand bij een temperatuur', ldr: 'LDR: banden en weerstand bij een hoeveelheid licht', zonnecel: 'Een foton valt op een zonnecel: wat wordt elektrische energie en wat warmte', stapel: 'Gestapelde zonnecel met fotonen die door de lagen gaan', zonnebrand: 'Spectrum met het deel dat een stof in zonnebrandcrème absorbeert', fotonen: 'Een lamp die fotonen uitzendt', led: 'Leds van verschillende kleuren', ledgap: 'Een led: een elektron valt over de gap en zendt een foton uit', planck: 'Grafiek van de kniespanning tegen de frequentie' }[S.type] || 'Beeld bij energiebanden en halfgeleiders';
+  return { band: `Energiebanden van ${m?.n || 'een materiaal'}, met de elektronen`, splitsen: `Energieniveaus van ${S.N} atomen naast elkaar`, ntc: 'NTC: banden en weerstand bij een temperatuur', ldr: 'LDR: banden en weerstand bij een hoeveelheid licht', zonnecel: 'Een foton valt op een zonnecel: wat wordt elektrische energie en wat warmte', stapel: 'Gestapelde zonnecel met fotonen die door de lagen gaan', zonnebrand: 'Spectrum met het deel dat een stof in zonnebrandcrème absorbeert', fotonen: 'Een lamp die fotonen uitzendt', led: 'Leds van verschillende kleuren', kristal: { geen: 'Zuiver silicium: elk atoom zit met vier bindingen aan zijn buren', n: 'n-type silicium: fosforatomen in het rooster, met vrije elektronen', p: 'p-type silicium: booratomen in het rooster, met gaten' }[S.dop] + (S.U ? ', met een spanning erop' : ''), junctie: S.los ? 'Een stuk p-type en een stuk n-type, los van elkaar' : `pn-overgang ${{ diode: 'in een diode', led: 'in een led', zonnecel: 'in een zonnecel met licht erop' }[S.soort || 'diode']}${S.soort === 'zonnecel' ? '' : S.U > 0 ? ', in doorlaatrichting' : S.U < 0 ? ', in sperrichting' : ''}. In de grenslaag zitten geen vrije elektronen en gaten.`, ledgap: 'Een led: een elektron valt over de gap en zendt een foton uit', planck: 'Grafiek van de kniespanning tegen de frequentie' }[S.type] || 'Beeld bij energiebanden en halfgeleiders';
 }
 function legenda() {
   const dot = (k, t) => `<span><i class="dot" style="background:${k}"></i>${t}</span>`;
   let h = '';
   if (['band', 'ntc', 'ldr', 'ledgap'].includes(S.type)) h = dot(K.blauw, 'elektron') + (['ntc', 'ldr'].includes(S.type) ? dot('#fff;border:2px solid ' + K.rood, 'gat: lege plek') : '') + dot('#cfd6e2', 'bezette toestanden') + dot('#f5f7fb', 'vrije toestanden');
   else if (S.type === 'zonnecel') h = dot(K.blauw, 'elektron') + dot('#fff;border:2px solid ' + K.rood, 'gat: lege plek') + dot(K.groen, 'elektrische energie') + dot('#f4a27a', 'warmte');
+  else if (S.type === 'kristal') h = dot('#a9bff0', 'elektron in een binding') + dot(K.blauw, 'vrij elektron') + dot('#fff;border:2px solid ' + K.rood, 'gat: hier mist een elektron');
+  else if (S.type === 'junctie') h = dot(K.blauw, 'vrij elektron') + dot('#fff;border:2px solid ' + K.rood, 'gat') + dot(K.rood + ';border-radius:2px', '+ vaste lading') + dot(K.blauw + ';border-radius:2px', '− vaste lading');
   else if (S.type === 'planck') h = dot(K.blauw, 'meting') + dot(K.vak, 'beste lijn door de oorsprong');
   $('#legenda').innerHTML = h;
 }
 function caption(f, t) { $('#caption').innerHTML = `<div class="f">${f || ''}</div><div class="hand">${t || ''}</div>`; }
 $('#pauze').onclick = () => { PAUZE = !PAUZE; $('#pauze').setAttribute('aria-pressed', String(PAUZE)); $('#pauze').textContent = PAUZE ? '▶ Verder' : '⏸ Pauzeren'; };
-$('#opnieuw').onclick = () => { S.tijd = 0; S.stil = false; DIRTY = true; };
+$('#opnieuw').onclick = () => { if (isSim(S)) maakSim(S, true); S.tijd = 0; S.stil = false; DIRTY = true; };
 let laatst = 0;
 function lus(ts) {
   const dt = Math.min(0.05, (ts - laatst) / 1000 || 0); laatst = ts;
-  if (!PAUZE && !document.hidden && !S.stil) { S.tijd = RM ? 1e6 : S.tijd + dt; DIRTY = true; }
+  if (!PAUZE && !document.hidden && !S.stil) { if (SIM && !RM) SIM.stap(dt); S.tijd = RM ? 1e6 : S.tijd + dt; DIRTY = true; }
   if (DIRTY) { DIRTY = false; teken(); }
   requestAnimationFrame(lus);
 }
 requestAnimationFrame(lus);
 function teken() {
   ctx.clearRect(0, 0, W, H); ctx.fillStyle = '#fff'; ctx.fillRect(0, 0, W, H);
-  ({ band: () => tekenBand(S.mat, { U: S.U ?? 0, T: S.T ?? 300 }), splitsen: tekenSplitsen, ntc: tekenNTC, ldr: tekenLDR, zonnecel: tekenZonnecel, stapel: tekenStapel, zonnebrand: tekenZonnebrand, fotonen: tekenFotonen, led: tekenLeds, ledgap: tekenLedgap, planck: tekenPlanck }[S.type] || (() => {}))();
+  ({ band: () => tekenBand(S.mat, { U: S.U ?? 0, T: S.T ?? 300 }), splitsen: tekenSplitsen, ntc: tekenNTC, ldr: tekenLDR, zonnecel: tekenZonnecel, stapel: tekenStapel, zonnebrand: tekenZonnebrand, fotonen: tekenFotonen, led: tekenLeds, ledgap: tekenLedgap, planck: tekenPlanck, kristal: () => tekenKristal(ctx, W, H, SIM, { banden: S.banden }), junctie: () => tekenJunctie(ctx, W, H, SIM, { onder: S.onder, kleur: S.kleur }) }[S.type] || (() => {}))();
 }
 
 /* ---------- het bandschema ---------- */
@@ -437,6 +451,7 @@ function oefenBeeld() { toonScene({ type: 'band', mat: 'Si', U: 2 }, ['Energieba
    OEFENEN
    ===================================================================== */
 const ROUND_LEN = 6, MASTER = 5, SUPPORT = ['full', 'medium', 'none'], SUP_LABEL = { full: 'Met hulp', medium: 'Minder hulp', none: 'Zelfstandig' };
+const nr = l => M.LEVELS.indexOf(l) + 1;
 let PROG = lees('voortgang', {}), R = null, Q = null;
 function renderOefen() {
   if (R && R.klaar) return renderResultaat();
@@ -446,7 +461,7 @@ function renderOefen() {
       <details class="info"><summary aria-label="Hoe werkt het leerpad?"><span aria-hidden="true">?</span></summary><div><p>Elk onderdeel heeft rondes van ${ROUND_LEN} vragen. Heb je er ${MASTER} foutloos, dan beheers je het onderdeel.</p><p>Getallen mag je typen als 4,5e3 of 4,5·10^3. Een min-teken geeft de richting: naar links is negatief. Een afwijking tot 3 % door afronden telt als goed.</p></div></details></div>
     <p class="hand">Werk van boven naar beneden. Je begint met veel hulp. Gaat het goed, dan wordt de hulp minder. Maak je een fout, dan krijg je weer meer hulp.</p>
     <ol class="path">${M.LEVELS.map(l => { const p = PROG[l.id] || {}; return `<li class="${p.mastered ? 'mastered' : ''} ${l === next ? 'next' : ''}">
-      <span class="lvnum">${p.mastered ? '✓' : l.id}</span>
+      <span class="lvnum">${p.mastered ? '✓' : nr(l)}</span>
       <div class="lvtxt"><strong>${l.title}</strong><span class="small">${l.desc}</span><span class="ex">${l.ex}</span></div>
       <div class="lvact"><button type="button" class="btn sec" data-start="${l.id}">Start</button><span class="small">${p.mastered ? 'beheerst' : p.best !== undefined ? `beste: ${p.best} van ${ROUND_LEN}` : 'nog niet gedaan'}</span></div></li>`; }).join('')}</ol>
     <p class="small">Je voortgang blijft bewaard in deze browser.</p></section>`;
@@ -481,7 +496,7 @@ function stapHtml(s, i) {
 function renderVraag() {
   const L = M.LEVELS.find(l => l.id === R.level);
   const code = '';
-  $('#left').innerHTML = `<div class="qhead"><span>${L.id}. ${L.title} · vraag ${R.i + 1} van ${ROUND_LEN}</span><span class="tag">${Q.tag}</span>${supportDots()}<span class="grow"></span><button type="button" class="link" id="stop">Stoppen</button></div>
+  $('#left').innerHTML = `<div class="qhead"><span>${nr(L)}. ${L.title} · vraag ${R.i + 1} van ${ROUND_LEN}</span><span class="tag">${Q.tag}</span>${supportDots()}<span class="grow"></span><button type="button" class="link" id="stop">Stoppen</button></div>
     <div class="prompt"><div class="ask">${Q.ask}</div><div class="big">${Q.big}</div>${Q.ctx ? `<div class="ctx">${Q.ctx}</div>` : ''}${Q.bron ? `<div class="bron">${Q.bron}</div>` : ''}</div>
     ${code}${Q.vis.slice(0, Q.stap + 1).map((s, i) => stapHtml(s, i)).join('')}
     ${Q.klaar ? '' : `<div class="actions" id="voordoenrij">${Q.speelt ? `<span class="small" aria-live="polite">Wordt voorgedaan…</span><button type="button" class="btn sec" id="overslaan">⏭ Toon alles direct</button>` : `<button type="button" class="btn sec" id="voordoen">▶ Doe alles voor</button><span class="small">Telt niet als foutloos.</span>`}</div>`}<div id="nextwrap"></div>`;
@@ -563,6 +578,10 @@ const SIT = [
   { n: 'Geleider, halfgeleider of isolator', soort: 'band' },
   { n: 'NTC: weerstand en temperatuur', soort: 'ntc' },
   { n: 'LDR: weerstand en licht', soort: 'ldr' },
+  { n: 'Silicium doteren: n-type en p-type', soort: 'kristal' },
+  { n: 'De pn-overgang: grenslaag en diode', soort: 'pn' },
+  { n: 'Led van binnen', soort: 'ledpn' },
+  { n: 'Zonnecel van binnen', soort: 'zonpn' },
   { n: 'Zonnecel: één foton', soort: 'zonnecel' },
   { n: 'Gestapelde zonnecel', soort: 'stapel' },
   { n: 'Zonnebrandcrème', soort: 'zonnebrand' },
@@ -574,13 +593,19 @@ const LU_SOORT = {
   band: ['Grijs = bezette toestanden, wit = vrije toestanden, blauwe bolletjes = elektronen.', 'Zet er spanning op. Alleen elektronen met vrije toestanden vlak boven zich kunnen gaan bewegen.', 'Bij een halfgeleider zitten er door de warmte een paar elektronen in de geleidingsband.'],
   ntc: ['Hoe warmer, hoe meer elektronen de gap oversteken.', 'Meer elektronen in de geleidingsband: kleinere weerstand. NTC = negatieve temperatuurcoëfficiënt.'],
   ldr: ['Fotonen geven elektronen genoeg energie om de gap over te steken.', 'Meer licht: meer elektronen in de geleidingsband, kleinere weerstand.'],
+  kristal: ['Elk siliciumatoom deelt vier paren elektronen met zijn buren. Die lichtblauwe elektronen zitten vast.', 'Fosfor (P) heeft één elektron meer: dat komt los. Boor (B) heeft er één minder: daar zit een gat.', 'Een gat verplaatst zich doordat een buurelektron erin springt. Volg één gat en kijk welke kant de elektronen op springen.', 'In het echt is maar ongeveer 1 op de miljoen atomen vreemd. In het beeld zijn het er veel meer.'],
+  pn: ['Haal de stukken uit elkaar en zet ze weer tegen elkaar. Kijk wat er bij de grens gebeurt.', 'Een elektron dat een gat vult, verdwijnt als vrij deeltje. De vaste ladingen blijven over: + aan de n-kant, − aan de p-kant.', 'Die ladingen maken een elektrisch veld dat nieuwe elektronen tegenhoudt. Daarom stopt het oversteken vanzelf.', 'Eén bolletje in de draad schuift één plaats op als er één elektron in of uit het kristal gaat.'],
+  ledpn: ['In doorlaatrichting vallen bij de grenslaag steeds elektronen in gaten.', 'Bij een led komt de energie vrij als een foton. De gap bepaalt de kleur.', 'Zet de spanning lager. De stroom stopt en het licht gaat uit.'],
+  zonpn: ['Een foton maakt een elektron los en laat een gat achter.', 'Gebeurt dat in of vlak bij de grenslaag, dan trekt het veld ze uit elkaar. Dat geeft stroom.', 'Gebeurt het ver weg, dan vallen elektron en gat weer samen. Die energie wordt warmte.'],
   zonnecel: ['Onder de gap gaat het foton erdoor.', 'Boven de gap komt het elektron hoog in de geleidingsband en valt dan naar de onderkant: dat verschil wordt warmte.', 'Bruikbaar is alleen de gap. Probeer rood, groen en uv op silicium.'],
   stapel: ['Elke laag absorbeert alle fotonen boven zijn gap, maar levert per foton alleen zijn gap.', 'Zet de grootste gap bovenaan en kijk wat er met het rendement gebeurt.'],
   zonnebrand: ['Een stof met een band-gap absorbeert alles met een kortere golflengte dan λ = h·c/E<sub>gap</sub>.', 'Goede zonnebrandcrème houdt uv-B tegen, maar geen zichtbaar licht.'],
   fotonen: ['Eén foton heeft E = h·c/λ.', 'Het vermogen is de energie per seconde: fotonen per seconde = P/E.'],
   planck: ['Bij de kniespanning krijgt elk elektron net genoeg energie voor één foton: e·U = h·f.', 'Zet U tegen f: een rechte lijn door de oorsprong met rc = h/e.', 'Leg zelf een lijn met de schuif en vergelijk h met Binas.']
 };
-let V = { i: 0, N: 2, d: 0.9, mat: 'Si', U: 0, T: 300, Tc: 20, lux: 50, l: 620, zmat: 'Si', lagen: ['Si', 'CdTe', 'ZnSe'], zb: 1, fl: 'led', rc: null, lijn: false };
+let V = { i: 0, N: 2, d: 0.9, mat: 'Si', U: 0, T: 300, Tc: 20, lux: 50, l: 620, zmat: 'Si', lagen: ['Si', 'CdTe', 'ZnSe'], zb: 1, fl: 'led', rc: null, lijn: false, dop: 'n', aantal: 3, Tk: 300, Uk: 0, kb: false, los: false, Upn: 0, onder: 'kring', lk: 'rood', Uled: 0.75, licht: 0.6 };
+const LEDKLEUR = { rood: [1.97, 630], groen: [2.36, 525], blauw: [2.64, 470] };
+const CAP_DOP = { geen: ['Zuiver silicium', 'Alle elektronen zitten vast in bindingen. Alleen warmte maakt er af en toe een los.'], n: ['n-type', 'Fosfor geeft één elektron per atoom weg. Zelf blijft het achter als vaste + lading.'], p: ['p-type', 'Boor mist één elektron. Dat gat schuift door het kristal. Boor blijft achter als vaste − lading.'] };
 const BRONNEN = { led: { n: 'ledlamp', P: 0.12, l: 630 }, laser: { n: 'laserpointer', P: 0.005, l: 532 }, uv: { n: 'uv-lamp', P: 10, l: 365 }, magnetron: { n: 'magnetron', P: 800, l: 2.998e8 / 2.45e9 * 1e9 } };
 function startVrij(i = V.i) { V.i = i; vrijBeeld(SIT[i]); }
 function vrijBeeld(s) {
@@ -588,6 +613,10 @@ function vrijBeeld(s) {
   if (s.soort === 'band') { const m = M.materiaal(V.mat); toonScene({ type: 'band', mat: V.mat, U: V.U, T: 300 }, [m.n, m.uitleg]); }
   if (s.soort === 'ntc') toonScene({ type: 'ntc', T: V.Tc + 273.15 }, ['NTC', `Bij ${V.Tc} °C: R = ${fmt(M.ntcR(V.Tc + 273.15) / 1000, 3)} kΩ`]);
   if (s.soort === 'ldr') toonScene({ type: 'ldr', lux: V.lux }, ['LDR', `Bij ${fmt(V.lux, 3)} lux: R = ${fmt(M.ldrR(V.lux) / 1000, 3)} kΩ`]);
+  if (s.soort === 'kristal') toonScene({ type: 'kristal', dop: V.dop, aantal: V.aantal, T: V.Tk, U: V.Uk, banden: V.kb, sleutel: 'vrij' }, CAP_DOP[V.dop]);
+  if (s.soort === 'pn') toonScene({ type: 'junctie', soort: 'diode', los: V.los, U: V.los ? 0 : V.Upn, onder: V.onder, sleutel: 'vrij' }, V.los ? ['p-type en n-type los van elkaar', 'Links veel gaten, rechts veel elektronen. Er steekt nog niets over.'] : V.Upn < 0 ? ['Sperrichting', 'De grenslaag wordt breder. Er loopt geen stroom.'] : V.Upn >= .6 ? ['Doorlaatrichting', 'De grenslaag is bijna weg. Elektronen steken steeds over en vullen gaten: er loopt stroom.'] : V.Upn > 0 ? ['Doorlaatrichting, te weinig spanning', 'De drempel is lager, maar nog te hoog. Er loopt bijna geen stroom.'] : ['De pn-overgang', 'In de grenslaag zijn de elektronen en gaten verdwenen. Alleen de vaste ladingen zijn er nog.']);
+  if (s.soort === 'ledpn') { const [gap, l] = LEDKLEUR[V.lk]; toonScene({ type: 'junctie', soort: 'led', U: V.Uled, onder: V.onder, kleur: M.kleurVan(l), sleutel: 'vrij' }, [`Led met een gap van ${fmt(gap, 3)} eV`, V.Uled >= .6 ? `Elk elektron dat een gat vult, kan een foton van ongeveer ${l} nm geven.` : 'Te weinig spanning: er steken geen elektronen over en er is geen licht.']); }
+  if (s.soort === 'zonpn') toonScene({ type: 'junctie', soort: 'zonnecel', licht: V.licht, onder: V.onder, sleutel: 'vrij' }, ['Zonnecel', V.licht > 0 ? 'Het veld in de grenslaag trekt elektron en gat uit elkaar. Het elektron gaat door de draad terug.' : 'Geen licht: er komen geen elektronen los, dus er is geen stroom.']);
   if (s.soort === 'zonnecel') toonScene({ type: 'zonnecel', l: V.l, mat: V.zmat }, ['Zonnecel', `${V.l} nm (${M.soortLicht(V.l)}) op ${M.materiaal(V.zmat).n}`]);
   if (s.soort === 'stapel') toonScene({ type: 'stapel', lagen: V.lagen }, ['Gestapelde zonnecel', 'Van boven naar beneden: ' + V.lagen.join(' → ')]);
   if (s.soort === 'zonnebrand') toonScene({ type: 'zonnebrand', i: V.zb }, ['Zonnebrandcrème', M.ZONNEBRAND[V.zb].n]);
@@ -595,12 +624,27 @@ function vrijBeeld(s) {
   if (s.soort === 'planck') toonScene({ type: 'planck', lijn: V.lijn, rcEigen: V.rc }, ['Practicum: Planck met leds', 'Kniespanning tegen frequentie']);
 }
 const schuif = (id, label, min, max, stap, val, uit) => `<label for="${id}">${label}</label><input type="range" id="${id}" min="${min}" max="${max}" step="${stap}" value="${val}"><output id="${id}O">${uit}</output>`;
+const ONDER = [['kring', 'de schakeling'], ['banden', 'de energiebanden']];
+const groep = (label, naam, lijst, nu) => `<div class="small" id="g-${naam}">${label}</div><div class="knoprij" role="group" aria-labelledby="g-${naam}">${lijst.map(([k, n]) => `<button type="button" class="chipbtn" data-g="${naam}" data-v="${k}" aria-pressed="${k === nu}">${n}</button>`).join('')}</div>`;
+const snel = lijst => `<div class="knoprij" role="group" aria-label="Snel kiezen">${lijst.map(([v, n]) => `<button type="button" class="chipbtn" data-snel="${v}">${n}</button>`).join('')}</div>`;
+/* Tellers bij het kristal: ze tellen wat er in het beeld staat. */
+function telSim() {
+  const t = $('#ktab'); if (!t || !SIM) return; let r;
+  if (S.type === 'kristal') { const d = SIM.dragers, v = SIM.vreemd.filter(x => x.geladen).length; r = [['vrije elektronen', d.elektronen], ['gaten', d.gaten], [SIM.dop === 'p' ? 'boorionen (−)' : SIM.dop === 'n' ? 'fosforionen (+)' : 'vreemde atomen', v], ['lading van het hele kristal', 0], ['elektronen door de draad', SIM.draadDoel]]; }
+  else r = [['kale vaste ladingen per kant', SIM.N], ['drempel voor de elektronen', SIM.soort === 'led' ? (SIM.drempel < .15 ? 'bijna weg' : SIM.drempel < .5 ? 'lager' : 'hoog') : fmt(SIM.drempel, 2) + ' eV'], [SIM.soort === 'zonnecel' ? 'elektronen door de lamp' : 'elektronen door de draad', Math.abs(SIM.draadDoel)]];
+  const h = r.map(([a, b]) => `<tr><td>${a}</td><td>${b}</td></tr>`).join(''); if (t.innerHTML !== h) t.innerHTML = h;
+}
+setInterval(() => { if (TAB === 'vrij' && !document.hidden) telSim(); }, 300);
 function renderVrij() {
   const s = SIT[V.i]; let inhoud = '';
   if (s.soort === 'splitsen') inhoud = `<p>Atomen in een vaste stof staan dicht bij elkaar. Wat gebeurt er met hun energieniveaus?</p><div class="ctlrij">${schuif('sN', 'aantal atomen', 1, 40, 1, V.N, V.N)}${schuif('sd', 'afstand tussen de atomen', 0.3, 1.2, 0.05, V.d, fmt(V.d, 2))}</div><div class="fb info" id="sfb"></div>`;
   else if (s.soort === 'band') inhoud = `<p>Kies een materiaal en zet er spanning op. Welke elektronen gaan bewegen?</p><label class="small" for="bmat">Materiaal</label><select id="bmat">${M.MATERIALEN.map(m => `<option value="${m.id}" ${m.id === V.mat ? 'selected' : ''}>${m.n} (${m.soort}${m.gap ? ', ' + fmt(m.gap, 3) + ' eV' : ''})</option>`).join('')}</select><div class="ctlrij" style="margin-top:8px">${schuif('bU', 'spanning', 0, 5, 0.5, V.U, V.U + ' V')}</div><div class="fb info" id="bfb">${M.materiaal(V.mat).uitleg}</div>`;
   else if (s.soort === 'ntc') inhoud = `<p>Een NTC is een halfgeleider waarvan de weerstand daalt als hij warmer wordt.</p><div class="ctlrij">${schuif('nT', 'temperatuur', -20, 100, 5, V.Tc, V.Tc + ' °C')}</div>`;
   else if (s.soort === 'ldr') inhoud = `<p>Een LDR is een halfgeleider waarvan de weerstand daalt als er meer licht op valt.</p><div class="ctlrij">${schuif('lx', 'verlichting', 0, 3, 0.1, Math.log10(V.lux + 1).toFixed(1), fmt(V.lux, 3) + ' lux')}</div><p class="small">0 lux: donker · 500 lux: klaslokaal · 1000 lux en meer: daglicht</p>`;
+  else if (s.soort === 'kristal') inhoud = `<p>Stop een paar vreemde atomen in het silicium. Wat verandert er aan de elektronen?</p>${groep('Vreemde atomen', 'dop', [['geen', 'geen'], ['n', 'fosfor (P)'], ['p', 'boor (B)']], V.dop)}<div class="ctlrij" style="margin-top:8px">${schuif('ka', 'aantal vreemde atomen', 1, 6, 1, V.aantal, V.aantal)}${schuif('kT', 'temperatuur', 100, 450, 50, V.Tk, V.Tk + ' K')}${schuif('kU', 'spanning', 0, 3, 1, V.Uk, V.Uk ? V.Uk + ' stap' + (V.Uk > 1 ? 'pen' : '') : 'uit')}</div><label class="small" style="display:flex;gap:8px;align-items:center;min-height:44px"><input type="checkbox" id="kb" ${V.kb ? 'checked' : ''}> Toon ook de energiebanden</label><table class="telling"><tbody id="ktab"></tbody></table>`;
+  else if (s.soort === 'pn') inhoud = `<p>Zet p-type en n-type tegen elkaar. Er ontstaat een grenslaag. Zet er daarna een spanning op.</p><div class="actions"><button type="button" class="btn sec" id="pnlos">${V.los ? 'Zet de stukken tegen elkaar' : 'Haal de stukken uit elkaar'}</button></div><div class="ctlrij">${schuif('pU', 'spanning over de overgang', -5, 0.8, 0.05, V.Upn, fmt(V.Upn, 2) + ' V')}</div>${snel([[-4, 'sper'], [0, '0 V'], [.75, 'doorlaat']])}${groep('Onder het kristal', 'onder', ONDER, V.onder)}<table class="telling"><tbody id="ktab"></tbody></table>`;
+  else if (s.soort === 'ledpn') inhoud = `<p>In een led vullen elektronen gaten in de grenslaag. Waar komt het licht vandaan?</p>${groep('Kleur van de led', 'lk', [['rood', 'rood'], ['groen', 'groen'], ['blauw', 'blauw']], V.lk)}<div class="ctlrij" style="margin-top:8px">${schuif('lU', 'spanning (als deel van wat nodig is)', 0, 100, 5, Math.round(V.Uled / .8 * 100), Math.round(V.Uled / .8 * 100) + ' %')}</div>${groep('Onder het kristal', 'onder', ONDER, V.onder)}<table class="telling"><tbody id="ktab"></tbody></table><p class="small">Een blauwe led heeft een grotere gap en dus een hogere spanning nodig dan een rode. Zie <i>Planck bepalen met leds</i>.</p>`;
+  else if (s.soort === 'zonpn') inhoud = `<p>Laat fotonen op de pn-overgang vallen. Welke fotonen leveren stroom op?</p><div class="ctlrij">${schuif('zi', 'hoeveelheid licht', 0, 100, 10, Math.round(V.licht * 100), Math.round(V.licht * 100) + ' %')}</div>${groep('Onder het kristal', 'onder', [['kring', 'de stroomkring'], ['banden', 'de energiebanden']], V.onder)}<table class="telling"><tbody id="ktab"></tbody></table>`;
   else if (s.soort === 'zonnecel') inhoud = `<p>Eén foton valt op een zonnecel. Hoeveel energie wordt elektrische energie?</p><label class="small" for="zmat">Materiaal</label><select id="zmat">${M.MATERIALEN.filter(m => m.gap > 0).map(m => `<option value="${m.id}" ${m.id === V.zmat ? 'selected' : ''}>${m.n} (${fmt(m.gap, 3)} eV)</option>`).join('')}</select><div class="ctlrij" style="margin-top:8px">${schuif('zl', 'golflengte', 250, 1300, 5, V.l, V.l + ' nm')}</div><div class="actions"><button type="button" class="btn" id="zstart">▶ Foton afvuren</button></div>`;
   else if (s.soort === 'stapel') inhoud = `<p>Stapel drie laagjes op elkaar. Fotonen die een laag niet absorbeert, gaan erdoor. Welke volgorde geeft het hoogste rendement? (Naar examen vwo 2021-I.)</p>${[0, 1, 2].map(k => `<label class="small" for="sl${k}">Laag ${k + 1} (${k === 0 ? 'boven' : k === 2 ? 'onder' : 'midden'})</label><select id="sl${k}">${M.TANDEM.map(t => `<option value="${t.id}" ${V.lagen[k] === t.id ? 'selected' : ''}>${t.id} (${fmt(t.gap, 3)} eV)</option>`).join('')}</select>`).join('')}<div class="fb info" id="stfb"></div>`;
   else if (s.soort === 'zonnebrand') inhoud = `<p>Welke stof houdt uv-B tegen, maar laat zichtbaar licht door? (Naar examen vwo 2019-I.)</p><div class="knoprij" role="group" aria-label="Stof">${M.ZONNEBRAND.map((z, k) => `<button type="button" class="chipbtn" data-z="${k}" aria-pressed="${k === V.zb}">${z.f} (${fmt(z.gap, 2)} eV)</button>`).join('')}</div>`;
@@ -624,6 +668,12 @@ function renderVrij() {
   if (s.soort === 'band') { $('#bmat').onchange = e => { V.mat = e.target.value; $('#bfb').innerHTML = M.materiaal(V.mat).uitleg; vrijBeeld(s_); }; $('#bU').oninput = e => { V.U = +e.target.value; $('#bUO').textContent = V.U + ' V'; S.U = V.U; DIRTY = true; }; }
   if (s.soort === 'ntc') $('#nT').oninput = e => { V.Tc = +e.target.value; $('#nTO').textContent = V.Tc + ' °C'; vrijBeeld(s_); };
   if (s.soort === 'ldr') $('#lx').oninput = e => { V.lux = Math.round(10 ** +e.target.value - 1); $('#lxO').textContent = fmt(V.lux, 3) + ' lux'; vrijBeeld(s_); };
+  $('#left').querySelectorAll('[data-g]').forEach(b => b.onclick = () => { V[b.dataset.g] = b.dataset.v; $('#left').querySelectorAll(`[data-g="${b.dataset.g}"]`).forEach(x => x.setAttribute('aria-pressed', String(x === b))); if (b.dataset.g === 'dop') $('#ka').disabled = V.dop === 'geen'; vrijBeeld(s_); telSim(); });
+  if (s.soort === 'kristal') { $('#ka').disabled = V.dop === 'geen'; $('#ka').oninput = e => { V.aantal = +e.target.value; $('#kaO').textContent = V.aantal; vrijBeeld(s_); }; $('#kT').oninput = e => { V.Tk = +e.target.value; $('#kTO').textContent = V.Tk + ' K'; vrijBeeld(s_); }; $('#kU').oninput = e => { V.Uk = +e.target.value; $('#kUO').textContent = V.Uk ? V.Uk + ' stap' + (V.Uk > 1 ? 'pen' : '') : 'uit'; vrijBeeld(s_); }; $('#kb').onchange = e => { V.kb = e.target.checked; vrijBeeld(s_); }; telSim(); }
+  if (s.soort === 'pn') { const w = u => { V.Upn = u; $('#pU').value = u; $('#pUO').textContent = fmt(u, 2) + ' V'; vrijBeeld(s_); telSim(); }; $('#pU').disabled = V.los; $('#pU').oninput = e => w(+e.target.value); $('#left').querySelectorAll('[data-snel]').forEach(b => { b.disabled = V.los; b.onclick = () => w(+b.dataset.snel); });
+    $('#pnlos').onclick = () => { V.los = !V.los; V.Upn = 0; if (V.los) vrijBeeld(s_); else { vrijBeeld(s_); SIM.klaar = false; SIM.reset(); SIM.schuif = 1; } renderVrij(); $('#pnlos').focus(); }; telSim(); }
+  if (s.soort === 'ledpn') { $('#lU').oninput = e => { V.Uled = +e.target.value / 100 * .8; $('#lUO').textContent = e.target.value + ' %'; vrijBeeld(s_); }; telSim(); }
+  if (s.soort === 'zonpn') { $('#zi').oninput = e => { V.licht = +e.target.value / 100; $('#ziO').textContent = e.target.value + ' %'; vrijBeeld(s_); }; telSim(); }
   if (s.soort === 'zonnecel') { $('#zmat').onchange = e => { V.zmat = e.target.value; vrijBeeld(s_); }; $('#zl').oninput = e => { V.l = +e.target.value; $('#zlO').textContent = V.l + ' nm'; vrijBeeld(s_); }; $('#zstart').onclick = () => vrijBeeld(s_); }
   if (s.soort === 'stapel') { const w = () => { const r = M.stapel(V.lagen.map(id => M.TANDEM.find(t => t.id === id)), M.FOTONEN_ZON), best = M.stapel(M.TANDEM.filter(t => V.lagen.includes(t.id)).sort((a, b) => b.gap - a.gap), M.FOTONEN_ZON); $('#stfb').innerHTML = `Rendement: <b>${fmt(r.rendement * 100, 3)} %</b>. Met deze drie laagjes kan het hoogstens ${fmt(best.rendement * 100, 3)} % worden.`; vrijBeeld(s_); }; [0, 1, 2].forEach(k => $('#sl' + k).onchange = e => { V.lagen[k] = e.target.value; w(); }); w(); }
   if (s.soort === 'zonnebrand') document.querySelectorAll('[data-z]').forEach(b => b.onclick = () => { V.zb = +b.dataset.z; document.querySelectorAll('[data-z]').forEach(x => x.setAttribute('aria-pressed', String(x === b))); vrijBeeld(s_); });
@@ -652,6 +702,18 @@ const REEKSEN = [
     { id: 'nl-ntc-warm', t: 'NTC warm', p: 'Wordt het warmer, dan krijgen meer elektronen genoeg energie om de gap over te steken. De weerstand <b>daalt</b>: negatieve temperatuurcoëfficiënt.', sc: { type: 'ntc', T: 353 } },
     { id: 'nl-ldr-donker', t: 'LDR in het donker', p: 'Een LDR is ook een halfgeleider. In het donker steken er bijna geen elektronen de gap over: de weerstand is groot.', sc: { type: 'ldr', lux: 1 } },
     { id: 'nl-ldr-licht', t: 'LDR in het licht', p: 'Fotonen met genoeg energie brengen elektronen naar de geleidingsband. Hoe meer licht, hoe kleiner de weerstand.', sc: { type: 'ldr', lux: 1000 } }] },
+  { n: 'Doteren', stappen: [
+    { id: 'dt-gat', t: 'Elektron en gat', p: 'In zuiver silicium zit elk elektron vast in een binding. Warmte trilt er soms een los. Er ontstaan dan twee dingen: een <b>vrij elektron</b> en een lege plek, een <b>gat</b>. Een buurelektron kan in het gat springen. Zo schuift het gat door het kristal.', sc: { type: 'kristal', dop: 'geen', T: 400, U: 0, banden: true, sleutel: 'dt1' } },
+    { id: 'dt-fosfor', t: 'n-type: fosfor erbij', p: 'Vervang een paar siliciumatomen door fosfor. Fosfor heeft <b>vijf</b> valentie-elektronen, maar er zijn maar vier bindingen. Het vijfde elektron komt los. Het fosforatoom blijft achter met lading <b>+</b> en zit vast. Zo’n stof heet <b>n-type</b>.', sc: { type: 'kristal', dop: 'n', aantal: 4, T: 200, U: 0, banden: true, sleutel: 'dt2' } },
+    { id: 'dt-boor', t: 'p-type: boor erbij', p: 'Boor heeft maar <b>drie</b> valentie-elektronen. In een van de vier bindingen mist er een: daar zit een gat. Springt een buurelektron erin, dan krijgt boor lading <b>−</b> en is het gat vrij. Zo’n stof heet <b>p-type</b>.', sc: { type: 'kristal', dop: 'p', aantal: 4, T: 200, U: 0, banden: true, sleutel: 'dt3' } },
+    { id: 'dt-stroom', t: 'Stroom in p-type', p: 'Zet er spanning op. Elektronen springen van gat naar gat, richting de <b>pluspool</b>. De gaten schuiven daardoor de andere kant op, naar de <b>minpool</b>. Een gat gedraagt zich als een <b>positieve</b> ladingdrager.', sc: { type: 'kristal', dop: 'p', aantal: 5, T: 200, U: 2, sleutel: 'dt4', vooraf: 2 } }] },
+  { n: 'De pn-overgang', stappen: [
+    { id: 'pn-los', t: 'Twee stukken, nog los', p: 'Links p-type met veel gaten, rechts n-type met veel vrije elektronen. De bleke vierkantjes zijn de vaste ladingen van boor (−) en fosfor (+). Beide stukken zijn <b>neutraal</b>: er zijn evenveel losse als vaste ladingen.', sc: { type: 'junctie', los: true, onder: 'banden', sleutel: 'pn1' } },
+    { id: 'pn-grenslaag', t: 'De grenslaag ontstaat', p: 'Tegen elkaar steken elektronen over en vullen ze gaten. Bij de grens verdwijnen de losse deeltjes. De <b>vaste ladingen blijven over</b>. Die maken een elektrisch veld dat nieuwe elektronen terugduwt. Het oversteken stopt vanzelf: de <b>grenslaag</b> is klaar.', sc: { type: 'junctie', klaar: false, onder: 'banden', sleutel: 'pn2' } },
+    { id: 'pn-doorlaat', t: 'Doorlaatrichting', p: 'Verbind de p-kant met de <b>plus</b>. De spanning werkt tegen het veld in. De grenslaag wordt smal en de drempel laag. Vanaf ongeveer 0,7 V (silicium) steken steeds elektronen over: er loopt <b>stroom</b>.', sc: { type: 'junctie', U: 0.75, onder: 'kring', sleutel: 'pn3' } },
+    { id: 'pn-sper', t: 'Sperrichting', p: 'Draai de batterij om. Nu trekt de bron de elektronen en gaten juist weg van de grens. De grenslaag wordt <b>breder</b> en de drempel hoger. Er loopt <b>(bijna) geen stroom</b>. Een diode laat stroom dus maar één kant op door.', sc: { type: 'junctie', U: -3, onder: 'kring', sleutel: 'pn4' } },
+    { id: 'pn-led', t: 'Led: licht uit de grenslaag', p: 'Vult een elektron een gat, dan valt het van de geleidingsband naar de valentieband. Bij een led komt die energie vrij als een <b>foton</b>. Zonder stroom is er dus geen licht. (Bij silicium wordt het vooral warmte. Voor leds gebruik je andere stoffen.)', sc: { type: 'junctie', soort: 'led', U: 0.75, onder: 'banden', kleur: '#e02a1f', sleutel: 'pn5' } },
+    { id: 'pn-zonnecel', t: 'Zonnecel: het veld scheidt', p: 'Een zonnecel werkt andersom. Een foton maakt een elektron los en laat een gat achter. Het veld in de grenslaag trekt het elektron naar n en het gat naar p. Het elektron kan alleen door de <b>draad</b> terug: er loopt stroom, zonder batterij.', sc: { type: 'junctie', soort: 'zonnecel', licht: 0.8, onder: 'kring', sleutel: 'pn6' } }] },
   { n: 'Zonnecel en led', stappen: [
     { id: 'zl-te-weinig', t: 'Te weinig energie', p: 'Een foton met minder energie dan de gap wordt <b>niet geabsorbeerd</b>. Voor silicium: alles boven 1130 nm gaat erdoor.', sc: { type: 'zonnecel', l: 1250, mat: 'Si' } },
     { id: 'zl-genoeg', t: 'Genoeg energie', p: 'Een rood foton (1,9 eV) brengt een elektron hoog in de geleidingsband. Het elektron valt naar de onderkant van de band: <b>0,8 eV wordt warmte</b>, <b>1,1 eV is bruikbaar</b>.', sc: { type: 'zonnecel', l: 650, mat: 'Si' } },
@@ -667,6 +729,8 @@ const REEKS_LU = [
   ['Links de energieniveaus, rechts de energieputjes van de atomen.', 'Hoe meer putjes, hoe meer niveaus: samen vormen ze een band.'],
   ['Grijs = bezet, wit = vrij. De blauwe bolletjes zijn elektronen.', 'Bewegen de bolletjes, dan loopt er een stroom.'],
   ['Links de banden, rechts het schakelschema met de weerstand en de stroom bij 5 V.'],
+  ['Lichtblauw: elektronen die vastzitten in een binding. Donkerblauw: vrije elektronen. Wit met een rode rand: een gat.', 'Een vierkantje met + of − is een vreemd atoom dat een lading heeft. Het blijft op zijn plek.', 'In de banden eronder staan dezelfde vrije elektronen en gaten.'],
+  ['Felle vierkantjes zijn vaste ladingen zonder losse deeltjes in de buurt. Samen vormen ze de grenslaag (geel).', 'De bruine pijl is het elektrisch veld: van + naar −.', 'Schuift er een bolletje in de draad één plaats op, dan is er één elektron in of uit het kristal gegaan.'],
   ['De golvende lijn is het foton. Groen is de bruikbare energie, oranje de warmte.'],
   ['Kruisjes zijn metingen, de oranje lijn de beste lijn door de oorsprong.']
 ];
@@ -682,7 +746,7 @@ function plan() {
     else if (SPEELT === 'alles' && WR < REEKSEN.length - 1) { WR++; gaWalk(0, false, true); }
     else { SPEELT = null; renderUitleg(); return; }
     plan();
-  }, RM ? 9000 : 8500);
+  }, RM ? 9000 : S.type === 'junctie' && S.klaar === false ? 13000 : isSim(S) ? 11000 : 8500);
 }
 function gaWalk(i, alleenBeeld = false, doorSpeler = false) {
   if (!doorSpeler) stopSpelen(); WI = i; const w = REEKSEN[WR].stappen[WI];

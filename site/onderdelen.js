@@ -582,7 +582,7 @@ window.ONDERDELEN = [
     titel: "Energiebanden en halfgeleiders",
     schooltype: "vwo", bouw: "bovenbouw", kwaliteitsstatus: "ontwikkeling",
     soort: "Lab",
-    tekst: "Geleiders, halfgeleiders en isolatoren met het bandenmodel: NTC, LDR, zonnecel en led.", zoektekst: "Energiebanden en band-gap: hoe banden ontstaan uit atomen, geleiders, halfgeleiders en isolatoren, NTC en LDR, zonnecel en gestapelde zonnecel, zonnebrandcrème, leds, fotonen en elektronen tellen, en het practicum de constante van Planck bepalen met leds.",
+    tekst: "Geleiders, halfgeleiders en isolatoren met het bandenmodel: dotering, diode, zonnecel en led.", zoektekst: "Energiebanden en band-gap: hoe banden ontstaan uit atomen, geleiders, halfgeleiders en isolatoren, NTC en LDR, dotering of doping, n-type en p-type, gaten, fosfor en boor, pn-overgang, pn-junctie, grenslaag, diode, doorlaatrichting en sperrichting, zonnecel en gestapelde zonnecel, zonnebrandcrème, leds, fotonen en elektronen tellen, en het practicum de constante van Planck bepalen met leds.",
     plaatje: "img/energiebanden.jpg",
     bestand: "natuurkunde/energiebanden/index.html"
   },

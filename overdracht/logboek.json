@@ -15120,5 +15120,24 @@
     "bewijsbestanden": [
       "techniek/gebouwinstallatielab/index.html"
     ]
+  },
+  {
+    "id": "energiebanden-dotering-pn",
+    "publicatiedatum": null,
+    "titel": "Kijk in een diode, een led en een zonnecel",
+    "omschrijving": "Bij Energiebanden en halfgeleiders zie je nu elk elektron en elk gat bewegen. Stop fosfor of boor in silicium, maak een pn-overgang en ontdek waarom een diode maar één kant op geleidt. Er is ook uitleg en een nieuw onderdeel bij Oefenen.",
+    "vak": "natuurkunde",
+    "lab": "natuurkunde/energiebanden/index.html",
+    "onderdeel": null,
+    "url": null,
+    "type": "verbeterd",
+    "prs": [
+      2681
+    ],
+    "status": "concept",
+    "publicatiebewijs": null,
+    "bewijsbestanden": [
+      "natuurkunde/energiebanden/index.html"
+    ]
   }
 ]
