@@ -49,7 +49,7 @@ TOETSLAB.add({
 
  /* ---------- lezen ---------- */
  {id:'pl17',rtti:'T1',ld:'lezen',type:'mc',q:'Een regel in het programma: maakcontact I0.0 in serie met verbreekcontact I0.1, naar uitgang Q0.0. I0.0 = 1 en I0.1 = 0. Is Q0.0 aan?',opts:['ja','nee','alleen met zelfhouding','dat valt niet te zeggen'],a:0,ftag:{1:'contact'},uitleg:'I0.0 = 1: het maakcontact is dicht. I0.1 = 0: het verbreekcontact is ook dicht. Q0.0 is aan.'},
- {id:'pl18',rtti:'T1',ld:'lezen',type:'mc',q:'Dezelfde regel: maakcontact I0.0 in serie met verbreekcontact I0.1, naar Q0.0. Nu is I0.0 = 1 en I0.1 = 1. Is Q0.0 aan?',opts:['nee','ja','alleen na 3 seconden','alleen als I0.0 ook 0 is'],a:0,ftag:{1:'contact'},uitleg:'I0.1 = 1 opent het verbreekcontact. De stroom kan niet door: Q0.0 is uit.'},
+ {id:'pl18',rtti:'T1',ld:'lezen',type:'mc',q:'Een regel in een PLC-programma: maakcontact I0.0 in serie met verbreekcontact I0.1, naar Q0.0. Nu is I0.0 = 1 en I0.1 = 1. Is Q0.0 aan?',opts:['nee','ja','alleen na 3 seconden','alleen als I0.0 ook 0 is'],a:0,ftag:{1:'contact'},uitleg:'I0.1 = 1 opent het verbreekcontact. De stroom kan niet door: Q0.0 is uit.'},
  {id:'pl19',rtti:'T2',ld:'lezen',type:'mc',q:'De tank: de pomp gaat aan als sensor laag 0 is (water te laag) en stopt bij sensor hoog = 1. Sensor laag = 1 en sensor hoog = 0, en de pomp liep al. Wat doet de pomp?',opts:['Hij blijft aan tot sensor hoog 1 wordt.','Hij stopt meteen.','Hij gaat aan en uit.','Hij start opnieuw.'],a:0,uitleg:'De pomp heeft een zelfhouding: pas bij sensor hoog stopt hij. Zo pendelt hij niet steeds rond het lage niveau.'},
 
  /* ---------- storing ---------- */
