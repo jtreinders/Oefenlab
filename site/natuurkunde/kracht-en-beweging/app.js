@@ -162,10 +162,12 @@ const rit = {
     // Alle pijlen in dit beeld delen één schaal. Bij remmen is de grootste kracht veel groter: dan hoort er meer newton bij het lijntje.
     const grens = Math.max(D.rem ? 1.45 * V.Frem : V.Fmax, K.Fa, K.Fl, K.Fr, K.Frem, Math.abs(K.Fnet)), np = Math.min(V.npx, 270 / grens);
     const vb = D.verberg || {};
-    w += pijl(XV, GR - h * .42, vb.Fa ? VASTE_PIJL : K.Fa * np, 0, KL.aandrijf, vb.Fa ? 'aandrijfkracht ?' : `aandrijfkracht ${N(K.Fa)}`, {ly: -12, anker: 'start'});
+    // De weg duwt het wiel vooruit: de aandrijfkracht begint waar de achterband de weg raakt, de rolwrijving bij de voorband.
+    const as = V.halve * V.schaal * .6, FaL = vb.Fa ? VASTE_PIJL : K.Fa * np;
+    w += pijl(XV - as, GR - 10, FaL, 0, KL.aandrijf, vb.Fa ? 'aandrijfkracht ?' : `aandrijfkracht ${N(K.Fa)}`, {tx: Math.max(front, XV - as + FaL) + 12, ty: GR - 5, anker: 'start'});
     w += pijl(front, GR - h * .78, vb.Fl ? -VASTE_PIJL : -K.Fl * np, 0, KL.lucht, vb.Fl ? 'luchtwrijving ?' : `luchtwrijving ${N(K.Fl)}`, {ly: -12});
-    w += pijl(XV, GR - 4, -K.Fr * np, 0, KL.rol, vb.Fr ? 'rolwrijving' : `rolwrijving ${N(K.Fr)}`, {ly: 18});
-    if (K.Frem > 0) w += pijl(XV + 20, GR + 10, -K.Frem * np, 0, KL.rem, `remkracht ${N(K.Frem)}`, {anker: 'middle', tx: XV + 20 - K.Frem * np / 2, ty: GR + 34});
+    w += pijl(XV + as, GR + 2, -K.Fr * np, 0, KL.rol, vb.Fr ? 'rolwrijving' : `rolwrijving ${N(K.Fr)}`, {ly: 18});
+    if (K.Frem > 0) w += pijl(XV + 20, GR + 14, -K.Frem * np, 0, KL.rem, `remkracht ${N(K.Frem)}`, {anker: 'middle', tx: XV + 20 - K.Frem * np / 2, ty: GR + 34});
     // nettokracht bovenin
     const soort = M.soortBeweging(K.Fnet, v, Math.max(.5, V.m * .002));
     w += `<rect x="12" y="10" width="776" height="52" rx="10" fill="#fff" opacity=".9" stroke="#dbe3ec"/>`;
@@ -214,8 +216,8 @@ const trek = {
       const x = X(st.s);
       w += teken(b.vt, {x, y: b.y + 1, schaal: b.schaal, wiel: wielHoek(st.s, b.vt === 'auto' ? .32 : .5), remlicht: P.modus === 'afremmen' && st.v > 0, wielblur: Math.max(0, Math.min(1, (st.v - 8) / 14))});
       const actief = P.modus === 'optrekken' || st.v > 0;
-      const ay = b.y - (b.vt === 'auto' ? 62 : 70), dx = (P.modus === 'optrekken' ? 1 : -1) * (vb.F ? VASTE_PIJL : P.F * np);
-      if (actief) w += pijl(x, ay, dx, 0, P.modus === 'optrekken' ? KL.aandrijf : KL.rem, `F<tspan baseline-shift="sub" style="font-size:9px">net</tspan> = ${vb.F ? '?' : N(P.F)}`, {anker: 'middle', tx: x + dx / 2, ty: ay - 12});
+      const ay = b.y - (b.vt === 'auto' ? 62 : 70), zp = b.y - (b.vt === 'auto' ? 24 : 34), dx = (P.modus === 'optrekken' ? 1 : -1) * (vb.F ? VASTE_PIJL : P.F * np);
+      if (actief) w += pijl(x, zp, dx, 0, P.modus === 'optrekken' ? KL.aandrijf : KL.rem, `F<tspan baseline-shift="sub" style="font-size:9px">net</tspan> = ${vb.F ? '?' : N(P.F)}`, {anker: 'middle', tx: x + dx / 2, ty: ay - 12});
       w += `<text x="20" y="${b.y - 122}" class="scenetxt" style="font-weight:700">${b.naam}, m = ${vb.m ? '?' : G(b.m, 0) + ' kg'}</text><text x="20" y="${b.y - 102}" class="scenetxt">${vb.a ? 'a = ?' : `a = F / m = ${G(P.F, 0)} / ${G(b.m, 0)} = ${G(a, 2)} m/s²`} · v = ${vb.v ? '?' : G(st.v, 1) + ' m/s'}</text>`;
     });
     w += `<text x="790" y="20" text-anchor="end" class="scenetxt" style="font-weight:700">${P.modus === 'optrekken' ? 'Optrekken vanuit stilstand' : `Afremmen vanaf ${G(P.v0)} m/s`} · t = ${G(D.t, 1)} s</text>`;
@@ -227,7 +229,10 @@ const trek = {
 };
 
 /* ---------- 3. puck: traagheid en van richting veranderen (bovenaanzicht) ---------- */
-const PXM_PUCK = 40, RINK = {x0: 34, y0: 34, x1: 766, y1: 306}, RP = 12;
+const PXM_PUCK = 40, PUCK_KG = .17, DUW_A = 480, DUW_PX = 48;
+/* De duw geeft de puck 480 beeldpunten per s², dus 12 m/s². Met F = m · a is dat ongeveer 2 N; daarmee ligt de krachtenschaal vast. */
+const PUCK_NP = DUW_PX / (PUCK_KG * DUW_A / PXM_PUCK);
+const RINK = {x0: 34, y0: 34, x1: 766, y1: 306}, RP = 12;
 const puck = {
   naam: 'Puck op het ijs: kracht en richting',
   init(D, o) {
@@ -247,7 +252,7 @@ const puck = {
     for (let i = 0; i < n; i++) {
       while (D.script.length && D.script[0][0] <= D.t) { const [, dx, dy] = D.script.shift(); puck.duw(D, dx, dy); }
       let ax = 0, ay = 0;
-      if (D.duw && D.t < D.duw.tot) { ax += D.duw.dx * 480; ay += D.duw.dy * 480; } else D.duw = null;
+      if (D.duw && D.t < D.duw.tot) { ax += D.duw.dx * DUW_A; ay += D.duw.dy * DUW_A; } else D.duw = null;
       const v = Math.hypot(st.vx, st.vy);
       if (v > 1e-3) { const dv = Math.min(v, D.p.wr * h); st.vx -= st.vx / v * dv; st.vy -= st.vy / v * dv; }
       st.vx += ax * h; st.vy += ay * h; st.x += st.vx * h; st.y += st.vy * h;
@@ -274,10 +279,11 @@ const puck = {
     D.spoor.forEach(([x, y], i) => w += `<circle cx="${f1(x)}" cy="${f1(y)}" r="5" fill="${INK}" opacity="${f1(.1 + .35 * i / D.spoor.length)}"/>`);
     w += `<ellipse cx="${f1(st.x + 2)}" cy="${f1(st.y + 3)}" rx="${RP + 1}" ry="${RP}" fill="#000" opacity=".15"/><circle cx="${f1(st.x)}" cy="${f1(st.y)}" r="${RP}" fill="#1d2433"/><circle cx="${f1(st.x - 3)}" cy="${f1(st.y - 4)}" r="${RP * .45}" fill="#fff" opacity=".18"/>`;
     const v = Math.hypot(st.vx, st.vy);
-    if (v > 6) w += pijl(st.x, st.y, st.vx * .45, st.vy * .45, '#7d8899', 'snelheid', {dik: 3, lx: 0, ly: 0, max: 140});
-    if (D.duw) w += pijl(st.x - D.duw.dx * 60, st.y - D.duw.dy * 60, D.duw.dx * 48, D.duw.dy * 48, KL.aandrijf, 'duwkracht', {dik: 6, tx: st.x - D.duw.dx * 70 + (D.duw.dy ? 40 : 0), ty: st.y - D.duw.dy * 70 + (D.duw.dx ? -12 : 4), anker: 'middle'});
-    if (D.t < D.bots) w += pijl(st.x - D.botsDir[0] * 16, st.y - D.botsDir[1] * 16, D.botsDir[0] * 40, D.botsDir[1] * 40, KL.rem, 'kracht van de boarding', {dik: 5, anker: 'middle', tx: Math.min(700, Math.max(100, st.x + D.botsDir[0] * 40)), ty: st.y + (D.botsDir[1] ? D.botsDir[1] * 50 : -22)});
-    w += `<text x="400" y="330" text-anchor="middle" class="scenetxt">bovenaanzicht · ${D.p.ruw ? 'ruwe ondergrond: veel wrijving' : 'glad ijs: bijna geen wrijving'} · krachtpijlen niet op schaal</text>`;
+    const op = D.duw ? 16 / Math.max(v, 1) : 0;            // tijdens een duw schuift de snelheidspijl iets opzij
+    if (v > 6) w += pijl(st.x - st.vy * op, st.y + st.vx * op, st.vx * .45, st.vy * .45, '#7d8899', 'snelheid', {dik: 3, lx: 0, ly: 0, max: 140});
+    if (D.duw) w += pijl(st.x, st.y, D.duw.dx * DUW_PX, D.duw.dy * DUW_PX, KL.aandrijf, 'duwkracht', {dik: 6, tx: st.x + (D.duw.dy ? 22 : 0), ty: st.y + (D.duw.dx ? -22 : 0), anker: D.duw.dy ? 'start' : 'middle'});
+    if (D.t < D.bots) w += pijl(st.x - D.botsDir[0] * RP, st.y - D.botsDir[1] * RP, D.botsDir[0] * 40, D.botsDir[1] * 40, KL.rem, 'kracht van de boarding', {dik: 5, anker: 'middle', tx: Math.min(700, Math.max(100, st.x + D.botsDir[0] * 40)), ty: st.y + (D.botsDir[1] ? D.botsDir[1] * 50 : -22)});
+    w += `<text x="455" y="330" text-anchor="middle" class="scenetxt">bovenaanzicht · ${D.p.ruw ? 'ruwe ondergrond: veel wrijving' : 'glad ijs: bijna geen wrijving'} · boarding niet op schaal</text>` + krachtenschaal(60, 326, PUCK_NP);
     return w;
   },
   uitlees(D) { const v = Math.hypot(D.st.vx, D.st.vy) / PXM_PUCK; const r = v < .05 ? '–' : richting(D.st.vx, D.st.vy); return [['snelheid', `${G(v, 1)} m/s`], ['richting', r], ['kracht', D.duw ? 'duwkracht' : D.t < D.bots ? 'boarding' : 'geen (bijna)'], ['t', `${G(D.t, 1)} s`]]; },
@@ -366,11 +372,11 @@ const arbeidD = {
         w += `<rect x="-38" y="-6" width="76" height="6" fill="#a8835a" stroke="${INK}"/>`;
         for (let r = 0; r < 3; r++) for (let k = 0; k < 4; k++) w += `<rect x="${-36 + k * 18 + (r % 2) * 4}" y="${-22 - r * 8 + 6}" width="${r % 2 ? 14 : 17}" height="7" fill="#b5523b" stroke="#7a2e1f" stroke-width=".8"/>`;
       }
-      w += `<text x="0" y="16" text-anchor="middle" style="font-size:12px;font-weight:700">${G(D.p.m, 0)} kg</text></g>`;
+      w += `<text x="43" y="-10" style="font-size:12px;font-weight:700">${G(D.p.m, 0)} kg</text></g>`;
       // zo gekozen dat ook de pijl van Fz in beeld past als de last nog op de grond staat
       const np = 36 / ([2000, 5000, 10000].find(v => F <= v) || 20000);
       const kl = vb.F ? 26 : F * np;
-      w += pijl(xl + 52, ly - 14, 0, -kl, KL.hijs, `hijskracht ${vb.F ? '?' : N(F)}`, {anker: 'start', lx: 8, ly: 4});
+      w += pijl(xl, ly - 42, 0, -kl, KL.hijs, `hijskracht ${vb.F ? '?' : N(F)}`, {anker: 'end', lx: -12, ly: 14});
       w += pijl(xl, ly - 14, 0, kl, KL.zw, `F<tspan baseline-shift="sub" style="font-size:9px">z</tspan> = m · g = ${vb.F ? '?' : N(F)}`, {anker: 'end', lx: -46, ly: -kl / 2});
       if (!vb.F) w += krachtenschaal(640, 24, np);
       // meetlat
@@ -381,7 +387,7 @@ const arbeidD = {
     }
     // arbeid-teller
     const Wmax = F * arbeidD.doel(D), bw = 300 * W / Wmax;
-    w += `<g transform="translate(${D.soort === 'kist' ? 470 : 250} 50)"><rect x="0" y="0" width="320" height="${D.soort === 'kraan' ? 74 : 52}" rx="8" fill="#fff" stroke="#dbe3ec"/><text x="10" y="20" class="scenetxt" style="font-weight:700">${vb.W ? 'W = F · s = ?' : `W = F · s = ${N(F)} × ${G(D.x, 1)} m = ${J(W)}`}</text><rect x="10" y="30" width="300" height="12" rx="3" fill="#eef1f5"/>${vb.W ? '' : `<rect x="10" y="30" width="${f1(bw)}" height="12" rx="3" fill="${KL.W}"/>`}`;
+    w += `<g transform="translate(${D.soort === 'kist' ? 470 : 250} 50)"><rect x="0" y="0" width="${D.soort === 'kraan' ? 420 : 320}" height="${D.soort === 'kraan' ? 74 : 52}" rx="8" fill="#fff" stroke="#dbe3ec"/><text x="10" y="20" class="scenetxt" style="font-weight:700">${vb.W ? 'W = F · s = ?' : `W = F · s = ${N(F)} × ${G(D.x, 1)} m = ${J(W)}`}</text><rect x="10" y="30" width="300" height="12" rx="3" fill="#eef1f5"/>${vb.W ? '' : `<rect x="10" y="30" width="${f1(bw)}" height="12" rx="3" fill="${KL.W}"/>`}`;
     if (D.soort === 'kraan') w += `<text x="10" y="64" class="scenetxt">${vb.W ? '' : `E<tspan baseline-shift="sub" style="font-size:10px">z</tspan> = m · g · h = ${J(D.p.m * D.p.g * D.x)}: de arbeid is opgeslagen als zwaarte-energie`}</text>`;
     return w + '</g>';
   },
@@ -514,7 +520,7 @@ const een = {
     for (let k = 0; k * lat <= D.sMax + 1e-9; k++) w += `<line x1="${f1(X(k * lat))}" y1="${y + 2}" x2="${f1(X(k * lat))}" y2="${y + 12}" stroke="#fff" stroke-width="2"/><text x="${f1(X(k * lat))}" y="${y + 30}" text-anchor="middle" style="font-size:12px;font-weight:700;fill:#fff">${G(k * lat)}</text>`;
     w += `<text x="792" y="${y + 30}" text-anchor="end" style="font-size:12px;font-weight:700;fill:#fff">s (m)</text>`;
     w += teken(P.vt, {x, y: y + 1, schaal: fig.schaal, wiel: wielHoek(s, MATEN[P.vt].wiel || .3), fase: P.vt === 'hardloper' ? s / MATEN.hardloper.pas : s / 5, start: P.vt === 'hardloper' && P.F ? 1 - Math.min(1, D.t / P.T * 2.5) : 0, straal: 18, kleur: P.vt === 'bal' ? '#f2f5f9' : undefined});
-    if (P.F) { const np = 110 / [600, 1200].find(f => P.F <= f); w += pijl(x, y - fig.top - 8, P.F * np, 0, KL.aandrijf, `F<tspan baseline-shift="sub" style="font-size:9px">net</tspan> = ${N(P.F)}`, {anker: 'start', tx: x, ty: y - fig.top - 20}) + krachtenschaal(640, 42, np); }
+    if (P.F) { const np = 110 / [600, 1200].find(f => P.F <= f); w += pijl(x, y - fig.top * .5, P.F * np, 0, KL.aandrijf, `F<tspan baseline-shift="sub" style="font-size:9px">net</tspan> = ${N(P.F)}`, {anker: 'start', tx: x, ty: y - fig.top - 20}) + krachtenschaal(640, 42, np); }
     w += `<text x="20" y="26" class="scenetxt" style="font-weight:700">${P.naam}, m = ${G(P.m)} kg</text><text x="20" y="48" class="scenetxt">${P.F ? `${vb.a ? 'a = ?' : `a = F / m = ${G(P.F, 0)} / ${G(P.m)} = ${G(D.a)} m/s²`} · ` : ''}v = ${vb.v ? '?' : G(v, 1) + ' m/s'}</text>`;
     if (!P.F) w += `<text x="20" y="70" class="scenetxt">E<tspan baseline-shift="sub" style="font-size:9px">k</tspan><tspan> = ½ · m · v² = ${vb.E ? '?' : J(M.bewegingsEnergie(P.m, v))}</tspan></text>`;
     w += `<text x="790" y="20" text-anchor="end" class="scenetxt" style="font-weight:700">t = ${G(D.t, P.T < 1 ? 2 : 1)} s${P.traag > 1 ? ` · ${P.traag} × vertraagd` : ''}</text>`;
