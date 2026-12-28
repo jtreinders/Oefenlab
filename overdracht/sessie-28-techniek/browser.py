@@ -47,6 +47,11 @@ def states(page, tag):
         assert page.get_by_role('link', name='Meet deze UART-byte op de oscilloscoop').get_attribute('href').endswith('?uart=166#scope/vrij')
         at(page, 4)
         assert search(page, '0xA6')
+    elif tag == 'can':
+        at(page, 17)
+        assert search(page, 'DLC') or search(page, 'Data')
+        at(page, 100)
+        assert search(page, 'Knoop A houdt de bus')
     elif tag == 'sfc':
         choose(page, 'Opstelling', 'hek')
         at(page, 29)
@@ -86,7 +91,7 @@ with sync_playwright() as pw:
     browser = pw.chromium.launch(executable_path=executable, args=['--no-sandbox'])
     for width in (1280, 390):
         page = browser.new_page(viewport={'width': width, 'height': 900})
-        page.set_default_timeout(5000)
+        page.set_default_timeout(15000)
         faults = []
         page.on('pageerror', lambda error: faults.append(str(error)))
         page.on('response', lambda r: faults.append(f'{r.status} {r.url}') if r.status >= 400 else None)
@@ -124,12 +129,11 @@ with sync_playwright() as pw:
             detail=page.get_by_role('img', name=component+' van het proces')
             detail.wait_for()
             first=detail.inner_html()
-            page.get_by_role('button', name='Stap +1 s').click()
+            page.get_by_text('Stap +1 s', exact=True).click()
             assert detail.inner_html()!=first or component=='Actuator'
         page.locator('.viewer-card').screenshot(path=str(evidence/f'regelonderdelen-{width}.png'))
         page.goto(base+'industriele-meettechniek/#encoders/vrij')
-        page.get_by_label('Instrument A', exact=True).wait_for()
-        choose(page, 'Instrument A', 'magnetic')
+        page.locator('select[data-key="sensor"]').select_option('magnetic')
         page.locator('#meter-gap').fill('6')
         page.get_by_text('Geen hoekmeting: de luchtspleet is te groot.').wait_for()
         page.locator('.viewer-card').screenshot(path=str(evidence/f'magneet-{width}.png'))

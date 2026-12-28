@@ -46,28 +46,52 @@ export function telegram(protocol, data, {address = 0x48, ack = true, rival = 0x
     return {names:['SCL','SDA'], unit:'tijdvak', frames};
   }
 
-  // Klassieke CAN: uitsluitend SOF en het 11-bits arbitrageveld met RTR.
+  // Standaard CAN-dataframe met één databyte en een afzonderlijke luisterende ontvanger.
   // Een teruggetrokken zender laat de bus recessief, ook bij stuffbits.
   let a = true, b = true, previous = 1, run = 0;
-  const append = (label, bitA, bitB) => {
-    const bus = bitA & bitB;
+  const plain = [];
+  const append = (label, bitA, bitB, receiver = 1) => {
+    const bus = bitA & bitB & receiver;
     add(label, bitA, bitB, bus);
     run = previous === bus ? run + 1 : 1;
     previous = bus;
   };
-  add('Bus vrij', 1, 1, 1);
-  append('Start of frame', 0, 0);
-  const aBits = [...bits(address, 11), 0], bBits = [...bits(rival, 11), 0];
-  aBits.forEach((value, i) => {
+  function stuffed() {
+    if (run === 5) append('Stuffbit na vijf gelijke busbits', a ? 1 - previous : 1, b ? 1 - previous : 1);
+  }
+  function field(label, value) {
+    plain.push(value);
+    append(label,a ? value : 1,b ? value : 1);
+    stuffed();
+  }
+  add('Bus vrij',1,1,1);
+  field('Start of frame',0);
+  const aBits = bits(address,11), bBits = bits(rival,11);
+  aBits.forEach((value,i) => {
     const bitA = a ? value : 1, bitB = b ? bBits[i] : 1;
     const loss = a && bitA > bitB ? ' · A haakt af' : b && bitB > bitA ? ' · B haakt af' : '';
-    append((i === 11 ? 'RTR = 0 (dataframe)' : 'Identifierbit ' + (10 - i)) + loss, bitA, bitB);
+    plain.push(bitA & bitB);
+    append('Identifierbit ' + (10-i) + loss,bitA,bitB);
     a &&= bitA <= bitB;
     b &&= bitB <= bitA;
-    if (run === 5) append('Stuffbit na vijf gelijke busbits', a ? 1 - previous : 1, b ? 1 - previous : 1);
+    stuffed();
   });
-  return {names:['Knoop A','Knoop B','Bus'], unit:'bittijd', frames,
-    result:a && b ? 'Gelijke identifiers: arbitrage beslist hier nog niets.' : 'Knoop ' + (a ? 'A' : 'B') + ' houdt de bus.'};
+  field('RTR = 0 (dataframe)',0);
+  field('IDE = 0 (11-bits identifier)',0);
+  field('Gereserveerd bit r0',0);
+  bits(1,4).forEach((value,i)=>field('DLC ' + (3-i) + ' · lengte 1 byte',value));
+  bits(data,8).forEach((value,i)=>field('Databit D' + (7-i),value));
+  const crc = plain.reduce((reg,value)=>{
+    const top = (reg >> 14) ^ value;
+    return ((reg << 1) & 0x7FFF) ^ (top ? 0x4599 : 0);
+  },0);
+  bits(crc,15).forEach((value,i)=>field('CRC-bit ' + (14-i),value));
+  append('CRC-delimiter',1,1);
+  append('ACK · luisterende ontvanger trekt de bus dominant',1,1,0);
+  append('ACK-delimiter',1,1);
+  for (let i=1;i<=7;i++) append('End of frame ' + i + '/7',1,1);
+  return {names:['Knoop A','Knoop B','Bus'],unit:'bittijd',frames,
+    result:a && b ? 'Beide zenders hebben hetzelfde bericht aangeboden.' : 'Knoop ' + (a ? 'A' : 'B') + ' houdt de bus.'};
 }
 
 export const bytes = [0x00, 0x53, 0xA6, 0xFF].map(value => [String(value), '0x' + hex(value)]);

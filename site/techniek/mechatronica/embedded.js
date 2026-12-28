@@ -26,6 +26,7 @@ function signalen(ctx, can) {
   if (can) {
     range(controls,'Identifier A (decimaal)',0,2047,1,address,v => { address = v; recalculate(); });
     range(controls,'Identifier B (decimaal)',0,2047,1,rival,v => { rival = v; recalculate(); });
+    select(controls,'Databyte (beide zenders)',bytes,String(data),v => { data = Number(v); recalculate(); });
   } else {
     const protocolInput = select(controls,'Protocol',[['UART','UART 8N1'],['SPI','SPI modus 0'],['I²C','I²C schrijven']],protocol,v => {
       protocol = v;
@@ -60,12 +61,16 @@ function signalen(ctx, can) {
     readings(ctx.meter, [
       ['Fase', current.label],
       ...trace.names.map((name, i) => [name, String(current.lines[i])]),
-      [can ? 'Identifiers' : 'Databyte', can ? [address,rival].map(n => '0x'+n.toString(16).toUpperCase()).join(' / ') : '0x'+data.toString(16).toUpperCase().padStart(2,'0')],
+      ...(can ? [['Identifiers', [address,rival].map(n => '0x'+n.toString(16).toUpperCase()).join(' / ')]] : []),
+      ['Databyte','0x'+data.toString(16).toUpperCase().padStart(2,'0')],
       ['Horizontale as', trace.unit],
       ...(trace.result && index === trace.frames.length-1 ? [['Uitslag', trace.result]] : [])
     ]);
   });
-  return {...player, explain:i => player.show(i ? Math.min(can ? 8 : 3, trace.frames.length - 1) : 0)};
+  return {...player, explain(i) {
+    const arbitration = trace.frames.findIndex(frame=>frame.label.includes('haakt af'));
+    player.show(i ? (can ? arbitration < 0 ? 13 : arbitration : 3) : 0);
+  }};
 }
 
 function processor(ctx) {
@@ -148,7 +153,7 @@ Wat betekent SDA hoog tijdens de negende klok na het adres? | NACK | ACK | Een e
     mount:ctx => signalen(ctx, true),
     steps:[
       ['Twee knopen zenden tegelijk','Beide knopen sturen hun 11-bits identifier met het hoogste bit eerst. Dominant 0 maakt de bus laag in de logische tijdgrafiek.'],
-      ['Een knoop trekt zich terug','Wie 1 aanbiedt en 0 leest, stopt met zenden. De winnaar kan het bericht voortzetten. De proef eindigt na het arbitrageveld.']
+      ['Een knoop trekt zich terug','Wie 1 aanbiedt en 0 leest, stopt met zenden. De winnaar verstuurt de databyte en CRC. Een aparte ontvanger bevestigt het bericht in het ACK-tijdvak.']
     ],
     help:['Vergelijk de eerste kolom waarin de knopen verschillende bits sturen. De bus volgt daar het dominante bit.','Vijf gelijke bits achter elkaar zijn gevolgd door een tegengesteld stuffbit. Dat is geen deel van de identifier.'],
     questions:bank(`

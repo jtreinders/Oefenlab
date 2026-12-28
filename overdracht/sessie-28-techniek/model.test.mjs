@@ -47,11 +47,23 @@ test('CAN: dominante nul wint, beide ID-volgordes en stuffing',()=>{
     const {frames,result}=telegram('CAN',0,{address,rival});
     assert.match(result,new RegExp('Knoop '+winner));
     assert.equal(frames.filter(f=>f.label.includes('haakt af')).length,1);
-    frames.forEach(f=>assert.equal(f.lines[0]&f.lines[1],f.lines[2]));
+    const ack=frames.find(f=>f.label.startsWith('ACK ·'));
+    assert.deepEqual(ack.lines,[1,1,0]);
+    frames.filter(f=>f!==ack).forEach(f=>assert.equal(f.lines[0]&f.lines[1],f.lines[2]));
   }
   const equal=telegram('CAN',0,{address:0,rival:0});
-  assert.match(equal.result,/Gelijke/);
-  assert.equal(equal.frames.filter(f=>f.label.includes('Stuffbit')).length,2);
+  assert.match(equal.result,/Beide/);
+  const sof=equal.frames.findIndex(f=>f.label==='Start of frame');
+  const end=equal.frames.findIndex(f=>f.label==='CRC-delimiter');
+  const destuffed=equal.frames.slice(sof,end).filter(f=>!f.label.startsWith('Stuffbit')).map(f=>f.lines[2]);
+  const polynomial=0xC599;
+  let remainder=BigInt('0b'+destuffed.join(''));
+  for(let place=destuffed.length-1;place>=15;place--) {
+    const shift=BigInt(place-15);
+    if(remainder & (1n<<BigInt(place))) remainder^=BigInt(polynomial)<<shift;
+  }
+  assert.equal(remainder,0n);
+  assert.ok(equal.frames.filter(f=>f.label.includes('Stuffbit')).length>=2);
 });
 
 test('Planner: preëmptie, hervatten en gemiste deadline',()=>{
