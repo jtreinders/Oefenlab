@@ -1882,6 +1882,15 @@ window.ONDERDELEN = [
     bestand: "wiskunde/kanslab/index.html"
   },
   {
+    vak: "wiskunde", onderwerp: "procenten",
+    titel: "Tellen en kansregels",
+    schooltype: "havo/vwo", bouw: "bovenbouw", kwaliteitsstatus: "ontwikkeling",
+    soort: "Lab",
+    tekst: "Tel met combinaties en Pascal, en reken met Venndiagrammen en voorwaardelijke kansen.", zoektekst: "Permutaties, combinaties, faculteit, nCr, driehoek van Pascal, binomium van Newton, routes in een rooster, Venndiagram, somregel, voorwaardelijke kans, onafhankelijk, regel van Bayes en voortbrengende functies.",
+    plaatje: "img/tellen-en-kansregels.jpg",
+    bestand: "wiskunde/tellen-en-kansregels.html"
+  },
+  {
     vak: "rekenen", onderwerp: "rekenen",
     titel: "Rekenmachine fx-82NL+",
     schooltype: "geen", bouw: "geen",

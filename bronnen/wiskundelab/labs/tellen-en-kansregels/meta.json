@@ -1,0 +1,9 @@
+{
+ "titel": "Tellen en kansregels",
+ "paginatitel": "Tellen en kansregels – combinaties en Venndiagram",
+ "ondertitel": "van tellen naar kansen",
+ "beschrijving": "Tel met permutaties en combinaties, gebruik de driehoek van Pascal en het binomium, en reken met Venndiagrammen en voorwaardelijke kansen.",
+ "beeldnaam": "Het telbeeld",
+ "delen": ["kans"],
+ "scripts": ["uitlegbeeld.js"]
+}
