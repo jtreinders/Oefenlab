@@ -16085,5 +16085,25 @@
       "wiskunde/matrices.html",
       "onderdelen.js"
     ]
+  },
+  {
+    "id": "kegelsneden-nieuw",
+    "publicatiedatum": null,
+    "titel": "Nieuw: Kegelsneden",
+    "omschrijving": "Er is een nieuw onderdeel over kegelsneden: de parabool, de ellips en de hyperbool. Kantel een vlak door een kegel en zie de kromme veranderen. Animaties met een touwtje, een schotelantenne en een zaklamp leggen uit waarom de formules kloppen.",
+    "vak": "wiskunde",
+    "lab": "wiskunde/kegelsneden.html",
+    "onderdeel": null,
+    "url": null,
+    "type": "nieuw",
+    "prs": [
+      2739
+    ],
+    "status": "concept",
+    "publicatiebewijs": null,
+    "bewijsbestanden": [
+      "wiskunde/kegelsneden.html",
+      "onderdelen.js"
+    ]
   }
 ]

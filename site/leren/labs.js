@@ -561,6 +561,8 @@ window.LEREN_LABS = [
     banken: [{ bank: 'cirkels-bewijzen', ld: ['helft', 'boog', 'thales', 'koorden', 'straal', 'congruent', 'reden', 'bewijs'] }] },
   { id: 'matrices', titel: "Matrices en determinanten", vak: 'wiskunde', bestand: '../wiskunde/matrices.html',
     banken: [{ bank: 'matrices', ld: ['optel', 'maal', 'vlak', 'det', 'inv', 'stelsel', 'cramer', 'vegen'] }] },
+  { id: 'kegelsneden', titel: "Kegelsneden", vak: 'wiskunde', bestand: '../wiskunde/kegelsneden.html',
+    banken: [{ bank: 'kegelsneden', ld: ['herken', 'par', 'ell', 'hyp', 'stel', 'schuif', 'param', 'lijn'] }] },
   { id: 'construeren', titel: 'Meetkundig construeren', vak: 'wiskunde', bestand: '../wiskunde/construeren/', oefen: 'hash',
     banken: [{ bank: 'construeren', ld: ['afstand', 'middelloodlijn', 'bissectrice', 'zwaartehoogte', 'plaatsen'] }] },
 
