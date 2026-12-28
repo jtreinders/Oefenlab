@@ -339,6 +339,7 @@ function tekenBaan() {
   if (!S.stil) tekst(`t = ${fmtTijd(st.t)}`, 10, 20, { grootte: 13, kleur: K.soft, vet: false });
   if (S.status === 'neer') tekst('Neergestort', W - 10, 20, { uitlijn: 'right', kleur: K.rood });
   if (S.status === 'weg') tekst('Ontsnapt: hij komt niet meer terug', W - 10, 20, { uitlijn: 'right', kleur: K.ek });
+  if (S.body === 'phobos') tekst('Het model rekent met een bol', 10, H - 10, { grootte: 12, kleur: K.soft, vet: false, achter: true });
   if (vergroot) tekst(`${b.N} vergroot getekend`, 10, H - 10, { grootte: 12, kleur: K.soft, vet: false });
 }
 function tekenEnergie() {
@@ -383,13 +384,15 @@ function tekenTwee() {
     const Lf = schaalF * rij.f;
     if (PIJLEN) {
       const { links, rechts, aLinks, aRechts } = M.pijlenPaar(rij.m1, rij.m2, S.duwt);
-      const start1 = x1 + r1 * links, start2 = x2 + r2 * rechts;
-      pijl(start2, y, start2 + Lf * rechts, y, K.vak, '');
-      tekst(S.paar || S.vergelijk ? 'F' : `F<sub>${S.l1} op ${S.l2}</sub>`, start2 + Lf * rechts / 2, y - 14, { kleur: K.vak, uitlijn: 'center', grootte: 13, achter: true });
+      // De kracht begint in het zwaartepunt; het label staat net buiten de bol.
+      const start1 = x1, start2 = x2, naast1 = x1 + (r1 + 16) * links, naast2 = x2 + (r2 + 16) * rechts;
+      const vanuit = (x, dx) => { pijl(x, y, x + dx, y, '#fff', '', 6); pijl(x, y, x + dx, y, K.vak, ''); bol(x, y, 3.5, K.vak, '#fff'); };
+      vanuit(start2, Lf * rechts);
+      tekst(S.paar || S.vergelijk ? 'F' : `F<sub>${S.l1} op ${S.l2}</sub>`, naast2, y - 14, { kleur: K.vak, uitlijn: 'center', grootte: 13, achter: true });
       if (S.paar || S.vergelijk) {
-        pijl(start1, y, start1 + Lf * links, y, K.vak, '');
-        tekst('F', start1 + Lf * links / 2, y - 14, { kleur: K.vak, uitlijn: 'center', grootte: 13, achter: true });
-      } else if (S.half) tekst('?', start1 + 16 * links, y - 12, { grootte: 20, kleur: K.vak });
+        vanuit(start1, Lf * links);
+        tekst('F', naast1, y - 14, { kleur: K.vak, uitlijn: 'center', grootte: 13, achter: true });
+      } else if (S.half) tekst('?', naast1, y - 12, { grootte: 20, kleur: K.vak });
       if (S.versnelling) {
         pijl(x1, y - r1 - 10, x1 + basisL * aLinks, y - r1 - 10, K.v, 'a', 2.5);
         pijl(x2, y - r2 - 10, x2 + basisL * aRechts, y - r2 - 10, K.v, 'a', 2.5);

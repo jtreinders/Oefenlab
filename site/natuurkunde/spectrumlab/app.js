@@ -335,7 +335,7 @@ function renderVrij() {
   </section>`;
   const gemeten = s => {
     V.gemeten = s;
-    if (!s) { B.gemeten = null; $('#vgemtekst').textContent = ''; teken(); return; }
+    if (!s) { B.gemeten = null; $('#vgemtekst').textContent = ''; const x = vrijOvergang(); caption(`n = ${x.van} → n = ${x.naar} · ${nl(x.nm, 0)} nm`, 'Je ziet weer het atoom met de gekozen overgang.'); teken(); return; }
     const rijen = s === 'alle' ? Object.entries(GEMETEN).map(([k, g]) => ({sym: k, label: g.naam})) : [{sym: 'bohr', label: 'waterstof volgens het model van Bohr (gestippeld)'}, {sym: s, label: `${GEMETEN[s].naam}, gemeten`, vet: true}];
     const tekst = s === 'alle' ? 'Vijf elementen, vijf verschillende patronen. Zo herken je een element aan zijn licht.'
       : s === 'H' ? 'Het model van Bohr klopt voor waterstof: de lijnen vallen op dezelfde plaats. Het kleine verschil (ongeveer 0,2 nm) komt doordat het model in vacuüm rekent en de kern stil laat staan.'
@@ -357,7 +357,7 @@ function renderVrij() {
   $('#vspeel').onclick = speelVrij;
   $('#vreeks').onclick = () => {
     const lijst = OVERGANGEN.filter(x => x.laag === o.laag).map(x => V.modus === 'emissie' ? x : overgang(x.laag, x.hoog));
-    let i = 0; const volgende = () => { if (i >= lijst.length || TAB !== 'vrij') return; const x = lijst[i++]; speel(x, {klaar: volgende}); toonUitkomst(x); };
+    let i = 0; const volgende = () => { if (i >= lijst.length || TAB !== 'vrij') return; const x = lijst[i++], nr = OVERGANGEN.findIndex(y => y.laag === Math.min(x.van, x.naar) && y.hoog === Math.max(x.van, x.naar)); if ($('#vkies') && nr >= 0) { $('#vkies').value = String(nr); V.van = OVERGANGEN[nr].hoog; V.naar = OVERGANGEN[nr].laag; } speel(x, {klaar: volgende}); toonUitkomst(x); };
     volgende();
   };
   $('#vwis').onclick = () => { B.lijnen.clear(); teken(); };

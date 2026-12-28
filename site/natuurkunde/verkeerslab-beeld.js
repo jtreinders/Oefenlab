@@ -107,9 +107,13 @@ export function crashmuur(x) {
     <rect x="${x+13}" y="87" width="11" height="9" rx="1" fill="#39404a" opacity=".8"/>
     <rect x="${x+13}" y="97" width="11" height="9" rx="1" fill="#dbb442" opacity=".8"/>`;
 }
-export function crashkooi(x, y, w, h) {
-  const src = href('crash-kooi');
-  return src ? img(src,x,y,w,h,'data-crash-kooi="true"') : '';
+// weg: afgelegde weg in beeldpunten. De wielen rollen: hoek = weg / straal van de band.
+export function crashkooi(x, y, w, h, weg = 0) {
+  const src = href('crash-kooi'), r = w * .0875, velg = w * .061;
+  return src ? img(src,x,y,w,h,'data-crash-kooi="true"') + [.1575,.831].map((k, i) => {
+    const cx = x + w * k, cy = y + h * .802;
+    return `<defs><clipPath id="vl-crashwiel-${i}"><circle cx="${cx}" cy="${cy}" r="${velg}"/></clipPath></defs><g clip-path="url(#vl-crashwiel-${i})"><g data-crash-wiel="${i}" transform="rotate(${(weg / r * 180 / Math.PI).toFixed(1)} ${cx} ${cy})">${img(src,x,y,w,h)}</g></g>`;
+  }).join('') : '';
 }
 export function crashfiguren({x, rel, gordel, bag, bots, deuk, muur, y = 236}) {
   const dx = Math.min(rel,70), heup = x+126+.32*dx, borst = x+140+.75*dx;

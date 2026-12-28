@@ -228,7 +228,12 @@ function tekenBak(){
     const blind=B.naamVerborgen&&!B.klaar,naam=blind?'blok':id==='duikboot'?'duikboot':K.VOORWERPEN[id].naam;
     g+=id==='duikboot'?boot(x,y,wb,hb):materiaal(id,x,y,wb,hb,blind);
     if(!B.los&&!B.klaar)g+=lijn(xc,Math.max(0,y-18),xc,y,'#526976',2);
-    if(id!=='duikboot')boven+=tekst(xc,y+hb*.38,esc(naam),INK,'middle',12,'font-weight="700" paint-order="stroke" stroke="#fff" stroke-width="3"');
+    if(id!=='duikboot'){
+      // Met krachtpijlen erbij staat de naam naast het blok, met een lijntje.
+      const naast=toonKracht&&(B.los||B.klaar),kant=blokken.length>1&&i?1:-1,rand=kant<0?x:x+wb,ny=Math.max(W+16,y+hb*.38+4);
+      if(naast)boven+=lijn(rand,ny-4,rand+kant*12,ny-4,'#526976',1.5);
+      boven+=tekst(naast?rand+kant*15:xc,naast?ny:y+hb*.38,esc(naam),INK,naast?(kant<0?'end':'start'):'middle',naast?14:12,'font-weight="700" paint-order="stroke" stroke="#fff" stroke-width="3"');
+    }
     if(toonKracht&&(B.los||B.klaar)){
       const Fz=c?c.Fz:dichtVoor(id),Fo=c?c.Fopw:rf*cap01(d),steun=!c&&d>=bodemD-.0005&&Fz>Fo;
       const opPunt=Math.max(W,y)+(y+hb-Math.max(W,y))/2;

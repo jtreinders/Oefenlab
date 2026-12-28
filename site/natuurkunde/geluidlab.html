@@ -174,7 +174,7 @@ function stilAlles(){clearTimeout(PTIMER);stopToon();stopMic();stopCheck();}
 
 /* ================= vaste gegevens ================= */
 const STOFFEN={
-  lucht:{n:'lucht',v:343,vis:55,dx:24,r:'#9cc3e6'},
+  lucht:{n:'lucht',v:343,vis:80,dx:15,r:'#9cc3e6'},
   water:{n:'water',v:1484,vis:120,dx:17,r:'#5aa0d8'},
   ijzer:{n:'ijzer',v:5100,vis:230,dx:13,r:'#9aa1aa'},
   vacuum:{n:'vacuüm',v:0}
@@ -311,7 +311,7 @@ function scope(c,x0,y0,w,h,p){
 /* --- deeltjes in een stof --- */
 function deeltjes(c,x0,y0,w,h,t,p){
   const S=STOFFEN[p.stof||'lucht'];
-  const fvis=.45+1.4*clamp(Math.log10((p.f||440)/20)/3,0,1);
+  const fvis=.4+.75*clamp(Math.log10((p.f||440)/20)/3,0,1);
   const a=p.amp??.6;
   const bx=x0+10,by=y0+h/2,hh=Math.min(h*.36,70);
   const kegel=a*6*Math.sin(2*Math.PI*fvis*t);
@@ -339,7 +339,7 @@ function deeltjes(c,x0,y0,w,h,t,p){
   }
   for(let i=0;i<=kolom;i++){
     const rel=i*dx,act=rel<front?1:0;
-    const d=act*a*dx*.42*Math.sin(2*Math.PI*(fvis*t-rel/lam));
+    const d=act*a*dx*.5*Math.sin(2*Math.PI*(fvis*t-rel/lam));
     for(let j=0;j<rijen;j++){
       const jit=((i*7+j*13)%5-2)*.6;
       const x=xa+rel+d,y=y1+j*dx+jit;

@@ -191,7 +191,7 @@ function tekenBeeld(){
   // scherm (of fotochip / muur)
   if(s!=null&&v!=null){
     const naam=B.app==='camera'?'fotochip':B.app==='beamer'?'muur':'scherm';
-    g+=`<g class="sleep" data-sleep="scherm"><rect x="${X(s)-3}" y="${Y(8.6)}" width="8" height="${17.2*SY}" fill="#cbd5e1" stroke="${GRIJS}" stroke-width="1.2"/>${tekst(X(s)+2,Y(8.6)-6,naam,GRIJS)}</g>`;
+    g+=`<g class="sleep" data-sleep="scherm"><rect x="${X(s)-3}" y="${Y(8.6)}" width="8" height="${17.2*SY}" fill="#cbd5e1" stroke="${GRIJS}" stroke-width="1.2"/>${tekst(X(s)+2,Y(8.6)-(B.app==='camera'?14:6),naam,GRIJS)}</g>`;
     const vl=K.vlek(fS,v,s),hs=K.schermHoogte(v,s,h);
     if(fS>0&&v>B.f&&Math.abs(hs)<8.6){
       const blur=Math.min(vl*SY*0.6,14);
@@ -205,7 +205,7 @@ function tekenBeeld(){
   if(v!=null){
     g+=`<g class="sleep" data-sleep="voorwerp">${pijl(-v,0,h,INK,false,4)}<rect x="${X(-v)-12}" y="${Y(h)-6}" width="24" height="${h*SY+12}" fill="transparent"/></g>`;
     if(B.app!=='camera')g+=tekst(X(-v),AY+40,'voorwerp',INK);
-    if(B.app==='camera')g+=tekst(X(-v)+8,Y(h)+4,'voorwerp (ver weg)',INK,'start');
+    if(B.app==='camera')g+=tekst(X(-v)-6,Y(h)-10,'voorwerp (ver weg)',INK,'start');
   }
   // constructiestralen
   if(v!=null&&B.stralen&&!B.teken){
@@ -238,7 +238,7 @@ function tekenBeeld(){
   }
   // app-tekeningen
   if(B.app==='loep')g+=oogje(X(Math.min(XMAX()-6,B.f+12)),AY,'oog');
-  if(B.app==='camera'&&B.scherm!=null)g+=`<rect x="${X(-3)}" y="${Y(8.9)}" width="${X(B.scherm+2)-X(-3)}" height="${17.8*SY}" rx="10" fill="none" stroke="${GRIJS}" stroke-width="2" stroke-dasharray="6 4"/>${tekst(X(-3)+6,Y(8.9)-6,'camera',GRIJS,'start')}`;
+  if(B.app==='camera'&&B.scherm!=null)g+=`<rect x="${X(-3)}" y="${Y(8.9)}" width="${X(B.scherm+2)-X(-3)}" height="${17.8*SY}" rx="10" fill="none" stroke="${GRIJS}" stroke-width="2" stroke-dasharray="6 4"/>${tekst((X(-3)+X(B.scherm+2))/2,Y(-8.9)+18,'camera',GRIJS)}`;
   if(B.app==='beamer')g+=`<rect x="${X(-B.v-5)}" y="${Y(4)}" width="${X(2)-X(-B.v-5)}" height="${8*SY}" rx="8" fill="none" stroke="${GRIJS}" stroke-width="2" stroke-dasharray="6 4"/>${tekst(X(-B.v-5)+4,Y(4)-8,'beamer',GRIJS,'start')}<circle cx="${X(-B.v-3)}" cy="${AY}" r="7" fill="#fde68a" stroke="${GRIJS}"/>`;
   // letters bij Begrippen
   if(B.labels){

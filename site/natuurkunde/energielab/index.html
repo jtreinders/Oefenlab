@@ -191,15 +191,15 @@ function tekenStroom(){
   // nuttig: rechtdoor naar boven
   const yNb=yM-dik/2,yNo=yNb+dn;
   g+=`<path d="M${x1} ${yNb} L${x2-60} ${yNb-30} L${x2} ${yNb-30} L${x2} ${yNo-30} L${x2-60} ${yNo-30} L${x1} ${yNo} Z" fill="${NUT}" opacity=".85"/>`;
-  // verlies: buigt naar beneden
-  const yVb=yNo,yVo=yM+dik/2;
-  g+=`<path d="M${x1} ${yVb} C${x1+160} ${yVb} ${x1+200} ${yVb+30} ${x1+230} ${yVb+90} L${x1+230+dv} ${yVb+90} C${x1+200+dv} ${yVo+10} ${x1+160} ${yVo} ${x1} ${yVo} Z" fill="${VERLIES}" opacity=".85"/>`;
+  // verlies: een band van gelijke breedte die naar beneden buigt
+  const yVb=yNo,yVo=yM+dik/2,xb=x1+130,ri=10,eindV=yVo+ri+10,xe=xb+ri+dv;
+  g+=`<path d="M${x1} ${yVb} H${xb} A${ri+dv} ${ri+dv} 0 0 1 ${xe} ${yVb+ri+dv} V${eindV} H${xb+ri} V${yVo+ri} A${ri} ${ri} 0 0 0 ${xb} ${yVo} H${x1} Z" fill="${VERLIES}" opacity=".85"/>`;
   // stroomstreepjes
   for(let i=1;i<4;i++){const y=yNb+dn*i/4;g+=`<path d="M${x1} ${y} L${x2-60} ${y-30} L${x2} ${y-30}" stroke="#fff" stroke-width="2" fill="none" class="stroomlijn" opacity=".8"/>`;}
   g+=tekst(x2-10,yNb-40,toon('nut')?esc(s.nut)+' (nuttig)':'? (nuttig)',NUT,'end',14,'font-weight="700"');
-  if(eta!=null)g+=tekst(x2-10,(yNb+yNo)/2-26,toon('getal')?`${komma(Ein*eta/100)} J · ${komma(eta)}%`:'?',INK,'end',13,'font-weight="700"');
-  g+=tekst(x1+240+dv/2,yVb+112,toon('verlies')?esc(s.verlies)+' (verlies)':'? (verlies)',GRIJS,'middle',14,'font-weight="700"');
-  if(eta!=null)g+=tekst(x1+240+dv/2,yVb+130,toon('getal')?`${komma(Ein*(100-eta)/100)} J · ${komma(100-eta)}%`:'?',GRIJS,'middle',13);
+  if(eta!=null)g+=tekst(x2-10,yNo-12,toon('getal')?`${komma(Ein*eta/100)} J · ${komma(eta)}%`:'?',INK,'end',13,'font-weight="700"');
+  g+=tekst(xb+ri+dv/2,eindV+20,toon('verlies')?esc(s.verlies)+' (verlies)':'? (verlies)',GRIJS,'middle',14,'font-weight="700"');
+  if(eta!=null)g+=tekst(xb+ri+dv/2,eindV+38,toon('getal')?`${komma(Ein*(100-eta)/100)} J · ${komma(100-eta)}%`:'?',GRIJS,'middle',13);
   g+=tekst(W/2,30,esc(s.naam[0].toUpperCase()+s.naam.slice(1)),INK,'middle',17,'font-weight="700"');
   svg.innerHTML=g;
   svg.setAttribute('aria-label',`Energiestroomdiagram van ${s.naam}: ${toon('in')?s.in:'onbekende energie'} gaat erin${toon('nut')?`, ${s.nut} is nuttig`:''}${toon('verlies')?`, ${s.verlies} is verlies`:''}.`);
@@ -239,6 +239,10 @@ function tekenWind(){
   g+=`<path d="M${cx-6} ${cy} L${cx-10} ${H-30} L${cx+10} ${H-30} L${cx+6} ${cy}Z" fill="#e2e8f0" stroke="${INK}" stroke-width="2"/>`;
   g+=`<g class="draai" style="--t:${f1(Math.max(0.6,24/v))}s">${[0,120,240].map(h=>`<path d="M${cx} ${cy} L${cx+6} ${cy-r} L${cx-6} ${cy-r} Z" fill="#fff" stroke="${INK}" stroke-width="2" transform="rotate(${h} ${cx} ${cy})"/>`).join('')}<circle cx="${cx}" cy="${cy}" r="${r}" fill="none"/></g>`;
   g+=`<circle cx="${cx}" cy="${cy}" r="8" fill="${INK}"/>`;
+  // Achter de wieken: lucht heeft bewegingsenergie afgegeven, stroomt langzamer en heeft meer ruimte nodig.
+  for(let i=-2;i<=2;i++)g+=`<path d="M${cx+r+8} ${cy+i*r*.36} C${cx+r+25} ${cy+i*r*.36} ${cx+r+30} ${cy+i*r*.46} 372 ${cy+i*r*.5}" fill="none" stroke="#93c5fd" stroke-width="2.5" class="stroomlijn" style="animation-duration:${f1(Math.max(0.6,8/v))}s"/>`;
+  // De gondel open, van opzij: as, generator en kabel. Even snel als de wieken.
+  g+=`<rect x="14" y="262" width="118" height="46" rx="8" fill="#f8fafc" stroke="${INK}" stroke-width="2"/><path d="M4 285H66" stroke="${INK}" stroke-width="8"/><path d="M4 285H66" stroke="#cbd5e1" stroke-width="4" class="stroomlijn" style="animation-duration:${f1(Math.max(0.6,24/v))}s"/><rect x="66" y="268" width="56" height="34" rx="4" fill="#d97745" stroke="${INK}" stroke-width="1.5"/><path d="M74 268v34M84 268v34M104 268v34M114 268v34" stroke="#8a3f16" stroke-width="2"/><g class="draai" style="--t:${f1(Math.max(0.6,24/v))}s"><path d="M94 275v10" stroke="#b3261e" stroke-width="7"/><path d="M94 285v10" stroke="#1d4fd8" stroke-width="7"/></g>`+tekst(14,254,'as',GRIJS,'start',14)+tekst(132,254,'generator',GRIJS,'end',14);
   g+=tekst(cx,H-12,`diameter ${komma(d)} m`,GRIJS);
   // grafiek P(v)
   const gx=390,gy=300,gw=220,gh=190,vmax=15,Pmax=K.windvermogen(K.RHO_LUCHT,A,vmax);
@@ -249,7 +253,7 @@ function tekenWind(){
   if(!verb)g+=`<circle cx="${f1(gx+v/vmax*gw)}" cy="${f1(gy-P/Pmax*gh)}" r="6" fill="${VAK}"/>`;
   g+=tekst(gx+gw,gy+18,'v (m/s)',GRIJS,'end',12)+tekst(gx-4,gy-gh-8,'P',GRIJS,'start',12);
   g+=tekst(gx,40,`wind: ${komma(v)} m/s`,INK,'start',15,'font-weight="700"');
-  g+=tekst(gx,62,verb?'P = ?':`P = ${P>=1e6?komma(P/1e6)+' MW':P>=1000?komma(P/1000)+' kW':komma(P)+' W'}`,VAK,'start',15,'font-weight="700"');
+  g+=tekst(gx,62,verb?'P van de wind = ?':`P van de wind = ${P>=1e6?komma(P/1e6)+' MW':P>=1000?komma(P/1000)+' kW':komma(P)+' W'}`,VAK,'start',15,'font-weight="700"');
   svg.innerHTML=g;svg.setAttribute('aria-label',`Windmolen met wieken van ${komma(d)} m bij een wind van ${komma(v)} m/s.`);
 }
 
