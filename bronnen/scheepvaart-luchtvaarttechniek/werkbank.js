@@ -1,3 +1,5 @@
+import {toonPraktijkfoto} from '../fietstechnieklab/praktijkfoto.js';
+import {fotos} from './fotos.js';
 import {modules} from './lessen.js';
 import {draw} from './beeld.js';
 import {readMetric,plot} from './werkvormen.js';
@@ -156,6 +158,7 @@ function show() {
   }
   work.setAttribute('aria-labelledby','tab-'+mode);
   document.body.dataset.mode=mode;
+  toonPraktijkfoto($('praktijkfoto'),mode==='oefen'?null:fotos[active.id]);
   $('view').value=mode==='vrij'?state.view:'scene';
   $('snapshot').textContent='';
   $('view-label').hidden=mode!=='vrij';

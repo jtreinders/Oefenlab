@@ -1,3 +1,4 @@
+import {toonPraktijkfoto} from './praktijkfoto.js';
 import {defaults} from './model.js';
 import {drawing,paintBase,color,toonSchaal} from './tekenen.js';
 import {maakOefenen} from '../oefenen/oefenen.js';
@@ -47,7 +48,7 @@ export function oefenModule(module,scene,cfg={}){
 }
 
 // hulp: optioneel, teksten voor de hulpknoppen onder een uitlegstap (sleutel: het id in het vierde element van de stap).
-export function startLab({id,modules,scenes,oefenvragen={},hulp=null,onderdelen={}}){
+export function startLab({id,modules,scenes,oefenvragen={},hulp=null,onderdelen={},fotos={}}){
   const key=id+'-instellingen';
   const restored=stored(key);
   const data=Object.fromEntries(modules.map(module=>[module.id,{
@@ -85,6 +86,9 @@ export function startLab({id,modules,scenes,oefenvragen={},hulp=null,onderdelen=
   const uitlegje=document.createElement('p');
   uitlegje.className='onderdeeltekst';uitlegje.setAttribute('role','status');uitlegje.hidden=true;
   labelLijst.after(kies,uitlegje);
+  const fotovak=document.createElement('section');
+  fotovak.className='praktijkfoto';fotovak.setAttribute('aria-label','Praktijkfoto');fotovak.hidden=true;
+  $('chart-box').after(fotovak);
   const metUitleg=()=>klikpunten.filter(({naam})=>onderdelen[current().id]?.[naam]);
   function kiesOnderdeel(naam){
     gekozen=naam===gekozen?null:naam;
@@ -345,6 +349,7 @@ export function startLab({id,modules,scenes,oefenvragen={},hulp=null,onderdelen=
   }
   function render(){
     const module=current();
+    toonPraktijkfoto(fotovak,mode==='oefenen'?null:fotos[module.id]);
     if(mode==='vrij'){
       work.innerHTML='<section class="card"><div class="kop"><h2>'+module.title+'</h2><details class="info"><summary aria-label="Hulp bij de proef">?</summary><p>'+
         'Verander één instelling per keer en lees de meetkaart. Zet het beeld stil om een onderdeel uit te lichten.</p></details></div><p>'+

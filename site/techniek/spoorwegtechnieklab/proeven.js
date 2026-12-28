@@ -391,6 +391,6 @@ export const modules=[
       'Vergelijk bladeren met en zonder glijbeveiliging. Leg uit welke wrijvingscoëfficiënt telt bij een glijdend wiel en waarom de grens bij hoge snelheid lager ligt.'],
     formula:'Adhesiegrens: μ = 7,5 / (v + 44) + 0,161 met v in km/h (Curtius en Kniffler, droog). Fmax = μ × m × g. Remweg = ∫ v dt. Bij vaste vertraging: s = v² / 2a.',
     limit:'Alle assen remmen even hard. Nat spoor heeft 60% en bladeren 25% van de droge adhesie. Dat zijn onderwijswaarden; in het echt lopen ze sterk uiteen. Glijden geeft 60% van de grens, glijbeveiliging 90%. Geen luchtweerstand, magneetrem of zand. De klok loopt zes keer sneller. De auto heeft μ = 0,8 en ook geen reactietijd.',
-    sources:[['Curtius en Kniffler (1944) · in: Iwnicki e.a., Handbook of Railway Vehicle Dynamics','https://doi.org/10.1201/9780429469398'],['ProRail · Bladeren op het spoor','https://www.prorail.nl/'],physics],
+    sources:[['Curtius en Kniffler (1944) · in: Iwnicki e.a., Handbook of Railway Vehicle Dynamics','https://doi.org/10.1201/9780429469398'],['Weerplaza met ProRail · Gladde sporen voorspellen en bestrijden','https://www.weerplaza.nl/weerinhetnieuws/gladde-sporen-voorspellen-en-bestrijden/6709'],physics],
   },
 ];

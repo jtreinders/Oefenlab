@@ -327,7 +327,7 @@ function flightPhase(p,r,t) {
     schaal.pijl(x,y,Math.PI/2,r.weight,'#9b3429',4)+schaal.pijl(x,y,a-Math.PI/2,r.lift,'#126585',4)+langs.pijl(vx,vy,a,r.thrust,'#176c53',5)+langs.pijl(wx,wy,a+Math.PI,r.drag,'#823e73',5)+
     (r.wheel>1?schaal.pijl(x+96,grond+4+0,-Math.PI/2,r.wheel,'#7a5a12',4)+label(x+112,grond+19,'Weg duwt op de wielen'):'')+
     naam(r.weight,Math.PI/2,schaal,'Gewicht','start',10,-4)+naam(r.lift,a-Math.PI/2,schaal,'Lift','start',8,6)+(r.thrust>1?label(vx+4,vy-18,'Stuwkracht'):'')+label(wx-2,wy-18,'Weerstand','end')+
-    label(20,100,'Lift en gewicht')+schaal.lijntje(150,122)+label(620,100,'Stuwkracht en weerstand','end')+langs.lijntje(612,122)+
+    (schaal.lengte(1)===schaal.lengte(2)?langs.lijntje(612,100):label(20,100,'Lift en gewicht')+schaal.lijntje(150,122)+label(620,100,'Stuwkracht en weerstand','end')+langs.lijntje(612,122))+
     (r.stalled?`<rect x="190" y="318" width="260" height="30" rx="6" fill="#fff" stroke="#b3261e" stroke-width="2"/>`+label(320,338,'Te langzaam: vleugel overtrekt','middle'):'');
 }
 
