@@ -15754,5 +15754,41 @@
       "scheikunde/redox/app.js",
       "natuurkunde/warmtelab/index.html"
     ]
+  },
+  {
+    "id": "getaltheorie-nieuw",
+    "publicatiedatum": null,
+    "titel": "Nieuw: Getaltheorie",
+    "omschrijving": "Je oefent met talstelsels, rekenen met resten, het algoritme van Euclides, de Chinese reststelling en de stelling van Euler. Bij Vrij proberen spring je over een restenklok, leg je vierkanten in een rechthoek en zet je getallen om.",
+    "vak": "wiskunde",
+    "lab": "wiskunde/getaltheorie.html",
+    "onderdeel": null,
+    "url": null,
+    "type": "nieuw",
+    "prs": [],
+    "status": "concept",
+    "publicatiebewijs": null,
+    "bewijsbestanden": [
+      "wiskunde/getaltheorie.html",
+      "onderdelen.js"
+    ]
+  },
+  {
+    "id": "logica-bewijzen-nieuw",
+    "publicatiedatum": null,
+    "titel": "Nieuw: Logica, verzamelingen en bewijzen",
+    "omschrijving": "Vergelijk formules in een waarheidstabel, kleur een Venndiagram en bouw zelf bewijzen op, van een direct bewijs tot volledige inductie. Ook Hilberts hotel en het diagonaalbewijs van Cantor doen mee.",
+    "vak": "wiskunde",
+    "lab": "wiskunde/logica-bewijzen.html",
+    "onderdeel": null,
+    "url": null,
+    "type": "nieuw",
+    "prs": [],
+    "status": "concept",
+    "publicatiebewijs": null,
+    "bewijsbestanden": [
+      "wiskunde/logica-bewijzen.html",
+      "onderdelen.js"
+    ]
   }
 ]

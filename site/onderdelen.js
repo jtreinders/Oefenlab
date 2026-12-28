@@ -1890,6 +1890,24 @@ window.ONDERDELEN = [
     plaatje: "img/rekenmachine.jpg",
     bestand: "wiskunde/rekenmachine.html"
   },
+  {
+    vak: "wiskunde", onderwerp: "verdieping",
+    titel: "Getaltheorie",
+    schooltype: "vwo", bouw: "bovenbouw", hogeronderwijs: true, kwaliteitsstatus: "ontwikkeling",
+    soort: "Lab",
+    tekst: "Reken met resten op een klok. Van binair en ggd tot de Chinese reststelling en Euler.", zoektekst: "getaltheorie modulo modulorekenen klokrekenen rest congruentie binair hexadecimaal talstelsel grondtal Euclides ggd kgv diophantische vergelijking inverse Chinese reststelling Fermat Euler phi RSA ISBN IBAN cryptografie",
+    plaatje: "img/getaltheorie.jpg",
+    bestand: "wiskunde/getaltheorie.html"
+  },
+  {
+    vak: "wiskunde", onderwerp: "verdieping",
+    titel: "Logica, verzamelingen en bewijzen",
+    schooltype: "vwo", bouw: "bovenbouw", hogeronderwijs: true, kwaliteitsstatus: "ontwikkeling",
+    soort: "Lab",
+    tekst: "Werk met waarheidstabellen en Venndiagrammen, en bouw zelf bewijzen, regel voor regel.", zoektekst: "logica waarheidstabel propositie bewering niet en of als-dan dan en slechts dan als implicatie omkering contrapositie ontkenning De Morgan kwantor voor alle er bestaat verzameling doorsnede vereniging verschil complement Venndiagram machtsverzameling deelverzameling direct bewijs tegenvoorbeeld even oneven deelbaarheid ongerijmde tegenspraak wortel 2 irrationaal priemgetallen Euclides duiventilprincipe volledige inductie basisstap inductiestap somformule oneindig aftelbaar overaftelbaar Hilberts hotel Cantor diagonaalbewijs",
+    plaatje: "img/logica-bewijzen.jpg",
+    bestand: "wiskunde/logica-bewijzen.html"
+  },
 
   /* ================= Natuurkunde ================= */
   {

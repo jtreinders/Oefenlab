@@ -181,5 +181,11 @@
     "Een hoog en een laag meer met een pomp en turbine",
     "Staven met CO₂ per kilowattuur en energie per kilogram en per liter",
     "Vier foto’s: een stoomturbine, windturbines in zee, een stuwmeer en een brandstofcel"
+  ],
+  "wiskunde/getaltheorie.html": [
+    "een restenklok met de getallen 0 tot en met 11. Pijlen van steeds 5 verder maken een ster langs alle plekken."
+  ],
+  "wiskunde/logica-bewijzen.html": [
+    "links een Venndiagram met drie kringen A, B en C, waarin het deel van C dat ook in A of B ligt gestreept is. Rechts een waarheidstabel waarin p → q en ¬q → ¬p in elke rij dezelfde waarde hebben."
   ]
 }

@@ -537,6 +537,10 @@ window.LEREN_LABS = [
   { id: 'eenhedenlab', titel: 'Afronden en omrekenen', vak: 'wiskunde', bestand: '../wiskunde/eenhedenlab.html',
     banken: [{ bank: 'eenheden', ld: ['afronden', 'groot', 'notatie', 'lengte', 'oppinh', 'tijd', 'snelheid', 'vuistregel'] }] },
 
+  { id: 'getaltheorie', titel: "Getaltheorie", vak: 'wiskunde', bestand: '../wiskunde/getaltheorie.html',
+    banken: [{ bank: 'getaltheorie', ld: ['stelsels', 'modulo', 'euclides', 'dio', 'inverse', 'crt', 'fermat'] }] },
+  { id: 'logica-bewijzen', titel: "Logica, verzamelingen en bewijzen", vak: 'wiskunde', bestand: '../wiskunde/logica-bewijzen.html',
+    banken: [{ bank: 'logica-bewijzen', ld: ['bew', 'omk', 'verz', 'direct', 'onger', 'ind', 'onein'] }] },
   { id: 'construeren', titel: 'Meetkundig construeren', vak: 'wiskunde', bestand: '../wiskunde/construeren/', oefen: 'hash',
     banken: [{ bank: 'construeren', ld: ['afstand', 'middelloodlijn', 'bissectrice', 'zwaartehoogte', 'plaatsen'] }] },
 

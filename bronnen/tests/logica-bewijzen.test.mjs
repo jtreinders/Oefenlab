@@ -52,7 +52,7 @@ test('elk onderdeel: één goede optie, geen dubbele, elke fout met uitleg, nerg
       else { ts.push(s.uit, s.tip); assert.ok(s.uit && s.tip && s.hint, naam); s.velden.forEach(v => { ts.push(v.l); if (v.check) assert.ok(v.check(v.toon), `${naam}: voorbeeld ${v.toon}`); else assert.ok(Number.isFinite(v.a), naam); }); const d = s.diag || []; d.forEach(x => { assert.notEqual(x[0], s.velden[0].a, `${naam}: diag gelijk aan antwoord`); ts.push(x[1]); }); assert.equal(new Set(d.map(x => x[0])).size, d.length, `${naam}: dubbele diag`); if (s.diagFn) for (const p of ['0', '1', '7', '-3', '40']) ts.push(String(s.diagFn(s.velden.map(() => num(p)), s.velden.map(() => p)) || '')); }
     });
     for (let f = 0; f <= q.steps.length; f++) { const b = q.scene(f); ts.push(b.svg, b.alt, b.vb); }
-    for (const t of ts) assert.ok(typeof t === 'string' && !/NaN|undefined|Infinity|\bnull\b|\[object|\+ −|− −|\+ 0\b(?!,| =)/.test(t), `${naam}: ${String(t).match(/.{0,60}(NaN|undefined|Infinity|\bnull\b|\[object|\+ −|− −|\+ 0\b).{0,30}/)?.[0] ?? t}`);
+    for (const t of ts) if (!(typeof t === 'string' && !/NaN|undefined|Infinity|\bnull\b|\[object|\+ −|− −|\+ 0\b(?!,| =)/.test(t))) assert.fail(`${naam}: ${String(t).match(/.{0,60}(NaN|undefined|Infinity|\bnull\b|\[object|\+ −|− −|\+ 0\b).{0,30}/)?.[0] ?? t}`);
     for (const t of ts.slice(0, 6)) assert.ok(!/<\/?[a-z]/i.test(t));
   };
   for (const [g, f] of Object.entries(GENS)) for (let i = 0; i < N; i++) kijk(f(), g);

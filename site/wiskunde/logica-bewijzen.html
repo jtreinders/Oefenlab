@@ -81,6 +81,20 @@
     <p>Poorten en schakelingen staan bij <a href="../techniek/logische-schakelingen/index.html">Logische schakelingen</a>. Dat gebruikt dezelfde waarheidstabellen, maar dan om iets te bouwen.</p>
   </details>
 </div>
+
+<!-- over-dit-onderdeel: gemaakt door tools/over_onderdeel.py -->
+<details class="over-onderdeel" style="max-width:68ch;margin:32px auto 16px;padding:0 16px;font-size:15px;line-height:1.5;color:#4a5568">
+<summary style="cursor:pointer;padding:12px 0">Over dit onderdeel</summary>
+<p>logica waarheidstabel propositie bewering niet en of als-dan dan en slechts dan als implicatie omkering contrapositie ontkenning De Morgan kwantor voor alle er bestaat verzameling doorsnede vereniging verschil complement Venndiagram machtsverzameling deelverzameling direct bewijs tegenvoorbeeld even oneven deelbaarheid ongerijmde tegenspraak wortel 2 irrationaal priemgetallen Euclides duiventilprincipe volledige inductie basisstap inductiestap somformule oneindig aftelbaar overaftelbaar Hilberts hotel Cantor diagonaalbewijs</p>
+<p>Wiskunde · Verdieping · vwo</p>
+<p>Wat je hier leert:</p>
+<ul><li>Je kunt bepalen of een samengestelde bewering waar is, ook als het deel na “als” onwaar is.</li><li>Je kunt de omkering, de contrapositie en de ontkenning van een bewering geven, ook met “voor alle” en “er is een”.</li><li>Je kunt rekenen met verzamelingen, tellen in een Venndiagram en deelverzamelingen tellen.</li><li>Je kunt een direct bewijs met letters opbouwen en een bewering weerleggen met een tegenvoorbeeld.</li><li>Je kunt een bewijs uit het ongerijmde opbouwen.</li><li>Je kunt een bewijs met volledige inductie opbouwen en fouten erin vinden.</li><li>Je kunt uitleggen waarom ℤ en ℚ aftelbaar zijn en de getallen tussen 0 en 1 niet.</li></ul>
+<p>Wat je ziet:</p>
+<ul><li>links een Venndiagram met drie kringen A, B en C, waarin het deel van C dat ook in A of B ligt gestreept is. Rechts een waarheidstabel waarin p → q en ¬q → ¬p in elke rij dezelfde waarde hebben.</li></ul>
+<p>Verwante onderdelen:</p>
+<ul><li><a href="../wiskunde/getaltheorie.html">Getaltheorie</a></li></ul>
+</details>
+<!-- /over-dit-onderdeel -->
 <script src="../terug.js" defer></script>
 <script>
 const LAB_ID='logica-bewijzen';
@@ -1199,7 +1213,7 @@ function vHotel(){
         KZ('Wat zegt dit over oneindig?','Er zijn gasten bij gekomen, maar het aantal kamers is gelijk.',`De verzamelingen ℕ en {${k+1}, ${k+2}, ${k+3}, …} zijn even groot.`,[['Oneindig plus iets is een groter soort oneindig.','Elke gast past precies op één kamer. De aantallen zijn dus even groot.'],['Er waren eigenlijk nog kamers vrij.','Alle kamers waren bezet. De ruimte komt door het opschuiven.']],{tussen:true,uit:'Je kunt ze één op één koppelen: n hoort bij n + '+k+'.'})],res:`kamer ${g} wordt ${g+k}`};
   }
   const b=rnd(1,3),c=b+1,g=rnd(3,40),j=rnd(1,b),m=rnd(2,20),nr=c*m-j;
-  return {tag:'Hilberts hotel',ask:'Alle kamers 1, 2, 3, … zijn bezet.',big:`Er ${b===1?'komt een bus':`komen ${b} bussen`} met elk oneindig veel stoelen, allemaal bezet. Past dat?`,cap:['Hotel met oneindig veel kamers',b===1?'De stoelen in de bus zijn genummerd: 1, 2, 3, …':'In elke bus zijn de stoelen genummerd: 1, 2, 3, …'],scene:fa=>hotel(fa>0?`Alleen de kamers ${c}, ${2*c}, ${3*c}, … zijn bezet`:'Alle kamers zijn bezet',i=>fa>0?(i%c===0?`g${i/c}`:null):`g${i}`),
+  return {tag:'Hilberts hotel',ask:'Alle kamers 1, 2, 3, … zijn bezet.',big:`Er ${b===1?"komt een bus met":`komen ${b} bussen met elk`} oneindig veel stoelen, allemaal bezet. Past dat?`,cap:['Hotel met oneindig veel kamers',b===1?'De stoelen in de bus zijn genummerd: 1, 2, 3, …':'In elke bus zijn de stoelen genummerd: 1, 2, 3, …'],scene:fa=>hotel(fa>0?`Alleen de kamers ${c}, ${2*c}, ${3*c}, … zijn bezet`:'Alle kamers zijn bezet',i=>fa>0?(i%c===0?`g${i/c}`:null):`g${i}`),
     steps:[KZ('Wat roep je om voor de gasten in het hotel?',`Je hebt nu oneindig veel vrije kamers nodig${b>1?`, en wel ${b} rijen`:''}.`,`Gast in kamer n: ga naar kamer ${c}n.`,[[`Gast in kamer n: ga naar kamer n + ${c}.`,`Dan komen er maar ${c} kamers vrij.`],['Gast in kamer n: ga oneindig veel kamers verder.','Elke gast moet een echt kamernummer krijgen. Oneindig is geen kamer.'],['Dat past niet: het hotel is vol.','Met een slimme verhuizing past het wel.']]),
       GT(`Naar welke kamer gaat de gast uit kamer ${g}?`,`Vul n = ${g} in.`,[{l:'kamer',a:c*g}],`${c} · ${g} = ${c*g}`,`Vermenigvuldig het kamernummer met ${c}.`,{tussen:true,diag:[[g+c,`Keer ${c}, niet plus ${c}.`]].filter(d=>d[0]!==c*g)}),
       GT(`Stoel m van bus${b>1?` ${j}`:''} krijgt kamer ${c}m − ${j}. Welke kamer krijgt stoel ${m}?`,`Vul m = ${m} in.`,[{l:'kamer',a:nr}],`${c} · ${m} − ${j} = ${nr}`,`Bereken ${c} · ${m} en trek er ${j} af.`,{diag:[[c*m,`Trek er nog ${j} af. Kamer ${c*m} is al bezet.`]]}),
