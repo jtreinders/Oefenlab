@@ -14204,6 +14204,27 @@
     ]
   },
   {
+    "id": "magnetische-velden-nieuw",
+    "publicatiedatum": null,
+    "titel": "Nieuw: Magnetische velden",
+    "omschrijving": "Nieuw bij natuurkunde: Magnetische velden. Zie kompassen draaien rond een stroomdraad, laat een draad opspringen en wek spanning op met een magneet en een spoel. Voor havo en vwo bovenbouw; vwo rekent ook aan geladen deeltjes, flux en inductie. Met oefentoets.",
+    "vak": "natuurkunde",
+    "lab": "natuurkunde/magnetische-velden/index.html",
+    "onderdeel": null,
+    "url": null,
+    "type": "nieuw",
+    "prs": [
+      2695
+    ],
+    "status": "concept",
+    "publicatiebewijs": null,
+    "bewijsbestanden": [
+      "natuurkunde/magnetische-velden/index.html",
+      "natuurkunde/magnetische-velden/kern.js",
+      "onderdelen.js"
+    ]
+  },
+  {
     "id": "elektriciteit-in-huis-nieuw",
     "publicatiedatum": null,
     "titel": "Nieuw: Elektriciteit in huis",
