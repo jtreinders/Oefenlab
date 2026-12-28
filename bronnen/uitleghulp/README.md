@@ -15,7 +15,7 @@ Het labsjabloon (`bronnen/lab-sjabloon/`) heeft de knoppen nog niet; dat staat i
 | Chemisch evenwicht | `site/scheikunde/evenwicht/uitleghulp.js` |
 | Zenuwcellen en impulsen | `site/biologie/zenuwcellen/uitleghulp.js` (via `biologie/labschil.js`, optie `hulp`) |
 | Rekenen met complexe getallen | `bronnen/wiskundelab/labs/complexe-getallen/hulp.js` (gebouwd met `bouw.py`); bovenin staat de animatie *De halve draai* |
-| Passé composé of imparfait | `HULP` in `site/frans/grammatica/passe-compose-imparfait.js` |
+| Passé composé of imparfait | `site/frans/grammatica/hulp/passe-compose-imparfait.js` |
 | Taallabs op `gedeeld/taallab.js` (uitrol #2277): Engels, Frans, Duits en de spellinglabs van Nederlands | `hulp/<lab>.js` naast het databestand (`site/<vak>/<map>/`). Zie *Een taallab* hieronder. `controle.mjs` vindt het lab daarna vanzelf |
 | Franse teksten door de eeuwen | `site/frans/teksten-door-de-eeuwen/uitleghulp.js`; de stappen staan in `WALK` in `inhoud.js` |
 | Literaire begrippen (Frans) | `site/frans/literaire-begrippen/uitleghulp.js`; de stappen staan in `WALK` in `inhoud.js` |
@@ -81,6 +81,7 @@ Het labsjabloon (`bronnen/lab-sjabloon/`) heeft de knoppen nog niet; dat staat i
 | Temperatuurregeling (ronde 13) | `temperatuur-uitleghulp.js` en `temperatuur-hulpbeelden.js` in `site/biologie/ademhaling/`; de id is het vierde veld van een stap in `lessen` in `temperatuur.js`. De knoppen komen eronder met `koppelProefHulp` uit `biologie-proeven/hulpknoppen.js` |
 | Sluizen, dijken en polders, Bevolking, Rivier, kust, gletsjer en bodem (ronde 13) | `uitleghulp.js` en `hulpbeelden.js` in `site/aardrijkskunde/waterbouwlab/`, `bevolkingslab/` en `verdieping/`. De ID's staan in `steps` in `inhoud.js` (derde veld), in `lessons.js` en in `step('id', …)` in `inhoud.js`. In `controle.mjs` één regel `aard('Naam', 'map', stappen)`. De pagina `verdieping` heeft vier thema's met samen negen proeven; alle 27 stappen staan in hetzelfde hulpbestand |
 | Voetbal, Volleybal, Basketbal, Handbal, Hockey, Korfbal (#2276) | `uitleghulp.js` in `site/lo/<sport>/`; elke kaart in `kaarten` in `inhoud.js` heeft een `id`. `lo/sportapp.js` toont de knoppen (`hulp: HULP` in `app.js`). De animaties maak je met `site/lo/hulpveld.js` (`maakVeld`: spelers en bal in meters op het echte veld) en `site/gedeeld/scenebeeld.js` |
+| Sportbewegingen, Tactiek bij teamsporten, Trainen en conditie (#2276) | `uitleghulp.js` in `site/natuurkunde/bewegingsanalyselab/`, `site/natuurkunde/tactieklab/` en `site/biologie/trainingslab/`; de ID's staan in `inhoud.js` en `kaarten.js`. Bij Tactiek geeft `vulAan` elke stap zonder hulp een reden, op basis van de soort stap |
 | Topografie | Doet niet mee: dit onderdeel heeft geen *Uitleg*, alleen *Vrij proberen* en *Oefenen*. Het ?-knopje bij de kaart blijft zoals het is (`LABSTIJL.md` §7a) |
 
 ## Een lab toevoegen

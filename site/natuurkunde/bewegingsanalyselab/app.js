@@ -1,10 +1,12 @@
-import {$, fmt, range, selectField, clamp} from '../../lo/sportlab.js';
+import {$, fmt, range, selectField, clamp, focusHeading} from '../../lo/sportlab.js';
 import {chart, legend as chartLegend, palette, timeline} from '../../lo/sportbeeld.js';
 import {motion, trajectory, practicum, throwChain, throwSpeed, phaseTime, measures, directionTable} from './model.js';
 import {paintScene, paintChain, chainColors, zoomNames, line as drawLine} from './figuur.js';
 import {modules, verdictText, verdictMark, sexDifferences} from './inhoud.js';
+import {HULP} from './uitleghulp.js';
 import {muscles, joints, activity, workNames, loadNames} from './anatomie.js';
 
+const {UitlegHulp} = window;
 const LAB = 'bewegingsanalyselab';
 const ROUND_LEN = 10, MASTER = 8;
 const SUPPORT = ['full', 'medium', 'none'], SUP_LABEL = {full:'Met hulp', medium:'Minder hulp', none:'Zelfstandig'};
@@ -379,6 +381,26 @@ function sceneSpec(m, scene, extra = {}) {
 }
 
 function stopAuto() { clearInterval(automatic); automatic = null; }
+/* Opent een leerling hulp, dan stopt Speel alles af: anders verdwijnt de hulp bij de volgende stap. */
+document.addEventListener('click', event => {
+  if (!automatic || !event.target.closest('.uh-knop')) return;
+  stopAuto();
+  const knop = $('#alle-stappen');
+  if (knop) knop.textContent = '▶ Speel alles af';
+});
+
+/* Naar een uitlegstap met een vaste ID: vanuit een hulptekst, of als de leerling terugkomt uit een ander lab. */
+function kiesStap(id) {
+  const m = modules.find(x => x.steps.some(s => s.id === id));
+  if (m) steps[m.id] = m.steps.findIndex(s => s.id === id);
+  return m;
+}
+function gaNaarStap(id) {
+  const m = kiesStap(id);
+  if (!m) return;
+  go(m.id, 'uitleg');
+  focusHeading(sections.uitleg);
+}
 
 function renderExplain(focus) {
   const root = sections.uitleg, m = module;
@@ -387,6 +409,7 @@ function renderExplain(focus) {
     <p class="hand">Stap ${step + 1} van ${list.length}</p>
     <div class="wdots" role="group" aria-label="Uitlegstappen">${list.map((s, i) => `<button type="button" data-step="${i}" class="${i < step ? 'done' : i === step ? 'on' : ''}" aria-label="Stap ${i + 1}: ${esc(s.title)}" ${i === step ? 'aria-current="step"' : ''}></button>`).join('')}</div>
     <div class="wstep" aria-live="polite"><h3><span class="num">${step + 1}</span> ${esc(entry.title)}</h3><p>${rich(entry.text)}</p></div>
+    ${UitlegHulp.html(entry.id, HULP, {titel: esc(entry.title), laatste: step === list.length - 1 && m === modules.at(-1)})}
     <div class="actions">
       <button type="button" class="btn sec" id="stap-terug" ${step === 0 ? 'disabled' : ''}>← Vorige</button>
       <button type="button" class="btn" id="stap-verder" ${step === list.length - 1 ? 'disabled' : ''}>Volgende →</button>
@@ -399,6 +422,7 @@ function renderExplain(focus) {
   $('#stap-terug', root).onclick = () => change(step - 1, '#stap-terug');
   $('#stap-verder', root).onclick = () => change(step + 1, '#stap-verder');
   $('.wdots', root).onkeydown = e => { if (!['ArrowLeft', 'ArrowRight'].includes(e.key)) return; e.preventDefault(); change(step + (e.key === 'ArrowRight' ? 1 : -1), '[aria-current=step]'); };
+  UitlegHulp.koppel({gaNaar: gaNaarStap});
   const play = $('#alle-stappen', root);
   if (play) play.onclick = () => {
     if (automatic) { stopAuto(); renderExplain('#alle-stappen'); return; }
@@ -631,4 +655,6 @@ $('#modelgrenzen').innerHTML = `
   <li><a href="https://openstax.org/books/university-physics-volume-1/pages/4-3-projectile-motion">OpenStax · projectielbeweging</a> · <a href="https://openstax.org/books/university-physics-volume-1/pages/6-4-drag-force-and-terminal-speed">luchtweerstand</a> · <a href="https://openstax.org/books/university-physics-volume-1/pages/10-6-torque">moment en momentarm</a></li>
   <li><a href="../bewegingslab/index.html">Oefenlab · Bewegingsdiagrammen</a></li></ul>`;
 
+const terug = UitlegHulp.hervat(), hervatModule = terug && kiesStap(terug);
+if (hervatModule) history.replaceState(null, '', `#${hervatModule.id}/uitleg`);
 route();

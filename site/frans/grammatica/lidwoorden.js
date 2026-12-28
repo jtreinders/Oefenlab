@@ -1,6 +1,9 @@
 // Lab "Lidwoorden": le, la, l', les en un, une, des. Eigen zinnen (geschreven voor Oefenlab, 2026). Notatie: zie gedeeld/taallab.js.
 // (m) = mannelijk, (v) = vrouwelijk, (mv) = meervoud: het geslacht staat erbij, zodat de leerling de regel oefent en niet de woordenschat.
+import HULP from './hulp/lidwoorden.js';
+
 export default {
+  hulp: HULP,
   titel: 'Lidwoorden: le, la, les, un, une, des',
   regels: {
     m: 'Het woord is <b>mannelijk</b> enkelvoud: <b>le</b> (de/het) of <b>un</b> (een).',
@@ -14,10 +17,10 @@ export default {
     stappen: ['Zoek het zelfstandig naamwoord achter het lidwoord.', 'Staat het in het meervoud? Kies <b>les</b> of <b>des</b>.', 'Enkelvoud: is het woord mannelijk (m) of vrouwelijk (v)?', 'Begint het met een klinker of een stomme h? Dan wordt <i>le</i> of <i>la</i>: <b>l\'</b>.'],
     letop: ['Het geslacht leer je bij het woord: <i lang="fr">le livre, la table</i>.', '<b>L\'</b> schrijf je vast aan het woord: <i lang="fr">l\'école, l\'hôtel</i>.', 'In het meervoud is er geen verschil tussen mannelijk en vrouwelijk: altijd <b>les</b> of <b>des</b>.'],
     voorbeelden: [
-      { zin: '[Le] chien est petit.', tekst: '<i>Chien</i> is mannelijk. Dus <b>le</b>.' },
-      { zin: '[La] maison est grande.', tekst: '<i>Maison</i> is vrouwelijk. Dus <b>la</b>.' },
-      { zin: 'Elle a [une] sœur.', tekst: '<i>Sœur</i> is vrouwelijk. "Een zus" is dus <b>une</b> sœur.' },
-      { zin: '[Les] enfants jouent dehors.', tekst: '<i>Enfants</i> staat in het meervoud. Dus <b>les</b>.' }
+      { id: 'vb-le', zin: '[Le] chien est petit.', tekst: '<i>Chien</i> is mannelijk. Dus <b>le</b>.' },
+      { id: 'vb-la', zin: '[La] maison est grande.', tekst: '<i>Maison</i> is vrouwelijk. Dus <b>la</b>.' },
+      { id: 'vb-une', zin: 'Elle a [une] sœur.', tekst: '<i>Sœur</i> is vrouwelijk. "Een zus" is dus <b>une</b> sœur.' },
+      { id: 'vb-les', zin: '[Les] enfants jouent dehors.', tekst: '<i>Enfants</i> staat in het meervoud. Dus <b>les</b>.' }
     ]
   },
   stappen: [

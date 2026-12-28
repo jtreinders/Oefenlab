@@ -1,5 +1,8 @@
 // Lab "Le, la, les, lui en leur". Eigen zinnen (geschreven voor Oefenlab, 2026). Notatie: zie gedeeld/taallab.js.
+import HULP from './hulp/voorwerp.js';
+
 export default {
+  hulp: HULP,
   titel: 'Le, la, les, lui en leur',
   regels: {
     le: '<b>Le</b> vervangt een <b>mannelijk</b> woord dat lijdend voorwerp is (hem, het).',
@@ -15,9 +18,9 @@ export default {
     stappen: ['Zoek het woord dat je wilt vervangen.', 'Staat er <b>à, au</b> of <b>aux</b> voor een persoon? Kies <b>lui</b> of <b>leur</b>. Anders: <b>le, la, l\'</b> of <b>les</b>.', 'Zet het voornaamwoord <b>vóór de persoonsvorm</b>. Is er een heel werkwoord bij (<i lang="fr">je vais le voir</i>)? Dan vóór dat hele werkwoord.'],
     letop: ['<i lang="fr">Lui</i> is voor een man én een vrouw. Uitzondering: <i lang="fr">je pense à Paul → je pense à <b>lui</b></i>.', 'In het Frans zeg je <i lang="fr">téléphoner <b>à</b>, parler <b>à</b>, répondre <b>à</b>, demander <b>à</b></i> iemand: dus <b>lui</b> of <b>leur</b>.', 'Maar <i lang="fr">regarder, écouter, attendre, aider</i> en <i lang="fr">chercher</i> hebben geen à: dus <b>le, la, les</b>.', 'Bij de ontkenning: <i lang="fr">je <b>ne le</b> vois <b>pas</b></i>.', 'In de passé composé past het voltooid deelwoord zich aan een lijdend voorwerp aan dat ervoor staat: <i lang="fr">je <b>les</b> ai vu<b>s</b></i>.'],
     voorbeelden: [
-      { zin: 'Tu vois Marie? Oui, je [la] vois.', tekst: 'Zien doe je zonder à. Marie is vrouwelijk: <b>la</b>.' },
-      { zin: 'Tu parles à Marie? Oui, je [lui] parle.', tekst: '<i>Parler à</i> + één persoon: <b>lui</b>.' },
-      { zin: 'Tu vas voir tes amis? Oui, je vais [les] voir.', tekst: '<b>Les</b> staat vóór het hele werkwoord <i>voir</i>.' }
+      { id: 'vb-la', zin: 'Tu vois Marie? Oui, je [la] vois.', tekst: 'Zien doe je zonder à. Marie is vrouwelijk: <b>la</b>.' },
+      { id: 'vb-lui', zin: 'Tu parles à Marie? Oui, je [lui] parle.', tekst: '<i>Parler à</i> + één persoon: <b>lui</b>.' },
+      { id: 'vb-les', zin: 'Tu vas voir tes amis? Oui, je vais [les] voir.', tekst: '<b>Les</b> staat vóór het hele werkwoord <i>voir</i>.' }
     ]
   },
   stappen: [

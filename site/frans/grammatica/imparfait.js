@@ -6,7 +6,10 @@ const metOpties = z => {
   return `${z}|${u.map(x => stam + x).join(',')}`;
 };
 const R = (wie, uit) => `Bij <b>${wie}</b> is de uitgang <b>-${uit}</b>. De stam komt van de nous-vorm van de tegenwoordige tijd.`;
+import HULP from './hulp/imparfait.js';
+
 export default {
+  hulp: HULP,
   titel: 'Imparfait',
   regels: {
     je: R('je', 'ais'), tu: R('tu', 'ais'), il: R('il, elle, on (of één persoon of ding)', 'ait'), nous: R('nous', 'ions'), vous: R('vous', 'iez'), ils: R('ils, elles (of meer personen of dingen)', 'aient'),
@@ -19,9 +22,9 @@ export default {
     stappen: ['Neem de <b>nous-vorm</b> van de tegenwoordige tijd: <i lang="fr">nous finissons</i>.', 'Haal <b>-ons</b> eraf. Dit is de stam: <i lang="fr">finiss-</i>.', 'Zet de uitgang erachter die bij het onderwerp hoort: <i lang="fr">je finiss<b>ais</b></i>.'],
     letop: ['<b>-ais, -ait</b> en <b>-aient</b> klinken hetzelfde. Kijk dus naar het onderwerp.', 'Alleen <b>être</b> heeft een eigen stam: <i lang="fr">j\'étais</i>.', 'De stam komt van <i>nous</i>, niet van het hele werkwoord: <i lang="fr">nous buvons → je buvais</i>, <i lang="fr">nous prenons → je prenais</i>.', 'Schrijf <i lang="fr">je mang<b>e</b>ais</i> en <i lang="fr">je commen<b>ç</b>ais</i>, maar <i lang="fr">nous mangions</i> en <i lang="fr">nous commencions</i>.', 'Sommige werkwoorden hebben alleen een il-vorm. Leer deze twee uit je hoofd: <i lang="fr">il pleuvait</i> (het regende) en <i lang="fr">il fallait</i> (het was nodig).'],
     voorbeelden: [
-      { zin: 'Avant, je [jouais] au foot.', tekst: 'Nous <i>jouons</i> → stam <i>jou-</i>. Bij <i>je</i> hoort <b>-ais</b>.' },
-      { zin: 'Ils [finissaient] à cinq heures.', tekst: 'Nous <i>finissons</i> → stam <i>finiss-</i>. Bij <i>ils</i> hoort <b>-aient</b>.' },
-      { zin: 'La maison [était] grande.', tekst: '<i>Être</i> heeft de stam <b>ét-</b>.' }
+      { id: 'vb-jouais', zin: 'Avant, je [jouais] au foot.', tekst: 'Nous <i>jouons</i> → stam <i>jou-</i>. Bij <i>je</i> hoort <b>-ais</b>.' },
+      { id: 'vb-finissaient', zin: 'Ils [finissaient] à cinq heures.', tekst: 'Nous <i>finissons</i> → stam <i>finiss-</i>. Bij <i>ils</i> hoort <b>-aient</b>.' },
+      { id: 'vb-etait', zin: 'La maison [était] grande.', tekst: '<i>Être</i> heeft de stam <b>ét-</b>.' }
     ]
   },
   stappen: [

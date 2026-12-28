@@ -4,6 +4,7 @@ import {canvas, chart, legend, palette} from '../../lo/sportbeeld.js';
 import {DAGEN, DAGKORT, SOORTEN, DOELEN, NIVEAUS, PRINCIPES, ZONES, leegSchema, analyseer, samenvatting, belasting,
   karvonen, zoneVan, procentReserve, schatMax, ONZEKER_MAX, energy, adaptation, sample} from './model.js';
 import {modules as grafiekModules, UITLEG, VOORBEELDEN, HERKENNEN, SCHEMA_OPGAVEN, PRINCIPE_UITLEG} from './inhoud.js';
+import {HULP as UITLEGHULP} from './uitleghulp.js';
 import {maakGrafieken} from './grafieken.js';
 import {esc, weekHTML, legendaHTML, zonesHTML, fittHTML, lichaamSVG, verhoogTekst, dagTekst} from './beeld.js';
 
@@ -394,7 +395,15 @@ function drukAf() {
 
 /* ---------- Uitleg ---------- */
 
+const {UitlegHulp} = window;
 function stopAuto() { clearInterval(staat.auto); staat.auto = null; }
+/* Opent een leerling hulp, dan stopt Speel alles af: anders verdwijnt de hulp bij de volgende stap. */
+document.addEventListener('click', event => {
+  if (!staat.auto || !event.target.closest('.uh-knop')) return;
+  stopAuto();
+  const knop = $('#alle-stappen');
+  if (knop) knop.textContent = '▶ Speel alles af';
+});
 
 function renderUitleg(focus) {
   const root = panelen.uitleg;
@@ -404,6 +413,7 @@ function renderUitleg(focus) {
     <div class="wprog">Stap ${staat.stap + 1} van ${UITLEG.length}<span class="wdots" role="group" aria-label="Uitlegstappen">${UITLEG.map((s, i) =>
       `<button type="button" data-stap="${i}" class="${i < staat.stap ? 'done' : ''} ${i === staat.stap ? 'on' : ''}" aria-label="Stap ${i + 1}: ${esc(s.titel)}" ${i === staat.stap ? 'aria-current="step"' : ''}></button>`).join('')}</span></div>
     <div class="wstep" aria-live="polite"><h3><span class="num">${staat.stap + 1}</span> ${esc(stap.titel)}</h3>${stap.tekst}</div>
+    ${UitlegHulp.html(stap.id, UITLEGHULP, {titel: esc(stap.titel), laatste})}
     ${laatste ? `<div class="sport-actions"><button type="button" class="btn sec" data-voorbeeld="cardio">Zet cardio in de schemabouwer</button>
       <button type="button" class="btn sec" data-voorbeeld="kracht">Zet kracht in de schemabouwer</button></div>
       <p class="fb hint"><strong>Let op:</strong> dit zijn oefenschema's, geen advies voor jou. Vraag eerst advies aan je docent LO of een trainer als je echt gaat trainen.</p>` : ''}
@@ -433,6 +443,7 @@ function renderUitleg(focus) {
     $('#schemamelding').textContent = `Het voorbeeld voor ${b.dataset.voorbeeld} staat in je schema. Pas het gerust aan.`;
     $('#doel').focus();
   });
+  UitlegHulp.koppel({gaNaar: id => { naar(UITLEG.findIndex(s => s.id === id)); focusKop(root); }});
   const speel = $('#alle-stappen');
   if (speel) speel.onclick = () => {
     if (staat.auto) stopAuto();
@@ -923,4 +934,6 @@ $('#modelgrenzen').innerHTML = `
   <li><a href="https://doi.org/10.1080/15438629109511936">Morton (1991) · trainingsrespons modelleren</a></li></ul>`;
 
 leesHash();
+const terug = UitlegHulp.hervat(), hervatStap = UITLEG.findIndex(s => s.id === terug);
+if (hervatStap >= 0) { staat.tab = 'uitleg'; staat.stap = hervatStap; }
 render();

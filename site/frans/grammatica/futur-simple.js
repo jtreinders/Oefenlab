@@ -1,7 +1,10 @@
 // Lab "Futur simple". Eigen zinnen (geschreven voor Oefenlab, 2026). Notatie: zie gedeeld/taallab.js.
 // Keuzes: drie uitgangen achter dezelfde stam.
 const metOpties = z => { const [, st, u] = z.split('|')[1].match(/^(.*r)(ai|as|a|ons|ez|ont)$/); return `${z}|${(['ai', 'as', 'a'].includes(u) ? ['ai', 'as', 'a'] : ['ons', 'ez', 'ont']).map(x => st + x).join(',')}`; };
+import HULP from './hulp/futur-simple.js';
+
 export default {
+  hulp: HULP,
   titel: 'Futur simple',
   regels: {
     heel: '<b>Hele werkwoord + uitgang</b>: <i lang="fr">parler → je parler<b>ai</b></i>, <i lang="fr">finir → tu finir<b>as</b></i>.',
@@ -14,9 +17,9 @@ export default {
     stappen: ['Neem het <b>hele werkwoord</b>. Bij -re haal je de laatste <b>e</b> weg.', 'Is het een onregelmatig werkwoord? Gebruik dan de eigen stam.', 'Zet de uitgang erachter: <b>-ai, -as, -a, -ons, -ez, -ont</b>.'],
     letop: ['Vóór de uitgang staat altijd een <b>r</b>. Kijk ook naar de uitgang: <i lang="fr">je parler<b>ai</b></i> is futur, <i lang="fr">je parler<b>ais</b></i> is conditionnel.', 'Eigen stammen: <i lang="fr">être ser-, avoir aur-, aller ir-, faire fer-, pouvoir pourr-, vouloir voudr-, devoir devr-, savoir saur-, venir viendr-, voir verr-</i>.', 'In het Nederlands gebruik je vaak de tegenwoordige tijd: <i lang="fr">demain, il viendra</i> = morgen komt hij.', 'De <i>futur proche</i> (<i lang="fr">je vais manger</i>) gaat vaak over wat je zo gaat doen of al van plan bent.'],
     voorbeelden: [
-      { zin: 'Demain, je [travaillerai] à la maison.', tekst: '<i>Travailler</i> + <b>-ai</b>.' },
-      { zin: 'Nous [prendrons] le train.', tekst: '<i>Prendre</i>: de laatste e valt weg. Dan <b>-ons</b>.' },
-      { zin: 'Il [fera] beau ce week-end.', tekst: '<i>Faire</i> heeft de eigen stam <b>fer-</b>.' }
+      { id: 'vb-travaillerai', zin: 'Demain, je [travaillerai] à la maison.', tekst: '<i>Travailler</i> + <b>-ai</b>.' },
+      { id: 'vb-prendrons', zin: 'Nous [prendrons] le train.', tekst: '<i>Prendre</i>: de laatste e valt weg. Dan <b>-ons</b>.' },
+      { id: 'vb-fera', zin: 'Il [fera] beau ce week-end.', tekst: '<i>Faire</i> heeft de eigen stam <b>fer-</b>.' }
     ]
   },
   stappen: [

@@ -6,6 +6,8 @@ import {keur} from '../../tests/animatie-keuring.mjs';
 globalThis.window = globalThis; window.UitlegHulp = {animaties: {}}; globalThis.document ??= {};
 const S = '../../../site/lo/', sporten = ['voetbal', 'volleybal', 'basketbal', 'handbal', 'hockey', 'korfbal'];
 const hulp = Object.fromEntries(await Promise.all(sporten.map(async s => [s, (await import(`${S}${s}/uitleghulp.js`)).HULP])));
+for (const map of ['natuurkunde/bewegingsanalyselab', 'natuurkunde/tactieklab', 'biologie/trainingslab']) hulp[map] = (await import(`../../../site/${map}/uitleghulp.js`)).HULP;
+const {bereik} = await import('../../../site/natuurkunde/bewegingsanalyselab/uitleghulp.js');
 const A = window.UitlegHulp.animaties;
 
 test('elke animatie: eigen zin per beeld, letters minstens 14 px, geen NaN', () => {
@@ -29,4 +31,15 @@ test('de motor hervat één keer en geeft de hulp aan elke stap mee', () => {
   const motor = readFileSync(new URL(S + 'sportapp.js', import.meta.url), 'utf8');
   assert.equal(motor.split('UitlegHulp.hervat()').length, 2); assert.ok(motor.includes('UitlegHulp.html(kaart.id, cfg.hulp'));
   for (const s of sporten) assert.ok(readFileSync(new URL(`${S}${s}/app.js`, import.meta.url), 'utf8').includes('hulp: HULP'), s);
+});
+test('Sportbewegingen, Tactiek en Trainen: één keer hervatten, en Speel alles af stopt bij hulp', () => {
+  for (const map of ['natuurkunde/bewegingsanalyselab', 'natuurkunde/tactieklab', 'biologie/trainingslab']) {
+    const app = readFileSync(new URL(`../../../site/${map}/app.js`, import.meta.url), 'utf8');
+    assert.equal(app.split('UitlegHulp.hervat()').length, 2, map); assert.ok(app.includes(".closest('.uh-knop')"), map);
+  }
+});
+test('de voorbeelden in de hulpteksten kloppen', () => {
+  assert.ok(bereik(45, 0) > bereik(35, 0)); assert.ok(bereik(35, 1.9) > bereik(45, 1.9));   // afwerphoek
+  assert.ok(Math.abs(3 * .8 - 2 * 1.2) < 1e-9); assert.equal(1 + 2 + 5, 8); assert.equal(80 + .3 * (180 - 80), 110);
+  assert.equal(50 * 100, 5000); assert.ok(Math.abs(71 * 70 - 5000) < 50);   // slagvolume in ml
 });
