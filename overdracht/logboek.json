@@ -15754,5 +15754,26 @@
       "scheikunde/redox/app.js",
       "natuurkunde/warmtelab/index.html"
     ]
+  },
+  {
+    "id": "osmose-elektrische-velden-eigen-pagina",
+    "publicatiedatum": null,
+    "titel": "Osmose en Elektrische velden: een eigen pagina per niveau",
+    "omschrijving": "Havo/vwo heeft bij Osmose nu een eigen pagina, en vwo bovenbouw bij Elektrische velden. Je ziet zo alleen de uitleg en proeven die bij jou passen.",
+    "vak": "biologie",
+    "lab": "biologie/osmose/osmoselab.html",
+    "onderdeel": null,
+    "url": null,
+    "type": "verbeterd",
+    "prs": [
+      2799999
+    ],
+    "status": "concept",
+    "publicatiebewijs": null,
+    "bewijsbestanden": [
+      "biologie/osmose/havo-vwo.html",
+      "natuurkunde/elektrische-velden/vwo.html",
+      "natuurkunde/elektrische-velden/lab.js"
+    ]
   }
 ]

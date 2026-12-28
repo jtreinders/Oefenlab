@@ -49,6 +49,7 @@ nav.tabs button[aria-selected="true"]{background:var(--vak);border-color:var(--v
 .nivwrap[hidden]{display:none}
 .nivwrap.moeilijk{margin:0 0 14px}
 /* Eén regel onder de kop: wat er op dit niveau bij komt; en het label bij een stap of oefening (gedeeld/niveau.js) */
+.nivwrap a.nivlink{display:inline-flex;align-items:center;min-height:44px;padding:.2em 1em;font-weight:700;color:var(--ink);text-decoration:none}
 .nivextra{margin:0 0 14px;padding:8px 14px;border-left:4px solid var(--vak);background:var(--vak-soft);border-radius:6px;font-size:.95rem;max-width:none}
 .nivextra[hidden]{display:none}
 .nivlabel{display:inline-block;margin-left:6px;padding:1px 9px;border:2px solid var(--vak);border-radius:99px;background:var(--card);color:var(--vak);font:700 .8rem/1.5 "Atkinson Hyperlegible",sans-serif;vertical-align:middle;white-space:nowrap}

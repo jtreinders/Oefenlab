@@ -7,7 +7,8 @@
      import {startLab} from '../../gedeeld/stappenlab.js';
      startLab({
        app: 'naam',                    // voorvoegsel in localStorage
-       kern: K,                        // NIVEAUS (van laag naar hoog, met extra: zie niveau.js), vanaf, levelsVoor(niv), maakVraag(level,niv), komma, leesGetal, kloptStap(stap,getal,niv), puntAanwijzing
+       kern: K,                        // NIVEAUS (van laag naar hoog, met extra of pagina: zie niveau.js), vanaf, levelsVoor(niv), maakVraag(level,niv), komma, leesGetal, kloptStap(stap,getal,niv), puntAanwijzing
+       doorsturen: true,               // alleen op de pagina achter de tegel, als een ander niveau een eigen pagina heeft
        walk: WALK,                     // [{id, t, p, b: beeld, min?, voor?: [niveaus]}]; p mag een functie van het niveau zijn
        hulp: HULP,                     // teksten voor gedeeld/uitleghulp.js
        teken: (B, niv) => ({vast, los, label, legenda, eind}),   // los(t) is optioneel: de bewegende laag, t in seconden; eind = tijd van de eindstand bij een stil beeld
@@ -37,7 +38,7 @@ export const esc = t => String(t).replace(/[&<>"]/g, c => ({'&': '&amp;', '<': '
 const T = t => metIndex(esc(t));
 
 export function startLab(o) {
-  const K = o.kern, svg = $('#beeld'), links = $('#left'), zoek = new URLSearchParams(location.search);
+  const NIVLIJST = o.kern.NIVEAUS, K = {...o.kern, NIVEAUS: NIVLIJST.filter(n => !n.pagina)}, svg = $('#beeld'), links = $('#left'), zoek = new URLSearchParams(location.search);
   const lees = (k, f) => { try { return JSON.parse(localStorage.getItem(o.app + '-' + k) || 'null') ?? f; } catch (e) { return f; } };
   const bewaar = (k, v) => { try { localStorage.setItem(o.app + '-' + k, JSON.stringify(v)); } catch (e) { /* zonder opslag werkt het lab ook */ } };
   const MINDER = matchMedia('(prefers-reduced-motion: reduce)').matches;
@@ -77,8 +78,12 @@ export function startLab(o) {
     if (!['ArrowRight', 'ArrowLeft'].includes(e.key)) return;
     const i = tabs.findIndex(b => b.dataset.tab === TAB), n = tabs[(i + (e.key === 'ArrowRight' ? 1 : tabs.length - 1)) % tabs.length]; n.focus(); n.click();
   });
-  $('#niv').innerHTML = K.NIVEAUS.map(n => `<button type="button" data-n="${n.id}">${n.naam}</button>`).join('');
-  if (K.NIVEAUS.length < 2) $('#niv').closest('.nivwrap').hidden = true;   // één niveau: niets te kiezen
+  $('#niv').innerHTML = NIVLIJST.map(n => n.pagina ? `<a class="nivlink" href="${n.pagina}">${n.naam}</a>` : `<button type="button" data-n="${n.id}">${n.naam}</button>`).join('');
+  if (NIVLIJST.length < 2) $('#niv').closest('.nivwrap').hidden = true;   // één niveau: niets te kiezen
+  if (K.NIVEAUS.length < NIVLIJST.length) {   // niveaus op een eigen pagina
+    document.querySelectorAll('#niv .nivlink').forEach(a => a.addEventListener('click', () => bewaar('niveau', NIVLIJST.find(n => n.pagina === a.getAttribute('href')).id)));
+    Niveau.paginas(NIVLIJST, o.doorsturen ? NIV : null, lees('niveau', null));
+  }
   const nivKnoppen = () => { document.querySelectorAll('#niv button').forEach(b => b.setAttribute('aria-pressed', String(b.dataset.n === NIV))); Niveau.regel(K.NIVEAUS, NIV); };
   document.querySelectorAll('#niv button').forEach(b => b.onclick = () => { clearTimeout(SPEEL); NIV = b.dataset.n; bewaar('niveau', NIV); Niveau.bewaar(K.NIVEAUS, NIV); nivKnoppen(); R = Q = null; WS = 0; render(); });
   function render() {
