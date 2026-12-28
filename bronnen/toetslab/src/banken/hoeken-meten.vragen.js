@@ -56,7 +56,7 @@ TOETSLAB.add({
 
  /* ---------- koershoek ---------- */
  {id:'hm21',rtti:'R',ld:'koershoek',type:'mc',q:'Vanaf welke richting meet je een koershoek?',opts:['vanaf het noorden','vanaf het oosten','vanaf het zuiden','vanaf de horizon'],a:0,ftag:{1:'noord',2:'noord'},uitleg:'Een koershoek begint altijd bij het noorden (0°).'},
- {id:'hm22',rtti:'R',ld:'koershoek',type:'mc',q:'Welke kant draai je op bij een koershoek?',opts:['met de klok mee','tegen de klok in','dat mag je kiezen','altijd de korste kant'],a:0,uitleg:'Koershoeken tel je met de klok mee: van noord via oost, zuid en west.'},
+ {id:'hm22',rtti:'R',ld:'koershoek',type:'mc',q:'Welke kant draai je op bij een koershoek?',opts:['met de klok mee','tegen de klok in','dat mag je kiezen','altijd de kortste kant'],a:0,uitleg:'Koershoeken tel je met de klok mee: van noord via oost, zuid en west.'},
  {id:'hm23',rtti:'T1',ld:'koershoek',type:'jo',q:'Juist of onjuist?',rij:[['Een koershoek kan 300° zijn.',true],['Een koershoek is nooit groter dan 180°.',false],['Een koershoek van 0° wijst naar het noorden.',true]],p:3,uitleg:'Koershoeken gaan van 0° tot 360°.'},
  {id:'hm24',rtti:'T2',ld:'koershoek',type:'getal',q:'Een schip vaart met koershoek 45°. Het draait 90° met de klok mee. Wat is de nieuwe koershoek?',a:135,tol:0,eenheid:'°',uitleg:'45 + 90 = 135°.'},
 
