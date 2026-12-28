@@ -14293,5 +14293,24 @@
     "bewijsbestanden": [
       "lo/volleybal/inhoud.js"
     ]
+  },
+  {
+    "id": "korfbal-spelregels-nagekeken",
+    "publicatiedatum": null,
+    "titel": "Korfbal: spelregels nagekeken",
+    "omschrijving": "De uitleg en vragen zijn naast de officiële spelregels gelegd. De uitleg over de rust en over spelen buiten je eigen vak is verbeterd.",
+    "vak": "lichamelijke-opvoeding",
+    "lab": "lo/korfbal/index.html",
+    "onderdeel": null,
+    "url": null,
+    "type": "verbeterd",
+    "prs": [
+      2613
+    ],
+    "status": "concept",
+    "publicatiebewijs": null,
+    "bewijsbestanden": [
+      "lo/korfbal/inhoud.js"
+    ]
   }
 ]
