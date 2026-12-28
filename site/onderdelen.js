@@ -1982,6 +1982,15 @@ window.ONDERDELEN = [
     bestand: "wiskunde/kansverdelingen.html"
   },
   {
+    vak: "wiskunde", onderwerp: "procenten",
+    titel: "Steekproef en toetsen",
+    schooltype: "havo/vwo", bouw: "bovenbouw", kwaliteitsstatus: "ontwikkeling",
+    soort: "Lab",
+    tekst: "Zeg iets over een grote groep met een steekproef. Toets een vermoeden en onderzoek een verband.", zoektekst: "Statistiek, betrouwbaarheidsinterval, aselect, phi, effectgrootte, spreidingsdiagram, correlatie, regressielijn, residu, nulhypothese, overschrijdingskans, p-waarde, significantie, t-toets, chi-kwadraat, onderscheidend vermogen, kleinste kwadraten.",
+    plaatje: "img/steekproef-en-toetsen.jpg",
+    bestand: "wiskunde/steekproef-en-toetsen.html"
+  },
+  {
     vak: "rekenen", onderwerp: "rekenen",
     titel: "Rekenmachine fx-82NL+",
     schooltype: "geen", bouw: "geen",
@@ -2007,6 +2016,15 @@ window.ONDERDELEN = [
     tekst: "Snij een kegel door en reken met de parabool, ellips en hyperbool.", zoektekst: "Herken kegelsneden aan de vergelijking. Bereken brandpunt, richtlijn, halve assen, asymptoten en excentriciteit. Werk met verschoven krommen, een parametervoorstelling, een raaklijn en snijpunten met een lijn.",
     plaatje: "img/kegelsneden.jpg",
     bestand: "wiskunde/kegelsneden.html"
+  },
+  {
+    vak: "wiskunde", onderwerp: "verdieping",
+    titel: "Rente en beleggen",
+    schooltype: "havo/vwo", bouw: "bovenbouw", kwaliteitsstatus: "ontwikkeling",
+    soort: "Lab",
+    tekst: "Reken met rente op rente, afschrijving, vaste inleg en een eenvoudig model voor opties.", zoektekst: "Financiële wiskunde, winst en verlies, enkelvoudige rente, samengestelde rente, groeifactor, effectieve rente, contante waarde, meetkundige reeks, sparen, lenen, rendement, calloptie, putoptie, binomiaal model.",
+    plaatje: "img/rente-en-beleggen.jpg",
+    bestand: "wiskunde/rente-en-beleggen.html"
   },
 
   /* ================= Natuurkunde ================= */

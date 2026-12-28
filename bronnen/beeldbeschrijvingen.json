@@ -273,5 +273,19 @@
     "Een schotelantenne waarin evenwijdige signalen naar het brandpunt kaatsen",
     "Een hyperbool met een rechthoek en twee diagonalen als asymptoten",
     "Een punt dat rond een ellips loopt met een hoek t"
+  ],
+  "wiskunde/steekproef-en-toetsen.html": [
+    "Twintig betrouwbaarheidsintervallen rond een gestippelde lijn; één interval ligt ernaast",
+    "Een spreidingsdiagram met een regressielijn en residuen",
+    "Een kruistabel met twee groepen en phi",
+    "Een binomiale verdeling met de overschrijdingskans gekleurd",
+    "Twee klokvormen die elkaar deels overlappen"
+  ],
+  "wiskunde/rente-en-beleggen.html": [
+    "Een rechte lijn voor enkelvoudige rente en een steeds steilere lijn voor rente op rente",
+    "Twee dalende lijnen voor afschrijven met een vast bedrag en met een percentage",
+    "Staven met een bedrag dat 20 procent stijgt en 20 procent daalt",
+    "Een koersboom met de waarde van een optie bij elk vakje",
+    "De winst van een calloptie en een putoptie bij elke koers"
   ]
 }
