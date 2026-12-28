@@ -218,7 +218,7 @@ window.LEREN_LABS = [
   { id: 'impuls-botsingen', titel: 'Impuls en botsingen', vak: 'natuurkunde', bestand: '../natuurkunde/impuls-botsingen/index.html', oefen: 'tab',
     banken: [{ bank: 'impuls-botsingen', ld: ['impuls', 'samen', 'uiteen', 'stoot', 'elastisch', 'combineren'] }] },
   { id: 'energiebanden', titel: 'Energiebanden en halfgeleiders', vak: 'natuurkunde', bestand: '../natuurkunde/energiebanden/index.html', oefen: 'tab',
-    banken: [{ bank: 'energiebanden', ld: ['tellen', 'banden', 'soort', 'ntcldr', 'zonnecel'] }] },
+    banken: [{ bank: 'energiebanden', ld: ['tellen', 'banden', 'soort', 'ntcldr', 'pn', 'zonnecel'] }] },
   { id: 'kern-deeltjesprocessen', titel: 'Kern- en deeltjesprocessen', vak: 'natuurkunde', bestand: '../natuurkunde/kern-deeltjesprocessen/index.html', oefen: 'tab',
     banken: [{ bank: 'kern-deeltjesprocessen', ld: ['zien', 'versnellen', 'massadefect', 'binding', 'behoud', 'kruisen', 'quarks'] }] },
   { id: 'relativiteit', titel: 'Relativiteit', vak: 'natuurkunde', bestand: '../natuurkunde/relativiteit/index.html', oefen: 'tab',
