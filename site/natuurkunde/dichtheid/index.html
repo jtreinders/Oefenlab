@@ -116,7 +116,7 @@ function stap(t){
   ANIM=null;const dt=Math.min(0.05,(t-LAATST)/1000);LAATST=t;
   if(PAUZE){ANIM=requestAnimationFrame(stap);return;}
   let bezig=false;
-  for(const a of Object.values(A)){const d=a.doel-a.nu;if(Math.abs(d)>0.002){a.nu+=d*Math.min(1,dt*4.5);bezig=true;}else a.nu=a.doel;}
+  for(const a of Object.values(A)){const d=a.doel-a.nu;if(Math.abs(d)>0.002){a.nu+=a.tempo?Math.min(d,dt*a.tempo):d*Math.min(1,dt*4.5);bezig=true;}else a.nu=a.doel;}
   if(SCENE.scene==='deeltjes'&&!RUSTIG)bezig=true;   // deeltjes trillen rustig
   teken(t/1000);
   if(bezig&&!document.hidden)ANIM=requestAnimationFrame(stap);
@@ -131,7 +131,9 @@ function toon(sc,direct=false){
   SCENE=sc;
   if(sc.scene==='balans'){const mL=massaKant(sc.l),mR=massaKant(sc.r);const verschil=(mR-mL)/Math.max(mL,mR,1);zetDoel('kanteling',Math.max(-1,Math.min(1,verschil*3)),direct);}
   if(sc.scene==='bak'){const m=bakMaat(sc);A.blokY=sc.los&&!direct&&!RUSTIG?{nu:m.hang,doel:m.eind}:{nu:sc.los?m.eind:m.hang,doel:sc.los?m.eind:m.hang};}
-  if(sc.scene==='toren'){const lg=K.laagjes(sc.lagen||[]);lg.forEach(l=>{if(!A['laag'+l.id])A['laag'+l.id]={nu:0,doel:1};else A['laag'+l.id].doel=1;});
+  if(sc.scene==='toren'){const lg=K.laagjes(sc.lagen||[]),nieuw=lg.filter(l=>!A['laag'+l.id]).length;
+    // één nieuwe vloeistof wordt zichtbaar ingeschonken (tempo = deel per seconde); meer tegelijk verschijnt meteen
+    lg.forEach(l=>{if(!A['laag'+l.id])A['laag'+l.id]={nu:0,doel:1,...(nieuw===1?{tempo:.38}:{})};else A['laag'+l.id].doel=1;});
     Object.keys(A).filter(k=>k.startsWith('laag')&&!lg.some(l=>'laag'+l.id===k)).forEach(k=>delete A[k]);
     (sc.voorwerpen||[]).forEach(v=>{if(!A['vw'+v])A['vw'+v]={nu:0,doel:1};});
     Object.keys(A).filter(k=>k.startsWith('vw')&&!(sc.voorwerpen||[]).includes(k.slice(2))).forEach(k=>delete A[k]);
@@ -237,6 +239,17 @@ function tekenToren(){
   [...lg].reverse().forEach(l=>{const h=hoogte*waarde('laag'+l.id);y-=h;randen.push({l,y,h});
     g+=`<g data-torenlaag="${l.id}" data-torenoppervlak="${f1(y)}">${B.vloeistofLaag(L+3,y,R-L-6,h,l.kleur)}</g>`;
     if(h>16)g+=`<line x1="${R+6}" y1="${f1(y+h/2)}" x2="${R+24}" y2="${f1(y+h/2)}" stroke="${GRIJS}" stroke-width="1.2"/>`+tekst(R+30,y+h/2+5,`${esc(l.naam)} (${dicht(l.rho)})`,INK,'start',16,'font-weight="600"');});
+  // inschenken: een straal van boven; een zwaardere vloeistof zakt als druppels door de lichtere lagen
+  const giet=randen.find(q=>A['laag'+q.l.id]?.tempo&&q.h<hoogte-.1);
+  if(giet){
+    const w=waarde('laag'+giet.l.id),vlak=Math.min(...randen.map(q=>q.y)),mx=(L+R)/2,k=giet.l.kleur;
+    if(w<.72)g+=`<path d="M${mx-7} 0 L${mx-5} ${f1(vlak+2)} L${mx+5} ${f1(vlak+2)} L${mx+7} 0 Z" fill="${k}" stroke="${GRIJS}" stroke-width=".8"/>`;
+    if(giet.y-vlak>4)for(let i=0;i<14;i++){
+      const q=(w-i*.05)/.34;if(q<=0||q>=1)continue;
+      const dx=((i*37)%15-7)*13*Math.min(1,q*2.2),yy=vlak+(giet.y-vlak)*q*(.35+.65*q),m=7+(i*5)%4;
+      g+=`<ellipse class="zakt" cx="${f1(mx+dx)}" cy="${f1(yy)}" rx="${m}" ry="${m+2}" fill="${k}" stroke="${GRIJS}" stroke-width=".8"/>`;
+    }
+  }
   if(!lg.length)g+=tekst(320,210,'Het glas is leeg.',GRIJS,'middle',16);
   // voorwerpen
   const vw=(sc.voorwerpen||[]).filter(id=>VOORWERPEN[id]), posities=Object.keys(VOORWERPEN);

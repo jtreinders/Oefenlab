@@ -39,6 +39,7 @@ function prepareCatalog() {
  }
  return opening;
 }
+const tidalCaption='Buitenste sterren bewegen anders dan de kern. Bekijk de uitgerekte stromen.';
 function prepareEncounter() {
  if (encounter || encounterLoading) return;
  $('banen-caption').textContent='De banen van de teststerren worden berekend…';
@@ -47,7 +48,10 @@ function prepareEncounter() {
    encounter=event.data;
    encounterLoading.terminate();
    encounterLoading=null;
-   if (getijden()) draw();
+   if (getijden()) {
+     $('banen-caption').textContent=tidalCaption;
+     draw();
+   }
  };
  encounterLoading.onerror=()=>{
    encounterLoading.terminate();
@@ -171,7 +175,7 @@ function pause() {
 }
 function advance(now) {
  if (!playing) return;
- t=Math.min(Number(tRange.max),t+Math.min(.06,(now-previous)/1000)*Number($('tempo').value));
+ t=Math.min(Number(tRange.max),t+Math.max(0,Math.min(.06,(now-previous)/1000))*Number($('tempo').value));
  previous=now;
  tRange.value=t;
  drawLocal();
@@ -190,7 +194,7 @@ function experiment() {
  $('epoch-wrap').hidden=scene!=='tijdlijn';
  $('banen').setAttribute('aria-label',descriptor());
  $('banen-caption').textContent=tidal ?
-   'Buitenste sterren bewegen anders dan de kern. Bekijk de uitgerekte stromen.' :
+   tidalCaption :
    'Volle lijnen: gekozen banen. Streepjes: vergelijkingsbanen. Pijlen: snelheidsrichting. 1 kpc ≈ 3262 lichtjaar.';
  $('lokale-titel').textContent=tidal?'Getijdenstaarten':'Toekomst van de Lokale Groep';
  $('lokale-tip').textContent=tidal ?

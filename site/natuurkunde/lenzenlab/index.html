@@ -129,10 +129,12 @@ function pijl(x,y0,h,k,stip=false,dik=3.2){
   const xx=X(x),ya=Y(y0),yb=Y(y0+h),r=Math.sign(h)*-1;
   return `<g stroke="${k}" fill="${k}" stroke-linecap="round">${lijn(xx,ya,xx,yb+(r*-7),k,`stroke-width="${dik}" ${stip?'stroke-dasharray="5 4"':''}`)}<path d="M${f1(xx-6)} ${f1(yb+r*-9)} L${f1(xx)} ${f1(yb)} L${f1(xx+6)} ${f1(yb+r*-9)} Z" ${stip?'fill-opacity=".5"':''}/></g>`;
 }
-function lensVorm(type,hoog=6.5){
-  const t=Y(hoog),b=Y(-hoog),x=X(0);
-  if(type==='bol')return `<path d="M${x} ${t} Q${x+15} ${AY} ${x} ${b} Q${x-15} ${AY} ${x} ${t} Z" fill="${GLAS}" stroke="${GLASRAND}" stroke-width="1.6"/>`;
-  return `<path d="M${x-9} ${t} L${x+9} ${t} Q${x+2} ${AY} ${x+9} ${b} L${x-9} ${b} Q${x-2} ${AY} ${x-9} ${t} Z" fill="${GLAS}" stroke="${GLASRAND}" stroke-width="1.6"/>`;
+/* De bolling hoort bij f: een twee keer zo kleine brandpuntsafstand geeft een twee keer zo bolle lens (1/f = (n-1)·2/R). */
+const bolling=f=>Math.max(5,Math.min(34,150/f));
+function lensVorm(type,hoog=6.5,f=10){
+  const t=Y(hoog),b=Y(-hoog),x=X(0),d=bolling(f);
+  if(type==='bol')return `<path d="M${x} ${t} Q${f1(x+d)} ${AY} ${x} ${b} Q${f1(x-d)} ${AY} ${x} ${t} Z" fill="${GLAS}" stroke="${GLASRAND}" stroke-width="1.6"/>`;
+  return `<path d="M${f1(x-2-d/2)} ${t} L${f1(x+2+d/2)} ${t} Q${f1(x+2-d/2)} ${AY} ${f1(x+2+d/2)} ${b} L${f1(x-2-d/2)} ${b} Q${f1(x-2+d/2)} ${AY} ${f1(x-2-d/2)} ${t} Z" fill="${GLAS}" stroke="${GLASRAND}" stroke-width="1.6"/>`;
 }
 function letter(px,py,l){return `<g><circle cx="${f1(px)}" cy="${f1(py)}" r="13" fill="#fff" stroke="${VAK}" stroke-width="2.5"/><text x="${f1(px)}" y="${f1(py+5.5)}" text-anchor="middle" font-size="16" font-weight="700" fill="${INK}" class="mtxt">${l}</text></g>`;}
 function tekst(px,py,t,k=INK,anchor='middle',size=13,extra=''){return `<text x="${f1(px)}" y="${f1(py)}" text-anchor="${anchor}" font-size="${size}" fill="${k}" font-family="Atkinson Hyperlegible, sans-serif" ${extra}>${t}</text>`;}
@@ -185,7 +187,7 @@ function tekenBeeld(){
     }
   }
   // lens
-  g+=B.lensVerborgen?`<rect x="${X(0)-22}" y="${Y(6.5)}" width="44" height="${13*SY}" rx="8" fill="#f1f5f9" stroke="${GRIJS}" stroke-width="1.5"/>${tekst(X(0),AY+10,'?',INK,'middle',34,'font-weight="700"')}`:lensVorm(B.lens);
+  g+=B.lensVerborgen?`<rect x="${X(0)-22}" y="${Y(6.5)}" width="44" height="${13*SY}" rx="8" fill="#f1f5f9" stroke="${GRIJS}" stroke-width="1.5"/>${tekst(X(0),AY+10,'?',INK,'middle',34,'font-weight="700"')}`:lensVorm(B.lens,6.5,B.practicum?10:B.f);
   // scherm (of fotochip / muur)
   if(s!=null&&v!=null){
     const naam=B.app==='camera'?'fotochip':B.app==='beamer'?'muur':'scherm';
