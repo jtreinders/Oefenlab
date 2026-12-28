@@ -3630,10 +3630,10 @@ function buildWalks(){
    {uid:'co-capillair',h:'Capillaire werking',p:'In een heel dun buisje trekt de adhesie het water omhoog, en de cohesie trekt de rest mee. Het water stijgt vanzelf: <b>capillaire werking</b>. Hoe dunner het buisje, hoe hoger. Zo komt water omhoog in planten en in keukenpapier.',c:'dunner buisje → hoger',v:()=>vSVG(meniscusSVG('cap'),cap('In het dunne buisje stijgt het water hoger.'))},
   ],
   gasv:[
-   {h:'Deeltjes botsen',p:'Gasdeeltjes vliegen rond en botsen tegen de wand. Al die botsingen samen geven de <b>druk</b>. De wijzer van de drukmeter laat de druk zien.',c:'druk = botsingen tegen de wand',v:()=>gasStep({},null,cap('Druk = botsingen tegen de wand.'))},
-   {h:'Verwarmen',p:'Je verwarmt het gas. De deeltjes bewegen sneller. Ze botsen vaker en harder: de druk wordt hoger.',c:'warmer → druk hoger',v:()=>gasStep({},{T:560},cap('Warmer → hogere druk.'))},
-   {h:'Samenpersen',p:'Je duwt de zuiger naar beneden. De deeltjes hebben minder ruimte. Ze botsen vaker tegen de wand: de druk wordt hoger.',c:'kleiner volume → druk hoger',v:()=>gasStep({V:1},{V:.5},cap('Kleiner volume → hogere druk.'))},
-   {h:'Gas bijpompen',p:'Je pompt er meer gas bij. Er zijn meer deeltjes, dus meer botsingen: de druk wordt hoger.',c:'meer deeltjes → druk hoger',v:()=>gasStep({},{n:60},cap('Meer deeltjes → hogere druk.'))},
+   {uid:'gv-botsen',h:'Deeltjes botsen',p:'Gasdeeltjes vliegen rond en botsen tegen de wand. Al die botsingen samen geven de <b>druk</b>. De wijzer van de drukmeter laat de druk zien.',c:'druk = botsingen tegen de wand',v:()=>gasStep({},null,cap('Druk = botsingen tegen de wand.'))},
+   {uid:'gv-warm',h:'Verwarmen',p:'Je verwarmt het gas. De deeltjes bewegen sneller. Ze botsen vaker en harder: de druk wordt hoger.',c:'warmer → druk hoger',v:()=>gasStep({},{T:560},cap('Warmer → hogere druk.'))},
+   {uid:'gv-duw',h:'Samenpersen',p:'Je duwt de zuiger naar beneden. De deeltjes hebben minder ruimte. Ze botsen vaker tegen de wand: de druk wordt hoger.',c:'kleiner volume → druk hoger',v:()=>gasStep({V:1},{V:.5},cap('Kleiner volume → hogere druk.'))},
+   {uid:'gv-pomp',h:'Gas bijpompen',p:'Je pompt er meer gas bij. Er zijn meer deeltjes, dus meer botsingen: de druk wordt hoger.',c:'meer deeltjes → druk hoger',v:()=>gasStep({},{n:60},cap('Meer deeltjes → hogere druk.'))},
   ],
   /* ---------------- REKENEN ---------------- */
   em:[
@@ -3695,17 +3695,17 @@ function buildWalks(){
    {uid:'emod-welk-metaal',h:'Welk metaal is het?',p:'Andersom kan ook. Meet je σ en ε, dan bereken je E. Zoek die waarde op in de tabel: zo weet je welk metaal het is.',clr:1,c:['σ = 1,42·10⁸ Pa · ε = 2,0·10⁻³','E = 1,42·10⁸ / 2,0·10⁻³ = <b>7,1·10¹⁰ Pa</b> → aluminium'],v:()=>({html:`<div class="tablewrap">${eTable()}</div>`,cap:cap('7,1·10¹⁰ Pa: aluminium')})},
   ],
   gas:[
-   {h:'Temperatuur in kelvin',p:'Bij gassen reken je met de absolute temperatuur T in kelvin: T = t + 273. Bij 0 K (−273 °C) staan de deeltjes stil.',c:`T = t + 273 → ${gl.t1} °C = ${gl.T1} K`,v:()=>gasStep({T:gl.T1},null,cap('T = t + 273'))},
-   {h:'Verwarmen: p / T is constant',p:`Een gasfles met een druk van 2,0·10⁵ Pa bij ${gl.t1} °C wordt ${gl.t2} °C. Het volume en de hoeveelheid gas blijven gelijk. Dan is p / T constant: de druk wordt even veel keer zo groot als T.`,c:[`T₂ = ${gl.t2} + 273 = ${gl.T2} K`,`p₂ = p₁ · T₂ / T₁ = 2,0·10⁵ · ${gl.T2} / ${gl.T1} = <b>${sci(gl.p2,2)} Pa</b>`],v:()=>gasStep({T:gl.T1},{T:gl.T2},cap(`p × ${nl(gl.T2/gl.T1,2)}`))},
-   {h:'Samenpersen: p · V is constant',p:'Je halveert het volume. De temperatuur en de hoeveelheid gas blijven gelijk. Dan is p · V constant: de druk verdubbelt.',clr:1,c:'p₁ · V₁ = p₂ · V₂ → V × ½ geeft p × 2',v:()=>gasStep({V:1},{V:.5},cap('Half volume → dubbele druk'))},
-   {h:'Gas bijpompen: p / n is constant',p:'Pomp je er evenveel gas bij (n wordt twee keer zo groot), dan verdubbelt de druk ook.',c:'p₁ / n₁ = p₂ / n₂ → n × 2 geeft p × 2',v:()=>gasStep({n:30},{n:60},cap('Twee keer zoveel deeltjes → dubbele druk'))},
+   {uid:'gw-kelvin',h:'Temperatuur in kelvin',p:'Bij gassen reken je met de absolute temperatuur T in kelvin: T = t + 273. Bij 0 K (−273 °C) staan de deeltjes stil.',c:`T = t + 273 → ${gl.t1} °C = ${gl.T1} K`,v:()=>gasStep({T:gl.T1},null,cap('T = t + 273'))},
+   {uid:'gw-pt',h:'Verwarmen: p / T is constant',p:`Een gasfles met een druk van 2,0·10⁵ Pa bij ${gl.t1} °C wordt ${gl.t2} °C. Het volume en de hoeveelheid gas blijven gelijk. Dan is p / T constant: de druk wordt even veel keer zo groot als T.`,c:[`T₂ = ${gl.t2} + 273 = ${gl.T2} K`,`p₂ = p₁ · T₂ / T₁ = 2,0·10⁵ · ${gl.T2} / ${gl.T1} = <b>${sci(gl.p2,2)} Pa</b>`],v:()=>gasStep({T:gl.T1},{T:gl.T2},cap(`p × ${nl(gl.T2/gl.T1,2)}`))},
+   {uid:'gw-pv',h:'Samenpersen: p · V is constant',p:'Je halveert het volume. De temperatuur en de hoeveelheid gas blijven gelijk. Dan is p · V constant: de druk verdubbelt.',clr:1,c:'p₁ · V₁ = p₂ · V₂ → V × ½ geeft p × 2',v:()=>gasStep({V:1},{V:.5},cap('Half volume → dubbele druk'))},
+   {uid:'gw-pn',h:'Gas bijpompen: p / n is constant',p:'Pomp je er evenveel gas bij (n wordt twee keer zo groot), dan verdubbelt de druk ook.',c:'p₁ / n₁ = p₂ / n₂ → n × 2 geeft p × 2',v:()=>gasStep({n:30},{n:60},cap('Twee keer zoveel deeltjes → dubbele druk'))},
   ],
   pv:[
-   {h:'De gegevens',p:`In een gasfles van ${gw.VmL} mL zit butaan bij ${nl(gw.atm)} atm en ${gw.t} °C. Hoeveel mol is dat?`,c:`V = ${gw.VmL} mL · p = ${nl(gw.atm)} atm · t = ${gw.t} °C`,v:()=>gasStep({fixedV:true},null,cap('p · V = n · R · T'))},
-   {h:'Omrekenen naar SI-eenheden',p:'In de gaswet moet p in Pa, V in m³ en T in kelvin.',c:`p = ${sci(gw.p,3)} Pa · V = ${sci(gw.V,3)} m³ · T = ${gw.T} K`,v:()=>({html:`<div class="bigformula small2"><div>1 atm = 1,013·10⁵ Pa</div><div>1 mL = 10⁻⁶ m³</div><div>T = t + 273</div></div>`,cap:cap('Eerst de eenheden goed.')})},
-   {h:'De formule ombouwen',p:'Je zoekt n. Deel beide kanten door R · T.',c:'n = p · V / (R · T)',v:()=>({html:`<div class="bigformula"><div>p · V = n · R · T</div><div>n = ${frac('p · V','R · T')}</div></div>`,cap:cap('R = 8,31 J mol⁻¹ K⁻¹')})},
-   {h:'Invullen',p:'Vul de getallen in, met R = 8,31 J mol⁻¹ K⁻¹.',c:`n = ${sci(gw.p,3)} · ${sci(gw.V,3)} / (8,31 · ${gw.T}) = <b>${sci(gw.n,3)} mol</b>`,v:()=>gasStep({fixedV:true},null,cap(`n = ${sci(gw.n,3)} mol`))},
-   {h:'Aantal deeltjes',p:'Eén mol is 6,02·10²³ deeltjes (constante van Avogadro).',c:`N = ${sci(gw.n,3)} · 6,02·10²³ = <b>${sci(gw.N,3)}</b>`,v:()=>gasStep({fixedV:true,n:45},null,cap(`${sci(gw.N,3)} deeltjes`))},
+   {uid:'gn-gegevens',h:'De gegevens',p:`In een gasfles van ${gw.VmL} mL zit butaan bij ${nl(gw.atm)} atm en ${gw.t} °C. Hoeveel mol is dat?`,c:`V = ${gw.VmL} mL · p = ${nl(gw.atm)} atm · t = ${gw.t} °C`,v:()=>gasStep({fixedV:true},null,cap('p · V = n · R · T'))},
+   {uid:'gn-si',h:'Omrekenen naar SI-eenheden',p:'In de gaswet moet p in Pa, V in m³ en T in kelvin.',c:`p = ${sci(gw.p,3)} Pa · V = ${sci(gw.V,3)} m³ · T = ${gw.T} K`,v:()=>({html:`<div class="bigformula small2"><div>1 atm = 1,013·10⁵ Pa</div><div>1 mL = 10⁻⁶ m³</div><div>T = t + 273</div></div>`,cap:cap('Eerst de eenheden goed.')})},
+   {uid:'gn-ombouw',h:'De formule ombouwen',p:'Je zoekt n. Deel beide kanten door R · T.',c:'n = p · V / (R · T)',v:()=>({html:`<div class="bigformula"><div>p · V = n · R · T</div><div>n = ${frac('p · V','R · T')}</div></div>`,cap:cap('R = 8,31 J mol⁻¹ K⁻¹')})},
+   {uid:'gn-invullen',h:'Invullen',p:'Vul de getallen in, met R = 8,31 J mol⁻¹ K⁻¹.',c:`n = ${sci(gw.p,3)} · ${sci(gw.V,3)} / (8,31 · ${gw.T}) = <b>${sci(gw.n,3)} mol</b>`,v:()=>gasStep({fixedV:true},null,cap(`n = ${sci(gw.n,3)} mol`))},
+   {uid:'gn-deeltjes',h:'Aantal deeltjes',p:'Eén mol is 6,02·10²³ deeltjes (constante van Avogadro).',c:`N = ${sci(gw.n,3)} · 6,02·10²³ = <b>${sci(gw.N,3)}</b>`,v:()=>gasStep({fixedV:true,n:45},null,cap(`${sci(gw.N,3)} deeltjes`))},
   ],
  }; }
 

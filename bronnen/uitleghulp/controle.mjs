@@ -33,6 +33,11 @@ const walk = (naam, pagina, hulp, bron = pagina) => ({ naam, vak: 'natuurkunde',
   stappen: () => alle(stuk(lees(`site/natuurkunde/${bron}`).replace(/const WALK ?= ?\[/, 'const WALK=['), 'const WALK=[', '\n];'), /\{id: ?'([^']+)', ?(?:vwo: true, )?t: ?'/g),
   hulp: async () => (await laad(`site/natuurkunde/${hulp}`)).HULP });
 
+/* Labs over de atoomkern: stappen uit STAPPEN in inhoud.js, hulp uit uitleghulp.js in dezelfde map. */
+const atoomkern = (naam, map) => ({ naam, vak: 'natuurkunde', pagina: `natuurkunde/${map}/index.html`,
+  stappen: () => alle(stuk(lees(`site/natuurkunde/${map}/inhoud.js`), 'export const STAPPEN', '\n];'), /\{ id: '([^']+)', t: '/g),
+  hulp: async () => (await laad(`site/natuurkunde/${map}/uitleghulp.js`)).HULP });
+
 /* Labs waarvan de uitleg een blad met kopjes of een onderwerpkeuze is (ronde 8 van #2276): de lijst STAPPEN staat in het hulpbestand;
    nu leest de ID's of het aantal in de pagina zelf. Wijken die af, dan zijn er geen stappen en faalt de controle. */
 const blad = (naam, pagina, hulp, nu) => ({ naam, vak: 'natuurkunde', pagina: `natuurkunde/${pagina}`,
@@ -93,7 +98,7 @@ const skLos = (naam, bestand, re) => ({ naam, vak: 'scheikunde', pagina: `scheik
 /* Stoffen, Scheidingsmethoden, Meten en eenheden, Atomen en ionen en Materiaaleigenschappen delen één bron (bronnen/stoffenlab/): stappen met een vaste uid, hulp in src/uitleghulp.js. */
 const stoffen = (naam, bestand, delen, vak = 'scheikunde') => { const hoort = id => delen.includes(id.split('-')[0]); return { naam, vak, pagina: `${vak}/${bestand}.html`,
   stappen: () => ['walks', 'rekenen', 'concentratie', 'onderbouw', 'scheidingsproef', 'deeltjes', 'deel3d', 'isotopen'].flatMap(f => alle(lees(`bronnen/stoffenlab/src/${f}.js`), /(?:uid:'|STEP_SCH\(')([a-z]+-[^']+)'/g)).filter(hoort),
-  hulp: async () => { await laad('site/scheikunde/uitlegbeeld.js'); await laad('site/scheikunde/stoffen-hulpbeelden.js'); await laad('bronnen/stoffenlab/src/uitleghulp.js'); return Object.fromEntries(Object.entries(window.HULP_STOFFEN).filter(([id]) => hoort(id))); } }; };
+  hulp: async () => { await laad('site/scheikunde/uitlegbeeld.js'); await laad('site/scheikunde/stoffen-hulpbeelden.js'); await laad('bronnen/stoffenlab/src/uitleghulp.js'); await laad('site/natuurkunde/gaslab-hulpbeelden.js'); await laad('bronnen/stoffenlab/src/uitleghulp-gas.js'); return Object.fromEntries(Object.entries(window.HULP_STOFFEN).filter(([id]) => hoort(id))); } }; };
 
 /* Technieklabs (#2276, ronde 7). `techWalk`: stappen in WALK in index.html (Overbrengingen, Hydrauliek en ronde 10). `machines`: labs op techniek/machines/app.js,
    met de ID's in `stapIds` naast `steps`; elke stap moet een ID hebben. */
@@ -283,6 +288,7 @@ const LABS = [
   stoffen('Meten en eenheden', 'meetlab', ['gr', 'em', 'ev', 'vv', 'mt', 'sc', 'pc', 'vt', 'cn']),
   stoffen('Atomen en ionen', 'deeltjeslab', ['sv', 'ps', 'at', 'iso', 'gam', 'io', 'sz']),
   stoffen('Materiaaleigenschappen', 'materialenlab', ['co', 'rek', 'spa', 'emod'], 'natuurkunde'),
+  stoffen('Gassen en druk', 'gaslab', ['gv', 'gw', 'gn'], 'natuurkunde'),
   skLos('Formules en namen', 'formulelab', /uid:'(fn-[^']+)'/g),
   skLos('Reactievergelijkingen', 'reactielab', /'(rv-[a-z0-9-]+)'/g),
   skIndex('Verbranden en blussen', 'verbranding'),
@@ -366,6 +372,13 @@ const LABS = [
   { naam: 'Oefenen in Binas', vak: 'natuurkunde', pagina: 'natuurkunde/oefenen-in-binas/index.html',
     stappen: () => alle(stuk(lees('site/natuurkunde/oefenen-in-binas/index.html'), 'const STAP_IDS=[', '];'), /'(bi-[^']+)'/g),
     hulp: async () => (await laad('site/natuurkunde/oefenen-in-binas/uitleghulp.js')).HULP },
+  walk('Lenzen', 'lenzenlab/index.html', 'lenzenlab/uitleghulp.js'),
+  atoomkern('Radioactief verval', 'radioactief-verval'),
+  atoomkern('Kernsplijting en kernfusie', 'kernsplijting-kernfusie'),
+  walk('Schaal van het universum', 'schaal-universum/index.html', 'schaal-universum/uitleghulp.js'),
+  { naam: 'Sterren en planeten', vak: 'natuurkunde', pagina: 'natuurkunde/heelallab/index.html',
+    stappen: () => ['', '2', '3', '4'].flatMap(n => alle(stuk(lees('site/natuurkunde/heelallab/index.html'), `const WALK${n}=[`, '\n];'), /\{id:'([^']+)',t:'/g)),
+    hulp: async () => (await laad('site/natuurkunde/heelallab/uitleghulp.js')).HULP },
   walk('Bruggen en constructies', 'constructielab/index.html', 'constructielab/uitleghulp.js', 'constructielab/app.js'),
   { naam: 'Elektromotoren', vak: 'techniek', pagina: 'techniek/elektromotorlab/index.html',
     stappen: () => alle(stuk(lees('site/techniek/elektromotorlab/app.js'), 'const WALK = [', '\n];'), /\{id: '([^']+)', t: '/g),
