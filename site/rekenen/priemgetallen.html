@@ -104,6 +104,7 @@
 import * as K from './priemgetallen-kern.js';
 import {zeefSvg, boomSvg, ladderSvg, vennSvg, euclidesTabel} from './priemgetallen-beeld.js';
 import {rekenreeks} from './rekenreeks.js';
+import {HULP} from './klassiek-uitleghulp.js';
 
 /* ---------- hulpjes ---------- */
 const $=s=>document.querySelector(s);
@@ -484,30 +485,30 @@ function renderResultaat(){
 /* ---------- Uitleg: stap voor stap ---------- */
 const UITLEG=[
  {id:'deelbaar',naam:'Deelbaarheid',stappen:[
-  {t:'Wat is deelbaar?',p:'Een getal is deelbaar door een ander getal als de deling precies uitkomt, zonder rest. 84 is deelbaar door 7, want 84 : 7 = 12.',beeld:()=>[`<p class="pg-groot">84 : 7 = 12</p>`,'Deelbaar','Geen rest: deelbaar.']},
-  {t:'Kijken naar het laatste cijfer',p:'Voor 2, 5 en 10 kijk je alleen naar het laatste cijfer. Door 2: het laatste cijfer is even. Door 5: het laatste cijfer is 0 of 5. Door 10: het laatste cijfer is 0.',beeld:()=>[`<p class="pg-groot">457<u>0</u></p>`,'4570','Eindigt op 0: deelbaar door 2, 5 én 10.']},
-  {t:'De cijfersom',p:'Voor 3 en 9 tel je de cijfers op. 4572: 4 + 5 + 7 + 2 = 18. 18 is deelbaar door 3 en door 9, dus 4572 ook.',beeld:()=>[`<p class="pg-groot">4 + 5 + 7 + 2 = 18</p>`,'4572','Cijfersom 18: deelbaar door 3 en door 9.']},
-  {t:'De laatste cijfers',p:'Door 4: kijk naar de laatste twee cijfers. Door 8: kijk naar de laatste drie cijfers. 7316: 16 is deelbaar door 4, dus 7316 ook. 316 is niet deelbaar door 8, dus 7316 niet.',beeld:()=>[`<p class="pg-groot">73<u>16</u></p>`,'7316','16 : 4 = 4. Deelbaar door 4.']},
-  {t:'Door 6 en door 11',p:'Door 6: het getal moet deelbaar zijn door 2 én door 3. Door 11: tel de cijfers van rechts om en om op en af. 918082: 2 − 8 + 0 − 8 + 1 − 9 = −22. −22 is deelbaar door 11, dus 918082 ook.',beeld:()=>[`<p class="pg-groot">2 − 8 + 0 − 8 + 1 − 9 = −22</p>`,'918082','Deelbaar door 11.']}]},
+  {id:'deelbaar-wat',t:'Wat is deelbaar?',p:'Een getal is deelbaar door een ander getal als de deling precies uitkomt, zonder rest. 84 is deelbaar door 7, want 84 : 7 = 12.',beeld:()=>[`<p class="pg-groot">84 : 7 = 12</p>`,'Deelbaar','Geen rest: deelbaar.']},
+  {id:'deelbaar-laatste',t:'Kijken naar het laatste cijfer',p:'Voor 2, 5 en 10 kijk je alleen naar het laatste cijfer. Door 2: het laatste cijfer is even. Door 5: het laatste cijfer is 0 of 5. Door 10: het laatste cijfer is 0.',beeld:()=>[`<p class="pg-groot">457<u>0</u></p>`,'4570','Eindigt op 0: deelbaar door 2, 5 én 10.']},
+  {id:'deelbaar-cijfersom',t:'De cijfersom',p:'Voor 3 en 9 tel je de cijfers op. 4572: 4 + 5 + 7 + 2 = 18. 18 is deelbaar door 3 en door 9, dus 4572 ook.',beeld:()=>[`<p class="pg-groot">4 + 5 + 7 + 2 = 18</p>`,'4572','Cijfersom 18: deelbaar door 3 en door 9.']},
+  {id:'deelbaar-cijfers',t:'De laatste cijfers',p:'Door 4: kijk naar de laatste twee cijfers. Door 8: kijk naar de laatste drie cijfers. 7316: 16 is deelbaar door 4, dus 7316 ook. 316 is niet deelbaar door 8, dus 7316 niet.',beeld:()=>[`<p class="pg-groot">73<u>16</u></p>`,'7316','16 : 4 = 4. Deelbaar door 4.']},
+  {id:'deelbaar-zes',t:'Door 6 en door 11',p:'Door 6: het getal moet deelbaar zijn door 2 én door 3. Door 11: tel de cijfers van rechts om en om op en af. 918082: 2 − 8 + 0 − 8 + 1 − 9 = −22. −22 is deelbaar door 11, dus 918082 ook.',beeld:()=>[`<p class="pg-groot">2 − 8 + 0 − 8 + 1 − 9 = −22</p>`,'918082','Deelbaar door 11.']}]},
  {id:'priem',naam:'Priemgetallen',stappen:[
-  {t:'Wat is een priemgetal?',p:'Een priemgetal heeft precies twee delers: 1 en zichzelf. 7 is een priemgetal. 9 niet, want 9 = 3 × 3. 1 is geen priemgetal: het heeft maar één deler.',beeld:()=>[zeefSvg(ZEEF,0),'Getallen tot 100','Welke getallen zijn priemgetallen?']},
-  ...[1,2,3,4].map(t=>({t:`Zeef: veelvouden van ${ZEEF.stappen[t-1].p} wegstrepen`,p:zeefTekst(t),beeld:()=>[zeefSvg(ZEEF,t),'Zeef van Eratosthenes',zeefTekst(t)]})),
-  {t:'Klaar',p:`Wat overblijft zijn de priemgetallen: ${ZEEF.priemen.join(', ')}.`,beeld:()=>[zeefSvg(ZEEF,ZEEF.stappen.length+1),'Priemgetallen tot 100',`${ZEEF.priemen.length} priemgetallen.`]}]},
+  {id:'priem-wat',t:'Wat is een priemgetal?',p:'Een priemgetal heeft precies twee delers: 1 en zichzelf. 7 is een priemgetal. 9 niet, want 9 = 3 × 3. 1 is geen priemgetal: het heeft maar één deler.',beeld:()=>[zeefSvg(ZEEF,0),'Getallen tot 100','Welke getallen zijn priemgetallen?']},
+  ...[1,2,3,4].map(t=>({id:`zeef-${ZEEF.stappen[t-1].p}`,t:`Zeef: veelvouden van ${ZEEF.stappen[t-1].p} wegstrepen`,p:zeefTekst(t),beeld:()=>[zeefSvg(ZEEF,t),'Zeef van Eratosthenes',zeefTekst(t)]})),
+  {id:'priem-klaar',t:'Klaar',p:`Wat overblijft zijn de priemgetallen: ${ZEEF.priemen.join(', ')}.`,beeld:()=>[zeefSvg(ZEEF,ZEEF.stappen.length+1),'Priemgetallen tot 100',`${ZEEF.priemen.length} priemgetallen.`]}]},
  {id:'ontbind',naam:'Ontbinden',stappen:[
-  {t:'Wat is ontbinden?',p:'Ontbinden in priemfactoren betekent: een getal schrijven als vermenigvuldiging van alleen priemgetallen. 12 = 2 × 2 × 3. Elk getal heeft maar één ontbinding.',beeld:()=>[boomSvg(K.boom(12)),'12 = 2 × 2 × 3','']},
-  {t:'De factorboom',p:'Splits het getal in twee factoren, bijvoorbeeld 360 = 18 × 20. Splits elke tak verder tot je bij priemgetallen bent. Zet een cirkel om elk priemgetal.',beeld:()=>[boomSvg(K.boom(360)),'Factorboom van 360','De priemgetallen met een cirkel samen: 2 × 2 × 2 × 3 × 3 × 5.']},
-  ...[0,1,2,3,4,5,6].map(t=>({t:t===0?'Het ladderdiagram':`Ladder: stap ${t}`,p:t===0?'Schrijf het getal rechts van een streep. Deel door het kleinste priemgetal dat past en schrijf dat links.':(r=>`${r.getal} : ${r.deler} = ${r.uit}.${r.uit===1?' Je bent bij 1: klaar.':''}`)(K.ladder(360)[t-1]),beeld:()=>[ladderSvg(360,K.ladder(360),t),'Ladderdiagram van 360','']})),
-  {t:'Schrijf het netjes op',p:'360 = 2 × 2 × 2 × 3 × 3 × 5. Korter met machten: 360 = 2³ × 3² × 5. Het kleine getal zegt hoe vaak de factor voorkomt.',beeld:()=>[ladderSvg(360,K.ladder(360)),'360 = 2³ × 3² × 5','']}]},
+  {id:'ontbind-wat',t:'Wat is ontbinden?',p:'Ontbinden in priemfactoren betekent: een getal schrijven als vermenigvuldiging van alleen priemgetallen. 12 = 2 × 2 × 3. Elk getal heeft maar één ontbinding.',beeld:()=>[boomSvg(K.boom(12)),'12 = 2 × 2 × 3','']},
+  {id:'ontbind-boom',t:'De factorboom',p:'Splits het getal in twee factoren, bijvoorbeeld 360 = 18 × 20. Splits elke tak verder tot je bij priemgetallen bent. Zet een cirkel om elk priemgetal.',beeld:()=>[boomSvg(K.boom(360)),'Factorboom van 360','De priemgetallen met een cirkel samen: 2 × 2 × 2 × 3 × 3 × 5.']},
+  ...[0,1,2,3,4,5,6].map(t=>({id:t===0?'ladder-0':'ladder-stap',t:t===0?'Het ladderdiagram':`Ladder: stap ${t}`,p:t===0?'Schrijf het getal rechts van een streep. Deel door het kleinste priemgetal dat past en schrijf dat links.':(r=>`${r.getal} : ${r.deler} = ${r.uit}.${r.uit===1?' Je bent bij 1: klaar.':''}`)(K.ladder(360)[t-1]),beeld:()=>[ladderSvg(360,K.ladder(360),t),'Ladderdiagram van 360','']})),
+  {id:'ontbind-netjes',t:'Schrijf het netjes op',p:'360 = 2 × 2 × 2 × 3 × 3 × 5. Korter met machten: 360 = 2³ × 3² × 5. Het kleine getal zegt hoe vaak de factor voorkomt.',beeld:()=>[ladderSvg(360,K.ladder(360)),'360 = 2³ × 3² × 5','']}]},
  {id:'ggdkgv',naam:'ggd en kgv',stappen:[
-  {t:'ggd en kgv',p:'De ggd (grootste gemeenschappelijke deler) is het grootste getal waar beide getallen door deelbaar zijn. Het kgv (kleinste gemene veelvoud) is het kleinste getal dat door beide getallen deelbaar is.',beeld:()=>[`<p class="pg-groot">84 en 90</p>`,'ggd en kgv','']},
-  {t:'Ontbind allebei',p:'84 = 2 × 2 × 3 × 7. 90 = 2 × 3 × 3 × 5.',beeld:()=>[`<div><p>${esc(ontbindingTekst(84))}</p><p>${esc(ontbindingTekst(90))}</p></div>`,'Ontbindingen','']},
-  {t:'Zet ze in een Venndiagram',p:'Wat in allebei zit, komt in het midden: 2 en 3. De rest komt aan de eigen kant.',beeld:()=>[vennSvg(K.vergelijk(84,90),{ggd:false}),'Venndiagram','']},
-  {t:'ggd: het midden',p:'Vermenigvuldig wat in het midden staat: 2 × 3 = 6. ggd(84, 90) = 6.',beeld:()=>[vennSvg(K.vergelijk(84,90)),'ggd = 6','']},
-  {t:'kgv: alles',p:'Vermenigvuldig alles uit het diagram, elk getal één keer: 2 × 7 × 2 × 3 × 3 × 5 = 1260. kgv(84, 90) = 1260. Controle: 6 × 1260 = 84 × 90.',beeld:()=>[vennSvg(K.vergelijk(84,90)),'kgv = 1260','']}]},
+  {id:'ggd-wat',t:'ggd en kgv',p:'De ggd (grootste gemeenschappelijke deler) is het grootste getal waar beide getallen door deelbaar zijn. Het kgv (kleinste gemene veelvoud) is het kleinste getal dat door beide getallen deelbaar is.',beeld:()=>[`<p class="pg-groot">84 en 90</p>`,'ggd en kgv','']},
+  {id:'ggd-ontbind',t:'Ontbind allebei',p:'84 = 2 × 2 × 3 × 7. 90 = 2 × 3 × 3 × 5.',beeld:()=>[`<div><p>${esc(ontbindingTekst(84))}</p><p>${esc(ontbindingTekst(90))}</p></div>`,'Ontbindingen','']},
+  {id:'ggd-venn',t:'Zet ze in een Venndiagram',p:'Wat in allebei zit, komt in het midden: 2 en 3. De rest komt aan de eigen kant.',beeld:()=>[vennSvg(K.vergelijk(84,90),{ggd:false}),'Venndiagram','']},
+  {id:'ggd-midden',t:'ggd: het midden',p:'Vermenigvuldig wat in het midden staat: 2 × 3 = 6. ggd(84, 90) = 6.',beeld:()=>[vennSvg(K.vergelijk(84,90)),'ggd = 6','']},
+  {id:'ggd-kgv',t:'kgv: alles',p:'Vermenigvuldig alles uit het diagram, elk getal één keer: 2 × 7 × 2 × 3 × 3 × 5 = 1260. kgv(84, 90) = 1260. Controle: 6 × 1260 = 84 × 90.',beeld:()=>[vennSvg(K.vergelijk(84,90)),'kgv = 1260','']}]},
  {id:'euclides',naam:'Euclides',stappen:[
-  {t:'Waarom Euclides?',p:'Bij grote getallen is ontbinden veel werk. Euclides vond meer dan 2000 jaar geleden een snellere manier om de ggd te vinden: steeds delen met rest.',beeld:()=>[euclidesTabel(K.euclides(1071,462),0),'ggd(1071, 462)','']},
-  ...[1,2,3].map(t=>({t:`Stap ${t}`,p:(r=>`${r.a} : ${r.b} = ${r.q} rest ${r.r}. ${r.r?`Ga verder met ${r.b} en ${r.r}.`:'De rest is 0.'}`)(K.euclides(1071,462).rijen[t-1]),beeld:()=>[euclidesTabel(K.euclides(1071,462),t),'ggd(1071, 462)','']})),
-  {t:'De ggd',p:'Is de rest 0, dan is de laatste deler de ggd: ggd(1071, 462) = 21. Waarom werkt dit? Een getal dat 1071 en 462 allebei deelt, deelt ook de rest 147. Zo blijft de ggd bij elke stap gelijk.',beeld:()=>[euclidesTabel(K.euclides(1071,462)),'ggd = 21','']}]},
+  {id:'euclides-waarom',t:'Waarom Euclides?',p:'Bij grote getallen is ontbinden veel werk. Euclides vond meer dan 2000 jaar geleden een snellere manier om de ggd te vinden: steeds delen met rest.',beeld:()=>[euclidesTabel(K.euclides(1071,462),0),'ggd(1071, 462)','']},
+  ...[1,2,3].map(t=>({id:'euclides-stap',t:`Stap ${t}`,p:(r=>`${r.a} : ${r.b} = ${r.q} rest ${r.r}. ${r.r?`Ga verder met ${r.b} en ${r.r}.`:'De rest is 0.'}`)(K.euclides(1071,462).rijen[t-1]),beeld:()=>[euclidesTabel(K.euclides(1071,462),t),'ggd(1071, 462)','']})),
+  {id:'euclides-ggd',t:'De ggd',p:'Is de rest 0, dan is de laatste deler de ggd: ggd(1071, 462) = 21. Waarom werkt dit? Een getal dat 1071 en 462 allebei deelt, deelt ook de rest 147. Zo blijft de ggd bij elke stap gelijk.',beeld:()=>[euclidesTabel(K.euclides(1071,462)),'ggd = 21','']}]},
 ];
 let U=0,W=0;
 // Van een oefenonderdeel naar de passende uitleg. Een lopende opgave blijft bewaard: terug naar Oefenen gaat verder waar je was.
@@ -524,6 +525,7 @@ function renderUitleg(){
     <div class="wex" role="group" aria-label="Onderwerpen">${UITLEG.map((u,i)=>`<button type="button" class="chipbtn" data-u="${i}" aria-pressed="${i===U}">${u.naam}</button>`).join('')}</div>
     <div class="wprog">Stap ${W+1} van ${ond.stappen.length}<span class="wdots">${ond.stappen.map((_,i)=>`<button type="button" aria-label="Stap ${i+1}" class="${i<W?'done':''} ${i===W?'on':''}" data-w="${i}"></button>`).join('')}</span></div>
     <div class="wstep" aria-live="polite"><h3>${W+1}. ${esc(st.t)}</h3><p>${st.p}</p></div>
+    ${UitlegHulp.html(st.id,HULP.priemgetallen,{titel:st.t,laatste:U===UITLEG.length-1&&W===ond.stappen.length-1})}
     <div class="actions"><button type="button" class="btn sec" id="wvor" ${W===0?'disabled':''}>← Vorige</button><button type="button" class="btn" id="wvol" ${W===ond.stappen.length-1?'disabled':''}>Volgende →</button><button type="button" class="btn sec" id="wspeel">▶ Speel alles af</button></div></section>
   <section class="card"><div class="kop"><h2>Zo leert je kind het nu</h2>
       <details class="info"><summary aria-label="Tips voor ouders"><span aria-hidden="true">?</span></summary><div><p>Twee methodes door elkaar kan verwarrend zijn. Vraag eerst hoe je kind het op school doet. Reken daarna dezelfde opgave samen op beide manieren: de uitkomst is gelijk.</p></div></details></div>
@@ -534,12 +536,16 @@ function renderUitleg(){
   $('#left').querySelectorAll('[data-w]').forEach(b=>b.onclick=()=>{stop();ga(+b.dataset.w);});
   $('#left').querySelectorAll('[data-u]').forEach(b=>b.onclick=()=>{stop();U=+b.dataset.u;W=0;renderUitleg();});
   $('#wspeel').onclick=()=>{ga(0);speel(()=>ga(W+1),()=>W>=UITLEG[U].stappen.length-1,3500);};
+  UitlegHulp.koppel();
+  $('#left').querySelectorAll('.uh-knop').forEach(b=>b.addEventListener('click',stop));
 }
-document.addEventListener('keydown',e=>{if(TAB!=='uitleg'||e.target.closest('input,select,textarea,nav.tabs'))return;
+document.addEventListener('keydown',e=>{if(TAB!=='uitleg'||e.target.closest('input,select,textarea,nav.tabs,.uhulp'))return;
   if(e.key==='ArrowRight'&&!$('#wvol')?.disabled)$('#wvol').click();if(e.key==='ArrowLeft'&&!$('#wvor')?.disabled)$('#wvor').click();});
 
 /* Deeplink: priemgetallen.html?tab=oefen|vrij|uitleg */
-const vraagTab=new URLSearchParams(location.search).get('tab');
+let vraagTab=new URLSearchParams(location.search).get('tab');
+/* Terug uit een ander lab via een link in de hulp: open Uitleg weer bij die stap. */
+{const terug=UitlegHulp.hervat(),u=terug?UITLEG.findIndex(o=>o.stappen.some(s=>s.id===terug)):-1;if(u>=0){vraagTab='uitleg';U=u;W=UITLEG[u].stappen.findIndex(s=>s.id===terug);}}
 if(['oefen','vrij','uitleg'].includes(vraagTab)){TAB=vraagTab;document.querySelectorAll('nav.tabs button').forEach(x=>x.setAttribute('aria-selected',String(x.dataset.tab===TAB)));}
 render();
 </script>

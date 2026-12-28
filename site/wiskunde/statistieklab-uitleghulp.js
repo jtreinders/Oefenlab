@@ -1,4 +1,4 @@
-/* Hulpteksten bij Uitleg van Statistiek (gedeeld/uitleghulp.js, regels: LABSTIJL.md §7a), met tien animaties (uitlegbeeld.js).
+/* Hulpteksten bij Uitleg van Statistiek (gedeeld/uitleghulp.js, regels: LABSTIJL.md §7a), met vijftien animaties (uitlegbeeld.js).
    Stap-ID's: WALKS in statistieklab.html. Oefenen trekt willekeurige getallen; de voorbeelden hier zijn eigen situaties.
    Getest in bronnen/tests/uitleghulp-wiskunde.test.mjs */
 (function () {
@@ -69,6 +69,41 @@
 
   /* Boxplot als elastiek: in elk stuk blijven vijf kinderen, ook als het stuk langer wordt. */
   const EL = { voor: [4, 9, 14, 19, 24], na: [2, 9, 12, 16, 29] }; globalThis.ST_ELASTIEK = EL;
+  /* Losse soorten met ruimte ertussen; getallen sluiten op elkaar aan. */
+  zet('st-ruimte', maak({ naam: 'Drie losse staven krijgen getallen op de as en schuiven tegen elkaar aan', hoog: 214, scenes: [
+    ['Hond, kat en vis zijn losse soorten. Tussen de staven zit ruimte. Je mag ze ook verwisselen.', { r: 34, g: 0 }],
+    ['Zet er tijden in minuten onder. De groepen 0 tot 2, 2 tot 4 en 4 tot 6 sluiten op elkaar aan.', { r: 0, g: 1 }],
+    ['Er zit geen tijd tussen, dus ook geen ruimte. De staven raken elkaar: een histogram.', { t: 1 }]],
+  teken: s => { const b = 70, x0 = 180 - 1.5 * b - s.r; return L(30, 170, 330, 170, { d: 3 }) + rij(3, i => { const x = x0 + i * (b + s.r), h = [90, 130, 55][i]; return R(x, 170 - h, b, h, { k: s.g > .5 ? 1 : i + 1 }) + (s.g < .5 ? T(x + b / 2, 192, ['hond', 'kat', 'vis'][i]) : ''); }) + (s.g > .5 ? rij(4, i => T(x0 + i * (b + s.r), 192, i * 2)) + T(180, 210, 'minuten', { m: 14 }) : ''); } }));
+
+  /* 7 | 0 2 2: elk blaadje is een persoon. */
+  zet('st-blaadjes', maak({ naam: 'De blaadjes 0, 2 en 2 van steel 7 worden drie mensen met 70, 72 en 72', hoog: 206, scenes: [
+    ['Op de steel staat 7. Rechts hangen de blaadjes 0, 2 en 2.', { n: 0 }],
+    ['Elk blaadje is één persoon. De 7 geldt voor alle drie: 70, 72 en 72.', { n: 3 }],
+    ['De 0 telt dus mee, en de 2 telt twee keer. Dat zijn drie mensen.', { t: 1 }]],
+  teken: s => T(60, 56, '7', { m: 32 }) + L(92, 20, 92, 72, { d: 4 }) + rij(3, i => { const x = 146 + i * 78, o = klem(s.n - i); return T(x, 56, [0, 2, 2][i], { m: 32, k: VAK }) + (o > 0 ? L(x, 68, x, 68 + 26 * o, { k: BRUIN, s: 1 }) + mens(x, 146, 2, o) + T(x, 174, [70, 72, 72][i], { m: 20, o }) : ''); }) }));
+
+  /* Vijf paar schoenen: de hoogste stapel wijst de maat aan. */
+  zet('st-schoenen', maak({ naam: 'Schoenendozen worden per maat gestapeld; de stapel van maat 41 is het hoogst', hoog: 214, scenes: [
+    ['Vijf mensen, vijf schoenmaten: 38, 41, 41, 41 en 43.', { n: 5, t: 0 }],
+    ['De hoogste stapel is maat 41. Die maat is het meest in de mode.', { t: 1 }],
+    ['De modus is 41: het getal onder de stapel. Niet 3, want dat is hoe hoog de stapel is.', { t: 2 }]],
+  teken: s => L(30, 170, 330, 170, { d: 3 }) + rij(6, k => { const x = 40 + k * 48, n = [1, 0, 0, 3, 0, 1][k]; return rij(n, i => R(x, 134 - i * 38, 42, 34, { k: k === 3 && s.t > .5 ? 2 : 1 }) + R(x - 2, 132 - i * 38, 46, 9, { k: '#fff', d: 1.5 })) + T(x + 21, 194, 38 + k, { m: k === 3 && s.t > 1.5 ? 24 : 17, k: k === 3 && s.t > 1.5 ? BRUIN : INKT }); }) + (s.t > 1.5 ? T(300, 60, 'modus: 41', { k: BRUIN, m: 18 }) : '') }));
+
+  /* 2, 4, 5, 8, 9, 13, 14: twee keer doormidden. */
+  zet('st-doormidden', maak({ naam: 'Een rij van zeven kaartjes wordt bij het midden gedeeld en elke helft nog een keer', hoog: 200, scenes: [
+    ['Zeven getallen op volgorde.', { a: 0, b: 0 }],
+    ['Zoek het midden: 8. Dat is de mediaan. Links en rechts liggen er nu drie.', { a: 1 }],
+    ['Zoek het midden van elke helft. Links is dat 4 (Q1), rechts 13 (Q3).', { b: 1 }]],
+  teken: s => rij(7, i => { const x = 180 + (i - 3) * 42 + Math.sign(i - 3) * 14 * s.a, m = i === 3 && s.a > .5, q = (i === 1 || i === 5) && s.b > .5, y = 82 - (m ? 26 * s.a : q ? 26 * s.b : 0); return R(x - 18, y, 36, 46, { k: m ? 2 : q ? 1 : '#fff' }) + T(x, y + 31, [2, 4, 5, 8, 9, 13, 14][i], { m: 20 }) + (m ? T(x, 40, 'mediaan', { k: BRUIN }) : q ? T(x, 40, i < 3 ? 'Q1' : 'Q3', { k: VAK }) : ''); }) + (s.a > .9 ? [-2, 2].map(d => { const x = 180 + d * 42 + Math.sign(d) * 14; return L(x - 58, 146, x + 58, 146, { k: '#8a94a6' }) + T(x, 168, 'helft', { m: 15 }); }).join('') : '') }));
+
+  /* −3, 5, −9 en 1: eerst alle minnen, dan de rest. */
+  zet('st-diepte', maak({ naam: 'Een lift gaat eerst 12 naar beneden en daarna 6 omhoog', hoog: 240, scenes: [
+    ['Reken met een lift. Neem eerst alle getallen met een min: 3 omlaag en nog eens 9 omlaag. Je staat op −12.', { y: -12 }],
+    ['Dan de rest: 5 omhoog en 1 omhoog. Dat is samen 6 omhoog. Je staat op −6.', { y: -6 }],
+    ['Het waren vier getallen. Deel dus door 4: −6 : 4 = −1,5. Dat is het gemiddelde.', { g: 1 }]],
+  teken: s => { const Y = v => 24 + -v * 15.5; return rij(13, i => L(118, Y(-i), i % 3 ? 126 : 132, Y(-i), { d: 1.5 }) + (i % 3 ? '' : T(104, Y(-i) + 5, i ? '−' + i : 0, { m: 15, a: 'end' }))) + L(118, Y(0), 118, Y(-12), { d: 3 }) + pijl(156, Y(0), 156, Y(Math.max(-12, s.y > -11.9 ? -12 : s.y)), { k: VAK, d: 4 }) + T(172, Y(-6) - 26, '− 12', { k: VAK, a: 'start', m: 18 }) + (s.y > -11.8 ? pijl(226, Y(-12), 226, Y(s.y), { k: BRUIN, d: 4 }) + T(240, Y(-9), '+ 6', { k: BRUIN, a: 'start', m: 18 }) : '') + (s.g > .5 ? L(118, Y(-1.5), 330, Y(-1.5), { k: '#17703f', s: 1 }) + T(290, Y(-1.5) + 22, '−1,5', { k: '#17703f', m: 20 }) : ''); } }));
+
   zet('st-elastiek', maak({ naam: 'Een boxplot rekt uit als een elastiek; in elk van de vier stukken blijven vijf stippen', hoog: 190, scenes: [
     ['Twintig kinderen, in vier groepen van vijf. Elk stuk van de boxplot is één groep: 25%.', { ...Object.fromEntries(EL.voor.map((v, i) => ['b' + i, v])) }],
     ['Rek het laatste stuk uit, zoals een elastiek. De kinderen gaan verder uit elkaar staan.', { ...Object.fromEntries(EL.na.map((v, i) => ['b' + i, v])) }],
@@ -81,13 +116,13 @@
       meer: `<p>Waarom begin je bij 0? Met een andere as kun je mensen <b>voor de gek houden</b>, zonder één getal te veranderen. Begint de as ergens halverwege, dan zie je van elke staaf alleen het <b>topje</b>. Een klein verschil lijkt dan heel groot.</p>${anim('st-as')}`
     },
     'staaf-staven': { geen: BEELD }, 'staaf-af': { geen: BEELD },
-    'histo-turven': { geen: BEELD }, 'histo-frequentie': { geen: NOEMT }, 'histo-histogram': { snap: '<p>Waarom staan de staven nu tegen elkaar? Bij een staafdiagram staan er <b>losse soorten</b> op de as: hond, kat, vis. Daar zit ruimte tussen.</p><p>Bij een histogram staan er <b>getallen</b> op de as die op elkaar aansluiten. Na 0 tot 2 minuten komt meteen 2 tot 4 minuten. Er zit niets tussen, dus de staven raken elkaar.</p>' },
+    'histo-turven': { geen: BEELD }, 'histo-frequentie': { geen: NOEMT }, 'histo-histogram': { snap: `<p>Waarom staan de staven nu tegen elkaar? Bij een staafdiagram staan er <b>losse soorten</b> op de as: hond, kat, vis. Daar zit ruimte tussen.</p><p>Bij een histogram staan er <b>getallen</b> op de as die op elkaar aansluiten. Na 0 tot 2 minuten komt meteen 2 tot 4 minuten. Er zit niets tussen, dus de staven raken elkaar.</p>${anim('st-ruimte')}` },
     'steel-wat': {
       snap: `<p>Zie de steel als een <b>kast met laden</b>. Elke la is voor één tiental. Je hoeft het tiental niet steeds opnieuw op te schrijven, want dat staat al op de la.</p>${anim('st-laden')}`
     },
     'steel-aflezen': {
       snap: `<p>Elk cijfer rechts is <b>één persoon</b>. Ook een 0 telt mee, en een dubbel cijfer telt twee keer.</p>
-<p class="uh-som">7 | 0 2 2 betekent: 70, 72 en 72. Dat zijn drie mensen.</p>`
+<p class="uh-som">7 | 0 2 2 betekent: 70, 72 en 72. Dat zijn drie mensen.</p>${anim('st-blaadjes')}`
     },
     'lijn-punten': { geen: EEN },
     'lijn-verbind': {
@@ -107,7 +142,7 @@
     },
     'gem-negatief': {
       snap: `<p>Tel in twee groepen. Neem eerst alle getallen met een min samen. Dan de rest.</p>
-<p class="uh-som">−3, 5, −9 en 1: de minnen zijn samen −12, de rest is 6. Dus −12 + 6 = −6, en −6 : 4 = −1,5.</p>`,
+<p class="uh-som">−3, 5, −9 en 1: de minnen zijn samen −12, de rest is 6. Dus −12 + 6 = −6, en −6 : 4 = −1,5.</p>${anim('st-diepte')}`,
       voorkennis: [{ naar: '../rekenen/negatieve-getallen.html', tekst: 'Negatieve getallen', waarom: 'Daar oefen je met optellen onder nul.' }]
     },
     'gewogen-tabel': { geen: 'legt één woord uit, met voorbeelden' },
@@ -125,11 +160,11 @@
     },
     'modus': {
       snap: `<p>De modus is wat het meest <b>in de mode</b> is. Het is het getal zelf, niet hoe vaak het voorkomt.</p>
-<p class="uh-som">Schoenmaten 38, 41, 41, 41, 43: de modus is 41, en niet 3.</p>`
+<p class="uh-som">Schoenmaten 38, 41, 41, 41, 43: de modus is 41, en niet 3.</p>${anim('st-schoenen')}`
     },
     'box-kwartielen': {
       snap: `<p>Een <b>kwart</b> is een vierde deel. Je deelt de rij twee keer doormidden. Eerst zoek je het midden van alles: de mediaan. Daarna zoek je het midden van elke helft. Dat zijn Q1 en Q3.</p>
-<p class="uh-som">2, 4, 5, 8, 9, 13, 14: mediaan 8. Links 2, 4, 5: Q1 = 4. Rechts 9, 13, 14: Q3 = 13.</p>`
+<p class="uh-som">2, 4, 5, 8, 9, 13, 14: mediaan 8. Links 2, 4, 5: Q1 = 4. Rechts 9, 13, 14: Q3 = 13.</p>${anim('st-doormidden')}`
     },
     'box-plot': { geen: BEELD },
     'box-kwart': {

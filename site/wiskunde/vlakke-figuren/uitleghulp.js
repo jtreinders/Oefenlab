@@ -1,4 +1,4 @@
-/* Hulpteksten bij Uitleg van Vlakke figuren (gedeeld/uitleghulp.js, regels: LABSTIJL.md §7a), met tien animaties (../uitlegbeeld.js).
+/* Hulpteksten bij Uitleg van Vlakke figuren (gedeeld/uitleghulp.js, regels: LABSTIJL.md §7a), met veertien animaties (../uitlegbeeld.js).
    Bron: bronnen/vlakke-figuren/uitleghulp.js; build_vf.py zet hem in site/wiskunde/vlakke-figuren/. Eén bestand voor alle zeven pagina's.
    Stap-ID's: data-hulp="vf-…" in de uitlegteksten van build_vf.py, en de ID's van de stappen in vf1.js t/m vf4.js.
    Getest in bronnen/tests/uitleghulp-wiskunde.test.mjs */
@@ -101,6 +101,34 @@
 
   /* ---------- hoekensom van een veelhoek: waaier vanuit één punt van een negenhoek ---------- */
   const NEGEN = Array.from({ length: 9 }, (_, i) => pk(180, 112, 98, -90 + 40 * i)); globalThis.VF_NEGEN = NEGEN;
+  /* Twee rechte hoeken op één zijde: de benen blijven even ver van elkaar, als rails. */
+  zet('vf-rails', maak({ naam: 'Twee benen op een lijn AB komen eerst samen in C, staan dan recht en wijken daarna uit elkaar', hoog: 226, scenes: [
+    ['Hoek A en hoek B zijn 70°. De benen komen samen: daar ligt C.', { h: 70 }],
+    ['Maak ze allebei 90°. De benen lopen als rails naast elkaar. Ze raken elkaar nooit.', { h: 90 }],
+    ['Maak ze nog groter. De benen lopen uit elkaar. Er komt geen punt C.', { h: 105 }]],
+  teken: s => { const A = [118, 196], B = [242, 196], l = s.h < 82 ? 62 / Math.cos(s.h * Math.PI / 180) : 400, r = Math.min(184, l), a = pk(...A, r, s.h), b = pk(...B, r, 180 - s.h); return L(...A, ...B, { d: 4 }) + L(...A, ...a, { d: 4, k: VAK }) + L(...B, ...b, { d: 4, k: VAK }) + boog(...A, 26, 0, s.h, { k: BRUIN }) + boog(...B, 26, 180 - s.h, 180, { k: BRUIN }) + T(98, 206, 'A') + T(262, 206, 'B') + (l < 190 ? C(...a, 6, { k: 2 }) + T(a[0] + 18, a[1] + 4, 'C') : '') + T(180, 220, Math.round(s.h) + '°', { k: BRUIN }); } }));
+
+  /* Spiegelen in een schuine as over de hokjes. */
+  zet('vf-schuin', maak({ naam: 'Van punt B loop je twee hokjes schuin naar de as en twee hokjes schuin verder', hoog: 236, scenes: [
+    ['De as loopt schuin door de hokjes. Punt B ligt linksboven.', { u: 0 }],
+    ['Loop loodrecht naar de as: twee hokjes schuin.', { u: .5 }],
+    ['Loop in dezelfde richting even ver door: nog twee hokjes schuin. Daar ligt het spiegelbeeld.', { u: 1 }]],
+  teken: s => { const g = 30, p = (x, y) => [75 + x * g, 218 - y * g], q = p(1 + 4 * s.u, 6 - 4 * s.u); return rij(8, i => L(...p(i, 0), ...p(i, 7), { k: '#c9d2e0', d: 1 }) + L(...p(0, i), ...p(7, i), { k: '#c9d2e0', d: 1 })) + L(...p(0, 1), ...p(6, 7), { k: BRUIN, s: 1, d: 3 }) + T(...[p(6, 7)[0] + 34, 20], 'as', { k: BRUIN }) + L(...p(1, 6), ...q, { k: VAK, d: 4 }) + rij(5, i => s.u * 4 >= i - .01 ? C(...p(1 + i, 6 - i), i === 0 || i === 4 ? 6 : 3.5, { k: i === 0 || i === 4 ? 2 : 1, d: 1.5 }) : '') + T(p(1, 6)[0] - 16, p(1, 6)[1] + 5, 'B') + (s.u > .48 ? haak(p(1, 6), p(3, 4), p(5, 6), 11) : ''); } }));
+
+  /* Top van 24° eraf, de rest eerlijk verdelen. */
+  zet('vf-verdeel', maak({ naam: 'Een strook van 180 graden: 24 graden gaat eraf en de rest wordt in twee gelijke stukken verdeeld', hoog: 220, scenes: [
+    ['De drie hoeken zijn samen 180°. Zie dat als een strook. De tophoek is 24°.', { a: 0, b: 0 }],
+    ['Haal 24° eraf. Er blijft 156° over voor de twee basishoeken samen.', { a: 1 }],
+    ['Ze zijn even groot. Verdeel eerlijk: 156 : 2 = 78° per hoek.', { b: 1 }]],
+  teken: s => { const w = 300, t = w * 24 / 180, y = 166; return V([[154.5, 134], [205.5, 134], [180, 14]], { k: 'licht' }) + punt(180, 14, 40, -102, -78, { k: 2, d: 1.5 }) + (s.b > .5 ? punt(154.5, 134, 20, 0, 78, { k: 1, d: 1.5 }) + punt(205.5, 134, 20, 102, 180, { k: 1, d: 1.5 }) : '') + R(30, y - 14 * s.a, t, 34, { k: 2 }) + T(30 + t / 2, y + 22 - 14 * s.a, '24°', { m: 15 }) + R(30 + t, y, w - t, 34, { k: 1 }) + (s.b > 0 ? L(30 + t + (w - t) / 2, y, 30 + t + (w - t) / 2, y + 34, { o: s.b }) + T(30 + t + (w - t) / 4, y + 23, '78°', { o: s.b }) + T(30 + t + (w - t) * .75, y + 23, '78°', { o: s.b }) : T(30 + t + (w - t) / 2, y + 23, s.a > .5 ? '156°' : '')) + (s.a < .5 ? T(180, 217, 'samen 180°') : ''); } }));
+
+  /* Dezelfde vier latjes: eerst naast elkaar (vlieger), dan tegenover elkaar (parallellogram). */
+  zet('vf-naast', maak({ naam: 'Vier latjes, twee lange en twee korte, vormen eerst een vlieger en daarna een parallellogram', hoog: 226, scenes: [
+    ['Vier latjes: twee korte en twee lange.', { n: 0 }],
+    ['Leg gelijke latjes naast elkaar, met een gezamenlijk hoekpunt. Je krijgt een vlieger.', { n: 1 }],
+    ['Leg gelijke latjes tegenover elkaar. Nu is het een parallellogram.', { n: 2 }]],
+  teken: s => { const los = [[[60, 60], [135, 60]], [[60, 90], [135, 90]], [[60, 130], [205, 130]], [[60, 160], [205, 160]]], P = [180, 18], Q = [60 + 60, 63], S = [240, 63], O = [180, 195], vl = [[P, Q], [P, S], [Q, O], [S, O]], par = [[[95, 150], [140, 90]], [[240, 150], [285, 90]], [[95, 150], [240, 150]], [[140, 90], [285, 90]]], van = s.n < 1 ? los : vl, naar = s.n < 1 ? vl : par, u = s.n < 1 ? s.n : s.n - 1; return rij(4, i => { const m = k => [0, 1].map(j => van[i][k][j] + (naar[i][k][j] - van[i][k][j]) * u); return L(...m(0), ...m(1), { k: i < 2 ? BRUIN : VAK, d: 8 }); }) + (s.n > .97 && s.n < 1.03 ? T(180, 222, 'vlieger') : s.n > 1.97 ? T(180, 200, 'parallellogram') : ''); } }));
+
   zet('vf-waaier', maak({ naam: 'Een negenhoek wordt vanuit één hoekpunt in zeven driehoeken verdeeld', hoog: 240, scenes: [
     ['Een negenhoek. Ga in gedachten op één hoekpunt staan.', {}],
     ['Twee zijden zitten aan jouw punt vast. Daar past geen driehoek tussen.', {}],
@@ -125,7 +153,7 @@
     'vf-driehoek-bijzonder': {
       snap: `<p>Weet je van een gelijkbenige driehoek alleen de <b>tophoek</b>? Reken dan in twee stappen.</p>
 <ol><li>Haal de tophoek van 180° af. Dat blijft over voor de twee basishoeken samen.</li><li>Ze zijn even groot, dus deel door 2.</li></ol>
-<p class="uh-som">Tophoek 24°: 180 − 24 = 156, en 156 : 2 = <b>78°</b>.</p>`
+<p class="uh-som">Tophoek 24°: 180 − 24 = 156, en 156 : 2 = <b>78°</b>.</p>${anim('vf-verdeel')}`
     },
     'vf-driehoek-gestrekt': {
       snap: `<p>Een <b>gestrekte hoek</b> ziet er niet uit als een hoek. Het is een rechte lijn: een halve draai, dus 180°.</p>
@@ -143,7 +171,7 @@
     'vf-tekenen-koers': { geen: 'het struikelpunt (360 min het aantal graden) staat bij het voorbeeld eronder' }, 'vf-tekenen-passer': { geen: 'waarom je bogen tekent, staat bij het voorbeeld Drie zijden' },
     'vf-tekenen-bestaat': {
       snap: `<p>Stel: de hoek bij A en de hoek bij B zijn allebei 90°. Dan gaan de benen allebei recht omhoog, zoals twee rails. Ze komen elkaar <b>nooit</b> tegen.</p>
-<p>Maak je de hoeken nog groter, dan lopen de benen zelfs uit elkaar. Er komt dus geen punt C.</p>`,
+<p>Maak je de hoeken nog groter, dan lopen de benen zelfs uit elkaar. Er komt dus geen punt C.</p>${anim('vf-rails')}`,
       meer: `<p>Ook met drie <b>zijden</b> kan het misgaan. De twee kortste zijden moeten samen langer zijn dan de langste. Anders kun je ze niet aan elkaar vastmaken.</p>
 <p>Kijk maar naar een ophaalbrug met twee kleppen.</p>${anim('vf-brug')}`
     },
@@ -173,7 +201,7 @@
     'vf-vlieger-spiegel': {
       snap: `<p>Loopt de symmetrieas schuin? Dan werkt <i>recht omhoog tellen</i> niet meer. Doe het zo:</p>
 <ol><li>Loop van B naar de as, <b>loodrecht</b> op de as.</li><li>Loop in dezelfde richting even ver door.</li></ol>
-<p>Bij een as die schuin door de hokjes loopt, ga je dus ook schuin: twee hokjes schuin ernaartoe, dan nog twee hokjes schuin verder.</p>`
+<p>Bij een as die schuin door de hokjes loopt, ga je dus ook schuin: twee hokjes schuin ernaartoe, dan nog twee hokjes schuin verder.</p>${anim('vf-schuin')}`
     },
     'vf-vlieger-zijden': { geen: BEELD }, 'vf-vlieger-diagonalen': { geen: BEELD }, 'vf-vlieger-gbt': { geen: BEELD }, 'vf-vlieger-rht': { geen: BEELD },
     /* 6 · hoeken in vierhoeken */
@@ -184,7 +212,7 @@
     },
     /* 7 · alles door elkaar */
     'vf-herken-vragen': { geen: 'drie duidelijke vragen; het voorbeeld eronder doet ze voor' }, 'vf-herken-start': { geen: 'alleen de vraag' },
-    ...Object.fromEntries(['ruit', 'trapezium', 'vlieger'].flatMap(n => ['paren', 'recht', 'lang', 'naam'].map(s => [`vf-herken-${n}-${s}`, `${n}-${s}` === 'vlieger-lang' ? { snap: '<p>Twee paar even lange zijden: dat heeft een parallellogram ook. Kijk daarom <b>waar</b> ze liggen.</p><p>Bij een vlieger liggen de even lange zijden <b>naast</b> elkaar: ze komen samen in één hoekpunt. Bij een parallellogram liggen ze <b>tegenover</b> elkaar.</p>' } : { geen: BEELD }]))),
+    ...Object.fromEntries(['ruit', 'trapezium', 'vlieger'].flatMap(n => ['paren', 'recht', 'lang', 'naam'].map(s => [`vf-herken-${n}-${s}`, `${n}-${s}` === 'vlieger-lang' ? { snap: `<p>Twee paar even lange zijden: dat heeft een parallellogram ook. Kijk daarom <b>waar</b> ze liggen.</p><p>Bij een vlieger liggen de even lange zijden <b>naast</b> elkaar: ze komen samen in één hoekpunt. Bij een parallellogram liggen ze <b>tegenover</b> elkaar.</p>${anim('vf-naast')}` } : { geen: BEELD }]))),
     'vf-herken-nieuw-1': { geen: 'alleen een overgang' }, 'vf-herken-nieuw-2': { geen: 'alleen een overgang' },
     vervolg: [
       { naar: '../oppervlaktelab.html', tekst: 'Oppervlakte', waarom: 'Daar bereken je hoe groot deze figuren zijn.' },

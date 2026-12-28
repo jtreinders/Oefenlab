@@ -81,6 +81,8 @@
 </details>
 <!-- /over-dit-onderdeel -->
 <script type="module">
+import {HULP} from './uitleghulp.js';
+const {UitlegHulp}=window;
 import {maakNetwerk,simuleer,gemiddeld,GROEPEN,BERICHTEN,STANDAARD,AFZENDERS,SIGNALEN,N} from './netwerk.js';
 import {maakOefenen,keuzestap,schud,kies} from '../oefenkern.js';
 const $=s=>document.querySelector(s);
@@ -234,13 +236,13 @@ const OEF=maakOefenen({app:APP,levels:LEVELS,maakVraag:vraag,links:$('#left'),sc
 
 /* ---------- Uitleg ---------- */
 const WALK=[
-  {t:'Nieuws, misinformatie en desinformatie',p:'Niet alles wat je online ziet, klopt. <b>Misinformatie</b> is onjuiste informatie die iemand per ongeluk doorgeeft. <b>Desinformatie</b> is onjuiste informatie die iemand met opzet verspreidt, bijvoorbeeld om mensen bang of boos te maken, of om geld te verdienen. Een fout bericht bewijst niet dat de afzender wist dat het fout was.',d:null},
-  {t:'Een netwerk',p:'Iedereen zit in groepen: je klas, je sportclub, een buurtapp. Binnen een groep heb je veel contacten, met andere groepen minder. Een bericht verspreidt zich via die contacten: wie het deelt, laat het zien aan zijn eigen contacten.',d:{b:'bieb',r:{...STANDAARD}}},
-  {t:'Emotie en nieuwigheid',p:'Berichten die schrik, boosheid of verbazing oproepen, worden vaker gedeeld. Onderzoek naar berichten op Twitter liet zien dat onware berichten zich verder en sneller verspreidden dan ware: ze waren vaker nieuw en verrassend.',d:{b:'sporthal',r:{...STANDAARD}}},
-  {t:'Het algoritme',p:'Een platform kiest met rekenregels, een <b>algoritme</b>, welke berichten bovenaan je feed staan. Staan berichten met de meeste reacties bovenaan, dan krijgen emotionele berichten een extra duw. Ze komen ook bij mensen die de afzender niet volgen. Zie je steeds berichten die passen bij wat je al vindt, dan zit je in een <b>filterbubbel</b>.',d:{b:'sporthal',r:{...STANDAARD,feed:'reacties'}}},
-  {t:'Broncontrole',p:'Stel drie vragen. <b>Wie</b> zegt het? Welk <b>bewijs</b> is er? Wat zeggen <b>andere bronnen</b>? Factcheckers blijven niet in het bericht hangen, maar zoeken meteen wat anderen erover zeggen. Dat heet <b>lateraal lezen</b>.',d:{b:'citroen',r:{...STANDAARD,lees:true}}},
-  {t:'Maatregelen van platforms',p:'Platforms kunnen iets doen: een label na een <b>factcheck</b>, een vraag om eerst te lezen, een grens aan doorsturen, of een feed op tijd. Elke maatregel heeft ook een nadeel: ook belangrijk, waar nieuws gaat dan langzamer. Probeer het uit bij Vrij proberen.',d:{b:'citroen',r:{feed:'reacties',label:true,lees:true,limiet:true}}},
-  {t:'Waarom dit belangrijk is',p:'In een democratie kiezen mensen op basis van informatie. Daarom zijn <b>vrije pers</b> en betrouwbaar nieuws belangrijk. Desinformatie kan mensen tegen elkaar opzetten of verkiezingen beïnvloeden. Jij kunt helpen: controleer voor je deelt.',d:null},
+  {id:'nw-soorten',t:'Nieuws, misinformatie en desinformatie',p:'Niet alles wat je online ziet, klopt. <b>Misinformatie</b> is onjuiste informatie die iemand per ongeluk doorgeeft. <b>Desinformatie</b> is onjuiste informatie die iemand met opzet verspreidt, bijvoorbeeld om mensen bang of boos te maken, of om geld te verdienen. Een fout bericht bewijst niet dat de afzender wist dat het fout was.',d:null},
+  {id:'nw-netwerk',t:'Een netwerk',p:'Iedereen zit in groepen: je klas, je sportclub, een buurtapp. Binnen een groep heb je veel contacten, met andere groepen minder. Een bericht verspreidt zich via die contacten: wie het deelt, laat het zien aan zijn eigen contacten.',d:{b:'bieb',r:{...STANDAARD}}},
+  {id:'nw-emotie',t:'Emotie en nieuwigheid',p:'Berichten die schrik, boosheid of verbazing oproepen, worden vaker gedeeld. Onderzoek naar berichten op Twitter liet zien dat onware berichten zich verder en sneller verspreidden dan ware: ze waren vaker nieuw en verrassend.',d:{b:'sporthal',r:{...STANDAARD}}},
+  {id:'nw-algoritme',t:'Het algoritme',p:'Een platform kiest met rekenregels, een <b>algoritme</b>, welke berichten bovenaan je feed staan. Staan berichten met de meeste reacties bovenaan, dan krijgen emotionele berichten een extra duw. Ze komen ook bij mensen die de afzender niet volgen. Zie je steeds berichten die passen bij wat je al vindt, dan zit je in een <b>filterbubbel</b>.',d:{b:'sporthal',r:{...STANDAARD,feed:'reacties'}}},
+  {id:'nw-broncontrole',t:'Broncontrole',p:'Stel drie vragen. <b>Wie</b> zegt het? Welk <b>bewijs</b> is er? Wat zeggen <b>andere bronnen</b>? Factcheckers blijven niet in het bericht hangen, maar zoeken meteen wat anderen erover zeggen. Dat heet <b>lateraal lezen</b>.',d:{b:'citroen',r:{...STANDAARD,lees:true}}},
+  {id:'nw-maatregelen',t:'Maatregelen van platforms',p:'Platforms kunnen iets doen: een label na een <b>factcheck</b>, een vraag om eerst te lezen, een grens aan doorsturen, of een feed op tijd. Elke maatregel heeft ook een nadeel: ook belangrijk, waar nieuws gaat dan langzamer. Probeer het uit bij Vrij proberen.',d:{b:'citroen',r:{feed:'reacties',label:true,lees:true,limiet:true}}},
+  {id:'nw-belang',t:'Waarom dit belangrijk is',p:'In een democratie kiezen mensen op basis van informatie. Daarom zijn <b>vrije pers</b> en betrouwbaar nieuws belangrijk. Desinformatie kan mensen tegen elkaar opzetten of verkiezingen beïnvloeden. Jij kunt helpen: controleer voor je deelt.',d:null},
 ];
 let WI=0,speel=null;
 function stopW(){clearTimeout(speel);speel=null;}
@@ -249,17 +251,22 @@ function renderUitleg(){
   $('#left').innerHTML=`<section class="card walk"><h2>Stap voor stap</h2>
     <div class="wprog">Stap ${WI+1} van ${WALK.length}<span class="wdots">${WALK.map((_,i)=>`<button type="button" aria-label="Stap ${i+1}" class="${i<WI?'done':''} ${i===WI?'on':''}" data-w="${i}"></button>`).join('')}</span></div>
     <div class="wstep"><h3>${WI+1}. ${esc(w.t)}</h3><p>${w.p}</p>${WI===0?`<details><summary style="min-height:44px;padding:8px 0">Zelfcheck: in een buurtapp staat per ongeluk of met opzet een verkeerd sluitingsuur van de bibliotheek. Kun je uit het bericht alleen afleiden wat de bedoeling was?</summary><p>Nee. Je kunt controleren of het sluitingsuur klopt, maar zonder extra bewijs weet je niet of de afzender iemand wilde misleiden.</p></details>`:WI===4?`<details><summary style="min-height:44px;padding:8px 0">Zelfcheck: een foto uit 2023 wordt vandaag gedeeld met het bijschrift ‘Net gebeurd’. Wat controleer je?</summary><p>Zoek de oorspronkelijke foto, publicatiedatum en het oude bijschrift. Een echte foto kan in een nieuwe context een verkeerde indruk geven.</p></details>`:''}</div>
+    ${UitlegHulp.html(w.id,HULP,{titel:w.t,laatste:WI===WALK.length-1})}
     <div class="actions"><button type="button" class="btn sec" id="wvor" ${WI===0?'disabled':''}>← Vorige</button><button type="button" class="btn" id="wvol" ${WI===WALK.length-1?'disabled':''}>Volgende →</button><button type="button" class="btn sec" id="wspeel">${speel?'Pauzeren':'▶ Speel alles af'}</button></div></section>
     <section class="card"><h2>Drie vragen voor je deelt</h2><ol><li><b>Wie</b> zegt het? Is de afzender bekend en aanspreekbaar?</li><li>Welk <b>bewijs</b> is er? Een bron, een datum, een link?</li><li>Wat zeggen <b>andere bronnen</b>? Melden betrouwbare media hetzelfde?</li></ol></section>`;
   stopAlles();if(w.d){RUN={...simuleer(NET,B(w.d.b),w.d.r,2),b:null};STAP=RUN.rondes.length-1;toonStap();}else{RUN=null;teken(null);$('#speler').innerHTML='';}
   caption(w.t,w.d?`Bericht: ${B(w.d.b).titel}`:'');
   const ga=i=>{WI=Math.max(0,Math.min(WALK.length-1,i));renderUitleg();};
+  UitlegHulp.koppel({gaNaar:id=>ga(WALK.findIndex(x=>x.id===id))});
   $('#wvor').onclick=()=>{stopW();ga(WI-1);};$('#wvol').onclick=()=>{stopW();ga(WI+1);};
   document.querySelectorAll('[data-w]').forEach(b=>b.onclick=()=>{stopW();ga(+b.dataset.w);});
   $('#wspeel').onclick=()=>{if(speel){stopW();renderUitleg();return;}WI=0;const door=()=>{if(TAB!=='uitleg'){stopW();return;}if(WI<WALK.length-1)speel=setTimeout(()=>{WI++;renderUitleg();door();},reduce?1500:6000);else{stopW();renderUitleg();}};speel=1;renderUitleg();door();};
 }
 document.addEventListener('keydown',e=>{if(TAB!=='uitleg'||e.target.closest('input,select,textarea,[role=tab]'))return;
   if(e.key==='ArrowRight'&&WI<WALK.length-1){stopW();WI++;renderUitleg();}if(e.key==='ArrowLeft'&&WI>0){stopW();WI--;renderUitleg();}});
+// Hulp openen zet automatisch afspelen stil.
+$('#left').addEventListener('click',e=>{if(speel&&e.target.closest('.uh-knop')){stopW();$('#wspeel').textContent='▶ Speel alles af';}});
+{const vervolg=UitlegHulp.hervat();const i=vervolg?WALK.findIndex(x=>x.id===vervolg):-1;if(i>=0){WI=i;kiesTab('uitleg');}}
 render();
 </script>
 <script src="../../terug.js" defer></script>
