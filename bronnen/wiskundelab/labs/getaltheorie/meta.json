@@ -1,0 +1,10 @@
+{
+ "titel": "Getaltheorie",
+ "paginatitel": "Getaltheorie – modulorekenen, Euclides en resten",
+ "ondertitel": "rekenen met resten en gehele getallen",
+ "beschrijving": "Reken met talstelsels, resten, het algoritme van Euclides, inversen, de Chinese reststelling en de stelling van Euler. Zie het op een restenklok.",
+ "beeldnaam": "Restenklok, rechthoek of rooster bij de som",
+ "scripts": [
+  "uitlegbeeld.js"
+ ]
+}
