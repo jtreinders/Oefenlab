@@ -14506,5 +14506,25 @@
       "natuurkunde/tactieklab/uitleghulp.js",
       "biologie/trainingslab/uitleghulp.js"
     ]
+  },
+  {
+    "id": "hulpknoppen-nederlands-spelling",
+    "publicatiedatum": null,
+    "titel": "Extra hulp met animaties bij Nederlands",
+    "omschrijving": "Snap je de uitleg over spelling, werkwoorden, zinsbouw of stijl nog niet? Onder de uitleg staat nu een knop die het anders uitlegt, met een korte animatie erbij. Soms kun je ook meer uitleg vragen.",
+    "vak": "nederlands",
+    "lab": null,
+    "onderdeel": "Uitleg",
+    "url": null,
+    "type": "verbeterd",
+    "prs": [
+      2633
+    ],
+    "status": "concept",
+    "publicatiebewijs": null,
+    "bewijsbestanden": [
+      "site/nederlands/spelling/hulp/verleden-tijd-zwak.js",
+      "site/gedeeld/taalbeeld.js"
+    ]
   }
 ]
