@@ -3,7 +3,9 @@
    en per familie meerdere verschillende versies. Draai: node bronnen/toetslab/tests/wiskunde-banken.cjs */
 const fs = require('node:fs'), vm = require('node:vm'), assert = require('node:assert/strict'), path = require('node:path');
 const root = path.resolve(__dirname, '../../..');
-const ids = ['parabolen','pythagoras','goniometrie','gelijkvormigheid','herleiden','ongelijkheden','lijnen','groei','verbanden','statistiek','procenten','kans','kwadratische-vergelijkingen','ruimtemeetkunde','eenheden','oppervlakte','imaginaire-getallen','complexe-getallen','poolvorm-euler','complexe-vergelijkingen'];
+const ids = ['parabolen','pythagoras','goniometrie','gelijkvormigheid','herleiden','ongelijkheden','lijnen','groei','verbanden','statistiek','procenten','kans','kwadratische-vergelijkingen','ruimtemeetkunde','eenheden','oppervlakte','imaginaire-getallen','complexe-getallen','poolvorm-euler','complexe-vergelijkingen',
+  // Eén bestand per lab: bank_<naam>.py
+  ...fs.readdirSync(path.join(root, 'bronnen/toetslab/wiskunde')).filter(f => /^bank_.*\.py$/.test(f)).map(f => fs.readFileSync(path.join(root, 'bronnen/toetslab/wiskunde', f), 'utf8').match(/bid='([^']+)'/)[1])];
 let totaal = 0, fams = 0;
 for (const id of ids) {
   let b; vm.runInNewContext(fs.readFileSync(path.join(root, 'bronnen/toetslab/src/banken', id + '.vragen.js'), 'utf8'), {TOETSLAB:{add:x=>b=x}});
