@@ -549,6 +549,9 @@ en bladert de leerling zelf door de beelden.
   Test, ook van de getallen: `bronnen/tests/uitleghulp-techniek-voertuigen-energie.test.mjs`. Let op: noem in die slotzin nooit het antwoord van een onderzoeksopdracht.
 - **Techniek, ronde 17 van #2276.** In totaal 114 animaties in zes labs, weer op `maak` en `animatiedelen.js`. Labs lenen van elkaar door het bestand van de ander te importeren:
   Regeltechniek gebruikt `lucht-trapwind`, Sensoren gebruikt `regel-theetijd` en `ev-dynamo`. Hernoem zo'n animatie dus niet.
+- **Techniek, ronde 18 van #2276.** Hulpteksten uit de eerste technieklabs (ronde 7, 10 en 11, NaSk ronde 1) die nog geen beeld hadden, kregen er een: 103 animaties in 19 labs.
+  Ze staan in `hulpanimaties.js` in de map van het lab, naast `uitleganimaties.js` (bij Gereedschap: alleen `uitleganimaties.js`). Nieuw in `animatiedelen.js`: `strooi`, deeltjes gelijkmatig
+  verspreid zonder toeval. Test: `bronnen/tests/uitleghulp-techniek-ronde-18.test.mjs`.
 - **Techniek, ronde 10** (issue #2276). Zelfde opzet: `uitleganimaties.js` in de map van het lab. In `animatiebasis.js` staan nu ook `popje` (geschaald poppetje) en
   `thermometer`. Test, ook van de getallen in de hulpteksten: `bronnen/tests/uitleghulp-techniek-ronde-10.test.mjs`.
   - Verbrandingsmotoren: *De nokkenas* (half zo snel), *Dieselpomp* (samenpersen maakt heet), *De knijpfles* (carter als pomp).

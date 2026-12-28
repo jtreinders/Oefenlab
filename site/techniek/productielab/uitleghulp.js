@@ -1,6 +1,7 @@
 // Hulpteksten bij Uitleg (issue #2276, ronde 11). Sleutel: een ID uit `stapIds` naast `steps` in de modules van dit lab.
 // Spaarzaam: alleen een knop bij een echt struikelpunt of bij iets verrassends. Eigen getallen, geen antwoorden van oefenvragen.
 import './uitleganimaties.js';
+import './hulpanimaties.js';
 
 export const HULP = {
   'band-aandrijving': { geen: 'De stap benoemt de onderdelen van de band.' },
@@ -42,6 +43,7 @@ export const HULP = {
   'oee-beschikbaarheid': { geen: 'De stap geeft één deling. Het hele rekenvoorbeeld staat bij de volgende stap.' },
   'oee-vermenigvuldigen': {
     snap: `<p>Waarom vermenigvuldigen? Omdat elk verlies af gaat van wat er <strong>nog over</strong> was. Een machine zou in 10 uur 1000 producten kunnen maken.</p>
+      <div data-uh-anim="prod-overhouden"></div>
       <div class="tabelvak"><table><thead><tr><th>Verlies</th><th>Fractie</th><th>Nog over</th></tr></thead><tbody>
       <tr><td>draait maar 8 van de 10 uur</td><td>0,80</td><td>800</td></tr>
       <tr><td>maakt er in die tijd 600</td><td>600 ÷ 800 = 0,75</td><td>600</td></tr>

@@ -66,3 +66,5 @@ export function grafiek(x, y, b, h, f, u = 1, k = VAK, d = 3.5) {
 }
 export const assen = (x, y, b, h, tx = '', ty = '') => pad([[x, y - h], [x, y], [x + b, y]], INKT, 2.5) + (tx ? tekst(x + b, y + 18, tx, { a: 'end' }) : '') + (ty ? tekst(x + 6, y - h + 4, ty, { a: 'start' }) : '');
 export const vat = (x, y, b, h, u, k = WATER) => vlak(x, y - h * u, b, h * u, k, 0, k, 0) + pad([[x, y - h], [x, y], [x + b, y], [x + b, y - h]], INKT, 4);
+/** Plek [0..1, 0..1] van deeltje i: gelijkmatig verspreid, zonder toeval. */
+export const strooi = i => [(i * .7549 + .3) % 1, (i * .5698 + .3) % 1];
