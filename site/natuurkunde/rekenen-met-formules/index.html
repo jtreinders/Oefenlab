@@ -148,6 +148,8 @@ table.kaart td.f{font-weight:700;white-space:nowrap;font-variant-numeric:tabular
 <!-- /over-dit-onderdeel -->
 <script type="module">
 import * as K from './kern.js';
+import '../../gedeeld/uitleghulp.js';
+import { HULP } from './uitleghulp.js';
 
 /* ---------- hulpjes ---------- */
 const $=s=>document.querySelector(s);
@@ -769,12 +771,12 @@ function walkStappen(q){
   const b=BN(),bk=K.niveau(NV).binas,s=q.keten.at(-1),F=K.FORMULES[s.f];
   const los=q.data.filter(d=>d.los).map(d=>K.gegevenTekst(d));
   return [
-    {t:'1. Lees de opgave',p:`Lees de hele opgave. Zet een streep onder elk getal met eenheid. Lees de laatste zin extra goed: daar staat wat je moet uitrekenen.`,tot:0},
-    {t:'2. Gegeven',p:`Schrijf elk getal op met het symbool van de grootheid. De eenheid helpt je de grootheid te vinden; zoek die op in Binas ${b.grootheden}.${los.length?` <b>${esc(los.join(', '))}</b> heb je niet nodig: dat schrijf je niet op.`:''}${q.constanten.length?` De waarde van g zoek je op in Binas ${K.constante('g',NV).tabel}.`:''}`,tot:1},
-    {t:'3. Gevraagd',p:`Schrijf op wat je moet uitrekenen, met een vraagteken en de eenheid: <b>${K.GROOTHEDEN[q.gevraagd.g].html} = ? ${q.gevraagd.e}</b>.`,tot:2},
-    {t:'4. Formule',p:`Zoek de formule op in Binas ${F.binas[bk]}. Schrijf hem zo dat de gevraagde grootheid links staat.${q.keten.length>1?` Hier heb je ${q.keten.length} formules nodig: ${q.keten.map(x=>esc(K.FORMULES[x.f].naam)).join(', dan ')}.`:''}`,tot:3},
-    {t:'5. Berekening',p:`${q.omreken.length?`Reken eerst om naar de eenheden waarmee je rekent (${STANDAARD(q)}). `:''}Vul de getallen in de formule in en reken uit.`,tot:4},
-    {t:'6. Antwoord',p:`Schrijf het antwoord op met de eenheid. Controleer: kan dit kloppen? Een fietser rijdt geen 500 m/s.`,tot:5},
+    {id:'rf-lees',t:'1. Lees de opgave',p:`Lees de hele opgave. Zet een streep onder elk getal met eenheid. Lees de laatste zin extra goed: daar staat wat je moet uitrekenen.`,tot:0},
+    {id:'rf-gegeven',t:'2. Gegeven',p:`Schrijf elk getal op met het symbool van de grootheid. De eenheid helpt je de grootheid te vinden; zoek die op in Binas ${b.grootheden}.${los.length?` <b>${esc(los.join(', '))}</b> heb je niet nodig: dat schrijf je niet op.`:''}${q.constanten.length?` De waarde van g zoek je op in Binas ${K.constante('g',NV).tabel}.`:''}`,tot:1},
+    {id:'rf-gevraagd',t:'3. Gevraagd',p:`Schrijf op wat je moet uitrekenen, met een vraagteken en de eenheid: <b>${K.GROOTHEDEN[q.gevraagd.g].html} = ? ${q.gevraagd.e}</b>.`,tot:2},
+    {id:'rf-formule',t:'4. Formule',p:`Zoek de formule op in Binas ${F.binas[bk]}. Schrijf hem zo dat de gevraagde grootheid links staat.${q.keten.length>1?` Hier heb je ${q.keten.length} formules nodig: ${q.keten.map(x=>esc(K.FORMULES[x.f].naam)).join(', dan ')}.`:''}`,tot:3},
+    {id:'rf-berekening',t:'5. Berekening',p:`${q.omreken.length?`Reken eerst om naar de eenheden waarmee je rekent (${STANDAARD(q)}). `:''}Vul de getallen in de formule in en reken uit.`,tot:4},
+    {id:'rf-antwoord',t:'6. Antwoord',p:`Schrijf het antwoord op met de eenheid. Controleer: kan dit kloppen? Een fietser rijdt geen 500 m/s.`,tot:5},
   ];
 }
 function renderUitleg(){
@@ -787,6 +789,7 @@ function renderUitleg(){
     <div class="prompt" style="margin-top:10px"><div class="opgave">${opgaveHTML(q)}</div></div>
     <div class="wprog">Stap ${W+1} van ${ST.length}<span class="wdots">${ST.map((_,i)=>`<button type="button" aria-label="Stap ${i+1}" class="${i<W?'done':''} ${i===W?'on':''}" data-w="${i}"></button>`).join('')}</span></div>
     <div class="wstep" aria-live="polite"><h3>${w.t}</h3><p>${w.p}</p></div>
+    ${UitlegHulp.html(w.id,HULP,{titel:w.t.replace(/^\d+\. /,''),laatste:W===ST.length-1})}
     <div class="actions"><button type="button" class="btn sec" id="wvor" ${W===0?'disabled':''}>← Vorige</button><button type="button" class="btn" id="wvol" ${W===ST.length-1?'disabled':''}>Volgende →</button><button type="button" class="btn sec" id="wspeel">${speel?'Pauzeren':'▶ Speel alles af'}</button></div></section>
     <section class="card"><h2>Waar vind je wat in Binas?</h2>
       <p class="small">${esc(b.naam)} (${esc(K.niveau(NV).naam)})</p>
@@ -826,6 +829,7 @@ function renderUitleg(){
       ${K.niveau(NV).binas!=='basis'?'<li>Bij draadweerstand: de doorsnede in mm² niet omrekenen (havo/vwo) en bij vloeistofdruk de dichtheid in g/cm³ niet omrekenen naar kg/m³ (vmbo).</li>':''}
       ${K.niveau(NV).binas!=='basis'?'<li>Bij lenzen: 1/b uitrekenen en vergeten om nog 1 gedeeld door je uitkomst te nemen.</li>':''}</ul></section>`;
   const ga=i=>{W=i;renderUitleg();};
+  UitlegHulp.koppel({gaNaar:id=>{const i=ST.findIndex(x=>x.id===id);if(i>=0){stopSpeel();ga(i);}}});
   $('#wvor').onclick=()=>{stopSpeel();ga(W-1);};$('#wvol').onclick=()=>{stopSpeel();ga(W+1);};
   $('#left').querySelectorAll('[data-w]').forEach(x=>x.onclick=()=>{stopSpeel();ga(+x.dataset.w);});
   $('#left').querySelectorAll('[data-vb]').forEach(x=>x.onclick=()=>{stopSpeel();VB=+x.dataset.vb;VBQ=null;W=0;renderUitleg();});
@@ -834,13 +838,15 @@ function renderUitleg(){
     speel=setTimeout(tik,1200);renderUitleg();};
 }
 function stopSpeel(){clearTimeout(speel);speel=null;}
+document.addEventListener('click',e=>{if(speel&&e.target.closest('.uh-knop')){stopSpeel();$('#wspeel').textContent='▶ Speel alles af';}});   // lezen gaat voor afspelen
 document.addEventListener('keydown',e=>{if(TAB!=='uitleg'||e.target.closest('input,select,textarea'))return;
   if(e.key==='ArrowRight'&&!$('#wvol').disabled)$('#wvol').click();if(e.key==='ArrowLeft'&&!$('#wvor').disabled)$('#wvor').click();});
 document.addEventListener('visibilitychange',()=>{if(document.hidden&&speel){stopSpeel();if(TAB==='uitleg')renderUitleg();}});
 $('#niv').addEventListener('change',()=>{VBQ=null;});
 
 globalThis.formulerekenenTest={vrijPlan:()=>VR&&VR.P&&{t:VR.P.taken[VR.P.i]},vrij:()=>VR&&VR.q,vrijStap:()=>VR&&(VR.klaar?5:VR.stap),vraag:()=>Q&&Q.q,stap:()=>Q&&stapNu(),hulp:()=>R&&R.support};
-render();
+const vandaan=UitlegHulp.hervat(),terugBij=walkStappen(voorbeeldVraag()).findIndex(x=>x.id===vandaan);   // terug van een ander lab
+if(terugBij>=0){W=terugBij;kiesTab('uitleg');}else render();
 </script>
 <script src="../../terug.js" defer></script>
 </body>

@@ -1,7 +1,10 @@
 // Lab "aller en faire". Eigen zinnen (geschreven voor Oefenlab, 2026). Notatie: zie gedeeld/taallab.js.
 const A = 'vais,vas,va,allons,allez,vont', F = 'fais,fait,faisons,faites,font';
 const metOpties = z => `${z}|${z.includes('(aller)') ? A : F}`;
+import HULP from './hulp/aller-faire.js';
+
 export default {
+  hulp: HULP,
   titel: 'aller en faire',
   regels: {
     je: 'Bij <b>je</b>: je <b>vais</b> (aller) en je <b>fais</b> (faire).', tu: 'Bij <b>tu</b>: tu <b>vas</b> (aller) en tu <b>fais</b> (faire).',
@@ -14,10 +17,10 @@ export default {
     stappen: ['Welk werkwoord is het: <i>aller</i> (gaan) of <i>faire</i> (doen, maken)?', 'Zoek het onderwerp van de zin.', 'Kies de vorm uit de tabel.'],
     letop: ['<i>Aller</i> eindigt op -er, maar is toch onregelmatig. Alleen <i lang="fr">nous allons</i> en <i lang="fr">vous allez</i> lijken op het hele werkwoord.', '<i lang="fr">Vous <b>faites</b></i>: niet <i>faisez</i>.', '<i>Faire</i> gebruik je ook voor sport en het weer: <i lang="fr">je fais du vélo, il fait beau</i>.'],
     voorbeelden: [
-      { zin: 'Je [vais] à l\'école.', tekst: '<i>Aller</i> bij <b>je</b>: <b>vais</b>.' },
-      { zin: 'Elle [fait] la cuisine.', tekst: '<i>Faire</i> bij <b>elle</b>: <b>fait</b>.' },
-      { zin: 'Nous [allons] en France.', tekst: '<i>Aller</i> bij <b>nous</b>: <b>allons</b>.' },
-      { zin: 'Ils [font] du sport.', tekst: '<i>Faire</i> bij <b>ils</b>: <b>font</b>.' }
+      { id: 'vb-vais', zin: 'Je [vais] à l\'école.', tekst: '<i>Aller</i> bij <b>je</b>: <b>vais</b>.' },
+      { id: 'vb-fait', zin: 'Elle [fait] la cuisine.', tekst: '<i>Faire</i> bij <b>elle</b>: <b>fait</b>.' },
+      { id: 'vb-allons', zin: 'Nous [allons] en France.', tekst: '<i>Aller</i> bij <b>nous</b>: <b>allons</b>.' },
+      { id: 'vb-font', zin: 'Ils [font] du sport.', tekst: '<i>Faire</i> bij <b>ils</b>: <b>font</b>.' }
     ]
   },
   stappen: [

@@ -1,5 +1,8 @@
 // Lab "Wat vertalen". Eigen zinnen (geschreven voor Oefenlab, 2026). Notatie: zie gedeeld/taallab.js.
+import HULP from './hulp/wat-vertalen.js';
+
 export default {
+  hulp: HULP,
   titel: 'Wat vertalen: que, quoi, quel',
   regels: {
     ond: '<i>Wat</i> is het <b>onderwerp</b>, er komt meteen een werkwoord achter: <b>qu\'est-ce qui</b>.',
@@ -14,9 +17,9 @@ export default {
     stappen: ['Staat er een <b>voorzetsel</b> voor? Of staat <i>wat</i> achter het werkwoord? Dan <b>quoi</b>.', 'Staat er <b>est</b> of <b>sont</b> + een zelfstandig naamwoord achter, of meteen een zelfstandig naamwoord? Dan <b>quel(le)(s)</b>.', 'Staat het werkwoord vóór het onderwerp (<i lang="fr">fais-tu</i>)? <b>Que</b>. Anders: meteen een <b>werkwoord</b> erachter is <b>qu\'est-ce qui</b>, eerst een <b>onderwerp</b> is <b>qu\'est-ce que</b>.'],
     letop: ['<i lang="fr">Qu\'est-ce qu<b>i</b></i>: de laatste <b>i</b> hoort bij het onderwerp. <i lang="fr">Qu\'est-ce qu<b>e</b></i>: de laatste <b>e</b> hoort bij het lijdend voorwerp.', '<i lang="fr">Quel</i> past zich aan: <i lang="fr">quel jour, quel<b>le</b> heure, quel<b>s</b> films, quel<b>les</b> villes</i>.', '<i lang="fr">Tu fais quoi?</i> is spreektaal. Schrijf liever <i lang="fr">Que fais-tu?</i> of <i lang="fr">Qu\'est-ce que tu fais?</i>', '<b>Wie</b> is altijd <b>qui</b>.'],
     voorbeelden: [
-      { zin: '[Qu\'est-ce] [qui] fait ce bruit?', tekst: '<i>Wat</i> maakt het geluid: onderwerp. Er volgt meteen een werkwoord.' },
-      { zin: '[Qu\'est-ce] [que] vous mangez?', tekst: '<i>Wat</i> eten jullie: lijdend voorwerp. Er volgt eerst een onderwerp.' },
-      { zin: '[Quelle] est ton adresse?', tekst: '<i>Adresse</i> is vrouwelijk: <b>quelle</b>.' }
+      { id: 'vb-qu-est-ce', zin: '[Qu\'est-ce] [qui] fait ce bruit?', tekst: '<i>Wat</i> maakt het geluid: onderwerp. Er volgt meteen een werkwoord.' },
+      { id: 'vb-qu-est-ce-2', zin: '[Qu\'est-ce] [que] vous mangez?', tekst: '<i>Wat</i> eten jullie: lijdend voorwerp. Er volgt eerst een onderwerp.' },
+      { id: 'vb-quelle', zin: '[Quelle] est ton adresse?', tekst: '<i>Adresse</i> is vrouwelijk: <b>quelle</b>.' }
     ]
   },
   stappen: [

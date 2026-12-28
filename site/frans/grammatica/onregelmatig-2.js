@@ -1,6 +1,9 @@
 // Lab "Onregelmatig 2: mettre, dire, ouvrir …". Eigen zinnen (geschreven voor Oefenlab, 2026). Notatie: zie gedeeld/taallab.js.
 const metOpties = z => { const V = { 'mettre': 'mets mets met mettons mettez mettent', 'dire': 'dis dis dit disons dites disent', 'ouvrir': 'ouvre ouvres ouvre ouvrons ouvrez ouvrent', 'offrir': 'offre offres offre offrons offrez offrent', 'connaître': 'connais connais connaît connaissons connaissez connaissent', 'croire': 'crois crois croit croyons croyez croient', 'vivre': 'vis vis vit vivons vivez vivent', 'servir': 'sers sers sert servons servez servent' }, v = z.match(/\((.+?)\)/)[1], a = z.split('|')[1], f = V[v].split(' '), rij = [...new Set([a, ...(f.indexOf(a) < 3 ? [f[0], f[2], f[5], f[1]] : [f[3], f[4], f[5]])])].slice(0, 3); return `${z}|${rij.sort().join(',')}`; };
+import HULP from './hulp/onregelmatig-2.js';
+
 export default {
+  hulp: HULP,
   titel: 'Onregelmatig 2: mettre, dire, ouvrir …',
   regels: {
     'mettre': '<b>Mettre</b> (zetten, leggen, aantrekken): <i lang="fr">je mets, tu mets, il met, nous mettons, vous mettez, ils mettent</i>.',
@@ -18,9 +21,9 @@ export default {
     stappen: ['Kijk welk werkwoord je nodig hebt.', 'Zoek het onderwerp: <b>je, tu, il, nous, vous</b> of <b>ils</b>.', 'Kies de vorm uit de tabel. Leer per werkwoord eerst <b>je, nous</b> en <b>ils</b>: die drie vormen verschillen het meest.'],
     letop: ['Bij dire is de vous-vorm bijzonder: <i lang="fr">vous <b>dites</b></i>.', '<i lang="fr">Ouvrir</i> en <i lang="fr">offrir</i> krijgen de uitgangen van -er: <i lang="fr">j\'ouvre, tu ouvres</i>.', '<i lang="fr">Connaître</i> = een persoon, plaats of ding kennen: <i lang="fr">je connais ce film</i>. <i lang="fr">Savoir</i> = weten of iets kunnen.', '<i lang="fr">Il connaît</i> schrijf je met een dakje. Zonder dakje mag ook, volgens de nieuwe spelling.', 'Net zo als servir: <i lang="fr">dormir</i> (je dors), <i lang="fr">partir</i> (je pars), <i lang="fr">sortir</i> (je sors), <i lang="fr">sentir</i> (je sens).'],
     voorbeelden: [
-      { zin: 'Vous [dites] la vérité.', tekst: '<i>Dire</i>: bij <i>vous</i> hoort <b>dites</b>.' },
-      { zin: '[J\'ouvre] la porte.', tekst: '<i>Ouvrir</i> krijgt de uitgang van een werkwoord op -er.' },
-      { zin: 'Nous [croyons] cette histoire.', tekst: '<i>Croire</i>: bij <i>nous</i> en <i>vous</i> komt er een <b>y</b>.' }
+      { id: 'vb-dites', zin: 'Vous [dites] la vérité.', tekst: '<i>Dire</i>: bij <i>vous</i> hoort <b>dites</b>.' },
+      { id: 'vb-j-ouvre', zin: '[J\'ouvre] la porte.', tekst: '<i>Ouvrir</i> krijgt de uitgang van een werkwoord op -er.' },
+      { id: 'vb-croyons', zin: 'Nous [croyons] cette histoire.', tekst: '<i>Croire</i>: bij <i>nous</i> en <i>vous</i> komt er een <b>y</b>.' }
     ]
   },
   stappen: [
