@@ -5447,6 +5447,29 @@
     "bewijsbestanden": []
   },
   {
+    "id": "hulpknoppen-wiskunde-ronde-16",
+    "publicatiedatum": null,
+    "titel": "Hulpknoppen in vijf wiskundelabs",
+    "omschrijving": "In Kwadratische vergelijkingen, Meetkundig construeren, Gelijkvormigheid, Periodieke functies en machten en Sinus, cosinus, tangens staat onder lastige uitlegstappen nu de knop Ik snap het nog niet. Je krijgt dan hetzelfde idee met een ander voorbeeld en een animatie, zoals een vierkant dat je aanvult, een hoek die je dubbelvouwt of een reuzenrad dat een grafiek tekent.",
+    "vak": "wiskunde",
+    "lab": null,
+    "onderdeel": "Uitleg in vijf labs",
+    "url": null,
+    "type": "verbeterd",
+    "prs": [
+      2628
+    ],
+    "status": "concept",
+    "publicatiebewijs": null,
+    "bewijsbestanden": [
+      "wiskunde/kwadratische-vergelijkingen/uitleghulp.js",
+      "wiskunde/construeren/uitleghulp.js",
+      "wiskunde/gelijkvormigheidslab.html",
+      "wiskunde/verbandenlab.html",
+      "wiskunde/goniometrielab.html"
+    ]
+  },
+  {
     "id": "aardrijkskunde-onderzoeken",
     "publicatiedatum": "2026-12-13",
     "titel": "Negen aardrijkskundeproeven",
@@ -14110,6 +14133,26 @@
     "bewijsbestanden": [
       "natuurkunde/hulpbouw.js",
       "natuurkunde/elektriciteitsnetlab/uitleghulp.js"
+    ]
+  },
+  {
+    "id": "hulpknoppen-natuurkunde-ronde-17",
+    "publicatiedatum": null,
+    "titel": "Hulpknoppen met animaties in zes natuurkundelabs",
+    "omschrijving": "In Lenzen, Radioactief verval, Kernsplijting en kernfusie, Schaal van het universum, Sterren en planeten en Gassen en druk staat onder de uitlegstappen nu de knop Ik snap het nog niet. Je ziet dan een animatie met een ander voorbeeld, zoals popcorn, een fietspomp of een voetbal als zon.",
+    "vak": "natuurkunde",
+    "lab": null,
+    "onderdeel": "Hulpknoppen in de uitleg",
+    "url": null,
+    "type": "verbeterd",
+    "prs": [
+      2632
+    ],
+    "status": "concept",
+    "publicatiebewijs": null,
+    "bewijsbestanden": [
+      "natuurkunde/lenzenlab/uitleghulp.js",
+      "natuurkunde/gaslab-hulpbeelden.js"
     ]
   },
   {
