@@ -86,3 +86,10 @@ th,td {padding:5px 6px;border-bottom:1px solid var(--ol-line);text-align:left}
   body[data-mode=oefen] .caption {order:-3}
   body[data-mode=oefen] .measurements {order:-2;background:#fff;border:1px solid var(--ol-line);border-radius:8px}
 }
+
+.praktijkfoto { margin-top: 14px; }
+.praktijkfoto h3 { margin: 0 0 8px; }
+.praktijkfoto figure { margin: 0; }
+.praktijkfoto img { display: block; width: 100%; height: auto; max-height: 26rem; object-fit: contain; background: #e8ebea; border-radius: 8px; }
+.praktijkfoto figcaption { margin-top: 8px; max-width: 68ch; }
+.praktijkfoto small { display: block; margin-top: 4px; }

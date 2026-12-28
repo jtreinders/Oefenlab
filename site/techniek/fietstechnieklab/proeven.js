@@ -101,7 +101,7 @@ export function cadence(p) {
 }
 
 const ref = {
-  cadans: ['Ettema en Lorås · Efficiency in cycling: a review', 'https://doi.org/10.1007/s00421-009-1008-7'],
+  cadans: ['Leirdal en Ettema · The relationship between cadence, pedalling technique and gross efficiency in cycling', 'https://pmc.ncbi.nlm.nih.gov/articles/PMC3218268/'],
   park: ['Park Tool · Achterderailleur afstellen', 'https://www.parktool.com/en-us/blog/repair-help/rear-derailleur-adjustment'],
   chain: ['Spicer e.a. · Efficiency of bicycle chain drives', 'https://doi.org/10.1115/1.1412848'],
   shimano: ['Shimano · Technische documentatie', 'https://si.shimano.com/'],

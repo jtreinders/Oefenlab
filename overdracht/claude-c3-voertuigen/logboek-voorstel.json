@@ -1,0 +1,87 @@
+[
+  {
+    "id": "voertuigen-auto-c3",
+    "publicatiedatum": null,
+    "titel": "Remmen met gewicht op de voorwielen",
+    "omschrijving": "Bekijk hoe het gewicht bij remmen en in de bocht verschuift. Klik in de tekening op een onderdeel voor uitleg.",
+    "vak": "techniek",
+    "lab": null,
+    "onderdeel": null,
+    "url": "techniek/autotechnieklab/",
+    "type": "verbeterd",
+    "prs": [],
+    "status": "concept",
+    "publicatiebewijs": null,
+    "bewijsbestanden": [
+      "techniek/autotechnieklab/index.html"
+    ]
+  },
+  {
+    "id": "voertuigen-fiets-c3",
+    "publicatiedatum": null,
+    "titel": "Licht of zwaar trappen?",
+    "omschrijving": "Kies een verzet en zie hoe snel en hoe hard je moet trappen. Klik in de tekening op een onderdeel voor uitleg.",
+    "vak": "techniek",
+    "lab": null,
+    "onderdeel": null,
+    "url": "techniek/fietstechnieklab/",
+    "type": "verbeterd",
+    "prs": [],
+    "status": "concept",
+    "publicatiebewijs": null,
+    "bewijsbestanden": [
+      "techniek/fietstechnieklab/index.html"
+    ]
+  },
+  {
+    "id": "voertuigen-trein-c3",
+    "publicatiedatum": null,
+    "titel": "Waarom een trein zo ver doorrijdt",
+    "omschrijving": "Vergelijk de remweg van een trein op droog, nat en glad spoor met die van een auto.",
+    "vak": "techniek",
+    "lab": null,
+    "onderdeel": null,
+    "url": "techniek/spoorwegtechnieklab/",
+    "type": "verbeterd",
+    "prs": [],
+    "status": "concept",
+    "publicatiebewijs": null,
+    "bewijsbestanden": [
+      "techniek/spoorwegtechnieklab/index.html"
+    ]
+  },
+  {
+    "id": "voertuigen-schip-c3",
+    "publicatiedatum": null,
+    "titel": "Kijk onder water naar het roer",
+    "omschrijving": "Draai het roer en zie hoe het water het hek van het schip opzij duwt. Ontdek waarom te veel roer slechter werkt.",
+    "vak": "techniek",
+    "lab": null,
+    "onderdeel": null,
+    "url": "techniek/scheepvaarttechnieklab/",
+    "type": "verbeterd",
+    "prs": [],
+    "status": "concept",
+    "publicatiebewijs": null,
+    "bewijsbestanden": [
+      "techniek/scheepvaarttechnieklab/index.html"
+    ]
+  },
+  {
+    "id": "voertuigen-vliegtuig-c3",
+    "publicatiedatum": null,
+    "titel": "Welke krachten werken tijdens een vlucht?",
+    "omschrijving": "Volg een vliegtuig van start tot landing en vergelijk lift, gewicht, stuwkracht en weerstand.",
+    "vak": "techniek",
+    "lab": null,
+    "onderdeel": null,
+    "url": "techniek/luchtvaarttechnieklab/",
+    "type": "verbeterd",
+    "prs": [],
+    "status": "concept",
+    "publicatiebewijs": null,
+    "bewijsbestanden": [
+      "techniek/luchtvaarttechnieklab/index.html"
+    ]
+  }
+]
