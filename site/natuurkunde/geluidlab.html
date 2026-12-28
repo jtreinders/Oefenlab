@@ -570,6 +570,10 @@ function decibel(c,w,h,t,p){
   c.fillStyle='#fbe5e4';c.fillRect(L,Y(150),26,Y(80)-Y(150));
   c.fillStyle='#e3f0dd';c.fillRect(L,Y(80),26,Y(0)-Y(80));
   c.strokeStyle=KL.ink;c.lineWidth=1.5;c.strokeRect(L,top,26,bot-top);
+  if(p.bronnen){                                   // geluidsgolven vanaf de zangers; meer bronnen geeft grotere drukverschillen
+    const rijen=Math.ceil(Math.min(p.bronnen,32)/8),gx=w-8-Math.min(p.bronnen,8)*8,gy=bot-rijen*8-4;c.save();c.beginPath();c.rect(L+30,0,w,h);c.clip();
+    for(let k=0;k<7;k++){const r=24+((k+t*.9)%7)*30;c.beginPath();c.arc(gx,gy,r,Math.PI*.95,Math.PI*1.75);c.strokeStyle='#e7a37f';c.globalAlpha=Math.max(0,.55*(1-r/240));c.lineWidth=1.5+Math.log2(p.bronnen)*.9;c.stroke();}
+    c.restore();}
   for(let d=0;d<=150;d+=10){const y=Y(d);c.beginPath();c.moveTo(L-6,y);c.lineTo(L,y);c.stroke();if(d%20===0)tekst(c,String(d),L-10,y+5,{px:12,al:'right',kl:KL.soft});}
   tekst(c,'dB',L+13,top-6,{px:12,w:700,al:'center'});
   const tx=L+40,maxw=w-tx-8;
@@ -584,8 +588,9 @@ function decibel(c,w,h,t,p){
     tekst(c,p.niveauTekst||`${nl(p.niveau,0)} dB`,bx+bw/2,by+22,{px:16,w:700,al:'center',kl:KL.vak});}
   }
   if(p.bronnen){
-    const n=Math.min(p.bronnen,32),kol=8,r=6,bx=w-8-kol*16,by=bot-Math.ceil(n/kol)*16-4;
-    for(let i=0;i<n;i++){const x=bx+(i%kol)*16+8,y=by+Math.floor(i/kol)*16+8;c.beginPath();c.arc(x,y,r,0,2*Math.PI);c.fillStyle='#e7a37f';c.fill();c.strokeStyle=KL.ink;c.lineWidth=1;c.stroke();}
+    const n=Math.min(p.bronnen,32),kol=8,r=6,bx=w-8-Math.min(n,kol)*16,by=bot-Math.ceil(n/kol)*16-4;
+    for(let i=0;i<n;i++){const x=bx+(i%kol)*16+8,y=by+Math.floor(i/kol)*16+8;c.beginPath();c.arc(x,y,r,0,2*Math.PI);c.fillStyle='#e7a37f';c.fill();c.strokeStyle=KL.ink;c.lineWidth=1;c.stroke();
+      c.beginPath();c.ellipse(x,y+1.5,2,1+1.4*Math.abs(Math.sin(t*4+i*1.7)),0,0,2*Math.PI);c.fillStyle=KL.ink;c.fill();}   // zingende mond
     tekst(c,`${p.bronnen} ${p.bronnen===1?'bron':'bronnen'}`,w-8,by-6,{px:12,w:700,al:'right'});
   }
 }

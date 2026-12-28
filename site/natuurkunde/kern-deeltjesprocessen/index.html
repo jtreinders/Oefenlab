@@ -488,6 +488,10 @@ function tekenFeynman() {
     const lab = id === 'd' || id === 'u' ? id + '-quark' : M.sym(id), [lx, ly] = z[1] >= 0.98 ? [x2, y2 - 10] : a[1] <= 0.02 ? [x1, y1 + 20] : [(x1 + x2) / 2 + 10, (y1 + y2) / 2 - 8];
     tekst(lab, lx, ly, { uitlijn: 'center', grootte: 14, kleur: golf ? (id === 'W-' ? K.paars : '#b45309') : K.ink, achter: true });
   });
+  // de tijd schuift omhoog: op elk moment zie je welke deeltjes er zijn
+  if (!RM) { const v = Math.min(1, (S.tijd || 0) % 6 / 5), y = b.y + b.h - v * b.h; lijn([[24, y], [b.x + b.w + 20, y]], K.vak, 1.4, [5, 4]);
+    f.lijnen.forEach(([id, a, z]) => { const [p, q] = a[1] <= z[1] ? [a, z] : [z, a]; if (q[1] === p[1] ? Math.abs(v - p[1]) > 0.02 : v < p[1] || v > q[1]) return;
+      const s = q[1] === p[1] ? (v - p[1] + 0.02) / 0.04 : (v - p[1]) / (q[1] - p[1]), [x] = P([p[0] + s * (q[0] - p[0]), v]); bol(x, y, 6, id === 'W-' ? K.paars : id === 'g' ? '#f59e0b' : K.vak, K.ink); }); }
   knopen.forEach(k => { const [u_, v] = k.split(',').map(Number); bol(...P([u_, v]), 4.5, K.ink); });
   tekst(f.n, W / 2, 22, { uitlijn: 'center', grootte: 15, kleur: K.vak });
   if (!(S.verberg && S.stil)) tekst(`${f.proces} · ${f.kracht}`, W / 2, H - 18, { uitlijn: 'center', grootte: 13 });

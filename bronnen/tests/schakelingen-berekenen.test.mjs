@@ -50,3 +50,9 @@ test('bolletjes blijven op de draad: elk stukje route loopt recht', async () => 
     for (const t of [0, .7, 3.1]) for (const [, x, y] of B.los(t).matchAll(/cx="([\d.]+)" cy="([\d.]+)"/g)) assert.ok(seg.some(([p, q]) => +x >= Math.min(p[0], q[0]) - 1 && +x <= Math.max(p[0], q[0]) + 1 && +y >= Math.min(p[1], q[1]) - 1 && +y <= Math.max(p[1], q[1]) + 1), `bolletje naast de draad: ${x},${y}`);
   }
 });
+test('draad: elektronen trager in een langere draad en in een metaal met grotere ρ, dikte telt niet', async () => {
+  const {teken, driftsnelheid: v} = await import('../../site/natuurkunde/schakelingen-berekenen/beeld.js');
+  assert.ok(v('koper', 10) > v('koper', 25) && v('koper', 25) > v('ijzer', 25) && v('ijzer', 25) > v('constantaan', 25));
+  const tel = A => { const B = teken({scene: 'draad', stof: 'koper', l: 25, A, vrij: true}, 'gt'); assert.ok(!/NaN/.test(B.los(0) + B.los(7.3))); return (B.los(1).split('<clipPath')[0].match(/<circle/g) || []).length; };
+  assert.ok(tel(2.5) > tel(.5));   // dikker: meer elektronen naast elkaar
+});

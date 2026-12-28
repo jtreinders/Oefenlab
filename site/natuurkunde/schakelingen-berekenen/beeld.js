@@ -48,6 +48,8 @@ function schema(B, nv) {
 
 /* ---------- draad ---------- */
 const METAAL = {koper: '#d98c5f', aluminium: '#cfd6de', ijzer: '#9aa5b1', nikkel: '#bdb79f', constantaan: '#d9c08a'};
+/** Hoe snel de elektronen opschuiven bij dezelfde spanning: v evenredig met 1/(ρ·l). Getekend als wortel daarvan, anders is het verschil te groot voor het scherm. */
+export const driftsnelheid = (stof, l) => Math.min(70, Math.max(3, 26 * Math.sqrt(.017 * 25 / (STOFFEN[stof] * l))));
 function draad(B, nv) {
   const weg = n => B.open && (B.weg || []).includes(n), l = weg('l') ? 25 : B.l, A = weg('A') ? 1 : B.A, br = 40 + 330 * Math.min(1, l / 50), h = Math.max(4, 34 * Math.sqrt(A / 2.5)), x = 240 - br / 2, c = METAAL[B.stof], r = h * 1.25;
   const vast = tx(240, 34, `draad van ${B.stof}`, 'middle', 17)
@@ -55,7 +57,16 @@ function draad(B, nv) {
     + `<path d="M${f(x)} 128h${f(br)}M${f(x)} 121v14M${f(x + br)} 121v14" stroke="${INKT}" stroke-width="1.6"/>` + tx(240, 152, weg('l') ? 'l = ?' : `l = ${k(B.l)} m`)
     + `<circle cx="100" cy="232" r="${f(r)}" fill="${c}" stroke="${INKT}" stroke-width="2"/>` + tx(100, 298, weg('A') ? 'A = ?' : `A = ${k(B.A)} mm²`) + tx(100, 318, 'doorsnede', 'middle', 16)
     + tx(200, 218, `ρ = ${rhoTekst(B.stof, nv)}`, 'start') + tx(200, 252, weg('R') ? 'R = ?' : B.open && weg('l') ? '' : `R = ${k(Rdraad(STOFFEN[B.stof], B.l, B.A))} Ω`, 'start', 20);
-  return {vast, label: `Draad van ${B.stof}${weg('l') ? '' : `, ${k(B.l)} meter lang`}${weg('A') ? '' : `, doorsnede ${k(B.A)} vierkante millimeter`}.`, legenda: []};
+  // elektronen in de draad: een dikkere draad heeft er meer naast elkaar; in het vergrootglas botsen ze tegen de trillende atomen
+  const v = B.open ? 20 : driftsnelheid(B.stof, B.l), rij = Math.max(1, Math.floor(h / 9)), eb = Math.min(3.2, h * .32), X = 418, Y = 232, RR = 52, id = `dr${f(X)}`;
+  const bol = (cx, cy, r) => `<circle cx="${f(cx)}" cy="${f(cy)}" r="${f(r)}" fill="#1d4fd8" stroke="#fff" stroke-width=".8"/>`;
+  const los = t => { let u = '';
+    for (let j = 0; j < rij; j++) for (let s = (t * v + j * 9) % 22; s < br - 4; s += 22) u += bol(x + br - 2 - s, 95 + (j - (rij - 1) / 2) * h / rij, eb);
+    u += `<clipPath id="${id}"><circle cx="${X}" cy="${Y}" r="${RR}"/></clipPath><circle cx="${X}" cy="${Y}" r="${RR}" fill="#fbf4ee"/><g clip-path="url(#${id})">`;
+    for (let i = -2; i <= 2; i++) for (let j = -2; j <= 2; j++) u += `<circle cx="${f(X + i * 28 + (j % 2 ? 14 : 0) + 1.3 * Math.sin(t * 9 + i * 2 + j))}" cy="${f(Y + j * 25 + 1.3 * Math.cos(t * 8 + i + j * 3))}" r="8" fill="${c}" stroke="${INKT}" stroke-width="1"/>`;
+    for (let q = 0; q < 4; q++) { const s = (t * v * 1.6 + q * 37) % 148, z = Math.abs((s / 14) % 2 - 1) * 2 - 1; u += bol(X + 74 - s, Y - 37 + q * 25 + z * 5, 4); }   // zigzag: botsen en weer verder
+    return u + `</g><circle cx="${X}" cy="${Y}" r="${RR}" fill="none" stroke="${INKT}" stroke-width="2.5"/>` + tx(X, 304, 'in het metaal', 'middle', 16); };
+  return {vast, los, label: `Draad van ${B.stof}${weg('l') ? '' : `, ${k(B.l)} meter lang`}${weg('A') ? '' : `, doorsnede ${k(B.A)} vierkante millimeter`}. Elektronen schuiven door het metaal en botsen tegen de atomen.`, legenda: [['#1d4fd8', B.open ? 'elektron' : 'elektron: sneller = meer stroom bij dezelfde spanning'], [c, 'metaalatoom']]};
 }
 
 /* ---------- batterij (capaciteit) ---------- */
