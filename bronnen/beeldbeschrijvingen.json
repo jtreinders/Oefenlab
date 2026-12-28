@@ -266,5 +266,12 @@
     "Een parallellogram in een rechthoek: de oppervlakte is de determinant",
     "Twee lijnen die snijden, evenwijdig lopen of samenvallen, met hun determinant",
     "Een blok van drie bij vier getallen waarin stap voor stap nullen verschijnen"
+  ],
+  "wiskunde/kegelsneden.html": [
+    "Een dubbele kegel die door een schuin vlak wordt gesneden; de rand van de snede is een ellips",
+    "Twee spelden en een touwtje: een potlood tekent een ellips en de som van de afstanden blijft gelijk",
+    "Een schotelantenne waarin evenwijdige signalen naar het brandpunt kaatsen",
+    "Een hyperbool met een rechthoek en twee diagonalen als asymptoten",
+    "Een punt dat rond een ellips loopt met een hoek t"
   ]
 }
