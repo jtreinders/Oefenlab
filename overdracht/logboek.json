@@ -14686,5 +14686,29 @@
       "techniek/elektrische-voertuigenlab/index.html",
       "techniek/procesindustrielab/index.html"
     ]
+  },
+  {
+    "id": "hulpknoppen-techniek-varen-vliegen-regelen",
+    "publicatiedatum": null,
+    "titel": "Extra uitleg met animaties bij Schepen, Vliegtuig, Robotica en meer",
+    "omschrijving": "Snap je een stap nog niet? In Schepen, Vliegtuig en helikopter, Robotica, Regeltechniek, Storingzoeken en Sensoren leggen nieuwe knoppen het anders uit. Je ziet het in 114 korte animaties, van een feesttoeter tot een lekke fietsband.",
+    "vak": "techniek",
+    "lab": null,
+    "onderdeel": "Uitleg in zes labs",
+    "url": null,
+    "type": "verbeterd",
+    "prs": [
+      2644
+    ],
+    "status": "concept",
+    "publicatiebewijs": null,
+    "bewijsbestanden": [
+      "techniek/scheepvaarttechnieklab/index.html",
+      "techniek/luchtvaarttechnieklab/index.html",
+      "techniek/roboticalab/index.html",
+      "techniek/regeltechnieklab/index.html",
+      "techniek/storingsdiagnoselab/index.html",
+      "techniek/industriele-meettechniek/index.html"
+    ]
   }
 ]
