@@ -62,7 +62,7 @@ Het labsjabloon (`bronnen/lab-sjabloon/`) heeft de knoppen nog niet; dat staat i
 | Vlakke figuren (ronde 5) | Bron: `bronnen/vlakke-figuren/uitleghulp.js`, één bestand voor zeven pagina's; daarna `build_vf.py`. Onder een stuk uitlegtekst staat `<div data-hulp="vf-…">` (in `build_vf.py`), de stappen van de speler hebben een `id` in `vf1.js` t/m `vf4.js` |
 | Stelling van Pythagoras (ronde 5) | `hulp.js` in `bronnen/wiskundelab/labs/pythagoraslab/`, daarna `bouw.py`. Een lab dat de tekenhulp nodig heeft, zet `"scripts": ["uitlegbeeld.js"]` in `meta.json` |
 | Ruimtefiguren, Afronden en omrekenen, Imaginaire getallen (uitrol #2276, ronde 12) | `hulp.js` in `bronnen/wiskundelab/labs/<id>/`, daarna `bouw.py`. In `controle.mjs` één regel `wis('Naam', 'id')` |
-| Lijnen en stelsels, Parabolen, Ongelijkheden, Herleiden, Rekenen met letters, Groei (uitrol #2276, ronde 15) | Zelfde opzet als de regel hierboven. Grafieken tekenen met `site/wiskunde/uitlegrooster.js` (`"scripts": ["uitlegbeeld.js", "uitlegrooster.js"]` in `meta.json`) |
+| Lijnen en stelsels, Parabolen, Ongelijkheden, Herleiden, Rekenen met letters, Groei (ronde 15); Periodieke functies en machten, Gelijkvormigheid, Sinus, cosinus, tangens (ronde 16) (uitrol #2276) | Zelfde opzet als de regel hierboven. Grafieken tekenen met `site/wiskunde/uitlegrooster.js` (`"scripts": ["uitlegbeeld.js", "uitlegrooster.js"]` in `meta.json`) |
 | Procenten (ronde 12) | `site/wiskunde/procentenlab/uitleghulp.js`; de stappen staan in `VOORBEELDEN` in `index.html`. De ID's `kaart-…` horen bij twee vaste blokken onder de stappen |
 | Koershoekmeter (ronde 12) | `site/wiskunde/koershoekmeter-uitleghulp.js`; de stappen staan in `STEPS` in `koershoekmeter.html`, `koers-kaart` hoort bij de lijst eronder |
 | Vergelijkingen oplossen (ronde 12) | Bron: `bronnen/vergelijkingen/uitleghulp.js`, één bestand voor tien pagina's; daarna `build2.py`. Een stuk uitleg krijgt `H('id')` in `build2.py`, een stap van een voorbeeld een `hid` in `p1.js` t/m `pl.js`. De balansmethode zelf (`balansmethode.html`, in een iframe) heeft geen knoppen |
@@ -548,6 +548,13 @@ en bladert de leerling zelf door de beelden.
   - Rekenen met letters: `le-zakjes`, `le-vierkant`, `le-tegels`, `le-groepjes`, `le-strook`, `le-komma`.
   - Groei: `gr-honderd`, `gr-sneeuwbal`, `gr-tabel`, `gr-dubbel`, `gr-half`.
   - In een tekening is `<` een teken van svg: schrijf `&lt;` in tekst die je met `T(...)` tekent.
+- **Wiskunde havo/vwo, ronde 16 van #2276.** Test: `bronnen/tests/uitleghulp-ronde-16.test.mjs`.
+  - Periodieke functies en machten: `ve-rad`, `ve-as` en `ve-kwart` (één reuzenrad met de grafiek van de hoogte ernaast), `ve-sprong`, `ve-macht`, `ve-draai`,
+    `ve-even` en `ve-oneven` (zelfde bouwer: een horizontale lijn die de grafiek snijdt), `ve-terras`, `ve-parkeer`.
+  - Gelijkvormigheid: `ge-groei`, `ge-tabel`, `ge-schaar`, `ge-schuif` (F-hoeken) en `ge-z` (Z-hoeken), `ge-zandloper`, `ge-snavel`, `ge-tegels`, `ge-kubus`,
+    `ge-zwaar`, `ge-derde`.
+  - Sinus, cosinus, tangens: `go-kijk`, `go-wissel`, `go-45`, `go-vast`, `go-ladder` en `go-terug` (zelfde ladder van lengte 1), `go-toren` (schets, niet op schaal),
+    `go-vouw`, `go-balk`.
 - **Wiskunde onderbouw, ronde 12 van #2276.** Ook met `WisBeeld`. Test: `bronnen/tests/uitleghulp-ronde-12.test.mjs`.
   - **De echte koershoekmeter en geodriehoek** (wens JT 27-12-2026) staan als bouwsteen in `site/wiskunde/meetinstrumenten.js` (`WisMeet`). Gebruik ze als er in een
     animatie een hoek wordt gemeten. Laad het bestand na `uitlegbeeld.js`; voor de koershoekmeter ook `koershoekmeter-instrument.js`. Zet de uitkomst groot ernaast.
