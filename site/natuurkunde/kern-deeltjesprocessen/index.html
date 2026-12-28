@@ -92,6 +92,7 @@
 <script src="../../terug.js" defer></script>
 <script type="module">
 import * as M from './model.js';
+import { tekenKernOpbouw, tekenProces, kernOpbouw } from './procesbeeld.js';
 import '../../gedeeld/uitleghulp.js';
 import { HULP } from './uitleghulp.js';
 import { maakKernbeeld } from '../../gedeeld/kernbeeld.js';
@@ -414,6 +415,9 @@ function tekenCurve() {
   M.CURVE.forEach(([a, e_]) => bol(A.X(a), A.Y(e_), 2.4, K.blauw, K.blauw));
   const top = M.CURVE.reduce((m, x) => x[1] > m[1] ? x : m);
   tekst(`top: ${top[2]} (${fmt(top[1], 3)} MeV)`, A.X(top[0]) + 6, A.Y(top[1]) - 10, { grootte: 12, achter: true });
+  if (S.k && !S.verberg && !S.pijl) { const bb = M.bindingsenergie(S.k), t = S.tijd || 0, e_ = bb.perN * kernOpbouw(bb.Z, bb.A, t).f;   // de kern wordt opgebouwd, de stip stijgt mee
+    lijn([[A.X(bb.A), A.Y(0)], [A.X(bb.A), A.Y(e_)]], K.vak, 1.4, [4, 4]); if (e_ < bb.perN - 0.01) bol(A.X(bb.A), A.Y(e_), 6, K.vak);
+    tekenKernOpbouw(ctx, { x: A.X(28), y: A.Y(bb.perN < 5 ? 6.6 : 5.9), w: A.X(222) - A.X(28), h: A.Y(0.4) - A.Y(bb.perN < 5 ? 6.6 : 5.9) }, bb, t, { tekst, fmt, K }); if (e_ < bb.perN - 0.01) return; }
   if (S.k) { const bb = M.bindingsenergie(S.k), verb = S.verberg && S.stil; bol(A.X(bb.A), A.Y(bb.perN), 6, K.vak); tekst(verb ? `${S.k}: ?` : `${S.k}: ${fmt(bb.perN, 3)} MeV`, A.X(bb.A) + (bb.A > 180 ? -10 : 10), A.Y(bb.perN) + 22, { uitlijn: bb.A > 180 ? 'right' : 'left', grootte: 13, kleur: K.vak, achter: true }); }
   if (S.pijl === 'fusie' || S.pijl === 'beide') { pijl(A.X(2.5), A.Y(1.4), A.X(4), A.Y(6.9), K.rood, 'fusie', 2.5); }
   if (S.pijl === 'splijting' || S.pijl === 'beide') { pijl(A.X(236), A.Y(7.55), A.X(118), A.Y(8.45), K.rood, 'splijting', 2.5); }
@@ -422,20 +426,25 @@ function tekenCurve() {
 /* ---------- behoudswetten ---------- */
 function tekenBehoud() {
   const L = S.L, R = S.R.concat(S.mis ? ['?'] : []), alle = L.concat(['→'], R), verb = S.verberg && S.stil;
-  const kolW = Math.min(64, (W - 120) / (alle.length + 2)), x0 = 110, yv = 46;
+  const kolW = Math.min(64, (W - 120) / (alle.length + 2)), x0 = 110, yv = 46, rh = H < 360 ? 25 : 30;
   alle.forEach((id, i) => tekst(id === '→' ? '→' : id === '?' ? '?' : M.sym(id), x0 + kolW * (i + 0.5), yv, { uitlijn: 'center', grootte: 20, kleur: id === '?' ? K.vak : K.ink }));
   const rijen = S.tabel ? [['Q', 'lading'], ['B', 'baryongetal'], ['Le', 'L<sub>e</sub>'], ['Lm', 'L<sub>μ</sub>'], ['m', 'massa (MeV/c²)']] : [['Q', 'lading'], ['B', 'baryongetal'], ['Le', 'L<sub>e</sub>'], ['Lm', 'L<sub>μ</sub>']];
   const b = M.behoud(S.L, S.R, { kern: S.kern });
   rijen.forEach(([k, n], j) => {
-    const y = yv + 40 + j * 30; tekst(n, x0 - 8, y, { uitlijn: 'right', grootte: 13 });
+    const y = yv + 40 + j * rh; tekst(n, x0 - 8, y, { uitlijn: 'right', grootte: 13 });
     lijn([[x0 - 100, y + 9], [W - 10, y + 9]], '#e6ebf3', 1);
     alle.forEach((id, i) => { if (id === '→') return; const v = id === '?' ? '?' : k === 'm' ? fmt(M.deeltje(id).m, 4) : M.breuk(M.deeltje(id)[k]); tekst(v, x0 + kolW * (i + 0.5), y, { uitlijn: 'center', grootte: 14, vet: false, kleur: id === '?' ? K.vak : K.ink }); });
     if (k !== 'm' && !S.mis && !S.tabel) { const w = b.wetten.find(x => x.k === k); tekst(verb ? '?' : w.ok ? '✓' : '✗', x0 + kolW * (alle.length + 0.6), y, { grootte: 16, kleur: verb ? K.soft : w.ok ? K.groen : K.rood }); }
   });
   if (!S.mis && !S.tabel) {
-    const y = yv + 40 + rijen.length * 30 + 16;
-    [[b.energie, 'massa-energie'], [b.impuls, 'impuls']].forEach(([w, n], j) => { tekst(`${verb ? '?' : w.ok ? '✓' : '✗'} ${n}: ${verb ? '' : w.tekst}`, 14, y + j * 22, { grootte: 12, vet: false, kleur: verb ? K.soft : w.ok ? K.groen : K.rood }); });
-    if (!verb) tekst(b.ok ? 'Dit proces kan.' : `Dit proces kan niet: ${kaal(b.fout)} is niet behouden.`, W / 2, H - 18, { uitlijn: 'center', grootte: 15, kleur: b.ok ? K.groen : K.rood });
+    let y = yv + 40 + rijen.length * rh + 16; ctx.font = '12px "Atkinson Hyperlegible", sans-serif';
+    [[b.energie, 'massa-energie'], [b.impuls, 'impuls']].forEach(([w, n]) => {
+      const regels = ['']; for (const wd of `${verb ? '?' : w.ok ? '✓' : '✗'} ${n}: ${verb ? '' : w.tekst}`.split(' ')) { const r = `${regels.at(-1)} ${wd}`.trim(); if (ctx.measureText(r).width > W - 36 && regels.at(-1)) regels.push(wd); else regels[regels.length - 1] = r; }
+      regels.forEach((r, j) => { tekst(r, j ? 28 : 14, y, { grootte: 12, vet: false, kleur: verb ? K.soft : w.ok ? K.groen : K.rood }); ctx.font = '12px "Atkinson Hyperlegible", sans-serif'; y += j < regels.length - 1 ? 16 : 22; });
+    });
+    const yp = y - 8, hp = Math.min(190, H - 44 - yp);
+    if (!S.verberg && S.L.length && S.R.length && hp >= 90) tekenProces(ctx, { x: 14, y: yp, w: W - 28, h: hp }, { L: S.L, R: S.R, ok: b.ok }, RM ? 3.9 : S.tijd || 0, { tekst, K, sym: M.sym, massa: id => M.deeltje(id)?.m || 0 });
+    if (!verb) tekst(b.ok ? 'Dit proces kan.' : `${W < 460 ? 'Kan' : 'Dit proces kan'} niet: ${kaal(b.fout)} is niet behouden.`, W / 2, H - (H < 360 ? 10 : 18), { uitlijn: 'center', grootte: 15, kleur: b.ok ? K.groen : K.rood });
   }
 }
 /* ---------- quarks ---------- */
