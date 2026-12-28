@@ -2,7 +2,10 @@
 const P = { 'se lever': 'levé', 'se laver': 'lavé', 'se coucher': 'couché', 'se réveiller': 'réveillé', 'se reposer': 'reposé', 'se promener': 'promené', "s'amuser": 'amusé', "s'habiller": 'habillé', 'se blesser': 'blessé', 'se tromper': 'trompé', "s'endormir": 'endormi', 'se dépêcher': 'dépêché' };
 // Keuzes: hetzelfde deelwoord met een andere uitgang.
 const metOpties = z => { if (z.split('|')[3]) return z; const a = z.split('|')[1], b = P[z.match(/\((.+?)\)/)[1]], voor = a.slice(0, a.indexOf(b)), andere = a.endsWith('s') ? ['', 's', 'es'] : ['', 'e', 's']; return `${z}|${andere.map(u => voor + b + u).join(',')}`; };
+import HULP from './hulp/wederkerend-verleden.js';
+
 export default {
+  hulp: HULP,
   titel: 'Wederkerend: verleden tijd en ontkenning',
   regels: {
     m: 'Wederkerende werkwoorden krijgen <b>être</b>. Het onderwerp is <b>mannelijk enkelvoud</b>: geen extra letter: <i lang="fr">il s\'est lavé</i>.',
@@ -18,9 +21,9 @@ export default {
     stappen: ['Kies het voornaamwoord: <b>me, te, se, nous, vous, se</b>.', 'Kies de vorm van <b>être</b>: suis, es, est, sommes, êtes, sont.', 'Maak het voltooid deelwoord en pas het aan: vrouwelijk + <b>e</b>, meervoud + <b>s</b>.'],
     letop: ['Ontkenning: <i lang="fr">je <b>ne</b> me suis <b>pas</b> levé</i>. Alles met <i>me suis</i> blijft bij elkaar.', 'Staat er een lijdend voorwerp <b>achter</b>, dan past het deelwoord zich niet aan: <i lang="fr">elle s\'est lavé <b>les mains</b></i>.', 'Bij een heel werkwoord verandert het voornaamwoord mee: <i lang="fr">tu veux <b>te</b> reposer</i>.', 'In het Nederlands is het niet altijd wederkerend: <i lang="fr">se lever</i> = opstaan, <i lang="fr">s\'endormir</i> = in slaap vallen.'],
     voorbeelden: [
-      { zin: 'Elle [s\'est] [levée] à sept heures.', tekst: '<i>Elle</i> is vrouwelijk: <b>levée</b> met een extra e.' },
-      { zin: 'Ils ne [se] [sont] pas [amusés].', tekst: '<b>Ne</b> staat vóór <i>se</i>, <b>pas</b> achter <i>sont</i>.' },
-      { zin: 'Nous allons [nous] [reposer].', tekst: 'Heel werkwoord: <b>nous</b> staat ervoor en past bij het onderwerp.' }
+      { id: 'vb-s-est', zin: 'Elle [s\'est] [levée] à sept heures.', tekst: '<i>Elle</i> is vrouwelijk: <b>levée</b> met een extra e.' },
+      { id: 'vb-se', zin: 'Ils ne [se] [sont] pas [amusés].', tekst: '<b>Ne</b> staat vóór <i>se</i>, <b>pas</b> achter <i>sont</i>.' },
+      { id: 'vb-nous', zin: 'Nous allons [nous] [reposer].', tekst: 'Heel werkwoord: <b>nous</b> staat ervoor en past bij het onderwerp.' }
     ]
   },
   stappen: [

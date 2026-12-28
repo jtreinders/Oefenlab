@@ -41,10 +41,12 @@ test('kaartjes blijven op het vel', () => {
     for (const [, x, , b] of a.teken(i / (a.fasen - 1)).svg.matchAll(/data-soort="woord"[^>]*translate\(([\d.-]+) ([\d.-]+)\)"><rect x="-([\d.]+)"/g)) assert.ok(+x - b >= 0 && +x + +b <= 360, `${k} beeld ${i + 1}: kaartje buiten beeld`);
 });
 test('een hulptekst of animatie verklapt geen oefenzin', () => {
+  const mis = [];
   for (const { id, d } of LABS) {
     const tekst = ` ${teksten(d.hulp).map(([, , t]) => { const n = [...t.matchAll(/data-uh-anim="([^"]+)"/g)].map(m => m[1]).filter(k => A[k]); return kaal(t) + ' | ' + n.flatMap(k => Array.from({ length: A[k].fasen }, (_, i) => { const b = A[k].teken(i / (A[k].fasen - 1)); return kaal(b.tekst) + ' | ' + rijen(b.svg); })).join(' | '); }).join(' | ')} `;
-    for (const s of d.stappen) s.zinnen.forEach((z, i) => { const zin = kaal(zinTekst(maakItem(s, z, i), true)); if (zin.split(' ').length >= 3) assert.ok(!tekst.includes(` ${zin} `), `${id}: oefenzin '${zin}' staat in de hulp`); });
+    for (const s of d.stappen) s.zinnen.forEach((z, i) => { const zin = kaal(zinTekst(maakItem(s, z, i), true)); if (zin.split(' ').length >= 3 && tekst.includes(` ${zin} `)) mis.push(`${id}: ${zin}`); });
   }
+  assert.deepEqual(mis, [], 'oefenzinnen die in de hulp staan');
 });
 /* De woordkaartjes per rij, van links naar rechts, als zin. Vaste stukjes (een uitgang) horen aan het vorige kaartje. */
 function rijen(svg) {

@@ -1,7 +1,10 @@
 // Lab "Passé composé met être". Eigen zinnen (geschreven voor Oefenlab, 2026). Notatie: zie gedeeld/taallab.js.
 const P = { aller: 'allé', venir: 'venu', arriver: 'arrivé', partir: 'parti', entrer: 'entré', sortir: 'sorti', monter: 'monté', descendre: 'descendu', rester: 'resté', tomber: 'tombé', rentrer: 'rentré', retourner: 'retourné' };
 const metOpties = z => { const b = P[z.match(/\(([a-zé]+)\)/)[1]]; return `${z}|${b},${b}e,${b}s,${b}es`; };
+import HULP from './hulp/passe-compose-etre.js';
+
 export default {
+  hulp: HULP,
   titel: 'Passé composé met être',
   regels: {
     m: 'Het onderwerp is <b>mannelijk enkelvoud</b>: het voltooid deelwoord krijgt geen uitgang: <i lang="fr">il est allé</i>.',
@@ -15,9 +18,9 @@ export default {
     stappen: ['Hoort het werkwoord bij de être-groep (gaan, komen, vertrekken, blijven, vallen …)?', 'Kies de vorm van <i>être</i>: suis, es, est, sommes, êtes, sont.', 'Kijk naar het onderwerp: vrouwelijk + <b>e</b>, meervoud + <b>s</b>.'],
     letop: ['De extra -e en -s hoor je meestal niet. Je moet ze wel schrijven.', 'Een groep met jongens en meisjes samen is mannelijk meervoud: <i lang="fr">Paul et Marie sont arrivé<b>s</b></i>.', 'Bij avoir past het voltooid deelwoord zich niet aan het onderwerp aan: <i lang="fr">elle a mangé; elles ont mangé</i>. Staat het lijdend voorwerp vóór het werkwoord, dan kan het deelwoord wel een andere uitgang krijgen. Dat oefenen we hier niet.'],
     voorbeelden: [
-      { zin: 'Il [est] [allé] au cinéma.', tekst: '<i>Il</i> is mannelijk enkelvoud: <b>allé</b>.' },
-      { zin: 'Elle [est] [allée] au cinéma.', tekst: '<i>Elle</i> is vrouwelijk: met -e: <b>allée</b>.' },
-      { zin: 'Elles [sont] [arrivées] hier.', tekst: '<i>Elles</i> is vrouwelijk meervoud: met -es: <b>arrivées</b>.' }
+      { id: 'vb-est', zin: 'Il [est] [allé] au cinéma.', tekst: '<i>Il</i> is mannelijk enkelvoud: <b>allé</b>.' },
+      { id: 'vb-est-2', zin: 'Elle [est] [allée] au cinéma.', tekst: '<i>Elle</i> is vrouwelijk: met -e: <b>allée</b>.' },
+      { id: 'vb-sont', zin: 'Elles [sont] [arrivées] hier.', tekst: '<i>Elles</i> is vrouwelijk meervoud: met -es: <b>arrivées</b>.' }
     ]
   },
   stappen: [

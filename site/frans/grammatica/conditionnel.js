@@ -1,5 +1,8 @@
 // Lab "Conditionnel". Eigen zinnen (geschreven voor Oefenlab, 2026). Notatie: zie gedeeld/taallab.js.
+import HULP from './hulp/conditionnel.js';
+
 export default {
+  hulp: HULP,
   titel: 'Conditionnel',
   regels: {
     beleefd: '<b>Conditionnel</b>, want je vraagt of zegt iets <b>beleefd</b>: <i lang="fr">je voudrais un thé</i> = ik zou graag een thee willen.',
@@ -14,9 +17,9 @@ export default {
     stappen: ['Neem de stam van de <b>futur</b>: het hele werkwoord of een eigen stam (<i lang="fr">voudr-, ser-, aur-, pourr-, devr-</i>).', 'Zet de uitgang van de <b>imparfait</b> erachter: <b>-ais, -ais, -ait, -ions, -iez, -aient</b>.', 'Controleer: staat er een <b>r</b> vóór de uitgang?'],
     letop: ['Eén letter verschil: <i lang="fr">je ser<b>ai</b></i> = ik zal zijn, <i lang="fr">je ser<b>ais</b></i> = ik zou zijn.', 'Na <i lang="fr">si</i> (= als) zelf komt nooit de conditionnel: <i lang="fr">si j\'<b>avais</b> le temps, je viendr<b>ais</b></i>.', 'Vergelijk: <i lang="fr">si j\'<b>ai</b> le temps, je viendr<b>ai</b></i> = als ik tijd heb, kom ik.', 'Eigen stammen zijn dezelfde als bij de futur simple.'],
     voorbeelden: [
-      { zin: 'Je [voudrais] un café, s\'il vous plaît.', tekst: 'Beleefd vragen: stam <i>voudr-</i> + <b>-ais</b>.' },
-      { zin: 'Si j\'étais riche, je [voyagerais] beaucoup.', tekst: 'Na <i>si</i> staat <i>étais</i> (imparfait). Daarna de <b>conditionnel</b>.' },
-      { zin: 'Tu [devrais] dormir plus.', tekst: 'Een raad: stam <i>devr-</i> + <b>-ais</b>.' }
+      { id: 'vb-voudrais', zin: 'Je [voudrais] un café, s\'il vous plaît.', tekst: 'Beleefd vragen: stam <i>voudr-</i> + <b>-ais</b>.' },
+      { id: 'vb-voyagerais', zin: 'Si j\'étais riche, je [voyagerais] beaucoup.', tekst: 'Na <i>si</i> staat <i>étais</i> (imparfait). Daarna de <b>conditionnel</b>.' },
+      { id: 'vb-devrais', zin: 'Tu [devrais] dormir plus.', tekst: 'Een raad: stam <i>devr-</i> + <b>-ais</b>.' }
     ]
   },
   stappen: [

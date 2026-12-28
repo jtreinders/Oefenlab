@@ -1,5 +1,8 @@
 // Lab "Dativ". Eigen zinnen (geschreven voor Oefenlab, 2026). Notatie: zie gedeeld/taallab.js.
+import HULP from './hulp/dativ.js';
+
 export default {
+  hulp: HULP,
   titel: 'Dativ: dem, der, den',
   regels: {
     m: 'Derde naamval, <b>mannelijk</b>: <b>dem</b> of <b>einem</b>.',
@@ -13,9 +16,9 @@ export default {
     stappen: ['Zoek het werkwoord. Hoort er Dativ bij (helfen, danken, antworten, gehören, gefallen)? Of is er een meewerkend voorwerp?', 'Kijk naar het geslacht van het woord.', 'Mannelijk en onzijdig: <b>dem</b>. Vrouwelijk: <b>der</b>. Meervoud: <b>den</b>.'],
     letop: ['Pas op: <b>der</b> is in de Dativ <b>vrouwelijk</b>.', 'In het meervoud krijgt het zelfstandig naamwoord een -n: <i lang="de">die Kinder → den Kinder<b>n</b></i>.', 'Een paar mannelijke woorden krijgen ook in het <b>enkelvoud</b> een -n: <i lang="de">dem Junge<b>n</b>, dem Nachbar<b>n</b>, einem Kollege<b>n</b></i>. Dat zijn geen meervouden.', '<i>Geben</i> heeft twee voorwerpen: <i lang="de">Ich gebe <b>dem</b> Hund (Dativ) <b>das</b> Wasser (Akkusativ).</i>'],
     voorbeelden: [
-      { zin: 'Ich helfe [dem] Mann.', tekst: 'Na <i>helfen</i> komt Dativ. <i>Mann</i> is mannelijk: <b>dem</b>.' },
-      { zin: 'Wir danken [der] Lehrerin.', tekst: 'Na <i>danken</i> komt Dativ. <i>Lehrerin</i> is vrouwelijk: <b>der</b>.' },
-      { zin: 'Er antwortet [den] Schülern.', tekst: 'Meervoud: <b>den</b>, en het woord krijgt een -n: Schüler<b>n</b>.' }
+      { id: 'vb-dem', zin: 'Ich helfe [dem] Mann.', tekst: 'Na <i>helfen</i> komt Dativ. <i>Mann</i> is mannelijk: <b>dem</b>.' },
+      { id: 'vb-der', zin: 'Wir danken [der] Lehrerin.', tekst: 'Na <i>danken</i> komt Dativ. <i>Lehrerin</i> is vrouwelijk: <b>der</b>.' },
+      { id: 'vb-den', zin: 'Er antwortet [den] Schülern.', tekst: 'Meervoud: <b>den</b>, en het woord krijgt een -n: Schüler<b>n</b>.' }
     ]
   },
   stappen: [

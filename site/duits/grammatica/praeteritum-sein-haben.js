@@ -1,7 +1,10 @@
 // Lab "Präteritum van sein en haben". Eigen zinnen (geschreven voor Oefenlab, 2026). Notatie: zie gedeeld/taallab.js.
 const S = 'war,warst,waren,wart', H = 'hatte,hattest,hatten,hattet';
 const metOpties = z => `${z}|${z.includes('(sein)') ? S : H}`;
+import HULP from './hulp/praeteritum-sein-haben.js';
+
 export default {
+  hulp: HULP,
   titel: 'Präteritum: war en hatte',
   regels: {
     ich: 'Bij <b>ich</b>: ich <b>war</b> (sein) en ich <b>hatte</b> (haben).', du: 'Bij <b>du</b>: du <b>warst</b> (sein) en du <b>hattest</b> (haben).',
@@ -14,9 +17,9 @@ export default {
     stappen: ['Welk werkwoord is het: <i>sein</i> (zijn) of <i>haben</i> (hebben)?', 'Zoek het onderwerp van de zin.', 'Kies de vorm uit de tabel.'],
     letop: ['<i>Ich</i> en <i>er</i> hebben dezelfde vorm: <i lang="de">ich war, er war</i>.', '<i lang="de">Ihr wart</i> schrijf je met een t.', 'Net als in het Nederlands: <i>ik was ziek</i> = <i lang="de">ich war krank</i>.'],
     voorbeelden: [
-      { zin: 'Ich [war] gestern krank.', tekst: '<i>Sein</i> bij <b>ich</b>: <b>war</b>.' },
-      { zin: 'Du [hattest] recht.', tekst: '<i>Haben</i> bij <b>du</b>: <b>hattest</b>.' },
-      { zin: 'Wir [waren] im Kino.', tekst: '<i>Sein</i> bij <b>wir</b>: <b>waren</b>.' }
+      { id: 'vb-war', zin: 'Ich [war] gestern krank.', tekst: '<i>Sein</i> bij <b>ich</b>: <b>war</b>.' },
+      { id: 'vb-hattest', zin: 'Du [hattest] recht.', tekst: '<i>Haben</i> bij <b>du</b>: <b>hattest</b>.' },
+      { id: 'vb-waren', zin: 'Wir [waren] im Kino.', tekst: '<i>Sein</i> bij <b>wir</b>: <b>waren</b>.' }
     ]
   },
   stappen: [

@@ -1,7 +1,10 @@
 // Lab "Futur proche". Eigen zinnen (geschreven voor Oefenlab, 2026). Notatie: zie gedeeld/taallab.js.
 const A = 'vais,vas,va,allons,allez,vont';
 const R = (wie, vorm) => `Bij <b>${wie}</b>: <b>${vorm}</b> + het hele werkwoord.`;
+import HULP from './hulp/futur-proche.js';
+
 export default {
+  hulp: HULP,
   titel: 'Futur proche: aller + werkwoord',
   regels: { je: R('je', 'vais'), tu: R('tu', 'vas'), il: R('il, elle, on (of één persoon of ding)', 'va'), nous: R('nous', 'allons'), vous: R('vous', 'allez'), ils: R('ils, elles (of meer personen of dingen)', 'vont') },
   uitleg: {
@@ -10,9 +13,9 @@ export default {
     stappen: ['Zoek het onderwerp.', 'Kies de goede vorm van <i>aller</i>.', 'Zet het hele werkwoord erachter. Dat verandert niet.'],
     letop: ['Het tweede werkwoord blijft heel: <i lang="fr">je vais <b>manger</b></i>, niet <i>je vais mange</i>.', 'Ontkenning: <i>ne … pas</i> om de vorm van aller: <i lang="fr">je <b>ne</b> vais <b>pas</b> manger</i>.'],
     voorbeelden: [
-      { zin: 'Je [vais] [manger] une pizza.', tekst: 'Bij <b>je</b>: <b>vais</b>. Daarna het hele werkwoord <b>manger</b>. Vergelijk:<br><span lang="fr">Je <b>vais</b> à Paris.</span> — bestemming: Parijs; aller betekent gaan.<br><span lang="fr">Je <b>vais</b> visiter Paris.</span> — heel werkwoord: visiter; aller helpt de toekomst uitdrukken. Alleen vais verandert bij het onderwerp.' },
-      { zin: 'Nous [allons] [regarder] un film.', tekst: 'Bij <b>nous</b>: <b>allons</b> + regarder.' },
-      { zin: 'Ils [vont] [jouer] au foot.', tekst: 'Bij <b>ils</b>: <b>vont</b> + jouer.' }
+      { id: 'vb-vais', zin: 'Je [vais] [manger] une pizza.', tekst: 'Bij <b>je</b>: <b>vais</b>. Daarna het hele werkwoord <b>manger</b>. Vergelijk:<br><span lang="fr">Je <b>vais</b> à Paris.</span> — bestemming: Parijs; aller betekent gaan.<br><span lang="fr">Je <b>vais</b> visiter Paris.</span> — heel werkwoord: visiter; aller helpt de toekomst uitdrukken. Alleen vais verandert bij het onderwerp.' },
+      { id: 'vb-allons', zin: 'Nous [allons] [regarder] un film.', tekst: 'Bij <b>nous</b>: <b>allons</b> + regarder.' },
+      { id: 'vb-vont', zin: 'Ils [vont] [jouer] au foot.', tekst: 'Bij <b>ils</b>: <b>vont</b> + jouer.' }
     ]
   },
   stappen: [

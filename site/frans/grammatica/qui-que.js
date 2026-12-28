@@ -1,5 +1,8 @@
 // Lab "Qui of que". Eigen zinnen (geschreven voor Oefenlab, 2026). Notatie: zie gedeeld/taallab.js.
+import HULP from './hulp/qui-que.js';
+
 export default {
+  hulp: HULP,
   titel: 'Qui of que',
   regels: {
     qui: '<b>Qui</b> is het <b>onderwerp</b> van de bijzin. Er komt meteen een <b>werkwoord</b> achter: <i lang="fr">le garçon <b>qui</b> joue</i>.',
@@ -12,9 +15,9 @@ export default {
     stappen: ['Kijk wat er <b>achter</b> het gat staat.', 'Staat er meteen een <b>werkwoord</b>? Kies <b>qui</b>.', 'Staat er eerst een <b>onderwerp</b> (je, tu, Marie, mon frère)? Kies <b>que</b>, of <b>qu\'</b> vóór een klinker of stomme h.'],
     letop: ['<i lang="fr">Qui</i> betekent hier niet altijd <i>wie</i>. Het kan ook over een ding gaan: <i lang="fr">le bus qui arrive</i>.', 'Vóór het werkwoord kan nog een klein woord staan: <i lang="fr">la fille qui <b>me</b> parle, l\'ami qui <b>ne</b> vient pas</i>. Het blijft <b>qui</b>.', 'In het Engels kun je <i>that</i> soms weglaten: <i lang="en">the film I saw</i>. In het Frans kan dat nooit: <i lang="fr">le film <b>que</b> j\'ai vu</i>.', 'Bij <i lang="fr">que</i> past het voltooid deelwoord zich aan: <i lang="fr">la robe que j\'ai acheté<b>e</b></i>.'],
     voorbeelden: [
-      { zin: 'C\'est mon frère [qui] chante.', tekst: 'Er staat meteen een werkwoord achter (<i>chante</i>): <b>qui</b>.' },
-      { zin: 'C\'est la chanson [que] je préfère.', tekst: 'Er staat eerst een onderwerp (<i>je</i>): <b>que</b>.' },
-      { zin: 'Voilà le livre [qu\'elle] lit.', tekst: '<b>Que</b> vóór <i>elle</i> wordt <b>qu\'</b>.' }
+      { id: 'vb-qui', zin: 'C\'est mon frère [qui] chante.', tekst: 'Er staat meteen een werkwoord achter (<i>chante</i>): <b>qui</b>.' },
+      { id: 'vb-que', zin: 'C\'est la chanson [que] je préfère.', tekst: 'Er staat eerst een onderwerp (<i>je</i>): <b>que</b>.' },
+      { id: 'vb-qu-elle', zin: 'Voilà le livre [qu\'elle] lit.', tekst: '<b>Que</b> vóór <i>elle</i> wordt <b>qu\'</b>.' }
     ]
   },
   stappen: [

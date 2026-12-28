@@ -2,7 +2,10 @@
 // (m) = mannelijk, (v) = vrouwelijk, (mv) = meervoud. Tussen haakjes staat ook het Nederlandse woord.
 const O = { mijn: 'mon,ma,mes', jouw: 'ton,ta,tes', zijn: 'son,sa,ses', haar: 'son,sa,ses', onze: 'notre,nos', jullie: 'votre,vos', hun: 'leur,leurs' };
 const metOpties = z => `${z}|${O[z.match(/\((mijn|jouw|zijn|haar|onze|jullie|hun)\)/)[1]]}`;
+import HULP from './hulp/bezittelijk.js';
+
 export default {
+  hulp: HULP,
   titel: 'Bezittelijk voornaamwoord: mon, ma, mes …',
   regels: {
     m: 'Het woord erachter is <b>mannelijk enkelvoud</b>: <b>mon, ton, son</b>.',
@@ -17,9 +20,9 @@ export default {
     stappen: ['Van wie is het: mijn, jouw, zijn of haar, onze, jullie, hun?', 'Kijk naar het woord erachter: mannelijk, vrouwelijk of meervoud?', 'Kies de vorm uit de tabel.'],
     letop: ['<b>Son</b> en <b>sa</b> betekenen allebei <i>zijn</i> én <i>haar</i>: <i lang="fr">son livre</i> = zijn boek of haar boek.', 'Voor een vrouwelijk woord met een klinker: <i lang="fr"><b>mon</b> amie, <b>ton</b> école</i>.', '<b>Leur</b> krijgt alleen in het meervoud een -s: <i lang="fr">leurs enfants</i>.'],
     voorbeelden: [
-      { zin: 'C\'est [mon] frère.', tekst: '<i>Frère</i> is mannelijk. Mijn broer: <b>mon</b> frère.' },
-      { zin: 'C\'est [ma] sœur.', tekst: '<i>Sœur</i> is vrouwelijk. Mijn zus: <b>ma</b> sœur.' },
-      { zin: 'Ce sont [mes] amis.', tekst: '<i>Amis</i> is meervoud. Mijn vrienden: <b>mes</b> amis.' }
+      { id: 'vb-mon', zin: 'C\'est [mon] frère.', tekst: '<i>Frère</i> is mannelijk. Mijn broer: <b>mon</b> frère.' },
+      { id: 'vb-ma', zin: 'C\'est [ma] sœur.', tekst: '<i>Sœur</i> is vrouwelijk. Mijn zus: <b>ma</b> sœur.' },
+      { id: 'vb-mes', zin: 'Ce sont [mes] amis.', tekst: '<i>Amis</i> is meervoud. Mijn vrienden: <b>mes</b> amis.' }
     ]
   },
   stappen: [

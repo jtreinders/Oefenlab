@@ -1,6 +1,9 @@
 // Lab "être". Eigen zinnen (geschreven voor Oefenlab, 2026). Notatie: zie gedeeld/taallab.js.
 const R = (wie, vorm) => `Bij <b>${wie}</b> hoort <b>${vorm}</b>.`;
+import HULP from './hulp/etre.js';
+
 export default {
+  hulp: HULP,
   titel: 'être: je suis, tu es, il est …',
   regels: { je: R('je', 'suis'), tu: R('tu', 'es'), il: 'Bij <b>il</b>, <b>elle</b>, <b>on</b> en bij één persoon of ding hoort <b>est</b>.', nous: R('nous', 'sommes'), vous: R('vous', 'êtes'), ils: 'Bij <b>ils</b>, <b>elles</b> en bij meer personen of dingen hoort <b>sont</b>.' },
   uitleg: {
@@ -9,10 +12,10 @@ export default {
     stappen: ['Zoek het onderwerp van de zin.', 'Is het een voornaamwoord (je, tu, il …)? Kies de vorm uit de tabel.', 'Is het één persoon of ding (ma sœur, le chien)? Kies <b>est</b>.', 'Zijn het er meer (mes amis, Paul et Léa)? Kies <b>sont</b>.'],
     letop: ['<b>Es</b> en <b>est</b> klinken hetzelfde, maar je schrijft ze anders: <i lang="fr">tu es, il est</i>.', '<b>On</b> betekent vaak <i>we</i>, maar krijgt de vorm van il: <i lang="fr">on est</i>.', 'Iemand anders en <i>moi</i> samen is <i>nous</i>: <i lang="fr">Léa et moi <b>sommes</b> amies.</i>'],
     voorbeelden: [
-      { zin: 'Je [suis] content.', tekst: 'Het onderwerp is <b>je</b>. Daar hoort <b>suis</b> bij.' },
-      { zin: 'Ma sœur [est] malade.', tekst: '<i>Ma sœur</i> is één persoon (elle). Dus <b>est</b>.' },
-      { zin: 'Nous [sommes] à Paris.', tekst: 'Het onderwerp is <b>nous</b>. Dus <b>sommes</b>.' },
-      { zin: 'Les garçons [sont] fatigués.', tekst: '<i>Les garçons</i> zijn er meer (ils). Dus <b>sont</b>.' }
+      { id: 'vb-suis', zin: 'Je [suis] content.', tekst: 'Het onderwerp is <b>je</b>. Daar hoort <b>suis</b> bij.' },
+      { id: 'vb-est', zin: 'Ma sœur [est] malade.', tekst: '<i>Ma sœur</i> is één persoon (elle). Dus <b>est</b>.' },
+      { id: 'vb-sommes', zin: 'Nous [sommes] à Paris.', tekst: 'Het onderwerp is <b>nous</b>. Dus <b>sommes</b>.' },
+      { id: 'vb-sont', zin: 'Les garçons [sont] fatigués.', tekst: '<i>Les garçons</i> zijn er meer (ils). Dus <b>sont</b>.' }
     ]
   },
   stappen: [
