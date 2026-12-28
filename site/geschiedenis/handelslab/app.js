@@ -1,6 +1,7 @@
 import {mount,$,fmt,option,field,range,head} from '../lab.js';
 import {map,path,text,point,routeLine,legendDot,projection} from '../kaart.js';
 import {routes,means,estimate,knooppunten} from './routes.js';
+import {HULP} from './uitleghulp.js';
 import {levels,lessons} from './oefenen.js';
 import {laagVoor,zichtbaar,tekenWater,tekenRivieren,historischeKust} from '../tijdreislab/ondergrond.js';
 import {camera,koppel} from '../tijdreislab/zoom.js';
@@ -235,7 +236,7 @@ $('#bronnen').innerHTML=`<p>Leerdoelen: routes en knooppunten lezen, logistieke 
   <p><strong>Transportmodel.</strong> Afstanden zijn afgeronde scenario-invoer. Snelheid en capaciteit zijn gemiddelde waarden (zie hierboven). Reistijd is afstand gedeeld door snelheid, verhoogd met het gekozen oponthoud en afgerond naar hele dagen. De voorbeeldcapaciteit per dag veronderstelt een volle lading en één enkele reis. Brandstof, belading, seizoenswinden, wachttijd per haven, meerdere schepen en retourreizen zijn niet apart gemodelleerd. De berekening wordt uitsluitend gebruikt bij goederen.</p>
   <p><strong>Kaartbronnen.</strong> <a class="bron" href="https://www.naturalearthdata.com/">Natural Earth</a> (publiek domein), via het npm-pakket world-atlas 2.0.2 en de Natural Earth-bestanden op GitHub. <a class="bron" href="../kaartdata-licentie.txt">Licentie en herkomst van de kaartgegevens</a>.</p><ul>${Object.values(sources).map(source=>`<li>${sourceLink(source)}</li>`).join('')}</ul>`;
 
-mount({
+mount({hulp:HULP,
   restore,paint,caption,explore,sync,bind,lessons,levels,project,
   attach(api) { zoomStand = koppel(api,cam); },
   reference:'<section class="card"><h2>Vragen bij een handelsroute</h2><ol class="onderzoekspad"><li>Wat beweegt er tussen de knooppunten?</li><li>Wie bepaalt de regels en wie profiteert?</li><li>Welke bron vertelt hoe mensen de gevolgen ondervonden?</li></ol></section>'
