@@ -241,6 +241,8 @@ window.LEREN_LABS = [
     banken: [{ bank: 'sterrenlicht', ld: ['kromme', 'wien', 'lijnen', 'hr', 'stefan', 'kwadraat', 'doppler'] }] },
   { id: 'medische-beeldvorming', titel: 'Medische beeldvorming', vak: 'natuurkunde', bestand: '../natuurkunde/medische-beeldvorming/index.html', oefen: 'tab',
     banken: [{ bank: 'medische-beeldvorming', ld: ['techniek', 'rontgen', 'halvering', 'echo', 'mri', 'tracer', 'dosis'] }] },
+  { id: 'sensoren-en-automaten', titel: 'Sensoren en automaten', vak: 'natuurkunde', bestand: '../natuurkunde/sensoren-en-automaten/index.html', oefen: 'tab',
+    banken: [{ bank: 'sensoren-en-automaten', ld: ['onderdelen', 'kiezen', 'soorten', 'grens', 'signaal', 'transistor', 'ijken', 'testen', 'digitaal'] }] },
   { id: 'energiebanden', titel: 'Energiebanden en halfgeleiders', vak: 'natuurkunde', bestand: '../natuurkunde/energiebanden/index.html', oefen: 'tab',
     banken: [{ bank: 'energiebanden', ld: ['tellen', 'banden', 'soort', 'ntcldr', 'pn', 'zonnecel'] }] },
   { id: 'kern-deeltjesprocessen', titel: 'Kern- en deeltjesprocessen', vak: 'natuurkunde', bestand: '../natuurkunde/kern-deeltjesprocessen/index.html', oefen: 'tab',
