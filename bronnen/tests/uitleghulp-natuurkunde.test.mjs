@@ -6,7 +6,7 @@ import { keur } from './animatie-keuring.mjs';
 globalThis.window = globalThis; window.UitlegHulp = { animaties: {} };
 const S = '../../site/', lees = p => readFileSync(new URL(S + p, import.meta.url), 'utf8');
 /** Labs waar UitlegHulp niet in index.html staat. */
-const PAGINA = { waterlab: 'natuurkunde/waterlab/waterlab.js', 'schakelingen-berekenen': 'gedeeld/stappenlab.js', 'licht-en-schaduw': 'gedeeld/stappenlab.js', 'elektriciteit-in-huis': 'gedeeld/stappenlab.js', bewegingslab: 'natuurkunde/bewegingslab/app.js', 'kracht-en-beweging': 'natuurkunde/kracht-en-beweging/app.js' };
+const PAGINA = { waterlab: 'natuurkunde/waterlab/waterlab.js', 'schakelingen-berekenen': 'gedeeld/stappenlab.js', 'licht-en-schaduw': 'gedeeld/stappenlab.js', 'elektriciteit-in-huis': 'gedeeld/stappenlab.js', bewegingslab: 'natuurkunde/bewegingslab/app.js', 'kracht-en-beweging': 'natuurkunde/kracht-en-beweging/app.js', quantummechanicalab: 'natuurkunde/quantummechanicalab/app.js' };
 /** Pagina of script waar UitlegHulp in staat, het hulpbestand met de animaties en, als de teksten apart staan, dat tekstbestand. */
 const LABS = [
   ['natuurkunde/elektriciteitsnetlab/app.js', 'natuurkunde/elektriciteitsnetlab/uitleghulp.js'],
@@ -22,7 +22,7 @@ const LABS = [
   ['natuurkunde/gaslab.html', 'natuurkunde/gaslab-hulpbeelden.js', '../bronnen/stoffenlab/src/uitleghulp-gas.js'],
   ...[['druk.html', 'druk'], ['geluidlab.html', 'geluidlab'], ['hefbomen-katrollen.html', 'hefbomen'], ['verkeerslab-app.js', 'verkeerslab'], ['krachten/veren-krachtmeters.html', 'krachten/veren']].map(([p, n]) => [`natuurkunde/${p}`, `natuurkunde/${n}-hulpbeelden.js`, `natuurkunde/${n}-uitleghulp.js`]),
   // Labs die al hulpteksten hadden: teksten in uitleghulp.js, animaties in hulpbeelden.js in dezelfde map.
-  ...['dichtheid', 'drijvenlab', 'veilig-werken', 'meetinstrumenten', 'onderzoeken', 'nask-startlab', 'waterlab', 'warmtelab', 'magnetismelab', 'energielab', 'schakelingen-berekenen', 'licht-en-schaduw', 'elektriciteit-in-huis', 'bewegingslab', 'kracht-en-beweging'].map(m => [PAGINA[m] || `natuurkunde/${m}/index.html`, `natuurkunde/${m}/hulpbeelden.js`, `natuurkunde/${m}/uitleghulp.js`]),
+  ...['dichtheid', 'drijvenlab', 'veilig-werken', 'meetinstrumenten', 'onderzoeken', 'nask-startlab', 'waterlab', 'warmtelab', 'magnetismelab', 'energielab', 'schakelingen-berekenen', 'licht-en-schaduw', 'elektriciteit-in-huis', 'bewegingslab', 'kracht-en-beweging', 'natuurwetten-modellen', 'quantummechanicalab', 'kern-deeltjesprocessen'].map(m => [PAGINA[m] || `natuurkunde/${m}/index.html`, `natuurkunde/${m}/hulpbeelden.js`, `natuurkunde/${m}/uitleghulp.js`]),
 ];
 const A = window.UitlegHulp.animaties, getal = s => Number(s.replace(/\.(?=\d{3})/g, '').replace(/ (?=\d{3})/g, '').replace(',', '.'));
 /** Sommen als '12 : 2 = 6' en '1,2 × 1000 = 1200' uit een tekst; afgeronde uitkomsten mogen 1% schelen. */
@@ -30,7 +30,7 @@ export function sommen(tekst) {
   const uit = [], G = '(\\d[\\d.,]*(?: \\d{3})*)(?: ?[^\\d\\s:×·=<²]{1,6})?';
   const kaal = tekst.replace(/<sup>/g, '^').replace(/<\/(?:p|li|td|th|tr)>|<br>/g, ' | ').replace(/<[^>]+>/g, '');
   for (const m of kaal.matchAll(new RegExp(`${G} ([:×·+−]) ${G} = (\\d[\\d.,]*(?: \\d{3})*)`, 'g'))) {
-    if (/[:×·+−/] ?$/.test(kaal.slice(0, m.index))) continue;   // staart van een langere som
+    if (/[:×·+−/] ?\(?$/.test(kaal.slice(0, m.index))) continue;   // staart van een langere som
     const [a, b, c] = [m[1], m[3], m[4]].map(x => getal(x.replace(/[.,]$/, ''))), w = { ':': a / b, '×': a * b, '·': a * b, '+': a + b, '−': a - b }[m[2]];
     uit.push(m[0]); assert.ok(Math.abs(w - c) <= Math.abs(c) * .01, `${m[0]} klopt niet: ${w}`);
   }
