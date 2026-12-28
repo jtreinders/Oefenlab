@@ -34,7 +34,7 @@ textarea{font:inherit;min-height:90px;max-width:100%;width:320px;border:1px soli
 <ul><li><a href="../../wiskunde/vergelijkingen/index.html">Vergelijkingen oplossen</a></li><li><a href="../../wiskunde/ongelijkhedenlab.html">Ongelijkheden</a></li><li><a href="../../wiskunde/herleidlab.html">Herleiden</a></li><li><a href="../../wiskunde/letterslab.html">Rekenen met letters</a></li></ul>
 </details>
 <!-- /over-dit-onderdeel -->
-<script src="exact.js"></script><script src="formules.js"></script><script src="uitleg.js"></script><script src="rekenen.js"></script><script src="tussenstappen.js"></script><script src="niveaus.js"></script><script src="grafiek-rekenen.js"></script><script src="grafiek-beeld.js"></script><script src="grafiek-verkenner.js"></script><script src="tussenstappen-ui.js"></script><script src="grafieken.js"></script><script src="oefening.js"></script><script src="methodekeuze.js"></script><script src="toepassen.js"></script><script src="grafiek-taken.js"></script>
+<script src="../../gedeeld/uitleghulp.js"></script><script src="../uitlegbeeld.js"></script><script src="../uitlegrooster.js"></script><script src="uitleghulp.js"></script><script src="exact.js"></script><script src="formules.js"></script><script src="uitleg.js"></script><script src="rekenen.js"></script><script src="tussenstappen.js"></script><script src="niveaus.js"></script><script src="grafiek-rekenen.js"></script><script src="grafiek-beeld.js"></script><script src="grafiek-verkenner.js"></script><script src="tussenstappen-ui.js"></script><script src="grafieken.js"></script><script src="oefening.js"></script><script src="methodekeuze.js"></script><script src="toepassen.js"></script><script src="grafiek-taken.js"></script>
 <script>
 "use strict";
 const $=id=>document.getElementById(id);
@@ -134,12 +134,18 @@ function show(mode){
  document.querySelectorAll('[data-mode]').forEach(b=>b.setAttribute('aria-selected',String(b.dataset.mode===mode)));
  document.querySelector('main').classList.toggle('is-vrij',mode==='vrij');
 }
+/* Hulpknoppen (gedeeld/uitleghulp.js): onder elk uitgewerkt voorbeeld een eigen blok, met de teksten uit uitleghulp.js. */
+function hulpKnoppen(topic){
+ const ids=HULP_KWADRATISCH_STAPPEN[topic]||[],doos=$('onderwerp-uitleg');
+ doos.querySelectorAll('.voorbeeld').forEach((v,i)=>{if(!ids[i])return;const kop=v.querySelector('h3,h4');v.insertAdjacentHTML('beforeend',UitlegHulp.html(ids[i],HULP_KWADRATISCH,{groep:ids[i],titel:kop?kop.textContent:'',laatste:topic==='context'&&i===ids.length-1}));});
+ UitlegHulp.koppel();
+}
 function selectTopic(topic){
  if(!topicNames[topic])return;
  saveExercise();variantCache[currentTopic]=$('onderwerp').value;currentTopic=topic;
  document.querySelectorAll('[data-topic]').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.topic===topic)));
  $('onderwerp-titel').textContent=topicNames[topic];$('uitleg-titel').textContent=topicNames[topic];$('oefen-titel').textContent=topicNames[topic]+' — Oefenen';
- $('onderwerp-uitleg').innerHTML=onderwerpUitleg[topic];
+ $('onderwerp-uitleg').innerHTML=onderwerpUitleg[topic];hulpKnoppen(topic);
  const kinds=topicKinds[topic]||['abc'];
  for(const o of $('onderwerp').options)o.hidden=!kinds.includes(o.value);
  $('onderwerp').value=variantCache[topic]||kinds[0];
@@ -228,5 +234,5 @@ $('methode-controleer').addEventListener('click',()=>{
 $('methode-volgende').addEventListener('click',methodeNieuw);
 methodeNieuw();methodeScore();renderScore();selectTopic('factoren');
 // Begin op Vrij proberen (besluit JT 31-10-2026). Kiest de link zelf iets (#oefenen, #uitleg of een onderwerp), dan gaat dat voor.
-(function(){const h=location.hash.slice(1);if(topicNames[h])selectTopic(h);else if(['oefenen','uitleg'].includes(h))show(h);else show('vrij');})();
+(function(){const terug=UitlegHulp.hervat(),t=terug&&Object.keys(HULP_KWADRATISCH_STAPPEN).find(k=>HULP_KWADRATISCH_STAPPEN[k].includes(terug));if(t){selectTopic(t);return;}const h=location.hash.slice(1);if(topicNames[h])selectTopic(h);else if(['oefenen','uitleg'].includes(h))show(h);else show('vrij');})();
 </script><script src="../../terug.js" defer></script></body></html>
