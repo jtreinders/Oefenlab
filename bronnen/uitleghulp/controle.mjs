@@ -69,6 +69,7 @@ const wis = (naam, id) => ({ naam, vak: 'wiskunde', pagina: `wiskunde/${id}.html
 
 /* Wiskundelabs met een los hulpbestand (gewoon script) dat window[naam] zet; de tekenhulp is site/wiskunde/uitlegbeeld.js. */
 await laad('site/wiskunde/uitlegbeeld.js');
+await laad('site/wiskunde/uitlegvlak.js');
 await laad('site/wiskunde/meetinstrumenten.js');
 await laad('site/wiskunde/uitlegrooster.js');
 const wisLos = (naam, pagina, hulpbestand, sleutel, stappen) => ({ naam, vak: 'wiskunde', pagina: `wiskunde/${pagina}`, stappen,

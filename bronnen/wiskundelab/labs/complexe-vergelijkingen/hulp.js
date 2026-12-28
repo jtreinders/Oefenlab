@@ -100,7 +100,7 @@ const CVANIM=(()=>{
     ['In het labbeeld liggen twee vellen over elkaar.',{u:0}],
     ['Schuif ze uit elkaar. Links de parabool: verticaal staat de uitkomst y.',{u:1}],
     ['Rechts de oplossingen: verticaal staat het imaginaire deel. Je mag de hoogte van een punt rechts dus niet links aflezen.',{t:1}]],
-  teken:s=>{const a=180-88*s.u,b=180+88*s.u,vel=(x,o)=>R(x-80,18,160,170,{k:'#fff',o})+L(x-70,150,x+70,150,{k:GRIJS,d:1.8})+L(x,28,x,182,{k:GRIJS,d:1.8});return vel(a,1)+kromme(x=>x*x*5+38,-4,4,(x,y)=>[a+x*15,150-y],{k:VAK,d:3.5})+vel(b,.6)+(s.u<.98?kromme(x=>x*x*5+38,-4,4,(x,y)=>[a+x*15,150-y],{k:VAK,d:3.5}):'')+C(b,126,6,{k:2})+C(b,174,6,{k:2})+(s.u>.95?T(a,212,'uitkomst y',{k:VAK})+T(b,212,'imaginair deel',{k:AMB}):'');}}));
+  teken:s=>{const a=180-88*s.u,b=180+88*s.u,vel=(x,o)=>R(x-80,18,160,170,{k:'#fff',o})+L(x-70,150,x+70,150,{k:GRIJS,d:1.8})+L(x,28,x,182,{k:GRIJS,d:1.8});return vel(a,1)+kromme(x=>x*x*5+38,-4,4,(x,y)=>[a+x*15,150-y],{k:AMB,d:3.5})+vel(b,.6)+(s.u<.98?kromme(x=>x*x*5+38,-4,4,(x,y)=>[a+x*15,150-y],{k:AMB,d:3.5}):'')+C(b,126,6,{k:1})+C(b,174,6,{k:1})+(s.u>.95?T(a,212,'uitkomst y',{k:AMB})+T(b,212,'imaginair deel',{k:VAK}):'');}}));
 
   X.dal={a:4,h:25,f:t=>25-t*t};
   zet('cv-omgekeerd',maak({naam:'In de diepte hangt een omgekeerde parabool aan de top en raakt de bodem op twee plekken',hoog:266,scenes:[

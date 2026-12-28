@@ -6284,6 +6284,29 @@
     "bewijsbestanden": []
   },
   {
+    "id": "animaties-complexe-getallen",
+    "publicatiedatum": null,
+    "titel": "Animaties bij complexe getallen en andere wiskunde",
+    "omschrijving": "Bij Rekenen met complexe getallen, Vergelijkingen met complexe oplossingen en Poolvorm en Euler laten 44 nieuwe animaties zien wat er in het vlak gebeurt. Ook bij Geodriehoek, Oppervlakte, Statistiek, Kans, Vlakke figuren, Vergelijkingen en Pythagoras zijn animaties toegevoegd.",
+    "vak": null,
+    "lab": null,
+    "onderdeel": "Wiskunde",
+    "url": null,
+    "type": "verbeterd",
+    "prs": [
+      2628
+    ],
+    "status": "concept",
+    "publicatiebewijs": null,
+    "bewijsbestanden": [
+      "wiskunde/uitlegvlak.js",
+      "wiskunde/complexe-getallen.html",
+      "wiskunde/complexe-vergelijkingen.html",
+      "wiskunde/poolvorm-euler.html",
+      "wiskunde/statistieklab-uitleghulp.js"
+    ]
+  },
+  {
     "id": "uitspraak-lipstand",
     "publicatiedatum": "2026-12-14",
     "titel": "Uitspraak: zie ook je lippen van voren",
@@ -9431,6 +9454,26 @@
     "type": "verbeterd",
     "url": "nederlands/taal-herkennen/index.html",
     "vak": "nederlands"
+  },
+  {
+    "id": "hulpknoppen-klassiek-rekenen",
+    "publicatiedatum": null,
+    "titel": "Hulp met animaties bij klassiek rekenen en Machten van 10",
+    "omschrijving": "Bij Staartdelen, Priemgetallen, Klassiek cijferen, Negenproef en elfproef, Klassiek rekenen met breuken, Worteltrekken en Machten van 10 staat nu de knop Ik snap het nog niet. Je krijgt dan dezelfde stof op een andere manier, met een animatie.",
+    "vak": null,
+    "lab": null,
+    "onderdeel": "Rekenen",
+    "url": null,
+    "type": "verbeterd",
+    "prs": [
+      2628
+    ],
+    "status": "concept",
+    "publicatiebewijs": null,
+    "bewijsbestanden": [
+      "rekenen/klassiek-uitleghulp.js",
+      "natuurkunde/schaallab/uitleghulp.js"
+    ]
   },
   {
     "id": "waterbalans",
@@ -14548,26 +14591,6 @@
       "natuurkunde/bewegingsanalyselab/uitleghulp.js",
       "natuurkunde/tactieklab/uitleghulp.js",
       "biologie/trainingslab/uitleghulp.js"
-    ]
-  },
-  {
-    "id": "hulpknoppen-klassiek-rekenen",
-    "publicatiedatum": null,
-    "titel": "Hulp met animaties bij klassiek rekenen en Machten van 10",
-    "omschrijving": "Bij Staartdelen, Priemgetallen, Klassiek cijferen, Negenproef en elfproef, Klassiek rekenen met breuken, Worteltrekken en Machten van 10 staat nu de knop Ik snap het nog niet. Je krijgt dan dezelfde stof op een andere manier, met een animatie.",
-    "vak": null,
-    "lab": null,
-    "onderdeel": "Rekenen",
-    "url": null,
-    "type": "verbeterd",
-    "prs": [
-      2628
-    ],
-    "status": "concept",
-    "publicatiebewijs": null,
-    "bewijsbestanden": [
-      "rekenen/klassiek-uitleghulp.js",
-      "natuurkunde/schaallab/uitleghulp.js"
     ]
   }
 ]

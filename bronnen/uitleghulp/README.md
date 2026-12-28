@@ -578,6 +578,13 @@ en bladert de leerling zelf door de beelden.
   - Herleiden: `he-zakjes`, `he-bek`, `he-streep`, `he-delen`, `he-wortel`, `he-afsplits`, `he-omweg`.
   - Rekenen met letters: `le-zakjes`, `le-vierkant`, `le-tegels`, `le-groepjes`, `le-strook`, `le-komma`.
   - Groei: `gr-honderd`, `gr-sneeuwbal`, `gr-tabel`, `gr-dubbel`, `gr-half`.
+- **Complexe getallen en losse aanvullingen, ronde 17 van #2276.** Met `WisBeeld` en `site/wiskunde/uitlegvlak.js` (`WisVlak`): het complexe vlak met assen, pijlen, punten en
+  hoeken. Laad het na `uitlegbeeld.js`; de uitleg staat bovenin dat bestand. Test: `bronnen/tests/uitleghulp-ronde-17.test.mjs`.
+  - Rekenen met complexe getallen: `cg-lopen`, `cg-omkeren`, `cg-vakken`, `cg-kwart`, `cg-draairek`, `cg-vijver`, `cg-weg`, `cg-afsnijden`, `cg-klim`, `cg-rondje`, `cg-rechtzetten`, `cg-terugdraaien`, `cg-omgekeerd`.
+  - Vergelijkingen met complexe oplossingen: `cv-zoeken`, `cv-getallen`, `cv-kwartslagen`, `cv-weegschaal`, `cv-halveren`, `cv-rondje`, `cv-hoek`, `cv-schuiven`, `cv-lagen`, `cv-omgekeerd`, `cv-aflezen`, `cv-vouwen`, `cv-optellen`, `cv-vier`.
+  - Poolvorm en Euler: `pe-lopen`, `pe-rondje`, `pe-schaduw`, `pe-kwartslag`, `pe-taart`, `pe-touw`, `pe-baan`, `pe-halverond`, `pe-rekken`, `pe-omkeren`, `pe-maal`, `pe-waaier`, `pe-spiraal`, `pe-stappen`, `pe-meedraaien`, `pe-touwtrekken`, `pe-rond`.
+  - Los aangevuld: `geo-schuif`, `geo-samen`, `ka-enveloppen`, `op-hectare`, `op-knippen`, `op-lijst`, `op-eenheid`, `st-ruimte`, `st-blaadjes`, `st-schoenen`, `st-doormidden`, `st-diepte`,
+    `vf-rails`, `vf-schuin`, `vf-verdeel`, `vf-naast`, `ve-spiegel`, `py-tegels`, `py-wortel`.
 - **Klassiek rekenen en Machten van 10 (#2277).** Ook met `WisBeeld`. Test, ook van de rekenvoorbeelden: `bronnen/tests/uitleghulp-klassiek-rekenen.test.mjs`.
   - Klassiek rekenen: `kl-geld`, `kl-past`, `kl-nul`, `kl-komma`, `kl-terug`, `kl-rijen`, `kl-laatste`, `kl-cijfersom`, `kl-viertallen`, `kl-poort`, `kl-tegels`, `kl-kikker`, `kl-paren`, `kl-breek`, `kl-bomen`, `kl-ladder`, `kl-stapel`, `kl-touw`, `kl-venn`, `kl-toren`, `kl-vierkanten`, `kl-onthouden`, `kl-lenen`, `kl-nullen`, `kl-tuin`, `kl-klok`, `kl-elf`, `kl-ronde`, `kl-dozen`, `kl-strepen`, `kl-pizza`, `kl-plak`, `kl-bekers`, `kl-rooster`, `kl-broodjes`, `kl-plein`, `kl-rand`, `kl-zoom`, `kl-paar`.
   - Machten van 10: `mt-rij`, `mt-groei`, `mt-klein`, `mt-schuif`, `mt-komma`, `mt-stapel`, `mt-eenheid`, `mt-trap`, `mt-mist`, `mt-paar`, `mt-klei`, `mt-maan`, `mt-licht`, `mt-brood`.
