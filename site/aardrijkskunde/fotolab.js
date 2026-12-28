@@ -94,7 +94,7 @@ export function startLab({ app, foto, clip = {}, proeven, uitleg, samen, onderde
     $('#wvor').onclick = () => { stop(); ga(W - 1); ($('#wvor:not(:disabled)') || $('#wvol')).focus(); };
     $('#wvol').onclick = () => { stop(); ga(W + 1); ($('#wvol:not(:disabled)') || $('#wvor')).focus(); };
     $$('[data-w]').forEach(b => b.onclick = () => { stop(); ga(+b.dataset.w); });
-    if (w.clip) $('#wclip').onclick = () => { stop(); $('#wspeel').textContent = '▶ Speel alles af'; speelClip(w.clip); };
+    if (w.clip) $('#wclip').onclick = () => { stop(); $('#wspeel').textContent = '▶ Speel alles af'; speelClip(w.clip); $('#stage video').onended = () => window.OefenlabAfspeel?.klaar('#wclip'); };
     $('#wspeel').onclick = () => { if (klok) stop(); else { if (W === n - 1) W = 0; klok = setInterval(() => { W++; if (W >= n - 1) stop(); renderUitleg(); }, 6000); } renderUitleg(); $('#wspeel').focus(); };
   }
   document.addEventListener('keydown', e => { if (TAB !== 'uitleg' || e.target.closest('input,select,textarea,nav,video')) return;

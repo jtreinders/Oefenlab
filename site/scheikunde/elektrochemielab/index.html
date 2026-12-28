@@ -901,7 +901,7 @@ function renderUitleg() {
   const w = WALK[W.i];
   const ex = [['De cel', 0], ['Accu en brandstofcel', 6], ['Energie', 10]];
   $('#left').innerHTML = `<section class="card walk"><h2>Stap voor stap</h2>
-    <div class="wex">${ex.map(([t, i]) => `<button type="button" class="chipbtn" data-wex="${i}" aria-pressed="${W.i >= i && (ex.find(x => x[1] > i)?.[1] ?? 99) > W.i}">${t}</button>`).join('')}</div>
+    <div class="wex" role="group" aria-label="Onderwerp">${ex.map(([t, i]) => `<button type="button" class="chipbtn" data-wex="${i}" aria-pressed="${W.i >= i && (ex.find(x => x[1] > i)?.[1] ?? 99) > W.i}">${t}</button>`).join('')}</div>
     <div class="wprog">Stap ${W.i + 1} van ${WALK.length}<span class="wdots">${WALK.map((_, i) => `<button type="button" aria-label="Stap ${i + 1}: ${esc(WALK[i].t)}" class="${i < W.i ? 'done' : ''} ${i === W.i ? 'on' : ''}" data-w="${i}"></button>`).join('')}</span></div>
     <div class="wstep" aria-live="polite"><h3>${W.i + 1}. ${esc(w.t)}</h3><p>${w.p}</p></div>
     ${UitlegHulp.html(w.id, HULP, { titel: w.t, laatste: W.i === WALK.length - 1 })}

@@ -596,7 +596,7 @@ function speel(aan) {
     if (!spelend) return;
     const dt = Math.max(0, Math.min(.05, (nu - laatst) / 1000)) * tempo; laatst = nu; // rAF-tijd kan net vóór performance.now() liggen
     S.stap(D, dt); tekenAlles();
-    if (S.klaar(D)) { stopSpel(); naAfloop(); return; }
+    if (S.klaar(D)) { stopSpel(); naAfloop(); window.OefenlabAfspeel?.klaar('#vgo'); return; }
     raf = requestAnimationFrame(lus);
   };
   raf = requestAnimationFrame(lus);

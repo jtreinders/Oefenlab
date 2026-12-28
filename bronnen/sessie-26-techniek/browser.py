@@ -39,7 +39,7 @@ with sync_playwright() as pw:
                 assert page.evaluate("document.documentElement.scrollWidth <= innerWidth"), (width, module)
                 machine = page.locator("#machine")
                 expect(page.locator("#meting dt").first).to_be_visible()
-                expect(page.locator("#play")).to_have_text("Speel af")
+                expect(page.locator("#play")).to_have_text("Afspelen")
                 overlay = page.locator("#overlay")
                 if module == "pompkarakteristieken":
                     overlay.select_option("Pompdoorsnede")

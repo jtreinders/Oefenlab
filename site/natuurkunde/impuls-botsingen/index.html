@@ -221,7 +221,7 @@ $('#opnieuw').onclick = () => { S.tijd = 0; S.stil = false; DIRTY = true; };
 let laatst = 0;
 function lus(ts) {
   const dt = Math.min(0.05, (ts - laatst) / 1000 || 0); laatst = ts;
-  if (!PAUZE && !document.hidden && !S.stil) { S.tijd = RM ? 1e6 : S.tijd + dt; DIRTY = true; }
+  if (!PAUZE && !document.hidden && !S.stil) { const was = S.tijd; S.tijd = RM ? 1e6 : S.tijd + dt; DIRTY = true; if (S.duur && was < S.duur && S.tijd >= S.duur) window.OefenlabAfspeel?.klaar('#start'); }
   if (DIRTY) { DIRTY = false; teken(); }
   requestAnimationFrame(lus);
 }
@@ -685,7 +685,7 @@ function renderUitleg() {
     <div class="wstep"><h3>${WI + 1}. ${w.t}</h3><p>${w.p}</p></div>
     ${UitlegHulp.html(w.id, HULP, { titel: w.t, laatste: WR === REEKSEN.length - 1 && WI === rk.stappen.length - 1 })}
     <div class="actions"><button type="button" class="btn sec" id="wvor" ${WI === 0 ? 'disabled' : ''}>← Vorige</button><button type="button" class="btn" id="wvol" ${WI === rk.stappen.length - 1 ? 'disabled' : ''}>Volgende →</button><button type="button" class="btn sec" id="wspeel">${SPEELT === 'reeks' ? '■ Stop' : '▶ Speel deze reeks af'}</button></div>
-    <div class="actions"><button type="button" class="btn ${SPEELT === 'alles' ? 'sec' : ''}" id="walles">${SPEELT === 'alles' ? '■ Stop met afspelen' : '▶ Speel de hele uitleg af'}</button>${SPEELT === 'alles' ? `<span class="small" aria-live="polite">Onderwerp ${WR + 1} van ${REEKSEN.length} · stap ${WI + 1} van ${rk.stappen.length}. Pauzeren kan onder het beeld.</span>` : `<span class="small">Alle ${REEKSEN.length} onderwerpen achter elkaar, met het beeld.</span>`}</div>${legUitBlok('Leg uit: wat zie je in het beeld?', REEKS_LU[WR], 'lu-uitleg-' + WR)}</section>
+    <div class="actions"><button type="button" class="btn ${SPEELT === 'alles' ? 'sec' : ''}" id="walles">${SPEELT === 'alles' ? '■ Stop met afspelen' : `▶ Speel alle ${REEKSEN.length} onderdelen af`}</button>${SPEELT === 'alles' ? `<span class="small" aria-live="polite">Onderwerp ${WR + 1} van ${REEKSEN.length} · stap ${WI + 1} van ${rk.stappen.length}. Pauzeren kan onder het beeld.</span>` : ''}</div>${legUitBlok('Leg uit: wat zie je in het beeld?', REEKS_LU[WR], 'lu-uitleg-' + WR)}</section>
     <section class="card uitleg"><h2>Formules</h2>
       <table class="formules"><thead><tr><th>Formule</th><th>Betekenis</th></tr></thead><tbody>
         <tr><td>p = m·v</td><td>impuls (kg m/s); heeft een richting</td></tr>

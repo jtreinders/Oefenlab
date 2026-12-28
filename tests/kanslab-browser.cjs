@@ -116,10 +116,10 @@ async function animatedAndState(browser, engine) {
   assert.equal(await page.locator('#speed').inputValue(), '0.5');
   assert.equal(await page.locator('#prediction').inputValue(), 'Meer balletjes rechts');
   assert.equal(await ball.getAttribute('cy'), pausedY);
-  await button(page, 'Verder').focus();
+  await button(page, 'Afspelen').focus();
   await page.keyboard.press('Enter');
   await counter(page, 1, 10);
-  await button(page, 'Pauze').click();
+  await button(page, 'Pauzeren').click();
   const reference = M.simulate('galton', {p: 55, rows: 5, n: 1}, M.toevalMetZaad(138));
   assert.deepEqual(await counts(page), reference.counts);
   const pathText = reference.laatste.rechts.map(v => v ? 'R' : 'L').join(' · ');
@@ -137,14 +137,14 @@ async function animatedAndState(browser, engine) {
   await button(page, 'Start').click();
   await page.waitForFunction(() => document.querySelector('[data-eyes]').dataset.face === 'rolling');
   await counter(page, 1, 10);
-  await button(page, 'Pauze').click();
+  await button(page, 'Pauzeren').click();
   const dice = M.simulate('dice', {k: 3, n: 1}, M.toevalMetZaad(763));
   assert.deepEqual(await counts(page), dice.counts);
   assert.equal(await page.locator('#distribution .theory').count(), 16);
   assert.ok(Number(await page.locator('#distribution .observed').nth(dice.laatste.index).getAttribute('height')) > 0);
   assert.equal(await page.locator('#last-result').textContent(), 'Laatste uitkomst · ' + dice.laatste.ogen.join(' + ') + ' = ' + M.som(dice.laatste.ogen));
   await page.locator('#motion').selectOption('fast');
-  await button(page, 'Verder').click();
+  await button(page, 'Afspelen').click();
   await counter(page, 10, 10);
   assert.deepEqual(await page.locator('[data-eyes]').evaluateAll(eyes => eyes.map(die => die.querySelectorAll('.pip').length)),
     M.simulate('dice', {k: 3, n: 10}, M.toevalMetZaad(763)).laatste.ogen);
