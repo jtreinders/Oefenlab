@@ -14509,6 +14509,28 @@
     ]
   },
   {
+    "id": "elektronen-fotonen-golven",
+    "publicatiedatum": null,
+    "titel": "Zie elektronen, fotonen en geluidsgolven bewegen",
+    "omschrijving": "Bij Schakelingen berekenen schuiven elektronen door de draad. Bij Energiebanden zie je welk licht door zonnebrandcrème komt. Ook decibel en het feynmandiagram bewegen nu.",
+    "vak": "natuurkunde",
+    "lab": null,
+    "onderdeel": "Hulpknoppen in de uitleg",
+    "url": null,
+    "type": "verbeterd",
+    "prs": [
+      2661
+    ],
+    "status": "concept",
+    "publicatiebewijs": null,
+    "bewijsbestanden": [
+      "natuurkunde/schakelingen-berekenen/beeld.js",
+      "natuurkunde/energiebanden/index.html",
+      "natuurkunde/geluidlab.html",
+      "natuurkunde/kern-deeltjesprocessen/index.html"
+    ]
+  },
+  {
     "id": "natuurkunde-drie-oefentoetsen",
     "publicatiedatum": null,
     "titel": "Drie nieuwe oefentoetsen bij natuurkunde",

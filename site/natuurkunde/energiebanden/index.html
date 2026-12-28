@@ -366,15 +366,22 @@ function tekenStapel() {
   tekst('elke laag levert per foton zijn eigen gap; bovenaan valt het licht in', x0, yt + 22, { grootte: 12, vet: false });
 }
 function tekenZonnebrand() {
-  const s = M.ZONNEBRAND[S.i], lg = M.lambdaNm(s.gap), x0 = 40, w = W - 80, y = H * 0.38, lmin = 200, lmax = 800, X = l => x0 + (l - lmin) / (lmax - lmin) * w;
+  const s = M.ZONNEBRAND[S.i], lg = M.lambdaNm(s.gap), x0 = 40, w = W - 80, y = 78, lmin = 200, lmax = 800, X = l => x0 + (l - lmin) / (lmax - lmin) * w;
   for (let l = lmin; l < lmax; l += 2) { ctx.fillStyle = l < 380 ? '#5b4b8a' : M.kleurVan(l); ctx.fillRect(X(l), y, X(l + 2) - X(l) + 0.5, 40); }
   ctx.fillStyle = 'rgba(20,20,20,.55)'; ctx.fillRect(X(lmin), y - 6, X(Math.min(lmax, lg)) - X(lmin), 52);
   [[280, 320, 'uv-B'], [380, 750, 'zichtbaar licht']].forEach(([a, b_, n]) => { ctx.strokeStyle = K.ink; ctx.lineWidth = 1.5; ctx.beginPath(); ctx.moveTo(X(a), y + 56); ctx.lineTo(X(a), y + 64); ctx.lineTo(X(b_), y + 64); ctx.lineTo(X(b_), y + 56); ctx.stroke(); tekst(n, (X(a) + X(b_)) / 2, y + 80, { uitlijn: 'center', grootte: 12 }); });
   for (let l = 200; l <= 800; l += 100) tekst(String(l), X(l), y - 12, { uitlijn: 'center', grootte: 11, vet: false });
   tekst('λ (nm)', X(800), y - 26, { uitlijn: 'right', grootte: 12 });
-  tekst(`${s.n} (${s.f}), gap ${fmt(s.gap, 2)} eV: absorbeert tot ${fmt(lg, 3)} nm (donker)`, W / 2, H * 0.2, { uitlijn: 'center', grootte: 14, kleur: K.vak });
+  tekst(W < 460 ? `${s.f}: absorbeert tot ${fmt(lg, 3)} nm (donker)` : `${s.n} (${s.f}), gap ${fmt(s.gap, 2)} eV: absorbeert tot ${fmt(lg, 3)} nm (donker)`, W / 2, 22, { uitlijn: 'center', grootte: 14, kleur: K.vak });
+  // fotonen vallen op de crème: te weinig energie voor de gap gaat erdoor, genoeg energie wordt opgenomen
+  const yl = y + 92, yh = H - 58, lr = yl + (yh - yl) * 0.42, ld = Math.max(16, (yh - yl) * 0.2), t = RM ? 1.9 : (S.tijd || 0);
+  ctx.fillStyle = '#fff3d6'; ctx.fillRect(x0 - 12, lr, w + 24, ld); ctx.fillStyle = '#f3c9a8'; ctx.fillRect(x0 - 12, yh, w + 24, 18);
+  for (let k = 0; k < 15; k++) { const l = 215 + k * 40, weg = l < lg, u = (t / 2.6 + (k * 7 % 15) / 15) % 1, eind = weg ? lr + ld / 2 : yh, yp = yl + u * (yh - yl), kl = l < 380 ? '#5b4b8a' : M.kleurVan(l);
+    if (yp <= eind) { ctx.strokeStyle = kl; ctx.lineWidth = 2; ctx.beginPath(); ctx.moveTo(X(l), Math.max(yl, yp - 14)); ctx.lineTo(X(l), yp); ctx.stroke(); bol(X(l), yp, 3.6, kl, kl); }
+    else if (yp < eind + 22) { ctx.globalAlpha = 1 - (yp - eind) / 22; ctx.beginPath(); ctx.arc(X(l), eind, 4 + (yp - eind) * 0.4, 0, 7); ctx.strokeStyle = weg ? K.rood : kl; ctx.lineWidth = 2; ctx.stroke(); ctx.globalAlpha = 1; } }
+  tekst('laagje crème', x0 - 10, lr + ld + 15, { grootte: 13 }); tekst('huid', x0 - 6, yh + 14, { grootte: 13 });
   const ok = lg >= 320 && lg < 380;
-  tekst(ok ? 'geschikt: alle uv-B weg, zichtbaar licht blijft' : lg < 320 ? 'niet geschikt: een deel van het uv-B komt erdoor' : 'niet geschikt: absorbeert ook zichtbaar licht', W / 2, H * 0.78, { uitlijn: 'center', grootte: 14, kleur: ok ? K.groen : K.rood });
+  tekst(ok ? 'geschikt: alle uv-B weg, zichtbaar licht blijft' : lg < 320 ? 'niet geschikt: een deel van het uv-B komt erdoor' : 'niet geschikt: absorbeert ook zichtbaar licht', W / 2, H - 14, { uitlijn: 'center', grootte: 14, kleur: ok ? K.groen : K.rood });
 }
 function tekenFotonen() {
   const l = S.l, P = S.P, E = M.h * M.c / (l * 1e-9), N = P / E, t = S.tijd || 0, cx = W * 0.2, cy = H * 0.45, kl = l > 1e5 ? '#9aa5b8' : M.kleurVan(l);
