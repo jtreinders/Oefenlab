@@ -1,0 +1,15 @@
+.stage{touch-action:manipulation}
+.veld input:not([inputmode]){flex:1 1 11em;width:100%;min-width:0;text-transform:uppercase;letter-spacing:.04em}
+.gn-tik{cursor:pointer;outline:none}
+.gn-tik:focus-visible .gn-raak{stroke:var(--ink);stroke-width:4}
+.gn-tik:hover .gn-raak{fill:rgba(29,79,216,.1)}
+.gn-sleep .gn-tik{cursor:grab;touch-action:none}
+.gn-vrij .seg button{padding:.2em .8em}
+.gn-vrij .actions{align-items:center}
+.gn-vrij .telling{width:100%}.gn-vrij .telling th{text-align:left;font-weight:400;vertical-align:top;padding-right:10px}.gn-vrij .telling td{text-align:left;overflow-wrap:anywhere}
+.gn-rij{display:flex;flex-wrap:wrap;gap:12px;margin:10px 0}.gn-rij label{display:inline-flex;align-items:center;gap:6px}
+.gn-rij select,.gn-rij input{min-height:44px;min-width:56px;font-size:1.05rem;padding:2px 8px}
+.vtabel{max-width:none}.vtabel th{text-align:left;padding-left:.5em}
+@media (max-width:880px){.stage,body.vraag-actief .stage{height:min(88vw,380px)}}
+@media (max-width:880px) and (max-height:640px){body.vraag-actief .viewer-card{position:relative}}
+@media (max-width:480px){.uitleg table{width:100%;font-size:.92rem}.uitleg th,.uitleg td{padding-left:4px;padding-right:4px;overflow-wrap:break-word;hyphens:auto}}

@@ -1,0 +1,10 @@
+{
+ "titel": "Grafen en netwerken",
+ "paginatitel": "Grafen en netwerken – Euler, Dijkstra en meer",
+ "ondertitel": "punten, lijnen en slimme routes",
+ "beschrijving": "Oefen met grafen: graden, Euler en Hamilton, de kortste route van Dijkstra, opspannende bomen, vlakke grafen en kleuren. Teken je eigen graaf.",
+ "beeldnaam": "Graaf met knopen en takken",
+ "scripts": [
+  "uitlegbeeld.js"
+ ]
+}
