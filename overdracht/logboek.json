@@ -14792,5 +14792,42 @@
       "techniek/storingsdiagnoselab/index.html",
       "techniek/industriele-meettechniek/index.html"
     ]
+  },
+  {
+    "id": "hulpknoppen-techniek-meer-animaties",
+    "publicatiedatum": null,
+    "titel": "Meer animaties bij de uitleg van techniek",
+    "omschrijving": "In negentien labs van techniek hebben de knoppen Ik snap het nog niet en Leg me meer uit nu meer animaties. Je ziet bijvoorbeeld waarom een trein zo'n lange remweg heeft, hoe een pomp water kan laten koken en waarom een vrachtwagen twee cardankoppelingen heeft.",
+    "vak": "techniek",
+    "lab": null,
+    "onderdeel": "Techniek",
+    "url": null,
+    "type": "verbeterd",
+    "prs": [
+      2647
+    ],
+    "status": "concept",
+    "publicatiebewijs": null,
+    "bewijsbestanden": [
+      "techniek/gereedschap/index.html",
+      "techniek/fabricagelab/index.html",
+      "techniek/fietstechnieklab/index.html",
+      "techniek/hijstechnieklab/index.html",
+      "techniek/hydraulieklab/index.html",
+      "techniek/laslab/index.html",
+      "techniek/mechanismenlab/index.html",
+      "techniek/motorenlab/index.html",
+      "techniek/plclab/index.html",
+      "techniek/pneumatieklab/index.html",
+      "techniek/pompenlab/index.html",
+      "techniek/productielab/index.html",
+      "techniek/transmissielab/index.html",
+      "techniek/spoorwegtechnieklab/index.html",
+      "techniek/stoomlab/index.html",
+      "techniek/turbinelab/index.html",
+      "techniek/verspaningslab/index.html",
+      "techniek/warmtepomplab/index.html",
+      "techniek/logische-schakelingen/index.html"
+    ]
   }
 ]
