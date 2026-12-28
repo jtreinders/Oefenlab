@@ -1,6 +1,7 @@
 // Hulpteksten bij Uitleg (issue #2276, ronde 7). Sleutel: het vijfde element (id) van een stap in `examples` in content.js.
 // Spaarzaam: alleen een knop bij een echt struikelpunt of bij iets verrassends. Eigen getallen, geen antwoorden van oefenvragen.
 import './uitleganimaties.js';
+import './hulpanimaties.js';
 
 export const HULP = {
   'last-dichtbij': { geen: 'De stap benoemt de kracht en de arm. Wat de arm doet, staat bij de volgende stap.' },
@@ -12,12 +13,14 @@ export const HULP = {
   'haak-hoger': { geen: 'De stap laat één ding zien: de arm verandert niet.' },
   'weinig-contragewicht': {
     snap: `<p><strong>Gewogen gemiddelde</strong> betekent: een zware massa telt vaker mee. Neem 1 ton op 6 m en 3 ton op 2 m van de mast.</p>
+      <div data-uh-anim="hijs-plank"></div>
       <p class="uh-som">(1 × 6 + 3 × 2) ÷ (1 + 3) = 12 ÷ 4 = 3 m</p>
       <p>Het zwaartepunt ligt op 3 m. Dat is dichter bij de 3 ton dan bij de 1 ton. Een zware massa trekt Z dus naar zich toe.</p>`
   },
   'meer-contragewicht': { geen: 'Het beeld toont het verschuivende zwaartepunt en de meetwaarden de steunkrachten.' },
   lastdiagram: {
     snap: `<p>Een kraan kan op <strong>twee</strong> manieren falen. Hij kan <strong>omvallen</strong>: daartegen helpt ballast. En de giek kan te ver <strong>buigen</strong>: daartegen helpt ballast niet.</p>
+      <div data-uh-anim="hijs-boekenplank"></div>
       <p>Denk aan een boekenplank. Extra schroeven in de muur houden de plank vast. Maar met te veel boeken op het uiteinde buigt de plank zelf nog steeds door.</p>`
   },
 
@@ -41,6 +44,7 @@ export const HULP = {
   'ideale-takel': { geen: 'De stap wijst de dragende kabeldelen aan.' },
   rendement: {
     snap: `<p>Moet je delen of vermenigvuldigen met het rendement? Vraag je af: moet ik er <strong>meer</strong> in stoppen dan eruit komt? Ja, altijd.</p>
+      <div data-uh-anim="hijs-blokjes"></div>
       <p>De last krijgt er 300 J bij. Dat is 75% van wat jij erin stopt.</p>
       <p class="uh-som">300 ÷ 0,75 = 400 J. Dus 300 J voor de last en 100 J warmte.</p>`
   },
@@ -61,11 +65,13 @@ export const HULP = {
   'dalen-bouwlift': { geen: 'De meetwaarden tonen de warmte.' },
   'even-zwaar': {
     snap: `<p>De kooi gaat omhoog. Dat kost toch energie? Ja, maar het tegengewicht gaat <strong>even ver omlaag</strong> en geeft precies zoveel terug.</p>
+      <div data-uh-anim="hijs-ruil"></div>
       <p>Neem links en rechts 500 kg en een rit van 4 m. De kooi krijgt er 500 × 9,81 × 4 = 19.620 J bij. Het tegengewicht raakt 19.620 J kwijt. Samen is dat nul. De motor hoeft alleen op gang te brengen en de verliezen aan te vullen.</p>`
   },
   'meer-belading': { geen: 'De motor tilt het verschil in gewicht. Dat volgt uit de vorige stap.' },
   terugleveren: {
     meer: `<p>Een lift kan ook stroom terugleveren terwijl hij <strong>omhoog</strong> gaat. Dat gebeurt als de kooi bijna leeg is.</p>
+      <div data-uh-anim="hijs-leeg"></div>
       <p>Het tegengewicht is dan zwaarder dan de kooi. Het zakt en trekt de kooi omhoog. De motor hoeft niet te tillen, maar moet afremmen. Hij werkt dan als dynamo.</p>
       <p>Probeer het bij <em>Vrij proberen</em>: zet de belading op 0 kg en rij naar boven. Kijk naar <em>Elektrisch teruggeleverd</em>.</p>`
   },
