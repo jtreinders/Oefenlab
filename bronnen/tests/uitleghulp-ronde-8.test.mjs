@@ -18,6 +18,7 @@ import { HULP as H_MECH } from '../../site/hoger-onderwijs/reactiemechanismen/ui
 import { HULP as H_ENZ } from '../../site/scheikunde/enzymen/uitleghulp.js';
 import { keur, lees, tel, tijden } from './animatie-keuring.mjs';
 
+['uitlegbeeld.js', 'uitlegvlak.js'].forEach(p => (0, eval)(readFileSync(new URL(`../../site/wiskunde/${p}`, import.meta.url), 'utf8')));   // tekenhulp van de andere animaties in hulp.js
 const bron = (lab, wat) => new Function(readFileSync(new URL(`../wiskundelab/labs/${lab}/hulp.js`, import.meta.url), 'utf8') + `;return {HULP,${wat}};`)();
 const { HULP: H_POOL, POOLANIM } = bron('poolvorm-euler', 'POOLANIM'), { HULP: H_VERG, LOSLATEN } = bron('complexe-vergelijkingen', 'LOSLATEN');
 const los = o => ({ FASEN: o.FASEN, teksten: () => o.teksten(), beeld: t => o.beeld(t) });

@@ -30,7 +30,8 @@ export function zelfdeAntwoord(invoer, doel) {
   return vast(x) === vast(y);
 }
 
-export function startKlassiek({id, velden, lessen, voorbeelden, bouw, oefen, nu}) {
+/* hulp: de hulpteksten per onderwerp uit klassiek-uitleghulp.js (sleutel = de id van de les), of niets. */
+export function startKlassiek({id, velden, lessen, voorbeelden, bouw, oefen, nu}, hulp) {
   const tabs = [...document.querySelectorAll('[role="tab"]')];
   const speelweer = matchMedia('(prefers-reduced-motion: reduce)');
   const reeks = rekenreeks($('munten'), id);
@@ -114,7 +115,9 @@ export function startKlassiek({id, velden, lessen, voorbeelden, bouw, oefen, nu}
     const voorbeeld = voorbeelden[les.voorbeeld];
     const werk = bouw(voorbeeld.waarden);
     $('les-inhoud').innerHTML = `<p>${esc(les.uitleg)}</p><ol>${les.plan.map(stap => `<li>${esc(stap)}</li>`).join('')}</ol>
+      ${hulp ? UitlegHulp.html(les.id, hulp, {titel:les.titel, laatste:les === lessen.at(-1)}) : ''}
       <p><strong>Voorbeeld</strong> ${esc(voorbeeld.naam)}</p>`;
+    if (hulp) UitlegHulp.koppel({gaNaar:uitleg});
     $('nu-voorbeeld').textContent = werk.nu ?? '';
     demo.uitleg = {werk, index:0};
     stop();
@@ -263,6 +266,8 @@ export function startKlassiek({id, velden, lessen, voorbeelden, bouw, oefen, nu}
   });
   leerpad();
   laadVoorbeeld(voorbeelden[0]);
-  uitleg(lessen[0].id);
-  wissel('vrij');
+  const terug = hulp && UitlegHulp.hervat();
+  const hervat = lessen.find(les => les.id === terug);
+  uitleg((hervat ?? lessen[0]).id);
+  wissel(hervat ? 'uitleg' : 'vrij');
 }

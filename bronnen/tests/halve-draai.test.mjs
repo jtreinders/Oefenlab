@@ -6,6 +6,7 @@ import { readFileSync } from 'node:fs';
 import { fileURLToPath } from 'node:url';
 
 const lees = p => readFileSync(fileURLToPath(new URL('../../' + p, import.meta.url)), 'utf8');
+['uitlegbeeld.js', 'uitlegvlak.js'].forEach(p => (0, eval)(lees('site/wiskunde/' + p)));   // tekenhulp van de andere animaties in hulp.js
 const BRON = lees('bronnen/wiskundelab/labs/complexe-getallen/hulp.js');
 const { HULP, HALVEDRAAI: A } = new Function(BRON + ';return {HULP,HALVEDRAAI};')();
 
@@ -67,7 +68,7 @@ test('eigen getallen: niet de punten, breuken of hoeken uit de oefenvragen, de t
 test('de hulptekst toont de animatie bij de stap Let op het kwadrant, met de punten uit het model', () => {
   const snap = HULP['cg-kwadrant'].snap, { rechts: R, links: L } = A.punten();
   assert.ok(snap.includes('<div data-uh-anim="halve-draai"></div>') && snap.includes(`${A.naam(R)} en ${A.naam(L)}`));
-  assert.equal(Object.values(HULP).filter(h => /data-uh-anim/.test((h.snap || '') + (h.meer || ''))).length, 1);
+  assert.equal(Object.values(HULP).filter(h => /data-uh-anim="halve-draai"/.test((h.snap || '') + (h.meer || ''))).length, 1);
   assert.match(BRON, /HALVEDRAAI\.registreer\('halve-draai'\);/);
 });
 test('de stilstaande beelden tonen elk een eigen, af beeld', () => {
