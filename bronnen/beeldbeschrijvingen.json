@@ -227,6 +227,13 @@
     "Een propeller met drie bladen die om zijn midden draait",
     "Zeshoekige tegels die rond een punt precies passen"
   ],
+  "wiskunde/kansverdelingen.html": [
+    "Staafdiagram van een binomiale verdeling met een klokvorm eroverheen",
+    "Een klokvorm met het vlak tussen twee grenzen gekleurd",
+    "Een tabel met kansen en een staafdiagram met de verwachtingswaarde",
+    "Een klokvorm met 68 en 95 procent rond het gemiddelde",
+    "Een Poissonverdeling met één staaf gekleurd"
+  ],
   "wiskunde/integreren.html": [
     "Een grafiek met smalle stroken eronder die samen de oppervlakte benaderen; met een schuif kies je het aantal stroken.",
     "De oppervlakte onder een grafiek groeit mee met x, en daarnaast ontstaat de grafiek van de primitieve.",

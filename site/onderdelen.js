@@ -1946,6 +1946,15 @@ window.ONDERDELEN = [
     bestand: "wiskunde/tellen-en-kansregels.html"
   },
   {
+    vak: "wiskunde", onderwerp: "procenten",
+    titel: "Kansverdelingen",
+    schooltype: "havo/vwo", bouw: "bovenbouw", kwaliteitsstatus: "ontwikkeling",
+    soort: "Lab",
+    tekst: "Reken met verwachtingswaarde, standaardafwijking, en de binomiale en normale verdeling.", zoektekst: "Kansverdeling, toevalsvariabele, verwachtingswaarde, variantie, sigma, binompdf, binomcdf, klokvorm, vuistregels, normalcdf, invNorm, z-waarde, wortel-n-wet, continuïteitscorrectie, Poisson, geometrische en exponentiële verdeling.",
+    plaatje: "img/kansverdelingen.jpg",
+    bestand: "wiskunde/kansverdelingen.html"
+  },
+  {
     vak: "rekenen", onderwerp: "rekenen",
     titel: "Rekenmachine fx-82NL+",
     schooltype: "geen", bouw: "geen",
