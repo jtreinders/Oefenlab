@@ -75,6 +75,14 @@ U['p6']='''<ul><li>De vier hoeken van een vierhoek zijn samen <b>360°</b>. Een 
 <li>Een veelhoek verdeel je met diagonalen vanuit één hoekpunt in driehoeken. Een vijfhoek: 3 driehoeken, dus 540°. Een zeshoek: 4 driehoeken, dus 720°.</li></ul>
 <p class="regel">Hoekensom van een veelhoek: (aantal hoekpunten − 2) × 180°.</p>
 <div data-hulp="vf-vierhoek-som"></div><div data-hulp="vf-vierhoek-eigenschappen"></div>'''
+U['p8']='''<p><b>Snijdende lijnen</b></p><ul><li><b>Overstaande hoeken</b> liggen tegenover elkaar. Ze zijn even groot.</li><li>Twee hoeken naast elkaar op een rechte lijn vormen een <b>gestrekte hoek</b>. Samen zijn ze 180°.</li></ul>
+<div data-hulp="vf-regels-snij"></div>
+<p><b>Evenwijdige lijnen met een snijlijn</b></p><ul><li><b>F-hoeken</b> liggen op dezelfde plek bij de twee snijpunten. Ze zijn even groot.</li><li><b>Z-hoeken</b> liggen tussen de twee lijnen, elk aan een andere kant van de snijlijn. Ze zijn even groot.</li></ul>
+<p>De F en de Z kunnen ook gedraaid of gespiegeld zijn.</p>
+<div data-hulp="vf-regels-evenwijdig"></div>
+<p class="regel">F-hoeken en Z-hoeken zijn alleen even groot als de lijnen evenwijdig zijn. Kijk dus eerst of er pijltjes staan.</p>
+<p>Kun je een hoek niet in één keer vinden? Schrijf dan bij elke hoek die je weet het aantal graden. Schrijf ook de regel erbij die je gebruikt.</p>
+<div data-hulp="vf-regels-route"></div>'''
 J='<td class="j">✓</td>'; N='<td class="n">–</td>'
 rows=[('twee paar evenwijdige zijden','VRrP'),('minstens één paar evenwijdige zijden','VRrPGTt'),('alle zijden even lang','Vr'),('overstaande zijden even lang','VRrP'),('vier rechte hoeken','VR'),
  ('diagonalen staan loodrecht op elkaar','Vrv'),('diagonalen delen elkaar middendoor','VRrP'),('diagonalen even lang','VRG'),('minstens één symmetrieas','VRrvG')]
@@ -95,6 +103,7 @@ SITE=[
  P('p4','parallellogram-ruit.html','Parallellogram en ruit','Eigenschappen, vierde punt in een rooster en tekenen met maten.','Een parallellogram heeft twee paar evenwijdige zijden. Een ruit is een parallellogram met vier even lange zijden.',[('eig',4),('punt',3),('ruit',3),('maten',2)]),
  P('p5','vlieger-trapezium.html','Vlieger en trapezium','Eigenschappen, spiegelen en het vierde punt kiezen.','Een vlieger heeft een diagonaal als symmetrieas. Een trapezium heeft twee evenwijdige zijden.',[('eig',4),('vlieger',3),('welke',3),('trap',4)]),
  P('p6','hoeken-vierhoek.html','Hoeken in vierhoeken','Hoekensom 360°, eigenschappen gebruiken en veelhoeken.','De vier hoeken van een vierhoek zijn samen 360°.',[('som',4),('eig',4),('veel',3)]),
+ P('p8','hoeken-lijnen.html','Hoeken bij lijnen','Overstaande hoeken, gestrekte hoek, F-hoeken en Z-hoeken.','Weet je één hoek? Dan vind je de andere hoeken met vaste regels.',[('kruis',4),('herken',4),('fz',4),('combi',4)]),
  P('p7','door-elkaar.html','Alles door elkaar','Opgaven uit alle onderdelen door elkaar, plus tekenen.','Nu staan alle soorten opgaven door elkaar. Herken eerst wat voor figuur het is.',[('mix',8),('teken',2)]),
 ]
 NAV=json.dumps([dict(id=p['id'],f=p['f'],t=p['t'],lv=p['lv']) for p in SITE],ensure_ascii=False)
@@ -114,7 +123,7 @@ HEAD='''<!DOCTYPE html>
 <body data-vak="wiskunde">
 '''
 # Korte omschrijving per les voor zoekmachines (meta description).
-BESCHRIJVING={'namen.html': 'Leer de namen van vlakke figuren: driehoeken, vierhoeken en andere veelhoeken. Herken ze aan hun zijden en hoeken.', 'driehoeken-tekenen.html': 'Teken driehoeken uit gegeven zijden en hoeken, stap voor stap met hulp.', 'vlieger-trapezium.html': 'Herken een vlieger en een trapezium aan hun zijden en hoeken, en reken hoeken uit.', 'hoeken-vierhoek.html': 'Reken ontbrekende hoeken uit in vierhoeken. De hoeken van een vierhoek zijn samen 360°.', 'parallellogram-ruit.html': 'Herken een parallellogram en een ruit aan hun zijden en hoeken, en reken hoeken uit.', 'hoeken-driehoek.html': 'Reken ontbrekende hoeken uit in een driehoek. De hoeken van een driehoek zijn samen 180°.', 'door-elkaar.html': 'Alle opgaven over vlakke figuren door elkaar: herken de figuur, noem de naam en reken hoeken uit.'}
+BESCHRIJVING={'namen.html': 'Leer de namen van vlakke figuren: driehoeken, vierhoeken en andere veelhoeken. Herken ze aan hun zijden en hoeken.', 'driehoeken-tekenen.html': 'Teken driehoeken uit gegeven zijden en hoeken, stap voor stap met hulp.', 'vlieger-trapezium.html': 'Herken een vlieger en een trapezium aan hun zijden en hoeken, en reken hoeken uit.', 'hoeken-vierhoek.html': 'Reken ontbrekende hoeken uit in vierhoeken. De hoeken van een vierhoek zijn samen 360°.', 'parallellogram-ruit.html': 'Herken een parallellogram en een ruit aan hun zijden en hoeken, en reken hoeken uit.', 'hoeken-driehoek.html': 'Reken ontbrekende hoeken uit in een driehoek. De hoeken van een driehoek zijn samen 180°.', 'hoeken-lijnen.html': 'Bereken hoeken bij snijdende en evenwijdige lijnen met overstaande hoeken, F-hoeken, Z-hoeken en de hoekensom.', 'door-elkaar.html': 'Alle opgaven over vlakke figuren door elkaar: herken de figuur, noem de naam en reken hoeken uit.'}
 def page(p):
     return HEAD.format(title='Vlakke figuren · '+p['t'],bestand=p['f'],desc=BESCHRIJVING[p['f']],css=css)+f'''<main class="wrap">
   <nav class="top" aria-label="Navigatie"><a href="index.html#oefen">← Vlakke figuren: overzicht</a><span class="nr" id="lesnr"></span></nav>

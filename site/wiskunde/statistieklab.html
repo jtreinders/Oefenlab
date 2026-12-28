@@ -46,10 +46,15 @@
 .veld input{width:6.5em;min-height:44px;font-size:1.15rem;padding:4px 8px;border:2px solid var(--line);border-radius:10px;background:var(--paper,#fff);font-variant-numeric:tabular-nums}
 .veld input:focus{border-color:var(--green)}
 .veld .eenh{min-width:2.6em}
+.steelvelden .veld{flex-wrap:nowrap}
+.steelvelden .veld>span:first-child{flex:0 0 2.2em;text-align:right;font-weight:700;font-size:1.15rem;padding-right:8px;border-right:3px solid var(--ink);align-self:stretch;display:flex;align-items:center;justify-content:flex-end}
+.steelvelden .veld input{flex:1 1 auto;width:auto;min-width:0;letter-spacing:.15em}
+#vlijst{width:100%;min-height:88px;font-size:1.05rem;line-height:1.5;padding:8px;border:2px solid var(--line);border-radius:10px;font-family:inherit}
 .ptab{border-collapse:collapse;margin:8px 0;font-variant-numeric:tabular-nums;max-width:100%}
 .ptab th,.ptab td{border:1px solid var(--line);padding:4px 8px;text-align:center}
 .ptab th{background:var(--wash)}
 .ptabwrap{overflow-x:auto;max-width:100%}
+#left,#left>*{min-width:0;max-width:100%}
 .data{display:grid;gap:6px;margin:8px 0}
 .data label{display:flex;align-items:center;gap:8px}
 .data label span{flex:1 1 6em}
@@ -84,7 +89,7 @@
     <summary>Voor de docent: leerdoelen en keuzes</summary>
     <p>Dit lab hoort bij statistiek in leerjaar 2 (vmbo-kgt en vmbo-t/havo). De leerdoelen staan op het tabblad Uitleg onder <i>Dit leer je</i>. Procenten (procentuele toename en afname, korting) oefenen leerlingen bij <a href="procentenlab/index.html">Procenten</a>. De onderdelen kwartielen, boxplot en klassenindeling horen bij havo/vwo leerjaar 3. Zo bepaalt het lab de kwartielen: Q1 en Q3 zijn de medianen van de linker- en rechterhelft, bij een oneven aantal zonder de mediaan.</p>
     <p>Voor vwo 3 staat ook <i>Boxplot tekenen</i>: vanuit een frequentietabel de vijfgetallensamenvatting bepalen en de boxplot opbouwen. De uitleg heeft stappen over klassenindeling en het tekenen van een boxplot.</p>
-    <p>Tekenen gaat hier door te slepen: staven, punten en de grenzen van de sectoren. Alles kan ook met het toetsenbord (Tab naar een rond punt, dan de pijltjes; met Shift in stappen van 10). Tekenen op papier blijft nodig; dit lab oefent de stappen en de controle.</p>
+    <p>Tekenen gaat hier door te slepen: staven, punten en de grenzen van de sectoren. Alles kan ook met het toetsenbord (Tab naar een rond punt, dan de pijltjes; met Shift in stappen van 10). Bij <i>Steelbladdiagram maken</i> typt de leerling per tiental de bladeren; het diagram groeit mee. Bij <i>Vrij proberen</i> maakt het lab een steelbladdiagram van eigen getallen. Tekenen op papier blijft nodig; dit lab oefent de stappen en de controle.</p>
     <p>Afronden: percentages op één decimaal, hoeken op hele graden, een gemiddelde op één decimaal. Een sector telt goed als hij tot 2° naast de juiste hoek ligt. Alle getallen en situaties zijn verzonnen.</p>
     <p>Oefenen: een ronde heeft 6 vragen, 5 foutloos is beheerst. Een vraag telt als fout na een fout antwoord of na <i>Doe voor</i>. Bij <i>Zelfstandig</i> vervallen de tussenstappen. Het steelbladdiagram is kort en voor iedereen open.</p>
   </details>
@@ -93,10 +98,10 @@
 <!-- over-dit-onderdeel: gemaakt door tools/over_onderdeel.py -->
 <details class="over-onderdeel" style="max-width:68ch;margin:32px auto 16px;padding:0 16px;font-size:15px;line-height:1.5;color:#4a5568">
 <summary style="cursor:pointer;padding:12px 0">Over dit onderdeel</summary>
-<p>Lees diagrammen af en teken ze zelf: staafdiagram, histogram, lijndiagram en cirkeldiagram. Bereken het gemiddelde, de mediaan en de modus.</p>
+<p>Lees diagrammen af en teken ze zelf: staafdiagram, histogram, lijndiagram en cirkeldiagram. Bereken het gemiddelde, de mediaan en de modus. Maak zelf een steelbladdiagram.</p>
 <p>Wiskunde · Procenten en statistiek · beide</p>
 <p>Wat je hier leert:</p>
-<ul><li>Je kunt een beelddiagram, staafdiagram, lijndiagram en cirkeldiagram aflezen.</li><li>Je kunt een staafdiagram tekenen.</li><li>Je kunt een frequentietabel maken en een histogram tekenen.</li><li>Je kunt een steelbladdiagram aflezen.</li><li>Je kunt een lijndiagram tekenen.</li><li>Je kunt een cirkeldiagram tekenen.</li><li>Je kunt het gemiddelde berekenen.</li><li>Je kunt het gewogen gemiddelde en het gemiddelde uit een frequentietabel berekenen.</li><li>Je kunt de mediaan en de modus bepalen.</li><li>Je kunt kwartielen, kwartielafstand en spreidingsbreedte bepalen.</li><li>Je kunt een boxplot aflezen.</li><li>Je kunt werken met een klassenindeling.</li></ul>
+<ul><li>Je kunt een beelddiagram, staafdiagram, lijndiagram en cirkeldiagram aflezen.</li><li>Je kunt een staafdiagram tekenen.</li><li>Je kunt een frequentietabel maken en een histogram tekenen.</li><li>Je kunt een steelbladdiagram aflezen.</li><li>Je kunt een lijndiagram tekenen.</li><li>Je kunt een cirkeldiagram tekenen.</li><li>Je kunt het gemiddelde berekenen.</li><li>Je kunt het gewogen gemiddelde en het gemiddelde uit een frequentietabel berekenen.</li><li>Je kunt de mediaan en de modus bepalen.</li><li>Je kunt kwartielen, kwartielafstand en spreidingsbreedte bepalen.</li><li>Je kunt een boxplot aflezen.</li><li>Je kunt werken met een klassenindeling.</li><li>Je kunt een steelbladdiagram maken.</li></ul>
 <p>Verwante onderdelen:</p>
 <ul><li><a href="../wiskunde/procentenlab/index.html">Procenten</a></li><li><a href="../wiskunde/kanslab/index.html">Kans</a></li><li><a href="../wiskunde/tellen-en-kansregels.html">Tellen en kansregels</a></li><li><a href="../wiskunde/kansverdelingen.html">Kansverdelingen</a></li></ul>
 </details>
@@ -303,7 +308,7 @@ function vAflezen(){
           tip:`Tel de poppetjes en doe keer ${per}.`,uit:`${nl(vals[i]/per)} × ${per} = ${nl(vals[i])} ${c.eenheid}`}],
       res:`Beelddiagram: ${cats[i]} = ${nl(vals[i])} ${c.eenheid}`};}
   if(soort==='staaf'||soort==='lijn'){const c=soort==='staaf'?kies(STAAF):kies(LIJN),cats=c.cats;
-    const {stap,ymax}=schaal(soort==='staaf'?rnd(12,90):c.hi),h=stap>=10?stap/2:stap;
+    const {stap,ymax}=schaal(soort==='staaf'?rnd(12,90):c.hi),h=stap>=10&&stap%2===0?stap/2:stap;
     const vals=cats.map(()=>soort==='lijn'?klem(Math.round(rnd(c.lo||0,c.hi)/h)*h,0,ymax):rnd(1,Math.floor(ymax/h))*h);
     if(c.stijgend)vals.sort((a,b)=>a-b);
     const d={titel:c.titel,cats,vals,ymax,stap,ylab:c.ylab},sc=()=>soort==='staaf'?dStaaf(d):dLijn(d);
@@ -329,7 +334,7 @@ function vAflezen(){
     res:`Cirkeldiagram: ${pct[i]}% van ${totaal} = ${nl(aantal)}`};
 }
 function vStaafTeken(){
-  const c=kies(STAAF),cats=c.cats.length>5?c.cats.slice(0,5):c.cats,{stap,ymax}=schaal(rnd(15,80)),e=stap>=10?stap/2:1;
+  const c=kies(STAAF),cats=c.cats.length>5?c.cats.slice(0,5):c.cats,{stap,ymax}=schaal(rnd(15,80)),e=stap>=10?(stap%2?stap/5:stap/2):1;
   const vals=cats.map(()=>rnd(1,Math.floor(ymax/e))*e),max=Math.max(...vals),d={titel:c.titel,cats,vals,ymax,stap,ylab:c.ylab};
   return {tag:'staafdiagram tekenen',ask:`Teken een staafdiagram bij de tabel.${tabelLiggend([['',...cats],[c.eenheid,...vals.map(nl)]])}`,big:'Teken het staafdiagram.',cap:[c.titel,'Sleep de bovenkant van elke staaf naar de goede hoogte.'],
     scene:(f)=>f>=2?dStaaf(d):dStaaf({...d,vals:cats.map(()=>0),titel:f>=1?c.titel:''}),
@@ -350,7 +355,7 @@ function vHisto(){
     res:`Histogram: ${opt.titel}`};
 }
 function vLijnTeken(){
-  const c=kies(LIJN),{stap,ymax}=schaal(c.hi),e=stap>=10?stap/2:1;
+  const c=kies(LIJN),{stap,ymax}=schaal(c.hi),e=stap>=10?(stap%2?stap/5:stap/2):1;
   let vals=c.cats.map(()=>klem(Math.round(rnd(c.lo,c.hi)/e)*e,0,ymax));if(c.stijgend)vals.sort((a,b)=>a-b);
   const d={titel:c.titel,cats:c.cats,vals,ymax,stap,ylab:c.ylab};
   return {tag:'lijndiagram tekenen',ask:`Teken een lijndiagram bij de tabel.${tabelLiggend([['',...c.cats],[c.eenheid,...vals.map(nl)]])}`,big:'Teken het lijndiagram.',cap:[c.titel,'Sleep elk punt naar de goede hoogte. De lijn verbindt de punten.'],
@@ -388,6 +393,35 @@ function vSteelblad(){
       {t:'Lees af',type:'getal',hint:vr==='n'?'Tel alle bladeren: elk cijfer rechts is één waarde.':vr==='boven'?`Tel alle waarden vanaf ${grens}.`:'De bladeren staan op volgorde. Kijk naar de eerste of de laatste rij.',velden:[{l:'antwoord',a:q[1],e:vr==='n'||vr==='boven'?opt.wie:opt.woord}],
       diag:vr==='n'?[[stammen.length,'Je hebt de rijen geteld. Tel de bladeren: elk cijfer rechts is één waarde.']]:vr==='min'?[[bladen[0][0],'Dat is alleen het blad. Zet het tiental ervoor.']]:[],tip:'Elk cijfer rechts van de streep is één waarde.',uit:`Het antwoord is ${q[1]}.`}],
     res:`Steelblad: ${q[0]} ${q[1]}`};
+}
+// Zelf maken: kies de steel, typ per rij de bladeren op volgorde en tel na.
+function vSteelMaak(){
+  const opt=kies([{titel:'Leeftijd van de deelnemers',wie:'deelnemers',woord:'jaar',lo:1},{titel:'Aantal sit-ups in één minuut',wie:'sporters',woord:'sit-ups',lo:2},{titel:'Reistijd in minuten',wie:'reizigers',woord:'minuten',lo:1},{titel:'Punten bij een spelletjesavond',wie:'spelers',woord:'punten',lo:4}]);
+  const k=rnd(3,4),n=rnd(9,13),stammen=Array.from({length:k},(_,i)=>opt.lo+i),leeg=k===4&&Math.random()<.4?stammen[rnd(1,2)]:null;let data;
+  do{data=Array.from({length:n},()=>kies(stammen.filter(x=>x!==leeg))*10+rnd(0,9));if(Math.random()<.8)data[1]=data[0];data=hussel(data);}while(![stammen[0],stammen[k-1]].every(x=>data.some(y=>Math.floor(y/10)===x))||stammen.some(x=>data.filter(y=>Math.floor(y/10)===x).length>6));
+  const bladen=stammen.map(x=>opVolgorde(data.filter(y=>Math.floor(y/10)===x).map(y=>y%10))),gr=Math.max(...data),kl=Math.min(...data),en=a=>a.slice(0,-1).join(', ')+' en '+a[a.length-1];
+  const opts=[{t:en(stammen),ok:true},{t:en(stammen.slice(0,-1)),f:`De hoogste waarde is ${gr}. Dan heb je ook ${stammen[k-1]} nodig.`},{t:'0 tot en met 9',f:'De cijfers 0 tot en met 9 zijn de bladeren. Op de steel staan de tientallen.'}];
+  if(leeg)opts.push({t:en(stammen.filter(x=>x!==leeg)),f:`Er is geen waarde met tiental ${leeg}. Toch zet je ${leeg} op de steel. Zo zie je dat er een gat zit.`});
+  const d={titel:opt.titel,stammen};
+  return {tag:'steelbladdiagram maken',ask:`${opt.titel}: <b>${data.join(', ')}</b>.`,big:'Maak een steelbladdiagram.',cap:[opt.titel,'Links de tientallen, rechts de eenheden van klein naar groot.'],
+    scene:f=>f>=2?dSteelblad({...d,bladen}):f>=1?dSteelblad({...d,bladen:stammen.map(()=>[])}):dKaartjes({titel:opt.titel,getallen:data}),
+    steps:[{t:'Welke getallen komen op de steel?',tussen:true,type:'keuze',hint:`Zoek de laagste en de hoogste waarde: ${kl} en ${gr}. Neem alle tientallen van laag tot hoog.`,opts:hussel(opts)},
+      {t:'Vul de bladeren in',type:'steel',hint:'Typ per rij alleen het laatste cijfer van elk getal. Zet de cijfers op volgorde. Komt een getal twee keer voor? Schrijf het blad dan ook twee keer.',steel:{...d,bladen},uit:stammen.map((x,i)=>`${x} | ${bladen[i].join(' ')}`).join(' &nbsp;·&nbsp; ')},
+      {t:'Tel na',tussen:true,type:'getal',hint:`Tel alle bladeren. Het moeten er evenveel zijn als er ${opt.wie} zijn.`,velden:[{l:'aantal bladeren',a:n,e:''}],diag:[[k,'Dat is het aantal rijen. Tel de bladeren, dus de cijfers rechts van de streep.']],tip:'Elk cijfer rechts van de streep is één blad.',uit:`${n} bladeren en ${n} getallen: er is niets vergeten.`}],
+    res:`Steelbladdiagram maken: ${opt.titel}`};
+}
+// Losse cijfers uit de invoer; spaties en komma's mogen. "31 35" (hele getallen) herkennen we apart.
+const bladCijfers=t=>(String(t||'').match(/\d/g)||[]).map(Number);
+function steelFout(st,inv){
+  for(let i=0;i<st.stammen.length;i++){const s=st.stammen[i],g=st.bladen[i],w=bladCijfers(inv[i]),delen=String(inv[i]||'').split(/[^\d]+/).filter(Boolean);
+    if(w.join()===g.join())continue;
+    if(delen.length&&delen.every(x=>x.length===2&&x[0]===String(s)))return [i,`Rij ${s}: schrijf alleen het laatste cijfer. Het tiental ${s} staat al op de steel.`];
+    if(!g.length)return [i,`Er is geen getal met tiental ${s}. Laat rij ${s} leeg.`];
+    if(opVolgorde(w).join()===g.join())return [i,`Rij ${s}: de goede bladeren, maar nog niet op volgorde. Zet ze van klein naar groot.`];
+    if(w.length<g.length&&new Set(w).size===new Set(g).size)return [i,`Rij ${s}: je mist een blad. Komt een getal twee keer voor, dan schrijf je het blad ook twee keer.`];
+    if(w.length!==g.length)return [i,`Rij ${s}: je hebt ${w.length} ${w.length===1?'blad':'bladeren'}, maar er zijn ${g.length} getallen met tiental ${s}.`];
+    return [i,`Rij ${s}: het aantal klopt, maar er zit een verkeerd blad bij. Streep in de rij getallen af wat je al hebt.`];}
+  return null;
 }
 function vGemiddelde(){
   const neg=Math.random()<.35,n=rnd(5,8),g=Array.from({length:n},()=>neg?rnd(-8,9):rnd(2,25));
@@ -509,6 +543,7 @@ const LEVELS=[
   {id:2,title:'Staafdiagram tekenen',ex:'gelijke stappen vanaf 0',desc:'Kies de verdeling van de as en sleep de staven op hun plek.',maak:vStaafTeken},
   {id:3,title:'Frequentietabel en histogram',ex:'turven → frequentie → staven tegen elkaar',desc:'Tel de turven en teken een histogram.',maak:vHisto},
   {id:4,title:'Steelbladdiagram',ex:'3 | 4 betekent 34',desc:'Lees een steelbladdiagram af.',maak:vSteelblad},
+  {id:16,title:'Steelbladdiagram maken',ex:'24, 21, 35 → 2 | 1 4 en 3 | 5',desc:'Zet een rij getallen zelf in een steelbladdiagram.',maak:vSteelMaak},
   {id:5,title:'Lijndiagram tekenen',ex:'punten verbinden',desc:'Zet de punten op de goede hoogte.',maak:vLijnTeken},
   {id:6,title:'Cirkeldiagram tekenen',ex:'% → × 3,6 → hoek',desc:'Bereken percentages en hoeken. Teken dan de sectoren.',maak:vCirkelTeken},
   {id:7,title:'Gemiddelde',ex:'som : aantal',desc:'Bereken het gemiddelde, ook met negatieve getallen.',maak:vGemiddelde},
@@ -518,7 +553,7 @@ const LEVELS=[
   {id:12,title:'Boxplot aflezen',ex:'elk stuk is 25%',desc:'Lees percentages en de kwartielafstand af in een boxplot.',maak:vBoxplot},
   {id:15,title:'Boxplot tekenen',ex:'tabel → vijf getallen → boxplot',desc:'Bepaal de vijfgetallensamenvatting uit een tabel en teken de boxplot.',maak:vBoxTekenen},
   {id:13,title:'Klassenindeling',ex:'20–<30: 30 telt niet mee',desc:'Maak een frequentietabel met klassen en vind de modale klasse.',maak:vKlassen},
-  {id:10,title:'Alles door elkaar',ex:'welke aanpak past?',desc:'Alle onderdelen door elkaar.',maak:()=>kies([vAflezen,vStaafTeken,vHisto,vSteelblad,vLijnTeken,vCirkelTeken,vGemiddelde,vGewogen,vMedMod,vKwartielen,vBoxplot,vKlassen,vBoxTekenen])()},
+  {id:10,title:'Alles door elkaar',ex:'welke aanpak past?',desc:'Alle onderdelen door elkaar.',maak:()=>kies([vAflezen,vStaafTeken,vHisto,vSteelblad,vSteelMaak,vLijnTeken,vCirkelTeken,vGemiddelde,vGewogen,vMedMod,vKwartielen,vBoxplot,vKlassen,vBoxTekenen])()},
 ];
 const ROUND_LEN=6,MASTER=5,SUPPORT=['full','medium','none'],SUP_LABEL={full:'Met hulp',medium:'Minder hulp',none:'Zelfstandig'};
 let PROG=lees('voortgang',{}),R=null,Q=null;
@@ -557,6 +592,8 @@ function stapHTML(s,i){
   let h=`<section class="card step ${done?'done':''}"><h3><span class="num">${i+1}</span>${s.t}</h3>${done?'':hint(s.hint)}`;
   if(s.type==='keuze')h+=`<div class="choices">${s.opts.map((o,k)=>`<button type="button" class="choice ${done&&o.ok?'ok':''}" data-stap="${i}" data-k="${k}" ${done?'disabled':''}>${esc(o.t)}</button>`).join('')}</div>`;
   else if(s.type==='teken')h+=`${done||R.support!=='none'?'':`<p class="small">Sleep in het beeld. Met het toetsenbord: Tab naar een rond punt en dan de pijltjes.</p>`}<div class="actions"><button type="button" class="btn" data-tc="${i}" ${done?'disabled':''}>Controleer</button><button type="button" class="btn sec" data-tv="${i}" ${done?'disabled':''}>Doe voor</button></div>`;
+  else if(s.type==='steel')h+=`<form data-sf="${i}" novalidate><div class="velden steelvelden">${s.steel.stammen.map((v,k)=>`<label class="veld"><span>${v}</span><input id="in${i}_${k}" aria-label="Bladeren bij steel ${v}" inputmode="numeric" autocomplete="off" value="${esc(Q.inv[i]?.[k]??'')}" ${done?'disabled':''}></label>`).join('')}</div>
+      <div class="actions"><button class="btn" ${done?'disabled':''}>Controleer</button><button type="button" class="btn sec" data-sv="${i}" ${done?'disabled':''}>Doe voor</button></div></form>`;
   else h+=`<form data-f="${i}" novalidate><div class="velden">${s.velden.map((v,k)=>`<label class="veld"><span>${esc(v.l)}</span><input id="in${i}_${k}" inputmode="decimal" autocomplete="off" value="${esc(Q.inv[i]?.[k]??'')}" ${done?'disabled':''}><span class="eenh">${esc(v.e)}</span></label>`).join('')}</div>
       <div class="actions"><button class="btn" ${done?'disabled':''}>Controleer</button><button type="button" class="btn sec" data-voor="${i}" ${done?'disabled':''}>Doe voor</button></div></form>`;
   h+=`<div class="${fb.c}" id="fb${i}" aria-live="polite">${fb.h}</div>`;
@@ -572,8 +609,10 @@ function tekenHuidig(){const s=Q.steps[Q.stap];return s&&s.type==='teken'&&!Q.kl
 function beeldVraag(){
   const s=tekenHuidig();
   if(s){if(!Q.tk)Q.tk=s.tk.start.slice();TK={soort:s.tk.soort,max:s.tk.max,eenheid:s.tk.eenheid,vals:Q.tk,teken:()=>toon(s.beeld(Q.tk))};toon(s.beeld(Q.tk));}
-  else{TK=null;toon(Q.scene(fase(),Q.hulp));}
+  else{TK=null;const st=Q.steps[Q.stap];if(st&&st.type==='steel'&&!Q.klaar)steelBeeld(st,Q.inv[Q.stap]||[]);else toon(Q.scene(fase(),Q.hulp));}
 }
+// Het diagram groeit mee met wat de leerling typt.
+const steelBeeld=(s,inv)=>toon(dSteelblad({...s.steel,bladen:s.steel.stammen.map((_,k)=>bladCijfers(inv[k]).slice(0,13))}));
 function renderVraag(focus){
   const L=LEVELS.find(l=>l.id===R.level);
   $('#left').innerHTML=`<div class="qhead"><span>${LEVELS.indexOf(L)+1}. ${L.title} · vraag ${R.i+1} van ${ROUND_LEN}</span><span class="tag">${Q.tag}</span>${supportDots()}<span class="grow"></span><button type="button" class="link" id="stop">Stoppen</button></div>
@@ -597,6 +636,15 @@ function renderVraag(focus){
     fb.className='fb bad';fb.innerHTML=`<b>Niet goed.</b> ${d?d[1]:(s.velden.length>1?`Kijk nog eens naar: ${esc(s.velden[mis].l)}. `:'')+s.tip} Probeer het nog eens.`;
     $(`#in${i}_${mis}`).focus();
   }));
+  $('#left').querySelectorAll('form[data-sf]').forEach(f=>{const i=+f.dataset.sf,s=Q.steps[i],inv=()=>s.steel.stammen.map((_,k)=>$(`#in${i}_${k}`).value);
+    if(i<Q.stap)return;
+    f.addEventListener('input',()=>{Q.inv[i]=inv();steelBeeld(s,Q.inv[i]);});
+    f.addEventListener('submit',e=>{e.preventDefault();const w=Q.inv[i]=inv(),fb=$('#fb'+i);
+      if(!w.some(t=>bladCijfers(t).length)){fb.className='fb hint';fb.textContent='Typ eerst de bladeren in de rijen.';return;}
+      const mis=steelFout(s.steel,w);if(!mis){Q.fbs[i]={c:'fb good',h:`<b>Goed!</b> ${s.uit}`};verder(i);return;}
+      Q.fout=true;fb.className='fb bad';fb.innerHTML=`<b>Niet goed.</b> ${mis[1]} Probeer het nog eens.`;$(`#in${i}_${mis[0]}`).focus();});});
+  $('#left').querySelectorAll('[data-sv]').forEach(b=>b.onclick=()=>{const i=+b.dataset.sv,s=Q.steps[i];
+    Q.fout=true;Q.inv[i]=s.steel.bladen.map(x=>x.join(' '));Q.fbs[i]={c:'fb info',h:`<b>Zo doe je het.</b> ${s.uit}`};verder(i);});
   $('#left').querySelectorAll('[data-voor]').forEach(b=>b.onclick=()=>{const i=+b.dataset.voor,s=Q.steps[i];
     Q.fout=true;Q.inv[i]=s.velden.map(v=>v.toon||nl(v.a));Q.fbs[i]={c:'fb info',h:`<b>Zo doe je het.</b> ${s.uit}`};verder(i);});
   $('#left').querySelectorAll('[data-tc]').forEach(b=>b.onclick=()=>{const i=+b.dataset.tc,s=Q.steps[i],fb=$('#fb'+i);
@@ -640,8 +688,9 @@ const SETS=[
   {id:'cijfers',n:'Cijfers van een toets',cats:['3','4','5','6','7','8','9'],vals:[1,2,4,7,6,3,1],ylab:'aantal leerlingen',eenheid:'leerlingen',freq:true},
   {id:'wacht',n:'Wachttijd bij de kassa (min)',cats:['0–<2','2–<4','4–<6','6–<8','8–<10'],vals:[14,18,13,8,4],ylab:'frequentie',eenheid:'klanten',klassen:true}];
 const SOORT={staaf:'Staafdiagram',histo:'Histogram',lijn:'Lijndiagram',cirkel:'Cirkeldiagram',beeld:'Beelddiagram'};
-let V=Object.assign({set:'vervoer',soort:'staaf',gem:false,med:false,mod:false,data:{}},lees('vrij',{}));
-{const q=new URLSearchParams(location.search).get('soort');if(SOORT[q])V.soort=q;}
+const STEELLIJST='24, 31, 18, 27, 35, 24, 42, 29, 33, 16';
+let V=Object.assign({set:'vervoer',soort:'staaf',gem:false,med:false,mod:false,data:{},lijst:STEELLIJST},lees('vrij',{}));
+{const q=new URLSearchParams(location.search).get('soort');if(SOORT[q])V.soort=q;if(q==='steelblad')V.set='steel';}
 // Een histogram hoort bij getallen in klassen. Bij klassen past een lijndiagram niet, bij temperatuur een beelddiagram niet.
 const magSoort=(k,s)=>!(k==='beeld'&&s.eenheid==='°C')&&!(k==='lijn'&&s.klassen);
 const huidigSet=()=>SETS.find(s=>s.id===V.set)||SETS[0];
@@ -679,13 +728,44 @@ function vrijBeeld(){
   caption(SOORT[V.soort],V.soort==='histo'?'De klassen sluiten op elkaar aan. Daarom staan de staven tegen elkaar.':V.soort==='cirkel'?'Elke sector is percentage × 3,6 graden.':V.soort==='beeld'?'Eén poppetje is een vast aantal. Kijk naar de legenda.':s.freq?'Elke staaf is hoe vaak een cijfer voorkomt.':'Sleep de bovenkant van een staaf of een punt.');
 }
 function syncInvoer(){vals().forEach((x,i)=>{const el=$('#vd'+i);if(el&&document.activeElement!==el)el.value=x;});}
+// Steelbladdiagram van eigen getallen: aparte gegevens, want hier horen losse waarden bij en geen categorieën.
+const keuzeSet=()=>`<label class="small" for="vset">Gegevens</label><select id="vset">${SETS.map(x=>`<option value="${x.id}" ${x.id===V.set?'selected':''}>${x.n}</option>`).join('')}<option value="steel" ${V.set==='steel'?'selected':''}>Eigen getallen in een steelbladdiagram</option></select>`;
+function kiesSet(id){V.set=id;if(id!=='steel'){if(huidigSet().klassen)V.soort='histo';else if(V.soort==='histo')V.soort='staaf';}renderVrij();$('#vset').focus();}
+function renderVrijSteel(){
+  TK=null;
+  $('#left').innerHTML=`<section class="card"><div class="kop"><h2>Vrij proberen</h2>
+      <details class="info"><summary aria-label="Hoe werkt het?"><span aria-hidden="true">?</span></summary><div><p>Typ hele getallen met een komma of spatie ertussen. Het lab maakt er een steelbladdiagram van.</p></div></details></div>
+    <p>Hier zijn geen opgaven en geen score. Typ je eigen getallen. Zet er een getal bij en kijk waar het blad komt.</p>
+    ${keuzeSet()}
+    <label class="small" for="vlijst">Getallen</label><textarea id="vlijst" inputmode="text" spellcheck="false">${esc(V.lijst)}</textarea>
+    <div class="actions"><button type="button" class="btn sec" id="vreset">Opnieuw</button></div>
+    <div class="fb" id="vfb" aria-live="polite"></div>
+    <table class="telling"><tbody id="vtab"></tbody></table></section>`;
+  $('#vset').onchange=e=>kiesSet(e.target.value);
+  $('#vlijst').oninput=e=>{V.lijst=e.target.value;vrijSteelBeeld();};
+  $('#vreset').onclick=()=>{V.lijst=STEELLIJST;renderVrij();$('#vlijst').focus();};
+  vrijSteelBeeld();
+}
+function vrijSteelBeeld(){
+  bewaar('vrij',V);const g=opVolgorde((V.lijst.match(/\d+/g)||[]).map(Number)),fb=$('#vfb'),meld=t=>{fb.className=t?'fb hint':'fb';fb.textContent=t;};
+  const rw=(a,b)=>`<tr><td>${a}</td><td class="som">${b}</td></tr>`;caption('Steelbladdiagram','Links de tientallen (de steel), rechts de eenheden (de bladeren).');
+  if(/\d\.\d/.test(V.lijst))meld('Neem hele getallen, zonder cijfers achter de komma.');else meld('');
+  if(!g.length){$('#vtab').innerHTML='';toon(dSteelblad({stammen:[1,2,3],bladen:[[],[],[]]}));meld('Typ een paar getallen, bijvoorbeeld 24, 31 en 18.');return;}
+  const a=Math.floor(g[0]/10),z=Math.floor(g[g.length-1]/10),M=modi(g);
+  if(z-a>6){meld('De getallen liggen ver uit elkaar. Het diagram past met hoogstens 7 tientallen onder elkaar.');return;}
+  const stammen=Array.from({length:z-a+1},(_,i)=>a+i),bladen=stammen.map(x=>g.filter(y=>Math.floor(y/10)===x).map(y=>y%10));
+  if(bladen.some(b=>b.length>13)){meld('Eén rij wordt te lang voor het beeld. Haal een paar getallen weg.');return;}
+  toon(dSteelblad({stammen,bladen,voorbeeld:stammen.length<7?`${a} | ${bladen[0][0]} betekent ${g[0]}`:''}));
+  $('#vtab').innerHTML=rw('aantal getallen',g.length)+rw('laagste en hoogste',`${g[0]} en ${g[g.length-1]}`)+rw('<b>mediaan</b>',`<b>${nl(mediaan(g))}</b>`)+rw('<b>modus</b>',M.length&&M.length<=3?`<b>${M.map(nl).join(' en ')}</b>`:M.length?'geen duidelijke modus':'geen: elk getal komt één keer voor')+rw('<b>gemiddelde</b>',`≈ <b>${nl(r1(gemid(g)))}</b>`);
+}
 function renderVrij(){
+  if(V.set==='steel')return renderVrijSteel();
   if(V.soort==='histo'&&!huidigSet().klassen)V.set='wacht';
   const s=huidigSet();if(!magSoort(V.soort,s))V.soort=s.klassen?'histo':'staaf';
   $('#left').innerHTML=`<section class="card"><div class="kop"><h2>Vrij proberen</h2>
       <details class="info"><summary aria-label="Hoe werkt het?"><span aria-hidden="true">?</span></summary><div><p>Verander de getallen in de tabel, of sleep in het diagram. Met het toetsenbord: Tab naar een rond punt en dan de pijltjes.</p></div></details></div>
     <p>Hier zijn geen opgaven en geen score. Kies de gegevens en het soort diagram. ${s.klassen?'Verander een frequentie en kijk wat de modale klasse is: de klasse met de hoogste frequentie.':'Zet gemiddelde, mediaan en modus aan en kijk wat er verandert.'}</p>
-    <label class="small" for="vset">Gegevens</label><select id="vset">${SETS.map(x=>`<option value="${x.id}" ${x.id===s.id?'selected':''}>${x.n}</option>`).join('')}</select>
+    ${keuzeSet()}
     <div class="actions"><span class="seg" role="group" aria-label="Soort diagram">${Object.entries(SOORT).filter(([k])=>magSoort(k,s)).map(([k,n])=>`<button type="button" data-soort="${k}" aria-pressed="${V.soort===k}">${n.replace('diagram','')}</button>`).join('')}</span></div>
     <div class="fb" id="vsoortfb" aria-live="polite"></div>
     <div class="data">${s.cats.map((c,i)=>`<label><span>${esc(s.freq?'cijfer '+c:s.klassen?c+' min':c)}</span><input id="vd${i}" type="number" min="0" max="999" inputmode="numeric" value="${vals()[i]}"></label>`).join('')}</div>
@@ -693,7 +773,7 @@ function renderVrij(){
       ${s.klassen?'':'<button type="button" class="btn sec" id="vuit">Voeg een uitschieter toe</button>'}<button type="button" class="btn sec" id="vreset">Opnieuw</button></div>
     <div class="fb" id="vfb" aria-live="polite"></div>
     <table class="telling"><tbody id="vtab"></tbody></table></section>`;
-  $('#vset').onchange=e=>{V.set=e.target.value;if(huidigSet().klassen)V.soort='histo';else if(V.soort==='histo')V.soort='staaf';renderVrij();$('#vset').focus();};
+  $('#vset').onchange=e=>kiesSet(e.target.value);
   $('#left').querySelectorAll('[data-soort]').forEach(b=>b.onclick=()=>{V.soort=b.dataset.soort;const fb=$('#vsoortfb');fb.className='fb';fb.innerHTML='';
     if(V.soort==='histo'&&!s.klassen){renderVrij();$('#left').querySelector('[data-soort="histo"]').focus();const f2=$('#vsoortfb');f2.className='fb info';f2.innerHTML='<b>Andere gegevens.</b> Een histogram hoort bij getallen in klassen, zoals tijd of lengte. Daarom zie je nu de wachttijd bij de kassa.';return;}
     if(V.soort==='staaf'&&s.klassen){fb.className='fb info';fb.innerHTML='<b>Let op.</b> Deze klassen sluiten op elkaar aan. Dan past een histogram beter dan een staafdiagram.';}
@@ -716,6 +796,8 @@ const BIB={cats:['di','wo','do','vr','za'],aant:[197,83,158,121,41]};
 const BIBp=BIB.aant.map(a=>r1(a/600*100)),BIBh=BIBp.map(p=>Math.round(p*3.6));
 const SB={titel:'Leeftijd van de leden van een tennisclub',stammen:[1,2,3,4],bladen:[[2,5,7],[0,3,3,6,8,9],[1,4,4,4,7],[2,6]]};
 const SBdata=SB.stammen.flatMap((s,i)=>SB.bladen[i].map(b=>s*10+b));
+const SM={titel:'Punten bij een spel',data:[37,52,28,35,23,35,58,31,26,52],stammen:[2,3,4,5]};
+SM.klad=SM.stammen.map(s=>SM.data.filter(x=>Math.floor(x/10)===s).map(x=>x%10));SM.bladen=SM.klad.map(opVolgorde);
 const WALKS=[
   {n:'Diagram aflezen',s:[
     {id:'aflezen-legenda',t:'Kijk eerst naar de legenda',p:'In een <b>beelddiagram</b> staat elk plaatje voor een vast aantal. Dat staat in de <b>legenda</b>. Hier is één poppetje 10 leerlingen. Een half poppetje is 5.',sc:()=>dBeeld({titel:'Leerlingen per jaarlaag',cats:['klas 1','klas 2','klas 3','klas 4'],vals:[45,60,35,50],per:10,eenheid:'leerlingen'})},
@@ -731,7 +813,10 @@ const WALKS=[
     {id:'histo-histogram',t:'Histogram',p:'Een <b>histogram</b> is een staafdiagram waarbij de staven <b>tegen elkaar</b> staan. Je gebruikt het bij getallen in klassen, zoals tijd of lengte.',sc:()=>dStaaf({titel:'Wachttijd bij de kassa (min)',cats:['0–<2','2–<4','4–<6','6–<8'],vals:[14,20,13,8],ymax:20,stap:5,ylab:'frequentie',histo:true})}]},
   {n:'Steelbladdiagram',s:[
     {id:'steel-wat',t:'Steel en bladeren',p:'Links van de streep staan de <b>tientallen</b> (de steel). Rechts staan de <b>eenheden</b> (de bladeren). 2 | 3 betekent 23.',sc:()=>dSteelblad({...SB,voorbeeld:'2 | 3 betekent 23 jaar'})},
-    {id:'steel-aflezen',t:'Aflezen',p:`De bladeren staan op volgorde. De jongste is ${SBdata[0]} jaar, de oudste ${SBdata.at(-1)} jaar. Tel alle bladeren: er zijn <b>${SBdata.length} leden</b>.`,sc:()=>dSteelblad({...SB,voorbeeld:'2 | 3 betekent 23 jaar'})}]},
+    {id:'steel-aflezen',t:'Aflezen',p:`De bladeren staan op volgorde. De jongste is ${SBdata[0]} jaar, de oudste ${SBdata.at(-1)} jaar. Tel alle bladeren: er zijn <b>${SBdata.length} leden</b>.`,sc:()=>dSteelblad({...SB,voorbeeld:'2 | 3 betekent 23 jaar'})},
+    {id:'steel-maak',t:'Zelf maken: eerst de steel',p:`Punten van tien spelers: ${SM.data.join(', ')}. De laagste is 23, de hoogste 58. Schrijf de tientallen <b>2, 3, 4 en 5</b> onder elkaar. Ook 4 krijgt een plek, al is er geen score met 4 ervoor.`,sc:()=>dSteelblad({...SM,bladen:[[],[],[],[]]})},
+    {id:'steel-invullen',t:'Dan de bladeren',p:'Ga de rij getallen langs. Schrijf bij elk tiental het <b>laatste cijfer</b>. Bij 37 zet je dus een 7 achter de 3. Streep het getal af. Komt 35 twee keer voor? Schrijf de 5 dan ook twee keer.',sc:()=>dSteelblad({...SM,bladen:SM.klad})},
+    {id:'steel-volgorde',t:'Zet de bladeren op volgorde',p:'Zet de bladeren in elke rij van klein naar groot. Zet er een titel boven en een voorbeeld onder. Tel na: 10 getallen, dus <b>10 bladeren</b>.',sc:()=>dSteelblad({...SM,voorbeeld:'3 | 7 betekent 37 punten'})}]},
   {n:'Lijndiagram',s:[
     {id:'lijn-punten',t:'Zet de punten',p:'Een <b>lijndiagram</b> laat zien hoe iets verandert, bijvoorbeeld de temperatuur per dag. Zet bij elke dag een punt op de goede hoogte.',sc:()=>dLijn({titel:'Temperatuur om 12 uur',cats:WEEK.slice(0,6),vals:[10,13,15,16,13,18],ymax:20,stap:5,ylab:'temperatuur (°C)',alleenPunten:true})},
     {id:'lijn-verbind',t:'Verbind de punten',p:'Verbind de punten met rechte lijnstukken. Nu zie je meteen waar het stijgt en waar het daalt. Van do naar vr daalt de temperatuur 3 graden.',sc:()=>dLijn({titel:'Temperatuur om 12 uur',cats:WEEK.slice(0,6),vals:[10,13,15,16,13,18],ymax:20,stap:5,ylab:'temperatuur (°C)'})}]},
@@ -766,7 +851,8 @@ const WALKS=[
   {n:'Veelgemaakte fouten',s:[
     {id:'fout-sorteren',t:'Eerst sorteren',p:'De mediaan is het <b>middelste getal na sorteren</b>. Bij 7, 2, 9, 4, 5 sorteer je eerst: 2, 4, 5, 7, 9. De mediaan is 5.',sc:()=>foutBeeld('7, 2, 9, 4, 5\nmediaan = 9','2, 4, 5, 7, 9\nmediaan = 5')},
     {id:'fout-even',t:'Even aantal',p:'Bij een even aantal zijn er twee middelste getallen. Neem het <b>gemiddelde</b> van die twee: bij 3, 5, 8, 10 is de mediaan (5 + 8) : 2 = 6,5.',sc:()=>foutBeeld('3, 5, 8, 10\nmediaan = 5','3, 5, 8, 10\nmediaan = (5 + 8) : 2 = 6,5')},
-    {id:'fout-spreiding',t:'Spreidingsbreedte',p:'Spreidingsbreedte = grootste − kleinste. Kwartielafstand = Q3 − Q1. Het zijn <b>verschillen</b>, geen getallen uit de rij.',sc:()=>foutBeeld('min 2, max 9\nspreidingsbreedte = 9','min 2, max 9\nspreidingsbreedte = 9 − 2 = 7')}]},
+    {id:'fout-spreiding',t:'Spreidingsbreedte',p:'Spreidingsbreedte = grootste − kleinste. Kwartielafstand = Q3 − Q1. Het zijn <b>verschillen</b>, geen getallen uit de rij.',sc:()=>foutBeeld('min 2, max 9\nspreidingsbreedte = 9','min 2, max 9\nspreidingsbreedte = 9 − 2 = 7')},
+    {id:'fout-steelblad',t:'Dubbele waarden',p:'Elk getal krijgt zijn <b>eigen blad</b>. Komt 24 twee keer voor, dan staat de 4 er ook twee keer.',sc:()=>foutBeeld('24, 24, 27\n2 | 4 7','24, 24, 27\n2 | 4 4 7')}]},
 ];
 let WI=0,W=0,speel=null;
 function stopSpeel(){if(speel){clearTimeout(speel);speel=null;}}
@@ -786,7 +872,7 @@ function renderUitleg(){
         <li>Je kunt een beelddiagram, staafdiagram, lijndiagram en cirkeldiagram aflezen.</li>
         <li>Je kunt een staafdiagram tekenen.</li>
         <li>Je kunt een frequentietabel maken en een histogram tekenen.</li>
-        <li>Je kunt een steelbladdiagram aflezen.</li>
+        <li>Je kunt een steelbladdiagram aflezen en zelf maken.</li>
         <li>Je kunt een lijndiagram tekenen.</li>
         <li>Je kunt een cirkeldiagram tekenen.</li>
         <li>Je kunt het gemiddelde berekenen.</li>
@@ -799,6 +885,7 @@ function renderUitleg(){
       <table><thead><tr><th>Diagram</th><th>Gebruik je voor</th></tr></thead><tbody>
         <tr><td>staafdiagram</td><td>aantallen per soort vergelijken</td></tr>
         <tr><td>histogram</td><td>getallen in klassen, zoals tijd of lengte; staven tegen elkaar</td></tr>
+        <tr><td>steelbladdiagram</td><td>losse getallen op volgorde; je ziet elke waarde nog</td></tr>
         <tr><td>lijndiagram</td><td>verandering in de tijd</td></tr>
         <tr><td>cirkeldiagram</td><td>delen van een geheel (samen 100%)</td></tr></tbody></table>
       <table><thead><tr><th>Maat</th><th>Zo vind je hem</th></tr></thead><tbody>

@@ -18,6 +18,8 @@ TOETSLAB.add({
   {id:'machten',t:'Je kunt rekenen met machten van letters.',lab:L},
   {id:'breuken',t:'Je kunt breuken met letters optellen, vermenigvuldigen en delen.',lab:L},
   {id:'wetnot',t:'Je kunt getallen in de wetenschappelijke notatie schrijven en ermee rekenen.',lab:L},
+  {id:'machtdeel',t:'Je kunt machten delen en rekenen met exponent 0 en negatieve exponenten.',lab:L},
+  {id:'omschrijf',t:'Je kunt een letter vrijmaken in een formule.',lab:L},
  ],
  vragen:[
   /* termen */
@@ -47,6 +49,32 @@ TOETSLAB.add({
   {id:'rml19',rtti:'R',ld:'wetnot',type:'mc',q:'Hoe schrijf je 3 200 000 in de wetenschappelijke notatie?',opts:['3,2 · 10⁶','32 · 10⁵','3,2 · 10⁵','0,32 · 10⁷'],a:0,uitleg:'Het getal voor de 10-macht ligt tussen 1 en 10. De komma schuift 6 plaatsen.'},
   {id:'rml20',rtti:'T1',ld:'wetnot',type:'mc',q:'Hoe schrijf je 0,0006 in de wetenschappelijke notatie?',opts:['6 · 10⁻⁴','6 · 10⁴','6 · 10⁻³','0,6 · 10⁻³'],a:0,uitleg:'De komma schuift 4 plaatsen naar rechts: exponent −4.'},
   {id:'rml21',rtti:'T2',ld:'wetnot',type:'mc',q:'(5 · 10³) · (4 · 10⁵) = …',opts:['2 · 10⁹','20 · 10⁸','2 · 10⁸','9 · 10⁸'],a:0,uitleg:'5 · 4 = 20 en 10³ · 10⁵ = 10⁸. 20 · 10⁸ = 2 · 10⁹.'},
+  /* machten delen en formule omschrijven: gemaakt met bronnen/toetslab/wiskunde/aanvullingen.py */
+  {id:'rml22',familie:'rml22',ld:'machtdeel',type:'mc',q:'Herleid: 12a⁸ : 3a³',opts:['4a⁵','9a⁵','4a¹¹'],a:0,uitleg:'Deel de getallen: 12 : 3 = 4. Trek de exponenten af: 8 − 3 = 5.',rtti:'T1'},
+  {id:'rml22-2',familie:'rml22',ld:'machtdeel',type:'mc',q:'Herleid: 12a⁹ : 3a³',opts:['4a⁶','9a⁶','4a¹²'],a:0,uitleg:'Deel de getallen: 12 : 3 = 4. Trek de exponenten af: 9 − 3 = 6.',rtti:'T1'},
+  {id:'rml22-3',familie:'rml22',ld:'machtdeel',type:'mc',q:'Herleid: 6a⁷ : 2a²',opts:['3a⁵','4a⁵','3a⁹'],a:0,uitleg:'Deel de getallen: 6 : 2 = 3. Trek de exponenten af: 7 − 2 = 5.',rtti:'T1'},
+  {id:'rml22-4',familie:'rml22',ld:'machtdeel',type:'mc',q:'Herleid: 8a⁹ : 2a⁴',opts:['4a⁵','6a⁵','4a¹³'],a:0,uitleg:'Deel de getallen: 8 : 2 = 4. Trek de exponenten af: 9 − 4 = 5.',rtti:'T1'},
+  {id:'rml22-5',familie:'rml22',ld:'machtdeel',type:'mc',q:'Herleid: 9a⁶ : 3a⁴',opts:['3a²','6a²','3a¹⁰'],a:0,uitleg:'Deel de getallen: 9 : 3 = 3. Trek de exponenten af: 6 − 4 = 2.',rtti:'T1'},
+  {id:'rml23',familie:'rml23',ld:'machtdeel',type:'getal',q:'Bereken 7⁰ + 3.',a:4,tol:0,uitleg:'7⁰ = 1, dus 1 + 3 = 4.',rtti:'R',fouten:[[3,'Een macht met exponent 0 is 1, niet 0.'],[10,'7⁰ is 1, niet 7.']]},
+  {id:'rml23-2',familie:'rml23',ld:'machtdeel',type:'getal',q:'Bereken 9⁰ + 8.',a:9,tol:0,uitleg:'9⁰ = 1, dus 1 + 8 = 9.',rtti:'R',fouten:[[8,'Een macht met exponent 0 is 1, niet 0.'],[17,'9⁰ is 1, niet 9.']]},
+  {id:'rml23-3',familie:'rml23',ld:'machtdeel',type:'getal',q:'Bereken 6⁰ + 3.',a:4,tol:0,uitleg:'6⁰ = 1, dus 1 + 3 = 4.',rtti:'R',fouten:[[3,'Een macht met exponent 0 is 1, niet 0.'],[9,'6⁰ is 1, niet 6.']]},
+  {id:'rml23-4',familie:'rml23',ld:'machtdeel',type:'getal',q:'Bereken 4⁰ + 4.',a:5,tol:0,uitleg:'4⁰ = 1, dus 1 + 4 = 5.',rtti:'R',fouten:[[4,'Een macht met exponent 0 is 1, niet 0.'],[8,'4⁰ is 1, niet 4.']]},
+  {id:'rml23-5',familie:'rml23',ld:'machtdeel',type:'getal',q:'Bereken 8⁰ + 6.',a:7,tol:0,uitleg:'8⁰ = 1, dus 1 + 6 = 7.',rtti:'R',fouten:[[6,'Een macht met exponent 0 is 1, niet 0.'],[14,'8⁰ is 1, niet 8.']]},
+  {id:'rml24',familie:'rml24',ld:'machtdeel',type:'getal',q:'Schrijf 10⁻¹ als decimaal getal.',a:0.1,tol:0,uitleg:'10⁻¹ = 1 : 10 = 0,1.',rtti:'T1',fouten:[[-10,'Een min in de exponent betekent delen. Het getal wordt niet negatief.']]},
+  {id:'rml24-2',familie:'rml24',ld:'machtdeel',type:'getal',q:'Schrijf 4⁻¹ als decimaal getal.',a:0.25,tol:0,uitleg:'4⁻¹ = 1 : 4 = 0,25.',rtti:'T1',fouten:[[-4,'Een min in de exponent betekent delen. Het getal wordt niet negatief.']]},
+  {id:'rml24-3',familie:'rml24',ld:'machtdeel',type:'getal',q:'Schrijf 2⁻² als decimaal getal.',a:0.25,tol:0,uitleg:'2⁻² = 1 : 4 = 0,25.',rtti:'T1',fouten:[[-4,'Een min in de exponent betekent delen. Het getal wordt niet negatief.']]},
+  {id:'rml24-4',familie:'rml24',ld:'machtdeel',type:'getal',q:'Schrijf 5⁻² als decimaal getal.',a:0.04,tol:0,uitleg:'5⁻² = 1 : 25 = 0,04.',rtti:'T1',fouten:[[-25,'Een min in de exponent betekent delen. Het getal wordt niet negatief.']]},
+  {id:'rml24-5',familie:'rml24',ld:'machtdeel',type:'getal',q:'Schrijf 2⁻³ als decimaal getal.',a:0.125,tol:0,uitleg:'2⁻³ = 1 : 8 = 0,125.',rtti:'T1',fouten:[[-8,'Een min in de exponent betekent delen. Het getal wordt niet negatief.']]},
+  {id:'rml25',familie:'rml25',ld:'omschrijf',type:'mc',q:'K = 3n + 21. Welke formule geeft n?',opts:['n = (K − 21) : 3','n = K : 3 − 21','n = (K + 21) : 3'],a:0,uitleg:'Haal eerst 21 eraf: K − 21 = 3n. Deel dan alles door 3.',rtti:'T1'},
+  {id:'rml25-2',familie:'rml25',ld:'omschrijf',type:'mc',q:'P = 7t + 9. Welke formule geeft t?',opts:['t = (P − 9) : 7','t = P : 7 − 9','t = (P + 9) : 7'],a:0,uitleg:'Haal eerst 9 eraf: P − 9 = 7t. Deel dan alles door 7.',rtti:'T1'},
+  {id:'rml25-3',familie:'rml25',ld:'omschrijf',type:'mc',q:'K = 9n + 12. Welke formule geeft n?',opts:['n = (K − 12) : 9','n = K : 9 − 12','n = (K + 12) : 9'],a:0,uitleg:'Haal eerst 12 eraf: K − 12 = 9n. Deel dan alles door 9.',rtti:'T1'},
+  {id:'rml25-4',familie:'rml25',ld:'omschrijf',type:'mc',q:'P = 4t + 10. Welke formule geeft t?',opts:['t = (P − 10) : 4','t = P : 4 − 10','t = (P + 10) : 4'],a:0,uitleg:'Haal eerst 10 eraf: P − 10 = 4t. Deel dan alles door 4.',rtti:'T1'},
+  {id:'rml25-5',familie:'rml25',ld:'omschrijf',type:'mc',q:'P = 8t + 7. Welke formule geeft t?',opts:['t = (P − 7) : 8','t = P : 8 − 7','t = (P + 7) : 8'],a:0,uitleg:'Haal eerst 7 eraf: P − 7 = 8t. Deel dan alles door 8.',rtti:'T1'},
+  {id:'rml26',familie:'rml26',ld:'omschrijf',type:'mc',q:'Schrijf 8x + 2y = 12 in de vorm y = …',opts:['y = −4x + 6','y = −4x + 12','y = 4x + 6'],a:0,uitleg:'Eerst 8x naar de andere kant: 2y = −8x + 12. Deel elke term door 2.',rtti:'T1'},
+  {id:'rml26-2',familie:'rml26',ld:'omschrijf',type:'mc',q:'Schrijf 6x + 3y = 18 in de vorm y = …',opts:['y = −2x + 6','y = −2x + 18','y = 2x + 6'],a:0,uitleg:'Eerst 6x naar de andere kant: 3y = −6x + 18. Deel elke term door 3.',rtti:'T1'},
+  {id:'rml26-3',familie:'rml26',ld:'omschrijf',type:'mc',q:'Schrijf 2x + 2y = 6 in de vorm y = …',opts:['y = −x + 3','y = −x + 6','y = x + 3'],a:0,uitleg:'Eerst 2x naar de andere kant: 2y = −2x + 6. Deel elke term door 2.',rtti:'T1'},
+  {id:'rml26-4',familie:'rml26',ld:'omschrijf',type:'mc',q:'Schrijf 4x + 4y = 12 in de vorm y = …',opts:['y = −x + 3','y = −x + 12','y = x + 3'],a:0,uitleg:'Eerst 4x naar de andere kant: 4y = −4x + 12. Deel elke term door 4.',rtti:'T1'},
+  {id:'rml26-5',familie:'rml26',ld:'omschrijf',type:'mc',q:'Schrijf 6x + 2y = 2 in de vorm y = …',opts:['y = −3x + 1','y = −3x + 2','y = 3x + 1'],a:0,uitleg:'Eerst 6x naar de andere kant: 2y = −6x + 2. Deel elke term door 2.',rtti:'T1'}
  ]
 });
 })();

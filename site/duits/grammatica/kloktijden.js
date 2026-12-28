@@ -1,0 +1,39 @@
+// Lab "Hoe laat is het?". Eigen zinnen (geschreven voor Oefenlab, 2026). Notatie: zie gedeeld/taallab.js.
+// De tijd staat als (3.15) in de zin; daaruit tekent het lab de klok.
+import HULP from './hulp/kloktijden.js';
+import { draaiklok, klokBeeld } from '../../gedeeld/taalklok.js';
+const beeld = item => { const t = item.woorden.map(x => x.w).join(' ').match(/\((\d+)\.(\d\d)\)/); return t ? klokBeeld(+t[1], +t[2]) : ''; };
+
+export default {
+  hulp: HULP,
+  titel: 'Hoe laat is het?',
+  regels: {
+    heel: 'Een <b>heel uur</b>: getal + <b>Uhr</b>: <i lang="de">vier Uhr</i>. Bij één uur: <i lang="de">ein Uhr</i>.',
+    half: '<b>Halb</b> telt naar het <b>volgende</b> uur, net als in het Nederlands: 3.30 is <i lang="de">halb vier</i>.',
+    kwart: 'Een kwartier is <b>Viertel</b>: <b>Viertel nach</b> (over) of <b>Viertel vor</b> (voor).',
+    nach: '<b>Nach</b> = over, <b>vor</b> = voor: <i lang="de">zehn nach acht, zehn vor acht</i>.',
+    bijhalf: 'Vlak voor of na het halve uur tel je vanaf <b>halb</b>: 3.25 is <i lang="de">fünf vor halb vier</i>, 3.35 is <i lang="de">fünf nach halb vier</i>.',
+    um: 'Hoe laat iets <b>gebeurt</b>, zeg je met <b>um</b>: <i lang="de">um acht Uhr</i>. Van … tot … is <b>von … bis …</b>.'
+  },
+  uitleg: {
+    interactief: draaiklok,
+    wat: 'Je vraagt: <i lang="de">Wie spät ist es?</i> of <i lang="de">Wie viel Uhr ist es?</i> Het antwoord begint met <i lang="de">Es ist …</i>. De Duitse klok werkt bijna net als de Nederlandse: ook <b>halb</b> kijkt vooruit naar het volgende uur.',
+    tabel: [['4.00', 'vier <b>Uhr</b>'], ['4.05', 'fünf <b>nach</b> vier'], ['4.15', '<b>Viertel nach</b> vier'], ['4.20', 'zwanzig <b>nach</b> vier'], ['4.25', 'fünf <b>vor halb</b> fünf'], ['4.30', '<b>halb</b> fünf'], ['4.35', 'fünf <b>nach halb</b> fünf'], ['4.40', 'zwanzig <b>vor</b> fünf'], ['4.45', '<b>Viertel vor</b> fünf'], ['4.55', 'fünf <b>vor</b> fünf']],
+    stappen: ['Kijk naar de lange wijzer. Staat hij rechts? Dan is het <b>nach</b>. Links? Dan is het <b>vor</b>.', 'Staat hij onderaan? Dan is het <b>halb</b> en noem je het volgende uur.', 'Staat hij vlak naast de zes? Tel dan vanaf halb: <i lang="de">fünf vor halb, fünf nach halb</i>.', 'Zeg je wanneer iets begint? Zet er <b>um</b> voor.'],
+    letop: ['Bij 4.20 en 4.40 zegt het Nederlands <i>tien voor half</i> en <i>tien over half</i>. Een Duitser zegt meestal <i lang="de">zwanzig nach</i> en <i lang="de">zwanzig vor</i>.', 'Op het station en op de radio lees je gewoon de cijfers: 16.20 is <i lang="de">sechzehn Uhr zwanzig</i>.', '<i lang="de">Die Uhr</i> is ook de klok of het horloge. <i lang="de">Eine Stunde</i> is een uur dat duurt.', 'In sommige streken zegt men <i lang="de">viertel fünf</i> voor 4.15 en <i lang="de">drei viertel fünf</i> voor 4.45. In dit lab gebruiken we <i lang="de">Viertel nach</i> en <i lang="de">Viertel vor</i>.'],
+    voorbeelden: [
+      { id: 'vb-heel', zin: 'Es ist [neun] [Uhr].', tekst: '9.00: een heel uur, dus <b>Uhr</b>.' },
+      { id: 'vb-halb', zin: 'Es ist [halb] [zehn].', tekst: '9.30: je bent halverwege op weg naar tien. Dus <b>halb zehn</b>.' },
+      { id: 'vb-bijhalf', zin: 'Es ist [fünf] [vor] [halb] [zehn].', tekst: '9.25: nog vijf minuten tot half tien.' },
+      { id: 'vb-um', zin: 'Der Film beginnt [um] [Viertel] [nach] [acht].', tekst: 'Je zegt wanneer iets begint: <b>um</b>.' }
+    ]
+  },
+  stappen: [
+    { id: 'klik', vorm: 'klik', naam: 'Herkennen', kort: 'Zoek de tijd in de zin.', vraag: 'Klik alle woorden aan die zeggen hoe laat het is.', hint: 'De tijd kan uit meer woorden bestaan. Zoek <b>Uhr, halb, Viertel, nach, vor</b> en het getal. Hoort <b>um</b> of <b>erst</b> bij de tijd zelf? Nee.',
+      zinnen: ['Es ist [neun] [Uhr].||heel', 'Jetzt ist es [halb] [acht].||half', 'Es ist schon [Viertel] [nach] [sechs].||kwart', 'Wir essen um [zwölf] [Uhr].||heel', 'Der Bus kommt um [zehn] [vor] [drei].||nach', 'Es ist erst [halb] [sieben].||half', 'Die Pause beginnt um [Viertel] [vor] [elf].||kwart', 'Ich stehe um [sieben] [Uhr] auf.||heel', 'Papa kommt um [fünf] [nach] [sechs] nach Hause.||nach', 'Es ist [fünf] [vor] [halb] [zwei].||bijhalf', 'Das Spiel beginnt um [halb] [neun].||half', 'Der Zug fährt um [zwanzig] [nach] [vier] ab.||nach', 'Oma schläft bis [neun] [Uhr].||heel', 'Es ist gleich [ein] [Uhr].||heel', 'Um [Viertel] [nach] [acht] klingelt es.||kwart', 'Der Laden schließt um [halb] [sechs].||half', 'Es ist [fünf] [nach] [halb] [zehn].||bijhalf', 'Die Party endet um [elf] [Uhr].||heel', 'Wir treffen uns um [Viertel] [vor] [vier].||kwart', 'Mein Wecker klingelt um [zehn] [nach] [sechs].||nach'] },
+    { id: 'kies', vorm: 'kies', naam: 'Kiezen', kort: 'Kies de tijd die bij de klok hoort.', vraag: 'Kijk naar de klok. Hoe laat is het?', hint: 'Lange wijzer rechts: nach. Links: vor. Onderaan: halb + het volgende uur.', beeld,
+      zinnen: ['Es ist ___. (3.00)|drei Uhr|heel|drei Uhr,halb drei,drei Stunden', 'Es ist ___. (7.30)|halb acht|half|halb sieben,halb acht,sieben halb', 'Es ist ___. (5.15)|Viertel nach fünf|kwart|Viertel vor fünf,Viertel nach fünf,fünf nach fünf', 'Es ist ___. (8.45)|Viertel vor neun|kwart|Viertel vor acht,Viertel nach neun,Viertel vor neun', 'Es ist ___. (2.10)|zehn nach zwei|nach|zehn vor zwei,zehn nach zwei,zwei nach zehn', 'Es ist ___. (6.50)|zehn vor sieben|nach|zehn vor sechs,zehn nach sieben,zehn vor sieben', 'Es ist ___. (11.30)|halb zwölf|half|halb elf,halb zwölf,elf Uhr', 'Es ist ___. (4.25)|fünf vor halb fünf|bijhalf|fünf vor halb vier,fünf nach halb fünf,fünf vor halb fünf', 'Es ist ___. (9.35)|fünf nach halb zehn|bijhalf|fünf nach halb zehn,fünf nach halb neun,fünf vor halb zehn', 'Es ist ___. (1.00)|ein Uhr|heel|eins Uhr,ein Uhr,eine Uhr', 'Es ist ___. (10.20)|zwanzig nach zehn|nach|zwanzig vor zehn,zwanzig nach zehn,zehn nach zwanzig', 'Es ist ___. (3.40)|zwanzig vor vier|nach|zwanzig vor vier,zwanzig vor drei,zwanzig nach vier', 'Der Film beginnt ___. (8.00)|um acht Uhr|um|am acht Uhr,um acht Uhr,in acht Uhr', 'Wir essen ___. (6.30)|um halb sieben|um|um halb sechs,um halb sieben,am halb sieben', 'Es ist ___. (12.15)|Viertel nach zwölf|kwart|Viertel nach zwölf,Viertel vor zwölf,Viertel nach eins', 'Es ist ___. (12.30)|halb eins|half|halb zwölf,halb eins,halb ein Uhr', 'Es ist ___. (5.55)|fünf vor sechs|nach|fünf vor fünf,fünf nach sechs,fünf vor sechs', 'Es ist ___. (7.05)|fünf nach sieben|nach|fünf nach sieben,fünf vor sieben,sieben nach fünf', 'Es ist ___. (1.45)|Viertel vor zwei|kwart|Viertel vor eins,Viertel vor zwei,Viertel nach zwei', 'Es ist ___. (2.35)|fünf nach halb drei|bijhalf|fünf nach halb zwei,fünf vor halb drei,fünf nach halb drei'] },
+    { id: 'vul', vorm: 'vul', naam: 'Invullen', kort: 'Schrijf zelf hoe laat het is.', vraag: 'Kijk naar de klok. Schrijf de tijd in woorden, zoals je hem in een gesprek zegt.', hint: 'Heel uur: … Uhr. Verder: nach, vor, halb of Viertel. Denk bij halb aan het volgende uur.', beeld,
+      zinnen: ['Es ist ___. (4.00)|vier Uhr|heel', 'Es ist ___. (10.00)|zehn Uhr|heel', 'Es ist ___. (2.30)|halb drei|half', 'Es ist ___. (5.30)|halb sechs|half', 'Es ist ___. (9.30)|halb zehn|half', 'Es ist ___. (6.15)|Viertel nach sechs|kwart', 'Es ist ___. (10.15)|Viertel nach zehn|kwart', 'Es ist ___. (3.45)|Viertel vor vier|kwart', 'Es ist ___. (7.45)|Viertel vor acht|kwart', 'Es ist ___. (8.10)|zehn nach acht|nach', 'Es ist ___. (4.50)|zehn vor fünf|nach', 'Es ist ___. (11.05)|fünf nach elf|nach', 'Es ist ___. (8.55)|fünf vor neun|nach', 'Es ist ___. (6.20)|zwanzig nach sechs/zehn vor halb sieben|nach', 'Es ist ___. (1.40)|zwanzig vor zwei/zehn nach halb zwei|nach', 'Es ist ___. (7.25)|fünf vor halb acht|bijhalf', 'Es ist ___. (10.35)|fünf nach halb elf|bijhalf', 'Die Schule beginnt ___. (8.30)|um halb neun|um', 'Der Bus fährt ___. (9.15)|um Viertel nach neun|um', 'Das Konzert beginnt ___. (7.00)|um sieben Uhr/um sieben|um'] }
+  ]
+};

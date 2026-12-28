@@ -13,7 +13,8 @@ TOETSLAB.add({
   {id:'vooruit',t:'Je kunt met de periode vooruit rekenen.',lab:L},
   {id:'vorm',t:'Je kunt de grafiek van een machtsfunctie herkennen.',lab:L},
   {id:'top',t:'Je kunt de top of het symmetriepunt van y = a(x − p)ⁿ + q geven.',lab:L},
-  {id:'vgl',t:'Je kunt vergelijkingen xⁿ = c oplossen.',lab:L}
+  {id:'vgl',t:'Je kunt vergelijkingen xⁿ = c oplossen.',lab:L},
+  {id:'wortel',t:'Je kunt rekenen met een wortelverband.',lab:L}
  ],
  vragen:[
   {ld:'per',type:'getal',q:'Een periodieke grafiek heeft hoogste punt 14 en laagste punt 2. Bereken de evenwichtsstand.',a:8,tol:0.05,uitleg:'(14 + 2) : 2 = 8.',rtti:'T1',id:'ver1',familie:'ver1'},
@@ -80,7 +81,17 @@ TOETSLAB.add({
   {ld:'per',type:'getal',q:'Een periodieke grafiek heeft evenwichtsstand 6, amplitude 2 en periode 4. Bij t = 0 zit hij op de evenwichtsstand en gaat hij omhoog. Op welk tijdstip zit het eerste dal?',a:3.0,tol:0.05,uitleg:'Een periode bestaat uit vier stukken van 1: top bij t = 1, evenwichtsstand bij 2, dal bij t = 3.',rtti:'T1',fouten:[[2.0,'Na een halve periode ben je terug op de evenwichtsstand.']],id:'ver13-2',familie:'ver13'},
   {ld:'per',type:'getal',q:'Een periodieke grafiek heeft evenwichtsstand 2, amplitude 3 en periode 20. Bij t = 0 zit hij op de evenwichtsstand en gaat hij omhoog. Op welk tijdstip zit de eerste top?',a:5.0,tol:0.05,uitleg:'Een periode bestaat uit vier stukken van 5: top bij t = 5, evenwichtsstand bij 10, dal bij t = 15.',rtti:'T1',fouten:[[10.0,'Na een halve periode ben je terug op de evenwichtsstand.']],id:'ver13-3',familie:'ver13'},
   {ld:'per',type:'getal',q:'Een periodieke grafiek heeft evenwichtsstand 6, amplitude 1 en periode 20. Bij t = 0 zit hij op de evenwichtsstand en gaat hij omhoog. Op welk tijdstip zit het eerste dal?',a:15.0,tol:0.05,uitleg:'Een periode bestaat uit vier stukken van 5: top bij t = 5, evenwichtsstand bij 10, dal bij t = 15.',rtti:'T1',fouten:[[10.0,'Na een halve periode ben je terug op de evenwichtsstand.']],id:'ver13-4',familie:'ver13'},
-  {ld:'per',type:'getal',q:'Een periodieke grafiek heeft evenwichtsstand 2, amplitude 2 en periode 12. Bij t = 0 zit hij op de evenwichtsstand en gaat hij omhoog. Op welk tijdstip zit het eerste dal?',a:9.0,tol:0.05,uitleg:'Een periode bestaat uit vier stukken van 3: top bij t = 3, evenwichtsstand bij 6, dal bij t = 9.',rtti:'T1',fouten:[[6.0,'Na een halve periode ben je terug op de evenwichtsstand.']],id:'ver13-5',familie:'ver13'}
+  {ld:'per',type:'getal',q:'Een periodieke grafiek heeft evenwichtsstand 2, amplitude 2 en periode 12. Bij t = 0 zit hij op de evenwichtsstand en gaat hij omhoog. Op welk tijdstip zit het eerste dal?',a:9.0,tol:0.05,uitleg:'Een periode bestaat uit vier stukken van 3: top bij t = 3, evenwichtsstand bij 6, dal bij t = 9.',rtti:'T1',fouten:[[6.0,'Na een halve periode ben je terug op de evenwichtsstand.']],id:'ver13-5',familie:'ver13'},
+  {ld:'wortel',type:'getal',q:'v = 3√h. Bereken v bij h = 16.',a:12,tol:0.05,uitleg:'√16 = 4 en 3 · 4 = 12.',rtti:'T1',fouten:[[48,'Neem eerst de wortel van h.']],id:'ver14',familie:'ver14'},
+  {ld:'wortel',type:'getal',q:'v = 4√h. Bereken v bij h = 64.',a:32,tol:0.05,uitleg:'√64 = 8 en 4 · 8 = 32.',rtti:'T1',fouten:[[256,'Neem eerst de wortel van h.']],id:'ver14-2',familie:'ver14'},
+  {ld:'wortel',type:'getal',q:'v = 2,5√h. Bereken v bij h = 64.',a:20.0,tol:0.05,uitleg:'√64 = 8 en 2,5 · 8 = 20.',rtti:'T1',fouten:[[160.0,'Neem eerst de wortel van h.']],id:'ver14-3',familie:'ver14'},
+  {ld:'wortel',type:'getal',q:'v = 3√h. Bereken v bij h = 81.',a:27,tol:0.05,uitleg:'√81 = 9 en 3 · 9 = 27.',rtti:'T1',fouten:[[243,'Neem eerst de wortel van h.']],id:'ver14-4',familie:'ver14'},
+  {ld:'wortel',type:'getal',q:'v = 2√h. Bereken v bij h = 81.',a:18,tol:0.05,uitleg:'√81 = 9 en 2 · 9 = 18.',rtti:'T1',fouten:[[162,'Neem eerst de wortel van h.']],id:'ver14-5',familie:'ver14'},
+  {ld:'wortel',type:'getal',q:'v = 1,5√h. Bij welke h is v = 7,5?',a:25,tol:0.05,uitleg:'√h = 7,5 : 1,5 = 5. Dan h = 5² = 25.',rtti:'T2',fouten:[[5,'Dat is √h. Kwadrateer nog.']],id:'ver15',familie:'ver15'},
+  {ld:'wortel',type:'getal',q:'v = 2,5√h. Bij welke h is v = 7,5?',a:9,tol:0.05,uitleg:'√h = 7,5 : 2,5 = 3. Dan h = 3² = 9.',rtti:'T2',fouten:[[3,'Dat is √h. Kwadrateer nog.']],id:'ver15-2',familie:'ver15'},
+  {ld:'wortel',type:'getal',q:'v = 1,5√h. Bij welke h is v = 3?',a:4,tol:0.05,uitleg:'√h = 3 : 1,5 = 2. Dan h = 2² = 4.',rtti:'T2',fouten:[[2,'Dat is √h. Kwadrateer nog.']],id:'ver15-3',familie:'ver15'},
+  {ld:'wortel',type:'getal',q:'v = 3√h. Bij welke h is v = 15?',a:25,tol:0.05,uitleg:'√h = 15 : 3 = 5. Dan h = 5² = 25.',rtti:'T2',fouten:[[5,'Dat is √h. Kwadrateer nog.']],id:'ver15-4',familie:'ver15'},
+  {ld:'wortel',type:'getal',q:'v = 4√h. Bij welke h is v = 28?',a:49,tol:0.05,uitleg:'√h = 28 : 4 = 7. Dan h = 7² = 49.',rtti:'T2',fouten:[[7,'Dat is √h. Kwadrateer nog.']],id:'ver15-5',familie:'ver15'}
  ]
 });
 })();

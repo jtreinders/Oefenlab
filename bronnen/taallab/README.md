@@ -98,3 +98,9 @@ De labs volgen gangbare schoolbegrippen uit algemene bronnen, niet één methode
 | vergelijking zonder *als* | object en beeld staan er allebei (*Je kamer is een zwijnenstal*); bij een metafoor staat alleen het beeld. Zet in een toets niet *metafoor* als fout antwoord bij zo'n zin | [Letterlievend](https://www.letterlievend.nl/poeezie/literaire-termen/beeldspraak), [Algemeen letterkundig lexicon](https://www.dbnl.org/tekst/dela012alge01_01/dela012alge01_01_02020.php) |
 | drieslag | vaste combinatie van drie (*geloof, hoop en liefde*); ruimer gebruik (elke opsomming van drie) wordt genoemd | [LessonUp](https://www.lessonup.com/nl/lesson/TdJ4SA6ix37EmzyyC); ruimer: [Wikiwijs](https://maken.wikiwijs.nl/bestanden/707365/Stijlmiddelen.pdf) |
 | tangconstructie | stijladvies, geen fout | [SLO](https://www.slo.nl/publish/pages/19758/tangconstructie_woordgroepen_bbvo.pdf) |
+
+## Eigen beeld en draaibaar beeld
+
+- `beeld: item => svg` bij een stap zet een tekening boven de oefenzin, zoals de klok in `duits/grammatica/kloktijden.js`. Zorg dat de vraag ook zonder de tekening te begrijpen is, met een `aria-label` in de svg.
+- `interactief: {titel, html(), start(el)}` in `uitleg` zet een blok met een bedienbaar beeld onder de eerste uitlegkaart. Klokken en Duitse getallen komen uit `site/gedeeld/taalklok.js`.
+- `exact: true` bij een stap laat hoofdletters meetellen.

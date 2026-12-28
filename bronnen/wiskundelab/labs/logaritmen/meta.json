@@ -1,0 +1,8 @@
+{
+ "titel": "Logaritmen en het getal e",
+ "paginatitel": "Logaritmen en het getal e – rekenregels en vergelijkingen",
+ "ondertitel": "van macht naar exponent",
+ "beschrijving": "Leer wat een logaritme is, gebruik de rekenregels, los exponentiële vergelijkingen op, lees een logaritmische schaal af en werk met e en ln.",
+ "beeldnaam": "De grafiek of schaal",
+ "scripts": ["uitlegbeeld.js", "uitlegrooster.js"]
+}

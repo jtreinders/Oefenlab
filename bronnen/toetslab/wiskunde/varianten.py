@@ -752,29 +752,48 @@ def maak_extra(seed=757):
     """De extra banken: per familie 1 basisvraag + N_EXTRA versies, allemaal uit de generator.
     Een losse bank heeft een eigen toevalsreeks: een nieuwe bank verandert de andere banken dus niet."""
     from extra_banken import EXTRA
+    from aanvullingen import AANVUL
     los = losse_banken(); R0 = random.Random(seed); BB, var, meta = [], {}, {}
     for b in EXTRA + los:
-        R = random.Random(b['bid']) if b in los else R0
-        vragen = []
-        for k, g in enumerate(b['fams'], 1):
-            gezien, lijst = set(), []
-            for poging in range(300):
-                v = controleer(g(R), f"{b['bid']}{k}")
-                if v is None: continue
-                sl = v['q'] + repr(v.get('opts')) + repr(v.get('rij'))
-                if sl in gezien: continue
-                gezien.add(sl); lijst.append(v)
-                if len(lijst) == N_EXTRA + 1: break
-            if len(lijst) < 3: raise SystemExit(f"{b['bid']}{k}: te weinig versies")
-            vragen.append(lijst[0]); var[(b['bid'], k)] = lijst[1:]
-        BB.append((b['bid'], b['titel'], b['oms'], b['bid'], [(i, t, None) for i, t in b['lds']], vragen))
+        R = random.Random(b['bid']) if b in los else R0; plus = AANVUL.get(b['bid'], {})
+        vragen = trek(R, b['bid'], b['fams'], 1, var)
+        vragen += trek(random.Random(b['bid'] + '-aanvulling'), b['bid'], plus.get('fams', []), len(vragen) + 1, var)
+        lds = b['lds'] + plus.get('lds', [])
+        BB.append((b['bid'], b['titel'], plus.get('oms', b['oms']), b['bid'], [(i, t, None) for i, t in lds], vragen))
         meta[b['bid']] = {k: b[k] for k in ('pad', 'naam', 'oefen', 'jaren', 'niveaus', 'doelgroep')}
-        ids = {i for i, _ in b['lds']}
+        ids = {i for i, _ in lds}
         for i in ids:
             if not any(v['ld'] == i for v in vragen): raise SystemExit(f"{b['bid']}: geen vraag voor leerdoel {i}")
         for v in vragen:
             if v['ld'] not in ids: raise SystemExit(f"{b['bid']}: onbekend leerdoel {v['ld']}")
     return BB, var, meta
+
+def trek(R, bid, fams, eerste, var):
+    """Per familie de basisvraag; de extra versies komen in var."""
+    vragen = []
+    for k, g in enumerate(fams, eerste):
+        gezien, lijst = set(), []
+        for poging in range(300):
+            v = g(R)   # None = deze getallen passen niet; trek opnieuw
+            v = v and controleer(v, f'{bid}{k}')
+            if v is None: continue
+            sl = v['q'] + repr(v.get('opts')) + repr(v.get('rij'))
+            if sl in gezien: continue
+            gezien.add(sl); lijst.append(v)
+            if len(lijst) == N_EXTRA + 1: break
+        if len(lijst) < 3: raise SystemExit(f'{bid}{k}: te weinig versies')
+        vragen.append(lijst[0]); var[(bid, k)] = lijst[1:]
+    return vragen
+
+def met_aanvulling(B, var):
+    """De vaste banken uit banken.py, met hun aanvulling."""
+    from aanvullingen import AANVUL
+    uit = []
+    for bid, titel, oms, lab, lds, vragen in B:
+        plus = AANVUL.get(bid, {})
+        extra = trek(random.Random(bid + '-aanvulling'), bid, plus.get('fams', []), len(vragen) + 1, var)
+        uit.append((bid, titel, plus.get('oms', oms), lab, lds + [(i, t, None) for i, t in plus.get('lds', [])], vragen + extra))
+    return uit
 
 def controleer(v, naam):
     """Zelfde controles als in maak(); None = versie overslaan."""
@@ -792,6 +811,7 @@ def controleer(v, naam):
 if __name__ == '__main__':
     var = maak()
     BB, var2, meta = maak_extra(); var.update(var2)
+    B = met_aanvulling(B, var)
     if '--check' in sys.argv:
         fout = schrijf(B + BB, var, kop=KOP, check=True, meta=meta)
         for f in fout: print('AFWIJKEND:', f[1])
