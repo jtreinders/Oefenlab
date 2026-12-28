@@ -14255,5 +14255,24 @@
       "nederlands/schematisch-samenvatten/steekwoorden.js",
       "nederlands/stijlfiguren-in-gedichten/gedichten.js"
     ]
+  },
+  {
+    "id": "voetbal-spelregels-nagekeken",
+    "publicatiedatum": null,
+    "titel": "Voetbal: spelregels nagekeken",
+    "omschrijving": "De uitleg en vragen zijn naast de officiële spelregels gelegd. De regel over rood of geel bij hands in het strafschopgebied is verbeterd.",
+    "vak": "lichamelijke-opvoeding",
+    "lab": "lo/voetbal/index.html",
+    "onderdeel": null,
+    "url": null,
+    "type": "verbeterd",
+    "prs": [
+      2611
+    ],
+    "status": "concept",
+    "publicatiebewijs": null,
+    "bewijsbestanden": [
+      "lo/voetbal/inhoud.js"
+    ]
   }
 ]
