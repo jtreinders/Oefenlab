@@ -243,6 +243,8 @@ window.LEREN_LABS = [
     banken: [{ bank: 'medische-beeldvorming', ld: ['techniek', 'rontgen', 'halvering', 'echo', 'mri', 'tracer', 'dosis'] }] },
   { id: 'sensoren-en-automaten', titel: 'Sensoren en automaten', vak: 'natuurkunde', bestand: '../natuurkunde/sensoren-en-automaten/index.html', oefen: 'tab',
     banken: [{ bank: 'sensoren-en-automaten', ld: ['onderdelen', 'kiezen', 'soorten', 'grens', 'signaal', 'transistor', 'ijken', 'testen', 'digitaal'] }] },
+  { id: 'luchtdruk', titel: 'Luchtdruk', vak: 'natuurkunde', bestand: '../natuurkunde/luchtdruk/index.html', oefen: 'tab',
+    banken: [{ bank: 'luchtdruk', ld: ['overal', 'hoogte', 'barometer', 'eenheid', 'over', 'kracht', 'weer', 'vloeistof'] }] },
   { id: 'energiebanden', titel: 'Energiebanden en halfgeleiders', vak: 'natuurkunde', bestand: '../natuurkunde/energiebanden/index.html', oefen: 'tab',
     banken: [{ bank: 'energiebanden', ld: ['tellen', 'banden', 'soort', 'ntcldr', 'pn', 'zonnecel'] }] },
   { id: 'kern-deeltjesprocessen', titel: 'Kern- en deeltjesprocessen', vak: 'natuurkunde', bestand: '../natuurkunde/kern-deeltjesprocessen/index.html', oefen: 'tab',
@@ -287,7 +289,7 @@ window.LEREN_LABS = [
     banken: [{ bank: 'schakelingen', ld: ['schakelaars', 'meten', 'verdeling', 'rekenen'] }] },
 
   { id: 'geluidlab', titel: 'Geluid', vak: 'natuurkunde', bestand: '../natuurkunde/geluidlab.html', oefen: 'tab',
-    banken: [{ bank: 'geluid', ld: ['trilling', 'frequentie', 'amplitude', 'klankkleur', 'trillingstijd', 'golflengte', 'gehoor', 'oor', 'snelheid', 'oscilloscoop', 'decibel', 'schade'] }] },
+    banken: [{ bank: 'geluid', ld: ['trilling', 'frequentie', 'amplitude', 'klankkleur', 'trillingstijd', 'golflengte', 'gehoor', 'oor', 'snelheid', 'oscilloscoop', 'decibel', 'schade', 'antigeluid'] }] },
 
   { id: 'gaslab', titel: 'Gassen en druk', vak: 'natuurkunde', bestand: '../natuurkunde/gaslab.html', oefen: 'tab',
     banken: [{ bank: 'gassen', ld: ['deeltjes', 'wetten', 'algemeen'] }] },

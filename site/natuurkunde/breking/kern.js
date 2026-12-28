@@ -3,7 +3,7 @@
 import {komma, kies, keuze, getal} from '../../gedeeld/vraagbouw.js';
 export {leesGetal, puntAanwijzing} from '../../gedeeld/nakijken.js';
 export {komma, kloptStap} from '../../gedeeld/vraagbouw.js';
-export const NIVEAUS = [{id: 'vmbo', naam: 'vmbo'}, {id: 'hv', naam: 'havo/vwo'}];
+export const NIVEAUS = [{id: 'vmbo', naam: 'vmbo'}, {id: 'hv', naam: 'havo/vwo', extra: 'brekingsindex, wet van Snellius en de grenshoek berekenen'}];
 export const vanaf = (nv, min) => nv === 'hv' || min !== 'hv';
 const G = Math.PI / 180, k = komma;
 

@@ -142,7 +142,7 @@ Regels:
 | Tabbladen | `nav.tabs` + `button[role=tab][aria-selected]` | Losse ronde knoppen met rand; gekozen = gevuld met de vakkleur, witte tekst. Vrij proberen · Uitleg · Oefenen. Altijd deze namen. |
 | Zo leer je dit | `a.leren-link` | Ronde omlijnde knop rechts van de tabs → `../leren/index.html?lab=<id>`. |
 | Score | `.score` | Vet, actiekleur, `aria-live`. Alleen tijdens een ronde. |
-| Niveau-schakelaar | `.seg#niv` | *vmbo / havo/vwo* (Stoffenlab). Alleen als het lab twee niveaus heeft. |
+| Niveauknoppen | `.nivwrap > .seg#niv` | Vaste plek in de kop, tussen de titel en de tabbladen. Regels en namen: §4a. |
 | Kaart | `.card` | Alles op het werkblad staat in een kaart. |
 | Leerpadlijst | `ol.path > li` | Per niveau: nummerbol `.lvnum` (rood; ✓ groen als beheerst), titel, één zin, voorbeeld in actiekleur (`.lvtxt .ex`), rechts *Start* + stand ("nog niet gedaan"). Het eerstvolgende niveau `li.next` heeft actiekleur-rand en wash-vlak, en een gevulde Start-knop. Stoffenlab: groepskopjes in actiekleur en per niveau de links *Uitleg · Vrij proberen*. |
 | Vraagkop | `.qhead` | "1. Moleculaire stoffen · vraag 1 van 10", label `.tag` (bijv. *naam → formule*), hulpstipjes `.sup` (●●● Met hulp / ●●○ Minder hulp / ●○○ Zelfstandig), rechts link *Stoppen*. |
@@ -168,6 +168,27 @@ Regels:
 | Hulpknoppen bij een uitlegstap | `.uhulp` uit `gedeeld/uitleghulp.js` | **Verplicht patroon in Uitleg** (besluit JT 24-12-2026). Twee omlijnde knoppen onder de stap: *Ik snap het nog niet* en *Leg me meer uit*. Standaard dicht. Zie §7a. |
 | Voor de docent | `details.card.docent.uitklap` | **Verplicht in elk lab.** Ingeklapt blok onderaan met modelgrenzen, bronnen en hoe het beeld telt. |
 | Onderdeel-navigatie | knoppen onder de kaart | (Stoffenlab) "← 1. Veilig werken" en "3. Dichtheid →" om door onderdelen te bladeren. |
+
+## 4a. Niveaus (besluit JT, 28 december 2026)
+
+Eén lab per onderwerp. Splits alleen als minder dan de helft van de uitleg gedeeld is.
+
+| Situatie | Keuze |
+|---|---|
+| Uitleg en oefeningen zijn voor iedereen gelijk | Eén lab **zonder** niveauknop |
+| Alleen de vragen worden moeilijker | Eén lab. De keuze heet **Moeilijkheid** en staat bij Oefenen, niet in de kop |
+| Een hoger niveau krijgt extra stappen en minstens de helft van de uitleg is gedeeld | Eén lab **met** niveauknoppen |
+| Minder dan de helft van de uitleg is gedeeld | Een eigen pagina per niveau, achter **dezelfde tegel** (zoals Zouten) |
+| Het is een ander onderwerp met een eigen naam | Een **eigen tegel** (zoals Arbeid en energie) |
+
+- **Plek:** in de kop, tussen de titel en de tabbladen. Het niveau zijn knoppen; het onderdeel kies je lager met het menu met pijlen. Bij meer dan vier niveaus is ook het niveau een menu.
+- **Namen, van laag naar hoog:** *klas 1-2 · vmbo · havo · vwo · mbo · hbo/wo*. *Basis*, *kader* en *gl/tl* alleen als ze verschillen. Zijn twee niveaus gelijk, voeg ze samen tot één knop (*havo/vwo*). Hoort stof bij één leerjaar, dan mag dat erbij (*vwo 3*).
+- **Regel onder de kop:** *Extra op havo/vwo: …* noemt in gewone woorden wat er vergeleken met het laagste niveau bij komt. Het laagste niveau heeft geen regel.
+- **Label** (`.nivlabel`) bij elke uitlegstap en elk onderdeel van het leerpad dat niet op het laagste niveau voorkomt: *havo/vwo* of *vanaf kader*.
+- **Eén keer kiezen:** de site onthoudt het niveau (`oefenlab_niveau`). Volgorde bij openen: `?niveau=` in de link, de keuze op de site, de laatste keuze in dit lab, het laagste niveau.
+- **Tegel:** `schooltype` in `onderdelen.js` is precies wat het lab aanbiedt. `tools/controleer.py` controleert dit voor labs met `#niv`.
+- **Voortgang en links blijven werken.** Bij samenvoegen houdt een niveau de oude id's in `ook`. Bij splitsen blijft de oude pagina bestaan en sturen oude links met `?niveau=` door.
+- **Code:** `gedeeld/niveau.js`. Labs met `gedeeld/stappenlab.js` hoeven alleen `extra` in te vullen bij `NIVEAUS` in `kern.js`.
 
 ## 5. Oefenen
 
