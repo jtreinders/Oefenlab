@@ -1,6 +1,9 @@
 // Lab "Wederkerende werkwoorden". Eigen zinnen (geschreven voor Oefenlab, 2026). Notatie: zie gedeeld/taallab.js.
 const R = (wie, vnw, kort) => `Bij <b>${wie}</b> hoort <b>${vnw}</b>${kort ? ` (voor een klinker of stomme h: <b>${kort}</b>)` : ''}. Het staat vóór het werkwoord.`;
+import HULP from './hulp/wederkerend.js';
+
 export default {
+  hulp: HULP,
   titel: 'Wederkerende werkwoorden: se laver',
   regels: { je: R('je', 'me', 'm\''), tu: R('tu', 'te', 't\''), il: R('il, elle, on (of één persoon)', 'se', 's\''), nous: R('nous', 'nous'), vous: R('vous', 'vous'), ils: R('ils, elles (of meer personen)', 'se', 's\'') },
   uitleg: {
@@ -9,9 +12,9 @@ export default {
     stappen: ['Zoek het onderwerp.', 'Kies het voornaamwoord: me, te, se, nous, vous, se.', 'Vervoeg het werkwoord gewoon, zoals een werkwoord op -er.', 'Begint het werkwoord met een klinker of stomme h? Dan wordt me, te, se: <b>m\', t\', s\'</b>.'],
     letop: ['Bij <i>nous</i> en <i>vous</i> staat het woord twee keer: <i lang="fr">nous nous lavons</i>.', 'In het Nederlands is het niet altijd wederkerend: <i lang="fr">se réveiller</i> = wakker worden.', '<i lang="fr">Se</i> hoort bij het hele werkwoord: <i lang="fr">se coucher</i> (naar bed gaan).'],
     voorbeelden: [
-      { zin: 'Je [me] [lave] les mains.', tekst: 'Bij <b>je</b> hoort <b>me</b>. Daarna het werkwoord: <b>lave</b>.' },
-      { zin: 'Nous [nous] [couchons] tôt.', tekst: 'Bij <b>nous</b> hoort <b>nous</b>: nous nous couchons.' },
-      { zin: 'Il [s\'habille] vite.', tekst: '<i>Habille</i> begint met een stomme h. <i>Se</i> wordt <b>s\'</b>.' }
+      { id: 'vb-me', zin: 'Je [me] [lave] les mains.', tekst: 'Bij <b>je</b> hoort <b>me</b>. Daarna het werkwoord: <b>lave</b>.' },
+      { id: 'vb-nous', zin: 'Nous [nous] [couchons] tôt.', tekst: 'Bij <b>nous</b> hoort <b>nous</b>: nous nous couchons.' },
+      { id: 'vb-s-habille', zin: 'Il [s\'habille] vite.', tekst: '<i>Habille</i> begint met een stomme h. <i>Se</i> wordt <b>s\'</b>.' }
     ]
   },
   stappen: [

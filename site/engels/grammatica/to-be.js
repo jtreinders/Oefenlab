@@ -1,5 +1,8 @@
 // Lab "to be": am, is, are. Eigen zinnen (geschreven voor Oefenlab, 2026). Zie taallab.js voor de notatie.
+import HULP from './hulp/to-be.js';
+
 export default {
+  hulp: HULP,
   titel: 'to be: am, is, are',
   regels: {
     i: 'Bij <b>I</b> hoort <b>am</b>.',
@@ -12,10 +15,10 @@ export default {
     stappen: ['Zoek het onderwerp: over wie of wat gaat de zin?', 'Is het <b>I</b>? Kies <b>am</b>.', 'Is het één persoon of ding (he, she, it, my brother, the dog)? Kies <b>is</b>.', 'Is het <b>you</b>, <b>we</b>, <b>they</b> of zijn het er meer (my friends, Tom and Lisa)? Kies <b>are</b>.'],
     letop: ['<b>You</b> krijgt altijd <b>are</b>, ook als je tegen één persoon praat.', 'In een vraag staat de vorm van <i>to be</i> vooraan: <i lang="en">Are you ready?</i>', 'Twee namen samen zijn meervoud: <i lang="en">Tom and Lisa <b>are</b> friends.</i>'],
     voorbeelden: [
-      { zin: 'I [am] twelve years old.', tekst: 'Het onderwerp is <b>I</b>. Daar hoort <b>am</b> bij.' },
-      { zin: 'My sister [is] at school.', tekst: '<i>My sister</i> is één persoon (she). Dus <b>is</b>.' },
-      { zin: 'The dogs [are] in the garden.', tekst: '<i>The dogs</i> zijn er meer (they). Dus <b>are</b>.' },
-      { zin: '[Are] you hungry?', tekst: 'Een vraag: de vorm van <i>to be</i> staat vooraan. Bij <b>you</b> hoort <b>are</b>.' }
+      { id: 'vb-am', zin: 'I [am] twelve years old.', tekst: 'Het onderwerp is <b>I</b>. Daar hoort <b>am</b> bij.' },
+      { id: 'vb-is', zin: 'My sister [is] at school.', tekst: '<i>My sister</i> is één persoon (she). Dus <b>is</b>.' },
+      { id: 'vb-are', zin: 'The dogs [are] in the garden.', tekst: '<i>The dogs</i> zijn er meer (they). Dus <b>are</b>.' },
+      { id: 'vb-are-2', zin: '[Are] you hungry?', tekst: 'Een vraag: de vorm van <i>to be</i> staat vooraan. Bij <b>you</b> hoort <b>are</b>.' }
     ]
   },
   stappen: [

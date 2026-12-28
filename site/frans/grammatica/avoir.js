@@ -1,6 +1,9 @@
 // Lab "avoir". Eigen zinnen (geschreven voor Oefenlab, 2026). Notatie: zie gedeeld/taallab.js.
 const R = (wie, vorm) => `Bij <b>${wie}</b> hoort <b>${vorm}</b>.`;
+import HULP from './hulp/avoir.js';
+
 export default {
+  hulp: HULP,
   titel: 'avoir: j\'ai, tu as, il a …',
   regels: { je: 'Bij <b>je</b> hoort <b>ai</b>. Omdat <i>ai</i> met een klinker begint, schrijf je <b>j\'ai</b>.', tu: R('tu', 'as'), il: 'Bij <b>il</b>, <b>elle</b>, <b>on</b> en bij één persoon of ding hoort <b>a</b>.', nous: R('nous', 'avons'), vous: R('vous', 'avez'), ils: 'Bij <b>ils</b>, <b>elles</b> en bij meer personen of dingen hoort <b>ont</b>.' },
   uitleg: {
@@ -9,12 +12,12 @@ export default {
     stappen: ['Zoek het onderwerp van de zin.', 'Is het een voornaamwoord (je, tu, il …)? Kies de vorm uit de tabel.', 'Is het één persoon of ding (mon frère, le chat)? Kies <b>a</b>.', 'Zijn het er meer (mes parents)? Kies <b>ont</b>. In het Frans gebruik je ook avoir voor je leeftijd: letterlijk “ik heb dertien jaar”.'],
     letop: ['<b>Je</b> wordt <b>j\'</b> voor een klinker: <i lang="fr">j\'ai</i>, niet <i>je ai</i>.', '<b>A</b> (heeft) schrijf je zonder accent. <b>À</b> met accent is een ander woord (naar, in, om).', '<b>Ont</b> (hebben) en <b>sont</b> (zijn) lijken op elkaar. Let op de s.'],
     voorbeelden: [
-      { zin: '[J\'ai] un chat.', tekst: 'Het onderwerp is <b>je</b>. Daar hoort <b>ai</b> bij: <b>j\'ai</b>.' },
-      { zin: 'Elle [a] deux frères.', tekst: 'Het onderwerp is <b>elle</b>. Dus <b>a</b>.' },
-      { zin: 'Nous [avons] un test demain.', tekst: 'Het onderwerp is <b>nous</b>. Dus <b>avons</b>.' },
-      { zin: 'Mes amis [ont] un chien.', tekst: '<i>Mes amis</i> zijn er meer (ils). Dus <b>ont</b>.' },
-      { zin: 'Tu [as] quel âge?', tekst: 'Vraag: hoe oud ben je? <i lang="fr">Âge</i> betekent leeftijd. Je gebruikt <b>as</b> bij <i>tu</i>. Een andere vraagvorm is <i lang="fr">Quel âge as-tu ?</i>' },
-      { zin: '[J\'ai] treize ans.', tekst: 'Antwoord: ik ben dertien jaar. In het Frans letterlijk: ik <b>heb</b> dertien jaar. <i lang="fr">Ans</i> betekent jaren. Dus <b>j\'ai</b>, niet <i>je suis</i>.' }
+      { id: 'vb-j-ai', zin: '[J\'ai] un chat.', tekst: 'Het onderwerp is <b>je</b>. Daar hoort <b>ai</b> bij: <b>j\'ai</b>.' },
+      { id: 'vb-a', zin: 'Elle [a] deux frères.', tekst: 'Het onderwerp is <b>elle</b>. Dus <b>a</b>.' },
+      { id: 'vb-avons', zin: 'Nous [avons] un test demain.', tekst: 'Het onderwerp is <b>nous</b>. Dus <b>avons</b>.' },
+      { id: 'vb-ont', zin: 'Mes amis [ont] un chien.', tekst: '<i>Mes amis</i> zijn er meer (ils). Dus <b>ont</b>.' },
+      { id: 'vb-as', zin: 'Tu [as] quel âge?', tekst: 'Vraag: hoe oud ben je? <i lang="fr">Âge</i> betekent leeftijd. Je gebruikt <b>as</b> bij <i>tu</i>. Een andere vraagvorm is <i lang="fr">Quel âge as-tu ?</i>' },
+      { id: 'vb-j-ai-2', zin: '[J\'ai] treize ans.', tekst: 'Antwoord: ik ben dertien jaar. In het Frans letterlijk: ik <b>heb</b> dertien jaar. <i lang="fr">Ans</i> betekent jaren. Dus <b>j\'ai</b>, niet <i>je suis</i>.' }
     ]
   },
   stappen: [

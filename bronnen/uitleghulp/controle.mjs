@@ -44,6 +44,15 @@ const sk = (naam, map) => ({ naam, vak: 'scheikunde', pagina: `scheikunde/${map}
   stappen: () => alle(stuk(lees(`site/scheikunde/${map}/app.js`), 'const WALK = [', 'const walk ='), /\{id: '([^']+)', t:/g),
   hulp: async () => (await laad(`site/scheikunde/${map}/uitleghulp.js`)).HULP });
 
+/* Taallabs op gedeeld/taallab.js: elk databestand met `hulp` doet vanzelf mee. Stappen: de uitleg, elk voorbeeld, het stappenplan en de beslisboom. */
+const TAALLABS = [];
+for (const [vak, map] of [['engels', 'grammatica'], ['frans', 'grammatica'], ['duits', 'grammatica'], ['nederlands', 'spelling']])
+  for (const f of readdirSync(resolve(SITE, vak, map)).filter(f => existsSync(resolve(SITE, vak, map, f.replace(/\.js$/, '.html'))) && f.endsWith('.js'))) {
+    const d = (await laad(`site/${vak}/${map}/${f}`)).default; if (!d?.hulp) continue;
+    TAALLABS.push({ naam: d.titel, vak, pagina: `${vak}/${map}/${f.replace(/\.js$/, '.html')}`, hulp: () => d.hulp,
+      stappen: () => ['wat', ...d.uitleg.voorbeelden.map((v, i) => v.id || `voorbeeld ${i + 1} zonder ID`), 'zo-doe-je-het', ...(d.uitleg.boom ? ['boom'] : [])] });
+  }
+
 /* Wiskundelabs uit bronnen/wiskundelab/: stappen uit WALKS in lab.js, hulp uit hulp.js in dezelfde map. */
 const wis = (naam, id) => ({ naam, vak: 'wiskunde', pagina: `wiskunde/${id}.html`,
   stappen: () => alle(stuk(lees(`bronnen/wiskundelab/labs/${id}/lab.js`), 'const WALKS=[', 'const LAB='), /\{id:'([^']+)',t:/g),
@@ -107,6 +116,11 @@ const rekenen = id => { const lab = labPerId.get(id); return { naam: 'Rekenen, '
   hulp: async () => Object.fromEntries(Object.entries(REKENHULP).filter(([k]) => lab.vaardigheden.includes(k))) }; };
 const REKENLABS = ['hele-getallen', 'optellen-aftrekken', 'tafels', 'delen', 'rekenregels', 'delers-veelvouden', 'breuken', 'rekenen-met-breuken', 'kommagetallen', 'rekenen-met-kommagetallen', 'negatieve-getallen', 'machten-wortels', 'schatten-rekenmachine', 'procenten', 'verhoudingen', 'breuk-van-hoeveelheid', 'procentuele-verandering', 'snelheid-prijs', 'geld-budget', 'schaal', 'maten-omrekenen', 'tijd', 'omtrek-oppervlakte', 'cirkel', 'inhoud', 'ruimtefiguren', 'hoeken-figuren', 'plaats-symmetrie', 'pythagoras', 'tabellen', 'groei', 'patronen', 'grafieken', 'diagrammen', 'gemiddelde', 'kans', 'meten', 'formules', 'vergelijkingen'];
 
+/* Zes sporten op lo/sportapp.js: stappen uit kaarten in inhoud.js, hulp uit uitleghulp.js in dezelfde map. */
+const sport = (naam, map) => ({ naam, vak: 'lichamelijke opvoeding', pagina: `lo/${map}/index.html`,
+  stappen: async () => Object.values((await laad(`site/lo/${map}/inhoud.js`)).kaarten).flat().map(k => k.id ?? `'${k.titel}' heeft geen ID`),
+  hulp: async () => (await laad(`site/lo/${map}/uitleghulp.js`)).HULP });
+
 const LABS = [
   { naam: 'Relativiteit', vak: 'natuurkunde', pagina: 'natuurkunde/relativiteit/index.html',
     stappen: () => alle(stuk(lees('site/natuurkunde/relativiteit/index.html'), 'const REEKSEN = [', 'const REEKS_LU'), /\{ id: '([^']+)', t:/g),
@@ -120,9 +134,7 @@ const LABS = [
   { naam: 'Rekenen met complexe getallen', vak: 'wiskunde', pagina: 'wiskunde/complexe-getallen.html',
     stappen: () => alle(stuk(lees('bronnen/wiskundelab/labs/complexe-getallen/lab.js'), 'const WALKS=[', 'const LAB='), /\{id:'([^']+)',t:/g),
     hulp: async () => new Function(lees('bronnen/wiskundelab/labs/complexe-getallen/hulp.js') + ';return HULP;')() },
-  { naam: 'Passé composé of imparfait', vak: 'frans', pagina: 'frans/grammatica/passe-compose-imparfait.html',
-    stappen: async () => { const d = (await laad('site/frans/grammatica/passe-compose-imparfait.js')).default; return ['wat', ...d.uitleg.voorbeelden.map(v => v.id), 'zo-doe-je-het', ...(d.uitleg.boom ? ['boom'] : [])]; },
-    hulp: async () => (await laad('site/frans/grammatica/passe-compose-imparfait.js')).default.hulp },
+  ...TAALLABS,
   { naam: 'Literaire begrippen', vak: 'frans', pagina: 'frans/literaire-begrippen/index.html',
     stappen: async () => (await laad('site/frans/literaire-begrippen/inhoud.js')).WALK.map(w => w.id),
     hulp: async () => (await laad('site/frans/literaire-begrippen/uitleghulp.js')).HULP },
@@ -339,6 +351,19 @@ const LABS = [
   { naam: 'Trein en spoor', vak: 'techniek', pagina: 'techniek/spoorwegtechnieklab/index.html',
     stappen: async () => (await laad('site/techniek/spoorwegtechnieklab/proeven.js')).modules.flatMap(m => m.demo.map(d => d[3]?.id ?? `${m.id}: '${d[0]}' heeft geen ID`)),
     hulp: async () => (await laad('site/techniek/spoorwegtechnieklab/uitleghulp.js')).HULP },
+  { naam: 'Stroomnet en transformator', vak: 'natuurkunde', pagina: 'natuurkunde/elektriciteitsnetlab/index.html',
+    stappen: async () => Object.values((await laad('site/natuurkunde/elektriciteitsnetlab/modules.js')).modules).flatMap(m => m.examples.flatMap(([, st]) => st.map(s => s[3] ?? `'${s[0]}' heeft geen ID`))),
+    hulp: async () => (await laad('site/natuurkunde/elektriciteitsnetlab/uitleghulp.js')).HULP },
+  { naam: 'Rekenen met formules', vak: 'natuurkunde', pagina: 'natuurkunde/rekenen-met-formules/index.html',
+    stappen: () => alle(stuk(lees('site/natuurkunde/rekenen-met-formules/index.html'), 'function walkStappen(', 'function renderUitleg('), /\{id:'([^']+)',t:/g),
+    hulp: async () => (await laad('site/natuurkunde/rekenen-met-formules/uitleghulp.js')).HULP },
+  { naam: 'Oefenen in Binas', vak: 'natuurkunde', pagina: 'natuurkunde/oefenen-in-binas/index.html',
+    stappen: () => alle(stuk(lees('site/natuurkunde/oefenen-in-binas/index.html'), 'const STAP_IDS=[', '];'), /'(bi-[^']+)'/g),
+    hulp: async () => (await laad('site/natuurkunde/oefenen-in-binas/uitleghulp.js')).HULP },
+  walk('Bruggen en constructies', 'constructielab/index.html', 'constructielab/uitleghulp.js', 'constructielab/app.js'),
+  { naam: 'Elektromotoren', vak: 'techniek', pagina: 'techniek/elektromotorlab/index.html',
+    stappen: () => alle(stuk(lees('site/techniek/elektromotorlab/app.js'), 'const WALK = [', '\n];'), /\{id: '([^']+)', t: '/g),
+    hulp: async () => (await laad('site/techniek/elektromotorlab/uitleghulp.js')).HULP },
   walk('Warmte', 'warmtelab/index.html', 'warmtelab/uitleghulp.js'),
   walk('Geluid', 'geluidlab.html', 'geluidlab-uitleghulp.js'),
   walk('Magnetisme', 'magnetismelab/index.html', 'magnetismelab/uitleghulp.js'),
@@ -361,6 +386,16 @@ const LABS = [
     stappen: () => alle(stuk(lees('site/natuurkunde/kracht-en-beweging/app.js'), 'const WALK = [', 'const WL ='), /\{id: '([^']+)', (?:vwo: true, )?t: '/g),
     hulp: async () => (await laad('site/natuurkunde/kracht-en-beweging/uitleghulp.js')).HULP },
   walk('Remweg en veiligheid', 'verkeerslab.html', 'verkeerslab-uitleghulp.js', 'verkeerslab-app.js'),
+  ...[['Voetbal', 'voetbal'], ['Volleybal', 'volleybal'], ['Basketbal', 'basketbal'], ['Handbal', 'handbal'], ['Hockey', 'hockey'], ['Korfbal', 'korfbal']].map(s => sport(...s)),
+  { naam: 'Sportbewegingen', vak: 'lichamelijke opvoeding', pagina: 'natuurkunde/bewegingsanalyselab/index.html',
+    stappen: async () => (await laad('site/natuurkunde/bewegingsanalyselab/inhoud.js')).modules.flatMap(m => m.steps.map(s => s.id ?? `'${s.title}' heeft geen ID`)),
+    hulp: async () => (await laad('site/natuurkunde/bewegingsanalyselab/uitleghulp.js')).HULP },
+  { naam: 'Tactiek bij teamsporten', vak: 'lichamelijke opvoeding', pagina: 'natuurkunde/tactieklab/index.html',
+    stappen: async () => Object.values((await laad('site/natuurkunde/tactieklab/kaarten.js')).kaarten).flat().flatMap(k => k.stappen.map(s => s.id ?? `'${s.titel}' heeft geen ID`)),
+    hulp: async () => (await laad('site/natuurkunde/tactieklab/uitleghulp.js')).vulAan((await laad('site/natuurkunde/tactieklab/kaarten.js')).kaarten) },
+  { naam: 'Trainen en conditie', vak: 'lichamelijke opvoeding', pagina: 'biologie/trainingslab/index.html',
+    stappen: async () => (await laad('site/biologie/trainingslab/inhoud.js')).UITLEG.map(s => s.id ?? `'${s.titel}' heeft geen ID`),
+    hulp: async () => (await laad('site/biologie/trainingslab/uitleghulp.js')).HULP },
   ...REKENLABS.map(rekenen)
 ];
 

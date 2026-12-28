@@ -1,6 +1,9 @@
 // Lab "Nominativ en Akkusativ". Eigen zinnen (geschreven voor Oefenlab, 2026). Notatie: zie gedeeld/taallab.js.
 // (m) = mannelijk, (v) = vrouwelijk, (o) = onzijdig, (mv) = meervoud.
+import HULP from './hulp/nominativ-akkusativ.js';
+
 export default {
+  hulp: HULP,
   titel: 'Nominativ en Akkusativ',
   regels: {
     nom: 'Het woord is het <b>onderwerp</b> (1e naamval, Nominativ): <b>der, die, das</b> en <b>ein, eine, ein</b>.',
@@ -13,9 +16,9 @@ export default {
     stappen: ['Zoek het werkwoord en het onderwerp: wie of wat doet het?', 'Is er een lijdend voorwerp? Vraag: wie of wat + werkwoord + onderwerp?', 'Is het lijdend voorwerp mannelijk? Gebruik <b>den</b> of <b>einen</b>.', 'Anders blijft het lidwoord gelijk.'],
     letop: ['Na <i>sein</i> (zijn) blijft het Nominativ: <i lang="de">Das ist <b>ein</b> Hund.</i>', 'Na <i>haben</i> komt Akkusativ: <i lang="de">Ich habe <b>einen</b> Hund.</i>', 'Alleen mannelijk enkelvoud verandert.'],
     voorbeelden: [
-      { zin: '[Der] Hund schläft.', tekst: '<i>Der Hund</i> is het onderwerp: Nominativ, dus <b>der</b>.' },
-      { zin: 'Ich sehe [den] Hund.', tekst: '<i>Hund</i> is nu het lijdend voorwerp en mannelijk: <b>den</b>.' },
-      { zin: 'Ich sehe [die] Katze.', tekst: '<i>Katze</i> is vrouwelijk. Het lidwoord blijft <b>die</b>.' }
+      { id: 'vb-der', zin: '[Der] Hund schläft.', tekst: '<i>Der Hund</i> is het onderwerp: Nominativ, dus <b>der</b>.' },
+      { id: 'vb-den', zin: 'Ich sehe [den] Hund.', tekst: '<i>Hund</i> is nu het lijdend voorwerp en mannelijk: <b>den</b>.' },
+      { id: 'vb-die', zin: 'Ich sehe [die] Katze.', tekst: '<i>Katze</i> is vrouwelijk. Het lidwoord blijft <b>die</b>.' }
     ]
   },
   stappen: [

@@ -1,6 +1,7 @@
 // Motor van de sport-apps (Voetbal, Volleybal, Basketbal, Handbal, Hockey): het spel en de spelregels leren op het speelbord.
 // Elke app geeft zijn eigen inhoud, regels en hulpmiddelen mee; de werkvormen Vrij proberen · Uitleg · Oefenen zijn gelijk.
 // Het speelbord komt uit Tactiek bij teamsporten (natuurkunde/tactieklab/veld.js).
+import '../gedeeld/uitleghulp.js';
 import {$, metrics, focusHeading} from './sportlab.js';
 import {line} from './sportbeeld.js';
 import {makeField} from '../natuurkunde/tactieklab/veld.js';
@@ -320,6 +321,19 @@ export function startSportApp(cfg) {
   }
 
   // ---------- Uitleg ----------
+  const {UitlegHulp} = window;
+  /* Naar een uitlegstap met een vaste ID: vanuit een hulptekst, of als de leerling terugkomt uit een ander lab. */
+  function kiesStap(id) {
+    const m = modules.find(x => kaarten[x.id].some(k => k.id === id));
+    if (m) uitlegStap[m.id] = kaarten[m.id].findIndex(k => k.id === id);
+    return m;
+  }
+  function gaNaarStap(id) {
+    const m = kiesStap(id);
+    if (!m) return;
+    if (m === module) renderExplanation(); else go(m, 'uitleg');
+    focusHeading(sections.uitleg);
+  }
   function paintExplanation() {
     field.view.style.touchAction = 'pan-y';
     const kaart = kaarten[module.id][uitlegStap[module.id] || 0];
@@ -343,6 +357,7 @@ export function startSportApp(cfg) {
       <div class="wdots" role="group" aria-label="Uitlegstappen">${lijst.map(({titel}, i) =>
         `<button type="button" data-step="${i}" class="${i === nu ? 'on' : i < nu ? 'done' : ''}" aria-label="Stap ${i + 1}: ${titel}" ${i === nu ? 'aria-current="step"' : ''}></button>`).join('')}</div>
       <div class="wstep" aria-live="polite"><h3>${kaart.titel}</h3>${kaart.tekst}</div>
+      ${UitlegHulp.html(kaart.id, cfg.hulp, {titel: kaart.titel, laatste: laatste && !volgende})}
       <div class="sport-actions">
         <button type="button" class="btn sec" id="stap-terug" ${nu === 0 ? 'disabled' : ''}>← Vorige</button>
         <button type="button" class="btn" id="stap-verder" ${laatste ? 'disabled' : ''}>Volgende →</button>
@@ -359,6 +374,7 @@ export function startSportApp(cfg) {
       change(nu + (event.key === 'ArrowRight' ? 1 : -1), '[aria-current=step]');
     };
     naarBeeld(root);
+    UitlegHulp.koppel({gaNaar: gaNaarStap});
     if (focus) { const t = $(focus, root); (t && !t.disabled ? t : $('[aria-current=step]', root))?.focus({preventScroll: true}); }
     paintExplanation();
   }
@@ -633,5 +649,7 @@ export function startSportApp(cfg) {
   };
   for (const type of ['pointerup', 'pointercancel']) field.view.addEventListener(type, stopDrag);
 
+  const terug = UitlegHulp.hervat(), hervatModule = terug && kiesStap(terug);
+  if (hervatModule) history.replaceState(null, '', `#${hervatModule.id}/uitleg`);
   chooseFromHash();
 }

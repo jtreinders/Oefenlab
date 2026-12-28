@@ -2,6 +2,7 @@
 import {startSportApp} from '../sportapp.js';
 import {VELD, inDoelgebied, binnenNegen, balUit, vrijeWorp, vrijeLijnen, kleurNaam} from './regels.js';
 import {modules, kaarten, vragen, rondes, bronnen, TACTIEK} from './inhoud.js';
+import {HULP} from './uitleghulp.js';
 import {extraVoor, SPELER_MARGE} from './bord.js';
 
 const L = VELD.lengte, W = VELD.breedte;
@@ -84,7 +85,7 @@ const docent = `
   <ul>${bronnen.map(([t, u]) => `<li><a href="${u}">${t}</a></li>`).join('')}</ul>`;
 
 startSportApp({
-  sportId: 'handbal', naam: 'Handbal', store: 'lohandbal_', modules, kaarten, vragen, rondes, extraVoor, plekken, plekNaam, tekenGebied, tools, docent,
+  sportId: 'handbal', naam: 'Handbal', store: 'lohandbal_', hulp: HULP, modules, kaarten, vragen, rondes, extraVoor, plekken, plekNaam, tekenGebied, tools, docent,
   stap: 1, balMarge: 2, spelerMarge: SPELER_MARGE,
   rustbord: {stand: {A2: [.93, .06], A3: [.7, .25], A4: [.68, .5], A5: [.7, .75], A6: [.93, .94], A7: [.84, .5], B1: [.985, .5], B2: [.83, .12], B3: [.81, .32], B4: [.81, .45], B5: [.81, .58], B6: [.81, .72], B7: [.83, .9]}},
   legenda: 'Blauw valt aan op het doel rechts, oranje op het doel links.',

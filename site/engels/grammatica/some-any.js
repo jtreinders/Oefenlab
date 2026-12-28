@@ -1,5 +1,8 @@
 // Lab "some en any". Eigen zinnen (geschreven voor Oefenlab, 2026). Notatie: zie gedeeld/taallab.js.
+import HULP from './hulp/some-any.js';
+
 export default {
+  hulp: HULP,
   titel: 'some en any',
   regels: {
     some: 'Een gewone zin (bevestigend): gebruik <b>some</b>.',
@@ -12,9 +15,9 @@ export default {
     stappen: ['Is de zin een vraag? Kies <b>any</b>.', 'Staat er <i>not</i> of <i>n\'t</i> in? Kies <b>any</b>.', 'Is het een gewone zin? Kies <b>some</b>.'],
     letop: ['Na <i>there isn\'t</i> en <i>there aren\'t</i>: <b>any</b>.', 'Bied je iets aan, dan mag <i>some</i> in een vraag: <i lang="en">Would you like some tea?</i> Dat komt in dit lab niet voor.'],
     voorbeelden: [
-      { zin: 'I have [some] apples.', tekst: 'Een gewone zin. Dus <b>some</b>.' },
-      { zin: 'We don\'t have [any] milk.', tekst: 'Een ontkenning (don\'t). Dus <b>any</b>.' },
-      { zin: 'Do you have [any] brothers?', tekst: 'Een vraag. Dus <b>any</b>.' }
+      { id: 'vb-some', zin: 'I have [some] apples.', tekst: 'Een gewone zin. Dus <b>some</b>.' },
+      { id: 'vb-any', zin: 'We don\'t have [any] milk.', tekst: 'Een ontkenning (don\'t). Dus <b>any</b>.' },
+      { id: 'vb-any-2', zin: 'Do you have [any] brothers?', tekst: 'Een vraag. Dus <b>any</b>.' }
     ]
   },
   stappen: [

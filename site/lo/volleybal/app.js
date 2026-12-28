@@ -3,6 +3,7 @@ import {startSportApp} from '../sportapp.js';
 import {VELD, POS, landing, naRally, setKlaar, opstellingsfouten, kleurNaam} from './regels.js';
 import {spelerOp} from '../../natuurkunde/tactieklab/opstellingen.js';
 import {modules, kaarten, vragen, rondes, bronnen, TACTIEK} from './inhoud.js';
+import {HULP} from './uitleghulp.js';
 import {extraVoor, bordVoor, SPELER_MARGE} from './bord.js';
 
 const L = VELD.lengte, W = VELD.breedte;
@@ -83,7 +84,7 @@ const docent = `
   <ul>${bronnen.map(([t, u]) => `<li><a href="${u}">${t}</a></li>`).join('')}</ul>`;
 
 startSportApp({
-  sportId: 'volleybal', naam: 'Volleybal', store: 'lovolleybal_', modules, kaarten, vragen, rondes, extraVoor, plekken, plekNaam, tekenGebied, tools, docent,
+  sportId: 'volleybal', naam: 'Volleybal', store: 'lovolleybal_', hulp: HULP, modules, kaarten, vragen, rondes, extraVoor, plekken, plekNaam, tekenGebied, tools, docent,
   stap: .5, balMarge: 2, spelerMarge: SPELER_MARGE, rustbord: {stand: {...A, ...B}},
   legenda: 'Blauw staat links, oranje rechts. Het net staat in het midden.',
   pijlLegenda: 'Stippelpijl = de bal, doorgetrokken pijl = looproute, groene pijl = doordraaien.',

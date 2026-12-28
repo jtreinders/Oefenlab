@@ -1,5 +1,8 @@
 // Lab "Present continuous". Eigen zinnen (geschreven voor Oefenlab, 2026). Notatie: zie gedeeld/taallab.js.
+import HULP from './hulp/present-continuous.js';
+
 export default {
+  hulp: HULP,
   titel: 'Present continuous: am/is/are + -ing',
   regels: {
     ing: 'Gebruik <b>am</b>, <b>is</b> of <b>are</b> en zet <b>-ing</b> achter het werkwoord: <i lang="en">play → playing</i>.',
@@ -12,9 +15,9 @@ export default {
     stappen: ['Zoek het onderwerp en kies <b>am</b>, <b>is</b> of <b>are</b>.', 'Zet <b>-ing</b> achter het werkwoord.', 'Let op de spelling: een -e valt weg; een korte klank krijgt een dubbele medeklinker.'],
     letop: ['Signaalwoorden: <i lang="en">now, right now, at the moment, Look!, Listen!</i>', 'Vergeet am, is of are niet: <i lang="en">She <b>is</b> reading</i>, niet <i>She reading</i>.', 'Verdubbelen: <i lang="en">sit → sitting, swim → swimming, stop → stopping</i>.'],
     voorbeelden: [
-      { zin: 'I [am] [reading] a book.', tekst: 'Bij <b>I</b> hoort <b>am</b>. <i>Read</i> + ing = <b>reading</b>.' },
-      { zin: 'She [is] [making] dinner.', tekst: '<i>Make</i> eindigt op -e. Die valt weg: <b>making</b>.' },
-      { zin: 'They [are] [running] in the park.', tekst: '<i>Run</i>: korte klank, dus dubbele n: <b>running</b>.' }
+      { id: 'vb-am', zin: 'I [am] [reading] a book.', tekst: 'Bij <b>I</b> hoort <b>am</b>. <i>Read</i> + ing = <b>reading</b>.' },
+      { id: 'vb-is', zin: 'She [is] [making] dinner.', tekst: '<i>Make</i> eindigt op -e. Die valt weg: <b>making</b>.' },
+      { id: 'vb-are', zin: 'They [are] [running] in the park.', tekst: '<i>Run</i>: korte klank, dus dubbele n: <b>running</b>.' }
     ]
   },
   stappen: [

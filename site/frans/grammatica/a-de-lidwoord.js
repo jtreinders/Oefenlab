@@ -1,5 +1,8 @@
 // Lab "à en de met een lidwoord". Eigen zinnen (geschreven voor Oefenlab, 2026). Notatie: zie gedeeld/taallab.js.
+import HULP from './hulp/a-de-lidwoord.js';
+
 export default {
+  hulp: HULP,
   titel: 'au, aux, du, des: à en de met een lidwoord',
   regels: {
     m: 'Het woord is <b>mannelijk</b>: à + le wordt <b>au</b>; de + le wordt <b>du</b>.',
@@ -13,9 +16,9 @@ export default {
     stappen: ['Is het <i>à</i> (naar, in) of <i>de</i> (van, uit)?', 'Kijk naar het woord erachter: mannelijk, vrouwelijk, klinker of meervoud?', 'Mannelijk: <b>au</b> of <b>du</b>. Meervoud: <b>aux</b> of <b>des</b>. Anders verandert er niets.'],
     letop: ['Je schrijft nooit <i>à le</i>, <i>à les</i>, <i>de le</i> of <i>de les</i>.', '<i>Jouer</i> + spel of sport: <i lang="fr">jouer <b>au</b> foot</i>. <i>Jouer</i> + instrument: <i lang="fr">jouer <b>du</b> piano</i>.'],
     voorbeelden: [
-      { zin: 'Je vais [au] cinéma.', tekst: 'À + le cinéma (mannelijk) wordt <b>au</b>.' },
-      { zin: 'Elle va à la plage.', tekst: '<i>Plage</i> is vrouwelijk. <b>À la</b> blijft zoals het is.' },
-      { zin: 'Il vient [du] marché.', tekst: 'De + le marché (mannelijk) wordt <b>du</b>.' }
+      { id: 'vb-au', zin: 'Je vais [au] cinéma.', tekst: 'À + le cinéma (mannelijk) wordt <b>au</b>.' },
+      { id: 'vb-zin', zin: 'Elle va à la plage.', tekst: '<i>Plage</i> is vrouwelijk. <b>À la</b> blijft zoals het is.' },
+      { id: 'vb-du', zin: 'Il vient [du] marché.', tekst: 'De + le marché (mannelijk) wordt <b>du</b>.' }
     ]
   },
   stappen: [

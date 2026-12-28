@@ -1,5 +1,8 @@
 // Lab "Meervoud". Eigen zinnen (geschreven voor Oefenlab, 2026). Notatie: zie gedeeld/taallab.js.
+import HULP from './hulp/meervoud.js';
+
 export default {
+  hulp: HULP,
   titel: 'Meervoud',
   regels: {
     s: 'Het meervoud krijgt meestal <b>-s</b>: <i lang="en">book → books</i>.',
@@ -14,10 +17,10 @@ export default {
     stappen: ['Kijk naar het einde van het woord.', 'Eindigt het op -s, -sh, -ch of -x? Dan <b>-es</b>.', 'Medeklinker + y? Dan <b>-ies</b>. Eindigt het op -f of -fe? Vaak <b>-ves</b>.', 'Is het woord onregelmatig? Gebruik de eigen vorm. Anders: <b>-s</b>.'],
     letop: ['Klinker + y krijgt gewoon -s: <i lang="en">boy → boys, day → days</i>.', 'Onregelmatig: <i lang="en">man – men, woman – women, tooth – teeth, mouse – mice, person – people</i>.', '<i lang="en">Sheep</i> en <i lang="en">fish</i> blijven gelijk.'],
     voorbeelden: [
-      { zin: 'I have two [books].', tekst: '<i>Book</i> + s = <b>books</b>.' },
-      { zin: 'There are three [boxes] on the table.', tekst: '<i>Box</i> eindigt op -x. Dus <b>boxes</b>.' },
-      { zin: 'The [babies] are sleeping.', tekst: '<i>Baby</i>: medeklinker + y wordt <b>-ies</b>.' },
-      { zin: 'The [children] are in the garden.', tekst: '<i>Child</i> is onregelmatig: <b>children</b>.' }
+      { id: 'vb-books', zin: 'I have two [books].', tekst: '<i>Book</i> + s = <b>books</b>.' },
+      { id: 'vb-boxes', zin: 'There are three [boxes] on the table.', tekst: '<i>Box</i> eindigt op -x. Dus <b>boxes</b>.' },
+      { id: 'vb-babies', zin: 'The [babies] are sleeping.', tekst: '<i>Baby</i>: medeklinker + y wordt <b>-ies</b>.' },
+      { id: 'vb-children', zin: 'The [children] are in the garden.', tekst: '<i>Child</i> is onregelmatig: <b>children</b>.' }
     ]
   },
   stappen: [

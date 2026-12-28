@@ -1,4 +1,6 @@
 /* Constructielab — schermen en beeld. De mechanica staat in model.js. */
+import '../../gedeeld/uitleghulp.js';
+import { HULP } from './uitleghulp.js';
 import {
   los, soortKracht, vakwerkbrug, VAKWERKEN, tuibrug, eigenGewicht, staafNaam, voertuigLast, MATERIALEN, benutting,
   balk, BALK, leesGetal, nl, klopt, puntAanwijzing, maakVraag, LEVELS, constructieVan, G, OVERSPANNING,
@@ -502,16 +504,16 @@ function renderResultaat() {
    ===================================================================== */
 const brug = (diag, ton = 20, pos = 12, mat = 'staal') => { zetScene('vakwerk', false); Object.assign(S, {diag, ton, pos, mat, getallen: true}); };
 const WALK = [
-  {t: '1. Trek en druk', p: 'Een kracht kan een voorwerp <b>uitrekken</b>: dat heet <b>trek</b>. Denk aan een touw of een kabel. Een kracht kan een voorwerp ook <b>indrukken</b>: dat heet <b>druk</b>. Denk aan een pilaar die een dak draagt. Bij de tuibrug trekken de kabels (blauw) en wordt de pyloon ingedrukt (rood).', doe: () => { zetScene('tui', false); Object.assign(S, {ton: 20, pos: 8, getallen: true}); }},
-  {t: '2. Een balk buigt door', p: 'Leg je een last op een plank, dan buigt hij door. De <b>bovenkant</b> wordt korter: druk. De <b>onderkant</b> wordt langer: trek. In het midden zit een laag zonder trek of druk.', doe: () => { zetScene('balk', false); Object.assign(S, {balkMat: 'hout', opKant: false, kg: 100}); }},
-  {t: '3. Plat of op zijn kant', p: 'Dezelfde plank op zijn kant buigt veel minder door. Een balk die twee keer zo hoog is, is acht keer zo stijf. Daarom zijn balken in een huis hoog en smal.', doe: () => { zetScene('balk', false); Object.assign(S, {balkMat: 'hout', opKant: true, kg: 100}); }},
-  {t: '4. Beton en gewapend beton', p: '<b>Beton</b> kan veel druk aan, maar weinig trek. Een betonnen balk scheurt al snel aan de onderkant. Daarom legt men onderin <b>staven van staal</b>: dat is <b>gewapend beton</b>. Het staal neemt de trek op, het beton de druk.', doe: () => { zetScene('balk', false); Object.assign(S, {balkMat: 'beton', opKant: false, kg: 60}); }},
-  {t: '5. Een vierkant klapt in', p: 'Maak je een frame van staven met scharnieren in de vorm van een <b>vierkant</b>, dan kan het scheef gaan staan. Geen enkele staaf wordt dan langer of korter. Het frame is niet stevig.', doe: () => brug('----', 10)},
-  {t: '6. Een driehoek is stevig', p: 'Zet je een schuine staaf in het vierkant, een <b>schoor</b>, dan maak je twee <b>driehoeken</b>. Een driehoek kan niet van vorm veranderen zonder dat een staaf langer of korter wordt. Daarom zie je driehoeken in bruggen, kranen, dakspanten en hoogspanningsmasten.', doe: () => brug(VAKWERKEN.pratt.diag)},
-  {t: '7. De vakwerkbrug', p: 'Een vakwerkbrug is een balk van driehoeken. Net als bij de plank wordt de <b>bovenrand</b> ingedrukt en de <b>onderrand</b> uitgerekt. Hoe zwaarder de last, hoe groter alle krachten. Een last in het midden geeft de grootste krachten.', doe: () => brug(VAKWERKEN.pratt.diag, 30, 12)},
-  {t: '8. De tuibrug', p: 'Bij een <b>tuibrug</b> hangt het dek aan kabels. Een kabel kan alleen trekken. De kabels hangen aan een hoge <b>pyloon</b>, die wordt ingedrukt. De schuine kabels trekken het dek ook naar de pyloon toe: het dek wordt ingedrukt.', doe: () => { zetScene('tui', false); Object.assign(S, {ton: 30, pos: 4, getallen: true}); }},
-  {t: '9. Het juiste materiaal', p: 'Kies voor trek een materiaal dat sterk is op trek, zoals <b>staal</b>. Voor druk kun je ook <b>beton</b> of <b>baksteen</b> nemen. <b>Hout</b> is licht, isoleert goed en groeit na, maar is brandbaar. Lange staven op druk kunnen opzij uitbuigen: <b>knikken</b>.', doe: () => brug(VAKWERKEN.pratt.diag, 30, 12, 'hout')},
-  {t: '10. Ontwerpen', p: 'Een ontwerper kijkt eerst welke <b>lasten</b> er op een constructie komen. Daaruit volgen de krachten in elk onderdeel. Dan kiest hij een vorm en een materiaal. Hij let op <b>sterkte</b>, <b>dichtheid</b>, <b>prijs</b>, <b>uiterlijk</b>, <b>isolatie</b>, <b>brandbaarheid</b>, <b>duurzaamheid</b> en het <b>milieu</b>. En hij rekent met een ruime veiligheidsmarge.', doe: () => brug(VAKWERKEN.pratt.diag, 20, 12, 'staal')},
+  {id: 'br-trekdruk', t: '1. Trek en druk', p: 'Een kracht kan een voorwerp <b>uitrekken</b>: dat heet <b>trek</b>. Denk aan een touw of een kabel. Een kracht kan een voorwerp ook <b>indrukken</b>: dat heet <b>druk</b>. Denk aan een pilaar die een dak draagt. Bij de tuibrug trekken de kabels (blauw) en wordt de pyloon ingedrukt (rood).', doe: () => { zetScene('tui', false); Object.assign(S, {ton: 20, pos: 8, getallen: true}); }},
+  {id: 'br-balk', t: '2. Een balk buigt door', p: 'Leg je een last op een plank, dan buigt hij door. De <b>bovenkant</b> wordt korter: druk. De <b>onderkant</b> wordt langer: trek. In het midden zit een laag zonder trek of druk.', doe: () => { zetScene('balk', false); Object.assign(S, {balkMat: 'hout', opKant: false, kg: 100}); }},
+  {id: 'br-kant', t: '3. Plat of op zijn kant', p: 'Dezelfde plank op zijn kant buigt veel minder door. Een balk die twee keer zo hoog is, is acht keer zo stijf. Daarom zijn balken in een huis hoog en smal.', doe: () => { zetScene('balk', false); Object.assign(S, {balkMat: 'hout', opKant: true, kg: 100}); }},
+  {id: 'br-beton', t: '4. Beton en gewapend beton', p: '<b>Beton</b> kan veel druk aan, maar weinig trek. Een betonnen balk scheurt al snel aan de onderkant. Daarom legt men onderin <b>staven van staal</b>: dat is <b>gewapend beton</b>. Het staal neemt de trek op, het beton de druk.', doe: () => { zetScene('balk', false); Object.assign(S, {balkMat: 'beton', opKant: false, kg: 60}); }},
+  {id: 'br-vierkant', t: '5. Een vierkant klapt in', p: 'Maak je een frame van staven met scharnieren in de vorm van een <b>vierkant</b>, dan kan het scheef gaan staan. Geen enkele staaf wordt dan langer of korter. Het frame is niet stevig.', doe: () => brug('----', 10)},
+  {id: 'br-driehoek', t: '6. Een driehoek is stevig', p: 'Zet je een schuine staaf in het vierkant, een <b>schoor</b>, dan maak je twee <b>driehoeken</b>. Een driehoek kan niet van vorm veranderen zonder dat een staaf langer of korter wordt. Daarom zie je driehoeken in bruggen, kranen, dakspanten en hoogspanningsmasten.', doe: () => brug(VAKWERKEN.pratt.diag)},
+  {id: 'br-vakwerk', t: '7. De vakwerkbrug', p: 'Een vakwerkbrug is een balk van driehoeken. Net als bij de plank wordt de <b>bovenrand</b> ingedrukt en de <b>onderrand</b> uitgerekt. Hoe zwaarder de last, hoe groter alle krachten. Een last in het midden geeft de grootste krachten.', doe: () => brug(VAKWERKEN.pratt.diag, 30, 12)},
+  {id: 'br-tui', t: '8. De tuibrug', p: 'Bij een <b>tuibrug</b> hangt het dek aan kabels. Een kabel kan alleen trekken. De kabels hangen aan een hoge <b>pyloon</b>, die wordt ingedrukt. De schuine kabels trekken het dek ook naar de pyloon toe: het dek wordt ingedrukt.', doe: () => { zetScene('tui', false); Object.assign(S, {ton: 30, pos: 4, getallen: true}); }},
+  {id: 'br-materiaal', t: '9. Het juiste materiaal', p: 'Kies voor trek een materiaal dat sterk is op trek, zoals <b>staal</b>. Voor druk kun je ook <b>beton</b> of <b>baksteen</b> nemen. <b>Hout</b> is licht, isoleert goed en groeit na, maar is brandbaar. Lange staven op druk kunnen opzij uitbuigen: <b>knikken</b>.', doe: () => brug(VAKWERKEN.pratt.diag, 30, 12, 'hout')},
+  {id: 'br-ontwerp', t: '10. Ontwerpen', p: 'Een ontwerper kijkt eerst welke <b>lasten</b> er op een constructie komen. Daaruit volgen de krachten in elk onderdeel. Dan kiest hij een vorm en een materiaal. Hij let op <b>sterkte</b>, <b>dichtheid</b>, <b>prijs</b>, <b>uiterlijk</b>, <b>isolatie</b>, <b>brandbaarheid</b>, <b>duurzaamheid</b> en het <b>milieu</b>. En hij rekent met een ruime veiligheidsmarge.', doe: () => brug(VAKWERKEN.pratt.diag, 20, 12, 'staal')},
 ];
 let W = 0, speelUit = null;
 function renderUitleg() {
@@ -519,6 +521,7 @@ function renderUitleg() {
   $('#left').innerHTML = `<section class="card walk"><h2>Stap voor stap</h2>
     <div class="wprog">Stap ${W + 1} van ${WALK.length}<span class="wdots">${WALK.map((_, i) => `<button type="button" aria-label="Stap ${i + 1}" class="${i < W ? 'done' : ''} ${i === W ? 'on' : ''}" data-w="${i}"></button>`).join('')}</span></div>
     <div class="wstep"><h3>${w.t}</h3><p>${w.p}</p></div>
+    ${UitlegHulp.html(w.id, HULP, {titel: w.t.replace(/^\d+\. /, ''), laatste: W === WALK.length - 1})}
     <div class="actions"><button type="button" class="btn sec" id="wvor" ${W === 0 ? 'disabled' : ''}>← Vorige</button><button type="button" class="btn" id="wvol" ${W === WALK.length - 1 ? 'disabled' : ''}>Volgende →</button><button type="button" class="btn sec" id="wspeel">▶ Speel alles af</button></div></section>
     <section class="card"><h2>Trek of druk?</h2><div class="decide trekdruk"><div class="a"><b>Trek</b><br>uitgerekt · kabel, touw, onderrand van een brug</div><div class="b"><b>Druk</b><br>ingedrukt · pilaar, pyloon, bovenrand van een brug</div></div>
     <p class="small">Tip: denk de staaf weg. Gaan de uiteinden uit elkaar? Dan hield de staaf ze bij elkaar: trek. Gaan ze naar elkaar toe? Dan duwde de staaf ze uit elkaar: druk.</p></section>`;
@@ -526,8 +529,10 @@ function renderUitleg() {
   $('#wvor').onclick = () => ga(W - 1); $('#wvol').onclick = () => ga(W + 1);
   $('#left').querySelectorAll('[data-w]').forEach(b => b.onclick = () => ga(+b.dataset.w));
   $('#wspeel').onclick = () => { ga(0); const door = () => { if (W < WALK.length - 1) speelUit = setTimeout(() => { if (TAB === 'uitleg') { ga(W + 1); door(); } }, 7000); }; door(); };
+  UitlegHulp.koppel({gaNaar: id => { const i = WALK.findIndex(x => x.id === id); if (i >= 0) ga(i); }});
   caption(w.t, w.p.replace(/<[^>]+>/g, ''));
 }
+document.addEventListener('click', e => { if (e.target.closest('.uh-knop')) clearTimeout(speelUit); });   // lezen gaat voor afspelen
 document.addEventListener('keydown', e => {
   if (TAB !== 'uitleg' || e.target.closest('input,select,textarea,nav.tabs')) return;
   if (e.key === 'ArrowRight' && W < WALK.length - 1) $('#wvol').click(); if (e.key === 'ArrowLeft' && W > 0) $('#wvor').click();
@@ -539,8 +544,10 @@ document.addEventListener('keydown', e => {
 let qs = ''; try { qs = (new URLSearchParams(location.search).get('scene') || '').toLowerCase(); } catch (e) {}
 zetScene(['vakwerk', 'tui', 'balk'].includes(qs) ? qs : S.scene, false);
 const start = (location.hash || '').slice(1);
-const begin = ['oefen', 'vrij', 'uitleg'].includes(start) ? start : 'vrij';
-if (begin === 'uitleg') WALK[0].doe();
+const vandaan = UitlegHulp.hervat(), terug = WALK.findIndex(x => x.id === vandaan);   // terug van een ander lab
+if (terug >= 0) W = terug;
+const begin = terug >= 0 ? 'uitleg' : ['oefen', 'vrij', 'uitleg'].includes(start) ? start : 'vrij';
+if (begin === 'uitleg') WALK[W].doe();
 kiesTab(begin);
 requestAnimationFrame(t => { laatste = t; frame(t); });
 

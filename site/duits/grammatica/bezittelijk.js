@@ -2,7 +2,10 @@
 // Het woord is steeds het onderwerp of staat na "ist/sind" (1e naamval). Tussen haakjes staat het Nederlandse woord.
 const S = { mijn: 'mein', jouw: 'dein', zijn: 'sein', haar: 'ihr', ons: 'unser', hun: 'ihr' };
 const metOpties = z => { const s = S[z.match(/\((mijn|jouw|zijn|haar|ons|hun)\)/)[1]]; return `${z}|${s},${s}e`; };
+import HULP from './hulp/bezittelijk.js';
+
 export default {
+  hulp: HULP,
   titel: 'Bezittelijk voornaamwoord: mein, dein, sein …',
   regels: {
     m_o: 'Het woord erachter is <b>mannelijk of onzijdig</b>: geen uitgang: <i lang="de">mein Bruder, mein Buch</i>.',
@@ -14,9 +17,9 @@ export default {
     stappen: ['Van wie is het? Kies het woord: mein, dein, sein, ihr, unser.', 'Kijk naar het woord erachter.', 'Vrouwelijk of meervoud? Zet er een <b>-e</b> achter.'],
     letop: ['<i lang="de">Sein</i> betekent hier <b>zijn</b> (van hem), niet het werkwoord zijn.', '<i lang="de">Ihr</i> betekent <b>haar</b> én <b>hun</b>.', 'In dit lab is het woord steeds het onderwerp. In andere naamvallen komen er meer uitgangen bij.'],
     voorbeelden: [
-      { zin: 'Das ist [mein] Bruder.', tekst: '<i>Bruder</i> is mannelijk. Geen uitgang: <b>mein</b>.' },
-      { zin: 'Das ist [meine] Schwester.', tekst: '<i>Schwester</i> is vrouwelijk. Met -e: <b>meine</b>.' },
-      { zin: 'Das sind [unsere] Eltern.', tekst: '<i>Eltern</i> is meervoud. Met -e: <b>unsere</b>.' }
+      { id: 'vb-mein', zin: 'Das ist [mein] Bruder.', tekst: '<i>Bruder</i> is mannelijk. Geen uitgang: <b>mein</b>.' },
+      { id: 'vb-meine', zin: 'Das ist [meine] Schwester.', tekst: '<i>Schwester</i> is vrouwelijk. Met -e: <b>meine</b>.' },
+      { id: 'vb-unsere', zin: 'Das sind [unsere] Eltern.', tekst: '<i>Eltern</i> is meervoud. Met -e: <b>unsere</b>.' }
     ]
   },
   stappen: [

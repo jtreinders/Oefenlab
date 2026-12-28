@@ -14093,6 +14093,26 @@
     ]
   },
   {
+    "id": "hulpknoppen-natuurkunde-ronde-16",
+    "publicatiedatum": null,
+    "titel": "Hulpknoppen met animaties in vijf natuurkundelabs",
+    "omschrijving": "In Stroomnet en transformator, Rekenen met formules, Oefenen in Binas, Bruggen en constructies en Elektromotoren staat onder lastige uitlegstappen nu de knop Ik snap het nog niet. Je ziet dan een animatie met een ander voorbeeld, zoals een draaideur, een kop thee of een vierkant dat scheef zakt.",
+    "vak": "natuurkunde",
+    "lab": null,
+    "onderdeel": "Hulpknoppen in de uitleg",
+    "url": null,
+    "type": "verbeterd",
+    "prs": [
+      2625
+    ],
+    "status": "concept",
+    "publicatiebewijs": null,
+    "bewijsbestanden": [
+      "natuurkunde/hulpbouw.js",
+      "natuurkunde/elektriciteitsnetlab/uitleghulp.js"
+    ]
+  },
+  {
     "id": "natuurkunde-drie-oefentoetsen",
     "publicatiedatum": null,
     "titel": "Drie nieuwe oefentoetsen bij natuurkunde",
@@ -14378,6 +14398,113 @@
       "wiskunde/letterslab.html",
       "wiskunde/groeilab.html",
       "wiskunde/uitlegrooster.js"
+    ]
+  },
+  {
+    "id": "hulpknoppen-engels-grammatica",
+    "publicatiedatum": null,
+    "titel": "Engels: hulpknoppen met animaties bij de uitleg",
+    "omschrijving": "Snap je de uitleg van een Engels onderdeel nog niet? Klik op Ik snap het nog niet. Je krijgt een andere uitleg met een animatie. Je ziet bijvoorbeeld de s van swims naar does springen, of een n die als brug tussen a en apple schuift.",
+    "vak": "engels",
+    "lab": null,
+    "onderdeel": "Uitleg",
+    "url": null,
+    "type": "verbeterd",
+    "prs": [
+      2624
+    ],
+    "status": "concept",
+    "publicatiebewijs": null,
+    "bewijsbestanden": [
+      "engels/grammatica/index.html",
+      "gedeeld/taalbeeld.js",
+      "engels/grammatica/hulp/to-be.js"
+    ]
+  },
+  {
+    "id": "hulpknoppen-zes-sporten",
+    "publicatiedatum": null,
+    "titel": "Hulpknoppen bij zes sporten",
+    "omschrijving": "Bij Voetbal, Volleybal, Basketbal, Handbal, Hockey en Korfbal staat onder lastige regels nu de knop Ik snap het nog niet. Je ziet dan een korte animatie, zoals een sprongworp boven het doelgebied, een strafcorner in vier beelden of hoe je draaivoet bij korfbal werkt.",
+    "vak": "lichamelijke-opvoeding",
+    "lab": null,
+    "onderdeel": "Uitleg bij zes sporten",
+    "url": null,
+    "type": "verbeterd",
+    "prs": [
+      2626
+    ],
+    "status": "concept",
+    "publicatiebewijs": null,
+    "bewijsbestanden": [
+      "lo/voetbal/uitleghulp.js",
+      "lo/volleybal/uitleghulp.js",
+      "lo/basketbal/uitleghulp.js",
+      "lo/handbal/uitleghulp.js",
+      "lo/hockey/uitleghulp.js",
+      "lo/korfbal/uitleghulp.js",
+      "lo/sportapp.js"
+    ]
+  },
+  {
+    "id": "hulpknoppen-duits-grammatica",
+    "publicatiedatum": null,
+    "titel": "Duits: hulpknoppen met animaties bij de uitleg",
+    "omschrijving": "Snap je de uitleg van een Duits onderdeel nog niet? Klik op Ik snap het nog niet. Je krijgt een andere uitleg met een animatie. Je ziet bijvoorbeeld een vis die het water in gaat en daarna rondzwemt. Zo leer je het verschil tussen ins Wasser en im Wasser.",
+    "vak": "duits",
+    "lab": null,
+    "onderdeel": "Uitleg",
+    "url": null,
+    "type": "verbeterd",
+    "prs": [
+      2627
+    ],
+    "status": "concept",
+    "publicatiebewijs": null,
+    "bewijsbestanden": [
+      "duits/grammatica/index.html",
+      "duits/grammatica/hulp/keuzevoorzetsels.js"
+    ]
+  },
+  {
+    "id": "hulpknoppen-frans-grammatica",
+    "publicatiedatum": null,
+    "titel": "Frans: hulpknoppen met animaties bij de uitleg",
+    "omschrijving": "Snap je de uitleg van een Frans onderdeel nog niet? Klik op Ik snap het nog niet. Je krijgt een andere uitleg met een animatie. Je ziet bijvoorbeeld hoe à en le samen au worden, of waarom je une pizza zegt voor een hele en de la pizza voor een stuk.",
+    "vak": "frans",
+    "lab": null,
+    "onderdeel": "Uitleg",
+    "url": null,
+    "type": "verbeterd",
+    "prs": [
+      2631
+    ],
+    "status": "concept",
+    "publicatiebewijs": null,
+    "bewijsbestanden": [
+      "frans/grammatica/index.html",
+      "frans/grammatica/hulp/delend-lidwoord.js"
+    ]
+  },
+  {
+    "id": "hulpknoppen-bewegen-trainen",
+    "publicatiedatum": null,
+    "titel": "Hulpknoppen bij bewegen, tactiek en trainen",
+    "omschrijving": "Bij Sportbewegingen, Tactiek bij teamsporten en Trainen en conditie staat onder lastige stappen nu de knop Ik snap het nog niet. Een korte animatie laat bijvoorbeeld zien waarom een last dicht bij je lichaam lichter voelt, of hoe een team een speler vrijspeelt.",
+    "vak": "lichamelijke-opvoeding",
+    "lab": null,
+    "onderdeel": "Uitleg bij bewegen, tactiek en trainen",
+    "url": null,
+    "type": "verbeterd",
+    "prs": [
+      2629
+    ],
+    "status": "concept",
+    "publicatiebewijs": null,
+    "bewijsbestanden": [
+      "natuurkunde/bewegingsanalyselab/uitleghulp.js",
+      "natuurkunde/tactieklab/uitleghulp.js",
+      "biologie/trainingslab/uitleghulp.js"
     ]
   }
 ]
