@@ -40,7 +40,7 @@ Bij twijfel over **stijl**: open het sjabloon of Buffers. Bij twijfel over **did
 11. **Weinig tekst in beeld:** extra uitleg achter een **?-knopje**, modelgrenzen en bronnen in **Voor de docent** (ingeklapt).
 
 ---
- Staat dat onderdeel in het leerpad al onder een kopje als *Verder voor vwo*, dan is het label daar niet nodig.
+
 ## 1. Kleur: vakkleur (besluit JT, 28-10-2026)
 
 Alle labs gebruiken de **vakkleur** als actiekleur: `--vak` en `--vak-soft` (scheikunde `#6d28d9`).
@@ -184,7 +184,7 @@ Eén lab per onderwerp. Splits alleen als minder dan de helft van de uitleg gede
 - **Plek:** in de kop, tussen de titel en de tabbladen. Het niveau zijn knoppen; het onderdeel kies je lager met het menu met pijlen. Bij meer dan vier niveaus is ook het niveau een menu.
 - **Namen, van laag naar hoog:** *klas 1-2 · vmbo · havo · vwo · mbo · hbo/wo*. *Basis*, *kader* en *gl/tl* alleen als ze verschillen. Zijn twee niveaus gelijk, voeg ze samen tot één knop (*havo/vwo*). Hoort stof bij één leerjaar, dan mag dat erbij (*vwo 3*).
 - **Regel onder de kop:** *Extra op havo/vwo: …* noemt in gewone woorden wat er vergeleken met het laagste niveau bij komt. Het laagste niveau heeft geen regel.
-- **Label** (`.nivlabel`) bij elke uitlegstap en elk onderdeel van het leerpad dat niet op het laagste niveau voorkomt: *havo/vwo* of *vanaf kader*.
+- **Label** (`.nivlabel`) bij elke uitlegstap en elk onderdeel van het leerpad dat niet op het laagste niveau voorkomt: *havo/vwo* of *vanaf kader*. Staat dat onderdeel in het leerpad al onder een kopje als *Verder voor vwo*, dan is het label daar niet nodig.
 - **Eén keer kiezen:** de site onthoudt het niveau (`oefenlab_niveau`). Volgorde bij openen: `?niveau=` in de link, de keuze op de site, de laatste keuze in dit lab, het laagste niveau.
 - **Tegel:** `schooltype` in `onderdelen.js` is precies wat het lab aanbiedt. `tools/controleer.py` controleert dit voor labs met `#niv`.
 - **Voortgang en links blijven werken.** Bij samenvoegen houdt een niveau de oude id's in `ook`. Bij splitsen blijft de oude pagina bestaan en sturen oude links met `?niveau=` door.
