@@ -14274,5 +14274,24 @@
     "bewijsbestanden": [
       "lo/voetbal/inhoud.js"
     ]
+  },
+  {
+    "id": "volleybal-spelregels-nagekeken",
+    "publicatiedatum": null,
+    "titel": "Volleybal: spelregels nagekeken",
+    "omschrijving": "De uitleg en vragen zijn naast de officiële spelregels gelegd. Nieuw: het team dat opslaat, mag bij de opslag overal in het eigen veld staan.",
+    "vak": "lichamelijke-opvoeding",
+    "lab": "lo/volleybal/index.html",
+    "onderdeel": null,
+    "url": null,
+    "type": "verbeterd",
+    "prs": [
+      2612
+    ],
+    "status": "concept",
+    "publicatiebewijs": null,
+    "bewijsbestanden": [
+      "lo/volleybal/inhoud.js"
+    ]
   }
 ]
