@@ -1,0 +1,144 @@
+<!DOCTYPE html>
+<html lang="nl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Energiebronnen en opslag | Oefenlab</title>
+<link rel="canonical" href="https://jtreinders.nl/natuurkunde/energiebronnen/index.html">
+<meta name="description" content="Volg de energie van bron naar stopcontact. Vergelijk bronnen op CO₂ en energiedichtheid en reken aan accu’s, waterstof en een stuwmeer.">
+<link rel="stylesheet" href="../../gedeeld/oefenlab.css">
+<link rel="stylesheet" href="../../gedeeld/lab.css">
+<link rel="stylesheet" href="../../gedeeld/stappenlab.css">
+<link rel="icon" href="data:,">
+<script src="../../gedeeld/vraag-in-beeld.js"></script>
+<script src="../../gedeeld/onderwijsvisie.js" defer></script>
+</head>
+<body data-vak="natuurkunde">
+<div class="wrap">
+  <header class="top">
+    <div style="min-width:0"><h1 class="logo">Energiebronnen en opslag <small>van bron naar stroom en accu</small></h1><oefenlab-visie></oefenlab-visie></div>
+    <span class="score" id="score" aria-live="polite"></span>
+    <div class="nivwrap"><span>niveau</span><div class="seg" id="niv" role="group" aria-label="Niveau"></div></div>
+    <nav class="tabs" role="tablist" aria-label="Werkvorm">
+      <button type="button" role="tab" data-tab="vrij" aria-selected="true">Vrij proberen</button>
+      <button type="button" role="tab" data-tab="uitleg" aria-selected="false">Uitleg</button>
+      <button type="button" role="tab" data-tab="oefen" aria-selected="false">Oefenen</button>
+    </nav>
+    <a class="leren-link" href="../../leren/index.html?lab=energiebronnen">Zo leer je dit</a>
+  </header>
+
+  <div class="layout">
+    <main class="left" id="left"></main>
+    <aside class="viewer-card" aria-label="Beeld">
+      <div class="stage" id="stage"><svg id="beeld" viewBox="0 0 480 330" role="img" aria-label="Een energiebron maakt stroom voor een huis"></svg></div>
+      <div class="vbar"><button type="button" class="chipbtn" id="pauze" aria-pressed="false">Pauzeren</button></div>
+      <div class="legend plegend" id="legenda"></div>
+      <div class="caption" id="caption" aria-live="polite"></div>
+    </aside>
+  </div>
+
+  <details class="card uitklap">
+    <summary>Bekijk vier echte foto's</summary>
+    <p>Zoek bij elke foto het onderdeel in dit lab. Welke energie gaat erin?</p>
+    <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,260px),1fr));gap:18px">
+      <figure style="margin:0">
+        <img src="foto/turbine.webp" width="536" height="640" loading="lazy" alt="Monteurs werken aan een enorme as vol rijen schoepen." style="display:block;width:100%;height:auto;aspect-ratio:4/3;object-fit:contain;background:#fff;border:1px solid var(--ol-line);border-radius:8px">
+        <figcaption class="small"><b>Een stoomturbine zonder kap.</b> Vergelijk de schoepen met de mensen. Stoom blaast ertegenaan en laat de as draaien. Foto: Siemens Pressebild, <a href="https://creativecommons.org/licenses/by-sa/3.0/deed.nl">CC BY-SA 3.0</a>, via <a href="https://commons.wikimedia.org/wiki/File:Dampfturbine_Montage01.jpg">Wikimedia Commons</a>. Verkleind.</figcaption>
+      </figure>
+      <figure style="margin:0">
+        <img src="foto/wind.webp" width="640" height="466" loading="lazy" alt="Een lange rij witte windturbines in een vlakke, blauwe zee." style="display:block;width:100%;height:auto;aspect-ratio:4/3;object-fit:contain;background:#fff;border:1px solid var(--ol-line);border-radius:8px">
+        <figcaption class="small"><b>Windturbines in zee.</b> Dit windpark ligt in zee bij Kopenhagen. De zee is hier spiegelglad: er is dan bijna geen wind. Foto: Kim Hansen, bewerkt door Richard Bartz en Slaunger, <a href="https://creativecommons.org/licenses/by-sa/3.0/deed.nl">CC BY-SA 3.0</a>, via <a href="https://commons.wikimedia.org/wiki/File:Middelgrunden_wind_farm_2009-07-01_edit_filtered.jpg">Wikimedia Commons</a>. Verkleind.</figcaption>
+      </figure>
+      <figure style="margin:0">
+        <img src="foto/stuwmeer.webp" width="640" height="416" loading="lazy" alt="Een lange betonnen dam met pijlers hoog in de bergen." style="display:block;width:100%;height:auto;aspect-ratio:4/3;object-fit:contain;background:#fff;border:1px solid var(--ol-line);border-radius:8px">
+        <figcaption class="small"><b>Het hoge meer van een pompcentrale.</b> Achter deze dam in Wales ligt het hoge meer. Is er stroom over, dan pompt men er water in. Foto: Adrian Pingstone, publiek domein, via <a href="https://commons.wikimedia.org/wiki/File:Stwlan.dam.jpg">Wikimedia Commons</a>. Bijgesneden en verkleind.</figcaption>
+      </figure>
+      <figure style="margin:0">
+        <img src="foto/brandstofcel.webp" width="563" height="640" loading="lazy" alt="Een zwart blok van dunne platen in een doorzichtige kast, met een paarse ventilator erboven." style="display:block;width:100%;height:auto;aspect-ratio:4/3;object-fit:contain;background:#fff;border:1px solid var(--ol-line);border-radius:8px">
+        <figcaption class="small"><b>Een kleine brandstofcel.</b> Het zwarte blok bestaat uit veel dunne cellen. De stroom laat de paarse ventilator draaien. Foto: NASA, publiek domein, via <a href="https://commons.wikimedia.org/wiki/File:Fuel_cell_NASA_p48600ac.jpg">Wikimedia Commons</a>. Bijgesneden en verkleind.</figcaption>
+      </figure>
+    </div>
+  </details>
+
+  <details class="card docent uitklap">
+    <summary>Voor de docent: model en bronnen</summary>
+    <p><b>Leerstof.</b> Elektriciteit opwekken en opslaan voor vmbo en havo. Rekenen met vermogen, kWh, kosten en rendement staat bij <a href="../energielab/index.html">Energie en vermogen</a>. De transformator en het net staan bij <a href="../elektriciteitsnetlab/index.html">Stroomnet en transformator</a>.</p>
+    <p><b>Examen 2027.</b> Vmbo (NaSk 1, kader en gl/tl): energie-omzettingen, verbrandingswarmte, rendement, milieueffecten en de gebruikstijd van een accu met de capaciteit. Havo: opwekkingsvormen vergelijken op duurzaamheid en energiedichtheid, transport en opslag, elektrolyse, generator en capaciteit in Ah en Wh. De tabel, de dag met zonnepanelen en het stuwmeer gaan iets verder.</p>
+    <p><b>Centrales.</b> De ketens zijn vereenvoudigd. Een moderne gascentrale gebruikt ook een gasturbine. Een kerncentrale heeft vaak een extra waterkring tussen reactor en turbine.</p>
+    <p><b>CO₂.</b> Middenwaarden over de hele levensduur uit het IPCC-rapport van 2014 (werkgroep 3, bijlage III), in gram CO₂-equivalent per kWh. Voor zon is de waarde voor zonneparken gebruikt. Nieuwere studies geven voor zon vaak lagere waarden.</p>
+    <p><b>Energiedichtheid.</b> Afgeronde waarden. Aardgas: 32 MJ/m³ (Gronings gas, zoals in Binas). Accu’s verschillen per type: lithium-ion ongeveer 0,5 tot 0,9 MJ/kg. Bij waterstof is alleen het gas geteld, niet de zware tank.</p>
+    <p><b>Opslag.</b> Rendement van stroom tot stroom: accu en stuwmeer ongeveer 80 % (gemeten gemiddelden in de Verenigde Staten in 2019: 82 % en 79 %, EIA). Waterstof ongeveer 35 % (PNNL). Nieuwe thuisaccu’s halen vaak meer.</p>
+    <p><b>Dag met zonnepanelen.</b> Een wolkenloze dag met een verbruik van ongeveer 10,5 kWh. Het verloop is verzonnen, geen meting. De accu heeft hier geen verlies.</p>
+    <p><b>Auto.</b> Aan de wielen is 0,6 MJ per km gebruikt. Rendement: benzinemotor 25 %, elektromotor met accu 90 %, brandstofcel met elektromotor 50 %.</p>
+    <p><b>Nakijken.</b> Antwoorden mogen 2 % afwijken. Omrekenen van mAh naar Ah moet precies kloppen.</p>
+  </details>
+</div>
+
+
+
+<!-- over-dit-onderdeel: gemaakt door tools/over_onderdeel.py -->
+<details class="over-onderdeel" style="max-width:68ch;margin:32px auto 16px;padding:0 16px;font-size:15px;line-height:1.5;color:#4a5568">
+<summary style="cursor:pointer;padding:12px 0">Over dit onderdeel</summary>
+<p>Energiebronnen en opslag: kolencentrale, gascentrale, kerncentrale, waterkracht, windturbine, zonnepaneel, brandstofcel, generator, turbine, fossiel, hernieuwbaar, duurzaam, CO₂, verbrandingswarmte, capaciteit, ampère-uur, Ah, mAh, wattuur, Wh, accu, batterij, thuisaccu, waterstof, elektrolyse, energiedichtheid, stuwmeer. Vmbo, havo en vwo.</p>
+<p>Natuurkunde · Elektriciteit · beide</p>
+<p>Wat je hier leert:</p>
+<ul><li>Je kunt uitleggen welke energiebronnen fossiel of hernieuwbaar zijn en of ze opraken.</li><li>Je kunt de energie-omzettingen in een centrale, windturbine en zonnecel beschrijven.</li><li>Je kunt rekenen met de verbrandingswarmte van een brandstof.</li><li>Je kunt met de capaciteit uitrekenen hoelang een accu het doet.</li><li>Je kunt de energie in een accu uitrekenen met spanning en capaciteit.</li><li>Je kunt uitleggen wat energiedichtheid is en ermee rekenen.</li><li>Je kunt manieren van opslag vergelijken en het verlies berekenen.</li><li>Je kunt voordelen en nadelen van energiebronnen tegen elkaar afwegen.</li><li>Je kunt berekenen hoeveel energie je opslaat in een stuwmeer.</li></ul>
+<p>Wat je ziet:</p>
+<ul><li>Een centrale met vuur, ketel, turbine en generator die stroom naar een huis brengt</li><li>Een windturbine, zonnecel en brandstofcel met de energie die erin gaat</li><li>Een grafiek van een dag met zonnepanelen, het verbruik en een thuisaccu</li><li>Een accu die leegloopt naast een grafiek van de tijd</li><li>Tien blokjes energie die worden opgeslagen; een deel wordt warmte</li><li>Een hoog en een laag meer met een pomp en turbine</li><li>Staven met CO₂ per kilowattuur en energie per kilogram en per liter</li><li>Vier foto’s: een stoomturbine, windturbines in zee, een stuwmeer en een brandstofcel</li></ul>
+<p>Verwante onderdelen:</p>
+<ul><li><a href="../../natuurkunde/elektriciteitsnetlab/index.html">Stroomnet en transformator</a></li><li><a href="../../natuurkunde/schakelingenlab/schakelingenlab.html">Schakelingen bouwen</a></li><li><a href="../../natuurkunde/schakelingenlab/elektronica.html">Elektronica en netwerken</a></li><li><a href="../../natuurkunde/sensoren-en-automaten/index.html">Sensoren en automaten</a></li><li><a href="../../natuurkunde/schakelingenlab/practicum.html">Practicum elektriciteit</a></li><li><a href="../../natuurkunde/magnetismelab/index.html">Magnetisme</a></li></ul>
+</details>
+<!-- /over-dit-onderdeel -->
+<script type="module">
+import * as K from './kern.js';
+import {startLab} from '../../gedeeld/stappenlab.js';
+import {teken} from './beeld.js';
+import {WALK} from './uitleg.js';
+import {HULP} from './uitleghulp.js';
+const {komma: k, n0, BRON, VORM, BRANDSTOF, DRAGER, OPSLAG} = K, hoofd = t => t[0].toUpperCase() + t.slice(1), schuif = (k, label, min, max, step, toon) => ({soort: 'schuif', k, label, min, max, step, toon}), knoppen = (k, label, opties) => ({soort: 'knoppen', k, label, opties}), lijst = (k, label, opties) => ({soort: 'lijst', k, label, opties});
+startLab({
+  app: 'energiebronnen', niveau: 'vmbo', kern: K, walk: WALK, hulp: HULP, teken,
+  vrij: {
+    begin: {scene: 'dag', id: 'kolen', st: 'aardgas', n: 3, eta: 40, C: 12, I: 3, U: '36', piek: 3, cap: 5, op: 'waterstof', km: 400, per: 'kg', ton: 2000, h: 120, tb: 'wind'},
+    scenes: [
+      {id: 'dag', n: 'Een dag met zonnepanelen', t: 'Zorg dat het huis zo min mogelijk stroom van het net koopt.'},
+      {id: 'keten', n: 'Van bron naar stroom', t: 'Vergelijk de centrales. Welke onderdelen komen steeds terug?'},
+      {id: 'brandstof', n: 'Een brandstof verbranden', t: 'Kies een brandstof en maak er stroom van.'},
+      {id: 'accu', n: 'Een accu leeg laten lopen', t: 'Verander de stroom. Hoelang doet de accu het?'},
+      {id: 'opslag', n: 'Stroom opslaan en terughalen', t: 'Vergelijk drie manieren. Waar verlies je het minst?'},
+      {id: 'auto', n: 'Een auto vol energie', t: 'Hoeveel kilogram moet een auto meenemen voor deze reis?'},
+      {id: 'dicht', n: 'Energie per kilogram en per liter', t: 'Wissel van kilogram naar liter. Wat verandert er?'},
+      {id: 'co2', n: 'CO₂ per kilowattuur', t: 'Vergelijk zes bronnen over hun hele levensduur.'},
+      {id: 'meer', n: 'Het stuwmeer als accu', t: 'Hoeveel water heb je nodig voor één huis? Een huis gebruikt ongeveer 7 kWh per dag.'},
+      {id: 'tabel', n: 'Bronnen naast elkaar', t: 'Kies een bron en zoek het grootste nadeel.'}
+    ],
+    bediening: (V, nv, s) => ({
+      dag: [schuif('piek', 'Zonnepanelen', 0, 5, .5, x => `${k(x)} kW`), schuif('cap', 'Accu', 0, 15, 1, x => x ? `${x} kWh` : 'geen')],
+      keten: [lijst('id', 'Bron', Object.entries(BRON).map(([i, b]) => [i, b.naam]))],
+      brandstof: [lijst('st', 'Brandstof', Object.entries(BRANDSTOF).map(([i, b]) => [i, b.naam])), schuif('n', 'Hoeveelheid', 1, 10, 1, x => `${x} ${BRANDSTOF[V.st].e}`), schuif('eta', 'Rendement', 10, 60, 5, x => `${x} %`)],
+      accu: [schuif('C', 'Capaciteit', 1, 60, 1, x => `${x} Ah`), schuif('I', 'Stroom', .5, 10, .5, x => `${k(x)} A`), knoppen('U', 'Spanning', [['3.7', '3,7 V'], ['12', '12 V'], ['36', '36 V']])],
+      opslag: [knoppen('op', 'Opslag', [['accu', 'accu'], ['meer', 'stuwmeer'], ['waterstof', 'waterstof']])],
+      auto: [schuif('km', 'Afstand', 50, 1000, 50, x => `${n0(x)} km`)],
+      dicht: [knoppen('per', 'Vergelijk', [['kg', 'per kilogram'], ['l', 'per liter']])], co2: [],
+      meer: [schuif('ton', 'Water', 10, 10000, 10, x => `${n0(x)} ton`), schuif('h', 'Hoogte', 20, 300, 10, x => `${x} m`)],
+      tabel: [lijst('tb', 'Bron', ['kolen', 'gas', 'kern', 'water', 'wind', 'zon'].map(i => [i, BRON[i].naam]))]
+    })[s.id],
+    toestand: (V, nv, s) => {
+      if (s.id === 'dag') { const D = K.dag(V.piek, V.cap), e = Math.round(100 * D.eigen); return {beeld: {scene: 'dag', piek: V.piek, cap: V.cap}, rijen: [['verbruik', `${k(D.tot)} kWh`], ['gekocht van het net', `${k(D.net)} kWh`]], titel: `${e} % van je eigen zon`, tekst: D.net < .1 ? 'Je koopt vandaag bijna niets.' : V.cap ? 'De accu helpt je door een deel van de avond.' : 'Zonder accu koop je ’s avonds stroom.', uit: 'Dit is een zonnige dag. In de winter leveren de panelen veel minder.'}; }
+      if (s.id === 'keten') { const b = BRON[V.id]; return {beeld: {scene: 'keten', id: V.id}, titel: hoofd(b.naam), tekst: `De bron is ${b.bron}.`, uit: V.id === 'cel' ? 'Waterstof moet je eerst maken. Dat kost ook energie.' : b.keten.length > 1 ? 'De generator is altijd het laatste onderdeel.' : 'Hier draait niets. Er is geen generator.'}; }
+      if (s.id === 'brandstof') { const b = BRANDSTOF[V.st], E = K.verbranding(b.H, V.n); return {beeld: {scene: 'brandstof', id: V.st, n: V.n, eta: V.eta}, rijen: [['verbrandingswarmte', `${b.H} MJ per ${b.e}`], ['samen', `${n0(E)} MJ`]], titel: `${k(E * V.eta / 100)} MJ stroom`, tekst: `Dat is ${k(E * V.eta / 360)} kWh. De rest wordt warmte.`, uit: 'Eén kWh is 3,6 MJ.'}; }
+      if (s.id === 'accu') { const t = K.tijd(V.C, V.I); return {beeld: {scene: 'accu', C: V.C, I: V.I, U: +V.U}, rijen: [['energie', `${n0(K.accuWh(+V.U, V.C))} Wh`], ['vermogen', `${k(+V.U * V.I)} W`]], titel: `Leeg na ${k(t)} uur`, tekst: 'Twee keer zoveel stroom betekent de helft van de tijd.', uit: 'Een hogere spanning geeft meer energie, maar niet meer ampère-uur.'}; }
+      if (s.id === 'opslag') { const o = OPSLAG[V.op]; return {beeld: {scene: 'opslag', id: V.op}, rijen: [['bewaren voor', o.kort]], titel: `${Math.round(100 * o.eta)} % komt terug`, tekst: V.op === 'waterstof' ? 'Er zijn twee omzettingen met veel verlies.' : 'Er gaat maar een klein deel verloren.', uit: V.op === 'waterstof' ? 'Toch is waterstof nuttig: je kunt er heel veel van bewaren.' : V.op === 'meer' ? 'Je hebt wel een berg en veel ruimte nodig.' : 'Accu’s zijn handig voor een dag, niet voor een hele winter.'}; }
+      if (s.id === 'auto') { const m = i => K.meenemen(i, V.km); return {beeld: {scene: 'staven', wat: 'auto', km: V.km}, titel: `${n0(m('lithium'))} kg accu of ${n0(m('benzine'))} kg benzine`, tekst: 'De elektromotor is veel zuiniger. Toch is de accu zwaarder.', uit: 'De tank voor waterstof is niet meegeteld. Die weegt veel meer dan de waterstof zelf.'}; }
+      if (s.id === 'dicht') return {beeld: {scene: 'staven', wat: V.per}, titel: V.per === 'kg' ? 'Per kilogram wint waterstof' : 'Per liter wint benzine', tekst: V.per === 'kg' ? 'Accu’s zijn zwaar voor de energie die erin zit.' : 'Waterstof neemt veel ruimte in, ook onder hoge druk.', uit: 'Voor een vliegtuig telt vooral de massa, voor een kleine auto ook het volume.'};
+      if (s.id === 'co2') return {beeld: {scene: 'staven', wat: 'co2'}, titel: 'Kolen geven het meeste CO₂', tekst: 'Zon, wind, water en kernenergie blijven onder 50 g per kWh.', uit: 'De staven tellen ook het bouwen en opruimen mee.'};
+      if (s.id === 'meer') { const E = K.meerKWh(V.ton, V.h); return {beeld: {scene: 'stuwmeer', ton: V.ton, h: V.h}, titel: `${E < 100 ? k(E) : n0(E)} kWh`, tekst: `Genoeg voor ongeveer ${E / 7 < 10 ? k(+(E / 7).toFixed(1)) : n0(E / 7)} huizen, één dag lang.`, uit: 'E = m · g · h. Twee keer zo hoog geeft twee keer zoveel energie.'}; }
+      const b = BRON[V.tb]; return {beeld: {scene: 'tabel', wijs: V.tb}, titel: hoofd(b.naam), tekst: `${b.op ? 'De voorraad raakt op' : 'De bron raakt niet op'}. Over de hele levensduur: ${b.co2} g CO₂ per kWh.`, uit: {kolen: 'Kolen geven ook roet en stoffen die zure regen maken.', gas: 'Gas geeft minder CO₂ dan kolen, maar nog steeds veel.', kern: 'Het afval moet heel lang veilig worden bewaard.', water: 'Nederland is te vlak voor grote waterkrachtcentrales.', wind: 'Op zee waait het harder en vaker dan op land.', zon: 'In de zomer leveren panelen veel meer dan in de winter.'}[V.tb]};
+    }
+  },
+  start: () => ({beeld: {scene: 'keten', id: 'wind'}, titel: 'Van wind naar stroom', tekst: 'Een generator maakt van beweging elektrische energie.'})
+});
+</script>
+<script src="../../terug.js" defer></script>
+</body>
+</html>
