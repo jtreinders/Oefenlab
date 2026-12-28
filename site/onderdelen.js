@@ -1839,6 +1839,15 @@ window.ONDERDELEN = [
     bestand: "wiskunde/logaritmen.html"
   },
   {
+    vak: "wiskunde", onderwerp: "functies",
+    titel: "Integreren",
+    schooltype: "vwo", bouw: "bovenbouw", hogeronderwijs: true, kwaliteitsstatus: "ontwikkeling",
+    soort: "Lab",
+    tekst: "Zoek een primitieve en bereken oppervlakten, inhouden en gemiddelden met een integraal.", zoektekst: "Primitiveren en integreren: bepaalde integraal, oppervlakte onder en tussen grafieken, omwentelingslichaam, gemiddelde waarde, effectieve waarde, trapeziumregel, Simpson, zwaartepunt, partieel integreren, breuksplitsen en traagheidsmoment.",
+    plaatje: "img/integreren.jpg",
+    bestand: "wiskunde/integreren.html"
+  },
+  {
     vak: "wiskunde", onderwerp: "vergelijkingen",
     titel: "Ongelijkheden",
     schooltype: "beide", bouw: "beide",

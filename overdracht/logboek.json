@@ -15964,5 +15964,25 @@
       "wiskunde/kansverdelingen.html",
       "onderdelen.js"
     ]
+  },
+  {
+    "id": "integreren-nieuw",
+    "publicatiedatum": null,
+    "titel": "Nieuw: Integreren",
+    "omschrijving": "Nieuw bij wiskunde voor vwo bovenbouw: Integreren. Je ziet hoe een oppervlakte uit stroken ontstaat, oefent met primitieven en rekent met oppervlakten, inhouden en gemiddelden. Er is ook een oefentoets.",
+    "vak": "wiskunde",
+    "lab": "wiskunde/integreren.html",
+    "onderdeel": null,
+    "url": null,
+    "type": "nieuw",
+    "prs": [
+      2715
+    ],
+    "status": "concept",
+    "publicatiebewijs": null,
+    "bewijsbestanden": [
+      "wiskunde/integreren.html",
+      "onderdelen.js"
+    ]
   }
 ]
