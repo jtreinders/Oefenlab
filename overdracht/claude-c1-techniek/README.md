@@ -78,7 +78,7 @@ T-013–018, 029, 030, 032–036, 074–080 en 085–091 horen bij andere labs. 
 
 ## Integratievoorstel (voor de integratiesessie)
 
-1. `site/sitemap.xml`: vier nieuwe pagina's toevoegen (`motorenlab/wankel.html`, `stoomlab/compound.html`, `transmissielab/aandrijflijn.html`, `warmtepomplab/scroll-en-ventiel.html`).
+1. `site/sitemap.xml`: vier nieuwe pagina's toevoegen (`motorenlab/wankel.html`, `stoomlab/compound.html`, `transmissielab/aandrijflijn.html`, `warmtepomplab/scroll-en-ventiel.html`). Zet dan ook in elke pagina de regel `<link rel="canonical" href="https://jtreinders.nl/techniek/...">`. Die is nu weggelaten, omdat de controle een canonical alleen toestaat als de pagina in de sitemap staat.
 2. `site/onderdelen.js`: geen nieuwe tegels. Wel `zoektekst` aanvullen: wankelmotor; compound; planeetwielstel, automaat, koppelomvormer, CVT, riem, ketting, glijlager; raketmotor, schoepen; scrollcompressor, expansieventiel.
 3. `overdracht/logboek.json`: één bericht per lab, met deze PR als referentie.
 4. `bronnen/uitleghulp/controle.mjs`: vier pagina's aanmelden met `HULP` uit `wankelhulp.js`, `compoundhulp.js`, `aandrijfhulp.js` en `scrollhulp.js`.
