@@ -40,7 +40,7 @@ Bij twijfel over **stijl**: open het sjabloon of Buffers. Bij twijfel over **did
 11. **Weinig tekst in beeld:** extra uitleg achter een **?-knopje**, modelgrenzen en bronnen in **Voor de docent** (ingeklapt).
 
 ---
-
+ Staat dat onderdeel in het leerpad al onder een kopje als *Verder voor vwo*, dan is het label daar niet nodig.
 ## 1. Kleur: vakkleur (besluit JT, 28-10-2026)
 
 Alle labs gebruiken de **vakkleur** als actiekleur: `--vak` en `--vak-soft` (scheikunde `#6d28d9`).
