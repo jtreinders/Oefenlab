@@ -65,3 +65,19 @@ test('uitzetten en kelvin',()=>{
     assert.ok(!K.kloptStap(s,s.antwoord+1,nv),'omrekenen moet precies kloppen');
   }
 });
+
+test('bewegend beeld: lucht blijft in de kamer, straling bereikt de persoon, deeltjes verdwijnen niet',async()=>{
+  const P=await import('../../site/natuurkunde/warmtelab/proces.js');
+  for(const [x,y,w,h,klein] of [[20,20,600,320,false],[14,90,198,200,true]]){const M=P.kamerMaat(x,y,w,h,klein);
+    for(let t=0;t<40;t+=1.3)for(const p of P.luchtDeeltjes(x,y,w,h,t,klein))assert.ok(p.x>M.kx+3&&p.x<M.kx+M.kw-3&&p.y>M.ky+3&&p.y<M.ky+M.kh-3,`${p.x},${p.y}`);
+    const L=P.luchtDeeltjes(x,y,w,h,0,klein),gem=f=>{const q=L.filter(f);return q.reduce((s,p)=>s+p.warm,0)/q.length;};
+    assert.ok(gem(p=>p.y<M.ky+M.kh*.2)>gem(p=>p.y>M.ky+M.kh*.8)+.3,'warme lucht zit boven');}
+  const M=P.stralingMaat(20,20,600,320);assert.ok(M.tot>=M.mens-28&&M.tot<=M.mens-9);
+  assert.equal(P.huid(1),0);assert.ok(P.huid(5)>.5);
+  for(const los of [true,false])for(let t=0;t<9;t+=.7)for(const p of P.spouwLucht(60,92,t,los))assert.ok(p.x>0&&p.x<60&&p.y>0&&p.y<92);
+  for(let t=0;t<9;t+=.4)for(const b of P.bellen(130,t))assert.ok(b.y-b.r>=188&&b.x-b.r>79&&b.x+b.r<181);
+  const n=39,p=Array.from({length:n},(_,i)=>({hx:i%13,hy:-Math.floor(i/13),x:0,y:0}));
+  for(const [f,d] of [['vast',0],['smelten',.3],['smelten',.9],['vloeibaar',.5],['koken',.4],['gas',1],['koken',.1],['vast',0]]){const V=P.verdeling(f,d,n);
+    assert.equal(V.vast+V.los+V.gas,n);P.verdeel(p,V);for(const s of ['vast','los','gas'])assert.equal(p.filter(q=>q.st===s).length,V[s],`${f} ${d} ${s}`);}
+  assert.deepEqual([K.ijsCurve(200,(100*42+100*334*.25)/200,100)].map(c=>[c.fase,Math.round(c.deel*100)]),[['smelten',25]]);
+});

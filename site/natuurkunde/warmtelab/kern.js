@@ -97,7 +97,7 @@ export function opwarmen(P,t,m,c,Tb,kook=Infinity){return Math.min(kook,Tb+P*t/(
 export function ijsCurve(P,t,m){
   const cIJs=2.1,cW=4.18,cDamp=2.0,rs=334,rv=2260;       // J/g(·K); alleen voor de vorm van de grafiek
   let Q=P*t;const stukken=[['vast',m*cIJs*20,T=>-20+T/(m*cIJs)],['smelten',m*rs,()=>0],['vloeibaar',m*cW*100,T=>T/(m*cW)],['koken',m*rv,()=>100],['gas',Infinity,T=>100+T/(m*cDamp)]];
-  for(const [fase,q,f] of stukken){if(Q<=q)return {T:f(Q),fase};Q-=q;}
+  for(const [fase,q,f] of stukken){if(Q<=q)return {T:f(Q),fase,deel:q===Infinity?1:Q/q};Q-=q;}
 }
 
 /* ---------- warmtetransport ---------- */

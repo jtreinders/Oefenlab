@@ -33,10 +33,20 @@ function toonKern(naam, { verval } = {}) {
   vervalKnop();
   if (verval) later(() => { if (HUIDIG === naam && $('#plaat').hidden) doeVerval(); }, 900);
 }
+/* Bewegende deeltjes op een plaat: ververst alleen de laag met data-leeft, tot er een ander beeld komt. */
+let LEVEND = null, KLOK = 6.1;
+function laatLeven(teken) {
+  stopLater(LEVEND); LEVEND = null; const A = window.OefenlabAnimatie, g = $('#plaat [data-leeft]');
+  if (!teken || !g || !A || matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+  let vorig = null;
+  const stap = nu => { if (!g.isConnected || $('#plaat').hidden) { LEVEND = null; return; } if (vorig !== null) { KLOK += Math.min(.1, (nu - vorig) / 1000); g.innerHTML = teken(KLOK); } vorig = nu; LEVEND = A.frame(stap); };
+  LEVEND = A.frame(stap);
+}
 function toonPlaat(spec) {
   const { plaat, ...o } = spec;
   $('#plaat').innerHTML = P[plaat](o);
   $('#plaat').hidden = false; $('#vbar').hidden = true;
+  laatLeven(P.leeft(plaat, o));
 }
 function toonBeeld(b) { if (!b) return; if (b.plaat) toonPlaat(b); else toonKern(b.kern, b); }
 function caption(f, t = '') { $('#caption').innerHTML = `<div class="f">${f}</div>${t ? `<div class="hand">${t}</div>` : ''}`; }
@@ -209,7 +219,7 @@ function vrijGM() {
   const teken = () => {
     $('#gtab').innerHTML = GM.rijen.map(([t, b, n]) => `<tr><td>${t}</td><td>${b ? 'ja' : 'nee'}</td><td>${n}</td></tr>`).join('') || '<tr><td colspan="3">Nog geen metingen.</td></tr>';
     const achter = GM.rijen.filter(r => !r[1]);
-    toonPlaat({ plaat: 'gmMeting', punten: GM.rijen.map(([t, b, n]) => [t, n, b]), achter: achter.length ? achter.reduce((s, r) => s + r[2], 0) / achter.length : 0 });
+    toonPlaat({ plaat: 'gmMeting', punten: GM.rijen.map(([t, b, n]) => [t, n, b]), achter: achter.length ? achter.reduce((s, r) => s + r[2], 0) / achter.length : 0, buis: GM.bron ? 'bron' : 'leeg' });
     caption('GM-teller', GM.bron ? `Bron staat er sinds t = ${GM.start} s.` : 'Geen bron: je meet de achtergrond.');
   };
   $('#gbron').onclick = () => { GM.bron = !GM.bron; if (GM.bron && GM.start === null) GM.start = GM.t; vrijGM(); };
