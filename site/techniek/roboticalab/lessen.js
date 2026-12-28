@@ -51,7 +51,7 @@ Bij basis 90° en positieve radiale afstand, waar ligt de horizontale projectie?
 Welke component van een armlengte geeft de verticale bijdrage bij hoek θ? | L × sin θ | L × cos θ | L / sin θ | De hoogte is de overstaande zijde in het zijvlak.
 Wat beschrijft de gereedschapsas X? | Een richtingsvector | Altijd de absolute horizontale afstand | De massa van het gereedschap | Een unitvector geeft oriëntatie weer, los van plaats.
 `),
-lesson('inverse','Inverse kinematica','Kies een doelpunt en vergelijk mogelijke elleboogstanden.',[
+lesson('inverse','Inverse kinematica','Kies een doelpunt en vergelijk elleboogstanden. Stel desgewenst ook de gereedschapsoriëntatie in.',[
 'Werk terug vanaf het doel | Uit X, Y en Z volgt de horizontale afstand en het hoogteverschil. De driehoeksmeetkunde geeft kandidaat-hoeken.',
 'Controleer iedere oplossing | Probeer een positie dichtbij, ver weg en op een gestrekte arm. Bekijk of beperkingen of een singulariteit optreden.'
 ],`

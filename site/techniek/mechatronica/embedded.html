@@ -1,0 +1,42 @@
+<!doctype html>
+<html lang="nl">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Embedded systems | Oefenlab</title>
+  <meta name="description" content="Onderzoek digitale protocollen, taakplanning, interrupts en sensorfusie.">
+  <link rel="stylesheet" href="../../gedeeld/oefenlab.css">
+  <link rel="stylesheet" href="../../gedeeld/lab.css">
+  <link rel="stylesheet" href="./stijl.css">
+  <link rel="stylesheet" href="../oefenen/oefenen.css">
+</head>
+<body class="mc" data-vak="techniek" data-lab="embedded">
+  <main class="wrap">
+    <header class="top">
+      <h1 class="logo">Embedded systems<small>Data, sensoren en tijd</small></h1>
+      <nav class="tabs" role="tablist" aria-label="Werkvorm">
+        <button id="tab-vrij" type="button" role="tab" data-tab="vrij" aria-controls="work" aria-selected="true">Vrij proberen</button>
+        <button id="tab-uitleg" type="button" role="tab" data-tab="uitleg" aria-controls="work" aria-selected="false">Uitleg</button>
+        <button id="tab-oefen" type="button" role="tab" data-tab="oefen" aria-controls="work" aria-selected="false">Oefenen</button>
+      </nav>
+    </header>
+    <div class="mc-selectors" id="selectors"></div>
+    <div class="layout">
+      <div id="work" class="left" role="tabpanel" aria-labelledby="tab-vrij"></div>
+      <section class="viewer-card" aria-labelledby="module-title">
+        <h2 id="module-title">Embedded systems</h2>
+        <p id="module-summary">Onderzoek digitale protocollen, taakplanning, interrupts en sensorfusie.</p>
+        <div id="visual"></div>
+      </section>
+    </div>
+    <details class="card mc-docent">
+      <summary>Voor de docent</summary>
+      <p>CAN toont het arbitrageveld van standaardframes. SPI toont modus 0. I²C toont een 7-bits schrijfactie. De planner gebruikt hele milliseconden en vaste prioriteiten. Het Kalmanfilter schat één hoek op een platform zonder lineaire versnelling.</p>
+    </details>
+  </main>
+  <noscript>Schakel JavaScript in om de simulatie te gebruiken.</noscript>
+  <script src="../../gedeeld/animatie-bediening.js" data-animatie-anchor="#visual" data-animatie-restart="[data-tijdproef-herstart]" defer></script>
+  <script type="module" src="./embedded.js"></script>
+  <script src="../../terug.js" defer></script>
+</body>
+</html>

@@ -1,3 +1,6 @@
+import {visie, visieHulp} from './visie.js';
+import {inversePose, orientation} from './model.js';
+import {homingLesson, homingHulp} from './homing.js';
 import {start,node,range,select,button,fmt,readings,svg,reducedMotion,oefenReadings,metricEntries,stapTeksten} from '../mechatronica/lab.js';
 import {chart} from '../mechatronica/grafiek.js';
 import {forward,inverse,lengths,limits,home,types,trajectory,tools,objects,grip,dist,rad} from './model.js';
@@ -120,9 +123,12 @@ function lab(module,{controls,stage,meter,status,actions,plots}){
   if(module.id==='inverse'){
     target=[.81,-.22,.68];
     const results=node('div');
-    controls.append(panels,results);
+    const angles=[0,0,0];
+    const wristSettings=node('div',undefined,{className:'mc-grid',hidden:true});
+    let pose=false;
+    controls.append(panels,wristSettings,results);
     const calculate=()=>{
-      const result=inverse(target);
+      const result=pose ? inversePose(target,orientation(...angles)) : inverse(target);
       results.replaceChildren();
       for(const {q:solution,label} of result.solutions)
         results.append(button(label,()=>{q=solution;paint();}));
@@ -130,6 +136,11 @@ function lab(module,{controls,stage,meter,status,actions,plots}){
       paint();
     };
     pointInputs(panels,target,calculate);
+    select(panels,'Los op voor',[['point','Alleen positie'],['pose','Positie en gereedschapsoriëntatie']],'point',v=>{
+      pose=v==='pose'; wristSettings.hidden=!pose; calculate();
+    });
+    for (const [i,label] of ['Rol om X','Knik om Y','Gier om Z'].entries())
+      range(wristSettings,label,-180,180,1,angles[i],v=>{angles[i]=v;calculate();},'°');
     calculate();
   }
   if(module.id==='traject'||cell){
@@ -338,9 +349,9 @@ stapTeksten({
   reken:['Kies de formule, vul de waarden in en reken uit.','Bereken de hoek van de onderarm.'],
   mix:['Alle soorten vragen van dit onderdeel gemengd.','Herken, voorspel, stel in en reken.']
 });
-start(modules.map(lesson=>{
+start([...modules.map(lesson=>{
   const module=koppel({...lesson});
   if(module.id==='programmeren')module.practiceTitle='Programmeeropdrachten: schrijf zelf een programma';
   module.mount=ctx=>lab(module,ctx);
   return module;
-}),{hulp:HULP});
+}), homingLesson, visie],{hulp:{...HULP,...homingHulp,...visieHulp}});

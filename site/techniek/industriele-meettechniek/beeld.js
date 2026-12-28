@@ -1,4 +1,4 @@
-import { analysis, clamp, encoder, spectrum, tau, trigger, wave, wrap } from './model.js';
+import { analysis, clamp, encoder, magneticAngle, position, spectrum, tau, trigger, uartLevels, wave, wrap } from './model.js';
 
 const ink = '#193044', steel = '#8da5b3', light = '#e3eef1', blue = '#16758e';
 const copper = '#a85428', orange = '#cc652e', teal = '#007466', pale = '#f6fafb';
@@ -489,7 +489,7 @@ function force(d, id, p, k) {
   callout('Elastische buigbalk', 430, 317, 419, 237 + flex * 0.8);
 }
 
-function positionDrawing(d, id, p, k) {
+function positionDrawing(d, id, p, k, time) {
   const { box, line, circle, path, callout, metal, text } = d;
   if (id === 'pot') {
     box(74, 118, 492, 149, metal(74, 118, 149), ink, 22);
@@ -509,7 +509,10 @@ function positionDrawing(d, id, p, k) {
   box(76, 148, 263, 99, '#f6fbfb');
   box(122, 173, 101, 48, '#d7e9d8');
   for (let i = 0; i < 5; i++) line([[128, 181 + i * 7], [171 + (i % 2) * 34, 181 + i * 7]], '#53745e', 2);
-  if (id === 'inductive') {
+  if (id === 'reflective') {
+    box(284, 158, 37, 26, '#e8a56a'); text('Led', 302, 177, 'center', 14);
+    box(284, 211, 37, 26, '#a0d4dd'); text('Rx', 302, 230, 'center', 14);
+  } else if (id === 'inductive') {
     box(254, 185, 71, 24, steel);
     for (let i = 0; i < 9; i++) path(`M${261 + i * 7} 171q-8 26 0 52`, copper, 4);
   } else if (id === 'capacitive') {
@@ -526,12 +529,51 @@ function positionDrawing(d, id, p, k) {
     box(x + 2, 198, 39, 47, '#9cc9e0', null, 2);
     text('N', x + 21, 179, 'center'); text('Z', x + 21, 230, 'center');
   }
-  for (let i = 1; i < 5; i++) path(`M324 ${162 + i * 6}Q${340 + i * 23} ${151 - i * 5} ${340 + i * 23} 195Q${340 + i * 23} ${241 + i * 5} 324 ${228 - i * 6}`, '#4c93aa', 1.2);
-  callout(id === 'inductive' ? 'Spoel' : id === 'capacitive' ? 'Elektroden' : 'Hallplaat', 265, 105, 296, 190);
+  const signal = position(id,p,k).extra[0]/100;
+  if (id === 'reflective') {
+    line([[321,171],[x,195]], copper, 2);
+    if (signal>.05) {
+      line([[x,195],[321,224]], blue, 1 + 6*signal);
+      const f = wrap(time*1.6,1);
+      circle(x+(321-x)*f,195+29*f,3,blue);
+    }
+    const f = wrap(time*1.6,1);
+    circle(321+(x-321)*f,171+24*f,3,copper);
+  } else if(id !== 'hall' || target === 'magneet') {
+    for (let i = 1; i < 5; i++) path(`M324 ${162 + i * 6}Q${340 + i * 23} ${151 - i * 5} ${340 + i * 23} 195Q${340 + i * 23} ${241 + i * 5} 324 ${228 - i * 6}`, '#4c93aa', .7+signal);
+    if (id==='inductive' && target==='metaal') {
+      const w = 3 + signal*(7+3*Math.sin(time*10));
+      d.c.beginPath(); d.c.ellipse(x+20,195,w,33,0,0,tau);
+      d.c.strokeStyle=copper; d.c.lineWidth=2; d.c.stroke();
+    }
+  }
+  callout(id === 'reflective' ? 'Optische kop' : id === 'inductive' ? 'Spoel' : id === 'capacitive' ? 'Elektroden' : 'Hallplaat', 265, 105, 296, 190);
   callout('Doel', x + 20, 115, x + 20, 148);
   line([[352, 278], [589, 278]], ink);
   for (let i = 0; i <= 10; i++) line([[352 + i * 23.7, 278], [352 + i * 23.7, i % 5 ? 286 : 292]], ink, 1);
   text('Meetafstand', 468, 326, 'center');
+}
+
+function magnetischeEncoder(d, k, angle, speed) {
+  const {c,box,circle,line,text,callout,metal} = d;
+  const enc = magneticAngle(angle,speed,k.gap,k.lines);
+  c.save();
+  c.translate(185,174);
+  c.rotate(-wrap(angle,360)*tau/360);
+  circle(0,0,90,metal(-90,-90,180));
+  box(-63,-34,63,68,'#9cc9e0');
+  box(0,-34,63,68,'#e6a58c');
+  text('Z',-33,6,'center',20); text('N',33,6,'center',20);
+  circle(0,0,9,ink);
+  c.restore();
+  text('Magneet op de as',185,291,'center');
+  const x = 373+k.gap*9;
+  box(337,127,45,91,metal(337,127,91));
+  box(x,143,54,60,'#d7e9d8');
+  callout('Hall-chip',470,93,x+27,142);
+  line([[402,176],[402+enc.bx*.8,176-enc.by*.8]], blue, 3);
+  text('Luchtspleet '+k.gap.toLocaleString('nl-NL')+' mm',437,248,'center');
+  text(enc.value===null?'Signaal te zwak':'Hoek '+enc.value.toLocaleString('nl-NL',{maximumFractionDigits:1})+'°',437,292,'center');
 }
 
 function coder(d, id, k, angle, speed, motionAngle = angle) {
@@ -752,12 +794,13 @@ export function scopePlot(d, k, t, connected, fault, measuredAmplitude, baseline
   const end = k.timebase * 10;
   const points = Array.from({ length: 720 }, (_, i) => i / 719);
   const phase = start ?? t * 1.25;
+  const levels = k.shape === 'uart' ? uartLevels(k.uartByte ?? 0x53) : undefined;
   const safe = connected && fault !== 'open';
   const first = connected && measuredAmplitude != null ? points.map(x => [
-    x, fault === 'low' ? 0 : fault === 'stuck' ? measuredAmplitude : measuredAmplitude * wave(k.shape, phase + x * end / 1000 * k.frequency) + baseline
+    x, fault === 'low' ? 0 : fault === 'stuck' ? measuredAmplitude : measuredAmplitude * wave(k.shape, phase + x * end / 1000 * k.frequency, levels) + baseline
   ]) : [];
   const second = safe && k.channelB ? points.map(x => [
-    x, fault === 'low' ? 0 : k.amplitude * 0.7 * wave(k.shape, phase + x * end / 1000 * k.frequency + k.phase / 360)
+    x, fault === 'low' ? 0 : k.amplitude * 0.7 * wave(k.shape, phase + x * end / 1000 * k.frequency + k.phase / 360, levels)
   ]) : [];
   plot(d, { low: -4 * k.volts, high: 4 * k.volts, dark: true, xLabel: 'Tijd (ms)', yLabel: 'Spanning (V)',
     xAxis: x => (x * end).toLocaleString('nl-NL', { maximumFractionDigits: 2 }),
@@ -798,7 +841,8 @@ export function draw(canvas, data) {
   else if (id === 'debiet') flowDrawing(d, sensor, p, reading?.raw, time);
   else if (id === 'niveau') tank(d, p, 175, 67, 290, 234, sensor, time);
   else if (id === 'kracht') force(d, sensor, p, k);
-  else if (id === 'positie') positionDrawing(d, sensor, p, k);
+  else if (id === 'positie') positionDrawing(d, sensor, p, k, time);
+  else if (id === 'encoders' && sensor === 'magnetic') magnetischeEncoder(d,k,angle,p.rpm);
   else if (id === 'encoders') coder(d, sensor, k, angle, p.rpm, data.motion ? data.motionAngle : angle);
   else if (id === 'trilling') accelerometer(d, p, vibration, time);
   else if (id === 'scope') scopePlot(d, k, time, connected, fault, reading?.value, 0);

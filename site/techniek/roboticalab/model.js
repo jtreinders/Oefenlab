@@ -41,6 +41,36 @@ export function inverse([x,y,z]) {
   }
   return {solutions,singular,reason:solutions.length?'':'Binnen de armlengte, buiten de toegestane gewrichtsstanden.'};
 }
+export function orientation(roll,pitch,yaw) {
+  return [rz(yaw*rad),ry(pitch*rad),rx(roll*rad)].reduce(multiply);
+}
+
+export function inversePose(point, rotation) {
+  const pos = inverse(point);
+  const solutions = [];
+  for (const candidate of pos.solutions) {
+    const [base,a,b] = candidate.q;
+    const arm = multiply(rz(base*rad),ry(-(a+b)*rad));
+    const transpose = arm[0].map((_,i)=>arm.map(row=>row[i]));
+    const wrist = multiply(transpose,rotation);
+    const bend = Math.acos(bounded(wrist[0][0],-1,1));
+    const singular = Math.abs(Math.sin(bend)) < 1e-7;
+    const wrists = singular ? [[0, -bend/rad, Math.atan2(wrist[2][1],wrist[1][1])/rad]]
+      : [1,-1].map(sign=>[
+        Math.atan2(sign*wrist[1][0],-sign*wrist[2][0])/rad,
+        -sign*bend/rad,
+        Math.atan2(sign*wrist[0][1],sign*wrist[0][2])/rad
+      ]);
+    wrists.forEach((angles,i)=>{
+      if (angles.every((angle,j)=>angle>=limits[j+3][0]-1e-8 && angle<=limits[j+3][1]+1e-8)) {
+        solutions.push({...candidate,q:[base,a,b,...angles],label:candidate.label+' · pols '+(i+1),singular});
+      }
+    });
+  }
+  return {...pos, solutions, singular:pos.singular || solutions.some(s=>s.singular),
+    reason:solutions.length?'':pos.reason||'Deze oriëntatie past bij geen van de berekende polsstanden binnen de limieten.'};
+}
+
 export const obstacles=[
   {name:'Werktafel',min:[.54,-.54,0],max:[1.07,.54,.24]},
   {name:'Opslagbak',min:[.63,-.16,.24],max:[.84,.16,.47]},

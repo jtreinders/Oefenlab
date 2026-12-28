@@ -76,11 +76,12 @@ export const modules = [
       sensor('pot', 'Potentiometer', 'Weerstandsbaan en loper', 'De loper verdeelt de spanning over de baan. De uitgang volgt de stand van de loper.', 0.17, 0.1),
       sensor('inductive', 'Inductieve sensor', 'Spoel en metalen doel', 'Metaal veroorzaakt wervelstromen en dempt het wisselveld van de spoel.', 0.12, 0.25),
       sensor('capacitive', 'Capacitieve sensor', 'Elektroden en elektrisch veld', 'Een voorwerp beïnvloedt het elektrisch veld. Ook bepaalde kunststoffen veranderen de capaciteit.', 0.14, 0.25),
-      sensor('hall', 'Hall-sensor', 'Hallplaat en magneet', 'Het magneetveld buigt bewegende ladingen af. Daardoor ontstaat een dwarsspanning.', 0.09, 0.2)
+      sensor('hall', 'Hall-sensor', 'Hallplaat en magneet', 'Het magneetveld buigt bewegende ladingen af. Daardoor ontstaat een dwarsspanning.', 0.09, 0.2),
+      sensor('reflective', 'Optische reflectiesensor', 'Led, venster en fotodiode', 'De led belicht het doel. De fotodiode vangt gereflecteerd licht op. Donkere of matte doelen kunnen minder licht terugsturen.', 0.08, 0.25)
     ],
     formula: 'Voor de lineaire potentiometer geldt Vuit = Vvoeding × x / 100 mm. De naderingssensor schakelt wanneer het veldsignaal zijn drempel bereikt.',
     task: 'Meet met hetzelfde doelmateriaal de maximale schakelafstand voor elke sensor. Herhaal met kunststof en met een magneet.',
-    limits: 'Naderingssensoren zijn schakelaars. De getoonde afstand is een modelschatting op basis van een inverse veldkromme. De proefstand is instelbaar naast de werkelijke klepstand.',
+    limits: 'Naderingssensoren zijn schakelaars. De veld- en lichtsterkte en materiaalreflectie zijn onderwijswaarden. De proefstand is instelbaar naast de werkelijke klepstand.',
     source: ['OMRON · Proximity Sensors', 'https://www.ia.omron.com/support/guide/41/introduction.html']
   },
   {
@@ -88,10 +89,11 @@ export const modules = [
     intro: 'Volg de draaias van de motor. Lees pulsen en stand af.',
     sensors: [
       sensor('incremental', 'Incrementele encoder', 'Sleufschijf en optische poorten', 'Kanalen A en B liggen een kwart periode uit elkaar. Aan de flankvolgorde zie je de draairichting. Z indexeert één keer per omwenteling.', 0, 0),
-      sensor('absolute', 'Absolute encoder', 'Codeerschijf met meerdere sporen', 'Elke sector heeft zijn eigen code. Bij graycode verandert tussen buursectoren één bit.', 0, 0)
+      sensor('absolute', 'Absolute encoder', 'Codeerschijf met meerdere sporen', 'Elke sector heeft zijn eigen code. Bij graycode verandert tussen buursectoren één bit.', 0, 0),
+      sensor('magnetic', 'Magnetische encoder', 'Tweepolige magneet en Hall-chip', 'De magneet draait mee met de as. De Hall-chip meet de richting van het veld. Bij te grote luchtspleet valt het signaal weg.', 0, 0)
     ],
     formula: 'Per kanaal geldt f = n × N/60. Tellen van vier flanken per periode geeft een resolutie van 360°/(4N). Absoluut geldt 360°/N per sector.',
-    task: 'Kies 32 pulsen per omwenteling. Keer de draairichting om en beschrijf de volgorde van A en B. Stop de motor en vergelijk wat beide encoders aangeven.',
+    task: 'Kies 32 pulsen per omwenteling. Keer de draairichting om en beschrijf de volgorde van A en B. Stop de motor en vergelijk wat de encoders aangeven.',
     limits: 'De schijf en A/B-traces zijn vergrotingen. De animatie van de snelle as gebruikt vertraagde weergave. Telwaarden volgen de volle simulatiesnelheid.',
     source: ['NI · Encoder measurements', 'https://www.ni.com/docs/en-US/bundle/ni-daqmx/page/encoder-measurements.html']
   },
@@ -172,7 +174,7 @@ export const modules = [
 export const settings = {
   reference: 'gauge', port: 'discharge', ambient: 20, compensate: true, leads: 1.2,
   emissivity: 0.72, irSetting: 0.95, rhoSet: 1000, conductivity: 250,
-  excite: 5, targetMaterial: 'metaal', threshold: 40, lines: 32, natural: 22, damping: 0.16,
+  excite: 5, targetMaterial: 'metaal', threshold: 40, lines: 32, gap: 1, natural: 22, damping: 0.16,
   unbalance: 1.3, harmonic: 25, shape: 'sine', frequency: 100, amplitude: 2, phase: 90,
   timebase: 2, volts: 1, triggerLevel: 0, triggerChannel: 'a', falling: false, channelB: true,
   low: 0, high: 2, shunt: 250, referencePoint: 100, concentration: 4, path: 1,
@@ -205,9 +207,10 @@ export const sensorFields = {
   targetMaterial: ['Doelmateriaal', [['metaal', 'Staal'], ['kunststof', 'Kunststof'], ['magneet', 'Ferrietmagneet']]],
   threshold: ['Schakeldrempel', 5, 100, 1, '%'],
   lines: ['Pulsen/sectoren per omwenteling', [[8, '8'], [16, '16'], [32, '32'], [64, '64'], [128, '128'], [256, '256']]],
+  gap: ['Luchtspleet tussen magneet en chip', .5, 6, .1, 'mm'],
   natural: ['Eigenfrequentie', 8, 40, 1, 'Hz'], damping: ['Dempingsverhouding', 0.04, 0.8, 0.01, ''],
   unbalance: ['Onbalansschaal', 0.1, 4, 0.1, 'm/s²'], harmonic: ['Tweede harmonische', 0, 100, 1, '%'],
-  shape: ['Signaalvorm', [['sine', 'Sinus'], ['block', 'Blok'], ['triangle', 'Driehoek'], ['saw', 'Zaagtand']]],
+  shape: ['Signaalvorm', [['sine', 'Sinus'], ['block', 'Blok'], ['triangle', 'Driehoek'], ['saw', 'Zaagtand'], ['uart', 'UART 8N1']]],
   frequency: ['Generatorfrequentie', 10, 500, 5, 'Hz'], amplitude: ['Amplitude A', 0.5, 5, 0.1, 'V'],
   phase: ['Voorsprong kanaal B', -180, 180, 5, '°'],
   timebase: ['Tijdbasis', [0.2, 0.5, 1, 2, 5, 10, 20].map(v => [v, v.toLocaleString('nl-NL') + ' ms/div'])],
@@ -228,7 +231,8 @@ export const bySensor = {
   venturi: ['rhoSet'], flange: ['rhoSet'], rota: ['rhoSet'], mag: ['conductivity'], coriolis: ['rhoSet'],
   hydro: ['rhoSet'], ultra: ['ambient'], strain: ['excite'], cell: ['excite'], bridge: ['excite'],
   pot: ['excite'], inductive: ['targetMaterial', 'threshold'], capacitive: ['targetMaterial', 'threshold'],
-  hall: ['targetMaterial', 'threshold'], incremental: ['lines'], absolute: ['lines'],
+  hall: ['targetMaterial', 'threshold'], reflective: ['targetMaterial', 'threshold'],
+  incremental: ['lines'], absolute: ['lines'], magnetic: ['lines', 'gap'],
   accelerometer: ['natural', 'damping', 'unbalance', 'harmonic'],
   scope: ['shape', 'frequency', 'amplitude', 'phase', 'timebase', 'volts', 'triggerLevel', 'triggerChannel', 'falling', 'channelB'],
   ma: ['low', 'high'], volt: ['low', 'high'], digital: ['low', 'high', 'threshold'], convert: ['low', 'high', 'shunt'],
