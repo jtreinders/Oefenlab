@@ -3,6 +3,7 @@
    Nieuw: tekeningen uit gedeeld/voertuigen.js met een afstandsschaal die bij het voertuig past,
    tweesecondenregel, remtest/wegdek, botsing (kreukelzone, gordel, airbag), veilige snelheid, leerpad en uitleg. */
 import '../gedeeld/uitleghulp.js';
+import '../gedeeld/niveau.js';
 import {HULP} from './verkeerslab-uitleghulp.js';
 import {voertuigDefs, teken, omgeving} from '../gedeeld/voertuigen.js';
 import {bijBeeldGereed, landschap, wegmateriaal, rijkVoertuig, crashdecor, crashmuur, crashkooi, crashfiguren} from './verkeerslab-beeld.js';
@@ -703,21 +704,22 @@ document.addEventListener('visibilitychange', () => { if (document.hidden) inter
 
 /* ---------- start ---------- */
 applyVehicle('car'); syncSettings(); renderAttempts(); $('obv').textContent = $('bv').value + ' km/h'; $('ovv').textContent = $('vv').value + ' km/h';
+const NIVEAUS = [{id: 'tl', naam: 'vmbo-TL', ook: ['vmbo']}, {id: 'vwo', naam: 'vwo 3', ook: ['vwo3'], extra: 'botsingstijd, helm en druk, en de remweg met v²'}];
 function zetNiv(n, opslaan) {
   VWO = n === 'vwo'; document.body.classList.toggle('niv-vwo', VWO);
   document.querySelectorAll('#niv button').forEach(b => b.setAttribute('aria-pressed', String(b.dataset.n === n)));
+  Niveau.regel(NIVEAUS, n);
   LEVELS = VWO ? LEVELS_TL.concat(LEVELS_VWO) : LEVELS_TL.slice();
   const ll = document.querySelector('.leren-link'); if (ll) ll.href = '../leren/index.html?lab=verkeerslab' + (VWO ? '-vwo3' : '');
   if (W >= WL().length) W = 0;
-  if (opslaan) bewaar('niveau', n);
+  if (opslaan) { bewaar('niveau', n); Niveau.bewaar(NIVEAUS, n); }
 }
 document.querySelectorAll('#niv button').forEach(b => b.onclick = () => {
   if ((b.dataset.n === 'vwo') === VWO) return;
   zetNiv(b.dataset.n, true); R = null; Q = null; try { window.history.replaceState(null, '', location.pathname + location.search); } catch (e) {} kiesTab(TAB);
 });
 { const m = /^#niveau(\d+)$/.exec(location.hash || ''), tabUrl = new URLSearchParams(location.search).get('tab');
-  let qn = ''; try { qn = (new URLSearchParams(location.search).get('niveau') || '').toLowerCase(); } catch (e) {}
-  zetNiv((m && +m[1] > 10) || /^vwo/.test(qn) ? 'vwo' : (qn === 'tl' || qn === 'vmbo' ? 'tl' : lees('niveau', 'tl')), false);
+  zetNiv((m && +m[1] > 10) ? 'vwo' : Niveau.start(NIVEAUS, lees('niveau', null)), false);
   const terugId = UitlegHulp.hervat(), stap = WALK.find(x => x.id === terugId);   // terug van een ander lab, bij dezelfde stap (één keer lezen: hervat() wist zichzelf)
   if (stap) { if (stap.vwo && !VWO) zetNiv('vwo', false); W = WL().indexOf(stap); kiesTab('uitleg'); }
   else if (m && LEVELS.some(l => l.id === +m[1])) { kiesTab('oefen'); startRonde(+m[1]); }

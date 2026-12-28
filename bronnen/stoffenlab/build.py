@@ -118,6 +118,7 @@ for aid,(vak,t,sub,desc,nxt) in APPS.items():
   h=h.replace('/*JS*/',f'window.APP_ID="{aid}";\nwindow.THREE_URL="@@THREE@@";\n'+(MEDIA if aid=='stoffenlab' else STUB)+app_js)
   # losse versie (voorbeeld/artifact): oefenlab-stijl ingebouwd
   solo=h.replace('/*CSS*/',css).replace('@@THREE@@','https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.min.js')
+  solo=solo.replace('<script src="../gedeeld/niveau.js"></script>','<script>\n'+(GEDEELD/'niveau.js').read_text()+'</script>',1)
   (out/'los').mkdir(parents=True,exist_ok=True); (out/'los'/f'{aid}.html').write_text(solo)
   # siteversie
   site=h.replace('/*CSS*/',EXTRA).replace('@@THREE@@','../gedeeld/three/three.module.min.js')

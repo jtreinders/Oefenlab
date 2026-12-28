@@ -96,6 +96,7 @@
 <script type="module">
 import * as K from './kern.js';
 import '../../gedeeld/uitleghulp.js';
+import '../../gedeeld/niveau.js';
 import {HULP} from './uitleghulp.js';
 const $=s=>document.querySelector(s);
 const esc=t=>String(t).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
@@ -106,7 +107,7 @@ const komma=K.komma;
 const INK='#16233b',VAK='#c2410c',GRIJS='#64748b',LICHT='#fde68a',NUT='#c2410c',VERLIES='#94a3b8';
 const svg=$('#beeld'),W=640,H=360;
 const MINDER=matchMedia('(prefers-reduced-motion: reduce)').matches;
-let NIV=lees('niveau','gt');
+let NIV=Niveau.start(K.NIVEAUS,lees('niveau',null));
 const isHV=()=>NIV==='hv';
 const f1=n=>Math.round(n*10)/10;
 function tekst(x,y,t,k=INK,a='middle',s=13,extra=''){return `<text x="${f1(x)}" y="${f1(y)}" text-anchor="${a}" font-size="${s}" fill="${k}" font-family="Atkinson Hyperlegible, sans-serif" ${extra}>${t}</text>`;}
@@ -281,8 +282,8 @@ function render(){
   ({oefen:renderOefen,vrij:renderVrij,uitleg:renderUitleg})[TAB]();
   $('#meterNul').hidden=B.scene!=='huis';
 }
-function nivKnoppen(){document.querySelectorAll('#niv button').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.n===NIV)));}
-document.querySelectorAll('#niv button').forEach(b=>b.onclick=()=>{NIV=b.dataset.n;bewaar('niveau',NIV);nivKnoppen();R=null;Q=null;WS=0;
+function nivKnoppen(){document.querySelectorAll('#niv button').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.n===NIV)));Niveau.regel(K.NIVEAUS,NIV);}
+document.querySelectorAll('#niv button').forEach(b=>b.onclick=()=>{NIV=b.dataset.n;bewaar('niveau',NIV);Niveau.bewaar(K.NIVEAUS,NIV);nivKnoppen();R=null;Q=null;WS=0;
   if(SCENES[V.i].min&&!K.vanaf(NIV,SCENES[V.i].min))V.i=0;render();});
 
 /* =====================================================================
@@ -414,7 +415,7 @@ function renderUitleg(){
   const L=walk();if(WS>=L.length)WS=0;const w=L[WS];
   $('#left').innerHTML=`<section class="card walk"><h2>Stap voor stap</h2>
     <div class="wprog">Stap ${WS+1} van ${L.length}<span class="wdots">${L.map((_,i)=>`<button type="button" aria-label="Stap ${i+1}" class="${i<WS?'done':''} ${i===WS?'on':''}" data-w="${i}"></button>`).join('')}</span></div>
-    <div class="wstep"><h3>${WS+1}. ${metNiv(w.t)}</h3><p>${metNiv(w.p)}</p></div>
+    <div class="wstep"><h3>${WS+1}. ${metNiv(w.t)}${Niveau.label(K.NIVEAUS,NIV,n=>!w.min||K.vanaf(n,w.min))}</h3><p>${metNiv(w.p)}</p></div>
     ${metNiv(UitlegHulp.html(w.id,HULP,{titel:w.t,laatste:WS===L.length-1}))}
     <div class="actions"><button type="button" class="btn sec" id="wvor" ${WS===0?'disabled':''}>← Vorige</button><button type="button" class="btn" id="wvol" ${WS===L.length-1?'disabled':''}>Volgende →</button><button type="button" class="btn sec" id="wspeel">▶ Speel alles af</button></div></section>
     <section class="card"><h2>Formules</h2>
@@ -448,7 +449,7 @@ function renderOefen(){
     <p class="hand">Werk van boven naar beneden. Je begint met veel hulp. Gaat het goed, dan wordt de hulp minder. Maak je een fout, dan krijg je weer meer hulp.</p>
     <ol class="path">${LV.map((l,i)=>{const p=PROG[sleutel(l.id)]||{};return `<li class="${p.mastered?'mastered':''} ${l===next?'next':''}">
       <span class="lvnum">${p.mastered?'✓':i+1}</span>
-      <div class="lvtxt"><strong>${l.titel}</strong><span class="small">${l.desc}</span><span class="ex">${l.ex}</span></div>
+      <div class="lvtxt"><strong>${l.titel}${Niveau.label(K.NIVEAUS,NIV,n=>K.levelsVoor(n).some(x=>x.id===l.id))}</strong><span class="small">${l.desc}</span><span class="ex">${l.ex}</span></div>
       <div class="lvact"><button type="button" class="btn ${l===next?'':'sec'}" data-start="${l.id}">Start</button><span class="small">${p.mastered?'beheerst':p.best?`beste: ${p.best} van ${ROUND_LEN}`:'nog niet gedaan'}</span></div></li>`;}).join('')}</ol>
     <p class="small">Je voortgang blijft bewaard in deze browser, per niveau.</p></section>`;
   $('#left').querySelectorAll('[data-start]').forEach(b=>b.onclick=()=>startRonde(b.dataset.start));
