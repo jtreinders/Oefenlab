@@ -14113,6 +14113,26 @@
     ]
   },
   {
+    "id": "hulpknoppen-natuurkunde-ronde-17",
+    "publicatiedatum": null,
+    "titel": "Hulpknoppen met animaties in zes natuurkundelabs",
+    "omschrijving": "In Lenzen, Radioactief verval, Kernsplijting en kernfusie, Schaal van het universum, Sterren en planeten en Gassen en druk staat onder de uitlegstappen nu de knop Ik snap het nog niet. Je ziet dan een animatie met een ander voorbeeld, zoals popcorn, een fietspomp of een voetbal als zon.",
+    "vak": "natuurkunde",
+    "lab": null,
+    "onderdeel": "Hulpknoppen in de uitleg",
+    "url": null,
+    "type": "verbeterd",
+    "prs": [
+      2632
+    ],
+    "status": "concept",
+    "publicatiebewijs": null,
+    "bewijsbestanden": [
+      "natuurkunde/lenzenlab/uitleghulp.js",
+      "natuurkunde/gaslab-hulpbeelden.js"
+    ]
+  },
+  {
     "id": "natuurkunde-drie-oefentoetsen",
     "publicatiedatum": null,
     "titel": "Drie nieuwe oefentoetsen bij natuurkunde",

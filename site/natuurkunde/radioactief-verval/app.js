@@ -3,6 +3,8 @@ import { maakKernbeeld } from '../../gedeeld/kernbeeld.js';
 import { BIJ_Z, BIJ_SYM, NUCLIDEN, VERVAL, atoomVoor, vervalInfo, hoofdVerval, naamVan, vergelijking, tijd, getal, macht } from '../../gedeeld/kernhulp.js';
 import * as P from './platen.js';
 import { STAPPEN, LEVELS, VOLGORDE, MEV_PER_U, ME, tijdIn } from './inhoud.js';
+import '../../gedeeld/uitleghulp.js';
+import { HULP } from './uitleghulp.js';
 
 const $ = s => document.querySelector(s);
 const esc = t => String(t).replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
@@ -231,6 +233,7 @@ function vrijGM() {
 
 /* =================== Uitleg =================== */
 let U = lees('uitleg', 0), speel = null;
+const terugNaar = UitlegHulp.hervat();
 function stappen() { return STAPPEN.filter(s => (s.niv || ['havo', 'vwo']).includes(NIVEAU) && (!s.vwo || vwo())); }
 function renderUitleg() {
   const L = stappen(); if (U >= L.length) U = 0;
@@ -238,6 +241,7 @@ function renderUitleg() {
   $('#left').innerHTML = `<section class="card walk"><h2>Stap voor stap</h2>
     <div class="wprog">Stap ${U + 1} van ${L.length}<span class="wdots">${L.map((_, i) => `<button type="button" aria-label="Stap ${i + 1}" class="${i < U ? 'done' : ''} ${i === U ? 'on' : ''}" data-w="${i}"></button>`).join('')}</span></div>
     <div class="wstep"><h3>${w.t}${w.vwo ? ' <span class="tag">vwo</span>' : ''}</h3><p>${w.p}</p></div>
+    ${UitlegHulp.html(w.id, HULP, { titel: w.t, laatste: U === L.length - 1 })}
     <div class="actions"><button type="button" class="btn sec" id="wvor" ${U === 0 ? 'disabled' : ''}>← Vorige</button><button type="button" class="btn" id="wvol" ${U === L.length - 1 ? 'disabled' : ''}>Volgende →</button><button type="button" class="btn sec" id="wspeel">▶ Speel alles af</button></div></section>
     ${NIVEAU === 'vmbo' ? `<section class="card"><h2>In Binas (vmbo-kgt)</h2><p>Tabel 22: doordringend vermogen van straling. Tabel 32: isotopen. Halveringstijd: halveer steeds, één keer per halveringstijd.</p></section>` : `<section class="card"><h2>Formules (Binas)</h2><div class="decide">
       <div class="a"><b>Halveringstijd</b><br>N = N₀ · (½)ⁿ, n = t / t½<br>A = A₀ · (½)ⁿ${vwo() ? '<br>A = (ln 2 / t½) · N' : ''}</div>
@@ -251,6 +255,8 @@ function renderUitleg() {
   toonBeeld(w.beeld);
   caption(w.t);
 }
+UitlegHulp.koppel({ gaNaar: id => { const i = stappen().findIndex(s => s.id === id); if (i >= 0) { stopLater(speel); U = i; bewaar('uitleg', U); renderUitleg(); } } });
+document.addEventListener('click', e => { if (e.target.closest('.uh-knop')) stopLater(speel); });
 document.addEventListener('keydown', e => {
   if (TAB !== 'uitleg' || e.target.closest('input,select,textarea,nav')) return;
   if (e.key === 'ArrowRight' && !$('#wvol').disabled) $('#wvol').click();
@@ -374,4 +380,5 @@ function renderResultaat() {
 document.querySelectorAll('[data-niveau]').forEach(b => b.setAttribute('aria-pressed', String(b.dataset.niveau === NIVEAU)));
 const start = { '#uitleg': 'uitleg', '#oefenen': 'oefen', '#oefen': 'oefen' }[location.hash];
 if (start) { TAB = start; document.querySelectorAll('nav.tabs button').forEach(x => x.setAttribute('aria-selected', String(x.dataset.tab === start))); }
+if (terugNaar) { const i = stappen().findIndex(s => s.id === terugNaar); if (i >= 0) { U = i; TAB = 'uitleg'; document.querySelectorAll('nav.tabs button').forEach(x => x.setAttribute('aria-selected', String(x.dataset.tab === 'uitleg'))); } }
 render();

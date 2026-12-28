@@ -5,13 +5,19 @@ import { readFileSync } from 'node:fs';
 import { keur } from './animatie-keuring.mjs';
 globalThis.window = globalThis; window.UitlegHulp = { animaties: {} };
 const S = '../../site/', lees = p => readFileSync(new URL(S + p, import.meta.url), 'utf8');
-/** Pagina of script waar UitlegHulp in staat, en het hulpbestand. */
+/** Pagina of script waar UitlegHulp in staat, het hulpbestand met de animaties en, als de teksten apart staan, dat tekstbestand. */
 const LABS = [
   ['natuurkunde/elektriciteitsnetlab/app.js', 'natuurkunde/elektriciteitsnetlab/uitleghulp.js'],
   ['natuurkunde/rekenen-met-formules/index.html', 'natuurkunde/rekenen-met-formules/uitleghulp.js'],
   ['natuurkunde/oefenen-in-binas/index.html', 'natuurkunde/oefenen-in-binas/uitleghulp.js'],
   ['natuurkunde/constructielab/app.js', 'natuurkunde/constructielab/uitleghulp.js'],
   ['techniek/elektromotorlab/app.js', 'techniek/elektromotorlab/uitleghulp.js'],
+  ['natuurkunde/lenzenlab/index.html', 'natuurkunde/lenzenlab/uitleghulp.js'],
+  ['natuurkunde/radioactief-verval/app.js', 'natuurkunde/radioactief-verval/uitleghulp.js'],
+  ['natuurkunde/kernsplijting-kernfusie/app.js', 'natuurkunde/kernsplijting-kernfusie/uitleghulp.js'],
+  ['natuurkunde/schaal-universum/index.html', 'natuurkunde/schaal-universum/uitleghulp.js'],
+  ['natuurkunde/heelallab/index.html', 'natuurkunde/heelallab/uitleghulp.js'],
+  ['natuurkunde/gaslab.html', 'natuurkunde/gaslab-hulpbeelden.js', '../bronnen/stoffenlab/src/uitleghulp-gas.js'],
 ];
 const A = window.UitlegHulp.animaties, getal = s => Number(s.replace(/\.(?=\d{3})/g, '').replace(/ (?=\d{3})/g, '').replace(',', '.'));
 /** Sommen als '12 : 2 = 6' en '1,2 × 1000 = 1200' uit een tekst; afgeronde uitkomsten mogen 1% schelen. */
@@ -25,9 +31,9 @@ export function sommen(tekst) {
   }
   return uit;
 }
-for (const [pagina, hulp] of LABS) test(hulp, async t => {
-  const voor = new Set(Object.keys(A)), { HULP } = await import(S + hulp), bron = lees(pagina), tekst = lees(hulp), nieuw = Object.keys(A).filter(k => !voor.has(k));
-  assert.ok(nieuw.length); sommen(tekst);
+for (const [pagina, hulp, los] of LABS) test(hulp, async t => {
+  const voor = new Set(Object.keys(A)), { HULP = (await import(S + los)) && window.HULP_STOFFEN } = await import(S + hulp), bron = lees(pagina), tekst = lees(hulp), nieuw = Object.keys(A).filter(k => !voor.has(k));
+  assert.ok(nieuw.length); sommen(tekst); if (los) sommen(lees(los));
   for (const k of nieuw) await t.test(k, () => {
     const a = A[k], T = Array.from({ length: a.fasen }, (_, i) => a.teken(i / (a.fasen - 1)).tekst);
     keur({ FASEN: a.fasen, teksten: () => T, beeld: a.teken }); T.forEach(sommen); assert.ok(tekst.includes(`'${k}'`));
@@ -35,4 +41,15 @@ for (const [pagina, hulp] of LABS) test(hulp, async t => {
   const gebruikt = Object.values(HULP).flatMap(h => [h.snap, h.meer]).filter(Boolean).flatMap(h => [...h.matchAll(/data-uh-anim="([^"]+)"/g)].map(m => m[1]));
   for (const g of gebruikt) assert.ok(A[g], `${g} bestaat niet`); for (const k of nieuw) assert.ok(gebruikt.includes(k), `${k} wordt nergens getoond`);
   assert.match(bron, /UitlegHulp\.html\(/); assert.match(bron, /UitlegHulp\.koppel\(/); assert.equal(bron.split('UitlegHulp.hervat()').length, 2, 'hervat() mag maar één keer gelezen worden');
+});
+test('getallen in de animaties kloppen met de natuurkunde', async () => {
+  const uit = lab => import(`${S}natuurkunde/${lab}/uitleghulp.js`), bijna = (a, b, p = .02) => assert.ok(Math.abs(a - b) <= Math.abs(b) * p, `${a} is niet ongeveer ${b}`);
+  const L = await uit('lenzenlab'), R = await uit('radioactief-verval'), K = await uit('kernsplijting-kernfusie'), H = await uit('heelallab'), U = await uit('schaal-universum');
+  bijna(L.beeldAfstand(L.FVB.f, L.FVB.v), L.FVB.b, 1e-9); assert.ok(L.beeldAfstand(10, 6) < 0);      // binnen F: virtueel beeld
+  assert.deepEqual([R.CM.A - 4, R.CM.Z - 2], [R.CM.A2, R.CM.Z2]);                                      // alfaverval
+  bijna(K.over(30), 50, 1e-9); bijna(K.over(90), 12.5, 1e-9);                                          // cesium-137: halveringstijd 30 jaar
+  bijna(K.GRAM.kWh, 2.5e7);                                                                           // E = m c² voor 1 gram
+  bijna(U.opSchaal(U.MAAT.aarde), .002); bijna(U.opSchaal(U.MAAT.AE), 23.7);                            // zon als voetbal: aarde 2 mm op 24 m
+  assert.deepEqual([0, 90, 180].map(h => Math.round(H.verlicht(h) * 100)), [100, 50, 0]);                // 0 = volle maan, 180 = nieuwe maan
+  assert.equal(H.HALLEY.dan - H.HALLEY.toen, 75);
 });

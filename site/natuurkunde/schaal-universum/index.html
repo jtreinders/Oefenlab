@@ -299,8 +299,9 @@ body:not(.s3-zonnestelsel) .z-only,body:not(.s3-sterren) .s-only,body:not(.s3-me
 </details>
 <!-- /over-dit-onderdeel -->
 <script src="../../terug.js" defer></script>
-<script>
-'use strict';
+<script type="module">
+import '../../gedeeld/uitleghulp.js';
+import {HULP} from './uitleghulp.js';
 /* =====================================================================
    Schaal van het universum
    - Afstanden: één beeld, je zoomt per stap ×10 uit (beeldbreedte 10^l meter).
@@ -931,15 +932,15 @@ function vulVoorspel(){const p=$('#vpred');if(!p)return;const i=+$('#vkies').val
 
 /* ---------- Uitleg: stap voor stap ---------- */
 const WALK=[
-  {t:'1. De aarde',mode:'afstand',l:7.4,p:'We beginnen klein: bij jou. Zoom je uit, dan zie je de aarde. Die is <b>12 742 km</b> breed. Met een vliegtuig van 1000 km/h vlieg je er in <b>40 uur</b> omheen.'},
-  {t:'2. De zon',mode:'naast',f:9,p:'De zon is een ster. Hij is <b>109 keer</b> zo breed als de aarde. Met hetzelfde vliegtuig doe je er een <b>half jaar</b> over om eromheen te vliegen.'},
-  {t:'3. Het zonnestelsel',mode:'afstand',l:13.0,k3:'aarde',p:'De aarde staat 150 miljoen km van de zon. Die afstand heet <b>1 AE</b> (astronomische eenheid). Licht doet er <b>8 minuten</b> over; ons vliegtuig 17 jaar. Neptunus staat op 30 AE.'},
-  {t:'4. De rand van het zonnestelsel',mode:'afstand',l:15.6,k3:'voyager',p:'<b>Voyager 1</b> is het verste ruimtevaartuig. Rond 18 november 2026 is hij <b>1 lichtdag</b> ver. Daar voorbij ligt waarschijnlijk de <b>Oortwolk</b>, een wolk van ijsbrokken.'},
-  {t:'5. De naaste ster',mode:'afstand',l:17.4,k3:'sterren:Proxima Centauri',p:'Een <b>lichtjaar</b> is de afstand die licht in een jaar aflegt: ruim 9 biljoen km. De naaste ster, Proxima Centauri, staat op <b>4,24 lichtjaar</b>. Ons vliegtuig zou er 4,6 miljoen jaar over doen.'},
-  {t:'6. De Melkweg',mode:'afstand',l:21.2,k3:'melkweg:zon',p:'De zon is één van de 100 tot 400 miljard sterren in de <b>Melkweg</b>. De Melkweg is ongeveer <b>100 000 lichtjaar</b> breed. Wij wonen in een van de spiraalarmen (rode stip).'},
-  {t:'7. De Lokale Groep en Virgo',mode:'afstand',l:23.6,k3:'lokalegroep:',p:'De Melkweg heeft buren. <b>Andromeda</b> staat op 2,5 miljoen lichtjaar. Samen met kleinere stelsels vormen ze de <b>Lokale Groep</b>. Verderop ligt de <b>Virgocluster</b>.'},
-  {t:'8. Laniakea en de buren',mode:'afstand',l:25.4,k3:'laniakea:',p:'Al deze groepen horen bij <b>Laniakea</b> (Hawaïaans voor "onmetelijke hemel"): ongeveer 500 miljoen lichtjaar breed. De sterrenstelsels bewegen naar de <b>Grote Aantrekker</b>. Nieuw onderzoek laat zien dat Laniakea misschien deel is van een nog groter gebied rond <b>Shapley</b>. Wetenschappers zijn daar nog mee bezig.'},
-  {t:'9. Het waarneembare heelal',mode:'afstand',l:27.1,k3:'heelal:',p:'Sterrenstelsels liggen in draden: het <b>kosmisch web</b>. Licht van heel ver weg is heel lang onderweg. Verder kijken is dus <b>terugkijken in de tijd</b>. Het waarneembare heelal is <b>93 miljard lichtjaar</b> breed, met honderden miljarden sterrenstelsels.'}
+  {id:'su-aarde',t:'1. De aarde',mode:'afstand',l:7.4,p:'We beginnen klein: bij jou. Zoom je uit, dan zie je de aarde. Die is <b>12 742 km</b> breed. Met een vliegtuig van 1000 km/h vlieg je er in <b>40 uur</b> omheen.'},
+  {id:'su-zon',t:'2. De zon',mode:'naast',f:9,p:'De zon is een ster. Hij is <b>109 keer</b> zo breed als de aarde. Met hetzelfde vliegtuig doe je er een <b>half jaar</b> over om eromheen te vliegen.'},
+  {id:'su-stelsel',t:'3. Het zonnestelsel',mode:'afstand',l:13.0,k3:'aarde',p:'De aarde staat 150 miljoen km van de zon. Die afstand heet <b>1 AE</b> (astronomische eenheid). Licht doet er <b>8 minuten</b> over; ons vliegtuig 17 jaar. Neptunus staat op 30 AE.'},
+  {id:'su-rand',t:'4. De rand van het zonnestelsel',mode:'afstand',l:15.6,k3:'voyager',p:'<b>Voyager 1</b> is het verste ruimtevaartuig. Rond 18 november 2026 is hij <b>1 lichtdag</b> ver. Daar voorbij ligt waarschijnlijk de <b>Oortwolk</b>, een wolk van ijsbrokken.'},
+  {id:'su-ster',t:'5. De naaste ster',mode:'afstand',l:17.4,k3:'sterren:Proxima Centauri',p:'Een <b>lichtjaar</b> is de afstand die licht in een jaar aflegt: ruim 9 biljoen km. De naaste ster, Proxima Centauri, staat op <b>4,24 lichtjaar</b>. Ons vliegtuig zou er 4,6 miljoen jaar over doen.'},
+  {id:'su-melkweg',t:'6. De Melkweg',mode:'afstand',l:21.2,k3:'melkweg:zon',p:'De zon is één van de 100 tot 400 miljard sterren in de <b>Melkweg</b>. De Melkweg is ongeveer <b>100 000 lichtjaar</b> breed. Wij wonen in een van de spiraalarmen (rode stip).'},
+  {id:'su-groep',t:'7. De Lokale Groep en Virgo',mode:'afstand',l:23.6,k3:'lokalegroep:',p:'De Melkweg heeft buren. <b>Andromeda</b> staat op 2,5 miljoen lichtjaar. Samen met kleinere stelsels vormen ze de <b>Lokale Groep</b>. Verderop ligt de <b>Virgocluster</b>.'},
+  {id:'su-laniakea',t:'8. Laniakea en de buren',mode:'afstand',l:25.4,k3:'laniakea:',p:'Al deze groepen horen bij <b>Laniakea</b> (Hawaïaans voor "onmetelijke hemel"): ongeveer 500 miljoen lichtjaar breed. De sterrenstelsels bewegen naar de <b>Grote Aantrekker</b>. Nieuw onderzoek laat zien dat Laniakea misschien deel is van een nog groter gebied rond <b>Shapley</b>. Wetenschappers zijn daar nog mee bezig.'},
+  {id:'su-heelal',t:'9. Het waarneembare heelal',mode:'afstand',l:27.1,k3:'heelal:',p:'Sterrenstelsels liggen in draden: het <b>kosmisch web</b>. Licht van heel ver weg is heel lang onderweg. Verder kijken is dus <b>terugkijken in de tijd</b>. Het waarneembare heelal is <b>93 miljard lichtjaar</b> breed, met honderden miljarden sterrenstelsels.'}
 ];
 let WI=0,SPEEL=null;
 function stopSpeel(){if(SPEEL){clearInterval(SPEEL.timer);SPEEL=null;pauzeKnop();}}
@@ -949,6 +950,7 @@ function renderUitleg(){
   $('#left').innerHTML=`<section class="card walk"><h2>Stap voor stap</h2>
     <div class="wprog">Stap ${WI+1} van ${WALK.length}<span class="wdots">${WALK.map((_,i)=>`<button type="button" aria-label="Stap ${i+1}" class="${i<WI?'done':''} ${i===WI?'on':''}" data-w="${i}"></button>`).join('')}</span></div>
     <div class="wstep" aria-live="polite"><h3>${w.t}</h3><p>${w.p}</p>${w.k3?`<p><button type="button" class="btn sec" id="w3d">Bekijk dit in 3D</button></p>`:''}</div>
+    ${UitlegHulp.html(w.id,HULP,{titel:w.t.replace(/^\d+\.\s*/,''),laatste:WI===WALK.length-1})}
     <div class="actions"><button type="button" class="btn sec" id="wvor" ${WI===0?'disabled':''}>← Vorige</button><button type="button" class="btn" id="wvol" ${WI===WALK.length-1?'disabled':''}>Volgende →</button><button type="button" class="btn sec" id="wspeel">▶ Speel alles af</button></div></section>
     <section class="card"><h2>Ons kosmisch adres</h2>
       <ol class="adres"><li>Aarde</li><li>Zonnestelsel</li><li>Melkweg</li><li>Lokale Groep</li><li>Virgo-supercluster</li><li>Laniakea</li><li>Waarneembaar heelal</li></ol>
@@ -967,6 +969,8 @@ function renderUitleg(){
   // het beeld loopt mee
   const x=WALK[WI];if(!ANIM&&VIEW.mode!=='3d'){if(x.mode==='afstand'&&(VIEW.mode!=='afstand'||Math.abs(VIEW.l-x.l)>.05))gaNaar(x.l,'afstand',3200);if(x.mode==='naast'&&(VIEW.mode!=='naast'||Math.abs(VIEW.f-x.f)>.05))gaNaar(x.f,'naast',3200);}
 }
+UitlegHulp.koppel({gaNaar:id=>{const i=WALK.findIndex(s=>s.id===id);if(i>=0){stopSpeel();WI=i;renderUitleg();}}});
+document.addEventListener('click',e=>{if(e.target.closest('.uh-knop'))stopSpeel();});
 document.addEventListener('keydown',e=>{if(TAB!=='uitleg'||e.target.closest('input,select,textarea,#stage,#kosmische-proeven'))return;
   if(e.key==='ArrowRight'&&WI<WALK.length-1)$('#wvol').click();if(e.key==='ArrowLeft'&&WI>0)$('#wvor').click();});
 
@@ -1114,6 +1118,8 @@ function renderResultaat(){
 }
 
 /* ---------- start ---------- */
+const terugNaar=UitlegHulp.hervat();
+if(terugNaar){const i=WALK.findIndex(s=>s.id===terugNaar);if(i>=0){WI=i;TAB='uitleg';}}
 tabKnoppen();pauzeKnop();modeKnoppen();render();maat();sync();
 /* Vrij proberen begint direct in 3D (zonnestelsel). Kan dit apparaat geen 3D tonen, dan terug naar Afstanden. */
 if(TAB==='vrij'){zetMode('3d');renderVrij();laad3('zonnestelsel').catch(()=>{if(VIEW.mode==='3d'&&S3==='zonnestelsel'){zetMode('afstand');if(TAB==='vrij')renderVrij();}});}
