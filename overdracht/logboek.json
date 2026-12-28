@@ -14279,6 +14279,27 @@
     ]
   },
   {
+    "id": "hulpanimaties-natuurkunde-vwo",
+    "publicatiedatum": null,
+    "titel": "Bewegende uitleg bij quantum, kernen en natuurwetten",
+    "omschrijving": "Onder de hulpknoppen van Natuurwetten en modellen, Quantummechanica en Kern- en deeltjesprocessen staan nu 155 animaties. Ze laten het voorbeeld uit de tekst stap voor stap zien.",
+    "vak": "natuurkunde",
+    "lab": null,
+    "onderdeel": "Hulpknoppen in de uitleg",
+    "url": null,
+    "type": "verbeterd",
+    "prs": [
+      2648
+    ],
+    "status": "concept",
+    "publicatiebewijs": null,
+    "bewijsbestanden": [
+      "natuurkunde/quantummechanicalab/hulpbeelden.js",
+      "natuurkunde/kern-deeltjesprocessen/hulpbeelden.js",
+      "natuurkunde/natuurwetten-modellen/hulpbeelden.js"
+    ]
+  },
+  {
     "id": "natuurkunde-drie-oefentoetsen",
     "publicatiedatum": null,
     "titel": "Drie nieuwe oefentoetsen bij natuurkunde",
