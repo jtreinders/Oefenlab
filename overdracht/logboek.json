@@ -15278,6 +15278,40 @@
     ]
   },
   {
+    "id": "duits-bovenbouw-alles",
+    "publicatiedatum": null,
+    "titel": "Duits: twaalf grammaticalabs voor de bovenbouw, met oefentoets",
+    "omschrijving": "Oefen de verleden tijd, würde en hätte, alle naamvallen, het bijvoeglijk naamwoord en vergelijken. Alle twaalf onderdelen staan ook samen in één lab, met een oefentoets van 47 vragen en Zo leer je dit.",
+    "vak": "duits",
+    "lab": "duits/grammatica/bovenbouw.html",
+    "onderdeel": null,
+    "url": null,
+    "type": "nieuw",
+    "prs": [
+      2732
+    ],
+    "status": "concept",
+    "publicatiebewijs": null,
+    "bewijsbestanden": [
+      "duits/grammatica/bovenbouw.html",
+      "duits/grammatica/praeteritum-regelmatig.html",
+      "duits/grammatica/praeteritum-modaal.html",
+      "duits/grammatica/sterke-werkwoorden-vormen.html",
+      "duits/grammatica/wuerde-haette.html",
+      "duits/grammatica/naamval-kiezen.html",
+      "duits/grammatica/dieser-jeder-welcher.html",
+      "duits/grammatica/mein-kein-naamvallen.html",
+      "duits/grammatica/genitiv.html",
+      "duits/grammatica/bijvoeglijk-na-der.html",
+      "duits/grammatica/bijvoeglijk-na-ein.html",
+      "duits/grammatica/vergelijken.html",
+      "duits/grammatica/welk-voorzetsel.html",
+      "toetslab/banken/duits-bovenbouw.vragen.js",
+      "leren/labs.js",
+      "img/duits-bovenbouw.jpg"
+    ]
+  },
+  {
     "id": "duits-spelling-getallen",
     "publicatiedatum": null,
     "titel": "Duits: getallen, klok, vraagwoorden en meer",

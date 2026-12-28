@@ -689,4 +689,6 @@ window.LEREN_LABS = [
   { id: 'duits-grammatica', titel: 'Grammatica: alles (Duits)', vak: 'duits', bestand: '../duits/grammatica/index.html', oefen: 'tab',
     banken: [{ bank: 'duits-grammatica', ld: ['sein-haben', 'praesens', 'sterke-werkwoorden', 'modale-werkwoorden', 'perfekt', 'praeteritum-sein-haben', 'lidwoorden', 'nominativ-akkusativ', 'dativ', 'voorzetsels-vaste-naamval', 'keuzevoorzetsels', 'bezittelijk', 'persoonlijke-voornaamwoorden', 'meervoud', 'scheidbare-werkwoorden', 'woordvolgorde', 'nicht-kein'] },
       { bank: 'duits-grammatica-2', ld: ['werden', 'geslacht-regels', 'vraagwoorden', 'hoofdletters-umlaut', 'getallen-en-data', 'kloktijden'] }] },
+  { id: 'duits-bovenbouw', titel: 'Grammatica bovenbouw: alles (Duits)', vak: 'duits', bestand: '../duits/grammatica/bovenbouw.html', oefen: 'tab',
+    banken: [{ bank: 'duits-bovenbouw', ld: ['praeteritum-regelmatig', 'praeteritum-modaal', 'sterke-werkwoorden-vormen', 'wuerde-haette', 'naamval-kiezen', 'dieser-jeder-welcher', 'mein-kein-naamvallen', 'genitiv', 'bijvoeglijk-na-der', 'bijvoeglijk-na-ein', 'vergelijken', 'welk-voorzetsel'] }] },
 ];

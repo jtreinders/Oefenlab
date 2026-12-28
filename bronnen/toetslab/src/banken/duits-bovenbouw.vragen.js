@@ -1,0 +1,97 @@
+/* Vragenbank: Duits, grammatica (havo/vwo, vanaf klas 3)
+   Eigen vragen bij Grammatica bovenbouw: alles (duits/grammatica/bovenbouw.html). Eén leerdoel per onderdeel van het lab;
+   de link gaat naar dat onderdeel. Uitleg in het Nederlands, zinnen in het Duits. Umlaut en ß tellen mee (exact:'taal').
+   Velden: zie banken/LEESMIJ.txt. */
+(function(){
+const TEKENS=['ä','ö','ü','ß'];
+const L=(lab,naam)=>['../duits/grammatica/bovenbouw.html?onderdeel='+lab+'&tab=uitleg','Oefen dit in Grammatica bovenbouw: alles – '+naam];
+const W=(id,rtti,ld,q,a,uitleg)=>({id,rtti,ld,type:'woord',q,a:Array.isArray(a)?a:[a],exact:'taal',taal:'de',tekens:TEKENS,uitleg});
+const K=(id,rtti,ld,q,opts,uitleg,ftag)=>Object.assign({id,rtti,ld,type:'mc',q,opts,a:0,uitleg},ftag?{ftag}:{});
+const P=(id,rtti,ld,q,paren,uitleg)=>({id,rtti,ld,type:'koppel',q,paren,p:3,uitleg});
+
+TOETSLAB.add({
+ id:'duits-bovenbouw', vak:'duits', titel:'Duits: grammatica bovenbouw', jaren:[3,4,5], niveaus:['havo','vwo'],
+ omschrijving:'Verleden tijd, sterke werkwoorden, würde en hätte, alle naamvallen, bijvoeglijk naamwoord, vergelijken en naar.',
+ foutsoorten:{
+  puntjes:{t:'Je zet puntjes waar ze niet horen, of je vergeet ze',tip:'Echt gebeurd: geen puntjes (konnte, wurde). Wens of beleefde vraag: wel puntjes (könnte, würde).'},
+  naamval:{t:'Je kiest de verkeerde naamval',tip:'Kijk eerst naar het voorzetsel, dan naar het zinsdeel en pas daarna naar het geslacht.'},
+  uitgang:{t:'Je kiest de verkeerde uitgang',tip:'Kijk welke letter het lidwoord al laat zien. Die letter staat maar één keer in het groepje.'},
+  nederlands:{t:'Je vertaalt te letterlijk uit het Nederlands',tip:'Zo groot als is so groß wie. Groter dan is größer als.'},
+ },
+ leerdoelen:[
+  {id:'praeteritum-regelmatig',t:'Je kunt de verleden tijd van regelmatige werkwoorden maken: wohnte, arbeitete, dachte.',lab:L('praeteritum-regelmatig','verleden tijd: regelmatig')},
+  {id:'praeteritum-modaal',t:'Je kunt konnte, musste, durfte, mochte en wusste gebruiken.',lab:L('praeteritum-modaal','verleden tijd: modaal')},
+  {id:'sterke-werkwoorden-vormen',t:'Je kent de drie vormen van veel sterke werkwoorden.',lab:L('sterke-werkwoorden-vormen','sterke werkwoorden: drie vormen')},
+  {id:'wuerde-haette',t:'Je kunt met würde, hätte, wäre en könnte een wens of een beleefde vraag maken.',lab:L('wuerde-haette','würde, könnte, hätte')},
+  {id:'naamval-kiezen',t:'Je kunt stap voor stap de goede naamval vinden.',lab:L('naamval-kiezen','welke naamval hoort hier?')},
+  {id:'dieser-jeder-welcher',t:'Je kunt dieser, jeder en welcher de goede uitgang geven.',lab:L('dieser-jeder-welcher','dieser, jeder, welcher')},
+  {id:'mein-kein-naamvallen',t:'Je kunt mein, dein, unser en kein in elke naamval gebruiken.',lab:L('mein-kein-naamvallen','mein en kein in elke naamval')},
+  {id:'genitiv',t:'Je kunt met de Genitiv zeggen van wie of waarvan iets is.',lab:L('genitiv','Genitiv')},
+  {id:'bijvoeglijk-na-der',t:'Je kunt het bijvoeglijk naamwoord na der, die en das de goede uitgang geven.',lab:L('bijvoeglijk-na-der','bijvoeglijk naamwoord na der')},
+  {id:'bijvoeglijk-na-ein',t:'Je kunt het bijvoeglijk naamwoord na ein, mein en kein de goede uitgang geven.',lab:L('bijvoeglijk-na-ein','bijvoeglijk naamwoord na ein')},
+  {id:'vergelijken',t:'Je kunt vergelijken met als, wie en am …-sten.',lab:L('vergelijken','vergelijken')},
+  {id:'welk-voorzetsel',t:'Je kunt voor naar kiezen tussen nach, zu, in, an en auf.',lab:L('welk-voorzetsel','welk voorzetsel: naar')},
+ ],
+ vragen:[
+ /* ---------- verleden tijd: regelmatig ---------- */
+ W('db1','T1','praeteritum-regelmatig','Zet in het Präteritum: “Er … die ganze Nacht.” (tanzen)','tanzte','Stam tanz + te. Bij er komt er niets meer achter.'),
+ W('db2','T1','praeteritum-regelmatig','Zet in het Präteritum: “Wir … auf den Zug.” (warten)','warteten','De stam wart eindigt op een t: er komt een e tussen. Bij wir eindigt het op -ten.'),
+ K('db3','T1','praeteritum-regelmatig','Welke zin is goed? (Zij bracht de post.)',['Sie brachte die Post.','Sie bringte die Post.','Sie brachtet die Post.','Sie bracht die Post.'],'Bringen krijgt een andere klinker én -te: brachte.'),
+ K('db4','T2','praeteritum-regelmatig','Waarom schrijf je <i lang="de">er redete</i> en niet <i lang="de">er redte</i>?',['De stam eindigt op een d.','Reden is een sterk werkwoord.','Na er komt altijd -ete.','Het is een voltooid deelwoord.'],'Eindigt de stam op -d of -t, dan komt er een e voor de uitgang.'),
+ /* ---------- verleden tijd: modaal ---------- */
+ W('db5','T1','praeteritum-modaal','Zet in het Präteritum: “Ich … gestern zu Hause bleiben.” (müssen)','musste','De puntjes verdwijnen: musste.'),
+ K('db6','T1','praeteritum-modaal','Vul in: “Gestern … wir nicht kommen.” (konden)',['konnten','könnten','konnte','können'],'Echt gebeurd, dus zonder puntjes. Bij wir: konnten.',[null,'puntjes',null,null]),
+ K('db7','T2','praeteritum-modaal','Welke zin betekent: ik mocht niet mee van mijn ouders?',['Ich durfte nicht mitkommen.','Ich mochte nicht mitkommen.','Ich möchte nicht mitkommen.','Ich konnte nicht mitkommen.'],'Toestemming is dürfen: durfte.'),
+ W('db8','T1','praeteritum-modaal','Zet in het Präteritum: “Niemand … die Antwort.” (wissen)','wusste','Wissen krijgt een u: wusste.'),
+ /* ---------- sterke werkwoorden ---------- */
+ P('db9','T1','sterke-werkwoorden-vormen','Zoek het goede Präteritum bij het hele werkwoord.',[['bleiben','blieb'],['finden','fand'],['gehen','ging'],['ziehen','zog']],'bleiben – blieb, finden – fand, gehen – ging, ziehen – zog.'),
+ W('db10','T1','sterke-werkwoorden-vormen','Vul het voltooid deelwoord in: “Hast du den Kaffee schon …?” (trinken)','getrunken','trinken, trank, getrunken.'),
+ W('db11','T1','sterke-werkwoorden-vormen','Zet in het Präteritum: “Mein Vater … den Bus.” (nehmen)','nahm','nehmen, nahm, genommen. Bij er komt er niets achter.'),
+ K('db12','T2','sterke-werkwoorden-vormen','Je weet: <i lang="de">schreiben, schrieb, geschrieben</i>. Wat hoort bij <i lang="de">steigen</i>?',['stieg, gestiegen','steigte, gesteigt','stug, gestugen','stog, gestogen'],'Zelfde patroon: ei – ie – ie.'),
+ /* ---------- würde, könnte, hätte ---------- */
+ K('db13','T1','wuerde-haette','Je bestelt beleefd. Wat zeg je?',['Ich hätte gern eine Suppe.','Ich hatte gern eine Suppe.','Ich habe gern eine Suppe.','Ich wäre gern eine Suppe.'],'Ich hätte gern = ik zou graag willen hebben.',[null,'puntjes',null,null]),
+ W('db14','T1','wuerde-haette','Vul in: “An deiner Stelle … ich mehr üben.” (zou)','würde','Zou + ander werkwoord: würde, met puntjes.'),
+ K('db15','T2','wuerde-haette','Wat betekent <i lang="de">Er wurde Lehrer</i>?',['Hij werd leraar.','Hij zou leraar worden.','Hij wordt leraar.','Hij was leraar.'],'Wurde zonder puntjes is werd.',[null,'puntjes',null,null]),
+ W('db16','T1','wuerde-haette','Vul in: “Wenn ich älter …, dürfte ich Auto fahren.” (was, zou zijn)','wäre','Het is niet echt zo: wäre.'),
+ /* ---------- welke naamval ---------- */
+ K('db17','T1','naamval-kiezen','<i lang="de">Der Lehrer gibt dem Schüler das Heft.</i> Wat is <i lang="de">dem Schüler</i>?',['meewerkend voorwerp, Dativ','lijdend voorwerp, Akkusativ','onderwerp, Nominativ','naamwoordelijk deel, Nominativ'],'Aan wie geeft hij het schrift? Aan de leerling: Dativ.'),
+ K('db18','T2','naamval-kiezen','Vul in: “Mein Onkel ist … Direktor.”',['der','den','dem'],'Na ist staat het naamwoordelijk deel: Nominativ.',[null,'naamval','naamval']),
+ K('db19','T2','naamval-kiezen','Vul in: “Den Ball wirft … Junge.”',['der','den','dem'],'De jongen gooit. Hij is het onderwerp, ook al staat hij achteraan.',[null,'naamval','naamval']),
+ K('db20','T1','naamval-kiezen','Vul in: “Er schläft … ganzen Vormittag.”',['den','der','dem'],'Hoelang? Een tijdsbepaling zonder voorzetsel: Akkusativ.',[null,'naamval','naamval']),
+ /* ---------- dieser, jeder, welcher ---------- */
+ W('db21','T1','dieser-jeder-welcher','Vul in: “Mit … Zug fahre ich oft.” (dies-, der Zug)','diesem','Na mit komt Dativ: dem Zug, dus diesem.'),
+ W('db22','T1','dieser-jeder-welcher','Vul in: “… Kleid gefällt dir?” (welch-, das Kleid)',['Welches','welches'],'Das Kleid is het onderwerp: de s van das, dus welches.'),
+ K('db23','T1','dieser-jeder-welcher','Vul in: “Wir trainieren … Dienstag.”',['jeden','jeder','jedem','jedes'],'Een tijd zonder voorzetsel: Akkusativ. Den Dienstag, dus jeden.',[null,'naamval','naamval',null]),
+ /* ---------- mein en kein ---------- */
+ W('db24','T1','mein-kein-naamvallen','Vul in: “Ich suche … Schlüssel.” (mein, der Schlüssel, enkelvoud)','meinen','Mannelijk, lijdend voorwerp: -en.'),
+ W('db25','T1','mein-kein-naamvallen','Vul in: “Sie wohnt bei … Tante.” (ihr)','ihrer','Na bei komt Dativ. Tante is vrouwelijk: -er.'),
+ K('db26','T1','mein-kein-naamvallen','Vul in: “… Auto ist kaputt.” (ons)',['Unser','Unsere','Unseres','Unserem'],'Auto is onzijdig en het onderwerp: geen uitgang.',[null,'uitgang','uitgang','naamval']),
+ K('db27','T2','mein-kein-naamvallen','Welke zin is goed?',['Ich helfe euren Eltern.','Ich helfe euere Eltern.','Ich helfe eurem Eltern.','Ich helfe eure Eltern.'],'Na helfen komt Dativ. Meervoud: -en, en de middelste e van euer valt weg.',[null,'naamval','uitgang','naamval']),
+ /* ---------- Genitiv ---------- */
+ W('db28','T1','genitiv','Zet in de Genitiv: “Der Hund … bellt.” (der Bäcker)','des Bäckers','Mannelijk: des, en een -s achter het woord.'),
+ K('db29','T1','genitiv','Hoe zeg je: de fiets van Sara?',['Saras Fahrrad','Sara’s Fahrrad','des Sara Fahrrad','Sara Fahrrad'],'Een naam krijgt -s, zonder apostrof.',[null,'nederlands',null,null]),
+ K('db30','T1','genitiv','Vul in: “Das Ende … Stunde war lustig.”',['der','des','die','dem'],'Stunde is vrouwelijk. In de Genitiv wordt die der.',[null,'naamval','naamval','naamval']),
+ K('db31','T2','genitiv','Welke is goed?',['das Spielzeug des Kindes','das Spielzeug des Kind','das Spielzeug der Kindes','das Spielzeug von des Kindes'],'Onzijdig: des en -es achter het woord. Van zit al in de naamval.'),
+ /* ---------- bijvoeglijk na der ---------- */
+ W('db32','T1','bijvoeglijk-na-der','Vul in: “Der … Lehrer heißt Herr Vogt.” (neu)','neue','Der staat in zijn gewone vorm: -e.'),
+ W('db33','T1','bijvoeglijk-na-der','Vul in: “Ich nehme den … Koffer.” (groß)','großen','Der is veranderd in den: -en.'),
+ K('db34','T1','bijvoeglijk-na-der','Vul in: “Die … Fenster sind schmutzig.”',['alten','alte','alter','altes'],'Fenster is hier meervoud (sind): -en.',[null,'uitgang','uitgang','uitgang']),
+ K('db35','T2','bijvoeglijk-na-der','Vul in: “Sie kommt aus der … Stadt.”',['kleinen','kleine','kleiner','kleinem'],'Aus krijgt Dativ. Die Stadt wordt der Stadt, dus -en.',[null,'uitgang','uitgang','uitgang']),
+ /* ---------- bijvoeglijk na ein ---------- */
+ W('db36','T1','bijvoeglijk-na-ein','Vul in: “Das ist ein … Zug.” (schnell, der Zug)','schneller','Ein heeft geen uitgang. De r van der komt achter schnell.'),
+ W('db37','T1','bijvoeglijk-na-ein','Vul in: “Er hat ein … Haus.” (schön, das Haus)','schönes','Ein heeft geen uitgang. De s van das komt achter schön.'),
+ K('db38','T1','bijvoeglijk-na-ein','Vul in: “Wir haben einen … Garten.”',['kleinen','kleiner','kleine','kleines'],'Einen heeft al een uitgang: -en.',[null,'uitgang','uitgang','uitgang']),
+ K('db39','T2','bijvoeglijk-na-ein','Welke rij is helemaal goed?',['der alte Baum, ein alter Baum','der alter Baum, ein alte Baum','der alte Baum, ein alte Baum','der alter Baum, ein alter Baum'],'De r staat er één keer: op der, of achter alt.',[null,'uitgang','uitgang','uitgang']),
+ /* ---------- vergelijken ---------- */
+ K('db40','T1','vergelijken','Hoe zeg je: Jan is zo oud als Eva?',['Jan ist so alt wie Eva.','Jan ist so alt als Eva.','Jan ist so älter wie Eva.','Jan ist älter wie Eva.'],'Gelijk: so … wie. Het woord ertussen verandert niet.',[null,'nederlands',null,null]),
+ W('db41','T1','vergelijken','Vul in: “Die Donau ist … als der Main.” (lang)','länger','Verschil: -er. Lang krijgt puntjes.'),
+ W('db42','T1','vergelijken','Vul in: “Von allen Fächern mag ich Sport am ….” (gern)','liebsten','gern, lieber, am liebsten.'),
+ K('db43','T2','vergelijken','Welke zin is goed?',['Dieses Buch ist interessanter als der Film.','Dieses Buch ist mehr interessant als der Film.','Dieses Buch ist interessanter wie der Film.','Dieses Buch ist interessanter dann der Film.'],'Ook lange woorden krijgen -er. Bij verschil hoort als.',[null,'nederlands',null,'nederlands']),
+ /* ---------- welk voorzetsel ---------- */
+ K('db44','T1','welk-voorzetsel','Vul in: “Nächste Woche fahren wir … Berlin.”',['nach','zu','in','auf'],'Een stad zonder lidwoord: nach.'),
+ K('db45','T1','welk-voorzetsel','Vul in: “Im Winter fahren wir … Schweiz.”',['in die','nach','nach der','zu der'],'Die Schweiz heeft een lidwoord. Dan is het in die.'),
+ P('db46','T2','welk-voorzetsel','Maak goede zinnen: Ich gehe …',[['zum','Zahnarzt'],['ins','Kino'],['auf die','Hochzeit von Tina'],['nach','Hause']],'Persoon: zu. Naar binnen: in. Een feest: auf. Vast: nach Hause.'),
+ W('db47','T1','welk-voorzetsel','Vul in: “Im Sommer fahren wir oft … das Meer.”','an','Naar het water, tot de rand: an das Meer, of ans Meer.'),
+ ]
+});
+})();
