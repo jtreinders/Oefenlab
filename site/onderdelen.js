@@ -2237,6 +2237,14 @@ window.ONDERDELEN = [
   },
   {
     vak: "natuurkunde", onderwerp: "straling",
+    titel: "Medische beeldvorming", schooltype: "havo/vwo", bouw: "bovenbouw", kwaliteitsstatus: "ontwikkeling",
+    soort: "Lab",
+    tekst: "Kijk in het lichaam met röntgen, CT, echo, MRI, scintigrafie en PET. Welke techniek past?", zoektekst: "Medische beeldvorming: röntgenfoto, halveringsdikte, absorptie, contrastmiddel, CT-scan, echografie, ultrasoon geluid, terugkaatsing, akoestische impedantie, gel, MRI-scan, magnetisch veld, resonantie, larmorfrequentie, nucleaire geneeskunde, scintigrafie, botscan, tracer, technetium-99m, PET-scan, fluor-18, positron, annihilatie, activiteit, effectieve dosis, sievert, ioniserende straling en stralingsbescherming. Havo en vwo bovenbouw.",
+    plaatje: "img/medische-beeldvorming.jpg",
+    bestand: "natuurkunde/medische-beeldvorming/index.html"
+  },
+  {
+    vak: "natuurkunde", onderwerp: "straling",
     titel: "Kernsplijting en kernfusie",
     schooltype: "beide", bouw: "bovenbouw", kwaliteitsstatus: "ontwikkeling",
     soort: "Lab",
