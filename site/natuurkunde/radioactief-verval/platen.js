@@ -1,5 +1,6 @@
 /* Platen (SVG) voor het lab Radioactief verval. */
 import { NUCLIDEN, BIJ_Z, hoofdVerval, reeks, getal } from '../../gedeeld/kernhulp.js';
+import { schermFotonen, rijen, buisVast, buisLeeft } from './deeltjes.js';
 
 const INKT = '#16233b', ZACHT = '#55647e', LIJN = '#c9d4e5', VAK = '#c2410c';
 const KL = { a: '#d9a400', 'b-': '#2f86d6', 'b+': '#d6457a', g: '#7a3fc0' };
@@ -9,6 +10,16 @@ const svg = (w, h, label, inhoud) =>
 const txt = (x, y, t, { maat = 13, vet = false, kleur = INKT, anker = 'start' } = {}) =>
   `<text x="${x}" y="${y}" font-size="${maat}" ${vet ? 'font-weight="700"' : ''} fill="${kleur}" text-anchor="${anker}">${t}</text>`;
 const pijlDef = (id, k) => `<marker id="${id}" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="${k}"/></marker>`;
+
+/* Bewegende laag: `leeft(naam, o)` geeft een functie van de tijd (s); app.js ververst alleen <g data-leeft>. T0 = het beeld als alles stilstaat. */
+const T0 = 6.1, laag = g => `<g data-leeft>${g}</g>`;
+const schermMaat = (d, dh) => { const n = d / dh, sch = Math.min(34, 330 / Math.max(n, .1)); return { sch, breed: n * sch }; };
+export function leeft(naam, o = {}) {
+  if (naam === 'afscherming') { const { d = 2, dh = 1 } = o, { sch } = schermMaat(d, dh); return t => schermFotonen(t, { d, dh, sx: 220, px: sch / dh }); }
+  if (naam === 'doordringend') return rijen;
+  if (naam === 'gmMeting' && o.buis) return t => buisLeeft(t, o.buis === 'bron');
+  return null;
+}
 
 /* ---------- soorten straling ---------- */
 export function soorten() {
@@ -29,16 +40,13 @@ export function soorten() {
 
 /* ---------- doordringend vermogen ---------- */
 export function doordringend() {
-  let s = `<defs>${pijlDef('pa', KL.a)}${pijlDef('pb', KL['b-'])}${pijlDef('pg', KL.g)}</defs>` + txt(16, 24, 'Doordringend vermogen', { maat: 15, vet: true });
+  let s = txt(16, 24, 'Doordringend vermogen', { maat: 15, vet: true });
   const schermen = [[200, 6, '#f2ede1', 'papier'], [320, 14, '#c4ccd4', 'aluminium (3 mm)'], [450, 34, '#7d8794', 'lood (enkele cm)']];
   for (const [x, w, k, t] of schermen) s += `<rect x="${x}" y="50" width="${w}" height="250" fill="${k}" stroke="#55647e"/>` + txt(x + w / 2, 320, t, { maat: 12, anker: 'middle' });
-  s += txt(40, 90, 'bron', { maat: 12, kleur: ZACHT });
-  s += `<line x1="60" y1="110" x2="194" y2="110" stroke="${KL.a}" stroke-width="5" marker-end="url(#pa)"/>` + txt(70, 102, 'α', { maat: 16, vet: true, kleur: KL.a });
-  s += `<line x1="60" y1="175" x2="314" y2="175" stroke="${KL['b-']}" stroke-width="4" marker-end="url(#pb)"/>` + txt(70, 167, 'β', { maat: 16, vet: true, kleur: KL['b-'] });
-  let golf = 'M60,240';
-  for (let x = 60; x <= 590; x += 4) golf += ` L${x},${240 + Math.sin(x / 6) * 6}`;
-  s += `<path d="${golf}" fill="none" stroke="${KL.g}" stroke-width="3" marker-end="url(#pg)"/>` + txt(70, 228, 'γ', { maat: 16, vet: true, kleur: KL.g });
-  s += `<path d="M484,240 L590,240" stroke="white" stroke-width="10" opacity=".55"/>` + txt(536, 270, 'zwakker', { maat: 11, kleur: KL.g, anker: 'middle' });
+  s += txt(49, 84, 'bron', { maat: 13, kleur: ZACHT, anker: 'middle' });
+  s += laag(rijen(T0));
+  s += [[110, 'a', 'α'], [175, 'b-', 'β'], [240, 'g', 'γ']].map(([y, k, t]) => `<rect x="34" y="${y - 14}" width="30" height="28" rx="6" fill="#ffe28a" stroke="${INKT}"/>` + txt(49, y + 6, t, { maat: 18, vet: true, anker: 'middle' })).join('');
+  s += txt(546, 280, 'minder fotonen', { maat: 13, kleur: KL.g, anker: 'middle' });
   s += txt(16, 352, 'Hoe sterker straling ioniseert, hoe sneller ze haar energie kwijt is en hoe minder ver ze komt.', { maat: 12, kleur: ZACHT });
   return svg(620, 366, 'Alfa wordt tegengehouden door papier, bèta door aluminium, gamma wordt door lood zwakker', s);
 }
@@ -112,17 +120,15 @@ export function stippen({ staat = [], tekst = '' } = {}) {
 export function afscherming({ d = 2, dh = 1, soort = 'γ', materiaal = 'lood' } = {}) {
   const W = 620, H = 330, f = 0.5 ** (d / dh);
   let s = txt(16, 24, `${soort === 'γ' ? 'Gammastraling' : 'Straling'} door ${materiaal}: halveringsdikte ${getal(dh, 2)} cm`, { maat: 15, vet: true });
-  const x0 = 220, sch = 34;
+  const x0 = 220, { sch, breed } = schermMaat(d, dh);
   for (let i = 0; i < Math.ceil(d / dh * 2) / 2; i += 1) {
     const w = Math.min(1, d / dh - i) * sch;
     s += `<rect x="${x0 + i * sch}" y="60" width="${w}" height="180" fill="${i % 2 ? '#8892a0' : '#7d8794'}" stroke="#55647e"/>`;
   }
-  const breed = Math.max(0.0, d / dh) * sch;
   s += txt(x0 + breed / 2, 258, `${getal(d, 2)} cm`, { maat: 12, anker: 'middle' });
-  s += `<rect x="40" y="130" width="${180 - 40}" height="40" fill="${KL.g}" opacity=".85"/>` + txt(110, 156, '100 %', { maat: 14, vet: true, kleur: 'white', anker: 'middle' });
-  const h = Math.max(2, 40 * f);
-  s += `<rect x="${x0 + breed}" y="${150 - h / 2}" width="${600 - x0 - breed}" height="${h}" fill="${KL.g}" opacity=".85"/>` + txt(Math.min(560, x0 + breed + 80), 150 - h / 2 - 8, `${getal(f * 100, 3)} %`, { maat: 14, vet: true, kleur: KL.g, anker: 'middle' });
-  s += txt(16, 300, 'Elke halveringsdikte laat de helft door: I = I₀ · (½)ⁿ met n = d / d½.', { maat: 12, kleur: ZACHT });
+  s += laag(leeft('afscherming', { d, dh })(T0));
+  s += txt(120, 284, 'vóór het scherm: 100 %', { maat: 14, vet: true, kleur: KL.g, anker: 'middle' }) + txt(604, 284, `erdoor: ${getal(f * 100, 3)} %`, { maat: 14, vet: true, kleur: KL.g, anker: 'end' });
+  s += txt(16, 316, 'Elke halveringsdikte laat de helft door: I = I₀ · (½)ⁿ met n = d / d½.', { maat: 12, kleur: ZACHT });
   return svg(W, H, `Na ${d} cm ${materiaal} komt nog ${Math.round(f * 1000) / 10} procent van de straling door`, s);
 }
 
@@ -218,7 +224,7 @@ export function toepassingen() {
 }
 
 /* ---------- GM-teller: metingen ---------- */
-export function gmMeting({ punten = [], achter = 0, th = 153, verborgen = false } = {}) {
+export function gmMeting({ punten = [], achter = 0, th = 153, verborgen = false, buis = '' } = {}) {
   const W = 620, H = 380, X0 = 70, Y0 = 320, B = 520, Hh = 260;
   const tmax = Math.max(600, ...punten.map(p => p[0] + 10)), nmax = Math.max(50, ...punten.map(p => p[1])) * 1.1;
   const X = t => X0 + t / tmax * B, Y = n => Y0 - n / nmax * Hh;
@@ -231,5 +237,7 @@ export function gmMeting({ punten = [], achter = 0, th = 153, verborgen = false 
   s += `<line x1="${X0}" y1="${Y0}" x2="${X0 + B}" y2="${Y0}" stroke="${INKT}"/><line x1="${X0}" y1="${Y0}" x2="${X0}" y2="40" stroke="${INKT}"/>`;
   s += txt(X0 + B / 2, Y0 + 38, 'tijd (s)', { maat: 12, anker: 'middle' });
   s += txt(16, H - 4, 'Blauw: met bron. Bruin: zonder bron (achtergrond). Elke telling verschilt een beetje: verval is toeval.', { maat: 11, kleur: ZACHT });
-  return svg(W, H, 'Grafiek van gemeten tellingen per 10 seconden tegen de tijd', s);
+  // buis = 'bron' of 'leeg': een doorsnede van de telbuis boven de grafiek
+  if (buis) s = txt(16, 24, 'Zo werkt de telbuis (vergroot en sterk vertraagd)', { maat: 15, vet: true }) + `<g transform="translate(0 22)">${buisVast(buis === 'bron')}${laag(buisLeeft(1.45, buis === 'bron'))}</g><g transform="translate(0 200)">${s}</g>`;
+  return svg(W, H + (buis ? 200 : 0), `${buis ? 'Doorsnede van de telbuis en een ' : ''}Grafiek van gemeten tellingen per 10 seconden tegen de tijd`, s);
 }

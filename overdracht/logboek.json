@@ -14341,6 +14341,28 @@
     ]
   },
   {
+    "id": "simulaties-natuurkunde-werking-zichtbaar-1",
+    "publicatiedatum": null,
+    "titel": "Zie hoe het werkt: warmte, straling, duikboot en oor",
+    "omschrijving": "Bij Warmte zie je lucht rondgaan en stoffen smelten en koken. Bij Radioactief verval gaan losse deeltjes door een scherm. De ballasttank van de duikboot loopt vol en leeg, en de gehoorbeentjes in je oor bewegen mee met het geluid.",
+    "vak": "natuurkunde",
+    "lab": null,
+    "onderdeel": "Hulpknoppen in de uitleg",
+    "url": null,
+    "type": "verbeterd",
+    "prs": [
+      2653
+    ],
+    "status": "concept",
+    "publicatiebewijs": null,
+    "bewijsbestanden": [
+      "natuurkunde/warmtelab/proces.js",
+      "natuurkunde/radioactief-verval/deeltjes.js",
+      "natuurkunde/drijvenlab/index.html",
+      "natuurkunde/geluidlab.html"
+    ]
+  },
+  {
     "id": "natuurkunde-drie-oefentoetsen",
     "publicatiedatum": null,
     "titel": "Drie nieuwe oefentoetsen bij natuurkunde",

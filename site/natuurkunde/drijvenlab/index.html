@@ -30,6 +30,10 @@
   body.vrij-actief .stage{height:220px;min-height:0}
   body.vrij-actief .caption,body.vrij-actief .legend{display:none}
 }
+.stroomlijn{stroke-dasharray:5 11;animation:stroom 1s linear infinite}
+@keyframes stroom{to{stroke-dashoffset:-16}}
+.gepauzeerd .stroomlijn{animation-play-state:paused}
+@media (prefers-reduced-motion:reduce){.stroomlijn{animation:none}}
 </style>
 <script src="../../gedeeld/vraag-in-beeld.js"></script>
 <script src="../../gedeeld/onderwijsvisie.js" defer></script>
@@ -168,7 +172,11 @@ const BLOKVOLUME=100;  // cm³: afspraak voor de krachtpijlen in de bak, alle bl
 const bodemD=(BAK.o-BAK.w-2)/BAK.h;
 const beginD=(BAK.t-6-BAK.w)/BAK.h;
 const bakBlokken=()=>[B.duikboot?'duikboot':B.voorwerp,B.voorwerp2].filter(Boolean);
-const dichtVoor=id=>id==='duikboot'?B.rhoEigen:K.VOORWERPEN[id].rho;
+/* Duikboot: VUL is hoe vol de ballasttank nu is. Hij loopt in een paar seconden naar de stand van de schuif; dichtheid en krachten volgen. */
+let VUL=null,VULKLOK=0;
+const vulDoel=()=>cap01((B.rhoEigen-.85)/.30);
+const vulNu=()=>VUL??vulDoel();
+const dichtVoor=id=>id==='duikboot'?(VUL===null||VUL===vulDoel()?B.rhoEigen:.85+.30*VUL):K.VOORWERPEN[id].rho;
 const dichtVloeistof=k=>isHV()?K.VLOEISTOFFEN[k].b/1000:K.VLOEISTOFFEN[k].k;
 function doel(id){
   if(B.vergelijk){
@@ -182,21 +190,37 @@ function doel(id){
   return rv<rf?K.deelOnder(rv,rf):bodemD;
 }
 function boot(x,y,w,h){
-  const pc=cap01((B.rhoEigen-.85)/.30),bx=x+w*.16,by=y+h*.42,bw=w*.27,bh=h*.36;
+  const pc=vulNu(),bx=x+w*.16,by=y+h*.42,bw=w*.27,bh=h*.36;
   const huid=rect(x+1,y+5,w-2,h-7,'#f7b719',{rx:27,stroke:'#703e03','stroke-width':2})+
     rect(x+w*.53,y+12,w*.37,h*.49,'#355d73',{rx:13,stroke:'#eff8fc','stroke-width':2})+
     lijn(x+w*.08,y+h*.84,x+w*.90,y+h*.84,'#425363',3);
   const tanks=BEELDGEREED.has('duikboot')?[[x+w*.302,y+h*.847,w*.228,h*.091],[x+w*.57,y+h*.847,w*.225,h*.091]]:[[bx,by,bw,bh]];
   const vulling=tanks.map(([tx,ty,tw,th])=>rect(tx,ty,tw,th,'#edf5f6',{rx:1,stroke:'#385d6e','stroke-width':.45})+
     rect(tx+.4,ty+.4+(th-.8)*(1-pc),tw-.8,(th-.8)*pc,'#299dd3',{'data-ballast':f1(pc*100)})).join('');
-  return (BEELDGEREED.has('duikboot')?raster('duikboot',x,y,w,h):huid)+vulling+
-    tekst(x+w*.50,y-4,'ballasttank '+Math.round(pc*100)+'%',INK,'middle',11,'font-weight="700"');
+  return (BEELDGEREED.has('duikboot')?raster('duikboot',x,y,w,h):huid)+vulling;
+}
+/* De ballasttank vergroot. Vullen: water komt onderin binnen en duwt de lucht er boven uit. Leegpompen: perslucht komt boven binnen en duwt het water er onder uit. */
+function tankDetail(){
+  const x=512,y=92,w=112,h=104,pc=vulNu(),d=vulDoel(),gang=Math.sign(Math.round((d-pc)*1000)),peil=y+h-(h-6)*pc-3,xo=x+w/2,t=VULKLOK;
+  let g=tekst(xo,34,'ballasttank',INK,'middle',14,'font-weight="700"')+tekst(xo,52,Math.round(pc*100)+'% water',INK,'middle',14);
+  g+=rect(x,y,w,h,'#f4f8fa')+rect(x,peil,w,y+h-peil,'#5bb6dd',{'data-tank':f1(pc*100)});
+  for(let i=0;i<Math.round((1-pc)*16);i++)g+=el('circle',{cx:f1(x+10+((i*.755)%1)*(w-20)),cy:f1(y+9+((i*.618)%1)*Math.max(0,peil-y-18)),r:3,fill:'#fff',stroke:'#8ba0ac'});
+  // wanden met een opening boven (ventiel) en onder
+  g+=pad('M'+(xo-12)+' '+y+'H'+x+'V'+(y+h)+'H'+(xo-15)+'M'+(xo+15)+' '+(y+h)+'H'+(x+w)+'V'+y+'H'+(xo+12),'#385d6e',5);
+  g+=gang?lijn(xo-11,y,xo-11,y-13,'#385d6e',4)+lijn(xo+11,y,xo+11,y-13,'#385d6e',4):lijn(xo-14,y,xo+14,y,'#b45309',6);
+  if(gang)for(let i=0;i<6;i++){
+    const u=(t*.9+i/6)%1,op=gang>0?u:1-u,xw=xo+((i*7)%19)-9;
+    g+=el('circle',{cx:f1(xw),cy:f1(y+h+26-op*44),r:4,fill:'#2f8fc4',stroke:'#134a68'});                                  // water door de opening onderin
+    g+=el('circle',{cx:f1(xo+((i*5)%13)-6),cy:f1(gang>0?y+14-u*34:y-20+u*34),r:3.4,fill:'#fff',stroke:'#62737d','stroke-width':1.4});  // lucht door het ventiel
+  }
+  const [boven,onder]=gang>0?['lucht eruit','water erin']:gang<0?['perslucht erin','water eruit']:['ventiel dicht','geen stroming'];
+  return el('g',{'data-tankdetail':gang},g+tekst(xo,68,boven,GRIJS,'middle',13)+tekst(xo,y+h+44,onder,GRIJS,'middle',13));
 }
 function tekenBak(){
   const {l:L,r:R,t:T,o:O,w:W,h:hb}=BAK, k=B.vloeistof;
   const c=B.vergelijk?K.vergelijkDrijven(B.vergelijk):null;
-  const blokken=bakBlokken(),rf=c?c.rf:dichtVloeistof(k),toonKracht=(B.krachten||isHV())&&!B.duikboot;
-  const grootste=Math.max(...blokken.map(dichtVoor),rf),schaal=c?68/c.Fz:68/grootste;
+  const blokken=bakBlokken(),rf=c?c.rf:dichtVloeistof(k),toonKracht=B.krachten||isHV()||B.duikboot;
+  const grootste=Math.max(...blokken.map(dichtVoor),rf),schaal=c?68/c.Fz:(B.duikboot?42:68)/grootste;
   let g=glas(L,R,T,O,W,k),boven='',bodem=false;
   blokken.forEach((id,i)=>{
     const d=Math.min(bodemD,POS[id+i]??doel(id)),wb=id==='duikboot'?150:90;
@@ -214,11 +238,11 @@ function tekenBak(){
     }
   });
   const bijschrift=toonKracht&&(B.los||B.klaar)
-    ? c?tekst(320,352,'De pijlen blijven op dezelfde schaal.',INK,'middle',17):tekst(326,346,(blokken.length>1?'Elk blok is ':'Het blok is ')+BLOKVOLUME+' cm³. Krachten:',INK,'end',13)+krachtenschaal(338,342,schaal/(BLOKVOLUME/1000*K.gVan(NIV)))
+    ? c?tekst(320,352,'De pijlen blijven op dezelfde schaal.',INK,'middle',17):tekst(B.duikboot?300:326,B.duikboot?354:346,B.duikboot?'Zwaartekracht en opwaartse kracht op dezelfde schaal.':(blokken.length>1?'Elk blok is ':'Het blok is ')+BLOKVOLUME+' cm³. Krachten:',INK,B.duikboot?'middle':'end',13)+(B.duikboot?'':krachtenschaal(338,342,schaal/(BLOKVOLUME/1000*K.gVan(NIV))))
     : '';
   const modelBoven=c?tekst(320,25,'Zelfde blok · '+rhoT(c.rv),INK,'middle',18,'font-weight="700"')+
     tekst(320,51,'Voorbeeldvloeistof · '+rhoT(c.rf),INK,'middle',17):'';
-  svg.innerHTML=g+glasVoor(L,R,T,O,W,k)+boven+modelBoven+tekst(R-7,O+17,c?'voorbeeldvloeistof':esc(k),GRIJS,'end',c?16:12)+bijschrift;
+  svg.innerHTML=g+glasVoor(L,R,T,O,W,k)+boven+(B.duikboot?tankDetail():'')+modelBoven+tekst(R-7,O+17,c?'voorbeeldvloeistof':esc(k),GRIJS,'end',c?16:12)+bijschrift;
   const id=blokken[0],uit=id==='duikboot'?zwevenTekst():K.drijft(dichtVoor(id),rf);
   const label=id==='duikboot'?'De duikboot':B.naamVerborgen&&!B.klaar?'Het blok':'Het blok '+K.VOORWERPEN[id].naam;
   svg.setAttribute('aria-label',c
@@ -228,6 +252,7 @@ function tekenBak(){
 const zwevenTekst=()=>{const rf=dichtVloeistof(B.vloeistof);return Math.abs(B.rhoEigen-rf)<=0.005*rf?'zweeft':B.rhoEigen<rf?'drijft':'zinkt';};
 function animeer(dt){
   if(B.scene!=='bak'||B.vergelijk)return;let veranderd=false;
+  if(B.duikboot){const d=vulDoel(),nu=vulNu(),stap=.28*dt;VULKLOK+=dt;VUL=(MINDER||PAUZE||Math.abs(d-nu)<=stap)?d:nu+Math.sign(d-nu)*stap;if(VUL!==nu)veranderd=true;}else VUL=null;
   bakBlokken().forEach((id,i)=>{
     const k=id+i,tgt=doel(id),nu=POS[k]??tgt;
     let n=(MINDER||PAUZE)?tgt:nu+(tgt-nu)*Math.min(1,dt*2.7);
@@ -253,11 +278,11 @@ function tekenDruk(){
       /* Zelfde tijdsinterval per straal; lagere uitstroom geeft in die tijd meer horizontale afstand. */
       const weg='M'+R+' '+f1(y)+' Q'+f1(R+bereik*.5)+' '+f1(y)+' '+f1(R+bereik)+' '+f1(y+24);
       g+=pad(weg,'#047caa',4,'none',{'stroke-linecap':'round','data-straal':h})+
-        pad(weg,'#8ee5f5',1.8,'none',{'stroke-linecap':'round'})+
+        pad(weg,'#d9f8ff',2.4,'none',{class:'stroomlijn',style:'animation-duration:'+f1(6/Math.sqrt(h)*10)/10+'s'})+
         el('circle',{cx:R,cy:f1(y),r:3,fill:'#18364a',stroke:'#c7f5ff'});
     }
     g+=tekst(510,18,'Uitstroom op drie dieptes',INK,'middle',13,'font-weight="700"')+
-      tekst(511,38,'Vergelijk dezelfde tijd na het gaatje.',GRIJS,'middle',11);
+      tekst(511,38,'Vergelijk dezelfde tijd na het gaatje.',GRIJS,'middle',12)+tekst(511,322,'In dit model blijft het',GRIJS,'middle',12)+tekst(511,338,'waterpeil gelijk.',GRIJS,'middle',12);
   }else{
     const h=Math.max(0,Math.min(diepte,B.duiker)),y=yH(h),dw=112,dh=37;
     const dx=xmeet-.88*dw,dy=y-.20*dh;
@@ -436,6 +461,7 @@ function vrijBij(){
     const rho=0.85+0.3*V.ballast,oud={...POS};zetBeeld({scene:'bak',duikboot:true,rhoEigen:rho,vloeistof:V.vloeistof,los:true});POS=oud;tekenBak();
     const u=zwevenTekst();rijen=[['Gemiddelde dichtheid',rhoT(rho)],[`Dichtheid ${V.vloeistof}`,flT(V.vloeistof)],['De duikboot',u]];
     cap=[`De duikboot ${u}`,'Meer water in de ballasttank maakt de duikboot zwaarder, maar niet groter.'];
+    legenda([[VAK,'zwaartekracht'],[BLAUW,'opwaartse kracht'],...(u==='zinkt'?[[NORMAL,'normaalkracht op de bodem']]:[])]);
     uit='Een duikboot verandert zijn <b>gemiddelde dichtheid</b>. Laat hij water in de ballasttank, dan wordt hij zwaarder bij hetzelfde volume: de dichtheid stijgt en hij zinkt. Pompt hij het water eruit, dan stijgt hij. Precies even groot: hij zweeft.';
     legenda([]);
   }
