@@ -1,0 +1,10 @@
+{
+ "titel": "Groepen en permutaties",
+ "paginatitel": "Groepen en permutaties – rekenen met symmetrie",
+ "ondertitel": "rekenen met symmetrie",
+ "beschrijving": "Draai en spiegel een figuur, volg permutaties en kringen, lees groepstabellen en ontdek ondergroepen, nevenklassen en de stelling van Lagrange.",
+ "beeldnaam": "Figuur, permutatie of groepstabel bij de vraag",
+ "scripts": [
+  "uitlegbeeld.js"
+ ]
+}

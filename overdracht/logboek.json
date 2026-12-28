@@ -16280,5 +16280,105 @@
       "wiskunde/differentiaalvergelijkingen.html",
       "onderdelen.js"
     ]
+  },
+  {
+    "id": "getaltheorie-nieuw",
+    "publicatiedatum": null,
+    "titel": "Nieuw: Getaltheorie",
+    "omschrijving": "Je oefent met talstelsels, rekenen met resten, het algoritme van Euclides, de Chinese reststelling en de stelling van Euler. Bij Vrij proberen spring je over een restenklok, leg je vierkanten in een rechthoek en zet je getallen om.",
+    "vak": "wiskunde",
+    "lab": "wiskunde/getaltheorie.html",
+    "onderdeel": null,
+    "url": null,
+    "type": "nieuw",
+    "prs": [
+      2726
+    ],
+    "status": "concept",
+    "publicatiebewijs": null,
+    "bewijsbestanden": [
+      "wiskunde/getaltheorie.html",
+      "onderdelen.js"
+    ]
+  },
+  {
+    "id": "grafen-netwerken-nieuw",
+    "publicatiedatum": null,
+    "titel": "Nieuw: Grafen en netwerken",
+    "omschrijving": "Je oefent met graden, Euler en Hamilton, de kortste route van Dijkstra, opspannende bomen, vlakke grafen en het kleuren van grafen. Bij veel vragen tik je in het beeld. Bij Vrij proberen teken je je eigen graaf en zie je de algoritmes stap voor stap.",
+    "vak": "wiskunde",
+    "lab": "wiskunde/grafen-netwerken.html",
+    "onderdeel": null,
+    "url": null,
+    "type": "nieuw",
+    "prs": [
+      2726
+    ],
+    "status": "concept",
+    "publicatiebewijs": null,
+    "bewijsbestanden": [
+      "wiskunde/grafen-netwerken.html",
+      "onderdelen.js"
+    ]
+  },
+  {
+    "id": "groepen-permutaties-nieuw",
+    "publicatiedatum": null,
+    "titel": "Nieuw: Groepen en permutaties",
+    "omschrijving": "Draai en spiegel een figuur en ontdek welke ene beweging hetzelfde doet. Verwissel draden tot kringen en kleur een groepstabel met ondergroepen en nevenklassen, tot en met de stelling van Lagrange.",
+    "vak": "wiskunde",
+    "lab": "wiskunde/groepen-permutaties.html",
+    "onderdeel": null,
+    "url": null,
+    "type": "nieuw",
+    "prs": [
+      2726
+    ],
+    "status": "concept",
+    "publicatiebewijs": null,
+    "bewijsbestanden": [
+      "wiskunde/groepen-permutaties.html",
+      "onderdelen.js"
+    ]
+  },
+  {
+    "id": "logica-bewijzen-nieuw",
+    "publicatiedatum": null,
+    "titel": "Nieuw: Logica, verzamelingen en bewijzen",
+    "omschrijving": "Vergelijk formules in een waarheidstabel, kleur een Venndiagram en bouw zelf bewijzen op, van een direct bewijs tot volledige inductie. Ook Hilberts hotel en het diagonaalbewijs van Cantor doen mee.",
+    "vak": "wiskunde",
+    "lab": "wiskunde/logica-bewijzen.html",
+    "onderdeel": null,
+    "url": null,
+    "type": "nieuw",
+    "prs": [
+      2726
+    ],
+    "status": "concept",
+    "publicatiebewijs": null,
+    "bewijsbestanden": [
+      "wiskunde/logica-bewijzen.html",
+      "onderdelen.js"
+    ]
+  },
+  {
+    "id": "optimaliseren-voorwaarden-nieuw",
+    "publicatiedatum": null,
+    "titel": "Nieuw: Optimaliseren met voorwaarden",
+    "omschrijving": "Je zoekt het beste resultaat binnen grenzen, met een gebied, isolijnen, klassieke ongelijkheden en de discriminant.",
+    "vak": "wiskunde",
+    "lab": "wiskunde/optimaliseren-voorwaarden.html",
+    "onderdeel": null,
+    "url": null,
+    "type": "nieuw",
+    "prs": [
+      2726
+    ],
+    "status": "concept",
+    "publicatiebewijs": null,
+    "bewijsbestanden": [
+      "wiskunde/optimaliseren-voorwaarden.html",
+      "onderdelen.js"
+    ]
   }
 ]

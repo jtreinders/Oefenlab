@@ -2053,6 +2053,51 @@ window.ONDERDELEN = [
     plaatje: "img/differentiaalvergelijkingen.jpg",
     bestand: "wiskunde/differentiaalvergelijkingen.html"
   },
+  {
+    vak: "wiskunde", onderwerp: "verdieping",
+    titel: "Getaltheorie",
+    schooltype: "vwo", bouw: "bovenbouw", hogeronderwijs: true, kwaliteitsstatus: "ontwikkeling",
+    soort: "Lab",
+    tekst: "Reken met resten op een klok. Van binair en ggd tot de Chinese reststelling en Euler.", zoektekst: "getaltheorie modulo modulorekenen klokrekenen rest congruentie binair hexadecimaal talstelsel grondtal Euclides ggd kgv diophantische vergelijking inverse Chinese reststelling Fermat Euler phi RSA ISBN IBAN cryptografie",
+    plaatje: "img/getaltheorie.jpg",
+    bestand: "wiskunde/getaltheorie.html"
+  },
+  {
+    vak: "wiskunde", onderwerp: "verdieping",
+    titel: "Grafen en netwerken",
+    schooltype: "vwo", bouw: "bovenbouw", hogeronderwijs: true, kwaliteitsstatus: "ontwikkeling",
+    soort: "Lab",
+    tekst: "Loop over bruggen, zoek de kortste route en teken je eigen netwerk van punten en lijnen.", zoektekst: "grafen grafentheorie netwerk knoop tak graad Euler Eulerwandeling Eulerkring Koningsbergen bruggen Hamilton handelsreiziger kortste route Dijkstra boom minimale opspannende boom Kruskal Prim vlakke graaf K5 K3,3 kleuren vierkleurenstelling rooster buurmatrix",
+    plaatje: "img/grafen-netwerken.jpg",
+    bestand: "wiskunde/grafen-netwerken.html"
+  },
+  {
+    vak: "wiskunde", onderwerp: "verdieping",
+    titel: "Groepen en permutaties",
+    schooltype: "vwo", bouw: "bovenbouw", hogeronderwijs: true, kwaliteitsstatus: "ontwikkeling",
+    soort: "Lab",
+    tekst: "Draai en spiegel een figuur, volg kringen en ontdek de groepen die erachter zitten.", zoektekst: "groepentheorie groep groepen permutatie permutaties symmetrie symmetrieën draaiing spiegeling diëdergroep D3 D4 samenstellen inverse faculteit kringnotatie cykelnotatie cykel orde kgv even oneven verwisseling transpositie teken groepsaxioma's gesloten associatief neutraal element groepstabel Cayley abels commutatief ondergroep voortbrenger cyclische groep Zn viergroep van Klein S3 A4 nevenklasse stelling van Lagrange",
+    plaatje: "img/groepen-permutaties.jpg",
+    bestand: "wiskunde/groepen-permutaties.html"
+  },
+  {
+    vak: "wiskunde", onderwerp: "verdieping",
+    titel: "Logica, verzamelingen en bewijzen",
+    schooltype: "vwo", bouw: "bovenbouw", hogeronderwijs: true, kwaliteitsstatus: "ontwikkeling",
+    soort: "Lab",
+    tekst: "Werk met waarheidstabellen en Venndiagrammen, en bouw zelf bewijzen, regel voor regel.", zoektekst: "logica waarheidstabel propositie bewering niet en of als-dan dan en slechts dan als implicatie omkering contrapositie ontkenning De Morgan kwantor voor alle er bestaat verzameling doorsnede vereniging verschil complement Venndiagram machtsverzameling deelverzameling direct bewijs tegenvoorbeeld even oneven deelbaarheid ongerijmde tegenspraak wortel 2 irrationaal priemgetallen Euclides duiventilprincipe volledige inductie basisstap inductiestap somformule oneindig aftelbaar overaftelbaar Hilberts hotel Cantor diagonaalbewijs",
+    plaatje: "img/logica-bewijzen.jpg",
+    bestand: "wiskunde/logica-bewijzen.html"
+  },
+  {
+    vak: "wiskunde", onderwerp: "verdieping",
+    titel: "Optimaliseren met voorwaarden",
+    schooltype: "vwo", bouw: "bovenbouw", hogeronderwijs: true, kwaliteitsstatus: "ontwikkeling",
+    soort: "Lab",
+    tekst: "Zoek het beste plan binnen de grenzen, met een gebied, een schuivende lijn en de discriminant.", zoektekst: "optimaliseren met voorwaarden, lineair programmeren, toegestaan gebied, hoekpunten, doelfunctie, isolijn, niveaulijn, maximum, minimum, ongelijkheden, rekenkundig en meetkundig gemiddelde, Cauchy-Schwarz, driehoeksongelijkheid, discriminant, parameter, bereik, derdegraadsvergelijking, x³ + px + q, Lagrange",
+    plaatje: "img/optimaliseren-voorwaarden.jpg",
+    bestand: "wiskunde/optimaliseren-voorwaarden.html"
+  },
 
   /* ================= Natuurkunde ================= */
   {

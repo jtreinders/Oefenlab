@@ -1,0 +1,9 @@
+.prompt .big{font-size:clamp(1.2rem,3vw,1.7rem);overflow-wrap:anywhere}
+.gp-knoppen{display:flex;flex-wrap:wrap;gap:6px;margin:8px 0}
+.gp-knoppen .chipbtn{min-width:48px;min-height:44px;justify-content:center}
+.gp-knoppen .chipbtn[aria-pressed="true"]::before{content:"✓ "}
+.gp-vrij .schuif{grid-template-columns:4.2em minmax(0,1fr) 2.4em}
+.gp-vrij .telling td{overflow-wrap:anywhere}
+.gp-k{cursor:pointer;outline:none}
+.gp-k:focus-visible .gp-r{stroke:var(--ink);stroke-width:5}
+@media (max-width:480px){.uitleg table{width:100%;font-size:.92rem}.uitleg th,.uitleg td{padding-left:4px;padding-right:4px;hyphens:auto;overflow-wrap:anywhere}}
