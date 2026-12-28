@@ -108,3 +108,7 @@ export const strooi = (id, n, x, y, b, h, k, r = 5, meer = {}) => rij(n, i => { 
 /** Strip van twee lagen (bimetaal), linkerkant vast op (0,0): l lang, u = buiging (positief = omlaag), k1 = bovenste laag. */
 export const strip = r => { const a = Math.abs(r.u) < .02 ? .02 : r.u * 1.3, S = r.l / a, d = r.d || 9, pt = (h, q) => `${f((S + q) * Math.sin(h))} ${f(S - (S + q) * Math.cos(h))}`, laag = (q1, q2, k) => `<path d="M${rij2(13, i => pt(a * i / 12, q1)).join('L')}L${rij2(13, i => pt(a * (12 - i) / 12, q2)).join('L')}z" fill="${k}" ${R}/>`; return laag(0, d, r.k1) + laag(-d, 0, r.k2); };
 const rij2 = (n, g) => Array.from({ length: n }, (_, i) => g(i));
+/** Kromme over breedte b: g(u, t) geeft de hoogte (omhoog positief), u = 0..1, t = seconden; vul = kleur onder de lijn tot y = 0. */
+export const krom = r => { const n = r.n || 90, t = klok.s, p = rij2(n + 1, i => `${f(i / n * r.b)} ${f(-r.g(i / n, t))}`).join('L'); return `${r.vul ? `<path d="M0 0L${p}L${r.b} 0z" fill="${r.vul}"/>` : ''}<path d="M${p}" fill="none" stroke="${r.k || '#c2410c'}" stroke-width="${r.d || 3}" ${r.streep ? 'stroke-dasharray="5 4"' : ''} stroke-linejoin="round"/>`; };
+/** Assen van (x,y) naar rechts b en omhoog h, met namen. */
+export const assen = (x, y, b, h, tx = '', ty = '') => ({ ax: P(x, y, b, 0, { k: INKT }), ay: P(x, y, 0, -h, { k: INKT }), ...(tx ? { tx: T(x + b, y + 20, tx, { a: 'end', m: 15 }) } : {}), ...(ty ? { ty: T(x + 8, y - h + 8, ty, { a: 'start', m: 15 }) } : {}) });
