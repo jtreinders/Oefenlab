@@ -23,3 +23,12 @@ for(let u=0;u<=6;u+=.25)for(let m=5;m<=60;m+=5){
   gelijk(100-q+20+q,120);
 }
 gelijk(plan(1,10).q,40);
+// Overgangen uit de oefeningen, inclusief de eerste stap na de grens.
+gelijk(vat(1,3,5).lift,0);
+gelijk(vat(1,3,6).lift,.5);
+gelijk(balans(1,60,20,1).b,0);
+gelijk(balans(1,60,20,2).b,.12);
+gelijk(balans(0,60,20,20).straat,0);
+gelijk(balans(0,60,20,21).straat,.05);
+gelijk(balans(0,60,0,10).vat,.7);
+gelijk(balans(0,30,20,40).vat,0);

@@ -670,7 +670,11 @@ function repaint() {
 
 function render() {
   $('module').value = module.id;
-  $('level').value = level;
+  Array.from($('niv').children).forEach((knop,i)=>knop.setAttribute('aria-pressed',String(level===i)));
+  Niveau.regel(keuzes,keuzes[level].id);
+  $('extra30').hidden = !level;
+  $('extra30').textContent = level===1 ? 'mbo · Vergelijk de meting met de vatdruk. Welke fout verklaart het verschil?' :
+    'hbo/wo · Per stap verandert de voorraad met 0,5 − klepopening × √((druk − 1)/2) − veeropening. Gebruik de druk aan het begin van de stap.';
   $('previous').disabled = index === 0;
   $('next').disabled = index === modules.length - 1;
   document.body.dataset.mode = mode;
@@ -700,7 +704,15 @@ function render() {
 $('module').innerHTML = groups.map((group, i) => `<optgroup label="${group}">${modules.filter(m => m.group === i).map(m =>
   `<option value="${m.id}">${m.name}</option>`).join('')}</optgroup>`).join('');
 $('module').onchange = event => go(modules.findIndex(m => m.id === event.target.value), mode);
-$('level').onchange = event => { level = Number(event.target.value); render(); persist(); };
+const keuzes = [{id:'vmbo',naam:'vmbo'},
+  {id:'mbo',naam:'mbo',extra:'regelinstellingen en meetfouten onderzoeken'},
+  {id:'hbo',naam:'hbo/wo',ook:['wo'],extra:'rekenen met modellen en drukverschillen'}];
+Array.from($('niv').children).forEach((knop,i)=>knop.onclick=()=>{
+  level=i;
+  Niveau.bewaar(keuzes,keuzes[i].id);
+  render();
+  persist();
+});
 $('previous').onclick = () => go(index - 1, mode);
 $('next').onclick = () => go(index + 1, mode);
 tabs.forEach((tab, i) => {
@@ -807,7 +819,8 @@ function animate(now) {
 
 timelineRows();
 updatePause();
-level = [0, 1, 2].includes(rawSaved.level) ? rawSaved.level : 0;
+const startKeuze=Niveau.start(keuzes,keuzes[rawSaved.level]?.id);
+level=Math.max(0,keuzes.findIndex(k=>k.id===startKeuze));
 const route = readRoute();
 go(route.index, route.mode, false);
 const terugBij = UitlegHulp.hervat();

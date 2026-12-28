@@ -1,6 +1,6 @@
 # 30B · Procesindustrie en procesveiligheid
 
-Basis 3c45d35bd. Vergelijking met sessie 22 en de actuele labbestanden. Geen integratie van de parallelle PR’s. P, G en I verwijzen binnen site/techniek naar respectievelijk procesindustrielab, gebouwinstallatielab en installatietechnieklab. Open bovenaan de uitklapbare proef. De aanvullende proeven hebben elk zes zelfcontrolevragen. De route site/scheikunde/industriele-chemie blijft ongewijzigd.
+Basis 3c45d35bd. Vergelijking met sessie 22 en de actuele labbestanden. Geen integratie van de parallelle PR’s. P, G en I verwijzen binnen site/techniek naar respectievelijk procesindustrielab, gebouwinstallatielab en installatietechnieklab. Open bovenaan de uitklapbare proef. Druk, warmte, rook en regen hebben elk zes zelfcontrolevragen. De route site/scheikunde/industriele-chemie blijft ongewijzigd.
 
 | ID | Voor → na | Vindplaats, werking en grens |
 |---|---|---|
@@ -51,6 +51,26 @@ python3 -m http.server 8000 -d site
 python3 overdracht/sessie-30b-techniek/browser.py
 ~~~
 
-59 geslaagd. Alle discrete schuifcombinaties van de drie nieuwe modellen doorlopen. Basiscontrole zonder fouten, waarschuwing Topografie. Chromium op 360 en 1280 px via drie indexpagina’s, uiterste standen, keuzelijsten, klepdetail, pauze en antwoorden. Ook kolom visueel bekeken en batchgegevens geopend. Geen afzonderlijke browseracceptatie van alle ongewijzigde modules, geen WebKit of fysiek toestel.
+59 tests geslaagd, inclusief de eerste ontlasting in stap zes, menging in minuut twee en overloop in minuut 21. Alle discrete instelcombinaties zijn in de modeltests doorlopen. Basiscontrole van 599 HTML-bestanden zonder fouten, waarschuwing Topografie.
 
-Open voor verdere acceptatie zijn de volledige controle van alle bestaande leidingroutes en compressor, automatische niveaukoppeling en hulpintegratie van de uitklapproeven, bewegende gebouwdoorsneden en verdere differentiatie. Gebouw en warmteprofielen reageren op schuiven. De drukanimatie herhaalt één stap. Geen nieuw onderwerp volledig afgetekend. Centrale registratie en logboek bij de integratie in sessie 31.
+## Aanvullende acceptatie op de drie nieuwe proeven
+
+Chromium via de drie labingangen op 390 en 1280 px, alle zes combinaties geslaagd. Controle van hulp, bediening, vragen, uitersten van schuiven, animatietijd, stilstand bij pauze en dichtklappen en paginabreedte. De niveauregel van Procestechniek gebruikt gedeeld/niveau.js. Alleen de vragen verschillen in de twee woninglabs, dus daar staat Moeilijkheid bij Oefenen.
+
+- P · T-158, 159, 160, 229–232. Speel tijdstappen beweegt de kleppen, veer en drukgrafiek. Test zonder afvoer op stap vijf en zes, klepdetail, meetfout en stilstand bij tijd nul. De kleine stromen herhalen de laatste stap. De stippellijn is een signaal.
+- G · T-250, 253, 254. Speel minuten toont de rookbron, de uitwisseling door de open deur en het stijgen van de vlotter. Deur, verdeler en vlotter hebben eigen uitleg per minuut. Tests voor beide deurstanden, droogte, alleen riool, buffer en overloop. De routes gebruiken dezelfde paden voor buis en beweging.
+- I · T-155, 234, 235. De kanaaldoorsnede scheidt media en energie. Wanddetail toont beide eindverschillen. Bij NTU nul blijven twee stromen bewegen en verdwijnen de warmtepijlen. De proef is stationair en heeft geen mechanisch bewegende wand.
+
+De bestaande test in bronnen/procesindustrielab/tests/browser.py probeert op regel 121 een vervallen select te openen. In een tijdelijke kopie is uitsluitend die regel vervangen door `page.get_by_role("button", name="hbo/wo", exact=True).click()`. Daarmee slaagden 13 modules × 3 werkvormen op 1280, 390 en 320 px, inclusief tijdlijn, meetboek en opslag. Neem die selector in sessie 31 over in de brontest buiten de toegewezen mappen. De onaangepaste test faalt op deze selector. Geen fysieke telefoon of WebKit getest.
+
+## Concrete vervolgstappen voor grotere uitbreidingen
+
+- T-148, 149 · controleer in de bestaande kolom alle schotelaantallen en de aansluiting op de condensor beeld voor beeld bij reflux nul en maximum.
+- T-150, 151, 153 · vergelijk pomp-, cavitatie- en filterdetails met de afzonderlijke apparaatmodellen voordat nieuwe doorsneden worden gekoppeld.
+- T-158, 230 · voeg een opdracht toe waarin leerlingen de meetsignaallijn zelf verbinden en een foutieve verbinding herkennen.
+- T-231, 232 · breid de twee virtuele afwijkingen uit met een invulbare tabel voor oorzaak, gevolg en onafhankelijke beveiliging.
+- T-233 · laat leerlingen twee verschillende batchduren inclusief omsteltijd plannen en toets overlap.
+- T-234, 235 · toets een extra stroompaar met ongelijke capaciteitsstromen en controleer de samengestelde temperatuurcurve.
+- T-250 · modelleer warmteoverdracht tussen compartimenten afzonderlijk van rooktransport en toets de energiebalans. Geen voorspelling van vluchttijden.
+- T-253, 254 · voeg een bui met droog vervolg toe en toets de leegloop tegen de opgeslagen hoeveelheid.
+- Centrale registratie en logboek blijven voor sessie 31. Geen aanspraak op volledige dekking van deze T-ID’s.
