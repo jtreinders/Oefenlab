@@ -1,4 +1,4 @@
-import {profiles} from './model.js';
+import {controlsView,phases,profiles} from './model.js';
 import {gasView} from '../turbinelab/beeld.js';
 import {bolt,shaft} from '../machines/beeld.js';
 import {repeat,frame,label,arrow,krachtenschaal,stream,group,hullFasteners,rotorDisk,rotorZij} from './tekenen.js';
@@ -134,15 +134,7 @@ const aircraftMesh = [
   ['#f1f5f7',[[105,0,62],[109,0,71],[122,0,75],[121,0,64]]]
 ];
 function controls(p,r,t) {
-  // Orthografische camera: schuin van boven (28°), zodat het toestel niet vervormt.
-  // Het richtingsroer naar rechts (+y, naar de kijker) draait ook de neus naar rechts.
-  const yaw=(-r.yaw-35)*rad,pitch=r.pitch*rad,roll=r.roll*rad,elev=26*rad,k=1.12;
-  function view([x,y,z]) {
-    const yy=y*Math.cos(roll)-z*Math.sin(roll), zz=y*Math.sin(roll)+z*Math.cos(roll);
-    const xx=x*Math.cos(pitch)+zz*Math.sin(pitch), up=-x*Math.sin(pitch)+zz*Math.cos(pitch);
-    const across=xx*Math.cos(yaw)-yy*Math.sin(yaw), deep=xx*Math.sin(yaw)+yy*Math.cos(yaw);
-    return [320+k*across, 190+k*(deep*Math.sin(elev)-up*Math.cos(elev)), deep*Math.cos(elev)+up*Math.sin(elev)];
-  }
+  const view=point=>controlsView(r,point);
   const project=point=>view(point).slice(0,2);
   const depth=points=>points.reduce((sum,point)=>sum+view(point)[2],0)/points.length;
   const moving=[
@@ -313,6 +305,32 @@ function cabin(p,r,t) {
     ${label(144,271,'Luchttoevoer')}${label(543,270,'Uitstroomklep','end')}${label(320,317,'Uitwaartse drukbelasting op de romp','middle')}`;
 }
 
+// Vier krachten in elke fase van de vlucht, met boven het vluchtprofiel.
+function flightPhase(p,r,t) {
+  const plek=[[70,58],[165,45],[300,24],[430,40],[520,52],[600,58]], namen=Object.keys(phases), nr=namen.indexOf(p.fase);
+  const x=300,y=215,a=-r.path*rad, neus=r.path+(r.ground?0:r.alpha*.5), grond=y+66;
+  const schaal=krachtenschaal([r.weight,r.lift],96), langs=krachtenschaal([210],150), neusX=184, staartX=202;
+  const tip=(v,hoek,s,extra=14)=>{const L=s.lengte(v)+extra;return [x+Math.cos(hoek)*L,y+Math.sin(hoek)*L];};
+  const naam=(v,hoek,s,tekst,anker,dx=0,dy=5)=>{if(s.lengte(v)<1)return '';const [u,w]=tip(v,hoek,s);return label(u+dx,w+dy,tekst,anker);};
+  // Stuwkracht en weerstand liggen op één lijn; ze zijn langs die lijn verschoven naar neus en staart.
+  const [vx,vy]=[x+Math.cos(a)*neusX,y+Math.sin(a)*neusX], [wx,wy]=[x-Math.cos(a)*staartX,y-Math.sin(a)*staartX];
+  const spoor=r.ground?t*r.speed*1.6:t*r.speed*.5;
+  const wielen=r.gear?`<path d="M322 226V${252}M318 226V${252}M470 220V${250}" stroke="#42566a" stroke-width="5"/><circle cx="320" cy="257" r="11" fill="#26384a" stroke="#dbe5ec" stroke-width="2"/><circle cx="470" cy="255" r="9" fill="#26384a" stroke="#dbe5ec" stroke-width="2"/>`:'';
+  const kleppen=(r.flap?`<path d="M206 243l-24 ${8+r.flap*.4} 8 5 24-10Z" fill="#c98a4b" stroke="#664636" stroke-width="2"/>`:'')+(r.spoiler?'<path d="M236 214l-14-24 7-3 14 24Z" fill="#a86747" stroke="#664636" stroke-width="2"/>':'');
+  return frame()+
+    `<rect x="8" y="6" width="624" height="70" rx="8" fill="#fff" opacity=".88"/><path d="M30 60H90C130 60 170 26 250 24H360C430 26 480 52 560 60H620" fill="none" stroke="#5d7f9b" stroke-width="3"/><path d="M20 63H100M545 63H626" stroke="#4b5a66" stroke-width="4"/>`+
+    plek.map(([u,v],i)=>`<circle cx="${u}" cy="${v}" r="${i===nr?8:4}" fill="${i===nr?'#9a3412':'#5d7f9b'}" stroke="#fff" stroke-width="2"/>`).join('')+label(plek[nr][0]+(nr>3?-14:14),plek[nr][1]+(nr===2?24:nr===0||nr===5?-10:20),p.fase,nr>3?'end':'start')+
+    (r.ground?`<path d="M0 ${grond}H640V360H0Z" fill="#8b979f"/><path d="M0 ${grond}H640" stroke="#3d4b57" stroke-width="3"/>${repeat(8,i=>`<path d="M${((i*90-spoor)%720+720)%720-60} ${grond+34}h44" stroke="#fff" stroke-width="6"/>`)}`
+      :repeat(6,i=>{const u=((i*131-spoor)%760+760)%760-60;return `<ellipse cx="${u.toFixed(1)}" cy="${100+(i*67)%230}" rx="34" ry="7" fill="#fff" opacity=".8"/>`;}))+
+    (r.ground?'':`<path d="M40 ${y-Math.tan(a)*260}L600 ${y+Math.tan(a)*300}" stroke="#658aa4" stroke-dasharray="7 7"/>`)+
+    group(`translate(${x} ${y}) rotate(${(-neus).toFixed(1)}) scale(.82) translate(-300 -200)`,planeSide()+kleppen+wielen)+
+    schaal.pijl(x,y,Math.PI/2,r.weight,'#9b3429',4)+schaal.pijl(x,y,a-Math.PI/2,r.lift,'#126585',4)+langs.pijl(vx,vy,a,r.thrust,'#176c53',5)+langs.pijl(wx,wy,a+Math.PI,r.drag,'#823e73',5)+
+    (r.wheel>1?schaal.pijl(x+96,grond+4+0,-Math.PI/2,r.wheel,'#7a5a12',4)+label(x+112,grond+19,'Weg duwt op de wielen'):'')+
+    naam(r.weight,Math.PI/2,schaal,'Gewicht','start',10,-4)+naam(r.lift,a-Math.PI/2,schaal,'Lift','start',8,6)+(r.thrust>1?label(vx+4,vy-18,'Stuwkracht'):'')+label(wx-2,wy-18,'Weerstand','end')+
+    label(20,100,'Lift en gewicht')+schaal.lijntje(150,122)+label(620,100,'Stuwkracht en weerstand','end')+langs.lijntje(612,122)+
+    (r.stalled?`<rect x="190" y="318" width="260" height="30" rx="6" fill="#fff" stroke="#b3261e" stroke-width="2"/>`+label(320,338,'Te langzaam: vleugel overtrekt','middle'):'');
+}
+
 const views={vleugelprofielen:wing,vliegtuigkrachten:flight,stuurvlakken:controls,'flaps-slats-spoilers':(p,r,t)=>wing(p,r,t,true),
-  straalmotoren:jet,propellervliegtuigen:propeller,helikoptertechniek:helicopter,landingsgestellen:landing,cabinedruk:cabin};
+  straalmotoren:jet,propellervliegtuigen:propeller,helikoptertechniek:helicopter,landingsgestellen:landing,cabinedruk:cabin,vluchtfasen:flightPhase};
 export function draw(id,p,r,t) {return views[id](p,r,t);}

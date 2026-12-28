@@ -194,5 +194,34 @@ export const oefenvragen = {
         'Er moet water in, zodat de onderzeeër zwaarder wordt', [['Er moet lucht in', 'Met lucht in de tanks wordt de onderzeeër lichter en blijft hij drijven.'], ['Niets, de schroef duwt hem omlaag', 'De duikroeren helpen bij het sturen, maar het gewicht bepaalt of hij zinkt of drijft.']],
         {hint: 'Wanneer zinkt iets in water: als het lichter of zwaarder is dan het water dat het opzij duwt?', uitleg: 'Om weer boven te komen, blaast de onderzeeër het water met perslucht uit de tanks.'})
     ]
+  },
+  roerdoorsnede: {
+    tijd: 0,
+    velden: {rudder: 'Roerhoek (− links / + rechts)', speed: 'Vaarsnelheid', prop: 'Schroef', area: 'Oppervlakte van het roer', arm: 'Afstand van roer tot draaipunt'},
+    metingen: ['Dwarskracht van het roer', 'Weerstand van het roer', 'Draaimoment op het schip', 'Watersnelheid bij het roer'],
+    onderdelen: {'Roerkoning': 'As waar het roer om draait'},
+    waarom: {'speed:Dwarskracht van het roer': 'De kracht groeit met het kwadraat van de watersnelheid.',
+      'arm:Dwarskracht van het roer': 'De afstand verandert alleen het draaimoment. De kracht op het roer blijft gelijk.',
+      'arm:Draaimoment op het schip': 'Moment is kracht keer arm. Een langere arm geeft een groter moment.',
+      'area:Dwarskracht van het roer': 'Een groter blad buigt meer water af.'},
+    reken: [{
+      id: 'moment', niveau: 0, doel: 'Draaimoment op het schip', eenheid: 'MN·m', digits: 1,
+      gegeven: ['Dwarskracht van het roer', 'arm'],
+      vraag: () => 'Bereken het draaimoment in MN·m. 1 MN·m = 1000 kN·m.',
+      formule: {juist: 'M = F × arm ÷ 1000', fout: [['M = F ÷ arm', 'Een langere arm geeft juist meer moment. Vermenigvuldig.'], ['M = F + arm', 'Een kracht en een afstand kun je niet optellen.']]},
+      bereken: g => g['Dwarskracht van het roer'] * g.arm / 1000,
+      invullen: g => `${fmt(g['Dwarskracht van het roer'], 0)} × ${fmt(g.arm, 0)} ÷ 1000`,
+      fouten: [[g => g['Dwarskracht van het roer'] * g.arm, 'Dit is in kN·m. Deel nog door 1000.']],
+      kies: (rng, p) => ({...p, rudder: 10 + Math.round(rng() * 20)}),
+      geldig: (g, p, a) => a > 2, tol: 0.03
+    }],
+    vragen: [
+      eigen('roer-hek', 'kijk', {rudder: 20}, 'De schipper draait het roer naar stuurboord (rechts).', 'Wat gebeurt er eerst met het schip?',
+        'Het hek wordt naar links geduwd', [['De boeg wordt naar rechts getrokken', 'Er werkt geen kracht op de boeg. De roerkracht werkt achter.'], ['Het hele schip schuift naar rechts', 'De kracht op het roer wijst naar links.']],
+        {hint: 'Waar zit het roer? En welke kant wijst de kracht op het blad?', uitleg: 'Daarom zwaait het achterschip uit in een bocht. Een schipper houdt daar rekening mee.'}),
+      eigen('roer-ver', 'voorspel', {rudder: 30, speed: 12}, 'Het roer staat op 30°. De schipper draait het door naar 45°.', 'Wat doet de dwarskracht?',
+        'Die wordt kleiner', [['Die wordt groter', 'Bij een grote hoek laat het water los van het blad. Het roer remt dan vooral.'], ['Die blijft gelijk', 'De stroming verandert sterk: aan één kant ontstaan wervels.']],
+        {hint: 'Een vliegtuigvleugel overtrekt bij een te grote hoek. Geldt dat ook in water?', uitleg: 'Meer roer is dus niet altijd beter.', na: {params: {rudder: 45}, t: 0, tekst: 'Getest met het model: kijk naar de wervels en de dwarskracht.', markeer: 'Dwarskracht van het roer'}})
+    ]
   }
 };

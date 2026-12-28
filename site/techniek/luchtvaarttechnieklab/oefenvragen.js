@@ -197,5 +197,43 @@ export const oefenvragen = {
         'Zodat passagiers genoeg zuurstof kunnen inademen', [['Zodat het vliegtuig lichter wordt', 'Extra lucht in de cabine maakt het vliegtuig juist iets zwaarder.'], ['Zodat de motoren beter werken', 'De motoren halen hun lucht van buiten, niet uit de cabine.']],
         {hint: 'Wat merk je als je hoog in de bergen bent?', uitleg: 'Bij lage druk krijg je per ademteug te weinig zuurstof binnen.'})
     ]
+  },
+  vluchtfasen: {
+    tijd: 0,
+    velden: {fase: 'Fase van de vlucht', mass: 'Massa', factor: 'Snelheid vergeleken met normaal'},
+    metingen: ['Lift', 'Gewicht', 'Stuwkracht', 'Weerstand', 'Invalshoek'],
+    onderdelen: {'Vluchtprofiel': 'Stip met de plek in de vlucht', 'Lift': 'Pijl van de lift', 'Gewicht': 'Pijl van het gewicht', 'Stuwkracht': 'Pijl van de stuwkracht', 'Weerstand': 'Pijl van de luchtweerstand'},
+    waarom: {'mass:Lift': 'Een zwaarder vliegtuig heeft meer lift nodig. De piloot vliegt dan met een grotere invalshoek.',
+      'factor:Invalshoek': 'Bij minder snelheid levert de vleugel minder lift. De piloot trekt de neus omhoog om dat goed te maken.',
+      'factor:Gewicht': 'Het gewicht hangt alleen af van de massa.'},
+    reken: [{
+      id: 'gewicht', niveau: 0, doel: 'Gewicht', eenheid: 'kN', digits: 0,
+      gegeven: ['mass'],
+      vraag: () => 'Bereken het gewicht in kN. 1 t = 1000 kg. Gebruik g = 9,81 N/kg.',
+      formule: {juist: 'Fz = m × g', fout: [['Fz = m ÷ g', 'Meer massa geeft meer gewicht. Vermenigvuldig met g.'], ['Fz = m × v', 'De snelheid telt niet mee voor het gewicht.']]},
+      bereken: g => g.mass * 9.81,
+      invullen: g => `${fmt(g.mass, 0)} × 1000 × 9,81 ÷ 1000`,
+      tol: 0.02
+    }, {
+      id: 'glijgetal', niveau: 1, doel: 'Lift gedeeld door weerstand', eenheid: '', digits: 1,
+      gegeven: ['Lift', 'Weerstand'],
+      vraag: () => 'Hoeveel keer zo groot is de lift als de weerstand? Dit getal zegt hoe zuinig het vliegtuig vliegt.',
+      formule: {juist: 'lift ÷ weerstand', fout: [['weerstand ÷ lift', 'Je deelt andersom. De lift is de grootste van de twee.'], ['lift − weerstand', 'Dat is een verschil in kN. Hoeveel keer zo groot vind je door te delen.']]},
+      bereken: g => g.Lift / g.Weerstand,
+      invullen: g => `${fmt(g.Lift, 0)} ÷ ${fmt(g.Weerstand, 0)}`,
+      fouten: [[g => g.Weerstand / g.Lift, 'Je deelt andersom.']],
+      tol: 0.04, absTol: 0.3
+    }],
+    vragen: [
+      eigen('fase-klim-lift', 'kijk', {fase: 'Klim'}, 'Het vliegtuig klimt met een vaste snelheid.', 'Welke kracht is groter dan in de kruisvlucht nodig zou zijn?',
+        'De stuwkracht', [['De lift', 'De lift is in de klim juist iets kleiner dan het gewicht.'], ['Het gewicht', 'Het gewicht verandert niet doordat je klimt.']],
+        {hint: 'Welke kracht moet het vliegtuig tegen de helling op duwen?', uitleg: 'De motoren overwinnen de weerstand én een deel van het gewicht.'}),
+      eigen('fase-spoilers', 'kijk', {fase: 'Uitrol'}, 'Na de landing klappen de spoilers omhoog. De lift wordt klein.', 'Waarom is dat handig?',
+        'De wielen dragen meer en kunnen beter remmen', [['Het vliegtuig wordt lichter', 'Het gewicht blijft gelijk. Alleen de verdeling tussen vleugel en wielen verandert.'], ['De motoren krijgen meer lucht', 'Spoilers zitten boven op de vleugel. Ze verstoren de lift.']],
+        {hint: 'Wat gebeurt er met de kracht op de banden als de vleugel niet meer meedraagt?', uitleg: 'Meer kracht op de banden geeft meer grip.'}),
+      eigen('fase-daling', 'voorspel', {fase: 'Kruisvlucht'}, 'Het vliegtuig gaat van de kruisvlucht over in een daling met vaste snelheid.', 'Wat gebeurt er met de stuwkracht?',
+        'Die wordt veel kleiner', [['Die wordt veel groter', 'Bergaf trekt een deel van het gewicht het vliegtuig al vooruit.'], ['Die blijft gelijk', 'Het gewicht helpt nu mee langs de baan. De motoren hoeven minder te doen.']],
+        {hint: 'Denk aan fietsen: hoeveel moet je trappen als je een helling af gaat?', uitleg: 'In de daling draaien de motoren bijna stationair.', na: {params: {fase: 'Daling'}, t: 0, tekst: 'Getest met het model: vergelijk de stuwkracht.', markeer: 'Stuwkracht'}})
+    ]
   }
 };

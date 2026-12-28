@@ -220,5 +220,38 @@ function submarine(p,r,t) {
     label(24,48,vult?'Kleppen open: water erin, lucht eruit':leegt?'Perslucht duwt het water eruit':'Kleppen dicht')+label(610,112,'Druk neemt toe ↓','end')+label(24,334,'Civiele onderzoeksduikboot');
 }
 
-const views={drijfvermogen:flotation,stabiliteit:stability,ballast,scheepsschroef:screw,cavitatie:cavitation,roeren:maneuver,scheepsaandrijving:drive,scheepsweerstand:resistance,onderzeeers:submarine};
+// Roer van boven gezien. Het water komt van links; het schip vaart dus naar links en stuurboord is boven.
+function rudderSection(p,r,t) {
+  const a=-p.rudder*Math.PI/180, X=240, Y=190, K=210, voor=.28*K, kant=Math.sign(p.rudder)||1, los=r.separation;
+  const dik=u=>K*.09*5*(.2969*Math.sqrt(u)-.126*u-.3516*u*u+.2843*u**3-.1015*u**4)*2;
+  const punt=(u,s)=>{const x=u*K-voor,y=s*dik(u);return [X+x*Math.cos(a)-y*Math.sin(a),Y+x*Math.sin(a)+y*Math.cos(a)];};
+  const us=Array.from({length:21},(_,i)=>(i/20)**2), blad='M'+[...us.map(u=>punt(u,-1)),...[...us].reverse().map(u=>punt(u,1))].map(q=>q.map(n=>n.toFixed(1)).join(' ')).join('L')+'Z';
+  const [nx,ny]=punt(0,0),[ex,ey]=punt(1,0), glad=(x,p0,p1)=>{const u=Math.min(1,Math.max(0,(x-p0)/(p1-p0)));return u*u*(3-2*u);};
+  // Middenlijn van de stroming: recht erop af, langs het blad en daarna een stukje afgebogen.
+  const midden=x=>x<nx?Y+(ny-Y)*glad(x,60,nx):x<ex?ny+(ey-ny)*(x-nx)/(ex-nx):ey+(ey-ny)*.55*(1-los)*(1-Math.exp(-(x-ex)/120));
+  // Verder van het blad verlopen de bochten vloeiender.
+  const vloei=(x,o)=>[-1,-.5,0,.5,1].reduce((som,f)=>som+midden(x+f*o*.8),0)/5;
+  const lijn=(o,s)=>{
+    const demp=Math.exp(-o/80), pts=Array.from({length:62},(_,i)=>{
+      const x=20+i*10, u=(x-nx)/(ex-nx), d=u>0&&u<1?dik(u)/Math.cos(a):0;
+      const weg=s===kant?los*66*glad(x,nx+30,nx+130)*(1-.5*glad(x,ex+60,620)):0;
+      const dichter=s===kant&&!los?1-.3*Math.min(1,Math.abs(r.cl))*glad(x,nx-50,nx+30)*(1-glad(x,ex-60,ex+50)):1;
+      return `${x} ${(Y+(vloei(x,o)-Y)*demp+s*(o*dichter+d*Math.exp(-o/60)+weg*demp)).toFixed(1)}`;});
+    return stream('M'+pts.join('L'),t*r.inflow/4*(s===kant?1.2:.9),s===kant?'#1f6fa3':'#3d7d86');
+  };
+  const schaal=krachtenschaal([r.side,r.drag],92), hek=Math.max(-24,Math.min(24,p.rudder*.7));
+  return `<path d="M0 0H640V360H0Z" fill="url(#sea)"/><path d="M0 0H640V360H0Z" fill="url(#grid)"/>`+
+    (r.inflow?`<ellipse cx="${X+34}" cy="${Y+kant*34}" rx="100" ry="30" fill="#2f8fd0" opacity="${(Math.min(.55,Math.abs(r.cl)*.5)*(1-los)).toFixed(2)}" transform="rotate(${-p.rudder} ${X} ${Y})"/><ellipse cx="${X+20}" cy="${Y-kant*34}" rx="90" ry="28" fill="#ffac74" opacity="${Math.min(.6,Math.abs(r.cl)*.5).toFixed(2)}" transform="rotate(${-p.rudder} ${X} ${Y})"/>`+
+      [10,30,54,82,112].flatMap(o=>[lijn(o,-1),lijn(o,1)]).join(''):'')+
+    `<path d="${blad}" fill="url(#staal)" stroke="#223b55" stroke-width="2.6"/><circle cx="${X}" cy="${Y}" r="11" fill="#e9eff4" stroke="#223b55" stroke-width="3"/><circle cx="${X}" cy="${Y}" r="3" fill="#223b55"/>`+
+    (los>.05&&r.inflow?repeat(4,i=>{const x=nx+96+i*44,y=midden(x)+kant*(34+(i%2)*20);return group(`rotate(${kant*(t*70+i*40)} ${x} ${y})`,`<path d="M${x-12} ${y}a12 11 0 1 0 12-11" fill="none" stroke="#713e71" stroke-width="2.4"/>`);}):'')+
+    (r.inflow?schaal.pijl(X+22,Y,kant*Math.PI/2,r.side,'#9a3412',4)+schaal.pijl(X+22,Y,0,r.drag,'#823e73',4)+schaal.lijntje(620,334):'')+
+    // schip van boven, boeg naar links
+    `<rect x="446" y="10" width="180" height="158" rx="8" fill="#f8fcff" stroke="#6d8ca0" opacity=".95"/>`+group(`translate(536 100) rotate(${(hek*(r.inflow?1:0)*.5).toFixed(1)})`,
+      `<path d="M58-15H-22Q-50-12-66 0Q-50 12-22 15H58Q64 0 58-15Z" fill="#62909b" stroke="#183a50" stroke-width="2"/><path d="M58 0l20 0" stroke="#a3663f" stroke-width="5" transform="rotate(${-p.rudder} 58 0)"/><path d="M36-10V10M20-10V10" stroke="#183a50"/>`+
+      (Math.abs(r.side)>1?arrow(60,-kant*8+kant*22,60,kant*48,'#9a3412',3)+arrow(-50,-kant*16,-50,-kant*42,'#176c53',3):''))+
+    label(456,30,'Schip van boven')+label(20,30,r.inflow?'Water stroomt →':'Geen stroming langs het roer')+label(20,340,!r.inflow||Math.abs(r.side)<1?'Geen dwarskracht':los>.02?'Stroming laat los':'Water volgt het roer');
+}
+
+const views={drijfvermogen:flotation,stabiliteit:stability,ballast,scheepsschroef:screw,cavitatie:cavitation,roeren:maneuver,scheepsaandrijving:drive,scheepsweerstand:resistance,onderzeeers:submarine,roerdoorsnede:rudderSection};
 export function draw(id,p,r,t) {return views[id](p,r,t);}

@@ -172,3 +172,15 @@ export function subStep(p, s, dt) {
   const depth = clamp(s.depth+dt*velocity, 0, 120);
   return {depth,velocity:depth===0||depth===120 ? 0 : velocity,fill};
 }
+
+/** Roer in doorsnede: een vleugel in het water. Slankheid 1,6; helling van de liftlijn volgens Söding.
+ *  Positieve hoek is stuurboord: de roerkracht duwt het hek naar bakboord en de boeg naar stuurboord. */
+export function rudderSection(p) {
+  const slank = 1.6, a = p.rudder * rad, helling = 2 * Math.PI * slank * (slank + 1) / (slank + 2) ** 2;
+  const vaart = p.speed / 1.944, inflow = Math.sqrt(vaart ** 2 + (p.prop === 'Draait vooruit' ? 4 ** 2 : 0));
+  const separation = clamp((Math.abs(p.rudder) - 32) / 14, 0, 1);
+  const cl = helling * Math.sin(a) * (1 - .55 * separation);
+  const cd = .02 + cl ** 2 / (Math.PI * slank) + .7 * separation;
+  const q = .5 * 1025 * inflow ** 2, side = q * p.area * cl / 1000, drag = q * p.area * cd / 1000;
+  return {inflow, separation, cl, cd, side, drag, moment: side * p.arm / 1000};
+}
