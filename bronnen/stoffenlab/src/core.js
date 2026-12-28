@@ -5,7 +5,12 @@ const loadJ=(k,d)=>{try{const v=JSON.parse(localStorage.getItem(k)||'null');retu
 const saveJ=(k,v)=>{try{localStorage.setItem(k,JSON.stringify(v));}catch(e){}};
 /* onderbouw (klas 1-2): alleen in een lab met onderdelen met de tag :o (Stoffenlab, onderbouw) */
 const HAS_ONDER=APPCFG.groups.some(([g,ids])=>ids.some(x=>/:[a-z]*o/.test(x)));
-let NIV=loadJ(APPID+'-niveau','vmbo'); if(!['vmbo','havo'].concat(HAS_ONDER?['onder']:[]).includes(NIV)) NIV='vmbo';
+/* gedeelde niveaukeuze (gedeeld/niveau.js, LABSTIJL.md §4a): wat komt er per lab bij op havo/vwo? */
+const NIV_EXTRA={stoffenlab:'moeilijkere opgaven bij dezelfde onderdelen',meetlab:'moeilijkere opgaven bij dezelfde onderdelen, met grotere machten van tien',deeltjeslab:'de gemiddelde atoommassa en het massaspectrum',
+  gaslab:'rekenen met de gaswetten en de algemene gaswet',materialenlab:'relatieve rek, mechanische spanning en de elasticiteitsmodulus'};
+const NIVEAUS=[...(HAS_ONDER?[{id:'onder',naam:'onderbouw'}]:[]),{id:'vmbo',naam:'vmbo'},{id:'havo',naam:'havo/vwo',extra:NIV_EXTRA[APPID]}];
+const nivLabel=l=>Niveau.label(NIVEAUS.filter(n=>n.id!=='onder'),NIV,n=>l.niv.includes(n));
+let NIV=Niveau.start(NIVEAUS,loadJ(APPID+'-niveau','vmbo')); if(!['vmbo','havo'].concat(HAS_ONDER?['onder']:[]).includes(NIV)) NIV='vmbo';
 /* niveau uit de link: ?niveau=onder|vmbo|havo (bijvoorbeeld vanuit Zo leer je dit of de oude Stoffenonderzoekslab-link) */
 try{ const u=new URLSearchParams(location.search).get('niveau'); if(u&&['vmbo','havo'].concat(HAS_ONDER?['onder']:[]).includes(u)){ NIV=u; saveJ(APPID+'-niveau',NIV); } }catch(e){}
 const NIV_LABEL={vmbo:'vmbo',havo:'havo/vwo',onder:'onderbouw'};
@@ -283,7 +288,7 @@ function renderOefen(){
   left.innerHTML=`<section class="card" style="display:grid;gap:12px">
     <div><div class="kop"><h2>Leerpad <span class="nivtag">${NIV_LABEL[NIV]}</span></h2><details class="info"><summary aria-label="Hoe werkt het leerpad?"><span aria-hidden="true">?</span></summary><div><p>De drie stipjes laten zien hoeveel hulp je krijgt. Na 2 of 3 opgaven goed op rij krijg je minder hulp. Na een fout krijg je weer meer hulp.</p><p>Een ronde heeft ${ROUND_LEN} opgaven. Een onderdeel is gehaald bij ${MASTER} van de ${ROUND_LEN} foutloos. Kom je er niet uit? Kies <b>Doe alles voor</b>. Die opgave telt dan niet als foutloos.</p><p><b>De groene cirkel.</b> ${CYCLE_TXT}</p></div></details></div><p class="hand" style="margin:.2em 0 0">Werk van boven naar beneden. Je begint met veel hulp. Gaat het goed, dan wordt de hulp minder. Maak je een fout, dan krijg je weer meer hulp.</p></div>
     <ol class="path">${L.map(l=>{const p=P[l.id]||{}; const head=l.g!==lastG?`<li class="ghead">${esc(l.g)}</li>`:''; lastG=l.g; return head+`<li class="${p.mastered?'mastered':''} ${l===next?'next':''}"><span class="lvnum">${p.mastered?'✓':lvNum(l)}</span>
-      <div class="lvtxt"><b>${esc(l.title)}</b><div class="small">${l.desc}</div><div class="ex">${l.ex}</div></div>
+      <div class="lvtxt"><b>${esc(l.title)}${nivLabel(l)}</b><div class="small">${l.desc}</div><div class="ex">${l.ex}</div></div>
       <div class="lvact"><button class="btn ${l===next?'':'sec'}" data-level="${l.id}">${p.best!=null?'Opnieuw':'Start'}</button><span class="small">${p.best!=null?`beste: ${p.best} van ${ROUND_LEN}`:'nog niet gedaan'}</span>
         ${l.id!=='door'?`<span class="lvlinks"><button class="link" type="button" data-go="uitleg" data-id="${l.id}">Uitleg</button><button class="link" type="button" data-go="verken" data-id="${l.id}">Vrij proberen</button></span>`:''}</div></li>`;}).join('')}</ol>
     <p class="small" style="margin:0">Je voortgang blijft bewaard in deze browser. Bij elk onderdeel vind je ook een <b>uitleg</b> en een lab om <b>vrij te proberen</b>.</p></section>
@@ -322,8 +327,8 @@ function homeView(){ const h=APPCFG.home;
 const left=$('#left');
 function render(){ if(tab!=='uitleg') stopStap(); document.body.classList.toggle('vraag-actief',tab==='oefen'&&!!Q); if(tab==='oefen') renderOefen(); else if(tab==='verken') renderVerken(); else renderUitleg(); }
 for(const t of ['oefen','verken','uitleg']) $('#tab-'+t).onclick=()=>{ stopStap(); tab=t; paintTabs(); render(); };
-function setNiv(n){ if(n===NIV) return; NIV=n; saveJ(APPID+'-niveau',NIV); round=null; Q=null; stopStap(); tally.ok=tally.tot=0; setScore(); paintNiv(); render(); }
-function paintNiv(){ document.querySelectorAll('#niv button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.n===NIV));
+function setNiv(n){ if(n===NIV) return; NIV=n; Niveau.bewaar(NIVEAUS,n); saveJ(APPID+'-niveau',NIV); round=null; Q=null; stopStap(); tally.ok=tally.tot=0; setScore(); paintNiv(); render(); }
+function paintNiv(){ Niveau.regel(NIVEAUS,NIV); document.querySelectorAll('#niv button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.n===NIV));
   const ll=document.querySelector('.leren-link'); if(ll&&APPID==='stoffenlab') ll.href='../leren/index.html?lab='+(NIV==='onder'?'stoffenlab-onderbouw':'stoffenlab'); }
 if(HAS_ONDER&&!document.querySelector('#niv [data-n="onder"]')) document.querySelector('#niv').insertAdjacentHTML('afterbegin','<button type="button" data-n="onder">onderbouw</button>');
 document.querySelectorAll('#niv button').forEach(b=>b.onclick=()=>setNiv(b.dataset.n));

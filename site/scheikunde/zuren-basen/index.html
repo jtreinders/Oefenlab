@@ -41,6 +41,7 @@
 .nietmengenrij{display:flex;gap:14px;align-items:flex-start;flex-wrap:wrap}.nietmengenrij p{flex:1 1 220px;margin:0}.nietmengen{width:120px;flex:none}
 </style>
 <script src="../../gedeeld/onderwijsvisie.js" defer></script>
+<script src="../../gedeeld/niveau.js"></script>
 </head>
 <body data-vak="scheikunde">
 <div class="wrap">
@@ -95,6 +96,7 @@
 <ul><li><a href="../../scheikunde/titreerlab.html">Titreren</a></li><li><a href="../../scheikunde/buffers/index.html">Buffers</a></li><li><a href="../../scheikunde/amfolyten/index.html">Amfolyten</a></li></ul>
 </details>
 <!-- /over-dit-onderdeel -->
+<script>Niveau.paginas([{id: 'vmbo', naam: 'vmbo'}, {id: 'havo', naam: 'havo/vwo', pagina: 'vwo.html?niveau=havo'}, {id: 'hbo', naam: 'hbo/wo', pagina: 'vwo.html?niveau=hbo'}], 'vmbo');</script>
 <script type="module">
 import '../../gedeeld/uitleghulp.js';
 import {HULP} from './uitleghulp.js';

@@ -8,9 +8,9 @@ export {puntAanwijzing};
 /* ---------- niveaus en schrijfwijze ---------- */
 export const NIVEAUS=[
   {id:'bb',naam:'basis',rang:0},
-  {id:'kb',naam:'kader',rang:1},
-  {id:'gt',naam:'gl/tl',rang:2},
-  {id:'hv',naam:'havo/vwo',rang:3},
+  {id:'kb',naam:'kader',rang:1,extra:'kWh en joule omrekenen, groepen en zekeringen'},
+  {id:'gt',naam:'gl/tl',rang:2,extra:'kWh en joule omrekenen, groepen en zekeringen'},
+  {id:'hv',naam:'havo/vwo',rang:3,extra:'kWh en joule omrekenen, groepen en zekeringen, spanning als energie per lading en windvermogen'},
 ];
 const rang=id=>(NIVEAUS.find(n=>n.id===id)||NIVEAUS[2]).rang;
 export const vanaf=(nv,min)=>rang(nv)>=rang(min);

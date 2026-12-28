@@ -5,7 +5,7 @@
 import {getalGoed,leesGetal as leesGedeeld,puntAanwijzing} from '../../gedeeld/nakijken.js';
 export {puntAanwijzing};
 
-export const NIVEAUS=[{id:'bb',naam:'basis',rang:0},{id:'kb',naam:'kader',rang:1},{id:'gt',naam:'gl/tl',rang:2},{id:'hv',naam:'havo/vwo',rang:3}];
+export const NIVEAUS=[{id:'bb',naam:'basis',rang:0},{id:'kb',naam:'kader',rang:1,extra:'vloeistofdruk en de kracht door druk berekenen'},{id:'gt',naam:'gl/tl',rang:2,extra:'vloeistofdruk en de kracht door druk berekenen'},{id:'hv',naam:'havo/vwo',rang:3,extra:'vloeistofdruk, kracht door druk en de opwaartse kracht berekenen'}];
 const rang=id=>(NIVEAUS.find(n=>n.id===id)||NIVEAUS[2]).rang;
 export const vanaf=(nv,min)=>rang(nv)>=rang(min);
 const HV=nv=>nv==='hv';

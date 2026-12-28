@@ -89,6 +89,7 @@ body:not(.niv-vwo) .alleen-vwo{display:none!important}
 #tekening .f-licht{fill:url(#km-licht)}
 </style>
 <script src="../../gedeeld/onderwijsvisie.js" defer></script>
+<script src="../../gedeeld/niveau.js"></script>
 </head>
 <body data-vak="natuurkunde">
 <div class="wrap">
@@ -1063,21 +1064,22 @@ document.querySelector('nav.tabs').addEventListener('keydown',function(e){
   if(e.key==='ArrowRight')n=(i+1)%tabs.length;else if(e.key==='ArrowLeft')n=(i+tabs.length-1)%tabs.length;else return;
   e.preventDefault();tabs[n].click();tabs[n].focus()});
 (function(){var n=$('vervolg');if(n&&/claude/i.test(location.hostname))n.hidden=true})();
+var NIVS=[{id: 'tl', naam: 'vmbo-TL', ook: ['vmbo']}, {id: 'vwo', naam: 'vwo 3', ook: ['vwo3'], extra: 'de veerconstante en het (F,u)-diagram'}];
 function zetNiv(n,opslaan){
+  Niveau.regel(NIVS,n);
   S.vwo=n==='vwo';document.body.classList.toggle('niv-vwo',S.vwo);
   [].forEach.call(document.querySelectorAll('#niv button'),function(b){b.setAttribute('aria-pressed',String(b.dataset.n===n))});
   PLAATSEN[0].g=S.vwo?9.8:10;
   $('vrijPlaneet').innerHTML=PLAATSEN.map(function(p,i){return '<option value="'+i+'"'+(i===VV.plaats?' selected':'')+'>'+hoofd(p.naam)+' (g = '+nl(p.g)+' N/kg)</option>'}).join('');
   var ll=document.querySelector('.leren-link');if(ll)ll.href='../../leren/index.html?lab=veren-krachtmeters'+(S.vwo?'-vwo3':'');
-  if(opslaan)bewaar('niveau',n);
+  if(opslaan){bewaar('niveau',n);Niveau.bewaar(NIVS,n)}
 }
 [].forEach.call(document.querySelectorAll('#niv button'),function(b){b.addEventListener('click',function(){
   if((b.dataset.n==='vwo')===S.vwo)return;
   zetNiv(b.dataset.n,true);R=null;S.taak=null;W=0;stopSpelen();zetHash('');zetModus(S.modus,false);
 })});
-var h=location.hash||'',m=/^#niveau([1-6]|1[1-6])$/.exec(h),qn='';
-try{qn=(new URLSearchParams(location.search).get('niveau')||'').toLowerCase()}catch(e){}
-zetNiv(m?(+m[1]>10?'vwo':'tl'):(/^vwo/.test(qn)?'vwo':(qn==='tl'||qn==='vmbo'?'tl':lees('niveau','tl'))),false);
+var h=location.hash||'',m=/^#niveau([1-6]|1[1-6])$/.exec(h);
+zetNiv(m?(+m[1]>10?'vwo':'tl'):Niveau.start(NIVS,lees('niveau',null)),false);
 if(m){zetModus('oefenen',false);startRonde(+m[1],false)}
 else zetModus(h==='#vrij'?'vrij':(h==='#uitleg'?'uitleg':'oefenen'),false);
 window.VK={hulp:zetHulp,niv:zetNiv,S:S,maak:MAAK,nieuw:function(){if(!R)startRonde(S.niveau||1,false);else nieuweVraag()},controleer:controleer,kies:kiesKeuze,modus:zetModus,niveau:kiesNiveau,vrij:vrijTeken,start:startRonde,ronde:function(){return R}};

@@ -14494,6 +14494,26 @@
     ]
   },
   {
+    "id": "onderzoeken-ontwerpen",
+    "publicatiedatum": null,
+    "titel": "Onderzoeken: zelf ontwerpen",
+    "omschrijving": "Bij Onderzoeken kun je nu ook ontwerpen. Bedenk een beker die thee warm houdt. Je krijgt vier eisen, test je beker en ziet per versie wat beter wordt. Met uitleg, animaties, oefenvragen en toetsvragen.",
+    "vak": "natuurkunde",
+    "lab": "natuurkunde/onderzoeken/index.html",
+    "onderdeel": null,
+    "url": null,
+    "type": "verbeterd",
+    "prs": [
+      2721
+    ],
+    "status": "concept",
+    "publicatiebewijs": null,
+    "bewijsbestanden": [
+      "natuurkunde/onderzoeken/index.html",
+      "natuurkunde/onderzoeken/ontwerp.js"
+    ]
+  },
+  {
     "id": "elektriciteit-in-huis-nieuw",
     "publicatiedatum": null,
     "titel": "Nieuw: Elektriciteit in huis",
@@ -15762,6 +15782,46 @@
     "bewijsbestanden": [
       "gedeeld/niveau.js",
       "gedeeld/stappenlab.js"
+    ]
+  },
+  {
+    "id": "niveaukeuze-scheikunde-natuurkunde",
+    "publicatiedatum": null,
+    "titel": "Zien wat er op jouw niveau bij komt",
+    "omschrijving": "In 28 labs voor scheikunde en natuurkunde zie je nu welke uitleg alleen bij een hoger niveau hoort.",
+    "vak": "scheikunde",
+    "lab": "scheikunde/redox/",
+    "onderdeel": null,
+    "url": null,
+    "type": "verbeterd",
+    "prs": [
+      2719
+    ],
+    "status": "concept",
+    "publicatiebewijs": null,
+    "bewijsbestanden": [
+      "scheikunde/redox/app.js",
+      "natuurkunde/warmtelab/index.html"
+    ]
+  },
+  {
+    "id": "tellen-en-kansregels-nieuw",
+    "publicatiedatum": null,
+    "titel": "Nieuw: Tellen en kansregels",
+    "omschrijving": "Nieuw bij wiskunde: Tellen en kansregels. Tel volgordes en groepjes, zoek routes in een rooster, ontdek de driehoek van Pascal en reken met Venndiagrammen en voorwaardelijke kansen. Met oefentoets.",
+    "vak": "wiskunde",
+    "lab": "wiskunde/tellen-en-kansregels.html",
+    "onderdeel": null,
+    "url": null,
+    "type": "nieuw",
+    "prs": [
+      2714
+    ],
+    "status": "concept",
+    "publicatiebewijs": null,
+    "bewijsbestanden": [
+      "wiskunde/tellen-en-kansregels.html",
+      "onderdelen.js"
     ]
   }
 ]
