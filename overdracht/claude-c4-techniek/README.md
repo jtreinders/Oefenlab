@@ -120,7 +120,7 @@ Niet uitgevoerd, omdat deze bestanden centraal worden bijgehouden.
   },
 ```
 
-2. **Sitemap** opnieuw maken met het bestaande hulpmiddel, ook voor `practicum.html` en `docentkaart.html`.
+2. **Sitemap en canonical**: na stap 1 `python3 tools/vindbaarheid_site.py` draaien. Dat voegt de vier labs toe. De pagina's hebben nu bewust nog geen canonical, omdat de controle dan ook een sitemapregel eist.
 3. **`bronnen/uitleghulp/controle.mjs`**: de vier labs toevoegen. Stappen staan in `WALK` (`uitleg.js`), hulp in `HULP` (`uitleghulp.js`).
 4. **`.github/`**: `bronnen/techniek-onderbouw/tests/` opnemen in een controle. Dat vraagt akkoord van JT.
 5. **Links terug** vanuit *Gereedschap en machines* naar *Materialen kiezen en verbinden*, en vanuit *Schakelingen bouwen* naar *Eerste stroomkringen*.
