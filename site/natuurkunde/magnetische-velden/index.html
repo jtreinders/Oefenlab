@@ -1,0 +1,110 @@
+<!DOCTYPE html>
+<html lang="nl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Magnetische velden | Oefenlab</title>
+<link rel="canonical" href="https://jtreinders.nl/natuurkunde/magnetische-velden/index.html">
+<meta name="description" content="Zet de stroom aan en zie het magnetische veld. Bepaal de lorentzkracht, buig deeltjes af en wek spanning op met een magneet en een spoel.">
+<link rel="stylesheet" href="../../gedeeld/oefenlab.css">
+<link rel="stylesheet" href="../../gedeeld/lab.css">
+<link rel="stylesheet" href="../../gedeeld/stappenlab.css">
+<link rel="icon" href="data:,">
+<script src="../../gedeeld/vraag-in-beeld.js"></script>
+<script src="../../gedeeld/onderwijsvisie.js" defer></script>
+</head>
+<body data-vak="natuurkunde">
+<div class="wrap">
+  <header class="top">
+    <div style="min-width:0"><h1 class="logo">Magnetische velden <small>kracht, flux en inductie</small></h1><oefenlab-visie></oefenlab-visie></div>
+    <span class="score" id="score" aria-live="polite"></span>
+    <div class="nivwrap"><span>niveau</span><div class="seg" id="niv" role="group" aria-label="Niveau"></div></div>
+    <nav class="tabs" role="tablist" aria-label="Werkvorm">
+      <button type="button" role="tab" data-tab="vrij" aria-selected="true">Vrij proberen</button>
+      <button type="button" role="tab" data-tab="uitleg" aria-selected="false">Uitleg</button>
+      <button type="button" role="tab" data-tab="oefen" aria-selected="false">Oefenen</button>
+    </nav>
+    <a class="leren-link" href="../../leren/index.html?lab=magnetische-velden">Zo leer je dit</a>
+  </header>
+
+  <div class="layout">
+    <main class="left" id="left"></main>
+    <aside class="viewer-card" aria-label="Beeld">
+      <div class="stage" id="stage"><svg id="beeld" viewBox="0 0 480 330" role="img" aria-label="Kompassen rond een draad waar stroom door loopt"></svg></div>
+      <div class="vbar"><button type="button" class="chipbtn" id="pauze" aria-pressed="false">Pauzeren</button></div>
+      <div class="legend plegend" id="legenda"></div>
+      <div class="caption" id="caption" aria-live="polite"></div>
+    </aside>
+  </div>
+
+  <details class="card docent uitklap">
+    <summary>Voor de docent: model en bronnen</summary>
+    <p><b>Leerstof.</b> Natuurkunde bovenbouw. Bij havo: het veld van een draad en een spoel, de lorentzkracht op een draad en inductie zonder rekenwerk. Bij vwo ook: rekenen met B, geladen deeltjes in een veld, flux en de inductiewet. Kijk in je eigen programma welke onderdelen je nodig hebt; voor havo kan dit verdieping zijn. Het lab Magnetisme past bij het vmbo.</p>
+    <p><b>Model.</b> Lange rechte draad en lange spoel zonder kern, homogeen veld met een scherpe rand, geen wrijving. Het aardmagnetisch veld telt alleen mee zolang de stroom uit is. Bij de magneet en de spoel is de flux een benadering: Φ = Φ₀/(1 + (x/a)²)<sup>3/2</sup>, met Φ₀ = 0,10 mWb en a = 4 cm. De spanning volgt daaruit met U = −N·dΦ/dt.</p>
+    <p><b>Beeld.</b> De witte stippen geven de stroomrichting van plus naar min; de elektronen gaan andersom. Deeltjes in het veld zijn sterk vertraagd. De baan in het veld is op schaal, maar de schaal verschilt per situatie. De veldlijnen van de spoel zijn berekend in een doorsnede.</p>
+    <p><b>Nakijken.</b> Antwoorden mogen 2 % afwijken. Afgeronde antwoorden vanaf twee cijfers zijn ook goed.</p>
+  </details>
+</div>
+
+
+
+<!-- over-dit-onderdeel: gemaakt door tools/over_onderdeel.py -->
+<details class="over-onderdeel" style="max-width:68ch;margin:32px auto 16px;padding:0 16px;font-size:15px;line-height:1.5;color:#4a5568">
+<summary style="cursor:pointer;padding:12px 0">Over dit onderdeel</summary>
+<p>Magnetisch veld van een draad en een spoel, rechterhandregel, veldlijnen, tesla, lorentzkracht, F = B · I · ℓ, F = B · q · v, cirkelbaan, magnetische flux, weber, inductie, inductiespanning, wet van Lenz, wisselspanning en dynamo. Havo en vwo bovenbouw.</p>
+<p>Natuurkunde · Elektriciteit · vwo</p>
+<p>Wat je hier leert:</p>
+<ul><li>Je kunt de richting van het magnetische veld rond een stroomdraad bepalen.</li><li>Je kunt de polen van een spoel bepalen en uitleggen hoe je het veld sterker maakt.</li><li>Je kunt de richting en de grootte van de lorentzkracht op een draad bepalen.</li><li>Je kunt uitleggen wanneer er een inductiespanning ontstaat.</li><li>Je kunt rekenen aan de cirkelbaan van een geladen deeltje in een magnetisch veld.</li><li>Je kunt de magnetische flux door een winding berekenen.</li><li>Je kunt de inductiespanning berekenen uit de verandering van de flux.</li></ul>
+<p>Wat je ziet:</p>
+<ul><li>Kompassen rond een draad waar stroom door loopt</li><li>Een spoel met veldlijnen, een noordpool en een zuidpool</li><li>Een stroomdraad die in een magnetisch veld opzij wordt geduwd</li><li>Een geladen deeltje dat in een magnetisch veld een halve cirkel maakt</li><li>Een magneet die een spoel in en uit gaat, met de flux en de spanning</li></ul>
+<p>Verwante onderdelen:</p>
+<ul><li><a href="../../natuurkunde/elektriciteitsnetlab/index.html">Stroomnet en transformator</a></li><li><a href="../../natuurkunde/schakelingenlab/schakelingenlab.html">Schakelingen bouwen</a></li><li><a href="../../natuurkunde/schakelingenlab/elektronica.html">Elektronica en netwerken</a></li><li><a href="../../natuurkunde/schakelingenlab/practicum.html">Practicum elektriciteit</a></li><li><a href="../../natuurkunde/magnetismelab/index.html">Magnetisme</a></li><li><a href="../../natuurkunde/elektrische-velden/index.html">Elektrische velden</a></li></ul>
+</details>
+<!-- /over-dit-onderdeel -->
+<script type="module">
+import * as K from './kern.js';
+import {startLab} from '../../gedeeld/stappenlab.js';
+import {teken} from './beeld.js';
+import {WALK} from './uitleg.js';
+import {HULP} from './uitleghulp.js';
+const {komma: k} = K, schuif = (k, label, min, max, step, toon) => ({soort: 'schuif', k, label, min, max, step, toon}), knoppen = (k, label, opties) => ({soort: 'knoppen', k, label, opties});
+const eh = e => x => `${k(x)} ${e}`, ZT = [[1, 'papier uit'], [-1, 'papier in']], RI = {rechts: [1, 0], links: [-1, 0], op: [0, 1], neer: [0, -1]}, NAAM = {'1,0': 'naar rechts', '-1,0': 'naar links', '0,1': 'omhoog', '0,-1': 'omlaag'};
+startLab({
+  app: 'magnetische-velden', niveau: 'havo', kern: K, walk: WALK, hulp: HULP, teken,
+  vrij: {
+    begin: {scene: 'draad', z: 1, I: 10, op: 1, N: 400, Is: 2, L: 20, kz: -1, ki: 'rechts', B: 200, kI: 3, kl: 10, wie: 'elektron', dz: -1, Be: 2, Bp: 100, ve: 10, vp: 3, mN: 200, mf: .4, hoek: 30, gf: .5, gN: 200, gB: 200},
+    scenes: [
+      {id: 'draad', n: 'Kompassen rond een draad', t: 'Draai de stroom om. Wat doen de kompassen?'},
+      {id: 'spoel', n: 'Een spoel', t: 'Verander de stroom en het aantal windingen. Waar zit de noordpool?'},
+      {id: 'kracht', n: 'Een stroomdraad in een veld', t: 'Voorspel eerst welke kant de draad op gaat.'},
+      {id: 'magneet', n: 'Magneet en spoel', t: 'Beweeg de magneet sneller of neem meer windingen. Volg de spanning.'},
+      {id: 'dynamo', n: 'Een draaiende spoel', t: 'Draai de spoel sneller. Wat gebeurt er met de spanning?'},
+      {id: 'deeltje', n: 'Een deeltje in een veld', t: 'Verander de snelheid en het veld. Hoe groot wordt de cirkel?', min: 'vwo'},
+      {id: 'flux', n: 'Flux door een winding', t: 'Draai de winding. Hoeveel veldlijnen gaan erdoor?', min: 'vwo'}
+    ],
+    bediening: (V, nv, s) => ({
+      draad: [knoppen('z', 'Stroom', ZT), schuif('I', 'Stroomsterkte', 1, 20, 1, eh('A'))],
+      spoel: [knoppen('op', 'Stroom aan de voorkant', [[1, 'omhoog'], [-1, 'omlaag']]), schuif('Is', 'Stroomsterkte', .5, 5, .5, eh('A')), schuif('N', 'Aantal windingen', 100, 800, 50, x => x), schuif('L', 'Lengte van de spoel', 10, 50, 5, eh('cm'))],
+      kracht: [knoppen('ki', 'Stroom', [['rechts', 'rechts'], ['links', 'links'], ['op', 'omhoog'], ['neer', 'omlaag']]), knoppen('kz', 'Veld', ZT), schuif('B', 'Veldsterkte', 20, 500, 20, eh('mT')), schuif('kI', 'Stroomsterkte', .5, 6, .5, eh('A')), schuif('kl', 'Lengte in het veld', 4, 20, 1, eh('cm'))],
+      magneet: [schuif('mf', 'Keer heen en weer per seconde', .2, .8, .1, k), schuif('mN', 'Aantal windingen', 100, 450, 50, x => x)],
+      dynamo: [schuif('gf', 'Omwentelingen per seconde', .25, 1.25, .25, k), schuif('gN', 'Aantal windingen', 100, 400, 50, x => x), schuif('gB', 'Veldsterkte', 50, 300, 50, eh('mT'))],
+      deeltje: [knoppen('wie', 'Deeltje', [['elektron', 'elektron'], ['proton', 'proton']]), knoppen('dz', 'Veld', ZT), ...(V.wie === 'elektron' ? [schuif('ve', 'Snelheid', 5, 20, 1, x => `${x}·10⁶ m/s`), schuif('Be', 'Veldsterkte', 1, 5, .5, eh('mT'))] : [schuif('vp', 'Snelheid', 1, 5, .5, x => `${k(x)}·10⁵ m/s`), schuif('Bp', 'Veldsterkte', 50, 250, 10, eh('mT'))])],
+      flux: [schuif('hoek', 'Hoek tussen normaal en veld', 0, 90, 5, x => `${x}°`)]
+    })[s.id],
+    toestand: (V, nv, s) => {
+      const vwo = nv === 'vwo';
+      if (s.id === 'draad') return {beeld: {scene: 'draad', z: V.z, sterk: V.I / 14}, rijen: vwo ? [['veld op 5 cm', `${k(K.Bdraad(V.I, .05) * 1e6)} µT`], ['aardmagnetisch veld', 'ongeveer 50 µT']] : [], titel: V.z > 0 ? 'Het veld loopt tegen de klok in' : 'Het veld loopt met de klok mee', tekst: `De stroom gaat ${V.z > 0 ? 'het papier uit, naar je toe' : 'het papier in, van je af'}.`, uit: 'Wijs met je rechterduim in de stroomrichting. Je vingers krommen dan met het veld mee. Dicht bij de draad is het veld het sterkst. Zonder stroom wijzen de kompassen naar het noorden.'};
+      if (s.id === 'spoel') { const B = K.Bspoel(V.N, V.Is, V.L / 100) * 1000; return {beeld: {scene: 'spoel', op: V.op, sterk: Math.min(1, B / 10), ...(vwo ? {N: V.N, I: V.Is, cm: V.L} : {})}, rijen: [['windingen per meter', k(V.N / V.L * 100)], ...(vwo ? [['veld in de spoel', `${k(B)} mT`]] : [])], titel: `De noordpool zit ${V.op > 0 ? 'links' : 'rechts'}`, tekst: 'In de spoel zijn de veldlijnen bijna recht.', uit: `${vwo ? `B = μ₀·N·I/ℓ = ${k(B)} mT. ` : ''}Meer stroom en meer windingen per meter geven een sterker veld. Je ziet dan meer veldlijnen. In het beeld staan steeds acht windingen.`}; }
+      if (s.id === 'kracht') { const F = V.B * V.kI * V.kl / 100, g = K.lorentz(RI[V.ki], V.kz); return {beeld: {scene: 'kracht', z: V.kz, i: RI[V.ki], B: V.B, I: V.kI, cm: V.kl}, titel: `F = ${k(F)} mN, ${NAAM[g.map(q => Math.round(q) + 0)]}`, tekst: 'De kracht staat loodrecht op de stroom en op het veld.', uit: `F = B·I·ℓ = ${k(V.B / 1000)}·${k(V.kI)}·${k(V.kl / 100)} = ${k(F / 1000)} N. Keer je de stroom om, dan keert de kracht om. Keer je daarna ook het veld om, dan wijst de kracht weer dezelfde kant op als eerst.`}; }
+      if (s.id === 'magneet') return {beeld: {scene: 'magneet', N: V.mN, f: V.mf}, titel: 'Spanning door verandering', tekst: 'Blauw is het veld door de spoel, oranje is de spanning.', uit: 'Kijk waar de blauwe lijn steil is: daar is de spanning groot. Is hij even vlak, dan is de spanning nul. Dat is ook zo als de magneet helemaal in de spoel zit. Naar de spoel toe en ervan af geeft een tegengestelde spanning.'};
+      if (s.id === 'dynamo') { const U = V.gN * V.gB / 1000 * .01 * 2 * Math.PI * V.gf; return {beeld: {scene: 'dynamo', f: V.gf, N: V.gN, B: V.gB, A: 100, max: 9.5}, rijen: [['frequentie', `${k(V.gf)} Hz`], ['hoogste spanning', `${k(U)} V`]], titel: 'Een wisselspanning', tekst: 'Is de flux maximaal, dan is de spanning nul.', uit: `De winding heeft een oppervlakte van 100 cm². Draai je sneller, dan volgen de toppen elkaar sneller op én worden ze hoger.${vwo ? ' De hoogste spanning is N·B·A·2π·f.' : ''}`}; }
+      if (s.id === 'deeltje') { const e = V.wie === 'elektron', v = e ? V.ve * 1e6 : V.vp * 1e5, B = e ? V.Be : V.Bp, R = K.straal(K.DEELTJE[V.wie].m, v, B / 1000) * 100, g = K.lorentz([K.DEELTJE[V.wie].q, 0], V.dz); return {beeld: {scene: 'deeltje', wie: V.wie, z: V.dz, B, v}, rijen: [['straal', `${k(R)} cm`], ['snelheid', 'blijft gelijk']], titel: `r = ${k(R)} cm`, tekst: `Het ${V.wie} buigt eerst ${g[1] > 0 ? 'omhoog' : 'omlaag'} af.`, uit: `r = m·v/(B·q) = ${k(R / 100)} m. Een grotere snelheid geeft een grotere cirkel, een sterker veld een kleinere. Een elektron en een proton buigen naar verschillende kanten af. De massa van een proton is bijna 2000 keer zo groot. Daarom is er een veel sterker veld nodig.`}; }
+      return {beeld: {scene: 'flux', hoek: V.hoek}, rijen: [['deel van de maximale flux', `${k(100 * Math.cos(V.hoek * Math.PI / 180) + 1e-12)} %`]], titel: V.hoek === 90 ? 'De flux is nul' : V.hoek === 0 ? 'De flux is maximaal' : 'Een deel van het veld gaat door de winding', tekst: 'Je ziet de winding van opzij, als een streep.', uit: 'Φ = B·A·cos α. Bij 60° is er nog precies de helft over, want cos 60° = 0,5. Let op: α is de hoek met de normaal, niet met de winding zelf.'};
+    }
+  },
+  start: () => ({beeld: {scene: 'draad', z: 1}, titel: 'Zet de stroom aan', tekst: 'De kompassen draaien mee met het veld.'})
+});
+</script>
+<script src="../../terug.js" defer></script>
+</body>
+</html>

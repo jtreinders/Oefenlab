@@ -440,6 +440,7 @@ const LABS = [
   walk('Trillingen', 'trillingen/index.html', 'trillingen/uitleghulp.js', 'trillingen/uitleg.js'),
   walk('Golven', 'golven/index.html', 'golven/uitleghulp.js', 'golven/uitleg.js'),
   walk('Elektrische velden', 'elektrische-velden/index.html', 'elektrische-velden/uitleghulp.js', 'elektrische-velden/uitleg.js'),
+  walk('Magnetische velden', 'magnetische-velden/index.html', 'magnetische-velden/uitleghulp.js', 'magnetische-velden/uitleg.js'),
   walk('Licht en schaduw', 'licht-en-schaduw/index.html', 'licht-en-schaduw/uitleghulp.js', 'licht-en-schaduw/uitleg.js'),
   walk('Elektriciteit in huis', 'elektriciteit-in-huis/index.html', 'elektriciteit-in-huis/uitleghulp.js', 'elektriciteit-in-huis/uitleg.js'),
   walk('Bewegingsdiagrammen', 'bewegingslab/index.html', 'bewegingslab/uitleghulp.js', 'bewegingslab/app.js'),

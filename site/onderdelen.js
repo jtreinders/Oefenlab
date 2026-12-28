@@ -2007,6 +2007,14 @@ window.ONDERDELEN = [
   },
   {
     vak: "natuurkunde", onderwerp: "elektriciteit",
+    titel: "Magnetische velden", schooltype: "vwo", bouw: "boven", kwaliteitsstatus: "ontwikkeling",
+    soort: "Lab",
+    tekst: "Laat een draad opspringen, buig deeltjes af en wek spanning op met een magneet.", zoektekst: "Magnetisch veld van een draad en een spoel, rechterhandregel, veldlijnen, tesla, lorentzkracht, F = B · I · ℓ, F = B · q · v, cirkelbaan, magnetische flux, weber, inductie, inductiespanning, wet van Lenz, wisselspanning en dynamo. Havo en vwo bovenbouw.",
+    plaatje: "img/magnetische-velden.jpg",
+    bestand: "natuurkunde/magnetische-velden/index.html"
+  },
+  {
+    vak: "natuurkunde", onderwerp: "elektriciteit",
     titel: "Elektromotoren",
     schooltype: "geen", bouw: "geen",
     soort: "Lab",
