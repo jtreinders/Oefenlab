@@ -215,6 +215,25 @@ for rel in alle_html:
         if 'site-afspraken' in s:
             let_op(rel, 'labstijl: laadt lab.css én heeft nog een eigen kopie van de site-afspraken')
 
+def niveaus_in_lab(pagina):
+    """Schooltypen op de niveauknoppen (#niv) van een lab: uit NIVEAUS in kern.js of uit de html. Een link naar een ander lab telt niet mee."""
+    pad = os.path.join(ROOT, pagina)
+    if os.path.isdir(pad): pad = os.path.join(pad, 'index.html')
+    if not pad.endswith('.html') or not os.path.exists(pad): return None
+    s = open(pad, encoding='utf-8').read()
+    if 'gedeeld/stappenlab.js' in s:
+        kern = open(os.path.join(os.path.dirname(pad), 'kern.js'), encoding='utf-8').read()
+        namen = re.findall(r"naam: '([^']+)'", re.search(r'NIVEAUS = \[(.*?)\];', kern, re.S).group(1))
+    else:
+        blok = re.search(r'id="niv"[^>]*>(.*?)</(?:div|select)>', s, re.S)
+        namen = re.findall(r'<(?:button|option|a)\b(?![^>]*href="\.\./)[^>]*>([^<]+)</', blok.group(1)) if blok else []
+    typen = set()
+    for n in (x.lower() for x in namen):
+        if re.search(r'vmbo|basis|kader|gl|tl', n): typen.add('vmbo')
+        if 'havo' in n or n == 'klas 3': typen.add('havo')
+        if 'vwo' in n or n == 'klas 3': typen.add('vwo')
+    return typen or None
+
 # onderdelen.js: elk bestand en plaatje moet bestaan
 od = os.path.join(ROOT, 'onderdelen.js')
 try:
@@ -234,6 +253,11 @@ try:
                 fout('onderdelen.js', f'{naam}: bestand bestaat niet: {b}')
             if doel.startswith(STRALING_MAP + '/') and doel not in STRALING_INGANGEN:
                 fout('onderdelen.js', f'{naam}: verwijs naar het toegangsscherm van Straling')
+        # Tegel en niveauknoppen moeten kloppen (LABSTIJL §4a, besluit JT 28-12-2026).
+        lab = niveaus_in_lab((o.get('bestand') or '').split('?')[0].split('#')[0]) if '?niveau=' not in (o.get('bestand') or '') else None
+        tegel = {'beide': {'vmbo', 'havo', 'vwo'}, 'geen': set(), 'hoger': set()}.get(o.get('schooltype'), set((o.get('schooltype') or '').split('/')))
+        if lab and tegel and lab != tegel:
+            fout('onderdelen.js', f'{naam}: tegel zegt {o.get("schooltype")}, maar het lab heeft de niveaus {", ".join(sorted(lab))}')
     from pathlib import Path
     from logboek import controleer as controleer_logboek
     try:

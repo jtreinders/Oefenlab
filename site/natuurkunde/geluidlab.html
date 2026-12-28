@@ -71,6 +71,7 @@
     <p><b>Leerpad.</b> Zeven onderdelen. Een ronde is 6 vragen; 5 foutloos is beheerst. De hulp past zich aan: Met hulp (hint zichtbaar, tussenstappen), Minder hulp (hint achter een knop), Zelfstandig (geen hint, minder tussenstappen). Een uitwerking bekijken telt als niet foutloos. Vragen met het label havo/vwo (golflengte, afstand en dB) zijn bedoeld voor havo/vwo.</p>
     <p><b>Getallen.</b> Geluidssnelheden zijn gangbare waarden (lucht 20 °C 343 m/s, water 1484 m/s, ijzer 5100 m/s); in rekenvragen staat de snelheid er steeds bij (lucht 340 m/s, zeewater 1510 m/s, Binas tabel 20). Gehoorbereik van dieren en de bovenste gehoorgrens per leeftijd zijn afgerond; andere bronnen geven andere grenzen. dB-voorbeelden zijn richtwaarden (10 dB heel zacht, 55 dB één zingende leerling, 80 dB kans op gehoorschade, 85 dB juichende supporter, 110 dB popconcert, 140 dB(A) pijngrens). Rekenregels: 2× zoveel bronnen +3 dB, 2× zo ver weg −6 dB (alleen bij een bron die naar alle kanten uitstraalt).</p>
     <p><b>Tekening van het oor.</b> Lars Chittka en Axel Brockmann, <i>Perception Space—The Final Frontier</i>, PLoS Biology 3(4): e137 (2005), gevectoriseerd door Inductiveload, via Wikimedia Commons (<i>Anatomy of the Human Ear.svg</i>), licentie CC BY 2.5. Aangepast: de oorspronkelijke labels zijn verwijderd, Nederlandse namen en oplichtende delen zijn toegevoegd.</p>
+    <p><b>Antigeluid.</b> Het lawaai is één zuivere toon. Het antigeluid is dezelfde toon, omgekeerd en iets te laat. Echte koptelefoons houden hoge tonen vooral tegen met de oorkap zelf.</p>
     <p><b>Model.</b> De oscilloscoop is berekend, geen meting. Het deeltjesmodel is sterk vertraagd en vergroot; de snelheden van de golf in lucht, water en ijzer zijn niet op schaal. De snaar volgt f = (1/2L)·√(F/μ) met drie vaste massa's per meter. Het oor is een schematische tekening.</p>
     <p><b>Geluid en privacy.</b> De toongenerator is begrensd op een laag niveau, maar het apparaatvolume telt mee. Laat leerlingen beginnen met het volume laag. De gehoorcheck is geen medische test: niet gekalibreerd, geen audiogram. De microfoon wordt alleen in de browser geanalyseerd; er wordt niets opgenomen, bewaard of verstuurd. Voortgang staat alleen in deze browser (localStorage).</p>
   </details>
@@ -83,7 +84,7 @@
 <p>Trillingen, je oor, toonhoogte, echo en decibel: onderzoek geluid met een toongenerator en oscilloscoop, en oefen stap voor stap.</p>
 <p>Natuurkunde · Geluid en golven · beide</p>
 <p>Wat je hier leert:</p>
-<ul><li>Je kunt uitleggen dat geluid ontstaat door een trilling, en dat geluid een stof (zoals lucht) nodig heeft.</li><li>Je kunt uitleggen wat frequentie is (in Hz) en dat een hogere frequentie een hogere toon geeft.</li><li>Je kunt uitleggen wat amplitude is en dat een grotere amplitude een harder geluid geeft.</li><li>Je kunt uitleggen dat de golfvorm de klankkleur bepaalt: een sinus is een zuivere toon.</li><li>Je kunt rekenen met de trillingstijd: T = 1/f en f = 1/T, ook in milliseconden.</li><li>Je kunt de golflengte berekenen met λ = v/f, met v = 340 m/s in lucht.</li><li>Je weet dat mensen ongeveer 20 Hz tot 20 kHz kunnen horen, en dat dit per persoon verschilt.</li><li>Je kunt de delen van het oor noemen en uitleggen hoe een trilling van het trommelvlies naar de gehoorzenuw gaat.</li><li>Je kunt rekenen met de geluidssnelheid (s = v · t), ook bij echo en een echolood, waar het geluid heen en terug gaat.</li><li>Je kunt op een oscilloscoop de trillingstijd aflezen en daaruit de frequentie berekenen.</li><li>Je kunt geluidsniveaus in dB vergelijken: gehoordrempel, pijngrens, en wat er gebeurt bij twee keer zoveel bronnen of twee keer zo ver weg.</li><li>Je kunt uitleggen hoe gehoorschade ontstaat en hoe je je gehoor beschermt tegen geluidshinder.</li></ul>
+<ul><li>Je kunt uitleggen dat geluid ontstaat door een trilling, en dat geluid een stof (zoals lucht) nodig heeft.</li><li>Je kunt uitleggen wat frequentie is (in Hz) en dat een hogere frequentie een hogere toon geeft.</li><li>Je kunt uitleggen wat amplitude is en dat een grotere amplitude een harder geluid geeft.</li><li>Je kunt uitleggen dat de golfvorm de klankkleur bepaalt: een sinus is een zuivere toon.</li><li>Je kunt rekenen met de trillingstijd: T = 1/f en f = 1/T, ook in milliseconden.</li><li>Je kunt de golflengte berekenen met λ = v/f, met v = 340 m/s in lucht.</li><li>Je weet dat mensen ongeveer 20 Hz tot 20 kHz kunnen horen, en dat dit per persoon verschilt.</li><li>Je kunt de delen van het oor noemen en uitleggen hoe een trilling van het trommelvlies naar de gehoorzenuw gaat.</li><li>Je kunt rekenen met de geluidssnelheid (s = v · t), ook bij echo en een echolood, waar het geluid heen en terug gaat.</li><li>Je kunt op een oscilloscoop de trillingstijd aflezen en daaruit de frequentie berekenen.</li><li>Je kunt geluidsniveaus in dB vergelijken: gehoordrempel, pijngrens, en wat er gebeurt bij twee keer zoveel bronnen of twee keer zo ver weg.</li><li>Je kunt uitleggen hoe gehoorschade ontstaat en hoe je je gehoor beschermt tegen geluidshinder.</li><li>Je kunt uitleggen hoe antigeluid werkt en bij welke geluiden het goed helpt.</li></ul>
 <p>Verwante onderdelen:</p>
 <ul><li><a href="../natuurkunde/trillingen/index.html">Trillingen</a></li><li><a href="../natuurkunde/golven/index.html">Golven</a></li></ul>
 </details>
@@ -215,7 +216,8 @@ const MAATR=[
   {id:'scherm',n:'Een geluidsscherm langs de weg',c:'tussenstof'},
   {id:'wal',n:'Een geluidswal van aarde',c:'tussenstof'},
   {id:'glas',n:'Dubbel glas in de ramen',c:'ontvanger'},
-  {id:'oordop',n:'Oordoppen in',c:'ontvanger'}
+  {id:'oordop',n:'Oordoppen in',c:'ontvanger'},
+  {id:'anti',n:'Koptelefoon met antigeluid',c:'ontvanger'}
 ];
 const CATN={bron:'bij de bron',tussenstof:'in de tussenstof',ontvanger:'bij de ontvanger'};
 
@@ -617,8 +619,9 @@ function hinder(c,w,h,t,p){
   c.fillStyle='#cfe6f5';c.fillRect(hx+10,g-70,30,30);c.strokeStyle=KL.ink;c.lineWidth=m.glas?4:1.5;c.strokeRect(hx+10,g-70,30,30);if(m.glas){c.lineWidth=1.5;c.strokeRect(hx+14,g-66,22,22);}
   const px=hx+w*.15;c.strokeStyle=KL.ink;c.lineWidth=2.5;c.beginPath();c.arc(px,g-62,8,0,2*Math.PI);c.moveTo(px,g-54);c.lineTo(px,g-24);c.lineTo(px-7,g-2);c.moveTo(px,g-24);c.lineTo(px+7,g-2);c.stroke();
   if(m.oordop){c.fillStyle='#e0a800';c.beginPath();c.arc(px-8,g-62,3.5,0,2*Math.PI);c.arc(px+8,g-62,3.5,0,2*Math.PI);c.fill();}
+  if(m.anti){c.strokeStyle=KL.vak;c.lineWidth=3;c.beginPath();c.arc(px,g-62,11,Math.PI,0);c.stroke();c.fillStyle=KL.vak;c.fillRect(px-14,g-66,6,12);c.fillRect(px+8,g-66,6,12);}
   let sterk=1;['asfalt','snelheid','banden'].forEach(k=>{if(m[k])sterk*=.72;});
-  const tus=(m.scherm||m.wal)?.35:1,ont=(m.glas?.5:1)*(m.oordop?.5:1);
+  const tus=(m.scherm||m.wal)?.35:1,ont=(m.glas?.5:1)*(m.oordop?.5:1)*(m.anti?.5:1);
   const per=1.6,n=4;
   for(let k=0;k<n;k++){
     const u=((t/per+k/n)%1);const x=cx+30+u*(px-cx-30);
@@ -629,6 +632,26 @@ function hinder(c,w,h,t,p){
   }
   const totaal=Math.round(100*sterk*tus*ont);
   tekst(c,`geluid bij het oor: ${totaal >= 99 ? 'veel' : totaal > 40 ? 'minder' : 'weinig'}`,w-6,g+34,{px:13,w:700,al:'right'});
+}
+
+/* --- antigeluid --- */
+/* Wat overblijft van een zuivere toon (1 = even hard als eerst). ms = hoeveel het antigeluid te laat komt. */
+function antiRest(f,ms,k){const fi=2*Math.PI*f*ms/1000;return Math.hypot(1-k*Math.cos(fi),k*Math.sin(fi));}
+function anti(c,w,h,t,p){
+  const f=p.f||300,ms=p.ms||0,k=p.k??1,td=autoTdiv(f),duur=10*td,x0=10,x1=w-10,rh=(h-26)/3,u0=t*duur/9;
+  const A=s=>Math.sin(2*Math.PI*f*s/1000),B=s=>-k*Math.sin(2*Math.PI*f*(s-ms)/1000);
+  const rijen=[['1. het lawaai',A,KL.ink],['2. het antigeluid',B,'#1d4fd8'],['1 + 2: dit hoor je',s=>A(s)+B(s),KL.vak]];
+  rijen.forEach(([naam,fn,kl],i)=>{
+    const y0=i*rh,ym=y0+22+(rh-26)/2,a=(rh-30)/2/(i===2?Math.max(1,1+k):1.05);
+    c.fillStyle=i===2?'#fdf3ea':'#f6f8fb';c.fillRect(x0,y0+20,x1-x0,rh-24);
+    c.strokeStyle=KL.line;c.lineWidth=1.2;c.beginPath();c.moveTo(x0,ym);c.lineTo(x1,ym);c.stroke();
+    tekst(c,naam,x0,y0+14,{px:14,w:700,kl});
+    if((i===2&&p.geheim)||(i===1&&!k)){tekst(c,i===2?'?':'staat uit',(x0+x1)/2,ym+6,{px:i===2?26:15,w:700,al:'center',kl:KL.soft});return;}
+    c.strokeStyle=kl;c.lineWidth=3;c.beginPath();
+    for(let x=x0;x<=x1;x+=1.5){const y=ym-a*fn(u0+(x1-x)/(x1-x0)*duur);x===x0?c.moveTo(x,y):c.lineTo(x,y);}
+    c.stroke();
+  });
+  tekst(c,`breedte van het beeld: ${nl(duur)} ms`,x0,h-6,{px:13,kl:KL.soft});
 }
 
 /* --- microfoon --- */
@@ -661,7 +684,7 @@ const TEKEN={
   scope:(c,w,h,t,p)=>scope(c,0,8,w,h-8,p),
   toon:(c,w,h,t,p)=>{scope(c,0,6,w,h*.62,p);c.strokeStyle=KL.line;c.setLineDash([5,5]);c.beginPath();c.moveTo(8,h*.64);c.lineTo(w-8,h*.64);c.stroke();c.setLineDash([]);deeltjes(c,0,h*.66,w,h*.34,t,{stof:'lucht',f:p.f,amp:clamp((p.amp??2)/3,0,1)});},
   deeltjes:(c,w,h,t,p)=>deeltjes(c,0,0,w,h,t,p),
-  snaar, echo, oor, bereik, db:decibel, hinder, mic:micBeeld, check:checkBeeld
+  snaar, echo, oor, bereik, db:decibel, hinder, anti, mic:micBeeld, check:checkBeeld
 };
 canvas.addEventListener('click',e=>{
   if(VIEW.naam!=='oor'||!VIEW.p.klik||!VIEW.oorSchaal)return;
@@ -695,7 +718,7 @@ const LEVELS=[
   {id:3,title:'Toonhoogte en trillingstijd',desc:'Frequentie, de snaar en de oscilloscoop aflezen.',ex:'f = 1 / T'},
   {id:4,title:'Geluidssnelheid en echo',desc:'Rekenen met afstand en tijd: onweer, echo, echolood en vleermuis.',ex:'s = v · t'},
   {id:5,title:'Geluidssterkte en decibel',desc:'Amplitude, dB en dB(A), gehoordrempel en pijngrens.',ex:'2× zoveel bronnen → 3 dB erbij'},
-  {id:6,title:'Gehoorschade en geluidshinder',desc:'Je gehoor beschermen en maatregelen tegen lawaai.',ex:'bron · tussenstof · ontvanger'},
+  {id:6,title:'Gehoorschade en geluidshinder',desc:'Je gehoor beschermen, maatregelen tegen lawaai en antigeluid.',ex:'bron · tussenstof · ontvanger'},
   {id:7,title:'Alles door elkaar',desc:'Vragen uit alle onderdelen.',ex:'gemengd'}
 ];
 const ROUND_LEN=6,MASTER=5,SUPPORT=['full','medium','none'],SUP_LABEL={full:'Met hulp',medium:'Minder hulp',none:'Zelfstandig'};
@@ -885,6 +908,13 @@ const G6=[
     steps:[mc('Kies het goede antwoord','Je oren hebben te veel geluid gehad. Het is een waarschuwing voor gehoorschade.',['Je oren zijn extra goed gaan horen.','Er zit water in je oor.','Je oren raken gewend aan muziek.'],{hint:'Was het geluid veilig of te hard?',why:'Vaak gaat de piep weer over, maar de schade kan blijvend zijn. Gehoorschade merk je vaak pas als het te laat is.'})],res:'Piep na een concert'}),
   ()=>({key:'festival',ask:'Je gaat naar een festival.',big:'Wat helpt het best om je gehoor te beschermen?',view:['hinder',{m:{oordop:true},hl:'ontvanger'},'Je gehoor beschermen',''],
     steps:[mc('Kies het goede antwoord','Oordoppen in en niet vlak bij de speakers staan.',['Vooraan staan, dan hoor je het goed.','Af en toe je handen op je oren doen.','Alleen bij het laatste nummer oordoppen in.'],{hint:'Minder geluid bij je oor, de hele tijd.'})],res:'Gehoor beschermen'}),
+  ()=>({key:'antitop',ask:'Een koptelefoon met antigeluid',big:'Het lawaai duwt de lucht bij je oor samen. Wat moet het antigeluid op dat moment doen?',view:['anti',{f:300,ms:0,k:1,geheim:true},'Antigeluid','Vergelijk de bovenste twee golven.'],
+    steps:[mc('Kies het goede antwoord','De lucht juist uit elkaar trekken.',['De lucht ook samenduwen.','De lucht wegblazen.','Niets doen en wachten.'],{hint:'Kijk naar golf 1 en golf 2. Wat doet golf 2 als golf 1 een top heeft?',why:'Een top en een dal van dezelfde grootte heffen elkaar op.',wm:{'De lucht ook samenduwen.':'Dan komen twee toppen bij elkaar. Het geluid wordt juist harder.'},na:()=>{VIEW.p.geheim=false;}})],res:'Wat doet antigeluid?'}),
+  ()=>({key:'antilaag',ask:'Een koptelefoon met antigeluid',big:'Welk geluid haalt de koptelefoon het best weg?',view:['anti',{f:100,ms:.1,k:1},'Antigeluid','Het antigeluid komt altijd een klein beetje te laat.'],
+    steps:[mc('Kies het goede antwoord','het lage gebrom van een vliegtuigmotor',['een kind dat plotseling gilt','een fluitje','brekend glas'],{hint:'Lage tonen hebben een lange trillingstijd. Een klein beetje te laat valt dan bijna niet op.',why:'Bij lage, gelijkmatige geluiden past het antigeluid bijna precies. Bij hoge of plotselinge geluiden komt het te laat.'})],res:'Antigeluid en lage tonen'}),
+  ()=>{const laat=Math.random()<.5;
+    return {key:'antirest'+laat,ask:laat?'Het antigeluid komt een halve trilling te laat.':'Het antigeluid is maar half zo sterk als het lawaai. Het komt precies op tijd.',big:'Wat hoor je?',view:['anti',{f:300,ms:laat?1000/600:0,k:laat?1:.5,geheim:true},'Antigeluid','Tel golf 1 en golf 2 in gedachten op.'],
+      steps:[mc('Kies het goede antwoord',laat?'een harder geluid dan eerst':'een zachter geluid dan eerst',[laat?'een zachter geluid dan eerst':'een harder geluid dan eerst','helemaal niets','een hogere toon'],{hint:laat?'Kijk of de toppen boven elkaar staan of een top boven een dal.':'Het dal van golf 2 is minder diep dan de top van golf 1 hoog is.',why:laat?'De toppen vallen nu samen. De twee golven versterken elkaar.':'De golven werken elkaar tegen, maar er blijft een stukje over.',wm:{'een hogere toon':'De frequentie blijft gelijk, dus ook de toonhoogte.'},na:()=>{VIEW.p.geheim=false;}})],res:laat?'Antigeluid te laat':'Antigeluid te zwak'};},
   ()=>({key:'dolfijn',ask:'Lawaai op zee',big:'Waarom is lawaai van motorboten een probleem voor dolfijnen?',view:['deeltjes',{stof:'water',f:300,amp:.7},'Geluid in water',''],
     steps:[mc('Kies het goede antwoord','Dolfijnen communiceren met geluid. Het lawaai overstemt dat.',['Het lawaai maakt het water warmer.','Dolfijnen horen onder water niets.','Onder water gaat geluid langzamer.'],{hint:'Geluid gaat onder water ver en snel.',why:'Dolfijnen en walvissen mijden lawaaiige kusten. Daardoor vinden ze minder voedsel.',wm:{'Onder water gaat geluid langzamer.':'Onder water gaat geluid juist sneller dan in lucht.'}})],res:'Lawaai en dolfijnen'})
 ];
@@ -1007,6 +1037,7 @@ const PROEVEN=[
   {id:'bereik',n:'Wie hoort wat? Gehoorbereik'},
   {id:'db',n:'Geluidssterkte en decibel'},
   {id:'hinder',n:'Geluidshinder aanpakken'},
+  {id:'anti',n:'Antigeluid: geluid tegen geluid'},
   {id:'mic',n:'Microfoon en spectrum'},
   {id:'check',n:'Welke tonen hoor jij? (geen medische test)'}
 ];
@@ -1016,6 +1047,7 @@ const V=Object.assign({proef:'toon',f:440,vol:.4,vorm:'sine',tdiv:'auto',stof:'l
   oordeel:null,oorlabels:true,
   leeftijd:15,dier:null,testf:1000,
   dbN:1,dbAfst:1,
+  af:300,ams:.1,ak:100,aaan:true,
   m:{}},lees('vrij',{}));
 if(!PROEVEN.some(p=>p.id===V.proef))V.proef='toon';
 const bewaarV=()=>{const {estart,pluk,...rest}=V;bewaar('vrij',rest);};
@@ -1109,6 +1141,7 @@ const PROEF={
         <label for="sF">Spanning: <output id="sFo">${V.F}</output> N</label><input id="sF" type="range" min="40" max="160" step="5" value="${V.F}">
       </div>
       <div class="actions"><button type="button" class="btn" id="tokkel">Tokkel de snaar</button></div>
+      <p class="small">Zelf uitzoeken waarom een snaar precies deze toon geeft? Kijk bij <a href="golven/index.html">Golven</a> naar staande golven (havo/vwo).</p>
       <div class="fb" id="sfb" aria-live="polite"></div><p class="small" id="toonstatus" role="status">Geluid staat uit.</p></section>
       ${WAARSCHUW}`;
     const upd=(veranderd)=>{
@@ -1243,6 +1276,33 @@ const PROEF={
     el.querySelectorAll('[data-mt]').forEach(c=>c.onchange=()=>{V.m[c.dataset.mt]=c.checked;upd(c.dataset.mt);});
     upd(null);
   },
+  anti(el){
+    el.innerHTML=`<section class="card"><h3><span class="num">1</span>Maak antigeluid</h3>
+      <p>Een koptelefoon meet het lawaai en maakt de omgekeerde golf. Probeer het geluid weg te krijgen.</p>
+      <div class="checks"><label><input type="checkbox" id="aaan" ${V.aaan?'checked':''}><span>Antigeluid aan</span></label></div>
+      <div class="ctlgrid">
+        <label for="af">Toon van het lawaai: <output id="afo">${V.af}</output> Hz</label><input id="af" type="range" min="50" max="2000" step="50" value="${V.af}">
+        <label for="ams">Antigeluid komt te laat: <output id="amso">${nl(V.ams)}</output> ms</label><input id="ams" type="range" min="0" max="0.5" step="0.05" value="${V.ams}">
+        <label for="ak">Sterkte van het antigeluid: <output id="ako">${V.ak}</output>%</label><input id="ak" type="range" min="50" max="150" step="10" value="${V.ak}">
+      </div>
+      <div class="actions"><button type="button" class="btn" id="toonknop">Start toon</button></div>
+      <p class="small" id="toonstatus" role="status">Geluid staat uit.</p>${WAARSCHUW}</section>
+      <section class="card"><h3><span class="num">2</span>Lees af</h3><div class="uitlees" id="alees"></div>
+      <p><b>Onderzoek:</b> laat het antigeluid 0,1 ms te laat komen. Vergelijk 100 Hz met 2000 Hz. Bij welke toon werkt het beter?</p>
+      <p class="small">Dit model gebruikt één zuivere toon. Echt lawaai bestaat uit veel tonen door elkaar.</p></section>`;
+    const upd=()=>{
+      const k=V.aaan?V.ak/100:0,r=antiRest(V.af,V.ams,k),vol=clamp(.4*r,0,1);
+      beeld('anti',{f:V.af,ms:V.ams,k},'Antigeluid',V.aaan?`er blijft ${nl(100*r,0)}% over`:'antigeluid staat uit','Golf 1 en golf 2 tellen op. Een top en een dal heffen elkaar op.');
+      $('#alees').innerHTML=`<div><span>trillingstijd</span><b>${nl(1000/V.af,2)} ms</b></div><div><span>amplitude die overblijft</span><b>${nl(100*r,0)}%</b></div><div><span>wat je hoort</span><b>${r<.05?'bijna niets':r<.95?'zachter':r<=1.05?'even hard':'harder dan zonder'}</b></div>`;
+      zetToon(V.af,vol,'sine');bewaarV();return vol;
+    };
+    $('#aaan').onchange=e=>{V.aaan=e.target.checked;upd();};
+    $('#af').oninput=e=>{V.af=+e.target.value;$('#afo').textContent=V.af;upd();};
+    $('#ams').oninput=e=>{V.ams=+e.target.value;$('#amso').textContent=nl(V.ams);upd();};
+    $('#ak').oninput=e=>{V.ak=+e.target.value;$('#ako').textContent=V.ak;upd();};
+    $('#toonknop').onclick=async()=>{if(AU.osc){stopToon();return;}await startToon(V.af,upd(),'sine',0,$('#toonstatus'));};
+    upd();toonStatus();
+  },
   mic(el){
     el.innerHTML=`<section class="card"><h3><span class="num">1</span>Je eigen geluid bekijken</h3>
       <p>Bekijk het geluid van je stem, een fluitje of een muziekinstrument. Je browser vraagt toestemming voor de microfoon.</p>
@@ -1302,7 +1362,8 @@ const WALK=[
   {id:'amplitude',t:'7. Amplitude en geluidssterkte',p:'De <b>amplitude</b> is de grootste uitwijking, gemeten vanaf de middenlijn. Hoe groter de amplitude, hoe <b>harder</b> het geluid. De toon wordt er niet hoger van.',v:['scope',{f:250,amp:3,twee:{f:250,amp:1.2},tdiv:1,markA:true,naamA:'hard',naamB:'zacht'},'Oscilloscoop']},
   {id:'echo',t:'8. Echo',p:'Geluid kaatst terug tegen een muur of de zeebodem: een <b>echo</b>. De echo hoor je later, want het geluid gaat heen én terug. Een <b>echolood</b>, een vleermuis en <b>echoscopie</b> gebruiken dit.',v:['echo',{mode:'muur',d:85,v:340,start:0},'Echo'],start:true},
   {id:'decibel',t:'9. Decibel en je gehoor',p:'Geluidssterkte meet je in <b>decibel (dB)</b>. Tweemaal zoveel bronnen: <b>3 dB erbij</b>. De <b>gehoordrempel</b> is 0 dB, de <b>pijngrens</b> 140 dB(A). Vanaf <b>80 dB</b> is er kans op gehoorschade.',v:['db',{niveau:80},'Decibel']},
-  {id:'hinder',t:'10. Geluidshinder aanpakken',p:'Je kunt lawaai aanpakken <b>bij de bron</b> (stiller asfalt), <b>in de tussenstof</b> (geluidsscherm) of <b>bij de ontvanger</b> (dubbel glas, oordoppen). Gehoorschade hangt af van hoe hard én hoe lang.',v:['hinder',{m:{asfalt:true,scherm:true,glas:true}},'Geluidshinder']}
+  {id:'hinder',t:'10. Geluidshinder aanpakken',p:'Je kunt lawaai aanpakken <b>bij de bron</b> (stiller asfalt), <b>in de tussenstof</b> (geluidsscherm) of <b>bij de ontvanger</b> (dubbel glas, oordoppen). Gehoorschade hangt af van hoe hard én hoe lang.',v:['hinder',{m:{asfalt:true,scherm:true,glas:true}},'Geluidshinder']},
+  {id:'antigeluid',t:'11. Antigeluid',p:'Een koptelefoon met <b>antigeluid</b> meet het lawaai met een microfoon. Hij maakt dan de <b>omgekeerde</b> golf: een dal waar het lawaai een top heeft. Samen blijft er bijna niets over. Dat lukt het best bij <b>lage, gelijkmatige</b> geluiden, zoals een vliegtuigmotor.',v:['anti',{f:200,ms:.1,k:1},'Antigeluid']}
 ];
 let W=0,WSPEEL=null;
 function renderUitleg(){
@@ -1325,7 +1386,7 @@ function renderUitleg(){
     <section class="card naslag"><h2>Geluidssterkte</h2>
       <table><thead><tr><th>dB</th><th>Voorbeeld</th></tr></thead><tbody>${DBMARK.map(([d,s])=>`<tr><td class="n">${d}</td><td>${s}</td></tr>`).join('')}</tbody></table>
       <p class="small">dB(A): gemeten met een A-filter. Dat filter houdt rekening met je oor: lage en heel hoge tonen hoor je minder goed. Hinder meet je in dB(A).</p></section>
-    <section class="card"><h2>Geluidshinder</h2><div class="decide"><div class="a"><b>Bij de bron</b><br>fluisterasfalt, lagere snelheid, stillere banden</div><div class="b"><b>In de tussenstof</b><br>geluidsscherm, geluidswal</div><div class="c"><b>Bij de ontvanger</b><br>dubbel glas, oordoppen, gehoorkappen</div></div>
+    <section class="card"><h2>Geluidshinder</h2><div class="decide"><div class="a"><b>Bij de bron</b><br>fluisterasfalt, lagere snelheid, stillere banden</div><div class="b"><b>In de tussenstof</b><br>geluidsscherm, geluidswal</div><div class="c"><b>Bij de ontvanger</b><br>dubbel glas, oordoppen, gehoorkappen, antigeluid</div></div>
       <p class="small">Zacht materiaal (schuimrubber, gordijnen) absorbeert geluid. Hard en glad materiaal kaatst het terug.</p></section>`;
   const ga=i=>{clearTimeout(WSPEEL);W=i;toonStap();renderUitleg();};
   $('#wvor').onclick=()=>ga(W-1);$('#wvol').onclick=()=>ga(W+1);

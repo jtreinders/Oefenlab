@@ -19,7 +19,7 @@ TOETSLAB.add({
   {id:'voorwaarde',t:'Je kunt een voorwaardelijke kans berekenen.',lab:L},
   {id:'onafh',t:'Je kunt controleren of gebeurtenissen onafhankelijk zijn.',lab:L},
   {id:'omkeren',t:'Je kunt een voorwaardelijke kans omkeren (vwo).',lab:L},
-  {id:'voortbrengend',t:'Je kunt tellen met een voortbrengende functie (hoger onderwijs).',lab:L}
+  {id:'voortbrengend',t:'Je kunt tellen met een voortbrengende functie (hbo/wo).',lab:L}
  ],
  vragen:[
   {ld:'soort',type:'mc',q:'Je zet alle 7 schilderijen op volgorde. Welke berekening past erbij?',opts:['een macht (nᵏ)','een faculteit (n!)','een combinatie (n nCr k)'],a:1,uitleg:'Alles komt op volgorde: n × (n − 1) × … × 1.',rtti:'R',id:'tel1',familie:'tel1'},

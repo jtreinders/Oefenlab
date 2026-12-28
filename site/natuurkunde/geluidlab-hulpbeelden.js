@@ -30,3 +30,18 @@ film('ge-heenterug', 'Geluid gaat naar een muur op 102 meter en weer terug. De h
   ['Je roept. Het geluid gaat naar de muur: 102 m.', { h: P(66, 70, 244, 0), t: T(190, 58, 'heen: 102 m', { m: 17 }) }],
   ['Het kaatst terug: nog eens 102 m. De hele weg is 204 m.', { h: P(66, 70, 244, 0), t: T(190, 58, 'heen: 102 m', { m: 17 }), k: P(310, 100, -222, 0, { k: '#2b6cb0' }), u: T(190, 124, 'terug: 102 m', { m: 17 }) }],
   ['Je hoort de echo na 204 : 340 = 0,6 s. Weet je de tijd, reken dan eerst de hele weg uit en deel door 2.', { h: P(66, 70, 244, 0), k: P(310, 100, -222, 0, { k: '#2b6cb0' }), t: T(180, 188, '204 : 340 = 0,6 s', { m: 20 }) }], S);
+/* Zand met een kuil en een berg van dezelfde vorm. dx = plek van de berg, in = 1: de berg zakt in de kuil. */
+const bult = x => 34 * Math.exp(-((x / 30) ** 2));
+const zand = r => { let d = 'M-160 60V0'; for (let x = -160; x <= 160; x += 4) d += `L${x} ${f(r.kuil * bult(x + 60) - r.berg * bult(x - r.dx))}`; return `<path d="${d}V60z" fill="#ecd29a" ${RAND}/>`; };
+/* Twee golven over elkaar: het lawaai en het omgekeerde antigeluid, dat r.te px te laat is. */
+const paar = r => { const y = (x, s) => 26 * Math.sin(2 * Math.PI * (x - s) / r.l), pad = g => { let d = ''; for (let x = 0; x <= 300; x += 3) d += `${x ? 'L' : 'M'}${x} ${f(g(x))}`; return d; }, k = klok.s * 14; return `<path d="${pad(x => -y(x - k, 0))}" fill="none" stroke="${INKT}" stroke-width="3"/><path d="${pad(x => y(x - k, r.te))}" fill="none" stroke="${BLAUW}" stroke-width="3" stroke-dasharray="8 5"/><path d="M0 74H300" stroke="${GRIJS}" stroke-width="2"/><path d="${pad(x => 74 - y(x - k, 0) + y(x - k, r.te))}" fill="none" stroke="${VAK}" stroke-width="4"/>`; };
+const A = { soorten: { zand, paar } };
+film('ge-kuil', 'Een kuil en een berg zand van dezelfde grootte. Samen worden ze vlak.', 190, {},
+  ['Hier is een kuil in het zand. Dat is een dal in de golf.', { z: ['zand', 180, 110, { kuil: 1, berg: 0, dx: 70 }] }],
+  ['En hier is een berg van precies dezelfde grootte. Dat is een top.', { z: ['zand', 180, 110, { kuil: 1, berg: 1, dx: 70 }] }],
+  ['Schuif de berg in de kuil. Alles is vlak. Een top en een dal heffen elkaar op.', { z: ['zand', 180, 110, { kuil: 1, berg: 1, dx: -60 }], t: T(180, 60, 'vlak: stilte', { m: 18 }) }],
+  ['Komt de berg op de verkeerde plek, dan blijft er een kuil en een berg over.', { z: ['zand', 180, 110, { kuil: 1, berg: 1, dx: -24 }], t: T(180, 60, 'past niet', { m: 18 }) }], A);
+film('ge-telaat', 'Bij een lage toon valt een klein beetje te laat bijna niet op. Bij een hoge toon past het antigeluid niet meer.', 200, { u: T(30, 186, 'oranje: wat je hoort', { a: 'start', m: 16 }) },
+  ['Een lage toon. Het antigeluid (gestippeld) komt een klein beetje te laat. Er blijft bijna niets over.', { p: ['paar', 30, 66, { l: 240, te: 5 }], t: T(180, 26, 'lage toon', { m: 18 }) }],
+  ['Een hogere toon, met dezelfde vertraging. Er blijft meer over.', { p: ['paar', 30, 66, { l: 80, te: 5 }], t: T(180, 26, 'hogere toon', { m: 18 }) }],
+  ['Een hoge toon. Nu is dezelfde vertraging een groot deel van de trilling. Het geluid gaat niet weg.', { p: ['paar', 30, 66, { l: 30, te: 5 }], t: T(180, 26, 'hoge toon', { m: 18 }) }], A);

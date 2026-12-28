@@ -14453,6 +14453,26 @@
     ]
   },
   {
+    "id": "geluid-antigeluid",
+    "publicatiedatum": null,
+    "titel": "Geluid: antigeluid",
+    "omschrijving": "Nieuw bij Geluid: antigeluid. Maak zelf de omgekeerde golf en probeer het lawaai weg te krijgen. Ontdek waarom dat bij een brommende vliegtuigmotor beter lukt dan bij een gil. Met animaties, oefenvragen en toetsvragen.",
+    "vak": "natuurkunde",
+    "lab": "natuurkunde/geluidlab.html",
+    "onderdeel": null,
+    "url": null,
+    "type": "verbeterd",
+    "prs": [
+      2710
+    ],
+    "status": "concept",
+    "publicatiebewijs": null,
+    "bewijsbestanden": [
+      "natuurkunde/geluidlab.html",
+      "natuurkunde/geluidlab-hulpbeelden.js"
+    ]
+  },
+  {
     "id": "elektriciteit-in-huis-nieuw",
     "publicatiedatum": null,
     "titel": "Nieuw: Elektriciteit in huis",
@@ -15652,6 +15672,26 @@
     "bewijsbestanden": [
       "toetslab/banken/frans-onderbouw.vragen.js",
       "toetslab/banken/frans-bovenbouw.vragen.js"
+    ]
+  },
+  {
+    "id": "niveaukeuze-onthouden",
+    "publicatiedatum": null,
+    "titel": "Kies één keer je niveau",
+    "omschrijving": "In vijftien natuurkundelabs zie je nu wat er op een hoger niveau bij komt. De site onthoudt je niveau voor het volgende lab.",
+    "vak": "natuurkunde",
+    "lab": "natuurkunde/breking/index.html",
+    "onderdeel": null,
+    "url": null,
+    "type": "verbeterd",
+    "prs": [
+      2716
+    ],
+    "status": "concept",
+    "publicatiebewijs": null,
+    "bewijsbestanden": [
+      "gedeeld/niveau.js",
+      "gedeeld/stappenlab.js"
     ]
   },
   {
