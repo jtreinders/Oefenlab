@@ -1,5 +1,6 @@
 /* Hulpteksten bij Uitleg van Kracht, beweging en energie (gedeeld/uitleghulp.js, regels: LABSTIJL.md §7a). De stappen staan in WALK in app.js.
    Spaarzaam: alleen bij een echt struikelpunt. De rekenvoorbeelden gebruiken getallen die niet in Oefenen voorkomen. */
+import './hulpbeelden.js';
 import { maak, zet, INKT, VAK, BLAUW, GRIJS, WIT, BRUIN, f, nl, klok, letter } from '../hulpbeeld.js';
 const ROOD = '#c2410c', HOUT = '#e4c79a';
 
@@ -75,14 +76,17 @@ export const HULP = {
   nettokracht: { snap: `<p>Nettokracht 0 N betekent <b>niet</b> dat iets stilstaat. Het betekent: de snelheid <b>verandert niet</b>. Kijk maar naar een winkelwagen.</p><div data-uh-anim="kb-kar"></div><p>Je moet wel blijven duwen, maar alleen om de wrijving op te heffen.</p>` },
   traagheid: { meer: `<p>Met traagheid kun je een <b>truc</b> doen. Oefen eerst met een plastic bord en beker.</p><div data-uh-anim="kb-kleed"></div><p>Trek je langzaam, dan gaan het bord en het glas gewoon met het kleed mee. De wrijving heeft dan genoeg tijd om ze op gang te brengen.</p>` },
   fma: {
-    snap: `<p>Wat betekent een versnelling van 2 m/s²? Elke seconde komt er 2 m/s <b>bij</b>. Stel: op 300 kg werkt een nettokracht van 600 N. Dan is a = 600 : 300 = 2 m/s².</p><div class="tabelvak"><table><thead><tr><th>tijd</th><th>snelheid</th></tr></thead><tbody><tr><td>0 s</td><td>0 m/s</td></tr><tr><td>1 s</td><td>2 m/s</td></tr><tr><td>2 s</td><td>4 m/s</td></tr><tr><td>3 s</td><td>6 m/s</td></tr></tbody></table></div>`,
+    snap: `<p>Wat betekent een versnelling van 2 m/s²? Elke seconde komt er 2 m/s <b>bij</b>. Stel: op 300 kg werkt een nettokracht van 600 N. Dan is a = 600 : 300 = 2 m/s².</p><div class="tabelvak"><table><thead><tr><th>tijd</th><th>snelheid</th></tr></thead><tbody><tr><td>0 s</td><td>0 m/s</td></tr><tr><td>1 s</td><td>2 m/s</td></tr><tr><td>2 s</td><td>4 m/s</td></tr><tr><td>3 s</td><td>6 m/s</td></tr></tbody></table></div>
+<div data-uh-anim="kb-erbij"></div>`,
     voorkennis: [{ naar: '../bewegingslab/index.html', tekst: 'Bewegingsdiagrammen', waarom: 'Daar zie je versnellen in een grafiek.' }]
   },
   richting: { geen: 'het beeld laat de drie duwen na elkaar zien' },
   arbeid: { snap: `<p>Hoeveel is 1 joule eigenlijk? Heel weinig. Til maar eens een <b>reep chocola</b> op.</p><div data-uh-anim="kb-reep"></div><p>Daarom krijg je bij hijsen en duwen al snel duizenden joules. Dat is meestal geen rekenfout.</p>` },
-  energie: { snap: `<p>Bij ½ · m · v² gaat het vaak mis met het kwadraat. Alleen de <b>snelheid</b> doe je in het kwadraat. Doe dat als eerste. Stel: 2 kg en 3 m/s.</p><ol><li>3² = 3 × 3 = 9</li><li>9 × 2 = 18</li><li>De helft van 18 is 9 J.</li></ol>` },
+  energie: { snap: `<p>Bij ½ · m · v² gaat het vaak mis met het kwadraat. Alleen de <b>snelheid</b> doe je in het kwadraat. Doe dat als eerste. Stel: 2 kg en 3 m/s.</p><ol><li>3² = 3 × 3 = 9</li><li>9 × 2 = 18</li><li>De helft van 18 is 9 J.</li></ol>
+<div data-uh-anim="kb-kwadraat"></div>` },
   behoud: { snap: `<p>De energie raakt niet op. Hij gaat van de ene soort naar de andere, alsof je water <b>overgiet</b>.</p><div data-uh-anim="kb-bekers"></div><p>Daarom mag je het hoogste en het laagste punt aan elkaar gelijkstellen.</p>` },
-  'vrije-val': { snap: `<p>De versnelling wordt kleiner. Gaat het voorwerp dan <b>langzamer</b>? Nee. Er komt elke seconde nog snelheid bij, alleen steeds minder. Bijvoorbeeld:</p><div class="tabelvak"><table><thead><tr><th>tijd</th><th>snelheid</th><th>erbij</th></tr></thead><tbody><tr><td>1 s</td><td>9 m/s</td><td>9 m/s</td></tr><tr><td>2 s</td><td>15 m/s</td><td>6 m/s</td></tr><tr><td>3 s</td><td>18 m/s</td><td>3 m/s</td></tr><tr><td>4 s</td><td>19 m/s</td><td>1 m/s</td></tr></tbody></table></div><p>De getallen zijn verzonnen om het patroon te laten zien.</p>` },
+  'vrije-val': { snap: `<p>De versnelling wordt kleiner. Gaat het voorwerp dan <b>langzamer</b>? Nee. Er komt elke seconde nog snelheid bij, alleen steeds minder. Bijvoorbeeld:</p><div class="tabelvak"><table><thead><tr><th>tijd</th><th>snelheid</th><th>erbij</th></tr></thead><tbody><tr><td>1 s</td><td>9 m/s</td><td>9 m/s</td></tr><tr><td>2 s</td><td>15 m/s</td><td>6 m/s</td></tr><tr><td>3 s</td><td>18 m/s</td><td>3 m/s</td></tr><tr><td>4 s</td><td>19 m/s</td><td>1 m/s</td></tr></tbody></table></div><p>De getallen zijn verzonnen om het patroon te laten zien.</p>
+<div data-uh-anim="kb-steedsminder"></div>` },
   newton3: { snap: `<p>Zijn de krachten even groot, waarom beweegt er dan iets? Omdat ze op <b>twee verschillende</b> dingen werken.</p><div data-uh-anim="kb-bootjes"></div><p>Kijk dus steeds naar één bootje. Daar werkt maar één van de twee krachten op.</p>` },
   vervolg: [
     { naar: '../verkeerslab.html', tekst: 'Remweg en veiligheid', waarom: 'Gebruik kracht en vertraging bij remmen en botsen.' },

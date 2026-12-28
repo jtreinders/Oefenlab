@@ -14259,6 +14259,26 @@
     ]
   },
   {
+    "id": "hulpanimaties-natuurkunde-veertien",
+    "publicatiedatum": null,
+    "titel": "Bewegend beeld bij de hulp in veertien natuurkundelabs",
+    "omschrijving": "Bij Water, Warmte, Elektriciteit in huis, Geluid en tien andere natuurkundelabs staan nu animaties onder de knoppen 'Ik snap het nog niet' en 'Leg me meer uit'.",
+    "vak": "natuurkunde",
+    "lab": null,
+    "onderdeel": "Hulpknoppen in de uitleg",
+    "url": null,
+    "type": "verbeterd",
+    "prs": [
+      2646
+    ],
+    "status": "concept",
+    "publicatiebewijs": null,
+    "bewijsbestanden": [
+      "natuurkunde/waterlab/hulpbeelden.js",
+      "natuurkunde/warmtelab/hulpbeelden.js"
+    ]
+  },
+  {
     "id": "natuurkunde-drie-oefentoetsen",
     "publicatiedatum": null,
     "titel": "Drie nieuwe oefentoetsen bij natuurkunde",

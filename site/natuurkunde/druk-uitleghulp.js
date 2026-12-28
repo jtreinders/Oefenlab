@@ -1,6 +1,7 @@
 /* Hulpteksten bij Uitleg van Druk (gedeeld/uitleghulp.js, regels: LABSTIJL.md §7a). De teksten van de stappen staan in lessons in druk.html:
    vijf onderwerpen van vier stappen. STAPPEN geeft elke stap daarvan een vaste ID, in dezelfde volgorde.
    Spaarzaam: alleen bij een echt struikelpunt. De getallen in de voorbeelden komen niet in Oefenen voor. */
+import './druk-hulpbeelden.js';
 import { maak, zet, INKT, VAK, BLAUW, WIT, f, rij } from './hulpbeeld.js';
 
 export const STAPPEN = [
@@ -50,23 +51,28 @@ export const HULP = {
   samen: { geen: 'voegt de twee vorige stappen samen' },
   'wat-is-druk': { geen: 'benoemt alleen het begrip en het symbool' },
   berekenen: {
-    snap: `<p>Wat deel je door wat? De eenheid vertelt het. N/cm² lees je als newton <b>per</b> vierkante centimeter. Dus eerst de newton, dan delen door de cm².</p><p class="uh-som">90 N op 30 cm²: p = 90 / 30 = 3 N/cm²</p><p>Op elke vierkante centimeter drukt dus 3 N.</p>`,
+    snap: `<p>Wat deel je door wat? De eenheid vertelt het. N/cm² lees je als newton <b>per</b> vierkante centimeter. Dus eerst de newton, dan delen door de cm².</p><p class="uh-som">90 N op 30 cm²: p = 90 / 30 = 3 N/cm²</p><p>Op elke vierkante centimeter drukt dus 3 N.</p>
+<div data-uh-anim="dr-hokjes"></div>`,
     voorkennis: [{ stap: 'groter-oppervlak', tekst: 'Kracht verdelen over een oppervlak', waarom: 'Daar zie je met blokjes wat N/cm² betekent.' }]
   },
   terugrekenen: {
-    snap: `<p>Weet je niet meer of je moet delen of vermenigvuldigen? Vul makkelijke getallen in: 3 = 6 / 2.</p><ul><li>Dan is 6 = 3 × 2. Dus <b>F = p · A</b>.</li><li>En 2 = 6 / 3. Dus <b>A = F / p</b>.</li></ul><p>Het getal boven de streep vind je dus door te vermenigvuldigen.</p>`
+    snap: `<p>Weet je niet meer of je moet delen of vermenigvuldigen? Vul makkelijke getallen in: 3 = 6 / 2.</p><ul><li>Dan is 6 = 3 × 2. Dus <b>F = p · A</b>.</li><li>En 2 = 6 / 3. Dus <b>A = F / p</b>.</li></ul><p>Het getal boven de streep vind je dus door te vermenigvuldigen.</p>
+<div data-uh-anim="dr-wissel"></div>`
   },
   eenheden: {
-    meer: `<p>Een pascal is heel <b>weinig</b>. Een vel papier dat plat op tafel ligt, drukt met ongeveer 0,8 Pa.</p><p>De lucht om je heen drukt met ongeveer 100 000 Pa. Dat is 10 N op elke cm² van je lichaam, alsof er overal een pak suiker op staat. Je merkt er niets van, want je lichaam drukt van binnenuit even hard terug.</p>`
+    meer: `<p>Een pascal is heel <b>weinig</b>. Een vel papier dat plat op tafel ligt, drukt met ongeveer 0,8 Pa.</p><p>De lucht om je heen drukt met ongeveer 100 000 Pa. Dat is 10 N op elke cm² van je lichaam, alsof er overal een pak suiker op staat. Je merkt er niets van, want je lichaam drukt van binnenuit even hard terug.</p>
+<div data-uh-anim="dr-lucht"></div>`
   },
   'vierkante-meter': {
     snap: `<p>1 m is 100 cm. Waarom is 1 m² dan geen 100 cm²? Een vierkant is niet alleen 100 cm <b>breed</b>, maar ook 100 cm <b>hoog</b>.</p><div data-uh-anim="dr-meter"></div>`
   },
   'oppervlakte-getal': {
-    snap: `<p>De oppervlakte verandert niet. Alleen de maat waarmee je telt. Met een <b>grote</b> maat heb je er weinig nodig, met een <b>kleine</b> maat veel.</p><p>Het is net als geld: één briefje van 10 euro is evenveel als 1000 centen. Het getal bij de grote eenheid is kleiner.</p>`
+    snap: `<p>De oppervlakte verandert niet. Alleen de maat waarmee je telt. Met een <b>grote</b> maat heb je er weinig nodig, met een <b>kleine</b> maat veel.</p><p>Het is net als geld: één briefje van 10 euro is evenveel als 1000 centen. Het getal bij de grote eenheid is kleiner.</p>
+<div data-uh-anim="dr-geld"></div>`
   },
   'druk-getal': {
-    snap: `<p>Het getal wordt groter, maar de druk niet. Je kijkt alleen naar een groter stuk. Stel: op <b>elke</b> cm² drukt 1 N. Hoeveel drukt er dan op een hele m²?</p><p>In 1 m² zitten 10 000 stukjes van 1 cm². Op elk stukje drukt 1 N. Samen is dat 10 000 N op 1 m², dus 10 000 Pa.</p>`
+    snap: `<p>Het getal wordt groter, maar de druk niet. Je kijkt alleen naar een groter stuk. Stel: op <b>elke</b> cm² drukt 1 N. Hoeveel drukt er dan op een hele m²?</p><p>In 1 m² zitten 10 000 stukjes van 1 cm². Op elk stukje drukt 1 N. Samen is dat 10 000 N op 1 m², dus 10 000 Pa.</p>
+<div data-uh-anim="dr-stukjes"></div>`
   },
   omrekenen: { geen: 'vat de vorige stappen samen, met een voorbeeld' },
   sneeuwschoenen: { geen: 'duidelijk voorbeeld van een groter oppervlak' },
@@ -78,7 +84,8 @@ export const HULP = {
   volgorde: { geen: 'zegt alleen dat je in een vaste volgorde werkt' },
   gegevens: { geen: 'één duidelijke handeling' },
   kracht: {
-    snap: `<p>Kilogram is een <b>massa</b>, geen kracht. In p = F / A hoort een kracht, in newton. Een krukje van 5 kg heeft drie poten van elk 8 cm²:</p><ol><li>F = 5 · 10 = 50 N</li><li>A = 3 × 8 = 24 cm²</li></ol><p>Tel alle poten mee, want ze dragen het krukje <b>samen</b>. Neem je één poot, dan komt er een drie keer te grote druk uit.</p>`
+    snap: `<p>Kilogram is een <b>massa</b>, geen kracht. In p = F / A hoort een kracht, in newton. Een krukje van 5 kg heeft drie poten van elk 8 cm²:</p><ol><li>F = 5 · 10 = 50 N</li><li>A = 3 × 8 = 24 cm²</li></ol><p>Tel alle poten mee, want ze dragen het krukje <b>samen</b>. Neem je één poot, dan komt er een drie keer te grote druk uit.</p>
+<div data-uh-anim="dr-kruk"></div>`
   },
   uitrekenen: { geen: 'de som is al uitgelegd bij Rekenen met druk' },
   vervolg: [

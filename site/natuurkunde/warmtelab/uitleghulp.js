@@ -1,5 +1,6 @@
 /* Hulpteksten bij Uitleg van Warmte (gedeeld/uitleghulp.js, regels: LABSTIJL.md §7a). De stappen staan in WALK in index.html.
    Spaarzaam: alleen bij een echt struikelpunt. De rekenvoorbeelden gebruiken verzonnen stoffen en komen niet in Oefenen voor. */
+import './hulpbeelden.js';
 import { maak, zet, INKT, VAK, BLAUW, GRIJS, BRUIN, f, klem, rij, klok, getal } from '../hulpbeeld.js';
 
 /* Geleiding: de trilling gaat de rij langs, niemand loopt weg. h = hoe ver de trilling is. */
@@ -57,30 +58,36 @@ export const HULP = {
   temperatuur: { geen: 'één duidelijke regel, en het beeld laat hem zien' },
   'warm-koud': {
     snap: `<p>Temperatuur en warmte lijken hetzelfde, maar dat is niet zo. Een kaarsvlam is veel <b>heter</b> dan een radiator. Toch krijg je een koude kamer niet warm met één kaars. De radiator geeft veel meer <b>warmte</b>.</p>
-<ul><li><b>Temperatuur</b>: hoe heet iets is (°C).</li><li><b>Warmte</b>: hoeveel energie er overgaat (J).</li></ul>`
+<ul><li><b>Temperatuur</b>: hoe heet iets is (°C).</li><li><b>Warmte</b>: hoeveel energie er overgaat (J).</li></ul>
+<div data-uh-anim="wa-kaars"></div>`
   },
   geleiding: {
     snap: `<p>Denk aan een rij kinderen, schouder aan schouder. Het eerste kind wiebelt en stoot het tweede aan. Zo gaat het <b>wiebelen</b> de hele rij langs. Niemand loopt weg.</p><div data-uh-anim="wa-rij"></div>`,
     meer: `<p>Leg je ene hand op een metalen tafelpoot en je andere op het houten blad. Het metaal voelt kouder. Toch zijn ze <b>even warm</b>: allebei zo warm als de kamer.</p>
-<p>Je hand voelt niet de temperatuur, maar hoe snel hij warmte verliest. Metaal geleidt goed en haalt de warmte snel uit je hand. Hout doet dat langzaam.</p>`
+<p>Je hand voelt niet de temperatuur, maar hoe snel hij warmte verliest. Metaal geleidt goed en haalt de warmte snel uit je hand. Hout doet dat langzaam.</p>
+<div data-uh-anim="wa-tafel"></div>`
   },
   stroming: {
     snap: `<p>Waarom stijgt warme lucht op? De deeltjes bewegen sneller en gaan <b>verder uit elkaar</b>. In een liter warme lucht zitten dus minder deeltjes. Die liter is lichter dan een liter koude lucht.</p>
-<p>De zwaardere koude lucht zakt en duwt de warme lucht omhoog. Bij de radiator wordt zij ook warm. Zo ontstaat een rondje.</p>`,
+<p>De zwaardere koude lucht zakt en duwt de warme lucht omhoog. Bij de radiator wordt zij ook warm. Zo ontstaat een rondje.</p>
+<div data-uh-anim="wa-rondje"></div>`,
     voorkennis: [{ naar: '../dichtheid/index.html', tekst: 'Dichtheid', waarom: 'Daar zie je waarom iets lichts op iets zwaars drijft.' }]
   },
   straling: {
     meer: `<p>Niet alleen hete dingen stralen. <b>Jij straalt ook</b>, de hele dag. Je ogen zien die straling niet, want het is infrarood.</p>
-<p>Een warmtebeeldcamera ziet haar wel. Daarmee vindt de brandweer mensen in een kamer vol rook.</p>`
+<p>Een warmtebeeldcamera ziet haar wel. Daarmee vindt de brandweer mensen in een kamer vol rook.</p>
+<div data-uh-anim="wa-rook"></div>`
   },
   isoleren: {
     snap: `<p>Een trui voelt warm, maar hij <b>maakt</b> geen warmte. Leg een thermometer in een trui op tafel. Hij wijst gewoon de temperatuur van de kamer aan.</p>
-<p>Jij bent de kachel. De trui houdt jouw warmte alleen tegen. Isolatie in een muur doet hetzelfde met de warmte van de verwarming.</p>`,
+<p>Jij bent de kachel. De trui houdt jouw warmte alleen tegen. Isolatie in een muur doet hetzelfde met de warmte van de verwarming.</p>
+<div data-uh-anim="wa-trui"></div>`,
     meer: `<p>Geef je een sneeuwpop een jas, smelt hij dan sneller? Nee, juist <b>langzamer</b>. Isolatie remt warmte in beide richtingen: ook de warmte die naar binnen wil. Zo houdt een koeltas je drinken koud.</p><div data-uh-anim="wa-pop"></div>`
   },
   'soortelijke-warmte': {
     snap: `<p>Een grote c klinkt als: wordt snel warm. Het is <b>andersom</b>. Zie c als de prijs van één graad. Water is duur: elke graad kost veel energie.</p>
-<p>Daarom is de zee in de zomer nog koud als het zand al heet is. Ze krijgen evenveel zon.</p>`
+<p>Daarom is de zee in de zomer nog koud als het zand al heet is. Ze krijgen evenveel zon.</p>
+<div data-uh-anim="wa-prijs"></div>`
   },
   berekenen: {
     snap: `<p>De formule telt blokjes. Neem een verzonnen stof: 1 gram heeft ${c} J nodig om 1 graad warmer te worden. Je hebt ${m} gram en wilt ${dT} graden erbij.</p><div data-uh-anim="wa-stapel"></div>
@@ -90,36 +97,46 @@ export const HULP = {
     snap: `<p>Het gaat om evenveel <b>joule</b>, niet om evenveel <b>graden</b>. Vergelijk het met geld. Geef jij een vriend 10 euro, dan heb jij 10 euro minder en hij 10 euro meer. Er raakt niets kwijt.</p><div data-uh-anim="wa-pakjes"></div>`
   },
   'smelten-koken': {
-    snap: `<p>Je verwarmt door, maar het wordt niet warmer. Waar blijft die energie dan? De temperatuur zegt hoe <b>snel</b> de deeltjes bewegen. Tijdens het smelten gaan ze niet sneller. Alle energie is nodig om ze van elkaar <b>los te maken</b>. Pas als alles los is, gaan ze weer sneller bewegen.</p>`,
+    snap: `<p>Je verwarmt door, maar het wordt niet warmer. Waar blijft die energie dan? De temperatuur zegt hoe <b>snel</b> de deeltjes bewegen. Tijdens het smelten gaan ze niet sneller. Alle energie is nodig om ze van elkaar <b>los te maken</b>. Pas als alles los is, gaan ze weer sneller bewegen.</p>
+<div data-uh-anim="wa-los"></div>`,
     meer: `<p>Stoom van 100 °C geeft een veel ergere brandwond dan water van 100 °C. Hoe kan dat bij dezelfde temperatuur?</p>
-<p>Om water te laten verdampen was veel energie nodig. Op je huid wordt de stoom weer water. Dan komt al die energie in één keer <b>vrij</b>: ruim 2000 J per gram.</p>`
+<p>Om water te laten verdampen was veel energie nodig. Op je huid wordt de stoom weer water. Dan komt al die energie in één keer <b>vrij</b>: ruim 2000 J per gram.</p>
+<div data-uh-anim="wa-stoom"></div>`
   },
   uitzetten: {
     snap: `<p>Denk aan een rij kinderen. Staan ze stil, dan passen ze dicht naast elkaar. Gaan ze wiebelen, dan heeft ieder kind meer ruimte nodig. De rij wordt <b>langer</b>. Toch komt er geen kind bij en groeit er niemand.</p><div data-uh-anim="wa-ruimte"></div>`,
     meer: `<p>Water doet het anders. Koel je water af van 4 °C naar 0 °C, dan zet het juist een beetje <b>uit</b>. En ijs neemt nog meer ruimte in dan water.</p>
-<p>Daarom drijft ijs, en daarom kan een waterleiding barsten als het hard vriest.</p>`
+<p>Daarom drijft ijs, en daarom kan een waterleiding barsten als het hard vriest.</p>
+<div data-uh-anim="wa-ijswater"></div>`
   },
   bimetaal: {
-    snap: `<p>Kijk naar een bocht in een atletiekbaan. De buitenste baan is <b>langer</b> dan de binnenste. Bij het bimetaal gaat het andersom: het ene metaal <b>wordt</b> langer dan het andere. Ze zitten aan elkaar vast, dus schuiven kan niet. De strip kan alleen buigen. Het langste metaal ligt dan in de buitenbocht.</p>`,
-    meer: `<p>Koel je het bimetaal af, dan buigt het de andere kant op. Het metaal dat het meest uitzet, krimpt ook het meest. Het is nu het <b>kortst</b> en ligt in de binnenbocht.</p>`
+    snap: `<p>Kijk naar een bocht in een atletiekbaan. De buitenste baan is <b>langer</b> dan de binnenste. Bij het bimetaal gaat het andersom: het ene metaal <b>wordt</b> langer dan het andere. Ze zitten aan elkaar vast, dus schuiven kan niet. De strip kan alleen buigen. Het langste metaal ligt dan in de buitenbocht.</p>
+<div data-uh-anim="wa-baan"></div>`,
+    meer: `<p>Koel je het bimetaal af, dan buigt het de andere kant op. Het metaal dat het meest uitzet, krimpt ook het meest. Het is nu het <b>kortst</b> en ligt in de binnenbocht.</p>
+<div data-uh-anim="wa-afkoelen"></div>`
   },
   'uitzetting-berekenen': {
     snap: `<p>Reken in twee stappen. Neem een verzonnen stof: 1 meter wordt 3 mm langer als het 100 °C warmer wordt. Je hebt een staaf van 6 meter, en die wordt 25 °C warmer.</p>
-<ul><li>Eerst alle meters: 6 · 3 = 18 mm. Dat hoort bij 100 °C.</li><li>Nu de temperatuur: 25 °C is een vierde van 100 °C.</li></ul><p class="uh-som">18 / 100 · 25 = 4,5 mm</p>`
+<ul><li>Eerst alle meters: 6 · 3 = 18 mm. Dat hoort bij 100 °C.</li><li>Nu de temperatuur: 25 °C is een vierde van 100 °C.</li></ul><p class="uh-som">18 / 100 · 25 = 4,5 mm</p>
+<div data-uh-anim="wa-staaf"></div>`
   },
   kelvin: {
     snap: `<p>De twee schalen hebben <b>even grote stappen</b>. Alleen het nulpunt ligt op een andere plek. Celsius begint te tellen bij smeltend ijs. Kelvin begint 273 stappen lager, bij het absolute nulpunt. In kelvin is het getal dus altijd <b>273 groter</b>.</p>
-<p class="uh-som">15 °C → 15 + 273 = 288 K</p><p>Wordt het 5 °C warmer, dan is het ook 5 K warmer.</p>`,
+<p class="uh-som">15 °C → 15 + 273 = 288 K</p><p>Wordt het 5 °C warmer, dan is het ook 5 K warmer.</p>
+<div data-uh-anim="wa-schalen"></div>`,
     meer: `<p>Het absolute nulpunt is nog nooit helemaal bereikt. In een laboratorium komen onderzoekers wel heel dichtbij: minder dan een miljoenste graad erboven.</p>
-<p>Het heelal is ook koud. Ver van alle sterren is het ongeveer <b>3 K</b>. Dat is −270 °C.</p>`
+<p>Het heelal is ook koud. Ver van alle sterren is het ongeveer <b>3 K</b>. Dat is −270 °C.</p>
+<div data-uh-anim="wa-nulpunt"></div>`
   },
   smeltwarmte: {
     meer: `<p>Smelten kost verrassend veel energie. Met de energie om 1 kg ijs te smelten kun je 1 kg water van 0 °C naar ongeveer <b>80 °C</b> verwarmen.</p>
-<p class="uh-som">334 000 / (4180 · 1) ≈ 80 °C</p><p>Daarom koelt een ijsblokje je drinken zo goed: het smelten haalt veel warmte uit het drinken.</p>`
+<p class="uh-som">334 000 / (4180 · 1) ≈ 80 °C</p><p>Daarom koelt een ijsblokje je drinken zo goed: het smelten haalt veel warmte uit het drinken.</p>
+<div data-uh-anim="wa-ijsblok"></div>`
   },
   warmtestroom: {
     snap: `<p>Kijk per letter of er meer of minder warmte lekt. Grotere muur (A) of groter verschil (ΔT): <b>meer</b>. Dikkere muur (d): <b>minder</b>. Daarom staat d onder de streep.</p>
-<p>Verzonnen wand: λ = 0,5 W/(m·K), A = 4 m², ΔT = 10 °C, d = 0,2 m.</p><p class="uh-som">P = 0,5 · 4 · 10 / 0,2 = 100 W</p><p>Maak je hem twee keer zo dik, dan lekt er nog 50 W.</p>`
+<p>Verzonnen wand: λ = 0,5 W/(m·K), A = 4 m², ΔT = 10 °C, d = 0,2 m.</p><p class="uh-som">P = 0,5 · 4 · 10 / 0,2 = 100 W</p><p>Maak je hem twee keer zo dik, dan lekt er nog 50 W.</p>
+<div data-uh-anim="wa-wand"></div>`
   },
   verbranden: { geen: 'één vermenigvuldiging, op dezelfde manier als bij smeltwarmte' },
   vervolg: [
