@@ -14406,6 +14406,26 @@
     ]
   },
   {
+    "id": "water-brander-werking-zichtbaar",
+    "publicatiedatum": null,
+    "titel": "Zie hoe sneeuw, dauw en een vlam ontstaan",
+    "omschrijving": "Bij Water zie je nu watermoleculen van fase wisselen en hoe zes soorten neerslag ontstaan. Bij Veilig werken kijk je in de gasbrander: gas en lucht mengen zich terwijl je aan de knoppen draait.",
+    "vak": "natuurkunde",
+    "lab": null,
+    "onderdeel": "Hulpknoppen in de uitleg",
+    "url": null,
+    "type": "verbeterd",
+    "prs": [
+      2656
+    ],
+    "status": "concept",
+    "publicatiebewijs": null,
+    "bewijsbestanden": [
+      "natuurkunde/waterlab/index.html",
+      "natuurkunde/veilig-werken/index.html"
+    ]
+  },
+  {
     "id": "natuurkunde-drie-oefentoetsen",
     "publicatiedatum": null,
     "titel": "Drie nieuwe oefentoetsen bij natuurkunde",

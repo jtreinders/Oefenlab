@@ -5,6 +5,8 @@
 import {glasDef,ijsDef,thermoDefs,bekerAchter,bekerVoor,waterSpiegel,driepootBeeld,ijsblok,belBeeld,nevelBeeld,thermometerHuls,rodeKolom} from './beeldstijl.js';
 import {BAK,AANTAL,VLOEISTOFLIJN,maakFaseModel,stelFaseTemperatuur,stapFaseModel,faseBanden} from './fasedeeltjes.js';
 import {nieuweOvergangsloep,stelLoep,stapOvergangsloep,loepBeeld} from './overgangsloep.js';
+import {overgangVak} from './faseovergangbeeld.js';
+import {neerslagVak} from './neerslagbeeld.js';
 import {branderSVG} from '../../gedeeld/brander.js';
 import {maakWater, stap, M, vloeibaar, smeltpunt, KAMER, temperatuurBij, positieBij} from './warmte.js';
 import {KOOKVERGELIJK, kookmomentBellen} from './uitleg-fasen.js';
@@ -366,6 +368,7 @@ function tekenOvergang() {
   [[-22, -20], [16, -26], [-6, 0], [24, 6]].forEach(([dx, dy], i) => s += molecuul(gx + dx, gy + dy, i * 1.7, .7));
   s += `<text x="${gx}" y="${gy + 36}" font-size="15" font-weight="700" text-anchor="middle">gas</text>`;
   if (V.namen) s += `<text x="20" y="455" font-size="12" fill="#c2410c">━ warmte erbij</text><text x="140" y="455" font-size="12" fill="#2766ad">━ warmte eraf</text>`;
+  if (ov.licht != null) s += overgangVak(OVERGANGEN[ov.licht], tijdVoor('overgang' + ov.licht), molecuul, stil());
   return s;
 }
 
@@ -382,6 +385,7 @@ function tekenNeerslag() {
     if (V.namen && !V.ns.namenVerborgen) s += `<text x="${kx + 80}" y="${ky + 172}" font-size="17" font-weight="700" text-anchor="middle">${n.n}</text><text x="${kx + 80}" y="${ky + 190}" font-size="12" text-anchor="middle" fill="${GRIJS}">${n.f}</text>`;
     else if (licht) s += `<text x="${kx + 80}" y="${ky + 180}" font-size="22" font-weight="700" text-anchor="middle">?</text>`;
   });
+  if (metNeerslagvak()) s += neerslagVak(NEERSLAG[V.ns.licht].n, tijdVoor('neerslag' + V.ns.licht), stil());
   return s;
 }
 
@@ -505,13 +509,19 @@ function zetCaption(f, t) { CAP = f == null ? null : [f, t]; tekenCaption(); }
 
 /* ================= animatielus ================= */
 let vorige = performance.now(), capT = 0, vraagGeluk = 0;
+/* Klok voor het bewegende vak onder het schema of de foto's: begint opnieuw bij een andere keuze. */
+const klok = {id: '', t: 0};
+const tijdVoor = id => { if (klok.id !== id) { klok.id = id; klok.t = 0; } return klok.t; };
+const metNeerslagvak = () => V.beeld === 'neerslag' && V.ns.licht != null && V.namen && !V.ns.namenVerborgen;
+const metVak = () => V.beeld === 'overgang' && V.ov.licht != null || metNeerslagvak();
 function tekenScene() {
-  const svg = $('#scene');
+  const svg = $('#scene'), vb = metVak() ? '0 0 540 684' : '0 0 540 470';
+  if (svg.getAttribute('viewBox') !== vb) svg.setAttribute('viewBox', vb);
   const html = V.beeld === 'pan' ? tekenPan() : V.beeld === 'thermo' ? tekenThermo() : V.beeld === 'overgang' ? tekenOvergang() : V.beeld === 'neerslag' ? tekenNeerslag() : V.beeld === 'fasebak' ? tekenFaseBak() : tekenFasebalk();
   svg.innerHTML = html;
   const label=({pan: 'Bekerglas op een driepoot boven een Teclubrander, met een thermometer. ' + panTekst().join('. ') + (V.loep ? ' Vergrootglas: '+loepBeeld(overgangsloep,V.kijk).bijschrift : ''),
     fasebak: 'Waterdeeltjes: '+faseNaam(faseModel)+'. '+faseBijschrift(),
-    thermo: 'Vloeistofthermometer', overgang: 'Schema van de drie fasen met de zes faseovergangen', neerslag: 'Zes soorten neerslag', fasebalk: 'Smeltpunt en kookpunt van ' + V.fb.stof.n})[V.beeld];
+    thermo: 'Vloeistofthermometer', overgang: 'Schema van de drie fasen met de zes faseovergangen' + (V.ov.licht != null ? `. Daaronder gaan watermoleculen van ${OVERGANGEN[V.ov.licht].van} naar ${OVERGANGEN[V.ov.licht].naar}` : ''), neerslag: 'Zes soorten neerslag' + (metNeerslagvak() ? `. Daaronder zie je hoe ${NEERSLAG[V.ns.licht].n} ontstaat` : ''), fasebalk: 'Smeltpunt en kookpunt van ' + V.fb.stof.n})[V.beeld];
   if(svg.getAttribute('aria-label')!==label)svg.setAttribute('aria-label',label);
 }
 function lus(nu) {
@@ -527,6 +537,7 @@ function lus(nu) {
       tekenScene(); tekenGrafiek();
       capT += dt; if (capT > .25) { capT = 0; tekenCaption(); haak(); }
     } else if (V.beeld === 'thermo') { tekenScene(); }
+    else if (metVak() && !stil()) { klok.t += dt; if (nu - modelTijd >= 32) { tekenScene(); modelTijd = nu; } }
     else if(V.beeld==='fasebak'&&!stil()){
       stapFaseModel(faseModel,dt);
       if(nu-modelTijd>=32){tekenScene();modelTijd=nu;}
@@ -976,7 +987,7 @@ function vrijNeerslag() {
     <div class="kaartjes" role="group" aria-label="Soort neerslag">${NEERSLAG.map((x, k) => `<button type="button" class="btn sec" data-n="${k}" aria-pressed="${k === i}">${x.n}</button>`).join('')}</div>
     <div class="fb info" aria-live="polite">${n ? `<b>${n.n[0].toUpperCase() + n.n.slice(1)}</b> (${n.f}): ${n.b}. ${n.o}` : 'Kies een soort neerslag.'}</div>${n && ['rijp','ijzel'].includes(n.n) ? neerslagVergelijking() : ''}</section>${ondNav(renderVrij)}`;
   document.querySelectorAll('[data-n]').forEach(b => b.onclick = () => { V.ns.licht = +b.dataset.n; vrijNeerslag(); });
-  zetCaption('Neerslag', 'Regen en dauw zijn vloeibaar. Sneeuw, hagel, rijp en ijzel zijn vast.');
+  zetCaption('Neerslag', 'Regen en dauw zijn vloeibaar. Sneeuw, hagel, rijp en ijzel zijn vast. In het bewegende beeld zijn druppels, ijs en waterdamp (roze randjes) sterk vergroot en gaat alles sneller. Waterdamp is in het echt onzichtbaar.');
   tekenScene(); bindOnderdeel(renderVrij); bindNav(renderVrij);
 }
 function vrijThermo() {
@@ -1037,7 +1048,7 @@ function vrijOvergang() {
     <div class="kaartjes" role="group" aria-label="Faseovergang">${OVERGANGEN.map((x, k) => `<button type="button" class="btn sec" data-o="${k}" aria-pressed="${k === i}">${x.n}</button>`).join('')}</div>
     <div class="fb info" aria-live="polite">${o ? `<b>${o.n[0].toUpperCase() + o.n.slice(1)}</b>: van ${o.van} naar ${o.naar}. Er ${o.w === 'erbij' ? 'moet warmte bij' : 'gaat warmte af'}. ${o.vb}` : 'Kies een overgang.'}</div></section>${ondNav(renderVrij)}`;
   document.querySelectorAll('[data-o]').forEach(b => b.onclick = () => { V.ov.licht = +b.dataset.o; vrijOvergang(); });
-  zetCaption('Faseovergangen', 'Oranje pijlen: er moet warmte bij. Blauwe pijlen: er gaat warmte af.');
+  zetCaption('Faseovergangen', 'Oranje pijlen: er moet warmte bij. Blauwe pijlen: er gaat warmte af. De moleculen zijn sterk vergroot en bewegen vertraagd.');
   tekenScene(); bindOnderdeel(renderVrij); bindNav(renderVrij);
 }
 
