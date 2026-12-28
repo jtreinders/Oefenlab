@@ -13,7 +13,7 @@
 
 const klem = (x, a = 0, b = 1) => Math.max(a, Math.min(b, x));
 const glad = x => { x = klem(x); return x * x * (3 - 2 * x); };
-function dobbel(zaad) { let s = zaad >>> 0; return () => { s = (s + 0x6D2B79F5) >>> 0; let t = Math.imul(s ^ s >>> 15, 1 | s); t = t + Math.imul(t ^ t >>> 7, 61 | t) ^ t; return ((t ^ t >>> 14) >>> 0) / 4294967296; }; }
+export function dobbel(zaad) { let s = zaad >>> 0; return () => { s = (s + 0x6D2B79F5) >>> 0; let t = Math.imul(s ^ s >>> 15, 1 | s); t = t + Math.imul(t ^ t >>> 7, 61 | t) ^ t; return ((t ^ t >>> 14) >>> 0) / 4294967296; }; }
 
 /* =====================================================================
    HET KRISTAL
@@ -230,7 +230,7 @@ export class Junctie {
 /* =====================================================================
    TEKENEN
    ===================================================================== */
-const K = { inkt: '#16233b', grijs: '#5b6578', lijn: '#c9d4e5', blauw: '#1d4fd8', donker: '#0b2a7a', rood: '#b3261e', p: '#ffe0dc', n: '#dbe7ff', leeg: '#fff8dd', vak: '#c2410c', atoom: '#e6ebf3', veld: '#a14a00', foton: '#c99a06' };
+export const KLEUR = { inkt: '#16233b', grijs: '#5b6578', lijn: '#c9d4e5', blauw: '#1d4fd8', donker: '#0b2a7a', rood: '#b3261e', p: '#ffe0dc', n: '#dbe7ff', leeg: '#fff8dd', vak: '#c2410c', atoom: '#e6ebf3', veld: '#a14a00', foton: '#c99a06' }, K = KLEUR;
 const LETTER = '"Atkinson Hyperlegible", system-ui, sans-serif';
 export function tekst(c, t, x, y, { g = 13, kleur = K.inkt, lijn = 'left', vet = true, achter = false } = {}) {
   c.font = `${vet ? 700 : 400} ${g}px ${LETTER}`; c.textBaseline = 'alphabetic'; c.textAlign = 'left';
@@ -241,12 +241,12 @@ export function tekst(c, t, x, y, { g = 13, kleur = K.inkt, lijn = 'left', vet =
 export function elektron(c, x, y, r = 5, vast = false) { c.beginPath(); c.arc(x, y, r, 0, 7); c.fillStyle = vast ? '#a9bff0' : K.blauw; c.fill(); c.lineWidth = 1.2; c.strokeStyle = vast ? '#6f8fdc' : K.donker; c.stroke(); if (r >= 4.5 && !vast) { c.beginPath(); c.moveTo(x - r * .5, y); c.lineTo(x + r * .5, y); c.strokeStyle = '#fff'; c.lineWidth = 1.5; c.stroke(); } }
 export function gat(c, x, y, r = 5) { c.beginPath(); c.arc(x, y, r, 0, 7); c.fillStyle = '#fff'; c.fill(); c.lineWidth = 2; c.strokeStyle = K.rood; c.stroke(); }
 function ring(c, f, x, y, s) { c.globalAlpha = 1 - f.t / .7; c.beginPath(); c.arc(x, y, s * (.5 + f.t * 2.2), 0, 7); c.lineWidth = 2.5; c.strokeStyle = f.soort === 'los' ? K.foton : f.soort === 'warm' ? '#e0793f' : K.vak; c.stroke(); c.globalAlpha = 1; }
-function pijl(c, x1, y1, x2, y2, kleur, dik = 3) { const L = Math.hypot(x2 - x1, y2 - y1); if (L < 4) return; const ux = (x2 - x1) / L, uy = (y2 - y1) / L, k = Math.min(11, L * .5); c.strokeStyle = c.fillStyle = kleur; c.lineWidth = dik; c.beginPath(); c.moveTo(x1, y1); c.lineTo(x2 - ux * k * .8, y2 - uy * k * .8); c.stroke(); c.beginPath(); c.moveTo(x2, y2); c.lineTo(x2 - ux * k - uy * k * .5, y2 - uy * k + ux * k * .5); c.lineTo(x2 - ux * k + uy * k * .5, y2 - uy * k - ux * k * .5); c.fill(); }
+export function pijl(c, x1, y1, x2, y2, kleur, dik = 3) { const L = Math.hypot(x2 - x1, y2 - y1); if (L < 4) return; const ux = (x2 - x1) / L, uy = (y2 - y1) / L, k = Math.min(11, L * .5); c.strokeStyle = c.fillStyle = kleur; c.lineWidth = dik; c.beginPath(); c.moveTo(x1, y1); c.lineTo(x2 - ux * k * .8, y2 - uy * k * .8); c.stroke(); c.beginPath(); c.moveTo(x2, y2); c.lineTo(x2 - ux * k - uy * k * .5, y2 - uy * k + ux * k * .5); c.lineTo(x2 - ux * k + uy * k * .5, y2 - uy * k - ux * k * .5); c.fill(); }
 function golf(c, x, y, hoek, kleur, L = 26) { c.save(); c.translate(x, y); c.rotate(hoek); c.strokeStyle = kleur; c.lineWidth = 2.5; c.beginPath(); for (let s = 0; s <= L; s++) { const v = Math.sin(s * .9) * 4; s ? c.lineTo(s - L, v) : c.moveTo(s - L, v); } c.stroke(); c.restore(); }
 /* punt op een route van lijnstukken; f van 0 tot 1 */
 function opRoute(p, f) { const L = p.slice(1).map((q, i) => Math.hypot(q[0] - p[i][0], q[1] - p[i][1])); let s = f * L.reduce((a, b) => a + b, 0), i = 0; while (i < L.length - 1 && s > L[i]) s -= L[i++]; const u = L[i] ? s / L[i] : 0; return [p[i][0] + (p[i + 1][0] - p[i][0]) * u, p[i][1] + (p[i + 1][1] - p[i][1]) * u]; }
-function route(c, p) { c.beginPath(); p.forEach((q, i) => i ? c.lineTo(q[0], q[1]) : c.moveTo(q[0], q[1])); c.strokeStyle = K.inkt; c.lineWidth = 2; c.stroke(); }
-function draadElektronen(c, p, draad, n, aan) { for (let i = 0; i < n; i++) { const f = (((i + draad) / n) % 1 + 1) % 1, [x, y] = opRoute(p, f); c.globalAlpha = aan ? 1 : .55; elektron(c, x, y, 3.6); } c.globalAlpha = 1; }
+export function route(c, p) { c.beginPath(); p.forEach((q, i) => i ? c.lineTo(q[0], q[1]) : c.moveTo(q[0], q[1])); c.strokeStyle = K.inkt; c.lineWidth = 2; c.stroke(); }
+export function draadElektronen(c, p, draad, n, aan) { for (let i = 0; i < n; i++) { const f = (((i + draad) / n) % 1 + 1) % 1, [x, y] = opRoute(p, f); c.globalAlpha = aan ? 1 : .55; elektron(c, x, y, 3.6); } c.globalAlpha = 1; }
 
 /** Tekent het kristal. o.banden: teken eronder ook het bandschema. */
 export function tekenKristal(c, W, H, s, o = {}) {

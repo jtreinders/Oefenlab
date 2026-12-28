@@ -1,5 +1,8 @@
 import { proeven, getal } from './elektronica-proeven.js';
 import { circuit, detail, graph, phasor, neutralPhasor } from './elektronica-beeld.js';
+import { heeftDragers, maakDragers, zetDragers, tekenDragers, vertelDragers } from './elektronica-dragers.js';
+import './elektronica-hulpbeelden.js';
+import { hulpteksten } from './elektronica-hulp.js';
 import { vragen, vraagvolgorde, rekenvragen } from './elektronica-vragen.js';
 
 const $ = id => document.getElementById(id);
@@ -10,7 +13,7 @@ const tabs = [...document.querySelectorAll('[data-tab]')];
 const modes = tabs.map(button => button.dataset.tab);
 const defaults = p => Object.fromEntries(p.fields.map(field => [field.key, field.initial]));
 const states = Object.fromEntries(Object.entries(proeven).map(([id, p]) => [id, {
-  settings: defaults(p), step: 0, selected: '', position: 0, exercise: { level: 'havo', index: 0, answers: [] },
+  settings: defaults(p), step: 0, selected: heeftDragers(id) ? p.details[0] : '', position: 0, exercise: { level: 'havo', index: 0, answers: [] },
 }]));
 const [initial, initialMode] = location.hash.slice(1).split('/');
 let id = Object.hasOwn(proeven, initial) ? initial : Object.keys(proeven)[0];
@@ -22,6 +25,7 @@ let phase = 0;
 let lastPaint = 0;
 let latest;
 let lessonTimer = null;
+let dragers = null;       // bewegende doorsnede van een halfgeleider: { id, sim, doek, tekst }
 
 const state = () => states[id];
 const proef = () => proeven[id];
@@ -87,7 +91,7 @@ function lesson() {
         `${label}: ${typeof value === 'number' ? getal(value) : value} ${unit}`.trim()).join(' · '),
     };
   } };
-  const hulp = { [lessonId]: { snap: `<p>Volg dezelfde toestand in het schema of de doorsnede. De waarden lopen mee.</p><div data-uh-anim="${name}"></div>`,
+  const hulp = heeftDragers(id) ? hulpteksten : { [lessonId]: { snap: `<p>Volg dezelfde toestand in het schema of de doorsnede. De waarden lopen mee.</p><div data-uh-anim="${name}"></div>`,
     meer: `<p>${verdieping[id]}</p>` } };
   return `<section class="card walk"><h2>Stap voor stap</h2><p>Stap ${i + 1} van ${p.steps.length}</p>
     <div class="wdots">${p.steps.map(([name], n) => `<button type="button" class="btn sec" aria-label="Stap ${n + 1}: ${name}"
@@ -159,7 +163,12 @@ function paint() {
   $('schema').innerHTML = circuit(id, settings, r, position);
   const selected = state().selected;
   $('doorsnede').hidden = !selected;
-  if (selected) $('doorsnede').innerHTML = detail(id, selected, settings, r, position);
+  $('beeld').classList.toggle('dragers-eerst', heeftDragers(id));
+  if (selected && heeftDragers(id)) toonDragers(settings, r);
+  else {
+    dragers = null;
+    if (selected) $('doorsnede').innerHTML = detail(id, selected, settings, r, position);
+  }
   $('grafieken').innerHTML = r.graphs.map((g, i) => `<figure><figcaption>${g.spectrum ? 'Frequentiespectrum' : g.label === 'Tijd'
     ? 'Momentwaarden' : g.label === 'Frequentie' ? (id === 'filters' ? 'Bodeplot' : 'Resonantiekromme') : 'Karakteristiek'}</figcaption>
     ${graph(g, g.cursor ?? (i === 0 ? r.cursor : undefined))}</figure>`).join('') +
@@ -170,6 +179,33 @@ function paint() {
   measures(r);
   tables(r);
   if ($('tijd')) $('tijd').value = Math.round(t * 1000);
+}
+
+/** Doorsnede met losse elektronen en gaten. Het canvas blijft staan; alleen de toestand verandert. */
+function toonDragers(settings, r) {
+  if (!dragers || dragers.id !== id) {
+    $('doorsnede').innerHTML = `<div class="dragers"><canvas role="img" aria-label="Doorsnede: ${proef().details[0]}"></canvas></div>
+      <p class="dragertekst"></p><p class="dragerlegenda"><span class="elektron">elektron</span><span class="gat">gat</span><span class="min">− en</span><span class="plus">+ vaste ladingen</span></p>`;
+    dragers = { id, sim: maakDragers(id), doek: $('doorsnede').querySelector('canvas'), tekst: $('doorsnede').querySelector('.dragertekst') };
+    zetDragers(id, dragers.sim, settings, r);
+    dragers.sim.reset();
+    for (let i = 0; i < 60; i++) dragers.sim.stap(.05);
+  }
+  zetDragers(id, dragers.sim, settings, r);
+  // Zonder beweging, of buiten beeld, hoort de tekening meteen bij de nieuwe instelling.
+  if (clock.paused || !allowed()) for (let i = 0; i < 80; i++) dragers.sim.stap(.05);
+  const zin = vertelDragers(id, r);
+  if (dragers.tekst.textContent !== zin) dragers.tekst.textContent = zin;
+  tekenDoorsnede();
+}
+
+function tekenDoorsnede() {
+  const { doek, sim } = dragers, W = doek.clientWidth, H = doek.clientHeight, dpr = Math.min(2, window.devicePixelRatio || 1);
+  if (!W) return;
+  if (doek.width !== Math.round(W * dpr) || doek.height !== Math.round(H * dpr)) { doek.width = Math.round(W * dpr); doek.height = Math.round(H * dpr); }
+  const c = doek.getContext('2d');
+  c.setTransform(dpr, 0, 0, dpr, 0, 0);
+  tekenDragers(dragers.id, c, W, H, sim);
 }
 
 function syncFields() {
@@ -210,7 +246,8 @@ function stopFrame() {
 }
 
 function allowed() {
-  return mode === 'vrij' && visible && !document.hidden && !reduced.matches && !state().scrubbing;
+  const beweegt = mode === 'vrij' ? !state().scrubbing : mode === 'uitleg' && dragers !== null;
+  return beweegt && visible && !document.hidden && !reduced.matches;
 }
 
 function startFrame() {
@@ -222,6 +259,11 @@ function tick(now) {
   if (!allowed()) return;
   const dt = last === null ? 0 : Math.min(100, now - last);
   last = now;
+  if (dragers) {
+    dragers.sim.stap(dt / 1000);
+    tekenDoorsnede();
+  }
+  if (mode === 'uitleg') { startFrame(); return; }       // het schema staat stil bij het moment van de stap
   phase = (phase + dt / 1600) % 1;
   const p = proef(), s = state();
   if (p.timing === 'stap') s.position = Math.min(1, s.position + dt / 6500);
@@ -240,9 +282,11 @@ const observer = new IntersectionObserver(entries => {
 observer.observe($('schema'));
 observer.observe($('doorsnede'));
 
+addEventListener('resize', () => { if (dragers) tekenDoorsnede(); });
 document.addEventListener('visibilitychange', () => document.hidden ? stopFrame() : startFrame());
 reduced.addEventListener('change', () => reduced.matches ? stopFrame() : startFrame());
 clock.restart = () => {
+  dragers = null;
   state().position = 0;
   state().scrubbing = false;
   phase = 0;

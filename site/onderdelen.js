@@ -1956,6 +1956,15 @@ window.ONDERDELEN = [
   },
   {
     vak: "natuurkunde", onderwerp: "elektriciteit",
+    titel: "Elektronica en netwerken",
+    schooltype: "beide", bouw: "bovenbouw", kwaliteitsstatus: "ontwikkeling",
+    soort: "Lab",
+    tekst: "Kijk in een diode, led en transistor en meet aan condensator, spoel, filter en opamp.", zoektekst: "Elektronica: halfgeleiders van binnen, pn-overgang, diode, led, NPN-transistor (BJT), MOSFET, basis, emitter, collector, gate, source, drain, grenslaag, condensator laden en ontladen (RC), spoel en zelfinductie (RL), RLC en resonantie, wetten van Kirchhoff, opamp, comparator, filters, EMC en driefasen met onbalans.",
+    plaatje: "img/elektronica-en-netwerken.jpg",
+    bestand: "natuurkunde/schakelingenlab/elektronica.html"
+  },
+  {
+    vak: "natuurkunde", onderwerp: "elektriciteit",
     titel: "Practicum elektriciteit",
     schooltype: "vmbo", bouw: "beide", mobiel: false,
     soort: "Oefenen",
