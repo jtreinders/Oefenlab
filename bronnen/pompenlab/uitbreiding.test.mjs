@@ -3,6 +3,10 @@ import assert from 'node:assert/strict';
 import {solveNetwork,networkExample} from '../../site/techniek/pompenlab/netmodel.js';
 import {waterHammer,rhoWater,waveSpeed} from '../../site/techniek/pompenlab/stromingsmodel.js';
 import {connectionGeometry} from '../../site/techniek/pompenlab/netroutes.js';
+import {modules} from '../../site/techniek/pompenlab/modules.js';
+import {maakVraag,maakRng,metingen,modelvragen,juistAntwoord} from '../../site/techniek/oefenen/motor.js';
+import {debieten} from '../../site/techniek/pompenlab/net-oefenen.js';
+import {lateUitslag,piekdruk} from '../../site/techniek/pompenlab/waterslag-oefenen.js';
 import {hammerExperiment,vaporPressure} from '../../site/techniek/pompenlab/waterslag-demping.js';
 
 const near = (a,b,tolerance=1e-6) => assert.ok(Math.abs(a-b)<tolerance,`${a} vs. ${b}`);
@@ -85,4 +89,36 @@ test('Friction damps later reflections and low absolute pressure stops the model
   assert.ok(Math.abs(damped.at(1.36,1).absolute-900000)<Math.abs(noDrag.at(1.36,1).dp)/3);
   const still=hammerExperiment({...settings,demping:4,snelheid:0});
   near(still.at(.6,1).absolute,900000);
+});
+
+test('Exercises on damped water hammer start above vapour pressure and follow the model',()=>{
+  const module=modules.find(m=>m.id==='waterslag-demping');
+  for (const {id} of modelvragen(module)) for (let seed=0; seed<12; seed++) {
+    const v=maakVraag(module,id,seed%3,maakRng(seed));
+    for (const p of [v.params,v.na?.params].filter(Boolean)) {
+      assert.ok(metingen(module,p,0).get('Gemeten absolute druk').value*1000>vaporPressure,`${id}: begindruk`);
+    }
+    const antwoord=juistAntwoord(v.stappen.at(-1));
+    if (id==='eigen:dampdruk') assert.equal(antwoord==='De druk bereikt de dampdruk',Boolean(hammerExperiment(v.params).limit));
+    const meet=id==='eigen:demping-uitslag'?lateUitslag:id.endsWith('-piek')?piekdruk:null;
+    if (meet) {
+      assert.equal(hammerExperiment(v.params).limit,null);
+      assert.equal(hammerExperiment(v.na.params).limit,null);
+      assert.equal(antwoord,meet(v.na.params)>meet(v.params)?'Neemt toe':'Neemt af');
+    }
+  }
+});
+
+test('Exercises on the pipe network follow the solved flows',()=>{
+  const module=modules.find(m=>m.id==='net-montage');
+  const count=modelvragen(module).length;
+  assert.equal(count,module.oefenen.vragen.length,'elk sjabloon levert een vraag op');
+  for (const {id} of modelvragen(module)) for (let seed=0; seed<20; seed++) {
+    const v=maakVraag(module,id,seed%3,maakRng(seed));
+    assert.ok(v.svg.includes('<'),id);
+    if (!v.netNa) continue;
+    const before=debieten(v.voor)[v.tak-1], after=debieten(v.netNa)[v.tak-1];
+    assert.ok(Math.abs(after-before)>.3,`${id}: verschil is zichtbaar`);
+    assert.equal(juistAntwoord(v.stappen[0]),after>before?'Neemt toe':'Neemt af',id);
+  }
 });
