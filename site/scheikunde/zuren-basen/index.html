@@ -96,6 +96,8 @@
 </details>
 <!-- /over-dit-onderdeel -->
 <script type="module">
+import '../../gedeeld/uitleghulp.js';
+import {HULP} from './uitleghulp.js';
 import {Box,DEELTJES,tekenIcoon,hLabel,zetHModus,hModus} from '../../gedeeld/deeltjes.js';
 import {INDICATOREN,indicatorKleur,kleurNaam,UNIVERSEEL} from '../../gedeeld/indicatoren.js';
 import * as K from './kern.js';
@@ -470,28 +472,28 @@ function legeAnkersVan(soorten){for(const a of [...ANKERS])if(soorten.includes(a
    UITLEG — stap voor stap
    ===================================================================== */
 const WALK=[
-  {t:'1. Zuur, neutraal of basisch',p:'De <b>pH</b> zegt hoe zuur een oplossing is. Onder 7 is <b>zuur</b>, 7 is <b>neutraal</b> en boven 7 is <b>basisch</b>. Hoe lager de pH, hoe zuurder.',b:{stof:'zoutzuur',meter:true,indicator:'universeel'},f:'pH < 7 · pH = 7 · pH > 7'},
-  {t:'2. Een indicator verandert van kleur',p:'Een <b>indicator</b> krijgt een andere kleur als de zuurgraad verandert. Rodekoolsap is rood in een zuur en groen in een sterke base. Proeven doe je nooit!',b:{stof:'azijn',indicator:'rodekoolsap',meter:true},f:'rodekoolsap in azijn'},
-  {t:'3. Een zuur lost op in water',p:'Een zuur is een <b>moleculaire stof</b>. In water splitst het molecuul in een <b>H⁺-ion</b> en een <b>zuurrest-ion</b>. Kijk naar de gele kringetjes.',b:{vat:{hcl:6},deeltjes:true},na:{splits:true},f:'HCl(g) → H⁺(aq) + Cl⁻(aq)'},
-  {t:'4. Ionen geleiden stroom',p:'In zoutzuur bewegen de ionen vrij rond. Zet je stroom op twee elektroden, dan bewegen ze naar de plus of de min. Het lampje <b>brandt</b>.',b:{stof:'zoutzuur'},na:{lamp:true},f:'vrije ionen → stroom'},
-  {t:'5. Elektrolyse: waterstof aan de min',p:'De positieve H⁺-ionen gaan naar de <b>negatieve elektrode</b>. Daar worden twee H⁺ samen één <b>waterstofmolecuul</b>, H₂. Aan de <b>positieve elektrode</b> worden twee Cl⁻-ionen samen één <b>chloormolecuul</b>, Cl₂.',b:{stof:'zoutzuur',deeltjes:true},na:{elektrolyse:true},f:'2 H⁺ → H₂ aan de − · 2 Cl⁻ → Cl₂ aan de +'},
-  {t:'6. Etsen: zuur tast metaal aan',p:'Een zuur reageert met een <b>onedel metaal</b>, zoals magnesium, zink of ijzer. Er ontstaat waterstofgas. Metaal bewerken met een zuur heet <b>etsen</b>.',b:{stof:'zoutzuur',deeltjes:true},na:{metaal:true},f:'Mg(s) + 2 H⁺(aq) → Mg²⁺(aq) + H₂(g)'},
-  {t:'7. Een base neemt H⁺ op',p:'Een <b>base</b> is een deeltje dat H⁺ kan opnemen: <b>OH⁻</b>, <b>O²⁻</b>, <b>CO₃²⁻</b> of <b>NH₃</b>. Natronloog bevat OH⁻; ammonia bevat NH₃ (opgelost ammoniakgas).',b:{stof:'natronloog',deeltjes:true,indicator:'fenolftaleine',meter:true},f:'OH⁻ · O²⁻ · CO₃²⁻ · NH₃'},
-  {t:'8. Zuur + base: neutraliseren',p:'Druppel je natronloog bij zoutzuur, dan pakt elke OH⁻ een H⁺. Er ontstaat <b>water</b>. De oplossing wordt minder zuur, en bij precies genoeg base <b>neutraal</b>.',b:{stof:'zoutzuur',deeltjes:true,indicator:'broomthymolblauw',meter:true},na:{mix:'natronloog'},f:'H⁺(aq) + OH⁻(aq) → H₂O(l)'},
-  {t:'9. Andere basen',p:'Ammoniak neemt H⁺ op en wordt <b>NH₄⁺</b>. Carbonaat neemt <b>twee</b> H⁺ op; dan ontstaan water en <b>koolstofdioxide</b>. Zo werkt ontkalken met azijn.',b:{stof:'zoutzuur',deeltjes:true},na:{mix:'soda'},f:'2 H⁺ + CO₃²⁻ → H₂O + CO₂(g)'},
-  {t:'10. Titreren',p:'Bij een <b>titratie</b> druppel je een base uit een <b>buret</b> bij een zuur in een erlenmeyer, met een indicator. Bij de <b>kleuromslag</b> is al het zuur op. Uit het verbruik reken je de concentratie uit.',b:{titratie:'start',ind:'fenolftaleïne',medium:'zuur'},na:{titratie:'klaar'},f:'verbruik × mg per mL'},
+  {id:'zb-ph',t:'1. Zuur, neutraal of basisch',p:'De <b>pH</b> zegt hoe zuur een oplossing is. Onder 7 is <b>zuur</b>, 7 is <b>neutraal</b> en boven 7 is <b>basisch</b>. Hoe lager de pH, hoe zuurder.',b:{stof:'zoutzuur',meter:true,indicator:'universeel'},f:'pH < 7 · pH = 7 · pH > 7'},
+  {id:'zb-indicator',t:'2. Een indicator verandert van kleur',p:'Een <b>indicator</b> krijgt een andere kleur als de zuurgraad verandert. Rodekoolsap is rood in een zuur en groen in een sterke base. Proeven doe je nooit!',b:{stof:'azijn',indicator:'rodekoolsap',meter:true},f:'rodekoolsap in azijn'},
+  {id:'zb-oplossen',t:'3. Een zuur lost op in water',p:'Een zuur is een <b>moleculaire stof</b>. In water splitst het molecuul in een <b>H⁺-ion</b> en een <b>zuurrest-ion</b>. Kijk naar de gele kringetjes.',b:{vat:{hcl:6},deeltjes:true},na:{splits:true},f:'HCl(g) → H⁺(aq) + Cl⁻(aq)'},
+  {id:'zb-geleiden',t:'4. Ionen geleiden stroom',p:'In zoutzuur bewegen de ionen vrij rond. Zet je stroom op twee elektroden, dan bewegen ze naar de plus of de min. Het lampje <b>brandt</b>.',b:{stof:'zoutzuur'},na:{lamp:true},f:'vrije ionen → stroom'},
+  {id:'zb-elektrolyse',t:'5. Elektrolyse: waterstof aan de min',p:'De positieve H⁺-ionen gaan naar de <b>negatieve elektrode</b>. Daar worden twee H⁺ samen één <b>waterstofmolecuul</b>, H₂. Aan de <b>positieve elektrode</b> worden twee Cl⁻-ionen samen één <b>chloormolecuul</b>, Cl₂.',b:{stof:'zoutzuur',deeltjes:true},na:{elektrolyse:true},f:'2 H⁺ → H₂ aan de − · 2 Cl⁻ → Cl₂ aan de +'},
+  {id:'zb-etsen',t:'6. Etsen: zuur tast metaal aan',p:'Een zuur reageert met een <b>onedel metaal</b>, zoals magnesium, zink of ijzer. Er ontstaat waterstofgas. Metaal bewerken met een zuur heet <b>etsen</b>.',b:{stof:'zoutzuur',deeltjes:true},na:{metaal:true},f:'Mg(s) + 2 H⁺(aq) → Mg²⁺(aq) + H₂(g)'},
+  {id:'zb-base',t:'7. Een base neemt H⁺ op',p:'Een <b>base</b> is een deeltje dat H⁺ kan opnemen: <b>OH⁻</b>, <b>O²⁻</b>, <b>CO₃²⁻</b> of <b>NH₃</b>. Natronloog bevat OH⁻; ammonia bevat NH₃ (opgelost ammoniakgas).',b:{stof:'natronloog',deeltjes:true,indicator:'fenolftaleine',meter:true},f:'OH⁻ · O²⁻ · CO₃²⁻ · NH₃'},
+  {id:'zb-neutraal',t:'8. Zuur + base: neutraliseren',p:'Druppel je natronloog bij zoutzuur, dan pakt elke OH⁻ een H⁺. Er ontstaat <b>water</b>. De oplossing wordt minder zuur, en bij precies genoeg base <b>neutraal</b>.',b:{stof:'zoutzuur',deeltjes:true,indicator:'broomthymolblauw',meter:true},na:{mix:'natronloog'},f:'H⁺(aq) + OH⁻(aq) → H₂O(l)'},
+  {id:'zb-andere',t:'9. Andere basen',p:'Ammoniak neemt H⁺ op en wordt <b>NH₄⁺</b>. Carbonaat neemt <b>twee</b> H⁺ op; dan ontstaan water en <b>koolstofdioxide</b>. Zo werkt ontkalken met azijn.',b:{stof:'zoutzuur',deeltjes:true},na:{mix:'soda'},f:'2 H⁺ + CO₃²⁻ → H₂O + CO₂(g)'},
+  {id:'zb-titreren',t:'10. Titreren',p:'Bij een <b>titratie</b> druppel je een base uit een <b>buret</b> bij een zuur in een erlenmeyer, met een indicator. Bij de <b>kleuromslag</b> is al het zuur op. Uit het verbruik reken je de concentratie uit.',b:{titratie:'start',ind:'fenolftaleïne',medium:'zuur'},na:{titratie:'klaar'},f:'verbruik × mg per mL'},
 ];
 /* Uitleg op niveau 3TL: zonder ionen en formules */
 const WALK3=[
-  {t:'1. De pH-schaal',p:'De <b>pH</b> zegt hoe zuur of basisch een oplossing is. De schaal loopt van 0 tot 14. Onder 7 is <b>zuur</b>, 7 is <b>neutraal</b> en boven 7 is <b>basisch</b>.',b:{stof:'azijn',meter:true,indicator:'universeel'},f:'0 zeer zuur · 7 neutraal · 14 zeer basisch'},
-  {t:'2. Indicatoren',p:'Een <b>indicator</b> verandert van kleur in een zure of basische oplossing. Rodekoolsap is rood in azijn. Blauw lakmoespapier wordt rood in een zuur; rood lakmoespapier wordt blauw in een base.',b:{stof:'azijn',indicator:'rodekoolsap',meter:true},f:'rodekoolsap in azijn: rood'},
-  {t:'3. Zure oplossingen',p:'Azijn, maagsap, vruchtensap en prikwater zijn zuur. Zure oplossingen zijn <b>etsend</b>: ze tasten metalen aan. Ze tasten ook <b>kalk</b> aan. Daarom ontkalk je met een zuur middel.',b:{stof:'antikalk',meter:true,indicator:'lakmoes-blauw'},f:'zuur: etsend, tast kalk aan'},
-  {t:'4. Basische oplossingen',p:'Zeepsop, ammonia, soda en gootsteenontstopper zijn basisch. Basische oplossingen voelen <b>zeepachtig</b> aan, werken <b>ontvettend</b> en zijn irriterend voor je huid.',b:{stof:'allesreiniger',meter:true,indicator:'fenolftaleine'},f:'basisch: zeepachtig, ontvettend'},
-  {t:'5. Veilig: bijtend en niet mengen',p:'Op agressieve middelen staat het symbool <b>corrosief</b> (bijtend). <b>Meng</b> schoonmaakmiddelen nooit: chloorbleekmiddel en een zuur geven giftig <b>chloorgas</b>.',b:{stof:'chloorbleek',meter:true},f:'chloorbleekmiddel + zuur → giftig chloorgas'},
-  {t:'6. Concentratie en pH',p:'Hoe agressief een oplossing is, hangt af van het opgeloste zuur of de base én van de <b>concentratie</b>. Verdun je met water, dan daalt de concentratie. De pH komt dan dichter bij 7.',b:{stof:'zoutzuur',meter:true},na:{verdun:true},f:'verdunnen → pH dichter bij 7'},
-  {t:'7. Zuur + base: neutraliseren',p:'Een zuur en een base reageren met elkaar: een <b>zuur-basereactie</b>. Voeg je precies genoeg base toe, dan wordt de oplossing <b>neutraal</b>. Eén druppel te veel base: fenolftaleïne kleurt roze.',b:{stof:'zoutzuur',indicator:'fenolftaleine',meter:true},na:{mix:'natronloog'},f:'zoutzuur + natronloog → keukenzoutoplossing'},
-  {t:'8. Ontkalken',p:'Kalk is een base. Azijn reageert met kalkaanslag. De kalk verdwijnt en er ontstaan belletjes <b>koolstofdioxide</b>. De producten lossen op en spoelen weg.',b:{toepassing:'ontkalken'},na:{toepassingKlaar:true},f:'azijn + kalk → heldere oplossing + koolstofdioxide'},
-  {t:'9. Titreren',p:'Met een <b>titratie</b> bepaal je de concentratie. Je druppelt een base uit een buret bij een zuur met een indicator. Bij de <b>kleuromslag</b> stop je: dat is het eindpunt.',b:{titratie:'start',ind:'fenolftaleïne',medium:'zuur'},na:{titratie:'klaar'},f:'verbruik × mg per mL'},
+  {id:'z3-ph',t:'1. De pH-schaal',p:'De <b>pH</b> zegt hoe zuur of basisch een oplossing is. De schaal loopt van 0 tot 14. Onder 7 is <b>zuur</b>, 7 is <b>neutraal</b> en boven 7 is <b>basisch</b>.',b:{stof:'azijn',meter:true,indicator:'universeel'},f:'0 zeer zuur · 7 neutraal · 14 zeer basisch'},
+  {id:'z3-indicatoren',t:'2. Indicatoren',p:'Een <b>indicator</b> verandert van kleur in een zure of basische oplossing. Rodekoolsap is rood in azijn. Blauw lakmoespapier wordt rood in een zuur; rood lakmoespapier wordt blauw in een base.',b:{stof:'azijn',indicator:'rodekoolsap',meter:true},f:'rodekoolsap in azijn: rood'},
+  {id:'z3-zuur',t:'3. Zure oplossingen',p:'Azijn, maagsap, vruchtensap en prikwater zijn zuur. Zure oplossingen zijn <b>etsend</b>: ze tasten metalen aan. Ze tasten ook <b>kalk</b> aan. Daarom ontkalk je met een zuur middel.',b:{stof:'antikalk',meter:true,indicator:'lakmoes-blauw'},f:'zuur: etsend, tast kalk aan'},
+  {id:'z3-basisch',t:'4. Basische oplossingen',p:'Zeepsop, ammonia, soda en gootsteenontstopper zijn basisch. Basische oplossingen voelen <b>zeepachtig</b> aan, werken <b>ontvettend</b> en zijn irriterend voor je huid.',b:{stof:'allesreiniger',meter:true,indicator:'fenolftaleine'},f:'basisch: zeepachtig, ontvettend'},
+  {id:'z3-veilig',t:'5. Veilig: bijtend en niet mengen',p:'Op agressieve middelen staat het symbool <b>corrosief</b> (bijtend). <b>Meng</b> schoonmaakmiddelen nooit: chloorbleekmiddel en een zuur geven giftig <b>chloorgas</b>.',b:{stof:'chloorbleek',meter:true},f:'chloorbleekmiddel + zuur → giftig chloorgas'},
+  {id:'z3-verdunnen',t:'6. Concentratie en pH',p:'Hoe agressief een oplossing is, hangt af van het opgeloste zuur of de base én van de <b>concentratie</b>. Verdun je met water, dan daalt de concentratie. De pH komt dan dichter bij 7.',b:{stof:'zoutzuur',meter:true},na:{verdun:true},f:'verdunnen → pH dichter bij 7'},
+  {id:'z3-neutraal',t:'7. Zuur + base: neutraliseren',p:'Een zuur en een base reageren met elkaar: een <b>zuur-basereactie</b>. Voeg je precies genoeg base toe, dan wordt de oplossing <b>neutraal</b>. Eén druppel te veel base: fenolftaleïne kleurt roze.',b:{stof:'zoutzuur',indicator:'fenolftaleine',meter:true},na:{mix:'natronloog'},f:'zoutzuur + natronloog → keukenzoutoplossing'},
+  {id:'z3-ontkalken',t:'8. Ontkalken',p:'Kalk is een base. Azijn reageert met kalkaanslag. De kalk verdwijnt en er ontstaan belletjes <b>koolstofdioxide</b>. De producten lossen op en spoelen weg.',b:{toepassing:'ontkalken'},na:{toepassingKlaar:true},f:'azijn + kalk → heldere oplossing + koolstofdioxide'},
+  {id:'z3-titreren',t:'9. Titreren',p:'Met een <b>titratie</b> bepaal je de concentratie. Je druppelt een base uit een buret bij een zuur met een indicator. Bij de <b>kleuromslag</b> stop je: dat is het eindpunt.',b:{titratie:'start',ind:'fenolftaleïne',medium:'zuur'},na:{titratie:'klaar'},f:'verbruik × mg per mL'},
 ];
 const WL=()=>NIV==='3tl'?WALK3:WALK;
 const NIETMENGEN=`<svg class="nietmengen" viewBox="0 0 120 80" role="img" aria-label="Symbool niet mengen: twee flessen met een rode cirkel en streep ertussen"><g fill="#fff" stroke="#1d211c" stroke-width="2.5"><path d="M14 30h18v40H14zM19 20h8v10h-8z"/><path d="M88 30h18v40H88zM93 20h8v10h-8z"/></g><circle cx="60" cy="48" r="17" fill="#fff" stroke="#b3261e" stroke-width="5"/><path d="M48 60l24-24" stroke="#b3261e" stroke-width="5"/><path d="M53 48h14M60 41v14" stroke="#1d211c" stroke-width="3"/></svg>`;
@@ -512,8 +514,8 @@ function uitleg3(){const S=K.ALLE;const rij=soort=>S.filter(s=>s.soort===soort).
   <section class="card uitleg"><h2>Titreren</h2><ol>${K.TITRATIESTAPPEN.map(s=>`<li>${esc(s)}</li>`).join('')}</ol>
     <h3>Rekenen met een verhoudingstabel</h3><table><thead><tr><th></th><th>buretvloeistof</th><th>stof in de erlenmeyer</th></tr></thead><tbody><tr><td>gegeven</td><td>1 mL</td><td>55 mg</td></tr><tr><td>gevraagd</td><td>18,0 mL</td><td>18,0 × 55 = 990 mg</td></tr></tbody></table>
     <p class="small">Daarna kun je de concentratie uitrekenen: mg : mL. 1 mg per mL = 1 g per L. Zelf titreren? Probeer het onderdeel <a href="../titreerlab.html">Titreren</a>. Rekenen met g/L oefen je bij <a href="../meetlab.html?onderdeel=cn">Meten en eenheden</a>.</p></section>`;}
-let W=0,speel=null;
-function gaWalk(i,stil){clearTimeout(speel);W=Math.max(0,Math.min(i,WL().length-1));const w=WL()[W];zetBeeld(w.b);caption(w.f,w.t);
+let W=0,speel=null,speelt=false;
+function gaWalk(i,stil){clearTimeout(speel);speelt=false;W=Math.max(0,Math.min(i,WL().length-1));const w=WL()[W];zetBeeld(w.b);caption(w.f,w.t);
   if(w.na){speel=setTimeout(()=>{naStap(w.na);},minderBeweging()?0:900);}if(!stil)renderUitleg();}
 function phBalk(){return `<div class="phbalk" aria-hidden="true">${UNIVERSEEL.map((k,i)=>`<span style="background:${k}">${i}</span>`).join('')}</div>`;}
 function indTabel(){const ids=['rodekoolsap','lakmoes-blauw','lakmoes-rood','fenolftaleine','broomthymolblauw'];
@@ -525,6 +527,7 @@ function renderUitleg(){
   $('#left').innerHTML=`<section class="card walk"><div class="kop"><h2>Stap voor stap</h2>${NIVSEG()}</div>
     <div class="wprog">Stap ${W+1} van ${WALK.length}<span class="wdots">${WALK.map((_,i)=>`<button type="button" aria-label="Stap ${i+1}" class="${i<W?'done':''} ${i===W?'on':''}" data-w="${i}"></button>`).join('')}</span></div>
     <div class="wstep"><h3>${esc(w.t)}</h3><p>${w.p}</p></div>
+    ${UitlegHulp.html(w.id,HULP,{titel:w.t.replace(/^\d+\.\s*/,''),laatste:W===WALK.length-1})}
     <div class="actions"><button type="button" class="btn sec" id="wvor" ${W===0?'disabled':''}>← Vorige</button><button type="button" class="btn" id="wvol" ${W===WALK.length-1?'disabled':''}>Volgende →</button><button type="button" class="btn sec" id="wspeel">▶ Speel alles af</button></div></section>
   ${NIV==='3tl'?uitleg3()+VEILIG_FOTO():`<section class="card uitleg"><h2>De pH-schaal</h2>${phBalk()}<p class="small">Kleuren van universeel indicatorpapier. 0–6 zuur · 7 neutraal · 8–14 basisch.</p>
     <h3>Indicatoren</h3>${indTabel()}</section>
@@ -557,7 +560,8 @@ function renderUitleg(){
   wireNiv();const ga=i=>gaWalk(i);
   $('#wvor').onclick=()=>ga(W-1);$('#wvol').onclick=()=>ga(W+1);
   $('#left').querySelectorAll('[data-w]').forEach(b=>b.onclick=()=>ga(+b.dataset.w));
-  $('#wspeel').onclick=()=>{ga(0);const door=()=>{if(W<WALK.length-1){speel=setTimeout(()=>{ga(W+1);door();},minderBeweging()?2500:5000);}};door();};
+  $('#wspeel').onclick=()=>{ga(0);const door=()=>{if(W<WALK.length-1){speelt=true;speel=setTimeout(()=>{ga(W+1);door();},minderBeweging()?2500:5000);}};door();};
+  UitlegHulp.koppel({gaNaar:id=>{const i=WL().findIndex(s=>s.id===id);if(i>=0)gaWalk(i);}});
   laadVideo();
 }
 async function laadVideo(){
@@ -568,12 +572,14 @@ async function laadVideo(){
       c.textContent='Een bruistablet bevat een zuur (citroenzuur) en een base (natriumwaterstofcarbonaat). In water reageren ze: de belletjes zijn koolstofdioxide. 8× versneld.';fig.append(c);doel.replaceWith(fig);}}
   catch(e){doel.remove();}
 }
+document.addEventListener('click',e=>{if(speelt&&e.target.closest('.uh-knop')){clearTimeout(speel);speelt=false;}});   // wie hulp opent, krijgt niet vanzelf de volgende stap
 document.addEventListener('keydown',e=>{if(TAB!=='uitleg'||e.target.closest('input,select,textarea'))return;
   if(e.key==='ArrowRight'&&W<WALK.length-1)$('#wvol')?.click();if(e.key==='ArrowLeft'&&W>0)$('#wvor')?.click();});
 
 /* ---------- start ---------- */
+{const id=UitlegHulp.hervat(),drie=WALK3.some(s=>s.id===id);if(drie||WALK.some(s=>s.id===id)){if(drie!==(NIV==='3tl'))NIV=drie?'3tl':'4tl';W=WL().findIndex(s=>s.id===id);TAB='uitleg';}}   // terug van een ander lab: verder bij dezelfde stap
 document.querySelectorAll('nav.tabs button').forEach(x=>x.setAttribute('aria-selected',String(x.dataset.tab===TAB)));
-if(TAB==='vrij')startVrij();if(TAB==='uitleg')gaWalk(0,true);
+if(TAB==='vrij')startVrij();if(TAB==='uitleg')gaWalk(W,true);
 render();
 </script>
 <script src="../../terug.js" defer></script>

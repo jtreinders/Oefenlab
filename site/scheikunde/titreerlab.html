@@ -155,7 +155,7 @@ input[type=checkbox]{width:1.15em;height:1.15em;accent-color:var(--vak)}
 }
 </style>
 
-<script src="../gedeeld/animatie-bediening.js" data-animatie-anchor="#right" data-animatie-restart="#vnew"></script><script src="../gedeeld/onderwijsvisie.js" defer></script>
+<script src="../gedeeld/animatie-bediening.js" data-animatie-anchor="#right" data-animatie-restart="#vnew"></script><script src="../gedeeld/uitleghulp.js"></script><script src="../gedeeld/onderwijsvisie.js" defer></script>
 </head>
 <body data-vak="scheikunde">
 <div class="wrap">
@@ -776,11 +776,15 @@ function wireUitlegBoxes(){
    STAP VOOR STAP (geanimeerde uitleg, gedeeld door alle labs)
    ============================================================ */
 const WALK={timer:null,token:0,stop:null};
+/* Hulpknoppen (gedeeld/uitleghulp.js). De teksten staan in een module en komen dus iets later binnen; dan worden ze alsnog getoond. */
+let UITLEGHULP=null;
+import('./titreerlab-uitleghulp.js').then(m=>{ UITLEGHULP=m.HULP; WALK.hulp?.(); }).catch(()=>{});
 function walkHTML(examples,title='Stap voor stap'){
   return `<section class="card walk" id="walk"><div class="walkhead"><h2>${title}</h2>
    ${examples.length>1?`<div class="wex" role="group" aria-label="Kies een voorbeeld">${examples.map((e,i)=>`<button type="button" class="chipbtn" data-ex="${i}" aria-pressed="${i===0}">${e.label}</button>`).join('')}</div>`:''}</div>
    <div class="wprog"><span id="wcount"></span><span class="wdots" id="wdots"></span></div>
    <div class="wstep" id="wstep" aria-live="polite"></div>
+   <div id="whulp"></div>
    <div class="actions"><button class="btn sec" type="button" id="wprev">← Vorige</button><button class="btn" type="button" id="wnext">Volgende →</button><button class="btn sec" type="button" id="wplay">▶ Speel alles af</button></div></section>`;
 }
 function wireWalk(examples){
@@ -791,8 +795,11 @@ function wireWalk(examples){
     document.getElementById('wdots').innerHTML=st.map((s,j)=>`<button type="button" class="${j<i?'done':j===i?'on':''}" data-j="${j}" aria-label="Stap ${j+1}: ${s.t.replace(/<[^>]+>/g,'')}"></button>`).join('');
     document.querySelectorAll('#wdots button').forEach(b=>b.onclick=()=>{ stop(); go(+b.dataset.j); });
     document.getElementById('wstep').innerHTML=`<h3>${st[i].t}</h3>${st[i].h}`;
+    WALK.hulp();
     document.getElementById('wprev').disabled=i===0; document.getElementById('wnext').disabled=i===st.length-1;
     try{ st[i].go&&st[i].go(WALK.token); }catch(e){ console.warn(e); } };
+  WALK.hulp=()=>{ const st=examples[ex].steps, vak=document.getElementById('whulp'); if(!vak||!UITLEGHULP) return;
+    vak.innerHTML=UitlegHulp.html(st[i].uid,UITLEGHULP,{titel:st[i].t.replace(/^\d+\.\s*/,''),laatste:i===st.length-1}); UitlegHulp.koppel({gaNaar:WALK.naar}); };
   const play=()=>{ const st=examples[ex].steps; if(i>=st.length-1){ stop(); return; }
     WALK.timer=window.OefenlabAnimatie.timeout(()=>{ go(i+1); play(); },(st[i].dur||5)*1000); };
   document.getElementById('wprev').onclick=()=>{ stop(); go(i-1); };
@@ -801,8 +808,12 @@ function wireWalk(examples){
   document.querySelectorAll('#walk [data-ex]').forEach(b=>b.onclick=()=>{ stop(); ex=+b.dataset.ex; document.querySelectorAll('#walk [data-ex]').forEach(x=>x.setAttribute('aria-pressed',x===b)); go(0); });
   WALK.stop=()=>{ stop(); WALK.token++; };
   OefenlabAnimatie.walkRestart=()=>{stop();go(0);};
+  /* het afspelen stopt als de leerling hulp opent; naar() springt naar een vaste stap-ID */
+  WALK.wacht=()=>{ if(WALK.timer){ if(OefenlabAnimatie.paused) OefenlabAnimatie.pause(false); stop(); } };
+  WALK.naar=uid=>{ const x=examples.findIndex(e=>e.steps.some(s=>s.uid===uid)); if(x<0) return; stop(); ex=x; go(examples[x].steps.findIndex(s=>s.uid===uid)); };
   go(0);
 }
+document.addEventListener('click',e=>{ if(e.target.closest('.uh-knop')) WALK.wacht?.(); });
 /* voer een reeks acties na elkaar uit, maar stop als de leerling een andere stap kiest */
 function walkSeq(tok,list,dt){ list.forEach((fn,k)=>window.OefenlabAnimatie.timeout(()=>{ if(tok===WALK.token) fn(); },(typeof reduced!=='undefined'&&reduced)?0:k*dt)); }
 
@@ -1054,20 +1065,20 @@ function pulseZoom(){ const z=$('#zoomwrap'); if(!z) return; z.classList.remove(
 function TL_WALK(){
   const ve=vEnd(), eind=0.50+ve, n=0.1*ve, c=n/10;
   return [{label:'Zo titreer je',steps:[
-    {t:'1. Pipetteer het zuur',h:'<p>Met een pipet doe je precies <b>10,00 mL zoutzuur</b> in de erlenmeyer. Doe er ongeveer 20 mL water bij. Dat water verandert de hoeveelheid H⁺ niet.</p>',
+    {uid:'ti-pipet',t:'1. Pipetteer het zuur',h:'<p>Met een pipet doe je precies <b>10,00 mL zoutzuur</b> in de erlenmeyer. Doe er ongeveer 20 mL water bij. Dat water verandert de hoeveelheid H⁺ niet.</p>',
      go:tok=>{ tWalkState({vA:0,ind:null}); let v=0; const iv=window.OefenlabAnimatie.interval(()=>{ if(tok!==WALK.token||!T){ window.OefenlabAnimatie.clear(iv); return; } v=Math.min(10,v+0.5); T.vA=v; drawApp(); if(v>=10){ window.OefenlabAnimatie.clear(iv); $('#flaskLbl').textContent='10,00 mL zoutzuur'; initFlaskBox(); } },reduced?1:60); }},
-    {t:'2. Doe er een paar druppels indicator bij',h:'<p>Hier: <b>broomthymolblauw</b>. In zuur is die <b>geel</b>. Het omslagtraject (pH 6,0–7,6) ligt in de sprong rond het equivalentiepunt.</p>',
+    {uid:'ti-indicator',t:'2. Doe er een paar druppels indicator bij',h:'<p>Hier: <b>broomthymolblauw</b>. In zuur is die <b>geel</b>. Het omslagtraject (pH 6,0–7,6) ligt in de sprong rond het equivalentiepunt.</p>',
      go:()=>{ tWalkState({}); drawCurve(); }},
-    {t:'3. Lees de beginstand af',h:'<p>De buret is gevuld met natronloog (0,100 mol/L). Lees af bij de <b>onderkant van de meniscus</b>, in twee decimalen:</p><p class="wbig">0,50 mL</p>',
+    {uid:'ti-beginstand',t:'3. Lees de beginstand af',h:'<p>De buret is gevuld met natronloog (0,100 mol/L). Lees af bij de <b>onderkant van de meniscus</b>, in twee decimalen:</p><p class="wbig">0,50 mL</p>',
      go:()=>{ tWalkState({}); drawCurve(); pulseZoom(); }},
-    {t:'4. Titreer eerst vlot',h:'<p>Draai de kraan open. Je verwacht ongeveer 10 mL nodig te hebben. Laat eerst ongeveer <b>9 mL</b> snel lopen en zwenk de erlenmeyer.</p><p>Elke OH⁻ pakt een H⁺: er ontstaat water. Kijk naar de deeltjes onder de buret.</p>',dur:7,
+    {uid:'ti-vlot',t:'4. Titreer eerst vlot',h:'<p>Draai de kraan open. Je verwacht ongeveer 10 mL nodig te hebben. Laat eerst ongeveer <b>9 mL</b> snel lopen en zwenk de erlenmeyer.</p><p>Elke OH⁻ pakt een H⁺: er ontstaat water. Kijk naar de deeltjes onder de buret.</p>',dur:7,
      go:tok=>{ tWalkState({locked:false}); T.flow=true; const iv=window.OefenlabAnimatie.interval(()=>{ if(tok!==WALK.token||!T){ window.OefenlabAnimatie.clear(iv); if(T) T.flow=false; return; } drawCurve(); if(T.vB>=9){ T.flow=false; T.locked=true; window.OefenlabAnimatie.clear(iv); } },100); if(reduced){ T.flow=false; T.vB=9; T.locked=true; drawApp(); drawCurve(); } }},
-    {t:'5. De laatste milliliter: druppel voor druppel',h:'<p>Nu één druppel tegelijk, en zwenken na elke druppel. Waar de druppel valt, kleurt de oplossing even blauw. Die kleur verdwijnt steeds langzamer: je bent dicht bij het eindpunt.</p>',dur:13,
+    {uid:'ti-druppel',t:'5. De laatste milliliter: druppel voor druppel',h:'<p>Nu één druppel tegelijk, en zwenken na elke druppel. Waar de druppel valt, kleurt de oplossing even blauw. Die kleur verdwijnt steeds langzamer: je bent dicht bij het eindpunt.</p>',dur:13,
      go:tok=>{ tWalkState({locked:false}); T.vB=9; T.log.push([9,pHof(T,9)]); drawApp(); drawCurve();
        const iv=window.OefenlabAnimatie.interval(()=>{ if(tok!==WALK.token||!T){ window.OefenlabAnimatie.clear(iv); return; } if(pHof(T,T.vB)>=BLAUW){ window.OefenlabAnimatie.clear(iv); T.locked=true; return; } addVolume(0.05); drawCurve(); },reduced?5:550); }},
-    {t:'6. Eindpunt: de kleur blijft',h:'<p>Na één druppel blijft de oplossing <b>blauw</b>, ook na zwenken. Stop! Dit is het waarneembare eindpunt. In de grafiek zie je dat het dicht bij het equivalentiepunt ligt, maar er niet precies mee hoeft samen te vallen.</p>',
+    {uid:'ti-eindpunt',t:'6. Eindpunt: de kleur blijft',h:'<p>Na één druppel blijft de oplossing <b>blauw</b>, ook na zwenken. Stop! Dit is het waarneembare eindpunt. In de grafiek zie je dat het dicht bij het equivalentiepunt ligt, maar er niet precies mee hoeft samen te vallen.</p>',
      go:()=>{ tWalkState({}); T.vB=ve; T.observedEnd=ve; drawApp(); drawCurve(); }},
-    {t:'7. Lees de eindstand af en reken',h:`<p>Eindstand: <b>${nl(eind)} mL</b>. Verbruik = ${nl(eind)} − 0,50 = <b>${nl(ve)} mL</b>.</p>
+    {uid:'ti-reken',t:'7. Lees de eindstand af en reken',h:`<p>Eindstand: <b>${nl(eind)} mL</b>. Verbruik = ${nl(eind)} − 0,50 = <b>${nl(ve)} mL</b>.</p>
       <p>mmol OH⁻ = 0,100 × ${nl(ve)} = ${nl(n,3)} mmol = mmol H⁺</p><p>concentratie zoutzuur = ${nl(n,3)} / 10,00 = <b>${nl(c,4)} mol/L</b></p>`,dur:7,
      go:()=>{ tWalkState({}); T.vB=ve; T.observedEnd=ve; drawApp(); drawCurve(); pulseZoom(); }},
   ]}];
@@ -1081,7 +1092,8 @@ function setTab(t){ WALK.stop&&WALK.stop(); tab=t; document.querySelectorAll('na
   ({oefen:renderOefen,vrij:renderVrij,uitleg:renderUitleg})[t](); window.scrollTo({top:0}); }
 document.querySelectorAll('nav.tabs button').forEach(b=>b.onclick=()=>setTab(b.dataset.tab));
 $('#meterToggle').onchange=e=>{ METER.docent=e.target.checked; drawApp(); };
-setTab(TABS[new URLSearchParams(location.search).get('tab')]||'vrij');
+const terugBij=UitlegHulp.hervat();   // terug van een ander lab: verder bij dezelfde stap
+setTab(terugBij?'uitleg':TABS[new URLSearchParams(location.search).get('tab')]||'vrij'); if(terugBij) WALK.naar(terugBij);
 OefenlabAnimatie.restart=()=>{if(tab==='uitleg'){OefenlabAnimatie.walkRestart?.();}else if(tab==='oefen'){ if(OEF==='t1') $('#r3').click(); else if(OEF==='t2'&&S2.ind) $('#ru4').click(); }else if(document.querySelector('#vnew'))document.querySelector('#vnew').click();else if(T){T.vB=0;T.log=[];T.dropSerial=0;T.dropRemainder=0;T.flow=false;drawApp();}};
 window.TL={scene:()=>({level:level(),volume:T.vA+WATER+T.vB,color:$('#flaskLiq')?.getAttribute('fill'),serial:T.dropSerial||0,identity:T}),getIndicatorPH:()=>lookPH,setTab,OEF:()=>OEF,IND,colorAt,pHof,veq,T:()=>T,R:()=>R,regels,zichtbaar,indAdvice,PROGT:()=>PROGT,S1:()=>S1,S2:()=>S2,addVolume,level};
 
