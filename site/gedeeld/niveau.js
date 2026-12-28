@@ -10,6 +10,7 @@
      Niveau.regel(LIJST, NIV);                    // zet of ververst de regel "Extra op havo/vwo: …" onder de kop
      Niveau.label(LIJST, NIV, id => boolean);     // label bij een stap of oefening; de functie zegt of hij op dat niveau voorkomt
      Niveau.paginas(LIJST, 'vmbo');               // niveaus op een eigen pagina: {id: 'havo', naam: 'havo', pagina: 'vwo.html?niveau=havo'}
+     Niveau.moeilijkheid(TAB === 'oefen');        // alleen de vragen verschillen: de keuze heet Moeilijkheid en staat alleen bij Oefenen
    Een samengevoegd niveau houdt zijn oude ids in `ook`, zodat links en voortgang blijven werken: {id: 'havo', naam: 'havo/vwo', ook: ['vwo']}.
    Het naamveld bepaalt bij welk schooltype een niveau hoort; met `soort: ['gt']` geef je dat zelf op. */
 (function () {
@@ -76,5 +77,16 @@
     const n = lijst.find(x => x.pagina && past(x));
     if (n) location.replace(n.pagina);
   }
-  window.Niveau = {start, bewaar, regel, label, paginas, soorten, gekozen};
+  /* Verschillen alleen de vragen, dan hoort de keuze niet in de kop. Roep dit aan bij elke wissel van tabblad. */
+  function moeilijkheid(bijOefenen) {
+    const wrap = document.querySelector('#niv')?.closest('.nivwrap'), kop = document.querySelector('header.top');
+    if (!wrap) return;
+    if (kop?.contains(wrap)) {
+      kop.after(wrap); wrap.classList.add('moeilijk');
+      wrap.querySelector('span').textContent = 'moeilijkheid van de vragen';
+      wrap.querySelector('#niv').setAttribute('aria-label', 'Moeilijkheid van de vragen');
+    }
+    wrap.hidden = !bijOefenen;
+  }
+  window.Niveau = {start, bewaar, regel, label, paginas, moeilijkheid, soorten, gekozen};
 })();

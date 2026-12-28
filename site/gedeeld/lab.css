@@ -47,6 +47,7 @@ nav.tabs button[aria-selected="true"]{background:var(--vak);border-color:var(--v
 .leren-link:hover{border-color:var(--vak)}
 .nivwrap{display:flex;align-items:center;gap:8px;font-size:.85rem;font-weight:700;color:var(--muted)}
 .nivwrap[hidden]{display:none}
+.nivwrap.moeilijk{margin:0 0 14px}
 /* Eén regel onder de kop: wat er op dit niveau bij komt; en het label bij een stap of oefening (gedeeld/niveau.js) */
 .nivextra{margin:0 0 14px;padding:8px 14px;border-left:4px solid var(--vak);background:var(--vak-soft);border-radius:6px;font-size:.95rem;max-width:none}
 .nivextra[hidden]{display:none}

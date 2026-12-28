@@ -33,6 +33,7 @@ dl.begrippen dd{margin:0}
 @media (max-width:520px){dl.begrippen{grid-template-columns:1fr}dl.begrippen dd{margin-bottom:6px}}
 </style>
 <script src="../../gedeeld/onderwijsvisie.js" defer></script>
+<script src="../../gedeeld/niveau.js"></script>
 </head>
 <body data-vak="maatschappijleer">
 <div class="wrap">
@@ -131,15 +132,16 @@ const WETTEN=[
 ];
 
 /* ---------- niveau en tabbladen ---------- */
-let NIV=lees('niveau','vmbo')==='havo'?'havo':'vmbo';
+const NIVEAUS=[{id:'vmbo',naam:'vmbo'},{id:'havo',naam:'havo/vwo'}];
+let NIV=Niveau.start(NIVEAUS,lees('niveau',null));
 const zetNiv=n=>{NIV=n;bewaar('niveau',n);document.querySelectorAll('#niv button').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.n===n)));};
 zetNiv(NIV);
-document.querySelectorAll('#niv button').forEach(b=>b.onclick=()=>{if(TAB==='oefen'&&OEF.bezig())return;zetNiv(b.dataset.n);render();});
+document.querySelectorAll('#niv button').forEach(b=>b.onclick=()=>{if(TAB==='oefen'&&OEF.bezig())return;Niveau.bewaar(NIVEAUS,b.dataset.n);zetNiv(b.dataset.n);render();});
 let TAB='vrij';const qp=new URLSearchParams(location.search).get('tab');if(['oefen','vrij','uitleg'].includes(qp))TAB=qp;
 function kiesTab(t){TAB=t;clearTimeout(speel);speel=null;document.querySelectorAll('nav.tabs button').forEach(x=>x.setAttribute('aria-selected',String(x.dataset.tab===t)));render();}
 document.querySelectorAll('nav.tabs button').forEach(b=>{b.onclick=()=>kiesTab(b.dataset.tab);
   b.onkeydown=e=>{const t=['vrij','uitleg','oefen'],i=t.indexOf(b.dataset.tab);if(e.key==='ArrowRight'||e.key==='ArrowLeft'){e.preventDefault();const n=t[(i+(e.key==='ArrowRight'?1:2))%3];kiesTab(n);document.querySelector(`nav.tabs [data-tab="${n}"]`).focus();}};});
-function render(){document.body.classList.remove('vraag-actief');$('#score').hidden=true;document.querySelectorAll('#niv button').forEach(b=>b.disabled=TAB==='oefen'&&OEF.bezig());({oefen:()=>OEF.render(),vrij:renderVrij,uitleg:renderUitleg})[TAB]();}
+function render(){Niveau.moeilijkheid(TAB==='oefen');document.body.classList.remove('vraag-actief');$('#score').hidden=true;document.querySelectorAll('#niv button').forEach(b=>b.disabled=TAB==='oefen'&&OEF.bezig());({oefen:()=>OEF.render(),vrij:renderVrij,uitleg:renderUitleg})[TAB]();}
 
 /* ---------- het beeld: de route ---------- */
 function route(nu=-1,{klaar=-1,terug=false,gestopt=-1}={}){
@@ -286,7 +288,7 @@ function renderUitleg(){
     ${UitlegHulp.html(st.id,HULP,{titel:st.naam,laatste:W===STAPPEN.length-1})}
     <div class="actions"><button type="button" class="btn sec" id="wvor" ${W===0?'disabled':''}>← Vorige</button><button type="button" class="btn" id="wvol" ${W===STAPPEN.length-1?'disabled':''}>Volgende →</button><button type="button" class="btn sec" id="wspeel">${speel?'Pauzeren':'▶ Speel alles af'}</button></div></section>
   <section class="card"><h2>Tweede en Eerste Kamer</h2><div class="decide"><div class="a"><b>Tweede Kamer</b><br>150 leden, gekozen door de kiezers.<br>Mag een wetsvoorstel veranderen (amendement).<br>Mag zelf wetten voorstellen (initiatief).</div><div class="b"><b>Eerste Kamer</b><br>75 leden, gekozen door de leden van Provinciale Staten en de kiescolleges.<br>Kan het wetsvoorstel niet zelf wijzigen: alleen aannemen of verwerpen.</div></div><details><summary style="min-height:44px;padding:8px 0">Zelfcheck: een Kamerlid wil een bedrag in een wetsvoorstel veranderen. In welke Kamer kan dat rechtstreeks?</summary><p>In de <b>Tweede Kamer</b>, met een amendement. De Eerste Kamer kan vragen om een wijziging (novelle), maar die wijziging moet eerst langs de Tweede Kamer.</p></details></section>
-  <section class="card"><h2>Begrippen</h2><dl class="begrippen">${BEGRIPPEN.filter(b=>!b.havo||NIV==='havo').map(b=>`<dt>${esc(b.b)}</dt><dd>${esc(b.d)}</dd>`).join('')}</dl></section>`;
+  <section class="card"><h2>Begrippen</h2><dl class="begrippen">${BEGRIPPEN.map(b=>`<dt>${esc(b.b)}${b.havo?' <span class="nivlabel">havo/vwo</span>':''}</dt><dd>${esc(b.d)}</dd>`).join('')}</dl></section>`;
   route(W,{klaar:W-1,terug:W===6});stembalk(null);caption(`Stap ${W+1}: ${st.naam}`,st.wie);
   const ga=i=>{W=Math.max(0,Math.min(STAPPEN.length-1,i));renderUitleg();};
   UitlegHulp.koppel({gaNaar:id=>ga(STAPPEN.findIndex(x=>x.id===id))});
