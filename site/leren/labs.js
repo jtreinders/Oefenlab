@@ -221,6 +221,8 @@ window.LEREN_LABS = [
     banken: [{ bank: 'trillingen', ld: ['aflezen', 'kracht', 'veer', 'resonantie', 'slinger', 'fase', 'energie'] }] },
   { id: 'golven', titel: 'Golven', vak: 'natuurkunde', bestand: '../natuurkunde/golven/index.html', oefen: 'tab',
     banken: [{ bank: 'golven', ld: ['lopend', 'deeltjes', 'snaar', 'buis', 'fase', 'interferentie', 'tralie', 'doppler'] }] },
+  { id: 'elektrische-velden', titel: 'Elektrische velden', vak: 'natuurkunde', bestand: '../natuurkunde/elektrische-velden/index.html', oefen: 'tab',
+    banken: [{ bank: 'elektrische-velden', ld: ['lading', 'influentie', 'kracht', 'coulomb', 'veld', 'platen', 'versnellen'] }] },
   { id: 'energiebanden', titel: 'Energiebanden en halfgeleiders', vak: 'natuurkunde', bestand: '../natuurkunde/energiebanden/index.html', oefen: 'tab',
     banken: [{ bank: 'energiebanden', ld: ['tellen', 'banden', 'soort', 'ntcldr', 'pn', 'zonnecel'] }] },
   { id: 'kern-deeltjesprocessen', titel: 'Kern- en deeltjesprocessen', vak: 'natuurkunde', bestand: '../natuurkunde/kern-deeltjesprocessen/index.html', oefen: 'tab',
