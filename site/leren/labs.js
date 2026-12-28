@@ -289,7 +289,7 @@ window.LEREN_LABS = [
     banken: [{ bank: 'schakelingen', ld: ['schakelaars', 'meten', 'verdeling', 'rekenen'] }] },
 
   { id: 'geluidlab', titel: 'Geluid', vak: 'natuurkunde', bestand: '../natuurkunde/geluidlab.html', oefen: 'tab',
-    banken: [{ bank: 'geluid', ld: ['trilling', 'frequentie', 'amplitude', 'klankkleur', 'trillingstijd', 'golflengte', 'gehoor', 'oor', 'snelheid', 'oscilloscoop', 'decibel', 'schade'] }] },
+    banken: [{ bank: 'geluid', ld: ['trilling', 'frequentie', 'amplitude', 'klankkleur', 'trillingstijd', 'golflengte', 'gehoor', 'oor', 'snelheid', 'oscilloscoop', 'decibel', 'schade', 'antigeluid'] }] },
 
   { id: 'gaslab', titel: 'Gassen en druk', vak: 'natuurkunde', bestand: '../natuurkunde/gaslab.html', oefen: 'tab',
     banken: [{ bank: 'gassen', ld: ['deeltjes', 'wetten', 'algemeen'] }] },
