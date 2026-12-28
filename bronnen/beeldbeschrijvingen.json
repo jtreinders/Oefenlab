@@ -233,5 +233,10 @@
     "Een tabel met kansen en een staafdiagram met de verwachtingswaarde",
     "Een klokvorm met 68 en 95 procent rond het gemiddelde",
     "Een Poissonverdeling met één staaf gekleurd"
+  ],
+  "wiskunde/integreren.html": [
+    "Een grafiek met smalle stroken eronder die samen de oppervlakte benaderen; met een schuif kies je het aantal stroken.",
+    "De oppervlakte onder een grafiek groeit mee met x, en daarnaast ontstaat de grafiek van de primitieve.",
+    "Een gebied onder een grafiek draait om de x-as en vormt een ruimtelijk lichaam van dunne schijven."
   ]
 }

@@ -32,7 +32,7 @@ def loop(page,base,breedte):
             if stof=='h2cit':foto('vrij-'+modus)
     page.locator('[data-modus=proton]').click();page.locator('#animPlay').click();page.wait_for_timeout(900);page.locator('#animPlay').click()
     stil=page.locator('#beeld').inner_html();page.wait_for_timeout(200);assert page.locator('#beeld').inner_html()==stil
-    page.locator('#animPlay').click();expect(page.locator('#animPlay')).to_have_text('▶ Speel af',timeout=8000)
+    page.locator('#animPlay').click();expect(page.locator('#animPlay')).to_have_text('Opnieuw afspelen',timeout=8000)
     tab=page.get_by_role('tab',name='Vrij proberen',exact=True);tab.focus();page.keyboard.press('ArrowRight')
     expect(page.locator('#walk')).to_be_visible()
     for i in range(6):foto(f'uitleg-{i+1}');page.locator('#walkVolgende').click();assert past()

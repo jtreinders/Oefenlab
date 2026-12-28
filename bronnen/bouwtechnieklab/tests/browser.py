@@ -158,7 +158,7 @@ def mobiel(browser, breedte):
     page.keyboard.press("ArrowRight")
     expect(page.locator("#tab-uitleg")).to_be_focused()
     expect(page.locator("#tab-uitleg")).to_have_attribute("aria-selected", "true")
-    expect(page.get_by_role("button", name="Speel alles af")).to_be_hidden()
+    expect(page.get_by_role("button", name="Alle uitleg afspelen")).to_be_hidden()
     page.close()
 
 

@@ -8128,6 +8128,27 @@
     "bewijsbestanden": []
   },
   {
+    "id": "afspeelknop-alle-uitleg-20261228",
+    "publicatiedatum": null,
+    "titel": "Uitleg afspelen werkt in elk lab hetzelfde",
+    "omschrijving": "Heeft een uitleg meer stappen? Dan staat boven de uitleg de knop Alle uitleg afspelen. Een onderdeel kies je met een menu met pijlen. Is een animatie klaar, dan wordt de afspeelknop een herhaalknop.",
+    "vak": null,
+    "lab": null,
+    "onderdeel": "Alle labs",
+    "url": null,
+    "type": "verbeterd",
+    "prs": [
+      2728
+    ],
+    "status": "concept",
+    "publicatiebewijs": null,
+    "bewijsbestanden": [
+      "gedeeld/afspeelknop.js",
+      "gedeeld/uitlegbalk.js",
+      "terug.js"
+    ]
+  },
+  {
     "id": "stoomketel-leesbare-meting",
     "publicatiedatum": "2026-12-18",
     "titel": "Lees druk en temperatuur af bij de stoomketel",
@@ -15996,6 +16017,26 @@
     "publicatiebewijs": null,
     "bewijsbestanden": [
       "wiskunde/kansverdelingen.html",
+      "onderdelen.js"
+    ]
+  },
+  {
+    "id": "integreren-nieuw",
+    "publicatiedatum": null,
+    "titel": "Nieuw: Integreren",
+    "omschrijving": "Nieuw bij wiskunde voor vwo bovenbouw: Integreren. Je ziet hoe een oppervlakte uit stroken ontstaat, oefent met primitieven en rekent met oppervlakten, inhouden en gemiddelden. Er is ook een oefentoets.",
+    "vak": "wiskunde",
+    "lab": "wiskunde/integreren.html",
+    "onderdeel": null,
+    "url": null,
+    "type": "nieuw",
+    "prs": [
+      2715
+    ],
+    "status": "concept",
+    "publicatiebewijs": null,
+    "bewijsbestanden": [
+      "wiskunde/integreren.html",
       "onderdelen.js"
     ]
   }

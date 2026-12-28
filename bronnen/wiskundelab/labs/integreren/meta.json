@@ -1,0 +1,11 @@
+{
+ "titel": "Integreren",
+ "paginatitel": "Integreren – primitieve, oppervlakte en inhoud",
+ "ondertitel": "van primitieve naar oppervlakte en inhoud",
+ "beschrijving": "Reken met primitieven, bereken de oppervlakte onder en tussen grafieken en de inhoud van een omwentelingslichaam, en benader met trapezium en Simpson.",
+ "beeldnaam": "De grafiek met het gebied",
+ "scripts": [
+  "uitlegbeeld.js",
+  "uitlegrooster.js"
+ ]
+}

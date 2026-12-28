@@ -1146,7 +1146,7 @@ function wireWalk(examples){
     document.querySelectorAll('#wdots button').forEach(b=>b.onclick=()=>{ stop(); go(+b.dataset.j); });
     const viewer=document.querySelector('.viewer-card');
     if(viewer){let note=document.getElementById('walkSceneNote');if(!note){note=document.createElement('div');note.id='walkSceneNote';note.className='ol-uitleg-notitie';viewer.prepend(note);}note.hidden=false;note.innerHTML='<b>'+st[i].t+'</b>';}
-    const stepBox=document.getElementById('wstep');const drawStep=()=>{stepBox.innerHTML=`<h3>${st[i].t}</h3>${st[i].h}`;};
+    const stepBox=document.getElementById('wstep');const drawStep=()=>{stepBox.innerHTML=`<h3>${st[i].t}</h3>${st[i].h}`; stepBox.dataset.duur=st[i].dur||'';};
     if(window.OefenlabUitleg)OefenlabUitleg.wissel(stepBox,drawStep,ex+'/'+i);else drawStep();
     document.getElementById('whulp').innerHTML=UitlegHulp.html(st[i].uid,HULP,{titel:st[i].t.replace(/<[^>]+>/g,''),laatste:i===st.length-1&&!examples[ex].custom});
     UitlegHulp.koppel({gaNaar:WALK.naar});

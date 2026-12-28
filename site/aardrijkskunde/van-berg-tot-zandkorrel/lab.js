@@ -218,7 +218,7 @@ function renderUitleg() {
   $('#wvor').onclick = () => { stop(); ga(W - 1); ($('#wvor:not(:disabled)') || $('#wvol')).focus(); };
   $('#wvol').onclick = () => { stop(); ga(W + 1); ($('#wvol:not(:disabled)') || $('#wvor')).focus(); };
   $$('[data-w]').forEach(b => b.onclick = () => { stop(); ga(+b.dataset.w); });
-  if (w.clip) $('#wclip').onclick = () => { stop(); $('#wspeel').textContent = '▶ Speel alles af'; speelClip(w.clip); };
+  if (w.clip) $('#wclip').onclick = () => { stop(); $('#wspeel').textContent = '▶ Speel alles af'; speelClip(w.clip); $('#stage video').onended = () => window.OefenlabAfspeel?.klaar('#wclip'); };
   if (w.foto2) $('#w2').onclick = () => { stop(); $('#wspeel').textContent = '▶ Speel alles af'; toon(w.foto2, { kop: w.foto2naam, onder: FOTO[w.foto2].zie }); };
   $('#wspeel').onclick = () => { if (!klok && W === n - 1) W = 0; speel(() => { W++; renderUitleg(); return W < n - 1; }, renderUitleg); renderUitleg(); $('#wspeel').focus(); };
 }
