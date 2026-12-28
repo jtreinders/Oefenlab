@@ -57,7 +57,7 @@ function vlak(v,{con=[],assen=true,vul,iso=[],punten=[],handles,kaal,roosterpunt
   if(roosterpunten){let r='';for(let x=0;x<=v.x1;x++)for(let y=0;y<=v.y1;y++)if(binnen(alle,x,y))r+=C(GR.X(v,x),GR.Y(v,y),4.5,{k:'#fff',r:BLAUW,d:2});s=s.replace('<circle class="g-pt',r+'<circle class="g-pt');if(!s.includes(r))s+=r;}
   /* Het nummer bij een lijn komt op de plek die het verst van alle punten en andere nummers ligt. */
   const bezet=[...punten,...(handles||[])].map(p=>[GR.X(v,p.x),GR.Y(v,p.y)]);
-  if(con.length>1)con.forEach((k,i)=>{const p=lijnstuk(k,v);if(!p)return;let best=null;for(const u of [.1,.3,.5,.7,.9]){const x=GR.X(v,p[0][0]+(p[1][0]-p[0][0])*u),y=GR.Y(v,p[0][1]+(p[1][1]-p[0][1])*u),d=Math.min(400,...bezet.map(q=>Math.hypot(q[0]-x,q[1]-y)));if(y>24&&(!best||d>best[2]))best=[x,y,d];}if(best){s+=nummer(best[0],best[1],i+1);bezet.push(best);}});
+  if(con.length>1)con.forEach((k,i)=>{const p=lijnstuk(k,v);if(!p)return;let best=null;for(const u of [.1,.2,.3,.4,.5,.6,.7,.8,.9]){const x=GR.X(v,p[0][0]+(p[1][0]-p[0][0])*u),y=GR.Y(v,p[0][1]+(p[1][1]-p[0][1])*u),d=Math.min(400,...bezet.map(q=>Math.hypot(q[0]-x,q[1]-y)));if(y>24&&x>GR.X(v,0)+34&&y<GR.Y(v,0)-34&&(!best||d>best[2]))best=[x,y,d];}if(best){s+=nummer(best[0],best[1],i+1);bezet.push(best);}});
   tekst.forEach((t,i)=>s+=T(534,44+i*28,t,{m:19,a:'end',k:/^Z/.test(t)?BRUIN:INKT_}));
   return {...g,svg:s+extra,alt:alt||g.alt};
 }
@@ -79,10 +79,10 @@ function tabelBeeld(rijen,titel){
 }
 /* Halve cirkel op a + b: de straal is het rekenkundig gemiddelde, de hoogte het meetkundig. toonR en toonH: getallen erbij. */
 function halveCirkel(a,b,{toonR,toonH,handle,alt}={}){
-  const s=a+b,B=440,x0=60,y0=366,px=x0+B*a/s,h=B*Math.sqrt(a*b)/s,rg=s/2,mg=Math.sqrt(a*b),links=px>280,w=x=>nl(r2(x));
+  const s=a+b,B=440,x0=60,y0=366,px=x0+B*a/s,h=B*Math.sqrt(a*b)/s,rg=s/2,mg=Math.sqrt(a*b),links=px>395||(px>165&&px<=280),w=x=>nl(r2(x));
   let o=WB.punt(280,y0,B/2,0,180,{k:'#f6f9fe',d:2.5})+L(x0,y0,px,y0,{k:BLAUW,d:9})+L(px,y0,x0+B,y0,{k:ORANJE,d:9})+L(280,y0,280,y0-B/2,{k:BLAUW,d:3,s:1})+(h>1?L(px,y0,px,y0-h,{k:BRUIN,d:5}):'')+C(280,y0,4,{k:INKT_});
   o+=T((x0+px)/2,y0+36,`a = ${w(a)}`,{m:20,k:BLAUW,a:a/s<.12?'start':'middle'})+T((px+x0+B)/2,y0+(a/s<.2||b/s<.2?64:36),`b = ${w(b)}`,{m:20,k:BRUIN,a:b/s<.12?'end':'middle'});
-  o+=T(280,y0-B/2-14,toonR?`(a + b) : 2 = ${w(rg)}`:'straal: ?',{m:22,k:BLAUW})+(h>40?T(px+(links?14:-14),y0-Math.min(h*.45,90),toonH?`√(ab) ${Math.abs(mg-r2(mg))<1e-9?'=':'≈'} ${w(mg)}`:'hoogte: ?',{m:20,k:BRUIN,a:links?'start':'end'}):T(280,y0+100,toonH?`hoogte √(ab) ${Math.abs(mg-r2(mg))<1e-9?'=':'≈'} ${w(mg)}`:'hoogte: ?',{m:20,k:BRUIN}));
+  o+=T(280,y0-B/2-14,toonR?`(a + b) : 2 = ${w(rg)}`:'straal: ?',{m:22,k:BLAUW})+(h>40?['√(ab)',toonH?`${Math.abs(mg-r2(mg))<1e-9?'=':'≈'} ${w(mg)}`:'= ?'].map((t,i)=>T(px+(links?-14:14),y0-Math.min(h*.45,90)-10+i*26,t,{m:20,k:BRUIN,a:links?'end':'start'})).join(''):T(280,y0+100,toonH?`hoogte √(ab) ${Math.abs(mg-r2(mg))<1e-9?'=':'≈'} ${w(mg)}`:'hoogte: ?',{m:20,k:BRUIN}));
   if(handle)o+=`<circle class="handle" data-k="a" cx="${px.toFixed(1)}" cy="${y0}" r="15" tabindex="0" role="slider" aria-valuemin="0" aria-valuemax="${s}" aria-valuenow="${a}" aria-valuetext="a is ${w(a)}, b is ${w(b)}" aria-label="Punt tussen a en b. Verplaats met de pijltjes links en rechts."/>`;
   return {...beeld(o,alt||`Halve cirkel op een lijn die verdeeld is in a = ${w(a)} en b = ${w(b)}${toonR?`. De straal is ${w(rg)}`:''}${toonH?`, de hoogte bij het verdeelpunt is ${w(mg)}`:''}`),venster:{x0:0,x1:s,y0:-1,y1:1},omzet:sx=>[(sx-x0)/B*s,0]};
 }
@@ -96,7 +96,7 @@ function rechthoeken(l,{kop='',muur,alt}={}){
 function cirkelLijn(r,a,b,c,{lijn,raak,alt}={}){
   const m=r*1.55,v={x0:-m*498/468,x1:m*498/468,y0:-m,y1:m},g=GR.grafiek({v,f:[{f:x=>Math.sqrt(r*r-x*x),van:-r,tot:r},{f:x=>-Math.sqrt(r*r-x*x),van:-r,tot:r}],
     segment:[...(lijn?(p=>p?[{x1:p[0][0],y1:p[0][1],x2:p[1][0],y2:p[1][1],cls:'ov-iso'}]:[])(lijnstuk([a,b,c],v)):[]),...(raak?[{x1:0,y1:0,x2:a*c/(a*a+b*b),y2:b*c/(a*a+b*b),cls:'g-seg'}]:[])],
-    punten:raak?[{x:a*c/(a*a+b*b),y:b*c/(a*a+b*b),t:`(${nl(r2(a*c/(a*a+b*b)))}; ${nl(r2(b*c/(a*a+b*b)))})`,cls:'top'}]:[],alt:alt||`De cirkel x² + y² = ${nl(r*r)}${lijn?` met de lijn ${lin(a,b)} = ${nl(c)}${raak?', die de cirkel raakt':''}`:''}`});return g;
+    punten:raak?[{x:a*c/(a*a+b*b),y:b*c/(a*a+b*b),t:punt([r2(a*c/(a*a+b*b)),r2(b*c/(a*a+b*b))]),cls:'top'}]:[],alt:alt||`De cirkel x² + y² = ${nl(r*r)}${lijn?` met de lijn ${lin(a,b)} = ${nl(c)}${raak?', die de cirkel raakt':''}`:''}`});return g;
 }
 function driehoek(a,b,c,alt){ // zijden a en b onder een scharnier, c getekend als hij bekend is
   const S=Math.min(440/(a+b),220/Math.min(a,b)*.8,440/(c||b)),x=(c*c+b*b-a*a)/(2*c),h=Math.sqrt(Math.max(0,b*b-x*x)),y0=380,x0=280-c*S/2,A=[x0,y0],B=[x0+c*S,y0],P=[x0+x*S,y0-h*S];
@@ -125,12 +125,12 @@ const HOOG=[
   {x:'truien',y:'sjaals',X:'trui',Y:'sjaal',wat:'bollen wol',wie:'Je breit x truien en y sjaals.',per:(a,b)=>`Voor een trui heb je ${a} bollen wol nodig, voor een sjaal ${b}.`,tot:c=>kies([`Je hebt ${c} bollen wol.`,`Je gebruikt hoogstens ${c} bollen.`])},
   {x:'kisten',y:'vaten',X:'kist',Y:'vat',wat:'kg',wie:'In een lift staan x kisten en y vaten.',per:(a,b)=>`Een kist weegt ${a} kg, een vat ${b} kg.`,tot:c=>kies([`De lift draagt hoogstens ${c} kg.`,`Samen mogen ze niet meer dan ${c} kg wegen.`])}];
 const LAAG=[
-  {x:'busjes',y:'bussen',X:'busje',Y:'bus',wat:'plaatsen',wie:'Een school huurt x busjes en y bussen.',per:(a,b)=>`In een busje is plaats voor ${a} leerlingen, in een bus voor ${b}.`,tot:c=>kies([`Er moeten minstens ${c} leerlingen mee.`,`Er moet plaats zijn voor ten minste ${c} leerlingen.`])},
+  {x:'busjes',y:'bussen',X:'busje',Y:'bus',wat:'plaatsen',op:true,wie:'Een school huurt x busjes en y bussen.',per:(a,b)=>`In een busje is plaats voor ${a} leerlingen, in een bus voor ${b}.`,tot:c=>kies([`Er moeten minstens ${c} leerlingen mee.`,`Er moet plaats zijn voor ten minste ${c} leerlingen.`])},
   {x:'repen',y:'shakes',X:'reep',Y:'shake',wat:'gram eiwit',wie:'Een sporter neemt x repen en y shakes.',per:(a,b)=>`In een reep zit ${a} gram eiwit, in een shake ${b} gram.`,tot:c=>kies([`Hij wil minstens ${c} gram eiwit.`,`Hij wil niet minder dan ${c} gram eiwit.`])},
   {x:'kaarten',y:'posters',X:'kaart',Y:'poster',wat:'euro',wie:'Een klas verkoopt x kaarten en y posters.',per:(a,b)=>`Een kaart levert ${a} euro op, een poster ${b} euro.`,tot:c=>kies([`De klas wil minstens ${c} euro ophalen.`,`De opbrengst moet ten minste ${c} euro zijn.`])}];
 const paarAB=(lo,hi)=>{let a,b;do{a=rnd(lo,hi);b=rnd(lo,hi);}while(a===b);return [a,b];};
 function vVoorwaarde(){
-  const ge=Math.random()<.45,v=kies(ge?LAAG:HOOG),[a,b]=paarAB(2,9),s=rnd(2,4),t=rnd(2,4)+(Math.random()<.5?1:0),op=ge?'≥':'≤',om=ge?'≤':'≥';let c;do c=(a+b)*rnd(3,6)+rnd(-3,6);while(c===a*s+b*t);
+  const ge=Math.random()<.45,v=kies(ge?LAAG:HOOG),[a,b]=v.op?[rnd(3,5),rnd(6,9)]:paarAB(2,9),s=rnd(2,4),t=rnd(2,4)+(Math.random()<.5?1:0),op=ge?'≥':'≤',om=ge?'≤':'≥';let c;do c=(a+b)*rnd(3,6)+rnd(-3,6);while(c===a*s+b*t);
   return {chk:{soort:'voorwaarde',a,b,c,op},tag:'verhaal → ongelijkheid',ask:`${v.wie} ${v.per(a,b)} ${v.tot(c)}`,big:'Welke ongelijkheid hoort erbij?',cap:['Van verhaal naar som','Elk blokje is 1. Tel per soort.'],
     scene:f=>blokken([[`1 ${v.X}`,a],[`1 ${v.Y}`,b]],v.wat,f>=2?vw([a,b,c,op]):''),
     steps:[{t:`Neem ${s} ${v.x} en ${t} ${v.y}. Hoeveel ${v.wat} is dat samen?`,tussen:true,type:'getal',hint:'Reken eerst per soort. Tel dan op.',velden:[{l:'samen',a:a*s+b*t}],diag:fouten(a*s+b*t,[[a+b,`Dat is voor 1 ${v.X} en 1 ${v.Y}.`],[(a+b)*(s+t),'Reken de twee soorten apart uit.'],[a*t+b*s,`Je hebt de aantallen omgewisseld. Er zijn ${s} ${v.x}.`]]),tip:`${s} ${v.x}: ${s} · ${a}. ${t} ${v.y}: ${t} · ${b}.`,uit:`${a} · ${s} + ${b} · ${t} = ${a*s+b*t}. Met letters: ${lin(a,b)}.`},
@@ -221,7 +221,7 @@ function kiesZ(o,hoe){ // hoe: 'B' of 'rand'; één duidelijk beste punt
 const lpBeeld=(o,{f,n,z,w,j})=>{const v=kwadrant(Math.max(o.C[0],o.con[0][2]/o.con[0][0])*(o.ge?1.12:.95),Math.max(o.A[1],o.con[1][2]/o.con[1][1])*(o.ge?1.12:.95)),k=f<1,P=[['A',o.A],['B',o.B],['C',o.C]],klaar=f>=n,hoek=o.ge?[]:[{x:0,y:0,t:k?'O':undefined}];
   return vlak(v,{con:o.con,vul:true,kaal:k,punten:[...hoek,...P.map(([l,[x,y]],i)=>({x,y,t:k?l:l+punt([x,y])+(klaar&&w?`: ${w[i]}`:'')}))],iso:klaar?[{z:[...z,w[j]]}]:[],alt:`Het toegestane gebied met de hoekpunten ${o.ge?'':'O, '}${P.map(([l,p])=>k?l:l+punt(p)).join(', ')}${klaar?`. De isolijn door ${P[j][0]} raakt het gebied`:''}`});};
 const WINST=[['Een bakker maakt x taarten en y cakes.',(a,b)=>`Een taart levert ${a} euro op, een cake ${b} euro.`,'opbrengst'],['Een maker verkoopt x stoelen en y krukken.',(a,b)=>`Een stoel geeft ${a} tientjes winst, een kruk ${b}.`,'winst'],['Een kweker plant x rozen en y tulpen in een vak.',(a,b)=>`Een roos levert ${a} euro op, een tulp ${b} euro.`,'opbrengst']];
-const KOST=[['Een sporter neemt x repen en y shakes.',(a,b)=>`Een reep kost ${a} euro, een shake ${b} euro.`],['Een school huurt x busjes en y bussen.',(a,b)=>`Een busje kost ${a} honderdjes, een bus ${b}.`],['Een boer koopt x zakken mest en y zakken kalk.',(a,b)=>`Een zak mest kost ${a} euro, een zak kalk ${b} euro.`]];
+const KOST=[['Een sporter neemt x repen en y shakes.',(a,b)=>`Een reep kost ${a} euro, een shake ${b} euro.`],['Een school koopt x dozen krijt en y dozen verf.',(a,b)=>`Een doos krijt kost ${a} euro, een doos verf ${b} euro.`],['Een boer koopt x zakken mest en y zakken kalk.',(a,b)=>`Een zak mest kost ${a} euro, een zak kalk ${b} euro.`]];
 function vLP(ge){
   let o,k;do{o=kies(lpLijst(ge));k=kiesZ(o,Math.random()<.65?'B':'rand');}while(!k);
   const {z,w,j,beste}=k,P=[o.A,o.B,o.C],[wie,per]=kies(ge?KOST:WINST),N=['A','B','C'],[k1,k2]=o.con,woord=ge?'kleinste':'grootste',anders=ge?Math.max(...w):Math.min(...w);
@@ -552,7 +552,7 @@ function renderVrij(){
    UX: de getallen van de voorbeelden, voor de test. */
 const UX={con:TIMMER,z:[3,5],hoek:[5,6],best:45,zijde:[4,10,80],min:{con:[[3,1,9,'≥'],[1,2,8,'≥']],z:[4,3],p:[2,3],w:17},geheel:{con:[[2,4,15,'≤'],[3,1,10,'≤']],z:[3,4],S:[2.5,2.5],I:[1,3],w:15},leeg:[[1,1,3,'≤'],[1,2,8,'≥']],gem:[4,16],omtrek:24,product:49,cauchy:{a:1,b:2,r2:5,w:5,p:[1,2]},lagrange:{p:[4,2],c:8},raak:{b:-2,c:3,m:2,k:-1,x:2},bereik:[1/3,3],derde:{p:-5,q:2,D:392}};
 const TP=[{x:0,y:8,t:'(0, 8)'},{x:5,y:6,t:'(5, 6)'},{x:11,y:0,t:'(11, 0)'}];
-const niveau=(cs,alt)=>{const v=kwadrant(8.4,5.4);return GR.grafiek({v,segment:[{x1:0,y1:4,x2:8,y2:0,cls:'ov-grens'}],f:cs.map(c=>({f:x=>c/x,van:c/v.y1,tot:v.x1,cls:c===8?'g-f2':'g-spook'})),punten:[{x:4,y:2,t:'(4, 2): x · y = 8',cls:'top'}],alt});};
+const niveau=(cs,alt)=>{const v=kwadrant(8.4,5.4);return GR.grafiek({v,segment:[{x1:0,y1:4,x2:8,y2:0,cls:'ov-grens'}],f:cs.map(c=>({f:x=>c/x,van:c/v.y1,tot:v.x1,cls:c===8?'g-f2':'g-spook'})),punten:[{x:4,y:2,t:'(4, 2): x · y = 8',cls:'top'},{x:1,y:3,t:'3',zonderStip:true},{x:1.4,y:5.5/1.4,t:'5,5',zonderStip:true}],alt});};
 const WALKS=[
   {n:'Voorwaarden',s:[
     {id:'ov-letters',t:'Kies x en y',p:'Een timmerman maakt krukken en banken. Voor een kruk zijn 2 planken nodig, voor een bank 5. Eén meubel kost 1 uur. Schrijf eerst op wat je letters betekenen: <b>x is het aantal krukken</b> en <b>y is het aantal banken</b>. Dan kosten ze samen 2x + 5y planken en x + y uur.',sc:()=>blokken([['1 kruk',2],['1 bank',5]],'planken','2x + 5y')},
@@ -564,7 +564,7 @@ const WALKS=[
     {id:'ov-gebied',t:'Alles tegelijk',p:'Doe hetzelfde met de andere voorwaarden. Het stuk waar <b>alles tegelijk</b> klopt, heet het <b>toegestane gebied</b>. Elk punt erin is een plan dat kan. Buiten het gebied klopt minstens één voorwaarde niet.',sc:()=>vlak(VTIM,{con:TIMMER,vul:true,punten:[{x:4,y:3,t:'kan'},{x:9,y:7,t:'kan niet'}],alt:'Het gebied onder allebei de lijnen is gekleurd. (4, 3) ligt erin, (9, 7) niet'})},
     {id:'ov-hoekpunt',t:'Hoekpunten uitrekenen',p:'Een <b>hoekpunt</b> is het snijpunt van twee grenzen. Los op: 2x + 5y = 40 en x + y = 11. Keer 2 geeft 2x + 2y = 22. Trek af: 3y = 18, dus <b>y = 6</b> en <b>x = 5</b>. Controleer: 10 + 30 = 40. De andere hoekpunten liggen op de assen.',sc:()=>vlak(VTIM,{con:TIMMER,vul:true,punten:[{x:0,y:0,t:'(0, 0)'},...TP],alt:'Het gebied met de hoekpunten (0, 0), (0, 8), (5, 6) en (11, 0)'})}]},
   {n:'Hoekpunten',s:[
-    {id:'ov-doel',t:'Wat wil je zo groot mogelijk?',p:'Een kruk levert 3 tientjes op, een bank 5. De opbrengst is <b>Z = 3x + 5y</b>. Dat heet de <b>doelfunctie</b>. Zoek het punt in het gebied waar Z het grootst is. Dit heet <b>lineair programmeren</b>: alle formules geven rechte lijnen.',sc:()=>vlak(VTIM,{con:TIMMER,vul:true,punten:[{x:4,y:3,t:'Z = 27'},{x:2,y:6,t:'Z = 36'}],alt:'Het gebied met twee plannen: in (4, 3) is Z 27, in (2, 6) is Z 36'})},
+    {id:'ov-doel',t:'Wat wil je zo groot mogelijk?',p:'Een kruk levert 3 tientjes op, een bank 5. De opbrengst is <b>Z = 3x + 5y</b>. Dat heet de <b>doelfunctie</b>. Zoek het punt in het gebied waar Z het grootst is. Dit heet <b>lineair programmeren</b>: alle formules geven rechte lijnen.',sc:()=>vlak(VTIM,{con:TIMMER,vul:true,punten:[{x:4,y:3,t:'Z = 27'},{x:1,y:5,t:'Z = 28'}],alt:'Het gebied met twee plannen: in (4, 3) is Z 27, in (1, 5) is Z 28'})},
     {id:'ov-hoek',t:'Kijk alleen naar de hoekpunten',p:'In het gebied liggen heel veel punten. Toch hoef je maar een paar te testen: heeft Z een grootste waarde, dan vind je die <b>ook in een hoekpunt</b>. (0, 0) geeft 0. (0, 8) geeft 40. (5, 6) geeft <b>45</b>. (11, 0) geeft 33. Het beste plan: 5 krukken en 6 banken.',sc:()=>vlak(VTIM,{con:TIMMER,vul:true,punten:[{x:0,y:0,t:'Z = 0'},{x:0,y:8,t:'Z = 40'},{x:5,y:6,t:'Z = 45'},{x:11,y:0,t:'Z = 33'}],alt:'De waarde van Z in elk hoekpunt: 0, 40, 45 en 33'})},
     {id:'ov-min',t:'Zo klein mogelijk',p:'Bij kosten zoek je de kleinste waarde. Neem 3x + y ≥ 9, x + 2y ≥ 8, x ≥ 0 en y ≥ 0. De kosten zijn Z = 4x + 3y. Het gebied loopt naar boven en rechts door. In (0, 9) is Z = 27, in (2, 3) is Z = <b>17</b>, in (8, 0) is Z = 32. Het minimum is 17.',sc:()=>vlak(kwadrant(10,10.5),{con:UX.min.con,vul:true,punten:[{x:0,y:9,t:'Z = 27'},{x:2,y:3,t:'Z = 17'},{x:8,y:0,t:'Z = 32'}],iso:[{z:[4,3,17]}],alt:'Een gebied dat naar rechtsboven doorloopt, met Z = 27, 17 en 32 in de hoekpunten'})}]},
   {n:'Isolijnen',s:[

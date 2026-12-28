@@ -21,7 +21,7 @@ const OVANIM=(()=>{
     ['Nummer 7 stapt in. Dat is te veel. De lift gaat niet.',{n:7}]],
   teken:(s,f)=>R(60,30,170,140,{k:'licht',d:4})+rij(7,i=>i<s.n-.02?mens(82+(i%4)*42,98+Math.floor(i/4)*56,i<6?1:2,klem(s.n-i)):'')+T(296,84,Math.round(s.n),{m:34,k:VAK})+T(296,112,'personen')+T(296,148,f<2?'✓ mag':'✗ mag niet',{m:18,k:BRUIN})}));
 
-  X.muis={x:-3,y:14};
+  X.min={x:-3,y:14};
   zet('ov-min',maak({naam:'Een planner zonder regel voor nul kiest min 3 krukken; met de regel erbij niet',hoog:196,scenes:[
     ['Een computer krijgt alleen: x + y ≤ 11. Hij mag alles kiezen wat klopt.',{x:4}],
     ['Hij kiest −3 krukken en 14 banken. Samen 11, dus voor hem klopt het.',{x:-3}],
@@ -34,7 +34,7 @@ const OVANIM=(()=>{
     ['Zet een schaap op (0, 0). Daar is x + 2y gelijk aan 0. Dat is hoogstens 8.',{z:1}],
     ['Het schaap staat goed. Dus de hele wei aan zijn kant van het hek is goed.',{o:1}],
     ['Loop naar (6, 4), over het hek. Daar is het 14. Die kant is fout.',{x:6,y:4}]],
-  teken:s=>{const a=as(40,196,30,9.2,5.8),q=a.p(s.x,s.y),v=s.x+2*s.y;return V([a.p(0,0),a.p(8,0),a.p(0,4)],{k:GEBIED,r:false,o:s.o})+a.s+L(...a.p(-.4,4.2),...a.p(9,-.5),{k:VAK,d:4})+rij(9,i=>{const [x,y]=a.p(i,4-i/2);return L(x,y+7,x,y-11,{k:BRUIN,d:4});})+(s.z>.02?C(q[0],q[1]-6,11,{k:'#fff',o:s.z})+C(q[0]+11,q[1]-11,6,{k:'grijs',o:s.z})+T(q[0]+22,q[1]-22,n1(v),{m:20,k:BRUIN,a:'start',o:s.z}):'')+T(250,40,'x + 2y ≤ 8',{m:18,k:VAK,a:'end'});}}));
+  teken:s=>{const a=as(40,196,30,9.2,5.8),q=a.p(s.x,s.y),v=s.x+2*s.y;return V([a.p(0,0),a.p(8,0),a.p(0,4)],{k:GEBIED,r:false,o:s.o})+a.s+L(...a.p(-.4,4.2),...a.p(9,-.5),{k:VAK,d:4})+rij(9,i=>{const [x,y]=a.p(i,4-i/2);return L(x,y+7,x,y-11,{k:BRUIN,d:4});})+(s.z>.02?C(q[0],q[1]-6,11,{k:'#fff',o:s.z})+C(q[0]+11,q[1]-11,6,{k:'grijs',o:s.z})+T(q[0]+22,q[1]-22,n1(v),{m:20,k:BRUIN,a:'start',o:s.z}):'')+T(64,26,'x + 2y ≤ 8',{m:18,k:VAK,a:'start'});}}));
 
   X.lagen=[[1,1,6],[1,3,9]];
   zet('ov-lagen',maak({naam:'Twee doorzichtige vellen over elkaar: alleen waar ze allebei liggen is het goed',hoog:236,scenes:[
@@ -60,7 +60,7 @@ const OVANIM=(()=>{
   teken:s=>{const a=as(36,200,34,6.4,5),H=X.wandel.hoeken,i=Math.min(2,Math.floor(s.t)),u=s.t-i,q=[0,1].map(k=>H[i][k]+(H[i+1][k]-H[i][k])*u),p=a.p(...q),z=2*q[0]+3*q[1];return V(H.map(h=>a.p(...h)),{k:GEBIED,d:3})+a.s+H.map((h,k)=>C(...a.p(...h),5,{k:'#fff'})).join('')+C(...p,9,{k:2})+R(300,40+140*(1-z/15),24,140*z/15,{k:2,r:false})+R(300,40,24,140,{k:'none'})+T(312,204,`Z = ${n1(z)}`,{m:18,k:BRUIN});}}));
 
   X.lineaal={con:[[1,2,8],[1,1,5]],hoeken:[[0,0],[0,4],[2,3],[5,0]],z:[2,3],w:13};
-  const LINI=(a,z)=>{const p=a.p(-.6,(z+1.2)/3),q=a.p(6.9,(z-13.8)/3);return L(...p,...q,{k:BRUIN,d:9,o:.35})+L(...p,...q,{k:BRUIN,d:2.5});};
+  const LINI=(a,z)=>{const p=a.p(-.6,(z+1.2)/3),q=a.p((z+1.5)/2,-.5);return L(...p,...q,{k:BRUIN,d:9,o:.35})+L(...p,...q,{k:BRUIN,d:2.5});};
   zet('ov-lineaal',maak({naam:'Een lineaal schuift evenwijdig over het gebied tot hij alleen nog één hoek raakt',hoog:240,scenes:[
     ['Leg een lineaal op de lijn 2x + 3y = 6. Overal langs de lineaal is Z = 6.',{z:6}],
     ['Schuif hem op zonder te draaien. Bij Z = 10 ligt hij nog over het gebied.',{z:10}],
@@ -81,35 +81,35 @@ const OVANIM=(()=>{
     ['Het beste hoekpunt zegt: maak 2,5 krukken. Twee hele krukken kun je verkopen.',{h:0}],
     ['De halve kruk valt om. Die koopt niemand.',{h:1}],
     ['Drie krukken dan? Daarvoor zijn er niet genoeg planken. Zoek dus tussen de gehele plannen.',{d:1}]],
-  teken:(s,f)=>{const kr=(x,y=130,o=1)=>R(x-28,y-60,56,10,{k:1,o})+L(x-20,y-50,x-24,y,{d:5,o})+L(x+20,y-50,x+24,y,{d:5,o}),u=s.h;return L(20,132,340,132,{k:GRIJS})+kr(76)+kr(166)+(s.d>0?kr(266,130,s.d*.35):'')+(f<2?`<g transform="rotate(${(-62*u).toFixed(1)} 238 130)">${R(238,70,28,10,{k:2})+L(246,80,242,130,{d:5})}</g>`:'')+T(121,168,'2 hele',{k:VAK,m:18})+T(262,168,f<2?'een halve':'te veel hout',{k:BRUIN,m:18});}}));
+  teken:(s,f)=>{const kr=(x,y=130,o=1)=>R(x-28,y-60,56,10,{k:1,o})+L(x-20,y-50,x-24,y,{d:5,o})+L(x+20,y-50,x+24,y,{d:5,o}),u=s.h;return L(20,132,340,132,{k:GRIJS})+kr(76)+kr(166)+(s.d>0?kr(266,130,s.d*.35):'')+(f<2?`<g transform="rotate(${(68*u).toFixed(1)} 246 130)">${R(238,70,28,10,{k:2})+L(246,80,242,130,{d:5})}</g>`:'')+T(121,168,'2 hele',{k:VAK,m:18})+T(262,168,f<2?'een halve':'te veel hout',{k:BRUIN,m:18});}}));
 
   X.bord={min:140,max:120};
-  zet('ov-attractie',maak({naam:'Een attractie met twee borden die elkaar uitsluiten: niemand mag erin',hoog:226,scenes:[
+  zet('ov-attractie',maak({naam:'Een attractie met twee borden die elkaar uitsluiten: niemand mag erin',hoog:236,scenes:[
     ['Bij een attractie hangt een bord: minstens 140 cm lang.',{a:1,b:0}],
     ['Er hangt nog een bord bij: hoogstens 120 cm lang.',{b:1}],
     ['Iemand van 110 is te klein, iemand van 150 te groot. 130 is voor allebei fout. Niemand mag erin.',{c:1}]],
-  teken:s=>{const y=h=>206-(h-60)*1.75,wie=[[110,96],[130,180],[150,264]];return L(20,206,340,206,{k:GRIJS})+L(30,y(140),330,y(140),{k:VAK,d:3,o:s.a})+T(34,y(140)-8,'minstens 140',{a:'start',k:VAK,o:s.a})+L(30,y(120),330,y(120),{k:BRUIN,d:3,s:1,o:s.b})+T(326,y(120)+20,'hoogstens 120',{a:'end',k:BRUIN,o:s.b})+wie.map(([h,x])=>{const t=y(h);return C(x,t+13,13,{k:3,o:.35+.65*(s.c||0)})+R(x-11,t+27,22,206-t-27,{k:3,o:.35+.65*(s.c||0)})+(s.c>0?T(x,t-6,`✗ ${h}`,{o:s.c}):'');}).join('');}}));
+  teken:s=>{const y=h=>206-(h-60)*1.75,wie=[[110,190],[130,250],[150,310]];return L(20,206,340,206,{k:GRIJS})+L(30,y(140),330,y(140),{k:VAK,d:3,o:s.a})+T(34,y(140)-8,'minstens 140',{a:'start',k:VAK,o:s.a})+L(30,y(120),330,y(120),{k:BRUIN,d:3,s:1,o:s.b})+T(34,y(120)+20,'hoogstens 120',{a:'start',k:BRUIN,o:s.b})+wie.map(([h,x])=>{const t=y(h);return C(x,t+13,13,{k:3,o:.35+.65*(s.c||0)})+R(x-11,t+27,22,206-t-27,{k:3,o:.35+.65*(s.c||0)})+(s.c>0?T(x,226,`✗ ${h}`,{o:s.c}):'');}).join('');}}));
 
   X.cirkel={som:10,stand:[1,3,5]};
   zet('ov-boog',maak({naam:'Een punt schuift over de middellijn van een halve cirkel; de hoogte haalt de straal pas in het midden',hoog:232,scenes:[
     ['Leg a = 1 en b = 9 achter elkaar. De straal is de helft van 10. Dat is 5. De hoogte is 3.',{a:1}],
     ['Schuif het punt. De straal blijft 5. De hoogte wordt groter.',{a:3}],
     ['In het midden is a = b = 5. Nu is de hoogte ook 5. Hoger kan niet.',{a:5}]],
-  teken:s=>{const e=30,x0=30,y=178,px=x0+s.a*e,h=Math.sqrt(s.a*(10-s.a));return boog(180,y,150,0,180,{d:3})+L(x0,y,px,y,{k:VAK,d:7})+L(px,y,330,y,{k:'#f4b03c',d:7})+L(180,y,180,y-150,{k:VAK,d:2.5,s:1})+L(px,y,px,y-h*e,{k:BRUIN,d:5})+T(180,18,'straal 5',{k:VAK})+T(px-8,y-h*e/2,n1(h),{k:BRUIN,m:20,a:'end'})+T(Math.max(44,(x0+px)/2),y+24,`a = ${n1(s.a)}`,{k:VAK})+T((px+330)/2,y+24,`b = ${n1(10-s.a)}`,{k:BRUIN});}}));
+  teken:s=>{const e=30,x0=30,y=178,px=x0+s.a*e,h=Math.sqrt(s.a*(10-s.a));return boog(180,y,150,0,180,{d:3})+L(x0,y,px,y,{k:VAK,d:7})+L(px,y,330,y,{k:'#f4b03c',d:7})+L(180,y,180,y-150,{k:VAK,d:2.5,s:1})+L(px,y,px,y-h*e,{k:BRUIN,d:5})+T(180,18,'straal 5',{k:VAK})+T(px+9,y-h*e/2,n1(h),{k:BRUIN,m:20,a:'start'})+T(Math.max(44,(x0+px)/2),y+24,`a = ${n1(s.a)}`,{k:VAK})+T((px+330)/2,y+24,`b = ${n1(10-s.a)}`,{k:BRUIN});}}));
 
   X.tegels={a:5,b:2};
   zet('ov-tegels',maak({naam:'Vier tegels van 5 bij 2 passen in een vierkant van 7 bij 7; in het midden blijft een gat over',hoog:236,scenes:[
     ['Neem een vierkant met zijde a + b. Hier is dat 5 + 2 = 7.',{n:0}],
     ['Leg er vier tegels van a bij b in. Samen hebben ze oppervlakte 4ab = 40.',{n:4}],
     ['In het midden blijft een gat van 3 bij 3 over. Dus (a + b)² is groter dan 4ab.',{g:1}]],
-  teken:s=>{const e=28,x=82,y=24,t=[[0,0,5,2],[5,0,2,5],[2,5,5,2],[0,2,2,5]];return R(x,y,7*e,7*e,{k:'#fff',d:3})+t.map(([a,b,w,h],i)=>{const o=klem(s.n-i);return o>0?R(x+a*e,y+b*e,w*e,h*e,{k:i%2?2:1,o})+T(x+(a+w/2)*e,y+(b+h/2)*e+6,'ab',{o}):'';}).join('')+(s.g>0?T(x+3.5*e,y+3.5*e+6,'gat',{m:18,k:BRUIN,o:s.g}):'')+T(x-8,y+3.5*e,'7',{a:'end',m:18})+T(318,130,`4 · 10 = 40`,{o:klem(s.n-3)})+T(318,156,'7² = 49',{o:s.g||0,k:VAK});}}));
+  teken:s=>{const e=28,x=34,y=24,t=[[0,0,5,2],[5,0,2,5],[2,5,5,2],[0,2,2,5]];return R(x,y,7*e,7*e,{k:'#fff',d:3})+t.map(([a,b,w,h],i)=>{const o=klem(s.n-i);return o>0?R(x+a*e,y+b*e,w*e,h*e,{k:i%2?2:1,o})+T(x+(a+w/2)*e,y+(b+h/2)*e+6,'ab',{o}):'';}).join('')+(s.g>0?T(x+3.5*e,y+3.5*e+6,'gat',{m:18,k:BRUIN,o:s.g}):'')+T(x-8,y+3.5*e,'7',{a:'end',m:18})+T(294,110,`4 · 10 = 40`,{o:klem(s.n-3)})+T(294,140,'7² = 49',{o:s.g||0,k:VAK});}}));
 
   X.touw={lengte:20,vormen:[[9,1],[7,3],[5,5]]};
   zet('ov-touw',maak({naam:'Hetzelfde touw van 20 meter om drie velden: het vierkant is het grootst',hoog:214,scenes:[
     ['Leg een touw van 20 meter om een smal veld van 9 bij 1. Oppervlakte 9.',{b:9}],
     ['Hetzelfde touw om een veld van 7 bij 3. Oppervlakte 21.',{b:7}],
     ['Maak er een vierkant van: 5 bij 5. Oppervlakte 25. Meer lukt niet met dit touw.',{b:5}]],
-  teken:s=>{const e=28,h=10-s.b;return R(180-s.b*e/2,100-h*e/2,s.b*e,h*e,{k:'licht',r:BRUIN,d:6})+T(180,106,n1(s.b*h),{m:26,k:VAK})+T(180,204,`${n1(s.b)} bij ${n1(h)}`,{m:18,k:BRUIN})+T(180,20,'touw: 20 m');}}));
+  teken:s=>{const e=28,h=10-s.b;return R(180-s.b*e/2,100-h*e/2,s.b*e,h*e,{k:'licht',r:BRUIN,d:6})+T(180,107,n1(s.b*h),{m:19,k:VAK})+T(180,204,`${n1(s.b)} bij ${n1(h)}`,{m:18,k:BRUIN})+T(180,17,'touw: 20 m');}}));
 
   X.deeg={opp:16,vormen:[[8,2],[4,4],[2,8]]};
   zet('ov-deeg',maak({naam:'Een lap deeg van 16 wordt gerekt en gedrukt; als vierkant heeft hij de kortste rand',hoog:236,scenes:[
@@ -123,22 +123,22 @@ const OVANIM=(()=>{
     ['Houd een stok van 4 bijna rechtop. De zon staat recht boven. De schaduw is kort.',{h:80}],
     ['Laat de stok zakken. De schaduw wordt langer.',{h:40}],
     ['Ligt de stok plat, dan is de schaduw 4. Even lang als de stok. Langer kan niet.',{h:0}]],
-  teken:s=>{const q=pk(70,160,220,s.h);return rij(5,i=>L(90+i*50,8,90+i*50,24,{k:'#f4b03c',d:4}))+L(30,176,340,176,{k:GRIJS})+L(70,176,q[0],176,{k:BRUIN,d:9})+L(q[0],q[1],q[0],170,{k:GRIJS,d:1.5,s:1})+L(70,160,q[0],q[1],{k:VAK,d:6})+C(70,160,6,{k:'#fff'})+T(180,212,`schaduw ${n1(4*Math.cos(s.h*Math.PI/180))}`,{m:18,k:BRUIN})+T((70+q[0])/2-12,(160+q[1])/2-10,'4',{m:18,k:VAK,a:'end'});}}));
+  teken:s=>{const q=pk(105,160,140,s.h);return rij(5,i=>L(85+i*45,2,85+i*45,13,{k:'#f4b03c',d:4}))+L(30,176,340,176,{k:GRIJS})+L(105,176,q[0],176,{k:BRUIN,d:9})+L(q[0],q[1],q[0],170,{k:GRIJS,d:1.5,s:1})+L(105,160,q[0],q[1],{k:VAK,d:6})+C(105,160,6,{k:'#fff'})+T(180,212,`schaduw ${n1(4*Math.cos(s.h*Math.PI/180))}`,{m:18,k:BRUIN})+T((105+q[0])/2-12,(160+q[1])/2-10,'4',{m:18,k:VAK,a:'end'});}}));
 
   X.omweg={recht:7,via:[4,5]};
   zet('ov-omweg',maak({naam:'Van huis naar school rechtdoor of via de bakker; via de bakker is altijd langer',hoog:216,scenes:[
     ['Van huis naar school is het rechtdoor 7 kilometer.',{h:1}],
     ['Ga je via de bakker, dan loop je 4 en 5. Samen 9. Dat is een omweg.',{o:1}],
     ['Ligt de bakker precies op de rechte weg, dan is er geen omweg: 3 + 4 = 7. Dan is het ook geen driehoek.',{h:0}]],
-  teken:(s,f)=>{const e=40,H=[40,166],S=[320,166],bx=(49+16-25)/14,by=Math.sqrt(16-bx*bx),v=1-s.h,B=[40+e*(bx+(3-bx)*v),166-e*by*s.h],o=s.o||0;return L(...H,...S,{k:VAK,d:6})+(o>0?L(...H,...B,{k:BRUIN,d:4,o,s:1})+L(...B,...S,{k:BRUIN,d:4,o,s:1})+C(...B,9,{k:2,o})+T(B[0],B[1]-16,'bakker',{o})+(f===1?T((H[0]+B[0])/2-10,(H[1]+B[1])/2-4,'4',{k:BRUIN,m:18,a:'end'})+T((S[0]+B[0])/2+10,(S[1]+B[1])/2-4,'5',{k:BRUIN,m:18,a:'start'}):''):'')+C(...H,9,{k:1})+C(...S,9,{k:1})+T(44,196,'huis')+T(312,196,'school')+T(200,190,'7',{k:VAK,m:18});}}));
+  teken:(s,f)=>{const e=40,H=[40,166],S=[320,166],bx=(49+16-25)/14,by=Math.sqrt(16-bx*bx),v=1-s.h,B=[40+e*(bx+(3-bx)*v),166-e*by*s.h],o=s.o||0;return L(...H,...S,{k:VAK,d:6})+(o>0?L(...H,...B,{k:BRUIN,d:4,o,s:1})+L(...B,...S,{k:BRUIN,d:4,o,s:1})+C(...B,9,{k:2,o})+T(B[0],B[1]-16,'bakker',{o})+(f===1?T((H[0]+B[0])/2-10,(H[1]+B[1])/2-4,'4',{k:BRUIN,m:18,a:'end'})+T((S[0]+B[0])/2+10,(S[1]+B[1])/2-4,'5',{k:BRUIN,m:18,a:'start'}):v>.98?T(100,152,'3',{k:BRUIN,m:18})+T(240,152,'4',{k:BRUIN,m:18}):''):'')+C(...H,9,{k:1})+C(...S,9,{k:1})+T(44,196,'huis')+T(312,196,'school')+T(200,190,'7',{k:VAK,m:18});}}));
 
   X.berg={hoogte:[2,3,4],top:4};
   zet('ov-berg',maak({naam:'Een pad langs een heuvel; het hoogste punt van het pad raakt een hoogtelijn',hoog:236,scenes:[
     ['Dit is een kaart van een heuvel. Op een hoogtelijn is het overal even hoog.',{w:0,t:.12}],
-    ['Je loopt over een recht pad. Je snijdt hoogtelijn 20. Je bent dus nog aan het stijgen.',{w:1,t:.255}],
+    ['Je loopt over een recht pad. Je snijdt hoogtelijn 20. Je bent dus nog aan het stijgen.',{w:1,t:.324}],
     ['In het hoogste punt van het pad snijd je geen lijn meer. Je raakt lijn 40.',{t:.5}],
-    ['Daarna daal je weer en snijd je lijn 20 opnieuw.',{t:.745}]],
-  teken:s=>{const m=[180,84],r=[116,90,62,34],pad=t=>[20+320*t,146];return r.map((q,i)=>C(...m,q>90?q-8:q,{k:i%2?'#f6f9fe':'licht',r:GRIJS,d:1.8})).join('')+[['20',90],['40',62],['60',34]].map(([t,q])=>T(180,84-q+16,t,{m:14,k:'#4f5a6e'})).join('')+(s.w>0?L(10,146,350,146,{k:VAK,d:4,o:s.w})+C(...pad(s.t),8,{k:2,o:s.w}):'')+T(30,136,'pad',{k:VAK,o:s.w||0});}}));
+    ['Daarna daal je weer en snijd je lijn 20 opnieuw.',{t:.676}]],
+  teken:s=>{const m=[180,104],r=[96,78,54,30],pad=t=>[20+320*t,158];return r.map((q,i)=>C(...m,q,{k:i%2?'#f6f9fe':'licht',r:GRIJS,d:1.8})).join('')+[['20',78],['40',54],['60',30]].map(([t,q])=>T(180,104-q+17,t,{m:14,k:'#4f5a6e'})).join('')+(s.w>0?L(10,158,350,158,{k:VAK,d:4,o:s.w})+C(...pad(s.t),8,{k:2,o:s.w}):'')+T(30,148,'pad',{k:VAK,o:s.w||0});}}));
 
   X.zak={b:0,c:0,m:1,k:[2,-.25,-1.5]};
   zet('ov-zak',maak({naam:'Een schuine lijn zakt langs een parabool: twee punten, één punt, geen punt',hoog:236,scenes:[
@@ -146,7 +146,7 @@ const OVANIM=(()=>{
     ['Laat de lijn zakken. De twee punten kruipen naar elkaar toe.',{k:.5}],
     ['Bij y = x − 0,25 vallen ze samen in x = 0,5. De lijn raakt: D = 0.',{k:-.25}],
     ['Zakt hij verder, dan is er geen punt meer: D is kleiner dan 0.',{k:-1.5}]],
-  teken:s=>{const e=38,p=(x,y)=>[170+x*e,176-y*e],D=1+4*s.k,u=D<-.001?[]:D<.02?[.5]:[(1-Math.sqrt(D))/2,(1+Math.sqrt(D))/2];return L(20,176,340,176,{d:1.6})+L(170,228,170,10,{d:1.6})+lijnpad(fun(x=>p(x,x*x),-2,2),{k:VAK,d:4})+L(...p(-2.4,-2.4+s.k<-1.3?-1.3:-2.4+s.k),...p(2.4,2.4+s.k),{k:'#fff',d:.1})+(x0=>L(...p(x0,x0+s.k),...p(2.3,2.3+s.k),{k:BRUIN,d:3.5}))(Math.max(-2.3,-1.3-s.k))+u.map(x=>C(...p(x,x+s.k),7,{k:2})).join('')+T(20,34,`D = ${n1(D)}`,{m:20,k:BRUIN,a:'start'});}}));
+  teken:s=>{const e=38,p=(x,y)=>[170+x*e,176-y*e],D=1+4*s.k,u=D<-.001?[]:D<.02?[.5]:[(1-Math.sqrt(D))/2,(1+Math.sqrt(D))/2];return L(20,176,340,176,{d:1.6})+L(170,228,170,10,{d:1.6})+lijnpad(fun(x=>p(x,x*x),-2,2),{k:VAK,d:4})+(x0=>L(...p(x0,x0+s.k),...p(2.3,2.3+s.k),{k:BRUIN,d:3.5}))(Math.max(-2.3,-1.3-s.k))+u.map(x=>C(...p(x,x+s.k),7,{k:2})).join('')+T(20,34,`D = ${n1(D)}`,{m:20,k:BRUIN,a:'start'});}}));
 
   X.scan={a:4,c:1,hoog:[3,2,1],lo:-2,hi:2};
   zet('ov-scan',maak({naam:'Een vlakke scanlijn zakt over de grafiek van 4x gedeeld door x² + 1',hoog:226,scenes:[
@@ -162,7 +162,7 @@ const OVANIM=(()=>{
     ['Het water staat nu op −2. Het raakt net het dal. Twee punten.',{w:-2}],
     ['Op hoogte 0 staat het water tussen dal en top. Drie punten.',{w:0}],
     ['Boven de top van 2 is er weer één punt over.',{w:3}]],
-  teken:s=>{const p=(x,y)=>[180+x*62,118-y*25],w=s.w,g=x=>x**3-3*x-w,u=[];for(let i=0;i<400;i++){const a=-2.5+i*.0125,b=a+.0125;if(g(a)*g(b)<=0)u.push((a+b)/2);}const v=u.filter((x,i)=>!i||x-u[i-1]>.09);if(Math.abs(Math.abs(w)-2)<.012&&v.length<2)v.push(w<0?1:-1);return R(20,p(0,w)[1],320,Math.max(1,222-p(0,w)[1]),{k:'licht',r:false})+L(180,14,180,222,{k:GRIJS,d:1.4})+lijnpad(fun(x=>p(x,x**3-3*x),-2.33,2.33),{k:BRUIN,d:4})+L(20,p(0,w)[1],340,p(0,w)[1],{k:VAK,d:3})+v.map(x=>C(...p(x,w),7,{k:2})).join('')+T(24,p(0,w)[1]-8,`peil ${n1(w)}`,{k:VAK,a:'start'});}}));
+  teken:s=>{const p=(x,y)=>[180+x*62,118-y*25],w=s.w,g=x=>x**3-3*x-w,u=[];for(let i=0;i<400;i++){const a=-2.5+i*.0125,b=a+.0125;if(g(a)*g(b)<=0)u.push((a+b)/2);}const v=u.filter((x,i)=>!i||x-u[i-1]>.09);if(Math.abs(Math.abs(w)-2)<.012&&v.length<2)v.push(w<0?1:-1);return R(20,p(0,w)[1],320,Math.max(1,222-p(0,w)[1]),{k:'licht',r:false})+L(180,14,180,222,{k:GRIJS,d:1.4})+lijnpad(fun(x=>p(x,x**3-3*x),-2.33,2.33),{k:BRUIN,d:4})+L(20,p(0,w)[1],340,p(0,w)[1],{k:VAK,d:3})+v.map(x=>C(...p(x,w),7,{k:2})).join('')+T(24,24,`peil ${n1(w)}`,{k:VAK,a:'start'});}}));
 
   X.samen={p:-3,q:[0,1,2,3]};
   zet('ov-samen',maak({naam:'Twee oplossingen op een getallenlijn lopen naar elkaar toe, vallen samen en verdwijnen',hoog:176,scenes:[
@@ -290,6 +290,5 @@ const HULP={
   'ov-f-d3':{geen:'fout en goed staan naast elkaar; de hulp staat bij De discriminant D = −4p³ − 27q²'},
   vervolg:[
     {naar:'imaginaire-getallen.html',tekst:'Imaginaire getallen',waarom:'Daar vind je de oplossingen die je in de grafiek niet ziet.'},
-    {naar:'ruimtelab.html',tekst:'Ruimtemeetkunde',waarom:'Met een derde letter krijg je vlakken in de ruimte.'},
     {naar:'logica-bewijzen.html',tekst:'Logica, verzamelingen en bewijzen',waarom:'Daar leer je hoe je een ongelijkheid voor alle getallen bewijst.'}]
 };
