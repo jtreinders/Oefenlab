@@ -5074,6 +5074,26 @@
     ]
   },
   {
+    "id": "hulpknoppen-nederlands-grammatica",
+    "publicatiedatum": null,
+    "titel": "Extra hulp bij grammatica, NT2 en uitspraak",
+    "omschrijving": "Lukt het nog niet met de uitleg over zinsdelen, woordsoorten of klanken? Klik op Ik snap het nog niet. Je krijgt een andere uitleg met een korte animatie. Ook bij Nederlands leren (NT2) en Gesprekken voeren.",
+    "vak": "nederlands",
+    "lab": null,
+    "onderdeel": "Uitleg",
+    "url": null,
+    "type": "verbeterd",
+    "prs": [
+      2645
+    ],
+    "status": "concept",
+    "publicatiebewijs": null,
+    "bewijsbestanden": [
+      "nederlands/grammaticalab/uitleghulp.js",
+      "nederlands/taallabs/nt2/uitleghulp.js"
+    ]
+  },
+  {
     "id": "bouwtechnieklab-nieuw",
     "publicatiedatum": "2026-12-13",
     "titel": "Bouwtechnieklab",
