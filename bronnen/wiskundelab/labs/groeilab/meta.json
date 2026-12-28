@@ -3,5 +3,9 @@
  "paginatitel": "Groei – groeifactor en exponentiële groei",
  "ondertitel": "lineaire en exponentiële groei",
  "beschrijving": "Werk met groeifactoren en procenten, stel formules op voor exponentiële groei en herken lineaire en exponentiële groei.",
- "beeldnaam": "De grafiek"
+ "beeldnaam": "De grafiek",
+ "scripts": [
+  "uitlegbeeld.js",
+  "uitlegrooster.js"
+ ]
 }

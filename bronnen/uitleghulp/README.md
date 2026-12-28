@@ -41,7 +41,7 @@ Het labsjabloon (`bronnen/lab-sjabloon/`) heeft de knoppen nog niet; dat staat i
 | Verbranden en blussen, Ontleden en aantonen (ronde 3) | `uitleghulp.js` in de map van het lab (`site/scheikunde/<lab>/`); de stappen staan in `WALK` in `index.html`. In `controle.mjs` één regel `skIndex('Naam', 'map')` |
 | Massa en massapercentage (uitrol #2276, ronde 9) | `site/scheikunde/massalab-uitleghulp.js`; de stappen staan met een `uid` in `ML_WALK` in `massalab.html`. In `controle.mjs` één regel `skLos(…)` |
 | Zouten, Metalen, Zeep en schoonmaken, Aardolie en kunststoffen, Broeikaseffect (ronde 9) | `uitleghulp.js` in de map van het lab (`site/scheikunde/<lab>/`; Zeep is `schoonmaak`, Aardolie is `koolstof`); de stappen staan in `WALK` in `index.html`. In `controle.mjs` één regel `skIndex('Naam', 'map')`. Zouten voor havo/vwo heeft een eigen bestand: `zouten/vwo-uitleghulp.js`, met de stappen in `vwo-app.js` |
-| Reactiesnelheid, Chemisch rekenen, Zuren en basen (uitrol #2276, ronde 14) | Per niveau een bestand in de map van het lab (`site/scheikunde/<lab>/`): `uitleghulp.js` (vmbo) en `vwo-uitleghulp.js` (havo/vwo en hbo/wo). De stappen staan in `WALK` in `index.html` en `vwo-app.js`; Zuren en basen heeft voor 3TL ook `WALK3`. Bij Chemisch rekenen (vmbo) komen de stappen uit `kern.js` en geeft `STAPPEN` in het hulpbestand de ID's per soort voorbeeld |
+| Reactiesnelheid, Chemisch rekenen, Zuren en basen (uitrol #2276, ronde 15) | Per niveau een bestand in de map van het lab (`site/scheikunde/<lab>/`): `uitleghulp.js` (vmbo) en `vwo-uitleghulp.js` (havo/vwo en hbo/wo). De stappen staan in `WALK` in `index.html` en `vwo-app.js`; Zuren en basen heeft voor 3TL ook `WALK3`. Bij Chemisch rekenen (vmbo) komen de stappen uit `kern.js` en geeft `STAPPEN` in het hulpbestand de ID's per soort voorbeeld |
 | Titreren (ronde 14) | `site/scheikunde/titreerlab-uitleghulp.js`; de stappen staan met een `uid` in `TL_WALK` in `titreerlab.html` |
 | Hoger onderwijs (uitrol #2275): Spectroscopie, Additie aan alkenen, Aromatische substitutie, Orbitalen en elektronenconfiguratie | `uitleghulp.js` in de map van het lab (`site/hoger-onderwijs/<lab>/`); de stappen staan in `WALK` in `index.html`. Het lab heeft zelf al een `HULP` (de hulpstanden van Oefenen): de teksten worden daarom geïmporteerd als `UITLEGHULP` |
 | Logische schakelingen | De stappen staan per niveau in `WALK` in `site/techniek/logische-schakelingen/index.html`, met ID's `sb-…` (Systeembord), `ba-…` (Booleaanse algebra) en `dt-…` (Digitale techniek). Teksten: `uitleghulp-basis.js` (`HULP1` en `HULP2`, ronde 10) en `uitleghulp.js` (niveau 3). Elk niveau heeft een eigen `vervolg` |
@@ -62,6 +62,7 @@ Het labsjabloon (`bronnen/lab-sjabloon/`) heeft de knoppen nog niet; dat staat i
 | Vlakke figuren (ronde 5) | Bron: `bronnen/vlakke-figuren/uitleghulp.js`, één bestand voor zeven pagina's; daarna `build_vf.py`. Onder een stuk uitlegtekst staat `<div data-hulp="vf-…">` (in `build_vf.py`), de stappen van de speler hebben een `id` in `vf1.js` t/m `vf4.js` |
 | Stelling van Pythagoras (ronde 5) | `hulp.js` in `bronnen/wiskundelab/labs/pythagoraslab/`, daarna `bouw.py`. Een lab dat de tekenhulp nodig heeft, zet `"scripts": ["uitlegbeeld.js"]` in `meta.json` |
 | Ruimtefiguren, Afronden en omrekenen, Imaginaire getallen (uitrol #2276, ronde 12) | `hulp.js` in `bronnen/wiskundelab/labs/<id>/`, daarna `bouw.py`. In `controle.mjs` één regel `wis('Naam', 'id')` |
+| Lijnen en stelsels, Parabolen, Ongelijkheden, Herleiden, Rekenen met letters, Groei (uitrol #2276, ronde 15) | Zelfde opzet als de regel hierboven. Grafieken tekenen met `site/wiskunde/uitlegrooster.js` (`"scripts": ["uitlegbeeld.js", "uitlegrooster.js"]` in `meta.json`) |
 | Procenten (ronde 12) | `site/wiskunde/procentenlab/uitleghulp.js`; de stappen staan in `VOORBEELDEN` in `index.html`. De ID's `kaart-…` horen bij twee vaste blokken onder de stappen |
 | Koershoekmeter (ronde 12) | `site/wiskunde/koershoekmeter-uitleghulp.js`; de stappen staan in `STEPS` in `koershoekmeter.html`, `koers-kaart` hoort bij de lijst eronder |
 | Vergelijkingen oplossen (ronde 12) | Bron: `bronnen/vergelijkingen/uitleghulp.js`, één bestand voor tien pagina's; daarna `build2.py`. Een stuk uitleg krijgt `H('id')` in `build2.py`, een stap van een voorbeeld een `hid` in `p1.js` t/m `pl.js`. De balansmethode zelf (`balansmethode.html`, in een iframe) heeft geen knoppen |
@@ -537,6 +538,16 @@ en bladert de leerling zelf door de beelden.
   - Pythagoras: `py-draaien`, `py-bewijs`, `py-water`, `py-touw`, `py-nul`, `py-paal`, `py-gras`.
   - Statistiek: `st-as`, `st-laden`, `st-nacht`, `st-honderd`, `st-delen`, `st-zakjes` en `st-weging` (zelfde bouwer), `st-lengte`, `st-zakgeld`, `st-elastiek`.
   - Kans: `ka-siroop`, `ka-stenen`, `ka-bakje`, `ka-handen`, `ka-routes`.
+- **Wiskunde havo/vwo, ronde 15 van #2276.** Ook met `WisBeeld`. Test: `bronnen/tests/uitleghulp-ronde-15.test.mjs`.
+  - **Assenstelsel met grafiek** staat als bouwsteen in `site/wiskunde/uitlegrooster.js`: `WisRooster.stelsel({x:[van,tot], y:[van,tot], h, ystap})` geeft
+    `X`, `Y`, `raster({xs, ys, xnaam, ynaam})` en `graf(f, opties, van, tot)`. De grafiek wordt afgeknipt op de rand van het rooster. Laad het na `uitlegbeeld.js`.
+  - Lijnen en stelsels: `li-trap`, `li-helling`, `li-terug`, `li-assen`, `li-taxi`, `li-doos`, `li-paren`.
+  - Parabolen: `pa-haakjes`, `pa-benen`, `pa-smal`, `pa-top`, `pa-nul`, `pa-schuif`, `pa-familie`, `pa-knop`, `pa-d`.
+  - Ongelijkheden: `on-spiegel`, `on-interval`, `on-onder`, `on-dal`, `on-zweef`.
+  - Herleiden: `he-zakjes`, `he-bek`, `he-streep`, `he-delen`, `he-wortel`, `he-afsplits`, `he-omweg`.
+  - Rekenen met letters: `le-zakjes`, `le-vierkant`, `le-tegels`, `le-groepjes`, `le-strook`, `le-komma`.
+  - Groei: `gr-honderd`, `gr-sneeuwbal`, `gr-tabel`, `gr-dubbel`, `gr-half`.
+  - In een tekening is `<` een teken van svg: schrijf `&lt;` in tekst die je met `T(...)` tekent.
 - **Wiskunde onderbouw, ronde 12 van #2276.** Ook met `WisBeeld`. Test: `bronnen/tests/uitleghulp-ronde-12.test.mjs`.
   - **De echte koershoekmeter en geodriehoek** (wens JT 27-12-2026) staan als bouwsteen in `site/wiskunde/meetinstrumenten.js` (`WisMeet`). Gebruik ze als er in een
     animatie een hoek wordt gemeten. Laad het bestand na `uitlegbeeld.js`; voor de koershoekmeter ook `koershoekmeter-instrument.js`. Zet de uitkomst groot ernaast.
@@ -568,7 +579,7 @@ en bladert de leerling zelf door de beelden.
   - Broeikaseffect: `bk-schommel` (ritme van infrarood), `bk-deken`, `bk-bad` (nieuw evenwicht), `bk-piep` (versterkt zichzelf), `bk-zwaar` (12 wordt 44).
   - **Bijschriften in het beeld:** geef de tekst onderin in elke scène hetzelfde id en dezelfde plek. Dan wisselt hij in één keer; met een nieuw id lopen de oude en de nieuwe tekst even door elkaar.
 - **Scheikunde, ronde 14 van #2276.** De bouwstenen staan in `site/scheikunde/hulpbouw.js`: `hekAnimatie` (ballen over een hek: energie van botsingen), `inGlas` (verdunnen), `vangAnimatie`
-  (gooien en vangen van H⁺), `parenAnimatie` (H⁺ en OH⁻ in paren) en `KNIKKERS` (1 op zoveel). Elke hulptekst met een concreet beeld heeft een animatie (afspraak JT 28-12-2026). Test, ook van elk rekenvoorbeeld: `bronnen/tests/uitleghulp-ronde-14.test.mjs`.
+  (gooien en vangen van H⁺), `parenAnimatie` (H⁺ en OH⁻ in paren) en `KNIKKERS` (1 op zoveel). Elke hulptekst met een concreet beeld heeft een animatie (afspraak JT 28-12-2026). Test, ook van elk rekenvoorbeeld: `bronnen/tests/uitleghulp-ronde-15.test.mjs`.
 
 - **Natuurkunde, ronde 4** (issue #2276). Getekend met `scheikunde/uitlegbeeld.js`. `site/natuurkunde/hulpbeeld.js` geeft de kleuren van natuurkunde, een
   meelopende teller (`getal`) en een klok (`klok.s`) voor dingen die blijven bewegen. Noem een eigen getal in een ding niet `s`, `x`, `y` of `o`: die gebruikt de motor zelf.

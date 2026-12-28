@@ -2,5 +2,9 @@
  "titel": "Lijnen en stelsels",
  "ondertitel": "lineaire functies en stelsels",
  "beschrijving": "Werk met lineaire functies: stel de formule van een lijn op, bereken snijpunten en los stelsels van twee vergelijkingen op.",
- "beeldnaam": "De grafiek"
+ "beeldnaam": "De grafiek",
+ "scripts": [
+  "uitlegbeeld.js",
+  "uitlegrooster.js"
+ ]
 }
