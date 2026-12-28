@@ -364,6 +364,7 @@ export function mount(app) {
       <div class="wstep"><h3>${lesson.title}</h3><p>${lesson.text}</p>${term}
       ${lesson.look ? `<p class="hand"><strong>Kijk in het beeld:</strong> ${lesson.look}</p>` : ''}
       ${level === 'verdieping' && lesson.advanced ? `<p><strong>Verdieping.</strong> ${lesson.advanced}</p>` : ''}</div>
+      ${app.hulp ? window.UitlegHulp.html(lesson.id,app.hulp,{titel:lesson.title,laatste:step === app.lessons.length-1}) : ''}
       <div class="lab-controls">${button('lesson-prev','← Vorige')}${button('lesson-next','Volgende →',true)}
       <button type="button" class="btn sec" data-action="lesson-play" data-play="lesson" data-label="Speel alles af">Speel alles af</button></div>
       </section>${app.reference}`;
@@ -384,6 +385,10 @@ export function mount(app) {
   panels.uitleg.addEventListener('click',event => {
     const control = event.target.closest('button');
     if (!control) return;
+    if (control.closest('.uhulp')) { // Hulp openen zet automatisch afspelen stil.
+      if (control.matches('.uh-knop') && activeAnimation === 'lesson') stop();
+      return;
+    }
     if (control.hasAttribute('data-step')) {
       stop();
       go(+control.dataset.step,`[data-step="${control.dataset.step}"]`);
@@ -752,9 +757,13 @@ export function mount(app) {
     $(`[data-form="${round.stepIndex}"] input[value="${index}"]`,practice)?.focus();
   });
 
+  if (app.hulp) window.UitlegHulp.koppel({gaNaar:id => { stop(); go(app.lessons.findIndex(lesson => lesson.id === id)); }});
   panels.vrij.innerHTML = app.explore;
   app.bind(panels.vrij,api);
   app.attach?.(api);
   const preferred = new URLSearchParams(location.search).get('werkvorm');
-  switchMode(Object.hasOwn(panels,preferred) ? preferred : 'vrij');
+  const terug = app.hulp ? window.UitlegHulp.hervat() : null;
+  const vervolg = terug ? app.lessons.findIndex(lesson => lesson.id === terug) : -1;
+  if (vervolg >= 0) step = vervolg;
+  switchMode(vervolg >= 0 ? 'uitleg' : Object.hasOwn(panels,preferred) ? preferred : 'vrij');
 }
