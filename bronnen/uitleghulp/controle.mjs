@@ -52,6 +52,7 @@ const wis = (naam, id) => ({ naam, vak: 'wiskunde', pagina: `wiskunde/${id}.html
 /* Wiskundelabs met een los hulpbestand (gewoon script) dat window[naam] zet; de tekenhulp is site/wiskunde/uitlegbeeld.js. */
 await laad('site/wiskunde/uitlegbeeld.js');
 await laad('site/wiskunde/meetinstrumenten.js');
+await laad('site/wiskunde/uitlegrooster.js');
 const wisLos = (naam, pagina, hulpbestand, sleutel, stappen) => ({ naam, vak: 'wiskunde', pagina: `wiskunde/${pagina}`, stappen,
   hulp: async () => { await laad(`site/wiskunde/${hulpbestand}`); return window[sleutel]; } });
 const uitWalks = bestand => () => alle(stuk(lees(`site/wiskunde/${bestand}`), 'const WALKS=[', 'let WI=0'), /\{id:'([^']+)',t:/g);
@@ -218,6 +219,12 @@ const LABS = [
   wis('Ruimtefiguren', 'ruimtelab'),
   wis('Afronden en omrekenen', 'eenhedenlab'),
   wis('Imaginaire getallen', 'imaginaire-getallen'),
+  wis('Lijnen en stelsels', 'lijnenlab'),
+  wis('Parabolen', 'parabolenlab'),
+  wis('Ongelijkheden', 'ongelijkhedenlab'),
+  wis('Herleiden', 'herleidlab'),
+  wis('Rekenen met letters', 'letterslab'),
+  wis('Groei', 'groeilab'),
   wisLos('Procenten', 'procentenlab/index.html', 'procentenlab/uitleghulp.js', 'HULP_PROCENTEN',
     () => { const t = lees('site/wiskunde/procentenlab/index.html'); return [...alle(stuk(t, 'const VOORBEELDEN=[', 'let U={'), /\{id:'([^']+)',t:/g), ...alle(t, /hulp\('(kaart-[a-z]+)'/g)]; }),
   wisLos('Koershoekmeter', 'koershoekmeter.html', 'koershoekmeter-uitleghulp.js', 'HULP_KOERSHOEKMETER',

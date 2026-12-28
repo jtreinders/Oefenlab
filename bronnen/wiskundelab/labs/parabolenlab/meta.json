@@ -3,5 +3,9 @@
  "paginatitel": "Parabolen – kwadratische functies",
  "ondertitel": "kwadratische functies en hun grafiek",
  "beschrijving": "Werk met kwadratische functies: functiewaarden, dal- en bergparabool, de top, de nulpuntvorm, de topvorm en formules van parabolen opstellen.",
- "beeldnaam": "De grafiek"
+ "beeldnaam": "De grafiek",
+ "scripts": [
+  "uitlegbeeld.js",
+  "uitlegrooster.js"
+ ]
 }

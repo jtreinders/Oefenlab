@@ -13,7 +13,7 @@ vm.runInContext(`const esc=t=>String(t);const rnd=(a,b)=>a+Math.floor(Math.rando
 const hussel=a=>a.slice().sort(()=>Math.random()-.5);
 const nl=n=>{const r=Math.round(n*1000)/1000;return (Object.is(r,-0)?'0':String(r)).replace('.',',').replace('-','−');};
 const ggd=(a,b)=>{a=Math.abs(a);b=Math.abs(b);while(b){[a,b]=[b,a%b];}return a;};
-const lees=(k,f)=>f;const bewaar=()=>{};const $=()=>null;const toon=()=>{};const caption=()=>{};const schuif=()=>'';const vrijKop=()=>'';
+const lees=(k,f)=>f;const bewaar=()=>{};const $=()=>null;const toon=()=>{};const caption=()=>{};const schuif=()=>'';const vrijKop=()=>'';const HULP={};
 `+fs.readFileSync(pad,'utf8'),ctx);
 const L=ctx.window.Letterslab;
 const herleid=s=>{const v=L.leesVT(s);return v?L.toonVT(v):null;};
