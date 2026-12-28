@@ -90,7 +90,7 @@ test('zelfcheck verschijnt alleen na het zoekvoorbeeld, met dezelfde vier contro
     const el=s=>{if(!nodes.has(s))nodes.set(s,{innerHTML:'',hidden:false,focus(){},classList:{toggle(){}}});return nodes.get(s)};
     const doc={querySelector:el,querySelectorAll:()=>[],body:el('body')};
     const storage={getItem:k=>JSON.stringify(k.endsWith('-niveau')?nv:k.endsWith('-tab')?'uitleg':null),setItem(){}};
-    new Function('K','document','localStorage','globalThis','UitlegHulp','HULP',script)(K,doc,storage,{},{html:()=>'',koppel(){},hervat:()=>null},{});
+    new Function('K','document','localStorage','globalThis','UitlegHulp','HULP','window',script)(K,doc,storage,{},{html:()=>'',koppel(){},hervat:()=>null},{},{Niveau:{start:(l,eigen)=>eigen,bewaar(){}}});
     for(let i=0;i<4;i++){
       const left=el('#left').innerHTML;
       assert.match(left,new RegExp('Stap '+(i+1)+' van 4'));

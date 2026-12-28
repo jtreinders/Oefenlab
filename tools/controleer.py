@@ -221,8 +221,10 @@ def niveaus_in_lab(pagina):
     if os.path.isdir(pad): pad = os.path.join(pad, 'index.html')
     if not pad.endswith('.html') or not os.path.exists(pad): return None
     s = open(pad, encoding='utf-8').read()
+    map_ = os.path.dirname(pad)
+    if 'src="lab.js"' in s: s += open(os.path.join(map_, 'lab.js'), encoding='utf-8').read()
     if 'gedeeld/stappenlab.js' in s:
-        kern = open(os.path.join(os.path.dirname(pad), 'kern.js'), encoding='utf-8').read()
+        kern = open(os.path.join(map_, 'kern.js'), encoding='utf-8').read()
         namen = re.findall(r"naam: '([^']+)'", re.search(r'NIVEAUS = \[(.*?)\];', kern, re.S).group(1))
     else:
         blok = re.search(r'id="niv"[^>]*>(.*?)</(?:div|select)>', s, re.S)

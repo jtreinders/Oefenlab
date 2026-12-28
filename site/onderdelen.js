@@ -342,7 +342,7 @@ window.ONDERDELEN = [
     titel: "Osmose", soort: "Lab",
     schooltype: "beide", bouw: "beide", kwaliteitsstatus: "ontwikkeling",
     tekst: "Zet een cel in zoet, gelijk en zout water. Zie turgor en plasmolyse en oefen met het model.",
-    zoektekst: "Zet een plantencel en een dierlijke cel in zoet water, water dat even zout is als de cel, en zout water. Voorspel wat er gebeurt en zie de celinhoud loslaten van de celwand (plasmolyse). Drie niveaus: vmbo-b/k, vmbo-gt/havo en havo/vwo met mOsm/L en waterpotentiaal.",
+    zoektekst: "Zet een plantencel en een dierlijke cel in zoet water, water dat even zout is als de cel, en zout water. Voorspel wat er gebeurt en zie de celinhoud loslaten van de celwand (plasmolyse). Vmbo-b/k en vmbo-gt met drie baden, en een eigen pagina voor havo/vwo met mOsm/L en waterpotentiaal.",
     plaatje: "img/osmoselab.jpg",
     bestand: "biologie/osmose/osmoselab.html"
   },
@@ -1991,6 +1991,15 @@ window.ONDERDELEN = [
     bestand: "wiskunde/kansverdelingen.html"
   },
   {
+    vak: "wiskunde", onderwerp: "procenten",
+    titel: "Steekproef en toetsen",
+    schooltype: "havo/vwo", bouw: "bovenbouw", kwaliteitsstatus: "ontwikkeling",
+    soort: "Lab",
+    tekst: "Zeg iets over een grote groep met een steekproef. Toets een vermoeden en onderzoek een verband.", zoektekst: "Statistiek, betrouwbaarheidsinterval, aselect, phi, effectgrootte, spreidingsdiagram, correlatie, regressielijn, residu, nulhypothese, overschrijdingskans, p-waarde, significantie, t-toets, chi-kwadraat, onderscheidend vermogen, kleinste kwadraten.",
+    plaatje: "img/steekproef-en-toetsen.jpg",
+    bestand: "wiskunde/steekproef-en-toetsen.html"
+  },
+  {
     vak: "rekenen", onderwerp: "rekenen",
     titel: "Rekenmachine fx-82NL+",
     schooltype: "geen", bouw: "geen",
@@ -2016,6 +2025,15 @@ window.ONDERDELEN = [
     tekst: "Snij een kegel door en reken met de parabool, ellips en hyperbool.", zoektekst: "Herken kegelsneden aan de vergelijking. Bereken brandpunt, richtlijn, halve assen, asymptoten en excentriciteit. Werk met verschoven krommen, een parametervoorstelling, een raaklijn en snijpunten met een lijn.",
     plaatje: "img/kegelsneden.jpg",
     bestand: "wiskunde/kegelsneden.html"
+  },
+  {
+    vak: "wiskunde", onderwerp: "verdieping",
+    titel: "Rente en beleggen",
+    schooltype: "havo/vwo", bouw: "bovenbouw", kwaliteitsstatus: "ontwikkeling",
+    soort: "Lab",
+    tekst: "Reken met rente op rente, afschrijving, vaste inleg en een eenvoudig model voor opties.", zoektekst: "Financiële wiskunde, winst en verlies, enkelvoudige rente, samengestelde rente, groeifactor, effectieve rente, contante waarde, meetkundige reeks, sparen, lenen, rendement, calloptie, putoptie, binomiaal model.",
+    plaatje: "img/rente-en-beleggen.jpg",
+    bestand: "wiskunde/rente-en-beleggen.html"
   },
   {
     vak: "wiskunde", onderwerp: "verdieping",
@@ -2155,7 +2173,7 @@ window.ONDERDELEN = [
     vak: "natuurkunde", onderwerp: "elektriciteit",
     titel: "Elektrische velden", schooltype: "havo/vwo", bouw: "beide", kwaliteitsstatus: "ontwikkeling",
     soort: "Lab",
-    tekst: "Wrijf een ballon op, bekijk veldlijnen en versnel een elektron tussen twee platen.", zoektekst: "Statische elektriciteit, lading, wrijven, aantrekken en afstoten, influentie, aarden, vonk, wet van Coulomb, veldlijnen, elektrische veldsterkte, homogeen veld, condensatorplaten, elektronvolt, versnelspanning en röntgenbuis. Klas 3 havo en vwo en vwo bovenbouw.",
+    tekst: "Wrijf een ballon op, bekijk veldlijnen en versnel een elektron tussen twee platen.", zoektekst: "Statische elektriciteit, lading, wrijven, aantrekken en afstoten, influentie, aarden, vonk, wet van Coulomb, veldlijnen, elektrische veldsterkte, homogeen veld, condensatorplaten, elektronvolt, versnelspanning en röntgenbuis. Klas 3 havo en vwo, en een eigen pagina voor vwo bovenbouw.",
     plaatje: "img/elektrische-velden.jpg",
     bestand: "natuurkunde/elektrische-velden/index.html"
   },
@@ -4135,6 +4153,14 @@ window.ONDERDELEN = [
 
   {
     vak: "duits", onderwerp: "grammatica",
+    titel: "Grammatica bovenbouw: alles", soort: "Lab", schooltype: "havo/vwo", bouw: "bovenbouw", kwaliteitsstatus: "ontwikkeling",
+    tekst: "Twaalf onderdelen van de Duitse grammatica voor de bovenbouw in één lab.", zoektekst: "Duitse grammatica voor havo en vwo bovenbouw in één lab: verleden tijd, sterke werkwoorden, naamvallen, Genitiv, bijvoeglijk naamwoord, vergelijken en voorzetsels.",
+    plaatje: "img/duits-bovenbouw.jpg",
+    bestand: "duits/grammatica/bovenbouw.html"
+  },
+
+  {
+    vak: "duits", onderwerp: "grammatica",
     titel: "Grammatica per onderwerp", soort: "Overzicht", schooltype: "beide", bouw: "onderbouw",
     tekst: "Kies één onderwerp: werkwoorden, woordsoorten, zinsbouw, spelling of getallen.", zoektekst: "Alle onderwerpen van de Duitse grammatica op een rij: werkwoorden, woordsoorten, zinsbouw, spelling, getallen en kloktijden. Elk onderwerp heeft een eigen lab.",
     plaatje: "img/duits-overzicht-grammatica.jpg",
@@ -4323,6 +4349,102 @@ window.ONDERDELEN = [
     tekst: "Draai zelf aan de klok en leer halb vier, Viertel nach acht en fünf vor halb.", zoektekst: "Klokkijken in het Duits: hele en halve uren, kwartieren, Viertel vor en nach, fünf vor halb, um acht Uhr. Met een klok die je zelf draait.",
     plaatje: "img/duits-kloktijden.jpg",
     bestand: "duits/grammatica/kloktijden.html"
+  },
+
+  {
+    vak: "duits", onderwerp: "werkwoorden",
+    titel: "Verleden tijd: regelmatig", soort: "Lab", schooltype: "havo/vwo", bouw: "bovenbouw", kwaliteitsstatus: "ontwikkeling",
+    tekst: "Maak de verleden tijd: wohnte, arbeitete, dachte. Met uitleg en drie stappen.", zoektekst: "präteritum imperfekt imperfectum zwakke werkwoorden",
+    plaatje: "img/duits-praeteritum-regelmatig.jpg",
+    bestand: "duits/grammatica/praeteritum-regelmatig.html"
+  },
+
+  {
+    vak: "duits", onderwerp: "werkwoorden",
+    titel: "Verleden tijd: konnte, musste", soort: "Lab", schooltype: "havo/vwo", bouw: "bovenbouw", kwaliteitsstatus: "ontwikkeling",
+    tekst: "Zeg wat je kon, moest, mocht en wist: konnte, musste, durfte, wusste.", zoektekst: "präteritum modale werkwoorden wollte sollte mochte wissen",
+    plaatje: "img/duits-praeteritum-modaal.jpg",
+    bestand: "duits/grammatica/praeteritum-modaal.html"
+  },
+
+  {
+    vak: "duits", onderwerp: "werkwoorden",
+    titel: "Sterke werkwoorden: drie vormen", soort: "Lab", schooltype: "havo/vwo", bouw: "bovenbouw", kwaliteitsstatus: "ontwikkeling",
+    tekst: "Leer de rijtjes per patroon: fahren, fuhr, gefahren. Met uitleg en drie stappen.", zoektekst: "präteritum perfekt onregelmatige werkwoorden stamvormen",
+    plaatje: "img/duits-sterke-werkwoorden-vormen.jpg",
+    bestand: "duits/grammatica/sterke-werkwoorden-vormen.html"
+  },
+
+  {
+    vak: "duits", onderwerp: "werkwoorden",
+    titel: "Würde, könnte, hätte", soort: "Lab", schooltype: "havo/vwo", bouw: "bovenbouw", kwaliteitsstatus: "ontwikkeling",
+    tekst: "Vraag iets beleefd en vertel wat je zou willen. Zie ook het verschil met wurde.", zoektekst: "konjunktiv ii wäre möchte wens beleefd",
+    plaatje: "img/duits-wuerde-haette.jpg",
+    bestand: "duits/grammatica/wuerde-haette.html"
+  },
+
+  {
+    vak: "duits", onderwerp: "woordsoorten",
+    titel: "Welke naamval hoort hier?", soort: "Lab", schooltype: "havo/vwo", bouw: "bovenbouw", kwaliteitsstatus: "ontwikkeling",
+    tekst: "Zoek stap voor stap uit of je Nominativ, Akkusativ of Dativ nodig hebt.", zoektekst: "zinsdelen onderwerp lijdend meewerkend voorwerp naamwoordelijk deel",
+    plaatje: "img/duits-naamval-kiezen.jpg",
+    bestand: "duits/grammatica/naamval-kiezen.html"
+  },
+
+  {
+    vak: "duits", onderwerp: "woordsoorten",
+    titel: "Dieser, jeder, welcher", soort: "Lab", schooltype: "havo/vwo", bouw: "bovenbouw", kwaliteitsstatus: "ontwikkeling",
+    tekst: "Zeg deze, elke en welke in de goede naamval: dieser, diesen, diesem.", zoektekst: "aanwijzend voornaamwoord uitgang",
+    plaatje: "img/duits-dieser-jeder-welcher.jpg",
+    bestand: "duits/grammatica/dieser-jeder-welcher.html"
+  },
+
+  {
+    vak: "duits", onderwerp: "woordsoorten",
+    titel: "Mein en kein in elke naamval", soort: "Lab", schooltype: "havo/vwo", bouw: "bovenbouw", kwaliteitsstatus: "ontwikkeling",
+    tekst: "Geef mein, dein, unser en kein de goede uitgang: meinen, meinem, meiner.", zoektekst: "bezittelijk voornaamwoord ein uitgang",
+    plaatje: "img/duits-mein-kein-naamvallen.jpg",
+    bestand: "duits/grammatica/mein-kein-naamvallen.html"
+  },
+
+  {
+    vak: "duits", onderwerp: "woordsoorten",
+    titel: "Genitiv", soort: "Lab", schooltype: "havo/vwo", bouw: "bovenbouw", kwaliteitsstatus: "ontwikkeling",
+    tekst: "Zeg van wie iets is: das Auto des Vaters, die Tasche der Mutter, Annas Hund.", zoektekst: "tweede naamval bezit",
+    plaatje: "img/duits-genitiv.jpg",
+    bestand: "duits/grammatica/genitiv.html"
+  },
+
+  {
+    vak: "duits", onderwerp: "woordsoorten",
+    titel: "Bijvoeglijk naamwoord na der", soort: "Lab", schooltype: "havo/vwo", bouw: "bovenbouw", kwaliteitsstatus: "ontwikkeling",
+    tekst: "Kies -e of -en: der kleine Hund, den kleinen Hund. Met uitleg en drie stappen.", zoektekst: "adjektiv verbuiging uitgang",
+    plaatje: "img/duits-bijvoeglijk-na-der.jpg",
+    bestand: "duits/grammatica/bijvoeglijk-na-der.html"
+  },
+
+  {
+    vak: "duits", onderwerp: "woordsoorten",
+    titel: "Bijvoeglijk naamwoord na ein", soort: "Lab", schooltype: "havo/vwo", bouw: "bovenbouw", kwaliteitsstatus: "ontwikkeling",
+    tekst: "Kies -er, -es, -e of -en: ein kleiner Hund, ein kleines Kind.", zoektekst: "adjektiv verbuiging mein kein uitgang",
+    plaatje: "img/duits-bijvoeglijk-na-ein.jpg",
+    bestand: "duits/grammatica/bijvoeglijk-na-ein.html"
+  },
+
+  {
+    vak: "duits", onderwerp: "woordsoorten",
+    titel: "Vergelijken: als of wie", soort: "Lab", schooltype: "havo/vwo", bouw: "bovenbouw", kwaliteitsstatus: "ontwikkeling",
+    tekst: "Vergelijk mensen en dingen: größer als, so groß wie, am größten.", zoektekst: "trappen van vergelijking komparativ superlativ",
+    plaatje: "img/duits-vergelijken.jpg",
+    bestand: "duits/grammatica/vergelijken.html"
+  },
+
+  {
+    vak: "duits", onderwerp: "woordsoorten",
+    titel: "Naar: nach, zu, in, an, auf", soort: "Lab", schooltype: "havo/vwo", bouw: "bovenbouw", kwaliteitsstatus: "ontwikkeling",
+    tekst: "Kies het goede woord voor naar: nach Berlin, zum Arzt, ins Kino, ans Meer.", zoektekst: "voorzetsels nach Hause zu Hause",
+    plaatje: "img/duits-welk-voorzetsel.jpg",
+    bestand: "duits/grammatica/welk-voorzetsel.html"
   },
 
   {

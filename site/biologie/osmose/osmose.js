@@ -41,13 +41,19 @@ function bewaar() {
   try { localStorage.setItem(SLEUTEL, JSON.stringify(st)); } catch { /* geen opslag */ }
 }
 
+// Vmbo (osmoselab.html) en havo/vwo (havo-vwo.html) hebben een eigen pagina met dezelfde code. De niveauknoppen in de html bepalen welke niveaus hier horen.
+const { Niveau } = window;
+const HIER = [...document.querySelectorAll('[data-niveau]')].map(b => b.dataset.niveau);
+const LIJST = Object.keys(niveaus).map(id => ({ id, naam: niveaus[id].naam, ...(HIER.includes(id) ? {} : { pagina: document.querySelector(`.nivlink[href*="${id === 'hv' ? 'havo-vwo' : id}"]`).getAttribute('href') }) }));
+const EIGEN = LIJST.filter(n => !n.pagina);
 // Deeplinks: #oefen, #oefenen, #uitleg, #vrij of ?tab=…; ?niveau=bk|gt|hv.
 const zoek = new URLSearchParams(location.search);
 const gevraagd = (location.hash.slice(1) || zoek.get('tab') || '').replace(/^oefen$/, 'oefenen');
 if (tabNamen.includes(gevraagd)) st.tab = gevraagd;
-if (niveaus[zoek.get('niveau')]) st.niveau = zoek.get('niveau');
 if (!tabNamen.includes(st.tab)) st.tab = 'vrij';
-if (!niveaus[st.niveau]) st.niveau = 'bk';
+Niveau.paginas(LIJST, HIER.includes('bk') ? 'bk' : null, st.niveau);
+{ const nieuw = Niveau.start(EIGEN, st.niveau); if (nieuw !== st.niveau) Object.assign(st, { niveau: nieuw, les: 0, stap: 0 }); }
+if (st.focus === 'eigen' && st.niveau !== 'hv') st.focus = 'zout';
 
 const plant = () => st.cel === 'plant';
 const hv = () => st.niveau === 'hv';
@@ -323,7 +329,7 @@ function renderUitleg(focusKop = false) {
 }
 // Een stap kan in meer niveaus staan: zoek eerst in het gekozen niveau.
 function gaNaarStap(id) {
-  for (const niveau of [st.niveau, ...Object.keys(lessen)]) {
+  for (const niveau of [st.niveau, ...HIER]) {
     const les = lessen[niveau].findIndex(l => l.stappen.some(s => s[3] === id));
     if (les < 0) continue;
     stopAuto();
@@ -394,6 +400,7 @@ $('nav.tabs').addEventListener('keydown', e => {
 document.querySelectorAll('[data-niveau]').forEach(b => b.addEventListener('click', () => {
   st.niveau = b.dataset.niveau;
   st.les = 0; st.stap = 0;
+  Niveau.bewaar(LIJST, st.niveau);
   if (st.focus === 'eigen' && !hv()) st.focus = 'zout';
   render();
   b.focus();

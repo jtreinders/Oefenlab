@@ -170,8 +170,8 @@ footer{margin-top:20px;color:var(--soft);font-size:.9rem}
 <header>
   <div><h1>Spijsvertering</h1><oefenlab-visie></oefenlab-visie><p>Volg je eten van mond tot anus, zoom in op elk orgaan en ontdek hoe enzymen werken.</p></div>
   <div class="hdr-right">
-    <div class="switch" id="level" role="group" aria-label="Niveau">
-      <button data-lv="onder" aria-pressed="false">Onderbouw</button><button data-lv="boven" aria-pressed="true">Bovenbouw</button>
+    <div class="switch" id="level" role="group" aria-label="Namen van de enzymen">
+      <button data-lv="onder" aria-pressed="false">Enzym 1, 2, 3</button><button data-lv="boven" aria-pressed="true">Echte namen</button>
     </div>
     <nav role="tablist">
       <button class="tab" role="tab" aria-selected="false" data-tab="vrij">Vrij proberen</button>
@@ -817,7 +817,7 @@ function renderUitleg(){
     <div style="display:grid;gap:10px;align-content:start">
      <p>Een enzym is een eiwit dat een stof in stukken knipt. Het heeft een uitsparing met een vaste vorm: het <b>actieve centrum</b>. Alleen de stof met precies de goede vorm past erin, zoals een sleutel in een slot. Daarom breekt ${tx('{amy2}')} wel zetmeel af, maar geen eiwit.</p>
      <p>Na het knippen laat het enzym de stukjes los en pakt het het volgende molecuul. Het enzym zelf blijft heel en kan steeds opnieuw werken.</p>
-     ${LEVEL==='onder'?'<p class="small">In de onderbouw noemen we de enzymen enzym 1 (zetmeel), enzym 2 (eiwit) en enzym 3 (vet). Zet de knop bovenaan op Bovenbouw voor de echte namen.</p>':''}
+     ${LEVEL==='onder'?'<p class="small">Hier heten de enzymen enzym 1 (zetmeel), enzym 2 (eiwit) en enzym 3 (vet). Kies bovenaan <b>Echte namen</b> als je de echte namen wilt zien.</p>':''}
     </div>
     <div class="detail">${lockFigure()}</div>
    </div>
@@ -1153,7 +1153,7 @@ Q.start=function(){Q.started=true;if(!qsvg)makeQuizSvg();Q.intro();};
 Q.intro=function(){
   const st=store.get('quiz',{rondes:0,best:0}); qs.hidden=true;
   qc.innerHTML=`<h2>Oefenen</h2><p>Een ronde heeft 10 vragen: organen aanwijzen, meerkeuzevragen over vertering en enzymen, en stappen in de goede volgorde zetten.</p>
-  <p class="small">Niveau: <b>${LEVEL==='boven'?'bovenbouw':'onderbouw'}</b> (wissel bovenaan). Gemaakte rondes: ${st.rondes} · beste score: ${st.best} van 10. ${st.best>=8?'Gehaald!':'Gehaald bij 8 van 10 goed.'}</p>
+  <p class="small">Namen van de enzymen: <b>${LEVEL==="boven"?"echte namen":"enzym 1, 2, 3"}</b> (wissel bovenaan). Gemaakte rondes: ${st.rondes} · beste score: ${st.best} van 10. ${st.best>=8?'Gehaald!':'Gehaald bij 8 van 10 goed.'}</p>
   <div><button class="btn" id="qGo">Start een ronde</button></div>`;
   $('#qGo').onclick=Q.round;
 };

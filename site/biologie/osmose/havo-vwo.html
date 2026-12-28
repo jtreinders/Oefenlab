@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="nl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Osmose havo/vwo – concentratie en waterpotentiaal | Oefenlab</title>
+<link rel="canonical" href="https://jtreinders.nl/biologie/osmose/havo-vwo.html">
+<meta name="description" content="Reken aan osmose met mOsm/L: hypotoon, isotoon en hypertoon, volume van de cel en waterpotentiaal. Voor havo en vwo.">
+<link rel="stylesheet" href="../../gedeeld/oefenlab.css">
+<link rel="stylesheet" href="../../gedeeld/lab.css">
+<link rel="stylesheet" href="stijl.css">
+<link rel="icon" href="data:,">
+<script src="../../gedeeld/niveau.js"></script>
+<script src="../../gedeeld/onderwijsvisie.js" defer></script>
+</head>
+<body data-vak="biologie">
+<div class="wrap">
+  <header class="top">
+    <div><h1 class="logo">Osmose <small>havo/vwo: concentratie en waterpotentiaal</small></h1><oefenlab-visie></oefenlab-visie></div>
+    <div class="nivwrap"><span id="niveau-label">Niveau</span>
+      <span class="seg" role="group" aria-labelledby="niveau-label">
+        <a class="nivlink" href="osmoselab.html?niveau=bk">vmbo-b/k</a><a class="nivlink" href="osmoselab.html?niveau=gt">vmbo-gt</a><button type="button" data-niveau="hv" aria-pressed="true">havo/vwo</button>
+      </span></div>
+    <nav class="tabs" role="tablist" aria-label="Werkvorm">
+      <button type="button" role="tab" id="tab-vrij" aria-controls="werkblad" data-tab="vrij" aria-selected="true">Vrij proberen</button>
+      <button type="button" role="tab" id="tab-uitleg" aria-controls="werkblad" data-tab="uitleg" tabindex="-1" aria-selected="false">Uitleg</button>
+      <button type="button" role="tab" id="tab-oefenen" aria-controls="werkblad" data-tab="oefenen" tabindex="-1" aria-selected="false">Oefenen</button>
+    </nav>
+  </header>
+  <p id="simulatie-startmelding" role="status">De simulatie wordt geladen. Laad de pagina opnieuw als dit bericht blijft staan.</p>
+  <p class="nivextra"><b>Voorkennis:</b> je weet wat een cel doet in zoet en zout water. Dat zie je bij <a href="osmoselab.html?niveau=gt">Osmose, drie baden</a>.</p>
+  <nav class="proef-links" aria-label="Verwante labs"><a class="leren-link" href="../cellen/cellenlab.html">← Cellen</a></nav>
+  <div class="layout">
+    <main class="left" id="werkblad" role="tabpanel" aria-labelledby="tab-vrij">
+      <noscript>Schakel JavaScript in om het lab te gebruiken.</noscript>
+    </main>
+    <aside class="viewer-card" aria-label="Beeld van het model">
+      <div class="stage" id="stage"></div>
+      <div class="vbar" id="zichtbalk" role="group" aria-label="Wat wil je zien?">
+        <button type="button" class="chipbtn" data-zicht="baden" aria-pressed="true">Drie baden</button>
+        <button type="button" class="chipbtn" data-zicht="dichtbij" aria-pressed="false">Eén cel</button>
+        <button type="button" class="chipbtn" data-zicht="membraan" aria-pressed="false">Membraan</button>
+        <button type="button" class="chipbtn" data-zicht="foto-turgor" aria-pressed="false">Foto · turgor</button>
+        <button type="button" class="chipbtn" data-zicht="foto-plasmolyse" aria-pressed="false">Foto · plasmolyse</button>
+      </div>
+      <div class="legend" id="legenda"></div>
+      <dl class="metingen" id="metingen" aria-label="Metingen" hidden></dl>
+      <div class="caption" id="caption" aria-live="polite"></div>
+    </aside>
+  </div>
+  <details class="card docent uitklap" id="docent"><summary>Voor de docent</summary>
+    <p><strong>Niveau.</strong> Havo en vwo rekenen met mOsm/L en hypo-, iso- en hypertoon. De waterpotentiaal (ψ = ψs + ψp) is alleen voor vwo. De drie baden zonder getallen staan bij <a href="osmoselab.html?niveau=gt">Osmose voor het vmbo</a>; die zijn ook goed te gebruiken als inleiding.</p>
+    <p><strong>Syllabus.</strong> Havo biologie, domein M2.2 (transport): diffusie, osmose, semipermeabel membraan, osmotische waarde, turgor en plasmolyse (<a href="https://examenblad.nl/2026/havo/documenten/syllabus-biologie-havo">syllabus havo</a>). Vwo biologie, M2.2: daarnaast osmotische druk, waterpotentiaal en het verschil tussen plantaardige en dierlijke cellen (<a href="https://examenblad.nl/2025/vwo/documenten/syllabus-biologie-vwo">syllabus vwo</a>).</p>
+    <p><strong>Oefenen.</strong> Drie onderdelen met elk tien of meer vragen. Een ronde trekt zes vragen (vijf in één keer goed = beheerst); een nieuwe ronde geeft zoveel mogelijk andere vragen en begint nooit met de laatst gestelde vraag. Bij de meeste vragen hoort een beeld van het model: de leerling voorspelt eerst (het beeld toont dan de beginstand zonder pijlen) en ziet na een goed antwoord het model na een tijdje. Bij afleesvragen zijn de baden alleen met A, B en C aangeduid en zijn de opgeloste deeltjes weggelaten: de leerling moet het antwoord uit de cel aflezen. Elk fout antwoord krijgt eigen feedback.</p>
+    <p><strong>Model.</strong> Het bad is een groot reservoir met vaste concentratie (zoet water 20, gelijk 300, zout water 600 mOsm/L). De cel bevat 300 mOsm/L en houdt haar opgeloste deeltjes vast zolang het membraan heel is. De volumestap volgt het verschil in waterpotentiaal, met een osmotische term en (bij de plantencel) een drukterm in dezelfde eenheid. ψ is berekend bij 20 °C met ψs = −c·R·T. De dierlijke cel barst bij 150 % van het beginvolume; die grens is een illustratieve keuze. Getallen zijn afgerond, omdat het model geen grotere precisie waarmaakt.</p>
+    <p><strong>Tekening.</strong> De tekening overdrijft bewust. Bij plasmolyse krimpt de breedte van de celinhoud evenredig met het volume (in werkelijkheid ongeveer met de derdemachtswortel), zodat het loslaten van de celwand goed te zien is. Tussen wand en celinhoud staat buitenwater met opgeloste stof, want de celwand laat beide door. Een paars blokje is een groep opgeloste deeltjes; de cel houdt er altijd zes. De waterpijlen staan buiten de cel: de dikke pijl is de netto richting.</p>
+    <p><strong>Bronnen.</strong> <a href="https://openstax.org/books/biology-2e/pages/5-2-passive-transport">OpenStax · Passive Transport</a> en
+    <a href="https://openstax.org/books/biology-2e/pages/30-5-transport-of-water-and-solutes-in-plants">Transport of Water and Solutes in Plants</a>.
+    Microscoopfoto <a href="https://commons.wikimedia.org/wiki/File:Turgid_Elodea_Cells_under_400X_Magnification.jpg">M. Aderholt</a>,
+    <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>, bestaande uitsnede uit Cellen. Microscoopfoto van plasmolyse
+    <a href="https://commons.wikimedia.org/wiki/File:Rhoeo_Discolor_-_Plasmolysis.jpg">Mnolf</a>,
+    <a href="https://creativecommons.org/licenses/by-sa/3.0/">CC BY-SA 3.0</a>, verkleind en omgezet naar WebP.</p>
+  </details>
+</div>
+<script src="../../simulatie-start.js" data-module="osmose.js" defer></script>
+<script src="../../terug.js" defer></script>
+</body>
+</html>

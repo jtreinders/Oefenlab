@@ -1,6 +1,7 @@
 /* Spectrumlab — schermen, beeld en animatie. De natuurkunde staat in model.js. */
 import {overgang, alleLijnen, niveauEV, NMAX, css, kleurnaam, wet, nl, klopt, leesGetal, maakVraag, GEBIED_TEKST, EV, GEMETEN, bohrZichtbaar} from './model.js';
 import '../../gedeeld/uitleghulp.js';
+import '../../gedeeld/niveau.js';
 import {HULP} from './uitleghulp.js';
 
 /* ---------- hulpjes ---------- */
@@ -271,12 +272,13 @@ function caption(f, t) { $('#caption').innerHTML = `<div class="f">${f}</div><di
 /* =====================================================================
    NIVEAU EN TABBLADEN
    ===================================================================== */
+const NIVEAUS = [{id: 'vwo', naam: 'vwo'}, {id: 'hbo', naam: 'hbo/wo', ook: ['wo'], extra: 'de energie van een mol fotonen'}];
 let NIV = 'vwo';
 function zetNiv(n, opslaan) {
-  NIV = n === 'hbo' ? 'hbo' : 'vwo';
+  NIV = n === 'hbo' ? 'hbo' : 'vwo'; Niveau.regel(NIVEAUS, NIV);
   document.querySelectorAll('#niv button').forEach(b => b.setAttribute('aria-pressed', String(b.dataset.n === NIV)));
   PROG = lees('voortgang-' + NIV, {});
-  if (opslaan) bewaar('niveau', NIV);
+  if (opslaan) { bewaar('niveau', NIV); Niveau.bewaar(NIVEAUS, NIV); }
 }
 document.querySelectorAll('#niv button').forEach(b => b.onclick = () => { if (b.dataset.n === NIV) return; zetNiv(b.dataset.n, true); R = null; Q = null; render(); });
 
@@ -572,8 +574,7 @@ document.addEventListener('keydown', e => {
 /* =====================================================================
    START
    ===================================================================== */
-let qn = ''; try { qn = (new URLSearchParams(location.search).get('niveau') || '').toLowerCase(); } catch (e) {}
-zetNiv(/^hbo|^wo/.test(qn) ? 'hbo' : qn === 'vwo' ? 'vwo' : lees('niveau', 'vwo'), false);
+zetNiv(Niveau.start(NIVEAUS, lees('niveau', null)), false);
 legenda();
 const start = (location.hash || '').slice(1);
 const hervat = UitlegHulp.hervat();

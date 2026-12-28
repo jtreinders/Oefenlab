@@ -15278,6 +15278,40 @@
     ]
   },
   {
+    "id": "duits-bovenbouw-alles",
+    "publicatiedatum": null,
+    "titel": "Duits: twaalf grammaticalabs voor de bovenbouw, met oefentoets",
+    "omschrijving": "Oefen de verleden tijd, würde en hätte, alle naamvallen, het bijvoeglijk naamwoord en vergelijken. Alle twaalf onderdelen staan ook samen in één lab, met een oefentoets van 47 vragen en Zo leer je dit.",
+    "vak": "duits",
+    "lab": "duits/grammatica/bovenbouw.html",
+    "onderdeel": null,
+    "url": null,
+    "type": "nieuw",
+    "prs": [
+      2732
+    ],
+    "status": "concept",
+    "publicatiebewijs": null,
+    "bewijsbestanden": [
+      "duits/grammatica/bovenbouw.html",
+      "duits/grammatica/praeteritum-regelmatig.html",
+      "duits/grammatica/praeteritum-modaal.html",
+      "duits/grammatica/sterke-werkwoorden-vormen.html",
+      "duits/grammatica/wuerde-haette.html",
+      "duits/grammatica/naamval-kiezen.html",
+      "duits/grammatica/dieser-jeder-welcher.html",
+      "duits/grammatica/mein-kein-naamvallen.html",
+      "duits/grammatica/genitiv.html",
+      "duits/grammatica/bijvoeglijk-na-der.html",
+      "duits/grammatica/bijvoeglijk-na-ein.html",
+      "duits/grammatica/vergelijken.html",
+      "duits/grammatica/welk-voorzetsel.html",
+      "toetslab/banken/duits-bovenbouw.vragen.js",
+      "leren/labs.js",
+      "img/duits-bovenbouw.jpg"
+    ]
+  },
+  {
     "id": "duits-spelling-getallen",
     "publicatiedatum": null,
     "titel": "Duits: getallen, klok, vraagwoorden en meer",
@@ -16103,6 +16137,87 @@
     "publicatiebewijs": null,
     "bewijsbestanden": [
       "wiskunde/kegelsneden.html",
+      "onderdelen.js"
+    ]
+  },
+  {
+    "id": "osmose-elektrische-velden-eigen-pagina",
+    "publicatiedatum": null,
+    "titel": "Osmose en Elektrische velden: een eigen pagina per niveau",
+    "omschrijving": "Havo/vwo heeft bij Osmose nu een eigen pagina, en vwo bovenbouw bij Elektrische velden. Je ziet zo alleen de uitleg en proeven die bij jou passen.",
+    "vak": "biologie",
+    "lab": "biologie/osmose/osmoselab.html",
+    "onderdeel": null,
+    "url": null,
+    "type": "verbeterd",
+    "prs": [
+      2724
+    ],
+    "status": "concept",
+    "publicatiebewijs": null,
+    "bewijsbestanden": [
+      "biologie/osmose/havo-vwo.html",
+      "natuurkunde/elektrische-velden/vwo.html",
+      "natuurkunde/elektrische-velden/lab.js"
+    ]
+  },
+  {
+    "id": "niveaukeuze-geschiedenis-kernfysica-bloedsomloop",
+    "publicatiedatum": null,
+    "titel": "Je niveau wordt nu in meer labs onthouden",
+    "omschrijving": "Onder meer bij Radioactief verval, Hart en bloedsomloop, Rekenen met formules en de geschiedenislabs kies je je niveau nog maar één keer. Je ziet ook wat er op een hoger niveau bij komt.",
+    "vak": "natuurkunde",
+    "lab": "natuurkunde/radioactief-verval/index.html",
+    "onderdeel": null,
+    "url": null,
+    "type": "verbeterd",
+    "prs": [
+      2724
+    ],
+    "status": "concept",
+    "publicatiebewijs": null,
+    "bewijsbestanden": [
+      "natuurkunde/radioactief-verval/app.js",
+      "geschiedenis/lab.js"
+    ]
+  },
+  {
+    "id": "steekproef-en-toetsen-nieuw",
+    "publicatiedatum": null,
+    "titel": "Nieuw: Steekproef en toetsen",
+    "omschrijving": "Nieuw bij wiskunde: Steekproef en toetsen. Trek steekproeven en kijk hoe vaak een betrouwbaarheidsinterval klopt, vergelijk groepen, toets een hypothese en onderzoek een verband met correlatie en regressie. Met oefentoets.",
+    "vak": "wiskunde",
+    "lab": "wiskunde/steekproef-en-toetsen.html",
+    "onderdeel": null,
+    "url": null,
+    "type": "nieuw",
+    "prs": [
+      2730
+    ],
+    "status": "concept",
+    "publicatiebewijs": null,
+    "bewijsbestanden": [
+      "wiskunde/steekproef-en-toetsen.html",
+      "onderdelen.js"
+    ]
+  },
+  {
+    "id": "rente-en-beleggen-nieuw",
+    "publicatiedatum": null,
+    "titel": "Nieuw: Rente en beleggen",
+    "omschrijving": "Nieuw bij wiskunde: Rente en beleggen. Vergelijk enkelvoudige rente met rente op rente, schrijf een bus af, reken terug naar percentage en looptijd en ontdek hoe je de prijs van een optie berekent. Met oefentoets.",
+    "vak": "wiskunde",
+    "lab": "wiskunde/rente-en-beleggen.html",
+    "onderdeel": null,
+    "url": null,
+    "type": "nieuw",
+    "prs": [
+      2730
+    ],
+    "status": "concept",
+    "publicatiebewijs": null,
+    "bewijsbestanden": [
+      "wiskunde/rente-en-beleggen.html",
       "onderdelen.js"
     ]
   },

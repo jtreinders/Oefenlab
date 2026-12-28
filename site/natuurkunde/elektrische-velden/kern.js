@@ -3,7 +3,7 @@
 import {komma, kies, keuze, getal} from '../../gedeeld/vraagbouw.js';
 export {leesGetal, puntAanwijzing} from '../../gedeeld/nakijken.js';
 export {komma, kloptStap} from '../../gedeeld/vraagbouw.js';
-export const NIVEAUS = [{id: 'klas3', naam: 'klas 3'}, {id: 'vwo', naam: 'vwo', extra: 'de wet van Coulomb, veldsterkte, veldlijnen, elektronvolt en een bundel afbuigen'}];
+export const NIVEAUS = [{id: 'klas3', naam: 'klas 3', soort: ['havo', 'vwo']}, {id: 'vwo', naam: 'vwo', extra: 'de wet van Coulomb, veldsterkte, veldlijnen, elektronvolt en een bundel afbuigen'}];
 export const vanaf = (nv, min) => nv === 'vwo' || min !== 'vwo';
 const k = komma, MACHT = '⁰¹²³⁴⁵⁶⁷⁸⁹';
 /** Wetenschappelijke notatie: 1,6·10⁻¹⁹. */
