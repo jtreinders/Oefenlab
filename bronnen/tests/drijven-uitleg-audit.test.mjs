@@ -8,6 +8,7 @@ import * as K from '../../site/natuurkunde/drijvenlab/kern.js';
 const html=readFileSync(new URL('../../site/natuurkunde/drijvenlab/index.html',import.meta.url),'utf8');
 const code=html.match(/<script type="module">([\s\S]+?)<\/script>/)[1]
   .replace("import * as K from './kern.js';",'')
+  .replace(/import [^\n]*niveau\.js';\n/g,'')
   .replace(/import [^\n]*uitleghulp\.js';\n/g,'')   // hulpknoppen: hieronder een lege vervanger
   .replace(/\/\* ---------- start ---------- \*\/[\s\S]+$/,'return { zetBeeld, renderUitleg, svg, setNiveau:n=>{NIV=n;WS=1;}, setStap:n=>{WS=n;} };');
 function app(niveau){
@@ -21,8 +22,8 @@ function app(niveau){
   Object.defineProperty(get('#left'),'innerHTML',{set(v){this.html=v;choices=Array.from(v.matchAll(/data-vergelijk="([^"]+)" aria-pressed="([^"]+)"/g),m=>({...node(),dataset:{vergelijk:m[1]},attrs:{'aria-pressed':m[2]}}));},get(){return this.html;}});
   get('#left').querySelectorAll=s=>s==='[data-vergelijk]'?choices:[];
   const document={querySelector:get,querySelectorAll:()=>[],addEventListener(){}};
-  const api=new Function('UitlegHulp','HULP','K','document','localStorage','matchMedia','Image','requestAnimationFrame','location',code)(
-    {html:()=>'',koppel(){},hervat:()=>null},{},K,document,{getItem:()=>null,setItem(){}},()=>({matches:false}),class{},()=>{}, {search:''});
+  const api=new Function('Niveau','UitlegHulp','HULP','K','document','localStorage','matchMedia','Image','requestAnimationFrame','location',code)(
+    {start:l=>l[0].id,bewaar(){},regel(){},label:()=>''},{html:()=>'',koppel(){},hervat:()=>null},{},K,document,{getItem:()=>null,setItem(){}},()=>({matches:false}),class{},()=>{}, {search:''});
   api.setNiveau(niveau);api.renderUitleg();
   return {...api,choices:()=>choices,nodes};
 }

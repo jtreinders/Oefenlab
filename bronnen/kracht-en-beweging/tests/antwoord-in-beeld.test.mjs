@@ -6,10 +6,10 @@ import assert from 'node:assert/strict';
 // Klein nep-DOM: elk element onthoudt alleen zijn innerHTML. Genoeg om de echte tekenfuncties te draaien.
 const elementen = new Map();
 const element = () => ({innerHTML: '', textContent: '', hidden: false, value: '', style: {}, dataset: {}, classList: {add() {}, remove() {}, toggle() {}},
-  setAttribute() {}, getAttribute: () => null, addEventListener() {}, focus() {}, remove() {}, querySelector: () => element(), querySelectorAll: () => []});
+  setAttribute() {}, getAttribute: () => null, addEventListener() {}, focus() {}, remove() {}, append() {}, after() {}, querySelector: () => element(), querySelectorAll: () => []});
 const zoek = s => { if (!elementen.has(s)) elementen.set(s, element()); return elementen.get(s); };
 globalThis.window = globalThis;
-globalThis.document = {querySelector: zoek, querySelectorAll: () => [], addEventListener() {}, body: element(), hidden: false, createElement: element};
+globalThis.document = {querySelector: zoek, getElementById: id => zoek('#' + id), querySelectorAll: () => [], addEventListener() {}, body: element(), hidden: false, createElement: element};
 globalThis.location = {hash: '', search: '', pathname: '/'};
 globalThis.history = {replaceState() {}};
 globalThis.localStorage = {getItem: () => null, setItem() {}};
