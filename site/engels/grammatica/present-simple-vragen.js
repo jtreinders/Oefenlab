@@ -1,5 +1,8 @@
 // Lab "Present simple: vragen en ontkenning". Eigen zinnen (geschreven voor Oefenlab, 2026). Notatie: zie gedeeld/taallab.js.
+import HULP from './hulp/present-simple-vragen.js';
+
 export default {
+  hulp: HULP,
   titel: 'Present simple: do, does, don\'t, doesn\'t',
   regels: {
     'do': 'Een vraag met <b>I</b>, <b>you</b>, <b>we</b> of <b>they</b> begint met <b>Do</b>.',
@@ -13,9 +16,9 @@ export default {
     stappen: ['Zoek het onderwerp van de zin.', 'He, she of it? Gebruik <b>does</b> of <b>doesn\'t</b>.', 'Anders gebruik je <b>do</b> of <b>don\'t</b>.', 'Na <b>do, does, don\'t</b> of <b>doesn\'t</b> gebruik je het hele werkwoord zonder to en zonder -s.'],
     letop: ['De -s zit al in <i>does</i>: <i lang="en">Does she play?</i>, niet <i>Does she plays?</i>', '<i>Don\'t</i> is kort voor <i>do not</i>; <i>doesn\'t</i> voor <i>does not</i>.', 'Bij <i>to be</i> gebruik je geen do: <i lang="en">Are you ready?</i>'],
     voorbeelden: [
-      { zin: '[Do] you like pizza?', tekst: 'Vraag met <b>you</b>: begin met <b>Do</b>.' },
-      { zin: '[Does] he play football?', tekst: 'Vraag met <b>he</b>: begin met <b>Does</b>. <i>Play</i> krijgt geen -s.' },
-      { zin: 'She [doesn\'t] eat meat.', tekst: 'Ontkenning met <b>she</b>: <b>doesn\'t</b> + eat. Zet één mededelende zin om:<br><span lang="en">She <b>plays</b>.</span> — mededeling.<br><span lang="en"><b>Does</b> she <b>play</b>?</span> — vraag.<br><span lang="en">She <b>doesn\'t</b> <b>play</b>.</span> — ontkenning.<br>De persoon blijft <i>she</i>. De -s verhuist naar <i>does</i>; daarna staat <i>play</i>.' }
+      { id: 'vb-do', zin: '[Do] you like pizza?', tekst: 'Vraag met <b>you</b>: begin met <b>Do</b>.' },
+      { id: 'vb-does', zin: '[Does] he play football?', tekst: 'Vraag met <b>he</b>: begin met <b>Does</b>. <i>Play</i> krijgt geen -s.' },
+      { id: 'vb-doesn-t', zin: 'She [doesn\'t] eat meat.', tekst: 'Ontkenning met <b>she</b>: <b>doesn\'t</b> + eat. Zet één mededelende zin om:<br><span lang="en">She <b>plays</b>.</span> — mededeling.<br><span lang="en"><b>Does</b> she <b>play</b>?</span> — vraag.<br><span lang="en">She <b>doesn\'t</b> <b>play</b>.</span> — ontkenning.<br>De persoon blijft <i>she</i>. De -s verhuist naar <i>does</i>; daarna staat <i>play</i>.' }
     ]
   },
   stappen: [

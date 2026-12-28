@@ -4,6 +4,7 @@
      const A = UitlegBeeld.maak({ naam: 'Wat je ziet', hoog: 220, scenes: [{ tekst: '…', items: { … } }] });
      UitlegBeeld.zet('naam', A);            // registreert bij UitlegHulp.animaties
    Een ding met `tril: 3` beweegt steeds een beetje (3 px). `snel` maakt dat sneller; dingen met hetzelfde `ritme` bewegen samen.
+   `boog: 30` laat een ding onderweg naar zijn nieuwe plek 30 px omhoog springen.
    Een eigen soort krijgt als tweede getal de tijd mee (1 = één scène verder), voor een vlam of een stroom die doorloopt.
    Werkt als gewoon script en als `import '../uitlegbeeld.js'`. Geen DOM: de tests rekenen elk beeld na.
    Getest met: node --test bronnen/tests/uitleghulp-ronde-3.test.mjs */
@@ -34,6 +35,7 @@
         const n = ding(nu[id]); if (!(id in was)) { n.o *= u; uit.push({ id, ...n }); continue; }
         const w = ding(was[id]), m = { ...n };
         for (const k of Object.keys(n)) if (typeof n[k] === 'number' && typeof w[k] === 'number') m[k] = w[k] + (n[k] - w[k]) * u;
+        if (n.boog) m.y -= n.boog * 4 * u * (1 - u);
         uit.push({ id, ...m });
       }
       return { fase: i, u, dingen: uit };

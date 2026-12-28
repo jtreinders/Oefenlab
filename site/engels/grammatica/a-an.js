@@ -1,5 +1,8 @@
 // Lab "a of an". Eigen zinnen (geschreven voor Oefenlab, 2026). Zie taallab.js voor de notatie.
+import HULP from './hulp/a-an.js';
+
 export default {
+  hulp: HULP,
   titel: 'a of an',
   regels: {
     a: 'Het volgende woord begint met een medeklinkerklank. Dan gebruik je <b>a</b>.',
@@ -13,11 +16,11 @@ export default {
     stappen: ['Kijk naar het woord dat direct achter <i>a</i> of <i>an</i> komt.', 'Zeg dat woord hardop. Met welke klank begint het?', 'Hoor je als eerste een klinkerklank? Kies <b>an</b>, ook als het woord met een medeklinkerletter begint.', 'Een medeklinkerklank? Kies <b>a</b>.'],
     letop: ['Staat er een bijvoeglijk naamwoord tussen? Dan kijk je naar dát woord: <i lang="en"><b>an</b> old car, <b>a</b> red apple</i>.', 'Bij <i lang="en">hour</i> en <i lang="en">honest</i> hoor je de h niet: <i lang="en"><b>an</b> hour</i>.', '<i lang="en">University</i>, <i lang="en">uniform</i> en <i lang="en">European</i> beginnen met een j-klank (zoals in "joe"): <i lang="en"><b>a</b> uniform</i>.'],
     voorbeelden: [
-      { zin: 'I have a [dog] and a [cat].', tekst: '<i>Dog</i> en <i>cat</i> beginnen met een medeklinkerklank. Dus <b>a</b>.' },
-      { zin: 'She eats an [apple] every day.', tekst: '<i>Apple</i> begint met een klinkerklank. Dus <b>an</b>.' },
-      { zin: 'He lives in an [old] house.', tekst: 'Het woord direct achter het lidwoord is <i>old</i>. Dat begint met een klinkerklank. Dus <b>an</b>.' },
-      { zin: 'We wait for an [hour].', tekst: 'Bij <i>hour</i> hoor je de h niet. Het begint met een klinkerklank. Dus <b>an</b>.' },
-      { zin: 'She wears a [uniform] at school.', tekst: '<i>Uniform</i> begint bij het uitspreken met een j-klank (zoals in "joe"). Die eerste klank is een medeklinkerklank. Dus <b>a</b>.' }
+      { id: 'vb-dog', zin: 'I have a [dog] and a [cat].', tekst: '<i>Dog</i> en <i>cat</i> beginnen met een medeklinkerklank. Dus <b>a</b>.' },
+      { id: 'vb-apple', zin: 'She eats an [apple] every day.', tekst: '<i>Apple</i> begint met een klinkerklank. Dus <b>an</b>.' },
+      { id: 'vb-old', zin: 'He lives in an [old] house.', tekst: 'Het woord direct achter het lidwoord is <i>old</i>. Dat begint met een klinkerklank. Dus <b>an</b>.' },
+      { id: 'vb-hour', zin: 'We wait for an [hour].', tekst: 'Bij <i>hour</i> hoor je de h niet. Het begint met een klinkerklank. Dus <b>an</b>.' },
+      { id: 'vb-uniform', zin: 'She wears a [uniform] at school.', tekst: '<i>Uniform</i> begint bij het uitspreken met een j-klank (zoals in "joe"). Die eerste klank is een medeklinkerklank. Dus <b>a</b>.' }
     ]
   },
   stappen: [

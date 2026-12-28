@@ -1,5 +1,8 @@
 // Lab "can, must, should". Eigen zinnen (geschreven voor Oefenlab, 2026). Notatie: zie gedeeld/taallab.js.
+import HULP from './hulp/can-must-should.js';
+
 export default {
+  hulp: HULP,
   titel: 'can, must, should',
   regels: {
     can: '<b>Can</b> = kunnen of mogen.', cant: '<b>Can\'t</b> = niet kunnen of niet mogen.',
@@ -12,9 +15,9 @@ export default {
     stappen: ['Wat wil de zin zeggen: kunnen, moeten of een advies?', 'Is het een ontkenning? Zet <b>n\'t</b> erachter.', 'Zet het hele werkwoord erachter, zonder <i>to</i> en zonder -s.'],
     letop: ['Geen -s bij he, she, it: <i lang="en">she can swim</i>.', 'Geen <i>to</i> erachter: <i lang="en">I must go</i>, niet <i>I must to go</i>.', '<i>Mustn\'t</i> betekent <b>niet mogen</b>, niet <i>niet hoeven</i>.'],
     voorbeelden: [
-      { zin: 'I [can] swim.', tekst: '<b>Can</b>: ik kan zwemmen.' },
-      { zin: 'You [must] wear a helmet.', tekst: '<b>Must</b>: het is verplicht.' },
-      { zin: 'You [should] go to bed early.', tekst: '<b>Should</b>: een advies.' }
+      { id: 'vb-can', zin: 'I [can] swim.', tekst: '<b>Can</b>: ik kan zwemmen.' },
+      { id: 'vb-must', zin: 'You [must] wear a helmet.', tekst: '<b>Must</b>: het is verplicht.' },
+      { id: 'vb-should', zin: 'You [should] go to bed early.', tekst: '<b>Should</b>: een advies.' }
     ]
   },
   stappen: [
