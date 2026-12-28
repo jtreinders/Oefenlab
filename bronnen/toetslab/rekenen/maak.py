@@ -134,7 +134,7 @@ def getallen():
     ]
 
     F['breukreken'] = [
-        [getal(f'Bereken {a}/{n} + {b}/{n}. Typ je antwoord als breuk, bijvoorbeeld 3/8.', (a + b) / n,
+        [getal(f'Bereken {a}/{n} + {b}/{n}. Schrijf je antwoord als breuk, bijvoorbeeld 3/8.', (a + b) / n,
                f'Gelijke noemers: tel de tellers op. De noemer blijft {n}. {a}/{n} + {b}/{n} = {a + b}/{n}.', tol=0.001,
                fouten=[((a + b) / (2 * n), 'De noemer blijft gelijk. Tel alleen de tellers op.')], rtti='R')
          for a, b, n in [(2, 3, 7), (1, 4, 9), (3, 2, 11)]],

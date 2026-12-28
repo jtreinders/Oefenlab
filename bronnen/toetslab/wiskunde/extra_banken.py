@@ -3,7 +3,7 @@ Elke familie is een generator; de eerste uitkomst is de basisvraag, de volgende 
 Wordt gebruikt door varianten.py."""
 import math, random
 from banken import mc, gt, jo
-from varianten import nl, r, sg, poly, hk, coef, nz
+from varianten import nl, nd, ca, eur, r, sg, poly, hk, coef, nz
 
 def pr(x, d=1): return r(x, d)
 def lijst(xs): return ', '.join(nl(x) for x in xs)
@@ -23,7 +23,7 @@ def st_aflezen_cirkel(R):
 def st_aflezen_lijn(R):
     a, b = R.randint(4, 14), R.randint(15, 26); u1, u2 = R.choice([(8, 12), (9, 15), (10, 14), (7, 13)])
     return gt('aflezen', f'In een lijndiagram lees je af: om {u1} uur is het {a} °C en om {u2} uur {b} °C. Hoeveel graden steeg de temperatuur per uur gemiddeld? Rond af op één decimaal.',
-              pr((b-a)/(u2-u1)), f'({b} − {a}) : ({u2} − {u1}) = {nl(b-a)} : {u2-u1} ≈ {nl((b-a)/(u2-u1), 1)} °C per uur.', eenheid='°C', rtti='T1')
+              pr((b-a)/(u2-u1)), f'({b} − {a}) : ({u2} − {u1}) = {nl(b-a)} : {u2-u1} {ca((b-a)/(u2-u1), 1)} °C per uur.', eenheid='°C', rtti='T1')
 def st_staaf(R):
     mx = R.choice([37, 47, 68, 83, 140, 260]); stap = {37: 5, 47: 10, 68: 10, 83: 10, 140: 20, 260: 50}[mx]; top = math.ceil(mx / stap) * stap
     return mc('staaf', f'Je tekent een staafdiagram. De grootste waarde is {mx}. Welke verdeling van de verticale as past het best?',
@@ -59,21 +59,21 @@ def st_cirkel(R):
     n = R.choice([20, 24, 30, 36, 40, 60]); k = R.randint(2, n//2)
     g = k/n*360
     return gt('cirkel', f'Van {n} leerlingen komen er {k} met de bus. Hoeveel graden wordt de sector voor de bus? Rond af op een geheel getal.', round(g),
-              f'{k} : {n} × 360° = {nl(g, 1)}° ≈ {round(g)}°.', tol=0.5, eenheid='°', fouten=[[round(k/n*100), 'Dat is het percentage. Reken om naar graden: × 360.']])
+              f'{k} : {n} × 360° ' + (f'= {round(g)}°.' if abs(g - round(g)) < 1e-9 else f'≈ {nd(g, 1)}° ≈ {round(g)}°.'), tol=0.5, eenheid='°', fouten=[[round(k/n*100), 'Dat is het percentage. Reken om naar graden: × 360.']])
 def st_gem(R):
     xs = [R.randint(2, 30) for _ in range(R.randint(5, 8))]; m = sum(xs)/len(xs)
-    return gt('gemiddelde', f'Bereken het gemiddelde van {lijst(xs)}. Rond af op één decimaal.', pr(m), f'Som {sum(xs)} : {len(xs)} = {nl(m, 2)} ≈ {nl(m, 1)}.')
+    return gt('gemiddelde', f'Bereken het gemiddelde van {lijst(xs)}. Rond af op één decimaal.', pr(m), f'Som {sum(xs)} : {len(xs)} {ca(m, 2)}' + ('.' if abs(m - r(m)) < 1e-9 else f' ≈ {nd(m, 1)}.'))
 def st_gewogen(R):
     vals = sorted(R.sample(range(1, 7), 4)); fr = [R.randint(1, 9) for _ in vals]
     m = sum(v*f for v, f in zip(vals, fr)) / sum(fr)
     return gt('gewogen', f'Aantal broers en zussen: {", ".join(f"{v} ({f}×)" for v, f in zip(vals, fr))}. Bereken het gemiddelde op één decimaal.', pr(m),
-              f'({" + ".join(f"{v}·{f}" for v, f in zip(vals, fr))}) : {sum(fr)} = {sum(v*f for v, f in zip(vals, fr))} : {sum(fr)} ≈ {nl(m, 1)}.',
+              f'({" + ".join(f"{v}·{f}" for v, f in zip(vals, fr))}) : {sum(fr)} = {sum(v*f for v, f in zip(vals, fr))} : {sum(fr)} {ca(m, 1)}.',
               fouten=[[pr(sum(vals)/len(vals)), 'Tel elke waarde zo vaak mee als hij voorkomt.']])
 def st_gewogen_cijfer(R):
     c1, c2, w1, w2 = R.choice([5.5, 6.2, 7.4, 4.8]), R.choice([6.8, 8.1, 5.9, 7.7]), 1, R.choice([2, 3])
     m = (c1*w1 + c2*w2) / (w1+w2)
     return gt('gewogen', f'Je haalt een {nl(c1)} (telt 1 keer) en een {nl(c2)} (telt {w2} keer). Bereken je gemiddelde op één decimaal.', pr(m),
-              f'({nl(c1)} + {w2} × {nl(c2)}) : {1+w2} ≈ {nl(m, 1)}.', fouten=[[pr((c1+c2)/2), 'Het tweede cijfer telt zwaarder.']])
+              f'({nl(c1)} + {w2} × {nl(c2)}) : {1+w2} {ca(m, 1)}.', fouten=[[pr((c1+c2)/2), 'Het tweede cijfer telt zwaarder.']])
 def st_mediaan(R):
     xs = [R.randint(1, 40) for _ in range(R.choice([7, 8, 9, 10]))]; m = med(xs)
     return gt('medmod', f'Bepaal de mediaan van {lijst(xs)}.', m, f'Gesorteerd: {lijst(sorted(xs))}. De middelste {"waarneming is" if len(xs)%2 else "twee waarnemingen zijn"} {nl(m) if len(xs)%2 else lijst(sorted(xs)[len(xs)//2-1:len(xs)//2+1]) + ", gemiddeld " + nl(m)}.',
@@ -126,7 +126,7 @@ STAT = dict(
 def pc_deel(R):
     n = R.choice([20, 25, 40, 50, 80, 120, 160]); k = R.randint(1, n-1)
     return gt('deel', f'{k} van de {n} leerlingen sporten bij een club. Hoeveel procent is dat? Rond af op één decimaal.', pr(k/n*100),
-              f'{k} : {n} × 100% ≈ {nl(k/n*100, 1)}%.', eenheid='%', fouten=[[pr(n/k*100), 'Deel het deel door het geheel.']])
+              f'{k} : {n} × 100% {ca(k/n*100, 1)}%.', eenheid='%', fouten=[[pr(n/k*100), 'Deel het deel door het geheel.']])
 def pc_deel2(R):
     p, n = R.choice([15, 35, 12, 8, 65]), R.choice([240, 360, 180, 420])
     return gt('deel', f'Bereken {p}% van {n}.', p*n/100, f'{nl(p/100)} × {n} = {nl(p*n/100)}.')
@@ -134,18 +134,18 @@ def pc_verandering(R):
     o = R.choice([80, 120, 250, 400, 64]); n = o + R.choice([-1, 1])*R.choice([4, 6, 10, 18, 22, 30])
     v = (n-o)/o*100
     return gt('verandering', f'Een prijs gaat van € {o} naar € {n}. Bereken de procentuele verandering op één decimaal. Een daling geef je met een min.', pr(v),
-              f'(nieuw − oud) : oud × 100% = ({n} − {o}) : {o} × 100% ≈ {nl(v, 1)}%.', eenheid='%', fouten=[[pr((n-o)/n*100), 'Deel door de oude waarde, niet door de nieuwe.']])
+              f'(nieuw − oud) : oud × 100% = ({n} − {o}) : {o} × 100% {ca(v, 1)}%.', eenheid='%', fouten=[[pr((n-o)/n*100), 'Deel door de oude waarde, niet door de nieuwe.']])
 def pc_korting(R):
     p, o = R.choice([15, 20, 25, 30, 35]), R.choice([40, 60, 79, 120, 250])
     return gt('verandering', f'Een jas van € {o} krijgt {p}% korting. Wat is de nieuwe prijs?', round(o*(1-p/100), 2),
-              f'{nl(1-p/100)} × {o} = {nl(o*(1-p/100), 2)}.', tol=0.005, eenheid='euro', fouten=[[o*p/100, 'Dat is de korting zelf. Trek die af van de oude prijs.']])
+              f'{nl(1-p/100)} × {o} = {eur(o*(1-p/100))}.', tol=0.005, eenheid='euro', fouten=[[o*p/100, 'Dat is de korting zelf. Trek die af van de oude prijs.']])
 def pc_meer(R):
     a = R.choice([40, 50, 60, 80, 120]); b = a + R.choice([10, 20, 30, 15])
     if R.random() < .5:
         return gt('verandering', f'Anna verdient € {a}, Bram € {b}. Hoeveel procent verdient Bram meer dan Anna? Rond af op één decimaal.', pr((b-a)/a*100),
-                  f'Vergelijk met Anna: ({b} − {a}) : {a} × 100% ≈ {nl((b-a)/a*100, 1)}%.', eenheid='%', fouten=[[pr((b-a)/b*100), 'Deel door het bedrag waarmee je vergelijkt: dat van Anna.']])
+                  f'Vergelijk met Anna: ({b} − {a}) : {a} × 100% {ca((b-a)/a*100, 1)}%.', eenheid='%', fouten=[[pr((b-a)/b*100), 'Deel door het bedrag waarmee je vergelijkt: dat van Anna.']])
     return gt('verandering', f'Anna verdient € {a}, Bram € {b}. Hoeveel procent verdient Anna minder dan Bram? Rond af op één decimaal.', pr((b-a)/b*100),
-              f'Vergelijk met Bram: ({b} − {a}) : {b} × 100% ≈ {nl((b-a)/b*100, 1)}%.', eenheid='%', fouten=[[pr((b-a)/a*100), 'Deel door het bedrag waarmee je vergelijkt: dat van Bram.']])
+              f'Vergelijk met Bram: ({b} − {a}) : {b} × 100% {ca((b-a)/b*100, 1)}%.', eenheid='%', fouten=[[pr((b-a)/a*100), 'Deel door het bedrag waarmee je vergelijkt: dat van Bram.']])
 def pc_factor(R):
     p = R.choice([3, 7, 12, 18, 2.5]); s = R.choice([1, -1])
     return gt('factor', f'Een hoeveelheid {"neemt toe" if s>0 else "neemt af"} met {nl(p)}%. Wat is de vermenigvuldigingsfactor?', 1+s*p/100,
@@ -153,17 +153,17 @@ def pc_factor(R):
 def pc_twee(R):
     p1, p2 = R.choice([10, 20, 25, 30]), R.choice([10, 20, 25, 40]); s1, s2 = 1, -1
     f = (1+p1/100)*(1-p2/100); v = (f-1)*100
-    return gt('factor', f'Een prijs stijgt eerst {p1}% en daalt daarna {p2}%. Hoeveel procent is de totale verandering? Een daling geef je met een min.', pr(v),
-              f'{nl(1+p1/100)} × {nl(1-p2/100)} = {nl(f, 4)}, dus {nl(v, 1)}%.', eenheid='%', fouten=[[p1-p2, 'Je mag de procenten niet optellen: vermenigvuldig de factoren.']] if p1 != p2 or True else None)
+    return gt('factor', f'Een prijs stijgt eerst {p1}% en daalt daarna {p2}%. Hoeveel procent is de totale verandering? Een daling geef je met een min.', r(v, 2),
+              f'{nl(1+p1/100)} × {nl(1-p2/100)} {ca(f, 4)}, dus {nl(v)}%.', eenheid='%', fouten=[[p1-p2, 'Je mag de procenten niet optellen: vermenigvuldig de factoren.']] if p1 != p2 or True else None)
 def pc_oud(R):
     p, o = R.choice([10, 15, 20, 25, 40]), R.choice([40, 60, 80, 120, 200])
     n = o*(1-p/100)
-    return gt('oud', f'Na {p}% korting kost een artikel € {nl(n)}. Wat was de oude prijs?', o, f'{nl(1-p/100)} × oud = {nl(n)}, dus oud = {nl(n)} : {nl(1-p/100)} = {o}.',
+    return gt('oud', f'Na {p}% korting kost een artikel € {eur(n)}. Wat was de oude prijs?', o, f'{nl(1-p/100)} × oud = {eur(n)}, dus oud = {eur(n)} : {nl(1-p/100)} = {o}.',
               eenheid='euro', fouten=[[pr(n*(1+p/100), 2), 'Je mag niet gewoon terug optellen. Deel door de factor.']])
 def pc_oud2(R):
-    p, o = R.choice([5, 8, 12, 21]), R.choice([50, 100, 150, 300])
+    p, o = R.choice([9, 21]), R.choice([50, 100, 150, 300])
     n = o*(1+p/100)
-    return gt('oud', f'Een prijs inclusief {p}% btw is € {nl(n, 2)}. Wat is de prijs zonder btw?', o, f'oud = {nl(n, 2)} : {nl(1+p/100)} = {o}.', tol=0.005, eenheid='euro')
+    return gt('oud', f'Een prijs inclusief {p}% btw is € {eur(n)}. Wat is de prijs zonder btw?', o, f'oud = {eur(n)} : {nl(1+p/100)} = {o}.', tol=0.005, eenheid='euro')
 def pc_totaal(R):
     p, t = R.choice([20, 25, 30, 40, 15]), R.choice([40, 60, 80, 120, 200])
     return gt('totaal', f'{nl(p*t/100)} leerlingen is {p}% van alle leerlingen. Hoeveel leerlingen zijn er in totaal?', t,
@@ -173,28 +173,28 @@ def pc_punt(R):
     if R.random() < .5:
         return gt('punt', f'Het percentage stemmers stijgt van {a}% naar {b}%. Met hoeveel procentpunt stijgt het?', b-a, f'{b} − {a} = {b-a} procentpunt.', rtti='R')
     return gt('punt', f'Het percentage stemmers stijgt van {a}% naar {b}%. Met hoeveel procent stijgt het? Rond af op één decimaal.', pr((b-a)/a*100),
-              f'({b} − {a}) : {a} × 100% ≈ {nl((b-a)/a*100, 1)}%.', eenheid='%', fouten=[[b-a, 'Dat is het aantal procentpunten.']])
+              f'({b} − {a}) : {a} × 100% {ca((b-a)/a*100, 1)}%.', eenheid='%', fouten=[[b-a, 'Dat is het aantal procentpunten.']])
 def pc_inter(R):
     j1, j2 = R.choice([(2010, 2020), (2000, 2010), (2014, 2024)]); w1 = R.choice([400, 520, 1200]); d = R.choice([60, 80, 150, 200])
     j = R.randint(j1+1, j2-1)
     v = w1 + d*(j-j1)/(j2-j1)
     return gt('inter', f'In {j1} waren er {w1} leden, in {j2} {w1+d}. Neem aan dat de groei lineair was. Schat het aantal leden in {j}.', pr(v),
-              f'Per jaar {nl(d)} : {j2-j1} = {nl(d/(j2-j1))}. {w1} + {j-j1} × {nl(d/(j2-j1))} = {nl(v, 1)}.', tol=0.51)
+              f'Per jaar {nl(d)} : {j2-j1} = {nl(d/(j2-j1))}. {w1} + {j-j1} × {nl(d/(j2-j1))} {ca(v, 1)}.', tol=0.51)
 def pc_misleid(R):
     a1, n1 = R.choice([(30, 10000), (12, 4000), (45, 15000)]); a2 = a1 + R.randint(5, 20); n2 = n1*R.choice([2, 3])
-    return mc('misleid', f'Stad A: {a1} ongelukken op {n1} inwoners. Stad B: {a2} ongelukken op {n2} inwoners. Waar is het relatief het onveiligst?',
+    return mc('misleid', f'Stad A: {a1} ongelukken op {nl(n1)} inwoners. Stad B: {a2} ongelukken op {nl(n2)} inwoners. Waar is het relatief het onveiligst?',
               ['in stad A', 'in stad B', 'overal even veilig'], 0 if a1/n1 > a2/n2 else 1,
               f'Relatief: A {nl(a1/n1*1000, 2)} en B {nl(a2/n2*1000, 2)} per 1000 inwoners. Vergelijk niet alleen de absolute aantallen.', 'I')
 def pc_misleid_diagram(R):
-    a = R.choice([180, 200, 240, 300]); p = R.choice([2, 3, 4, 5]); b = round(a*(1+p/100)); start = a - R.choice([5, 10])
+    a = R.choice([180, 200, 240, 300]); d = R.choice([5, 10]); b = a + d; start = a - d
     return mc('misleid', f'Een staafdiagram toont {a} en {b} leden. De tweede staaf lijkt twee keer zo hoog als de eerste. De verticale as begint bij {start}. Wat is er aan de hand?',
               [f'de as begint niet bij 0, dus het verschil lijkt groter dan het is', 'het aantal leden is echt verdubbeld', 'de staven zijn verkeerd gekleurd'], 0,
               f'De groei is maar {nl(b-a)} leden ({nl((b-a)/a*100, 1)}%). Omdat de as bij {start} begint, lijkt het verschil groot.', 'I')
 def pc_artikel(R):
     o, n = R.choice([(2.4, 3), (1.6, 2), (5, 4), (8, 6.8), (12.5, 15)])
     v = (n-o)/o*100
-    return gt('artikel', f'In een artikel staat: "De omzet ging van {nl(o)} miljoen naar {nl(n)} miljoen euro." Bereken de procentuele verandering. Een daling geef je met een min.', pr(v),
-              f'({nl(n)} − {nl(o)}) : {nl(o)} × 100% = {nl(v, 1)}%.', eenheid='%', rtti='T2')
+    return gt('artikel', f'In een artikel staat: "De omzet ging van {nl(o)} miljoen naar {nl(n)} miljoen euro." Bereken de procentuele verandering. Een daling geef je met een min.', v,
+              f'({nl(n)} − {nl(o)}) : {nl(o)} × 100% = {nl(v)}%.', eenheid='%', rtti='T2')
 
 def pc_promille(R):
     p, n = R.choice([0.5, 1.5, 2, 2.5, 3, 4, 8]), R.choice([12000, 24000, 4500, 80000, 150000])
@@ -228,11 +228,11 @@ def ka_dobbel(R):
 def ka_zak(R):
     rd, bl, gr = R.randint(1, 6), R.randint(1, 6), R.randint(1, 6); n = rd+bl+gr; kl = R.choice([('rood', rd), ('blauw', bl), ('groen', gr)])
     return gt('kans', f'In een zak zitten {rd} rode, {bl} blauwe en {gr} groene knikkers. Je pakt er zonder te kijken één. Hoe groot is de kans op {kl[0]}? Geef je antwoord in procent op één decimaal.',
-              pr(kl[1]/n*100), f'{kl[1]} : {n} × 100% ≈ {nl(kl[1]/n*100, 1)}%.', eenheid='%')
+              pr(kl[1]/n*100), f'{kl[1]} : {n} × 100% {ca(kl[1]/n*100, 1)}%.', eenheid='%')
 def ka_relfreq(R):
     n = R.choice([50, 120, 200, 400]); k = R.randint(n//10, n//4)
     return gt('relfreq', f'Bij {n} worpen met een dobbelsteen kwam {k} keer een zes. Bereken de relatieve frequentie van zes in procent op één decimaal.', pr(k/n*100),
-              f'{k} : {n} × 100% = {nl(k/n*100, 1)}%.', eenheid='%')
+              f'{k} : {n} × 100% {ca(k/n*100, 1)}%.', eenheid='%')
 def ka_wetgroot(R):
     return mc('relfreq', f'Je gooit eerst {R.choice([10, 20])} keer en daarna {R.choice([1000, 5000])} keer met een munt. Bij welke proef ligt de relatieve frequentie van kop waarschijnlijk dichter bij 50%?',
               ['bij de kleine proef', 'bij de grote proef', 'bij beide even dichtbij'], 1, 'Hoe vaker je een proef herhaalt, hoe dichter de relatieve frequentie bij de kans komt.', 'I')
@@ -256,9 +256,9 @@ def ka_menu(R):
 def ka_code(R):
     n, k = R.choice([(10, 3), (10, 4), (26, 2), (5, 3)]); met = R.random() < .5
     a = n**k if met else math.perm(n, k)
-    wat = {10: 'cijfers (0 t/m 9)', 26: 'letters (a t/m z)', 5: 'kleuren'}[n]
-    return gt('telregel', f'Een code bestaat uit {k} {wat}. {"Een teken mag vaker voorkomen." if met else "Elk teken mag maar één keer voorkomen."} Hoeveel codes zijn er?', a,
-              f'{" × ".join(str(n if met else n-i) for i in range(k))} = {a}.', fouten=[[math.perm(n, k) if met else n**k, 'Let op: mag een teken vaker voorkomen?']])
+    wat = {10: 'cijfers (0 t/m 9)', 26: 'letters (a t/m z)', 5: 'kleuren, gekozen uit 5 kleuren'}[n]
+    return gt('telregel', f'Een code bestaat uit {k} {wat}. {"Een" if met else "Elke" if n == 5 else "Elk"} {"kleur" if n == 5 else "teken"} mag {"vaker" if met else "maar één keer"} voorkomen. Hoeveel codes zijn er?', a,
+              f'{" × ".join(str(n if met else n-i) for i in range(k))} = {a}.', fouten=[[math.perm(n, k) if met else n**k, f'Let op: mag een {"kleur" if n == 5 else "teken"} vaker voorkomen?']])
 def ka_volgorde(R):
     n = R.randint(5, 9)
     return gt('telregel', f'{n} lopers doen mee aan een wedstrijd. Op hoeveel manieren kunnen goud, zilver en brons worden verdeeld?', n*(n-1)*(n-2),
@@ -331,7 +331,7 @@ def kw_abc(R):
         if D > 0 and math.isqrt(D)**2 != D: break
     xs = sorted([(-b + math.sqrt(D))/(2*a), (-b - math.sqrt(D))/(2*a)])
     return gt('abc', f'Los op met de abc-formule: {poly(a,b,c,"y")[4:]} = 0. Geef de grootste oplossing op twee decimalen.', round(xs[1], 2),
-              f'D = {D}; x = ({nl(-b)} ± √{D}) : {nl(2*a)}; x ≈ {nl(xs[0], 2)} of x ≈ {nl(xs[1], 2)}.', tol=0.005)
+              f'D = {D}; x = ({nl(-b)} ± √{D}) : {nl(2*a)}; x {ca(xs[0], 2)} of x {ca(xs[1], 2)}.', tol=0.005)
 def kw_discr(R):
     a = R.choice([1, 2, -1]); soort = R.choice([0, 1, 2])
     if soort == 1:
@@ -410,7 +410,7 @@ def ru_perspectief(R):
 def ru_diagonaalvlak(R):
     l,b,h=R.randint(3,9),R.randint(2,7),R.randint(2,8); d=math.sqrt(l*l+b*b)
     return gt('diagonaalvlak',f'Balk ABCD.EFGH heeft AB = {l}, BC = {b} en AE = {h}. Bereken de oppervlakte van het diagonaalvlak ACGE. Rond af op één decimaal.',pr(d*h),
-              f'AC = √({l}² + {b}²) ≈ {nl(d,2)}. ACGE is een rechthoek: {nl(d,2)} × {h} ≈ {nl(d*h,1)}.',rtti='T2',fouten=[[l*h,'AC is de diagonaal van het grondvlak, niet AB.']])
+              f'AC = √({l}² + {b}²) {ca(d, 2)}. ACGE is een rechthoek: {nl(d,2)} × {h} {ca(d*h, 1)}.',rtti='T2',fouten=[[l*h,'AC is de diagonaal van het grondvlak, niet AB.']])
 def ru_coord(R):
     l,b,h=R.randint(2,9),R.randint(2,7),R.randint(2,8); k=R.choice([('G',(l,b,h)),('F',(l,0,h)),('H',(0,b,h)),('C',(l,b,0))]); w=R.randint(0,2)
     return gt('coordinaten',f'Balk ABCD.EFGH staat in een assenstelsel met A in de oorsprong. AB = {l} langs de x-as, AD = {b} langs de y-as en AE = {h} langs de z-as. Wat is de {"xyz"[w]}-coördinaat van {k[0]}?',k[1][w],
@@ -437,13 +437,13 @@ RUIM = dict(
 # =============================== EENHEDEN EN AFRONDEN ===============================
 def ee_afronden(R):
     x=R.randint(1,999)+R.randint(1,9999)/10000; d=R.randint(0,2); a=pr(x,d)
-    return gt('afronden',f'Rond {nl(x)} af op {["een geheel getal","één decimaal","twee decimalen"][d]}.',a,f'Kijk naar het eerste cijfer dat wegvalt: {nl(x)} ≈ {nl(a)}.',tol=10**-d/4,rtti='R')
+    return gt('afronden',f'Rond {nl(x)} af op {["een geheel getal","één decimaal","twee decimalen"][d]}.',a,f'Kijk naar het eerste cijfer dat wegvalt: {nl(x)} ≈ {nd(a,d)}.',tol=10**-d/4,rtti='R')
 def ee_rond(R):
     x=R.randint(12345,987654); op=R.choice([('honderdtallen',100),('duizendtallen',1000)]); a=round(x/op[1])*op[1]
-    return gt('afronden',f'Een festival had {x} bezoekers. Rond af op {op[0]}.',a,f'{x} ≈ {a}.',tol=0.5,rtti='R')
+    return gt('afronden',f'Een festival had {nl(x)} bezoekers. Rond af op {op[0]}.',a,f'{nl(x)} ≈ {nl(a)}.',tol=0.5,rtti='R')
 def ee_groot(R):
     w,e=R.choice([('miljoen',6),('miljard',9)]); m=R.choice([2.4,3.75,12.5,0.8,1.2,45.6]); a=round(m*10**e)
-    return gt('groot',f'Schrijf {nl(m)} {w} als gewoon getal.',a,f'1 {w} heeft {e} nullen: {nl(m)} × 1{"0"*e} = {a}.',tol=0.5,rtti='R',fouten=[[round(m*10**(e-3)),'Tel de nullen: miljoen 6, miljard 9.']])
+    return gt('groot',f'Schrijf {nl(m)} {w} als gewoon getal.',a,f'1 {w} heeft {e} nullen: {nl(m)} × {nl(10**e)} = {nl(a)}.',tol=0.5,rtti='R',fouten=[[round(m*10**(e-3)),'Tel de nullen: miljoen 6, miljard 9.']])
 def ee_notatie(R):
     c=R.choice([1.5,2.3,4.06,7.8,9.1]); n=R.randint(4,9)
     return gt('notatie',f'Schrijf {nl(c*10**n)} als {nl(c)} × 10^n. Wat is n?',n,f'De komma schuift {n} plaatsen naar links: {nl(c)} × 10^{n}.',tol=0,rtti='T1')
@@ -452,13 +452,13 @@ def ee_notatie_klein(R):
     return gt('notatie',f'Schrijf {nl(x)} als {nl(c)} × 10^n. Wat is n?',-n,f'De komma schuift {n} plaatsen naar rechts, dus de macht is negatief: n = −{n}.',tol=0,rtti='T1',fouten=[[n,'Een getal kleiner dan 1 heeft een negatieve macht.']])
 def ee_lengte(R):
     L=['km','hm','dam','m','dm','cm','mm']; i,j=R.choice([(0,3),(3,5),(5,3),(3,0),(3,6),(0,5)]); w=R.choice([2.5,0.75,12,345,4.8]); a=w*10**(j-i)
-    return gt('lengte',f'Reken {nl(w)} {L[i]} om naar {L[j]}.',a,f'{abs(j-i)} treden, elke trede × 10: {nl(w)} {L[i]} = {nl(a)} {L[j]}.',tol=abs(a)*1e-4,eenheid=L[j],rtti='T1',fouten=[[w*10**(i-j),'Andersom: van groot naar klein wordt het getal groter.']])
+    return gt('lengte',f'Reken {nl(w)} {L[i]} om naar {L[j]}.',a,f'{abs(j-i)} treden, elke trede {"×" if j>i else ":"} 10: {nl(w)} {L[i]} = {nl(a)} {L[j]}.',tol=abs(a)*1e-4,eenheid=L[j],rtti='T1',fouten=[[w*10**(i-j),'Andersom: van groot naar klein wordt het getal groter.' if j>i else 'Andersom: van klein naar groot wordt het getal kleiner.']])
 def ee_gewicht(R):
     i,j,f=R.choice([('kg','g',1000),('g','kg',0.001),('g','mg',1000),('ton','kg',1000)]); w=R.choice([2.5,0.75,12,345,0.06]); a=w*f
-    return gt('lengte',f'Reken {nl(w)} {i} om naar {j}.',a,f'{nl(w)} {i} = {nl(a)} {j}.',tol=abs(a)*1e-4,eenheid=j,rtti='T1',fouten=[[w/f,'Andersom: van groot naar klein wordt het getal groter.']])
+    return gt('lengte',f'Reken {nl(w)} {i} om naar {j}.',a,f'{nl(w)} {i} = {nl(a)} {j}.',tol=abs(a)*1e-4,eenheid=j,rtti='T1',fouten=[[w/f,'Andersom: van groot naar klein wordt het getal groter.' if f>1 else 'Andersom: van klein naar groot wordt het getal kleiner.']])
 def ee_opp(R):
     i,j,f=R.choice([('m²','dm²',100),('m²','cm²',10000),('dm²','cm²',100),('cm²','m²',0.0001),('cm²','mm²',100)]); w=R.choice([2.5,0.4,36,1200,0.08]); a=w*f
-    return gt('oppinh',f'Reken {nl(w)} {i} om naar {j}.',a,f'Bij oppervlakte is elke trede × 100: {nl(w)} {i} = {nl(a)} {j}.',tol=abs(a)*1e-4,eenheid=j,rtti='T1',fouten=[[w*math.sqrt(f),'Bij oppervlakte is elke trede × 100, niet × 10.']])
+    return gt('oppinh',f'Reken {nl(w)} {i} om naar {j}.',a,f'Bij oppervlakte is elke trede {"×" if f>1 else ":"} 100: {nl(w)} {i} = {nl(a)} {j}.',tol=abs(a)*1e-4,eenheid=j,rtti='T1',fouten=[[w*math.sqrt(f),'Bij oppervlakte is elke trede × 100, niet × 10.' if f>1 else 'Bij oppervlakte is elke trede : 100, niet : 10.']])
 def ee_inhoud(R):
     i,j,f=R.choice([('m³','liter',1000),('liter','ml',1000),('cm³','ml',1),('dm³','liter',1),('ml','liter',0.001)]); w=R.choice([1.5,0.25,4,750,0.6]); a=w*f
     return gt('oppinh',f'Reken {nl(w)} {i} om naar {j}.',a,f'1 dm³ = 1 liter, 1 cm³ = 1 ml, 1 m³ = 1000 liter: {nl(w)} {i} = {nl(a)} {j}.',tol=abs(a)*1e-4,eenheid=j,rtti='T1')
@@ -534,23 +534,23 @@ def op_inlijst(R):
     opp = abs(sum(P[i][0]*P[(i+1) % 4][1] - P[(i+1) % 4][0]*P[i][1] for i in range(4)))/2
     hoeken = [0.5*(W-x1)*y2, 0.5*(W-x3)*(H-y2), 0.5*x3*(H-y4), 0.5*x1*y4]
     return gt('vierhoek', f'Vierhoek ABCD heeft de hoekpunten A({x1}, 0), B({W}, {y2}), C({x3}, {H}) en D(0, {y4}). Lijst de vierhoek in met een rechthoek van {W} bij {H} en bereken de oppervlakte (in hokjes).', opp,
-              f'Rechthoek: {W} × {H} = {W*H}. Haal de vier driehoeken in de hoeken eraf: {", ".join(nl(x) for x in hoeken)}. {W*H} − {nl(sum(hoeken))} = {nl(opp)} hokjes.', tol=0.01, eenheid='hokjes', rtti='T2', fouten=[[W*H, 'Dat is de rechthoek eromheen. Haal de vier driehoeken in de hoeken eraf.']])
+              f'Rechthoek: {W} × {H} = {W*H}. Haal de vier driehoeken in de hoeken eraf: {"; ".join(nl(x) for x in hoeken)}. {W*H} − {nl(sum(hoeken))} = {nl(opp)} hokjes.', tol=0.01, eenheid='hokjes', rtti='T2', fouten=[[W*H, 'Dat is de rechthoek eromheen. Haal de vier driehoeken in de hoeken eraf.']])
 def op_omtrek(R):
     if R.random() < 0.5:
         d = R.choice([8, 12, 20, 35, 50])
         return gt('cirkel', f'Een rond tafelblad heeft een diameter van {d} cm. Bereken de omtrek. Rond af op één decimaal.', r(PI*d),
-                  f'Omtrek = π × diameter = π × {d} ≈ {nl(PI*d, 1)} cm.', tol=0.05, eenheid='cm', rtti='T1', fouten=[[r(PI*d*d/4), 'Dat is de oppervlakte. De omtrek is π × diameter.'], [r(2*PI*d), 'Je rekende met 2 × π × diameter. Dat is twee keer te veel.']])
+                  f'Omtrek = π × diameter = π × {d} {ca(PI*d, 1)} cm.', tol=0.05, eenheid='cm', rtti='T1', fouten=[[r(PI*d*d/4), 'Dat is de oppervlakte. De omtrek is π × diameter.'], [r(2*PI*d), 'Je rekende met 2 × π × diameter. Dat is twee keer te veel.']])
     s = R.choice([3, 5, 7, 15, 25])
     return gt('cirkel', f'Een cirkel heeft een straal van {s} m. Bereken de omtrek. Rond af op één decimaal.', r(2*PI*s),
-              f'Diameter = 2 × {s} = {2*s} m. Omtrek = π × {2*s} ≈ {nl(2*PI*s, 1)} m.', tol=0.05, eenheid='m', rtti='T1', fouten=[[r(PI*s), 'Gebruik de diameter: dat is twee keer de straal.']])
+              f'Diameter = 2 × {s} = {2*s} m. Omtrek = π × {2*s} {ca(2*PI*s, 1)} m.', tol=0.05, eenheid='m', rtti='T1', fouten=[[r(PI*s), 'Gebruik de diameter: dat is twee keer de straal.']])
 def op_cirkelopp(R):
     if R.random() < 0.5:
         s = R.choice([3, 4, 6, 9, 12])
         return gt('cirkel', f'Een cirkel heeft een straal van {s} cm. Bereken de oppervlakte. Rond af op één decimaal.', r(PI*s*s),
-                  f'Oppervlakte = π × straal × straal = π × {s} × {s} ≈ {nl(PI*s*s, 1)} cm².', tol=0.05, eenheid='cm²', rtti='T1', fouten=[[r(2*PI*s), 'Dat is de omtrek. De oppervlakte is π × r × r.']])
+                  f'Oppervlakte = π × straal × straal = π × {s} × {s} {ca(PI*s*s, 1)} cm².', tol=0.05, eenheid='cm²', rtti='T1', fouten=[[r(2*PI*s), 'Dat is de omtrek. De oppervlakte is π × r × r.']])
     d = R.choice([10, 14, 20, 30])
     return gt('cirkel', f'Een rond zwembadje heeft een diameter van {d} dm. Bereken de oppervlakte van de bodem. Rond af op één decimaal.', r(PI*d*d/4),
-              f'Straal = {d} : 2 = {nl(d/2)} dm. Oppervlakte = π × {nl(d/2)} × {nl(d/2)} ≈ {nl(PI*d*d/4, 1)} dm².', tol=0.05, eenheid='dm²', rtti='T2', fouten=[[r(PI*d*d), 'Je rekende met de diameter. Neem eerst de straal: de helft van de diameter.']])
+              f'Straal = {d} : 2 = {nl(d/2)} dm. Oppervlakte = π × {nl(d/2)} × {nl(d/2)} {ca(PI*d*d/4, 1)} dm².', tol=0.05, eenheid='dm²', rtti='T2', fouten=[[r(PI*d*d), 'Je rekende met de diameter. Neem eerst de straal: de helft van de diameter.']])
 def op_balk(R):
     l, b, h = R.choice([5, 6, 8, 10]), R.choice([3, 4, 5]), R.choice([2, 3, 7])
     o = 2*(l*b + l*h + b*h)
@@ -574,16 +574,16 @@ def op_cilinder(R):
     s, h = R.choice([3, 4, 5, 10]), R.choice([8, 12, 15, 20])
     o = 2*PI*s*s + 2*PI*s*h
     return gt('rond', f'Een blik (cilinder) heeft een straal van {s} cm en een hoogte van {h} cm. Bereken de oppervlakte van het blik. Rond af op één decimaal.', r(o),
-              f'Twee cirkels: 2 × π × {s} × {s} ≈ {nl(2*PI*s*s, 1)}. Mantel: omtrek × hoogte = 2 × π × {s} × {h} ≈ {nl(2*PI*s*h, 1)}. Samen ≈ {nl(o, 1)} cm².', tol=0.15, eenheid='cm²', rtti='T2', fouten=[[r(2*PI*s*h), 'Dat is alleen de mantel. Tel de bodem en het deksel erbij.'], [r(PI*s*s*h), 'Dat is de inhoud.']])
+              f'Twee cirkels: 2 × π × {s} × {s} {ca(2*PI*s*s, 1)}. Mantel: omtrek × hoogte = 2 × π × {s} × {h} {ca(2*PI*s*h, 1)}. Samen {ca(o, 1)} cm².', tol=0.15, eenheid='cm²', rtti='T2', fouten=[[r(2*PI*s*h), 'Dat is alleen de mantel. Tel de bodem en het deksel erbij.'], [r(PI*s*s*h), 'Dat is de inhoud.']])
 def op_bol(R):
     s = R.choice([3, 5, 6, 10, 12])
     return gt('rond', f'Een bal heeft een straal van {s} cm. Bereken de oppervlakte met 4 × π × r × r. Rond af op één decimaal.', r(4*PI*s*s),
-              f'4 × π × {s} × {s} ≈ {nl(4*PI*s*s, 1)} cm².', tol=0.15, eenheid='cm²', rtti='T1', fouten=[[r(PI*s*s), 'Bij een bol doe je 4 × π × r × r.']])
+              f'4 × π × {s} × {s} {ca(4*PI*s*s, 1)} cm².', tol=0.15, eenheid='cm²', rtti='T1', fouten=[[r(PI*s*s), 'Bij een bol doe je 4 × π × r × r.']])
 def op_kegel(R):
     s, a = R.choice([3, 4, 5, 6]), R.choice([8, 10, 13])
     o = PI*s*s + PI*s*a
     return gt('rond', f'Een kegel heeft een grondvlak met straal {s} cm. De schuine zijde (van de punt naar de rand) is {a} cm. De oppervlakte van de mantel is π × r × schuine zijde. Bereken de totale oppervlakte. Rond af op één decimaal.', r(o),
-              f'Grondvlak: π × {s} × {s} ≈ {nl(PI*s*s, 1)}. Mantel: π × {s} × {a} ≈ {nl(PI*s*a, 1)}. Samen ≈ {nl(o, 1)} cm².', tol=0.15, eenheid='cm²', rtti='T2', fouten=[[r(PI*s*a), 'Dat is alleen de mantel. Tel het grondvlak erbij.']])
+              f'Grondvlak: π × {s} × {s} {ca(PI*s*s, 1)}. Mantel: π × {s} × {a} {ca(PI*s*a, 1)}. Samen {ca(o, 1)} cm².', tol=0.15, eenheid='cm²', rtti='T2', fouten=[[r(PI*s*a), 'Dat is alleen de mantel. Tel het grondvlak erbij.']])
 def op_hectare(R):
     l, b = R.choice([250, 400, 180, 320]), R.choice([120, 150, 90, 200])
     return gt('gemengd', f'Een rechthoekig weiland is {l} m lang en {b} m breed. Hoeveel hectare is dat? (1 ha = 10 000 m²)', l*b/10000,
@@ -596,7 +596,7 @@ def op_raam(R):
     b, h = R.choice([80, 100, 120]), R.choice([100, 120, 150])
     o = b*h + 0.5*PI*(b/2)**2
     return gt('gemengd', f'Een raam bestaat uit een rechthoek van {b} cm breed en {h} cm hoog, met daarop een halve cirkel. De diameter van de halve cirkel is {b} cm. Bereken de oppervlakte van het raam. Rond af op hele cm².', round(o),
-              f'Rechthoek: {b} × {h} = {b*h}. Halve cirkel: 0,5 × π × {nl(b/2)} × {nl(b/2)} ≈ {nl(0.5*PI*(b/2)**2, 1)}. Samen ≈ {round(o)} cm².', tol=1, eenheid='cm²', rtti='I', fouten=[[round(b*h + PI*(b/2)**2), 'Het is een halve cirkel: neem de helft.']])
+              f'Rechthoek: {b} × {h} = {nl(b*h)}. Halve cirkel: 0,5 × π × {nl(b/2)} × {nl(b/2)} {ca(0.5*PI*(b/2)**2, 1)}. Samen ≈ {nl(round(o))} cm².', tol=1, eenheid='cm²', rtti='I', fouten=[[round(b*h + PI*(b/2)**2), 'Het is een halve cirkel: neem de helft.']])
 
 OPP = dict(
     bid='oppervlakte', titel='Oppervlakte', pad='../wiskunde/oppervlaktelab.html', naam='Oppervlakte', oefen='?tab=oefen',
@@ -625,6 +625,12 @@ def ig_cz(a, b):
     if a == 0: return ('−' if b < 0 else '') + im(b)
     return f'{nl(a)} {"−" if b < 0 else "+"} {im(b)}'
 def ig_haak(a, b): return f'({ig_cz(a, b)})' if (a and b) or a < 0 or b < 0 else ig_cz(a, b)
+def ig_term(k, s): return ('−' if k < 0 else '') + ('' if abs(k) == 1 else nl(abs(k))) + s
+def ig_som(*termen):
+    """Termen optellen met nette tekens: 8, −4i wordt 8 − 4i."""
+    t = termen[0]
+    for u in termen[1:]: t += f' − {u[1:]}' if u.startswith('−') else f' + {u}'
+    return t
 def ig_mc(R, ld, q, goed, fout, uitleg, rtti='T1'):
     opts = [goed] + fout; R.shuffle(opts)
     return mc(ld, q, opts, opts.index(goed), uitleg, rtti)
@@ -638,7 +644,7 @@ def ig_doet(a, b):
 def ig_rek(R):
     w = R.choice([2, 3, -1, -2, -3]); a = R.choice([x for x in (-4, -3, -2, -1, 2, 3, 4) if abs(x * w) <= 12])
     return gt('rek', f'Je vermenigvuldigt de hele getallenlijn met {nl(w)}. Waar komt {nl(a)} terecht?', a * w,
-              f'{nl(a)} × {nl(w)} = {nl(a*w)}.' + (' Keer een negatief getal draait de lijn een halve slag.' if w < 0 else ' De lijn rekt uit.'), tol=0.005, rtti='T1', fouten=[[-a*w, 'Let op het teken: keer een negatief getal draait de lijn een halve slag.']])
+              f'{nl(a)} × {nl(w)} = {nl(a*w)}.' + (' Keer een negatief getal draait de lijn een halve slag.' if w < 0 else ' De lijn rekt uit.'), tol=0.005, rtti='T1', fouten=[[-a*w, 'Let op het teken: keer een negatief getal draait de lijn een halve slag.' if w < 0 else 'Let op het teken: keer een positief getal blijft elk punt aan dezelfde kant van 0.']])
 def ig_rek_mc(R):
     w = R.choice([2, 3, 4, 0.5, -1, -2, -3])
     goed = ig_doet(w, 0)
@@ -653,7 +659,7 @@ def ig_kwart(R):
                  f'Keer i is een kwartslag linksom. {ig_haak(a, b)} · i = {ig_cz(ia, ib)}.', 'T1')
 def ig_ii(R):
     k = R.choice([2, 3, 4, 5, 6, 7, -2, -3, -5])
-    return gt('kwart', f'Bereken i · i · {ig_haak(k, 0)}.', -k, f'i · i = −1 (twee kwartslagen). −1 · {nl(k)} = {nl(-k)}.', tol=0.005, rtti='T1', fouten=[[k, 'i · i is −1, niet 1.']])
+    return gt('kwart', f'Bereken i · i · {ig_haak(k, 0)}.', -k, f'i · i = −1 (twee kwartslagen). −1 · {ig_haak(k, 0)} = {nl(-k)}.', tol=0.005, rtti='T1', fouten=[[k, 'i · i is −1, niet 1.']])
 def ig_macht(R):
     n = R.randint(3, 30)
     return mc('macht', f'Hoeveel is i{ig_sup(n)}?', ['1', 'i', '−1', '−i'], n % 4,
@@ -673,7 +679,7 @@ def ig_imdeel(R):
 def ig_keeri(R):
     a = R.choice([-3, -2, -1, 1, 2, 3, 4]); b = R.choice([x for x in (-3, -2, -1, 1, 2, 3, 4) if abs(x) != abs(a)])
     return ig_mc(R, 'keeri', f'Bereken i · {ig_haak(a, b)}.', ig_cz(-b, a), [ig_cz(b, -a), ig_cz(b, a), ig_cz(-a, -b)],
-                 f'i · {ig_haak(a, b)} = {nl(a)}i {"−" if b < 0 else "+"} {nl(abs(b))}i². Omdat i² = −1 is dat {ig_cz(-b, a)}.', 'T1')
+                 f'i · {ig_haak(a, b)} = {ig_som(ig_term(a, 'i'), ig_term(b, 'i²'))}. Omdat i² = −1 is dat {ig_cz(-b, a)}.', 'T1')
 def ig_keeri_re(R):
     a = R.choice([-3, -2, 1, 2, 3, 5]); b = R.choice([x for x in (-4, -3, -2, 2, 3, 4) if abs(x) != abs(a)])
     return gt('keeri', f'Bereken i · {ig_haak(a, b)}. Wat is het reële deel van de uitkomst?', -b,
@@ -685,7 +691,7 @@ def ig_draai_mc(R):
     fout = [t for t in dict.fromkeys(kand) if t != goed]
     fout = R.sample(fout, 3)
     return ig_mc(R, 'eenplusi', f'Wat doet vermenigvuldigen met {ig_cz(a, b)} met de punten van het vlak?', goed, fout,
-                 f'Het punt {ig_cz(a, b)} ligt op afstand {nl(math.hypot(a, b), 2)} van 0, onder een hoek van {round(math.degrees(math.atan2(b, a)))}°. Zo ver draait en rekt het.', 'T2')
+                 f'Het punt {ig_cz(a, b)} ligt op afstand {nl(math.hypot(a, b), 2)} van 0, onder een hoek van {nl(round(math.degrees(math.atan2(b, a))))}°. Zo ver draait en rekt het.', 'T2')
 def ig_eenplusi(R):
     a, b = R.choice([(1, 1), (2, 1), (1, 2), (3, 1), (2, -1), (-1, 2), (3, 2), (1, -3)])
     re, im = a - b, a + b
@@ -713,32 +719,32 @@ def cg_optel(R):
     re, im = (a + c, b + d) if plus else (a - c, b - d); deel = R.choice(['reële', 'imaginaire'])
     return gt('optel', f'Bereken {ig_haak(a, b)} {op} {ig_haak(c, d)}. Wat is het {deel} deel van de uitkomst?', re if deel == 'reële' else im,
               f'{ig_haak(a, b)} {op} {ig_haak(c, d)} = {ig_cz(re, im)}.', tol=0.005, rtti='T1',
-              fouten=[[(b + d) if deel == 'imaginaire' and not plus else (a + c), 'Let op: trek ook de imaginaire delen af.']] if not plus else None)
+              fouten=[[(b + d) if deel == 'imaginaire' and not plus else (a + c), 'Je moet aftrekken, niet optellen. Let op: min een negatief getal wordt plus.']] if not plus else None)
 def cg_maal(R):
     a, b, c, d = (cg_nz(R, -3, 3) for _ in range(4)); re, im = a*c - b*d, a*d + b*c
     return ig_mc(R, 'maal', f'Bereken {ig_haak(a, b)} · {ig_haak(c, d)}.', ig_cz(re, im), [ig_cz(a*c + b*d, im), ig_cz(a*c, b*d), ig_cz(re, a*d - b*c)],
-                 f'Uitwerken: {nl(a*c)} + {ig_cz(0, a*d)} + {ig_cz(0, b*c)} + {nl(b*d)}i². Met i² = −1 wordt dat {ig_cz(re, im)}.', 'T1')
+                 f'Uitwerken: {ig_som(nl(a*c), ig_term(a*d, 'i'), ig_term(b*c, 'i'), ig_term(b*d, 'i²'))}. Met i² = −1 wordt dat {ig_cz(re, im)}.', 'T1')
 def cg_maal_re(R):
     a, b, c, d = (cg_nz(R, -4, 4) for _ in range(4)); re = a*c - b*d
     return gt('maal', f'Bereken {ig_haak(a, b)} · {ig_haak(c, d)}. Wat is het reële deel van de uitkomst?', re,
-              f'Het reële deel is {nl(a)} · {ig_haak(c, 0)} + {nl(b)}i · {ig_cz(0, d)} = {nl(a*c)} + {nl(b*d)}i² = {nl(re)}.', tol=0.005, rtti='T1', fouten=[[a*c + b*d, 'Gebruik i² = −1.']])
+              f'Het reële deel komt van {ig_som(f'{nl(a)} · {ig_haak(c, 0)}', f'{ig_term(b, "i")} · {ig_haak(0, d)}')} = {ig_som(nl(a*c), ig_term(b*d, 'i²'))} = {nl(re)}.', tol=0.005, rtti='T1', fouten=[[a*c + b*d, 'Gebruik i² = −1.']])
 def cg_conj(R):
     a, b = cg_nz(R), cg_nz(R)
     return ig_mc(R, 'conj', f'Wat is de geconjugeerde van {ig_cz(a, b)}?', ig_cz(a, -b), [ig_cz(-a, b), ig_cz(-a, -b), ig_cz(b, a)] if abs(a) != abs(b) else [ig_cz(-a, b), ig_cz(-a, -b)],
                  'Bij de geconjugeerde blijft het reële deel gelijk en draait het teken van het imaginaire deel om.', 'R')
 def cg_zz(R):
     a, b = cg_nz(R, -6, 6), cg_nz(R, -6, 6)
-    return gt('conj', f'z = {ig_cz(a, b)}. Bereken z · z̄.', a*a + b*b, f'z · z̄ = {nl(a)}² + {ig_haak(b, 0)}² = {nl(a*a + b*b)}.', tol=0.005, rtti='T1', fouten=[[a*a - b*b, 'Gebruik i² = −1: het wordt a² + b².']])
+    return gt('conj', f'z = {ig_cz(a, b)}. Bereken z · z̄.', a*a + b*b, f'z · z̄ = {ig_haak(a, 0)}² + {ig_haak(b, 0)}² = {nl(a*a + b*b)}.', tol=0.005, rtti='T1', fouten=[[a*a - b*b, 'Gebruik i² = −1: het wordt a² + b².']])
 def cg_mod(R):
     x, y = R.choice([(3, 4), (6, 8), (5, 12), (8, 15), (1, 2), (2, 3), (1, 4), (3, 5), (2, 5)])
     if R.random() < 0.5: x, y = y, x
     a, b = x * R.choice([1, -1]), y * R.choice([1, -1]); m = math.hypot(a, b); heel = abs(m - round(m)) < 1e-9
     return gt('mod', f'Bereken |{ig_cz(a, b)}|.' + ('' if heel else ' Rond af op twee decimalen.'), round(m, 2) if not heel else round(m),
-              f'|{ig_cz(a, b)}| = √({nl(a)}² + {ig_haak(b, 0)}²) = √{nl(a*a + b*b)}' + (f' = {nl(round(m))}.' if heel else f' ≈ {nl(m, 2)}.'), tol=0.006, rtti='T1', fouten=[[abs(a) + abs(b), 'Gebruik Pythagoras: kwadrateren, optellen en de wortel nemen.']])
+              f'|{ig_cz(a, b)}| = √({ig_haak(a, 0)}² + {ig_haak(b, 0)}²) = √{nl(a*a + b*b)}' + (f' = {nl(round(m))}.' if heel else f' ≈ {nd(m, 2)}.'), tol=0.006, rtti='T1', fouten=[[abs(a) + abs(b), 'Gebruik Pythagoras: kwadrateren, optellen en de wortel nemen.']])
 def cg_arg(R):
     a, b = cg_nz(R), cg_nz(R); g = math.degrees(math.atan2(b, a)); ruw = math.degrees(math.atan(b / a))
     return gt('arg', f'Bereken arg({ig_cz(a, b)}) in graden, tussen −180° en 180°. Rond af op één decimaal.', round(g, 1),
-              f'tan⁻¹({nl(b)} / {ig_haak(a, 0)}) ≈ {nl(ruw, 1)}°' + (f'. Het punt ligt links van de imaginaire as, dus {"+" if b > 0 else "−"} 180°: {nl(g, 1)}°.' if a < 0 else '.'), tol=0.06, eenheid='°', rtti='T2',
+              f'tan⁻¹({nl(b)} / {ig_haak(a, 0)}) {ca(ruw, 1)}°' + (f'. Het punt ligt links van de imaginaire as, dus {"+" if b > 0 else "−"} 180°: {nl(g) if abs(g - r(g)) < 1e-9 else nd(g, 1)}°.' if a < 0 else '.'), tol=0.06, eenheid='°', rtti='T2',
               fouten=[[round(ruw, 1), 'Kijk naar het kwadrant: links van de imaginaire as moet er 180° bij of af.']] if a < 0 else None)
 def cg_deel(R):
     e, f = cg_nz(R, -3, 3), R.randint(-3, 3); c, d = cg_nz(R, -2, 2), cg_nz(R, -2, 2)
@@ -778,45 +784,46 @@ def pe_norm(g):
 def pe_r(R):
     a, b = R.choice([(3, 4), (-3, 4), (5, -12), (-6, -8), (1, 1), (-2, 2), (2, -3), (-1, 3)])
     m = math.hypot(a, b); heel = abs(m - round(m)) < 1e-9
-    return gt('pool', f'Schrijf {ig_cz(a, b)} als r · e^(iφ). Bereken r' + ('.' if heel else ' op twee decimalen.'), round(m) if heel else round(m, 2), f'r = √({nl(a)}² + {ig_haak(b, 0)}²) {"=" if heel else "≈"} {nl(m, 2)}.', tol=0.006, rtti='T1', fouten=[[abs(a) + abs(b), 'Gebruik Pythagoras.']])
+    return gt('pool', f'Schrijf {ig_cz(a, b)} als r · e^(iφ). Bereken r' + ('.' if heel else ' op twee decimalen.'), round(m) if heel else round(m, 2), f'r = √({ig_haak(a, 0)}² + {ig_haak(b, 0)}²) {ca(m, 2)}.', tol=0.006, rtti='T1', fouten=[[abs(a) + abs(b), 'Gebruik Pythagoras.']])
 def pe_phi(R):
     a, b = R.choice([(1, 1), (-1, 1), (-2, -2), (3, -3), (1, 2), (-3, 1), (-2, -5), (4, -1)])
     g = math.degrees(math.atan2(b, a)); ruw = math.degrees(math.atan(b / a))
-    return gt('pool', f'Schrijf {ig_cz(a, b)} als r · e^(iφ). Bereken φ in graden, tussen −180° en 180°, op één decimaal.', round(g, 1), f'φ = arg({ig_cz(a, b)}) ≈ {nl(g, 1)}°.', tol=0.06, eenheid='°', rtti='T2',
+    return gt('pool', f'Schrijf {ig_cz(a, b)} als r · e^(iφ). Bereken φ in graden, tussen −180° en 180°, op één decimaal.', round(g, 1), f'φ = arg({ig_cz(a, b)}) {ca(g, 1)}°.', tol=0.06, eenheid='°', rtti='T2',
               fouten=[[round(ruw, 1), 'Links van de imaginaire as moet er 180° bij of af.']] if a < 0 else None)
 def pe_a(R):
     r, g = R.choice([2, 3, 4]), R.choice([30, 60, 120, 135, 150, -30, -60, -135])
     deel = R.choice(['reële', 'imaginaire']); w = r * (math.cos(math.radians(g)) if deel == 'reële' else math.sin(math.radians(g)))
-    return gt('pool', f'Schrijf {pe_pool(r, g)} als a + bi. Wat is het {deel} deel? Rond af op twee decimalen.', round(w, 2), f'{"a = r · cos φ" if deel == "reële" else "b = r · sin φ"} = {nl(r)} · {"cos" if deel == "reële" else "sin"} {nl(g)}° ≈ {nl(w, 2)}.', tol=0.006, rtti='T1')
+    return gt('pool', f'Schrijf {pe_pool(r, g)} als a + bi. Wat is het {deel} deel? Rond af op twee decimalen.', round(w, 2), f'{"a = r · cos φ" if deel == "reële" else "b = r · sin φ"} = {nl(r)} · {"cos" if deel == "reële" else "sin"} {nl(g)}° {ca(w, 2)}.', tol=0.006, rtti='T1')
 def pe_euler(R):
     k = R.choice([1, 2, 3, 4, 5, 6, -1, -2])
     return mc('euler', f'Hoeveel is e^({"−" if k < 0 else ""}i·{pe_pi(abs(k) * 90)})?', ['1', 'i', '−1', '−i'], (k % 4),
               f'e^(iφ) = cos φ + i · sin φ. {pe_pi(k * 90)} is {nl(k * 90)}°: {["1", "i", "−1", "−i"][k % 4]}.', 'T1')
 def pe_euler_cos(R):
     g = R.choice([30, 45, 60, 120, 135, 150, 210, 300])
-    return gt('euler', f'e^(i·{pe_pi(g)}) = a + bi. Bereken a op twee decimalen.', round(math.cos(math.radians(g)), 2), f'a = cos {pe_pi(g)} = cos {g}° ≈ {nl(math.cos(math.radians(g)), 2)}.', tol=0.006, rtti='T1',
+    return gt('euler', f'e^(i·{pe_pi(g)}) = a + bi. Bereken a op twee decimalen.', round(math.cos(math.radians(g)), 2), f'a = cos {pe_pi(g)} = cos {g}° {ca(math.cos(math.radians(g)), 2)}.', tol=0.006, rtti='T1',
               fouten=[[round(math.sin(math.radians(g)), 2), 'Dat is sin φ, het imaginaire deel.']])
 def pe_maal(R):
     r1, r2, g1, g2 = R.choice([2, 3, 4, 6]), R.choice([2, 3, 0.5]), R.choice([30, 45, 60, 120]), R.choice([15, 30, 45, 90])
-    maal = R.random() < 0.5
+    maal = R.random() < 0.5; som = f'({pe_pool(r1, g1)}) {"·" if maal else ":"} ({pe_pool(r2, g2)})'
     if R.random() < 0.5:
-        return gt('maal', f'Bereken de modulus van {pe_pool(r1, g1)} {"·" if maal else ":"} {pe_pool(r2, g2)}.', r1 * r2 if maal else r1 / r2, f'Moduli {"vermenigvuldigen" if maal else "delen"}: {nl(r1)} {"×" if maal else ":"} {nl(r2)} = {nl(r1 * r2 if maal else r1 / r2, 3)}.', tol=0.006, rtti='T1',
+        m = r1 * r2 if maal else r1 / r2; heel = abs(m - r(m, 2)) < 1e-9
+        return gt('maal', f'Bereken de modulus van {som}.' + ('' if heel else ' Rond af op twee decimalen.'), r(m, 2), f'Moduli {"vermenigvuldigen" if maal else "delen"}: {nl(r1)} {"×" if maal else ":"} {nl(r2)} {ca(m, 2)}.', tol=0.006, rtti='T1',
                   fouten=[[r1 + r2 if maal else r1 * r2, 'Vermenigvuldigen: moduli keer. Delen: moduli delen.']])
     g = g1 + g2 if maal else g1 - g2
-    return gt('maal', f'Bereken het argument (in graden) van {pe_pool(r1, g1)} {"·" if maal else ":"} {pe_pool(r2, g2)}.', g, f'Argumenten {"optellen" if maal else "aftrekken"}: {g1}° {"+" if maal else "−"} {g2}° = {g}°.', tol=0.05, eenheid='°', rtti='T1',
+    return gt('maal', f'Bereken het argument (in graden) van {som}.', g, f'Argumenten {"optellen" if maal else "aftrekken"}: {g1}° {"+" if maal else "−"} {g2}° = {nl(g)}°.', tol=0.05, eenheid='°', rtti='T1',
               fouten=[[g1 - g2 if maal else g1 + g2, 'Vermenigvuldigen: argumenten optellen. Delen: aftrekken.']])
 def pe_macht(R):
     n = R.randint(3, 10)
-    return gt('macht', f'Bereken de modulus van (1 + i){ig_sup(n)}. Rond af op twee decimalen.', round(2 ** (n / 2), 2), f'|1 + i| = √2, dus de modulus is (√2){ig_sup(n)} ≈ {nl(2 ** (n / 2), 2)}.', tol=0.006, rtti='T1', fouten=[[round(n * math.sqrt(2), 2), 'Neem de modulus tot de macht, niet keer n.']])
+    return gt('macht', f'Bereken de modulus van (1 + i){ig_sup(n)}. Rond af op twee decimalen.', round(2 ** (n / 2), 2), f'|1 + i| = √2, dus de modulus is (√2){ig_sup(n)} {ca(2 ** (n / 2), 2)}.', tol=0.006, rtti='T1', fouten=[[round(n * math.sqrt(2), 2), 'Neem de modulus tot de macht, niet keer n.']])
 def pe_macht_arg(R):
     r, g, n = R.choice([2, 1, 3]), R.choice([30, 40, 45, 50, 60, 75]), R.randint(3, 9)
-    return gt('macht', f'Bereken het argument van ({pe_pool(r, g)}){ig_sup(n)} in graden, tussen −180° en 180°.', pe_norm(n * g), f'De Moivre: {n} × {g}° = {n * g}°. Tussen −180° en 180° is dat {nl(pe_norm(n * g))}°.', tol=0.05, eenheid='°', rtti='T2')
+    return gt('macht', f'Bereken het argument van ({pe_pool(r, g)}){ig_sup(n)} in graden. Kies φ zo dat −180° < φ ≤ 180°.', pe_norm(n * g), f'De Moivre: {n} × {g}° = {n * g}°.' + ('' if pe_norm(n * g) == n * g else f' Tussen −180° en 180° is dat {nl(pe_norm(n * g))}°.'), tol=0.05, eenheid='°', rtti='T2')
 def pe_wortel(R):
     n, ri, g = R.choice([2, 3, 4, 5]), R.choice([2, 3]), R.choice([0, 60, 90, 180])
     return gt('wortel', f'Los op: z{ig_sup(n)} = {pe_pool(ri ** n, g)}. Wat is de modulus van de oplossingen?', ri, f'De modulus is de {n}e-machtswortel van {nl(ri ** n)}: {nl(ri)}.', tol=0.006, rtti='T1', fouten=[[ri ** n / n, f'Neem de {n}e-machtswortel, niet delen door {n}.']])
 def pe_wortel_hoek(R):
     n = R.choice([3, 4, 5, 6, 8, 10]); w = R.choice(['1', '−1', 'i', '8', '16i'])
-    return gt('wortel', f'De oplossingen van z{ig_sup(n)} = {w} liggen op een cirkel. Hoeveel graden liggen twee buren uit elkaar?', 360 / n, f'Er zijn {n} oplossingen, gelijk verdeeld over 360°: 360° : {n} = {nl(360 / n, 1)}°.', tol=0.06, eenheid='°', rtti='T1', fouten=[[n, f'Deel 360° door {n}.']])
+    return gt('wortel', f'De oplossingen van z{ig_sup(n)} = {w} liggen op een cirkel. Hoeveel graden liggen twee buren uit elkaar?', 360 / n, f'Er zijn {n} oplossingen, gelijk verdeeld over 360°: 360° : {n} {ca(360 / n, 1)}°.', tol=0.06, eenheid='°', rtti='T1', fouten=[[n, f'Deel 360° door {n}.']])
 POOL = dict(
     bid='poolvorm-euler', titel='Poolvorm en Euler', pad='../wiskunde/poolvorm-euler.html', naam='Poolvorm en Euler', oefen='?tab=oefen',
     jaren=[5, 6], niveaus=['vwo'], doelgroep='vwo wiskunde D en hoger onderwijs',
@@ -846,7 +853,7 @@ def cv_disc_mc(R):
     if soort == 'neg': p, q, a, b, c = cv_paar(R)
     elif soort == 'nul': p = R.choice([-3, -2, -1, 1, 2, 3]); b, c = -2 * p, p * p
     else: x1 = R.randint(-4, 3); x2 = x1 + R.randint(1, 4); b, c = -(x1 + x2), x1 * x2
-    D = b * b - 4 * c; opts = ['twee reële oplossingen', 'één oplossing', 'twee complexe oplossingen']
+    D = b * b - 4 * c; opts = ['twee reële oplossingen', 'één reële oplossing', 'geen reële oplossingen, wel twee complexe']
     return mc('disc', f'Wat voor oplossingen heeft {cv_kv(1, b, c)}?', opts, 0 if D > 0 else 1 if D == 0 else 2, f'D = {nl(D)}. {"Positief" if D > 0 else "Nul" if D == 0 else "Negatief"}: {opts[0 if D > 0 else 1 if D == 0 else 2]}.', 'T1')
 def cv_abc(R):
     p, q, a, b, c = cv_paar(R, R.random() < 0.35); deel = R.choice(['re', 'im'])
@@ -856,17 +863,17 @@ def cv_abc(R):
 def cv_afsplits(R):
     p, q, a, b, c = cv_paar(R)
     h = 'z²' if p == 0 else f'(z {"−" if p > 0 else "+"} {nl(abs(p))})²'
-    return gt('afsplits', f'Schrijf {cv_kv(1, b, c)} als {h} = getal. Welk getal?', -q * q, f'{h} = z² {"−" if p > 0 else "+"} {nl(abs(2 * p))}z + {nl(p * p)}, dus {h} = {nl(p * p)} − {nl(c)} = {nl(-q * q)}.', tol=0.005, rtti='T1', fouten=[[q * q, 'Het is p² − c, en dat is hier negatief.']])
+    return gt('afsplits', f'Schrijf {cv_kv(1, b, c)} als {h} = getal. Welk getal?', -q * q, (f'{h} = z² {"−" if p > 0 else "+"} {nl(abs(2 * p))}z + {nl(p * p)}, dus {h} = {nl(p * p)} − {nl(c)} = {nl(-q * q)}.' if p else f'Er is geen term met z. Dus z² = −{nl(c)}.'), tol=0.005, rtti='T1', fouten=[[q * q, 'Het is p² − c, en dat is hier negatief.']])
 def cv_paar_mc(R):
     p, q, a, b, c = cv_paar(R)
     return ig_mc(R, 'paar', f'{cv_kv(1, b, c)} heeft de oplossing {ig_cz(p, q)}. Wat is de andere oplossing?', ig_cz(p, -q), [ig_cz(-p, q) if p else ig_cz(q, 0), ig_cz(-p, -q) if p else ig_cz(-q, 0)],
                  'Bij reële coëfficiënten is de andere oplossing de geconjugeerde.', 'R')
 def cv_opstel(R):
     p, q = R.choice([-3, -2, -1, 1, 2, 3]), R.choice([1, 2, 3, 4])
-    return gt('paar', f'z² + bz + c = 0 heeft de oplossingen {ig_cz(p, q)} en {ig_cz(p, -q)}. Bereken c.', p * p + q * q, f'c = z₁ · z₂ = {nl(p)}² + {nl(q)}² = {nl(p * p + q * q)}.', tol=0.005, rtti='T2', fouten=[[p * p - q * q, 'Gebruik i² = −1: het wordt p² + q².'], [-2 * p, 'Dat is b.']])
+    return gt('paar', f'z² + bz + c = 0 heeft de oplossingen {ig_cz(p, q)} en {ig_cz(p, -q)}. Bereken c.', p * p + q * q, f'c = z₁ · z₂ = {ig_haak(p, 0)}² + {nl(q)}² = {nl(p * p + q * q)}.', tol=0.005, rtti='T2', fouten=[[p * p - q * q, 'Gebruik i² = −1: het wordt p² + q².'], [-2 * p, 'Dat is b.']])
 def cv_grafiek(R):
     p, q = R.choice([-3, -2, -1, 1, 2, 3]), R.choice([2, 3, 4])
-    return gt('grafiek', f'De parabool y = x² + bx + c heeft top ({nl(p)}, {nl(q * q)}). Wat is het imaginaire deel van de oplossing met de plus van x² + bx + c = 0?', q, f'De oplossingen liggen recht boven en onder de top: {nl(p)} ± √{nl(q * q)} · i = {ig_cz(p, q)} en {ig_cz(p, -q)}.', tol=0.005, rtti='I', fouten=[[q * q, 'Neem de wortel van de y van de top.'], [p, 'Dat is het reële deel.']])
+    return gt('grafiek', f'De parabool y = x² + bx + c heeft top ({nl(p)}, {nl(q * q)}). Wat is het imaginaire deel van de oplossing met de plus van x² + bx + c = 0?', q, f'Het reële deel is de x van de top. Het imaginaire deel is de wortel van de y van de top: {nl(p)} ± √{nl(q * q)} · i = {ig_cz(p, q)} en {ig_cz(p, -q)}.', tol=0.005, rtti='I', fouten=[[q * q, 'Neem de wortel van de y van de top.'], [p, 'Dat is het reële deel.']])
 CVGL = dict(
     bid='complexe-vergelijkingen', titel='Vergelijkingen met complexe oplossingen', pad='../wiskunde/complexe-vergelijkingen.html', naam='Vergelijkingen met complexe oplossingen', oefen='?tab=oefen',
     jaren=[4, 5, 6], niveaus=['vwo'], doelgroep='vwo wiskunde D en hoger onderwijs',
