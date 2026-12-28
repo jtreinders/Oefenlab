@@ -14093,6 +14093,26 @@
     ]
   },
   {
+    "id": "hulpknoppen-natuurkunde-ronde-16",
+    "publicatiedatum": null,
+    "titel": "Hulpknoppen met animaties in vijf natuurkundelabs",
+    "omschrijving": "In Stroomnet en transformator, Rekenen met formules, Oefenen in Binas, Bruggen en constructies en Elektromotoren staat onder lastige uitlegstappen nu de knop Ik snap het nog niet. Je ziet dan een animatie met een ander voorbeeld, zoals een draaideur, een kop thee of een vierkant dat scheef zakt.",
+    "vak": "natuurkunde",
+    "lab": null,
+    "onderdeel": null,
+    "url": null,
+    "type": "verbeterd",
+    "prs": [
+      2625
+    ],
+    "status": "concept",
+    "publicatiebewijs": null,
+    "bewijsbestanden": [
+      "natuurkunde/hulpbouw.js",
+      "natuurkunde/elektriciteitsnetlab/uitleghulp.js"
+    ]
+  },
+  {
     "id": "natuurkunde-drie-oefentoetsen",
     "publicatiedatum": null,
     "titel": "Drie nieuwe oefentoetsen bij natuurkunde",

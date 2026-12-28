@@ -88,6 +88,8 @@
 <!-- /over-dit-onderdeel -->
 <script type="module">
 import * as K from './kern.js';
+import '../../gedeeld/uitleghulp.js';
+import { HULP } from './uitleghulp.js';
 
 /* ---------- hulpjes ---------- */
 const $=s=>document.querySelector(s);
@@ -125,7 +127,8 @@ function toonBoek(q,metInhoud){
 }
 
 /* ---------- tabbladen ---------- */
-let TAB=lees('tab','vrij');if(!['oefen','vrij','uitleg'].includes(TAB))TAB='vrij';
+const HERVAT=UitlegHulp.hervat();   // terug van een ander lab
+let TAB=HERVAT?'uitleg':lees('tab','vrij');if(!['oefen','vrij','uitleg'].includes(TAB))TAB='vrij';
 document.querySelectorAll('nav.tabs button').forEach(b=>{b.setAttribute('aria-selected',String(b.dataset.tab===TAB));b.onclick=()=>{TAB=b.dataset.tab;bewaar('tab',TAB);
   document.querySelectorAll('nav.tabs button').forEach(x=>x.setAttribute('aria-selected',String(x===b)));render();};});
 function render(){document.body.classList.toggle('vraag-actief',TAB==='oefen'&&!!Q);$('#score').hidden=!(TAB==='oefen'&&Q);({oefen:renderOefen,vrij:renderVrij,uitleg:renderUitleg})[TAB]();}
@@ -276,7 +279,8 @@ function renderVrij(){
 }
 
 /* ---------- Uitleg ---------- */
-let voorbeeldStap=0;
+const STAP_IDS=['bi-zoekwoord','bi-tabel','bi-regel','bi-antwoord'];
+let voorbeeldStap=Math.max(0,STAP_IDS.indexOf(HERVAT));
 function renderUitleg(focus=false){
   const b=K.niveau(NV).binas,B=BN();
   const q=K.maakVraag('stof',NV,{stof:'koper',stofsoort:'dichtheid'});
@@ -301,6 +305,7 @@ function renderUitleg(focus=false){
     <section class="card"><h2>Doe mee: dichtheid van koper</h2>
       <p class="small">Stap ${voorbeeldStap+1} van ${stappen.length} · ${esc(B.naam)}</p>
       <div class="voorbeeld-stap"><h3 id="voorbeeld-kop" tabindex="-1">${kop}</h3><p>${tekst}</p></div>
+      ${UitlegHulp.html(STAP_IDS[voorbeeldStap],HULP,{titel:kop,laatste:voorbeeldStap===3})}
       <div class="ondknoppen"><button type="button" class="btn" id="voorbeeld-vorige" ${voorbeeldStap===0?'disabled':''}>Vorige stap</button>
        <button type="button" class="btn" id="voorbeeld-volgende">${voorbeeldStap===3?'Opnieuw bekijken':'Volgende stap'}</button></div>
       ${voorbeeldStap===stappen.length-1?`<details class="voorbeeld-stap" id="zoekzelfcheck">
@@ -326,6 +331,7 @@ function renderUitleg(focus=false){
       <li>Gebruik altijd de Binas van jouw niveau. De tabelnummers zijn anders.</li></ul></section>`;
   $('#voorbeeld-vorige').onclick=()=>{voorbeeldStap--;renderUitleg(true);};
   $('#voorbeeld-volgende').onclick=()=>{voorbeeldStap=(voorbeeldStap+1)%stappen.length;renderUitleg(true);};
+  UitlegHulp.koppel({gaNaar:id=>{const i=STAP_IDS.indexOf(id);if(i>=0){voorbeeldStap=i;renderUitleg(true);}}});
   if(focus)$('#voorbeeld-kop').focus();
 
 }
