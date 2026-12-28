@@ -64,7 +64,7 @@ TOETSLAB.add({
  K('fb16','T2','imparfait','Welke vorm is de imparfait van “ils finissent”?',['ils finissaient','ils finaient','ils ont fini','ils finiraient'],'Neem de nous-vorm: finiss-. Daarachter komt -aient.',{2:'tijd',3:'tijd'}),
 
  /* ---------- passé composé of imparfait ---------- */
- K('fb17','T1','passe-compose-imparfait','Welke vorm past? “Soudain, le téléphone …”',['a sonné','sonnait','sonne','sonnera'],'Soudain (plotseling) wijst op één gebeurtenis: passé composé.',{1:'tijd',2:'tijd',3:'tijd'}),
+ K('fb17','T1','passe-compose-imparfait','Welke vorm past in dit verhaal in de verleden tijd? “J’étais dans mon lit. Soudain, le téléphone …”',['a sonné','sonnait','sonne','sonnera'],'Soudain (plotseling) wijst op één gebeurtenis: passé composé.',{1:'tijd',2:'tijd',3:'tijd'}),
  K('fb18','T1','passe-compose-imparfait','Welke vorm past? “Avant, on … tous les étés en Bretagne.”',['allait','est allé','ira','va'],'Een gewoonte van vroeger: imparfait.',{1:'tijd',2:'tijd',3:'tijd'}),
  K('fb19','T2','passe-compose-imparfait','Welke twee vormen passen? “Je … quand tu …”  (Ik sliep toen jij belde.)',['dormais – as appelé','ai dormi – appelais','dormais – appelleras','ai dormi – appelles'],'Wat al bezig was: imparfait. Wat er toen gebeurde: passé composé.',{1:'tijd',2:'tijd',3:'tijd'}),
  {id:'fb20',rtti:'T2',ld:'passe-compose-imparfait',type:'jo',q:'Juist of onjuist?',rij:[['Voor een beschrijving in het verleden gebruik je de imparfait.',true],['Voor een gewoonte van vroeger gebruik je de passé composé.',false],['Voor iets wat één keer gebeurde gebruik je de passé composé.',true]],p:3,uitleg:'Beschrijving en gewoonte: imparfait. Eenmalige gebeurtenis: passé composé.'},
