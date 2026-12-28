@@ -44,6 +44,15 @@ const sk = (naam, map) => ({ naam, vak: 'scheikunde', pagina: `scheikunde/${map}
   stappen: () => alle(stuk(lees(`site/scheikunde/${map}/app.js`), 'const WALK = [', 'const walk ='), /\{id: '([^']+)', t:/g),
   hulp: async () => (await laad(`site/scheikunde/${map}/uitleghulp.js`)).HULP });
 
+/* Taallabs op gedeeld/taallab.js: elk databestand met `hulp` doet vanzelf mee. Stappen: de uitleg, elk voorbeeld, het stappenplan en de beslisboom. */
+const TAALLABS = [];
+for (const [vak, map] of [['engels', 'grammatica'], ['frans', 'grammatica'], ['duits', 'grammatica'], ['nederlands', 'spelling']])
+  for (const f of readdirSync(resolve(SITE, vak, map)).filter(f => existsSync(resolve(SITE, vak, map, f.replace(/\.js$/, '.html'))) && f.endsWith('.js'))) {
+    const d = (await laad(`site/${vak}/${map}/${f}`)).default; if (!d?.hulp) continue;
+    TAALLABS.push({ naam: d.titel, vak, pagina: `${vak}/${map}/${f.replace(/\.js$/, '.html')}`, hulp: () => d.hulp,
+      stappen: () => ['wat', ...d.uitleg.voorbeelden.map((v, i) => v.id || `voorbeeld ${i + 1} zonder ID`), 'zo-doe-je-het', ...(d.uitleg.boom ? ['boom'] : [])] });
+  }
+
 /* Wiskundelabs uit bronnen/wiskundelab/: stappen uit WALKS in lab.js, hulp uit hulp.js in dezelfde map. */
 const wis = (naam, id) => ({ naam, vak: 'wiskunde', pagina: `wiskunde/${id}.html`,
   stappen: () => alle(stuk(lees(`bronnen/wiskundelab/labs/${id}/lab.js`), 'const WALKS=[', 'const LAB='), /\{id:'([^']+)',t:/g),
@@ -125,9 +134,7 @@ const LABS = [
   { naam: 'Rekenen met complexe getallen', vak: 'wiskunde', pagina: 'wiskunde/complexe-getallen.html',
     stappen: () => alle(stuk(lees('bronnen/wiskundelab/labs/complexe-getallen/lab.js'), 'const WALKS=[', 'const LAB='), /\{id:'([^']+)',t:/g),
     hulp: async () => new Function(lees('bronnen/wiskundelab/labs/complexe-getallen/hulp.js') + ';return HULP;')() },
-  { naam: 'Passé composé of imparfait', vak: 'frans', pagina: 'frans/grammatica/passe-compose-imparfait.html',
-    stappen: async () => { const d = (await laad('site/frans/grammatica/passe-compose-imparfait.js')).default; return ['wat', ...d.uitleg.voorbeelden.map(v => v.id), 'zo-doe-je-het', ...(d.uitleg.boom ? ['boom'] : [])]; },
-    hulp: async () => (await laad('site/frans/grammatica/passe-compose-imparfait.js')).default.hulp },
+  ...TAALLABS,
   { naam: 'Literaire begrippen', vak: 'frans', pagina: 'frans/literaire-begrippen/index.html',
     stappen: async () => (await laad('site/frans/literaire-begrippen/inhoud.js')).WALK.map(w => w.id),
     hulp: async () => (await laad('site/frans/literaire-begrippen/uitleghulp.js')).HULP },

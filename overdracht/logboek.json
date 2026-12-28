@@ -14381,6 +14381,27 @@
     ]
   },
   {
+    "id": "hulpknoppen-engels-grammatica",
+    "publicatiedatum": null,
+    "titel": "Engels: hulpknoppen met animaties bij de uitleg",
+    "omschrijving": "Snap je de uitleg van een Engels onderdeel nog niet? Klik op Ik snap het nog niet. Je krijgt een andere uitleg met een animatie. Je ziet bijvoorbeeld de s van swims naar does springen, of een n die als brug tussen a en apple schuift.",
+    "vak": "engels",
+    "lab": null,
+    "onderdeel": "Uitleg",
+    "url": null,
+    "type": "verbeterd",
+    "prs": [
+      2624
+    ],
+    "status": "concept",
+    "publicatiebewijs": null,
+    "bewijsbestanden": [
+      "engels/grammatica/index.html",
+      "gedeeld/taalbeeld.js",
+      "engels/grammatica/hulp/to-be.js"
+    ]
+  },
+  {
     "id": "hulpknoppen-zes-sporten",
     "publicatiedatum": null,
     "titel": "Hulpknoppen bij zes sporten",
