@@ -83,7 +83,7 @@ const skLos = (naam, bestand, re) => ({ naam, vak: 'scheikunde', pagina: `scheik
 /* Stoffen, Scheidingsmethoden, Meten en eenheden, Atomen en ionen en Materiaaleigenschappen delen één bron (bronnen/stoffenlab/): stappen met een vaste uid, hulp in src/uitleghulp.js. */
 const stoffen = (naam, bestand, delen, vak = 'scheikunde') => { const hoort = id => delen.includes(id.split('-')[0]); return { naam, vak, pagina: `${vak}/${bestand}.html`,
   stappen: () => ['walks', 'rekenen', 'concentratie', 'onderbouw', 'scheidingsproef', 'deeltjes', 'deel3d', 'isotopen'].flatMap(f => alle(lees(`bronnen/stoffenlab/src/${f}.js`), /(?:uid:'|STEP_SCH\(')([a-z]+-[^']+)'/g)).filter(hoort),
-  hulp: async () => { await laad('site/scheikunde/uitlegbeeld.js'); await laad('bronnen/stoffenlab/src/uitleghulp.js'); return Object.fromEntries(Object.entries(window.HULP_STOFFEN).filter(([id]) => hoort(id))); } }; };
+  hulp: async () => { await laad('site/scheikunde/uitlegbeeld.js'); await laad('site/scheikunde/stoffen-hulpbeelden.js'); await laad('bronnen/stoffenlab/src/uitleghulp.js'); return Object.fromEntries(Object.entries(window.HULP_STOFFEN).filter(([id]) => hoort(id))); } }; };
 
 /* Technieklabs (#2276, ronde 7). `techWalk`: stappen in WALK in index.html (Overbrengingen, Hydrauliek en ronde 10). `machines`: labs op techniek/machines/app.js,
    met de ID's in `stapIds` naast `steps`; elke stap moet een ID hebben. */

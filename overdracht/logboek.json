@@ -14312,5 +14312,25 @@
     "bewijsbestanden": [
       "lo/korfbal/inhoud.js"
     ]
+  },
+  {
+    "id": "stoffen-animaties-hulpknoppen",
+    "publicatiedatum": null,
+    "titel": "Stoffen: animaties bij alle hulpteksten",
+    "omschrijving": "Onder Ik snap het nog niet en Leg me meer uit zie je nu bij elke tekst een korte animatie. Bijvoorbeeld een krant achter een glas mondwater, of een flesje medicijn dat je moet schudden.",
+    "vak": "scheikunde",
+    "lab": "scheikunde/stoffenlab.html?onderdeel=zm",
+    "onderdeel": null,
+    "url": null,
+    "type": "verbeterd",
+    "prs": [
+      2618
+    ],
+    "status": "concept",
+    "publicatiebewijs": null,
+    "bewijsbestanden": [
+      "scheikunde/stoffenlab.html",
+      "scheikunde/stoffen-hulpbeelden.js"
+    ]
   }
 ]
