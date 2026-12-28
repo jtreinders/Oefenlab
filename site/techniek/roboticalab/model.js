@@ -116,12 +116,15 @@ export function trajectory(points,{space='cart',shape='straight',seconds=4,ease=
   const coords=space==='cart'?points:points.map(match);
   if(coords.some(point=>!point))return {frames,error:'Een ingesteld punt heeft geen gekozen gewrichtsoplossing.'};
   const interpolate=shape==='curve'?curved:linear;
+  function jointsAt(raw) {
+    const value=interpolate(coords,ease?eased(raw):raw);
+    return space==='joint'?value:match(value);
+  }
   let previous=null;
   let collisionAt=null;
   for(let i=0;i<=count;i++){
-    const raw=i/count,t=ease?eased(raw):raw;
-    const value=interpolate(coords,t);
-    const q=space==='joint'?value:match(value);
+    const raw=i/count;
+    const q=jointsAt(raw);
     if(!q)return {frames,error:'Het traject passeert een onbereikbare positie of verliest de gekozen elleboogstand bij '+Math.round(raw*100)+'%.'};
     if(previous && dist(q,previous.q)>45) return {frames,error:'Het traject kruist een sprong in de gewrichtsoplossing.'};
     const tcp=forward(q).tcp;
@@ -130,8 +133,30 @@ export function trajectory(points,{space='cart',shape='straight',seconds=4,ease=
     const acceleration=i>1?Math.hypot(...tcp.map((v,j)=>(v-2*previous.tcp[j]+frames.at(-2).tcp[j])/h**2)):0;
     const hit=cell?collision(q):'';
     const frame={x:raw*seconds,tcp,q,speed,acceleration,hit};
+    if(cell && previous && !collisionAt) {
+      // Snel bewegende gewrichten krijgen extra botsingsmonsters tussen de
+      // grafiekmonsters. De straal omvat ook de gereedschapverlenging.
+      const angularTravel=q.reduce((sum,v,j)=>sum+Math.abs(v-previous.q[j])*rad,0);
+      const subdivisions=Math.max(1,Math.ceil(1.3*angularTravel/.008));
+      for(let j=1;j<subdivisions;j++) {
+        const sampleTime=(i-1+j/subdivisions)/count;
+        const sample=jointsAt(sampleTime);
+        if(!sample) return {frames,error:'Het traject passeert een onbereikbare tussenstand.'};
+        const contact=collision(sample);
+        if(contact) {
+          const tcpAtHit=forward(sample).tcp;
+          collisionAt={x:seconds*sampleTime,tcp:tcpAtHit,q:sample,hit:contact,
+            speed:dist(tcpAtHit,previous.tcp)/(seconds*sampleTime-previous.x),acceleration};
+          break;
+        }
+      }
+    }
     if(hit&&!collisionAt)collisionAt=frame;
     frames.push(frame);previous=frame;
+  }
+  if(collisionAt && !frames.includes(collisionAt)) {
+    const after=frames.findIndex(frame=>frame.x>collisionAt.x);
+    frames.splice(after,0,collisionAt);
   }
   return {frames,collisionAt};
 }

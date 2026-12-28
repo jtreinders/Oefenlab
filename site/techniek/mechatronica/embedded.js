@@ -8,6 +8,7 @@ function signalen(ctx, can) {
   let protocol = can ? 'CAN' : 'UART';
   let data = 0x53, address = can ? 0x123 : 0x48, rival = 0x135, ack = true;
   let trace = telegram(protocol, data, {address, rival, ack});
+  let savedIndex = 0, currentIndex = 0, workMode = 'vrij';
   const image = svg(ctx.stage, 'Tijdgrafiek van de digitale signalen', '0 0 480 222');
   const controls = node('div', undefined, {className:'mc-grid'});
   ctx.controls.append(controls);
@@ -41,6 +42,7 @@ function signalen(ctx, can) {
     protocolInput.setAttribute('aria-controls', ctx.stage.id || 'visual');
   }
   const player = tijdproef(ctx, () => trace.frames.length - 1, index => {
+    currentIndex = index;
     const first = Math.max(0, Math.min(index - 4, trace.frames.length - 12));
     const visible = trace.frames.slice(first, first + 12);
     const dx = 394 / visible.length;
@@ -53,23 +55,47 @@ function signalen(ctx, can) {
         <text x="${left+(i+.5)*dx}" y="${bottom+20}" text-anchor="middle">${first+i}</text>`).join('')}
       ${trace.names.map((name, row) => {
         const y = 42 + row * 46;
-        const path = visible.map((frame, i) => `${i ? 'V' : 'M'+left+','}${y-22*frame.lines[row]} H${left+(i+1)*dx}`).join(' ');
-        return `<text x="5" y="${y-6}">${name}</text><path d="${path}" fill="none" stroke="var(--vak)" stroke-width="2.5"/>`;
+        const path = visible.map((frame, i) => {
+          const value = frame.lines[row];
+          if (value===null) return '';
+          const x=left+i*dx;
+          const height=y-22*value;
+          const previous=visible[i-1]?.lines[row];
+          return `${previous==null?'M'+x+','+height:'V'+height} H${x+dx}`;
+        }).join(' ');
+        const released = visible.map((frame,i)=>frame.lines[row]===null
+          ? `M${left+i*dx},${y-11} h${dx}` : '').join(' ');
+        return `<text x="5" y="${y-6}">${name}</text><path d="${path}" fill="none" stroke="var(--vak)" stroke-width="2.5"/>
+          <path d="${released}" fill="none" stroke="var(--vak)" stroke-width="2" stroke-dasharray="3 4"/>`;
       }).join('')}`;
     const current = trace.frames[index];
-    image.setAttribute('aria-label', 'Tijdgrafiek ' + protocol + '. ' + current.label);
+    const shown = trace.protocol;
+    image.setAttribute('aria-label', 'Tijdgrafiek ' + shown + '. ' + current.label);
     readings(ctx.meter, [
       ['Fase', current.label],
-      ...trace.names.map((name, i) => [name, String(current.lines[i])]),
+      ...trace.names.map((name, i) => [name, current.lines[i]===null?'Z · hoogohmig':String(current.lines[i])]),
       ...(can ? [['Identifiers', [address,rival].map(n => '0x'+n.toString(16).toUpperCase()).join(' / ')]] : []),
-      ['Databyte','0x'+data.toString(16).toUpperCase().padStart(2,'0')],
+      ['Databyte','0x'+trace.data.toString(16).toUpperCase().padStart(2,'0')],
       ['Horizontale as', trace.unit],
       ...(trace.result && index === trace.frames.length-1 ? [['Uitslag', trace.result]] : [])
     ]);
   });
-  return {...player, explain(i) {
+  return {...player, mode(tab) {
+    if (tab===workMode) return;
+    if (workMode==='vrij') savedIndex=currentIndex;
+    workMode=tab;
+    if (tab==='vrij') {
+      trace=telegram(protocol,data,{address,rival,ack});
+      player.show(savedIndex);
+    }
+  }, explain(i) {
+    if (!can) {
+      trace = telegram(i===0?'UART':i===1?'SPI':'I²C',0x53);
+      player.show([1,2,28][i]);
+      return;
+    }
     const arbitration = trace.frames.findIndex(frame=>frame.label.includes('haakt af'));
-    player.show(i ? (can ? arbitration < 0 ? 13 : arbitration : 3) : 0);
+    player.show(i===0?2:i===1?Math.max(3,arbitration):trace.frames.findIndex(frame=>frame.label.startsWith('ACK ·')));
   }};
 }
 
@@ -137,9 +163,10 @@ const lessons = [
     mount:ctx => signalen(ctx, false),
     steps:[
       ['Volg de signalen','Bij UART zie je een startbit, acht databits en een stopbit. Het laagste databit komt eerst.'],
-      ['Lees op het juiste moment','Bij SPI modus 0 leest de ontvanger op de stijgende klokflank. Bij I²C trekt de ontvanger SDA laag in de negende klokpuls als het adres is erkend.']
+      ['Lees bij SPI op de flank','Bij SPI modus 0 lezen beide chips op de stijgende klokflank. Tijdens die flank is CS laag.'],
+      ['Lees de bevestiging op I²C','De ontvanger trekt SDA laag in de negende klokpuls als het adres is erkend.']
     ],
-    help:['Lees bij UART de acht vakken na Startbit. Begin bij D0, het bit met waarde één.','Bij I²C blijft SDA tijdens de hoge klok stabiel, behalve bij START en STOP.'],
+    help:['Lees bij UART de acht vakken na Startbit. Begin bij D0, het bit met waarde één.','Vergelijk het lage vak waarin een bit wordt klaargezet met het hoge vak waarin de andere chip het leest.','Bij I²C blijft SDA tijdens de hoge klok stabiel, behalve bij START en STOP.'],
     questions:bank(`
 Wat is het rustniveau van UART 8N1? | Hoog | Laag | Het wisselt | TX blijft hoog totdat het startbit de lijn laag maakt.
 Welk databit komt bij UART 8N1 het eerst? | D0 | D7 | Een pariteitsbit | De bits worden van klein naar groot gewicht verzonden.
@@ -153,9 +180,10 @@ Wat betekent SDA hoog tijdens de negende klok na het adres? | NACK | ACK | Een e
     mount:ctx => signalen(ctx, true),
     steps:[
       ['Twee knopen zenden tegelijk','Beide knopen sturen hun 11-bits identifier met het hoogste bit eerst. Dominant 0 maakt de bus laag in de logische tijdgrafiek.'],
-      ['Een knoop trekt zich terug','Wie 1 aanbiedt en 0 leest, stopt met zenden. De winnaar verstuurt de databyte en CRC. Een aparte ontvanger bevestigt het bericht in het ACK-tijdvak.']
+      ['Een knoop trekt zich terug','Wie 1 aanbiedt en 0 leest, stopt met zenden. De winnaar verstuurt de databyte en CRC.'],
+      ['De ontvanger bevestigt','De zender laat de bus recessief in het ACK-tijdvak. De luisterende ontvanger trekt de bus dominant.']
     ],
-    help:['Vergelijk de eerste kolom waarin de knopen verschillende bits sturen. De bus volgt daar het dominante bit.','Vijf gelijke bits achter elkaar zijn gevolgd door een tegengesteld stuffbit. Dat is geen deel van de identifier.'],
+    help:['Vergelijk de eerste kolom waarin de knopen verschillende bits sturen. De bus volgt daar het dominante bit.','Vijf gelijke bits achter elkaar zijn gevolgd door een tegengesteld stuffbit. Dat is geen deel van de identifier.','Op de tijdlijn bieden beide zendknopen 1 aan. De bus toont toch 0 doordat de ontvanger bevestigt.'],
     questions:bank(`
 Twee databerichten starten tegelijk. Welk ID wint? | 0x123 | 0x135 | Het hoogste ID wint altijd | De eerste verschillende bit in 0x123 is dominant.
 Wanneer verliest een zender de arbitrage? | Hij biedt 1 aan en leest 0 | Hij biedt 0 aan en leest 0 | Hij biedt 0 aan en leest 1 | De bus weerspiegelt hier de dominante bit van de andere zender.

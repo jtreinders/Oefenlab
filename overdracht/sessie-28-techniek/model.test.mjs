@@ -3,7 +3,7 @@ import assert from 'node:assert/strict';
 import {imu, plan, telegram} from '../../site/techniek/mechatronica/embedded-model.js';
 import {sequentie} from '../../site/techniek/plclab/sequentie-model.js';
 import {cascade, stateSpace} from '../../site/techniek/regeltechnieklab/lineair-model.js';
-import {forward, inversePose, limits} from '../../site/techniek/roboticalab/model.js';
+import {forward, inversePose, limits, trajectory} from '../../site/techniek/roboticalab/model.js';
 import {homing} from '../../site/techniek/roboticalab/homing-model.js';
 import {werkstuk} from '../../site/techniek/roboticalab/visie-model.js';
 import {magneticAngle, position, trigger, uartLevels, wave} from '../../site/techniek/industriele-meettechniek/model.js';
@@ -24,6 +24,8 @@ test('SPI modus 0: CS laag op alle stijgende flanken en beide bytes MSB eerst',(
   const {frames}=telegram('SPI',0x53);
   const read=frames.filter(f=>f.lines[1]===1);
   assert.equal(read.length,8);
+  assert.equal(frames[0].lines[3],null);
+  assert.equal(frames.at(-1).lines[3],null);
   assert.ok(read.every(f=>f.lines[0]===0));
   assert.equal(parseInt(read.map(f=>f.lines[2]).join(''),2),0x53);
   assert.equal(parseInt(read.map(f=>f.lines[3]).join(''),2),0x5A);
@@ -134,6 +136,13 @@ test('Pose-IK: voorwaartse rondgangen, polssingulier, onbereikbaar',()=>{
     if (!q[4]) assert.ok(result.singular);
   }
   assert.equal(inversePose([2,0,1],forward([0,0,0,0,0,0]).rotation).solutions.length,0);
+});
+
+test('Robotcel: eerste contact valt tussen twee vaste grafiekmonsters',()=>{
+  const plan=trajectory([[.88,-.39,.46],[.88,.36,.46]],{cell:true,seconds:1});
+  assert.equal(plan.collisionAt.hit,'Opslagbak');
+  assert.ok(plan.collisionAt.x>.31 && plan.collisionAt.x<.32);
+  assert.ok(plan.frames.includes(plan.collisionAt));
 });
 
 test('Homing: nok eerst, index op 48°, ontbrekende index en verloren flanken',()=>{

@@ -5,20 +5,21 @@ import {phases, programs, SCAN, sequentie} from './sequentie-model.js';
 
 function mount(ctx) {
   const options={};
-  let trace=sequentie();
+  let trace=sequentie(), shownOrder='after', index=0, freeIndex=0, mode='vrij';
   const image=svg(ctx.stage,'Stappen van de PLC en draaiende indexeeras','0 0 480 185');
   const controls=node('div',undefined,{className:'mc-grid'});
   ctx.controls.append(controls);
-  const recalculate=()=>{trace=sequentie(options);player.reset();};
+  const recalculate=()=>{trace=sequentie(options);shownOrder=options.order??'after';player.reset();};
   select(controls,'Volgorde van de stappen',[
     ['after','Indexeer, wacht met TON'],['before','Wacht met TON, indexeer'],['skip','Alleen indexeren']
   ],'after',v=>{options.order=v;recalculate();});
   range(controls,'Pulsen tot volgende stap',1,5,1,3,v=>{options.target=v;recalculate();});
   range(controls,'Wachttijd TON',.1,1,.1,.4,v=>{options.duration=v;recalculate();},'s');
   select(controls,'Opstelling',[['geen','Normaal'],['hek','Hek gaat open'],['encoder','Encoderingang blijft laag']],'geen',v=>{options.fault=v;recalculate();});
-  const player=tijdproef(ctx,()=>trace.length-1,index=>{
+  const player=tijdproef(ctx,()=>trace.length-1,step=>{
+    index=step;
     const f=trace[index];
-    const sequence=programs[options.order??'after'];
+    const sequence=programs[shownOrder];
     const span=480/sequence.length;
     image.innerHTML=`
       <path d="M56 31H413" stroke="#64748b" stroke-width="2"/>
@@ -42,7 +43,20 @@ function mount(ctx) {
       ['TON',fmt(f.timer,1)+' s'],['Uitgang Q',String(+f.drive)]
     ]);
   },15);
-  return {...player,explain:i=>player.show(i ? 11 : 9)};
+  return {...player,mode(tab){
+    if(tab===mode)return;
+    if(mode==='vrij')freeIndex=index;
+    mode=tab;
+    if(tab==='vrij'){
+      trace=sequentie(options);
+      shownOrder=options.order??'after';
+      player.show(freeIndex);
+    }
+  },explain(i){
+    trace=sequentie({fault:i?'hek':'geen'});
+    shownOrder='after';
+    player.show(i?29:9);
+  }};
 }
 const lesson={
   id:'sequentie',title:'Sequentie, teller en interlock',summary:'Stel een functiegrafiek in en volg de PLC van ingangsbeeld tot uitgang.',

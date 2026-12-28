@@ -34,7 +34,7 @@ function mount(ctx) {
       ['Relatief aan nulpunt',row.position===null?'Nog onbekend':row.position+'°']]);
   },10);
   function playerLimit(){return rows.findIndex(r=>r.phase==='Index ontbreekt'||r.phase==='Gereed'&&r.angle>=72)+1;}
-  return {...player,explain:i=>player.show(i ? rows.findIndex(r=>r.phase==='Zoek index') : 0)};
+  return {...player,explain:i=>player.show(i ? rows.findIndex(r=>r.phase==='Gereed'||r.phase==='Index ontbreekt') : 0)};
 }
 export const homingLesson={
   id:'homing',title:'Homing en encoderfouten',summary:'Laat één robotgewricht een referentienok en de index van zijn encoder zoeken.',mount,

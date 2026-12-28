@@ -10,18 +10,18 @@ export function telegram(protocol, data, {address = 0x48, ack = true, rival = 0x
     bits(data, 8).reverse().forEach((b, i) => add('Bit D' + i, b));
     add('Stopbit', 1);
     add('Rust', 1);
-    return {names:['TX'], unit:'bittijd', frames};
+    return {protocol,data,names:['TX'], unit:'bittijd', frames};
   }
   if (protocol === 'SPI') {
-    add('Rust', 1, 0, 0, 0);
+    add('Rust · MISO hoogohmig', 1, 0, 0, null);
     bits(data, 8).forEach((b, i) => {
       const answer = bits(0x5A, 8)[i];
       add('Zet bit ' + (7 - i) + ' klaar', 0, 0, b, answer);
       add('Lees bit ' + (7 - i), 0, 1, b, answer);
     });
     add('Laatste dalende flank', 0, 0, data & 1, 0);
-    add('Selectie vrij', 1, 0, 0, 0);
-    return {names:['CS̅','SCK','MOSI','MISO'], unit:'halve klokperiode', frames};
+    add('Selectie vrij · MISO hoogohmig', 1, 0, data & 1, null);
+    return {protocol,data,names:['CS̅','SCK','MOSI','MISO'], unit:'halve klokperiode', frames};
   }
   if (protocol === 'I²C') {
     add('Rust', 1, 1);
@@ -43,7 +43,7 @@ export function telegram(protocol, data, {address = 0x48, ack = true, rival = 0x
     add('Maak SDA laag tijdens SCL laag', 0, 0);
     add('SCL hoog, SDA blijft laag', 1, 0);
     add('STOP: SDA stijgt bij SCL hoog', 1, 1);
-    return {names:['SCL','SDA'], unit:'tijdvak', frames};
+    return {protocol,data,names:['SCL','SDA'], unit:'tijdvak', frames};
   }
 
   // Standaard CAN-dataframe met één databyte en een afzonderlijke luisterende ontvanger.
@@ -90,7 +90,7 @@ export function telegram(protocol, data, {address = 0x48, ack = true, rival = 0x
   append('ACK · luisterende ontvanger trekt de bus dominant',1,1,0);
   append('ACK-delimiter',1,1);
   for (let i=1;i<=7;i++) append('End of frame ' + i + '/7',1,1);
-  return {names:['Knoop A','Knoop B','Bus'],unit:'bittijd',frames,
+  return {protocol,data,names:['Knoop A','Knoop B','Bus'],unit:'bittijd',frames,
     result:a && b ? 'Beide zenders hebben hetzelfde bericht aangeboden.' : 'Knoop ' + (a ? 'A' : 'B') + ' houdt de bus.'};
 }
 

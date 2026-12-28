@@ -33,22 +33,27 @@ def search(page, content):
     return content in page.locator('.viewer-card .mc-readings').inner_text()
 
 
-def states(page, tag):
+def states(page, tag, width):
+    def capture(name):
+        page.locator('.viewer-card').screenshot(path=str(evidence/f'{name}-{width}.png'))
     if tag == 'uart':
         choose(page, 'Protocol', 'SPI')
+        assert search(page, 'hoogohmig')
         at(page, 4)
         assert search(page, 'MISO')
+        capture('spi')
         choose(page, 'Protocol', 'I²C')
         choose(page, 'Antwoord op adres', 'nee')
         at(page, 28)
         assert search(page, 'NACK')
+        capture('i2c-nack')
         choose(page, 'Protocol', 'UART')
         choose(page, 'Databyte', '166')
         assert page.get_by_role('link', name='Meet deze UART-byte op de oscilloscoop').get_attribute('href').endswith('?uart=166#scope/vrij')
         at(page, 4)
         assert search(page, '0xA6')
     elif tag == 'can':
-        at(page, 17)
+        at(page, 20)
         assert search(page, 'DLC') or search(page, 'Data')
         at(page, 100)
         assert search(page, 'Knoop A houdt de bus')
@@ -56,6 +61,7 @@ def states(page, tag):
         choose(page, 'Opstelling', 'hek')
         at(page, 29)
         assert search(page, 'Open') and search(page, 'Nee')
+        capture('sfc-hek-open')
         at(page, 74)
         assert search(page, 'Dicht') and search(page, 'Ja')
         at(page, 86)
@@ -90,7 +96,7 @@ with sync_playwright() as pw:
     executable = os.environ.get('CHROMIUM', '/usr/bin/chromium')
     browser = pw.chromium.launch(executable_path=executable, args=['--no-sandbox'])
     for width in (1280, 390):
-        page = browser.new_page(viewport={'width': width, 'height': 900})
+        page = browser.new_page(viewport={'width': width, 'height': 900}, has_touch=width==390)
         page.set_default_timeout(15000)
         faults = []
         page.on('pageerror', lambda error: faults.append(str(error)))
@@ -107,13 +113,14 @@ with sync_playwright() as pw:
             expect_changed = meter.inner_text()
             assert expect_changed != first
             viewer.get_by_role('button', name='Start', exact=True).click()
+            viewer.locator('.mc-stage').first.scroll_into_view_if_needed()
             page.wait_for_function(
                 '(start) => document.querySelector(".viewer-card .mc-readings").innerText !== start', arg=expect_changed)
             viewer.get_by_role('button', name='Pauzeren', exact=True).last.click()
             held = meter.inner_text()
             page.wait_for_timeout(240)
             assert meter.inner_text() == held
-            states(page, tag)
+            states(page, tag, width)
             viewer.screenshot(path=str(evidence/f'{tag}-{width}.png'))
             page.get_by_role('tab', name='Uitleg').click()
             page.get_by_role('button', name='Ik snap het nog niet').click()
@@ -132,6 +139,12 @@ with sync_playwright() as pw:
             page.get_by_text('Stap +1 s', exact=True).click()
             assert detail.inner_html()!=first or component=='Actuator'
         page.locator('.viewer-card').screenshot(path=str(evidence/f'regelonderdelen-{width}.png'))
+        page.goto(base+'industriele-meettechniek/#positie/vrij')
+        page.locator('select[data-key="sensor"]').select_option('reflective')
+        page.locator('#plant-position').fill('10')
+        page.locator('select[data-key="targetMaterial"]').select_option('kunststof')
+        page.locator('.caption').filter(has_text='Led, venster en fotodiode').wait_for()
+        page.locator('.viewer-card').screenshot(path=str(evidence/f'optisch-{width}.png'))
         page.goto(base+'industriele-meettechniek/#encoders/vrij')
         page.locator('select[data-key="sensor"]').select_option('magnetic')
         page.locator('#meter-gap').fill('6')
