@@ -1999,6 +1999,15 @@ window.ONDERDELEN = [
     plaatje: "img/matrices.jpg",
     bestand: "wiskunde/matrices.html"
   },
+  {
+    vak: "wiskunde", onderwerp: "verdieping",
+    titel: "Kegelsneden",
+    schooltype: "vwo", bouw: "bovenbouw", hogeronderwijs: true, kwaliteitsstatus: "ontwikkeling",
+    soort: "Lab",
+    tekst: "Snij een kegel door en reken met de parabool, ellips en hyperbool.", zoektekst: "Herken kegelsneden aan de vergelijking. Bereken brandpunt, richtlijn, halve assen, asymptoten en excentriciteit. Werk met verschoven krommen, een parametervoorstelling, een raaklijn en snijpunten met een lijn.",
+    plaatje: "img/kegelsneden.jpg",
+    bestand: "wiskunde/kegelsneden.html"
+  },
 
   /* ================= Natuurkunde ================= */
   {
