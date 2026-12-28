@@ -14320,6 +14320,27 @@
     ]
   },
   {
+    "id": "hulpanimaties-natuurkunde-relativiteit-spectrum-materialen",
+    "publicatiedatum": null,
+    "titel": "Bewegende uitleg bij relativiteit, spectrum en materialen",
+    "omschrijving": "Bij de hulpknoppen in Relativiteit, Spectrum van waterstof en Materiaaleigenschappen zie je nu bewegende tekeningen. Bijvoorbeeld waarom een rijdende klok langzamer tikt, en waarom een paperclip op water blijft liggen.",
+    "vak": "natuurkunde",
+    "lab": null,
+    "onderdeel": "Hulpknoppen in de uitleg",
+    "url": null,
+    "type": "verbeterd",
+    "prs": [
+      2652
+    ],
+    "status": "concept",
+    "publicatiebewijs": null,
+    "bewijsbestanden": [
+      "natuurkunde/relativiteit/hulpbeelden.js",
+      "natuurkunde/spectrumlab/hulpbeelden.js",
+      "natuurkunde/materialenlab-hulpbeelden.js"
+    ]
+  },
+  {
     "id": "natuurkunde-drie-oefentoetsen",
     "publicatiedatum": null,
     "titel": "Drie nieuwe oefentoetsen bij natuurkunde",

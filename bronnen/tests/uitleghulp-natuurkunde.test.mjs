@@ -6,7 +6,7 @@ import { keur } from './animatie-keuring.mjs';
 globalThis.window = globalThis; window.UitlegHulp = { animaties: {} };
 const S = '../../site/', lees = p => readFileSync(new URL(S + p, import.meta.url), 'utf8');
 /** Labs waar UitlegHulp niet in index.html staat. */
-const PAGINA = { waterlab: 'natuurkunde/waterlab/waterlab.js', 'schakelingen-berekenen': 'gedeeld/stappenlab.js', 'licht-en-schaduw': 'gedeeld/stappenlab.js', 'elektriciteit-in-huis': 'gedeeld/stappenlab.js', bewegingslab: 'natuurkunde/bewegingslab/app.js', 'kracht-en-beweging': 'natuurkunde/kracht-en-beweging/app.js', quantummechanicalab: 'natuurkunde/quantummechanicalab/app.js' };
+const PAGINA = { spectrumlab: 'natuurkunde/spectrumlab/app.js', waterlab: 'natuurkunde/waterlab/waterlab.js', 'schakelingen-berekenen': 'gedeeld/stappenlab.js', 'licht-en-schaduw': 'gedeeld/stappenlab.js', 'elektriciteit-in-huis': 'gedeeld/stappenlab.js', bewegingslab: 'natuurkunde/bewegingslab/app.js', 'kracht-en-beweging': 'natuurkunde/kracht-en-beweging/app.js', quantummechanicalab: 'natuurkunde/quantummechanicalab/app.js' };
 /** Pagina of script waar UitlegHulp in staat, het hulpbestand met de animaties en, als de teksten apart staan, dat tekstbestand. */
 const LABS = [
   ['natuurkunde/elektriciteitsnetlab/app.js', 'natuurkunde/elektriciteitsnetlab/uitleghulp.js'],
@@ -20,9 +20,10 @@ const LABS = [
   ['natuurkunde/schaal-universum/index.html', 'natuurkunde/schaal-universum/uitleghulp.js'],
   ['natuurkunde/heelallab/index.html', 'natuurkunde/heelallab/uitleghulp.js'],
   ['natuurkunde/gaslab.html', 'natuurkunde/gaslab-hulpbeelden.js', '../bronnen/stoffenlab/src/uitleghulp-gas.js'],
+  ['natuurkunde/materialenlab.html', 'natuurkunde/materialenlab-hulpbeelden.js', '../bronnen/stoffenlab/src/uitleghulp.js', /"ma-/],
   ...[['druk.html', 'druk'], ['geluidlab.html', 'geluidlab'], ['hefbomen-katrollen.html', 'hefbomen'], ['verkeerslab-app.js', 'verkeerslab'], ['krachten/veren-krachtmeters.html', 'krachten/veren']].map(([p, n]) => [`natuurkunde/${p}`, `natuurkunde/${n}-hulpbeelden.js`, `natuurkunde/${n}-uitleghulp.js`]),
   // Labs die al hulpteksten hadden: teksten in uitleghulp.js, animaties in hulpbeelden.js in dezelfde map.
-  ...['dichtheid', 'drijvenlab', 'veilig-werken', 'meetinstrumenten', 'onderzoeken', 'nask-startlab', 'waterlab', 'warmtelab', 'magnetismelab', 'energielab', 'schakelingen-berekenen', 'licht-en-schaduw', 'elektriciteit-in-huis', 'bewegingslab', 'kracht-en-beweging', 'natuurwetten-modellen', 'quantummechanicalab', 'kern-deeltjesprocessen', 'gravitatielab', 'impuls-botsingen', 'energiebanden'].map(m => [PAGINA[m] || `natuurkunde/${m}/index.html`, `natuurkunde/${m}/hulpbeelden.js`, `natuurkunde/${m}/uitleghulp.js`]),
+  ...['dichtheid', 'drijvenlab', 'veilig-werken', 'meetinstrumenten', 'onderzoeken', 'nask-startlab', 'waterlab', 'warmtelab', 'magnetismelab', 'energielab', 'schakelingen-berekenen', 'licht-en-schaduw', 'elektriciteit-in-huis', 'bewegingslab', 'kracht-en-beweging', 'natuurwetten-modellen', 'quantummechanicalab', 'kern-deeltjesprocessen', 'gravitatielab', 'impuls-botsingen', 'energiebanden', 'relativiteit', 'spectrumlab'].map(m => [PAGINA[m] || `natuurkunde/${m}/index.html`, `natuurkunde/${m}/hulpbeelden.js`, `natuurkunde/${m}/uitleghulp.js`]),
 ];
 const A = window.UitlegHulp.animaties, getal = s => Number(s.replace(/\.(?=\d{3})/g, '').replace(/ (?=\d{3})/g, '').replace(',', '.'));
 /** Sommen als '12 : 2 = 6' en '1,2 × 1000 = 1200' uit een tekst; afgeronde uitkomsten mogen 1% schelen. */
@@ -36,7 +37,7 @@ export function sommen(tekst) {
   }
   return uit;
 }
-for (const [pagina, hulp, los] of LABS) test(hulp, async t => {
+for (const [pagina, hulp, los, alleen] of LABS) test(hulp, async t => {
   const voor = new Set(Object.keys(A)); await import(S + hulp);
   const nieuw = Object.keys(A).filter(k => !voor.has(k)), { HULP = window.HULP_STOFFEN } = await import(S + (los || hulp)), bron = lees(pagina), tekst = lees(hulp);
   assert.ok(nieuw.length); sommen(tekst); if (los) sommen(lees(los));
@@ -44,7 +45,8 @@ for (const [pagina, hulp, los] of LABS) test(hulp, async t => {
     const a = A[k], T = Array.from({ length: a.fasen }, (_, i) => a.teken(i / (a.fasen - 1)).tekst);
     keur({ FASEN: a.fasen, teksten: () => T, beeld: a.teken }); T.forEach(sommen); assert.ok(tekst.includes(`'${k}'`));
   });
-  const gebruikt = Object.values(HULP).flatMap(h => [h.snap, h.meer]).filter(Boolean).flatMap(h => [...h.matchAll(/data-uh-anim="([^"]+)"/g)].map(m => m[1]));
+  const gebruikt = Object.values(HULP).flatMap(h => [h.snap, h.meer]).filter(h => h && (!alleen || alleen.test(h)))   // alleen: teksten van één lab uit een gedeeld bestand
+    .flatMap(h => [...h.matchAll(/data-uh-anim="([^"]+)"/g)].map(m => m[1]));
   for (const g of gebruikt) assert.ok(A[g], `${g} bestaat niet`); for (const k of nieuw) assert.ok(gebruikt.includes(k), `${k} wordt nergens getoond`);
   assert.match(bron, /UitlegHulp\.html\(/); assert.match(bron, /UitlegHulp\.koppel\(/); assert.equal(bron.split('UitlegHulp.hervat()').length, 2, 'hervat() mag maar één keer gelezen worden');
 });

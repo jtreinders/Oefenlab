@@ -17,8 +17,8 @@ HULP={'stoffenlab','scheidingslab','meetlab','deeltjeslab','materialenlab','gasl
 # Teksten van een lab dat niet uit src/uitleghulp.js leest.
 HULP_TEKST={'gaslab':'uitleghulp-gas.js'}
 # Labs waarvan de hulpanimaties de tekenmotor site/scheikunde/uitlegbeeld.js gebruiken.
-HULP_MODULE={'gaslab-hulpbeelden.js'}   # animaties uit natuurkunde/hulpbouw.js zijn een ES-module
-HULP_BEELD={'gaslab':['gaslab-hulpbeelden.js'],'deeltjeslab':['uitlegbeeld.js'],'materialenlab':['../scheikunde/uitlegbeeld.js'],'stoffenlab':['uitlegbeeld.js','stoffen-hulpbeelden.js'],'meetlab':['uitlegbeeld.js','stoffen-hulpbeelden.js']}
+HULP_MODULE={'gaslab-hulpbeelden.js','materialenlab-hulpbeelden.js'}   # animaties uit natuurkunde/hulpbouw.js zijn een ES-module
+HULP_BEELD={'gaslab':['gaslab-hulpbeelden.js'],'deeltjeslab':['uitlegbeeld.js'],'materialenlab':['../scheikunde/uitlegbeeld.js','materialenlab-hulpbeelden.js'],'stoffenlab':['uitlegbeeld.js','stoffen-hulpbeelden.js'],'meetlab':['uitlegbeeld.js','stoffen-hulpbeelden.js']}
 ATOOMVOORBEELDEN='''<section class="wrap" aria-labelledby="atoomvoorbeelden-titel">
 <details class="card">
 <summary id="atoomvoorbeelden-titel">Vergelijk goedgekeurde stilstaande atoommodellen</summary>
