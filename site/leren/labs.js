@@ -537,6 +537,8 @@ window.LEREN_LABS = [
   { id: 'eenhedenlab', titel: 'Afronden en omrekenen', vak: 'wiskunde', bestand: '../wiskunde/eenhedenlab.html',
     banken: [{ bank: 'eenheden', ld: ['afronden', 'groot', 'notatie', 'lengte', 'oppinh', 'tijd', 'snelheid', 'vuistregel'] }] },
 
+  { id: 'tellen-en-kansregels', titel: "Tellen en kansregels", vak: 'wiskunde', bestand: '../wiskunde/tellen-en-kansregels.html',
+    banken: [{ bank: 'tellen-en-kansregels', ld: ['soort', 'perm', 'comb', 'pascal', 'binomium', 'kans', 'som', 'voorwaarde', 'onafh', 'omkeren', 'voortbrengend'] }] },
   { id: 'integreren', titel: "Integreren", vak: 'wiskunde', bestand: '../wiskunde/integreren.html',
     banken: [{ bank: 'integreren', ld: ['prim', 'ketting', 'bepaald', 'onder', 'tussen', 'wentel', 'gemiddeld', 'benader'] }] },
   { id: 'construeren', titel: 'Meetkundig construeren', vak: 'wiskunde', bestand: '../wiskunde/construeren/', oefen: 'hash',
