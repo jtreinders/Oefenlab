@@ -1,5 +1,8 @@
 // Lab "Scheidbare werkwoorden". Eigen zinnen (geschreven voor Oefenlab, 2026). Notatie: zie gedeeld/taallab.js.
+import HULP from './hulp/scheidbare-werkwoorden.js';
+
 export default {
+  hulp: HULP,
   titel: 'Scheidbare werkwoorden',
   regels: {
     split: 'Het voorvoegsel gaat naar het <b>einde</b> van de zin. De rest van het werkwoord staat op de tweede plaats.',
@@ -11,10 +14,10 @@ export default {
     stappen: ['Haal het voorvoegsel van het werkwoord af: <i lang="de">aufstehen → auf + stehen</i>.', 'Vervoeg het werkwoord en zet het op de tweede plaats.', 'Zet het voorvoegsel helemaal aan het einde van de zin.'],
     letop: ['Voorvoegsels die losgaan zijn onder andere: <b>ab, an, auf, aus, ein, fern, mit, vor, weg, zu, zurück</b>.', 'Het werkwoord kan ook een klinkerwissel hebben: <i lang="de">anfangen → er fängt an</i>.', 'Na een modaal werkwoord blijft het werkwoord heel: <i lang="de">Ich muss früh <b>aufstehen</b>.</i>'],
     voorbeelden: [
-      { zin: 'Ich [stehe] um sieben Uhr [auf].', tekst: '<i>Aufstehen</i>: <b>stehe</b> staat op de tweede plaats, <b>auf</b> aan het einde.' },
-      { zin: 'Er [ruft] seine Oma [an].', tekst: '<i>Anrufen</i>: <b>ruft</b> … <b>an</b>.' },
-      { zin: 'Der Film [fängt] um acht Uhr [an].', tekst: '<i>Anfangen</i>: <b>fängt</b> … <b>an</b>. Bij er wordt de a een ä.' },
-      { zin: '[Kommst] du heute [mit]?', tekst: 'In een vraag staat het werkwoord vooraan. Het voorvoegsel <b>mit</b> staat nog steeds aan het einde.' }
+      { id: 'vb-stehe', zin: 'Ich [stehe] um sieben Uhr [auf].', tekst: '<i>Aufstehen</i>: <b>stehe</b> staat op de tweede plaats, <b>auf</b> aan het einde.' },
+      { id: 'vb-ruft', zin: 'Er [ruft] seine Oma [an].', tekst: '<i>Anrufen</i>: <b>ruft</b> … <b>an</b>.' },
+      { id: 'vb-fangt', zin: 'Der Film [fängt] um acht Uhr [an].', tekst: '<i>Anfangen</i>: <b>fängt</b> … <b>an</b>. Bij er wordt de a een ä.' },
+      { id: 'vb-kommst', zin: '[Kommst] du heute [mit]?', tekst: 'In een vraag staat het werkwoord vooraan. Het voorvoegsel <b>mit</b> staat nog steeds aan het einde.' }
     ]
   },
   stappen: [

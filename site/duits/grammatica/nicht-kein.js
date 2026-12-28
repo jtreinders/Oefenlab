@@ -1,5 +1,8 @@
 // Lab "nicht of kein". Eigen zinnen (geschreven voor Oefenlab, 2026). Notatie: zie gedeeld/taallab.js.
+import HULP from './hulp/nicht-kein.js';
+
 export default {
+  hulp: HULP,
   titel: 'Ontkenning: nicht of kein',
   regels: {
     kein: 'Je ontkent een <b>zelfstandig naamwoord zonder lidwoord of met ein/eine</b>. Gebruik <b>kein</b> (mannelijk, onzijdig) of <b>keine</b> (vrouwelijk, meervoud). Het is het Nederlandse <i>geen</i>.',
@@ -11,9 +14,9 @@ export default {
     stappen: ['Welk zinsdeel ontken je?', 'Een zelfstandig naamwoord met ein/eine of zonder lidwoord? Gebruik een vorm van <b>kein</b>. Kijk naar geslacht, getal en naamval.', 'Een werkwoord, eigenschap of bepaald zinsdeel? Gebruik <b>nicht</b>. Nederlands niet/geen helpt als controle.'],
     letop: ['<b>Kein</b> krijgt dezelfde uitgangen als <i>ein</i>: <i lang="de">kein Hund, keine Katze</i>.', 'Bij een mannelijk lijdend voorwerp wordt het <b>keinen</b>: <i lang="de">Ich habe keinen Hund.</i>', '<b>Nicht</b> staat meestal vóór het woord dat je ontkent, of aan het einde van de zin.'],
     voorbeelden: [
-      { zin: 'Ich habe [keine] Zeit.', tekst: '<i>Zeit</i> is een zelfstandig naamwoord zonder lidwoord en vrouwelijk: <b>keine</b>.' },
-      { zin: 'Er kommt heute [nicht].', tekst: 'Je ontkent het werkwoord <i>kommt</i>: <b>nicht</b>.' },
-      { zin: 'Das ist [kein] Hund.', tekst: '<i>Ein Hund</i> wordt <b>kein</b> Hund. Vergelijk:<br><span lang="de">Ich habe <b>einen Hund</b> → Ich habe <b>keinen Hund</b>.</span> Je ontkent het onbepaalde naamwoord (mannelijk lijdend voorwerp: <i>keinen</i>).<br><span lang="de">Ich mag den Hund <b>nicht</b>.</span> Je ontkent het leuk vinden van die bepaalde hond, niet het bestaan van een hond.' }
+      { id: 'vb-keine', zin: 'Ich habe [keine] Zeit.', tekst: '<i>Zeit</i> is een zelfstandig naamwoord zonder lidwoord en vrouwelijk: <b>keine</b>.' },
+      { id: 'vb-nicht', zin: 'Er kommt heute [nicht].', tekst: 'Je ontkent het werkwoord <i>kommt</i>: <b>nicht</b>.' },
+      { id: 'vb-kein', zin: 'Das ist [kein] Hund.', tekst: '<i>Ein Hund</i> wordt <b>kein</b> Hund. Vergelijk:<br><span lang="de">Ich habe <b>einen Hund</b> → Ich habe <b>keinen Hund</b>.</span> Je ontkent het onbepaalde naamwoord (mannelijk lijdend voorwerp: <i>keinen</i>).<br><span lang="de">Ich mag den Hund <b>nicht</b>.</span> Je ontkent het leuk vinden van die bepaalde hond, niet het bestaan van een hond.' }
     ]
   },
   stappen: [

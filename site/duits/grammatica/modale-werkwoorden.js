@@ -1,7 +1,10 @@
 // Lab "Modale werkwoorden". Eigen zinnen (geschreven voor Oefenlab, 2026). Notatie: zie gedeeld/taallab.js.
 const EV = 'Bij <b>ich</b> en <b>er/sie/es</b> heeft een modaal werkwoord <b>geen uitgang</b>, en vaak een andere klinker: <i lang="de">ich kann, er muss, sie will</i>.';
 const MV = 'Bij <b>wir</b> en <b>sie</b> (meervoud) is de vorm gelijk aan het hele werkwoord: <i lang="de">wir können, sie müssen</i>.';
+import HULP from './hulp/modale-werkwoorden.js';
+
 export default {
+  hulp: HULP,
   titel: 'Modale werkwoorden: können, müssen, wollen …',
   regels: { ich: EV, er: EV, du: 'Bij <b>du</b>: de vorm van ich + <b>-st</b>: <i lang="de">du kannst, du musst, du willst</i>.', wir: MV, sie: MV, ihr: 'Bij <b>ihr</b>: de stam + <b>-t</b>: <i lang="de">ihr könnt, ihr müsst, ihr wollt</i>.' },
   uitleg: {
@@ -10,10 +13,10 @@ export default {
     stappen: ['Welk modaal werkwoord is het? <i>Können</i> = kunnen, <i>müssen</i> = moeten, <i>wollen</i> = willen, <i>dürfen</i> = mogen, <i>sollen</i> = moeten (van iemand anders).', 'Zoek het onderwerp van de zin.', 'Kies de vorm uit de tabel.', 'Het andere werkwoord blijft heel en gaat naar het einde.'],
     letop: ['<i>Ich</i> en <i>er</i> hebben dezelfde vorm, zonder -e en zonder -t: <i lang="de">ich kann, er kann</i>.', '<i lang="de">Ich will</i> betekent <i>ik wil</i>. Het heeft niets met de toekomst te maken.', 'Het tweede werkwoord staat helemaal achteraan: <i lang="de">Ich kann gut <b>schwimmen</b>.</i>'],
     voorbeelden: [
-      { zin: 'Ich [kann] gut schwimmen.', tekst: '<i>Können</i> bij <b>ich</b>: <b>kann</b>. <i>Schwimmen</i> staat achteraan.' },
-      { zin: 'Du [musst] jetzt gehen.', tekst: '<i>Müssen</i> bij <b>du</b>: <b>musst</b>.' },
-      { zin: 'Wir [dürfen] hier spielen.', tekst: '<i>Dürfen</i> bij <b>wir</b>: gelijk aan het hele werkwoord.' },
-      { zin: 'Ihr [sollt] leise sein.', tekst: '<i>Sollen</i> bij <b>ihr</b>: stam + t. Dus <b>sollt</b>.' }
+      { id: 'vb-kann', zin: 'Ich [kann] gut schwimmen.', tekst: '<i>Können</i> bij <b>ich</b>: <b>kann</b>. <i>Schwimmen</i> staat achteraan.' },
+      { id: 'vb-musst', zin: 'Du [musst] jetzt gehen.', tekst: '<i>Müssen</i> bij <b>du</b>: <b>musst</b>.' },
+      { id: 'vb-durfen', zin: 'Wir [dürfen] hier spielen.', tekst: '<i>Dürfen</i> bij <b>wir</b>: gelijk aan het hele werkwoord.' },
+      { id: 'vb-sollt', zin: 'Ihr [sollt] leise sein.', tekst: '<i>Sollen</i> bij <b>ihr</b>: stam + t. Dus <b>sollt</b>.' }
     ]
   },
   stappen: [
