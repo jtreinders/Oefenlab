@@ -187,7 +187,7 @@ window.VAKKEN = [
                     (alle kaarten zijn even groot, besluit JT 10-12-2026)
    zoektekst        (mag weg) langere omschrijving: niet op de kaart, wel voor
                     zoeken en voor het blok "Over dit onderdeel" in de app
-   schooltype       vmbo, havo, vwo, havo/vwo, beide (toont "Alle niveaus"),
+   schooltype       vmbo, havo, vwo, havo/vwo, vmbo/vwo, beide (toont "Alle niveaus"),
                     mbo, hoger (alleen hoger onderwijs) of geen
    mbo: true             (mag weg) is ook geschikt voor mbo
    hogeronderwijs: true  (mag weg) heeft ook een niveau voor hbo/wo
@@ -1646,7 +1646,7 @@ window.ONDERDELEN = [
   {
     vak: "wiskunde", onderwerp: "vergelijkingen",
     titel: "Vergelijkingen oplossen",
-    schooltype: "vmbo", bouw: "onderbouw",
+    schooltype: "beide", bouw: "onderbouw",
     soort: "Leerpad",
     tekst: "Tien onderdelen, van grafieken tot de balansmethode.", zoektekst: "Tien onderdelen met uitleg, vrij proberen en oefenen. Kies vmbo kader/TL, TL of havo en oefen met grafieken, inklemmen, de balansmethode en formules.",
     plaatje: "img/vergelijkingen.jpg",
@@ -2082,7 +2082,7 @@ window.ONDERDELEN = [
   {
     vak: "natuurkunde", onderwerp: "beweging",
     titel: "Remweg en veiligheid",
-    schooltype: "vmbo", bouw: "beide",
+    schooltype: "vmbo/vwo", bouw: "beide",
     soort: "Lab",
     tekst: "Bereken reactieafstand, remweg en stopafstand. Wat doen gordel en airbag bij een botsing?", zoektekst: "Bereken reactieafstand, remweg en stopafstand. Test de tweesecondenregel, de APK-remtest en wat kreukelzone, gordel en airbag doen bij een botsing.",
     plaatje: "img/verkeerslab.jpg",
@@ -2091,7 +2091,7 @@ window.ONDERDELEN = [
   {
     vak: "natuurkunde", onderwerp: "beweging",
     titel: "Kracht, beweging en energie",
-    schooltype: "vmbo", bouw: "bovenbouw",
+    schooltype: "vmbo/vwo", bouw: "bovenbouw",
     soort: "Lab",
     tekst: "Zie hoe de nettokracht een beweging verandert. Reken met kracht, arbeid en energie.", zoektekst: "Zie hoe de nettokracht een beweging verandert. Reken met F = m · a en W = F · s, en volg zwaarte-energie en bewegingsenergie bij een vallende bal en een skateboarder.",
     plaatje: "img/kracht-en-beweging.jpg",
@@ -2108,7 +2108,7 @@ window.ONDERDELEN = [
   {
     vak: "natuurkunde", onderwerp: "krachten",
     titel: "Krachten tekenen",
-    schooltype: "vmbo", bouw: "beide",
+    schooltype: "vmbo/vwo", bouw: "beide",
     soort: "Lab",
     tekst: "Teken een kracht als pijl: kies het aangrijpingspunt, de richting en de juiste lengte.", zoektekst: "Teken een kracht als pijl: kies het aangrijpingspunt, de richting en de juiste lengte. Ook met de geodriehoek.",
     plaatje: "img/krachten-tekenen.jpg",
@@ -2117,7 +2117,7 @@ window.ONDERDELEN = [
   {
     vak: "natuurkunde", onderwerp: "krachten",
     titel: "Veren en krachtmeters",
-    schooltype: "beide",
+    schooltype: "vmbo/vwo",
     soort: "Lab",
     niveau: "3/4 vmbo, 3 vwo",
     tekst: "Hang gewichtjes aan een veer, lees krachtmeters af en maak een grafiek.", zoektekst: "Hang gewichtjes aan een veer, lees krachtmeters af en maak een grafiek. Extra: elastisch of plastisch, en zwaartekracht op de maan. Vwo 3: rekenen met de veerconstante.",
@@ -2127,7 +2127,7 @@ window.ONDERDELEN = [
   {
     vak: "natuurkunde", onderwerp: "krachten",
     titel: "Krachten samenstellen",
-    schooltype: "vmbo", bouw: "bovenbouw",
+    schooltype: "vmbo/vwo", bouw: "bovenbouw",
     soort: "Lab",
     tekst: "Vervang krachten door één resulterende kracht of ontbind een kracht.", zoektekst: "Vervang meerdere krachten door één resulterende kracht, of ontbind een kracht. Met kop-staart, parallellogram en examenopgaven.",
     plaatje: "img/krachten-samenstellen.jpg",
@@ -2425,7 +2425,7 @@ window.ONDERDELEN = [
   {
     vak: "scheikunde", onderwerp: "stoffen",
     titel: "Atomen en ionen",
-    schooltype: "vmbo", bouw: "bovenbouw",
+    schooltype: "beide", bouw: "bovenbouw",
     soort: "Lab",
     tekst: "Het periodiek systeem, de bouw van een atoom en hoe ionen ontstaan.", zoektekst: "Het periodiek systeem, de bouw van een atoom en hoe ionen ontstaan. Is een stof een metaal, een moleculaire stof of een zout?",
     plaatje: "img/deeltjeslab.jpg",
@@ -2524,7 +2524,7 @@ window.ONDERDELEN = [
   {
     vak: "scheikunde", onderwerp: "rekenen",
     titel: "Meten en eenheden",
-    schooltype: "vmbo", bouw: "bovenbouw",
+    schooltype: "beide", bouw: "bovenbouw",
     soort: "Lab",
     tekst: "Grootheden en eenheden, voorvoegsels, wetenschappelijke notatie en significante cijfers.", zoektekst: "Grootheden en eenheden, omrekenen met voorvoegsels, machten van tien en wetenschappelijke notatie, significante cijfers, volume bepalen en rekenen met percentages en een verhoudingstabel.",
     plaatje: "img/meetlab.jpg",
@@ -2623,7 +2623,7 @@ window.ONDERDELEN = [
   {
     vak: "scheikunde", onderwerp: "koolstof",
     titel: "Reactiemechanismen",
-    schooltype: "havo/vwo", bouw: "bovenbouw",
+    schooltype: "vwo", bouw: "bovenbouw",
     soort: "Lab",
     tekst: "Volg elektronenpijlen stap voor stap: radicaalreacties, additie en substitutie.", zoektekst: "Voor vwo: volg elektronenpijlen stap voor stap. Radicaalreacties, ionaire additie, 1,4-additie en nucleofiele substitutie, met animatie.",
     plaatje: "img/reactiemechanismen-vwo.jpg",

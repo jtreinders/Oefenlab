@@ -3,7 +3,7 @@
 import {leesGetal, getalGoed, puntAanwijzing} from '../../gedeeld/nakijken.js';
 export {leesGetal, puntAanwijzing};
 
-export const NIVEAUS = [{id: 'bb', naam: 'basis'}, {id: 'kb', naam: 'kader'}, {id: 'gt', naam: 'gl/tl'}, {id: 'hv', naam: 'havo/vwo'}];
+export const NIVEAUS = [{id: 'bb', naam: 'basis'}, {id: 'kb', naam: 'kader', extra: 'de formule voor parallel en de weerstand van een draad'}, {id: 'gt', naam: 'gl/tl', extra: 'de formule voor parallel, de weerstand van een draad en gemengde schakelingen'}, {id: 'hv', naam: 'havo/vwo', extra: 'de formule voor parallel, de weerstand van een draad, gemengde schakelingen en de condensator'}];
 const volg = NIVEAUS.map(n => n.id);
 export const vanaf = (nv, min) => volg.indexOf(nv) >= volg.indexOf(min);
 

@@ -3,7 +3,7 @@
 import {komma, kies, keuze, getal} from '../../gedeeld/vraagbouw.js';
 export {leesGetal, puntAanwijzing} from '../../gedeeld/nakijken.js';
 export {komma, kloptStap} from '../../gedeeld/vraagbouw.js';
-export const NIVEAUS = [{id: 'havo', naam: 'havo'}, {id: 'vwo', naam: 'vwo'}];
+export const NIVEAUS = [{id: 'havo', naam: 'havo'}, {id: 'vwo', naam: 'vwo', extra: 'de sterkte van een veld, een deeltje dat afbuigt, magnetische flux en rekenen met inductie'}];
 export const vanaf = (nv, min) => nv === 'vwo' || min !== 'vwo';
 const TAU = 2 * Math.PI, k = komma;
 
