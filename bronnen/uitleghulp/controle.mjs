@@ -372,6 +372,10 @@ const LABS = [
     stappen: () => alle(stuk(lees('site/nederlands/schematisch-samenvatten/schema.js'), 'const DIAS = [', '// einde DIAS'), /\{ id: '([^']+)', kop:/g),
     hulp: async () => (await laad('site/nederlands/schematisch-samenvatten/uitleghulp.js')).HULP },
   techLessen('Installaties in huis', 'installatietechnieklab', 'lessen.js', m => Object.values(m.modules)),
+  { naam: 'Ventilatie, riool en isolatie', vak: 'techniek', pagina: 'techniek/gebouwinstallatielab/index.html',   // drie pagina's, één lijst met hulp
+    stappen: async () => { const map = 'site/techniek/gebouwinstallatielab/', d = [...Object.values((await laad(map + 'lessen.js')).modules), ...(await laad(map + 'klimaatlessen.js')).klimaatlessen, ...Object.values((await laad(map + 'beveiligingslessen.js')).lessons)];
+      return d.flatMap(m => m.stapIds?.length === m.steps.length ? m.stapIds : ['Ventilatie, riool en isolatie: aantal IDs klopt niet']); },
+    hulp: async () => (await laad('site/techniek/gebouwinstallatielab/uitleghulp.js')).HULP },
   techLessen('Auto: remmen, sturen en veren', 'autotechnieklab', 'lessen.js', m => Object.values(m.lessons)),
   techLessen('Zonnepanelen, wind en waterstof', 'duurzame-energielab', 'lessen.js', m => Object.values(m.modules)),
   techLessen('Beton, balken en bruggen', 'bouwtechnieklab', 'lesstof.js', m => Object.values(m.modules)),

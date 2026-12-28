@@ -1,6 +1,8 @@
 import { devices, protectionTrial, tripTime } from './beveiligingsmodel.js'
 import { circuit, detailView, curveView, detailCaption } from './beveiligingsbeeld.js'
 import { lessons } from './beveiligingslessen.js'
+import '../../gedeeld/uitleghulp.js'
+import { HULP } from './uitleghulp.js'
 
 const $ = id => document.getElementById(id)
 const tabs = [...document.querySelectorAll('[data-tab]')]
@@ -178,9 +180,21 @@ function explainPanel() {
   const steps = lessons[mode].steps
   const [title, body] = steps[index]
   return `<section class="card"><p>Stap ${index + 1} van ${steps.length}</p><h2>${title}</h2>
-    <p>${body}</p><div class="vbar"><button class="btn sec" type="button" data-lesson="-1" ${index === 0 ? 'disabled' : ''}>Vorige</button>
+    <p>${body}</p>${UitlegHulp.html(lessons[mode].stapIds[index], HULP, { titel: title, laatste: index === steps.length - 1 })}
+    <div class="vbar"><button class="btn sec" type="button" data-lesson="-1" ${index === 0 ? 'disabled' : ''}>Vorige</button>
     <button class="btn" type="button" data-lesson="1" ${index === steps.length - 1 ? 'disabled' : ''}>Volgende</button></div>
   </section>`
+}
+
+// Naar een stap via zijn vaste id: vanuit een hulptekst, of terug van een ander lab.
+function gotoStep(id) {
+  const target = Object.keys(lessons).find(key => lessons[key].stapIds.includes(id))
+  if (!target) return
+  mode = target
+  work = 'uitleg'
+  Object.assign(lap[mode], { lesson: lessons[mode].stapIds.indexOf(id), demoPhase: 0, detail: details[mode][0][0] })
+  updateRoute()
+  render()
 }
 
 function practicePanel() {
@@ -205,6 +219,7 @@ function practicePanel() {
 
 function renderPanel() {
   $('werkblad').innerHTML = work === 'vrij' ? freePanel() : work === 'uitleg' ? explainPanel() : practicePanel()
+  if (work === 'uitleg') UitlegHulp.koppel({ gaNaar: gotoStep })
 }
 
 function render() {
@@ -320,4 +335,6 @@ $('werkblad').addEventListener('click', event => {
 
 addEventListener('hashchange', () => { chooseRoute(); render() })
 chooseRoute()
-render()
+const resumeAt = UitlegHulp.hervat()
+if (Object.values(lessons).some(lesson => lesson.stapIds.includes(resumeAt))) gotoStep(resumeAt)
+else render()
