@@ -8,6 +8,42 @@ const physics = ['OpenStax · University Physics 1', 'https://openstax.org/detai
 const interfaceRef = ['Iwnicki e.a. · Handbook of Railway Vehicle Dynamics', 'https://doi.org/10.1201/9780429469398'];
 const brakeRef = ['Knorr-Bremse · Werkingsprincipe luchtrem (The air brake, p. 2)', 'https://www.knorr-bremse.com/remote/media/hu/documents/press/press_releases/2009/historical_overview_georg_knorr.pdf#page=2'];
 
+/** Grootste adhesiecoëfficiënt volgens Curtius en Kniffler (droge rail), verlaagd voor nat spoor en bladeren. */
+export const adhesie = (v, spoor) => (7.5 / (v * 3.6 + 44) + 0.161) * [1, 0.6, 0.25][spoor];
+/** Eén tijdstap remmen. Alle assen remmen mee, dus de massa valt weg uit de grens. */
+export function remkracht(p, v, t) {
+  const vraag = p.demand * clamp(t / p.build, 0, 1), mu = adhesie(v, p.surface), grens = mu * g;
+  const glijdt = vraag > grens;
+  // Met glijbeveiliging blijft het wiel net onder de grens. Zonder blokkeert het: glijden geeft minder kracht.
+  const rem = !glijdt ? vraag : grens * (p.wsp ? 0.9 : 0.6);
+  return {vraag, mu, grens, rem, glijdt, netto: rem + g * p.grade / 1000};
+}
+export function remStap(p, s, dt) {
+  const n = Math.max(1, Math.ceil(dt / 0.05)), h = dt / n;
+  for (let i = 0; i < n && !s.stil; i++) {
+    const a = remkracht(p, s.v, s.t);
+    const v = Math.max(0, s.v - a.netto * h);
+    s.x += (s.v + v) / 2 * h; s.v = v; s.t += h;
+    if (v === 0) s.stil = true;
+  }
+}
+const remStart = p => ({v0: p.speed / 3.6, x: 0, v: p.speed / 3.6, t: 0, stil: false, wiel: 0, stip: 0});
+const remGeheugen = new Map();
+/** Hele remweg vanaf het remcommando; null als de trein niet tot stilstand komt. */
+export function remweg(p) {
+  const sleutel = [p.speed, p.demand, p.surface, p.wsp, p.build, p.grade].join();
+  if (!remGeheugen.has(sleutel)) {
+    if (remGeheugen.size > 500) remGeheugen.clear();
+    const s = remStart(p);
+    while (!s.stil && s.t < 900) remStap(p, s, 0.25);
+    remGeheugen.set(sleutel, s.stil ? {afstand: s.x, tijd: s.t} : null);
+  }
+  return remGeheugen.get(sleutel);
+}
+/** Auto op droog asfalt: μ = 0,8, zonder reactietijd. */
+export const autoRemweg = speed => (speed / 3.6) ** 2 / (2 * 0.8 * g);
+const KLOK = 6;
+
 export function traction(p) {
   const v = p.speed / 3.6;
   const command = Math.abs(p.command) / 100;
@@ -327,5 +363,34 @@ export const modules=[
     formula:'srem = v² / (2a). Capaciteitsindicator = 3600 × v / geschatte opvolgafstand. De indicator telt voor vaste blokken afgeronde remblokken en een marge. De positieproef gebruikt de remweg en een afstandsmarge.',
     limit:'Uitsluitend educatieve simulatie. De fictieve lijn gebruikt een eigen regel. ATB- en ERTMS-weergaven illustreren principes. Werkelijke seinbeelden, systeemvarianten, codes, remcurves, vrijgave en bedieningsprocedures vallen buiten de proef.',
     sources:[ertms,railway,physics,['Regeltechniek · Oefenlab','../regeltechnieklab/']],
+  },
+  {
+    id:'remweg',code:'S9',title:'Remweg en adhesie',
+    intro:'Laat een trein remmen op droog, nat of glad spoor. Vergelijk de remweg met die van een auto.',
+    inputs:[r('speed','Beginsnelheid',40,300,10,140,'km/h'),r('demand','Gevraagde vertraging',0.2,2.5,0.1,1,'m/s²'),
+      c('surface','Spoor',['Droog','Nat','Bladeren op het spoor']),c('wsp','Glijbeveiliging',['Uit','Aan'],1),
+      r('build','Tijd om de remmen aan te zetten',0.5,10,0.5,3,'s'),r('grade','Helling (negatief = bergaf)',-25,25,1,0,'‰'),r('mass','Massa van de trein',50,600,10,200,'t')],
+    init:remStart,
+    step:(p,s,dt)=>{const a=remkracht(p,s.v,s.t);remStap(p,s,dt*KLOK);
+      // Een geblokkeerd wiel draait niet. In het beeld draait het wiel langzamer dan in het echt.
+      if(!(a.glijdt&&!p.wsp))s.wiel+=s.v*0.12*dt*(a.glijdt?0.85:1);s.stip+=s.v*dt;},
+    read:(p,s)=>{const a=remkracht(p,s.v,s.t),weg=remweg(p);return [
+      m('Remweg',weg?weg.afstand:null,'m',0),m('Remtijd',weg?weg.tijd:null,'s',0),m('Remweg auto op droog asfalt',autoRemweg(p.speed),'m',0),
+      m('Snelheid nu',s.v*3.6,'km/h',0),m('Afgelegd',s.x,'m',0),m('Remkracht nu',s.stil?0:a.rem*p.mass,'kN',0),
+      m('Adhesiegrens nu',a.grens*p.mass,'kN',0),m('Wielen',s.stil?'Staan stil':!a.glijdt?'Rollen':p.wsp?'Regelen net onder de grens':'Glijden','')];},
+    plot:p=>({label:'Remweg bij verschillende snelheden',x:'Beginsnelheid',xUnit:'km/h',name:'Remweg',unit:'m',from:40,to:300,sample:x=>remweg({...p,speed:Math.round(x)})?.afstand}),
+    action:['Rem opnieuw',s=>{s.x=0;s.t=0;s.stil=false;s.v=s.v0??s.v;}],
+    parts:['Trein','Auto','Wiel op de rail','Remkracht en grens'],
+    demo:[['Lange remweg',{},'Staal op staal geeft weinig wrijving. Dat is zuinig bij het rijden, maar slecht bij het remmen. Vanaf 140 km/h heeft deze trein honderden meters nodig.',{id:'rem-lang'}],
+      ['Bladeren op het spoor',{surface:2,wsp:0},'Fijngereden bladeren maken een gladde laag op de rail. De gevraagde remkracht is dan groter dan de <strong>adhesiegrens</strong>. De wielen blokkeren en glijden. Zo ontstaat ook een vlakke plek op het wiel.',{id:'rem-blad',licht:2}],
+      ['Glijbeveiliging',{surface:2,wsp:1},'Glijbeveiliging lijkt op ABS. Bij een glijdend wiel gaat er even lucht uit de remcilinder. Het wiel draait weer en houdt meer grip. De grens zelf blijft wel laag.',{id:'rem-glij',licht:3}],
+      ['Bergaf',{grade:-20},'Bergaf trekt een deel van het gewicht de trein vooruit. Van de remkracht blijft minder over om af te remmen. De remweg wordt dus langer.',{id:'rem-bergaf'}]],
+    question:['Waarom is een zwaardere trein in dit model even snel stil?',['De adhesiegrens groeit mee met het gewicht','Een zware trein heeft minder massatraagheid'],0,'Meer massa vraagt meer remkracht. Het gewicht op de wielen en dus de grens groeien even hard mee, als alle assen even goed meeremmen.'],
+    research:['Meet de remweg bij 70 en 140 km/h. Hoeveel keer zo lang wordt hij?',
+      'Zoek op nat spoor de grootste vertraging waarbij de wielen blijven rollen.',
+      'Vergelijk bladeren met en zonder glijbeveiliging. Leg uit welke wrijvingscoëfficiënt telt bij een glijdend wiel en waarom de grens bij hoge snelheid lager ligt.'],
+    formula:'Adhesiegrens: μ = 7,5 / (v + 44) + 0,161 met v in km/h (Curtius en Kniffler, droog). Fmax = μ × m × g. Remweg = ∫ v dt. Bij vaste vertraging: s = v² / 2a.',
+    limit:'Alle assen remmen even hard. Nat spoor heeft 60% en bladeren 25% van de droge adhesie. Dat zijn onderwijswaarden; in het echt lopen ze sterk uiteen. Glijden geeft 60% van de grens, glijbeveiliging 90%. Geen luchtweerstand, magneetrem of zand. De klok loopt zes keer sneller. De auto heeft μ = 0,8 en ook geen reactietijd.',
+    sources:[['Curtius en Kniffler (1944) · in: Iwnicki e.a., Handbook of Railway Vehicle Dynamics','https://doi.org/10.1201/9780429469398'],['ProRail · Bladeren op het spoor','https://www.prorail.nl/'],physics],
   },
 ];

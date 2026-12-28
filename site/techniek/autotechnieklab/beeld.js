@@ -1,4 +1,4 @@
-import { clamp } from './model.js';
+import { auto, clamp } from './model.js';
 
 const ink = '#243347';
 const blue = '#165983';
@@ -227,7 +227,8 @@ function abs(s, scale) {
     line(277, 89, 277, 182, blue, 2, 'stroke-dasharray="5 4"') + (alsPunten ? '' : label(287, 134, 'stuurt de kleppen', blue, 'start', 15)) +
     remcircuit(on) +
     (alsPunten ? verborgen('Wielsensor', 124, 76) + verborgen('Sensorwiel met tanden', 103, 77) + verborgen('Band', 103, 151) +
-      verborgen('Velg', 140, 100) + verborgen('ABS-regelaar', 303, 55) :
+      verborgen('Velg', 140, 100) + verborgen('ABS-regelaar', 303, 55) + verborgen('Inlaatklep', 277, 262) + verborgen('Uitlaatklep', 277, 358) +
+      verborgen('Pomp', 355, 358) + verborgen('Remcilinder', 455, 262) + verborgen('Remklauw', 50, 280) :
       callout(150, 48, 'Wielsensor', 126, 70, blue)) +
     rail(430, on, 'Met ABS', blue) + rail(470, s.off, 'Zonder ABS', orange) +
     label(132, 498, '0 m', ink, 'start', 15) + label(517, 498, `${scale} m`, ink, 'middle', 15);
@@ -385,6 +386,51 @@ function axle(s) {
     label(27, 276, 'Fusee tussen beide kogelgewrichten', ink));
 }
 
+// De auto van opzij (remmen, optrekken) of van achteren (bocht), met de krachten van de weg op de banden.
+function gewicht(s) {
+  const bocht = s.manoeuvre === 'bocht', weg = 172, k = krachtenschaal(s.mass * 9.81, 150), kn = v => `${(v / 1000).toLocaleString('nl-NL', { maximumFractionDigits: 1, minimumFractionDigits: 1 })} kN`;
+  const toon = opSchaal, band = (x, r, b) => bocht ? box(x - b / 2, weg - 2 * r, b, 2 * r, material('rubber'), 6)
+    : circle(x, weg - r, r, material('rubber')) + rotate(s.x / 0.3 * 180 / Math.PI, x, weg - r, circle(x, weg - r, r * .62, material('silver'), ink, 1.6) + [0, 72, 144, 216, 288].map(a => rotate(a, x, weg - r, line(x, weg - r, x, weg - r * 1.55, '#6b7785', 3))).join(''));
+  // Last omhoog naast het wiel, kracht van de weg langs het wegdek. Eén schaal voor alles.
+  const last = (x, F, kant) => arrow(x, weg + 2, 0, -k.lengte(F), blue) + (toon ? label(x + kant * 7, weg - k.lengte(F) - 5, kn(F), blue, 'middle', 15) : '');
+  const kracht = s.mass * (s.ax || s.ay);
+  let beeld, punten;
+  if (bocht) {
+    const m = 92, cx = 200, l = cx - 0.77 * m, r = cx + 0.77 * m, zy = weg - s.height / 100 * m, kantel = s.tipping ? 5 : 0;
+    const helling = s.lean * .42 * s.height / 55;
+    beeld = rotate(kantel, r, weg, band(l, 27, 22) + band(r, 27, 22) + line(l, weg - 27, r, weg - 27, material('cast'), 7) +
+      rotate(helling, cx, weg - 27, poly(`M${l - 14} ${weg - 24} V${weg - 78} Q${l - 10} ${weg - 88} ${l + 6} ${weg - 90} L${l + 24} ${weg - 134} H${r - 24} L${r - 6} ${weg - 90} Q${r + 10} ${weg - 88} ${r + 14} ${weg - 78} V${weg - 24} Z`, material('paint')) +
+        poly(`M${l + 14} ${weg - 92} L${l + 30} ${weg - 126} H${r - 30} L${r - 14} ${weg - 92} Z`, '#dbe9f0', ink, 1.8) + box(l - 8, weg - 76, 22, 14, red, 3) + box(r - 14, weg - 76, 22, 14, red, 3) + box(cx - 24, weg - 60, 48, 15, '#f5d76b', 2) +
+        circle(cx, zy, 7, '#fff') + poly(`M${cx} ${zy - 7}A7 7 0 0 1 ${cx + 7} ${zy}H${cx - 7}A7 7 0 0 0 ${cx} ${zy + 7}Z`, ink, ink, 1))) +
+      last(l - 44, s.left, 0) + last(r + 44, s.right, 0) +
+      (s.busy ? [[l, s.left], [r, s.right]].filter(([, F]) => F > 1).map(([x, F]) => arrow(x + 12, weg + 10, -k.lengte(kracht * F / (s.left + s.right)), 0, orange)).join('') : '');
+    punten = [['Buitenste wiel', r, weg - 12], ['Binnenste wiel', l, weg - 12], ['Zwaartepunt', cx, zy]];
+  } else {
+    const m = 60, ax = 132, vx = ax + auto.wielbasis * m, zx = vx - auto.voor * m, zy = weg - s.height / 100 * m, duik = -Math.sign(s.manoeuvre === 'remmen' ? -1 : 1) * s.lean * .38 * s.height / 55;
+    const rem = s.manoeuvre === 'remmen';
+    beeld = band(ax, 20) + band(vx, 20) + rotate(duik, zx, weg - 20,
+      poly(`M${ax - 48} ${weg - 18} V${weg - 54} Q${ax - 46} ${weg - 62} ${ax - 34} ${weg - 63} L${ax - 8} ${weg - 88} H${ax + 74} L${ax + 112} ${weg - 62} L${vx + 32} ${weg - 54} Q${vx + 46} ${weg - 50} ${vx + 46} ${weg - 36} V${weg - 18} H${vx + 25} A25 25 0 0 0 ${vx - 25} ${weg - 18} H${ax + 25} A25 25 0 0 0 ${ax - 25} ${weg - 18} Z`, material('paint')) +
+      poly(`M${ax - 20} ${weg - 64} L${ax - 3} ${weg - 82} H${ax + 28} V${weg - 64} Z M${ax + 35} ${weg - 64} V${weg - 82} H${ax + 70} L${ax + 94} ${weg - 64} Z`, '#dbe9f0', ink, 1.8) +
+      box(ax - 48, weg - 52, 8, 12, rem && s.busy ? '#ff5a4a' : '#8f2a22', 2) + box(vx + 36, weg - 48, 9, 10, '#f8e7a0', 2) +
+      circle(zx, zy, 7, '#fff') + poly(`M${zx} ${zy - 7}A7 7 0 0 1 ${zx + 7} ${zy}H${zx - 7}A7 7 0 0 0 ${zx} ${zy + 7}Z`, ink, ink, 1)) +
+      last(ax - 78, s.rear, 0) + last(vx + 68, s.front, 0) +
+      (!s.busy ? '' : rem ? [[ax, s.rear], [vx, s.front]].map(([x, F]) => arrow(x, weg + 10, -k.lengte(kracht * F / (s.front + s.rear)), 0, orange)).join('') : arrow(vx, weg + 10, k.lengte(kracht), 0, orange));
+    punten = [['Voorwiel', vx, weg - 20], ['Achterwiel', ax, weg - 20], ['Zwaartepunt', zx, zy]];
+  }
+  // Gripcirkel: de rand is de grens, de pijl is wat de banden nu leveren.
+  const gx = 478, gy = 96, R = 50, deel = s.used / 100, vol = deel > .995;
+  const cirkel = label(gx, 26, 'Gripcirkel', ink, 'middle') + circle(gx, gy, R, vol ? '#fbe4dc' : '#eef4f8', vol ? red : blue, 3) + line(gx - R, gy, gx + R, gy, steel, 1) + line(gx, gy - R, gx, gy + R, steel, 1) +
+    label(gx, gy - R + 14, 'voor', ink, 'middle', 12) + label(gx, gy + R - 5, 'achter', ink, 'middle', 12) +
+    (deel ? toon ? arrow(gx, gy, -Math.sign(s.ay) * R * deel, -Math.sign(s.ax) * R * deel, orange) : '' : circle(gx, gy, 3, ink)) + label(gx, gy + R + 20, vol ? (s.tipping ? 'wiel komt los' : 'alle grip op') : 'grip over', vol ? red : green, 'middle', 15);
+  // Onder: de afstand vanaf het moment dat je het gevaar ziet.
+  const totaal = s.reactionDistance + s.brakeDistance, stap = [5, 10, 20, 50, 100, 200, 500].find(n => totaal / n <= 5) ?? 1000, eind = Math.ceil(totaal / stap) * stap, px = v => 30 + v / eind * 500;
+  const baan = s.manoeuvre !== 'remmen' || !toon ? '' : box(px(0), 222, px(s.reactionDistance) - px(0), 15, '#a9c9dc', 0) + box(px(s.reactionDistance), 222, px(totaal) - px(s.reactionDistance), 15, '#e9b48f', 0) +
+    Array.from({ length: Math.round(eind / stap) + 1 }, (_, i) => line(px(i * stap), 238, px(i * stap), 244, ink, 1.5) + label(px(i * stap), 259, `${i * stap}${i * stap === eind ? ' m' : ''}`, ink, 'middle', 13)).join('') +
+    poly(`M${f(px(s.x))} 221 l-7 -11 h14 Z`, ink) + box(30, 266, 12, 12, '#a9c9dc', 0) + label(48, 277, 'Reactieafstand', ink, 'start', 15) + box(176, 266, 12, 12, '#e9b48f', 0) + label(194, 277, 'Remweg', ink, 'start', 15);
+  if (s.manoeuvre === 'remmen' && toon) punten.push(['Reactieafstand', px(s.reactionDistance / 2), 229], ['Remweg', px(s.reactionDistance + s.brakeDistance / 2), 229]);
+  return line(12, weg + 2, 396, weg + 2, ink, 3) + beeld + (alsPunten ? '' : cirkel) + baan + k.lijntje(s.manoeuvre === 'remmen' ? 300 : 30, s.manoeuvre === 'remmen' ? 272 : 262) + punten.map(p => punt(...p)).join('');
+}
+
 /** Uitsnede van het beeld; ABS is hoger omdat het remcircuit eronder staat. */
 export const viewBox = id => `0 0 560 ${id === 'abs' ? 506 : 286}`;
 
@@ -404,5 +450,16 @@ function tekening(id, frame, context) {
     case 'sturen': return steering(frame);
     case 'vering': return suspension(frame);
     case 'ophanging': return axle(frame);
+    case 'gewicht': return gewicht(frame);
   }
+}
+
+/** Aanklikbare onderdelen met hun plek in het beeld van dit moment: [{ naam, x, y }]. */
+export function onderdelenOp(id, frame, context) {
+  const lijst = [...draw(id, frame, { ...context, punten: true }).matchAll(/<g class="machine-label"><path d="M([-\d.]+) ([-\d.]+) .*?hidden">([^<]*)</g)]
+    .map(([, x, y, naam]) => ({ naam, x: Number(x), y: Number(y) }));
+  if (id !== 'esp') return lijst;
+  const plek = s => ({ x: 49 + (s.x - context.minX) * context.scale, y: 46 + (context.maxY - s.y) * context.scale });
+  return [{ naam: 'Auto met ESP', ...plek(frame.on) }, { naam: 'Auto zonder ESP', ...plek(frame.off) },
+    { naam: 'Gewenst spoor', ...plek({ x: frame.on.refX, y: frame.on.refY }) }];
 }

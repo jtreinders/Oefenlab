@@ -11,8 +11,18 @@ input[type="range"] { min-width: 0; min-height: 44px; margin: 0; }
 .stage > svg { height: auto; }
 .bediening { flex-wrap: wrap; align-items: center; padding: 8px 12px 0; }
 .bediening .btn { padding-inline: 12px; }
+.bediening select { width: auto; }
 .tijdregel { display: grid; grid-template-columns: auto minmax(0, 1fr) 4.7rem; gap: 8px; align-items: center; padding: 0 12px; }
 .tijdregel output { text-align: right; font-variant-numeric: tabular-nums; }
+.aanklikbaar { cursor: pointer; }
+.onderdelen { margin: 4px 12px 0; }
+.onderdelen summary { min-height: 44px; display: flex; align-items: center; cursor: pointer; font-weight: 700; }
+.onderdelen summary::before { content: '▸'; margin-inline-end: 8px; }
+.onderdelen[open] summary::before { content: '▾'; }
+.onderdelen p { margin: 0 0 6px; }
+.onderdeelknoppen { display: flex; flex-wrap: wrap; gap: 6px; }
+.onderdeelknoppen [aria-pressed="true"] { background: var(--vak); color: white; }
+.onderdeeltekst { margin: 8px 12px 0; padding: 8px 12px; border-inline-start: 4px solid #b13b12; background: var(--paper); }
 .caption { text-align: left; min-height: 3.65rem; }
 .waarden { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(150px, 100%), 1fr)); margin: 0; gap: 6px; padding: 0 12px 12px; }
 .waarden div { background: var(--paper); border: 1px solid var(--line); padding: 4px 8px; border-radius: 6px; }

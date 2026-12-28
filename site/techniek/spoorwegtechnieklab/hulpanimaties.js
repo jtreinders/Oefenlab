@@ -1,6 +1,6 @@
 /* Meer animaties bij de hulpknoppen van Trein en spoor (issue #2276, ronde 18), naast uitleganimaties.js. Alleen het rekenen en tekenen.
    Getest in bronnen/tests/uitleghulp-techniek-ronde-18.test.mjs. */
-import { INKT, VAK, ZACHT, TWEE, DONKER, klem, f1, tekst, lijn, vlak, rond, pijl, maak, registreer } from '../mechanismenlab/animatiebasis.js';
+import { INKT, VAK, ZACHT, TWEE, DONKER, klem, f1, tekst, lijn, vlak, rond, pijl, popje, maak, registreer } from '../mechanismenlab/animatiebasis.js';
 import { GOED, FOUT, HEET, KOUD, op, schijn, draai, zet, pad, stroom, wiel, kruis, lamp, assen, strooi } from '../mechanismenlab/animatiedelen.js';
 
 const trein = (x, y, kl = VAK, b = 110) => `<path d="M${f1(x)} ${y - 8}V${y - 44}H${f1(x + b - 26)}Q${f1(x + b - 4)} ${y - 40} ${f1(x + b)} ${y - 8}Z" fill="${kl}" stroke="${INKT}" stroke-width="3" stroke-linejoin="round"/>` + [.12, .34, .56].map(u => vlak(x + b * u, y - 37, b * .15, 13, '#dff0fa', 2)).join('') + [.15, .3, .68, .83].map(u => rond(x + b * u, y - 6, 6, ZACHT, INKT, 2.5)).join('');
@@ -77,4 +77,39 @@ export const remwegen = maak({
   }
 });
 
-registreer({ 'spoor-oppervlak': oppervlak, 'spoor-dynamo': dynamo, 'spoor-omweg': omweg, 'spoor-draden': draden, 'spoor-boodschap': boodschap, 'spoor-nagel': nagel, 'spoor-remwegen': remwegen });
+export const sokken = maak({
+  duur: 16000, hoogte: 206, naam: 'Iemand rent en stopt. Op een ruwe vloer lukt dat snel. Op een gladde vloer op sokken glijdt die persoon door.',
+  teksten: ['Je rent en wilt snel stoppen.', 'Met schoenen op een ruwe vloer sta je na een paar passen stil.', 'Op sokken op een gladde vloer glijd je door. Harder afzetten helpt niet.', 'Bladeren maken de rail net zo glad. Het wiel staat dan stil, maar de trein glijdt door.'],
+  teken(p, k) {
+    const a = 60 * k(1), b = 60 * k(1) + 130 * k(2), w = k(3);
+    let s = schijn(1 - w, lijn(20, 88, 340, 88, HEET, 6) + tekst(334, 108, 'ruw', { a: 'end', b: 1 }) + popje(60 + a, 85, .68) + lijn(20, 182, 340, 182, KOUD, 6) + tekst(334, 202, 'glad', { a: 'end', b: 1 }) + popje(60 + b, 179, .68) + (k(2) > .1 ? pijl(60 + b + 26, 150, 44, 0, FOUT, 6) : '') + (k(1) > .9 ? tekst(60 + a + 24, 56, 'staat stil', { a: 'start', b: 1, k: GOED }) : ''));
+    return s + schijn(w, lijn(20, 164, 340, 164, INKT, 9) + Array.from({ length: 9 }, (_, i) => `<ellipse cx="${34 + i * 36}" cy="158" rx="13" ry="4" fill="${i % 2 ? '#8a5a12' : '#a9762c'}"/>`).join('') + rond(170, 98, 56, ZACHT, INKT, 6) + rond(170, 98, 8, INKT) + lijn(170, 98, 170, 50, INKT, 4) + pijl(244, 98, 78, 0, FOUT, 7) + tekst(284, 84, 'glijdt door', { b: 1, k: FOUT }) + tekst(66, 98, 'draait niet', { b: 1 }));
+  }
+});
+
+/** Glijbeveiliging: de rem lost kort als het wiel stilvalt. Snelheid van het wiel bij treinsnelheid 1. */
+export const wielsnelheid = u => 1 - .38 * Math.max(0, Math.sin(u * 4 * Math.PI)) ** 2;
+export const tikken = maak({
+  duur: 18000, hoogte: 206, naam: 'Twee lijnen: de snelheid van de trein en van het wiel. De rem lost kort als het wiel achterblijft.',
+  teksten: ['De blauwe lijn is de trein. Rollen de wielen goed, dan gaat het wiel net zo snel.', 'Het wiel blijft achter: het begint te glijden. De beveiliging voelt dat.', 'De rem gaat even los. Het wiel komt weer op snelheid en heeft weer grip.', 'Zo gaat het steeds opnieuw. Het wiel komt nooit helemaal stil te staan.'],
+  teken(p, k) {
+    const x = 34, y = 150, b = 300, h = 110, u = op([.02, .13, .25, 1], k), trein = q => 1 - .55 * q, wielv = q => trein(q) * wielsnelheid(q);
+    return lijn(x, y, x + b, y, INKT) + lijn(x, y, x, y - h - 8, INKT) + pad(Array.from({ length: 41 }, (_, i) => [x + i / 40 * u * b, y - h * trein(i / 40 * u)]), KOUD, 5) + pad(Array.from({ length: 81 }, (_, i) => [x + i / 80 * u * b, y - h * wielv(i / 80 * u)]), HEET, 4) + rond(x + u * b, y - h * wielv(u), 6, HEET)
+      + tekst(x + b, y + 20, 'tijd', { a: 'end' }) + tekst(x + 8, y - h - 14, 'snelheid', { a: 'start' }) + tekst(150, 28, 'trein', { a: 'start', b: 1, k: '#2c6f9f' }) + tekst(210, 28, 'wiel', { a: 'start', b: 1, k: DONKER })
+      + schijn(k(1), vlak(108, 168, 144, 30, k(2) > .5 && k(3) < .5 ? '#fff' : ZACHT, 8) + tekst(180, 188, k(3) > .5 ? 'rem: vast, los, vast' : k(2) > .5 ? 'rem even los' : 'rem vast', { b: 1 }));
+  }
+});
+
+export const munt = maak({
+  duur: 16000, hoogte: 206, naam: 'Een rubberen band wordt plat op de weg. Een stalen wiel raakt de rail op een plekje zo groot als een munt.',
+  teksten: ['Links een rubberen band, rechts een stalen wiel. Allebei dragen ze veel gewicht.', 'Rubber geeft mee. De band ligt plat op de weg en haakt vast in de ruwe steentjes.', 'Staal geeft bijna niet mee. Het wiel raakt de rail op een plekje zo groot als een munt.', 'Dat rolt heel licht, dus een trein is zuinig. Maar bij remmen is er weinig grip.'],
+  teken(p, k) {
+    const plat = 12 * k(1); let s = lijn(20, 150, 164, 150, INKT, 6) + Array.from({ length: 14 }, (_, i) => rond(26 + i * 10, 150, 3, ZACHT, INKT, 1)).join('');
+    s += `<path d="M${f1(92 - 26 - plat)} ${146}A54 ${f1(54 - plat / 3)} 0 1 1 ${f1(92 + 26 + plat)} 146Z" fill="${VAK}" stroke="${INKT}" stroke-width="3"/>` + rond(92, 94, 26, '#fff');
+    s += vlak(196, 146, 144, 14, '#9fb0bd') + rond(268, 92, 53, ZACHT, INKT, 4) + rond(268, 92, 9, INKT);
+    s += schijn(k(1), tekst(92, 184, 'groot vlak', { b: 1, k: GOED })) + schijn(k(2), rond(268, 146, 9, TWEE, DONKER) + tekst(268, 184, 'zo groot als een munt', { b: 1, k: FOUT, s: 14 }));
+    return s + schijn(k(3), tekst(92, 24, 'veel grip', { b: 1, k: GOED }) + tekst(268, 24, 'weinig grip', { b: 1, k: FOUT }));
+  }
+});
+
+registreer({ 'spoor-munt': munt, 'spoor-sokken': sokken, 'spoor-tikken': tikken, 'spoor-oppervlak': oppervlak, 'spoor-dynamo': dynamo, 'spoor-omweg': omweg, 'spoor-draden': draden, 'spoor-boodschap': boodschap, 'spoor-nagel': nagel, 'spoor-remwegen': remwegen });

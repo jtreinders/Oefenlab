@@ -13,18 +13,19 @@ const getal = (x, d = 1) => Number(x).toLocaleString('nl-NL', { maximumFractionD
 export const decimalen = (waarde, eenheid = '') => {
   const a = Math.abs(waarde);
   if (['N', 'N·m', 'bar', '%', 'mm', 'omw/min'].includes(eenheid)) return a < 10 ? 1 : 0;
-  if (['m', '°', '°/s'].includes(eenheid)) return 1;
+  if (['m', '°', '°/s', 'km/h', 'm/s²'].includes(eenheid)) return 1;
   return a >= 100 ? 0 : a >= 10 ? 1 : 2;
 };
 
 // Moment in de proef waarop de vragen gaan. ABS: halverwege de noodstop; de remweg komt uit het laatste beeld.
-const TIJD = { schijfrem: 1, trommelrem: 1, abs: 1, esp: 1.9, sturen: 1.25, vering: 0.66, ophanging: 0.72 };
+const TIJD = { schijfrem: 1, trommelrem: 1, abs: 1, esp: 1.9, sturen: 1.25, vering: 0.66, ophanging: 0.72, gewicht: 2 };
 
 function velden(les) {
   return les.controls.map(c => c.entries
     ? choice(c.key, c.label, c.entries.map(([, naam]) => naam), c.entries.find(([k]) => k === c.value)[1])
     : range(c.key, c.label, c.unit, c.value, c.min, c.max, c.step));
 }
+const naarOefenen = id => Object.fromEntries(velden(lessons[id]).map(v => [v.id, v.value]));
 export function naarLab(id, params) {
   const les = lessons[id];
   const p = settingsFor(les);
@@ -63,6 +64,11 @@ function meetwaarden(id, r) {
     ];
   }
   if (id === 'sturen') return [...lijst, ['Benodigde kracht', frame.demand, 'N']];
+  if (id === 'gewicht') {
+    const remt = frame.manoeuvre === 'remmen', stop = waarde => remt ? waarde : NaN;
+    return [['Last vooras', frame.front, 'N'], ['Last achteras', frame.rear, 'N'], ['Last linkerwielen', frame.left, 'N'], ['Last rechterwielen', frame.right, 'N'],
+      ['Gebruikte grip', frame.used, '%'], ['Reactieafstand', stop(frame.reactionDistance), 'm'], ['Remweg', stop(frame.brakeDistance), 'm']];
+  }
   if (id === 'vering') {
     const top = Math.max(...frames.map(s => s.body)) * 1000;
     return [['Geschatte eigenfrequentie', frame.naturalHz, 'Hz'], ['Hoogste stand carrosserie', top, 'mm'],
@@ -282,6 +288,55 @@ const veringVragen = [{
   }
 }];
 
+const gewichtReken = [{
+  id: 'reactieafstand', niveau: 0, doel: 'Reactieafstand', eenheid: 'm', digits: 1,
+  gegeven: ['speed', 'reaction'],
+  vraag: () => 'Bereken de reactieafstand. Reken de snelheid eerst om: deel km/h door 3,6.',
+  formule: { juist: 's = v × t', fout: [['s = v / t', 'Denkfout: wie langer wacht met remmen, rijdt juist verder door. Vermenigvuldig.'], ['s = v² × t', 'Denkfout: het kwadraat hoort bij de remweg. Tijdens je reactie is de snelheid constant.']] },
+  bereken: g => g.speed / 3.6 * g.reaction,
+  invullen: g => `s = ${getal(g.speed)} / 3,6 × ${getal(g.reaction)}`,
+  fouten: [[g => g.speed * g.reaction, 'Je rekent met km/h. Deel eerst door 3,6 om m/s te krijgen.']],
+  geldig: (g, p, a) => a > 3 && p.manoeuvre === 'Remmen', tol: 0.03
+}, {
+  id: 'remweg', niveau: 1, doel: 'Remweg', eenheid: 'm', digits: 1,
+  gegeven: ['speed', 'demand'],
+  vraag: () => 'Bereken de remweg. De banden houden grip, dus de auto haalt de gevraagde vertraging. Deel km/h eerst door 3,6.',
+  formule: { juist: 's = v² / (2 × a)', fout: [['s = v / (2 × a)', 'Denkfout: de snelheid telt in het kwadraat mee.'], ['s = v² × 2 × a', 'Denkfout: harder remmen geeft een kortere remweg. Deel door de vertraging.']] },
+  bereken: g => (g.speed / 3.6) ** 2 / (2 * g.demand),
+  invullen: g => `s = (${getal(g.speed)} / 3,6)² / (2 × ${getal(g.demand)})`,
+  fouten: [[g => g.speed ** 2 / (2 * g.demand), 'Je rekent met km/h. Deel eerst door 3,6.'], [g => (g.speed / 3.6) ** 2 / g.demand, 'Je vergeet de 2 onder de streep.']],
+  geldig: (g, p, a) => a > 2 && p.manoeuvre === 'Remmen' && p.surface === 'Droog asfalt' && p.demand <= 9, tol: 0.03
+}, {
+  id: 'verplaatsing', niveau: 2, doel: 'Extra last op de vooras', eenheid: 'N', digits: 0,
+  gegeven: ['mass', 'demand', 'height'],
+  vraag: () => 'Bereken hoeveel last er bij het remmen van de achteras naar de vooras gaat. De wielbasis is 2,60 m. De auto haalt de gevraagde vertraging.',
+  formule: { juist: 'ΔF = m × a × h / L', fout: [['ΔF = m × g × h / L', 'Denkfout: zonder remmen verschuift er niets. Gebruik de vertraging.'], ['ΔF = m × a × L / h', 'Denkfout: een hoger zwaartepunt geeft meer verplaatsing. De hoogte staat boven de streep.']] },
+  bereken: g => g.mass * g.demand * g.height / 100 / 2.6,
+  invullen: g => `ΔF = ${getal(g.mass, 0)} × ${getal(g.demand)} × ${getal(g.height / 100, 2)} / 2,60`,
+  fouten: [[g => g.mass * g.demand * g.height / 2.6, 'Je rekent met centimeter. Gebruik de hoogte in meter.']],
+  geldig: (g, p, a) => a > 100 && p.manoeuvre === 'Remmen' && p.surface === 'Droog asfalt' && p.demand <= 9, tol: 0.03
+}];
+
+const gewichtVragen = [{
+  id: 'ruilen', stap: 'voorspel', niveau: 0,
+  maak: rng => {
+    const [wat, last, meer, waarom] = kies(rng, [
+      ['Remmen', 'Last achteras', false, 'Bij remmen duikt de neus. De vooras draagt meer, dus de achteras minder.'],
+      ['Optrekken', 'Last achteras', true, 'Bij optrekken komt de neus omhoog. De achteras draagt dan meer.'],
+      ['Bocht naar links', 'Last rechterwielen', true, 'In een bocht naar links helt de auto naar rechts. De rechterwielen dragen dan meer.'],
+      ['Bocht naar links', 'Last linkerwielen', false, 'In een bocht naar links helt de auto naar rechts. De linkerwielen dragen dan minder.']]);
+    const params = { ...naarOefenen('gewicht'), manoeuvre: wat, demand: 3, speed: 80 };
+    return {
+      tag: 'voorspel en test', vraag: `De auto rijdt eerst rustig rechtuit. Daarna: <b>${wat.toLowerCase()}</b>.`, groot: `Wat gebeurt er met: ${last.toLowerCase()}?`,
+      params, t: 0, dek: [last],
+      stappen: [keuzeStap('Voorspel', 'Kies één antwoord.', meer ? 'Wordt groter' : 'Wordt kleiner', [
+        [meer ? 'Wordt kleiner' : 'Wordt groter', waarom], ['Blijft gelijk', 'Het totale gewicht blijft gelijk, maar de verdeling over de wielen verandert.']],
+      { hint: 'Hoe beweegt jouw lichaam in de auto? De last gaat dezelfde kant op.' })],
+      na: { params, t: 2, tekst: 'Getest met het model: vergelijk de pijlen naast de wielen.', markeer: last }
+    };
+  }
+}];
+
 const voorbeelden = {
   schijfrem: { kijk: 'Waar zit de zuiger van de remklauw?', voorspel: 'Je verhoogt de remdruk. Wat doet de kracht per blok?', stel: 'Zet de remdruk zo dat het remkoppel op het doel komt.', reken: 'Bereken de kracht per blok met F = p × A.' },
   trommelrem: { kijk: 'Waar zit de wielcilinder?', reken: 'Bereken de kracht van de zuiger in de wielcilinder.' },
@@ -290,6 +345,7 @@ const voorbeelden = {
   sturen: { kijk: 'Waar zit het rondsel?', reken: 'Hoeveel kracht levert de bestuurder nog?' },
   vering: { kijk: 'Waar zit de schokdemper?', voorspel: 'Je zet de demping hoger. Trilt de auto korter of langer na?', reken: 'Bereken de veerkracht met F = k × u.' },
   ophanging: { kijk: 'Waar zit de fusee?', voorspel: 'Eén wiel rijdt over een drempel. Wat doet de carrosserie?' },
+  gewicht: { kijk: 'Lees af hoeveel de vooras draagt.', voorspel: 'Je remt. Draagt de achteras meer of minder?', stel: 'Kies een snelheid zodat de remweg op het doel komt.', reken: 'Bereken de reactieafstand met s = v × t.' },
 };
 
 export const oefenmodules = {
@@ -300,4 +356,5 @@ export const oefenmodules = {
   sturen: module('sturen', { reken: sturenReken, voorbeelden: voorbeelden.sturen }),
   vering: module('vering', { reken: veringReken, vragen: veringVragen, voorbeelden: voorbeelden.vering, uitsluiten: ['Veerkracht'] }),
   ophanging: module('ophanging', { vragen: ophangingVragen, voorbeelden: voorbeelden.ophanging }),
+  gewicht: module('gewicht', { reken: gewichtReken, vragen: gewichtVragen, voorbeelden: voorbeelden.gewicht }),
 };

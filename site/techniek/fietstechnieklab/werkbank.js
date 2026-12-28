@@ -47,7 +47,7 @@ export function oefenModule(module,scene,cfg={}){
 }
 
 // hulp: optioneel, teksten voor de hulpknoppen onder een uitlegstap (sleutel: het id in het vierde element van de stap).
-export function startLab({id,modules,scenes,oefenvragen={},hulp=null}){
+export function startLab({id,modules,scenes,oefenvragen={},hulp=null,onderdelen={}}){
   const key=id+'-instellingen';
   const restored=stored(key);
   const data=Object.fromEntries(modules.map(module=>[module.id,{
@@ -77,6 +77,39 @@ export function startLab({id,modules,scenes,oefenvragen={},hulp=null}){
   labelLijst.id='label-lijst';labelLijst.className='label-lijst';labelLijst.setAttribute('aria-label','Onderdelen in de tekening');
   beeld.after(labelLijst);
   let ov=null;
+  // Onderdelen aanklikken: in de tekening of met de knoppen eronder.
+  let gekozen=null,klikpunten=[],knopnamen='';
+  const kies=document.createElement('details');
+  kies.id='onderdelen';kies.className='onderdelen';
+  kies.innerHTML='<summary>Onderdelen in de tekening</summary><p>Klik op een naam, of klik op het onderdeel in de tekening.</p><div class="actions"></div>';
+  const uitlegje=document.createElement('p');
+  uitlegje.className='onderdeeltekst';uitlegje.setAttribute('role','status');uitlegje.hidden=true;
+  labelLijst.after(kies,uitlegje);
+  const metUitleg=()=>klikpunten.filter(({naam})=>onderdelen[current().id]?.[naam]);
+  function kiesOnderdeel(naam){
+    gekozen=naam===gekozen?null:naam;
+    knopnamen='';draw();
+  }
+  function toonOnderdelen(){
+    const namen=[...new Set(metUitleg().map(({naam})=>naam))];
+    const aan=mode!=='oefenen'&&!outside&&namen.length>0;
+    if(!namen.includes(gekozen))gekozen=null;
+    const nu=[mode,index,aan,gekozen,...namen].join('|');
+    if(nu===knopnamen)return;
+    knopnamen=nu;
+    kies.hidden=!aan;stage.classList.toggle('aanklikbaar',aan);
+    const rij=kies.querySelector('.actions'),focus=rij.contains(document.activeElement)?document.activeElement.textContent:null;
+    rij.innerHTML=namen.map(naam=>'<button type="button" class="btn sec" aria-pressed="'+(naam===gekozen)+'">'+attr(naam)+'</button>').join('');
+    [...rij.children].forEach((knop,i)=>{knop.onclick=()=>kiesOnderdeel(namen[i]);if(knop.textContent===focus)knop.focus();});
+    uitlegje.hidden=!aan||!gekozen;
+    uitlegje.innerHTML=gekozen?'<strong>'+attr(gekozen)+'</strong> '+onderdelen[current().id][gekozen]:'';
+  }
+  stage.addEventListener('click',e=>{
+    if(mode==='oefenen'||outside)return;
+    const vak=stage.getBoundingClientRect(),x=(e.clientX-vak.left)*720/vak.width,y=(e.clientY-vak.top)*400/vak.height;
+    const beste=metUitleg().map(p=>({...p,afstand:Math.hypot(p.x-x,p.y-y)})).sort((a,b)=>a.afstand-b.afstand)[0];
+    if(beste?.afstand<60)kiesOnderdeel(beste.naam);
+  });
 
   chooser.innerHTML=modules.map((module,i)=>option(module.code+' · '+module.title,i)).join('');
   $('level').value=level;
@@ -127,7 +160,7 @@ export function startLab({id,modules,scenes,oefenvragen={},hulp=null}){
     const changed=index!==nextIndex||!params;
     index=nextIndex;mode=nextMode;
     if(changed){
-      component=-1;outside=false;zoom=1;
+      component=-1;outside=false;zoom=1;gekozen=null;
       $('zoom').value='1';
       $('outside').setAttribute('aria-pressed','false');
       $('parts').innerHTML=option('Alle onderdelen',-1)+current().parts.map(option).join('');
@@ -198,9 +231,17 @@ export function startLab({id,modules,scenes,oefenvragen={},hulp=null}){
         ctx.save();ctx.textAlign='center';d.text(x2,y2+8,String(namen.length),ink,24);ctx.restore();
       };
     }
+    klikpunten=[];
+    const bewaar=(x,y,naam)=>{const m=ctx.getTransform(),k=stage.width/720;klikpunten.push({naam,x:(m.a*x+m.c*y+m.e)/k,y:(m.b*x+m.d*y+m.f)/k});};
+    const metLabel=d.label;
+    d.label=(x,y,x2,y2,naam,ink)=>{bewaar(x,y,naam);metLabel(x,y,x2,y2,naam,ink);};
+    d.klik=(naam,x,y)=>bewaar(x,y,naam);
     toonSchaal(!ov);
     scenes[module.id](d,p,st,buiten);
     ctx.restore();
+    toonOnderdelen();
+    const ring=!ov&&!buiten&&klikpunten.find(({naam})=>naam===gekozen);
+    if(ring){const r=drawing(ctx,-1);r.disk(ring.x,ring.y,19,null,'#ffffff',8);r.disk(ring.x,ring.y,19,null,color.force,4);}
     const lijst=namen.map((naam,i)=>'<li value="'+(i+1)+'">'+attr(naam)+'</li>').join('');
     if(labelLijst.innerHTML!==lijst)labelLijst.innerHTML=lijst;
     labelLijst.hidden=!namen.length;

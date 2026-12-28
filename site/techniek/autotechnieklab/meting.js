@@ -1,4 +1,4 @@
-import { axleRun, brakeDemo, espRun, steeringRun, stoppingComparison, suspensionRun } from './model.js';
+import { axleRun, brakeDemo, espRun, loadRun, steeringRun, stoppingComparison, suspensionRun } from './model.js';
 
 export const number = (x, digits = 1) => new Intl.NumberFormat('nl-NL', { maximumFractionDigits: digits }).format(Math.abs(x) < 1e-8 ? 0 : x);
 const deg = scale => scale * 180 / Math.PI;
@@ -52,6 +52,13 @@ export const graphs = {
     graph('Wielvlucht en rol', '°', series('Wiel links', s => s.leftCamber),
       series('Wiel rechts', s => s.rightCamber, 1), series('Carrosserierol (+ rechts omhoog)', s => deg(s.roll), 2)),
   ],
+  gewicht: [
+    graph('Last per as', 'N', series('Vooras', s => s.front), series('Achteras', s => s.rear, 1)),
+    graph('Last per kant', 'N', series('Linkerwielen', s => s.left), series('Rechterwielen', s => s.right, 1)),
+    graph('Snelheid', 'km/h', series('Auto', s => 3.6 * s.v)),
+    graph('Afgelegde weg', 'm', series('Auto', s => s.x)),
+    graph('Gebruikte grip', '%', series('Deel van de grens', s => s.used)),
+  ],
 };
 
 export function simulation(id, settings) {
@@ -71,6 +78,7 @@ export function simulation(id, settings) {
     case 'sturen': return steeringRun(settings);
     case 'vering': return suspensionRun(settings);
     case 'ophanging': return axleRun(settings);
+    case 'gewicht': return loadRun(settings);
   }
 }
 
@@ -126,6 +134,13 @@ export function readings(id, s) {
       ['Wielvlucht links', s.leftCamber, '°'], ['Wielvlucht rechts', s.rightCamber, '°'],
       ['Rolhoek', deg(s.roll), '°'], ['Carrosserie omhoog', mm(s.body), 'mm'],
     ];
+    case 'gewicht': return [
+      ...(s.manoeuvre === 'bocht' ? [['Last linkerwielen', s.left, 'N'], ['Last rechterwielen', s.right, 'N']]
+        : [['Last vooras', s.front, 'N'], ['Last achteras', s.rear, 'N']]),
+      ['Gebruikte grip', s.used, '%'], ['Snelheid', 3.6 * s.v, 'km/h'],
+      ...(s.manoeuvre === 'remmen' ? [['Reactieafstand', s.reactionDistance, 'm'], ['Remweg', s.brakeDistance, 'm'], ['Stopafstand', s.reactionDistance + s.brakeDistance, 'm']]
+        : [s.manoeuvre === 'bocht' ? ['Straal van de bocht', s.radius, 'm'] : ['Versnelling', s.size, 'm/s²']]),
+    ];
   }
 }
 
@@ -142,5 +157,14 @@ export function describe(id, s) {
     case 'sturen': return s.help > 1 ? `De stuurhulp duwt de tandheugel naar ${s.position < 0 ? 'links' : 'rechts'}.` : 'De stuurhulp levert nu geen kracht.';
     case 'vering': return `Het wiel staat ${number(mm(s.wheel))} mm en de carrosserie ${number(mm(s.body))} mm boven hun ruststand. Negatieve waarden liggen eronder.`;
     case 'ophanging': return `De carrosserie ${Math.abs(s.roll) < 1e-5 ? 'staat horizontaal' : s.roll > 0 ? 'helt naar links' : 'helt naar rechts'}. Negatieve wielvlucht betekent dat het wiel bovenaan naar binnen helt.`;
+    case 'gewicht': {
+      if (!s.busy) return s.stopped ? 'De auto staat stil. De lasten zijn weer verdeeld zoals in rust.'
+        : s.manoeuvre === 'remmen' ? 'Je hebt het gevaar gezien, maar remt nog niet. De auto rijdt even hard door.' : 'De auto rijdt met vaste snelheid rechtuit.';
+      if (s.tipping) return 'De linkerwielen dragen niets meer. De auto staat op het punt te kantelen.';
+      const grens = s.short ? ' Alle grip is op: harder vragen helpt niet.' : '';
+      return (s.manoeuvre === 'remmen' ? 'De neus duikt. De vooras draagt meer, de achteras minder.'
+        : s.manoeuvre === 'optrekken' ? 'De achteras draagt meer, de vooras minder. Juist de voorwielen moeten trekken.'
+          : 'De auto helt naar rechts. De rechterwielen dragen meer.') + grens;
+    }
   }
 }
