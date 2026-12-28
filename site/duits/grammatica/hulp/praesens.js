@@ -21,7 +21,15 @@ export default {
         ['Nu hoor je alles: er wartet (hij wacht).', { ...Z(60, 'er war +t*3 +e*1 +u:t*2'), k: ['klok', 180, 178, { u: 10, min: 20 }] }]
       ])
   },
-  ...geen({ 'vb-spiele': 'Zelfde punt als bij de uitleg bovenaan, waar de hulp staat.', 'vb-wohnst': 'Zelfde punt als bij de uitleg bovenaan, waar de hulp staat.', 'vb-macht': 'Zelfde punt als bij de uitleg bovenaan, waar de hulp staat.' }),
+  ...geen({ 'vb-spiele': 'Zelfde punt als bij de uitleg bovenaan, waar de hulp staat.', 'vb-wohnst': 'Zelfde punt als bij de uitleg bovenaan, waar de hulp staat.', 'vb-macht': 'Zelfde punt als bij de uitleg bovenaan, waar de hulp staat.', 'vb-tanzt': 'Waarom de s wegvalt, staat bij Zo doe je het.' }),
+  'vb-angle': {
+    snap: P(`Zeg snel achter elkaar: <i>ich klingele</i>. Je tong struikelt over al die e's. Daarom laat het Duits er een vallen: ${e('ich klingle')} (ik bel aan).`, `Bij de anderen blijft die e staan: ${e('du klingelst, wir klingeln')}. Bij ${e('wir')} komt er alleen een ${e('-n')} achter, geen ${e('-en')}.`)
+      + anim('de-pr-klingel', 'Bij ich valt de e uit klingel weg.', [
+        ['Haal alleen de -n van klingeln af.', { ...Z(50, 'o:…*g klinge +l +u:n*2'), d: ['deur', 180, 182, { z: 1.4 }] }],
+        ['Bij ich komt er een -e achter. Twee keer een e: dat struikelt.', { ...Z(50, 'o:ich kling +e*6 +l +u:e*2'), d: ['deur', 220, 182, { z: 1.4 }], p: ['pop', 150, 182, { wijst: 1 }] }],
+        ['De eerste e valt weg: ich klingle.', { ...Z(50, 'o:ich kling +l +u:e*2'), 'w.e': ['woord', 60, 125, { t: 'e', k: 6, b: 27, m: 17 }], d: ['deur', 220, 182, { z: 1.4 }], p: ['pop', 150, 182, { wijst: 1 }], g: ['geluid', 185, 150] }]
+      ])
+  },
   'zo-doe-je-het': {
     meer: P(`Eindigt de stam op een sis-klank, zoals s, ß of z? Dan slikt die sis de s van ${e('-st')} op. ${e('tanzen')} (dansen) wordt ${e('du tanzt')}, niet <i>du tanzst</i>.`, `Zo lijken ${e('du tanzt')} en ${e('er tanzt')} op elkaar. Aan het onderwerp zie je wie het doet.`)
       + anim('de-pr-sis', 'Na tanz valt de s van st weg.', [

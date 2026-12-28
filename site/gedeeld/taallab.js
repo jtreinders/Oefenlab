@@ -193,7 +193,9 @@ function tekenZin(item, stap, q) {
     return `<span class="tokw"><span class="tokrij"><span class="tok">${esc(x.w)}</span>${na}</span><span class="lab"></span></span>`;
   }).join('');
   $('#stage').innerHTML = `<div class="zin" lang="${taal}" role="group" aria-label="De zin">${html}</div>`;
-  $('#caption').innerHTML = klaar && stap.regels?.[item.regel] ? `<div class="f">Regel</div><div class="hand">${stap.regels?.[item.regel]}</div>` : '';
+  // Een stap kan bij elke zin een beeld geven, bijvoorbeeld een klok: beeld: item => svg-tekst (alleen eigen inhoud, geen invoer).
+  const beeld = stap.beeld?.(item);
+  $('#caption').innerHTML = (beeld ? `<div class="vraagbeeld">${beeld}</div>` : '') + (klaar && stap.regels?.[item.regel] ? `<div class="f">Regel</div><div class="hand">${stap.regels?.[item.regel]}</div>` : '');
 }
 // Beslisboom in Uitleg (optioneel): LAB.uitleg.boom = { titel, start, knopen: { id: { vraag, uitleg?, opties: [[tekst, naar], …] } of { eind } } }.
 let boomPad = null;
@@ -344,7 +346,7 @@ function renderUitleg() {
   tekenZin(item, { vorm: 'klik' }, { keuze: [], goed: true });
   $('#caption').innerHTML = `<div class="f">Voorbeeld ${k + 1}</div><div class="hand">${v.tekst}</div>`;
   $('#left').innerHTML = `<section class="card"><h2>Uitleg</h2><h3>${esc(LAB.titel)}</h3><p>${u.wat}</p>
-      ${u.tabel ? `<div class="tabelrol" tabindex="0" role="region" aria-label="Tabel met vormen"><table class="taaltabel" lang="${taal}"><tbody>${u.tabel.map(rij => `<tr>${rij.map((c, i) => i ? `<td>${c}</td>` : `<th scope="row">${c}</th>`).join('')}</tr>`).join('')}</tbody></table></div>` : ''}${hulp('wat', { groep: 'wat' })}</section>
+      ${u.tabel ? `<div class="tabelrol" tabindex="0" role="region" aria-label="Tabel met vormen"><table class="taaltabel" lang="${taal}"><tbody>${u.tabel.map(rij => `<tr>${rij.map((c, i) => i ? `<td>${c}</td>` : `<th scope="row">${c}</th>`).join('')}</tr>`).join('')}</tbody></table></div>` : ''}${hulp('wat', { groep: 'wat' })}</section>${u.interactief ? `<section class="card" id="interactief"><h2>${esc(u.interactief.titel)}</h2>${u.interactief.html()}</section>` : ''}
     <section class="card walk"><h2>Voorbeelden</h2><div class="wprog">Voorbeeld ${k + 1} van ${vb.length}<span class="wdots">${vb.map((_, i) => `<button type="button" aria-label="Voorbeeld ${i + 1}" class="${i < k ? 'done' : ''} ${i === k ? 'on' : ''}" data-w="${i}"></button>`).join('')}</span></div>
       <div class="wstep" aria-live="polite"><p class="vbzin" lang="${taal}">${esc(item.woorden.map(x => x.w + x.na).join(' '))}</p><p>${v.tekst}</p></div>${hulp(v.id, { groep: 'voorbeeld', titel: `Voorbeeld ${k + 1}` })}
       ${luisterKnop(audioVoor(labId, zinTekst(item, true)), 'w-luister') ? `<div class="actions">${luisterKnop(audioVoor(labId, zinTekst(item, true)), 'w-luister')}</div>` : ''}
@@ -357,6 +359,7 @@ function renderUitleg() {
   $('#w-luister') && ($('#w-luister').onclick = e => speelZin(e.currentTarget.dataset.url, e.currentTarget));
   $('#u-oefen').onclick = () => kiesTab('oefen');
   if (u.boom) bindBoom(u.boom);
+  if (u.interactief) u.interactief.start($('#interactief')); // eigen proefje van een lab: { titel, html(), start(el) }
   if (LAB.hulp) UitlegHulp.koppel();
 }
 function render() {
