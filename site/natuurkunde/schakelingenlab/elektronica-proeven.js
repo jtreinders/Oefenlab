@@ -1,5 +1,5 @@
-import { mazen, stap, rlc, opamp, filter, junctie, bjt, mosfet, emc } from './elektronica-model.mjs';
-import { onbalans } from '../elektriciteitsnetlab/onbalans.mjs';
+import { mazen, stap, rlc, opamp, filter, junctie, bjt, mosfet, emc } from './elektronica-model.js';
+import { onbalans } from '../elektriciteitsnetlab/onbalans.js';
 
 const formatter = new Intl.NumberFormat('nl-NL', { maximumSignificantDigits: 4 });
 export const getal = value => formatter.format(Math.abs(value) < 1e-14 ? 0 : value);
