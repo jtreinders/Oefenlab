@@ -1,0 +1,2 @@
+/* De schuiven hebben hier hele woorden als naam. */
+.schuif{grid-template-columns:4.6em minmax(0,1fr) 2.8em}

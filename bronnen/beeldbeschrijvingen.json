@@ -238,5 +238,20 @@
     "Een grafiek met smalle stroken eronder die samen de oppervlakte benaderen; met een schuif kies je het aantal stroken.",
     "De oppervlakte onder een grafiek groeit mee met x, en daarnaast ontstaat de grafiek van de primitieve.",
     "Een gebied onder een grafiek draait om de x-as en vormt een ruimtelijk lichaam van dunne schijven."
+  ],
+  "wiskunde/rijen.html": [
+    "Een grafiek met losse punten voor de termen van een rij; met schuiven kies je het begin, de factor en wat er steeds bij komt.",
+    "De termen van een rij als staven die samen de som van de rij vormen.",
+    "Een webgrafiek waarin een rij in stappen naar het evenwicht loopt."
+  ],
+  "wiskunde/limieten.html": [
+    "Een grafiek met een gat en twee punten die er van links en van rechts steeds dichter bij komen.",
+    "De termen van een reeks als staven, met de som als punten die naar een streeplijn gaan.",
+    "Een grafiek met een streeplijn: een veelterm van Taylor die bij een hogere graad steeds verder meeloopt."
+  ],
+  "wiskunde/differentiaalvergelijkingen.html": [
+    "Een richtingsveld met een oplossing die vanaf een gekozen startpunt de streepjes volgt.",
+    "Een oplossing met daarnaast een gebroken streeplijn: de benadering met stappen van Euler.",
+    "De grafiek van afkoelende thee, groei met een grens of groei met vangst, met het evenwicht als streeplijn."
   ]
 }

@@ -1,0 +1,11 @@
+{
+ "titel": "Rijen en sommen",
+ "paginatitel": "Rijen en sommen – rekenkundig en meetkundig",
+ "ondertitel": "van de volgende term naar een oneindige som",
+ "beschrijving": "Reken met rekenkundige en meetkundige rijen, met recursie en het somteken, en bereken de som van een rij en van een oneindige reeks.",
+ "beeldnaam": "De rij in beeld",
+ "scripts": [
+  "uitlegbeeld.js",
+  "uitlegrooster.js"
+ ]
+}

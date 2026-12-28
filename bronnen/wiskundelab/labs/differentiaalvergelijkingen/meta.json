@@ -1,0 +1,11 @@
+{
+ "titel": "Differentiaalvergelijkingen",
+ "paginatitel": "Differentiaalvergelijkingen – richtingsveld en oplossen",
+ "ondertitel": "van helling naar grafiek",
+ "beschrijving": "Lees een richtingsveld, vind het evenwicht, benader met de methode van Euler en los een differentiaalvergelijking op door variabelen te scheiden.",
+ "beeldnaam": "Het richtingsveld met de oplossing",
+ "scripts": [
+  "uitlegbeeld.js",
+  "uitlegrooster.js"
+ ]
+}

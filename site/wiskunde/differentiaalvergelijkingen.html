@@ -1,0 +1,743 @@
+<!DOCTYPE html>
+<html lang="nl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Differentiaalvergelijkingen – richtingsveld en oplossen | Oefenlab</title>
+<link rel="canonical" href="https://jtreinders.nl/wiskunde/differentiaalvergelijkingen.html">
+<meta name="description" content="Lees een richtingsveld, vind het evenwicht, benader met de methode van Euler en los een differentiaalvergelijking op door variabelen te scheiden.">
+<!-- Gebouwd uit bronnen/wiskundelab/labs/differentiaalvergelijkingen/ met bouw.py. Pas de bron aan, niet dit bestand. -->
+<link rel="stylesheet" href="../gedeeld/oefenlab.css">
+<link rel="stylesheet" href="../gedeeld/lab.css">
+<link rel="icon" href="data:,">
+<script src="../gedeeld/onderwijsvisie.js" defer></script>
+<script src="../gedeeld/niveau.js"></script>
+<script src="../gedeeld/grafiek.js"></script>
+<script src="../gedeeld/uitleghulp.js"></script>
+<script src="uitlegbeeld.js"></script>
+<script src="uitlegrooster.js"></script>
+<style>
+/* Alleen opmaak die bij de wiskundelabs hoort. De rest staat in gedeeld/lab.css. */
+.stage{background:var(--card,#fff)}
+.stage svg text{font-family:inherit}
+.handle{fill:var(--green);stroke:#fff;stroke-width:3;cursor:grab;touch-action:none}
+.handle:focus-visible{outline:3px solid var(--ink);outline-offset:2px}
+.velden{display:grid;gap:8px;margin:8px 0}
+.veld{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+.veld>span:first-child{flex:1 1 7em;min-width:0}
+.veld input{width:6.5em;min-height:44px;font-size:1.15rem;padding:4px 8px;border:2px solid var(--line);border-radius:10px;background:var(--paper,#fff);font-variant-numeric:tabular-nums}
+.veld input:focus{border-color:var(--green)}
+.veld .eenh{min-width:2em}
+.toetsen{margin:4px 0}
+.formule{font-size:1.35rem;font-weight:700;margin:6px 0;overflow-wrap:anywhere}
+.schuif{display:grid;grid-template-columns:2.6em minmax(0,1fr) 3.4em;gap:8px;align-items:center;margin:6px 0}
+.schuif b{font-size:1.1rem;font-style:italic}
+.schuif output{font-variant-numeric:tabular-nums;font-weight:700;text-align:right}
+.schuif input{min-height:44px}
+.telling td:last-child{font-variant-numeric:tabular-nums}
+.doelen li{margin:.25em 0}
+@media (max-width:880px){body.vraag-actief .stage{height:280px}}
+/* De schuiven hebben hier hele woorden als naam. */
+.schuif{grid-template-columns:4.6em minmax(0,1fr) 2.8em}
+.vtabel{border-collapse:collapse;margin:.6em 0 0;font-variant-numeric:tabular-nums;width:100%;max-width:30em;table-layout:fixed}.vtabel th,.vtabel td{border:1px solid var(--line);padding:.25em .1em;text-align:center}.vtabel th{background:var(--wash)}
+</style>
+</head>
+<body data-vak="wiskunde">
+<div class="wrap">
+  <header class="top">
+    <div style="min-width:0"><h1 class="logo">Differentiaalvergelijkingen <small>van helling naar grafiek</small></h1><oefenlab-visie></oefenlab-visie></div>
+    <span class="score" id="score" aria-live="polite"></span>
+    <div class="nivwrap" hidden><span id="niv-lbl">Niveau</span> <div class="seg" id="niv" role="group" aria-labelledby="niv-lbl"></div></div>
+    <nav class="tabs" role="tablist" aria-label="Werkvorm">
+      <button type="button" role="tab" data-tab="vrij" aria-selected="true">Vrij proberen</button>
+      <button type="button" role="tab" data-tab="uitleg" aria-selected="false">Uitleg</button>
+      <button type="button" role="tab" data-tab="oefen" aria-selected="false">Oefenen</button>
+    </nav>
+    <a class="leren-link" href="../leren/index.html?lab=differentiaalvergelijkingen">Zo leer je dit</a>
+  </header>
+
+  <div class="layout">
+    <main class="left" id="left"></main>
+    <aside class="viewer-card" aria-label="Het richtingsveld met de oplossing">
+      <div class="stage" id="stage"><svg id="beeld" role="img" aria-label="Het richtingsveld met de oplossing" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 560 520"></svg></div>
+      <div class="caption" id="caption" aria-live="polite"></div>
+    </aside>
+  </div>
+
+  <details class="card docent uitklap">
+    <summary>Voor de docent: leerdoelen en keuzes</summary>
+    <p>Dit lab hoort bij differentiaalvergelijkingen in de bovenbouw van het vwo en in het eerste jaar van technische en exacte opleidingen. Handige voorkennis: differentiëren, de e-macht en voor hbo/wo ook integreren. De leerdoelen staan op het tabblad Uitleg onder <i>Dit leer je</i>.</p>
+    <p>Boven het leerpad kiest de leerling <b>vwo</b> of <b>hbo/wo</b> (standaard vwo). Bij hbo/wo komen scheiden van variabelen, logistische groei, de integrerende factor, het mengvat en de tweede orde erbij. Met <code>?niveau=vwo</code> of <code>?niveau=ho</code> in de link zet je het niveau vast.</p>
+    <p>Keuzes: bij vwo gebruikt de leerling de oplossing van y′ = ky en van y′ = k(M − y) als bekende vorm. Bij hbo/wo leidt de leerling die zelf af. De krommen in het beeld zijn numeriek berekend met heel kleine stappen. De methode van Euler staat bij vwo; de fout wordt alleen vergeleken, niet geschat met een formule.</p>
+    <p>Een antwoord telt goed tot 0,005 naast de exacte waarde, tenzij de opgave een afronding vraagt. Oefenen: een ronde heeft 6 vragen, 5 foutloos is beheerst. Niet in dit lab: inhomogene vergelijkingen van de tweede orde, stelsels en partiële differentiaalvergelijkingen.</p>
+  </details>
+</div>
+
+<!-- over-dit-onderdeel: gemaakt door tools/over_onderdeel.py -->
+<details class="over-onderdeel" style="max-width:68ch;margin:32px auto 16px;padding:0 16px;font-size:15px;line-height:1.5;color:#4a5568">
+<summary style="cursor:pointer;padding:12px 0">Over dit onderdeel</summary>
+<p>Differentiaalvergelijkingen: richtingsveld, lijnelementenveld, beginwaarde, evenwicht, exponentiële groei, afkoelen, methode van Euler. Voor hbo en wo ook scheiden van variabelen, logistische groei, lineaire vergelijking, integrerende factor, mengvat en tweede orde.</p>
+<p>Wiskunde · Verdieping · vwo</p>
+<p>Wat je hier leert:</p>
+<ul><li>Je kunt controleren of een functie een oplossing is.</li><li>Je kunt een differentiaalvergelijking opstellen bij een situatie.</li><li>Je kunt een richtingsveld lezen en een helling berekenen.</li><li>Je kunt een evenwicht vinden en zeggen of het stabiel is.</li><li>Je kunt rekenen met exponentiële groei en met groei naar een grens.</li><li>Je kunt een oplossing benaderen met de methode van Euler.</li><li>Hbo/wo: je kunt een vergelijking oplossen door variabelen te scheiden.</li><li>Hbo/wo: je kunt rekenen met logistische groei.</li><li>Hbo/wo: je kunt een lineaire vergelijking oplossen met een integrerende factor.</li><li>Hbo/wo: je kunt de vorm van de oplossing van een vergelijking van de tweede orde vinden.</li></ul>
+<p>Wat je ziet:</p>
+<ul><li>Een richtingsveld met een oplossing die vanaf een gekozen startpunt de streepjes volgt.</li><li>Een oplossing met daarnaast een gebroken streeplijn: de benadering met stappen van Euler.</li><li>De grafiek van afkoelende thee, groei met een grens of groei met vangst, met het evenwicht als streeplijn.</li></ul>
+<p>Verwante onderdelen:</p>
+<ul><li><a href="../wiskunde/limieten.html">Limieten en reeksen</a></li></ul>
+</details>
+<!-- /over-dit-onderdeel -->
+<script src="../terug.js" defer></script>
+<script>
+const LAB_ID='differentiaalvergelijkingen';
+/* ---------- motor van de wiskundelabs (bronnen/wiskundelab) ----------
+   Gedeeld door alle labs die met bouw.py worden gebouwd. Het lab zelf (labs/<id>/lab.js)
+   maakt een object LAB met: id, LEVELS, startBeeld(), startCap, leerpadNoot, WALKS,
+   doelen, opRij, uitlegInfo, renderVrij(). Zie README.md. */
+'use strict';
+/* ---------- hulpjes ---------- */
+const $=s=>document.querySelector(s);
+const esc=t=>String(t).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const lees=(k,f)=>{try{return JSON.parse(localStorage.getItem(LAB_ID+'-'+k)||'null')??f;}catch(e){return f;}};
+const bewaar=(k,v)=>{try{localStorage.setItem(LAB_ID+'-'+k,JSON.stringify(v));}catch(e){}};
+const rnd=(a,b)=>a+Math.floor(Math.random()*(b-a+1));
+const kies=a=>a[rnd(0,a.length-1)];
+const hussel=a=>{a=a.slice();for(let i=a.length-1;i>0;i--){const j=rnd(0,i);[a[i],a[j]]=[a[j],a[i]];}return a;};
+const nl=n=>{const r=Math.round(n*1000)/1000;return (Object.is(r,-0)?'0':String(r)).replace('.',',').replace('-','−');};
+const klem=(x,a,b)=>Math.max(a,Math.min(b,x));
+const r1=x=>Math.round(x*10)/10;
+const r2=x=>Math.round(x*100)/100;
+const pt=(x,y)=>`(${nl(x)}, ${nl(y)})`;
+const ggd=(a,b)=>{a=Math.abs(a);b=Math.abs(b);while(b){[a,b]=[b,a%b];}return a;};
+// Invoer lezen: 1,5 · 1.5 · 3/2 · −3/2 · ½ · "x = 4" mag allemaal.
+function getal(s){
+  s=String(s).replace(/\s/g,'').replace(/[−–]/g,'-').replace(/^[a-z]*=/i,'').replace('½','.5').replace(/^(-?)\.5$/,'$10.5').replace(/(°|%|cm|m|km)$/i,'');
+  if(s==='')return null;
+  let m=s.match(/^(-?\d+(?:[.,]\d+)?)\/(-?\d+(?:[.,]\d+)?)$/);if(m){const t=+m[1].replace(',','.'),n=+m[2].replace(',','.');return n?t/n:null;}
+  if(/^-?\d*[.,]?\d+$/.test(s))return Number(s.replace(',','.'));
+  return null;
+}
+
+/* ---------- het beeld ---------- */
+const svg=$('#beeld');
+let SCENE=null;
+function toon(sc){SCENE=sc;svg.setAttribute('viewBox',sc.vb||LAB.vb||'0 0 560 520');svg.innerHTML=sc.svg;svg.setAttribute('aria-label',sc.alt||'Beeld');}
+/* Beeld voor een veelgemaakte fout: links de fout, rechts de goede aanpak. Nooit alleen kleur: ✗ en ✓ staan erbij. */
+function foutBeeld(fout,goed){
+  const e=t=>String(t).replace(/&/g,'&amp;').replace(/</g,'&lt;'),r=(y,c,kop,tekst)=>`<rect x="30" y="${y}" width="500" height="200" rx="14" fill="#fff" stroke="${c}" stroke-width="4"/><text x="56" y="${y+44}" font-size="26" font-weight="700" fill="${c}">${kop}</text>`+
+    String(tekst).split('\n').map((t,i)=>`<text x="280" y="${y+100+i*40}" font-size="30" text-anchor="middle" fill="currentColor">${e(t)}</text>`).join('');
+  return {svg:r(40,'#b3261e','✗ Fout',fout)+r(280,'#17703f','✓ Goed',goed),vb:'0 0 560 520',alt:`Fout: ${String(fout).replace(/\n/g,'; ')}. Goed: ${String(goed).replace(/\n/g,'; ')}.`};
+}
+function caption(f,t){$('#caption').innerHTML=`<div class="f">${f}</div><div class="hand">${t}</div>`;}
+const leegBeeld=(v,titel)=>OefenGrafiek.grafiek({v,titel,leeg:'De grafiek verschijnt als je klaar bent.',alt:'Leeg assenstelsel'});
+
+/* ---------- slepen of pijltjes ----------
+   TK = {get(k)→[x,y], zet(k,x,y), stap: 1, alleenX:{k:true}, alleenY:{k:true}}
+   De scène moet omzet(sx,sy)→[x,y] hebben (OefenGrafiek doet dat al). */
+let TK=null,sleepK=null;
+function verplaats(k,x,y){
+  const s=TK.stap||1,v=SCENE&&SCENE.venster;x=Math.round(x/s)*s;y=Math.round(y/s)*s;
+  if(v){x=klem(x,Math.ceil(v.x0/s)*s,Math.floor(v.x1/s)*s);y=klem(y,Math.ceil(v.y0/s)*s,Math.floor(v.y1/s)*s);}
+  if(TK.alleenX&&TK.alleenX[k])y=TK.get(k)[1];if(TK.alleenY&&TK.alleenY[k])x=TK.get(k)[0];
+  const [ox,oy]=TK.get(k);if(Math.abs(ox-x)<1e-9&&Math.abs(oy-y)<1e-9)return;
+  TK.zet(k,x,y);
+}
+function puntIn(e){const m=svg.getScreenCTM();if(!m||!SCENE||!SCENE.omzet)return null;return SCENE.omzet((e.clientX-m.e)/m.a,(e.clientY-m.f)/m.d);}
+svg.addEventListener('pointerdown',e=>{const h=e.target.closest('.handle');if(!h||!TK)return;sleepK=h.dataset.k;svg.setPointerCapture(e.pointerId);e.preventDefault();});
+svg.addEventListener('pointermove',e=>{if(sleepK==null||!TK)return;const p=puntIn(e);if(p)verplaats(sleepK,p[0],p[1]);});
+const losLaten=()=>{sleepK=null;};svg.addEventListener('pointerup',losLaten);svg.addEventListener('pointercancel',losLaten);
+svg.addEventListener('keydown',e=>{const h=e.target.closest('.handle');if(!h||!TK)return;
+  const d={ArrowUp:[0,1],ArrowDown:[0,-1],ArrowRight:[1,0],ArrowLeft:[-1,0]}[e.key];if(!d)return;e.preventDefault();
+  const k=h.dataset.k,[x,y]=TK.get(k),s=TK.stap||1;verplaats(k,x+d[0]*s,y+d[1]*s);svg.querySelector(`.handle[data-k="${k}"]`)?.focus();});
+
+/* ---------- tabbladen ---------- */
+let TAB=(new URLSearchParams(location.search).get('tab')||'').replace('oefenen','oefen');
+if(!['oefen','vrij','uitleg'].includes(TAB))TAB='vrij';
+const tabs=[...document.querySelectorAll('nav.tabs button')];
+function zetTab(t){TAB=t;stopSpeel();TK=null;tabs.forEach(x=>x.setAttribute('aria-selected',String(x.dataset.tab===t)));render();}
+tabs.forEach((b,i)=>{b.onclick=()=>zetTab(b.dataset.tab);
+  b.onkeydown=e=>{if(e.key==='ArrowRight'||e.key==='ArrowLeft'){const n=tabs[(i+(e.key==='ArrowRight'?1:tabs.length-1))%tabs.length];n.focus();n.click();}};});
+function render(){document.body.classList.toggle('vraag-actief',TAB==='oefen'&&!!Q);$('#score').hidden=!(TAB==='oefen'&&Q);
+  ({oefen:renderOefen,vrij:()=>{TK=null;LAB.renderVrij();},uitleg:renderUitleg})[TAB]();}
+
+/* ---------- Oefenen ----------
+   Een vraag: {tag, ask, big, cap:[kop,zin], scene(fase), steps:[...], res}
+   Een stap:  {t, hint, tussen, type:'getal'|'keuze'|'teken', ...}
+     getal: velden:[{l,a,tol}], diag:[[waarde,melding,tol]], diagFn(w)→melding, paar, tip, uit
+     keuze: opts:[{t,ok,f}]
+     teken: tk:{start:[x,y],doel:[x,y]}, beeld([x,y])→scène met handle, fout([x,y])→melding, uit */
+const SUPPORT=['full','medium','none'],SUP_LABEL={full:'Met hulp',medium:'Minder hulp',none:'Zelfstandig'};
+let PROG,R=null,Q=null,NIV=null;
+/* Niveaus (optioneel, LABSTIJL.md §4a): LAB.NIVEAUS=[[sleutel,knoptekst],…] van laag naar hoog, en per onderdeel niv:[sleutels].
+   Een onderdeel zonder niv hoort bij elk niveau. LAB.uitlegNiv={sleutel:[stap-ID's]}: deze uitlegstappen beginnen pas op dat niveau.
+   De knoppen staan in de kop. Niveaus met precies dezelfde stof worden vanzelf één knop. De regel "Extra op …" komt uit de titels in het leerpad. */
+let NIVS=null;
+const opNiv=(x,n)=>!NIVS||!x.niv||[n,...(NIVS.find(y=>y.id===n)?.ook||[])].some(k=>x.niv.includes(k));
+const zichtbaar=(n=NIV)=>LAB.LEVELS.filter(l=>opNiv(l,n));
+const stapOp=(s,n)=>{if(!NIVS||!LAB.uitlegNiv)return true;const v=Object.keys(LAB.uitlegNiv).find(k=>LAB.uitlegNiv[k].includes(s.id));
+  return !v||NIVS.findIndex(x=>x.id===n)>=NIVS.findIndex(x=>x.id===v||x.ook.includes(v));};
+const walks=()=>LAB.WALKS.map(w=>({...w,s:w.s.filter(s=>stapOp(s,NIV))})).filter(w=>w.s.length);
+const nivLabel=heeft=>NIVS?Niveau.label(NIVS,NIV,heeft):'';
+function maakNiveaus(){
+  if(!LAB.NIVEAUS)return;
+  const stof=n=>LAB.LEVELS.filter(l=>!l.niv||l.niv.includes(n)).map(l=>l.id).join();
+  NIVS=[];LAB.NIVEAUS.forEach(([id,naam])=>{const v=NIVS.at(-1);if(v&&stof(v.id)===stof(id)&&!LAB.uitlegNiv?.[id]){v.ook.push(id);v.naam+='/'+naam;}else NIVS.push({id,naam,ook:[]});});
+  const laag=zichtbaar(NIVS[0].id).map(l=>l.title),klein=t=>/^[A-ZÀ-Ý][a-zà-ÿ]/.test(t)&&!/^Newton/.test(t)?t[0].toLowerCase()+t.slice(1):t;
+  NIVS.slice(1).forEach(n=>{n.extra=zichtbaar(n.id).map(l=>l.title).filter(t=>!laag.includes(t)).map(t=>klein(t.replace(/ \(plus\)$/,''))).join(', ')||undefined;});
+  NIV=Niveau.start(NIVS,lees('niveau'));
+  $('.nivwrap').hidden=NIVS.length<2;
+  $('#niv').innerHTML=NIVS.map(n=>`<button type="button" data-niv="${n.id}">${esc(n.naam)}</button>`).join('');
+  document.querySelectorAll('#niv button').forEach(b=>b.onclick=()=>{zetNiveau(b.dataset.niv);Niveau.bewaar(NIVS,NIV);stopSpeel();R=null;Q=null;WI=0;W=0;render();});
+  zetNiveau(NIV);
+}
+function zetNiveau(n){NIV=n;bewaar('niveau',n);document.querySelectorAll('#niv button').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.niv===n)));if(NIVS.length>1)Niveau.regel(NIVS,n);}
+const RL=()=>LAB.ROUND_LEN||6,MS=()=>LAB.MASTER||5;
+function renderOefen(){
+  TK=null;
+  if(R&&R.klaar)return renderResultaat();
+  if(Q)return renderVraag();
+  const L=zichtbaar(),laag=new Set(NIVS?zichtbaar(NIVS[0].id).map(l=>l.title):[]),next=L.find(l=>!PROG[l.id]?.mastered)||L.at(-1);
+  toon(LAB.startBeeld());caption(LAB.startCap||LAB.titel,'Kies een onderdeel in het leerpad.');
+  $('#left').innerHTML=`<section class="card"><h2>Leerpad</h2>
+    <p class="hand">Werk van boven naar beneden. Je begint met veel hulp. Gaat het goed, dan wordt de hulp minder. Maak je een fout, dan krijg je weer meer hulp.</p>
+    <ol class="path">${L.map(l=>{const p=PROG[l.id]||{};return `<li class="${p.mastered?'mastered':''} ${l===next?'next':''}">
+      <span class="lvnum">${p.mastered?'✓':L.indexOf(l)+1}</span>
+      <div class="lvtxt"><strong>${esc(l.title)}${laag.has(l.title)?'':nivLabel(n=>opNiv(l,n))}</strong><span class="small">${esc(l.desc)}</span><span class="ex">${esc(l.ex)}</span></div>
+      <div class="lvact"><button type="button" class="btn sec" data-start="${l.id}" aria-label="Start ${esc(l.title)}">Start</button><span class="small">${p.mastered?'beheerst':p.best?`beste: ${p.best} van ${RL()}`:'nog niet gedaan'}</span></div></li>`;}).join('')}</ol>
+    <p class="small">${LAB.leerpadNoot||''} Je voortgang blijft bewaard in deze browser.</p></section>`;
+  $('#left').querySelectorAll('[data-start]').forEach(b=>b.onclick=()=>{R={level:+b.dataset.start,i:0,goed:0,fout:0,hints:0,support:'full',streak:0,res:[]};nieuweVraag();});
+}
+function nieuweVraag(){
+  const L=LAB.LEVELS.find(l=>l.id===R.level),v=L.maak();
+  v.steps.forEach((s,i)=>s.idx=i);
+  Q={...v,steps:R.support==='none'?v.steps.filter(s=>!s.tussen):v.steps,stap:0,fout:false,inv:{},fbs:{},klaar:false,melding:'',tk:null};
+  render();
+}
+// Optionele tabel bij een vraag: {rijen:[[kop, cel, cel…], …]}; lege cel = null (toont '…').
+function vraagTabel(t){return `<table class="vtabel">${t.rijen.map(r=>`<tr><th scope="row">${esc(r[0])}</th>${r.slice(1).map(c=>`<td>${c==null?'…':esc(typeof c==='number'?nl(c):c)}</td>`).join('')}</tr>`).join('')}</table>`;}
+const fase=()=>Q.stap===0?0:Q.steps[Q.stap-1].idx+1;
+function supportDots(){const i=SUPPORT.indexOf(R.support);return `<span class="sup" title="Hoeveel hulp je krijgt">${[0,1,2].map(k=>`<i class="${k<=2-i?'on':''}"></i>`).join('')} ${SUP_LABEL[R.support]}</span>`;}
+function hint(tekst){
+  if(R.support==='none')return '';
+  if(R.support==='medium')return `<div><button class="link hintbtn" type="button" data-hint>Hint</button><p class="hand" hidden>${tekst}</p></div>`;
+  return `<p class="hand">${tekst}</p>`;
+}
+function stapHTML(s,i){
+  const done=i<Q.stap,fb=Q.fbs[i]||{c:'fb',h:''};
+  let h=`<section class="card step ${done?'done':''}"><h3><span class="num">${i+1}</span>${esc(s.t)}</h3>${done?'':hint(esc(s.hint))}`;
+  if(s.type==='keuze')h+=`<div class="choices">${s.opts.map((o,k)=>`<button type="button" class="choice ${done&&o.ok?'ok':''}" data-stap="${i}" data-k="${k}" ${done?'disabled':''}>${esc(o.t)}</button>`).join('')}</div>`;
+  else if(s.type==='teken')h+=`<div class="actions"><button type="button" class="btn" data-tc="${i}" ${done?'disabled':''}>Controleer</button><button type="button" class="btn sec" data-tv="${i}" ${done?'disabled':''}>Doe voor</button></div>`;
+  else h+=`<form data-f="${i}" novalidate><div class="velden">${s.velden.map((v,k)=>`<label class="veld"><span>${esc(v.l)}</span><input id="in${i}_${k}" ${v.tekst?'':'inputmode="decimal"'} autocomplete="off" spellcheck="false" value="${esc(Q.inv[i]?.[k]??'')}" ${done?'disabled':''}>${v.e?`<span class="eenh">${esc(v.e)}</span>`:''}</label>`).join('')}</div>
+      ${s.knoppen&&!done?`<div class="actions toetsen">${s.knoppen.map(t=>`<button type="button" class="chipbtn" data-ins="${esc(t)}" data-stapk="${i}">${esc(t)}</button>`).join('')}</div>`:''}
+      <div class="actions"><button class="btn" ${done?'disabled':''}>Controleer</button><button type="button" class="btn sec" data-voor="${i}" ${done?'disabled':''}>Doe voor</button></div></form>`;
+  h+=`<div class="${fb.c}" id="fb${i}" aria-live="polite">${fb.h}</div>`;
+  if(Q.klaar&&i===Q.steps.length-1)h+=`<div id="nextwrap">${Q.melding}<div class="actions" style="margin-top:10px"><button class="btn" id="verder">${R.i===RL()-1?'Bekijk je resultaat':'Volgende vraag →'}</button></div></div>`;
+  return h+'</section>';
+}
+// Een veld met eigen controle (v.check) leest de tekst zelf; anders verwachten we een getal.
+const pastVeld=(v,inv,w)=>v.check?v.check(inv):(w!=null&&Math.abs(w-v.a)<=(v.tol??0.005));
+function beeldVraag(){
+  const s=Q.steps[Q.stap];
+  if(s&&s.type==='teken'&&!Q.klaar){if(!Q.tk)Q.tk=s.tk.start.slice();TK={get:()=>Q.tk,zet:(k,x,y)=>{Q.tk=[x,y];toon(s.beeld(Q.tk));},stap:s.tk.stap||1};toon(s.beeld(Q.tk));}
+  else{TK=null;toon(Q.scene(fase()));}
+}
+let laatsteVeld=null;
+function renderVraag(focus){
+  const L=LAB.LEVELS.find(l=>l.id===R.level);
+  $('#left').innerHTML=`<div class="qhead"><span>${(zichtbaar().indexOf(L)+1)||LAB.LEVELS.indexOf(L)+1}. ${esc(L.title)} · vraag ${R.i+1} van ${RL()}</span><span class="tag">${esc(Q.tag)}</span>${supportDots()}<span class="grow"></span><button type="button" class="link" id="stop">Stoppen</button></div>
+    <div class="prompt"><div class="ask">${esc(Q.ask)}</div><div class="big">${esc(Q.big)}</div>${Q.tabel?vraagTabel(Q.tabel):''}</div>${Q.steps.map((s,i)=>i<=Q.stap?stapHTML(s,i):'').join('')}`;
+  beeldVraag();caption(esc(Q.cap[0]),esc(Q.cap[1]));
+  $('#score').textContent=R.i||Q.klaar?`${R.goed} van ${R.i+(Q.klaar?1:0)} foutloos`:'';
+  $('#stop').onclick=()=>{R=null;Q=null;TK=null;render();};
+  $('#left').querySelectorAll('[data-hint]').forEach(b=>b.onclick=()=>{b.nextElementSibling.hidden=false;b.remove();R.hints++;});
+  $('#left').querySelectorAll('input').forEach(el=>el.addEventListener('focus',()=>laatsteVeld=el));
+  $('#left').querySelectorAll('[data-ins]').forEach(b=>b.onclick=()=>{const i=b.dataset.stapk,el=(laatsteVeld&&laatsteVeld.id.startsWith('in'+i+'_'))?laatsteVeld:$(`#in${i}_0`);
+    const p=el.selectionStart??el.value.length;el.value=el.value.slice(0,p)+b.dataset.ins+el.value.slice(el.selectionEnd??p);el.focus();el.setSelectionRange(p+b.dataset.ins.length,p+b.dataset.ins.length);});
+  $('#left').querySelectorAll('.choice').forEach(b=>b.onclick=()=>{
+    const i=+b.dataset.stap,o=Q.steps[i].opts[+b.dataset.k];
+    if(o.ok){Q.fbs[i]={c:'fb good',h:`<b>Goed!</b> ${esc(Q.steps[i].uit||o.t)}`};verder(i);}
+    else{b.classList.add('no');b.disabled=true;Q.fout=true;const fb=$('#fb'+i);fb.className='fb bad';fb.innerHTML=`<b>Niet goed.</b> ${esc(o.f||'')} Kies opnieuw.`;}
+  });
+  $('#left').querySelectorAll('form[data-f]').forEach(f=>f.addEventListener('submit',e=>{e.preventDefault();
+    const i=+f.dataset.f,s=Q.steps[i],fb=$('#fb'+i),inv=s.velden.map((_,k)=>$(`#in${i}_${k}`).value),w=inv.map(getal);
+    Q.inv[i]=inv;
+    if(s.velden.some((v,k)=>v.check?!inv[k].trim():w[k]==null)){fb.className='fb hint';fb.textContent=s.velden.some(v=>v.check)?'Vul overal iets in.':(s.velden.length>1?'Vul overal een getal in.':'Vul een getal in.');return;}
+    let mis;
+    if(s.paar){const a=s.velden.map(v=>v.a).sort((x,y)=>x-y),b=w.slice().sort((x,y)=>x-y);mis=a.every((x,k)=>Math.abs(b[k]-x)<=(s.velden[k].tol??0.005))?-1:0;}
+    else mis=s.velden.findIndex((v,k)=>!pastVeld(v,inv[k],w[k]));
+    if(mis<0){Q.fbs[i]={c:'fb good',h:`<b>Goed!</b> ${esc(s.uit)}`};verder(i);return;}
+    Q.fout=true;
+    const d=(s.diagFn&&s.diagFn(w,inv))||(s.velden.length===1&&w[0]!=null&&((s.diag||[]).find(x=>Math.abs(w[0]-x[0])<=(x[2]??0.005))||[])[1]);
+    fb.className='fb bad';fb.innerHTML=`<b>Niet goed.</b> ${esc(d||((s.velden.length>1&&!s.paar?`Kijk nog eens naar: ${s.velden[mis].l}. `:'')+(s.tip||s.hint||'')))} Probeer het nog eens.`;
+    $(`#in${i}_${mis}`).focus();
+  }));
+  $('#left').querySelectorAll('[data-voor]').forEach(b=>b.onclick=()=>{const i=+b.dataset.voor,s=Q.steps[i];
+    Q.fout=true;Q.inv[i]=s.velden.map(v=>v.toon??nl(v.a));Q.fbs[i]={c:'fb info',h:`<b>Zo doe je het.</b> ${esc(s.uit)}`};verder(i);});
+  $('#left').querySelectorAll('[data-tc]').forEach(b=>b.onclick=()=>{const i=+b.dataset.tc,s=Q.steps[i],fb=$('#fb'+i);
+    if(Math.abs(Q.tk[0]-s.tk.doel[0])<1e-9&&Math.abs(Q.tk[1]-s.tk.doel[1])<1e-9){Q.fbs[i]={c:'fb good',h:`<b>Goed!</b> ${esc(s.uit)}`};verder(i);return;}
+    Q.fout=true;fb.className='fb bad';fb.innerHTML=`<b>Niet goed.</b> ${esc(s.fout(Q.tk))} Probeer het nog eens.`;});
+  $('#left').querySelectorAll('[data-tv]').forEach(b=>b.onclick=()=>{const i=+b.dataset.tv,s=Q.steps[i];
+    Q.fout=true;Q.tk=s.tk.doel.slice();Q.fbs[i]={c:'fb info',h:`<b>Zo doe je het.</b> ${esc(s.uit)}`};verder(i);});
+  if($('#verder')){$('#verder').onclick=()=>{R.i++;if(R.i>=RL()){R.klaar=true;Q=null;TK=null;bewaarRonde();render();}else nieuweVraag();};}
+  if(focus){const el=Q.klaar?$('#verder'):$('#left').querySelector('section.step:not(.done) input, section.step:not(.done) .choice, section.step:not(.done) [data-tc]');el?.focus();}
+}
+function verder(i){
+  Q.stap=i+1;
+  if(Q.stap>=Q.steps.length){Q.klaar=true;const schoon=!Q.fout;R.res.push({ok:schoon,t:Q.res});schoon?R.goed++:R.fout++;Q.melding=adapt(schoon);}
+  renderVraag(true);
+}
+function adapt(schoon){
+  const i=SUPPORT.indexOf(R.support);
+  if(schoon){R.streak++;const nodig=R.support==='full'?2:3;if(i<2&&R.streak>=nodig){R.support=SUPPORT[i+1];R.streak=0;return `<div class="fb good">Goed bezig! Bij de volgende vraag krijg je minder hulp: <b>${SUP_LABEL[R.support]}</b>.</div>`;}}
+  else{R.streak=0;if(i>0){R.support=SUPPORT[i-1];return `<div class="fb info">Bij de volgende vraag krijg je weer meer hulp: <b>${SUP_LABEL[R.support]}</b>.</div>`;}}
+  return '';
+}
+function bewaarRonde(){const p=PROG[R.level]||{};p.best=Math.max(p.best||0,R.goed);if(R.goed>=MS())p.mastered=true;PROG[R.level]=p;bewaar('voortgang',PROG);}
+function renderResultaat(){
+  $('#score').textContent='';
+  toon(LAB.startBeeld());caption('Klaar met deze ronde','Bekijk links je resultaat.');
+  $('#left').innerHTML=`<section class="card"><h2>Resultaat</h2>
+    <div class="sumgrid"><div><b>${R.goed}</b>goed</div><div><b>${R.fout}</b>met een fout</div><div><b>${R.hints}</b>hints</div></div>
+    ${R.goed>=MS()?`<div class="fb good"><b>Onderdeel beheerst.</b> Ga verder met het volgende onderdeel.</div>`:`<div class="fb bad"><b>Nog niet gehaald:</b> je hebt ${MS()} van de ${RL()} vragen foutloos nodig. Oefen dit onderdeel nog een keer.</div>`}
+    <ul class="reslist">${R.res.map(r=>`<li><span class="mk ${r.ok?'ok':'no'}">${r.ok?'✓':'✗'}</span>${esc(r.t)}</li>`).join('')}</ul>
+    <div class="actions"><button class="btn" id="terug">Naar het leerpad</button></div></section>`;
+  $('#terug').onclick=()=>{R=null;render();};
+}
+
+/* ---------- Vrij proberen: hulpjes voor het lab ---------- */
+function schuif(k,naam,min,max,stap,w){return `<label class="schuif"><b>${naam}</b><input type="range" id="s_${k}" min="${min}" max="${max}" step="${stap}" value="${w}" aria-label="${esc(naam)}"><output id="o_${k}">${nl(w)}</output></label>`;}
+function vrijKop(info,zin){return `<div class="kop"><h2>Vrij proberen</h2><details class="info"><summary aria-label="Hoe werkt het?"><span aria-hidden="true">?</span></summary><div>${info}</div></details></div>
+    <p>Hier zijn geen opgaven en geen score. ${zin}</p>`;}
+
+/* ---------- Uitleg: stap voor stap ---------- */
+let WI=0,W=0,speel=null;
+function stopSpeel(){if(speel){clearTimeout(speel);speel=null;}}
+/* Hulpknoppen onder een stap (gedeeld/uitleghulp.js): alleen in labs met LAB.HULP en een `id` per stap. */
+const HULP_AAN=()=>!!(LAB.HULP&&window.UitlegHulp);
+function gaNaarStap(id){const w=LAB.WALKS.flatMap(x=>x.s).find(y=>y.id===id);if(w&&!stapOp(w,NIV))zetNiveau(NIVS.find(n=>stapOp(w,n.id)).id);
+  walks().forEach((x,i)=>x.s.forEach((y,j)=>{if(y.id===id){stopSpeel();WI=i;W=j;renderUitleg();}}));}
+function renderUitleg(){
+  TK=null;
+  const WALKS=walks(),wk=WALKS[WI],w=wk.s[W];
+  toon(w.sc());caption(`${wk.n}: ${w.t}`,'Het beeld loopt mee met de stappen.');
+  $('#left').innerHTML=`<section class="card walk"><h2>Stap voor stap</h2>
+    <div class="wex" role="group" aria-label="Kies een onderwerp">${WALKS.map((x,i)=>`<button type="button" class="chipbtn" data-wi="${i}" aria-pressed="${i===WI}">${x.n}</button>`).join('')}</div>
+    <div class="wprog">Stap ${W+1} van ${wk.s.length}<span class="wdots">${wk.s.map((_,i)=>`<button type="button" aria-label="Stap ${i+1}" class="${i<W?'done':''} ${i===W?'on':''}" data-w="${i}"></button>`).join('')}</span></div>
+    <div class="wstep" aria-live="polite"><h3>${W+1}. ${w.t}${nivLabel(n=>stapOp(w,n))}</h3><p>${w.p}</p></div>
+    ${HULP_AAN()?UitlegHulp.html(w.id,LAB.HULP,{titel:w.t,laatste:WI===WALKS.length-1&&W===wk.s.length-1}):''}
+    <div class="actions"><button type="button" class="btn sec" id="wvor" ${W===0?'disabled':''}>← Vorige</button><button type="button" class="btn" id="wvol" ${W===wk.s.length-1?'disabled':''}>Volgende →</button><button type="button" class="btn sec" id="wspeel">${speel?'Pauzeren':'▶ Speel alles af'}</button></div></section>
+    <section class="card uitleg"><div class="kop"><h2>Dit leer je</h2>
+      <details class="info"><summary aria-label="${esc(LAB.uitlegInfo[0])}"><span aria-hidden="true">?</span></summary><div><p>${LAB.uitlegInfo[1]}</p></div></details></div>
+      <ul class="doelen">${LAB.doelen.map(d=>`<li>${d}</li>`).join('')}</ul></section>
+    <section class="card uitleg"><h2>Op een rij</h2>${LAB.opRij}</section>`;
+  const ga=i=>{stopSpeel();W=i;renderUitleg();};
+  $('#wvor').onclick=()=>ga(W-1);$('#wvol').onclick=()=>ga(W+1);
+  $('#left').querySelectorAll('[data-w]').forEach(b=>b.onclick=()=>ga(+b.dataset.w));
+  $('#left').querySelectorAll('[data-wi]').forEach(b=>b.onclick=()=>{stopSpeel();WI=+b.dataset.wi;W=0;renderUitleg();});
+  $('#wspeel').onclick=()=>{
+    if(speel){stopSpeel();renderUitleg();$('#wspeel').focus();return;}
+    if(W===wk.s.length-1)W=0;
+    const door=()=>{speel=setTimeout(()=>{if(W<walks()[WI].s.length-1){W++;door();renderUitleg();}else{speel=null;renderUitleg();}},5000);};
+    door();renderUitleg();$('#wspeel').focus();};
+  if(HULP_AAN())UitlegHulp.koppel({gaNaar:gaNaarStap});
+}
+document.addEventListener('keydown',e=>{if(TAB!=='uitleg'||e.target.closest('input,select,textarea,nav.tabs'))return;
+  if(e.key==='ArrowRight'&&W<walks()[WI].s.length-1){$('#wvol').click();$('#wvol').focus();}
+  if(e.key==='ArrowLeft'&&W>0){$('#wvor').click();$('#wvor').focus();}});
+
+function start(){PROG=lees('voortgang',{});
+  maakNiveaus();
+  const hervat=HULP_AAN()?UitlegHulp.hervat():null;
+  zetTab(hervat?'uitleg':TAB);if(hervat)gaNaarStap(hervat);}
+/* ---------- Differentiaalvergelijkingen ---------- */
+/* Differentiaalvergelijkingen — hulpteksten bij de uitlegstappen (regels in LABSTIJL.md §7a), met een animatie bij elke tekst.
+   Sleutel = de vaste stap-ID uit WALKS in lab.js. Getest in bronnen/wiskundelab/tests/differentiaalvergelijkingen.test.mjs */
+const DVANIM=(()=>{
+  const {maak,zet,T,L,R,C,V,lijnpad,punt,pijl,mens,rij,nl,klem,VAK,INKT,BRUIN}=globalThis.WisBeeld,{stelsel}=globalThis.WisRooster;
+  const uit={},ROOD='#c2410c',GROEN='#17703f',GRIJS='#8a94a6',BLAUW='#9cc7ee';
+  const groep=(o,t)=>!(o>.01)?'':`<g opacity="${klem(o).toFixed(2)}">${t}</g>`;
+  const kopje=(x,y,k='#8a5a2b')=>V([[x-30,y-44],[x+30,y-44],[x+22,y],[x-22,y]],{k:0,d:3})+V([[x-28,y-38],[x+28,y-38],[x+24,y-14],[x-24,y-14]],{k,r:false})+`<path d="M${x+28} ${y-36}q22 4 -3 24" fill="none" stroke="${INKT}" stroke-width="3"/>`;
+  const thermo=(x,y,h,deel,t)=>R(x-7,y-h,14,h,{k:'#fff',d:2})+R(x-5,y-h*klem(deel),10,h*klem(deel),{k:ROOD,r:false})+C(x,y+6,12,{k:ROOD})+T(x,y+38,t,{m:16,k:ROOD});
+  const kraan=(x,y)=>R(x-34,y-16,44,12,{k:'#c9d1dc',d:2})+R(x-2,y-10,12,16,{k:'#c9d1dc',d:2});
+
+  /* Een maatbeker onder een kraan: je weet de snelheid en het begin. */
+  uit.bad=t=>4+2*t;
+  zet('dv-kraan',maak({naam:'Water in een bak stijgt met vaste snelheid; begin en snelheid geven de hoogte',hoog:200,scenes:[
+    ['Een bak onder een kraan. Je weet niet hoe hoog het water straks staat. Je weet wel hoe snel het stijgt: 2 cm per minuut.',{t:0}],['Je weet ook het begin: 4 cm. Na 1 minuut is dat 6 cm.',{t:1}],['Na 3 minuten is het 10 cm. Uit de snelheid en het begin vind je de hele grafiek.',{t:3}]],
+  teken:(s,i)=>{const h=uit.bad(s.t)*12;return kraan(94,34)+R(88,40,10,150-h+4,{k:BLAUW,r:false})+R(40,190-h,110,h,{k:BLAUW,r:false})+lijnpad([[40,50],[40,190],[150,190],[150,50]],{d:4})+rij(6,q=>L(40,190-q*24,50,190-q*24,{d:1.5}))+T(255,70,'snelheid: 2 cm/min',{m:16,k:ROOD})+T(255,108,i===0?'begin: 4 cm':`na ${[0,1,3][i]} min`,{m:16})+T(255,146,`hoogte ${[4,6,10][i]} cm`,{m:19,k:VAK});}}));
+
+  /* Een balans: links y′, rechts de regel. */
+  zet('dv-balans',maak({naam:'Een balans met links y′ en rechts de ingevulde regel',hoog:200,scenes:[
+    ['De regel is y′ = 2y/x. Probeer y = 4x². Links op de balans: y′ = 8x.',{a:1,k:.5}],['Rechts vul je y in: 2 · 4x² : x = 8x. De balans is recht. Deze functie klopt.',{a:1,b:1,k:0}],['Probeer y = 4x. Links: 4. Rechts: 2 · 4x : x = 8. De balans zakt scheef. Deze functie klopt niet.',{a:1,b:1,k:-.7}]],
+  teken:(s,i)=>{const d=26*s.k,b=s.b||0,schaal=(x,y,t,k)=>L(x,y,x-34,y+44,{d:1.5})+L(x,y,x+34,y+44,{d:1.5})+`<path d="M${x-44} ${(y+44).toFixed(1)}h88q-10 22 -44 22t-44 -22z" fill="#e7ebf2" stroke="${INKT}" stroke-width="2"/>`+(t?R(x-32,y+10,64,34,{k:'#fff',d:2,r:k})+T(x,y+33,t,{m:19,k}):'');return L(180,40,180,180,{d:5})+L(130,182,230,182,{d:5})+L(80,46+d,280,46-d,{d:5})+C(180,46,6,{k:2})+schaal(80,46+d,i===2?'4':'8x',VAK)+schaal(280,46-d,b>.4?(i===2?'8':'8x'):'',ROOD)+T(80,170,'y′',{m:18,k:VAK})+T(280,170,'2y/x',{m:18,k:ROOD});}}));
+
+  /* Blaadjes in een rivier: waar je begint, bepaalt welke stroomlijn je volgt. */
+  uit.stroom=(b,x)=>b+18*Math.sin(x/62)*(1+(b-100)/160);
+  zet('dv-rivier',maak({naam:'Blaadjes in een rivier volgen elk hun eigen stroomlijn',hoog:212,scenes:[
+    ['Een rivier met stroming. Overal ligt vast welke kant het water op gaat.',{x:0}],['Leg een blaadje in het water. Het volgt één lijn. Waar je het neerlegt, bepaalt welke.',{x:0,a:1}],['Drie blaadjes met drie beginplekken volgen drie lijnen. De stroming is voor allemaal dezelfde.',{x:300,a:1,b:1}]],
+  teken:s=>{const f=uit.stroom,lijn=(b,o)=>lijnpad(rij2(b),o),rij2=b=>Array.from({length:37},(_,i)=>[i*10,f(b,i*10)]),blad=(b,x)=>`<ellipse cx="${(24+x).toFixed(1)}" cy="${f(b,24+x).toFixed(1)}" rx="13" ry="6" fill="#5aa469" stroke="${INKT}" stroke-width="2"/>`;return V([...rij2(24),...rij2(176).reverse()],{k:'#d9ebfa',r:false})+lijn(24,{k:BRUIN,d:4})+lijn(176,{k:BRUIN,d:4})+[44,63,82,101,120,139,158].map(b=>lijn(b,{k:'#8fb9dc',d:1.6,s:1})).join('')+groep(s.b,lijn(63,{k:VAK,d:3})+blad(63,s.x)+lijn(139,{k:VAK,d:3})+blad(139,s.x))+groep(s.a,lijn(101,{k:VAK,d:3})+blad(101,s.x));}}));
+
+  /* Streepjes tekenen met y′ = x/2, en een grafiek die ze volgt. */
+  uit.veld=x=>x/2;
+  zet('dv-veld',maak({naam:'Streepjes met de helling x gedeeld door 2 vormen een veld en een grafiek volgt ze',hoog:206,scenes:[
+    ['De regel is y′ = x/2. Neem het punt met x = 2. De helling is daar 1: teken een streepje schuin omhoog.',{n:0,p:1}],['Doe dat op veel plekken. Bij x = 0 liggen de streepjes plat, bij x = −2 gaan ze omlaag.',{n:1,p:1}],['Begin ergens en ga steeds met de streepjes mee. Dan krijg je een oplossing.',{n:1,p:1,g:1}]],
+  teken:s=>{const S=stelsel({x:[-3,3],y:[-1,4],h:176,b:14}),st=(x,y,k,d)=>{const m=uit.veld(x)*(S.Y(0)-S.Y(1))/(S.X(1)-S.X(0)),c=11/Math.hypot(1,m);return L(S.X(x)-c,S.Y(y)+c*m,S.X(x)+c,S.Y(y)-c*m,{k,d});};let o='';for(let x=-3;x<=3;x+=.75)for(let y=-.75;y<=4;y+=.75)o+=st(x,y,'#5b6b86',2.2);return S.raster({xs:[-2,2],ys:[1,3]})+groep(s.n,o)+(s.g>.01?S.graf(x=>x*x/4+.5,{k:VAK,d:4},-3,-3+6*s.g):'')+groep(s.p,st(2,1.5,ROOD,5)+C(...S.P(2,1.5),3.5,{k:0}));}}));
+
+  /* Een knikker in een kom en op een bult. */
+  zet('dv-knikker',maak({naam:'Een knikker in een kom rolt terug en een knikker op een bult rolt weg',hoog:180,scenes:[
+    ['Twee knikkers liggen stil: een in een kom en een op een bult. Allebei zijn ze in evenwicht.',{a:0,b:0}],['Geef ze een klein tikje opzij.',{a:.45,b:.3}],['De knikker in de kom rolt terug: stabiel. De knikker op de bult rolt weg: instabiel.',{a:0,b:.86}]],
+  teken:(s,i)=>{const kom=u=>[92+70*u,148-52*u*u],bult=u=>[268+76*u,62+88*u*u],p=(f)=>Array.from({length:25},(_,j)=>f(-1+j/12));const [ax,ay]=kom(s.a),[bx,by]=bult(s.b);return lijnpad(p(kom),{d:5})+lijnpad(p(bult),{d:5})+C(ax,ay-13,11,{k:1})+C(bx+(s.b>.05?6:0),by-13,11,{k:3})+T(92,174,i===2?'stabiel':'kom',{m:17,k:GROEN})+T(268,174,i===2?'instabiel':'bult',{m:17,k:ROOD});}}));
+
+  /* Bacteriën: in gelijke tijden steeds twee keer zoveel. */
+  uit.cel=n=>2**n;
+  zet('dv-cellen',maak({naam:'Bacteriën delen zich: in gelijke tijden steeds twee keer zoveel',hoog:190,scenes:[
+    ['Eén bacterie. Na 20 minuten deelt hij zich.',{n:0}],['Na 20 minuten zijn er 2, na 40 minuten 4. Hoe meer er zijn, hoe meer er per minuut bij komen.',{n:2}],['Na 60 minuten 8 en na 80 minuten 16. In gelijke tijden verdubbelt het steeds. Dat hoort bij y′ = ky.',{n:4}]],
+  teken:(s,i)=>{const m=uit.cel(Math.round(s.n));return rij(m,q=>{const x=48+(q%8)*38,y=52+Math.floor(q/8)*46;return `<ellipse cx="${x}" cy="${y}" rx="15" ry="10" fill="#8fd0a0" stroke="${INKT}" stroke-width="2"/><circle cx="${x}" cy="${y}" r="3.5" fill="${GROEN}"/>`;})+T(180,150,`${Math.round(s.n)*20} minuten`,{m:17,k:BRUIN})+T(180,178,`${m} ${m===1?'bacterie':'bacteriën'}`,{m:20,k:VAK});}}));
+
+  /* Het verschil met de kamer halveert steeds. */
+  uit.kop=[64,32,16,8];
+  zet('dv-kopje',maak({naam:'Een kop thee koelt af; het verschil met de kamer wordt steeds de helft',hoog:206,scenes:[
+    ['Thee van 84 °C in een kamer van 20 °C. Het verschil is 64 graden. De thee koelt snel af.',{v:64}],['Na een poosje is het verschil nog de helft: 32 graden. Nu gaat het afkoelen ook half zo snel.',{v:32}],['Weer even lang later: 16 graden verschil. Dan 8, dan 4.',{v:16}],['De thee komt steeds dichter bij 20 °C. Dat is de grens M. Het verschil in het begin is C.',{v:1}]],
+  teken:s=>{const y=t=>176-t*1.5,X=250;return kopje(90,150)+(s.v>10?rij(3,q=>`<path d="M${76+q*15} 96q-8 -10 0 -20t0 -20" fill="none" stroke="${GRIJS}" stroke-width="2.5" opacity="${klem(s.v/64).toFixed(2)}"/>`):'')+R(X-9,y(90),18,y(0)-y(90),{k:'#fff',d:2})+R(X-7,y(20+s.v),14,y(0)-y(20+s.v),{k:ROOD,r:false})+C(X,y(0)+8,14,{k:ROOD})+L(X-60,y(20),X+90,y(20),{s:1,k:VAK,d:2.5})+T(X+62,y(20)+20,'kamer 20°',{m:15,k:VAK})+(s.v>6?pijl(X+26,y(20)-2,X+26,y(20+s.v),{k:BRUIN})+T(X+66,y(20+s.v/2)+5,`${Math.round(s.v)}°`,{m:18,k:BRUIN}):'');}}));
+
+  /* Een lekkende emmer: het lek wordt sterker als er meer in zit. */
+  uit.emmer={in:6,k:.2,h:[5,15,30]};
+  zet('dv-emmer',maak({naam:'Een emmer met een kraan en een lek; erbij en eraf worden gelijk',hoog:206,scenes:[
+    ['Een emmer met een lek. Er komt elke minuut 6 liter bij. Er zit nog 5 liter in, dus het lekt weinig: 1 liter per minuut.',{h:5}],['Bij 15 liter lekt er 3 liter per minuut weg. Er komt nog steeds meer bij dan eraf gaat.',{h:15}],['Bij 30 liter lekt er 6 liter weg. Erbij en eraf zijn gelijk. Het water blijft even hoog: evenwicht.',{h:30}]],
+  teken:s=>{const h=s.h*3.6,af=s.h*uit.emmer.k;return kraan(94,26)+R(89,32,10,140-h+6,{k:BLAUW,r:false})+V([[44+(1-h/120)*0,178-h],[146,178-h],[146,178],[44,178]],{k:BLAUW,r:false})+lijnpad([[44,50],[44,178],[146,178],[146,50]],{d:4})+pijl(146,168,146+20+af*9,168,{k:ROOD})+T(260,66,'erbij: 6',{m:19,k:VAK})+T(260,100,`eraf: ${nl(af,0)}`,{m:19,k:ROOD})+T(260,134,`samen: ${af>5.9?'0':'+'+nl(6-af,0)}`,{m:19})+T(95,200,`${nl(s.h,0)} liter`,{m:16});}}));
+
+  /* Stappen met de ogen dicht. */
+  uit.loop=[[0,1],[1,1.5],[2,2.5],[3,4]];
+  zet('dv-stappen',maak({naam:'Iemand zet steeds een stap in de richting van een pijl en kijkt dan opnieuw',hoog:212,scenes:[
+    ['De regel is y′ = ½(x + 1). Kijk naar de pijl waar je staat: de helling is ½. Loop met de ogen dicht 1 stap opzij en ½ omhoog.',{n:1}],['Doe je ogen open. Hier is de helling 1. Weer een stap: 1 opzij en 1 omhoog.',{n:2}],['Kijk opnieuw: nu is de helling 1½. Zo loop je ongeveer met de echte weg mee. Je blijft er steeds net onder.',{n:3}]],
+  teken:s=>{const S=stelsel({x:[0,4],y:[0,5],h:176,b:14}),i=Math.min(2,Math.floor(s.n)),r=s.n-i,P=uit.loop,p=[P[i][0]+(P[i+1][0]-P[i][0])*r,P[i][1]+(P[i+1][1]-P[i][1])*r],q=[...P.slice(0,i+1),p].map(z=>S.P(...z));return S.raster({xs:[1,2,3],ys:[1,3]})+S.graf(x=>1+x/2+x*x/4,{k:VAK,d:4},0,3)+lijnpad(q,{k:ROOD,d:4,s:1})+q.map(z=>C(...z,4,{k:2})).join('')+mens(q.at(-1)[0],q.at(-1)[1]-2,3);}}));
+
+  /* y′ = y van 0 tot 2 met 1, 2, 4 en 8 stappen. */
+  uit.eind=n=>(1+2/n)**n;
+  zet('dv-kleiner',maak({naam:'Met meer en kleinere stappen komt de benadering dichter bij de echte grafiek',hoog:210,scenes:[1,2,4,8].map((n,i)=>[[`De regel is y′ = y, van x = 0 tot x = 2. Met 1 grote stap kom je op 3 uit. Het echte antwoord is 7,39.`,'Met 2 stappen kom je op 4.','Met 4 stappen kom je op 5,06.','Met 8 stappen kom je op 5,96. Hoe kleiner de stap, hoe dichter je bij de echte grafiek blijft.'][i],{i}]),
+  teken:(s,i)=>{const S=stelsel({x:[0,2.2],y:[0,8],h:176,b:14}),n=[1,2,4,8][i],p=Array.from({length:n+1},(_,j)=>S.P(2*j/n,(1+2/n)**j));return S.raster({xs:[1,2],ys:[2,4,6]})+S.graf(Math.exp,{k:VAK,d:4},0,2)+lijnpad(p,{k:ROOD,d:3.5})+p.map(z=>C(...z,3.5,{k:2})).join('')+T(120,40,`${n} ${n===1?'stap':'stappen'}`,{m:19,k:ROOD});}}));
+
+  /* Kaartjes sorteren: y naar links, x naar rechts. */
+  zet('dv-kaartjes',maak({naam:'Kaartjes met y gaan naar links en kaartjes met x gaan naar rechts',hoog:176,scenes:[
+    ['Dit is dy/dx = x · y². De kaartjes staan door elkaar.',{a:0,b:0}],['De y² gaat naar links. Rechts stond hij keer, dus links komt hij onder de streep.',{a:1,b:0}],['De dx gaat naar rechts. Links stond hij onder de streep, dus rechts wordt het keer.',{a:1,b:1}],['Nu staat links alleen y en rechts alleen x. Je mag beide kanten integreren.',{a:1,b:1,c:1}]],
+  teken:s=>{const k=(x,y,t,kl,o=1)=>`<g opacity="${o}">`+R(x-26,y-18,52,36,{k:'#fff',d:2.5,r:kl})+T(x,y+7,t,{m:20,k:kl})+'</g>',m=(p,q,u)=>p+(q-p)*u,bg=(p,u)=>p-34*4*u*(1-u);return L(66,88,134,88,{d:3})+T(156,96,'=',{m:26})+k(100,56,'dy',VAK)+k(m(100,286,s.b),bg(m(120,88,s.b),s.b),'dx',ROOD)+k(222,88,'x',ROOD)+k(m(286,100,s.a),bg(m(88,120,s.a),s.a),'y²',VAK)+groep(s.c,T(52,102,'∫',{m:36,k:VAK})+T(183,102,'∫',{m:36,k:ROOD})+T(100,166,'alleen y',{m:16,k:VAK})+T(254,166,'alleen x',{m:16,k:ROOD}));}}));
+
+  /* K rekt de grafiek uit. */
+  uit.K=[1,2,4];
+  zet('dv-uitrekken',maak({naam:'Een grafiek wordt twee en vier keer zo hoog als K verandert',hoog:212,scenes:[
+    ['Dit is y = K · e^(½x²) met K = 1. In het midden is de hoogte 1.',{k:1}],['Maak K twee keer zo groot. Elke hoogte wordt twee keer zo groot.',{k:2}],['Met K = 4 begin je op hoogte 4. De beginwaarde bij x = 0 is dus precies K.',{k:4}]],
+  teken:s=>{const S=stelsel({x:[-2,2],y:[0,8],h:176,b:14}),f=x=>Math.exp(x*x/2);return S.raster({xs:[-1,1],ys:[2,4,6]})+uit.K.map(q=>q<=s.k+.01?S.graf(x=>q*f(x),{k:'#b9c7ea',d:3}):'').join('')+S.graf(x=>s.k*f(x),{k:VAK,d:4.5})+C(...S.P(0,s.k),6,{k:2})+T(S.X(0)+8,46,`K = ${nl(s.k,0)}`,{m:18,k:ROOD,a:'start'});}}));
+
+  /* Een eiland met 40 plekken voor nesten. */
+  uit.nest=[2,8,20,32,38];
+  zet('dv-nesten',maak({naam:'Een eiland met veertig plekken raakt vol met nesten',hoog:206,scenes:[
+    ['Een eiland heeft plaats voor 40 nesten. Er zijn er nog maar 2. Bijna overal is plek.',{n:2}],['Meer vogels geven meer jongen. Het gaat steeds sneller: 8 nesten.',{n:8}],['Bij 20 nesten, precies de helft, komen er de meeste nesten bij.',{n:20}],['Daarna is er weinig plek over. De groei zakt in: 32, 38, en langzaam naar 40.',{n:38}]],
+  teken:s=>`<ellipse cx="180" cy="96" rx="172" ry="88" fill="#dcedc8" stroke="${BRUIN}" stroke-width="3"/>`+rij(40,q=>{const j=(q*17)%40,x=54+(j%10)*28,y=54+Math.floor(j/10)*28,v=q<Math.round(s.n);return v?`<ellipse cx="${x}" cy="${y+3}" rx="11" ry="7" fill="${BRUIN}"/><circle cx="${x}" cy="${y-3}" r="6.5" fill="#f4b03c" stroke="${INKT}" stroke-width="1.5"/>`:C(x,y,3,{k:'#fff',d:1.2});})+T(180,204,`${Math.round(s.n)} van de 40`,{m:17,k:VAK})}));
+
+  /* De groei van een rechthoek met zijden μ en y. */
+  zet('dv-rechthoek',maak({naam:'Een rechthoek met zijden μ en y groeit met twee stroken',hoog:206,scenes:[
+    ['Een rechthoek met zijden μ en y. De oppervlakte is μ · y.',{a:0,b:0}],['Laat y een beetje groeien. Er komt een strook bij: μ keer de groei van y.',{a:1,b:0}],['Laat ook μ groeien. Er komt nog een strook bij: y keer de groei van μ.',{a:1,b:1}],['Samen zijn die twee stroken de groei van μ · y. Je kiest μ zo, dat de linkerkant precies deze twee stroken is.',{a:1,b:1,c:1}]],
+  teken:s=>{const x=50,y=36,w=150,h=106,a=26*s.a,b=30*s.b;return R(x,y,w,h,{k:1,d:2.5})+(s.a>.01?R(x,y+h,w,a,{k:2,d:2.5}):'')+(s.b>.01?R(x+w,y,b,h,{k:3,d:2.5}):'')+T(x+w/2,y+h/2+7,'μ · y',{m:22})+T(x+w/2,y-10,'μ',{m:19})+T(x-18,y+h/2+6,'y',{m:19})+groep(s.a,T(x+w/2,y+h+48,'μ · y′',{m:18,k:BRUIN}))+groep(s.b,T(x+w+62,y+h/2+6,'μ′ · y',{m:18,k:'#a8326f'}))+groep(s.c,T(292,170,'samen',{m:16})+T(292,194,'(μ · y)′',{m:20,k:VAK}));}}));
+
+  /* Twee oplossingen lopen naar elkaar toe. */
+  uit.naar=(c,x)=>3+c*Math.exp(-x);
+  zet('dv-samen',maak({naam:'Oplossingen van y′ + y = 3 komen steeds dichter bij de lijn y = 3',hoog:212,scenes:[
+    ['Bij y′ + y = 3 hoort y = 3 + C · e⁻ˣ. Het stuk 3 is de lijn waar het heen gaat.',{x:0}],['C is de afstand tot die lijn in het begin: hier 2 erboven of 2 eronder.',{x:0,c:1}],['Die afstand deel je steeds door eˣ. Daarom wordt hij kleiner. Zou C los blijven staan, dan bleef de afstand altijd 2.',{x:3,c:1}]],
+  teken:s=>{const S=stelsel({x:[0,4],y:[0,6],h:176,b:14});return S.raster({xs:[1,2,3],ys:[1,5]})+L(S.X(0),S.Y(3),S.X(4),S.Y(3),{k:GROEN,s:1,d:3})+T(S.X(3.7),S.Y(3)-8,'3',{m:18,k:GROEN})+[2,-2].map(c=>S.graf(x=>uit.naar(c,x),{k:VAK,d:4},0,Math.max(.02,s.x))+groep(s.c,L(S.X(s.x),S.Y(3),S.X(s.x),S.Y(uit.naar(c,s.x)),{k:ROOD,d:4})+C(...S.P(s.x,uit.naar(c,s.x)),5,{k:2}))).join('')+groep(s.c,T(S.X(s.x)+(s.x>2?0:34),S.Y(s.x>2?4:4)+5,s.x>2.9?'bijna 0':s.x<.1?'2':'',{m:18,k:ROOD}));}}));
+
+  /* Ranja in een karaf: de kleur gaat naar die van de toevoer. */
+  uit.ranja=t=>1-Math.exp(-t);
+  zet('dv-ranja',maak({naam:'Een karaf water wordt langzaam even rood als de ranja die erin stroomt',hoog:206,scenes:[
+    ['Een karaf met water. Er stroomt ranja in en er loopt evenveel uit. Wat eruit loopt, is eerst nog bijna water.',{t:0}],['De karaf wordt roder. Nu loopt er ook meer ranja uit.',{t:.7}],['Nog roder. Het verschil met de toevoer wordt kleiner, dus het gaat langzamer.',{t:1.6}],['Op den duur is de karaf even rood als de toevoer. Dan verandert er niets meer.',{t:5}]],
+  teken:s=>{const z=uit.ranja(s.t),k=`rgba(206,52,84,${(.06+.64*z).toFixed(2)})`,vol='rgba(206,52,84,.70)';return R(124,66,112,112,{k:'#dcecf8',r:false})+R(124,66,112,112,{k,r:false})+lijnpad([[124,36],[124,178],[236,178],[236,36]],{d:4})+R(20,18,138,12,{k:vol,r:false})+R(158,18,12,50,{k:vol,r:false})+R(238,160,84,12,{k:'#dcecf8',r:false})+R(238,160,84,12,{k,r:false})+R(322,160,12,38,{k:'#dcecf8',r:false})+R(322,160,12,38,{k,r:false})+T(66,52,'erin',{m:16})+T(282,150,'eruit',{m:16})+T(180,128,z>.98?'100%':`${nl(100*z,0)}%`,{m:22});}}));
+
+  /* Een gewicht aan een veer, zonder en met demping. */
+  uit.veer=[x=>Math.cos(3*x),x=>Math.exp(-.45*x)*Math.cos(3*x),x=>(1+3*x)*Math.exp(-3*x)];
+  zet('dv-veer',maak({naam:'Een gewicht aan een veer: zonder demping, met weinig demping en met veel demping',hoog:206,scenes:[
+    ['Een gewicht aan een veer, zonder wrijving. Het blijft even ver op en neer gaan. λ heeft geen reëel deel.',{t:5,i:0}],['Met een beetje wrijving wordt elke slag kleiner. λ heeft een negatief reëel deel én een imaginair deel.',{t:5,i:1}],['In dikke stroop komt het gewicht gewoon terug zonder te trillen. λ is dan reëel.',{t:5,i:2}]],
+  teken:(s,i)=>{const f=uit.veer[i],m=f(s.t),Y=v=>110-54*v,x0=130,X=t=>x0+t*42,b=Y(m)-16,z=Array.from({length:13},(_,j)=>[52+(j===0||j===12?0:j%2?12:-12),16+(b-16)*j/12]);return L(20,14,84,14,{d:5})+lijnpad(z,{d:2.5,k:GRIJS})+R(34,b,36,32,{k:2,d:2.5})+L(x0,Y(0),352,Y(0),{d:1.5,k:GRIJS,s:1})+L(x0,40,x0,182,{d:2})+lijnpad(Array.from({length:101},(_,j)=>[X(j/100*s.t),Y(f(j/100*s.t))]),{k:VAK,d:3.5})+T(240,202,['zonder wrijving','weinig wrijving','veel wrijving'][i],{m:17,k:ROOD});}}));
+
+  /* Een verkeerd teken: de thee wordt heter. */
+  zet('dv-teken',maak({naam:'Twee thermometers: met het verkeerde teken wordt soep heter, met het goede teken koeler',hoog:196,scenes:[
+    ['Twee koppen soep van 70 °C in een kamer van 20 °C.',{a:70,b:70}],['Links staat + in de regel. Boven de kamertemperatuur is y′ dan positief. De soep wordt heter. Dat kan niet.',{a:96,b:70}],['Rechts staat −. Nu is y′ negatief en koelt de soep af. Dat klopt met wat je kent.',{a:96,b:34}]],
+  teken:s=>kopje(70,150,'#d9822b')+kopje(246,150,'#d9822b')+thermo(142,140,112,s.a/100,`${Math.round(s.a)}°`)+thermo(318,140,112,s.b/100,`${Math.round(s.b)}°`)+T(70,44,'met +',{m:19,k:ROOD})+T(246,44,'met −',{m:19,k:GROEN})}));
+
+  /* Een auto in een bocht die niet bijstuurt. */
+  zet('dv-bocht',maak({naam:'Een auto die niet bijstuurt rijdt in de bocht van de weg af',hoog:206,scenes:[
+    ['Een weg met een bocht. De auto staat in het begin in de goede richting.',{t:0,m:0}],['Stuur je nooit bij, dan rijd je rechtdoor de weg af. Dat gebeurt als je steeds de eerste helling gebruikt.',{t:1,m:0}],['Kijk na elk stukje opnieuw en stuur bij. Dan blijf je veel dichter bij de weg.',{t:1,m:1}]],
+  teken:(s,i)=>{const w=Array.from({length:31},(_,j)=>{const u=j/30;return [20+300*u,186-150*u*u];}),recht=t=>[20+300*t,186-2*t,-1],bij=[[20,186]];for(let q=0;q<5;q++)bij.push([20+60*(q+1),bij[q][1]-150*2*(q/5)*.2]);const pt=t=>{const k=Math.min(4,Math.floor(t*5)),r=t*5-k;return [bij[k][0]+60*r,bij[k][1]+(bij[k+1][1]-bij[k][1])*r,Math.atan2(bij[k+1][1]-bij[k][1],60)*180/Math.PI];},p=s.m>.5?pt(s.t):recht(s.t),spoor=s.m>.5?bij:[[20,186],[p[0],p[1]]];return lijnpad(w,{k:'#c3cad6',d:34})+lijnpad(w,{k:'#fff',d:2.5,s:1})+(s.t>.02?lijnpad(spoor,{k:s.m>.5?GROEN:ROOD,d:3.5}):'')+`<g transform="translate(${p[0].toFixed(1)} ${(p[1]-2).toFixed(1)}) rotate(${p[2].toFixed(1)})">${R(-20,-16,40,14,{k:s.m>.5||s.t<.1?1:3,d:2})+C(-11,0,5,{k:INKT})+C(11,0,5,{k:INKT})}</g>`;}}));
+  return uit;
+})();
+const HULP={
+  'idee':{
+    snap:`<p>Je krijgt niet de functie zelf, maar een regel over hoe snel hij <b>verandert</b>. Daaruit maak je de functie.</p><div data-uh-anim="dv-kraan"></div><p>Bij de kraan is de snelheid altijd gelijk. Meestal is dat niet zo. Dan hangt de snelheid af van hoe hoog je al bent.</p>`,
+    voorkennis:[{naar:'integreren.html',tekst:'Integreren',waarom:'Daar ga je ook terug van de afgeleide naar de functie.'}]},
+  'controleren':{
+    snap:`<p>Controleren is makkelijker dan oplossen. Je rekent twee kanten uit en <b>vergelijkt</b> ze.</p><div data-uh-anim="dv-balans"></div><p>Het moet kloppen voor elke x. Vul dus de hele formule in, niet alleen één getal.</p>`},
+  'beginwaarde':{
+    snap:`<p>De vergelijking is de <b>stroming</b>. De beginwaarde is de plek waar je instapt.</p><div data-uh-anim="dv-rivier"></div><p>Een beginwaarde hoeft niet bij x = 0 te horen. Ook y(3) = 5 kiest precies één oplossing.</p>`},
+  'richtingsveld':{
+    snap:`<p>Een streepje is een klein stukje <b>raaklijn</b>. Je tekent het zonder dat je de oplossing al kent.</p><div data-uh-anim="dv-veld"></div><p>Hangt de helling alleen van x af, dan zijn alle streepjes recht boven elkaar gelijk. Hangt hij alleen van y af, dan zijn alle streepjes naast elkaar gelijk.</p>`},
+  'evenwicht':{
+    snap:`<p>In evenwicht zijn is niet genoeg om <b>stabiel</b> te zijn. Het gaat erom wat er na een klein duwtje gebeurt.</p><div data-uh-anim="dv-knikker"></div><p>In een vergelijking geef je dat duwtje door een y net naast het evenwicht in te vullen. Kijk dan naar het teken van y′.</p>`},
+  'exponentieel':{
+    snap:`<p>Hoe meer er is, hoe meer erbij komt. Dan duurt <b>verdubbelen</b> steeds even lang.</p><div data-uh-anim="dv-cellen"></div><p>Waarom e? Omdat e^(kt) na differentiëren weer zichzelf is, keer k. Dat is precies wat y′ = ky vraagt.</p>`,
+    voorkennis:[{naar:'groeilab.html',tekst:'Exponentiële groei',waarom:'Daar oefen je groeifactor en verdubbelingstijd.'}]},
+  'grens':{
+    snap:`<p>Kijk niet naar de temperatuur, maar naar het <b>verschil</b> met de kamer. Dat verschil neemt af als een e-macht.</p><div data-uh-anim="dv-kopje"></div><p>Is de thee kouder dan de kamer, dan is C negatief. De grafiek komt dan van onderen naar de grens toe.</p>`},
+  'opstellen':{
+    snap:`<p>Teken eerst wat <b>erin</b> gaat en wat <b>eruit</b> gaat. Vraag bij elk stuk: is dit een vast aantal, of hangt het af van hoeveel er al is?</p><div data-uh-anim="dv-emmer"></div><p>Een percentage van wat er is, wordt een getal keer y. Een vast aantal per minuut blijft een los getal.</p>`},
+  'euler':{
+    snap:`<p>Euler is lopen met je ogen dicht: <b>kijken, stap zetten, kijken, stap zetten</b>.</p><div data-uh-anim="dv-stappen"></div><p>Maak een tabel met vier kolommen: x, y, helling en stap · helling. Dan raak je de tel niet kwijt.</p>`},
+  'stapgrootte':{
+    snap:`<p>Een grote stap houdt te lang <b>dezelfde richting</b> aan. Met kleine stappen kun je vaker bijsturen.</p><div data-uh-anim="dv-kleiner"></div><p>Kleinere stappen betekenen wel meer rekenwerk. Daarom laat je dit meestal een computer of rekenblad doen.</p>`},
+  'scheiden':{
+    snap:`<p>Zie het als <b>sorteren</b>: elk kaartje met y naar links, elk kaartje met x naar rechts.</p><div data-uh-anim="dv-kaartjes"></div><p>Sorteren lukt alleen als x en y met keer of delen aan elkaar vastzitten. Bij plus of min kun je ze niet los verplaatsen.</p>`,
+    meer:`<p>Mag je dy en dx zomaar uit elkaar halen? Het is een korte schrijfwijze voor de substitutieregel. Eigenlijk staat er 1/h(y) · y′ = g(x). Integreer beide kanten naar x. Links staat dan ∫ 1/h(y) · y′ dx, en dat is ∫ 1/h(y) dy. Let ook op: door delen door h(y) kun je een oplossing kwijtraken, namelijk een evenwicht waar h(y) = 0.</p>`},
+  'integreren':{
+    snap:`<p>Bij de ln tel je C <b>op</b>. Neem je daarna de e-macht, dan wordt optellen <b>vermenigvuldigen</b>.</p><div data-uh-anim="dv-uitrekken"></div><p>Je kunt C ook laten staan en meteen de beginwaarde in de regel met ln invullen. Dat geeft hetzelfde antwoord.</p>`},
+  'logistisch':{
+    snap:`<p>Er werken twee dingen tegen elkaar in. <b>Meer dieren</b> geeft meer jongen, maar ook <b>minder plek</b>.</p><div data-uh-anim="dv-nesten"></div><p>In de formule is 1 − y/M het deel van de plekken dat nog vrij is. Is alles vol, dan is dat 0.</p>`},
+  'factor':{
+    snap:`<p>De truc werkt door de <b>productregel</b>: (μy)′ = μy′ + μ′y. Dat kun je tekenen.</p><div data-uh-anim="dv-rechthoek"></div><p>Je wilt dat μ′ gelijk is aan μ · p. Dat is zelf een vergelijking die je kunt scheiden. Daar komt μ = e^(∫p dx) vandaan.</p>`},
+  'factor-voorbeeld':{
+    snap:`<p>De oplossing heeft twee stukken: waar het <b>naartoe</b> gaat, en een stuk dat <b>verdwijnt</b>.</p><div data-uh-anim="dv-samen"></div><p>Controleer jezelf door je antwoord in te vullen in de vergelijking. Dat kost één regel en je ziet meteen of het klopt.</p>`},
+  'mengvat':{
+    snap:`<p>Er stroomt evenveel in als uit, maar <b>niet even zout</b>. Vergelijk het met ranja in een karaf.</p><div data-uh-anim="dv-ranja"></div><p>Reken altijd met grammen per minuut, niet met liters. Eraf is: de liters eruit, gedeeld door de inhoud, keer het zout dat er nu in zit.</p>`},
+  'tweede-orde':{
+    snap:`<p>Met λ zie je vooraf of iets gaat <b>trillen</b>. Het reële deel zegt of het uitdooft, het imaginaire deel hoe snel het trilt.</p><div data-uh-anim="dv-veer"></div><p>Er zijn twee constanten, A en B. Je hebt dus ook twee gegevens nodig: de beginhoogte en de beginsnelheid.</p>`,
+    voorkennis:[{naar:'complexe-vergelijkingen.html',tekst:'Vergelijkingen met complexe getallen',waarom:'Daar oefen je oplossen als de discriminant negatief is.'}]},
+  'fout-constante':{geen:'fout en goed staan naast elkaar; wat K met de grafiek doet, zie je in de animatie bij Integreer beide kanten'},
+  'fout-minteken':{
+    snap:`<p>Reken je model altijd even na met een <b>gewoon getal</b>. Gebeurt er wat je in het echt ook verwacht?</p><div data-uh-anim="dv-teken"></div><p>Test ook een getal aan de andere kant. Iets kouds in een warme kamer moet juist opwarmen.</p>`},
+  'fout-euler':{
+    snap:`<p>De eerste helling geldt alleen in het begin. Daarna moet je <b>bijsturen</b>.</p><div data-uh-anim="dv-bocht"></div><p>Schrijf bij elke stap eerst het nieuwe punt op. Vul dát punt in de vergelijking in, en niet het oude.</p>`},
+  vervolg:[
+    {naar:'integreren.html',tekst:'Integreren',waarom:'Hoe beter je primitieven kent, hoe makkelijker je vergelijkingen oplost.'},
+    {naar:'limieten.html',tekst:'Limieten en reeksen',waarom:'Daar zie je waarom kleinere stappen naar het echte antwoord gaan.'}]
+};
+/* Differentiaalvergelijkingen: controleren, richtingsveld, evenwicht, groei en Euler; hbo/wo: scheiden, logistisch, integrerende factor, mengvat en tweede orde. */
+const G=OefenGrafiek,X=G.X,Y=G.Y;
+/* ---------- notatie ---------- */
+const HOOG={'0':'⁰','1':'¹','2':'²','3':'³','4':'⁴','5':'⁵','6':'⁶','7':'⁷','8':'⁸','9':'⁹','−':'⁻'};
+const hoog=n=>String(n).replace('-','−').replace(/./g,c=>HOOG[c]||c),haak=n=>n<0?`(${nl(n)})`:nl(n);
+/** Factor voor een letter: 1 → '', −1 → '−'. */
+const kf=n=>n===1?'':n===-1?'−':nl(n);
+const plus=(n,t='')=>n<0?` − ${t&&n===-1?'':nl(-n)}${t}`:` + ${t&&n===1?'':nl(n)}${t}`;
+const is=(n,d=2)=>{const m=10**d,r=Math.round(n*m)/m;return Math.abs(n-r)<1e-9?`= ${nl(n)}`:`≈ ${nl(r)}`;};
+const dg=(a,l,m=.02)=>l.filter((d,i)=>Number.isFinite(d[0])&&Math.abs(d[0]-a)>m&&l.findIndex(q=>Math.abs(q[0]-d[0])<m/2)===i);
+const uniek=o=>o.filter((x,i,l)=>l.findIndex(z=>z.t===x.t)===i);
+const af2=a=>({a,tol:.0101,toon:nl(r2(a))}),heel=a=>({a,tol:.6,toon:nl(Math.round(a))});
+
+/* ---------- tekenen ---------- */
+function graf(g){const s=G.grafiek(g);s.svg=s.svg.replace('</defs>','</defs>'+(g.onder||''))+(g.boven||'');const f=-g.v.x0/(g.v.x1-g.v.x0);if(g.titel&&f>.2&&f<.8)s.svg=s.svg.replace(/<text[^>]*>y<\/text>/,'');if(g.as)s.svg=s.svg.replace('>x</text>',`>${g.as[0]}</text>`).replace('>y</text>',`>${g.as[1]}</text>`);return s;}
+const label=(x,y,t,k='var(--ink)',m=17,a='middle')=>`<text x="${x.toFixed(1)}" y="${y.toFixed(1)}" text-anchor="${a}" font-size="${m}" font-weight="700" fill="${k}" stroke="#fff" stroke-width="5" paint-order="stroke">${esc(t)}</text>`;
+const tekstBeeld=(regels,alt)=>({vb:'0 0 560 520',alt,svg:regels.map((r,i)=>label(280,270-(regels.length-1)*29+i*58,r[0],r[1]||'var(--ink)',r[2]||27)).join('')});
+/** De oplossing door (x0, y0) bij x = x1, met heel kleine stappen (Runge-Kutta). */
+function rk(F,x0,y0,x1,n=200){const h=(x1-x0)/n;let x=x0,y=y0;for(let i=0;i<n;i++){const a=F(x,y),b=F(x+h/2,y+h/2*a),c=F(x+h/2,y+h/2*b),d=F(x+h,y+h*c);y+=h/6*(a+2*b+2*c+d);x+=h;}return y;}
+/** De punten van Euler: [[x0,y0],[x1,y1],…]. */
+const euler=(F,x,y,h,n)=>{const p=[[x,y]];for(let i=0;i<n;i++){y+=h*F(x,y);x+=h;p.push([x,y]);}return p;};
+const pad=(v,p,k='var(--vak)',extra='')=>p.length<2?'':`<path d="M${p.map(q=>X(v,q[0]).toFixed(1)+' '+Y(v,q[1]).toFixed(1)).join('L')}" fill="none" stroke="${k}" stroke-width="3.5" stroke-linejoin="round" ${extra}/>`;
+/** Oplossing door (x0, y0), naar links en naar rechts, tot de rand van het venster. */
+function baan(v,F,x0,y0,k='var(--vak)',van=v.x0,extra=''){const st=(v.x1-v.x0)/240,kant=s=>{const p=[[x0,y0]];let x=x0,y=y0;while(s>0?x<v.x1-1e-9:x>van+1e-9){const x2=s>0?Math.min(v.x1,x+st):Math.max(van,x-st),y2=rk(F,x,y,x2,4);if(!Number.isFinite(y2)||Math.abs(F(x2,y2))>80||y*y2<0&&Math.abs(F(x2,y2))>15)break;x=x2;y=y2;if(y<v.y0||y>v.y1){p.push([x,klem(y,v.y0,v.y1)]);break;}p.push([x,y]);}return p;};return pad(v,[...kant(-1).reverse(),...kant(1).slice(1)],k,extra);}
+/** Richtingsveld: in elk punt een streepje met helling F(x, y). */
+function veld(v,F,nx=15,ny=14,k='#9aa6b8'){let d='';const sx=X(v,1)-X(v,0),sy=Y(v,0)-Y(v,1);for(let i=0;i<nx;i++)for(let j=0;j<ny;j++){const x=v.x0+(v.x1-v.x0)*(i+.5)/nx,y=v.y0+(v.y1-v.y0)*(j+.5)/ny,m=F(x,y)*sy/sx;if(!Number.isFinite(m))continue;const c=11/Math.hypot(1,m),px=X(v,x),py=Y(v,y);d+=`M${(px-c).toFixed(1)} ${(py+c*m).toFixed(1)}L${(px+c).toFixed(1)} ${(py-c*m).toFixed(1)}`;}return `<path d="${d}" stroke="${k}" stroke-width="2.2" stroke-linecap="round" fill="none"/>`;}
+
+/* ---------- Oefenen ----------
+   na bij een vraag, voor de test: {F, y, x:[…], start:[x0,y0]} met y′ = F(x, y); fout:true als y geen oplossing is. Of {euler:[F,x0,y0,h,y2]} of {twee:[b,c,y1,y2]}. */
+function lControle(){
+  const k=kies([2,3,-1,-2]),A=kies([2,3,5]),b=rnd(1,5),ok=Math.random()<.5,E=k===-1?'e⁻ˣ':`e^(${kf(k)}x)`,ek=x=>Math.exp(k*x);
+  const T=kies([
+    ()=>{const m=ok?k:kies([2,3,-1,-2,4].filter(q=>q!==k));return {dv:`y′ = ${kf(m)}y`,F:(x,y)=>m*y,y:`${A}${E}`,f:x=>A*ek(x),d:`${kf(A*k)}${E}`,fd:`${A}${E}`,ff:`Vergeet de kettingregel niet: er komt een factor ${nl(k)} bij.`,re:`${nl(m)} · ${A}${E} = ${kf(m*A)}${E}`};},
+    ()=>({dv:`y′ = y/x + ${ok?'':'2'}x`,F:(x,y)=>y/x+(ok?1:2)*x,y:`x² + ${kf(b)}x`,f:x=>x*x+b*x,d:`2x + ${b}`,fd:'2x',ff:`De afgeleide van ${kf(b)}x is ${b}.`,re:`(x² + ${kf(b)}x)/x + ${ok?'':'2'}x = ${ok?2:3}x + ${b}`,x:[.5,1,2]}),
+    ()=>({dv:`y′ = x ${ok?'−':'+'} y`,F:(x,y)=>ok?x-y:x+y,y:`${A}e⁻ˣ + x − 1`,f:x=>A*Math.exp(-x)+x-1,d:`−${A}e⁻ˣ + 1`,fd:`${A}e⁻ˣ + 1`,ff:'De afgeleide van e⁻ˣ is −e⁻ˣ.',re:ok?`x − (${A}e⁻ˣ + x − 1) = −${A}e⁻ˣ + 1`:`x + ${A}e⁻ˣ + x − 1 = ${A}e⁻ˣ + 2x − 1`}),
+    ()=>({dv:`y′ = ${ok?'−':''}y²`,F:(x,y)=>(ok?-1:1)*y*y,y:`1/(x + ${b})`,f:x=>1/(x+b),d:`−1/(x + ${b})²`,fd:`1/(x + ${b})²`,ff:'De afgeleide van 1/u heeft een minteken: −1/u².',re:`${ok?'−':''}(1/(x + ${b}))² = ${ok?'−':''}1/(x + ${b})²`}),
+    ()=>({dv:ok?`y′ = ${nl(k)}(y − ${b})`:`y′ = ${kf(k)}y`,F:(x,y)=>ok?k*(y-b):k*y,y:`${A}${E} + ${b}`,f:x=>A*ek(x)+b,d:`${kf(A*k)}${E}`,fd:`${kf(A*k)}${E} + ${b}`,ff:`De afgeleide van het losse getal ${b} is 0.`,re:ok?`${nl(k)} · ${A}${E} = ${kf(k*A)}${E}`:`${nl(k)} · (${A}${E} + ${b}) = ${kf(k*A)}${E}${plus(k*b)}`})])();
+  const v={x0:-2,x1:3,y0:-6,y1:6};
+  return {tag:'oplossing controleren',ask:`Is y = ${T.y} een oplossing van deze vergelijking?`,big:T.dv,cap:['Invullen en vergelijken','Links staat y′, rechts vul je y in. Komt er hetzelfde uit, dan is het een oplossing.'],scene:fa=>graf({v,f:[{f:x=>T.dv.includes('/x')&&Math.abs(x)<.01?NaN:T.f(x)}],onder:fa>=1?veld(v,T.F):'',alt:fa>=1?`Richtingsveld van ${T.dv} met de grafiek van y = ${T.y}`:`Grafiek van y = ${T.y}`}),
+    steps:[{t:'De linkerkant',type:'keuze',hint:'Differentieer y.',opts:hussel([{t:`y′ = ${T.d}`,ok:true},{t:`y′ = ${T.fd}`,f:T.ff}]),uit:`y′ = ${T.d}`},
+      {t:'De rechterkant',type:'keuze',tussen:true,hint:'Vul de formule van y in de rechterkant in. Vergelijk met y′.',opts:[{t:'ja, beide kanten zijn gelijk',ok,f:`Rechts komt er ${T.re}. Dat is niet gelijk aan y′.`},{t:'nee, de kanten zijn verschillend',ok:!ok,f:`Rechts komt er ${T.re}. Dat is precies y′.`}],uit:`${T.re}. Dat is ${ok?'gelijk aan y′: het klopt':'niet gelijk aan y′: het klopt niet'}.`}],na:{F:T.F,y:T.f,x:T.x||[.3,1,2],fout:!ok},res:`y = ${T.y} is ${ok?'een':'geen'} oplossing van ${T.dv}`};
+}
+function lOpstellen(){
+  const T=kies([()=>{const k=kies([.05,.1,.2]),M=kies([18,20,21]),L=`T′ = −${nl(k)}(T − ${M})`;return {q:`Een pan soep staat in een keuken van ${M} °C. Per minuut daalt de temperatuur met ${nl(k*100)}% van het verschil met de keuken.`,let:'T',goed:L,fout:[[`T′ = −${nl(k)}T`,'Dan koelt de soep af tot 0 °C. Het gaat om het verschil met de keuken.'],[`T′ = ${nl(k)}(T − ${M})`,'Dan wordt warme soep juist steeds warmer.']],F:(t,y)=>-k*(y-M),e:M,en:'De soep wordt even warm als de keuken.',st:80,tijd:40,ymax:100,eh:'°C'};},
+    ()=>{const k=kies([.1,.2,.25]),e=kies([200,400,500]),c=k*e;return {q:`In een vijver groeit het aantal vissen per jaar met ${nl(k*100)}%. Elk jaar worden er ${nl(c)} gevangen.`,let:'N',goed:`N′ = ${nl(k)}N − ${nl(c)}`,fout:[[`N′ = ${nl(k)}N + ${nl(c)}`,'De gevangen vissen gaan eraf.'],[`N′ = ${nl(k)}(N − ${nl(c)})`,'Dan groeit alleen het deel boven dat aantal. De vangst is een vast aantal per jaar.']],F:(t,y)=>k*y-c,e,en:'Dan komen er evenveel vissen bij als eraf gaan.',st:e*1.2,tijd:10,ymax:e*3,eh:'vissen'};},
+    ()=>{const k=kies([.1,.2,.25,.5]),e=kies([20,40,60]),q=k*e;return {q:`Een infuus geeft ${nl(q)} mg medicijn per uur. Per uur breekt het lichaam ${nl(k*100)}% af van wat er is.`,let:'M',goed:`M′ = ${nl(q)} − ${nl(k)}M`,fout:[[`M′ = ${nl(q)}M − ${nl(k)}`,'Het infuus geeft een vaste hoeveelheid per uur. De afbraak hangt af van M.'],[`M′ = ${nl(q)} − ${nl(k)}`,'De afbraak hangt af van hoeveel er in het lichaam zit.']],F:(t,y)=>q-k*y,e,en:'Dan komt er per uur evenveel bij als er wordt afgebroken.',st:0,tijd:20,ymax:e*1.6,eh:'mg'};}])();
+  const v={x0:-T.tijd/20,x1:T.tijd,y0:-T.ymax/14,y1:T.ymax,sx:T.tijd/10,sy:T.ymax/10>=50?100:T.ymax/10>=20?50:10},L=T.let;
+  return {tag:'vergelijking opstellen',ask:T.q,big:'Welke vergelijking hoort hierbij?',cap:['Erbij min eraf','De verandering per tijdseenheid is wat erbij komt min wat eraf gaat.'],scene:fa=>graf({v,as:['t',L],f:[],onder:fa>=1?veld(v,T.F):'',boven:fa>=2?baan(v,T.F,0,T.st,'var(--vak)',0):'',hlijn:fa>=2?[{y:T.e,t:nl(T.e)}]:[],alt:fa>=1?`Richtingsveld van ${T.goed}`:'Een leeg assenstelsel'}),
+    steps:[{t:'De vergelijking',type:'keuze',hint:'Wat komt er per tijdseenheid bij? En wat gaat eraf?',opts:hussel([{t:T.goed,ok:true},...T.fout.map(q=>({t:q[0],f:q[1]}))]),uit:T.goed},
+      {t:'Het evenwicht',type:'getal',hint:`Bij evenwicht verandert er niets. Los op: ${L}′ = 0.`,velden:[{l:`${L} =`,a:T.e}],tip:T.goed.replace(`${L}′ =`,'0 ='),uit:`${L} = ${nl(T.e)}. ${T.en}`}],na:{F:T.F,evenwicht:[T.e]},res:`${T.goed}, evenwicht ${nl(T.e)} ${T.eh}`};
+}
+const VELD=[{t:'x + y',F:(x,y)=>x+y},{t:'x − y',F:(x,y)=>x-y},{t:'2x − y',F:(x,y)=>2*x-y},{t:'x · y',F:(x,y)=>x*y},{t:'y − x²',F:(x,y)=>y-x*x},{t:'x(1 − y)',F:(x,y)=>x*(1-y)},{t:'y² − x',F:(x,y)=>y*y-x}];
+function lHelling(){
+  const T=kies(VELD),a=rnd(-3,3),b=rnd(-3,3),m=T.F(a,b),v={x0:-4,x1:4,y0:-4,y1:4},P=`(${nl(a)}; ${nl(b)})`,vul=T.t.replace('x²',`${haak(a)}²`).replace('y²',`${haak(b)}²`).replace(/2x/,`2 · ${haak(a)}`).replace(/x\(/,`${haak(a)} · (`).replace(/x/,haak(a)).replace(/y/,haak(b));
+  return {tag:'richtingsveld',ask:`Hoe loopt het richtingsveld in het punt ${P}?`,big:`y′ = ${T.t}`,cap:['Richtingsveld','In elk punt vul je x en y in. Dat geeft de helling van het streepje.'],scene:fa=>graf({v,f:[],onder:fa>=1?veld(v,T.F):'',boven:fa>=2?baan(v,T.F,a,b):'',punten:[{x:a,y:b,cls:'top'}],segment:fa>=1?[(()=>{const c=.7/Math.hypot(1,m);return {x1:a-c,y1:b-c*m,x2:a+c,y2:b+c*m};})()]:[],alt:fa>=1?`Richtingsveld van y′ = ${T.t} met het punt ${P}`:`Het punt ${P}`}),
+    steps:[{t:'De helling',type:'getal',hint:`Vul x = ${nl(a)} en y = ${nl(b)} in.`,velden:[{l:'y′ =',a:m}],diag:dg(m,[[T.F(b,a),'Je hebt x en y verwisseld.'],[-m,'Let op de mintekens.']]),tip:vul,uit:`${vul} = ${nl(m)}`},
+      {t:'Het streepje',type:'keuze',hint:'Is de helling positief, negatief of 0?',opts:[{t:'gaat omhoog',ok:m>0,f:m<0?'De helling is negatief.':'De helling is 0.'},{t:'gaat omlaag',ok:m<0,f:m>0?'De helling is positief.':'De helling is 0.'},{t:'is horizontaal',ok:m===0,f:'Dat is alleen zo bij helling 0.'}],uit:m===0?'Helling 0: de oplossing loopt hier even vlak.':`De helling is ${nl(m)}, dus de oplossing ${m>0?'stijgt':'daalt'} hier.`}],na:null,helling:[T.F,a,b,m],res:`y′ = ${T.t} in ${P}: ${nl(m)}`};
+}
+function lEvenwicht(){
+  const b=rnd(1,5),a=kies([.5,1,2,3]),v={x0:-1,x1:7,y0:-3,y1:8};
+  if(Math.random()<.45){const om=Math.random()<.4,F=(x,y)=>(om?-1:1)*y*(b-y)/4,t=om?`y′ = ¼y(y − ${b})`:`y′ = ¼y(${b} − y)`,s=om?0:b;
+    return {tag:'twee evenwichten',ask:'Zoek de evenwichten van deze vergelijking.',big:t,cap:['Evenwicht','Bij een evenwicht is y′ = 0. De oplossing blijft dan steeds even hoog.'],scene:fa=>graf({v,f:[],onder:veld(v,F),hlijn:fa>=1?[{y:0},{y:b,t:`y = ${b}`}]:[],boven:fa>=2?[.3,b/2,b+1.5,-.6].map(q=>baan(v,F,0,q,'var(--vak)',0)).join(''):'',alt:`Richtingsveld van ${t}`}),
+      steps:[{t:'De evenwichten',type:'getal',paar:true,hint:'Een product is 0 als een van de factoren 0 is.',velden:[{l:'y =',a:0},{l:'of y =',a:b}],tip:`y = 0 of ${om?`y − ${b}`:`${b} − y`} = 0`,uit:`y = 0 en y = ${b}`},
+        {t:'Welk evenwicht is stabiel?',type:'keuze',hint:`Neem een y tussen 0 en ${b}, bijvoorbeeld ${nl(b/2)}. Is y′ daar positief of negatief?`,opts:[{t:'y = 0',ok:s===0,f:`Tussen 0 en ${b} is y′ positief. De oplossing loopt dus van 0 weg.`},{t:`y = ${b}`,ok:s===b,f:`Tussen 0 en ${b} is y′ negatief. De oplossing loopt dus van ${b} weg.`},{t:'allebei',f:'Tussen de twee evenwichten gaan de oplossingen maar één kant op.'}],uit:`Tussen 0 en ${b} ${s?'stijgt':'daalt'} y. De oplossingen gaan dus naar y = ${s}.`}],na:{F,evenwicht:[0,b],stabiel:s},res:`${t}: 0 en ${b}, stabiel is ${s}`};}
+  const st=Math.random()<.5,F=(x,y)=>(st?-1:1)*a*(y-b),h=kf(a),t=st?`y′ = ${h||''}${h?'(':''}${b} − y${h?')':''}`:`y′ = ${h||''}${h?'(':''}y − ${b}${h?')':''}`;
+  return {tag:'evenwicht',ask:'Zoek het evenwicht. Is het stabiel?',big:t,cap:['Evenwicht','Bij een evenwicht is y′ = 0. Het is stabiel als oplossingen ernaartoe gaan.'],scene:fa=>graf({v,f:[],onder:veld(v,F),hlijn:fa>=1?[{y:b,t:`y = ${b}`}]:[],boven:fa>=2?[b+1.5,b+.2,b-.2,b-2].map(q=>baan(v,F,0,q,'var(--vak)',0)).join(''):'',alt:`Richtingsveld van ${t}`}),
+    steps:[{t:'Het evenwicht',type:'getal',hint:'Los y′ = 0 op.',velden:[{l:'y =',a:b}],diag:dg(b,[[-b,'Let op het teken.'],[0,'Vul y = 0 in. Dan is y′ niet 0.']]),tip:st?`${b} − y = 0`:`y − ${b} = 0`,uit:`y = ${b}`},
+      {t:'Stabiel of instabiel?',type:'keuze',hint:`Neem een y net boven ${b}. Stijgt of daalt de oplossing daar?`,opts:[{t:'stabiel: oplossingen gaan ernaartoe',ok:st,f:`Boven ${b} is y′ positief. De oplossing gaat dus verder omhoog.`},{t:'instabiel: oplossingen gaan ervan weg',ok:!st,f:`Boven ${b} is y′ negatief. De oplossing zakt dus terug.`}],uit:`Boven y = ${b} is y′ ${st?'negatief, dus de oplossing zakt terug. Stabiel.':'positief, dus de oplossing loopt weg. Instabiel.'}`}],na:{F,evenwicht:[b],stabiel:st?b:null},res:`${t}: y = ${b}, ${st?'stabiel':'instabiel'}`};
+}
+function lGroei(){
+  const k=kies([.1,.2,.25,.4,.5,-.1,-.2,-.25,-.5]),A=kies([2,4,5,8,10,20,50]),t=kies([2,3,4,5]),f=x=>A*Math.exp(k*x),W=f(t),H=Math.log(2)/Math.abs(k),op=k>0,e=`e^(${nl(k)}t)`,F=(x,y)=>k*y,mx=op?A*4:A*1.25,v={x0:-.5,x1:10,y0:-mx/12,y1:mx,sy:[.5,1,2,5,10,20,50].find(q=>mx/q<=10)};
+  return {tag:op?'exponentiële groei':'exponentiële afname',ask:`Op t = 0 is y = ${A}.`,big:`y′ = ${nl(k)}y`,cap:['Groei die van y afhangt',op?'Hoe groter y, hoe sneller y groeit. Dat geeft een e-macht.':'Hoe kleiner y wordt, hoe langzamer y daalt. Dat geeft een e-macht.'],scene:fa=>graf({v,as:['t','y'],f:[],onder:veld(v,F),boven:fa>=1?baan(v,F,0,A,'var(--vak)',0):'',punten:[{x:0,y:A,cls:'top'},...(fa>=2?[{x:t,y:W}]:[])],alt:`Richtingsveld van y′ = ${nl(k)}y`}),
+    steps:[{t:'De oplossing',type:'keuze',hint:'Welke functie is na differentiëren een vast aantal keer zichzelf?',opts:hussel([{t:`y = ${A}${e}`,ok:true},{t:`y = ${A}${plus(k,'t')}`,f:'Dan is de helling overal gelijk. Hier hangt de helling af van y.'},{t:`y = e^(${nl(k)}t)${plus(A-1)}`,f:`Differentieer maar: y′ is dan niet ${nl(k)} keer y.`}]),uit:`y = ${A}${e}, want y′ = ${nl(k)} · ${A}${e} = ${nl(k)}y en y(0) = ${A}.`},
+      {t:`De waarde bij t = ${t}`,type:'getal',hint:`Vul t = ${t} in. Rond af op twee decimalen.`,velden:[{l:`y(${t}) ≈`,...af2(W)}],diag:dg(W,[[A+k*A*t,'Je hebt met een vaste helling gerekend.'],[A*Math.exp(-k*t),'Let op het teken in de exponent.'],[A*(1+k)**t,'Je hebt met een groeifactor per tijdstap gerekend. Hier groeit y elk moment door: gebruik e.']]),tip:`${A} · e^(${nl(r2(k*t))})`,uit:`${A} · e^(${nl(r2(k*t))}) ${is(W)}`},
+      {t:op?'De verdubbelingstijd':'De halveringstijd',type:'getal',hint:`Los op: e^(${nl(k)}t) = ${op?2:'½'}. Rond af op twee decimalen.`,velden:[{l:'t ≈',...af2(H)}],diag:dg(H,[[2/Math.abs(k),'Neem eerst de ln van beide kanten.'],[1/Math.abs(k),'Je bent ln 2 vergeten.'],[Math.log(2)*Math.abs(k),'Deel door het getal voor t.']]),tip:`ln 2 : ${nl(Math.abs(k))}`,uit:`ln 2 : ${nl(Math.abs(k))} ${is(H)}`}],na:{F,y:f,x:[1,2,3],start:[0,A]},res:`y = ${A}${e}, y(${t}) ${is(W)}`};
+}
+function lGrens(){
+  const op=Math.random()<.5,k=kies([.1,.2,.25,.5]),M=kies([20,30,40,50,60]),A=op?kies([0,5,10]):M+kies([20,30,50]),C=A-M,t=kies([2,3,4,5,10]),f=x=>M+C*Math.exp(-k*x),W=f(t),F=(x,y)=>k*(M-y),mx=Math.max(A,M)*1.2,v={x0:-1,x1:20,y0:-mx/12,y1:mx,sx:2,sy:mx>90?20:mx>45?10:5};
+  return {tag:'naar een grens',ask:`Op t = 0 is y = ${A}.`,big:`y′ = ${nl(k)}(${M} − y)`,cap:['Naar een grenswaarde','Hoe dichter y bij de grens komt, hoe kleiner de helling wordt.'],scene:fa=>graf({v,as:['t','y'],f:[],onder:veld(v,F),hlijn:fa>=1?[{y:M,t:`y = ${M}`}]:[],boven:fa>=2?baan(v,F,0,A,'var(--vak)',0):'',punten:[{x:0,y:A,cls:'top'},...(fa>=3?[{x:t,y:W}]:[])],alt:`Richtingsveld van y′ = ${nl(k)}(${M} − y)`}),
+    steps:[{t:'De grenswaarde',type:'getal',hint:'Los y′ = 0 op.',velden:[{l:'y gaat naar',a:M}],diag:dg(M,[[k*M,`${nl(k)} · ${M} is niet nodig. Los ${M} − y = 0 op.`],[A,'Dat is de beginwaarde.']]),tip:`${M} − y = 0`,uit:`y gaat naar ${M}.`},
+      {t:'De constante C',type:'getal',hint:`De oplossing is y = ${M} + C · e^(−${nl(k)}t). Vul t = 0 en y = ${A} in.`,velden:[{l:'C =',a:C}],diag:dg(C,[[-C,'Let op het teken.'],[A,`Trek ${M} er nog af.`]]),tip:`${A} = ${M} + C`,uit:`${A} = ${M} + C, dus C = ${nl(C)}.`},
+      {t:`De waarde bij t = ${t}`,type:'getal',hint:`Vul t = ${t} in. Rond af op twee decimalen.`,velden:[{l:`y(${t}) ≈`,...af2(W)}],diag:dg(W,[[C*Math.exp(-k*t),`Tel ${M} er nog bij op.`],[M-C*Math.exp(-k*t),'Let op het teken van C.'],[M+C*Math.exp(k*t),'Let op het minteken in de exponent.']]),tip:`${M}${plus(C)} · e^(−${nl(r2(k*t))})`,uit:`${M}${plus(C)} · e^(−${nl(r2(k*t))}) ${is(W)}`}],na:{F,y:f,x:[1,3,6],start:[0,A]},res:`y = ${M}${plus(C)}e^(−${nl(k)}t), y(${t}) ${is(W)}`};
+}
+function lEuler(){
+  const T=kies([VELD[0],VELD[1],VELD[2],VELD[3],{t:'½y',F:(x,y)=>y/2},{t:'3 − y',F:(x,y)=>3-y}]),a=kies([0,1]),b=kies([1,2]),h=kies([.1,.2,.5]),P=euler(T.F,a,b,h,2),s0=T.F(a,b),[x1,y1]=P[1],s1=T.F(x1,y1),y2=P[2][1],n3=x=>nl(x),x2=r2(a+2*h);if(Math.abs(s0-s1)<1e-9)return lEuler();
+  const ys=[b,y1,y2,rk(T.F,a,b,a+2*h)],mid=(Math.min(...ys)+Math.max(...ys))/2,w=Math.max(1.25*h,(Math.max(...ys)-Math.min(...ys))*.9),v={x0:a-.4*h,x1:a+2.4*h,y0:mid-w,y1:mid+w,sx:h/2,sy:[.02,.05,.1,.2,.5,1].find(q=>2*w/q<=12)||2},t3={tol:.0011};
+  return {tag:'methode van Euler',ask:`Begin in (${a}; ${b}). Zet twee stappen van ${nl(h)}.`,big:`y′ = ${T.t}`,cap:['Methode van Euler','Loop steeds een klein stukje in de richting van het streepje. Kijk dan opnieuw.'],scene:fa=>graf({v,f:[],onder:veld(v,T.F,12,12),boven:(fa>=3?baan(v,T.F,a,b,'var(--vak)',a):'')+(fa>=2?pad(v,P.slice(0,fa>=3?3:2),'#b45309','stroke-dasharray="9 5"'):''),punten:P.slice(0,fa>=3?3:fa>=2?2:1).map(q=>({x:q[0],y:q[1],cls:'top'})),alt:`Richtingsveld van y′ = ${T.t} met stappen van Euler`}),
+    steps:[{t:'De helling in het begin',type:'getal',hint:`Vul x = ${a} en y = ${b} in.`,velden:[{l:'y′ =',a:s0}],diag:dg(s0,[[T.F(b,a),'Je hebt x en y verwisseld.']]),tip:`y′ = ${T.t}`,uit:`y′ = ${n3(s0)}`},
+      {t:'De eerste stap',type:'getal',hint:'Nieuwe y = oude y + stap · helling.',velden:[{l:`y(${nl(x1)}) ≈`,a:y1,...t3}],diag:dg(y1,[[b+s0,`Vermenigvuldig de helling nog met de stap ${nl(h)}.`],[b-h*s0,'Je moet optellen.']],.004),tip:`${b} + ${nl(h)} · ${haak(s0)}`,uit:`${b} + ${nl(h)} · ${haak(s0)} = ${n3(y1)}`},
+      {t:'De tweede stap',type:'getal',hint:`Bereken eerst de helling in het nieuwe punt (${nl(x1)}; ${n3(y1)}). Rond af op drie decimalen.`,velden:[{l:'nieuwe helling =',a:s1,...t3},{l:`y(${nl(x2)}) ≈`,a:y2,...t3}],diagFn:w=>Math.abs(w[0]-s0)<.002?'Dat is de oude helling. Vul het nieuwe punt in.':Math.abs(w[1]-(b+h*s1))<.002?`Tel op bij ${n3(y1)}, niet bij de beginwaarde.`:null,tip:`${n3(y1)} + ${nl(h)} · nieuwe helling`,uit:`${n3(y1)} + ${nl(h)} · ${haak(s1)} = ${n3(y2)}`}],na:{euler:[T.F,a,b,h,y2]},res:`y(${nl(x2)}) ≈ ${n3(y2)}`};
+}
+function lScheiden(){
+  const T=kies([()=>{const m=kies([.5,1,2]),k=2*m,A=kies([1,2,3,5]),x=1;return {dv:`y′ = ${kf(k)}xy`,F:(x,y)=>k*x*y,A,s:`1/y dy = ${kf(k)}x dx`,sf:`y dy = ${kf(k)}x dx`,sff:'Deel beide kanten door y. Dan komt er 1/y bij dy.',i:`ln |y| = ${m===.5?'½':kf(m)}x² + C`,if:`ln |y| = ${kf(k)}x² + C`,iff:`Een primitieve van ${kf(k)}x is ${m===.5?'½':kf(m)}x².`,vorm:`y = K · e^(${m===.5?'½':kf(m)}x²)`,l:'K',c:A,ch:`Vul x = 0 en y = ${A} in. Bedenk dat e⁰ = 1.`,cu:`${A} = K · 1, dus K = ${A}.`,y:q=>A*Math.exp(m*q*q),x,yt:`${A} · e^${nl(m)}`};},
+    ()=>{const k=kies([1,2,3,4]),A=kies([1,2,3,4]),x=kies([1,2,3]);return {dv:`y′ = ${kf(k)}x/y`,F:(x,y)=>k*x/y,A,s:`y dy = ${kf(k)}x dx`,sf:`1/y dy = ${kf(k)}x dx`,sff:'Vermenigvuldig beide kanten met y. Dan staat y bij dy.',i:`½y² = ${nl(k/2)}x² + C`,if:`y² = ${nl(k/2)}x² + C`,iff:'Een primitieve van y is ½y².',vorm:`½y² = ${nl(k/2)}x² + C`,l:'C',c:A*A/2,ch:`Vul x = 0 en y = ${A} in.`,cu:`½ · ${A}² = C, dus C = ${nl(A*A/2)}.`,y:q=>Math.sqrt(k*q*q+A*A),x,yt:`√(${k} · ${x}² + ${A*A})`};},
+    ()=>{const k=kies([1,2]),c=kies([3,4,5]),A=1/c,x=kies([.5,1]);return {dv:`y′ = ${kf(k)}y²`,F:(x,y)=>k*y*y,A,At:`1/${c}`,s:`1/y² dy = ${k===1?'':k+' '}dx`,sf:`y² dy = ${k===1?'':k+' '}dx`,sff:'Deel beide kanten door y². Dan komt er 1/y² bij dy.',i:`−1/y = ${kf(k)}x + C`,if:`ln(y²) = ${kf(k)}x + C`,iff:'1/y² = y⁻². De exponent gaat 1 omhoog: −y⁻¹.',vorm:`−1/y = ${kf(k)}x + C`,l:'C',c:-c,ch:`Vul x = 0 en y = 1/${c} in.`,cu:`−1 : (1/${c}) = C, dus C = −${c}.`,y:q=>1/(c-k*q),x,yt:`1/(${c} − ${nl(k*x)})`};},
+    ()=>{const m=kies([1,2]),k=3*m,x=kies([1,2]);return {dv:`y′ = ${k}x²/eʸ`,F:(x,y)=>k*x*x*Math.exp(-y),A:0,s:`eʸ dy = ${k}x² dx`,sf:`1/eʸ dy = ${k}x² dx`,sff:'Vermenigvuldig beide kanten met eʸ.',i:`eʸ = ${kf(m)}x³ + C`,if:`eʸ = ${kf(k)}x³ + C`,iff:`Een primitieve van ${k}x² is ${kf(m)}x³.`,vorm:`eʸ = ${kf(m)}x³ + C`,l:'C',c:1,ch:'Vul x = 0 en y = 0 in.',cu:'e⁰ = 0 + C, dus C = 1.',y:q=>Math.log(m*q**3+1),x,yt:`ln(${m===1?'':m+' · '}${x}³ + 1)`};}])(),At=T.At||nl(T.A),W=T.y(T.x),mx=Math.max(4,Math.ceil(W*1.3)),v=T.At?{x0:-1,x1:3,y0:-.2,y1:1.5,sx:.5,sy:.2}:{x0:-1,x1:4,y0:-mx/10,y1:mx,sx:.5,sy:mx>18?5:mx>9?2:1};
+  return {tag:'scheiden van variabelen',ask:`Los op met y(0) = ${At}.`,big:T.dv,cap:['Scheiden van variabelen','Zet alles met y links en alles met x rechts. Integreer dan beide kanten.'],scene:fa=>graf({v,f:[],onder:veld(v,T.F),boven:fa>=3?baan(v,T.F,0,T.A,'var(--vak)',0):'',punten:[{x:0,y:T.A,cls:'top'},...(fa>=4?[{x:T.x,y:W}]:[])],alt:`Richtingsveld van ${T.dv}`}),
+    steps:[{t:'Scheid',type:'keuze',hint:'Schrijf y′ als dy/dx. Breng alles met y naar de kant van dy.',opts:hussel([{t:T.s,ok:true},{t:T.sf,f:T.sff}]),uit:T.s},{t:'Integreer beide kanten',type:'keuze',tussen:true,hint:'Zoek links en rechts een primitieve. Eén constante C is genoeg.',opts:hussel([{t:T.i,ok:true},{t:T.if,f:T.iff}]),uit:T.i},
+      {t:'De constante',type:'getal',hint:`${T.vorm===T.i?'':`Dat is hetzelfde als ${T.vorm}. `}${T.ch}`,velden:[{l:`${T.l} =`,a:T.c}],diag:dg(T.c,[[-T.c,'Let op het teken.'],[2*T.c,'Vergeet de ½ niet.']]),tip:T.vorm,uit:T.cu},
+      {t:`De waarde bij x = ${nl(T.x)}`,type:'getal',hint:`Vul x = ${nl(T.x)} in en maak y vrij. Rond af op twee decimalen.`,velden:[{l:`y(${nl(T.x)}) ≈`,...af2(W)}],tip:`y = ${T.yt}`,uit:`y = ${T.yt} ${is(W)}`}],na:{F:T.F,y:T.y,x:[.2,.4,.9*T.x],start:[0,T.A]},res:`${T.dv}, y(${nl(T.x)}) ${is(W)}`};
+}
+function lLogistisch(){
+  const k=kies([.2,.25,.5,1]),M=kies([100,200,400,1000]),d=kies([4,5,10,20]),A=M/d,a=d-1,t=kies([2,4,5,6,8,10].filter(q=>k*q>=1&&k*q<=5)),f=x=>M/(1+a*Math.exp(-k*x)),W=f(t),F=(x,y)=>k*y*(1-y/M),v={x0:-1/k,x1:9/k,y0:-M/12,y1:1.15*M,sx:1/k,sy:M/10};
+  return {tag:'logistische groei',ask:`Op t = 0 is y = ${nl(A)}.`,big:`y′ = ${kf(k)}y(1 − y/${M})`,cap:['Logistische groei','Eerst groeit y bijna exponentieel. Dicht bij de grens gaat het steeds langzamer.'],scene:fa=>graf({v,as:['t','y'],f:[],onder:veld(v,F),hlijn:[...(fa>=1?[{y:M,t:`y = ${M}`}]:[]),...(fa>=2?[{y:M/2,t:'snelst'}]:[])],boven:fa>=3?baan(v,F,0,A,'var(--vak)',0):'',punten:[{x:0,y:A,cls:'top'},...(fa>=4?[{x:t,y:W}]:[])],alt:'Richtingsveld van logistische groei'}),
+    steps:[{t:'De grenswaarde',type:'getal',hint:'Voor welke y (niet 0) is y′ = 0?',velden:[{l:'y gaat naar',a:M}],tip:`1 − y/${M} = 0`,uit:`1 − y/${M} = 0 geeft y = ${M}.`},
+      {t:'De snelste groei',type:'getal',hint:'y(1 − y/M) is een bergparabool in y. De top ligt midden tussen de nulpunten.',velden:[{l:'bij y =',a:M/2}],diag:dg(M/2,[[M,'Daar is de groei juist 0.']]),tip:`midden tussen 0 en ${M}`,uit:`Midden tussen 0 en ${M}: y = ${M/2}.`},
+      {t:'De constante a',type:'getal',hint:`De oplossing is y = ${M}/(1 + a · e^(−${kf(k)}t)). Vul t = 0 en y = ${nl(A)} in.`,velden:[{l:'a =',a}],diag:dg(a,[[d,'Trek de 1 er nog af.'],[1/a,'Je hebt omgekeerd gedeeld.']]),tip:`1 + a = ${M} : ${nl(A)}`,uit:`1 + a = ${d}, dus a = ${a}.`},
+      {t:`De waarde bij t = ${t}`,type:'getal',hint:`Vul t = ${t} in. Rond af op een geheel getal.`,velden:[{l:`y(${t}) ≈`,...heel(W)}],diag:dg(W,[[A*Math.exp(k*t),'Dat is exponentiële groei zonder grens.']],1.5),tip:`${M} : (1 + ${a} · e^(−${nl(r2(k*t))}))`,uit:`${M} : (1 + ${a} · e^(−${nl(r2(k*t))})) ${is(W,0)}`}],na:{F,y:f,x:[1,3,6],start:[0,A]},res:`y = ${M}/(1 + ${a}e^(−${kf(k)}t)), y(${t}) ${is(W,0)}`};
+}
+function lFactor(){
+  const T=kies([()=>{const p=kies([2,3,4]),c=kies([1,2,3]),q=p*c,A=c+kies([-1,1,2,4]),C=A-c,x=.5;return {dv:`y′ + ${p}y = ${q}`,F:(x,y)=>q-p*y,m:`e^(${p}x)`,mf:[[`e^(−${p}x)`,'Dan krijg je links geen afgeleide van een product.'],[`${p}x`,'Je moet nog e tot de macht nemen.']],g:`y = ${c} + C · e^(−${p}x)`,gf:[[`y = ${c} + C`,`Deel ook C door e^(${p}x).`],[`y = ${q} + C · e^(−${p}x)`,`Bij het integreren van ${q}e^(${p}x) deel je door ${p}.`]],s:0,A,C,y:z=>c+C*Math.exp(-p*z),x,yt:`${c}${plus(C)} · e^(−${nl(p*x)})`,cu:`${nl(A)} = ${c} + C`};},
+    ()=>{const k=kies([1,2,3]),m=kies([0,1,2]),c=kies([1,2]),a=c*(m+k+1),A=c+kies([-1,1,2,4]),C=A-c,xm=m===0?'':m===1?'x':'x²',M=m+1===1?'x':'x'+hoog(m+1),K=k===1?'x':'x'+hoog(k);return {dv:`y′ + ${k}/x · y = ${xm?kf(a)+xm:a}`,F:(x,y)=>a*x**m-k/x*y,m:K,mf:[[k===1?'eˣ':`e^(${k}x)`,`Een primitieve van ${k}/x is ${k} ln x. Dan is e^(${k} ln x) = ${K}.`],[`1/${K}`,'Let op het teken: het moet links een afgeleide van een product worden.']],g:`y = ${kf(c)}${M} + C/${K}`,gf:[[`y = ${kf(c)}${M} + C`,`Deel ook C door ${K}.`],[`y = ${kf(a)}${M} + C/${K}`,`Bij het integreren deel je door de nieuwe exponent ${m+k+1}.`]],s:1,A,C,y:z=>c*z**(m+1)+C/z**k,x:2,yt:`${c===1?'':c+' · '}2${m?hoog(m+1):''}${plus(C)}/${2**k}`,cu:`${nl(A)} = ${c} + C`};},
+    ()=>{const p=kies([1,2,3]),a=kies([1,2]),c=kies([1,2]),q=c*(a+p),A=c+kies([-1,1,2,3]),C=A-c,ex=a===1?'eˣ':'e^(2x)',mp=p===1?'eˣ':`e^(${p}x)`,mn=p===1?'e⁻ˣ':`e^(−${p}x)`;return {dv:`y′ + ${kf(p)}y = ${q}${ex}`,F:(x,y)=>q*Math.exp(a*x)-p*y,m:mp,mf:[[mn,'Dan krijg je links geen afgeleide van een product.'],[`${kf(p)}x`,'Je moet nog e tot de macht nemen.']],g:`y = ${kf(c)}${ex} + C · ${mn}`,gf:[[`y = ${kf(c)}${ex} + C`,`Deel ook C door ${mp}.`],[`y = ${kf(q)}${ex} + C · ${mn}`,`Bij het integreren van ${q}e^(${a+p}x) deel je door ${a+p}.`]],s:0,A,C,y:z=>c*Math.exp(a*z)+C*Math.exp(-p*z),x:1,yt:`${c===1?'':c+' · '}${a===1?'e':'e²'}${plus(C)} · e^(−${p})`,cu:`${nl(A)} = ${c} + C`};}])(),W=T.y(T.x),ma=Math.max(4,Math.ceil(1.3*Math.max(W,T.A))),mi=Math.min(-1,Math.floor(T.A)-1),v={x0:-.5,x1:Math.max(2,T.x+1),y0:mi,y1:ma,sx:.5,sy:ma-mi>18?5:ma-mi>9?2:1};
+  return {tag:'integrerende factor',ask:`Los op met y(${T.s}) = ${nl(T.A)}.`,big:T.dv,cap:['Integrerende factor','Vermenigvuldig beide kanten met een slim gekozen functie. Links staat dan de afgeleide van een product.'],scene:fa=>graf({v,f:[],onder:veld(v,(x,y)=>x<.05&&T.s?NaN:T.F(x,y)),boven:fa>=3?baan(v,T.F,T.s,T.A,'var(--vak)',T.s?.1:0):'',punten:[{x:T.s,y:T.A,cls:'top'},...(fa>=4?[{x:T.x,y:W}]:[])],alt:`Richtingsveld van ${T.dv}`}),
+    steps:[{t:'De integrerende factor',type:'keuze',hint:'Neem een primitieve van wat er voor y staat. De factor is e tot die macht.',opts:hussel([{t:T.m,ok:true},...T.mf.map(q=>({t:q[0],f:q[1]}))]),uit:`De factor is ${T.m}. Links staat dan (${T.m} · y)′.`},
+      {t:'De algemene oplossing',type:'keuze',tussen:true,hint:`Integreer beide kanten. Deel daarna alles door ${T.m}.`,opts:hussel(uniek([{t:T.g,ok:true},...T.gf.map(q=>({t:q[0],f:q[1]}))])),uit:T.g},
+      {t:'De constante C',type:'getal',hint:`Vul x = ${T.s} en y = ${nl(T.A)} in.`,velden:[{l:'C =',a:T.C}],diag:dg(T.C,[[-T.C,'Let op het teken.'],[T.A,'Je bent het eerste stuk vergeten.']]),tip:T.cu,uit:`${T.cu}, dus C = ${nl(T.C)}.`},
+      {t:`De waarde bij x = ${nl(T.x)}`,type:'getal',hint:`Vul x = ${nl(T.x)} in. Rond af op twee decimalen.`,velden:[{l:`y(${nl(T.x)}) ≈`,...af2(W)}],tip:T.yt,uit:`${T.yt} ${is(W)}`}],na:{F:T.F,y:T.y,x:T.s?[.7,1.4,2]:[.2,.6,1],start:[T.s,T.A]},res:`${T.dv}: ${T.g} met C = ${nl(T.C)}`};
+}
+function lMengvat(){
+  const V=kies([100,200,500]),r=kies([5,10,20]),c=kies([2,3,4,5]),k=r/V,M=c*V,t=kies([5,10,20,30].filter(q=>k*q>=.2&&k*q<=3)),f=x=>M*(1-Math.exp(-k*x)),W=f(t),F=(x,y)=>r*c-k*y,v={x0:-.25/k,x1:4/k,y0:-M/12,y1:1.15*M,sx:.5/k,sy:M/10};
+  return {tag:'mengvat',ask:`In een vat zit ${V} liter schoon water. Per minuut stroomt er ${r} liter zout water in, met ${c} gram zout per liter. Er stroomt evenveel uit het goed geroerde vat.`,big:`Hoeveel zout Z zit er na ${t} minuten in?`,cap:['Mengvat','Wat eruit gaat, hangt af van hoeveel zout er al in het vat zit.'],scene:fa=>fa<2?{vb:'0 0 560 520',alt:`Een vat met ${V} liter, een toevoer en een afvoer`,svg:`<rect x="170" y="200" width="220" height="210" fill="var(--vak)" opacity=".25"/><path d="M170 150V410H390V150" fill="none" stroke="var(--ink)" stroke-width="5"/><path d="M40 130H200V185m-12 -12l12 14l12 -14M390 390H520m-14 -12l14 12l-14 12" fill="none" stroke="#b45309" stroke-width="5"/>`+label(120,112,`${r} L/min`,'#b45309',20)+label(120,160,`${c} g/L`,'#b45309',20)+label(455,372,`${r} L/min`,'#b45309',20)+label(280,310,`${V} L`,'var(--ink)',26)+(fa>=1?label(280,470,`erbij: ${r*c} gram per minuut`,'var(--vak)',21):'')}:graf({v,as:['t','Z'],f:[],onder:veld(v,F),hlijn:fa>=3?[{y:M,t:`Z = ${M}`}]:[],boven:fa>=3?baan(v,F,0,0,'var(--vak)',0):'',punten:fa>=4?[{x:t,y:W}]:[],alt:`Richtingsveld van Z′ = ${r*c} − ${nl(k)}Z`}),
+    steps:[{t:'Zout erbij',type:'getal',hint:'Liters per minuut keer gram per liter.',velden:[{l:'gram per minuut =',a:r*c}],tip:`${r} · ${c}`,uit:`${r} · ${c} = ${r*c} gram per minuut`},
+      {t:'Zout eraf',type:'getal',hint:`Per minuut gaat er ${r} van de ${V} liter uit. Welk deel van het zout gaat dan weg?`,velden:[{l:'deel per minuut =',a:k,tol:.0006}],diag:dg(k,[[V/r,'Je hebt omgekeerd gedeeld.'],[r,'Deel nog door de inhoud van het vat.']],.002),tip:`${r} : ${V}`,uit:`${r} : ${V} = ${nl(k)}. Dus Z′ = ${r*c} − ${nl(k)}Z.`},
+      {t:'De grenswaarde',type:'getal',hint:'Los Z′ = 0 op.',velden:[{l:'Z gaat naar',a:M}],diag:dg(M,[[r*c*k,'Deel in plaats van vermenigvuldigen.']]),tip:`${r*c} : ${nl(k)}`,uit:`${r*c} : ${nl(k)} = ${M} gram. Dan is het hele vat even zout als de toevoer.`},
+      {t:`Na ${t} minuten`,type:'getal',hint:`Z = ${M}(1 − e^(−${nl(k)}t)). Rond af op hele grammen.`,velden:[{l:`Z(${t}) ≈`,...heel(W)}],diag:dg(W,[[M*Math.exp(-k*t),'Dat is wat er nog tot de grens ontbreekt.'],[r*c*t,'Dan reken je alleen met wat erbij komt.']],1.5),tip:`${M} · (1 − e^(−${nl(r2(k*t))}))`,uit:`${M} · (1 − e^(−${nl(r2(k*t))})) ${is(W,0)}`}],na:{F,y:f,x:[1,5,12],start:[0,0]},res:`Z(${t}) ${is(W,0)} gram`};
+}
+function lTweede(){
+  const s=kies(['twee','tril','gelijk']),e=n=>n===0?'1':n===1?'eˣ':n===-1?'e⁻ˣ':`e^(${nl(n)}x)`;let b,c,vorm,y1,y2,st,naam;
+  if(s==='twee'){const p=rnd(-4,1),q=kies([-5,-3,-2,-1,1,2].filter(z=>z!==p&&(p||z)));if(p===0||q===0)return lTweede();b=-(p+q);c=p*q;vorm=`y = A${e(p)} + B${e(q)}`;y1=x=>Math.exp(p*x);y2=x=>Math.exp(q*x);naam='twee verschillende oplossingen';st={type:'getal',paar:true,velden:[{l:'λ =',a:p},{l:'of λ =',a:q}],hint:'Ontbind of gebruik de abc-formule.',tip:`(λ${plus(-p)})(λ${plus(-q)}) = 0`,uit:`λ = ${nl(p)} of λ = ${nl(q)}`};}
+  else if(s==='gelijk'){const p=kies([-3,-2,-1,1,2]);b=-2*p;c=p*p;vorm=`y = (A + Bx)${e(p)}`;y1=x=>Math.exp(p*x);y2=x=>x*Math.exp(p*x);naam='één dubbele oplossing';st={type:'getal',velden:[{l:'λ =',a:p}],hint:'λ = −b : 2.',tip:`(λ${plus(-p)})² = 0`,uit:`λ = ${nl(p)}, twee keer dezelfde`,diag:dg(p,[[-p,'Let op het teken.']])};}
+  else{const a=kies([0,-1,-2]),w=kies([1,2,3,4]);b=-2*a;c=a*a+w*w;const wt=w===1?'x':w+'x';vorm=`y = ${a?e(a):''}${a?'(':''}A cos ${w===1?'x':wt} + B sin ${wt}${a?')':''}`;y1=x=>Math.exp(a*x)*Math.cos(w*x);y2=x=>Math.exp(a*x)*Math.sin(w*x);naam='geen reële oplossing';st={type:'getal',velden:[{l:'reëel deel =',a},{l:'imaginair deel (positief) =',a:w}],hint:'λ = (−b ± √D) : 2. De wortel uit een negatief getal geeft i.',tip:`λ = (${nl(-b)} ± √(${nl(b*b-4*c)})) : 2`,uit:`λ = ${a?nl(a)+' ':''}± ${w===1?'':w}i`};}
+  const D=b*b-4*c,dv=`y″${b?plus(b,'y′'):''}${plus(c,'y')} = 0`,kv=`λ²${b?plus(b,'λ'):''}${plus(c)} = 0`,f=x=>y1(x)+y2(x),v={x0:0,x1:s==='tril'?8:4,y0:-3,y1:3},vs=[{t:'y = Ae^(px) + Be^(qx)',ok:s==='twee',f:s==='gelijk'?'Er is maar één λ. Je hebt dan een extra factor x nodig.':'λ is niet reëel. Dan krijg je sinus en cosinus.'},{t:'y = (A + Bx)e^(px)',ok:s==='gelijk',f:'Dat hoort bij een dubbele λ.'},{t:'y = e^(px)(A cos qx + B sin qx)',ok:s==='tril',f:'Dat hoort bij een λ met een imaginair deel.'}];
+  return {tag:'tweede orde',ask:'Probeer y = e^(λx). Dat geeft een vergelijking voor λ.',big:dv,cap:['Karakteristieke vergelijking','Het teken van de discriminant bepaalt of de oplossing trilt of niet.'],scene:fa=>graf({v,f:fa>=3?[{f}]:[],alt:fa>=3?`Een oplossing van ${dv}`:'Een leeg assenstelsel'}),
+    steps:[{t:'De discriminant',type:'getal',hint:`De vergelijking is ${kv}. D = b² − 4c.`,velden:[{l:'D =',a:D}],diag:dg(D,[[b*b+4*c,'Het is b² min 4c.'],[b-4*c,'Je bent het kwadraat vergeten.']]),tip:`${haak(b)}² − 4 · ${haak(c)}`,uit:`${haak(b)}² − 4 · ${haak(c)} = ${nl(D)}: ${naam}.`},{t:'De waarden van λ',...st},{t:'De vorm van de oplossing',type:'keuze',hint:'Kijk of λ reëel is, en of er één of twee waarden zijn.',opts:vs,uit:vorm}],na:{twee:[b,c,y1,y2]},res:`${dv}: ${vorm}`};
+}
+const VWO=[lControle,lOpstellen,lHelling,lEvenwicht,lGroei,lGrens,lEuler],EXTRA=[lScheiden,lLogistisch,lFactor,lMengvat,lTweede];
+const LEVELS=[
+  {id:1,title:'Klopt de oplossing?',ex:'y = 3e²ˣ bij y′ = 2y',desc:'Vul een functie in en controleer beide kanten.',maak:lControle},
+  {id:2,title:'Vergelijking opstellen',ex:'erbij − eraf',desc:'Maak van een verhaal een differentiaalvergelijking.',maak:lOpstellen},
+  {id:3,title:'Richtingsveld',ex:'y′ = x + y in (1; 2)',desc:'Bereken de helling van een streepje.',maak:lHelling},
+  {id:4,title:'Evenwicht',ex:'y′ = 0',desc:'Zoek het evenwicht en kijk of het stabiel is.',maak:lEvenwicht},
+  {id:5,title:'Exponentiële groei',ex:'y′ = 0,2y',desc:'Reken met een e-macht en de verdubbelingstijd.',maak:lGroei},
+  {id:6,title:'Naar een grens',ex:'y′ = 0,1(20 − y)',desc:'Reken aan afkoelen, opwarmen en vullen.',maak:lGrens},
+  {id:7,title:'Methode van Euler',ex:'y + stap · helling',desc:'Benader een oplossing met kleine stappen.',maak:lEuler},
+  {id:8,niv:['ho'],title:'Scheiden van variabelen',ex:'1/y dy = 2x dx',desc:'Zet y links en x rechts en integreer.',maak:lScheiden},
+  {id:9,niv:['ho'],title:'Logistische groei',ex:'y′ = 0,5y(1 − y/100)',desc:'Groei met een bovengrens.',maak:lLogistisch},
+  {id:10,niv:['ho'],title:'Integrerende factor',ex:'y′ + 2y = 6',desc:'Los een lineaire vergelijking op.',maak:lFactor},
+  {id:11,niv:['ho'],title:'Mengvat',ex:'Z′ = 20 − 0,1Z',desc:'Stel op en los op: zout in een vat.',maak:lMengvat},
+  {id:12,niv:['ho'],title:'Tweede orde',ex:'y″ + 2y′ + 5y = 0',desc:'Vind de vorm van de oplossing met λ.',maak:lTweede},
+  {id:13,title:'Alles door elkaar',ex:'alle soorten',desc:'Kies zelf de aanpak.',maak:()=>kies(NIV==='ho'?[...VWO,...EXTRA]:VWO)()}];
+
+/* ---------- Vrij proberen ---------- */
+const VD={
+  min:{t:'y′ = x − y',F:(x,y)=>x-y,z:'Alle oplossingen gaan naar de lijn y = x − 1.'},half:{t:'y′ = ½y',F:(x,y)=>y/2,z:'Hoe verder van de x-as, hoe steiler.'},een:{t:'y′ = 1 − y',F:(x,y)=>1-y,z:'Alle oplossingen gaan naar y = 1.'},
+  keer:{t:'y′ = ½xy',F:(x,y)=>x*y/2,z:'Links van de y-as gaan de oplossingen naar de x-as toe, rechts ervan weg.'},log:{t:'y′ = y(1 − ½y)',F:(x,y)=>y*(1-y/2),z:'y = 2 is stabiel, y = 0 niet.'},sin:{t:'y′ = cos x',F:x=>Math.cos(x),z:'De helling hangt alleen van x af. De oplossingen liggen precies boven elkaar.'}};
+const VM={
+  koel:{t:'Thee koelt af',F:(k,M)=>(t,y)=>k*(M-y),f:(k,M)=>`y′ = ${nl(k)}(${M} − y)`,g:'kamer',M:[0,40,20],y:[0,100,90],z:'Een groot verschil geeft een snelle daling. De thee gaat naar de temperatuur van de kamer.'},
+  log:{t:'Groei met een grens',F:(k,M)=>(t,y)=>k*y*(1-y/Math.max(M,1)),f:(k,M)=>`y′ = ${nl(k)}y(1 − y/${Math.max(M,1)})`,g:'grens',M:[20,100,80],y:[0,100,5],z:'Halverwege de grens is de groei het snelst.'},
+  oogst:{t:'Groei met vangst',F:(k,M)=>(t,y)=>y<=0?0:k*(y-M),f:(k,M)=>`y′ = ${nl(k)}y − ${nl(r2(k*M))}`,g:'evenwicht',M:[10,60,40],y:[0,100,42],z:'Dit evenwicht is instabiel. Begin je eronder, dan sterft alles uit.'}};
+let V=Object.assign({modus:'veld',d:'min',x:-2,y:2,h:.5,m:'koel',k:.2,g:20,b:90},lees('vrij',{}));if(!VD[V.d])V.d='min';if(!VM[V.m])V.m='koel';
+const kiesveld=(id,o,w,vt)=>`<label class="veld"><span>${vt}</span><select id="${id}" style="min-height:44px;font-size:1.1rem">${Object.entries(o).map(([k,q])=>`<option value="${k}" ${k===w?'selected':''}>${esc(q.t)}</option>`).join('')}</select></label>`;
+function renderVrij(){
+  const m=V.modus,S=VM[V.m];
+  $('#left').innerHTML=`<section class="card">${vrijKop('<p>Bij <i>Veld</i> kies je een startpunt en volg je de streepjes. Bij <i>Euler</i> zet je losse stappen en zie je hoe ver je ernaast zit. Bij <i>Model</i> kijk je hoe iets afkoelt, groeit of uitsterft.</p>','Verschuif het begin en kijk hoe de grafiek loopt.')}
+    <div class="pick"><h3>Kies wat je onderzoekt</h3><span class="seg" role="group" aria-label="Wat onderzoek je">${[['veld','Veld'],['euler','Euler'],['model','Model']].map(([k,t])=>`<button type="button" data-modus="${k}" aria-pressed="${m===k}">${t}</button>`).join('')}</span></div>
+    ${m==='model'?kiesveld('vk',VM,V.m,'Situatie')+schuif('k','k',.05,1,.05,V.k)+schuif('g',S.g,S.M[0],S.M[1],5,V.g)+schuif('b','begin',S.y[0],S.y[1],1,V.b):kiesveld('vk',VD,V.d,'Vergelijking')+(m==='veld'?schuif('x','start x',-4,4,.5,V.x):schuif('h','stap',.1,2,.1,V.h))+schuif('y','start y',-3,3,.25,V.y)}
+    <p class="formule" id="vform" aria-live="polite"></p><table class="telling"><tbody id="vtab"></tbody></table></section>`;
+  $('#left').querySelectorAll('[data-modus]').forEach(b=>b.onclick=()=>{V.modus=b.dataset.modus;renderVrij();$(`[data-modus="${V.modus}"]`).focus();});
+  $('#vk').onchange=e=>{if(m==='model'){V.m=e.target.value;V.g=VM[V.m].M[2];V.b=VM[V.m].y[2];}else V.d=e.target.value;renderVrij();$('#vk').focus();};
+  $('#left').querySelectorAll('input[type=range]').forEach(s=>s.oninput=()=>{const k=s.id.slice(2);V[k]=r2(+s.value);$('#o_'+k).textContent=nl(V[k]);vrijBeeld();});
+  vrijBeeld();
+}
+function vrijBeeld(){
+  bewaar('vrij',V);const rw=(x,y)=>`<tr><td>${x}</td><td>${y}</td></tr>`,g=x=>!Number.isFinite(x)||Math.abs(x)>9999?'heel ver weg':nl(r2(x)),v={x0:-5,x1:5,y0:-5,y1:5};
+  if(V.modus==='model'){const S=VM[V.m],F=S.F(V.k,V.g),w={x0:-1,x1:20,y0:-8,y1:110,sx:2,sy:10},e=V.m==='log'?Math.max(V.g,1):V.g,q=[1,5,20].map(t=>rk(F,0,V.b,t,800));
+    toon(graf({v:w,as:['t','y'],titel:S.f(V.k,V.g),f:[],onder:veld(w,F),hlijn:[{y:e,t:S.g}],boven:baan(w,F,0,V.b,'var(--vak)',0),punten:[{x:0,y:V.b,cls:'top'}],alt:`${S.t}: richtingsveld en oplossing vanaf ${V.b}`}));
+    $('#vform').textContent=S.f(V.k,V.g);$('#vtab').innerHTML=[1,5,20].map((t,i)=>rw(`y(${t})`,V.m==='oogst'&&q[i]<=.01?'uitgestorven':g(q[i]))).join('');caption(S.t,S.z);return;}
+  const S=VD[V.d];
+  if(V.modus==='veld'){const m=S.F(V.x,V.y);toon(graf({v,titel:S.t,f:[],onder:veld(v,S.F),boven:baan(v,S.F,V.x,V.y),punten:[{x:V.x,y:V.y,cls:'top'}],alt:`Richtingsveld van ${S.t} met de oplossing door (${nl(V.x)}; ${nl(V.y)})`}));
+    $('#vform').textContent=`${S.t}, door (${nl(V.x)}; ${nl(V.y)})`;$('#vtab').innerHTML=rw('helling in het startpunt',nl(r2(m)))+rw(`y(${nl(V.x+1)})`,g(rk(S.F,V.x,V.y,V.x+1)));caption('Volg de streepjes',S.z);return;}
+  const w={x0:-1,x1:5,y0:-5,y1:5,sx:.5},n=Math.floor(4/V.h+1e-9),P=euler(S.F,0,V.y,V.h,n),t=r2(n*V.h),E=rk(S.F,0,V.y,t),B=P.findIndex(q=>Math.abs(q[1])>5),Q=(B<0?P:P.slice(0,B));
+  toon(graf({v:w,titel:S.t,f:[],onder:veld(w,S.F),boven:baan(w,S.F,0,V.y,'var(--vak)',0)+pad(w,Q,'#b45309','stroke-dasharray="9 5"'),punten:Q.map(q=>({x:q[0],y:q[1],cls:'top'})),alt:`Oplossing van ${S.t} en de benadering met stappen van ${nl(V.h)}`}));
+  $('#vform').textContent=`${n} ${n===1?'stap':'stappen'} van ${nl(V.h)}`;$('#vtab').innerHTML=rw(`Euler: y(${nl(t)})`,g(P.at(-1)[1]))+rw(`echt: y(${nl(t)})`,g(E))+rw('verschil',g(Math.abs(P.at(-1)[1]-E)));caption('Methode van Euler','De streeplijn is Euler. Maak de stap kleiner: de streeplijn komt dichter bij de echte oplossing.');
+}
+
+/* ---------- Uitleg ---------- */
+const WV={x0:-1,x1:7,y0:-1,y1:7},LOS=(F,starts,o={})=>{const v=o.v||WV;return graf({v,titel:o.titel,as:o.as,f:[],onder:veld(v,F),hlijn:o.hlijn||[],boven:starts.map(q=>baan(v,F,o.x??0,q,'var(--vak)',o.van??0)).join('')+(o.boven?o.boven(v):''),punten:(o.punten??starts.map(q=>({x:o.x??0,y:q,cls:'top'}))),alt:o.alt});};
+const WALKS=[
+  {n:'Wat is een differentiaalvergelijking?',s:[
+    {id:'idee',t:'Een regel voor de helling',p:'Bij een gewone vergelijking zoek je een getal. Bij een <b>differentiaalvergelijking</b> zoek je een <b>functie</b>. De vergelijking zegt hoe de helling y′ afhangt van y of van x. Bij y′ = ½y is de helling steeds de helft van de hoogte.',sc:()=>LOS((x,y)=>y/2,[1],{titel:'y′ = ½y',punten:[1,2,4].map(q=>({x:2*Math.log(q),y:q,t:`helling ${nl(q/2)}`,plaats:'onder'})),alt:'Een stijgende grafiek waarbij de helling steeds de helft van de hoogte is'})},
+    {id:'controleren',t:'Een oplossing controleren',p:'Je krijgt een functie. Klopt hij? Bereken y′ en vul y in. Neem y = 5e³ˣ bij y′ = 3y. Links: y′ = 15e³ˣ. Rechts: 3 · 5e³ˣ = 15e³ˣ. Beide kanten zijn <b>gelijk</b>, dus het klopt.',sc:()=>tekstBeeld([['y′ = 3y','var(--ink)'],['links: 15e³ˣ','var(--vak)'],['rechts: 3 · 5e³ˣ = 15e³ˣ','#b45309']],'Links en rechts komt hetzelfde uit')},
+    {id:'beginwaarde',t:'Veel oplossingen, één begin',p:'Een differentiaalvergelijking heeft oneindig veel oplossingen. Weet je ook waar je begint, dan blijft er <b>één</b> over. Dat begin heet de <b>beginwaarde</b>, bijvoorbeeld y(0) = 2.',sc:()=>LOS((x,y)=>.3*(4-y),[0,1,2,3,5,6],{punten:[{x:0,y:2,cls:'top',t:'y(0) = 2'}],alt:'Zes oplossingen met elk een ander begin'})},
+    {id:'richtingsveld',t:'Het richtingsveld',p:'Vul in elk punt x en y in. Teken daar een klein streepje met die helling. Zo krijg je een <b>richtingsveld</b>. Bij y′ = x − y is de helling in (3; 1) gelijk aan 3 − 1 = 2. Een oplossing volgt overal de streepjes.',sc:()=>{const F=(x,y)=>x-y;return LOS(F,[4],{titel:'y′ = x − y',punten:[{x:0,y:4,cls:'top'},{x:3,y:1,t:'helling 2',plaats:'onder'}],alt:'Een richtingsveld met een oplossing die de streepjes volgt'});}},
+    {id:'evenwicht',t:'Evenwicht',p:'Is y′ = 0, dan verandert er niets: een <b>evenwicht</b>. Bij y′ = ½(3 − y) is dat y = 3. Oplossingen erboven zakken en oplossingen eronder stijgen. Ze gaan er dus naartoe: het evenwicht is <b>stabiel</b>. Lopen ze ervan weg, dan is het instabiel.',sc:()=>LOS((x,y)=>.5*(3-y),[0,1.5,5,6.5],{hlijn:[{y:3,t:'y = 3'}],alt:'Oplossingen van boven en van onder gaan naar y = 3'})}]},
+  {n:'Rekenen en benaderen',s:[
+    {id:'exponentieel',t:'y′ = ky geeft een e-macht',p:'Is de helling een vast aantal keer y, dan is <b>y = A · e^(kt)</b>. A is de beginwaarde. Bij y′ = 0,3y en y(0) = 2 is y = 2e^(0,3t). De tijd om te verdubbelen is ln 2 : 0,3 ≈ 2,31.',sc:()=>LOS((x,y)=>.3*y,[2],{as:['t','y'],punten:[{x:0,y:2,cls:'top'},{x:Math.log(2)/.3,y:4,t:'verdubbeld',plaats:'onder'}],alt:'Exponentiële groei vanaf 2'})},
+    {id:'grens',t:'Naar een grens toe',p:'Bij afkoelen telt het verschil met de omgeving: y′ = k(M − y). De oplossing is <b>y = M + C · e^(−kt)</b>. Daarin is M de grens en C het verschil in het begin. Bij M = 2 en y(0) = 6 is C = 4.',sc:()=>LOS((x,y)=>.5*(2-y),[6],{as:['t','y'],hlijn:[{y:2,t:'M = 2'}],alt:'Een grafiek die daalt van 6 naar 2'})},
+    {id:'opstellen',t:'Zelf opstellen',p:'De verandering is wat <b>erbij</b> komt min wat <b>eraf</b> gaat. In een bad stroomt 8 liter per minuut. Door een lek gaat per minuut 10% van het water weg. Dan is y′ = 8 − 0,1y. Bij 80 liter is er evenwicht.',sc:()=>{const v={x0:-2,x1:40,y0:-8,y1:100,sx:5,sy:10};return LOS((x,y)=>8-.1*y,[0],{v,as:['t','y'],titel:'y′ = 8 − 0,1y',hlijn:[{y:80,t:'80 liter'}],alt:'De inhoud van het bad gaat naar 80 liter'});}},
+    {id:'euler',t:'De methode van Euler',p:'Kun je niet oplossen? Benader dan met kleine stappen: <b>nieuwe y = oude y + stap · helling</b>. Neem y′ = y, begin (0; 1) en stap 0,5. Dan is y(0,5) ≈ 1 + 0,5 · 1 = 1,5. En y(1) ≈ 1,5 + 0,5 · 1,5 = 2,25.',sc:()=>{const v={x0:-.2,x1:1.4,y0:-.5,y1:4,sx:.2,sy:.5},F=(x,y)=>y;return LOS(F,[1],{v,boven:w=>pad(w,euler(F,0,1,.5,2),'#b45309','stroke-dasharray="9 5"'),punten:euler(F,0,1,.5,2).map(q=>({x:q[0],y:q[1],cls:'top',t:nl(q[1]),plaats:'onder'})),alt:'Twee stappen van Euler onder de echte oplossing'});}},
+    {id:'stapgrootte',t:'Kleinere stappen',p:'Tijdens een stap verandert de helling eigenlijk al. Daardoor loop je een beetje <b>scheef</b>. Met kleinere stappen kijk je vaker opnieuw en wordt de fout kleiner. Halveer je de stap, dan halveert de fout ongeveer.',sc:()=>{const v={x0:-.4,x1:3.2,y0:-1,y1:20,sx:.5,sy:2},F=(x,y)=>y;return LOS(F,[1],{v,boven:w=>pad(w,euler(F,0,1,1,3),'#b45309','stroke-dasharray="9 5"')+pad(w,euler(F,0,1,.25,12),'#7c3aed','stroke-dasharray="3 5"')+label(X(w,2.75),Y(w,4.6),'stap 1','#b45309')+label(X(w,2.9),Y(w,9.6),'stap 0,25','#7c3aed'),punten:[],alt:'Met stap 0,25 kom je dichter bij de echte oplossing dan met stap 1'});}}]},
+  {n:'Scheiden van variabelen',s:[
+    {id:'scheiden',t:'y links, x rechts',p:'Schrijf y′ als <b>dy/dx</b>. Kun je alles met y naar links brengen en alles met x naar rechts? Dan kun je de variabelen scheiden. dy/dx = 6x²y wordt <b>1/y dy = 6x² dx</b>. Bij y′ = x + y lukt dat niet.',sc:()=>tekstBeeld([['dy/dx = 6x² · y','var(--ink)'],['↓ deel door y, keer dx','var(--soft,#4b5563)',20],['1/y dy = 6x² dx','var(--vak)']],'Alles met y staat links, alles met x rechts')},
+    {id:'integreren',t:'Integreer beide kanten',p:'Links: ∫ 1/y dy = ln |y|. Rechts: ∫ 6x² dx = 2x³. Samen: ln |y| = 2x³ + <b>C</b>. Neem e tot die macht: y = e^C · e^(2x³), kort <b>y = K · e^(2x³)</b>. De beginwaarde geeft K.',sc:()=>{const v={x0:-2,x1:2,y0:-1,y1:8,sx:.5};return LOS((x,y)=>6*x*x*y,[1,2,3],{v,van:-2,alt:'Drie oplossingen met K = 1, 2 en 3'});}},
+    {id:'logistisch',t:'Groei met een grens',p:'Een groep kan niet eeuwig groeien: y′ = ky(1 − y/M). Is y klein, dan lijkt het op y′ = ky. Dicht bij de grens <b>M</b> wordt de groei bijna 0. Het snelst gaat het bij <b>½M</b>. De oplossing is y = M/(1 + a · e^(−kt)).',sc:()=>{const v={x0:-1,x1:11,y0:-8,y1:100,sx:1,sy:10};return LOS((x,y)=>.9*y*(1-y/80),[4],{v,as:['t','y'],hlijn:[{y:80,t:'M'},{y:40,t:'½M'}],alt:'Een S-vormige groeikromme'});}}]},
+  {n:'Lineaire vergelijkingen',s:[
+    {id:'factor',t:'De integrerende factor',p:'Bij y′ + p(x) · y = q(x) lukt scheiden vaak niet. Vermenigvuldig dan alles met <b>μ = e^(∫p dx)</b>. Links staat dan precies de afgeleide van een product: <b>(μ · y)′</b>. Dat kun je integreren.',sc:()=>tekstBeeld([['y′ + p · y = q','var(--ink)'],['μ · y′ + μ · p · y = μ · q','#b45309'],['(μ · y)′ = μ · q','var(--vak)']],'Met de factor staat links een afgeleide van een product')},
+    {id:'factor-voorbeeld',t:'Een voorbeeld',p:'Neem y′ + 5y = 10. De factor is μ = e^(5x). Dus (e^(5x) · y)′ = 10e^(5x). Integreren geeft e^(5x) · y = 2e^(5x) + C. Deel alles door e^(5x): <b>y = 2 + C · e^(−5x)</b>. Vergeet C niet te delen.',sc:()=>{const v={x0:-.2,x1:1.6,y0:-1,y1:6,sx:.2};return LOS((x,y)=>10-5*y,[0,1,4,5.5],{v,hlijn:[{y:2,t:'y = 2'}],alt:'Alle oplossingen gaan naar y = 2'});}},
+    {id:'mengvat',t:'Het mengvat',p:'In een vat van 50 liter stroomt per minuut 4 liter met 6 gram zout per liter. Er stroomt ook 4 liter uit. Erbij: 24 gram per minuut. Eraf: 4/50 van het zout. Dus <b>Z′ = 24 − 0,08Z</b>. De grens is 24 : 0,08 = 300 gram.',sc:()=>{const v={x0:-3,x1:60,y0:-25,y1:350,sx:5,sy:50};return LOS((x,y)=>24-.08*y,[0],{v,as:['t','Z'],hlijn:[{y:300,t:'300 gram'}],alt:'De hoeveelheid zout gaat naar 300 gram'});}},
+    {id:'tweede-orde',t:'Tweede orde',p:'Een veer trekt harder als je hem verder uitrekt. Dan staat er een <b>y″</b> in de vergelijking. Probeer y = e^(λx) in y″ + 2y′ + 10y = 0. Dat geeft λ² + 2λ + 10 = 0, dus λ = −1 ± 3i. De oplossing is een <b>gedempte trilling</b>: e⁻ˣ(A cos 3x + B sin 3x).',sc:()=>graf({v:{x0:0,x1:5,y0:-3,y1:4,sx:.5},f:[{f:x=>3*Math.exp(-x)*Math.cos(3*x)},{f:x=>3*Math.exp(-x),cls:'g-f2'},{f:x=>-3*Math.exp(-x),cls:'g-f2'}],alt:'Een trilling die steeds kleiner wordt'})}]},
+  {n:'Veelgemaakte fouten',s:[
+    {id:'fout-constante',t:'C te laat opschrijven',p:'Schrijf + C <b>meteen</b> bij het integreren. Daarna reken je met C mee. Achteraf erbij plakken geeft een andere functie.',sc:()=>foutBeeld('ln y = 3x → y = e^(3x)\ndus y = e^(3x) + C','ln y = 3x + C\ny = K · e^(3x)')},
+    {id:'fout-minteken',t:'Een verkeerd minteken',p:'Controleer het teken met een getal. Thee van 90 °C in een kamer van 20 °C moet <b>afkoelen</b>, dus y′ moet dan negatief zijn.',sc:()=>foutBeeld('y′ = 0,1(y − 20)\ny = 90 geeft y′ = 7','y′ = −0,1(y − 20)\ny = 90 geeft y′ = −7')},
+    {id:'fout-euler',t:'Steeds dezelfde helling',p:'Bij Euler bereken je na <b>elke stap</b> de helling opnieuw, in het nieuwe punt.',sc:()=>foutBeeld('y′ = 2y, y(0) = 1, stap 1\n1 → 3 → 5','y′ = 2y, y(0) = 1, stap 1\n1 → 3 → 9')}]}];
+const startBeeld=()=>LOS((x,y)=>x-y,[4,1],{alt:'Een richtingsveld met twee oplossingen'});
+const LAB={id:'differentiaalvergelijkingen',NIVEAUS:[['vwo','vwo'],['ho','hbo/wo']],uitlegNiv:{ho:['scheiden','integreren','logistisch','factor','factor-voorbeeld','mengvat','tweede-orde','fout-constante']},titel:'Differentiaalvergelijkingen',LEVELS,startBeeld,startCap:'Volg de streepjes',WALKS,HULP,renderVrij,
+  leerpadNoot:'Primitieven herhaal je bij <a href="integreren.html">Integreren</a>.',
+  uitlegInfo:['Wat is een differentiaalvergelijking?','Een differentiaalvergelijking is een regel voor de helling van een functie. Je zoekt de functie die overal aan die regel voldoet. Zo beschrijf je hoe iets verandert: temperatuur, een groep dieren of een medicijn in het bloed.'],
+  doelen:['Je kunt controleren of een functie een oplossing is.','Je kunt een differentiaalvergelijking opstellen bij een situatie.','Je kunt een richtingsveld lezen en een helling berekenen.','Je kunt een evenwicht vinden en zeggen of het stabiel is.','Je kunt rekenen met exponentiële groei en met groei naar een grens.','Je kunt een oplossing benaderen met de methode van Euler.','Hbo/wo: je kunt een vergelijking oplossen door variabelen te scheiden.','Hbo/wo: je kunt rekenen met logistische groei.','Hbo/wo: je kunt een lineaire vergelijking oplossen met een integrerende factor.','Hbo/wo: je kunt de vorm van de oplossing van een vergelijking van de tweede orde vinden.'],
+  opRij:`<div class="tabelvak"><table><thead><tr><th>vergelijking</th><th>oplossing</th><th>gedrag</th></tr></thead><tbody>
+    <tr><td>y′ = ky</td><td>y = A · e^(kt)</td><td>groeit (k &gt; 0) of gaat naar 0</td></tr><tr><td>y′ = k(M − y)</td><td>y = M + C · e^(−kt)</td><td>gaat naar M</td></tr><tr><td>y′ = ky(1 − y/M)</td><td>y = M/(1 + a · e^(−kt))</td><td>S-vorm, gaat naar M</td></tr><tr><td>y′ = g(x) · h(y)</td><td>∫ 1/h(y) dy = ∫ g(x) dx</td><td>scheiden</td></tr><tr><td>y′ + p(x)y = q(x)</td><td>(μy)′ = μq, met μ = e^(∫p dx)</td><td>lineair</td></tr></tbody></table></div>
+    <p class="hand">Euler: nieuwe y = oude y + stap · helling. Evenwicht: y′ = 0.</p>`};
+start();
+</script>
+</body>
+</html>
