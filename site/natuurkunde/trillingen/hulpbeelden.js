@@ -9,7 +9,9 @@ const baan = r => { const u = r.u ?? klok.s * (r.v || .3), h = TAU * u; return `
 const kuil = r => { const u = r.vast ?? cos(TAU * .4 * klok.s), x = 110 * u; return `<path d="M-140 ${f(-140 * 140 / 150)}Q0 ${f(140 * 140 / 150)} 140 ${f(-140 * 140 / 150)}" fill="none" stroke="${INKT}" stroke-width="5"/><circle cx="${f(x)}" cy="${f(-x * x / 150 - 14)}" r="12" fill="${VAK}" ${RAND}/>`; };
 /* Kar met lading aan een elastiek: n dozen, trilt met T ~ √n. */
 const kar = r => { const x = 40 * sin(TAU * klok.s * .9 / Math.sqrt(r.n)); return `<path d="M-150 -14${Array.from({ length: 12 }, (_, i) => `L${f(-150 + (150 + x - 34) * (i + 1) / 13)} ${i % 2 ? -7 : -21}`).join('')}L${f(x - 34)} -14" fill="none" stroke="${INKT}" stroke-width="2.4"/>${Array.from({ length: r.n }, (_, i) => `<rect x="${f(x - 30 + (i % 2) * 30)}" y="${-50 - 28 * Math.floor(i / 2)}" width="29" height="27" fill="${i ? BLAUW : VAK}" ${RAND}/>`).join('')}<rect x="${f(x - 34)}" y="-23" width="68" height="10" fill="${GRIJS}" ${RAND}/><circle cx="${f(x - 20)}" cy="-7" r="7" fill="${INKT}"/><circle cx="${f(x + 20)}" cy="-7" r="7" fill="${INKT}"/>`; };
-const S = { soorten: { schommel, baan, kuil, kar } }, balk = L(110, 24, 140, 0, { d: 6 }), grond = L(20, 200, 320, 0);
+/* Lekkende kraan: elke r.T seconden een druppel. */
+const kraan = r => { const u = (klok.s / r.T % 1) * r.T, y = 34 + Math.max(0, u - .12) ** 2 * 420; return `<path d="M-60 -10H-6Q14 -10 14 12V26H-6V14Q-6 10 -12 10H-60z" fill="${GRIJS}" ${RAND}/><path d="M-34 -10V-24M-48 -24H-20" stroke="${INKT}" stroke-width="5" stroke-linecap="round"/>${y < 128 ? `<path d="M4 ${f(y - 8)}q-8 13 0 17q8 -4 0 -17z" fill="${BLAUW}" ${RAND}/>` : ''}<path d="M-30 136H38L32 160H-24z" fill="${WIT}" ${RAND}/>`; };
+const S = { soorten: { kraan, schommel, baan, kuil, kar } }, balk = L(110, 24, 140, 0, { d: 6 }), grond = L(20, 200, 320, 0);
 film('tr-schommel', 'Eén trilling is heen én terug. Van voor naar achter is pas een halve trilling.', 215, { b: balk, g: grond },
   ['Een schommel begint achteraan.', { s: ['schommel', 180, 26, { vast: -40 }], t: T(60, 60, 'start') }],
   ['Hij is nu vooraan. Dit is pas een halve trilling.', { s: ['schommel', 180, 26, { vast: 40 }], t: T(300, 60, '½ T') }],
@@ -34,3 +36,6 @@ film('tr-duwen', 'Duw je een schommel op het goede moment, dan komt hij steeds h
   ['Duw elke keer als hij terugkomt. Elk duwtje geeft er wat energie bij.', { s: ['schommel', 180, 26, { a: 30 }], p: P(50, 120, 46, 0, { d: 7 }) }],
   ['Na veel kleine duwtjes gaat hij heel hoog. Dat is resonantie.', { s: ['schommel', 180, 26, { a: 52 }], p: P(20, 110, 46, 0, { d: 7 }) }],
   ['Duw je in een ander tempo, dan rem je hem de ene keer en help je hem de andere keer.', { s: ['schommel', 180, 26, { a: 10 }], p: P(50, 120, 46, 0, { d: 7 }), q: P(310, 120, -46, 0, { d: 7, k: '#2b6cb0' }) }], S);
+film('tr-kraan', 'Een lekkende kraan. Eerst valt er elke seconde een druppel, daarna elke halve seconde.', 210, {},
+  ['Tussen twee druppels zit 1 seconde. Dat zijn 60 druppels per minuut.', { k: ['kraan', 110, 36, { T: 1 }], t: T(250, 80, 'T = 1 s'), u: T(250, 112, '60 per minuut') }],
+  ['Nu zit er een halve seconde tussen. Dat zijn 60/0,5 = 120 druppels per minuut.', { k: ['kraan', 110, 36, { T: .5 }], t: T(250, 80, 'T = 0,5 s'), u: T(250, 112, '120 per minuut') }], S);

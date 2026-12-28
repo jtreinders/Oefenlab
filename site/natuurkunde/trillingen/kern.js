@@ -25,6 +25,9 @@ export function gedwongen(t, f, f0, d, a) {
   return A * Math.sin(w * t - na) + Math.exp(-d * t) * (c * Math.cos(w1 * t) + s * Math.sin(w1 * t));
 }
 
+/** Vereenvoudigd cardiogram (mV): kleine golf, scherpe piek op t = 0,3·T, brede golf. Eén hartslag duurt T seconde. */
+export const hart = (t, T) => { const p = (t % T + T) % T, w = Math.sqrt(T), g = (m, b, h) => h * Math.exp(-(((p - .3 * T - m * w) / (b * w)) ** 2)); return g(-.16, .035, .14) + g(-.032, .011, -.12) + g(0, .013, 1.1) + g(.034, .012, -.28) + g(.26, .055, .28); };
+
 /* ---------- leerpad ---------- */
 export const LEVELS = [
   {id: 'aflezen', titel: 'Een (u,t)-diagram aflezen', ex: 'f = 1/T', desc: 'Lees de amplitude en de trillingstijd af. Bereken de frequentie.'},
@@ -43,6 +46,9 @@ const PLEK = [   // naam, uitwijking als deel van A, richting van de snelheid
 export {PLEK};
 const MAKERS = {
   aflezen(nv, r) {
+    if (r() < .2) { const T = kies([.5, .6, .75, .8, 1, 1.2], r), W = 4, n = Math.floor((W - .3 * T) / T); return {tag: 'cardiogram', prompt: 'Je ziet een cardiogram: de spanning die het hart maakt, gemeten op de huid. Elke scherpe piek hoort bij één hartslag.', beeld: {scene: 'hart', T, W}, samen: `De periode is ${k(T)} s. Dat zijn 60/${k(T)} = ${k(60 / T)} slagen per minuut.`, stappen: [
+      getal('Hoe lang duurt één hartslag?', T, 's', `Neem meer hartslagen. Tussen de eerste en de laatste piek zitten er ${n}. Deel de tijd door ${n}.`, {toonT: true}, [[1 / T, 'Dat is het aantal slagen per seconde.']], {tol: .05}),
+      getal('Hoeveel slagen per minuut zijn dat?', 60 / T, 'per minuut', 'Een minuut is 60 s. Hoe vaak past de periode daarin?', {}, [[60 * T, 'Je hebt vermenigvuldigd. Deel 60 door de periode.'], [1 / T, 'Dat is per seconde.']], {tol: .05})]}; }
     const T = kies([.4, .5, .8, 1, 1.25, 1.6, 2, 2.5], r), A = kies([1, 1.5, 2, 2.5, 3, 4], r), n = kies([2, 3, 4], r), W = [1, 2, 3, 4, 5, 6, 8, 10, 12].find(w => w >= n * T), hoeveel = Math.floor(W / T + 1e-9);
     return {tag: 'diagram', prompt: 'Je ziet het (u,t)-diagram van een trilling. Lees af en bereken de frequentie.', beeld: {scene: 'diagram', T, A, W}, samen: `De amplitude is ${k(A)} cm. T = ${k(T)} s, dus f = 1/T = ${k(1 / T)} Hz.`, stappen: [
       getal('Hoe groot is de amplitude?', A, 'cm', 'Meet van de evenwichtsstand tot de hoogste stand.', {toonA: true}, [[2 * A, 'Dat is de afstand van laag naar hoog. De amplitude is de helft.']]),

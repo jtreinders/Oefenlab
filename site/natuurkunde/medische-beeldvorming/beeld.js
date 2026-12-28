@@ -1,6 +1,6 @@
 /* Medische beeldvorming – het beeld. Geen DOM. Verzwakking, CT-beeld, tijden en doses komen uit kern.js. */
 import {komma as k, DHALF, BEEN, door, CTN, ct, echotijd, larmor, over, DOSIS, TECHNIEK} from './kern.js';
-import {INKT, VAK, BLAUW, GRIJS, ZACHT, TAU, f, klem, tx, lijn, stip, bol, pijl, maat} from '../../gedeeld/tekenbouw.js';
+import {INKT, VAK, BLAUW, GRIJS, ZACHT, TAU, f, klem, tx, lijn, stip, bol, pijl, maat, stap} from '../../gedeeld/tekenbouw.js';
 const reeks = (n, fn) => Array.from({length: n}, (_, i) => fn(i)), toeval = i => { const x = Math.sin(i * 127.1 + 11.7) * 43758.5453; return x - Math.floor(x); };
 const HUID = '#f6d5bd', SPIER = '#e9a79a', BOT = '#fff6dc', LOOD = '#7a8594', GEEL = '#d97706', NACHT = '#0b0f19';
 const grijs = v => { const q = Math.round(255 * klem(v, 0, 1)); return `rgb(${q},${q},${q})`; };
@@ -27,6 +27,15 @@ const S = {
         + (B.geheim ? '' : lijn([[X(Math.min(5, n)), gy], [X(Math.min(5, n)), Y(.5 ** n)], [gx, Y(.5 ** n)]], VAK, 1.8, stip) + bol(X(Math.min(5, n)), Y(.5 ** n), 6) + tx(X(Math.min(3.6, n)) + 12, Y(.5 ** n) - 10, `${k(100 * .5 ** n)} %`, 'start', 16, VAK)),
       los: t => reeks(32, i => { const rij = i % 16, rond = Math.floor(t * .4 + i * .31), u = (t * .4 + i * .31) % 1, y = 70 + rij * 10.7, q = toeval(i * 9 + rond * 7), diep = -Math.log2(1 - q), st = x0 + 26 * diep, x = 14 + 222 * u, weg = diep < n; return weg && x > st ? (x < st + 22 ? `<circle cx="${f(Math.min(st, x0 + br))}" cy="${f(y)}" r="${f(2 + (x - st) / 5)}" fill="none" stroke="${VAK}" stroke-width="2"/>` : '') : foton(x + 6, y, 1, 0); }).join(''), eind: 1,
       label: `Straling van ${E} kilo-elektronvolt gaat door ${stof}. ${B.geheim ? '' : `Na ${k(n)} halveringsdiktes is er ${k(100 * .5 ** n)} procent over.`}`, legenda: []};
+  },
+  /* Doorlaatkromme of vervalkromme: 100 stippen vallen een voor een weg, de grafiek loopt mee. H = halveringsdikte of halveringstijd. */
+  kromme(B) {
+    const {soort, H, max, een} = B, verval = soort === 'verval', gx = 230, gw = 226, gy = 262, gh = 200, X = q => gx + gw * q / max, Y = p => gy - gh * p / 100, dx = stap(max, 6), rang = reeks(100, i => i).sort((a, b) => toeval(a * 3 + 1) - toeval(b * 3 + 1)), weg = i => -H * Math.log2((rang[i] + .5) / 100);
+    const rooster = reeks(Math.floor(max / dx + 1e-9) * 2, i => (i + 1) * dx / 2).map(q => lijn([[X(q), gy], [X(q), Y(100)]], '#e1e6ee', 1)).join('') + reeks(10, i => (i + 1) * 10).map(p => lijn([[gx, Y(p)], [gx + gw, Y(p)]], '#e1e6ee', 1)).join('');
+    return {vast: tx(94, 26, verval ? 'van 100 kernen' : 'van 100 fotonen', 'middle', 14) + rooster + lijn([[gx, Y(100) - 12], [gx, gy], [gx + gw + 8, gy]], INKT, 2) + [0, 25, 50, 75, 100].map(p => lijn([[gx - 5, Y(p)], [gx, Y(p)]], INKT, 1.6) + tx(gx - 8, Y(p) + 5, p, 'end', 13, ZACHT)).join('') + reeks(Math.floor(max / dx + 1e-9), i => (i + 1) * dx).map(q => lijn([[X(q), gy], [X(q), gy + 5]], INKT, 1.6) + tx(X(q), gy + 20, k(q), 'middle', 13, ZACHT)).join('') + tx(gx + 10, 36, verval ? 'activiteit (%)' : 'doorgelaten (%)', 'start', 14) + tx(gx + gw + 8, gy + 42, verval ? `tijd (${een})` : `dikte (${een})`, 'end', 14) + lijn(reeks(81, i => [X(max * i / 80), Y(100 * .5 ** (max * i / 80 / H))]), BLAUW, 3)
+        + (B.open && !B.lees ? '' : lijn([[gx, Y(50)], [X(H), Y(50)], [X(H), gy]], VAK, 2.4, stip) + (B.open && B.lees !== 'klaar' ? '' : tx(X(H) + 8, gy - 10, `${k(H)} ${een}`, 'start', 15, VAK))),
+      los: t => { const q = Math.min(max, max * ((t % 11) / 9)), n = reeks(100, i => weg(i) > q).filter(Boolean).length; return reeks(100, i => { const x = 24 + (i % 10) * 15.6, y = 48 + Math.floor(i / 10) * 20; return weg(i) > q ? `<circle cx="${f(x)}" cy="${y}" r="5.5" fill="${VAK}" stroke="${INKT}" stroke-width="1.4"/>` : `<circle cx="${f(x)}" cy="${y}" r="4" fill="none" stroke="${GRIJS}" stroke-width="1.3"/>`; }).join('') + tx(94, 262, `nog ${n}`, 'middle', 16, VAK) + bol(X(q), Y(100 * .5 ** (q / H)), 6); }, eind: 4,
+      label: `${verval ? 'Vervalkromme: de activiteit' : 'Doorlaatkromme: het doorgelaten percentage'} daalt steeds minder snel.${B.open && B.lees !== 'klaar' ? '' : ` Bij ${k(H)} ${een} is de helft over.`}`, legenda: []};
   },
   /* Buis en detector draaien om de borstkas; rechts het berekende beeld uit n richtingen. */
   ct(B) {

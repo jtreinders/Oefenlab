@@ -8,6 +8,8 @@ export const HULP = {
     meer: '<p>Bot bevat calcium. Dat heeft meer protonen in de kern dan de atomen in spier. Zulke atomen absorberen röntgenstraling veel beter. Bot heeft ook een grotere dichtheid.</p>' },
   'halvering': { snap: `<p>Vouw een papier steeds dubbel. Elke keer is de helft over. Na drie keer heb je geen 3 keer zo weinig, maar 8 keer zo weinig.</p>${beeld('mb-helft')}`,
     meer: '<p>Eén foton wordt helemaal geabsorbeerd of helemaal niet. Je weet nooit vooraf welk. Pas bij heel veel fotonen klopt de regel van de helft goed.</p>' },
+  'kromme': { snap: `<p>Aflezen doe je in twee stappen. Eerst opzij, dan naar beneden.</p>${beeld('mb-aflezen')}`,
+    meer: '<p>Je mag ook bij een ander punt beginnen. Zoek 80 % en daarna 40 %. Het verschil in dikte is weer precies één halveringsdikte. Zo kun je je antwoord controleren.</p>' },
   'energie': { snap: '<p>Kijk naar twee glazen thee: één sterke en één slappe. Met een zwakke lamp zie je het verschil goed. Met een felle schijnwerper erachter lijken ze allebei licht. Te veel energie maakt het verschil klein.</p>',
     meer: '<p>Bij 50 keV is de halveringsdikte van spier ruim 3 keer zo groot als die van bot. Bij 100 keV is dat nog maar 2 keer. Voor een borst neemt de laborant lage energie, voor een dikke buik hogere.</p>' },
   'ct': { snap: `<p>Twee bomen staan achter elkaar. Van voren zie je er maar één. Loop je eromheen, dan zie je dat het er twee zijn. De CT-scanner loopt ook om je heen.</p>${beeld('mb-bomen')}`,
@@ -23,7 +25,7 @@ export const HULP = {
   'activiteit': { snap: '<p>Reken in stappen van 6 uur. Begin: 100 %. Na 6 uur: 50 %. Na 12 uur: 25 %. Na 18 uur: 12,5 %. Na 24 uur: 6,25 %.</p>',
     meer: '<p>Fluor-18 heeft een halveringstijd van 110 minuten. Het ziekenhuis kan het dus niet lang bewaren. Het wordt dezelfde dag nog gemaakt met een deeltjesversneller.</p>' },
   'pet': { snap: `<p>Een vriend staat tussen twee anderen en gooit tegelijk twee ballen weg, precies de andere kant op. Jij ziet alleen wie de ballen vangt. Trek een lijn tussen de vangers. Daar ergens op stond je vriend.</p>${beeld('mb-ballen')}`,
-    meer: '<p>De massa van het elektron en het positron wordt omgezet in energie: E = m·c². Elk foton krijgt 511 keV. Aan die energie herkent de scanner de goede fotonen.</p>' },
+    meer: '<p>De massa van het elektron en het positron wordt omgezet in energie: E = m·c². Elk foton krijgt 511 keV. Aan die energie herkent de scanner de goede fotonen.</p><p>Andersom kan ook. Een foton met heel veel energie kan vlak bij een atoomkern veranderen in een elektron en een positron. Dat heet <b>creatie van een elektron-positronpaar</b>. Daar is minstens 2 · 511 keV = 1022 keV voor nodig.</p>' + beeld('mb-paar') },
   'dosis': { snap: `<p>Giet een gieter leeg over één plant. Die wordt kletsnat. Verdeel je hetzelfde water over vier planten, dan krijgt elke plant een kwart. Zo telt bij dosis de energie per kilogram.</p>${beeld('mb-gieter')}`,
     meer: '<p>De <b>effectieve dosis</b> houdt er ook rekening mee welk orgaan straling krijgt. Daarmee kun je een foto van je arm vergelijken met een scan van je buik. De getallen in het diagram zijn effectieve doses.</p>' }
 };

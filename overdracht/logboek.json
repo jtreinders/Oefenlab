@@ -14391,6 +14391,26 @@
     ]
   },
   {
+    "id": "natuurkunde-syllabus-2027",
+    "publicatiedatum": null,
+    "titel": "Cardiogram en halvering aflezen",
+    "omschrijving": "Bij Trillingen lees je nu ook een cardiogram af. Bij Medische beeldvorming lees je de halveringsdikte en de halveringstijd af uit een grafiek. Docenten zien per lab wat bij het examen van 2027 hoort.",
+    "vak": "natuurkunde",
+    "lab": null,
+    "onderdeel": "Natuurkunde",
+    "url": "natuurkunde/medische-beeldvorming/index.html",
+    "type": "verbeterd",
+    "prs": [
+      2707
+    ],
+    "status": "concept",
+    "publicatiebewijs": null,
+    "bewijsbestanden": [
+      "natuurkunde/trillingen/uitleg.js",
+      "natuurkunde/medische-beeldvorming/uitleg.js"
+    ]
+  },
+  {
     "id": "elektriciteit-in-huis-nieuw",
     "publicatiedatum": null,
     "titel": "Nieuw: Elektriciteit in huis",
