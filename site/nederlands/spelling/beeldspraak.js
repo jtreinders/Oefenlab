@@ -1,5 +1,8 @@
 // Lab "Beeldspraak" (leerjaar 2): vergelijking, metafoor en personificatie. Eigen zinnen (geschreven voor Oefenlab, 2026). Zie taallab.js voor de notatie.
+import HULP from './hulp/beeldspraak.js';
+
 export default {
+  hulp: HULP,
   titel: 'Beeldspraak',
   regels: {
     vergelijking: 'In een <b>vergelijking</b> staan het echte ding (het <b>object</b>) en het <b>beeld</b> allebei in de zin, vaak met <i>als</i> of <i>zoals</i>: <i>Hij is zo sterk <b>als</b> een beer.</i>',
@@ -15,9 +18,9 @@ export default {
     stappen: ['Zoek het woord dat je niet letterlijk moet nemen: het beeld.', 'Doet iets wat geen mens is iets wat alleen mensen doen? Dan is het personificatie.', 'Staat het echte ding (het object) er ook bij? Dan is het een vergelijking, met of zonder <i>als</i>.', 'Staat alleen het beeld er? Dan is het een metafoor.', 'Bedenk wat object en beeld gemeen hebben. Dat is de bedoeling.'],
     letop: ['<i>Je kamer is een zwijnenstal</i> is in dit lab een vergelijking (zonder <i>als</i>): de kamer staat er nog. Sommige mensen noemen dit ook een metafoor.', 'Niet elk <i>als</i> is beeldspraak: <i>Ik werk als kok</i> is letterlijk.', 'Bij personificatie zit het beeld meestal in het werkwoord: <i>lacht, huilt, fluistert, kreunt</i>.'],
     voorbeelden: [
-      { zin: 'Hij is zo sterk als een [beer].', tekst: 'Vergelijking: object <i>hij</i>, beeld <i>beer</i>, met <i>als</i>.' },
-      { zin: 'Het [schip] [van] [de] [woestijn] liep door het zand.', tekst: 'Metafoor: alleen het beeld staat er. Bedoeld is een kameel.' },
-      { zin: 'De wind [huilt] om het huis.', tekst: 'Personificatie: de wind doet iets wat mensen doen.' }
+      { id: 'vb-beer', zin: 'Hij is zo sterk als een [beer].', tekst: 'Vergelijking: object <i>hij</i>, beeld <i>beer</i>, met <i>als</i>.' },
+      { id: 'vb-schip', zin: 'Het [schip] [van] [de] [woestijn] liep door het zand.', tekst: 'Metafoor: alleen het beeld staat er. Bedoeld is een kameel.' },
+      { id: 'vb-huilt', zin: 'De wind [huilt] om het huis.', tekst: 'Personificatie: de wind doet iets wat mensen doen.' }
     ]
   },
   stappen: [

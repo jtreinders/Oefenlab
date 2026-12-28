@@ -1,5 +1,8 @@
 // Lab "Komma, dubbele punt en aanhalingstekens" (leerjaar 2). Eigen zinnen (geschreven voor Oefenlab, 2026). Zie taallab.js voor de notatie.
+import HULP from './hulp/leestekens.js';
+
 export default {
+  hulp: HULP,
   titel: 'Komma, dubbele punt en aanhalingstekens',
   regels: {
     'komma-pv': 'Twee zinnen zijn samengevoegd. Tussen de twee <b>persoonsvormen</b> staat een <b>komma</b>: Als het regent, blijf ik thuis.',
@@ -19,11 +22,11 @@ export default {
     stappen: ['Zoek de persoonsvormen. Staan er twee zinnen in één zin? Zet een komma tussen de twee persoonsvormen.', 'Staat er <i>maar</i> of <i>want</i>? Zet er een komma voor. Bij omdat of terwijl mag een komma. Bij en en of meestal niet.', 'Wordt er iets aangekondigd (een opsomming, iemands woorden, een verklaring)? Zet een dubbele punt.', 'Geef je iemands woorden letterlijk weer? Zet ze tussen aanhalingstekens. Niet letterlijk? Dan geen aanhalingstekens.'],
     letop: ['Geen komma voor <i>en</i> in een opsomming: <i>Frankrijk, Italië en Spanje</i>.', 'Na een dubbele punt begin je met een kleine letter, behalve bij de directe rede: <i>Hij zei: ‘Kom!’</i>', 'Bij de indirecte rede geen aanhalingstekens: <i>Ruben vroeg of hij mee mocht.</i>', 'Gedachten hoef je niet tussen aanhalingstekens te zetten: <i>Ze dacht: waar ben ik aan begonnen?</i>'],
     voorbeelden: [
-      { zin: 'Als het hard [regent,] moet je een regenpak aan.', tekst: 'Twee persoonsvormen naast elkaar: <i>regent</i> en <i>moet</i>. Daartussen een komma.' },
-      { zin: 'Lotte miste de [trein,] doordat ze te laat opstond.', tekst: 'Voor het voegwoord <i>doordat</i> mag een komma staan. Zonder komma is ook goed.' },
-      { zin: 'Dit zijn onze favoriete [landen:] Frankrijk, Italië en Spanje.', tekst: 'Een aangekondigde opsomming: dubbele punt. Geen komma voor <i>en</i>.' },
-      { zin: 'Sem zei: [‘Ik] ben er zo.’', tekst: 'Directe rede: dubbele punt en aanhalingstekens. Na de dubbele punt een hoofdletter.' },
-      { zin: 'Het woord [‘elektriciteit’] wordt vaak fout gespeld.', tekst: 'Je bedoelt het woord zelf. Daarom aanhalingstekens.' }
+      { id: 'vb-regent', zin: 'Als het hard [regent,] moet je een regenpak aan.', tekst: 'Twee persoonsvormen naast elkaar: <i>regent</i> en <i>moet</i>. Daartussen een komma.' },
+      { id: 'vb-trein', zin: 'Lotte miste de [trein,] doordat ze te laat opstond.', tekst: 'Voor het voegwoord <i>doordat</i> mag een komma staan. Zonder komma is ook goed.' },
+      { id: 'vb-landen', zin: 'Dit zijn onze favoriete [landen:] Frankrijk, Italië en Spanje.', tekst: 'Een aangekondigde opsomming: dubbele punt. Geen komma voor <i>en</i>.' },
+      { id: 'vb-ik', zin: 'Sem zei: [‘Ik] ben er zo.’', tekst: 'Directe rede: dubbele punt en aanhalingstekens. Na de dubbele punt een hoofdletter.' },
+      { id: 'vb-elektriciteit', zin: 'Het woord [‘elektriciteit’] wordt vaak fout gespeld.', tekst: 'Je bedoelt het woord zelf. Daarom aanhalingstekens.' }
     ]
   },
   stappen: [

@@ -1,5 +1,8 @@
 // Lab "Verkleinwoorden". Eigen zinnen (geschreven voor Oefenlab, 2026). Zie taallab.js voor de notatie.
+import HULP from './hulp/verkleinwoorden.js';
+
 export default {
+  hulp: HULP,
   titel: 'Verkleinwoorden',
   regels: {
     je: 'Je zet <b>-je</b> achter het woord: haak → haakje, hond → hondje.',
@@ -18,11 +21,11 @@ export default {
     stappen: ['Zeg het verkleinwoord hardop. Hoor je -je, -tje, -pje of -etje?', 'Hoor je -etje na een korte klank (zon)? Verdubbel dan de medeklinker: zonnetje.', 'Eindigt het woord op -ng (ketting)? Dan schrijf je -nkje.', 'Eindigt het woord op een klinker? Kijk dan in de tabel: fotootje, taxietje, baby’tje.'],
     letop: ['Sommige woorden krijgen een lange klank: <i>blad → blaadje, pad → paadje</i>.', 'Een verkleinwoord is altijd een het-woord: <i>de stoel, het stoeltje</i>.', 'Twijfel je? Kijk in een woordenboek.'],
     voorbeelden: [
-      { zin: 'Ik zit op een klein [stoeltje].', tekst: 'Stoel → <b>stoeltje</b>. Na een l komt -tje.' },
-      { zin: 'Het [zonnetje] schijnt.', tekst: 'Zon → <b>zonnetje</b>. De n verdubbelt, zodat de o kort blijft.' },
-      { zin: 'Zij draagt een gouden [kettinkje].', tekst: 'Ketting → <b>kettinkje</b>. De g wordt een k.' },
-      { zin: 'Er ligt een groen [blaadje] op de grond.', tekst: 'Blad → <b>blaadje</b>. De korte a wordt een lange aa.' },
-      { zin: 'Ik maak een [fotootje] van de hond.', tekst: 'Foto → <b>fotootje</b>. De o verdubbelt.' }
+      { id: 'vb-stoeltje', zin: 'Ik zit op een klein [stoeltje].', tekst: 'Stoel → <b>stoeltje</b>. Na een l komt -tje.' },
+      { id: 'vb-zonnetje', zin: 'Het [zonnetje] schijnt.', tekst: 'Zon → <b>zonnetje</b>. De n verdubbelt, zodat de o kort blijft.' },
+      { id: 'vb-kettinkje', zin: 'Zij draagt een gouden [kettinkje].', tekst: 'Ketting → <b>kettinkje</b>. De g wordt een k.' },
+      { id: 'vb-blaadje', zin: 'Er ligt een groen [blaadje] op de grond.', tekst: 'Blad → <b>blaadje</b>. De korte a wordt een lange aa.' },
+      { id: 'vb-fotootje', zin: 'Ik maak een [fotootje] van de hond.', tekst: 'Foto → <b>fotootje</b>. De o verdubbelt.' }
     ]
   },
   stappen: [

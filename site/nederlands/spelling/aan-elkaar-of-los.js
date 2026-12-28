@@ -1,5 +1,8 @@
 // Lab "Aan elkaar of los?" (leerjaar 2). Eigen zinnen (geschreven voor Oefenlab, 2026). Spelling volgens de Woordenlijst (Taalunie). Zie taallab.js voor de notatie.
+import HULP from './hulp/aan-elkaar-of-los.js';
+
 export default {
+  hulp: HULP,
   titel: 'Aan elkaar of los?',
   regels: {
     samen: 'Een <b>samenstelling</b> heeft één klemtoon. Schrijf hem <b>aan elkaar</b>: tuinstoel, verrekijker, trappenhuis.',
@@ -15,11 +18,11 @@ export default {
     stappen: ['Spreek de woorden hardop uit. Hoor je één klemtoon? Schrijf ze aan elkaar.', 'Hoor je twee klemtonen? Schrijf ze los.', 'Er, hier, daar, waar + voorzetsel, getallen en veel samengestelde werkwoorden schrijf je aan elkaar.', 'Twijfel je? Kijk in de Woordenlijst.'],
     letop: ['Een verschil in betekenis: <i>rodewijnglazen</i> zijn glazen voor rode wijn, <i>rode wijnglazen</i> zijn wijnglazen die rood zijn.', 'Een Engels woord in een Nederlandse samenstelling hoort er ook aan vast: <i>parttimebaan</i>.', 'Een scheidbaar werkwoord schrijf je aan elkaar, maar in een zin kan het uit elkaar staan: <i>Ik bel je op.</i>'],
     voorbeelden: [
-      { zin: 'Mijn opa gaat op een [tuinstoel] zitten.', tekst: 'Eén klemtoon (TUINstoel): aan elkaar.' },
-      { zin: 'Ik heb [hiervoor] geen tijd.', tekst: 'Hier + voorzetsel: aan elkaar.' },
-      { zin: 'Dat kost [zevenhonderd] euro.', tekst: 'Een getal: aan elkaar.' },
-      { zin: 'Ik wil met je [kennismaken].', tekst: 'Een samengesteld werkwoord: aan elkaar.' },
-      { zin: 'We huren een [mooie] wagen.', tekst: 'Twee klemtonen (MOOIe WAgen): los.' }
+      { id: 'vb-tuinstoel', zin: 'Mijn opa gaat op een [tuinstoel] zitten.', tekst: 'Eén klemtoon (TUINstoel): aan elkaar.' },
+      { id: 'vb-hiervoor', zin: 'Ik heb [hiervoor] geen tijd.', tekst: 'Hier + voorzetsel: aan elkaar.' },
+      { id: 'vb-zevenhonderd', zin: 'Dat kost [zevenhonderd] euro.', tekst: 'Een getal: aan elkaar.' },
+      { id: 'vb-kennismaken', zin: 'Ik wil met je [kennismaken].', tekst: 'Een samengesteld werkwoord: aan elkaar.' },
+      { id: 'vb-mooie', zin: 'We huren een [mooie] wagen.', tekst: 'Twee klemtonen (MOOIe WAgen): los.' }
     ]
   },
   stappen: [

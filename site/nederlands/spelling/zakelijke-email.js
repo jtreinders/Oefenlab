@@ -1,5 +1,8 @@
 // Lab "Zakelijke e-mail" (leerjaar 1): aanhef en afsluiting, u of jij, de onderdelen van een zakelijke e-mail en formeel of informeel. Eigen zinnen (geschreven voor Oefenlab, 2026); namen en bedrijven zijn verzonnen. Zie taallab.js voor de notatie.
+import HULP from './hulp/zakelijke-email.js';
+
 export default {
+  hulp: HULP,
   titel: 'Zakelijke e-mail',
   regels: {
     'aanhef-naam': 'Mail je iemand die je niet kent, zoals een bedrijf of een medewerker? Begin met <b>Geachte heer</b> of <b>Geachte mevrouw</b> en de <b>achternaam</b>: <i>Geachte mevrouw De Boer</i>.',
@@ -55,11 +58,11 @@ export default {
       '<i>Groetjes</i> en <i>Hoi</i> schrijf je aan vrienden en familie, niet aan een bedrijf.'
     ],
     voorbeelden: [
-      { zin: '[Geachte] [mevrouw] De Boer,', tekst: 'Een formele aanhef: <i>Geachte mevrouw</i> met de achternaam. Je kent haar niet.' },
-      { zin: 'Ik mail u [omdat] ik een snuffelstage zoek.', tekst: 'De eerste zin zegt waarom je mailt: de aanleiding.' },
-      { zin: '[Kunt] [u] mij laten weten of dat kan?', tekst: 'Een afsluitende vraag. Je spreekt de lezer aan met <i>u</i>.' },
-      { zin: 'Ik wil [ff] vragen of het kan [🙂]', tekst: 'Te informeel: <i>ff</i> is een afkorting en een emoji hoort er niet in. Beter: <i>Ik wil graag vragen of het kan.</i>' },
-      { zin: '[Met] [vriendelijke] [groet],', tekst: 'De groet van een zakelijke e-mail. Daaronder zet je je naam.' }
+      { id: 'vb-geachte', zin: '[Geachte] [mevrouw] De Boer,', tekst: 'Een formele aanhef: <i>Geachte mevrouw</i> met de achternaam. Je kent haar niet.' },
+      { id: 'vb-omdat', zin: 'Ik mail u [omdat] ik een snuffelstage zoek.', tekst: 'De eerste zin zegt waarom je mailt: de aanleiding.' },
+      { id: 'vb-kunt', zin: '[Kunt] [u] mij laten weten of dat kan?', tekst: 'Een afsluitende vraag. Je spreekt de lezer aan met <i>u</i>.' },
+      { id: 'vb-ff', zin: 'Ik wil [ff] vragen of het kan [🙂]', tekst: 'Te informeel: <i>ff</i> is een afkorting en een emoji hoort er niet in. Beter: <i>Ik wil graag vragen of het kan.</i>' },
+      { id: 'vb-met', zin: '[Met] [vriendelijke] [groet],', tekst: 'De groet van een zakelijke e-mail. Daaronder zet je je naam.' }
     ]
   },
   stappen: [

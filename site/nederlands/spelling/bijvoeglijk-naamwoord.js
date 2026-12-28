@@ -1,5 +1,8 @@
 // Lab "Bijvoeglijk naamwoord" (spelling van de lange vorm). Eigen zinnen (geschreven voor Oefenlab, 2026). Zie taallab.js voor de notatie.
+import HULP from './hulp/bijvoeglijk-naamwoord.js';
+
 export default {
+  hulp: HULP,
   titel: 'Bijvoeglijk naamwoord',
   regels: {
     e: 'Lange vorm: zet een <b>-e</b> achter het woord. Verder verandert er niets: klein → kleine.',
@@ -18,11 +21,11 @@ export default {
     stappen: ['Zoek het bijvoeglijk naamwoord: welk woord zegt iets over het zelfstandig naamwoord?', 'Hoort er een -e achter? Zeg de zin hardop: <i>een lekkere taart</i>.', 'Hoor je een v of z? Schrijf die: <i>lieve, grijze</i>.', 'Korte klank (fris)? Verdubbel: frisse. Lange klank met dubbele letter (zuur)? Haal er een weg: zure.'],
     letop: ['Bij <i>een</i> + het-woord gebruik je de korte vorm: <i>een groot huis</i>, maar <i>het grote huis</i>.', 'Staat het bijvoeglijk naamwoord achter het zelfstandig naamwoord? Dan de korte vorm: <i>het huis is groot</i>.', 'Stoffelijke bijvoeglijke naamwoorden veranderen nooit: <i>een gouden ring, de gouden ringen, de plastic tas</i>.'],
     voorbeelden: [
-      { zin: 'Zij heeft een [lieve] hond.', tekst: 'Lief → <b>lieve</b>. De f wordt een v.' },
-      { zin: 'Hij draagt een [grijze] trui.', tekst: 'Grijs → <b>grijze</b>. De s wordt een z.' },
-      { zin: 'Ik drink een [frisse] limonade.', tekst: 'Fris → <b>frisse</b>. De s verdubbelt, zodat de i kort blijft.' },
-      { zin: 'Dat is een [zure] appel.', tekst: 'Zuur → <b>zure</b>. Er gaat een u weg. Zu-re: de u blijft lang.' },
-      { zin: 'Wij hebben een [houten] tafel.', tekst: '<b>Houten</b> zegt waarvan de tafel gemaakt is. Het heeft maar één vorm.' }
+      { id: 'vb-lieve', zin: 'Zij heeft een [lieve] hond.', tekst: 'Lief → <b>lieve</b>. De f wordt een v.' },
+      { id: 'vb-grijze', zin: 'Hij draagt een [grijze] trui.', tekst: 'Grijs → <b>grijze</b>. De s wordt een z.' },
+      { id: 'vb-frisse', zin: 'Ik drink een [frisse] limonade.', tekst: 'Fris → <b>frisse</b>. De s verdubbelt, zodat de i kort blijft.' },
+      { id: 'vb-zure', zin: 'Dat is een [zure] appel.', tekst: 'Zuur → <b>zure</b>. Er gaat een u weg. Zu-re: de u blijft lang.' },
+      { id: 'vb-houten', zin: 'Wij hebben een [houten] tafel.', tekst: '<b>Houten</b> zegt waarvan de tafel gemaakt is. Het heeft maar één vorm.' }
     ]
   },
   stappen: [

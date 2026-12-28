@@ -1,5 +1,8 @@
 // Lab "Verwijswoorden". Eigen zinnen (geschreven voor Oefenlab, 2026). Zie taallab.js voor de notatie.
+import HULP from './hulp/verwijswoorden.js';
+
 export default {
+  hulp: HULP,
   titel: 'Verwijswoorden: die, dat, deze, dit',
   regels: {
     'die-de': 'Het verwijswoord wijst terug naar een <b>de-woord</b>. Daarbij hoort <b>die</b> (of <b>deze</b>).',
@@ -16,11 +19,11 @@ export default {
     stappen: ['Zoek het woord waarnaar het verwijswoord terugwijst.', 'Is dat een de-woord of staat het in het meervoud? Kies <b>die</b> of <b>deze</b>.', 'Is het een het-woord? Kies <b>dat</b> of <b>dit</b>.', 'Wijst het terug naar een hele zin? Kies <b>dat</b>.'],
     letop: ['Een verkleinwoord is altijd een het-woord: <i>het huisje, dat …</i>', 'Twijfel je of een woord een de- of het-woord is? Zoek het op in een woordenboek.', 'Personen in het enkelvoud zijn meestal de-woorden: <i>de buurman, die …</i>. Maar: <i>het meisje, dat …</i>'],
     voorbeelden: [
-      { zin: 'De bank, [die] wij al jaren hebben, is verkleurd.', tekst: '<i>Bank</i> is een de-woord. Dus <b>die</b>.' },
-      { zin: 'Het winkeltje, [dat] pas verbouwd is, is gezellig.', tekst: '<i>Winkeltje</i> is een het-woord (verkleinwoord). Dus <b>dat</b>.' },
-      { zin: 'Bas heeft oude kasten opgeknapt en [die] verkocht.', tekst: '<i>Kasten</i> is meervoud. Dus <b>die</b>.' },
-      { zin: 'Er loopt een koe op de weg. [Dat] is gevaarlijk.', tekst: '<b>Dat</b> wijst terug naar de hele zin ervoor.' },
-      { zin: 'Ik heb een recept gevonden. [Dit] ga ik vanavond maken.', tekst: '<i>Recept</i> is een het-woord. Dus <b>dit</b>.' }
+      { id: 'vb-die', zin: 'De bank, [die] wij al jaren hebben, is verkleurd.', tekst: '<i>Bank</i> is een de-woord. Dus <b>die</b>.' },
+      { id: 'vb-dat', zin: 'Het winkeltje, [dat] pas verbouwd is, is gezellig.', tekst: '<i>Winkeltje</i> is een het-woord (verkleinwoord). Dus <b>dat</b>.' },
+      { id: 'vb-die-2', zin: 'Bas heeft oude kasten opgeknapt en [die] verkocht.', tekst: '<i>Kasten</i> is meervoud. Dus <b>die</b>.' },
+      { id: 'vb-dat-2', zin: 'Er loopt een koe op de weg. [Dat] is gevaarlijk.', tekst: '<b>Dat</b> wijst terug naar de hele zin ervoor.' },
+      { id: 'vb-dit', zin: 'Ik heb een recept gevonden. [Dit] ga ik vanavond maken.', tekst: '<i>Recept</i> is een het-woord. Dus <b>dit</b>.' }
     ]
   },
   stappen: [

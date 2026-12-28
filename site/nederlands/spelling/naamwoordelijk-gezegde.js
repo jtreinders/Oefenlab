@@ -1,5 +1,8 @@
 // Lab "Naamwoordelijk gezegde" (leerjaar 2). Eigen zinnen (geschreven voor Oefenlab, 2026). Zie taallab.js voor de notatie.
+import HULP from './hulp/naamwoordelijk-gezegde.js';
+
 export default {
+  hulp: HULP,
   titel: 'Naamwoordelijk gezegde',
   regels: {
     naamwoordelijk: 'Er staat een <b>koppelwerkwoord</b> (zijn, worden, blijven, lijken, blijken, schijnen, heten) en een <b>naamwoordelijk deel</b>: een eigenschap of benaming van het onderwerp. Samen vormen ze het <b>naamwoordelijk gezegde</b>.',
@@ -16,10 +19,10 @@ export default {
     stappen: ['Zoek de persoonsvorm en de andere werkwoorden.', 'Staat er een koppelwerkwoord: zijn, worden, blijven, lijken, blijken, schijnen of heten?', 'Zegt de zin met dat werkwoord hoe het onderwerp is of wat het is? Dat stuk is het naamwoordelijk deel. Het gezegde is naamwoordelijk.', 'Geen koppelwerkwoord, of staat er een voltooid deelwoord of een plaats bij? Dan is het gezegde werkwoordelijk.', 'Het naamwoordelijk gezegde = alle werkwoorden + het naamwoordelijk deel.'],
     letop: ['<i>Het huis wordt geverfd</i>: wordt + voltooid deelwoord is werkwoordelijk. <i>Het huis wordt groot</i>: naamwoordelijk.', '<i>Wij zijn in Spanje</i>: een plaats, geen eigenschap. Werkwoordelijk.', 'Woorden als <i>gisteren</i>, <i>altijd</i> of <i>in de klas</i> horen niet bij het naamwoordelijk deel.'],
     voorbeelden: [
-      { zin: 'De soep [is] [heet].', tekst: 'Koppelwerkwoord <i>is</i> + naamwoordelijk deel <i>heet</i>: naamwoordelijk gezegde.' },
-      { zin: 'Zij [wil] later [dokter] [worden].', tekst: 'Koppelwerkwoord <i>worden</i>, hulpwerkwoord <i>wil</i>, naamwoordelijk deel <i>dokter</i>. <i>Later</i> hoort er niet bij.' },
-      { zin: 'Het huis [wordt] [geverfd].', tekst: 'Wordt + voltooid deelwoord: werkwoordelijk gezegde (lijdende vorm).' },
-      { zin: 'Wij [zijn] in Spanje.', tekst: '<i>In Spanje</i> is een plaats. Werkwoordelijk gezegde: alleen <i>zijn</i>.' }
+      { id: 'vb-is', zin: 'De soep [is] [heet].', tekst: 'Koppelwerkwoord <i>is</i> + naamwoordelijk deel <i>heet</i>: naamwoordelijk gezegde.' },
+      { id: 'vb-wil', zin: 'Zij [wil] later [dokter] [worden].', tekst: 'Koppelwerkwoord <i>worden</i>, hulpwerkwoord <i>wil</i>, naamwoordelijk deel <i>dokter</i>. <i>Later</i> hoort er niet bij.' },
+      { id: 'vb-wordt', zin: 'Het huis [wordt] [geverfd].', tekst: 'Wordt + voltooid deelwoord: werkwoordelijk gezegde (lijdende vorm).' },
+      { id: 'vb-zijn', zin: 'Wij [zijn] in Spanje.', tekst: '<i>In Spanje</i> is een plaats. Werkwoordelijk gezegde: alleen <i>zijn</i>.' }
     ]
   },
   stappen: [

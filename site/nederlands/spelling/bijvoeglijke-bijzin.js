@@ -1,5 +1,8 @@
 // Lab "Bijvoeglijke bijzin" (leerjaar 2). Eigen zinnen (geschreven voor Oefenlab, 2026). Zie taallab.js voor de notatie.
+import HULP from './hulp/bijvoeglijke-bijzin.js';
+
 export default {
+  hulp: HULP,
   titel: 'Bijvoeglijke bijzin',
   regels: {
     bijzin: 'Een <b>bijvoeglijke bijzin</b> is een bijvoeglijke bepaling met een persoonsvorm. Hij staat direct achter de kern en begint vaak met <i>die</i> of <i>dat</i>: <i>het standbeeld <b>dat van brons is</b></i>.',
@@ -13,8 +16,8 @@ export default {
     stappen: ['Zoek een bijzin die begint met <i>die, dat, wie, wat</i> of <i>waar-</i>.', 'Staat hij direct achter een zelfstandig naamwoord of voornaamwoord? Dat is de kern.', 'Zegt de bijzin iets over die kern? Dan is het een bijvoeglijke bijzin.', 'Laat hem weg: er blijft een goede zin over.'],
     letop: ['Een bijvoeglijke bijzin hoort bij één woord. Een zinsdeelzin (zoals een lv-zin) is een heel zinsdeel.', 'De kern kan ook een voornaamwoord zijn: <i>Ik kies <b>deze</b>, die het warmst is.</i>', 'Een bijvoeglijke bijzin begint met een betrekkelijk voornaamwoord, zie het lab Betrekkelijk voornaamwoord.'],
     voorbeelden: [
-      { zin: 'Een hond [die] [blaft], bijt niet.', tekst: '<i>Die blaft</i> zegt iets over de hond en heeft een persoonsvorm: bijvoeglijke bijzin.' },
-      { zin: 'Het [bronzen] standbeeld staat in het park.', tekst: '<i>Bronzen</i> heeft geen persoonsvorm: gewone bijvoeglijke bepaling.' }
+      { id: 'vb-die', zin: 'Een hond [die] [blaft], bijt niet.', tekst: '<i>Die blaft</i> zegt iets over de hond en heeft een persoonsvorm: bijvoeglijke bijzin.' },
+      { id: 'vb-bronzen', zin: 'Het [bronzen] standbeeld staat in het park.', tekst: '<i>Bronzen</i> heeft geen persoonsvorm: gewone bijvoeglijke bepaling.' }
     ]
   },
   stappen: [
