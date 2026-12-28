@@ -66,7 +66,7 @@ function vVergelijking(){
     scene:fa=>fa>=steps.length?grafiek({v,f:[{f:x=>x**n},{f:()=>c,cls:'g-f2'}],punten:opl.map(x=>({x,y:c,t:`x ≈ ${nl(r2(x))}`})),alt:`Grafiek van y = x${SUP[n]} en y = ${nl(c)}`}):leegBeeld(v,opg),
     steps,res:`${opg}: ${opl.length?opl.map(x=>nl(r2(x))).join(' of '):'geen oplossing'}`};
 }
-/* ---------- vmbo-TL: formules in een context ---------- */
+/* ---------- vmbo-TL (en wortelverband ook havo): formules in een context ---------- */
 // Assenstelsel dat bij een tabel past; x vanaf 0.
 function tlVenster(xs,ys,xnaam,ynaam){const st=G.stapVoor(Math.max(...ys)*1.15),y1=Math.ceil(Math.max(...ys)*1.12/st)*st||1;return {x0:0,x1:Math.max(...xs),y0:0,y1,xnaam,ynaam};}
 // Inklemmen: de kleinste x op het rooster (stap) waarbij f(x) groter is dan doel. f moet stijgend zijn.
@@ -97,6 +97,21 @@ function tlTabelVraag(C,soort){
 }
 function vMachtsverband(){return tlTabelVraag(kies(CONTEXT_MACHT),'machtsverband');}
 function vWortelverband(){return tlTabelVraag(kies(CONTEXT_WORTEL),'wortel');}
+// Havo: dezelfde situaties, maar de vergelijking los je exact op door de wortel vrij te maken en te kwadrateren.
+const WORTEL_HAVO=[{a:3.6,w:[2.5,3.5,4.5]},{a:2,w:[1.5,1.8,2.2]},{a:4.4,w:[2.5,3.5,4.5]}];
+function vWortelHavo(){
+  const i=rnd(0,2),C=CONTEXT_WORTEL[i],{a,w}=WORTEL_HAVO[i],r1=x=>Math.round(x*10)/10,r4=x=>Math.round(x*1e4)/1e4,wortel=kies(w),doel=r4(a*wortel),xa=r4(wortel**2);
+  const xs=C.xs,ys=xs.map(C.f),i1=rnd(1,2),i2=rnd(3,xs.length-1),v=tlVenster(xs,ys,C.ex,C.ey),opg=`${nl(a)}√${C.x} = ${nl(doel)}`;
+  return {tag:'wortelverband',ask:`${C.wat}. Daarbij hoort de formule ${C.fx}.`,big:`Vul de tabel aan. Bij welke ${C.x} is ${C.y} gelijk aan ${nl(doel)}?`,cap:[C.fx,`De grafiek begint in (0, 0). Maak eerst √${C.x} vrij. Kwadrateer dan.`],
+    tabel:{rijen:[[C.ex,...xs],[C.ey,...ys.map((y,k)=>k===i1||k===i2?null:r1(y))]]},
+    scene:fa=>fa>=1?grafiek({v,f:[{f:C.f,van:0}],hlijn:fa>=2?[{y:doel,t:`${C.y} = ${nl(doel)}`}]:[],punten:xs.map((x,k)=>({x,y:ys[k]})).concat(fa>=4?[{x:xa,y:doel,t:`${C.x} = ${nl(xa)}`,cls:'top'}]:[]),alt:`Grafiek van ${C.fx}`}):leegBeeld(v,C.fx),
+    steps:[{t:'Vul de tabel aan',tussen:true,type:'getal',hint:`Vul ${C.x} = ${xs[i1]} en ${C.x} = ${xs[i2]} in de formule in. Rond af op één decimaal.`,velden:[i1,i2].map(k=>({l:`${C.x} = ${xs[k]}: ${C.y} =`,a:r1(ys[k]),tol:.051})),tip:`Neem eerst de wortel van ${C.x} en doe dan keer ${nl(a)}.`,uit:[i1,i2].map(k=>`${C.y}(${xs[k]}) ≈ ${nl(r1(ys[k]))}`).join(' en ')},
+      {t:'Hoe loopt de grafiek?',tussen:true,type:'keuze',hint:'Kijk naar de tabel. Komt er steeds evenveel bij?',opts:[{t:'Hij stijgt steeds langzamer.',ok:true},{t:'Hij stijgt steeds sneller.',f:'Dat hoort bij een kwadraat of een hogere macht. Kijk hoeveel er per stap bij komt.'},{t:'Het is een rechte lijn.',f:'Bij een rechte lijn komt er per stap steeds evenveel bij. Dat is hier niet zo.'}]},
+      {t:`Maak √${C.x} vrij`,tussen:true,type:'getal',hint:`${opg}. Deel links en rechts door ${nl(a)}.`,velden:[{l:`√${C.x} =`,a:wortel}],diag:[[r4(doel*a),`Er staat keer ${nl(a)}. Het omgekeerde is delen.`,.006],[r4(doel-a),`Er staat keer ${nl(a)}. Haal dat weg door te delen, niet door af te trekken.`]],tip:`${nl(doel)} : ${nl(a)}`,uit:`√${C.x} = ${nl(doel)} : ${nl(a)} = ${nl(wortel)}`},
+      {t:`Bereken ${C.x}`,type:'getal',hint:`Het omgekeerde van een wortel is het kwadraat: ${nl(wortel)}².`,velden:[{l:`${C.x} =`,a:xa}],diag:[[wortel,`Dat is √${C.x}. Kwadrateer nog.`],[r4(wortel*2),'Kwadrateren is keer zichzelf, niet keer 2.'],[r4(Math.sqrt(wortel)),'Je nam nog een keer de wortel. Je moet juist kwadrateren.',.006],[r4(doel**2/a),`Kwadrateer pas als √${C.x} alleen staat.`,.006]],tip:`${nl(wortel)} · ${nl(wortel)}`,uit:`${C.x} = ${nl(wortel)}² = ${nl(xa)} ${C.ve}`}],
+    res:`${opg} geeft ${C.x} = ${nl(xa)}`};
+}
+const isNiv=n=>typeof NIV!=='undefined'&&NIV===n;
 
 function vOmgekeerd(){
   const C=kies([
@@ -213,14 +228,14 @@ const LEVELS=[
   {id:3,niv:['havo', 'vwo'],title:'Vorm van machtsfuncties',ex:'even: dal · oneven: S',desc:'Herken de grafiek van y = axⁿ.',maak:vVorm},
   {id:4,niv:['havo', 'vwo'],title:'Top of symmetriepunt',ex:'a(x − p)ⁿ + q → (p, q)',desc:'Bepaal het bijzondere punt van een verschoven machtsfunctie.',maak:vTop},
   {id:5,niv:['havo', 'vwo'],title:'Hogeremachtsvergelijkingen',ex:'x⁴ = 81 → x = 3 of x = −3',desc:'Los xⁿ = c op, ook na eerst vrijmaken.',maak:vVergelijking},
-  {id:6,niv:['havo', 'vwo'],title:'Alles door elkaar',ex:'welke aanpak past?',desc:'Alle onderdelen door elkaar.',maak:()=>kies([vPeriodiek,vVooruit,vPeriodiekTekenen,vOmgekeerd,vVorm,vTop,vVergelijking])()},
   {id:8,niv:['vmbo'],title:'Machtsverband',ex:'G = 0,02L³: tabel, kromme, inklemmen',desc:'Vul een tabel in bij een machtsformule en zoek met inklemmen een waarde.',maak:vMachtsverband},
-  {id:9,niv:['vmbo'],title:'Wortelverband',ex:'k = 3,6√h',desc:'Vul een tabel in bij een wortelformule en zoek met inklemmen een waarde.',maak:vWortelverband},
+  {id:9,niv:['vmbo','havo'],title:'Wortelverband',ex:'k = 3,6√h',desc:'Vul een tabel in bij een wortelformule en zoek terug welke waarde erbij hoort.',maak:()=>isNiv('havo')?vWortelHavo():vWortelverband()},
   {id:10,title:'Omgekeerd evenredig',ex:'2 keer zo groot → 2 keer zo klein',desc:'Herken het vaste product, vul de tabel aan en kies de formule.',maak:vOmgekeerd},
   {id:11,niv:['vmbo'],title:'Stippen- en trapgrafiek',ex:'begonnen uur telt als heel uur',desc:'Lees prijzen af uit een trapgrafiek en een stippengrafiek.',maak:vTrap},
   {id:13,niv:['vmbo'],title:'Welk verband?',ex:'verschil · quotiënt · product',desc:'Kies bij een tabel het passende verband en reken verder.',maak:vKiesFormule},
   {id:14,niv:['vmbo'],title:'Verdeling van de as',ex:'10 hokjes, max 4300 → 500 per hokje',desc:'Kies een handige verdeling voor de verticale as.',maak:vAsVerdeling},
   {id:12,niv:['vmbo'],title:'Inklemmen',ex:'te weinig · te veel · dichtstbij',desc:'Los een vergelijking op door waarden te proberen.',maak:vInklemmen},
+  {id:6,niv:['havo', 'vwo'],title:'Alles door elkaar',ex:'welke aanpak past?',desc:'Alle onderdelen door elkaar.',maak:()=>kies([vPeriodiek,vVooruit,vPeriodiekTekenen,vOmgekeerd,vVorm,vTop,vVergelijking,...(isNiv('vwo')?[]:[vWortelHavo])])()},
   {id:7,niv:['vmbo'],title:'Alles door elkaar',ex:'welke aanpak past?',desc:'Periodiek, machts- en wortelverband, omgekeerd evenredig, trapgrafiek, inklemmen, verband kiezen en asverdeling door elkaar.',maak:()=>kies([vPeriodiek,vVooruit,vPeriodiekTekenen,vMachtsverband,vWortelverband,vOmgekeerd,vTrap,vInklemmen,vKiesFormule,vAsVerdeling])()},
 ];
 const startBeeld=()=>grafiek({v:{x0:0,x1:24,y0:0,y1:12,xnaam:'t',ynaam:'y'},f:[{f:golf('golf',8,6,4)}],hlijn:[{y:6,t:'evenwichtsstand'}],alt:'Periodieke grafiek'});
@@ -275,16 +290,18 @@ const WALKS=[
 ];
 WALKS.push({n:'Formules in een context',s:[
     {id:'machtsverband',t:'Machtsverband',p:'In G = 0,02L³ staat een macht bij de variabele L. Dat is een <b>machtsverband</b>. Maak een tabel, zet de punten in een assenstelsel en teken een <b>vloeiende kromme</b> erdoorheen.',sc:()=>grafiek({v:{x0:0,x1:25,y0:0,y1:350,xnaam:'L (cm)',ynaam:'G (gram)'},f:[{f:L=>0.02*L**3,van:0}],punten:[0,5,10,15,20,25].map(L=>({x:L,y:0.02*L**3}))})},
-    {id:'wortelverband',t:'Wortelverband',p:'In k = 3,6√h staat h onder het wortelteken: een <b>wortelverband</b>. Ook dat is een vloeiende kromme. Bij h = 0 is k = 0.',sc:()=>grafiek({v:{x0:0,x1:25,y0:0,y1:20,xnaam:'h (m)',ynaam:'k (km)'},f:[{f:h=>3.6*Math.sqrt(h),van:0}],punten:[0,1,4,9,16,25].map(h=>({x:h,y:3.6*Math.sqrt(h)}))})},
+    {id:'wortelverband',t:'Wortelverband',p:'In k = 3,6√h staat h onder het wortelteken: een <b>wortelverband</b>. Ook dat is een vloeiende kromme. Hij begint in (0, 0) en stijgt steeds langzamer. Een negatieve h kan niet: de wortel van een negatief getal bestaat niet.',sc:()=>grafiek({v:{x0:0,x1:25,y0:0,y1:20,xnaam:'h (m)',ynaam:'k (km)'},f:[{f:h=>3.6*Math.sqrt(h),van:0}],punten:[0,1,4,9,16,25].map(h=>({x:h,y:3.6*Math.sqrt(h)}))})},
+    {id:'wortel-oplossen',t:'Wortelvergelijking oplossen',p:'Bij welke h is k = 18? Los 3,6√h = 18 op. Deel eerst door 3,6: √h = 5. Het omgekeerde van een wortel is het <b>kwadraat</b>: h = 5² = <b>25</b>. Lukt dat niet, of hoeft het niet precies? Dan kun je inklemmen.',sc:()=>grafiek({v:{x0:0,x1:30,y0:0,y1:24,xnaam:'h (m)',ynaam:'k (km)'},f:[{f:h=>3.6*Math.sqrt(h),van:0}],hlijn:[{y:18,t:'k = 18'}],punten:[{x:25,y:18,t:'h = 25',cls:'top'}]})},
     {id:'inklemmen',t:'Inklemmen',p:'Bij welke h is k voor het eerst meer dan 12? Probeer: h = 11,1 geeft 11,99 (te weinig), h = 11,2 geeft 12,05 (meer dan 12). Dus bij <b>h = 11,2</b>.',sc:()=>grafiek({v:{x0:0,x1:25,y0:0,y1:20,xnaam:'h (m)',ynaam:'k (km)'},f:[{f:h=>3.6*Math.sqrt(h),van:0}],hlijn:[{y:12,t:'k = 12'}],punten:[{x:11.2,y:3.6*Math.sqrt(11.2),t:'h = 11,2',cls:'top'}]})},
     {id:'omgekeerd',t:'Omgekeerd evenredig',p:'Terras van 24 m²: diepte × breedte = 24. Twee keer zo diep is twee keer zo smal. De formule is b = 24 : d. De grafiek is een <b>hyperbool</b>. d = 0 kan niet: delen door 0 bestaat niet.',sc:()=>grafiek({v:{x0:0,x1:12,y0:0,y1:16,xnaam:'d (m)',ynaam:'b (m)'},f:[{f:d=>24/d,van:1.5}],punten:[2,3,4,6,8,12].map(d=>({x:d,y:24/d}))})},
     {id:'trapgrafiek',t:'Trapgrafiek',p:'Parkeren: € 2 voor het eerste uur, € 1,50 per volgend begonnen uur. Bij 2,5 uur betaal je 3 uur: € 5. Precies op een grens kies je de <b>lage</b> trede: daar staat het dichte rondje.',sc:()=>grafiek({v:{x0:0,x1:5,y0:0,y1:10,xnaam:'tijd (uur)',ynaam:'prijs (€)'},segment:[0,1,2,3,4].map(u=>({x1:u,y1:2+1.5*u,x2:u+1,y2:2+1.5*u})),punten:[0,1,2,3,4].flatMap(u=>[{x:u,y:2+1.5*u,open:true},{x:u+1,y:2+1.5*u}])})}]});
-const LAB={id:'verbandenlab',NIVEAUS:[['vmbo','vmbo-TL'],['havo','havo'],['vwo','vwo']],standaardNiveau:'havo',titel:'Periodieke functies en machten',LEVELS,startBeeld,startCap:'Allerlei verbanden',WALKS,HULP,renderVrij,
+const LAB={id:'verbandenlab',uitlegNiv:{havo:['even-macht','oneven-macht','verschuiven','xn-even','xn-oneven','vrijmaken']},NIVEAUS:[['vmbo','vmbo'],['havo','havo'],['vwo','vwo']],titel:'Periodieke functies en machten',LEVELS,startBeeld,startCap:'Allerlei verbanden',WALKS,HULP,renderVrij,
   leerpadNoot:'Lineaire en exponentiële groei oefen je bij <a href="groeilab.html">Groei</a>, parabolen bij <a href="parabolenlab.html">Parabolen</a>.',
   uitlegInfo:['Wat is een verband?','Een verband beschrijft hoe twee grootheden van elkaar afhangen, bijvoorbeeld met een formule, een tabel of een grafiek.'],
-  doelen:['Je kunt bij een periodiek verband de periode, de evenwichtsstand en de amplitude bepalen.','Je kunt met de periode ver vooruit rekenen.','Je kunt de grafiek van een machtsfunctie herkennen.','Je kunt de top of het symmetriepunt van y = a(x − p)ⁿ + q geven.','Je kunt vergelijkingen van de vorm xⁿ = c oplossen.','vmbo-TL: je kunt bij een machts- en wortelformule een tabel en grafiek maken en met inklemmen een waarde vinden.','vmbo-TL: je kunt een omgekeerd evenredig verband herkennen en gebruiken.','vmbo-TL: je kunt een stippengrafiek en een trapgrafiek aflezen.'],
+  doelen:['Je kunt bij een periodiek verband de periode, de evenwichtsstand en de amplitude bepalen.','Je kunt met de periode ver vooruit rekenen.','Je kunt de grafiek van een machtsfunctie herkennen.','Je kunt de top of het symmetriepunt van y = a(x − p)ⁿ + q geven.','Je kunt vergelijkingen van de vorm xⁿ = c oplossen.','vmbo-TL: je kunt bij een machts- en wortelformule een tabel en grafiek maken en met inklemmen een waarde vinden.','havo: je kunt bij een wortelformule een tabel maken en de vergelijking oplossen door te kwadrateren.','Je kunt een omgekeerd evenredig verband herkennen en gebruiken.','vmbo-TL: je kunt een stippengrafiek en een trapgrafiek aflezen.'],
   opRij:`<table><thead><tr><th></th><th>n even</th><th>n oneven</th></tr></thead><tbody>
     <tr><td>vorm van y = axⁿ</td><td>dal (a &gt; 0) of berg (a &lt; 0)</td><td>S-vorm</td></tr>
     <tr><td>bijzonder punt van a(x − p)ⁿ + q</td><td>top (p, q)</td><td>symmetriepunt (p, q)</td></tr>
     <tr><td>xⁿ = c</td><td>c &gt; 0: twee oplossingen · c &lt; 0: geen</td><td>altijd één oplossing</td></tr></tbody></table>
-    <p class="hand">Periodiek: evenwichtsstand = (hoogste + laagste) : 2 · amplitude = hoogste − evenwichtsstand.</p>`};
+    <p class="hand">Periodiek: evenwichtsstand = (hoogste + laagste) : 2 · amplitude = hoogste − evenwichtsstand.</p>
+    <p class="hand">Wortelverband: maak de wortel vrij en kwadrateer. 3,6√h = 18 → √h = 5 → h = 25.</p>`};

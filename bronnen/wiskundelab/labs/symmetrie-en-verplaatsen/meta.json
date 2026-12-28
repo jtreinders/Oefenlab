@@ -1,0 +1,10 @@
+{
+ "titel": "Symmetrie en verplaatsen",
+ "paginatitel": "Symmetrie en verplaatsen – spiegelen, draaien en schuiven",
+ "ondertitel": "spiegelen, verschuiven en draaien",
+ "beschrijving": "Spiegel, verschuif en draai figuren op een rooster. Zoek symmetrieassen en draaihoeken en ontdek welke tegels het vlak vullen.",
+ "beeldnaam": "Het rooster met de figuur",
+ "scripts": [
+  "uitlegbeeld.js"
+ ]
+}

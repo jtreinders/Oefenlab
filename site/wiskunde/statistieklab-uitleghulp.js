@@ -1,4 +1,4 @@
-/* Hulpteksten bij Uitleg van Statistiek (gedeeld/uitleghulp.js, regels: LABSTIJL.md §7a), met vijftien animaties (uitlegbeeld.js).
+/* Hulpteksten bij Uitleg van Statistiek (gedeeld/uitleghulp.js, regels: LABSTIJL.md §7a), met zeventien animaties (uitlegbeeld.js).
    Stap-ID's: WALKS in statistieklab.html. Oefenen trekt willekeurige getallen; de voorbeelden hier zijn eigen situaties.
    Getest in bronnen/tests/uitleghulp-wiskunde.test.mjs */
 (function () {
@@ -20,6 +20,21 @@
     ['Leg elk kaartje in zijn la: 22 en 27 bij de 2, en 31 en 35 bij de 3. Van klein naar groot.', { v: 1 }],
     ['De 2 of 3 staat al op de la. Op het kaartje is het laatste cijfer dus genoeg: 2 | 2 7 en 3 | 1 5.', { o: 0 }]],
   teken: s => [0, 1].map(j => R(40, 88 + j * 62, 280, 52, { k: 'licht' }) + T(66, 121 + j * 62, j + 2, { m: 24, k: VAK }) + L(92, 88 + j * 62, 92, 140 + j * 62)).join('') + LA.map(([g, l, p], i) => { const x = lerp(75 + i * 70, 132 + p * 64, s.v), y = lerp(38, 114 + l * 62, s.v); return R(x - 24, y - 18, 48, 36, { k: 2 }) + `<g>${T(x - 6, y + 7, Math.floor(g / 10), { m: 20, o: s.o })}${T(x + 7, y + 7, g % 10, { m: 20 })}</g>`; }).join('') }));
+
+  /* Een straat met een leeg stuk grond: het gat blijft zichtbaar als je de plek openhoudt. */
+  zet('st-straat', maak({ naam: 'Een straat met huizen op nummer 2, 3 en 5; op nummer 4 staat niets', hoog: 196, scenes: [
+    ['Op nummer 2, 3 en 5 staat een huis. Nummer 4 is een leeg stuk grond.', { v: 0 }],
+    ['Laat je nummer 4 weg, dan lijkt het of 3 en 5 buren zijn. Dat klopt niet.', { v: 1 }],
+    ['Houd de lege plek dus open. Zo zie je in een steelbladdiagram dat er geen waarden van 40 tot 50 zijn.', { v: 0 }]],
+  teken: (s, i) => { const huis = (x, n) => R(x - 28, 88, 56, 56, { k: 1 }) + V([[x - 34, 88], [x, 56], [x + 34, 88]], { k: 2 }) + T(x, 124, n, { m: 22 }), x5 = lerp(312, 230, s.v); return L(16, 144, 344, 144, { d: 3 }) + huis(66, 2) + huis(148, 3) + huis(x5, 5) + (s.v < .1 ? T(230, 124, 4, { m: 22, k: '#64748b' }) + R(202, 96, 56, 48, { k: 'none', r: '#64748b', s: 1 }) : '') + T(180, 176, i === 1 ? '2, 3, 5: het gat is weg' : '2, 3, 4, 5: je ziet het gat', { m: 16, k: i === 1 ? '#c2410c' : VAK }) + T(180, 34, i === 2 ? '4 |  (geen bladeren)' : '', { m: 18 }); } }));
+
+  /* Hetzelfde steelbladdiagram, een kwartslag gedraaid: rijen worden staven. */
+  const KA = [[1, [4, 8]], [2, [0, 3, 3, 7, 9]], [3, [2, 5, 6]], [4, [1]]]; globalThis.ST_KANTEL = KA;
+  zet('st-kantel', maak({ naam: 'Een steelbladdiagram met vier rijen draait een kwartslag en wordt een histogram', hoog: 226, scenes: [
+    ['Een steelbladdiagram. Bij 2 staan de meeste bladeren: 5.', { v: 0 }],
+    ['Draai het een kwartslag. De steel ligt nu onderaan. De bladeren staan op elkaar.', { v: 1 }],
+    ['De hoogte is het aantal waarden: 2, 5, 3 en 1. Dat is een histogram. Maar hier zie je elk getal nog.', { v: 1 }]],
+  teken: (s, i) => { const v = s.v, m = 30; return KA.map(([st, b], j) => { const sx = lerp(78, 96 + j * 56, v), sy = lerp(40 + j * 44, 196, v); return T(sx, sy + 7, st, { m: 22, k: VAK }) + b.map((c, q) => { const x = lerp(118 + q * (m + 2), sx, v), y = lerp(sy, 162 - q * m, v), h = i === 2 ? 28 : 15; return R(x - h, y - 15, 2 * h, 30, { k: i === 2 ? 1 : 'licht', r: i === 2 ? INKT : 'none', d: 1.5 }) + T(x, y + 6, c, { m: 18 }); }).join(''); }).join('') + (v < .05 ? L(96, 20, 96, 192, { d: 3 }) : v > .95 ? L(60, 179, 300, 179, { d: 3 }) : ''); } }));
 
   /* Temperatuur: gemeten om 12 uur, en wat er tussendoor echt gebeurde. */
   const NA = { t: [14, 17, 13], dal: 9 }; NA.lijn = d => { const j = Math.min(1, Math.floor(d)); return lerp(NA.t[j], NA.t[j + 1], d - j); }; NA.echt = d => NA.lijn(d) - NA.dal * (1 - Math.cos(2 * Math.PI * d)) / 2; globalThis.ST_NACHT = NA;
@@ -120,6 +135,14 @@
     'steel-wat': {
       snap: `<p>Zie de steel als een <b>kast met laden</b>. Elke la is voor één tiental. Je hoeft het tiental niet steeds opnieuw op te schrijven, want dat staat al op de la.</p>${anim('st-laden')}`
     },
+    'steel-maak': {
+      snap: `<p>Waarom schrijf je een tiental op waar <b>niets</b> bij hoort? Omdat je anders het gat niet ziet. Denk aan een straat met huisnummers.</p>${anim('st-straat')}<p>Alleen aan het begin en aan het eind laat je lege tientallen weg.</p>`
+    },
+    'steel-invullen': { geen: 'één handeling per getal; de laden bij Steel en bladeren laten hetzelfde zien' },
+    'steel-volgorde': {
+      snap: `<p>Meteen op volgorde schrijven gaat vaak mis. Maak daarom eerst een <b>kladversie</b>. Zet de bladeren neer in de volgorde waarin je ze tegenkomt. Maak daarna een nette versie met elke rij van klein naar groot.</p>`,
+      meer: `<p>Een steelbladdiagram lijkt op een <b>histogram</b> dat op zijn kant ligt. Draai het maar eens.</p>${anim('st-kantel')}<p>Het verschil: in een histogram zie je alleen hoeveel waarden er zijn, niet welke.</p>`
+    },
     'steel-aflezen': {
       snap: `<p>Elk cijfer rechts is <b>één persoon</b>. Ook een 0 telt mee, en een dubbel cijfer telt twee keer.</p>
 <p class="uh-som">7 | 0 2 2 betekent: 70, 72 en 72. Dat zijn drie mensen.</p>${anim('st-blaadjes')}`
@@ -172,6 +195,7 @@
     },
     'klas-waarom': { geen: NOEMT }, 'klas-grens': { geen: 'de stap legt de grens al uit met voorbeelden' }, 'klas-modaal': { geen: NOEMT },
     'teken-vijf': { geen: 'de vijf getallen staan bij Boxplot; daar staat de hulp' }, 'teken-lijn': { geen: EEN }, 'teken-doos': { geen: EEN },
+    'fout-steelblad': { geen: 'fout en goed staan naast elkaar' },
     'fout-sorteren': { geen: 'fout en goed staan naast elkaar' }, 'fout-even': { geen: 'fout en goed staan naast elkaar' }, 'fout-spreiding': { geen: 'fout en goed staan naast elkaar' },
     vervolg: [
       { naar: 'kanslab/index.html', tekst: 'Kans', waarom: 'Daar voorspel je uitkomsten in plaats van ze achteraf te tellen.' },
