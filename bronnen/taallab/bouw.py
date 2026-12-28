@@ -150,6 +150,18 @@ LABS = [
     ('duits', 'hoofdletters-umlaut', 'Spelling en getallen', 'Hoofdletters, umlaut en ß', 'der Käse, die Straße', 'Oefen de Duitse spelling: wanneer een hoofdletter, wanneer ß of ss, en wat de puntjes doen. Met uitleg en drie stappen.'),
     ('duits', 'getallen-en-data', 'Spelling en getallen', 'Getallen en data', 'vierunddreißig, am dritten Mai', 'Oefen Duitse getallen van 0 tot en met een miljoen, rangtelwoorden en de datum. Met uitleg en drie stappen.'),
     ('duits', 'kloktijden', 'Spelling en getallen', 'Hoe laat is het?', 'halb vier, Viertel nach acht', 'Oefen klokkijken in het Duits: draai zelf aan de klok en oefen halb, Viertel nach en fünf vor halb. Met uitleg en drie stappen.'),
+    ('duits', 'praeteritum-regelmatig', 'Werkwoorden', 'Verleden tijd: regelmatig', 'wohnte, arbeitete, dachte', 'Oefen het Duitse Präteritum van regelmatige werkwoorden: wohnte, arbeitete en dachte. Met uitleg en drie stappen.'),
+    ('duits', 'praeteritum-modaal', 'Werkwoorden', 'Verleden tijd: modaal', 'konnte, musste, wusste', 'Oefen de verleden tijd van Duitse modale werkwoorden en wissen: konnte, musste, durfte, wusste. Met uitleg en drie stappen.'),
+    ('duits', 'sterke-werkwoorden-vormen', 'Werkwoorden', 'Sterke werkwoorden: drie vormen', 'fahren, fuhr, gefahren', 'Oefen de drie vormen van Duitse sterke werkwoorden, per patroon: fahren, fuhr, gefahren. Met uitleg en drie stappen.'),
+    ('duits', 'wuerde-haette', 'Werkwoorden', 'Würde, könnte, hätte', 'beleefd vragen en wensen', 'Oefen würde, könnte, hätte en wäre: beleefd vragen, wensen en het verschil met wurde. Met uitleg en drie stappen.'),
+    ('duits', 'naamval-kiezen', 'Woordsoorten', 'Welke naamval hoort hier?', 'zinsdelen stap voor stap', 'Zoek stap voor stap uit welke Duitse naamval je nodig hebt: Nominativ, Akkusativ of Dativ. Met uitleg en drie stappen.'),
+    ('duits', 'dieser-jeder-welcher', 'Woordsoorten', 'Dieser, jeder, welcher', 'dieser, diesen, diesem', 'Oefen dieser, jeder en welcher in elke Duitse naamval. Met uitleg en drie stappen.'),
+    ('duits', 'mein-kein-naamvallen', 'Woordsoorten', 'Mein en kein in elke naamval', 'meinen, meinem, meiner', 'Oefen mein, dein, sein, unser en kein in de Duitse Nominativ, Akkusativ en Dativ. Met uitleg en drie stappen.'),
+    ('duits', 'genitiv', 'Woordsoorten', 'Genitiv', 'des Vaters, der Mutter', 'Oefen de Duitse tweede naamval: des Vaters, der Mutter en Annas Hund. Met uitleg en drie stappen.'),
+    ('duits', 'bijvoeglijk-na-der', 'Woordsoorten', 'Bijvoeglijk naamwoord na der', 'der kleine Hund', 'Oefen de uitgang van het Duitse bijvoeglijk naamwoord na der, die en das: -e of -en. Met uitleg en drie stappen.'),
+    ('duits', 'bijvoeglijk-na-ein', 'Woordsoorten', 'Bijvoeglijk naamwoord na ein', 'ein kleiner Hund', 'Oefen de uitgang van het Duitse bijvoeglijk naamwoord na ein, mein en kein: -er, -es, -e of -en. Met uitleg en drie stappen.'),
+    ('duits', 'vergelijken', 'Woordsoorten', 'Vergelijken', 'größer als, so groß wie', 'Oefen vergelijken in het Duits: größer als, so groß wie en am größten. Met uitleg en drie stappen.'),
+    ('duits', 'welk-voorzetsel', 'Woordsoorten', 'Welk voorzetsel: naar', 'nach, zu, in, an, auf', 'Oefen de vijf Duitse woorden voor naar: nach, zu, in, an en auf. Met uitleg en drie stappen.'),
     # Nederlands: werkwoordspelling en spelling (map nederlands/spelling).
     ('nederlands', 'pv-tegenwoordige-tijd', 'Werkwoordspelling', 'Persoonsvorm: tegenwoordige tijd', 'ik-vorm, + t of hele werkwoord', 'Oefen de spelling van de persoonsvorm in de tegenwoordige tijd: ik vind, hij vindt, vind jij? Met uitleg, het schema werkwoordspelling en drie stappen.'),
     ('nederlands', 'sterk-zwak', 'Werkwoordspelling', 'Sterk of zwak?', 'lopen → liep, spelen → speelde', 'Oefen het verschil tussen sterke en zwakke werkwoorden: verandert de klank in de verleden tijd? Met uitleg en drie stappen.'),
@@ -199,7 +211,9 @@ LABS = [
 # en 'Alle onderdelen door elkaar' zou anders bovenbouwstof mengen.
 BOVENBOUW = {('frans', lab) for lab in (
     'imparfait passe-compose-imparfait werkwoorden-ir-re onregelmatig-1 onregelmatig-2 imperatif futur-simple conditionnel wederkerend-verleden '
-    'vergelijken bijwoord voorwerp y voorzetsels-landen qui-que wat-vertalen woordvolgorde').split()}
+    'vergelijken bijwoord voorwerp y voorzetsels-landen qui-que wat-vertalen woordvolgorde').split()} | {('duits', lab) for lab in (
+    'praeteritum-regelmatig praeteritum-modaal sterke-werkwoorden-vormen wuerde-haette naamval-kiezen dieser-jeder-welcher '
+    'mein-kein-naamvallen genitiv bijvoeglijk-na-der bijvoeglijk-na-ein vergelijken welk-voorzetsel').split()}
 GROEPEN = ['Werkwoorden', 'Werkwoordspelling', 'Spelling', 'Spelling en getallen', 'Formuleren', 'Woordsoorten', 'Zinsbouw', 'Woorden en stijl', 'Lezen en media']
 
 
@@ -347,6 +361,7 @@ ALLES_TEKST = {
 
 BOVENBOUW_TEKST = {
     'frans': 'Oefen de Franse grammatica voor havo en vwo bovenbouw in één lab: tijden, voornaamwoorden, vergelijken en zinsbouw. Met uitleg en drie stappen.',
+    'duits': 'Oefen de Duitse grammatica voor havo en vwo bovenbouw in één lab: verleden tijd, naamvallen, bijvoeglijk naamwoord en vergelijken. Met uitleg.',
 }
 
 
