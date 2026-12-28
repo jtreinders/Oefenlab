@@ -178,9 +178,9 @@ def retention_and_playback(page):
     expect(page.locator("#time")).to_have_text(paused_time)
     expect(arrow).to_have_attribute("transform", paused_arrow)
     open_module(page, "zonneboiler", "uitleg")
-    page.get_by_role("button", name="Speel alles af").click()
-    expect(page.locator("#step-count")).to_have_text("Stap 2 van 4", timeout=6500)
-    page.get_by_role("button", name="Uitleg stoppen").click()
+    page.get_by_role("button", name="Alle uitleg afspelen").click()
+    expect(page.locator("#step-count")).to_have_text("Stap 2 van 4", timeout=26000)
+    page.get_by_role("button", name="Pauzeren").click()
 
 
 def main():

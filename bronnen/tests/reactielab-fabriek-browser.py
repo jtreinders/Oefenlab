@@ -35,7 +35,7 @@ with sync_playwright() as p:
   assert pg.locator('.ff-part').count()==8
   pg.wait_for_timeout(400)
   pg.locator('[data-ff-animate]').click()
-  assert 'Verder' in pg.locator('[data-ff-animate]').inner_text()
+  assert 'Afspelen' in pg.locator('[data-ff-animate]').inner_text()
   assert pg.evaluate("Array.from(document.querySelectorAll('.ff-part')).every(el=>el.getAnimations().every(a=>a.playState==='paused'))")
   if SCREENSHOTS: pg.locator('[data-ff-svg]').screenshot(path=f'{SCREENSHOTS}/tijdens-{width}.png')
   pg.locator('[data-ff-animate]').click()

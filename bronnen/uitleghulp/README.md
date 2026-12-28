@@ -141,7 +141,7 @@ Opent een lab bij het laden vanzelf *Vrij proberen* met het losse beginscript (G
 Bij eenvoudige stof (onderbouw en vmbo, besluit JT 26-12-2026) is de hulp **spaarzaam**: *Ik snap het nog niet* alleen bij een echt
 struikelpunt, in ongeveer 50 woorden; *Leg me meer uit* alleen als er iets verrassends te vertellen is; een stap die alleen iets
 benoemt of één duidelijke regel geeft, krijgt geen knop maar een reden (`geen`). Een lab met `UITLEG` per onderdeel in `kern.js`
-is in `controle.mjs` één regel `kern('Naam', 'vak/map')`. In deze labs stopt *Speel alles af* zodra een leerling een hulpknop opent.
+is in `controle.mjs` één regel `kern('Naam', 'vak/map')`. *Alle uitleg afspelen* (`gedeeld/uitlegbalk.js`) wacht zodra een leerling een hulpknop opent.
 
 ### Een taallab
 
@@ -526,7 +526,7 @@ simpele vergelijkingen (LABSTIJL §7a). Lees elke hulptekst na op zulke woorden.
   - *De paraplu* (Substitutie en eliminatie, SN2: inversie): `reactiemechanismen/paraplu.js`, `parapluAnimatie(naam)`.
   - *Twee poortjes* (SN1): `reactiemechanismen/poortjes.js`, `poortAnimatie(naam, { deel, perHulp, beelden })`. Bruikbaar bij elke snelheidsbepalende stap.
 
-Alle animaties spelen één keer, alleen nadat de leerling de hulp opent en pas als ze voor de helft in beeld zijn, met *Pauzeren* en *Opnieuw*. Bij *minder beweging* staan ze stil
+Alle animaties spelen één keer, alleen nadat de leerling de hulp opent en pas als ze voor de helft in beeld zijn, met *Pauzeren*; na afloop wordt die knop ↻ *Opnieuw afspelen*. Bij *minder beweging* staan ze stil
 en bladert de leerling zelf door de beelden.
 - *Sprongen op een schaal* (Meetinstrumenten aflezen, stap Tel de stukjes): een stip springt van 60 naar 80 en telt de sprongen, niet
   de streepjes. Code: `site/natuurkunde/meetinstrumenten/sprongen.js`; registreren met `sprongAnimatie(naam, { van, tot, stukjes })`.

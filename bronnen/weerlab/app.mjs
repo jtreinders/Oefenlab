@@ -98,8 +98,9 @@ function paneel(s, res) {
   if (st.tab === 'uitleg') {
     const laatste = st.stap === UITLEG.length - 1;
     p.innerHTML = `${infoBlok()}<h2>Waarom is het achter de berg droog?</h2>
+      <p class="wprog ol-muted">Stap ${st.stap + 1} van ${UITLEG.length}</p>
+      <p class="ol-muted">De blauwe stippellijn in het landschap wijst aan waar het over gaat.</p>
       <ol class="ol-steps">${UITLEG.map((u, i) => `<li${i === st.stap ? ' aria-current="step"' : ''}>${u.tekst}</li>`).join('')}</ol>
-      <p class="ol-muted">Stap ${st.stap + 1} van ${UITLEG.length}. De blauwe stippellijn in het landschap wijst aan waar het over gaat.</p>
       ${UitlegHulp.html(UITLEG[st.stap].id, HULP, {titel: UITLEG[st.stap].titel, laatste})}
       <div class="ol-row">
         <button type="button" class="ol-btn-ghost" id="vorige"${st.stap === 0 ? ' disabled' : ''}>Vorige</button>

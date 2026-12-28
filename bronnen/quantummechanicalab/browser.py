@@ -322,7 +322,7 @@ def lokale_suite(browser):
     page.get_by_role("button", name="+1 detectie", exact=True).tap()
     expect(page.locator("#beeld .q-stats strong").first).to_have_text("1")
     page.get_by_role("tab", name="Uitleg").click()
-    expect(page.get_by_role("button", name="Speel alles af")).to_be_hidden()
+    expect(page.get_by_role("button", name="Alle uitleg afspelen")).to_be_hidden()
     assert not fouten, fouten
     page.close()
     print(f"{soort} verminderde beweging, touch en geblokkeerde opslag: geslaagd", flush=True)
