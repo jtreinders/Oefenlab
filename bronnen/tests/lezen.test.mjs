@@ -65,7 +65,7 @@ test('uitleg onderscheidt onderwerp, kernzin en hoofdgedachte met één markerin
   };
   const fetch = async path => ({ json: async () => path.endsWith('leerjaar-1.json') ? lj : { teksten: Object.values(bank) } });
   const voerUit = new AsyncFunction('LEES', 'document', 'location', 'localStorage', 'fetch',
-    bron.replace(/^import LEES from .*;$/m, '') + '\nreturn { dias, renderUitleg, render, zetStap: k => { UITLEG = k; }, TEKSTEN, vragenStappenplan };');
+    "const window = { UitlegHulp: { html: () => '', koppel() {}, hervat: () => null } }, HULP = {};\n" + bron.replace(/^import (LEES|\{ HULP \}) from .*;$/gm, '') + '\nreturn { dias, renderUitleg, render, zetStap: k => { UITLEG = k; }, TEKSTEN, vragenStappenplan };');
   const app = await voerUit(LEES, document, { search: '?tab=uitleg' }, { getItem: () => null, setItem() {} }, fetch);
   assert.equal(app.TEKSTEN.length, LEES.length);
   const D = app.dias();

@@ -2,6 +2,8 @@
 // Het materiaal komt uit de Tekstenbank (../tekstenbank/data/leerjaar-1.json, sleutel taal_herkennen).
 // Niets wordt verstuurd; voortgang alleen in localStorage.
 
+import { HULP } from './uitleghulp.js';
+const { UitlegHulp } = window;
 const $ = s => document.querySelector(s);
 const esc = t => String(t).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
 const schud = a => { const b = [...a]; for (let i = b.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [b[i], b[j]] = [b[j], b[i]]; } return b; };
@@ -336,25 +338,33 @@ function dias() {
   const b = BETOGEN.find(x => Object.values(x.rol).includes('mening')) || BETOGEN[0];
   const alle = { standpunt: true, argument: true, feit: true, mening: true };
   return [
-    { kop: 'Figuurlijk taalgebruik', tekst: `Bij <b>figuurlijk</b> taalgebruik betekenen de woorden iets anders dan er staat. De woorden zijn een beeld. <i>${esc(f.lemma)}</i> betekent: ${esc(f.opdracht.modelantwoord)}`, beeld: () => tekenFig(f, { betekenis: true, caption: ['Figuurlijk', 'De woorden zijn een beeld.'] }) },
-    ...(l ? [{ kop: 'Letterlijk taalgebruik', tekst: `Bij <b>letterlijk</b> taalgebruik betekenen de woorden precies wat er staat. Dezelfde woorden kunnen dus letterlijk én figuurlijk bedoeld zijn. Kijk naar de situatie: gebeurt het echt zo? ${esc(l.uitleg)}`, beeld: () => tekenFig(l, { caption: ['Letterlijk', 'Hier gebeurt het echt.'] }) }] : []),
-    { kop: 'Spreekwoord of uitdrukking', tekst: `Een <b>spreekwoord</b> is een vaste, hele zin met een les of wijsheid, zoals <i>${esc(sw.lemma)}</i>. Een <b>uitdrukking</b> is een vaste woordgroep die je in je eigen zin verwerkt, zoals <i>${esc(ud.lemma.toLowerCase())}</i>. Beide zijn figuurlijk.`, beeld: () => tekenFig(ud, { betekenis: true, caption: ['Uitdrukking', 'Een vaste woordgroep in een zin.'] }) },
-    { kop: 'Formeel en informeel', tekst: 'Je past je taal aan aan de lezer. <b>Formeel</b> schrijf je aan iemand die je niet goed kent, een volwassene of een instantie: een nette aanhef (<i>Geachte</i>, <i>Beste</i>), <i>u</i>, volledige zinnen en een nette afsluiting. <b>Informeel</b> schrijf je aan vrienden en familie: <i>Hoi</i>, <i>je</i>, korte zinnen en <i>Groetjes</i>.', beeld: () => tekenBrief(p, { toon: true, caption: ['Formeel en informeel', 'Tekst A is formeel, tekst B informeel.'] }) },
-    { kop: 'Feitelijke bewering of mening', tekst: `Een <b>feitelijke bewering</b> kun je controleren: meten, tellen of opzoeken. Ze kan waar of onwaar zijn. Klopt de bewering, dan is het een <b>feit</b>. Een <b>mening</b> is wat iemand ergens van vindt. Signaalwoorden zijn bijvoorbeeld <i>ik vind</i>, <i>mooi</i>, <i>saai</i>, <i>beste</i> en <i>moet</i>. Hier: <b>${esc(z1.signaalwoord)}</b>.`, beeld: () => tekenZin(z1, { toon: true, caption: ['Mening', 'Het signaalwoord is gemarkeerd.'] }) },
-    { kop: 'Een onjuiste feitelijke bewering', tekst: `${esc(z2.tekst)} ${esc(z2.uitleg)} Je kunt deze zin controleren, maar hij klopt niet. Het is geen feit en ook geen mening.`, beeld: () => tekenZin(z2, { caption: ['Onjuiste feitelijke bewering', 'Controleerbaar, maar niet waar.'] }) },
-    { kop: 'Standpunt en argumenten', tekst: 'In een <b>betoog</b> wil de schrijver je overtuigen. Het <b>standpunt</b> is wat de schrijver vindt of wil. <b>Argumenten</b> zijn de redenen: je kunt er <i>want</i> voor zetten. Een <b>feit</b> kan een argument ondersteunen. Soms staat er ook een <b>mening die geen argument is</b>: de schrijver vindt iets, maar het helpt het standpunt niet.', beeld: () => tekenBetoog(b, { toon: alle, caption: ['Betoog', 'Alle rollen gemarkeerd.'] }) }
+    { uid: 'th-figuurlijk', kop: 'Figuurlijk taalgebruik', tekst: `Bij <b>figuurlijk</b> taalgebruik betekenen de woorden iets anders dan er staat. De woorden zijn een beeld. <i>${esc(f.lemma)}</i> betekent: ${esc(f.opdracht.modelantwoord)}`, beeld: () => tekenFig(f, { betekenis: true, caption: ['Figuurlijk', 'De woorden zijn een beeld.'] }) },
+    ...(l ? [{ uid: 'th-letterlijk', kop: 'Letterlijk taalgebruik', tekst: `Bij <b>letterlijk</b> taalgebruik betekenen de woorden precies wat er staat. Dezelfde woorden kunnen dus letterlijk én figuurlijk bedoeld zijn. Kijk naar de situatie: gebeurt het echt zo? ${esc(l.uitleg)}`, beeld: () => tekenFig(l, { caption: ['Letterlijk', 'Hier gebeurt het echt.'] }) }] : []),
+    { uid: 'th-spreekwoord', kop: 'Spreekwoord of uitdrukking', tekst: `Een <b>spreekwoord</b> is een vaste, hele zin met een les of wijsheid, zoals <i>${esc(sw.lemma)}</i>. Een <b>uitdrukking</b> is een vaste woordgroep die je in je eigen zin verwerkt, zoals <i>${esc(ud.lemma.toLowerCase())}</i>. Beide zijn figuurlijk.`, beeld: () => tekenFig(ud, { betekenis: true, caption: ['Uitdrukking', 'Een vaste woordgroep in een zin.'] }) },
+    { uid: 'th-formeel', kop: 'Formeel en informeel', tekst: 'Je past je taal aan aan de lezer. <b>Formeel</b> schrijf je aan iemand die je niet goed kent, een volwassene of een instantie: een nette aanhef (<i>Geachte</i>, <i>Beste</i>), <i>u</i>, volledige zinnen en een nette afsluiting. <b>Informeel</b> schrijf je aan vrienden en familie: <i>Hoi</i>, <i>je</i>, korte zinnen en <i>Groetjes</i>.', beeld: () => tekenBrief(p, { toon: true, caption: ['Formeel en informeel', 'Tekst A is formeel, tekst B informeel.'] }) },
+    { uid: 'th-feit', kop: 'Feitelijke bewering of mening', tekst: `Een <b>feitelijke bewering</b> kun je controleren: meten, tellen of opzoeken. Ze kan waar of onwaar zijn. Klopt de bewering, dan is het een <b>feit</b>. Een <b>mening</b> is wat iemand ergens van vindt. Signaalwoorden zijn bijvoorbeeld <i>ik vind</i>, <i>mooi</i>, <i>saai</i>, <i>beste</i> en <i>moet</i>. Hier: <b>${esc(z1.signaalwoord)}</b>.`, beeld: () => tekenZin(z1, { toon: true, caption: ['Mening', 'Het signaalwoord is gemarkeerd.'] }) },
+    { uid: 'th-onjuist', kop: 'Een onjuiste feitelijke bewering', tekst: `${esc(z2.tekst)} ${esc(z2.uitleg)} Je kunt deze zin controleren, maar hij klopt niet. Het is geen feit en ook geen mening.`, beeld: () => tekenZin(z2, { caption: ['Onjuiste feitelijke bewering', 'Controleerbaar, maar niet waar.'] }) },
+    { uid: 'th-betoog', kop: 'Standpunt en argumenten', tekst: 'In een <b>betoog</b> wil de schrijver je overtuigen. Het <b>standpunt</b> is wat de schrijver vindt of wil. <b>Argumenten</b> zijn de redenen: je kunt er <i>want</i> voor zetten. Een <b>feit</b> kan een argument ondersteunen. Soms staat er ook een <b>mening die geen argument is</b>: de schrijver vindt iets, maar het helpt het standpunt niet.', beeld: () => tekenBetoog(b, { toon: alle, caption: ['Betoog', 'Alle rollen gemarkeerd.'] }) }
   ];
 }
 let UITLEG = 0;
+// Komt de leerling terug uit een ander lab, dan gaat de uitleg verder bij dezelfde stap.
+function hervatUitleg() {
+  const terug = UitlegHulp.hervat();
+  const i = dias().findIndex(d => d.uid === terug);
+  if (i >= 0) { UITLEG = i; S.tab = 'uitleg'; }
+}
 function renderUitleg() {
   const D = dias(), k = Math.min(UITLEG, D.length - 1), d = D[k];
   d.beeld();
   $('#left').innerHTML = `<section class="card walk"><h2>Uitleg</h2><div class="wprog">${k + 1} van ${D.length}<span class="wdots">${D.map((_, i) => `<button type="button" aria-label="Uitleg ${i + 1}: ${esc(D[i].kop)}" class="${i < k ? 'done' : ''} ${i === k ? 'on' : ''}" data-w="${i}"></button>`).join('')}</span></div>
       <div class="wstep" aria-live="polite"><h3>${esc(d.kop)}</h3><p>${d.tekst}</p></div>
+      ${UitlegHulp.html(d.uid, HULP, { titel: esc(d.kop), laatste: k === D.length - 1 })}
       <div class="actions"><button type="button" class="btn sec" id="w-vor" ${k === 0 ? 'disabled' : ''}>← Vorige</button><button type="button" class="btn" id="w-vol" ${k === D.length - 1 ? 'disabled' : ''}>Volgende →</button></div></section>
     <section class="card"><h2>Zo herken je het</h2><ul><li><b>Figuurlijk:</b> de woorden zijn een beeld. Vraag je af: gebeurt het echt zo?</li><li><b>Formeel:</b> <i>u</i>, nette aanhef en afsluiting. <b>Informeel:</b> <i>je</i>, <i>Hoi</i>, <i>Groetjes</i>.</li><li><b>Feitelijke bewering:</b> te controleren. <b>Feit:</b> de bewering klopt. <b>Mening:</b> iemand vindt iets.</li><li><b>Standpunt:</b> wat de schrijver wil. <b>Argument:</b> waarom.</li></ul>
       <div class="actions"><button type="button" class="btn" id="u-oefen">Ga oefenen →</button></div></section>`;
   const ga = i => { UITLEG = Math.max(0, Math.min(D.length - 1, i)); render(); };
+  UitlegHulp.koppel({ gaNaar: id => ga(D.findIndex(x => x.uid === id)) });
   $('#w-vor').onclick = () => { ga(k - 1); $('#w-vor')?.focus(); };
   $('#w-vol').onclick = () => { ga(k + 1); ($('#w-vol')?.disabled ? $('#w-vor') : $('#w-vol'))?.focus(); };
   document.querySelectorAll('[data-w]').forEach(b => b.onclick = () => ga(+b.dataset.w));
@@ -385,6 +395,7 @@ $('#wis-voortgang').onclick = () => {
 try {
   await laad();
   if (!FIG.length || !PAREN.length || !BETOGEN.length || !ZINNEN.length) throw new Error('geen materiaal');
+  hervatUitleg();
   render();
 } catch {
   $('#left').innerHTML = '<section class="card"><div class="fb bad"><b>Het oefenmateriaal kon niet worden geladen.</b> Open deze pagina via de website (niet als los bestand) en probeer het opnieuw.</div></section>';

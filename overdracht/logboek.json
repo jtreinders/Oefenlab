@@ -14551,6 +14551,32 @@
     ]
   },
   {
+    "id": "hulpknoppen-lezen-literatuur",
+    "publicatiedatum": null,
+    "titel": "Hulpknoppen bij lezen en literatuur",
+    "omschrijving": "Bij acht onderdelen over lezen, verhalen, gedichten en literatuur staat onder lastige stappen nu de knop Ik snap het nog niet. Een korte animatie legt de stof anders uit. Zo zie je de kernzin als paraplu, of een flashback als sprong op een tijdlijn.",
+    "vak": "nederlands",
+    "lab": null,
+    "onderdeel": "Uitleg bij lezen en literatuur",
+    "url": null,
+    "type": "verbeterd",
+    "prs": [
+      2635
+    ],
+    "status": "concept",
+    "publicatiebewijs": null,
+    "bewijsbestanden": [
+      "nederlands/lezen/uitleghulp.js",
+      "nederlands/taal-herkennen/uitleghulp.js",
+      "nederlands/tekstverbanden/uitleghulp.js",
+      "nederlands/verhalen-lezen/uitleghulp.js",
+      "nederlands/stijlfiguren-in-gedichten/uitleghulp.js",
+      "nederlands/spelling/bronkaarten/uitleghulp.js",
+      "frans/literatuur/uitleghulp.js",
+      "engels/engelse-literatuur-uitleghulp.js"
+    ]
+  },
+  {
     "id": "hulpknoppen-techniek-energie-voertuigen",
     "publicatiedatum": null,
     "titel": "Extra uitleg met animaties in zes technieklabs",

@@ -1,4 +1,7 @@
 import { bronnen, uitleg } from './bronnen-en-reclame-bronnen.js';
+import { HULP } from './uitleghulp.js';
+
+const { UitlegHulp } = window;
 
 const links = document.querySelector('#left');
 const beeld = document.querySelector('#stage');
@@ -65,18 +68,20 @@ function tekenVrij() {
 }
 
 function tekenUitleg() {
-  const [titel, tekst] = uitleg[stap];
+  const [titel, tekst, id] = uitleg[stap];
   links.innerHTML = `<section class="card walk">
     <h2>Een bron controleren</h2>
     <p>Stap ${stap + 1} van ${uitleg.length}</p>
     <div class="wdots" aria-label="Uitlegstappen">${uitleg.map(([naam], i) => `<button type="button" data-stap="${i}" aria-label="${esc(naam)}" aria-current="${i === stap ? 'step' : 'false'}"></button>`).join('')}</div>
     <div class="wstep"><h3 tabindex="-1">${titel}</h3><p>${tekst}</p></div>
+    ${UitlegHulp.html(id, HULP, { titel: esc(titel), laatste: stap === uitleg.length - 1 })}
     <div class="actions">
       <button class="btn sec" type="button" data-stap="${stap - 1}" ${stap === 0 ? 'disabled' : ''}>← Vorige</button>
       <button class="btn" type="button" data-stap="${stap + 1}" ${stap === uitleg.length - 1 ? 'disabled' : ''}>Volgende →</button>
     </div>
   </section>`;
   toonBron(bronnen[stap < 2 ? 0 : 1], ['afzender', 'datum', 'label', 'tekst'][stap], false);
+  UitlegHulp.koppel({ gaNaar: naar => { stap = uitleg.findIndex(u => u[2] === naar); teken('.wstep h3'); } });
 }
 
 function nieuweRonde() {
@@ -226,4 +231,7 @@ links.addEventListener('click', gebeurtenis => {
   }
 });
 
+const terug = UitlegHulp.hervat();
+const hervatStap = uitleg.findIndex(u => u[2] === terug);
+if (hervatStap >= 0) { tab = 'uitleg'; stap = hervatStap; }
 teken();
