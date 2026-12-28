@@ -3,7 +3,7 @@
 import {komma, kies, hussel, keuze, getal} from '../../gedeeld/vraagbouw.js';
 export {leesGetal, puntAanwijzing} from '../../gedeeld/nakijken.js';
 export {komma, kloptStap} from '../../gedeeld/vraagbouw.js';
-export const NIVEAUS = [{id: 'vmbo', naam: 'vmbo'}, {id: 'hv', naam: 'havo/vwo'}];
+export const NIVEAUS = [{id: 'vmbo', naam: 'vmbo'}, {id: 'hv', naam: 'havo/vwo', extra: 'rekenen aan een stuwmeer met E = m · g · h'}];
 export const vanaf = (nv, min) => nv === 'hv' || min !== 'hv';
 const k = komma, hoofd = t => t.replace(/^./, q => q.toUpperCase()), punt = t => hoofd(t).replace(/\.?$/, '.');
 /** Vanaf 10 000 met een spatie. */
