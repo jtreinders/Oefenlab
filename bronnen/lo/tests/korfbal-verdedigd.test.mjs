@@ -33,7 +33,7 @@ test('bestaande Uitleg toont de variatie-opdracht alleen bij de eerste stap verd
   const root={innerHTML:'',querySelectorAll:()=>[]},module=modules.find(m=>m.id==='verdedigd');
   const uitlegStap={verdedigd:0};
   const get=()=>({});
-  const render=new Function('sections','module','kaarten','uitlegStap','modules','$','naarBeeld','paintExplanation',source.slice(begin,end)+'\nreturn renderExplanation;')({uitleg:root},module,kaarten,uitlegStap,modules,get,()=>{},()=>{});
+  const render=new Function('sections','module','kaarten','uitlegStap','modules','$','naarBeeld','paintExplanation',"const cfg={},gaNaarStap=()=>{},UitlegHulp={html:()=>'',koppel(){}};"+source.slice(begin,end)+'\nreturn renderExplanation;')({uitleg:root},module,kaarten,uitlegStap,modules,get,()=>{},()=>{});
   render();assert.match(root.innerHTML,/Verdedigd schieten/);
   assert.equal((root.innerHTML.match(/data-verdediger=/g)||[]).length,2);
   assert.match(root.innerHTML,/alleen een arm omhoog is niet genoeg/);

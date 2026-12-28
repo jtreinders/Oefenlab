@@ -33,7 +33,7 @@ test('werkelijke gedeelde Uitleg toont beide platen in bestaande doelpuntstap',(
   const root={innerHTML:'',querySelectorAll:()=>[]},module=modules.find(m=>m.id==='spel');
   const uitlegStap={spel:0};
   const get=()=>({});
-  const render=new Function('sections','module','kaarten','uitlegStap','modules','$','naarBeeld','paintExplanation',source.slice(begin,end)+'\nreturn renderExplanation;')({uitleg:root},module,kaarten,uitlegStap,modules,get,()=>{},()=>{});
+  const render=new Function('sections','module','kaarten','uitlegStap','modules','$','naarBeeld','paintExplanation',"const cfg={},gaNaarStap=()=>{},UitlegHulp={html:()=>'',koppel(){}};"+source.slice(begin,end)+'\nreturn renderExplanation;')({uitleg:root},module,kaarten,uitlegStap,modules,get,()=>{},()=>{});
   render();assert.doesNotMatch(root.innerHTML,/data-contact=/);
   uitlegStap.spel=2;render();
   assert.match(root.innerHTML,/Wanneer telt een doelpunt/);assert.equal((root.innerHTML.match(/data-contact=/g)||[]).length,3);

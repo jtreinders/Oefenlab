@@ -2,6 +2,7 @@
 import {startSportApp} from '../sportapp.js';
 import {VELD, schotWaarde, balUit, inBucket, opVoorhelft, foutGevolg, vrijeLijnen, kleurNaam} from './regels.js';
 import {modules, kaarten, vragen, rondes, bronnen, TACTIEK} from './inhoud.js';
+import {HULP} from './uitleghulp.js';
 import {extraVoor, SPELER_MARGE} from './bord.js';
 
 const L = VELD.lengte, W = VELD.breedte;
@@ -69,7 +70,7 @@ const docent = `
   <ul>${bronnen.map(([t, u]) => `<li><a href="${u}">${t}</a></li>`).join('')}</ul>`;
 
 startSportApp({
-  sportId: 'basketbal', naam: 'Basketbal', store: 'lobasketbal_', modules, kaarten, vragen, rondes, extraVoor, plekken, plekNaam, tools, docent,
+  sportId: 'basketbal', naam: 'Basketbal', store: 'lobasketbal_', hulp: HULP, modules, kaarten, vragen, rondes, extraVoor, plekken, plekNaam, tools, docent,
   stap: .7, balMarge: 1.5, spelerMarge: SPELER_MARGE, rustbord: {stand: {A1: [.66, .5], A2: [.78, .12], A3: [.78, .88], A4: [.92, .08], A5: [.88, .68], B1: [.7, .5], B2: [.81, .2], B3: [.81, .8], B4: [.92, .2], B5: [.9, .6]}},
   legenda: 'Blauw valt aan op de basket rechts, oranje op de basket links.',
   pijlLegenda: 'Stippelpijl = pass of schot, doorgetrokken pijl = looproute of dribbel, rode pijl = verdedigen.',
