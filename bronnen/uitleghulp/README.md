@@ -77,6 +77,7 @@ Het labsjabloon (`bronnen/lab-sjabloon/`) heeft de knoppen nog niet; dat staat i
 | Osmose (uitrol #2276, ronde 13) | `uitleghulp.js` en `hulpbeelden.js` in `site/biologie/osmose/`; de id is het vierde veld van een stap in `inhoud.js`. Een les kan in twee niveaus staan: `gaNaarStap` in `osmose.js` zoekt eerst in het gekozen niveau |
 | Temperatuurregeling (ronde 13) | `temperatuur-uitleghulp.js` en `temperatuur-hulpbeelden.js` in `site/biologie/ademhaling/`; de id is het vierde veld van een stap in `lessen` in `temperatuur.js`. De knoppen komen eronder met `koppelProefHulp` uit `biologie-proeven/hulpknoppen.js` |
 | Sluizen, dijken en polders, Bevolking, Rivier, kust, gletsjer en bodem (ronde 13) | `uitleghulp.js` en `hulpbeelden.js` in `site/aardrijkskunde/waterbouwlab/`, `bevolkingslab/` en `verdieping/`. De ID's staan in `steps` in `inhoud.js` (derde veld), in `lessons.js` en in `step('id', …)` in `inhoud.js`. In `controle.mjs` één regel `aard('Naam', 'map', stappen)`. De pagina `verdieping` heeft vier thema's met samen negen proeven; alle 27 stappen staan in hetzelfde hulpbestand |
+| Voetbal, Volleybal, Basketbal, Handbal, Hockey, Korfbal (#2276) | `uitleghulp.js` in `site/lo/<sport>/`; elke kaart in `kaarten` in `inhoud.js` heeft een `id`. `lo/sportapp.js` toont de knoppen (`hulp: HULP` in `app.js`). De animaties maak je met `site/lo/hulpveld.js` (`maakVeld`: spelers en bal in meters op het echte veld) en `site/gedeeld/scenebeeld.js` |
 | Topografie | Doet niet mee: dit onderdeel heeft geen *Uitleg*, alleen *Vrij proberen* en *Oefenen*. Het ?-knopje bij de kaart blijft zoals het is (`LABSTIJL.md` §7a) |
 
 ## Een lab toevoegen
@@ -123,6 +124,14 @@ Bij eenvoudige stof (onderbouw en vmbo, besluit JT 26-12-2026) is de hulp **spaa
 struikelpunt, in ongeveer 50 woorden; *Leg me meer uit* alleen als er iets verrassends te vertellen is; een stap die alleen iets
 benoemt of één duidelijke regel geeft, krijgt geen knop maar een reden (`geen`). Een lab met `UITLEG` per onderdeel in `kern.js`
 is in `controle.mjs` één regel `kern('Naam', 'vak/map')`. In deze labs stopt *Speel alles af* zodra een leerling een hulpknop opent.
+
+### Animaties met `gedeeld/scenebeeld.js`
+
+`SceneBeeld.maak(sleutel, {naam, h, duur, scenes, teken})` maakt een animatie uit een rij scènes `[zin, staat]`. Een staat is een rijtje getallen,
+plekken `[x, y]` of teksten; wat je niet noemt, blijft zoals het was. `teken(s, nu)` tekent één moment: de motor schuift de getallen van scène naar
+scène en houdt elke zin bij zijn eigen beeld. Er zijn bouwstenen voor een persoon (`mens`, `lijf`), pijl, vink, kruis, denkwolk en kaartje.
+Voor een sportveld gebruik je `maakVeld(sport)` uit `lo/hulpveld.js`: je geeft alleen plekken in meters. Een gewone pagina laadt `scenebeeld.js` met een
+`<script>`; een module importeert het bestand. Keur elke animatie met `keur()` uit `bronnen/tests/animatie-keuring.mjs`.
 
 ### Een technieklab
 

@@ -2,6 +2,7 @@
 import {startSportApp} from '../sportapp.js';
 import {VELD, inCirkel, in23, doelpuntTelt, balUit, straf, vrijeLijnen, kleurNaam} from './regels.js';
 import {modules, kaarten, vragen, rondes, bronnen, TACTIEK} from './inhoud.js';
+import {HULP} from './uitleghulp.js';
 import {extraVoor, SPELER_MARGE} from './bord.js';
 
 const L = VELD.lengte, W = VELD.breedte;
@@ -68,7 +69,7 @@ const docent = `
   <ul>${bronnen.map(([t, u]) => `<li><a href="${u}">${t}</a></li>`).join('')}</ul>`;
 
 startSportApp({
-  sportId: 'hockey', naam: 'Hockey', store: 'lohockey_', modules, kaarten, vragen, rondes, extraVoor, plekken, plekNaam, tools, docent,
+  sportId: 'hockey', naam: 'Hockey', store: 'lohockey_', hulp: HULP, modules, kaarten, vragen, rondes, extraVoor, plekken, plekNaam, tools, docent,
   stap: 2, balMarge: 3, spelerMarge: SPELER_MARGE, rustbord: {stand: tools.passlijnen.start},
   legenda: 'Blauw valt aan op het doel rechts, oranje op het doel links.',
   pijlLegenda: 'Stippelpijl = pass of schot, doorgetrokken pijl = looproute, rode pijl = druk of verdedigen.',

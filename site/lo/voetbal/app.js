@@ -2,6 +2,7 @@
 import {startSportApp} from '../sportapp.js';
 import {VELD, inGebied, balUit, vrijeTrap, buitenspel, redenTekst, vrijeLijnen, kleurNaam} from './regels.js';
 import {modules, kaarten, vragen, rondes, bronnen, TACTIEK} from './inhoud.js';
+import {HULP} from './uitleghulp.js';
 import {extraVoor} from './bord.js';
 
 const L = VELD.lengte, W = VELD.breedte;
@@ -90,7 +91,7 @@ const docent = `
   <ul>${bronnen.map(([t, u]) => `<li><a href="${u}">${t}</a></li>`).join('')}</ul>`;
 
 startSportApp({
-  sportId: 'voetbal', naam: 'Voetbal', store: 'lovoetbal_', modules, kaarten, vragen, rondes, extraVoor, plekken, plekNaam, tekenGebied, tools, docent,
+  sportId: 'voetbal', naam: 'Voetbal', store: 'lovoetbal_', hulp: HULP, modules, kaarten, vragen, rondes, extraVoor, plekken, plekNaam, tekenGebied, tools, docent,
   stap: 2, rustbord: {opstelling: '4-4-2', B: '4-3-3'},
   pijlLegenda: 'Doorgetrokken pijl = looproute, stippelpijl = pass, rode pijl = druk zetten.',
   oplosNoot: bord => [bord.buitenspel && 'De stippellijn is de buitenspellijn; een rode ring = buitenspelpositie.', bord.toonLijnen && 'Groen = vrije passlijn, rood = een tegenstander staat in de weg.'].filter(Boolean).join(' '),

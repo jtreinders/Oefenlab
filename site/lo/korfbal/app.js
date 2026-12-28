@@ -2,6 +2,7 @@
 import {startSportApp} from '../sportapp.js';
 import {VELD, ARM, verdedigd, balUit, sanctie, vrijeLijnen, kleurNaam, geslacht, geslachtNaam, paalVan, puntVan} from './regels.js';
 import {modules, kaarten, vragen, rondes} from './inhoud.js';
+import {HULP} from './uitleghulp.js';
 import {extraVoor, SPELER_MARGE} from './bord.js';
 
 const L = VELD.lengte, W = VELD.breedte;
@@ -89,7 +90,7 @@ const docent = `
   <ul>${bronnen.map(([t, u]) => `<li><a href="${u}">${t}</a></li>`).join('')}</ul>`;
 
 startSportApp({
-  sportId: 'korfbal', naam: 'Korfbal', store: 'lokorfbal_', modules, kaarten, vragen, rondes, extraVoor, plekken, plekNaam, tools, docent,
+  sportId: 'korfbal', naam: 'Korfbal', store: 'lokorfbal_', hulp: HULP, modules, kaarten, vragen, rondes, extraVoor, plekken, plekNaam, tools, docent,
   stap: 1, balMarge: 2, zoomAltijd: true, spelerMarge: SPELER_MARGE,
   versier: actors => ({geslacht: geslachtVan(actors)}),
   rustbord: {stand: {A1: [.66, .28], A2: [.68, .74], A3: [.62, .55], A4: [.86, .6], B1: [.69, .32], B2: [.71, .71], B3: [.655, .55], B4: [.85, .56]}},
