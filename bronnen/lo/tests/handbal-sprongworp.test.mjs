@@ -32,7 +32,7 @@ test('werkelijke gedeelde Uitleg toont voorbeeld exact bij de sprongworp zonder 
   const root={innerHTML:'',querySelectorAll:()=>[]};
   const module=modules.find(x=>x.id==='doelgebied');
   const uitlegStap={doelgebied:0}, get=()=>({});
-  const render=new Function('sections','module','kaarten','uitlegStap','modules','$','naarBeeld','paintExplanation',source.slice(begin,end)+'\nreturn renderExplanation;')({uitleg:root},module,kaarten,uitlegStap,modules,get,()=>{},()=>{});
+  const render=new Function('sections','module','kaarten','uitlegStap','modules','$','naarBeeld','paintExplanation',"const cfg={},gaNaarStap=()=>{},UitlegHulp={html:()=>'',koppel(){}};"+source.slice(begin,end)+'\nreturn renderExplanation;')({uitleg:root},module,kaarten,uitlegStap,modules,get,()=>{},()=>{});
   render();
   assert.match(root.innerHTML,/zonder|niet benadeelt/);
   assert.doesNotMatch(root.innerHTML,/data-in-hand/);

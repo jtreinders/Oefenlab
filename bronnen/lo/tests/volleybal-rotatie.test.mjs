@@ -31,7 +31,7 @@ test('werkelijke gedeelde Uitleg toont twee rotatieplaten bij Wie slaat op, niet
   const begin=source.indexOf('  function renderExplanation('),end=source.indexOf('  // ---------- Oefenen',begin);
   assert.ok(begin>=0&&end>begin);
   const root={innerHTML:'',querySelectorAll:()=>[]},module=modules.find(m=>m.id==='opslag'),uitlegStap={opslag:0};
-  const render=new Function('sections','module','kaarten','uitlegStap','modules','$','naarBeeld','paintExplanation',source.slice(begin,end)+'\nreturn renderExplanation;')({uitleg:root},module,kaarten,uitlegStap,modules,()=>({}),()=>{},()=>{});
+  const render=new Function('sections','module','kaarten','uitlegStap','modules','$','naarBeeld','paintExplanation',"const cfg={},gaNaarStap=()=>{},UitlegHulp={html:()=>'',koppel(){}};"+source.slice(begin,end)+'\nreturn renderExplanation;')({uitleg:root},module,kaarten,uitlegStap,modules,()=>({}),()=>{},()=>{});
   render();assert.doesNotMatch(root.innerHTML,/data-positie=/);
   uitlegStap.opslag=1;render();assert.equal((root.innerHTML.match(/data-positie=/g)||[]).length,12);assert.match(root.innerHTML,/Wie slaat op/);
   uitlegStap.opslag=2;render();assert.doesNotMatch(root.innerHTML,/data-positie=/);
