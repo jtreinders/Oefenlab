@@ -15262,5 +15262,26 @@
       "toetslab/banken/de-stad.vragen.js",
       "toetslab/banken/zuid-amerika.vragen.js"
     ]
+  },
+  {
+    "id": "oefentoetsen-techniek-nagekeken",
+    "publicatiedatum": null,
+    "titel": "Oefentoetsen techniek nagekeken",
+    "omschrijving": "De vragen bij tien technieklabs zijn nagelezen en nagerekend. Vijf vragen zijn duidelijker, ook als je ze op papier maakt.",
+    "vak": "toetslab",
+    "lab": "toetslab/toetslab.html",
+    "onderdeel": null,
+    "url": null,
+    "type": "verbeterd",
+    "prs": [
+      2688
+    ],
+    "status": "concept",
+    "publicatiebewijs": null,
+    "bewijsbestanden": [
+      "toetslab/banken/hydrauliek.vragen.js",
+      "toetslab/banken/warmtepomp.vragen.js",
+      "toetslab/banken/lassen.vragen.js"
+    ]
   }
 ]
