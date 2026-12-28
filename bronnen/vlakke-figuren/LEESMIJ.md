@@ -13,7 +13,7 @@ De pagina's in `site/wiskunde/vlakke-figuren/` worden gebouwd uit deze bestanden
 | vf1.js | Onderdelen 1 en 2: opgaven en uitlegscripts |
 | vf2.js | Onderdeel 3: tekenopdrachten, geanimeerde constructie (consScript) en Vrij proberen |
 | vf3.js | Onderdelen 4 en 5 |
-| vf4.js | Onderdelen 6 en 7, plus `PDEF` (welke tabjes per pagina) en de start |
+| vf4.js | Onderdelen 6, 8 (Hoeken bij lijnen, id `p8`; staat in het leerpad vóór `p7`) en 7, plus `PDEF` (welke tabjes per pagina) en de start |
 | base.css, extra.css, fig.css | Opmaak (altijd licht). Laadt naast `../../gedeeld/oefenlab.css` |
 | index_vf.tpl | Overzichtspagina in labopmaak (`gedeeld/lab.css`): tabbladen Oefenen (leerpad) · Vrij proberen (Speelveld) · Uitleg (kern per onderdeel) |
 | hub.css | Aanvullende opmaak voor de overzichtspagina; de build voegt fig.css toe en zet lib.js, fig.js en tools.js erin |
@@ -39,7 +39,7 @@ argument is de uitvoermap `out/site/` naast de bronnen. Het script maakt daar oo
 een lege `gedeeld/`-map aan, maar schrijft geen gedeelde sitebestanden.
 
 **Controle:** `python3 bronnen/vlakke-figuren/build_vf.py --check` bouwt in het
-geheugen en vergelijkt alle gegenereerde bestanden bytegewijs met `site/` (acht
+geheugen en vergelijkt alle gegenereerde bestanden bytegewijs met `site/` (negen
 HTML-bestanden en `wiskunde/koershoekmeter-instrument.js`). De modus schrijft niets
 en geeft exitcode 1 bij een afwijking of ontbrekend bestand. Een optioneel pad
 vergelijkt met een andere sitemap.

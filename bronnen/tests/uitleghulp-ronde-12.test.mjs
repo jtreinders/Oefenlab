@@ -36,11 +36,19 @@ test('ruimtefiguren: tent, uitslag, aanzicht, rails, plank, eiland en strook', (
   const E = RU.X.eiland; assert.ok(E.l(10) - E.l(0) < E.r(0) - E.r(10)); bijna(E.l(40), E.r(40));
   const s = RU.X.strook(90); bijna(afst(s[4], s[0]), 0, 1e-9); bijna(afst(s[5], s[1]), 0, 1e-9); assert.equal(4 + 4 + 4, 12);
 });
+test('ruimtefiguren: piramide, blik, feesthoed, kaas, tentstok, blokjes, gieten en profiel', () => {
+  const X = RU.X, dicht = X.piramide(1); ['voor', 'achter', 'links', 'rechts'].forEach(k => { const t = dicht[k][2]; bijna(t[0], 0); bijna(t[1], 0); bijna(t[2], dicht.voor[2][2]); });
+  for (const f of [0, .4, 1]) bijna(afst(X.piramide(f).voor[2], [0, -1, 0]), 1.9);
+  bijna(X.rol.lang / 10, 18.85, .01); const { r, op } = X.hoed, A = Math.PI * r; bijna(afst(op(r, -A, 1), op(r, A, 1)), 0); bijna(afst(op(r, .3, 1), op(r, 0, 0)), 1); bijna(afst(op(1, .3, 1), op(1, 0, 0)), 1);
+  assert.deepEqual([0, 4, 6].map(X.kaas), [8, 4, 2]); bijna(Math.hypot(X.stok.half, X.stok.hoog), X.stok.schuin); assert.equal(X.laag.l * X.laag.b * X.laag.n, 60); bijna(X.giet(3), 1);
+  X.profiel.forEach(([, h], i) => assert.equal(h, X.profiel.at(-1 - i)[1]));
+});
 test('eenheden: bal, seconden, komma, blokjes, klok en loper', () => {
   assert.ok(EE.X.heuvel.y(7.25) < EE.X.heuvel.y(7.26)); assert.equal((7.26).toFixed(1), '7.3'); assert.equal((7.23).toFixed(1), '7.2');
   const { dagen, jaren } = EE.X.seconden; assert.ok(dagen > 11.5 && dagen < 12); assert.ok(jaren > 31.5 && jaren < 32); assert.equal(1e9 / 1e6, 1000);
   bijna(6.1e-3, .0061, 1e-12); bijna(.3 * 60, 18); assert.equal(60 / 10, 6); assert.ok(bij('ee-kubus', 2).includes('1000 blokjes') && bij('ee-tegels', 2).includes('100 tegels') && bij('ee-klok', 2).includes('18 min'));
   bijna(EE.X.loper.ms, 3); bijna(10.8 / 3.6, 3); assert.equal(10800 / 3600, 3); assert.ok(bij('ee-seconden', 2).includes('bijna 32 jaar'));
+  assert.equal(parseInt(EE.X.letter.bits, 2), EE.X.letter.code); assert.equal(String.fromCharCode(EE.X.letter.code), 'A'); assert.equal(Math.round(EE.X.schijf.gib), 466); assert.equal(EE.X.buis.mbit / 8, EE.X.buis.mb);
 });
 test('imaginaire getallen: elk voorbeeld nagerekend', () => {
   const mul = ([a, b], [c, d]) => [a * c - b * d, a * d + b * c]; assert.deepEqual(mul([4, 1], [0, 1]), [-1, 4]); assert.deepEqual(mul([3, 0], [1, 1]), [3, 3]); assert.equal(-1 * -1, 1);

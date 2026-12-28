@@ -1,8 +1,8 @@
-/* Ruimtefiguren — hulpteksten bij de uitlegstappen (uitrol #2276, regels in LABSTIJL.md §7a), met negen animaties.
+/* Ruimtefiguren — hulpteksten bij de uitlegstappen (uitrol #2276, regels in LABSTIJL.md §7a), met achttien animaties.
    Sleutel = de vaste stap-ID uit WALKS in lab.js. `geen` = waarom een stap geen knop heeft. De knoppen komen uit gedeeld/uitleghulp.js,
    de tekenhulp uit site/wiskunde/uitlegbeeld.js en de geodriehoek uit meetinstrumenten.js ("scripts" in meta.json). Getest in bronnen/tests/uitleghulp-ronde-12.test.mjs */
 const RUIMTEANIM=(()=>{
-  const {maak,zet,T,L,V,R,C,lijnpad,pijl,loop,mens,rij,klem,BRUIN,VAK,INKT}=globalThis.WisBeeld,WisMeet=globalThis.WisMeet;
+  const {maak,zet,T,L,V,R,C,lijnpad,pijl,loop,mens,rij,klem,boog,pk,BRUIN,VAK,INKT}=globalThis.WisBeeld,WisMeet=globalThis.WisMeet;
   const uit={},G=Math.PI/180,ROOD='#c2410c';
   /* Kijk naar een punt in de ruimte: dr = draaien om de verticale as, ka = hoe schuin je van boven kijkt. Geeft [x, y, diepte]. */
   const kijk=uit.kijk=([x,y,z],dr,ka)=>{const c=Math.cos(dr*G),s=Math.sin(dr*G),X=x*c+y*s,Y=-x*s+y*c;return [X,-(z*Math.cos(ka*G)+Y*Math.sin(ka*G)),Y*Math.cos(ka*G)-z*Math.sin(ka*G)];};
@@ -92,6 +92,92 @@ const RUIMTEANIM=(()=>{
     ['Rol de strook op tot een doos.',{f:90}],
     ['Vier vierkanten maken de rondgang al vol. Het vijfde (roze) ligt boven op het eerste (oranje).',{f:90}]],
   teken:(s,i)=>{const m=44,g=s.f/90,x0=70+g*88,y0=156,p=uit.strook(s.f).map(([x,y])=>[x0+m*x,y0-m*y]);return p.slice(1).map((q,j)=>{const d=j===4?11*g:0;return L(p[j][0],p[j][1]-d,q[0],q[1]-d,{k:j===0?'#f4b03c':j===4?'#d45f9f':VAK,d:9});}).join('')+p.slice(1).map((q,j)=>T((p[j][0]+q[0])/2+(j===1?20*g:j===3?-20*g:0),(p[j][1]+q[1])/2+(j===0?26:j===4?26-52*g:j===2?26-39*g:26-21*g),j+1,{m:16})).join('');}}));
+  /* Schuif het voorvlak naar achteren: de hoekpunten trekken de schuine ribben. 24 px = 1 hokje; doos 5 bij 4 (diep) bij 3. */
+  zet('ru-schuif',maak({naam:'Op roosterpapier schuift een kopie van het voorvlak schuin naar achteren; zo ontstaan de ribben',hoog:206,scenes:[
+    ['Teken het voorvlak: 5 bij 3 hokjes. De doos is 4 cm diep.',{d:0,s:0}],
+    ['Schuif een kopie van het voorvlak schuin weg: 2 hokjes opzij en 2 omhoog. De hoeken trekken vier lijnen.',{d:2}],
+    ['Maak de lijnen die je in het echt niet ziet gestippeld. De doos is klaar.',{s:1}]],
+  teken:(s,i)=>{const u=24,X=x=>84+u*x,Y=y=>186-u*y,P=[[0,0],[5,0],[5,3],[0,3]],Q=P.map(([x,y])=>[x+s.d,y+s.d]),l=(a,b,o)=>L(X(a[0]),Y(a[1]),X(b[0]),Y(b[1]),o),k=i===2,vb={k:'#8a94a6',d:2,s:1};
+    return rij(9,j=>L(X(j),Y(0),X(j),Y(7),{k:'#d5dbe5',d:1}))+rij(8,j=>L(X(0),Y(j),X(8),Y(j),{k:'#d5dbe5',d:1}))+V(P.map(([x,y])=>[X(x),Y(y)]),{k:1,o:.45})+P.map((p,j)=>l(p,P[(j+1)%4])).join('')
+      +(s.d>.02?Q.map((q,j)=>l(q,Q[(j+1)%4],k&&(j===0||j===3)?vb:{k:VAK,d:3})).join('')+P.map((p,j)=>l(p,Q[j],k&&j===0?vb:{k:ROOD,d:3.5})).join(''):'');}}));
+
+  /* Uitslag van een piramide vouwen. Grondvlak 2 bij 2, driehoekshoogte p; f = 0 plat, f = 1 dicht. */
+  const PIR=uit.piramide=(f,p=1.9)=>{const e=180-Math.acos(1/p)/G,h=f*e*G,c=p*Math.cos(h),z=p*Math.sin(h);return {grond:[[-1,-1,0],[1,-1,0],[1,1,0],[-1,1,0]],voor:[[-1,-1,0],[1,-1,0],[0,-1-c,z]],achter:[[-1,1,0],[1,1,0],[0,1+c,z]],links:[[-1,-1,0],[-1,1,0],[-1-c,0,z]],rechts:[[1,-1,0],[1,1,0],[1+c,0,z]]};};
+  zet('ru-tentdoek',maak({naam:'Vier driehoeken rond een vierkant klappen omhoog tot een piramide',hoog:236,scenes:[
+    ['Plat op tafel: een vierkant (oranje) met aan elke kant een driehoek.',{f:0}],
+    ['Klap de vier driehoeken tegelijk omhoog.',{f:.6}],
+    ['De vier punten raken elkaar. Dat is de top van de piramide.',{f:1}]],
+  teken:(s,i)=>{const v=PIR(s.f),w={k:1,o:.85};return vlakken([[v.grond,{k:2}],[v.voor,w],[v.achter,w],[v.links,w],[v.rechts,w]],-24,38,[180,140+24*s.f],42)+(s.f>.97?T(180,98,'top',{m:16}):'');}}));
+
+  /* Een blik rolt precies één keer rond. Straal 30 px (3 cm): het spoor is 2 × π × 30 = 188,5 px. */
+  const ROL=uit.rol={r:30,lang:2*Math.PI*30};
+  zet('ru-rol',maak({naam:'Een blik verf rolt één keer rond en laat een rechthoekig spoor achter',hoog:190,scenes:[
+    ['Een blik ligt op zijn kant. De zijkant zit vol natte verf. De diameter is 6 cm.',{u:0}],
+    ['Rol het blik over het papier, precies één keer rond. Volg de rode stip.',{u:1}],
+    ['Het spoor is zo lang als de rand van de cirkel: π × 6 ≈ 18,8 cm. Van boven is het een rechthoek.',{u:1}]],
+  teken:(s,i)=>{const {r,lang}=ROL,x=64+lang*s.u,y=70,g=-90-360*s.u;return L(20,y+r+2,340,y+r+2,{k:'#8a94a6'})+(s.u>.01?L(64,y+r+2,x,y+r+2,{k:VAK,d:7}):'')+C(x,y,r,{k:'licht',d:3})+L(x,y,...pk(x,y,r,g),{k:ROOD,d:3})+C(...pk(x,y,r,g),6,{k:ROOD})+(i===2?R(64,116,lang,44,{k:1})+T(64+lang/2,143,'18,8 cm'):'')+(i===0?T(108,60,'6 cm breed',{a:'start',m:15}):'');}}));
+
+  /* Een stuk van een cirkel buigen tot een kegel. Schuine zijde 1, kleine straal .4 (hoek 144°). rho = straal van de buiging. */
+  const HOED=uit.hoed={R:1,r:.4,op:(rho,a,l)=>[l*rho*Math.sin(a/rho),-l*rho*Math.cos(a/rho),(1-l)*Math.sqrt(Math.max(0,1-rho*rho))]};
+  zet('ru-hoed',maak({naam:'Een deel van een cirkel wordt rondgebogen tot een feesthoed',hoog:226,scenes:[
+    ['Een stuk papier: een deel van een grote cirkel. De ronde rand is bruin.',{b:0}],
+    ['Buig de twee rechte kanten naar elkaar toe.',{b:.6}],
+    ['De rechte kanten raken elkaar: een feesthoed. De bruine rand is nu een hele, kleinere cirkel.',{b:1}]],
+  teken:s=>{const rho=1-.6*s.b,A=Math.PI*.4,N=24,ka=78-50*s.b,m=128,p=(a,l)=>{const q=kijk(HOED.op(rho,a,l),0,ka);return [180+m*q[0],120+18*s.b+m*(q[1])+(s.b<1?-52*(1-s.b):0),q[2]];},st=[];
+    for(let i=0;i<N;i++){const a=-A+2*A*i/N,b=-A+2*A*(i+1)/N,t=p(0,0),q=p(a,1),r=p(b,1);st.push([t[2]+q[2]+r[2],V([t,q,r].map(v=>v.slice(0,2)),{k:1,r:'#7795e8',d:1})+L(q[0],q[1],r[0],r[1],{k:BRUIN,d:6})+(i===0?L(t[0],t[1],q[0],q[1]):'')+(i===N-1?L(t[0],t[1],r[0],r[1]):'')]);}
+    return st.sort((a,b)=>b[0]-a[0]).map(x=>x[1]).join('');}}));
+
+  /* Een piramide van kaas: de snede schuift omhoog. Grondvlak 8 cm, hoogte 8 cm; 1 cm = 17 px. */
+  uit.kaas=h=>8*(8-h)/8;
+  zet('ru-kaas',maak({naam:'Een mes snijdt een piramide steeds hoger door; het vierkant ernaast wordt kleiner',hoog:206,scenes:[
+    ['Een piramide van 8 cm hoog. Het grondvlak is 8 bij 8 cm. Rechts zie je de snede van boven.',{h:0}],
+    ['Snijd op 4 cm hoogte: precies halverwege. De snede is een vierkant van 4 bij 4 cm.',{h:4}],
+    ['Snijd op 6 cm hoogte. Er zit nog 2 cm boven: een kwart. De snede is 2 bij 2 cm.',{h:6}]],
+  teken:s=>{const m=15,p=([x,y,z])=>[28+m*(x+.4*y),180-m*(z+.25*y)-0,0].slice(0,2),t=p([4,4,8]),z=uit.kaas(s.h),o=(8-z)/2,G4=[[0,0,0],[8,0,0],[8,8,0],[0,8,0]].map(p),S4=[[o,o,s.h],[8-o,o,s.h],[8-o,8-o,s.h],[o,8-o,s.h]].map(p);
+    return L(...G4[0],...G4[3],{k:'#8a94a6',s:1})+L(...G4[3],...G4[2],{k:'#8a94a6',s:1})+L(...G4[3],...t,{k:'#8a94a6',s:1})+V(S4,{k:2})+[[G4[0],G4[1]],[G4[1],G4[2]],[G4[0],t],[G4[1],t],[G4[2],t]].map(([a,b])=>L(...a,...b)).join('')+R(272-z*m/2,106-z*m/2,z*m,z*m,{k:2})+T(272,192,`${z.toFixed(1).replace('.0','').replace('.',',')} bij ${z.toFixed(1).replace('.0','').replace('.',',')} cm`);}}));
+
+  /* Een tentstok: de halve driehoek met stok en scheerlijn. Stok 4 m, tent 6 m breed: schuine kant 5 m. 22 px = 1 m. */
+  uit.stok={half:3,hoog:4,schuin:5};
+  zet('ru-stok',maak({naam:'In een tent staat een stok precies in het midden; zo ontstaan twee rechthoekige driehoeken',hoog:196,scenes:[
+    ['Je kijkt recht tegen een tent aan. Hij is 6 m breed.',{a:0,b:0}],
+    ['In het midden staat een stok van 4 m. Links en rechts daarvan is het 3 m.',{a:1}],
+    ['Links zie je nu een driehoek met een rechte hoek: √(3² + 4²) = 5. Het doek is schuin 5 m lang.',{b:1}]],
+  teken:(s,i)=>{const m=32,X=180,Y=162,l=[X-3*m,Y],r=[X+3*m,Y],t=[X,Y-4*m];return V([l,r,t],{k:'licht'})+(s.b>.01?V([l,[X,Y],t],{k:2,o:s.b}):'')+(s.a>.01?L(X,Y,X,Y-4*m*s.a,{k:BRUIN,d:5}):'')+(i===0?T(X,Y+24,'6 m'):T(X-1.5*m,Y+24,'3 m')+T(X+1.5*m,Y+24,'3 m')+T(X+10,Y-52,'4 m',{a:'start',k:BRUIN}))+(i===2?L(...l,...t,{k:VAK,d:5})+T(X-1.5*m-14,Y-2*m-4,'5 m',{a:'end',k:VAK})+lijnpad([[X-13,Y],[X-13,Y-13],[X,Y-13]],{d:2}):'');}}));
+
+  /* Blokjes stapelen: een laag van 4 bij 3, vijf lagen. */
+  uit.laag={l:4,b:3,n:5};
+  zet('ru-stapel',maak({naam:'Lagen van twaalf blokjes worden op elkaar gestapeld tot een balk',hoog:216,scenes:[
+    ['Leg één laag blokjes van 1 cm³ op de bodem: 4 × 3 = 12 blokjes.',{n:1}],
+    ['Stapel er gelijke lagen op. Elke laag is 1 cm hoog en heeft weer 12 blokjes.',{n:5}],
+    ['Vijf lagen van 12: 12 × 5 = 60 cm³. Dat is grondvlak × hoogte.',{n:5}]],
+  teken:(s,i)=>{const u=28,x0=74,y0=192,dx=13,dy=9,n=Math.max(1,Math.round(s.n));let o='';for(let z=0;z<n;z++){const k=z===0?2:1;for(let x=0;x<4;x++)o+=R(x0+x*u,y0-(z+1)*u,u,u,{k,d:1.3});for(let y=0;y<3;y++){const a=x0+4*u+y*dx,b=y0-y*dy-z*u;o+=V([[a,b],[a+dx,b-dy],[a+dx,b-dy-u],[a,b-u]],{k:z===0?'#d99a2b':'#5f80dc',d:1.3});}}
+    for(let y=0;y<3;y++)for(let x=0;x<4;x++){const a=x0+x*u+y*dx,b=y0-n*u-y*dy;o+=V([[a,b],[a+u,b],[a+u+dx,b-dy],[a+dx,b-dy]],{k:n===1?'#f8cf86':'#a9bdf2',d:1.3});}
+    return o+T(238,184,'laag: 12',{a:'start',m:16})+T(238,152,`lagen: ${n}`,{a:'start',m:16})+(i===2?T(238,112,'12 × 5 = 60',{a:'start',m:17,k:VAK}):'');}}));
+
+  /* Drie keer een piramide water in een bak met hetzelfde grondvlak en dezelfde hoogte. */
+  uit.giet=n=>n/3;
+  zet('ru-giet',maak({naam:'Een piramide vol water wordt drie keer leeggegoten in een bak met dezelfde bodem en hoogte',hoog:206,scenes:[
+    ['Een piramide vol water. De bak ernaast heeft dezelfde bodem en is even hoog.',{n:0}],
+    ['Giet de piramide leeg in de bak. Het water komt tot een derde.',{n:1}],
+    ['Vul de piramide weer en giet nog een keer: twee derde.',{n:2}],
+    ['Na drie keer is de bak precies vol. De piramide is dus 1/3 van de bak.',{n:3}]],
+  teken:(s,i)=>{const h=120,b=96,dx=28,dy=18,y=180,x=30,X=210,w=h*uit.giet(s.n),g={k:'#8a94a6',d:1.8,s:1},t=[x+b/2+dx/2,y-h-dy/2];
+    return V([[x,y],[x+b,y],[x+b+dx,y-dy],t],{k:1,o:.8})+L(x+b,y,...t)+L(x,y,x+dx,y-dy,g)+L(x+dx,y-dy,x+b+dx,y-dy,g)+L(x+dx,y-dy,...t,g)
+      +(w>1?V([[X,y],[X+b,y],[X+b+dx,y-dy],[X+b+dx,y-dy-w],[X+dx,y-dy-w],[X,y-w]],{k:1,o:.8,r:false})+V([[X,y-w],[X+b,y-w],[X+b+dx,y-dy-w],[X+dx,y-dy-w]],{k:'#a9bdf2',d:1.5}):'')
+      +L(X,y,X+dx,y-dy,g)+L(X+dx,y-dy,X+b+dx,y-dy,g)+L(X+dx,y-dy,X+dx,y-dy-h,g)+R(X,y-h,b,h,{k:'none'})+lijnpad([[X,y-h],[X+dx,y-h-dy],[X+b+dx,y-h-dy],[X+b,y-h]])+lijnpad([[X+b,y],[X+b+dx,y-dy],[X+b+dx,y-h-dy]])+[1,2].map(j=>L(X-8,y-h*j/3,X,y-h*j/3)).join('')+(i?T(X-14,y-h*i/3+5,['','1/3','2/3','vol'][i],{a:'end',m:16}):'');}}));
+
+  /* Van kaart naar profiel: bij elk snijpunt recht naar beneden, tot de goede hoogte. Lijnen bij 10, 20 en 30 m. */
+  const PROF=uit.profiel=[[60,10],[90,20],[118,30],[176,30],[238,20],[300,10]];
+  zet('ru-profiel',maak({naam:'Vanaf elk snijpunt op de kaart gaat een lijn naar beneden naar de goede hoogte; de punten vormen het profiel',hoog:262,scenes:[
+    ['Boven zie je de kaart. De rechte lijn snijdt elke hoogtelijn twee keer.',{a:0,b:0}],
+    ['Begin bij de buitenste lijn: 10 m. Ga recht naar beneden tot de streep van 10 m. Zet daar een punt.',{a:1}],
+    ['Doe dat ook bij de lijnen van 20 m en 30 m.',{a:3}],
+    ['Verbind de punten met een vloeiende lijn. Dit is het landschap van opzij.',{b:1}]],
+  teken:s=>{const cy=56,Y=h=>240-2.4*h,K=[[0,5],[1,4],[2,3]];let o='';K.forEach(([a,b],j)=>{const l=PROF[a][0],r=PROF[b][0];o+=`<ellipse cx="${(l+r)/2}" cy="${cy}" rx="${(r-l)/2}" ry="${46-j*14}" fill="${j?'none':'#eef5ea'}" stroke="${INKT}" stroke-width="2"/>`;});
+    o+=L(20,cy,336,cy,{k:BRUIN,d:3})+[10,20,30].map(h=>L(40,Y(h),336,Y(h),{k:'#c3cddb',d:1.3})+T(34,Y(h)+5,h,{m:14,a:'end'})).join('');
+    K.forEach(([a,b],j)=>{const u=klem(s.a-j);if(u>.01)[a,b].forEach(q=>{const [x,h]=PROF[q];o+=L(x,cy,x,cy+(Y(h)-cy)*u,{k:ROOD,d:2,s:1})+C(x,cy+(Y(h)-cy)*u,5,{k:2});});});
+    if(s.b>.01){const p=[[40,3],...PROF.slice(0,3),[147,35],...PROF.slice(3),[336,3]].map(([x,h])=>[x,Y(h)]),q=[];for(let i=0;i<p.length-1;i++){const a=p[Math.max(0,i-1)],b=p[i],c=p[i+1],d=p[Math.min(p.length-1,i+2)];for(let t=0;t<1;t+=.125)q.push([0,1].map(k=>.5*(2*b[k]+(c[k]-a[k])*t+(2*a[k]-5*b[k]+4*c[k]-d[k])*t*t+(3*b[k]-a[k]-3*c[k]+d[k])*t*t*t)));}q.push(p.at(-1));o+=lijnpad(loop(q,s.b),{k:VAK,d:4});}
+    return o;}}));
   return uit;
 })();
 /* Wie tijdens "Speel alles af" de hulp opent, wil lezen: het afspelen stopt. */
@@ -107,6 +193,32 @@ const HULP={
     snap:`<p>Vouw in gedachten. Kies één vierkant als <b>bodem</b>. Klap de andere omhoog. Je hebt vier <b>wanden</b> nodig en één <b>deksel</b>.</p><div data-uh-anim="ru-vouw"></div><p>Komt elk vlak op een eigen plek, dan klopt de uitslag.</p>`},
   'aanzichten':{
     snap:`<p>Bij een <b>vooraanzicht</b> verdwijnt de diepte. Je ziet niet meer wat voor en wat achter staat.</p><div data-uh-anim="ru-plat"></div><p>Kijk dus per kolom naar de hoogste stapel, ook als die achteraan staat.</p>`},
+  'rooster-voorvlak':{geen:'één duidelijke handeling: het voorvlak op ware grootte tekenen'},
+  'rooster-achter':{
+    snap:`<p>Weet je niet welke kant de lijnen op gaan? Doe alsof je het voorvlak <b>wegschuift</b>. Elk hoekpunt schuift even ver en in dezelfde richting. Hij trekt dan vanzelf een ribbe.</p><div data-uh-anim="ru-schuif"></div>`,
+    meer:`<p>Waarom korter? Een ribbe die van je af loopt, zie je schuin. Hij lijkt daardoor korter dan hij is. Hoeveel korter je tekent, is een <b>afspraak</b>. In een andere opdracht kan die anders zijn. Lees dus altijd eerst de afspraak.</p>`},
+  'rooster-af':{geen:'de hulp staat bij Naar achteren: dezelfde animatie laat de stippellijnen zien'},
+  'rooster-piramide':{
+    snap:`<p>Staat je top scheef? Meet de hoogte vanaf het <b>midden M</b>, niet vanaf de onderste lijn. M ligt in de tekening al iets hoger dan AB. Controleer met een liniaal: T ligt recht boven M.</p>`},
+  'uitslag-balk':{geen:'de hulp staat bij Uitslag van een kubus: een balk vouw je op dezelfde manier'},
+  'uitslag-piramide':{
+    snap:`<p>Zie je de piramide er niet in? Kijk naar de punten van de vier driehoeken. Die liggen nu ver uit elkaar. Klap ze omhoog, dan komen ze op <b>één plek</b>.</p><div data-uh-anim="ru-tentdoek"></div>`},
+  'uitslag-cilinder':{
+    snap:`<p>Waarom is de zijkant een rechthoek? Denk aan een <b>blik</b> met natte verf dat precies één keer rond rolt. Het spoor is zo lang als de rand van de cirkel.</p><div data-uh-anim="ru-rol"></div>`},
+  'uitslag-kegel':{
+    snap:`<p>Een kegel lijkt op een <b>feesthoed</b>. Knip hem open en je krijgt geen driehoek. De onderkant is rond, want elk punt van de rand ligt even ver van de top.</p><div data-uh-anim="ru-hoed"></div>`},
+  'doorsnede-evenwijdig':{
+    snap:`<p>Hoe weet je hoe klein de snede wordt? Kijk naar het stuk dat <b>boven</b> de snede zit. Dat is zelf ook een piramide, met dezelfde vorm. Is hij half zo hoog, dan is hij ook half zo breed.</p><div data-uh-anim="ru-kaas"></div>`},
+  'doorsnede-rechtop':{
+    snap:`<p>Waar komt die 5 vandaan? De hoogtelijn staat precies in het <b>midden</b>. Hij deelt de driehoek in twee gelijke helften. Denk aan een tent met een stok.</p><div data-uh-anim="ru-stok"></div>`,
+    voorkennis:[{naar:'pythagoraslab.html',tekst:'Stelling van Pythagoras',waarom:'Daarmee bereken je de schuine zijde.'}]},
+  'inhoud-prisma':{
+    snap:`<p>Waarom doe je keer de hoogte? Vul de figuur met <b>lagen</b> van 1 cm hoog. Elke laag bevat evenveel. De oppervlakte van het grondvlak zegt hoeveel cm³ er in één laag past.</p><div data-uh-anim="ru-stapel"></div>`},
+  'inhoud-piramide':{
+    snap:`<p>Waarom <b>1/3</b> en niet de helft? Aan alle kanten loopt de piramide schuin toe. Er valt dus veel weg. Giet je hem steeds leeg in een bak die even breed en even hoog is, dan zie je het.</p><div data-uh-anim="ru-giet"></div>`},
+  'inhoud-rond':{
+    snap:`<p>Doe het in twee delen. Reken eerst alleen het <b>grondvlak</b> uit, alsof het een platte cirkel op papier is. Denk daarna pas aan de hoogte, en bij een top aan 1/3. Laat de uitkomst in je rekenmachine staan.</p>`,
+    voorkennis:[{naar:'oppervlaktelab.html?tab=uitleg',tekst:'Oppervlakte',waarom:'Daar leer je de oppervlakte van een cirkel berekenen.'}]},
   'perspectief-regels':{
     snap:`<p>Hoe kunnen lijnen die nooit bij elkaar komen, elkaar toch snijden? Dat gebeurt alleen in de <b>tekening</b>. Wat verder weg is, zie je kleiner. Kijk maar naar een spoorlijn.</p><div data-uh-anim="ru-rails"></div>`},
   'diagonaalvlak':{
@@ -116,6 +228,10 @@ const HULP={
     snap:`<p>Drie getallen zijn een <b>route</b>. Je loopt eerst opzij, dan naar achteren. Pas daarna neem je de lift omhoog.</p><div data-uh-anim="ru-lift"></div><p>Zo weet je meteen dat het laatste getal de hoogte is.</p>`},
   'hoogtelijnen':{
     snap:`<p>Een kaart is plat. Hoe zie je dan hoogte? Denk aan een <b>eiland</b> in water dat steeds 10 m stijgt. Elke keer teken je de nieuwe kustlijn.</p><div data-uh-anim="ru-water"></div>`},
+  'landschap-profiel':{
+    snap:`<p>Weet je niet hoe je begint? Neem steeds <b>één hoogtelijn</b>. Zoek waar hij de lijn AB snijdt. Lees de hoogte af en zet eronder een punt op die hoogte.</p><div data-uh-anim="ru-profiel"></div>`},
+  'fout-derde':{geen:'fout en goed staan naast elkaar; de hulp staat bij Piramide en kegel'},
+  'fout-diameter':{geen:'fout en goed staan naast elkaar'},
   'fout-vooraanzicht':{geen:'fout en goed staan naast elkaar; de hulp staat bij Aanzichten'},
   'fout-uitslag':{
     snap:`<p>Waarom kan <b>vijf op een rij</b> niet? Rondom een kubus is maar plaats voor vier vierkanten.</p><div data-uh-anim="ru-vijf"></div><p>Het vijfde heeft geen eigen plek meer. De boven- of onderkant blijft dan open.</p>`},

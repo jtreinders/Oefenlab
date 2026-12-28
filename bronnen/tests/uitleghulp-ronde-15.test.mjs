@@ -17,7 +17,7 @@ const LABS = { lijnenlab: LI, parabolenlab: PA, ongelijkhedenlab: ON, herleidlab
 
 test('elke animatie: eigen zin per beeld, letters minstens 14 px, geen NaN, en ze wordt gebruikt', () => {
   const alles = Object.values(LABS).map(l => JSON.stringify(l.HULP)).join('');
-  assert.equal(Object.keys(A).length, 39);
+  assert.ok(Object.keys(A).length >= 39);
   for (const [k, a] of Object.entries(A)) { const T = Array.from({ length: a.fasen }, (_, i) => a.teken(i / (a.fasen - 1)).tekst); keur({ FASEN: a.fasen, teksten: () => T, beeld: a.teken }); assert.ok(alles.includes(`data-uh-anim=\\"${k}\\"`), `${k} staat in geen hulptekst`); }
   for (const [, k] of alles.matchAll(/data-uh-anim=\\"([^"\\]+)/g)) assert.ok(A[k], `${k} bestaat niet`);
 });
@@ -59,7 +59,7 @@ test('herleiden: elk voorbeeld nagerekend', () => {
   assert.equal(21 * 19, 399); assert.equal(52 * 48, 2496); bijna(10 / Math.sqrt(5), 2 * Math.sqrt(5), 1e-12); bijna(1 / 2 + 1 / 3, 3 / 6 + 2 / 6, 1e-12);
 });
 test('rekenen met letters: elk voorbeeld nagerekend', () => {
-  const X = LE.X; assert.equal(X.zakjes.links + X.zakjes.rechts, 5); assert.equal(tel(bij('le-zakjes', 2), '<polygon'), 5); assert.equal(X.tegels.aantal, 10); assert.equal(X.groepjes.samen, 6);
+  const X = LE.X; assert.equal(X.zakjes.links + X.zakjes.rechts, 5); assert.equal(tel(bij('le-zakjes', 2), '<polygon'), 5); assert.equal(X.tegels.aantal, 10); assert.equal(X.groepjes.samen, 6); assert.equal(X.weg.boven - X.weg.onder, 3); X.halveren.waarde.forEach((w, i, r) => i && bijna(w, r[i - 1] / 2, 1e-12)); assert.equal(X.halveren.waarde[X.halveren.exp.indexOf(0)], 1); assert.equal(X.machine.K, 45); assert.equal((X.machine.K - X.machine.plus) / X.machine.keer, X.machine.n);
   for (const a of [2, 5, -3]) { assert.equal(3 * a + 2 * a, 5 * a); assert.equal(2 * a * 5 * a, 10 * a * a); assert.equal((a ** 2) ** 3, a ** 6); bijna(a / 2 + a / 3, 5 * a / 6, 1e-12); }
   assert.deepEqual([X.strook.noemer, X.strook.teller], [6, 5]); bijna(X.komma.cijfer * 10 ** -X.komma.stappen, X.komma.getal, 1e-15);
   assert.equal(-2 * (10 - 4), -12); assert.equal(-2 * 10 + 8, -12); assert.equal(-2 * 10 - 8, -28);

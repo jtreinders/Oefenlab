@@ -465,7 +465,7 @@ window.LEREN_LABS = [
     uitleg: { haakjes: '../wiskunde/vergelijkingen/index.html' } },
 
   { id: 'vlakke-figuren', titel: 'Vlakke figuren', vak: 'wiskunde', bestand: '../wiskunde/vlakke-figuren/index.html',
-    banken: [{ bank: 'vlakke-figuren', ld: ['namen', 'hoeken', 'maten', 'samen', 'ontbreekt', 'schaal'] }],
+    banken: [{ bank: 'vlakke-figuren', ld: ['namen', 'hoeken', 'maten', 'samen', 'ontbreekt', 'schaal'] }, { bank: 'hoeken-bij-lijnen', ld: ['snijden', 'lijnen', 'combineren'] }],
     uitleg: { maten: '../wiskunde/vlakke-figuren/index.html', samen: '../wiskunde/vlakke-figuren/index.html',
               ontbreekt: '../wiskunde/vlakke-figuren/index.html', schaal: '../wiskunde/vlakke-figuren/index.html' } },
 
@@ -491,7 +491,7 @@ window.LEREN_LABS = [
     banken: [{ bank: 'herleiden', ld: ['haak', 'twee', 'merk', 'breuk', 'gebr', 'wortel', 'wvgl', 'afspl'] }] },
 
   { id: 'letterslab', titel: 'Rekenen met letters', vak: 'wiskunde', bestand: '../wiskunde/letterslab.html', oefen: 'tab',
-    banken: [{ bank: 'rekenen-met-letters', ld: ['termen', 'product', 'haakjes', 'machten', 'breuken', 'wetnot'] }] },
+    banken: [{ bank: 'rekenen-met-letters', ld: ['termen', 'product', 'haakjes', 'machten', 'breuken', 'wetnot', 'machtdeel', 'omschrijf'] }] },
 
   { id: 'ongelijkhedenlab', titel: 'Ongelijkheden', vak: 'wiskunde', bestand: '../wiskunde/ongelijkhedenlab.html',
     banken: [{ bank: 'ongelijkheden', ld: ['lin', 'int', 'graf', 'kw', 'bijz'] }] },
@@ -503,7 +503,7 @@ window.LEREN_LABS = [
     banken: [{ bank: 'groei', ld: ['factor', 'formule', 'eenheid', 'tabel', 'wanneer'] }] },
 
   { id: 'verbandenlab', titel: 'Periodieke functies en machten', vak: 'wiskunde', bestand: '../wiskunde/verbandenlab.html',
-    banken: [{ bank: 'verbanden', ld: ['per', 'vooruit', 'vorm', 'top', 'vgl'] }] },
+    banken: [{ bank: 'verbanden', ld: ['per', 'vooruit', 'vorm', 'top', 'vgl', 'wortel'] }] },
 
   { id: 'imaginaire-getallen', titel: 'Imaginaire getallen', vak: 'wiskunde', bestand: '../wiskunde/imaginaire-getallen.html',
     banken: [{ bank: 'imaginaire-getallen', ld: ['rek', 'kwart', 'macht', 'vlak', 'keeri', 'eenplusi'] }] },
@@ -518,12 +518,12 @@ window.LEREN_LABS = [
     banken: [{ bank: 'complexe-vergelijkingen', ld: ['neg', 'disc', 'abc', 'afsplits', 'paar', 'grafiek'] }] },
 
   { id: 'statistieklab', titel: 'Statistiek', vak: 'wiskunde', bestand: '../wiskunde/statistieklab.html',
-    banken: [{ bank: 'statistiek', ld: ['aflezen', 'staaf', 'histo', 'steelblad', 'lijn', 'cirkel', 'gemiddelde', 'gewogen', 'medmod', 'kwartiel', 'boxplot', 'klassen'] }] },
+    banken: [{ bank: 'statistiek', ld: ['aflezen', 'staaf', 'histo', 'steelblad', 'lijn', 'cirkel', 'gemiddelde', 'gewogen', 'medmod', 'kwartiel', 'boxplot', 'klassen', 'steelmaak'] }] },
 
   { id: 'procentenlab', titel: 'Procenten', vak: 'wiskunde', bestand: '../wiskunde/procentenlab/index.html',
     banken: [{ bank: 'procenten', ld: ['deel', 'verandering', 'factor', 'oud', 'totaal', 'punt', 'inter', 'misleid', 'artikel'] }] },
   { id: 'oppervlaktelab', titel: 'Oppervlakte', vak: 'wiskunde', bestand: '../wiskunde/oppervlaktelab.html', oefen: 'tab',
-    banken: [{ bank: 'oppervlakte', ld: ['rechthoek', 'driehoek', 'parallel', 'ruit', 'vierhoek', 'cirkel', 'hoekig', 'rond', 'gemengd'] }] },
+    banken: [{ bank: 'oppervlakte', ld: ['rechthoek', 'driehoek', 'parallel', 'ruit', 'vierhoek', 'cirkel', 'hoekig', 'rond', 'gemengd', 'sector'] }] },
 
   { id: 'kanslab', titel: 'Kans', vak: 'wiskunde', bestand: '../wiskunde/kanslab/index.html',
     banken: [{ bank: 'kans', ld: ['kans', 'relfreq', 'twee', 'rooster', 'telregel'] }] },
@@ -532,11 +532,21 @@ window.LEREN_LABS = [
     banken: [{ bank: 'kwadratische-vergelijkingen', ld: ['factoren', 'kwadraat', 'abc', 'discr', 'methode', 'grafiek', 'context'] }] },
 
   { id: 'ruimtelab', titel: 'Ruimtefiguren', vak: 'wiskunde', bestand: '../wiskunde/ruimtelab.html',
-    banken: [{ bank: 'ruimtemeetkunde', ld: ['figuren', 'uitslag', 'aanzicht', 'perspectief', 'diagonaalvlak', 'coordinaten', 'hoogtelijnen'] }] },
+    banken: [{ bank: 'ruimtemeetkunde', ld: ['figuren', 'uitslag', 'aanzicht', 'perspectief', 'diagonaalvlak', 'coordinaten', 'hoogtelijnen', 'rooster', 'uitslag2', 'doorsnede', 'profiel', 'inhoud'] }] },
 
   { id: 'eenhedenlab', titel: 'Afronden en omrekenen', vak: 'wiskunde', bestand: '../wiskunde/eenhedenlab.html',
-    banken: [{ bank: 'eenheden', ld: ['afronden', 'groot', 'notatie', 'lengte', 'oppinh', 'tijd', 'snelheid', 'vuistregel'] }] },
+    banken: [{ bank: 'eenheden', ld: ['afronden', 'groot', 'notatie', 'lengte', 'oppinh', 'tijd', 'snelheid', 'vuistregel', 'opslag'] }] },
 
+  { id: 'differentieren', titel: "Differentiëren", vak: 'wiskunde', bestand: '../wiskunde/differentieren.html',
+    banken: [{ bank: 'differentieren', ld: ['gem', 'grafiek', 'macht', 'product', 'ketting', 'bijz', 'raaklijn', 'toppen', 'optimaal', 'verdiep'] }] },
+  { id: 'functies-en-transformaties', titel: "Functies en transformaties", vak: 'wiskunde', bestand: '../wiskunde/functies-en-transformaties.html',
+    banken: [{ bank: 'functies-en-transformaties', ld: ['domein', 'schuif', 'rek', 'volgorde', 'asym', 'samen', 'abs', 'inverse', 'delen'] }] },
+  { id: 'goniometrische-functies', titel: "Goniometrische functies", vak: 'wiskunde', bestand: '../wiskunde/goniometrische-functies.html',
+    banken: [{ bank: 'goniometrische-functies', ld: ['rad', 'cirkel', 'exact', 'kenmerk', 'opstel', 'verg', 'periode', 'som', 'tril'] }] },
+  { id: 'logaritmen', titel: "Logaritmen en het getal e", vak: 'wiskunde', bestand: '../wiskunde/logaritmen.html',
+    banken: [{ bank: 'logaritmen', ld: ['begrip', 'grafiek', 'regels', 'expverg', 'logverg', 'tijd', 'schaal', 'e', 'papier'] }] },
+  { id: 'symmetrie-en-verplaatsen', titel: "Symmetrie en verplaatsen", vak: 'wiskunde', bestand: '../wiskunde/symmetrie-en-verplaatsen.html',
+    banken: [{ bank: 'symmetrie-en-verplaatsen', ld: ['spiegel', 'as', 'schuif', 'draai', 'draaisym', 'punt', 'welke', 'vlak'] }] },
   { id: 'tellen-en-kansregels', titel: "Tellen en kansregels", vak: 'wiskunde', bestand: '../wiskunde/tellen-en-kansregels.html',
     banken: [{ bank: 'tellen-en-kansregels', ld: ['soort', 'perm', 'comb', 'pascal', 'binomium', 'kans', 'som', 'voorwaarde', 'onafh', 'omkeren', 'voortbrengend'] }] },
   { id: 'integreren', titel: "Integreren", vak: 'wiskunde', bestand: '../wiskunde/integreren.html',
@@ -659,5 +669,6 @@ window.LEREN_LABS = [
     banken: [{ bank: 'frans-bovenbouw', ld: ['werkwoorden-ir-re', 'onregelmatig-1', 'onregelmatig-2', 'imparfait', 'passe-compose-imparfait', 'wederkerend-verleden', 'futur-simple', 'conditionnel', 'imperatif', 'vergelijken', 'bijwoord', 'voorwerp', 'y', 'voorzetsels-landen', 'qui-que', 'wat-vertalen', 'woordvolgorde'] }] },
 
   { id: 'duits-grammatica', titel: 'Grammatica: alles (Duits)', vak: 'duits', bestand: '../duits/grammatica/index.html', oefen: 'tab',
-    banken: [{ bank: 'duits-grammatica', ld: ['sein-haben', 'praesens', 'sterke-werkwoorden', 'modale-werkwoorden', 'perfekt', 'praeteritum-sein-haben', 'lidwoorden', 'nominativ-akkusativ', 'dativ', 'voorzetsels-vaste-naamval', 'keuzevoorzetsels', 'bezittelijk', 'persoonlijke-voornaamwoorden', 'meervoud', 'scheidbare-werkwoorden', 'woordvolgorde', 'nicht-kein'] }] },
+    banken: [{ bank: 'duits-grammatica', ld: ['sein-haben', 'praesens', 'sterke-werkwoorden', 'modale-werkwoorden', 'perfekt', 'praeteritum-sein-haben', 'lidwoorden', 'nominativ-akkusativ', 'dativ', 'voorzetsels-vaste-naamval', 'keuzevoorzetsels', 'bezittelijk', 'persoonlijke-voornaamwoorden', 'meervoud', 'scheidbare-werkwoorden', 'woordvolgorde', 'nicht-kein'] },
+      { bank: 'duits-grammatica-2', ld: ['werden', 'geslacht-regels', 'vraagwoorden', 'hoofdletters-umlaut', 'getallen-en-data', 'kloktijden'] }] },
 ];

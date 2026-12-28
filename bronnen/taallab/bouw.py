@@ -71,6 +71,9 @@ EIGEN = {
                   'Na een fout krijgt de leerling een hint en één nieuwe poging (niet bij een keuze uit twee). Vrij proberen geeft dezelfde soort vragen, zonder beoordeling.'},
 }
 
+# Labs waar hoofdletters wél meetellen (exact: true in <lab>.js): eigen tekst bij Invullen.
+INVULLEN_LAB = {('duits', 'hoofdletters-umlaut'): 'Hoofdletters, puntjes en ß tellen hier mee: dat is wat de leerling oefent. Extra spaties tellen niet mee. De feedback laat het goede antwoord zien.'}
+
 # vak, bestandsnaam, groep, korte titel (kop en navigatie), ondertitel, beschrijving
 LABS = [
     ('engels', 'to-be', 'Werkwoorden', 'to be', 'am, is, are', 'Oefen de vormen van to be: kies en typ am, is of are in Engelse zinnen. Met uitleg en drie stappen.'),
@@ -141,6 +144,12 @@ LABS = [
     ('duits', 'meervoud', 'Woordsoorten', 'Meervoud', '-e, -er, -n, -s', 'Oefen het Duitse meervoud: -e, -er, -n, -s of geen uitgang. Met uitleg en drie stappen.'),
     ('duits', 'woordvolgorde', 'Zinsbouw', 'Woordvolgorde', 'werkwoord op plaats twee', 'Oefen de Duitse woordvolgorde: werkwoord op plaats twee en achteraan in de bijzin. Met uitleg en drie stappen.'),
     ('duits', 'nicht-kein', 'Zinsbouw', 'nicht of kein', 'niet of geen', 'Oefen de Duitse ontkenning: nicht of kein. Met uitleg en drie stappen.'),
+    ('duits', 'werden', 'Werkwoorden', 'Werden', 'wird, wurde, geworden', 'Oefen het Duitse werkwoord werden: wird, wurde en geworden. Met uitleg en drie stappen.'),
+    ('duits', 'geslacht-regels', 'Woordsoorten', 'Der, die of das: de regels', '-ung, -chen, dagen en weer', 'Leer aan de uitgang of de betekenis zien of een Duits woord der, die of das krijgt. Met uitleg en drie stappen.'),
+    ('duits', 'vraagwoorden', 'Zinsbouw', 'Vraagwoorden', 'wer, was, wo, wohin, wann', 'Oefen de Duitse vraagwoorden: wer, was, wann, warum, wie, wo, wohin en woher. Met uitleg en drie stappen.'),
+    ('duits', 'hoofdletters-umlaut', 'Spelling en getallen', 'Hoofdletters, umlaut en ß', 'der Käse, die Straße', 'Oefen de Duitse spelling: wanneer een hoofdletter, wanneer ß of ss, en wat de puntjes doen. Met uitleg en drie stappen.'),
+    ('duits', 'getallen-en-data', 'Spelling en getallen', 'Getallen en data', 'vierunddreißig, am dritten Mai', 'Oefen Duitse getallen van 0 tot en met een miljoen, rangtelwoorden en de datum. Met uitleg en drie stappen.'),
+    ('duits', 'kloktijden', 'Spelling en getallen', 'Hoe laat is het?', 'halb vier, Viertel nach acht', 'Oefen klokkijken in het Duits: draai zelf aan de klok en oefen halb, Viertel nach en fünf vor halb. Met uitleg en drie stappen.'),
     # Nederlands: werkwoordspelling en spelling (map nederlands/spelling).
     ('nederlands', 'pv-tegenwoordige-tijd', 'Werkwoordspelling', 'Persoonsvorm: tegenwoordige tijd', 'ik-vorm, + t of hele werkwoord', 'Oefen de spelling van de persoonsvorm in de tegenwoordige tijd: ik vind, hij vindt, vind jij? Met uitleg, het schema werkwoordspelling en drie stappen.'),
     ('nederlands', 'sterk-zwak', 'Werkwoordspelling', 'Sterk of zwak?', 'lopen → liep, spelen → speelde', 'Oefen het verschil tussen sterke en zwakke werkwoorden: verandert de klank in de verleden tijd? Met uitleg en drie stappen.'),
@@ -191,7 +200,7 @@ LABS = [
 BOVENBOUW = {('frans', lab) for lab in (
     'imparfait passe-compose-imparfait werkwoorden-ir-re onregelmatig-1 onregelmatig-2 imperatif futur-simple conditionnel wederkerend-verleden '
     'vergelijken bijwoord voorwerp y voorzetsels-landen qui-que wat-vertalen woordvolgorde').split()}
-GROEPEN = ['Werkwoorden', 'Werkwoordspelling', 'Spelling', 'Formuleren', 'Woordsoorten', 'Zinsbouw', 'Woorden en stijl', 'Lezen en media']
+GROEPEN = ['Werkwoorden', 'Werkwoordspelling', 'Spelling', 'Spelling en getallen', 'Formuleren', 'Woordsoorten', 'Zinsbouw', 'Woorden en stijl', 'Lezen en media']
 
 
 def heeft_tatoeba(vak, lab):
@@ -247,7 +256,7 @@ def pagina(vak, lab, kop, onder, beschrijving):
         t = {**t, 'sub': eigen['sub']}
     vv = vormen(vak, lab)
     opbouw = eigen['opbouw'] if eigen else opbouw_tekst(t, vv, 'bovenbouw (havo/vwo)' if (vak, lab) in BOVENBOUW else 'onderbouw')
-    invullen = '' if eigen or 'vul' not in vv else f"\n    <p><b>Invullen.</b> {t['invullen']}</p>"
+    invullen = '' if eigen or 'vul' not in vv else f"\n    <p><b>Invullen.</b> {INVULLEN_LAB.get((vak, lab), t['invullen'])}</p>"
     bronkaarten = bool(eigen and eigen.get('bronkaarten'))
     eigen_css = f'<link rel="stylesheet" href="{eigen['css']}">\n' if eigen and 'css' in eigen else ''
     beeld = 'Bronkaart' if bronkaarten else 'De zin'
@@ -355,6 +364,8 @@ def pagina_alles(vak, boven=False):
     boven: de versie met alleen de labs uit BOVENBOUW (bovenbouw.html), zonder 'context' (die zinnen zijn onderbouw).
     data-opslag geeft 'alles door elkaar' daar een eigen voortgang, los van de onderbouw."""
     t = dict(TALEN[vak])
+    if vak == 'duits' and not boven:
+        t['invullen'] = t['invullen'].replace('Hoofdletters en extra spaties tellen niet mee.', 'Extra spaties tellen niet mee. Hoofdletters ook niet, behalve bij Hoofdletters, umlaut en ß.')
     naam, doel, lerenlab = 'index', 'onderbouw', f"{vak}-{t['map']}"
     beschrijving = ALLES_TEKST[vak]
     if boven:

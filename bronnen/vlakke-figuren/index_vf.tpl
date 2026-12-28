@@ -60,8 +60,8 @@
 
   <details class="card docent uitklap">
     <summary>Voor de docent: opbouw en niveaus</summary>
-    <p>Dit lab heeft zeven onderdelen. Elk onderdeel is een eigen pagina met Oefenen (opgaven met steeds minder hulp), Vrij proberen en Uitleg met een voorbeeld stap voor stap. Het laatste onderdeel zet alles door elkaar.</p>
-    <p>Bij vmbo kader/TL vallen de bijzondere lijnen en de opgaven <i>Kan het?</i> weg. TL krijgt alles. Het niveau en de voortgang staan alleen in deze browser.</p>
+    <p>Dit lab heeft acht onderdelen. Elk onderdeel is een eigen pagina met Oefenen (opgaven met steeds minder hulp), Vrij proberen en Uitleg met een voorbeeld stap voor stap. Het laatste onderdeel zet alles door elkaar.</p>
+    <p>Bij vmbo kader/TL vallen de bijzondere lijnen en de opgaven <i>Kan het?</i> weg. TL krijgt alles. <i>Hoeken bij lijnen</i> is er voor beide niveaus: overstaande hoeken, de gestrekte hoek, F- en Z-hoeken en opgaven waarin de regels gecombineerd worden met de hoekensom. Het niveau en de voortgang staan alleen in deze browser.</p>
     <p><a href="info.html">Meer informatie over dit lab</a></p>
   </details>
 </div>
