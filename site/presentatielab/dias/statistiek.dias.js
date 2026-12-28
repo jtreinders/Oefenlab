@@ -230,7 +230,7 @@ PRESENTATIELAB.add({
     /* ---------- steelbladdiagram maken ---------- */
     { ld: 'steelmaak', titel: 'Een steelbladdiagram maken', stap: true,
       tekst: 'Reistijden in minuten: 23, 14, 32, 28, 19, 21, 30.',
-      punten: ['Zet de tientallen onder elkaar als steel: 1, 2, 3.', 'Schrijf achter elke steel de eenheden: 1 | 4 9.', 'Zet de bladeren op volgorde: 2 | 1 3 8 en 3 | 0 2.', 'Tel na: 2 + 3 + 2 = 7 getallen. Dat klopt.'],
+      punten: ['Zet de tientallen onder elkaar als steel: 1, 2, 3.', 'Zet erachter de eenheden, op volgorde.', 'Tel na: 2 + 3 + 2 = 7 getallen.'],
       figuur: F.steelmaak },
     { ld: 'steelmaak', titel: 'Nu jij',
       vraag: ['Maak een steelbladdiagram van 41, 35, 52, 38, 44, 35, 50.', '3 | 5 5 8<br>4 | 1 4<br>5 | 0 2<br>Schrijf 35 twee keer op: het getal komt twee keer voor.'] }

@@ -15704,7 +15704,9 @@
     "onderdeel": null,
     "url": null,
     "type": "nieuw",
-    "prs": [],
+    "prs": [
+      2720
+    ],
     "status": "concept",
     "publicatiebewijs": null,
     "bewijsbestanden": [
@@ -15722,7 +15724,9 @@
     "onderdeel": null,
     "url": null,
     "type": "nieuw",
-    "prs": [],
+    "prs": [
+      2720
+    ],
     "status": "concept",
     "publicatiebewijs": null,
     "bewijsbestanden": [
@@ -15740,7 +15744,9 @@
     "onderdeel": null,
     "url": null,
     "type": "nieuw",
-    "prs": [],
+    "prs": [
+      2720
+    ],
     "status": "concept",
     "publicatiebewijs": null,
     "bewijsbestanden": [
@@ -15758,7 +15764,9 @@
     "onderdeel": null,
     "url": null,
     "type": "nieuw",
-    "prs": [],
+    "prs": [
+      2720
+    ],
     "status": "concept",
     "publicatiebewijs": null,
     "bewijsbestanden": [
@@ -15776,12 +15784,35 @@
     "onderdeel": null,
     "url": null,
     "type": "nieuw",
-    "prs": [],
+    "prs": [
+      2720
+    ],
     "status": "concept",
     "publicatiebewijs": null,
     "bewijsbestanden": [
       "wiskunde/symmetrie-en-verplaatsen.html",
       "onderdelen.js"
+    ]
+  },
+  {
+    "id": "wiskunde-aangevuld-dec-2026",
+    "publicatiedatum": null,
+    "titel": "Meer oefenen bij zeven wiskundeonderdelen",
+    "omschrijving": "Ruimtefiguren, Oppervlakte, Statistiek, Verbanden, Eenheden, Rekenen met letters en Vlakke figuren hebben nieuwe uitleg en oefeningen. Bij Vlakke figuren oefen je nu ook met F-hoeken en Z-hoeken. De niveauknoppen staan bij alle wiskundelabs op dezelfde plek.",
+    "vak": "wiskunde",
+    "lab": "wiskunde/vlakke-figuren/index.html",
+    "onderdeel": null,
+    "url": null,
+    "type": "verbeterd",
+    "prs": [
+      2720
+    ],
+    "status": "concept",
+    "publicatiebewijs": null,
+    "bewijsbestanden": [
+      "wiskunde/vlakke-figuren/hoeken-lijnen.html",
+      "wiskunde/ruimtelab.html",
+      "wiskunde/oppervlaktelab.html"
     ]
   }
 ]
