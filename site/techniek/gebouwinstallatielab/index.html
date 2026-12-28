@@ -23,6 +23,24 @@
       <button type="button" role="tab" id="tab-oefenen" data-tab="oefenen" aria-controls="werkblad" aria-selected="false" tabindex="-1">Oefenen</button>
     </nav>
   </header>
+  <details id="proef30" class="card" style="padding:14px;margin:12px auto;max-width:68ch;line-height:1.55">
+    <summary style="cursor:pointer;font-weight:bold">Rook tussen kamers en regenwater rond het huis</summary>
+    <h3>Vrij proberen</h3>
+    <label>Deur <select><option value="0">Gesloten</option><option value="1">Open</option></select></label><label style="display:block">Regen (mm/h) <input type="range" min="0" max="100" value="60" step="10"></label><label style="display:block">Infiltratie (L/min) <input type="range" min="0" max="60" value="20" step="5"></label><label style="display:block">Minuten <input type="range" min="0" max="40" value="15" step="1"></label>
+    <svg viewBox="0 0 300 250" style="display:block;width:100%;max-width:420px;margin:auto" role="img" aria-label="Rook tussen kamers en regenwater rond het huis"></svg>
+    <output style="display:block"></output>
+    <p class="duiding"></p>
+    <details><summary>Uitleg</summary><p>Twee onafhankelijke proeven. In A ontstaat tien minuten lang één eenheid rook per minuut. Een open deur laat per minuut 12% van het verschil overgaan. De kamers zijn even groot en volledig gemengd, zonder ventilatie of lekken. Geen voorspelling van brandgedrag of vluchttijd. Buiten stroomt regen eerst naar het riool (maximaal 30 liter per minuut), dan de bodem in. Wat overblijft vult de buffer. De straat ontvangt het overschot. Elke instelling rekent vanaf minuut nul.</p></details>
+    <details><summary>Oefenen · voorspel eerst en open dan het antwoord</summary>
+    <details><summary>Wat gebeurt er met B bij een dichte deur?</summary><p>De ideale scheiding laat geen rook door.</p></details>
+<details><summary>Waarom neemt de rook in B na tien minuten nog toe bij open deur?</summary><p>A bevat meer rook. De uitwisseling gaat door nadat de bron stopt.</p></details>
+<details><summary>Verdwijnt rook door mengen?</summary><p>Nee, wat A verliest komt in B terecht.</p></details>
+<details><summary>Hoeveel valt bij 60 mm/h in één minuut?</summary><p>1 mm op 100 m² levert 100 liter.</p></details>
+<details><summary>Wanneer loopt de buffer over bij 60 mm/h en 20 L/min infiltratie?</summary><p>Na twintig minuten is hij vol. Vanaf minuut 21 gaat 50 liter per minuut naar de straat.</p></details>
+<details><summary>Waarom helpt meer infiltratie niet bij 10 mm/h?</summary><p>Het riool verwerkt alle 16,7 liter per minuut al.</p></details>
+</details>
+  </details>
+  <script type="module" src="verspreiding.js"></script>
   <p id="simulatie-startmelding" role="status">De simulatie wordt geladen. Laad de pagina opnieuw als dit bericht blijft staan.</p>
   <nav class="installaties card" aria-label="Kies een installatie" id="modules"></nav>
   <main>

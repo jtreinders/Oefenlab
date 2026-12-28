@@ -21,6 +21,24 @@
       <button type="button" id="tab-oefenen" role="tab" data-mode="oefenen" aria-controls="werkblad">Oefenen</button>
     </nav>
   </header>
+  <details id="proef30" class="card" style="padding:14px;margin:12px auto;max-width:68ch;line-height:1.55">
+    <summary style="cursor:pointer;font-weight:bold">Warmte hergebruiken · pinch en exergie</summary>
+    <h3>Vrij proberen</h3>
+    <label style="display:block">NTU <input type="range" min="0" max="6" value="2" step="0.25"></label><label style="display:block">Kleinste toegestane temperatuurverschil (K) <input type="range" min="5" max="60" value="30" step="5"></label>
+    <svg viewBox="0 0 300 200" style="display:block;width:100%;max-width:420px;margin:auto" role="img" aria-label="Warmte hergebruiken · pinch en exergie"></svg>
+    <output style="display:block"></output>
+    <p class="duiding"></p>
+    <details><summary>Uitleg</summary><p>Koel van 100 naar 40 °C en verwarm van 20 naar 80 °C. Beide stromen vervoeren 1 kW per kelvin. NTU is UA gedeeld door de kleinste warmtecapaciteitsstroom. In ideale tegenstroom is de effectiviteit NTU/(1 + NTU). We begrenzen het actieve oppervlak zodra het doel of de minimale afstand (pinch) bereikt is. Bij gelijke capaciteiten is de afstand overal gelijk. Voor hbo geldt exergieverlies = omgevingstemperatuur (293,15 K) × som van C ln(Tuit/Tin), met temperaturen in kelvin.</p></details>
+    <details><summary>Oefenen · voorspel eerst en open dan het antwoord</summary>
+    <details><summary>Waarom lopen de lijnen parallel?</summary><p>Beide media veranderen per kW evenveel graden.</p></details>
+<details><summary>Aan welke kant komt koud binnen?</summary><p>Rechts bij 20 °C, tegen de warme stroom in.</p></details>
+<details><summary>Wat gebeurt er bij NTU nul?</summary><p>Zonder overdracht moet de volledige 60 kW van buiten komen.</p></details>
+<details><summary>Hoeveel wordt bij NTU 1 en 10 K minimum teruggewonnen?</summary><p>De helft van 80 kW, dus 40 kW.</p></details>
+<details><summary>Waarom helpt meer oppervlak bij een minimum van 40 K en NTU 2 niet?</summary><p>Meer dan 40 kW zou de temperatuurafstand te klein maken.</p></details>
+<details><summary>Gaat bij positieve exergievernietiging energie verloren?</summary><p>Nee. Warm en koud wisselen evenveel energie uit. Door entropieproductie daalt de beschikbare arbeid.</p></details>
+</details>
+  </details>
+  <script type="module" src="warmteplan.js"></script>
 
   <nav class="installaties card" aria-label="Kies een installatie" id="modules"></nav>
 

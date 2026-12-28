@@ -23,6 +23,25 @@
       <button type="button" role="tab" id="tab-oefenen" aria-controls="werkblad" data-mode="oefenen" aria-selected="false" tabindex="-1">Oefenen</button>
     </nav>
   </header>
+  <details id="proef30" class="card" style="padding:14px;margin:12px auto;max-width:68ch;line-height:1.55">
+    <summary style="cursor:pointer;font-weight:bold">Procesveiligheid · onderzoek een drukvat</summary>
+    <h3>Vrij proberen</h3>
+    <label>HAZOP · afwijking <select><option value="0">Normaal</option><option value="1">Geen afvoer</option><option value="2">Te lage meting</option></select></label><label style="display:block">Doeldruk <input type="range" min="2" max="5" value="3" step="1"></label><label style="display:block">Tijdstap <input type="range" min="0" max="24" value="12" step="1"></label><button type="button">Pauze</button>
+    <svg viewBox="0 0 300 250" style="display:block;width:100%;max-width:420px;margin:auto" role="img" aria-label="Procesveiligheid · onderzoek een drukvat"></svg>
+    <output style="display:block"></output>
+    <p class="duiding"></p>
+    <p class="detail30" aria-live="polite"></p>
+    <details><summary>Uitleg</summary><p>Volg de stippellijn in het leidingschema (P&amp;ID). De drukmeter PT stuurt de meting naar regelaar PC. Die opent de regelklep verder bij hoge druk. De veer reageert onafhankelijk op de echte druk boven de streep bij 5. Kies een afwijking en schuif de tijd vooruit. De animatie herhaalt de laatste stap. In dit fictieve vat zijn druk en hoeveelheid evenredig. Alle getallen zijn dimensieloos. Geen ontwerp- of veiligheidsadvies.</p></details>
+    <details><summary>Oefenen · voorspel eerst en open dan het antwoord</summary>
+    <details><summary>Waardoor blijft de druk bij doel 3 eerst gelijk?</summary><p>De halve opening laat bij druk 3 precies de toevoer van 0,5 door.</p></details>
+<details><summary>Wat betekent de stippellijn tussen PT en PC?</summary><p>Er gaat een meetsignaal doorheen, geen gas.</p></details>
+<details><summary>Wanneer begint ontlasting bij geen afvoer?</summary><p>Na vijf stappen is de druk 5, na zes 5,5. Pas in stap zeven reageert de veer.</p></details>
+<details><summary>Wat doet een te lage meting?</summary><p>De regelaar opent minder, waardoor meer gas achterblijft.</p></details>
+<details><summary>Waarom blijft de veer werken bij een meetfout?</summary><p>De druk werkt rechtstreeks op de klepschijf.</p></details>
+<details><summary>Is een hogere doeldruk altijd haalbaar?</summary><p>Nee. De vaste toevoer en beide uitlaten begrenzen het evenwicht.</p></details>
+</details>
+  </details>
+  <script type="module" src="veiligheid.js"></script>
   <p id="simulatie-startmelding" role="status">De simulatie wordt geladen. Laad de pagina opnieuw als dit bericht blijft staan.</p>
 
   <div class="selectbar">
