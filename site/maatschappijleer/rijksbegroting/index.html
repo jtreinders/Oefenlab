@@ -91,6 +91,8 @@
 </details>
 <!-- /over-dit-onderdeel -->
 <script type="module">
+import {HULP} from './uitleghulp.js';
+const {UitlegHulp}=window;
 import {posten,bereken,koopkrachtWoord,HUISHOUDENS,EU_TEKORT,EU_SCHULD,BBP,BRON} from './begroting.js';
 const $=s=>document.querySelector(s);
 const esc=t=>String(t).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
@@ -234,13 +236,13 @@ function saldoVoorbeeld(){
   </section>`;
 }
 const WALK=[
-  {t:'Wat is de Rijksbegroting?',p:'Elk jaar maakt de regering een plan voor het geld van het Rijk: de <b>Rijksbegroting</b>. De minister van Financiën biedt die aan op <b>Prinsjesdag</b>, de derde dinsdag van september, samen met de <b>Miljoenennota</b> (de uitleg).',n:null},
-  {t:'Waar komt het geld vandaan?',p:'Bijna al het geld komt uit <b>belastingen en premies</b>. De grootste zijn de inkomstenbelasting, de btw (belasting op wat je koopt) en de zorgpremies. In 2027 haalt het Rijk ongeveer 481 miljard euro op.',n:'in'},
-  {t:'Waar gaat het geld naartoe?',p:'Het meeste geld gaat naar <b>sociale zekerheid</b> (uitkeringen, AOW, toeslagen) en <b>zorg</b>. Samen is dat ongeveer de helft. Verder onder andere onderwijs, gemeenten en provincies, defensie en veiligheid. In 2027 geeft het Rijk ongeveer 517 miljard euro uit.',n:'uit'},
-  {t:'Tekort en schuld',voorbeeld:true,p:'Geeft de overheid meer uit dan ze ophaalt, dan is er een <b>tekort</b>. Dat geld leent de overheid. Alle leningen samen zijn de <b>staatsschuld</b>. Over die schuld betaalt de overheid <b>rente</b>. In 2027 is het tekort van het Rijk ongeveer 36 miljard.',n:null},
-  {t:'Europese regels',p:'Landen van de Europese Unie hebben afgesproken: het tekort mag niet hoger zijn dan <b>3%</b> van het <b>bbp</b> (alles wat een land in een jaar verdient), en de schuld niet hoger dan <b>60%</b>. Gaat een land daaroverheen, dan kan de Europese Commissie een procedure starten.',n:null},
-  {t:'Keuzes: wie betaalt en wie merkt het?',p:'Elke keuze heeft gevolgen. Meer btw raakt mensen met weinig geld relatief hard, want zij geven bijna alles uit. Meer inkomstenbelasting raakt vooral hoge inkomens. Meer uitgaven aan uitkeringen helpen mensen met een uitkering, maar kosten belastinggeld. Partijen maken hier verschillende keuzes.',n:null},
-  {t:'De Tweede Kamer beslist',p:'De begroting is een wet. De <b>Tweede Kamer</b> mag hem veranderen en stemt erover; daarna de <b>Eerste Kamer</b>. Dat heet het <b>budgetrecht</b>: het parlement beslist over het geld van de overheid.',n:null},
+  {id:'rb-wat',t:'Wat is de Rijksbegroting?',p:'Elk jaar maakt de regering een plan voor het geld van het Rijk: de <b>Rijksbegroting</b>. De minister van Financiën biedt die aan op <b>Prinsjesdag</b>, de derde dinsdag van september, samen met de <b>Miljoenennota</b> (de uitleg).',n:null},
+  {id:'rb-inkomsten',t:'Waar komt het geld vandaan?',p:'Bijna al het geld komt uit <b>belastingen en premies</b>. De grootste zijn de inkomstenbelasting, de btw (belasting op wat je koopt) en de zorgpremies. In 2027 haalt het Rijk ongeveer 481 miljard euro op.',n:'in'},
+  {id:'rb-uitgaven',t:'Waar gaat het geld naartoe?',p:'Het meeste geld gaat naar <b>sociale zekerheid</b> (uitkeringen, AOW, toeslagen) en <b>zorg</b>. Samen is dat ongeveer de helft. Verder onder andere onderwijs, gemeenten en provincies, defensie en veiligheid. In 2027 geeft het Rijk ongeveer 517 miljard euro uit.',n:'uit'},
+  {id:'rb-tekort',t:'Tekort en schuld',voorbeeld:true,p:'Geeft de overheid meer uit dan ze ophaalt, dan is er een <b>tekort</b>. Dat geld leent de overheid. Alle leningen samen zijn de <b>staatsschuld</b>. Over die schuld betaalt de overheid <b>rente</b>. In 2027 is het tekort van het Rijk ongeveer 36 miljard.',n:null},
+  {id:'rb-europa',t:'Europese regels',p:'Landen van de Europese Unie hebben afgesproken: het tekort mag niet hoger zijn dan <b>3%</b> van het <b>bbp</b> (alles wat een land in een jaar verdient), en de schuld niet hoger dan <b>60%</b>. Gaat een land daaroverheen, dan kan de Europese Commissie een procedure starten.',n:null},
+  {id:'rb-keuzes',t:'Keuzes: wie betaalt en wie merkt het?',p:'Elke keuze heeft gevolgen. Meer btw raakt mensen met weinig geld relatief hard, want zij geven bijna alles uit. Meer inkomstenbelasting raakt vooral hoge inkomens. Meer uitgaven aan uitkeringen helpen mensen met een uitkering, maar kosten belastinggeld. Partijen maken hier verschillende keuzes.',n:null},
+  {id:'rb-kamer',t:'De Tweede Kamer beslist',p:'De begroting is een wet. De <b>Tweede Kamer</b> mag hem veranderen en stemt erover; daarna de <b>Eerste Kamer</b>. Dat heet het <b>budgetrecht</b>: het parlement beslist over het geld van de overheid.',n:null},
 ];
 let WI=0,speel=null;const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
 function stop(){clearTimeout(speel);speel=null;}
@@ -249,6 +251,7 @@ function renderUitleg(){
   $('#left').innerHTML=`<section class="card walk"><h2>Stap voor stap</h2>
     <div class="wprog">Stap ${WI+1} van ${WALK.length}<span class="wdots">${WALK.map((_,i)=>`<button type="button" aria-label="Stap ${i+1}" class="${i<WI?'done':''} ${i===WI?'on':''}" data-w="${i}"></button>`).join('')}</span></div>
     <div class="wstep"><h3>${WI+1}. ${esc(w.t)}</h3><p>${w.p}</p>${w.voorbeeld?saldoVoorbeeld():''}</div>
+    ${UitlegHulp.html(w.id,HULP,{titel:w.t,laatste:WI===WALK.length-1})}
     <div class="actions"><button type="button" class="btn sec" id="wvor" ${WI===0?'disabled':''}>← Vorige</button><button type="button" class="btn" id="wvol" ${WI===WALK.length-1?'disabled':''}>Volgende →</button><button type="button" class="btn sec" id="wspeel">${speel?'Pauzeren':'▶ Speel alles af'}</button></div></section>
     <section class="card"><h2>Begrippen</h2><ul>
       <li><b>Prinsjesdag:</b> de dag waarop de regering de begroting voor volgend jaar presenteert.</li>
@@ -262,12 +265,16 @@ function renderUitleg(){
     </ul></section>`;
   beeld(r,{toonHH:WI===5,nadruk:w.n});caption(w.t,`${BRON}: inkomsten ${mld(r.inkomsten)}, uitgaven ${mld(r.uitgaven)} miljard.`);
   const ga=i=>{WI=Math.max(0,Math.min(WALK.length-1,i));renderUitleg();};
+  UitlegHulp.koppel({gaNaar:id=>ga(WALK.findIndex(x=>x.id===id))});
   $('#wvor').onclick=()=>{stop();ga(WI-1);};$('#wvol').onclick=()=>{stop();ga(WI+1);};
   document.querySelectorAll('[data-w]').forEach(b=>b.onclick=()=>{stop();ga(+b.dataset.w);});
   $('#wspeel').onclick=()=>{if(speel){stop();renderUitleg();return;}WI=0;const door=()=>{if(TAB!=='uitleg'){stop();return;}if(WI<WALK.length-1)speel=setTimeout(()=>{WI++;renderUitleg();door();},reduce?1500:5000);else{stop();renderUitleg();}};speel=1;renderUitleg();door();};
 }
 document.addEventListener('keydown',e=>{if(TAB!=='uitleg'||e.target.closest('input,select,textarea,[role=tab]'))return;
   if(e.key==='ArrowRight'&&WI<WALK.length-1){stop();WI++;renderUitleg();}if(e.key==='ArrowLeft'&&WI>0){stop();WI--;renderUitleg();}});
+// Hulp openen zet automatisch afspelen stil.
+$('#left').addEventListener('click',e=>{if(speel&&e.target.closest('.uh-knop')){stop();$('#wspeel').textContent='▶ Speel alles af';}});
+{const vervolg=UitlegHulp.hervat();const i=vervolg?WALK.findIndex(x=>x.id===vervolg):-1;if(i>=0){WI=i;kiesTab('uitleg');}}
 render();
 </script>
 <script src="../../terug.js" defer></script>

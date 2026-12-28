@@ -451,6 +451,10 @@ const LABS = [
   { naam: 'Engelse literatuur', vak: 'engels', pagina: 'engels/engelse-literatuur.html',
     stappen: () => alle(lees('site/engels/engelse-literatuur.html'), /<div data-hulp="([^"]+)"/g),
     hulp: async () => { await laad('site/gedeeld/scenebeeld.js'); await laad('site/engels/engelse-literatuur-uitleghulp.js'); return window.HULP_LITERATUUR; } },
+  ...[['Zetels verdelen', 'zetels-verdelen'], ['Hoe een wet ontstaat', 'wetgeving'], ['Bestuurslagen', 'bestuurslagen'], ['De gemeente', 'gemeente'], ['Nieuws en desinformatie', 'nieuws'], ['De Rijksbegroting', 'rijksbegroting']].map(([naam, map]) => ({
+    naam, vak: 'maatschappijleer', pagina: `maatschappijleer/${map}/index.html`,
+    stappen: () => alle(stuk(lees(`site/maatschappijleer/${map}/index.html`), map === 'wetgeving' ? 'const STAPPEN=[' : 'const WALK=[', '\n];'), /^\s*\{id:'([^']+)'/gm),
+    hulp: async () => (await laad(`site/maatschappijleer/${map}/uitleghulp.js`)).HULP })),
   ...REKENLABS.map(rekenen)
 ];
 
