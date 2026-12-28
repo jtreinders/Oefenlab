@@ -1,6 +1,12 @@
 import {bank} from '../mechatronica/lab.js';
+// Vaste ID's van de uitlegstappen, in de volgorde van `steps`. Ze horen bij uitleghulp.js.
+const STAP_IDS={
+  typen:['typen-delen','typen-bereik','typen-cobot'], bedienen:['bed-voet','bed-uiteinde','bed-pak','bed-optillen'],
+  direct:['dir-armdelen','dir-drie'], inverse:['inv-terug','inv-controle'], traject:['traj-pad','traj-snelheid'],
+  gereedschap:['grip-contact','grip-kracht'], programmeren:['prog-reeks','prog-blokken'], robotcel:['cel-gebieden','cel-pad']
+};
 function lesson(id,title,summary,steps,questions=''){
-  return {id,title,summary,steps:steps.map(s=>s.split(' | ')),questions:questions?bank(questions):[]};
+  return {id,title,summary,steps:steps.map(s=>s.split(' | ')),stapIds:STAP_IDS[id],questions:questions?bank(questions):[]};
 }
 export const modules=[
 lesson('typen','Robottypen','Vergelijk de assen, aandrijving en werkruimte van zes robottypen.',[

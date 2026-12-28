@@ -1,6 +1,13 @@
 import {bank} from '../mechatronica/lab.js';
+// Vaste ID's van de uitlegstappen, in de volgorde van `steps`. Ze horen bij uitleghulp.js.
+const STAP_IDS={
+  thermostaat:['ths-thuis','ths-meten','ths-schakelen','ths-band','ths-schommelt'], regelkring:['kring-signaal','kring-sluiten'],
+  'aan-uit':['aan-band','aan-verschil'], p:['p-actie','p-eindpunt'], pi:['pi-som','pi-vergelijk'], pid:['pid-drie','pid-ruis'],
+  niveau:['niv-peil','niv-belasting'], temperatuur:['temp-balans','temp-verlies'], toerental:['toer-koppel','toer-last'],
+  staprespons:['stap-tijd','stap-demping'], bode:['bode-sinus','bode-kruising'], digitaal:['dig-momenten','dig-ruis'], tuners:['ontw-referentie','ontw-aanpak']
+};
 function lesson(id,title,summary,steps,options,questions){
-  return {id,title,summary,steps:steps.map(s=>s.split(' | ')),...options,questions:bank(questions)};
+  return {id,title,summary,steps:steps.map(s=>s.split(' | ')),stapIds:STAP_IDS[id],...options,questions:bank(questions)};
 }
 export const modules=[
 lesson('thermostaat','Thermostaat thuis','Stel de thermostaat in en kijk hoe de kachel aan- en uitslaat.',[

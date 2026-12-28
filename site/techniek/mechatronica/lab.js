@@ -92,7 +92,8 @@ function safeStorage(key, value) {
 }
 const tabs = {oefen: 'Oefenen', vrij: 'Vrij proberen', uitleg: 'Uitleg'};
 
-export function start(modules) {
+// `hulp` (optioneel): de hulpteksten van het lab. De ID's staan per module in `stapIds`, naast `steps`. Zonder `hulp` verandert er niets.
+export function start(modules, {hulp} = {}) {
   // Begripvragen in Oefenen: de eerste drie op Basis, de volgende drie vanaf Gevorderd, de rest bij Verdieping.
   for (const m of modules) (m.questions ?? []).forEach((q, i) => { q.level ??= i < 3 ? 0 : i < 6 ? 1 : 2; });
   const key = document.body.dataset.lab + '_2c';
@@ -195,8 +196,11 @@ export function start(modules) {
         back.disabled = step === 0;
         next.disabled = step === steps.length - 1;
         row.append(back, next);
+        const vak = node('div');
+        if (hulp) vak.innerHTML = UitlegHulp.html(module.stapIds[step], hulp, {titel: steps[step][0], laatste: step === steps.length - 1});
         card.replaceChildren(node('h2', 'Stap voor stap'), node('p', 'Stap ' + (step + 1) + ' van ' + steps.length),
-          node('h3', steps[step][0]), node('p', steps[step][1]), row);
+          node('h3', steps[step][0]), node('p', steps[step][1]), ...vak.childNodes, row);
+        if (hulp) UitlegHulp.koppel({gaNaar: naarStap});
         active.controller.explain?.(step);
       };
       const rowFocus = label => {
@@ -226,8 +230,19 @@ export function start(modules) {
     // Bereid de oefenvragen alvast voor; zo opent Oefenen zonder wachttijd.
     if (module.oefenen) setTimeout(() => { try { sjablonen(module); } catch {} }, 900);
   }
+  // Naar een stap via zijn vaste id: vanuit een hulptekst, of terug van een ander lab. Eerst zoeken in het open onderdeel.
+  function naarStap(stapId) {
+    const open = modules.find(m => m.id === moduleSelect.value);
+    const doel = [open, ...modules].find(m => m?.stapIds?.includes(stapId));
+    if (!doel) return;
+    context(doel).explanation = doel.stapIds.indexOf(stapId);
+    const hash = `#${doel.id}/uitleg`;
+    if (location.hash === hash) render(); else location.hash = hash;
+  }
   window.addEventListener('hashchange', render);
   render();
+  const terugBij = hulp && UitlegHulp.hervat();
+  if (terugBij) naarStap(terugBij);
 }
 
 // Each item has its own concept, distractors and explanatory feedback.

@@ -6,6 +6,8 @@ import {defs,toonSchaal} from './tekenen.js';
 import {oefenvragen} from './oefenvragen.js';
 import {maakOefenen} from '../oefenen/oefenen.js';
 import {svgModule} from '../oefenen/adapter-werkbank.js';
+import '../../gedeeld/uitleghulp.js';
+import {HULP} from './uitleghulp.js';
 
 const $ = id=>document.getElementById(id);
 const esc = value=>String(value).replace(/[&<>"']/g,char=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'})[char]);
@@ -334,10 +336,18 @@ function explainPanel() {
   work.innerHTML=`<section class="card walk"><h2>Stap voor stap</h2><p>Stap ${state.step+1} van ${active.steps.length}</p>
     <div class="scenario-row" aria-label="Uitlegstappen">${active.steps.map(([title],i)=>`<button type="button" data-explain="${i}" class="chipbtn" aria-label="${esc(title)}" aria-pressed="${state.step===i}">${i+1}</button>`).join('')}</div>
     <div class="wstep"><h3>${esc(name)}</h3><p>${esc(text)}</p></div>
+    ${UitlegHulp.html(active.stapIds[state.step],HULP,{titel:name,laatste:state.step===active.steps.length-1})}
     <div class="scenario-row">${button('← Vorige','back')}${button('Volgende →','next',false)}
     ${button(explanationTimer?'Stop afspelen':'Speel alles af','play-guide')}</div></section>
     <section class="card"><h2>Onthoud</h2><ul>${active.steps.map(([title,explanation])=>`<li><strong>${esc(title)}.</strong> ${esc(explanation)}</li>`).join('')}</ul></section>`;
   const stepCount=active.steps.length;
+  UitlegHulp.koppel({gaNaar:naarStap});
+  // Wie hulp opent, wil lezen: het afspelen stopt dan.
+  for(const knop of work.querySelectorAll('.uh-knop')) knop.addEventListener('click',()=>{
+    if(!explanationTimer) return;
+    clearTimeout(explanationTimer);explanationTimer=0;
+    $('play-guide').textContent='Speel alles af';
+  });
   $('back').disabled=state.step===0;
   $('next').disabled=state.step===stepCount-1;
   function go(step,target) {
@@ -366,6 +376,16 @@ function explainPanel() {
     }
     show(); $('play-guide').focus();
   };
+}
+
+// Naar een stap via zijn vaste id: vanuit een hulptekst, of terug van een ander lab.
+function naarStap(stapId) {
+  const doel=modules.find(m=>m.stapIds.includes(stapId));
+  if(!doel) return;
+  active=doel; mode='uitleg';
+  route();
+  stateFor(active).step=active.stapIds.indexOf(stapId);
+  load();
 }
 
 chooser.innerHTML=modules.map(m=>`<option value="${m.id}">${m.code} · ${esc(m.title)}</option>`).join('');
@@ -407,3 +427,5 @@ window.addEventListener('pagehide',()=>{if(pending) cancelAnimationFrame(pending
 window.addEventListener('pageshow',enqueue);
 new IntersectionObserver(([entry])=>{visible=entry.isIntersecting;enqueue();}).observe(stage);
 load();
+const terugBij=UitlegHulp.hervat();
+if(terugBij) naarStap(terugBij);

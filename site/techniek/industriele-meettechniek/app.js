@@ -3,10 +3,12 @@ import {
   analysis, bridge, calibration, defaults, disturbances, encoder, flow, g, imperfections, level,
   newProbe, plant, position, pressure, regulate, spectrum, temperature, transmitter, trigger, vibration
 } from './model.js';
-import { bySensor, modules, plantFields, sensorFields, settings } from './lessen.js';
+import { bySensor, modules, plantFields, sensorFields, settings, uitlegStappen } from './lessen.js';
 import { draw, vibrateSamples } from './beeld.js';
 import { onderzoek } from './onderzoek.js';
 import { roundFor } from './oefeningen.js';
+import '../../gedeeld/uitleghulp.js';
+import { HULP } from './uitleghulp.js';
 
 const $ = selector => document.querySelector(selector);
 const work = $('#werkblad');
@@ -285,9 +287,7 @@ function renderLog() {
 }
 
 function explanationSteps() {
-  return [...module.sensors.map(s => [s.name, s.explanation, s.id]),
-    ['Van meting naar waarde', module.formula, module.sensors[0].id],
-    ['Zelf onderzoeken', module.task, module.sensors[0].id]];
+  return uitlegStappen(module);
 }
 
 function renderExplain(focus = '') {
@@ -297,6 +297,7 @@ function renderExplain(focus = '') {
   work.innerHTML = `<section class="card"><h2>Stap voor stap · ${module.name}</h2>
     <p class="reading">Stap ${st.explanation + 1} van ${steps.length}</p>
     <h3>${title}</h3><p>${body}</p>
+    ${UitlegHulp.html(module.stapIds[st.explanation], HULP, { titel: title, laatste: last })}
     <div class="row">
       <button class="btn" type="button" data-action="prev-explain" ${st.explanation === 0 ? 'disabled' : ''}>← Vorige</button>
       <button class="btn primary" type="button" data-action="next-explain" ${last ? 'disabled' : ''}>Volgende →</button>
@@ -307,10 +308,21 @@ function renderExplain(focus = '') {
     </section>
     <section class="card"><h3>Grenzen van het model</h3><p>${module.limits}</p>
       <a href="${module.source[1]}">${module.source[0]}</a></section>`;
+  UitlegHulp.koppel({ gaNaar: naarStap });
   if (focus) {
     const target = work.querySelector(focus);
     (target?.disabled ? work.querySelector('[data-action="play-explain"]') : target)?.focus();
   }
+}
+
+// Naar een stap via zijn vaste id: vanuit een hulptekst, of terug van een ander lab.
+function naarStap(stapId) {
+  const doel = modules.find(m => m.stapIds.includes(stapId));
+  if (!doel) return;
+  navigate(doel.id, 'uitleg');
+  active().playing = false;
+  const index = doel.stapIds.indexOf(stapId);
+  setExplanation(index, `[data-explain="${index}"]`);
 }
 
 function renderPractice(focus = false) {
@@ -693,6 +705,13 @@ work.addEventListener('click', event => {
   const button = event.target.closest('button');
   if (!button) return;
   const st = active(), meter = probe();
+  // Wie hulp opent, leest: het automatisch afspelen stopt dan.
+  if (button.closest('.uhulp') && st.playing) {
+    st.playing = false;
+    const play = work.querySelector('[data-action="play-explain"]');
+    play.textContent = 'Speel alles af';
+    play.setAttribute('aria-pressed', 'false');
+  }
   if ('explain' in button.dataset) {
     st.playing = false;
     setExplanation(Number(button.dataset.explain), '[data-explain="' + button.dataset.explain + '"]');
@@ -845,3 +864,5 @@ setInterval(() => {
 }, frameTime * 100);
 
 setRouteFromHash();
+const terugBij = UitlegHulp.hervat();
+if (terugBij) naarStap(terugBij);
