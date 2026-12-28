@@ -14246,6 +14246,27 @@
     ]
   },
   {
+    "id": "arbeid-en-energie-nieuw",
+    "publicatiedatum": null,
+    "titel": "Nieuw: Arbeid en energie",
+    "omschrijving": "Nieuw bij natuurkunde voor havo en vwo: Arbeid en energie. Trek een slee schuin voort, schiet een karretje weg met een veer, zoek de topsnelheid van een auto en volg hoe energie in warmte verandert. Voor vwo ook de baan van een bal. Met oefentoets.",
+    "vak": "natuurkunde",
+    "lab": "natuurkunde/arbeid-en-energie/index.html",
+    "onderdeel": null,
+    "url": null,
+    "type": "nieuw",
+    "prs": [
+      2697
+    ],
+    "status": "concept",
+    "publicatiebewijs": null,
+    "bewijsbestanden": [
+      "natuurkunde/arbeid-en-energie/index.html",
+      "natuurkunde/arbeid-en-energie/kern.js",
+      "onderdelen.js"
+    ]
+  },
+  {
     "id": "elektriciteit-in-huis-nieuw",
     "publicatiedatum": null,
     "titel": "Nieuw: Elektriciteit in huis",

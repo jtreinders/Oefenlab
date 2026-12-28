@@ -1,0 +1,106 @@
+<!DOCTYPE html>
+<html lang="nl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Arbeid en energie | Oefenlab</title>
+<link rel="canonical" href="https://jtreinders.nl/natuurkunde/arbeid-en-energie/index.html">
+<meta name="description" content="Trek een slee schuin voort, schiet een karretje weg met een veer en volg de energie. Reken met arbeid, vermogen en de baan van een bal.">
+<link rel="stylesheet" href="../../gedeeld/oefenlab.css">
+<link rel="stylesheet" href="../../gedeeld/lab.css">
+<link rel="stylesheet" href="../../gedeeld/stappenlab.css">
+<link rel="icon" href="data:,">
+<script src="../../gedeeld/vraag-in-beeld.js"></script>
+<script src="../../gedeeld/onderwijsvisie.js" defer></script>
+</head>
+<body data-vak="natuurkunde">
+<div class="wrap">
+  <header class="top">
+    <div style="min-width:0"><h1 class="logo">Arbeid en energie <small>veer, vermogen en baan</small></h1><oefenlab-visie></oefenlab-visie></div>
+    <span class="score" id="score" aria-live="polite"></span>
+    <div class="nivwrap"><span>niveau</span><div class="seg" id="niv" role="group" aria-label="Niveau"></div></div>
+    <nav class="tabs" role="tablist" aria-label="Werkvorm">
+      <button type="button" role="tab" data-tab="vrij" aria-selected="true">Vrij proberen</button>
+      <button type="button" role="tab" data-tab="uitleg" aria-selected="false">Uitleg</button>
+      <button type="button" role="tab" data-tab="oefen" aria-selected="false">Oefenen</button>
+    </nav>
+    <a class="leren-link" href="../../leren/index.html?lab=arbeid-en-energie">Zo leer je dit</a>
+  </header>
+
+  <div class="layout">
+    <main class="left" id="left"></main>
+    <aside class="viewer-card" aria-label="Beeld">
+      <div class="stage" id="stage"><svg id="beeld" viewBox="0 0 480 330" role="img" aria-label="Een karretje dat van een heuvel rijdt, met staven voor de energie"></svg></div>
+      <div class="vbar"><button type="button" class="chipbtn" id="pauze" aria-pressed="false">Pauzeren</button></div>
+      <div class="legend plegend" id="legenda"></div>
+      <div class="caption" id="caption" aria-live="polite"></div>
+    </aside>
+  </div>
+
+  <details class="card docent uitklap">
+    <summary>Voor de docent: model en bronnen</summary>
+    <p><b>Leerstof.</b> Natuurkunde bovenbouw havo en vwo: arbeid onder een hoek, positieve en negatieve arbeid, arbeid en bewegingsenergie, behoud van energie met warmte, veerenergie, P = W/t en P = F·v. De horizontale worp en de kogelbaan staan alleen bij vwo. Kijk in je eigen programma welke onderdelen je nodig hebt. Het lab <a href="../kracht-en-beweging/index.html">Kracht, beweging en energie</a> past bij het vmbo en vwo 3.</p>
+    <p><b>Model.</b> g = 9,81 m/s². De wrijving op de heuvel is een constante kracht langs de hele baan. Het karretje krijgt boven een klein zetje. De auto heeft een rolweerstand van 200 N en een luchtweerstand van 0,42·v² (v in m/s). De veer is massaloos en volgt F = C·u. Bij de worp is er geen luchtweerstand.</p>
+    <p><b>Beeld.</b> De beweging van de veer is sterk vertraagd. De heuvel, de slee en de auto zijn niet op schaal. De baan van de bal is wel op schaal. De pijlen in één beeld hebben dezelfde schaal, behalve de lengte van het touw en de weerstand bij de slee.</p>
+    <p><b>Nakijken.</b> Antwoorden mogen 2 tot 4 % afwijken, zodat rekenen met g = 9,8 of een afgeronde tussenstap ook goed is.</p>
+  </details>
+</div>
+
+
+
+<!-- over-dit-onderdeel: gemaakt door tools/over_onderdeel.py -->
+<details class="over-onderdeel" style="max-width:68ch;margin:32px auto 16px;padding:0 16px;font-size:15px;line-height:1.5;color:#4a5568">
+<summary style="cursor:pointer;padding:12px 0">Over dit onderdeel</summary>
+<p>Arbeid onder een hoek, W = F · s · cos α, positieve en negatieve arbeid, bewegingsenergie, zwaarte-energie, behoud van energie, warmte door wrijving, veerconstante, veerenergie, vermogen, P = W / t, P = F · v, topsnelheid, horizontale worp en kogelbaan. Havo en vwo bovenbouw.</p>
+<p>Natuurkunde · Beweging · vwo</p>
+<p>Wat je hier leert:</p>
+<ul><li>Je kunt de arbeid van een kracht berekenen, ook als de kracht schuin staat.</li><li>Je kunt met arbeid en bewegingsenergie een snelheid of remweg berekenen.</li><li>Je kunt rekenen met behoud van energie, ook als er warmte ontstaat.</li><li>Je kunt rekenen met de veerconstante en de veerenergie.</li><li>Je kunt rekenen met P = W/t en P = F · v.</li><li>Je kunt rekenen aan een horizontale worp en een kogelbaan.</li></ul>
+<p>Wat je ziet:</p>
+<ul><li>Een slee die aan een schuin touw wordt voortgetrokken, met de kracht en het deel langs de grond</li><li>Een karretje op een heuvel, met staven voor zwaarte-energie, bewegingsenergie en warmte</li><li>Een ingedrukte veer die een karretje wegschiet, met een (F,u)-diagram</li><li>Een auto met motorkracht en weerstand en een diagram van het vermogen</li><li>De baan van een bal met pijlen voor de horizontale en de verticale snelheid</li></ul>
+<p>Verwante onderdelen:</p>
+<ul><li><a href="../../natuurkunde/bewegingslab/index.html">Bewegingsdiagrammen</a></li><li><a href="../../natuurkunde/raaklijn-en-oppervlakte/index.html">Raaklijn en oppervlakte</a></li><li><a href="../../natuurkunde/videometen/index.html">Videometen</a></li><li><a href="../../natuurkunde/verkeerslab.html">Remweg en veiligheid</a></li><li><a href="../../natuurkunde/kracht-en-beweging/index.html">Kracht, beweging en energie</a></li><li><a href="../../natuurkunde/impuls-botsingen/index.html">Impuls en botsingen</a></li></ul>
+</details>
+<!-- /over-dit-onderdeel -->
+<script type="module">
+import * as K from './kern.js';
+import {startLab} from '../../gedeeld/stappenlab.js';
+import {teken} from './beeld.js';
+import {WALK} from './uitleg.js';
+import {HULP} from './uitleghulp.js';
+const {komma: k} = K, schuif = (k, label, min, max, step, toon) => ({soort: 'schuif', k, label, min, max, step, toon});
+const eh = e => x => `${k(x)} ${e}`;
+startLab({
+  app: 'arbeid-en-energie', niveau: 'havo', kern: K, walk: WALK, hulp: HULP, teken,
+  vrij: {
+    begin: {scene: 'heuvel', h1: 20, h2: 11, m: 250, Fw: 100, F: 80, hoek: 30, Fs: 20, C: 400, cm: 10, mk: .2, kmh: 90, kW: 60, rm: 1000, rv: 72, rF: 6, wv: 12, wh: 45, wy: 0},
+    scenes: [
+      {id: 'heuvel', n: 'Karretje op de heuvel', t: 'Maak de wrijving groter. Haalt het karretje de tweede heuvel nog?'},
+      {id: 'slee', n: 'Een slee trekken', t: 'Bij welke hoek verricht je de meeste arbeid?'},
+      {id: 'veer', n: 'Schieten met een veer', t: 'Druk de veer twee keer zo ver in. Hoeveel energie zit erin?'},
+      {id: 'rem', n: 'Remmen', t: 'Rijd twee keer zo snel. Wat gebeurt er met de remweg?'},
+      {id: 'auto', n: 'Vermogen van een auto', t: 'Zoek de topsnelheid bij een vermogen.'},
+      {id: 'worp', n: 'De baan van een bal', t: 'Bij welke hoek komt de bal het verst?', min: 'vwo'}
+    ],
+    bediening: (V, nv, s) => ({
+      heuvel: [schuif('h1', 'Eerste heuvel', 5, 30, 1, eh('m')), schuif('h2', 'Tweede heuvel', 0, 30, 1, eh('m')), schuif('m', 'Massa', 100, 500, 50, eh('kg')), schuif('Fw', 'Wrijving', 0, 500, 20, eh('N'))],
+      slee: [schuif('F', 'Trekkracht', 20, 150, 10, eh('N')), schuif('hoek', 'Hoek met de grond', 0, 80, 5, x => `${x}°`), schuif('Fs', 'Weerstand', 0, 100, 10, eh('N'))],
+      veer: [schuif('C', 'Veerconstante', 100, 800, 50, eh('N/m')), schuif('cm', 'Indrukking', 2, 20, 1, eh('cm')), schuif('mk', 'Massa van het karretje', .1, 1, .1, eh('kg'))],
+      rem: [schuif('rv', 'Snelheid', 18, 144, 18, eh('km/h')), schuif('rm', 'Massa', 600, 2000, 100, eh('kg')), schuif('rF', 'Remkracht', 2, 12, 1, eh('kN'))],
+      auto: [schuif('kmh', 'Snelheid', 18, 198, 9, eh('km/h')), schuif('kW', 'Vermogen van de motor', 10, 100, 5, eh('kW'))],
+      worp: [schuif('wv', 'Beginsnelheid', 2, 20, 1, eh('m/s')), schuif('wh', 'Hoek met de grond', 0, 80, 5, x => `${x}°`), schuif('wy', 'Starthoogte', 0, 10, 1, eh('m'))]
+    })[s.id],
+    toestand: (V, nv, s) => {
+      if (s.id === 'heuvel') { const R = K.rit(V.h1, V.h2, V.m, V.Fw), d = R.find(p => p.x >= 18), v0 = Math.sqrt(2 * K.G * V.h1); return {beeld: {scene: 'heuvel', h1: V.h1, h2: V.h2, m: V.m, Fw: V.Fw}, rijen: [['zwaarte-energie boven', `${k(K.Ez(V.m, V.h1) / 1000)} kJ`], ['snelheid beneden', d ? `${k(d.v)} m/s` : 'komt niet beneden']], titel: R.haalt ? 'Het karretje haalt de tweede heuvel' : 'Het karretje haalt de tweede heuvel niet', tekst: 'De drie staven zijn samen steeds even hoog.', uit: `Zonder wrijving is de snelheid beneden √(2·g·h) = ${k(v0)} m/s, bij elke massa. Met wrijving wordt een deel warmte. Een zwaar karretje heeft daar bij dezelfde wrijving minder last van.`}; }
+      if (s.id === 'slee') { const W = K.arbeid(V.F, 10, V.hoek), Q = V.Fs * 10; return {beeld: {scene: 'slee', F: V.F, hoek: V.hoek, Fw: V.Fs, s: 10}, rijen: [['arbeid van de trekkracht', `${k(W)} J`], ['warmte', `${k(Q)} J`], ['samen', `${k(W - Q).replace('-', '−')} J`]], titel: `W = ${k(W)} J`, tekst: 'Alleen het deel langs de grond telt mee.', uit: `W = F·s·cos α = ${V.F}·10·cos ${V.hoek}°. Bij 0° is de arbeid het grootst. ${W > Q ? 'De arbeid is groter dan de warmte: de slee gaat steeds sneller.' : W < Q ? 'De weerstand is groter dan het deel van de kracht langs de grond. De slee komt alleen vooruit als hij al snelheid had.' : 'De slee houdt een constante snelheid.'} De zwaartekracht verricht hier geen arbeid.`}; }
+      if (s.id === 'veer') { const u = V.cm / 100, E = K.Ev(V.C, u); return {beeld: {scene: 'veer', C: V.C, u, m: V.mk}, rijen: [['kracht', `${k(V.C * u)} N`], ['veerenergie', `${k(E)} J`]], titel: `v = ${k(K.veerSnelheid(V.C, u, V.mk))} m/s`, tekst: 'De oppervlakte onder de (F,u)-lijn is de veerenergie.', uit: `E = ½·C·u² = ${k(E)} J. Alle energie gaat naar het karretje. Druk je de veer twee keer zo ver in, dan is de energie vier keer zo groot en de snelheid twee keer zo groot.`}; }
+      if (s.id === 'rem') { const v = V.rv / 3.6, E = K.Ek(V.rm, v), a = E / V.rF / 1000; return {beeld: {scene: 'rem', m: V.rm, v, F: V.rF * 1000}, rijen: [['bewegingsenergie', `${k(E / 1000)} kJ`], ['remweg', `${k(a)} m`]], titel: `Remweg ${k(a)} m`, tekst: 'F·s = ½·m·v²', uit: `De remkracht moet ${k(E / 1000)} kJ omzetten in warmte. Elke meter gaat er ${V.rF} kJ af. Bij twee keer zo hoge snelheid is de remweg ${k(4 * a)} m. De remweg is in het beeld altijd even lang getekend.`}; }
+      if (s.id === 'auto') { const v = V.kmh / 3.6, P = K.vermogen(v), t = K.top(V.kW * 1000); return {beeld: {scene: 'auto', v, lijn: true, P: V.kW * 1000}, rijen: [['nodig bij deze snelheid', `${k(P / 1000)} kW`], ['topsnelheid', `${k(t * 3.6)} km/h`]], titel: P <= V.kW * 1000 ? `Nodig: ${k(P / 1000)} kW` : 'Zo hard kan deze auto niet', tekst: 'Bij de topsnelheid snijdt de groene lijn de oranje kromme.', uit: `P = F·v = ${k(K.weerstand(v))}·${k(v)} = ${k(P)} W. ${P > V.kW * 1000 ? 'De motor levert te weinig vermogen voor deze snelheid.' : 'Er is genoeg vermogen voor deze snelheid.'} Twee keer zoveel vermogen geeft veel minder dan twee keer de topsnelheid.`}; }
+      const W = K.worp(V.wv, V.wh, V.wy); return {beeld: {scene: 'worp', v: V.wv, hoek: V.wh, h: V.wy}, rijen: [['tijd in de lucht', `${k(W.T)} s`], ['afstand', `${k(W.ver)} m`], ['hoogste punt', `${k(W.top)} m`]], titel: `De bal komt ${k(W.ver)} m ver`, tekst: 'De horizontale snelheid verandert niet.', uit: V.wy ? 'Begin je hoger dan de grond, dan kom je het verst met een hoek die iets kleiner is dan 45°. De bal valt toch al langer.' : V.wh ? 'Op vlakke grond is 45° het beste. Hoeken die samen 90° zijn, zoals 30° en 60°, geven dezelfde afstand.' : 'De bal ligt op de grond en gaat horizontaal weg. Hij komt dan niet los. Kies een hoek of een starthoogte.'};
+    }
+  },
+  start: () => ({beeld: {scene: 'heuvel', h1: 20, h2: 11, m: 250, Fw: 100}, titel: 'Volg de energie', tekst: 'Zwaarte-energie, bewegingsenergie en warmte zijn samen steeds even groot.'})
+});
+</script>
+<script src="../../terug.js" defer></script>
+</body>
+</html>
