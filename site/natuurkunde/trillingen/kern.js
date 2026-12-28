@@ -1,13 +1,11 @@
 /* Trillingen – rekenmodel en opgaven. Geen DOM; getest in bronnen/tests/trillingen.test.mjs.
    Uitwijkingen in cm, tenzij de naam iets anders zegt. Omhoog en naar rechts zijn positief. */
-import {leesGetal, getalGoed, puntAanwijzing} from '../../gedeeld/nakijken.js';
-export {leesGetal, puntAanwijzing};
+import {komma, kies, keuze, getal} from '../../gedeeld/vraagbouw.js';
+export {leesGetal, puntAanwijzing} from '../../gedeeld/nakijken.js';
+export {komma, kloptStap} from '../../gedeeld/vraagbouw.js';
 export const NIVEAUS = [{id: 'havo', naam: 'havo'}, {id: 'vwo', naam: 'vwo'}];
 export const vanaf = (nv, min) => nv === 'vwo' || min !== 'vwo';
 const TAU = 2 * Math.PI;
-/** Drie cijfers, met een komma. */
-export const komma = x => { x = +x; if (!x) return '0'; const c = Math.max(0, 2 - Math.floor(Math.log10(Math.abs(x)))); return String(+x.toFixed(Math.min(6, c))).replace('.', ','); };
-export const kloptStap = (st, x) => getalGoed({antwoord: st.antwoord, tol: st.tol ?? .02, streng: st.streng}, x);
 
 /* ---------- natuurkunde ---------- */
 export const G = {aarde: 9.81, maan: 1.62, mars: 3.71};
@@ -38,10 +36,6 @@ export const LEVELS = [
   {id: 'resonantie', titel: 'Resonantie', ex: 'f = f₀', desc: 'Wanneer wordt een trilling steeds groter?'}
 ];
 export const levelsVoor = nv => LEVELS.filter(l => vanaf(nv, l.min));
-const kies = (a, r) => a[Math.floor(r() * a.length)];
-const hussel = (a, r) => { a = [...a]; for (let i = a.length - 1; i; i--) { const j = Math.floor(r() * (i + 1)); [a[i], a[j]] = [a[j], a[i]]; } return a; };
-const keuze = (vraag, goed, fout, r, extra = {}) => ({soort: 'keuze', vraag, goed, opties: hussel([goed, ...new Set(fout.filter(x => x !== goed))], r), ...extra});
-const getal = (vraag, antwoord, eenheid, hint, toon, fouten = [], extra = {}) => ({soort: 'getal', vraag, antwoord, eenheid, hint, toon, fouten: fouten.filter(([x]) => Number.isFinite(x) && Math.abs(x - antwoord) > .12 * Math.abs(antwoord)), ...extra});
 const k = komma;
 const PLEK = [   // naam, uitwijking als deel van A, richting van de snelheid
   ['in de hoogste stand', 1, 0], ['in de laagste stand', -1, 0], ['in de evenwichtsstand en gaat omhoog', 0, 1], ['in de evenwichtsstand en gaat omlaag', 0, -1], ['boven de evenwichtsstand en gaat omhoog', .6, 1], ['boven de evenwichtsstand en gaat omlaag', .6, -1], ['onder de evenwichtsstand en gaat omhoog', -.6, 1], ['onder de evenwichtsstand en gaat omlaag', -.6, -1]

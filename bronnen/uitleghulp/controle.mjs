@@ -438,6 +438,7 @@ const LABS = [
   walk('Energie en vermogen', 'energielab/index.html', 'energielab/uitleghulp.js'),
   walk('Schakelingen berekenen', 'schakelingen-berekenen/index.html', 'schakelingen-berekenen/uitleghulp.js', 'schakelingen-berekenen/uitleg.js'),
   walk('Trillingen', 'trillingen/index.html', 'trillingen/uitleghulp.js', 'trillingen/uitleg.js'),
+  walk('Golven', 'golven/index.html', 'golven/uitleghulp.js', 'golven/uitleg.js'),
   walk('Licht en schaduw', 'licht-en-schaduw/index.html', 'licht-en-schaduw/uitleghulp.js', 'licht-en-schaduw/uitleg.js'),
   walk('Elektriciteit in huis', 'elektriciteit-in-huis/index.html', 'elektriciteit-in-huis/uitleghulp.js', 'elektriciteit-in-huis/uitleg.js'),
   walk('Bewegingsdiagrammen', 'bewegingslab/index.html', 'bewegingslab/uitleghulp.js', 'bewegingslab/app.js'),
