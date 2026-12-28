@@ -3,6 +3,8 @@
 // Niets wordt verstuurd; voortgang alleen in localStorage.
 import DATA from './data.js';
 
+import { HULP } from './uitleghulp.js';
+const { UitlegHulp } = window;
 const $ = s => document.querySelector(s);
 const esc = t => String(t).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
 const schud = a => { const b = [...a]; for (let i = b.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [b[i], b[j]] = [b[j], b[i]]; } return b; };
@@ -189,40 +191,48 @@ const vind = id => DATA.find(f => f.id === id);
 const tabel = woorden => `<table class="begrippen">${woorden.map(b => `<tr><th>${esc(b)}</th><td>${BEGRIP[b]}</td></tr>`).join('')}</table>`;
 function dias() {
   return [
-    { kop: 'Fictie en non-fictie', tekst: `Een verhaal dat iemand heeft verzonnen, heet <b>fictie</b>. Een tekst over de echte wereld heet <b>non-fictie</b>.${tabel(['fictie', 'non-fictie'])}<p>Ook een verhaal dat echt <i>zou kunnen</i> gebeuren, is fictie als de personages verzonnen zijn. Rechts zie je non-fictie: echte informatie over uilen.</p>`,
+    { uid: 'vl-fictie', kop: 'Fictie en non-fictie', tekst: `Een verhaal dat iemand heeft verzonnen, heet <b>fictie</b>. Een tekst over de echte wereld heet <b>non-fictie</b>.${tabel(['fictie', 'non-fictie'])}<p>Ook een verhaal dat echt <i>zou kunnen</i> gebeuren, is fictie als de personages verzonnen zijn. Rechts zie je non-fictie: echte informatie over uilen.</p>`,
       beeld: () => tekenFragment(vind('uilen'), { caption: ['Non-fictie', 'Echte informatie, geen personages.'] }) },
-    { kop: 'Personages: hoofdpersoon en bijfiguur', tekst: 'De mensen (of dieren) in een verhaal heten <b>personages</b>. De <b>hoofdpersoon</b> is het personage dat het verhaal volgt: je leest wat hij of zij doet en voelt. Een <b>bijfiguur</b> speelt een kleinere rol. Rechts is Bram de hoofdpersoon. Tante Ria is een bijfiguur.',
+    { uid: 'vl-personages', kop: 'Personages: hoofdpersoon en bijfiguur', tekst: 'De mensen (of dieren) in een verhaal heten <b>personages</b>. De <b>hoofdpersoon</b> is het personage dat het verhaal volgt: je leest wat hij of zij doet en voelt. Een <b>bijfiguur</b> speelt een kleinere rol. Rechts is Bram de hoofdpersoon. Tante Ria is een bijfiguur.',
       beeld: () => tekenFragment(vind('taart'), { markeer: [0, 2, 5], caption: ['Personages', 'Bram is de hoofdpersoon, tante Ria een bijfiguur.'] }) },
-    { kop: 'Genres', tekst: `Verhalen kun je indelen in <b>genres</b>. Kijk naar waar en wanneer het speelt, en wat het verhaal met je doet.${tabel(['avontuur', 'detective', 'fantasy', 'sciencefiction', 'griezel', 'historisch', 'liefde', 'humor'])}`,
+    { uid: 'vl-genres', kop: 'Genres', tekst: `Verhalen kun je indelen in <b>genres</b>. Kijk naar waar en wanneer het speelt, en wat het verhaal met je doet.${tabel(['avontuur', 'detective', 'fantasy', 'sciencefiction', 'griezel', 'historisch', 'liefde', 'humor'])}`,
       beeld: () => tekenFragment(vind('fiets-weg'), { markeer: [3, 5], caption: ['Detective', 'Een spoor en een verdachte.'] }) },
-    { kop: 'De ik-verteller', tekst: 'Een <b>ik-verteller</b> vertelt over zichzelf: buiten de dialoog staat <i>ik</i>, <i>mij</i> of <i>mijn</i>. Let op: wat een personage zegt tussen aanhalingstekens telt niet mee. Rechts zegt de kat ook <i>ik</i>, maar dat is dialoog.',
+    { uid: 'vl-ik', kop: 'De ik-verteller', tekst: 'Een <b>ik-verteller</b> vertelt over zichzelf: buiten de dialoog staat <i>ik</i>, <i>mij</i> of <i>mijn</i>. Let op: wat een personage zegt tussen aanhalingstekens telt niet mee. Rechts zegt de kat ook <i>ik</i>, maar dat is dialoog.',
       beeld: () => tekenFragment(vind('toverstaf'), { markeer: [0, 1], caption: ['Ik-verteller', 'Ik en mijn buiten de dialoog.'] }) },
-    { kop: 'De hij/zij-verteller', tekst: 'Een <b>hij/zij-verteller</b> staat buiten het verhaal. Hij noemt de personages bij hun naam of zegt <i>hij</i> en <i>zij</i>. Rechts vertelt niemand over zichzelf: de verteller zegt <i>Jesse</i> en <i>hij</i>.',
+    { uid: 'vl-hijzij', kop: 'De hij/zij-verteller', tekst: 'Een <b>hij/zij-verteller</b> staat buiten het verhaal. Hij noemt de personages bij hun naam of zegt <i>hij</i> en <i>zij</i>. Rechts vertelt niemand over zichzelf: de verteller zegt <i>Jesse</i> en <i>hij</i>.',
       beeld: () => tekenFragment(vind('vlot'), { markeer: [1, 5], caption: ['Hij/zij-verteller', 'Jesse, hij, zijn.'] }) },
-    { kop: 'Setting en sfeer', tekst: 'De <b>setting</b> is de tijd en de plaats van een verhaal: wanneer en waar speelt het? De <b>sfeer</b> is het gevoel dat het verhaal je geeft, bijvoorbeeld vrolijk, eng, verdrietig of eenzaam. Let op de woorden die de schrijver kiest: <i>ver van het dorp</i>, <i>harde wind</i>, <i>al weken geen boot</i>.',
+    { uid: 'vl-setting', kop: 'Setting en sfeer', tekst: 'De <b>setting</b> is de tijd en de plaats van een verhaal: wanneer en waar speelt het? De <b>sfeer</b> is het gevoel dat het verhaal je geeft, bijvoorbeeld vrolijk, eng, verdrietig of eenzaam. Let op de woorden die de schrijver kiest: <i>ver van het dorp</i>, <i>harde wind</i>, <i>al weken geen boot</i>.',
       beeld: () => tekenFragment(vind('vuurtoren'), { markeer: [0, 1, 4], caption: ['Setting en sfeer', 'Een vuurtoren in november: eenzaam.'] }) },
-    { kop: 'Tijdsprong: flashback en flashforward', tekst: `Soms springt een verhaal in de tijd.${tabel(['flashback', 'flashforward'])}<p>Rechts begint de flashback bij <i>Hij was zes toen het gebeurde</i>. Met <i>Nu</i> is het verhaal weer terug.</p>`,
+    { uid: 'vl-flashback', kop: 'Tijdsprong: flashback en flashforward', tekst: `Soms springt een verhaal in de tijd.${tabel(['flashback', 'flashforward'])}<p>Rechts begint de flashback bij <i>Hij was zes toen het gebeurde</i>. Met <i>Nu</i> is het verhaal weer terug.</p>`,
       beeld: () => tekenFragment(vind('litteken'), { markeer: [1], caption: ['Flashback', 'Terug naar toen Noah zes was.'] }) },
-    { kop: 'Chronologisch of niet', tekst: `${tabel(['chronologisch', 'niet chronologisch'])}<p>Rechts begint het verhaal bij het einde, op het podium. Daarna springt het terug naar een jaar geleden. Het is dus niet chronologisch.</p>`,
+    { uid: 'vl-chronologisch', kop: 'Chronologisch of niet', tekst: `${tabel(['chronologisch', 'niet chronologisch'])}<p>Rechts begint het verhaal bij het einde, op het podium. Daarna springt het terug naar een jaar geleden. Het is dus niet chronologisch.</p>`,
       beeld: () => tekenFragment(vind('podium'), { markeer: [0, 1], caption: ['Niet chronologisch', 'Eerst het einde, dan terug in de tijd.'] }) },
-    { kop: 'Verhaallijnen', tekst: 'Een <b>verhaallijn</b> is een reeks gebeurtenissen rond een personage. Soms heeft een verhaal er twee of meer, en wisselt het tussen personages of plekken. Woorden als <i>ondertussen</i> of <i>aan de andere kant van de stad</i> laten zien dat een andere verhaallijn begint.',
+    { uid: 'vl-lijnen', kop: 'Verhaallijnen', tekst: 'Een <b>verhaallijn</b> is een reeks gebeurtenissen rond een personage. Soms heeft een verhaal er twee of meer, en wisselt het tussen personages of plekken. Woorden als <i>ondertussen</i> of <i>aan de andere kant van de stad</i> laten zien dat een andere verhaallijn begint.',
       beeld: () => tekenFragment(vind('twee-kanten'), { markeer: [2], caption: ['Twee verhaallijnen', 'Sara en Kevin, op twee plekken.'] }) },
-    { kop: 'Spanning: vooruitwijzing en cliffhanger', tekst: `Schrijvers maken een verhaal spannend met deze middelen.${tabel(['vooruitwijzing', 'cliffhanger'])}<p>Rechts staat een vooruitwijzing: je weet nu dat er iets mis gaat, maar nog niet wat. Een cliffhanger zie je bijvoorbeeld in het fragment <i>Vast</i>: het hoofdstuk stopt als de lift begint te zakken.</p>`,
+    { uid: 'vl-spanning', kop: 'Spanning: vooruitwijzing en cliffhanger', tekst: `Schrijvers maken een verhaal spannend met deze middelen.${tabel(['vooruitwijzing', 'cliffhanger'])}<p>Rechts staat een vooruitwijzing: je weet nu dat er iets mis gaat, maar nog niet wat. Een cliffhanger zie je bijvoorbeeld in het fragment <i>Vast</i>: het hoofdstuk stopt als de lift begint te zakken.</p>`,
       beeld: () => tekenFragment(vind('ijs'), { markeer: [5], caption: ['Vooruitwijzing', 'De laatste keer dat hij zorgeloos schaatste…'] }) },
-    { kop: 'Dystopie', tekst: 'Een <b>dystopie</b> speelt in een samenleving waarin alles slecht en streng is geworden, vaak in de toekomst. De regering of een systeem bepaalt alles, en mensen zijn niet vrij. Vaak verzet de hoofdpersoon zich, zoals Isa met haar verboden boek.',
+    { uid: 'vl-dystopie', kop: 'Dystopie', tekst: 'Een <b>dystopie</b> speelt in een samenleving waarin alles slecht en streng is geworden, vaak in de toekomst. De regering of een systeem bepaalt alles, en mensen zijn niet vrij. Vaak verzet de hoofdpersoon zich, zoals Isa met haar verboden boek.',
       beeld: () => tekenFragment(vind('stad-zonder-kleur'), { markeer: [1, 2, 3], caption: ['Dystopie', 'De Raad bepaalt alles.'] }) }
   ];
 }
 let UITLEG = 0;
+// Komt de leerling terug uit een ander lab, dan gaat de uitleg verder bij dezelfde stap.
+function hervatUitleg() {
+  const terug = UitlegHulp.hervat();
+  const i = dias().findIndex(d => d.uid === terug);
+  if (i >= 0) { UITLEG = i; S.tab = 'uitleg'; }
+}
 function renderUitleg() {
   const D = dias(), k = Math.min(UITLEG, D.length - 1), d = D[k];
   d.beeld();
   $('#left').innerHTML = `<section class="card walk"><h2>Uitleg</h2><div class="wprog">${k + 1} van ${D.length}<span class="wdots">${D.map((_, i) => `<button type="button" aria-label="Uitleg ${i + 1}: ${esc(D[i].kop)}" class="${i < k ? 'done' : ''} ${i === k ? 'on' : ''}" data-w="${i}"></button>`).join('')}</span></div>
       <div class="wstep" aria-live="polite"><h3>${esc(d.kop)}</h3><div>${d.tekst}</div></div>
+      ${UitlegHulp.html(d.uid, HULP, { titel: esc(d.kop), laatste: k === D.length - 1 })}
       <div class="actions"><button type="button" class="btn sec" id="w-vor" ${k === 0 ? 'disabled' : ''}>← Vorige</button><button type="button" class="btn" id="w-vol" ${k === D.length - 1 ? 'disabled' : ''}>Volgende →</button></div></section>
     <section class="card"><h2>Zo doe je het</h2><ol><li>Lees het fragment twee keer.</li><li>Is het verzonnen of echt? Welk genre past erbij?</li><li>Lees de zinnen buiten de aanhalingstekens: wie vertelt er?</li><li>Zoek de tijd, de plaats en de woorden die de sfeer maken. Springt het verhaal in de tijd?</li></ol>
       <div class="actions"><button type="button" class="btn" id="u-oefen">Ga oefenen →</button></div></section>`;
   const ga = i => { UITLEG = Math.max(0, Math.min(D.length - 1, i)); render(); };
+  UitlegHulp.koppel({ gaNaar: id => ga(D.findIndex(x => x.uid === id)) });
   $('#w-vor').onclick = () => { ga(k - 1); $('#w-vor')?.focus(); };
   $('#w-vol').onclick = () => { ga(k + 1); ($('#w-vol')?.disabled ? $('#w-vor') : $('#w-vol'))?.focus(); };
   document.querySelectorAll('[data-w]').forEach(b => b.onclick = () => ga(+b.dataset.w));
@@ -250,4 +260,5 @@ $('#wis-voortgang').onclick = () => {
   try { localStorage.removeItem(SLEUTEL); } catch { /* geen opslag */ }
   wisMoment = 0; S = { tab: S.tab, voortgang: {}, vrij: { i: 0 } }; R = { oefen: null }; render(); st.textContent = 'Voortgang gewist.';
 };
+hervatUitleg();
 render();

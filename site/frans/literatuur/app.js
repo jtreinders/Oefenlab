@@ -1,4 +1,5 @@
 // Franse literatuur: tijdlijn en stromingen. Niets wordt verstuurd; voortgang alleen in localStorage (prefix franslit_).
+import { HULP } from './uitleghulp.js';
 import { THEMAS, STROMINGEN, GEBEURTENISSEN, WERKEN, VERHAAL } from './gegevens.js';
 import { BEELDEN } from './beelden.js';
 import { ROUND_LEN, MASTER, SUPPORT, maakVraag } from './vragen.js';
@@ -108,12 +109,16 @@ function renderVrij() {
 }
 
 // ---------- Uitleg ----------
+const { UitlegHulp } = window;
 function stopSpeel() { clearTimeout(speel); speel = null; }
+/* Opent een leerling hulp, dan stopt Speel alles af: anders verdwijnt de hulp bij de volgende stap. */
+document.addEventListener('click', e => { if (speel && e.target.closest('.uh-knop')) { stopSpeel(); $('#wspeel').textContent = '▶ Speel alles af'; } });
 function renderUitleg() {
-  const [t, p, aan] = VERHAAL[W], n = VERHAAL.length;
+  const [t, p, aan, id] = VERHAAL[W], n = VERHAAL.length;
   $('#left').innerHTML = `<section class="card walk"><h2>Stap voor stap</h2>
     <div class="wprog">Stap ${W + 1} van ${n}<span class="wdots">${VERHAAL.map((_, i) => `<button type="button" aria-label="Stap ${i + 1}" ${i === W ? 'aria-current="step"' : ''} class="${i < W ? 'done' : ''} ${i === W ? 'on' : ''}" data-w="${i}"></button>`).join('')}</span></div>
     <div class="wstep" aria-live="polite"><h3>${W + 1}. ${esc(t)}</h3><p>${p}</p></div>
+    ${UitlegHulp.html(id, HULP, { titel: esc(t), laatste: W === n - 1 })}
     <div class="actions"><button type="button" class="btn sec" id="wvor" ${W ? '' : 'disabled'}>← Vorige</button><button type="button" class="btn" id="wvol" ${W < n - 1 ? '' : 'disabled'}>Volgende →</button><button type="button" class="btn sec" id="wspeel">${speel ? 'Pauzeren' : '▶ Speel alles af'}</button></div></section>
   ${aan.map(id => `<section class="card"><h2>${esc(S[id].naam)}</h2><p>${esc(S[id].kern)}</p>${beeldkaart(id)}<div class="actions"><button type="button" class="btn sec" data-naar="${id}">Bekijk schrijvers en werken</button></div></section>`).join('')}
   <section class="card"><h2>Zo herken je een stroming</h2><ol><li>Kijk naar het <b>jaartal</b>. Wat gebeurde er toen in Frankrijk?</li><li>Kijk naar het <b>onderwerp</b>: ridders, de koning, het gevoel, gewone mensen of de schrijver zelf?</li><li>Kijk naar de <b>vorm</b>: strenge regels, een sonnet, vrije verzen of een spel met taal?</li></ol>
@@ -125,6 +130,7 @@ function renderUitleg() {
   $$('[data-naar]').forEach(b => { b.onclick = () => naarStroming(b.dataset.naar, true); });
   const plan = () => { speel = setTimeout(() => { if (W < n - 1) { if (W + 1 < n - 1) plan(); else speel = null; ga(W + 1); } }, 9000); };
   $('#wspeel').onclick = () => { if (speel) { stopSpeel(); renderUitleg(); } else { if (W === n - 1) W = 0; plan(); renderUitleg(); } $('#wspeel').focus(); };
+  UitlegHulp.koppel({ gaNaar: naar => ga(VERHAAL.findIndex(v => v[3] === naar)) });
   tekenTijdlijn({ aan }); caption(aan.map(id => `${esc(S[id].naam)} (${periode(S[id])})`).join(' · '), esc(t) + '.');
 }
 document.addEventListener('keydown', e => { if (TAB !== 'uitleg' || e.target.closest?.('input,select,textarea,nav,summary')) return; if (e.key === 'ArrowRight') $('#wvol:not(:disabled)')?.click(); if (e.key === 'ArrowLeft') $('#wvor:not(:disabled)')?.click(); });
@@ -218,4 +224,6 @@ const bronnen = Object.values(BEELDEN);
 if (bronnen.length) $('#bronnen').innerHTML = `<p><b>Beeldbronnen.</b></p><ul>${bronnen.map(b => `<li>${esc(b.titel)} – ${esc(b.maker)}. ${esc(b.licentie)}. <a href="${esc(b.pagina)}">${esc(b.bron)}</a>${b.bewerking ? ` (${esc(b.bewerking)})` : ''}</li>`).join('')}</ul>`;
 const start = new URLSearchParams(location.search), tab = start.get('tab'), st = start.get('stroming');
 if (S[st]) V.s = st;
-kiesTab({ oefen: 'oefen', uitleg: 'uitleg' }[tab] || 'vrij');
+const hervat = VERHAAL.findIndex(v => v[3] === UitlegHulp.hervat());
+if (hervat >= 0) W = hervat;
+kiesTab(hervat >= 0 ? 'uitleg' : { oefen: 'oefen', uitleg: 'uitleg' }[tab] || 'vrij');
