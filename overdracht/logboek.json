@@ -15653,5 +15653,23 @@
       "toetslab/banken/frans-onderbouw.vragen.js",
       "toetslab/banken/frans-bovenbouw.vragen.js"
     ]
+  },
+  {
+    "id": "tellen-en-kansregels-nieuw",
+    "publicatiedatum": null,
+    "titel": "Nieuw: Tellen en kansregels",
+    "omschrijving": "Nieuw bij wiskunde: Tellen en kansregels. Tel volgordes en groepjes, zoek routes in een rooster, ontdek de driehoek van Pascal en reken met Venndiagrammen en voorwaardelijke kansen. Met oefentoets.",
+    "vak": "wiskunde",
+    "lab": "wiskunde/tellen-en-kansregels.html",
+    "onderdeel": null,
+    "url": null,
+    "type": "nieuw",
+    "prs": [],
+    "status": "concept",
+    "publicatiebewijs": null,
+    "bewijsbestanden": [
+      "wiskunde/tellen-en-kansregels.html",
+      "onderdelen.js"
+    ]
   }
 ]

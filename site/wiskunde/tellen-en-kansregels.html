@@ -69,6 +69,20 @@
 <p>Alle groepen, tests en aantallen in de opgaven zijn verzonnen. Kansen rond je af op drie decimalen; een breuk mag ook. Oefenen: een ronde heeft 6 vragen, 5 foutloos is beheerst. Nog niet in dit lab: combinaties met herhaling en het uitschrijven van een volledig bewijs.</p>
   </details>
 </div>
+
+<!-- over-dit-onderdeel: gemaakt door tools/over_onderdeel.py -->
+<details class="over-onderdeel" style="max-width:68ch;margin:32px auto 16px;padding:0 16px;font-size:15px;line-height:1.5;color:#4a5568">
+<summary style="cursor:pointer;padding:12px 0">Over dit onderdeel</summary>
+<p>Permutaties, combinaties, faculteit, nCr, driehoek van Pascal, binomium van Newton, routes in een rooster, Venndiagram, somregel, voorwaardelijke kans, onafhankelijk, regel van Bayes en voortbrengende functies.</p>
+<p>Wiskunde · Procenten en statistiek · havo/vwo</p>
+<p>Wat je hier leert:</p>
+<ul><li>Je kunt kiezen of de volgorde telt en of herhaling mag.</li><li>Je kunt het aantal volgordes berekenen.</li><li>Je kunt het aantal combinaties berekenen.</li><li>Je kunt routes tellen en de driehoek van Pascal gebruiken.</li><li>Je kunt het binomium van Newton gebruiken (vwo).</li><li>Je kunt een kans berekenen met combinaties.</li><li>Je kunt een Venndiagram en de somregel gebruiken.</li><li>Je kunt een voorwaardelijke kans berekenen.</li><li>Je kunt controleren of gebeurtenissen onafhankelijk zijn.</li><li>Je kunt een voorwaardelijke kans omkeren (vwo).</li><li>Je kunt tellen met een voortbrengende functie (hoger onderwijs).</li></ul>
+<p>Wat je ziet:</p>
+<ul><li>De driehoek van Pascal met twee getallen en hun som eronder</li><li>Alle volgordes van twee letters uit vier, per groepje op een regel</li><li>Een rooster met een kortste route van start naar eind</li><li>Een Venndiagram met de aantallen in vier gebieden</li><li>Een kruistabel met de gekozen rij gekleurd</li><li>Een kansboom met aantallen op 10.000 gevallen</li></ul>
+<p>Verwante onderdelen:</p>
+<ul><li><a href="../wiskunde/procentenlab/index.html">Procenten</a></li><li><a href="../wiskunde/statistieklab.html">Statistiek</a></li><li><a href="../wiskunde/kanslab/index.html">Kans</a></li></ul>
+</details>
+<!-- /over-dit-onderdeel -->
 <script src="../terug.js" defer></script>
 <script>
 const LAB_ID='tellen-en-kansregels';
@@ -342,7 +356,7 @@ const KB=(()=>{
   /* Rooster met kortste routes van linksonder naar rechtsboven. getal(i,j) geeft tekst of null; route is een tekst als 'RROOR'. */
   function rooster(b,h,{getal=()=>null,route='',u=Math.min(52,280/b,190/h),y=34,hl=()=>null}={}){const x0=180-b*u/2,Y=j=>y+(h-j)*u,X=i=>x0+i*u;let i=0,j=0;const p=[[X(0),Y(0)]];for(const s of route){s==='R'?i++:j++;p.push([X(i),Y(j)]);}
     return rij(b+1,q=>L(X(q),Y(0),X(q),Y(h),{k:GRIJS,d:1.5}))+rij(h+1,q=>L(X(0),Y(q),X(b),Y(q),{k:GRIJS,d:1.5}))+(route?lijnpad(p,{k:ROOD,d:5}):'')
-      +rij(b+1,q=>rij(h+1,w=>{const t=getal(q,w),k=hl(q,w);return t==null?'':C(X(q),Y(w),u<40?13:15,{k:k||'licht',d:1.5})+T(X(q),Y(w)+5,t,{m:String(t).length>2?14:15});}))+C(X(0),Y(0),6,{k:VAK})+C(X(b),Y(h),6,{k:ROOD})+T(X(0)-6,Y(0)+22,'start',{m:14})+T(X(b)+4,Y(h)-14,'eind',{m:14});}
+      +rij(b+1,q=>rij(h+1,w=>{const t=getal(q,w),k=hl(q,w);return t==null?'':C(X(q),Y(w),u<40?13:15,{k:k||'licht',d:1.5})+T(X(q),Y(w)+5,t,{m:String(t).length>2?14:15});}))+(getal(0,0)==null?C(X(0),Y(0),6,{k:VAK}):'')+(getal(b,h)==null?C(X(b),Y(h),6,{k:ROOD}):'')+T(X(0)-6,Y(0)+28,'start',{m:14})+T(X(b)+4,Y(h)-19,'eind',{m:14});}
   /* Driehoek van Pascal tot en met rij n. toon(r,k) → getal of null, hl(r,k) → kleur. */
   function pascal(n,{toon=(r,k)=>nCr(r,k),hl=()=>null,y=24,dy=32,dx=42,rand=true}={}){const X=(r,k)=>180+(k-r/2)*dx+(rand?10:0);
     return rij(n+1,r=>(rand?T(16,y+r*dy+5,r,{m:14,k:BRUIN}):'')+rij(r+1,k=>{const t=toon(r,k),c=hl(r,k);return (c?C(X(r,k),y+r*dy,15,{k:c}):'')+(t==null?'':T(X(r,k),y+r*dy+5,t,{m:15}));}));}
