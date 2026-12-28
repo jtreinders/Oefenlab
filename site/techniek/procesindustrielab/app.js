@@ -6,6 +6,8 @@ import { draw } from './beeld.js';
 import { plotsOf, paintGraph, colors } from './grafiek.js';
 import { application } from './verdieping.js';
 import { operatorronde, voorspel } from './oefenmodel.js';
+import '../../gedeeld/uitleghulp.js';
+import { HULP } from './uitleghulp.js';
 import { proefstand, toonFilterdiagnose } from './filterdiagnose.js';
 
 const $ = id => document.getElementById(id);
@@ -197,6 +199,13 @@ function faultStatus() {
   $('diagnosis-text').textContent = active?.[2] ?? '';
 }
 
+function naarStap(stapId) {
+  const i = modules.findIndex(m => m.stapIds.includes(stapId));
+  if (i < 0) return;
+  stateFor(modules[i]).step = modules[i].stapIds.indexOf(stapId);
+  go(i, 'uitleg', i !== index || mode !== 'uitleg');
+}
+
 function renderLesson() {
   const state = stateFor(module);
   const focus = state.step;
@@ -219,6 +228,7 @@ function renderLesson() {
     <div class="walk-step" aria-live="polite">
       <h3>${module.parts[focus]}</h3><p>${module.steps[focus]}</p>${photoHtml}
     </div>
+    ${UitlegHulp.html(module.stapIds[focus], HULP, { titel: module.parts[focus], laatste: focus === module.steps.length - 1 })}
     <div class="work-actions">
       ${btn('lesson-back', '← Vorige', true, focus === 0 ? 'disabled' : '')}
       ${btn('lesson-next', 'Volgende →', false, focus === module.steps.length - 1 ? 'disabled' : '')}
@@ -231,6 +241,13 @@ function renderLesson() {
     ${level ? `<p class="formula"><strong>Rekenrelatie.</strong> ${module.formula}</p>` : ''}
     ${btn('try-lesson', 'Onderzoek in Vrij proberen', false)}
   </article>`;
+  UitlegHulp.koppel({ gaNaar: naarStap });
+  // Wie hulp opent, wil lezen: het afspelen stopt dan.
+  for (const knop of $('werkblad').querySelectorAll('.uh-knop')) knop.addEventListener('click', () => {
+    if (!teaching) return;
+    teaching = false;
+    $('lesson-play').textContent = 'Speel alles af';
+  });
   function move(step, focusId) {
     teaching = false;
     state.step = step;
@@ -793,6 +810,8 @@ updatePause();
 level = [0, 1, 2].includes(rawSaved.level) ? rawSaved.level : 0;
 const route = readRoute();
 go(route.index, route.mode, false);
+const terugBij = UitlegHulp.hervat();
+if (terugBij) naarStap(terugBij);
 document.fonts.ready.then(repaint);
 compacteDoorsnede.addEventListener('change', repaint);
 requestAnimationFrame(animate);

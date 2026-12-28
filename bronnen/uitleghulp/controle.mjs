@@ -111,6 +111,10 @@ const stoffen = (naam, bestand, delen, vak = 'scheikunde') => { const hoort = id
 
 /* Technieklabs (#2276, ronde 7). `techWalk`: stappen in WALK in index.html (Overbrengingen, Hydrauliek en ronde 10). `machines`: labs op techniek/machines/app.js,
    met de ID's in `stapIds` naast `steps`; elke stap moet een ID hebben. */
+/* Technieklab met `stapIds` naast de stappen in een los lesbestand: geef de lijst onderdelen; elk onderdeel heeft evenveel IDs als stappen. */
+const techLessen = (naam, map, bestand, delen) => ({ naam, vak: 'techniek', pagina: `techniek/${map}/index.html`,
+  stappen: async () => delen(await laad(`site/techniek/${map}/${bestand}`)).flatMap(d => d.stapIds?.length === (d.steps ?? d.stappen ?? d.les).length ? d.stapIds : [`${naam}: aantal IDs klopt niet`]),
+  hulp: async () => (await laad(`site/techniek/${map}/uitleghulp.js`)).HULP });
 const techWalk = (naam, map) => ({ naam, vak: 'techniek', pagina: `techniek/${map}/index.html`,
   stappen: () => alle(stuk(lees(`site/techniek/${map}/index.html`), 'const WALK=[', '\n];'), /\{id:'([^']+)',t:/g),
   hulp: async () => (await laad(`site/techniek/${map}/uitleghulp.js`)).HULP });
@@ -349,6 +353,12 @@ const LABS = [
   { naam: 'Schematisch samenvatten', vak: 'nederlands', pagina: 'nederlands/schematisch-samenvatten/index.html',
     stappen: () => alle(stuk(lees('site/nederlands/schematisch-samenvatten/schema.js'), 'const DIAS = [', '// einde DIAS'), /\{ id: '([^']+)', kop:/g),
     hulp: async () => (await laad('site/nederlands/schematisch-samenvatten/uitleghulp.js')).HULP },
+  techLessen('Installaties in huis', 'installatietechnieklab', 'lessen.js', m => Object.values(m.modules)),
+  techLessen('Auto: remmen, sturen en veren', 'autotechnieklab', 'lessen.js', m => Object.values(m.lessons)),
+  techLessen('Zonnepanelen, wind en waterstof', 'duurzame-energielab', 'lessen.js', m => Object.values(m.modules)),
+  techLessen('Beton, balken en bruggen', 'bouwtechnieklab', 'lesstof.js', m => Object.values(m.modules)),
+  techLessen('Elektrische auto', 'elektrische-voertuigenlab', 'lessen.js', m => Object.values(m.lessen).flatMap(l => l.voorbeelden)),
+  techLessen('Procestechniek', 'procesindustrielab', 'inhoud.js', m => m.modules),
   { naam: 'Fiets', vak: 'techniek', pagina: 'techniek/fietstechnieklab/index.html',
     stappen: async () => (await laad('site/techniek/fietstechnieklab/proeven.js')).modules.flatMap(m => m.demo.map(d => d[3]?.id ?? `${m.id}: '${d[0]}' heeft geen ID`)),
     hulp: async () => (await laad('site/techniek/fietstechnieklab/uitleghulp.js')).HULP },
