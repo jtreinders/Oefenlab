@@ -2,6 +2,8 @@
    Chemisch rekenen (havo/vwo en hbo/wo) – de app: Vrij proberen, Uitleg, Oefenen
    Rekenwerk en vragen staan in vwo-model.js; tekenen in vwo-schema.js.
    ===================================================================== */
+import '../../gedeeld/uitleghulp.js';
+import {HULP} from './vwo-uitleghulp.js';
 import * as M from './vwo-model.js';
 import * as T from './vwo-schema.js';
 
@@ -163,22 +165,22 @@ function rekenReactie() {
    Uitleg
    ===================================================================== */
 const WALK = [
-  {t: 'De mol', schema: {pad: ['n', 'N'], waarden: {n: '1,00 mol', N: '6,02·10²³'}}, p: 'Atomen en moleculen zijn zo klein dat je ze niet kunt tellen. Daarom tel je in <b>mol</b>. De <b>chemische hoeveelheid n</b> is het aantal deeltjes, uitgedrukt in mol. 1,00 mol is 6,02·10²³ deeltjes: het <b>getal van Avogadro</b> Nₐ. Een mol zegt niets over de massa, alleen over het aantal.'},
-  {t: 'Molaire massa', schema: {pad: ['m', 'n'], waarden: {m: '16,04 g', n: '1,000 mol'}, stof: 'methaan (CH₄)'}, p: 'De <b>molaire massa M</b> is de massa van 1 mol deeltjes, in g mol⁻¹. Je telt de atoommassa’s op. Methaan, CH₄: 12,01 + 4 × 1,008 = 16,04 g mol⁻¹. Het getal is hetzelfde als de molecuulmassa in u.'},
-  {t: 'Van massa naar mol', schema: {pad: ['m', 'n'], waarden: {m: '10,0 g', n: '0,623 mol'}, stof: 'methaan (CH₄)'}, p: 'n = m : M. Hoeveel mol is 10,0 g methaan? n = 10,0 g : 16,04 g mol⁻¹ = 0,623 mol. Andersom: m = n × M. Schrijf steeds de eenheid erbij; dan zie je of je deelt of vermenigvuldigt.'},
-  {t: 'Aantal deeltjes', schema: {pad: ['n', 'N'], waarden: {n: '4,0 mol', N: '2,4·10²⁴'}, stof: 'broom (Br₂)'}, p: 'N = n × Nₐ. In 4,0 mol broom zitten 4,0 × 6,02·10²³ = 2,4·10²⁴ Br₂-moleculen. Elk molecuul heeft twee atomen: 4,8·10²⁴ broomatomen. Let goed op of er naar moleculen of naar atomen wordt gevraagd.'},
-  {t: 'Dichtheid', schema: {pad: ['n', 'm', 'V'], waarden: {n: '2,0 mol', m: '92 g', V: '1,2·10² mL'}, stof: 'ethanol (C₂H₆O)'}, p: 'Bij vloeistoffen en gassen ken je vaak het volume. Met de <b>dichtheid</b> ρ = m : V reken je volume om naar massa. 2,0 mol ethanol: m = 2,0 × 46,07 = 92 g. ρ = 0,80 g mL⁻¹, dus V = 92 : 0,80 = 1,2·10² mL. Zo ontstaat het <b>rekenschema</b>: volume ⇄ massa ⇄ mol ⇄ deeltjes.'},
-  {t: 'Significante cijfers', p: 'Een meetwaarde is zo nauwkeurig als het meetinstrument. Het aantal <b>significante cijfers</b> tel je vanaf het eerste cijfer dat geen 0 is; nullen aan het eind tellen mee. 0,002 30 m heeft er drie. 50,0 mL (maatcilinder) heeft er drie, 50,00 mL (pipet) vier. Een telwaarde, zoals 3 metingen of 2 atomen in een molecuul, telt niet mee.', geen: 'Bij deze stap hoort geen schema.'},
-  {t: 'Afronden en notatie', p: 'Vermenigvuldigen en delen: rond af op het kleinste aantal significante cijfers van de meetwaarden. Optellen en aftrekken: rond af op het kleinste aantal decimalen. Rond alleen het eindantwoord af, niet de tussenantwoorden. Kan het niet zonder twijfel, gebruik dan de <b>wetenschappelijke notatie</b>: 115 mL met twee cijfers is 1,2·10² mL.', geen: 'Bij deze stap hoort geen schema.'},
-  {t: 'Gehaltes', p: 'Het gehalte zegt hoeveel van een stof in een mengsel zit. Massapercentage = m(stof) : m(mengsel) × 100 %. Volumepercentage: hetzelfde met volumes. Bij kleine gehaltes: massa-ppm (× 10⁶) en massa-ppb (× 10⁹). Gebruik voor de stof en het mengsel dezelfde eenheid. 1 mg per kg is 1 ppm.', geen: 'Bij deze stap hoort geen schema.'},
-  {t: 'Molariteit', schema: {pad: ['m', 'n', 'c'], waarden: {m: '23,5 g', n: '0,391 mol', c: '0,783 M'}, stof: 'azijnzuur (C₂H₄O₂) in 500 mL'}, p: 'De <b>molariteit</b> is het aantal mol per liter oplossing: [A] = n : V. Eenheid mol L⁻¹, ook geschreven als M. 23,5 g azijnzuur in 500 mL: n = 23,5 : 60,05 = 0,391 mol; [A] = 0,391 : 0,500 = 0,783 M. Het rekenschema krijgt zo een vierde stap.'},
-  {t: 'Behoud van massa', reactie: {id: 'elektrolyse', gegeven: 'h2o', m: 53.4}, p: 'Bij een reactie gaan geen atomen verloren. De massa van de beginstoffen is dus gelijk aan de massa van de reactieproducten: de <b>wet van behoud van massa</b>. Uit 53,4 g water ontstaat 5,98 g waterstof, dus 53,4 − 5,98 = 47,4 g zuurstof.'},
-  {t: 'Molverhouding', reactie: {id: 'glucose', gegeven: 'glucose', m: 180}, p: 'De coëfficiënten in de reactievergelijking geven de <b>molverhouding</b>. Bij de verbranding van glucose is die 1 : 6 : 6 : 6. Verbrand je 2 mol glucose, dan is 12 mol zuurstof nodig en ontstaan 12 mol CO₂ en 12 mol water. Voor massa’s reken je eerst om naar mol.'},
-  {t: 'Het stappenplan', reactie: {id: 'octaan', gegeven: 'octaan', m: 1000}, p: '1. Geef de kloppende reactievergelijking. 2. Reken de gegeven stof om naar mol. 3. Reken met de molverhouding de gevraagde stof in mol uit. 4. Reken om naar de gevraagde grootheid. 5. Rond af. Voorbeeld: 1,00 kg octaan is 8,75 mol; nodig is 25/2 × 8,75 = 109 mol O₂ = 3,50 kg.'},
-  {t: 'Overmaat en ondermaat', reactie: {id: 'nh3', overmaat: [100000, 50000]}, p: 'Vaak doe je van één stof meer dan nodig. Die stof is in <b>overmaat</b>; een deel blijft over. De andere stof is in <b>ondermaat</b> en bepaalt hoeveel product ontstaat. 100,0 kg N₂ en 50,0 kg H₂: N₂ is 3,57·10³ mol en heeft 1,07·10⁴ mol H₂ nodig. Er is 2,48·10⁴ mol H₂: waterstof is in overmaat.'},
-  {t: 'De ideale gaswet', hbo: true, p: 'Voor een gas geldt pV = nRT, met p in Pa, V in m³, n in mol, T in K en R = 8,314 J mol⁻¹ K⁻¹. Bij 298 K en 1,013·10⁵ Pa neemt 1 mol gas 24,5 L in: het <b>molair volume</b>. De dichtheid van een gas hangt dus sterk af van druk en temperatuur.', geen: 'Bij deze stap hoort geen schema.'},
-  {t: 'Verdunnen', p: 'Bij verdunnen blijft de chemische hoeveelheid van de opgeloste stof gelijk: c₁ × V₁ = c₂ × V₂. 10,0 mL van 2,00 M aanvullen tot 250,0 mL geeft 2,00 × 10,0 : 250,0 = 0,0800 M.', geen: 'Bij deze stap hoort geen schema.'},
-  {t: 'Rendement', reactie: {id: 'kalk', gegeven: 'caco3', m: 100}, p: 'In de praktijk ontstaat minder product dan je uitrekent. Het <b>rendement</b> = werkelijke opbrengst : theoretische opbrengst × 100 %. Uit 100 g CaCO₃ ontstaat theoretisch 56,0 g CaO. Haal je er 50,4 g uit, dan is het rendement 90,0 %.'},
+  {id: 'cv-mol', t: 'De mol', schema: {pad: ['n', 'N'], waarden: {n: '1,00 mol', N: '6,02·10²³'}}, p: 'Atomen en moleculen zijn zo klein dat je ze niet kunt tellen. Daarom tel je in <b>mol</b>. De <b>chemische hoeveelheid n</b> is het aantal deeltjes, uitgedrukt in mol. 1,00 mol is 6,02·10²³ deeltjes: het <b>getal van Avogadro</b> Nₐ. Een mol zegt niets over de massa, alleen over het aantal.'},
+  {id: 'cv-molmassa', t: 'Molaire massa', schema: {pad: ['m', 'n'], waarden: {m: '16,04 g', n: '1,000 mol'}, stof: 'methaan (CH₄)'}, p: 'De <b>molaire massa M</b> is de massa van 1 mol deeltjes, in g mol⁻¹. Je telt de atoommassa’s op. Methaan, CH₄: 12,01 + 4 × 1,008 = 16,04 g mol⁻¹. Het getal is hetzelfde als de molecuulmassa in u.'},
+  {id: 'cv-massa-mol', t: 'Van massa naar mol', schema: {pad: ['m', 'n'], waarden: {m: '10,0 g', n: '0,623 mol'}, stof: 'methaan (CH₄)'}, p: 'n = m : M. Hoeveel mol is 10,0 g methaan? n = 10,0 g : 16,04 g mol⁻¹ = 0,623 mol. Andersom: m = n × M. Schrijf steeds de eenheid erbij; dan zie je of je deelt of vermenigvuldigt.'},
+  {id: 'cv-deeltjes', t: 'Aantal deeltjes', schema: {pad: ['n', 'N'], waarden: {n: '4,0 mol', N: '2,4·10²⁴'}, stof: 'broom (Br₂)'}, p: 'N = n × Nₐ. In 4,0 mol broom zitten 4,0 × 6,02·10²³ = 2,4·10²⁴ Br₂-moleculen. Elk molecuul heeft twee atomen: 4,8·10²⁴ broomatomen. Let goed op of er naar moleculen of naar atomen wordt gevraagd.'},
+  {id: 'cv-dichtheid', t: 'Dichtheid', schema: {pad: ['n', 'm', 'V'], waarden: {n: '2,0 mol', m: '92 g', V: '1,2·10² mL'}, stof: 'ethanol (C₂H₆O)'}, p: 'Bij vloeistoffen en gassen ken je vaak het volume. Met de <b>dichtheid</b> ρ = m : V reken je volume om naar massa. 2,0 mol ethanol: m = 2,0 × 46,07 = 92 g. ρ = 0,80 g mL⁻¹, dus V = 92 : 0,80 = 1,2·10² mL. Zo ontstaat het <b>rekenschema</b>: volume ⇄ massa ⇄ mol ⇄ deeltjes.'},
+  {id: 'cv-significant', t: 'Significante cijfers', p: 'Een meetwaarde is zo nauwkeurig als het meetinstrument. Het aantal <b>significante cijfers</b> tel je vanaf het eerste cijfer dat geen 0 is; nullen aan het eind tellen mee. 0,002 30 m heeft er drie. 50,0 mL (maatcilinder) heeft er drie, 50,00 mL (pipet) vier. Een telwaarde, zoals 3 metingen of 2 atomen in een molecuul, telt niet mee.', geen: 'Bij deze stap hoort geen schema.'},
+  {id: 'cv-afronden', t: 'Afronden en notatie', p: 'Vermenigvuldigen en delen: rond af op het kleinste aantal significante cijfers van de meetwaarden. Optellen en aftrekken: rond af op het kleinste aantal decimalen. Rond alleen het eindantwoord af, niet de tussenantwoorden. Kan het niet zonder twijfel, gebruik dan de <b>wetenschappelijke notatie</b>: 115 mL met twee cijfers is 1,2·10² mL.', geen: 'Bij deze stap hoort geen schema.'},
+  {id: 'cv-gehaltes', t: 'Gehaltes', p: 'Het gehalte zegt hoeveel van een stof in een mengsel zit. Massapercentage = m(stof) : m(mengsel) × 100 %. Volumepercentage: hetzelfde met volumes. Bij kleine gehaltes: massa-ppm (× 10⁶) en massa-ppb (× 10⁹). Gebruik voor de stof en het mengsel dezelfde eenheid. 1 mg per kg is 1 ppm.', geen: 'Bij deze stap hoort geen schema.'},
+  {id: 'cv-molariteit', t: 'Molariteit', schema: {pad: ['m', 'n', 'c'], waarden: {m: '23,5 g', n: '0,391 mol', c: '0,783 M'}, stof: 'azijnzuur (C₂H₄O₂) in 500 mL'}, p: 'De <b>molariteit</b> is het aantal mol per liter oplossing: [A] = n : V. Eenheid mol L⁻¹, ook geschreven als M. 23,5 g azijnzuur in 500 mL: n = 23,5 : 60,05 = 0,391 mol; [A] = 0,391 : 0,500 = 0,783 M. Het rekenschema krijgt zo een vierde stap.'},
+  {id: 'cv-behoud', t: 'Behoud van massa', reactie: {id: 'elektrolyse', gegeven: 'h2o', m: 53.4}, p: 'Bij een reactie gaan geen atomen verloren. De massa van de beginstoffen is dus gelijk aan de massa van de reactieproducten: de <b>wet van behoud van massa</b>. Uit 53,4 g water ontstaat 5,98 g waterstof, dus 53,4 − 5,98 = 47,4 g zuurstof.'},
+  {id: 'cv-molverhouding', t: 'Molverhouding', reactie: {id: 'glucose', gegeven: 'glucose', m: 180}, p: 'De coëfficiënten in de reactievergelijking geven de <b>molverhouding</b>. Bij de verbranding van glucose is die 1 : 6 : 6 : 6. Verbrand je 2 mol glucose, dan is 12 mol zuurstof nodig en ontstaan 12 mol CO₂ en 12 mol water. Voor massa’s reken je eerst om naar mol.'},
+  {id: 'cv-stappenplan', t: 'Het stappenplan', reactie: {id: 'octaan', gegeven: 'octaan', m: 1000}, p: '1. Geef de kloppende reactievergelijking. 2. Reken de gegeven stof om naar mol. 3. Reken met de molverhouding de gevraagde stof in mol uit. 4. Reken om naar de gevraagde grootheid. 5. Rond af. Voorbeeld: 1,00 kg octaan is 8,75 mol; nodig is 25/2 × 8,75 = 109 mol O₂ = 3,50 kg.'},
+  {id: 'cv-overmaat', t: 'Overmaat en ondermaat', reactie: {id: 'nh3', overmaat: [100000, 50000]}, p: 'Vaak doe je van één stof meer dan nodig. Die stof is in <b>overmaat</b>; een deel blijft over. De andere stof is in <b>ondermaat</b> en bepaalt hoeveel product ontstaat. 100,0 kg N₂ en 50,0 kg H₂: N₂ is 3,57·10³ mol en heeft 1,07·10⁴ mol H₂ nodig. Er is 2,48·10⁴ mol H₂: waterstof is in overmaat.'},
+  {id: 'cv-gaswet', t: 'De ideale gaswet', hbo: true, p: 'Voor een gas geldt pV = nRT, met p in Pa, V in m³, n in mol, T in K en R = 8,314 J mol⁻¹ K⁻¹. Bij 298 K en 1,013·10⁵ Pa neemt 1 mol gas 24,5 L in: het <b>molair volume</b>. De dichtheid van een gas hangt dus sterk af van druk en temperatuur.', geen: 'Bij deze stap hoort geen schema.'},
+  {id: 'cv-verdunnen', t: 'Verdunnen', p: 'Bij verdunnen blijft de chemische hoeveelheid van de opgeloste stof gelijk: c₁ × V₁ = c₂ × V₂. 10,0 mL van 2,00 M aanvullen tot 250,0 mL geeft 2,00 × 10,0 : 250,0 = 0,0800 M.', geen: 'Bij deze stap hoort geen schema.'},
+  {id: 'cv-rendement', t: 'Rendement', reactie: {id: 'kalk', gegeven: 'caco3', m: 100}, p: 'In de praktijk ontstaat minder product dan je uitrekent. Het <b>rendement</b> = werkelijke opbrengst : theoretische opbrengst × 100 %. Uit 100 g CaCO₃ ontstaat theoretisch 56,0 g CaO. Haal je er 50,4 g uit, dan is het rendement 90,0 %.'},
 ];
 const walk = () => WALK.filter(x => !x.hbo || NIV === 'hbo');
 let W = 0;
@@ -197,6 +199,7 @@ function renderUitleg() {
   $('#left').innerHTML = `<section class="card walk"><h2>Stap voor stap</h2>
     <div class="wprog">Stap ${W + 1} van ${L.length}<span class="wdots">${L.map((x, i) => `<button type="button" aria-label="Stap ${i + 1}: ${esc(x.t)}" class="${i < W ? 'done' : ''} ${i === W ? 'on' : ''}" data-w="${i}"></button>`).join('')}</span></div>
     <div class="wstep" aria-live="polite"><h3>${W + 1}. ${w.t}</h3><p>${w.p}</p></div>
+    ${UitlegHulp.html(w.id, HULP, {titel: w.t, laatste: W === L.length - 1})}
     <div class="actions"><button type="button" class="btn sec" id="wvor" ${W === 0 ? 'disabled' : ''}>← Vorige</button><button type="button" class="btn" id="wvol" ${W === L.length - 1 ? 'disabled' : ''}>Volgende →</button></div></section>
   <section class="card uitleg"><h2>Het rekenschema</h2>
     <ul><li>volume → massa: × ρ; massa → mol: : M; mol → deeltjes: × Nₐ</li><li>mol → molariteit: : V(oplossing)</li><li>terug: de omgekeerde bewerking</li></ul>
@@ -204,6 +207,7 @@ function renderUitleg() {
   $('#wvor').onclick = () => { gaStap(W - 1); renderUitleg(); };
   $('#wvol').onclick = () => { gaStap(W + 1); renderUitleg(); };
   $('#left').querySelectorAll('[data-w]').forEach(b => b.onclick = () => { gaStap(+b.dataset.w); renderUitleg(); });
+  UitlegHulp.koppel({gaNaar: id => { const i = walk().findIndex(x => x.id === id); if (i >= 0) { gaStap(i); renderUitleg(); } }});
 }
 document.addEventListener('keydown', e => {
   if (TAB !== 'uitleg' || e.target.closest('input,select,textarea')) return;
@@ -457,6 +461,7 @@ function renderResultaat() {
 }
 
 /* ---------- start ---------- */
+{ const id = UitlegHulp.hervat(), w = WALK.find(x => x.id === id); if (w) { if (w.hbo) NIV = 'hbo'; W = walk().indexOf(w); TAB = 'uitleg'; } }   // terug van een ander lab: verder bij dezelfde stap
 zetNiveau(NIV);
 if (TAB === 'oefen' && zoek.get('onderdeel') && LEVELS.some(l => l.id === +zoek.get('onderdeel'))) { TAB = 'oefen'; zetTab('oefen'); startRonde(+zoek.get('onderdeel')); }
 else zetTab(TAB);

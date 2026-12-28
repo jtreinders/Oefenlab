@@ -2,6 +2,8 @@
    Reactiesnelheid havo/vwo en hbo/wo – de app
    Rekenwerk in vwo-model.js; het vat bouwt voort op Box uit gedeeld/deeltjes.js.
    ===================================================================== */
+import '../../gedeeld/uitleghulp.js';
+import {HULP} from './vwo-uitleghulp.js';
 import {Box, tekenStandaard} from '../../gedeeld/deeltjes.js';
 import * as M from './vwo-model.js';
 
@@ -194,18 +196,18 @@ function redenen(oud) {
    Uitleg
    ===================================================================== */
 const WALK = [
-  {t: 'Wat is reactiesnelheid?', p: 'De <b>reactiesnelheid</b> zegt hoeveel mol stof per liter per seconde reageert of ontstaat. De eenheid is <b>mol L⁻¹ s⁻¹</b>. Kijk naar de grafiek: [I₂] daalt en [HI] stijgt.'},
-  {t: 'Gemiddelde snelheid', p: 'De <b>gemiddelde reactiesnelheid</b> tussen twee tijdstippen is s = Δ[stof] / Δt. Voor een beginstof neem je de afname: s = −Δ[I₂] / Δt. Onder het vat zie je de gemiddelde snelheid van de laatste 10 seconden.'},
-  {t: 'De snelheid neemt af', p: 'In het begin daalt [I₂] snel, daarna steeds langzamer. De beginstoffen raken op: er zijn <b>minder botsingen</b> per seconde. Hoe steiler de grafiek, hoe groter de snelheid. Op één moment lees je de snelheid af met een <b>raaklijn</b>.'},
-  {t: 'Botsende deeltjes', p: 'Deeltjes reageren alleen als ze <b>botsen</b>. Niet elke botsing geeft een reactie. Alleen een botsing met genoeg energie is een <b>effectieve botsing</b>: dan zie je een geel kringetje. Kijk onder het vat: veel botsingen, weinig effectief.'},
-  {t: 'Activeringsenergie', gm: 'energie', p: 'De energie die minstens nodig is, heet de <b>activeringsenergie Eₐ</b>. De grafiek laat zien hoeveel botsingen elke energie hebben. Alleen het gekleurde deel rechts van Eₐ is effectief.'},
-  {t: 'Concentratie hoger', o: {h2: 40, i2: 40}, p: 'Meer deeltjes per liter: <b>meer botsingen per seconde</b>, dus ook meer effectieve botsingen. De reactie gaat sneller. De stippellijn is de vorige meting.'},
-  {t: 'Temperatuur hoger', o: {T: 425}, gm: 'energie', p: 'Bij een hogere temperatuur bewegen de deeltjes sneller. Er zijn meer botsingen, en de energieverdeling schuift naar rechts: een <b>groter deel</b> van de botsingen heeft genoeg energie. Dat tweede effect is het grootst.'},
-  {t: 'Een katalysator', o: {kat: true}, gm: 'energie', p: 'Een katalysator zorgt voor een andere route met een <b>lagere Eₐ</b>. De lijn van Eₐ schuift naar links, dus meer botsingen zijn effectief. De katalysator raakt niet op.'},
-  {t: 'Verdelingsgraad', p: 'Bij een reactie met een vaste stof (zink in zoutzuur) kunnen alleen deeltjes aan het <b>oppervlak</b> botsen. Poeder heeft een veel groter oppervlak dan een korrel: meer botsingen per seconde, dus sneller.'},
-  {t: 'Snelheidsvergelijking', hbo: true, p: 'Voor deze reactie geldt <b>s = k · [H₂] · [I₂]</b>. De machten (hier 1 en 1) heten de <b>orde</b>; je bepaalt ze met proeven, niet uit de reactievergelijking. Verdubbel je [H₂], dan verdubbelt s. Totaal is dit een tweede-ordereactie.'},
-  {t: 'Halfwaardetijd', hbo: true, p: 'Bij een eerste-ordereactie (s = k[A]) daalt [A] exponentieel: [A] = [A]₀ · e^(−kt). De <b>halfwaardetijd</b> t½ = ln 2 / k hangt dan niet van de beginconcentratie af.'},
-  {t: 'Arrhenius', hbo: true, o: {T: 400}, gm: 'energie', p: 'De snelheidsconstante hangt af van de temperatuur: <b>k = A · e^(−Eₐ/RT)</b>. Dus ln(k₂/k₁) = −Eₐ/R · (1/T₂ − 1/T₁). De factor e^(−Eₐ/RT) hoort bij het gekleurde deel van de energieverdeling.'},
+  {id: 'rh-wat', t: 'Wat is reactiesnelheid?', p: 'De <b>reactiesnelheid</b> zegt hoeveel mol stof per liter per seconde reageert of ontstaat. De eenheid is <b>mol L⁻¹ s⁻¹</b>. Kijk naar de grafiek: [I₂] daalt en [HI] stijgt.'},
+  {id: 'rh-gemiddeld', t: 'Gemiddelde snelheid', p: 'De <b>gemiddelde reactiesnelheid</b> tussen twee tijdstippen is s = Δ[stof] / Δt. Voor een beginstof neem je de afname: s = −Δ[I₂] / Δt. Onder het vat zie je de gemiddelde snelheid van de laatste 10 seconden.'},
+  {id: 'rh-neemt-af', t: 'De snelheid neemt af', p: 'In het begin daalt [I₂] snel, daarna steeds langzamer. De beginstoffen raken op: er zijn <b>minder botsingen</b> per seconde. Hoe steiler de grafiek, hoe groter de snelheid. Op één moment lees je de snelheid af met een <b>raaklijn</b>.'},
+  {id: 'rh-botsen', t: 'Botsende deeltjes', p: 'Deeltjes reageren alleen als ze <b>botsen</b>. Niet elke botsing geeft een reactie. Alleen een botsing met genoeg energie is een <b>effectieve botsing</b>: dan zie je een geel kringetje. Kijk onder het vat: veel botsingen, weinig effectief.'},
+  {id: 'rh-ea', t: 'Activeringsenergie', gm: 'energie', p: 'De energie die minstens nodig is, heet de <b>activeringsenergie Eₐ</b>. De grafiek laat zien hoeveel botsingen elke energie hebben. Alleen het gekleurde deel rechts van Eₐ is effectief.'},
+  {id: 'rh-conc', t: 'Concentratie hoger', o: {h2: 40, i2: 40}, p: 'Meer deeltjes per liter: <b>meer botsingen per seconde</b>, dus ook meer effectieve botsingen. De reactie gaat sneller. De stippellijn is de vorige meting.'},
+  {id: 'rh-temp', t: 'Temperatuur hoger', o: {T: 425}, gm: 'energie', p: 'Bij een hogere temperatuur bewegen de deeltjes sneller. Er zijn meer botsingen, en de energieverdeling schuift naar rechts: een <b>groter deel</b> van de botsingen heeft genoeg energie. Dat tweede effect is het grootst.'},
+  {id: 'rh-kat', t: 'Een katalysator', o: {kat: true}, gm: 'energie', p: 'Een katalysator zorgt voor een andere route met een <b>lagere Eₐ</b>. De lijn van Eₐ schuift naar links, dus meer botsingen zijn effectief. De katalysator raakt niet op.'},
+  {id: 'rh-verdeling', t: 'Verdelingsgraad', p: 'Bij een reactie met een vaste stof (zink in zoutzuur) kunnen alleen deeltjes aan het <b>oppervlak</b> botsen. Poeder heeft een veel groter oppervlak dan een korrel: meer botsingen per seconde, dus sneller.'},
+  {id: 'rh-orde', t: 'Snelheidsvergelijking', hbo: true, p: 'Voor deze reactie geldt <b>s = k · [H₂] · [I₂]</b>. De machten (hier 1 en 1) heten de <b>orde</b>; je bepaalt ze met proeven, niet uit de reactievergelijking. Verdubbel je [H₂], dan verdubbelt s. Totaal is dit een tweede-ordereactie.'},
+  {id: 'rh-half', t: 'Halfwaardetijd', hbo: true, p: 'Bij een eerste-ordereactie (s = k[A]) daalt [A] exponentieel: [A] = [A]₀ · e^(−kt). De <b>halfwaardetijd</b> t½ = ln 2 / k hangt dan niet van de beginconcentratie af.'},
+  {id: 'rh-arrhenius', t: 'Arrhenius', hbo: true, o: {T: 400}, gm: 'energie', p: 'De snelheidsconstante hangt af van de temperatuur: <b>k = A · e^(−Eₐ/RT)</b>. Dus ln(k₂/k₁) = −Eₐ/R · (1/T₂ − 1/T₁). De factor e^(−Eₐ/RT) hoort bij het gekleurde deel van de energieverdeling.'},
 ];
 const walk = () => WALK.filter(x => !x.hbo || NIV === 'hbo');
 let W = 0, speelInt = null;
@@ -224,6 +226,7 @@ function renderUitleg() {
   $('#left').innerHTML = `<section class="card walk"><h2>Stap voor stap</h2>
     <div class="wprog">Stap ${W + 1} van ${L.length}<span class="wdots">${L.map((x, i) => `<button type="button" aria-label="Stap ${i + 1}: ${esc(x.t)}" class="${i < W ? 'done' : ''} ${i === W ? 'on' : ''}" data-w="${i}"></button>`).join('')}</span></div>
     <div class="wstep" aria-live="polite"><h3>${W + 1}. ${w.t}</h3><p>${w.p}</p></div>
+    ${UitlegHulp.html(w.id, HULP, {titel: w.t, laatste: W === L.length - 1})}
     <div class="actions"><button type="button" class="btn sec" id="wvor" ${W === 0 ? 'disabled' : ''}>← Vorige</button><button type="button" class="btn" id="wvol" ${W === L.length - 1 ? 'disabled' : ''}>Volgende →</button><button type="button" class="btn sec" id="wspeel">${speelInt ? '■ Stoppen' : '▶ Speel alles af'}</button></div></section>
   <section class="card uitleg"><h2>Vijf factoren</h2>
     <table><thead><tr><th>Factor</th><th>Wat doet het?</th></tr></thead><tbody>
@@ -238,12 +241,14 @@ function renderUitleg() {
   $('#wvor').onclick = () => { stopSpeel(); gaStap(W - 1); renderUitleg(); };
   $('#wvol').onclick = () => { stopSpeel(); gaStap(W + 1); renderUitleg(); };
   $('#left').querySelectorAll('[data-w]').forEach(b => b.onclick = () => { stopSpeel(); gaStap(+b.dataset.w); renderUitleg(); });
+  UitlegHulp.koppel({gaNaar: id => { const i = walk().findIndex(x => x.id === id); if (i >= 0) { stopSpeel(); gaStap(i); renderUitleg(); } }});
   $('#wspeel').onclick = () => {
     if (speelInt) { stopSpeel(); renderUitleg(); return; }
     gaStap(0); speelInt = setInterval(() => { if (vat.paused || TAB !== 'uitleg') return; if (W < walk().length - 1) { gaStap(W + 1); renderUitleg(); } else { stopSpeel(); renderUitleg(); } }, 12000);
     renderUitleg();
   };
 }
+document.addEventListener('click', e => { if (speelInt && e.target.closest('.uh-knop')) { stopSpeel(); const k = $('#wspeel'); if (k) k.textContent = '▶ Speel alles af'; } });   // wie hulp opent, krijgt niet vanzelf de volgende stap
 document.addEventListener('keydown', e => {
   if (TAB !== 'uitleg' || e.target.closest('input,select,textarea')) return;
   if (e.key === 'ArrowRight' && W < walk().length - 1) $('#wvol').click(); if (e.key === 'ArrowLeft' && W > 0) $('#wvor').click();
@@ -418,5 +423,6 @@ function renderResultaat() {
 /* ---------- start ---------- */
 legenda();
 start({}, {bewaarVorige: false});
+{ const id = UitlegHulp.hervat(), w = WALK.find(x => x.id === id); if (w) { if (w.hbo) NIV = 'hbo'; W = walk().indexOf(w); TAB = 'uitleg'; } }   // terug van een ander lab: verder bij dezelfde stap
 zetNiveau(NIV);
 zetTab(TAB);
