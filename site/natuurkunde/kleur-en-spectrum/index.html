@@ -1,0 +1,112 @@
+<!DOCTYPE html>
+<html lang="nl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Kleur en spectrum | Oefenlab</title>
+<link rel="canonical" href="https://jtreinders.nl/natuurkunde/kleur-en-spectrum/index.html">
+<meta name="description" content="Meng rood, groen en blauw licht, schijn door filters, druk inkt over elkaar en ontdek infrarood, ultraviolet en andere straling die je niet ziet.">
+<link rel="stylesheet" href="../../gedeeld/oefenlab.css">
+<link rel="stylesheet" href="../../gedeeld/lab.css">
+<link rel="stylesheet" href="../../gedeeld/stappenlab.css">
+<link rel="icon" href="data:,">
+<script src="../../gedeeld/vraag-in-beeld.js"></script>
+<script src="../../gedeeld/onderwijsvisie.js" defer></script>
+</head>
+<body data-vak="natuurkunde">
+<div class="wrap">
+  <header class="top">
+    <div style="min-width:0"><h1 class="logo">Kleur en spectrum <small>licht mengen, filteren en ontleden</small></h1><oefenlab-visie></oefenlab-visie></div>
+    <span class="score" id="score" aria-live="polite"></span>
+    <div class="nivwrap"><span>niveau</span><div class="seg" id="niv" role="group" aria-label="Niveau"></div></div>
+    <nav class="tabs" role="tablist" aria-label="Werkvorm">
+      <button type="button" role="tab" data-tab="vrij" aria-selected="true">Vrij proberen</button>
+      <button type="button" role="tab" data-tab="uitleg" aria-selected="false">Uitleg</button>
+      <button type="button" role="tab" data-tab="oefen" aria-selected="false">Oefenen</button>
+    </nav>
+    <a class="leren-link" href="../../leren/index.html?lab=kleur-en-spectrum">Zo leer je dit</a>
+  </header>
+
+  <div class="layout">
+    <main class="left" id="left"></main>
+    <aside class="viewer-card" aria-label="Beeld">
+      <div class="stage" id="stage"><svg id="beeld" viewBox="0 0 480 330" role="img" aria-label="Rood, groen en blauw licht overlappen op een donkere muur"></svg></div>
+      <div class="vbar"><button type="button" class="chipbtn" id="pauze" aria-pressed="false">Pauzeren</button></div>
+      <div class="legend plegend" id="legenda"></div>
+      <div class="caption" id="caption" aria-live="polite"></div>
+    </aside>
+  </div>
+
+  <details class="card docent uitklap">
+    <summary>Voor de docent: model en bronnen</summary>
+    <p><b>Leerstof.</b> Natuurkunde en NaSk1. Bij vmbo: spectrum, licht mengen, kleur van voorwerpen, filters, inkt en de soorten straling met hun toepassing. Bij havo/vwo ook rekenen met c = f · λ. Kijk in je eigen programma welke onderdelen je nodig hebt.</p>
+    <p><b>Model.</b> Licht bestaat hier uit drie hoofdkleuren: rood, groen en blauw. Voorwerpen, filters en inkt laten elke hoofdkleur helemaal door of helemaal niet. Echte filters, verf en inkt zijn minder zuiver. Daarom geven drie inkten in het echt donkerbruin of donkergrijs in plaats van zwart.</p>
+    <p><b>Spectra.</b> Zon en gloeilamp zijn berekend met de formule van Planck, bij 5800 K en 2700 K. De led, de natriumlamp en de laser zijn een schets van de vorm. De kleuren van het spectrum zijn een benadering: een beeldscherm kan zuivere spectrumkleuren niet tonen.</p>
+    <p><b>Grenzen.</b> De grenzen tussen de soorten straling zijn afspraken en verschillen per bron. Röntgen- en gammastraling overlappen: gammastraling komt uit een atoomkern. De golf onder de balk is niet op schaal.</p>
+    <p><b>Nakijken.</b> Antwoorden mogen 2 % afwijken. Afgeronde antwoorden vanaf twee cijfers zijn ook goed.</p>
+  </details>
+</div>
+
+
+
+<!-- over-dit-onderdeel: gemaakt door tools/over_onderdeel.py -->
+<details class="over-onderdeel" style="max-width:68ch;margin:32px auto 16px;padding:0 16px;font-size:15px;line-height:1.5;color:#4a5568">
+<summary style="cursor:pointer;padding:12px 0">Over dit onderdeel</summary>
+<p>Kleur en spectrum: licht mengen met rood, groen en blauw, kleur van voorwerpen, kleurfilter, inkt cyaan magenta geel, beeldscherm en pixel, spectrum van zon, gloeilamp en led, elektromagnetisch spectrum, infrarood, ultraviolet, röntgenstraling, gammastraling, microgolven, radiogolven, golflengte en frequentie. Vmbo en klas 3 havo en vwo.</p>
+<p>Natuurkunde · Licht · beide</p>
+<p>Wat je hier leert:</p>
+<ul><li>Je kunt voorspellen welke kleur je ziet als je rood, groen en blauw licht mengt.</li><li>Je kunt uitleggen welke kleur een voorwerp heeft in wit en in gekleurd licht.</li><li>Je kunt voorspellen welk licht door een kleurfilter komt.</li><li>Je kunt uitleggen welke kleur ontstaat als je inkt mengt.</li><li>Je kunt een lichtbron herkennen aan het spectrum.</li><li>Je kunt de soorten elektromagnetische straling ordenen en herkennen.</li><li>Je kunt rekenen met golflengte, frequentie en lichtsnelheid.</li></ul>
+<p>Wat je ziet:</p>
+<ul><li>Rood, groen en blauw licht dat overlapt tot geel, magenta, cyaan en wit</li><li>Een rode tomaat die alleen rood licht terugkaatst</li><li>Een kleurfilter dat een deel van wit licht tegenhoudt</li><li>Het spectrum van de zon, een gloeilamp en een led</li><li>Een balk met alle soorten straling van gamma tot radio</li></ul>
+<p>Verwante onderdelen:</p>
+<ul><li><a href="../../natuurkunde/reflections.html">Reflections</a></li><li><a href="../../natuurkunde/reflections-kleur.html">Reflections Kleur</a></li><li><a href="../../natuurkunde/lenzenlab/index.html">Lenzen</a></li><li><a href="../../natuurkunde/licht-en-schaduw/index.html">Licht en schaduw</a></li><li><a href="../../natuurkunde/breking/index.html">Breking</a></li></ul>
+</details>
+<!-- /over-dit-onderdeel -->
+<script type="module">
+import * as K from './kern.js';
+import {startLab} from '../../gedeeld/stappenlab.js';
+import {teken} from './beeld.js';
+import {WALK} from './uitleg.js';
+import {HULP} from './uitleghulp.js';
+const {komma: k, RGB} = K, schuif = (k, label, min, max, step, toon) => ({soort: 'schuif', k, label, min, max, step, toon}), knoppen = (k, label, opties) => ({soort: 'knoppen', k, label, opties});
+const pc = x => `${x} %`, zelf = L => L.map(s => [s, s]), LICHT = zelf(['wit', 'rood', 'groen', 'blauw', 'geel']), VOL = zelf(['rood', 'groen', 'blauw', 'geel', 'cyaan', 'magenta']);
+const DING = {tomaat: 'rood', blad: 'groen', bal: 'blauw', citroen: 'geel', witte: 'wit'}, drie = V => [V.r / 100, V.g / 100, V.b / 100], RGBS = () => [schuif('r', 'Rood', 0, 100, 5, pc), schuif('g', 'Groen', 0, 100, 5, pc), schuif('b', 'Blauw', 0, 100, 5, pc)];
+const noem = c => { const m = Math.max(...c); if (m < .06) return 'zwart'; const n = K.naam(c.map(q => q / m > .66 ? 1 : 0)), puur = c.every(q => q / m > .95 || q / m < .05); return n === 'wit' ? (puur ? (m > .9 ? 'wit' : 'grijs') : 'bijna wit') : puur ? (m > .6 ? n : `donker ${n}`) : `een tint die op ${n} lijkt`; };
+startLab({
+  app: 'kleur-en-spectrum', niveau: 'vmbo', kern: K, walk: WALK, hulp: HULP, teken,
+  vrij: {
+    begin: {scene: 'mengen', r: 100, g: 100, b: 100, ding: 'tomaat', licht: 'wit', flicht: 'wit', f1: 'geel', f2: 'geen', inkt: 'geel en cyaan', lamp: 'zon', e: -6.3},
+    scenes: [
+      {id: 'mengen', n: 'Licht mengen', t: 'Zet eerst blauw op nul. Welke kleur zie je in het midden? Maak daarna zelf een kleur.'},
+      {id: 'scherm', n: 'Het beeldscherm', t: 'Maak oranje. Welke lampjes heb je nodig?'},
+      {id: 'voorwerp', n: 'Kleur van een voorwerp', t: 'Welk licht maakt de tomaat zwart?'},
+      {id: 'filter', n: 'Kleurfilters', t: 'Zoek twee filters die samen al het licht tegenhouden.'},
+      {id: 'inkt', n: 'Inkt mengen', t: 'Welke twee inkten geven samen rood?'},
+      {id: 'lampen', n: 'Spectrum van een lamp', t: 'Welke lamp heeft de meeste kleuren? Welke de minste?'},
+      {id: 'em', n: 'Alle straling', t: 'Schuif van gamma tot radio. Hoe klein is het stukje dat je kunt zien?'}
+    ],
+    bediening: (V, nv, s) => ({
+      mengen: RGBS(), scherm: RGBS(),
+      voorwerp: [knoppen('ding', 'Voorwerp', [['tomaat', 'tomaat'], ['blad', 'blad'], ['bal', 'blauwe bal'], ['citroen', 'citroen'], ['witte', 'witte bal']]), knoppen('licht', 'Licht dat erop valt', LICHT)],
+      filter: [knoppen('flicht', 'Licht uit de lamp', LICHT), knoppen('f1', 'Eerste filter', VOL), knoppen('f2', 'Tweede filter', [['geen', 'geen'], ...VOL])],
+      inkt: [knoppen('inkt', 'Inkt op het papier', zelf(['cyaan', 'magenta', 'geel', 'geel en cyaan', 'geel en magenta', 'cyaan en magenta', 'alle drie']))],
+      lampen: [knoppen('lamp', 'Lichtbron', Object.entries(K.LAMP).map(([id, q]) => [id, q.naam]))],
+      em: [schuif('e', 'Golflengte', -12.5, 3.5, .05, x => K.lengte(10 ** x))]
+    })[s.id],
+    toestand: (V, nv, s) => {
+      const hv = nv === 'hv', c = drie(V);
+      if (s.id === 'mengen') return {beeld: {scene: 'mengen', c}, titel: `In het midden: ${noem(c)}`, tekst: 'Elke lamp doet er licht bij.', uit: 'Bij lampen tel je licht op. Hoe meer lampen, hoe lichter de vlek. Met rood, groen en blauw maak je bijna elke kleur.'};
+      if (s.id === 'scherm') return {beeld: {scene: 'scherm', c}, titel: `Je ziet: ${noem(c)}`, tekst: 'Je oog neemt de drie lampjes samen.', uit: 'Een pixel van een telefoon is kleiner dan een tiende millimeter. Oranje maak je met veel rood, minder groen en geen blauw.'};
+      if (s.id === 'voorwerp') { const w = V.ding === 'witte', stof = RGB[DING[V.ding]], uit = K.door(RGB[V.licht], stof), z = K.naam(uit); return {beeld: {scene: 'voorwerp', licht: RGB[V.licht], stof, vorm: w ? 'bal' : V.ding}, titel: `Je ziet ${z}`, tekst: z === 'zwart' ? 'Er kaatst geen licht terug.' : `Er kaatst ${K.delen(uit)} terug.`, uit: `Dit voorwerp kan ${K.delen(stof)} terugkaatsen. In het licht zit ${K.delen(RGB[V.licht])}. Je ziet alleen wat in allebei voorkomt.`}; }
+      if (s.id === 'filter') { const f2 = V.f2 === 'geen' ? null : RGB[V.f2], a = K.door(RGB[V.flicht], RGB[V.f1]), uit = f2 ? K.door(a, f2) : a, z = K.naam(uit); return {beeld: {scene: 'filter', licht: RGB[V.flicht], f: RGB[V.f1], ...(f2 ? {f2} : {})}, titel: z === 'zwart' ? 'Het scherm blijft donker' : `Het scherm is ${z}`, tekst: z === 'zwart' ? 'Al het licht is tegengehouden.' : `Er komt ${K.delen(uit)} door.`, uit: `Een ${V.f1} filter laat ${K.delen(RGB[V.f1])} door.${f2 ? ` Een ${V.f2} filter laat ${K.delen(f2)} door.` : ''} Een filter maakt nooit nieuwe kleuren.`}; }
+      if (s.id === 'inkt') { const aan = ['cyaan', 'magenta', 'geel'].map(q => V.inkt === 'alle drie' || V.inkt.includes(q) ? 1 : 0), z = K.naam(aan.map(q => 1 - q)); return {beeld: {scene: 'inkt', aan}, titel: `Je ziet ${z}`, tekst: `Opgenomen: ${K.delen(aan)}.`, uit: 'Elke inkt haalt één hoofdkleur uit het witte licht. Hoe meer inkt, hoe donkerder. Bij lampen is het precies andersom.'}; }
+      if (s.id === 'lampen') return {beeld: {scene: 'lampen', lamp: V.lamp}, titel: K.LAMP[V.lamp].naam.replace(/^./, q => q.toUpperCase()), tekst: K.LAMP[V.lamp].zin.replace(/^./, q => q.toUpperCase()) + '.', uit: 'Links in de grafiek zijn de golven kort, rechts lang. Alles rechts van 780 nm is infrarood. Dat zie je niet, maar je voelt het als warmte.'};
+      const lam = 10 ** V.e, q = K.soort(lam); return {beeld: {scene: 'em', lam, getallen: hv}, rijen: [['golflengte', K.lengte(lam)], ...(hv ? [['frequentie', `${K.macht(K.freq(lam))} Hz`]] : [])], titel: q.naam.replace(/^./, x => x.toUpperCase()), tekst: `Voorbeeld: ${q.app}.`, uit: `${hv ? 'f = c/λ. Tien keer zo lange golven geven een tien keer zo kleine frequentie. ' : ''}Hoe korter de golven, hoe meer energie per lichtdeeltje. De grenzen tussen de soorten zijn afspraken.`};
+    }
+  },
+  start: () => ({beeld: {scene: 'mengen', c: [1, 1, 1]}, titel: 'Drie lampen op een donkere muur', tekst: 'Waar twee lampen overlappen, zie je een nieuwe kleur.'})
+});
+</script>
+<script src="../../terug.js" defer></script>
+</body>
+</html>
