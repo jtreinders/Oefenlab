@@ -5,6 +5,7 @@
 import {Box, tekenStandaard} from '../../gedeeld/deeltjes.js';
 import * as M from './model.js';
 import '../../gedeeld/uitleghulp.js';
+import '../../gedeeld/niveau.js';
 import {HULP} from './uitleghulp.js';
 
 /* ---------- hulpjes ---------- */
@@ -224,7 +225,8 @@ class Lab {
 
 /* ---------- beeld: toestand, legenda, grafiek, Q en K ---------- */
 const lab = new Lab($('#vat'));
-let NIV = new URLSearchParams(location.search).get('niveau') === 'hbo' ? 'hbo' : lees('instellingen', {}).niveau === 'hbo' ? 'hbo' : 'havo';
+const NIVEAUS = [{id: 'havo', naam: 'havo/vwo'}, {id: 'hbo', naam: 'hbo/wo', extra: 'het verband tussen Q, K en ΔG, en de regel van Van ’t Hoff'}];
+let NIV = Niveau.start(NIVEAUS, lees('instellingen', {}).niveau);
 
 function toestand() {
   const r = lab.r, T = r.T ? `T = ${Math.round(lab.T - 273.15)} °C · ` : '';
@@ -323,10 +325,11 @@ const bij = {
 function zetNiveau(n) {
   NIV = n; bewaar('instellingen', {...lees('instellingen', {}), niveau: n});
   document.querySelectorAll('#niv button').forEach(b => b.setAttribute('aria-pressed', String(b.dataset.n === n)));
+  Niveau.regel(NIVEAUS, n);
   if (TAB === 'uitleg' && W >= walk().length) gaStap(0);
   render(); qk();
 }
-document.querySelectorAll('#niv button').forEach(b => b.onclick = () => { if (Q) { Q = null; R = null; } zetNiveau(b.dataset.n); });
+document.querySelectorAll('#niv button').forEach(b => b.onclick = () => { if (Q) { Q = null; R = null; } Niveau.bewaar(NIVEAUS, b.dataset.n); zetNiveau(b.dataset.n); });
 function render() {
   document.body.classList.toggle('vraag-actief', TAB === 'oefen' && !!Q);
   $('#score').hidden = !(TAB === 'oefen' && Q);
@@ -458,7 +461,7 @@ function renderUitleg() {
   const L = walk(), w = L[W] || L[0];
   $('#left').innerHTML = `<section class="card walk"><h2>Stap voor stap</h2>
     <div class="wprog">Stap ${W + 1} van ${L.length}<span class="wdots">${L.map((x, i) => `<button type="button" aria-label="Stap ${i + 1}: ${esc(x.t)}" class="${i < W ? 'done' : ''} ${i === W ? 'on' : ''}" data-w="${i}"></button>`).join('')}</span></div>
-    <div class="wstep" aria-live="polite"><h3>${W + 1}. ${w.t}</h3><p>${w.p}</p>${volumeBreuk(w)}</div>
+    <div class="wstep" aria-live="polite"><h3>${W + 1}. ${w.t}${Niveau.label(NIVEAUS, NIV, n => !w.hbo || n === 'hbo')}</h3><p>${w.p}</p>${volumeBreuk(w)}</div>
     ${UitlegHulp.html(w.uid, HULP, {titel: w.t, laatste: W === L.length - 1})}
     <div class="actions"><button type="button" class="btn sec" id="wvor" ${W === 0 ? 'disabled' : ''}>← Vorige</button><button type="button" class="btn" id="wvol" ${W === L.length - 1 ? 'disabled' : ''}>Volgende →</button><button type="button" class="btn sec" id="wspeel">${speel ? '■ Stoppen' : '▶ Speel alles af'}</button></div></section>
   <section class="card uitleg"><h2>De evenwichtsvoorwaarde</h2>

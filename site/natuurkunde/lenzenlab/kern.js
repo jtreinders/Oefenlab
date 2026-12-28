@@ -6,9 +6,9 @@ import {getalGoed,leesGetal as leesGedeeld} from '../../gedeeld/nakijken.js';
 /* ---------- niveaus ---------- */
 export const NIVEAUS=[
   {id:'bb',naam:'basis',rang:0},
-  {id:'kb',naam:'kader',rang:1},
-  {id:'gt',naam:'gl/tl',rang:2},
-  {id:'hv',naam:'havo/vwo',rang:3},
+  {id:'kb',naam:'kader',rang:1,extra:'een beeld construeren en de lenzenformule'},
+  {id:'gt',naam:'gl/tl',rang:2,extra:'een beeld construeren en de lenzenformule'},
+  {id:'hv',naam:'havo/vwo',rang:3,extra:'een beeld construeren, de lenzenformule, lenssterkte en twee lenzen achter elkaar'},
 ];
 const rang=id=>(NIVEAUS.find(n=>n.id===id)||NIVEAUS[2]).rang;
 export const vanaf=(nv,min)=>rang(nv)>=rang(min);

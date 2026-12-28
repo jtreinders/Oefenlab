@@ -171,6 +171,7 @@ body.leerpad-actief #opties,body.leerpad-actief .gereedschap,body.leerpad-actief
 #scene .f-licht{fill:url(#km-licht)}
 </style>
 <script src="../../gedeeld/animatie-bediening.js" data-animatie-anchor="#beeld" data-animatie-restart="#afspelen"></script><script src="../../gedeeld/onderwijsvisie.js" defer></script>
+<script src="../../gedeeld/niveau.js"></script>
 </head>
 <body data-vak="natuurkunde">
 
@@ -1644,13 +1645,15 @@ $('volgende').addEventListener('click',function(e){
   if(RONDE.i>=ROUND_LEN){RONDE.klaar=true;var p=PROG[RONDE.level]||{};p.best=Math.max(p.best||0,RONDE.goed);if(RONDE.goed>=MASTER)p.mastered=true;PROG[RONDE.level]=p;bewaar('voortgang',PROG);zetHash('');oefStaat();window.scrollTo({top:0});return}
   S.nr++;_nieuw();
 },true);
+var NIVS=[{id: 'tl', naam: 'vmbo-TL', ook: ['vmbo']}, {id: 'vwo', naam: 'vwo 3', ook: ['vwo3'], extra: 'gewicht, gewichtloos zijn en wrijving terugrekenen'}];
 function zetNiv(n,opslaan){
+  Niveau.regel(NIVS,n);
   S.vwo=n==='vwo';document.body.classList.toggle('niv-vwo',S.vwo);
   [].forEach.call(document.querySelectorAll('#niv button'),function(b){b.setAttribute('aria-pressed',String(b.dataset.n===n))});
   LEVELS=S.vwo?LEVELS_TL.slice(0,1).concat([LEVEL_VWO],LEVELS_TL.slice(1)):LEVELS_TL.slice();
   var o=document.querySelector('#uitlegSec option[value=gewicht]');if(o){o.disabled=!S.vwo;o.hidden=!S.vwo}
   var ll=document.querySelector('.leren-link');if(ll)ll.href='../../leren/index.html?lab=krachten-samenstellen'+(S.vwo?'-vwo3':'');
-  if(opslaan)bewaar('niveau',n);
+  if(opslaan){bewaar('niveau',n);Niveau.bewaar(NIVS,n)}
 }
 [].forEach.call(document.querySelectorAll('#niv button'),function(b){b.addEventListener('click',function(){
   if((b.dataset.n==='vwo')===!!S.vwo)return;
@@ -1660,9 +1663,8 @@ function zetNiv(n,opslaan){
 })});
 $('controleer').removeEventListener('click',_controleer);$('controleer').addEventListener('click',function(){controleer()});
 
-var hs=(location.hash||'').slice(1),start=document.getElementById(hs),startSec=start&&start.dataset&&start.dataset.s,qn='';
-try{qn=(new URLSearchParams(location.search).get('niveau')||'').toLowerCase()}catch(e){}
-zetNiv(startSec==='gewicht'||/^vwo/.test(qn)?'vwo':(qn==='tl'||qn==='vmbo'?'tl':lees('niveau','tl')),false);
+var hs=(location.hash||'').slice(1),start=document.getElementById(hs),startSec=start&&start.dataset&&start.dataset.s;
+zetNiv(startSec==='gewicht'?'vwo':Niveau.start(NIVS,lees('niveau',null)),false);
 kiesSec(startSec||'lijn',false);
 if(hs==='vrij'||hs==='uitleg')zetModus(hs,false);
 else if(startSec)startRonde(startSec,false);

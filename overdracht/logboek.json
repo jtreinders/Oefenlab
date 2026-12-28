@@ -15716,6 +15716,26 @@
     ]
   },
   {
+    "id": "niveaukeuze-scheikunde-natuurkunde",
+    "publicatiedatum": null,
+    "titel": "Zien wat er op jouw niveau bij komt",
+    "omschrijving": "In 28 labs voor scheikunde en natuurkunde zie je nu welke uitleg alleen bij een hoger niveau hoort.",
+    "vak": "scheikunde",
+    "lab": "scheikunde/redox/",
+    "onderdeel": null,
+    "url": null,
+    "type": "verbeterd",
+    "prs": [
+      2719
+    ],
+    "status": "concept",
+    "publicatiebewijs": null,
+    "bewijsbestanden": [
+      "scheikunde/redox/app.js",
+      "natuurkunde/warmtelab/index.html"
+    ]
+  },
+  {
     "id": "differentieren-nieuw",
     "publicatiedatum": null,
     "titel": "Nieuw: Differentiëren",
