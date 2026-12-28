@@ -1,0 +1,27 @@
+/* Kleur en spectrum – stap voor stap. De beelden komen uit beeld.js, de getallen uit kern.js. */
+export const WALK = [
+  {id: 'wit', t: 'Wit licht is een mengsel', p: 'Zonlicht lijkt wit. Toch zitten er alle kleuren van de regenboog in. Een prisma of een regendruppel haalt ze uit elkaar. De rij kleuren heet een <b>spectrum</b>: rood, oranje, geel, groen, blauw, violet.',
+    b: {scene: 'lampen', lamp: 'zon'}, zie: 'De lijn is overal hoog. Alle kleuren doen dus mee.'},
+  {id: 'golflengte', t: 'Elke kleur heeft een golflengte', p: 'Licht is een golf. De lengte van één golf heet de <b>golflengte</b> λ. Die meet je in nanometer: 1 nm is een miljoenste millimeter. Violet heeft een golflengte van ongeveer 400 nm, groen 530 nm en rood 700 nm.',
+    b: {scene: 'lampen', lamp: 'laser'}, zie: 'Een rode laser geeft licht van bijna één golflengte: 650 nm.'},
+  {id: 'mengen', t: 'Licht mengen: steeds lichter', p: 'In je oog zitten drie soorten kegeltjes. Met drie kleuren licht kun je daarom bijna elke kleur namaken: <b>rood, groen en blauw</b>. Rood en groen licht samen zie je als geel. Schijnen alle drie de lampen even sterk, dan zie je wit.',
+    b: {scene: 'mengen', c: [1, 1, 1]}, zie: 'Waar twee cirkels overlappen zie je geel, magenta en cyaan.'},
+  {id: 'scherm', t: 'Zo werkt een beeldscherm', p: 'Een beeldscherm bestaat uit heel veel punten: <b>pixels</b>. In elke pixel zitten drie kleine lampjes: rood, groen en blauw. Ze zitten zo dicht bij elkaar dat je oog ze samen als één kleur ziet.',
+    b: {scene: 'scherm', c: [1, 1, 0]}, zie: 'Dit gele vlak heeft geen gele lampjes. Alleen rood en groen staan aan.'},
+  {id: 'voorwerp', t: 'Waarom is een tomaat rood?', p: 'Een tomaat geeft zelf geen licht. Op de tomaat valt wit licht. Hij <b>neemt</b> groen en blauw licht op en <b>kaatst rood terug</b>. Alleen dat rode licht komt in je oog. Een wit voorwerp kaatst alle kleuren terug. Een zwart voorwerp neemt bijna alles op.',
+    b: {scene: 'voorwerp', licht: [1, 1, 1], stof: [1, 0, 0], vorm: 'tomaat'}, zie: 'Drie kleuren komen aan, één kleur gaat weer weg.'},
+  {id: 'gekleurd', t: 'In gekleurd licht verandert de kleur', p: 'Schijn met een groene lamp op een rode tomaat. Er is geen rood licht om terug te kaatsen. Het groene licht wordt opgenomen. Er komt bijna niets in je oog. Je ziet de tomaat <b>zwart</b>.',
+    b: {scene: 'voorwerp', licht: [0, 1, 0], stof: [1, 0, 0], vorm: 'tomaat'}, zie: 'Er loopt geen straal meer naar het oog.'},
+  {id: 'filter', t: 'Een filter houdt licht tegen', p: 'Een <b>kleurfilter</b> is gekleurd glas of plastic. Het laat zijn eigen kleur door en houdt de rest tegen. Een rood filter maakt wit licht niet rood. Het haalt groen en blauw eruit. Zet je daar een blauw filter achter, dan blijft er niets over.',
+    b: {scene: 'filter', licht: [1, 1, 1], f: [1, 0, 0]}, zie: 'Bij de kruisjes stopt het licht. Het filter wordt daar een beetje warm van.'},
+  {id: 'inkt', t: 'Inkt mengen: steeds donkerder', p: 'Inkt werkt als een filter op wit papier. <b>Cyaan</b> houdt rood tegen, <b>magenta</b> houdt groen tegen en <b>geel</b> houdt blauw tegen. Elke laag inkt haalt dus licht weg. Geel en cyaan samen geeft groen. Alle drie samen geeft bijna zwart. Een printer heeft ook nog aparte zwarte inkt.',
+    b: {scene: 'inkt', aan: [1, 0, 1]}, zie: 'Alleen het groene licht komt weer uit het papier.'},
+  {id: 'lampen', t: 'Elke lamp heeft zijn eigen spectrum', p: 'Een <b>gloeilamp</b> geeft vooral rood en onzichtbaar infrarood. Een witte <b>led</b> is een blauw lampje met een gele laag erop. Een oranjegele <b>natriumlamp</b> geeft bijna één kleur. Onder zo’n lamp kun je kleuren niet goed herkennen.',
+    b: {scene: 'lampen', lamp: 'led'}, zie: 'Zoek de blauwe piek en de brede bult.'},
+  {id: 'soorten', t: 'Licht dat je niet ziet', p: 'Zichtbaar licht is maar een klein stukje van alle straling. Voorbij rood zit <b>infrarood</b>, voorbij violet zit <b>ultraviolet</b>. Het hele rijtje heet het <b>elektromagnetisch spectrum</b>: gammastraling, röntgenstraling, ultraviolet, zichtbaar licht, infrarood, microgolven en radiogolven.',
+    b: {scene: 'em', lam: 1e-5}, zie: 'Een warmtecamera ziet infrarood van ongeveer 10 µm.'},
+  {id: 'energie', t: 'Korte golven dragen meer energie', p: 'Licht bestaat uit kleine pakketjes. Hoe korter de golf, hoe <b>meer energie</b> er in één pakketje zit. Ultraviolet kan daarom je huid beschadigen. Röntgen- en gammastraling kunnen cellen in je lichaam beschadigen. Radiogolven hebben juist heel weinig energie per pakketje.',
+    b: {scene: 'em', lam: 1e-10}, zie: 'Röntgenstraling zit ver links, bij de korte golven.'},
+  {id: 'formule', t: 'Rekenen met c = f · λ', min: 'hv', p: 'Alle soorten straling gaan in vacuüm even snel: <b>c = 3,00·10⁸ m/s</b>. Voor elke golf geldt snelheid = frequentie × golflengte, dus <b>c = f · λ</b>. Groen licht van 532 nm heeft f = 3,00·10⁸/5,32·10⁻⁷ = <b>5,64·10¹⁴ Hz</b>. Reken λ altijd eerst om naar meter.',
+    b: {scene: 'em', lam: 5.32e-7}, zie: 'Wordt de golflengte groter, dan wordt de frequentie kleiner.'}
+];

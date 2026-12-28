@@ -14288,6 +14288,27 @@
     ]
   },
   {
+    "id": "kleur-en-spectrum-nieuw",
+    "publicatiedatum": null,
+    "titel": "Nieuw: Kleur en spectrum",
+    "omschrijving": "Nieuw bij natuurkunde: Kleur en spectrum. Meng rood, groen en blauw licht, maak een tomaat zwart met een groene lamp, zet filters achter elkaar en druk inkt over elkaar. Vergelijk het spectrum van de zon, een gloeilamp en een led. Schuif daarna van gammastraling tot radiogolven. Met oefentoets.",
+    "vak": "natuurkunde",
+    "lab": "natuurkunde/kleur-en-spectrum/index.html",
+    "onderdeel": null,
+    "url": null,
+    "type": "nieuw",
+    "prs": [
+      2702
+    ],
+    "status": "concept",
+    "publicatiebewijs": null,
+    "bewijsbestanden": [
+      "natuurkunde/kleur-en-spectrum/index.html",
+      "natuurkunde/kleur-en-spectrum/kern.js",
+      "onderdelen.js"
+    ]
+  },
+  {
     "id": "elektriciteit-in-huis-nieuw",
     "publicatiedatum": null,
     "titel": "Nieuw: Elektriciteit in huis",

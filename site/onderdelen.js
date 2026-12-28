@@ -2209,6 +2209,14 @@ window.ONDERDELEN = [
     bestand: "natuurkunde/breking/index.html"
   },
   {
+    vak: "natuurkunde", onderwerp: "licht",
+    titel: "Kleur en spectrum", schooltype: "beide", bouw: "beide", kwaliteitsstatus: "ontwikkeling",
+    soort: "Lab",
+    tekst: "Meng gekleurd licht, kijk door filters en ontdek straling die je niet ziet.", zoektekst: "Kleur en spectrum: licht mengen met rood, groen en blauw, kleur van voorwerpen, kleurfilter, inkt cyaan magenta geel, beeldscherm en pixel, spectrum van zon, gloeilamp en led, elektromagnetisch spectrum, infrarood, ultraviolet, röntgenstraling, gammastraling, microgolven, radiogolven, golflengte en frequentie. Vmbo en klas 3 havo en vwo.",
+    plaatje: "img/kleur-en-spectrum.jpg",
+    bestand: "natuurkunde/kleur-en-spectrum/index.html"
+  },
+  {
     vak: "natuurkunde", onderwerp: "straling",
     titel: "Straling",
     soort: "Animatie",
