@@ -244,7 +244,7 @@ const WALKS=[
     {id:'fout-dubbel',t:'Dubbel tellen',p:'Bij <b>of</b> tel je de overlap maar één keer mee.',sc:()=>foutBeeld('18 + 14 = 32 leerlingen','18 + 14 − 6 = 26 leerlingen')},
     {id:'fout-omkeren',t:'Voorwaarde omdraaien',p:'P(A | B) en P(B | A) zijn verschillende kansen. Kijk goed <b>wat je al weet</b>: dat is de groep waar je door deelt.',sc:()=>foutBeeld('P(sport | muziek)\n= 6 : 18','P(sport | muziek)\n= 6 : 14')}]},
 ];
-const LAB={id:'tellen-en-kansregels',NIVEAUS:[['havo','havo'],['vwo','vwo'],['ho','hbo/wo']],standaardNiveau:'havo',titel:'Tellen en kansregels',LEVELS,startBeeld,startCap:'De driehoek van Pascal',WALKS,HULP,renderVrij,
+const LAB={id:'tellen-en-kansregels',NIVEAUS:[['havo','havo'],['vwo','vwo'],['ho','hbo/wo']],uitlegNiv:{vwo:['binomium','omkeren'],ho:['voortbrengend']},titel:'Tellen en kansregels',LEVELS,startBeeld,startCap:'De driehoek van Pascal',WALKS,HULP,renderVrij,
   leerpadNoot:'Eerst de basis herhalen? Ga naar <a href="kanslab/index.html">Kans</a>.',
   uitlegInfo:['Waarom leer je tellen?','Een kans is vaak het aantal gunstige uitkomsten gedeeld door alle uitkomsten. Wie handig telt, hoeft niet alles uit te schrijven.'],
   doelen:['Je kunt kiezen of de volgorde telt en of herhaling mag.','Je kunt het aantal permutaties en combinaties berekenen.','Je kunt routes tellen en de driehoek van Pascal gebruiken.','Je kunt een kans berekenen met combinaties.','Je kunt een Venndiagram vullen en de somregel gebruiken.','Je kunt een voorwaardelijke kans berekenen.','Je kunt controleren of twee gebeurtenissen onafhankelijk zijn.','Vwo: je kunt het binomium van Newton gebruiken en een voorwaarde omkeren.','Hbo/wo: je kunt tellen met een voortbrengende functie.'],

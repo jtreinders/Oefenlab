@@ -22,6 +22,14 @@ export default {
         ['Dus de 3e naamval: ich helfe dir.', { ...Z(45, 'ich helfe …:dir*4'), p: ['pop', 180, 182, { wijst: 1 }], h: ['hart', 300, 165], q: ['pop', 260, 182, { k: 6, arm: 1 }], d: ['doos', 220, 182, { z: .9 }] }]
       ])
   },
+  'vb-ihnen': {
+    snap: P(`Voor <i>u</i> leent het Duits het woord voor <i>zij</i> (meervoud). Alleen krijgt het een hoofdletter, uit respect. ${e('sie')} wordt ${e('Sie')} en ${e('ihnen')} wordt ${e('Ihnen')}.`, `Je hoeft dus niets nieuws te leren. Zoek de vorm van <i>zij</i> (meervoud) in de tabel en maak de eerste letter groot.`)
+      + anim('de-pv-u', 'Het woord voor zij, meervoud, krijgt een hoofdletter en wordt u.', [
+        ['Een groep: mit ihnen (met hen).', { ...Z(45, 'mit i:i*3 +hnen'), a: ['pop', 140, 182, { k: 2 }], b: ['pop', 180, 182, { k: 4 }], c: ['pop', 220, 182, { k: 6 }] }],
+        ['Eén deftige mevrouw. Je zegt u.', { ...Z(45, 'mit …*g'), b: ['pop', 180, 182, { k: 4 }], h: ['hoed', 180, 137, { z: .7 }] }],
+        ['Zelfde woord, met een hoofdletter: mit Ihnen (met u).', { ...Z(45, 'mit i:I*2 +hnen'), b: ['pop', 180, 182, { k: 4 }], h: ['hoed', 180, 137, { z: .7 }] }]
+      ])
+  },
   'zo-doe-je-het': {
     snap: P(`Er zit een patroon in. In de 3e naamval hoor je vaak een r of m aan het eind: ${e('mir, dir, ihr, ihm')}. In de 4e naamval vaak ch of n: ${e('mich, dich, ihn')}.`, `Vergelijk met de lidwoorden: ${e('dem – ihm')}, ${e('der – ihr')}, ${e('den – ihn')}. De laatste letters zijn gelijk.`)
       + anim('de-pv-patroon', 'De slotletters van dem, der en den zijn gelijk aan die van ihm, ihr en ihn.', [

@@ -99,7 +99,7 @@ function vTopvorm(){
     return {tag:'grafiek schetsen',ask:`Gegeven is ${fx}.`,big:'Schets de grafiek: zet de top op de goede plek.',cap:[fx,'De top van a(x − p)² + q is (p, q).'],
       scene:fa=>fa>=2?grafiek({v,titel:fx,f:[{f}],punten:[{x:p,y:q,t:'top '+pt(p,q),cls:'top'}]}):leegBeeld(v,fx),
       steps:[dalberg(a,false),{t:'Zet de top op de goede plek',type:'teken',hint:'Sleep het groene punt. Met het toetsenbord: Tab naar het punt en dan de pijltjes. De parabool beweegt mee.',
-        tk:{v,start:[0,0],doel:[p,q]},beeld:([x,y])=>grafiek({v,titel:fx,f:[{f:t=>a*(t-x)**2+y}],handles:[{k:'top',x,y,naam:'Top'}]}),
+        tk:{v,start:p||q?[0,0]:[2,3],doel:[p,q]},beeld:([x,y])=>grafiek({v,titel:fx,f:[{f:t=>a*(t-x)**2+y}],handles:[{k:'top',x,y,naam:'Top'}]}),
         fout:([x,y])=>Math.abs(x+p)<1e-9&&y===q&&p!==0?`Let op het teken van p: (x ${p>0?'−':'+'} ${nl(Math.abs(p))})² is 0 bij x = ${nl(p)}.`:`De top van ${fx} is (p, q). Lees p en q uit de formule.`,
         uit:`De top is ${pt(p,q)}. ${a>0?'Dalparabool':'Bergparabool'}, ${Math.abs(a)>1?'smaller':Math.abs(a)<1?'breder':'even breed'} dan y = x².`}],
       res:`${fx}: top ${pt(p,q)}`};}
@@ -366,7 +366,7 @@ const WALKS=[
     {id:'fout-teken-top',t:"Teken bij de top",p:"y = 2x² − 8x. De top ligt bij x = −b : 2a = −(−8) : 4 = <b>2</b>. Let op de min voor b.",sc:()=>foutBeeld("x = −8 : 4 = −2","x = −(−8) : 4 = 2")},
     {id:'fout-twee-oplossingen',t:"Twee oplossingen",p:"x² = 9 heeft <b>twee</b> oplossingen: x = 3 of x = −3. De parabool snijdt de lijn twee keer.",sc:()=>foutBeeld("x² = 9\nx = 3","x² = 9\nx = 3 ∨ x = −3")}]},
 ];
-const LAB={id:'parabolenlab',titel:'Parabolen',LEVELS,NIVEAUS:[['vmbo','vmbo-TL'],['havo','havo'],['vwo','vwo']],standaardNiveau:'havo',startBeeld,startCap:'Parabolen',WALKS,HULP,renderVrij,
+const LAB={id:'parabolenlab',uitlegNiv:{havo:['top-formule','top-x','top-y','nulpunten-aflezen','top-midden','top-y-nulpuntvorm','topvorm-begin','naar-rechts','omlaag','getal-a','met-nulpunten','bereken-a','met-top','fout-teken-top'],vwo:['parameter','punt-invullen','top-parameter','aantal-oplossingen']},titel:'Parabolen',LEVELS,NIVEAUS:[['vmbo','vmbo'],['havo','havo'],['vwo','vwo']],startBeeld,startCap:'Parabolen',WALKS,HULP,renderVrij,
   leerpadNoot:'Kwadratische vergelijkingen oplossen oefen je in <a href="kwadratische-vergelijkingen/index.html">Kwadratische vergelijkingen</a>.',
   uitlegInfo:['Wat is een kwadratische functie?','Een kwadratische functie heeft een x² als hoogste macht, bijvoorbeeld f(x) = 2x² − 3x + 1. De grafiek is altijd een parabool.'],
   doelen:["Je kunt functiewaarden berekenen bij kwadratische functies.", "Je kunt aan de formule zien of de grafiek een dal- of een bergparabool is, en waar hij de y-as snijdt.", "Je kunt de coördinaten van de top van f(x) = ax² + bx + c berekenen.", "Je kunt bij f(x) = a(x − d)(x − e) de snijpunten met de x-as en de top berekenen.", "Je kunt de grafiek van f(x) = a(x − p)² + q schetsen.", "Je kunt formules van de vorm y = a(x − d)(x − e) en y = a(x − p)² + q opstellen."],

@@ -15257,6 +15257,55 @@
     ]
   },
   {
+    "id": "duits-spelling-getallen",
+    "publicatiedatum": null,
+    "titel": "Duits: getallen, klok, vraagwoorden en meer",
+    "omschrijving": "Zes nieuwe labs voor de onderbouw: getallen en data, hoe laat is het, vraagwoorden, hoofdletters en umlaut, regels voor der, die en das, en werden. Bij de klok draai je zelf aan de wijzers en lees je de tijd in het Duits.",
+    "vak": "duits",
+    "lab": null,
+    "onderdeel": "Grammatica Duits",
+    "url": null,
+    "type": "nieuw",
+    "prs": [
+      2722
+    ],
+    "status": "concept",
+    "publicatiebewijs": null,
+    "bewijsbestanden": [
+      "duits/grammatica/getallen-en-data.html",
+      "duits/grammatica/kloktijden.html",
+      "duits/grammatica/vraagwoorden.html",
+      "duits/grammatica/hoofdletters-umlaut.html",
+      "duits/grammatica/geslacht-regels.html",
+      "duits/grammatica/werden.html",
+      "gedeeld/taalklok.js",
+      "toetslab/banken/duits-grammatica-2.vragen.js"
+    ]
+  },
+  {
+    "id": "duits-grammatica-onderbouw-2",
+    "publicatiedatum": null,
+    "titel": "Duits: vijf labs met meer oefenstof",
+    "omschrijving": "Bij Präsens, modale werkwoorden, bezittelijke en persoonlijke voornaamwoorden en voorzetsels zijn uitleg en oefenzinnen toegevoegd, zoals euer en de beleefde vorm Sie.",
+    "vak": "duits",
+    "lab": null,
+    "onderdeel": "Grammatica Duits",
+    "url": null,
+    "type": "verbeterd",
+    "prs": [
+      2722
+    ],
+    "status": "concept",
+    "publicatiebewijs": null,
+    "bewijsbestanden": [
+      "duits/grammatica/praesens.js",
+      "duits/grammatica/modale-werkwoorden.js",
+      "duits/grammatica/bezittelijk.js",
+      "duits/grammatica/persoonlijke-voornaamwoorden.js",
+      "duits/grammatica/voorzetsels-vaste-naamval.js"
+    ]
+  },
+  {
     "id": "hulpknoppen-duits-grammatica",
     "publicatiedatum": null,
     "titel": "Duits: hulpknoppen met animaties bij de uitleg",
@@ -15776,6 +15825,127 @@
     ]
   },
   {
+    "id": "differentieren-nieuw",
+    "publicatiedatum": null,
+    "titel": "Nieuw: Differentiëren",
+    "omschrijving": "Nieuw bij wiskunde: Differentiëren, voor havo en vwo bovenbouw en hoger onderwijs. Schuif punt Q naar P en zie hoe de snijlijn een raaklijn wordt. Oefen de rekenregels, stel raaklijnen op, bereken toppen en los optimaliseringsproblemen op. Kies zelf je niveau. Met oefentoets.",
+    "vak": "wiskunde",
+    "lab": "wiskunde/differentieren.html",
+    "onderdeel": null,
+    "url": null,
+    "type": "nieuw",
+    "prs": [
+      2720
+    ],
+    "status": "concept",
+    "publicatiebewijs": null,
+    "bewijsbestanden": [
+      "wiskunde/differentieren.html",
+      "onderdelen.js"
+    ]
+  },
+  {
+    "id": "functies-en-transformaties-nieuw",
+    "publicatiedatum": null,
+    "titel": "Nieuw: Functies en transformaties",
+    "omschrijving": "Nieuw bij wiskunde: Functies en transformaties, voor havo en vwo bovenbouw. Verschuif en rek grafieken met schuiven, zoek domein, bereik en asymptoten en reken met samengestelde functies. Kies je vwo, dan komen daar absolute waarde, de inverse functie en polynomen delen bij. Met oefentoets.",
+    "vak": "wiskunde",
+    "lab": "wiskunde/functies-en-transformaties.html",
+    "onderdeel": null,
+    "url": null,
+    "type": "nieuw",
+    "prs": [
+      2720
+    ],
+    "status": "concept",
+    "publicatiebewijs": null,
+    "bewijsbestanden": [
+      "wiskunde/functies-en-transformaties.html",
+      "onderdelen.js"
+    ]
+  },
+  {
+    "id": "goniometrische-functies-nieuw",
+    "publicatiedatum": null,
+    "titel": "Nieuw: Goniometrische functies",
+    "omschrijving": "Nieuw bij wiskunde: Goniometrische functies. Je sleept een punt over de eenheidscirkel en ziet ernaast de sinusgrafiek ontstaan. Je oefent met radialen, exacte waarden, formules bij een grafiek en vergelijkingen. Voor vwo zijn er ook somformules en trillingen optellen.",
+    "vak": "wiskunde",
+    "lab": "wiskunde/goniometrische-functies.html",
+    "onderdeel": null,
+    "url": null,
+    "type": "nieuw",
+    "prs": [
+      2720
+    ],
+    "status": "concept",
+    "publicatiebewijs": null,
+    "bewijsbestanden": [
+      "wiskunde/goniometrische-functies.html",
+      "onderdelen.js"
+    ]
+  },
+  {
+    "id": "logaritmen-nieuw",
+    "publicatiedatum": null,
+    "titel": "Nieuw: Logaritmen en het getal e",
+    "omschrijving": "Nieuw bij wiskunde: Logaritmen en het getal e, voor havo en vwo bovenbouw. Ontdek de logaritme als spiegelbeeld van een macht, los vergelijkingen op en onderzoek de logaritmische schaal en het getal e. Met oefentoets.",
+    "vak": "wiskunde",
+    "lab": "wiskunde/logaritmen.html",
+    "onderdeel": null,
+    "url": null,
+    "type": "nieuw",
+    "prs": [
+      2720
+    ],
+    "status": "concept",
+    "publicatiebewijs": null,
+    "bewijsbestanden": [
+      "wiskunde/logaritmen.html",
+      "onderdelen.js"
+    ]
+  },
+  {
+    "id": "symmetrie-en-verplaatsen-nieuw",
+    "publicatiedatum": null,
+    "titel": "Nieuw: Symmetrie en verplaatsen",
+    "omschrijving": "Nieuw bij wiskunde: Symmetrie en verplaatsen. Spiegel, verschuif en draai figuren op een rooster door punten te verslepen. Zoek symmetrieassen en draaihoeken en onderzoek welke tegels een vloer vullen. Met oefentoets.",
+    "vak": "wiskunde",
+    "lab": "wiskunde/symmetrie-en-verplaatsen.html",
+    "onderdeel": null,
+    "url": null,
+    "type": "nieuw",
+    "prs": [
+      2720
+    ],
+    "status": "concept",
+    "publicatiebewijs": null,
+    "bewijsbestanden": [
+      "wiskunde/symmetrie-en-verplaatsen.html",
+      "onderdelen.js"
+    ]
+  },
+  {
+    "id": "wiskunde-aangevuld-dec-2026",
+    "publicatiedatum": null,
+    "titel": "Meer oefenen bij zeven wiskundeonderdelen",
+    "omschrijving": "Ruimtefiguren, Oppervlakte, Statistiek, Verbanden, Eenheden, Rekenen met letters en Vlakke figuren hebben nieuwe uitleg en oefeningen. Bij Vlakke figuren oefen je nu ook met F-hoeken en Z-hoeken. De niveauknoppen staan bij alle wiskundelabs op dezelfde plek.",
+    "vak": "wiskunde",
+    "lab": "wiskunde/vlakke-figuren/index.html",
+    "onderdeel": null,
+    "url": null,
+    "type": "verbeterd",
+    "prs": [
+      2720
+    ],
+    "status": "concept",
+    "publicatiebewijs": null,
+    "bewijsbestanden": [
+      "wiskunde/vlakke-figuren/hoeken-lijnen.html",
+      "wiskunde/ruimtelab.html",
+      "wiskunde/oppervlaktelab.html"
+    ]
+  },
+  {
     "id": "osmose-elektrische-velden-eigen-pagina",
     "publicatiedatum": null,
     "titel": "Osmose en Elektrische velden: een eigen pagina per niveau",
@@ -15786,7 +15956,7 @@
     "url": null,
     "type": "verbeterd",
     "prs": [
-      2799999
+      2724
     ],
     "status": "concept",
     "publicatiebewijs": null,

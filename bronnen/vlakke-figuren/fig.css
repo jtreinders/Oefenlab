@@ -105,3 +105,8 @@
 .tb-bar .grp{display:inline-flex;align-items:center;gap:6px;flex-wrap:wrap}
 .tb-bar .btn[aria-pressed="true"]{background:var(--pen-soft);border-color:var(--pen)}
 .tbw .fg:focus-visible{outline:3px solid #16233b;outline-offset:2px}
+/* hoeken bij lijnen: de letter F of Z in de tekening, en de schuiven bij Vrij proberen */
+.fs.ltr{stroke:#1d4fd8;stroke-width:6;stroke-linecap:round}
+.lv-rg{display:grid;gap:4px;margin:12px 0;max-width:480px}
+.lv-rg label{font-weight:700}.lv-rg input{width:100%;height:44px;accent-color:var(--vak)}
+.uitleg [data-hulp]:not(:empty)+p{margin-top:16px}

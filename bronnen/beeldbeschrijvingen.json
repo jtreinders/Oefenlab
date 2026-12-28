@@ -189,5 +189,42 @@
     "Een Venndiagram met de aantallen in vier gebieden",
     "Een kruistabel met de gekozen rij gekleurd",
     "Een kansboom met aantallen op 10.000 gevallen"
+  ],
+  "wiskunde/differentieren.html": [
+    "Een snijlijn door twee punten P en Q van een kromme die een raaklijn wordt als Q naar P schuift",
+    "Een fietser op een heuvel met eronder de hellinggrafiek",
+    "Een vierkant met zijde x dat groeit met twee stroken: de afgeleide van x² is 2x",
+    "Drie wielen met kettingen waarvan de draaisnelheden vermenigvuldigen, als beeld bij de kettingregel",
+    "Een open bakje uit vierkant karton met de grafiek van de inhoud",
+    "De methode van Newton-Raphson: via raaklijnen naar het nulpunt",
+    "Een ladder die langs een muur glijdt, als beeld bij x² + y² = 25"
+  ],
+  "wiskunde/functies-en-transformaties.html": [
+    "Een parabool die is verschoven en gerekt, met de stippellijn van de gewone parabool ernaast",
+    "Een gebroken functie met een verticale en een horizontale asymptoot die je naar hun plek sleept",
+    "Twee functiemachines achter elkaar: eerst g, dan f",
+    "Een functie en haar inverse, gespiegeld in de lijn y = x",
+    "Een staartdeling van een polynoom met quotiënt en rest"
+  ],
+  "wiskunde/goniometrische-functies.html": [
+    "De eenheidscirkel met een punt dat je versleept; ernaast de grafiek van de sinus, waarin de hoogte van het punt terugkomt",
+    "Een sinusgrafiek met evenwichtsstand, amplitude, periode en beginpunt",
+    "Een eenheidscirkel met de twee oplossingen van een vergelijking"
+  ],
+  "wiskunde/logaritmen.html": [
+    "De grafiek van y = 2ˣ met zijn spiegelbeeld, de logaritme, in de lijn y = x",
+    "Een trap van machten waarin je de exponent zoekt",
+    "Twee stroken op een logaritmische liniaal die samen een vermenigvuldiging maken",
+    "Een logaritmische schaal met de grootte van een bacterie tot de aarde",
+    "Staven met de groei van 1 euro bij steeds vaker rente, tot het getal e",
+    "Een rechte lijn op logaritmisch papier"
+  ],
+  "wiskunde/symmetrie-en-verplaatsen.html": [
+    "Een driehoek en zijn spiegelbeeld aan de andere kant van een spiegelas op een rooster",
+    "Een figuur die een kwartslag om een punt M is gedraaid",
+    "Een driehoek die is verschoven, met een pijl van A naar A′",
+    "Een vierkant met zijn vier symmetrieassen",
+    "Een propeller met drie bladen die om zijn midden draait",
+    "Zeshoekige tegels die rond een punt precies passen"
   ]
 }

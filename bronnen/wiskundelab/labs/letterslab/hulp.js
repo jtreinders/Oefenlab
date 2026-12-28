@@ -1,4 +1,4 @@
-/* Rekenen met letters — hulpteksten bij de uitlegstappen (uitrol #2276, ronde 15; regels in LABSTIJL.md §7a), met zes animaties.
+/* Rekenen met letters — hulpteksten bij de uitlegstappen (uitrol #2276, ronde 15; regels in LABSTIJL.md §7a), met negen animaties.
    Spaarzaam: alleen waar leerlingen vastlopen. Sleutel = de vaste stap-ID uit WALKS in lab.js. `geen` = waarom een stap geen knop heeft.
    De knoppen komen uit gedeeld/uitleghulp.js, de tekenhulp uit site/wiskunde/uitlegbeeld.js ("scripts" in meta.json).
    Getest in bronnen/tests/uitleghulp-ronde-15.test.mjs */
@@ -65,6 +65,33 @@ const LETTERANIM=(()=>{
     return ['0','0','0','0','5'].map((c,k)=>T(x(k),90,c,{m:30,k:k===4?VAK:INKT})).join('')+T(kx,92,',',{m:30,k:ROOD})
       +rij(4,j=>{const o=klem(s.n-j);return o>0?`<path d="M${x(j)+19} 104 Q${x(j)+38} 128 ${x(j)+57} 104" fill="none" stroke="${ROOD}" stroke-width="2.5" opacity="${o}"/>`+T(x(j)+38,140,String(j+1),{m:14,k:ROOD,o}):'';})
       +(s.t>0?T(180,174,'0,0005 = 5 · 10⁻⁴',{m:20,k:VAK,o:s.t}):'');}}));
+
+  /* a⁵ : a² = a³: boven vijf, onder twee; paren vallen weg. */
+  const WG=uit.weg={boven:5,onder:2};
+  zet('le-wegstrepen',maak({naam:'Vijf keer a boven een breukstreep en twee keer a eronder; twee paren vallen weg',hoog:206,scenes:[
+    ['a⁵ : a² als breuk. Boven staat 5 keer een a, onder 2 keer.',{w:0}],
+    ['a gedeeld door a is 1. Een a boven en een a onder vallen samen weg. Dat kan 2 keer.',{w:2}],
+    ['Boven blijven 5 − 2 = 3 letters over. Dus a⁵ : a² = a³.',{w:2}]],
+  teken:(s,i)=>{const vak=(k,y,weg)=>R(60+50*k,y,42,42,{k:weg>.5?'grijs':1,d:2,o:1-.55*weg})+T(81+50*k,y+28,'a',{m:20,o:1-.55*weg})+(weg>.05?L(62+50*k,y+40,62+50*k+38*weg,y+40-38*weg,{k:ROOD,d:3.5}):'');
+    return rij(WG.boven,k=>vak(k,48,k<2?klem(s.w-k):0))+L(52,102,310,102,{d:3})+rij(WG.onder,k=>vak(k,114,klem(s.w-k)))+T(180,32,i===2?'a⁵ : a² = a³':'a⁵ : a²',{m:22,k:VAK})+(i===2?T(231,190,'3 over',{m:16})+L(160,96,302,96,{k:VAK,d:4}):'');}}));
+
+  /* 2³, 2², 2¹, 2⁰, 2⁻¹, 2⁻²: elke stap de helft. */
+  const HF=uit.halveren={exp:[3,2,1,0,-1,-2]};HF.waarde=HF.exp.map(e=>2**e);
+  zet('le-halveren',maak({naam:'Staven van 8, 4, 2, 1, een half en een kwart: elke staaf is half zo hoog als de vorige',hoog:226,scenes:[
+    ['2³ = 8, 2² = 4, 2¹ = 2. De exponent gaat steeds 1 omlaag. Het getal wordt steeds de helft.',{n:3}],
+    ['Ga door met halveren. Na 2 komt 1. Dus 2⁰ = 1.',{n:4}],
+    ['Nog verder: 2⁻¹ = 1/2 en 2⁻² = 1/4. De staaf wordt kleiner, maar nooit negatief.',{n:6}]],
+  teken:s=>L(24,176,340,176,{d:2.5})+rij(6,k=>{const o=klem(s.n-k);if(o<=0)return '';const e=HF.exp[k],w=HF.waarde[k],h=17*w*o,x=30+52*k;return R(x,176-h,40,h,{k:e<0?2:e===0?3:1,d:2,r:false})+T(x+20,168-h,w>=1?String(w):'1/'+1/w,{m:18,o})+T(x+20,202,'2'+['³','²','¹','⁰','⁻¹','⁻²'][k],{m:20,k:VAK,o});})}));
+
+  /* K = 5n + 25 heen en terug, met n = 4. */
+  const MC=uit.machine={n:4,keer:5,plus:25};MC.K=MC.n*MC.keer+MC.plus;
+  zet('le-machine',maak({naam:'Een getal gaat door twee machines heen, keer 5 en plus 25, en daarna in omgekeerde volgorde terug',hoog:226,scenes:[
+    ['Heen: begin met n = 4 gasten. Eerst keer 5, dan plus 25. Dat geeft K = 45.',{h:2,t:0}],
+    ['Terug: begin bij K = 45. Haal er eerst 25 af. Dat kwam er het laatst bij.',{t:1}],
+    ['Dan delen door 5. Je bent terug bij 4. Dus n = (K − 25)/5.',{t:2}]],
+  teken:s=>{const X=[44,180,316],vak=(x,y,t,k)=>R(x-22,y-20,44,40,{k,d:2})+T(x,y+7,t,{m:18}),pl=(x0,x1,y,t,u,k)=>{const a=x0+(x1-x0)*u,g=Math.sign(x1-x0);return u<=0?'':L(x0,y,a,y,{k,d:3.5})+(u>.95?V([[x1,y],[x1-9*g,y-6],[x1-9*g,y+6]],{k,r:k}):'')+T((x0+x1)/2,y-10,t,{m:18,k});};
+    return T(180,24,'K = 5n + 25',{m:20,k:VAK})+vak(X[0],72,'4',1)+(s.h>.95?vak(X[1],72,'20',0):'')+(s.h>1.95?vak(X[2],72,'45',2):'')+pl(68,154,72,'× 5',klem(s.h),VAK)+pl(204,290,72,'+ 25',klem(s.h-1),VAK)
+      +T(44,112,'n',{m:16})+T(316,112,'K',{m:16})+(s.t>0?vak(X[2],152,'45',2)+pl(292,206,152,'− 25',klem(s.t),ROOD)+(s.t>.95?vak(X[1],152,'20',0):'')+pl(156,70,152,': 5',klem(s.t-1),ROOD)+(s.t>1.95?vak(X[0],152,'4',1)+T(180,212,'n = (K − 25)/5',{m:20,k:ROOD}):''):'');}}));
   return uit;
 })();
 /* Wie tijdens "Speel alles af" de hulp opent, wil lezen: het afspelen stopt. */
@@ -89,6 +116,13 @@ const HULP={
     snap:`<p>Optellen of vermenigvuldigen? Schrijf het uit, dan zie je het. Een macht van een macht is: een paar keer <b>hetzelfde groepje</b>.</p><div data-uh-anim="le-groepjes"></div><p>Een paar groepjes van even groot: dat is een keersom. Daarom vermenigvuldig je hier de exponenten.</p>`},
   'macht-product':{geen:'het beeld schrijft het product drie keer uit; de fout die hierbij hoort, staat bij Veelgemaakte fouten'},
   'optellen-anders':{geen:'herhaalt Niet gelijksoortig voor machten; de animatie met het staafje en het vierkant staat daar'},
+  'machten-delen':{
+    snap:`<p>Moet je de exponenten delen of aftrekken? <b>Schrijf het uit</b> als breuk, dan zie je het.</p><div data-uh-anim="le-wegstrepen"></div><p>Elke a onder de streep haalt er boven één weg. Dat is aftrekken.</p>`},
+  'exponent-nul':{
+    snap:`<p>Nul keer een letter opschrijven, en toch komt er 1 uit? Kijk naar <b>het rijtje</b> met machten van 2.</p><div data-uh-anim="le-halveren"></div><p>Het rijtje loopt netjes door. Daarom past bij exponent 0 alleen het getal 1.</p>`},
+  'exponent-negatief':{
+    snap:`<p>Zie een negatieve exponent als een <b>verhuizing</b>: de macht gaat naar de andere kant van de breukstreep en de min verdwijnt.</p><p class="uh-som">a⁻³ = 1/a³<br>10⁻² = 1/10² = 1/100 = 0,01</p><p>Dat ken je al van de wetenschappelijke notatie: 10⁻² maakt een getal kleiner, niet negatief.</p>`,
+    voorkennis:[{naar:'eenhedenlab.html',tekst:'Afronden en omrekenen',waarom:'Daar oefen je met 10⁻³ in kleine getallen.'}]},
   'breuk-gelijknamig':{geen:'dezelfde regel als bij gewone breuken met gelijke noemers: tel alleen de tellers op'},
   'breuk-gelijknamig-maken':{
     snap:`<p>a/2 betekent: de helft van a. a/3 is een derde deel van a. Teken a als een <b>strook</b>.</p><div data-uh-anim="le-strook"></div><p>Je kunt stukken pas optellen als ze even groot zijn. Daarom maak je eerst de noemers gelijk.</p>`,
@@ -103,6 +137,16 @@ const HULP={
   'fout-getal-macht':{geen:'fout en goed staan naast elkaar; uitschrijven staat bij Macht van een product'},
   'fout-samennemen':{geen:'fout en goed staan naast elkaar; waarom het niet mag, staat bij Niet gelijksoortig'},
   'fout-min-haakjes':{geen:'fout en goed staan naast elkaar; de controle met een getal staat bij Een min voor de haakjes'},
+  'omschrijf-terug':{
+    snap:`<p>Een formule is een rij <b>machines</b>. Wil je terug, dan loop je de rij achterstevoren en doet elke machine het omgekeerde.</p><div data-uh-anim="le-machine"></div><p>Net als bij schoenen: die trek je het laatst aan en het eerst uit.</p>`},
+  'omschrijf-y':{
+    snap:`<p>Wil je weten of je antwoord klopt? <b>Vul een getal in.</b> Neem x = 1.</p><p class="uh-som">y = −3 · 1 + 5 = 2<br>6 · 1 + 2 · 2 = 10 ✓</p><p>Klopt de eerste formule met jouw x en y, dan heb je goed omgeschreven.</p>`,
+    voorkennis:[{naar:'vergelijkingen/index.html',tekst:'Vergelijkingen',waarom:'Daar oefen je links en rechts hetzelfde doen, met getallen.'}]},
+  'omschrijf-product':{
+    snap:`<p>Weet je niet of je moet delen of keer doen? Probeer het met <b>makkelijke getallen</b>: 10 = 2 · 5.</p><p class="uh-som">10 = 2 · 5, dus 5 = 10 : 2<br>s = v · t, dus t = s : v</p><p>De letters staan op dezelfde plek als de getallen.</p>`},
+  'fout-delen':{geen:'fout en goed staan naast elkaar; het wegstrepen staat bij Delen: exponenten aftrekken'},
+  'fout-negatief':{geen:'fout en goed staan naast elkaar; het rijtje met halveren staat bij Exponent 0'},
+  'fout-omschrijven':{geen:'fout en goed staan naast elkaar; controleren met een getal staat bij Naar de vorm y = …'},
   vervolg:[
     {naar:'herleidlab.html',tekst:'Herleiden',waarom:'Daar ga je verder met twee haakjes, merkwaardige producten en breuken met letters.'},
     {naar:'vergelijkingen/index.html',tekst:'Vergelijkingen',waarom:'Bij het oplossen van vergelijkingen gebruik je het samennemen en het wegwerken van haakjes.'}]

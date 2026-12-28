@@ -164,7 +164,7 @@ const WALKS=[
     {id:'fout-twee-kanten',t:"Twee kanten",p:"x² > 9 geldt voor x < −3 <b>of</b> x > 3. Vergeet de negatieve kant niet.",sc:()=>foutBeeld("x² > 9\nx > 3","x² > 9\nx < −3 ∨ x > 3")},
     {id:'fout-open-dicht',t:"Open of dicht",p:"Bij &lt; en &gt; hoort de grens er <b>niet</b> bij: open bolletje. Bij ≤ en ≥ wel: dicht bolletje.",sc:()=>foutBeeld("x < 4: 4 hoort erbij","x < 4: 4 hoort er niet bij\nx ≤ 4: 4 hoort erbij")}]},
 ];
-const LAB={id:'ongelijkhedenlab',NIVEAUS:[['vmbo','vmbo-TL'],['havo','havo'],['vwo','vwo']],standaardNiveau:'havo',titel:'Ongelijkheden',LEVELS,startBeeld,startCap:'Ongelijkheden',WALKS,HULP,renderVrij,
+const LAB={id:'ongelijkhedenlab',uitlegNiv:{havo:['intervallen','rechts-nul','vergelijking','schets','altijd-positief','kwadraat','x2-kleiner','x2-groter','fout-twee-kanten']},NIVEAUS:[['vmbo','vmbo'],['havo','havo'],['vwo','vwo']],titel:'Ongelijkheden',LEVELS,startBeeld,startCap:'Ongelijkheden',WALKS,HULP,renderVrij,
   leerpadNoot:'Vergelijkingen oplossen oefen je in <a href="vergelijkingen/index.html">Vergelijkingen</a> en <a href="kwadratische-vergelijkingen/index.html">Kwadratische vergelijkingen</a>.',
   uitlegInfo:['Wat is een ongelijkheid?','Een ongelijkheid is een uitspraak met <, >, ≤ of ≥, zoals 2x + 1 < 7. De oplossing is meestal een heel stuk van de getallenlijn, niet één getal.'],
   doelen:['Je kunt lineaire ongelijkheden oplossen.','Je kunt de intervalnotatie gebruiken.','Je kunt bij grafieken de oplossing van een ongelijkheid aflezen.','Je kunt kwadratische ongelijkheden oplossen.','Je kunt ongelijkheden oplossen waarvan elke x, geen enkele x of x ≠ p de oplossing is.','Je kunt x² < c en x² > c exact oplossen.'],

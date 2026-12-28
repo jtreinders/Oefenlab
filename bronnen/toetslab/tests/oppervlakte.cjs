@@ -30,13 +30,16 @@ const regels = [
   [/^Een kegel/, ([s, a]) => PI * s * s + PI * s * a],
   [/weiland/, ([l, w]) => l * w / 10000],
   [/laminaat/i, ([l, w, p]) => l * w * p],
+  [/cirkelboog\?/, ([s, h]) => h / 360 * 2 * PI * s],
+  [/^Een cirkelsector.*oppervlakte/, ([s, h]) => h / 360 * PI * s * s],
+  [/hoe groot is de hoek/i, ([s, l]) => l / (2 * PI * s) * 360],
   [/^Een raam/, ([w, h]) => w * h + PI * (w / 2) ** 2 / 2],
 ];
 test('elk rekenantwoord klopt met de vraagtekst', () => {
   let n = 0;
   for (const q of b.vragen) {
     const r = regels.find(([re]) => re.test(q.q)); assert(r, 'geen regel voor: ' + q.q);
-    const w = r[1](nums(q.q)); assert(Math.abs(w - q.a) <= Math.max(q.tol, 0.05) + 1e-9, `${q.id}: bank ${q.a}, nagerekend ${w}\n${q.q}`); n++;
+    const w = r[1](nums(q.q)); assert(Math.abs(w - q.a) <= Math.max(q.tol, /hele graden/.test(q.q) ? 0.5 : 0.05) + 1e-9, `${q.id}: bank ${q.a}, nagerekend ${w}\n${q.q}`); n++;
   }
   assert(n >= 100, n + ' vragen');
 });

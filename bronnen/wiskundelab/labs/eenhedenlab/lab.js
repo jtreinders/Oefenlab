@@ -1,4 +1,4 @@
-/* Eenhedenlab: afronden, grote getallen, wetenschappelijke notatie, eenheden, tijd, snelheid en vuistregels (4 TL H5). */
+/* Eenhedenlab: afronden, grote getallen, wetenschappelijke notatie, eenheden, tijd, snelheid, vuistregels en digitale opslag. */
 const ex=x=>Math.abs(x)>=1e6?Math.round(x):Math.round(x*1e10)/1e10;   // rekenfouten met kommagetallen wegwerken
 // Getal voluit, met komma en zonder afronden op drie decimalen (voor 0,000345 enzovoort).
 const nlx=x=>{x=ex(x);let s=Math.abs(x)>=1e21?String(x):x.toFixed(12).replace(/\.?0+$/,'');return (s==='-0'?'0':s).replace('.',',').replace('-','−');};
@@ -17,7 +17,7 @@ function trap(namen,stap,van,naar){
   if(van!==naar)o+=tekst(280,435,van<naar?`naar rechts omlaag: keer ${stap} per trede`:`naar links omhoog: gedeeld door ${stap} per trede`,'e-klein');
   return {svg:o,vb:'0 0 560 460',alt:`Omrekentrap van ${namen[van]} naar ${namen[naar]}`};
 }
-const LENGTE=['km','hm','dam','m','dm','cm','mm'],GEWICHT=['kg','hg','dag','g','dg','cg','mg'],OPP=['km²','hm²','dam²','m²','dm²','cm²','mm²'],INH=['m³','dm³','cm³','mm³'];
+const LENGTE=['km','hm','dam','m','dm','cm','mm'],GEWICHT=['kg','hg','dag','g','dg','cg','mg'],OPP=['km²','hm²','dam²','m²','dm²','cm²','mm²'],INH=['m³','dm³','cm³','mm³'],OPSLAG=['TB','GB','MB','kB','B'],OPSLAG2=['TiB','GiB','MiB','KiB','B'];
 
 /* ---------- 1. Afronden ---------- */
 function vAfronden(){
@@ -145,6 +145,35 @@ function vVuistregel(){
     res:R.uit};
 }
 
+/* ---------- 9. Digitale opslag (id 10): kB, MB, GB, TB; 1024; bits en bytes ---------- */
+function vOpslag(){
+  const soort=kies(['trap','trap','past','1024','snelheid','snelheid']);
+  if(soort==='trap'){const [i,j,ws]=kies([[1,2,[2.5,16,0.8,64]],[2,1,[4500,250,12000,800]],[0,1,[1.5,2,0.25]],[2,3,[3.4,0.6,12]],[3,2,[750,2400,90]],[1,0,[500,2500,256]],[3,4,[1.2,15,0.5]]]),w=kies(ws),a=ex(w*1000**(j-i)),wat=kies(i<2?['Een back-up','Een map met video’s']:['Een foto','Een bestand']);
+    return {tag:'digitale opslag',ask:`${i===3?'Een kort tekstbestand':wat} is ${nlg(w)} ${OPSLAG[i]}.`,big:`Hoeveel ${OPSLAG[j]} is dat?`,cap:['Digitale opslag',`TB, GB, MB, kB en B: elke trede is × 1000.`],
+      scene:()=>trap(OPSLAG,1000,i,j),
+      steps:[{t:`In ${OPSLAG[j]}`,type:'getal',hint:`1 trede ${j>i?'omlaag: keer 1000':'omhoog: gedeeld door 1000'}.`,velden:[{l:OPSLAG[j],a,tol:Math.abs(a)*1e-6,toon:nlg(a)}],
+        diag:[[ex(w*1000**(i-j)),'Andersom: van een grote naar een kleine eenheid wordt het getal groter.',w*1000**(i-j)*1e-6],[ex(w*10**(j-i)),'Bij opslag is elke trede × 1000, niet × 10.',w*10**(j-i)*1e-6]],uit:`${nlg(w)} ${OPSLAG[i]} = ${nlg(a)} ${OPSLAG[j]}`}],
+      res:`${nlg(w)} ${OPSLAG[i]} = ${nlg(a)} ${OPSLAG[j]}`};}
+  if(soort==='past'){const g=kies([16,32,64,128]),[wat,m]=kies([['foto’s',4],['foto’s',5],['liedjes',8],['filmpjes',40]]),a=g*1000/m;
+    return {tag:'digitale opslag',ask:`Op een geheugenkaart is ${g} GB vrij. Reken met 1 GB = 1000 MB.`,big:`Hoeveel ${wat} van ${m} MB passen erop?`,cap:['Past het?','Maak eerst de eenheden gelijk. Deel dan.'],
+      scene:f=>f>=1?kaart(`${nlg(g*1000)} MB : ${m} MB`,`${g} GB = ${nlg(g*1000)} MB`):trap(OPSLAG,1000,1,2),
+      steps:[{t:'De kaart in MB',tussen:true,type:'getal',hint:`${g} × 1000`,velden:[{l:'MB',a:g*1000,toon:nlg(g*1000)}],diag:[[g*100,'Van GB naar MB is keer 1000, niet keer 100.'],[g*1024,'Je rekende met 1024. In de opgave staat: 1 GB = 1000 MB.']],uit:`${g} GB = ${nlg(g*1000)} MB`},
+        {t:`Aantal ${wat}`,type:'getal',hint:`${nlg(g*1000)} : ${m}`,velden:[{l:'aantal',a,toon:nlg(a)}],diag:[[g/m,'Maak eerst de eenheden gelijk: reken GB om naar MB.',.005]],uit:`${nlg(g*1000)} : ${m} = ${nlg(a)}`}],
+      res:`${g} GB is ${nlg(a)} ${wat} van ${m} MB`};}
+  if(soort==='1024'){const [van,naar]=kies([['GiB','MiB'],['MiB','KiB'],['TiB','GiB']]),w=kies([2,3,4,5,8,0.5]),a=w*1024,g=van.replace('i','');
+    return {tag:'1000 of 1024',ask:`Een computer rekent met 1024. Een map is ${nlx(w)} ${van}.`,big:`Hoeveel ${naar} is dat?`,cap:['MB of MiB','Met een i ertussen (MiB, GiB) is elke trede × 1024. Zonder i (MB, GB) is elke trede × 1000.'],
+      scene:()=>trap(OPSLAG2,1024,OPSLAG2.indexOf(van),OPSLAG2.indexOf(naar)),
+      steps:[{t:'Welke stap hoort bij de i?',tussen:true,type:'keuze',hint:`Er staat ${van}, met een i. Kijk naar de trap.`,opts:[{t:'× 1024',ok:true},{t:'× 1000',f:`Dat hoort bij ${g}, zonder i.`},{t:'× 8',f:'Keer 8 gebruik je om van bytes naar bits te gaan.'}]},
+        {t:`In ${naar}`,type:'getal',hint:`${nlx(w)} × 1024`,velden:[{l:naar,a,toon:nlg(a)}],diag:[[w*1000,`Je rekende met 1000. Bij ${van} is elke trede × 1024.`]],uit:`${nlx(w)} × 1024 = ${nlg(a)}`}],
+      res:`${nlx(w)} ${van} = ${nlg(a)} ${naar}`};}
+  const mb=kies([10,12.5,2.5,5,25]),mbit=mb*8,t=kies([20,30,40,60,120]),gr=mb*t,wat=kies(['Een spel','Een film','Een update']);
+  return {tag:'bits en bytes',ask:`Je internet haalt ${nlx(mbit)} Mbit per seconde. ${wat} is ${nlg(gr)} MB.`,big:'Hoeveel seconden duurt het downloaden?',cap:['Bits en bytes','1 byte = 8 bits. Internetsnelheid staat in megabit (Mbit), een bestand in megabyte (MB).'],
+    scene:f=>f>=1?kaart(`${nlg(gr)} MB : ${nlx(mb)} MB/s`,`${nlx(mbit)} Mbit/s = ${nlx(mb)} MB/s`):kaart(`${nlx(mbit)} Mbit/s`,'8 bits = 1 byte'),
+    steps:[{t:'Snelheid in MB per seconde',tussen:true,type:'getal',hint:`8 megabit is samen 1 megabyte. Dus ${nlx(mbit)} : 8.`,velden:[{l:'MB per seconde',a:mb,toon:nlx(mb)}],diag:[[mbit*8,'Andersom. In 1 byte zitten 8 bits, dus er zijn minder bytes dan bits: deel door 8.'],[mbit,'Mbit en MB zijn niet hetzelfde. Eén byte is 8 bits.']],uit:`${nlx(mbit)} : 8 = ${nlx(mb)} MB per seconde`},
+      {t:'Tijd',type:'getal',hint:`${nlg(gr)} MB, en elke seconde komt er ${nlx(mb)} MB binnen.`,velden:[{l:'seconden',a:t}],diag:[[gr/mbit,'Je deelde MB door Mbit. Reken de snelheid eerst om naar MB per seconde.',.005]],uit:`${nlg(gr)} : ${nlx(mb)} = ${t} seconden`}],
+    res:`${nlg(gr)} MB met ${nlx(mbit)} Mbit/s: ${t} s`};
+}
+
 /* ---------- Leerpad ---------- */
 const LEVELS=[
   {id:1,title:'Afronden',ex:'0 t/m 4 omlaag · 5 t/m 9 omhoog',desc:'Rond af op decimalen, ronde getallen en centen.',maak:vAfronden},
@@ -155,17 +184,20 @@ const LEVELS=[
   {id:6,title:'Tijd',ex:'1 uur = 60 min',desc:'Kommagetallen van uren, minuten en reistijden.',maak:vTijd},
   {id:7,title:'Snelheid',ex:'km/u : 3,6 = m/s',desc:'Reken snelheid om en bereken de afstand.',maak:vSnelheid},
   {id:8,title:'Vuistregels',ex:'snel schatten',desc:'Gebruik een vuistregel om iets te schatten.',maak:vVuistregel},
-  {id:9,title:'Alles door elkaar',ex:'welke aanpak past?',desc:'Alle onderdelen door elkaar.',maak:()=>kies([vAfronden,vGroot,vNotatie,vLengteGewicht,vOppInhoud,vTijd,vSnelheid,vVuistregel])()}];
+  {id:10,title:'Digitale opslag',ex:'1 GB = 1000 MB · 1 byte = 8 bits',desc:'Reken met kB, MB, GB en TB, en met de snelheid van een download.',maak:vOpslag},
+  {id:9,title:'Alles door elkaar',ex:'welke aanpak past?',desc:'Alle onderdelen door elkaar.',maak:()=>kies([vAfronden,vGroot,vNotatie,vLengteGewicht,vOppInhoud,vTijd,vSnelheid,vVuistregel,vOpslag])()}];
 
 const startBeeld=()=>trap(LENGTE,10,0,3);
 
 /* ---------- Vrij proberen ---------- */
 let V=Object.assign({soort:'lengte',w:1,van:3,naar:5},lees('vrij',{}));
-const SOORTEN={lengte:[LENGTE,10],gewicht:[GEWICHT,10],opp:[OPP,100],inhoud:[INH,1000]};
+const SOORTEN={lengte:[LENGTE,10],gewicht:[GEWICHT,10],opp:[OPP,100],inhoud:[INH,1000],opslag:[OPSLAG,1000],opslag2:[OPSLAG2,1024]};
+// Heel kleine uitkomsten in de wetenschappelijke notatie, anders zou er 0 staan.
+const uitkomst=a=>{if(!a||Math.abs(a)>=1e-6)return nlg(a);const n=Math.floor(Math.log10(Math.abs(a))+1e-9);return `${nlx(Math.round(a/10**n*1000)/1000)} × ${macht10(n)}`;};
 function renderVrij(){
   const [L]=SOORTEN[V.soort];if(V.van>=L.length)V.van=0;if(V.naar>=L.length)V.naar=L.length-1;
   $('#left').innerHTML=`<section class="card">${vrijKop('<p>Kies een soort eenheid. Typ een getal en kies van welke naar welke eenheid je omrekent.</p>','Kijk hoeveel treden je omhoog of omlaag gaat.')}
-    <div class="pick"><h3>Soort</h3><span class="seg" role="group" aria-label="Soort eenheid">${[['lengte','Lengte'],['gewicht','Gewicht'],['opp','Oppervlakte'],['inhoud','Inhoud']].map(([k,t])=>`<button type="button" data-soort="${k}" aria-pressed="${V.soort===k}">${t}</button>`).join('')}</span></div>
+    <div class="pick"><h3>Soort</h3><span class="seg" role="group" aria-label="Soort eenheid">${[['lengte','Lengte'],['gewicht','Gewicht'],['opp','Oppervlakte'],['inhoud','Inhoud'],['opslag','Opslag'],['opslag2','Opslag met 1024']].map(([k,t])=>`<button type="button" data-soort="${k}" aria-pressed="${V.soort===k}">${t}</button>`).join('')}</span></div>
     <p><label>Getal <input id="vw" inputmode="decimal" value="${nlx(V.w)}" style="width:8em"></label></p>
     <div class="pick"><h3>Van</h3><span class="seg" role="group" aria-label="Van">${L.map((t,i)=>`<button type="button" data-van="${i}" aria-pressed="${V.van===i}">${t}</button>`).join('')}</span></div>
     <div class="pick"><h3>Naar</h3><span class="seg" role="group" aria-label="Naar">${L.map((t,i)=>`<button type="button" data-naar="${i}" aria-pressed="${V.naar===i}">${t}</button>`).join('')}</span></div>
@@ -177,10 +209,10 @@ function renderVrij(){
   vrijBeeld();
 }
 function vrijBeeld(){
-  bewaar('vrij',V);const [L,stap]=SOORTEN[V.soort],a=ex(V.w*stap**(V.naar-V.van));
+  bewaar('vrij',V);const [L,stap]=SOORTEN[V.soort],a=uitkomst(V.w*stap**(V.naar-V.van));
   toon(trap(V.soort==='inhoud'?['m³','dm³ = L','cm³ = ml','mm³']:L,stap,V.van,V.naar));
-  $('#vform').textContent=`${nlx(V.w)} ${L[V.van]} = ${nlx(a)} ${L[V.naar]}`;
-  caption(`${nlx(V.w)} ${L[V.van]} = ${nlx(a)} ${L[V.naar]}`,V.van===V.naar?'Zelfde eenheid.':`${Math.abs(V.naar-V.van)} trede${Math.abs(V.naar-V.van)>1?'n':''}: ${V.naar>V.van?'keer':'gedeeld door'} ${nlg(stap**Math.abs(V.naar-V.van))}`);
+  $('#vform').textContent=`${nlx(V.w)} ${L[V.van]} = ${a} ${L[V.naar]}`;
+  caption(`${nlx(V.w)} ${L[V.van]} = ${a} ${L[V.naar]}`,V.van===V.naar?'Zelfde eenheid.':`${Math.abs(V.naar-V.van)} trede${Math.abs(V.naar-V.van)>1?'n':''}: ${V.naar>V.van?'keer':'gedeeld door'} ${nlg(stap**Math.abs(V.naar-V.van))}`);
 }
 
 /* ---------- Uitleg ---------- */
@@ -193,15 +225,20 @@ const WALKS=[
     {id:'trap',t:'De trap',p:'Van een grote naar een kleine eenheid ga je de trap <b>af</b>: het getal wordt groter. Bij lengte en gewicht is elke trede × 10.',sc:()=>trap(LENGTE,10,0,3)},
     {id:'opp-inhoud',t:'Oppervlakte en inhoud',p:'Bij oppervlakte is elke trede × <b>100</b>, bij inhoud × <b>1000</b>. Handig: 1 dm³ = 1 liter en 1 cm³ = 1 ml.',sc:()=>trap(OPP,100,3,5)},
     {id:'tijd-snelheid',t:'Tijd en snelheid',p:'Een uur heeft <b>60</b> minuten: 1,5 uur = 1 uur en 30 minuten. Snelheid: km/u gedeeld door 3,6 geeft m/s. Afstand = snelheid × tijd.',sc:()=>kaart('72 km/u = 20 m/s','72 : 3,6 = 20')}]},
+  {n:'Digitale opslag',s:[
+    {id:'opslag-trap',t:'Van byte tot terabyte',p:'De grootte van een bestand meet je in <b>bytes</b> (B). Elke trede is × <b>1000</b>: 1 TB = 1000 GB, 1 GB = 1000 MB, 1 MB = 1000 kB en 1 kB = 1000 B.',sc:()=>trap(OPSLAG,1000,1,2)},
+    {id:'opslag-1024',t:'MB of MiB?',p:'Een computer rekent vaak met <b>1024</b>: dat is 2¹⁰. Dan hoort er een i in de naam: 1 GiB = 1024 MiB. Zonder i is het 1000. Sommige programma’s schrijven toch GB als ze GiB bedoelen. Kijk dus wat er in de opgave staat.',sc:()=>trap(OPSLAG2,1024,1,2)},
+    {id:'opslag-bits',t:'Bits en bytes',p:'1 <b>byte</b> (B) is 8 <b>bits</b> (bit). De snelheid van internet staat in megabit per seconde. Deel door 8: 100 Mbit/s = 12,5 MB/s. Een bestand van 500 MB duurt dan 500 : 12,5 = <b>40 seconden</b>.',sc:()=>kaart('100 Mbit/s = 12,5 MB/s','100 : 8 = 12,5')}]},
   {n:'Veelgemaakte fouten',s:[
     {id:'fout-oppervlakte',t:"Oppervlakte",p:"Bij oppervlakte is elke trede <b>× 100</b>: 1 m² = 100 dm² = 10 000 cm².",sc:()=>foutBeeld("1 m² = 10 dm²","1 m² = 100 dm²")},
     {id:'fout-tijd',t:"Tijd",p:"Een uur heeft 60 minuten, geen 100. 1,5 uur = 1 uur en <b>30</b> minuten.",sc:()=>foutBeeld("1,5 uur = 1 uur 50 min","1,5 uur = 1 uur 30 min")},
-    {id:'fout-snelheid',t:"Snelheid",p:"Van km/u naar m/s deel je door 3,6. 72 km/u = <b>20</b> m/s.",sc:()=>foutBeeld("72 km/u = 72 × 3,6 m/s","72 km/u = 72 : 3,6 = 20 m/s")}]},
+    {id:'fout-snelheid',t:"Snelheid",p:"Van km/u naar m/s deel je door 3,6. 72 km/u = <b>20</b> m/s.",sc:()=>foutBeeld("72 km/u = 72 × 3,6 m/s","72 km/u = 72 : 3,6 = 20 m/s")},
+    {id:'fout-bits',t:'Bits of bytes',p:'Mbit en MB lijken op elkaar. Maar 1 MB is <b>8</b> Mbit. Deel de snelheid eerst door 8.',sc:()=>foutBeeld("400 MB met 80 Mbit/s\n400 : 80 = 5 s","80 : 8 = 10 MB/s\n400 : 10 = 40 s")}]},
 ];
 
 const LAB={id:'eenhedenlab',titel:'Afronden en omrekenen',LEVELS,startBeeld,startCap:'Omrekenen met de trap',WALKS,HULP,renderVrij,vb:'0 0 560 460',
   leerpadNoot:'Procenten oefen je bij <a href="procentenlab/index.html">Procenten</a>, het gemiddelde bij <a href="statistieklab.html">Statistiek</a>.',
   uitlegInfo:['Waarom eenheden?','Een getal zonder eenheid zegt weinig. 5 kan 5 mm zijn, of 5 km. Omrekenen helpt je getallen te vergelijken.'],
-  doelen:['Je kunt afronden op decimalen, ronde getallen en centen.','Je kunt werken met grote getallen (miljoen, miljard).','Je kunt de wetenschappelijke notatie gebruiken bij grote en kleine getallen.','Je kunt eenheden van lengte en gewicht omrekenen.','Je kunt eenheden van oppervlakte en inhoud omrekenen.','Je kunt rekenen met tijd.','Je kunt snelheid omrekenen en afstand berekenen.','Je kunt een vuistregel gebruiken om te schatten.'],
+  doelen:['Je kunt afronden op decimalen, ronde getallen en centen.','Je kunt werken met grote getallen (miljoen, miljard).','Je kunt de wetenschappelijke notatie gebruiken bij grote en kleine getallen.','Je kunt eenheden van lengte en gewicht omrekenen.','Je kunt eenheden van oppervlakte en inhoud omrekenen.','Je kunt rekenen met tijd.','Je kunt snelheid omrekenen en afstand berekenen.','Je kunt een vuistregel gebruiken om te schatten.','Je kunt rekenen met kB, MB, GB en TB, en je weet wanneer je 1000 of 1024 gebruikt.','Je kunt met bits en bytes uitrekenen hoe lang een download duurt.'],
   opRij:`<table><thead><tr><th>soort</th><th>per trede</th><th>handig</th></tr></thead><tbody>
-    <tr><td>lengte, gewicht</td><td>× 10</td><td>1 km = 1000 m · 1 kg = 1000 g</td></tr><tr><td>oppervlakte</td><td>× 100</td><td>1 m² = 10 000 cm²</td></tr><tr><td>inhoud</td><td>× 1000</td><td>1 dm³ = 1 L · 1 cm³ = 1 ml</td></tr><tr><td>snelheid</td><td></td><td>km/u : 3,6 = m/s</td></tr></tbody></table>`};
+    <tr><td>lengte, gewicht</td><td>× 10</td><td>1 km = 1000 m · 1 kg = 1000 g</td></tr><tr><td>oppervlakte</td><td>× 100</td><td>1 m² = 10 000 cm²</td></tr><tr><td>inhoud</td><td>× 1000</td><td>1 dm³ = 1 L · 1 cm³ = 1 ml</td></tr><tr><td>digitale opslag</td><td>× 1000</td><td>1 GB = 1000 MB · 1 GiB = 1024 MiB · 1 byte = 8 bits</td></tr><tr><td>snelheid</td><td></td><td>km/u : 3,6 = m/s</td></tr></tbody></table>`};

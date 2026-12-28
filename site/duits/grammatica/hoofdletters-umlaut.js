@@ -1,0 +1,36 @@
+// Lab "Hoofdletters, umlaut en ß". Eigen zinnen (geschreven voor Oefenlab, 2026). Notatie: zie gedeeld/taallab.js.
+import HULP from './hulp/hoofdletters-umlaut.js';
+
+export default {
+  hulp: HULP,
+  titel: 'Hoofdletters, umlaut en ß',
+  regels: {
+    znw: 'Elk <b>zelfstandig naamwoord</b> krijgt een hoofdletter, ook midden in de zin: <i lang="de">der Stuhl, die Angst</i>. Het eerste woord van de zin natuurlijk ook.',
+    klein: 'Werkwoorden, bijvoeglijke naamwoorden en <i lang="de">ich</i> krijgen een <b>kleine letter</b>, ook <i lang="de">deutsch</i> als het zegt hoe iets is: <i lang="de">ein deutsches Lied</i>.',
+    Sie: 'De beleefde vormen <b>Sie, Ihnen</b> en <b>Ihr</b> (u, uw) krijgen altijd een hoofdletter.',
+    lang: 'Na een <b>lange klank</b> of een tweeklank (ei, au, eu, ie) schrijf je <b>ß</b>: <i lang="de">der Gruß, weiß</i>.',
+    kort: 'Na een <b>korte klank</b> schrijf je <b>ss</b>: <i lang="de">der Kuss, das Schloss</i>.',
+    umlaut: 'De puntjes maken een andere klank, en soms een ander woord: <i lang="de">schon</i> = al, <i lang="de">schön</i> = mooi.',
+    alfabet: 'In een woordenboek staat <b>ä</b> bij de a, <b>ö</b> bij de o, <b>ü</b> bij de u en <b>ß</b> bij ss. Zoek een werkwoord op bij het hele werkwoord en een zelfstandig naamwoord bij het enkelvoud.'
+  },
+  uitleg: {
+    wat: 'Het Duits schrijft drie dingen anders dan het Nederlands. Elk <b>zelfstandig naamwoord</b> begint met een hoofdletter. Er zijn letters met puntjes: <b>ä, ö, ü</b> (de umlaut). En er is een extra letter: de <b>ß</b>. Die klinkt als een scherpe s.',
+    tabel: [['ä', 'als de e in <i>bed</i>, of langer', 'der Käse, die Hände'], ['ö', 'als <i>eu</i> in <i>deur</i>', 'schön, der Löffel'], ['ü', 'als <i>uu</i> in <i>muur</i>', 'die Tür, fünf'], ['äu, eu', 'als <i>oi</i>', 'die Häuser, neun'], ['ß', 'scherpe s na een lange klank', 'der Fuß, heiß'], ['ss', 'scherpe s na een korte klank', 'der Pass, essen']],
+    stappen: ['Kun je er <i lang="de">der, die</i> of <i lang="de">das</i> voor zetten? Dan is het een zelfstandig naamwoord: hoofdletter.', 'Zeg je <b>u</b> tegen iemand? <i lang="de">Sie, Ihnen, Ihr</i> met een hoofdletter.', 'Scherpe s: is de klank ervoor lang of kort? Lang: <b>ß</b>. Kort: <b>ss</b>.', 'Vergeet de puntjes niet. Zonder puntjes staat er soms een ander woord.'],
+    letop: ['<i lang="de">Ich</i> krijgt een kleine letter, behalve vooraan in de zin. Dat is anders dan in het Engels.', 'Kun je de letter niet typen? Dan mag <b>ae, oe, ue</b> en <b>ss</b>. In dit lab staan er knoppen voor de tekens.', 'Zoek je <i lang="de">schläft</i> op? Kijk bij het hele werkwoord <i lang="de">schlafen</i>. Zoek je <i lang="de">Häuser</i> op? Kijk bij <i lang="de">Haus</i>.', 'In Zwitserland bestaat de ß niet. Daar schrijf je altijd ss.'],
+    voorbeelden: [
+      { id: 'vb-znw', zin: 'Der [Vogel] sitzt im [Baum].', tekst: '<i>Vogel</i> en <i>Baum</i> zijn zelfstandige naamwoorden: een hoofdletter.' },
+      { id: 'vb-sie', zin: 'Haben [Sie] eine Frage?', tekst: 'Je zegt u: <b>Sie</b> met een hoofdletter.' },
+      { id: 'vb-eszett', zin: 'Mein [Fuß] ist [nass].', tekst: 'Lange oe-klank: <b>ß</b>. Korte a: <b>ss</b>.' },
+      { id: 'vb-umlaut', zin: 'Das Bild ist [schon] [schön].', tekst: 'Al mooi: <b>schon</b> is al, <b>schön</b> is mooi.' }
+    ]
+  },
+  stappen: [
+    { id: 'klik', vorm: 'klik', naam: 'Hoofdletters', kort: 'Welke woorden krijgen een hoofdletter?', vraag: 'In deze zin staan geen hoofdletters. Klik alle woorden aan die er een moeten krijgen.', hint: 'Het eerste woord, en elk woord waar je <b>der, die</b> of <b>das</b> voor kunt zetten. En de beleefde vormen <b>Sie, Ihnen</b> en <b>Ihr</b>.',
+      zinnen: ['[der] [hund] schläft im [garten].||znw', '[meine] [schwester] hat ein neues [fahrrad].||znw', '[heute] gehen wir ins [kino].||znw', '[ich] trinke gern [tee] mit [zucker].||znw', '[das] [wetter] ist schön.||znw', '[morgen] schreibe ich einen [test].||znw', '[im] [sommer] fahren wir ans [meer].||znw', '[er] hat große [angst] vor [spinnen].||znw', '[wir] brauchen noch [brot] und [milch].||znw', '[die] kleine [katze] spielt mit dem [ball].||znw', '[kann] ich [ihnen] helfen, [herr] [braun]?||Sie', '[wo] wohnen [sie], [frau] [klein]?||Sie', '[ist] das [ihr] [koffer], [frau] [wolf]?||Sie', '[ich] lese ein deutsches [buch].||klein', '[er] spricht sehr schnell.||klein', '[wir] laufen und singen.||klein', '[am] [montag] habe ich keine [zeit].||znw', '[meine] [oma] kocht am [sonntag] [suppe].||znw', '[der] rote [bus] kommt um acht [uhr].||znw', '[das] alte [haus] hat einen großen [keller].||znw'] },
+    { id: 'kies', vorm: 'kies', naam: 'Kiezen', kort: 'Welke spelling is goed?', vraag: 'Welk woord is goed geschreven en past in de zin?', hint: 'Lange klank: ß. Korte klank: ss. Kijk ook wat het woord betekent met en zonder puntjes.',
+      zinnen: ['Die ___ ist sehr lang.|Straße|lang|Straße,Strasse,straße', 'Ich trinke ein Glas ___.|Wasser|kort|Waßer,Wasser,wasser', 'Mein ___ tut weh.|Fuß|lang|Fuß,Fuss,fuß', 'Der Tee ist noch zu ___.|heiß|lang|heiss,heiß,Heiß', 'Der ___ fließt durch die Stadt.|Fluss|kort|Fluß,fluss,Fluss', 'Ich ___ jetzt gehen.|muss|kort|muß,muss,Muss', 'Unser Haus ist ___.|groß|lang|groß,gross,Groß', 'Wir ___ um sechs Uhr.|essen|kort|eßen,essen,Essen', 'Das Kleid ist wirklich ___.|schön|umlaut|schön,schon,Schön', 'Es ist ___ spät. (al)|schon|umlaut|schön,schon,Schon', 'Ich habe zwei ___.|Brüder|umlaut|Bruder,Brüder,brüder', 'Draußen singen die ___.|Vögel|umlaut|Vogel,vögel,Vögel', 'Im Dorf stehen zwanzig ___.|Häuser|umlaut|Hauser,Häuser,häuser', 'Mach bitte die ___ zu.|Tür|umlaut|Tur,tür,Tür', 'Zwei plus drei ist ___.|fünf|umlaut|funf,fünf,Fünf', 'Der Schnee ist ___.|weiß|lang|weiß,weiss,Weiß', 'Der Schlüssel steckt im ___.|Schloss|kort|Schloß,Schloss,schloss', 'Viele liebe ___ aus Wien!|Grüße|lang|Grüsse,Grüße,grüße', 'Am Abend lese ich ein ___.|Buch|znw|buch,Buch,Büch', 'Sie hat ___ Augen.|blaue|klein|Blaue,blaue,bläue'] },
+    { id: 'vul', vorm: 'vul', exact: true, naam: 'Invullen', kort: 'Schrijf het woord goed op.', vraag: 'Schrijf het woord tussen haakjes goed op. Let op hoofdletters, puntjes en ß. Hier tellen hoofdletters mee.', hint: 'Zelfstandig naamwoord: hoofdletter. In het woord tussen haakjes staat ae voor ä, oe voor ö, ue voor ü en ss voor ss of ß.',
+      zinnen: ['Der ___ (hund) bellt.|Hund|znw', 'Ich mache die ___ (tuer) auf.|Tür|umlaut', 'Das Brot liegt in der ___ (kueche).|Küche|umlaut', 'Wir fahren auf der ___ (strasse).|Straße|lang', 'Der ___ (kaese) schmeckt gut.|Käse|umlaut', 'Heute ist es sehr ___ (heiss).|heiß|lang', 'Wir ___ (essen) um zwölf.|essen|kort', 'Mein Zimmer ist ___ (gross).|groß|lang', 'Die Suppe ist ___ (suess).|süß|lang', 'Im ___ (maerz) ist es noch kalt.|März|umlaut', 'Ich habe ___ (hunger).|Hunger|znw', 'Das Kind trinkt ein ___ (glas) Milch.|Glas|znw', 'Der Apfel ist ___ (gruen).|grün|umlaut', 'Wir spielen ___ (fussball).|Fußball|lang', 'Das ___ (wasser) ist kalt.|Wasser|kort', 'Ich ___ (schreibe) einen Brief.|schreibe|klein', 'Er hat ___ (zwoelf) Euro.|zwölf|umlaut', 'Meine ___ (schluessel) sind weg.|Schlüssel|kort', 'Frau Lang, kann ich ___ (sie) etwas fragen?|Sie|Sie', 'Herr Roth, ich danke ___ (ihnen).|Ihnen|Sie'] }
+  ]
+};

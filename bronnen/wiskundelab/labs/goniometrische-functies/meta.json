@@ -1,0 +1,8 @@
+{
+ "titel": "Goniometrische functies",
+ "paginatitel": "Goniometrische functies – eenheidscirkel en sinusgrafiek",
+ "ondertitel": "eenheidscirkel, radialen en golven",
+ "beschrijving": "Reken met radialen en de eenheidscirkel, teken sinusgrafieken, stel formules op en los vergelijkingen met sinus en cosinus op.",
+ "beeldnaam": "De eenheidscirkel en de grafiek",
+ "scripts": ["uitlegbeeld.js"]
+}

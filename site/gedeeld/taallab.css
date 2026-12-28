@@ -66,3 +66,14 @@ button.tok:disabled{cursor:default;color:var(--ink)}
 .boom-eind .boom-nu{border:2px solid var(--good);background:var(--ol-good-bg);border-radius:8px;padding:8px 12px}
 .boom-nu{margin:0}
 .boom .opts{margin-top:8px}
+/* Klok bij de Duitse kloktijden (gedeeld/taalklok.js) */
+.taalklok{display:block;width:min(100%,200px);height:auto}
+.klokvak{display:flex;flex-wrap:wrap;gap:16px;align-items:center;margin:12px 0}
+#klok-beeld{width:200px;touch-action:none;cursor:grab}
+.kloktekst{flex:1 1 220px}
+.klokcijfer{font-size:1.6rem;font-weight:700}
+.kloktekst dl{margin:0}
+.kloktekst dt{color:var(--muted);margin-top:6px}
+.kloktekst dd{margin:0;font-size:1.15rem;font-weight:700}
+#klok-schuif{width:100%;min-height:44px;accent-color:var(--vak)}
+.vraagbeeld .taalklok{width:min(100%,150px);margin:0 auto}

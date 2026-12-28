@@ -1,0 +1,8 @@
+{
+ "titel": "Differentiëren",
+ "paginatitel": "Differentiëren – helling, afgeleide en raaklijn",
+ "ondertitel": "helling, afgeleide en raaklijn",
+ "beschrijving": "Zie hoe een snijlijn een raaklijn wordt. Oefen de regels voor de afgeleide en gebruik ze voor raaklijnen, toppen en de beste oplossing.",
+ "beeldnaam": "De grafiek en de afgeleide",
+ "scripts": ["uitlegbeeld.js", "uitlegrooster.js"]
+}

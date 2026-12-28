@@ -85,6 +85,7 @@ var F = {
   staafLeeg: staaf(VERVOER, [0, 0, 0, 0], 20, 2, 'Vervoer naar school', 'aantal leerlingen'),
   turf: turven(['ma', 'di', 'wo', 'do'], [14, 20, 13, 8], 'Fietsers in de Dorpsstraat'),
   histo: staaf(['ma', 'di', 'wo', 'do'], [14, 20, 13, 8], 20, 5, 'Fietsers in de Dorpsstraat', 'frequentie', true),
+  steelmaak: steelblad([1, 2, 3], [[4, 9], [1, 3, 8], [0, 2]], 'Minuten reistijd naar school', '1 | 4 betekent 14 minuten'),
   steelblad: steelblad([1, 2, 3, 4], [[2, 5, 7], [0, 3, 3, 6, 8, 9], [1, 4, 4, 4, 7], [2, 6]], 'Leeftijd van de leden van een tennisclub', '2 | 3 betekent 23 jaar'),
   cirkel: cirkel(BIB, BIBH, BIBP, 'Bezoekers van de bibliotheek (600)'),
   med: kaartjes([4, 5, 6, 6, 7, 8, 9], [3], 'Op volgorde: het middelste getal'),
@@ -106,7 +107,8 @@ PRESENTATIELAB.add({
     { id: 'medmod',    t: 'Je kunt de mediaan en de modus bepalen.' },
     { id: 'kwartiel',  t: 'Je kunt kwartielen, kwartielafstand en spreidingsbreedte bepalen.' },
     { id: 'boxplot',   t: 'Je kunt een boxplot aflezen.' },
-    { id: 'klassen',   t: 'Je kunt werken met een klassenindeling.' }
+    { id: 'klassen',   t: 'Je kunt werken met een klassenindeling.' },
+    { id: 'steelmaak', t: 'Je kunt een steelbladdiagram maken.', lab: [LAB + '?tab=oefen', 'Oefen in: Statistiek'] }
   ],
   dias: [
     /* ---------- aflezen ---------- */
@@ -223,7 +225,15 @@ PRESENTATIELAB.add({
       punten: ['Alle klassen zijn even breed: 10 cm.', '160 – < 170 betekent: van 160 tot 170, maar 170 zelf hoort bij de volgende klasse.', 'Het <b>klassenmidden</b> is het midden van een klasse: (160 + 170) : 2 = 165.'] },
     { ld: 'klassen', titel: 'Bereken',
       vraag: ['Schat met de klassenmiddens de gemiddelde lengte uit de tabel.', '(4 × 155 + 11 × 165 + 9 × 175 + 3 × 185) : 27 = 4565 : 27 ≈ 169,1 cm.'],
-      lab: [LAB + '?tab=oefen', 'Oefen dit in: Statistiek'] }
+      lab: [LAB + '?tab=oefen', 'Oefen dit in: Statistiek'] },
+
+    /* ---------- steelbladdiagram maken ---------- */
+    { ld: 'steelmaak', titel: 'Een steelbladdiagram maken', stap: true,
+      tekst: 'Reistijden in minuten: 23, 14, 32, 28, 19, 21, 30.',
+      punten: ['Zet de tientallen onder elkaar als steel: 1, 2, 3.', 'Zet erachter de eenheden, op volgorde.', 'Tel na: 2 + 3 + 2 = 7 getallen.'],
+      figuur: F.steelmaak },
+    { ld: 'steelmaak', titel: 'Nu jij',
+      vraag: ['Maak een steelbladdiagram van 41, 35, 52, 38, 44, 35, 50.', '3 | 5 5 8<br>4 | 1 4<br>5 | 0 2<br>Schrijf 35 twee keer op: het getal komt twee keer voor.'] }
   ]
 });
 })();

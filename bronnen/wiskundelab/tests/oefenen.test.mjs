@@ -9,6 +9,8 @@ const ROOT = new URL('../../../', import.meta.url), lees = p => readFileSync(new
 const LABS = process.env.LAB ? process.env.LAB.split(',') : readdirSync(new URL('bronnen/wiskundelab/labs/', ROOT)).sort();
 const AANTAL = +(process.env.AANTAL || 40), FOUT = /NaN|undefined|Infinity|\[object|\bnull\b/, DUBBEL = /− −\s?\d|\+ -|--/;
 
+const T = { window: {} }; vm.runInNewContext(lees('site/onderdelen.js'), T); const TEGELS = T.window.ONDERDELEN;
+
 /** Laadt motor, delen, hulp en lab in een eigen omgeving met een pagina die niets doet. */
 export function laadLab(id) {
   const el = () => new Proxy(function () {}, { get: (t, k) => k === Symbol.toPrimitive ? () => '' : k === 'classList' ? { toggle() {}, add() {}, remove() {} } : k === 'dataset' ? {} : k === 'style' ? {} : k in t ? t[k] : (['querySelectorAll'].includes(k) ? () => [] : k === 'innerHTML' || k === 'textContent' || k === 'value' ? '' : k === 'querySelector' || k === 'closest' ? () => el() : () => el()), set: (t, k, v) => { t[k] = v; return true; } });
@@ -17,10 +19,10 @@ export function laadLab(id) {
     document: { querySelector: () => el(), querySelectorAll: () => [], getElementById: () => el(), createElement: () => el(), createElementNS: () => el(), addEventListener() {}, body: el(), head: el(), documentElement: el() }, UitlegHulp: { animaties: {}, html: () => '', koppel() {}, hervat: () => null } };
   W.window = W; W.globalThis = W; vm.createContext(W);
   const b = `bronnen/wiskundelab/labs/${id}/`, meta = JSON.parse(lees(b + 'meta.json'));
-  vm.runInContext(lees('site/gedeeld/grafiek.js'), W);
+  vm.runInContext(lees('site/gedeeld/niveau.js'), W); vm.runInContext(lees('site/gedeeld/grafiek.js'), W);
   for (const s of meta.scripts || []) vm.runInContext(lees(new URL(s, new URL('site/wiskunde/', ROOT)).href.replace(ROOT.href, '')), W);
   const delen = (meta.delen || []).map(d => lees(`bronnen/wiskundelab/delen/${d}.js`)).join('\n');
-  vm.runInContext(`const LAB_ID='${id}';\n` + lees('bronnen/wiskundelab/motor.js') + '\n' + delen + '\n' + (existsSync(new URL(b + 'hulp.js', ROOT)) ? lees(b + 'hulp.js') : '') + '\n' + lees(b + 'lab.js') + '\nwindow.LAB=LAB;window.getal=getal;window.pastVeld=pastVeld;', W);
+  vm.runInContext(`const LAB_ID='${id}';\n` + lees('bronnen/wiskundelab/motor.js') + '\n' + delen + '\n' + (existsSync(new URL(b + 'hulp.js', ROOT)) ? lees(b + 'hulp.js') : '') + '\n' + lees(b + 'lab.js') + '\nwindow.LAB=LAB;window.getal=getal;window.pastVeld=pastVeld;PROG={};maakNiveaus();window.NIVS=NIVS;window.stapOp=stapOp;', W);
   return { LAB: W.LAB, W, meta };
 }
 const goedBeeld = (s, waar) => { assert.ok(s && typeof s.svg === 'string' && s.svg.length > 20, `${waar}: leeg beeld`); const m = s.svg.match(FOUT); assert.ok(!m, `${waar}: ${m && s.svg.slice(Math.max(0, m.index - 60), m.index + 40)}`); assert.ok(s.alt, `${waar}: beeld zonder alt`); };
@@ -31,6 +33,10 @@ for (const id of LABS) test(id, () => {
   assert.equal(LAB.id, id); assert.equal(new Set(LAB.LEVELS.map(l => l.id)).size, LAB.LEVELS.length, 'dubbel niveau-id');
   goedBeeld(LAB.startBeeld(), 'startbeeld'); LAB.renderVrij();
   for (const w of LAB.WALKS) for (const s of w.s) { goedBeeld(s.sc(), `uitleg ${s.id || s.t}`); goedeTekst(s.p, `uitleg ${s.t}`); }
+  const ids = LAB.WALKS.flatMap(w => w.s.map(s => s.id)), VAN = LAB.uitlegNiv || {}, sleutels = (LAB.NIVEAUS || []).map(n => n[0]);
+  for (const [n, l] of Object.entries(VAN)) { assert.ok(sleutels.includes(n), `uitlegNiv: niveau ${n} bestaat niet`); l.forEach(i => assert.ok(ids.includes(i), `uitlegNiv: stap ${i} bestaat niet`)); }
+  const tegel = TEGELS.find(o => o.bestand === `wiskunde/${id}.html`), typen = { beide: 'vmbo,havo,vwo' }[tegel?.schooltype] || (tegel?.schooltype || '').split('/').join();
+  if (tegel && sleutels.length) assert.equal(typen, sleutels.filter(n => !['hoger', 'ho'].includes(n)).join(), 'schooltype van de tegel klopt niet met de niveaus');
   for (const L of LAB.LEVELS) for (let n = 0; n < AANTAL; n++) {
     const v = L.maak(), w = `${id} · ${L.title} · ${v.big}`;
     for (const k of ['tag', 'ask', 'big', 'res']) goedeTekst(v[k], `${w} (${k})`);

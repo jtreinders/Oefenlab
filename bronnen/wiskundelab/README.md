@@ -31,6 +31,7 @@ const LAB={id:'pythagoraslab',titel:'Pythagoraslab',LEVELS,startBeeld,startCap,W
   - `type:'getal'`: `velden:[{l, a, tol}]`, `diag`, `diagFn`, `paar`, `tip` en `uit`. Een veld met `check(tekst)` en `toon` controleert zelf vrije invoer, bijvoorbeeld een formule of een wortel.
   - `type:'keuze'`: `opts:[{t, ok, f}]`.
   - `type:'teken'`: een sleeppunt.
+- Niveaus: `NIVEAUS:[['havo','havo'],['vwo','vwo']]` in `LAB`, `niv:['vwo']` bij een onderdeel en `uitlegNiv:{vwo:['stap-id']}` voor uitlegstappen die pas op dat niveau beginnen. De motor maakt de knoppen, de regel *Extra op …* en de labels (LABSTIJL.md §4a).
 - `scene(fase)` geeft het beeld; `fase` is het aantal afgeronde stappen. Verklap het antwoord niet voordat de stap klaar is.
 - Helpers uit de motor: `rnd`, `kies`, `hussel`, `nl`, `pt`, `r1`, `r2`, `ggd`, `toon`, `caption`, `schuif`, `vrijKop`, `leegBeeld`, `lees`, `bewaar` en `TK` (slepen).
 

@@ -200,6 +200,9 @@ const HULP={
     snap:`<p>Waarom staat er een <b>macht</b> in een formule voor het gewicht van een vis? Een grotere vis groeit niet alleen in de lengte. Hij wordt ook hoger en dikker.</p><div data-uh-anim="vb-vis"></div><p>Daarom wordt de grafiek steeds steiler. Een rechte lijn past hier niet.</p>`},
   'wortelverband':{
     snap:`<p>Een wortelgrafiek gaat eerst snel omhoog en daarna steeds langzamer. Dat zie je als je een <b>vierkant</b> van tegels legt.</p><div data-uh-anim="vb-vierkant"></div><p>Voor een zijde die twee keer zo lang is, heb je vier keer zo veel tegels nodig. De zijde groeit dus steeds trager.</p>`},
+  'wortel-oplossen':{
+    snap:`<p>Een wortel en een kwadraat zijn elkaars <b>omgekeerde</b>, net als plus en min. Kijk eerst met een makkelijk getal.</p><p class="uh-som">7² = 49, en √49 = 7<br>√x = 7, dus x = 7² = 49</p><p>Staat er nog een getal voor de wortel? Dat moet eerst weg. Daarna pas kwadrateer je.</p>`,
+    voorkennis:[{naar:'../rekenen/machten-wortels.html',tekst:'Machten en wortels',waarom:'Daar oefen je met kwadraten en wortels.'}]},
   'inklemmen':{
     snap:`<p>Inklemmen lijkt op het spel <b>hoger of lager</b>. Je raadt een getal en kijkt of het te weinig of genoeg is. Zo schuiven de wanden naar elkaar toe.</p><div data-uh-anim="vb-klem"></div><p>Schrijf altijd beide getallen op: het laatste dat te weinig is en het eerste dat genoeg is.</p>`},
   'omgekeerd':{

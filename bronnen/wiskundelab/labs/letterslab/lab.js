@@ -1,5 +1,5 @@
-/* Rekenen met letters (havo leerjaar 2): gelijksoortige termen, producten van termen, haakjes wegwerken,
-   machten, breuken met letters en rekenen in de wetenschappelijke notatie.
+/* Rekenen met letters (havo leerjaar 2 en 3): gelijksoortige termen, producten van termen, haakjes wegwerken,
+   machten (ook delen, exponent 0 en negatief), breuken met letters, wetenschappelijke notatie en formules omschrijven.
    Eigen nakijker: de invoer wordt exact herleid tot een veelterm in meerdere letters. Een antwoord is goed
    als het gelijk is aan het goede antwoord én helemaal herleid: geen haakjes, elke letter één keer per term,
    hooguit één getal per term en geen gelijksoortige termen meer. */
@@ -302,14 +302,93 @@ function vWetenschap(){
     res:`${opg} = ${wetTxt(M,E)}`};
 }
 
+/* ---------- machten delen, exponent 0 en negatieve exponenten (id 8) ---------- */
+const machtTxt=(c,v,e)=>`${c===1?'':nl(c)}${v}${e===1?'':supTxt(e)}`;
+// Als breuk zonder negatieve exponent ('zonder'), of als macht zonder breuk ('macht').
+function machtVeld(goed,wens,toon){
+  return {l:'=',tekst:true,toon,a:0,check:t=>{const v=leesVT(t),s=normaal(t);return !!v&&gelijkVT(v,goed)&&(wens==='macht'?!s.includes('/'):!s.includes('^-'))&&typeof vorm(t,{breuk:true})==='object';}};
+}
+function machtDiag(inv,goed,wens,fouten){
+  const v=leesVT(inv[0]),s=normaal(inv[0]);
+  if(v&&gelijkVT(v,goed)){if(wens==='macht'&&s.includes('/'))return 'Dat klopt, maar schrijf het als macht, zonder breuk.';if(wens!=='macht'&&s.includes('^-'))return 'Dat klopt, maar er staat nog een negatieve exponent. Schrijf een breuk.';if(!/[a-z]/.test(s)&&s.includes('^'))return 'Dat klopt, maar reken de macht nog uit.';}
+  return formuleDiag(inv,goed,fouten,{breuk:true});
+}
+function vDelen(){
+  const soort=rnd(0,5),v=kies(['a','x','p']),n=rnd(2,4),d=rnd(2,5),m=n+d,K=['²','³','⁴','⁵','⁶','^','⁻','/'];
+  const maak=(opg,goed,regel,sc,steps,uitk)=>({tag:'machten delen',ask:'Herleid.',big:opg,cap:['Machten delen',regel],scene:sc,steps,res:`${opg} = ${uitk}`});
+  if(soort<=1){                                             // delen, zonder of met getallen
+    const c=soort?rnd(2,6):1,g=soort?rnd(2,5):1,opg=soort?`(${c*g}${v}${supTxt(m)}) : (${g}${v}${supTxt(n)})`:`${v}${supTxt(m)} : ${v}${supTxt(n)}`,goed=vt([[c,{[v]:d}]]),uitk=machtTxt(c,v,d);
+    const regel=soort?'Deel de getallen. Trek de exponenten van elkaar af.':`${v}ᵐ : ${v}ⁿ = ${v}ᵐ⁻ⁿ: trek de exponenten van elkaar af.`;
+    const fouten=[[vt([[c,{[v]:m+n}]]),'Optellen hoort bij keer. Bij delen trek je de exponenten van elkaar af.'],[vt([[c,{[v]:m/n}]]),'Deel de exponenten niet. Trek ze van elkaar af.'],[vt([[c*g-g,{[v]:d}]]),'Deel de getallen op elkaar, trek ze niet af.']].filter(([h])=>[...h.values()].every(t=>Number.isInteger(t.e[v]))&&!gelijkVT(h,goed));
+    return maak(opg,goed,regel,fa=>fa>=1?blad(opg,soort?[`${c*g} : ${g} = ${c}`,`${v}${supTxt(m)} : ${v}${supTxt(n)} = ${v}${supTxt(m)}⁻${supTxt(n)}`,...(fa>=2?['= '+uitk]:[])]:[`= ${v}${supTxt(m)}⁻${supTxt(n)}`,...(fa>=2?['= '+uitk]:[])]):blad(opg,['= ?']),[
+      {t:'De exponent',tussen:true,type:'getal',hint:`Trek de exponenten van elkaar af: ${m} − ${n}.`,velden:[{l:`exponent van ${v}`,a:d}],diag:[[m+n,'Bij delen trek je af. Optellen hoort bij keer.']],tip:`${m} − ${n}`,uit:`${m} − ${n} = ${d}`},
+      {t:'Schrijf zo kort mogelijk',type:'getal',hint:regel,velden:[formuleVeld('=',goed)],knoppen:K,diagFn:(w,inv)=>formuleDiag(inv,goed,fouten),tip:regel,uit:`${opg} = ${uitk}`}],uitk);}
+  if(soort===2){                                            // exponent 0
+    const k=rnd(2,9),[opg,uit,foutG,fm]=kies([[`${v}${supTxt(m)} : ${v}${supTxt(m)}`,1,0,`${v}⁰ is niet 0. Een getal gedeeld door zichzelf is 1.`],[`${k} · ${v}⁰`,k,0,`${v}⁰ is 1, niet 0.`],[`${v}⁰ + ${k}`,k+1,k,`${v}⁰ is 1, niet 0.`],[`(${k}${v})⁰`,1,k,'Alles tussen de haakjes staat tot de macht 0. Dan komt er 1 uit.']]),regel=`${v}⁰ = 1 (als ${v} niet 0 is).`;
+    return maak(opg,getalVT(uit),regel,fa=>blad(opg,fa>=1?['= '+uit]:['= ?']),[{t:'Reken uit',type:'getal',hint:`Een macht met exponent 0 is altijd 1. (Alleen 0⁰ bestaat niet.)`,velden:[{l:'=',a:uit}],diag:[[foutG,fm]].filter(x=>x[0]!==uit),tip:regel,uit:`${opg} = ${uit}`}],String(uit));}
+  if(soort===3){                                            // zonder negatieve exponent
+    const c=kies([1,1,rnd(2,7)]),opg=machtTxt(c,v,-n),goed=vt([[c,{[v]:-n}]]),uitk=toonVT(goed),regel=`${v}⁻ⁿ = 1/${v}ⁿ: de min in de exponent betekent delen.`;
+    const q=maak(opg,goed,regel,fa=>blad(opg,fa>=1?[...(c>1?[`= ${c} · 1/${v}${supTxt(n)}`]:[]),'= '+uitk]:['= ?']),[{t:'Schrijf zonder negatieve exponent',type:'getal',hint:`${v}${supTxt(-n)} is 1 gedeeld door ${v}${supTxt(n)}.${c>1?` De ${c} blijft in de teller.`:''}`,velden:[machtVeld(goed,'zonder',uitk)],knoppen:K,
+      diagFn:(w,inv)=>machtDiag(inv,goed,'zonder',[[vt([[-c,{[v]:n}]]),'De min in de exponent maakt het getal niet negatief. Hij betekent: delen.'],...(c>1?[[vt([[1/c,{[v]:-n}]]),`De exponent hoort alleen bij ${v}. De ${c} blijft in de teller.`]]:[])]),tip:regel,uit:`${opg} = ${uitk}`}],uitk);
+    q.ask='Schrijf zonder negatieve exponent. Typ een breuk als teller/noemer.';return q;}
+  if(soort===4){                                            // als macht, met negatieve exponent
+    const breuk=Math.random()<.5,opg=breuk?`1/${v}${supTxt(d)}`:`${v}${supTxt(n)} : ${v}${supTxt(m)}`,goed=vt([[1,{[v]:-d}]]),uitk=v+supTxt(-d),regel=breuk?`1/${v}ⁿ = ${v}⁻ⁿ`:'Trek de exponenten af. Komt er een negatief getal uit? Dat mag.';
+    const q=maak(opg,goed,regel,fa=>blad(opg,fa>=1?[...(breuk?[]:[`= ${v}${supTxt(n)}⁻${supTxt(m)}`]),'= '+uitk]:['= ?']),[{t:`Schrijf als macht van ${v}`,type:'getal',hint:breuk?`Eén gedeeld door ${v}${supTxt(d)}: de exponent wordt negatief.`:`${n} − ${m} = ${nl(-d)}`,velden:[machtVeld(goed,'macht',uitk)],knoppen:K,
+      diagFn:(w,inv)=>machtDiag(inv,goed,'macht',[[vt([[1,{[v]:d}]]),breuk?`${v}${supTxt(d)} staat in de noemer. Dan krijgt de exponent een min.`:`Let op de volgorde: ${n} − ${m}, niet ${m} − ${n}.`],[vt([[-1,{[v]:d}]]),'De min hoort in de exponent, niet voor de letter.']]),tip:regel,uit:`${opg} = ${uitk}`}],uitk);
+    q.ask=`Schrijf als macht van ${v}, zonder breuk.`;return q;}
+  const g=kies([2,3,4,5,10]),e=g>3?2:rnd(2,3),N=g**e,opg=g+supTxt(-e),goed=getalVT(1/N),uitk=`1/${N}`,regel=`g⁻ⁿ = 1/gⁿ: reken eerst ${g}${supTxt(e)} uit.`;
+  const q=maak(opg,goed,regel,fa=>blad(opg,fa>=1?[`= 1/${g}${supTxt(e)}`,...(fa>=2?['= '+uitk]:[])]:['= ?']),[
+    {t:`Reken ${g}${supTxt(e)} uit`,tussen:true,type:'getal',hint:Array(e).fill(g).join(' · '),velden:[{l:g+supTxt(e),a:N}],diag:[[g*e,`${g}${supTxt(e)} is ${Array(e).fill(g).join(' · ')}, niet ${g} · ${e}.`]].filter(x=>x[0]!==N),tip:Array(e).fill(g).join(' · '),uit:`${g}${supTxt(e)} = ${N}`},
+    {t:'Schrijf als breuk',type:'getal',hint:'De min in de exponent betekent: 1 gedeeld door de macht.',velden:[machtVeld(goed,'zonder',uitk)],knoppen:['/'],diagFn:(w,inv)=>machtDiag(inv,goed,'zonder',[[getalVT(-N),'Er komt geen negatief getal uit. De min betekent: 1 gedeeld door de macht.'],[getalVT(N),'Dat hoort bij de positieve exponent. De min betekent: 1 gedeeld door de macht.']]),tip:regel,uit:`${opg} = ${uitk}`}],uitk);
+  q.ask='Schrijf als breuk.';return q;
+}
+
+/* ---------- formule omschrijven (id 9): één letter vrijmaken ---------- */
+const zonderIs=t=>String(t).replace(/^\s*[a-z]\s*=/i,'');
+// Goed is elke formule zonder =-teken die gelijk is aan het antwoord; "y = " ervoor mag.
+const vrijVeld=(l,goed,toon)=>({l,tekst:true,toon,a:0,check:t=>{const v=leesVT(zonderIs(t));return !!v&&gelijkVT(v,goed);}});
+const vrijDiag=(inv,goed,fouten)=>{const v=leesVT(zonderIs(inv[0]));if(!v)return 'Dat kan ik niet lezen. Schrijf bijvoorbeeld 5 − 3x of (K − 5)/2.';for(const [h,m] of fouten)if(h&&!gelijkVT(h,goed)&&gelijkVT(v,h))return m;return gelijkVT(v,prod(getalVT(-1),goed))?'Let op de tekens: alles is precies andersom.':null;};
+const OMSCHRIJF=[
+  {f:'O = l · b',ctx:'De oppervlakte O van een rechthoek is de lengte l keer de breedte b.',vrij:'b',uit:'O/l',doe:'delen door l',nee:['keer l','l eraf trekken'],fout:[['o*l','Bij O = l · b staat er keer l. Het omgekeerde is delen door l.'],['l/o','Andersom: deel O door l.'],['o-l','Er staat keer l. Dan haal je l weg door te delen, niet door af te trekken.']]},
+  {f:'E = P · t',ctx:'De energie E is het vermogen P keer de tijd t.',vrij:'t',uit:'E/P',doe:'delen door P',nee:['keer P','P eraf trekken'],fout:[['e*p','Het omgekeerde van keer P is delen door P.'],['p/e','Andersom: deel E door P.'],['e-p','Er staat keer P. Dan haal je P weg door te delen, niet door af te trekken.']]},
+  {f:'U = I · R',ctx:'De spanning U is de stroomsterkte I keer de weerstand R.',vrij:'I',uit:'U/R',doe:'delen door R',nee:['keer R','R eraf trekken'],fout:[['u*r','Het omgekeerde van keer R is delen door R.'],['r/u','Andersom: deel U door R.'],['u-r','Er staat keer R. Dan haal je R weg door te delen, niet door af te trekken.']]},
+  {f:'d = m : V',ctx:'De dichtheid d is de massa m gedeeld door het volume V.',vrij:'m',uit:'d · V',doe:'keer V',nee:['delen door V','V eraf trekken'],fout:[['d/v','Het omgekeerde van delen door V is keer V.'],['v/d','Het omgekeerde van delen door V is keer V.']]}];
+function vOmschrijven(){
+  const soort=rnd(0,3);
+  if(soort===3){const F=kies(OMSCHRIJF),goed=L(asc(F.uit)),fouten=F.fout.map(([h,m])=>[L(h),m]);
+    return {tag:'formule omschrijven',ask:F.ctx,big:`${F.f}. Maak ${F.vrij} vrij.`,cap:['Formule omschrijven',`Je wilt een formule die begint met ${F.vrij} = …`],
+      scene:fa=>blad(F.f,fa>=2?['↓ '+F.doe,`${F.vrij} = ${F.uit}`]:fa>=1?['↓ '+F.doe]:[`${F.vrij} = ?`]),
+      steps:[{t:'Wat doe je aan beide kanten?',tussen:true,type:'keuze',hint:`Kijk wat er met ${F.vrij} gebeurt. Doe het omgekeerde.`,opts:hussel([{t:F.doe,ok:true},...F.nee.map(t=>({t,f:`Kijk wat er met ${F.vrij} gebeurt in ${F.f}. Doe het omgekeerde.`}))]),uit:F.doe},
+        {t:`Schrijf ${F.vrij} = …`,type:'getal',hint:`Aan beide kanten ${F.doe}.`,velden:[vrijVeld(`${F.vrij} =`,goed,F.uit)],knoppen:['/','·','(',')'],diagFn:(w,inv)=>vrijDiag(inv,goed,fouten),tip:`Aan beide kanten ${F.doe}.`,uit:`${F.vrij} = ${F.uit}`}],
+      res:`${F.f} geeft ${F.vrij} = ${F.uit}`};}
+  if(soort===2){const F=kies([{A:'K',n:'n',a:6,b:40,c:'De kosten K (euro) van een feest met n gasten.'},{A:'K',n:'t',a:2,b:3,c:'De kosten K (euro) van een taxirit van t kilometer.'},{A:'H',n:'t',a:4,b:12,c:'De hoogte H (cm) van een plant na t weken.'},{A:'F',n:'C',a:1.8,b:32,c:'De temperatuur in graden Fahrenheit (F) bij C graden Celsius.'}]),A=F.A.toLowerCase(),k=F.a,g=L(`(${A}-${F.b})/${k}`),toonG=`(${F.A} − ${F.b})/${nl(k)}`,f=`${F.A} = ${nl(k)}${F.n} + ${F.b}`;
+    return {tag:'formule omschrijven',ask:F.c,big:`${f}. Maak ${F.n} vrij.`,cap:['Formule omschrijven','Werk terug: wat er het laatst bij kwam, haal je er het eerst af.'],
+      scene:fa=>blad(f,fa>=1?[`${F.A} − ${F.b} = ${nl(k)}${F.n}`,...(fa>=2?[`${F.n} = ${toonG}`]:[])]:[`${F.n} = ?`]),
+      steps:[{t:`Haal eerst ${F.b} weg`,tussen:true,type:'getal',hint:`Trek aan beide kanten ${F.b} af. Rechts blijft ${nl(k)}${F.n} over.`,velden:[vrijVeld(`${nl(k)}${F.n} =`,L(`${A}-${F.b}`),`${F.A} − ${F.b}`)],knoppen:['−','+'],diagFn:(w,inv)=>vrijDiag(inv,L(`${A}-${F.b}`),[[L(`${A}+${F.b}`),`Er staat + ${F.b}. Het omgekeerde is ${F.b} eraf trekken.`]]),tip:`Aan beide kanten − ${F.b}.`,uit:`${nl(k)}${F.n} = ${F.A} − ${F.b}`},
+        {t:`Schrijf ${F.n} = …`,type:'getal',hint:`Deel nu alles door ${nl(k)}. Zet haakjes om ${F.A} − ${F.b}.`,velden:[vrijVeld(`${F.n} =`,g,toonG)],knoppen:['(',')','/','−'],diagFn:(w,inv)=>vrijDiag(inv,g,[[L(`${A}-${F.b}/${k}`),`Je deelt nu alleen ${F.b} door ${nl(k)}. Zet haakjes: (${F.A} − ${F.b})/${nl(k)}.`],[L(`${A}/${k}-${F.b}`),`Deel ook ${F.b} door ${nl(k)}.`],[L(`(${A}-${F.b})*${k}`),`Er staat keer ${nl(k)}. Het omgekeerde is delen door ${nl(k)}.`]]),tip:`Deel ${F.A} − ${F.b} in z’n geheel door ${nl(k)}.`,uit:`${F.n} = ${toonG}`}],
+      res:`${f} geeft ${F.n} = ${toonG}`};}
+  // ax + by = c met b een deler van a en c
+  const b=soort===0?1:kies([2,3,4,5,-2,-3]),p=nz(1,4),q=nz(1,6),a=-p*b,c=q*b,y=vt([[p,{x:1}],[q,{}]]),by=vt([[-a,{x:1}],[c,{}]]);
+  const f=`${opgave([[a,'x'],[b,'y']])} = ${nl(c)}`,yT=toonVT(y),byT=toonVT(by),bT=co(b,'y');
+  const stap1={t:`Breng ${co(a,'x')} naar de andere kant`,type:'getal',tussen:b!==1,hint:`Aan beide kanten ${a>0?`${co(a,'x')} eraf trekken`:`${co(-a,'x')} erbij optellen`}. Links blijft ${bT} over.`,velden:[vrijVeld(`${bT} =`,by,byT)],knoppen:['+','−'],
+    diagFn:(w,inv)=>vrijDiag(inv,by,[[vt([[a,{x:1}],[c,{}]]),`Links verdwijnt ${co(a,'x')} als je aan beide kanten ${a>0?'aftrekt':'optelt'}. Let op het teken rechts.`],[vt([[c-a,{x:1}]]),`Een term met x en een getal mag je niet samennemen.`]]),tip:`Aan beide kanten ${a>0?'−':'+'} ${co(Math.abs(a),'x')}.`,uit:`${bT} = ${byT}`};
+  const steps=[stap1];
+  if(b!==1)steps.push({t:`Deel alles door ${nl(b)}`,type:'getal',hint:`Deel elke term aan de rechterkant door ${nl(b)}.${b<0?' Delen door een negatief getal draait de tekens om.':''}`,velden:[vrijVeld('y =',y,yT)],knoppen:['+','−'],
+    diagFn:(w,inv)=>vrijDiag(inv,y,[[vt([[p,{x:1}],[c,{}]]),`Deel ook ${nl(c)} door ${nl(b)}.`],[vt([[-a,{x:1}],[q,{}]]),`Deel ook ${co(-a,'x')} door ${nl(b)}.`]]),tip:`Elke term gedeeld door ${nl(b)}.`,uit:`y = ${yT}`});
+  return {tag:'formule omschrijven',ask:'Schrijf de formule in de vorm y = …',big:f,cap:['y vrijmaken','Doe steeds links en rechts hetzelfde, tot y alleen staat.'],
+    scene:fa=>blad(f,fa>=steps.length?[...(b!==1?[`${bT} = ${byT}`]:[]),`y = ${yT}`]:fa>=1?[`${bT} = ${byT}`]:['y = ?']),steps,res:`${f} geeft y = ${yT}`};
+}
+
 const LEVELS=[
   {id:1,title:'Gelijksoortige termen',ex:'3a + 5a − 2a = 6a',desc:'Neem termen met dezelfde letters en machten samen.',maak:vTermen},
   {id:2,title:'Termen vermenigvuldigen',ex:'3a · 4b = 12ab',desc:'Getallen keer elkaar, letters erachter.',maak:vProduct},
   {id:3,title:'Haakjes wegwerken',ex:'−2(x − 4) = −2x + 8',desc:'Wat voor de haakjes staat, keer elke term erin.',maak:vHaakjes},
   {id:4,title:'Machten',ex:'a³ · a⁴ = a⁷',desc:'Keer, macht van een macht, macht van een product, en optellen.',maak:vMachten},
+  {id:8,title:'Machten delen',ex:'a⁷ : a³ = a⁴ · a⁰ = 1 · a⁻² = 1/a²',desc:'Delen, exponent 0 en negatieve exponenten.',maak:vDelen},
   {id:5,title:'Breuken met letters',ex:'a/2 + a/3 = 5a/6',desc:'Optellen, vermenigvuldigen en delen.',maak:vBreuk},
   {id:6,title:'Wetenschappelijke notatie',ex:'(3 · 10⁴) · (2 · 10³) = 6 · 10⁷',desc:'Schrijven en rekenen met machten van 10.',maak:vWetenschap},
-  {id:7,title:'Alles door elkaar',ex:'welke regel past?',desc:'Alle onderdelen door elkaar.',maak:()=>kies([vTermen,vProduct,vHaakjes,vMachten,vBreuk,vWetenschap])()},
+  {id:9,title:'Formule omschrijven',ex:'6x + 2y = 10 → y = −3x + 5',desc:'Maak één letter vrij, ook in formules uit andere vakken.',maak:vOmschrijven},
+  {id:7,title:'Alles door elkaar',ex:'welke regel past?',desc:'Alle onderdelen door elkaar.',maak:()=>kies([vTermen,vProduct,vHaakjes,vMachten,vDelen,vBreuk,vWetenschap,vOmschrijven])()},
 ];
 const startBeeld=()=>tegels(vt([[2,{a:2}],[3,{a:1}],[2,{b:1}],[4,{}]]),'2a² + 3a + 2b + 4','vier soorten termen');
 
@@ -324,7 +403,7 @@ function renderVrij(){
     <p class="formule" id="vform" aria-live="polite"></p>
     ${schuif('a','a',-5,5,1,V.a)}${schuif('b','b',-5,5,1,V.b)}
     <table class="telling"><tbody id="vtab"></tbody></table>
-    <p class="small">Voorbeelden: <button type="button" class="link" data-vb="2a · 3a²">2a · 3a²</button> · <button type="button" class="link" data-vb="(2a)³">(2a)³</button> · <button type="button" class="link" data-vb="4a + 3b − a + 2b">4a + 3b − a + 2b</button> · <button type="button" class="link" data-vb="a/2 + a/3">a/2 + a/3</button> · <button type="button" class="link" data-vb="(a + b)(a − b)">(a + b)(a − b)</button></p></section>`;
+    <p class="small">Voorbeelden: <button type="button" class="link" data-vb="2a · 3a²">2a · 3a²</button> · <button type="button" class="link" data-vb="(2a)³">(2a)³</button> · <button type="button" class="link" data-vb="4a + 3b − a + 2b">4a + 3b − a + 2b</button> · <button type="button" class="link" data-vb="a/2 + a/3">a/2 + a/3</button> · <button type="button" class="link" data-vb="a² : a⁵">a² : a⁵</button> · <button type="button" class="link" data-vb="(3a)⁰">(3a)⁰</button> · <button type="button" class="link" data-vb="(a + b)(a − b)">(a + b)(a − b)</button></p></section>`;
   const inp=$('#vf');inp.oninput=()=>{V.f=inp.value;vrijBeeld();};
   $('#left').querySelectorAll('[data-vins]').forEach(b=>b.onclick=()=>{const p=inp.selectionStart??inp.value.length;inp.value=inp.value.slice(0,p)+b.dataset.vins+inp.value.slice(inp.selectionEnd??p);inp.focus();V.f=inp.value;vrijBeeld();});
   $('#left').querySelectorAll('[data-vb]').forEach(b=>b.onclick=()=>{inp.value=b.dataset.vb;V.f=inp.value;vrijBeeld();});
@@ -366,6 +445,10 @@ const WALKS=[
     {id:'macht-macht',t:'Macht van een macht',p:'(a³)² = a³ · a³ = <b>a⁶</b>. Vermenigvuldig de exponenten.',sc:()=>factorRij('(a³)²',[['a','a','a'],['a','a','a']],'= a⁶')},
     {id:'macht-product',t:'Macht van een product',p:'(2a)³ = 2a · 2a · 2a = <b>8a³</b>. Ook het getal gaat tot de macht: 2³ = 8.',sc:()=>factorRij('(2a)³',[['2','a'],['2','a'],['2','a']],'= 8a³')},
     {id:'optellen-anders',t:'Optellen is anders',p:'a³ + a³ = <b>2a³</b>, en a³ · a³ = <b>a⁶</b>. Bij optellen blijft de exponent gelijk; alleen bij keer tel je exponenten op. a² + a³ kun je niet korter schrijven.',sc:()=>blad('a³ + a³ en a³ · a³',['a³ + a³ = 2a³','a³ · a³ = a⁶'])}]},
+  {n:'Machten delen',s:[
+    {id:'machten-delen',t:'Delen: exponenten aftrekken',p:'a⁵ : a² = <b>a³</b>. Boven staan 5 letters a, onder 2. Twee keer valt er een a tegen een a weg. Dus trek je de exponenten van elkaar af: 5 − 2 = 3.',sc:()=>blad('a⁵ : a²',['= a⁵⁻²','= a³'])},
+    {id:'exponent-nul',t:'Exponent 0',p:'a³ : a³ = a³⁻³ = a⁰. Maar een getal gedeeld door zichzelf is 1. Dus <b>a⁰ = 1</b>, voor elk getal a behalve 0.',sc:()=>blad('a³ : a³',['= a⁰','= 1'])},
+    {id:'exponent-negatief',t:'Negatieve exponent',p:'a² : a⁵ = a²⁻⁵ = <b>a⁻³</b>. Er blijven onder drie letters a over: <b>1/a³</b>. Een min in de exponent betekent dus delen. Zo is 2⁻³ = 1/2³ = 1/8.',sc:()=>blad('a² : a⁵',['= a⁻³','= 1/a³'])}]},
   {n:'Breuken',s:[
     {id:'breuk-gelijknamig',t:'Gelijknamige breuken',p:'a/5 + 2a/5 = <b>3a/5</b>. De noemers zijn gelijk: tel de tellers op, de noemer blijft.',sc:()=>blad('a/5 + 2a/5',['= (a + 2a)/5','= 3a/5'])},
     {id:'breuk-gelijknamig-maken',t:'Eerst gelijknamig maken',p:'a/2 + a/3: maak de noemers gelijk. 6 is deelbaar door 2 en 3. a/2 = 3a/6 en a/3 = 2a/6. Samen <b>5a/6</b>.',sc:()=>blad('a/2 + a/3',['= 3a/6 + 2a/6','= 5a/6'])},
@@ -374,18 +457,25 @@ const WALKS=[
     {id:'notatie-groot',t:'Grote getallen',p:'4 500 000 = <b>4,5 · 10⁶</b>. Zet de komma na het eerste cijfer. De komma schuift 6 plaatsen: dat is de exponent. Het getal voor de 10-macht ligt <b>tussen 1 en 10</b>.',sc:()=>blad('4 500 000',['= 4,5 · 1 000 000','= 4,5 · 10⁶'])},
     {id:'notatie-klein',t:'Kleine getallen',p:'0,00032 = <b>3,2 · 10⁻⁴</b>. De komma schuift 4 plaatsen naar rechts: de exponent is negatief.',sc:()=>blad('0,00032',['= 3,2 · 0,0001','= 3,2 · 10⁻⁴'])},
     {id:'notatie-rekenen',t:'Rekenen',p:'(3 · 10⁴) · (2 · 10³) = 6 · 10⁷. Getallen met elkaar, en 10⁴ · 10³ = 10⁷ (exponenten optellen). Komt er 20 · 10⁷ uit, schrijf dan <b>2 · 10⁸</b>.',sc:()=>blad('(4 · 10⁵) · (5 · 10²)',['= 20 · 10⁷','= 2 · 10⁸'])}]},
+  {n:'Formule omschrijven',s:[
+    {id:'omschrijf-terug',t:'Eén letter vrijmaken',p:'K = 5n + 25 rekent van n naar K. Wil je van K naar n? Werk dan terug. Eerst 25 eraf: K − 25 = 5n. Dan delen door 5: <b>n = (K − 25)/5</b>. De haakjes zijn nodig: je deelt alles door 5.',sc:()=>blad('K = 5n + 25',['K − 25 = 5n','n = (K − 25)/5'])},
+    {id:'omschrijf-y',t:'Naar de vorm y = …',p:'6x + 2y = 10. Trek links en rechts 6x af: 2y = −6x + 10. Deel <b>elke</b> term door 2: <b>y = −3x + 5</b>. Nu zie je meteen het hellingsgetal en het startgetal.',sc:()=>blad('6x + 2y = 10',['2y = −6x + 10','y = −3x + 5'])},
+    {id:'omschrijf-product',t:'Formules met keer',p:'s = v · t. Je wilt t weten. Er staat keer v, dus deel je links en rechts door v: <b>t = s/v</b>. Bij een deling doe je het omgekeerde: uit d = m : V volgt m = d · V.',sc:()=>blad('s = v · t',['↓ delen door v','t = s/v'])}]},
   {n:'Veelgemaakte fouten',s:[
     {id:'fout-plus-keer',t:"Plus of keer",p:"Bij <b>optellen</b> blijft de macht gelijk: a³ + a³ = 2a³. Bij <b>vermenigvuldigen</b> tel je de exponenten op: a³ · a³ = a⁶.",sc:()=>foutBeeld("a³ + a³ = a⁶","a³ + a³ = 2a³\na³ · a³ = a⁶")},
     {id:'fout-exponenten',t:"Exponenten bij keer",p:"a³ · a⁴: tel de exponenten op, vermenigvuldig ze niet. Schrijf het uit als je twijfelt: 3 + 4 = 7 factoren.",sc:()=>foutBeeld("a³ · a⁴ = a¹²","a³ · a⁴ = a⁷")},
     {id:'fout-getal-macht',t:"Getal tot de macht",p:"Bij (2a)³ gaat ook de 2 tot de derde macht: 2³ = 8.",sc:()=>foutBeeld("(2a)³ = 2a³","(2a)³ = 8a³")},
     {id:'fout-samennemen',t:"a en b samennemen",p:"3a + 2b kun je niet korter schrijven: a en b zijn <b>niet gelijksoortig</b>.",sc:()=>foutBeeld("3a + 2b = 5ab","3a + 2b blijft 3a + 2b")},
-    {id:'fout-min-haakjes',t:"Min voor haakjes",p:"De min geldt voor <b>alle</b> termen tussen de haakjes.",sc:()=>foutBeeld("−(a − 5) = −a − 5","−(a − 5) = −a + 5")}]},
+    {id:'fout-min-haakjes',t:"Min voor haakjes",p:"De min geldt voor <b>alle</b> termen tussen de haakjes.",sc:()=>foutBeeld("−(a − 5) = −a − 5","−(a − 5) = −a + 5")},
+    {id:'fout-delen',t:'Exponenten bij delen',p:'Bij delen trek je de exponenten <b>af</b>. Je deelt ze niet.',sc:()=>foutBeeld('a⁶ : a² = a³','a⁶ : a² = a⁴')},
+    {id:'fout-negatief',t:'Negatieve exponent',p:'Een min in de exponent maakt het getal niet negatief. Hij betekent <b>1 gedeeld door</b> de macht.',sc:()=>foutBeeld('2⁻³ = −8','2⁻³ = 1/2³ = 1/8')},
+    {id:'fout-omschrijven',t:'Niet alles gedeeld',p:'Deel je door 2, dan deel je <b>elke</b> term door 2.',sc:()=>foutBeeld('2y = −6x + 10\ny = −3x + 10','2y = −6x + 10\ny = −3x + 5')}]},
 ];
 
 const LAB={id:'letterslab',titel:'Rekenen met letters',LEVELS,startBeeld,startCap:'Rekenen met letters',WALKS,HULP,renderVrij,
   leerpadNoot:'Typ formules zoals 3a^2 + 2ab of 3a² + 2ab, en een breuk als 5a/6. Herleiden met haakjes in leerjaar 3 oefen je bij <a href="herleidlab.html">Herleiden</a>.',
   uitlegInfo:['Wat is herleiden?','Herleiden is een formule zo kort mogelijk opschrijven zonder dat de waarde verandert. Vul je getallen in voor de letters, dan komt er voor en na het herleiden hetzelfde uit.'],
-  doelen:['Je kunt gelijksoortige termen herkennen en samennemen.','Je kunt termen met letters vermenigvuldigen.','Je kunt haakjes wegwerken en daarna herleiden.','Je kunt rekenen met machten: keer, macht van een macht, macht van een product en optellen.','Je kunt breuken met letters optellen, vermenigvuldigen en delen.','Je kunt getallen in de wetenschappelijke notatie schrijven en ermee rekenen.'],
+  doelen:['Je kunt gelijksoortige termen herkennen en samennemen.','Je kunt termen met letters vermenigvuldigen.','Je kunt haakjes wegwerken en daarna herleiden.','Je kunt rekenen met machten: keer, macht van een macht, macht van een product en optellen.','Je kunt machten op elkaar delen en je weet wat een exponent 0 en een negatieve exponent betekenen.','Je kunt breuken met letters optellen, vermenigvuldigen en delen.','Je kunt getallen in de wetenschappelijke notatie schrijven en ermee rekenen.','Je kunt een formule omschrijven: één letter vrijmaken.'],
   opRij:`<table><thead><tr><th>Regel</th><th>Voorbeeld</th></tr></thead><tbody>
     <tr><td>gelijksoortige termen samennemen</td><td>3a + 5a − 2a = 6a</td></tr>
     <tr><td>getallen keer, letters erachter</td><td>3a · 4b = 12ab</td></tr>
@@ -393,6 +483,9 @@ const LAB={id:'letterslab',titel:'Rekenen met letters',LEVELS,startBeeld,startCa
     <tr><td>aᵐ · aⁿ = aᵐ⁺ⁿ</td><td>a³ · a⁴ = a⁷</td></tr>
     <tr><td>(aᵐ)ⁿ = aᵐ·ⁿ</td><td>(a³)² = a⁶</td></tr>
     <tr><td>(ab)ⁿ = aⁿbⁿ</td><td>(2a)³ = 8a³</td></tr>
-    <tr><td>10ᵐ · 10ⁿ = 10ᵐ⁺ⁿ</td><td>(3 · 10⁴) · (2 · 10³) = 6 · 10⁷</td></tr></tbody></table>`};
+    <tr><td>aᵐ : aⁿ = aᵐ⁻ⁿ</td><td>a⁷ : a³ = a⁴</td></tr>
+    <tr><td>a⁰ = 1 en a⁻ⁿ = 1/aⁿ</td><td>2⁻³ = 1/8</td></tr>
+    <tr><td>10ᵐ · 10ⁿ = 10ᵐ⁺ⁿ</td><td>(3 · 10⁴) · (2 · 10³) = 6 · 10⁷</td></tr>
+    <tr><td>omschrijven: links en rechts hetzelfde doen</td><td>K = 5n + 25 → n = (K − 25)/5</td></tr></tbody></table>`};
 /* testhaak voor modeltests */
 if(typeof window!=='undefined')window.Letterslab={leesVT,toonVT,gelijkVT,vorm,leesWet,LEVELS,formuleVeld,formuleDiag};
