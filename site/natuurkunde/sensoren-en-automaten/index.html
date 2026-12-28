@@ -1,0 +1,133 @@
+<!DOCTYPE html>
+<html lang="nl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Sensoren en automaten | Oefenlab</title>
+<link rel="canonical" href="https://jtreinders.nl/natuurkunde/sensoren-en-automaten/index.html">
+<meta name="description" content="Ontwerp een automaat met een sensor, een verwerker en een actuator. Test hem een dag lang en verbeter hem. Met LDR, NTC, transistor en ijklijn.">
+<link rel="stylesheet" href="../../gedeeld/oefenlab.css">
+<link rel="stylesheet" href="../../gedeeld/lab.css">
+<link rel="stylesheet" href="../../gedeeld/stappenlab.css">
+<link rel="icon" href="data:,">
+<script src="../../gedeeld/vraag-in-beeld.js"></script>
+<script src="../../gedeeld/onderwijsvisie.js" defer></script>
+</head>
+<body data-vak="natuurkunde">
+<div class="wrap">
+  <header class="top">
+    <div style="min-width:0"><h1 class="logo">Sensoren en automaten <small>meten, beslissen en doen</small></h1><oefenlab-visie></oefenlab-visie></div>
+    <span class="score" id="score" aria-live="polite"></span>
+    <div class="nivwrap"><span>niveau</span><div class="seg" id="niv" role="group" aria-label="Niveau"></div></div>
+    <nav class="tabs" role="tablist" aria-label="Werkvorm">
+      <button type="button" role="tab" data-tab="vrij" aria-selected="true">Vrij proberen</button>
+      <button type="button" role="tab" data-tab="uitleg" aria-selected="false">Uitleg</button>
+      <button type="button" role="tab" data-tab="oefen" aria-selected="false">Oefenen</button>
+    </nav>
+    <a class="leren-link" href="../../leren/index.html?lab=sensoren-en-automaten">Zo leer je dit</a>
+  </header>
+
+  <div class="layout">
+    <main class="left" id="left"></main>
+    <aside class="viewer-card" aria-label="Beeld">
+      <div class="stage" id="stage"><svg id="beeld" viewBox="0 0 480 330" role="img" aria-label="Een sensor, een verwerker en een actuator"></svg></div>
+      <div class="vbar"><button type="button" class="chipbtn" id="pauze" aria-pressed="false">Pauzeren</button></div>
+      <div class="legend plegend" id="legenda"></div>
+      <div class="caption" id="caption" aria-live="polite"></div>
+    </aside>
+  </div>
+
+  <details class="card uitklap">
+    <summary>Bekijk vier echte sensoren</summary>
+    <p>Zoek deze onderdelen ook eens op in huis. Een magneetcontact zit vaak bij een raam met een alarm. Een bewegingssensor zie je bij een buitenlamp.</p>
+    <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,260px),1fr));gap:18px">
+      <figure style="margin:0">
+        <img src="foto/ldr.webp" width="560" height="390" loading="lazy" alt="Een ronde schijf met een bruine kronkellijn en twee draden." style="display:block;width:100%;height:auto;aspect-ratio:4/3;object-fit:contain;background:#fff;border:1px solid var(--ol-line);border-radius:8px">
+        <figcaption class="small"><b>LDR.</b> Op de schijf loopt een kronkellijn van een stof die licht opmerkt. Hoe meer licht, hoe kleiner de weerstand. Foto: Suyash Dwivedi, <a href="https://creativecommons.org/licenses/by-sa/4.0/deed.nl">CC BY-SA 4.0</a>, via <a href="https://commons.wikimedia.org/wiki/File:25mm_light-dependent_resistor_(LDR)_(2).jpg">Wikimedia Commons</a>. Uitsnede.</figcaption>
+      </figure>
+      <figure style="margin:0">
+        <img src="foto/ntc.webp" width="640" height="577" loading="lazy" alt="Een klein zwart druppeltje aan twee blauwe draden." style="display:block;width:100%;height:auto;aspect-ratio:4/3;object-fit:contain;background:#fff;border:1px solid var(--ol-line);border-radius:8px">
+        <figcaption class="small"><b>NTC.</b> De sensor is het zwarte druppeltje. De blauwe draden zijn alleen aansluitingen. Foto: Ansgar Hellwig, <a href="https://creativecommons.org/licenses/by-sa/2.0/de/deed.nl">CC BY-SA 2.0 DE</a>, via <a href="https://commons.wikimedia.org/wiki/File:NTC_bead.jpg">Wikimedia Commons</a>. Verkleind.</figcaption>
+      </figure>
+      <figure style="margin:0">
+        <img src="foto/reed.webp" width="640" height="149" loading="lazy" alt="Een glazen buisje met twee metalen strips die elkaar bijna raken." style="display:block;width:100%;height:auto;aspect-ratio:4/3;object-fit:contain;background:#fff;border:1px solid var(--ol-line);border-radius:8px">
+        <figcaption class="small"><b>Magneetcontact.</b> In het glas zitten twee strips van ijzer. Een magneet trekt ze tegen elkaar. Dan loopt er stroom. Foto: André Karwath (Aka), <a href="https://creativecommons.org/licenses/by-sa/2.5/deed.nl">CC BY-SA 2.5</a>, via <a href="https://commons.wikimedia.org/wiki/File:Reed_switch_(aka).jpg">Wikimedia Commons</a>. Verkleind.</figcaption>
+      </figure>
+      <figure style="margin:0">
+        <img src="foto/pir.webp" width="382" height="640" loading="lazy" alt="Een lichtschakelaar met een wit bol venster." style="display:block;width:100%;height:auto;aspect-ratio:4/3;object-fit:contain;background:#fff;border:1px solid var(--ol-line);border-radius:8px">
+        <figcaption class="small"><b>Bewegingssensor.</b> Achter het witte venster zit een sensor voor infrarood. Deze zit in een lichtschakelaar. Foto: Z22, <a href="https://creativecommons.org/licenses/by-sa/4.0/deed.nl">CC BY-SA 4.0</a>, via <a href="https://commons.wikimedia.org/wiki/File:Light_switch_with_passive_infrared_sensor.jpg">Wikimedia Commons</a>. Uitsnede.</figcaption>
+      </figure>
+    </div>
+  </details>
+
+  <details class="card docent uitklap">
+    <summary>Voor de docent: model en bronnen</summary>
+    <p><b>Leerstof.</b> Sensor, verwerker en actuator als één systeem, voor vmbo en havo/vwo. Havo/vwo heeft extra: de spanningsdeler berekenen, gevoeligheid en de AD-omzetter.</p>
+    <p><b>Examen 2027.</b> Vmbo (NaSk 1, K5): LDR, NTC, magneetcontact, relais, transistor als schakelaar en het verklaren van een alarm, een automatische deur en een schemerschakeling. Havo: technische automatisering hoort bij het schoolexamen en is een keuze van de school.</p>
+    <p><b>Sensoren.</b> De LDR heeft 10 kΩ bij 10 lux en volgt een machtswet met exponent −0,7. De NTC heeft 10 kΩ bij 25 °C en B = 3950 K. Dat zijn gewone waarden voor losse onderdelen. Echte exemplaren wijken tientallen procenten af.</p>
+    <p><b>Schemerschakeling.</b> De transistor schakelt in het model precies bij 0,7 V. In het echt gaat dat geleidelijk. In een echte schakeling hoort er bij een led ook een voorschakelweerstand.</p>
+    <p><b>Testdag.</b> Kamer en kas zijn een rekenmodel met één temperatuur, één tijd waarin ze afkoelen en zon als warmtebron. De verwerker kijkt elke 36 seconden. De kleine schommelingen in het licht zijn wolken, bedacht voor dit model. Twee grenzen liggen 0,7 °C boven en onder de ingestelde waarde. Bij licht is het een factor 2,5.</p>
+    <p><b>Zelf bouwen.</b> De schakelingen kun je nabouwen in <a href="../schakelingenlab/schakelingenlab.html">Schakelingen bouwen</a>. EN-, OF- en geheugenschakelingen staan in <a href="../../techniek/logische-schakelingen/index.html">Logische schakelingen</a>. Regelen met een P-, I- en D-deel staat in <a href="../../techniek/regeltechnieklab/index.html">Regeltechniek</a>.</p>
+    <p><b>Nakijken.</b> Antwoorden mogen 2 % afwijken. Bij aflezen uit de ijklijn mag het 6 % zijn.</p>
+  </details>
+</div>
+
+
+
+<!-- over-dit-onderdeel: gemaakt door tools/over_onderdeel.py -->
+<details class="over-onderdeel" style="max-width:68ch;margin:32px auto 16px;padding:0 16px;font-size:15px;line-height:1.5;color:#4a5568">
+<summary style="cursor:pointer;padding:12px 0">Over dit onderdeel</summary>
+<p>Sensoren en automaten: sensor, verwerker, actuator, meetsysteem, stuursysteem, regelsysteem, terugkoppeling, LDR, NTC, magneetcontact, reedcontact, bewegingssensor, vochtsensor, transistor als schakelaar, schemerschakeling, inbraakalarm, thermostaat, spanningsdeler, ijken, ijklijn, meetbereik, gevoeligheid, hysterese, AD-omzetter, bits, ontwerpen en testen aan eisen. Vmbo en havo/vwo.</p>
+<p>Natuurkunde · Elektriciteit · beide</p>
+<p>Wat je hier leert:</p>
+<ul><li>Je kunt bij een automaat de sensor, de verwerker en de actuator aanwijzen.</li><li>Je kunt een sensor kiezen die bij een opdracht past.</li><li>Je kunt uitleggen of een systeem meet, stuurt of regelt.</li><li>Je kunt voorspellen wat een automaat doet met één of twee grenzen.</li><li>Je kunt uitleggen hoe een LDR of NTC een spanning laat veranderen.</li><li>Je kunt uitleggen hoe een transistor als schakelaar werkt.</li><li>Je kunt een ijklijn aflezen en het meetbereik gebruiken.</li><li>Je kunt een ontwerp testen aan eisen en een verbetering kiezen.</li><li>Je kunt rekenen aan een AD-omzetter.</li></ul>
+<p>Wat je ziet:</p>
+<ul><li>Een sensor, een verwerker en een actuator op een rij, met een pijl terug naar de sensor</li><li>Een lantaarn, kamer, kas of huis met alarm dat een dag lang wordt getest</li><li>Een LDR of NTC in serie met een vaste weerstand en een balk met de verdeelde spanning</li><li>Een schemerschakeling met een transistor die een lamp schakelt</li><li>Een ijklijn van een temperatuursensor met het meetbereik</li><li>Een glad signaal dat door een AD-omzetter een trap wordt</li><li>Foto’s van een LDR, een NTC, een magneetcontact en een bewegingssensor</li></ul>
+<p>Verwante onderdelen:</p>
+<ul><li><a href="../../natuurkunde/elektriciteitsnetlab/index.html">Stroomnet en transformator</a></li><li><a href="../../natuurkunde/schakelingenlab/schakelingenlab.html">Schakelingen bouwen</a></li><li><a href="../../natuurkunde/schakelingenlab/elektronica.html">Elektronica en netwerken</a></li><li><a href="../../natuurkunde/schakelingenlab/practicum.html">Practicum elektriciteit</a></li><li><a href="../../natuurkunde/magnetismelab/index.html">Magnetisme</a></li><li><a href="../../natuurkunde/elektrische-velden/index.html">Elektrische velden</a></li></ul>
+</details>
+<!-- /over-dit-onderdeel -->
+<script type="module">
+import * as K from './kern.js';
+import {startLab} from '../../gedeeld/stappenlab.js';
+import {teken} from './beeld.js';
+import {WALK} from './uitleg.js';
+import {HULP} from './uitleghulp.js';
+const {komma: k, SYS, SOORTEN, OPDRACHT, SPUL} = K, schuif = (k, label, min, max, step, toon) => ({soort: 'schuif', k, label, min, max, step, toon}), knoppen = (k, label, opties) => ({soort: 'knoppen', k, label, opties}), lijst = (k, label, opties) => ({soort: 'lijst', k, label, opties}), paren = o => Object.entries(o);
+const lux = x => +(10 ** x).toPrecision(2), ontwerp = V => ({op: V.op, s: V.s, v: V.v, r: V.r, gT: V.gT, gL: +V.gL, a: V.a});
+startLab({
+  app: 'sensoren-en-automaten', niveau: 'vmbo', kern: K, walk: WALK, hulp: HULP, teken,
+  vrij: {
+    begin: {scene: 'ontwerp', op: 'lantaarn', s: 'ldr', v: 'gewoon', r: 'onder', gT: 20, gL: '10', a: 'lamp', id: 'kamer', st: '1', ds: 'ldr', dl: 2, dt: 20, dR: '10', tl: 0, is: '0', in: 3, il: 'nee', bits: '3'},
+    scenes: [
+      {id: 'ontwerp', n: 'Ontwerp je eigen automaat', t: 'Kies een sensor, een verwerker en een actuator. Haal je alle drie de eisen?'},
+      {id: 'keten', n: 'Automaten om je heen', t: 'Bekijk acht automaten. Welke hebben terugkoppeling?'},
+      {id: 'deler', n: 'Van weerstand naar spanning', t: 'Maak het lichter of warmer. Kijk naar de balk met de spanning.'},
+      {id: 'transistor', n: 'De schemerschakeling', t: 'Maak het langzaam donker. Bij hoeveel licht gaat de lamp aan?'},
+      {id: 'ijk', n: 'Een sensor ijken', t: 'Zet steeds meer meetpunten in de grafiek. Trek daarna de ijklijn.'},
+      {id: 'adc', n: 'Van spanning naar getal', t: 'Kies meer bits. Hoe goed volgt de trap de lijn?', min: 'hv'}
+    ],
+    bediening: (V, nv, s) => ({
+      ontwerp: [knoppen('op', 'Opdracht', paren(OPDRACHT).map(([i, o]) => [i, o.naam])), lijst('s', 'Sensor', paren(K.SENSOR)), knoppen('v', 'Verwerker', paren(K.VERWERKER)),
+        ...(V.s === 'ldr' || V.s === 'ntc' ? [knoppen('r', 'Actuator aan', [['onder', 'onder de grens'], ['boven', 'boven de grens']]), V.s === 'ldr' ? knoppen('gL', 'Grens in lux', ['1', '10', '100', '1000'].map(q => [q, q.replace('1000', '1 000')])) : schuif('gT', 'Grens', 10, 35, 1, x => `${x} °C`)] : [{soort: 'html', html: '<p class="small">Deze sensor kent alleen ja of nee. De actuator gaat aan bij ja.</p>'}]), lijst('a', 'Actuator', paren(K.ACTUATOR))],
+      keten: [lijst('id', 'Automaat', paren(SYS).map(([i, q]) => [i, q.naam])), knoppen('st', 'Situatie', SYS[V.id].stand.map((q, i) => [String(i), q[0]]))],
+      deler: [knoppen('ds', 'Sensor', [['ldr', 'LDR'], ['ntc', 'NTC']]), V.ds === 'ldr' ? schuif('dl', 'Licht', -.5, 4.5, .1, x => `${k(lux(x))} lux`) : schuif('dt', 'Temperatuur', 0, 100, 5, x => `${x} °C`), knoppen('dR', 'Vaste weerstand', [['1', '1 kΩ'], ['10', '10 kΩ'], ['100', '100 kΩ']])],
+      transistor: [schuif('tl', 'Licht', -.5, 3, .1, x => `${k(lux(x))} lux`)],
+      ijk: [lijst('is', 'Sensor', [...SPUL.map((q, i) => [String(i), `${q.naam}, ${q.van} tot ${q.tot} ${q.e}`]), ['ntc', 'NTC in een spanningsdeler']]), schuif('in', 'Aantal meetpunten', 1, 6, 1, x => String(x)), knoppen('il', 'IJklijn', [['nee', 'verberg'], ['ja', 'teken']])],
+      adc: [knoppen('bits', 'Aantal bits', ['2', '3', '4', '6'].map(q => [q, q]))]
+    })[s.id],
+    toestand: (V, nv, s) => {
+      if (s.id === 'ontwerp') { const o = ontwerp(V), D = K.dag(o), n = D.eisen.filter(e => e[1]).length; return {beeld: {scene: 'dag', o}, rijen: D.eisen.map(([t, ja, w]) => [t, (ja ? '✓ gelukt' : '✗ niet gelukt') + (w ? `, ${w}` : '')]), titel: D.goed ? 'Alle eisen gehaald!' : `${n} van 3 eisen gehaald`, tekst: OPDRACHT[V.op].wat, uit: D.goed ? 'Je ontwerp is geslaagd. Probeer nu een andere opdracht.' : 'Verander één ding en kijk wat er gebeurt. Zo weet je wat hielp.'}; }
+      if (s.id === 'keten') { const q = SYS[V.id]; return {beeld: {scene: 'keten', id: V.id, aan: +V.st}, rijen: [['soort', SOORTEN[q.soort]]], titel: `${q.De} ${q.wat}`, tekst: q.stand[+V.st][1], uit: q.soort === 'meten' ? 'Het systeem laat alleen iets zien. Er is geen actuator die de omgeving verandert.' : q.soort === 'sturen' ? 'De sensor merkt niet wat de actuator doet. Er is geen terugkoppeling.' : 'De actuator verandert wat de sensor meet. Dat is terugkoppeling.'}; }
+      if (s.id === 'deler') { const l = V.ds === 'ldr', x = l ? lux(V.dl) : V.dt, Rs = l ? K.ldr(x) : K.ntc(x), R = +V.dR * 1e3, U = K.deler(Rs, R); return {beeld: {scene: 'deler', s: V.ds, x, R}, rijen: [[l ? 'weerstand LDR' : 'weerstand NTC', K.ohm(Rs)], ['stroom', `${k(1e3 * K.U0 / (Rs + R))} mA`], ['spanning over R', `${k(U)} V`]], titel: `${k(U)} V over de vaste weerstand`, tekst: l ? 'Meer licht geeft een kleinere weerstand en meer stroom.' : 'Een hogere temperatuur geeft een kleinere weerstand en meer stroom.', uit: nv === 'hv' ? `U = 5,0 · R/(Rs + R) = ${k(U)} V.` : 'De twee spanningen zijn samen altijd 5 V.'}; }
+      if (s.id === 'transistor') { const x = lux(V.tl), q = K.basis(x); return {beeld: {scene: 'transistor', lux: x}, rijen: [['weerstand LDR', K.ohm(K.ldr(x))], ['spanning op de basis', `${k(+q.u.toFixed(2))} V`]], titel: q.aan ? 'De lamp brandt' : 'De lamp is uit', tekst: q.aan ? 'De basis haalt 0,7 V. De transistor geleidt.' : 'De basis haalt geen 0,7 V. De transistor geleidt niet.', uit: q.aan ? 'De LDR heeft een grote weerstand. De stroom kiest daarom de weg door de basis.' : 'De LDR heeft een kleine weerstand. De stroom gaat door de LDR en slaat de basis over.'}; }
+      if (s.id === 'ijk') { const n = V.is === 'ntc', q = n ? {naam: 'NTC', x: 'temperatuur', e: '°C', van: 0, tot: 100} : SPUL[+V.is], ja = V.il === 'ja'; return {beeld: {scene: 'ijk', s: q, n: V.in, lijn: ja, krom: n}, titel: n ? 'Een kromme ijklijn' : 'Een rechte ijklijn', tekst: V.in < 2 ? 'Met één meetpunt weet je nog niets over de lijn.' : n ? 'De punten liggen niet op een rechte lijn.' : 'De punten liggen op een rechte lijn.', uit: n ? 'Bij een NTC heb je veel meetpunten nodig. Met alleen het eerste en het laatste punt zit je er in het midden flink naast.' : nv === 'hv' ? `De gevoeligheid is ${k(q.b * 1e3)} mV/${q.e}.` : 'Bij een rechte lijn zijn twee punten in theorie genoeg. Met meer punten zie je meetfouten.'}; }
+      const n = +V.bits, st = K.trede(n); return {beeld: {scene: 'adc', n}, rijen: [['aantal stappen', String(2 ** n)], ['grootte van één stap', `${k(1e3 * st)} mV`]], titel: `${2 ** n} stappen`, tekst: n < 4 ? 'De trap is grof. Kleine veranderingen vallen weg.' : 'De trap volgt de lijn al goed.', uit: `Eén stap is 5,0/${2 ** n} = ${k(st)} V. Elke extra bit halveert de stap.`};
+    }
+  },
+  start: () => ({beeld: {scene: 'keten', id: 'kamer', aan: 1}, titel: 'Een thermostaat', tekst: 'De sensor meet, de verwerker beslist en de verwarming doet het werk.'})
+});
+</script>
+<script src="../../terug.js" defer></script>
+</body>
+</html>

@@ -1981,6 +1981,14 @@ window.ONDERDELEN = [
   },
   {
     vak: "natuurkunde", onderwerp: "elektriciteit",
+    titel: "Sensoren en automaten", schooltype: "beide", bouw: "beide", kwaliteitsstatus: "ontwikkeling",
+    soort: "Lab",
+    tekst: "Ontwerp een automaat met sensor, verwerker en actuator. Test hem een dag lang en verbeter hem.", zoektekst: "Sensoren en automaten: sensor, verwerker, actuator, meetsysteem, stuursysteem, regelsysteem, terugkoppeling, LDR, NTC, magneetcontact, reedcontact, bewegingssensor, vochtsensor, transistor als schakelaar, schemerschakeling, inbraakalarm, thermostaat, spanningsdeler, ijken, ijklijn, meetbereik, gevoeligheid, hysterese, AD-omzetter, bits, ontwerpen en testen aan eisen. Vmbo en havo/vwo.",
+    plaatje: "img/sensoren-en-automaten.jpg",
+    bestand: "natuurkunde/sensoren-en-automaten/index.html"
+  },
+  {
+    vak: "natuurkunde", onderwerp: "elektriciteit",
     titel: "Practicum elektriciteit",
     schooltype: "vmbo", bouw: "beide", mobiel: false,
     soort: "Oefenen",

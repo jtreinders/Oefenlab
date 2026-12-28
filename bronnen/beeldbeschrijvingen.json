@@ -152,5 +152,14 @@
     "Een gammacamera boven een patiënt met een tracer",
     "Twee fotonen die bij een PET-scan in tegengestelde richting wegvliegen",
     "Een vergelijking van de dosis van verschillende onderzoeken"
+  ],
+  "natuurkunde/sensoren-en-automaten/index.html": [
+    "Een sensor, een verwerker en een actuator op een rij, met een pijl terug naar de sensor",
+    "Een lantaarn, kamer, kas of huis met alarm dat een dag lang wordt getest",
+    "Een LDR of NTC in serie met een vaste weerstand en een balk met de verdeelde spanning",
+    "Een schemerschakeling met een transistor die een lamp schakelt",
+    "Een ijklijn van een temperatuursensor met het meetbereik",
+    "Een glad signaal dat door een AD-omzetter een trap wordt",
+    "Foto’s van een LDR, een NTC, een magneetcontact en een bewegingssensor"
   ]
 }
