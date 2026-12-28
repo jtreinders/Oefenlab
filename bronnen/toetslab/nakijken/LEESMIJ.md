@@ -22,7 +22,7 @@ node bronnen/toetslab/nakijken/tolerantie.cjs bronnen/toetslab/src/banken/*.vrag
 | scheikunde (37 vaste banken, 1414 vragen) | nagekeken 27-12-2026 | #2526; twijfelpunten uit #2525 verwerkt 27-12-2026 |
 | wiskunde (26 vaste banken) | nagekeken 28-12-2026 | #2684 |
 | biologie (27 vaste banken) | nagekeken 28-12-2026 | #2686 |
-| aardrijkskunde (20 vaste banken) | nagekeken 28-12-2026 | #PRNR |
+| aardrijkskunde (20 vaste banken) | nagekeken 28-12-2026 | #2687 |
 | de rest | nog niet | |
 
 De banken met een generator (Krachten, Vergelijkingen, Vlakke figuren, Stoffenlab, Scheidingslab) hebben
