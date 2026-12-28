@@ -36,7 +36,7 @@ for (const id of LABS) test(id, () => {
   const ids = LAB.WALKS.flatMap(w => w.s.map(s => s.id)), VAN = LAB.uitlegNiv || {}, sleutels = (LAB.NIVEAUS || []).map(n => n[0]);
   for (const [n, l] of Object.entries(VAN)) { assert.ok(sleutels.includes(n), `uitlegNiv: niveau ${n} bestaat niet`); l.forEach(i => assert.ok(ids.includes(i), `uitlegNiv: stap ${i} bestaat niet`)); }
   const tegel = TEGELS.find(o => o.bestand === `wiskunde/${id}.html`), typen = { beide: 'vmbo,havo,vwo' }[tegel?.schooltype] || (tegel?.schooltype || '').split('/').join();
-  if (tegel && sleutels.length) assert.equal(typen, sleutels.filter(n => n !== 'hoger').join(), 'schooltype van de tegel klopt niet met de niveaus');
+  if (tegel && sleutels.length) assert.equal(typen, sleutels.filter(n => !['hoger', 'ho'].includes(n)).join(), 'schooltype van de tegel klopt niet met de niveaus');
   for (const L of LAB.LEVELS) for (let n = 0; n < AANTAL; n++) {
     const v = L.maak(), w = `${id} · ${L.title} · ${v.big}`;
     for (const k of ['tag', 'ask', 'big', 'res']) goedeTekst(v[k], `${w} (${k})`);

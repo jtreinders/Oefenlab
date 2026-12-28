@@ -15756,6 +15756,26 @@
     ]
   },
   {
+    "id": "tellen-en-kansregels-nieuw",
+    "publicatiedatum": null,
+    "titel": "Nieuw: Tellen en kansregels",
+    "omschrijving": "Nieuw bij wiskunde: Tellen en kansregels. Tel volgordes en groepjes, zoek routes in een rooster, ontdek de driehoek van Pascal en reken met Venndiagrammen en voorwaardelijke kansen. Met oefentoets.",
+    "vak": "wiskunde",
+    "lab": "wiskunde/tellen-en-kansregels.html",
+    "onderdeel": null,
+    "url": null,
+    "type": "nieuw",
+    "prs": [
+      2714
+    ],
+    "status": "concept",
+    "publicatiebewijs": null,
+    "bewijsbestanden": [
+      "wiskunde/tellen-en-kansregels.html",
+      "onderdelen.js"
+    ]
+  },
+  {
     "id": "differentieren-nieuw",
     "publicatiedatum": null,
     "titel": "Nieuw: Differentiëren",

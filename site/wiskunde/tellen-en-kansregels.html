@@ -1,0 +1,820 @@
+<!DOCTYPE html>
+<html lang="nl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Tellen en kansregels – combinaties en Venndiagram | Oefenlab</title>
+<link rel="canonical" href="https://jtreinders.nl/wiskunde/tellen-en-kansregels.html">
+<meta name="description" content="Tel met permutaties en combinaties, gebruik de driehoek van Pascal en het binomium, en reken met Venndiagrammen en voorwaardelijke kansen.">
+<!-- Gebouwd uit bronnen/wiskundelab/labs/tellen-en-kansregels/ met bouw.py. Pas de bron aan, niet dit bestand. -->
+<link rel="stylesheet" href="../gedeeld/oefenlab.css">
+<link rel="stylesheet" href="../gedeeld/lab.css">
+<link rel="icon" href="data:,">
+<script src="../gedeeld/onderwijsvisie.js" defer></script>
+<script src="../gedeeld/niveau.js"></script>
+<script src="../gedeeld/grafiek.js"></script>
+<script src="../gedeeld/uitleghulp.js"></script>
+<script src="uitlegbeeld.js"></script>
+<style>
+/* Alleen opmaak die bij de wiskundelabs hoort. De rest staat in gedeeld/lab.css. */
+.stage{background:var(--card,#fff)}
+.stage svg text{font-family:inherit}
+.handle{fill:var(--green);stroke:#fff;stroke-width:3;cursor:grab;touch-action:none}
+.handle:focus-visible{outline:3px solid var(--ink);outline-offset:2px}
+.velden{display:grid;gap:8px;margin:8px 0}
+.veld{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+.veld>span:first-child{flex:1 1 7em;min-width:0}
+.veld input{width:6.5em;min-height:44px;font-size:1.15rem;padding:4px 8px;border:2px solid var(--line);border-radius:10px;background:var(--paper,#fff);font-variant-numeric:tabular-nums}
+.veld input:focus{border-color:var(--green)}
+.veld .eenh{min-width:2em}
+.toetsen{margin:4px 0}
+.formule{font-size:1.35rem;font-weight:700;margin:6px 0;overflow-wrap:anywhere}
+.schuif{display:grid;grid-template-columns:2.6em minmax(0,1fr) 3.4em;gap:8px;align-items:center;margin:6px 0}
+.schuif b{font-size:1.1rem;font-style:italic}
+.schuif output{font-variant-numeric:tabular-nums;font-weight:700;text-align:right}
+.schuif input{min-height:44px}
+.telling td:last-child{font-variant-numeric:tabular-nums}
+.doelen li{margin:.25em 0}
+@media (max-width:880px){body.vraag-actief .stage{height:280px}}
+
+.vtabel{border-collapse:collapse;margin:.6em 0 0;font-variant-numeric:tabular-nums;width:100%;max-width:30em;table-layout:fixed}.vtabel th,.vtabel td{border:1px solid var(--line);padding:.25em .1em;text-align:center}.vtabel th{background:var(--wash)}
+</style>
+</head>
+<body data-vak="wiskunde">
+<div class="wrap">
+  <header class="top">
+    <div style="min-width:0"><h1 class="logo">Tellen en kansregels <small>van tellen naar kansen</small></h1><oefenlab-visie></oefenlab-visie></div>
+    <span class="score" id="score" aria-live="polite"></span>
+    <div class="nivwrap" hidden><span id="niv-lbl">Niveau</span> <div class="seg" id="niv" role="group" aria-labelledby="niv-lbl"></div></div>
+    <nav class="tabs" role="tablist" aria-label="Werkvorm">
+      <button type="button" role="tab" data-tab="vrij" aria-selected="true">Vrij proberen</button>
+      <button type="button" role="tab" data-tab="uitleg" aria-selected="false">Uitleg</button>
+      <button type="button" role="tab" data-tab="oefen" aria-selected="false">Oefenen</button>
+    </nav>
+    <a class="leren-link" href="../leren/index.html?lab=tellen-en-kansregels">Zo leer je dit</a>
+  </header>
+
+  <div class="layout">
+    <main class="left" id="left"></main>
+    <aside class="viewer-card" aria-label="Het telbeeld">
+      <div class="stage" id="stage"><svg id="beeld" role="img" aria-label="Het telbeeld" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 560 520"></svg></div>
+      <div class="caption" id="caption" aria-live="polite"></div>
+    </aside>
+  </div>
+
+  <details class="card docent uitklap">
+    <summary>Voor de docent: leerdoelen en keuzes</summary>
+<p>Dit lab hoort bij kansrekening in de bovenbouw van havo en vwo, met een uitbreiding voor hbo en wo. Het sluit aan op het onderdeel Kans (dobbelstenen, rooster en boomdiagram) en bereidt voor op Kansverdelingen. De leerdoelen staan op het tabblad Uitleg onder <i>Dit leer je</i>.</p>
+<p>Niveaus: op havo doet de leerling de telregels, routes, kansen met combinaties, de somregel en voorwaardelijke kansen. Op vwo komen woorden met gelijke letters, het binomium van Newton en het omkeren van een voorwaardelijke kans (regel van Bayes) erbij. Hbo en wo heeft daarnaast voortbrengende functies. Welke onderdelen bij jouw klas horen, bepaal je zelf.</p>
+<p>Notatie: het aantal combinaties staat als <i>n boven k</i> of als nCr, zoals op de rekenmachine. P(A | B) is de kans op A als je al weet dat B is gebeurd. In een Venndiagram staan aantallen, geen kansen; een kans is steeds een aantal gedeeld door een aantal.</p>
+<p>Alle groepen, tests en aantallen in de opgaven zijn verzonnen. Kansen rond je af op drie decimalen; een breuk mag ook. Oefenen: een ronde heeft 6 vragen, 5 foutloos is beheerst. Nog niet in dit lab: combinaties met herhaling en het uitschrijven van een volledig bewijs.</p>
+  </details>
+</div>
+
+<!-- over-dit-onderdeel: gemaakt door tools/over_onderdeel.py -->
+<details class="over-onderdeel" style="max-width:68ch;margin:32px auto 16px;padding:0 16px;font-size:15px;line-height:1.5;color:#4a5568">
+<summary style="cursor:pointer;padding:12px 0">Over dit onderdeel</summary>
+<p>Permutaties, combinaties, faculteit, nCr, driehoek van Pascal, binomium van Newton, routes in een rooster, Venndiagram, somregel, voorwaardelijke kans, onafhankelijk, regel van Bayes en voortbrengende functies.</p>
+<p>Wiskunde · Procenten en statistiek · havo/vwo</p>
+<p>Wat je hier leert:</p>
+<ul><li>Je kunt kiezen of de volgorde telt en of herhaling mag.</li><li>Je kunt het aantal volgordes berekenen.</li><li>Je kunt het aantal combinaties berekenen.</li><li>Je kunt routes tellen en de driehoek van Pascal gebruiken.</li><li>Je kunt het binomium van Newton gebruiken (vwo).</li><li>Je kunt een kans berekenen met combinaties.</li><li>Je kunt een Venndiagram en de somregel gebruiken.</li><li>Je kunt een voorwaardelijke kans berekenen.</li><li>Je kunt controleren of gebeurtenissen onafhankelijk zijn.</li><li>Je kunt een voorwaardelijke kans omkeren (vwo).</li><li>Je kunt tellen met een voortbrengende functie (hbo/wo).</li></ul>
+<p>Wat je ziet:</p>
+<ul><li>De driehoek van Pascal met twee getallen en hun som eronder</li><li>Alle volgordes van twee letters uit vier, per groepje op een regel</li><li>Een rooster met een kortste route van start naar eind</li><li>Een Venndiagram met de aantallen in vier gebieden</li><li>Een kruistabel met de gekozen rij gekleurd</li><li>Een kansboom met aantallen op 10.000 gevallen</li></ul>
+<p>Verwante onderdelen:</p>
+<ul><li><a href="../wiskunde/procentenlab/index.html">Procenten</a></li><li><a href="../wiskunde/statistieklab.html">Statistiek</a></li><li><a href="../wiskunde/kanslab/index.html">Kans</a></li></ul>
+</details>
+<!-- /over-dit-onderdeel -->
+<script src="../terug.js" defer></script>
+<script>
+const LAB_ID='tellen-en-kansregels';
+/* ---------- motor van de wiskundelabs (bronnen/wiskundelab) ----------
+   Gedeeld door alle labs die met bouw.py worden gebouwd. Het lab zelf (labs/<id>/lab.js)
+   maakt een object LAB met: id, LEVELS, startBeeld(), startCap, leerpadNoot, WALKS,
+   doelen, opRij, uitlegInfo, renderVrij(). Zie README.md. */
+'use strict';
+/* ---------- hulpjes ---------- */
+const $=s=>document.querySelector(s);
+const esc=t=>String(t).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const lees=(k,f)=>{try{return JSON.parse(localStorage.getItem(LAB_ID+'-'+k)||'null')??f;}catch(e){return f;}};
+const bewaar=(k,v)=>{try{localStorage.setItem(LAB_ID+'-'+k,JSON.stringify(v));}catch(e){}};
+const rnd=(a,b)=>a+Math.floor(Math.random()*(b-a+1));
+const kies=a=>a[rnd(0,a.length-1)];
+const hussel=a=>{a=a.slice();for(let i=a.length-1;i>0;i--){const j=rnd(0,i);[a[i],a[j]]=[a[j],a[i]];}return a;};
+const nl=n=>{const r=Math.round(n*1000)/1000;return (Object.is(r,-0)?'0':String(r)).replace('.',',').replace('-','−');};
+const klem=(x,a,b)=>Math.max(a,Math.min(b,x));
+const r1=x=>Math.round(x*10)/10;
+const r2=x=>Math.round(x*100)/100;
+const pt=(x,y)=>`(${nl(x)}, ${nl(y)})`;
+const ggd=(a,b)=>{a=Math.abs(a);b=Math.abs(b);while(b){[a,b]=[b,a%b];}return a;};
+// Invoer lezen: 1,5 · 1.5 · 3/2 · −3/2 · ½ · "x = 4" mag allemaal.
+function getal(s){
+  s=String(s).replace(/\s/g,'').replace(/[−–]/g,'-').replace(/^[a-z]*=/i,'').replace('½','.5').replace(/^(-?)\.5$/,'$10.5').replace(/(°|%|cm|m|km)$/i,'');
+  if(s==='')return null;
+  let m=s.match(/^(-?\d+(?:[.,]\d+)?)\/(-?\d+(?:[.,]\d+)?)$/);if(m){const t=+m[1].replace(',','.'),n=+m[2].replace(',','.');return n?t/n:null;}
+  if(/^-?\d*[.,]?\d+$/.test(s))return Number(s.replace(',','.'));
+  return null;
+}
+
+/* ---------- het beeld ---------- */
+const svg=$('#beeld');
+let SCENE=null;
+function toon(sc){SCENE=sc;svg.setAttribute('viewBox',sc.vb||LAB.vb||'0 0 560 520');svg.innerHTML=sc.svg;svg.setAttribute('aria-label',sc.alt||'Beeld');}
+/* Beeld voor een veelgemaakte fout: links de fout, rechts de goede aanpak. Nooit alleen kleur: ✗ en ✓ staan erbij. */
+function foutBeeld(fout,goed){
+  const e=t=>String(t).replace(/&/g,'&amp;').replace(/</g,'&lt;'),r=(y,c,kop,tekst)=>`<rect x="30" y="${y}" width="500" height="200" rx="14" fill="#fff" stroke="${c}" stroke-width="4"/><text x="56" y="${y+44}" font-size="26" font-weight="700" fill="${c}">${kop}</text>`+
+    String(tekst).split('\n').map((t,i)=>`<text x="280" y="${y+100+i*40}" font-size="30" text-anchor="middle" fill="currentColor">${e(t)}</text>`).join('');
+  return {svg:r(40,'#b3261e','✗ Fout',fout)+r(280,'#17703f','✓ Goed',goed),vb:'0 0 560 520',alt:`Fout: ${String(fout).replace(/\n/g,'; ')}. Goed: ${String(goed).replace(/\n/g,'; ')}.`};
+}
+function caption(f,t){$('#caption').innerHTML=`<div class="f">${f}</div><div class="hand">${t}</div>`;}
+const leegBeeld=(v,titel)=>OefenGrafiek.grafiek({v,titel,leeg:'De grafiek verschijnt als je klaar bent.',alt:'Leeg assenstelsel'});
+
+/* ---------- slepen of pijltjes ----------
+   TK = {get(k)→[x,y], zet(k,x,y), stap: 1, alleenX:{k:true}, alleenY:{k:true}}
+   De scène moet omzet(sx,sy)→[x,y] hebben (OefenGrafiek doet dat al). */
+let TK=null,sleepK=null;
+function verplaats(k,x,y){
+  const s=TK.stap||1,v=SCENE&&SCENE.venster;x=Math.round(x/s)*s;y=Math.round(y/s)*s;
+  if(v){x=klem(x,Math.ceil(v.x0/s)*s,Math.floor(v.x1/s)*s);y=klem(y,Math.ceil(v.y0/s)*s,Math.floor(v.y1/s)*s);}
+  if(TK.alleenX&&TK.alleenX[k])y=TK.get(k)[1];if(TK.alleenY&&TK.alleenY[k])x=TK.get(k)[0];
+  const [ox,oy]=TK.get(k);if(Math.abs(ox-x)<1e-9&&Math.abs(oy-y)<1e-9)return;
+  TK.zet(k,x,y);
+}
+function puntIn(e){const m=svg.getScreenCTM();if(!m||!SCENE||!SCENE.omzet)return null;return SCENE.omzet((e.clientX-m.e)/m.a,(e.clientY-m.f)/m.d);}
+svg.addEventListener('pointerdown',e=>{const h=e.target.closest('.handle');if(!h||!TK)return;sleepK=h.dataset.k;svg.setPointerCapture(e.pointerId);e.preventDefault();});
+svg.addEventListener('pointermove',e=>{if(sleepK==null||!TK)return;const p=puntIn(e);if(p)verplaats(sleepK,p[0],p[1]);});
+const losLaten=()=>{sleepK=null;};svg.addEventListener('pointerup',losLaten);svg.addEventListener('pointercancel',losLaten);
+svg.addEventListener('keydown',e=>{const h=e.target.closest('.handle');if(!h||!TK)return;
+  const d={ArrowUp:[0,1],ArrowDown:[0,-1],ArrowRight:[1,0],ArrowLeft:[-1,0]}[e.key];if(!d)return;e.preventDefault();
+  const k=h.dataset.k,[x,y]=TK.get(k),s=TK.stap||1;verplaats(k,x+d[0]*s,y+d[1]*s);svg.querySelector(`.handle[data-k="${k}"]`)?.focus();});
+
+/* ---------- tabbladen ---------- */
+let TAB=(new URLSearchParams(location.search).get('tab')||'').replace('oefenen','oefen');
+if(!['oefen','vrij','uitleg'].includes(TAB))TAB='vrij';
+const tabs=[...document.querySelectorAll('nav.tabs button')];
+function zetTab(t){TAB=t;stopSpeel();TK=null;tabs.forEach(x=>x.setAttribute('aria-selected',String(x.dataset.tab===t)));render();}
+tabs.forEach((b,i)=>{b.onclick=()=>zetTab(b.dataset.tab);
+  b.onkeydown=e=>{if(e.key==='ArrowRight'||e.key==='ArrowLeft'){const n=tabs[(i+(e.key==='ArrowRight'?1:tabs.length-1))%tabs.length];n.focus();n.click();}};});
+function render(){document.body.classList.toggle('vraag-actief',TAB==='oefen'&&!!Q);$('#score').hidden=!(TAB==='oefen'&&Q);
+  ({oefen:renderOefen,vrij:()=>{TK=null;LAB.renderVrij();},uitleg:renderUitleg})[TAB]();}
+
+/* ---------- Oefenen ----------
+   Een vraag: {tag, ask, big, cap:[kop,zin], scene(fase), steps:[...], res}
+   Een stap:  {t, hint, tussen, type:'getal'|'keuze'|'teken', ...}
+     getal: velden:[{l,a,tol}], diag:[[waarde,melding,tol]], diagFn(w)→melding, paar, tip, uit
+     keuze: opts:[{t,ok,f}]
+     teken: tk:{start:[x,y],doel:[x,y]}, beeld([x,y])→scène met handle, fout([x,y])→melding, uit */
+const SUPPORT=['full','medium','none'],SUP_LABEL={full:'Met hulp',medium:'Minder hulp',none:'Zelfstandig'};
+let PROG,R=null,Q=null,NIV=null;
+/* Niveaus (optioneel, LABSTIJL.md §4a): LAB.NIVEAUS=[[sleutel,knoptekst],…] van laag naar hoog, en per onderdeel niv:[sleutels].
+   Een onderdeel zonder niv hoort bij elk niveau. LAB.uitlegNiv={sleutel:[stap-ID's]}: deze uitlegstappen beginnen pas op dat niveau.
+   De knoppen staan in de kop. Niveaus met precies dezelfde stof worden vanzelf één knop. De regel "Extra op …" komt uit de titels in het leerpad. */
+let NIVS=null;
+const opNiv=(x,n)=>!NIVS||!x.niv||[n,...(NIVS.find(y=>y.id===n)?.ook||[])].some(k=>x.niv.includes(k));
+const zichtbaar=(n=NIV)=>LAB.LEVELS.filter(l=>opNiv(l,n));
+const stapOp=(s,n)=>{if(!NIVS||!LAB.uitlegNiv)return true;const v=Object.keys(LAB.uitlegNiv).find(k=>LAB.uitlegNiv[k].includes(s.id));
+  return !v||NIVS.findIndex(x=>x.id===n)>=NIVS.findIndex(x=>x.id===v||x.ook.includes(v));};
+const walks=()=>LAB.WALKS.map(w=>({...w,s:w.s.filter(s=>stapOp(s,NIV))})).filter(w=>w.s.length);
+const nivLabel=heeft=>NIVS?Niveau.label(NIVS,NIV,heeft):'';
+function maakNiveaus(){
+  if(!LAB.NIVEAUS)return;
+  const stof=n=>LAB.LEVELS.filter(l=>!l.niv||l.niv.includes(n)).map(l=>l.id).join();
+  NIVS=[];LAB.NIVEAUS.forEach(([id,naam])=>{const v=NIVS.at(-1);if(v&&stof(v.id)===stof(id)&&!LAB.uitlegNiv?.[id]){v.ook.push(id);v.naam+='/'+naam;}else NIVS.push({id,naam,ook:[]});});
+  const laag=zichtbaar(NIVS[0].id).map(l=>l.title),klein=t=>/^[A-ZÀ-Ý][a-zà-ÿ]/.test(t)&&!/^Newton/.test(t)?t[0].toLowerCase()+t.slice(1):t;
+  NIVS.slice(1).forEach(n=>{n.extra=zichtbaar(n.id).map(l=>l.title).filter(t=>!laag.includes(t)).map(t=>klein(t.replace(/ \(plus\)$/,''))).join(', ')||undefined;});
+  NIV=Niveau.start(NIVS,lees('niveau'));
+  $('.nivwrap').hidden=NIVS.length<2;
+  $('#niv').innerHTML=NIVS.map(n=>`<button type="button" data-niv="${n.id}">${esc(n.naam)}</button>`).join('');
+  document.querySelectorAll('#niv button').forEach(b=>b.onclick=()=>{zetNiveau(b.dataset.niv);Niveau.bewaar(NIVS,NIV);stopSpeel();R=null;Q=null;WI=0;W=0;render();});
+  zetNiveau(NIV);
+}
+function zetNiveau(n){NIV=n;bewaar('niveau',n);document.querySelectorAll('#niv button').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.niv===n)));if(NIVS.length>1)Niveau.regel(NIVS,n);}
+const RL=()=>LAB.ROUND_LEN||6,MS=()=>LAB.MASTER||5;
+function renderOefen(){
+  TK=null;
+  if(R&&R.klaar)return renderResultaat();
+  if(Q)return renderVraag();
+  const L=zichtbaar(),laag=new Set(NIVS?zichtbaar(NIVS[0].id).map(l=>l.title):[]),next=L.find(l=>!PROG[l.id]?.mastered)||L.at(-1);
+  toon(LAB.startBeeld());caption(LAB.startCap||LAB.titel,'Kies een onderdeel in het leerpad.');
+  $('#left').innerHTML=`<section class="card"><h2>Leerpad</h2>
+    <p class="hand">Werk van boven naar beneden. Je begint met veel hulp. Gaat het goed, dan wordt de hulp minder. Maak je een fout, dan krijg je weer meer hulp.</p>
+    <ol class="path">${L.map(l=>{const p=PROG[l.id]||{};return `<li class="${p.mastered?'mastered':''} ${l===next?'next':''}">
+      <span class="lvnum">${p.mastered?'✓':L.indexOf(l)+1}</span>
+      <div class="lvtxt"><strong>${esc(l.title)}${laag.has(l.title)?'':nivLabel(n=>opNiv(l,n))}</strong><span class="small">${esc(l.desc)}</span><span class="ex">${esc(l.ex)}</span></div>
+      <div class="lvact"><button type="button" class="btn sec" data-start="${l.id}" aria-label="Start ${esc(l.title)}">Start</button><span class="small">${p.mastered?'beheerst':p.best?`beste: ${p.best} van ${RL()}`:'nog niet gedaan'}</span></div></li>`;}).join('')}</ol>
+    <p class="small">${LAB.leerpadNoot||''} Je voortgang blijft bewaard in deze browser.</p></section>`;
+  $('#left').querySelectorAll('[data-start]').forEach(b=>b.onclick=()=>{R={level:+b.dataset.start,i:0,goed:0,fout:0,hints:0,support:'full',streak:0,res:[]};nieuweVraag();});
+}
+function nieuweVraag(){
+  const L=LAB.LEVELS.find(l=>l.id===R.level),v=L.maak();
+  v.steps.forEach((s,i)=>s.idx=i);
+  Q={...v,steps:R.support==='none'?v.steps.filter(s=>!s.tussen):v.steps,stap:0,fout:false,inv:{},fbs:{},klaar:false,melding:'',tk:null};
+  render();
+}
+// Optionele tabel bij een vraag: {rijen:[[kop, cel, cel…], …]}; lege cel = null (toont '…').
+function vraagTabel(t){return `<table class="vtabel">${t.rijen.map(r=>`<tr><th scope="row">${esc(r[0])}</th>${r.slice(1).map(c=>`<td>${c==null?'…':esc(typeof c==='number'?nl(c):c)}</td>`).join('')}</tr>`).join('')}</table>`;}
+const fase=()=>Q.stap===0?0:Q.steps[Q.stap-1].idx+1;
+function supportDots(){const i=SUPPORT.indexOf(R.support);return `<span class="sup" title="Hoeveel hulp je krijgt">${[0,1,2].map(k=>`<i class="${k<=2-i?'on':''}"></i>`).join('')} ${SUP_LABEL[R.support]}</span>`;}
+function hint(tekst){
+  if(R.support==='none')return '';
+  if(R.support==='medium')return `<div><button class="link hintbtn" type="button" data-hint>Hint</button><p class="hand" hidden>${tekst}</p></div>`;
+  return `<p class="hand">${tekst}</p>`;
+}
+function stapHTML(s,i){
+  const done=i<Q.stap,fb=Q.fbs[i]||{c:'fb',h:''};
+  let h=`<section class="card step ${done?'done':''}"><h3><span class="num">${i+1}</span>${esc(s.t)}</h3>${done?'':hint(esc(s.hint))}`;
+  if(s.type==='keuze')h+=`<div class="choices">${s.opts.map((o,k)=>`<button type="button" class="choice ${done&&o.ok?'ok':''}" data-stap="${i}" data-k="${k}" ${done?'disabled':''}>${esc(o.t)}</button>`).join('')}</div>`;
+  else if(s.type==='teken')h+=`<div class="actions"><button type="button" class="btn" data-tc="${i}" ${done?'disabled':''}>Controleer</button><button type="button" class="btn sec" data-tv="${i}" ${done?'disabled':''}>Doe voor</button></div>`;
+  else h+=`<form data-f="${i}" novalidate><div class="velden">${s.velden.map((v,k)=>`<label class="veld"><span>${esc(v.l)}</span><input id="in${i}_${k}" ${v.tekst?'':'inputmode="decimal"'} autocomplete="off" spellcheck="false" value="${esc(Q.inv[i]?.[k]??'')}" ${done?'disabled':''}>${v.e?`<span class="eenh">${esc(v.e)}</span>`:''}</label>`).join('')}</div>
+      ${s.knoppen&&!done?`<div class="actions toetsen">${s.knoppen.map(t=>`<button type="button" class="chipbtn" data-ins="${esc(t)}" data-stapk="${i}">${esc(t)}</button>`).join('')}</div>`:''}
+      <div class="actions"><button class="btn" ${done?'disabled':''}>Controleer</button><button type="button" class="btn sec" data-voor="${i}" ${done?'disabled':''}>Doe voor</button></div></form>`;
+  h+=`<div class="${fb.c}" id="fb${i}" aria-live="polite">${fb.h}</div>`;
+  if(Q.klaar&&i===Q.steps.length-1)h+=`<div id="nextwrap">${Q.melding}<div class="actions" style="margin-top:10px"><button class="btn" id="verder">${R.i===RL()-1?'Bekijk je resultaat':'Volgende vraag →'}</button></div></div>`;
+  return h+'</section>';
+}
+// Een veld met eigen controle (v.check) leest de tekst zelf; anders verwachten we een getal.
+const pastVeld=(v,inv,w)=>v.check?v.check(inv):(w!=null&&Math.abs(w-v.a)<=(v.tol??0.005));
+function beeldVraag(){
+  const s=Q.steps[Q.stap];
+  if(s&&s.type==='teken'&&!Q.klaar){if(!Q.tk)Q.tk=s.tk.start.slice();TK={get:()=>Q.tk,zet:(k,x,y)=>{Q.tk=[x,y];toon(s.beeld(Q.tk));},stap:s.tk.stap||1};toon(s.beeld(Q.tk));}
+  else{TK=null;toon(Q.scene(fase()));}
+}
+let laatsteVeld=null;
+function renderVraag(focus){
+  const L=LAB.LEVELS.find(l=>l.id===R.level);
+  $('#left').innerHTML=`<div class="qhead"><span>${(zichtbaar().indexOf(L)+1)||LAB.LEVELS.indexOf(L)+1}. ${esc(L.title)} · vraag ${R.i+1} van ${RL()}</span><span class="tag">${esc(Q.tag)}</span>${supportDots()}<span class="grow"></span><button type="button" class="link" id="stop">Stoppen</button></div>
+    <div class="prompt"><div class="ask">${esc(Q.ask)}</div><div class="big">${esc(Q.big)}</div>${Q.tabel?vraagTabel(Q.tabel):''}</div>${Q.steps.map((s,i)=>i<=Q.stap?stapHTML(s,i):'').join('')}`;
+  beeldVraag();caption(esc(Q.cap[0]),esc(Q.cap[1]));
+  $('#score').textContent=R.i||Q.klaar?`${R.goed} van ${R.i+(Q.klaar?1:0)} foutloos`:'';
+  $('#stop').onclick=()=>{R=null;Q=null;TK=null;render();};
+  $('#left').querySelectorAll('[data-hint]').forEach(b=>b.onclick=()=>{b.nextElementSibling.hidden=false;b.remove();R.hints++;});
+  $('#left').querySelectorAll('input').forEach(el=>el.addEventListener('focus',()=>laatsteVeld=el));
+  $('#left').querySelectorAll('[data-ins]').forEach(b=>b.onclick=()=>{const i=b.dataset.stapk,el=(laatsteVeld&&laatsteVeld.id.startsWith('in'+i+'_'))?laatsteVeld:$(`#in${i}_0`);
+    const p=el.selectionStart??el.value.length;el.value=el.value.slice(0,p)+b.dataset.ins+el.value.slice(el.selectionEnd??p);el.focus();el.setSelectionRange(p+b.dataset.ins.length,p+b.dataset.ins.length);});
+  $('#left').querySelectorAll('.choice').forEach(b=>b.onclick=()=>{
+    const i=+b.dataset.stap,o=Q.steps[i].opts[+b.dataset.k];
+    if(o.ok){Q.fbs[i]={c:'fb good',h:`<b>Goed!</b> ${esc(Q.steps[i].uit||o.t)}`};verder(i);}
+    else{b.classList.add('no');b.disabled=true;Q.fout=true;const fb=$('#fb'+i);fb.className='fb bad';fb.innerHTML=`<b>Niet goed.</b> ${esc(o.f||'')} Kies opnieuw.`;}
+  });
+  $('#left').querySelectorAll('form[data-f]').forEach(f=>f.addEventListener('submit',e=>{e.preventDefault();
+    const i=+f.dataset.f,s=Q.steps[i],fb=$('#fb'+i),inv=s.velden.map((_,k)=>$(`#in${i}_${k}`).value),w=inv.map(getal);
+    Q.inv[i]=inv;
+    if(s.velden.some((v,k)=>v.check?!inv[k].trim():w[k]==null)){fb.className='fb hint';fb.textContent=s.velden.some(v=>v.check)?'Vul overal iets in.':(s.velden.length>1?'Vul overal een getal in.':'Vul een getal in.');return;}
+    let mis;
+    if(s.paar){const a=s.velden.map(v=>v.a).sort((x,y)=>x-y),b=w.slice().sort((x,y)=>x-y);mis=a.every((x,k)=>Math.abs(b[k]-x)<=(s.velden[k].tol??0.005))?-1:0;}
+    else mis=s.velden.findIndex((v,k)=>!pastVeld(v,inv[k],w[k]));
+    if(mis<0){Q.fbs[i]={c:'fb good',h:`<b>Goed!</b> ${esc(s.uit)}`};verder(i);return;}
+    Q.fout=true;
+    const d=(s.diagFn&&s.diagFn(w,inv))||(s.velden.length===1&&w[0]!=null&&((s.diag||[]).find(x=>Math.abs(w[0]-x[0])<=(x[2]??0.005))||[])[1]);
+    fb.className='fb bad';fb.innerHTML=`<b>Niet goed.</b> ${esc(d||((s.velden.length>1&&!s.paar?`Kijk nog eens naar: ${s.velden[mis].l}. `:'')+(s.tip||s.hint||'')))} Probeer het nog eens.`;
+    $(`#in${i}_${mis}`).focus();
+  }));
+  $('#left').querySelectorAll('[data-voor]').forEach(b=>b.onclick=()=>{const i=+b.dataset.voor,s=Q.steps[i];
+    Q.fout=true;Q.inv[i]=s.velden.map(v=>v.toon??nl(v.a));Q.fbs[i]={c:'fb info',h:`<b>Zo doe je het.</b> ${esc(s.uit)}`};verder(i);});
+  $('#left').querySelectorAll('[data-tc]').forEach(b=>b.onclick=()=>{const i=+b.dataset.tc,s=Q.steps[i],fb=$('#fb'+i);
+    if(Math.abs(Q.tk[0]-s.tk.doel[0])<1e-9&&Math.abs(Q.tk[1]-s.tk.doel[1])<1e-9){Q.fbs[i]={c:'fb good',h:`<b>Goed!</b> ${esc(s.uit)}`};verder(i);return;}
+    Q.fout=true;fb.className='fb bad';fb.innerHTML=`<b>Niet goed.</b> ${esc(s.fout(Q.tk))} Probeer het nog eens.`;});
+  $('#left').querySelectorAll('[data-tv]').forEach(b=>b.onclick=()=>{const i=+b.dataset.tv,s=Q.steps[i];
+    Q.fout=true;Q.tk=s.tk.doel.slice();Q.fbs[i]={c:'fb info',h:`<b>Zo doe je het.</b> ${esc(s.uit)}`};verder(i);});
+  if($('#verder')){$('#verder').onclick=()=>{R.i++;if(R.i>=RL()){R.klaar=true;Q=null;TK=null;bewaarRonde();render();}else nieuweVraag();};}
+  if(focus){const el=Q.klaar?$('#verder'):$('#left').querySelector('section.step:not(.done) input, section.step:not(.done) .choice, section.step:not(.done) [data-tc]');el?.focus();}
+}
+function verder(i){
+  Q.stap=i+1;
+  if(Q.stap>=Q.steps.length){Q.klaar=true;const schoon=!Q.fout;R.res.push({ok:schoon,t:Q.res});schoon?R.goed++:R.fout++;Q.melding=adapt(schoon);}
+  renderVraag(true);
+}
+function adapt(schoon){
+  const i=SUPPORT.indexOf(R.support);
+  if(schoon){R.streak++;const nodig=R.support==='full'?2:3;if(i<2&&R.streak>=nodig){R.support=SUPPORT[i+1];R.streak=0;return `<div class="fb good">Goed bezig! Bij de volgende vraag krijg je minder hulp: <b>${SUP_LABEL[R.support]}</b>.</div>`;}}
+  else{R.streak=0;if(i>0){R.support=SUPPORT[i-1];return `<div class="fb info">Bij de volgende vraag krijg je weer meer hulp: <b>${SUP_LABEL[R.support]}</b>.</div>`;}}
+  return '';
+}
+function bewaarRonde(){const p=PROG[R.level]||{};p.best=Math.max(p.best||0,R.goed);if(R.goed>=MS())p.mastered=true;PROG[R.level]=p;bewaar('voortgang',PROG);}
+function renderResultaat(){
+  $('#score').textContent='';
+  toon(LAB.startBeeld());caption('Klaar met deze ronde','Bekijk links je resultaat.');
+  $('#left').innerHTML=`<section class="card"><h2>Resultaat</h2>
+    <div class="sumgrid"><div><b>${R.goed}</b>goed</div><div><b>${R.fout}</b>met een fout</div><div><b>${R.hints}</b>hints</div></div>
+    ${R.goed>=MS()?`<div class="fb good"><b>Onderdeel beheerst.</b> Ga verder met het volgende onderdeel.</div>`:`<div class="fb bad"><b>Nog niet gehaald:</b> je hebt ${MS()} van de ${RL()} vragen foutloos nodig. Oefen dit onderdeel nog een keer.</div>`}
+    <ul class="reslist">${R.res.map(r=>`<li><span class="mk ${r.ok?'ok':'no'}">${r.ok?'✓':'✗'}</span>${esc(r.t)}</li>`).join('')}</ul>
+    <div class="actions"><button class="btn" id="terug">Naar het leerpad</button></div></section>`;
+  $('#terug').onclick=()=>{R=null;render();};
+}
+
+/* ---------- Vrij proberen: hulpjes voor het lab ---------- */
+function schuif(k,naam,min,max,stap,w){return `<label class="schuif"><b>${naam}</b><input type="range" id="s_${k}" min="${min}" max="${max}" step="${stap}" value="${w}" aria-label="${esc(naam)}"><output id="o_${k}">${nl(w)}</output></label>`;}
+function vrijKop(info,zin){return `<div class="kop"><h2>Vrij proberen</h2><details class="info"><summary aria-label="Hoe werkt het?"><span aria-hidden="true">?</span></summary><div>${info}</div></details></div>
+    <p>Hier zijn geen opgaven en geen score. ${zin}</p>`;}
+
+/* ---------- Uitleg: stap voor stap ---------- */
+let WI=0,W=0,speel=null;
+function stopSpeel(){if(speel){clearTimeout(speel);speel=null;}}
+/* Hulpknoppen onder een stap (gedeeld/uitleghulp.js): alleen in labs met LAB.HULP en een `id` per stap. */
+const HULP_AAN=()=>!!(LAB.HULP&&window.UitlegHulp);
+function gaNaarStap(id){const w=LAB.WALKS.flatMap(x=>x.s).find(y=>y.id===id);if(w&&!stapOp(w,NIV))zetNiveau(NIVS.find(n=>stapOp(w,n.id)).id);
+  walks().forEach((x,i)=>x.s.forEach((y,j)=>{if(y.id===id){stopSpeel();WI=i;W=j;renderUitleg();}}));}
+function renderUitleg(){
+  TK=null;
+  const WALKS=walks(),wk=WALKS[WI],w=wk.s[W];
+  toon(w.sc());caption(`${wk.n}: ${w.t}`,'Het beeld loopt mee met de stappen.');
+  $('#left').innerHTML=`<section class="card walk"><h2>Stap voor stap</h2>
+    <div class="wex" role="group" aria-label="Kies een onderwerp">${WALKS.map((x,i)=>`<button type="button" class="chipbtn" data-wi="${i}" aria-pressed="${i===WI}">${x.n}</button>`).join('')}</div>
+    <div class="wprog">Stap ${W+1} van ${wk.s.length}<span class="wdots">${wk.s.map((_,i)=>`<button type="button" aria-label="Stap ${i+1}" class="${i<W?'done':''} ${i===W?'on':''}" data-w="${i}"></button>`).join('')}</span></div>
+    <div class="wstep" aria-live="polite"><h3>${W+1}. ${w.t}${nivLabel(n=>stapOp(w,n))}</h3><p>${w.p}</p></div>
+    ${HULP_AAN()?UitlegHulp.html(w.id,LAB.HULP,{titel:w.t,laatste:WI===WALKS.length-1&&W===wk.s.length-1}):''}
+    <div class="actions"><button type="button" class="btn sec" id="wvor" ${W===0?'disabled':''}>← Vorige</button><button type="button" class="btn" id="wvol" ${W===wk.s.length-1?'disabled':''}>Volgende →</button><button type="button" class="btn sec" id="wspeel">${speel?'Pauzeren':'▶ Speel alles af'}</button></div></section>
+    <section class="card uitleg"><div class="kop"><h2>Dit leer je</h2>
+      <details class="info"><summary aria-label="${esc(LAB.uitlegInfo[0])}"><span aria-hidden="true">?</span></summary><div><p>${LAB.uitlegInfo[1]}</p></div></details></div>
+      <ul class="doelen">${LAB.doelen.map(d=>`<li>${d}</li>`).join('')}</ul></section>
+    <section class="card uitleg"><h2>Op een rij</h2>${LAB.opRij}</section>`;
+  const ga=i=>{stopSpeel();W=i;renderUitleg();};
+  $('#wvor').onclick=()=>ga(W-1);$('#wvol').onclick=()=>ga(W+1);
+  $('#left').querySelectorAll('[data-w]').forEach(b=>b.onclick=()=>ga(+b.dataset.w));
+  $('#left').querySelectorAll('[data-wi]').forEach(b=>b.onclick=()=>{stopSpeel();WI=+b.dataset.wi;W=0;renderUitleg();});
+  $('#wspeel').onclick=()=>{
+    if(speel){stopSpeel();renderUitleg();$('#wspeel').focus();return;}
+    if(W===wk.s.length-1)W=0;
+    const door=()=>{speel=setTimeout(()=>{if(W<walks()[WI].s.length-1){W++;door();renderUitleg();}else{speel=null;renderUitleg();}},5000);};
+    door();renderUitleg();$('#wspeel').focus();};
+  if(HULP_AAN())UitlegHulp.koppel({gaNaar:gaNaarStap});
+}
+document.addEventListener('keydown',e=>{if(TAB!=='uitleg'||e.target.closest('input,select,textarea,nav.tabs'))return;
+  if(e.key==='ArrowRight'&&W<walks()[WI].s.length-1){$('#wvol').click();$('#wvol').focus();}
+  if(e.key==='ArrowLeft'&&W>0){$('#wvor').click();$('#wvor').focus();}});
+
+function start(){PROG=lees('voortgang',{});
+  maakNiveaus();
+  const hervat=HULP_AAN()?UitlegHulp.hervat():null;
+  zetTab(hervat?'uitleg':TAB);if(hervat)gaNaarStap(hervat);}
+/* ---------- Tellen en kansregels ---------- */
+/* Gedeeld door de labs over kans en statistiek: rekenkern en tekenhulp. Tekent met uitlegbeeld.js (WisBeeld) op een vel van 360 breed,
+   zodat het grote beeld en de animaties onder de hulpknoppen er hetzelfde uitzien. Zet in meta.json "scripts": ["uitlegbeeld.js"]. */
+const KB=(()=>{
+  const {T,L,V,R,C,lijnpad,boog,rij,INKT,BRUIN,VAK}=globalThis.WisBeeld,GRIJS='#8a94a6',ROOD='#c2410c';
+  /* ---------- rekenen ---------- */
+  const fac=n=>{let u=1;for(let i=2;i<=n;i++)u*=i;return u;};
+  const nPr=(n,k)=>{let u=1;for(let i=0;i<k;i++)u*=n-i;return u;};
+  const nCr=(n,k)=>{if(k<0||k>n)return 0;let u=1;for(let i=1;i<=k;i++)u=u*(n-k+i)/i;return Math.round(u);};
+  const kd=(x,d=3)=>(Math.abs(x)<.5*10**-d?0:x).toFixed(d).replace('.',',').replace('-','−');
+  const rond=(x,d=3)=>Math.round((x+Number.EPSILON)*10**d)/10**d;
+  const SUPS='⁰¹²³⁴⁵⁶⁷⁸⁹',SUBS='₀₁₂₃₄₅₆₇₈₉',sup=n=>String(n).replace('-','⁻').replace(/\d/g,d=>SUPS[d]),sub=n=>String(n).replace(/\d/g,d=>SUBS[d]);
+  /* Een invoerveld voor een kans: afgerond op d decimalen; een breuk of een nauwkeuriger antwoord mag ook. */
+  const kans=(l,a,d=3)=>({l,a,tol:.5001*10**-d+1e-9,toon:kd(a,d)});
+  /* Veelgemaakte fout bij kansen: een percentage of een getal buiten 0 tot 1. */
+  const kansDiag=(a,extra)=>w=>{const x=w[0];if(x==null)return null;if(Math.abs(x-100*a)<.06)return 'Geef de kans als getal tussen 0 en 1, niet als percentage.';if(x>1)return 'Een kans is nooit groter dan 1.';if(x<0)return 'Een kans is nooit negatief.';return (extra||[]).reduce((u,[g,t])=>u||(Math.abs(x-g)<.0011?t:null),null);};
+  /* ---------- tekenen ---------- */
+  const beeld=(svg,alt,h=300)=>({svg,alt,vb:`0 0 360 ${h}`});
+  const tekst=(regels,y=120,o={})=>[].concat(regels).map((t,i)=>T(180,y+i*30,t,{m:20,...o})).join('');
+  /* Vakjes met het aantal keuzes: 5 × 4 × 3. toon = hoeveel er al ingevuld zijn. */
+  function vakjes(a,{y=60,toon=a.length,onder,k=1,m=22}={}){const n=a.length,b=Math.min(54,300/n-14),st=b+16,x0=180-(n*st-16)/2;
+    return a.map((g,i)=>R(x0+i*st,y,b,50,{k:i<toon?k:0})+T(x0+i*st+b/2,y+33,i<toon?g:'?',{m:String(g).length>2?16:m})+(i<n-1?T(x0+i*st+b+8,y+32,'×',{m:18}):'')+(onder?T(x0+i*st+b/2,y+70,onder[i]??'',{m:14,k:BRUIN}):'')).join('');}
+  /* Gekleurde ballen met een letter. lijst: [[letter, kleur], …] */
+  const bal=(x,y,t,k,r=13,o)=>C(x,y,r,{k,o})+T(x,y+5,t,{m:14,o});
+  function vaas(groepen,{x=70,y=40,b=220,per=8,r=11}={}){const l=groepen.flatMap(([n,k,t])=>Array.from({length:n},()=>[t,k])),rijen=Math.ceil(l.length/per),h=rijen*(2*r+6)+26;
+    return `<path d="M${x} ${y}v${h-14}q0 14 14 14h${b-28}q14 0 14 -14v${-(h-14)}" fill="#f7f9fd" stroke="${INKT}" stroke-width="3"/>`+l.map(([t,k],i)=>{const c=i%per,q=Math.floor(i/per);return bal(x+b/2+(c-(Math.min(per,l.length-q*per)-1)/2)*Math.min(2*r+4,(b-2*r-12)/(per-1)),y+h-10-r-q*(2*r+6),t,k,r);}).join('');}
+  /* Rooster met kortste routes van linksonder naar rechtsboven. getal(i,j) geeft tekst of null; route is een tekst als 'RROOR'. */
+  function rooster(b,h,{getal=()=>null,route='',u=Math.min(52,280/b,190/h),y=34,hl=()=>null}={}){const x0=180-b*u/2,Y=j=>y+(h-j)*u,X=i=>x0+i*u;let i=0,j=0;const p=[[X(0),Y(0)]];for(const s of route){s==='R'?i++:j++;p.push([X(i),Y(j)]);}
+    return rij(b+1,q=>L(X(q),Y(0),X(q),Y(h),{k:GRIJS,d:1.5}))+rij(h+1,q=>L(X(0),Y(q),X(b),Y(q),{k:GRIJS,d:1.5}))+(route?lijnpad(p,{k:ROOD,d:5}):'')
+      +rij(b+1,q=>rij(h+1,w=>{const t=getal(q,w),k=hl(q,w);return t==null?'':C(X(q),Y(w),u<40?13:15,{k:k||'licht',d:1.5})+T(X(q),Y(w)+5,t,{m:String(t).length>2?14:15});}))+(getal(0,0)==null?C(X(0),Y(0),6,{k:VAK}):'')+(getal(b,h)==null?C(X(b),Y(h),6,{k:ROOD}):'')+T(X(0)-6,Y(0)+28,'start',{m:14})+T(X(b)+4,Y(h)-19,'eind',{m:14});}
+  /* Driehoek van Pascal tot en met rij n. toon(r,k) → getal of null, hl(r,k) → kleur. */
+  function pascal(n,{toon=(r,k)=>nCr(r,k),hl=()=>null,y=24,dy=32,dx=42,rand=true}={}){const X=(r,k)=>180+(k-r/2)*dx+(rand?10:0);
+    return rij(n+1,r=>(rand?T(16,y+r*dy+5,r,{m:14,k:BRUIN}):'')+rij(r+1,k=>{const t=toon(r,k),c=hl(r,k);return (c?C(X(r,k),y+r*dy,15,{k:c}):'')+(t==null?'':T(X(r,k),y+r*dy+5,t,{m:15}));}));}
+  /* Tabel op het vel. rijen: arrays met tekst; hl: {'r,k': kleur}. De eerste rij en kolom zijn koppen. */
+  function tabel(rijen,{y=30,h=40,hl={},b0=100,m=16}={}){const n=rijen[0].length,b=(344-b0)/(n-1),X=k=>8+(k?b0+(k-1)*b:0),B=k=>k?b:b0;
+    return rijen.map((r,i)=>r.map((c,k)=>R(X(k),y+i*h,B(k),h,{k:hl[i+','+k]??(i&&k?0:'licht'),d:1.2})+(c==null?'':T(X(k)+B(k)/2,y+i*h+h/2+6,c,{m:i&&k?m:14}))).join('')).join('');}
+  /* Venndiagram. t: teksten voor de vier gebieden; hl: 'A','B','en','of','A-','B-','niet' */
+  function venn({a,ab,b,buiten,A='A',B='B',hl='',y=0,kl=2}){const cy=138+y,h=63.7,lens=`M180 ${cy-h}A78 78 0 0 1 180 ${cy+h}A78 78 0 0 1 180 ${cy-h}`,links=`M180 ${cy-h}A78 78 0 1 0 180 ${cy+h}A78 78 0 0 1 180 ${cy-h}`,rechts=`M180 ${cy-h}A78 78 0 1 1 180 ${cy+h}A78 78 0 0 0 180 ${cy-h}`;
+    const F=(d,aan)=>`<path d="${d}" fill="${aan?globalThis.WisBeeld.KLEUR[kl]:'#fff'}" stroke="${INKT}" stroke-width="2"/>`,heeft=(...x)=>x.includes(hl);
+    return R(14,30+y,332,212,{k:heeft('niet')?kl:'#f7f9fd'})+F(links,heeft('A','of','A-'))+F(rechts,heeft('B','of','B-'))+F(lens,heeft('A','B','of','en'))
+      +T(76,50+y,A,{m:15,k:VAK})+T(284,50+y,B,{m:15,k:BRUIN})+T(108,cy+7,a??'?',{m:20})+T(180,cy+7,ab??'?',{m:20})+T(252,cy+7,b??'?',{m:20})+T(326,232+y,buiten??'?',{m:18,a:'end'});}
+  /* Kansboom met twee lagen. t1: [[naam, bij de tak]], t2: per tak [[naam, bij de tak, uitkomst achteraan]] */
+  function boom(wortel,t1,t2,{hl=[],y=20,h=250}={}){const n=t2.reduce((s,x)=>s+x.length,0),st=h/n,xa=26,xb=138,xc=252;let i=0,uit='';const y0=y+h/2;
+    t1.forEach(([naam,p],q)=>{const e=t2[q].length,ym=y+(i+e/2)*st,aan=hl.some(z=>z[0]===q);uit+=L(xa+28,y0,xb-28,ym,{k:aan?ROOD:GRIJS,d:aan?4:2})+T((xa+xb)/2+2,(y0+ym)/2+(ym<y0?-10:18),p??'?',{m:15,k:BRUIN});
+      t2[q].forEach(([nm,p2,u],w)=>{const yk=y+(i+.5)*st,a=hl.some(z=>z[0]===q&&(z[1]===undefined||z[1]===w));uit+=L(xb+28,ym,xc-22,yk,{k:a?ROOD:GRIJS,d:a?4:2})+T((xb+xc)/2+2,(ym+yk)/2+(yk<ym?-7:17),p2??'?',{m:14,k:BRUIN})+R(xc-24,yk-14,48,28,{k:a?2:0,d:1.5})+T(xc,yk+5,nm,{m:14})+(u!=null?T(xc+30,yk+6,u,{m:15,a:'start',k:a?ROOD:INKT}):'');i++;});
+      uit+=R(xb-29,ym-14,58,28,{k:aan?2:'licht',d:1.5})+T(xb,ym+5,naam,{m:14});});
+    return uit+R(2,y0-15,52,30,{k:'licht',d:1.5})+T(28,y0+5,wortel,{m:14});}
+  return {T,L,V,R,C,lijnpad,boog,rij,INKT,BRUIN,VAK,GRIJS,ROOD,fac,nPr,nCr,kd,rond,sup,sub,kans,kansDiag,beeld,tekst,vakjes,bal,vaas,rooster,pascal,tabel,venn,boom};
+})();
+/* Tellen en kansregels — hulpteksten bij de uitlegstappen, met animaties (regels in LABSTIJL.md §7a).
+   Sleutel = de vaste stap-ID uit WALKS in lab.js. Tekenhulp: site/wiskunde/uitlegbeeld.js en delen/kans.js (KB). */
+const TELANIM=(()=>{
+  const {zet,T,L,R,C,V,lijnpad,pijl,mens,rij,klem,VAK,BRUIN}=globalThis.WisBeeld,ROOD='#c2410c',GRIJS='#8a94a6',uit={};
+  /* Een getal dat pas in een latere scène genoemd wordt, begint op 0. */
+  const maak=o=>{const n={};o.scenes.forEach(([,g])=>Object.keys(g).forEach(k=>{n[k]??=0;}));o.scenes[0][1]={...n,...o.scenes[0][1]};return globalThis.WisBeeld.maak(o);};
+  const tus=(a,b,u)=>a+(b-a)*u;
+
+  /* Twee kinderen wisselen van plek: het podium verandert, het groepje niet. */
+  zet('tk-wissel',maak({naam:'Twee kinderen wisselen van plek op een podium en in een kring',hoog:216,scenes:[
+    ['Links een podium met Ada op 1 en Bo op 2. Rechts een groepje met Ada en Bo.',{w:0}],
+    ['Nu wisselen Ada en Bo van plek. Op het podium krijgt iemand anders goud: een nieuwe uitslag.',{w:1}],
+    ['In het groepje zitten nog steeds Ada en Bo. Dat is hetzelfde groepje. Daar telt de volgorde dus niet.',{w:1,k:1}]],
+  teken:s=>{const kid=(x,y,k,n)=>mens(x,y,k)+T(x,y-40,n,{m:14}),h=Math.sin(Math.PI*klem(s.w))*22;
+    return R(40,120,52,60,{k:'licht'})+T(66,158,'1',{m:20})+R(92,146,52,34,{k:'licht'})+T(118,170,'2',{m:18})+kid(tus(66,118,s.w),tus(120,146,s.w)-h,1,'Ada')+kid(tus(118,66,s.w),tus(146,120,s.w)+h*.3,2,'Bo')
+      +C(262,130,64,{k:'#f7f9fd',r:s.k>.5?VAK:GRIJS,d:s.k>.5?4:2})+kid(tus(236,288,s.w),152-h,1,'Ada')+kid(tus(288,236,s.w),152+h*.4,2,'Bo')+T(92,206,s.w>.5?'andere uitslag':'uitslag',{m:15,k:ROOD})+T(262,212,s.k>.5?'zelfde groepje':'groepje',{m:15,k:VAK});}}));
+
+  /* Vier shirts, drie haken: elke keer één keuze minder. */
+  uit.haken=4*3*2;
+  zet('tk-haken',maak({naam:'Vier shirts en drie haken; bij elke haak is er één shirt minder over',hoog:216,scenes:[
+    ['Vier shirts, drie haken. Voor de eerste haak kun je kiezen uit 4 shirts.',{n:0}],
+    ['Het eerste shirt hangt. Voor de tweede haak zijn er nog 3 over.',{n:1}],
+    ['Voor de derde haak zijn er nog 2 over.',{n:2}],
+    ['Klaar. Bij elke eerste keuze horen 3 tweede keuzes, en daarbij weer 2 derde: 4 × 3 × 2 = 24.',{n:3}]],
+  teken:s=>{const sh=(x,y,k)=>V([[x-20,y-14],[x-8,y-18],[x+8,y-18],[x+20,y-14],[x+15,y-2],[x+11,y-4],[x+11,y+18],[x-11,y+18],[x-11,y-4],[x-15,y-2]],{k,d:1.6}),K=[1,2,3,'licht'];
+    return L(40,22,320,22,{d:4})+rij(3,i=>L(90+90*i,22,90+90*i,34,{d:3})+T(90+90*i,96,i<s.n+.01||i<=Math.round(s.n)?[4,3,2][i]:'?',{m:22,k:BRUIN})+(i<2?T(135+90*i,96,'×',{m:18}):''))+rij(4,i=>{const u=klem(s.n-i);return i<3?sh(tus(66+76*i,90+90*i,u),tus(150,54,u),K[i]):sh(66+76*i,150,K[i]);})+T(180,202,s.n>2.9?'4 × 3 × 2 = 24':`nog ${4-Math.round(s.n)} shirts over`,{m:17,k:VAK});}}));
+
+  /* n! wordt steeds gedeeld: 24, 6, 2, 1, 1. */
+  uit.nul=[24,6,2,1,1];
+  zet('tk-nul',maak({naam:'Van 4 faculteit naar 0 faculteit: steeds delen',hoog:196,scenes:[
+    ['Loop de rij terug. Van 4! = 24 naar 3! deel je door 4: 6.',{n:1}],
+    ['Van 3! naar 2! deel je door 3, en van 2! naar 1! door 2. Je komt uit op 1.',{n:3}],
+    ['Nog één stap: deel door 1. Dan blijft er 1 staan. Daarom is 0! = 1.',{n:4}],
+    ['Het past ook bij het verhaal: een lege plank kun je maar op één manier neerzetten.',{n:4,p:1}]],
+  teken:s=>rij(5,i=>{const x=40+70*i,o=klem(s.n-i+1);return i<=s.n+.01?R(x-26,40,52,44,{k:i===4?2:1,o})+T(x,68,uit.nul[i],{m:20,o})+T(x,28,`${4-i}!`,{m:16,k:BRUIN,o}):'';})+rij(4,i=>s.n>=i+1-.01?pijl(40+70*i+14,98,40+70*(i+1)-14,98)+T(75+70*i,122,`: ${4-i}`,{m:15,k:BRUIN}):'')+(s.p>0?L(100,172,260,172,{d:5,o:s.p})+T(180,160,'0 boeken: 1 manier',{m:15,k:VAK,o:s.p}):'')}));
+
+  /* Zes volgordes van ABC schuiven samen tot één groepje. */
+  zet('tk-samen',maak({naam:'De zes volgordes van A, B en C schuiven samen tot één groepje',hoog:204,scenes:[
+    ['Met de letters A, B en C maak je zes rijtjes.',{u:0}],
+    ['Telt de volgorde niet, dan zijn het zes keer dezelfde drie letters. Ze schuiven op elkaar.',{u:1}],
+    ['Zes rijtjes worden één groepje. Heb je mét volgorde geteld, dan is elk groepje zes keer geteld. Deel dus door 3! = 6.',{u:1,d:1}]],
+  teken:s=>['ABC','ACB','BAC','BCA','CAB','CBA'].map((w,i)=>{const x=tus(70+110*(i%3),180,s.u),y=tus(56+70*Math.floor(i/3),92,s.u);return R(x-38,y-24,76,44,{k:s.u>.9?2:1,o:s.u>.9&&i<5?0:1})+T(x,y+5,s.u>.9?'A B C':w,{m:18,o:s.u>.9&&i<5?0:1});}).join('')+(s.d>0?T(180,168,'6 rijtjes : 6 = 1 groepje',{m:18,k:VAK,o:s.d}):'')}));
+
+  /* Een route wordt letter voor letter gelopen. */
+  const RT=uit.route='RORRO';
+  zet('tk-route',maak({naam:'Een route door een rooster van 3 bij 2 wordt een rijtje van vijf letters',hoog:214,scenes:[
+    ['Een route naar het eind bestaat uit losse stapjes. Eerst naar rechts: R.',{n:1}],
+    ['Dan omhoog, rechts, rechts: O, R, R.',{n:4}],
+    ['En nog een keer omhoog. De route is R O R R O: vijf plekken, waarvan twee met een O.',{n:5}],
+    ['Een andere route is een ander rijtje. Je hoeft dus alleen te kiezen op welke 2 van de 5 plekken de O staat: 10 manieren.',{n:5,k:1}]],
+  teken:s=>{const u=50,x0=105,y0=126,p=[[x0,y0]];[...RT].forEach(c=>{const [x,y]=p[p.length-1];p.push(c==='R'?[x+u,y]:[x,y-u]);});const n=Math.floor(s.n+1e-6),q=s.n-n,pad=p.slice(0,n+1);if(q>0)pad.push([tus(p[n][0],p[n+1][0],q),tus(p[n][1],p[n+1][1],q)]);
+    return rij(4,i=>L(x0+i*u,y0,x0+i*u,y0-2*u,{k:GRIJS,d:1.5}))+rij(3,i=>L(x0,y0-i*u,x0+3*u,y0-i*u,{k:GRIJS,d:1.5}))+lijnpad(pad,{k:ROOD,d:5})+C(...pad[pad.length-1],7,{k:ROOD,r:'#fff'})+[...RT].map((c,i)=>R(80+42*i,150,36,34,{k:s.k>.5&&c==='O'?2:i<s.n?1:0})+T(98+42*i,173,i<s.n-.01?c:'',{m:18})).join('')+(s.k>0?T(180,206,'kies 2 van de 5 plekken: 10',{m:15,k:BRUIN,o:s.k}):'');}}));
+
+  /* Pascal: routes komen van links of van onder. */
+  uit.pascal=[5,10,15];
+  zet('tk-pascal',maak({naam:'Twee getallen in de driehoek van Pascal schuiven samen tot het getal eronder',hoog:200,scenes:[
+    ['Je kiest 2 dingen uit 6. Zet één ding apart: het rode boek.',{a:0,b:0}],
+    ['Neem je het rode boek wél, dan kies je er nog 1 uit de andere 5: dat kan op 5 manieren.',{a:1}],
+    ['Neem je het niet, dan kies je er 2 uit de andere 5: 10 manieren.',{b:1}],
+    ['Samen 5 + 10 = 15. Daarom is elk getal de som van de twee erboven.',{c:1}]],
+  teken:s=>rij(6,i=>R(96+28*i,20,22,50,{k:i?1:ROOD}))+C(110,112,24,{k:2,o:s.a})+T(110,119,'5',{m:20,o:s.a})+T(72,146,'met rood',{m:14,k:ROOD,o:s.a})+C(250,112,24,{k:2,o:s.b})+T(250,119,'10',{m:20,o:s.b})+T(300,146,'zonder rood',{m:14,k:BRUIN,o:s.b})+(s.c>0?pijl(132,126,160,156,{o:s.c})+pijl(228,126,200,156,{o:s.c})+C(180,170,24,{k:3,o:s.c})+T(180,177,'15',{m:20,o:s.c}):'')}));
+
+  /* (a + b)² als vierkant. */
+  uit.vierkant=(3+2)**2-(9+2*6+4);
+  zet('tk-vierkant',maak({naam:'Een vierkant met zijde a + b valt uiteen in vier stukken',hoog:214,scenes:[
+    ['Een vierkant met zijde a + b. De oppervlakte is (a + b)².',{n:0}],
+    ['Linksboven ligt een vierkant van a bij a: a². Rechtsonder een van b bij b: b².',{n:1}],
+    ['De twee andere stukken zijn allebei a bij b. Je hebt dus 2 keer ab. Dat is de 2 uit rij 2: 1, 2, 1.',{n:2}]],
+  teken:s=>{const x=90,y=30,a=102,b=66;return R(x,y,a+b,a+b,{k:'licht'})+T(x+a/2,y-9,'a')+T(x+a+b/2,y-9,'b')+T(x-14,y+a/2+5,'a')+T(x-14,y+a+b/2+5,'b')+(s.n>0?R(x,y,a,a,{k:1,o:s.n})+T(x+a/2,y+a/2+7,'a²',{m:20,o:s.n})+R(x+a,y+a,b,b,{k:3,o:s.n})+T(x+a+b/2,y+a+b/2+7,'b²',{m:20,o:s.n}):'')+(s.n>1?R(x+a,y,b,a,{k:2,o:s.n-1})+T(x+a+b/2,y+a/2+6,'ab',{m:18,o:s.n-1})+R(x,y+a,a,b,{k:2,o:s.n-1})+T(x+a/2,y+a+b/2+6,'ab',{m:18,o:s.n-1}):'');}}));
+
+  /* Vaas met 2 rode en 2 witte ballen: alle zes grepen van twee. */
+  const GR=uit.grepen=[];{const b=['R1','R2','W1','W2'];for(let i=0;i<4;i++)for(let j=i+1;j<4;j++)GR.push([b[i],b[j]]);}
+  zet('tk-grepen',maak({naam:'Alle zes grepen van twee ballen uit een vaas met twee rode en twee witte',hoog:200,scenes:[
+    ['Een vaas met rood 1, rood 2, wit 1 en wit 2. Je pakt er twee tegelijk.',{n:0}],
+    ['Dit zijn alle grepen: 4 nCr 2 = 6. Ze zijn allemaal even waarschijnlijk.',{n:6}],
+    ['Vier grepen hebben precies één rode bal: 2 × 2 = 4. De kans is dus 4 : 6 ≈ 0,667.',{n:6,g:1}]],
+  teken:s=>{const bal=(x,y,t,o=1)=>C(x,y,15,{k:t[0]==='R'?3:0,o})+T(x,y+5,t,{m:14,o});return ['R1','R2','W1','W2'].map((t,i)=>bal(115+43*i,30,t)).join('')+GR.map((g,i)=>{const x=72+108*(i%3),y=92+54*Math.floor(i/3),o=klem(s.n-i),een=g[0][0]!==g[1][0];return o>0?R(x-42,y-22,84,44,{k:s.g>.5&&een?2:'#f7f9fd',d:s.g>.5&&een?3:1.5,o})+bal(x-19,y,g[0],o)+bal(x+19,y,g[1],o):'';}).join('')+(s.g>0?T(180,192,'4 van de 6',{m:17,k:VAK,o:s.g}):'');}}));
+
+  /* Vingers opsteken: wie bij allebei hoort, telt dubbel. */
+  uit.klas={a:5,b:4,ab:2};
+  zet('tk-dubbel',maak({naam:'Negen kaartjes op tafel, terwijl er maar zeven leerlingen zijn',hoog:210,scenes:[
+    ['Zeven leerlingen. Wie sport, legt een blauw kaartje neer: 5 kaartjes.',{a:1}],
+    ['Wie een instrument speelt, legt een oranje kaartje neer: 4 kaartjes.',{b:1}],
+    ['Er liggen nu 5 + 4 = 9 kaartjes, maar er zijn 7 leerlingen. Twee leerlingen legden er twee neer.',{d:1}],
+    ['Haal bij die twee één kaartje weg: 9 − 2 = 7. Dat is de somregel.',{w:1}]],
+  teken:s=>rij(7,i=>{const x=36+48*i,sp=i<5,mu=i>=3,dub=i===3||i===4;return mens(x,96,dub&&s.d>.5?3:0)+(sp&&s.a>0?R(x-15,112,30,24,{k:1,o:s.a}):'')+(mu&&s.b>0?R(x-15,142,30,24,{k:2,o:s.b*(dub?1-klem(s.w):1)}):'');})+T(180,34,s.w>.5?'9 − 2 = 7 leerlingen':s.d>.5?'9 kaartjes, 7 leerlingen':'sport of muziek?',{m:18,k:VAK})+T(180,196,s.d>.5?'twee keer geteld: 2':'',{m:15,k:BRUIN})}));
+
+  /* Alleen de groep die je kent blijft over. */
+  zet('tk-groep',maak({naam:'Van tien leerlingen blijven alleen de vijf muzikanten over',hoog:200,scenes:[
+    ['Tien leerlingen. Een stip op de borst betekent: speelt een instrument. Oranje betekent: sport.',{w:0}],
+    ['Iemand zegt: deze leerling speelt een instrument. Dan vallen alle leerlingen zonder stip af.',{w:1}],
+    ['Er blijven er 5 over. Van die 5 sporten er 2. De kans is nu 2 : 5 = 0,4. Je deelt dus niet meer door 10.',{w:1,k:1}]],
+  teken:s=>rij(10,i=>{const x=48+66*(i%5),y=74+76*Math.floor(i/5),mu=i<5,sp=[0,1,5,6,7,8].includes(i),o=mu?1:1-.85*klem(s.w);return mens(x,y,sp?2:0,o)+(mu?C(x,y-8,4,{k:VAK,r:false}):'')+(s.k>.5&&mu&&sp?C(x,y-14,27,{k:'none',r:ROOD,d:3}):'');})+(s.k>0?T(180,190,'2 van de 5',{m:18,k:VAK,o:s.k}):'')}));
+
+  /* Onafhankelijk: het deel is in beide groepen even groot. */
+  uit.delen=[.4,.4,.7];
+  zet('tk-gelijk',maak({naam:'Twee stroken: bij onafhankelijk is het gekleurde deel in beide groepen even groot',hoog:200,scenes:[
+    ['Twee groepen: met en zonder bril. In beide groepen is 40% linkshandig: het oranje deel.',{p:.4}],
+    ['Weet je dat iemand een bril heeft, dan blijft de kans 40%. De bril vertelt niets: onafhankelijk.',{p:.4,o:1}],
+    ['Zou het bij de brildragers 70% zijn, dan vertelt de bril wel iets. Dan zijn de twee afhankelijk.',{p:.7,o:0}]],
+  teken:s=>{const st=(y,p,t)=>T(16,y-10,t,{m:15,a:'start'})+R(16,y,328,40,{k:0})+R(16,y,328*p,40,{k:2})+T(16+164*p,y+26,Math.round(p*100)+'%',{m:16});return st(38,s.p,'met bril')+st(112,.4,'zonder bril')+T(180,186,s.p<.45?'even groot: onafhankelijk':'verschillend: afhankelijk',{m:17,k:VAK});}}));
+
+  /* Rookmelder: weinig branden, veel toast. */
+  uit.melder={brand:1,raak:1,toast:99,vals:9};
+  zet('tk-melder',maak({naam:'Van tien meldingen van een rookmelder is er één een echte brand',hoog:216,scenes:[
+    ['Een rookmelder gaat bij brand vrijwel altijd af. Bij aangebrande toast soms ook.',{n:0}],
+    ['Stel: op 100 dagen met rook is er 1 brand. Die dag gaat het alarm af.',{n:1}],
+    ['De andere 99 dagen is het toast. Op 9 daarvan gaat het alarm ook af.',{n:2}],
+    ['Er zijn dus 10 alarmen, en maar 1 is een echte brand. De kans op brand bij alarm is 1 : 10, ook al werkt de melder goed.',{n:3}]],
+  teken:s=>rij(100,i=>{const x=30+(i%20)*15.8,y=24+Math.floor(i/20)*22,br=i===0,vals=i>0&&i<10;return C(x,y,6,{k:br&&s.n>=.5?ROOD:vals&&s.n>1.5?2:'#fff',d:1.2,o:s.n>2.5&&!br&&!vals?.25:1});})+(s.n>=1?C(40,154,8,{k:ROOD})+T(54,159,'brand, alarm: 1',{m:15,a:'start'}):'')+(s.n>1.5?C(190,154,8,{k:2})+T(204,159,'toast, alarm: 9',{m:15,a:'start'}):'')+(s.n>2.5?T(180,198,'1 van de 10 alarmen is brand',{m:17,k:VAK}):'')}));
+
+  /* Kassabon: exponenten tellen op. */
+  uit.menu=[1,2,2,1];
+  zet('tk-menu',maak({naam:'Elke keuze uit de eerste haakjes gaat samen met elke keuze uit de tweede',hoog:212,scenes:[
+    ['Boven kies je 0, 1 of 2 appels: 1, x of x². Links kies je 0 of 1 peer: 1 of x.',{n:0}],
+    ['Elk vakje is één manier om te kiezen. Bij x keer x tel je de exponenten op: 1 appel en 1 peer is x².',{n:1}],
+    ['Zoek alle vakjes met x²: 2 appels, of 1 appel en 1 peer. Dat zijn 2 manieren. Daarom staat er 2x².',{n:2}]],
+  teken:s=>{const k=['1','x','x²'],p=[['1','x','x²'],['x','x²','x³']];return k.map((t,i)=>R(104+80*i,16,76,40,{k:1})+T(142+80*i,43,t,{m:20})).join('')+['1','x'].map((t,j)=>R(24,60+58*j,76,54,{k:2})+T(62,94+58*j,t,{m:20})).join('')+p.map((r,j)=>r.map((t,i)=>R(104+80*i,60+58*j,76,54,{k:s.n>1.5&&t==='x²'?3:0,d:1.5})+(s.n>0?T(142+80*i,94+58*j,t,{m:20,o:s.n}):'')).join('')).join('')+T(180,202,s.n>1.5?'2 manieren voor 2 stuks':'',{m:17,k:VAK});}}));
+  return uit;
+})();
+/* Wie tijdens het afspelen de hulp opent, wil lezen: het afspelen stopt. */
+document.addEventListener('click',e=>{if(typeof speel!=='undefined'&&speel&&e.target.closest('.uh-knop')&&typeof stopSpeel==='function')stopSpeel();});
+
+const HULP={
+  'volgorde':{
+    snap:`<p>Doe de <b>wisseltest</b>. Verwissel in gedachten twee keuzes. Heb je dan iets nieuws, dan telt de volgorde.</p><div data-uh-anim="tk-wissel"></div><p>Let op woorden in de opgave. Bij eerste, code of rangorde telt de volgorde. Bij groepje, handvol of selectie meestal niet.</p>`,
+    voorkennis:[{naar:'kanslab/index.html',tekst:'Kans',waarom:'Daar oefen je het rooster, het boomdiagram en de telregel nog eens rustig.'}]},
+  'vakjes':{
+    snap:`<p>Zie elke plek als een <b>haak</b>. Wat je ophangt, kun je niet nog een keer gebruiken.</p><div data-uh-anim="tk-haken"></div><p>Je vermenigvuldigt omdat bij elke eerste keuze álle tweede keuzes horen. Bij 4 eerste keuzes met elk 3 tweede keuzes heb je er 12.</p>`},
+  'faculteit':{
+    meer:`<p>Op je rekenmachine is 0! gelijk aan <b>1</b>. Dat lijkt vreemd. Kijk wat er gebeurt als je de rij terugloopt.</p><div data-uh-anim="tk-nul"></div><p>Zonder deze afspraak zou de formule voor combinaties misgaan. Kies je alle 5 dingen uit 5, dan staat er 5! : (5! × 0!), en dat moet 1 zijn.</p>`},
+  'groepjes':{
+    snap:`<p>Tel eerst alsof de volgorde wel telt. Dan tel je elk groepje <b>te vaak</b>. Hoe vaak precies? Zo vaak als je het groepje op volgorde kunt zetten.</p><div data-uh-anim="tk-samen"></div><p>Bij groepjes van 2 deel je door 2, bij groepjes van 3 door 6 en bij groepjes van 4 door 24.</p>`},
+  'routes':{
+    snap:`<p>Een route lijkt een plaatje, maar je kunt hem ook <b>opschrijven</b> als een rijtje letters. En rijtjes kun je tellen.</p><div data-uh-anim="tk-route"></div><p>Kies je de plekken van de R in plaats van de O, dan krijg je hetzelfde aantal: 5 nCr 3 is ook 10.</p>`},
+  'pascal':{
+    snap:`<p>Waarom tel je juist die twee getallen op? Dat zie je als je één ding <b>apart zet</b>. Je neemt het wel, of je neemt het niet.</p><div data-uh-anim="tk-pascal"></div>`,
+    meer:`<p>Tel alle getallen in een rij op. Je krijgt 1, 2, 4, 8, 16, … Dat zijn <b>machten van 2</b>.</p><p>Dat klopt met tellen: bij elk van de n dingen kies je wel of niet. Dat zijn 2 × 2 × … × 2 mogelijkheden. Je telt dan alle groepjes van elke grootte samen, ook het lege groepje.</p>`},
+  'binomium':{
+    snap:`<p>Haakjes uitwerken betekent: neem uit elk haakje <b>één</b> term. Bij een kwadraat kun je dat tekenen.</p><div data-uh-anim="tk-vierkant"></div><p>Bij (a + b)³ gaat het net zo. Je krijgt a²b als je uit twee haakjes een a neemt en uit één een b. Dat ene haakje kies je op 3 manieren.</p>`,
+    voorkennis:[{naar:'herleidlab.html',tekst:'Herleiden en ontbinden',waarom:'Daar oefen je haakjes wegwerken.'}]},
+  'gunstig':{
+    snap:`<p>Geef de ballen in gedachten een <b>nummer</b>. Dan zijn alle grepen even waarschijnlijk en mag je tellen.</p><div data-uh-anim="tk-grepen"></div><p>Voor de gunstige grepen kies je apart uit rood en uit wit. Die aantallen vermenigvuldig je.</p>`,
+    meer:`<p>Je kunt dezelfde kans ook met een <b>boomdiagram</b> uitrekenen. Neem de vaas met 4 rode en 6 witte ballen. Eerst rood en dan twee keer wit heeft kans 4/10 × 6/9 × 5/8.</p><p>De rode bal kan ook als tweede of als derde komen. Dus doe je keer 3. Dat geeft weer 0,5. Bij grepen met veel ballen is tellen met combinaties sneller.</p>`},
+  'venn':{
+    snap:`<p>Laat iedereen die sport een kaartje neerleggen, en iedereen die muziek maakt ook. Wie beide doet, legt er <b>twee</b> neer.</p><div data-uh-anim="tk-dubbel"></div><p>Vul een Venndiagram daarom altijd van binnen naar buiten in. Begin met de overlap.</p>`},
+  'voorwaardelijk':{
+    snap:`<p>Nieuwe informatie maakt de groep <b>kleiner</b>. Iedereen die niet meer kan, streep je weg.</p><div data-uh-anim="tk-groep"></div><p>De noemer is altijd de groep waarvan je weet dat de persoon erin zit. Die staat achter het streepje in P(A | B).</p>`},
+  'onafhankelijk':{
+    snap:`<p>Onafhankelijk betekent: de ene informatie vertelt <b>niets</b> over de andere. De kans blijft hetzelfde.</p><div data-uh-anim="tk-gelijk"></div><p>De percentages zijn verzonnen, om het verschil goed te laten zien.</p>`,
+    meer:`<p>Verwar onafhankelijk niet met <b>elkaar uitsluiten</b>. Bij één worp met een dobbelsteen kunnen 1 en 6 niet samen. Weet je dat het een 1 is, dan is de kans op 6 opeens 0.</p><p>De ene uitkomst vertelt je dan juist álles over de andere. Gebeurtenissen die elkaar uitsluiten, zijn dus heel erg afhankelijk.</p>`},
+  'omkeren':{
+    snap:`<p>Een goede melder kan toch vaak <b>vals alarm</b> geven. Dat gebeurt als het echte gevaar zeldzaam is.</p><div data-uh-anim="tk-melder"></div><p>Reken daarom met aantallen. Tel eerst alle meldingen. Kijk dan pas welk deel terecht is.</p>`,
+    meer:`<p>In een formule is de regel van Bayes: P(Z | M) = P(M | Z) × P(Z) : P(M). Hier is Z ziek en M een melding.</p><p>Je ziet dat <b>P(Z)</b> meetelt: hoe vaak de ziekte voorkomt. Doet iemand een tweede, onafhankelijke test, dan begin je niet meer bij 1% maar bij 15,4%. Daarom helpt een tweede test zoveel.</p>`},
+  'voortbrengend':{
+    snap:`<p>Bij machten tel je exponenten op als je vermenigvuldigt. Dat is precies wat je doet met <b>aantallen fruit</b>.</p><div data-uh-anim="tk-menu"></div>`,
+    meer:`<p>Mag je van een soort <b>onbeperkt</b> pakken, dan staat er 1 + x + x² + x³ + … Die oneindige som schrijf je korter als 1 : (1 − x).</p><p>Zo wordt een telprobleem een som met functies. Voor drie soorten zonder maximum is het getal voor xⁿ gelijk aan (n + 2) nCr 2.</p>`},
+  'fout-volgorde':{geen:'fout en goed staan naast elkaar; de animatie staat bij Combinaties'},
+  'fout-dubbel':{geen:'fout en goed staan naast elkaar; de animatie staat bij Somregel'},
+  'fout-omkeren':{
+    snap:`<p>Vergelijk twee zinnen. Alle honden zijn dieren: de kans op dier, als je weet dat het een hond is, is 1. Andersom is lang niet elk dier een hond.</p><p>De <b>woorden</b> zijn gelijk, maar de groep is anders. Schrijf daarom eerst op wat je al weet. Dat getal komt onder de deelstreep.</p>`},
+  vervolg:[
+    {naar:'kanslab/index.html',tekst:'Kans',waarom:'Gooi zelf met munten, dobbelstenen en een Galtonbord. In het Galtonbord herken je de driehoek van Pascal.'},
+    {naar:'complexe-getallen.html',tekst:'Rekenen met complexe getallen',waarom:'Ook daar werk je haakjes uit, met een getal waarvan het kwadraat −1 is.'}]
+};
+/* Tellen en kansregels: permutaties, combinaties, Pascal, binomium, Venndiagram, voorwaardelijke kans, voortbrengende functies. */
+const {fac,nPr,nCr,kd,sup,kans,kansDiag,beeld}=KB;
+const HV=['vwo','ho'],boven=(n,k)=>`${n} nCr ${k}`;
+const keerRij=(n,k)=>Array.from({length:k},(_,i)=>n-i).join(' × ');
+
+/* ---------- Oefenen: tellen ---------- */
+function vSoort(){
+  const C=kies([
+    ()=>{const k=kies([3,4,5]);return {w:`Een cijferslot heeft ${k} ringen. Op elke ring staan de cijfers 0 tot en met 9.`,q:'Hoeveel codes zijn er?',n:10,k,vol:true,her:true};},
+    ()=>{const k=kies([4,5,6,8]);return {w:`Een toets heeft ${k} vragen met elk 3 antwoorden. Je vult bij elke vraag iets in.`,q:'Op hoeveel manieren kan dat?',n:3,k,vol:true,her:true};},
+    ()=>{const n=rnd(6,12);return {w:`Aan een sprint doen ${n} lopers mee. De eerste krijgt goud, de tweede zilver en de derde brons.`,q:'Hoeveel uitslagen zijn er voor de medailles?',n,k:3,vol:true,her:false};},
+    ()=>{const n=rnd(7,14),k=kies([2,3]);return {w:`Uit een klas van ${n+10} leerlingen worden er ${k} gekozen. De eerste wordt ${k===2?'voorzitter en de tweede penningmeester':'voorzitter, de tweede penningmeester en de derde secretaris'}.`,q:'Op hoeveel manieren kan dat?',n:n+10,k,vol:true,her:false};},
+    ()=>{const n=rnd(6,12),k=kies([2,3,4]);return {w:`Uit een groep van ${n} vrienden mogen er ${k} mee in de auto. Wie waar zit, maakt niet uit.`,q:'Hoeveel groepjes zijn er?',n,k,vol:false,her:false};},
+    ()=>{const n=rnd(6,10),k=kies([2,3]);return {w:`Je kiest ${k} verschillende toppings uit ${n} voor je pizza.`,q:'Hoeveel keuzes zijn er?',n,k,vol:false,her:false};}])();
+  const {n,k,vol,her}=C,a=her?n**k:vol?nPr(n,k):nCr(n,k);
+  const som=her?`${n}${sup(k)}`:vol?keerRij(n,k):`(${keerRij(n,k)}) : ${k}!`;
+  return {tag:'welke telregel?',ask:C.w,big:C.q,cap:['Twee vragen vooraf','Telt de volgorde mee? En mag je iets vaker kiezen?'],
+    scene:f=>f>=3?beeld(her?KB.vakjes(Array(k).fill(n),{y:90})+KB.tekst(`${som} = ${a}`,200):vol?KB.vakjes(Array.from({length:k},(_,i)=>n-i),{y:90})+KB.tekst(`${som} = ${a}`,200):KB.vakjes(Array.from({length:k},(_,i)=>n-i),{y:70})+KB.tekst([`elk groepje ${fac(k)} keer geteld`,`${boven(n,k)} = ${a}`],170),som)
+      :beeld(KB.vakjes(Array(k).fill(n),{y:90,toon:0})+KB.tekst(f===0?'volgorde? herhaling?':f===1?(vol?'volgorde telt':'volgorde telt niet'):(her?'herhaling mag':'geen herhaling'),200,{m:18,k:KB.BRUIN}),`${k} lege vakjes`),
+    steps:[{t:'Telt de volgorde mee?',type:'keuze',hint:'Wissel in gedachten de eerste twee keuzes om. Heb je dan iets anders?',opts:[{t:'ja, omwisselen geeft iets anders',ok:vol,f:'Wissel je twee keuzes om, dan heb je hier hetzelfde groepje.'},{t:'nee, het blijft hetzelfde groepje',ok:!vol,f:'Wissel je twee keuzes om, dan krijg je hier een andere uitkomst.'}],uit:vol?'De volgorde telt.':'De volgorde telt niet.'},
+      {t:'Mag je iets vaker kiezen?',type:'keuze',hint:'Kan dezelfde keuze nog een keer voorkomen?',opts:[{t:'ja, herhaling mag',ok:her,f:'Wie of wat al gekozen is, kan hier niet nog een keer.'},{t:'nee, elk ding hoogstens één keer',ok:!her,f:'Hier kan dezelfde keuze vaker voorkomen.'}],uit:her?'Elke keer weer evenveel keuzes.':'Elke keer één keuze minder.'},
+      {t:'Bereken het aantal',type:'getal',hint:her?`${k} keer ${n} keuzes: ${n} tot de macht ${k}.`:vol?`Begin bij ${n} en neem steeds één minder, ${k} getallen lang.`:`Neem ${boven(n,k)} op je rekenmachine.`,velden:[{l:'aantal',a}],
+        diag:[[n*k,'Je hebt n keer k gedaan. Bij elke keuze vermenigvuldig je opnieuw.'],[n**k,'Dan zou herhaling mogen.'],[nPr(n,k),'Dan telt de volgorde mee. Deel nog door het aantal volgordes.'],[nCr(n,k),'Dan telt de volgorde niet mee.'],[k**n,'Je hebt grondtal en exponent omgewisseld.']].filter(d=>d[0]!==a),tip:som,uit:`${som} = ${a}`}],
+    res:`${C.w.split('.')[0]}: ${a}`};
+}
+function vPermutatie(){
+  const alles=Math.random()<.4,n=alles?rnd(3,7):rnd(5,12),k=alles?n:rnd(2,4),a=nPr(n,k),r=Array.from({length:k},(_,i)=>n-i);
+  const w=alles?kies([`Je zet ${n} verschillende boeken naast elkaar op een plank.`,`${n} bandleden gaan op een rij staan voor een foto.`,`Een playlist heeft ${n} nummers. Je speelt ze in willekeurige volgorde.`]):kies([`Uit ${n} schilderijen kies je er ${k}. Je hangt ze naast elkaar op ${k} plekken.`,`Bij een wedstrijd met ${n} boten gaat het om de eerste ${k} plaatsen.`,`Je maakt een code van ${k} verschillende letters uit ${n} letters.`]);
+  return {tag:alles?'faculteit':'permutaties',ask:w,big:'Hoeveel volgordes zijn er?',cap:['Volgorde telt','Elke keer is er één keuze minder.'],
+    scene:f=>beeld(KB.vakjes(r,{y:90,toon:f>=2?k:f,onder:r.map((_,i)=>`${i+1}e`)})+(f>=2?KB.tekst(`${alles?`${n}! = `:''}${a}`,210):''),`${k} plekken achter elkaar`),
+    steps:[{t:'Keuzes voor de eerste plek',tussen:true,type:'getal',hint:'Er is nog niets gebruikt.',velden:[{l:'keuzes',a:n}],tip:'Alles kan nog.',uit:`${n} keuzes. Voor de tweede plek blijven er ${n-1} over.`},
+      {t:'Aantal volgordes',type:'getal',hint:`Vermenigvuldig ${k} getallen: begin bij ${n} en neem steeds één minder.`,velden:[{l:'aantal',a}],diag:[[n**k,'Elke keer is er één minder over: je kunt niet twee keer hetzelfde kiezen.'],[r.reduce((x,y)=>x+y,0),'Je hebt opgeteld. Bij elke keuze horen alle volgende keuzes, dus vermenigvuldig.'],[n*k,'Vermenigvuldig de aantallen keuzes per plek.'],[nCr(n,k),'De volgorde telt hier wel mee: niet delen.']].filter(d=>d[0]!==a),tip:keerRij(n,k),uit:`${keerRij(n,k)} = ${a}`}],
+    res:`${alles?`${n}!`:`${k} uit ${n}, met volgorde`}: ${a}`};
+}
+function vCombinatie(){
+  const n=rnd(5,12),k=rnd(2,4),p=nPr(n,k),a=nCr(n,k);
+  const w=kies([`Van ${n} spelers mogen er ${k} een strafschop nemen. De volgorde maakt niet uit.`,`Uit ${n} boeken kies je er ${k} voor op vakantie.`,`Een docent kiest ${k} van de ${n} leerlingen om te helpen opruimen.`,`Van ${n} steden kies je er ${k} voor een rondreis. De volgorde bepaal je later.`]);
+  return {tag:'combinaties',ask:w,big:'Hoeveel verschillende groepjes zijn er?',cap:[`${k} uit ${n}, zonder volgorde`,'Tel eerst met volgorde. Deel dan door het aantal volgordes per groepje.'],
+    scene:f=>beeld(KB.vakjes(Array.from({length:k},(_,i)=>n-i),{y:36,toon:f>=1?k:0})+(f>=1?KB.tekst(`met volgorde: ${p}`,125,{m:18}):'')+(f>=2?KB.tekst(`volgordes per groepje: ${k}! = ${fac(k)}`,165,{m:17,k:KB.BRUIN}):'')+(f>=3?KB.tekst(`${p} : ${fac(k)} = ${a}`,215):''),`${k} uit ${n}`),
+    steps:[{t:'Tel met volgorde',tussen:true,type:'getal',hint:`Doe alsof de volgorde telt: ${k} plekken, steeds één keuze minder.`,velden:[{l:'met volgorde',a:p}],diag:[[n**k,'Je kunt niet twee keer hetzelfde kiezen.']],tip:keerRij(n,k),uit:`${keerRij(n,k)} = ${p}`},
+      {t:'Volgordes per groepje',tussen:true,type:'getal',hint:`Op hoeveel manieren kun je ${k} dingen op volgorde zetten?`,velden:[{l:'volgordes',a:fac(k)}],diag:k>2?[[k,`Bij ${k} dingen zijn er meer volgordes: ${keerRij(k,k)}.`]]:[],tip:keerRij(k,k),uit:`${k}! = ${fac(k)}. Elk groepje is dus ${fac(k)} keer geteld.`},
+      {t:'Aantal groepjes',type:'getal',hint:`Deel door ${fac(k)}, of gebruik ${boven(n,k)}.`,velden:[{l:'aantal',a}],diag:[[p,'Nu telt elk groepje nog dubbel. Deel door het aantal volgordes.'],[n*k,'Gebruik nCr op je rekenmachine.']].filter(d=>d[0]!==a),tip:`${p} : ${fac(k)}`,uit:`${p} : ${fac(k)} = ${a}, dus ${boven(n,k)} = ${a}`}],
+    res:`${boven(n,k)} = ${a}`};
+}
+function vRoute(){
+  const b=rnd(2,5),h=rnd(2,4),a=nCr(b+h,h);
+  if(Math.random()<.4){ // een getal in de driehoek
+    const n=rnd(4,7),k=rnd(1,n-1),l=nCr(n-1,k-1),r=nCr(n-1,k);
+    return {tag:'driehoek van Pascal',ask:`Rij ${n-1} van de driehoek van Pascal staat in beeld. Rij ${n} nog niet.`,big:`Welk getal komt op de plek met het vraagteken?`,cap:['Driehoek van Pascal','Elk getal is de som van de twee getallen erboven. De randen zijn 1. De bovenste rij is rij 0.'],
+      scene:f=>beeld(KB.pascal(n,{toon:(i,j)=>i<n?nCr(i,j):j===k?(f>=1?nCr(n,k):'?'):null,hl:(i,j)=>i===n&&j===k?2:null}),'Driehoek van Pascal'),
+      steps:[{t:'Vul het getal in',type:'getal',hint:'Kijk naar de twee getallen er schuin boven.',velden:[{l:'getal',a:l+r}],diag:[[l*r,'Tel de twee getallen op, niet vermenigvuldigen.']],tip:`${l} + ${r}`,uit:`${l} + ${r} = ${l+r}`},
+        {t:'Als combinatie',type:'keuze',hint:`Rij ${n}, en van links tellen vanaf 0.`,opts:hussel([{t:boven(n,k),ok:true},{t:boven(n-1,k),f:'Dat staat één rij hoger.'},{t:boven(n,k+1),f:'Je bent links bij 1 begonnen met tellen. De eerste plek is 0.'}]),uit:`${boven(n,k)} = ${l+r}`}],
+      res:`${l} + ${r} = ${l+r} = ${boven(n,k)}`};
+  }
+  const vb=hussel([...'R'.repeat(b),...'O'.repeat(h)]).join('');
+  return {tag:'routes in een rooster',ask:`Je loopt van start naar eind. Je gaat alleen naar rechts of omhoog.`,big:`Hoeveel kortste routes zijn er door een rooster van ${b} bij ${h}?`,cap:['Routes tellen',`Eén route is een rij van R (rechts) en O (omhoog). Getekend: ${vb}.`],
+    scene:f=>beeld(KB.rooster(b,h,{route:f>=2?'':vb,getal:f>=2?(i,j)=>nCr(i+j,j):()=>null})+(f>=2?KB.tekst(`${boven(b+h,h)} = ${a}`,290,{m:18}):''),'Rooster met een route',306),
+    steps:[{t:'Lengte van een route',tussen:true,type:'getal',hint:'Tel alle stapjes naar rechts en omhoog bij elkaar.',velden:[{l:'stappen',a:b+h}],diag:[[b*h,'Dat is het aantal hokjes. Een route heeft stappen naar rechts en omhoog.']],tip:`${b} + ${h}`,uit:`Elke route heeft ${b} + ${h} = ${b+h} stappen.`},
+      {t:'Aantal routes',type:'getal',hint:`Kies welke ${h} van de ${b+h} stappen omhoog gaan.`,velden:[{l:'routes',a}],diag:[[b*h,'Dat is het aantal hokjes, niet het aantal routes.'],[2**(b+h),`Je hebt niet elke stap twee keuzes: er moeten precies ${h} stappen omhoog zijn.`],[fac(b+h),'De stappen naar rechts zijn onderling gelijk. Gebruik combinaties.']].filter(d=>d[0]!==a),tip:boven(b+h,h),uit:`${boven(b+h,h)} = ${a}`}],
+    res:`rooster ${b} bij ${h}: ${a} routes`};
+}
+function vGroep(){
+  const m=rnd(4,8),j=rnd(4,8),kind=kies([['meisjes','jongens'],['rode kaarten','blauwe kaarten'],['violisten','cellisten']]);
+  if(Math.random()<.4){
+    const k=rnd(2,4),tot=nCr(m+j,k),geen=nCr(j,k),a=tot-geen;
+    return {tag:'ten minste één',ask:`Er zijn ${m} ${kind[0]} en ${j} ${kind[1]}. Je kiest er ${k}.`,big:`Hoeveel groepjes hebben ten minste één uit de groep ${kind[0]}?`,cap:['Ten minste één','Reken met het tegendeel: alle groepjes min de groepjes zonder.'],
+      scene:f=>beeld(KB.vaas([[m,1,'A'],[j,2,'B']],{y:20})+KB.tekst([f>=1?`alle groepjes: ${tot}`:'alle groepjes: ?',f>=2?`zonder A: ${geen}`:'zonder A: ?',...(f>=3?[`${tot} − ${geen} = ${a}`]:[])],170,{m:18}),'Twee groepen A en B'),
+      steps:[{t:'Alle groepjes',tussen:true,type:'getal',hint:`${k} uit ${m+j}.`,velden:[{l:'aantal',a:tot}],tip:boven(m+j,k),uit:`${boven(m+j,k)} = ${tot}`},
+        {t:`Groepjes zonder ${kind[0]}`,tussen:true,type:'getal',hint:`Dan kies je alle ${k} uit de ${j} ${kind[1]}.`,velden:[{l:'aantal',a:geen}],tip:boven(j,k),uit:`${boven(j,k)} = ${geen}`},
+        {t:'Ten minste één',type:'getal',hint:'Alle groepjes min de groepjes zonder.',velden:[{l:'aantal',a}],diag:[[m*nCr(m+j-1,k-1),'Zo tel je groepjes met twee of meer dubbel. Gebruik het tegendeel.']].filter(d=>d[0]!==a),tip:`${tot} − ${geen}`,uit:`${tot} − ${geen} = ${a}`}],
+      res:`ten minste één: ${a}`};
+  }
+  const p=rnd(1,3),q=rnd(1,3),x=nCr(m,p),y=nCr(j,q);
+  return {tag:'groep samenstellen',ask:`Er zijn ${m} ${kind[0]} en ${j} ${kind[1]}.`,big:`Hoeveel groepen met precies ${p} uit de groep ${kind[0]} en ${q} uit de groep ${kind[1]} zijn er?`,cap:['En is keer','Bij elk groepje A kun je elk groepje B kiezen.'],
+    scene:f=>beeld(KB.vaas([[m,1,'A'],[j,2,'B']],{y:20})+KB.tekst([f>=1?`A: ${boven(m,p)} = ${x}`:'A: ?',f>=2?`B: ${boven(j,q)} = ${y}`:'B: ?',...(f>=3?[`${x} × ${y} = ${x*y}`]:[])],170,{m:18}),'Twee groepen A en B'),
+    steps:[{t:`Kies de ${kind[0]}`,tussen:true,type:'getal',hint:`${p} uit ${m}, zonder volgorde.`,velden:[{l:'aantal',a:x}],tip:boven(m,p),uit:`${boven(m,p)} = ${x}`},
+      {t:`Kies de ${kind[1]}`,tussen:true,type:'getal',hint:`${q} uit ${j}, zonder volgorde.`,velden:[{l:'aantal',a:y}],tip:boven(j,q),uit:`${boven(j,q)} = ${y}`},
+      {t:'Alle groepen',type:'getal',hint:'Je kiest A en ook B. Bij "en" vermenigvuldig je.',velden:[{l:'aantal',a:x*y}],diag:[[x+y,'Bij elke keuze voor A horen alle keuzes voor B: vermenigvuldig.'],[nCr(m+j,p+q),'Zo tel je ook groepen met een andere verdeling mee.']].filter(d=>d[0]!==x*y),tip:`${x} × ${y}`,uit:`${x} × ${y} = ${x*y}`}],
+    res:`${x} × ${y} = ${x*y} groepen`};
+}
+const WOORDEN=['BANAAN','ANANAS','KOFFIE','LEPEL','TOMAAT','PAPRIKA','MAMMOET','KAASSAUS','PANNENKOEK','RADAR','KOKOS','BESSEN'];
+function vWoord(){
+  const w=kies(WOORDEN),n=w.length,tel={};[...w].forEach(c=>tel[c]=(tel[c]||0)+1);const g=Object.entries(tel).filter(([,c])=>c>1),d=g.reduce((s,[,c])=>s*fac(c),1),a=fac(n)/d,som=g.map(([,c])=>`${c}!`).join(' × ');
+  const b=Math.min(34,330/n),x0=180-n*b/2,kl=c=>{const i=g.findIndex(z=>z[0]===c);return i<0?0:Math.min(i+1,3);};
+  return {tag:'gelijke letters',ask:`Je husselt de letters van het woord ${w}.`,big:'Hoeveel verschillende rijtjes zijn er?',cap:['Gelijke letters','Twee dezelfde letters omwisselen geeft hetzelfde rijtje.'],
+    scene:f=>beeld([...w].map((c,i)=>KB.R(x0+i*b,50,b-3,40,{k:kl(c)})+KB.T(x0+i*b+(b-3)/2,77,c,{m:18})).join('')+KB.tekst([...(f>=1?[`${n}! = ${fac(n)}`]:[]),...(f>=2?[`dubbel geteld: ${som} = ${d}`]:[]),...(f>=3?[`${fac(n)} : ${d} = ${a}`]:[])],145,{m:18}),`De letters van ${w}`),
+    steps:[{t:'Als alle letters verschillend waren',tussen:true,type:'getal',hint:`Er zijn ${n} letters.`,velden:[{l:'volgordes',a:fac(n)}],tip:`${n}!`,uit:`${n}! = ${fac(n)}`},
+      {t:'Hoe vaak telt elk rijtje mee?',tussen:true,type:'getal',hint:`${g.map(([c,k])=>`De ${c} komt ${k} keer voor`).join('. ')}. ${g.length>1?'Vermenigvuldig de faculteiten.':'Neem de faculteit.'}`,velden:[{l:'keer',a:d}],diag:[[g.reduce((s,[,c])=>s+fac(c),0),'Vermenigvuldig de faculteiten, niet optellen.'],[g.reduce((s,[,c])=>s*c,1),'Neem de faculteit van elk aantal.']].filter(z=>z[0]!==d),tip:som,uit:`${som} = ${d}`},
+      {t:'Aantal rijtjes',type:'getal',hint:`Deel ${fac(n)} door ${d}.`,velden:[{l:'aantal',a}],diag:[[fac(n),'Zo telt elk rijtje meer dan één keer.']],tip:`${fac(n)} : ${d}`,uit:`${n}! : (${som}) = ${a}`}],
+    res:`${w}: ${a} rijtjes`};
+}
+function vBinomium(){
+  const n=rnd(3,6),a=kies([1,1,2,3]),b=kies([1,2,3,-1,-2,5]),k=rnd(1,n-1),c=nCr(n,k),u=c*a**k*b**(n-k),fx=`(${a===1?'':a}x ${b<0?'−':'+'} ${Math.abs(b)})${sup(n)}`;
+  const pa=`${a===1?'':`${a}${sup(k)} × `}`,pb=`${b<0?`(−${-b})`:b}${sup(n-k)}`;
+  return {tag:'binomium van Newton',ask:`Werk ${fx} uit.`,big:`Welk getal staat er voor x${k===1?'':sup(k)}?`,cap:[fx,`In elke term is de som van de exponenten ${n}. De aantallen staan in rij ${n} van de driehoek van Pascal.`],
+    scene:f=>beeld(KB.pascal(n,{toon:(i,j)=>i<n||f>=1?nCr(i,j):null,hl:(i,j)=>f>=1&&i===n&&j===n-k?2:null})+(f>=2?KB.tekst(`${u}x${k===1?'':sup(k)}`.replace('-','−'),260):''),'Driehoek van Pascal'),
+    steps:[{t:'Getal uit de driehoek van Pascal',type:'getal',tussen:true,hint:`Kies ${k} keer de term met x uit ${n} haakjes: ${boven(n,k)}.`,velden:[{l:'aantal',a:c}],tip:`Rij ${n}: ${Array.from({length:n+1},(_,i)=>nCr(n,i)).join(', ')}`,uit:`${boven(n,k)} = ${c}`},
+      {t:`Getal voor x${k===1?'':sup(k)}`,type:'getal',hint:`${c} keer ${a===1?'':`${a}${sup(k)} keer `}${pb}.`,velden:[{l:'getal',a:u}],diag:[[c,`Vergeet de macht van ${nl(b)} niet: die komt uit de andere ${n-k} haakjes.`],[-u,'Let op het minteken: een oneven macht van een negatief getal is negatief.'],[c*a*b**(n-k),`Ook de ${a} hoort bij de macht: (${a}x)${sup(k)}.`],[c*a**k*b,`De ${nl(b)} komt uit ${n-k} haakjes, dus neem de macht ${n-k}.`]].filter(z=>z[0]!==u),tip:`${c} × ${pa}${pb}`,uit:`${c} × ${pa}${pb} = ${nl(u)}`}],
+    res:`${fx}: ${nl(u)} voor x${k===1?'':sup(k)}`};
+}
+/* ---------- Oefenen: kansregels ---------- */
+function vKansTellen(){
+  const r=rnd(3,8),w=rnd(3,8),k=rnd(2,4),j=rnd(Math.max(0,k-w),Math.min(k,r)),g=nCr(r,j)*nCr(w,k-j),t=nCr(r+w,k),p=g/t;
+  return {tag:'kans met combinaties',ask:`In een vaas zitten ${r} rode en ${w} witte ballen. Je pakt er ${k} tegelijk.`,big:`Hoe groot is de kans op precies ${j} rode?`,cap:['Gunstig gedeeld door totaal','Alle grepen zijn even waarschijnlijk. Rood is R, wit is W.'],
+    scene:f=>beeld(KB.vaas([[r,3,'R'],[w,0,'W']],{y:20})+KB.tekst([`gunstig: ${f>=1?g:'?'}`,`totaal: ${f>=2?t:'?'}`,...(f>=3?[`${g} : ${t} ≈ ${kd(p)}`]:[])],170,{m:18}),'Vaas met rode en witte ballen'),
+    steps:[{t:'Gunstige grepen',tussen:true,type:'getal',hint:`${j} uit ${r} rode en ${k-j} uit ${w} witte.`,velden:[{l:'gunstig',a:g}],diag:[[nCr(r,j)+nCr(w,k-j),'Rood én wit: vermenigvuldig.'],[nCr(r,j),`Kies ook nog ${k-j} witte.`]].filter(d=>d[0]!==g),tip:`${boven(r,j)} × ${boven(w,k-j)}`,uit:`${boven(r,j)} × ${boven(w,k-j)} = ${nCr(r,j)} × ${nCr(w,k-j)} = ${g}`},
+      {t:'Alle grepen',tussen:true,type:'getal',hint:`${k} uit alle ${r+w} ballen.`,velden:[{l:'totaal',a:t}],tip:boven(r+w,k),uit:`${boven(r+w,k)} = ${t}`},
+      {t:'De kans',type:'getal',hint:'Gunstig gedeeld door totaal. Rond af op drie decimalen, of geef een breuk.',velden:[kans('kans',p)],diagFn:kansDiag(p,[[nCr(k,j)*(r/(r+w))**j*(w/(r+w))**(k-j),'Dat is met terugleggen. Hier pak je de ballen tegelijk, dus de vaas verandert.'],[j/k,'Dat is het deel rood in je greep, niet de kans.']].filter(d=>Math.abs(d[0]-p)>.0011)),tip:`${g} : ${t}`,uit:`${g} : ${t} ≈ ${kd(p)}`}],
+    res:`P(${j} rood) ≈ ${kd(p)}`};
+}
+const VENN=[['sport','muziek','leerlingen',n=>`doen er ${n} aan sport`,n=>`spelen er ${n} een instrument`],['fiets','bus','leerlingen',n=>`komen er ${n} weleens met de fiets`,n=>`komen er ${n} weleens met de bus`],['hond','kat','gezinnen',n=>`hebben er ${n} een hond`,n=>`hebben er ${n} een kat`],['Frans','Duits','leerlingen',n=>`kiezen er ${n} Frans`,n=>`kiezen er ${n} Duits`]];
+function vSom(){
+  const [A,B,wie,za,zb]=kies(VENN),ab=rnd(3,15),a=rnd(5,30),b=rnd(5,30),geen=rnd(4,25),n=a+b+ab+geen,NA=a+ab,NB=b+ab,of=a+b+ab,vr=kies(['of','geen','alleen']);
+  const doel=vr==='of'?of:vr==='geen'?geen:a,wat=vr==='of'?`${A} of ${B} (of allebei)`:vr==='geen'?`geen van beide`:`alleen ${A}`,p=doel/n;
+  return {tag:'Venndiagram',ask:`Van de ${n} ${wie} ${za(NA)}. Ook ${zb(NB)}. Voor ${ab} geldt allebei.`,big:`Je kiest er één willekeurig. Hoe groot is de kans op ${wat}?`,cap:['Venndiagram','Begin met de overlap. Trek die af van A en van B.'],
+    scene:f=>beeld(KB.venn({A,B,ab:f>=1?ab:'?',a:f>=1?a:'?',b:f>=1?b:'?',buiten:f>=2?geen:'?',hl:f>=3?(vr==='of'?'of':vr==='geen'?'niet':'A-'):''}),'Venndiagram',260),
+    steps:[{t:'Vul de cirkels',type:'getal',hint:`De overlap is ${ab}. Die zit ook in de ${NA} en in de ${NB}.`,velden:[{l:`alleen ${A}`,a},{l:`alleen ${B}`,a:b}],diagFn:x=>x[0]===NA||x[1]===NB?`Trek de overlap eraf: die ${ab} horen bij allebei.`:null,tip:`${NA} − ${ab} en ${NB} − ${ab}`,uit:`${NA} − ${ab} = ${a} en ${NB} − ${ab} = ${b}`},
+      {t:'Buiten de cirkels',tussen:true,type:'getal',hint:`Trek alles in de cirkels af van ${n}.`,velden:[{l:'geen van beide',a:geen}],diag:[[n-NA-NB,'Zo trek je de overlap twee keer af.']],tip:`${n} − (${a} + ${ab} + ${b})`,uit:`${n} − ${of} = ${geen}`},
+      {t:'De kans',type:'getal',hint:`Deel het juiste aantal door ${n}. Rond af op drie decimalen.`,velden:[kans('kans',p)],diagFn:kansDiag(p,vr==='of'?[[(NA+NB)/n,'De overlap telt nu dubbel. Trek hem er één keer af.'],[(a+b)/n,`Bij "of" hoort de overlap van ${ab} er ook bij.`]]:vr==='alleen'?[[NA/n,`Daar zitten ook de ${ab} bij die allebei hebben.`]]:[[of/n,'Dat is de kans op minstens één van de twee.']]),tip:`${doel} : ${n}`,uit:vr==='of'?`(${NA} + ${NB} − ${ab}) : ${n} = ${of} : ${n} ≈ ${kd(p)}`:`${doel} : ${n} ≈ ${kd(p)}`}],
+    res:`P(${wat}) ≈ ${kd(p)}`};
+}
+const TABEL=[{r:['klas 4','klas 5'],k:['bus','fiets'],w:'leerlingen',zr:['uit klas 4 komt','uit klas 5 komt'],zk:['met de bus komt','met de fiets komt']},{r:['jonger','ouder'],k:['app','krant'],w:'lezers',zr:['jonger dan 30 is','30 of ouder is'],zk:['nieuws via de app leest','nieuws in de krant leest']},{r:['vmbo','havo'],k:['wel','niet'],w:'leerlingen',zr:['op het vmbo zit','op de havo zit'],zk:['een bijbaan heeft','geen bijbaan heeft']}];
+const kruis=(c,m,hl={})=>KB.tabel([['',...c.k,'totaal'],[c.r[0],m[0][0],m[0][1],m[0][0]+m[0][1]],[c.r[1],m[1][0],m[1][1],m[1][0]+m[1][1]],['totaal',m[0][0]+m[1][0],m[0][1]+m[1][1],m.flat().reduce((x,y)=>x+y,0)]],{y:50,h:46,hl,b0:92});
+function vVoorwaarde(){
+  const c=kies(TABEL),m=[[rnd(8,40),rnd(8,40)],[rnd(8,40),rnd(8,40)]],i=rnd(0,1),j=rnd(0,1),opRij=Math.random()<.5,n=m.flat().reduce((x,y)=>x+y,0);
+  const groep=opRij?m[i][0]+m[i][1]:m[0][j]+m[1][j],g=m[i][j],p=g/groep,anders=g/(opRij?m[0][j]+m[1][j]:m[i][0]+m[i][1]);
+  const geg=opRij?c.zr[i]:c.zk[j],vr=opRij?c.zk[j]:c.zr[i],hl=f=>{const h={};if(f>=1)(opRij?[1,2,3].map(k=>`${i+1},${k}`):[1,2,3].map(k=>`${k},${j+1}`)).forEach(k=>h[k]=1);if(f>=2)h[`${i+1},${j+1}`]=2;return h;};
+  return {tag:'voorwaardelijke kans',ask:`De tabel gaat over ${n} ${c.w}. Je kiest één persoon. Je weet al dat die persoon ${geg}.`,big:`Hoe groot is de kans dat die persoon ${vr}?`,cap:['Voorwaardelijke kans','Wat je al weet, bepaalt de groep waar je door deelt.'],
+    scene:f=>beeld(kruis(c,m,hl(f))+(f>=2?KB.tekst(`${g} : ${groep} ≈ ${kd(p)}`,275):''),'Kruistabel'),
+    steps:[{t:'Hoe groot is de groep?',type:'getal',hint:`Je weet al dat de persoon ${geg}. Kijk alleen naar die ${opRij?'rij':'kolom'}.`,velden:[{l:'groep',a:groep}],diag:[[n,'Je weet al iets over de persoon. De hele groep is dus te groot.'],[g,'Dat is het vakje zelf. Je zoekt het totaal van de groep.']],tip:`Het totaal van de ${opRij?'rij':'kolom'}.`,uit:`De groep is ${groep}.`},
+      {t:'De kans',type:'getal',hint:`Hoeveel van die ${groep} voldoen? Rond af op drie decimalen.`,velden:[kans('kans',p)],diagFn:kansDiag(p,[[g/n,`Je deelde door alle ${n}. Deel door de groep van ${groep}.`],[anders,'Je hebt de voorwaarde omgedraaid.']].filter(d=>Math.abs(d[0]-p)>.0011)),tip:`${g} : ${groep}`,uit:`${g} : ${groep} ≈ ${kd(p)}`}],
+    res:`${g} : ${groep} ≈ ${kd(p)}`};
+}
+function vOnafhankelijk(){
+  const n=kies([100,200,400]),pa=kies([.2,.3,.4,.5,.6]),pb=kies([.1,.2,.25,.5]),ja=Math.random()<.5,NA=Math.round(n*pa),NB=Math.round(n*pb),v=n*pa*pb;let ab=v;if(!ja){const ruim=Math.min(NA,NB);do ab=rnd(Math.max(1,NA+NB-n+1),ruim-1);while(Math.abs(ab-v)<Math.max(2,v*.15));}
+  if(!Number.isInteger(v))return vOnafhankelijk();
+  const [A,B,wie]=kies(VENN),p=NA/n*NB/n;
+  return {tag:'onafhankelijk?',ask:`Van ${n} ${wie} horen er ${NA} bij "${A}" en ${NB} bij "${B}". Bij allebei horen er ${ab}.`,big:'Zijn deze twee gebeurtenissen onafhankelijk?',cap:['Onafhankelijk','A en B zijn onafhankelijk als P(A en B) = P(A) × P(B).'],
+    scene:f=>beeld(KB.venn({A,B,ab,a:NA-ab,b:NB-ab,buiten:n-NA-NB+ab,hl:f>=1?'en':''})+(f>=1?KB.tekst(`P(A) × P(B) = ${kd(p)}`,275,{m:18}):'')+(f>=2?KB.tekst(`P(A en B) = ${kd(ab/n)}`,300,{m:18}):''),'Venndiagram',312),
+    steps:[{t:'P(A) × P(B)',type:'getal',hint:`Bereken ${NA} : ${n} en ${NB} : ${n}. Vermenigvuldig ze.`,velden:[kans('P(A) × P(B)',p)],diagFn:kansDiag(p,[[NA/n+NB/n,'Vermenigvuldig de kansen, niet optellen.']]),tip:`${nl(NA/n)} × ${nl(NB/n)}`,uit:`${nl(NA/n)} × ${nl(NB/n)} = ${nl(p)}`},
+      {t:'P(A en B) uit de aantallen',tussen:true,type:'getal',hint:`${ab} van de ${n} horen bij allebei.`,velden:[kans('P(A en B)',ab/n)],diagFn:kansDiag(ab/n),tip:`${ab} : ${n}`,uit:`${ab} : ${n} = ${nl(ab/n)}`},
+      {t:'Conclusie',type:'keuze',hint:'Zijn de twee uitkomsten gelijk?',opts:[{t:'ja, onafhankelijk',ok:ja,f:`${nl(p)} en ${nl(ab/n)} zijn niet gelijk.`},{t:'nee, afhankelijk',ok:!ja,f:`${nl(p)} en ${nl(ab/n)} zijn wel gelijk.`}],uit:ja?`Allebei ${nl(p)}: onafhankelijk.`:`${nl(ab/n)} is niet ${nl(p)}: afhankelijk.`}],
+    res:`${ja?'onafhankelijk':'afhankelijk'} (${nl(p)} en ${nl(ab/n)})`};
+}
+function vBayes(){
+  const N=10000,c=kies([['een ziekte','ziek','gezond','test'],['spam','spam','geen spam','filter'],['een fout onderdeel','fout','goed','controle']]),basis=kies([1,2,5,10]),raak=kies([80,90,95]),vals=kies([2,5,10]),Z=N*basis/100,G=N-Z,zp=Z*raak/100,gp=G*vals/100,tot=zp+gp,p=zp/tot;
+  const zeg=c[0]==='spam'?`Van alle berichten is ${basis}% spam. Het filter geeft bij ${raak}% van de spam een melding. Bij gewone berichten geeft het in ${vals}% van de gevallen ook een melding.`:c[0]==='een ziekte'?`Van alle mensen heeft ${basis}% een ziekte. De test geeft bij ${raak}% van de zieken een melding. Bij gezonde mensen geeft hij in ${vals}% van de gevallen ook een melding.`:`Van alle onderdelen is ${basis}% fout. De controle geeft bij ${raak}% van de foute onderdelen een melding. Bij goede onderdelen geeft hij in ${vals}% van de gevallen ook een melding.`;
+  const wat=c[0]==='spam'?'dat het echt spam is':c[0]==='een ziekte'?'dat de persoon echt ziek is':'dat het onderdeel echt fout is';
+  return {tag:'omgekeerde kans',ask:zeg,big:`Er is een melding. Hoe groot is de kans ${wat}?`,cap:['Reken met 10.000 gevallen','Aantallen zijn duidelijker dan procenten.'],
+    scene:f=>beeld(KB.boom('10.000',[[c[1]==='geen spam'?'':c[1],f>=1?Z:'?'],[c[2]==='geen spam'?'niet':c[2],f>=1?G:'?']],[[['meldt',`${raak}%`,f>=2?zp:'?'],['niets',`${100-raak}%`]],[['meldt',`${vals}%`,f>=2?gp:'?'],['niets',`${100-vals}%`]]],{hl:f>=3?[[0,0],[1,0]]:[],y:16,h:230})+(f>=3?KB.tekst(`${nl(zp)} : ${nl(tot)} ≈ ${kd(p)}`,285):''),'Boom met aantallen op 10.000',300),
+    steps:[{t:'Verdeel 10.000 gevallen',tussen:true,type:'getal',hint:`${basis}% van 10.000. De rest hoort bij de andere groep.`,velden:[{l:c[1],a:Z},{l:c[2],a:G}],tip:`${basis}% van 10.000`,uit:`${Z} en ${G}`},
+      {t:'Hoeveel meldingen per groep?',tussen:true,type:'getal',hint:`${raak}% van ${Z} en ${vals}% van ${G}.`,velden:[{l:`melding bij ${c[1]}`,a:zp},{l:`melding bij ${c[2]}`,a:gp}],tip:'Neem van elke groep het juiste percentage.',uit:`${nl(zp)} terecht en ${nl(gp)} onterecht`},
+      {t:'De omgekeerde kans',type:'getal',hint:`Welk deel van alle ${nl(tot)} meldingen is terecht? Rond af op drie decimalen.`,velden:[kans('kans',p)],diagFn:kansDiag(p,[[raak/100,`Dat is de kans op een melding als het raak is. Nu weet je de melding al.`],[zp/N,'Deel door alle meldingen, niet door 10.000.']].filter(d=>Math.abs(d[0]-p)>.0011)),tip:`${nl(zp)} : (${nl(zp)} + ${nl(gp)})`,uit:`${nl(zp)} : ${nl(tot)} ≈ ${kd(p)}`}],
+    res:`${raak}% raak, toch kans ${kd(p)}`};
+}
+/* ---------- hoger onderwijs: voortbrengende functies ---------- */
+const polyMaal=(p,q)=>{const u=Array(p.length+q.length-1).fill(0);p.forEach((a,i)=>q.forEach((b,j)=>u[i+j]+=a*b));return u;};
+const polyTekst=(p,z='x')=>p.map((c,i)=>c?`${c===1&&i?'':c}${i?z+(i>1?sup(i):''):''}`:null).filter(Boolean).join(' + ');
+function vVoortbrengend(){
+  const m=[rnd(2,3),rnd(2,4),rnd(1,3)],P=m.map(k=>Array(k+1).fill(1)),alles=P.reduce(polyMaal),s=rnd(2,m[0]+m[1]+m[2]-2),a=alles[s],f12=polyMaal(P[0],P[1]),dr=['appels','peren',m[2]===1?'kiwi':'kiwi’s'],fx=P.map(p=>`(${polyTekst(p)})`).join('');
+  return {tag:'voortbrengende functie',ask:`Je mag hoogstens ${m[0]} ${dr[0]}, ${m[1]} ${dr[1]} en ${m[2]} ${dr[2]} pakken. Fruit van dezelfde soort is gelijk.`,big:`Op hoeveel manieren pak je precies ${s} stuks?`,cap:['Voortbrengende functie','De exponent is het aantal stuks. Het getal ervoor is het aantal manieren.'],
+    scene:f=>beeld(KB.tabel([['stuks',...f12.map((_,i)=>i)],['appel + peer',...f12.map(c=>f>=2?c:'?')]],{y:40,h:44,b0:104,m:15})+KB.tekst(f>=1?fx:'( … )( … )( … )',170,{m:fx.length>30?14:16})+(f>=3?KB.tekst(`${a}x${sup(s)}: ${a} manieren`,220):''),'Voortbrengende functie'),
+    steps:[{t:`Welke factor hoort bij de ${dr[1]}?`,tussen:true,type:'keuze',hint:`Je pakt er 0, 1, … of ${m[1]}. Elk aantal kan op één manier.`,opts:hussel([{t:polyTekst(P[1]),ok:true},{t:`${m[1]}x`,f:'Zo zie je niet dat je er ook minder mag pakken.'},{t:polyTekst(P[1].slice(1).reduce((u,c)=>[...u,c],[0])),f:'De 1 ontbreekt: je mag ook 0 stuks pakken.'}]),uit:`${polyTekst(P[1])}`},
+      {t:'Vermenigvuldig de eerste twee factoren',tussen:true,type:'getal',hint:`In (${polyTekst(P[0])})(${polyTekst(P[1])}): welke paren geven samen exponent 2?`,velden:[{l:'getal voor x²',a:f12[2]}],tip:'0 + 2, 1 + 1 en 2 + 0',uit:polyTekst(f12)},
+      {t:`Getal voor x${sup(s)}`,type:'getal',hint:`Neem ook de derde factor mee: ${polyTekst(P[2])}. Tel de termen op die samen exponent ${s} geven.`,velden:[{l:'manieren',a}],diag:[[f12[s]||0,'Je hebt de derde factor nog niet meegenomen.'],[nCr(s+2,2),'Zo mag je van elke soort onbeperkt pakken. Er is een maximum.']].filter(d=>d[0]!==a),tip:Array.from({length:m[2]+1},(_,i)=>f12[s-i]||0).join(' + '),uit:`${Array.from({length:m[2]+1},(_,i)=>f12[s-i]||0).join(' + ')} = ${a}`}],
+    res:`${s} stuks: ${a} manieren`};
+}
+const BASIS=[vSoort,vPermutatie,vCombinatie,vRoute,vGroep,vKansTellen,vSom,vVoorwaarde,vOnafhankelijk];
+const LEVELS=[
+  {id:1,title:'Welke telregel past?',ex:'volgorde? herhaling?',desc:'Stel twee vragen en kies de juiste berekening.',maak:vSoort},
+  {id:2,title:'Permutaties',ex:'8 × 7 × 6',desc:'Tel volgordes, ook met faculteit.',maak:vPermutatie},
+  {id:3,title:'Combinaties',ex:'8 nCr 3 = 56',desc:'Tel groepjes waarbij de volgorde niet telt.',maak:vCombinatie},
+  {id:4,title:'Routes en Pascal',ex:'5 bij 3 → 56 routes',desc:'Tel kortste routes en gebruik de driehoek van Pascal.',maak:vRoute},
+  {id:5,title:'Groepen samenstellen',ex:'en → keer',desc:'Combineer combinaties en gebruik het tegendeel bij ten minste één.',maak:vGroep},
+  {id:6,niv:HV,title:'Gelijke letters',ex:'BANAAN → 60',desc:'Tel rijtjes waarin dezelfde letter vaker voorkomt.',maak:vWoord},
+  {id:7,niv:HV,title:'Binomium van Newton',ex:'(2x + 3)⁴',desc:'Vind het getal voor een macht van x.',maak:vBinomium},
+  {id:8,title:'Kans met combinaties',ex:'gunstig : totaal',desc:'Bereken een kans bij trekken zonder terugleggen.',maak:vKansTellen},
+  {id:9,title:'Somregel en Venndiagram',ex:'A + B − overlap',desc:'Vul een Venndiagram en bereken een kans.',maak:vSom},
+  {id:10,title:'Voorwaardelijke kans',ex:'P(A | B)',desc:'Deel door de groep waarvan je al iets weet.',maak:vVoorwaarde},
+  {id:11,title:'Onafhankelijk?',ex:'P(A) × P(B)',desc:'Controleer of twee gebeurtenissen onafhankelijk zijn.',maak:vOnafhankelijk},
+  {id:12,niv:HV,title:'De voorwaarde omkeren',ex:'melding → echt ziek?',desc:'Reken met aantallen terug van melding naar oorzaak (regel van Bayes).',maak:vBayes},
+  {id:13,niv:['ho'],title:'Voortbrengende functies',ex:'(1 + x + x²)(1 + x)',desc:'Tel met het uitwerken van haakjes.',maak:vVoortbrengend},
+  {id:14,title:'Alles door elkaar',ex:'kies zelf de aanpak',desc:'Alle onderdelen van jouw niveau door elkaar.',maak:()=>kies(NIV==='havo'?BASIS:NIV==='ho'?[...BASIS,vWoord,vBinomium,vBayes,vVoortbrengend]:[...BASIS,vWoord,vBinomium,vBayes])()},
+];
+const startBeeld=()=>beeld(KB.pascal(6,{hl:(r,k)=>r===6&&k===2?2:r===5&&(k===1||k===2)?1:null})+KB.tekst('5 + 10 = 15',262,{m:18}),'Driehoek van Pascal: 5 en 10 zijn samen 15');
+
+/* ---------- Vrij proberen ---------- */
+let V=Object.assign({modus:'tellen',n:4,k:2,r:5,p:2,a:12,ab:6,b:8,o:14},lees('vrij',{}));
+/* Alle rijtjes van k letters uit n, per groepje op een regel. */
+function alleRijtjes(n,k){const L='ABCDE'.slice(0,n).split(''),uit=[];const perm=a=>a.length<2?[a]:a.flatMap((x,i)=>perm([...a.slice(0,i),...a.slice(i+1)]).map(r=>[x,...r]));
+  const co=(s,van)=>{if(s.length===k){uit.push(perm(s).map(r=>r.join('')));return;}for(let i=van;i<n;i++)co([...s,L[i]],i+1);};co([],0);return uit;}
+function rijtjesBeeld(n,k){const g=alleRijtjes(n,k),h=Math.min(27,260/g.length);
+  return beeld(KB.T(48,20,'groepje',{m:14,k:KB.BRUIN})+KB.T(210,20,'alle volgordes van dat groepje',{m:14,k:KB.BRUIN})+g.map((r,i)=>KB.R(12,30+i*h,72,h-3,{k:2,d:1.2})+KB.T(48,30+i*h+h/2+4,r[0],{m:14})+r.map((w,j)=>KB.T(116+j*43,30+i*h+h/2+4,w,{m:14})).join('')).join(''),`${g.length} groepjes met elk ${g[0].length} volgordes`,300);}
+const VMODI=[['tellen','Rijtjes en groepjes'],['pascal','Driehoek van Pascal'],['venn','Venndiagram']];
+function renderVrij(){
+  const m=V.modus;
+  $('#left').innerHTML=`<section class="card">${vrijKop('<p><i>Rijtjes en groepjes</i>: kies k dingen uit n en zie alle volgordes. <i>Driehoek van Pascal</i>: kies een plek en zie waar het getal vandaan komt. <i>Venndiagram</i>: vul vier aantallen in en vergelijk de kansen.</p>','Verander de getallen en kijk wat er gebeurt.')}
+    <div class="pick"><h3>Kies wat je onderzoekt</h3><span class="seg" role="group" aria-label="Wat onderzoek je">${VMODI.map(([k,t])=>`<button type="button" data-modus="${k}" aria-pressed="${m===k}">${t}</button>`).join('')}</span></div>
+    ${m==='tellen'?schuif('n','n',2,12,1,V.n)+schuif('k','k',1,6,1,V.k):m==='pascal'?schuif('r','rij',1,7,1,V.r)+schuif('p','plek',0,7,1,V.p):schuif('a','A',0,30,1,V.a)+schuif('ab','A en B',0,30,1,V.ab)+schuif('b','B',0,30,1,V.b)+schuif('o','buiten',0,30,1,V.o)}
+    ${m==='venn'?'<p class="small">A en B zijn hier de aantallen die alleen bij A of alleen bij B horen.</p>':''}
+    <p class="formule" id="vform" aria-live="polite"></p><table class="telling"><tbody id="vtab"></tbody></table></section>`;
+  $('#left').querySelectorAll('[data-modus]').forEach(b=>b.onclick=()=>{V.modus=b.dataset.modus;renderVrij();$(`[data-modus="${V.modus}"]`).focus();});
+  $('#left').querySelectorAll('input[type=range]').forEach(s=>s.oninput=()=>{V[s.id.slice(2)]=+s.value;$('#o_'+s.id.slice(2)).textContent=nl(+s.value);vrijBeeld();});
+  vrijBeeld();
+}
+function vrijBeeld(){
+  bewaar('vrij',V);const rw=(a,b)=>`<tr><td>${a}</td><td>${b}</td></tr>`,zet=(f,t)=>{$('#vform').textContent=f;$('#vtab').innerHTML=t;};
+  if(V.modus==='tellen'){const {n,k}=V;
+    if(k>n){toon(beeld(KB.tekst([`Je kunt geen ${k} verschillende`,`dingen kiezen uit ${n}.`],130),'Kan niet'));zet('Kies k kleiner dan of gelijk aan n.',rw('met herhaling: nᵏ',n**k));caption('k is groter dan n','Alleen met herhaling kan dit.');return;}
+    toon(n<=5&&k<=3?rijtjesBeeld(n,k):beeld(KB.vakjes(Array.from({length:k},(_,i)=>n-i),{y:70})+KB.tekst([`met volgorde: ${nPr(n,k)}`,`volgordes per groepje: ${fac(k)}`,`groepjes: ${nCr(n,k)}`],170,{m:18}),`${k} uit ${n}`));
+    zet(`${nPr(n,k)} : ${fac(k)} = ${nCr(n,k)}`,rw('volgorde telt, geen herhaling',nPr(n,k))+rw('volgorde telt niet (nCr)',nCr(n,k))+rw('volgorde telt, herhaling mag',n**k));
+    caption(`${k} uit ${n}`,n<=5&&k<=3?`Elke regel is één groepje. Je ziet per groepje ${fac(k)} volgorde${fac(k)>1?'s':''}.`:'Met n tot 5 en k tot 3 zie je alle rijtjes uitgeschreven.');return;}
+  if(V.modus==='pascal'){const r=V.r,p=Math.min(V.p,r),a=nCr(r,p);
+    toon(beeld(KB.pascal(7,{hl:(i,j)=>i===r&&j===p?2:i===r-1&&(j===p||j===p-1)?1:null}),`Driehoek van Pascal, rij ${r} plek ${p}`));
+    zet(p>0&&p<r?`${nCr(r-1,p-1)} + ${nCr(r-1,p)} = ${a}`:'De randen zijn altijd 1.',rw(boven(r,p),a)+rw(`som van rij ${r}`,2**r)+rw(`(a + b)${sup(r)}`,Array.from({length:r+1},(_,i)=>nCr(r,i)).join(' · ')));
+    caption(`Rij ${r}, plek ${p}`,'Tel rijen en plekken vanaf 0.');return;}
+  const {a,ab,b,o}=V,n=a+ab+b+o;if(!n){toon(beeld(KB.venn({a,ab,b,buiten:o}),'Leeg Venndiagram',260));zet('Vul minstens één aantal in.','');caption('Venndiagram','');return;}
+  const PA=(a+ab)/n,PB=(b+ab)/n,PAB=ab/n;toon(beeld(KB.venn({a,ab,b,buiten:o,hl:'en'}),`Venndiagram met ${a}, ${ab}, ${b} en ${o}`,260));
+  zet(`P(A en B) = ${kd(PAB)} · P(A) × P(B) = ${kd(PA*PB)}`,rw('P(A)',kd(PA))+rw('P(B)',kd(PB))+rw('P(A of B)',kd((a+ab+b)/n))+rw('P(A | B)',b+ab?kd(ab/(b+ab)):'bestaat niet')+rw('P(B | A)',a+ab?kd(ab/(a+ab)):'bestaat niet')+rw('onafhankelijk?',Math.abs(ab*n-(a+ab)*(b+ab))<1e-9?'ja':'nee'));
+  caption('Venndiagram','A en B zijn onafhankelijk als P(A en B) gelijk is aan P(A) × P(B).');
+}
+
+/* ---------- Uitleg ---------- */
+const WALKS=[
+  {n:'Tellen',s:[
+    {id:'volgorde',t:'Telt de volgorde?',p:'Vraag je bij elk telprobleem twee dingen af. Telt de <b>volgorde</b>? En mag je iets <b>vaker</b> kiezen? Goud en zilver omwisselen geeft een andere uitslag. Twee corveehulpen omwisselen niet.',sc:()=>beeld(KB.tabel([['','herhaling','geen herhaling'],['volgorde telt','nᵏ','permutatie'],['telt niet','—','combinatie']],{y:60,h:56,b0:112,m:15}),'Schema met de telregels')},
+    {id:'vakjes',t:'Permutaties',p:'Acht lopers, drie medailles. Voor goud zijn er 8 keuzes, daarna 7 en dan nog 6. Samen 8 × 7 × 6 = <b>336</b>. Zo’n volgorde heet een <b>permutatie</b>.',sc:()=>beeld(KB.vakjes([8,7,6],{y:70,onder:['goud','zilver','brons']})+KB.tekst('8 × 7 × 6 = 336',200),'8 × 7 × 6')},
+    {id:'faculteit',t:'Faculteit',p:'Zet je álle 5 boeken op volgorde, dan is het aantal 5 × 4 × 3 × 2 × 1 = <b>5!</b> = 120. Je zegt: 5 <b>faculteit</b>.',sc:()=>beeld(KB.vakjes([5,4,3,2,1],{y:70})+KB.tekst('5! = 120',190),'5 faculteit is 120')},
+    {id:'groepjes',t:'Combinaties',p:'Kies 2 letters uit A, B, C en D. Met volgorde zijn er 12 rijtjes. Maar AB en BA zijn hetzelfde groepje. Deel dus door 2! = 2. Er zijn <b>6</b> groepjes: 4 nCr 2 = 6. Dat heet een <b>combinatie</b>.',sc:()=>rijtjesBeeld(4,2)}]},
+  {n:'Pascal',s:[
+    {id:'routes',t:'Routes in een rooster',p:'Je loopt alleen naar rechts (R) of omhoog (O). Door een rooster van 3 bij 2 heeft elke route 5 stappen. Kies welke 2 omhoog gaan: 5 nCr 2 = <b>10</b> routes.',sc:()=>beeld(KB.rooster(3,2,{route:'RORRO',u:80,y:50}),'Rooster 3 bij 2 met route RORRO')},
+    {id:'pascal',t:'De driehoek van Pascal',p:'Elk getal is de som van de twee erboven. In rij 6 staat 15 = 5 + 10. Dat is ook 6 nCr 2. De bovenste rij heet rij 0.',sc:()=>startBeeld()},
+    {id:'binomium',t:'Het binomium van Newton',p:'(a + b)³ = a³ + 3a²b + 3ab² + b³. De getallen 1, 3, 3, 1 staan in rij 3. Zo vind je in (2x + 1)³ het getal voor x²: 3 × 2² × 1 = <b>12</b>.',sc:()=>beeld(KB.pascal(3,{hl:(r)=>r===3?2:null,dy:38,dx:56,y:34})+KB.tekst(['(a + b)³ =','a³ + 3a²b + 3ab² + b³'],210,{m:19}),'Rij 3 van de driehoek en (a + b)³')}]},
+  {n:'Kansregels',s:[
+    {id:'gunstig',t:'Gunstig door totaal',p:'Een vaas heeft 4 rode en 6 witte ballen. Je pakt er 3. Precies 1 rode: (4 nCr 1) × (6 nCr 2) = 60 grepen. In totaal zijn er 10 nCr 3 = 120. De kans is 60 : 120 = <b>0,5</b>.',sc:()=>beeld(KB.vaas([[4,3,'R'],[6,0,'W']],{y:30,r:13})+KB.tekst(['gunstig 60, totaal 120','kans = 0,5'],200,{m:18}),'Vaas met 4 rode en 6 witte ballen')},
+    {id:'venn',t:'Somregel',p:'Van 40 leerlingen sporten er 18 en spelen er 14 een instrument. Zes doen allebei. Tel je 18 + 14, dan tellen die 6 dubbel. Dus: 18 + 14 − 6 = 26. De kans op sport of muziek is 26 : 40 = <b>0,65</b>.',sc:()=>beeld(KB.venn({A:'sport',B:'muziek',a:12,ab:6,b:8,buiten:14,hl:'of'}),'Venndiagram met 12, 6, 8 en 14',260)},
+    {id:'voorwaardelijk',t:'Voorwaardelijke kans',p:'Je weet al dat iemand een instrument speelt. Dan kijk je alleen nog naar die 14. Zes van hen sporten: P(sport | muziek) = 6 : 14 ≈ <b>0,429</b>. Het streepje lees je als: als je weet dat.',sc:()=>beeld(KB.venn({A:'sport',B:'muziek',a:12,ab:6,b:8,buiten:14,hl:'B'})+KB.tekst('6 van de 14',285,{m:18}),'De cirkel muziek is de nieuwe groep',296)},
+    {id:'onafhankelijk',t:'Onafhankelijk',p:'P(sport) × P(muziek) = 0,45 × 0,35 = 0,1575. In het echt is P(sport en muziek) = 6 : 40 = 0,15. Dat is niet gelijk, dus de twee zijn (net) <b>niet onafhankelijk</b>.',sc:()=>beeld(KB.venn({A:'sport',B:'muziek',a:12,ab:6,b:8,buiten:14,hl:'en'})+KB.tekst('0,1575 of 0,15?',285,{m:18}),'De overlap is 6 van de 40',296)},
+    {id:'omkeren',t:'De voorwaarde omkeren',p:'Een ziekte komt voor bij 1%. Een test meldt 90% van de zieken, en ook 5% van de gezonden. Neem 10.000 mensen: 90 terechte en 495 onterechte meldingen. Na een melding is de kans op ziek dus 90 : 585 ≈ <b>0,154</b>. Dit heet de <b>regel van Bayes</b>.',sc:()=>beeld(KB.boom('10.000',[['ziek',100],['gezond',9900]],[[['meldt','90%',90],['niets','10%',10]],[['meldt','5%',495],['niets','95%',9405]]],{hl:[[0,0],[1,0]],y:16,h:250}),'Boom met aantallen op 10.000 mensen')}]},
+  {n:'Hbo en wo',s:[
+    {id:'voortbrengend',t:'Voortbrengende functie',p:'Pak hoogstens 2 appels en hoogstens 1 peer. Schrijf dat als (1 + x + x²)(1 + x) = 1 + 2x + 2x² + x³. De <b>exponent</b> is het aantal stuks, het <b>getal</b> ervoor het aantal manieren. Twee stuks kan dus op 2 manieren.',sc:()=>beeld(KB.tabel([['','1','x','x²'],['1','1','x','x²'],['x','x','x²','x³']],{y:40,h:44,b0:60,hl:{'1,3':2,'2,2':2}})+KB.tekst(['1 + 2x + 2x² + x³'],230),'Vermenigvuldigtabel van twee factoren')}]},
+  {n:'Veelgemaakte fouten',s:[
+    {id:'fout-volgorde',t:'Volgorde vergeten',p:'Je kiest 3 van de 8 leerlingen voor een groepje. Met 8 × 7 × 6 tel je elk groepje <b>zes keer</b>.',sc:()=>foutBeeld('8 × 7 × 6 = 336 groepjes','336 : 3! = 56 groepjes')},
+    {id:'fout-dubbel',t:'Dubbel tellen',p:'Bij <b>of</b> tel je de overlap maar één keer mee.',sc:()=>foutBeeld('18 + 14 = 32 leerlingen','18 + 14 − 6 = 26 leerlingen')},
+    {id:'fout-omkeren',t:'Voorwaarde omdraaien',p:'P(A | B) en P(B | A) zijn verschillende kansen. Kijk goed <b>wat je al weet</b>: dat is de groep waar je door deelt.',sc:()=>foutBeeld('P(sport | muziek)\n= 6 : 18','P(sport | muziek)\n= 6 : 14')}]},
+];
+const LAB={id:'tellen-en-kansregels',NIVEAUS:[['havo','havo'],['vwo','vwo'],['ho','hbo/wo']],uitlegNiv:{vwo:['binomium','omkeren'],ho:['voortbrengend']},titel:'Tellen en kansregels',LEVELS,startBeeld,startCap:'De driehoek van Pascal',WALKS,HULP,renderVrij,
+  leerpadNoot:'Eerst de basis herhalen? Ga naar <a href="kanslab/index.html">Kans</a>.',
+  uitlegInfo:['Waarom leer je tellen?','Een kans is vaak het aantal gunstige uitkomsten gedeeld door alle uitkomsten. Wie handig telt, hoeft niet alles uit te schrijven.'],
+  doelen:['Je kunt kiezen of de volgorde telt en of herhaling mag.','Je kunt het aantal permutaties en combinaties berekenen.','Je kunt routes tellen en de driehoek van Pascal gebruiken.','Je kunt een kans berekenen met combinaties.','Je kunt een Venndiagram vullen en de somregel gebruiken.','Je kunt een voorwaardelijke kans berekenen.','Je kunt controleren of twee gebeurtenissen onafhankelijk zijn.','Vwo: je kunt het binomium van Newton gebruiken en een voorwaarde omkeren.','Hbo/wo: je kunt tellen met een voortbrengende functie.'],
+  opRij:`<table><thead><tr><th>Situatie</th><th>Berekening</th></tr></thead><tbody>
+    <tr><td>volgorde telt, herhaling mag</td><td>nᵏ</td></tr><tr><td>volgorde telt, geen herhaling</td><td>n × (n − 1) × … (k getallen)</td></tr><tr><td>alles op volgorde</td><td>n!</td></tr><tr><td>volgorde telt niet</td><td>n nCr k = n! : (k! × (n − k)!)</td></tr>
+    <tr><td>A of B</td><td>P(A) + P(B) − P(A en B)</td></tr><tr><td>A als je B weet</td><td>P(A | B) = P(A en B) : P(B)</td></tr><tr><td>onafhankelijk</td><td>P(A en B) = P(A) × P(B)</td></tr></tbody></table>
+    <p class="hand">Ten minste één = 1 − geen enkele.</p>`};
+start();
+</script>
+</body>
+</html>
