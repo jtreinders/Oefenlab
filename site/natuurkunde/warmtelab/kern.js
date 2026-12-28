@@ -9,9 +9,9 @@ export {puntAanwijzing};
 /* ---------- niveaus en schrijfwijze ---------- */
 export const NIVEAUS=[
   {id:'bb',naam:'basis',rang:0},
-  {id:'kb',naam:'kader',rang:1},
-  {id:'gt',naam:'gl/tl',rang:2},
-  {id:'hv',naam:'havo/vwo',rang:3},
+  {id:'kb',naam:'kader',rang:1,extra:'warmte berekenen, warmte uitwisselen en uitzetting berekenen'},
+  {id:'gt',naam:'gl/tl',rang:2,extra:'warmte berekenen en terugrekenen, warmte uitwisselen en uitzetting berekenen'},
+  {id:'hv',naam:'havo/vwo',rang:3,extra:'rekenen met warmte en uitzetting, smeltwarmte, warmtestroom en verbranden'},
 ];
 const rang=id=>(NIVEAUS.find(n=>n.id===id)||NIVEAUS[2]).rang;
 export const vanaf=(nv,min)=>rang(nv)>=rang(min);

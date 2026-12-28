@@ -217,9 +217,9 @@ test('uitleg volume: alleen de twee gasstappen tonen de blijvende breuk en zelfc
   const context={window:{},document:{getElementById:()=>({}),addEventListener:()=>{},querySelectorAll:()=>[]},addEventListener:()=>{}};
   runInNewContext(readFileSync(new URL('../../site/gedeeld/uitleghulp.js',import.meta.url),'utf8'),context);
   const UitlegHulp=context.window.UitlegHulp;
-  const run=new Function('$','esc','uHTML','NIV','UitlegHulp','HULP',src+'\nreturn {walk, volumeBreuk, toon:i=>{W=i;renderUitleg();return $("#left").innerHTML;}};');
+  const run=new Function('$','esc','uHTML','NIVEAUS','Niveau','NIV','UitlegHulp','HULP',src+'\nreturn {walk, volumeBreuk, toon:i=>{W=i;renderUitleg();return $("#left").innerHTML;}};');
   for(const niv of ['havo','hbo']){
-    const o=run($,String,()=>'',niv,UitlegHulp,HULP);
+    const o=run($,String,()=>'',[],{label:()=>''},niv,UitlegHulp,HULP);
     const steps=o.walk();
     for(let i=0;i<steps.length;i++){
       const w=steps[i], html=o.toon(i);
