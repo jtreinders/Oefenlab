@@ -50,7 +50,8 @@ function wentel(f,a,b,{n=0,titel='',alt='Omwentelingslichaam',straal=true,mark}=
   return {svg:o,vb:'0 0 560 520',alt};
 }
 
-/* ---------- Oefenen ---------- */
+/* ---------- Oefenen ----------
+   na:[f,a,b,uitkomst] bij een vraag: de test rekent de uitkomst numeriek na. */
 const HO=()=>NIV==='ho',SCHRIJF='Een breuk mag, bijvoorbeeld 8/3. Rond anders af op twee decimalen.';
 function vMacht(){
   const n=kies([1,2,2,3,3,4,5]),k=kies([1,2,3,1/2,-1,-2]),a=Math.random()<.6?k*(n+1):kies([1,2,3,5,-1,4]),p=[[a,n]],P=prim(p),fx=pt2(p),c=a/(n+1),v={x0:-3,x1:3,y0:-9,y1:9};
@@ -87,7 +88,7 @@ function vBepaald(){
     {t:'Trek af',type:'getal',hint:`Bereken F(${b}) − F(${a}). ${SCHRIJF}`,velden:[{l:'integraal =',a:U}],diag:[[Fa-Fb,'Je hebt omgekeerd afgetrokken. Het is F(bovengrens) − F(ondergrens).'],[Fb+Fa,'Trek F van de ondergrens eraf, tel hem niet op.'],[Fb,`Trek F(${a}) er nog af.`]].filter(d=>Math.abs(d[0]-U)>.01),tip:`F(${b}) − F(${a})`,uit:`${br(Fb)} − ${Fa<0?`(${br(Fa)})`:br(Fa)} = ${uitk(U)}`}];
   return {tag:'bepaalde integraal',ask:'Bereken de integraal exact of op twee decimalen.',big:som,cap:['Bepaalde integraal','De uitkomst is de oppervlakte van het gekleurde gebied, omdat f hier boven de x-as ligt.'],
     scene:fa=>graf({v,titel:`f(x) = ${fx}`,f:[{f}],vlijn:[{x:a},{x:b}],onder:vlak(v,f,a,b),boven:fa>=3?label(X(v,(a+b)/2),Y(v,f((a+b)/2)/2)+6,uitk(U),'var(--ink)',20):'',alt:`Gebied onder ${fx} van ${a} tot ${b}`}),
-    steps:st,res:`${som} = ${uitk(U)}`};
+    steps:st,na:[f,a,b,U],res:`${som} = ${uitk(U)}`};
 }
 function vKettingTerug(){
   const k=kies([2,3,4,5]),c=kies([0,1,3,-1,-2]),bin=`${k}x${c?(c<0?' − ':' + ')+Math.abs(c):''}`,ax=Math.abs(k);
@@ -112,14 +113,14 @@ function vOnderAs(){
       steps:[{t:'De grenzen',type:'getal',tussen:true,paar:true,hint:'Los f(x) = 0 op. Haal x buiten haakjes.',velden:[{l:'x =',a:0},{l:'of x =',a:b}],tip:`${c===1?'':c}x(x − ${b}) = 0`,uit:`x = 0 of x = ${b}`},
         {t:'De integraal',type:'getal',hint:`Primitieve: ${pt2(prim(p))}. ${SCHRIJF}`,velden:[{l:`${integraal(0,b,'f(x)')} =`,a:U}],diag:[[-U,'Let op het teken: de grafiek ligt onder de x-as.']],tip:`Vul x = ${b} in ${pt2(prim(p))} in. Bij x = 0 komt er 0 uit.`,uit:`De integraal is ${uitk(U)}.`},
         {t:'De oppervlakte',type:'getal',hint:'Maak van de negatieve integraal een positieve oppervlakte.',velden:[{l:'oppervlakte =',a:-U}],diag:[[U,'Een oppervlakte is nooit negatief.']],tip:'Laat het minteken weg.',uit:`De oppervlakte is ${uitk(-U)}.`}],
-      res:`Oppervlakte bij ${fx}: ${uitk(-U)}`};
+      na:[f,0,b,U],res:`Oppervlakte bij ${fx}: ${uitk(-U)}`};
   }
   const k=kies([1,2,3]),b=k+kies([1,2,3,4]),f=x=>x-k,U=b*b/2-k*b,A1=k*k/2,A2=(b-k)**2/2,v=rond([f],-.5,b+.5);
   return {tag:'boven en onder de x-as',ask:`Gegeven is f(x) = x − ${k} op het interval van 0 tot ${b}.`,big:'Bereken de integraal en de totale oppervlakte.',cap:['Boven en onder','De integraal telt een stuk onder de x-as negatief mee. Voor de oppervlakte reken je de stukken apart uit.'],
     scene:fa=>graf({v,titel:`f(x) = x − ${k}`,f:[{f}],onder:vlak(v,f,0,k,undefined,'#b45309')+vlak(v,f,k,b),boven:fa?label(X(v,k/3),Y(v,-k/3)+6,'−')+label(X(v,b-(b-k)/3),Y(v,(b-k)/3)+6,'+'):'',alt:'Een driehoek onder en een driehoek boven de x-as'}),
     steps:[{t:'De integraal',type:'getal',hint:`Primitieve: ½x² − ${k===1?'':k}x. Vul ${b} in.`,velden:[{l:`${integraal(0,b,'f(x)')} =`,a:U}],diag:[[A1+A2,'Dat is de oppervlakte. In de integraal telt het stuk onder de as negatief.']].filter(q=>Math.abs(q[0]-U)>.01),tip:`½ · ${b}² − ${k} · ${b}`,uit:`½ · ${b}² − ${k} · ${b} = ${nl(U)}`},
       {t:'De totale oppervlakte',type:'getal',hint:`De grafiek snijdt de x-as bij x = ${k}. Reken beide driehoeken apart uit en tel ze op.`,velden:[{l:'oppervlakte =',a:A1+A2}],diag:[[Math.abs(U),'Je hebt de stukken van elkaar afgetrokken. Tel de twee oppervlaktes op.']].filter(q=>Math.abs(q[0]-A1-A2)>.01),tip:`½ · ${k} · ${k} + ½ · ${b-k} · ${b-k}`,uit:`${nl(A1)} + ${nl(A2)} = ${nl(A1+A2)}`}],
-    res:`x − ${k} van 0 tot ${b}: integraal ${nl(U)}, oppervlakte ${nl(A1+A2)}`};
+    na:[x=>Math.abs(f(x)),0,b,A1+A2],res:`x − ${k} van 0 tot ${b}: integraal ${nl(U)}, oppervlakte ${nl(A1+A2)}`};
 }
 function vTussen(){
   const p=rnd(-2,1),q=p+kies([1,2,3,3,4]),m=kies([-1,0,1,1,2]),k=rnd(0,3);
@@ -133,7 +134,7 @@ function vTussen(){
     steps:[{t:'De snijpunten',type:'getal',paar:true,hint:'Los f(x) = g(x) op. Zet alles op één kant en ontbind.',velden:[{l:'x =',a:p},{l:'of x =',a:q}],tip:`Je krijgt (x ${p<0?'+':'−'} ${Math.abs(p)})(x ${q<0?'+':'−'} ${Math.abs(q)}) = 0.`,uit:`x = ${nl(p)} of x = ${nl(q)}`},
       {t:'Welke ligt boven?',tussen:true,type:'keuze',hint:'De doorgetrokken lijn is f, de streeplijn is g. Of vul een x tussen de snijpunten in.',opts:[{t:'f ligt boven',ok:boven==='f',f:'Kijk in de figuur: tussen de snijpunten ligt g hoger.'},{t:'g ligt boven',ok:boven==='g',f:'Kijk in de figuur: tussen de snijpunten ligt f hoger.'}],uit:`${boven} ligt boven. Bovenste − onderste = ${ver}`},
       {t:'De oppervlakte',type:'getal',hint:`Bereken ${integraal(p,q,`(${ver})`)}. ${SCHRIJF}`,velden:[{l:'oppervlakte =',a:A}],diag:[[-A,'Je hebt onderste − bovenste gedaan. Draai de volgorde om.']],tip:`Primitieve: ${pt2(prim([[-1,2],[p+q,1],[-p*q,0]]))}. Vul ${nl(q)} en ${nl(p)} in en trek af.`,uit:`De oppervlakte is ${uitk(A)}.`}],
-    res:`Tussen ${ft} en ${gt}: ${uitk(A)}`};
+    na:[x=>Math.abs(f(x)-g(x)),p,q,A],res:`Tussen ${ft} en ${gt}: ${uitk(A)}`};
 }
 function vWentel(){
   const T=kies([()=>{const b=kies([2,4,6,9]);return {t:'√x',k:'x',f:Math.sqrt,a:0,b,I:b*b/2,P:'½x²'};},
@@ -147,7 +148,7 @@ function vWentel(){
     steps:[{t:'Kwadrateer f',tussen:true,type:'keuze',hint:'De straal is f(x). In de oppervlakte van een cirkel staat de straal in het kwadraat.',opts:hussel([{t:`f(x)² = ${T.k}`,ok:true},{t:`f(x)² = ${fk}`,f:T.fk?`(x + c)² heeft ook een dubbel product.`:'Kwadrateren is keer zichzelf.'}]),uit:`f(x)² = ${T.k}`},
       {t:'De integraal van f²',type:'getal',hint:`Een primitieve van ${T.k} is ${T.P}. Vul ${T.b} en ${T.a} in. ${SCHRIJF}`,velden:[{l:`${integraal(T.a,T.b,'f(x)²')} =`,a:T.I}],diag:T.L&&Math.abs(T.L-T.I)>.01?[[T.L,'Je hebt f geïntegreerd in plaats van f².'],[T.L**2,'Kwadrateer eerst en integreer dan. Andersom geeft iets anders.']].filter(d=>Math.abs(d[0]-T.I)>.01):[],tip:`Vul de grenzen in ${T.P} in en trek af.`,uit:`De integraal is ${uitk(T.I)}.`},
       {t:'Maal π',type:'getal',hint:'Inhoud = π · de integraal van f².',velden:[{l:'inhoud =',a:V0,tol:.011,toon:nl(r2(V0))}],diag:[[2*V0,'Gebruik π, niet 2π. Je telt cirkels op, geen omtrekken.',.02],[T.I,'Vermenigvuldig nog met π.']],tip:`π · ${nl(r2(T.I))}`,uit:`π · ${br(T.I)} ≈ ${nl(r2(V0))}`}],
-    res:`${T.t} om de x-as, ${T.a} tot ${T.b}: ≈ ${nl(r2(V0))}`};
+    na:[x=>Math.PI*T.f(x)**2,T.a,T.b,V0],res:`${T.t} om de x-as, ${T.a} tot ${T.b}: ≈ ${nl(r2(V0))}`};
 }
 function vGemiddeld(){
   const T=kies([()=>{const b=kies([2,3,6]);return {t:'x²',f:x=>x*x,a:0,b,I:b**3/3};},()=>{const b=kies([2,4,6]);return {t:`${b}x − x²`,f:x=>b*x-x*x,a:0,b,I:b**3/6};},()=>{const a=kies([0,1,2]),b=a+kies([2,3,4]),c=rnd(1,5);return {t:`2x + ${c}`,f:x=>2*x+c,a,b,I:b*b-a*a+c*(b-a)};},()=>{const b=kies([2,4]);return {t:'x³',f:x=>x**3,a:0,b,I:b**4/4};}])(),len=T.b-T.a,M=T.I/len,v=rond([T.f],T.a,T.b+.2);
@@ -155,7 +156,7 @@ function vGemiddeld(){
     scene:fa=>graf({v,titel:`f(x) = ${T.t}`,f:[{f:T.f}],onder:vlak(v,T.f,T.a,T.b)+(fa>=2?vlak(v,()=>M,T.a,T.b,undefined,'#b45309',.25):''),hlijn:fa>=2?[{y:M,t:`gemiddeld ${nl(r2(M))}`}]:[],alt:`Gebied onder ${T.t}`}),
     steps:[{t:'De integraal',type:'getal',tussen:true,hint:`Bereken ${integraal(T.a,T.b,`(${T.t})`)}. ${SCHRIJF}`,velden:[{l:'integraal =',a:T.I}],tip:'Zoek een primitieve, vul de grenzen in en trek af.',uit:`De integraal is ${uitk(T.I)}.`},
       {t:'Deel door de breedte',type:'getal',hint:`Het interval is ${len} breed. Deel de integraal daardoor.`,velden:[{l:'gemiddelde =',a:M}],diag:[[T.I,'Dat is de oppervlakte. Deel nog door de breedte van het interval.'],[(T.f(T.a)+T.f(T.b))/2,'Dat is het gemiddelde van begin en eind. Bij een kromme grafiek klopt dat niet.'],[T.I/T.b,`Deel door de breedte ${len}, niet door ${T.b}.`]].filter(d=>Math.abs(d[0]-M)>.01),tip:`${nl(r2(T.I))} : ${len}`,uit:`${br(T.I)} : ${len} = ${uitk(M)}`}],
-    res:`Gemiddelde van ${T.t} op [${T.a}, ${T.b}]: ${uitk(M)}`};
+    na:[x=>T.f(x)/len,T.a,T.b,M],res:`Gemiddelde van ${T.t} op [${T.a}, ${T.b}]: ${uitk(M)}`};
 }
 function vEffectief(){
   const lijn=Math.random()<.5,A=kies(lijn?[2,3,5,6]:[4,5,10,12,20,325]),b=lijn?kies([1,2,3]):null,f=lijn?x=>A*x/b:x=>A*Math.sin(x),t=lijn?(A/b===1?'x':br2(A/b)===Math.round(A/b)?`${A/b}x`:`${A}x : ${b}`):`${A} · sin x`,B=lijn?b:2*Math.PI,ms=lijn?A*A/3:A*A/2,E=Math.sqrt(ms),v=lijn?rond([f],0,b+.2):{x0:0,x1:7,y0:-A*1.3,y1:A*1.3};
@@ -163,7 +164,7 @@ function vEffectief(){
     scene:fa=>graf({v,titel:`f(x) = ${t}`,f:[{f,van:0,tot:B}],hlijn:fa>=2?[{y:E,t:`effectief ${nl(r1(E))}`}]:[],alt:`Grafiek van ${t}`}),
     steps:[{t:'Gemiddelde van f²',type:'getal',hint:lijn?`f(x)² = (${t})². Een primitieve van x² is ⅓x³. Integreer van 0 tot ${b} en deel door ${b}.`:'Het gemiddelde van sin²x over een hele periode is ½.',velden:[{l:'gemiddelde van f² =',a:ms,tol:.051}],diag:[[A*A,'Dat is het maximum van f², niet het gemiddelde.'],[lijn?A*A/4:0,'Eerst kwadrateren, dan pas middelen.',.02]],tip:lijn?`${A}² : 3`:`${A}² · ½`,uit:lijn?`${A}² : 3 ${isBreuk(ms)||Number.isInteger(ms)?'=':'≈'} ${nl(r2(ms))}`:`${A}² · ½ = ${nl(ms)}`},
       {t:'Trek de wortel',type:'getal',hint:'De effectieve waarde is de wortel uit het gemiddelde van f².',velden:[{l:'effectieve waarde (V) =',a:E,tol:.051,toon:nl(r1(E))}],diag:[[A/2,'Dat is de helft van de top. Trek de wortel uit het gemiddelde van f².',.051]],tip:`√${nl(r2(ms))}`,uit:`√${nl(r2(ms))} ≈ ${nl(r1(E))} V${lijn?'':'. Bij een sinus is dat de top gedeeld door √2'}.`}],
-    res:`${t}: effectief ≈ ${nl(r1(E))} V`};
+    na:[x=>f(x)**2/B,0,B,ms],res:`${t}: effectief ≈ ${nl(r1(E))} V`};
 }
 function vBenader(){
   const S=Math.random()<.5,T=kies([{t:'x²',f:x=>x*x,a:0,b:4},{t:'1/x',f:x=>1/x,a:1,b:3},{t:'√x',f:Math.sqrt,a:0,b:4},{t:'2ˣ',f:x=>2**x,a:0,b:4},{t:'x³',f:x=>x**3,a:0,b:2},{t:'meting'}]);
@@ -185,7 +186,7 @@ function vZwaartepunt(){
     steps:[{t:'De oppervlakte',type:'getal',hint:`Bereken ${integraal(0,T.b,T.t)}. ${SCHRIJF}`,velden:[{l:'A =',a:T.A}],tip:'Zoek een primitieve van f en vul de grenzen in.',uit:`A = ${uitk(T.A)}`},
       {t:'Het moment',type:'getal',hint:`Vermenigvuldig f eerst met x. Bereken dan ${integraal(0,T.b,'x · f(x)')}.`,velden:[{l:'M =',a:T.M}],diag:[[T.A*T.b,'Zet x · f(x) in de integraal, niet de hele breedte ervoor.']].filter(d=>Math.abs(d[0]-T.M)>.01),tip:'Schrijf x · f(x) als één macht van x en primitiveer.',uit:`M = ${uitk(T.M)}`},
       {t:'Deel',type:'getal',hint:'x van het zwaartepunt = moment : oppervlakte.',velden:[{l:'x =',a:xz,tol:.011}],diag:[[T.A/T.M,'Je hebt omgekeerd gedeeld.',.005],[T.b/2,'Dat is het midden van het interval. Rechts zit meer oppervlakte dan links.']].filter(d=>Math.abs(d[0]-xz)>.03),tip:`${nl(r2(T.M))} : ${nl(r2(T.A))}`,uit:`x = ${uitk(xz)}. Het zwaartepunt ligt rechts van het midden, want daar is het plaatje het hoogst.`}],
-    res:`Zwaartepunt onder ${T.t} tot ${T.b}: x = ${uitk(xz)}`};
+    na:[x=>x*T.f(x)/T.A,0,T.b,xz],res:`Zwaartepunt onder ${T.t} tot ${T.b}: x = ${uitk(xz)}`};
 }
 function vPartieel(){
   const e=Math.E,T=kies([
@@ -199,7 +200,7 @@ function vPartieel(){
       {t:'Zoek v',tussen:true,type:'keuze',hint:`v is een primitieve van ${T.dv}.`,opts:hussel([{t:`v = ${T.v}`,ok:true},{t:`v = ${T.vf}`,f:`De afgeleide daarvan is niet ${T.dv}.`}]),uit:`v = ${T.v} en u′ = ${T.du}`},
       {t:'De randterm',type:'getal',hint:`Vul x = ${bt} en x = ${T.a} in u · v in en trek af.`,velden:[{l:'[u · v] =',a:T.rand,tol:.011,toon:nl(r2(T.rand))}],tip:`u · v = ${T.u} · ${T.v.startsWith('−')?`(${T.v})`:T.v}. Bij x = ${T.a} komt er 0 uit.`,uit:`[u · v] ≈ ${nl(r2(T.rand))}`},
       {t:'Trek de tweede integraal af',type:'getal',hint:`De tweede integraal is ∫ ${T.restT} dx, van ${T.a} tot ${bt}. Trek die uitkomst af van de randterm.`,velden:[{l:'integraal =',a:U,tol:.011,toon:nl(r2(U))}],diag:[[T.rand+T.rest,'Trek de tweede integraal af, tel hem niet op.',.011]].filter(d=>Math.abs(d[0]-U)>.03),tip:`${nl(r2(T.rand))} − ${T.rest<0?`(${nl(r2(T.rest))})`:nl(r2(T.rest))}`,uit:`${nl(r2(T.rand))} − ${nl(r2(T.rest))} ≈ ${nl(r2(U))}`}],
-    res:`∫ ${T.t} dx van ${T.a} tot ${bt}: ≈ ${nl(r2(U))}`};
+    na:[T.f,T.a,T.b,U],res:`∫ ${T.t} dx van ${T.a} tot ${bt}: ≈ ${nl(r2(U))}`};
 }
 function vBreuksplits(){
   const p=kies([-3,-2,-1]),q=kies([1,2,3]),A=kies([1,2,3,-1,-2]),B=kies([1,2,3,4].filter(x=>x!==-A)),t1=A+B,t0=-A*q-B*p,tel=pt2([[t1,1],[t0,0]]),F=n=>`x ${n<0?'+':'−'} ${Math.abs(n)}`,a=q+1,b=q+kies([2,3,4]),U=A*Math.log((b-p)/(a-p))+B*Math.log((b-q)/(a-q)),f=x=>A/(x-p)+B/(x-q),v=rond([f],a,b+.5);
@@ -207,7 +208,7 @@ function vBreuksplits(){
     scene:fa=>graf({v,f:[{f,van:q+.1}],vlijn:[{x:a},{x:b}],onder:vlak(v,f,a,b),alt:'Gebied onder een gebroken functie'}),
     steps:[{t:'Zoek A en B',type:'getal',hint:`Er geldt ${tel} = A(${F(q)}) + B(${F(p)}). Vul x = ${nl(p)} in voor A en x = ${q} voor B.`,velden:[{l:'A =',a:A},{l:'B =',a:B}],diagFn:w=>w[0]===B&&w[1]===A&&A!==B?`Je hebt A en B verwisseld. A hoort bij ${F(p)}.`:null,tip:`x = ${nl(p)} geeft ${nl(t1*p+t0)} = A · (${nl(p-q)}). x = ${q} geeft ${nl(t1*q+t0)} = B · ${nl(q-p)}.`,uit:`${nl(A)}/(${F(p)}) + ${nl(B)}/(${F(q)})`},
       {t:'Bereken de integraal',type:'getal',hint:`Primitieve: ${nl(A)} · ln |${F(p)}| + ${nl(B)} · ln |${F(q)}|. Vul ${b} en ${a} in. Rond af op twee decimalen.`,velden:[{l:'integraal =',a:U,tol:.011,toon:nl(r2(U))}],diag:[[-U,'Je hebt de grenzen omgedraaid.',.011]],tip:`${nl(A)} · ln(${b-p}/${a-p}) + ${nl(B)} · ln(${b-q}/${a-q})`,uit:`${nl(A)} · ln(${b-p}/${a-p}) + ${haak(B)} · ln(${b-q}/${a-q}) ≈ ${nl(r2(U))}`}],
-    res:`A = ${nl(A)}, B = ${nl(B)}, integraal ≈ ${nl(r2(U))}`};
+    na:[x=>(t1*x+t0)/((x-p)*(x-q)),a,b,U],res:`A = ${nl(A)}, B = ${nl(B)}, integraal ≈ ${nl(r2(U))}`};
 }
 function staafBeeld(L,z,I){const x0=80,w=400,y=260,zx=x0+z*w;return {vb:'0 0 560 520',alt:`Een staaf van ${nl(L)} meter die draait om ${z?'het midden':'een uiteinde'}`,
   svg:`<path d="M${zx-60} ${y-95}A110 60 0 0 1 ${zx+60} ${y-95}" fill="none" stroke="#b45309" stroke-width="4"/><path d="M${zx+66} ${y-88}l-16 -2 9 -13z" fill="#b45309"/><line x1="${zx}" y1="${y-150}" x2="${zx}" y2="${y+90}" stroke="var(--ink)" stroke-width="2" stroke-dasharray="7 6"/><rect x="${x0}" y="${y-14}" width="${w}" height="28" rx="6" fill="var(--vak-soft)" stroke="var(--vak)" stroke-width="3"/><rect x="${x0+w*.8}" y="${y-14}" width="16" height="28" fill="var(--vak)"/><circle cx="${zx}" cy="${y}" r="7" fill="var(--ink)"/><line x1="${zx}" y1="${y+42}" x2="${x0+w*.8+8}" y2="${y+42}" stroke="var(--ink)" stroke-width="2"/><path d="M${x0+w*.8+8} ${y+42}l-10 -5v10z" fill="var(--ink)"/>`+label((zx+x0+w*.8)/2,y+68,'afstand r')+label(280,y+130,`lengte ${nl(L)} m`)+(I!=null?label(280,60,`I = ${nl(r2(I))} kg·m²`,'var(--ink)',22):'')};}
@@ -218,7 +219,7 @@ function vTraagheid(){
     steps:[{t:'Massa per meter',tussen:true,type:'getal',hint:'Deel de massa door de lengte.',velden:[{l:'massa per meter (kg/m) =',a:lam}],diag:[[m*L,'Delen door de lengte, niet keer.']].filter(d=>Math.abs(d[0]-lam)>.01),tip:`${nl(m)} : ${L}`,uit:`${nl(m)} : ${L} = ${nl(lam)} kg/m`},
       {t:'De grenzen',type:'getal',hint:'Zet r = 0 bij de draai-as. Waar begint en eindigt de staaf dan?',velden:[{l:'van r =',a},{l:'tot r =',a:b}],tip:mid?'De as zit in het midden: aan beide kanten zit de halve lengte.':'De as zit aan een uiteinde: de staaf ligt helemaal aan één kant.',uit:`van ${nl(a)} tot ${nl(b)}`},
       {t:'Het traagheidsmoment',type:'getal',hint:`Bereken ∫ ${nl(lam)} · r² dr tussen die grenzen. Een primitieve van r² is ⅓r³.`,velden:[{l:'I (kg·m²) =',a:I}],diag:[[mid?m*L*L/3:m*L*L/12,mid?'Dat hoort bij draaien om een uiteinde.':'Dat hoort bij draaien om het midden.'],[lam*L*L/2,'Je hebt r gebruikt in plaats van r².'],[m*L*L,'Niet alle massa zit aan het eind van de staaf.']].filter(d=>Math.abs(d[0]-I)>.01),tip:mid?`${nl(lam)} · ⅓ · (${nl(b)}³ − (${nl(a)})³)`:`${nl(lam)} · ⅓ · ${nl(b)}³`,uit:`I = ${uitk(I)} kg·m². In het algemeen: ${mid?'1/12':'1/3'} · m · L².`}],
-    res:`Staaf ${nl(m)} kg, ${L} m, om ${mid?'het midden':'een uiteinde'}: ${uitk(I)} kg·m²`};
+    na:[x=>lam*x*x,a,b,I],res:`Staaf ${nl(m)} kg, ${L} m, om ${mid?'het midden':'een uiteinde'}: ${uitk(I)} kg·m²`};
 }
 const VWO=[vMacht,vStand,vBepaald,vKettingTerug,vOnderAs,vTussen,vWentel,vGemiddeld,vBenader],EXTRA=[vEffectief,vZwaartepunt,vPartieel,vBreuksplits,vTraagheid];
 const LEVELS=[

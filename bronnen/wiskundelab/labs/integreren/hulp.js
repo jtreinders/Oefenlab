@@ -1,5 +1,5 @@
 /* Integreren — hulpteksten bij de uitlegstappen (regels in LABSTIJL.md §7a), met een animatie bij elke tekst.
-   Sleutel = de vaste stap-ID uit WALKS in lab.js. Getest in bronnen/tests/wiskundelabs-integreren-reeksen.test.mjs */
+   Sleutel = de vaste stap-ID uit WALKS in lab.js. Getest in bronnen/wiskundelab/tests/integreren.test.mjs */
 const INTANIM=(()=>{
   const {maak,zet,T,L,R,C,V,lijnpad,boog,pijl,draai,rij,pk,nl,klem,VAK,INKT,BRUIN}=globalThis.WisBeeld,{stelsel}=globalThis.WisRooster;
   const uit={},ROOD='#c2410c',GRIJS='#8a94a6',GROEN='#17703f';

@@ -15673,5 +15673,23 @@
       "toetslab/banken/frans-onderbouw.vragen.js",
       "toetslab/banken/frans-bovenbouw.vragen.js"
     ]
+  },
+  {
+    "id": "integreren-nieuw",
+    "publicatiedatum": null,
+    "titel": "Nieuw: Integreren",
+    "omschrijving": "Nieuw bij wiskunde voor vwo bovenbouw: Integreren. Je ziet hoe een oppervlakte uit stroken ontstaat, oefent met primitieven en rekent met oppervlakten, inhouden en gemiddelden. Er is ook een oefentoets.",
+    "vak": "wiskunde",
+    "lab": "wiskunde/integreren.html",
+    "onderdeel": null,
+    "url": null,
+    "type": "nieuw",
+    "prs": [],
+    "status": "concept",
+    "publicatiebewijs": null,
+    "bewijsbestanden": [
+      "wiskunde/integreren.html",
+      "onderdelen.js"
+    ]
   }
 ]
