@@ -30,6 +30,8 @@ body.vraag-actief .ps-stage{height:min(52vh,460px)}
 .teller .rij{display:flex;gap:8px}
 .status{border-radius:10px;padding:10px 12px;margin-top:10px;background:#f7f9fc;border:1px solid var(--line)}
 
+.vinkje{display:flex;align-items:center;gap:8px;min-height:44px;cursor:pointer}
+.vinkje input{width:20px;height:20px;accent-color:var(--vak)}
 .niveau{display:inline-flex;gap:4px;align-items:center}
 .niveau .lbl{font-size:.9rem;color:var(--muted)}
 input[type=range]{width:100%;accent-color:var(--vak);min-height:44px}
@@ -73,6 +75,7 @@ input[type=range]{width:100%;accent-color:var(--vak);min-height:44px}
     <summary>Voor de docent: model, gegevens en bronnen</summary>
     <p><b>Niveaus.</b> Vmbo: splijting en fusie herkennen, kettingreactie, kerncentrale, kernafval, de zon, vermogen en rendement. Havo: daarnaast bindingsenergie en behoud bij splijting. Vwo: daarnaast energie uit massa's met E = Δm · c².</p>
     <p><b>Kettingreactie.</b> Een eenvoudige simulatie, geen reactormodel: groen = uraan-235, grijs = uraan-238 (vangt soms een neutron), elke splijting geeft 2 of 3 neutronen, regelstaven vangen elk neutron dat ze raken. Er is geen moderator; de verrijking is daarom ruimer dan in een echte centrale (4 %).</p>
+    <p><b>In de kern van een kerncentrale.</b> Een kwalitatief model van een klein stukje van een drukwaterreactor. Snelle neutronen worden door botsingen met water afgeremd. Langzame neutronen splijten uraan-235, worden door uraan-238 gevangen of door een regelstaaf. Zonder water dooft de reactie uit. De kansen zijn gekozen om het gedrag te laten zien, niet om mee te rekenen. Bij te veel neutronen volgt een noodstop. Vertraagde neutronen zitten niet in het model.</p>
     <p><b>Gegevens.</b> Bindingsenergie per kerndeeltje berekend uit de atoommassa's van AME2020 (gedeeld/nucliden.js), per massagetal de stabielste kern. Massa's van Kr-92, Xe-140 en Sr-94: AME2020. Een gangbare splijting levert ongeveer 200 MeV inclusief het verval van de brokstukken; de berekening uit massa's geeft ongeveer 170–175 MeV direct.</p>
     <p><b>Verder.</b> <a href="../radioactief-verval/index.html">Radioactief verval</a> · <a href="../../scheikunde/periodiek-systeem/index.html">Periodiek systeem</a>.</p>
   </details>

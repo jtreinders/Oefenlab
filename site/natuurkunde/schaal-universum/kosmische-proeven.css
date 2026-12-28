@@ -35,3 +35,5 @@
   .kos-bediening { order: 1; }
   .kos-foto { margin-bottom: 0; }
 }
+
+.kos-uitdijing { display: block; width: 100%; height: 250px; border-radius: 10px; }

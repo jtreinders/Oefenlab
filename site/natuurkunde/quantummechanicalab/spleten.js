@@ -1,6 +1,7 @@
 import { faseOrde, spleetVerdeling, trekDetectie } from './model.js';
 import { afspelen, assen, bijMaat, canvas, kleuren, curve, element, getal, keuze,
   knop, legenda, lijn, paneel, schuif, tekenvlak, tekst, uitlezing } from './beeld.js';
+import { maakGolfbeeld } from './spleetgolven.js';
 
 const modussen = [['coherent', 'Twee spleten'], ['een', 'Eén spleet'], ['pad', 'Twee spleten met padinformatie']];
 const limiet = 15;
@@ -9,7 +10,10 @@ export function spleten(voorbeeld = {}) {
   const ui = paneel();
   const opstelling = canvas('Schematische bron, spleetplaat en scherm, met een vooraanzicht van de detecties');
   const grafiek = canvas('Theoretische kansdichtheid en histogram van de detecties op het scherm');
-  ui.podium.append(opstelling, grafiek);
+  const golven = canvas('Detail achter de spleten: kansgolven die elkaar versterken of uitdoven, met twee lijnen naar het gekozen punt');
+  const tekenGolven = maakGolfbeeld(golven);
+  let tijd = 0, punt = 0;
+  ui.podium.append(opstelling, golven, grafiek);
   legenda(ui.bijschrift, ['━', 'Theorie', kleuren.oranje], ['▮', 'Histogram', kleuren.blauw],
     ['┄', 'Opgeslagen theorie', kleuren.paars], ['▮', 'Opgeslagen histogram', kleuren.paars]);
   const toon = uitlezing(ui.bijschrift, ['Detecties', 'Afstand tot eerste faseorde', 'Opgeslagen meting']);
@@ -33,6 +37,8 @@ export function spleten(voorbeeld = {}) {
   }
   const transport = afspelen(ui.beeld, {
     stap(dt) {
+      tijd += dt || .1;
+      if (!(dt && dt * tempo + rest >= 1)) tekenGolven(p, tijd, punt);
       rest += dt ? dt * tempo : 1;
       const n = Math.floor(rest);
       rest -= n;
@@ -60,6 +66,7 @@ export function spleten(voorbeeld = {}) {
   ui.regelaars.append(afstand.label,
     schuif('Spleetbreedte a (mm)', .02, .18, .01, p.a, v => { p.a = v; werkBij(); }).label,
     schuif('Schermafstand L (m)', 1, 4, .2, p.L, v => { p.L = v; werkBij(); }).label,
+    schuif('Kies een punt op het scherm (mm)', -4, 4, .1, punt, v => { punt = v; tekenGolven(p, tijd, punt); }).label,
     schuif('Detecties per seconde', 10, 5000, 10, tempo, v => { tempo = v; }).label,
     knop('+100 detecties', () => voegToe(100)));
   const acties = element('div', 'q-actions');
@@ -96,7 +103,7 @@ export function spleten(voorbeeld = {}) {
   ui.regelaars.append(voorspelling);
   const veldwaarschuwing = element('p', 'q-field-warning');
   veldwaarschuwing.textContent = 'Ideaal verreveldpatroon. Bij deze instellingen kan een scherm zonder lens een ander patroon geven.';
-  ui.bijschrift.append(veldwaarschuwing, element('p', '', 'Elke stip stelt één detectie voor. In dit model bepaalt alleen de horizontale positie de kans. Het scherm toont maximaal de 3.200 nieuwste stippen. Het histogram telt alle detecties binnen ±15 mm.'));
+  ui.bijschrift.append(veldwaarschuwing, element('p', '', 'De golven stellen de kansgolf voor, geen baan van een deeltje. Ze bewegen vertraagd; golflengte en spleetafstand zijn niet op schaal. Elke stip stelt één detectie voor. In dit model bepaalt alleen de horizontale positie de kans. Het scherm toont maximaal de 3.200 nieuwste stippen. Het histogram telt alle detecties binnen ±15 mm.'));
 
   function tekenOpstelling() {
     const beeld = tekenvlak(opstelling, 174);
@@ -170,6 +177,7 @@ export function spleten(voorbeeld = {}) {
 
   function teken() {
     tekenOpstelling();
+    tekenGolven(p, tijd, punt);
     tekenGrafiek();
     const aperture = (p.a + (p.modus === 'een' ? 0 : p.d)) / 2;
     const fresnel = aperture ** 2 / (p.lambda * 1e-6 * p.L * 1000);
