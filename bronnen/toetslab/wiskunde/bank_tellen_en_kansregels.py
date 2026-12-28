@@ -78,5 +78,5 @@ BANK = dict(
     lds=[('soort', 'Je kunt kiezen of de volgorde telt en of herhaling mag.'), ('perm', 'Je kunt het aantal volgordes berekenen.'), ('comb', 'Je kunt het aantal combinaties berekenen.'),
          ('pascal', 'Je kunt routes tellen en de driehoek van Pascal gebruiken.'), ('binomium', 'Je kunt het binomium van Newton gebruiken (vwo).'), ('kans', 'Je kunt een kans berekenen met combinaties.'),
          ('som', 'Je kunt een Venndiagram en de somregel gebruiken.'), ('voorwaarde', 'Je kunt een voorwaardelijke kans berekenen.'), ('onafh', 'Je kunt controleren of gebeurtenissen onafhankelijk zijn.'),
-         ('omkeren', 'Je kunt een voorwaardelijke kans omkeren (vwo).'), ('voortbrengend', 'Je kunt tellen met een voortbrengende functie (hoger onderwijs).')],
+         ('omkeren', 'Je kunt een voorwaardelijke kans omkeren (vwo).'), ('voortbrengend', 'Je kunt tellen met een voortbrengende functie (hbo/wo).')],
     fams=[tk_soort, tk_macht, tk_perm, tk_fac, tk_comb, tk_groep, tk_route, tk_pascal, tk_binom, tk_vaas, tk_minstens, tk_som, tk_of, tk_vw, tk_vwmc, tk_onaf, tk_onafk, tk_bayes, tk_vf])
