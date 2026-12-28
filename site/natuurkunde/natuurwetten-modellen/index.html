@@ -111,6 +111,7 @@
 <script src="../../terug.js" defer></script>
 <script type="module">
 import * as M from './model.js';
+import { stand as proefStand, tekenProef } from './verbandproef.js';
 import '../../gedeeld/uitleghulp.js';
 import { HULP } from './uitleghulp.js';
 import { maakKernbeeld, PROEF_ELEMENTEN } from '../../gedeeld/kernbeeld.js';
@@ -267,16 +268,18 @@ $('#pauze').onclick = () => { PAUZE = !PAUZE; window.OefenlabAnimatie?.pause(PAU
 $('#opnieuw').onclick = () => { S.tijd = 0; S.klaar = false; S.stil = false; S.wacht = false; if (S.type === 'schaal') S.kVan = 1; DIRTY = true; };
 
 /* ---------- lus ---------- */
-let laatst = 0;
+let laatst = 0, PROEF = false, PROEFKLOK = 0;   // eigen klok: een andere lijn of as laat de proef gewoon doorlopen
 function lus(ts) {
   const dt = Math.min(0.05, (ts - laatst) / 1000 || 0); laatst = ts;
   if (!PAUZE && !document.hidden && !S.stil && !S.wacht) { S.tijd = RM ? 1e6 : S.tijd + dt; if (['model', 'biljart', 'systeem', 'kring', 'atoom', 'schaal', 'cyclus', 'deeltjes'].includes(S.type)) DIRTY = true; }
+  if (PROEF && !PAUZE && !RM && !document.hidden) { PROEFKLOK += dt; DIRTY = true; }
   if (DIRTY) { DIRTY = false; teken(); }
   requestAnimationFrame(lus);
 }
 requestAnimationFrame(lus);
 
 function teken() {
+  PROEF = S.type === 'verband' && !S.eigen && TAB !== 'oefen' && H >= 300;
   ctx.clearRect(0, 0, W, H); ctx.fillStyle = '#fff'; ctx.fillRect(0, 0, W, H);
   ({ schaal: tekenSchaal, verband: tekenVerband, raak: tekenRaak, model: tekenModel, biljart: tekenBiljart, systeem: tekenSysteem, kring: tekenKring, cyclus: tekenCyclus, bandgap: tekenBandgap, atoom: tekenAtoom, deeltjes: tekenDeeltjes, drieverbanden: tekenDrie, vergelijking: tekenBalans }[S.type] || (() => {}))();
 }
@@ -358,11 +361,18 @@ function tekenVerband() {
   const d = M.DATA.find(x => x.id === S.data), ruw = S.ruw || M.meetpunten(d), pts = S.eigen || M.transformeer(d, ruw, S.tx, S.ty);
   const xs = pts.map(p => p[0]), ys = pts.map(p => p[1]);
   const xmax = Math.max(...xs) * 1.15, ymax = Math.max(...ys) * 1.18, xmin = Math.min(0, Math.min(...xs)), ymin = Math.min(0, Math.min(...ys) * 1.1);
-  const b = plotVak(0, H, 64), A = assen(b, { xmin, xmax, ymin, ymax, xl: asNaam(d, S.tx, 'x') + (S.tx === 'x' ? ` (${d.x.e})` : ''), yl: asNaam(d, S.ty, 'y') + (S.ty === 'y' ? ` (${d.y.e})` : '') });
+  const hp = PROEF ? Math.min(150, H * 0.36) : 0;
+  const b = plotVak(hp, H - hp, 64), A = assen(b, { xmin, xmax, ymin, ymax, xl: asNaam(d, S.tx, 'x') + (S.tx === 'x' ? ` (${d.x.e})` : ''), yl: asNaam(d, S.ty, 'y') + (S.ty === 'y' ? ` (${d.y.e})` : '') });
   const fit = M.lijnDoorOorsprong(pts);
   if (S.lijn) lijn([[A.X(0), A.Y(0)], [A.X(xmax), A.Y(fit.rc * xmax)]], K.vak, 2.5);
   if (S.rcEigen != null) lijn([[A.X(0), A.Y(0)], [A.X(xmax), A.Y(S.rcEigen * xmax)]], K.groen, 2, [6, 4]);
   pts.forEach(([x, y]) => { ctx.strokeStyle = K.blauw; ctx.lineWidth = 2.2; const px = A.X(x), py = A.Y(y); ctx.beginPath(); ctx.moveTo(px - 5, py - 5); ctx.lineTo(px + 5, py + 5); ctx.moveTo(px - 5, py + 5); ctx.lineTo(px + 5, py - 5); ctx.stroke(); });
+  if (PROEF) {
+    const st = proefStand(d.id, ruw, RM ? 3.9 : PROEFKLOK), [px, py] = pts[st.i];
+    tekenProef(ctx, d.id, st, W, hp, { ink: K.ink, soft: K.soft, vak: K.vak, tekst });
+    tekst(`Meting ${st.i + 1}: ${d.x.s} = ${fmt(st.x, 3)} ${d.x.e}, ${d.y.s} = ${fmt(st.y, 3)} ${d.y.e}`, 8, 18, { grootte: 14 });
+    ctx.beginPath(); ctx.arc(A.X(px), A.Y(py), 11, 0, 7); ctx.strokeStyle = K.vak; ctx.lineWidth = 2.5; ctx.stroke();
+  }
   if (S.punt) { bol(A.X(S.punt[0]), A.Y(S.punt[1]), 5, K.vak); tekst(`(${fmt(S.punt[0], 3)} ; ${fmt(S.punt[1], 3)})`, A.X(S.punt[0]) - 8, A.Y(S.punt[1]) - 10, { uitlijn: 'right', grootte: 12, kleur: K.vak, achter: true }); }
 }
 

@@ -14469,6 +14469,27 @@
     ]
   },
   {
+    "id": "relais-spoel-verbanden-proefbeeld",
+    "publicatiedatum": null,
+    "titel": "Kijk in een relais en zie de proef bij de grafiek",
+    "omschrijving": "In Schakelingen bouwen zie je het relais open schakelen. Bij Natuurwetten en modellen beweegt de proef mee met de meetpunten in de grafiek. Op een telefoon is het werkblad van Schakelingen nu vrij: de panelen open je met een knop.",
+    "vak": "natuurkunde",
+    "lab": null,
+    "onderdeel": "Hulpknoppen in de uitleg",
+    "url": null,
+    "type": "verbeterd",
+    "prs": [
+      2659
+    ],
+    "status": "concept",
+    "publicatiebewijs": null,
+    "bewijsbestanden": [
+      "natuurkunde/schakelingenlab/schakelhulp.js",
+      "natuurkunde/natuurwetten-modellen/verbandproef.js",
+      "natuurkunde/magnetismelab/index.html"
+    ]
+  },
+  {
     "id": "natuurkunde-drie-oefentoetsen",
     "publicatiedatum": null,
     "titel": "Drie nieuwe oefentoetsen bij natuurkunde",
