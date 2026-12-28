@@ -2057,6 +2057,22 @@ window.ONDERDELEN = [
   },
   {
     vak: "natuurkunde", onderwerp: "beweging",
+    titel: "Raaklijn en oppervlakte", schooltype: "vwo", bouw: "boven", kwaliteitsstatus: "ontwikkeling",
+    soort: "Lab",
+    tekst: "Bepaal de snelheid met een raaklijn en de afstand met de oppervlakte onder een (v,t)-diagram.", zoektekst: "Rekenen met (s,t)- en (v,t)-diagrammen voor havo en vwo: snijlijn, raaklijn, steilheid, gemiddelde snelheid, snelheid op een moment, oppervlakte onder de grafiek, hokjes tellen, versnelling, s = ½ · a · t², vrije val, remweg en meten in een filmpje.",
+    plaatje: "img/raaklijn-en-oppervlakte.jpg",
+    bestand: "natuurkunde/raaklijn-en-oppervlakte/index.html"
+  },
+  {
+    vak: "natuurkunde", onderwerp: "beweging",
+    titel: "Videometen", schooltype: "beide", bouw: "boven", kwaliteitsstatus: "ontwikkeling",
+    soort: "Hulpmiddel",
+    tekst: "Klik een beweging aan in je eigen filmpje en maak er een tabel en diagrammen van.", zoektekst: "Videometing van een beweging: schaal instellen, punten aanklikken, (x,t)-, (y,t)- en (v,t)-diagram, steilheid bepalen en kopiëren naar een rekenblad. Het filmpje blijft op je eigen apparaat.",
+    plaatje: "img/videometen.jpg",
+    bestand: "natuurkunde/videometen/index.html"
+  },
+  {
+    vak: "natuurkunde", onderwerp: "beweging",
     titel: "Remweg en veiligheid",
     schooltype: "vmbo", bouw: "beide",
     soort: "Lab",

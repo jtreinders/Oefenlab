@@ -1,0 +1,107 @@
+<!DOCTYPE html>
+<html lang="nl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Raaklijn en oppervlakte | Oefenlab</title>
+<link rel="canonical" href="https://jtreinders.nl/natuurkunde/raaklijn-en-oppervlakte/index.html">
+<meta name="description" content="Bepaal de snelheid met een raaklijn en de afstand met de oppervlakte onder een (v,t)-diagram. Volg de auto en zie beide diagrammen tegelijk ontstaan.">
+<link rel="stylesheet" href="../../gedeeld/oefenlab.css">
+<link rel="stylesheet" href="../../gedeeld/lab.css">
+<link rel="stylesheet" href="../../gedeeld/stappenlab.css">
+<link rel="icon" href="data:,">
+<script src="../../gedeeld/vraag-in-beeld.js"></script>
+<script src="../../gedeeld/onderwijsvisie.js" defer></script>
+</head>
+<body data-vak="natuurkunde">
+<div class="wrap">
+  <header class="top">
+    <div style="min-width:0"><h1 class="logo">Raaklijn en oppervlakte <small>(s,t) en (v,t)</small></h1><oefenlab-visie></oefenlab-visie></div>
+    <span class="score" id="score" aria-live="polite"></span>
+    <div class="nivwrap"><span>niveau</span><div class="seg" id="niv" role="group" aria-label="Niveau"></div></div>
+    <nav class="tabs" role="tablist" aria-label="Werkvorm">
+      <button type="button" role="tab" data-tab="vrij" aria-selected="true">Vrij proberen</button>
+      <button type="button" role="tab" data-tab="uitleg" aria-selected="false">Uitleg</button>
+      <button type="button" role="tab" data-tab="oefen" aria-selected="false">Oefenen</button>
+    </nav>
+    <a class="leren-link" href="../../leren/index.html?lab=raaklijn-en-oppervlakte">Zo leer je dit</a>
+  </header>
+
+  <div class="layout">
+    <main class="left" id="left"></main>
+    <aside class="viewer-card" aria-label="Beeld">
+      <div class="stage" id="stage"><svg id="beeld" viewBox="0 0 480 330" role="img" aria-label="Een rijdende auto met een diagram eronder"></svg></div>
+      <div class="vbar"><button type="button" class="chipbtn" id="pauze" aria-pressed="false">Pauzeren</button></div>
+      <div class="legend plegend" id="legenda"></div>
+      <div class="caption" id="caption" aria-live="polite"></div>
+    </aside>
+  </div>
+
+  <details class="card docent uitklap">
+    <summary>Voor de docent: model en bronnen</summary>
+    <p><b>Leerstof.</b> Natuurkunde bovenbouw havo en vwo: gemiddelde snelheid uit een snijlijn, snelheid uit een raaklijn, afstand uit de oppervlakte onder een (v,t)-diagram, versnelling, en rekenen met een constante versnelling. De onderdelen zijn voor havo en vwo gelijk; bij vwo zijn de (v,t)-diagrammen vaker samengesteld uit drie delen. Het lab <a href="../bewegingslab/index.html">Bewegingsdiagrammen</a> past bij het vmbo en de onderbouw.</p>
+    <p><b>Model.</b> Beweging langs een rechte lijn. Tussen de knikpunten verandert de snelheid gelijkmatig. Bij luchtweerstand geldt v = v<sub>e</sub>·(1 − e<sup>−t/τ</sup>): dat hoort bij een weerstand die evenredig is met de snelheid. Bij een echte val is de weerstand ongeveer evenredig met v². Alle lijnen, raaklijnen en oppervlakten worden berekend.</p>
+    <p><b>Beeld.</b> De auto rijdt even lang als in het diagram. De auto zelf is niet op de schaal van de weg.</p>
+    <p><b>Nakijken.</b> Bij een raaklijn mag het antwoord 8 % afwijken, bij aflezen 4 % en bij rekenen 2 %.</p>
+    <p><b>Zelf meten.</b> Met <a href="../videometen/index.html">Videometen</a> maken leerlingen deze diagrammen uit hun eigen filmpje.</p>
+  </details>
+</div>
+
+
+
+<!-- over-dit-onderdeel: gemaakt door tools/over_onderdeel.py -->
+<details class="over-onderdeel" style="max-width:68ch;margin:32px auto 16px;padding:0 16px;font-size:15px;line-height:1.5;color:#4a5568">
+<summary style="cursor:pointer;padding:12px 0">Over dit onderdeel</summary>
+<p>Rekenen met (s,t)- en (v,t)-diagrammen voor havo en vwo: snijlijn, raaklijn, steilheid, gemiddelde snelheid, snelheid op een moment, oppervlakte onder de grafiek, hokjes tellen, versnelling, s = ½ · a · t², vrije val, remweg en meten in een filmpje.</p>
+<p>Natuurkunde · Beweging · vwo</p>
+<p>Wat je hier leert:</p>
+<ul><li>Je kunt de gemiddelde snelheid tussen twee momenten bepalen uit een (s,t)-diagram.</li><li>Je kunt met een raaklijn de snelheid op één moment bepalen.</li><li>Je kunt de afstand bepalen uit de oppervlakte onder een (v,t)-diagram.</li><li>Je kunt de versnelling bepalen uit een (v,t)-diagram.</li><li>Je kunt een (s,t)-diagram en een (v,t)-diagram met elkaar vergelijken.</li><li>Je kunt rekenen aan bewegingen met een constante versnelling.</li><li>Je kunt een snelheid bepalen uit beeldjes van een film.</li></ul>
+<p>Wat je ziet:</p>
+<ul><li>Een rijdende auto met een (s,t)-diagram en een raaklijn die meedraait</li><li>Een (v,t)-diagram waarvan de oppervlakte onder de lijn meegroeit met de afstand</li><li>Het (s,t)-diagram en het (v,t)-diagram van dezelfde rit onder elkaar</li><li>Beeldjes uit een film met een meterstok en een rollende bal</li></ul>
+<p>Verwante onderdelen:</p>
+<ul><li><a href="../../natuurkunde/bewegingslab/index.html">Bewegingsdiagrammen</a></li><li><a href="../../natuurkunde/videometen/index.html">Videometen</a></li><li><a href="../../natuurkunde/verkeerslab.html">Remweg en veiligheid</a></li><li><a href="../../natuurkunde/kracht-en-beweging/index.html">Kracht, beweging en energie</a></li><li><a href="../../natuurkunde/impuls-botsingen/index.html">Impuls en botsingen</a></li><li><a href="../../natuurkunde/relativiteit/index.html">Relativiteit</a></li></ul>
+</details>
+<!-- /over-dit-onderdeel -->
+<script type="module">
+import * as K from './kern.js';
+import {startLab} from '../../gedeeld/stappenlab.js';
+import {teken} from './beeld.js';
+import {WALK} from './uitleg.js';
+import {HULP} from './uitleghulp.js';
+const {komma: k} = K, schuif = (k, label, min, max, step, toon) => ({soort: 'schuif', k, label, min, max, step, toon}), knoppen = (k, label, opties) => ({soort: 'knoppen', k, label, opties});
+const eh = e => x => `${k(x)} ${e}`, RIT = {op: {k: [[0, 0], [8, 24]]}, rem: {k: [[0, 24], [8, 0]]}, rit: {k: [[0, 0], [3, 12], [6, 12], [8, 0]]}, lucht: {ve: 24, tau: 2}}, een = x => k(Math.round(x * 10) / 10);
+startLab({
+  app: 'raaklijn-en-oppervlakte', niveau: 'havo', kern: K, walk: WALK, hulp: HULP, teken,
+  vrij: {
+    begin: {scene: 'koppel', v0: 0, v1: 10, v2: 10, v3: 4, v4: 0, rit: 'op', P: 4, dt: 4, ritv: 'lucht', Pv: 1, vv: 20, a: 5, px: 100, d: 48, n: 2, fps: 25},
+    scenes: [
+      {id: 'koppel', n: 'Maak je eigen rit', t: 'Stel de snelheid op vijf momenten in. Hoe verandert het (s,t)-diagram?'},
+      {id: 'snij', n: 'Van snijlijn naar raaklijn', t: 'Maak de tijd tussen de twee punten steeds kleiner.'},
+      {id: 'raak', n: 'Raaklijn in het (s,t)-diagram', t: 'Kies een rit en verschuif het raakpunt.'},
+      {id: 'versnel', n: 'Raaklijn in het (v,t)-diagram', t: 'Hoe groot is de versnelling op dat moment?'},
+      {id: 'rem', n: 'De remweg', t: 'Maak de snelheid twee keer zo groot. Wat gebeurt er met de remweg?'},
+      {id: 'film', n: 'Beeldjes uit een film', t: 'Reken pixels om naar meters en beeldjes naar seconden.'}
+    ],
+    bediening: (V, nv, s) => ({
+      koppel: [0, 1, 2, 3, 4].map(i => schuif('v' + i, `Snelheid op t = ${2 * i} s`, 0, 20, 1, eh('m/s'))),
+      snij: [schuif('dt', 'Tijd tussen de punten', .5, 6, .5, eh('s'))],
+      raak: [knoppen('rit', 'Rit', [['op', 'optrekken'], ['rem', 'remmen'], ['rit', 'hele rit']]), schuif('P', 'Raakpunt op t', 0, 8, .5, eh('s'))],
+      versnel: [knoppen('ritv', 'Rit', [['lucht', 'met luchtweerstand'], ['rit', 'hele rit']]), schuif('Pv', 'Raakpunt op t', 0, 8, .5, eh('s'))],
+      rem: [schuif('vv', 'Beginsnelheid', 5, 40, 5, x => `${x} m/s (${k(x * 3.6)} km/h)`), schuif('a', 'Vertraging', 2, 10, 1, eh('m/s²'))],
+      film: [schuif('px', 'Meterstok in beeld', 80, 200, 10, eh('px')), schuif('d', 'Verschuiving', 20, 200, 4, eh('px')), schuif('n', 'Aantal beeldjes', 1, 6, 1, x => x), knoppen('fps', 'Beeldjes per seconde', [[25, '25'], [30, '30'], [60, '60'], [120, '120']])]
+    })[s.id],
+    toestand: (V, nv, s) => {
+      if (s.id === 'koppel') { const m = {k: [0, 1, 2, 3, 4].map(i => [2 * i, V['v' + i]])}, a = K.S(m, 8); return {beeld: {scene: 'koppel', m}, rijen: [['afstand in 8 s', `${k(a)} m`], ['gemiddelde snelheid', `${k(a / 8)} m/s`]], titel: `Samen ${k(a)} m`, tekst: 'De steilheid boven is de hoogte onder.', uit: 'Zet alle snelheden gelijk: het (s,t)-diagram wordt een rechte lijn. Zet er één op nul: daar loopt het (s,t)-diagram even vlak. De oppervlakte onder de blauwe lijn is de afstand.'}; }
+      if (s.id === 'snij') { const m = RIT.op, b = 2 + V.dt, g = K.vgem(m, 2, b); return {beeld: {scene: 'raak', m, g: 'st', snij: [2, b]}, rijen: [['gemiddelde snelheid', `${k(g)} m/s`], ['snelheid op t = 2 s', '6 m/s']], titel: `v_gem = ${k(g)} m/s`, tekst: 'Hoe kleiner Δt, hoe dichter bij de snelheid op t = 2 s.', uit: `Tussen t = 2 s en t = ${k(b)} s is Δs = ${k(K.S(m, b) - K.S(m, 2))} m. Deel door ${k(V.dt)} s. Als Δt bijna nul is, heb je de raaklijn op t = 2 s. Die heeft een steilheid van 6 m/s.`}; }
+      if (s.id === 'raak') { const m = RIT[V.rit], v = K.V(m, V.P); return {beeld: {scene: 'raak', m, g: 'st', P: V.P}, titel: `v = ${een(v)} m/s`, tekst: `Dat is de snelheid op t = ${k(V.P)} s.`, uit: `${Math.abs(v) < .01 ? 'De raaklijn loopt vlak. De auto staat stil.' : 'De groene lijnen geven Δt en Δs van twee punten op de raaklijn. Δs/Δt is de snelheid.'} Delen van s door t geeft hier ${V.P ? een(K.S(m, V.P) / V.P) + ' m/s: dat is de gemiddelde snelheid vanaf de start' : 'niets, want t is nul'}.`}; }
+      if (s.id === 'versnel') { const m = RIT[V.ritv], a = K.A(m, V.Pv); return {beeld: {scene: 'raak', m, g: 'vt', P: V.Pv}, titel: `a = ${een(a).replace('-', '−')} m/s²`, tekst: `Dat is de versnelling op t = ${k(V.Pv)} s.`, uit: `${a < -.05 ? 'De lijn daalt. De auto vertraagt en de versnelling is negatief.' : a < .05 ? 'De lijn loopt (bijna) vlak. De snelheid verandert niet meer.' : 'De snelheid neemt toe.'} ${V.ritv === 'lucht' ? 'Door de luchtweerstand wordt de versnelling steeds kleiner.' : 'Op een knik verandert de versnelling plotseling. Hier zie je de waarde vlak ervoor.'}`}; }
+      if (s.id === 'rem') { const t = V.vv / V.a, m = {k: [[0, V.vv], [t, 0]]}, a = K.S(m, t); return {beeld: {scene: 'opp', m}, rijen: [['remtijd', `${k(t)} s`], ['remweg', `${k(a)} m`]], titel: `Remweg ${k(a)} m`, tekst: 'De remweg is de oppervlakte van de driehoek.', uit: `Bij ${k(V.vv * 2)} m/s is de remweg ${k(4 * a)} m: vier keer zo lang. De driehoek wordt twee keer zo hoog en ook twee keer zo breed. Let op: de schaal van de assen past zich aan.`}; }
+      const af = V.d / V.px, t = V.n / V.fps; return {beeld: {scene: 'film', px: V.px, d: V.d, n: V.n, fps: V.fps}, rijen: [['afstand', `${k(af)} m`], ['tijd', `${k(t)} s`]], titel: `v = ${k(af / t)} m/s`, tekst: 'Snelheid = afstand / tijd.', uit: `De bal schuift ${k(V.d)} px op. Eén meter is ${V.px} px, dus dat is ${k(af)} m. ${V.n === 1 ? 'Eén beeldje duurt' : V.n + ' beeldjes duren'} ${k(t)} s. Wil je zelf meten? Gebruik dan Videometen.`};
+    }
+  },
+  start: () => ({beeld: {scene: 'raak', m: RIT.rit, g: 'st', rond: true}, titel: 'De raaklijn draait mee', tekst: 'Zijn steilheid is steeds de snelheid.'})
+});
+</script>
+<script src="../../terug.js" defer></script>
+</body>
+</html>

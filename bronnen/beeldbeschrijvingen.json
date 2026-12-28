@@ -103,5 +103,15 @@
     "Een stroomdraad die in een magnetisch veld opzij wordt geduwd",
     "Een geladen deeltje dat in een magnetisch veld een halve cirkel maakt",
     "Een magneet die een spoel in en uit gaat, met de flux en de spanning"
+  ],
+  "natuurkunde/raaklijn-en-oppervlakte/index.html": [
+    "Een rijdende auto met een (s,t)-diagram en een raaklijn die meedraait",
+    "Een (v,t)-diagram waarvan de oppervlakte onder de lijn meegroeit met de afstand",
+    "Het (s,t)-diagram en het (v,t)-diagram van dezelfde rit onder elkaar",
+    "Beeldjes uit een film met een meterstok en een rollende bal"
+  ],
+  "natuurkunde/videometen/index.html": [
+    "Een bal rolt van een tafel; in elk beeldje is de plaats aangeklikt",
+    "Een (v,t)-diagram van de gemeten punten met een rechte lijn"
   ]
 }
