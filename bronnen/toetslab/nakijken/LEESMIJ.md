@@ -24,6 +24,7 @@ node bronnen/toetslab/nakijken/tolerantie.cjs bronnen/toetslab/src/banken/*.vrag
 | biologie (27 vaste banken) | nagekeken 28-12-2026 | #2686 |
 | aardrijkskunde (20 vaste banken) | nagekeken 28-12-2026 | #2687 |
 | techniek (10 vaste banken van vóór #2671) | nagekeken 28-12-2026 | #2688 |
+| Nederlands (9 vaste banken) | nagekeken 28-12-2026 | #PRNR |
 | de rest | nog niet | |
 
 De banken met een generator (Krachten, Vergelijkingen, Vlakke figuren, Stoffenlab, Scheidingslab) hebben
@@ -92,3 +93,10 @@ Alle rekenvragen kloppen.
   "hetzelfde toestel" of "dezelfde regel", terwijl de vorige vraag er niet altijd bij staat.
 - **Vraagtekst:** Lassen ls16 vroeg "hoeveel meer", maar het antwoord is "hoeveel keer zo veel".
 - **Niet gelezen:** de 30 nieuwe techniekbanken uit #2671.
+
+## Wat bij Nederlands is hersteld
+- **Vakinhoud:** Spelling ns09 noemde lachen een zwak werkwoord, maar het is gemengd (lachte, gelachen); de vraag gaat
+  nu over maken. Grammatica gn42: het onderwerp staat meestal naast de persoonsvorm, niet altijd.
+- **Twee goede antwoorden:** Spelling nf8 noemde "weg kunnen geven" fout; het is alleen minder prettig om te lezen.
+- **Op papier te begrijpen:** Grammatica gn35 verwees naar het lab; de uitleg bij gn04 was niet te volgen.
+- "Typ" in een vraag wordt op het papieren blad vanzelf "Noteer" (`word.js`).
