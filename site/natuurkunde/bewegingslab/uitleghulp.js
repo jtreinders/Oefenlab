@@ -1,6 +1,7 @@
 /* Hulpteksten bij Uitleg van Bewegingsdiagrammen (gedeeld/uitleghulp.js, regels: LABSTIJL.md §7a). De stappen staan in WALK in app.js.
    Spaarzaam: alleen bij een echt struikelpunt. De getallen komen niet in Oefenen voor. Stap 'eenparig' heeft een controlevraag:
    de hulp daar geeft het antwoord niet en gebruikt een grafiek van iets anders. */
+import './hulpbeelden.js';
 import { maak, zet, INKT, VAK, BLAUW, GRIJS, f, letter, getal } from '../hulpbeeld.js';
 
 /* Hamer en veer: op aarde remt de lucht de veer, op de maan is er geen lucht. Hoogte in meter, tijd in seconden. */
@@ -50,22 +51,28 @@ export const DRIE = zet('be-drie', maak({ naam: 'Eén rit in drie grafieken onde
 export const HULP = {
   vastleggen: { geen: 'benoemt alleen wat een stroboscoopfoto is, en het beeld laat het zien' },
   'st-diagram': {
-    snap: `<p>Een grafiek is geen <b>plaatje van de weg</b>. Gaat de lijn omhoog, dan rijdt de auto geen heuvel op. Hij is alleen verder van de start.</p><p>Elke foto wordt één punt. Kijk hoe laat hij gemaakt is: zo ver ga je naar <b>rechts</b>. Kijk hoe ver de auto toen was: zo ver ga je <b>omhoog</b>.</p>`
+    snap: `<p>Een grafiek is geen <b>plaatje van de weg</b>. Gaat de lijn omhoog, dan rijdt de auto geen heuvel op. Hij is alleen verder van de start.</p><p>Elke foto wordt één punt. Kijk hoe laat hij gemaakt is: zo ver ga je naar <b>rechts</b>. Kijk hoe ver de auto toen was: zo ver ga je <b>omhoog</b>.</p>
+<div data-uh-anim="be-punten"></div>`
   },
   gemiddeld: {
-    snap: `<p>Deel niet de afstand door de tijd van één punt. Je wilt weten wat er <b>tussen</b> twee punten gebeurt. Trek dus twee keer af. Stel: op t = 1 s is s = 3 m, op t = 4 s is s = 24 m.</p><ol><li>Afstand: 24 − 3 = 21 m</li><li>Tijd: 4 − 1 = 3 s</li><li>21 / 3 = 7 m/s</li></ol><p>En 3,6? Met 1 m/s kom je in een uur 3600 m ver. Dat is 3,6 km.</p>`
+    snap: `<p>Deel niet de afstand door de tijd van één punt. Je wilt weten wat er <b>tussen</b> twee punten gebeurt. Trek dus twee keer af. Stel: op t = 1 s is s = 3 m, op t = 4 s is s = 24 m.</p><ol><li>Afstand: 24 − 3 = 21 m</li><li>Tijd: 4 − 1 = 3 s</li><li>21 / 3 = 7 m/s</li></ol><p>En 3,6? Met 1 m/s kom je in een uur 3600 m ver. Dat is 3,6 km.</p>
+<div data-uh-anim="be-twee"></div>`
   },
   eenparig: {
-    snap: `<p>Kijk altijd eerst wat er <b>op de verticale as</b> staat. Neem een grafiek van de temperatuur buiten. Is de lijn vlak, dan is het de hele tijd even warm. Het betekent niet dat het 0 °C is, of dat de tijd stilstaat.</p><p>Doe hetzelfde bij een beweging. Zeg hardop: “… blijft gelijk”. Vul op de puntjes in wat er op de as staat.</p>`
+    snap: `<p>Kijk altijd eerst wat er <b>op de verticale as</b> staat. Neem een grafiek van de temperatuur buiten. Is de lijn vlak, dan is het de hele tijd even warm. Het betekent niet dat het 0 °C is, of dat de tijd stilstaat.</p><p>Doe hetzelfde bij een beweging. Zeg hardop: “… blijft gelijk”. Vul op de puntjes in wat er op de as staat.</p>
+<div data-uh-anim="be-vlak"></div>`
   },
   versnelling: {
-    snap: `<p>Wat is dat, m/s²? Lees het als: <b>m/s erbij, per seconde</b>. Bij 6 m/s² komt er elke seconde 6 m/s bij. Vanuit stilstand:</p><div class="tabelvak"><table><tbody><tr><th>tijd (s)</th><td>0</td><td>1</td><td>2</td><td>3</td></tr><tr><th>snelheid (m/s)</th><td>0</td><td>6</td><td>12</td><td>18</td></tr></tbody></table></div><p>Versnelling zegt dus niet hoe snel je gaat, maar hoe snel je snelheid <b>verandert</b>.</p>`
+    snap: `<p>Wat is dat, m/s²? Lees het als: <b>m/s erbij, per seconde</b>. Bij 6 m/s² komt er elke seconde 6 m/s bij. Vanuit stilstand:</p><div class="tabelvak"><table><tbody><tr><th>tijd (s)</th><td>0</td><td>1</td><td>2</td><td>3</td></tr><tr><th>snelheid (m/s)</th><td>0</td><td>6</td><td>12</td><td>18</td></tr></tbody></table></div><p>Versnelling zegt dus niet hoe snel je gaat, maar hoe snel je snelheid <b>verandert</b>.</p>
+<div data-uh-anim="be-erbij"></div>`
   },
   'versneld-rekenen': {
-    snap: `<p>Je snelheid verandert de hele tijd. Welke snelheid gebruik je dan voor de afstand? De <b>middelste</b>. Je gaat eerst langzamer en daarna net zo veel sneller. Dat heft elkaar op.</p><p>Een karretje gaat in 2 s van 1 naar 9 m/s:</p><ol><li>Het midden: (1 + 9) / 2 = 5 m/s</li><li>s = 5 · 2 = 10 m</li></ol><p>Reken je met 9 m/s, dan kom je te ver uit.</p>`
+    snap: `<p>Je snelheid verandert de hele tijd. Welke snelheid gebruik je dan voor de afstand? De <b>middelste</b>. Je gaat eerst langzamer en daarna net zo veel sneller. Dat heft elkaar op.</p><p>Een karretje gaat in 2 s van 1 naar 9 m/s:</p><ol><li>Het midden: (1 + 9) / 2 = 5 m/s</li><li>s = 5 · 2 = 10 m</li></ol><p>Reken je met 9 m/s, dan kom je te ver uit.</p>
+<div data-uh-anim="be-midden"></div>`
   },
   vallen: {
-    snap: `<p>Een baksteen valt toch sneller dan een blad papier? Ja, maar dat komt door de <b>lucht</b>. Doe deze proef: laat een blad papier vallen. Maak er dan een prop van en laat die vallen.</p><p>De prop weegt evenveel als het blad. Toch is hij eerder beneden. Het gewicht is dus niet de oorzaak. Het blad vangt meer lucht.</p>`,
+    snap: `<p>Een baksteen valt toch sneller dan een blad papier? Ja, maar dat komt door de <b>lucht</b>. Doe deze proef: laat een blad papier vallen. Maak er dan een prop van en laat die vallen.</p><p>De prop weegt evenveel als het blad. Toch is hij eerder beneden. Het gewicht is dus niet de oorzaak. Het blad vangt meer lucht.</p>
+<div data-uh-anim="be-prop"></div>`,
     meer: `<p>In 1971 liet een astronaut op de maan een <b>hamer</b> en een <b>veer</b> tegelijk vallen. Op aarde weet je wel hoe dat afloopt. Maar op de maan?</p><div data-uh-anim="be-veer"></div>`
   },
   vertraagd: {

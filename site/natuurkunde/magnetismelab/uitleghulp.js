@@ -1,5 +1,6 @@
 /* Hulpteksten bij Uitleg van Magnetisme (gedeeld/uitleghulp.js, regels: LABSTIJL.md §7a). De stappen staan in WALK in index.html.
    Spaarzaam: alleen bij een echt struikelpunt. De rekenvoorbeelden gebruiken getallen die niet in Oefenen voorkomen. */
+import './hulpbeelden.js';
 import { maak, zet, INKT, VAK, BLAUW, GRIJS, f, rij } from '../hulpbeeld.js';
 const ROOD = '#c0362c', GROEN = '#2f7d4a';   // de kleuren van N en Z in het labbeeld
 
@@ -30,12 +31,15 @@ export const HULP = {
     meer: `<p>Waarom krijg je bij het breken geen losse noordpool? In een magneet zitten heel veel <b>kleine magneetjes</b>. Ze wijzen allemaal dezelfde kant op. Hoe klein je de stukken ook maakt, dat blijft zo.</p><div data-uh-anim="ma-breken"></div>`
   },
   veld: {
-    snap: `<p>Veldlijnen zijn geen draadjes die echt bestaan. Het is een <b>tekening</b> die twee dingen vertelt:</p><ul><li>De pijltjes: welke kant een kompas op wijst.</li><li>De afstand tussen de lijnen: hoe sterk het veld is. Dicht op elkaar is sterk.</li></ul><p>Tussen twee lijnen is er dus ook een veld.</p>`
+    snap: `<p>Veldlijnen zijn geen draadjes die echt bestaan. Het is een <b>tekening</b> die twee dingen vertelt:</p><ul><li>De pijltjes: welke kant een kompas op wijst.</li><li>De afstand tussen de lijnen: hoe sterk het veld is. Dicht op elkaar is sterk.</li></ul><p>Tussen twee lijnen is er dus ook een veld.</p>
+<div data-uh-anim="mg-veld"></div>`
   },
   kompas: {
-    snap: `<p>Naar welke kant wijst een kompas bij een magneet? Doe het in drie stappen:</p><ol><li>Zoek de <b>veldlijn</b> die door het kompas gaat.</li><li>Kijk welke kant de pijltjes op die lijn op gaan. Buiten de magneet is dat van N naar Z.</li><li>De noordpool van de naald wijst dezelfde kant op.</li></ol>`,
+    snap: `<p>Naar welke kant wijst een kompas bij een magneet? Doe het in drie stappen:</p><ol><li>Zoek de <b>veldlijn</b> die door het kompas gaat.</li><li>Kijk welke kant de pijltjes op die lijn op gaan. Buiten de magneet is dat van N naar Z.</li><li>De noordpool van de naald wijst dezelfde kant op.</li></ol>
+<div data-uh-anim="mg-lijn"></div>`,
     meer: `<p>De noordpool van een kompas wordt naar het noorden getrokken. Maar alleen <b>ongelijke</b> polen trekken elkaar aan. Er klopt dus iets geks: in het noorden van de aarde zit een magnetische <b>zuidpool</b>!</p>
-<p>We noemen die plek toch de magnetische noordpool, omdat hij in het noorden ligt. Hij ligt ook niet precies op de Noordpool van de kaart. Elk jaar schuift hij een stukje op.</p>`
+<p>We noemen die plek toch de magnetische noordpool, omdat hij in het noorden ligt. Hij ligt ook niet precies op de Noordpool van de kaart. Elk jaar schuift hij een stukje op.</p>
+<div data-uh-anim="mg-aarde"></div>`
   },
   elektromagneet: {
     snap: `<p>Wat heb je aan een magneet die uit kan? Kijk op een schroothoop. Een kraan tilt met een elektromagneet een auto op. Daarna moet hij hem ook weer <b>loslaten</b>.</p><div data-uh-anim="ma-kraan"></div>`
@@ -43,28 +47,35 @@ export const HULP = {
   sterker: { geen: 'drie duidelijke regels, te proberen in Vrij proberen' },
   stroomsoort: {
     meer: `<p>Bij wisselstroom wisselen de polen steeds. Valt een spijker er dan af? Nee. IJzer wordt door een noordpool én door een zuidpool <b>aangetrokken</b>. Het maakt dus niet uit welke pool er zit.</p>
-<p>Wel is de magneet telkens heel even zwak: 100 keer per seconde. Daardoor hoor je apparaten met zo'n spoel soms <b>brommen</b>.</p>`
+<p>Wel is de magneet telkens heel even zwak: 100 keer per seconde. Daardoor hoor je apparaten met zo'n spoel soms <b>brommen</b>.</p>
+<div data-uh-anim="mg-wissel"></div>`
   },
   relais: {
     snap: `<p>Een relais is een schakelaar. Bij een lichtknop drukt je <b>vinger</b> het contact dicht. Bij een relais doet een <b>elektromagneet</b> het werk van je vinger.</p>
-<p>Er zijn dus twee kringen. Kring 1 zet de magneet aan. Kring 2 is de kring die geschakeld wordt, bijvoorbeeld van een motor. De stroom springt niet over van de ene naar de andere kring.</p>`
+<p>Er zijn dus twee kringen. Kring 1 zet de magneet aan. Kring 2 is de kring die geschakeld wordt, bijvoorbeeld van een motor. De stroom springt niet over van de ene naar de andere kring.</p>
+<div data-uh-anim="mg-relais"></div>`
   },
   luidspreker: {
-    meer: `<p>Een luidspreker werkt ook <b>andersom</b>. Praat je tegen de conus, dan trilt de spoel bij de magneet. Dan ontstaat er een kleine spanning. De luidspreker is nu een <b>microfoon</b>!</p><p>Waarom er spanning ontstaat, zie je in de volgende stap.</p>`
+    meer: `<p>Een luidspreker werkt ook <b>andersom</b>. Praat je tegen de conus, dan trilt de spoel bij de magneet. Dan ontstaat er een kleine spanning. De luidspreker is nu een <b>microfoon</b>!</p><p>Waarom er spanning ontstaat, zie je in de volgende stap.</p>
+<div data-uh-anim="mg-micro"></div>`
   },
   opwekken: {
     snap: `<p>Het gaat niet om de magneet zelf, maar om <b>verandering</b>. Leg de sterkste magneet ter wereld stil in een spoel: er gebeurt niets. Duw een klein magneetje snel naar binnen: de meter slaat uit.</p>
-<p>De spoel merkt alleen dat het veld binnenin sterker of zwakker <b>wordt</b>. Verandert het veld niet meer, dan is de spanning weg.</p>`
+<p>De spoel merkt alleen dat het veld binnenin sterker of zwakker <b>wordt</b>. Verandert het veld niet meer, dan is de spanning weg.</p>
+<div data-uh-anim="mg-opwekken"></div>`
   },
   dynamo: { geen: 'zelfde idee als de vorige stap, en het beeld laat het draaien zien' },
   transformator: {
-    snap: `<p>De spanning verandert <b>evenveel keer</b> als het aantal windingen. Stel: 300 windingen op 24 V, en de andere spoel heeft er 1200.</p><ol><li>Hoeveel keer zoveel windingen? 1200 : 300 = 4 keer.</li><li>Dan ook 4 keer zoveel spanning: 24 × 4 = 96 V.</li></ol><p>Heeft de tweede spoel <b>minder</b> windingen, dan deel je.</p>`,
-    meer: `<p>Tussen de twee spoelen zit geen draad. Alleen het <b>veld</b> gaat over. Je telefoon <b>draadloos opladen</b> werkt ook zo. In de oplader zit een spoel met wisselstroom, in je telefoon zit de tweede spoel.</p><p>Leg je de telefoon er scheef op, dan mist hij een deel van het veld en laadt hij slecht.</p>`,
+    snap: `<p>De spanning verandert <b>evenveel keer</b> als het aantal windingen. Stel: 300 windingen op 24 V, en de andere spoel heeft er 1200.</p><ol><li>Hoeveel keer zoveel windingen? 1200 : 300 = 4 keer.</li><li>Dan ook 4 keer zoveel spanning: 24 × 4 = 96 V.</li></ol><p>Heeft de tweede spoel <b>minder</b> windingen, dan deel je.</p>
+<div data-uh-anim="mg-trafo"></div>`,
+    meer: `<p>Tussen de twee spoelen zit geen draad. Alleen het <b>veld</b> gaat over. Je telefoon <b>draadloos opladen</b> werkt ook zo. In de oplader zit een spoel met wisselstroom, in je telefoon zit de tweede spoel.</p><p>Leg je de telefoon er scheef op, dan mist hij een deel van het veld en laadt hij slecht.</p>
+<div data-uh-anim="mg-laden"></div>`,
     voorkennis: [{ stap: 'opwekken', tekst: '9. Stroom opwekken', waarom: 'Daar zie je waarom het veld moet veranderen.' }]
   },
   hoogspanning: {
     snap: `<p>Hetzelfde vermogen kun je op veel manieren vervoeren. Neem 100 W:</p><div class="tabelvak"><table><thead><tr><th>Spanning</th><th>Stroom</th><th>Vermogen</th></tr></thead><tbody><tr><td>10 V</td><td>10 A</td><td>100 W</td></tr><tr><td>100 V</td><td>1 A</td><td>100 W</td></tr><tr><td>1000 V</td><td>0,1 A</td><td>100 W</td></tr></tbody></table></div>
-<p>Een kabel wordt warm door de <b>stroom</b>. Bij de onderste regel is de stroom het kleinst. Daar gaat dus de minste energie verloren.</p>`,
+<p>Een kabel wordt warm door de <b>stroom</b>. Bij de onderste regel is de stroom het kleinst. Daar gaat dus de minste energie verloren.</p>
+<div data-uh-anim="mg-kabel"></div>`,
     voorkennis: [{ naar: '../energielab/index.html?tab=uitleg&stap=3', tekst: 'Energie en vermogen', waarom: 'Daar leer je wat vermogen is.' }]
   },
   vervolg: [

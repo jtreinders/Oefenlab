@@ -1,5 +1,6 @@
 /* Hulpteksten bij Uitleg van Veren en krachtmeters (gedeeld/uitleghulp.js, regels: LABSTIJL.md §7a). De stappen staan in WALK (vmbo)
    en WALK_VWO in veren-krachtmeters.html. Spaarzaam: alleen bij een echt struikelpunt. De getallen komen niet in Oefenen voor. */
+import './veren-hulpbeelden.js';
 import { maak, zet, INKT, VAK, BLAUW, GRIJS, WIT, f, nl, rij } from '../hulpbeeld.js';
 const ROOD = '#c2410c';
 const veer = r => `<path d="M0 0${Array.from({ length: 9 }, (_, i) => `L${i % 2 ? -11 : 11} ${f(r.l * (i + .5) / 9)}`).join('')}L0 ${f(r.l)}" fill="none" stroke="${INKT}" stroke-width="2.5" stroke-linejoin="round"/>`;
@@ -85,7 +86,8 @@ export const HULP = {
   grafiek: { geen: 'het beeld laat de rechte lijn en de meetpunten zien' },
   'slap-stug': { geen: 'één duidelijke regel, met beide veren in één beeld' },
   krachtmeter: {
-    snap: `<p>Hoeveel newton is één streepje? Doe het in drie stappen. Stel: er staat 20 en 40 op de schaal.</p><ol><li>Verschil tussen die getallen: 40 − 20 = 20 N.</li><li>Tel de vakjes ertussen. Bijvoorbeeld 4.</li><li>Eén vakje is 20 : 4 = 5 N.</li></ol><p>Tel de <b>vakjes</b>, niet de streepjes. Dan zit je er nooit één naast.</p>`,
+    snap: `<p>Hoeveel newton is één streepje? Doe het in drie stappen. Stel: er staat 20 en 40 op de schaal.</p><ol><li>Verschil tussen die getallen: 40 − 20 = 20 N.</li><li>Tel de vakjes ertussen. Bijvoorbeeld 4.</li><li>Eén vakje is 20 : 4 = 5 N.</li></ol><p>Tel de <b>vakjes</b>, niet de streepjes. Dan zit je er nooit één naast.</p>
+<div data-uh-anim="vk-vakjes"></div>`,
     voorkennis: [{ naar: '../meetinstrumenten/index.html', tekst: 'Meetinstrumenten aflezen', waarom: 'Daar oefen je het aflezen van een schaal.' }]
   },
   'kies-meter': KIES,
@@ -98,13 +100,16 @@ export const HULP = {
   },
   'fu-diagram': { geen: 'benoemt de assen; het beeld laat de lijn zien' },
   veerconstante: {
-    snap: `<p>C = 80 N/m betekent: 80 newton <b>per meter</b>. Niemand rekt een veertje een hele meter uit. Je neemt dus een deel, net als bij een prijs per kilo.</p><div class="tabelvak"><table><thead><tr><th>uitrekking</th><th>kracht</th></tr></thead><tbody><tr><td>1 m</td><td>80 N</td></tr><tr><td>0,1 m</td><td>8 N</td></tr><tr><td>0,05 m</td><td>4 N</td></tr></tbody></table></div><p>5 cm is dus 0,05 m. Vul je 5 in, dan vind je 400 N: honderd keer te veel.</p>`
+    snap: `<p>C = 80 N/m betekent: 80 newton <b>per meter</b>. Niemand rekt een veertje een hele meter uit. Je neemt dus een deel, net als bij een prijs per kilo.</p><div class="tabelvak"><table><thead><tr><th>uitrekking</th><th>kracht</th></tr></thead><tbody><tr><td>1 m</td><td>80 N</td></tr><tr><td>0,1 m</td><td>8 N</td></tr><tr><td>0,05 m</td><td>4 N</td></tr></tbody></table></div><p>5 cm is dus 0,05 m. Vul je 5 in, dan vind je 400 N: honderd keer te veel.</p>
+<div data-uh-anim="vk-deel"></div>`
   },
   'c-aflezen': {
-    snap: `<p>Waarom een punt <b>ver</b> van de oorsprong? Je leest nooit precies af. Stel: je zit er steeds 1 N naast.</p><ul><li>Bij 5 N is dat een vijfde deel: 20%.</li><li>Bij 50 N is dat maar 2%.</li></ul><p>Dezelfde afleesfout telt bij een groot getal dus veel minder mee.</p>`
+    snap: `<p>Waarom een punt <b>ver</b> van de oorsprong? Je leest nooit precies af. Stel: je zit er steeds 1 N naast.</p><ul><li>Bij 5 N is dat een vijfde deel: 20%.</li><li>Bij 50 N is dat maar 2%.</li></ul><p>Dezelfde afleesfout telt bij een groot getal dus veel minder mee.</p>
+<div data-uh-anim="vk-fout"></div>`
   },
   'stug-slap': {
-    snap: `<p>Was een stugge veer niet juist <b>minder</b> steil? Dat hangt af van wat er op de assen staat.</p><ul><li>Uitrekking verticaal: de slappe veer is steil, want er komt veel uitrekking bij.</li><li>Kracht verticaal: de stugge veer is steil, want er is veel kracht nodig.</li></ul><p>Kijk dus altijd eerst naar de <b>assen</b>. In een (F,u)-diagram staat F verticaal.</p>`
+    snap: `<p>Was een stugge veer niet juist <b>minder</b> steil? Dat hangt af van wat er op de assen staat.</p><ul><li>Uitrekking verticaal: de slappe veer is steil, want er komt veel uitrekking bij.</li><li>Kracht verticaal: de stugge veer is steil, want er is veel kracht nodig.</li></ul><p>Kijk dus altijd eerst naar de <b>assen</b>. In een (F,u)-diagram staat F verticaal.</p>
+<div data-uh-anim="vk-assen"></div>`
   },
   'n-per-cm': { geen: 'één omrekenregel, met een controle erbij' },
   'stil-hangen': {

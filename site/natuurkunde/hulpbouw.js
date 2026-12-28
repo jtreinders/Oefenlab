@@ -101,3 +101,10 @@ export function film(sleutel, naam, hoog, vast, ...beelden) {
 export const naast = (id, n, x0, dx, y, g) => rij(n, i => { const [soort, r] = g(i); return [id + i, [soort, x0 + i * dx, y, r]]; });
 /** Plek voor een animatie in een hulptekst. */
 export const beeld = naam => `<div data-uh-anim="${naam}"></div>`;
+/** Korte vormen voor een lab: T = tekst, P = pijl, L = lijn, RAND = de gewone zwarte lijn om een vorm. */
+export const T = (x, y, t, r = {}) => ['tekst', x, y, { t, ...r }], P = (x, y, dx, dy, r = {}) => ['pijl', x, y, { dx, dy, ...r }], L = (x, y, dx, dy, r = {}) => ['lijn', x, y, { dx, dy, d: 3, ...r }], RAND = R;
+/** Bolletjes verspreid over een vak met linksboven (x,y). Zelfde id = zelfde plek. */
+export const strooi = (id, n, x, y, b, h, k, r = 5, meer = {}) => rij(n, i => { const q = [...id].reduce((a, c) => a + c.charCodeAt(0), 0); return [id + i, ['bol', x + ((i * 47 + q * 13) % 100) / 100 * b, y + ((i * 31 + 17 + q * 7) % 100) / 100 * h, { r, k, tril: 2, ...meer }]]; });
+/** Strip van twee lagen (bimetaal), linkerkant vast op (0,0): l lang, u = buiging (positief = omlaag), k1 = bovenste laag. */
+export const strip = r => { const a = Math.abs(r.u) < .02 ? .02 : r.u * 1.3, S = r.l / a, d = r.d || 9, pt = (h, q) => `${f((S + q) * Math.sin(h))} ${f(S - (S + q) * Math.cos(h))}`, laag = (q1, q2, k) => `<path d="M${rij2(13, i => pt(a * i / 12, q1)).join('L')}L${rij2(13, i => pt(a * (12 - i) / 12, q2)).join('L')}z" fill="${k}" ${R}/>`; return laag(0, d, r.k1) + laag(-d, 0, r.k2); };
+const rij2 = (n, g) => Array.from({ length: n }, (_, i) => g(i));
