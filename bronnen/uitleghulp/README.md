@@ -15,7 +15,7 @@ Het labsjabloon (`bronnen/lab-sjabloon/`) heeft de knoppen nog niet; dat staat i
 | Chemisch evenwicht | `site/scheikunde/evenwicht/uitleghulp.js` |
 | Zenuwcellen en impulsen | `site/biologie/zenuwcellen/uitleghulp.js` (via `biologie/labschil.js`, optie `hulp`) |
 | Rekenen met complexe getallen | `bronnen/wiskundelab/labs/complexe-getallen/hulp.js` (gebouwd met `bouw.py`); bovenin staat de animatie *De halve draai* |
-| Passé composé of imparfait | `HULP` in `site/frans/grammatica/passe-compose-imparfait.js` |
+| Passé composé of imparfait | `site/frans/grammatica/hulp/passe-compose-imparfait.js` |
 | Taallabs op `gedeeld/taallab.js` (uitrol #2277): Engels, Frans, Duits en de spellinglabs van Nederlands | `hulp/<lab>.js` naast het databestand (`site/<vak>/<map>/`). Zie *Een taallab* hieronder. `controle.mjs` vindt het lab daarna vanzelf |
 | Franse teksten door de eeuwen | `site/frans/teksten-door-de-eeuwen/uitleghulp.js`; de stappen staan in `WALK` in `inhoud.js` |
 | Literaire begrippen (Frans) | `site/frans/literaire-begrippen/uitleghulp.js`; de stappen staan in `WALK` in `inhoud.js` |

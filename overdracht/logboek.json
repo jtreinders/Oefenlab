@@ -14465,5 +14465,25 @@
       "duits/grammatica/index.html",
       "duits/grammatica/hulp/keuzevoorzetsels.js"
     ]
+  },
+  {
+    "id": "hulpknoppen-frans-grammatica",
+    "publicatiedatum": null,
+    "titel": "Frans: hulpknoppen met animaties bij de uitleg",
+    "omschrijving": "Snap je de uitleg van een Frans onderdeel nog niet? Klik op Ik snap het nog niet. Je krijgt een andere uitleg met een animatie. Je ziet bijvoorbeeld hoe à en le samen au worden, of waarom je une pizza zegt voor een hele en de la pizza voor een stuk.",
+    "vak": "frans",
+    "lab": null,
+    "onderdeel": "Uitleg",
+    "url": null,
+    "type": "verbeterd",
+    "prs": [
+      2631
+    ],
+    "status": "concept",
+    "publicatiebewijs": null,
+    "bewijsbestanden": [
+      "frans/grammatica/index.html",
+      "frans/grammatica/hulp/delend-lidwoord.js"
+    ]
   }
 ]

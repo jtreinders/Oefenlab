@@ -1,5 +1,8 @@
 // Lab "Het woordje y". Eigen zinnen (geschreven voor Oefenlab, 2026). Notatie: zie gedeeld/taallab.js.
+import HULP from './hulp/y.js';
+
 export default {
+  hulp: HULP,
   titel: 'Het woordje y',
   regels: {
     plaats: '<b>Y</b> vervangt een <b>plaats</b> met <i lang="fr">à, en, dans, chez</i> of <i lang="fr">sur</i>. Het betekent: er, daar, daarheen.',
@@ -16,9 +19,9 @@ export default {
     stappen: ['Zoek het deel met een voorzetsel: <b>à, en, dans, chez, sur</b>.', 'Is het een plaats of een ding? Vervang het door <b>y</b>.', 'Zet y <b>vóór de persoonsvorm</b>, of vóór het hele werkwoord als dat er is.'],
     letop: ['<i lang="fr">Je</i> wordt <b>j\'</b> en <i lang="fr">ne</i> wordt <b>n\'</b>: <i lang="fr">j\'y vais, je n\'y vais pas</i>.', 'Voor een persoon met à gebruik je <b>lui</b> of <b>leur</b>: <i lang="fr">je parle à Paul → je lui parle</i>. Uitzondering: <i lang="fr">je pense à Paul → je pense à lui</i>.', 'Kom je ergens <b>vandaan</b> (<i lang="fr">de</i>), dan gebruik je <b>en</b>: <i lang="fr">j\'en viens</i>.', '<i lang="fr">Il y a</i> (er is, er zijn) is een vaste uitdrukking.'],
     voorbeelden: [
-      { zin: 'Vous allez au cinéma? Oui, nous [y] allons.', tekst: '<i>Au cinéma</i> is een plaats: <b>y</b>, vóór <i>allons</i>.' },
-      { zin: 'Il habite en Belgique? Non, il [n\'y] habite pas.', tekst: 'Ontkenning: <b>n\'y … pas</b>.' },
-      { zin: 'Tu veux aller à la plage? Oui, je veux [y] aller.', tekst: 'Met een heel werkwoord: <b>y</b> staat vóór <i>aller</i>.' }
+      { id: 'vb-y', zin: 'Vous allez au cinéma? Oui, nous [y] allons.', tekst: '<i>Au cinéma</i> is een plaats: <b>y</b>, vóór <i>allons</i>.' },
+      { id: 'vb-n-y', zin: 'Il habite en Belgique? Non, il [n\'y] habite pas.', tekst: 'Ontkenning: <b>n\'y … pas</b>.' },
+      { id: 'vb-y-2', zin: 'Tu veux aller à la plage? Oui, je veux [y] aller.', tekst: 'Met een heel werkwoord: <b>y</b> staat vóór <i>aller</i>.' }
     ]
   },
   stappen: [

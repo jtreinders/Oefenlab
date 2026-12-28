@@ -1,5 +1,8 @@
 // Lab "Impératif". Eigen zinnen (geschreven voor Oefenlab, 2026). Notatie: zie gedeeld/taallab.js.
+import HULP from './hulp/imperatif.js';
+
 export default {
+  hulp: HULP,
   titel: 'Impératif',
   regels: {
     er: 'Tegen één bekende gebruik je de <b>tu-vorm zonder tu</b>. Bij werkwoorden op <b>-er</b> valt ook de <b>s</b> weg: <i lang="fr">tu regardes → regarde!</i>',
@@ -16,9 +19,9 @@ export default {
     stappen: ['Tegen wie praat je? Kies <b>tu, nous</b> of <b>vous</b>.', 'Neem die vorm van de tegenwoordige tijd en laat het onderwerp weg.', 'Is het de tu-vorm van een werkwoord op <b>-er</b>? Haal dan ook de <b>s</b> weg.'],
     letop: ['Ook <i lang="fr">aller</i> verliest de s: <i lang="fr">tu vas → va!</i> Maar vóór <i>y</i> en <i>en</i> blijft hij staan: <i lang="fr">vas-y!</i>', 'Bij wederkerend wordt <i>te</i> achter het werkwoord <b>toi</b>: <i lang="fr">dépêche-toi!</i>', 'Ontkennend staat alles op de gewone plaats: <i lang="fr">ne <b>te</b> dépêche pas!</i>', '<i lang="fr">Être</i> en <i lang="fr">avoir</i> zijn onregelmatig: <i lang="fr">sois sage! n\'aie pas peur!</i>'],
     voorbeelden: [
-      { zin: '[Écoute] ton frère!', tekst: '<i>Tu écoutes</i> → zonder tu en zonder s: <b>écoute</b>.' },
-      { zin: '[Allons] au cinéma!', tekst: 'De nous-vorm zonder <i>nous</i>: laten we gaan.' },
-      { zin: '[Asseyez-vous], s\'il vous plaît.', tekst: 'Wederkerend: <b>vous</b> komt erachter, met een streepje.' }
+      { id: 'vb-ecoute', zin: '[Écoute] ton frère!', tekst: '<i>Tu écoutes</i> → zonder tu en zonder s: <b>écoute</b>.' },
+      { id: 'vb-allons', zin: '[Allons] au cinéma!', tekst: 'De nous-vorm zonder <i>nous</i>: laten we gaan.' },
+      { id: 'vb-asseyez-vous', zin: '[Asseyez-vous], s\'il vous plaît.', tekst: 'Wederkerend: <b>vous</b> komt erachter, met een streepje.' }
     ]
   },
   stappen: [

@@ -1,5 +1,8 @@
 // Lab "Voorzetsels bij landen en steden". Eigen zinnen (geschreven voor Oefenlab, 2026). Notatie: zie gedeeld/taallab.js.
+import HULP from './hulp/voorzetsels-landen.js';
+
 export default {
+  hulp: HULP,
   titel: 'Voorzetsels bij landen en steden',
   regels: {
     stad: 'Bij een <b>stad</b> gebruik je <b>à</b>: <i lang="fr">à Paris</i>.',
@@ -14,9 +17,9 @@ export default {
     stappen: ['Is het een <b>stad</b>? Dan <b>à</b>.', 'Is het een land in het <b>meervoud</b>? Dan <b>aux</b>.', 'Eindigt het land op een <b>-e</b>? Dan is het meestal vrouwelijk: <b>en</b>. Anders is het meestal mannelijk: <b>au</b>.'],
     letop: ['Er zijn uitzonderingen. Bijvoorbeeld <i lang="fr">le Mexique</i> en <i lang="fr">le Cambodge</i> eindigen op -e, maar zijn mannelijk: <i lang="fr">au Mexique</i>.', 'Begint een mannelijk land met een klinker, dan gebruik je <b>en</b>: <i lang="fr">en Iran, en Irak</i>.', 'Ook werelddelen krijgen <b>en</b>: <i lang="fr">en Afrique, en Europe</i>.', 'Een paar steden hebben een lidwoord in hun naam: <i lang="fr">Le Havre → au Havre, La Haye</i> (Den Haag) <i lang="fr">→ à La Haye</i>.', 'Een paar eilanden hebben geen lidwoord en krijgen <b>à</b>: <i lang="fr">à Cuba, à Malte</i>.'],
     voorbeelden: [
-      { zin: 'J\'habite [à] Lyon.', tekst: 'Lyon is een stad: <b>à</b>.' },
-      { zin: 'Nous allons [en] Italie.', tekst: '<i>L\'Italie</i> is vrouwelijk: <b>en</b>.' },
-      { zin: 'Elle travaille [aux] Pays-Bas.', tekst: '<i>Les Pays-Bas</i> is meervoud: <b>aux</b>.' }
+      { id: 'vb-a', zin: 'J\'habite [à] Lyon.', tekst: 'Lyon is een stad: <b>à</b>.' },
+      { id: 'vb-en', zin: 'Nous allons [en] Italie.', tekst: '<i>L\'Italie</i> is vrouwelijk: <b>en</b>.' },
+      { id: 'vb-aux', zin: 'Elle travaille [aux] Pays-Bas.', tekst: '<i>Les Pays-Bas</i> is meervoud: <b>aux</b>.' }
     ]
   },
   stappen: [
