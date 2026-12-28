@@ -46,7 +46,7 @@ TOETSLAB.add({
 
  /* ---------- punt ---------- */
  {id:'ls15',rtti:'T1',ld:'punt',type:'getal',q:'Puntlassen: I = 8000 A, de weerstand van de platen is 0,0001 Ω en de lastijd 0,2 s. Bereken de warmte met Q = I² · R · t, in J.',a:1280,tol:1,eenheid:'J',fouten:[[0.16,'Je vergat het kwadraat van I.']],uitleg:'Q = 8000² × 0,0001 × 0,2 = 64 000 000 × 0,00002 = 1280 J.'},
- {id:'ls16',rtti:'T2',ld:'punt',type:'mc',q:'Je maakt de stroom bij puntlassen twee keer zo groot. Hoeveel meer warmte ontstaat er?',opts:['vier keer zo veel','twee keer zo veel','evenveel','de helft'],a:0,uitleg:'Q = I² · R · t: twee keer de stroom geeft 2² = 4 keer de warmte.'},
+ {id:'ls16',rtti:'T2',ld:'punt',type:'mc',q:'Je maakt de stroom bij puntlassen twee keer zo groot. Hoeveel keer zo veel warmte ontstaat er?',opts:['vier keer zo veel','twee keer zo veel','evenveel','de helft'],a:0,uitleg:'Q = I² · R · t: twee keer de stroom geeft 2² = 4 keer de warmte.'},
  {id:'ls17',rtti:'T1',ld:'punt',type:'mc',q:'Na het puntlassen laten de platen los als je eraan trekt. Wat was waarschijnlijk de oorzaak?',opts:['te weinig stroom of een te korte tijd: er ontstond bijna geen lasklont','te veel stroom','de elektroden waren van koper','de platen waren te dun'],a:0,uitleg:'Te weinig warmte geeft geen stevige lasklont.'},
 
  /* ---------- veilig ---------- */
