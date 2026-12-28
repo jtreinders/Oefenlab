@@ -5,8 +5,11 @@ import {makeField} from './veld.js';
 import {modules, scenarios} from './inhoud.js';
 import {matchup, opties, shapes, zoneCounts, zoneZin, zoneOf, zoneLayout, rolnamen, drukZetten, drukNiveaus, opstellingsfouten, vastePlekken} from './opstellingen.js';
 import {kaarten, drills, legenda} from './kaarten.js';
+import {HULP, vulAan} from './uitleghulp.js';
 import {vragen, rondes, bordVoor, beoordeel, husselen, correcteZones, correcteSpelers} from './vragen.js';
 
+const {UitlegHulp} = window;
+vulAan(kaarten);
 const STORE = 'tactieklab_';
 const hulpNamen = ['Met hulp', 'Minder hulp', 'Zelfstandig'];
 const tabNames = ['vrij', 'uitleg', 'oefen'];
@@ -613,6 +616,20 @@ function start() {
     measure.insertAdjacentHTML('beforeend', `<p class="tactiek-noot">${legenda}</p>${druk ? drukTekst(druk, stap.bord.druk, !!stap.bord.toonPoint) : ''}${extra.fouten ? foutTekst(extra.fouten) : ''}${extra.zones ? zoneLijst(extra.zones.counts) : ''}`);
   }
 
+  /* Naar een uitlegstap met een vaste ID: vanuit een hulptekst, of als de leerling terugkomt uit een ander lab. */
+  function kiesStap(id) {
+    for (const item of modules) for (const [k, {stappen}] of kaarten[item.id].entries()) {
+      const s = stappen.findIndex(stap => stap.id === id);
+      if (s >= 0) { uitleg[item.id] = {kaart: k, stap: s}; return item; }
+    }
+  }
+  function gaNaarStap(id) {
+    const doel = kiesStap(id);
+    if (!doel) return;
+    if (doel === module) renderExplanation(); else go(doel, 'uitleg');
+    focusHeading(sections.uitleg);
+  }
+
   function renderExplanation(focus) {
     const root = sections.uitleg;
     const state = uitlegState();
@@ -628,6 +645,7 @@ function start() {
       <div class="wdots" role="group" aria-label="Uitlegstappen">${steps.map(({titel}, i) =>
         `<button type="button" data-step="${i}" class="${i === state.stap ? 'on' : i < state.stap ? 'done' : ''}" aria-label="Stap ${i + 1}: ${titel}" ${i === state.stap ? 'aria-current="step"' : ''}></button>`).join('')}</div>
       <div class="wstep" aria-live="polite"><h3>${entry.titel}</h3>${entry.tekst.startsWith('<') ? entry.tekst : `<p>${entry.tekst}</p>`}</div>
+      ${UitlegHulp.html(entry.id, HULP, {titel: entry.titel, laatste: state.stap === steps.length - 1 && state.kaart === lijst.length - 1})}
       <div class="sport-actions">
         <button type="button" class="btn sec" id="stap-terug" ${state.stap === 0 ? 'disabled' : ''}>← Vorige</button>
         <button type="button" class="btn" id="stap-verder" ${state.stap === steps.length - 1 ? 'disabled' : ''}>Volgende →</button>
@@ -658,6 +676,7 @@ function start() {
       change(state.stap + (event.key === 'ArrowRight' ? 1 : -1), '[aria-current=step]');
     };
     $('.sport-naar-beeld', root).onclick = () => { viewer.tabIndex = -1; viewer.focus({preventScroll:true}); viewer.scrollIntoView({block:'start'}); };
+    UitlegHulp.koppel({gaNaar: gaNaarStap});
     const play = $('#alle-stappen', root);
     if (play) play.onclick = () => {
       if (automatic) stopExplanation();
@@ -678,6 +697,13 @@ function start() {
     paintExplanation();
   }
 
+  /* Opent een leerling hulp, dan stopt Speel alles af: anders verdwijnt de hulp bij de volgende stap. */
+  document.addEventListener('click', event => {
+    if (!automatic || !event.target.closest('.uh-knop')) return;
+    stopExplanation();
+    const knop = $('#alle-stappen');
+    if (knop) knop.textContent = 'Speel alles af';
+  });
   document.addEventListener('visibilitychange', () => {
     if (document.hidden && automatic) { stopExplanation(); if (tab === 'uitleg') renderExplanation(); }
   });
@@ -947,6 +973,8 @@ function start() {
   };
   for (const type of ['pointerup', 'pointercancel']) field.view.addEventListener(type, stopDrag);
 
+  const terug = UitlegHulp.hervat(), hervatModule = terug && kiesStap(terug);
+  if (hervatModule) history.replaceState(null, '', `#${hervatModule.id}/uitleg`);
   chooseFromHash();
 }
 
