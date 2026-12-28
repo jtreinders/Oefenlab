@@ -258,13 +258,13 @@ function labDeeltjes(ui){
 }
 
 /* ---------- capillaire werking ---------- */
-let cSt={liq:'water',d:2};
+let cSt={liq:'water',d:2}, capVan=0;
 function labCap(ui){
   ui.innerHTML=`<div><div class="small">Vloeistof</div>${segHTML('cliq',[['water','water'],['kwik','kwik']],cSt.liq)}</div>
    <div class="sliders"><label>Diameter van het buisje: <b id="cd"></b><input type="range" id="cdi" min="0.5" max="5" step="0.1" value="${cSt.d}"></label></div><div class="fb meet" id="cfb" role="status"></div>`;
-  const upd=()=>{ $('#cd').textContent=nl(cSt.d,1)+' mm'; showView(vSVG(capSVG(cSt.d,cSt.liq),cap(cSt.liq==='water'?'Water: veel adhesie met glas → het stijgt.':'Kwik: veel cohesie → het zakt en krijgt een bolle rand.')));
-    $('#cfb').innerHTML=cSt.liq==='water'?`Hoe dunner het buisje, hoe hoger het water stijgt. <span class="small">Adhesie trekt het water langs het glas omhoog, cohesie trekt de rest mee.</span>`:`Kwik trekt zich terug van het glas: hoe dunner het buisje, hoe lager. <span class="small">De cohesie is groter dan de adhesie.</span>`; };
-  wireSeg('cliq',v=>{ cSt.liq=v; upd(); }); $('#cdi').oninput=e=>{ cSt.d=+e.target.value; upd(); }; upd();
+  const upd=()=>{ $('#cd').textContent=nl(cSt.d,1)+' mm'; showView(vSVG(capSVG(cSt.d,cSt.liq,{van:capVan,loep:true}),cap(cSt.liq==='water'?'Water: veel adhesie met glas → het stijgt.':'Kwik: veel cohesie → het zakt en krijgt een bolle rand.')));
+    capVan=capHoogte(cSt.d,cSt.liq); $('#cfb').innerHTML=cSt.liq==='water'?`Hoe dunner het buisje, hoe hoger het water stijgt. <span class="small">Adhesie trekt het water langs het glas omhoog, cohesie trekt de rest mee.</span>`:`Kwik trekt zich terug van het glas: hoe dunner het buisje, hoe lager. <span class="small">De cohesie is groter dan de adhesie.</span>`; };
+  wireSeg('cliq',v=>{ cSt.liq=v; capVan=0; upd(); }); $('#cdi').oninput=e=>{ cSt.d=+e.target.value; upd(); }; upd();
 }
 
 /* ---------- eenheden omrekenen ---------- */

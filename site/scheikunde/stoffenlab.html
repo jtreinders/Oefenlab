@@ -291,6 +291,12 @@ img.stoffoto.groot{width:auto;max-width:100%;max-height:100%;height:auto;aspect-
 @media (max-width:520px){.frow{grid-template-columns:minmax(0,1fr);gap:4px}.frow+.frow{border-top:1px solid var(--line);padding-top:8px}}
 /* telefoon: past een beeld of tabel niet, dan kun je erin schuiven */
 @media (max-width:880px){body.vraag-actief #view{overflow:auto;place-items:safe center}.tblcard{overflow-x:auto}}
+/* capillair buisje: het peil loopt van het oude naar het nieuwe peil, de deeltjes trillen */
+@keyframes cap-klim{from{transform:translateY(var(--cap,0px))}to{transform:none}}
+@keyframes cap-tril{from{transform:translate(-.7px,.5px)}to{transform:translate(.7px,-.5px)}}
+.cap-klim{animation:cap-klim 1.8s ease-out}
+.cap-tril{animation:cap-tril .45s ease-in-out infinite alternate}
+@media (prefers-reduced-motion:reduce){.cap-klim,.cap-tril{animation:none}}
 
 </style>
 <script src="../gedeeld/animatie-bediening.js" data-animatie-anchor=".ol-uitleg-frame"></script>
@@ -1940,17 +1946,32 @@ function brandSVG(s,t=1){ const b=s.brand==='brandbaar', f=b?easeIO(t):0;
     <text x="150" y="208" text-anchor="middle" font-size="14" font-weight="700" fill="var(--ink)">${esc(s.n)}${t>.9?(b?' brandt':' brandt niet'):''}</text></svg>`; }
 function oplosSVG(s,t=1){ const st=s.opl, look=st.startsWith('lost op')?{liquid:'#cfe6f7',clear:true}:st.startsWith('mengt')?{liquid:'#cfe6f7',clear:true}:s.s==='vloeibaar'?{liquid:'#bfe0f5',clear:true,layerTop:s.c}:{liquid:'#d9e8f0',clear:true,sediment:s.c};
   return beakerSVG(t<.5?{liquid:'#bfe0f5',clear:true}:look); }
-/* capillaire buisjes: diameter d (mm), vloeistof water of kwik */
-function capSVG(d,liq='water'){ const k=liq==='water'?1:-.47, h=liq==='water'?Math.min(150,120/d):-Math.min(38,34/d), real=3/d*Math.abs(k), w=Math.max(6,d*9), base=190;
-  const c=liq==='water'?'rgba(80,140,220,.75)':'rgba(170,175,185,.95)';
-  return `<svg viewBox="0 0 260 260" role="img" ${ruimteSpec('capillair',{d,liq})} aria-label="capillair buisje">
+/* capillaire buisjes: diameter d (mm), vloeistof water of kwik.
+   De hoogte is op schaal: 16 px per cm, met h = 3/d cm voor water en -0,47 keer zoveel voor kwik.
+   van = de diameter en vloeistof van daarvoor: dan loopt het peil zichtbaar van het oude naar het nieuwe peil. loep = vergroting van de rand. */
+const capHoogte=(d,liq)=>16*3/d*(liq==='water'?1:-.47);
+function capLoep(liq){ const water=liq==='water', cx=334, cy=112, R=82, glas=272, r=9, c=water?'#5b95dd':'#aab0bb', rand=water?'#2f6fb0':'#6d7480', mol=[];
+  /* de rand: x = afstand tot het glas. Water kruipt langs het glas omhoog, kwik trekt zich terug. */
+  const top=x=>water?cy-2+34*(1-Math.exp(-x/34)):cy+30-34*(1-Math.exp(-x/34));
+  for(let i=0;i<7;i++) for(let j=0;j<8;j++) mol.push([glas+r+2+(water?0:5)+i*21,top(i*21)+j*20]);
+  const [x0,y0]=mol[0],pijl=(x1,y1,x2,y2,k)=>{ const a=Math.atan2(y2-y1,x2-x1); return `<path d="M${x1} ${y1}L${x2-7*Math.cos(a)} ${y2-7*Math.sin(a)}" stroke="${k}" stroke-width="4"/><path d="M${x2} ${y2}L${x2-11*Math.cos(a-.45)} ${y2-11*Math.sin(a-.45)}L${x2-11*Math.cos(a+.45)} ${y2-11*Math.sin(a+.45)}Z" fill="${k}"/>`; };
+  const ad=water?34:15, co=water?20:36;
+  return `<clipPath id="caploep"><circle cx="${cx}" cy="${cy}" r="${R}"/></clipPath><g clip-path="url(#caploep)"><rect x="${cx-R}" y="${cy-R}" width="${2*R}" height="${2*R}" fill="#fff"/><rect x="${cx-R}" y="${cy-R}" width="${glas-cx+R}" height="${2*R}" fill="#dbe7ee"/>
+    ${Array.from({length:9},(_,i)=>`<circle cx="${glas-9}" cy="${cy-R+8+i*20}" r="8" fill="#b7c9d4" stroke="#6b8593"/>`).join('')}
+    <g class="cap-klim" style="--cap:${water?46:-30}px">${mol.map(([x,y],i)=>`<circle class="cap-tril" style="animation-delay:${-(i*37%90)/100}s" cx="${x.toFixed(1)}" cy="${y.toFixed(1)}" r="${r}" fill="${c}" stroke="${i?rand:INK}" stroke-width="${i?1.2:2.4}"/>`).join('')}
+    ${pijl(x0,y0,x0-ad*.72,y0-ad*.72,'#c2410c')}${pijl(x0,y0,x0+co*.8,y0+co*.75,'#1d4fd8')}</g></g>
+    <circle cx="${cx}" cy="${cy}" r="${R}" fill="none" stroke="${INK}" stroke-width="3"/>
+    <text x="${cx}" y="216" text-anchor="middle" font-size="17" font-weight="700" fill="#c2410c">adhesie: glas trekt</text><text x="${cx}" y="238" text-anchor="middle" font-size="17" font-weight="700" fill="#1d4fd8">cohesie: ${water?'water':'kwik'} trekt</text>`; }
+function capSVG(d,liq='water',{van=null,loep=false}={}){ const k=liq==='water'?1:-.47, h=capHoogte(d,liq), real=3/d*Math.abs(k), w=Math.max(6,d*9), base=190, L=130-w/2, R=130+w/2, bol=k*Math.min(12,w*.45);
+  const c=liq==='water'?'rgb(124,169,229)':'rgb(174,179,188)', id='capbuis'+(loep?'l':'');
+  return `<svg viewBox="0 0 ${loep?424:260} 260" role="img" ${ruimteSpec('capillair',{d,liq})} aria-label="${liq==='water'?'water':'kwik'} in een buisje van ${nl(d,1)} millimeter: het ${h>0?'stijgt':'zakt'} ${nl(real,real<1?2:1)} centimeter${loep?'. Vergroot: het glas en de vloeistof trekken aan het buitenste deeltje':''}">
     <rect x="20" y="${base}" width="220" height="56" fill="${c}"/><path d="M18 140 L18 248 L242 248 L242 140" fill="none" stroke="${INK}" stroke-width="3"/>
-    <rect x="${130-w/2}" y="${base-h}" width="${w}" height="${Math.max(0,248-(base-h))}" fill="${c}"/>
-    ${h<0?`<rect x="${130-w/2-1}" y="${base-2}" width="${w+2}" height="${-h+2}" fill="var(--card)"/>`:''}
-    <path d="M${130-w/2} ${base-h} Q130 ${base-h+k*Math.min(12,w*.45)} ${130+w/2} ${base-h}" fill="${h<0?c:'var(--card)'}" stroke="${liq==='water'?'#2f6fb0':'#777'}" stroke-width="1.5"/>
-    <path d="M${130-w/2-2} 20 L${130-w/2-2} 236 M${130+w/2+2} 20 L${130+w/2+2} 236" stroke="${INK}" stroke-width="2.5"/>
-    <line x1="${130+w/2+10}" y1="${base}" x2="${130+w/2+10}" y2="${base-h}" stroke="var(--red)" stroke-width="2"/>
-    <text x="${130+w/2+16}" y="${base-h/2+4}" font-size="13" font-weight="700" fill="var(--red)">${h>0?'stijgt':'zakt'} ${nl(real,real<1?2:1)} cm</text></svg>`; }
+    <clipPath id="${id}"><rect x="${L-1}" y="20" width="${w+2}" height="216"/></clipPath>
+    <g clip-path="url(#${id})"><rect x="${L-1}" y="20" width="${w+2}" height="216" fill="var(--card)"/><g ${van===null?'':`class="cap-klim" style="--cap:${(h-van).toFixed(1)}px"`}><path d="M${L} ${base-h} Q130 ${base-h+bol} ${R} ${base-h} V460 H${L}Z" fill="${c}"/><path d="M${L} ${base-h} Q130 ${base-h+bol} ${R} ${base-h}" fill="none" stroke="${liq==='water'?'#2f6fb0':'#777'}" stroke-width="1.5"/></g></g>
+    <path d="M${L-2} 20 L${L-2} 236 M${R+2} 20 L${R+2} 236" stroke="${INK}" stroke-width="2.5"/>
+    <line x1="${L-16}" y1="${base}" x2="${L-16}" y2="${base-h}" stroke="var(--red)" stroke-width="2"/>
+    <text x="${L-22}" y="${h>0?Math.min(base-28,base-h/2-6):base-28}" text-anchor="end" font-size="17" font-weight="700" fill="var(--red)">${h>0?'stijgt':'zakt'}<tspan x="${L-22}" dy="20">${nl(real,real<1?2:1)} cm</tspan></text>
+    ${loep?`<circle cx="${L}" cy="${base-h}" r="9" fill="none" stroke="${INK}" stroke-width="2"/><path d="M${L+7} ${base-h-6}L262 74" stroke="${INK}" stroke-width="1.5" stroke-dasharray="4 4"/>${capLoep(liq)}`:''}</svg>`; }
 
 /* ============================================================
    DE APPS: één broncode, zes labs (plus links naar Formulelab en Massalab). De build zet window.APP_ID.
@@ -3327,13 +3348,13 @@ function labDeeltjes(ui){
 }
 
 /* ---------- capillaire werking ---------- */
-let cSt={liq:'water',d:2};
+let cSt={liq:'water',d:2}, capVan=0;
 function labCap(ui){
   ui.innerHTML=`<div><div class="small">Vloeistof</div>${segHTML('cliq',[['water','water'],['kwik','kwik']],cSt.liq)}</div>
    <div class="sliders"><label>Diameter van het buisje: <b id="cd"></b><input type="range" id="cdi" min="0.5" max="5" step="0.1" value="${cSt.d}"></label></div><div class="fb meet" id="cfb" role="status"></div>`;
-  const upd=()=>{ $('#cd').textContent=nl(cSt.d,1)+' mm'; showView(vSVG(capSVG(cSt.d,cSt.liq),cap(cSt.liq==='water'?'Water: veel adhesie met glas → het stijgt.':'Kwik: veel cohesie → het zakt en krijgt een bolle rand.')));
-    $('#cfb').innerHTML=cSt.liq==='water'?`Hoe dunner het buisje, hoe hoger het water stijgt. <span class="small">Adhesie trekt het water langs het glas omhoog, cohesie trekt de rest mee.</span>`:`Kwik trekt zich terug van het glas: hoe dunner het buisje, hoe lager. <span class="small">De cohesie is groter dan de adhesie.</span>`; };
-  wireSeg('cliq',v=>{ cSt.liq=v; upd(); }); $('#cdi').oninput=e=>{ cSt.d=+e.target.value; upd(); }; upd();
+  const upd=()=>{ $('#cd').textContent=nl(cSt.d,1)+' mm'; showView(vSVG(capSVG(cSt.d,cSt.liq,{van:capVan,loep:true}),cap(cSt.liq==='water'?'Water: veel adhesie met glas → het stijgt.':'Kwik: veel cohesie → het zakt en krijgt een bolle rand.')));
+    capVan=capHoogte(cSt.d,cSt.liq); $('#cfb').innerHTML=cSt.liq==='water'?`Hoe dunner het buisje, hoe hoger het water stijgt. <span class="small">Adhesie trekt het water langs het glas omhoog, cohesie trekt de rest mee.</span>`:`Kwik trekt zich terug van het glas: hoe dunner het buisje, hoe lager. <span class="small">De cohesie is groter dan de adhesie.</span>`; };
+  wireSeg('cliq',v=>{ cSt.liq=v; capVan=0; upd(); }); $('#cdi').oninput=e=>{ cSt.d=+e.target.value; upd(); }; upd();
 }
 
 /* ---------- eenheden omrekenen ---------- */

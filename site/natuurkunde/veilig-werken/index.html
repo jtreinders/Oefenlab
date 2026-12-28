@@ -76,6 +76,7 @@
     <summary>Voor de docent: inhoud, model en links</summary>
     <p><b>Inhoud.</b> Vijf onderdelen voor de onderbouw: gevaren en handelen (ook ruiken en proeven), zes veiligheidsmiddelen, dertien soorten practicummateriaal, materiaal kiezen met vijf opstellingen en de gasbrander. Gevarensymbolen en de chemiekaart staan bij <a href="../../scheikunde/stoffenlab.html">Stoffen</a>.</p>
     <p><b>Geen veiligheidsinstructie.</b> Het lab oefent herkennen en kiezen. De regels van je school en je eigen uitleg gaan voor. Er staat bewust geen aansteekinstructie voor de brander in. Ook vervangt het geen instructie voor brand of eerste hulp.</p>
+    <p><b>Kijk in de brander.</b> De doorsnede toont gas (oranje) en lucht (blauw) sterk vergroot en vertraagd. De aantallen volgen de twee knoppen, maar zijn niet op schaal.</p>
     <p><b>Model van de brander.</b> Er zijn drie vlamstanden. De luchtschijf staat dicht (geel), half open (blauw) of ver open (ruisend). Een echte vlam verandert geleidelijk. De onderdelen en namen horen bij een Teclubrander; een bunsenbrander ziet er anders uit.</p>
     <p><b>Nakijken.</b> Een ronde heeft 6 vragen; 5 foutloos is beheerst. Na de eerste fout volgt een aanwijzing, na de tweede het antwoord met uitleg. <i>Doe alles voor</i> telt niet als foutloos. Voortgang blijft op het apparaat van de leerling.</p>
     <p><b>Rechtstreeks linken.</b> Zet achter het adres bijvoorbeeld <code>?onderdeel=brander</code> of <code>?onderdeel=materiaal&amp;tab=oefen</code>. Onderdelen: veilig, middelen, materiaal, kiezen, brander. Werkvormen: vrij, uitleg, oefen.</p>
@@ -99,6 +100,7 @@ import {getAfbeelding} from '../../afbeeldingen/bibliotheek.js';
 import {ONDERDELEN,SITUATIES,MIDDELEN,MATERIAAL,OPSTELLINGEN,BRANDERDELEN,VLAMMEN,UITLEG,mat,schud,vlamSoort,maakRonde,klopt,ROUND_LEN,MASTER} from './kern.js';
 import '../../gedeeld/uitleghulp.js';
 import {HULP} from './uitleghulp.js';
+import {maakMenging} from './menging.js';
 
 /* ---------- hulpjes ---------- */
 const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
@@ -111,11 +113,17 @@ const breekbaar=t=>t.replace(/^Reageerbuis(?=.)/,'Reageerbuis\u00AD').replace(/^
 const klein=id=>tekening(materiaal(id),'').replace('role="img" aria-label=""','aria-hidden="true"');
 
 /* ---------- het beeld ---------- één functie voor alle werkvormen */
-let vlam=null,BEELDNR=0,PAUZE=false;
+let vlam=null,BEELDNR=0,PAUZE=false,KIJK=false;
+/* de brander van buiten, of opengewerkt met gas en lucht die zich mengen */
+function zetVlam(b){
+  if(vlam)vlam.stop();
+  const st=$('#stage'),kijk=KIJK&&!b.geheim;st.innerHTML='<div class="vlamvak"></div>';
+  vlam=(kijk?maakMenging:maakBrander)(st.firstChild,{lucht:b.lucht,gas:b.gas,labels:!!b.labels});vlam.kijk=kijk;
+}
 function caption(f,t=''){const c=$('#caption'),h=`<div class="f">${f}</div><div class="hand">${t}</div>`;if(c.innerHTML!==h)c.innerHTML=h;}
 function toon(b,bar=''){
   const st=$('#stage'),nr=++BEELDNR;
-  if(b.k==='brander'&&vlam&&st.querySelector('.vlamvak')){vlam.zet({lucht:b.lucht,gas:b.gas,labels:!!b.labels});}
+  if(b.k==='brander'&&vlam&&st.querySelector('.vlamvak')&&vlam.kijk===(KIJK&&!b.geheim)){vlam.zet({lucht:b.lucht,gas:b.gas,labels:!!b.labels});}
   else{
     if(vlam){vlam.stop();vlam=null;}
     if(b.k==='lokaal')st.innerHTML=lokaal({...b,zoom:b.zoom?PLEKKEN[b.zoom].zoom:null,gekozen:b.nadruk||'',label:b.label||(b.zoom?SITUATIES.find(s=>s.plek===b.zoom).tekst:'')});
@@ -126,11 +134,12 @@ function toon(b,bar=''){
     else if(b.k==='raster')st.innerHTML=`<div class="raster">${b.ids.map(id=>`<figure>${b.namen?klein(id):tekening(materiaal(id),mat(id).herken)}${b.namen?`<figcaption>${mat(id).naam}</figcaption>`:''}</figure>`).join('')}</div>`;
     else if(b.k==='opstelling')st.innerHTML=opstelling(b.id,b.gekozen,b.gekozen.length?`Op tafel: ${b.gekozen.map(x=>mat(x).naam.toLowerCase()).join(', ')}`:'Lege tafel');
     else if(b.k==='nummers')st.innerHTML=branderNummers(b.id);
-    else if(b.k==='brander'){st.innerHTML='<div class="vlamvak"></div>';vlam=maakBrander(st.firstChild,{lucht:b.lucht,gas:b.gas,labels:!!b.labels});}
+    else if(b.k==='brander')zetVlam(b);
   }
   if(b.k==='brander'&&b.geheim)vlam.svg.setAttribute('aria-label',`Gasbrander. Luchtschijf ${b.lucht<.25?'dicht':b.lucht<.7?'half open':'ver open'}. ${b.gas<=.02?'Er is geen vlam':`De vlam is ${vlamSoort(b.lucht,b.gas)==='geel'?'geel':'blauw'}`}.`);
-  const vb=$('#vbar');vb.innerHTML=(b.k==='brander'?'<button type="button" class="chipbtn" id="pauze"></button>':'')+bar;vb.hidden=!vb.innerHTML;
+  const vb=$('#vbar');vb.innerHTML=(b.k==='brander'?'<button type="button" class="chipbtn" id="pauze"></button>'+(b.geheim?'':'<button type="button" class="chipbtn" id="kijkin"></button>'):'')+bar;vb.hidden=!vb.innerHTML;
   const pz=$('#pauze');if(pz){const zet=()=>{pz.textContent=PAUZE?'Verder':'Pauzeren';pz.setAttribute('aria-pressed',String(PAUZE));};zet();pz.onclick=()=>{PAUZE=!PAUZE;klok.zet(PAUZE);zet();};}
+  const ki=$('#kijkin');if(ki){const zet=()=>{ki.textContent='Kijk in de brander';ki.setAttribute('aria-pressed',String(KIJK));};zet();ki.onclick=()=>{KIJK=!KIJK;zetVlam(b);zet();};}
   return st;
 }
 /* kleine klok voor brander.js: zo werkt de pauzeknop zonder extra bediening boven het beeld */

@@ -1,4 +1,4 @@
-/* Animaties onder de hulpknoppen van Water (LABSTIJL.md §7a). De teksten staan in het hulpbestand van dit lab, de bouwstenen in ../hulpbouw.js. */
+/* Animaties onder de hulpknoppen van Water. De teksten staan in het hulpbestand van dit lab, de bouwstenen in ../hulpbouw.js. */
 import { film, rij, klok, strooi, strip, T, P, L, RAND, INKT, VAK, BLAUW, GRIJS, WIT, GEEL, HUID, GROEN, f } from '../hulpbouw.js';
 const IJS = '#dff0ff', ZUIVER = '#c98500';
 const ketel = () => `<path d="M-60 0q-8 -60 30 -66h40q36 6 34 66z" fill="${GRIJS}" ${RAND}/><path d="M42 -34l30 -26l8 8l-32 36z" fill="${GRIJS}" ${RAND}/><path d="M-34 -66q24 -40 48 0" fill="none" stroke="${INKT}" stroke-width="5"/>`;
