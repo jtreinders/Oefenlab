@@ -329,15 +329,15 @@ function mens(x, y, buik, h, kl) {
   bol(x + buik * 0.35, y - h * 0.48, h * 0.15, '#fcd9b6');
 }
 function tekenKrimp() {
-  const b = S.b, g = M.gamma(b), Lpx = Math.min(W * 0.6, 380), x0 = W * 0.12, verb = S.verberg && S.stil, t = S.tijd || 0;
+  const b = S.b, g = M.gamma(b), Lpx = Math.min(W * 0.6, 380), x0 = W * 0.12, verb = S.verberg && S.stil, t = S.tijd || 0, yb = H * (H < 360 ? 0.69 : 0.72);
   const tek = S.mens ? (x, y, L, kl) => mens(x, y, L * 0.5, 110, kl) : (x, y, L, kl) => schip(x, y, L, 48, kl);
   tekst('in rust', x0, H * 0.18, { grootte: 13 }); tek(x0, H * 0.32, Lpx, '#c7d2fe');
   const Lw = S.mens ? Lpx * 0.5 : Lpx; lijn([[x0, H * 0.32 + 40], [x0 + Lw, H * 0.32 + 40]], K.ink, 1.5); tekst(`${fmt(S.L, 3)} ${S.mens ? 'cm' : 'm'}`, x0 + Lw / 2, H * 0.32 + 58, { uitlijn: 'center', grootte: 13 });
   const Lb = verb ? Lpx : Lpx / g, baan = W + Lb + 40, xb = RM ? x0 : (t * 70 + x0 + Lb + 20) % baan - Lb - 20;   // het schip vliegt rustig door en komt links terug
-  tekst(`met ${fmt(b, 2)}·c naar rechts`, x0, H * 0.58, { grootte: 13 }); tek(xb, H * 0.72, Lb, '#fecaca');
-  for (let k = 0; k < 3; k++) lijn([[xb - 14 - k * 10, H * 0.72 - 10 + k * 10], [xb - 4 - k * 10, H * 0.72 - 10 + k * 10]], K.grijs, 1.5);
-  const Lbw = S.mens ? Lb * 0.5 : Lb; lijn([[xb, H * 0.72 + 40], [xb + Lbw, H * 0.72 + 40]], K.ink, 1.5);
-  tekst(verb ? '?' : `${fmt(S.L / g, 3)} ${S.mens ? 'cm' : 'm'}`, xb + Lbw / 2, H * 0.72 + 58, { uitlijn: 'center', grootte: 13, kleur: K.vak });
+  tekst(`met ${fmt(b, 2)}·c naar rechts`, x0, H * 0.58, { grootte: 13 }); tek(xb, yb, Lb, '#fecaca');
+  for (let k = 0; k < 3; k++) lijn([[xb - 14 - k * 10, yb - 10 + k * 10], [xb - 4 - k * 10, yb - 10 + k * 10]], K.grijs, 1.5);
+  const Lbw = S.mens ? Lb * 0.5 : Lb; lijn([[xb, yb + 40], [xb + Lbw, yb + 40]], K.ink, 1.5);
+  tekst(verb ? '?' : `${fmt(S.L / g, 3)} ${S.mens ? 'cm' : 'm'}`, xb + Lbw / 2, yb + 58, { uitlijn: 'center', grootte: 13, kleur: K.vak });
   if (!verb) tekst(`γ = ${fmt(g, 4)} · korter in de bewegingsrichting, even hoog`, W / 2, H - 14, { uitlijn: 'center', grootte: 13, kleur: K.vak });
 }
 /* ---------- muonen ---------- */
@@ -725,14 +725,14 @@ function renderUitleg() {
     <div class="actions"><button type="button" class="btn sec" id="wvor" ${WI === 0 ? 'disabled' : ''}>← Vorige</button><button type="button" class="btn" id="wvol" ${WI === rk.stappen.length - 1 ? 'disabled' : ''}>Volgende →</button><button type="button" class="btn sec" id="wspeel">${SPEELT === 'reeks' ? '■ Stop' : '▶ Speel deze reeks af'}</button></div>
     <div class="actions"><button type="button" class="btn ${SPEELT === 'alles' ? 'sec' : ''}" id="walles">${SPEELT === 'alles' ? '■ Stop met afspelen' : '▶ Speel de hele uitleg af'}</button>${SPEELT === 'alles' ? `<span class="small" aria-live="polite">Onderwerp ${WR + 1} van ${REEKSEN.length} · stap ${WI + 1} van ${rk.stappen.length}. Pauzeren kan onder het beeld.</span>` : `<span class="small">Alle ${REEKSEN.length} onderwerpen achter elkaar, met het beeld.</span>`}</div>${legUitBlok('Leg uit: wat zie je in het beeld?', REEKS_LU[WR], 'lu-uitleg-' + WR)}</section>
     <section class="card uitleg"><h2>Formules</h2>
-      <table class="formules"><thead><tr><th>Formule</th><th>Betekenis</th></tr></thead><tbody>
+      <div style="overflow-x:auto" tabindex="0" role="region" aria-label="Formules"><table class="formules"><thead><tr><th>Formule</th><th>Betekenis</th></tr></thead><tbody>
         <tr><td>x' = x − u·t, t' = t</td><td>galileitransformatie (klassiek)</td></tr>
         <tr><td>γ = 1/√(1 − v²/c²)</td><td>gammafactor</td></tr>
         <tr><td>Δt' = γ·Δt</td><td>tijdrek: een bewegende klok loopt langzamer</td></tr>
         <tr><td>L' = L/γ</td><td>lengtekrimp: een bewegend voorwerp is korter</td></tr>
         <tr><td>x' = γ(x − v·t), t' = γ(t − v·x/c²)</td><td>lorentztransformatie</td></tr>
         <tr><td>m' = γ·m, E<sub>k</sub> = (γ − 1)·m·c²</td><td>relativistische massa en energie</td></tr>
-        <tr><td>γ ≈ 1 + v²/(2c²)</td><td>benadering bij kleine snelheden</td></tr></tbody></table></section>
+        <tr><td>γ ≈ 1 + v²/(2c²)</td><td>benadering bij kleine snelheden</td></tr></tbody></table></div></section>
     <section class="card"><h2>Zo pak je een opgave aan</h2><ol>
       <li>Wie is de waarnemer, en wat beweegt ten opzichte van wie?</li>
       <li>Bereken γ. Ligt v dicht bij c? Dan is γ groot.</li>

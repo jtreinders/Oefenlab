@@ -14490,6 +14490,25 @@
     ]
   },
   {
+    "id": "gascilinder-ventiel",
+    "publicatiedatum": null,
+    "titel": "Gas door een ventiel laten stromen",
+    "omschrijving": "Bij Gassen en druk zie je het gas nu door een ventiel naar binnen en naar buiten gaan. De drukmeter loopt mee en de thermometer meet echt in het gas.",
+    "vak": "natuurkunde",
+    "lab": null,
+    "onderdeel": "Hulpknoppen in de uitleg",
+    "url": null,
+    "type": "verbeterd",
+    "prs": [
+      2660
+    ],
+    "status": "concept",
+    "publicatiebewijs": null,
+    "bewijsbestanden": [
+      "natuurkunde/gaslab.html"
+    ]
+  },
+  {
     "id": "natuurkunde-drie-oefentoetsen",
     "publicatiedatum": null,
     "titel": "Drie nieuwe oefentoetsen bij natuurkunde",
