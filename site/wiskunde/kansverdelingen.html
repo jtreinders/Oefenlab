@@ -542,7 +542,7 @@ const HULP={
   'eerlijk':{
     snap:`<p>Stel dat iemand <b>alle loten</b> koopt. Wat krijgt die persoon dan terug?</p><div data-uh-anim="vd-pot"></div><p>Een spel met kansen is alleen eerlijk als al het geld weer terugkomt bij de spelers.</p>`},
   'spreiding':{
-    snap:`<p>Je wilt weten hoe ver de waarden meestal van het gemiddelde liggen. Daarom maak je van elke afwijking een <b>vierkant</b>.</p><div data-uh-anim="vd-vierkant"></div>`,
+    snap:`<p>Je wilt weten hoe ver de waarden meestal van het gemiddelde liggen. Daarom maak je van elke afwijking een <b>vierkant</b>.</p><div data-uh-anim="vd-vierkant"></div><p>Bij een kansverdeling neem je het gemiddelde met de kansen: elk vierkant keer zijn kans.</p>`,
     meer:`<p>Er is een kortere formule voor de variantie: E(X²) − μ². Je neemt dus eerst het gemiddelde van de <b>kwadraten</b>. Daarna trek je het kwadraat van het gemiddelde eraf.</p><p>Bij de kapper: 0 × 0,4 + 1 × 0,3 + 4 × 0,2 + 9 × 0,1 = 2. Min 1² geeft weer variantie 1.</p>`},
   'optellen':{
     snap:`<p>Een zware appel wordt vaak goedgemaakt door een lichte. De spreiding van de som groeit daarom <b>langzamer</b> dan je denkt.</p><div data-uh-anim="vd-haaks"></div><p>Bij vier gelijke appels wordt σ dus twee keer zo groot, en niet vier keer.</p>`,
@@ -571,7 +571,7 @@ const HULP={
     snap:`<p>Knip de tijd in kleine stukjes. In elk stukje gebeurt er <b>één</b> ding, of niets.</p><div data-uh-anim="vd-uur"></div><p>Let op de periode. Is het gemiddelde per uur gegeven, en gaat de vraag over twee uur? Verdubbel dan λ.</p>`,
     meer:`<p>Neem in de binomiale formule p = λ : n en maak n heel groot. Dan nadert (1 − λ : n)ⁿ naar <b>e<sup>−λ</sup></b>. Dat is de factor vooraan bij Poisson.</p><p>Bij Poisson zijn het gemiddelde en de variantie even groot. Is in je gegevens de variantie veel groter, dan komen de gebeurtenissen waarschijnlijk in groepjes.</p>`},
   'wachten':{
-    snap:`<p>Bij elke poging valt <b>hetzelfde deel</b> af. Daarom worden de staven steeds met dezelfde factor kleiner.</p><div data-uh-anim="vd-over"></div>`,
+    snap:`<p>Bij elke poging valt <b>hetzelfde deel</b> af. Daarom worden de staven steeds met dezelfde factor kleiner.</p><div data-uh-anim="vd-over"></div><p>Raak bij poging 4 betekent dus: eerst drie keer mis, en dan raak.</p>`,
     meer:`<p>Wachten heeft hier <b>geen geheugen</b>. Heb je al 10 keer misgegooid, dan is de kans bij de volgende worp nog steeds even groot.</p><p>Bij de exponentiële verdeling geldt dat ook in echte tijd: P(T > s + t, als je weet dat T > s) = P(T > t). Een gloeilamp die slijt, voldoet daar dus niet aan.</p>`},
   'hypergeometrisch':{
     snap:`<p>Pak een rode bal uit een vaas met 4 rode en 6 witte. Daarna zijn er nog maar 3 rode van de 9. De kans is <b>veranderd</b>.</p><p>Neem nu een stad met 400.000 fietsers en 600.000 anderen. Eén persoon eruit halen merk je niet. Daar mag je dus binomiaal rekenen.</p>`,
