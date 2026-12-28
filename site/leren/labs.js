@@ -549,6 +549,8 @@ window.LEREN_LABS = [
     banken: [{ bank: 'symmetrie-en-verplaatsen', ld: ['spiegel', 'as', 'schuif', 'draai', 'draaisym', 'punt', 'welke', 'vlak'] }] },
   { id: 'tellen-en-kansregels', titel: "Tellen en kansregels", vak: 'wiskunde', bestand: '../wiskunde/tellen-en-kansregels.html',
     banken: [{ bank: 'tellen-en-kansregels', ld: ['soort', 'perm', 'comb', 'pascal', 'binomium', 'kans', 'som', 'voorwaarde', 'onafh', 'omkeren', 'voortbrengend'] }] },
+  { id: 'kansverdelingen', titel: "Kansverdelingen", vak: 'wiskunde', bestand: '../wiskunde/kansverdelingen.html',
+    banken: [{ bank: 'kansverdelingen', ld: ['ev', 'spel', 'sd', 'wortel', 'binomiaal', 'cumulatief', 'musigma', 'vuist', 'normaal', 'grens', 'benader', 'hoger'] }] },
   { id: 'construeren', titel: 'Meetkundig construeren', vak: 'wiskunde', bestand: '../wiskunde/construeren/', oefen: 'hash',
     banken: [{ bank: 'construeren', ld: ['afstand', 'middelloodlijn', 'bissectrice', 'zwaartehoogte', 'plaatsen'] }] },
 

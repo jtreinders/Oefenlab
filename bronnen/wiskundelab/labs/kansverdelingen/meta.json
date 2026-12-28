@@ -1,0 +1,9 @@
+{
+ "titel": "Kansverdelingen",
+ "paginatitel": "Kansverdelingen – binomiaal en normaal",
+ "ondertitel": "hoe toeval zich verdeelt",
+ "beschrijving": "Bereken verwachtingswaarde en standaardafwijking, en reken met de binomiale en de normale verdeling. Ook Poisson en wachttijden.",
+ "beeldnaam": "De kansverdeling",
+ "delen": ["kans", "verdeling"],
+ "scripts": ["uitlegbeeld.js"]
+}

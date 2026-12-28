@@ -15944,5 +15944,25 @@
       "wiskunde/ruimtelab.html",
       "wiskunde/oppervlaktelab.html"
     ]
+  },
+  {
+    "id": "kansverdelingen-nieuw",
+    "publicatiedatum": null,
+    "titel": "Nieuw: Kansverdelingen",
+    "omschrijving": "Nieuw bij wiskunde: Kansverdelingen. Reken met verwachtingswaarde en standaardafwijking, schuif aan de binomiale en de normale verdeling en zie hoe de klokvorm ontstaat. Met oefentoets.",
+    "vak": "wiskunde",
+    "lab": "wiskunde/kansverdelingen.html",
+    "onderdeel": null,
+    "url": null,
+    "type": "nieuw",
+    "prs": [
+      2725
+    ],
+    "status": "concept",
+    "publicatiebewijs": null,
+    "bewijsbestanden": [
+      "wiskunde/kansverdelingen.html",
+      "onderdelen.js"
+    ]
   }
 ]
