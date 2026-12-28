@@ -1,5 +1,8 @@
 // Lab "Woordvolgorde". Eigen zinnen (geschreven voor Oefenlab, 2026). Notatie: zie gedeeld/taallab.js.
+import HULP from './hulp/woordvolgorde.js';
+
 export default {
+  hulp: HULP,
   titel: 'Woordvolgorde: werkwoord op plaats twee',
   regels: {
     v2: 'In een hoofdzin staat het werkwoord altijd op de <b>tweede plaats</b>. Begint de zin met tijd of plaats, dan komt het onderwerp <b>achter</b> het werkwoord.',
@@ -11,9 +14,9 @@ export default {
     stappen: ['Wat staat er vooraan: het onderwerp, of iets anders (tijd, plaats)?', 'Zet de persoonsvorm op zinsdeelplaats 2. Het eerste zinsdeel mag uit meerdere woorden bestaan.', 'Staat er iets anders vooraan? Dan komt het onderwerp direct na het werkwoord.', 'Bijzin met weil, dass of wenn: werkwoord achteraan.'],
     letop: ['Vóór <i lang="de">weil, dass</i> en <i lang="de">wenn</i> staat een komma.', 'Net als in het Nederlands: <i>Vandaag <b>ga</b> ik</i> = <i lang="de">Heute <b>gehe</b> ich</i>.', '<i lang="de">Weil</i> = omdat, <i lang="de">dass</i> = dat, <i lang="de">wenn</i> = als.'],
     voorbeelden: [
-      { zin: 'Heute [gehe] ich ins Kino.', tekst: '<i>Heute</i> staat vooraan. Het werkwoord <b>gehe</b> staat op plaats twee, daarna het onderwerp <i>ich</i>.' },
-      { zin: 'Am Montag [spielen] wir Fußball.', tekst: '<i>Am Montag</i> is samen plaats één. Dan de persoonsvorm <b>spielen</b>.<br><b>1</b> <span lang="de">Am frühen Morgen</span> · <b>2</b> <span lang="de"><b>gehe</b></span> · <span lang="de">ich zum Bahnhof.</span><br>Drie woorden vormen samen zinsdeel 1. In een bijzin met <i>weil</i> gaat de persoonsvorm juist achteraan.' },
-      { zin: 'Ich bleibe zu Hause, weil ich krank [bin].', tekst: 'Bijzin met <i>weil</i>: het werkwoord <b>bin</b> staat achteraan.' }
+      { id: 'vb-gehe', zin: 'Heute [gehe] ich ins Kino.', tekst: '<i>Heute</i> staat vooraan. Het werkwoord <b>gehe</b> staat op plaats twee, daarna het onderwerp <i>ich</i>.' },
+      { id: 'vb-spielen', zin: 'Am Montag [spielen] wir Fußball.', tekst: '<i>Am Montag</i> is samen plaats één. Dan de persoonsvorm <b>spielen</b>.<br><b>1</b> <span lang="de">Am frühen Morgen</span> · <b>2</b> <span lang="de"><b>gehe</b></span> · <span lang="de">ich zum Bahnhof.</span><br>Drie woorden vormen samen zinsdeel 1. In een bijzin met <i>weil</i> gaat de persoonsvorm juist achteraan.' },
+      { id: 'vb-bin', zin: 'Ich bleibe zu Hause, weil ich krank [bin].', tekst: 'Bijzin met <i>weil</i>: het werkwoord <b>bin</b> staat achteraan.' }
     ]
   },
   stappen: [

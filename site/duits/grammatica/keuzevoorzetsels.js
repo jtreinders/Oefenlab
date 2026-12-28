@@ -6,7 +6,10 @@ const metOpties = ([z, context]) => `${z}|${O[z.match(/\((m|v|o)\)/)[1]]}${conte
 const metContext = ([z, context]) => context ? `${z}||${context} Typ het lidwoord.` : z;
 const parkBeeld = doel => `<svg viewBox="0 0 124 44" width="124" height="44" style="display:block;max-width:100%;margin-top:4px" role="img" aria-label="${doel ? 'Pijl van buiten door de ingang het park in.' : 'Pijl geheel binnen het park.'}"><rect x="26" y="4" width="94" height="36" rx="4" fill="#eff5dc"/><path d="M26 16V4H120V40H26V28" fill="none" stroke="#58713b" stroke-width="2"/><g fill="#a2b876"><circle cx="98" cy="12" r="4"/><circle cx="110" cy="32" r="4"/><circle cx="39" cy="32" r="4"/></g><path d="${doel ? 'M4 22H60M51 15L60 22L51 29' : 'M53 22H91M82 15L91 22L82 29'}" fill="none" stroke="#22394b" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg>`;
 const parkVraag = 'De kinderen zijn al in het park en rennen daar rond. Gebruik het voorzetsel in met het juiste lidwoord (samengetrokken als dat kan).';
+import HULP from './hulp/keuzevoorzetsels.js';
+
 export default {
+  hulp: HULP,
   titel: 'Keuzevoorzetsels: wo of wohin?',
   regels: {
     wo: 'Het voorzetsel geeft de <b>plaats</b> aan waar iets is of gebeurt (<i lang="de">Wo?</i>). Ook bij beweging op die plaats kies je de <b>Dativ</b>: <b>dem, der, dem</b>.',
@@ -23,11 +26,11 @@ export default {
     stappen: ['Kijk wat het voorzetsel in de zin betekent, niet alleen naar het werkwoord.', 'Geeft het de plek aan waar iets is of beweegt? <b>Wo?</b> → Dativ. De kinderen rennen al in het park: <i lang="de">im Park</i>.', 'Geeft het aan waar iets naartoe gaat? <b>Wohin?</b> → Akkusativ. De kinderen rennen het park in: <i lang="de">in den Park</i>.', 'Kies daarna het lidwoord dat bij de naamval en het geslacht van het naamwoord past.'],
     letop: ['<i lang="de">liegen – legen, stehen – stellen, sitzen – setzen</i>: het eerste geeft aan waar iets is, het tweede vaak waar je iets neerzet.', 'Werkwoorden als <i lang="de">laufen, gehen</i> en <i lang="de">springen</i> kunnen met beide naamvallen: rennen of springen op dezelfde plek is niet hetzelfde als ergens naartoe gaan.', 'Vaak trekken voorzetsel en lidwoord samen: <i lang="de">in dem → im, in das → ins, an dem → am</i>.', 'Deze les gaat over letterlijke plaats en richting. Bron: <a href="https://grammis.ids-mannheim.de/progr@mm/6858">Leibniz-Institut für Deutsche Sprache, grammis: Wechselpräpositionen</a>.'],
     voorbeelden: [
-      { zin: 'Das Buch liegt [auf] dem Tisch.', tekst: 'Het boek ligt er al: <i>Wo?</i> Dus Dativ: <b>dem</b>.' },
-      { zin: 'Ich lege das Buch [auf] den Tisch.', tekst: 'De tafel is de bestemming van het boek: <i>Wohin?</i> Dus Akkusativ: <b>den</b>.' },
-      { zin: 'Die Katze sitzt [unter] dem Stuhl.', tekst: 'De kat zit daar: <i>Wo?</i> Dus Dativ: <b>dem</b>.' },
-      { zin: 'Die Kinder laufen [im] Park.', tekst: 'De kinderen bewegen, maar ze zijn al in het park. <i>Wo?</i> Dus Dativ: <b>im</b> (= in dem). Vergelijk <i lang="de">in den Park</i>: dan rennen ze het park in.' },
-      { zin: 'Das Kind läuft [in] die Küche.', tekst: 'Het kind rent vanuit een andere kamer naar de keuken. De keuken is de bestemming: <i>Wohin?</i> Dus Akkusativ: <b>die</b>.' }
+      { id: 'vb-auf', zin: 'Das Buch liegt [auf] dem Tisch.', tekst: 'Het boek ligt er al: <i>Wo?</i> Dus Dativ: <b>dem</b>.' },
+      { id: 'vb-auf-2', zin: 'Ich lege das Buch [auf] den Tisch.', tekst: 'De tafel is de bestemming van het boek: <i>Wohin?</i> Dus Akkusativ: <b>den</b>.' },
+      { id: 'vb-unter', zin: 'Die Katze sitzt [unter] dem Stuhl.', tekst: 'De kat zit daar: <i>Wo?</i> Dus Dativ: <b>dem</b>.' },
+      { id: 'vb-im', zin: 'Die Kinder laufen [im] Park.', tekst: 'De kinderen bewegen, maar ze zijn al in het park. <i>Wo?</i> Dus Dativ: <b>im</b> (= in dem). Vergelijk <i lang="de">in den Park</i>: dan rennen ze het park in.' },
+      { id: 'vb-in', zin: 'Das Kind läuft [in] die Küche.', tekst: 'Het kind rent vanuit een andere kamer naar de keuken. De keuken is de bestemming: <i>Wohin?</i> Dus Akkusativ: <b>die</b>.' }
     ]
   },
   stappen: [
