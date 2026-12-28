@@ -1,10 +1,13 @@
 import { gauss, putGolf } from './model.js';
 import { toonSpectrum } from './onbepaaldheid-model.js';
 import { orbitaalGolf } from './orbitaalmodel.js';
+import { deBroglie, H_EV } from './deeltjesmodel.js';
 import { assen, bijMaat, canvas, kleuren, curve, lijn, tekenvlak, tekst } from './beeld.js';
 
 const labels = {
   spleten: 'Histogram. De drie positiegebieden tellen 80, 20 en 10 detecties.',
+  fotoelektrisch: 'Energie van de snelste elektronen tegen de frequentie. De lijn van metaal A begint bij 0,6 en die van metaal B bij 1,1 keer tien tot de vijftiende hertz.',
+  materiegolf: 'Golflengte tegen versnelspanning. Bij 1000 volt is de golflengte 38,8 picometer, bij 4000 volt 19,4 picometer.',
   onbepaaldheid: 'Twee toonspectra rond 440 Hz. Geluid A, de volle lijn, heeft een brede piek. Geluid B, de streeplijn, heeft een smalle piek.',
   golfpakket: 'Twee golflijnen. Bij de verticale streep is het reële deel nul en het imaginaire deel positief.',
   tunneling: 'Staafdiagram op één tijdstip. Links 60%, in de barrière 25% en rechts 15%.',
@@ -23,6 +26,8 @@ export function oefenbeeld(onderdeel) {
     if (!vlak) return;
     ({
       spleten: () => balken(vlak, [80, 20, 10], ['−4 t/m −2', '−2 t/m 0', '0 t/m 2'], 'Detecties', 'Positiegebied (mm)', 80),
+      fotoelektrisch: () => metalen(vlak),
+      materiegolf: () => golflengtes(vlak),
       onbepaaldheid: () => spectra(vlak),
       golfpakket: () => vrijPakket(vlak),
       tunneling: () => balken(vlak, [60, 25, 15], ['Links', 'Barrière', 'Rechts'], 'Kans (%)', 'Gebied', 100),
@@ -48,6 +53,19 @@ function balken(vlak, data, labels, yNaam, xNaam, yMax) {
     g.ctx.fillRect(x, g.y(hoog), w, g.b - g.y(hoog));
     tekst(g.ctx, labels[i], x + w / 2, g.b + 11, 'center');
   });
+}
+
+function metalen(vlak) {
+  const g = assen(vlak, { xMin: 0, xMax: 2, yMax: 6, yStappen: 3, xNaam: 'Frequentie (10¹⁵ Hz)', yNaam: 'Snelste elektron (eV)' });
+  for (const [naam, f0, kleur] of [['A', .6, kleuren.blauw], ['B', 1.1, kleuren.oranje]]) {
+    lijn(g.ctx, g.x(f0), g.y(0), g.x(2), g.y((2 - f0) * H_EV), kleur, 2.5);
+    tekst(g.ctx, naam, g.x(f0 + .42) - 9, g.y(.42 * H_EV) - 9, 'right');
+  }
+}
+
+function golflengtes(vlak) {
+  const g = assen(vlak, { xMin: 1000, xMax: 5000, yMax: 40, yStappen: 4, xNaam: 'Versnelspanning (V)', yNaam: 'λ (pm)' });
+  curve(g, Array.from({ length: 81 }, (_, i) => 1000 * deBroglie(1000 + 50 * i)), 1000, 50, kleuren.oranje);
 }
 
 function spectra(vlak) {

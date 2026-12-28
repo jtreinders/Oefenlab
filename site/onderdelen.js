@@ -573,7 +573,7 @@ window.ONDERDELEN = [
     vak: "natuurkunde", onderwerp: "quantum",
     titel: "Quantummechanica", schooltype: "vwo", bouw: "bovenbouw",
     soort: "Lab",
-    tekst: "Bouw een interferentiepatroon op uit losse detecties. Onderzoek ook tunneling en orbitalen.", zoektekst: "Bouw een interferentiepatroon op uit losse detecties. Onderzoek ook onbepaaldheid (Heisenberg), golfpakketten, tunneling, de potentiaalput, orbitalen en quantumgetallen.",
+    tekst: "Bouw een interferentiepatroon op uit losse detecties. Onderzoek ook tunneling en orbitalen.", zoektekst: "Bouw een interferentiepatroon op uit losse detecties. Onderzoek ook het foto-elektrisch effect (foton, uittree-energie, remspanning), de golflengte van De Broglie en elektronendiffractie, onbepaaldheid (Heisenberg), golfpakketten, tunneling, de potentiaalput, orbitalen en quantumgetallen.",
     bestand: "natuurkunde/quantummechanicalab.html",
     plaatje: "img/quantummechanicalab.jpg"
   },

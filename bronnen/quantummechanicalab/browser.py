@@ -21,7 +21,7 @@ SCRIPTS = {
 } | {"/hoger-onderwijs/orbitallab/kern.js", "/hoger-onderwijs/orbitallab/orbitaal.js", "/terug.js"}
 WERKER = {LAB + "barriere-worker.js", LAB + "barriere.js"}
 JAVASCRIPT_MIME = {"application/javascript", "text/javascript"}
-MODULES = ("spleten", "onbepaaldheid", "golfpakket", "tunneling", "put", "orbitalen", "quantumgetallen")
+MODULES = ("spleten", "fotoelektrisch", "materiegolf", "onbepaaldheid", "golfpakket", "tunneling", "put", "orbitalen", "quantumgetallen")
 
 
 def overloop(page, breedte):
