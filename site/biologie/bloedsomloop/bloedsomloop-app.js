@@ -20,15 +20,16 @@ function ondZichtbaar(o) { return pastLijst(o.niv); }
 
 /* ================= niveau ================= */
 var urlKeuze = new URLSearchParams(location.search);
-var niv = urlKeuze.get('niveau') || lees('niveau', 'tl');
-if (!NIVNAAM[niv]) niv = 'tl';
+var Niveau = window.Niveau, NIVEAUS = Object.keys(NIVNAAM).map(function (id) { return {id: id, naam: NIVNAAM[id]}; });
+NIVEAUS[3].extra = 'hoe je bloed gassen vervoert, de bouw van hart en vaten, lymfeknopen en de namen van de afweercellen';
+var niv = Niveau.start(NIVEAUS, lees('niveau', 'tl'));
 var opNiveau = [];
 function zetNiveau(n, stil) {
-  niv = n; bewaar('niveau', n);
+  niv = n; bewaar('niveau', n); Niveau.regel(NIVEAUS, n, $('header'));
   $$('#niveau button').forEach(function (b) { b.setAttribute('aria-pressed', b.dataset.niv === n ? 'true' : 'false'); });
   if (!stil) opNiveau.forEach(function (f) { f(); });
 }
-$$('#niveau button').forEach(function (b) { b.addEventListener('click', function () { zetNiveau(b.dataset.niv); }); });
+$$('#niveau button').forEach(function (b) { b.addEventListener('click', function () { Niveau.bewaar(NIVEAUS, b.dataset.niv); zetNiveau(b.dataset.niv); }); });
 zetNiveau(niv, true);
 
 /* ================= tabbladen ================= */

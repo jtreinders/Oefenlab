@@ -188,7 +188,7 @@ Eén lab per onderwerp. Splits alleen als minder dan de helft van de uitleg gede
 - **Eén keer kiezen:** de site onthoudt het niveau (`oefenlab_niveau`). Volgorde bij openen: `?niveau=` in de link, de keuze op de site, de laatste keuze in dit lab, het laagste niveau.
 - **Tegel:** `schooltype` in `onderdelen.js` is precies wat het lab aanbiedt. `tools/controleer.py` controleert dit voor labs met `#niv`.
 - **Voortgang en links blijven werken.** Bij samenvoegen houdt een niveau de oude id's in `ook`. Bij splitsen blijft de oude pagina bestaan en sturen oude links met `?niveau=` door.
-- **Code:** `gedeeld/niveau.js`. Labs met `gedeeld/stappenlab.js` hoeven alleen `extra` in te vullen bij `NIVEAUS` in `kern.js`.
+- **Code:** `gedeeld/niveau.js`. *Moeilijkheid* bij Oefenen zet je met `Niveau.moeilijkheid(TAB === 'oefen')`, niveaus op een eigen pagina met `Niveau.paginas(…)`. Labs met `gedeeld/stappenlab.js` hoeven alleen `extra` in te vullen bij `NIVEAUS` in `kern.js`; met `pagina` erbij wordt de niveauknop een link naar een eigen pagina (voorbeeld: `natuurkunde/elektrische-velden/`).
 
 ## 5. Oefenen
 

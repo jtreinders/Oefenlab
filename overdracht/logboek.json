@@ -16107,6 +16107,47 @@
     ]
   },
   {
+    "id": "osmose-elektrische-velden-eigen-pagina",
+    "publicatiedatum": null,
+    "titel": "Osmose en Elektrische velden: een eigen pagina per niveau",
+    "omschrijving": "Havo/vwo heeft bij Osmose nu een eigen pagina, en vwo bovenbouw bij Elektrische velden. Je ziet zo alleen de uitleg en proeven die bij jou passen.",
+    "vak": "biologie",
+    "lab": "biologie/osmose/osmoselab.html",
+    "onderdeel": null,
+    "url": null,
+    "type": "verbeterd",
+    "prs": [
+      2724
+    ],
+    "status": "concept",
+    "publicatiebewijs": null,
+    "bewijsbestanden": [
+      "biologie/osmose/havo-vwo.html",
+      "natuurkunde/elektrische-velden/vwo.html",
+      "natuurkunde/elektrische-velden/lab.js"
+    ]
+  },
+  {
+    "id": "niveaukeuze-geschiedenis-kernfysica-bloedsomloop",
+    "publicatiedatum": null,
+    "titel": "Je niveau wordt nu in meer labs onthouden",
+    "omschrijving": "Onder meer bij Radioactief verval, Hart en bloedsomloop, Rekenen met formules en de geschiedenislabs kies je je niveau nog maar één keer. Je ziet ook wat er op een hoger niveau bij komt.",
+    "vak": "natuurkunde",
+    "lab": "natuurkunde/radioactief-verval/index.html",
+    "onderdeel": null,
+    "url": null,
+    "type": "verbeterd",
+    "prs": [
+      2724
+    ],
+    "status": "concept",
+    "publicatiebewijs": null,
+    "bewijsbestanden": [
+      "natuurkunde/radioactief-verval/app.js",
+      "geschiedenis/lab.js"
+    ]
+  },
+  {
     "id": "getaltheorie-nieuw",
     "publicatiedatum": null,
     "titel": "Nieuw: Getaltheorie",
