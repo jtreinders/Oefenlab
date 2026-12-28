@@ -1,0 +1,8 @@
+.vtab{width:100%}.vtab th,.vtab td{text-align:left}.vtab th{text-transform:none;letter-spacing:0;font-size:1rem}
+.bewijs{padding-left:1.3em}.bewijs li{margin:.35em 0}
+.m-streep{stroke:var(--ink);stroke-width:3;stroke-linecap:round}
+.m-fel{stroke:var(--green);stroke-width:6;stroke-linecap:round;fill:none}
+.m-fel2{stroke:#b45309;stroke-width:6;stroke-linecap:round;fill:none}
+.m-pt3{fill:var(--green);stroke:#fff;stroke-width:2}
+.m-vlak3{fill:var(--green);fill-opacity:.14;stroke:none}
+.m-cirkelk{fill:var(--green);fill-opacity:.07;stroke:var(--green);stroke-width:3.5}

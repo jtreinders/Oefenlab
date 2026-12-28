@@ -1,0 +1,9 @@
+{
+ "titel": "Cirkels en bewijzen",
+ "paginatitel": "Cirkels en bewijzen – omtrekshoek en congruentie",
+ "ondertitel": "van hoeken naar een bewijs",
+ "beschrijving": "Reken met hoeken in een cirkel, beslis of driehoeken congruent zijn en bouw zelf een bewijs op, stap voor stap.",
+ "beeldnaam": "De tekening",
+ "delen": ["meetvlak"],
+ "scripts": ["uitlegbeeld.js"]
+}
