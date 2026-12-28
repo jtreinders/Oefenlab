@@ -121,12 +121,12 @@ const VENN={2:{vb:[460,340],c:[[175,175,108],[285,175,108]],l:[[84,72],[376,72]]
 const stukNaam=(i,n)=>{const L=['A','B','C'].slice(0,n),inn=L.filter((_,j)=>(i>>(n-1-j))&1),uit=L.filter(l=>!inn.includes(l));return !inn.length?`buiten ${uit.join(n===2?' en ':', ').replace(/, (?=[^,]*$)/,' en ')}`:!uit.length?`in ${inn.join(', ').replace(/, (?=[^,]*$)/,' en ')}`:`wel in ${inn.join(' en ')}, niet in ${uit.join(' en ')}`;};
 function venn(n,aan,{inhoud={},klik=false,alt}={}){
   const G=VENN[n],[B,H]=G.vb,L=['A','B','C'].slice(0,n);
-  let o=`<defs><pattern id="lb-str" width="10" height="10" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><rect width="10" height="10" fill="#c9d6f7"/><line x1="0" y1="0" x2="0" y2="10" stroke="${VAKK}" stroke-width="3" opacity=".55"/></pattern>${G.c.map(([x,y,r],j)=>`<clipPath id="lb-in${j}"><circle cx="${x}" cy="${y}" r="${r}"/></clipPath><mask id="lb-uit${j}"><rect width="${B}" height="${H}" fill="#fff"/><circle cx="${x}" cy="${y}" r="${r}" fill="#000"/></mask>`).join('')}</defs>`;
+  let o=`<defs><pattern id="lb${n}-str" width="10" height="10" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><rect width="10" height="10" fill="#c9d6f7"/><line x1="0" y1="0" x2="0" y2="10" stroke="${VAKK}" stroke-width="3" opacity=".55"/></pattern>${G.c.map(([x,y,r],j)=>`<clipPath id="lb${n}-in${j}"><circle cx="${x}" cy="${y}" r="${r}"/></clipPath><mask id="lb${n}-uit${j}"><rect width="${B}" height="${H}" fill="#fff"/><circle cx="${x}" cy="${y}" r="${r}" fill="#000"/></mask>`).join('')}</defs>`;
   o+=`<rect x="8" y="8" width="${B-16}" height="${H-16}" rx="12" fill="#fff"/>`;
-  const vul=i=>{let g=`<rect x="8" y="8" width="${B-16}" height="${H-16}" rx="12" fill="url(#lb-str)"/>`;L.forEach((_,j)=>{const inn=(i>>(n-1-j))&1;g=`<g ${inn?`clip-path="url(#lb-in${j})"`:`mask="url(#lb-uit${j})"`}>${g}</g>`;});return g;};
+  const vul=i=>{let g=`<rect x="8" y="8" width="${B-16}" height="${H-16}" rx="12" fill="url(#lb${n}-str)"/>`;L.forEach((_,j)=>{const inn=(i>>(n-1-j))&1;g=`<g ${inn?`clip-path="url(#lb${n}-in${j})"`:`mask="url(#lb${n}-uit${j})"`}>${g}</g>`;});return g;};
   for(let i=0;i<2**n;i++)if(aan>>i&1)o+=vul(i);
   o+=`<rect x="8" y="8" width="${B-16}" height="${H-16}" rx="12" fill="none" stroke="${INKT}" stroke-width="2"/>`+G.c.map(([x,y,r])=>`<circle cx="${x}" cy="${y}" r="${r}" fill="none" stroke="${INKT}" stroke-width="3"/>`).join('')+G.l.map(([x,y],j)=>tx(x,y,L[j],{m:26,k:VAKK})).join('');
-  for(let i=0;i<2**n;i++){const [x,y]=G.p[i],t=inhoud[i],b=t?Math.max(20,String(t).length*5.4+10):20;
+  for(let i=0;i<2**n;i++){const t=inhoud[i],b=t?Math.max(20,String(t).length*5.4+10):20,x=Math.max(G.p[i][0],b+16),y=G.p[i][1];
     const lab=t?`<rect x="${r1(x-b)}" y="${y-17}" width="${r1(2*b)}" height="34" rx="17" fill="#fff" class="v-ring" stroke="${klik?'#6b7a90':'none'}" stroke-width="1.5"/>`+tx(x,y+6,t,{m:17}):klik?`<circle cx="${x}" cy="${y}" r="16" fill="#fff" class="v-ring" stroke="#6b7a90" stroke-width="1.5"/>`:'';
     if(klik)o+=`<g class="v-geb" role="button" tabindex="0" data-stuk="${i}" aria-pressed="${!!(aan>>i&1)}" aria-label="Stuk ${stukNaam(i,n)}${t?`: ${t}`:''}">${lab}</g>`;else o+=lab;}
   const lijst=[...Array(2**n).keys()].filter(i=>aan>>i&1).map(i=>stukNaam(i,n));
@@ -149,25 +149,32 @@ function lijnBeeld(a,b,rijen){
     alt.push(`${naam}: ${stukken.map(([u,v,du,dv])=>`${u==null?'van links':nl(u)+(du?' (doet mee)':' (doet niet mee)')} tot ${v==null?'heel ver rechts':nl(v)+(dv?' (doet mee)':' (doet niet mee)')}`).join(' en ')}`);});
   return {svg:o,vb:`0 0 460 ${50+rijen.length*110}`,alt:`Getallenlijn. ${alt.join('. ')}`};
 }
-/* Dominostenen: gevallen = lijst nummers die omliggen. */
+/* Dominostenen: gevallen = lijst nummers die omliggen. Een vallende steen leunt tegen de volgende die nog staat. */
 function domino(van,tot,om,kop){
   const n=tot-van+1,b=Math.min(44,410/n),x0=(460-n*b)/2+b/2;let o=tx(230,44,kop,{m:19,k:VAKK})+strp(16,200,444,200,{d:3});
-  for(let i=0;i<n;i++){const w=van+i,x=x0+i*b,ligt=om.includes(w);o+=`<g transform="rotate(${ligt?62:0} ${r1(x+5)} 200)">${vak(x-5,130,10,70,{k:ligt?ORANJE:'#fff',ro:3,d:2})}</g>`+tx(x,226,w,{m:16})+(ligt?tx(x,248,'✓',{m:16,k:BRUIN}):'');}
+  for(let i=0;i<n;i++){const w=van+i,x=x0+i*b,ligt=om.includes(w),h=!ligt?0:om.includes(w+1)?62:29;o+=`<g transform="rotate(${h} ${r1(x+5)} 200)">${vak(x-5,130,10,70,{k:ligt?ORANJE:'#fff',ro:3,d:2})}</g>`+tx(x,226,w,{m:16})+(ligt?tx(x,248,'✓',{m:16,k:BRUIN}):'');}
   return {svg:o,vb:'0 0 460 270',alt:`Dominostenen ${van} tot en met ${tot}. Omgevallen: ${om.length?om.join(', '):'geen'}.`};
+}
+/* Sprongen: vakjes met nummers; bewezen vakjes gekleurd, met bogen ertussen. */
+function sprongen(van,tot,om,kop){
+  const n=tot-van+1,b=420/n,X=i=>20+(i-van+.5)*b;let o=tx(230,40,kop,{m:19,k:VAKK});
+  om.slice(1).forEach((w,j)=>o+=`<path d="M${r1(X(om[j]))} 126Q${r1((X(om[j])+X(w))/2)} 62 ${r1(X(w)-3)} 122" fill="none" stroke="${BRUIN}" stroke-width="3"/><path d="M${r1(X(w)-13)} 114L${r1(X(w)-2)} 125L${r1(X(w)+1)} 110" fill="none" stroke="${BRUIN}" stroke-width="3" stroke-linejoin="round"/>`);
+  for(let w=van;w<=tot;w++){const a=om.includes(w);o+=vak(X(w)-b/2+3,130,b-6,46,{k:a?ORANJE:'#fff',d:2})+tx(X(w),160,w,{m:19})+tx(X(w),202,a?'✓':'?',{m:17,k:a?BRUIN:'#5b6b82'});}
+  return {svg:o,vb:'0 0 460 240',alt:`Getallen ${van} tot en met ${tot}. Bewezen: ${om.length?om.join(', '):'nog niets aangegeven'}.`};
 }
 /* Hotel met tien kamers in beeld; gast(kamer) = tekst of null (leeg). */
 function hotel(kop,gast,{nr=k=>k}={}){
   let o=tx(230,34,kop,{m:19,k:VAKK}),alt=[];
-  for(let i=0;i<10;i++){const x=20+(i%5)*84,y=52+Math.floor(i/5)*122,g=gast(i+1);o+=vak(x,y,76,104,{k:g?LICHT:'#fff',ro:4,d:2,s:g?'':'6 5'})+tx(x+38,y+92,nr(i+1),{m:17})+strp(x,y+72,x+76,y+72,{d:1.5})+
-    (g?`<circle cx="${x+38}" cy="${y+17}" r="8" fill="${ORANJE}" stroke="${INKT}" stroke-width="1.5"/><path d="M${x+24} ${y+42}q0 -14 14 -14t14 14z" fill="${ORANJE}" stroke="${INKT}" stroke-width="1.5"/>`+tx(x+38,y+62,g,{m:16}):tx(x+38,y+44,'vrij',{m:16,w:400}));alt.push(`kamer ${i+1}: ${g||'vrij'}`);}
-  return {svg:o+tx(436,240,'…',{m:26}),vb:'0 0 460 300',alt:`${kop}. ${alt.join(', ')}, enzovoort.`};
+  for(let i=0;i<10;i++){const x=20+(i%5)*80,y=52+Math.floor(i/5)*122,g=gast(i+1);o+=vak(x,y,72,104,{k:g?LICHT:'#fff',ro:4,d:2,s:g?'':'6 5'})+tx(x+36,y+92,nr(i+1),{m:17})+strp(x,y+72,x+72,y+72,{d:1.5})+
+    (g?`<circle cx="${x+36}" cy="${y+17}" r="8" fill="${ORANJE}" stroke="${INKT}" stroke-width="1.5"/><path d="M${x+22} ${y+42}q0 -14 14 -14t14 14z" fill="${ORANJE}" stroke="${INKT}" stroke-width="1.5"/>`+tx(x+36,y+62,g,{m:16}):tx(x+36,y+44,'vrij',{m:16,w:400}));alt.push(`kamer ${i+1}: ${g||'vrij'}`);}
+  return {svg:o+tx(434,240,'…',{m:26}),vb:'0 0 460 300',alt:`${kop}. ${alt.join(', ')}, enzovoort.`};
 }
 /* Rooster met breuken teller/noemer; diagonalen genummerd. merk = [teller, noemer], tot = laatste diagonaal die gekleurd is. */
 function breukRooster(merk,tot,{pad=false}={}){
-  const m=6,b=62,x0=66,y0=62;let o=tx(x0+m*b/2,24,'teller →',{m:16,k:VAKK})+tx(6,46,'noemer ↓',{m:16,k:VAKK,a:'start'});
-  for(let n=1;n<=m;n++){o+=tx(x0+(n-.5)*b,50,n,{m:16,w:400})+tx(44,y0+(n-.5)*b+6,n,{m:16,w:400});for(let t=1;t<=m;t++){const x=x0+(t-1)*b,y=y0+(n-1)*b,d=t+n-1,ik=merk&&merk[0]===t&&merk[1]===n;o+=vak(x+3,y+3,b-6,b-6,{k:ik?ORANJE:d<=tot?'#c9d6f7':'#fff',ro:8,d:ik?3:1.5})+tx(x+b/2,y+b/2+6,`${t}/${n}`,{m:18});}}
+  const m=6,b=62,x0=66,y0=62;let lab='',o=tx(x0+m*b/2,24,'teller →',{m:16,k:VAKK})+tx(6,46,'noemer ↓',{m:16,k:VAKK,a:'start'});
+  for(let n=1;n<=m;n++){o+=tx(x0+(n-.5)*b,50,n,{m:16,w:400})+tx(44,y0+(n-.5)*b+6,n,{m:16,w:400});for(let t=1;t<=m;t++){const x=x0+(t-1)*b,y=y0+(n-1)*b,d=t+n-1,ik=merk&&merk[0]===t&&merk[1]===n;o+=vak(x+3,y+3,b-6,b-6,{k:ik?ORANJE:d<=tot?'#c9d6f7':'#fff',ro:8,d:ik?3:1.5});lab+=tx(x+b/2,y+b/2+6,`${t}/${n}`,{m:18}).replace('<text','<text stroke="#fff" stroke-width="5" stroke-linejoin="round" paint-order="stroke"');}}
   if(pad)for(let d=2;d<=Math.min(tot,m);d++){const [xa,ya]=[x0+.18*b,y0+(d-.18)*b],[xb,yb]=[x0+(d-.18)*b,y0+.18*b];o+=strp(xa,ya,xb,yb,{k:BRUIN,d:2.5,s:'5 5'});}
-  return {svg:o,vb:'0 0 460 450',alt:`Rooster met breuken, teller en noemer van 1 tot en met ${m}.${merk?` Aangewezen: ${merk[0]}/${merk[1]}.`:''}${tot?` Gekleurd zijn de eerste ${tot} diagonalen.`:''}`};
+  return {svg:o+lab,vb:'0 0 460 450',alt:`Rooster met breuken, teller en noemer van 1 tot en met ${m}.${merk?` Aangewezen: ${merk[0]}/${merk[1]}.`:''}${tot?` Gekleurd zijn de eerste ${tot} diagonalen.`:''}`};
 }
 /* De lijst van Cantor: rijen met cijfers, de diagonaal omlijnd, onderaan het nieuwe getal. */
 function cantorBeeld(C,nieuw,{diag=true}={}){
@@ -552,10 +559,10 @@ function vVanaf(){
 }
 function vSprong(){
   const b=rnd(1,4),s=rnd(2,3),n=9,om=[];for(let i=b;i<b+n;i+=s)om.push(i);const nog=[...Array(n).keys()].map(i=>b+i).find(x=>!om.includes(x)),m=rnd(4,9),N=b+m*s;
-  return {tag:'hoe ver kom je?',ask:`Basisstap: P(${b}) is waar. Inductiestap: is P(k) waar, dan is P(k + ${s}) ook waar (voor elke k ≥ ${b}).`,big:'Voor welke n is P(n) nu bewezen?',cap:['Dominostenen',`P(n) is een bewering over het getal n. Elke steen gooit de steen ${s} plekken verder om.`],scene:fa=>domino(b,b+n-1,fa>0?om:[],fa>0?'Omgevallen = bewezen':'Welke stenen vallen om?'),
+  return {tag:'hoe ver kom je?',ask:`Basisstap: P(${b}) is waar. Inductiestap: is P(k) waar, dan is P(k + ${s}) ook waar (voor elke k ≥ ${b}).`,big:'Voor welke n is P(n) nu bewezen?',cap:['Van geval naar geval',`P(n) is een bewering over het getal n. Met de inductiestap spring je steeds ${s} plekken verder.`],scene:fa=>sprongen(b,b+n-1,fa>0?om:[],fa>0?'✓ = bewezen':'Welke gevallen zijn bewezen?'),
     steps:[KZ('Kies de goede rij',`Begin bij ${b} en doe steeds een stap van ${s}.`,`${b}, ${b+s}, ${b+2*s}, ${b+3*s}, …`,[[`${b}, ${b+1}, ${b+2}, ${b+3}, …`,`De stap gaat van k naar k + ${s}. De getallen daartussen sla je over.`],[`${s}, ${2*s}, ${3*s}, ${4*s}, …`,`Je begint bij de basisstap: ${b}.`],[`alleen ${b}`,'De inductiestap mag je steeds opnieuw gebruiken.']].filter(x=>x[0]!==`${b}, ${b+s}, ${b+2*s}, ${b+3*s}, …`)),
       GT(`Hoe vaak gebruik je de inductiestap om bij P(${N}) te komen?`,`Van ${b} naar ${N}, met stappen van ${s}.`,[{l:'aantal keer',a:m}],`(${N} − ${b}) : ${s} = ${m}`,`Hoeveel stappen van ${s} passen er tussen ${b} en ${N}?`,{tussen:true,diag:[[N-b,`Elke stap is ${s} groot. Deel nog door ${s}.`],[m+1,'Je telt de basisstap mee. Tel alleen de sprongen.']].filter((d,i,A)=>d[0]!==m&&A.findIndex(e=>e[0]===d[0])===i)}),
-      KZ('Hoe maak je het bewijs af voor elke n vanaf de basisstap?',`P(${nog}) is nog niet bewezen.`,s===2?`Bewijs ook P(${b+1}).`:`Bewijs ook P(${b+1}) en P(${b+2}).`,[[`Bewijs ook P(${b+s}).`,`Die volgt al uit P(${b}).`],['Er hoeft niets bij.',`P(${nog}) is niet bewezen.`],...(s===3?[[`Bewijs ook P(${b+1}).`,`Dan mis je nog P(${b+2}).`]]:[])],{uit:`Met ${s} basisgevallen op een rij bereik je alle stenen.`})],res:`bewezen: ${b}, ${b+s}, ${b+2*s}, …`};
+      KZ('Hoe maak je het bewijs af voor elke n vanaf de basisstap?',`P(${nog}) is nog niet bewezen.`,s===2?`Bewijs ook P(${b+1}).`:`Bewijs ook P(${b+1}) en P(${b+2}).`,[[`Bewijs ook P(${b+s}).`,`Die volgt al uit P(${b}).`],['Er hoeft niets bij.',`P(${nog}) is niet bewezen.`],...(s===3?[[`Bewijs ook P(${b+1}).`,`Dan mis je nog P(${b+2}).`]]:[])],{uit:`Met ${s} basisgevallen op een rij bereik je elk geval.`})],res:`bewezen: ${b}, ${b+s}, ${b+2*s}, …`};
 }
 const m6=stapel([vSom,vDeelbaar,vVolgorde,vValseSom,vVanaf,vSprong,vSom]);
 
@@ -563,7 +570,7 @@ const m6=stapel([vSom,vDeelbaar,vVolgorde,vValseSom,vVanaf,vSprong,vSom]);
 function vHotel(){
   if(rnd(0,1)){
     const k=rnd(1,6),g=rnd(3,60);
-    return {tag:'Hilberts hotel',ask:'Het hotel heeft kamers 1, 2, 3, … Alle kamers zijn bezet.',big:`Er komt een groepje van ${k} nieuwe ${k===1?'gast':'gasten'}. Hoe krijgt iedereen een eigen kamer?`,cap:['Hotel met oneindig veel kamers','De portier roept één regel om. Die geldt voor alle gasten tegelijk.'],scene:fa=>hotel(fa>0?`De eerste ${k===1?'kamer is':`${k} kamers zijn`} vrij`:'Alle kamers zijn bezet',i=>fa>0?(i>k?`g${i-k}`:null):`g${i}`),
+    return {tag:'Hilberts hotel',ask:'Het hotel heeft kamers 1, 2, 3, … Alle kamers zijn bezet.',big:`${k===1?'Er komt 1 nieuwe gast':`Er komen ${k} nieuwe gasten`}. Hoe krijgt iedereen een eigen kamer?`,cap:['Hotel met oneindig veel kamers','De portier roept één regel om. Die geldt voor alle gasten tegelijk.'],scene:fa=>hotel(fa>0?`De eerste ${k===1?'kamer is':`${k} kamers zijn`} vrij`:'Alle kamers zijn bezet',i=>fa>0?(i>k?`g${i-k}`:null):`g${i}`),
       steps:[KZ('Wat roep je om?',`Er ${k===1?'moet één kamer':`moeten ${k} kamers`} vooraan vrijkomen.`,`Gast in kamer n: ga naar kamer n + ${k}.`,[['Nieuwe gasten: neem de laatste kamers.','Er is geen laatste kamer.'],[`Gast in kamer n: ga naar kamer n − ${k}.`,k===1?'Dan heeft de gast uit kamer 1 geen kamer meer. Schuif de andere kant op.':`Dan hebben de gasten uit kamer 1 tot en met ${k} geen kamer meer. Schuif de andere kant op.`],['Het hotel is vol, dus het kan niet.','Bij oneindig veel kamers kan iedereen opschuiven. Niemand valt eraf.']]),
         GT(`Naar welke kamer gaat de gast uit kamer ${g}?`,`Vul n = ${g} in.`,[{l:'kamer',a:g+k}],`${g} + ${k} = ${g+k}`,`Tel ${k} op bij het kamernummer.`,{diag:[[g*k,`Tel ${k} erbij op, niet keer ${k}.`]].filter(d=>d[0]!==g+k)}),
         KZ('Wat zegt dit over oneindig?','Er zijn gasten bij gekomen, maar het aantal kamers is gelijk.',`De verzamelingen ℕ en {${k+1}, ${k+2}, ${k+3}, …} zijn even groot.`,[['Oneindig plus iets is een groter soort oneindig.','Elke gast past precies op één kamer. De aantallen zijn dus even groot.'],['Er waren eigenlijk nog kamers vrij.','Alle kamers waren bezet. De ruimte komt door het opschuiven.']],{tussen:true,uit:'Je kunt ze één op één koppelen: n hoort bij n + '+k+'.'})],res:`kamer ${g} wordt ${g+k}`};

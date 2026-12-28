@@ -2,8 +2,8 @@
    Sleutel = de vaste stap-ID uit WALKS in lab.js. `geen` = waarom een stap geen knop heeft. De knoppen komen uit gedeeld/uitleghulp.js,
    de tekenhulp uit site/wiskunde/uitlegbeeld.js ("scripts" in meta.json). Getest in bronnen/tests/logica-bewijzen.test.mjs */
 const LOGANIM=(()=>{
-  const {maak,zet,T,L,V,R,C,lijnpad,pijl,mens,rij,klem,glad,BRUIN,VAK,INKT}=globalThis.WisBeeld;
-  const uit={},GRIJS='#8a94a6',mix=(a,b,u)=>a+(b-a)*u,vink=(x,y,o=1)=>T(x,y,'✓',{m:22,k:VAK,o}),kruis=(x,y,o=1)=>T(x,y,'✗',{m:22,k:BRUIN,o});
+  const {maak,zet,T,L,V,R,C,lijnpad,pijl,mens,rij,klem,BRUIN,VAK,INKT}=globalThis.WisBeeld;
+  const uit={},GRIJS='#8a94a6',mix=(a,b,u)=>a+(b-a)*u;
 
   /* Een belofte: als je je kamer opruimt, krijg je ijs. r = rommel, y = ijs, w = welk geval. */
   const ijsje=(x,y,o)=>o>.02?`<g opacity="${o.toFixed(2)}">`+V([[x-16,y],[x+16,y],[x,y+48]],{k:2})+C(x,y-10,19,{k:3})+'</g>':'';
@@ -109,7 +109,7 @@ const LOGANIM=(()=>{
     ['Het bewijs laat zien dat a even is. Je kunt a in twee gelijke helften delen.',{a:1}],
     ['Het laat ook zien dat b even is. Ook b kun je halveren.',{b:1}],
     ['Dan is er een kleinere breuk met dezelfde waarde. Dat botst met de afspraak.',{w:1}]],
-  teken:(s,i)=>{const b=(y,l,o,n,k,w)=>{const g=8*o;return R(40,y,l/2,40,{k})+R(40+l/2+g,y,l/2,40,{k,o:1-.75*(w||0)})+(o<.5?L(40+l/2,y+2,40+l/2,y+38,{k:'#fff',d:1,o:0}):'')+T(22,y+27,n,{m:20})+(o>.6?T(40+l/4,y+26,`½${n}`,{m:16})+(w>.5?'':T(40+g+l*.75,y+26,`½${n}`,{m:16})):'');};
+  teken:(s,i)=>{const b=(y,l,o,n,k,w)=>{const g=8*o;return (o<.02?R(40,y,l,40,{k}):R(40,y,l/2,40,{k})+R(40+l/2+g,y,l/2,40,{k,o:1-.75*(w||0)}))+T(22,y+27,n,{m:20})+(o>.6?T(40+l/4,y+26,`½${n}`,{m:16})+(w>.5?'':T(40+g+l*.75,y+26,`½${n}`,{m:16})):'');};
     return b(40,240,s.a,'a',1,s.w)+L(14,100,310,100,{d:4})+b(120,170,s.b,'b',2,s.w)+T(180,198,i===3?'a/b = ½a / ½b':i===0?'a/b':i===1?'a is even':'a en b zijn even',{m:18,k:i===3?BRUIN:VAK});}}));
 
   /* 31 = 2 · 3 · 5 + 1 blokjes: in rijen van 2, 3 en 5 blijft er steeds 1 over. */
@@ -123,19 +123,20 @@ const LOGANIM=(()=>{
   teken:(s,i)=>{const a=Math.min(2,Math.floor(s.m+1e-6)),b=Math.min(2,a+1),u=s.m-a;return rij(RE.N,j=>{const p=plekR(RE.lijst[a],j),q=plekR(RE.lijst[b],j);return R(mix(p[0],q[0],u),mix(p[1],q[1],u),13,13,{k:j===RE.N-1?2:1,d:1.5});})+T(328,142,'1 over',{m:14,k:BRUIN})+T(170,206,i===3?'31 ontbrak in de lijst':`31 = ${RE.lijst[i]} · ${(RE.N-1)/RE.lijst[i]} + 1`,{m:18,k:VAK});}}));
 
   /* Dominostenen. v = hoeveel stenen er gevallen zijn. */
-  const steen=(x,u,k)=>V(WisBeeld.draai([[x-5,160],[x+5,160],[x+5,96],[x-5,96]],[x+5,160],-62*glad(u)),{k});
-  const stenen=(v,n=9,k0=0)=>rij(n,j=>steen(34+j*36,klem(v-j),klem(v-j)>.5?2:'#fff'));
+  /* Een steen valt eerst tegen de volgende aan (24 graden) en zakt verder als die ook valt. */
+  const steen=(x,u,w,k)=>V(WisBeeld.draai([[x-5,160],[x+5,160],[x+5,96],[x-5,96]],[x+5,160],-24*u-38*w),{k});
+  const stenen=v=>rij(9,j=>steen(28+j*36,klem(v-j),klem(v-j-1),klem(v-j)>.5?2:'#fff'));
   zet('lb-stenen',maak({naam:'Een rij dominostenen: de eerste valt en elke steen gooit de volgende om',hoog:206,scenes:[
     ['Een lange rij dominostenen. Ze staan dicht bij elkaar.',{v:0}],
     ['Duw steen 1 om. Dat is de basisstap.',{v:1}],
     ['Elke steen gooit de volgende om. Dat is de inductiestap: van k naar k + 1.',{v:5}],
-    ['Zo komt elke steen aan de beurt, ook steen 100. Je hoeft ze niet één voor één te duwen.',{v:9}]],
-  teken:(s,i)=>L(6,161,354,161,{d:3})+stenen(s.v)+rij(9,j=>T(34+j*36,184,j+1,{m:14}))+(i===1?pijl(4,84,24,84)+T(60,72,'basisstap',{m:15,k:BRUIN}):i===2?T(190,72,'k → k + 1',{m:17,k:BRUIN}):'')}));
+    ['Zo komt elke steen aan de beurt, ook steen 100. Je hoeft ze niet één voor één te duwen.',{v:10}]],
+  teken:(s,i)=>L(6,161,354,161,{d:3})+stenen(s.v)+rij(9,j=>T(28+j*36,184,j+1,{m:14}))+(i===1?pijl(2,84,20,84)+T(64,76,'basisstap',{m:15,k:BRUIN}):i===2?T(190,72,'k → k + 1',{m:17,k:BRUIN}):'')}));
   zet('lb-geenduw',maak({naam:'Een rij dominostenen waarvan niemand de eerste omduwt',hoog:200,scenes:[
     ['De stenen staan goed. Als er één valt, valt de volgende ook. De inductiestap klopt.',{v:0,h:0}],
     ['Maar niemand duwt de eerste steen om. De basisstap mist.',{h:1}],
     ['Dus er valt geen enkele steen. Zonder basisstap is er niets bewezen.',{h:0,o:1}]],
-  teken:(s,i)=>L(6,161,354,161,{d:3})+stenen(0)+rij(9,j=>T(34+j*36,184,j+1,{m:14}))+(s.h>.02?T(24,82,'?',{m:26,k:BRUIN,o:s.h}):'')+(i===2?T(180,70,'alles blijft staan',{m:17,k:BRUIN,o:s.o}):'')}));
+  teken:(s,i)=>L(6,161,354,161,{d:3})+stenen(0)+rij(9,j=>T(28+j*36,184,j+1,{m:14}))+(s.h>.02?T(28,82,'?',{m:26,k:BRUIN,o:s.h}):'')+(i===2?T(180,70,'alles blijft staan',{m:17,k:BRUIN,o:s.o}):'')}));
 
   /* De trap: 1 + 2 + 3 + 4 is een halve rechthoek van 4 bij 5. Een rij erbij geeft de volgende. */
   const TR=uit.trap={k:4,som:n=>n*(n+1)/2};
@@ -162,19 +163,18 @@ const LOGANIM=(()=>{
     return o+T(118,212,i===0?'6 · 6 = 36':'6 · 5',{m:17,k:VAK})+(i>0?T(268,212,i===1?'6 los':'5',{m:17,k:BRUIN})+(i===3?T(200,212,'+',{m:18}):''):'');}}));
 
   /* Hotel: iedereen één kamer verder; daarna de bus. */
-  const kamers=n=>rij(n,j=>R(14+j*56,60,50,84,{k:j%2?'#fff':'#fff',d:2})+T(39+j*56,136,j+1,{m:16,k:VAK}));
-  const gast=(x,y,t,k,o=1)=>x<340?mens(x,y,k,o)+T(x,y-44,t,{m:14,o}):'';
+  const kamers=n=>rij(n,j=>R(10+j*54,60,48,84,{k:'#fff',d:2})+T(34+j*54,136,j+1,{m:16,k:VAK}));
   zet('lb-schuif',maak({naam:'Gasten in een hotel schuiven één kamer op zodat kamer 1 vrijkomt',hoog:196,scenes:[
     ['Alle kamers zijn bezet, zo ver als je kijkt. Er komt een nieuwe gast.',{s:0,n:0}],
     ['Iedereen gaat naar de kamer met het volgende nummer. Er is geen laatste kamer, dus dat past.',{s:1}],
     ['Kamer 1 is nu vrij voor de nieuwe gast.',{n:1}]],
-  teken:s=>kamers(6)+T(352,112,'…',{m:20})+rij(6,j=>{const x=39+(j+s.s)*56;return x>330?'':mens(x,116,1);})+mens(39,mix(188,116,s.n),2)+(s.n<.4?T(110,184,'nieuwe gast',{m:15,k:BRUIN,o:1-s.n}):'')}));
+  teken:s=>kamers(6)+T(345,112,'…',{m:20})+rij(6,j=>{const x=34+(j+s.s)*54;return x>330?'':mens(x,116,1);})+mens(34,mix(188,116,s.n),2)+(s.n<.4?T(110,184,'nieuwe gast',{m:15,k:BRUIN,o:1-s.n}):'')}));
   zet('lb-bus',maak({naam:'Gasten gaan naar de even kamers en de mensen uit de bus krijgen de oneven kamers',hoog:216,scenes:[
     ['Er komt een bus met oneindig veel mensen. Alle kamers zijn bezet.',{s:0,b:0}],
     ['Elke gast verdubbelt zijn kamernummer: 1 gaat naar 2, 2 naar 4, 3 naar 6.',{s:1}],
     ['Alle oneven kamers zijn nu vrij: weer oneindig veel.',{s:1,p:1}],
     ['De mensen uit de bus nemen kamer 1, 3, 5, … Iedereen heeft een kamer.',{b:1,p:0}]],
-  teken:(s,i)=>kamers(6)+T(352,112,'…',{m:20})+(i===2?rij(3,j=>T(39+j*112,102,'vrij',{m:15,k:BRUIN,o:s.p})):'')+rij(6,j=>{const x=39+(j+(j+1)*s.s)*56;return x>330?'':mens(x,116,1);})+rij(3,j=>mens(mix(110+j*40,39+j*112,s.b),mix(202,116,s.b),2))+(s.b<.4?R(84,204,146,6,{k:'grijs'})+T(268,196,'bus …',{m:15,k:BRUIN,o:1-s.b}):'')}));
+  teken:(s,i)=>kamers(6)+T(345,112,'…',{m:20})+(i===2?rij(3,j=>T(34+j*108,102,'vrij',{m:15,k:BRUIN,o:s.p})):'')+rij(6,j=>{const x=34+(j+(j+1)*s.s)*54;return x>330?'':mens(x,116,1);})+rij(3,j=>mens(mix(110+j*40,34+j*108,s.b),mix(202,116,s.b),2))+(s.b<.4?R(84,204,146,6,{k:'grijs'})+T(268,196,'bus …',{m:15,k:BRUIN,o:1-s.b}):'')}));
 
   /* Schuin door het rooster met breuken. 2/2 overslaan. */
   const PAD=uit.pad=[[1,1],[1,2],[2,1],[1,3],[2,2],[3,1],[1,4],[2,3],[3,2],[4,1]];
