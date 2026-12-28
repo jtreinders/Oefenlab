@@ -124,36 +124,93 @@ function transformerScene(c, a, r, phase) {
   arrow(c, 254, bottom, oscillation >= 0 ? Math.PI : 0, flux);
   c.globalAlpha = 1;
   text(c, 'Kern', 260, 97);
+  line(c, [[272, 83], [288, 46]], ink, 1.5); // wijst het ijzer aan
+  c.beginPath(); c.arc(288, 46, 3, 0, 2 * Math.PI); c.fillStyle = ink; c.fill();
   text(c, `Primair · ${a.primary}`, 108, 192);
   text(c, `Secundair · ${a.secondary}`, 412, 192);
 }
 
+function plantIcon(c, x, y) {
+  c.beginPath();
+  for (const [px, py] of [[-22, 18], [-22, -4], [-10, -12], [-10, -4], [2, -12], [2, -4], [7, -4], [9, -28], [17, -28], [19, 18]]) c.lineTo(x + px, y + py);
+  c.closePath();
+  c.fillStyle = '#e2e8f1'; c.fill();
+  c.strokeStyle = ink; c.lineWidth = 2; c.stroke();
+  for (const px of [-16, -6, 4]) { c.fillStyle = blue; c.fillRect(x + px, y + 4, 6, 7); }
+}
+
+function transformerIcon(c, x, y) {
+  c.fillStyle = '#fff';
+  c.fillRect(x - 16, y - 13, 32, 26);
+  for (const [dx, color] of [[-6, power], [6, green]]) {
+    c.beginPath();
+    c.arc(x + dx, y, 11, 0, 2 * Math.PI);
+    c.strokeStyle = color; c.lineWidth = 3; c.stroke();
+  }
+}
+
+function houseIcon(c, x, y) {
+  c.beginPath();
+  for (const [px, py] of [[-15, 18], [-15, -4], [-20, -4], [0, -22], [20, -4], [15, -4], [15, 18]]) c.lineTo(x + px, y + py);
+  c.closePath();
+  c.fillStyle = '#f3ead9'; c.fill();
+  c.strokeStyle = ink; c.lineWidth = 2; c.stroke();
+  c.fillStyle = '#f2c14e'; c.fillRect(x - 10, y - 1, 8, 8);
+  c.fillStyle = '#7a4a1f'; c.fillRect(x + 3, y + 2, 8, 16);
+}
+
+/** De lijn zelf: elektronen trillen met een uitwijking evenredig met de stroom, de gloed volgt het warmteverlies. */
+export const swing = current => current * 0.025;       // beeldpunten per ampère, sterk vergroot
+export const heatWaves = loss => Math.min(9, Math.round(3 * Math.sqrt(loss)));
+export const heatGlow = loss => Math.min(0.8, loss / 9);
+
+function transportLine(c, x0, x1, y, r, phase) {
+  line(c, [[x0, y], [x1, y]], `rgba(214, 45, 32, ${heatGlow(r.loss)})`, 13);
+  line(c, [[x0, y], [x1, y]], ink, 5);
+  c.save();
+  c.beginPath(); c.rect(x0, y - 8, x1 - x0, 16); c.clip();
+  const shift = swing(r.current) * Math.sin(2 * Math.PI * phase);
+  for (let x = x0 - 45; x <= x1 + 45; x += 15) {
+    c.beginPath(); c.arc(x + shift, y, 3.6, 0, 2 * Math.PI);
+    c.fillStyle = '#5b9bff'; c.fill(); c.strokeStyle = '#fff'; c.lineWidth = 1; c.stroke();
+  }
+  c.restore();
+  const n = heatWaves(r.loss);
+  for (let i = 0; i < n; i++) {
+    const x = x0 + (i + 0.5) * (x1 - x0) / n, rise = (phase + i * 0.37) % 1;
+    c.globalAlpha = Math.sin(Math.PI * rise);
+    line(c, Array.from({ length: 9 }, (_, k) => [x + 3 * Math.sin(k * 1.4), y - 9 - 18 * rise - 2 * k]), '#d62d20', 2.2);
+    c.globalAlpha = 1;
+  }
+}
+
 function transportScene(c, a, r, phase) {
   const y = 87;
-  flow(c, [75, y], [99, y], phase, r.supply);
-  flow(c, [130, y], [280, y], phase, a.power);
-  box(c, 99, y - 15, 31, 30, '#fff', ink);
-  text(c, 'T↑', 114, y + 6, { size: 15 });
+  flow(c, [73, y], [99, y], phase, r.supply);
   flow(c, [324, y], [377, y], phase, a.power);
-  flow(c, [421, y], [456, y], phase, a.power);
-  for (const x of [165, 235]) {
-    line(c, [[x - 19, 116], [x, 46], [x + 19, 116]], ink);
-    line(c, [[x - 14, 66], [x + 14, 66], [x - 18, 83], [x + 18, 83]], ink);
-    line(c, [[x - 13, 98], [x + 13, 98], [x - 19, 116], [x + 19, 116]], ink);
+  flow(c, [421, y], [458, y], phase, a.power);
+  for (const x of [165, 245]) {
+    line(c, [[x - 19, 126], [x, 56], [x + 19, 126]], ink);
+    line(c, [[x - 14, 76], [x + 14, 76], [x - 18, 93], [x + 18, 93]], ink);
+    line(c, [[x - 13, 108], [x + 13, 108], [x - 19, 126], [x + 19, 126]], ink);
   }
-  for (const [x, label, value, mark] of [
-    [53, 'Centrale', `${number(r.supply, 1)} MW`, 'G'],
-    [302, 'Onderstation', '10 kV', 'T'],
-    [399, 'Distributie', '400 / 230 V', 'T'],
-    [478, 'Woningen', '230 V', 'H'],
+  transportLine(c, 130, 286, y, r, phase);
+  plantIcon(c, 50, y);
+  transformerIcon(c, 114, y);
+  transformerIcon(c, 302, y);
+  transformerIcon(c, 399, y);
+  houseIcon(c, 478, y);
+  for (const [x, label, value] of [
+    [53, 'Centrale', `${number(r.supply, 1)} MW`],
+    [302, 'Onderstation', '10 kV'],
+    [399, 'Distributie', '400 / 230 V'],
+    [482, 'Woningen', '230 V'],
   ]) {
-    box(c, x - 20, y - 18, 40, 36, '#fff', ink);
-    text(c, mark, x, y + 6);
-    text(c, label, x, 146, { size: 15 });
-    text(c, value, x, 165, { size: 15 });
+    text(c, label, x, 148, { size: 14 });
+    text(c, value, x, 166, { size: 14 });
   }
-  text(c, `Hoogspanning · ${a.voltage} kV`, 196, 24);
-  text(c, `Kabelwarmte · ${number(r.loss, 2)} MW`, 225, 193, { color: power });
+  text(c, `Hoogspanning · ${a.voltage} kV · ${number(r.current, 0)} A`, 208, 24);
+  text(c, `Warmte in de kabel · ${number(r.loss, 2)} MW`, 225, 195, { color: power });
 }
 
 function resistor(c, from, to, label) {
@@ -164,20 +221,70 @@ function resistor(c, from, to, label) {
   text(c, label, x, y + 6, { size: 15 });
 }
 
+/** Stand van de magneet (graden) waarbij spoel L1 op dit tijdstip de spanning uit phaseInstant geeft. */
+export const rotorAngle = ms => 360 * ms / 20;
+
+function generator(c, ms, x, y) {
+  c.beginPath(); c.arc(x, y, 62, 0, 2 * Math.PI);
+  c.strokeStyle = '#a6b5cc'; c.lineWidth = 14; c.stroke();
+  for (let i = 0; i < 3; i++) {                         // drie spoelen, 120 graden uit elkaar
+    c.save();
+    c.translate(x, y); c.rotate(i * 2 * Math.PI / 3);
+    c.fillStyle = '#fff'; c.fillRect(-17, -72, 34, 24);
+    for (let k = 0; k < 5; k++) line(c, [[-14 + 7 * k, -72], [-14 + 7 * k, -48]], series[i], 4);
+    c.restore();
+  }
+  c.save();
+  c.translate(x, y); c.rotate(rotorAngle(ms) * Math.PI / 180);
+  c.fillStyle = '#c62828'; c.fillRect(-11, -39, 22, 39);
+  c.fillStyle = '#1f5fbf'; c.fillRect(-11, 0, 22, 39);
+  c.strokeStyle = ink; c.lineWidth = 1.5; c.strokeRect(-11, -39, 22, 78);
+  c.restore();
+  const a = rotorAngle(ms) * Math.PI / 180;
+  text(c, 'N', x + 27 * Math.sin(a), y - 27 * Math.cos(a) + 5, { color: '#fff', size: 14 });
+  text(c, 'Z', x - 27 * Math.sin(a), y + 27 * Math.cos(a) + 5, { color: '#fff', size: 14 });
+}
+
+/** Momentane stroom per tak, van het eerste naar het tweede punt van die tak. */
+export function branchCurrents(a) {
+  const u = phaseInstant(a.time, a.voltage);
+  return u.map((v, i) => (a.connection === 'ster' ? v : v - u[(i + 1) % 3]) / a.resistance);
+}
+
 function phaseScene(c, a) {
   const star = a.connection === 'ster';
   const values = phaseInstant(a.time, a.voltage);
-  const pins = [[260, 42], [126, 158], [394, 158]];
-  const ends = star ? [[260, 117], [260, 117], [260, 117]] : [pins[1], pins[2], pins[0]];
+  const pins = [[395, 42], [310, 150], [480, 150]];
+  const middle = [395, 112];
+  const ends = star ? [middle, middle, middle] : [pins[1], pins[2], pins[0]];
+  line(c, [[100, 32], [100, 14], [395, 14], pins[0]], series[0], 2.5);
+  line(c, [[162, 140], pins[1]], series[1], 2.5);
+  line(c, [[44, 144], [26, 156], [26, 200], [480, 200], pins[2]], series[2], 2.5);
+  generator(c, a.time, 100, 104);
   pins.forEach((point, i) => resistor(c, point, ends[i], `R${i + 1}`));
-  if (star) text(c, 'Sterpunt', 260, 155);
+  const peak = a.voltage * Math.SQRT2 / (star ? Math.sqrt(3) : 1) / a.resistance;
+  branchCurrents(a).forEach((amps, i) => {
+    const share = amps / peak;
+    if (Math.abs(share) < 0.04) return;
+    const [p, q] = [pins[i], ends[i]], dx = q[0] - p[0], dy = q[1] - p[1], d = Math.hypot(dx, dy);
+    const mx = (p[0] + q[0]) / 2, my = (p[1] + q[1]) / 2;
+    let [nx, ny] = [-dy / d, dx / d];
+    if (star ? i === 0 && nx < 0 : (mx - 395) * nx + (my - 114) * ny < 0 !== (i === 1)) [nx, ny] = [-nx, -ny];
+    if (star && i > 0 && ny < 0) [nx, ny] = [-nx, -ny];
+    const half = 20 * share, gap = star ? [30, 27, 27][i] : [31, 22, 31][i], ox = mx + nx * gap, oy = my + ny * gap;
+    vector(c, [ox - dx / d * half, oy - dy / d * half], [ox + dx / d * half, oy + dy / d * half], ink);
+  });
+  if (star) text(c, 'Sterpunt', 405, 107, { size: 14, align: 'left' });
   pins.forEach(([x, y], i) => {
     c.beginPath();
     c.arc(x, y, 6, 0, 2 * Math.PI);
     c.fillStyle = series[i];
     c.fill();
-    text(c, `L${i + 1} · ${number(values[i], 0)} V`, x, i === 0 ? 23 : 185, { color: series[i] });
   });
+  const label = i => `L${i + 1} · ${number(values[i], 0)} V`;
+  text(c, label(0), 408, 40, { color: series[0], size: 15, align: 'left' });
+  text(c, label(1), 310, 178, { color: series[1], size: 15 });
+  text(c, label(2), 470, 178, { color: series[2], size: 15, align: 'right' });
 }
 
 function chargeScene(c, a, r, phase) {
@@ -199,16 +306,31 @@ function chargeScene(c, a, r, phase) {
   }
 }
 
+/** Stand van de frequentiemeter (−1 tot 1): tekort laat de generatoren trager draaien, overschot sneller. */
+export const dial = s => Math.abs(s.residual) < 1e-8 ? 0 : -Math.sign(s.residual) * Math.min(1, 0.25 + 2.5 * Math.abs(s.residual) / s.load);
+
+function frequencyDial(c, s, phase, x, y) {
+  const at = (share, radius) => [x + radius * Math.sin(share * 1.15), y - radius * Math.cos(share * 1.15)];
+  const stand = dial(s);
+  c.beginPath(); c.moveTo(x - 47, y); c.arc(x, y, 47, Math.PI, 2 * Math.PI); c.closePath();
+  c.fillStyle = '#fff'; c.fill(); c.strokeStyle = ink; c.lineWidth = 2; c.stroke();
+  for (const share of [-1, -0.5, 0, 0.5, 1]) line(c, [at(share, 39), at(share, 46)], share ? '#8a9ab2' : green, share ? 2 : 5);
+  line(c, [[x, y], at(stand + (stand ? 0.05 * Math.sin(4 * Math.PI * phase) : 0), 37)], stand ? '#b3261e' : green, 3.5);
+  c.beginPath(); c.arc(x, y, 5, 0, 2 * Math.PI); c.fillStyle = ink; c.fill();
+  text(c, stand < 0 ? 'lager dan 50 Hz' : stand > 0 ? 'hoger dan 50 Hz' : '50 Hz', x, y + 17, { size: 14, color: stand ? '#b3261e' : green });
+}
+
 function balanceScene(c, s, phase) {
-  flow(c, [147, 56], [260, 100], phase, s.production);
-  flow(c, [260, 100], [374, 56], phase, s.load);
-  flow(c, [147, 158], [260, 100], phase, s.storage.power);
-  flow(c, [374, 158], [260, 100], phase, s.transfer);
+  flow(c, [147, 56], [260, 72], phase, s.production);
+  flow(c, [260, 72], [374, 56], phase, s.load);
+  flow(c, [147, 158], [260, 72], phase, s.storage.power);
+  flow(c, [374, 158], [260, 72], phase, s.transfer);
   terminal(c, 80, 56, 'Productie', `${number(s.production, 1)} MW`);
   terminal(c, 440, 56, 'Vraag', `${number(s.load, 1)} MW`);
   terminal(c, 80, 158, 'Opslag', `${number(s.storage.stored, 1)} MWh`);
   terminal(c, 440, 158, 'Buurregio', `${number(Math.abs(s.transfer), 1)} MW ${s.transfer >= 0 ? 'in' : 'uit'}`);
-  terminal(c, 260, 100, 'Regionet', `${number(Math.abs(s.residual), 1)} MW ${s.residual > 0 ? 'tekort' : s.residual < 0 ? 'over' : 'rest'}`, 124);
+  frequencyDial(c, s, phase, 260, 184);
+  terminal(c, 260, 72, 'Regionet', `${number(Math.abs(s.residual), 1)} MW ${s.residual > 0 ? 'tekort' : s.residual < 0 ? 'over' : 'rest'}`, 124);
 }
 
 function districtScene(c, a, s, phase) {

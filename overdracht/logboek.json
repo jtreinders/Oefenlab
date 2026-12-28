@@ -14363,6 +14363,29 @@
     ]
   },
   {
+    "id": "simulaties-natuurkunde-werking-zichtbaar-2",
+    "publicatiedatum": null,
+    "titel": "Botsen, bruggen, hefbomen en stroomnet komen in beweging",
+    "omschrijving": "Zie hoe een veer indeukt bij een botsing, hoe een te zware vrachtwagen een brug laat doorzakken en hoe een flessenopener draait. Bij het stroomnet zie je waarom een hoge spanning minder warmte geeft.",
+    "vak": "natuurkunde",
+    "lab": null,
+    "onderdeel": "Hulpknoppen in de uitleg",
+    "url": null,
+    "type": "verbeterd",
+    "prs": [
+      2654
+    ],
+    "status": "concept",
+    "publicatiebewijs": null,
+    "bewijsbestanden": [
+      "natuurkunde/impuls-botsingen/contact.js",
+      "natuurkunde/constructielab/app.js",
+      "natuurkunde/hefbomen-katrollen.html",
+      "natuurkunde/elektriciteitsnetlab/visuals.js",
+      "natuurkunde/kracht-en-beweging/app.js"
+    ]
+  },
+  {
     "id": "natuurkunde-drie-oefentoetsen",
     "publicatiedatum": null,
     "titel": "Drie nieuwe oefentoetsen bij natuurkunde",

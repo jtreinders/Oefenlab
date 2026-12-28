@@ -180,7 +180,8 @@ function updateModel() {
   $('scene-help').textContent = module().help;
   $('scene-caption').textContent = module().caption;
   $('scene-key').textContent = id === 'transformator' ? '● Lading · gestreepte lijn = flux · 1 lus = 50 windingen' :
-    id === 'driefasen' ? 'L1, L2, L3 = fasen' :
+    id === 'transport' ? '» Energie · ● elektronen · rood = warmte' :
+    id === 'driefasen' ? 'L1, L2, L3 = fasen · zwarte pijl = stroom in de tak' :
     id === 'faseverschil' ? 'Oranje: U · Blauw gestreept: I' :
     id === 'arbeidsfactor' ? 'Oranje: P · Blauw: Q en stroompijlen · Groen gestreept: S' :
     id === 'harmonischen' ? 'Oranje: grondgolf · Blauw: hogere harmonischen' : '» Richting van energieoverdracht';
