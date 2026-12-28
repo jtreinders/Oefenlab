@@ -14,7 +14,7 @@ TOETSLAB.add({
   streepje:{t:'Je telt streepjes zonder uit te rekenen hoeveel één streepje is',tip:'Zoek twee getallen naast elkaar. Deel het verschil door het aantal stukjes ertussen.'},
  },
  id:'nask-start', vak:'natuurkunde', titel:'Starten met NaSk', jaren:[1], niveaus:['vmbo-bk','vmbo-kgt'],
- omschrijving:'Wat is NaSk, stof en materiaal, veilig werken, glaswerk, de gasbrander, meten en onderzoeken.',
+ omschrijving:'Wat is NaSk, stof en materiaal, veilig werken, glaswerk, de gasbrander, meten, onderzoeken en ontwerpen.',
  leerdoelen:[
   {id:'vak',t:'Je kunt uitleggen of een vraag bij biologie, natuurkunde of scheikunde hoort.',lab:START('vak')},
   {id:'stof',t:'Je kunt voorwerp en materiaal uit elkaar houden en uitleggen waarom een materiaal past.',lab:START('materiaal')},
@@ -25,6 +25,7 @@ TOETSLAB.add({
   {id:'instrument',t:'Je kunt bij een grootheid het juiste meetinstrument en de eenheid kiezen.',lab:METEN('kiezen')},
   {id:'aflezen',t:'Je kunt een schaal precies aflezen.',lab:METEN('schaal')},
   {id:'onderzoek',t:'Je kunt een eerlijk onderzoek herkennen en een conclusie trekken uit metingen.',lab:ONDERZOEK('eerlijk')},
+  {id:'ontwerpen',t:'Je kunt toetsbare eisen opstellen en een ontwerp testen en verbeteren.',lab:ONDERZOEK('ontwerpen')},
  ],
  vragen:[
  /* ---------- welk vak ---------- */
@@ -71,6 +72,11 @@ TOETSLAB.add({
  {id:'o2',rtti:'T1',ld:'onderzoek',type:'mc',groep:'stuiter',ctx:STUITER,q:'Noor wil daarna weten of een tennisbal hoger stuitert dan deze bal. Wat houdt ze gelijk?',opts:['de valhoogte en de vloer','de soort bal','de stuiterhoogte'],a:0,hint:'Wat verandert ze, en wat meet ze?',uitleg:'Ze verandert de bal. Ze meet de stuiterhoogte. Al het andere blijft gelijk. Anders is het niet eerlijk.'},
  {id:'o3',rtti:'T1',ld:'onderzoek',type:'getal',groep:'stuiter',ctx:STUITER,q:'Bereken het gemiddelde van de drie metingen.',a:80,tol:0,eenheid:'cm',fouten:[[240,'Dit is de som. Deel nog door 3.'],[79,'Dit is de meting die het vaakst voorkomt. Tel alles op en deel door 3.']],uitleg:'79 + 82 + 79 = 240. 240 : 3 = 80 cm.'},
  {id:'o4',rtti:'R',ld:'onderzoek',type:'koppel',q:'Wat is het?',paren:[['Ik denk dat de bal 80 cm hoog stuitert.','voorspelling'],['De bal stuitert 79 cm hoog.','meting'],['Hoe hoger ik de bal loslaat, hoe hoger hij stuitert.','conclusie']],p:3,uitleg:'Een voorspelling doe je vóór de proef. Een meting is een getal met een eenheid. Een conclusie geeft antwoord op je vraag.'},
+ /* ---------- ontwerpen ---------- */
+ {id:'ow1',rtti:'R',ld:'ontwerpen',type:'volgorde',q:'Je gaat een ontwerp maken. Zet de stappen in de goede volgorde.',items:['Eisen opschrijven','Schetsen en een idee kiezen','Een prototype maken','Het prototype testen','Het prototype verbeteren'],p:1,uitleg:'Zonder eisen weet je niet wat je moet testen. Na het verbeteren test je opnieuw.'},
+ {id:'ow2',rtti:'T1',ld:'ontwerpen',type:'mc',q:'Je ontwerpt een regenhoes voor een schooltas. Welke eis kun je testen?',opts:['Na 10 minuten onder de douche is de tas van binnen droog.','De hoes houdt de regen goed tegen.','De hoes is van goede kwaliteit.','De hoes ziet er waterdicht uit.'],a:0,hint:'Bij welke eis weet je precies wanneer het gelukt is?',uitleg:'Bij deze eis staat een duidelijke proef. “Goed” vindt iedereen iets anders.'},
+ {id:'ow3',rtti:'T1',ld:'ontwerpen',type:'koppel',q:'Je ontwerpt een nachtlampje. Wat staat er op je lijst?',paren:[['Het lampje brandt minstens 8 uur.','eis'],['Je mag hoogstens 5 euro uitgeven.','randvoorwaarde'],['Het liefst lijkt het op een maan.','wens']],p:3,uitleg:'Een eis zegt wat het product moet kunnen. Een randvoorwaarde is een grens bij het maken. Een wens hoeft niet.'},
+ {id:'ow4',rtti:'T2',ld:'ontwerpen',type:'mc',q:'Sam test een brug van papier. De eis is: hij draagt 500 g. De brug zakt in bij 300 g. Sam maakt een nieuwe brug: dikker papier, korter én gevouwen. Die draagt 600 g. Wat weet Sam nu niet?',opts:['welke verandering hielp','of de nieuwe brug de eis haalt','hoeveel de eerste brug droeg','of de nieuwe brug meer draagt'],a:0,uitleg:'Sam veranderde drie dingen tegelijk. Verander steeds één ding, dan weet je wat helpt.'},
  ]
 });
 })();

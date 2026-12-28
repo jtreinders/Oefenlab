@@ -245,6 +245,8 @@ window.LEREN_LABS = [
     banken: [{ bank: 'sensoren-en-automaten', ld: ['onderdelen', 'kiezen', 'soorten', 'grens', 'signaal', 'transistor', 'ijken', 'testen', 'digitaal'] }] },
   { id: 'luchtdruk', titel: 'Luchtdruk', vak: 'natuurkunde', bestand: '../natuurkunde/luchtdruk/index.html', oefen: 'tab',
     banken: [{ bank: 'luchtdruk', ld: ['overal', 'hoogte', 'barometer', 'eenheid', 'over', 'kracht', 'weer', 'vloeistof'] }] },
+  { id: 'energiebronnen', titel: 'Energiebronnen en opslag', vak: 'natuurkunde', bestand: '../natuurkunde/energiebronnen/index.html', oefen: 'tab',
+    banken: [{ bank: 'energiebronnen', ld: ['soort', 'keten', 'brandstof', 'capaciteit', 'wattuur', 'dichtheid', 'opslag', 'kiezen', 'meer'] }] },
   { id: 'energiebanden', titel: 'Energiebanden en halfgeleiders', vak: 'natuurkunde', bestand: '../natuurkunde/energiebanden/index.html', oefen: 'tab',
     banken: [{ bank: 'energiebanden', ld: ['tellen', 'banden', 'soort', 'ntcldr', 'pn', 'zonnecel'] }] },
   { id: 'kern-deeltjesprocessen', titel: 'Kern- en deeltjesprocessen', vak: 'natuurkunde', bestand: '../natuurkunde/kern-deeltjesprocessen/index.html', oefen: 'tab',
@@ -535,6 +537,8 @@ window.LEREN_LABS = [
   { id: 'eenhedenlab', titel: 'Afronden en omrekenen', vak: 'wiskunde', bestand: '../wiskunde/eenhedenlab.html',
     banken: [{ bank: 'eenheden', ld: ['afronden', 'groot', 'notatie', 'lengte', 'oppinh', 'tijd', 'snelheid', 'vuistregel'] }] },
 
+  { id: 'tellen-en-kansregels', titel: "Tellen en kansregels", vak: 'wiskunde', bestand: '../wiskunde/tellen-en-kansregels.html',
+    banken: [{ bank: 'tellen-en-kansregels', ld: ['soort', 'perm', 'comb', 'pascal', 'binomium', 'kans', 'som', 'voorwaarde', 'onafh', 'omkeren', 'voortbrengend'] }] },
   { id: 'construeren', titel: 'Meetkundig construeren', vak: 'wiskunde', bestand: '../wiskunde/construeren/', oefen: 'hash',
     banken: [{ bank: 'construeren', ld: ['afstand', 'middelloodlijn', 'bissectrice', 'zwaartehoogte', 'plaatsen'] }] },
 

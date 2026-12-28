@@ -45,7 +45,8 @@ window.VAKKEN = [
     { id: "driehoeken", naam: "Rekenen in driehoeken", icoon: "hoek", groep: "Meetkunde" },
     { id: "ruimte",         naam: "Ruimtemeetkunde", icoon: "hoek", groep: "Meetkunde" },
     { id: "eenheden",       naam: "Getallen en eenheden", icoon: "rekenmachine", groep: "Getallen en vergelijkingen" },
-    { id: "complex",        naam: "Complexe getallen", icoon: "grafiek", groep: "Complexe getallen" }
+    { id: "complex",        naam: "Complexe getallen", icoon: "grafiek", groep: "Complexe getallen" },
+    { id: "verdieping",     naam: "Verdieping",     icoon: "grafiek", groep: "Verdieping" }
   ]},
   { id: "rekenen", naam: "Rekenen", kleur: "#0e7490", onderwerpen: [
     { id: "rekenen", naam: "Start", icoon: "rekenmachine" },
@@ -1881,6 +1882,15 @@ window.ONDERDELEN = [
     bestand: "wiskunde/kanslab/index.html"
   },
   {
+    vak: "wiskunde", onderwerp: "procenten",
+    titel: "Tellen en kansregels",
+    schooltype: "havo/vwo", bouw: "bovenbouw", kwaliteitsstatus: "ontwikkeling",
+    soort: "Lab",
+    tekst: "Tel met combinaties en Pascal, en reken met Venndiagrammen en voorwaardelijke kansen.", zoektekst: "Permutaties, combinaties, faculteit, nCr, driehoek van Pascal, binomium van Newton, routes in een rooster, Venndiagram, somregel, voorwaardelijke kans, onafhankelijk, regel van Bayes en voortbrengende functies.",
+    plaatje: "img/tellen-en-kansregels.jpg",
+    bestand: "wiskunde/tellen-en-kansregels.html"
+  },
+  {
     vak: "rekenen", onderwerp: "rekenen",
     titel: "Rekenmachine fx-82NL+",
     schooltype: "geen", bouw: "geen",
@@ -1931,7 +1941,7 @@ window.ONDERDELEN = [
     vak: "natuurkunde", onderwerp: "basis",
     titel: "Onderzoeken", schooltype: "beide", bouw: "onderbouw",
     soort: "Lab",
-    tekst: "Doe zelf onderzoek met een stuiterbal, slinger en ballonnen: van vraag tot conclusie.", zoektekst: "Doe zelf onderzoek: waarnemen, een onderzoeksvraag maken, voorspellen, eerlijk meten, tabel, gemiddelde, uitschieter, grafiek en conclusie. Met een stuiterbal, slinger, suiker oplossen, heliumballon met rijstkorrels en ballonproeven: ballon in een fles, spiekbriefje, twee ballonnen, doorprikken en statische elektriciteit. Met verslaghulp.",
+    tekst: "Doe zelf onderzoek: van vraag tot conclusie. Of ontwerp een beker, test hem en maak hem beter.", zoektekst: "Doe zelf onderzoek: waarnemen, een onderzoeksvraag maken, voorspellen, eerlijk meten, tabel, gemiddelde, uitschieter, grafiek en conclusie. Met een stuiterbal, slinger, suiker oplossen, heliumballon met rijstkorrels en ballonproeven: ballon in een fles, spiekbriefje, twee ballonnen, doorprikken en statische elektriciteit. Met verslaghulp. Ook ontwerpen: eisen, randvoorwaarden, prototype, testen en verbeteren van een theebeker.",
     plaatje: "img/onderzoeken.jpg",
     bestand: "natuurkunde/onderzoeken/index.html"
   },
@@ -2037,6 +2047,14 @@ window.ONDERDELEN = [
     tekst: "Zet apparaten aan en zie de kWh-meter lopen. Reken met vermogen, energie, kosten en rendement.", zoektekst: "Zet apparaten in huis aan en zie de kWh-meter lopen. Reken met vermogen in W en kW, energie in kWh en joule, energiekosten, P = U × I, groepen en zekeringen en rendement met energiestroomdiagrammen. Voor havo/vwo ook windvermogen en spanning als energie per lading.",
     plaatje: "img/energielab.jpg",
     bestand: "natuurkunde/energielab/index.html"
+  },
+  {
+    vak: "natuurkunde", onderwerp: "elektriciteit",
+    titel: "Energiebronnen en opslag", schooltype: "beide", bouw: "beide", kwaliteitsstatus: "ontwikkeling",
+    soort: "Lab",
+    tekst: "Volg de energie van bron naar stopcontact, laat een accu leeglopen en vergelijk CO₂ per kWh.", zoektekst: "Energiebronnen en opslag: kolencentrale, gascentrale, kerncentrale, waterkracht, windturbine, zonnepaneel, brandstofcel, generator, turbine, fossiel, hernieuwbaar, duurzaam, CO₂, verbrandingswarmte, capaciteit, ampère-uur, Ah, mAh, wattuur, Wh, accu, batterij, thuisaccu, waterstof, elektrolyse, energiedichtheid, stuwmeer. Vmbo, havo en vwo.",
+    plaatje: "img/energiebronnen.jpg",
+    bestand: "natuurkunde/energiebronnen/index.html"
   },
   {
     vak: "natuurkunde", onderwerp: "elektriciteit",

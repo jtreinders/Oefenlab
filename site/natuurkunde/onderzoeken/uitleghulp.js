@@ -105,5 +105,37 @@ export const HULP = {
   vervolg: [
     { naar: '../dichtheid/index.html', tekst: 'Dichtheid', waarom: 'Daar vergelijk je stoffen eerlijk: met even grote stukjes.' },
     { naar: '../../rekenen/grafieken.html', tekst: 'Assenstelsel en grafieken', waarom: 'Daar oefen je grafieken tekenen en aflezen.' }
-  ]
+  ],
+  /* Ontwerpen: rode draad is een bruggetje van karton voor een speelgoedauto. De theebeker staat in de uitleg zelf. */
+  'ontwerpen-verschil': {
+    snap: `<p>Vraag je af: <b>wat heb ik aan het eind in mijn handen?</b></p>
+<ul><li><i>Hoeveel draagt een strook karton?</i> Aan het eind heb je een getal: een antwoord. Dat is onderzoeken.</li><li><i>Maak een brug voor mijn speelgoedauto.</i> Aan het eind heb je een brug. Dat is ontwerpen.</li></ul>
+<div data-uh-anim="oz-antwoord-of-ding"></div>`,
+    meer: `<p>De twee helpen elkaar. Weet je niet welk karton het sterkst is? Dan doe je eerst een klein onderzoek. Met de uitkomst maak je daarna een betere brug.</p>
+<div data-uh-anim="oz-samen"></div>`
+  },
+  'ontwerpen-eisen': {
+    snap: `<p>Doe alsof een ander jouw brug gaat maken. Wat moet die ander weten? Zeg je alleen <i>maak een brug</i>, dan krijg je misschien een te korte brug.</p>
+<p><b>Eis:</b> de brug overspant 30 cm. Dat moet de brug kunnen.<br><b>Randvoorwaarde:</b> je hebt één vel karton. Dat is een grens bij het maken.</p>
+<div data-uh-anim="oz-eis-brug"></div>`
+  },
+  'ontwerpen-toetsbaar': {
+    snap: `<p>Doe de <b>ruzietest</b>. Kunnen twee mensen ruzie krijgen over de vraag of het gelukt is? Dan is de eis niet toetsbaar.</p>
+<ul><li><i>De brug is stevig.</i> De een zegt ja, de ander nee.</li><li><i>De brug buigt met 500 g erop hoogstens 1 cm door.</i> Je meet het. Klaar.</li></ul>
+<div data-uh-anim="oz-ruzie"></div>`
+  },
+  'ontwerpen-maken': {
+    snap: `<p>Een prototype is een <b>probeerversie</b>. Je maakt hem snel en goedkoop. Hij mag dus mislukken: daar leer je van.</p>
+<p>Teken eerst een paar ideeën. Loop per idee je eisen langs. Kies dan pas.</p>
+<div data-uh-anim="oz-schetsen"></div>`
+  },
+  'ontwerpen-testen': {
+    snap: `<p>Testen is meten, net als bij een onderzoek. Neem je lijst met eisen. Doe per eis een proef en schrijf op wat je meet, ook als het tegenvalt.</p>
+<div data-uh-anim="oz-belasten"></div>`
+  },
+  'ontwerpen-verbeteren': {
+    snap: `<p>Zoek eerst <b>waarom</b> een eis niet gehaald is. De brug buigt door omdat een plat vel slap is. Vouw je het karton, dan wordt het veel stijver.</p>
+<p>Laat de rest gelijk. Test je opnieuw en is het beter? Dan weet je dat het vouwen hielp.</p>
+<div data-uh-anim="oz-vouwen"></div>`
+  }
 };

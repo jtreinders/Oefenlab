@@ -449,6 +449,7 @@ const LABS = [
   walk('Medische beeldvorming', 'medische-beeldvorming/index.html', 'medische-beeldvorming/uitleghulp.js', 'medische-beeldvorming/uitleg.js'),
   walk('Sensoren en automaten', 'sensoren-en-automaten/index.html', 'sensoren-en-automaten/uitleghulp.js', 'sensoren-en-automaten/uitleg.js'),
   walk('Luchtdruk', 'luchtdruk/index.html', 'luchtdruk/uitleghulp.js', 'luchtdruk/uitleg.js'),
+  walk('Energiebronnen en opslag', 'energiebronnen/index.html', 'energiebronnen/uitleghulp.js', 'energiebronnen/uitleg.js'),
   walk('Licht en schaduw', 'licht-en-schaduw/index.html', 'licht-en-schaduw/uitleghulp.js', 'licht-en-schaduw/uitleg.js'),
   walk('Elektriciteit in huis', 'elektriciteit-in-huis/index.html', 'elektriciteit-in-huis/uitleghulp.js', 'elektriciteit-in-huis/uitleg.js'),
   walk('Bewegingsdiagrammen', 'bewegingslab/index.html', 'bewegingslab/uitleghulp.js', 'bewegingslab/app.js'),
@@ -516,6 +517,12 @@ const LABS = [
     hulp: async () => { await laad('site/gedeeld/scenebeeld.js'); return (await laad('site/aardrijkskunde/weerlab/uitleghulp.js')).HULP; } },
   ...REKENLABS.map(rekenen)
 ];
+
+/* Wiskundelabs met hulp.js die hierboven niet genoemd zijn, doen vanzelf mee. */
+for (const id of readdirSync(resolve(ROOT, 'bronnen/wiskundelab/labs')).sort()) {
+  const map = `bronnen/wiskundelab/labs/${id}`;
+  if (existsSync(resolve(ROOT, map, 'hulp.js')) && !LABS.some(l => l.pagina === `wiskunde/${id}.html`)) LABS.push(wis(JSON.parse(lees(`${map}/meta.json`)).titel, id));
+}
 
 const woorden = html => html.replace(/<svg[\s\S]*?<\/svg>/g, ' ').replace(/<[^>]+>/g, ' ').split(/\s+/).filter(Boolean).length;
 const inRekenlab = new Set(REKENLABS.flatMap(id => labPerId.get(id).vaardigheden));

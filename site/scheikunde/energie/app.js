@@ -4,6 +4,7 @@
    ===================================================================== */
 import * as M from './model.js';
 import '../../gedeeld/uitleghulp.js';
+import '../../gedeeld/niveau.js';
 import { HULP } from './uitleghulp.js';
 
 const $ = s => document.querySelector(s);
@@ -101,7 +102,8 @@ function zetBeeld(o) { cancelAnimationFrame(anim); Object.assign(B, {p: -1}, o);
 /* =====================================================================
    Tabbladen en niveau
    ===================================================================== */
-let NIV = new URLSearchParams(location.search).get('niveau') === 'hbo' ? 'hbo' : lees('instellingen', {}).niveau === 'hbo' ? 'hbo' : 'havo';
+const NIVEAUS = [{id: 'havo', naam: 'havo/vwo'}, {id: 'hbo', naam: 'hbo/wo', extra: 'de wet van Hess met deelreacties, het verschil tussen ΔE en ΔH, en entropie en ΔG°'}];
+let NIV = Niveau.start(NIVEAUS, lees('instellingen', {}).niveau);
 const hash = (location.hash || '').slice(1);
 let TAB = ['oefen', 'vrij', 'uitleg'].includes(hash) ? hash : 'vrij';
 document.querySelectorAll('nav.tabs button').forEach(b => b.onclick = () => zetTab(b.dataset.tab));
@@ -116,10 +118,11 @@ function zetTab(t) {
 function zetNiveau(n) {
   NIV = n; bewaar('instellingen', {...lees('instellingen', {}), niveau: n});
   document.querySelectorAll('#niv button').forEach(b => b.setAttribute('aria-pressed', String(b.dataset.n === n)));
+  Niveau.regel(NIVEAUS, n);
   if (W >= walk().length) W = 0;
   render();
 }
-document.querySelectorAll('#niv button').forEach(b => b.onclick = () => { Q = null; R = null; zetNiveau(b.dataset.n); });
+document.querySelectorAll('#niv button').forEach(b => b.onclick = () => { Q = null; R = null; Niveau.bewaar(NIVEAUS, b.dataset.n); zetNiveau(b.dataset.n); });
 function render() {
   document.body.classList.toggle('vraag-actief', TAB === 'oefen' && !!Q);
   $('#score').hidden = !(TAB === 'oefen' && Q);
@@ -213,7 +216,7 @@ function renderUitleg() {
   const L = walk(), w = L[W] || L[0];
   $('#left').innerHTML = `<section class="card walk"><h2>Stap voor stap</h2>
     <div class="wprog">Stap ${W + 1} van ${L.length}<span class="wdots">${L.map((x, i) => `<button type="button" aria-label="Stap ${i + 1}: ${esc(x.t)}" class="${i < W ? 'done' : ''} ${i === W ? 'on' : ''}" data-w="${i}"></button>`).join('')}</span></div>
-    <div class="wstep" aria-live="polite"><h3>${W + 1}. ${w.t}</h3><p>${w.p}</p></div>
+    <div class="wstep" aria-live="polite"><h3>${W + 1}. ${w.t}${Niveau.label(NIVEAUS, NIV, n => !w.hbo || n === 'hbo')}</h3><p>${w.p}</p></div>
     ${UitlegHulp.html(w.id, HULP, {titel: w.t, laatste: W === L.length - 1})}
     <div class="actions"><button type="button" class="btn sec" id="wvor" ${W === 0 ? 'disabled' : ''}>← Vorige</button><button type="button" class="btn" id="wvol" ${W === L.length - 1 ? 'disabled' : ''}>Volgende →</button><button type="button" class="btn sec" id="wspeel">${speelInt ? '■ Stoppen' : '▶ Speel alles af'}</button></div></section>
   <section class="card uitleg"><h2>Reactiewarmte berekenen</h2>
