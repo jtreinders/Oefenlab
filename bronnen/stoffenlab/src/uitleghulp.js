@@ -703,38 +703,44 @@ window.HULP_STOFFEN = {
   'co-aantrekken': { geen: 'twee begrippen met een ezelsbruggetje; de voorbeelden volgen' },
   'co-druppels': {
     meer: `<p>Leg een paperclip heel voorzichtig <b>plat</b> op water. Hij blijft liggen, terwijl metaal zou moeten zinken.</p>
-<p>De watermoleculen aan het oppervlak trekken elkaar aan. Samen vormen ze een soort strak vel. De paperclip maakt er een kuiltje in, maar komt er niet doorheen. Met een druppel afwasmiddel zinkt hij meteen.</p>`
+<p>De watermoleculen aan het oppervlak trekken elkaar aan. Samen vormen ze een soort strak vel. De paperclip maakt er een kuiltje in, maar komt er niet doorheen. Met een druppel afwasmiddel zinkt hij meteen.</p>
+<div data-uh-anim="ma-paperclip"></div>`
   },
   'co-hol': {
     snap: `<p>Zie het als <b>touwtrekken</b> om de watermoleculen aan de rand. Aan de ene kant trekt het glas. Aan de andere kant trekt de rest van het water.</p>
-<p>Wint de wand, dan kruipt de rand omhoog. Winnen de eigen moleculen, dan trekt de vloeistof zich juist terug.</p>`
+<p>Wint de wand, dan kruipt de rand omhoog. Winnen de eigen moleculen, dan trekt de vloeistof zich juist terug.</p>
+<div data-uh-anim="ma-touwtrekken"></div>`
   },
   'co-kwik': { geen: 'het tegendeel van de vorige stap; het beeld laat het zien' },
   'co-capillair': {
     snap: `<p>Water dat vanzelf omhoog gaat, lijkt vreemd. Er zijn twee helpers. Het <b>glas</b> trekt de voorste moleculen omhoog. Die laten hun <b>buren</b> niet los.</p>
 <p>In een dun buisje zit weinig water. Er hoeft dus minder gewicht mee omhoog.</p><div data-uh-anim="co-keten"></div>`,
     meer: `<p>Een hoge boom redt het hier niet mee. In zijn dunne vaten komt het water zo nog geen <b>meter</b> hoog. De top zit soms op 30 meter.</p>
-<p>De bladeren doen de rest. Daar verdampt water. Door de cohesie trekt elk molecuul dat verdwijnt het volgende omhoog. Zo hangt er één lange draad water van de wortel tot het blad.</p>`
+<p>De bladeren doen de rest. Daar verdampt water. Door de cohesie trekt elk molecuul dat verdwijnt het volgende omhoog. Zo hangt er één lange draad water van de wortel tot het blad.</p>
+<div data-uh-anim="ma-boom"></div>`
   },
   /* ---------- Materiaaleigenschappen: rek (havo/vwo) ---------- */
   'rek-verlenging': { geen: 'één aftreksom' },
   'rek-relatief': {
     snap: `<p>Waarom deel je door de beginlengte? Twee elastieken worden allebei 10 cm langer.</p>
 <ul><li>Het ene was 20 cm: 10 / 20 = 0,50. Dat is flink uitgerekt.</li><li>Het andere was 200 cm: 10 / 200 = 0,050. Dat merk je amper.</li></ul>
-<p>Met de rek kun je ze eerlijk vergelijken.</p>`
+<p>Met de rek kun je ze eerlijk vergelijken.</p>
+<div data-uh-anim="ma-rek"></div>`
   },
   'rek-procent': { geen: EEN },
   'rek-andersom': {
     snap: `<p>Het gaat vaak mis bij kleine percentages. Procent betekent <b>gedeeld door 100</b>, ook als het getal al kleiner is dan 1.</p>
 <ul><li>3% = 3 / 100 = 0,03</li><li>0,3% = 0,3 / 100 = 0,003</li></ul>
-<p>Vul in de formule altijd dit decimale getal in, nooit het percentage.</p>`
+<p>Vul in de formule altijd dit decimale getal in, nooit het percentage.</p>
+<div data-uh-anim="ma-procent"></div>`
   },
   /* ---------- Materiaaleigenschappen: spanning (havo/vwo) ---------- */
   'spa-draad': { geen: 'stelt de vraag en noemt de gegevens' }, 'spa-kracht': { geen: EEN },
   'spa-doorsnede': {
     snap: `<p>Doe het in een vaste volgorde. Voorbeeld: d = 4,0 mm.</p>
 <ol><li>Halveer: r = 2,0 mm.</li><li>Reken om naar meter: r = 2,0·10⁻³ m.</li><li>Kwadrateer en doe × π: A = π · (2,0·10⁻³)² = 1,3·10⁻⁵ m².</li></ol>
-<p>Reken je pas na het kwadraat om, dan moet je delen door 1000², niet door 1000.</p>`
+<p>Reken je pas na het kwadraat om, dan moet je delen door 1000², niet door 1000.</p>
+<div data-uh-anim="ma-doorsnede"></div>`
   },
   'spa-spanning': {
     snap: `<p>De kracht zegt niet genoeg. Het gaat erom hoeveel materiaal die kracht moet <b>dragen</b>. Zie een draad als een bundel dunne touwtjes. Een dikke draad heeft er veel. Dan krijgt elk touwtje maar een klein deel.</p><div data-uh-anim="spa-touwtjes"></div>`
@@ -744,12 +750,14 @@ window.HULP_STOFFEN = {
   'emod-wat': {
     snap: `<p>Stijf is niet hetzelfde als <b>sterk</b>.</p>
 <ul><li><b>Stijf</b> (grote E): het rekt bijna niet uit.</li><li><b>Sterk</b> (grote treksterkte): het breekt niet snel.</li></ul>
-<p>Een elastiek is niet stijf: E is klein. Glas is wel stijf, maar het breekt snel. E vertelt je dus niets over breken.</p>`
+<p>Een elastiek is niet stijf: E is klein. Glas is wel stijf, maar het breekt snel. E vertelt je dus niets over breken.</p>
+<div data-uh-anim="ma-stijf"></div>`
   },
   'emod-draad': { geen: 'stelt de vraag en noemt de gegevens' },
   'emod-rek': {
     snap: `<p>Twijfel je bij het ombouwen? Probeer het eerst met <b>makkelijke getallen</b>. Neem 3 = 12 / 4. Dan geldt ook 4 = 12 / 3.</p>
-<p>De 3 en de 4 wisselen van plaats. De 12 blijft boven staan. Bij E = σ / ε gaat het precies zo: E en ε wisselen, σ blijft boven.</p>`
+<p>De 3 en de 4 wisselen van plaats. De 12 blijft boven staan. Bij E = σ / ε gaat het precies zo: E en ε wisselen, σ blijft boven.</p>
+<div data-uh-anim="ma-driehoek"></div>`
   },
   'emod-verlenging': { geen: 'zelfde formule als bij Rek' }, 'emod-welk-metaal': { geen: 'één keer invullen en opzoeken' }
 };
