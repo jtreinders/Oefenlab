@@ -3,7 +3,7 @@
 import {komma, kies, keuze, getal} from '../../gedeeld/vraagbouw.js';
 export {leesGetal, puntAanwijzing} from '../../gedeeld/nakijken.js';
 export {komma, kloptStap} from '../../gedeeld/vraagbouw.js';
-export const NIVEAUS = [{id: 'vmbo', naam: 'vmbo'}, {id: 'hv', naam: 'havo/vwo'}];
+export const NIVEAUS = [{id: 'vmbo', naam: 'vmbo'}, {id: 'hv', naam: 'havo/vwo', extra: 'rekenen met de hoogte van een vloeistofkolom'}];
 export const vanaf = (nv, min) => nv === 'hv' || min !== 'hv';
 const k = komma, rond = (x, n = 1) => Math.round(x / n) * n, hoofd = t => t.replace(/^./, q => q.toUpperCase());
 

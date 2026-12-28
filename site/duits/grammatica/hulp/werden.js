@@ -6,7 +6,7 @@ const e = taal('de');
 export default {
   wat: {
     snap: P(`${e('Sein')} is een foto: ${e('der Apfel ist rot')}. Zo is het nu. ${e('Werden')} is een filmpje: ${e('der Apfel wird rot')}. Je ziet het gebeuren.`, `Verandert er iets? Dan heb je ${e('werden')} nodig. Het Nederlands maakt hetzelfde verschil met <i>is</i> en <i>wordt</i>.`)
-      + anim('de-we-appel', 'Een groene tomaat wordt langzaam rood.', [
+      + anim('de-we-appel', 'Een groene appel wordt langzaam rood.', [
         ['De appel is nog groen: ist grün.', { ...Z(45, 'der Apfel w:ist*3 k:grün*4'), a: ['appel', 180, 180, { k: 4, z: 1.7 }] }],
         ['Er verandert iets: wird.', { ...Z(45, 'der Apfel w:wird*2 k:rot*6'), a: ['appel', 180, 180, { k: 2, z: 1.7 }] }],
         ['Klaar: nu is hij rood. ist rot.', { ...Z(45, 'der Apfel w:ist*3 k:rot*6'), a: ['appel', 180, 180, { k: '#e0594f', z: 1.7 }] }]

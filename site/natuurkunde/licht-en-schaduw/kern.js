@@ -2,7 +2,7 @@
    Punten zijn [x, y] in beeldpunten: x naar rechts, y naar beneden. */
 import {leesGetal, getalGoed, puntAanwijzing} from '../../gedeeld/nakijken.js';
 export {leesGetal, puntAanwijzing};
-export const NIVEAUS = [{id: 'ob', naam: 'klas 1-2'}, {id: 'bb', naam: 'basis'}, {id: 'kb', naam: 'kader'}, {id: 'gt', naam: 'gl/tl'}];
+export const NIVEAUS = [{id: 'ob', naam: 'klas 1-2'}, {id: 'bb', naam: 'basis', extra: 'de grootte van een schaduw berekenen en het gezichtsveld'}, {id: 'kb', naam: 'kader', extra: 'de grootte van een schaduw berekenen, het gezichtsveld en terugrekenen bij een spiegel'}, {id: 'gt', naam: 'gl/tl', extra: 'de grootte van een schaduw berekenen, het gezichtsveld en terugrekenen bij een spiegel'}];
 const volg = NIVEAUS.map(n => n.id);
 export const vanaf = (nv, min) => volg.indexOf(nv) >= volg.indexOf(min);
 export const komma = x => String(+(+x).toFixed(2)).replace('.', ',');

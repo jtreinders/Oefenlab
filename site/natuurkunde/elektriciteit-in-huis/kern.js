@@ -1,7 +1,7 @@
 /* Elektriciteit in huis – rekenkern. Geen DOM; getest in bronnen/tests/elektriciteit-in-huis.test.mjs. */
 import {leesGetal, getalGoed, puntAanwijzing} from '../../gedeeld/nakijken.js';
 export {leesGetal, puntAanwijzing};
-export const NIVEAUS = [{id: 'ob', naam: 'klas 1-2'}, {id: 'bb', naam: 'basis'}, {id: 'kb', naam: 'kader'}, {id: 'gt', naam: 'gl/tl'}];
+export const NIVEAUS = [{id: 'ob', naam: 'klas 1-2'}, {id: 'bb', naam: 'basis', extra: 'de stroom in een groep berekenen'}, {id: 'kb', naam: 'kader', extra: 'de stroom in een groep berekenen en uitrekenen wat er nog bij kan'}, {id: 'gt', naam: 'gl/tl', extra: 'de stroom in een groep berekenen en uitrekenen wat er nog bij kan'}];
 const volg = NIVEAUS.map(n => n.id);
 export const vanaf = (nv, min) => volg.indexOf(nv) >= volg.indexOf(min);
 export const komma = (x, c = 3) => { const [h, d] = String(+(+x).toPrecision(Math.max(c, Math.floor(Math.log10(Math.abs(x) || 1)) + 1))).split('.'); return (h.length > 4 ? h.replace(/\B(?=(\d{3})+$)/g, ' ') : h) + (d ? ',' + d : ''); };

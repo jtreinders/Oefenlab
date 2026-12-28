@@ -743,11 +743,18 @@ def maak(seed=752):
     return var
 
 KOP = '   Elke vraag heeft extra versies met dezelfde familie: bij een nieuwe toets kan een andere versie komen (#752).\n   Gemaakt met bronnen/toetslab/wiskunde/varianten.py; pas daar aan en draai het opnieuw.\n'
+def losse_banken():
+    """Eén bestand per lab: bank_<naam>.py met BANK = dict(bid=…, titel=…, pad=…, naam=…, oefen=…, jaren=…, niveaus=…, doelgroep=…, oms=…, lds=…, fams=…)."""
+    import importlib, pathlib
+    return [importlib.import_module(p.stem).BANK for p in sorted(pathlib.Path(__file__).parent.glob('bank_*.py'))]
+
 def maak_extra(seed=757):
-    """De vier extra banken: per familie 1 basisvraag + N_EXTRA versies, allemaal uit de generator."""
+    """De extra banken: per familie 1 basisvraag + N_EXTRA versies, allemaal uit de generator.
+    Een losse bank heeft een eigen toevalsreeks: een nieuwe bank verandert de andere banken dus niet."""
     from extra_banken import EXTRA
-    R = random.Random(seed); BB, var, meta = [], {}, {}
-    for b in EXTRA:
+    los = losse_banken(); R0 = random.Random(seed); BB, var, meta = [], {}, {}
+    for b in EXTRA + los:
+        R = random.Random(b['bid']) if b in los else R0
         vragen = []
         for k, g in enumerate(b['fams'], 1):
             gezien, lijst = set(), []
