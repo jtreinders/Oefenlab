@@ -9,6 +9,7 @@
      Niveau.bewaar(LIJST, NIV);                   // na een klik op een niveauknop
      Niveau.regel(LIJST, NIV);                    // zet of ververst de regel "Extra op havo/vwo: …" onder de kop
      Niveau.label(LIJST, NIV, id => boolean);     // label bij een stap of oefening; de functie zegt of hij op dat niveau voorkomt
+     Niveau.paginas(LIJST, 'vmbo');               // niveaus op een eigen pagina: {id: 'havo', naam: 'havo', pagina: 'vwo.html?niveau=havo'}
    Een samengevoegd niveau houdt zijn oude ids in `ook`, zodat links en voortgang blijven werken: {id: 'havo', naam: 'havo/vwo', ook: ['vwo']}.
    Het naamveld bepaalt bij welk schooltype een niveau hoort; met `soort: ['gt']` geef je dat zelf op. */
 (function () {
@@ -61,5 +62,19 @@
     if (i < 1 || !vind(lijst, id)) return '';
     return ` <span class="nivlabel">${i === lijst.length - 1 ? '' : 'vanaf '}${lijst[i].naam}</span>`;
   }
-  window.Niveau = {start, bewaar, regel, label, soorten, gekozen};
+  /* Niveaus op een eigen pagina. Een klik op zo'n niveaulink wordt onthouden. Met `hier` (het niveau van deze pagina) gaat een leerling
+     die eerder een ander niveau koos meteen naar die pagina. Niet bij een link met ? of #, en niet als hij terugkomt van een hulplink. */
+  function paginas(lijst, hier) {
+    document.querySelectorAll('.nivlink').forEach(a => a.addEventListener('click', () => {
+      const n = lijst.find(x => x.pagina === a.getAttribute('href'));
+      if (n) bewaar(lijst, n.id);
+    }));
+    if (!hier || location.search || location.hash) return;
+    try { if (JSON.parse(sessionStorage.getItem('oefenlab_uitleghulp_terug') || 'null')?.pad === location.pathname) return; } catch (e) { /* geen hulplink */ }
+    const site = gekozen(), past = n => soorten(n).some(s => site.includes(s));
+    if (!site.length || past(vind(lijst, hier))) return;
+    const n = lijst.find(x => x.pagina && past(x));
+    if (n) location.replace(n.pagina);
+  }
+  window.Niveau = {start, bewaar, regel, label, paginas, soorten, gekozen};
 })();
