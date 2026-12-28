@@ -1,4 +1,4 @@
-import { getal } from './elektronica-proeven.mjs';
+import { getal } from './elektronica-proeven.js';
 
 const blue = '#1d4f91', orange = '#a64013', violet = '#7043a0';
 const path = (d, extra = '') => `<path d="${d}" ${extra}/>`;

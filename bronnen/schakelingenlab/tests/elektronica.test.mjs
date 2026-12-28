@@ -1,10 +1,10 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import { mazen, stap, rlc, opamp, filter, junctie, bjt, mosfet, emc } from '../../../site/natuurkunde/schakelingenlab/elektronica-model.mjs';
-import { onbalans } from '../../../site/natuurkunde/elektriciteitsnetlab/onbalans.mjs';
-import { proeven } from '../../../site/natuurkunde/schakelingenlab/elektronica-proeven.mjs';
-import { circuit, detail, graph } from '../../../site/natuurkunde/schakelingenlab/elektronica-beeld.mjs';
-import { vragen } from '../../../site/natuurkunde/schakelingenlab/elektronica-vragen.mjs';
+import { mazen, stap, rlc, opamp, filter, junctie, bjt, mosfet, emc } from '../../../site/natuurkunde/schakelingenlab/elektronica-model.js';
+import { onbalans } from '../../../site/natuurkunde/elektriciteitsnetlab/onbalans.js';
+import { proeven } from '../../../site/natuurkunde/schakelingenlab/elektronica-proeven.js';
+import { circuit, detail, graph } from '../../../site/natuurkunde/schakelingenlab/elektronica-beeld.js';
+import { vragen } from '../../../site/natuurkunde/schakelingenlab/elektronica-vragen.js';
 
 const near = (a, b, tol = 1e-10) => assert.ok(Math.abs(a - b) <= tol, `${a} behoort bij ${b}`);
 
