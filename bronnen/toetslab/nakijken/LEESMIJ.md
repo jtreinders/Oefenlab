@@ -22,6 +22,7 @@ node bronnen/toetslab/nakijken/tolerantie.cjs bronnen/toetslab/src/banken/*.vrag
 | scheikunde (37 vaste banken, 1414 vragen) | nagekeken 27-12-2026 | #2526; twijfelpunten uit #2525 verwerkt 27-12-2026 |
 | wiskunde (26 vaste banken) | nagekeken 28-12-2026 | #2684 |
 | biologie (27 vaste banken) | nagekeken 28-12-2026 | #2686 |
+| aardrijkskunde (20 vaste banken) | nagekeken 28-12-2026 | #2687 |
 | de rest | nog niet | |
 
 De banken met een generator (Krachten, Vergelijkingen, Vlakke figuren, Stoffenlab, Scheidingslab) hebben
@@ -77,3 +78,9 @@ Herstel fouten dáár, niet in de bank.
 - **Afronding:** Hart en bloeddruk hbd14, Haarvaten hv23 en Nieren ni22 keurden een goed afgerond antwoord af.
 - **Op papier te begrijpen:** Ecosystemen ec16, ec25, ec26 en ec27 steunden op het lab of op een andere vraag;
   Voeding en vertering g5 vroeg om te klikken; Ademhaling en verbranding f3 verwees naar "je boek".
+
+## Wat bij aardrijkskunde is hersteld
+- **Vakinhoud:** Weer en klimaat wk06 en wk08 (achter een berg is er minder waterdamp, niet "bijna geen"); De stad
+  ds05 en Wereldsteden in de VS us17 (de uitleg zei meer dan je uit de gegevens kunt halen).
+- **Op papier te begrijpen:** Weer en klimaat wk17 verwees naar het Weerlab.
+- **Punten:** Zuid-Amerika za14 gaf 3 punten voor twee koppels; dat zijn er nu 2.
