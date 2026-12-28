@@ -4,7 +4,7 @@
 const h = (tekst, naam, na) => `<p>${tekst}</p><div data-uh-anim="${naam}"></div>${na ? `<p>${na}</p>` : ''}`;
 window.HULP_STOFFEN = Object.assign(window.HULP_STOFFEN || {}, {
   /* ---------- gas en druk (vmbo) ---------- */
-  'gv-botsen': { snap: h('Eén gasdeeltje is te klein om te voelen. Hoe kan een gas dan toch duwen? Het zijn er <b>ontzettend veel</b>, en ze houden nooit op. Denk aan hagel op een paraplu.', 'gd-hagel') },
+  'gv-botsen': { snap: h('Eén gasdeeltje is te klein om te voelen. Hoe kan een gas dan toch duwen? Het zijn er <b>ontzettend veel</b>, en ze houden nooit op. Denk aan hagel op een paraplu. Ook de lucht om je heen drukt zo. Dat zie je bij <a href="luchtdruk/index.html">Luchtdruk</a>.', 'gd-hagel') },
   'gv-warm': { snap: h('Er komt geen gas bij, en toch stijgt de druk. Dat komt alleen door de <b>snelheid</b>. Kijk wat er gebeurt in een fietsband die in de zon staat.', 'gd-band', 'Daarom staat op een spuitbus: niet in de zon leggen.') },
   'gv-duw': { snap: h('Probeer het met een fietspomp. Houd je vinger op het gat en duw. Eerst gaat het makkelijk, daarna steeds zwaarder. Let op de drukmeter: er komt geen lucht bij.', 'gd-pomp') },
   'gv-pomp': { snap: h('Waarom wordt een bal hard als je hem oppompt? De bal wordt bijna niet groter. Er komen alleen steeds meer deeltjes <b>in dezelfde ruimte</b>.', 'gd-bal') },

@@ -1,0 +1,27 @@
+/* Luchtdruk – stap voor stap. De beelden komen uit beeld.js, de getallen uit kern.js. */
+export const WALK = [
+  {id: 'overal', t: 'Lucht drukt van alle kanten', p: 'Lucht bestaat uit deeltjes die heel snel bewegen. Ze botsen steeds tegen alles aan. Al die botsingen samen geven een druk: de <b>luchtdruk</b>. Aan zee is dat ongeveer 1013 <b>hectopascal</b> (hPa). Dat is ongeveer 10 N op elke cm².',
+    b: {scene: 'overal', binnen: 1}, zie: 'Binnen en buiten is de druk gelijk. Er gebeurt niets met het blikje.'},
+  {id: 'leeg', t: 'Haal je de lucht weg, dan zie je het', p: 'Pomp alle lucht uit een blikje. Binnen botsen er geen deeltjes meer tegen de wand. Buiten nog wel. De buitenlucht drukt het blikje in elkaar. Een ruimte zonder lucht heet een <b>vacuüm</b>. Een vacuüm trekt niet. De lucht erbuiten duwt.',
+    b: {scene: 'overal', binnen: 0}, zie: 'Alleen de pijlen van buiten zijn er nog.'},
+  {id: 'hoogte', t: 'Hoger is de druk lager', p: 'Luchtdruk komt door het gewicht van de lucht boven je. Ga je omhoog, dan zit er minder lucht boven je. De druk wordt lager. Op 5,5 km hoogte is hij nog maar de helft. Een dichte zak chips staat daar bol.',
+    b: {scene: 'hoogte', h: 5500, zak: true}, zie: 'De blauwe deeltjes zitten onderaan dichter op elkaar.'},
+  {id: 'kwik', t: 'De kwikbarometer', p: 'Met een <b>barometer</b> meet je de luchtdruk. In een kwikbarometer staat een buis met kwik in een bak. Boven het kwik is het vacuüm. De lucht drukt op het kwik in de bak. Daardoor blijft het kwik in de buis ongeveer 760 mm hoog staan.',
+    b: {scene: 'kwik', p: 1013}, zie: 'Wordt de luchtdruk groter, dan stijgt het kwik.'},
+  {id: 'doos', t: 'De doosbarometer', p: 'Kwik is giftig. Thuis hangt daarom een <b>doosbarometer</b>. Daarin zit een dun metalen doosje, bijna zonder lucht. Bij een hogere luchtdruk wordt het doosje verder ingedrukt. Een hefboom maakt die kleine beweging groter en draait de wijzer.',
+    b: {scene: 'doos', p: 1025, was: 1000}, zie: 'De druk steeg van 1000 naar 1025 hPa.'},
+  {id: 'over', t: 'Overdruk en onderdruk', p: 'Vergelijk de druk binnen met de druk buiten. Is hij binnen groter, dan heet het verschil <b>overdruk</b>. Is hij binnen kleiner, dan heet het <b>onderdruk</b>. Een bandenspanningsmeter wijst de overdruk aan. In een platte band met een gat is nog steeds lucht van 1 bar.',
+    b: {scene: 'meter', p: 600}, zie: 'In een dicht potje jam is onderdruk. Het deksel wordt aangedrukt.'},
+  {id: 'zuignap', t: 'Een zuignap wordt aangedrukt', p: 'Duw je een zuignap plat, dan gaat er lucht onder vandaan. Onder het rubber is de druk nu lager. De buitenlucht drukt de zuignap vast. De kracht reken je uit met <b>F = p · A</b>. Neem voor p het drukverschil. Bij 800 hPa verschil is dat 8,0 N/cm². Op 20 cm² geeft dat 8,0 · 20 = <b>160 N</b>.',
+    b: {scene: 'zuignap', p: 200, A: 20, m: 10}, zie: 'Aan deze zuignap kan 10 kg hangen.'},
+  {id: 'rietje', t: 'Drinken met een rietje', p: 'Je zuigt drinken niet omhoog. In je mond maak je de druk een beetje lager. Op het drinken in het glas drukt de gewone lucht. Die duwt het drinken het rietje in.',
+    b: {scene: 'rietje', p: 990}, zie: 'Een verschil van ruim 20 hPa is al genoeg.'},
+  {id: 'kolom', t: 'Rekenen: hoe hoog komt het?', min: 'hv', p: 'Een kolom vloeistof geeft onderaan een druk <b>p = ρ · g · h</b>. De luchtdruk houdt die kolom omhoog, dus h = p/(ρ · g). Voor water geeft dat h = 1,013·10⁵/(1000 · 9,81) = <b>10,3 m</b>. Hoger kun je water niet opzuigen, ook niet met de beste pomp.',
+    b: {scene: 'kwik', p: 1013, stof: 'water'}, zie: 'Een barometer met water is hoger dan een huis van drie verdiepingen.'},
+  {id: 'hooglaag', t: 'Hoge en lage druk maken het weer', p: 'De luchtdruk is niet overal even groot. In een <b>lagedrukgebied</b> (L) stijgt de lucht. Hij koelt af en er ontstaan wolken en regen. In een <b>hogedrukgebied</b> (H) daalt de lucht. Hij wordt warmer en wolken lossen op.',
+    b: {scene: 'doorsnee'}, zie: 'Volg één stip. Hij gaat steeds rond.'},
+  {id: 'wind', t: 'Wind waait van hoog naar laag', p: 'Lucht stroomt van hoge druk naar lage druk. Dat is <b>wind</b>. Door de draaiing van de aarde gaat hij niet recht, maar met een bocht. Op een weerkaart verbindt een <b>isobaar</b> plaatsen met dezelfde luchtdruk. Liggen de isobaren dicht bij elkaar, dan waait het hard.',
+    b: {scene: 'kaart', d: 32}, zie: 'Om L draait de lucht tegen de wijzers van de klok in.'},
+  {id: 'voorspel', t: 'Zelf het weer voorspellen', p: 'Kijk niet alleen naar het getal, maar ook of het <b>stijgt of daalt</b>. Daalt de barometer snel, dan komt er vaak regen en wind. Stijgt hij, dan wordt het meestal droger. Zeker is het nooit. Een weerbericht gebruikt nog veel meer metingen.',
+    b: {scene: 'verloop'}, zie: 'De druk daalt al voordat de regen komt.'}
+];

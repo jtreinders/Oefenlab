@@ -1,0 +1,138 @@
+<!DOCTYPE html>
+<html lang="nl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Luchtdruk | Oefenlab</title>
+<link rel="canonical" href="https://jtreinders.nl/natuurkunde/luchtdruk/index.html">
+<meta name="description" content="Ontdek waarom een zuignap blijft zitten, hoe een barometer werkt en hoe hoge en lage luchtdruk het weer maken. Reken met overdruk en onderdruk.">
+<link rel="stylesheet" href="../../gedeeld/oefenlab.css">
+<link rel="stylesheet" href="../../gedeeld/lab.css">
+<link rel="stylesheet" href="../../gedeeld/stappenlab.css">
+<link rel="icon" href="data:,">
+<script src="../../gedeeld/vraag-in-beeld.js"></script>
+<script src="../../gedeeld/onderwijsvisie.js" defer></script>
+</head>
+<body data-vak="natuurkunde">
+<div class="wrap">
+  <header class="top">
+    <div style="min-width:0"><h1 class="logo">Luchtdruk <small>barometer, onderdruk en het weer</small></h1><oefenlab-visie></oefenlab-visie></div>
+    <span class="score" id="score" aria-live="polite"></span>
+    <div class="nivwrap"><span>niveau</span><div class="seg" id="niv" role="group" aria-label="Niveau"></div></div>
+    <nav class="tabs" role="tablist" aria-label="Werkvorm">
+      <button type="button" role="tab" data-tab="vrij" aria-selected="true">Vrij proberen</button>
+      <button type="button" role="tab" data-tab="uitleg" aria-selected="false">Uitleg</button>
+      <button type="button" role="tab" data-tab="oefen" aria-selected="false">Oefenen</button>
+    </nav>
+    <a class="leren-link" href="../../leren/index.html?lab=luchtdruk">Zo leer je dit</a>
+  </header>
+
+  <div class="layout">
+    <main class="left" id="left"></main>
+    <aside class="viewer-card" aria-label="Beeld">
+      <div class="stage" id="stage"><svg id="beeld" viewBox="0 0 480 330" role="img" aria-label="Een barometer en luchtdeeltjes"></svg></div>
+      <div class="vbar"><button type="button" class="chipbtn" id="pauze" aria-pressed="false">Pauzeren</button></div>
+      <div class="legend plegend" id="legenda"></div>
+      <div class="caption" id="caption" aria-live="polite"></div>
+    </aside>
+  </div>
+
+  <details class="card uitklap">
+    <summary>Bekijk drie echte beelden</summary>
+    <p>Vergelijk de wolken bij IJsland met de weerkaart in dit lab. Welke kant draait de lucht op?</p>
+    <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,260px),1fr));gap:18px">
+      <figure style="margin:0">
+        <img src="foto/laag.webp" width="640" height="555" loading="lazy" alt="Een grote spiraal van witte wolken boven zee, gezien vanuit de ruimte." style="display:block;width:100%;height:auto;aspect-ratio:4/3;object-fit:contain;background:#fff;border:1px solid var(--ol-line);border-radius:8px">
+        <figcaption class="small"><b>Lagedrukgebied bij IJsland.</b> De wolken draaien tegen de wijzers van de klok in naar het midden. Daar is de luchtdruk het laagst. Beeld: NASA/GSFC, MODIS Rapid Response Team, Jacques Descloitres, publiek domein, via <a href="https://commons.wikimedia.org/wiki/File:Low_pressure_system_over_Iceland.jpg">Wikimedia Commons</a>. Verkleind.</figcaption>
+      </figure>
+      <figure style="margin:0">
+        <img src="foto/doosje.webp" width="640" height="480" loading="lazy" alt="Een rond, geribbeld metalen doosje met een hefboompje en een draadje." style="display:block;width:100%;height:auto;aspect-ratio:4/3;object-fit:contain;background:#fff;border:1px solid var(--ol-line);border-radius:8px">
+        <figcaption class="small"><b>Een doosbarometer zonder kast.</b> Het ribbeldoosje is bijna leeg. De lucht drukt het in. Het draadje draait de as van de wijzer. Beeld: FranzKK, <a href="https://creativecommons.org/licenses/by-sa/3.0/deed.nl">CC BY-SA 3.0</a>, via <a href="https://commons.wikimedia.org/wiki/File:Design_of_aneroid_barometer_aneroid_cell.JPG">Wikimedia Commons</a>. Verkleind.</figcaption>
+      </figure>
+      <figure style="margin:0">
+        <img src="foto/bollen.webp" width="640" height="463" loading="lazy" alt="Oude prent met twee groepen paarden die aan een bol trekken." style="display:block;width:100%;height:auto;aspect-ratio:4/3;object-fit:contain;background:#fff;border:1px solid var(--ol-line);border-radius:8px">
+        <figcaption class="small"><b>De bollen van Maagdenburg.</b> Paarden trekken aan twee halve bollen zonder lucht erin. De buitenlucht houdt de bollen samen. Beeld: Gaspar Schott, 17e eeuw, publiek domein, via <a href="https://commons.wikimedia.org/wiki/File:Magdeburger-Halbkugeln.jpg">Wikimedia Commons</a>. Verkleind.</figcaption>
+      </figure>
+    </div>
+  </details>
+
+  <details class="card docent uitklap">
+    <summary>Voor de docent: model en bronnen</summary>
+    <p><b>Leerstof.</b> Luchtdruk voor vmbo en klas 3 havo/vwo. Dit lab hoort bij <a href="../druk.html">Druk</a> (p = F / A) en <a href="../gaslab.html">Gassen en druk</a> (deeltjesmodel en gaswetten). Vloeistofdruk op diepte staat bij <a href="../drijvenlab/index.html">Drijven</a>.</p>
+    <p><b>Examen 2027.</b> De barometer en luchtdruk bij het weer staan niet in de syllabus van NaSk 1. Het is leerstof voor de onderbouw en voor het schoolexamen. Rekenen met p = F / A hoort er wel bij.</p>
+    <p><b>Hoogte.</b> De grafiek is de internationale standaardatmosfeer tot 11 km: p = 1013 · (1 − h/44330)<sup>5,255</sup>. De echte druk wisselt per dag. De stippen zijn volgens de dichtheid verdeeld.</p>
+    <p><b>Barometer.</b> De hoogte van het kwik en het water is berekend met ρ = 13 600 en 1000 kg/m³ en g = 9,81 m/s². De damp boven het water is niet meegerekend. Met water van 20 °C komt de kolom daardoor ongeveer 0,2 m lager.</p>
+    <p><b>Zuignap.</b> De kracht is het drukverschil keer de oppervlakte. Er lekt in het model geen lucht. Voor het gewicht is g = 10 N/kg gebruikt.</p>
+    <p><b>Weer.</b> Doorsnede, kaart en de drie dagen zijn schematisch en geen echte metingen. De draairichting klopt voor het noordelijk halfrond. Het verband tussen luchtdruk en weer is een vuistregel. Meer staat bij <a href="../../aardrijkskunde/weerlab/index.html">Weer en klimaat</a>.</p>
+    <p><b>Nakijken.</b> Antwoorden mogen 2 % afwijken. Bij aflezen uit de grafiek mag het 7 % zijn. Omrekenen moet precies kloppen.</p>
+  </details>
+</div>
+
+
+
+<!-- over-dit-onderdeel: gemaakt door tools/over_onderdeel.py -->
+<details class="over-onderdeel" style="max-width:68ch;margin:32px auto 16px;padding:0 16px;font-size:15px;line-height:1.5;color:#4a5568">
+<summary style="cursor:pointer;padding:12px 0">Over dit onderdeel</summary>
+<p>Luchtdruk: barometer, kwikbarometer, doosbarometer, hectopascal, pascal, bar, N/cm², vacuüm, overdruk, onderdruk, zuignap, rietje, halve bollen van Maagdenburg, luchtdruk op hoogte, kookpunt op een berg, hogedrukgebied, lagedrukgebied, isobaren, wind, weerkaart, p = ρ·g·h. Vmbo en klas 3 havo en vwo.</p>
+<p>Natuurkunde · Gassen en materialen · beide</p>
+<p>Wat je hier leert:</p>
+<ul><li>Je kunt uitleggen waardoor luchtdruk ontstaat en waarom je er weinig van merkt.</li><li>Je kunt uitleggen hoe de luchtdruk verandert als je hoger komt.</li><li>Je kunt uitleggen hoe een barometer werkt en hem aflezen.</li><li>Je kunt luchtdruk omrekenen tussen hPa, Pa, bar en N/cm².</li><li>Je kunt overdruk en onderdruk herkennen en berekenen.</li><li>Je kunt de kracht berekenen die een drukverschil geeft.</li><li>Je kunt uitleggen welk weer bij hoge en lage luchtdruk past.</li><li>Je kunt rekenen met p = ρ · g · h bij een barometer.</li></ul>
+<p>Wat je ziet:</p>
+<ul><li>Een blikje met luchtdeeltjes die binnen en buiten tegen de wand botsen</li><li>Een zuignap aan het plafond met een gewicht eraan</li><li>Een berg met lucht die naar boven toe dunner wordt, naast een grafiek van de luchtdruk</li><li>Een kwikbarometer met een vergrote schaal</li><li>Een doosbarometer met het bijna lege doosje dat wordt ingedrukt</li><li>Lucht die daalt bij hoge druk en stijgt bij lage druk, met wolken en regen</li><li>Een weerkaart met isobaren rond H en L</li><li>Foto van een lagedrukgebied bij IJsland vanuit de ruimte</li></ul>
+<p>Verwante onderdelen:</p>
+<ul><li><a href="../../natuurkunde/warm-huis/index.html">Het warme huis</a></li><li><a href="../../natuurkunde/warmtelab/index.html">Warmte</a></li><li><a href="../../natuurkunde/gaslab.html">Gassen en druk</a></li><li><a href="../../natuurkunde/materialenlab.html">Materiaaleigenschappen</a></li></ul>
+</details>
+<!-- /over-dit-onderdeel -->
+<script type="module">
+import * as K from './kern.js';
+import {startLab} from '../../gedeeld/stappenlab.js';
+import {teken} from './beeld.js';
+import {WALK} from './uitleg.js';
+import {HULP} from './uitleghulp.js';
+const {komma: k, n0, DING} = K, schuif = (k, label, min, max, step, toon) => ({soort: 'schuif', k, label, min, max, step, toon}), knoppen = (k, label, opties) => ({soort: 'knoppen', k, label, opties}), hoofd = t => t[0].toUpperCase() + t.slice(1), lijst = (k, label, opties) => ({soort: 'lijst', k, label, opties});
+startLab({
+  app: 'luchtdruk', niveau: 'vmbo', kern: K, walk: WALK, hulp: HULP, teken,
+  vrij: {
+    begin: {scene: 'zuignap', bi: '1', h: 2000, p: 1013, st: 'kwik', dp: 1013, id: 'band', zp: 400, A: 20, m: 5, rp: 1005, d: '32'},
+    scenes: [
+      {id: 'zuignap', n: 'De zuignap aan het plafond', t: 'Hoeveel kilogram kun je eraan hangen voordat hij loslaat?'},
+      {id: 'overal', n: 'Het leeggepompte blikje', t: 'Pomp de lucht eruit. Wat doet de buitenlucht?'},
+      {id: 'hoogte', n: 'Omhoog de berg op', t: 'Ga van zee naar de top. Let op de druk en op de zak chips.'},
+      {id: 'kwik', n: 'De barometer van kwik of water', t: 'Verander de luchtdruk. Kies daarna water in plaats van kwik.'},
+      {id: 'doos', n: 'De doosbarometer', t: 'Maak de luchtdruk hoger en lager. Kijk naar het doosje.'},
+      {id: 'meter', n: 'Overdruk en onderdruk', t: 'Vergelijk zes voorwerpen. Waar is de druk binnen kleiner dan buiten?'},
+      {id: 'rietje', n: 'Drinken met een rietje', t: 'Maak de druk in de mond lager tot je kunt drinken.'},
+      {id: 'doorsnee', n: 'Hoge en lage druk: van opzij', t: 'Volg de lucht. Waar ontstaan wolken?'},
+      {id: 'kaart', n: 'Hoge en lage druk: op de kaart', t: 'Zet de isobaren dichter bij elkaar. Wat doet de wind?'},
+      {id: 'verloop', n: 'Drie dagen met een barometer', t: 'Kijk wat er gebeurt als de druk daalt en weer stijgt.'}
+    ],
+    bediening: (V, nv, s) => ({
+      zuignap: [schuif('zp', 'Druk onder het rubber', 0, 1000, 50, x => `${n0(x)} hPa`), schuif('A', 'Oppervlakte', 5, 60, 5, x => `${x} cm²`), schuif('m', 'Massa eraan', 0, 40, 1, x => `${x} kg`)],
+      overal: [knoppen('bi', 'In het blikje', [['1', 'gewone lucht'], ['0', 'leeggepompt']])],
+      hoogte: [schuif('h', 'Hoogte', 0, 11000, 250, x => `${n0(x)} m`)],
+      kwik: [schuif('p', 'Luchtdruk', 970, 1045, 1, x => `${n0(x)} hPa`), knoppen('st', 'Vloeistof', [['kwik', 'kwik'], ['water', 'water']])],
+      doos: [schuif('dp', 'Luchtdruk', 960, 1045, 1, x => `${n0(x)} hPa`)],
+      meter: [lijst('id', 'Voorwerp', Object.entries(DING).map(([i, d]) => [i, d.naam]))],
+      rietje: [schuif('rp', 'Druk in de mond', 990, 1013, 1, x => `${n0(x)} hPa`)],
+      doorsnee: [], verloop: [],
+      kaart: [knoppen('d', 'Isobaren', [['46', 'ver uit elkaar'], ['32', 'gewoon'], ['22', 'dicht bij elkaar']])]
+    })[s.id],
+    toestand: (V, nv, s) => {
+      if (s.id === 'zuignap') { const dp = 1000 - V.zp, F = K.kracht(dp, V.A), houdt = 10 * V.m <= F; return {beeld: {scene: 'zuignap', p: V.zp, A: V.A, m: V.m}, rijen: [['drukverschil', `${n0(dp)} hPa = ${k(dp / 100)} N/cm²`], ['kracht van de lucht', `${k(F)} N`], ['gewicht', `${10 * V.m} N`]], titel: houdt ? 'De zuignap houdt' : 'De zuignap laat los', tekst: houdt ? 'De lucht drukt minstens zo hard als het gewicht trekt.' : 'Het gewicht is groter dan de kracht van de lucht.', uit: `F = p · A = ${k(dp / 100)} · ${V.A} = ${k(F)} N.`}; }
+      if (s.id === 'overal') { const l = V.bi === '1'; return {beeld: {scene: 'overal', binnen: +V.bi, herstart: true}, titel: l ? 'Er gebeurt niets' : 'Het blikje klapt in elkaar', tekst: l ? 'Binnen en buiten is de druk even groot.' : 'De buitenlucht drukt. Binnen drukt niets terug.', uit: 'Een vacuüm trekt niet. De lucht aan de andere kant duwt.'}; }
+      if (s.id === 'hoogte') { const p = K.druk(V.h); return {beeld: {scene: 'hoogte', h: V.h, zak: true}, rijen: [['luchtdruk', `${n0(p)} hPa`], ['deel van de druk aan zee', `${Math.round(100 * p / K.P0)} %`], ['kookpunt van water', `${Math.round(K.kook(p))} °C`]], titel: `${n0(p)} hPa op ${n0(V.h)} m`, tekst: V.h < 500 ? 'Hier is de druk bijna het grootst.' : 'Boven je zit nu minder lucht. De druk is lager.', uit: 'Per 5,5 km omhoog halveert de druk ongeveer.'}; }
+      if (s.id === 'kwik') { const h = K.kolom(V.p, V.st), w = V.st === 'water'; return {beeld: {scene: 'kwik', p: V.p, stof: V.st}, rijen: [['luchtdruk', `${n0(V.p)} hPa`], ['hoogte van de kolom', w ? `${k(+h.toFixed(2))} m` : `${Math.round(1000 * h)} mm`]], titel: w ? 'Water komt ruim 10 meter hoog' : `${Math.round(1000 * h)} mm kwik`, tekst: w ? 'Water heeft een veel kleinere dichtheid dan kwik. De kolom is dus veel hoger.' : 'Hogere luchtdruk duwt het kwik verder omhoog.', uit: nv === 'hv' ? `h = p/(ρ · g) = ${n0(V.p * 100)}/(${w ? '1000' : '13 600'} · 9,81) = ${k(h)} m.` : 'Kwik is 13,6 keer zo zwaar als evenveel water.'}; }
+      if (s.id === 'doos') { const w = K.weer(V.dp); return {beeld: {scene: 'doos', p: V.dp}, rijen: [['in pascal', `${n0(100 * V.dp)} Pa`], ['in N/cm²', k(V.dp / 100)]], titel: `${n0(V.dp)} hPa`, tekst: hoofd(K.WEERNAAM[w]) + '.', uit: 'Let vooral op of de druk stijgt of daalt. Dat zegt meer dan het getal zelf.'}; }
+      if (s.id === 'meter') { const D = DING[V.id], v = D.p - 1000; return {beeld: {scene: 'meter', p: D.p}, titel: `${D.De}: ${v > 0 ? 'overdruk' : 'onderdruk'}`, tekst: `Het verschil met buiten is ${n0(Math.abs(v))} hPa.`, uit: v > 0 ? 'Maak je er een gat in, dan stroomt er lucht naar buiten.' : 'Maak je er een gat in, dan stroomt er lucht naar binnen.'}; }
+      if (s.id === 'rietje') { const h = 100 * K.kolom(K.P0 - V.rp, 'water'); return {beeld: {scene: 'rietje', p: V.rp}, rijen: [['drukverschil', `${n0(K.P0 - V.rp)} hPa`]], titel: h > 20.3 ? 'Je drinkt!' : 'Nog niet in je mond', tekst: 'De lucht drukt op het drinken in het glas en duwt het omhoog.', uit: 'Elke hPa verschil geeft ongeveer 1 cm water.'}; }
+      if (s.id === 'doorsnee') return {beeld: {scene: 'doorsnee'}, titel: 'Wolken bij lage druk', tekst: 'Stijgende lucht koelt af. Daar ontstaan wolken.', uit: 'Bij de H komt lucht naar beneden. Die wordt samengeperst en dus warmer. Wolken lossen op.'};
+      if (s.id === 'kaart') { const d = +V.d; return {beeld: {scene: 'kaart', d}, titel: d < 30 ? 'Harde wind' : d < 40 ? 'Matige wind' : 'Weinig wind', tekst: 'De lucht draait uit H naar buiten en in L naar binnen.', uit: 'Tussen twee isobaren is het drukverschil hier 5 hPa. Hoe korter de afstand, hoe harder de lucht wordt geduwd.'}; }
+      return {beeld: {scene: 'verloop'}, titel: 'Eerst dalen, dan regen', tekst: 'De druk begint al te dalen als het nog droog is.', uit: 'Daarom keken mensen vroeger elke dag op de barometer. Eén keer kijken zegt weinig, vergelijken wel.'};
+    }
+  },
+  start: () => ({beeld: {scene: 'doos', p: 1013}, titel: 'Een doosbarometer', tekst: 'De lucht drukt een bijna leeg doosje in.'})
+});
+</script>
+<script src="../../terug.js" defer></script>
+</body>
+</html>

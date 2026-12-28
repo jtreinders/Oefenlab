@@ -2281,6 +2281,14 @@ window.ONDERDELEN = [
   },
   {
     vak: "natuurkunde", onderwerp: "materie",
+    titel: "Luchtdruk", schooltype: "beide", bouw: "onderbouw", kwaliteitsstatus: "ontwikkeling",
+    soort: "Lab",
+    tekst: "Hang een gewicht aan een zuignap, lees een barometer af en ontdek hoe luchtdruk het weer maakt.", zoektekst: "Luchtdruk: barometer, kwikbarometer, doosbarometer, hectopascal, pascal, bar, N/cm², vacuüm, overdruk, onderdruk, zuignap, rietje, halve bollen van Maagdenburg, luchtdruk op hoogte, kookpunt op een berg, hogedrukgebied, lagedrukgebied, isobaren, wind, weerkaart, p = ρ·g·h. Vmbo en klas 3 havo en vwo.",
+    plaatje: "img/luchtdruk.jpg",
+    bestand: "natuurkunde/luchtdruk/index.html"
+  },
+  {
+    vak: "natuurkunde", onderwerp: "materie",
     titel: "Materiaaleigenschappen",
     schooltype: "beide", bouw: "beide",
     soort: "Lab",

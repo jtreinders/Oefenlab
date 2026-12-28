@@ -14432,6 +14432,27 @@
     ]
   },
   {
+    "id": "luchtdruk-nieuw",
+    "publicatiedatum": null,
+    "titel": "Nieuw: Luchtdruk",
+    "omschrijving": "Nieuw bij natuurkunde: Luchtdruk. Hang een gewicht aan een zuignap, pomp een blikje leeg, neem een zak chips mee de berg op en lees een barometer af. Ontdek ook waarom het bij lage druk vaak regent en hoe je een weerkaart leest. Met oefentoets.",
+    "vak": "natuurkunde",
+    "lab": "natuurkunde/luchtdruk/index.html",
+    "onderdeel": null,
+    "url": null,
+    "type": "nieuw",
+    "prs": [
+      2709
+    ],
+    "status": "concept",
+    "publicatiebewijs": null,
+    "bewijsbestanden": [
+      "natuurkunde/luchtdruk/index.html",
+      "natuurkunde/luchtdruk/kern.js",
+      "onderdelen.js"
+    ]
+  },
+  {
     "id": "elektriciteit-in-huis-nieuw",
     "publicatiedatum": null,
     "titel": "Nieuw: Elektriciteit in huis",
