@@ -14487,6 +14487,27 @@
     ]
   },
   {
+    "id": "hulpknoppen-bewegen-trainen",
+    "publicatiedatum": null,
+    "titel": "Hulpknoppen bij bewegen, tactiek en trainen",
+    "omschrijving": "Bij Sportbewegingen, Tactiek bij teamsporten en Trainen en conditie staat onder lastige stappen nu de knop Ik snap het nog niet. Een korte animatie laat bijvoorbeeld zien waarom een last dicht bij je lichaam lichter voelt, of hoe een team een speler vrijspeelt.",
+    "vak": "lichamelijke-opvoeding",
+    "lab": null,
+    "onderdeel": "Uitleg bij bewegen, tactiek en trainen",
+    "url": null,
+    "type": "verbeterd",
+    "prs": [
+      2629
+    ],
+    "status": "concept",
+    "publicatiebewijs": null,
+    "bewijsbestanden": [
+      "natuurkunde/bewegingsanalyselab/uitleghulp.js",
+      "natuurkunde/tactieklab/uitleghulp.js",
+      "biologie/trainingslab/uitleghulp.js"
+    ]
+  },
+  {
     "id": "hulpknoppen-techniek-energie-voertuigen",
     "publicatiedatum": null,
     "titel": "Extra uitleg met animaties in zes technieklabs",
