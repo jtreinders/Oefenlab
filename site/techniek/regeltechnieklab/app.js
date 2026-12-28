@@ -3,6 +3,8 @@ import {chart} from '../mechatronica/grafiek.js';
 import {defaults, initial, step, dt, rpm, flows, disturbanceAt, targetFor, targetUnit, response, frequency, margins} from './model.js';
 import {processDrawing} from './procesbeeld.js';
 import {modules} from './lessen.js';
+import '../../gedeeld/uitleghulp.js';
+import {HULP} from './uitleghulp.js';
 import {koppel, simuleer, naarModel} from './oefenvragen.js';
 
 const fields={
@@ -247,4 +249,4 @@ start(modules.map(lesson=>{
   const module=koppel({...lesson});
   module.mount=ctx=>module.id==='staprespons'?stepResponse(module,ctx):module.id==='bode'?bode(module,ctx):session(module,ctx);
   return module;
-}));
+}),{hulp:HULP});

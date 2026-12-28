@@ -5,6 +5,8 @@ import {robotViewer} from './beeld.js';
 import {stations,parse,execute,poseAt,tasks,sensorActive} from './programma.js';
 import {modules} from './lessen.js';
 import {grijperbeeld} from './grijperbeeld.js';
+import '../../gedeeld/uitleghulp.js';
+import {HULP} from './uitleghulp.js';
 import {koppel,stand} from './oefenvragen.js';
 
 const axes=types.six.axes;
@@ -341,4 +343,4 @@ start(modules.map(lesson=>{
   if(module.id==='programmeren')module.practiceTitle='Programmeeropdrachten: schrijf zelf een programma';
   module.mount=ctx=>lab(module,ctx);
   return module;
-}));
+}),{hulp:HULP});
