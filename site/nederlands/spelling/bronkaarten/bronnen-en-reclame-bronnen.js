@@ -1,8 +1,8 @@
 export const uitleg = [
-  ['Wie maakt de bron?', 'De afzender is de persoon of organisatie die het bericht plaatst. Op de webpagina van het zwembad staat de afzender bovenaan. Voor openingstijden is het zwembad zelf een goede eerste bron.'],
-  ['Voor welke datum geldt het?', 'Een bericht kan oud zijn, en een nieuw bericht kan alleen voor vandaag gelden. Bekijk zowel de datum van het bericht als de periode waarover het gaat.'],
-  ['Welk belang speelt mee?', 'Een belang is een reden die iemand heeft om iets te willen. Bij reclame wil de afzender je bijvoorbeeld overhalen om iets te kopen. Bij de post van Noa maakt #ad de betaalde samenwerking zichtbaar.'],
-  ['Wat kun je controleren?', 'Een claim is een bewering. Een meetbare claim kun je onderzoeken, maar hij staat pas vast als er goed bewijs is. Zoek een bron die niet van de verkoper afhankelijk is. Een label als #ad vertelt wie ervoor betaalt. Het zegt op zichzelf niets over de juistheid.'],
+  ['Wie maakt de bron?', 'De afzender is de persoon of organisatie die het bericht plaatst. Op de webpagina van het zwembad staat de afzender bovenaan. Voor openingstijden is het zwembad zelf een goede eerste bron.', 'br-maker'],
+  ['Voor welke datum geldt het?', 'Een bericht kan oud zijn, en een nieuw bericht kan alleen voor vandaag gelden. Bekijk zowel de datum van het bericht als de periode waarover het gaat.', 'br-datum'],
+  ['Welk belang speelt mee?', 'Een belang is een reden die iemand heeft om iets te willen. Bij reclame wil de afzender je bijvoorbeeld overhalen om iets te kopen. Bij de post van Noa maakt #ad de betaalde samenwerking zichtbaar.', 'br-belang'],
+  ['Wat kun je controleren?', 'Een claim is een bewering. Een meetbare claim kun je onderzoeken, maar hij staat pas vast als er goed bewijs is. Zoek een bron die niet van de verkoper afhankelijk is. Een label als #ad vertelt wie ervoor betaalt. Het zegt op zichzelf niets over de juistheid.', 'br-controleren'],
 ];
 
 // De eerste optie per vraag is juist. De volgorde wordt per vraag gehusseld.

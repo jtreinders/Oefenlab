@@ -2,6 +2,7 @@ import { categorieen, statussen, si, getal, macht, wetenschappelijk, alsDiameter
 import { detailbeeldenVoor, detailAtlas } from './detailbeelden.js';
 import { alleDetailbeeldenVoor, heeftDetailtype } from './objectbeelden.js';
 import { maakWerkvormen, bekend } from './werkvormen.js';
+import { HULP } from './uitleghulp.js';
 import { koppeling } from './koppeling.js';
 
 const $ = selector => document.querySelector(selector);
@@ -321,7 +322,7 @@ document.addEventListener('keydown', event => {
 });
 
 // Een klik in het zoombeeld: in Vrij proberen een kaartje, in Oefenen mogelijk het antwoord.
-let werkvormen = null;
+let werkvormen = null, hervatUitleg = null;
 function toonVoorwerp(o) {
  $('#voorwerp').hidden = !o;
  if (!o) return;
@@ -356,7 +357,7 @@ if (objects.length) {
  for (const [id,label] of Object.entries(categorieen)) $('#categorie').add(opt(id,label));
  for (const [id,label] of Object.entries(statussen)) $('#meetstatus').add(opt(id,label));
  filter();
- werkvormen = maakWerkvormen(byId, focusObject, zoomapp);
+ werkvormen = maakWerkvormen(byId, focusObject, zoomapp, HULP);
  const tabs = [...document.querySelectorAll('[role=tab]')];
  let vrijeSchaal = zoomapp.doel;
  function open(id, focus = false) {
@@ -384,6 +385,8 @@ if (objects.length) {
      open(tabs[index].getAttribute('aria-controls'),true);
    };
  }
+ hervatUitleg = () => { const terug = UitlegHulp.hervat(); if (terug && werkvormen.hervat(terug)) open('uitleg'); };
 }
 zoomapp.breedte(1);
 toonMacht(1);
+hervatUitleg?.();

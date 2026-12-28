@@ -4,5 +4,11 @@
  "ondertitel": "a + bi in het vlak",
  "beschrijving": "Tel complexe getallen op, vermenigvuldig en deel ze. Bereken de geconjugeerde, de modulus en het argument, en zie het in het complexe vlak.",
  "beeldnaam": "Het complexe vlak",
- "delen": ["complexvlak"]
+ "delen": [
+  "complexvlak"
+ ],
+ "scripts": [
+  "uitlegbeeld.js",
+  "uitlegvlak.js"
+ ]
 }

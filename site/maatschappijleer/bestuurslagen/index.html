@@ -78,6 +78,8 @@ table.over td{padding:5px;border-bottom:1px solid var(--line);vertical-align:top
 </details>
 <!-- /over-dit-onderdeel -->
 <script type="module">
+import {HULP} from './uitleghulp.js';
+const {UitlegHulp}=window;
 import {maakOefenen,keuzestap,schud,kies} from '../oefenkern.js';
 const $=s=>document.querySelector(s);
 const esc=t=>String(t).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
@@ -259,15 +261,15 @@ function schoolrouteKaart(){
   <details><summary>Zelfcheck: wie controleert het college van B&amp;W?</summary><p>De gemeenteraad. Provinciale Staten controleren Gedeputeerde Staten, niet het gemeentelijke college.</p></details>`;
 }
 const WALK=[
-  {t:'Vijf bestuurslagen',p:'Nederland wordt bestuurd op vijf niveaus: de <b>gemeente</b>, het <b>waterschap</b>, de <b>provincie</b>, het <b>Rijk</b> en de <b>Europese Unie</b>. Hoe groter het gebied, hoe hoger de laag.',b:{}},
-  {t:'De gemeente',p:'De gemeente is het dichtst bij je. Je kiest de <b>gemeenteraad</b>. De raad kiest de wethouders. De <b>burgemeester</b> wordt benoemd door de Kroon. De gemeente regelt bijvoorbeeld je paspoort, het afval en de bijstand.',b:{actief:'gem'}},
-  {t:'Het waterschap',p:'Een groot deel van Nederland ligt onder zeeniveau. Het <b>waterschap</b> zorgt voor dijken, het waterpeil en schoon water. Je kiest het algemeen bestuur. De <b>dijkgraaf</b> wordt benoemd door de Kroon.',b:{actief:'water'}},
-  {t:'De provincie',p:'Er zijn 12 provincies. Je kiest <b>Provinciale Staten</b>. De provincie regelt provinciale wegen, natuur en streekbussen. De <b>Commissaris van de Koning</b> wordt benoemd door de Kroon.',b:{actief:'prov'}},
-  {t:'Provinciale Staten kiezen de Eerste Kamer',p:'De leden van Provinciale Staten kiezen samen met de kiescolleges de <b>Eerste Kamer</b>. Daarom gaat de verkiezing voor Provinciale Staten ook over de landelijke politiek.',b:{actief:'prov',pijlEK:true}},
-  {t:'Het Rijk',p:'Het Rijk bestuurt heel Nederland. Je kiest de <b>Tweede Kamer</b>. De <b>regering</b> (Koning en ministers) bestuurt. Het Rijk regelt bijvoorbeeld defensie, de AOW en de inkomstenbelasting.',b:{actief:'rijk',pijlEK:true}},
-  {t:'De Europese Unie',p:'Nederland is lid van de <b>Europese Unie</b>. Elke vijf jaar kies je het <b>Europees Parlement</b>. De <b>Europese Commissie</b> doet voorstellen. Europese regels gaan bijvoorbeeld over handel tussen landen en de veiligheid van producten.',b:{actief:'eu'}},
-  {t:'Gekozen en benoemd',p:'In elke laag is er een <b>gekozen volksvertegenwoordiging</b> die regels vaststelt en het bestuur <b>controleert</b>. Het <b>bestuur</b> voert uit. De voorzitters van gemeente, provincie en waterschap worden niet gekozen, maar <b>benoemd</b> door de Kroon.',b:{}},
-  {t:'Een veilige schoolroute',p:'Een fictief voorbeeld: leerlingen fietsen over een gemeentelijke straat en een provinciaal fietspad naar school. Beide moeten veiliger. Wie bepaalt het beleid, voert het uit en controleert het?',extra:schoolrouteKaart,b:{}},
+  {id:'bl-vijf',t:'Vijf bestuurslagen',p:'Nederland wordt bestuurd op vijf niveaus: de <b>gemeente</b>, het <b>waterschap</b>, de <b>provincie</b>, het <b>Rijk</b> en de <b>Europese Unie</b>. Hoe groter het gebied, hoe hoger de laag.',b:{}},
+  {id:'bl-gemeente',t:'De gemeente',p:'De gemeente is het dichtst bij je. Je kiest de <b>gemeenteraad</b>. De raad kiest de wethouders. De <b>burgemeester</b> wordt benoemd door de Kroon. De gemeente regelt bijvoorbeeld je paspoort, het afval en de bijstand.',b:{actief:'gem'}},
+  {id:'bl-waterschap',t:'Het waterschap',p:'Een groot deel van Nederland ligt onder zeeniveau. Het <b>waterschap</b> zorgt voor dijken, het waterpeil en schoon water. Je kiest het algemeen bestuur. De <b>dijkgraaf</b> wordt benoemd door de Kroon.',b:{actief:'water'}},
+  {id:'bl-provincie',t:'De provincie',p:'Er zijn 12 provincies. Je kiest <b>Provinciale Staten</b>. De provincie regelt provinciale wegen, natuur en streekbussen. De <b>Commissaris van de Koning</b> wordt benoemd door de Kroon.',b:{actief:'prov'}},
+  {id:'bl-eerste-kamer',t:'Provinciale Staten kiezen de Eerste Kamer',p:'De leden van Provinciale Staten kiezen samen met de kiescolleges de <b>Eerste Kamer</b>. Daarom gaat de verkiezing voor Provinciale Staten ook over de landelijke politiek.',b:{actief:'prov',pijlEK:true}},
+  {id:'bl-rijk',t:'Het Rijk',p:'Het Rijk bestuurt heel Nederland. Je kiest de <b>Tweede Kamer</b>. De <b>regering</b> (Koning en ministers) bestuurt. Het Rijk regelt bijvoorbeeld defensie, de AOW en de inkomstenbelasting.',b:{actief:'rijk',pijlEK:true}},
+  {id:'bl-eu',t:'De Europese Unie',p:'Nederland is lid van de <b>Europese Unie</b>. Elke vijf jaar kies je het <b>Europees Parlement</b>. De <b>Europese Commissie</b> doet voorstellen. Europese regels gaan bijvoorbeeld over handel tussen landen en de veiligheid van producten.',b:{actief:'eu'}},
+  {id:'bl-gekozen',t:'Gekozen en benoemd',p:'In elke laag is er een <b>gekozen volksvertegenwoordiging</b> die regels vaststelt en het bestuur <b>controleert</b>. Het <b>bestuur</b> voert uit. De voorzitters van gemeente, provincie en waterschap worden niet gekozen, maar <b>benoemd</b> door de Kroon.',b:{}},
+  {id:'bl-schoolroute',t:'Een veilige schoolroute',p:'Een fictief voorbeeld: leerlingen fietsen over een gemeentelijke straat en een provinciaal fietspad naar school. Beide moeten veiliger. Wie bepaalt het beleid, voert het uit en controleert het?',extra:schoolrouteKaart,b:{}},
 ];
 let W=0,speel=null;const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
 function renderUitleg(){
@@ -275,18 +277,23 @@ function renderUitleg(){
   $('#left').innerHTML=`<section class="card walk"><h2>Stap voor stap</h2>
     <div class="wprog">Stap ${W+1} van ${WALK.length}<span class="wdots">${WALK.map((_,i)=>`<button type="button" aria-label="Stap ${i+1}" class="${i<W?'done':''} ${i===W?'on':''}" data-w="${i}"></button>`).join('')}</span></div>
     <div class="wstep"><h3>${W+1}. ${esc(w.t)}</h3><p>${w.p}</p>${w.extra?w.extra():''}</div>
+    ${UitlegHulp.html(w.id,HULP,{titel:w.t,laatste:W===WALK.length-1})}
     <div class="actions"><button type="button" class="btn sec" id="wvor" ${W===0?'disabled':''}>← Vorige</button><button type="button" class="btn" id="wvol" ${W===WALK.length-1?'disabled':''}>Volgende →</button><button type="button" class="btn sec" id="wspeel">${speel?'Pauzeren':'▶ Speel alles af'}</button></div></section>
   <section class="card"><h2>Overzicht</h2><div class="tablewrap"><table class="over"><thead><tr><th>Laag</th><th>Gekozen</th><th>Bestuur</th><th>Voorzitter</th></tr></thead><tbody>
     ${LAGEN.slice().reverse().map(l=>`<tr><td><b>${esc(l.naam)}</b></td><td>${esc(l.gekozen.naam)}${l.gekozen2?' en '+esc(l.gekozen2.naam)+' (indirect)':''}</td><td>${esc(l.bestuur.naam)}</td><td>${esc(l.voorzitter.naam)}</td></tr>`).join('')}
   </tbody></table></div></section>`;
   lagen(w.b);caption(w.t,w.p.replace(/<[^>]+>/g,'').split('. ')[0]+'.');
-  const ga=i=>{W=Math.max(0,Math.min(WALK.length-1,i));renderUitleg();};const stop=()=>{clearTimeout(speel);speel=null;};
+  const ga=i=>{W=Math.max(0,Math.min(WALK.length-1,i));renderUitleg();};
+  UitlegHulp.koppel({gaNaar:id=>ga(WALK.findIndex(x=>x.id===id))});const stop=()=>{clearTimeout(speel);speel=null;};
   $('#wvor').onclick=()=>{stop();ga(W-1);};$('#wvol').onclick=()=>{stop();ga(W+1);};
   document.querySelectorAll('[data-w]').forEach(b=>b.onclick=()=>{stop();ga(+b.dataset.w);});
   $('#wspeel').onclick=()=>{if(speel){stop();renderUitleg();return;}W=0;const door=()=>{if(TAB!=='uitleg'){stop();return;}if(W<WALK.length-1)speel=setTimeout(()=>{W++;renderUitleg();door();},reduce?1500:4000);else{stop();renderUitleg();}};speel=1;renderUitleg();door();};
 }
 document.addEventListener('keydown',e=>{if(TAB!=='uitleg'||e.target.closest('input,select,textarea,[role=tab]'))return;
   if(e.key==='ArrowRight'&&W<WALK.length-1){clearTimeout(speel);speel=null;W++;renderUitleg();}if(e.key==='ArrowLeft'&&W>0){clearTimeout(speel);speel=null;W--;renderUitleg();}});
+// Hulp openen zet automatisch afspelen stil.
+$('#left').addEventListener('click',e=>{if(speel&&e.target.closest('.uh-knop')){clearTimeout(speel);speel=null;$('#wspeel').textContent='▶ Speel alles af';}});
+{const vervolg=UitlegHulp.hervat();const i=vervolg?WALK.findIndex(x=>x.id===vervolg):-1;if(i>=0){W=i;kiesTab('uitleg');}}
 render();
 </script>
 <script src="../../terug.js" defer></script>

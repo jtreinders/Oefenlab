@@ -173,10 +173,114 @@ const HALVEDRAAI=(()=>{
 })();
 HALVEDRAAI.registreer('halve-draai');
 
+/* ---------- Animaties bij de overige stappen (ronde 17 van #2276), met WisBeeld en WisVlak ----------
+   CGANIM.X zijn de rekenmodellen voor de test: bronnen/tests/uitleghulp-ronde-17.test.mjs */
+const CGANIM=(()=>{
+  const {maak,zet,T,L,R,V,lijnpad,pijl,rij,nl,klem,VAK,INKT,BRUIN}=WisBeeld,pool=WisVlak.pool,AMB='#b45309',ROOD='#b3261e',GOED='#17703f';
+  const maal=([a,b],[c,d])=>[a*c-b*d,a*d+b*c],X={maal};
+
+  X.loop=[[0,0],[2,0],[2,1],[3,1],[3,4]];
+  zet('cg-lopen',maak({naam:'Twee wandelingen achter elkaar in het complexe vlak, van 0 naar 3 + 4i',hoog:236,scenes:[
+    ['Loop 2 + i: 2 naar rechts en 1 omhoog.',{p:2}],
+    ['Loop vanaf daar 1 + 3i: nog 1 naar rechts en 3 omhoog.',{p:4}],
+    ['Je bent 3 naar rechts en 4 omhoog gegaan. De som is 3 + 4i.',{t:1}]],
+  teken:s=>{const v=WisVlak(110,200,40),n=Math.min(3,Math.floor(s.p)),q=s.p-n,A=X.loop[n],B=X.loop[n+1],hier=s.p>=4?[3,4]:[A[0]+(B[0]-A[0])*q,A[1]+(B[1]-A[1])*q],pad=X.loop.slice(0,n+1).concat([hier]);
+    return v.raster(-2,6,0,4)+lijnpad(pad.slice(0,3).map(z=>v.p(...z)),{k:VAK,d:4})+(n>=2?lijnpad(pad.slice(2).map(z=>v.p(...z)),{k:AMB,d:4}):'')+(s.t>0?v.pijl(3,4,{k:INKT,o:s.t}):'')+v.punt(...hier,s.t>.5?'3 + 4i':'',{k:INKT,dx:12,dy:4,a:'start'})+T(...[v.p(1,0)[0],v.p(0,0)[1]-8],'2',{k:VAK})+(s.p>=3?T(v.p(2.5,0)[0],v.p(0,1)[1]+20,'1',{k:AMB}):'')+(s.p>=3.6?T(v.p(3,0)[0]+14,v.p(0,2.2)[1],'3',{k:AMB}):'');}}));
+
+  X.min={z:[4,1],w:[2,-3]};
+  zet('cg-omkeren',maak({naam:'De pijl van 2 − 3i draait een halve slag en komt achter de pijl van 4 + i',hoog:262,scenes:[
+    ['Dit zijn 4 + i en 2 − 3i. Je wilt 2 − 3i eraf halen.',{h:0,s:0}],
+    ['Het minteken keert de hele pijl om. Beide delen wisselen van teken: −2 + 3i.',{h:180}],
+    ['Zet de omgekeerde pijl achter 4 + i. Je komt uit op 2 + 4i.',{s:1}]],
+  teken:s=>{const v=WisVlak(150,144,32),r=Math.hypot(2,3),g=Math.atan2(-3,2)*180/Math.PI,[a,b]=pool(r,g+s.h),x=4*s.s,y=s.s;
+    return v.raster(-4,6,-3,4,{im:''})+v.pijl(4,1)+v.punt(4,1,'4 + i',{dy:22})+(s.h>1?v.pijl(2,-3,{k:AMB,o:.25}):'')+v.pijl(a+x,b+y,{van:[x,y],k:AMB})+(s.h<5?v.punt(2,-3,'2 − 3i',{k:AMB,dx:36,dy:2}):s.h>175&&s.s<.05?v.punt(-2,3,'−2 + 3i',{k:AMB}):'')+(s.s>.95?v.punt(2,4,'2 + 4i',{k:INKT,dx:36,dy:14}):'');}}));
+
+  X.vakken={a:[1,2],b:[3,1],cel:[3,1,6,2],uit:[1,7]};
+  zet('cg-vakken',maak({naam:'Een rechthoek met vier vakken; het vak met i in het kwadraat verandert in min 2',hoog:236,scenes:[
+    ['Zet 1 + 2i langs de ene kant en 3 + i langs de andere. Er zijn vier vakken.',{n:0}],
+    ['Vul elk vak: 1 · 3, 1 · i, 2i · 3 en 2i · i.',{n:4}],
+    ['In het laatste vak staat i². Dat is −1, dus 2i² wordt −2. Samen: 3 − 2 = 1 en i + 6i = 7i.',{t:1}]],
+  teken:s=>{const x=[96,196],y=[40,106],c=[['3','i'],['6i',s.t>.5?'−2':'2i²']];return T(146,28,'3',{k:AMB,m:20})+T(246,28,'+ i',{k:AMB,m:20})+T(66,80,'1',{k:VAK,m:20})+T(62,146,'+ 2i',{k:VAK,m:20})
+    +rij(2,r=>rij(2,k=>{const o=klem(s.n-(r*2+k)),fel=r&&k&&s.t>.5;return R(x[k],y[r],100,66,{k:fel?2:(r+k)%2?'licht':'#fff'})+T(x[k]+50,y[r]+41,c[r][k],{m:22,o,k:fel?ROOD:INKT});}))+(s.t>.5?T(196,212,'1 + 7i',{m:24,k:GOED}):'');}}));
+
+  X.kwart={z:[1,1],kwadraat:[0,2]};
+  zet('cg-kwart',maak({naam:'De hoek van 45 graden wordt twee keer achter elkaar gezet en is dan 90 graden',hoog:226,scenes:[
+    ['1 + i ligt schuin rechtsboven. De hoek is 45°.',{h:45,r:Math.SQRT2}],
+    ['Vermenigvuldig met 1 + i. Er komt weer 45° bij, en de pijl wordt langer.',{h:90,r:2}],
+    ['45° + 45° = 90°. De pijl wijst recht omhoog, naar 2i.',{t:1}]],
+  teken:s=>{const v=WisVlak(180,190,72),[a,b]=pool(s.r,s.h);return v.raster(-2,2,0,2,{im:''})+v.hoek(0,45,.55,'45°')+v.hoek(45,s.h,.75,s.h>80?'45°':'',{k:AMB})+v.pijl(1,1)+v.punt(1,1,'1 + i',{dx:12,dy:6,a:'start'})+(s.h>46?v.pijl(a,b,{k:INKT}):'')+(s.t>.5?v.punt(0,2,'2i',{k:INKT,dx:-20,dy:8}):'');}}));
+
+  X.rek={z:[2,1],w:[0,2],uit:[-2,4]};
+  zet('cg-draairek',maak({naam:'Een pijl draait eerst een kwartslag en wordt daarna twee keer zo lang',hoog:246,scenes:[
+    ['Neem z = 2 + i en vermenigvuldig met w = 2i. De afstand van w is 2 en de hoek is 90°.',{h:0,f:1}],
+    ['Eerst draaien: z gaat 90° verder.',{h:90}],
+    ['Dan rekken: de pijl wordt 2 keer zo lang. Je komt uit op −2 + 4i.',{f:2}]],
+  teken:s=>{const v=WisVlak(180,212,44),g=Math.atan2(1,2)*180/Math.PI,r=Math.sqrt(5),[a,b]=pool(r*s.f,g+s.h);return v.raster(-3,3,0,4)+v.hoek(g,g+s.h,.8,s.h>60?'90°':'',{k:AMB})+v.pijl(2,1,{o:s.h>2?.35:1})+v.punt(2,1,'2 + i')+(s.h>1?v.pijl(a,b,{k:INKT}):'')+(s.f>1.95?v.punt(-2,4,'−2 + 4i',{k:INKT,dx:-12,dy:14,a:'end'}):s.h>88&&s.f<1.05?v.punt(-1,2,'−1 + 2i',{k:INKT,dx:-12,dy:4,a:'end'}):'');}}));
+
+  X.spiegel={z:[-1,4],uit:[-1,-4],fout:[1,-4]};
+  zet('cg-vijver',maak({naam:'Een punt boven de reële as krijgt een spiegelbeeld eronder, zoals in een vijver',hoog:268,scenes:[
+    ['Zie de reële as als het water van een vijver. Boven het water ligt −1 + 4i.',{y:4}],
+    ['Het spiegelbeeld ligt even ver onder water: −1 − 4i. Je gaat niet naar links of rechts.',{y:-4}],
+    ['1 − 4i is dus fout. Dat punt ligt aan de andere kant van de imaginaire as.',{t:1}]],
+  teken:s=>{const v=WisVlak(180,134,28);return R(12,134,336,124,{k:'#e1edf9',r:false})+v.raster(-6,6,-4,4)+v.streep(-1,4,-1,Math.min(4,s.y))+v.punt(-1,4,'−1 + 4i',{dx:-12,dy:8,a:'end'})+(s.y<3.9?v.punt(-1,s.y,s.y<-3.8?'−1 − 4i':'',{k:AMB,dx:-12,dy:4,a:'end'}):'')+(s.t>0?v.punt(1,-4,'✗ 1 − 4i',{k:ROOD,dx:12,dy:4,a:'start',o:s.t}):'');}}));
+
+  X.weg={z:[1,2],uit:5};
+  zet('cg-weg',maak({naam:'Twee vakken met plus en min 2i vallen tegen elkaar weg; 1 en 4 blijven over',hoog:236,scenes:[
+    ['Reken (1 + 2i)(1 − 2i) uit met vier vakken.',{o:1}],
+    ['In twee vakken staat hetzelfde, één keer met een min en één keer met een plus. Samen is dat 0.',{o:0}],
+    ['In het laatste vak staat −4i². Dat is −4 keer −1, dus +4. Er blijft 1 + 4 = 5 over.',{t:1}]],
+  teken:s=>{const x=[96,196],y=[40,106],c=[['1','−2i'],['+2i',s.t>.5?'+4':'−4i²']];return T(146,28,'1',{k:AMB,m:20})+T(246,28,'− 2i',{k:AMB,m:20})+T(66,80,'1',{k:VAK,m:20})+T(62,146,'+ 2i',{k:VAK,m:20})
+    +rij(2,r=>rij(2,k=>{const m=r!==k;return R(x[k],y[r],100,66,{k:m?'#fff':s.t>.5?2:'licht'})+T(x[k]+50,y[r]+41,c[r][k],{m:22,o:m?.25+.75*s.o:1})+(m&&s.o<1?L(x[k]+22,y[r]+52,x[k]+78,y[r]+14,{k:ROOD,d:4,o:1-s.o}):'');}))+(s.t>.5?T(196,212,'1 + 4 = 5',{m:24,k:GOED}):'');}}));
+
+  X.afsnijden={z:[3,4],om:7,recht:5};
+  zet('cg-afsnijden',maak({naam:'Van 0 naar 3 + 4i: om de hoek lopen is 7, rechtdoor is 5',hoog:236,scenes:[
+    ['Ga van 0 naar 3 + 4i. Loop je langs de rand, dan loop je 3 + 4 = 7.',{p:1}],
+    ['De modulus is de afstand in een rechte lijn. Je snijdt dus de hoek af.',{q:1}],
+    ['Die lijn is de schuine zijde van een rechthoekige driehoek: 5. Dat is korter dan 7.',{t:1}]],
+  teken:s=>{const v=WisVlak(100,200,42),q=s.q||0,d=7*s.p,A=d<3?[d,0]:[3,d-3];return v.raster(-2,6,0,4)+lijnpad((d<3?[[0,0],A]:[[0,0],[3,0],A]).map(z=>v.p(...z)),{k:AMB,d:4})+(q>0?v.pijl(3*q,4*q):'')+v.punt(3,4,'3 + 4i',{dx:12,dy:4,a:'start'})+T(v.p(1.5,0)[0],v.p(0,0)[1]-8,'3',{k:AMB})+T(v.p(3,0)[0]+14,v.p(0,2)[1]+6,'4',{k:AMB})+(s.t>.5?T(v.p(1.2,0)[0],v.p(0,2.3)[1],'5',{k:VAK,m:22}):'');}}));
+
+  X.klim={hoek:45,extra:360};
+  zet('cg-klim',maak({naam:'Een pijl draait van de reële as omhoog tot hij naar 1 + i wijst',hoog:226,scenes:[
+    ['Begin met een pijl langs de positieve reële as. De hoek is 0°.',{h:0,d:0}],
+    ['Draai hem omhoog tot hij naar 1 + i wijst.',{h:45}],
+    ['Naast de hoek ligt een zijde van 1. Ertegenover ligt ook een zijde van 1. 1 : 1 = 1, en daar hoort 45° bij.',{d:1}]],
+  teken:s=>{const v=WisVlak(76,184,132),[a,b]=pool(Math.SQRT2,s.h);return v.raster(0,2,0,1)+(s.d>0?V([v.p(0,0),v.p(1,0),v.p(1,1)],{k:'licht',o:s.d,r:false})+L(...v.p(0,0),...v.p(1,0),{k:AMB,d:4,o:s.d})+L(...v.p(1,0),...v.p(1,1),{k:AMB,d:4,o:s.d})+T(142,204,'1',{k:AMB,o:s.d})+T(226,122,'1',{k:AMB,o:s.d}):'')+v.hoek(0,s.h,.4,Math.round(s.h)+'°')+v.pijl(a,b)+v.punt(1,1,'1 + i',{dx:12,dy:0,a:'start'});}}));
+
+  X.rondje=[33.7,393.7];
+  zet('cg-rondje',maak({naam:'Een pijl draait vanaf 33,7 graden een heel rondje en komt op dezelfde plek',hoog:236,scenes:[
+    ['De pijl wijst naar 3 + 2i. De hoek is 33,7°.',{h:33.7}],
+    ['Draai hem een heel rondje verder: 360° erbij.',{h:393.7}],
+    ['Hij wijst weer naar hetzelfde punt. 33,7° en 393,7° horen dus bij hetzelfde getal.',{t:1}]],
+  teken:s=>{const v=WisVlak(180,120,30),[a,b]=pool(Math.hypot(3,2),s.h),n=Math.max(2,Math.round(s.h/5));return v.raster(-5,5,-3,3)+lijnpad(Array.from({length:n+1},(_,i)=>{const g=s.h*i/n;return v.p(...pool(1+g/360*.9,g));}),{k:AMB,d:3.5})+v.pijl(a,b)+v.punt(3,2,'3 + 2i',{dx:12,dy:0,a:'start'})+T(70,60,nl(s.h,1)+'°',{k:AMB,m:22});}}));
+
+  X.recht={teller:[10,0],noemer:[3,1],maal:[3,-1],nTeller:[30,-10],nNoemer:[10,0],uit:[3,-1]};
+  zet('cg-rechtzetten',maak({naam:'Teller en noemer draaien samen mee tot de noemer op de reële as ligt',hoog:236,scenes:[
+    ['Je wilt 10 delen door 3 + i. De noemer ligt scheef, naast de reële as. Delen door zo’n getal is lastig.',{u:0}],
+    ['Vermenigvuldig allebei met 3 − i. Ze draaien samen even ver en worden even veel langer.',{u:1}],
+    ['De noemer ligt nu op de reële as: 10. De teller is 30 − 10i. Delen door 10 kan gewoon: 3 − i.',{t:1}]],
+  teken:s=>{const v=WisVlak(34,96,9.6),r=1+(Math.sqrt(10)-1)*s.u,g=-Math.atan2(1,3)*180/Math.PI*s.u,m=pool(r,g),t=maal([10,0],m),n=maal([3,1],m);return v.raster(-1,33,-11,8,{fijn:false,re:''})+v.pijl(...t)+v.pijl(...n,{k:AMB})+(s.u<.03?v.punt(10,0,'10',{dy:24})+v.punt(3,1,'3 + i',{k:AMB}):s.u>.97?v.punt(30,-10,'30 − 10i',{dx:-14,dy:20,a:'end'})+v.punt(10,0,'10',{k:AMB}):'')+(s.t>.5?T(240,46,'(30 − 10i) : 10 = 3 − i',{k:GOED}):'');}}));
+
+  X.terug={z:[5,5],w:[1,2],uit:[3,-1]};
+  zet('cg-terugdraaien',maak({naam:'De pijl van 5 + 5i draait terug en krimpt tot 3 − i',hoog:276,scenes:[
+    ['Deel 5 + 5i door 1 + 2i. De afstanden zijn 7,07 en 2,24. De hoeken zijn 45° en 63,4°.',{u:0,k:0}],
+    ['Delen is terugdraaien: 45° − 63,4° = −18,4°. De pijl komt onder de reële as.',{u:1}],
+    ['En krimpen: 7,07 : 2,24 ≈ 3,16. Daar ligt 3 − i.',{k:1}]],
+  teken:s=>{const v=WisVlak(70,190,32),g=Math.atan2(2,1)*180/Math.PI,r=Math.sqrt(50)*(1-s.k+s.k/Math.sqrt(5)),h=45-g*s.u,[a,b]=pool(r,h);return v.raster(-2,8,-2,5)+v.pijl(1,2,{k:AMB})+v.punt(1,2,'1 + 2i',{k:AMB,dx:-8,dy:-12})+(s.u>.02?v.pijl(5,5,{o:.3})+v.hoek(45,h,2.4,s.u>.9?'−63,4°':'',{k:AMB,ruim:30}):'')+v.punt(5,5,'5 + 5i',{dy:18,dx:36})+v.pijl(a,b,{k:s.u>.02?INKT:VAK})+(s.k>.95?v.punt(3,-1,'3 − i',{k:INKT,dy:22}):'');}}));
+
+  X.omgekeerd={r:2,g:40,uit:[.5,-40]};
+  zet('cg-omgekeerd',maak({naam:'Een punt op afstand 2 gaat naar afstand een half en spiegelt in de reële as',hoog:250,scenes:[
+    ['Punt z ligt op afstand 2, met een hoek van 40°.',{r:2,g:40}],
+    ['Voor 1 / z deel je 1 door de afstand. 2 wordt een half: het punt schiet naar binnen, door de cirkel met straal 1.',{r:.5}],
+    ['De hoek krijgt een min: van 40° naar −40°. Daar ligt 1 / z.',{g:-40}]],
+  teken:s=>{const v=WisVlak(150,136,84),z=pool(2,40),q=pool(s.r,s.g);return v.raster(-1,2,-1,1,{im:''})+v.cirkel(1,{s:1})+v.pijl(...z,{o:s.r<1.95?.35:1})+v.punt(...z,'z')+(s.r<1.95?v.pijl(...q,{k:INKT})+v.punt(...q,s.g<-38?'1 / z':'',{k:INKT,dy:24,dx:8}):'')+v.hoek(0,s.g,.3,'',{k:AMB})+T(250,214,'afstand '+nl(s.r,1),{k:AMB,m:18});}}));
+  return {X};
+})();
+
 const HULP={
   'cg-optellen':{
     snap:`<p>Reken met i zoals je met een letter rekent. Bij (2 + x) + (1 + 3x) tel je de losse getallen bij elkaar en de x'en bij elkaar: 3 + 4x. Met i gaat het precies zo.</p>
 <p>Je kunt het ook zien als twee stappen op een kaart. Het getal 2 + i betekent: 2 naar rechts, 1 omhoog. Daarna 1 + 3i: nog 1 naar rechts en 3 omhoog. Samen ben je 3 naar rechts en 4 omhoog gegaan: 3 + 4i.</p>
+<div data-uh-anim="cg-lopen"></div>
 <p>Het reële en het imaginaire deel blijven dus altijd gescheiden. Je kunt 3 + 4i niet verder optellen tot één getal.</p>`,
     voorkennis:[{naar:'imaginaire-getallen.html?tab=uitleg',tekst:'Imaginaire getallen',waarom:'Daar staat wat i is en hoe je een complex getal als punt in het vlak tekent.'}]},
   'cg-aftrekken':{
@@ -184,17 +288,20 @@ const HULP={
 <p class="uh-som">−(1 + 3i) = −1 − 3i</p>
 <p>Schrijf de haakjes eerst weg en tel daarna op. Een ander voorbeeld:</p>
 <p class="uh-som">(4 + i) − (2 − 3i) = 4 + i − 2 + 3i = 2 + 4i</p>
+<div data-uh-anim="cg-omkeren"></div>
 <p>Let op de laatste term: min keer min wordt plus, dus −(−3i) = +3i.</p>`},
   'cg-haakjes':{
     snap:`<p>Elke term in de eerste haakjes vermenigvuldig je met elke term in de tweede. Dat zijn vier producten.</p>
 <p>Een ander voorbeeld: (1 + 2i)(3 + i).</p>
+<div data-uh-anim="cg-vakken"></div>
 <p class="uh-som">1 · 3 = 3<br>1 · i = i<br>2i · 3 = 6i<br>2i · i = 2i² = −2</p>
 <p>Tel op: 3 − 2 + i + 6i = 1 + 7i.</p>
 <p>Twee fouten komen veel voor. De eerste: i² laten staan. De tweede: van 2i² het getal +2 maken. Omdat i² = −1, wordt het <b>−2</b>.</p>`},
   'cg-hoeken':{
     snap:`<p>Probeer het eerst met getallen waarbij je de hoek zo ziet.</p>
 <ul><li>Het getal i ligt recht boven 0: een hoek van 90°. Dan is i · i een hoek van 90° + 90° = 180°. Dat is de negatieve reële as. En inderdaad: i² = −1.</li>
-<li>Het getal 1 + i heeft een hoek van 45°. Dan heeft (1 + i)² een hoek van 90°: het ligt op de imaginaire as. Reken na: (1 + i)² = 1 + 2i + i² = 2i.</li></ul>`,
+<li>Het getal 1 + i heeft een hoek van 45°. Dan heeft (1 + i)² een hoek van 90°: het ligt op de imaginaire as. Reken na: (1 + i)² = 1 + 2i + i² = 2i.</li></ul>
+<div data-uh-anim="cg-kwart"></div>`,
     meer:`<p>Waarom tellen de hoeken op? Schrijf een complex getal met zijn afstand r en zijn hoek φ:</p>
 <p class="uh-som">z = r · (cos φ + i · sin φ)</p>
 <p>Vermenigvuldig je twee van zulke getallen en werk je de haakjes uit, dan staan er precies de somformules uit de goniometrie: cos(α + β) en sin(α + β). De afstanden vermenigvuldig je, de hoeken tel je op.</p>
@@ -203,9 +310,11 @@ const HULP={
     snap:`<p>Controleer het met een eenvoudig geval. Neem 2i en 3. De afstanden tot 0 zijn 2 en 3. Het product is 6i, en dat ligt op afstand 6. Dat is 2 × 3.</p>
 <p>Zet de twee regels nu naast elkaar. Vermenigvuldigen met een complex getal w doet twee dingen met een punt z:</p>
 <ol><li>het <b>draait</b> z over de hoek van w;</li><li>het <b>rekt</b> de afstand van z met de afstand van w.</li></ol>
+<div data-uh-anim="cg-draairek"></div>
 <p>Vermenigvuldig je met i, dan draai je alleen 90°, want de afstand van i is 1.</p>`},
   'cg-spiegelen':{
     snap:`<p>Het streepje boven de z lees je als 'z-streep' of 'de geconjugeerde van z'. Er verandert maar één ding: het teken voor het stuk met i.</p>
+<div data-uh-anim="cg-vijver"></div>
 <table><thead><tr><th>z</th><th>z̄</th></tr></thead><tbody>
 <tr><td>−1 + 4i</td><td>−1 − 4i</td></tr><tr><td>2 − 5i</td><td>2 + 5i</td></tr><tr><td>−2i</td><td>2i</td></tr><tr><td>5</td><td>5</td></tr></tbody></table>
 <p>Veelgemaakte fout: ook het teken van het reële deel omdraaien. Van −1 + 4i maak je dus <b>niet</b> 1 − 4i.</p>
@@ -215,11 +324,13 @@ const HULP={
 <p class="uh-som">(a + bi)(a − bi) = a² − abi + abi − b²i²</p>
 <p>De twee middelste termen zijn elkaars tegengestelde: samen 0. En −b²i² = −b² · −1 = +b². Er blijft a² + b² over.</p>
 <p>Je kent dit patroon al als het merkwaardig product (a + b)(a − b) = a² − b². Hier wordt de min een plus, door i² = −1.</p>
-<p>Nog een voorbeeld: (1 + 2i)(1 − 2i) = 1² + 2² = 5.</p>`,
+<p>Nog een voorbeeld: (1 + 2i)(1 − 2i) = 1² + 2² = 5.</p>
+<div data-uh-anim="cg-weg"></div>`,
     meer:`<p>Geconjugeerden komen vanzelf tevoorschijn bij kwadratische vergelijkingen. Is de discriminant negatief, dan zijn de twee oplossingen complex. Ze zijn dan altijd elkaars geconjugeerde, bijvoorbeeld 2 + 3i en 2 − 3i.</p>
 <p>Dat volgt uit de abc-formule. De wortel uit de negatieve discriminant geeft het imaginaire deel, één keer met een plus en één keer met een min ervoor.</p>`},
   'cg-modulus':{
     snap:`<p>Teken het getal als punt en maak er een rechthoekige driehoek van. De horizontale zijde is het reële deel. De verticale zijde is het getal dat voor de i staat. De modulus is de schuine zijde.</p>
+<div data-uh-anim="cg-afsnijden"></div>
 <p>Een voorbeeld: |1 − 2i| = √(1² + 2²) = √5 ≈ 2,24.</p>
 <p>Twee fouten komen veel voor:</p>
 <ul><li>De delen optellen: |3 + 4i| is niet 3 + 4 = 7.</li>
@@ -229,9 +340,11 @@ const HULP={
   'cg-argument':{
     snap:`<p>Kijk naar de driehoek uit de stap over de modulus. De hoek bij 0 is het argument.</p>
 <p>De tangens van die hoek is de overstaande zijde gedeeld door de aanliggende zijde. Hier: het imaginaire deel gedeeld door het reële deel. Met tan⁻¹ reken je terug naar de hoek.</p>
+<div data-uh-anim="cg-klim"></div>
 <p>Een voorbeeld: bij 1 + i is dat tan⁻¹(1 / 1) = 45°. Dat klopt: het punt ligt precies schuin rechtsboven.</p>
 <p>Krijg je een vreemd antwoord, zoals 0,588 in plaats van 33,7? Dan staat je rekenmachine op radialen in plaats van graden.</p>`,
     meer:`<p>Het argument ligt niet helemaal vast. Draai je een heel rondje verder, dan wijs je in dezelfde richting. 33,7° en 393,7° horen dus bij hetzelfde punt.</p>
+<div data-uh-anim="cg-rondje"></div>
 <p>Om verwarring te voorkomen, kiest men meestal de hoek tussen −180° en 180°. Die heet de <b>hoofdwaarde</b>.</p>
 <p>In de wiskunde werk je vaak met radialen in plaats van graden. Een halve cirkel is dan π. Het argument van 3 + 2i is 0,588 rad.</p>`},
   'cg-kwadrant':{
@@ -246,7 +359,8 @@ const HULP={
     snap:`<p>Waarom mag je teller en noemer zomaar met iets vermenigvuldigen? Omdat je de breuk dan met 1 vermenigvuldigt. De waarde verandert niet, alleen de vorm.</p>
 <p>Je kent dit van breuken: 1/2 = 3/6.</p>
 <p>Het doel is een noemer zonder i, want door een gewoon getal kun je makkelijk delen. Uit de stap over z · z̄ weet je dat een getal keer zijn geconjugeerde altijd reëel is.</p>
-<p>Een ander voorbeeld: 10 / (3 + i). Vermenigvuldig met 3 − i. De noemer wordt 3² + 1² = 10.</p>`,
+<p>Een ander voorbeeld: 10 / (3 + i). Vermenigvuldig met 3 − i. De noemer wordt 3² + 1² = 10.</p>
+<div data-uh-anim="cg-rechtzetten"></div>`,
     voorkennis:[{stap:'cg-z-zbar',tekst:'Stap: z · z̄ is een gewoon getal',waarom:'De truc werkt doordat een getal keer zijn geconjugeerde altijd reëel is.'}]},
   'cg-delen-uitrekenen':{
     snap:`<p>Houd een vaste volgorde aan.</p>
@@ -259,11 +373,13 @@ const HULP={
   'cg-delen-vlak':{
     snap:`<p>Controleer de regel met de afstanden uit dit voorbeeld.</p>
 <p class="uh-som">|5 + 5i| = √50 ≈ 7,07<br>|1 + 2i| = √5 ≈ 2,24<br>7,07 / 2,24 ≈ 3,16</p>
+<div data-uh-anim="cg-terugdraaien"></div>
 <p>En de afstand van het antwoord: |3 − i| = √10 ≈ 3,16. Dat klopt.</p>
 <p>Voor de hoeken: het antwoord heeft een negatieve hoek en ligt dus onder de reële as. Dat past bij 3 − i.</p>
 <p>Zo heb je een snelle controle. Past je uitkomst niet bij de afstand en de hoek, dan zit er een rekenfout in.</p>`,
     meer:`<p>Een bijzonder geval is 1 / z. De afstand van 1 is 1 en de hoek is 0°. Dus:</p>
 <ul><li>de afstand van 1/z is 1 gedeeld door de afstand van z;</li><li>de hoek van 1/z is min de hoek van z.</li></ul>
+<div data-uh-anim="cg-omgekeerd"></div>
 <p>Een punt ver van 0 komt dus dicht bij 0 terecht, gespiegeld in de reële as. Een voorbeeld: 1/i = −i. Controle: i · −i = −i² = 1.</p>`},
   vervolg:[
     {naar:'complexe-vergelijkingen.html',tekst:'Vergelijkingen met complexe oplossingen',waarom:'Daar gebruik je dit rekenwerk om kwadratische vergelijkingen met een negatieve discriminant op te lossen.'},

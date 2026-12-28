@@ -58,6 +58,14 @@ for (const [vak, map] of [['engels', 'grammatica'], ['frans', 'grammatica'], ['d
       stappen: () => ['wat', ...d.uitleg.voorbeelden.map((v, i) => v.id || `voorbeeld ${i + 1} zonder ID`), 'zo-doe-je-het', ...(d.uitleg.boom ? ['boom'] : [])] });
   }
 
+/* Klassiek rekenen: de lessen van een lab op klassiek-rekenblad.js, of een eigen lijst; hulp uit klassiek-uitleghulp.js. */
+const klassiek = (naam, id, stappen = async () => (await laad(`site/rekenen/${id}.js`)).lab.lessen.map(l => l.id)) => ({ naam, vak: 'rekenen', pagina: `rekenen/${id}.html`,
+  stappen: async () => [...new Set(await stappen())], hulp: async () => (await laad('site/rekenen/klassiek-uitleghulp.js')).HULP[id] });
+/* Leeslabs van Nederlands: de stap-ID staat bij `uid` in dias(). Een ID met ${…} hoort bij een lijst stappen; `reeks` geeft dan alle ID's. */
+const lees5 = (naam, map, js, reeks = {}) => ({ naam, vak: 'nederlands', pagina: `nederlands/${map}/index.html`,
+  stappen: () => alle(stuk(lees(`site/nederlands/${map}/${js}`), 'const SLEUTEL', 'let UITLEG'), /uid: ['`]([^'`]+)['`]/g).flatMap(id => reeks[id] || [id]),
+  hulp: async () => (await laad(`site/nederlands/${map}/uitleghulp.js`)).HULP });
+
 /* Wiskundelabs uit bronnen/wiskundelab/: stappen uit WALKS in lab.js, hulp uit hulp.js in dezelfde map. */
 const wis = (naam, id) => ({ naam, vak: 'wiskunde', pagina: `wiskunde/${id}.html`,
   stappen: () => alle(stuk(lees(`bronnen/wiskundelab/labs/${id}/lab.js`), 'const WALKS=[', 'const LAB='), /\{id:'([^']+)',t:/g),
@@ -65,6 +73,7 @@ const wis = (naam, id) => ({ naam, vak: 'wiskunde', pagina: `wiskunde/${id}.html
 
 /* Wiskundelabs met een los hulpbestand (gewoon script) dat window[naam] zet; de tekenhulp is site/wiskunde/uitlegbeeld.js. */
 await laad('site/wiskunde/uitlegbeeld.js');
+await laad('site/wiskunde/uitlegvlak.js');
 await laad('site/wiskunde/meetinstrumenten.js');
 await laad('site/wiskunde/uitlegrooster.js');
 const wisLos = (naam, pagina, hulpbestand, sleutel, stappen) => ({ naam, vak: 'wiskunde', pagina: `wiskunde/${pagina}`, stappen,
@@ -391,6 +400,19 @@ const LABS = [
   walk('Licht en schaduw', 'licht-en-schaduw/index.html', 'licht-en-schaduw/uitleghulp.js', 'licht-en-schaduw/uitleg.js'),
   walk('Elektriciteit in huis', 'elektriciteit-in-huis/index.html', 'elektriciteit-in-huis/uitleghulp.js', 'elektriciteit-in-huis/uitleg.js'),
   walk('Bewegingsdiagrammen', 'bewegingslab/index.html', 'bewegingslab/uitleghulp.js', 'bewegingslab/app.js'),
+  { naam: 'Machten van 10', vak: 'rekenen', pagina: 'natuurkunde/schaallab/index.html',
+    stappen: async () => Object.entries((await laad('site/natuurkunde/schaallab/werkvormen.js')).routes).flatMap(([r, st]) => st.map((_, i) => `${r}-${i}`)),
+    hulp: async () => (await laad('site/natuurkunde/schaallab/uitleghulp.js')).HULP },
+  /* Klassiek rekenen: alle hulpteksten in één bestand, met een sleutel per lab. */
+  klassiek('Cijferen', 'klassiek-cijferen'),
+  klassiek('Negenproef en elfproef', 'getalproeven'),
+  klassiek('Klassiek rekenen met breuken', 'klassieke-breuken'),
+  klassiek('Worteltrekken op papier', 'worteltrekken'),
+  klassiek('Staartdelen', 'staartdelen', async () => { const { staartStap } = await laad('site/rekenen/klassiek-uitleghulp.js'), { staartdeling } = await laad('site/rekenen/staartdelen-kern.js');
+    const V = new Function(lees('site/rekenen/staartdelen.html').match(/^const VOORBEELDEN=.*;$/m)[0] + 'return VOORBEELDEN;')();
+    return V.flatMap(([a, d, dec]) => { const sd = staartdeling(a, d, dec); return Array.from({ length: sd.stappen.length + 2 }, (_, w) => staartStap(sd, w)); }).filter(Boolean); }),
+  klassiek('Priemgetallen en ontbinden', 'priemgetallen', () => { const t = stuk(lees('site/rekenen/priemgetallen.html'), 'const UITLEG=[', '\n];');
+    return [...alle(t, /\{id:'([^']+)',t:/g), ...(t.includes('id:`zeef-${ZEEF.stappen[t-1].p}`') ? [2, 3, 5, 7].map(p => `zeef-${p}`) : []), ...(t.includes("id:t===0?'ladder-0':'ladder-stap'") ? ['ladder-0', 'ladder-stap'] : [])]; }),
   { naam: 'Druk', vak: 'natuurkunde', pagina: 'natuurkunde/druk.html',
     stappen: async () => { const uit = (await laad('site/natuurkunde/druk-uitleghulp.js')).STAPPEN, L = new Function(lees('site/natuurkunde/druk.html').match(/^const lessons=\[\n[\s\S]*?\];/m)[0] + 'return lessons;')();
       return L.map(l => l.length).join() === uit.map(r => r.length).join() ? uit.flat() : []; },
@@ -415,6 +437,24 @@ const LABS = [
   { naam: 'Trainen en conditie', vak: 'lichamelijke opvoeding', pagina: 'biologie/trainingslab/index.html',
     stappen: async () => (await laad('site/biologie/trainingslab/inhoud.js')).UITLEG.map(s => s.id ?? `'${s.titel}' heeft geen ID`),
     hulp: async () => (await laad('site/biologie/trainingslab/uitleghulp.js')).HULP },
+  lees5('Teksten lezen', 'lezen', 'lezen.js', { 'lz-raad-${x.strategie}': ['synoniem', 'omschrijving', 'voorbeeld', 'tegenstelling'].map(s => `lz-raad-${s}`), 'lz-doel-${x.antwoord}': ['informeren', 'instrueren', 'overtuigen', 'amuseren', 'activeren'].map(d => `lz-doel-${d}`) }),
+  lees5('Taal herkennen', 'taal-herkennen', 'taal.js'),
+  lees5('Tekstverbanden', 'tekstverbanden', 'tv.js', { 'tv-${n}': alle(stuk(lees('site/nederlands/tekstverbanden/tv.js'), 'const VERBAND = {', '};'), /^ {2}'?([a-z-]+)'?: \{/gm).map(n => `tv-${n}`) }),
+  lees5('Verhalen lezen', 'verhalen-lezen', 'verhalen.js'),
+  lees5('Stijlfiguren in gedichten', 'stijlfiguren-in-gedichten', 'gedichten.js'),
+  { naam: 'Bronnen en reclame', vak: 'nederlands', pagina: 'nederlands/spelling/bronnen-en-reclame.html',
+    stappen: async () => (await laad('site/nederlands/spelling/bronkaarten/bronnen-en-reclame-bronnen.js')).uitleg.map(u => u[2] ?? `'${u[0]}' heeft geen ID`),
+    hulp: async () => (await laad('site/nederlands/spelling/bronkaarten/uitleghulp.js')).HULP },
+  { naam: 'Franse literatuur', vak: 'frans', pagina: 'frans/literatuur/index.html',
+    stappen: async () => (await laad('site/frans/literatuur/gegevens.js')).VERHAAL.map(v => v[3] ?? `'${v[0]}' heeft geen ID`),
+    hulp: async () => (await laad('site/frans/literatuur/uitleghulp.js')).HULP },
+  { naam: 'Engelse literatuur', vak: 'engels', pagina: 'engels/engelse-literatuur.html',
+    stappen: () => alle(lees('site/engels/engelse-literatuur.html'), /<div data-hulp="([^"]+)"/g),
+    hulp: async () => { await laad('site/gedeeld/scenebeeld.js'); await laad('site/engels/engelse-literatuur-uitleghulp.js'); return window.HULP_LITERATUUR; } },
+  ...[['Zetels verdelen', 'zetels-verdelen'], ['Hoe een wet ontstaat', 'wetgeving'], ['Bestuurslagen', 'bestuurslagen'], ['De gemeente', 'gemeente'], ['Nieuws en desinformatie', 'nieuws'], ['De Rijksbegroting', 'rijksbegroting']].map(([naam, map]) => ({
+    naam, vak: 'maatschappijleer', pagina: `maatschappijleer/${map}/index.html`,
+    stappen: () => alle(stuk(lees(`site/maatschappijleer/${map}/index.html`), map === 'wetgeving' ? 'const STAPPEN=[' : 'const WALK=[', '\n];'), /^\s*\{id:'([^']+)'/gm),
+    hulp: async () => (await laad(`site/maatschappijleer/${map}/uitleghulp.js`)).HULP })),
   ...REKENLABS.map(rekenen)
 ];
 
