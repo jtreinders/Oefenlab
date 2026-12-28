@@ -16,4 +16,48 @@ const GHS_ALT = new Map([
 FIGS.ghs = k => GHS_ALT.has(k)
   ? `<div style="text-align:center"><img src="${GHS[k]}" alt="Rood omrande ruit. ${GHS_ALT.get(k)}" width="150" height="150" class="qimg"><div class="ol-muted" style="font-size:.85rem">Pictogram: GHS, via Wikimedia Commons (publiek domein)</div></div>`
   : '';
+
+const veilig = t => String(t ?? '').replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' })[c]);
+const komma = x => String(x).replace('.', ',').replace('-', '−');
+
+// foto:pad;beschrijving voor wie het beeld niet ziet;bronvermelding
+FIGS.foto = a => {
+  const [pad, alt, bron] = a.split(';');
+  return `<div style="text-align:center"><img src="${pad}" alt="${veilig(alt)}" class="qimg" style="max-height:320px"><div class="ol-muted" style="font-size:.85rem">${veilig(bron)}</div></div>`;
+};
+
+/* grafiek:{"x":[van,tot,stap],"y":[van,tot,stap],"xt":"…","yt":"…","lijnen":[[[x,y],…],…],"namen":["A","B"],"alt":"…"}
+   Lijnen verschillen ook in streepjes en naam, niet alleen in kleur. */
+FIGS.grafiek = a => {
+  const g = JSON.parse(a), B = 346, H = 240, l = 48, r = 20, o = 42, b = 26;
+  const X = x => l + (x - g.x[0]) / (g.x[1] - g.x[0]) * (B - l - r), Y = y => H - o - (y - g.y[0]) / (g.y[1] - g.y[0]) * (H - o - b);
+  const reeks = ([van, tot, stap]) => Array.from({ length: Math.floor((tot - van) / stap + 1e-6) + 1 }, (_, i) => Number((van + i * stap).toFixed(6)));
+  const hulp = reeks(g.x).map(x => `<path d="M${X(x).toFixed(1)} ${b}V${H - o}" stroke="#dde4ef"/><text x="${X(x).toFixed(1)}" y="${H - o + 15}" text-anchor="middle">${komma(x)}</text>`).join('')
+    + reeks(g.y).map(y => `<path d="M${l} ${Y(y).toFixed(1)}H${B - r}" stroke="#dde4ef"/><text x="${l - 6}" y="${(Y(y) + 4).toFixed(1)}" text-anchor="end">${komma(y)}</text>`).join('');
+  const nulY = g.y[0] < 0 && g.y[1] > 0 ? Y(0) : H - o;
+  const lijnen = g.lijnen.map((punten, i) => {
+    const kleur = ['#1d5fa8', '#b3261e', '#5b6472'][i % 3], streep = ['', '8 5', '3 4'][i % 3], naam = g.namen?.[i];
+    // De naam staat waar de andere lijnen boven en onder het verst weg zijn, en niet tegen de rand.
+    const hoogte = (lijn, x) => { const k = lijn.findIndex((q, n) => n && x <= q[0] && x >= lijn[n - 1][0]); if (k < 1) return null; const [p, q] = [lijn[k - 1], lijn[k]]; return p[1] + (q[1] - p[1]) * (x - p[0]) / (q[0] - p[0] || 1); };
+    let plek = null, ver = -1;
+    for (let n = 3; n <= 17; n++) {
+      const x = punten[0][0] + (punten.at(-1)[0] - punten[0][0]) * n / 20, y = hoogte(punten, x);
+      const d = Math.min(60, Y(y) - b, ...g.lijnen.filter(q => q !== punten).map(q => hoogte(q, x)).filter(v => v !== null).map(v => Math.abs(Y(v) - Y(y) + 12)));
+      if (d > ver + 1) { ver = d; plek = [x, y]; }
+    }
+    return `<path d="${punten.map(([x, y], k) => `${k ? 'L' : 'M'}${X(x).toFixed(1)} ${Y(y).toFixed(1)}`).join('')}" fill="none" stroke="${kleur}" stroke-width="3" stroke-dasharray="${streep}"/>`
+      + (naam ? `<text x="${X(plek[0]).toFixed(1)}" y="${(Y(plek[1]) - 8).toFixed(1)}" text-anchor="middle" font-size="14" font-weight="700" style="fill:${kleur};paint-order:stroke;stroke:#fff;stroke-width:4px">${veilig(naam)}</text>` : '');
+  }).join('');
+  return `<svg viewBox="0 0 ${B} ${H}" class="qfig" role="img" aria-label="${veilig(`Grafiek. Horizontaal: ${g.xt}. Verticaal: ${g.yt}. ${g.alt}`)}"><g font-size="11" fill="#16233b">${hulp}<path d="M${l} ${b}V${H - o}M${l} ${nulY.toFixed(1)}H${B - r}" stroke="#16233b" stroke-width="2"/>${lijnen}<text x="${(l + B - r) / 2}" y="${H - 8}" text-anchor="middle" font-size="12">${veilig(g.xt)}</text><text x="6" y="14" font-size="12">${veilig(g.yt)}</text></g></svg>`;
+};
+
+/* keten:stap>stap>?>stap|tekst bij de pijl terug (mag weg). Een blokschema van boven naar beneden. */
+FIGS.keten = a => {
+  const [route, terug] = a.split('|'), s = route.split('>'), h = 34, tussen = 22, B = 300, bl = terug ? 60 : 50, br = 200;
+  const y = i => 8 + i * (h + tussen), H = y(s.length - 1) + h + (terug ? 26 : 8), m = bl + br / 2;
+  const alt = `Schema van boven naar beneden: ${s.map(t => t === '?' ? 'een blok met een vraagteken' : t).join(', dan ')}.${terug ? ` Een pijl gaat terug: ${terug}.` : ''}`;
+  const pijl = (x, py, d) => `<path d="M${x} ${py}l${d === 'n' ? '-5 -8h10' : '-8 -5v10'}z" fill="#16233b" stroke="none"/>`;
+  const laatste = y(s.length - 1) + h / 2, eerste = y(terug && s.length > 1 && s[0].startsWith('Gewenste') ? 1 : 0) + h / 2;
+  return `<svg viewBox="0 0 ${B} ${H}" class="qfig" role="img" aria-label="${veilig(alt)}"><g fill="none" stroke="#16233b" stroke-width="2">${s.map((t, i) => `<rect x="${bl}" y="${y(i)}" width="${br}" height="${h}" rx="6" fill="${t === '?' ? '#fff3d6' : '#fff'}"/>${i ? `<path d="M${m} ${y(i) - tussen}V${y(i) - 6}"/>${pijl(m, y(i), 'n')}` : ''}`).join('')}${terug ? `<path d="M${bl} ${laatste}H24V${eerste}H${bl - 6}"/>${pijl(bl, eerste, 'o')}` : ''}</g><g fill="#16233b" font-size="14" text-anchor="middle">${s.map((t, i) => `<text x="${m}" y="${y(i) + 22}"${t === '?' ? ' font-weight="700" font-size="18"' : ''}>${veilig(t)}</text>`).join('')}${terug ? `<text x="${m}" y="${H - 8}" font-size="12">${veilig(terug)}</text>` : ''}</g></svg>`;
+};
 })();
