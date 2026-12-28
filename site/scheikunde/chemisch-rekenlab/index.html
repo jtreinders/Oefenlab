@@ -99,6 +99,7 @@ table.vt th.stof{white-space:normal;overflow-wrap:anywhere}
 .nivwrap a.nivlink{display:inline-flex;align-items:center;min-height:44px;padding:.2em 1em;font-weight:700;color:var(--ink);text-decoration:none}
 </style>
 <script src="../../gedeeld/onderwijsvisie.js" defer></script>
+<script src="../../gedeeld/niveau.js"></script>
 </head>
 <body data-vak="scheikunde">
 <div class="wrap">
@@ -151,6 +152,7 @@ table.vt th.stof{white-space:normal;overflow-wrap:anywhere}
 </details>
 <!-- /over-dit-onderdeel -->
 <script src="../../gedeeld/animatie-bediening.js"></script>
+<script>Niveau.paginas([{id: 'vmbo', naam: 'vmbo'}, {id: 'havo', naam: 'havo/vwo', pagina: 'vwo.html?niveau=havo'}, {id: 'hbo', naam: 'hbo/wo', pagina: 'vwo.html?niveau=hbo'}], 'vmbo');</script>
 <script type="module">
 import '../../gedeeld/uitleghulp.js';
 import {HULP,STAPPEN,stapIds} from './uitleghulp.js';

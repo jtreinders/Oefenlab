@@ -3,6 +3,7 @@
    rit (voortstuwen en tegenwerken), trek (F = m · a), puck (traagheid en richting),
    arbeid (W = F · s), val (twee ballen, E_z en E_k) en pijp (skateboarder in een halfpipe). */
 import '../../gedeeld/uitleghulp.js';
+import '../../gedeeld/niveau.js';
 import {HULP} from './uitleghulp.js';
 import {voertuigDefs, teken, wielHoek, omgeving, MATEN} from '../../gedeeld/voertuigen.js';
 import * as M from './model.js';
@@ -1063,21 +1064,22 @@ document.addEventListener('keydown', e => { if (TAB !== 'uitleg' || e.target.clo
 
 /* ---------- start ---------- */
 window.KrachtBeweging = {kiesTab, MAAK, get LEVELS() { return LEVELS; }, zetNiv: n => zetNiv(n, false), zet, speel, M, toestand: () => ({TAB, Q: Q && {stap: Q.stap, af: !!Q.af, stappen: Q.stappen.map(s => s.a)}, R: R && {...R}, D: D && {key: D.key, t: D.t}})};
+const NIVEAUS = [{id: 'tl', naam: 'vmbo-TL', ook: ['vmbo']}, {id: 'vwo', naam: 'vwo 3', ook: ['vwo3'], extra: 'luchtwrijving, vrije val, actie en reactie'}];
 function zetNiv(n, opslaan) {
   VWO = n === 'vwo'; document.body.classList.toggle('niv-vwo', VWO);
   document.querySelectorAll('#niv button').forEach(b => b.setAttribute('aria-pressed', String(b.dataset.n === n)));
+  Niveau.regel(NIVEAUS, n);
   LEVELS = VWO ? LEVELS_TL.concat(LEVELS_VWO) : LEVELS_TL.slice();
   const ll = document.querySelector('.leren-link'); if (ll) ll.href = '../../leren/index.html?lab=kracht-en-beweging' + (VWO ? '-vwo3' : '');
   if (W >= WL().length) W = 0;
-  if (opslaan) bewaar('niveau', n);
+  if (opslaan) { bewaar('niveau', n); Niveau.bewaar(NIVEAUS, n); }
 }
 document.querySelectorAll('#niv button').forEach(b => b.onclick = () => {
   if ((b.dataset.n === 'vwo') === VWO) return;
   zetNiv(b.dataset.n, true); R = null; Q = null; try { history.replaceState(null, '', location.pathname + location.search); } catch (e) {} render();
 });
 const hh = /^#niveau(\d+)$/.exec(location.hash || '');
-let qn = ''; try { qn = (new URLSearchParams(location.search).get('niveau') || '').toLowerCase(); } catch (e) {}
-zetNiv((hh && +hh[1] > 10) || /^vwo/.test(qn) ? 'vwo' : (qn === 'tl' || qn === 'vmbo' ? 'tl' : lees('niveau', 'tl')), false);
+zetNiv((hh && +hh[1] > 10) ? 'vwo' : Niveau.start(NIVEAUS, lees('niveau', null)), false);
 let tabUrl = new URLSearchParams(location.search).get('tab');
 const terugId = UitlegHulp.hervat();   // terug van een ander lab, bij dezelfde stap (één keer lezen: hervat() wist zichzelf)
 if (terugId && WALK.some(x => x.id === terugId)) { if (WALK.find(x => x.id === terugId).vwo && !VWO) zetNiv('vwo', false); W = WL().findIndex(x => x.id === terugId); tabUrl = 'uitleg'; }

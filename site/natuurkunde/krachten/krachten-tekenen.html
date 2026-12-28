@@ -207,6 +207,7 @@ body.leerpad-actief #pijl,body.leerpad-actief #tray,body.leerpad-actief #traytek
 #km-vwo .f-licht{fill:url(#km-licht)}
 </style>
 <script src="../../gedeeld/animatie-bediening.js" data-animatie-anchor="#tekenvenster" data-animatie-restart="#afspelen"></script><script src="../../gedeeld/onderwijsvisie.js" defer></script>
+<script src="../../gedeeld/niveau.js"></script>
 </head>
 <body data-vak="natuurkunde">
 
@@ -1555,13 +1556,15 @@ $('volgende').addEventListener('click',function(e){
   if(S.niveau!==6&&S.niveau!==0&&S.niveau!==8)S.pos++;S.nr++;_nieuw();
 },true);
 $('controleer').removeEventListener('click',_controleer);$('controleer').addEventListener('click',function(){controleer()});
+var NIVS=[{id: 'tl', naam: 'vmbo-TL', ook: ['vmbo']}, {id: 'vwo', naam: 'vwo 3', ook: ['vwo3'], extra: 'het zwaartepunt en stabiel en labiel evenwicht'}];
 function zetNiv(n,opslaan){
+  Niveau.regel(NIVS,n);
   S.vwo=n==='vwo';document.body.classList.toggle('niv-vwo',S.vwo);
   [].forEach.call(document.querySelectorAll('#niv button'),function(b){b.setAttribute('aria-pressed',String(b.dataset.n===n))});
   var i=LEVELS_TL.indexOf(LEVELS_TL.filter(function(l){return l.n===3})[0])+1;
   LEVELS=S.vwo?LEVELS_TL.slice(0,i).concat([LEVEL_VWO],LEVELS_TL.slice(i)):LEVELS_TL.slice();
   var ll=document.querySelector('.leren-link');if(ll)ll.href='../../leren/index.html?lab=krachten-tekenen'+(S.vwo?'-vwo3':'');
-  if(opslaan)bewaar('niveau',n);
+  if(opslaan){bewaar('niveau',n);Niveau.bewaar(NIVS,n)}
 }
 [].forEach.call(document.querySelectorAll('#niv button'),function(b){b.addEventListener('click',function(){
   if((b.dataset.n==='vwo')===!!S.vwo)return;
@@ -1571,9 +1574,8 @@ function zetNiv(n,opslaan){
 })});
 
 somUI=Optellen.mount({task:function(){return S.taak},mode:function(){return S.modus},locked:function(){return S.klaar||!!S.demo||S.modus==='vrij'},sync:tekenPijl,stopDrag:afbreken,check:controleer,newTask:function(){GEN++;S.demo=null;S.somNr=0;S.taak=maakSom();toonOpgave()}});
-var h=location.hash||'',m=/^#niveau([0-8])$/.exec(h),qn='';
-try{qn=(new URLSearchParams(location.search).get('niveau')||'').toLowerCase()}catch(e){}
-zetNiv(m&&m[1]==='8'||/^vwo/.test(qn)?'vwo':(qn==='tl'||qn==='vmbo'?'tl':lees('niveau','tl')),false);
+var h=location.hash||'',m=/^#niveau([0-8])$/.exec(h);
+zetNiv(m&&m[1]==='8'?'vwo':Niveau.start(NIVS,lees('niveau',null)),false);
 kiesNiveau(m?+m[1]:0,false);
 zetModus(h==='#vrij'?'vrij':(h==='#uitleg'?'uitleg':'oefenen'),false);
 if(m)startRonde(+m[1],false);

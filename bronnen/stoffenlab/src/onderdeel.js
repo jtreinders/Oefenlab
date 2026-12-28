@@ -59,7 +59,7 @@ function renderUitleg(){
   const last=i===n-1;
   left.innerHTML=`<section class="card walk"><div class="parthead"><h2>Uitleg</h2>${partSelect()}</div>
      <div class="wprog"><span>Stap ${i+1} van ${n}</span><span class="wdots">${steps.map((x,k)=>`<button type="button" class="dot2 ${k===i?'on':k<i?'done':''}" data-k="${k}" aria-label="Stap ${k+1}: ${esc(x.h)}"${k===i?' aria-current="step"':''}></button>`).join('')}</span></div>
-     <div class="wstep" aria-live="polite"><h3><span class="num">${i+1}</span><span>${esc(s.h)}</span></h3><p class="stappar">${s.p}</p></div>
+     <div class="wstep" aria-live="polite"><h3><span class="num">${i+1}</span><span>${esc(s.h)}${nivLabel(L)}</span></h3><p class="stappar">${s.p}</p></div>
      ${window.HULP_STOFFEN&&window.UitlegHulp?UitlegHulp.html(s.uid,HULP_STOFFEN,{titel:s.h}):''}
      <div class="actions stapnav"><button class="btn sec" id="sprev" type="button" ${i===0?'disabled':''}>← Vorige</button><button class="btn" id="snext" type="button" ${last?'disabled':''}>Volgende →</button><button class="btn sec" id="wplay" type="button">▶ Speel alles af</button></div>
      <p class="small" style="margin:0">Pijltjestoetsen werken ook.</p>

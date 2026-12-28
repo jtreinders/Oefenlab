@@ -5,6 +5,7 @@
 import * as M from './model.js';
 import * as T from './tekening.js';
 import '../../gedeeld/uitleghulp.js';
+import '../../gedeeld/niveau.js';
 import { HULP } from './uitleghulp.js';
 
 const $ = s => document.querySelector(s);
@@ -24,7 +25,8 @@ function beeld(svg) { $('#leeg').hidden = true; $('#beeld').hidden = false; $('#
    Tabbladen en niveau
    ===================================================================== */
 const zoek = new URLSearchParams(location.search);
-let NIV = zoek.get('niveau') === 'vwo' ? 'vwo' : zoek.get('niveau') === 'havo' ? 'havo' : lees('instellingen', {}).niveau === 'vwo' ? 'vwo' : 'havo';
+const NIVEAUS = [{id: 'havo', naam: 'havo'}, {id: 'vwo', naam: 'vwo', extra: 'chloor en broom in een massaspectrum, verdunnen en terugtitratie'}];
+let NIV = Niveau.start(NIVEAUS, lees('instellingen', {}).niveau);
 const hash = (location.hash || '').slice(1);
 let TAB = ['oefen', 'vrij', 'uitleg'].includes(hash) ? hash : 'vrij';
 document.querySelectorAll('nav.tabs button').forEach(b => b.onclick = () => zetTab(b.dataset.tab));
@@ -37,10 +39,11 @@ function zetTab(t) {
 function zetNiveau(n) {
   NIV = n; bewaar('instellingen', {niveau: n});
   document.querySelectorAll('#niv button').forEach(b => b.setAttribute('aria-pressed', String(b.dataset.n === n)));
+  Niveau.regel(NIVEAUS, n);
   if (W >= walk().length) W = 0;
   render();
 }
-document.querySelectorAll('#niv button').forEach(b => b.onclick = () => { Q = null; R = null; zetNiveau(b.dataset.n); if (TAB === 'uitleg') gaStap(W); });
+document.querySelectorAll('#niv button').forEach(b => b.onclick = () => { Q = null; R = null; Niveau.bewaar(NIVEAUS, b.dataset.n); zetNiveau(b.dataset.n); if (TAB === 'uitleg') gaStap(W); });
 function render() {
   document.body.classList.toggle('vraag-actief', TAB === 'oefen' && !!Q);
   $('#score').hidden = !(TAB === 'oefen' && Q);
@@ -165,7 +168,7 @@ function renderUitleg() {
   const L = walk(), w = L[W] || L[0];
   $('#left').innerHTML = `<section class="card walk"><h2>Stap voor stap</h2>
     <div class="wprog">Stap ${W + 1} van ${L.length}<span class="wdots">${L.map((x, i) => `<button type="button" aria-label="Stap ${i + 1}: ${esc(x.t)}" class="${i < W ? 'done' : ''} ${i === W ? 'on' : ''}" data-w="${i}"></button>`).join('')}</span></div>
-    <div class="wstep" aria-live="polite"><h3>${W + 1}. ${w.t}</h3><p>${w.p}</p>${w.praktijkfoto ? `<figure class="an-praktijkfoto"><img src="beelden/papierchromatografie-inkt.webp" width="1100" height="825" alt="Op chromatografiepapier is de inkt gescheiden in vlekken op verschillende hoogten."><figcaption><b>Uit de praktijk.</b> Inkt gescheiden op papier, met ethanol als loopmiddel. Gebruik het model voor de meetwaarden. Foto: <a href="https://commons.wikimedia.org/wiki/File:Chromatografy_on_paper.jpg">Mariano Avagliano</a>, <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a> (verkleind).</figcaption></figure>` : ''}</div>
+    <div class="wstep" aria-live="polite"><h3>${W + 1}. ${w.t}${Niveau.label(NIVEAUS, NIV, n => !w.vwo || n === 'vwo')}</h3><p>${w.p}</p>${w.praktijkfoto ? `<figure class="an-praktijkfoto"><img src="beelden/papierchromatografie-inkt.webp" width="1100" height="825" alt="Op chromatografiepapier is de inkt gescheiden in vlekken op verschillende hoogten."><figcaption><b>Uit de praktijk.</b> Inkt gescheiden op papier, met ethanol als loopmiddel. Gebruik het model voor de meetwaarden. Foto: <a href="https://commons.wikimedia.org/wiki/File:Chromatografy_on_paper.jpg">Mariano Avagliano</a>, <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a> (verkleind).</figcaption></figure>` : ''}</div>
     ${UitlegHulp.html(w.id, HULP, {titel: w.t, laatste: W === L.length - 1})}
     <div class="actions"><button type="button" class="btn sec" id="wvor" ${W === 0 ? 'disabled' : ''}>← Vorige</button><button type="button" class="btn" id="wvol" ${W === L.length - 1 ? 'disabled' : ''}>Volgende →</button></div></section>
   <section class="card uitleg"><h2>Karakteristieke IR-absorpties</h2>

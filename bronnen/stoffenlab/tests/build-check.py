@@ -21,7 +21,7 @@ class CheckTests(unittest.TestCase):
             (cls.tmp / 'site' / b).parent.mkdir(parents=True, exist_ok=True)
             shutil.copyfile(SITE / b, cls.tmp / 'site' / b)
         (cls.tmp / 'site/gedeeld').mkdir(parents=True, exist_ok=True)
-        for b in ('teclu-beeld.js', 'lab.css'):   # gedeelde bestanden die build.py leest
+        for b in ('teclu-beeld.js', 'lab.css', 'niveau.js'):   # gedeelde bestanden die build.py leest
             shutil.copyfile(SITE / 'gedeeld' / b, cls.tmp / 'site/gedeeld' / b)
 
     @classmethod
