@@ -518,6 +518,12 @@ const LABS = [
   ...REKENLABS.map(rekenen)
 ];
 
+/* Wiskundelabs met hulp.js die hierboven niet genoemd zijn, doen vanzelf mee. */
+for (const id of readdirSync(resolve(ROOT, 'bronnen/wiskundelab/labs')).sort()) {
+  const map = `bronnen/wiskundelab/labs/${id}`;
+  if (existsSync(resolve(ROOT, map, 'hulp.js')) && !LABS.some(l => l.pagina === `wiskunde/${id}.html`)) LABS.push(wis(JSON.parse(lees(`${map}/meta.json`)).titel, id));
+}
+
 const woorden = html => html.replace(/<svg[\s\S]*?<\/svg>/g, ' ').replace(/<[^>]+>/g, ' ').split(/\s+/).filter(Boolean).length;
 const inRekenlab = new Set(REKENLABS.flatMap(id => labPerId.get(id).vaardigheden));
 let fouten = 0; const fout = t => { fouten++; console.log('FOUT  ' + t); };
