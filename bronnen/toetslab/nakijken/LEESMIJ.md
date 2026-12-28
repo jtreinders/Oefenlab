@@ -20,7 +20,7 @@ node bronnen/toetslab/nakijken/tolerantie.cjs bronnen/toetslab/src/banken/*.vrag
 |---|---|---|
 | natuurkunde (22 vaste banken, 668 vragen) | nagekeken 24-12-2026 | #2272; twijfelpunten in #2273 |
 | scheikunde (37 vaste banken, 1414 vragen) | nagekeken 27-12-2026 | #2526; twijfelpunten uit #2525 verwerkt 27-12-2026 |
-| wiskunde (26 vaste banken) | nagekeken 28-12-2026 | #PRNR |
+| wiskunde (26 vaste banken) | nagekeken 28-12-2026 | #2684 |
 | biologie | nog niet | |
 | de rest | nog niet | |
 

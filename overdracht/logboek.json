@@ -15141,6 +15141,26 @@
     ]
   },
   {
+    "id": "elektronica-halfgeleiders-van-binnen",
+    "publicatiedatum": null,
+    "titel": "Elektronica: kijk in een transistor",
+    "omschrijving": "Elektronica en netwerken heeft nu een eigen tegel bij natuurkunde. Bij de diode, de led, de NPN-transistor en de MOSFET zie je losse elektronen en gaten bewegen terwijl je de spanning verandert. Bij de uitleg horen nieuwe hulpanimaties.",
+    "vak": "natuurkunde",
+    "lab": "natuurkunde/schakelingenlab/elektronica.html",
+    "onderdeel": null,
+    "url": null,
+    "type": "nieuw",
+    "prs": [
+      2682
+    ],
+    "status": "concept",
+    "publicatiebewijs": null,
+    "bewijsbestanden": [
+      "natuurkunde/schakelingenlab/elektronica.html",
+      "natuurkunde/schakelingenlab/elektronica-dragers.js"
+    ]
+  },
+  {
     "id": "oefentoetsen-wiskunde-nagekeken",
     "publicatiedatum": null,
     "titel": "Oefentoetsen wiskunde nagekeken",
@@ -15151,7 +15171,7 @@
     "url": null,
     "type": "verbeterd",
     "prs": [
-      0
+      2684
     ],
     "status": "concept",
     "publicatiebewijs": null,
