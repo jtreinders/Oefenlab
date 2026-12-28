@@ -177,7 +177,14 @@ function updateModel() {
   $('legend').innerHTML = graphLegend(graph).map(({ label, color, style }) =>
     `<li><span style="border-color:${color};border-top-style:${style}" aria-hidden="true"></span>${label}</li>`).join('');
   $('scene').setAttribute('aria-label', `Schema · ${module().title}`);
-  $('scene-help').textContent = module().help;
+  const help = $('scene-help');
+  help.textContent = module().help;
+  if (id === 'driefasen') {
+    const link = document.createElement('a');
+    link.href = '../schakelingenlab/elektronica.html#onbalans/vrij';
+    link.textContent = 'Onderzoek ongelijke takken en de nulleider';
+    help.append(' ', link);
+  }
   $('scene-caption').textContent = module().caption;
   $('scene-key').textContent = id === 'transformator' ? '● Lading · gestreepte lijn = flux · 1 lus = 50 windingen' :
     id === 'transport' ? '» Energie · ● elektronen · rood = warmte' :

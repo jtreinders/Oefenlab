@@ -163,6 +163,7 @@ class Relay extends Mod {
   edit() {
     return [
       { kind: 'info', text: () => 'Spoel 5 V (70 Ω): trekt aan bij ≈ 3,8 V, valt af bij ≈ 1,5 V. Contacten COM–NO (maak) en COM–NC (verbreek), max. 8 A.' },
+      { kind: 'beeld', maak: () => window.relaisBeeld.svg(), zet: el => window.relaisBeeld.zet(el, this.on, this.Ic) },
       { kind: 'info', text: () => this.on ? 'Relais aangetrokken: COM–NO dicht.' : 'Relais in rust: COM–NC dicht.' },
     ];
   }

@@ -326,6 +326,8 @@ function buildEdit() {
       b.textContent = lab(); b.onclick = () => { c.click(); upd(); };
       const upd = () => { b.textContent = lab(); wrap.hidden = c.show ? !c.show() : false; };
       wrap.appendChild(b); editUpd.push(upd); upd();
+    } else if (c.kind === 'beeld') {
+      wrap.innerHTML = c.maak(); const upd = () => c.zet(wrap); editUpd.push(upd); upd();
     } else {
       const s = document.createElement('span'); s.className = c.kind === 'warn' ? 'warn' : 'info';
       const upd = () => { s.textContent = c.text(); wrap.hidden = !s.textContent; };

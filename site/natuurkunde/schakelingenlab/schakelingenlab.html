@@ -121,6 +121,7 @@
   /* Pauzeren/Opnieuw (gedeeld/animatie-bediening.js) linksboven naast de kist, niet over de kist en de zoomknoppen heen */
   .ol-animatie-bediening{left:176px!important;top:4px!important;bottom:auto!important}
   @media (max-width:860px){ .ol-animatie-bediening{left:150px!important} }
+  body:has(#overview:not([hidden])) .ol-animatie-bediening{display:none!important}
   #warnbox{top:60px;max-width:calc(100% - 480px)}
   /* toegankelijkheid */
   #cv,#toolbox{touch-action:none}
@@ -197,6 +198,7 @@
     <button id="kirchhoff-read" type="button">Meet opnieuw</button>
     <button id="kirchhoff-close" type="button">Sluiten</button>
     <a href="thevenin.html">Thévenin en Norton</a>
+    <a href="elektronica.html#mazen/vrij">Elektronica en twee mazen</a>
   </div>
   <p>Sluit dit venster om de knooppuntnummers op het schema te zien. Open het weer voor een nieuwe meting.</p>
   <label><input id="kirchhoff-labels" type="checkbox" checked> Knoopnummers op het schema</label><br>
