@@ -14312,5 +14312,27 @@
     "bewijsbestanden": [
       "lo/korfbal/inhoud.js"
     ]
+  },
+  {
+    "id": "scheikunde-uitlegknoppen-ronde-14",
+    "publicatiedatum": null,
+    "titel": "Extra uitleg met animaties in vier scheikundelabs",
+    "omschrijving": "Bij Reactiesnelheid, Chemisch rekenen, Zuren en basen en Titreren staan onder de uitleg nu de knoppen Ik snap het nog niet en Leg me meer uit. Je ziet er animaties bij, zoals ballen over een hek, tosti’s maken en gooien en vangen met H⁺.",
+    "vak": "scheikunde",
+    "lab": null,
+    "onderdeel": "Reactiesnelheid, Chemisch rekenen, Zuren en basen en Titreren",
+    "url": null,
+    "type": "verbeterd",
+    "prs": [
+      2620
+    ],
+    "status": "concept",
+    "publicatiebewijs": null,
+    "bewijsbestanden": [
+      "scheikunde/reactiesnelheid/uitleghulp.js",
+      "scheikunde/chemisch-rekenlab/uitleghulp.js",
+      "scheikunde/zuren-basen/uitleghulp.js",
+      "scheikunde/titreerlab-uitleghulp.js"
+    ]
   }
 ]
