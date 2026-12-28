@@ -67,6 +67,8 @@ Het labsjabloon (`bronnen/lab-sjabloon/`) heeft de knoppen ook, met één uitgew
 | Periodieke functies en machten, Gelijkvormigheid, Sinus/cosinus/tangens (uitrol #2276, ronde 16) | Zelfde opzet: `bronnen/wiskundelab/labs/<lab>/hulp.js` |
 | Kwadratische vergelijkingen (ronde 16) | `site/wiskunde/kwadratische-vergelijkingen/uitleghulp.js`. Elk uitgewerkt voorbeeld in `uitleg.js` krijgt een eigen blok; `STAPPEN` geeft de ID's per onderwerp, in de volgorde van de voorbeelden |
 | Meetkundig construeren (ronde 16) | `site/wiskunde/construeren/uitleghulp.js` (module). Stappen in `WALK` in `app.js` |
+| Staartdelen, Priemgetallen, Klassiek cijferen, Negenproef en elfproef, Klassiek rekenen met breuken, Worteltrekken (uitrol #2277) | `site/rekenen/klassiek-uitleghulp.js` (module), één bestand voor zes labs: `HULP[lab][stap]`. Bij Staartdelen bepaalt `staartStap` de stap-ID uit de som |
+| Machten van 10 (uitrol #2277) | `site/natuurkunde/schaallab/uitleghulp.js` (module). De sleutel is de route en het stapnummer uit `routes` in `werkvormen.js`, bijvoorbeeld `kosmos-1`. Voeg je een stap toe, schuif dan de sleutels mee |
 | Procenten (ronde 12) | `site/wiskunde/procentenlab/uitleghulp.js`; de stappen staan in `VOORBEELDEN` in `index.html`. De ID's `kaart-…` horen bij twee vaste blokken onder de stappen |
 | Koershoekmeter (ronde 12) | `site/wiskunde/koershoekmeter-uitleghulp.js`; de stappen staan in `STEPS` in `koershoekmeter.html`, `koers-kaart` hoort bij de lijst eronder |
 | Vergelijkingen oplossen (ronde 12) | Bron: `bronnen/vergelijkingen/uitleghulp.js`, één bestand voor tien pagina's; daarna `build2.py`. Een stuk uitleg krijgt `H('id')` in `build2.py`, een stap van een voorbeeld een `hid` in `p1.js` t/m `pl.js`. De balansmethode zelf (`balansmethode.html`, in een iframe) heeft geen knoppen |
@@ -576,6 +578,9 @@ en bladert de leerling zelf door de beelden.
   - Herleiden: `he-zakjes`, `he-bek`, `he-streep`, `he-delen`, `he-wortel`, `he-afsplits`, `he-omweg`.
   - Rekenen met letters: `le-zakjes`, `le-vierkant`, `le-tegels`, `le-groepjes`, `le-strook`, `le-komma`.
   - Groei: `gr-honderd`, `gr-sneeuwbal`, `gr-tabel`, `gr-dubbel`, `gr-half`.
+- **Klassiek rekenen en Machten van 10 (#2277).** Ook met `WisBeeld`. Test, ook van de rekenvoorbeelden: `bronnen/tests/uitleghulp-klassiek-rekenen.test.mjs`.
+  - Klassiek rekenen: `kl-geld`, `kl-past`, `kl-nul`, `kl-komma`, `kl-terug`, `kl-rijen`, `kl-laatste`, `kl-cijfersom`, `kl-viertallen`, `kl-poort`, `kl-tegels`, `kl-kikker`, `kl-paren`, `kl-breek`, `kl-bomen`, `kl-ladder`, `kl-stapel`, `kl-touw`, `kl-venn`, `kl-toren`, `kl-vierkanten`, `kl-onthouden`, `kl-lenen`, `kl-nullen`, `kl-tuin`, `kl-klok`, `kl-elf`, `kl-ronde`, `kl-dozen`, `kl-strepen`, `kl-pizza`, `kl-plak`, `kl-bekers`, `kl-rooster`, `kl-broodjes`, `kl-plein`, `kl-rand`, `kl-zoom`, `kl-paar`.
+  - Machten van 10: `mt-rij`, `mt-groei`, `mt-klein`, `mt-schuif`, `mt-komma`, `mt-stapel`, `mt-eenheid`, `mt-trap`, `mt-mist`, `mt-paar`, `mt-klei`, `mt-maan`, `mt-licht`, `mt-brood`.
 - **Wiskunde havo/vwo, ronde 16 van #2276.** Ook met `WisBeeld` en `WisRooster`. Test: `bronnen/tests/uitleghulp-ronde-16.test.mjs`.
   - Periodieke functies en machten: `vb-rad`, `vb-dobber`, `vb-sprong`, `vb-tekenen`, `vb-plat`, `vb-draai`, `vb-schuif`, `vb-uitpakken`, `vb-kwart`, `vb-kubus`, `vb-vis`, `vb-vierkant`, `vb-klem`, `vb-tegels`, `vb-trap`.
   - Gelijkvormigheid: `gv-foto`, `gv-factor`, `gv-kruis`, `gv-schaar`, `gv-fschuif`, `gv-zdraai`, `gv-zandloper`, `gv-los`, `gv-strook`, `gv-hoeken`, `gv-letters`, `gv-brug`, `gv-schaal`, `gv-tegels`, `gv-kubus`, `gv-muis`, `gv-zijvlak`, `gv-vier`, `gv-balans`, `gv-drie`, `gv-waarom`.
