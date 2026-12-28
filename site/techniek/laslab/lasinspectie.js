@@ -43,25 +43,28 @@ function vormFout(s) {
 }
 function lasfout(p,s,t,v) {
   const kleur = s.stollen<1?'url(#macrobad)':'url(#macrovoeg)';
-  const vervorming = s.nummer===6?32*s.afkoelen:0;
-  const rand = s.nummer===5&&s.vullen>.35 ? 'Q239 147 249 159Q253 168 260 155' : 'H257';
-  const lv = `M82 ${153-vervorming}H229${rand}L314 239v20H82Z`;
-  const rv = `M558 ${153-vervorming}H383L326 239v20H558Z`;
+  // Vervorming: de bovenkant van de las is het breedst en krimpt daar het meest. De platen draaien om de wortel.
+  const hoek = s.nummer===6?5*s.afkoelen:0;
+  const rand = s.nummer===5&&s.vullen>.35 ? 'H236Q246 172 260 160' : 'H257';
+  const lv = `M82 153${rand}L314 239v20H82Z`;
+  const rv = 'M558 153H383L326 239v20H558Z';
+  const krom = (d,kant) => `<g transform="rotate(${(kant*hoek).toFixed(2)} 320 252)">${pad(d,'url(#macrostaal)')}</g>`;
   const wortel=s.nummer===2?224:255;
   const yBegin = 239 - 93*s.vullen;
-  const opening = 63*s.vullen;
+  const opening = 63*s.vullen-93*Math.tan(hoek*Math.PI/180);
   const las = `M${320-opening} ${yBegin}Q320 ${yBegin-16*s.vullen} ${320+opening} ${yBegin}L326 ${wortel}H314Z`;
   const vergroting=v.overlay==='Vergrote macrodoorsnede';
   return werkvloer()+stalenLas+
     `<g transform="${vergroting?'translate(-156 -96) scale(1.48)':''}">
-    ${pad(lv,'url(#macrostaal)')}${pad(rv,'url(#macrostaal)')}
+    ${krom(lv,1)}${krom(rv,-1)}
+    ${s.vullen>0?`<clipPath id="lasplaten"><path d="${lv}" transform="rotate(${hoek.toFixed(2)} 320 252)"/><path d="${rv}" transform="rotate(${(-hoek).toFixed(2)} 320 252)"/></clipPath><path d="${las}" clip-path="url(#lasplaten)" fill="none" stroke="#a384b6" stroke-width="22" stroke-linejoin="round" opacity="${(.75*s.vullen).toFixed(2)}"/>`:''}
     ${s.vullen>0?pad(las,kleur,'#715850',1.2):''}
     ${s.vullen>0&&s.stollen>0?pad(las,'url(#macrospoortjes)','none',0):''}
     ${s.vullen>.63?vormFout(s):''}
     ${s.vullen>.62&&s.stollen>.45?repeat(3,i=>lijn(`M${287+i*8} ${171+i*21}q${33-i*5} -14 ${67-i*13} 0`,'#78747b',.9)):''}
     </g>`+
     (vergroting?'':metLabels([['Basismetaal',117,98,165,161],
-      ['Lasmetaal',528,105,337,171,'end'],['Wortel',547,307,323,250,'end']]))+
+      ['Lasmetaal',528,105,337,171,'end'],...(s.vullen>.8?[['Warmte-beïnvloede zone',82,307,291,212]]:[]),['Wortel',547,307,323,250,'end']]))+
     text(s.klok<2.5?'Metaal vult de voeg':s.stollen<1?'Het lasbad stolt':'Beoordeel de doorsnede',320,335);
 }
 const foutNamen=fouten.map(f=>f[0]);
@@ -87,6 +90,7 @@ export const lasfoutModule=les({
       ]
     })
   }))},
+  stapIds:['fout-poreusheid','fout-slak','fout-doorlassing','fout-binding','fout-scheur','fout-inkarteling','fout-vervorming'],
   steps:fouten.map(([naam,,uitleg])=>[naam,uitleg,8,'Vergrote macrodoorsnede',{fout:naam}])
 },`
 Je ziet ronde donkere holtes. Welke fout past daarbij?|Poreusheid|Randinkarteling|Vervorming|Gasbellen kunnen bij stolling opgesloten raken en ronde holtes achterlaten.
@@ -153,6 +157,7 @@ export const visueelModule=les({
   overlays:['Praktijkfoto'],inputs:[choice('foto','Foto',fotos.map(f=>f.naam))],
   builder:inspectieBediening, model:p=>fotos.findIndex(f=>f.naam===p.foto),
   draw:(_,i)=>fotobeeld(Math.max(0,i)), speed:()=>0,metrics:()=>[],
+  stapIds:['visueel-a','visueel-b','visueel-c'],
   steps:fotos.map(f=>[f.naam,f.detail,0,'Praktijkfoto',{foto:f.naam}])
 },`
 Wat kun je op een praktijkfoto het best beoordelen?|Oppervlaktevorm en continuïteit|Aanwezige poriën midden in het metaal|De kerfslagwaarde|Een foto toont alleen zichtbare delen aan het oppervlak.

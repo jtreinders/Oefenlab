@@ -3,7 +3,7 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Lasprocessen en lasonderzoek — Oefenlab Techniek</title>
+  <title>Lasprocessen en lasonderzoek – vergelijken en meten | Oefenlab</title>
   <meta name="description" content="Vergelijk gespecialiseerde lasprocessen en onderzoek verschillende manieren om lasfouten op te sporen.">
   <link rel="canonical" href="https://jtreinders.nl/techniek/laslab/verdieping.html">
   <link rel="stylesheet" href="../../gedeeld/oefenlab.css">
@@ -11,6 +11,12 @@
   <link rel="stylesheet" href="../machines/stijl.css">
   <link rel="stylesheet" href="../oefenen/oefenen.css">
   <link rel="stylesheet" href="../productietechniek/stijl.css">
+  <style>
+    .lasfoto{display:block;margin-top:12px;font-weight:400}
+    .lasfoto img{display:block;width:auto;height:auto;max-width:100%;max-height:340px;border-radius:6px}
+    .lasfoto span,.lasfoto small{display:block;margin-top:6px;font-size:1rem;line-height:1.45}
+    .lasfoto small{font-size:.85rem}
+  </style>
 </head>
 <body data-vak="techniek" data-lab="laslab-verdieping">
   <main class="wrap">
@@ -60,6 +66,9 @@
       <p>In ontwikkeling voor vmbo, mbo 2–4, havo/vwo en hbo-techniek. Leerlingen bekijken een proces, wijzigen instellingen en gebruiken de metingen om hun verklaring te controleren.</p>
       <p>Dit lab gebruikt onderwijsmodellen. Gebruik de uitkomsten uitsluitend om principes te onderzoeken. Gebruik op een werkplaats praktijkinstructie, fabrikantgegevens en veiligheidsprocedures.</p>
       <p>Procesprincipes en inspectie: <a href="https://www.twi-global.com/technical-knowledge/job-knowledge">TWI Job Knowledge</a>. Lasergeometrie en procesdrempels zijn kwalitatief. Ultrasoon gebruikt 5,9 mm/µs voor een longitudinale golf in voorbeeldstaal. De echohoogten en radiografische tinten zijn didactische voorbeelden.</p>
+      <p><b>Staal rond de las.</b> De temperatuur komt uit de oplossing van Rosenthal voor een bewegende lijnbron, gespiegeld aan de onderkant van de plaat. De hardheid volgt de formules van Kasuya en anderen in <a href="https://www.nipponsteel.com/en/tech/report/nsc/pdf/n9510.pdf">Nippon Steel Technical Report 65</a>. Het gaat om één las in een grote, vlakke plaat. Het model kent geen smeltwarmte, voegvorm of meerdere lagen. Gebruik de getallen dus niet om een voorwarmtemperatuur te kiezen.</p>
+      <p><b>Hoektaster en keuze van de methode.</b> De plaat is 20 mm dik en de schuifgolf loopt met 3,2 mm/µs. De bundel is een rechte lijn met een vaste breedte. De tabel met geschikte methoden geeft een eerste richting voor gewoon staal. In de praktijk bepalen de norm, de klasse van de las en een bevoegde onderzoeker de keuze.</p>
+      <p>Bij de uitleg staan praktijkfoto’s van solderen, plasmasnijden, onderpoederlassen en magnetisch onderzoek. Maker en licentie staan onder elke foto.</p>
       <p>Praktijkfoto’s voor visuele inspectie: <a href="https://commons.wikimedia.org/wiki/File:Stainless_lap_joint.jpg">Joel Washing, CC BY 2.0</a>, <a href="https://commons.wikimedia.org/wiki/File:Welding-poor-quality-001.jpg">Alu.cz, CC BY 3.0</a> en <a href="https://commons.wikimedia.org/wiki/File:Pipe_root_weld_with_HAZ.jpg">Ytrottier, CC BY-SA 2.5</a>. Foto van <a href="https://commons.wikimedia.org/wiki/File:Submergedarcweldingslag.JPG">onderpoederlasslak door Kat1100, CC BY 3.0</a>. Alle foto’s zijn verkleind.</p>
     </details>
   </main>
@@ -68,7 +77,21 @@
     import {gasModule, laserModule, poederModule, roerModule} from './lasprocessen.js';
     import {echoModule, magneetModule, penetrantModule, radioModule} from './onderzoek.js';
     import {lasfoutModule, visueelModule} from './lasinspectie.js';
-    start([laserModule, gasModule, poederModule, roerModule, lasfoutModule, visueelModule, penetrantModule, magneetModule, echoModule, radioModule]);
+    import {vergelijkModule} from './vergelijken.js';
+    import {structuurModule} from './lasstructuur.js';
+    import {hoektasterModule, keuzeModule} from './inspectiekeuze.js';
+    import {hulpknoppen} from '../mechanismenlab/uitlegknoppen.js';
+    import {HULP} from './verdiepinghulp.js';
+    const modules = [laserModule, gasModule, poederModule, roerModule, vergelijkModule, structuurModule, lasfoutModule, keuzeModule, visueelModule, penetrantModule, magneetModule, echoModule, hoektasterModule, radioModule];
+    // De animatie loopt alleen als de tekening in beeld is. Buiten beeld staat de modeltijd stil.
+    let inBeeld = !('IntersectionObserver' in window);
+    if (!inBeeld) new IntersectionObserver(rijen => { inBeeld = rijen.at(-1).isIntersecting; }, {threshold: .15}).observe(document.querySelector('#machine'));
+    for (const module of modules) {
+      const tempo = module.speed;
+      module.speed = (...waarden) => inBeeld ? tempo(...waarden) : 0;
+    }
+    hulpknoppen(modules, HULP);
+    start(modules);
   </script>
   <script src="../../terug.js" defer></script>
 </body>
