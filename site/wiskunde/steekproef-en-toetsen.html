@@ -1,0 +1,885 @@
+<!DOCTYPE html>
+<html lang="nl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Steekproef en toetsen – interval en correlatie | Oefenlab</title>
+<link rel="canonical" href="https://jtreinders.nl/wiskunde/steekproef-en-toetsen.html">
+<meta name="description" content="Bereken een betrouwbaarheidsinterval, toets een hypothese, vergelijk groepen en onderzoek een verband met correlatie en regressie.">
+<!-- Gebouwd uit bronnen/wiskundelab/labs/steekproef-en-toetsen/ met bouw.py. Pas de bron aan, niet dit bestand. -->
+<link rel="stylesheet" href="../gedeeld/oefenlab.css">
+<link rel="stylesheet" href="../gedeeld/lab.css">
+<link rel="icon" href="data:,">
+<script src="../gedeeld/onderwijsvisie.js" defer></script>
+<script src="../gedeeld/niveau.js"></script>
+<script src="../gedeeld/grafiek.js"></script>
+<script src="../gedeeld/uitleghulp.js"></script>
+<script src="uitlegbeeld.js"></script>
+<style>
+/* Alleen opmaak die bij de wiskundelabs hoort. De rest staat in gedeeld/lab.css. */
+.stage{background:var(--card,#fff)}
+.stage svg text{font-family:inherit}
+.handle{fill:var(--green);stroke:#fff;stroke-width:3;cursor:grab;touch-action:none}
+.handle:focus-visible{outline:3px solid var(--ink);outline-offset:2px}
+.velden{display:grid;gap:8px;margin:8px 0}
+.veld{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+.veld>span:first-child{flex:1 1 7em;min-width:0}
+.veld input{width:6.5em;min-height:44px;font-size:1.15rem;padding:4px 8px;border:2px solid var(--line);border-radius:10px;background:var(--paper,#fff);font-variant-numeric:tabular-nums}
+.veld input:focus{border-color:var(--green)}
+.veld .eenh{min-width:2em}
+.toetsen{margin:4px 0}
+.formule{font-size:1.35rem;font-weight:700;margin:6px 0;overflow-wrap:anywhere}
+.schuif{display:grid;grid-template-columns:2.6em minmax(0,1fr) 3.4em;gap:8px;align-items:center;margin:6px 0}
+.schuif b{font-size:1.1rem;font-style:italic}
+.schuif output{font-variant-numeric:tabular-nums;font-weight:700;text-align:right}
+.schuif input{min-height:44px}
+.telling td:last-child{font-variant-numeric:tabular-nums}
+.doelen li{margin:.25em 0}
+@media (max-width:880px){body.vraag-actief .stage{height:280px}}
+.puntvak{display:block;margin:12px 0}.puntvak span{display:block;font-weight:700;margin-bottom:6px}
+.puntvak textarea{width:100%;box-sizing:border-box;font:inherit;padding:10px 12px;border:2px solid var(--ol-line);border-radius:12px;background:#fff;color:var(--ol-ink);resize:vertical}
+.puntvak textarea:focus-visible{outline:3px solid var(--vak);outline-offset:2px}
+.vtabel{border-collapse:collapse;margin:.6em 0 0;font-variant-numeric:tabular-nums;width:100%;max-width:30em;table-layout:fixed}.vtabel th,.vtabel td{border:1px solid var(--line);padding:.25em .1em;text-align:center}.vtabel th{background:var(--wash)}
+</style>
+</head>
+<body data-vak="wiskunde">
+<div class="wrap">
+  <header class="top">
+    <div style="min-width:0"><h1 class="logo">Steekproef en toetsen <small>van een klein deel naar het geheel</small></h1><oefenlab-visie></oefenlab-visie></div>
+    <span class="score" id="score" aria-live="polite"></span>
+    <div class="nivwrap" hidden><span id="niv-lbl">Niveau</span> <div class="seg" id="niv" role="group" aria-labelledby="niv-lbl"></div></div>
+    <nav class="tabs" role="tablist" aria-label="Werkvorm">
+      <button type="button" role="tab" data-tab="vrij" aria-selected="true">Vrij proberen</button>
+      <button type="button" role="tab" data-tab="uitleg" aria-selected="false">Uitleg</button>
+      <button type="button" role="tab" data-tab="oefen" aria-selected="false">Oefenen</button>
+    </nav>
+    <a class="leren-link" href="../leren/index.html?lab=steekproef-en-toetsen">Zo leer je dit</a>
+  </header>
+
+  <div class="layout">
+    <main class="left" id="left"></main>
+    <aside class="viewer-card" aria-label="Het beeld bij de gegevens">
+      <div class="stage" id="stage"><svg id="beeld" role="img" aria-label="Het beeld bij de gegevens" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 560 520"></svg></div>
+      <div class="caption" id="caption" aria-live="polite"></div>
+    </aside>
+  </div>
+
+  <details class="card docent uitklap">
+    <summary>Voor de docent: leerdoelen en keuzes</summary>
+<p>Dit lab hoort bij statistiek in de bovenbouw van havo en vwo, met een uitbreiding voor hbo en wo. Het bouwt voort op Kansverdelingen. De leerdoelen staan op het tabblad Uitleg onder <i>Dit leer je</i>.</p>
+<p>Niveaus: op havo doet de leerling schatten, betrouwbaarheidsintervallen, twee groepen vergelijken (phi en effectgrootte), correlatie en de regressielijn. Op vwo komt het toetsen van hypothesen met de binomiale en de normale verdeling erbij. Hbo en wo heeft ook de t-toets, de chi-kwadraattoets, fouten van de eerste en tweede soort en het berekenen van de regressielijn. Welke onderdelen bij jouw klas horen, bepaal je zelf.</p>
+<p>Afspraken: het 95%-betrouwbaarheidsinterval gebruikt de factor 2, zoals op school gebruikelijk is. In het hoger onderwijs is dat 1,96. De grenzen bij phi (0,2 en 0,4) en bij de effectgrootte (0,4 en 0,8) zijn vuistregels en geen natuurwetten. Bij een tweezijdige toets vergelijkt het lab de kleinste overschrijdingskans met de helft van α.</p>
+<p>Alle gegevens zijn verzonnen, ook als de namen echt klinken. Kansen op drie decimalen; bij de normale verdeling telt een antwoord goed tot 0,002 ernaast. Bij <i>Vrij proberen</i> kan de leerling eigen gegevens invullen en een toets narekenen. De vraag blijft staan als je van tabblad wisselt. Oefenen: een ronde heeft 6 vragen, 5 foutloos is beheerst.</p>
+  </details>
+</div>
+
+<!-- over-dit-onderdeel: gemaakt door tools/over_onderdeel.py -->
+<details class="over-onderdeel" style="max-width:68ch;margin:32px auto 16px;padding:0 16px;font-size:15px;line-height:1.5;color:#4a5568">
+<summary style="cursor:pointer;padding:12px 0">Over dit onderdeel</summary>
+<p>Statistiek, betrouwbaarheidsinterval, aselect, phi, effectgrootte, spreidingsdiagram, correlatie, regressielijn, residu, nulhypothese, overschrijdingskans, p-waarde, significantie, t-toets, chi-kwadraat, onderscheidend vermogen, kleinste kwadraten.</p>
+<p>Wiskunde · Procenten en statistiek · havo/vwo</p>
+<p>Wat je hier leert:</p>
+<ul><li>Je kunt een goede steekproef kiezen en een schatting maken.</li><li>Je kunt een 95%-betrouwbaarheidsinterval berekenen en uitleggen.</li><li>Je kunt berekenen hoe groot een steekproef moet zijn.</li><li>Je kunt twee groepen vergelijken met phi.</li><li>Je kunt twee groepen vergelijken met de effectgrootte.</li><li>Je kunt een correlatie schatten en weet dat een verband geen oorzaak bewijst.</li><li>Je kunt voorspellen met een regressielijn en een residu berekenen.</li><li>Je kunt hypothesen opstellen (vwo).</li><li>Je kunt een hypothese toetsen met een overschrijdingskans (vwo).</li><li>Je kunt rekenen met de t-toets, chi-kwadraat en twee soorten fouten (hbo/wo).</li></ul>
+<p>Wat je ziet:</p>
+<ul><li>Twintig betrouwbaarheidsintervallen rond een gestippelde lijn; één interval ligt ernaast</li><li>Een spreidingsdiagram met een regressielijn en residuen</li><li>Een kruistabel met twee groepen en phi</li><li>Een binomiale verdeling met de overschrijdingskans gekleurd</li><li>Twee klokvormen die elkaar deels overlappen</li></ul>
+<p>Verwante onderdelen:</p>
+<ul><li><a href="../wiskunde/procentenlab/index.html">Procenten</a></li><li><a href="../wiskunde/statistieklab.html">Statistiek</a></li><li><a href="../wiskunde/kanslab/index.html">Kans</a></li><li><a href="../wiskunde/tellen-en-kansregels.html">Tellen en kansregels</a></li><li><a href="../wiskunde/kansverdelingen.html">Kansverdelingen</a></li></ul>
+</details>
+<!-- /over-dit-onderdeel -->
+<script src="../terug.js" defer></script>
+<script>
+const LAB_ID='steekproef-en-toetsen';
+/* ---------- motor van de wiskundelabs (bronnen/wiskundelab) ----------
+   Gedeeld door alle labs die met bouw.py worden gebouwd. Het lab zelf (labs/<id>/lab.js)
+   maakt een object LAB met: id, LEVELS, startBeeld(), startCap, leerpadNoot, WALKS,
+   doelen, opRij, uitlegInfo, renderVrij(). Zie README.md. */
+'use strict';
+/* ---------- hulpjes ---------- */
+const $=s=>document.querySelector(s);
+const esc=t=>String(t).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const lees=(k,f)=>{try{return JSON.parse(localStorage.getItem(LAB_ID+'-'+k)||'null')??f;}catch(e){return f;}};
+const bewaar=(k,v)=>{try{localStorage.setItem(LAB_ID+'-'+k,JSON.stringify(v));}catch(e){}};
+const rnd=(a,b)=>a+Math.floor(Math.random()*(b-a+1));
+const kies=a=>a[rnd(0,a.length-1)];
+const hussel=a=>{a=a.slice();for(let i=a.length-1;i>0;i--){const j=rnd(0,i);[a[i],a[j]]=[a[j],a[i]];}return a;};
+const nl=n=>{const r=Math.round(n*1000)/1000;return (Object.is(r,-0)?'0':String(r)).replace('.',',').replace('-','−');};
+const klem=(x,a,b)=>Math.max(a,Math.min(b,x));
+const r1=x=>Math.round(x*10)/10;
+const r2=x=>Math.round(x*100)/100;
+const pt=(x,y)=>`(${nl(x)}, ${nl(y)})`;
+const ggd=(a,b)=>{a=Math.abs(a);b=Math.abs(b);while(b){[a,b]=[b,a%b];}return a;};
+// Invoer lezen: 1,5 · 1.5 · 3/2 · −3/2 · ½ · "x = 4" mag allemaal.
+function getal(s){
+  s=String(s).replace(/\s/g,'').replace(/[−–]/g,'-').replace(/^[a-z]*=/i,'').replace('½','.5').replace(/^(-?)\.5$/,'$10.5').replace(/(°|%|cm|m|km)$/i,'');
+  if(s==='')return null;
+  let m=s.match(/^(-?\d+(?:[.,]\d+)?)\/(-?\d+(?:[.,]\d+)?)$/);if(m){const t=+m[1].replace(',','.'),n=+m[2].replace(',','.');return n?t/n:null;}
+  if(/^-?\d*[.,]?\d+$/.test(s))return Number(s.replace(',','.'));
+  return null;
+}
+
+/* ---------- het beeld ---------- */
+const svg=$('#beeld');
+let SCENE=null;
+function toon(sc){SCENE=sc;svg.setAttribute('viewBox',sc.vb||LAB.vb||'0 0 560 520');svg.innerHTML=sc.svg;svg.setAttribute('aria-label',sc.alt||'Beeld');}
+/* Beeld voor een veelgemaakte fout: links de fout, rechts de goede aanpak. Nooit alleen kleur: ✗ en ✓ staan erbij. */
+function foutBeeld(fout,goed){
+  const e=t=>String(t).replace(/&/g,'&amp;').replace(/</g,'&lt;'),r=(y,c,kop,tekst)=>`<rect x="30" y="${y}" width="500" height="200" rx="14" fill="#fff" stroke="${c}" stroke-width="4"/><text x="56" y="${y+44}" font-size="26" font-weight="700" fill="${c}">${kop}</text>`+
+    String(tekst).split('\n').map((t,i)=>`<text x="280" y="${y+100+i*40}" font-size="30" text-anchor="middle" fill="currentColor">${e(t)}</text>`).join('');
+  return {svg:r(40,'#b3261e','✗ Fout',fout)+r(280,'#17703f','✓ Goed',goed),vb:'0 0 560 520',alt:`Fout: ${String(fout).replace(/\n/g,'; ')}. Goed: ${String(goed).replace(/\n/g,'; ')}.`};
+}
+function caption(f,t){$('#caption').innerHTML=`<div class="f">${f}</div><div class="hand">${t}</div>`;}
+const leegBeeld=(v,titel)=>OefenGrafiek.grafiek({v,titel,leeg:'De grafiek verschijnt als je klaar bent.',alt:'Leeg assenstelsel'});
+
+/* ---------- slepen of pijltjes ----------
+   TK = {get(k)→[x,y], zet(k,x,y), stap: 1, alleenX:{k:true}, alleenY:{k:true}}
+   De scène moet omzet(sx,sy)→[x,y] hebben (OefenGrafiek doet dat al). */
+let TK=null,sleepK=null;
+function verplaats(k,x,y){
+  const s=TK.stap||1,v=SCENE&&SCENE.venster;x=Math.round(x/s)*s;y=Math.round(y/s)*s;
+  if(v){x=klem(x,Math.ceil(v.x0/s)*s,Math.floor(v.x1/s)*s);y=klem(y,Math.ceil(v.y0/s)*s,Math.floor(v.y1/s)*s);}
+  if(TK.alleenX&&TK.alleenX[k])y=TK.get(k)[1];if(TK.alleenY&&TK.alleenY[k])x=TK.get(k)[0];
+  const [ox,oy]=TK.get(k);if(Math.abs(ox-x)<1e-9&&Math.abs(oy-y)<1e-9)return;
+  TK.zet(k,x,y);
+}
+function puntIn(e){const m=svg.getScreenCTM();if(!m||!SCENE||!SCENE.omzet)return null;return SCENE.omzet((e.clientX-m.e)/m.a,(e.clientY-m.f)/m.d);}
+svg.addEventListener('pointerdown',e=>{const h=e.target.closest('.handle');if(!h||!TK)return;sleepK=h.dataset.k;svg.setPointerCapture(e.pointerId);e.preventDefault();});
+svg.addEventListener('pointermove',e=>{if(sleepK==null||!TK)return;const p=puntIn(e);if(p)verplaats(sleepK,p[0],p[1]);});
+const losLaten=()=>{sleepK=null;};svg.addEventListener('pointerup',losLaten);svg.addEventListener('pointercancel',losLaten);
+svg.addEventListener('keydown',e=>{const h=e.target.closest('.handle');if(!h||!TK)return;
+  const d={ArrowUp:[0,1],ArrowDown:[0,-1],ArrowRight:[1,0],ArrowLeft:[-1,0]}[e.key];if(!d)return;e.preventDefault();
+  const k=h.dataset.k,[x,y]=TK.get(k),s=TK.stap||1;verplaats(k,x+d[0]*s,y+d[1]*s);svg.querySelector(`.handle[data-k="${k}"]`)?.focus();});
+
+/* ---------- tabbladen ---------- */
+let TAB=(new URLSearchParams(location.search).get('tab')||'').replace('oefenen','oefen');
+if(!['oefen','vrij','uitleg'].includes(TAB))TAB='vrij';
+const tabs=[...document.querySelectorAll('nav.tabs button')];
+function zetTab(t){TAB=t;stopSpeel();TK=null;tabs.forEach(x=>x.setAttribute('aria-selected',String(x.dataset.tab===t)));render();}
+tabs.forEach((b,i)=>{b.onclick=()=>zetTab(b.dataset.tab);
+  b.onkeydown=e=>{if(e.key==='ArrowRight'||e.key==='ArrowLeft'){const n=tabs[(i+(e.key==='ArrowRight'?1:tabs.length-1))%tabs.length];n.focus();n.click();}};});
+function render(){document.body.classList.toggle('vraag-actief',TAB==='oefen'&&!!Q);$('#score').hidden=!(TAB==='oefen'&&Q);
+  ({oefen:renderOefen,vrij:()=>{TK=null;LAB.renderVrij();},uitleg:renderUitleg})[TAB]();}
+
+/* ---------- Oefenen ----------
+   Een vraag: {tag, ask, big, cap:[kop,zin], scene(fase), steps:[...], res}
+   Een stap:  {t, hint, tussen, type:'getal'|'keuze'|'teken', ...}
+     getal: velden:[{l,a,tol}], diag:[[waarde,melding,tol]], diagFn(w)→melding, paar, tip, uit
+     keuze: opts:[{t,ok,f}]
+     teken: tk:{start:[x,y],doel:[x,y]}, beeld([x,y])→scène met handle, fout([x,y])→melding, uit */
+const SUPPORT=['full','medium','none'],SUP_LABEL={full:'Met hulp',medium:'Minder hulp',none:'Zelfstandig'};
+let PROG,R=null,Q=null,NIV=null;
+/* Niveaus (optioneel, LABSTIJL.md §4a): LAB.NIVEAUS=[[sleutel,knoptekst],…] van laag naar hoog, en per onderdeel niv:[sleutels].
+   Een onderdeel zonder niv hoort bij elk niveau. LAB.uitlegNiv={sleutel:[stap-ID's]}: deze uitlegstappen beginnen pas op dat niveau.
+   De knoppen staan in de kop. Niveaus met precies dezelfde stof worden vanzelf één knop. De regel "Extra op …" komt uit de titels in het leerpad. */
+let NIVS=null;
+const opNiv=(x,n)=>!NIVS||!x.niv||[n,...(NIVS.find(y=>y.id===n)?.ook||[])].some(k=>x.niv.includes(k));
+const zichtbaar=(n=NIV)=>LAB.LEVELS.filter(l=>opNiv(l,n));
+const stapOp=(s,n)=>{if(!NIVS||!LAB.uitlegNiv)return true;const v=Object.keys(LAB.uitlegNiv).find(k=>LAB.uitlegNiv[k].includes(s.id));
+  return !v||NIVS.findIndex(x=>x.id===n)>=NIVS.findIndex(x=>x.id===v||x.ook.includes(v));};
+const walks=()=>LAB.WALKS.map(w=>({...w,s:w.s.filter(s=>stapOp(s,NIV))})).filter(w=>w.s.length);
+const nivLabel=heeft=>NIVS?Niveau.label(NIVS,NIV,heeft):'';
+function maakNiveaus(){
+  if(!LAB.NIVEAUS)return;
+  const stof=n=>LAB.LEVELS.filter(l=>!l.niv||l.niv.includes(n)).map(l=>l.id).join();
+  NIVS=[];LAB.NIVEAUS.forEach(([id,naam])=>{const v=NIVS.at(-1);if(v&&stof(v.id)===stof(id)&&!LAB.uitlegNiv?.[id]){v.ook.push(id);v.naam+='/'+naam;}else NIVS.push({id,naam,ook:[]});});
+  const laag=zichtbaar(NIVS[0].id).map(l=>l.title),klein=t=>/^[A-ZÀ-Ý][a-zà-ÿ]/.test(t)&&!/^Newton/.test(t)?t[0].toLowerCase()+t.slice(1):t;
+  NIVS.slice(1).forEach(n=>{n.extra=zichtbaar(n.id).map(l=>l.title).filter(t=>!laag.includes(t)).map(t=>klein(t.replace(/ \(plus\)$/,''))).join(', ')||undefined;});
+  NIV=Niveau.start(NIVS,lees('niveau'));
+  $('.nivwrap').hidden=NIVS.length<2;
+  $('#niv').innerHTML=NIVS.map(n=>`<button type="button" data-niv="${n.id}">${esc(n.naam)}</button>`).join('');
+  document.querySelectorAll('#niv button').forEach(b=>b.onclick=()=>{zetNiveau(b.dataset.niv);Niveau.bewaar(NIVS,NIV);stopSpeel();R=null;Q=null;WI=0;W=0;render();});
+  zetNiveau(NIV);
+}
+function zetNiveau(n){NIV=n;bewaar('niveau',n);document.querySelectorAll('#niv button').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.niv===n)));if(NIVS.length>1)Niveau.regel(NIVS,n);}
+const RL=()=>LAB.ROUND_LEN||6,MS=()=>LAB.MASTER||5;
+function renderOefen(){
+  TK=null;
+  if(R&&R.klaar)return renderResultaat();
+  if(Q)return renderVraag();
+  const L=zichtbaar(),laag=new Set(NIVS?zichtbaar(NIVS[0].id).map(l=>l.title):[]),next=L.find(l=>!PROG[l.id]?.mastered)||L.at(-1);
+  toon(LAB.startBeeld());caption(LAB.startCap||LAB.titel,'Kies een onderdeel in het leerpad.');
+  $('#left').innerHTML=`<section class="card"><h2>Leerpad</h2>
+    <p class="hand">Werk van boven naar beneden. Je begint met veel hulp. Gaat het goed, dan wordt de hulp minder. Maak je een fout, dan krijg je weer meer hulp.</p>
+    <ol class="path">${L.map(l=>{const p=PROG[l.id]||{};return `<li class="${p.mastered?'mastered':''} ${l===next?'next':''}">
+      <span class="lvnum">${p.mastered?'✓':L.indexOf(l)+1}</span>
+      <div class="lvtxt"><strong>${esc(l.title)}${laag.has(l.title)?'':nivLabel(n=>opNiv(l,n))}</strong><span class="small">${esc(l.desc)}</span><span class="ex">${esc(l.ex)}</span></div>
+      <div class="lvact"><button type="button" class="btn sec" data-start="${l.id}" aria-label="Start ${esc(l.title)}">Start</button><span class="small">${p.mastered?'beheerst':p.best?`beste: ${p.best} van ${RL()}`:'nog niet gedaan'}</span></div></li>`;}).join('')}</ol>
+    <p class="small">${LAB.leerpadNoot||''} Je voortgang blijft bewaard in deze browser.</p></section>`;
+  $('#left').querySelectorAll('[data-start]').forEach(b=>b.onclick=()=>{R={level:+b.dataset.start,i:0,goed:0,fout:0,hints:0,support:'full',streak:0,res:[]};nieuweVraag();});
+}
+function nieuweVraag(){
+  const L=LAB.LEVELS.find(l=>l.id===R.level),v=L.maak();
+  v.steps.forEach((s,i)=>s.idx=i);
+  Q={...v,steps:R.support==='none'?v.steps.filter(s=>!s.tussen):v.steps,stap:0,fout:false,inv:{},fbs:{},klaar:false,melding:'',tk:null};
+  render();
+}
+// Optionele tabel bij een vraag: {rijen:[[kop, cel, cel…], …]}; lege cel = null (toont '…').
+function vraagTabel(t){return `<table class="vtabel">${t.rijen.map(r=>`<tr><th scope="row">${esc(r[0])}</th>${r.slice(1).map(c=>`<td>${c==null?'…':esc(typeof c==='number'?nl(c):c)}</td>`).join('')}</tr>`).join('')}</table>`;}
+const fase=()=>Q.stap===0?0:Q.steps[Q.stap-1].idx+1;
+function supportDots(){const i=SUPPORT.indexOf(R.support);return `<span class="sup" title="Hoeveel hulp je krijgt">${[0,1,2].map(k=>`<i class="${k<=2-i?'on':''}"></i>`).join('')} ${SUP_LABEL[R.support]}</span>`;}
+function hint(tekst){
+  if(R.support==='none')return '';
+  if(R.support==='medium')return `<div><button class="link hintbtn" type="button" data-hint>Hint</button><p class="hand" hidden>${tekst}</p></div>`;
+  return `<p class="hand">${tekst}</p>`;
+}
+function stapHTML(s,i){
+  const done=i<Q.stap,fb=Q.fbs[i]||{c:'fb',h:''};
+  let h=`<section class="card step ${done?'done':''}"><h3><span class="num">${i+1}</span>${esc(s.t)}</h3>${done?'':hint(esc(s.hint))}`;
+  if(s.type==='keuze')h+=`<div class="choices">${s.opts.map((o,k)=>`<button type="button" class="choice ${done&&o.ok?'ok':''}" data-stap="${i}" data-k="${k}" ${done?'disabled':''}>${esc(o.t)}</button>`).join('')}</div>`;
+  else if(s.type==='teken')h+=`<div class="actions"><button type="button" class="btn" data-tc="${i}" ${done?'disabled':''}>Controleer</button><button type="button" class="btn sec" data-tv="${i}" ${done?'disabled':''}>Doe voor</button></div>`;
+  else h+=`<form data-f="${i}" novalidate><div class="velden">${s.velden.map((v,k)=>`<label class="veld"><span>${esc(v.l)}</span><input id="in${i}_${k}" ${v.tekst?'':'inputmode="decimal"'} autocomplete="off" spellcheck="false" value="${esc(Q.inv[i]?.[k]??'')}" ${done?'disabled':''}>${v.e?`<span class="eenh">${esc(v.e)}</span>`:''}</label>`).join('')}</div>
+      ${s.knoppen&&!done?`<div class="actions toetsen">${s.knoppen.map(t=>`<button type="button" class="chipbtn" data-ins="${esc(t)}" data-stapk="${i}">${esc(t)}</button>`).join('')}</div>`:''}
+      <div class="actions"><button class="btn" ${done?'disabled':''}>Controleer</button><button type="button" class="btn sec" data-voor="${i}" ${done?'disabled':''}>Doe voor</button></div></form>`;
+  h+=`<div class="${fb.c}" id="fb${i}" aria-live="polite">${fb.h}</div>`;
+  if(Q.klaar&&i===Q.steps.length-1)h+=`<div id="nextwrap">${Q.melding}<div class="actions" style="margin-top:10px"><button class="btn" id="verder">${R.i===RL()-1?'Bekijk je resultaat':'Volgende vraag →'}</button></div></div>`;
+  return h+'</section>';
+}
+// Een veld met eigen controle (v.check) leest de tekst zelf; anders verwachten we een getal.
+const pastVeld=(v,inv,w)=>v.check?v.check(inv):(w!=null&&Math.abs(w-v.a)<=(v.tol??0.005));
+function beeldVraag(){
+  const s=Q.steps[Q.stap];
+  if(s&&s.type==='teken'&&!Q.klaar){if(!Q.tk)Q.tk=s.tk.start.slice();TK={get:()=>Q.tk,zet:(k,x,y)=>{Q.tk=[x,y];toon(s.beeld(Q.tk));},stap:s.tk.stap||1};toon(s.beeld(Q.tk));}
+  else{TK=null;toon(Q.scene(fase()));}
+}
+let laatsteVeld=null;
+function renderVraag(focus){
+  const L=LAB.LEVELS.find(l=>l.id===R.level);
+  $('#left').innerHTML=`<div class="qhead"><span>${(zichtbaar().indexOf(L)+1)||LAB.LEVELS.indexOf(L)+1}. ${esc(L.title)} · vraag ${R.i+1} van ${RL()}</span><span class="tag">${esc(Q.tag)}</span>${supportDots()}<span class="grow"></span><button type="button" class="link" id="stop">Stoppen</button></div>
+    <div class="prompt"><div class="ask">${esc(Q.ask)}</div><div class="big">${esc(Q.big)}</div>${Q.tabel?vraagTabel(Q.tabel):''}</div>${Q.steps.map((s,i)=>i<=Q.stap?stapHTML(s,i):'').join('')}`;
+  beeldVraag();caption(esc(Q.cap[0]),esc(Q.cap[1]));
+  $('#score').textContent=R.i||Q.klaar?`${R.goed} van ${R.i+(Q.klaar?1:0)} foutloos`:'';
+  $('#stop').onclick=()=>{R=null;Q=null;TK=null;render();};
+  $('#left').querySelectorAll('[data-hint]').forEach(b=>b.onclick=()=>{b.nextElementSibling.hidden=false;b.remove();R.hints++;});
+  $('#left').querySelectorAll('input').forEach(el=>el.addEventListener('focus',()=>laatsteVeld=el));
+  $('#left').querySelectorAll('[data-ins]').forEach(b=>b.onclick=()=>{const i=b.dataset.stapk,el=(laatsteVeld&&laatsteVeld.id.startsWith('in'+i+'_'))?laatsteVeld:$(`#in${i}_0`);
+    const p=el.selectionStart??el.value.length;el.value=el.value.slice(0,p)+b.dataset.ins+el.value.slice(el.selectionEnd??p);el.focus();el.setSelectionRange(p+b.dataset.ins.length,p+b.dataset.ins.length);});
+  $('#left').querySelectorAll('.choice').forEach(b=>b.onclick=()=>{
+    const i=+b.dataset.stap,o=Q.steps[i].opts[+b.dataset.k];
+    if(o.ok){Q.fbs[i]={c:'fb good',h:`<b>Goed!</b> ${esc(Q.steps[i].uit||o.t)}`};verder(i);}
+    else{b.classList.add('no');b.disabled=true;Q.fout=true;const fb=$('#fb'+i);fb.className='fb bad';fb.innerHTML=`<b>Niet goed.</b> ${esc(o.f||'')} Kies opnieuw.`;}
+  });
+  $('#left').querySelectorAll('form[data-f]').forEach(f=>f.addEventListener('submit',e=>{e.preventDefault();
+    const i=+f.dataset.f,s=Q.steps[i],fb=$('#fb'+i),inv=s.velden.map((_,k)=>$(`#in${i}_${k}`).value),w=inv.map(getal);
+    Q.inv[i]=inv;
+    if(s.velden.some((v,k)=>v.check?!inv[k].trim():w[k]==null)){fb.className='fb hint';fb.textContent=s.velden.some(v=>v.check)?'Vul overal iets in.':(s.velden.length>1?'Vul overal een getal in.':'Vul een getal in.');return;}
+    let mis;
+    if(s.paar){const a=s.velden.map(v=>v.a).sort((x,y)=>x-y),b=w.slice().sort((x,y)=>x-y);mis=a.every((x,k)=>Math.abs(b[k]-x)<=(s.velden[k].tol??0.005))?-1:0;}
+    else mis=s.velden.findIndex((v,k)=>!pastVeld(v,inv[k],w[k]));
+    if(mis<0){Q.fbs[i]={c:'fb good',h:`<b>Goed!</b> ${esc(s.uit)}`};verder(i);return;}
+    Q.fout=true;
+    const d=(s.diagFn&&s.diagFn(w,inv))||(s.velden.length===1&&w[0]!=null&&((s.diag||[]).find(x=>Math.abs(w[0]-x[0])<=(x[2]??0.005))||[])[1]);
+    fb.className='fb bad';fb.innerHTML=`<b>Niet goed.</b> ${esc(d||((s.velden.length>1&&!s.paar?`Kijk nog eens naar: ${s.velden[mis].l}. `:'')+(s.tip||s.hint||'')))} Probeer het nog eens.`;
+    $(`#in${i}_${mis}`).focus();
+  }));
+  $('#left').querySelectorAll('[data-voor]').forEach(b=>b.onclick=()=>{const i=+b.dataset.voor,s=Q.steps[i];
+    Q.fout=true;Q.inv[i]=s.velden.map(v=>v.toon??nl(v.a));Q.fbs[i]={c:'fb info',h:`<b>Zo doe je het.</b> ${esc(s.uit)}`};verder(i);});
+  $('#left').querySelectorAll('[data-tc]').forEach(b=>b.onclick=()=>{const i=+b.dataset.tc,s=Q.steps[i],fb=$('#fb'+i);
+    if(Math.abs(Q.tk[0]-s.tk.doel[0])<1e-9&&Math.abs(Q.tk[1]-s.tk.doel[1])<1e-9){Q.fbs[i]={c:'fb good',h:`<b>Goed!</b> ${esc(s.uit)}`};verder(i);return;}
+    Q.fout=true;fb.className='fb bad';fb.innerHTML=`<b>Niet goed.</b> ${esc(s.fout(Q.tk))} Probeer het nog eens.`;});
+  $('#left').querySelectorAll('[data-tv]').forEach(b=>b.onclick=()=>{const i=+b.dataset.tv,s=Q.steps[i];
+    Q.fout=true;Q.tk=s.tk.doel.slice();Q.fbs[i]={c:'fb info',h:`<b>Zo doe je het.</b> ${esc(s.uit)}`};verder(i);});
+  if($('#verder')){$('#verder').onclick=()=>{R.i++;if(R.i>=RL()){R.klaar=true;Q=null;TK=null;bewaarRonde();render();}else nieuweVraag();};}
+  if(focus){const el=Q.klaar?$('#verder'):$('#left').querySelector('section.step:not(.done) input, section.step:not(.done) .choice, section.step:not(.done) [data-tc]');el?.focus();}
+}
+function verder(i){
+  Q.stap=i+1;
+  if(Q.stap>=Q.steps.length){Q.klaar=true;const schoon=!Q.fout;R.res.push({ok:schoon,t:Q.res});schoon?R.goed++:R.fout++;Q.melding=adapt(schoon);}
+  renderVraag(true);
+}
+function adapt(schoon){
+  const i=SUPPORT.indexOf(R.support);
+  if(schoon){R.streak++;const nodig=R.support==='full'?2:3;if(i<2&&R.streak>=nodig){R.support=SUPPORT[i+1];R.streak=0;return `<div class="fb good">Goed bezig! Bij de volgende vraag krijg je minder hulp: <b>${SUP_LABEL[R.support]}</b>.</div>`;}}
+  else{R.streak=0;if(i>0){R.support=SUPPORT[i-1];return `<div class="fb info">Bij de volgende vraag krijg je weer meer hulp: <b>${SUP_LABEL[R.support]}</b>.</div>`;}}
+  return '';
+}
+function bewaarRonde(){const p=PROG[R.level]||{};p.best=Math.max(p.best||0,R.goed);if(R.goed>=MS())p.mastered=true;PROG[R.level]=p;bewaar('voortgang',PROG);}
+function renderResultaat(){
+  $('#score').textContent='';
+  toon(LAB.startBeeld());caption('Klaar met deze ronde','Bekijk links je resultaat.');
+  $('#left').innerHTML=`<section class="card"><h2>Resultaat</h2>
+    <div class="sumgrid"><div><b>${R.goed}</b>goed</div><div><b>${R.fout}</b>met een fout</div><div><b>${R.hints}</b>hints</div></div>
+    ${R.goed>=MS()?`<div class="fb good"><b>Onderdeel beheerst.</b> Ga verder met het volgende onderdeel.</div>`:`<div class="fb bad"><b>Nog niet gehaald:</b> je hebt ${MS()} van de ${RL()} vragen foutloos nodig. Oefen dit onderdeel nog een keer.</div>`}
+    <ul class="reslist">${R.res.map(r=>`<li><span class="mk ${r.ok?'ok':'no'}">${r.ok?'✓':'✗'}</span>${esc(r.t)}</li>`).join('')}</ul>
+    <div class="actions"><button class="btn" id="terug">Naar het leerpad</button></div></section>`;
+  $('#terug').onclick=()=>{R=null;render();};
+}
+
+/* ---------- Vrij proberen: hulpjes voor het lab ---------- */
+function schuif(k,naam,min,max,stap,w){return `<label class="schuif"><b>${naam}</b><input type="range" id="s_${k}" min="${min}" max="${max}" step="${stap}" value="${w}" aria-label="${esc(naam)}"><output id="o_${k}">${nl(w)}</output></label>`;}
+function vrijKop(info,zin){return `<div class="kop"><h2>Vrij proberen</h2><details class="info"><summary aria-label="Hoe werkt het?"><span aria-hidden="true">?</span></summary><div>${info}</div></details></div>
+    <p>Hier zijn geen opgaven en geen score. ${zin}</p>`;}
+
+/* ---------- Uitleg: stap voor stap ---------- */
+let WI=0,W=0,speel=null;
+function stopSpeel(){if(speel){clearTimeout(speel);speel=null;}}
+/* Hulpknoppen onder een stap (gedeeld/uitleghulp.js): alleen in labs met LAB.HULP en een `id` per stap. */
+const HULP_AAN=()=>!!(LAB.HULP&&window.UitlegHulp);
+function gaNaarStap(id){const w=LAB.WALKS.flatMap(x=>x.s).find(y=>y.id===id);if(w&&!stapOp(w,NIV))zetNiveau(NIVS.find(n=>stapOp(w,n.id)).id);
+  walks().forEach((x,i)=>x.s.forEach((y,j)=>{if(y.id===id){stopSpeel();WI=i;W=j;renderUitleg();}}));}
+function renderUitleg(){
+  TK=null;
+  const WALKS=walks(),wk=WALKS[WI],w=wk.s[W];
+  toon(w.sc());caption(`${wk.n}: ${w.t}`,'Het beeld loopt mee met de stappen.');
+  $('#left').innerHTML=`<section class="card walk"><h2>Stap voor stap</h2>
+    <div class="wex" role="group" aria-label="Kies een onderwerp">${WALKS.map((x,i)=>`<button type="button" class="chipbtn" data-wi="${i}" aria-pressed="${i===WI}">${x.n}</button>`).join('')}</div>
+    <div class="wprog">Stap ${W+1} van ${wk.s.length}<span class="wdots">${wk.s.map((_,i)=>`<button type="button" aria-label="Stap ${i+1}" class="${i<W?'done':''} ${i===W?'on':''}" data-w="${i}"></button>`).join('')}</span></div>
+    <div class="wstep" aria-live="polite"><h3>${W+1}. ${w.t}${nivLabel(n=>stapOp(w,n))}</h3><p>${w.p}</p></div>
+    ${HULP_AAN()?UitlegHulp.html(w.id,LAB.HULP,{titel:w.t,laatste:WI===WALKS.length-1&&W===wk.s.length-1}):''}
+    <div class="actions"><button type="button" class="btn sec" id="wvor" ${W===0?'disabled':''}>← Vorige</button><button type="button" class="btn" id="wvol" ${W===wk.s.length-1?'disabled':''}>Volgende →</button><button type="button" class="btn sec" id="wspeel">${speel?'Pauzeren':'▶ Speel alles af'}</button></div></section>
+    <section class="card uitleg"><div class="kop"><h2>Dit leer je</h2>
+      <details class="info"><summary aria-label="${esc(LAB.uitlegInfo[0])}"><span aria-hidden="true">?</span></summary><div><p>${LAB.uitlegInfo[1]}</p></div></details></div>
+      <ul class="doelen">${LAB.doelen.map(d=>`<li>${d}</li>`).join('')}</ul></section>
+    <section class="card uitleg"><h2>Op een rij</h2>${LAB.opRij}</section>`;
+  const ga=i=>{stopSpeel();W=i;renderUitleg();};
+  $('#wvor').onclick=()=>ga(W-1);$('#wvol').onclick=()=>ga(W+1);
+  $('#left').querySelectorAll('[data-w]').forEach(b=>b.onclick=()=>ga(+b.dataset.w));
+  $('#left').querySelectorAll('[data-wi]').forEach(b=>b.onclick=()=>{stopSpeel();WI=+b.dataset.wi;W=0;renderUitleg();});
+  $('#wspeel').onclick=()=>{
+    if(speel){stopSpeel();renderUitleg();$('#wspeel').focus();return;}
+    if(W===wk.s.length-1)W=0;
+    const door=()=>{speel=setTimeout(()=>{if(W<walks()[WI].s.length-1){W++;door();renderUitleg();}else{speel=null;renderUitleg();}},5000);};
+    door();renderUitleg();$('#wspeel').focus();};
+  if(HULP_AAN())UitlegHulp.koppel({gaNaar:gaNaarStap});
+}
+document.addEventListener('keydown',e=>{if(TAB!=='uitleg'||e.target.closest('input,select,textarea,nav.tabs'))return;
+  if(e.key==='ArrowRight'&&W<walks()[WI].s.length-1){$('#wvol').click();$('#wvol').focus();}
+  if(e.key==='ArrowLeft'&&W>0){$('#wvor').click();$('#wvor').focus();}});
+
+function start(){PROG=lees('voortgang',{});
+  maakNiveaus();
+  const hervat=HULP_AAN()?UitlegHulp.hervat():null;
+  zetTab(hervat?'uitleg':TAB);if(hervat)gaNaarStap(hervat);}
+/* ---------- Steekproef en toetsen ---------- */
+/* Gedeeld door de labs over kans en statistiek: rekenkern en tekenhulp. Tekent met uitlegbeeld.js (WisBeeld) op een vel van 360 breed,
+   zodat het grote beeld en de animaties onder de hulpknoppen er hetzelfde uitzien. Zet in meta.json "scripts": ["uitlegbeeld.js"]. */
+const KB=(()=>{
+  const {T,L,V,R,C,lijnpad,boog,rij,INKT,BRUIN,VAK}=globalThis.WisBeeld,GRIJS='#8a94a6',ROOD='#c2410c';
+  /* ---------- rekenen ---------- */
+  const fac=n=>{let u=1;for(let i=2;i<=n;i++)u*=i;return u;};
+  const nPr=(n,k)=>{let u=1;for(let i=0;i<k;i++)u*=n-i;return u;};
+  const nCr=(n,k)=>{if(k<0||k>n)return 0;let u=1;for(let i=1;i<=k;i++)u=u*(n-k+i)/i;return Math.round(u);};
+  const kd=(x,d=3)=>(Math.abs(x)<.5*10**-d?0:x).toFixed(d).replace('.',',').replace('-','−');
+  const rond=(x,d=3)=>Math.round((x+Number.EPSILON)*10**d)/10**d;
+  const SUPS='⁰¹²³⁴⁵⁶⁷⁸⁹',SUBS='₀₁₂₃₄₅₆₇₈₉',sup=n=>String(n).replace('-','⁻').replace(/\d/g,d=>SUPS[d]),sub=n=>String(n).replace(/\d/g,d=>SUBS[d]);
+  /* Een invoerveld voor een kans: afgerond op d decimalen; een breuk of een nauwkeuriger antwoord mag ook. */
+  const kans=(l,a,d=3)=>({l,a,tol:.5001*10**-d+1e-9,toon:kd(a,d)});
+  /* Veelgemaakte fout bij kansen: een percentage of een getal buiten 0 tot 1. */
+  const kansDiag=(a,extra)=>w=>{const x=w[0];if(x==null)return null;if(Math.abs(x-100*a)<.06)return 'Geef de kans als getal tussen 0 en 1, niet als percentage.';if(x>1)return 'Een kans is nooit groter dan 1.';if(x<0)return 'Een kans is nooit negatief.';return (extra||[]).reduce((u,[g,t])=>u||(Math.abs(x-g)<.0011?t:null),null);};
+  /* ---------- tekenen ---------- */
+  const beeld=(svg,alt,h=300)=>({svg,alt,vb:`0 0 360 ${h}`});
+  const tekst=(regels,y=120,o={})=>[].concat(regels).map((t,i)=>T(180,y+i*30,t,{m:20,...o})).join('');
+  /* Vakjes met het aantal keuzes: 5 × 4 × 3. toon = hoeveel er al ingevuld zijn. */
+  function vakjes(a,{y=60,toon=a.length,onder,k=1,m=22}={}){const n=a.length,b=Math.min(54,300/n-14),st=b+16,x0=180-(n*st-16)/2;
+    return a.map((g,i)=>R(x0+i*st,y,b,50,{k:i<toon?k:0})+T(x0+i*st+b/2,y+33,i<toon?g:'?',{m:String(g).length>2?16:m})+(i<n-1?T(x0+i*st+b+8,y+32,'×',{m:18}):'')+(onder?T(x0+i*st+b/2,y+70,onder[i]??'',{m:14,k:BRUIN}):'')).join('');}
+  /* Gekleurde ballen met een letter. lijst: [[letter, kleur], …] */
+  const bal=(x,y,t,k,r=13,o)=>C(x,y,r,{k,o})+T(x,y+5,t,{m:14,o});
+  function vaas(groepen,{x=70,y=40,b=220,per=8,r=11}={}){const l=groepen.flatMap(([n,k,t])=>Array.from({length:n},()=>[t,k])),rijen=Math.ceil(l.length/per),h=rijen*(2*r+6)+26;
+    return `<path d="M${x} ${y}v${h-14}q0 14 14 14h${b-28}q14 0 14 -14v${-(h-14)}" fill="#f7f9fd" stroke="${INKT}" stroke-width="3"/>`+l.map(([t,k],i)=>{const c=i%per,q=Math.floor(i/per);return bal(x+b/2+(c-(Math.min(per,l.length-q*per)-1)/2)*Math.min(2*r+4,(b-2*r-12)/(per-1)),y+h-10-r-q*(2*r+6),t,k,r);}).join('');}
+  /* Rooster met kortste routes van linksonder naar rechtsboven. getal(i,j) geeft tekst of null; route is een tekst als 'RROOR'. */
+  function rooster(b,h,{getal=()=>null,route='',u=Math.min(52,280/b,190/h),y=34,hl=()=>null}={}){const x0=180-b*u/2,Y=j=>y+(h-j)*u,X=i=>x0+i*u;let i=0,j=0;const p=[[X(0),Y(0)]];for(const s of route){s==='R'?i++:j++;p.push([X(i),Y(j)]);}
+    return rij(b+1,q=>L(X(q),Y(0),X(q),Y(h),{k:GRIJS,d:1.5}))+rij(h+1,q=>L(X(0),Y(q),X(b),Y(q),{k:GRIJS,d:1.5}))+(route?lijnpad(p,{k:ROOD,d:5}):'')
+      +rij(b+1,q=>rij(h+1,w=>{const t=getal(q,w),k=hl(q,w);return t==null?'':C(X(q),Y(w),u<40?13:15,{k:k||'licht',d:1.5})+T(X(q),Y(w)+5,t,{m:String(t).length>2?14:15});}))+(getal(0,0)==null?C(X(0),Y(0),6,{k:VAK}):'')+(getal(b,h)==null?C(X(b),Y(h),6,{k:ROOD}):'')+T(X(0)-6,Y(0)+28,'start',{m:14})+T(X(b)+4,Y(h)-19,'eind',{m:14});}
+  /* Driehoek van Pascal tot en met rij n. toon(r,k) → getal of null, hl(r,k) → kleur. */
+  function pascal(n,{toon=(r,k)=>nCr(r,k),hl=()=>null,y=24,dy=32,dx=42,rand=true}={}){const X=(r,k)=>180+(k-r/2)*dx+(rand?10:0);
+    return rij(n+1,r=>(rand?T(16,y+r*dy+5,r,{m:14,k:BRUIN}):'')+rij(r+1,k=>{const t=toon(r,k),c=hl(r,k);return (c?C(X(r,k),y+r*dy,15,{k:c}):'')+(t==null?'':T(X(r,k),y+r*dy+5,t,{m:15}));}));}
+  /* Tabel op het vel. rijen: arrays met tekst; hl: {'r,k': kleur}. De eerste rij en kolom zijn koppen. */
+  function tabel(rijen,{y=30,h=40,hl={},b0=100,m=16}={}){const n=rijen[0].length,b=(344-b0)/(n-1),X=k=>8+(k?b0+(k-1)*b:0),B=k=>k?b:b0;
+    return rijen.map((r,i)=>r.map((c,k)=>R(X(k),y+i*h,B(k),h,{k:hl[i+','+k]??(i&&k?0:'licht'),d:1.2})+(c==null?'':T(X(k)+B(k)/2,y+i*h+h/2+6,c,{m:i&&k?m:14}))).join('')).join('');}
+  /* Venndiagram. t: teksten voor de vier gebieden; hl: 'A','B','en','of','A-','B-','niet' */
+  function venn({a,ab,b,buiten,A='A',B='B',hl='',y=0,kl=2}){const cy=138+y,h=63.7,lens=`M180 ${cy-h}A78 78 0 0 1 180 ${cy+h}A78 78 0 0 1 180 ${cy-h}`,links=`M180 ${cy-h}A78 78 0 1 0 180 ${cy+h}A78 78 0 0 1 180 ${cy-h}`,rechts=`M180 ${cy-h}A78 78 0 1 1 180 ${cy+h}A78 78 0 0 0 180 ${cy-h}`;
+    const F=(d,aan)=>`<path d="${d}" fill="${aan?globalThis.WisBeeld.KLEUR[kl]:'#fff'}" stroke="${INKT}" stroke-width="2"/>`,heeft=(...x)=>x.includes(hl);
+    return R(14,30+y,332,212,{k:heeft('niet')?kl:'#f7f9fd'})+F(links,heeft('A','of','A-'))+F(rechts,heeft('B','of','B-'))+F(lens,heeft('A','B','of','en'))
+      +T(76,50+y,A,{m:15,k:VAK})+T(284,50+y,B,{m:15,k:BRUIN})+T(108,cy+7,a??'?',{m:20})+T(180,cy+7,ab??'?',{m:20})+T(252,cy+7,b??'?',{m:20})+T(326,232+y,buiten??'?',{m:18,a:'end'});}
+  /* Kansboom met twee lagen. t1: [[naam, bij de tak]], t2: per tak [[naam, bij de tak, uitkomst achteraan]] */
+  function boom(wortel,t1,t2,{hl=[],y=20,h=250}={}){const n=t2.reduce((s,x)=>s+x.length,0),st=h/n,xa=26,xb=138,xc=252;let i=0,uit='';const y0=y+h/2;
+    t1.forEach(([naam,p],q)=>{const e=t2[q].length,ym=y+(i+e/2)*st,aan=hl.some(z=>z[0]===q);uit+=L(xa+28,y0,xb-28,ym,{k:aan?ROOD:GRIJS,d:aan?4:2})+T((xa+xb)/2+2,(y0+ym)/2+(ym<y0?-10:18),p??'?',{m:15,k:BRUIN});
+      t2[q].forEach(([nm,p2,u],w)=>{const yk=y+(i+.5)*st,a=hl.some(z=>z[0]===q&&(z[1]===undefined||z[1]===w));uit+=L(xb+28,ym,xc-22,yk,{k:a?ROOD:GRIJS,d:a?4:2})+T((xb+xc)/2+2,(ym+yk)/2+(yk<ym?-7:17),p2??'?',{m:14,k:BRUIN})+R(xc-24,yk-14,48,28,{k:a?2:0,d:1.5})+T(xc,yk+5,nm,{m:14})+(u!=null?T(xc+30,yk+6,u,{m:15,a:'start',k:a?ROOD:INKT}):'');i++;});
+      uit+=R(xb-29,ym-14,58,28,{k:aan?2:'licht',d:1.5})+T(xb,ym+5,naam,{m:14});});
+    return uit+R(2,y0-15,52,30,{k:'licht',d:1.5})+T(28,y0+5,wortel,{m:14});}
+  return {T,L,V,R,C,lijnpad,boog,rij,INKT,BRUIN,VAK,GRIJS,ROOD,fac,nPr,nCr,kd,rond,sup,sub,kans,kansDiag,beeld,tekst,vakjes,bal,vaas,rooster,pascal,tabel,venn,boom};
+})();
+/* Kansverdelingen voor de labs Kansverdelingen en Steekproef en toetsen: rekenkern en grafieken. Zet in meta.json na "kans" in "delen". */
+const VD=(()=>{
+  const {T,L,R,V,C,lijnpad,INKT,BRUIN,VAK,GRIJS,ROOD,nCr}=KB;
+  /* ---------- rekenen ---------- */
+  const dicht=z=>Math.exp(-z*z/2)/Math.sqrt(2*Math.PI);
+  const phi=z=>{if(z>8)return 1;if(z<-8)return 0;let t=z,s=z;for(let i=3;i<400&&Math.abs(t)>1e-17;i+=2){t*=z*z/i;s+=t;}return .5+s*dicht(z);};
+  const omkeer=(f,p,a,b)=>{for(let i=0;i<200;i++){const m=(a+b)/2;f(m)<p?a=m:b=m;}return (a+b)/2;};
+  const phiInv=p=>omkeer(phi,p,-8,8),norm=(l,r,mu,sd)=>(r===Infinity?1:phi((r-mu)/sd))-(l===-Infinity?0:phi((l-mu)/sd));
+  const bin=(n,p,k)=>k<0||k>n?0:nCr(n,k)*p**k*(1-p)**(n-k),som=(f,a,b)=>{let s=0;for(let k=a;k<=b;k++)s+=f(k);return s;},binCum=(n,p,k)=>som(i=>bin(n,p,i),0,Math.min(k,n));
+  const pois=(l,k)=>{if(k<0)return 0;let u=Math.exp(-l);for(let i=1;i<=k;i++)u*=l/i;return u;},poisCum=(l,k)=>som(i=>pois(l,i),0,k);
+  const lnGamma=x=>{let s=0;while(x<8){s-=Math.log(x);x++;}return s+(x-.5)*Math.log(x)-x+.5*Math.log(2*Math.PI)+1/(12*x)-1/(360*x**3)+1/(1260*x**5);};
+  /* Chi-kwadraat: P(X ≤ x) met de reeks van de onvolledige gammafunctie. */
+  const chi=(x,v)=>{if(x<=0)return 0;const a=v/2,z=x/2;let t=1/a,s=t;for(let i=1;i<600&&t>1e-17*s;i++){t*=z/(a+i);s+=t;}return Math.min(1,s*Math.exp(-z+a*Math.log(z)-lnGamma(a)));};
+  const chiDicht=(x,v)=>x<=0?0:Math.exp((v/2-1)*Math.log(x)-x/2-v/2*Math.log(2)-lnGamma(v/2)),chiInv=(p,v)=>omkeer(x=>chi(x,v),p,0,400);
+  const tDicht=(t,v)=>Math.exp(lnGamma((v+1)/2)-lnGamma(v/2)-.5*Math.log(v*Math.PI)-(v+1)/2*Math.log(1+t*t/v));
+  const student=(t,v)=>{const n=400,h=Math.abs(t)/n;let s=tDicht(0,v)+tDicht(Math.abs(t),v);for(let i=1;i<n;i++)s+=(i%2?4:2)*tDicht(i*h,v);s*=h/3;return t<0?.5-s:.5+s;},tInv=(p,v)=>omkeer(t=>student(t,v),p,-60,60);
+  /* ---------- tekenen: vak van 300 bij h op het vel van 360 ---------- */
+  const l=34,w=310;
+  /* Staafdiagram. f(k) = kans; hl(k) = kleur of null; kromme: [mu, sd] tekent de klokvorm erbij; lijn: [[x, tekst], …] */
+  function staven({f,van=0,tot,hl=()=>null,kromme,lijn=[],b=24,h=190,xnaam='k',getal=false,max}){
+    const n=tot-van+1,st=w/n,X=k=>l+(k-van+.5)*st,ks=Array.from({length:n},(_,i)=>van+i),mx=max||Math.max(...ks.map(f),1e-9)*1.08,Y=p=>b+h*(1-p/mx),elk=Math.ceil(n/12);
+    return ks.map(k=>f(k)/mx*h<.3?'':R(X(k)-st*.42,Y(f(k)),st*.84,b+h-Y(f(k)),{k:hl(k)??1,d:st<10?.8:1.4})).join('')+(kromme?lijnpad(Array.from({length:91},(_,i)=>{const x=van-.5+n*i/90;return [X(x),Y(dicht((x-kromme[0])/kromme[1])/kromme[1])];}),{k:ROOD,d:3}):'')
+      +L(l-4,b+h,l+w+4,b+h,{d:2.5})+ks.filter(k=>(k-van)%elk===0).map(k=>T(X(k),b+h+18,k,{m:14})).join('')+(getal?ks.map(k=>T(X(k),Y(f(k))-6,KB.kd(f(k),2),{m:14})).join(''):'')+T(l+w+2,b+h+36,xnaam,{m:14,a:'end',k:BRUIN})
+      +lijn.map(([x,t])=>L(X(x),b-6,X(x),b+h,{k:ROOD,s:1,d:2.5})+T(X(x)+6,b+4,t,{m:14,k:ROOD,a:'start'})).join('');}
+  /* Klokvorm (of een andere dichtheid g). vlak: [[van, tot, kleur], …] in echte waarden; merk: [[x, tekst], …] onder de as. */
+  function klok({mu=0,sd=1,a=-3.6,z=3.6,vlak=[],merk=[],b=20,h=170,g,x0,x1,lijn=[],tweede,mx}){
+    const lo=x0??mu+a*sd,hi=x1??mu+z*sd,f=g||(x=>dicht((x-mu)/sd)/sd),X=x=>l+w*(x-lo)/(hi-lo),pt=(p,q,n=80)=>Array.from({length:n+1},(_,i)=>p+(q-p)*i/n),top=mx||Math.max(...pt(lo,hi,160).map(x=>Math.min(f(x),1e6)))*1.06,Y=y=>b+h*(1-Math.min(y,top)/top),kl=x=>Math.max(lo,Math.min(hi,x));
+    return vlak.map(([p,q,k=2])=>{const u=kl(p),v=kl(q);return v-u<1e-9?'':V([[X(u),b+h],...pt(u,v).map(x=>[X(x),Y(f(x))]),[X(v),b+h]],{k,r:false});}).join('')+(tweede?lijnpad(pt(lo,hi,160).map(x=>[X(x),Y(tweede(x))]),{k:ROOD,d:3,s:1}):'')+lijnpad(pt(lo,hi,240).filter(x=>f(x)>0&&f(x)<=top).map(x=>[X(x),Y(f(x))]),{k:VAK,d:3.5})+L(l-4,b+h,l+w+4,b+h,{d:2.5})
+      +merk.map(([x,t,k,dy=0])=>L(X(x),b+h-5,X(x),b+h+6,{d:2})+T(X(x),b+h+23+dy,t,{m:14,k:k||INKT})).join('')+lijn.map(([x,t])=>L(X(x),b-4,X(x),b+h,{k:ROOD,s:1,d:2.5})+(t?T(X(x)+(X(x)>250?-6:6),b+8,t,{m:14,k:ROOD,a:X(x)>250?'end':'start'}):'')).join('');}
+  return {dicht,phi,phiInv,norm,bin,binCum,pois,poisCum,chi,chiDicht,chiInv,tDicht,student,tInv,som,staven,klok};
+})();
+/* Steekproef en toetsen — hulpteksten bij de uitlegstappen, met animaties (regels in LABSTIJL.md §7a).
+   Sleutel = de vaste stap-ID uit WALKS in lab.js. Tekenhulp: site/wiskunde/uitlegbeeld.js. */
+const STEEKANIM=(()=>{
+  const {zet,T,L,R,C,V,lijnpad,pijl,mens,rij,klem,VAK,BRUIN}=globalThis.WisBeeld,ROOD='#c2410c',GROEN='#17703f',uit={};
+  /* Een getal dat pas in een latere scène genoemd wordt, begint op 0. */
+  const maak=o=>{const n={};o.scenes.forEach(([,g])=>Object.keys(g).forEach(k=>{n[k]??=0;}));o.scenes[0][1]={...n,...o.scenes[0][1]};return globalThis.WisBeeld.maak(o);};
+  const tus=(a,b,u)=>a+(b-a)*u,kg=(v,d=1)=>v.toFixed(d).replace('.',','),klokf=z=>Math.exp(-z*z/2);
+  const klok=(m,s,h,y,p,q,k=2,lk)=>{const zl=Math.max(-3.2,(14-m)/s),zh=Math.min(3.2,(346-m)/s);p=Math.max(p,zl);q=Math.min(q,zh);const pt=(a,b,n)=>Array.from({length:n+1},(_,i)=>{const z=a+(b-a)*i/n;return [m+z*s,y-h*klokf(z)];});return (q-p>.01?V([[m+p*s,y],...pt(p,q,40),[m+q*s,y]],{k,r:false}):'')+lijnpad(pt(zl,zh,80),{d:3.5,...(lk?{k:lk}:{})});};
+
+  /* Soep proeven: roeren is loten. */
+  zet('st-soep',maak({naam:'Een pan soep proeven: eerst roeren, dan een lepel nemen',hoog:210,scenes:[
+    ['Je wilt weten hoe zout de soep is. Je hoeft de pan niet leeg te eten: één lepel is genoeg.',{r:0}],
+    ['Maar het zout ligt nu onderin. Neem je een lepel van boven, dan klopt je oordeel niet.',{r:0,l:1}],
+    ['Roer eerst goed. Dan zit het zout overal, en vertelt de lepel iets over de hele pan.',{r:1,l:0}],
+    ['Loten is hetzelfde als roeren: elke persoon heeft evenveel kans om op de lepel te komen.',{r:1,l:1}]],
+  teken:s=>R(90,60,180,110,{k:'licht'})+L(74,74,90,74,{d:6})+L(270,74,286,74,{d:6})+rij(28,i=>{const x=104+14*((i*5)%12)-(i%3)*3,y1=132+(i*17)%30,y2=74+((i*i*7+i*23)%86);return C(x,tus(y1,y2,s.r),4,{k:ROOD,r:false});})+(s.l>0?`<g opacity="${klem(s.l).toFixed(2)}">${L(206,76,262,18,{d:6})+C(196,88,20,{k:'#fff',d:3})+(s.r>.5?C(190,84,4,{k:ROOD,r:false})+C(202,94,4,{k:ROOD,r:false}):'')}</g>`:'')+T(180,198,s.l>.5?(s.r>.5?'de lepel klopt':'de lepel zegt: geen zout'):s.r>.5?'goed geroerd':'zout onderin',{m:16,k:VAK})}));
+
+  /* Hoefijzers gooien rond een vaste paal: het interval vangt het echte getal. */
+  const MID=uit.mid=[-.6,.9,-1.2,.3,1.5,-2.3,.7,-.2];
+  zet('st-vang',maak({naam:'Acht steekproeven met elk een eigen interval rond een vaste waarde',hoog:216,scenes:[
+    ['De streep is de echte waarde. Die ken je niet. Eén steekproef komt er meestal iets naast.',{n:1}],
+    ['Zet er aan twee kanten een stuk van 2σ bij. Dan vangt het interval de echte waarde.',{n:1,b:1}],
+    ['Een andere steekproef geeft een ander interval. De echte waarde blijft staan waar hij staat.',{n:8,b:1}],
+    ['Heel soms zit een interval ernaast, zoals het rode. Bij 95% gebeurt dat gemiddeld 1 op de 20 keer.',{n:8,b:1,r:1}]],
+  teken:s=>L(180,12,180,190,{k:VAK,d:3,s:1})+MID.map((m,i)=>{const o=klem(s.n-i),x=180+m*36,y=26+21*i,mis=Math.abs(m)>2&&s.r>.5;return o>0?L(x-72*s.b,y,x+72*s.b,y,{k:mis?ROOD:'#6b7a94',d:mis?6:4,o})+C(x,y,5,{k:2,o}):'';}).join('')+T(180,210,'echte waarde',{m:14,k:VAK})}));
+
+  /* Eén leerling of het gemiddelde van negen. */
+  const DR=uit.drie=[[-1.6,-.1,.5],[.9,-1.1,.8],[-.4,1.7,.2]];
+  zet('st-gemiddeld',maak({naam:'Negen losse waarden liggen ver uit elkaar, de drie gemiddelden dicht bij elkaar',hoog:206,scenes:[
+    ['Negen leerlingen met hun slaaptijd. De punten liggen ver uit elkaar.',{g:0}],
+    ['Neem steeds het gemiddelde van drie. Een lange en een korte slaper heffen elkaar deels op.',{g:1}],
+    ['De gemiddelden liggen veel dichter bij elkaar. Daarom deel je de spreiding door √n.',{g:1,k:1}]],
+  teken:s=>L(30,60,330,60)+DR.map((r,j)=>r.map(z=>C(180+z*78,60,8,{k:j+1})).join('')).join('')+T(180,34,'losse leerlingen',{m:15,k:BRUIN})+(s.g>0?L(30,146,330,146)+DR.map((r,j)=>{const m=r.reduce((a,b)=>a+b)/3;return r.map(z=>L(180+z*78,68,tus(180+z*78,180+m*78,s.g),tus(68,138,s.g),{k:'#8a94a6',d:1.5,o:.7*s.g})).join('')+C(180+m*78,146,10,{k:j+1,o:s.g});}).join('')+T(180,184,s.k>.5?'gemiddelden: weinig spreiding':'gemiddelden van drie',{m:16,k:VAK,o:s.g}):'')}));
+
+  /* Vier keer zoveel stippen: interval half zo breed. */
+  uit.breed=[25,100,400].map(n=>200/Math.sqrt(n));
+  zet('st-vier',maak({naam:'Bij vier keer zoveel mensen wordt het interval half zo breed',hoog:200,scenes:[
+    ['Bij 25 mensen is het interval ongeveer 40 procentpunt breed.',{n:0}],
+    ['Vier keer zoveel mensen: 100. Het interval wordt half zo breed: 20.',{n:1}],
+    ['Nog eens vier keer zoveel: 400 mensen. Het interval halveert weer: 10. Steeds nauwkeuriger wordt dus steeds duurder.',{n:2}]],
+  teken:s=>{const n=25*4**s.n,b=200/Math.sqrt(n),k=Math.round(n/25);return rij(16,i=>R(68+28*(i%8),20+28*Math.floor(i/8),22,22,{k:i<k?1:'#fff',d:1.2,o:i<k?1:.3}))+T(180,96,'1 vakje = 25 mensen',{m:14,k:BRUIN})+L(30,140,330,140)+L(180-b*3.4,126,180+b*3.4,126,{k:ROOD,d:7})+C(180,126,7,{k:2})+T(180,176,`${Math.round(n)} mensen: ${kg(b,0)} breed`,{m:17,k:VAK});}}));
+
+  /* Twee stroken: hoe verschillend zijn de groepen? */
+  zet('st-stroken',maak({naam:'Twee stroken met het deel ja in elke groep',hoog:206,scenes:[
+    ['Twee klassen. Oranje is het deel dat ja zegt. In beide klassen is dat de helft: φ = 0.',{a:.5,b:.5}],
+    ['Schuif de delen uit elkaar: 60% en 40%. Er is een klein verschil: φ = 0,2.',{a:.6,b:.4}],
+    ['Bij 80% en 20% is het verschil groot: φ = 0,6.',{a:.8,b:.2}],
+    ['Zegt de ene klas helemaal ja en de andere helemaal nee, dan is φ = 1. Meer verschil kan niet.',{a:1,b:0}]],
+  teken:s=>[['klas 4',s.a,30],['klas 5',s.b,96]].map(([t,p,y])=>T(24,y+27,t,{m:15,a:'start'})+R(84,y,250,42,{k:0})+(p>.004?R(84,y,250*p,42,{k:2}):'')+(p>.1?T(84+125*p,y+27,Math.round(100*p)+'%',{m:16}):'')).join('')+T(180,184,`φ = ${kg(s.a-s.b).replace(',0','')}`,{m:19,k:VAK})}));
+
+  /* Zelfde verschil, andere spreiding. */
+  uit.effect=[2/1,2/4];
+  zet('st-overlap',maak({naam:'Twee klokken op gelijke afstand: eerst smal en dan breed',hoog:206,scenes:[
+    ['Twee groepen met gemiddelden die 6 punten schelen. Iedereen in een groep scoort bijna gelijk: σ = 3.',{s:1}],
+    ['De klokken raken elkaar bijna niet. Het verschil is duidelijk: E = 6 : 3 = 2.',{s:1,e:1}],
+    ['Nu is σ = 12. Hetzelfde verschil van 6 valt weg in de spreiding: E = 6 : 12 = 0,5.',{s:4,e:1}]],
+  teken:s=>{const h=Math.min(120,150/Math.sqrt(s.s));return klok(144,18*s.s,h,140,0,0,1,VAK)+klok(216,18*s.s,h,140,0,0,1,ROOD)+L(16,140,344,140)+T(144,160,'B',{m:16,k:VAK})+T(216,160,'A',{m:16,k:ROOD})+T(180,192,s.e>.5?`E = 6 : ${Math.round(3*s.s)} = ${Math.abs(s.s-1)<.05?'2':Math.abs(s.s-4)<.05?'0,5':'…'}`:'verschil 6',{m:18});}}));
+
+  /* Wolk wordt smaller: r van 0 naar 1 naar −1. */
+  const PX=[-1.5,-1.2,-.9,-.7,-.4,-.2,.1,.3,.5,.8,1,1.3,1.6],PE=[.9,-1.1,.4,1.2,-.8,.2,-1.3,1,-.2,-.9,1.1,.3,-.8];
+  uit.som=PX.reduce((t,x,i)=>t+x*PE[i],0);
+  zet('st-wolk',maak({naam:'Een puntenwolk wordt smaller tot de punten op een lijn liggen',hoog:216,scenes:[
+    ['Punten zonder verband. Weet je x, dan weet je nog niets over y. r ligt dicht bij 0.',{r:0}],
+    ['Nu loopt de wolk schuin omhoog. Bij een grote x hoort meestal een grote y. r is ongeveer 0,8.',{r:.8}],
+    ['Alle punten liggen precies op een stijgende lijn: r = 1.',{r:1}],
+    ['Op een dalende lijn is r = −1. Het verband is even sterk, maar de richting is omgekeerd.',{r:-1}]],
+  teken:s=>L(60,20,60,180)+L(60,180,320,180)+PX.map((x,i)=>C(190+72*x,100-(s.r*x+Math.sqrt(Math.max(0,1-s.r*s.r))*PE[i])*46,6,{k:1})).join('')+T(190,207,Math.abs(s.r)<.05?'r ≈ 0':Math.abs(s.r-.8)<.02?'r ≈ 0,8':Math.abs(s.r)>.99?`r = ${s.r>0?'1':'−1'}`:'…',{m:18,k:VAK})}));
+
+  /* Lijn draait tot de residuen klein zijn. */
+  const QX=[0,1,2,3,4,5],QY=[1,1.6,3.4,3.6,5.2,5.4],qm=QY.reduce((a,b)=>a+b)/6,qa=QX.reduce((t,x,i)=>t+(x-2.5)*(QY[i]-qm),0)/17.5;
+  uit.helling=qa;const rest=a=>QX.reduce((t,x,i)=>t+(QY[i]-qm-a*(x-2.5))**2,0);
+  zet('st-draai',maak({naam:'Een lijn draait rond het midden tot de afstanden klein zijn',hoog:216,scenes:[
+    ['Een vlakke lijn door het midden van de punten. De stippellijnen zijn de afwijkingen: samen veel.',{a:0}],
+    ['Draai de lijn mee met de punten. De stippellijnen worden korter.',{a:.6}],
+    ['Zo ligt de lijn het best. Draai je nog verder, dan worden de afwijkingen weer groter.',{a:qa}]],
+  teken:s=>{const X=x=>70+50*x,Y=y=>184-27*y;return L(56,14,56,188)+L(56,188,336,188)+QX.map((x,i)=>L(X(x),Y(QY[i]),X(x),Y(qm+s.a*(x-2.5)),{k:BRUIN,d:2.5,s:1})).join('')+L(X(-.2),Y(qm-2.7*s.a),X(5.2),Y(qm+2.7*s.a),{k:ROOD,d:4})+QX.map((x,i)=>C(X(x),Y(QY[i]),6,{k:1})).join('')+T(200,210,`som van de kwadraten: ${kg(rest(s.a))}`,{m:16,k:VAK});}}));
+
+  /* Zon als gezamenlijke oorzaak. */
+  zet('st-zon',maak({naam:'De zon laat zowel de ijsverkoop als het aantal zwemmers stijgen',hoog:212,scenes:[
+    ['Koud weer: weinig ijs, weinig zwemmers.',{t:.15}],
+    ['De zon gaat schijnen. Er wordt meer ijs verkocht en er zijn meer zwemmers. Ze stijgen samen.',{t:1}],
+    ['Verbied nu de ijsverkoop, terwijl de zon blijft schijnen. Het aantal zwemmers verandert niet. IJs was dus niet de oorzaak.',{t:1,v:1}]],
+  teken:s=>{const r=16+12*s.t,h1=110*s.t*(1-s.v),h2=110*s.t;return C(180,46,r,{k:2})+rij(8,i=>{const h=i*Math.PI/4;return L(180+(r+5)*Math.cos(h),46+(r+5)*Math.sin(h),180+(r+5+9*s.t)*Math.cos(h),46+(r+5+9*s.t)*Math.sin(h),{k:BRUIN,d:3});})+L(40,176,320,176)+(h1>1?R(70,176-h1,56,h1,{k:3}):'')+R(234,176-h2,56,h2,{k:1})+T(98,198,'ijs',{m:16})+T(262,198,'zwemmers',{m:16})+(s.v>.5?L(76,120,120,166,{k:ROOD,d:6})+L(120,120,76,166,{k:ROOD,d:6}):'');}}));
+
+  /* Rechtbank: onschuldig tot het bewijs groot genoeg is. */
+  zet('st-rechter',maak({naam:'Een balk met bewijs groeit tot voorbij de grens',hoog:200,scenes:[
+    ['In een rechtszaak begin je met: de verdachte is onschuldig. Dat is H₀.',{b:0}],
+    ['Er is wat bewijs, maar te weinig. De rechter spreekt vrij. Dat betekent niet dat de onschuld bewezen is.',{b:.5}],
+    ['Pas als het bewijs voorbij de grens komt, verwerpt de rechter H₀.',{b:.92}]],
+  teken:s=>T(180,34,s.b>.75?'schuldig: verwerp H₀':s.b>.3?'te weinig bewijs':'H₀: onschuldig',{m:19,k:VAK})+R(40,74,280,46,{k:0})+(s.b>.01?R(40,74,280*s.b,46,{k:2}):'')+L(250,58,250,136,{k:ROOD,d:4,s:1})+T(250,158,'grens',{m:15,k:ROOD})+T(40,158,'bewijs',{m:15,a:'start',k:BRUIN})}));
+
+  /* Muntworpen: 1000 keer hetzelfde experiment. */
+  const nCr=(n,k)=>{let u=1;for(let i=1;i<=k;i++)u=u*(n-k+i)/i;return u;},BK=uit.keer=Array.from({length:21},(_,k)=>1000*nCr(20,k)/2**20);
+  zet('st-duizend',maak({naam:'Duizend keer 20 worpen met een eerlijke munt',hoog:206,scenes:[
+    ['Stel: de munt is eerlijk. Duizend mensen gooien allemaal 20 keer. Meestal krijgen ze rond de 10 keer kop.',{h:1}],
+    ['Hoeveel van hen krijgen 15 keer kop of meer? Dat zijn de oranje staven: ongeveer 21 van de 1000.',{h:1,o:1}],
+    ['Krijg jij 15 keer kop, dan heb je dus iets zeldzaams gezien, of de munt is niet eerlijk. Bij α = 0,05 kies je voor dat laatste.',{h:1,o:1,k:1}]],
+  teken:s=>L(20,150,340,150)+BK.map((v,k)=>v<1?'':R(24+15*k,150-v*.68,13,v*.68,{k:k>=15&&s.o>.5?2:1,d:1})).join('')+[5,10,15].map(k=>T(30+15*k,170,k,{m:14})).join('')+T(180,196,s.o>.5?'21 van de 1000 ≈ 0,021':'aantal keer kop',{m:17,k:s.o>.5?VAK:BRUIN})}));
+
+  /* Eén pak van 496 is gewoon, een gemiddelde van 25 niet. */
+  uit.pak=[(496-500)/10,(496-500)/2];
+  zet('st-pak',maak({naam:'Een brede klok voor één pak en een smalle klok voor het gemiddelde van 25 pakken',hoog:216,scenes:[
+    ['Eén pak rijst van 496 gram. De klok voor losse pakken is breed. Zo’n pak is heel gewoon.',{g:0}],
+    ['Nu weeg je 25 pakken en neem je het gemiddelde. Die klok is veel smaller: 10 : √25 = 2.',{g:1}],
+    ['Een gemiddelde van 496 ligt daar in de staart. Dat is wél bijzonder.',{g:1,v:1}]],
+  teken:s=>{const sg=tus(10,2,s.g),px=6.4;return klok(190,sg*px,tus(70,130,s.g),156,s.v>0||s.g<.05?-3.2:0,s.v>0||s.g<.05?-4/sg:0,2)+L(16,156,350,156)+L(190-4*px,34,190-4*px,162,{k:ROOD,s:1,d:3})+T(190-4*px,180,'496',{m:15,k:ROOD})+T(214,180,'500',{m:15})+T(180,208,s.g<.5?'één pak: σ = 10':'gemiddelde van 25: σ = 2',{m:17,k:VAK});}}));
+
+  /* Verwacht aantal: verdeel 48 ja-stemmen eerlijk over twee even grote klassen. */
+  uit.verwacht=50*48/100;
+  zet('st-verwacht',maak({naam:'Zonder samenhang worden de 48 ja-stemmen eerlijk over twee klassen verdeeld',hoog:206,scenes:[
+    ['Twee klassen van 50. Samen zeggen er 48 ja: 30 in klas 4 en 18 in klas 5.',{a:30}],
+    ['Maakt de klas niets uit, dan verdeel je die 48 eerlijk: 24 in elke klas. Dat is het verwachte aantal.',{a:24}],
+    ['Gevonden was 30, verwacht 24: een verschil van 6. Chi-kwadraat telt zulke verschillen op, in verhouding tot wat je verwacht.',{a:30,v:1}]],
+  teken:s=>[['klas 4',s.a,30],['klas 5',48-s.a,96]].map(([t,n,y])=>T(20,y+26,t,{m:15,a:'start'})+R(80,y,250,40,{k:0})+R(80,y,5*n,40,{k:2})+T(80+2.5*n,y+26,Math.round(n),{m:18})+(s.v>0?L(80+120,y-7,80+120,y+47,{k:ROOD,d:4,s:1,o:s.v}):'')).join('')+T(200,178,s.v>.5?'streep: verwacht 24':'oranje: ja',{m:16,k:s.v>.5?ROOD:BRUIN})}));
+
+  /* Brandalarm: gevoelig of niet. */
+  zet('st-alarm',maak({naam:'Een grens schuift tussen twee klokken; de ene fout wordt kleiner en de andere groter',hoog:216,scenes:[
+    ['Denk aan een rookmelder. Links de metingen bij toast, rechts die bij brand. Rechts van de streep gaat hij af.',{g:180}],
+    ['Zet de grens lager. Hij gaat vaker af bij toast: vals alarm. Dat is een fout van de eerste soort.',{g:150}],
+    ['Zet de grens hoger. Nu mist hij soms een brand. Dat is een fout van de tweede soort.',{g:212}],
+    ['Je kunt niet beide fouten kleiner maken door te schuiven. Dat lukt alleen met betere metingen, dus een grotere steekproef.',{g:180,n:1}]],
+  teken:s=>{const w=tus(34,19,s.n),z1=(s.g-125)/w,z2=(s.g-235)/w;return klok(125,w,110,150,Math.max(-3.2,Math.min(3.2,z1)),3.2,2)+klok(235,w,110,150,-3.2,Math.max(-3.2,Math.min(3.2,z2)),3)+L(12,150,348,150)+L(s.g,20,s.g,158,{k:ROOD,d:4})+T(100,172,'toast',{m:15})+T(260,172,'brand',{m:15})+C(60,198,7,{k:2})+T(72,203,'vals alarm',{m:14,a:'start'})+C(210,198,7,{k:3})+T(222,203,'brand gemist',{m:14,a:'start'});}}));
+  return uit;
+})();
+/* Wie tijdens het afspelen de hulp opent, wil lezen: het afspelen stopt. */
+document.addEventListener('click',e=>{if(typeof speel!=='undefined'&&speel&&e.target.closest('.uh-knop')&&typeof stopSpeel==='function')stopSpeel();});
+
+const HULP={
+  'steekproef':{
+    snap:`<p>Een steekproef is als <b>soep proeven</b>. Eén lepel is genoeg, als je maar goed hebt geroerd.</p><div data-uh-anim="st-soep"></div><p>Een grote steekproef helpt niet als hij scheef is. Vraag je 10.000 zwemmers of zwemmen leuk is, dan weet je nog niets over de rest.</p>`},
+  'interval-deel':{
+    snap:`<p>De echte waarde ligt vast. Jouw interval is een soort <b>net</b> dat je eromheen gooit.</p><div data-uh-anim="st-vang"></div><p>Of jouw interval raak is, weet je niet. Je weet wel dat de methode meestal werkt.</p>`,
+    meer:`<p>Waarom keer 2? Bij een normale verdeling ligt 95% binnen <b>1,96</b> standaardafwijkingen. Dat rond je af op 2. In het hoger onderwijs gebruik je 1,96.</p><p>Wil je 99% zekerheid, dan neem je 2,58. Het interval wordt dan breder. Meer zekerheid betekent dus minder precies, tenzij je een grotere steekproef neemt.</p>`,
+    voorkennis:[{naar:'kansverdelingen.html',tekst:'Kansverdelingen',waarom:'Daar leer je wat een standaardafwijking en een normale verdeling zijn.'}]},
+  'interval-gemiddelde':{
+    snap:`<p>Losse mensen verschillen veel. <b>Gemiddelden</b> van groepjes verschillen veel minder.</p><div data-uh-anim="st-gemiddeld"></div><p>Hoe groter het groepje, hoe dichter het gemiddelde meestal bij de echte waarde komt. Toeval middelt uit.</p>`},
+  'omvang':{
+    snap:`<p>Een interval wordt smaller als je meer mensen vraagt. Maar het gaat <b>steeds langzamer</b>.</p><div data-uh-anim="st-vier"></div><p>Een vakje erbij helpt dus veel als je er weinig hebt, en bijna niets als je er al veel hebt.</p>`,
+    meer:`<p>Weet je vooraf niets over het antwoord? Reken dan met p̂ = <b>0,5</b>. Dan is p̂ × (1 − p̂) het grootst, namelijk 0,25. Je steekproef is dan altijd groot genoeg.</p><p>Opvallend: de grootte van de hele groep staat niet in de formule. Voor een stad of een heel land heb je ongeveer evenveel mensen nodig.</p>`},
+  'phi':{
+    snap:`<p>Teken voor elke groep een <b>strook</b> en kleur het deel dat ja zegt. Hoe meer de stroken verschillen, hoe groter phi.</p><div data-uh-anim="st-stroken"></div><p>Hier zijn beide klassen even groot en ligt het gemiddelde op 50%. Dan is phi gelijk aan het verschil van de delen.</p>`},
+  'effect':{
+    snap:`<p>Een verschil van 6 punten kan veel of weinig zijn. Kijk hoe erg de groepen <b>overlappen</b>.</p><div data-uh-anim="st-overlap"></div><p>Bij veel overlap scoren ook in de lagere groep veel mensen hoger dan het gemiddelde van de andere groep.</p>`},
+  'correlatie':{
+    snap:`<p>r zegt hoe goed je y kunt voorspellen als je x kent. Kijk hoe de <b>wolk</b> verandert.</p><div data-uh-anim="st-wolk"></div><p>r zegt niets over hoe steil de lijn is. Een flauwe lijn met alle punten erop heeft ook r = 1.</p>`,
+    meer:`<p>r meet alleen een <b>recht</b> verband. Liggen de punten op een parabool, dan kan r gelijk zijn aan 0, terwijl y precies uit x volgt.</p><p>Eén punt dat ver weg ligt, kan r ook sterk veranderen. Teken daarom altijd eerst het spreidingsdiagram.</p>`},
+  'regressie':{
+    snap:`<p>Er zijn veel lijnen die je kunt trekken. De beste houdt de <b>afwijkingen</b> zo klein mogelijk.</p><div data-uh-anim="st-draai"></div><p>Voorspel alleen binnen het gebied waar je gemeten hebt. Wie 30 uur leert, haalt geen 24.</p>`,
+    voorkennis:[{naar:'lijnenlab.html',tekst:'Lijnen en stelsels',waarom:'Daar oefen je met helling en startgetal.'}]},
+  'oorzaak':{
+    snap:`<p>Doe in gedachten een proef. Verander het ene, en kijk of het andere <b>mee verandert</b>.</p><div data-uh-anim="st-zon"></div><p>De zon is hier de verborgen oorzaak. Zoek die ook in krantenberichten over onderzoek.</p>`,
+    meer:`<p>Hoe toon je dan wél een oorzaak aan? Met een <b>experiment</b>. Verdeel mensen met loting over twee groepen. Alleen de ene groep krijgt de behandeling.</p><p>Door de loting zijn de groepen verder ongeveer gelijk. Zie je daarna een duidelijk verschil, dan komt dat waarschijnlijk door de behandeling.</p>`},
+  'hypothese':{
+    snap:`<p>Een toets lijkt op een <b>rechtszaak</b>. Je gaat uit van H₀, totdat er genoeg bewijs tegen is.</p><div data-uh-anim="st-rechter"></div><p>In H₀ staat altijd een gelijkteken. Jouw vermoeden staat in H₁.</p>`},
+  'overschrijding':{
+    snap:`<p>Stel je voor dat <b>duizend mensen</b> hetzelfde doen met een eerlijke munt. Hoeveel krijgen er zo’n extreem resultaat?</p><div data-uh-anim="st-duizend"></div><p>Dat aantal gedeeld door duizend is de overschrijdingskans. Hoe kleiner die is, hoe vreemder jouw resultaat.</p>`,
+    meer:`<p>De overschrijdingskans is <b>niet</b> de kans dat H₀ waar is. Je rekent namelijk uit: als H₀ klopt, hoe zeldzaam is dit dan?</p><p>Doe je heel veel toetsen, dan vind je altijd wel iets. Bij α = 0,05 geeft gemiddeld 1 op de 20 toetsen vals alarm, ook als er nergens iets aan de hand is.</p>`,
+    voorkennis:[{naar:'kansverdelingen.html',tekst:'Kansverdelingen',waarom:'Daar oefen je binomiale kansen met hoogstens en minstens.'}]},
+  'toets-gemiddelde':{
+    snap:`<p>Eén licht pak is niet vreemd. Dat <b>25 pakken samen</b> gemiddeld te licht zijn, is dat wel.</p><div data-uh-anim="st-pak"></div><p>Gebruik bij een gemiddelde dus altijd de smalle klok, met σ : √n.</p>`},
+  't-toets':{
+    snap:`<p>Je meet twee dingen met dezelfde kleine steekproef: het gemiddelde én de spreiding. Allebei zijn ze <b>onzeker</b>.</p><p>De t-verdeling houdt daar rekening mee met dikkere staarten. Je hebt dus een groter verschil nodig voordat je H₀ verwerpt.</p><p>Bij 3 vrijheidsgraden is de grens 3,18. Bij 30 is die 2,04, en bij heel veel 1,96.</p>`,
+    meer:`<p>Waarom n − 1? De afwijkingen van het gemiddelde zijn samen altijd 0. Weet je er n − 1, dan ligt de laatste <b>vast</b>. Er zijn dus maar n − 1 afwijkingen echt vrij.</p><p>De t-toets gaat ervan uit dat de gegevens ongeveer normaal verdeeld zijn. Bij een grote steekproef maakt dat minder uit.</p>`},
+  'chi':{
+    snap:`<p>Bedenk eerst hoe de tabel eruitziet als de klas <b>niets uitmaakt</b>. Vergelijk dat met wat je vond.</p><div data-uh-anim="st-verwacht"></div><p>Kleine verschillen horen erbij, door toeval. Pas als het totaal boven de grens komt, geloof je dat de klas uitmaakt.</p>`,
+    meer:`<p>Bij een tabel met r rijen en k kolommen zijn er <b>(r − 1) × (k − 1)</b> vrijheidsgraden. Bij 2 bij 2 is dat er 1. Dan geldt ook χ² = n × φ².</p><p>De toets werkt goed als elk verwacht aantal minstens 5 is. Anders gebruik je een exacte toets.</p>`},
+  'fouten':{
+    snap:`<p>Elke toets kan zich op twee manieren vergissen. Denk aan een <b>rookmelder</b>.</p><div data-uh-anim="st-alarm"></div><p>De kleur onder de klok is de kans op zo’n fout. Schuif je de grens, dan ruil je de ene fout voor de andere.</p>`},
+  'kleinste':{
+    snap:`<p>Waarom kwadraten? Een punt boven de lijn en een punt eronder mogen elkaar niet <b>opheffen</b>. Door te kwadrateren telt elke afwijking mee, en een grote afwijking telt extra zwaar.</p><p>Bij de uitlegstap over de regressielijn zie je de som van de kwadraten kleiner worden terwijl de lijn draait.</p>`,
+    meer:`<p>Reken je alles om naar z-waarden, dan wordt de lijn <b>z van y = r × z van x</b>. Omdat r tussen −1 en 1 ligt, is de voorspelling altijd wat gewoner dan de meting.</p><p>Kinderen van heel lange ouders zijn daarom gemiddeld iets minder lang dan hun ouders. Dat heet regressie naar het gemiddelde.</p>`},
+  'fout-bewezen':{
+    snap:`<p>Zoek je je sleutels en vind je ze niet, dan zijn ze misschien toch in huis. Je hebt ze alleen <b>nog niet gevonden</b>.</p><p>Zo is het ook bij een toets. Een kleine steekproef vindt vaak niets. Dat bewijst niet dat er niets is.</p>`},
+  'fout-precies':{geen:'fout en goed staan naast elkaar; de animatie staat bij Overschrijdingskans'},
+  'fout-interval':{geen:'fout en goed staan naast elkaar; de animatie staat bij Interval voor een gemiddelde'},
+  vervolg:[
+    {naar:'kansverdelingen.html',tekst:'Kansverdelingen',waarom:'Oefen de binomiale en de normale verdeling, die je bij elke toets gebruikt.'},
+    {naar:'statistieklab.html',tekst:'Statistiek',waarom:'Daar vat je gegevens samen met gemiddelde, mediaan en boxplot.'}]
+};
+/* Steekproef en toetsen: schatten, betrouwbaarheidsinterval, hypothese toetsen, groepen vergelijken, correlatie en regressie. */
+const {kd,kans,kansDiag,beeld,rond,T:TX,L:LN,R:RH,C:CI,rij:RY}=KB,{norm,phi,bin,binCum,chi,student,tInv,staven,klok}=VD;
+const HV=['vwo','ho'],HO=['ho'],REK='Gebruik je rekenmachine, of het tabblad Vrij proberen.',ROOD=KB.ROOD,BRUIN=KB.BRUIN;
+const veld=(l,a,d=2,e)=>({l,a,tol:.5001*10**-d+1e-9,toon:kd(a,d),e}),normVeld=(l,a)=>({l,a,tol:.0021,toon:kd(a)});
+const dicht=(a,b,m)=>Math.abs(a-b)>m;
+
+/* ---------- tekenen ---------- */
+/* Interval op een getallenlijn. lo..hi is het bereik; mid is de schatting. */
+function interval(l,r,mid,{lo,hi,d=2,y=120,extra='',toonL=true,toonR=true,e=''}){const X=x=>30+300*(x-lo)/(hi-lo);
+  return LN(24,y,336,y)+(toonL&&toonR?LN(X(l),y-26,X(r),y-26,{k:ROOD,d:5}):'')+[[l,toonL],[r,toonR]].map(([x,t])=>t?LN(X(x),y-36,X(x),y+7,{k:ROOD,d:3})+TX(X(x),y+27,kd(x,d)+e,{m:15,k:ROOD}):'').join('')+CI(X(mid),y-26,7,{k:2})+TX(X(mid),y-46,kd(mid,d)+e,{m:16})+extra;}
+/* Spreidingsdiagram. lijn: [a, b]; rest: teken de residuen; px: [x, y] punt op de lijn. */
+function spreid(P,{lijn,rest,px,xn='x',yn='y',h=230}={}){const xs=P.map(p=>p[0]),ys=P.map(p=>p[1]),mm=a=>{const lo=Math.min(...a),hi=Math.max(...a),m=(hi-lo)*.12||1;return [lo-m,hi+m];},[xa,xb]=mm(px?[...xs,px[0]]:xs),[ya,yb]=mm(px?[...ys,px[1]]:ys),X=x=>40+300*(x-xa)/(xb-xa),Y=y=>20+h*(1-(y-ya)/(yb-ya)),stap=(a,b)=>{const r=(b-a)/5,p=10**Math.floor(Math.log10(r)),f=r/p;return p*(f>5?10:f>2?5:f>1?2:1);},tik=(a,b)=>{const s=stap(a,b),u=[];for(let t=Math.ceil(a/s)*s;t<=b+1e-9;t+=s)u.push(rond(t,6));return u;};
+  let lijntje='';if(lijn){const [a,b]=lijn,k=[xa,xb,...(a?[(ya-b)/a,(yb-b)/a]:[])].filter(x=>x>=xa-1e-9&&x<=xb+1e-9&&a*x+b>=ya-1e-6&&a*x+b<=yb+1e-6).sort((p,q)=>p-q);if(k.length>1)lijntje=LN(X(k[0]),Y(a*k[0]+b),X(k.at(-1)),Y(a*k.at(-1)+b),{k:ROOD,d:3.5});}
+  return tik(xa,xb).map(t=>LN(X(t),20+h,X(t),25+h,{d:2})+TX(X(t),20+h+20,nl(t),{m:14})).join('')+tik(ya,yb).map(t=>LN(40,Y(t),340,Y(t),{k:'#d5dbe5',d:1})+TX(34,Y(t)+5,nl(t),{m:14,a:'end'})).join('')+LN(40,20,40,20+h)+LN(40,20+h,340,20+h)+TX(340,20+h+38,xn,{m:14,a:'end',k:BRUIN})+TX(46,14,yn,{m:14,a:'start',k:BRUIN})
+    +(rest&&lijn?P.map(([x,y])=>LN(X(x),Y(y),X(x),Y(lijn[0]*x+lijn[1]),{k:BRUIN,d:2,s:1})).join(''):'')+lijntje+P.map(([x,y])=>CI(X(x),Y(y),P.length>30?4:5.5,{k:1,d:1.5})).join('')+(px?LN(X(px[0]),20+h,X(px[0]),Y(px[1]),{k:BRUIN,s:1})+LN(40,Y(px[1]),X(px[0]),Y(px[1]),{k:BRUIN,s:1})+CI(X(px[0]),Y(px[1]),7,{k:2}):'');}
+function regressie(P){const n=P.length,mx=P.reduce((s,p)=>s+p[0],0)/n,my=P.reduce((s,p)=>s+p[1],0)/n,sxx=P.reduce((s,p)=>s+(p[0]-mx)**2,0),syy=P.reduce((s,p)=>s+(p[1]-my)**2,0),sxy=P.reduce((s,p)=>s+(p[0]-mx)*(p[1]-my),0),a=sxy/sxx;return {n,mx,my,sxx,syy,sxy,a,b:my-a*mx,r:sxy/Math.sqrt(sxx*syy)};}
+const gauss=()=>Math.sqrt(-2*Math.log(1-Math.random()))*Math.cos(2*Math.PI*Math.random());
+/* Punten met precies correlatie r: de storing staat loodrecht op x gemaakt. */
+function wolk(n,r){const x=Array.from({length:n},gauss),e=Array.from({length:n},gauss),mx=x.reduce((a,b)=>a+b)/n,me=e.reduce((a,b)=>a+b)/n,X=x.map(v=>v-mx),sx=Math.sqrt(X.reduce((s,v)=>s+v*v,0)),u=X.map(v=>v/sx),c=e.reduce((s,v,i)=>s+(v-me)*u[i],0),w=e.map((v,i)=>v-me-c*u[i]),sw=Math.sqrt(w.reduce((s,v)=>s+v*v,0));return u.map((v,i)=>[v,r*v+Math.sqrt(1-r*r)*w[i]/sw]);}
+const kruis=(t,kop,rijn,hl)=>KB.tabel([['',...kop,'totaal'],[rijn[0],t[0],t[1],t[0]+t[1]],[rijn[1],t[2],t[3],t[2]+t[3]],['totaal',t[0]+t[2],t[1]+t[3],t[0]+t[1]+t[2]+t[3]]],{y:20,h:38,b0:92,hl});
+
+/* ---------- schatten en intervallen ---------- */
+function vProef(){
+  const R=[['Een school wil weten hoeveel leerlingen te weinig slapen.',['100 leerlingen loten uit de leerlingenlijst','Iedereen heeft evenveel kans om mee te doen.'],[['de eerste 100 leerlingen die ’s ochtends vroeg op school zijn','Wie vroeg is, slaapt misschien anders dan de rest.'],['100 leerlingen die zelf reageren op een oproep','Wie zelf reageert, vindt het onderwerp vaak extra belangrijk.']]],['Een gemeente wil weten hoeveel inwoners een nieuw zwembad willen.',['500 inwoners loten uit het bevolkingsregister','Iedereen heeft evenveel kans om mee te doen.'],[['500 bezoekers van het oude zwembad','Zwemmers willen vaker een zwembad dan anderen.'],['een poll op de website van de zwemclub','Vooral leden van de zwemclub vullen die in.']]],['Een fabriek wil weten hoeveel lampen kapot zijn.',['op willekeurige momenten een lamp van de band pakken','Zo heeft elke lamp evenveel kans.'],[['de eerste 50 lampen van maandagochtend','De machine kan later op de week anders werken.'],['de 50 lampen die bovenop liggen in één doos','Eén doos zegt weinig over de hele productie.']]]];
+  const c=kies(R),n=kies([200,250,400,500]),k=rnd(Math.round(n*.1),Math.round(n*.9)),N=kies([1200,5000,18000,40000]),p=k/n;
+  return {tag:'steekproef',ask:`${c[0]} De hele groep is ${N} groot. In een goede steekproef van ${n} zijn het er ${k}.`,big:'Kies de beste steekproef. Schat daarna het aantal in de hele groep.',cap:['Van klein naar groot','Een goede steekproef is aselect: het lot beslist.'],
+    scene:f=>beeld(RH(30,40,300,150,{k:'#f7f9fd'})+TX(180,30,`hele groep: ${N}`,{m:16})+RH(120,80,120,74,{k:0})+(f>=2?RH(120,80,120*p,74,{k:2}):'')+TX(180,123,f>=2?`${kd(100*p,1)}%`:`${k} van ${n}`,{m:17})+TX(180,176,'steekproef',{m:14,k:BRUIN})+(f>=3?TX(180,232,`schatting: ${nl(Math.round(p*N))}`,{m:19,k:KB.VAK}):''),'Een kleine steekproef binnen een grote groep',250),
+    steps:[{t:'Welke steekproef is het best?',type:'keuze',hint:'Bij welke manier heeft iedereen evenveel kans?',opts:hussel([{t:c[1][0],ok:true},...c[2].map(([t,f])=>({t,f}))]),uit:c[1][1]},
+      {t:'Welk deel van de steekproef is het?',tussen:true,type:'getal',hint:'Deel door de grootte van de steekproef. Rond af op drie decimalen.',velden:[kans('deel',p)],diagFn:kansDiag(p,[[k/N,'Deel door de steekproef, niet door de hele groep.']]),tip:`${k} : ${n}`,uit:`${k} : ${n} ≈ ${kd(p)}`},
+      {t:'Schat het aantal in de hele groep',type:'getal',hint:'Neem hetzelfde deel van de hele groep.',velden:[{l:'aantal',a:Math.round(p*N),tol:N*.00051+.5}],tip:`${kd(p)} × ${N}`,uit:`${k} : ${n} × ${N} ≈ ${nl(Math.round(p*N))}`}],
+    res:`ongeveer ${nl(Math.round(p*N))}`};
+}
+const PCTX=[['Van N ondervraagde leerlingen fietsen er K naar school.','fietsers'],['Van N geteste schroeven zijn er K te kort.','te korte schroeven'],['Van N kiezers steunen er K het plan.','voorstanders'],['Van N klanten zijn er K tevreden.','tevreden klanten']];
+function vBiP(){
+  const c=kies(PCTX),n=kies([100,150,200,300,400,600,800]),k=Math.round(n*rnd(20,80)/100),p=k/n,s=Math.sqrt(p*(1-p)/n),l=p-2*s,r=p+2*s;
+  return {tag:'interval voor een deel',ask:c[0].replace('N',n).replace('K',k),big:'Bereken het 95%-betrouwbaarheidsinterval voor het deel in de hele groep.',cap:['Interval voor een deel','p̂ ± 2 × √(p̂ × (1 − p̂) : n)'],
+    scene:f=>beeld(interval(l,r,f>=1?p:rond(p,3),{lo:Math.max(0,p-.2),hi:Math.min(1,Math.max(0,p-.2)+.4),d:3,toonL:f>=3,toonR:f>=3})+KB.tekst([`p̂ = ${k} : ${n}`,...(f>=2?[`standaardafwijking ≈ ${kd(s,4)}`]:[])],200,{m:17}),'Betrouwbaarheidsinterval op een getallenlijn',250),
+    steps:[{t:'Deel in de steekproef',tussen:true,type:'getal',hint:'Deel het aantal door n. Rond af op drie decimalen.',velden:[kans('p̂',p)],diagFn:kansDiag(p),tip:`${k} : ${n}`,uit:`p̂ = ${k} : ${n} ≈ ${kd(p)}`},
+      {t:'Standaardafwijking',tussen:true,type:'getal',hint:`√(${kd(p)} × ${kd(1-p)} : ${n}). Rond af op vier decimalen.`,velden:[{l:'σ',a:s,tol:.00011,toon:kd(s,4)}],diag:[[Math.sqrt(p*(1-p)),`Deel onder de wortel nog door ${n}.`],[Math.sqrt(p*(1-p))/n,'Deel onder de wortel door n, of deel erbuiten door √n.'],[p*(1-p)/n,'Neem nog de wortel.']],tip:`√(${kd(p)} × ${kd(1-p)} : ${n})`,uit:`√(${kd(p)} × ${kd(1-p)} : ${n}) ≈ ${kd(s,4)}`},
+      {t:'De grenzen',type:'getal',hint:`Ga vanaf ${kd(p)} twee standaardafwijkingen omlaag en omhoog. Rond af op drie decimalen.`,velden:[{l:'van',a:l,tol:.0016,toon:kd(l)},{l:'tot',a:r,tol:.0016,toon:kd(r)}],diagFn:g=>Math.abs(g[0]-(p-s))<.0012&&dicht(l,p-s,.004)?'Neem twee keer de standaardafwijking.':null,tip:`${kd(p)} − 2 × ${kd(s,4)} en ${kd(p)} + 2 × ${kd(s,4)}`,uit:`van ${kd(l)} tot ${kd(r)}`}],
+    res:`[${kd(l)}; ${kd(r)}]`};
+}
+function vBiM(){
+  const c=kies([['De gemiddelde slaaptijd is','minuten',[450,480,500],[30,40,50]],['De gemiddelde inhoud is','ml',[498,501,750],[3,4,6]],['Het gemiddelde gewicht is','gram',[80,120,250],[6,8,12]]]),n=kies([25,36,49,64,100,144,400]),m=kies(c[2]),s=kies(c[3]),se=s/Math.sqrt(n),l=m-2*se,r=m+2*se;
+  return {tag:'interval voor een gemiddelde',ask:`Een steekproef van ${n} geeft: ${c[0][0].toLowerCase()+c[0].slice(1)} ${m} ${c[1]}. De standaardafwijking is ${s} ${c[1]}.`,big:'Bereken het 95%-betrouwbaarheidsinterval voor het gemiddelde van de hele groep.',cap:['Interval voor een gemiddelde','x̅ ± 2 × S : √n'],
+    scene:f=>beeld(interval(l,r,m,{lo:m-4*se,hi:m+4*se,d:2,toonL:f>=2,toonR:f>=2})+(f>=1?KB.tekst(`S : √n ≈ ${kd(se,3)}`,205,{m:17}):''),'Betrouwbaarheidsinterval op een getallenlijn',230),
+    steps:[{t:'Standaardafwijking van het gemiddelde',tussen:true,type:'getal',hint:`Deel ${s} door √${n}. Rond af op drie decimalen.`,velden:[{l:'S : √n',a:se,tol:.0011,toon:kd(se)}],diag:[[s/n,'Deel door de wortel van n, niet door n.'],[s,`Dat is de spreiding van één waarneming. Deel nog door √${n}.`]],tip:`${s} : √${n}`,uit:`${s} : √${n} ≈ ${kd(se)}`},
+      {t:'De grenzen',type:'getal',hint:`Ga vanaf ${m} twee keer ${kd(se)} omlaag en omhoog. Rond af op twee decimalen.`,velden:[{l:'van',a:l,tol:.0111,toon:kd(l,2)},{l:'tot',a:r,tol:.0111,toon:kd(r,2)}],diagFn:g=>g[0]!=null&&Math.abs(g[0]-(m-se))<.011&&se>.03?'Neem twee keer de standaardafwijking.':null,tip:`${m} − 2 × ${kd(se)} en ${m} + 2 × ${kd(se)}`,uit:`van ${kd(l,2)} tot ${kd(r,2)} ${c[1]}`}],
+    res:`[${kd(l,2)}; ${kd(r,2)}]`};
+}
+function vOmvang(){
+  const p=kies([.2,.3,.4,.5,.6]),b=kies([.02,.04,.05,.08,.1]),n=16*p*(1-p)/b**2,N=Math.ceil(n-1e-9),q4=kd(b/4,4).replace(/0+$/,'');
+  return {tag:'hoe groot moet n zijn?',ask:`Je verwacht dat ongeveer ${nl(100*p)}% ja zegt. Het 95%-betrouwbaarheidsinterval mag hoogstens ${nl(b)} breed zijn.`,big:'Hoe groot moet de steekproef minstens zijn?',cap:['Breedte van het interval','breedte = 4 × √(p̂ × (1 − p̂) : n)'],
+    scene:f=>beeld(interval(p-b/2,p+b/2,p,{lo:p-b,hi:p+b,d:3})+TX(180,176,`breedte ${nl(b)}`,{m:17})+(f>=1?TX(180,206,`√(…) = ${q4}`,{m:16,k:BRUIN}):'')+(f>=2?TX(180,236,`n = ${N}`,{m:19,k:KB.VAK}):''),'Interval met gegeven breedte',250),
+    steps:[{t:'Hoe groot mag de standaardafwijking zijn?',tussen:true,type:'getal',hint:'Het interval loopt van 2 standaardafwijkingen eronder tot 2 erboven. Dat zijn er samen 4.',velden:[{l:'σ',a:b/4,tol:.00001,toon:q4}],diag:[[b/2,'Dat is de afstand van het midden tot een grens. Daar passen 2 standaardafwijkingen in.']],tip:`${nl(b)} : 4`,uit:`${nl(b)} : 4 = ${q4}`},
+      {t:'De grootte n',type:'getal',hint:`Los op: ${nl(p)} × ${nl(rond(1-p))} : n = ${q4}². Rond naar boven af.`,velden:[{l:'n',a:N,tol:Math.max(1,.002*N)}],tip:`${nl(rond(p*(1-p)))} : ${q4}²`,uit:`${nl(rond(p*(1-p)))} : ${q4}² = ${nl(rond(n,2))}, dus minstens ${N}`}],
+    res:`n = ${N}`};
+}
+/* ---------- groepen vergelijken ---------- */
+const KCTX=[[['fiets','anders'],['klas 4','klas 5']],[['wel lunch','geen lunch'],['havo','vwo']],[['geslaagd','gezakt'],['bijles','geen bijles']],[['tevreden','ontevreden'],['winkel A','winkel B']]];
+const oordeelPhi=f=>Math.abs(f)>.4?0:Math.abs(f)>=.2?1:2,OORD=['groot','middelmatig','gering'];
+function vPhi(){
+  const [kop,rn]=kies(KCTX),doel=rnd(0,2);let t,f,i=0;do{t=[rnd(8,60),rnd(8,60),rnd(8,60),rnd(8,60)];const [a,b,c,d]=t;f=(a*d-b*c)/Math.sqrt((a+b)*(c+d)*(a+c)*(b+d));}while((oordeelPhi(f)!==doel||Math.abs(Math.abs(f)-.4)<.02||Math.abs(Math.abs(f)-.2)<.02||Math.abs(f)<.02)&&i++<900);const [a,b,c,d]=t,o=oordeelPhi(f);
+  return {tag:'phi',ask:'De kruistabel laat twee groepen zien.',big:`Hoe groot is het verschil tussen ${rn[0]} en ${rn[1]}?`,cap:['Phi','φ = (ad − bc) : √((a+b)(c+d)(a+c)(b+d))'],tabel:{rijen:[['',...kop],[rn[0],a,b],[rn[1],c,d]]},
+    scene:F=>beeld(kruis(t,kop,rn,F>=1?{'1,1':2,'2,2':2,'1,2':3,'2,1':3}:{})+KB.tekst([...(F>=1?[`${a} × ${d} − ${b} × ${c} = ${nl(a*d-b*c)}`]:[]),...(F>=2?[`φ ≈ ${kd(f,2)}`]:[]),...(F>=3?[`verschil: ${OORD[o]}`]:[])],205,{m:17}),'Kruistabel met twee groepen',285),
+    steps:[{t:'Bereken ad − bc',tussen:true,type:'getal',hint:'Vermenigvuldig kruislings en trek af.',velden:[{l:'ad − bc',a:a*d-b*c}],diag:[[b*c-a*d,'De volgorde is andersom: eerst a × d.'],[a*d+b*c,'Trek de twee producten van elkaar af.']],tip:`${a} × ${d} − ${b} × ${c}`,uit:`${a*d} − ${b*c} = ${nl(a*d-b*c)}`},
+      {t:'Bereken phi',type:'getal',hint:'Deel door de wortel van de vier randtotalen keer elkaar. Rond af op twee decimalen.',velden:[veld('φ',f)],diag:[[-f,'Let op het teken.']],tip:`${nl(a*d-b*c)} : √(${a+b} × ${c+d} × ${a+c} × ${b+d})`,uit:`${nl(a*d-b*c)} : √(${a+b} × ${c+d} × ${a+c} × ${b+d}) ≈ ${kd(f,2)}`},
+      {t:'Hoe groot is het verschil?',type:'keuze',hint:'Kijk niet naar het teken. Boven 0,4 is groot, onder 0,2 is gering.',opts:OORD.map((q,j)=>({t:q,ok:j===o,f:'Vergelijk met de grenzen 0,2 en 0,4. Een minteken telt niet mee.'})),uit:`${kd(Math.abs(f),2)}: het verschil is ${OORD[o]}.`}],
+    res:`φ ≈ ${kd(f,2)}: ${OORD[o]}`};
+}
+function vEffect(){
+  const c=kies([['De lengte in cm',[165,172,178],[6,7,8,9]],['De score op een test',[62,68,74],[8,10,12]],['De reistijd in minuten',[18,24,30],[5,6,8]]]),s1=kies(c[2]),s2=kies(c[2]),g=(s1+s2)/2,E0=kies([.2,.3,.5,.6,.7,.95,1.1,1.3]),m2=kies(c[1]),m1=rond(m2+E0*g,1),E=(m1-m2)/g,o=E>.8?0:E>.4?1:2;
+  if(Math.abs(E-.8)<.02||Math.abs(E-.4)<.02)return vEffect();
+  return {tag:'effectgrootte',ask:`${c[0]} is in twee groepen gemeten.`,big:'Hoe groot is het verschil tussen de groepen?',cap:['Effectgrootte','E = verschil van de gemiddelden : gemiddelde van de standaardafwijkingen'],tabel:{rijen:[['','groep A','groep B'],['gemiddelde',m1,m2],['standaardafwijking',s1,s2]]},
+    scene:f=>beeld(klok({mu:m2,sd:s2,x0:Math.min(m2-3.3*s2,m1-3.3*s1),x1:Math.max(m1+3.3*s1,m2+3.3*s2),tweede:x=>VD.dicht((x-m1)/s1)/s1,mx:.42/Math.min(s1,s2),merk:[[m2,'B'],[m1,'A',ROOD]]})+KB.tekst([...(f>=1?[`gemiddelde σ = ${nl(g)}`]:[]),...(f>=2?[`E ≈ ${kd(E,2)}${f>=3?`: ${OORD[o]}`:''}`]:[])],250,{m:17}),'Twee klokvormen: groep B doorgetrokken en groep A gestreept',290),
+    steps:[{t:'Gemiddelde van de standaardafwijkingen',tussen:true,type:'getal',hint:'Tel ze op en deel door 2.',velden:[{l:'gemiddelde σ',a:g}],tip:`(${s1} + ${s2}) : 2`,uit:`(${s1} + ${s2}) : 2 = ${nl(g)}`},
+      {t:'Effectgrootte',type:'getal',hint:`Het verschil is ${nl(rond(m1-m2,1))}. Deel door ${nl(g)}. Rond af op twee decimalen.`,velden:[veld('E',E)],diag:[[rond(m1-m2,1),'Deel nog door het gemiddelde van de standaardafwijkingen.'],[(m1-m2)/(s1+s2),'Deel door het gemiddelde van de standaardafwijkingen, niet door de som.']],tip:`(${nl(m1)} − ${m2}) : ${nl(g)}`,uit:`${nl(rond(m1-m2,1))} : ${nl(g)} ≈ ${kd(E,2)}`},
+      {t:'Hoe groot is het verschil?',type:'keuze',hint:'Boven 0,8 is groot, tot en met 0,4 is gering.',opts:OORD.map((q,j)=>({t:q,ok:j===o,f:'Vergelijk E met de grenzen 0,4 en 0,8.'})),uit:`E ≈ ${kd(E,2)}: ${OORD[o]}.`}],
+    res:`E ≈ ${kd(E,2)}: ${OORD[o]}`};
+}
+/* ---------- toetsen ---------- */
+const TOETS=[['Een fabrikant zegt: hoogstens P% van de onderdelen is kapot. Een klant denkt dat het er meer zijn.','r'],['Volgens een winkel is P% van de klanten tevreden. Een krant denkt dat het er minder zijn.','l'],['Bij een spel is de winkans P%, zegt de maker. Jij wilt weten of dat klopt.','t'],['Vorig jaar kwam P% van de leerlingen met de fiets. Na een actie hoopt de school op meer.','r'],['Een dobbelspel geeft in P% van de beurten bonus. Jij wilt weten of dat klopt.','t']];
+const HYP=(p,k)=>`H₀: p = ${nl(p)} en H₁: p ${k==='r'?'>':k==='l'?'<':'≠'} ${nl(p)}`;
+function vHypo(){
+  const c=kies(TOETS),p=c[1]==='l'?kies([.7,.8,.9]):kies([.05,.1,.2,.25,.3]),k=c[1],andere=['r','l','t'].filter(x=>x!==k),fb={r:'Zo vermoed je dat het meer is.',l:'Zo vermoed je dat het minder is.',t:'Zo kijk je naar beide kanten.'};
+  return {tag:'hypothesen',ask:c[0].replace('P',nl(100*p)),big:'Stel de hypothesen op.',cap:['Twee hypothesen','H₀ is de bewering die je toetst. H₁ is het vermoeden.'],
+    scene:f=>beeld(KB.tekst(['H₀: p = '+(f>=1?nl(p):'?'),'H₁: p '+(f>=2?`${k==='r'?'>':k==='l'?'<':'≠'} ${nl(p)}`:'?'),...(f>=3?[k==='t'?'tweezijdig':'eenzijdig']:[])],100,{m:24}),'De nulhypothese en de alternatieve hypothese',240),
+    steps:[{t:'Welke p hoort bij H₀?',tussen:true,type:'getal',hint:'Neem de bewering die er al lag. Schrijf het percentage als getal tussen 0 en 1.',velden:[{l:'p',a:p}],diag:[[100*p,'Schrijf het als getal tussen 0 en 1.']],tip:`${nl(100*p)} : 100`,uit:`H₀: p = ${nl(p)}`},
+      {t:'Welke hypothesen passen?',type:'keuze',hint:'Wat vermoedt de onderzoeker: meer, minder, of alleen anders?',opts:hussel([{t:HYP(p,k),ok:true},...andere.map(q=>({t:HYP(p,q),f:fb[q]+' Lees nog eens wat de onderzoeker vermoedt.'}))]),uit:HYP(p,k)},
+      {t:'Een- of tweezijdig?',tussen:true,type:'keuze',hint:'Kijk naar het teken in H₁.',opts:[{t:'eenzijdig',ok:k!=='t',f:'Bij ≠ tellen afwijkingen naar twee kanten.'},{t:'tweezijdig',ok:k==='t',f:'Het vermoeden wijst naar één kant.'}],uit:k==='t'?'tweezijdig, want ≠':'eenzijdig'}],
+    res:HYP(p,k)};
+}
+const besluit=(op,ov,al,kant)=>({t:'Wat is je conclusie?',type:'keuze',hint:kant==='t'?`Tweezijdig: vergelijk met de helft van α, dus ${nl(al/2)}.`:`Is de overschrijdingskans kleiner dan of gelijk aan ${nl(al)}?`,opts:[{t:'verwerp H₀: er is genoeg bewijs voor H₁',ok:ov<=op,f:`De overschrijdingskans is groter dan ${nl(op)}. Zo’n uitkomst komt vaak genoeg voor als H₀ klopt.`},{t:'verwerp H₀ niet: er is te weinig bewijs',ok:ov>op,f:`De overschrijdingskans is kleiner dan ${nl(op)}. Zo’n uitkomst is te zeldzaam als H₀ klopt.`},{t:'H₀ is bewezen',f:'Met een steekproef bewijs je H₀ nooit. Je hebt hoogstens te weinig bewijs ertegen.'}],uit:ov<=op?`${kd(ov)} ≤ ${nl(op)}: verwerp H₀.`:`${kd(ov)} > ${nl(op)}: verwerp H₀ niet.`});
+function vBinToets(){
+  const p=kies([.1,.2,.25,.3,.4,.5,.6]),n=kies([20,25,30,40,50,60]),kant=kies(['r','l','t']),al=kies([.05,.05,.01,.1]),s=Math.sqrt(n*p*(1-p)),hoog=kant==='r'||kant==='t'&&Math.random()<.5,k=klem(Math.round(n*p+(hoog?1:-1)*kies([.8,1.2,1.7,2.1,2.5])*s),0,n),ov=hoog?1-binCum(n,p,k-1):binCum(n,p,k),op=kant==='t'?al/2:al;
+  if(Math.abs(ov-op)<.002||ov>.35||ov<.0005||k===0)return vBinToets();
+  const van=Math.max(0,Math.floor(n*p-4.2*s)),tot=Math.min(n,Math.ceil(n*p+4.2*s)),v=hoog?`P(X ≥ ${k})`:`P(X ≤ ${k})`,om=hoog?`1 − P(X ≤ ${k-1})`:`P(X ≤ ${k})`;
+  return {tag:'binomiale toets',ask:`${HYP(p,kant)}, met α = ${nl(al)}. In een steekproef van ${n} is het ${k} keer raak.`,big:'Toets de hypothese.',cap:['Overschrijdingskans','De kans op deze uitkomst of nog extremer, als H₀ klopt.'],
+    scene:f=>beeld(staven({f:i=>bin(n,p,i),van,tot,hl:i=>f>=2&&(hoog?i>=k:i<=k)?2:1,lijn:[[k,`${k}`]]})+KB.tekst(f>=3?`${v} ≈ ${kd(ov)}`:`verwacht: ${nl(rond(n*p))}`,284,{m:17}),'Binomiale verdeling als de nulhypothese klopt'),
+    steps:[{t:'Hoeveel keer raak verwacht je als H₀ klopt?',tussen:true,type:'getal',hint:'n × p, met de p uit H₀.',velden:[{l:'verwacht',a:n*p}],tip:`${n} × ${nl(p)}`,uit:`${n} × ${nl(p)} = ${nl(rond(n*p))}`},
+      {t:'Welke kans heb je nodig?',tussen:true,type:'keuze',hint:'Neem de uitkomst én alles wat nog verder van de verwachting ligt.',opts:[{t:`P(X ≥ ${k})`,ok:hoog,f:`${k} ligt onder de verwachting. Extremer is dus nog lager.`},{t:`P(X ≤ ${k})`,ok:!hoog,f:`${k} ligt boven de verwachting. Extremer is dus nog hoger.`},{t:`P(X = ${k})`,f:'Neem ook de uitkomsten die nog extremer zijn.'}],uit:v},
+      {t:'De overschrijdingskans',type:'getal',hint:`${om} met n = ${n} en p = ${nl(p)}. ${REK}`,velden:[kans('kans',ov)],diagFn:kansDiag(ov,[[bin(n,p,k),'Dat is de kans op precies deze uitkomst.'],[hoog?1-binCum(n,p,k):binCum(n,p,k-1),`${k} zelf hoort er ook bij.`],[1-ov,'Dat is de andere kant.']].filter(d=>Math.abs(d[0]-ov)>.0015)),tip:om,uit:`${om} ≈ ${kd(ov)}`},besluit(op,ov,al,kant)],
+    res:ov<=op?'verwerp H₀':'verwerp H₀ niet'};
+}
+function vNormToets(){
+  const c=kies([['Een machine vult pakken met gemiddeld MU gram. Het vermoeden is dat het gemiddelde WAT is.',[500,1000],[6,8,10],'gram'],['De gemiddelde reistijd was altijd MU minuten. Het vermoeden is dat die nu WAT is.',[25,30],[5,6,8],'minuten']]),mu=kies(c[1]),s=kies(c[2]),n=kies([16,25,36,64,100]),kant=kies(['r','l','t']),al=kies([.05,.05,.01]),se=s/Math.sqrt(n),x=rond(mu+(kant==='r'||kant==='t'&&Math.random()<.5?1:-1)*kies([1.1,1.5,1.8,2.2,2.7])*se,1),z=(x-mu)/se,ov=1-phi(Math.abs(z)),op=kant==='t'?al/2:al;
+  if(Math.abs(ov-op)<.004||x===mu||kant!=='t'&&(kant==='r')!==(z>0)||ov>.3||ov<.0005)return vNormToets();
+  return {tag:'toets voor een gemiddelde',ask:`${c[0].replace('MU',mu).replace('WAT',kant==='r'?'hoger':kant==='l'?'lager':'anders')} σ = ${s} ${c[3]}. Een steekproef van ${n} heeft gemiddelde ${nl(x)}. Neem α = ${nl(al)}.`,big:`Toets of het gemiddelde ${kant==='r'?'hoger':kant==='l'?'lager':'anders'} is.`,cap:['Toets voor een gemiddelde','De toets kijkt naar de verdeling van x̅, met σ : √n.'],
+    scene:f=>beeld(klok({mu,sd:se,vlak:f>=2?[z>0?[x,Infinity,2]:[-Infinity,x,2]]:[],merk:[[mu,nl(mu)]],lijn:f>=1?[[x,`x̅ = ${nl(x)}`]]:[]})+KB.tekst(f>=2?`z ≈ ${kd(z,2)}${f>=3?` · kans ≈ ${kd(ov)}`:''}`:f>=1?`σ : √n = ${nl(rond(se,3))}`:'als H₀ klopt',250,{m:17}),'Klokvorm van het steekproefgemiddelde',270),
+    steps:[{t:'Standaardafwijking van x̅',tussen:true,type:'getal',hint:`Deel ${s} door √${n}.`,velden:[{l:'σ : √n',a:se,tol:.0051}],diag:[[s,'Dat is de spreiding van één waarneming.'],[s/n,'Deel door √n, niet door n.']],tip:`${s} : √${n}`,uit:`${s} : √${n} ≈ ${nl(rond(se,3))}`},
+      {t:'De z-waarde',tussen:true,type:'getal',hint:`(${nl(x)} − ${mu}) : ${nl(rond(se,3))}. Rond af op twee decimalen.`,velden:[veld('z',z)],diag:[[(x-mu)/s,'Deel door σ : √n, niet door σ.'],[-z,'Let op het teken.']],tip:`(${nl(x)} − ${mu}) : ${nl(rond(se,3))}`,uit:`z ≈ ${kd(z,2)}`},
+      {t:'De overschrijdingskans',type:'getal',hint:`Neem het deel ${z>0?`rechts van ${nl(x)}`:`links van ${nl(x)}`}. ${REK}`,velden:[normVeld('kans',ov)],diagFn:kansDiag(ov,[[1-ov,'Dat is het grote stuk. Je hebt de staart nodig.']]),tip:z>0?`normalcdf(${nl(x)}; 10⁹⁹; ${mu}; ${nl(rond(se,3))})`:`normalcdf(−10⁹⁹; ${nl(x)}; ${mu}; ${nl(rond(se,3))})`,uit:`kans ≈ ${kd(ov)}`},besluit(op,ov,al,kant)],
+    res:ov<=op?'verwerp H₀':'verwerp H₀ niet'};
+}
+/* ---------- verband ---------- */
+const RS=[[.95,'sterk positief'],[-.95,'sterk negatief'],[.6,'matig positief'],[-.6,'matig negatief'],[0,'geen lineair verband']];
+function vCorr(){
+  const i=rnd(0,4),[r,naam]=RS[i],P=wolk(24,r).map(([x,y])=>[50+x*90,50+y*90]),o=kies([['Steden met meer ooievaars hebben meer geboortes.','De grootte van de stad kan beide verklaren.'],['Op dagen met meer ijsverkoop verdrinken meer mensen.','Warm weer kan beide verklaren.'],['Leerlingen met grotere voeten rekenen beter.','De leeftijd kan beide verklaren.'],['Bij branden met meer brandweerwagens is de schade groter.','De grootte van de brand kan beide verklaren.']]),opts=RS.map(([q,t])=>({t:`r ≈ ${nl(q)}`,ok:q===r,f:q===0?'De punten liggen wel langs een lijn.':r===0?'De punten liggen niet langs een lijn.':Math.sign(q)!==Math.sign(r)?'Kijk of de punten omhoog of omlaag lopen.':'Kijk hoe dicht de punten bij een lijn liggen.'}));
+  return {tag:'correlatie',ask:'Bekijk de puntenwolk. Daarna denk je na over een uitspraak.',big:'Schat de correlatiecoëfficiënt r.',cap:['Correlatie','r ligt tussen −1 en 1. Het teken zegt de richting.'],
+    scene:f=>beeld(spreid(P)+(f>=1?TX(190,304,`r = ${nl(r)}: ${naam}`,{m:17,k:KB.VAK}):''),'Spreidingsdiagram met 24 punten',315),
+    steps:[{t:'Welke r past het best?',type:'keuze',hint:'Lopen de punten omhoog of omlaag? En hoe smal is de wolk?',opts,uit:`r = ${nl(r)}: ${naam}`},
+      {t:`${o[0]} Is het ene de oorzaak van het andere?`,type:'keuze',hint:'Zoek iets dat met allebei te maken heeft.',opts:hussel([{t:`Dat weet je niet. ${o[1]}`,ok:true},{t:'Ja, want er is een duidelijk verband.',f:'Een verband alleen bewijst geen oorzaak.'},{t:'Nee, want r is dan altijd 0.',f:'r kan best groot zijn. Een verband is alleen geen bewijs voor een oorzaak.'}]),uit:`Een verband is nog geen oorzaak. ${o[1]}`}],
+    res:`r ≈ ${nl(r)}`};
+}
+function vRegressie(){
+  const c=kies([['de leeftijd van een auto in jaren','de waarde in duizend euro',[1,10],-1.5,22,1.2],['de lengte in cm','het gewicht in kg',[155,195],.8,-72,5],['het aantal uren leren','het cijfer',[1,8],.6,3.8,.5],['de buitentemperatuur in °C','het gasverbruik in m³ per dag',[-2,14],-.6,12,.8]]),n=9,P=Array.from({length:n},(_,i)=>{const x=rond(c[2][0]+(c[2][1]-c[2][0])*i/(n-1),c[2][1]>100?0:1);return [x,rond(c[3]*x+c[4]+c[5]*(Math.random()*2-1),1)];}),g=regressie(P),a=rond(g.a,2),b=rond(g.b,1),q=P[rnd(1,n-2)],x=q[0],y=rond(a*x+b,2),rs=rond(q[1]-y,2);
+  return {tag:'regressielijn',ask:`x is ${c[0]}, y is ${c[1]}. De regressielijn is y = ${nl(a)}x ${b<0?'−':'+'} ${nl(Math.abs(b))}.`,big:`Voorspel y bij x = ${nl(x)}. Gemeten is ${nl(q[1])}. Bereken ook het residu.`,cap:['Regressielijn','Residu = gemeten waarde − voorspelde waarde.'],
+    scene:f=>beeld(spreid(P,{lijn:[a,b],px:f>=1?[x,y]:null,rest:f>=2})+(f>=2?TX(190,304,`residu ≈ ${kd(rs,2)}`,{m:17,k:BRUIN}):''),'Spreidingsdiagram met regressielijn',315),
+    steps:[{t:'De voorspelling',type:'getal',hint:`Vul x = ${nl(x)} in de formule in.`,velden:[veld('y',y)],diag:[[a*x,`Vergeet ${b<0?'min':'plus'} ${nl(Math.abs(b))} niet.`]],tip:`${nl(a)} × ${nl(x)} ${b<0?'−':'+'} ${nl(Math.abs(b))}`,uit:`${nl(a)} × ${nl(x)} ${b<0?'−':'+'} ${nl(Math.abs(b))} ≈ ${kd(y,2)}`},
+      {t:'Het residu',type:'getal',hint:'Gemeten min voorspeld. Een punt onder de lijn geeft een negatief residu.',velden:[veld('residu',rs)],diag:[[-rs,'Draai het om: gemeten min voorspeld.']].filter(()=>Math.abs(rs)>.01),tip:`${nl(q[1])} − ${kd(y,2)}`,uit:`${nl(q[1])} − ${kd(y,2)} = ${kd(rs,2)}`},
+      {t:'Wat betekent het getal voor x?',tussen:true,type:'keuze',hint:'Wat gebeurt er met y als x één groter wordt?',opts:hussel([{t:`Bij x + 1 verandert de voorspelde y met ${nl(a)}.`,ok:true},{t:`Bij x = 0 is y gelijk aan ${nl(a)}.`,f:'Dat is het andere getal in de formule.'},{t:`De correlatie is ${nl(a)}.`,f:'De helling hangt af van de eenheden. De correlatie niet.'}]),uit:`Per stap van 1 in x verandert y met ${nl(a)}.`}],
+    res:`voorspeld ${kd(y,2)}, residu ${kd(rs,2)}`};
+}
+/* ---------- hbo en wo ---------- */
+function vLijn(){
+  const mx=rnd(4,20),my=rnd(10,60),sx=kies([2,2.5,4,5]),sy=kies([3,5,6,8,10]),r=kies([-.9,-.8,-.6,.5,.6,.7,.8,.9]),a=r*sy/sx,b=my-a*mx,A=rond(a,3);
+  return {tag:'lijn berekenen',ask:`Van twee variabelen weet je: x̅ = ${mx}, ȳ = ${my}, sₓ = ${nl(sx)}, s_y = ${sy} en r = ${nl(r)}.`.replace('s_y','s van y'),big:'Bereken de regressielijn y = ax + b en de verklaarde variantie r².',cap:['Kleinste kwadraten','a = r × (s van y) : (s van x). De lijn gaat door (x̅, ȳ).'],
+    scene:f=>beeld(LN(50,230,330,230)+LN(50,20,50,230)+(f>=1?LN(80,125+Math.sign(a)*70,300,125-Math.sign(a)*70,{k:ROOD,d:4}):'')+CI(190,125,8,{k:2})+TX(200,112,`(${mx}, ${my})`,{m:15,a:'start'})+(f>=1?TX(190,258,`a = ${nl(A)}${f>=2?` en b = ${nl(rond(b,2))}`:''}${f>=3?` · r² = ${nl(rond(r*r))}`:''}`,{m:15,k:KB.VAK}):''),'Regressielijn door het punt van de gemiddelden',270),
+    steps:[{t:'De helling a',type:'getal',hint:`${nl(r)} × ${sy} : ${nl(sx)}`,velden:[{l:'a',a:A,tol:.0051}],diag:[[r*sx/sy,'De spreiding van y staat boven de deelstreep.'],[r,'Vermenigvuldig nog met s van y en deel door s van x.']].filter(d=>Math.abs(d[0]-A)>.006),tip:`${nl(r)} × ${sy} : ${nl(sx)}`,uit:`a = ${nl(r)} × ${sy} : ${nl(sx)} = ${nl(A)}`},
+      {t:'Het getal b',type:'getal',hint:`De lijn gaat door (${mx}, ${my}). Dus b = ${my} − a × ${mx}.`,velden:[{l:'b',a:b,tol:.0111*mx/2+.01}],diag:[[my+a*mx,'Trek a × x̅ af.']],tip:`${my} − ${A<0?`(${nl(A)})`:nl(A)} × ${mx}`,uit:`b = ${my} − ${A<0?`(${nl(A)})`:nl(A)} × ${mx} = ${nl(rond(b,2))}`},
+      {t:'Verklaarde variantie',tussen:true,type:'getal',hint:'Kwadrateer r.',velden:[{l:'r²',a:r*r,tol:.0051}],diag:[[-r*r,'Een kwadraat is nooit negatief.']],tip:`(${nl(r)})²`,uit:`r² = ${nl(rond(r*r))}: dat deel van de variantie van y past bij de lijn.`}],
+    res:`y = ${nl(A)}x ${b<0?'−':'+'} ${nl(rond(Math.abs(b),2))}`};
+}
+function vChi(){
+  const [kop,rn]=kies(KCTX),t=[rnd(15,45),rnd(15,45),rnd(15,45),rnd(15,45)],[a,b,c,d]=t,n=a+b+c+d,E=[(a+b)*(a+c)/n,(a+b)*(b+d)/n,(c+d)*(a+c)/n,(c+d)*(b+d)/n],x=t.reduce((s,o,i)=>s+(o-E[i])**2/E[i],0);
+  if(Math.abs(x-3.841)<.25)return vChi();
+  return {tag:'chi-kwadraat',ask:'Je wilt weten of de twee kenmerken samenhangen. H₀: er is geen samenhang. α = 0,05.',big:'Doe een chi-kwadraattoets.',cap:['Chi-kwadraat','χ² = som van (gevonden − verwacht)² : verwacht'],tabel:{rijen:[['',...kop],[rn[0],a,b],[rn[1],c,d]]},
+    scene:f=>beeld(f>=2?klok({g:u=>VD.chiDicht(u,1),x0:0,x1:Math.max(9,x*1.15),mx:.6,vlak:[[3.841,99,2]],merk:[[0,'0'],[3.841,'3,84']],lijn:[[x,`χ² ≈ ${kd(x,2)}`]]})+KB.tekst('1 vrijheidsgraad',250,{m:15,k:BRUIN}):kruis(t,kop,rn,f>=1?{'1,1':2}:{})+(f>=1?KB.tekst(`verwacht: ${kd(E[0],2)}`,215,{m:17}):''),f>=2?'Chi-kwadraatverdeling met de grens':'Kruistabel',270),
+    steps:[{t:`Verwacht aantal linksboven, als H₀ klopt`,type:'getal',hint:'Rijtotaal × kolomtotaal : totaal. Rond af op twee decimalen.',velden:[veld('verwacht',E[0])],diag:[[a,'Dat is het gevonden aantal.'],[n/4,'Houd rekening met de totalen van rij en kolom.']].filter(q=>Math.abs(q[0]-E[0])>.006),tip:`${a+b} × ${a+c} : ${n}`,uit:`${a+b} × ${a+c} : ${n} ≈ ${kd(E[0],2)}`},
+      {t:'De toetsgrootheid χ²',type:'getal',hint:`De andere verwachte aantallen zijn ${E.slice(1).map(q=>kd(q,2)).join(' · ')}. Bereken vier keer (gevonden − verwacht)² : verwacht en tel op.`,velden:[{l:'χ²',a:x,tol:Math.max(.0151,.01*x),toon:kd(x,2)}],tip:t.map((o,i)=>`${kd((o-E[i])**2/E[i])}`).join(' + '),uit:`χ² ≈ ${kd(x,2)}`},
+      {t:'Wat is je conclusie?',type:'keuze',hint:'Bij 1 vrijheidsgraad en α = 0,05 is de grens 3,84.',opts:[{t:'verwerp H₀: er is samenhang',ok:x>3.841,f:'χ² is kleiner dan 3,84. Het verschil kan goed toeval zijn.'},{t:'verwerp H₀ niet: te weinig bewijs',ok:x<3.841,f:'χ² is groter dan 3,84. Dat is te veel voor toeval.'}],uit:`${kd(x,2)} ${x>3.841?'>':'<'} 3,84: verwerp H₀${x>3.841?'':' niet'}.`}],
+    res:`χ² ≈ ${kd(x,2)}`};
+}
+function vT(){
+  const n=kies([5,8,10,12,16,20]),mu=kies([50,100,250]),s=kies([2,3,4,6]),v=n-1,t0=kies([1.2,1.6,2.0,2.4,3,3.6])*kies([-1,1]),x=rond(mu+t0*s/Math.sqrt(n),1),t=(x-mu)/(s/Math.sqrt(n)),g=tInv(.975,v);
+  if(Math.abs(Math.abs(t)-g)<.08)return vT();
+  return {tag:'t-toets',ask:`H₀: μ = ${mu} en H₁: μ ≠ ${mu}. Een steekproef van ${n} geeft x̅ = ${nl(x)} en s = ${s}. De σ van de hele groep ken je niet. α = 0,05.`,big:'Doe een t-toets.',cap:['t-toets','t = (x̅ − μ) : (s : √n), met n − 1 vrijheidsgraden'],
+    scene:f=>beeld(klok({g:u=>VD.tDicht(u,v),x0:-5,x1:5,tweede:VD.dicht,mx:.42,vlak:f>=2?[[-9,-g,2],[g,9,2]]:[],merk:[[0,'0'],...(f>=2?[[-g,kd(-g,2)],[g,kd(g,2)]]:[])],lijn:f>=2?[[t,`t ≈ ${kd(t,2)}`]]:[]})+KB.tekst(f>=1?`${v} vrijheidsgraden`:'t (lijn) en normaal (stippel)',250,{m:15,k:BRUIN}),'t-verdeling met de normale verdeling gestippeld',270),
+    steps:[{t:'Aantal vrijheidsgraden',tussen:true,type:'getal',hint:'Eén minder dan de steekproef.',velden:[{l:'n − 1',a:v}],diag:[[n,'Trek er nog 1 af.']],tip:`${n} − 1`,uit:`${n} − 1 = ${v}`},
+      {t:'De t-waarde',type:'getal',hint:`(${nl(x)} − ${mu}) : (${s} : √${n}). Rond af op twee decimalen.`,velden:[veld('t',t)],diag:[[(x-mu)/s,`Deel s nog door √${n}.`],[-t,'Let op het teken.']],tip:`${nl(rond(x-mu,1))} : ${kd(s/Math.sqrt(n),4)}`,uit:`t ≈ ${kd(t,2)}`},
+      {t:'Wat is je conclusie?',type:'keuze',hint:`De grenzen bij ${v} vrijheidsgraden zijn ${kd(-g,2)} en ${kd(g,2)}.`,opts:[{t:'verwerp H₀',ok:Math.abs(t)>g,f:`t ligt tussen ${kd(-g,2)} en ${kd(g,2)}.`},{t:'verwerp H₀ niet',ok:Math.abs(t)<g,f:'t ligt buiten de grenzen.'}],uit:`|t| ≈ ${kd(Math.abs(t),2)} ${Math.abs(t)>g?'>':'<'} ${kd(g,2)}: verwerp H₀${Math.abs(t)>g?'':' niet'}.`}],
+    res:`t ≈ ${kd(t,2)}`};
+}
+function vFouten(){
+  const mu=100,s=kies([10,12,15]),n=kies([16,25,36,64]),se=s/Math.sqrt(n),echt=mu+kies([3,4,5,6]),g=rond(mu+1.645*se,2),be=phi((g-echt)/se);
+  const c=kies([['Een test keurt een veilig product af. H₀: het product is veilig.','eerste'],['Een test mist een zieke patiënt. H₀: de patiënt is gezond.','tweede'],['Een onderzoeker meldt een effect dat er niet is. H₀: er is geen effect.','eerste'],['Een onderzoek ziet een echt verschil over het hoofd. H₀: er is geen verschil.','tweede']]);
+  return {tag:'fouten en onderscheidend vermogen',ask:`H₀: μ = 100 en H₁: μ > 100, met σ = ${s}, n = ${n} en α = 0,05. Je verwerpt H₀ als x̅ groter is dan ${kd(g,2)}. In het echt is μ = ${echt}.`,big:'Hoe groot is de kans dat je dat mist?',cap:['Twee soorten fouten','Soort 1: H₀ ten onrechte verwerpen. Soort 2: H₀ ten onrechte houden.'],
+    scene:f=>beeld(klok({mu:echt,sd:se,x0:mu-3.4*se,x1:echt+3.4*se,tweede:x=>VD.dicht((x-mu)/se)/se,vlak:f>=2?[[-1e9,g,2]]:[],merk:[[mu,'100'],[echt,`${echt}`]],lijn:[[g,`${kd(g,1)}`]]})+KB.tekst(f>=2?`fout van de 2e soort ≈ ${kd(be)}`:'stippel: H₀ · lijn: echt',250,{m:16}),'Twee klokvormen met een grens',270),
+    steps:[{t:c[0]+' Welke fout is dit?',type:'keuze',hint:'Klopte H₀, en werd die toch verworpen? Dan is het soort 1.',opts:[{t:'fout van de eerste soort',ok:c[1]==='eerste',f:'H₀ klopte hier niet, maar werd toch gehouden.'},{t:'fout van de tweede soort',ok:c[1]==='tweede',f:'H₀ klopte hier wel, maar werd toch verworpen.'}],uit:`fout van de ${c[1]} soort`},
+      {t:'Kans op een fout van de tweede soort',type:'getal',hint:`Bereken P(x̅ < ${kd(g,2)}) met μ = ${echt} en standaardafwijking ${s} : √${n}.`,velden:[normVeld('kans',be)],diagFn:kansDiag(be,[[1-be,'Dat is het onderscheidend vermogen: de kans dat je het wél ziet.'],[.95,`Reken met de echte μ = ${echt}.`]].filter(d=>Math.abs(d[0]-be)>.004)),tip:`z = (${kd(g,2)} − ${echt}) : ${nl(rond(se,3))} ≈ ${kd((g-echt)/se,2)}`,uit:`kans ≈ ${kd(be)}`},
+      {t:'Onderscheidend vermogen',tussen:true,type:'getal',hint:'De kans dat je H₀ terecht verwerpt: 1 min de vorige kans.',velden:[normVeld('vermogen',1-be)],tip:`1 − ${kd(be)}`,uit:`1 − ${kd(be)} = ${kd(1-be)}`}],
+    res:`mist met kans ${kd(be)}`};
+}
+const BASIS=[vProef,vBiP,vBiM,vOmvang,vPhi,vEffect,vCorr,vRegressie],MEER=[vHypo,vBinToets,vNormToets];
+const LEVELS=[
+  {id:1,title:'Steekproef en schatten',ex:'deel × hele groep',desc:'Kies een goede steekproef en schat een aantal.',maak:vProef},
+  {id:2,title:'Interval voor een deel',ex:'p̂ ± 2σ',desc:'Bereken een 95%-betrouwbaarheidsinterval.',maak:vBiP},
+  {id:3,title:'Interval voor een gemiddelde',ex:'x̅ ± 2 × S : √n',desc:'Hoe goed ken je het echte gemiddelde?',maak:vBiM},
+  {id:4,title:'Hoe groot moet n zijn?',ex:'breedte → n',desc:'Reken terug van de breedte naar de steekproef.',maak:vOmvang},
+  {id:5,title:'Groepen vergelijken: phi',ex:'ad − bc',desc:'Beoordeel een verschil in een kruistabel.',maak:vPhi},
+  {id:6,title:'Groepen vergelijken: effectgrootte',ex:'verschil : σ',desc:'Beoordeel een verschil tussen twee gemiddelden.',maak:vEffect},
+  {id:7,title:'Correlatie',ex:'r van −1 tot 1',desc:'Schat r en denk na over oorzaak.',maak:vCorr},
+  {id:8,title:'Regressielijn',ex:'voorspellen en residu',desc:'Voorspel met de lijn en bekijk de afwijking.',maak:vRegressie},
+  {id:9,niv:HV,title:'Hypothesen opstellen',ex:'H₀ en H₁',desc:'Maak van een vermoeden twee hypothesen.',maak:vHypo},
+  {id:10,niv:HV,title:'Toets met binomiale verdeling',ex:'P(X ≥ k) ≤ α?',desc:'Bereken de overschrijdingskans en beslis.',maak:vBinToets},
+  {id:11,niv:HV,title:'Toets voor een gemiddelde',ex:'z met σ : √n',desc:'Toets een gemiddelde met de normale verdeling.',maak:vNormToets},
+  {id:12,niv:HO,title:'t-toets',ex:'n − 1 vrijheidsgraden',desc:'Toets een gemiddelde als je σ niet kent.',maak:vT},
+  {id:13,niv:HO,title:'Chi-kwadraattoets',ex:'gevonden en verwacht',desc:'Toets of twee kenmerken samenhangen.',maak:vChi},
+  {id:14,niv:HO,title:'Fouten en vermogen',ex:'soort 1 en soort 2',desc:'Hoe vaak mist je toets een echt verschil?',maak:vFouten},
+  {id:15,niv:HO,title:'Regressielijn berekenen',ex:'a = r × sy : sx',desc:'Stel de lijn van de kleinste kwadraten op.',maak:vLijn},
+  {id:16,title:'Alles door elkaar',ex:'kies zelf de aanpak',desc:'Alle onderdelen van jouw niveau door elkaar.',maak:()=>kies(NIV==='havo'?BASIS:NIV==='ho'?[...BASIS,...MEER,vT,vChi,vFouten,vLijn]:[...BASIS,...MEER])()},
+];
+/* Twintig steekproeven met hun interval; de streep is het echte deel. */
+function intervallen(l,p,h=290){const X=x=>20+320*x;return LN(X(p),14,X(p),h-34,{k:KB.VAK,d:3,s:1})+l.map((q,i)=>{const y=24+i*(h-66)/19,mis=q[0]>p||q[1]<p;return LN(X(Math.max(0,q[0])),y,X(Math.min(1,q[1])),y,{k:mis?ROOD:'#6b7a94',d:mis?5:3})+CI(X((q[0]+q[1])/2),y,3.5,{k:mis?2:1,d:1});}).join('')+LN(20,h-32,340,h-32)+[0,.25,.5,.75,1].map(t=>TX(X(t),h-12,nl(100*t)+'%',{m:14})).join('');}
+const bi=(p,n)=>{const s=2*Math.sqrt(p*(1-p)/n);return [p-s,p+s];};
+const VAST=[.42,.35,.47,.39,.44,.31,.4,.45,.37,.52,.41,.36,.43,.38,.49,.4,.34,.46,.41,.39].map(p=>bi(p,100));
+const startBeeld=()=>beeld(intervallen(VAST,.4),'Twintig betrouwbaarheidsintervallen; één ervan mist de echte waarde',290);
+
+/* ---------- Vrij proberen ---------- */
+let V=Object.assign({modus:'steek',p:40,n:100,kr:[30,20,18,32],tp:.5,tn:30,tk:20,kant:'r',pt:'1; 2,1\n2; 3,9\n3; 6,2\n4; 7,8\n5; 10,1\n6; 11,7'},lees('vrij',{})),TREK=null,GEHAD=[0,0];
+const VMODI=[['steek','Steekproeven'],['toets','Toetsen'],['punten','Verband'],['kruis','Kruistabel']];
+const trek=()=>{const p=V.p/100;TREK=Array.from({length:20},()=>{let k=0;for(let i=0;i<V.n;i++)k+=Math.random()<p;return bi(k/V.n,V.n);});GEHAD[0]+=20;GEHAD[1]+=TREK.filter(q=>q[0]<=p&&p<=q[1]).length;};
+const invoer=(k,t,w)=>`<label class="veld"><span>${t}</span><input id="v_${k}" inputmode="decimal" autocomplete="off" value="${w}"></label>`;
+function renderVrij(){
+  const m=V.modus;
+  $('#left').innerHTML=`<section class="card">${vrijKop('<p>Bij <i>Steekproeven</i> trek je steeds 20 nieuwe steekproeven. Kijk hoe vaak het interval de echte waarde bevat. Bij de andere drie vul je eigen getallen in. Zo kun je een opgave van Oefenen narekenen: je vraag blijft daar staan.</p>','Trek steekproeven of vul je eigen gegevens in.')}
+    <div class="pick"><h3>Wat wil je doen?</h3><span class="seg" role="group" aria-label="Onderdeel">${VMODI.map(([k,t])=>`<button type="button" data-modus="${k}" aria-pressed="${m===k}">${t}</button>`).join('')}</span></div>
+    ${m==='steek'?schuif('p','deel (%)',5,95,1,V.p)+schuif('n','n',10,500,10,V.n)+'<div class="actions"><button type="button" class="btn primary" id="trek">Trek 20 steekproeven</button></div>'
+      :m==='toets'?`<form class="velden" id="vf">${invoer('tp','p uit H₀',nl(V.tp))}${invoer('tn','n',V.tn)}${invoer('tk','gevonden k',V.tk)}</form><div class="pick"><span class="seg" role="group" aria-label="Soort toets">${[['l','p < …'],['r','p > …'],['t','p ≠ …']].map(([k,t])=>`<button type="button" data-kant="${k}" aria-pressed="${V.kant===k}">${esc(t)}</button>`).join('')}</span></div>`
+      :m==='punten'?`<label class="puntvak"><span>Punten: op elke regel x; y</span><textarea id="v_pt" rows="7" spellcheck="false">${esc(V.pt)}</textarea></label><div class="actions">${[[.9,'sterk verband'],[.5,'zwak verband'],[0,'geen verband']].map(([r,t])=>`<button type="button" class="chipbtn" data-wolk="${r}">${t}</button>`).join('')}</div>`
+      :`<form class="velden" id="vf">${['a (linksboven)','b (rechtsboven)','c (linksonder)','d (rechtsonder)'].map((t,i)=>invoer('kr'+i,t,V.kr[i])).join('')}</form>`}
+    <p class="formule" id="vform" aria-live="polite"></p><table class="telling"><tbody id="vtab"></tbody></table></section>`;
+  $('#left').querySelectorAll('[data-modus]').forEach(b=>b.onclick=()=>{V.modus=b.dataset.modus;renderVrij();$(`[data-modus="${V.modus}"]`).focus();});
+  $('#left').querySelectorAll('input[type=range]').forEach(s=>s.oninput=()=>{V[s.id.slice(2)]=+s.value;$('#o_'+s.id.slice(2)).textContent=nl(+s.value);TREK=null;GEHAD=[0,0];vrijBeeld();});
+  $('#left').querySelectorAll('[data-kant]').forEach(b=>b.onclick=()=>{V.kant=b.dataset.kant;$('#left').querySelectorAll('[data-kant]').forEach(x=>x.setAttribute('aria-pressed',String(x===b)));vrijBeeld();});
+  $('#left').querySelectorAll('[data-wolk]').forEach(b=>b.onclick=()=>{V.pt=wolk(15,+b.dataset.wolk).map(([x,y])=>`${nl(rond(50+90*x,1))}; ${nl(rond(50+90*y,1))}`).join('\n');$('#v_pt').value=V.pt;vrijBeeld();});
+  if($('#trek'))$('#trek').onclick=()=>{trek();vrijBeeld();};
+  if($('#v_pt'))$('#v_pt').oninput=()=>{V.pt=$('#v_pt').value;vrijBeeld();};
+  if($('#vf')){$('#vf').onsubmit=e=>e.preventDefault();$('#left').querySelectorAll('#vf input').forEach(i=>i.oninput=()=>{const k=i.id.slice(2),w=getal(i.value);if(w==null)return;if(k.startsWith('kr'))V.kr[+k[2]]=w;else V[k]=w;vrijBeeld();});}
+  vrijBeeld();
+}
+const puntLees=t=>t.split('\n').map(r=>r.trim().split(/\s*[;\t]\s*|\s+/).map(getal)).filter(q=>q.length>=2&&q[0]!=null&&q[1]!=null).map(q=>[q[0],q[1]]);
+function vrijBeeld(){
+  bewaar('vrij',V);const rw=(a,b)=>`<tr><td>${a}</td><td>${b}</td></tr>`,zet=(f,t='')=>{$('#vform').textContent=f;$('#vtab').innerHTML=t;},m=V.modus;
+  if(m==='steek'){if(!TREK)trek();const p=V.p/100,g=TREK.filter(q=>q[0]<=p&&p<=q[1]).length;toon(beeld(intervallen(TREK,p),`Twintig intervallen; ${g} ervan bevatten de echte waarde`,290));
+    zet(`${g} van de 20 intervallen bevatten ${V.p}%`,rw('tot nu toe',`${GEHAD[1]} van ${GEHAD[0]} = ${kd(100*GEHAD[1]/GEHAD[0],1)}%`)+rw('breedte van een interval',`ongeveer ${kd(400*Math.sqrt(p*(1-p)/V.n),1)} procentpunt`));caption('Betrouwbaarheidsintervallen','De gestippelde lijn is het echte deel. Een rood interval zit ernaast.');return;}
+  if(m==='toets'){const p=V.tp,n=V.tn,k=V.tk;if(!(p>0&&p<1&&Number.isInteger(n)&&n>0&&n<=400&&Number.isInteger(k)&&k>=0&&k<=n)){zet('Kies p tussen 0 en 1, n tot en met 400 en k van 0 tot en met n.');return;}
+    const hoog=V.kant==='r'||V.kant==='t'&&k>=n*p,ov=hoog?1-(k?binCum(n,p,k-1):0):binCum(n,p,k),s=Math.sqrt(n*p*(1-p)),van=Math.max(0,Math.min(k,Math.floor(n*p-4.5*s))),tot=Math.min(n,Math.max(k,Math.ceil(n*p+4.5*s)));
+    toon(beeld(staven({f:i=>bin(n,p,i),van,tot,hl:i=>(hoog?i>=k:i<=k)?2:1,lijn:[[k,`${k}`]]}),'Binomiale verdeling met de overschrijdingskans gekleurd',260));zet(`P(X ${hoog?'≥':'≤'} ${k}) ≈ ${kd(ov,4)}`,rw('verwacht als H₀ klopt',nl(rond(n*p,2)))+rw('vergelijk met',V.kant==='t'?'de helft van α':'α')+rw('bij α = 0,05',ov<=(V.kant==='t'?.025:.05)?'verwerp H₀':'verwerp H₀ niet'));caption('Overschrijdingskans','Het gekleurde deel is deze uitkomst of nog extremer.');return;}
+  if(m==='punten'){const P=puntLees(V.pt).slice(0,200),g=P.length>2?regressie(P):null;if(!g||!g.sxx||!g.syy){zet('Vul minstens drie punten in die niet allemaal dezelfde x of dezelfde y hebben.');return;}
+    toon(beeld(spreid(P,{lijn:[g.a,g.b],rest:P.length<=30}),`Spreidingsdiagram met ${P.length} punten en een regressielijn`,290));zet(`r ≈ ${kd(g.r)}`,rw('regressielijn',`y = ${nl(rond(g.a,3))}x ${g.b<0?'−':'+'} ${nl(rond(Math.abs(g.b),3))}`)+rw('r²',kd(g.r**2))+rw('gemiddelde x en y',`${nl(rond(g.mx,2))} en ${nl(rond(g.my,2))}`));caption('Regressielijn','De stippellijnen zijn de residuen. Verander een punt en kijk wat de lijn doet.');return;}
+  const t=V.kr,[a,b,c,d]=t,n=a+b+c+d,N=(a+b)*(c+d)*(a+c)*(b+d);if(t.some(x=>!(x>=0&&Number.isInteger(x)))||!N){zet('Vul vier hele aantallen in. Geen rij of kolom mag samen 0 zijn.');return;}
+  const f=(a*d-b*c)/Math.sqrt(N),x=n*f*f;toon(beeld(kruis(t,['kolom 1','kolom 2'],['rij 1','rij 2'],{'1,1':2,'2,2':2,'1,2':3,'2,1':3})+KB.tekst(`φ ≈ ${kd(f)}`,215,{m:19}),'Kruistabel met phi',240));zet(`φ ≈ ${kd(f)}: het verschil is ${OORD[oordeelPhi(f)]}`,rw('χ² (1 vrijheidsgraad)',kd(x))+rw('overschrijdingskans bij χ²',kd(1-chi(x,1),4)));caption('Kruistabel','Zet alle aantallen keer 10. Phi blijft gelijk, maar χ² wordt 10 keer zo groot.');
+}
+
+/* ---------- Uitleg ---------- */
+const PUNTEN=[[1,4.1],[2,5.2],[3,5.1],[4,6.4],[5,6.6],[6,7.9],[7,7.6],[8,8.8]],PR=regressie(PUNTEN);
+const WALKS=[
+  {n:'Schatten',s:[
+    {id:'steekproef',t:'Een goede steekproef',p:'Je kunt niet iedereen vragen. Daarom neem je een <b>steekproef</b>. Die is goed als het lot bepaalt wie meedoet. Iedereen heeft dan evenveel kans. Dat heet <b>aselect</b>. De steekproef moet ook groot genoeg zijn.',sc:()=>beeld(RH(30,40,300,150,{k:'#f7f9fd'})+TX(180,30,'alle 1200 leerlingen',{m:16})+RH(110,80,140,74,{k:2})+TX(180,123,'100 geloot',{m:18})+TX(180,220,'60 van de 100 fietsen',{m:16})+TX(180,248,'schatting: 720 van de 1200',{m:16,k:KB.VAK}),'Een steekproef van 100 uit 1200',260)},
+    {id:'interval-deel',t:'Interval voor een deel',p:'Van 100 leerlingen fietsen er 60: p̂ = 0,6. Een andere steekproef geeft net iets anders. De standaardafwijking is √(0,6 × 0,4 : 100) ≈ 0,049. Ga er twee keer zo ver vandaan: van <b>0,502</b> tot <b>0,698</b>. Dat is het <b>95%-betrouwbaarheidsinterval</b>.',sc:()=>beeld(interval(.502,.698,.6,{lo:.4,hi:.8,d:3})+KB.tekst('0,6 ± 2 × 0,049',200,{m:18}),'Interval van 0,502 tot 0,698',220)},
+    {id:'interval-gemiddelde',t:'Interval voor een gemiddelde',p:'Honderd leerlingen slapen gemiddeld 480 minuten, met S = 40. Het gemiddelde schommelt veel minder dan één leerling: 40 : √100 = 4. Het interval is 480 ± 2 × 4: van <b>472</b> tot <b>488</b> minuten.',sc:()=>beeld(interval(472,488,480,{lo:464,hi:496,d:0})+KB.tekst('40 : √100 = 4',200,{m:18}),'Interval van 472 tot 488',220)},
+    {id:'omvang',t:'Grotere steekproef',p:'Het interval voor een deel is 4 × √(p̂ × (1 − p̂) : n) breed. Wil je het <b>twee keer zo smal</b>? Dan heb je een <b>vier keer zo grote</b> steekproef nodig. Dat komt door de wortel.',sc:()=>beeld([[100,.502,.698],[400,.551,.649]].map(([n,l,r],i)=>{const X=x=>30+300*(x-.45)/.3,y=60+80*i;return LN(X(l),y,X(r),y,{k:ROOD,d:6})+CI(X(.6),y,7,{k:2})+TX(30,y+34,`n = ${n}`,{m:16,a:'start'})+TX(330,y+34,`breedte ${kd(r-l,3)}`,{m:16,a:'end',k:BRUIN});}).join(''),'Twee intervallen, bij n 100 en n 400',200)}]},
+  {n:'Vergelijken',s:[
+    {id:'phi',t:'Phi bij een kruistabel',p:'Twee groepen en twee antwoorden zet je in een kruistabel. Met <b>phi</b> meet je het verschil. Hier: (30 × 32 − 20 × 18) : √(50 × 50 × 48 × 52) ≈ <b>0,24</b>. Tussen 0,2 en 0,4 is het verschil middelmatig, daarboven groot en daaronder gering.',sc:()=>beeld(kruis([30,20,18,32],['ja','nee'],['klas 4','klas 5'],{'1,1':2,'2,2':2,'1,2':3,'2,1':3})+KB.tekst('φ ≈ 0,24',215,{m:19}),'Kruistabel met phi 0,24',235)},
+    {id:'effect',t:'Effectgrootte',p:'Groep A scoort gemiddeld 74, groep B 68. Is dat veel? Dat hangt af van de spreiding. Is σ in beide groepen 10, dan is E = 6 : 10 = <b>0,6</b>. Boven 0,8 is het verschil groot, tot en met 0,4 gering. Hier is het middelmatig.',sc:()=>beeld(klok({mu:68,sd:10,x0:35,x1:107,tweede:x=>VD.dicht((x-74)/10)/10,merk:[[66.5,'68'],[75.5,'74',ROOD]]})+KB.tekst('E = 6 : 10 = 0,6',250,{m:18}),'Twee klokvormen die elkaar grotendeels overlappen',270)}]},
+  {n:'Verband',s:[
+    {id:'correlatie',t:'Correlatie',p:'In een <b>spreidingsdiagram</b> is elk punt één meting met een x en een y. De <b>correlatiecoëfficiënt r</b> zegt hoe goed de punten bij een rechte lijn passen. Bij 1 of −1 precies, bij 0 helemaal niet. Hier is r ≈ 0,98.',sc:()=>beeld(spreid(PUNTEN,{xn:'uren geleerd',yn:'cijfer'})+TX(190,304,'r ≈ 0,98',{m:18,k:KB.VAK}),'Spreidingsdiagram met een sterk positief verband',315)},
+    {id:'regressie',t:'De regressielijn',p:`De <b>regressielijn</b> ligt zo goed mogelijk tussen de punten. Hier is dat y ≈ ${kd(PR.a,2)}x + ${kd(PR.b,2)}. Wie 5 uur leert, haalt volgens de lijn een ${kd(PR.a*5+PR.b,1)}. Het verschil tussen meting en lijn heet het <b>residu</b>. Voorspel liever niet ver buiten je metingen.`,sc:()=>beeld(spreid(PUNTEN,{lijn:[PR.a,PR.b],rest:true,xn:'uren geleerd',yn:'cijfer'}),'Spreidingsdiagram met regressielijn en residuen',295)},
+    {id:'oorzaak',t:'Verband is geen oorzaak',p:'Op dagen dat er veel ijs wordt verkocht, verdrinken er meer mensen. Maar ijs is niet de oorzaak. Bij <b>warm weer</b> eten mensen meer ijs én zwemmen ze meer. Zoek dus altijd naar iets dat beide kan verklaren.',sc:()=>beeld(RH(110,30,140,46,{k:2})+TX(180,59,'warm weer',{m:17})+[[90,'ijsverkoop'],[270,'verdrinken']].map(([x,t])=>LN(180+(x-180)*.2,78,x,146,{d:3})+CI(x,146,5,{k:BRUIN})+RH(x-66,152,132,44,{k:1})+TX(x,180,t,{m:16})).join(''),'Warm weer beïnvloedt ijsverkoop en verdrinken',220)}]},
+  {n:'Toetsen',s:[
+    {id:'hypothese',t:'Hypothesen',p:'Iemand zegt: deze munt is eerlijk. Jij denkt dat hij te vaak kop geeft. De bewering is de <b>nulhypothese</b> H₀: p = 0,5. Jouw vermoeden is H₁: p > 0,5. Dat is een <b>eenzijdige</b> toets. Weet je de richting niet, dan neem je p ≠ 0,5: <b>tweezijdig</b>.',sc:()=>beeld(KB.tekst(['H₀: p = 0,5','H₁: p > 0,5'],100,{m:26}),'De twee hypothesen',190)},
+    {id:'overschrijding',t:'Overschrijdingskans',p:'Je gooit 20 keer en krijgt 15 keer kop. Stel dat H₀ klopt. De kans op 15 <b>of nog meer</b> is dan P(X ≥ 15) ≈ <b>0,021</b>. Dat is minder dan het <b>significantieniveau</b> α = 0,05. Je verwerpt H₀.',sc:()=>beeld(staven({f:k=>bin(20,.5,k),van:2,tot:18,hl:k=>k>=15?2:1,xnaam:'aantal keer kop'})+KB.tekst('P(X ≥ 15) ≈ 0,021',284,{m:18}),'Binomiale verdeling met de staart vanaf 15')},
+    {id:'toets-gemiddelde',t:'Toets voor een gemiddelde',p:'Pakken horen 500 gram te wegen, met σ = 10. Een steekproef van 25 pakken weegt gemiddeld 496 gram. De standaardafwijking van x̅ is 10 : √25 = 2. Dus z = −4 : 2 = −2. De kans op zo’n laag gemiddelde is ≈ <b>0,023</b>.',sc:()=>beeld(klok({mu:500,sd:2,vlak:[[-1e9,496,2]],merk:[[496,'496'],[500,'500']]})+KB.tekst('z = −2 · kans ≈ 0,023',262,{m:17}),'Klokvorm met de linkerstaart gekleurd',280)}]},
+  {n:'Hbo en wo',s:[
+    {id:'t-toets',t:'t-toets',p:'Ken je σ niet, dan gebruik je de s van je steekproef. Bij een kleine steekproef is die onzeker. Daarom reken je met de <b>t-verdeling</b>. Die heeft dikkere staarten dan de normale verdeling. Het aantal <b>vrijheidsgraden</b> is n − 1.',sc:()=>beeld(klok({g:u=>VD.tDicht(u,3),x0:-5,x1:5,tweede:VD.dicht,mx:.42,merk:[[0,'0']]})+KB.tekst(['lijn: t met 3 vrijheidsgraden','stippel: normaal'],245,{m:15}),'t-verdeling naast de normale verdeling',290)},
+    {id:'chi',t:'Chi-kwadraattoets',p:'Bij de kruistabel met 30, 20, 18 en 32 verwacht je zonder samenhang linksboven 50 × 48 : 100 = 24. Tel voor alle vakjes (gevonden − verwacht)² : verwacht op: χ² ≈ <b>5,77</b>. De grens bij 1 vrijheidsgraad en α = 0,05 is 3,84. Er is dus samenhang.',sc:()=>beeld(klok({g:u=>VD.chiDicht(u,1),x0:0,x1:9,mx:.6,vlak:[[3.841,99,2]],merk:[[0,'0'],[3.841,'3,84']],lijn:[[5.77,'5,77']]}),'Chi-kwadraatverdeling met grens 3,84',240)},
+    {id:'fouten',t:'Twee soorten fouten',p:'Verwerp je H₀ terwijl die klopt, dan is dat een fout van de <b>eerste soort</b>. De kans daarop is hoogstens α. Houd je H₀ terwijl die niet klopt, dan is dat een fout van de <b>tweede soort</b>. Het <b>onderscheidend vermogen</b> is de kans dat je een echt verschil wél ziet.',sc:()=>beeld(KB.tabel([['','H₀ klopt','H₀ klopt niet'],['verwerp H₀','fout, soort 1','goed'],['houd H₀','goed','fout, soort 2']],{y:50,h:50,b0:104,m:14,hl:{'1,1':2,'2,2':2}}),'Tabel met de twee soorten fouten',230)},
+    {id:'kleinste',t:'Kleinste kwadraten',p:'De regressielijn maakt de som van de <b>gekwadrateerde residuen</b> zo klein mogelijk. Dat geeft a = r × (s van y) : (s van x). De lijn gaat altijd door (x̅, ȳ), dus b = ȳ − a × x̅. Het getal r² is de <b>verklaarde variantie</b>.',sc:()=>beeld(spreid(PUNTEN,{lijn:[PR.a,PR.b],px:[PR.mx,PR.my]})+TX(190,304,'de lijn gaat door (x̅, ȳ)',{m:16,k:KB.VAK}),'Regressielijn door het gemiddelde punt',315)}]},
+  {n:'Veelgemaakte fouten',s:[
+    {id:'fout-bewezen',t:'H₀ is niet bewezen',p:'Verwerp je H₀ niet, dan is H₀ nog <b>niet bewezen</b>. Je hebt alleen te weinig bewijs ertegen.',sc:()=>foutBeeld('kans 0,20 > 0,05\ndus H₀ is waar','kans 0,20 > 0,05\nte weinig bewijs tegen H₀')},
+    {id:'fout-precies',t:'Alleen precies k',p:'De overschrijdingskans is de kans op deze uitkomst <b>of nog extremer</b>. Precies 15 keer kop is niet genoeg.',sc:()=>foutBeeld('15 keer kop:\nP(X = 15)','15 keer kop:\nP(X ≥ 15)')},
+    {id:'fout-interval',t:'Interval over één persoon',p:'Een interval voor het gemiddelde zegt niets over <b>één leerling</b>. Losse leerlingen verschillen veel meer.',sc:()=>foutBeeld('95% van de leerlingen\nslaapt 472 tot 488 minuten','het gemiddelde ligt waarschijnlijk\ntussen 472 en 488 minuten')}]},
+];
+const LAB={id:'steekproef-en-toetsen',NIVEAUS:[['havo','havo'],['vwo','vwo'],['ho','hbo/wo']],uitlegNiv:{vwo:['hypothese','overschrijding','toets-gemiddelde','fout-bewezen','fout-precies'],ho:['t-toets','chi','fouten','kleinste']},titel:'Steekproef en toetsen',LEVELS,startBeeld,startCap:'Twintig steekproeven, één echte waarde',WALKS,HULP,renderVrij,
+  leerpadNoot:'Wil je iets narekenen? Dat kan bij <i>Vrij proberen</i>. Je vraag blijft dan staan. Alle gegevens zijn verzonnen.',
+  uitlegInfo:['Waarom deze statistiek?','Met een kleine groep wil je iets zeggen over een grote groep. Je rekent uit hoe zeker je daarvan bent.'],
+  doelen:['Je kunt een goede steekproef kiezen en een schatting maken.','Je kunt een 95%-betrouwbaarheidsinterval berekenen voor een deel en voor een gemiddelde.','Je kunt berekenen hoe groot een steekproef moet zijn.','Je kunt twee groepen vergelijken met phi en met de effectgrootte.','Je kunt een correlatie schatten en weet dat een verband geen oorzaak bewijst.','Je kunt voorspellen met een regressielijn en een residu berekenen.','Vwo: je kunt hypothesen opstellen en toetsen met een overschrijdingskans.','Hbo/wo: je kunt een t-toets en een chi-kwadraattoets doen en het onderscheidend vermogen berekenen.'],
+  opRij:`<table><thead><tr><th>Vraag</th><th>Berekening</th></tr></thead><tbody>
+    <tr><td>interval voor een deel</td><td>p̂ ± 2 × √(p̂(1 − p̂) : n)</td></tr><tr><td>interval voor een gemiddelde</td><td>x̅ ± 2 × S : √n</td></tr><tr><td>verschil in een kruistabel</td><td>φ = (ad − bc) : √((a+b)(c+d)(a+c)(b+d))</td></tr><tr><td>verschil van gemiddelden</td><td>E = (x̅₁ − x̅₂) : (½(S₁ + S₂))</td></tr>
+    <tr><td>eenzijdig toetsen</td><td>verwerp H₀ als kans ≤ α</td></tr><tr><td>tweezijdig toetsen</td><td>verwerp H₀ als kans ≤ ½α</td></tr><tr><td>t-toets</td><td>t = (x̅ − μ) : (s : √n)</td></tr><tr><td>chi-kwadraat</td><td>som van (gevonden − verwacht)² : verwacht</td></tr></tbody></table>
+    <p class="hand">Een verband is nog geen oorzaak. En H₀ niet verwerpen is iets anders dan H₀ bewijzen.</p>`};
+start();
+</script>
+</body>
+</html>

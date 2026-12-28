@@ -1,0 +1,777 @@
+<!DOCTYPE html>
+<html lang="nl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Rente en beleggen – sparen, lenen en opties | Oefenlab</title>
+<link rel="canonical" href="https://jtreinders.nl/wiskunde/rente-en-beleggen.html">
+<meta name="description" content="Reken met winst en verlies, enkelvoudige en samengestelde rente, afschrijving, inleg en een eenvoudig model voor opties.">
+<!-- Gebouwd uit bronnen/wiskundelab/labs/rente-en-beleggen/ met bouw.py. Pas de bron aan, niet dit bestand. -->
+<link rel="stylesheet" href="../gedeeld/oefenlab.css">
+<link rel="stylesheet" href="../gedeeld/lab.css">
+<link rel="icon" href="data:,">
+<script src="../gedeeld/onderwijsvisie.js" defer></script>
+<script src="../gedeeld/niveau.js"></script>
+<script src="../gedeeld/grafiek.js"></script>
+<script src="../gedeeld/uitleghulp.js"></script>
+<script src="uitlegbeeld.js"></script>
+<style>
+/* Alleen opmaak die bij de wiskundelabs hoort. De rest staat in gedeeld/lab.css. */
+.stage{background:var(--card,#fff)}
+.stage svg text{font-family:inherit}
+.handle{fill:var(--green);stroke:#fff;stroke-width:3;cursor:grab;touch-action:none}
+.handle:focus-visible{outline:3px solid var(--ink);outline-offset:2px}
+.velden{display:grid;gap:8px;margin:8px 0}
+.veld{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+.veld>span:first-child{flex:1 1 7em;min-width:0}
+.veld input{width:6.5em;min-height:44px;font-size:1.15rem;padding:4px 8px;border:2px solid var(--line);border-radius:10px;background:var(--paper,#fff);font-variant-numeric:tabular-nums}
+.veld input:focus{border-color:var(--green)}
+.veld .eenh{min-width:2em}
+.toetsen{margin:4px 0}
+.formule{font-size:1.35rem;font-weight:700;margin:6px 0;overflow-wrap:anywhere}
+.schuif{display:grid;grid-template-columns:2.6em minmax(0,1fr) 3.4em;gap:8px;align-items:center;margin:6px 0}
+.schuif b{font-size:1.1rem;font-style:italic}
+.schuif output{font-variant-numeric:tabular-nums;font-weight:700;text-align:right}
+.schuif input{min-height:44px}
+.telling td:last-child{font-variant-numeric:tabular-nums}
+.doelen li{margin:.25em 0}
+@media (max-width:880px){body.vraag-actief .stage{height:280px}}
+
+.vtabel{border-collapse:collapse;margin:.6em 0 0;font-variant-numeric:tabular-nums;width:100%;max-width:30em;table-layout:fixed}.vtabel th,.vtabel td{border:1px solid var(--line);padding:.25em .1em;text-align:center}.vtabel th{background:var(--wash)}
+</style>
+</head>
+<body data-vak="wiskunde">
+<div class="wrap">
+  <header class="top">
+    <div style="min-width:0"><h1 class="logo">Rente en beleggen <small>rekenen met geld en tijd</small></h1><oefenlab-visie></oefenlab-visie></div>
+    <span class="score" id="score" aria-live="polite"></span>
+    <div class="nivwrap" hidden><span id="niv-lbl">Niveau</span> <div class="seg" id="niv" role="group" aria-labelledby="niv-lbl"></div></div>
+    <nav class="tabs" role="tablist" aria-label="Werkvorm">
+      <button type="button" role="tab" data-tab="vrij" aria-selected="true">Vrij proberen</button>
+      <button type="button" role="tab" data-tab="uitleg" aria-selected="false">Uitleg</button>
+      <button type="button" role="tab" data-tab="oefen" aria-selected="false">Oefenen</button>
+    </nav>
+    <a class="leren-link" href="../leren/index.html?lab=rente-en-beleggen">Zo leer je dit</a>
+  </header>
+
+  <div class="layout">
+    <main class="left" id="left"></main>
+    <aside class="viewer-card" aria-label="Het verloop van het geld">
+      <div class="stage" id="stage"><svg id="beeld" role="img" aria-label="Het verloop van het geld" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 560 520"></svg></div>
+      <div class="caption" id="caption" aria-live="polite"></div>
+    </aside>
+  </div>
+
+  <details class="card docent uitklap">
+    <summary>Voor de docent: leerdoelen en keuzes</summary>
+<p>Dit lab past exponentiële groei toe op geld. Het is verdieping voor havo en vwo, met een uitbreiding voor hbo en wo. Het past ook bij economie. De leerdoelen staan op het tabblad Uitleg onder <i>Dit leer je</i>.</p>
+<p>Niveaus: op havo doet de leerling winst en verlies, enkelvoudige en samengestelde rente, afschrijving en rendement over meer jaren. Op vwo komen het terugrekenen van percentage en looptijd, rente per maand, contante waarde en een vaste jaarlijkse inleg erbij. Hbo en wo rekent met opties: de uitbetaling, en de prijs met een model van één of twee stappen. Welke onderdelen bij jouw klas horen, bepaal je zelf.</p>
+<p>Afspraken: bedragen op centen, percentages op één of twee decimalen. De leerling rekent door met niet-afgeronde getallen; een kleine afwijking door tussentijds afronden telt goed. Bij jaarlijkse inleg komt het geld aan het begin van het jaar binnen. Het optiemodel laat dividend, kosten en belasting weg.</p>
+<p>Alle bedragen, rentes en koersen zijn verzonnen. Het lab geeft geen advies over sparen, lenen of beleggen. Bij <i>Vrij proberen</i> kan de leerling eigen getallen invullen en een opgave narekenen. De vraag blijft staan als je van tabblad wisselt. Oefenen: een ronde heeft 6 vragen, 5 foutloos is beheerst.</p>
+  </details>
+</div>
+
+<!-- over-dit-onderdeel: gemaakt door tools/over_onderdeel.py -->
+<details class="over-onderdeel" style="max-width:68ch;margin:32px auto 16px;padding:0 16px;font-size:15px;line-height:1.5;color:#4a5568">
+<summary style="cursor:pointer;padding:12px 0">Over dit onderdeel</summary>
+<p>Financiële wiskunde, winst en verlies, enkelvoudige rente, samengestelde rente, groeifactor, effectieve rente, contante waarde, meetkundige reeks, sparen, lenen, rendement, calloptie, putoptie, binomiaal model.</p>
+<p>Wiskunde · Verdieping · havo/vwo</p>
+<p>Wat je hier leert:</p>
+<ul><li>Je kunt winst, verlies en een oude prijs berekenen.</li><li>Je kunt rekenen met enkelvoudige rente.</li><li>Je kunt rekenen met samengestelde rente.</li><li>Je kunt afschrijven met een vast bedrag en met een percentage.</li><li>Je kunt het rendement over meer jaren berekenen.</li><li>Je kunt een percentage of looptijd terugrekenen (vwo).</li><li>Je kunt rente omrekenen tussen maand en jaar (vwo).</li><li>Je kunt een contante waarde en een vaste inleg berekenen (vwo).</li><li>Je kunt winst en prijs van een optie berekenen (hbo/wo).</li></ul>
+<p>Wat je ziet:</p>
+<ul><li>Een rechte lijn voor enkelvoudige rente en een steeds steilere lijn voor rente op rente</li><li>Twee dalende lijnen voor afschrijven met een vast bedrag en met een percentage</li><li>Staven met een bedrag dat 20 procent stijgt en 20 procent daalt</li><li>Een koersboom met de waarde van een optie bij elk vakje</li><li>De winst van een calloptie en een putoptie bij elke koers</li></ul>
+<p>Verwante onderdelen:</p>
+<ul><li><a href="../wiskunde/matrices.html">Matrices en determinanten</a></li><li><a href="../wiskunde/kegelsneden.html">Kegelsneden</a></li></ul>
+</details>
+<!-- /over-dit-onderdeel -->
+<script src="../terug.js" defer></script>
+<script>
+const LAB_ID='rente-en-beleggen';
+/* ---------- motor van de wiskundelabs (bronnen/wiskundelab) ----------
+   Gedeeld door alle labs die met bouw.py worden gebouwd. Het lab zelf (labs/<id>/lab.js)
+   maakt een object LAB met: id, LEVELS, startBeeld(), startCap, leerpadNoot, WALKS,
+   doelen, opRij, uitlegInfo, renderVrij(). Zie README.md. */
+'use strict';
+/* ---------- hulpjes ---------- */
+const $=s=>document.querySelector(s);
+const esc=t=>String(t).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const lees=(k,f)=>{try{return JSON.parse(localStorage.getItem(LAB_ID+'-'+k)||'null')??f;}catch(e){return f;}};
+const bewaar=(k,v)=>{try{localStorage.setItem(LAB_ID+'-'+k,JSON.stringify(v));}catch(e){}};
+const rnd=(a,b)=>a+Math.floor(Math.random()*(b-a+1));
+const kies=a=>a[rnd(0,a.length-1)];
+const hussel=a=>{a=a.slice();for(let i=a.length-1;i>0;i--){const j=rnd(0,i);[a[i],a[j]]=[a[j],a[i]];}return a;};
+const nl=n=>{const r=Math.round(n*1000)/1000;return (Object.is(r,-0)?'0':String(r)).replace('.',',').replace('-','−');};
+const klem=(x,a,b)=>Math.max(a,Math.min(b,x));
+const r1=x=>Math.round(x*10)/10;
+const r2=x=>Math.round(x*100)/100;
+const pt=(x,y)=>`(${nl(x)}, ${nl(y)})`;
+const ggd=(a,b)=>{a=Math.abs(a);b=Math.abs(b);while(b){[a,b]=[b,a%b];}return a;};
+// Invoer lezen: 1,5 · 1.5 · 3/2 · −3/2 · ½ · "x = 4" mag allemaal.
+function getal(s){
+  s=String(s).replace(/\s/g,'').replace(/[−–]/g,'-').replace(/^[a-z]*=/i,'').replace('½','.5').replace(/^(-?)\.5$/,'$10.5').replace(/(°|%|cm|m|km)$/i,'');
+  if(s==='')return null;
+  let m=s.match(/^(-?\d+(?:[.,]\d+)?)\/(-?\d+(?:[.,]\d+)?)$/);if(m){const t=+m[1].replace(',','.'),n=+m[2].replace(',','.');return n?t/n:null;}
+  if(/^-?\d*[.,]?\d+$/.test(s))return Number(s.replace(',','.'));
+  return null;
+}
+
+/* ---------- het beeld ---------- */
+const svg=$('#beeld');
+let SCENE=null;
+function toon(sc){SCENE=sc;svg.setAttribute('viewBox',sc.vb||LAB.vb||'0 0 560 520');svg.innerHTML=sc.svg;svg.setAttribute('aria-label',sc.alt||'Beeld');}
+/* Beeld voor een veelgemaakte fout: links de fout, rechts de goede aanpak. Nooit alleen kleur: ✗ en ✓ staan erbij. */
+function foutBeeld(fout,goed){
+  const e=t=>String(t).replace(/&/g,'&amp;').replace(/</g,'&lt;'),r=(y,c,kop,tekst)=>`<rect x="30" y="${y}" width="500" height="200" rx="14" fill="#fff" stroke="${c}" stroke-width="4"/><text x="56" y="${y+44}" font-size="26" font-weight="700" fill="${c}">${kop}</text>`+
+    String(tekst).split('\n').map((t,i)=>`<text x="280" y="${y+100+i*40}" font-size="30" text-anchor="middle" fill="currentColor">${e(t)}</text>`).join('');
+  return {svg:r(40,'#b3261e','✗ Fout',fout)+r(280,'#17703f','✓ Goed',goed),vb:'0 0 560 520',alt:`Fout: ${String(fout).replace(/\n/g,'; ')}. Goed: ${String(goed).replace(/\n/g,'; ')}.`};
+}
+function caption(f,t){$('#caption').innerHTML=`<div class="f">${f}</div><div class="hand">${t}</div>`;}
+const leegBeeld=(v,titel)=>OefenGrafiek.grafiek({v,titel,leeg:'De grafiek verschijnt als je klaar bent.',alt:'Leeg assenstelsel'});
+
+/* ---------- slepen of pijltjes ----------
+   TK = {get(k)→[x,y], zet(k,x,y), stap: 1, alleenX:{k:true}, alleenY:{k:true}}
+   De scène moet omzet(sx,sy)→[x,y] hebben (OefenGrafiek doet dat al). */
+let TK=null,sleepK=null;
+function verplaats(k,x,y){
+  const s=TK.stap||1,v=SCENE&&SCENE.venster;x=Math.round(x/s)*s;y=Math.round(y/s)*s;
+  if(v){x=klem(x,Math.ceil(v.x0/s)*s,Math.floor(v.x1/s)*s);y=klem(y,Math.ceil(v.y0/s)*s,Math.floor(v.y1/s)*s);}
+  if(TK.alleenX&&TK.alleenX[k])y=TK.get(k)[1];if(TK.alleenY&&TK.alleenY[k])x=TK.get(k)[0];
+  const [ox,oy]=TK.get(k);if(Math.abs(ox-x)<1e-9&&Math.abs(oy-y)<1e-9)return;
+  TK.zet(k,x,y);
+}
+function puntIn(e){const m=svg.getScreenCTM();if(!m||!SCENE||!SCENE.omzet)return null;return SCENE.omzet((e.clientX-m.e)/m.a,(e.clientY-m.f)/m.d);}
+svg.addEventListener('pointerdown',e=>{const h=e.target.closest('.handle');if(!h||!TK)return;sleepK=h.dataset.k;svg.setPointerCapture(e.pointerId);e.preventDefault();});
+svg.addEventListener('pointermove',e=>{if(sleepK==null||!TK)return;const p=puntIn(e);if(p)verplaats(sleepK,p[0],p[1]);});
+const losLaten=()=>{sleepK=null;};svg.addEventListener('pointerup',losLaten);svg.addEventListener('pointercancel',losLaten);
+svg.addEventListener('keydown',e=>{const h=e.target.closest('.handle');if(!h||!TK)return;
+  const d={ArrowUp:[0,1],ArrowDown:[0,-1],ArrowRight:[1,0],ArrowLeft:[-1,0]}[e.key];if(!d)return;e.preventDefault();
+  const k=h.dataset.k,[x,y]=TK.get(k),s=TK.stap||1;verplaats(k,x+d[0]*s,y+d[1]*s);svg.querySelector(`.handle[data-k="${k}"]`)?.focus();});
+
+/* ---------- tabbladen ---------- */
+let TAB=(new URLSearchParams(location.search).get('tab')||'').replace('oefenen','oefen');
+if(!['oefen','vrij','uitleg'].includes(TAB))TAB='vrij';
+const tabs=[...document.querySelectorAll('nav.tabs button')];
+function zetTab(t){TAB=t;stopSpeel();TK=null;tabs.forEach(x=>x.setAttribute('aria-selected',String(x.dataset.tab===t)));render();}
+tabs.forEach((b,i)=>{b.onclick=()=>zetTab(b.dataset.tab);
+  b.onkeydown=e=>{if(e.key==='ArrowRight'||e.key==='ArrowLeft'){const n=tabs[(i+(e.key==='ArrowRight'?1:tabs.length-1))%tabs.length];n.focus();n.click();}};});
+function render(){document.body.classList.toggle('vraag-actief',TAB==='oefen'&&!!Q);$('#score').hidden=!(TAB==='oefen'&&Q);
+  ({oefen:renderOefen,vrij:()=>{TK=null;LAB.renderVrij();},uitleg:renderUitleg})[TAB]();}
+
+/* ---------- Oefenen ----------
+   Een vraag: {tag, ask, big, cap:[kop,zin], scene(fase), steps:[...], res}
+   Een stap:  {t, hint, tussen, type:'getal'|'keuze'|'teken', ...}
+     getal: velden:[{l,a,tol}], diag:[[waarde,melding,tol]], diagFn(w)→melding, paar, tip, uit
+     keuze: opts:[{t,ok,f}]
+     teken: tk:{start:[x,y],doel:[x,y]}, beeld([x,y])→scène met handle, fout([x,y])→melding, uit */
+const SUPPORT=['full','medium','none'],SUP_LABEL={full:'Met hulp',medium:'Minder hulp',none:'Zelfstandig'};
+let PROG,R=null,Q=null,NIV=null;
+/* Niveaus (optioneel, LABSTIJL.md §4a): LAB.NIVEAUS=[[sleutel,knoptekst],…] van laag naar hoog, en per onderdeel niv:[sleutels].
+   Een onderdeel zonder niv hoort bij elk niveau. LAB.uitlegNiv={sleutel:[stap-ID's]}: deze uitlegstappen beginnen pas op dat niveau.
+   De knoppen staan in de kop. Niveaus met precies dezelfde stof worden vanzelf één knop. De regel "Extra op …" komt uit de titels in het leerpad. */
+let NIVS=null;
+const opNiv=(x,n)=>!NIVS||!x.niv||[n,...(NIVS.find(y=>y.id===n)?.ook||[])].some(k=>x.niv.includes(k));
+const zichtbaar=(n=NIV)=>LAB.LEVELS.filter(l=>opNiv(l,n));
+const stapOp=(s,n)=>{if(!NIVS||!LAB.uitlegNiv)return true;const v=Object.keys(LAB.uitlegNiv).find(k=>LAB.uitlegNiv[k].includes(s.id));
+  return !v||NIVS.findIndex(x=>x.id===n)>=NIVS.findIndex(x=>x.id===v||x.ook.includes(v));};
+const walks=()=>LAB.WALKS.map(w=>({...w,s:w.s.filter(s=>stapOp(s,NIV))})).filter(w=>w.s.length);
+const nivLabel=heeft=>NIVS?Niveau.label(NIVS,NIV,heeft):'';
+function maakNiveaus(){
+  if(!LAB.NIVEAUS)return;
+  const stof=n=>LAB.LEVELS.filter(l=>!l.niv||l.niv.includes(n)).map(l=>l.id).join();
+  NIVS=[];LAB.NIVEAUS.forEach(([id,naam])=>{const v=NIVS.at(-1);if(v&&stof(v.id)===stof(id)&&!LAB.uitlegNiv?.[id]){v.ook.push(id);v.naam+='/'+naam;}else NIVS.push({id,naam,ook:[]});});
+  const laag=zichtbaar(NIVS[0].id).map(l=>l.title),klein=t=>/^[A-ZÀ-Ý][a-zà-ÿ]/.test(t)&&!/^Newton/.test(t)?t[0].toLowerCase()+t.slice(1):t;
+  NIVS.slice(1).forEach(n=>{n.extra=zichtbaar(n.id).map(l=>l.title).filter(t=>!laag.includes(t)).map(t=>klein(t.replace(/ \(plus\)$/,''))).join(', ')||undefined;});
+  NIV=Niveau.start(NIVS,lees('niveau'));
+  $('.nivwrap').hidden=NIVS.length<2;
+  $('#niv').innerHTML=NIVS.map(n=>`<button type="button" data-niv="${n.id}">${esc(n.naam)}</button>`).join('');
+  document.querySelectorAll('#niv button').forEach(b=>b.onclick=()=>{zetNiveau(b.dataset.niv);Niveau.bewaar(NIVS,NIV);stopSpeel();R=null;Q=null;WI=0;W=0;render();});
+  zetNiveau(NIV);
+}
+function zetNiveau(n){NIV=n;bewaar('niveau',n);document.querySelectorAll('#niv button').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.niv===n)));if(NIVS.length>1)Niveau.regel(NIVS,n);}
+const RL=()=>LAB.ROUND_LEN||6,MS=()=>LAB.MASTER||5;
+function renderOefen(){
+  TK=null;
+  if(R&&R.klaar)return renderResultaat();
+  if(Q)return renderVraag();
+  const L=zichtbaar(),laag=new Set(NIVS?zichtbaar(NIVS[0].id).map(l=>l.title):[]),next=L.find(l=>!PROG[l.id]?.mastered)||L.at(-1);
+  toon(LAB.startBeeld());caption(LAB.startCap||LAB.titel,'Kies een onderdeel in het leerpad.');
+  $('#left').innerHTML=`<section class="card"><h2>Leerpad</h2>
+    <p class="hand">Werk van boven naar beneden. Je begint met veel hulp. Gaat het goed, dan wordt de hulp minder. Maak je een fout, dan krijg je weer meer hulp.</p>
+    <ol class="path">${L.map(l=>{const p=PROG[l.id]||{};return `<li class="${p.mastered?'mastered':''} ${l===next?'next':''}">
+      <span class="lvnum">${p.mastered?'✓':L.indexOf(l)+1}</span>
+      <div class="lvtxt"><strong>${esc(l.title)}${laag.has(l.title)?'':nivLabel(n=>opNiv(l,n))}</strong><span class="small">${esc(l.desc)}</span><span class="ex">${esc(l.ex)}</span></div>
+      <div class="lvact"><button type="button" class="btn sec" data-start="${l.id}" aria-label="Start ${esc(l.title)}">Start</button><span class="small">${p.mastered?'beheerst':p.best?`beste: ${p.best} van ${RL()}`:'nog niet gedaan'}</span></div></li>`;}).join('')}</ol>
+    <p class="small">${LAB.leerpadNoot||''} Je voortgang blijft bewaard in deze browser.</p></section>`;
+  $('#left').querySelectorAll('[data-start]').forEach(b=>b.onclick=()=>{R={level:+b.dataset.start,i:0,goed:0,fout:0,hints:0,support:'full',streak:0,res:[]};nieuweVraag();});
+}
+function nieuweVraag(){
+  const L=LAB.LEVELS.find(l=>l.id===R.level),v=L.maak();
+  v.steps.forEach((s,i)=>s.idx=i);
+  Q={...v,steps:R.support==='none'?v.steps.filter(s=>!s.tussen):v.steps,stap:0,fout:false,inv:{},fbs:{},klaar:false,melding:'',tk:null};
+  render();
+}
+// Optionele tabel bij een vraag: {rijen:[[kop, cel, cel…], …]}; lege cel = null (toont '…').
+function vraagTabel(t){return `<table class="vtabel">${t.rijen.map(r=>`<tr><th scope="row">${esc(r[0])}</th>${r.slice(1).map(c=>`<td>${c==null?'…':esc(typeof c==='number'?nl(c):c)}</td>`).join('')}</tr>`).join('')}</table>`;}
+const fase=()=>Q.stap===0?0:Q.steps[Q.stap-1].idx+1;
+function supportDots(){const i=SUPPORT.indexOf(R.support);return `<span class="sup" title="Hoeveel hulp je krijgt">${[0,1,2].map(k=>`<i class="${k<=2-i?'on':''}"></i>`).join('')} ${SUP_LABEL[R.support]}</span>`;}
+function hint(tekst){
+  if(R.support==='none')return '';
+  if(R.support==='medium')return `<div><button class="link hintbtn" type="button" data-hint>Hint</button><p class="hand" hidden>${tekst}</p></div>`;
+  return `<p class="hand">${tekst}</p>`;
+}
+function stapHTML(s,i){
+  const done=i<Q.stap,fb=Q.fbs[i]||{c:'fb',h:''};
+  let h=`<section class="card step ${done?'done':''}"><h3><span class="num">${i+1}</span>${esc(s.t)}</h3>${done?'':hint(esc(s.hint))}`;
+  if(s.type==='keuze')h+=`<div class="choices">${s.opts.map((o,k)=>`<button type="button" class="choice ${done&&o.ok?'ok':''}" data-stap="${i}" data-k="${k}" ${done?'disabled':''}>${esc(o.t)}</button>`).join('')}</div>`;
+  else if(s.type==='teken')h+=`<div class="actions"><button type="button" class="btn" data-tc="${i}" ${done?'disabled':''}>Controleer</button><button type="button" class="btn sec" data-tv="${i}" ${done?'disabled':''}>Doe voor</button></div>`;
+  else h+=`<form data-f="${i}" novalidate><div class="velden">${s.velden.map((v,k)=>`<label class="veld"><span>${esc(v.l)}</span><input id="in${i}_${k}" ${v.tekst?'':'inputmode="decimal"'} autocomplete="off" spellcheck="false" value="${esc(Q.inv[i]?.[k]??'')}" ${done?'disabled':''}>${v.e?`<span class="eenh">${esc(v.e)}</span>`:''}</label>`).join('')}</div>
+      ${s.knoppen&&!done?`<div class="actions toetsen">${s.knoppen.map(t=>`<button type="button" class="chipbtn" data-ins="${esc(t)}" data-stapk="${i}">${esc(t)}</button>`).join('')}</div>`:''}
+      <div class="actions"><button class="btn" ${done?'disabled':''}>Controleer</button><button type="button" class="btn sec" data-voor="${i}" ${done?'disabled':''}>Doe voor</button></div></form>`;
+  h+=`<div class="${fb.c}" id="fb${i}" aria-live="polite">${fb.h}</div>`;
+  if(Q.klaar&&i===Q.steps.length-1)h+=`<div id="nextwrap">${Q.melding}<div class="actions" style="margin-top:10px"><button class="btn" id="verder">${R.i===RL()-1?'Bekijk je resultaat':'Volgende vraag →'}</button></div></div>`;
+  return h+'</section>';
+}
+// Een veld met eigen controle (v.check) leest de tekst zelf; anders verwachten we een getal.
+const pastVeld=(v,inv,w)=>v.check?v.check(inv):(w!=null&&Math.abs(w-v.a)<=(v.tol??0.005));
+function beeldVraag(){
+  const s=Q.steps[Q.stap];
+  if(s&&s.type==='teken'&&!Q.klaar){if(!Q.tk)Q.tk=s.tk.start.slice();TK={get:()=>Q.tk,zet:(k,x,y)=>{Q.tk=[x,y];toon(s.beeld(Q.tk));},stap:s.tk.stap||1};toon(s.beeld(Q.tk));}
+  else{TK=null;toon(Q.scene(fase()));}
+}
+let laatsteVeld=null;
+function renderVraag(focus){
+  const L=LAB.LEVELS.find(l=>l.id===R.level);
+  $('#left').innerHTML=`<div class="qhead"><span>${(zichtbaar().indexOf(L)+1)||LAB.LEVELS.indexOf(L)+1}. ${esc(L.title)} · vraag ${R.i+1} van ${RL()}</span><span class="tag">${esc(Q.tag)}</span>${supportDots()}<span class="grow"></span><button type="button" class="link" id="stop">Stoppen</button></div>
+    <div class="prompt"><div class="ask">${esc(Q.ask)}</div><div class="big">${esc(Q.big)}</div>${Q.tabel?vraagTabel(Q.tabel):''}</div>${Q.steps.map((s,i)=>i<=Q.stap?stapHTML(s,i):'').join('')}`;
+  beeldVraag();caption(esc(Q.cap[0]),esc(Q.cap[1]));
+  $('#score').textContent=R.i||Q.klaar?`${R.goed} van ${R.i+(Q.klaar?1:0)} foutloos`:'';
+  $('#stop').onclick=()=>{R=null;Q=null;TK=null;render();};
+  $('#left').querySelectorAll('[data-hint]').forEach(b=>b.onclick=()=>{b.nextElementSibling.hidden=false;b.remove();R.hints++;});
+  $('#left').querySelectorAll('input').forEach(el=>el.addEventListener('focus',()=>laatsteVeld=el));
+  $('#left').querySelectorAll('[data-ins]').forEach(b=>b.onclick=()=>{const i=b.dataset.stapk,el=(laatsteVeld&&laatsteVeld.id.startsWith('in'+i+'_'))?laatsteVeld:$(`#in${i}_0`);
+    const p=el.selectionStart??el.value.length;el.value=el.value.slice(0,p)+b.dataset.ins+el.value.slice(el.selectionEnd??p);el.focus();el.setSelectionRange(p+b.dataset.ins.length,p+b.dataset.ins.length);});
+  $('#left').querySelectorAll('.choice').forEach(b=>b.onclick=()=>{
+    const i=+b.dataset.stap,o=Q.steps[i].opts[+b.dataset.k];
+    if(o.ok){Q.fbs[i]={c:'fb good',h:`<b>Goed!</b> ${esc(Q.steps[i].uit||o.t)}`};verder(i);}
+    else{b.classList.add('no');b.disabled=true;Q.fout=true;const fb=$('#fb'+i);fb.className='fb bad';fb.innerHTML=`<b>Niet goed.</b> ${esc(o.f||'')} Kies opnieuw.`;}
+  });
+  $('#left').querySelectorAll('form[data-f]').forEach(f=>f.addEventListener('submit',e=>{e.preventDefault();
+    const i=+f.dataset.f,s=Q.steps[i],fb=$('#fb'+i),inv=s.velden.map((_,k)=>$(`#in${i}_${k}`).value),w=inv.map(getal);
+    Q.inv[i]=inv;
+    if(s.velden.some((v,k)=>v.check?!inv[k].trim():w[k]==null)){fb.className='fb hint';fb.textContent=s.velden.some(v=>v.check)?'Vul overal iets in.':(s.velden.length>1?'Vul overal een getal in.':'Vul een getal in.');return;}
+    let mis;
+    if(s.paar){const a=s.velden.map(v=>v.a).sort((x,y)=>x-y),b=w.slice().sort((x,y)=>x-y);mis=a.every((x,k)=>Math.abs(b[k]-x)<=(s.velden[k].tol??0.005))?-1:0;}
+    else mis=s.velden.findIndex((v,k)=>!pastVeld(v,inv[k],w[k]));
+    if(mis<0){Q.fbs[i]={c:'fb good',h:`<b>Goed!</b> ${esc(s.uit)}`};verder(i);return;}
+    Q.fout=true;
+    const d=(s.diagFn&&s.diagFn(w,inv))||(s.velden.length===1&&w[0]!=null&&((s.diag||[]).find(x=>Math.abs(w[0]-x[0])<=(x[2]??0.005))||[])[1]);
+    fb.className='fb bad';fb.innerHTML=`<b>Niet goed.</b> ${esc(d||((s.velden.length>1&&!s.paar?`Kijk nog eens naar: ${s.velden[mis].l}. `:'')+(s.tip||s.hint||'')))} Probeer het nog eens.`;
+    $(`#in${i}_${mis}`).focus();
+  }));
+  $('#left').querySelectorAll('[data-voor]').forEach(b=>b.onclick=()=>{const i=+b.dataset.voor,s=Q.steps[i];
+    Q.fout=true;Q.inv[i]=s.velden.map(v=>v.toon??nl(v.a));Q.fbs[i]={c:'fb info',h:`<b>Zo doe je het.</b> ${esc(s.uit)}`};verder(i);});
+  $('#left').querySelectorAll('[data-tc]').forEach(b=>b.onclick=()=>{const i=+b.dataset.tc,s=Q.steps[i],fb=$('#fb'+i);
+    if(Math.abs(Q.tk[0]-s.tk.doel[0])<1e-9&&Math.abs(Q.tk[1]-s.tk.doel[1])<1e-9){Q.fbs[i]={c:'fb good',h:`<b>Goed!</b> ${esc(s.uit)}`};verder(i);return;}
+    Q.fout=true;fb.className='fb bad';fb.innerHTML=`<b>Niet goed.</b> ${esc(s.fout(Q.tk))} Probeer het nog eens.`;});
+  $('#left').querySelectorAll('[data-tv]').forEach(b=>b.onclick=()=>{const i=+b.dataset.tv,s=Q.steps[i];
+    Q.fout=true;Q.tk=s.tk.doel.slice();Q.fbs[i]={c:'fb info',h:`<b>Zo doe je het.</b> ${esc(s.uit)}`};verder(i);});
+  if($('#verder')){$('#verder').onclick=()=>{R.i++;if(R.i>=RL()){R.klaar=true;Q=null;TK=null;bewaarRonde();render();}else nieuweVraag();};}
+  if(focus){const el=Q.klaar?$('#verder'):$('#left').querySelector('section.step:not(.done) input, section.step:not(.done) .choice, section.step:not(.done) [data-tc]');el?.focus();}
+}
+function verder(i){
+  Q.stap=i+1;
+  if(Q.stap>=Q.steps.length){Q.klaar=true;const schoon=!Q.fout;R.res.push({ok:schoon,t:Q.res});schoon?R.goed++:R.fout++;Q.melding=adapt(schoon);}
+  renderVraag(true);
+}
+function adapt(schoon){
+  const i=SUPPORT.indexOf(R.support);
+  if(schoon){R.streak++;const nodig=R.support==='full'?2:3;if(i<2&&R.streak>=nodig){R.support=SUPPORT[i+1];R.streak=0;return `<div class="fb good">Goed bezig! Bij de volgende vraag krijg je minder hulp: <b>${SUP_LABEL[R.support]}</b>.</div>`;}}
+  else{R.streak=0;if(i>0){R.support=SUPPORT[i-1];return `<div class="fb info">Bij de volgende vraag krijg je weer meer hulp: <b>${SUP_LABEL[R.support]}</b>.</div>`;}}
+  return '';
+}
+function bewaarRonde(){const p=PROG[R.level]||{};p.best=Math.max(p.best||0,R.goed);if(R.goed>=MS())p.mastered=true;PROG[R.level]=p;bewaar('voortgang',PROG);}
+function renderResultaat(){
+  $('#score').textContent='';
+  toon(LAB.startBeeld());caption('Klaar met deze ronde','Bekijk links je resultaat.');
+  $('#left').innerHTML=`<section class="card"><h2>Resultaat</h2>
+    <div class="sumgrid"><div><b>${R.goed}</b>goed</div><div><b>${R.fout}</b>met een fout</div><div><b>${R.hints}</b>hints</div></div>
+    ${R.goed>=MS()?`<div class="fb good"><b>Onderdeel beheerst.</b> Ga verder met het volgende onderdeel.</div>`:`<div class="fb bad"><b>Nog niet gehaald:</b> je hebt ${MS()} van de ${RL()} vragen foutloos nodig. Oefen dit onderdeel nog een keer.</div>`}
+    <ul class="reslist">${R.res.map(r=>`<li><span class="mk ${r.ok?'ok':'no'}">${r.ok?'✓':'✗'}</span>${esc(r.t)}</li>`).join('')}</ul>
+    <div class="actions"><button class="btn" id="terug">Naar het leerpad</button></div></section>`;
+  $('#terug').onclick=()=>{R=null;render();};
+}
+
+/* ---------- Vrij proberen: hulpjes voor het lab ---------- */
+function schuif(k,naam,min,max,stap,w){return `<label class="schuif"><b>${naam}</b><input type="range" id="s_${k}" min="${min}" max="${max}" step="${stap}" value="${w}" aria-label="${esc(naam)}"><output id="o_${k}">${nl(w)}</output></label>`;}
+function vrijKop(info,zin){return `<div class="kop"><h2>Vrij proberen</h2><details class="info"><summary aria-label="Hoe werkt het?"><span aria-hidden="true">?</span></summary><div>${info}</div></details></div>
+    <p>Hier zijn geen opgaven en geen score. ${zin}</p>`;}
+
+/* ---------- Uitleg: stap voor stap ---------- */
+let WI=0,W=0,speel=null;
+function stopSpeel(){if(speel){clearTimeout(speel);speel=null;}}
+/* Hulpknoppen onder een stap (gedeeld/uitleghulp.js): alleen in labs met LAB.HULP en een `id` per stap. */
+const HULP_AAN=()=>!!(LAB.HULP&&window.UitlegHulp);
+function gaNaarStap(id){const w=LAB.WALKS.flatMap(x=>x.s).find(y=>y.id===id);if(w&&!stapOp(w,NIV))zetNiveau(NIVS.find(n=>stapOp(w,n.id)).id);
+  walks().forEach((x,i)=>x.s.forEach((y,j)=>{if(y.id===id){stopSpeel();WI=i;W=j;renderUitleg();}}));}
+function renderUitleg(){
+  TK=null;
+  const WALKS=walks(),wk=WALKS[WI],w=wk.s[W];
+  toon(w.sc());caption(`${wk.n}: ${w.t}`,'Het beeld loopt mee met de stappen.');
+  $('#left').innerHTML=`<section class="card walk"><h2>Stap voor stap</h2>
+    <div class="wex" role="group" aria-label="Kies een onderwerp">${WALKS.map((x,i)=>`<button type="button" class="chipbtn" data-wi="${i}" aria-pressed="${i===WI}">${x.n}</button>`).join('')}</div>
+    <div class="wprog">Stap ${W+1} van ${wk.s.length}<span class="wdots">${wk.s.map((_,i)=>`<button type="button" aria-label="Stap ${i+1}" class="${i<W?'done':''} ${i===W?'on':''}" data-w="${i}"></button>`).join('')}</span></div>
+    <div class="wstep" aria-live="polite"><h3>${W+1}. ${w.t}${nivLabel(n=>stapOp(w,n))}</h3><p>${w.p}</p></div>
+    ${HULP_AAN()?UitlegHulp.html(w.id,LAB.HULP,{titel:w.t,laatste:WI===WALKS.length-1&&W===wk.s.length-1}):''}
+    <div class="actions"><button type="button" class="btn sec" id="wvor" ${W===0?'disabled':''}>← Vorige</button><button type="button" class="btn" id="wvol" ${W===wk.s.length-1?'disabled':''}>Volgende →</button><button type="button" class="btn sec" id="wspeel">${speel?'Pauzeren':'▶ Speel alles af'}</button></div></section>
+    <section class="card uitleg"><div class="kop"><h2>Dit leer je</h2>
+      <details class="info"><summary aria-label="${esc(LAB.uitlegInfo[0])}"><span aria-hidden="true">?</span></summary><div><p>${LAB.uitlegInfo[1]}</p></div></details></div>
+      <ul class="doelen">${LAB.doelen.map(d=>`<li>${d}</li>`).join('')}</ul></section>
+    <section class="card uitleg"><h2>Op een rij</h2>${LAB.opRij}</section>`;
+  const ga=i=>{stopSpeel();W=i;renderUitleg();};
+  $('#wvor').onclick=()=>ga(W-1);$('#wvol').onclick=()=>ga(W+1);
+  $('#left').querySelectorAll('[data-w]').forEach(b=>b.onclick=()=>ga(+b.dataset.w));
+  $('#left').querySelectorAll('[data-wi]').forEach(b=>b.onclick=()=>{stopSpeel();WI=+b.dataset.wi;W=0;renderUitleg();});
+  $('#wspeel').onclick=()=>{
+    if(speel){stopSpeel();renderUitleg();$('#wspeel').focus();return;}
+    if(W===wk.s.length-1)W=0;
+    const door=()=>{speel=setTimeout(()=>{if(W<walks()[WI].s.length-1){W++;door();renderUitleg();}else{speel=null;renderUitleg();}},5000);};
+    door();renderUitleg();$('#wspeel').focus();};
+  if(HULP_AAN())UitlegHulp.koppel({gaNaar:gaNaarStap});
+}
+document.addEventListener('keydown',e=>{if(TAB!=='uitleg'||e.target.closest('input,select,textarea,nav.tabs'))return;
+  if(e.key==='ArrowRight'&&W<walks()[WI].s.length-1){$('#wvol').click();$('#wvol').focus();}
+  if(e.key==='ArrowLeft'&&W>0){$('#wvor').click();$('#wvor').focus();}});
+
+function start(){PROG=lees('voortgang',{});
+  maakNiveaus();
+  const hervat=HULP_AAN()?UitlegHulp.hervat():null;
+  zetTab(hervat?'uitleg':TAB);if(hervat)gaNaarStap(hervat);}
+/* ---------- Rente en beleggen ---------- */
+/* Gedeeld door de labs over kans en statistiek: rekenkern en tekenhulp. Tekent met uitlegbeeld.js (WisBeeld) op een vel van 360 breed,
+   zodat het grote beeld en de animaties onder de hulpknoppen er hetzelfde uitzien. Zet in meta.json "scripts": ["uitlegbeeld.js"]. */
+const KB=(()=>{
+  const {T,L,V,R,C,lijnpad,boog,rij,INKT,BRUIN,VAK}=globalThis.WisBeeld,GRIJS='#8a94a6',ROOD='#c2410c';
+  /* ---------- rekenen ---------- */
+  const fac=n=>{let u=1;for(let i=2;i<=n;i++)u*=i;return u;};
+  const nPr=(n,k)=>{let u=1;for(let i=0;i<k;i++)u*=n-i;return u;};
+  const nCr=(n,k)=>{if(k<0||k>n)return 0;let u=1;for(let i=1;i<=k;i++)u=u*(n-k+i)/i;return Math.round(u);};
+  const kd=(x,d=3)=>(Math.abs(x)<.5*10**-d?0:x).toFixed(d).replace('.',',').replace('-','−');
+  const rond=(x,d=3)=>Math.round((x+Number.EPSILON)*10**d)/10**d;
+  const SUPS='⁰¹²³⁴⁵⁶⁷⁸⁹',SUBS='₀₁₂₃₄₅₆₇₈₉',sup=n=>String(n).replace('-','⁻').replace(/\d/g,d=>SUPS[d]),sub=n=>String(n).replace(/\d/g,d=>SUBS[d]);
+  /* Een invoerveld voor een kans: afgerond op d decimalen; een breuk of een nauwkeuriger antwoord mag ook. */
+  const kans=(l,a,d=3)=>({l,a,tol:.5001*10**-d+1e-9,toon:kd(a,d)});
+  /* Veelgemaakte fout bij kansen: een percentage of een getal buiten 0 tot 1. */
+  const kansDiag=(a,extra)=>w=>{const x=w[0];if(x==null)return null;if(Math.abs(x-100*a)<.06)return 'Geef de kans als getal tussen 0 en 1, niet als percentage.';if(x>1)return 'Een kans is nooit groter dan 1.';if(x<0)return 'Een kans is nooit negatief.';return (extra||[]).reduce((u,[g,t])=>u||(Math.abs(x-g)<.0011?t:null),null);};
+  /* ---------- tekenen ---------- */
+  const beeld=(svg,alt,h=300)=>({svg,alt,vb:`0 0 360 ${h}`});
+  const tekst=(regels,y=120,o={})=>[].concat(regels).map((t,i)=>T(180,y+i*30,t,{m:20,...o})).join('');
+  /* Vakjes met het aantal keuzes: 5 × 4 × 3. toon = hoeveel er al ingevuld zijn. */
+  function vakjes(a,{y=60,toon=a.length,onder,k=1,m=22}={}){const n=a.length,b=Math.min(54,300/n-14),st=b+16,x0=180-(n*st-16)/2;
+    return a.map((g,i)=>R(x0+i*st,y,b,50,{k:i<toon?k:0})+T(x0+i*st+b/2,y+33,i<toon?g:'?',{m:String(g).length>2?16:m})+(i<n-1?T(x0+i*st+b+8,y+32,'×',{m:18}):'')+(onder?T(x0+i*st+b/2,y+70,onder[i]??'',{m:14,k:BRUIN}):'')).join('');}
+  /* Gekleurde ballen met een letter. lijst: [[letter, kleur], …] */
+  const bal=(x,y,t,k,r=13,o)=>C(x,y,r,{k,o})+T(x,y+5,t,{m:14,o});
+  function vaas(groepen,{x=70,y=40,b=220,per=8,r=11}={}){const l=groepen.flatMap(([n,k,t])=>Array.from({length:n},()=>[t,k])),rijen=Math.ceil(l.length/per),h=rijen*(2*r+6)+26;
+    return `<path d="M${x} ${y}v${h-14}q0 14 14 14h${b-28}q14 0 14 -14v${-(h-14)}" fill="#f7f9fd" stroke="${INKT}" stroke-width="3"/>`+l.map(([t,k],i)=>{const c=i%per,q=Math.floor(i/per);return bal(x+b/2+(c-(Math.min(per,l.length-q*per)-1)/2)*Math.min(2*r+4,(b-2*r-12)/(per-1)),y+h-10-r-q*(2*r+6),t,k,r);}).join('');}
+  /* Rooster met kortste routes van linksonder naar rechtsboven. getal(i,j) geeft tekst of null; route is een tekst als 'RROOR'. */
+  function rooster(b,h,{getal=()=>null,route='',u=Math.min(52,280/b,190/h),y=34,hl=()=>null}={}){const x0=180-b*u/2,Y=j=>y+(h-j)*u,X=i=>x0+i*u;let i=0,j=0;const p=[[X(0),Y(0)]];for(const s of route){s==='R'?i++:j++;p.push([X(i),Y(j)]);}
+    return rij(b+1,q=>L(X(q),Y(0),X(q),Y(h),{k:GRIJS,d:1.5}))+rij(h+1,q=>L(X(0),Y(q),X(b),Y(q),{k:GRIJS,d:1.5}))+(route?lijnpad(p,{k:ROOD,d:5}):'')
+      +rij(b+1,q=>rij(h+1,w=>{const t=getal(q,w),k=hl(q,w);return t==null?'':C(X(q),Y(w),u<40?13:15,{k:k||'licht',d:1.5})+T(X(q),Y(w)+5,t,{m:String(t).length>2?14:15});}))+(getal(0,0)==null?C(X(0),Y(0),6,{k:VAK}):'')+(getal(b,h)==null?C(X(b),Y(h),6,{k:ROOD}):'')+T(X(0)-6,Y(0)+28,'start',{m:14})+T(X(b)+4,Y(h)-19,'eind',{m:14});}
+  /* Driehoek van Pascal tot en met rij n. toon(r,k) → getal of null, hl(r,k) → kleur. */
+  function pascal(n,{toon=(r,k)=>nCr(r,k),hl=()=>null,y=24,dy=32,dx=42,rand=true}={}){const X=(r,k)=>180+(k-r/2)*dx+(rand?10:0);
+    return rij(n+1,r=>(rand?T(16,y+r*dy+5,r,{m:14,k:BRUIN}):'')+rij(r+1,k=>{const t=toon(r,k),c=hl(r,k);return (c?C(X(r,k),y+r*dy,15,{k:c}):'')+(t==null?'':T(X(r,k),y+r*dy+5,t,{m:15}));}));}
+  /* Tabel op het vel. rijen: arrays met tekst; hl: {'r,k': kleur}. De eerste rij en kolom zijn koppen. */
+  function tabel(rijen,{y=30,h=40,hl={},b0=100,m=16}={}){const n=rijen[0].length,b=(344-b0)/(n-1),X=k=>8+(k?b0+(k-1)*b:0),B=k=>k?b:b0;
+    return rijen.map((r,i)=>r.map((c,k)=>R(X(k),y+i*h,B(k),h,{k:hl[i+','+k]??(i&&k?0:'licht'),d:1.2})+(c==null?'':T(X(k)+B(k)/2,y+i*h+h/2+6,c,{m:i&&k?m:14}))).join('')).join('');}
+  /* Venndiagram. t: teksten voor de vier gebieden; hl: 'A','B','en','of','A-','B-','niet' */
+  function venn({a,ab,b,buiten,A='A',B='B',hl='',y=0,kl=2}){const cy=138+y,h=63.7,lens=`M180 ${cy-h}A78 78 0 0 1 180 ${cy+h}A78 78 0 0 1 180 ${cy-h}`,links=`M180 ${cy-h}A78 78 0 1 0 180 ${cy+h}A78 78 0 0 1 180 ${cy-h}`,rechts=`M180 ${cy-h}A78 78 0 1 1 180 ${cy+h}A78 78 0 0 0 180 ${cy-h}`;
+    const F=(d,aan)=>`<path d="${d}" fill="${aan?globalThis.WisBeeld.KLEUR[kl]:'#fff'}" stroke="${INKT}" stroke-width="2"/>`,heeft=(...x)=>x.includes(hl);
+    return R(14,30+y,332,212,{k:heeft('niet')?kl:'#f7f9fd'})+F(links,heeft('A','of','A-'))+F(rechts,heeft('B','of','B-'))+F(lens,heeft('A','B','of','en'))
+      +T(76,50+y,A,{m:15,k:VAK})+T(284,50+y,B,{m:15,k:BRUIN})+T(108,cy+7,a??'?',{m:20})+T(180,cy+7,ab??'?',{m:20})+T(252,cy+7,b??'?',{m:20})+T(326,232+y,buiten??'?',{m:18,a:'end'});}
+  /* Kansboom met twee lagen. t1: [[naam, bij de tak]], t2: per tak [[naam, bij de tak, uitkomst achteraan]] */
+  function boom(wortel,t1,t2,{hl=[],y=20,h=250}={}){const n=t2.reduce((s,x)=>s+x.length,0),st=h/n,xa=26,xb=138,xc=252;let i=0,uit='';const y0=y+h/2;
+    t1.forEach(([naam,p],q)=>{const e=t2[q].length,ym=y+(i+e/2)*st,aan=hl.some(z=>z[0]===q);uit+=L(xa+28,y0,xb-28,ym,{k:aan?ROOD:GRIJS,d:aan?4:2})+T((xa+xb)/2+2,(y0+ym)/2+(ym<y0?-10:18),p??'?',{m:15,k:BRUIN});
+      t2[q].forEach(([nm,p2,u],w)=>{const yk=y+(i+.5)*st,a=hl.some(z=>z[0]===q&&(z[1]===undefined||z[1]===w));uit+=L(xb+28,ym,xc-22,yk,{k:a?ROOD:GRIJS,d:a?4:2})+T((xb+xc)/2+2,(ym+yk)/2+(yk<ym?-7:17),p2??'?',{m:14,k:BRUIN})+R(xc-24,yk-14,48,28,{k:a?2:0,d:1.5})+T(xc,yk+5,nm,{m:14})+(u!=null?T(xc+30,yk+6,u,{m:15,a:'start',k:a?ROOD:INKT}):'');i++;});
+      uit+=R(xb-29,ym-14,58,28,{k:aan?2:'licht',d:1.5})+T(xb,ym+5,naam,{m:14});});
+    return uit+R(2,y0-15,52,30,{k:'licht',d:1.5})+T(28,y0+5,wortel,{m:14});}
+  return {T,L,V,R,C,lijnpad,boog,rij,INKT,BRUIN,VAK,GRIJS,ROOD,fac,nPr,nCr,kd,rond,sup,sub,kans,kansDiag,beeld,tekst,vakjes,bal,vaas,rooster,pascal,tabel,venn,boom};
+})();
+/* Rente en beleggen — hulpteksten bij de uitlegstappen, met animaties (regels in LABSTIJL.md §7a).
+   Sleutel = de vaste stap-ID uit WALKS in lab.js. Tekenhulp: site/wiskunde/uitlegbeeld.js. */
+const GELDANIM=(()=>{
+  const {zet,T,L,R,C,V,lijnpad,pijl,mens,rij,klem,VAK,BRUIN}=globalThis.WisBeeld,ROOD='#c2410c',uit={};
+  /* Een getal dat pas in een latere scène genoemd wordt, begint op 0. */
+  const maak=o=>{const n={};o.scenes.forEach(([,g])=>Object.keys(g).forEach(k=>{n[k]??=0;}));o.scenes[0][1]={...n,...o.scenes[0][1]};return globalThis.WisBeeld.maak(o);};
+  const tus=(a,b,u)=>a+(b-a)*u,kg=(v,d=0)=>v.toFixed(d).replace('.',',').replace('-','−'),munt=(x,y,k=2,o=1,r=9)=>C(x,y,r,{k,o,d:1.4})+T(x,y+5,'€',{m:14,o});
+
+  /* Zelfde winst, ander begin. */
+  zet('rb-deel',maak({naam:'Dezelfde winst van 50 euro bij een groot en een klein beginbedrag',hoog:206,scenes:[
+    ['Je verdient € 50 aan een fiets van € 200. De winst past 4 keer in de inkoopprijs: 25%.',{b:200}],
+    ['Verdien je € 50 aan iets van € 100, dan is dat de helft: 50%.',{b:100}],
+    ['Bij € 50 inkoop is diezelfde € 50 winst evenveel als je betaalde: 100%.',{b:50}]],
+  teken:s=>{const u=1.3;return T(20,34,'inkoop',{m:15,a:'start'})+R(20,44,s.b*u,44,{k:1})+T(20+s.b*u/2,72,`€ ${Math.round(s.b)}`,{m:16})+T(20,116,'winst',{m:15,a:'start'})+R(20,126,50*u,44,{k:2})+T(20+25*u,154,'€ 50',{m:16})+rij(Math.ceil(s.b/50-.01)-1,i=>L(20+50*u*(i+1),44,20+50*u*(i+1),88,{d:1.5,s:1}))+T(250,156,`${Math.round(5000/s.b)}%`,{m:24,k:VAK});}}));
+
+  /* Enkelvoudig: elk jaar hetzelfde stapeltje naast het spaargeld. */
+  zet('rb-apart',maak({naam:'Elk jaar komt er één munt bij; die munten doen niet mee',hoog:200,scenes:[
+    ['Links het geld dat je uitleent. Dat levert elk jaar één munt op.',{n:1}],
+    ['Die munt gaat in je portemonnee. Volgend jaar levert het geld weer één munt op.',{n:2}],
+    ['Zo gaat het door. Na 5 jaar heb je 5 munten: elk jaar precies evenveel.',{n:5}]],
+  teken:s=>R(24,50,110,84,{k:1})+T(79,88,'€ 1000',{m:18})+T(79,112,'blijft gelijk',{m:14})+rij(5,i=>{const o=klem(s.n-i),x=196+30*i;return o>0?munt(tus(134,x,o),92,2,1,12)+T(x,124,i+1,{m:14,k:BRUIN,o}):'';})+T(262,60,'rente per jaar',{m:14,k:BRUIN})+T(180,178,`${Math.round(s.n)} × € 50 = € ${50*Math.round(s.n)}`,{m:18,k:VAK})}));
+
+  /* Rente op rente als konijnen/planten: hier verdubbeling per stap om het goed te zien. */
+  uit.planten=[1,2,4,8,16];
+  zet('rb-plant',maak({naam:'Elke plant krijgt elk jaar één stekje: van 1 naar 16 planten',hoog:214,scenes:[
+    ['Eén plant. Elk jaar neem je van elke plant één stekje.',{n:0}],
+    ['Na 1 jaar heb je er 2. Het stekje groeit mee en krijgt volgend jaar zelf ook een stekje.',{n:1}],
+    ['Na 3 jaar zijn het er 8. Er komen er steeds meer bij, want er zijn steeds meer planten.',{n:3}],
+    ['Na 4 jaar 16. Zo werkt rente op rente ook: de rente gaat zelf rente opleveren. Alleen gaat dat veel langzamer.',{n:4}]],
+  teken:s=>rij(16,i=>{const x=50+37*(i%8),y=78+72*Math.floor(i/8),n=Math.ceil(Math.log2(i+1)-1e-9),o=klem(s.n-n+1);return o>0?`<g opacity="${o.toFixed(2)}">${V([[x-10,y+10],[x+10,y+10],[x+7,y+28],[x-7,y+28]],{k:2,d:1.4})+L(x,y+10,x,y-10,{k:'#17703f',d:3})+V([[x,y-2],[x-12,y-14],[x-2,y-12]],{k:'#7fbf8f',d:1.2})+V([[x,y-6],[x+12,y-18],[x+2,y-16]],{k:'#7fbf8f',d:1.2})}</g>`:'';})+T(180,28,`na ${Math.round(s.n)} jaar: ${Math.round(2**Math.round(s.n))} ${Math.round(s.n)?'planten':'plant'}`,{m:18,k:VAK})+T(180,206,'elk jaar keer 2',{m:15,k:BRUIN})}));
+
+  /* Reep chocola: steeds 20% van wat er nog is. */
+  uit.reep=[100,80,64,51.2];
+  zet('rb-reep',maak({naam:'Een reep waar je elke dag een vijfde van opeet',hoog:200,scenes:[
+    ['Een hele reep: 100 gram. Je eet elke dag 20% van wat er nog ligt.',{n:0}],
+    ['Dag 1: je eet 20 gram. Er blijft 80 gram over.',{n:1}],
+    ['Dag 2: 20% van 80 gram is 16 gram. Je eet dus minder dan gisteren. Er is nog 64 gram.',{n:2}],
+    ['Dag 3: 12,8 gram. De stukjes worden steeds kleiner, en de reep raakt nooit helemaal op.',{n:3}]],
+  teken:s=>{const g=100*.8**s.n;return R(30,60,300,60,{k:'#fff',s:1,d:1.5})+R(30,60,3*g,60,{k:2})+rij(4,i=>L(30+3*g*(i+1)/5,60,30+3*g*(i+1)/5,120,{d:1.3}))+T(180,154,`nog ${kg(g,Math.abs(g-Math.round(g))<.05?0:1)} gram`,{m:19,k:VAK})+T(180,38,'eet het laatste van de 5 stukken',{m:14,k:BRUIN})+T(180,184,'elke dag keer 0,8',{m:15,k:BRUIN});}}));
+
+  /* Lift: +20% en −20%. */
+  uit.lift=[100,120,96];
+  zet('rb-ladder',maak({naam:'Een balk groeit 20 procent en krimpt daarna 20 procent',hoog:206,scenes:[
+    ['Begin met 100. De stippellijn is waar je begon.',{v:100,p:0}],
+    ['Er komt 20% van 100 bij: 20 erbij. Je hebt 120.',{v:120,p:1}],
+    ['Nu gaat er 20% van 120 af. Dat is 24, dus meer dan er bij kwam. Je houdt 96 over.',{v:96,p:2}]],
+  teken:s=>{const u=2.4;return R(20,70,s.v*u,54,{k:1})+(s.v>100?R(20+100*u,70,(s.v-100)*u,54,{k:2}):'')+L(20+100*u,50,20+100*u,140,{k:ROOD,s:1,d:3})+T(20+100*u,42,'begin: 100',{m:14,k:ROOD})+T(110,104,kg(s.v),{m:20})+T(180,182,s.p>1.5?'− 24 is 20% van 120':s.p>.5?'+ 20 is 20% van 100':'',{m:17,k:VAK});}}));
+
+  /* Even grote stappen in factor. */
+  uit.stap=1.3**(1/8);
+  zet('rb-trap',maak({naam:'Drie gelijke sprongen brengen je van 1 naar 8',hoog:206,scenes:[
+    ['Een bedrag wordt in 3 sprongen 8 keer zo groot. Elke sprong is dezelfde factor. Welke?',{n:0}],
+    ['Keer 8 : 3 is fout: 2,67 × 2,67 × 2,67 wordt veel te groot. Probeer keer 2.',{n:1}],
+    ['1, 2, 4, 8: het klopt. Drie keer dezelfde factor, dus neem je de derdemachtswortel van 8.',{n:3}],
+    ['Bij 8 jaar rente gaat het net zo: 8 gelijke sprongen, dus de achtstemachtswortel.',{n:3,k:1}]],
+  teken:s=>L(20,150,340,150)+[1,2,4,8].map((v,i)=>{const o=i===0||i===3?1:klem(s.n-i+1),x=60+80*i,h=13*v;return o>0?R(x-18,150-h,36,h,{k:i===0||i===3?1:2,o})+T(x,172,v,{m:17,o}):'';}).join('')+rij(3,i=>{const o=klem(s.n-i);return T(100+80*i,196,o>.5?'× 2':'× ?',{m:16,k:o>.5?VAK:BRUIN});})}));
+
+  /* Dubbel: vuistregel 70. */
+  uit.dubbel=[2,5,7].map(p=>Math.log(2)/Math.log(1+p/100));
+  zet('rb-dubbel',maak({naam:'Drie lijnen naar het dubbele bedrag bij 7, 5 en 2 procent rente',hoog:214,scenes:[
+    ['De stippellijn is het dubbele bedrag. Bij 7% rente ben je er na ongeveer 10 jaar.',{n:1}],
+    ['Bij 5% duurt het ongeveer 14 jaar.',{n:2}],
+    ['Bij 2% duurt het 35 jaar. Handig: deel 70 door het percentage. Dat geeft ongeveer het aantal jaren.',{n:3}]],
+  teken:s=>{const X=t=>40+7.8*t,Y=v=>160-110*(v-1);return L(40,20,40,160)+L(40,160,340,160)+[0,10,20,30].map(t=>T(X(t),180,t,{m:14})).join('')+T(340,198,'jaar',{m:14,a:'end',k:BRUIN})+L(40,Y(2),340,Y(2),{k:ROOD,s:1,d:2.5})+T(46,Y(2)-8,'2 keer zoveel',{m:14,a:'start',k:ROOD})+[[7,VAK],[5,BRUIN],[2,'#17703f']].map(([p,k],i)=>{const o=klem(s.n-i),e=Math.log(2)/Math.log(1+p/100);return o>0?lijnpad(Array.from({length:31},(_,j)=>{const t=e*o*j/30;return [X(t),Y((1+p/100)**t)];}),{k,d:4})+T(X(e*.62)+(p===2?26:-2),Y((1+p/100)**(e*.62))+(p===7?-12:20),`${p}%`,{m:15,k,o}):'';}).join('');}}));
+
+  /* Sneeuwbal: elke maand rente over de rente. */
+  uit.sneeuw=1.01**12;
+  zet('rb-maand',maak({naam:'Twaalf maanden rente: de extra stukjes rente op rente',hoog:206,scenes:[
+    ['Je leent € 100 tegen 1% per maand. De eerste maand komt er € 1 rente bij.',{m:1}],
+    ['Betaal je die niet, dan krijg je de tweede maand rente over € 101. Dat is één cent extra. Nog bijna niets.',{m:2}],
+    ['Na 12 maanden zijn die centjes gegroeid: het oranje deel. Er is € 12 gewone rente en € 0,68 rente over rente. Samen 12,68%.',{m:12}]],
+  teken:s=>L(24,150,340,150)+rij(12,i=>{const o=klem(s.m-i),x=30+26*i,h1=(i+1)*8,h2=(100*1.01**(i+1)-100-(i+1))*34;return o>0?R(x,150-h1*o,20,h1*o,{k:1,d:1.2})+(h2>.4?R(x,150-h1*o-h2*o,20,h2*o,{k:2,d:1}):''):'';})+T(40,170,'1',{m:14})+T(326,170,'12',{m:14})+T(180,170,'maand',{m:14,k:BRUIN})+T(180,198,`rente: € ${kg(100*1.01**Math.round(s.m)-100,2)}`,{m:18,k:VAK})+T(30,24,'oranje: rente over rente (uitvergroot)',{m:14,a:'start',k:BRUIN})}));
+
+  /* Film terugspoelen. */
+  zet('rb-terug',maak({naam:'Een bedrag groeit vooruit en wordt daarna teruggespoeld',hoog:200,scenes:[
+    ['Vooruit in de tijd: elk jaar keer 1,04. € 100 wordt na één jaar € 104.',{t:1}],
+    ['Speel de film achteruit. Dan deel je elk jaar door 1,04. Van € 104 kom je weer op € 100.',{t:0}],
+    ['Ga je nog een jaar terug, dan kom je op € 96,15. Zo ver kun je terugrekenen als je wilt.',{t:-1}]],
+  teken:s=>L(30,120,330,120)+[-1,0,1].map(t=>L(180+120*t,113,180+120*t,127,{d:2.5})+T(180+120*t,148,t<0?'vorig jaar':t?'volgend jaar':'nu',{m:14,k:BRUIN})).join('')+R(180+120*s.t-38,56,76,40,{k:2})+T(180+120*s.t,82,`€ ${kg(100*1.04**s.t,Math.abs(s.t+1)<.02||(Math.abs(s.t)>.02&&Math.abs(s.t-1)>.02)?2:0)}`,{m:15})+L(180+120*s.t,96,180+120*s.t,118,{d:2})+T(180,186,s.t<-.5?'delen door 1,04':s.t<.5?'terug: delen':'vooruit: keer 1,04',{m:17,k:VAK})}));
+
+  /* Bussen: elke inleg vertrekt op een ander moment. */
+  uit.bus=[1.05**3,1.05**2,1.05].map(g=>100*g);
+  zet('rb-start',maak({naam:'Drie keer inleg op drie startmomenten; de eerste is het langst onderweg',hoog:206,scenes:[
+    ['Jaar 1: je legt € 100 in. Dat geld is drie jaar onderweg.',{n:1}],
+    ['Jaar 2: weer € 100. Dit geld is maar twee jaar onderweg.',{n:2}],
+    ['Jaar 3: nog eens € 100, één jaar onderweg.',{n:3}],
+    ['Alles komt tegelijk aan. Elk bedrag kreeg een ander aantal keer rente. Daarom tel je drie verschillende machten op.',{n:3,k:1}]],
+  teken:s=>L(270,16,270,160,{k:ROOD,s:1,d:3})+T(270,180,'eind jaar 3',{m:14,k:ROOD})+rij(3,i=>{const o=klem(s.n-i),x=40+76*i,y=38+44*i;return o>0?L(x,y,tus(x,270,o),y,{k:VAK,d:4})+munt(x,y,2,1,11)+T((x+270)/2,y-9,`${3-i} jaar`,{m:14,o})+(s.k>.02?T(314,y+5,`€ ${kg(uit.bus[i],2)}`,{m:14,o:s.k}):''):'';})}));
+
+  /* Reservering: kaartje vasthouden. */
+  zet('rb-bon',maak({naam:'Een reserveringsbon voor een fiets van 100 euro',hoog:210,scenes:[
+    ['Je betaalt € 6 voor een bon. Daarmee mag je volgende maand een fiets kopen voor € 100.',{w:100}],
+    ['Stel: de fiets kost dan in de winkel € 120. Met je bon betaal je € 100. Je spaart € 20 uit, min € 6 voor de bon: € 14 winst.',{w:120}],
+    ['Of de fiets kost nog maar € 80. Dan gooi je de bon weg en koop je hem gewoon. Je bent alleen die € 6 kwijt.',{w:80}]],
+  teken:s=>{const h=(s.w-60)*1.6;return R(34,44,120,74,{k:2})+T(94,74,'BON',{m:18})+T(94,100,'fiets: € 100',{m:14})+L(200,150,330,150)+R(230,150-h,70,h,{k:1})+T(265,150-h-8,`€ ${Math.round(s.w)}`,{m:17})+T(265,172,'in de winkel',{m:14,k:BRUIN})+L(210,150-64,322,150-64,{k:ROOD,s:1,d:2.5})+(s.w<88?L(40,50,148,112,{k:ROOD,d:5})+L(148,50,40,112,{k:ROOD,d:5}):'')+T(180,200,s.w>110?'winst: € 20 − € 6 = € 14':s.w<90?'verlies: € 6':'prijs van de bon: € 6',{m:17,k:VAK});}}));
+
+  /* Namaken: optie = half aandeel − lening. */
+  uit.kopie=[[60-40,20],[40-40,0]];
+  zet('rb-kopie',maak({naam:'Een half aandeel min een lening geeft dezelfde uitbetaling als de optie',hoog:206,scenes:[
+    ['Koop een half aandeel voor € 50. Leen daarvoor € 40. Zelf betaal je € 10.',{k:100}],
+    ['Stijgt de koers naar € 120, dan is je halve aandeel € 60 waard. Lening terug: je houdt € 20. De optie geeft ook € 20.',{k:120}],
+    ['Daalt de koers naar € 80, dan heb je € 40. Lening terug: € 0. De optie geeft ook € 0.',{k:80}],
+    ['Het pakket en de optie leveren altijd hetzelfde op. Dan moeten ze ook evenveel kosten: € 10.',{k:100,e:1}]],
+  teken:s=>{const h=s.k/2,u=1.9;return L(20,150,340,150)+R(50,150-h*u,70,h*u,{k:1})+T(85,150-h*u-8,`€ ${Math.round(h)}`,{m:16})+R(150,150-40*u,70,40*u,{k:3})+T(185,150-40*u-8,'€ 40',{m:16})+(h>40.3?R(250,150-(h-40)*u,70,(h-40)*u,{k:2}):'')+T(285,150-Math.max(0,h-40)*u-8,`€ ${Math.round(h-40)}`,{m:16})+T(85,172,'half aandeel',{m:14,k:BRUIN})+T(185,172,'lening',{m:14,k:BRUIN})+T(285,172,'blijft over',{m:14,k:BRUIN})+T(135,120,'−',{m:24})+T(235,120,'=',{m:24})+T(180,200,s.e>.5?'prijs van de optie: € 10':s.k>110?'optie: € 20':s.k<90?'optie: € 0':'zelf betaald: € 10',{m:17,k:VAK});}}));
+  return uit;
+})();
+/* Wie tijdens het afspelen de hulp opent, wil lezen: het afspelen stopt. */
+document.addEventListener('click',e=>{if(typeof speel!=='undefined'&&speel&&e.target.closest('.uh-knop')&&typeof stopSpeel==='function')stopSpeel();});
+
+const HULP={
+  'winst':{
+    snap:`<p>€ 50 winst kan veel of weinig zijn. Kijk hoe vaak de winst in het <b>beginbedrag</b> past.</p><div data-uh-anim="rb-deel"></div><p>Het percentage zegt dus meer dan het bedrag alleen. Vraag altijd: procent van wat?</p>`,
+    voorkennis:[{naar:'procentenlab/index.html',tekst:'Procenten',waarom:'Daar oefen je procenten met een tabel en een strook.'}]},
+  'enkelvoudig':{
+    snap:`<p>Bij enkelvoudige rente ligt de rente <b>apart</b>. Hij doet niet mee in de berekening van het volgende jaar.</p><div data-uh-anim="rb-apart"></div><p>Daarom komt er elk jaar precies hetzelfde bedrag bij.</p>`},
+  'samengesteld':{
+    snap:`<p>Bij rente op rente doet de rente van vorig jaar <b>zelf mee</b>. Dat lijkt op planten met stekjes.</p><div data-uh-anim="rb-plant"></div><p>In de eerste jaren merk je er weinig van. Na veel jaren maakt het juist veel uit.</p>`,
+    meer:`<p>Wat gebeurt er als de bank steeds vaker rente bijschrijft? Neem 100% rente per jaar. Eén keer bijschrijven geeft factor 2. Elke maand een twaalfde deel geeft (1 + 1/12)¹² ≈ 2,613.</p><p>Elke seconde geeft ongeveer 2,718. Hoger wordt het niet. Die grens is het getal <b>e</b>.</p>`,
+    voorkennis:[{naar:'groeilab.html',tekst:'Groei',waarom:'Daar oefen je met groeifactoren en exponentiële groei.'}]},
+  'afschrijven':{
+    snap:`<p>Bij een vast percentage gaat er steeds een deel af van wat er <b>nog over is</b>. Denk aan een reep chocola.</p><div data-uh-anim="rb-reep"></div><p>Bij een vast bedrag eet je elke dag evenveel. Dan is de reep wel een keer op.</p>`},
+  'na-elkaar':{
+    snap:`<p>20% erbij en 20% eraf klinkt gelijk. Maar het zijn procenten van een <b>ander bedrag</b>.</p><div data-uh-anim="rb-ladder"></div><p>De volgorde maakt niet uit. Eerst dalen en dan stijgen geeft ook 0,8 × 1,2 = 0,96.</p>`,
+    meer:`<p>Verlies je 50%, dan moet je daarna <b>100%</b> winnen om terug te zijn bij af. Want 0,5 × 2 = 1.</p><p>Het gemiddelde rendement per jaar bereken je ook met factoren. Is de factor over 2 jaar 0,96, dan is die per jaar √0,96 ≈ 0,980. Je verliest dus gemiddeld ongeveer 2% per jaar.</p>`},
+  'percentage':{
+    snap:`<p>Zoek één <b>sprong</b> die je steeds herhaalt. Bekijk eerst een voorbeeld met makkelijke getallen.</p><div data-uh-anim="rb-trap"></div><p>Een wortel zoekt dus de factor die je steeds opnieuw gebruikt. Controleer je antwoord door de sprongen na te rekenen.</p>`},
+  'looptijd':{
+    snap:`<p>Je zoekt hoe vaak je de factor moet gebruiken. Een <b>logaritme</b> geeft precies dat aantal.</p><div data-uh-anim="rb-dubbel"></div><p>De regel met 70 is een schatting. Hij werkt goed bij lage percentages.</p>`},
+  'maand':{
+    snap:`<p>Elke maand betaal je ook rente over de <b>rente van eerder</b>. Dat zijn kleine beetjes, maar ze tellen op.</p><div data-uh-anim="rb-maand"></div><p>Bij een hoge rente of een lange tijd wordt dat verschil snel groter.</p>`},
+  'contant':{
+    snap:`<p>Contante waarde is een film die je <b>terugspoelt</b>. Vooruit is keer, terug is delen.</p><div data-uh-anim="rb-terug"></div><p>Je uitkomst moet dus kleiner zijn dan het bedrag van later. Zo controleer je of je de goede kant op rekent.</p>`,
+    meer:`<p>Met de contante waarde kun je bedragen op <b>verschillende momenten</b> vergelijken. Krijg je liever nu € 900, of over 3 jaar € 1000? Bij 4% rente is die € 1000 nu 1000 : 1,04³ ≈ € 889 waard.</p><p>Dan is € 900 nu dus iets beter. Bij een lagere rente kan dat andersom zijn.</p>`},
+  'inleg':{
+    snap:`<p>Elk bedrag <b>vertrekt op een ander moment</b>. Het eerste krijgt de meeste rente.</p><div data-uh-anim="rb-start"></div><p>Schrijf bij twijfel per inleg op hoeveel jaar die op de rekening staat. Tel daarna alles op.</p>`,
+    meer:`<p>Waar komt de somformule vandaan? Noem de som S = ag + ag² + … + agⁿ. Vermenigvuldig met g: dan schuift alles <b>één plek op</b>.</p><p>Trek de twee rijen van elkaar af. Bijna alles valt weg. Er blijft gS − S = agⁿ⁺¹ − ag over. Dus S = ag(gⁿ − 1) : (g − 1).</p>`},
+  'optie':{
+    snap:`<p>Een optie lijkt op een <b>reserveringsbon</b>. Je mag hem gebruiken, maar het hoeft niet.</p><div data-uh-anim="rb-bon"></div><p>Je grootste verlies is dus de prijs van de bon. Dat staat van tevoren vast.</p>`},
+  'model':{
+    snap:`<p>Je kunt de optie <b>namaken</b> met een stukje aandeel en een lening. Wat hetzelfde oplevert, moet hetzelfde kosten.</p><div data-uh-anim="rb-kopie"></div><p>Je hoeft daarvoor niet te weten hoe groot de kans op stijgen is.</p>`,
+    meer:`<p>Hoeveel aandeel heb je nodig? Dat is het verschil in optiewaarde gedeeld door het verschil in koers: (20 − 0) : (120 − 80) = <b>0,5</b>. Dat getal heet de delta.</p><p>Zou de optie € 12 kosten, dan kon iemand hem verkopen en voor € 10 namaken. Dat is € 2 winst zonder risico. Zoiets heet arbitrage, en het duurt nooit lang.</p>`},
+  'rekenkans':{
+    snap:`<p>q is een <b>hulpgetal</b>. Je kiest het zo, dat het aandeel gemiddeld precies evenveel oplevert als de bank.</p><p>Controleer het met het voorbeeld. De rente is 0%, dus het gemiddelde moet € 100 blijven. En 0,5 × 120 + 0,5 × 80 is inderdaad 100.</p><p>Daarna werk je in de boom van rechts naar links.</p>`,
+    meer:`<p>In het echt neem je veel kleine stapjes. De koersen aan het eind krijgen dan een bijna vaste vorm: de logaritme ervan is <b>normaal verdeeld</b>. Zo ontstaat de formule van Black en Scholes.</p><p>Dat model gaat uit van een vaste beweeglijkheid van de koers. In werkelijkheid klopt dat niet. Grote schokken komen vaker voor dan het model zegt.</p>`,
+    voorkennis:[{naar:'kansverdelingen.html',tekst:'Kansverdelingen',waarom:'Daar leer je wat een verwachtingswaarde is.'}]},
+  'fout-optellen':{geen:'fout en goed staan naast elkaar; de animatie staat bij Winst en verlies na elkaar'},
+  'fout-terug':{
+    snap:`<p>25% van de <b>oude</b> prijs is meer dan 25% van de nieuwe prijs. De oude prijs was immers hoger.</p><p>Controleer altijd door vooruit te rekenen: 80 × 0,75 = 60 klopt. Met 75 als oude prijs krijg je 56,25 en dat klopt niet.</p>`},
+  'fout-factor':{
+    snap:`<p>Denk aan geld. 3% van € 100 is € 3. Je hebt dan € 103, en dat is 1,03 keer zoveel.</p><p>Bij factor 1,3 zou je € 130 hebben. Zo’n rente krijg je bij geen enkele bank. Een <b>schatting vooraf</b> helpt je deze fout te vinden.</p>`},
+  vervolg:[
+    {naar:'groeilab.html',tekst:'Groei',waarom:'Reken met groeifactoren bij bevolking, bacteriën en radioactief verval.'},
+    {naar:'kansverdelingen.html',tekst:'Kansverdelingen',waarom:'Koersen zijn onzeker. Daar leer je rekenen met toeval.'}]
+};
+/* Rente en beleggen: winst en verlies, rente, afschrijving, inleg, contante waarde en een eenvoudig optiemodel. */
+const {kd,beeld,rond,sup,T:TX,L:LN,R:RH,C:CI,lijnpad:PAD}=KB;
+const HV=['vwo','ho'],HO=['ho'],ROOD=KB.ROOD,BRUIN=KB.BRUIN;
+/* 1234.5 → 1.234,50 */
+const eur=(x,d=Number.isInteger(rond(x,2))?0:2)=>`€ ${x<0?'−':''}${Math.abs(x).toFixed(d).replace('.',',').replace(/\B(?=(\d{3})+(?!\d))/g,'.')}`;
+const geld=(l,a,ruim=0)=>({l,a,tol:Math.max(.0051,ruim),toon:Number.isInteger(rond(a,2))?String(rond(a,2)).replace('-','−'):kd(a,2)}),pc=(l,a,d=1)=>({l,a,tol:.5001*10**-d+1e-9,toon:nl(rond(a,d)),e:'%'});
+const gf=p=>nl4(1+p/100),nl4=x=>String(rond(x,5)).replace('.',',').replace('-','−');
+
+/* ---------- tekenen ---------- */
+/* Lijngrafiek van geldreeksen: r = [[punten [t, y], kleur, stippel], …]; h: hoogte van het vlak. */
+function graf(r,{h=200,xn='jaar',punt=true,lijn,x1,van0=true}={}){const al=r.flatMap(q=>q[0]),xm=x1??Math.max(...al.map(p=>p[0])),hi=Math.max(...al.map(p=>p[1]))*1.05,laag=van0?0:Math.min(...al.map(p=>p[1]))*.95,X=x=>56+288*x/xm,Y=y=>22+h*(1-(y-laag)/(hi-laag)),stap=v=>{const p=10**Math.floor(Math.log10(v)),f=v/p;return p*(f>5?10:f>2?5:f>1?2:1);},sy=stap((hi-laag)/5),sx=Math.max(1,stap(xm/8)),uit=[];
+  for(let y=Math.ceil(laag/sy)*sy;y<=hi;y+=sy)uit.push(LN(56,Y(y),344,Y(y),{k:'#d5dbe5',d:1})+TX(50,Y(y)+5,String(rond(y,2)).replace('.',',').replace(/\B(?=(\d{3})+(?!\d))/g,'.'),{m:14,a:'end'}));
+  for(let x=0;x<=xm+1e-9;x+=sx)uit.push(LN(X(x),22+h,X(x),27+h,{d:2})+TX(X(x),22+h+20,nl(x),{m:14}));
+  return uit.join('')+LN(56,16,56,22+h)+LN(56,22+h,344,22+h)+TX(344,22+h+38,xn,{m:14,a:'end',k:BRUIN})+TX(50,13,'€',{m:14,a:'end',k:BRUIN})+(lijn!=null?LN(56,Y(lijn),344,Y(lijn),{k:BRUIN,s:1}):'')+r.map(([p,k,s])=>PAD(p.map(([x,y])=>[X(x),Y(y)]),{k:k||KB.VAK,d:3,s})+(punt&&p.length<26?p.map(([x,y])=>CI(X(x),Y(y),4,{k:k===ROOD?2:1,d:1.3})).join(''):'')).join('');}
+const reeks=(n,f)=>Array.from({length:n+1},(_,t)=>[t,f(t)]);
+/* Staven naast elkaar: [[naam, bedrag, kleur], …] */
+const bal=(l,h=150)=>{const m=Math.max(...l.map(q=>Math.abs(q[1])),1),st=300/l.length;return LN(24,30+h,336,30+h)+l.map(([n,v,k],i)=>{const H=Math.abs(v)/m*(h-10),x=30+st*(i+.5);return RH(x-st*.32,30+h-H,st*.64,H,{k:k??1})+TX(x,30+h-H-8,eur(v),{m:15})+TX(x,30+h+20,n,{m:14,k:BRUIN});}).join('');};
+/* Koersboom: k = koersen per laag, v = waarde van de optie per laag (of null). */
+function koersboom(k,v,{hl}={}){const n=k.length,X=i=>50+260*i/(n-1),Y=(i,j)=>124-(i-2*j)*[62,62,62,46,34][n],uit=[];
+  k.forEach((r,i)=>r.forEach((_,j)=>{if(i<n-1)uit.push(LN(X(i),Y(i,j),X(i+1),Y(i+1,j),{k:'#6b7a94',d:2.5})+LN(X(i),Y(i,j),X(i+1),Y(i+1,j+1),{k:'#6b7a94',d:2.5}));}));
+  k.forEach((r,i)=>r.forEach((s,j)=>{const w=v?.[i]?.[j];uit.push(RH(X(i)-40,Y(i,j)-17,80,34,{k:'licht',d:1.6})+TX(X(i),Y(i,j)+6,eur(s),{m:15})+(w!=null?TX(X(i),Y(i,j)+36,`optie ${eur(w)}`,{m:14,k:ROOD}):''));}));return uit.join('');}
+
+/* ---------- winst, rente, afschrijving ---------- */
+function vWinst(){
+  const w=kies(['een fiets','een gitaar','een spelcomputer','een jas','een skateboard']),i=kies([40,50,80,120,160,200,250]),p=kies([-40,-25,-20,-10,15,20,25,30,50,60]),v=rond(i*(1+p/100),2),d=rond(v-i,2);
+  return {tag:'winst en verlies',ask:`Een winkel koopt ${w} in voor ${eur(i)} en verkoopt die voor ${eur(v)}.`,big:'Hoeveel procent van de inkoopprijs is de winst of het verlies?',cap:['Winst en verlies','Vergelijk altijd met het bedrag waarmee je begon.'],
+    scene:f=>beeld(bal([['inkoop',i,1],['verkoop',v,2]])+(f>=1?TX(180,234,`verschil ${eur(d)}`,{m:17}):'')+(f>=2?TX(180,262,`${nl(p)}%`,{m:19,k:KB.VAK}):''),'Staven met inkoop en verkoop',275),
+    steps:[{t:'Winst in euro',tussen:true,type:'getal',hint:'Verkoop min inkoop. Bij verlies krijg je een minteken.',velden:[geld('winst (€)',d)],diag:[[-d,'Doe verkoop min inkoop.']],tip:`${nl(v)} − ${i}`,uit:`${eur(v)} − ${eur(i)} = ${eur(d)}`},
+      {t:'Winst in procenten',type:'getal',hint:'Deel de winst door de inkoopprijs. Doe dan keer 100. Zet bij verlies een minteken.',velden:[pc('winst',p)],diag:[[100*d/v,'Deel door de inkoopprijs, niet door de verkoopprijs.'],[-p,'Let op het teken.']],tip:`${nl(d)} : ${i} × 100`,uit:`${nl(d)} : ${i} × 100 = ${nl(p)}%`}],
+    res:`${p<0?'verlies':'winst'} ${nl(Math.abs(p))}%`};
+}
+function vEnkel(){
+  const K=kies([400,500,800,1000,1500,2000,5000]),p=kies([1,1.5,2,2.5,3,4,5]),n=rnd(2,8),r=K*p/100,e=K+n*r;
+  return {tag:'enkelvoudige rente',ask:`Je leent ${eur(K)} uit tegen ${nl(p)}% enkelvoudige rente per jaar. De rente gaat steeds over het beginbedrag.`,big:`Hoeveel krijg je na ${n} jaar in totaal terug?`,cap:['Enkelvoudige rente','Elk jaar komt er hetzelfde bedrag bij: een rechte lijn.'],
+    scene:f=>beeld(graf([[reeks(f>=2?n:f>=1?1:0,t=>K+r*t).concat(f?[]:[[0,K]])]],{x1:n})+(f>=2?TX(200,284,`${eur(K)} + ${n} × ${eur(r)} = ${eur(e)}`,{m:15,k:KB.VAK}):''),'Grafiek van enkelvoudige rente',298),
+    steps:[{t:'Rente per jaar',tussen:true,type:'getal',hint:`Neem ${nl(p)}% van ${eur(K)}.`,velden:[geld('rente (€)',r)],diag:[[K*p,'Deel nog door 100.']],tip:`${nl4(p/100)} × ${K}`,uit:`${nl4(p/100)} × ${K} = ${eur(r)}`},
+      {t:`Bedrag na ${n} jaar`,type:'getal',hint:`Tel ${n} keer de rente op bij het beginbedrag.`,velden:[geld('totaal (€)',e)],diag:[[n*r,'Dat is alleen de rente. Tel het beginbedrag erbij.'],[K*(1+p/100)**n,'Dat is rente op rente. Hier gaat de rente steeds over het beginbedrag.']].filter(d=>Math.abs(d[0]-e)>.006),tip:`${K} + ${n} × ${nl(r)}`,uit:`${K} + ${n} × ${nl(r)} = ${eur(e)}`}],
+    res:eur(e)};
+}
+function vSamen(){
+  const K=kies([500,800,1000,1200,2000,2500,4000]),p=kies([1.5,2,2.5,3,3.5,4,5,6]),n=rnd(3,15),g=1+p/100,e=K*g**n;
+  return {tag:'samengestelde rente',ask:`Je zet ${eur(K)} op een rekening met ${nl(p)}% rente per jaar. De rente blijft erop staan.`,big:`Hoeveel staat er na ${n} jaar op de rekening?`,cap:['Rente op rente','eindbedrag = beginbedrag × groeifactorⁿ'],
+    scene:f=>beeld(graf([[reeks(f>=2?n:0,t=>K*g**t).concat(f>=2?[]:[[0,K]])]],{x1:n})+(f>=1?TX(200,284,f>=2?`${K} × ${nl4(g)}${sup(n)} ≈ ${eur(e)}`:`groeifactor ${nl4(g)}`,{m:15,k:KB.VAK}):''),'Grafiek van samengestelde rente',298),
+    steps:[{t:'Groeifactor per jaar',tussen:true,type:'getal',hint:`Je houdt 100% en er komt ${nl(p)}% bij.`,velden:[{l:'factor',a:g,tol:.00001,toon:nl4(g)}],diag:[[1+p/10,`${nl(p)}% is ${nl4(p/100)}, niet ${nl4(p/10)}.`],[p/100,'Tel er 1 bij op: het beginbedrag blijft staan.']],tip:`1 + ${nl(p)} : 100`,uit:`1 + ${nl(p)} : 100 = ${nl4(g)}`},
+      {t:'Eindbedrag',type:'getal',hint:`${K} × ${nl4(g)}${sup(n)}. Rond af op centen.`,velden:[geld('bedrag (€)',e,.011)],diag:[[K*(1+n*p/100),'Dat is enkelvoudige rente. Reken met rente op rente.'],[K*g**(n-1),`Je bent één jaar vergeten: gebruik ${sup(n)}.`]].filter(d=>Math.abs(d[0]-e)>.012),tip:`${K} × ${nl4(g)}${sup(n)}`,uit:`${K} × ${nl4(g)}${sup(n)} ≈ ${eur(e,2)}`}],
+    res:eur(e,2)};
+}
+function vAfschrijf(){
+  const w=kies(['Een bestelbus','Een auto','Een machine','Een scooter']),A=kies([1200,2400,8000,15000,24000]),lin=Math.random()<.5;
+  if(lin){const n=rnd(4,8),R0=kies([0,.1,.2])*A,a=(A-R0)/n,t=rnd(2,n-1),e=A-t*a;
+    return {tag:'afschrijven met een vast bedrag',ask:`${w} kost ${eur(A)}. Na ${n} jaar is de restwaarde ${eur(R0)}. Het bedrijf schrijft elk jaar evenveel af.`,big:`Hoeveel is ${w.replace('Een','de')} na ${t} jaar nog waard?`,cap:['Vast bedrag','Elk jaar gaat er hetzelfde bedrag af.'],
+      scene:f=>beeld(graf([[f>=1?reeks(n,x=>A-a*x):[[0,A],[0,A]]]],{x1:n})+(f>=1?TX(200,284,f>=2?`na ${t} jaar: ${eur(e)}`:`per jaar ${eur(a)}`,{m:16,k:KB.VAK}):''),'Dalende rechte lijn',298),
+      steps:[{t:'Afschrijving per jaar',tussen:true,type:'getal',hint:'Trek de restwaarde af van de aanschafprijs. Deel door het aantal jaren.',velden:[geld('per jaar (€)',a)],diag:[[A/n,'Trek eerst de restwaarde eraf.']].filter(d=>Math.abs(d[0]-a)>.01),tip:`(${A} − ${R0}) : ${n}`,uit:`(${A} − ${R0}) : ${n} = ${eur(a)}`},
+        {t:`Waarde na ${t} jaar`,type:'getal',hint:`Trek ${t} keer de afschrijving af.`,velden:[geld('waarde (€)',e,.011*t)],diag:[[t*a,'Dat is wat er af is gegaan. Trek dat af van de prijs.']].filter(d=>Math.abs(d[0]-e)>.05),tip:`${A} − ${t} × ${nl(rond(a,2))}`,uit:`${A} − ${t} × ${kd(a,2)} ≈ ${eur(e)}`}],
+      res:eur(e)};}
+  const p=kies([10,15,20,25,30]),g=1-p/100,t=rnd(2,6),e=A*g**t;
+  return {tag:'afschrijven met een percentage',ask:`${w} kost ${eur(A)}. Elk jaar gaat er ${p}% van de waarde af.`,big:`Hoeveel is ${w.replace('Een','de')} na ${t} jaar nog waard?`,cap:['Vast percentage','Elk jaar vermenigvuldig je met hetzelfde getal onder de 1.'],
+    scene:f=>beeld(graf([[f>=2?reeks(Math.max(t,6),x=>A*g**x):[[0,A],[0,A]]]],{x1:Math.max(t,6)})+(f>=1?TX(200,284,f>=2?`${A} × ${nl(g)}${sup(t)} ≈ ${eur(e,2)}`:`factor ${nl(g)}`,{m:16,k:KB.VAK}):''),'Dalende kromme lijn',298),
+    steps:[{t:'Factor per jaar',tussen:true,type:'getal',hint:`Er gaat ${p}% af. Hoeveel procent blijft er over?`,velden:[{l:'factor',a:g,tol:.00001}],diag:[[p/100,'Dat is het deel dat eraf gaat.'],[1+p/100,'De waarde daalt, dus de factor is kleiner dan 1.']],tip:`1 − ${nl(p/100)}`,uit:`1 − ${nl(p/100)} = ${nl(g)}`},
+      {t:`Waarde na ${t} jaar`,type:'getal',hint:`${A} × ${nl(g)}${sup(t)}`,velden:[geld('waarde (€)',e,.011)],diag:[[A*(1-t*p/100),'Het percentage gaat elk jaar over een kleiner bedrag. Gebruik een macht.']],tip:`${A} × ${nl(g)}${sup(t)}`,uit:`${A} × ${nl(g)}${sup(t)} ≈ ${eur(e,2)}`}],
+    res:eur(e,2)};
+}
+function vRendement(){
+  const a=kies([-50,-40,-30,-20,-10,10,20,25,30,50]),b=kies([-50,-40,-25,-20,-10,10,20,25,40,50]),K=kies([500,1000,2000]),g=(1+a/100)*(1+b/100),tot=100*(g-1),z=x=>x>0?`stijgt de waarde met ${x}%`:`daalt de waarde met ${-x}%`;
+  return {tag:'rendement over twee jaar',ask:`Je belegt ${eur(K)}. In jaar 1 ${z(a)}. In jaar 2 ${z(b)}.`,big:'Hoeveel procent heb je na twee jaar gewonnen of verloren?',cap:['Rendement','Percentages na elkaar mag je niet optellen. Factoren mag je vermenigvuldigen.'],
+    scene:f=>beeld(bal([['begin',K],['na 1 jaar',f>=1?K*(1+a/100):0,2],['na 2 jaar',f>=2?K*g:0,2]].slice(0,f>=2?3:f>=1?2:1))+(f>=2?TX(180,240,`samen ${nl(rond(tot,2))}%`,{m:18,k:KB.VAK}):''),'Staven met de waarde per jaar',255),
+    steps:[{t:'De twee factoren',tussen:true,type:'getal',hint:'Bij een daling is de factor kleiner dan 1.',velden:[{l:'jaar 1',a:1+a/100,tol:.00001},{l:'jaar 2',a:1+b/100,tol:.00001}],tip:`1 ${a<0?'−':'+'} ${nl(Math.abs(a)/100)} en 1 ${b<0?'−':'+'} ${nl(Math.abs(b)/100)}`,uit:`${nl(1+a/100)} en ${nl(1+b/100)}`},
+      {t:'Totale verandering',type:'getal',hint:'Vermenigvuldig de factoren. Kijk hoeveel dat van 1 afligt. Zet bij verlies een minteken.',velden:[pc('verandering',tot,2)],diag:[[a+b,'Je mag de percentages niet optellen: het tweede gaat over een ander bedrag.'],[g*100,'Trek er nog 100% af.'],[-tot,'Let op het teken.']].filter(d=>Math.abs(d[0]-tot)>.01),tip:`${nl(1+a/100)} × ${nl(1+b/100)}`,uit:`${nl(1+a/100)} × ${nl(1+b/100)} = ${nl4(g)}, dus ${nl(rond(tot,2))}%`}],
+    res:`${nl(rond(tot,2))}%`};
+}
+/* ---------- vwo ---------- */
+function vTerug(){
+  if(Math.random()<.5){const K=kies([500,1000,2000,3000]),p0=kies([1.8,2.4,3.1,4.2,5.5,6.3]),n=rnd(3,12),E=rond(K*(1+p0/100)**n,2),g=(E/K)**(1/n),p=100*(g-1);
+    return {tag:'percentage zoeken',ask:`${eur(K)} is in ${n} jaar gegroeid tot ${eur(E)}. De rente was elk jaar even hoog.`,big:'Hoeveel procent rente per jaar was dat?',cap:['Terugrekenen','Van n jaar naar 1 jaar: neem de n-demachtswortel.'],
+      scene:f=>beeld(graf([[f>=2?reeks(n,t=>K*g**t):[[0,K],[n,E]],f>=2?KB.VAK:ROOD,f<2]],{x1:n})+(f>=1?TX(200,284,f>=2?`${kd(p,1)}% per jaar`:`factor over ${n} jaar ≈ ${kd(E/K,4)}`,{m:16,k:KB.VAK}):''),'Begin- en eindbedrag in een grafiek',298),
+      steps:[{t:`Factor over ${n} jaar`,tussen:true,type:'getal',hint:'Nieuw gedeeld door oud. Rond af op vier decimalen.',velden:[{l:'factor',a:E/K,tol:.00011,toon:kd(E/K,4)}],diag:[[K/E,'Deel het eindbedrag door het beginbedrag.']],tip:`${nl(E)} : ${K}`,uit:`${nl(E)} : ${K} ≈ ${kd(E/K,4)}`},
+        {t:'Percentage per jaar',type:'getal',hint:`Neem ${kd(E/K,4)} tot de macht 1 : ${n}. Rond het percentage af op één decimaal.`,velden:[pc('rente',p)],diag:[[100*(E/K-1)/n,'Delen door het aantal jaren mag niet bij rente op rente.'],[g,'Dat is de factor. Maak er een percentage van.']].filter(d=>Math.abs(d[0]-p)>.06),tip:`${kd(E/K,4)}^(1 : ${n}) ≈ ${kd(g,4)}`,uit:`factor ≈ ${kd(g,4)}, dus ${kd(p,1)}%`}],
+      res:`${kd(p,1)}% per jaar`};}
+  const p=kies([1.5,2,3,4,5,6,8]),m=kies([1.5,2,3]),g=1+p/100,n=Math.log(m)/Math.log(g),w={1.5:'anderhalf keer zo groot',2:'verdubbeld',3:'verdrievoudigd'}[m],N=Math.ceil(n-1e-9);
+  return {tag:'looptijd zoeken',ask:`Je krijgt ${nl(p)}% samengestelde rente per jaar, aan het eind van elk jaar.`,big:`Na hoeveel hele jaren is je geld minstens ${w}?`,cap:['Looptijd','Los gᵗ = factor op met een logaritme.'],
+    scene:f=>beeld(graf([[reeks(N,t=>100*g**t)]],{x1:N,lijn:100*m})+(f>=1?TX(200,284,f>=2?`na ${N} jaar`:`t ≈ ${kd(n,2)}`,{m:16,k:KB.VAK}):''),'Groei van 100 euro met een streeplijn bij het doel',298),
+    steps:[{t:`Los op: ${nl4(g)}ᵗ = ${nl(m)}`,type:'getal',hint:`Gebruik t = log(${nl(m)}) : log(${nl4(g)}). Rond af op twee decimalen.`,velden:[{l:'t',a:n,tol:.0101,toon:kd(n,2)}],diag:[[100*(m-1)/p,'Dat geldt bij enkelvoudige rente. Met rente op rente gaat het sneller.']].filter(d=>Math.abs(d[0]-n)>.02),tip:`log(${nl(m)}) : log(${nl4(g)})`,uit:`t ≈ ${kd(n,2)}`},
+      {t:'Hele jaren',tussen:true,type:'getal',hint:'De rente komt pas aan het eind van het jaar. Rond naar boven af.',velden:[{l:'jaren',a:N}],diag:[[N-1,'Dan is het bedrag nog net niet bereikt.']],tip:`${kd(n,2)} naar boven`,uit:`${N} jaar`}],
+    res:`${N} jaar`};
+}
+function vMaand(){
+  const m=Math.random()<.5;
+  if(m){const p=kies([.4,.5,.8,1,1.2,1.5,2]),g=1+p/100,j=100*(g**12-1);
+    return {tag:'van maand naar jaar',ask:`Bij een lening betaal je ${nl(p)}% rente per maand, met rente op rente.`,big:'Hoeveel procent is dat per jaar?',cap:['Effectieve rente','Van maand naar jaar: factor tot de macht 12.'],
+      scene:f=>beeld(graf([[reeks(12,t=>100*g**t)]],{x1:12,xn:'maand',van0:false})+(f>=2?TX(200,284,`${kd(j,2)}% per jaar`,{m:17,k:KB.VAK}):''),'Groei in twaalf maanden',298),
+      steps:[{t:'Factor per maand',tussen:true,type:'getal',hint:`${nl(p)}% erbij.`,velden:[{l:'factor',a:g,tol:.000001,toon:nl4(g)}],diag:[[1+p/10,'Deel het percentage door 100.']],tip:`1 + ${nl(p)} : 100`,uit:`${nl4(g)}`},
+        {t:'Percentage per jaar',type:'getal',hint:`${nl4(g)}¹². Rond het percentage af op twee decimalen.`,velden:[pc('per jaar',j,2)],diag:[[12*p,'Er komt ook rente over de rente bij. Gebruik een macht.']],tip:`${nl4(g)}¹² ≈ ${kd(g**12,4)}`,uit:`${nl4(g)}¹² ≈ ${kd(g**12,4)}, dus ${kd(j,2)}%`}],
+      res:`${kd(j,2)}% per jaar`};}
+  const j=kies([3,4,5,6,8,10,12]),g=(1+j/100)**(1/12),p=100*(g-1);
+  return {tag:'van jaar naar maand',ask:`Een spaarrekening geeft ${j}% rente per jaar. De bank schrijft elke maand rente bij, zodat het na een jaar precies klopt.`,big:'Hoeveel procent is dat per maand?',cap:['Van jaar naar maand','Factor tot de macht 1 : 12.'],
+    scene:f=>beeld(graf([[reeks(12,t=>100*g**t)]],{x1:12,xn:'maand',van0:false})+(f>=1?TX(200,284,`${kd(p,3)}% per maand`,{m:17,k:KB.VAK}):''),'Groei in twaalf maanden',298),
+    steps:[{t:'Percentage per maand',type:'getal',hint:`Neem ${nl4(1+j/100)} tot de macht 1 : 12. Rond het percentage af op drie decimalen.`,velden:[{l:'per maand',a:p,tol:.0011,toon:kd(p,3),e:'%'}],diag:[[j/12,'Delen door 12 is iets te veel, want er komt rente op rente bij.']],tip:`${nl4(1+j/100)}^(1 : 12) ≈ ${kd(g,5)}`,uit:`${nl4(1+j/100)}^(1 : 12) ≈ ${kd(g,5)}, dus ${kd(p,3)}%`}],
+    res:`${kd(p,3)}% per maand`};
+}
+function vContant(){
+  const E=kies([1000,2000,5000,10000]),p=kies([2,3,4,5,6]),n=rnd(3,12),g=1+p/100,K=E/g**n;
+  return {tag:'contante waarde',ask:`Over ${n} jaar heb je ${eur(E)} nodig. De spaarrente is ${p}% per jaar.`,big:'Hoeveel moet je nu op de rekening zetten?',cap:['Contante waarde','Terug in de tijd: delen door de groeifactor.'],
+    scene:f=>beeld(graf([[f>=1?reeks(n,t=>K*g**t):[[n,E],[n,E]]]],{x1:n})+(f>=1?TX(200,284,`nu ${eur(K,2)}`,{m:17,k:KB.VAK}):''),'Grafiek die eindigt bij het doelbedrag',298),
+    steps:[{t:'Bedrag nu',type:'getal',hint:`Deel ${E} door ${nl4(g)}${sup(n)}. Rond af op centen.`,velden:[geld('nu (€)',K,.011)],diag:[[E*g**n,'Je rekent de verkeerde kant op. Nu heb je minder nodig dan later.'],[E*(1-p/100)**n,`Terugrekenen is delen door ${nl4(g)}, niet vermenigvuldigen met ${nl4(1-p/100)}.`]],tip:`${E} : ${nl4(g)}${sup(n)}`,uit:`${E} : ${nl4(g)}${sup(n)} ≈ ${eur(K,2)}`}],
+    res:eur(K,2)};
+}
+function vInleg(){
+  const a=kies([100,200,500,1000]),p=kies([2,3,4,5]),n=rnd(3,15),g=1+p/100,e=a*g*(g**n-1)/(g-1);
+  return {tag:'elk jaar inleggen',ask:`Je zet aan het begin van elk jaar ${eur(a)} op een rekening met ${p}% rente per jaar. Je doet dat ${n} keer.`,big:`Hoeveel staat er aan het eind van jaar ${n} op?`,cap:['Elk jaar inleggen','Som van een meetkundige rij.'],
+    scene:f=>beeld(graf([[reeks(n,t=>a*t),ROOD,true],...(f>=2?[[reeks(n,t=>a*g*(g**t-1)/(g-1))]]:[])],{x1:n})+TX(200,284,f>=2?`met rente ${eur(e,2)}`:'stippel: zonder rente',{m:15,k:f>=2?KB.VAK:ROOD}),'Grafiek van de inleg met en zonder rente',298),
+    steps:[{t:'De laatste inleg',tussen:true,type:'getal',hint:'De laatste inleg staat er precies één jaar op.',velden:[geld('bedrag (€)',a*g)],diag:[[a,'Ook de laatste inleg krijgt nog één jaar rente.']],tip:`${a} × ${nl4(g)}`,uit:`${a} × ${nl4(g)} = ${eur(a*g)}`},
+      {t:'Alles samen',type:'getal',hint:`Som = eerste term × (gⁿ − 1) : (g − 1). De eerste term is ${nl(a*g)}, g is ${nl4(g)} en n is ${n}.`,velden:[geld('totaal (€)',e,.02*n)],diag:[[a*(g**n-1)/(g-1),'Vergeet het laatste jaar rente niet: begin met de eerste term met rente.'],[n*a,'Dat is alleen de inleg, zonder rente.'],[n*a*g**n,'Niet elke inleg staat er even lang op.']],tip:`${nl(a*g)} × (${nl4(g)}${sup(n)} − 1) : ${nl4(g-1)}`,uit:`${nl(a*g)} × (${nl4(g)}${sup(n)} − 1) : ${nl4(g-1)} ≈ ${eur(e,2)}`}],
+    res:eur(e,2)};
+}
+/* ---------- opties ---------- */
+function vOptie(){
+  const call=Math.random()<.5,K=kies([40,50,80,100]),pr=rnd(3,8),S=K+kies([-20,-12,-6,-3,4,9,15,24]),u=Math.max(0,call?S-K:K-S),w=u-pr;
+  return {tag:call?'calloptie':'putoptie',ask:`Je koopt voor ${eur(pr)} een ${call?'calloptie: het recht om een aandeel te kopen':'putoptie: het recht om een aandeel te verkopen'} voor ${eur(K)}. Aan het eind staat de koers op ${eur(S)}.`,big:'Hoeveel winst of verlies maak je?',cap:[call?'Calloptie':'Putoptie','Het is een recht, geen plicht. De uitbetaling is nooit negatief.'],
+    scene:f=>{const x0=K-30,x1=K+30,X=x=>40+300*(x-x0)/60,Y=y=>120-y*3,F=x=>Math.max(0,call?x-K:K-x)-pr;return beeld(LN(40,120,340,120)+[K-20,K,K+20].map(t=>LN(X(t),117,X(t),125)+TX(X(t),166,t,{m:14})).join('')+TX(340,186,'koers aan het eind',{m:14,a:'end',k:BRUIN})+TX(30,125,'0',{m:14,a:'end'})+TX(34,20,'winst (€)',{m:14,a:'start',k:BRUIN})+PAD([[x0,F(x0)],[K,-pr],[x1,F(x1)]].map(([x,y])=>[X(x),Y(y)]),{k:KB.VAK,d:4})+(f>=2?LN(X(S),120,X(S),Y(w),{k:ROOD,s:1})+CI(X(S),Y(w),7,{k:2}):'')+TX(180,214,f>=2?`winst ${eur(w)}`:f>=1?`uitbetaling ${eur(u)}`:'',{m:18,k:KB.VAK}),'Winst van de optie bij elke koers',230);},
+    steps:[{t:'Uitbetaling aan het eind',type:'getal',hint:call?'Je koopt alleen als de koers hoger is dan de afgesproken prijs.':'Je verkoopt alleen als de koers lager is dan de afgesproken prijs.',velden:[geld('uitbetaling (€)',u)],diag:[[call?S-K:K-S,'Je hoeft het recht niet te gebruiken. De uitbetaling is dan 0.'],[Math.abs(S-K),`Bij deze koers gebruik je een ${call?'calloptie':'putoptie'} niet.`]],tip:call?`het grootste van ${S} − ${K} en 0`:`het grootste van ${K} − ${S} en 0`,uit:u?`${call?`${S} − ${K}`:`${K} − ${S}`} = ${eur(u)}`:'Je gebruikt het recht niet: € 0'},
+      {t:'Winst',type:'getal',hint:'Trek de prijs van de optie eraf. Zet bij verlies een minteken.',velden:[geld('winst (€)',w)],diag:[[u,'De optie heeft ook geld gekost.'],[-w,'Let op het teken.']],tip:`${u} − ${pr}`,uit:`${u} − ${pr} = ${eur(w)}`}],
+    res:`winst ${eur(w)}`};
+}
+const model=()=>{const S=kies([50,100,200]),u=kies([1.1,1.2,1.25,1.3]),d=kies([.7,.8,.9]),r=kies([0,.02,.04,.05]);return {S,u,d,r,q:(1+r-d)/(u-d)};};
+function vBoom1(){
+  const {S,u,d,r,q}=model(),call=Math.random()<.6,K=S,U=S*u,D=S*d,cu=Math.max(0,call?U-K:K-U),cd=Math.max(0,call?D-K:K-D),c=(q*cu+(1-q)*cd)/(1+r);
+  return {tag:'optieprijs in één stap',ask:`Een aandeel kost ${eur(S)}. Over een jaar is het ${eur(U)} of ${eur(D)}. De rente is ${nl(100*r)}%. Een ${call?'calloptie (recht om te kopen)':'putoptie (recht om te verkopen)'} heeft als afgesproken prijs ${eur(K)}.`,big:'Wat is de eerlijke prijs van de optie?',cap:['Optiemodel met één stap','q is de kans waarbij het aandeel gemiddeld net zoveel oplevert als de rente.'],
+    scene:f=>beeld(koersboom([[S],[U,D]],[[f>=3?c:null],f>=1?[cu,cd]:[null,null]])+(f>=2?TX(180,250,`q ≈ ${kd(q)}`,{m:17,k:KB.VAK}):''),'Koersboom met één stap',265),
+    steps:[{t:'Waarde van de optie over een jaar',tussen:true,type:'getal',hint:call?'Koers min afgesproken prijs, maar nooit minder dan 0.':'Afgesproken prijs min koers, maar nooit minder dan 0.',velden:[geld(`bij ${eur(U)}`,cu),geld(`bij ${eur(D)}`,cd)],tip:call?`${nl(U)} − ${K} en 0`:`0 en ${K} − ${nl(D)}`,uit:`${eur(cu)} en ${eur(cd)}`},
+      {t:'Rekenkans q op stijgen',type:'getal',hint:'q = (1 + rente − factor omlaag) : (factor omhoog − factor omlaag). Rond af op drie decimalen.',velden:[KB.kans('q',q)],diag:[[1-q,'Dat is de rekenkans op dalen.'],[.5,'q hangt af van de factoren en de rente, niet van een muntworp.']].filter(e=>Math.abs(e[0]-q)>.002),tip:`(${nl(1+r)} − ${nl(d)}) : (${nl(u)} − ${nl(d)})`,uit:`(${nl(1+r)} − ${nl(d)}) : (${nl(u)} − ${nl(d)}) ≈ ${kd(q)}`},
+      {t:'Prijs nu',type:'getal',hint:`Neem het gemiddelde met q en 1 − q. Deel door ${nl(1+r)}.`,velden:[geld('prijs (€)',c,.0006*S+.006)],diag:[[c*(1+r),`Reken nog één jaar terug: deel door ${nl(1+r)}.`]].filter(e=>Math.abs(e[0]-c)>.0006*S+.01),tip:`(${kd(q)} × ${nl(cu)} + ${kd(1-q)} × ${nl(cd)}) : ${nl(1+r)}`,uit:`(${kd(q)} × ${nl(cu)} + ${kd(1-q)} × ${nl(cd)}) : ${nl(1+r)} ≈ ${eur(c,2)}`}],
+    res:eur(c,2)};
+}
+function vBoom2(){
+  const S=100,[u,d]=kies([[1.1,.9],[1.2,.8],[1.2,.9],[1.3,.8]]),r=kies([0,.02,.04]),q=(1+r-d)/(u-d),K=kies([90,100,110]),L=[S*u*u,S*u*d,S*d*d].map(x=>rond(x,4)),v=L.map(x=>Math.max(0,x-K)),A=(q*v[0]+(1-q)*v[1])/(1+r),B=(q*v[1]+(1-q)*v[2])/(1+r),c=(q*A+(1-q)*B)/(1+r);
+  return {tag:'optieprijs in twee stappen',ask:`Een aandeel kost ${eur(S)}. Elk jaar gaat het keer ${nl(u)} of keer ${nl(d)}. De rente is ${nl(100*r)}% per jaar. Een calloptie loopt twee jaar, met afgesproken prijs ${eur(K)}. De rekenkans op stijgen is q = ${kd(q)}.`,big:'Wat is de eerlijke prijs van de optie?',cap:['Optiemodel met twee stappen','Werk van rechts naar links door de boom.'],
+    scene:f=>beeld(koersboom([[S],[S*u,S*d],L],[[f>=3?c:null],f>=2?[A,B]:[null,null],f>=1?v:[null,null,null]]),'Koersboom met twee stappen',270),
+    steps:[{t:'Waarde na twee jaar',tussen:true,type:'getal',hint:`Koers min ${K}, maar nooit minder dan 0.`,velden:L.map((x,i)=>geld(`bij ${eur(x)}`,v[i])),tip:`Trek ${K} af. Komt het onder 0, vul dan 0 in.`,uit:v.map(x=>eur(x)).join(' · ')},
+      {t:'Waarde na één jaar',tussen:true,type:'getal',hint:`Gemiddelde met q en 1 − q, gedeeld door ${nl(1+r)}. Rond af op centen.`,velden:[geld(`bij ${eur(S*u)}`,A,.031),geld(`bij ${eur(S*d)}`,B,.031)],tip:`(${kd(q)} × ${nl(v[0])} + ${kd(1-q)} × ${nl(v[1])}) : ${nl(1+r)}, en daarna met ${nl(v[1])} en ${nl(v[2])}`,uit:`${eur(A,2)} en ${eur(B,2)}`},
+      {t:'Prijs nu',type:'getal',hint:'Doe dezelfde stap nog een keer met deze twee waarden.',velden:[geld('prijs (€)',c,.031)],tip:`(${kd(q)} × ${kd(A,2)} + ${kd(1-q)} × ${kd(B,2)}) : ${nl(1+r)}`,uit:`(${kd(q)} × ${kd(A,2)} + ${kd(1-q)} × ${kd(B,2)}) : ${nl(1+r)} ≈ ${eur(c,2)}`}],
+    res:eur(c,2)};
+}
+const BASIS=[vWinst,vEnkel,vSamen,vAfschrijf,vRendement],MEER=[vTerug,vMaand,vContant,vInleg];
+const LEVELS=[
+  {id:1,title:'Winst en verlies',ex:'verschil : inkoop',desc:'Bereken winst of verlies in procenten.',maak:vWinst},
+  {id:2,title:'Enkelvoudige rente',ex:'elk jaar evenveel',desc:'De rente gaat steeds over het beginbedrag.',maak:vEnkel},
+  {id:3,title:'Samengestelde rente',ex:'begin × gⁿ',desc:'Je krijgt ook rente over de rente.',maak:vSamen},
+  {id:4,title:'Afschrijving',ex:'vast bedrag of percentage',desc:'Hoe snel wordt een ding minder waard?',maak:vAfschrijf},
+  {id:5,title:'Winst en verlies na elkaar',ex:'1,2 × 0,8 = 0,96',desc:'Bereken het rendement over twee jaar.',maak:vRendement},
+  {id:6,niv:HV,title:'Percentage en looptijd zoeken',ex:'wortel of logaritme',desc:'Reken terug vanuit het eindbedrag.',maak:vTerug},
+  {id:7,niv:HV,title:'Rente per maand',ex:'g¹² of g^(1 : 12)',desc:'Reken om tussen maand en jaar.',maak:vMaand},
+  {id:8,niv:HV,title:'Contante waarde',ex:'later : gⁿ',desc:'Hoeveel is geld van later nu waard?',maak:vContant},
+  {id:9,niv:HV,title:'Elk jaar inleggen',ex:'meetkundige reeks',desc:'Bereken het eindbedrag bij een vaste inleg.',maak:vInleg},
+  {id:10,niv:HO,title:'Opties: winst en verlies',ex:'recht, geen plicht',desc:'Bereken wat een optie oplevert.',maak:vOptie},
+  {id:11,niv:HO,title:'Optieprijs in één stap',ex:'rekenkans q',desc:'Bereken een eerlijke prijs met een kleine boom.',maak:vBoom1},
+  {id:12,niv:HO,title:'Optieprijs in twee stappen',ex:'van rechts naar links',desc:'Werk terug door een grotere boom.',maak:vBoom2},
+  {id:13,title:'Alles door elkaar',ex:'kies zelf de aanpak',desc:'Alle onderdelen van jouw niveau door elkaar.',maak:()=>kies(NIV==='havo'?BASIS:NIV==='ho'?[...BASIS,...MEER,vOptie,vBoom1,vBoom2]:[...BASIS,...MEER])()},
+];
+const startBeeld=()=>beeld(graf([[reeks(30,t=>1000+50*t),ROOD],[reeks(30,t=>1000*1.05**t)]],{h:210,punt:false}),'Enkelvoudige rente als rechte lijn en samengestelde rente als steeds steilere lijn',275);
+
+/* ---------- Vrij proberen ---------- */
+let V=Object.assign({modus:'sparen',K:1000,p:5,n:30,a:0,A:20000,R:2000,j:8,ap:25,S:100,X:100,u:1.2,d:.8,r:2,st:2,soort:'call'},lees('vrij',{}));
+const VMODI=[['sparen','Sparen en lenen'],['af','Afschrijven'],['optie','Opties']];
+const VELD={sparen:[['K','beginbedrag (€)'],['p','rente per jaar (%)'],['a','elk jaar erbij (€)']],af:[['A','aanschafprijs (€)'],['R','restwaarde (€)'],['ap','of: percentage per jaar']],optie:[['S','koers nu (€)'],['X','afgesproken prijs (€)'],['u','factor omhoog'],['d','factor omlaag'],['r','rente per stap (%)']]};
+function renderVrij(){
+  const m=V.modus;
+  $('#left').innerHTML=`<section class="card">${vrijKop('<p>Kies wat je wilt uitrekenen en vul je eigen getallen in. Je kunt ook een opgave van Oefenen narekenen: je vraag blijft daar staan. Dit lab geeft geen advies over geld.</p>','Vul bedragen en percentages in en bekijk het verloop.')}
+    <div class="pick"><h3>Wat wil je uitrekenen?</h3><span class="seg" role="group" aria-label="Onderdeel">${VMODI.map(([k,t])=>`<button type="button" data-modus="${k}" aria-pressed="${m===k}">${t}</button>`).join('')}</span></div>
+    <form class="velden" id="vf">${VELD[m].map(([k,t])=>`<label class="veld"><span>${t}</span><input id="v_${k}" inputmode="decimal" autocomplete="off" value="${nl4(V[k])}"></label>`).join('')}</form>
+    ${m==='sparen'?schuif('n','jaren',1,50,1,V.n):m==='af'?schuif('j','jaren',2,20,1,V.j):`<div class="pick"><span class="seg" role="group" aria-label="Soort optie">${[['call','call: recht om te kopen'],['put','put: recht om te verkopen']].map(([k,t])=>`<button type="button" data-soort="${k}" aria-pressed="${V.soort===k}">${t}</button>`).join('')}</span></div>`+schuif('st','stappen',1,3,1,V.st)}
+    <p class="formule" id="vform" aria-live="polite"></p><table class="telling"><tbody id="vtab"></tbody></table></section>`;
+  $('#left').querySelectorAll('[data-modus]').forEach(b=>b.onclick=()=>{V.modus=b.dataset.modus;renderVrij();$(`[data-modus="${V.modus}"]`).focus();});
+  $('#left').querySelectorAll('[data-soort]').forEach(b=>b.onclick=()=>{V.soort=b.dataset.soort;$('#left').querySelectorAll('[data-soort]').forEach(x=>x.setAttribute('aria-pressed',String(x===b)));vrijBeeld();});
+  $('#left').querySelectorAll('input[type=range]').forEach(s=>s.oninput=()=>{V[s.id.slice(2)]=+s.value;$('#o_'+s.id.slice(2)).textContent=nl(+s.value);vrijBeeld();});
+  $('#vf').onsubmit=e=>e.preventDefault();$('#left').querySelectorAll('#vf input').forEach(i=>i.oninput=()=>{const w=getal(i.value);if(w==null)return;V[i.id.slice(2)]=w;vrijBeeld();});
+  vrijBeeld();
+}
+/* Prijs van een optie in een boom met n stappen; geeft koersen en waarden per laag. */
+function optieboom(S,X,u,d,r,n,call){const q=(1+r-d)/(u-d),k=Array.from({length:n+1},(_,i)=>Array.from({length:i+1},(_,j)=>S*u**(i-j)*d**j)),v=[];v[n]=k[n].map(x=>Math.max(0,call?x-X:X-x));for(let i=n-1;i>=0;i--)v[i]=k[i].map((_,j)=>(q*v[i+1][j]+(1-q)*v[i+1][j+1])/(1+r));return {q,k,v};}
+function vrijBeeld(){
+  bewaar('vrij',V);const rw=(a,b)=>`<tr><td>${a}</td><td>${b}</td></tr>`,zet=(f,t='')=>{$('#vform').textContent=f;$('#vtab').innerHTML=t;};
+  if(V.modus==='sparen'){const {K,p,n,a}=V,g=1+p/100;if(!(K>=0&&a>=0&&K+a>0&&K<=1e7&&a<=1e6&&p>-100&&p<=50)){zet('Kies bedragen boven 0 en een rente tot en met 50%.');return;}
+    const s=[[0,K]];for(let t=1;t<=n;t++)s.push([t,(s[t-1][1]+a)*g]);const e=s[n][1],enk=reeks(n,t=>K+a*t+p/100*(K*t+a*t*(t+1)/2));
+    toon(beeld(graf([[enk,ROOD,true],[s]],{h:210,punt:n<=12}),`Verloop van het bedrag in ${n} jaar`,275));zet(`na ${n} jaar: ${eur(e,2)}`,rw('zelf ingelegd',eur(K+a*n,2))+rw('rente',eur(e-K-a*n,2))+rw('bij enkelvoudige rente',eur(enk[n][1],2))+(p>0?rw('verdubbelt zonder inleg na',`${kd(Math.log(2)/Math.log(g),1)} jaar`):''));caption('Rente op rente','De stippellijn is enkelvoudige rente. Na veel jaren wordt het verschil groot.');return;}
+  if(V.modus==='af'){const {A,R,j,ap}=V;if(!(A>0&&R>=0&&R<=A&&ap>=0&&ap<100&&A<=1e7)){zet('De restwaarde ligt tussen 0 en de aanschafprijs. Het percentage ligt onder 100.');return;}const l=reeks(j,t=>A-(A-R)*t/j),e=reeks(j,t=>A*(1-ap/100)**t);
+    toon(beeld(graf([[l,ROOD,true],[e]],{h:210}),'Waarde bij afschrijven met een vast bedrag en met een vast percentage',275));zet(`vast bedrag: ${eur((A-R)/j,2)} per jaar`,rw(`met ${nl(ap)}% per jaar, na ${j} jaar`,eur(e[j][1],2))+rw('na 1 jaar: vast bedrag',eur(l[1][1],2))+rw('na 1 jaar: percentage',eur(e[1][1],2))+(R>0?rw(`percentage dat ook op ${eur(R)} uitkomt`,`${kd(100*(1-(R/A)**(1/j)),1)}%`):''));caption('Twee manieren van afschrijven','Stippellijn: vast bedrag. Doorgetrokken lijn: vast percentage.');return;}
+  const {S,X,u,d,st}=V,r=V.r/100;if(!(S>0&&X>=0&&S<=9999&&d>0&&d<1+r&&u>1+r&&u<=3)){zet('De factor omlaag moet kleiner zijn dan 1 + rente, en de factor omhoog groter.');return;}
+  const b=optieboom(S,X,u,d,r,st,V.soort==='call');toon(beeld(koersboom(b.k,b.v),`Koersboom met ${st} stappen`,st>2?300:270));zet(`prijs nu ≈ ${eur(b.v[0][0],2)}`,rw('rekenkans q op stijgen',kd(b.q))+rw('rekenkans op dalen',kd(1-b.q))+rw('uitbetaling als je het recht nu gebruikt',eur(Math.max(0,V.soort==='call'?S-X:X-S))));caption('Optiemodel','Zwart is de koers, rood de waarde van de optie. Maak de factoren groter: de optie wordt duurder.');
+}
+
+/* ---------- Uitleg ---------- */
+const WALKS=[
+  {n:'Rente',s:[
+    {id:'winst',t:'Winst in procenten',p:'Een winkel koopt een fiets in voor € 200 en verkoopt die voor € 250. De winst is € 50. Vergelijk met de <b>inkoopprijs</b>: 50 : 200 × 100 = <b>25%</b>. Deel altijd door het bedrag waarmee je begon.',sc:()=>beeld(bal([['inkoop',200,1],['verkoop',250,2]])+TX(180,236,'50 : 200 = 25%',{m:18,k:KB.VAK}),'Inkoop 200 en verkoop 250',250)},
+    {id:'enkelvoudig',t:'Enkelvoudige rente',p:'Je leent € 1000 uit tegen 5% <b>enkelvoudige rente</b>. Elk jaar krijg je 5% van € 1000: € 50. Na 10 jaar is dat 1000 + 10 × 50 = <b>€ 1500</b>. De grafiek is een rechte lijn.',sc:()=>beeld(graf([[reeks(10,t=>1000+50*t),ROOD]],{h:200}),'Rechte lijn van 1000 naar 1500',265)},
+    {id:'samengesteld',t:'Samengestelde rente',p:'Laat je de rente staan, dan krijg je <b>rente op rente</b>. Elk jaar gaat het bedrag keer de <b>groeifactor</b> 1,05. Na 10 jaar heb je 1000 × 1,05¹⁰ ≈ <b>€ 1628,89</b>. De grafiek wordt steeds steiler.',sc:()=>beeld(graf([[reeks(10,t=>1000+50*t),ROOD,true],[reeks(10,t=>1000*1.05**t)]],{h:200}),'Kromme lijn boven de rechte lijn',265)},
+    {id:'afschrijven',t:'Afschrijving',p:'Spullen worden minder waard. Dat heet <b>afschrijven</b>. Met een vast bedrag: een bus van € 20.000 wordt elk jaar € 4000 minder waard. Met een vast percentage van 20% ga je elk jaar keer 0,8. In het begin gaat er dan veel af, later steeds minder.',sc:()=>beeld(graf([[reeks(5,t=>20000-4000*t),ROOD,true],[reeks(5,t=>20000*.8**t)]],{h:200}),'Rechte en kromme dalende lijn',265)},
+    {id:'na-elkaar',t:'Winst en verlies na elkaar',p:'Je belegging stijgt 20% en daalt daarna 20%. Je bent dan <b>niet</b> terug bij af. Reken met factoren: 1,2 × 0,8 = 0,96. Je hebt <b>4% verlies</b>. De daling gaat namelijk over een groter bedrag.',sc:()=>beeld(bal([['begin',1000,1],['na +20%',1200,2],['na −20%',960,3]])+TX(180,236,'1,2 × 0,8 = 0,96',{m:18,k:KB.VAK}),'Van 1000 via 1200 naar 960',250)}]},
+  {n:'Terugrekenen',s:[
+    {id:'percentage',t:'Percentage zoeken',p:'€ 1000 groeit in 8 jaar tot € 1300. De factor over 8 jaar is 1,3. Voor één jaar neem je de achtstemachtswortel: 1,3^(1 : 8) ≈ 1,0333. Dat is ongeveer <b>3,3%</b> per jaar.',sc:()=>beeld(graf([[reeks(8,t=>1000*1.3**(t/8))]],{h:200})+TX(200,280,'keer 1,3 in 8 jaar',{m:16,k:KB.VAK}),'Groei van 1000 naar 1300 in 8 jaar',292)},
+    {id:'looptijd',t:'Looptijd zoeken',p:'Wanneer is je geld <b>verdubbeld</b> bij 5% rente? Los op: 1,05ᵗ = 2. Dat geeft t = log(2) : log(1,05) ≈ 14,2. De rente komt aan het eind van het jaar, dus na <b>15 jaar</b>.',sc:()=>beeld(graf([[reeks(15,t=>1000*1.05**t)]],{h:200,lijn:2000}),'Groei tot voorbij 2000 euro',265)},
+    {id:'maand',t:'Van maand naar jaar',p:'Een lening kost 1% per maand. Dat is per jaar niet 12%, maar 1,01¹² ≈ 1,1268: <b>12,68%</b>. Je betaalt namelijk ook rente over de rente. Dat getal per jaar heet de <b>effectieve rente</b>.',sc:()=>beeld(graf([[reeks(12,t=>100+t),ROOD,true],[reeks(12,t=>100*1.01**t)]],{h:200,xn:'maand',van0:false}),'Groei in twaalf maanden',265)},
+    {id:'contant',t:'Contante waarde',p:'Over 5 jaar wil je € 1000 hebben. Bij 4% rente moet je nu 1000 : 1,04⁵ ≈ <b>€ 821,93</b> inleggen. Dat heet de <b>contante waarde</b>. Geld van later is nu dus minder waard.',sc:()=>beeld(graf([[reeks(5,t=>821.93*1.04**t)]],{h:200})+TX(200,280,'nu € 821,93 · later € 1.000',{m:16,k:KB.VAK}),'Groei van 821,93 naar 1000',292)},
+    {id:'inleg',t:'Elk jaar inleggen',p:'Je legt drie jaar lang aan het begin van het jaar € 100 in, tegen 5%. De eerste inleg groeit 3 jaar, de laatste 1 jaar: 100 × 1,05³ + 100 × 1,05² + 100 × 1,05 ≈ <b>€ 331,01</b>. Dat is een <b>meetkundige reeks</b>. Bij veel jaren gebruik je de somformule.',sc:()=>beeld(bal([['1e inleg',115.7625,1],['2e inleg',110.25,2],['3e inleg',105,3]])+TX(180,236,'samen € 331,01',{m:18,k:KB.VAK}),'Drie keer inleg met rente',250)}]},
+  {n:'Hbo en wo',s:[
+    {id:'optie',t:'Wat is een optie?',p:'Een <b>calloptie</b> is het recht om een aandeel later te kopen voor een afgesproken prijs. Is de koers dan lager, dan doe je niets. Je bent alleen de prijs van de optie kwijt. Een <b>putoptie</b> is het recht om te verkopen.',sc:()=>vOptieBeeld()},
+    {id:'model',t:'Een eerlijke prijs',p:'Een aandeel van € 100 wordt € 120 of € 80. De rente is 0%. Een calloptie met afgesproken prijs € 100 is dan € 20 of € 0 waard. Koop je een <b>half aandeel</b> en leen je € 40, dan krijg je precies hetzelfde: 60 − 40 = 20 of 40 − 40 = 0. Dat kost 50 − 40 = <b>€ 10</b>. Dat is dus de prijs.',sc:()=>beeld(koersboom([[100],[120,80]],[[10],[20,0]]),'Koersboom met één stap',240)},
+    {id:'rekenkans',t:'De rekenkans q',p:'Sneller gaat het met q = (1 + r − d) : (u − d). Hier is u de factor omhoog en d de factor omlaag. In het voorbeeld: (1 − 0,8) : (1,2 − 0,8) = 0,5. De prijs is het gemiddelde met q, gedeeld door 1 + r. Let op: q is <b>niet</b> de echte kans op stijgen.',sc:()=>{const b=optieboom(100,100,1.2,.8,0,2,true);return beeld(koersboom(b.k,b.v),'Koersboom met twee stappen',270);}}]},
+  {n:'Veelgemaakte fouten',s:[
+    {id:'fout-optellen',t:'Procenten optellen',p:'Percentages na elkaar mag je <b>niet optellen</b>. Vermenigvuldig de factoren.',sc:()=>foutBeeld('+50% en dan −50%\nis samen 0%','1,5 × 0,5 = 0,75\nis samen −25%')},
+    {id:'fout-terug',t:'Terug met het verkeerde percentage',p:'Terugrekenen na 25% korting doe je niet door er 25% bij te doen. <b>Deel door de factor</b>.',sc:()=>foutBeeld('na −25% is het € 60\noud: 60 × 1,25 = € 75','na −25% is het € 60\noud: 60 : 0,75 = € 80')},
+    {id:'fout-factor',t:'Verkeerde factor',p:'Bij 3% hoort de factor 1,03. Bij 1,3 heb je <b>30%</b>.',sc:()=>foutBeeld('3% erbij\nis keer 1,3','3% erbij\nis keer 1,03')}]},
+];
+function vOptieBeeld(){const X=x=>40+300*(x-70)/60,Y=y=>120-y*3.4;return beeld(LN(40,120,340,120)+[80,100,120].map(t=>LN(X(t),117,X(t),125)+TX(X(t),166,t,{m:14})).join('')+TX(340,186,'koers aan het eind',{m:14,a:'end',k:BRUIN})+TX(34,22,'winst (€)',{m:14,a:'start',k:BRUIN})+PAD([[70,-6],[100,-6],[130,24]].map(([x,y])=>[X(x),Y(y)]),{k:KB.VAK,d:4})+PAD([[70,24],[100,-6],[130,-6]].map(([x,y])=>[X(x),Y(y)+3]),{k:ROOD,d:3,s:1})+TX(300,30,'call',{m:16,k:KB.VAK,a:'start'})+TX(84,40,'put',{m:16,k:ROOD,a:'start'})+TX(180,214,'prijs van de optie: € 6',{m:16}),'Winst van een calloptie en een putoptie bij elke koers',230);}
+const LAB={id:'rente-en-beleggen',NIVEAUS:[['havo','havo'],['vwo','vwo'],['ho','hbo/wo']],uitlegNiv:{vwo:['percentage','looptijd','maand','contant','inleg'],ho:['optie','model','rekenkans']},titel:'Rente en beleggen',LEVELS,startBeeld,startCap:'Rechte lijn: enkelvoudig. Kromme lijn: rente op rente.',WALKS,HULP,renderVrij,
+  leerpadNoot:'Wil je iets narekenen? Dat kan bij <i>Vrij proberen</i>. Je vraag blijft dan staan. Alle bedragen zijn verzonnen.',
+  uitlegInfo:['Waarom rekenen met rente?','Bij sparen, lenen en beleggen verandert een bedrag in de tijd. Met groeifactoren reken je vooruit en terug.'],
+  doelen:['Je kunt winst en verlies in procenten berekenen.','Je kunt rekenen met enkelvoudige en samengestelde rente.','Je kunt afschrijven met een vast bedrag en met een vast percentage.','Je kunt het rendement over meer jaren berekenen.','Vwo: je kunt het percentage en de looptijd terugrekenen.','Vwo: je kunt rente omrekenen tussen maand en jaar.','Vwo: je kunt een contante waarde en een vaste jaarlijkse inleg berekenen.','Hbo/wo: je kunt de winst van een optie en een eerlijke prijs berekenen met een boom.'],
+  opRij:`<table><thead><tr><th>Vraag</th><th>Berekening</th></tr></thead><tbody>
+    <tr><td>winst in procenten</td><td>winst : inkoop × 100</td></tr><tr><td>enkelvoudige rente</td><td>K + n × rente per jaar</td></tr><tr><td>samengestelde rente</td><td>K × gⁿ</td></tr><tr><td>percentage per jaar</td><td>g = (eind : begin)^(1 : n)</td></tr><tr><td>looptijd</td><td>t = log(eind : begin) : log(g)</td></tr>
+    <tr><td>van maand naar jaar</td><td>g¹²</td></tr><tr><td>contante waarde</td><td>eindbedrag : gⁿ</td></tr><tr><td>elk jaar inleg a</td><td>a × g × (gⁿ − 1) : (g − 1)</td></tr><tr><td>optieprijs in één stap</td><td>(q × waarde omhoog + (1 − q) × waarde omlaag) : (1 + r)</td></tr></tbody></table>
+    <p class="hand">Procenten na elkaar? Vermenigvuldig de factoren. Terug in de tijd? Deel door de factor.</p>`};
+start();
+</script>
+</body>
+</html>

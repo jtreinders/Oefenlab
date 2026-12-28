@@ -59,14 +59,14 @@ DOCENT={'stoffenlab':'<details class="card docent uitklap"><summary>Voor de doce
   '<p><b>Links.</b> <code>?niveau=onder</code>, <code>vmbo</code> of <code>havo</code> kiest het niveau, <code>?tab=oefenen</code> of <code>uitleg</code> het tabblad. Voortgang staat alleen in deze browser.</p>\n'
   '</div></details>\n',
  'scheidingslab':'<details class="card docent uitklap"><summary>Voor de docent: inhoud, nakijken en model</summary><div class="theory">\n'
-  '<p><b>Inhoud.</b> Vier onderdelen: filtreren, bezinken en centrifugeren; extraheren en adsorberen; indampen en destilleren; de goede methode kiezen. Chromatografie zit niet in dit lab. De opgaven zijn op vmbo en havo/vwo gelijk; alleen de voortgang wordt per niveau bewaard.</p>\n'
+  '<p><b>Inhoud.</b> Vier onderdelen: filtreren, bezinken en centrifugeren; extraheren en adsorberen; indampen en destilleren; de goede methode kiezen. Chromatografie zit niet in dit lab. De uitleg en de opgaven zijn op elk niveau gelijk. Daarom is er geen niveaukeuze.</p>\n'
   '<p><b>Nakijken.</b> De opgaven zijn meerkeuze en koppelvragen, zonder rekenen. Na een fout krijgt de leerling uitleg en kan hij verbeteren.</p>\n'
   '<p><b>Hulp.</b> Een ronde is 6 opgaven; 5 foutloos is gehaald. Na 2 opgaven foutloos op rij (daarna 3) wordt de hulp minder, na een fout weer meer. Met <i>Doe alles voor</i> maakt de app de opgave stap voor stap af. Die telt als <i>antwoord bekeken</i>. Onder <i>Eigen mix</i> kies je zelf de onderdelen, de hulp en het aantal opgaven. Daar zet je ook de vraag vooraf uit.</p>\n'
   '<p><b>Model.</b> Je ziet de opstelling en de deeltjes tegelijk. De deeltjes zijn schematisch en niet op schaal; de aantallen zijn een voorbeeld. De scheiding is in beeld vollediger dan in een echte proef. Bij alcohol en water is het eerste destillaat rijker aan alcohol, niet zuiver.</p>\n'
-  '<p><b>Links.</b> <code>?niveau=vmbo</code> of <code>havo</code> kiest het niveau, <code>?tab=oefenen</code> of <code>uitleg</code> het tabblad en <code>?onderdeel=</code> het onderdeel: <code>sf</code> filtreren, <code>se</code> extraheren, <code>sk</code> indampen en destilleren, <code>sch</code> kiezen. Voortgang staat alleen in deze browser.</p>\n'
+  '<p><b>Links.</b> <code>?tab=oefenen</code> of <code>uitleg</code> kiest het tabblad en <code>?onderdeel=</code> het onderdeel: <code>sf</code> filtreren, <code>se</code> extraheren, <code>sk</code> indampen en destilleren, <code>sch</code> kiezen. Voortgang staat alleen in deze browser.</p>\n'
   '</div></details>\n',
  'meetlab':'<details class="card docent uitklap"><summary>Voor de docent: inhoud, nakijken en model</summary><div class="theory">\n'
-  '<p><b>Inhoud.</b> Negen onderdelen: grootheden en eenheden, massa omrekenen, volume bepalen, voorvoegsels, machten van tien, significante cijfers, massa- en volumepercentage, verhoudingstabel en concentratie in g/L. Havo/vwo heeft dezelfde onderdelen met moeilijkere opgaven, zoals machten van 10⁻⁹ tot en met 10⁹ (vmbo: 10⁻⁶ tot en met 10⁶).</p>\n'
+  '<p><b>Inhoud.</b> Negen onderdelen: grootheden en eenheden, massa omrekenen, volume bepalen, voorvoegsels, machten van tien, significante cijfers, massa- en volumepercentage, verhoudingstabel en concentratie in g/L. De uitleg is op elk niveau gelijk. Bij <i>Oefenen</i> kies je de moeilijkheid van de vragen. Havo/vwo heeft moeilijkere opgaven, zoals machten van 10⁻⁹ tot en met 10⁹ (vmbo: 10⁻⁶ tot en met 10⁶).</p>\n'
   '<p><b>Nakijken.</b> Omrekenen moet precies kloppen (binnen 0,1%). Bij een maatcilinder is een half schaalstreepje verschil goed, bij twee aflezingen samen een heel streepje. Percentages en concentraties zijn goed binnen ongeveer 1%. De app let alleen bij het onderdeel <i>Significante cijfers</i> op het aantal cijfers. Daar kiest de leerling de goede afronding.</p>\n'
   '<p><b>Hulp.</b> Een ronde is 6 opgaven; 5 foutloos is gehaald. Na 2 opgaven foutloos op rij (daarna 3) wordt de hulp minder, na een fout weer meer. Met <i>Doe alles voor</i> maakt de app de opgave stap voor stap af. Die telt als <i>antwoord bekeken</i>. Onder <i>Eigen mix</i> kies je zelf de onderdelen, de hulp en het aantal opgaven. Daar zet je ook de vraag vooraf uit.</p>\n'
   '<p><b>Afspraken.</b> Nullen vooraan tellen niet mee als significant cijfer, nullen achteraan na de komma wel. Bij × en : telt het kleinste aantal significante cijfers, bij + en − het kleinste aantal cijfers achter de komma.</p>\n'
@@ -101,7 +101,8 @@ for aid,(vak,t,sub,desc,nxt) in APPS.items():
     # Tabbladen en knop staan samen in één groep, zodat de knop niet in zijn eentje naar een tweede regel springt (#542).
     h=h.replace('    <nav class="tabs"','    <div class="tabs-leren">\n    <nav class="tabs"',1)
     h=h.replace('    </nav>\n  </header>',f'    </nav>\n    <a class="leren-link" href="../leren/index.html?lab={aid}">Zo leer je dit</a>\n    </div>\n  </header>')
-  if aid=='scheidingslab':
+  if aid=='scheidingslab':   # op elk niveau gelijk: geen niveaukeuze (LABSTIJL.md §4a)
+    h,n=re.subn(r'    <div class="nivwrap">.*</div></div>\n','',h); assert n==1
     link='<a class="leren-link" href="../toetslab/toetslab.html?toets=scheidingslab">Oefentoets Scheidingsmethoden</a>'
     h=h.replace('  </header>',f'    {link}\n  </header>',1)
   # Stoffen onderbouw hergebruikt de proefopstellingen; de tweestapsproef

@@ -133,7 +133,9 @@ export function mount(app) {
   best.verdieping ??= {};
   const free = app.restore(read(settings,{}));
   const levels = app.levels;
-  let level = free.level;
+  /* Eén niveaukeuze voor de hele site (gedeeld/niveau.js). De ids basis en verdieping blijven, zodat voortgang en instellingen blijven werken. */
+  const NIVEAUS = [{id: 'basis', naam: 'vmbo'}, {id: 'verdieping', naam: 'havo/vwo', extra: app.extra || 'een verdieping bij de uitleg en een extra stap bij de opdrachten'}];
+  let level = free.level = window.Niveau.start(NIVEAUS,free.level);
   let mode = '';
   let step = 0;
   let round = null;
@@ -339,10 +341,13 @@ export function mount(app) {
 
   const levelSelect = $('#niveau');
   levelSelect.value = level;
+  window.Niveau.regel(NIVEAUS,level);
   levelSelect.addEventListener('change',() => {
     rounds[level] = round;
     free.level = level = levelSelect.value;
     round = rounds[level];
+    window.Niveau.bewaar(NIVEAUS,level);
+    window.Niveau.regel(NIVEAUS,level);
     write(settings,free);
     if (mode === 'oefen') renderPractice();
     if (mode === 'uitleg') renderLesson();

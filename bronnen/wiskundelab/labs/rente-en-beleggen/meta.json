@@ -1,0 +1,9 @@
+{
+ "titel": "Rente en beleggen",
+ "paginatitel": "Rente en beleggen – sparen, lenen en opties",
+ "ondertitel": "rekenen met geld en tijd",
+ "beschrijving": "Reken met winst en verlies, enkelvoudige en samengestelde rente, afschrijving, inleg en een eenvoudig model voor opties.",
+ "beeldnaam": "Het verloop van het geld",
+ "delen": ["kans"],
+ "scripts": ["uitlegbeeld.js"]
+}

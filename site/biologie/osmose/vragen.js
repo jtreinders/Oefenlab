@@ -464,6 +464,6 @@ const potentiaal = {
 
 export const niveaus = {
   bk: { naam: 'vmbo-b/k', levels: [instap, cellen] },
-  gt: { naam: 'vmbo-gt/havo', levels: [instap, cellen, begrip] },
+  gt: { naam: 'vmbo-gt', levels: [instap, cellen, begrip] },
   hv: { naam: 'havo/vwo', levels: [begrip, concentratie, potentiaal] }
 };

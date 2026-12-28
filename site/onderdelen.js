@@ -342,7 +342,7 @@ window.ONDERDELEN = [
     titel: "Osmose", soort: "Lab",
     schooltype: "beide", bouw: "beide", kwaliteitsstatus: "ontwikkeling",
     tekst: "Zet een cel in zoet, gelijk en zout water. Zie turgor en plasmolyse en oefen met het model.",
-    zoektekst: "Zet een plantencel en een dierlijke cel in zoet water, water dat even zout is als de cel, en zout water. Voorspel wat er gebeurt en zie de celinhoud loslaten van de celwand (plasmolyse). Drie niveaus: vmbo-b/k, vmbo-gt/havo en havo/vwo met mOsm/L en waterpotentiaal.",
+    zoektekst: "Zet een plantencel en een dierlijke cel in zoet water, water dat even zout is als de cel, en zout water. Voorspel wat er gebeurt en zie de celinhoud loslaten van de celwand (plasmolyse). Vmbo-b/k en vmbo-gt met drie baden, en een eigen pagina voor havo/vwo met mOsm/L en waterpotentiaal.",
     plaatje: "img/osmoselab.jpg",
     bestand: "biologie/osmose/osmoselab.html"
   },
@@ -1982,6 +1982,15 @@ window.ONDERDELEN = [
     bestand: "wiskunde/kansverdelingen.html"
   },
   {
+    vak: "wiskunde", onderwerp: "procenten",
+    titel: "Steekproef en toetsen",
+    schooltype: "havo/vwo", bouw: "bovenbouw", kwaliteitsstatus: "ontwikkeling",
+    soort: "Lab",
+    tekst: "Zeg iets over een grote groep met een steekproef. Toets een vermoeden en onderzoek een verband.", zoektekst: "Statistiek, betrouwbaarheidsinterval, aselect, phi, effectgrootte, spreidingsdiagram, correlatie, regressielijn, residu, nulhypothese, overschrijdingskans, p-waarde, significantie, t-toets, chi-kwadraat, onderscheidend vermogen, kleinste kwadraten.",
+    plaatje: "img/steekproef-en-toetsen.jpg",
+    bestand: "wiskunde/steekproef-en-toetsen.html"
+  },
+  {
     vak: "rekenen", onderwerp: "rekenen",
     titel: "Rekenmachine fx-82NL+",
     schooltype: "geen", bouw: "geen",
@@ -1998,6 +2007,24 @@ window.ONDERDELEN = [
     tekst: "Reken met blokken getallen, vervorm het vlak en los stelsels op.", zoektekst: "Matrices optellen en vermenigvuldigen, de determinant, de inverse, een stelsel met twee of drie onbekenden oplossen, de regel van Cramer en vegen. Zie wat een matrix met het vlak doet: draaien, spiegelen en vergroten.",
     plaatje: "img/matrices.jpg",
     bestand: "wiskunde/matrices.html"
+  },
+  {
+    vak: "wiskunde", onderwerp: "verdieping",
+    titel: "Kegelsneden",
+    schooltype: "vwo", bouw: "bovenbouw", hogeronderwijs: true, kwaliteitsstatus: "ontwikkeling",
+    soort: "Lab",
+    tekst: "Snij een kegel door en reken met de parabool, ellips en hyperbool.", zoektekst: "Herken kegelsneden aan de vergelijking. Bereken brandpunt, richtlijn, halve assen, asymptoten en excentriciteit. Werk met verschoven krommen, een parametervoorstelling, een raaklijn en snijpunten met een lijn.",
+    plaatje: "img/kegelsneden.jpg",
+    bestand: "wiskunde/kegelsneden.html"
+  },
+  {
+    vak: "wiskunde", onderwerp: "verdieping",
+    titel: "Rente en beleggen",
+    schooltype: "havo/vwo", bouw: "bovenbouw", kwaliteitsstatus: "ontwikkeling",
+    soort: "Lab",
+    tekst: "Reken met rente op rente, afschrijving, vaste inleg en een eenvoudig model voor opties.", zoektekst: "Financiële wiskunde, winst en verlies, enkelvoudige rente, samengestelde rente, groeifactor, effectieve rente, contante waarde, meetkundige reeks, sparen, lenen, rendement, calloptie, putoptie, binomiaal model.",
+    plaatje: "img/rente-en-beleggen.jpg",
+    bestand: "wiskunde/rente-en-beleggen.html"
   },
 
   /* ================= Natuurkunde ================= */
@@ -2119,7 +2146,7 @@ window.ONDERDELEN = [
     vak: "natuurkunde", onderwerp: "elektriciteit",
     titel: "Elektrische velden", schooltype: "havo/vwo", bouw: "beide", kwaliteitsstatus: "ontwikkeling",
     soort: "Lab",
-    tekst: "Wrijf een ballon op, bekijk veldlijnen en versnel een elektron tussen twee platen.", zoektekst: "Statische elektriciteit, lading, wrijven, aantrekken en afstoten, influentie, aarden, vonk, wet van Coulomb, veldlijnen, elektrische veldsterkte, homogeen veld, condensatorplaten, elektronvolt, versnelspanning en röntgenbuis. Klas 3 havo en vwo en vwo bovenbouw.",
+    tekst: "Wrijf een ballon op, bekijk veldlijnen en versnel een elektron tussen twee platen.", zoektekst: "Statische elektriciteit, lading, wrijven, aantrekken en afstoten, influentie, aarden, vonk, wet van Coulomb, veldlijnen, elektrische veldsterkte, homogeen veld, condensatorplaten, elektronvolt, versnelspanning en röntgenbuis. Klas 3 havo en vwo, en een eigen pagina voor vwo bovenbouw.",
     plaatje: "img/elektrische-velden.jpg",
     bestand: "natuurkunde/elektrische-velden/index.html"
   },

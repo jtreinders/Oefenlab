@@ -10,6 +10,7 @@
      Niveau.regel(LIJST, NIV);                    // zet of ververst de regel "Extra op havo/vwo: …" onder de kop
      Niveau.label(LIJST, NIV, id => boolean);     // label bij een stap of oefening; de functie zegt of hij op dat niveau voorkomt
      Niveau.paginas(LIJST, 'vmbo');               // niveaus op een eigen pagina: {id: 'havo', naam: 'havo', pagina: 'vwo.html?niveau=havo'}
+     Niveau.moeilijkheid(TAB === 'oefen');        // alleen de vragen verschillen: de keuze heet Moeilijkheid en staat alleen bij Oefenen
    Een samengevoegd niveau houdt zijn oude ids in `ook`, zodat links en voortgang blijven werken: {id: 'havo', naam: 'havo/vwo', ook: ['vwo']}.
    Het naamveld bepaalt bij welk schooltype een niveau hoort; met `soort: ['gt']` geef je dat zelf op. */
 (function () {
@@ -63,18 +64,39 @@
     return ` <span class="nivlabel">${i === lijst.length - 1 ? '' : 'vanaf '}${lijst[i].naam}</span>`;
   }
   /* Niveaus op een eigen pagina. Een klik op zo'n niveaulink wordt onthouden. Met `hier` (het niveau van deze pagina) gaat een leerling
-     die eerder een ander niveau koos meteen naar die pagina. Niet bij een link met ? of #, en niet als hij terugkomt van een hulplink. */
-  function paginas(lijst, hier) {
+     die eerder een ander niveau koos meteen naar die pagina. Een oude link met ?niveau= gaat naar de goede pagina, met de rest van de link erbij.
+     Verder niet bij een link met ? of #, en niet als hij terugkomt van een hulplink. `eigen` is het niveau dat dit lab zelf bewaarde. */
+  function paginas(lijst, hier, eigen) {
     document.querySelectorAll('.nivlink').forEach(a => a.addEventListener('click', () => {
       const n = lijst.find(x => x.pagina === a.getAttribute('href'));
       if (n) bewaar(lijst, n.id);
     }));
-    if (!hier || location.search || location.hash) return;
+    if (!hier) return;
+    const zoek = new URLSearchParams(location.search), link = vind(lijst, zoek.get('niveau'));
+    if (link?.pagina) {
+      const doel = new URL(link.pagina, location.href);
+      zoek.forEach((w, k) => { if (k !== 'niveau') doel.searchParams.set(k, w); });
+      doel.hash = location.hash;
+      location.replace(doel.href); return;
+    }
+    if (location.search || location.hash) return;
     try { if (JSON.parse(sessionStorage.getItem('oefenlab_uitleghulp_terug') || 'null')?.pad === location.pathname) return; } catch (e) { /* geen hulplink */ }
-    const site = gekozen(), past = n => soorten(n).some(s => site.includes(s));
+    const site = gekozen(), past = n => soorten(n).some(s => site.includes(s)), eigenN = vind(lijst, eigen);
+    if (eigenN && (!site.length || past(eigenN))) { if (eigenN.pagina) location.replace(eigenN.pagina); return; }
     if (!site.length || past(vind(lijst, hier))) return;
     const n = lijst.find(x => x.pagina && past(x));
     if (n) location.replace(n.pagina);
   }
-  window.Niveau = {start, bewaar, regel, label, paginas, soorten, gekozen};
+  /* Verschillen alleen de vragen, dan hoort de keuze niet in de kop. Roep dit aan bij elke wissel van tabblad. */
+  function moeilijkheid(bijOefenen) {
+    const wrap = document.querySelector('#niv')?.closest('.nivwrap'), kop = document.querySelector('header.top');
+    if (!wrap) return;
+    if (kop?.contains(wrap)) {
+      kop.after(wrap); wrap.classList.add('moeilijk');
+      wrap.querySelector('span').textContent = 'moeilijkheid van de vragen';
+      wrap.querySelector('#niv').setAttribute('aria-label', 'Moeilijkheid van de vragen');
+    }
+    wrap.hidden = !bijOefenen;
+  }
+  window.Niveau = {start, bewaar, regel, label, paginas, moeilijkheid, soorten, gekozen};
 })();

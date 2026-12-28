@@ -9,9 +9,9 @@ function laad(){
   const nodes=new Map();
   const element=(s)=>{if(!nodes.has(s))nodes.set(s,{innerHTML:'',hidden:false,querySelectorAll:()=>[],setAttribute(){},addEventListener(){},classList:{remove(){}}});return nodes.get(s)};
   const document={querySelector:element,querySelectorAll:()=>[],body:element('body'),addEventListener(){}};
-  const api=new Function('window','HULP','document','location','localStorage','matchMedia','maakOefenen','keuzestap','schud','kies',code+
+  const api=new Function('window','Niveau','HULP','document','location','localStorage','matchMedia','maakOefenen','keuzestap','schud','kies',code+
     '\nreturn {WALK,LAGEN,LEVELS,vraag,stap(i){W=i;renderUitleg();},element:$};');
-  return api(venster,{},document,{search:'?tab=uitleg'},{getItem:()=>null,setItem(){}},()=>({matches:true}),()=>({bezig:()=>false,render(){}}),(...a)=>a,a=>a,a=>a[0]);
+  return api(venster,{start:l=>l[0].id,bewaar(){},moeilijkheid(){}},{},document,{search:'?tab=uitleg'},{getItem:()=>null,setItem(){}},()=>({matches:true}),()=>({bezig:()=>false,render(){}}),(...a)=>a,a=>a,a=>a[0]);
 }
 test('bestaande uitleg en vijf bestuurslagen renderen',()=>{
   const a=laad();
