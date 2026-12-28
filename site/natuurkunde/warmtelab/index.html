@@ -304,7 +304,19 @@ function tekenMengen(){
   g+=tekst(320,by-10,`${B.blok||'warm'}: ${komma(Math.round(Ta*10)/10)} °C`,INK,'middle',14,'font-weight="700"');
   g+=tekst(320,330,`water: ${komma(Math.round(Tw*10)/10)} °C`,INK,'middle',14,'font-weight="700"');
   // warmtepijl
-  if(f>0&&f<1)g+=`<path d="M320 ${by+60} L320 ${by+90}" stroke="${WARM}" stroke-width="5" class="stroomlijn"/>`;
+  if(f>0&&f<1)g+=`<path d="M360 ${by+22} h34 M280 ${by+34} h-34" stroke="${WARM}" stroke-width="5" class="stroomlijn"/>`;
+  // vergrootglas op de rand van het blok: snelle deeltjes stoten langzame aan
+  if(B.blok&&f>0){
+    const X=98,Y=215,R=74,am=T=>.6+Math.max(0,T)/22,verschil=Math.max(0,Math.min(1,(Ta-Tw)/50));
+    g+=`<path d="M285 ${by+12}L${X+66} ${Y-34}M285 ${by+18}L${X+66} ${Y+34}" stroke="${GRIJS}" stroke-width="1.5" stroke-dasharray="4 4"/><circle cx="${X}" cy="${Y}" r="${R}" fill="#fff"/><clipPath id="mengloep"><circle cx="${X}" cy="${Y}" r="${R}"/></clipPath>`;
+    LEEFT=t=>{let s=`<g clip-path="url(#mengloep)"><rect x="${X-R}" y="${Y-R}" width="${R}" height="${2*R}" fill="${tempKleur(Ta)}" opacity=".25"/><rect x="${X}" y="${Y-R}" width="${R}" height="${2*R}" fill="${tempKleur(Tw)}" opacity=".25"/>`;
+      const bol=(x,y,k)=>`<circle cx="${f1(x)}" cy="${f1(y)}" r="7" fill="${k}" stroke="${INK}" stroke-width="1"/>`,a=am(Ta),w=am(Tw);
+      for(let i=0;i<5;i++)for(let j=-5;j<=5;j++)s+=bol(X-9-i*16+a*Math.sin(t*13+i*2.1+j*1.3),Y+j*16+a*Math.cos(t*12+i*1.7+j*2.3),'#d98c5f');
+      for(let i=0;i<4;i++)for(let j=-4;j<=4;j++)s+=bol(X+13+i*19+(j%2?7:0)+w*1.7*Math.sin(t*(4+i%3)+i*2.7+j*1.9),Y+j*18+w*1.7*Math.cos(t*(3.6+j%2)+i*1.1+j*2.9),'#93c5fd');
+      if(verschil>.01)for(let k=0;k<3;k++){const u=(t*.7+k/3)%1,x=X-34+u*68,y=Y-34+k*34;s+=`<path d="M${f1(x)} ${y}h16m-6-5l6 5l-6 5" fill="none" stroke="${WARM}" stroke-width="3" opacity="${f1(Math.min(1,.25+verschil)*Math.sin(Math.PI*u))}"/>`;}
+      return s+'</g>';};
+    g+=`<g id="leeft">${LEEFT(KLOK)}</g><circle cx="${X}" cy="${Y}" r="${R}" fill="none" stroke="${INK}" stroke-width="2.5"/>`+tekst(X-8,Y-R-10,B.blok,INK,'end',14,'font-weight="700"')+tekst(X+8,Y-R-10,'water',INK,'start',14,'font-weight="700"')+tekst(X,Y+R+20,verschil>.01?'warmte gaat naar het water':'even warm',INK,'middle',14);
+  }
   // balken Q
   if(reken()&&B.blok){
     const Qaf=B.m1*cb*(B.T1-Ta),Qop=B.m2*cw*(Tw-B.T2),max=B.m1*cb*(B.T1-Te)||1;
@@ -556,7 +568,7 @@ function start(){
     wand:{scene:'wand',wand:V.wand,A:V.A,d:V.dmm/1000,dT:V.dT},
     uitzetten:{scene:'uitzetten',modus:V.uz,metaal:V.metaal,L:V.Lu,T:V.uz==='staaf'?V.Tu:V.Tbi},
     kelvin:{scene:'kelvin',T:V.Tk}}[s.id];
-  zetBeeld({...o,klaar:true});vrijBij(true);speelKnop();
+  zetBeeld({...o,klaar:s.id!=='mengen'});vrijBij(true);speelKnop();   // mengen begint met het blok boven het water
 }
 function vrijBij(volledig=true){
   const s=SCENES[V.i];let rijen=[],cap=['',''],uit='';

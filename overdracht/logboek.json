@@ -14531,6 +14531,26 @@
     ]
   },
   {
+    "id": "kern-opbouwen-warmte-rand",
+    "publicatiedatum": null,
+    "titel": "Bouw een kern op en kijk naar de rand van een warm blok",
+    "omschrijving": "Bij Kern- en deeltjesprocessen vormen losse deeltjes samen een kern en zie je processen echt gebeuren. Bij Warmte zie je hoe een warm blok zijn warmte aan het water geeft.",
+    "vak": "natuurkunde",
+    "lab": null,
+    "onderdeel": "Hulpknoppen in de uitleg",
+    "url": null,
+    "type": "verbeterd",
+    "prs": [
+      2663
+    ],
+    "status": "concept",
+    "publicatiebewijs": null,
+    "bewijsbestanden": [
+      "natuurkunde/kern-deeltjesprocessen/procesbeeld.js",
+      "natuurkunde/warmtelab/index.html"
+    ]
+  },
+  {
     "id": "natuurkunde-drie-oefentoetsen",
     "publicatiedatum": null,
     "titel": "Drie nieuwe oefentoetsen bij natuurkunde",
