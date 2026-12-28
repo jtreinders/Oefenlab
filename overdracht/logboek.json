@@ -15693,5 +15693,25 @@
       "gedeeld/niveau.js",
       "gedeeld/stappenlab.js"
     ]
+  },
+  {
+    "id": "niveaukeuze-dertien-labs",
+    "publicatiedatum": null,
+    "titel": "Zien wat er op jouw niveau bij komt",
+    "omschrijving": "In dertien labs voor scheikunde en natuurkunde zie je nu welke uitleg alleen bij een hoger niveau hoort.",
+    "vak": "scheikunde",
+    "lab": "scheikunde/redox/index.html",
+    "onderdeel": null,
+    "url": null,
+    "type": "verbeterd",
+    "prs": [
+      2719
+    ],
+    "status": "concept",
+    "publicatiebewijs": null,
+    "bewijsbestanden": [
+      "scheikunde/redox/app.js",
+      "natuurkunde/warmtelab/index.html"
+    ]
   }
 ]
