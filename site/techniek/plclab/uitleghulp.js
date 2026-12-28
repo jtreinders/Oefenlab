@@ -2,6 +2,7 @@
 // Spaarzaam: alleen een knop bij een echt struikelpunt of bij iets verrassends. Eigen getallen, geen antwoorden van oefenvragen.
 // De getallen worden nagerekend in bronnen/tests/uitleghulp-techniek-ronde-10.test.mjs.
 import './uitleganimaties.js';
+import './hulpanimaties.js';
 
 export const HULP = {
   'wat-is-plc': { geen: 'De stap benoemt ingang, programma en uitgang. Het beeld laat ze zien.' },
@@ -14,6 +15,7 @@ export const HULP = {
   contactplan: { geen: 'De stap benoemt de tekens. Hoe je een sport leest, staat bij EN en OF.' },
   'maak-verbreek': {
     snap: `<p>Verwarrend: het woord verbreekcontact gaat soms over de <strong>knop</strong> en soms over het <strong>teken in het programma</strong>. Houd ze uit elkaar. Neem de deur van een machine met een verbreekschakelaar: deur dicht geeft 1.</p>
+      <div data-uh-anim="plc-machinedeur"></div>
       <div class="tabelvak"><table><thead><tr><th>Wat gebeurt er?</th><th>Ingang</th><th>Contact | |</th></tr></thead><tbody>
       <tr><td>deur dicht</td><td>1</td><td>dicht: mag draaien</td></tr>
       <tr><td>deur open</td><td>0</td><td>open: stopt</td></tr>
@@ -33,6 +35,7 @@ export const HULP = {
   niveauregeling: { geen: 'De stap vertelt zelf waarom er twee sensoren nodig zijn.' },
   timers: {
     snap: `<p>Waarom zit er een <strong>timer</strong> in, als je toch al twee knoppen nodig hebt? Stel dat iemand één knop vastzet, zodat hij een hand vrij heeft.</p>
+      <div data-uh-anim="plc-vastgezet"></div>
       <ol><li>Die knop is altijd ingedrukt. T1 is dus allang klaar met tellen.</li>
       <li>In het programma staat van T1 een verbreekcontact. Dat gaat open zodra T1 klaar is.</li>
       <li>De tweede knop komt dan altijd te laat. De pers start niet.</li></ol>

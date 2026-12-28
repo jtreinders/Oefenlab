@@ -4,6 +4,7 @@
    Niveau 1 en 2 (systeembord en Booleaanse algebra) staan in uitleghulp-basis.js.
    De voorbeelden gebruiken eigen getallen, een eigen tabel en een eigen toestandsmachine: Oefenen kiest zijn opgaven willekeurig. */
 import { latchAnimatie } from './latch-flipflop.js';
+import './hulpanimaties.js';
 
 /* Animatie bij Latch en flipflop. Het rekenmodel en de tekening staan in latch-flipflop.js; vastgelegd in bronnen/tests/latch-flipflop.test.mjs. */
 latchAnimatie('latch-flipflop');
@@ -11,6 +12,7 @@ latchAnimatie('latch-flipflop');
 export const HULP = {
   'dt-talstelsels': {
     snap: `<p>Reken één getal helemaal uit. Neem 0101 1100.</p>
+      <div data-uh-anim="log-lampen"></div>
 <p><b>Naar decimaal.</b> Zet onder elke bit zijn waarde. Tel de waarden op waar een 1 staat.</p>
 <div class="tabelvak"><table><tbody>
 <tr><th>bit</th><td>0</td><td>1</td><td>0</td><td>1</td></tr>
@@ -24,6 +26,7 @@ export const HULP = {
 <p>Na 9 gaan de hexadecimale cijfers verder met letters: A = 10, B = 11, C = 12, D = 13, E = 14, F = 15.</p>
 <p>Controle: 5 × 16 + 12 = 92. Klopt.</p>`,
     meer: `<p><b>Waarom hexadecimaal?</b> Eén hexadecimaal cijfer is precies vier bits. Omrekenen kan dus per cijfer, zonder te rekenen met het hele getal. Bij decimaal lukt dat niet, omdat 10 geen macht van 2 is.</p>
+      <div data-uh-anim="log-kleur"></div>
 <p>Je komt het tegen bij kleuren op een website. Op deze site heeft het vak natuurkunde de kleur oranje: #c2410c. Dat zijn drie bytes, voor rood, groen en blauw:</p>
 <p class="uh-som">c2 = 12 × 16 + 2 = 194 · 41 = 4 × 16 + 1 = 65 · 0c = 12</p>
 <p>Veel rood, een beetje groen en bijna geen blauw.</p>
@@ -52,6 +55,7 @@ export const HULP = {
 <p>C valt weg, want Q is 1 bij C = 1 én bij C = 0. In het diagram liggen die twee vakjes naast elkaar. Bij de gewone telvolgorde 00, 01, 10, 11 zou de stap van 01 naar 10 twee bits tegelijk veranderen. Dan werkt dit niet.</p>
 <p><b>Een vakje aflezen.</b> Neem de rij AB = 11 en de kolom CD = 10. Dan is A = 1, B = 1, C = 1 en D = 0. Achter elkaar: 1110. Dat is 8 + 4 + 2 = 14, het rijnummer in dat vakje.</p>`,
     meer: `<p><b>Gray-code in het echt.</b> De volgorde waarin steeds één bit verandert, wordt ook gebruikt in sensoren die een draaihoek meten. Een schijf met een patroon van lichte en donkere banen draait langs een rij lichtsensoren. Bij gewoon binair tellen veranderen soms meer bits tegelijk. Op de grens leest de sensor dan even een heel verkeerd getal. Met Gray-code kan dat niet: er verandert er maar één.</p>
+      <div data-uh-anim="log-rol"></div>
 <p><b>De randen horen bij elkaar.</b> Kolom 10 en kolom 00 verschillen ook maar één bit. Het diagram is eigenlijk opgerold: links sluit aan op rechts, boven op onder.</p>
 <p><b>De grens.</b> Met vier letters past alles op een plat vlak. Met vijf of zes wordt het onoverzichtelijk. Ontwerpsoftware gebruikt daarom een rekenmethode die hetzelfde doet zonder tekening.</p>`,
     voorkennis: [{ stap: 'dt-minterm', tekst: 'Van tabel naar formule', waarom: 'Elk vakje met een 1 is één minterm uit die stap.' }]
@@ -81,6 +85,7 @@ export const HULP = {
 <p>Let in het beeld op twee plekken. Waar D verandert terwijl de klok hoog is, gaat de latch mee en de flipflop niet. En waar een korte puls op D tussen twee flanken valt, ziet de flipflop die nooit.</p>
 <p>Is de klok laag, dan doen ze allebei hetzelfde: onthouden.</p>`,
     meer: `<p><b>Waarom is dat ene moment zo belangrijk?</b> In een teller of een toestandsmachine gaat de uitgang via poorten terug naar de eigen ingang. Met een latch zou de nieuwe waarde nog tijdens dezelfde hoge klok weer naar binnen lopen, en daarna nog een keer. Met een flipflop gebeurt er per flank precies één stap.</p>
+      <div data-uh-anim="log-sluis"></div>
 <p><b>Hoe maak je een flipflop?</b> Met twee latches achter elkaar. De eerste is open als de klok laag is, de tweede als de klok hoog is. Ze zijn nooit tegelijk open. Op de flank gaat de eerste dicht en geeft de tweede door wat de eerste op dat moment vasthield.</p>
 <p><b>Twee kanttekeningen.</b> Er bestaan ook flipflops die reageren als de klok van 1 naar 0 gaat. En D moet vlak voor en vlak na de flank stil staan, anders weet de flipflop niet wat hij moet kiezen.</p>`
   },
@@ -101,6 +106,7 @@ export const HULP = {
   },
   'dt-tellers': {
     snap: `<p>Denk aan een kilometerteller. Het volgende cijfer springt pas als alle cijfers rechts ervan op hun hoogste stand staan. Binair is de hoogste stand een 1.</p>
+      <div data-uh-anim="log-kilometers"></div>
 <ul><li><b>QA</b> klapt altijd om: T = 1.</li><li><b>QB</b> klapt alleen om als QA nu 1 is: T = QA.</li><li><b>QC</b> klapt alleen om als QA en QB nu allebei 1 zijn: T = QA·QB.</li></ul>
 <p>Loop één puls na vanaf 011 (QC = 0, QB = 1, QA = 1). QA klapt om naar 0. QB krijgt T = 1 en klapt om naar 0. QC krijgt T = 1·1 = 1 en klapt om naar 1. De nieuwe stand is 100. Alle drie kijken naar de <b>oude</b> waarden en veranderen tegelijk.</p>`,
     meer: `<p>Dit heet een <b>synchrone</b> teller: alle flipflops hangen aan dezelfde klok. Er bestaat ook een <b>asynchrone</b> teller. Daar krijgt alleen de eerste flipflop de klok. Elke volgende gebruikt de uitgang van de vorige als klok. Dat scheelt poorten.</p>
@@ -109,6 +115,7 @@ export const HULP = {
   },
   'dt-toestandsmachine': {
     snap: `<p>Volg een machine stap voor stap, met een tabel. Dit voorbeeld is een andere machine dan in het beeld. Hij geeft 1 als hij een 0 ziet met direct daarna een 1.</p>
+      <div data-uh-anim="log-bord"></div>
 <div class="tabelvak"><table><thead><tr><th>Nu in</th><th>Invoer 0</th><th>Invoer 1</th><th>Uitvoer</th></tr></thead><tbody>
 <tr><td>S0</td><td>naar S1</td><td>naar S0</td><td>0</td></tr>
 <tr><td>S1</td><td>naar S1</td><td>naar S2</td><td>0</td></tr>

@@ -1,6 +1,7 @@
 // Hulpteksten bij Uitleg (issue #2276, ronde 7). Sleutel: het id in het vierde element van een stap in `demo` in proeven.js.
 // Spaarzaam: alleen een knop bij een echt struikelpunt of bij iets verrassends. Eigen getallen, geen antwoorden van oefenvragen.
 import './uitleganimaties.js';
+import './hulpanimaties.js';
 
 export const HULP = {
   onderdelen: { geen: 'De stap benoemt vier onderdelen. De genummerde tekening laat ze al zien.' },
@@ -40,6 +41,7 @@ export const HULP = {
   schijfrem: { geen: 'De meetwaarden tonen de verschuiving van het gewicht. Meer uitleg zou een oefenvraag verklappen.' },
   'rem-rekenen': {
     snap: `<p>Waar komt <strong>s = v² ÷ (2 × a)</strong> vandaan? Neem 5 m/s en een vertraging van 2,5 m/s².</p>
+      <div data-uh-anim="fiets-remspoor"></div>
       <ol><li>Hoe lang rem je? Er gaat elke seconde 2,5 m/s af: 5 ÷ 2,5 = 2 s.</li>
       <li>Hoe snel ga je gemiddeld? Van 5 naar 0 is dat 2,5 m/s.</li>
       <li>Hoe ver kom je? 2,5 × 2 = 5 m.</li></ol>
@@ -58,6 +60,7 @@ export const HULP = {
   heuvel: { geen: 'Dat klimmen energie kost, weten leerlingen uit ervaring.' },
   houding: {
     meer: `<p>De lucht remt sterker dan je denkt. De luchtkracht hangt af van de snelheid <strong>in het kwadraat</strong>. Fiets je zonder wind 30 km/h in plaats van 15 km/h, dan is de luchtkracht 2 × 2 = 4 keer zo groot.</p>
+      <div data-uh-anim="fiets-wind"></div>
       <p>Je legt per seconde ook nog twee keer zoveel meters af. Voor de lucht alleen heb je dus 4 × 2 = <strong>8 keer</strong> zoveel vermogen nodig. Daarom buigen wielrenners zo diep.</p>`
   },
 

@@ -2,6 +2,7 @@
 // Spaarzaam: alleen een knop bij een echt struikelpunt of bij iets verrassends. Eigen getallen, geen antwoorden van oefenvragen.
 // De getallen worden nagerekend in bronnen/tests/uitleghulp-techniek-ronde-10.test.mjs.
 import './uitleganimaties.js';
+import './hulpanimaties.js';
 
 export const HULP = {
   beweging: { geen: 'De stap vat het hele idee samen. Het beeld laat de beweging zien.' },
@@ -10,6 +11,7 @@ export const HULP = {
   compressieslag: { geen: 'Waarom samenpersen heet maakt, staat bij De dieselmotor. Daar is het echt nodig.' },
   arbeidsslag: {
     meer: `<p>Waarom vonkt de bougie al <strong>vóór</strong> het hoogste punt? Verbranden kost tijd. Reken mee met een motor die 3000 omwentelingen per minuut draait.</p>
+      <div data-uh-anim="motor-vonk"></div>
       <ol><li>Dat zijn 50 omwentelingen per seconde. Eén omwenteling duurt dus 0,02 s.</li>
       <li>Stel dat het verbranden 0,002 s duurt. Dat is een tiende van een omwenteling.</li>
       <li>In die tijd draait de krukas al 36° verder.</li></ol>
@@ -34,6 +36,7 @@ export const HULP = {
   'tweetakt-viertakt': { geen: 'De tabel onder de stap zet de verschillen al naast elkaar.' },
   rekenen: {
     snap: `<p>Waarom deel je bij ε = 10 door <strong>9</strong> en niet door 10? Verdeel de hele cilinder in gelijke stukken ter grootte van Vc. Neem een kleinere ε, bijvoorbeeld 8.</p>
+      <div data-uh-anim="motor-stukken"></div>
       <ol><li>Staat de zuiger onderaan, dan passen er 8 stukken in de cilinder.</li>
       <li>Staat hij bovenaan, dan is er nog 1 stuk over. Dat is Vc.</li>
       <li>De zuiger veegt dus 7 stukken weg. Dat is Vs.</li></ol>
@@ -42,6 +45,7 @@ export const HULP = {
   storingen: { geen: 'De stap is zelf een stappenplan met een voorbeeld.' },
   'vier-cilinders': {
     meer: `<p>Waarom niet gewoon 1–2–3–4? Kijk naar de krukas. Zuigers 1 en 4 staan altijd even hoog. Zuigers 2 en 3 ook, maar dan precies andersom.</p>
+      <div data-uh-anim="motor-krukas"></div>
       <p>Na een vonk in cilinder 1 draait de krukas een halve omwenteling. Dan staan 2 en 3 bovenaan. Alleen een van die twee kan nu vonken. Daarna staan 1 en 4 weer boven, en is 4 aan de beurt.</p>
       <p>Er blijven twee volgordes over: 1–3–4–2 en 1–2–4–3. Fabrikanten gebruiken ze allebei. De eerste komt het meest voor.</p>`
   },

@@ -2,6 +2,7 @@
 // Spaarzaam: alleen een knop bij een echt struikelpunt of bij iets verrassends. Eigen getallen, geen antwoorden van oefenvragen.
 // De getallen worden nagerekend in bronnen/tests/uitleghulp-techniek-ronde-10.test.mjs.
 import './uitleganimaties.js';
+import './hulpanimaties.js';
 
 export const HULP = {
   'omhoog-pompen': { geen: 'De stap geeft zelf al een vergelijking: water omhoog pompen.' },
@@ -22,6 +23,7 @@ export const HULP = {
   },
   'druk-kookpunt': {
     snap: `<p>Hetzelfde koudemiddel verdampt bij kou én condenseert bij warmte. Dat lijkt gek. De druk maakt het verschil. Lees de tabel voor propaan.</p>
+      <div data-uh-anim="wp-kookpunt"></div>
       <div class="tabelvak"><table><thead><tr><th>Waar</th><th>Druk</th><th>Kookpunt</th></tr></thead><tbody>
       <tr><td>verdamper</td><td>3,5 bar</td><td>−10 °C</td></tr>
       <tr><td>condensor</td><td>13,7 bar</td><td>40 °C</td></tr></tbody></table></div>

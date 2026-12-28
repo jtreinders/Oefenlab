@@ -2,6 +2,7 @@
 // Spaarzaam: alleen een knop bij een echt struikelpunt of bij iets verrassends. Eigen getallen, geen antwoorden van oefenvragen.
 // De getallen worden nagerekend in bronnen/tests/uitleghulp-techniek-ronde-10.test.mjs.
 import './uitleganimaties.js';
+import './hulpanimaties.js';
 
 export const HULP = {
   'wat-is-lassen': { geen: 'De stap legt vier woorden uit. Het beeld laat het smeltbad en de rups zien.' },
@@ -14,6 +15,7 @@ export const HULP = {
       <div data-uh-anim="las-elektronen"></div>
       <p>Dit geldt voor TIG, waar de elektrode heel moet blijven.</p>`,
     meer: `<p>Waarom is <strong>aluminium</strong> zo lastig? Er zit altijd een dun laagje oxide op. Aluminium smelt bij 660 °C, maar dat oxide pas boven de 2000 °C.</p>
+      <div data-uh-anim="las-velletje"></div>
       <p>Het metaal eronder is dus allang vloeibaar terwijl het velletje nog heel is. Zo vloeien de twee kanten niet samen.</p>
       <p>Bij wisselstroom wisselen + en − steeds. Is de elektrode even +, dan breekt de boog het oxide open. Is hij −, dan gaat de warmte het werkstuk in en koelt de punt af.</p>`
   },
@@ -31,11 +33,13 @@ export const HULP = {
   },
   puntlassen: {
     snap: `<p>Er loopt overal dezelfde stroom, door het koper en door de platen. Waarom smelt het dan alleen <strong>tussen</strong> de platen?</p>
+      <div data-uh-anim="las-contact"></div>
       <p>Kijk naar R in de formule. Koper geleidt goed: kleine weerstand, weinig warmte. Waar de twee platen elkaar raken, is het contact het slechtst. Daar is de weerstand het grootst, dus daar ontstaat de meeste warmte.</p>
       <p>De koperen elektroden voeren ook warmte af. Vaak stroomt er koelwater doorheen.</p>`
   },
   veilig: {
     meer: `<p><strong>Lasogen</strong> voel je niet meteen. Dat maakt ze gevaarlijk. Je kijkt even in de boog en merkt niets. Pas uren later, vaak in de avond of nacht, worden je ogen rood en pijnlijk en gaan ze tranen.</p>
+      <div data-uh-anim="las-lasogen"></div>
       <p>Het gebeurt ook bij mensen die er alleen naast staan. Uv-straling weerkaatst op blank metaal en lichte muren. Zet daarom een lasscherm neer en waarschuw voor je begint.</p>
       <p>Heb je klachten? Zeg het tegen je docent of begeleider en bel de huisarts.</p>`
   },
