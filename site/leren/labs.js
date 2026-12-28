@@ -239,6 +239,8 @@ window.LEREN_LABS = [
     banken: [{ bank: 'lenzen', ld: ['bolhol', 'beeld', 'stralen', 'vergroting', 'formule', 'oog', 'sterkte', 'twee'] }] },
   { id: 'sterrenlicht', titel: 'Sterrenlicht', vak: 'natuurkunde', bestand: '../natuurkunde/sterrenlicht/index.html', oefen: 'tab',
     banken: [{ bank: 'sterrenlicht', ld: ['kromme', 'wien', 'lijnen', 'hr', 'stefan', 'kwadraat', 'doppler'] }] },
+  { id: 'medische-beeldvorming', titel: 'Medische beeldvorming', vak: 'natuurkunde', bestand: '../natuurkunde/medische-beeldvorming/index.html', oefen: 'tab',
+    banken: [{ bank: 'medische-beeldvorming', ld: ['techniek', 'rontgen', 'halvering', 'echo', 'mri', 'tracer', 'dosis'] }] },
   { id: 'energiebanden', titel: 'Energiebanden en halfgeleiders', vak: 'natuurkunde', bestand: '../natuurkunde/energiebanden/index.html', oefen: 'tab',
     banken: [{ bank: 'energiebanden', ld: ['tellen', 'banden', 'soort', 'ntcldr', 'pn', 'zonnecel'] }] },
   { id: 'kern-deeltjesprocessen', titel: 'Kern- en deeltjesprocessen', vak: 'natuurkunde', bestand: '../natuurkunde/kern-deeltjesprocessen/index.html', oefen: 'tab',

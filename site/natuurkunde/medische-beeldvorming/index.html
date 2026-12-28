@@ -1,0 +1,146 @@
+<!DOCTYPE html>
+<html lang="nl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Medische beeldvorming | Oefenlab</title>
+<link rel="canonical" href="https://jtreinders.nl/natuurkunde/medische-beeldvorming/index.html">
+<meta name="description" content="Ontdek hoe een röntgenfoto, CT-scan, echo, MRI, botscan en PET-scan werken. Reken met halveringsdikte, echotijd, activiteit en dosis.">
+<link rel="stylesheet" href="../../gedeeld/oefenlab.css">
+<link rel="stylesheet" href="../../gedeeld/lab.css">
+<link rel="stylesheet" href="../../gedeeld/stappenlab.css">
+<link rel="icon" href="data:,">
+<script src="../../gedeeld/vraag-in-beeld.js"></script>
+<script src="../../gedeeld/onderwijsvisie.js" defer></script>
+</head>
+<body data-vak="natuurkunde">
+<div class="wrap">
+  <header class="top">
+    <div style="min-width:0"><h1 class="logo">Medische beeldvorming <small>kijken in het lichaam zonder te snijden</small></h1><oefenlab-visie></oefenlab-visie></div>
+    <span class="score" id="score" aria-live="polite"></span>
+    <div class="nivwrap"><span>niveau</span><div class="seg" id="niv" role="group" aria-label="Niveau"></div></div>
+    <nav class="tabs" role="tablist" aria-label="Werkvorm">
+      <button type="button" role="tab" data-tab="vrij" aria-selected="true">Vrij proberen</button>
+      <button type="button" role="tab" data-tab="uitleg" aria-selected="false">Uitleg</button>
+      <button type="button" role="tab" data-tab="oefen" aria-selected="false">Oefenen</button>
+    </nav>
+    <a class="leren-link" href="../../leren/index.html?lab=medische-beeldvorming">Zo leer je dit</a>
+  </header>
+
+  <div class="layout">
+    <main class="left" id="left"></main>
+    <aside class="viewer-card" aria-label="Beeld">
+      <div class="stage" id="stage"><svg id="beeld" viewBox="0 0 480 330" role="img" aria-label="Röntgenstraling door een been"></svg></div>
+      <div class="vbar"><button type="button" class="chipbtn" id="pauze" aria-pressed="false">Pauzeren</button></div>
+      <div class="legend plegend" id="legenda"></div>
+      <div class="caption" id="caption" aria-live="polite"></div>
+    </aside>
+  </div>
+
+  <details class="card uitklap" id="foto-echt">
+    <summary>Bekijk zes echte beelden</summary>
+    <p>Vergelijk de MRI-scan met de PET-scan. Allebei zijn het doorsneden van een hoofd. MRI laat de <b>bouw</b> van de hersenen zien. PET laat zien waar de hersenen <b>actief</b> zijn.</p>
+    <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:18px">
+      <figure style="margin:0">
+        <img src="foto/rontgen.webp" width="559" height="640" loading="lazy" alt="Röntgenfoto van een borstkas. De ribben, de wervelkolom en het hart zijn licht. De longen zijn donker." style="display:block;width:100%;height:auto;aspect-ratio:1/1;object-fit:contain;background:#000;border-radius:8px">
+        <figcaption class="small"><b>Röntgenfoto</b> van de borstkas. In de longen zit lucht. Die laat veel straling door. Foto: Mikael Häggström, CC0, via <a href="https://commons.wikimedia.org/wiki/File:Normal_posteroanterior_(PA)_chest_radiograph_(X-ray).jpg">Wikimedia Commons</a>. Letters weggehaald.</figcaption>
+      </figure>
+      <figure style="margin:0">
+        <img src="foto/ct.webp" width="440" height="300" loading="lazy" alt="Doorsnede van de borstkas. Het hart, de ribben en een wervel zijn licht. De longen zijn zwart." style="display:block;width:100%;height:auto;aspect-ratio:1/1;object-fit:contain;background:#000;border-radius:8px">
+        <figcaption class="small"><b>CT-scan</b>: een doorsnede van de borstkas, met het hart tussen de longen. Het bloed is licht door een contrastmiddel. Beeld: Mikael Häggström, CC0, via <a href="https://commons.wikimedia.org/wiki/File:CT_of_a_normal_abdomen_and_pelvis,_axial_plane_1.png">Wikimedia Commons</a>. Uitsnede.</figcaption>
+      </figure>
+      <figure style="margin:0">
+        <img src="foto/echo.webp" width="640" height="577" loading="lazy" alt="Echo met de zijkant van een ongeboren kind. Links het hoofd, rechts de romp." style="display:block;width:100%;height:auto;aspect-ratio:1/1;object-fit:contain;background:#000;border-radius:8px">
+        <figcaption class="small"><b>Echo</b> van een ongeboren kind van 12 weken. Het vocht om het kind is zwart: daar kaatst bijna niets terug. Beeld: Wolfgang Moroder, <a href="https://creativecommons.org/licenses/by-sa/3.0/deed.nl">CC BY-SA 3.0</a>, via <a href="https://commons.wikimedia.org/wiki/File:CRL_Crown_rump_length_12_weeks_ecografia_Dr._Wolfgang_Moroder.jpg">Wikimedia Commons</a>. Uitsnede in grijs, tekst weggehaald.</figcaption>
+      </figure>
+      <figure style="margin:0">
+        <img src="foto/mri.webp" width="598" height="640" loading="lazy" alt="Doorsnede van een hoofd. De plooien van de hersenen zijn scherp te zien." style="display:block;width:100%;height:auto;aspect-ratio:1/1;object-fit:contain;background:#000;border-radius:8px">
+        <figcaption class="small"><b>MRI-scan</b> van gezonde hersenen, gemaakt bij 7 tesla. Beeld: Asnaebsa, <a href="https://creativecommons.org/licenses/by-sa/4.0/deed.nl">CC BY-SA 4.0</a>, via <a href="https://commons.wikimedia.org/wiki/File:MRI_of_Human_Brain.jpg">Wikimedia Commons</a>. Verkleind.</figcaption>
+      </figure>
+      <figure style="margin:0">
+        <img src="foto/scinti.webp" width="295" height="640" loading="lazy" alt="Skelet van hoofd tot bekken als donkere tekening op wit. Een schouder en plekken in de wervelkolom en het bekken zijn extra donker." style="display:block;width:100%;height:auto;aspect-ratio:1/1;object-fit:contain;background:#000;border-radius:8px">
+        <figcaption class="small"><b>Botscan</b> (scintigrafie). Donker betekent: hier zit veel tracer. Bij de schouder en in de wervelkolom zie je plekken die extra actief zijn. Beeld: Kieran Maher, publiek domein, via <a href="https://commons.wikimedia.org/wiki/File:BoneScanWholeBody.jpg">Wikimedia Commons</a>. Uitsnede met meer contrast.</figcaption>
+      </figure>
+      <figure style="margin:0">
+        <img src="foto/pet.webp" width="567" height="640" loading="lazy" alt="Doorsnede van een hoofd in kleur. De buitenste laag van de hersenen is vooral rood en geel, het midden blauw en groen." style="display:block;width:100%;height:auto;aspect-ratio:1/1;object-fit:contain;background:#000;border-radius:8px">
+        <figcaption class="small"><b>PET-scan</b> van de hersenen. Bij rood gebruiken de cellen veel suiker, bij blauw weinig. Een computer heeft de kleuren toegevoegd. Beeld: Jens Maus, publiek domein, via <a href="https://commons.wikimedia.org/wiki/File:PET-image.jpg">Wikimedia Commons</a>. Verkleind.</figcaption>
+      </figure>
+    </div>
+  </details>
+
+  <details class="card docent uitklap">
+    <summary>Voor de docent: model en bronnen</summary>
+    <p><b>Leerstof.</b> Medische beeldvorming voor havo en vwo bovenbouw. Vwo heeft extra: de frequentie bij MRI, de golflengte bij echografie en rekenen met logaritmen bij halveringsdikte. Kijk in de syllabus welke onderdelen je dit jaar nodig hebt. Radioactief verval zelf staat in een eigen lab.</p>
+    <p><b>Halveringsdiktes.</b> Berekend uit de verzwakkingscoëfficiënten van NIST voor zacht weefsel, bot en lood, en afgerond. Er zijn twee energieën: 50 en 100 keV. Een echte röntgenbuis geeft een mengsel van energieën. Gebruik op een toets de waarden uit Binas.</p>
+    <p><b>CT.</b> Het beeld is echt berekend: een getekende borstkas wordt vanuit n richtingen gemeten en met gefilterde terugprojectie teruggerekend. De stralen lopen in die berekening evenwijdig, in de tekening als een waaier.</p>
+    <p><b>Echo.</b> De snelheid is overal 1540 m/s. De tijd is sterk vertraagd en de puls is veel langer getekend dan in het echt.</p>
+    <p><b>MRI.</b> De kernen zijn getekend als pijltjes die samen kantelen. In het echt gaat het om een klein overschot van heel veel kernen. De draaisnelheid is miljoenen keren vertraagd.</p>
+    <p><b>Botscan en PET.</b> De verdeling van de stof is een schets. Een echte gammacamera meet veel meer fotonen per seconde.</p>
+    <p><b>Dosis.</b> Longfoto, CT-scan van de buik en het jaargemiddelde: RIVM. Arm, hoofd en botscan: UK Health Security Agency. Het zijn gemiddelden. De echte dosis verschilt per patiënt en apparaat.</p>
+    <p><b>Nakijken.</b> Antwoorden mogen 2 % afwijken. Afgeronde antwoorden vanaf twee cijfers zijn ook goed.</p>
+  </details>
+</div>
+
+
+
+<!-- over-dit-onderdeel: gemaakt door tools/over_onderdeel.py -->
+<details class="over-onderdeel" style="max-width:68ch;margin:32px auto 16px;padding:0 16px;font-size:15px;line-height:1.5;color:#4a5568">
+<summary style="cursor:pointer;padding:12px 0">Over dit onderdeel</summary>
+<p>Medische beeldvorming: röntgenfoto, halveringsdikte, absorptie, contrastmiddel, CT-scan, echografie, ultrasoon geluid, terugkaatsing, akoestische impedantie, gel, MRI-scan, magnetisch veld, resonantie, larmorfrequentie, nucleaire geneeskunde, scintigrafie, botscan, tracer, technetium-99m, PET-scan, fluor-18, positron, annihilatie, activiteit, effectieve dosis, sievert, ioniserende straling en stralingsbescherming. Havo en vwo bovenbouw.</p>
+<p>Natuurkunde · Straling · havo/vwo</p>
+<p>Wat je hier leert:</p>
+<ul><li>Je kunt bij een medische vraag een passende techniek kiezen.</li><li>Je kunt uitleggen hoe een röntgenfoto en een CT-scan ontstaan.</li><li>Je kunt rekenen met halveringsdikte.</li><li>Je kunt uitleggen hoe echografie werkt en de diepte berekenen.</li><li>Je kunt uitleggen hoe een MRI-scan werkt.</li><li>Je kunt een botscan en een PET-scan uitleggen en rekenen met activiteit.</li><li>Je kunt doses berekenen en vergelijken.</li></ul>
+<p>Wat je ziet:</p>
+<ul><li>Röntgenstraling gaat door een been en maakt een schaduw op de detector</li><li>Lagen lood die elk de helft van de straling tegenhouden</li><li>Een CT-scan die uit steeds meer opnamen een doorsnede opbouwt</li><li>Geluidspulsen die op grenzen in het lichaam terugkaatsen</li><li>Protonen in een sterk magneetveld die met radiogolven omklappen</li><li>Een gammacamera boven een patiënt met een tracer</li><li>Twee fotonen die bij een PET-scan in tegengestelde richting wegvliegen</li><li>Een vergelijking van de dosis van verschillende onderzoeken</li></ul>
+<p>Verwante onderdelen:</p>
+<ul><li><a href="../../natuurkunde/straling/index.html">Straling</a></li><li><a href="../../natuurkunde/radioactief-verval/index.html">Radioactief verval</a></li><li><a href="../../natuurkunde/kernsplijting-kernfusie/index.html">Kernsplijting en kernfusie</a></li><li><a href="../../natuurkunde/kern-deeltjesprocessen/index.html">Kern- en deeltjesprocessen</a></li></ul>
+</details>
+<!-- /over-dit-onderdeel -->
+<script type="module">
+import * as K from './kern.js';
+import {startLab} from '../../gedeeld/stappenlab.js';
+import {teken} from './beeld.js';
+import {WALK} from './uitleg.js';
+import {HULP} from './uitleghulp.js';
+const {komma: k} = K, schuif = (k, label, min, max, step, toon) => ({soort: 'schuif', k, label, min, max, step, toon}), knoppen = (k, label, opties) => ({soort: 'knoppen', k, label, opties}), EN = [['50', '50 keV'], ['100', '100 keV']];
+startLab({
+  app: 'medische-beeldvorming', niveau: 'havo', kern: K, walk: WALK, hulp: HULP, teken,
+  vrij: {
+    begin: {scene: 'rontgen', E: '50', pen: 'nee', stof: 'spier', LE: '50', n: 2, cn: '4', d: 6, gel: 'ja', B: 1.5, f: 64, u: 0, m: 0},
+    scenes: [
+      {id: 'rontgen', n: 'De röntgenfoto', t: 'Volg de fotonen. Zet er een metalen pen in en verander de energie.'},
+      {id: 'laag', n: 'Een laag die straling tegenhoudt', t: 'Maak de laag dikker. Hoeveel straling komt er nog door?'},
+      {id: 'ct', n: 'De CT-scan', t: 'Meet vanuit steeds meer richtingen. Wanneer zie je de knobbel in de long?'},
+      {id: 'echo', n: 'Echografie', t: 'Leg het orgaan dieper. Haal daarna de gel weg.'},
+      {id: 'mri', n: 'MRI', t: 'Zoek de frequentie waarbij de kernen kantelen. Verander daarna de magneet.'},
+      {id: 'scinti', n: 'De botscan', t: 'Kijk hoe het beeld ontstaat. Maak de foto daarna een halve dag later.'},
+      {id: 'pet', n: 'De PET-scan', t: 'Volg de paren fotonen. Waar kruisen de lijnen?'},
+      {id: 'dosis', n: 'Dosis vergelijken', t: 'Vergelijk de staven. Welke onderzoeken geven meer dan een jaar gewone straling?'}
+    ],
+    bediening: (V, nv, s) => ({
+      rontgen: [knoppen('E', 'Energie van de fotonen', EN), knoppen('pen', 'Metalen pen in het bot', [['nee', 'nee'], ['ja', 'ja']])],
+      laag: [knoppen('stof', 'Stof', [['spier', 'spier'], ['bot', 'bot'], ['lood', 'lood']]), knoppen('LE', 'Energie van de fotonen', EN), schuif('n', 'Dikte, in halveringsdiktes', 0.2, 4.6, .1, x => k(x))],
+      ct: [knoppen('cn', 'Aantal richtingen', ['1', '2', '4', '8', '16', '60'].map(q => [q, q]))],
+      echo: [schuif('d', 'Diepte van het orgaan', 2, 14, .5, x => `${k(x)} cm`), knoppen('gel', 'Gel op de huid', [['ja', 'ja'], ['nee', 'nee']])],
+      mri: [schuif('B', 'Magneetveld', .5, 3, .5, x => `${k(x)} T`), schuif('f', 'Frequentie van de radiogolf', 10, 140, 1, x => `${k(x)} MHz`)],
+      scinti: [schuif('u', 'Tijd na de injectie', 0, 24, 1, x => `${k(x)} uur`)],
+      pet: [schuif('m', 'Tijd na de injectie', 0, 330, 10, x => `${k(x)} minuten`)],
+      dosis: []
+    })[s.id],
+    toestand: (V, nv, s) => {
+      if (s.id === 'rontgen') { const E = +V.E, pen = V.pen === 'ja', a = K.door(3, E, pen).deel, b = K.door(.8, E, pen).deel; return {beeld: {scene: 'rontgen', E, pen}, rijen: [['door alleen spier', `${Math.round(100 * a)} %`], ['door spier en bot', `${Math.round(100 * b)} %`]], titel: E === 50 ? 'Veel contrast' : 'Minder contrast', tekst: pen ? 'De pen houdt bijna alles tegen. Hij is het witst.' : 'Waar weinig straling aankomt, is de foto wit.', uit: 'Bij een hogere energie gaan de fotonen makkelijker door bot. Bot en spier gaan dan meer op elkaar lijken.'}; }
+      if (s.id === 'laag') { const E = +V.LE, H = K.DHALF[E][V.stof], mm = V.stof === 'lood', x = mm ? 10 * H : H, e = mm ? 'mm' : 'cm'; return {beeld: {scene: 'laag', stof: V.stof, E, n: V.n}, rijen: [['halveringsdikte', `${k(x)} ${e}`], ['dikte', `${k(V.n * x)} ${e}`], ['doorgelaten', `${k(100 * .5 ** V.n)} %`]], titel: `${k(100 * .5 ** V.n)} % komt erdoor`, tekst: mm ? 'Lood houdt al veel tegen bij minder dan een millimeter.' : 'Elke halveringsdikte laat de helft door.', uit: `I = 100 · (½)ⁿ met n = ${k(V.n)}. Dat geeft ${k(100 * .5 ** V.n)} %. Helemaal nul wordt het nooit.`}; }
+      if (s.id === 'ct') { const n = +V.cn; return {beeld: {scene: 'ct', n}, titel: n < 8 ? 'Nog geen bruikbaar beeld' : n < 60 ? 'De vormen komen eruit' : 'Een scherpe doorsnede', tekst: n < 8 ? 'Je ziet vooral strepen.' : n < 60 ? 'Er lopen nog strepen door het beeld.' : 'Je ziet longen, bot en een kleine knobbel.', uit: 'Eén opname vertelt alleen hoeveel straling er langs elke lijn is tegengehouden. Pas met veel richtingen kan de computer berekenen wat waar zit.'}; }
+      if (s.id === 'echo') { const gel = V.gel === 'ja', t = K.echotijd(V.d); return {beeld: {scene: 'echo', d: V.d, gel}, rijen: gel ? [['heen en terug', `${k(2 * V.d)} cm`], ['tijd', `${k(t)} µs`]] : [], titel: gel ? `Echo na ${k(t)} µs` : 'Geen beeld', tekst: gel ? 'Een orgaan dat dieper ligt, geeft een latere echo.' : 'De lucht kaatst bijna al het geluid terug.', uit: gel ? `t = s/v = ${k(2 * V.d / 100)}/1540 = ${k(t)}·10⁻⁶ s.` : 'Lucht en huid verschillen heel veel in dichtheid en geluidssnelheid. Daarom kaatst het geluid op die grens terug.'}; }
+      if (s.id === 'mri') { const L = K.larmor(V.B), past = Math.abs(V.f - L) < .02 * L + .3; return {beeld: {scene: 'mri', B: V.B, f: V.f}, rijen: past || nv === 'vwo' ? [['frequentie die past', `${k(L)} MHz`]] : [], titel: past ? 'Resonantie!' : 'De kernen reageren niet', tekst: past ? 'De kernen kantelen en zenden daarna een signaal uit.' : V.f < L ? 'De frequentie is te laag.' : 'De frequentie is te hoog.', uit: 'Bij een sterkere magneet hoort een hogere frequentie: 42,58 MHz per tesla. Een sterkere magneet geeft ook een sterker signaal.'}; }
+      if (s.id === 'scinti') { const q = K.over(V.u, 6); return {beeld: {scene: 'scinti', deel: q}, rijen: [['aantal halveringstijden', k(V.u / 6)], ['activiteit', `${k(100 * q)} %`]], titel: 'Technetium-99m', tekst: 'Het bovenbeen licht op. Daar wordt extra bot aangemaakt.', uit: 'De halveringstijd is 6 uur. Alleen fotonen die recht op de camera afkomen, tellen mee. Zo weet de camera van welke hoogte ze komen.'}; }
+      if (s.id === 'pet') { const q = K.over(V.m, 110); return {beeld: {scene: 'pet', deel: q}, rijen: [['aantal halveringstijden', k(V.m / 110)], ['activiteit', `${k(100 * q)} %`]], titel: 'Fluor-18', tekst: 'De lijnen kruisen bij de plek die veel suiker gebruikt.', uit: 'De halveringstijd is 110 minuten. Elk paar fotonen geeft één lijn. Fotonen die niet tegelijk aankomen, tellen niet mee.'}; }
+      return {beeld: {scene: 'dosis', wijs: [4, 5]}, titel: 'Meer dan een jaar gewone straling', tekst: 'Een botscan en een CT-scan van de buik geven meer dan 2,8 mSv.', uit: 'Een echo en een MRI-scan staan er niet bij. Die geven geen ioniserende straling.'};
+    }
+  },
+  start: () => ({beeld: {scene: 'rontgen', E: 50}, titel: 'Een röntgenfoto', tekst: 'Een deel van de straling komt niet door het been.'})
+});
+</script>
+<script src="../../terug.js" defer></script>
+</body>
+</html>
