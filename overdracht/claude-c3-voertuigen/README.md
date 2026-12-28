@@ -16,7 +16,7 @@ Elektrische voertuigen, Motoren, Transmissies, Elektromotoren en Turbines zijn n
 | T-141 Fietsremmen | [Fiets · F5](../../site/techniek/fietstechnieklab/#remmen/vrij) | Drie remtypen | Aanklikbare onderdelen | Gerealiseerd |
 | T-142 Treintractie | [Spoor · S1 en S2](../../site/techniek/spoorwegtechnieklab/#elektrische-tractie/vrij) | Elektrisch en dieselelektrisch | Aanklikbare onderdelen | Gerealiseerd |
 | T-143 Luchtrem trein | [Spoor · S4](../../site/techniek/spoorwegtechnieklab/#luchtrem/vrij) | Druk in de tijd | Aanklikbare onderdelen; **nieuw S9** [remweg en adhesie](../../site/techniek/spoorwegtechnieklab/#remweg/vrij) | Gerealiseerd |
-| T-144 Scheepsschroef | [Schip · S4 en S5](../../site/techniek/scheepvaarttechnieklab/#scheepsschroef/vrij) | Schroef en cavitatie | FOTO_SCHROEF | Gerealiseerd |
+| T-144 Scheepsschroef | [Schip · S4 en S5](../../site/techniek/scheepvaarttechnieklab/#scheepsschroef/vrij) | Schroef en cavitatie | Praktijkfoto van cavitatie in een watertunnel | Gerealiseerd |
 | T-145 Roerwerking | [Schip · S6](../../site/techniek/scheepvaarttechnieklab/#roeren/vrij) | Draaiend schip van boven | **Nieuw S10** [roer in doorsnede](../../site/techniek/scheepvaarttechnieklab/#roerdoorsnede/vrij): stroming, druk, loslaten, moment | Gerealiseerd |
 | T-146 Vleugel en lift | [Lucht · L1, L2 en L4](../../site/techniek/luchtvaarttechnieklab/#vleugelprofielen/vrij) | Lift, overtrek, flaps, slats, spoilers | **Nieuw L10** [krachten per vluchtfase](../../site/techniek/luchtvaarttechnieklab/#vluchtfasen/vrij); bij L3 draaien de aanwijspunten nu met het toestel mee | Gerealiseerd |
 | T-147 Landingsgestel | [Lucht · L8](../../site/techniek/luchtvaarttechnieklab/#landingsgestellen/vrij) | Veer, demper, remmen | Landing en uitrol ook in L10 | Gerealiseerd |
@@ -25,7 +25,10 @@ Elektrische voertuigen, Motoren, Transmissies, Elektromotoren en Turbines zijn n
 
 ## Praktijkfoto's
 
-FOTO_STAND
+Nieuw: cavitatie bij een schroef (U.S. Navy, publiek domein), zie `site/techniek/scheepvaarttechnieklab/foto/bronnen.csv`.
+Auto had al vijf praktijkfoto's; fiets had er een foto en een tekening. Trein en vliegtuig hebben er nog geen.
+Wikimedia Commons weigerde op 28 december de overige downloads. De gevonden kandidaten staan in [#2680](https://github.com/jtreinders/Oefenlab/issues/2680).
+Het fotoblok zelf werkt al in fiets, trein, schip en vliegtuig (`fotos.js` per lab). Het is verborgen zolang er geen foto is, en altijd in Oefenen.
 
 ## Animatie en simulatie (simulatiestandaard §11)
 

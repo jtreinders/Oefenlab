@@ -20,6 +20,6 @@ export function toonPraktijkfoto(vak, foto) {
   vak.innerHTML = `<h3>Zo ziet het er in het echt uit</h3><figure>
     <img src="${attr(foto.src)}" width="${foto.w}" height="${foto.h}" alt="${attr(foto.titel)}" loading="lazy" decoding="async">
     <figcaption><strong>${attr(foto.titel)}.</strong> ${attr(foto.tekst)}
-    <small>Foto: <a href="${attr(foto.pagina)}">${attr(foto.maker)}</a>, ${recht ? `<a href="${recht}">${foto.licentie}</a>` : attr(foto.licentie)} (verkleind).</small></figcaption></figure>`;
+    <small>Foto: <a href="${attr(foto.pagina)}">${attr(foto.maker)}</a>, ${recht ? `<a href="${recht}">${foto.licentie}</a>` : attr(foto.licentie)}.</small></figcaption></figure>`;
   vak.querySelector('img').addEventListener('error', () => { vak.hidden = true; }, {once: true});
 }
