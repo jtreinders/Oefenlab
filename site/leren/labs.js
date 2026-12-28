@@ -569,6 +569,12 @@ window.LEREN_LABS = [
     banken: [{ bank: 'steekproef-en-toetsen', ld: ['steekproef', 'interval', 'omvang', 'phi', 'effect', 'verband', 'regressie', 'hypothese', 'toets', 'hoger'] }] },
   { id: 'rente-en-beleggen', titel: "Rente en beleggen", vak: 'wiskunde', bestand: '../wiskunde/rente-en-beleggen.html',
     banken: [{ bank: 'rente-en-beleggen', ld: ['winst', 'enkelvoudig', 'samengesteld', 'afschrijving', 'rendement', 'terug', 'maand', 'contant', 'optie'] }] },
+  { id: 'rijen', titel: "Rijen en sommen", vak: 'wiskunde', bestand: '../wiskunde/rijen.html',
+    banken: [{ bank: 'rijen', ld: ['herken', 'direct', 'recursie', 'twee', 'som_rek', 'som_meet', 'sigma', 'oneindig', 'evenwicht'] }] },
+  { id: 'limieten', titel: "Limieten en reeksen", vak: 'wiskunde', bestand: '../wiskunde/limieten.html',
+    banken: [{ bank: 'limieten', ld: ['begrip', 'herleid', 'oneindig', 'asymptoot', 'standaard', 'sprong', 'hopital', 'reeks', 'straal', 'taylor'] }] },
+  { id: 'differentiaalvergelijkingen', titel: "Differentiaalvergelijkingen", vak: 'wiskunde', bestand: '../wiskunde/differentiaalvergelijkingen.html',
+    banken: [{ bank: 'differentiaalvergelijkingen', ld: ['controle', 'opstellen', 'veld', 'evenwicht', 'groei', 'euler', 'scheiden', 'logistisch', 'lineair', 'tweede'] }] },
   { id: 'construeren', titel: 'Meetkundig construeren', vak: 'wiskunde', bestand: '../wiskunde/construeren/', oefen: 'hash',
     banken: [{ bank: 'construeren', ld: ['afstand', 'middelloodlijn', 'bissectrice', 'zwaartehoogte', 'plaatsen'] }] },
 

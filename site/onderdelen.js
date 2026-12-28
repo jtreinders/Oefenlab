@@ -1857,6 +1857,15 @@ window.ONDERDELEN = [
     bestand: "wiskunde/integreren.html"
   },
   {
+    vak: "wiskunde", onderwerp: "functies",
+    titel: "Rijen en sommen",
+    schooltype: "havo/vwo", bouw: "bovenbouw", kwaliteitsstatus: "ontwikkeling",
+    soort: "Lab",
+    tekst: "Reken met rekenkundige en meetkundige rijen en tel een hele rij in één keer op.", zoektekst: "Rijen en sommen: rekenkundige rij, meetkundige rij, recursieformule, directe formule, term, somformule, reeks. Voor vwo ook het somteken sigma, somregels, oneindige meetkundige reeks, evenwicht en webgrafiek.",
+    plaatje: "img/rijen.jpg",
+    bestand: "wiskunde/rijen.html"
+  },
+  {
     vak: "wiskunde", onderwerp: "vergelijkingen",
     titel: "Ongelijkheden",
     schooltype: "beide", bouw: "beide",
@@ -2025,6 +2034,24 @@ window.ONDERDELEN = [
     tekst: "Reken met rente op rente, afschrijving, vaste inleg en een eenvoudig model voor opties.", zoektekst: "Financiële wiskunde, winst en verlies, enkelvoudige rente, samengestelde rente, groeifactor, effectieve rente, contante waarde, meetkundige reeks, sparen, lenen, rendement, calloptie, putoptie, binomiaal model.",
     plaatje: "img/rente-en-beleggen.jpg",
     bestand: "wiskunde/rente-en-beleggen.html"
+  },
+  {
+    vak: "wiskunde", onderwerp: "verdieping",
+    titel: "Limieten en reeksen",
+    schooltype: "vwo", bouw: "bovenbouw", hogeronderwijs: true, kwaliteitsstatus: "ontwikkeling",
+    soort: "Lab",
+    tekst: "Kijk waar een functie of een oneindige som naartoe gaat en reken dat uit.", zoektekst: "Limieten en reeksen: limiet, continuïteit, 0/0 herleiden, limiet naar oneindig, asymptoten, standaardlimieten. Voor hbo en wo ook de regel van l'Hôpital, convergentie, harmonische reeks, verhoudingstest, machtreeks, convergentiestraal, Maclaurin en Taylor.",
+    plaatje: "img/limieten.jpg",
+    bestand: "wiskunde/limieten.html"
+  },
+  {
+    vak: "wiskunde", onderwerp: "verdieping",
+    titel: "Differentiaalvergelijkingen",
+    schooltype: "vwo", bouw: "bovenbouw", hogeronderwijs: true, kwaliteitsstatus: "ontwikkeling",
+    soort: "Lab",
+    tekst: "Volg de streepjes van een richtingsveld en vind de functie die erbij hoort.", zoektekst: "Differentiaalvergelijkingen: richtingsveld, lijnelementenveld, beginwaarde, evenwicht, exponentiële groei, afkoelen, methode van Euler. Voor hbo en wo ook scheiden van variabelen, logistische groei, lineaire vergelijking, integrerende factor, mengvat en tweede orde.",
+    plaatje: "img/differentiaalvergelijkingen.jpg",
+    bestand: "wiskunde/differentiaalvergelijkingen.html"
   },
 
   /* ================= Natuurkunde ================= */

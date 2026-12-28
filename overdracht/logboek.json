@@ -16220,5 +16220,65 @@
       "wiskunde/rente-en-beleggen.html",
       "onderdelen.js"
     ]
+  },
+  {
+    "id": "rijen-nieuw",
+    "publicatiedatum": null,
+    "titel": "Nieuw: Rijen en sommen",
+    "omschrijving": "Nieuw bij wiskunde voor de bovenbouw van havo en vwo: Rijen en sommen. Je ziet hoe een rij groeit, stelt formules op en telt een hele rij in één keer op. Er is ook een oefentoets.",
+    "vak": "wiskunde",
+    "lab": "wiskunde/rijen.html",
+    "onderdeel": null,
+    "url": null,
+    "type": "nieuw",
+    "prs": [
+      2737
+    ],
+    "status": "concept",
+    "publicatiebewijs": null,
+    "bewijsbestanden": [
+      "wiskunde/rijen.html",
+      "onderdelen.js"
+    ]
+  },
+  {
+    "id": "limieten-nieuw",
+    "publicatiedatum": null,
+    "titel": "Nieuw: Limieten en reeksen",
+    "omschrijving": "Nieuw bij wiskunde, bij Verdieping: Limieten en reeksen. Je ziet wat er gebeurt als x steeds dichter bij een punt komt en rekent limieten uit. Voor hbo en wo zijn er ook oneindige sommen en benaderingen met Taylor. Er is een oefentoets.",
+    "vak": "wiskunde",
+    "lab": "wiskunde/limieten.html",
+    "onderdeel": null,
+    "url": null,
+    "type": "nieuw",
+    "prs": [
+      2737
+    ],
+    "status": "concept",
+    "publicatiebewijs": null,
+    "bewijsbestanden": [
+      "wiskunde/limieten.html",
+      "onderdelen.js"
+    ]
+  },
+  {
+    "id": "differentiaalvergelijkingen-nieuw",
+    "publicatiedatum": null,
+    "titel": "Nieuw: Differentiaalvergelijkingen",
+    "omschrijving": "Nieuw bij wiskunde, bij Verdieping: Differentiaalvergelijkingen. Je volgt een richtingsveld, zoekt het evenwicht en benadert een oplossing in kleine stappen. Voor hbo en wo los je ze ook echt op. Er is een oefentoets.",
+    "vak": "wiskunde",
+    "lab": "wiskunde/differentiaalvergelijkingen.html",
+    "onderdeel": null,
+    "url": null,
+    "type": "nieuw",
+    "prs": [
+      2737
+    ],
+    "status": "concept",
+    "publicatiebewijs": null,
+    "bewijsbestanden": [
+      "wiskunde/differentiaalvergelijkingen.html",
+      "onderdelen.js"
+    ]
   }
 ]

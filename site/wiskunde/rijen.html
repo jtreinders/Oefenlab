@@ -1,0 +1,795 @@
+<!DOCTYPE html>
+<html lang="nl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Rijen en sommen – rekenkundig en meetkundig | Oefenlab</title>
+<link rel="canonical" href="https://jtreinders.nl/wiskunde/rijen.html">
+<meta name="description" content="Reken met rekenkundige en meetkundige rijen, met recursie en het somteken, en bereken de som van een rij en van een oneindige reeks.">
+<!-- Gebouwd uit bronnen/wiskundelab/labs/rijen/ met bouw.py. Pas de bron aan, niet dit bestand. -->
+<link rel="stylesheet" href="../gedeeld/oefenlab.css">
+<link rel="stylesheet" href="../gedeeld/lab.css">
+<link rel="icon" href="data:,">
+<script src="../gedeeld/onderwijsvisie.js" defer></script>
+<script src="../gedeeld/niveau.js"></script>
+<script src="../gedeeld/grafiek.js"></script>
+<script src="../gedeeld/uitleghulp.js"></script>
+<script src="uitlegbeeld.js"></script>
+<script src="uitlegrooster.js"></script>
+<style>
+/* Alleen opmaak die bij de wiskundelabs hoort. De rest staat in gedeeld/lab.css. */
+.stage{background:var(--card,#fff)}
+.stage svg text{font-family:inherit}
+.handle{fill:var(--green);stroke:#fff;stroke-width:3;cursor:grab;touch-action:none}
+.handle:focus-visible{outline:3px solid var(--ink);outline-offset:2px}
+.velden{display:grid;gap:8px;margin:8px 0}
+.veld{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+.veld>span:first-child{flex:1 1 7em;min-width:0}
+.veld input{width:6.5em;min-height:44px;font-size:1.15rem;padding:4px 8px;border:2px solid var(--line);border-radius:10px;background:var(--paper,#fff);font-variant-numeric:tabular-nums}
+.veld input:focus{border-color:var(--green)}
+.veld .eenh{min-width:2em}
+.toetsen{margin:4px 0}
+.formule{font-size:1.35rem;font-weight:700;margin:6px 0;overflow-wrap:anywhere}
+.schuif{display:grid;grid-template-columns:2.6em minmax(0,1fr) 3.4em;gap:8px;align-items:center;margin:6px 0}
+.schuif b{font-size:1.1rem;font-style:italic}
+.schuif output{font-variant-numeric:tabular-nums;font-weight:700;text-align:right}
+.schuif input{min-height:44px}
+.telling td:last-child{font-variant-numeric:tabular-nums}
+.doelen li{margin:.25em 0}
+@media (max-width:880px){body.vraag-actief .stage{height:280px}}
+
+.vtabel{border-collapse:collapse;margin:.6em 0 0;font-variant-numeric:tabular-nums;width:100%;max-width:30em;table-layout:fixed}.vtabel th,.vtabel td{border:1px solid var(--line);padding:.25em .1em;text-align:center}.vtabel th{background:var(--wash)}
+</style>
+</head>
+<body data-vak="wiskunde">
+<div class="wrap">
+  <header class="top">
+    <div style="min-width:0"><h1 class="logo">Rijen en sommen <small>van de volgende term naar een oneindige som</small></h1><oefenlab-visie></oefenlab-visie></div>
+    <span class="score" id="score" aria-live="polite"></span>
+    <div class="nivwrap" hidden><span id="niv-lbl">Niveau</span> <div class="seg" id="niv" role="group" aria-labelledby="niv-lbl"></div></div>
+    <nav class="tabs" role="tablist" aria-label="Werkvorm">
+      <button type="button" role="tab" data-tab="vrij" aria-selected="true">Vrij proberen</button>
+      <button type="button" role="tab" data-tab="uitleg" aria-selected="false">Uitleg</button>
+      <button type="button" role="tab" data-tab="oefen" aria-selected="false">Oefenen</button>
+    </nav>
+    <a class="leren-link" href="../leren/index.html?lab=rijen">Zo leer je dit</a>
+  </header>
+
+  <div class="layout">
+    <main class="left" id="left"></main>
+    <aside class="viewer-card" aria-label="De rij in beeld">
+      <div class="stage" id="stage"><svg id="beeld" role="img" aria-label="De rij in beeld" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 560 520"></svg></div>
+      <div class="caption" id="caption" aria-live="polite"></div>
+    </aside>
+  </div>
+
+  <details class="card docent uitklap">
+    <summary>Voor de docent: leerdoelen en keuzes</summary>
+    <p>Dit lab hoort bij rijen en discrete groei in de bovenbouw van havo en vwo. Het sluit aan op lineaire en exponentiële verbanden: een rekenkundige rij is een lineair verband in losse stappen, een meetkundige rij een exponentieel verband. De leerdoelen staan op het tabblad Uitleg onder <i>Dit leer je</i>.</p>
+    <p>Boven het leerpad kiest de leerling <b>havo</b> of <b>vwo</b> (standaard havo). Bij havo vallen het somteken, de somregels, de oneindige som en het evenwicht weg. Met <code>?niveau=havo</code> of <code>?niveau=vwo</code> in de link zet je het niveau vast.</p>
+    <p>Keuzes: een rij heet u, met u₀ of u₁ als eerste term. Beide komen voor, dus de leerling moet steeds kijken waar de telling begint. Het vaste verschil heet v en de vaste factor heet r. In <i>Vrij proberen</i> geldt steeds uₙ₊₁ = a · uₙ + b. Met a = 1 is de rij rekenkundig en met b = 0 meetkundig.</p>
+    <p>Een antwoord telt goed tot 0,005 naast de exacte waarde, tenzij de opgave anders vraagt. Oefenen: een ronde heeft 6 vragen, 5 foutloos is beheerst. Niet in dit lab: convergentie van andere reeksen (dat staat bij Limieten en reeksen) en stelsels van recursieformules.</p>
+  </details>
+</div>
+
+<!-- over-dit-onderdeel: gemaakt door tools/over_onderdeel.py -->
+<details class="over-onderdeel" style="max-width:68ch;margin:32px auto 16px;padding:0 16px;font-size:15px;line-height:1.5;color:#4a5568">
+<summary style="cursor:pointer;padding:12px 0">Over dit onderdeel</summary>
+<p>Rijen en sommen: rekenkundige rij, meetkundige rij, recursieformule, directe formule, term, somformule, reeks. Voor vwo ook het somteken sigma, somregels, oneindige meetkundige reeks, evenwicht en webgrafiek.</p>
+<p>Wiskunde · Functies en grafieken · havo/vwo</p>
+<p>Wat je hier leert:</p>
+<ul><li>Je herkent een rekenkundige en een meetkundige rij.</li><li>Je kunt een directe formule opstellen en een term berekenen.</li><li>Je kunt rekenen met een recursieformule.</li><li>Je kunt een rij vinden als je twee termen weet.</li><li>Je kunt de som van een rekenkundige rij berekenen.</li><li>Je kunt de som van een meetkundige rij berekenen.</li><li>Vwo: je kunt een som met het somteken lezen en splitsen.</li><li>Vwo: je kunt de som van een oneindige meetkundige reeks berekenen.</li><li>Vwo: je kunt het evenwicht van een rij vinden.</li></ul>
+<p>Wat je ziet:</p>
+<ul><li>Een grafiek met losse punten voor de termen van een rij; met schuiven kies je het begin, de factor en wat er steeds bij komt.</li><li>De termen van een rij als staven die samen de som van de rij vormen.</li><li>Een webgrafiek waarin een rij in stappen naar het evenwicht loopt.</li></ul>
+<p>Verwante onderdelen:</p>
+<ul><li><a href="../wiskunde/parabolenlab.html">Parabolen</a></li><li><a href="../wiskunde/verbandenlab.html">Periodieke functies en machten</a></li><li><a href="../wiskunde/lijnenlab.html">Lijnen en stelsels</a></li><li><a href="../wiskunde/groeilab.html">Groei</a></li><li><a href="../wiskunde/differentieren.html">Differentiëren</a></li><li><a href="../wiskunde/functies-en-transformaties.html">Functies en transformaties</a></li></ul>
+</details>
+<!-- /over-dit-onderdeel -->
+<script src="../terug.js" defer></script>
+<script>
+const LAB_ID='rijen';
+/* ---------- motor van de wiskundelabs (bronnen/wiskundelab) ----------
+   Gedeeld door alle labs die met bouw.py worden gebouwd. Het lab zelf (labs/<id>/lab.js)
+   maakt een object LAB met: id, LEVELS, startBeeld(), startCap, leerpadNoot, WALKS,
+   doelen, opRij, uitlegInfo, renderVrij(). Zie README.md. */
+'use strict';
+/* ---------- hulpjes ---------- */
+const $=s=>document.querySelector(s);
+const esc=t=>String(t).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const lees=(k,f)=>{try{return JSON.parse(localStorage.getItem(LAB_ID+'-'+k)||'null')??f;}catch(e){return f;}};
+const bewaar=(k,v)=>{try{localStorage.setItem(LAB_ID+'-'+k,JSON.stringify(v));}catch(e){}};
+const rnd=(a,b)=>a+Math.floor(Math.random()*(b-a+1));
+const kies=a=>a[rnd(0,a.length-1)];
+const hussel=a=>{a=a.slice();for(let i=a.length-1;i>0;i--){const j=rnd(0,i);[a[i],a[j]]=[a[j],a[i]];}return a;};
+const nl=n=>{const r=Math.round(n*1000)/1000;return (Object.is(r,-0)?'0':String(r)).replace('.',',').replace('-','−');};
+const klem=(x,a,b)=>Math.max(a,Math.min(b,x));
+const r1=x=>Math.round(x*10)/10;
+const r2=x=>Math.round(x*100)/100;
+const pt=(x,y)=>`(${nl(x)}, ${nl(y)})`;
+const ggd=(a,b)=>{a=Math.abs(a);b=Math.abs(b);while(b){[a,b]=[b,a%b];}return a;};
+// Invoer lezen: 1,5 · 1.5 · 3/2 · −3/2 · ½ · "x = 4" mag allemaal.
+function getal(s){
+  s=String(s).replace(/\s/g,'').replace(/[−–]/g,'-').replace(/^[a-z]*=/i,'').replace('½','.5').replace(/^(-?)\.5$/,'$10.5').replace(/(°|%|cm|m|km)$/i,'');
+  if(s==='')return null;
+  let m=s.match(/^(-?\d+(?:[.,]\d+)?)\/(-?\d+(?:[.,]\d+)?)$/);if(m){const t=+m[1].replace(',','.'),n=+m[2].replace(',','.');return n?t/n:null;}
+  if(/^-?\d*[.,]?\d+$/.test(s))return Number(s.replace(',','.'));
+  return null;
+}
+
+/* ---------- het beeld ---------- */
+const svg=$('#beeld');
+let SCENE=null;
+function toon(sc){SCENE=sc;svg.setAttribute('viewBox',sc.vb||LAB.vb||'0 0 560 520');svg.innerHTML=sc.svg;svg.setAttribute('aria-label',sc.alt||'Beeld');}
+/* Beeld voor een veelgemaakte fout: links de fout, rechts de goede aanpak. Nooit alleen kleur: ✗ en ✓ staan erbij. */
+function foutBeeld(fout,goed){
+  const e=t=>String(t).replace(/&/g,'&amp;').replace(/</g,'&lt;'),r=(y,c,kop,tekst)=>`<rect x="30" y="${y}" width="500" height="200" rx="14" fill="#fff" stroke="${c}" stroke-width="4"/><text x="56" y="${y+44}" font-size="26" font-weight="700" fill="${c}">${kop}</text>`+
+    String(tekst).split('\n').map((t,i)=>`<text x="280" y="${y+100+i*40}" font-size="30" text-anchor="middle" fill="currentColor">${e(t)}</text>`).join('');
+  return {svg:r(40,'#b3261e','✗ Fout',fout)+r(280,'#17703f','✓ Goed',goed),vb:'0 0 560 520',alt:`Fout: ${String(fout).replace(/\n/g,'; ')}. Goed: ${String(goed).replace(/\n/g,'; ')}.`};
+}
+function caption(f,t){$('#caption').innerHTML=`<div class="f">${f}</div><div class="hand">${t}</div>`;}
+const leegBeeld=(v,titel)=>OefenGrafiek.grafiek({v,titel,leeg:'De grafiek verschijnt als je klaar bent.',alt:'Leeg assenstelsel'});
+
+/* ---------- slepen of pijltjes ----------
+   TK = {get(k)→[x,y], zet(k,x,y), stap: 1, alleenX:{k:true}, alleenY:{k:true}}
+   De scène moet omzet(sx,sy)→[x,y] hebben (OefenGrafiek doet dat al). */
+let TK=null,sleepK=null;
+function verplaats(k,x,y){
+  const s=TK.stap||1,v=SCENE&&SCENE.venster;x=Math.round(x/s)*s;y=Math.round(y/s)*s;
+  if(v){x=klem(x,Math.ceil(v.x0/s)*s,Math.floor(v.x1/s)*s);y=klem(y,Math.ceil(v.y0/s)*s,Math.floor(v.y1/s)*s);}
+  if(TK.alleenX&&TK.alleenX[k])y=TK.get(k)[1];if(TK.alleenY&&TK.alleenY[k])x=TK.get(k)[0];
+  const [ox,oy]=TK.get(k);if(Math.abs(ox-x)<1e-9&&Math.abs(oy-y)<1e-9)return;
+  TK.zet(k,x,y);
+}
+function puntIn(e){const m=svg.getScreenCTM();if(!m||!SCENE||!SCENE.omzet)return null;return SCENE.omzet((e.clientX-m.e)/m.a,(e.clientY-m.f)/m.d);}
+svg.addEventListener('pointerdown',e=>{const h=e.target.closest('.handle');if(!h||!TK)return;sleepK=h.dataset.k;svg.setPointerCapture(e.pointerId);e.preventDefault();});
+svg.addEventListener('pointermove',e=>{if(sleepK==null||!TK)return;const p=puntIn(e);if(p)verplaats(sleepK,p[0],p[1]);});
+const losLaten=()=>{sleepK=null;};svg.addEventListener('pointerup',losLaten);svg.addEventListener('pointercancel',losLaten);
+svg.addEventListener('keydown',e=>{const h=e.target.closest('.handle');if(!h||!TK)return;
+  const d={ArrowUp:[0,1],ArrowDown:[0,-1],ArrowRight:[1,0],ArrowLeft:[-1,0]}[e.key];if(!d)return;e.preventDefault();
+  const k=h.dataset.k,[x,y]=TK.get(k),s=TK.stap||1;verplaats(k,x+d[0]*s,y+d[1]*s);svg.querySelector(`.handle[data-k="${k}"]`)?.focus();});
+
+/* ---------- tabbladen ---------- */
+let TAB=(new URLSearchParams(location.search).get('tab')||'').replace('oefenen','oefen');
+if(!['oefen','vrij','uitleg'].includes(TAB))TAB='vrij';
+const tabs=[...document.querySelectorAll('nav.tabs button')];
+function zetTab(t){TAB=t;stopSpeel();TK=null;tabs.forEach(x=>x.setAttribute('aria-selected',String(x.dataset.tab===t)));render();}
+tabs.forEach((b,i)=>{b.onclick=()=>zetTab(b.dataset.tab);
+  b.onkeydown=e=>{if(e.key==='ArrowRight'||e.key==='ArrowLeft'){const n=tabs[(i+(e.key==='ArrowRight'?1:tabs.length-1))%tabs.length];n.focus();n.click();}};});
+function render(){document.body.classList.toggle('vraag-actief',TAB==='oefen'&&!!Q);$('#score').hidden=!(TAB==='oefen'&&Q);
+  ({oefen:renderOefen,vrij:()=>{TK=null;LAB.renderVrij();},uitleg:renderUitleg})[TAB]();}
+
+/* ---------- Oefenen ----------
+   Een vraag: {tag, ask, big, cap:[kop,zin], scene(fase), steps:[...], res}
+   Een stap:  {t, hint, tussen, type:'getal'|'keuze'|'teken', ...}
+     getal: velden:[{l,a,tol}], diag:[[waarde,melding,tol]], diagFn(w)→melding, paar, tip, uit
+     keuze: opts:[{t,ok,f}]
+     teken: tk:{start:[x,y],doel:[x,y]}, beeld([x,y])→scène met handle, fout([x,y])→melding, uit */
+const SUPPORT=['full','medium','none'],SUP_LABEL={full:'Met hulp',medium:'Minder hulp',none:'Zelfstandig'};
+let PROG,R=null,Q=null,NIV=null;
+/* Niveaus (optioneel, LABSTIJL.md §4a): LAB.NIVEAUS=[[sleutel,knoptekst],…] van laag naar hoog, en per onderdeel niv:[sleutels].
+   Een onderdeel zonder niv hoort bij elk niveau. LAB.uitlegNiv={sleutel:[stap-ID's]}: deze uitlegstappen beginnen pas op dat niveau.
+   De knoppen staan in de kop. Niveaus met precies dezelfde stof worden vanzelf één knop. De regel "Extra op …" komt uit de titels in het leerpad. */
+let NIVS=null;
+const opNiv=(x,n)=>!NIVS||!x.niv||[n,...(NIVS.find(y=>y.id===n)?.ook||[])].some(k=>x.niv.includes(k));
+const zichtbaar=(n=NIV)=>LAB.LEVELS.filter(l=>opNiv(l,n));
+const stapOp=(s,n)=>{if(!NIVS||!LAB.uitlegNiv)return true;const v=Object.keys(LAB.uitlegNiv).find(k=>LAB.uitlegNiv[k].includes(s.id));
+  return !v||NIVS.findIndex(x=>x.id===n)>=NIVS.findIndex(x=>x.id===v||x.ook.includes(v));};
+const walks=()=>LAB.WALKS.map(w=>({...w,s:w.s.filter(s=>stapOp(s,NIV))})).filter(w=>w.s.length);
+const nivLabel=heeft=>NIVS?Niveau.label(NIVS,NIV,heeft):'';
+function maakNiveaus(){
+  if(!LAB.NIVEAUS)return;
+  const stof=n=>LAB.LEVELS.filter(l=>!l.niv||l.niv.includes(n)).map(l=>l.id).join();
+  NIVS=[];LAB.NIVEAUS.forEach(([id,naam])=>{const v=NIVS.at(-1);if(v&&stof(v.id)===stof(id)&&!LAB.uitlegNiv?.[id]){v.ook.push(id);v.naam+='/'+naam;}else NIVS.push({id,naam,ook:[]});});
+  const laag=zichtbaar(NIVS[0].id).map(l=>l.title),klein=t=>/^[A-ZÀ-Ý][a-zà-ÿ]/.test(t)&&!/^Newton/.test(t)?t[0].toLowerCase()+t.slice(1):t;
+  NIVS.slice(1).forEach(n=>{n.extra=zichtbaar(n.id).map(l=>l.title).filter(t=>!laag.includes(t)).map(t=>klein(t.replace(/ \(plus\)$/,''))).join(', ')||undefined;});
+  NIV=Niveau.start(NIVS,lees('niveau'));
+  $('.nivwrap').hidden=NIVS.length<2;
+  $('#niv').innerHTML=NIVS.map(n=>`<button type="button" data-niv="${n.id}">${esc(n.naam)}</button>`).join('');
+  document.querySelectorAll('#niv button').forEach(b=>b.onclick=()=>{zetNiveau(b.dataset.niv);Niveau.bewaar(NIVS,NIV);stopSpeel();R=null;Q=null;WI=0;W=0;render();});
+  zetNiveau(NIV);
+}
+function zetNiveau(n){NIV=n;bewaar('niveau',n);document.querySelectorAll('#niv button').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.niv===n)));if(NIVS.length>1)Niveau.regel(NIVS,n);}
+const RL=()=>LAB.ROUND_LEN||6,MS=()=>LAB.MASTER||5;
+function renderOefen(){
+  TK=null;
+  if(R&&R.klaar)return renderResultaat();
+  if(Q)return renderVraag();
+  const L=zichtbaar(),laag=new Set(NIVS?zichtbaar(NIVS[0].id).map(l=>l.title):[]),next=L.find(l=>!PROG[l.id]?.mastered)||L.at(-1);
+  toon(LAB.startBeeld());caption(LAB.startCap||LAB.titel,'Kies een onderdeel in het leerpad.');
+  $('#left').innerHTML=`<section class="card"><h2>Leerpad</h2>
+    <p class="hand">Werk van boven naar beneden. Je begint met veel hulp. Gaat het goed, dan wordt de hulp minder. Maak je een fout, dan krijg je weer meer hulp.</p>
+    <ol class="path">${L.map(l=>{const p=PROG[l.id]||{};return `<li class="${p.mastered?'mastered':''} ${l===next?'next':''}">
+      <span class="lvnum">${p.mastered?'✓':L.indexOf(l)+1}</span>
+      <div class="lvtxt"><strong>${esc(l.title)}${laag.has(l.title)?'':nivLabel(n=>opNiv(l,n))}</strong><span class="small">${esc(l.desc)}</span><span class="ex">${esc(l.ex)}</span></div>
+      <div class="lvact"><button type="button" class="btn sec" data-start="${l.id}" aria-label="Start ${esc(l.title)}">Start</button><span class="small">${p.mastered?'beheerst':p.best?`beste: ${p.best} van ${RL()}`:'nog niet gedaan'}</span></div></li>`;}).join('')}</ol>
+    <p class="small">${LAB.leerpadNoot||''} Je voortgang blijft bewaard in deze browser.</p></section>`;
+  $('#left').querySelectorAll('[data-start]').forEach(b=>b.onclick=()=>{R={level:+b.dataset.start,i:0,goed:0,fout:0,hints:0,support:'full',streak:0,res:[]};nieuweVraag();});
+}
+function nieuweVraag(){
+  const L=LAB.LEVELS.find(l=>l.id===R.level),v=L.maak();
+  v.steps.forEach((s,i)=>s.idx=i);
+  Q={...v,steps:R.support==='none'?v.steps.filter(s=>!s.tussen):v.steps,stap:0,fout:false,inv:{},fbs:{},klaar:false,melding:'',tk:null};
+  render();
+}
+// Optionele tabel bij een vraag: {rijen:[[kop, cel, cel…], …]}; lege cel = null (toont '…').
+function vraagTabel(t){return `<table class="vtabel">${t.rijen.map(r=>`<tr><th scope="row">${esc(r[0])}</th>${r.slice(1).map(c=>`<td>${c==null?'…':esc(typeof c==='number'?nl(c):c)}</td>`).join('')}</tr>`).join('')}</table>`;}
+const fase=()=>Q.stap===0?0:Q.steps[Q.stap-1].idx+1;
+function supportDots(){const i=SUPPORT.indexOf(R.support);return `<span class="sup" title="Hoeveel hulp je krijgt">${[0,1,2].map(k=>`<i class="${k<=2-i?'on':''}"></i>`).join('')} ${SUP_LABEL[R.support]}</span>`;}
+function hint(tekst){
+  if(R.support==='none')return '';
+  if(R.support==='medium')return `<div><button class="link hintbtn" type="button" data-hint>Hint</button><p class="hand" hidden>${tekst}</p></div>`;
+  return `<p class="hand">${tekst}</p>`;
+}
+function stapHTML(s,i){
+  const done=i<Q.stap,fb=Q.fbs[i]||{c:'fb',h:''};
+  let h=`<section class="card step ${done?'done':''}"><h3><span class="num">${i+1}</span>${esc(s.t)}</h3>${done?'':hint(esc(s.hint))}`;
+  if(s.type==='keuze')h+=`<div class="choices">${s.opts.map((o,k)=>`<button type="button" class="choice ${done&&o.ok?'ok':''}" data-stap="${i}" data-k="${k}" ${done?'disabled':''}>${esc(o.t)}</button>`).join('')}</div>`;
+  else if(s.type==='teken')h+=`<div class="actions"><button type="button" class="btn" data-tc="${i}" ${done?'disabled':''}>Controleer</button><button type="button" class="btn sec" data-tv="${i}" ${done?'disabled':''}>Doe voor</button></div>`;
+  else h+=`<form data-f="${i}" novalidate><div class="velden">${s.velden.map((v,k)=>`<label class="veld"><span>${esc(v.l)}</span><input id="in${i}_${k}" ${v.tekst?'':'inputmode="decimal"'} autocomplete="off" spellcheck="false" value="${esc(Q.inv[i]?.[k]??'')}" ${done?'disabled':''}>${v.e?`<span class="eenh">${esc(v.e)}</span>`:''}</label>`).join('')}</div>
+      ${s.knoppen&&!done?`<div class="actions toetsen">${s.knoppen.map(t=>`<button type="button" class="chipbtn" data-ins="${esc(t)}" data-stapk="${i}">${esc(t)}</button>`).join('')}</div>`:''}
+      <div class="actions"><button class="btn" ${done?'disabled':''}>Controleer</button><button type="button" class="btn sec" data-voor="${i}" ${done?'disabled':''}>Doe voor</button></div></form>`;
+  h+=`<div class="${fb.c}" id="fb${i}" aria-live="polite">${fb.h}</div>`;
+  if(Q.klaar&&i===Q.steps.length-1)h+=`<div id="nextwrap">${Q.melding}<div class="actions" style="margin-top:10px"><button class="btn" id="verder">${R.i===RL()-1?'Bekijk je resultaat':'Volgende vraag →'}</button></div></div>`;
+  return h+'</section>';
+}
+// Een veld met eigen controle (v.check) leest de tekst zelf; anders verwachten we een getal.
+const pastVeld=(v,inv,w)=>v.check?v.check(inv):(w!=null&&Math.abs(w-v.a)<=(v.tol??0.005));
+function beeldVraag(){
+  const s=Q.steps[Q.stap];
+  if(s&&s.type==='teken'&&!Q.klaar){if(!Q.tk)Q.tk=s.tk.start.slice();TK={get:()=>Q.tk,zet:(k,x,y)=>{Q.tk=[x,y];toon(s.beeld(Q.tk));},stap:s.tk.stap||1};toon(s.beeld(Q.tk));}
+  else{TK=null;toon(Q.scene(fase()));}
+}
+let laatsteVeld=null;
+function renderVraag(focus){
+  const L=LAB.LEVELS.find(l=>l.id===R.level);
+  $('#left').innerHTML=`<div class="qhead"><span>${(zichtbaar().indexOf(L)+1)||LAB.LEVELS.indexOf(L)+1}. ${esc(L.title)} · vraag ${R.i+1} van ${RL()}</span><span class="tag">${esc(Q.tag)}</span>${supportDots()}<span class="grow"></span><button type="button" class="link" id="stop">Stoppen</button></div>
+    <div class="prompt"><div class="ask">${esc(Q.ask)}</div><div class="big">${esc(Q.big)}</div>${Q.tabel?vraagTabel(Q.tabel):''}</div>${Q.steps.map((s,i)=>i<=Q.stap?stapHTML(s,i):'').join('')}`;
+  beeldVraag();caption(esc(Q.cap[0]),esc(Q.cap[1]));
+  $('#score').textContent=R.i||Q.klaar?`${R.goed} van ${R.i+(Q.klaar?1:0)} foutloos`:'';
+  $('#stop').onclick=()=>{R=null;Q=null;TK=null;render();};
+  $('#left').querySelectorAll('[data-hint]').forEach(b=>b.onclick=()=>{b.nextElementSibling.hidden=false;b.remove();R.hints++;});
+  $('#left').querySelectorAll('input').forEach(el=>el.addEventListener('focus',()=>laatsteVeld=el));
+  $('#left').querySelectorAll('[data-ins]').forEach(b=>b.onclick=()=>{const i=b.dataset.stapk,el=(laatsteVeld&&laatsteVeld.id.startsWith('in'+i+'_'))?laatsteVeld:$(`#in${i}_0`);
+    const p=el.selectionStart??el.value.length;el.value=el.value.slice(0,p)+b.dataset.ins+el.value.slice(el.selectionEnd??p);el.focus();el.setSelectionRange(p+b.dataset.ins.length,p+b.dataset.ins.length);});
+  $('#left').querySelectorAll('.choice').forEach(b=>b.onclick=()=>{
+    const i=+b.dataset.stap,o=Q.steps[i].opts[+b.dataset.k];
+    if(o.ok){Q.fbs[i]={c:'fb good',h:`<b>Goed!</b> ${esc(Q.steps[i].uit||o.t)}`};verder(i);}
+    else{b.classList.add('no');b.disabled=true;Q.fout=true;const fb=$('#fb'+i);fb.className='fb bad';fb.innerHTML=`<b>Niet goed.</b> ${esc(o.f||'')} Kies opnieuw.`;}
+  });
+  $('#left').querySelectorAll('form[data-f]').forEach(f=>f.addEventListener('submit',e=>{e.preventDefault();
+    const i=+f.dataset.f,s=Q.steps[i],fb=$('#fb'+i),inv=s.velden.map((_,k)=>$(`#in${i}_${k}`).value),w=inv.map(getal);
+    Q.inv[i]=inv;
+    if(s.velden.some((v,k)=>v.check?!inv[k].trim():w[k]==null)){fb.className='fb hint';fb.textContent=s.velden.some(v=>v.check)?'Vul overal iets in.':(s.velden.length>1?'Vul overal een getal in.':'Vul een getal in.');return;}
+    let mis;
+    if(s.paar){const a=s.velden.map(v=>v.a).sort((x,y)=>x-y),b=w.slice().sort((x,y)=>x-y);mis=a.every((x,k)=>Math.abs(b[k]-x)<=(s.velden[k].tol??0.005))?-1:0;}
+    else mis=s.velden.findIndex((v,k)=>!pastVeld(v,inv[k],w[k]));
+    if(mis<0){Q.fbs[i]={c:'fb good',h:`<b>Goed!</b> ${esc(s.uit)}`};verder(i);return;}
+    Q.fout=true;
+    const d=(s.diagFn&&s.diagFn(w,inv))||(s.velden.length===1&&w[0]!=null&&((s.diag||[]).find(x=>Math.abs(w[0]-x[0])<=(x[2]??0.005))||[])[1]);
+    fb.className='fb bad';fb.innerHTML=`<b>Niet goed.</b> ${esc(d||((s.velden.length>1&&!s.paar?`Kijk nog eens naar: ${s.velden[mis].l}. `:'')+(s.tip||s.hint||'')))} Probeer het nog eens.`;
+    $(`#in${i}_${mis}`).focus();
+  }));
+  $('#left').querySelectorAll('[data-voor]').forEach(b=>b.onclick=()=>{const i=+b.dataset.voor,s=Q.steps[i];
+    Q.fout=true;Q.inv[i]=s.velden.map(v=>v.toon??nl(v.a));Q.fbs[i]={c:'fb info',h:`<b>Zo doe je het.</b> ${esc(s.uit)}`};verder(i);});
+  $('#left').querySelectorAll('[data-tc]').forEach(b=>b.onclick=()=>{const i=+b.dataset.tc,s=Q.steps[i],fb=$('#fb'+i);
+    if(Math.abs(Q.tk[0]-s.tk.doel[0])<1e-9&&Math.abs(Q.tk[1]-s.tk.doel[1])<1e-9){Q.fbs[i]={c:'fb good',h:`<b>Goed!</b> ${esc(s.uit)}`};verder(i);return;}
+    Q.fout=true;fb.className='fb bad';fb.innerHTML=`<b>Niet goed.</b> ${esc(s.fout(Q.tk))} Probeer het nog eens.`;});
+  $('#left').querySelectorAll('[data-tv]').forEach(b=>b.onclick=()=>{const i=+b.dataset.tv,s=Q.steps[i];
+    Q.fout=true;Q.tk=s.tk.doel.slice();Q.fbs[i]={c:'fb info',h:`<b>Zo doe je het.</b> ${esc(s.uit)}`};verder(i);});
+  if($('#verder')){$('#verder').onclick=()=>{R.i++;if(R.i>=RL()){R.klaar=true;Q=null;TK=null;bewaarRonde();render();}else nieuweVraag();};}
+  if(focus){const el=Q.klaar?$('#verder'):$('#left').querySelector('section.step:not(.done) input, section.step:not(.done) .choice, section.step:not(.done) [data-tc]');el?.focus();}
+}
+function verder(i){
+  Q.stap=i+1;
+  if(Q.stap>=Q.steps.length){Q.klaar=true;const schoon=!Q.fout;R.res.push({ok:schoon,t:Q.res});schoon?R.goed++:R.fout++;Q.melding=adapt(schoon);}
+  renderVraag(true);
+}
+function adapt(schoon){
+  const i=SUPPORT.indexOf(R.support);
+  if(schoon){R.streak++;const nodig=R.support==='full'?2:3;if(i<2&&R.streak>=nodig){R.support=SUPPORT[i+1];R.streak=0;return `<div class="fb good">Goed bezig! Bij de volgende vraag krijg je minder hulp: <b>${SUP_LABEL[R.support]}</b>.</div>`;}}
+  else{R.streak=0;if(i>0){R.support=SUPPORT[i-1];return `<div class="fb info">Bij de volgende vraag krijg je weer meer hulp: <b>${SUP_LABEL[R.support]}</b>.</div>`;}}
+  return '';
+}
+function bewaarRonde(){const p=PROG[R.level]||{};p.best=Math.max(p.best||0,R.goed);if(R.goed>=MS())p.mastered=true;PROG[R.level]=p;bewaar('voortgang',PROG);}
+function renderResultaat(){
+  $('#score').textContent='';
+  toon(LAB.startBeeld());caption('Klaar met deze ronde','Bekijk links je resultaat.');
+  $('#left').innerHTML=`<section class="card"><h2>Resultaat</h2>
+    <div class="sumgrid"><div><b>${R.goed}</b>goed</div><div><b>${R.fout}</b>met een fout</div><div><b>${R.hints}</b>hints</div></div>
+    ${R.goed>=MS()?`<div class="fb good"><b>Onderdeel beheerst.</b> Ga verder met het volgende onderdeel.</div>`:`<div class="fb bad"><b>Nog niet gehaald:</b> je hebt ${MS()} van de ${RL()} vragen foutloos nodig. Oefen dit onderdeel nog een keer.</div>`}
+    <ul class="reslist">${R.res.map(r=>`<li><span class="mk ${r.ok?'ok':'no'}">${r.ok?'✓':'✗'}</span>${esc(r.t)}</li>`).join('')}</ul>
+    <div class="actions"><button class="btn" id="terug">Naar het leerpad</button></div></section>`;
+  $('#terug').onclick=()=>{R=null;render();};
+}
+
+/* ---------- Vrij proberen: hulpjes voor het lab ---------- */
+function schuif(k,naam,min,max,stap,w){return `<label class="schuif"><b>${naam}</b><input type="range" id="s_${k}" min="${min}" max="${max}" step="${stap}" value="${w}" aria-label="${esc(naam)}"><output id="o_${k}">${nl(w)}</output></label>`;}
+function vrijKop(info,zin){return `<div class="kop"><h2>Vrij proberen</h2><details class="info"><summary aria-label="Hoe werkt het?"><span aria-hidden="true">?</span></summary><div>${info}</div></details></div>
+    <p>Hier zijn geen opgaven en geen score. ${zin}</p>`;}
+
+/* ---------- Uitleg: stap voor stap ---------- */
+let WI=0,W=0,speel=null;
+function stopSpeel(){if(speel){clearTimeout(speel);speel=null;}}
+/* Hulpknoppen onder een stap (gedeeld/uitleghulp.js): alleen in labs met LAB.HULP en een `id` per stap. */
+const HULP_AAN=()=>!!(LAB.HULP&&window.UitlegHulp);
+function gaNaarStap(id){const w=LAB.WALKS.flatMap(x=>x.s).find(y=>y.id===id);if(w&&!stapOp(w,NIV))zetNiveau(NIVS.find(n=>stapOp(w,n.id)).id);
+  walks().forEach((x,i)=>x.s.forEach((y,j)=>{if(y.id===id){stopSpeel();WI=i;W=j;renderUitleg();}}));}
+function renderUitleg(){
+  TK=null;
+  const WALKS=walks(),wk=WALKS[WI],w=wk.s[W];
+  toon(w.sc());caption(`${wk.n}: ${w.t}`,'Het beeld loopt mee met de stappen.');
+  $('#left').innerHTML=`<section class="card walk"><h2>Stap voor stap</h2>
+    <div class="wex" role="group" aria-label="Kies een onderwerp">${WALKS.map((x,i)=>`<button type="button" class="chipbtn" data-wi="${i}" aria-pressed="${i===WI}">${x.n}</button>`).join('')}</div>
+    <div class="wprog">Stap ${W+1} van ${wk.s.length}<span class="wdots">${wk.s.map((_,i)=>`<button type="button" aria-label="Stap ${i+1}" class="${i<W?'done':''} ${i===W?'on':''}" data-w="${i}"></button>`).join('')}</span></div>
+    <div class="wstep" aria-live="polite"><h3>${W+1}. ${w.t}${nivLabel(n=>stapOp(w,n))}</h3><p>${w.p}</p></div>
+    ${HULP_AAN()?UitlegHulp.html(w.id,LAB.HULP,{titel:w.t,laatste:WI===WALKS.length-1&&W===wk.s.length-1}):''}
+    <div class="actions"><button type="button" class="btn sec" id="wvor" ${W===0?'disabled':''}>← Vorige</button><button type="button" class="btn" id="wvol" ${W===wk.s.length-1?'disabled':''}>Volgende →</button><button type="button" class="btn sec" id="wspeel">${speel?'Pauzeren':'▶ Speel alles af'}</button></div></section>
+    <section class="card uitleg"><div class="kop"><h2>Dit leer je</h2>
+      <details class="info"><summary aria-label="${esc(LAB.uitlegInfo[0])}"><span aria-hidden="true">?</span></summary><div><p>${LAB.uitlegInfo[1]}</p></div></details></div>
+      <ul class="doelen">${LAB.doelen.map(d=>`<li>${d}</li>`).join('')}</ul></section>
+    <section class="card uitleg"><h2>Op een rij</h2>${LAB.opRij}</section>`;
+  const ga=i=>{stopSpeel();W=i;renderUitleg();};
+  $('#wvor').onclick=()=>ga(W-1);$('#wvol').onclick=()=>ga(W+1);
+  $('#left').querySelectorAll('[data-w]').forEach(b=>b.onclick=()=>ga(+b.dataset.w));
+  $('#left').querySelectorAll('[data-wi]').forEach(b=>b.onclick=()=>{stopSpeel();WI=+b.dataset.wi;W=0;renderUitleg();});
+  $('#wspeel').onclick=()=>{
+    if(speel){stopSpeel();renderUitleg();$('#wspeel').focus();return;}
+    if(W===wk.s.length-1)W=0;
+    const door=()=>{speel=setTimeout(()=>{if(W<walks()[WI].s.length-1){W++;door();renderUitleg();}else{speel=null;renderUitleg();}},5000);};
+    door();renderUitleg();$('#wspeel').focus();};
+  if(HULP_AAN())UitlegHulp.koppel({gaNaar:gaNaarStap});
+}
+document.addEventListener('keydown',e=>{if(TAB!=='uitleg'||e.target.closest('input,select,textarea,nav.tabs'))return;
+  if(e.key==='ArrowRight'&&W<walks()[WI].s.length-1){$('#wvol').click();$('#wvol').focus();}
+  if(e.key==='ArrowLeft'&&W>0){$('#wvor').click();$('#wvor').focus();}});
+
+function start(){PROG=lees('voortgang',{});
+  maakNiveaus();
+  const hervat=HULP_AAN()?UitlegHulp.hervat():null;
+  zetTab(hervat?'uitleg':TAB);if(hervat)gaNaarStap(hervat);}
+/* ---------- Rijen en sommen ---------- */
+/* Rijen en sommen — hulpteksten bij de uitlegstappen (regels in LABSTIJL.md §7a), met een animatie bij elke tekst.
+   Sleutel = de vaste stap-ID uit WALKS in lab.js. Getest in bronnen/wiskundelab/tests/rijen.test.mjs */
+const RIJANIM=(()=>{
+  const {maak,zet,T,L,R,C,V,lijnpad,boog,punt,pijl,loop,mens,rij,pk,nl,klem,VAK,INKT,BRUIN}=globalThis.WisBeeld,{stelsel}=globalThis.WisRooster;
+  const uit={},ROOD='#c2410c',GROEN='#17703f',GRIJS='#8a94a6';
+  const groep=(o,t)=>!(o>.01)?'':`<g opacity="${klem(o).toFixed(2)}">${t}</g>`;
+  /* Een sprong van (x1,y) naar (x2,y): boog met pijlpunt. */
+  const sprong=(x1,x2,y,h,o={})=>{const p=Array.from({length:17},(_,i)=>{const u=i/16;return [x1+(x2-x1)*u,y-h*4*u*(1-u)];});const a=p.at(-1);return lijnpad(p,{k:BRUIN,d:2.5,...o})+lijnpad([[a[0]-(x2>x1?9:-9),a[1]-8],a,[a[0]+(x2>x1?1:-1),a[1]-11]],{k:BRUIN,d:2.5,...o});};
+
+  /* Huizen in een straat: nummer op de deur = de term, plek in de straat = het rangnummer. */
+  zet('ri-straat',maak({naam:'Een straat met huizen op volgorde; elk huis heeft een getal en een plek',hoog:176,scenes:[
+    ['Een rij is als een straat. Op elk huis staat een getal: 3, 7, 11, 15 en 19.',{p:0,b:0}],
+    ['Elk huis heeft ook een vaste plek. Die plekken nummer je: 0, 1, 2, 3, 4.',{p:1}],
+    ['Wissel je twee huizen om, dan heb je een andere rij. De volgorde hoort er dus bij.',{b:1}]],
+  teken:s=>L(6,132,354,132,{d:3})+rij(5,i=>{const doel=i===1?3:i===3?1:i,x=38+71*(i+(doel-i)*s.b),y=132-(i===1?-1:i===3?1:0)*0-(i===1?34:0)*4*s.b*(1-s.b);return V([[x-28,y-52],[x,y-80],[x+28,y-52]],{k:i%2?2:3})+R(x-25,y-52,50,52,{k:i%2?'licht':'#fff'})+T(x,y-18,String(3+4*i),{m:19});})+groep(s.p,rij(5,i=>T(38+71*i,158,`plek ${i}`,{m:14,k:VAK})))}));
+
+  /* Verdiepingen: begane grond is 0. */
+  zet('ri-lift',maak({naam:'Een flat met een lift die op verdieping nul begint',hoog:206,scenes:[
+    ['Een flat van vijf lagen. De begane grond heet verdieping 0.',{v:0}],
+    ['De lift gaat naar verdieping 4. Hij gaat vier keer een laag omhoog.',{v:4}],
+    ['Toch is verdieping 4 de vijfde laag, want laag 0 telt ook mee. Zo is u₄ de vijfde term.',{v:4,t:1}]],
+  teken:s=>rij(5,i=>{const y=160-i*36;return R(150,y,110,36,{k:i%2?'licht':'#fff'})+R(212,y+8,14,16,{k:2,d:1.2})+R(234,y+8,14,16,{k:2,d:1.2})+T(136,y+25,String(i),{m:18,k:VAK})+groep(s.t,T(300,y+24,`${i+1}e laag`,{m:15,k:BRUIN}));})+R(158,164-s.v*36,34,28,{k:3})+T(60,102,'verdieping',{m:15,k:VAK})}));
+
+  /* Stapelstoelen: de eerste stoel is 80 cm, elke volgende 8 cm erbij. */
+  uit.stoel=n=>80+8*(n-1);
+  zet('ri-stoelen',maak({naam:'Stoelen op een stapel; elke stoel erbij maakt de stapel even veel hoger',hoog:206,scenes:[
+    ['Eén stoel is 80 cm hoog.',{n:1}],
+    ['Zet er een stoel op. De stapel wordt maar 8 cm hoger, want hij schuift over de vorige.',{n:2}],
+    [`Nog drie stoelen erbij: elke keer weer 8 cm. Vijf stoelen zijn ${80+8*4} cm. Steeds hetzelfde erbij is rekenkundig.`,{n:5}]],
+  teken:s=>{const vol=Math.floor(s.n+1e-6),deel=s.n-vol;return L(40,194,320,194,{d:3})+rij(Math.min(5,Math.ceil(s.n-1e-6)),i=>{const o=i<vol?1:deel,y=194-i*12-(1-o)*40;return groep(o,lijnpad([[128,y],[132,y-54],[186,y-54],[190,y]],{d:4,k:VAK})+lijnpad([[132,y-54],[126,y-120]],{d:4,k:VAK})+V([[128,y-60],[190,y-60],[190,y-53],[128,y-53]],{k:i%2?2:1,d:1.4}));})+lijnpad([[226,194],[226,194-120-12*(s.n-1)]],{k:BRUIN,d:2})+T(286,120,`${nl(80+8*(s.n-1),0)} cm`,{m:20,k:BRUIN});}}));
+
+  /* Papier vouwen: 1, 2, 4, 8, 16 lagen. */
+  zet('ri-vouw',maak({naam:'Een vel papier wordt steeds dubbelgevouwen',hoog:186,scenes:[
+    ['Een vel papier: één laag.',{k:0}],['Vouw het dubbel: twee lagen.',{k:1}],['Nog eens: vier lagen.',{k:2}],
+    ['En nog eens: acht lagen. Elke keer wordt het aantal twee keer zo groot. Steeds dezelfde factor is meetkundig.',{k:3}]],
+  teken:(s,i)=>{const b=280/2**s.k,n=2**i,h=Math.min(13,90/n);return rij(n,q=>R(180-b/2,140-(q+1)*h,b,h-1.5,{k:q%2?'licht':1,d:1.2}))+T(180,172,`${n} ${n===1?'laag':'lagen'}`,{m:19,k:BRUIN});}}));
+
+  /* Recursie: een estafette waarin elke loper het getal van de vorige krijgt. */
+  uit.estafette=[3,7,15,31];
+  zet('ri-estafette',maak({naam:'Een estafette: elke loper krijgt een getal, verdubbelt het, telt er 1 bij op en geeft het door',hoog:176,scenes:[
+    ['De eerste loper start met het getal 3.',{x:0}],
+    ['De tweede krijgt de 3, doet keer 2 en plus 1, en heeft 7.',{x:1}],
+    ['De derde krijgt 7 en maakt er 15 van.',{x:2}],
+    ['De vierde maakt 31. Niemand kan beginnen voordat de vorige klaar is. Dat is recursie.',{x:3}]],
+  teken:(s,i)=>L(10,136,350,136,{d:3})+rij(4,q=>mens(48+88*q,134,q<=i?2:'grijs')+(q?T(4+88*q,58,'· 2 + 1',{m:14,k:q<=i?BRUIN:GRIJS})+sprong(58+88*(q-1),38+88*q,86,20,{k:q<=i?BRUIN:GRIJS}):'')+(q<=i?T(48+88*q,162,String(uit.estafette[q]),{m:20,k:VAK}):''))+C(48+88*s.x,92-14*Math.abs(Math.sin(Math.PI*s.x)),6,{k:3})}));
+
+  /* Kikker op een getallenlijn: 5, daarna 6 sprongen van 3. */
+  zet('ri-kikker',maak({naam:'Een kikker springt op een getallenlijn, eerst sprong voor sprong en dan in één keer',hoog:170,scenes:[
+    ['De kikker zit op 5. Elke sprong is 3 lang.',{n:0,g:0}],
+    ['Sprong voor sprong komt hij na zes sprongen op 23. Dat is de recursieformule.',{n:6}],
+    ['Je kunt ook meteen zien: zes sprongen van 3 is 18. Dus 5 + 6 · 3 = 23. Dat is de directe formule.',{g:1}]],
+  teken:s=>{const P=v=>30+(v-3)*14.4,y=122,v=5+3*s.n,h=22*Math.abs(Math.sin(Math.PI*s.n));return L(16,y,346,y,{d:2.5})+rij(7,i=>L(P(5+3*i),y-5,P(5+3*i),y+5,{d:2})+T(P(5+3*i),y+24,String(5+3*i),{m:15}))+rij(6,i=>s.n>=i+.98?sprong(P(5+3*i),P(8+3*i),y-4,20,{k:VAK,o:1-.75*s.g}):'')+groep(s.g,sprong(P(5),P(23),y-6,86,{k:ROOD,d:3.5})+T(P(14),24,'6 · 3 = 18',{m:17,k:ROOD}))+C(P(v),y-10-h,9,{k:'#7cc48a'})+C(P(v)+4,y-18-h,3,{k:'#fff',d:1.4});}}));
+
+  /* Een boom die zich vertakt: 1, 3, 9 takken. */
+  uit.takken=[1,3,9,27];
+  zet('ri-boom',maak({naam:'Een tak splitst zich steeds in drie nieuwe takken',hoog:210,scenes:[
+    ['Eén stam.',{k:0}],['De stam splitst in 3 takken.',{k:1}],['Elke tak splitst weer in 3: 3 · 3 = 9.',{k:2}],
+    ['Na 3 keer splitsen zijn het er 3 · 3 · 3 = 27. Het aantal keer splitsen is de exponent: 3³.',{k:3}]],
+  teken:(s,i)=>{const niv=[[180]];for(let k=1;k<4;k++)niv.push(niv[k-1].flatMap(x=>[-1,0,1].map(d=>x+d*[0,106,35,11.5][k])));const y=k=>[196,150,102,60,28][k];
+    return L(180,196,180,150,{d:7,k:BRUIN})+[1,2,3].map(k=>{const o=klem(s.k-k+1);return o<=.01?'':niv[k].map((x,q)=>{const a=niv[k-1][Math.floor(q/3)];return L(a,y(k),a+(x-a)*o,y(k)+(y(k+1)-y(k))*o,{d:[0,4.5,3,1.8][k],k:k===3?GROEN:BRUIN});}).join('');}).join('')+T(26,196,`${uit.takken[i]}`,{m:22,k:VAK,a:'start'});}}));
+
+  /* Ladder: van trede 2 naar trede 6 zijn vier stappen; samen 20. */
+  zet('ri-ladder',maak({naam:'Een ladder: van trede 2 op hoogte 11 naar trede 6 op hoogte 31',hoog:214,scenes:[
+    ['Trede 2 zit op hoogte 11 en trede 6 op hoogte 31.',{p:0,q:0}],
+    ['Van 2 naar 6 klim je vier treden. Samen is dat 20 omhoog.',{p:1}],
+    ['Elke trede is dus 20 : 4 = 5. Ga vanaf trede 2 twee treden terug: 11 − 10 = 1. Daar begon de rij.',{q:1}]],
+  teken:s=>{const y=n=>196-n*28;return L(130,206,130,14,{d:5,k:BRUIN})+L(220,206,220,14,{d:5,k:BRUIN})+rij(7,n=>L(130,y(n),220,y(n),{d:4,k:n===2||n===6?VAK:GRIJS})+T(114,y(n)+5,String(n),{m:15}))+T(252,y(2)+6,'11',{m:18,k:VAK})+T(252,y(6)+6,'31',{m:18,k:VAK})+groep(s.p,pijl(282,y(2),282,y(6),{k:ROOD,d:3})+T(322,y(4)+5,'+ 20',{m:17,k:ROOD}))+groep(s.q,T(252,y(0)+6,'1',{m:18,k:GROEN})+pijl(282,y(2)+4,282,y(0),{k:GROEN,d:3})+T(322,y(1)+5,'− 10',{m:17,k:GROEN}));}}));
+
+  /* Paren maken: kinderen van klein naar groot, langste bij kortste. */
+  uit.paren={h:[1,2,3,4,5,6],som:21};
+  zet('ri-paren',maak({naam:'Zes stapels blokjes van 1 tot en met 6 worden drie paren van 7',hoog:196,scenes:[
+    ['Zes stapels: 1, 2, 3, 4, 5 en 6 blokjes.',{u:0}],
+    ['Til de drie kleinste stapels op en keer de volgorde om. De 1 gaat bij de 6, de 2 bij de 5 en de 3 bij de 4.',{u:1}],
+    ['Nu heb je drie stapels van 7. Samen 3 · 7 = 21. De eerste en de laatste term zijn steeds een paar.',{u:1,t:1}]],
+  teken:s=>{const E=22,x=n=>40+n*50;return L(20,184,340,184,{d:3})+rij(6,i=>{const n=i+1,laag=i<3,X=laag?x(i)+(x(5-i)-x(i))*s.u:x(i),op=laag?s.u*(6-i)*E+Math.sin(Math.PI*klem(s.u))*20:0;return rij(n,q=>R(X-20,184-(q+1)*E-op,40,E-2,{k:laag?2:1,d:1.5}));})+groep(s.t,rij(3,i=>T(x(3+i),20,'7',{m:19,k:ROOD}))+T(92,100,'3 · 7 = 21',{m:20,k:ROOD}));}}));
+
+  /* S en 2S onder elkaar, wegstrepen. */
+  zet('ri-schuif',maak({naam:'De som en twee keer de som onder elkaar; gelijke termen vallen weg',hoog:170,scenes:[
+    ['Dit is de som S: 1 + 2 + 4 + 8 + 16.',{d:0,w:0}],
+    ['Doe alles keer 2 en zet het er één plaats verschoven onder.',{d:1}],
+    ['Vrijwel alles staat er twee keer. Streep dat weg. Alleen 1 en 32 blijven over.',{w:1}],
+    ['2S − S = 32 − 1. Dus S = 31. Je hoefde maar twee getallen te weten.',{t:1}]],
+  teken:s=>{const x=i=>82+i*46,A=[1,2,4,8,16];return T(30,52,'S =',{m:19})+A.map((a,i)=>R(x(i)-19,30,38,34,{k:i&&s.w>.5?'grijs':1,d:1.4})+T(x(i),54,String(a),{m:18})).join('')+groep(s.d,T(26,104,'2S =',{m:19})+A.map((a,i)=>R(x(i)-19+46*s.d,82,38,34,{k:i<4&&s.w>.5?'grijs':2,d:1.4})+T(x(i)+46*s.d,106,String(2*a),{m:18})).join(''))+(s.w>.02?rij(4,i=>L(x(i+1)-18,114,x(i+1)-18+36*s.w,114-82*s.w,{k:ROOD,d:3})):'')+groep(s.t||0,T(180,152,'S = 32 − 1 = 31',{m:21,k:GROEN}));}}));
+
+  /* Lopende band: k gaat erin, 2k + 1 komt eruit, de teller telt op. */
+  uit.band=[1,2,3,4].map(k=>2*k+1);
+  zet('ri-band',maak({naam:'Een machine krijgt de getallen 1 tot en met 4 en telt de uitkomsten op',hoog:176,scenes:[['Stop k = 1 in de machine. Eruit komt 2 · 1 + 1 = 3. De teller staat op 3.',{k:1}],['Daarna k = 2. Eruit komt 5. De teller staat op 8.',{k:2}],['k = 3 geeft 7. De teller staat op 15.',{k:3}],['k = 4 geeft 9. Boven het teken staat 4, dus nu stop je. De som is 24.',{k:4}]],
+  teken:(s,i)=>{const na=uit.band.slice(0,i+1);return L(10,112,350,112,{d:4,k:GRIJS})+rij(4,q=>{const X=84-(q-s.k)*34;return X>135||X<14?'':C(X,94,15,{k:2})+T(X,100,String(q+1),{m:16});})+R(118,50,104,72,{k:'licht'})+T(170,92,'2k + 1',{m:20,k:VAK})+na.map((v,q)=>R(236+q*28,82,26,28,{k:3,d:1.4})+T(249+q*28,102,String(v),{m:16})).join('')+T(180,156,`teller: ${na.reduce((a,b)=>a+b,0)}`,{m:20,k:BRUIN})+T(48,36,`k = ${i+1}`,{m:18});}}));
+
+  /* Tassen: per tas k appels en 2 peren; sorteer op soort. */
+  zet('ri-tassen',maak({naam:'Vier tassen met appels en peren worden gesorteerd op soort',hoog:206,scenes:[
+    ['Vier tassen. In tas k zitten k appels en 2 peren.',{u:0}],
+    ['Sorteer op soort: leg alle appels links en alle peren rechts.',{u:1}],
+    ['Appels: 1 + 2 + 3 + 4 = 10. Peren: 4 keer 2 = 8. Het totaal blijft 18. Je mag een som dus splitsen.',{t:1}]],
+  teken:s=>{let n=0,m=0;return rij(4,k=>{const X=12+k*87,o=1-s.u;return groep(o,V([[X,96],[X+76,96],[X+68,186],[X+8,186]],{k:'licht'})+boog(X+38,96,18,0,180,{d:3})+T(X+38,204,`tas ${k+1}`,{m:14}));})+rij(4,k=>{const X=12+k*87;return rij(k+1,q=>{const a=[X+20+(q%3)*19,126+Math.floor(q/3)*18],b=[34+(n%5)*28,96+Math.floor(n/5)*32];n++;return C(a[0]+(b[0]-a[0])*s.u,a[1]+(b[1]-a[1])*s.u,8.5,{k:'#e2635c',d:1.5});})+rij(2,q=>{const a=[X+26+q*24,168],b=[222+(m%4)*30,96+Math.floor(m/4)*32];m++;const x=a[0]+(b[0]-a[0])*s.u,y=a[1]+(b[1]-a[1])*s.u;return V([[x-4,y-11],[x+4,y-11],[x+8,y+4],[x,y+10],[x-8,y+4]],{k:'#b9cf4e',d:1.5});});})+groep(s.t||0,T(90,176,'10 appels',{m:18,k:ROOD})+T(268,176,'8 peren',{m:18,k:GROEN}))+groep(s.u,T(180,40,'10 + 8 = 18',{m:20,o:s.t||0}));}}));
+
+  /* Piramide van sinaasappels, laag voor laag van boven gezien. */
+  uit.lagen=n=>n*(n+1)*(2*n+1)/6;
+  zet('ri-piramide',maak({naam:'Een piramide van sinaasappels met lagen van 1, 4, 9 en 16',hoog:206,scenes:[
+    ['Een groenteman stapelt sinaasappels. Bovenop ligt er 1.',{k:1}],['Daaronder een laag van 2 bij 2: samen 5.',{k:2}],['Dan 3 bij 3: samen 14.',{k:3}],['En 4 bij 4: samen 30. Dat zijn precies de kwadraten 1 + 4 + 9 + 16.',{k:4}]],
+  teken:(s,i)=>rij(4,q=>{const n=4-q;if(n>i+1)return '';const o=n>s.k?klem(s.k-n+1):1,cx=118,y=42+(n-1)*40;return groep(o,rij(n,r=>rij(n,c=>C(cx+(c-(n-1)/2)*30+(r-(n-1)/2)*-9,y+(r-(n-1)/2)*8+8,11,{k:'#f59e42',d:1.4}))));})+rij(i+1,q=>T(250,54+q*36,`${q+1}² = ${(q+1)**2}`,{m:18}))+T(320,54+i*36,`→ ${uit.lagen(i+1)}`,{m:18,k:ROOD})}));
+
+  /* Halve taart, kwart, achtste: het vierkant loopt vol. */
+  zet('ri-vierkant',maak({naam:'Een vierkant wordt gevuld met steeds de helft van wat er over is',hoog:206,scenes:[
+    ['Kleur de helft van een vierkant.',{n:1}],['Kleur daarna de helft van wat er over is: een kwart.',{n:2}],['En weer de helft van de rest. Er blijft steeds minder wit over.',{n:4}],
+    ['Ga oneindig door. Je komt nooit buiten het vierkant. De som ½ + ¼ + ⅛ + … is precies 1.',{n:9}]],
+  teken:(s,i)=>{let x=30,y=14,b=180,h=180,o=R(x,y,b,h,{k:'#fff'});const K=[1,2,3,'licht'];for(let q=0;q<9;q++){const z=klem(s.n-q);if(z<=.01)break;const br=q%2===0;o+=br?R(x,y,b/2,h,{k:K[q%4],d:1.2,o:z}):R(x,y,b,h/2,{k:K[q%4],d:1.2,o:z});if(br){x+=b/2;b/=2;}else{y+=h/2;h/=2;}}
+    const n=Math.round([1,2,4,9][i]);return o+T(286,90,'gekleurd:',{m:16})+T(286,120,i===3?'bijna 1':nl(1-.5**n,n===1?1:n===2?2:4),{m:22,k:ROOD});}}));
+
+  /* 0,777…: inzoomen op de getallenlijn. */
+  zet('ri-loep',maak({naam:'Een getallenlijn waarop je steeds verder inzoomt bij 0,777',hoog:200,scenes:[
+    ['0,7 ligt tussen 0 en 1. Er is nog ruimte tot 0,8.',{z:0}],
+    ['Zoom tien keer in, tussen 0,7 en 0,8. Daar doe je weer 7 stapjes: 0,77.',{z:1}],
+    ['Zoom nog eens tien keer in. Weer 7 stapjes: 0,777. Elke stap is tien keer zo klein als de vorige.',{z:2}],
+    ['Zo sluit je één punt in. Dat punt is 7/9.',{z:2,t:1}]],
+  teken:(s,i)=>rij(Math.min(3,Math.ceil(s.z+1)),q=>{const y=34+q*56,o=klem(s.z-q+1),v=[0,.7,.77][q],w=.1**q,X=u=>36+u*28.8;return groep(o,L(X(0),y,X(10),y,{d:2.5})+rij(11,u=>L(X(u),y-6,X(u),y+6,{d:u%10?1.4:2.5}))+T(X(0),y+24,nl(v,q),{m:14})+T(X(10),y+24,nl(v+w,q||0),{m:14})+L(X(0),y,X(7),y,{k:VAK,d:6})+C(X(7),y,6,{k:3})+T(X(7),y-11,nl([.7,.77,.777][q],q+1),{m:14,k:ROOD})+(q<2&&s.z>q+.3?L(X(7),y+8,X(0),y+48,{s:1,d:1.4,k:GRIJS})+L(X(8),y+8,X(10),y+48,{s:1,d:1.4,k:GRIJS}):''));})+groep(s.t||0,T(180,190,'0,777… = 7/9',{m:18,k:GROEN}))}));
+
+  /* Bak met een gat: elke dag loopt de helft weg en komt er 10 liter bij. */
+  uit.bak=(()=>{const w=[4];while(w.length<5)w.push(w.at(-1)*.5+10);return w;})();
+  zet('ri-bak',maak({naam:'Een regenton verliest elke dag de helft en krijgt elke dag 10 liter erbij',hoog:206,scenes:[
+    ['Een ton met 4 liter water. Elke dag lekt de helft weg en giet je er 10 liter bij.',{h:4}],
+    ['Dag 1: 2 liter blijft over, plus 10 is 12 liter.',{h:12}],['Dag 2: 6 blijft over, plus 10 is 16 liter. Er lekt nu meer weg dan eerst.',{h:16}],
+    ['Bij 20 liter lekt er 10 weg en komt er 10 bij. Dan verandert er niets meer: evenwicht.',{h:20}]],
+  teken:(s,i)=>{const y=186-s.h*6.4;return R(104,y,112,186-y,{k:'#9cc7ee',r:false})+lijnpad([[104,34],[104,186],[216,186],[216,34]],{d:4})+L(96,186-128,224,186-128,{s:1,k:ROOD,d:2})+T(288,64,'evenwicht 20',{m:15,k:ROOD})+L(216,176,216+22+s.h*1.2,186,{k:'#3b82c4',d:3+s.h*.15})+T(292,170,i?`weg: ${nl(i===3?10:[0,2,6][i],0)}`:'gat',{m:16,k:'#1f5f99'})+V([[40,20],[84,14],[92,38],[52,46]],{k:'grijs'})+L(90,28,126,34,{k:'#3b82c4',d:4})+L(126,34,126,Math.max(40,y),{k:'#3b82c4',d:4})+T(44,72,'+ 10',{m:16,k:'#1f5f99'})+T(160,Math.min(180,y+26),`${nl(s.h,0)} L`,{m:18});}}));
+
+  /* Het web: stuiteren tussen twee lijnen. */
+  uit.web={f:x=>.5*x+10,E:20};
+  zet('ri-web',maak({naam:'Een balletje stuitert tussen twee lijnen naar het snijpunt',hoog:214,scenes:[
+    ['Het balletje start bij x = 4 op de x-as. Het gaat omhoog naar de blauwe lijn, op hoogte 12.',{u:.0}],
+    ['Opzij naar de streeplijn y = x. Zo wordt de hoogte 12 de nieuwe x.',{u:1}],
+    ['Weer omhoog en opzij. De sprongen worden steeds kleiner.',{u:2}],
+    ['Het balletje komt vast te zitten in de hoek, bij 20. Daar zijn x en y gelijk: de rij verandert niet meer.',{u:3}]],
+  teken:s=>{const S=stelsel({x:[0,24],y:[0,24],h:176,b:14,w:250,stap:4}),p=[[4,0],[4,12]];let x=4;for(let i=0;i<6;i++){const y=uit.web.f(x);p.push([y,y],[y,uit.web.f(y)]);x=y;}const P=p.map(q=>S.P(...q)),stap=[1,2,4,13],n=Math.min(2,Math.floor(s.u)),idx=stap[n]+(stap[n+1]-stap[n])*(s.u-n),k=Math.floor(idx),rest=idx-k,pad=P.slice(0,k+1);if(rest>.001&&P[k+1])pad.push([P[k][0]+(P[k+1][0]-P[k][0])*rest,P[k][1]+(P[k+1][1]-P[k][1])*rest]);
+    return S.raster({xs:[4,12,20],ys:[12,20]})+S.graf(uit.web.f,{k:VAK})+S.graf(q=>q,{k:INKT,s:1,d:2})+lijnpad(pad,{k:ROOD,d:3})+C(...pad.at(-1),6,{k:2})+T(330,60,'y = x',{m:14})+T(326,S.Y(21),'½x + 10',{m:14,k:VAK});}}));
+
+  /* Hekpalen: 5 stukken hek, 6 palen. */
+  zet('ri-hek',maak({naam:'Een hek met vijf stukken heeft zes palen',hoog:160,scenes:[
+    ['Een hek met palen 0 tot en met 5.',{t:0,q:0}],
+    ['Tel de stukken tussen de palen: dat zijn er 5. Zo veel stappen doe je.',{t:1}],
+    ['Tel nu de palen: 6. Er is altijd één paal meer dan er stukken zijn. Termen zijn palen.',{t:1,q:1}]],
+  teken:s=>L(8,122,352,122,{d:3})+rij(5,i=>L(40+56*i,66,96+56*i,66,{d:5,k:BRUIN})+L(40+56*i,92,96+56*i,92,{d:5,k:BRUIN})+groep(s.t,T(68+56*i,52,String(i+1),{m:17,k:VAK})))+rij(6,i=>R(33+56*i,48,14,74,{k:2})+T(40+56*i,146,String(i),{m:16}))+groep(s.q,rij(6,i=>C(40+56*i,24,12,{k:3,d:1.5})+T(40+56*i,29,String(i+1),{m:14})))}));
+
+  /* Sneeuwbal: 10% van een steeds groter bedrag. */
+  uit.groei=[0,1,2,3].map(n=>100*1.1**n);
+  zet('ri-sneeuwbal',maak({naam:'Een sneeuwbal rolt van een helling; hoe groter hij is, hoe meer sneeuw erbij komt',hoog:196,scenes:[
+    ['Een sneeuwbal van 100 gram rolt van een helling.',{x:0}],['Er komt 10% bij: 10 gram. Nu weegt hij 110 gram.',{x:1}],['Weer 10%, maar nu van 110. Dat is 11 gram: samen 121 gram.',{x:2}],
+    ['Weer 10%, nu 12,1 gram: samen 133,1 gram. Hetzelfde percentage geeft steeds meer erbij.',{x:3}]],
+  teken:(s,i)=>{const r=13*1.32**s.x,X=50+82*s.x,Y=y=>64+(y-20)*.36;return V([[4,Y(4)],[356,Y(356)],[356,194],[4,194]],{k:'licht'})+C(X-r*.35,Y(X)-r*1.02,r,{k:'#fff',d:2.5})+boog(X-r*.35,Y(X)-r*1.02,r*.55,-140-s.x*300,40-s.x*300,{k:GRIJS,d:2})+T(96,176,`${nl(uit.groei[i],i===3?1:0)} gram`,{m:20,k:VAK})+(i?T(226,176,`+ ${nl(uit.groei[i]-uit.groei[i-1],i===3?1:0)}`,{m:20,k:ROOD}):'');}}));
+  return uit;
+})();
+const HULP={
+  'rij':{
+    snap:`<p>Bij een rij horen altijd <b>twee</b> getallen: wat er staat en op welke plek het staat. Verwissel die niet.</p><div data-uh-anim="ri-straat"></div><p>Schrijf bij een opgave de plekken boven de termen. Dan zie je meteen welke term bij welk nummer hoort.</p>`},
+  'nummer':{
+    snap:`<p>Het lijkt vreemd om bij 0 te beginnen. Toch is het handig: het nummer vertelt dan hoeveel <b>stappen</b> je hebt gedaan.</p><div data-uh-anim="ri-lift"></div><p>Begint een rij bij u₁, dan is het nummer één meer dan het aantal stappen.</p>`},
+  'rekenkundig':{
+    snap:`<p>Bij een rekenkundige rij maakt het niet uit hoe groot de term al is. Er komt altijd <b>even veel</b> bij.</p><div data-uh-anim="ri-stoelen"></div><p>Gaat er steeds evenveel af, dan is de rij ook rekenkundig. Het verschil v is dan negatief.</p>`},
+  'meetkundig':{
+    snap:`<p>Bij een meetkundige rij hangt de groei af van wat er al is. Hoe <b>groter</b> de term, hoe groter de volgende stap.</p><div data-uh-anim="ri-vouw"></div><p>Is r kleiner dan 1, zoals 0,5, dan worden de termen juist kleiner. Is r negatief, dan wisselt het teken steeds.</p>`},
+  'recursie':{
+    snap:`<p>Recursie betekent: je bouwt steeds voort op de <b>vorige</b> uitkomst.</p><div data-uh-anim="ri-estafette"></div><p>In de formule is uₙ wat je nu hebt en uₙ₊₁ wat je krijgt. Op een rekenmachine werkt dit snel: tik de regel in met de vorige uitkomst en herhaal.</p>`},
+  'direct-rek':{
+    snap:`<p>Moet je u₅₀ weten, dan wil je geen vijftig keer optellen. Neem alle stappen in <b>één sprong</b>.</p><div data-uh-anim="ri-kikker"></div><p>Controleer een formule altijd met het eerste nummer. Komt de eerste term eruit, dan klopt de telling.</p>`},
+  'direct-meet':{
+    snap:`<p>Een macht is een telling van hoe vaak je hebt <b>vermenigvuldigd</b>. Dat zie je goed aan een boom.</p><div data-uh-anim="ri-boom"></div><p>De beginterm staat ervoor. Begin je met vier bomen, dan heb je na drie keer splitsen 4 · 3³ takken.</p>`},
+  'twee-termen':{
+    snap:`<p>Denk aan een ladder waarvan je maar twee treden kunt meten. De treden zitten <b>even ver</b> uit elkaar.</p><div data-uh-anim="ri-ladder"></div><p>Bij een meetkundige rij doe je hetzelfde met vermenigvuldigen. Van delen door het aantal stappen wordt het dan een wortel trekken.</p>`},
+  'som-rek':{
+    snap:`<p>Je hoeft niet alle termen op te tellen. Zoek <b>paren</b> die samen steeds even groot zijn.</p><div data-uh-anim="ri-paren"></div><p>Is het aantal termen oneven, dan blijft de middelste alleen over. De formule klopt dan ook, want die middelste is precies een half paar.</p>`},
+  'som-meet':{
+    snap:`<p>De truc is <b>schuiven</b>. Alles keer r is dezelfde rij, maar dan één plaats verder.</p><div data-uh-anim="ri-schuif"></div><p>Bij keer 3 houd je na het aftrekken 2S over. Daarom deel je door r − 1.</p>`},
+  'somteken':{
+    snap:`<p>Zie het somteken als een <b>machine met een teller</b>. Jij stopt de getallen erin, één voor één.</p><div data-uh-anim="ri-band"></div><p>De letter k is alleen een teller. Je mag ook i of n gebruiken; de uitkomst blijft gelijk.</p>`},
+  'somregels':{
+    snap:`<p>Splitsen is niets anders dan <b>sorteren</b>. Er komt niets bij en er gaat niets weg.</p><div data-uh-anim="ri-tassen"></div><p>Het losse getal zit in elke tas. Daarom telt het net zo vaak mee als er tassen zijn.</p>`},
+  'kwadraten':{
+    snap:`<p>Kwadraten optellen kom je tegen als je iets in <b>vierkante lagen</b> stapelt.</p><div data-uh-anim="ri-piramide"></div><p>Voor vier lagen tel je dat nog zelf. Voor honderd lagen gebruik je de regel.</p>`,
+    meer:`<p>Tel je derde machten op, dan gebeurt er iets moois: 1 + 8 + 27 + 64 = 100, en dat is precies (1 + 2 + 3 + 4)². Dit klopt altijd: de som van de derde machten is het kwadraat van de gewone som. Dus Σ k³ = (½ · n(n + 1))². Probeer het zelf eens met n = 2 en n = 3.</p>`},
+  'oneindig':{
+    snap:`<p>Oneindig veel getallen optellen en toch een <b>gewoon getal</b> krijgen: kan dat? Ja, als er steeds minder bij komt.</p><div data-uh-anim="ri-vierkant"></div><p>Bij r = ½ is de rest steeds even groot als het laatste stuk. Die rest gaat naar 0.</p>`},
+  'repeterend':{
+    snap:`<p>Elk cijfer erbij is een nieuwe, veel kleinere stap. Je komt steeds <b>dichter</b> bij één punt op de getallenlijn.</p><div data-uh-anim="ri-loep"></div><p>Repeteert er een blokje van twee cijfers, dan is elke stap honderd keer zo klein. In de noemer komt dan 99.</p>`},
+  'evenwicht':{
+    snap:`<p>Er gaat een <b>deel</b> weg en er komt een <b>vast</b> aantal bij. Dan zoekt de rij vanzelf een evenwicht.</p><div data-uh-anim="ri-bak"></div><p>Begin je met meer dan het evenwicht, dan lekt er meer weg dan erbij komt. De rij daalt dan naar dezelfde waarde.</p>`},
+  'web':{
+    snap:`<p>De streeplijn y = x werkt als een <b>doorgeefluik</b>: wat er op de y-as uitkwam, gaat er op de x-as weer in.</p><div data-uh-anim="ri-web"></div><p>Is de lijn steiler dan y = x, dan worden de sprongen juist groter. Het balletje loopt dan weg van het snijpunt.</p>`},
+  'fout-aantal':{
+    snap:`<p>Dit is de fout van de <b>hekpalen</b>. Je telt de stappen in plaats van de termen.</p><div data-uh-anim="ri-hek"></div><p>Probeer het met een klein voorbeeld: van u₀ tot en met u₂ zijn het u₀, u₁ en u₂. Dat zijn er drie.</p>`},
+  'fout-percentage':{
+    snap:`<p>Een percentage is een deel van wat er <b>nu</b> is, niet van wat er aan het begin was.</p><div data-uh-anim="ri-sneeuwbal"></div><p>Reken daarom met een factor. Keer 1,1 en nog eens keer 1,1 is keer 1,21 en niet keer 1,2.</p>`},
+  'fout-reeks':{geen:'fout en goed staan naast elkaar; waarom de termen kleiner moeten worden, zie je in de animatie bij Oneindig veel termen'},
+  vervolg:[
+    {naar:'groeilab.html',tekst:'Groei',waarom:'Een meetkundige rij is exponentiële groei in losse stappen.'},
+    {naar:'integreren.html',tekst:'Integreren',waarom:'Een integraal is een som van heel veel smalle stroken.'}]
+};
+/* Rijen en sommen: rekenkundig, meetkundig, recursie, somteken, somregels, oneindige meetkundige reeks, evenwicht. */
+const G=OefenGrafiek,X=G.X,Y=G.Y;
+/* ---------- notatie ---------- */
+const HOOG={'0':'⁰','1':'¹','2':'²','3':'³','4':'⁴','5':'⁵','6':'⁶','7':'⁷','8':'⁸','9':'⁹','−':'⁻','n':'ⁿ'},LAAG={'0':'₀','1':'₁','2':'₂','3':'₃','4':'₄','5':'₅','6':'₆','7':'₇','8':'₈','9':'₉','−':'₋','n':'ₙ','+':'₊'};
+const zet2=(t,m)=>String(t).replace('-','−').replace(/./g,c=>m[c]||c),hoog=n=>zet2(n,HOOG),u_=n=>'u'+zet2(n,LAAG),UN='uₙ',UV='uₙ₊₁';
+const plus=(b,t='')=>b===0?'':(b<0?' − ':' + ')+(t&&Math.abs(b)===1?'':nl(Math.abs(b)))+t,keer=(a,t)=>a===1?t:a===-1?'−'+t:nl(a)+t,haak=n=>n<0?`(${nl(n)})`:nl(n);
+const rec=(a,b)=>`${UV} = ${a===1?UN:nl(a)+' · '+UN}${plus(b)}`,net=n=>Math.abs(n-r2(n))<1e-9?nl(r2(n)):`≈ ${nl(r2(n))}`,gelijk=n=>Math.abs(n-r2(n))<1e-9?`= ${nl(r2(n))}`:`≈ ${nl(r2(n))}`;
+/* Meldingen bij fouten: weg met wat gelijk is aan het goede antwoord of dubbel. */
+const dg=(a,l)=>l.filter((d,i)=>Number.isFinite(d[0])&&Math.abs(d[0]-a)>.02&&l.findIndex(q=>Math.abs(q[0]-d[0])<.01)===i);
+/* De rij uₙ₊₁ = a · uₙ + b, term voor term. */
+const lijst=(a,b,u,n)=>{const o=[u];while(o.length<n)o.push(a*o.at(-1)+b);return o;};
+const term=(a,b,u,s=0)=>k=>lijst(a,b,u,k-s+1).at(-1);
+
+/* ---------- tekenen ---------- */
+function graf(g){const s=G.grafiek(g);s.svg=s.svg.replace('</defs>','</defs>'+(g.onder||''))+(g.boven||'');return s;}
+const assen=(s,[x,y])=>{s.svg=s.svg.replace('>x</text>',`>${x}</text>`).replace('>y</text>',`>${y}</text>`);return s;};
+const label=(x,y,t,k='var(--ink)',m=17,a='middle')=>`<text x="${x.toFixed(1)}" y="${y.toFixed(1)}" text-anchor="${a}" font-size="${m}" font-weight="700" fill="${k}" stroke="#fff" stroke-width="5" paint-order="stroke">${esc(t)}</text>`;
+/* Punten (of staven) van een rij. ys = de termen, s = het nummer van de eerste. weg = zoveel termen aan het eind nog niet tonen. */
+function rijBeeld(ys,{s=0,titel='',staaf=false,weg=0,hlijn,alt,noem=true,as=['n','uₙ']}={}){
+  const zien=ys.slice(0,ys.length-weg),alle=ys.concat(0,...(hlijn||[]).map(h=>h.y)),lo=Math.min(...alle),hi=Math.max(...alle),m=(hi-lo||1)*.2,st=G.stapVoor(hi-lo+2*m),v={x0:Math.min(0,s)-1,x1:Math.max(s+ys.length,4),y0:lo<0?Math.floor((lo-m)/st)*st:-st,y1:Math.ceil((hi+m)/st)*st};
+  const B=(X(v,1)-X(v,0))*.42,staven=staaf?zien.map((y,i)=>{const h=Math.abs(Y(v,y)-Y(v,0));return `<rect x="${(X(v,s+i)-B).toFixed(1)}" y="${Math.min(Y(v,y),Y(v,0)).toFixed(1)}" width="${(2*B).toFixed(1)}" height="${h.toFixed(1)}" fill="${y<0?'#b45309':'var(--vak)'}" fill-opacity=".28" stroke="${y<0?'#b45309':'var(--vak)'}" stroke-width="1.5"/>`;}).join(''):'';
+  return assen(graf({v,titel,hlijn,onder:staven,punten:staaf?[]:zien.map((y,i)=>({x:s+i,y})),boven:noem&&zien.length<9?zien.map((y,i)=>label(X(v,s+i),Y(v,y)+(y<0?26:-14),nl(r2(y)),'var(--ink)',16)).join(''):'',alt:alt||`De eerste ${zien.length} termen van een rij`}),as);
+}
+/* Het somteken groot in beeld, met wat eronder, erboven en erachter staat. */
+function sigma(van,tot,t,regels=[],alt){
+  const m=t.length>9?40:52;return {vb:'0 0 560 520',alt:alt||`Som van ${t} voor k van ${van} tot en met ${tot}`,svg:`<path d="M214 118h-104l54 62-54 62h104" fill="none" stroke="var(--vak)" stroke-width="11" stroke-linejoin="round" stroke-linecap="round"/>`+label(162,92,String(tot),'var(--ink)',30)+label(162,288,`k = ${van}`,'var(--ink)',28)+label(240,198,t,'var(--ink)',m,'start')+regels.map((r,i)=>label(280,350+i*44,r,i===regels.length-1?'var(--vak)':'var(--ink)',r.length>38?19:24)).join('')};
+}
+
+/* ---------- Oefenen ----------
+   na:[f,van,tot,uitkomst] bij een vraag: de test telt f(van) t/m f(tot) op en vergelijkt met de uitkomst. */
+const tel=(T,s,n)=>T.slice(0,n).map(x=>nl(r2(x))).join('; ')+'; …';
+function rSoort(){
+  const soort=kies(['rek','rek','meet','meet','geen']);let T,v,r,uitleg;
+  if(soort==='rek'){v=kies([2,3,4,5,7,-2,-3,-6,1.5]);T=lijst(1,v,rnd(-4,20),5);}
+  else if(soort==='meet'){r=kies([2,3,.5,1.5,-2,10]);T=lijst(r,0,r===.5?kies([48,80,160]):r===1.5?kies([16,32]):kies([1,2,3,5]),5);}
+  else{const k=rnd(0,2),c=rnd(1,4);T=k===0?[0,1,2,3,4].map(n=>n*n+c):k===1?[c,c+1,2*c+1,3*c+2,5*c+3]:[0,1,2,3,4].map(n=>c+n*(n+1)/2);uitleg=k===1?`Elke term is de som van de twee termen ervoor: ${T[2]} + ${T[3]}`:`De verschillen zijn ${T.slice(1,4).map((x,i)=>nl(x-T[i])).join(', ')}. Daarna komt ${nl(T[4]-T[3])}: ${T[3]} + ${nl(T[4]-T[3])}`;}
+  const laatste=T[3],a=T[4];
+  return {tag:'soort rij',ask:'Dit zijn de eerste vier termen van een rij.',big:tel(T,0,4),cap:['Welke soort rij?','Rekenkundig: er komt steeds hetzelfde bij. Meetkundig: je vermenigvuldigt steeds met hetzelfde getal.'],
+    scene:f=>rijBeeld(T,{weg:f>=(soort==='geen'?2:3)?0:1,titel:'de rij in punten'}),
+    steps:[{t:'Kies de soort',type:'keuze',hint:'Trek steeds twee termen na elkaar van elkaar af. Lukt dat niet, deel ze dan op elkaar.',opts:[{t:'rekenkundig',ok:soort==='rek',f:`Dan is het verschil steeds gelijk. Hier is het eerst ${nl(r2(T[1]-T[0]))} en dan ${nl(r2(T[2]-T[1]))}.`},{t:'meetkundig',ok:soort==='meet',f:soort==='rek'?'Kijk eerst naar het verschil tussen twee termen. Dat is hier steeds gelijk.':'Dan geeft delen op de vorige term steeds hetzelfde getal. Hier niet.'},{t:'geen van beide',ok:soort==='geen',f:soort==='rek'?'Het verschil is wel steeds gelijk.':'Deel elke term door de vorige. Daar komt steeds hetzelfde uit.'}],uit:soort==='rek'?`Het verschil is steeds ${nl(v)}, dus de rij is rekenkundig.`:soort==='meet'?`De factor is steeds ${nl(r)}, dus de rij is meetkundig.`:'Het verschil is niet vast en de factor ook niet.'}]
+      .concat(soort==='geen'?[]:[{t:soort==='rek'?'Het vaste verschil':'De vaste factor',type:'getal',tussen:true,hint:soort==='rek'?'Neem een term en trek de vorige term eraf.':'Deel een term door de vorige term.',velden:[{l:soort==='rek'?'verschil v =':'factor r =',a:soort==='rek'?v:r}],diag:soort==='rek'?dg(v,[[-v,'Let op het teken: neem de nieuwe term min de vorige.']]):dg(r,[[1/r,'Je hebt omgekeerd gedeeld. Neem de nieuwe term gedeeld door de vorige.']]),tip:soort==='rek'?`${nl(T[1])} − ${haak(T[0])}`:`${nl(T[1])} : ${nl(T[0])}`,uit:soort==='rek'?`v = ${nl(T[1])} − ${haak(T[0])} = ${nl(v)}`:`r = ${nl(T[1])} : ${nl(T[0])} = ${nl(r)}`}])
+      .concat([{t:'De volgende term',type:'getal',hint:soort==='geen'?'Kijk hoe de verschillen veranderen, of tel eens twee termen na elkaar op.':soort==='rek'?`Tel ${nl(v)} op bij de laatste term.`:`Vermenigvuldig de laatste term met ${nl(r)}.`,velden:[{l:'volgende term =',a}],diag:soort==='meet'?dg(a,[[laatste+(laatste-T[2]),'Je hebt het laatste verschil nog eens opgeteld. Vermenigvuldig met de factor.']]):soort==='geen'?dg(a,[[laatste+(laatste-T[2]),'Het verschil blijft niet gelijk. Kijk hoe het verschil verandert.']]):[],tip:soort==='rek'?`${nl(laatste)} ${v<0?'−':'+'} ${nl(Math.abs(v))}`:soort==='meet'?`${nl(laatste)} · ${haak(r)}`:'Schrijf de verschillen onder de rij.',uit:soort==='rek'?`${nl(laatste)} ${v<0?'−':'+'} ${nl(Math.abs(v))} = ${nl(a)}`:soort==='meet'?`${nl(laatste)} · ${haak(r)} = ${nl(a)}`:`${uitleg} = ${nl(a)}`}]),
+    na:soort==='geen'?null:[soort==='rek'?n=>T[0]+n*v:n=>T[0]*r**n,4,4,a],res:`${tel(T,0,4)} volgende term ${nl(a)}`};
+}
+function rRekDirect(){
+  const s=kies([0,1]),v=kies([2,3,4,5,8,-2,-3,-5]);let a;do a=rnd(1,30);while(a===Math.abs(v));const N=rnd(10,40),n_=s?'(n − 1)':'n',w=a+v*(N-s),fm=(p,q,m)=>`${UN} = ${nl(p)}${plus(q,m)}`,T=lijst(1,v,a,6);
+  return {tag:'formule van een rekenkundige rij',ask:`Een rekenkundige rij begint met ${u_(s)} = ${nl(T[0])}, ${u_(s+1)} = ${nl(T[1])} en ${u_(s+2)} = ${nl(T[2])}.`,big:`Bereken ${u_(N)}.`,cap:['Directe formule','Met een directe formule reken je elke term meteen uit. Kijk goed of de telling bij 0 of bij 1 begint.'],
+    scene:f=>rijBeeld(T,{s,titel:f>=2?fm(a,v,n_):'de eerste zes termen'}),
+    steps:[{t:'Het vaste verschil',type:'getal',tussen:true,hint:'Trek de eerste term van de tweede af.',velden:[{l:'v =',a:v}],diag:[[-v,'Let op het teken: neem de tweede term min de eerste.']],tip:`${nl(T[1])} − ${nl(T[0])}`,uit:`v = ${nl(T[1])} − ${nl(T[0])} = ${nl(v)}`},
+      {t:'De directe formule',type:'keuze',hint:`Vul n = ${s} in. Er moet ${a} uitkomen.`,opts:hussel([{t:fm(a,v,n_),ok:true},{t:fm(a,v,s?'n':'(n − 1)'),f:s?`Vul n = 1 in: dan krijg je ${nl(a+v)}, maar ${u_(1)} is ${a}. Bij n = 1 heb je nog geen stap gedaan.`:`Vul n = 0 in: dan krijg je ${nl(a-v)}, maar ${u_(0)} is ${a}.`},{t:fm(v,a,n_),f:'De beginwaarde en het verschil staan verwisseld.'}]),uit:fm(a,v,n_)},
+      {t:`Vul n = ${N} in`,type:'getal',hint:`Van ${u_(s)} naar ${u_(N)} doe je ${N-s} stappen van ${nl(v)}.`,velden:[{l:`${u_(N)} =`,a:w}],diag:dg(w,[[a+v*(N-1+s),`Tel de stappen na: van ${s} naar ${N} zijn het er ${N-s}.`],[a+v*(N+1),`Tel de stappen na: van ${s} naar ${N} zijn het er ${N-s}.`],[(a+v)*(N-s),'Eerst vermenigvuldigen, dan pas optellen.']]),tip:`${a}${plus(v)} · ${N-s}`,uit:`${u_(N)} = ${a} ${v<0?'−':'+'} ${Math.abs(v)} · ${N-s} = ${nl(w)}`}],
+    na:[term(1,v,a,s),N,N,w],res:`${fm(a,v,n_)}, dus ${u_(N)} = ${nl(w)}`};
+}
+function rMeetDirect(){
+  const s=kies([0,0,1]),ctx=Math.random()<.35;
+  if(ctx){const C=kies([{t:p=>`Op een spaarrekening staat € ${p}. Elk jaar komt er 3% rente bij.`,r:1.03,p:[500,800,1200],w:'groeit met 3%, dus er blijft 100% + 3% = 103%'},{t:p=>`Een auto kost € ${p}. Elk jaar wordt hij 15% minder waard.`,r:.85,p:[12000,20000,24000],w:'daalt met 15%, dus er blijft 100% − 15% = 85%'},{t:p=>`In een vijver zitten ${p} algen per milliliter. Elke dag komt er 20% bij.`,r:1.2,p:[200,500,1000],w:'groeit met 20%, dus er blijft 100% + 20% = 120%'}]),p=kies(C.p),N=rnd(3,8),w=p*C.r**N,pc=Math.round(Math.abs(C.r-1)*100);
+    return {tag:'groei in stappen',ask:`${C.t(p)} Noem het begin ${u_(0)}.`,big:`Bereken ${u_(N)}. Rond af op twee decimalen.`,cap:['Meetkundige rij','Een vast percentage erbij of eraf is steeds vermenigvuldigen met dezelfde factor.'],
+      scene:f=>rijBeeld(lijst(C.r,0,p,N+1),{weg:f>=2?0:N-1,noem:false,titel:f?`${UN} = ${p} · ${nl(C.r)}ⁿ`:'het begin van de rij'}),
+      steps:[{t:'De factor',type:'getal',hint:'Begin bij 100%. Tel het percentage erbij of trek het eraf en deel door 100.',velden:[{l:'r =',a:C.r,tol:.0005}],diag:[[pc/100,'Dat is alleen de verandering. Neem ook de 100% die er al was mee.',.0005],[2-C.r,'Kijk of er iets bij komt of af gaat.',.0005]],tip:C.r>1?`(100 + ${pc}) : 100`:`(100 − ${pc}) : 100`,uit:`De waarde ${C.w}. Dus r = ${nl(C.r)}.`},
+        {t:`Bereken ${u_(N)}`,type:'getal',hint:`Vermenigvuldig ${N} keer met ${nl(C.r)}. Gebruik een macht.`,velden:[{l:`${u_(N)} =`,a:w,tol:.011,toon:nl(r2(w))}],diag:dg(w,[[p*(1+(C.r-1)*N),'Je hebt steeds hetzelfde bedrag gebruikt. Het percentage gaat over de nieuwe waarde.'],[p*C.r*N,`Gebruik een macht: ${nl(C.r)}${hoog(N)}, niet ${nl(C.r)} · ${N}.`]]),tip:`${p} · ${nl(C.r)}${hoog(N)}`,uit:`${u_(N)} = ${p} · ${nl(C.r)}${hoog(N)} ≈ ${nl(r2(w))}`}],
+      na:[term(C.r,0,p),N,N,w],res:`${p} · ${nl(C.r)}${hoog(N)} ≈ ${nl(r2(w))}`};}
+  const r=kies([2,3,.5,1.5,-2]),a=r===.5?kies([64,96,160]):r===1.5?kies([16,32]):kies([3,4,5,7]),N=s+rnd(4,6),e=s?'ⁿ⁻¹':'ⁿ',w=a*r**(N-s),T=lijst(r,0,a,5),R=haak(r);
+  return {tag:'formule van een meetkundige rij',ask:`Een meetkundige rij begint met ${u_(s)} = ${nl(T[0])}, ${u_(s+1)} = ${nl(T[1])} en ${u_(s+2)} = ${nl(T[2])}.`,big:`Bereken ${u_(N)}.`,cap:['Directe formule','De exponent is het aantal keren dat je hebt vermenigvuldigd.'],
+    scene:f=>rijBeeld(T,{s,titel:f>=2?`${UN} = ${a} · ${R}${e}`:'de eerste vijf termen'}),
+    steps:[{t:'De vaste factor',type:'getal',tussen:true,hint:'Deel de tweede term door de eerste.',velden:[{l:'r =',a:r}],diag:dg(r,[[1/r,'Je hebt omgekeerd gedeeld.'],[T[1]-T[0],'Dat is het verschil. Bij een meetkundige rij deel je.']]),tip:`${nl(T[1])} : ${nl(T[0])}`,uit:`r = ${nl(T[1])} : ${nl(T[0])} = ${nl(r)}`},
+      {t:'De directe formule',type:'keuze',hint:`Vul n = ${s} in. Er moet ${a} uitkomen.`,opts:hussel([{t:`${UN} = ${a} · ${R}${e}`,ok:true},{t:`${UN} = ${a} · ${R}${s?'ⁿ':'ⁿ⁻¹'}`,f:s?`Vul n = 1 in: dan krijg je ${nl(a*r)}, maar ${u_(1)} is ${a}.`:`Vul n = 0 in. Dan heb je al een keer gedeeld door ${nl(r)}.`},{t:`${UN} = ${a} · ${R} · n`,f:'Dat is steeds hetzelfde erbij. Bij een meetkundige rij staat n in de exponent.'}]),uit:`${UN} = ${a} · ${R}${e}`},
+      {t:`Vul n = ${N} in`,type:'getal',hint:`Van ${u_(s)} naar ${u_(N)} vermenigvuldig je ${N-s} keer met ${nl(r)}.`,velden:[{l:`${u_(N)} =`,a:w}],diag:dg(w,[[a*r**(N+1-2*s),`Tel de stappen na: het zijn er ${N-s}.`],[a*r*(N-s),'Gebruik een macht in plaats van een keersom.'],[(a*r)**(N-s),'Reken eerst de macht uit, dan pas keer de beginterm.'],[-w,'Let op het teken. Een even aantal mintekens geeft plus.']]),tip:`${a} · ${R}${hoog(N-s)}`,uit:`${u_(N)} = ${a} · ${R}${hoog(N-s)} = ${nl(w)}`}],
+    na:[term(r,0,a,s),N,N,w],res:`${UN} = ${a} · ${R}${e}, dus ${u_(N)} = ${nl(w)}`};
+}
+function rRecursie(){
+  if(Math.random()<.4){
+    const C=kies([{t:(p,b,q)=>`In je bloed zit ${p} mg van een medicijn. Elke dag breekt je lichaam ${q}% af. Daarna slik je ${b} mg.`,q:[40,50,60],b:[20,50],p:[100,200]},{t:(p,b,q)=>`Op een veld staan ${p} planten. Elk jaar gaat ${q}% dood. Daarna komen er ${b} nieuwe bij.`,q:[10,20,30],b:[60,90],p:[200,400]}]),q=kies(C.q),b=kies(C.b),p=kies(C.p),a=Math.round(100-q)/100,T=lijst(a,b,p,6);
+    return {tag:'recursieformule opstellen',ask:C.t(p,b,q)+` Noem het begin ${u_(0)}.`,big:`Stel de recursieformule op en bereken ${u_(2)}.`,cap:['Recursie','Een recursieformule zegt hoe je van de ene term naar de volgende gaat.'],scene:f=>rijBeeld(T,{weg:f>=2?0:f>=1?4:5,titel:f?rec(a,b):'het begin'}),
+      steps:[{t:'De recursieformule',type:'keuze',hint:`Hoeveel procent blijft er over? Vermenigvuldig daarmee en tel er dan ${b} bij op.`,opts:hussel([{t:rec(a,b),ok:true},{t:rec(q/100===a?r2(1+q/100):q/100,b),f:q/100===a?`Er gaat ${q}% af. De factor is dus kleiner dan 1.`:`${q}% verdwijnt. Vermenigvuldig met het deel dat overblijft.`},{t:rec(b,a),f:'De factor en het getal dat erbij komt, staan verwisseld.'}]),uit:`Er blijft ${100-q}% over en er komt ${b} bij: ${rec(a,b)}`},
+        {t:'De volgende twee termen',type:'getal',hint:`Vul eerst ${p} in voor ${UN}. Met de uitkomst reken je daarna verder.`,velden:[{l:`${u_(1)} =`,a:T[1]},{l:`${u_(2)} =`,a:T[2]}],diagFn:w=>Math.abs(w[0]-a*(p+b))<.01?'Eerst vermenigvuldigen, dan pas optellen.':Math.abs(w[0]-T[1])<.01&&Math.abs(w[1]-T[1]-(T[1]-p))<.01?`Reken ${u_(2)} uit met de nieuwe waarde ${nl(T[1])}. Het verschil blijft niet gelijk.`:null,tip:`${nl(a)} · ${p} + ${b}`,uit:`${u_(1)} = ${nl(a)} · ${p} + ${b} = ${nl(T[1])} en ${u_(2)} = ${nl(a)} · ${nl(T[1])} + ${b} = ${nl(r2(T[2]))}`}],
+      na:[term(a,b,p),2,2,T[2]],res:`${rec(a,b)}, ${u_(0)} = ${p}: ${u_(2)} = ${nl(r2(T[2]))}`};}
+  const a=kies([2,3,-1,-2,.5]),b=kies([-5,-3,-1,1,2,4,6]),p=a===.5?kies([8,16,24]):rnd(1,6),T=lijst(a,b,p,4),q=x=>`${a===-1?`−${haak(x)}`:`${nl(a)} · ${haak(x)}`}${plus(b)}`,F=`${UV} = ${keer(a,UN)}${plus(b)}`;
+  return {tag:'rekenen met recursie',ask:`Gegeven is ${F} met ${u_(0)} = ${p}.`,big:`Bereken ${u_(1)}, ${u_(2)} en ${u_(3)}.`,cap:['Recursie','Je hebt steeds de vorige term nodig. Je kunt dus geen term overslaan.'],scene:f=>rijBeeld(T,{weg:f>=2?0:f>=1?2:3,titel:F}),
+    steps:[{t:'De eerste stap',type:'getal',hint:`Vul ${p} in voor ${UN}.`,velden:[{l:`${u_(1)} =`,a:T[1]}],diag:dg(T[1],[[a*(p+b),'Eerst vermenigvuldigen, dan pas optellen.'],[a*p-b,`Let op het teken van ${nl(b)}.`],[a+b,`Vul ${p} in voor ${UN}.`]]),tip:q(p),uit:`${u_(1)} = ${q(p)} = ${nl(T[1])}`},
+      {t:'De volgende twee',type:'getal',hint:`Vul nu ${nl(T[1])} in. Met die uitkomst doe je het nog een keer.`,velden:[{l:`${u_(2)} =`,a:T[2]},{l:`${u_(3)} =`,a:T[3]}],diagFn:w=>Math.abs(w[0]-T[1])<.01?`Dat is ${u_(1)}. Vul die waarde nu in de formule in.`:Math.abs(w[0]-T[2])>.01&&Math.abs(w[1]-(a*w[0]+b))<.01?`De tweede stap past bij je eerste, maar ${u_(2)} klopt niet. Reken die na.`:null,tip:q(T[1]),uit:`${u_(2)} = ${q(T[1])} = ${nl(T[2])} en ${u_(3)} = ${q(T[2])} = ${nl(T[3])}`}],
+    na:[term(a,b,p),3,3,T[3]],res:`${F}, ${u_(0)} = ${p}: ${T.map(nl).join(', ')}`};
+}
+function rTweeTermen(){
+  const p=rnd(2,4);
+  if(Math.random()<.5){const v=kies([2,3,4,6,-3,-4]),q=p+kies([3,4,5,6]),b=rnd(1,30),A=b+v*p,B=b+v*q;
+    return {tag:'twee termen, rekenkundig',ask:`Van een rekenkundige rij weet je ${u_(p)} = ${nl(A)} en ${u_(q)} = ${nl(B)}.`,big:`Bereken het verschil v en ${u_(0)}.`,cap:['Twee termen bekend',`Van term ${p} naar term ${q} doe je ${q-p} gelijke stappen.`],scene:f=>rijBeeld(lijst(1,v,b,q+1),{noem:f>=2,titel:f>=2?`${UN} = ${b}${plus(v,'n')}`:`${u_(p)} = ${nl(A)} en ${u_(q)} = ${nl(B)}`}),
+      steps:[{t:'Het verschil per stap',type:'getal',hint:`Hoeveel verandert de rij in totaal? Deel dat door het aantal stappen: ${q} − ${p}.`,velden:[{l:'v =',a:v}],diag:dg(v,[[B-A,`Dat is de verandering in ${q-p} stappen. Deel nog door ${q-p}.`],[-v,'Let op het teken: neem de latere term min de eerdere.'],[(B-A)/(q-p+1),`Van ${p} naar ${q} zijn het ${q-p} stappen.`]]),tip:`(${nl(B)} − ${haak(A)}) : ${q-p}`,uit:`v = (${nl(B)} − ${haak(A)}) : ${q-p} = ${nl(v)}`},
+        {t:'Terug naar het begin',type:'getal',hint:`Ga vanaf ${u_(p)} nog ${p} stappen terug.`,velden:[{l:`${u_(0)} =`,a:b}],diag:dg(b,[[A+v*p,'Je bent vooruit gegaan. Trek de stappen eraf.'],[A-v*(p-1),`Van ${p} terug naar 0 zijn het ${p} stappen.`]]),tip:`${nl(A)} − ${p} · ${haak(v)}`,uit:`${u_(0)} = ${nl(A)} − ${p} · ${haak(v)} = ${b}`}],
+      na:[n=>A+(n-p)*(B-A)/(q-p),0,0,b],res:`${UN} = ${b}${plus(v,'n')}`};}
+  const r=kies([2,3,.5]),d=kies([2,3]),q=p+d,b=r===.5?kies([128,256,384]):kies([1,2,3,5]),A=b*r**p,B=b*r**q,w=d===2?'√':'³√';
+  return {tag:'twee termen, meetkundig',ask:`Van een meetkundige rij met alleen positieve termen weet je ${u_(p)} = ${nl(A)} en ${u_(q)} = ${nl(B)}.`,big:`Bereken de factor r en ${u_(0)}.`,cap:['Twee termen bekend',`Van term ${p} naar term ${q} vermenigvuldig je ${d} keer met r.`],scene:f=>rijBeeld(lijst(r,0,b,q+1),{noem:f>=2,titel:f>=2?`${UN} = ${b} · ${nl(r)}ⁿ`:`${u_(p)} = ${nl(A)} en ${u_(q)} = ${nl(B)}`}),
+    steps:[{t:'De factor per stap',type:'getal',hint:`Deel ${nl(B)} door ${nl(A)}. Dat is r${hoog(d)}.`,velden:[{l:'r =',a:r}],diag:dg(r,[[r**d,`Dat is de factor over ${d} stappen. Trek nog de ${d===2?'wortel':'derdemachtswortel'}.`],[r**d/d,`Deel niet door ${d}, maar trek de ${d===2?'wortel':'derdemachtswortel'}.`],[1/r,'Je hebt omgekeerd gedeeld.']]),tip:`r${hoog(d)} = ${nl(B)} : ${nl(A)} = ${nl(r**d)}`,uit:`r${hoog(d)} = ${nl(B/A)}, dus r = ${w}${nl(B/A)} = ${nl(r)}`},
+      {t:'Terug naar het begin',type:'getal',hint:`Deel ${nl(A)} nog ${p} keer door ${nl(r)}.`,velden:[{l:`${u_(0)} =`,a:b}],diag:dg(b,[[A/r**(p-1),`Van ${p} terug naar 0 zijn het ${p} stappen.`],[A*r**p,'Je bent vooruit gegaan. Deel door de factor.']]),tip:`${nl(A)} : ${nl(r)}${hoog(p)}`,uit:`${u_(0)} = ${nl(A)} : ${nl(r)}${hoog(p)} = ${b}`}],
+    na:[n=>A*r**(n-p),0,0,b],res:`${UN} = ${b} · ${nl(r)}ⁿ`};
+}
+function rSomRek(){
+  const los=Math.random()<.5,v=los?kies([2,3,4,5]):kies([2,3,4,5,-1,-2]),s=los?1:kies([0,1]),k=rnd(8,30),a=v<0?rnd(40,60):rnd(1,12),e=a+v*(k-1),N=s+k-1,S=k*(a+e)/2,T=lijst(1,v,a,Math.min(k,12));
+  return {tag:'som van een rekenkundige rij',ask:los?'Dit is de som van een rekenkundige rij.':`Gegeven is de rekenkundige rij ${UN} = ${s?nl(a-v):a}${plus(v,'n')}. De som begint bij n = ${s}.`,big:los?`Bereken ${a} + ${a+v} + ${a+2*v} + … + ${e}.`:`Bereken ${u_(s)} + ${u_(s+1)} + … + ${u_(N)}.`,cap:['Som van een rekenkundige rij','De eerste en de laatste term zijn samen even groot als de tweede en de voorlaatste. Zo maak je paren.'],
+    scene:f=>rijBeeld(T,{s,staaf:true,noem:k<9,titel:f>=3?`som = ${nl(S)}`:k>12?`de eerste 12 van alle termen`:'de termen als staven'}),
+    steps:[{t:'Het aantal termen',type:'getal',hint:los?`Hoeveel stappen van ${v} zitten er tussen ${a} en ${e}? Tel daar de eerste term nog bij.`:`Tel van n = ${s} tot en met n = ${N}.`,velden:[{l:'aantal =',a:k}],diag:dg(k,[[k-1,los?'Dat is het aantal stappen. De eerste term telt ook mee.':`Van ${s} tot en met ${N} zijn het er ${k}: de eerste telt ook mee.`],[k+1,'Je telt er één te veel.']]),tip:los?`(${e} − ${a}) : ${v} + 1`:`${N} − ${s} + 1`,uit:los?`(${e} − ${a}) : ${v} + 1 = ${k}`:`${N} − ${s} + 1 = ${k}`}]
+      .concat(los?[]:[{t:'De eerste en de laatste term',tussen:true,type:'getal',hint:`Vul n = ${s} en n = ${N} in.`,velden:[{l:`${u_(s)} =`,a},{l:`${u_(N)} =`,a:e}],tip:`${s?nl(a-v):a} ${v<0?'−':'+'} ${Math.abs(v)} · ${N}`,uit:`${u_(s)} = ${a} en ${u_(N)} = ${nl(e)}`}])
+      .concat([{t:'De som',type:'getal',hint:'Som = ½ · aantal · (eerste + laatste).',velden:[{l:'som =',a:S}],diag:dg(S,[[2*S,'Neem nog de helft: elk paar bestaat uit twee termen.'],[(k-1)*(a+e)/2,'Je hebt één term te weinig geteld.'],[k*e,'Dat zou zo zijn als elke term even groot was als de laatste.']]),tip:`½ · ${k} · (${a} + ${haak(e)})`,uit:`½ · ${k} · (${a} + ${haak(e)}) = ${nl(S)}`}]),
+    na:[term(1,v,a,s),s,N,S],res:`Som van ${k} termen, van ${a} tot en met ${nl(e)}: ${nl(S)}`};
+}
+function rSomMeet(){
+  const spaar=Math.random()<.3,r=spaar?kies([1.02,1.04,1.05]):kies([2,3,.5,1.5]),a=spaar?kies([100,250,500]):r===.5?kies([64,96]):kies([1,2,3,5,10]),k=rnd(5,r===3?7:9),S=a*(r**k-1)/(r-1),R=r**k,T=lijst(r,0,a,k),d4=x=>String(Math.round(x*1e4)/1e4).replace('.',',');
+  return {tag:'som van een meetkundige rij',ask:spaar?`Je stort ${k} jaar lang aan het eind van elk jaar € ${a}. Je krijgt ${nl(r2((r-1)*100))}% rente per jaar. Meteen na de laatste storting staat er ${a} + ${a} · ${nl(r)} + … + ${a} · ${nl(r)}${hoog(k-1)}.`:`Gegeven is de meetkundige rij ${UN} = ${a} · ${nl(r)}ⁿ.`,big:spaar?'Bereken dat bedrag. Rond af op twee decimalen.':`Bereken ${u_(0)} + ${u_(1)} + … + ${u_(k-1)}. Rond af op twee decimalen.`,cap:['Som van een meetkundige rij','Som = eerste term · (rᵃᵃⁿᵗᵃˡ − 1) : (r − 1). Dat werkt niet als r = 1.'],
+    scene:f=>rijBeeld(T,{staaf:true,noem:!spaar,titel:f>=3?`som ${gelijk(S)}`:'de termen als staven'}),
+    steps:[{t:'Het aantal termen',type:'getal',tussen:true,hint:`De exponenten lopen van 0 tot en met ${k-1}.`,velden:[{l:'aantal =',a:k}],diag:[[k-1,'De term met exponent 0 telt ook mee.']],tip:`${k-1} − 0 + 1`,uit:`Van 0 tot en met ${k-1} zijn het ${k} termen.`},
+      {t:'De macht van r',type:'getal',hint:`Bereken ${nl(r)} tot de macht ${k}. Rond zo nodig af op vier decimalen.`,velden:[{l:`${nl(r)}${hoog(k)} =`,a:R,tol:.0006,toon:d4(R)}],diag:[[r**(k-1),'Gebruik het aantal termen als exponent.',.0006],[r*k,'Een macht is herhaald vermenigvuldigen.',.0006]].filter(q=>Math.abs(q[0]-R)>.002),tip:`${nl(r)} · ${nl(r)} · … (${k} keer)`,uit:`${nl(r)}${hoog(k)} ${Math.abs(R*1e4-Math.round(R*1e4))<1e-6?'=':'≈'} ${d4(R)}`},
+      {t:'De som',type:'getal',hint:`Som = ${a} · (${nl(r)}${hoog(k)} − 1) : (${nl(r)} − 1). Reken met de macht op je rekenmachine, niet met de afgeronde waarde.`,velden:[{l:'som =',a:S,tol:spaar?.051:.011,toon:nl(r2(S))}],diag:dg(S,[[a*R/(r-1),'Trek in de teller nog 1 af van de macht.'],[a*(R-1),`Deel nog door r − 1 = ${nl(r2(r-1))}.`],[(R-1)/(r-1),`Vermenigvuldig nog met de eerste term ${a}.`]]),tip:`${a} · (${d4(R)} − 1) : ${haak(r2(r-1))}`,uit:`${a} · (${nl(r)}${hoog(k)} − 1) : ${haak(r2(r-1))} ${gelijk(S)}`}],
+    na:[term(r,0,a),0,k-1,S],res:`Som van ${k} termen met r = ${nl(r)}: ${net(S)}`};
+}
+function rSomteken(){
+  const T=kies([()=>{const a=kies([2,3,4]),b=kies([-1,1,2,5]);return {t:`(${a}k${plus(b)})`,f:k=>a*k+b,alt:`(${a}k${plus(b+a)})`,g:k=>a*k+b+a};},()=>({t:'k²',f:k=>k*k,alt:'2k',g:k=>2*k}),()=>{const b=kies([2,3]);return {t:`${b}ᵏ`,f:k=>b**k,alt:`${b}k`,g:k=>b*k};},()=>({t:'k(k + 1)',f:k=>k*(k+1),alt:'k² + 1',g:k=>k*k+1})])(),p=kies([0,1,1,2,3]),q=p+rnd(3,4),K=Array.from({length:q-p+1},(_,i)=>p+i),L=K.map(T.f),S=L.reduce((x,y)=>x+y,0),s=l=>l.map((x,i)=>i&&x<0?`− ${nl(-x)}`:i?`+ ${nl(x)}`:nl(x)).join(' ');
+  if(Math.random()<.4){const n=(t,x,y)=>`Σ ${t}, k = ${x} t/m ${y}`;
+    return {tag:'het somteken schrijven',ask:'Schrijf deze som korter met het somteken.',big:s(L),cap:['Het somteken','Σ betekent: vul alle gehele getallen van onder tot en met boven in en tel op.'],scene:f=>f?sigma(p,q,T.t,[s(L)+(f>=2?` = ${nl(S)}`:'')]):rijBeeld(L,{s:p,staaf:true,titel:'de termen als staven'}),
+      steps:[{t:'Kies de juiste som',type:'keuze',hint:'Vul de kleinste en de grootste k in. Komen de eerste en de laatste term eruit?',opts:hussel([{t:n(T.t,p,q),ok:true},{t:n(T.t,p+1,q+1),f:`Vul k = ${p+1} in. Dan begint de som bij ${nl(T.f(p+1))}.`},{t:n(T.t,p,q+1),f:`Die som heeft ${K.length+1} termen. Hier staan er ${K.length}.`}]),uit:n(T.t,p,q)},
+        {t:'Bereken de som',type:'getal',hint:'Tel alle termen op.',velden:[{l:'som =',a:S}],tip:s(L),uit:`${s(L)} = ${nl(S)}`}],
+      na:[T.f,p,q,S],res:`${n(T.t,p,q)}: ${nl(S)}`};}
+  return {tag:'het somteken lezen',ask:`Tel op voor k = ${p} tot en met k = ${q}.`,big:`Σ ${T.t}`,cap:['Het somteken','Onder het teken staat waar je begint, erboven waar je stopt. De laatste telt mee.'],scene:f=>sigma(p,q,T.t,f>=2?[s(L)].concat(f>=3?['= '+nl(S)]:[]):[]),
+    steps:[{t:'Het aantal termen',tussen:true,type:'getal',hint:`Tel van ${p} tot en met ${q}.`,velden:[{l:'aantal =',a:K.length}],diag:[[K.length-1,'De eerste telt ook mee.']],tip:`${q} − ${p} + 1`,uit:`${q} − ${p} + 1 = ${K.length}`},
+      {t:'Schrijf de som uit',type:'keuze',hint:`Vul eerst k = ${p} in, dan k = ${p+1}, enzovoort.`,opts:hussel([{t:s(L),ok:true},{t:s(K.map(k=>T.f(k+1))),f:`Je begint bij k = ${p+1}. Onder het teken staat k = ${p}.`},{t:s(K.map(T.g)),f:`Vul k = ${p} in ${T.t} in: dat is ${nl(T.f(p))}. Kijk of alle termen kloppen.`}].filter((o,i,l)=>l.findIndex(z=>z.t===o.t)===i)),uit:s(L)},
+      {t:'Tel op',type:'getal',hint:'Tel alle termen op.',velden:[{l:'som =',a:S}],diag:dg(S,[[S-T.f(q),'De laatste term telt ook mee.'],[S-T.f(p),'De eerste term telt ook mee.'],[T.f(q),'Dat is alleen de laatste term.']]),tip:s(L),uit:`${s(L)} = ${nl(S)}`}],
+    na:[T.f,p,q,S],res:`Σ ${T.t}, k = ${p} t/m ${q}: ${nl(S)}`};
+}
+function rSomregels(){
+  const kw=Math.random()<.4,n=kw?rnd(5,12):kies([10,15,20,30,40,50]),a=kw?kies([1,2,3]):kies([2,3,4,5]),b=kies([-3,-1,1,2,4]),B=kw?n*(n+1)*(2*n+1)/6:n*(n+1)/2,S=a*B+b*n,m=kw?'k²':'k',t=`(${a===1?'':a}${m}${plus(b)})`;
+  return {tag:'rekenen met somregels',ask:`Tel op voor k = 1 tot en met k = ${n}. Gebruik de somregels.`,big:`Σ ${t}`,cap:['Somregels',kw?'Σ k² = ⅙ · n(n + 1)(2n + 1), als k van 1 tot en met n loopt.':'Σ k = ½ · n(n + 1), als k van 1 tot en met n loopt.'],scene:f=>sigma(1,n,t,[f>=1?`Σ ${m} = ${nl(B)}`:'',f>=2?`Σ ${nl(b)} = ${nl(b*n)}`:'',f>=3?`samen ${nl(S)}`:''].filter(Boolean)),
+    steps:[{t:`De som van ${m}`,type:'getal',hint:kw?`Gebruik ⅙ · n(n + 1)(2n + 1) met n = ${n}.`:`Gebruik ½ · n(n + 1) met n = ${n}.`,velden:[{l:`Σ ${m} =`,a:B}],diag:dg(B,kw?[[(n*(n+1)/2)**2,'Je hebt de som van k gekwadrateerd. Dat is iets anders dan de som van k².'],[n*n,'Dat is alleen de laatste term.'],[6*B,'Neem nog een zesde deel.']]:[[n*(n+1),'Neem nog de helft.'],[n*n/2,'Het is n keer n + 1, niet n keer n.']]),tip:kw?`⅙ · ${n} · ${n+1} · ${2*n+1}`:`½ · ${n} · ${n+1}`,uit:`${kw?`⅙ · ${n} · ${n+1} · ${2*n+1}`:`½ · ${n} · ${n+1}`} = ${nl(B)}`},
+      {t:'Het losse getal',type:'getal',hint:`Bij elke k staat er ${nl(b)}. Hoe vaak tel je dat op?`,velden:[{l:`Σ ${nl(b)} =`,a:b*n}],diag:dg(b*n,[[b,`Dat getal staat er bij elke k. Je telt het dus ${n} keer.`]]),tip:`${n} · ${haak(b)}`,uit:`${n} · ${haak(b)} = ${nl(b*n)}`},
+      {t:'Samen',type:'getal',hint:a===1?'Tel de twee sommen op.':`Neem ${a} keer de som van ${m} en tel daar ${nl(b*n)} bij op.`,velden:[{l:'som =',a:S}],diag:dg(S,[[B+b*n,`Vermenigvuldig de som van ${m} nog met ${a}.`],[a*(B+b*n),`De ${a} hoort alleen bij ${m}.`],[a*B-b*n,'Let op het teken.']]),tip:`${a===1?'':a+' · '}${nl(B)} + ${haak(b*n)}`,uit:`${a===1?'':a+' · '}${nl(B)} + ${haak(b*n)} = ${nl(S)}`}],
+    na:[k=>a*k**(kw?2:1)+b,1,n,S],res:`Σ ${t}, k = 1 t/m ${n}: ${nl(S)}`};
+}
+const deel=(T,n)=>{let s=0;return T.slice(0,n).map(x=>s+=x);};
+function rOneindig(){
+  const w=Math.random();
+  if(w<.3){const c=kies([1,2,3,4,5,7,8]),d=Math.random()<.5,twee=d?kies([12,18,24,27,36,45,54,63,72,81]):c,D=d?99:9,g=d?String(twee):String(c),t=`0,${g.repeat(d?3:5)}…`,W=twee/D,e=twee/(D+1),r=1/(D+1),T=lijst(r,0,e,4);let x=twee,y=D;while(y)[x,y]=[y,x%y];const kort=`${twee/x}/${D/x}`;
+    return {tag:'repeterend getal als breuk',ask:`Het getal ${t} is een oneindige meetkundige reeks: ${T.slice(0,3).map(q=>q.toFixed(d?6:3).replace(/0+$/,'').replace('.',',')).join(' + ')} + …`,big:`Schrijf ${t} als breuk.`,cap:['Repeterend getal','Elk blokje cijfers is een term. Het volgende blokje is een vast aantal keer zo klein.'],scene:()=>rijBeeld(T.slice(0,3).map(q=>q/e*100),{staaf:true,noem:false,titel:'de termen, de eerste is 100%',as:['n','%'],alt:'Drie staven die steeds veel kleiner worden'}),
+      steps:[{t:'De eerste term en de factor',type:'getal',hint:`Eén blokje heeft ${d?2:1} ${d?'cijfers':'cijfer'}. Het volgende blokje staat ${d?2:1} ${d?'plaatsen':'plaats'} verder.`,velden:[{l:'eerste term =',a:e,tol:.0001},{l:'r =',a:r,tol:.0001}],tip:`De eerste term is ${nl(e)}. Elk blokje is ${D+1} keer zo klein als het vorige.`,uit:`eerste term ${nl(e)}, r = 1 : ${D+1} = ${nl(r)}`},
+        {t:'De breuk',type:'getal',hint:`Som = eerste term : (1 − r) = ${nl(e)} : ${nl(1-r)}. Vul een breuk in.`,velden:[{l:'breuk =',a:W,tol:.00005,toon:kort}],diag:[[e,`Dat is ${nl(e)}. Na dit getal houdt het repeteren niet op.`,.00005],[e/(1+r),'In de noemer staat 1 − r.',.00005]],tip:`Vermenigvuldig ${nl(e)} en ${nl(1-r)} allebei met ${D+1}.`,uit:`${nl(e)} : ${nl(1-r)} = ${twee}/${D}${kort===`${twee}/${D}`?'':` = ${kort}`}`}],
+      na:[n=>e*r**n,0,60,W],res:`${t} = ${kort}`};}
+  const bal=w<.5,r=bal?kies([.5,.6,.8]):kies([.5,.25,.2,-.5,.8,1.5,2,1/3]),a=bal?kies([1,2,3]):r===1/3?kies([9,18,27]):kies([4,8,12,20]),kan=Math.abs(r)<1,S=a/(1-r),T=lijst(r,0,a,8),R=r===1/3?'1/3':nl(r),s4=T.slice(0,4).map((x,i)=>i&&x<0?`− ${nl(r2(-x))}`:i?`+ ${nl(Math.round(x*1000)/1000)}`:nl(x)).join(' ')+(r===-.5?' + …':' + …');
+  return {tag:'oneindige meetkundige reeks',ask:bal?`Een bal stuitert eerst ${a} meter hoog. Elke volgende stuit is ${Math.round(r*100)}% van de vorige hoogte. Tel alle stuithoogtes bij elkaar op.`:'Deze reeks gaat oneindig door.',big:bal?'Wat is de som van alle hoogtes?':s4,cap:['Oneindig veel termen','Worden de termen snel genoeg kleiner, dan nadert de som een vast getal. Bij een meetkundige reeks kan dat alleen als r tussen −1 en 1 ligt.'],
+    scene:f=>rijBeeld(deel(T,8),{s:1,noem:false,hlijn:kan&&f>=3?[{y:S,t:`som ${nl(r2(S))}`}]:[],titel:'som van de eerste 1, 2, 3, … termen',as:['aantal','som'],alt:'Punten met de som tot nu toe'}),
+    steps:[{t:'De factor',type:'getal',tussen:true,hint:bal?'Schrijf het percentage als decimaal getal.':'Deel de tweede term door de eerste.',velden:[{l:'r =',a:r,tol:.0006,toon:R}],diag:[[1/r,'Je hebt omgekeerd gedeeld.',.0006],[-r,'Let op het teken.',.0006]].filter(q=>Math.abs(q[0]-r)>.002),tip:bal?`${Math.round(r*100)} : 100`:`${nl(T[1])} : ${nl(a)}`,uit:`r = ${R}`},
+      {t:'Heeft de reeks een som?',type:'keuze',hint:'Worden de termen steeds kleiner, naar 0 toe?',opts:[{t:'Ja, want r ligt tussen −1 en 1',ok:kan,f:`r = ${R} is groter dan 1. De termen worden steeds groter.`},{t:'Nee, de som groeit steeds verder',ok:!kan,f:`r = ${R} ligt tussen −1 en 1. De termen gaan naar 0 en de som nadert een vast getal.`}],uit:kan?`r = ${R} ligt tussen −1 en 1, dus de som bestaat.`:`r = ${R} is groter dan 1, dus er is geen eindige som.`}]
+      .concat(kan?[{t:'De som',type:'getal',hint:`Som = eerste term : (1 − r). ${S===r2(S)?'':'Rond af op twee decimalen.'}`,velden:[{l:'som =',a:S,tol:.011,toon:nl(r2(S))}],diag:dg(S,[[a/(1+r),'In de noemer staat 1 − r. Let op het teken.'],[a*(1-r),'Deel door 1 − r, niet keer.'],[a/r,'Deel door 1 − r, niet door r.']]),tip:`${a} : (1 − ${r<0?`(${R})`:R})`,uit:`${a} : (1 − ${r<0?`(${R})`:R}) ${gelijk(S)}${bal?' meter':''}`}]:[]),
+    na:kan?[n=>a*r**n,0,300,S]:null,res:`Eerste term ${a}, r = ${R}: ${kan?`som ${net(S)}`:'geen eindige som'}`};
+}
+function rEvenwicht(){
+  const a=kies([.5,.5,.8,.6,.75,.9,-.5,1.5,2]),E=kies([20,40,60,100]),b=r2(E*(1-a)),c=kies([-16,-8,8,16]),p=E+c,n=kies([3,4,5]),kan=Math.abs(a)<1,w=E+c*a**n,T=lijst(a,b,p,8);
+  return {tag:'evenwicht van een rij',ask:`Gegeven is ${rec(a,b)} met ${u_(0)} = ${p}.`,big:`Zoek het evenwicht en bereken ${u_(n)} met een directe formule.`,cap:['Evenwicht','In het evenwicht is de volgende term gelijk aan de vorige. De afstand tot het evenwicht is een meetkundige rij.'],
+    scene:f=>rijBeeld(kan?T:T.slice(0,6),{noem:false,hlijn:f>=1?[{y:E,t:`evenwicht ${E}`}]:[],titel:rec(a,b)}),
+    steps:[{t:'Het evenwicht',type:'getal',hint:`Vul voor ${UV} en ${UN} dezelfde letter E in en los op: E = ${nl(a)} · E${plus(b)}.`,velden:[{l:'E =',a:E}],diag:dg(E,[[b/a,`Haal ${nl(a)} · E naar links: dan staat er ${nl(r2(1-a))} · E.`],[-E,'Let op het teken.'],[b/(1+a),'Links hou je E min het stuk van rechts over.']]),tip:`${nl(r2(1-a))} · E = ${nl(b)}`,uit:`${nl(r2(1-a))} · E = ${nl(b)}, dus E = ${E}`},
+      {t:'Op de lange duur',type:'keuze',hint:'Kijk naar het getal waarmee je steeds vermenigvuldigt.',opts:[{t:`De rij nadert ${E}`,ok:kan,f:`De factor ${nl(a)} is groter dan 1. De afstand tot het evenwicht wordt steeds groter.`},{t:`De rij loopt weg van ${E}`,ok:!kan,f:`De factor ${nl(a)} ligt tussen −1 en 1. De afstand tot het evenwicht wordt steeds kleiner.`}],uit:kan?`${nl(a)} ligt tussen −1 en 1, dus de rij nadert ${E}.`:`${nl(a)} is groter dan 1, dus de rij loopt weg.`},
+      {t:`Bereken ${u_(n)}`,type:'getal',hint:`Aan het begin is de afstand ${p} − ${E} = ${nl(c)}. Gebruik ${UN} = ${E}${plus(c)} · ${haak(a)}ⁿ. Rond zo nodig af op twee decimalen.`,velden:[{l:`${u_(n)} =`,a:w,tol:.011,toon:nl(r2(w))}],diag:dg(w,[[c*a**n,`Dat is de afstand tot het evenwicht. Tel ${E} er nog bij op.`],[p*a**n,'Vermenigvuldig alleen de afstand tot het evenwicht met de macht.'],[E-c*a**n,'Let op het teken van de afstand.']]),tip:`${E} + ${haak(c)} · ${haak(a)}${hoog(n)}`,uit:`${E} + ${haak(c)} · ${haak(a)}${hoog(n)} ${gelijk(w)}`}],
+    na:[term(a,b,p),n,n,w],res:`${rec(a,b)}: evenwicht ${E}, ${u_(n)} ${gelijk(w)}`};
+}
+const HAVO=[rSoort,rRekDirect,rMeetDirect,rRecursie,rTweeTermen,rSomRek,rSomMeet],EXTRA=[rSomteken,rSomregels,rOneindig,rEvenwicht];
+const LEVELS=[
+  {id:1,title:'Welke soort rij?',ex:'3; 7; 11; 15',desc:'Herken een rekenkundige en een meetkundige rij.',maak:rSoort},
+  {id:2,title:'Rekenkundige rij',ex:'uₙ = 5 + 3n',desc:'Stel de directe formule op en bereken een term.',maak:rRekDirect},
+  {id:3,title:'Meetkundige rij',ex:'uₙ = 4 · 2ⁿ',desc:'Reken met een vaste factor of een vast percentage.',maak:rMeetDirect},
+  {id:4,title:'Recursie',ex:'uₙ₊₁ = 2uₙ + 1',desc:'Reken steeds verder met de vorige term.',maak:rRecursie},
+  {id:5,title:'Twee termen bekend',ex:'u₂ en u₆ → u₀',desc:'Zoek het verschil of de factor en ga terug naar het begin.',maak:rTweeTermen},
+  {id:6,title:'Som, rekenkundig',ex:'2 + 5 + 8 + … + 50',desc:'Tel een rekenkundige rij handig op.',maak:rSomRek},
+  {id:7,title:'Som, meetkundig',ex:'1 + 2 + 4 + … + 256',desc:'Tel een meetkundige rij op met de somformule.',maak:rSomMeet},
+  {id:8,niv:['vwo'],title:'Het somteken',ex:'Σ (2k + 1)',desc:'Lees en schrijf een som met Σ.',maak:rSomteken},
+  {id:9,niv:['vwo'],title:'Somregels',ex:'Σ k = ½ · n(n + 1)',desc:'Splits een som en gebruik vaste regels.',maak:rSomregels},
+  {id:10,niv:['vwo'],title:'Oneindige som',ex:'8 + 4 + 2 + … = 16',desc:'Bepaal of een meetkundige reeks een som heeft.',maak:rOneindig},
+  {id:11,niv:['vwo'],title:'Evenwicht',ex:'uₙ₊₁ = 0,5uₙ + 10',desc:'Zoek waar een rij naartoe gaat.',maak:rEvenwicht},
+  {id:12,title:'Alles door elkaar',ex:'alle soorten',desc:'Kies zelf de aanpak.',maak:()=>kies(NIV==='havo'?HAVO:[...HAVO,...EXTRA])()}];
+
+/* ---------- Vrij proberen ---------- */
+const VAST2={rek:{t:'Rekenkundig',a:1,b:3,u:2},meet:{t:'Meetkundig',a:1.5,b:0,u:2},even:{t:'Naar evenwicht',a:.6,b:4,u:1},om:{t:'Om en om',a:-.8,b:9,u:1}};
+let V=Object.assign({modus:'rij',a:1,b:3,u:2,n:8},lees('vrij',{}));
+const soortRij=(a,b)=>a===1&&b===0?'constant':a===1?`rekenkundig, v = ${nl(b)}`:b===0&&a!==0?`meetkundig, r = ${nl(a)}`:a===0?'na één stap constant':'geen van beide';
+function renderVrij(){
+  $('#left').innerHTML=`<section class="card">${vrijKop('<p>De rij volgt steeds de regel uₙ₊₁ = a · uₙ + b. Bij <i>Rij</i> zie je de termen als punten. Bij <i>Optellen</i> zie je de termen als staven, met de som tot nu toe als punten. Bij <i>Webgrafiek</i> loop je van de kromme naar de lijn y = x en terug: elke hoek is een nieuwe term.</p>','Verander a, b en de beginterm. Wat doet de rij?')}
+    <div class="pick"><h3>Kies wat je bekijkt</h3><span class="seg" role="group" aria-label="Wat bekijk je">${[['rij','Rij'],['som','Optellen'],['web','Webgrafiek']].map(([k,t])=>`<button type="button" data-modus="${k}" aria-pressed="${V.modus===k}">${t}</button>`).join('')}</span></div>
+    <div class="pick"><h3>Begin met een voorbeeld</h3><span class="seg" role="group" aria-label="Voorbeeld">${Object.entries(VAST2).map(([k,o])=>`<button type="button" data-vb="${k}" aria-pressed="${V.a===o.a&&V.b===o.b&&V.u===o.u}">${o.t}</button>`).join('')}</span></div>
+    ${schuif('a','a',-1.5,2,.1,V.a)+schuif('b','b',-10,10,.5,V.b)+schuif('u','u₀',-10,20,1,V.u)+schuif('n','aantal',3,12,1,V.n)}
+    <p class="formule" id="vform" aria-live="polite"></p><table class="telling"><tbody id="vtab"></tbody></table></section>`;
+  $('#left').querySelectorAll('[data-modus]').forEach(b=>b.onclick=()=>{V.modus=b.dataset.modus;renderVrij();$(`[data-modus="${V.modus}"]`).focus();});
+  $('#left').querySelectorAll('[data-vb]').forEach(b=>b.onclick=()=>{const k=b.dataset.vb;Object.assign(V,{a:VAST2[k].a,b:VAST2[k].b,u:VAST2[k].u});renderVrij();$(`[data-vb="${k}"]`).focus();});
+  $('#left').querySelectorAll('input[type=range]').forEach(s=>s.oninput=()=>{const k=s.id.slice(2);V[k]=r1(+s.value);$('#o_'+k).textContent=nl(V[k]);$('#left').querySelectorAll('[data-vb]').forEach(q=>{const o=VAST2[q.dataset.vb];q.setAttribute('aria-pressed',V.a===o.a&&V.b===o.b&&V.u===o.u);});vrijBeeld();});
+  vrijBeeld();
+}
+/* De webgrafiek: tussen y = ax + b en y = x. */
+function web(a,b,T,alt){
+  const lo=Math.min(0,...T),hi=Math.max(1,...T),m=(hi-lo)*.15,st=G.stapVoor(hi-lo+2*m),v={x0:Math.floor((lo-m)/st)*st,x1:Math.ceil((hi+m)/st)*st};v.y0=v.x0;v.y1=v.x1;
+  const p=[[T[0],0]];for(let i=0;i<T.length-1;i++)p.push([T[i],T[i+1]],[T[i+1],T[i+1]]);
+  return assen(graf({v,titel:rec(a,b),f:[{f:x=>a*x+b},{f:x=>x,cls:'g-f2'}],boven:`<polyline points="${p.map(q=>X(v,q[0]).toFixed(1)+','+Y(v,q[1]).toFixed(1)).join(' ')}" fill="none" stroke="#b45309" stroke-width="3" stroke-linejoin="round"/><circle cx="${X(v,T[0]).toFixed(1)}" cy="${Y(v,0).toFixed(1)}" r="6" fill="#b45309"/>`+label(X(v,T[0]),Y(v,0)+28,'start','#b45309'),alt:alt||'Webgrafiek van de rij'}),['uₙ','uₙ₊₁']);
+}
+function vrijBeeld(){
+  bewaar('vrij',V);const {a,b,u,n}=V,T=lijst(a,b,u,n).map(x=>Math.round(x*1e6)/1e6),S=deel(T,n),E=a===1?null:b/(1-a),rw=(x,y)=>`<tr><td>${x}</td><td>${y}</td></tr>`,g=x=>nl(r2(x));
+  $('#vform').textContent=`${T.slice(0,6).map(g).join('; ')}${n>6?'; …':''}`;
+  const basis=rw('soort rij',soortRij(a,b));
+  if(V.modus==='rij'){toon(rijBeeld(T,{titel:rec(a,b),hlijn:E!==null&&b!==0&&Math.abs(a)<1?[{y:E,t:`evenwicht ${g(E)}`}]:[],alt:`${n} termen van ${rec(a,b)}`}));$('#vtab').innerHTML=basis+rw(`${u_(n-1)}, de laatste term`,g(T[n-1]))+rw('evenwicht',E===null?'geen':g(E));
+    caption(a===1?'Steeds hetzelfde erbij':b===0?'Steeds dezelfde factor':Math.abs(a)<1?'Naar het evenwicht':'Weg van het evenwicht',a===1?'De punten liggen op een rechte lijn.':a<0?'Een negatieve a laat de rij om en om hoger en lager uitkomen.':Math.abs(a)<1?'De afstand tot het evenwicht wordt elke stap met a vermenigvuldigd.':'De stappen worden steeds groter.');return;}
+  if(V.modus==='som'){const B=rijBeeld(T,{staaf:true,noem:false}),alle=[...T,...S,0],lo=Math.min(...alle),hi=Math.max(...alle),m=(hi-lo||1)*.15,st=G.stapVoor(hi-lo+2*m),v={x0:-1,x1:n,y0:lo<0?Math.floor((lo-m)/st)*st:-st,y1:Math.ceil((hi+m)/st)*st},W=(X(v,1)-X(v,0))*.42;
+    toon(assen(graf({v,titel:rec(a,b),punten:S.map((y,i)=>({x:i,y,cls:'top'})),onder:T.map((y,i)=>`<rect x="${(X(v,i)-W).toFixed(1)}" y="${Math.min(Y(v,y),Y(v,0)).toFixed(1)}" width="${(2*W).toFixed(1)}" height="${Math.abs(Y(v,y)-Y(v,0)).toFixed(1)}" fill="var(--vak)" fill-opacity=".28" stroke="var(--vak)" stroke-width="1.5"/>`).join(''),alt:`Staven met de termen en punten met de som tot nu toe`}),['n','']));
+    $('#vtab').innerHTML=basis+rw(`som van ${n} termen`,g(S[n-1]))+rw('oneindig ver door',b===0&&Math.abs(a)<1?`nadert ${g(u/(1-a))}`:u===0&&b===0?'0':'geen vast getal');
+    caption('De som groeit mee',b===0&&Math.abs(a)<1?'De staven worden steeds kleiner. De som nadert een vast getal.':'De staven gaan niet naar 0. De som blijft veranderen.');return;}
+  toon(web(a,b,T));$('#vtab').innerHTML=basis+rw('evenwicht (snijpunt)',E===null?'geen snijpunt':g(E))+rw('laatste term',g(T[n-1]));
+  caption('Webgrafiek',Math.abs(a)<1?'De lijn is minder steil dan y = x. Het web loopt naar het snijpunt toe.':a===1?'De lijnen lopen evenwijdig. Er is geen evenwicht.':'De lijn is steiler dan y = x. Het web loopt van het snijpunt weg.');
+}
+
+/* ---------- Uitleg ---------- */
+const trapje=(n,vol)=>{const c=44,x0=280-(n+1)*c/2,y0=400;let o='';for(let k=1;k<=n;k++)for(let j=0;j<n+1;j++){const eigen=j<k;if(!eigen&&!vol)continue;o+=`<rect x="${x0+j*c}" y="${y0-(n-k+1)*c}" width="${c-3}" height="${c-3}" rx="4" fill="${eigen?'var(--vak)':'#f4b03c'}" fill-opacity="${eigen?.55:.8}" stroke="var(--ink)" stroke-width="1.5"/>`;}
+  return {vb:'0 0 560 520',alt:`Een trap van 1 tot en met ${n} blokjes${vol?' en dezelfde trap omgekeerd: samen een rechthoek':''}`,svg:o+label(280,60,`1 + 2 + 3 + 4 + 5 + 6`,'var(--ink)',26)+(vol?label(280,96,`2 · som = ${n} · ${n+1} = ${n*(n+1)}`,'var(--vak)',22)+label(280,440,`${n+1} breed`)+label(x0-22,y0-n*c/2,String(n)):'')};};
+const WALKS=[
+  {n:'Wat is een rij?',s:[
+    {id:'rij',t:'Getallen op volgorde',p:'Een <b>rij</b> is een lijst getallen met een vaste volgorde, zoals 3; 7; 11; 15. Elk getal in de rij heet een <b>term</b>. In een grafiek zijn het losse punten: tussen twee termen zit niets.',sc:()=>rijBeeld([3,7,11,15,19],{titel:'3; 7; 11; 15; 19'})},
+    {id:'nummer',t:'Het nummer van een term',p:'De termen heten u₀, u₁, u₂, … Het kleine getal is het <b>nummer</b>. Soms begint de telling bij 0, soms bij 1. Lees dat altijd eerst. Begint de rij bij u₀, dan is u₄ de <b>vijfde</b> term.',sc:()=>{const T=[3,7,11,15,19],s=rijBeeld(T,{titel:'u₀ = 3, u₁ = 7, u₂ = 11'});return s;}},
+    {id:'rekenkundig',t:'Rekenkundige rij',p:'Komt er steeds hetzelfde bij? Dan is de rij <b>rekenkundig</b>. Het vaste verschil heet v. In 20; 17; 14; 11 is v = −3. De punten liggen op een rechte lijn.',sc:()=>rijBeeld([20,17,14,11,8,5],{titel:'v = −3'})},
+    {id:'meetkundig',t:'Meetkundige rij',p:'Vermenigvuldig je steeds met hetzelfde getal? Dan is de rij <b>meetkundig</b>. De vaste factor heet r. In 2; 6; 18; 54 is r = 3. Je vindt r door een term te delen door de vorige.',sc:()=>rijBeeld([2,6,18,54],{titel:'r = 3'})}]},
+  {n:'Formules',s:[
+    {id:'recursie',t:'Van term naar term',p:'Een <b>recursieformule</b> zegt hoe je de volgende term maakt uit de vorige. Bijvoorbeeld uₙ₊₁ = 2uₙ + 1 met u₀ = 3. Dan is u₁ = 2 · 3 + 1 = 7 en u₂ = 2 · 7 + 1 = <b>15</b>. Je hebt altijd een beginterm nodig.',sc:()=>rijBeeld([3,7,15,31],{titel:'uₙ₊₁ = 2uₙ + 1'})},
+    {id:'direct-rek',t:'Directe formule, rekenkundig',p:'Met een <b>directe formule</b> sla je alle tussenstappen over. Vanaf u₀ doe je n stappen van v: <b>uₙ = u₀ + v · n</b>. Begint de rij bij u₁, dan zijn het n − 1 stappen: uₙ = u₁ + v · (n − 1).',sc:()=>rijBeeld([5,8,11,14,17,20],{titel:'uₙ = 5 + 3n'})},
+    {id:'direct-meet',t:'Directe formule, meetkundig',p:'Nu vermenigvuldig je n keer met r: <b>uₙ = u₀ · rⁿ</b>. Begint de rij bij u₁, dan wordt het uₙ = u₁ · rⁿ⁻¹. Een vast percentage is ook een factor: 4% erbij is steeds keer 1,04.',sc:()=>rijBeeld([4,8,16,32,64],{titel:'uₙ = 4 · 2ⁿ'})},
+    {id:'twee-termen',t:'Twee termen bekend',p:'Weet je u₂ = 11 en u₆ = 31 van een rekenkundige rij? Dat zijn 4 stappen en samen 20 erbij, dus v = 20 : 4 = <b>5</b>. Bij een meetkundige rij deel je de termen en trek je een <b>wortel</b>.',sc:()=>rijBeeld([1,6,11,16,21,26,31],{titel:'u₂ = 11 en u₆ = 31'})}]},
+  {n:'Een rij optellen',s:[
+    {id:'som-rek',t:'Som van een rekenkundige rij',p:'Leg de trap twee keer neer, één keer omgekeerd. Samen is het een rechthoek. Dus: <b>som = ½ · aantal · (eerste + laatste)</b>. Hier: ½ · 6 · (1 + 6) = <b>21</b>.',sc:()=>trapje(6,true)},
+    {id:'som-meet',t:'Som van een meetkundige rij',p:'Vermenigvuldig de som S met r. Bijna alle termen komen terug. Trek af en je houdt twee termen over. Zo krijg je <b>S = eerste term · (r<sup>aantal</sup> − 1) : (r − 1)</b>. Voor 1 + 2 + 4 + 8 + 16: (32 − 1) : 1 = <b>31</b>.',sc:()=>rijBeeld([1,2,4,8,16],{staaf:true,titel:'1 + 2 + 4 + 8 + 16 = 31'})},
+    {id:'somteken',t:'Het somteken',p:'De Griekse letter <b>Σ</b> (sigma) betekent: tel op. Eronder staat waar k begint, erboven waar k stopt. Vul elke k in en tel de uitkomsten op. Hier: 3 + 5 + 7 + 9 = <b>24</b>.',sc:()=>sigma(1,4,'(2k + 1)',['k = 1, 2, 3, 4','3 + 5 + 7 + 9 = 24'])},
+    {id:'somregels',t:'Een som splitsen',p:'Een som mag je <b>splitsen</b>, en een vaste factor mag ervoor. Zo wordt Σ (3k + 2) gelijk aan 3 · Σ k + Σ 2. Loopt k van 1 tot en met 10, dan is dat 3 · 55 + 10 · 2 = <b>185</b>. Let op: de 2 telt tien keer mee.',sc:()=>sigma(1,10,'(3k + 2)',['3 · Σ k + Σ 2','3 · 55 + 10 · 2 = 185'])},
+    {id:'kwadraten',t:'Som van kwadraten',p:'Voor 1² + 2² + … + n² bestaat ook een regel: <b>⅙ · n(n + 1)(2n + 1)</b>. Voor n = 4: ⅙ · 4 · 5 · 9 = <b>30</b>. Controle: 1 + 4 + 9 + 16 = 30.',sc:()=>rijBeeld([1,4,9,16],{s:1,staaf:true,titel:'1 + 4 + 9 + 16 = 30'})}]},
+  {n:'Oneindig ver door',s:[
+    {id:'oneindig',t:'Oneindig veel termen',p:'Ligt r tussen −1 en 1, dan worden de termen steeds kleiner. De som komt dan steeds dichter bij een vast getal: <b>eerste term : (1 − r)</b>. Voor 8 + 4 + 2 + … is dat 8 : ½ = <b>16</b>.',sc:()=>rijBeeld(deel(lijst(.5,0,8,8),8),{s:1,noem:false,hlijn:[{y:16,t:'16'}],titel:'som van 1, 2, 3, … termen',as:['aantal','som']})},
+    {id:'repeterend',t:'Repeterende getallen',p:'0,777… is 0,7 + 0,07 + 0,007 + … Dat is een meetkundige reeks met eerste term 0,7 en r = 0,1. De som is 0,7 : 0,9 = <b>7/9</b>. Zo is elk repeterend getal een breuk.',sc:()=>({vb:'0 0 560 520',alt:'0,777… geschreven als een som van steeds kleinere termen',svg:['0,7','0,07','0,007','0,0007'].map((t,i)=>label(150,110+i*52,(i?'+ ':'')+t,'var(--ink)',30,'start')+(i?label(330,110+i*52-26,'· 0,1','#b45309',20,'start'):'')).join('')+label(150,318,'+ …','var(--ink)',30,'start')+'<line x1="110" y1="340" x2="450" y2="340" stroke="var(--ink)" stroke-width="3"/>'+label(150,390,'0,777… = 0,7 : 0,9 = 7/9','var(--vak)',28,'start')})},
+    {id:'evenwicht',t:'Evenwicht',p:'Bij uₙ₊₁ = 0,5 · uₙ + 10 kan een term gelijk blijven. Los op: E = 0,5 · E + 10, dus <b>E = 20</b>. De afstand tot 20 wordt elke stap gehalveerd. Daarom is <b>uₙ = 20 + (u₀ − 20) · 0,5ⁿ</b>.',sc:()=>rijBeeld(lijst(.5,10,4,7),{noem:false,hlijn:[{y:20,t:'evenwicht 20'}],titel:'uₙ₊₁ = 0,5 · uₙ + 10'})},
+    {id:'web',t:'Webgrafiek',p:'Teken y = 0,5x + 10 en y = x. Begin bij u₀ op de x-as. Ga omhoog naar de eerste lijn, dan opzij naar y = x, en weer verder. Elke hoek geeft een term. Het web loopt naar het <b>snijpunt</b>: het evenwicht.',sc:()=>web(.5,10,lijst(.5,10,4,8))}]},
+  {n:'Veelgemaakte fouten',s:[
+    {id:'fout-aantal',t:'Het aantal termen',p:'Van u₀ tot en met u₁₀ zijn het <b>11</b> termen, niet 10. Het aantal is laatste nummer − eerste nummer + 1.',sc:()=>foutBeeld('u₀ + u₁ + … + u₁₀\n10 termen','u₀ + u₁ + … + u₁₀\n10 − 0 + 1 = 11 termen')},
+    {id:'fout-percentage',t:'Percentage als verschil',p:'Elk jaar 10% erbij is <b>niet</b> elk jaar hetzelfde bedrag erbij. Het percentage gaat steeds over de nieuwe waarde.',sc:()=>foutBeeld('100, elk jaar 10% erbij\nna 3 jaar: 130','100, elk jaar 10% erbij\n100 · 1,1³ = 133,10')},
+    {id:'fout-reeks',t:'Een som die niet bestaat',p:'Gebruik eerste term : (1 − r) alleen als r tussen −1 en 1 ligt. Anders geeft de formule <b>onzin</b>.',sc:()=>foutBeeld('1 + 2 + 4 + 8 + …\n1 : (1 − 2) = −1','1 + 2 + 4 + 8 + …\nr = 2, dus geen eindige som')}]}];
+const startBeeld=()=>rijBeeld([2,5,8,11,14,17],{titel:'uₙ₊₁ = uₙ + 3'});
+const LAB={id:'rijen',NIVEAUS:[['havo','havo'],['vwo','vwo']],uitlegNiv:{vwo:['somteken','somregels','kwadraten','oneindig','repeterend','evenwicht','web','fout-reeks']},titel:'Rijen en sommen',LEVELS,startBeeld,startCap:'Een rij in punten',WALKS,HULP,renderVrij,
+  leerpadNoot:'Rekenen met groeifactoren herhaal je bij <a href="groeilab.html">Groei</a>, lineaire formules bij <a href="lijnenlab.html">Lijnen en stelsels</a>.',
+  uitlegInfo:['Wat is een rij?','Een rij is een lijst getallen op volgorde. Tel je de getallen van een rij op, dan krijg je een som. Die heet ook wel een reeks.'],
+  doelen:['Je herkent een rekenkundige en een meetkundige rij.','Je kunt een directe formule opstellen en een term berekenen.','Je kunt rekenen met een recursieformule.','Je kunt een rij vinden als je twee termen weet.','Je kunt de som van een rekenkundige rij berekenen.','Je kunt de som van een meetkundige rij berekenen.','Vwo: je kunt een som met het somteken lezen, schrijven en splitsen.','Vwo: je kunt de som van een oneindige meetkundige reeks berekenen.','Vwo: je kunt het evenwicht van een rij vinden.'],
+  opRij:`<div class="tabelvak"><table><thead><tr><th></th><th>rekenkundig</th><th>meetkundig</th></tr></thead><tbody>
+    <tr><td>stap</td><td>+ v</td><td>· r</td></tr><tr><td>vanaf u₀</td><td>u₀ + v · n</td><td>u₀ · rⁿ</td></tr><tr><td>vanaf u₁</td><td>u₁ + v · (n − 1)</td><td>u₁ · rⁿ⁻¹</td></tr><tr><td>som</td><td>½ · aantal · (eerste + laatste)</td><td>eerste · (r<sup>aantal</sup> − 1) : (r − 1)</td></tr></tbody></table></div>
+    <p class="hand">Aantal termen: laatste nummer − eerste nummer + 1 · oneindige som: eerste term : (1 − r), als r tussen −1 en 1 ligt.</p>`};
+start();
+</script>
+</body>
+</html>
