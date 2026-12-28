@@ -1,0 +1,48 @@
+/* route.css – opmaak bij route.js, naast oefenlab.css, lab.css en stappenlab.css. Alleen wat daar nog niet in staat. */
+.stage>svg.draaibaar{cursor:grab;touch-action:pan-y}
+.stage>svg.draaibaar:active{cursor:grabbing}
+.stage [data-deel]{cursor:pointer}
+.stage [data-deel]:focus{outline:none}
+.stage [data-deel]:focus-visible>.rand,.stage [data-klik]:focus-visible>.rand{stroke:var(--ol-ink,#16233b);stroke-width:4;fill-opacity:.15}
+.stage [data-deel].gekozen>.rand{stroke:var(--vak);stroke-width:3}
+.stage [data-deel]:hover>.rand,.stage [data-klik]:hover>.rand{stroke:var(--vak);stroke-width:2}
+.draai{display:inline-flex;flex-wrap:wrap;gap:6px}
+.draai[hidden],.vbar[hidden]{display:none}
+.vbar .chipbtn{min-width:44px}
+.klaar{font-weight:700}
+.klaar ol{margin:0;padding-left:1.4em;font-weight:400}
+.prompt .big{font-size:clamp(1.1rem,3vw,1.5rem);line-height:1.35}
+.choices.metbeeld{display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr))}
+.choices.metbeeld .choice{display:grid;justify-items:center;gap:6px;text-align:center;padding:8px}
+.choice svg,.optsvg svg{width:100%;max-width:220px;height:auto;display:block}
+.optsvg{display:block;max-width:220px}
+.volg{display:grid;gap:8px}
+.volg .choice{display:flex;gap:10px;align-items:center;text-align:left;flex:none}
+.volg .nr{flex:0 0 auto;display:inline-grid;place-items:center;width:30px;height:30px;border-radius:50%;border:2px solid var(--line);font-weight:700}
+.volg .choice[aria-pressed="true"] .nr{background:var(--vak);border-color:var(--vak);color:#fff}
+.reslist li{flex-wrap:nowrap}
+.card figure{margin:0}
+.card figure img{display:block;width:100%;height:auto;border-radius:8px;border:1px solid var(--line)}
+.card figcaption{font-size:.85rem;color:var(--muted);margin-top:4px}
+.fotorij{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:14px}
+.docent table,.tabel{border-collapse:collapse;font-size:.92rem}
+.docent :is(td,th),.tabel :is(td,th){border-bottom:1px solid var(--line);padding:4px 8px;text-align:left;vertical-align:top}
+.tabelvak{overflow-x:auto}
+/* rasters van knoppen (Technisch tekenen) */
+.hokjes{display:grid;grid-template-columns:repeat(var(--k),52px);width:max-content;border:2px solid var(--ink);--kleur:#94a3b8}
+.hokjes.links{--kleur:#f4b03c}.hokjes.boven{--kleur:#e39bc4}.hokjes.snede{--kleur:repeating-linear-gradient(135deg,#fff 0 6px,#8a5a00 6px 8px)}
+.hokjes button{width:52px;height:52px;border:1px solid #9aa8bd;background:#fff;padding:0;cursor:pointer;font-weight:700;font-size:1.2rem}
+.hokjes button[aria-pressed="true"],.hokjes button.vol{background:var(--kleur)}
+.hokjes button:hover{box-shadow:inset 0 0 0 3px var(--vak)}
+.hokjes button:focus-visible{position:relative;z-index:1;outline-offset:0}
+.voorkant{margin-top:4px!important}
+.telblad{border-collapse:collapse}.telblad td{width:40px;height:40px;border:2px solid var(--ink);text-align:center}
+.stippen{display:block;width:100%;max-width:460px;height:auto;border:1px solid var(--ol-veldrand,#7d8ca6);border-radius:10px;background:#fff;touch-action:none;cursor:crosshair}
+.stippen.klein{max-width:240px}
+/* invullen, schetsen en printen (Papieren brug) */
+.ftekst{width:100%;box-sizing:border-box;margin-top:6px;padding:10px 12px;font:inherit;border:1px solid var(--ol-veldrand,#7d8ca6);border-radius:10px;background:#fff;color:inherit}
+.schets{display:block;width:100%;height:auto;margin:8px 0;border:1px solid var(--ol-veldrand,#7d8ca6);border-radius:10px;background:#fff;touch-action:none;cursor:crosshair}
+.meet input{width:100%;min-width:56px;max-width:90px;min-height:44px;box-sizing:border-box;font:inherit;padding:4px 8px;border:1px solid var(--ol-veldrand,#7d8ca6);border-radius:8px}
+#printblad{display:none}
+@media print{body:has(#printblad:not(:empty)) .wrap>:not(#printblad){display:none!important}#printblad{display:block}#printblad section{break-inside:avoid;border-top:1px solid #999;padding:4px 0}#printblad .schetsen{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}#printblad .schetsen svg{width:100%;border:1px solid #999}#printblad figure{margin:0}}
+.volg+.actions{margin-top:12px}
