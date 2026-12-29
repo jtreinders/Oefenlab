@@ -1,0 +1,10 @@
+import {test} from 'node:test';
+import assert from 'node:assert/strict';
+import {readFile} from 'node:fs/promises';
+const src=await readFile(new URL('../../../site/voorrang-in-de-stad/kaartcatalogus.js',import.meta.url));
+const {UITGELICHT,PILOTS,leesMarker,haalPilots}=await import('data:text/javascript;base64,'+src.toString('base64'));
+const e={grootte:10,sha256:'a'.repeat(64)};
+const m={schema:1,slug:'zuidhorn',status:'beschikbaar',modus:'vrij',formaat:'kaart-v2',pad:'releases/abc/',gebied:{x:221000,y:584000,breed:3,hoog:2,nulpunt:[233500,582500]},bestanden:{'net.bin':e,'wegdek.bin':e,'gebouwen.bin':e,'kaart/-10_3.bin':e}};
+test('volgorde en echte RD-blokafmetingen',()=>{assert.deepEqual(UITGELICHT,['amsterdam','utrecht','groningen']);assert.deepEqual(PILOTS,['ameland','drachten','lauwersmeer','schiermonnikoog','sneekermeer','veluwe','zuidhorn']);assert.deepEqual(leesMarker('zuidhorn',m).plan,[-11750,2000,1500,1000]);assert.equal(leesMarker('zuidhorn',m).map,'zuidhorn/releases/abc/');});
+test('ongeldige status, slug, formaten, padtraversal en ontbrekende bestanden zijn gesloten',()=>{for(const bad of [{status:'gepland'},{modus:'examen'},{formaat:'kaart-v1'},{slug:'drachten'},{pad:'../'},{pad:'https://example.com'},{gebied:{...m.gebied,breed:1500}},{bestanden:{...m.bestanden,'net.bin':null}},{bestanden:{...m.bestanden,'foo.bin':e}},{bestanden:{'net.bin':e,'wegdek.bin':e,'gebouwen.bin':e}}])assert.equal(leesMarker('zuidhorn',{...m,...bad}),null);});
+test('netwerkfout, html of 404 activeert nooit een kaart',async()=>{const p=await haalPilots(async u=>{if(u.startsWith('zuidhorn'))return new Response(JSON.stringify(m),{headers:{'Content-Type':'application/json'}});if(u.startsWith('drachten'))throw Error('offline');return new Response('<html>',{status:404,headers:{'Content-Type':'text/html'}});});assert.deepEqual(Object.keys(p),['zuidhorn']);});
