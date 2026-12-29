@@ -1,5 +1,7 @@
 # Vergelijking met curricula
 
+Bijgewerkt op 29 december 2026, na sessie 31. De bronnen zijn niet opnieuw geraadpleegd.
+
 De 276 onderwerpen dekken de techniek van mbo en hbo breed. De grootste gaten ten opzichte van de gelezen bronnen zijn praktische vmbo-vaardigheden, aarding, risicobeoordeling, digitale veiligheid en duurzaam ontwerpen.
 
 Deze vergelijking gaat over onderwerpen. Praktijkhandelingen zoals metselen of lassen met de hand leert een leerling niet op een website. Een proef kan wel het begrip erachter laten zien.
@@ -8,31 +10,31 @@ Deze vergelijking gaat over onderwerpen. Praktijkhandelingen zoals metselen of l
 
 | Richting | Wat de bron vraagt | Goed gedekt | Dun of open |
 |---|---|---|---|
-| Vmbo produceren, installeren en energie [1] | CAD, plaatwerk, verspanen, verbinden, pneumatiek, programmeerbaar relais, sanitair, huisinstallatie | Verspanen, lassen, plaatbewerking, pneumatiek, PLC | T-227, T-228, plaatuitslag, sanitair aanleggen |
+| Vmbo produceren, installeren en energie [1] | CAD, plaatwerk, verspanen, verbinden, pneumatiek, programmeerbaar relais, sanitair, huisinstallatie | Verspanen, lassen, plaatbewerking, pneumatiek, PLC, technisch tekenen (onderbouw) | T-227, T-228, plaatuitslag, sanitair aanleggen |
 | Vmbo mobiliteit en transport [2] | Motorconditie, smeren en koelen, ophanging, banden, verlichting, laden en lossen | Motoren, remmen, vering, ophanging | Smeer- en koelsysteem, balanceren, voertuigverlichting, lading zekeren |
 | Vmbo bouwen, wonen en interieur [3] | Uitzetten, bekisting, metselen, isolatie, houtverbindingen | Isolatie, fundering, beton | Uitzetten en waterpassen, metselverband, houtverbindingen |
 | Mbo elektrotechnische installaties [4] | Kirchhoff, aarding, TT- en TN-stelsel, bliksem, groepenkast, meten | Beveiligingen, foutstroom, driefasen | Soorten aarding en aardingsmeting, bussystemen |
 | Mbo engineering (werktuigbouw) [5] | Materialen, tekenen, besturing, duurzaamheid, dataveiligheid | Vervaardigen, overbrengingen, besturing | T-217, T-218, T-225, circulair ontwerpen |
-| Mbo mechatronica [6] | Aandrijven, pneumatiek, hydrauliek, sensoren, PLC, EMC, machineveiligheid, machine learning | Sensoren, PLC, robotica, aandrijving | T-058 t/m T-061, T-067, risicobeoordeling, machine learning |
-| Mbo procestechniek [7] | Processen, schema’s, kwaliteit, veiligheid, duurzaam produceren | Procesindustrielab, meten, regelen | T-231, T-232, T-237 |
+| Mbo mechatronica [6] | Aandrijven, pneumatiek, hydrauliek, sensoren, PLC, EMC, machineveiligheid, machine learning | Sensoren, PLC, robotica, aandrijving | T-058 t/m T-061, T-067 (T-058 en T-060 deels), risicobeoordeling, machine learning |
+| Mbo procestechniek [7] | Processen, schema’s, kwaliteit, veiligheid, duurzaam produceren | Procesindustrielab, meten, regelen | T-231, T-232 en T-237 afmaken |
 | Mbo installatietechniek [8] [9] | Koelkring, verbranding, leidingwater, inregelen, bussystemen | Koelkring, cv, ventilatie, warmtewisselaar | Inregelen, legionella, verbranding afstellen |
-| Hbo werktuigbouwkunde [10] | Sterkteleer, dynamica, thermodynamica, stroming, werktuigonderdelen, regeltechniek | Thermodynamica, stroming, regeltechniek | T-162 t/m T-173 |
-| Hbo elektrotechniek [11] | Embedded, simulatie, testen en in bedrijf stellen | Netwerken, elektronica, vermogen | T-260 t/m T-265 (open PR), afnametest |
-| Hbo mechatronica [12] | Signalen, dynamica, digitale regeling, robotica en vision, systems engineering | Regeltechniek, robotica, vision | T-171, T-172, T-210, V-model |
-| Hbo civiele techniek [13] | Grondmechanica, waterbouw, beton en staal, wegen, verkeer, probabilistisch ontwerpen | Beton, brug, dijk, sluis | T-243 t/m T-246, T-251 t/m T-254, wegen, faalkans |
+| Hbo werktuigbouwkunde [10] | Sterkteleer, dynamica, thermodynamica, stroming, werktuigonderdelen, regeltechniek | Thermodynamica, stroming, regeltechniek | T-162, T-165 t/m T-167, T-171 t/m T-173 afmaken |
+| Hbo elektrotechniek [11] | Embedded, simulatie, testen en in bedrijf stellen | Netwerken, elektronica, vermogen, embedded | Afnametest |
+| Hbo mechatronica [12] | Signalen, dynamica, digitale regeling, robotica en vision, systems engineering | Regeltechniek, robotica, vision | T-171, T-172, T-207, V-model |
+| Hbo civiele techniek [13] | Grondmechanica, waterbouw, beton en staal, wegen, verkeer, probabilistisch ontwerpen | Beton, brug, dijk, sluis | T-243 t/m T-246, T-253 en T-254 afmaken, T-251 en T-252, wegen, faalkans |
 | Hbo chemische technologie [14] | Unit operations met membranen, reactorkunde, procesveiligheid, opschalen, kosten | Destillatie, reactoren, extractie, absorptie | T-232, T-234, membranen, opschalen |
-| Hbo technische bedrijfskunde [15] | Lean, voorraad en keten, kwaliteit, bedrijfseconomie | OEE, knelpunt, lijnbouwer | T-236, T-237, T-240, T-241, investeringskeuze |
+| Hbo technische bedrijfskunde [15] | Lean, voorraad en keten, kwaliteit, bedrijfseconomie | OEE, knelpunt, lijnbouwer, kanban | T-236, T-237 en T-241 afmaken, investeringskeuze |
 
 ## 1. Bestaande ideeën die nog open staan
 
-Hier is geen nieuw onderwerp voor nodig. Bouw het bestaande T-onderwerp:
+Hier is geen nieuw onderwerp voor nodig. Voor bijna allemaal staat er al een proef. Maak het bestaande T-onderwerp af:
 
-- **Technisch tekenen en montage:** T-226, T-227 en T-228. Technisch tekenen voor de onderbouw staat al in [#1858](https://github.com/jtreinders/Oefenlab/issues/1858).
-- **Materiaal en verbinding kiezen:** T-225 en [#1860](https://github.com/jtreinders/Oefenlab/issues/1860).
+- **Ontwerpen en montage:** T-217, T-218 en T-225 t/m T-228. Technisch tekenen (#1858) en materialen kiezen (#1860) voor de onderbouw zijn gebouwd en in ontwikkeling.
 - **Procesveiligheid:** T-231, T-232 en T-242.
-- **Logistiek en kwaliteit:** T-236, T-237, T-240 en T-241.
-- **Grond, water en verkeer:** T-243 t/m T-246 en T-250 t/m T-254.
-- **Sterkteleer:** T-162 en T-164 t/m T-173.
+- **Logistiek en kwaliteit:** T-236, T-237 en T-241.
+- **Grond, water en verkeer:** T-243 t/m T-246, T-250, T-253 en T-254. T-251 en T-252 zijn nog niet gestart.
+- **Sterkteleer:** T-162, T-165 t/m T-167 en T-171 t/m T-173.
+- **Hydrauliek:** T-058, T-060 en T-067. T-059 en T-061 zijn nog niet gestart.
 
 ## 2. Verdieping van een bestaande proef
 
@@ -44,7 +46,7 @@ Hier is geen nieuw onderwerp voor nodig. Bouw het bestaande T-onderwerp:
 | Bereiding van drinkwater | Waterbouwlab, T-118 | Eigen vakinhoudelijke suggestie |
 | Katalysator in een buisreactor | Procesindustrielab, naast T-152 | [14] |
 | Bestellen en voorraad door een hele keten | Bij T-241 | [15] |
-| Bussystemen in gebouwen | Bij T-262, na #2666 | [8] |
+| Bussystemen in gebouwen | Bij T-262, in Embedded systems | [8] |
 
 ## 3. Werkelijk nieuwe onderwerpen
 
