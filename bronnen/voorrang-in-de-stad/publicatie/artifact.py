@@ -17,7 +17,7 @@ def api(pad):
 
 
 def selecteer(run, lijst, run_id, slug):
-    eis(run["id"] == int(run_id) and run["event"] == "workflow_dispatch"
+    eis(run["id"] == int(run_id) and run["event"] in {"workflow_dispatch", "push"}
         and run["head_branch"] == "main" and run["path"] == WORKFLOW
         and run["status"] == "completed" and run["conclusion"] == "success"
         and run["head_repository"]["full_name"] == REPO,

@@ -17,6 +17,7 @@ from unittest.mock import patch, Mock
 import kaartpakket as k
 import publiceer as p
 import artifact as a
+import verzoek as v
 
 COMMIT = "a"*40
 SLUG = "zuidhorn"
@@ -296,12 +297,46 @@ class Test(unittest.TestCase):
         self.assertFalse(self.m["mogelijkheden"]["varen"])
         self.assertFalse(self.m["mogelijkheden"]["examen"])
         self.assertTrue(self.m["mogelijkheden"]["fiets"])
+    def test_gitops_verzoek_strikt_en_dispatch(self):
+        basis=dict(schema=v.SCHEMA["kaart"],verzoek_id="2026-12-29-proef-001",actie="bouwen",kaart="zuidhorn")
+        self.assertEqual(v.controleer(basis,"kaart")["kaart"],"zuidhorn")
+        with self.assertRaises(ValueError):v.controleer(dict(basis,runtime_sha256="b"*64),"kaart")
+        wijziging=dict(basis,actie="publiceren",manifest_sha256="a"*64,runtime_sha256="b"*64,
+                       bouwrun="15",bevestig="PUBLICEREN_KAART")
+        self.assertEqual(v.controleer(wijziging,"kaart")["actie"],"publiceren")
+        with self.assertRaises(ValueError):v.controleer(dict(wijziging,bouwrun="15\necho"),"kaart")
+        with self.assertRaises(ValueError):v.controleer(dict(wijziging,bevestig=""),"kaart")
+        with self.assertRaises(ValueError):v.controleer(dict(wijziging,kaart="../groningen"),"kaart")
+        self.assertEqual(v.controleer({"actie":"bouwen","kaart":"drachten","bevestig":""},"kaart",dispatch=True)["kaart"],"drachten")
+        with self.assertRaises(ValueError):v.lees('{"actie":"bouwen","actie":"publiceren"}')
+    def test_gitops_zuivere_requestpush_en_geen_replay(self):
+        before="1"*40;head="2"*40;pad=v.REQUESTS["kaart"]
+        event=dict(ref="refs/heads/main",before=before,after=head)
+        nieuw=dict(schema=v.SCHEMA["kaart"],verzoek_id="2026-12-29-proef-002",actie="bouwen",kaart="zuidhorn")
+        state={"diff":pad,"entry":"100644","oud_id":"2026-12-29-proef-001"}
+        def git(*args):
+            if args[0]=="rev-parse":return head.encode()
+            if args[0]=="diff":return state["diff"].encode()
+            if args[0]=="ls-tree":return f'{state["entry"]} blob {"0"*40}\t{pad}\n'.encode()
+            if args[0]=="show":
+                obj=nieuw if args[1].startswith(head) else dict(nieuw,verzoek_id=state["oud_id"])
+                return json.dumps(obj).encode()
+            raise AssertionError(args)
+        self.assertEqual(v.push_verzoek("kaart",event,head,git)["actie"],"bouwen")
+        state["diff"]=pad+"\nsite/index.html"
+        with self.assertRaises(ValueError):v.push_verzoek("kaart",event,head,git)
+        state["diff"]=pad;state["entry"]="120000"
+        with self.assertRaises(ValueError):v.push_verzoek("kaart",event,head,git)
+        state["entry"]="100644";state["oud_id"]=nieuw["verzoek_id"]
+        with self.assertRaises(ValueError):v.push_verzoek("kaart",event,head,git)
+        with self.assertRaises(ValueError):v.push_verzoek("kaart",dict(event,ref="refs/heads/ander"),head,git)
     def test_artifact_herkomst(self):
         run=dict(id=14,event="workflow_dispatch",head_branch="main",path=a.WORKFLOW,
                  status="completed",conclusion="success",head_repository={"full_name":a.REPO},
                  head_sha=COMMIT)
         lijst={"artifacts":[dict(name="kaart-zuidhorn-14",expired=False,id=15)]}
         self.assertEqual(a.selecteer(run,lijst,"14",SLUG),(15,COMMIT))
+        self.assertEqual(a.selecteer(dict(run,event="push"),lijst,"14",SLUG),(15,COMMIT))
         for veld, ander in [("head_branch","ander"),("path","ander"),("conclusion","failure")]:
             with self.assertRaises(ValueError):
                 a.selecteer(dict(run,**{veld:ander}),lijst,"14",SLUG)

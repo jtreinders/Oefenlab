@@ -21,6 +21,13 @@ andere live release wordt geweigerd, niet automatisch opnieuw geïnterpreteerd.
    oude kaarten blijven werken. De daadwerkelijke runtime moet in het
    verkeersspel met WebGL en Net worden getest.
 2. Start **Bestaande Groningen-kaart bewaakt repareren → bouwen** op main.
+   Zonder aangemelde Actions-interface: maak een afzonderlijke PR die alleen
+   bronnen/voorrang-in-de-stad/stadspatch/verzoek.json wijzigt, bijvoorbeeld:
+
+       {"schema":"oefenlab-stadspatchverzoek-v1","verzoek_id":"2026-12-29-groningen-bouw-001","actie":"bouwen","stad":"groningen"}
+
+   Alleen een zuivere main-push van dat ene gewone verzoekbestand met een
+   nieuwe ID is toegestaan; elke andere meegemergde wijziging blokkeert.
    Deze job heeft uitsluitend leesrechten, geen SFTP-secrets. Haalt de vier
    publieke bronpaden op, vergelijkt met de vaste SHA's (of verwachte 404),
    en bouwt in een lege werkmap de drie ontbrekende randblokken opnieuw
@@ -47,7 +54,17 @@ andere live release wordt geweigerd, niet automatisch opnieuw geïnterpreteerd.
    run-ID en bevestiging `PUBLICEREN_STADSPATCH`. De reguliere siteupload
    en nieuwe kaartreleaseworkflow delen dezelfde concurrencygroep, en
    de bestaande SSH-sleutel/known_hosts en SFTP_PUBLICATIE_ACTIEF gelden.
-   Geen Plesk-zip, secretswijziging of root-manifest.
+   Geen Plesk-zip, secretswijziging of root-manifest. Zonder Actions-interface:
+   maak na vrijgave een afzonderlijke PR met uitsluitend hetzelfde
+   verzoekbestand en deze exacte velden:
+
+       {"schema":"oefenlab-stadspatchverzoek-v1","verzoek_id":"2026-12-29-groningen-publicatie-001","actie":"publiceren","stad":"groningen","bouwrun":"123","patch_sha256":"<64 hex>","runtime_sha256":"<64 hex>","bevestig":"PUBLICEREN_STADSPATCH"}
+
+   Gebruik de daadwerkelijk beoordeelde ID en hashes; placeholders werken
+   niet. Een controleren-verzoek heeft dezelfde velden en lege bevestig;
+   een herstelverzoek heeft actie herstellen en bevestiging HERSTEL_STADSPATCH.
+   Geen gelijktijdige andere branches mergen terwijl de shared SFTP-groep
+   de productiejob afhandelt.
 7. Alle vier werkelijke SFTP- én publieke HTTP-bronhashes worden opnieuw
    gecontroleerd vóór enige schrijfopdracht. Alleen oorspronkelijke of
    exact reeds geschreven goedgekeurde bytes zijn toegestaan. Eerst

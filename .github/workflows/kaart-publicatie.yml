@@ -1,8 +1,11 @@
 name: Kaartgebied bouwen en gecontroleerd publiceren
 
-# Besluit JT 29-12-2026: alleen dispatch; geen PR/push/schedule met productieschrijfrechten.
+# Besluit JT 29-12-2026: alleen dispatch of zuivere expliciete GitOps-verzoekpush; geen normale PR/push/schedule met schrijfrechten.
 # Een beoordeelde bouwrun wordt later exact (run + twee hashes) geselecteerd.
 on:
+  push:
+    branches: [main]
+    paths: [bronnen/voorrang-in-de-stad/publicatie/verzoek.json]
   workflow_dispatch:
     inputs:
       actie:
@@ -38,16 +41,37 @@ permissions:
 env:
   GIT_HTTP_LOW_SPEED_LIMIT: '1'
   GIT_HTTP_LOW_SPEED_TIME: '120'
-  KAART: ${{ inputs.kaart }}
-  ACTIE: ${{ inputs.actie }}
-  BOUWRUN: ${{ inputs.bouwrun }}
-  MANIFEST_SHA: ${{ inputs.manifest_sha256 }}
-  RUNTIME_SHA: ${{ inputs.runtime_sha256 }}
   SCRIPT: bronnen/voorrang-in-de-stad/publicatie
 
 jobs:
+  verzoek:
+    if: github.repository == 'jtreinders/Oefenlab' && github.ref == 'refs/heads/main'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 3
+    outputs:
+      actie: ${{ steps.valideer.outputs.actie }}
+      kaart: ${{ steps.valideer.outputs.kaart }}
+      bouwrun: ${{ steps.valideer.outputs.bouwrun }}
+      manifest_sha256: ${{ steps.valideer.outputs.manifest_sha256 }}
+      runtime_sha256: ${{ steps.valideer.outputs.runtime_sha256 }}
+      bevestig: ${{ steps.valideer.outputs.bevestig }}
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          sparse-checkout: bronnen/voorrang-in-de-stad/publicatie
+          fetch-depth: 2
+          persist-credentials: false
+      - name: Controleer zuiver verzoek vóór build of secret-toegang
+        id: valideer
+        env:
+          DISPATCH_INPUTS: ${{ toJSON(inputs) }}
+        run: python3 "$SCRIPT/verzoek.py" kaart
+
   bouwen:
-    if: github.repository == 'jtreinders/Oefenlab' && github.ref == 'refs/heads/main' && inputs.actie == 'bouwen'
+    needs: verzoek
+    env:
+      KAART: ${{ needs.verzoek.outputs.kaart }}
+    if: github.repository == 'jtreinders/Oefenlab' && github.ref == 'refs/heads/main' && needs.verzoek.result == 'success' && needs.verzoek.outputs.actie == 'bouwen'
     runs-on: ubuntu-24.04
     timeout-minutes: 30
     steps:
@@ -82,13 +106,19 @@ jobs:
           } >> "$GITHUB_STEP_SUMMARY"
       - uses: actions/upload-artifact@v7
         with:
-          name: kaart-${{ inputs.kaart }}-${{ github.run_id }}
+          name: kaart-${{ needs.verzoek.outputs.kaart }}-${{ github.run_id }}
           path: ${{ runner.temp }}/kaartpakket/
           if-no-files-found: error
           retention-days: 7
 
   controleren:
-    if: github.repository == 'jtreinders/Oefenlab' && github.ref == 'refs/heads/main' && inputs.actie == 'controleren'
+    needs: verzoek
+    env:
+      KAART: ${{ needs.verzoek.outputs.kaart }}
+      BOUWRUN: ${{ needs.verzoek.outputs.bouwrun }}
+      MANIFEST_SHA: ${{ needs.verzoek.outputs.manifest_sha256 }}
+      RUNTIME_SHA: ${{ needs.verzoek.outputs.runtime_sha256 }}
+    if: github.repository == 'jtreinders/Oefenlab' && github.ref == 'refs/heads/main' && needs.verzoek.result == 'success' && needs.verzoek.outputs.actie == 'controleren'
     runs-on: ubuntu-24.04
     timeout-minutes: 10
     steps:
@@ -110,11 +140,18 @@ jobs:
           python "$SCRIPT/publiceer.py" controleren "$KAART" --map "$RUNNER_TEMP/kaartpakket" --manifest-sha "$MANIFEST_SHA" --runtime-sha "$RUNTIME_SHA" --commit "$COMMIT"
 
   publiceren:
+    needs: verzoek
+    env:
+      KAART: ${{ needs.verzoek.outputs.kaart }}
+      BOUWRUN: ${{ needs.verzoek.outputs.bouwrun }}
+      MANIFEST_SHA: ${{ needs.verzoek.outputs.manifest_sha256 }}
+      RUNTIME_SHA: ${{ needs.verzoek.outputs.runtime_sha256 }}
     if: >-
       github.repository == 'jtreinders/Oefenlab' &&
       github.ref == 'refs/heads/main' &&
-      inputs.actie == 'publiceren' &&
-      inputs.bevestig == 'PUBLICEREN_KAART' &&
+      needs.verzoek.result == 'success' &&
+      needs.verzoek.outputs.actie == 'publiceren' &&
+      needs.verzoek.outputs.bevestig == 'PUBLICEREN_KAART' &&
       vars.SFTP_PUBLICATIE_ACTIEF == 'true'
     runs-on: ubuntu-24.04
     timeout-minutes: 30
@@ -163,7 +200,7 @@ jobs:
           SSH_USER: ${{ secrets.SSH_USER }}
           SSH_PORT: ${{ vars.SSH_PORT }}
           DEPLOY_PATH: ${{ vars.DEPLOY_PATH }}
-          DEPLOY_CONFIRM: ${{ inputs.bevestig }}
+          DEPLOY_CONFIRM: ${{ needs.verzoek.outputs.bevestig }}
           PUBLICATIE_MODUS: publiceren
           BRONCOMMIT: ${{ steps.artifact.outputs.commit }}
         run: |
@@ -174,11 +211,12 @@ jobs:
         run: rm -f ~/.ssh/id_ed25519 ~/.ssh/known_hosts
 
   geweigerd:
+    needs: verzoek
     if: >-
-      inputs.actie == 'publiceren' &&
+      needs.verzoek.outputs.actie == 'publiceren' &&
       (github.repository != 'jtreinders/Oefenlab' ||
        github.ref != 'refs/heads/main' ||
-       inputs.bevestig != 'PUBLICEREN_KAART' ||
+       needs.verzoek.outputs.bevestig != 'PUBLICEREN_KAART' ||
        vars.SFTP_PUBLICATIE_ACTIEF != 'true')
     runs-on: ubuntu-24.04
     timeout-minutes: 1

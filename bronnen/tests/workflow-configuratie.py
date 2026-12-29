@@ -71,12 +71,17 @@ class Configuratie(unittest.TestCase):
             ('publiceer-automatisch.yml', 'publiceren'),
             ('publiceer-automatisch.yml', 'publiceren_opnieuw')])
         kaart = WORKFLOWS['kaart-publicatie.yml']
-        self.assertEqual(set(kaart['on']), {'workflow_dispatch'})
+        self.assertEqual(set(kaart['on']), {'workflow_dispatch','push'})
+        self.assertEqual(kaart['on']['push'], {'branches':['main'],'paths':['bronnen/voorrang-in-de-stad/publicatie/verzoek.json']})
+        self.assertIn('verzoek.py',str(kaart['jobs']['verzoek']))
+        self.assertNotIn('secrets.',str(kaart['jobs']['verzoek']))
+        self.assertEqual(kaart['jobs']['publiceren']['needs'],'verzoek')
         self.assertEqual(kaart['permissions'], {'contents':'read', 'actions':'read'})
         kjob = kaart['jobs']['publiceren']
         self.assertEqual(kjob['concurrency'], WORKFLOWS['publiceer-automatisch.yml']['concurrency'])
         for voorwaarde in ("github.ref == 'refs/heads/main'", "github.repository == 'jtreinders/Oefenlab'",
-                           "inputs.actie == 'publiceren'", "inputs.bevestig == 'PUBLICEREN_KAART'",
+                           "needs.verzoek.outputs.actie == 'publiceren'", "needs.verzoek.outputs.bevestig == 'PUBLICEREN_KAART'",
+                           "needs.verzoek.result == 'success'",
                            "vars.SFTP_PUBLICATIE_ACTIEF == 'true'"):
             self.assertIn(voorwaarde, kjob['if'])
         for jobnaam in ('bouwen','controleren'):
@@ -90,13 +95,17 @@ class Configuratie(unittest.TestCase):
         self.assertIn('publiceer.py" publiceren', stappen_kaart[upload_kaart]['run'])
         self.assertEqual(stappen_kaart[-1]['if'],'always()')
         stad = WORKFLOWS['kaart-stadspatch.yml']
-        self.assertEqual(set(stad['on']), {'workflow_dispatch'})
+        self.assertEqual(set(stad['on']), {'workflow_dispatch','push'})
+        self.assertEqual(stad['on']['push'], {'branches':['main'],'paths':['bronnen/voorrang-in-de-stad/stadspatch/verzoek.json']})
+        self.assertIn('verzoek.py',str(stad['jobs']['verzoek']))
+        self.assertNotIn('secrets.',str(stad['jobs']['verzoek']))
+        self.assertEqual(stad['jobs']['publiceren']['needs'],'verzoek')
         self.assertEqual(stad['permissions'], {'contents':'read','actions':'read'})
         self.assertEqual(stad['jobs']['publiceren']['concurrency'], WORKFLOWS['publiceer-automatisch.yml']['concurrency'])
         for voorwaarde in ("github.ref == 'refs/heads/main'", "github.repository == 'jtreinders/Oefenlab'",
-                            "inputs.stad == 'groningen'", "inputs.actie == 'publiceren'",
-                            "inputs.bevestig == 'PUBLICEREN_STADSPATCH'", "inputs.actie == 'herstellen'",
-                            "inputs.bevestig == 'HERSTEL_STADSPATCH'", "vars.SFTP_PUBLICATIE_ACTIEF == 'true'"):
+                            "needs.verzoek.outputs.stad == 'groningen'", "needs.verzoek.outputs.actie == 'publiceren'",
+                            "needs.verzoek.outputs.bevestig == 'PUBLICEREN_STADSPATCH'", "needs.verzoek.outputs.actie == 'herstellen'",
+                            "needs.verzoek.outputs.bevestig == 'HERSTEL_STADSPATCH'", "needs.verzoek.result == 'success'", "vars.SFTP_PUBLICATIE_ACTIEF == 'true'"):
             self.assertIn(voorwaarde,stad['jobs']['publiceren']['if'])
         for jobnaam in ('bouwen','controleren'):
             self.assertNotIn('secrets.',str(stad['jobs'][jobnaam]))

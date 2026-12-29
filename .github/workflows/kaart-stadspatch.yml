@@ -1,8 +1,11 @@
 name: Bestaande Groningen-kaart bewaakt repareren
 
-# Besluit JT 29-12-2026: aparte dispatch, geen automatische writes. Alleen het gevalideerde
+# Besluit JT 29-12-2026: aparte dispatch of zuivere expliciete GitOps-verzoekpush, geen algemene automatische writes. Alleen het gevalideerde
 # Groningen-bronprofiel van 29-12-2026; geen vrije paden/andere steden.
 on:
+  push:
+    branches: [main]
+    paths: [bronnen/voorrang-in-de-stad/stadspatch/verzoek.json]
   workflow_dispatch:
     inputs:
       actie:
@@ -38,16 +41,35 @@ permissions:
 env:
   GIT_HTTP_LOW_SPEED_LIMIT: '1'
   GIT_HTTP_LOW_SPEED_TIME: '120'
-  STAD: ${{ inputs.stad }}
-  ACTIE: ${{ inputs.actie }}
-  BOUWRUN: ${{ inputs.bouwrun }}
-  PATCH_SHA: ${{ inputs.patch_sha256 }}
-  RUNTIME_SHA: ${{ inputs.runtime_sha256 }}
   SCRIPT: bronnen/voorrang-in-de-stad/stadspatch
 
 jobs:
+  verzoek:
+    if: github.repository == 'jtreinders/Oefenlab' && github.ref == 'refs/heads/main'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 3
+    outputs:
+      actie: ${{ steps.valideer.outputs.actie }}
+      stad: ${{ steps.valideer.outputs.stad }}
+      bouwrun: ${{ steps.valideer.outputs.bouwrun }}
+      patch_sha256: ${{ steps.valideer.outputs.patch_sha256 }}
+      runtime_sha256: ${{ steps.valideer.outputs.runtime_sha256 }}
+      bevestig: ${{ steps.valideer.outputs.bevestig }}
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          sparse-checkout: bronnen/voorrang-in-de-stad/publicatie
+          fetch-depth: 2
+          persist-credentials: false
+      - name: Controleer zuiver verzoek vóór build of secret-toegang
+        id: valideer
+        env:
+          DISPATCH_INPUTS: ${{ toJSON(inputs) }}
+        run: python3 bronnen/voorrang-in-de-stad/publicatie/verzoek.py stad
+
   bouwen:
-    if: github.repository == 'jtreinders/Oefenlab' && github.ref == 'refs/heads/main' && inputs.stad == 'groningen' && inputs.actie == 'bouwen'
+    needs: verzoek
+    if: github.repository == 'jtreinders/Oefenlab' && github.ref == 'refs/heads/main' && needs.verzoek.result == 'success' && needs.verzoek.outputs.stad == 'groningen' && needs.verzoek.outputs.actie == 'bouwen'
     runs-on: ubuntu-24.04
     timeout-minutes: 30
     steps:
@@ -82,7 +104,12 @@ jobs:
           if-no-files-found: error
 
   controleren:
-    if: github.repository == 'jtreinders/Oefenlab' && github.ref == 'refs/heads/main' && inputs.stad == 'groningen' && inputs.actie == 'controleren'
+    needs: verzoek
+    env:
+      BOUWRUN: ${{ needs.verzoek.outputs.bouwrun }}
+      PATCH_SHA: ${{ needs.verzoek.outputs.patch_sha256 }}
+      RUNTIME_SHA: ${{ needs.verzoek.outputs.runtime_sha256 }}
+    if: github.repository == 'jtreinders/Oefenlab' && github.ref == 'refs/heads/main' && needs.verzoek.result == 'success' && needs.verzoek.outputs.stad == 'groningen' && needs.verzoek.outputs.actie == 'controleren'
     runs-on: ubuntu-24.04
     timeout-minutes: 10
     steps:
@@ -104,13 +131,20 @@ jobs:
           python "$SCRIPT/publiceer_stad.py" controleren --map "$RUNNER_TEMP/stadspatch" --patch-sha "$PATCH_SHA" --runtime-sha "$RUNTIME_SHA" --commit "$COMMIT"
 
   publiceren:
+    needs: verzoek
+    env:
+      ACTIE: ${{ needs.verzoek.outputs.actie }}
+      BOUWRUN: ${{ needs.verzoek.outputs.bouwrun }}
+      PATCH_SHA: ${{ needs.verzoek.outputs.patch_sha256 }}
+      RUNTIME_SHA: ${{ needs.verzoek.outputs.runtime_sha256 }}
     if: >-
       github.repository == 'jtreinders/Oefenlab' &&
       github.ref == 'refs/heads/main' &&
-      inputs.stad == 'groningen' &&
+      needs.verzoek.result == 'success' &&
+      needs.verzoek.outputs.stad == 'groningen' &&
       vars.SFTP_PUBLICATIE_ACTIEF == 'true' &&
-      ((inputs.actie == 'publiceren' && inputs.bevestig == 'PUBLICEREN_STADSPATCH') ||
-       (inputs.actie == 'herstellen' && inputs.bevestig == 'HERSTEL_STADSPATCH'))
+      ((needs.verzoek.outputs.actie == 'publiceren' && needs.verzoek.outputs.bevestig == 'PUBLICEREN_STADSPATCH') ||
+       (needs.verzoek.outputs.actie == 'herstellen' && needs.verzoek.outputs.bevestig == 'HERSTEL_STADSPATCH'))
     runs-on: ubuntu-24.04
     timeout-minutes: 30
     concurrency:
@@ -156,7 +190,7 @@ jobs:
           SSH_USER: ${{ secrets.SSH_USER }}
           SSH_PORT: ${{ vars.SSH_PORT }}
           DEPLOY_PATH: ${{ vars.DEPLOY_PATH }}
-          DEPLOY_CONFIRM: ${{ inputs.bevestig }}
+          DEPLOY_CONFIRM: ${{ needs.verzoek.outputs.bevestig }}
           PUBLICATIE_MODUS: publiceren
           BRONCOMMIT: ${{ steps.artifact.outputs.commit }}
         run: |
@@ -167,12 +201,13 @@ jobs:
         run: rm -f ~/.ssh/id_ed25519 ~/.ssh/known_hosts
 
   geweigerd:
+    needs: verzoek
     if: >-
-      (inputs.actie == 'publiceren' || inputs.actie == 'herstellen') &&
+      (needs.verzoek.outputs.actie == 'publiceren' || needs.verzoek.outputs.actie == 'herstellen') &&
       (github.repository != 'jtreinders/Oefenlab' || github.ref != 'refs/heads/main' ||
-       inputs.stad != 'groningen' || vars.SFTP_PUBLICATIE_ACTIEF != 'true' ||
-       (inputs.actie == 'publiceren' && inputs.bevestig != 'PUBLICEREN_STADSPATCH') ||
-       (inputs.actie == 'herstellen' && inputs.bevestig != 'HERSTEL_STADSPATCH'))
+       needs.verzoek.outputs.stad != 'groningen' || vars.SFTP_PUBLICATIE_ACTIEF != 'true' ||
+       (needs.verzoek.outputs.actie == 'publiceren' && needs.verzoek.outputs.bevestig != 'PUBLICEREN_STADSPATCH') ||
+       (needs.verzoek.outputs.actie == 'herstellen' && needs.verzoek.outputs.bevestig != 'HERSTEL_STADSPATCH'))
     runs-on: ubuntu-24.04
     timeout-minutes: 1
     steps:

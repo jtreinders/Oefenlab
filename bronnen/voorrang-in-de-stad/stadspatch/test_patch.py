@@ -10,6 +10,7 @@ from pathlib import Path
 from unittest.mock import Mock, patch
 from patchpakket import STAD, VOOR, LEDEN, MARKER, sha, uitpakken, bron_check
 import publiceer_stad as p
+import verzoek as v
 
 spec=importlib.util.spec_from_file_location("patch_artifact",Path(__file__).with_name("artifact.py"))
 a=importlib.util.module_from_spec(spec);spec.loader.exec_module(a)
@@ -109,11 +110,21 @@ class Test(unittest.TestCase):
         z=self.root/"malicious.zip"
         with zipfile.ZipFile(z,"w") as a:a.writestr("../net.bin","fout")
         with self.assertRaises(ValueError):uitpakken(z,self.root/"uit")
+    def test_gitops_stad_en_herstelbevestiging(self):
+        basis=dict(schema=v.SCHEMA["stad"],verzoek_id="2026-12-29-stad-001",actie="bouwen",stad="groningen")
+        self.assertEqual(v.controleer(basis,"stad")["actie"],"bouwen")
+        herstel=dict(basis,actie="herstellen",patch_sha256="a"*64,runtime_sha256="b"*64,
+                     bouwrun="15",bevestig="HERSTEL_STADSPATCH")
+        self.assertEqual(v.controleer(herstel,"stad")["actie"],"herstellen")
+        with self.assertRaises(ValueError):v.controleer(dict(herstel,bevestig="PUBLICEREN_STADSPATCH"),"stad")
+        with self.assertRaises(ValueError):v.controleer(dict(herstel,stad="utrecht"),"stad")
+        with self.assertRaises(ValueError):v.controleer(dict(herstel,path="/httpdocs"),"stad")
     def test_artifact_herkomst(self):
         run=dict(id=14,event="workflow_dispatch",head_branch="main",path=a.WORKFLOW,
                  status="completed",conclusion="success",head_repository={"full_name":a.REPO},head_sha="b"*40)
         lijst={"artifacts":[dict(name="stadspatch-groningen-14",expired=False,id=15)]}
         self.assertEqual(a.selecteer(run,lijst,"14"),(15,"b"*40))
+        self.assertEqual(a.selecteer(dict(run,event="push"),lijst,"14"),(15,"b"*40))
         with self.assertRaises(ValueError):a.selecteer(dict(run,path="ander"),lijst,"14")
 
 
