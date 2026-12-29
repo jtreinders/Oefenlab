@@ -3598,15 +3598,15 @@ window.ONDERDELEN = [
   },
   {
     vak: "biologie", onderwerp: "regeling",
-    titel: "Zenuwcellen en impulsen", soort: "Lab", schooltype: "vwo", bouw: "bovenbouw", kwaliteitsstatus: "ontwikkeling",
-    tekst: "Prikkel een axon en zie de ionpoorten werken. Wanneer ontstaat er een impuls?", zoektekst: "Neuron, dendriet, axon, myeline, insnoering van Ranvier, rustpotentiaal, actiepotentiaal, depolarisatie, repolarisatie, hyperpolarisatie, prikkeldrempel, alles-of-niets, refractaire periode, sprongsgewijze geleiding, synaps, neurotransmitter, acetylcholine, dopamine, EPSP, IPSP, summatie, MS, botox en curare.",
+    titel: "Zenuwcellen en impulsen", soort: "Lab", schooltype: "havo/vwo", bouw: "bovenbouw", kwaliteitsstatus: "ontwikkeling",
+    tekst: "Prikkel een axon en zie de ionpoorten werken. Wanneer ontstaat er een impuls?", zoektekst: "Neuron, dendriet, axon, myeline, insnoering van Ranvier, rustpotentiaal, actiepotentiaal, depolarisatie, repolarisatie, hyperpolarisatie, prikkeldrempel, alles-of-niets, refractaire periode, sprongsgewijze geleiding, synaps, neurotransmitter, acetylcholine, dopamine, EPSP, IPSP, summatie, MS, botox en curare, cel van Schwann, myelineschede, impulsfrequentie, neurotransmitter.",
     plaatje: "img/zenuwcellen.jpg",
     bestand: "biologie/zenuwcellen/index.html"
   },
   {
     vak: "biologie", onderwerp: "regeling",
-    titel: "Hormonen en regelkringen", soort: "Lab", schooltype: "vwo", bouw: "bovenbouw", kwaliteitsstatus: "ontwikkeling",
-    tekst: "Verstoor een regelkring en zie wat hormonen doen, van bloedglucose tot schildklier.", zoektekst: "Hormoon, hormoonklier, doelwitorgaan, receptor, homeostase, negatieve en positieve terugkoppeling, norm, effector, hypothalamus, hypofyse, TRH, TSH, schildklier, struma, cortisol, adrenaline, insuline, glucagon, diabetes type 1 en 2, hypo, calcium, PTH, calcitonine, osteoporose, epo, ADH, oxytocine, leptine, steroïdhormoon, second messenger, G-eiwit, cAMP, cyclus, FSH, LH, oestradiol, oestrogeen, progesteron, LH-piek, eisprong, geel lichaam, combinatiepil, inhibiting hormoon, groeifactor, gastrine, secretine, neuropeptide Y, osteocyt, botcel, zwangerschapsdiabetes, insulineresistentie, placenta, glucosetolerantietest, OGTT, nuchter.",
+    titel: "Hormonen en regelkringen", soort: "Lab", schooltype: "beide", bouw: "bovenbouw", kwaliteitsstatus: "ontwikkeling",
+    tekst: "Zoek de hormoonklieren en stuur je bloedsuiker bij. Wat gebeurt er als er iets misgaat?", zoektekst: "Hormoon, hormoonklier, doelwitorgaan, receptor, homeostase, negatieve en positieve terugkoppeling, norm, effector, hypothalamus, hypofyse, TRH, TSH, schildklier, struma, cortisol, adrenaline, insuline, glucagon, diabetes type 1 en 2, hypo, calcium, PTH, calcitonine, osteoporose, epo, ADH, oxytocine, leptine, steroïdhormoon, second messenger, G-eiwit, cAMP, cyclus, FSH, LH, oestradiol, oestrogeen, progesteron, LH-piek, eisprong, geel lichaam, combinatiepil, inhibiting hormoon, groeifactor, gastrine, secretine, neuropeptide Y, osteocyt, botcel, zwangerschapsdiabetes, insulineresistentie, placenta, glucosetolerantietest, OGTT, nuchter, suikerziekte, bloedsuiker, bijnieren, eilandjes van Langerhans, eierstokken, teelballen, testosteron, groeihormoon, exocrien, endocrien, hormoonconcentratie.",
     plaatje: "img/hormonen.jpg",
     bestand: "biologie/hormonen/index.html"
   },
@@ -3661,15 +3661,15 @@ window.ONDERDELEN = [
   },
   {
     vak: "biologie", onderwerp: "regeling",
-    titel: "Zenuwstelsel en reflexen", soort: "Lab", schooltype: "vwo", bouw: "bovenbouw", kwaliteitsstatus: "ontwikkeling",
-    tekst: "Tik op een knie en knip een zenuw door. Wat valt uit, en wat doen je hersenen?", zoektekst: "Zenuwstelsel, hersenen, ruggenmerg, centraal, perifeer, grijze stof, witte stof, hersenschors, motorische schors, sensorische schors, Broca, Wernicke, thalamus, hypothalamus, hersenbalk, kleine hersenen, hersenstam, verlengde merg, bloed-hersenbarrière, astrocyt, reflex, reflexboog, kniepeesreflex, terugtrekreflex, schakelcel, spierspoeltje, peeslichaampje, animaal, autonoom, parasympatisch, orthosympatisch, zwervende zenuw, grensstreng, pupilreflex, drukreceptor, beroerte, dwarslaesie, Parkinson, reactietijd, beloningscentrum, dopamine, motivatie.",
+    titel: "Zenuwstelsel en reflexen", soort: "Lab", schooltype: "beide", bouw: "bovenbouw", kwaliteitsstatus: "ontwikkeling",
+    tekst: "Tik op een knie en knip een zenuw door. Wat valt uit, en wat doen je hersenen?", zoektekst: "Zenuwstelsel, hersenen, ruggenmerg, centraal, perifeer, grijze stof, witte stof, hersenschors, motorische schors, sensorische schors, Broca, Wernicke, thalamus, hypothalamus, hersenbalk, kleine hersenen, hersenstam, verlengde merg, bloed-hersenbarrière, astrocyt, reflex, reflexboog, kniepeesreflex, terugtrekreflex, schakelcel, spierspoeltje, peeslichaampje, animaal, autonoom, parasympatisch, orthosympatisch, zwervende zenuw, grensstreng, pupilreflex, drukreceptor, beroerte, dwarslaesie, Parkinson, reactietijd, beloningscentrum, dopamine, motivatie, impuls, gevoelszenuwcel, bewegingszenuwcel, grote hersenen, hersencentra, zenuw, hernia.",
     plaatje: "img/zenuwstelsel.jpg",
     bestand: "biologie/zenuwstelsel/index.html"
   },
   {
     vak: "biologie", onderwerp: "regeling",
-    titel: "Zintuigen", soort: "Lab", schooltype: "vwo", bouw: "bovenbouw", kwaliteitsstatus: "ontwikkeling",
-    tekst: "Volg licht, geluid en beweging tot in de zintuigcel. Wat zie of hoor je niet als iets kapot is?", zoektekst: "Zintuigen, zintuigcel, receptor, adequate prikkel, drempelwaarde, adaptatie, gewenning, oog, hoornvlies, iris, pupil, lens, accommoderen, netvlies, gele vlek, blinde vlek, staafje, kegeltje, rodopsine, kleurenblind, receptief veld, ganglioncel, optisch chiasma, gezichtsveld, stereoscopisch, diepte, oor, trommelvlies, hamer, aambeeld, stijgbeugel, slakkenhuis, haarcel, orgaan van Corti, basilair membraan, gehoorschade, decibel, evenwicht, halfcirkelvormige kanalen, macula, wagenziek, geur, smaak, tast, horizontale cel, amacriene cel, bipolaire cel, ganglioncel, contrast, laterale remming.",
+    titel: "Zintuigen", soort: "Lab", schooltype: "beide", bouw: "bovenbouw", kwaliteitsstatus: "ontwikkeling",
+    tekst: "Volg licht, geluid en aanraking tot in de zintuigcel. Wat doet je huid bij kou of zon?", zoektekst: "Zintuigen, zintuigcel, receptor, adequate prikkel, drempelwaarde, adaptatie, gewenning, oog, hoornvlies, iris, pupil, lens, accommoderen, netvlies, gele vlek, blinde vlek, staafje, kegeltje, rodopsine, kleurenblind, receptief veld, ganglioncel, optisch chiasma, gezichtsveld, stereoscopisch, diepte, oor, trommelvlies, hamer, aambeeld, stijgbeugel, slakkenhuis, haarcel, orgaan van Corti, basilair membraan, gehoorschade, decibel, evenwicht, halfcirkelvormige kanalen, macula, wagenziek, geur, smaak, tast, horizontale cel, amacriene cel, bipolaire cel, ganglioncel, contrast, laterale remming, huid, opperhuid, lederhuid, hoornlaag, kiemlaag, pigment, zweetklier, talgklier, haarspiertje, kippenvel, traanklier, wenkbrauw, pupilreflex, prikkel, bril, zonnebrand.",
     plaatje: "img/zintuigen.jpg",
     bestand: "biologie/zintuigen/index.html"
   },

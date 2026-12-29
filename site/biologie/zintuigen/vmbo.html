@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="nl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Zintuigen en huid – vmbo | Oefenlab</title>
+<link rel="canonical" href="https://jtreinders.nl/biologie/zintuigen/vmbo.html">
+<meta name="description" content="Laat de huid zweten, schijn in een oog en volg geluid door het oor. Ontdek hoe zintuigen prikkels omzetten in impulsen. Met oefenvragen (vmbo).">
+<link rel="stylesheet" href="../../gedeeld/oefenlab.css">
+<link rel="stylesheet" href="../../gedeeld/lab.css">
+<link rel="stylesheet" href="../labschil.css">
+<link rel="icon" href="data:,">
+<script src="../../gedeeld/onderwijsvisie.js" defer></script>
+<script src="../../gedeeld/vraag-in-beeld.js"></script>
+<script src="../../gedeeld/niveau.js"></script>
+</head>
+<body data-vak="biologie">
+<div class="wrap">
+  <header class="top">
+    <div style="min-width:0"><h1 class="logo">Zintuigen en huid</h1><oefenlab-visie></oefenlab-visie></div>
+    <span class="score" id="score" aria-live="polite" hidden></span>
+    <div class="nivwrap"><span>niveau</span><div class="seg" role="group" aria-label="Niveau"><button type="button" aria-pressed="true">vmbo</button><a class="nivlink" href="index.html?niveau=havo">havo</a><a class="nivlink" href="index.html?niveau=vwo">vwo</a></div></div>
+    <nav class="tabs" role="tablist" aria-label="Werkvorm">
+      <button type="button" role="tab" data-tab="vrij" aria-selected="true">Vrij proberen</button>
+      <button type="button" role="tab" data-tab="uitleg" aria-selected="false">Uitleg</button>
+      <button type="button" role="tab" data-tab="oefen" aria-selected="false">Oefenen</button>
+    </nav>
+    <a class="leren-link" href="../../leren/index.html?lab=zintuigen-vmbo">Zo leer je dit</a>
+  </header>
+  <div class="layout">
+    <main class="left" id="left"></main>
+    <aside class="viewer-card beeld-klein" aria-label="Het beeld">
+      <div class="stage" id="stage"><canvas id="cv" role="img" aria-label="Beeld bij zintuigen en huid"></canvas></div>
+      <div class="vbar"><span class="grow"></span><button type="button" class="chipbtn" id="opnieuw">↺ Opnieuw</button><button type="button" class="chipbtn pauzeknop" id="pauze" aria-pressed="false">⏸ Pauzeren</button></div>
+      <div class="legend" id="legenda"></div>
+      <div class="caption" id="caption" aria-live="polite"></div>
+    </aside>
+  </div>
+  <details class="card docent uitklap">
+    <summary>Voor de docent: leerdoelen, model en bronnen</summary>
+    <p><b>Leerdoelen (vmbo).</b> Prikkel, zintuig, impuls en hersenen; adequate prikkel, drempelwaarde, gewenning en motivatie; bouw en taken van de huid, met temperatuurregeling en pigment; bouw en werking van het oog, met pupilreflex en accommoderen; bouw en werking van het oor en het evenwichtsorgaan; neus en tong.</p>
+    <p><b>Basis en kader.</b> Voor basisberoeps zijn drempelwaarde, adequate prikkel, gewenning, de spieren in de iris, accommoderen, staafjes en kegeltjes en de buis van Eustachius extra. De rest hoort bij alle leerwegen.</p>
+    <p><b>Andere niveaus.</b> Havo en vwo staan op een <a href="index.html?niveau=havo">eigen pagina</a>, met onder andere haarcellen, het netvlies en de gezichtsbanen.</p>
+    <p><b>Vereenvoudigd.</b> De huid is niet op schaal: de opperhuid is in het echt veel dunner. Het verschil tussen wijde en nauwe bloedvaten is overdreven. De drempel en de sterkte van een geur zijn getallen zonder eenheid. De grootte van de pupil loopt in het model van 2 tot 7 mm. De schaal voor uv-straling bij de celkernen is geen meetwaarde.</p>
+    <p><b>Let op.</b> De blinde vlek en het onderdeel over gehoorschade zijn geen medische test. Praat over huidskleur als verschil in de hoeveelheid pigment. Iedereen kan verbranden.</p>
+    <p><b>Oefenen.</b> Een ronde telt zes vragen; vijf foutloos is beheerst. Er wordt niets verstuurd.</p>
+    <h3>Beelden</h3><ul id="beeldbronnen"></ul>
+  </details>
+</div>
+
+
+
+<script>Niveau.paginas([{id: 'vmbo', naam: 'vmbo'}, {id: 'havo', naam: 'havo', pagina: 'index.html?niveau=havo'}, {id: 'vwo', naam: 'vwo', pagina: 'index.html?niveau=vwo'}], 'vmbo');</script>
+<script src="../../terug.js" defer></script>
+<script type="module" src="vmbo-lab.js"></script>
+</body>
+</html>
