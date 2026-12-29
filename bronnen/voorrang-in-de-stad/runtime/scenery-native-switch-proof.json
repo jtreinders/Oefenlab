@@ -1,0 +1,352 @@
+{
+  "active-390": {
+    "initial": {
+      "slug": "groningen",
+      "map": "",
+      "status": "actief",
+      "release": "1111111111111111111111111111111111111111111111111111111111111111",
+      "gebouwen": 32,
+      "n": 14616,
+      "phase": "laden",
+      "compat": "scenery-v1",
+      "markerPin": "groningen"
+    },
+    "afterRide": 25.35968629190984,
+    "amsterdam": {
+      "slug": "amsterdam",
+      "map": "amsterdam/",
+      "status": "actief",
+      "release": "2222222222222222222222222222222222222222222222222222222222222222",
+      "gebouwen": 37,
+      "n": 27695,
+      "phase": "laden",
+      "compat": "scenery-v1",
+      "markerPin": "amsterdam"
+    },
+    "utrecht": {
+      "slug": "utrecht",
+      "map": "utrecht/",
+      "status": "actief",
+      "release": "3333333333333333333333333333333333333333333333333333333333333333",
+      "gebouwen": 35,
+      "n": 17871,
+      "phase": "laden",
+      "compat": "scenery-v1",
+      "markerPin": "utrecht"
+    },
+    "return": {
+      "slug": "groningen",
+      "map": "",
+      "status": "actief",
+      "release": "1111111111111111111111111111111111111111111111111111111111111111",
+      "gebouwen": 32,
+      "n": 14616,
+      "phase": "laden",
+      "compat": "scenery-v1",
+      "markerPin": "groningen"
+    },
+    "marker_requests": {
+      "groningen": 1,
+      "amsterdam": 1,
+      "utrecht": 1
+    },
+    "amsterdam_members": {
+      "4_6": "8a3c8a6d7ddf16555cdb84b1f8f3588f9e984da9e3bbf2ea35d36105665d58ee",
+      "4_7": "bd25a61dffb2567f3aaccfa8c1cbb06bc2f82545cf14a52184b74589c1356f0b",
+      "5_6": "42220d9228e0e7225e27df7035bbe2234e6f1a3c6ec40b7f0c99e41ae8df0d55",
+      "5_7": "292afd3edf34c3677497f7cebe7d23694ba65a5279679aacbd497fa8085a6ac2"
+    },
+    "utrecht_members": {
+      "2_4": "76e813b1b8a9b6b3bfbd62f5b98b9836405596fbb86ee22d07f4711d7e9c1b2e",
+      "2_5": "f7bd2d90650c654c56dded7dee292d387c55852bf13e52ce88b179a3a5ef9f2a",
+      "3_4": "42c1aaafce561a7f5235da0d9bee0fe72eca1eab18ebcc649d58306c161b8eeb",
+      "3_5": "cba4e95a9445335e586cd9f9b3a3138e2704c93a5280603fda3a8d598b8f535b"
+    },
+    "lod": {
+      "groups": 7,
+      "materials": 1,
+      "textures": 1,
+      "freed": true,
+      "md": 1,
+      "td": 1,
+      "blob": true,
+      "vehiclePosUnchanged": true
+    },
+    "rapid_switch": {
+      "slug": "groningen",
+      "map": "",
+      "status": "actief",
+      "release": "1111111111111111111111111111111111111111111111111111111111111111",
+      "gebouwen": 32,
+      "n": 14616,
+      "phase": "laden",
+      "compat": "scenery-v1",
+      "markerPin": "groningen"
+    },
+    "errors": [],
+    "missing": []
+  },
+  "active-1280": {
+    "initial": {
+      "slug": "groningen",
+      "map": "",
+      "status": "actief",
+      "release": "1111111111111111111111111111111111111111111111111111111111111111",
+      "gebouwen": 32,
+      "n": 14616,
+      "phase": "laden",
+      "compat": "scenery-v1",
+      "markerPin": "groningen"
+    },
+    "afterRide": 25.35968629190984,
+    "amsterdam": {
+      "slug": "amsterdam",
+      "map": "amsterdam/",
+      "status": "actief",
+      "release": "2222222222222222222222222222222222222222222222222222222222222222",
+      "gebouwen": 37,
+      "n": 27695,
+      "phase": "laden",
+      "compat": "scenery-v1",
+      "markerPin": "amsterdam"
+    },
+    "utrecht": {
+      "slug": "utrecht",
+      "map": "utrecht/",
+      "status": "actief",
+      "release": "3333333333333333333333333333333333333333333333333333333333333333",
+      "gebouwen": 35,
+      "n": 17871,
+      "phase": "laden",
+      "compat": "scenery-v1",
+      "markerPin": "utrecht"
+    },
+    "return": {
+      "slug": "groningen",
+      "map": "",
+      "status": "actief",
+      "release": "1111111111111111111111111111111111111111111111111111111111111111",
+      "gebouwen": 32,
+      "n": 14616,
+      "phase": "laden",
+      "compat": "scenery-v1",
+      "markerPin": "groningen"
+    },
+    "marker_requests": {
+      "groningen": 1,
+      "amsterdam": 1,
+      "utrecht": 1
+    },
+    "amsterdam_members": {
+      "4_6": "8a3c8a6d7ddf16555cdb84b1f8f3588f9e984da9e3bbf2ea35d36105665d58ee",
+      "4_7": "bd25a61dffb2567f3aaccfa8c1cbb06bc2f82545cf14a52184b74589c1356f0b",
+      "5_6": "42220d9228e0e7225e27df7035bbe2234e6f1a3c6ec40b7f0c99e41ae8df0d55",
+      "5_7": "292afd3edf34c3677497f7cebe7d23694ba65a5279679aacbd497fa8085a6ac2"
+    },
+    "utrecht_members": {
+      "2_4": "76e813b1b8a9b6b3bfbd62f5b98b9836405596fbb86ee22d07f4711d7e9c1b2e",
+      "2_5": "f7bd2d90650c654c56dded7dee292d387c55852bf13e52ce88b179a3a5ef9f2a",
+      "3_4": "42c1aaafce561a7f5235da0d9bee0fe72eca1eab18ebcc649d58306c161b8eeb",
+      "3_5": "cba4e95a9445335e586cd9f9b3a3138e2704c93a5280603fda3a8d598b8f535b"
+    },
+    "lod": {
+      "groups": 7,
+      "materials": 1,
+      "textures": 1,
+      "freed": true,
+      "md": 1,
+      "td": 1,
+      "blob": true,
+      "vehiclePosUnchanged": true
+    },
+    "rapid_switch": {
+      "slug": "groningen",
+      "map": "",
+      "status": "actief",
+      "release": "1111111111111111111111111111111111111111111111111111111111111111",
+      "gebouwen": 32,
+      "n": 14616,
+      "phase": "laden",
+      "compat": "scenery-v1",
+      "markerPin": "groningen"
+    },
+    "errors": [],
+    "missing": []
+  },
+  "marker-404": {
+    "status": {
+      "slug": "groningen",
+      "map": "",
+      "status": "basis",
+      "release": null,
+      "gebouwen": 25,
+      "n": 14616,
+      "phase": "laden",
+      "compat": "scenery-v1",
+      "markerPin": "groningen"
+    },
+    "asset_calls": [
+      "scenery/groningen/actief.json"
+    ],
+    "members": null,
+    "errors": [],
+    "missing": []
+  },
+  "base-mismatch": {
+    "status": {
+      "slug": "groningen",
+      "map": "",
+      "status": "basis",
+      "release": null,
+      "gebouwen": 25,
+      "n": 14616,
+      "phase": "laden",
+      "compat": "scenery-v1",
+      "markerPin": "groningen"
+    },
+    "asset_calls": [
+      "scenery/groningen/actief.json"
+    ],
+    "members": null,
+    "errors": [],
+    "missing": []
+  },
+  "atlas-404": {
+    "status": {
+      "slug": "groningen",
+      "map": "",
+      "status": "basis",
+      "release": null,
+      "gebouwen": 25,
+      "n": 14616,
+      "phase": "laden",
+      "compat": "scenery-v1",
+      "markerPin": "groningen"
+    },
+    "asset_calls": [
+      "scenery/groningen/actief.json",
+      "scenery/groningen/releases/1111111111111111111111111111111111111111111111111111111111111111/gebouwen.bin",
+      "scenery/groningen/releases/1111111111111111111111111111111111111111111111111111111111111111/gebouwen/magnusstraat-dakatlas.webp"
+    ],
+    "members": null,
+    "errors": [],
+    "missing": []
+  },
+  "atlas-sha": {
+    "status": {
+      "slug": "groningen",
+      "map": "",
+      "status": "basis",
+      "release": null,
+      "gebouwen": 25,
+      "n": 14616,
+      "phase": "laden",
+      "compat": "scenery-v1",
+      "markerPin": "groningen"
+    },
+    "asset_calls": [
+      "scenery/groningen/actief.json",
+      "scenery/groningen/releases/1111111111111111111111111111111111111111111111111111111111111111/gebouwen.bin",
+      "scenery/groningen/releases/1111111111111111111111111111111111111111111111111111111111111111/gebouwen/magnusstraat-dakatlas.webp"
+    ],
+    "members": null,
+    "errors": [],
+    "missing": []
+  },
+  "pack-404": {
+    "status": {
+      "slug": "amsterdam",
+      "map": "amsterdam/",
+      "status": "basis",
+      "release": null,
+      "gebouwen": 37,
+      "n": 27695,
+      "phase": "laden",
+      "compat": "scenery-v1",
+      "markerPin": "amsterdam"
+    },
+    "asset_calls": [
+      "scenery/groningen/actief.json",
+      "scenery/groningen/releases/1111111111111111111111111111111111111111111111111111111111111111/gebouwen.bin",
+      "scenery/groningen/releases/1111111111111111111111111111111111111111111111111111111111111111/gebouwen/magnusstraat-dakatlas.webp",
+      "scenery/amsterdam/actief.json",
+      "scenery/amsterdam/releases/2222222222222222222222222222222222222222222222222222222222222222/kaart/2_3.bin"
+    ],
+    "members": {
+      "4_6": "8a3c8a6d7ddf16555cdb84b1f8f3588f9e984da9e3bbf2ea35d36105665d58ee",
+      "4_7": "bd25a61dffb2567f3aaccfa8c1cbb06bc2f82545cf14a52184b74589c1356f0b",
+      "5_6": "42220d9228e0e7225e27df7035bbe2234e6f1a3c6ec40b7f0c99e41ae8df0d55",
+      "5_7": "02b9af4969b85a5b525f9bc7d4f1febc7ac6e766b3d982b40a5971e8a95a3594"
+    },
+    "errors": [],
+    "missing": []
+  },
+  "old-client": {
+    "status": {
+      "slug": "groningen",
+      "map": "",
+      "status": "legacy",
+      "release": null,
+      "gebouwen": 25,
+      "n": 14616,
+      "phase": "laden",
+      "compat": null,
+      "markerPin": null
+    },
+    "asset_calls": [],
+    "members": null,
+    "errors": [],
+    "missing": []
+  },
+  "mixed-old-beeld": {
+    "status": {
+      "slug": "groningen",
+      "map": "",
+      "status": "legacy",
+      "release": null,
+      "gebouwen": 25,
+      "n": 14616,
+      "phase": "laden",
+      "compat": null,
+      "markerPin": null
+    },
+    "asset_calls": [],
+    "members": null,
+    "errors": [],
+    "missing": []
+  },
+  "mixed-old-gebouwen": {
+    "status": {
+      "slug": "groningen",
+      "map": "",
+      "status": "legacy",
+      "release": null,
+      "gebouwen": 25,
+      "n": 14616,
+      "phase": "laden",
+      "compat": null,
+      "markerPin": null
+    },
+    "asset_calls": [],
+    "members": null,
+    "errors": [],
+    "missing": []
+  },
+  "old-app-new-renderer": {
+    "status": {
+      "slug": "groningen",
+      "map": "",
+      "status": "legacy",
+      "release": null,
+      "gebouwen": 25,
+      "n": 14616,
+      "phase": "laden",
+      "compat": "scenery-v1",
+      "markerPin": null
+    },
+    "asset_calls": [],
+    "members": null,
+    "errors": [],
+    "missing": []
+  }
+}

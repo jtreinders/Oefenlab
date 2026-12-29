@@ -1,4 +1,6 @@
 import { Terrein } from './terrein.js';
+import { SceneryPins, SCENERY_COMPAT } from './scenery.js';
+const sceneryPins=new SceneryPins();
 import { KAARTEN, UITGELICHT, PILOTS, haalPilots } from './kaartcatalogus.js';
 import { Vlucht } from './vlucht.js';
 import { Beeld, THREE } from './beeld.js';
@@ -280,9 +282,28 @@ function stap(dt) {
   beeld.ogen = S.cam === 1; beeld.werk(w, loopt ? dt : 0); live?.borden(beeld, w, THREE); camera(dt); beeld.teken(licht); return vol; }
 function lus(nu) { requestAnimationFrame(lus); if (window.__stil || !w || S.fase === 'plan') return; const dt = Math.min(.05, (nu - vorig) / 1000 || 0); traagT += Math.min(200, nu - vorig); beelden++; vorig = nu; stap(dt); if (beelden === 90) { if ((S.fase === 'rit' || S.fase === 'kijk' && (vlucht||terrein)) && traagT / 90 > 30 && beeld.dpr > .9) { beeld.dpr = Math.max(.85, beeld.dpr * .8); beeld.r.setPixelRatio(beeld.dpr); beeld.maat(); } beelden = 0; traagT = 0; } } // zwakke laptop: minder pixels
 function mis(t) { toon('laden', true); $('laadt').textContent = t; }
-const haalJson = async (u, keer = 0) => { let r = null; try { r = await fetch(u, keer ? { cache: 'reload' } : {}); } catch (e) { if (keer > 1) throw e; } if (r && r.status >= 400 && r.status < 500 && r.status !== 429) throw Error(r.status); if (!r?.ok || /html/.test(r.headers.get('content-type') || '')) { if (keer > 2) throw Error('druk'); mis('De server is even druk. We proberen het zo opnieuw…'); await new Promise(k => setTimeout(k, 3000 + keer * 3000)); return haalJson(u, keer + 1); } return new Response(r.body.pipeThrough(new DecompressionStream('gzip'))).json(); }; // ingepakte kaartgegevens
+const haalResponse = async (u, keer = 0) => { let r = null; try { r = await fetch(u, keer ? { cache: 'reload' } : {}); } catch (e) { if (keer > 1) throw e; } if (r && r.status >= 400 && r.status < 500 && r.status !== 429) throw Error(r.status); if (!r?.ok || /html/.test(r.headers.get('content-type') || '')) { if (keer > 2) throw Error('druk'); mis('De server is even druk. We proberen het zo opnieuw…'); await new Promise(k => setTimeout(k, 3000 + keer * 3000)); return haalResponse(u, keer + 1); } return r; }; // ingepakte kaartgegevens
+const haalJson = async u => new Response((await haalResponse(u)).body.pipeThrough(new DecompressionStream('gzip'))).json();
+const haalBytes=async u=>(await haalResponse(u)).arrayBuffer();
+const jsonBytes=async b=>new Response(new Blob([b]).stream().pipeThrough(new DecompressionStream('gzip'))).json();
+let kaartLaadGeneratie=0;
 async function laadStad() { // elke stad is een eigen pakket: alleen de gekozen stad wordt opgehaald
-  const st = STEDEN[S.stad], id = S.stad; let d; try { d = await haalJson(st.map + 'net.bin'); } catch (e) { console.error(e); mis(e.message === 'druk' ? 'De server is nu te druk. Wacht een minuut en ververs dan de pagina.' : 'De kaart kon niet worden geladen. Ververs de pagina of controleer je verbinding.'); return false; } if (id !== S.stad) return false; try { d.wegdek = await haalJson(st.map + 'wegdek.bin'); } catch { d.wegdek = null; } try { d.gebouwen = await haalJson(st.map + 'gebouwen.bin'); } catch { d.gebouwen = []; } if (id !== S.stad) return false;
+  const st=STEDEN[S.stad], id=S.stad, mijn=++kaartLaadGeneratie;
+  const geldig=()=>mijn===kaartLaadGeneratie&&id===S.stad;
+  const pin=Beeld.sceneryCompat===SCENERY_COMPAT?await sceneryPins.open(id,async()=>{
+    const [net,wegdek]=await Promise.all([haalBytes(st.map+'net.bin'),haalBytes(st.map+'wegdek.bin').catch(()=>null)]);
+    return {net,wegdek};
+  }):null; // mixed cached renderer generation: complete legacy basis
+  if(!geldig())return false;
+  let d;
+  try { d=pin?.basis?.net ? await jsonBytes(pin.basis.net) : await haalJson(st.map+'net.bin'); }
+  catch(e) { if(geldig()){console.error(e);mis(e.message==='druk'?'De server is nu te druk. Wacht een minuut en ververs dan de pagina.':'De kaart kon niet worden geladen. Ververs de pagina of controleer je verbinding.');}return false; }
+  if(!geldig())return false;
+  try { d.wegdek=pin?.basis?.wegdek ? await jsonBytes(pin.basis.wegdek) : await haalJson(st.map+'wegdek.bin'); }catch{d.wegdek=null;}
+  if(!geldig())return false;
+  try {d.gebouwen=pin?.status==='actief'&&pin.gebouwen?pin.gebouwen:await haalJson(st.map+'gebouwen.bin');}catch{d.gebouwen=[];}
+  if(!geldig())return false;
+  d.scenery=pin;
   D = d; const r = b => (st.eerst.indexOf(b[0]) + 100) % 100; D.buurt.sort((a, b) => r(a) - r(b)); net = new Net(D); RONDES = st.rondes; $('titel').textContent = `Voorrang in ${st.naam}`; $('bronstad').textContent = st.bron; for (const i of ['kaart', 'plan']) $(i).setAttribute('aria-label', $(i).getAttribute('aria-label').replace(/Kaart van \S+?(?=[ .])/, `Kaart van ${st.naam}`));
   const vak = new Set(D.blok), [vx, vy] = D.x0 || [-2000, -2000]; dek = (x, y) => vak.has(Math.floor((x - vx) / 500) + '_' + Math.floor((y - vy) / 500)); net.dek = dek; // waar is er kaart?
   weg = net; vaar = null; leegPlan();
@@ -293,7 +314,7 @@ async function zetNet(soort) {
   if (soort !== 'sloep') { net = weg; RONDES = STEDEN[S.stad].rondes; } else { const st = STEDEN[S.stad]; if (!vaar) { try { const d = await haalJson(st.map + 'water.bin'), V = d.veld, bin = Uint8Array.from(atob(V.gz), c => c.charCodeAt(0)), F = new Uint8Array(await new Response(new Blob([bin]).stream().pipeThrough(new DecompressionStream('gzip'))).arrayBuffer()); if (st !== STEDEN[S.stad]) return false; const n = new Net(d); n.zetVeld(F, V); n.dek = dek; vaar = n; } catch (e) { console.error(e); $('intro').textContent = $('stand').textContent = 'Het vaarwater kon niet worden geladen. Probeer het opnieuw.'; return false; } } net = vaar; RONDES = st.vaart; }
   if (S.ronde >= RONDES.length) S.ronde = 0; leegPlan(); return true; }
 async function naarSoort(soort) { if(STEDEN[S.stad].pilot&&!STEDEN[S.stad].soorten.includes(soort))return; if (soort === S.soort) return; if ((soort === 'sloep') !== boot()) { if (!await zetNet(soort)) return; S.ronde = 0; } S.soort = soort; kies(); scherm(); }
-async function naarStad(id) { if (!STEDEN[id]) return; const l = !!live && !STEDEN[id].pilot; if(live) {live.stop();live=null;} if(STEDEN[id].pilot)S.soort='fiets'; S.stad = id; S.ronde = 0; S.fase = 'laden'; w = null; scherm(); mis(`${STEDEN[id].naam} wordt opgebouwd…`); if (await laadStad()) { if (boot() && !await zetNet('sloep')) S.soort = 'fiets'; if (l) zetLive(true); kies(); scherm(); } }
+async function naarStad(id) { if (!STEDEN[id]) return; const l = !!live && !STEDEN[id].pilot; if(live) {live.stop();live=null;} if(STEDEN[id].pilot)S.soort='fiets'; S.stad = id; S.ronde = 0; S.fase = 'laden'; w = null; scherm(); mis(`${STEDEN[id].naam} wordt opgebouwd…`); if (await laadStad()) { const mijn=kaartLaadGeneratie;if(id!==S.stad)return;if (boot() && !await zetNet('sloep')) S.soort = 'fiets'; if(mijn!==kaartLaadGeneratie||id!==S.stad)return;if (l) zetLive(true); kies(); scherm(); } }
 async function begin(d = {}) {
   if (typeof DecompressionStream === 'undefined') return mis('Deze browser is te oud voor de stadskaart. Werk je browser bij en probeer het opnieuw.');
   if (STEDEN.proef) { S.stad = 'proef'; S.soort = 'auto'; S.ronde = 1; } else if (STEDEN[d.stad]) S.stad = d.stad; if (!await laadStad()) return;
