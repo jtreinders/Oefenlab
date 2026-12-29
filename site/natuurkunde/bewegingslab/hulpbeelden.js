@@ -34,3 +34,16 @@ film('be-prop', 'Een blad papier dwarrelt en is later beneden dan een baksteen. 
   ['De baksteen is al beneden. Het blad vangt veel lucht en dwarrelt nog.', { a: ['steen', 100, 188, {}], b: ['blad', 240, 100, {}], ...rij(3, i => ['p' + i, P(220 + i * 20, 150, 0, -30)]) }],
   ['Maak van het blad een prop. Hij weegt nog precies evenveel. Laat weer los.', { a: ['steen', 100, 40, {}], b: ['blad', 260, 40, { prop: 1 }] }],
   ['Nu is de prop bijna tegelijk beneden. Het lag dus aan de lucht, niet aan het gewicht.', { a: ['steen', 100, 188, {}], b: ['blad', 260, 176, { prop: 1 }] }], S);
+/* havo/vwo: heen en terug over een rechte weg. 1 m = 2 px, de start ligt bij x = 40. */
+const straat = { w: L(20, 110, 320, 0), s0: L(40, 104, 0, 12), n0: T(40, 134, 'start', { m: 15 }), bus: ['blok', 300, 95, { b: 16, h: 30, k: VAK, t: '' }], nb: T(300, 134, 'bus', { m: 15 }) };
+film('be-heenterug', 'Je loopt 130 meter naar de brievenbus en 50 meter terug. De afgelegde weg is 180 meter, de verplaatsing 80 meter.', 200, straat,
+  ['Je staat bij de start. De brievenbus is 130 m verderop.', { p: ['persoon', 40, 108, {}] }],
+  ['Je loopt naar de bus: 130 m.', { p: ['persoon', 284, 108, { loop: 1 }], h: P(40, 156, 250, 0, { k: VAK }), th: T(165, 150, '130 m', { m: 16 }) }],
+  ['Je loopt 50 m terug. Samen heb je 130 + 50 = 180 m gelopen.', { p: ['persoon', 200, 108, { loop: 1 }], h: P(40, 156, 250, 0, { k: VAK }), th: T(165, 150, '130 m', { m: 16 }), t: P(290, 172, -96, 0, { k: VAK }), tt: T(242, 192, '50 m', { m: 16 }) }],
+  ['Van de start tot waar je nu bent is maar 130 − 50 = 80 m. Dat is de verplaatsing.', { p: ['persoon', 200, 108, {}], v: P(40, 164, 152, 0, { k: BLAUW }), tv: T(116, 156, '80 m', { m: 16 }) }], S);
+const strandbal = () => `<circle r="20" fill="${WIT}" ${RAND}/><path d="M0 -20Q16 0 0 20Q-16 0 0 -20z" fill="${VAK}" ${RAND}/>`;
+const pijlen = (y, lucht) => ({ b: ['strandbal', 120, y, {}], z: P(120, y + 22, 0, 48, { k: VAK }), ...(lucht ? { l: P(120, y - 22, 0, -lucht, { k: BLAUW }) } : {}) });
+film('be-lucht', 'Een vallende strandbal met twee pijlen. De zwaartekracht blijft gelijk, de luchtweerstand groeit tot hij even groot is.', 230, {},
+  ['Net losgelaten. Alleen de zwaartekracht trekt. Er komt 9,81 m/s per seconde bij.', { ...pijlen(60), a: T(190, 66, 'erbij: veel', { a: 'start', m: 17 }) }],
+  ['De bal valt al flink. De lucht duwt terug. Er komt nog snelheid bij, maar minder.', { ...pijlen(105, 24), a: T(190, 110, 'erbij: minder', { a: 'start', m: 17 }) }],
+  ['Nu zijn de pijlen even lang. Er komt niets meer bij. De bal houdt zijn hoogste snelheid.', { ...pijlen(140, 48), a: T(190, 146, 'erbij: niets', { a: 'start', m: 17 }) }], { soorten: { strandbal } });

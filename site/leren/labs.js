@@ -298,6 +298,8 @@ window.LEREN_LABS = [
 
   { id: 'gravitatielab', titel: 'Gravitatie', vak: 'natuurkunde', bestand: '../natuurkunde/gravitatielab/index.html',
     banken: [{ bank: 'gravitatie', ld: ['fg', 'g', 'paren', 'energie', 'cirkel', 'satelliet', 'ellips'] }] },
+  { id: 'gravitatielab-havo', titel: 'Gravitatie (havo)', vak: 'natuurkunde', bestand: '../natuurkunde/gravitatielab/index.html?niveau=havo',
+    banken: [{ bank: 'gravitatie', ld: ['fg', 'g', 'paren', 'cirkel', 'satelliet'] }] },
   { id: 'natuurwetten-modellen', titel: 'Natuurwetten en modellen', vak: 'natuurkunde', bestand: '../natuurkunde/natuurwetten-modellen/index.html', oefen: 'tab',
     banken: [{ bank: 'natuurwetten-modellen', ld: ['verband', 'vergelijking', 'rechtmaken', 'afgeleide', 'behoud', 'model', 'grenzen'] }] },
   { id: 'impuls-botsingen', titel: 'Impuls en botsingen', vak: 'natuurkunde', bestand: '../natuurkunde/impuls-botsingen/index.html', oefen: 'tab',
@@ -344,6 +346,9 @@ window.LEREN_LABS = [
   { id: 'kracht-en-beweging', titel: 'Kracht, beweging en energie', vak: 'natuurkunde', bestand: '../natuurkunde/kracht-en-beweging/',
     banken: [{ bank: 'kracht-en-beweging', ld: ['voortstuwen', 'fma', 'arbeid', 'energie'] }] },
 
+  { id: 'kracht-en-beweging-havo', titel: 'Kracht, beweging en energie (havo)', vak: 'natuurkunde', bestand: '../natuurkunde/kracht-en-beweging/?niveau=havo',
+    banken: [{ bank: 'krachten-vwo3', ld: ['fma', 'weerstand', 'val', 'paren', 'gewicht'] }] },
+
   { id: 'kracht-en-beweging-vwo3', titel: 'Kracht, beweging en energie (vwo 3)', vak: 'natuurkunde', bestand: '../natuurkunde/kracht-en-beweging/?niveau=vwo3',
     banken: [{ bank: 'krachten-vwo3', ld: ['fma', 'weerstand', 'val', 'paren'] }] },
 
@@ -361,6 +366,9 @@ window.LEREN_LABS = [
 
   { id: 'krachten-samenstellen', titel: 'Krachten samenstellen', vak: 'natuurkunde', bestand: '../natuurkunde/krachten/krachten-samenstellen.html',
     banken: [{ bank: 'krachten', ld: ['resultante'] }] },
+
+  { id: 'krachten-samenstellen-havo', titel: 'Krachten samenstellen (havo)', vak: 'natuurkunde', bestand: '../natuurkunde/krachten/krachten-samenstellen.html?niveau=havo',
+    banken: [{ bank: 'krachten', ld: ['resultante'] }, { bank: 'krachten-vwo3', ld: ['fres', 'gewicht'] }] },
 
   { id: 'krachten-samenstellen-vwo3', titel: 'Krachten samenstellen (vwo 3)', vak: 'natuurkunde', bestand: '../natuurkunde/krachten/krachten-samenstellen.html?niveau=vwo3',
     banken: [{ bank: 'krachten-vwo3', ld: ['fres', 'gewicht'] }] },

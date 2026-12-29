@@ -45,6 +45,7 @@
   <header class="top">
     <div style="min-width:0"><h1 class="logo">Bewegingsdiagrammen <small>snelheid, versnelling en grafieken</small></h1><oefenlab-visie></oefenlab-visie></div>
     <span class="score" id="score" aria-live="polite"></span>
+    <div class="nivwrap"><span>niveau</span><div class="seg" id="niv" role="group" aria-label="Niveau"><button type="button" data-n="vmbo" aria-pressed="true">vmbo</button><button type="button" data-n="hv" aria-pressed="false">havo/vwo</button></div></div>
     <nav class="tabs" role="tablist" aria-label="Werkvorm">
       <button type="button" role="tab" data-tab="vrij" aria-selected="true">Vrij proberen</button>
       <button type="button" role="tab" data-tab="uitleg" aria-selected="false">Uitleg</button>
@@ -80,9 +81,10 @@
   <details class="card docent uitklap">
     <summary>Voor de docent: aansluiting, model en bronnen</summary>
     <p><b>Aansluiting.</b> NaSk1 leerjaar 4 vmbo-GT (TL): bewegingen onderzoeken (stroboscopische foto, video, tabel, (s,t)-diagram, v<sub>gem</sub> = s/t, m/s ↔ km/h), snelheid en versnelling ((v,t)-diagram, eenparig, versnelling a = Δv/t), eenparig versneld (v<sub>e</sub> = v<sub>b</sub> + a·t, s = v<sub>gem</sub>·t, luchtkussenbaan, valbeweging met g = 9,8 m/s², in opdrachten 10 m/s²), eenparig vertraagd (vertraging, v<sub>e</sub> = v<sub>b</sub> − a·t). De stopafstand staat bij Remweg en veiligheid. Op verzoek is ook een (a,t)-diagram toegevoegd.</p>
-    <p><b>Model.</b> Beweging langs een rechte lijn met constante versnelling. Een vertraagde beweging stopt bij v = 0 en blijft daarna stilstaan. Geen luchtweerstand. De voertuigen zijn voor de leesbaarheid vergroot getekend; de afstanden langs de meetlat kloppen met het model. De rode streep onder elke foto is het meetpunt.</p>
+    <p><b>Niveau havo/vwo.</b> Sluit aan bij C1 (kracht en beweging) in de syllabus van havo en vwo: (x,t)- en (v,t)-diagrammen, de raaklijn, de oppervlakte onder de lijn, vrije val en vallen met luchtweerstand. Er komen vier uitlegstappen, vier onderdelen in het leerpad en twee situaties bij Vrij proberen bij. Er geldt g = 9,81 m/s². Meer oefening met raaklijn en oppervlakte staat bij Raaklijn en oppervlakte. <code>?niveau=havo</code> opent het lab op dit niveau.</p>
+    <p><b>Model.</b> Beweging langs een rechte lijn met constante versnelling. Een vertraagde beweging stopt bij v = 0 en blijft daarna stilstaan. Alleen bij <i>Auto remt en rijdt achteruit</i> (havo/vwo) wordt de snelheid daarna negatief. Er is geen luchtweerstand, behalve bij de strandbal (diameter 30 cm, c<sub>w</sub> = 0,47, ρ = 1,2 kg/m³). De voertuigen zijn voor de leesbaarheid vergroot getekend; de afstanden langs de meetlat kloppen met het model. De rode streep onder elke foto is het meetpunt.</p>
     <p><b>Stroboscoop.</b> Bij elke flits wordt het beeld even wit; daarna blijft de positie van dat moment als foto staan, terwijl het voertuig doorrijdt. Met "minder beweging" verschijnen de foto's zonder flits. De tijd tussen de flitsen is in te stellen bij Vrij proberen.</p>
-    <p><b>Leerpad.</b> Tien onderdelen, rondes van 6 opgaven, 5 foutloos = beheerst. Vragen hebben stappen; de hulp past zich aan. Voortgang alleen in deze browser (<code>bewegingslab-voortgang</code>).</p>
+    <p><b>Leerpad.</b> Tien onderdelen (havo/vwo: veertien), rondes van 6 opgaven, 5 foutloos = beheerst. Vragen hebben stappen; de hulp past zich aan. Voortgang alleen in deze browser (<code>bewegingslab-voortgang</code>).</p>
   </details>
   <nav class="row small" aria-label="Andere apps"><a href="../verkeerslab.html">Remweg en veiligheid: reageren en remmen</a> <a href="../raaklijn-en-oppervlakte/index.html">Raaklijn en oppervlakte (havo, vwo)</a> <a href="../videometen/index.html">Videometen: meet in je eigen filmpje</a></nav>
 </div>
@@ -90,8 +92,8 @@
 <!-- over-dit-onderdeel: gemaakt door tools/over_onderdeel.py -->
 <details class="over-onderdeel" style="max-width:68ch;margin:32px auto 16px;padding:0 16px;font-size:15px;line-height:1.5;color:#4a5568">
 <summary style="cursor:pointer;padding:12px 0">Over dit onderdeel</summary>
-<p>Maak een stroboscoopfoto van een scooter, sprinter, fietser of vallende bal. Teken het (s,t)-, (v,t)- en (a,t)-diagram en reken met snelheid, versnelling en vertraging.</p>
-<p>Natuurkunde · Beweging · vmbo</p>
+<p>Maak een stroboscoopfoto van een scooter, sprinter, fietser of vallende bal. Teken het (s,t)-, (v,t)- en (a,t)-diagram en reken met snelheid, versnelling en vertraging. Voor havo en vwo ook met raaklijn, oppervlakte en luchtweerstand.</p>
+<p>Natuurkunde · Beweging · beide</p>
 <p>Wat je hier leert:</p>
 <ul><li>Je kunt uitleggen hoe je een beweging vastlegt met een stroboscopische foto of een video, en de metingen in een tabel zetten.</li><li>Je kunt een (s,t)-diagram tekenen en aflezen en de gemiddelde snelheid berekenen (afstand gedeeld door tijd).</li><li>Je kunt een snelheid omrekenen van m/s naar km/h en andersom.</li><li>Je kunt een eenparige beweging herkennen en ermee rekenen; je kent het (v,t)-diagram ervan.</li><li>Je kunt de versnelling berekenen met a = Δv / t en uitleggen wat de eenheid m/s² betekent.</li><li>Je kunt rekenen aan een eenparig versnelde beweging: de eindsnelheid en de afstand in twee stappen.</li><li>Je kunt uitleggen dat een vallend voorwerp zonder luchtweerstand eenparig versneld beweegt met g = 9,8 m/s², en ermee rekenen.</li><li>Je kunt rekenen aan een eenparig vertraagde beweging: de vertraging, de eindsnelheid en de afstand.</li><li>Je kunt bij een eenparige, versnelde en vertraagde beweging het juiste (s,t)- en (v,t)-diagram kiezen.</li></ul>
 <p>Verwante onderdelen:</p>

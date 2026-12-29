@@ -1,7 +1,11 @@
 /* Animaties onder de hulpknoppen van Hefbomen en katrollen (LABSTIJL.md §7a). De teksten staan in hefbomen-uitleghulp.js, de bouwstenen in hulpbouw.js. */
-import { film, T, P } from './hulpbouw.js';
+import { film, T, P, L } from './hulpbouw.js';
 const plank = { b: ['wip', 180, 130, { l: 280, scheef: 0 }] };
 film('hk-arm', 'Links 300 newton op 0,4 meter. Rechts 150 newton op 0,8 meter. Links en rechts is het moment 120 newtonmeter.', 215, plank,
   ['Links drukt 300 N op 0,4 m van het draaipunt. Reken eerst uit: 300 × 0,4 = 120 N·m.', { a: P(120, 50, 0, 74), ta: T(120, 40, '300 N', { m: 18 }), la: P(180, 156, -58, 0, { k: '#2b6cb0' }), ma: T(140, 178, '0,4 m', { m: 16 }) }],
   ['Rechts moet dus ook 120 N·m zijn. Daar werkt maar 150 N. De arm moet langer.', { a: P(120, 50, 0, 74), ta: T(120, 40, '300 N', { m: 18 }), la: P(180, 156, -58, 0, { k: '#2b6cb0' }), ma: T(140, 178, '0,4 m', { m: 16 }), c: P(300, 87, 0, 37), tc: T(300, 77, '150 N', { m: 18 }), mc: T(240, 178, '?', { m: 20 }) }],
   ['120 : 150 = 0,8 m. Twee keer zo weinig kracht, twee keer zo lange arm.', { a: P(120, 50, 0, 74), ta: T(120, 40, '300 N', { m: 18 }), la: P(180, 156, -58, 0, { k: '#2b6cb0' }), ma: T(140, 178, '0,4 m', { m: 16 }), c: P(300, 87, 0, 37), tc: T(300, 77, '150 N', { m: 18 }), lc: P(180, 156, 118, 0, { k: '#2b6cb0' }), mc: T(240, 178, '0,8 m', { m: 16 }) }]);
+// Een tas aan een bezemsteel: hoe verder van je hand, hoe groter het moment. 100 px = 0,5 m.
+const steel = (x, t) => ({ st: L(60, 90, 270, 0, { d: 6, k: '#a57a4c' }), h: ['bol', 60, 90, { r: 13 }], th: T(60, 66, 'hand', { m: 16 }), to: L(x, 90, 0, 26), z: ['blok', x, 134, { b: 40, h: 36, k: '#f0a37c', rond: 5 }], p: P(x, 156, 0, 40), l: P(60, 206, x - 60, 0, { k: '#2b6cb0' }), t: T(180, 232, t, { m: 18 }) });
+film('hk-steel', 'Een tas hangt aan een bezemsteel. Hangt hij twee keer zo ver van je hand, dan is het moment twee keer zo groot.', 240, {},
+  ['De tas hangt dicht bij je hand. De steel blijft makkelijk recht.', steel(110, 'kleine arm, klein moment')], ['Schuif de tas twee keer zo ver weg. Het moment is twee keer zo groot.', steel(160, 'arm × 2, moment × 2')], ['Nog verder. De tas is niet zwaarder, maar je hand moet veel harder werken.', steel(310, 'arm × 5, moment × 5')]);

@@ -139,7 +139,44 @@ export const HULP = {
 <div data-uh-anim="wa-wand"></div>`
   },
   verbranden: { geen: 'één vermenigvuldiging, op dezelfde manier als bij smeltwarmte' },
+  warmtepomp: {
+    snap: `<p>Een bal rolt vanzelf van een heuvel af. Omhoog gaat hij alleen als jij duwt. Met warmte is het net zo: vanzelf gaat die van warm naar koud. De andere kant op moet een pomp helpen.</p>
+<p>Je kent dat van de koelkast. Die haalt warmte uit het koude vak en geeft die achterop af aan de keuken. Een warmtepomp doet hetzelfde met de buitenlucht en je huis.</p>
+<p class="uh-som">5 kWh uit de lucht + 2 kWh elektrisch = 7 kWh in huis</p>
+<div data-uh-anim="wa-pomp"></div>`,
+    meer: `<p>Hoe kan lucht van 5 °C een kamer van 20 °C verwarmen? In de pomp zit een vloeistof die al bij een heel lage temperatuur verdampt.</p>
+<ul><li>Buiten verdampt de vloeistof. Verdampen kost warmte. Die komt uit de lucht.</li><li>De pomp perst de damp samen. Daardoor wordt de damp heet.</li><li>Binnen condenseert de damp. Daarbij komt de warmte weer vrij.</li></ul>
+<div data-uh-anim="wa-kring"></div>`,
+    voorkennis: [{ stap: 'warm-koud', tekst: 'Warmte gaat van warm naar koud', waarom: 'Daar staat welke kant warmte vanzelf op gaat.' }]
+  },
+  'warmtepomp-cop': {
+    snap: `<p>Vraag je bij elk apparaat af: wat wil ik hebben, en waar betaal ik voor?</p>
+<ul><li>Ik wil hebben: warmte in huis.</li><li>Ik betaal voor: elektrische energie.</li></ul>
+<p>Die twee deel je op elkaar. De warmte uit de lucht laat je weg, want die kost niets.</p>
+<p class="uh-som">7 kWh in huis / 2 kWh elektrisch = 3,5</p>
+<p>Voor elke kWh die je betaalt, krijg je dus 3,5 kWh warmte.</p>
+<div data-uh-anim="wa-cop"></div>`,
+    meer: `<p>Een rendement kan nooit boven de 100 % komen. De COP wel boven de 1. Hoe zit dat?</p>
+<p>Bij een rendement tel je alle energie mee die erin gaat. Bij de COP tel je alleen de elektrische energie. Er ontstaat dus geen energie: de rest komt uit de buitenlucht.</p>
+<p>De COP is niet altijd gelijk. Vriest het buiten, of maak je het water in de radiatoren heel heet, dan moet de pomp harder werken. De COP wordt dan kleiner.</p>`
+  },
+  debiet: {
+    snap: `<p>Zet een maatbeker onder de kraan en tel de seconden. Zit er na 5 seconden 1,5 liter in, dan is het debiet:</p>
+<p class="uh-som">Q = 1,5 / 5 = 0,3 L/s</p>
+<p>In een buis kun je geen beker houden. Kijk dan naar het stuk water dat in 1 seconde langs een streep schuift. Dat is een cilinder: het grondvlak is A en de lengte is v.</p>
+<p>Verzonnen buis: A = 0,002 m² en v = 3 m/s.</p>
+<p class="uh-som">Q = 0,002 · 3 = 0,006 m³/s = 6 L/s</p>
+<div data-uh-anim="wa-debiet"></div>`
+  },
+  'debiet-smal': {
+    snap: `<p>Denk aan een rij auto's op twee banen die samenkomen op één baan. Per minuut moeten er evenveel auto's door. Op die ene baan moeten ze dus sneller rijden, anders ontstaat er een file.</p>
+<p>Water kan geen file maken: je kunt het bijna niet samenpersen. In het smalle stuk gaat het daarom altijd sneller.</p>
+<div data-uh-anim="wa-smal"></div>`,
+    meer: `<p>Je gebruikt dit zelf ook. Houd je duim half over het eind van een tuinslang, dan spuit het water verder. De opening is kleiner, dus het water gaat sneller.</p>
+<p>In je lichaam gebeurt het omgekeerde. De grote slagader splitst zich in miljarden haarvaten. Die hebben samen een veel grotere doorsnede. Het bloed stroomt daar heel langzaam. Zo is er tijd om zuurstof af te geven.</p>`
+  },
   vervolg: [
+    { naar: '../../techniek/warmtepomplab/', tekst: 'Warmtepomp en koelkast', waarom: 'Daar volg je het koudemiddel door de hele kringloop.' },
     { naar: '../warm-huis/index.html', tekst: 'Het warme huis', waarom: 'Isoleer zelf een huis met een budget.' },
     { naar: '../energielab/index.html', tekst: 'Energie en vermogen', waarom: 'Reken verder met joule, watt en kWh.' }
   ]

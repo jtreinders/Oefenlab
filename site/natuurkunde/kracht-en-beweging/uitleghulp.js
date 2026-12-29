@@ -88,6 +88,8 @@ export const HULP = {
   'vrije-val': { snap: `<p>De versnelling wordt kleiner. Gaat het voorwerp dan <b>langzamer</b>? Nee. Er komt elke seconde nog snelheid bij, alleen steeds minder. Bijvoorbeeld:</p><div class="tabelvak"><table><thead><tr><th>tijd</th><th>snelheid</th><th>erbij</th></tr></thead><tbody><tr><td>1 s</td><td>9 m/s</td><td>9 m/s</td></tr><tr><td>2 s</td><td>15 m/s</td><td>6 m/s</td></tr><tr><td>3 s</td><td>18 m/s</td><td>3 m/s</td></tr><tr><td>4 s</td><td>19 m/s</td><td>1 m/s</td></tr></tbody></table></div><p>De getallen zijn verzonnen om het patroon te laten zien.</p>
 <div data-uh-anim="kb-steedsminder"></div>` },
   newton3: { snap: `<p>Zijn de krachten even groot, waarom beweegt er dan iets? Omdat ze op <b>twee verschillende</b> dingen werken.</p><div data-uh-anim="kb-bootjes"></div><p>Kijk dus steeds naar één bootje. Daar werkt maar één van de twee krachten op.</p>` },
+  gewicht: { snap: `<p>Word je in een lift echt zwaarder? Nee, je <b>massa</b> blijft gelijk. De vloer moet alleen harder duwen om jou mee omhoog te krijgen.</p><div data-uh-anim="kb-lift"></div><p>Teken altijd eerst de twee krachten. Kijk dan welke kant de versnelling op wijst: die kracht is de <b>grootste</b>.</p>`,
+    voorkennis: [{ naar: '../krachten/krachten-samenstellen.html', tekst: 'Krachten samenstellen', waarom: 'Daar bepaal je de nettokracht van twee krachten.' }] },
   vervolg: [
     { naar: '../verkeerslab.html', tekst: 'Remweg en veiligheid', waarom: 'Daar gebruik je kracht en energie bij remmen en botsen.' },
     { naar: '../energielab/index.html', tekst: 'Energie en vermogen', waarom: 'Daar reken je met energie en vermogen van apparaten.' },

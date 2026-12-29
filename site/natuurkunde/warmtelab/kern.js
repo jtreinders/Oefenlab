@@ -1,6 +1,7 @@
 // Rekenkern van het lab Warmte (natuurkunde/NaSk 1).
 // Opwarmen (Q = m · c · ΔT), warmte uitwisselen (Q_op = Q_af), warmtetransport en isoleren,
 // uitzetten (gegevens in de opgave), kelvin (T in K = T in °C + 273),
+// warmtepomp en debiet (havo),
 // smelten (havo/vwo: Q_s = r_s · m), warmtestroom (havo: P = λ · A · ΔT / d) en verbranden (havo/vwo: E_ch = r_V · V).
 // Binaswaarden zoals in Rekenen met formules. Geen DOM: getest met node (bronnen/tests/warmtelab.test.mjs).
 import {getalGoed,leesGetal as leesGedeeld,puntAanwijzing} from '../../gedeeld/nakijken.js';
@@ -11,7 +12,7 @@ export const NIVEAUS=[
   {id:'bb',naam:'basis',rang:0},
   {id:'kb',naam:'kader',rang:1,extra:'warmte berekenen, warmte uitwisselen en uitzetting berekenen'},
   {id:'gt',naam:'gl/tl',rang:2,extra:'warmte berekenen en terugrekenen, warmte uitwisselen en uitzetting berekenen'},
-  {id:'hv',naam:'havo/vwo',rang:3,extra:'rekenen met warmte en uitzetting, smeltwarmte, warmtestroom en verbranden'},
+  {id:'hv',naam:'havo/vwo',rang:3,extra:'rekenen met warmte en uitzetting, smeltwarmte, warmtestroom, verbranden, de warmtepomp en debiet'},
 ];
 const rang=id=>(NIVEAUS.find(n=>n.id===id)||NIVEAUS[2]).rang;
 export const vanaf=(nv,min)=>rang(nv)>=rang(min);
@@ -27,6 +28,9 @@ export function formule(soort,nv){
     chemisch:'E<sub>ch</sub> = r<sub>V</sub> · V',
     uitzetten:'ΔL = α · L<sub>0</sub> · ΔT',
     kelvin:'T (in K) = T (in °C) + 273',
+    pomp:'Q<sub>warm</sub> = Q<sub>koud</sub> + E<sub>elektrisch</sub>',
+    cop:'COP = Q<sub>warm</sub> / E<sub>elektrisch</sub>',
+    debiet:'Q = V / t = A · v',
   }[soort];
 }
 export const BINAS={warmte:{kb:'tabel 10, nr. 1',gt:'tabel 10, nr. 1',hv:'tabel 35C4'},balans:{kb:'tabel 10, nr. 2',gt:'tabel 10, nr. 2',hv:'tabel 35A4 (E in = E uit)'},kelvin:{bb:'tabel 1',kb:'tabel 1',gt:'tabel 1',hv:'tabel 35C1'}};
@@ -91,6 +95,11 @@ export const warmte=(m,c,dT)=>m*c*dT;
 export const eindTemp=(m1,c1,T1,m2,c2,T2)=>(m1*c1*T1+m2*c2*T2)/(m1*c1+m2*c2);
 export const warmtestroom=(lw,A,dT,d)=>lw*A*dT/d;
 export const smeltwarmte=(m)=>RS_IJS*m;
+// Warmtepomp: alles wat erin gaat, komt eruit. COP = afgegeven warmte / gebruikte elektrische energie.
+export const pomp=(E,cop)=>({warm:E*cop,koud:E*(cop-1)});
+// Doorsnede van een ronde buis in m² (d in m) en het debiet in m³/s.
+export const doorsnede=d=>Math.PI*d*d/4;
+export const debiet=(A,v)=>A*v;
 // Temperatuur na t seconden verwarmen met vermogen P (W) van massa m (g) met c in J/(g·K). Water kookt bij 100 °C.
 export function opwarmen(P,t,m,c,Tb,kook=Infinity){return Math.min(kook,Tb+P*t/(m*c));}
 // Temperatuur van ijs dat vanaf −20 °C wordt verwarmd (massa m in g, vermogen P in W). Geeft ook de fase.
@@ -128,6 +137,8 @@ export const LEVELS=[
   {id:'uitzetten',titel:'Uitzetten en krimpen',ex:'warm: langer · koud: korter',desc:'Waarom worden dingen langer als ze warm worden?',min:'bb'},
   {id:'kelvin',titel:'Kelvin en het absolute nulpunt',ex:'0 K = −273 °C',desc:'Een temperatuurschaal die begint bij de laagste temperatuur.',min:'bb'},
   {id:'wand',titel:'Warmtestroom en verbranden',ex:'P = λ · A · ΔT / d · E = r · V',desc:'Warmte die door een muur lekt en energie uit aardgas.',min:'hv'},
+  {id:'pomp',titel:'Warmtepomp',ex:'Q warm = Q koud + E elektrisch',desc:'Warmte van koud naar warm brengen. Dat kost energie, maar hoeveel?',min:'hv'},
+  {id:'debiet',titel:'Debiet',ex:'Q = V / t = A · v',desc:'Hoeveel water of gas er per seconde door een buis stroomt.',min:'hv'},
   {id:'mix',titel:'Alles door elkaar',ex:'alle onderdelen',desc:'Vragen uit alle onderdelen van jouw niveau.',min:'bb'},
 ];
 export const levelsVoor=nv=>LEVELS.filter(l=>vanaf(nv,l.min)).map(l=>l.id==='warmte'&&HV(nv)?{...l,ex:'Q = c · m · ΔT'}:l);
@@ -332,7 +343,61 @@ function genWand(r,nv){
       getal('Hoeveel J warmte gaat naar het water?',nut,'J',{hint:`${eta}% van ${komma(E)} J.`})],samen:`${komma(V)} m³ → ${komma(E)} J → ${komma(nut)} J nuttig`};
 }
 
-const GEN={begrip:genBegrip,transport:genTransport,opwarmen:genOpwarmen,warmte:genWarmte,terug:genTerug,mengen:genMengen,smelten:genSmelten,uitzetten:genUitzetten,kelvin:genKelvin,wand:genWand};
+/* 11. Warmtepomp (havo, C2): energie vergelijken en de efficiëntie bepalen */
+const POMP=[
+  {v:'Een warmtepomp haalt warmte uit koude buitenlucht en brengt die naar een warme kamer. Gaat dat vanzelf?',g:'Nee, daar is elektrische energie voor nodig.',f:['Ja, warmte gaat altijd naar de warmste plek.','Ja, als het buiten hard genoeg waait.'],h:'Vanzelf gaat warmte van warm naar koud. Andersom kost energie.'},
+  {v:'Een warmtepomp met COP 4 geeft 4 kWh warmte af. Waar komt de meeste warmte vandaan?',g:'uit de buitenlucht',f:['uit het stopcontact','uit het niets: de pomp maakt extra energie'],h:'Van de 4 kWh komt 1 kWh uit het stopcontact. De rest is opgenomen warmte.'},
+  {v:'Je wilt weten hoe zuinig een warmtepomp een huis verwarmt. Welke twee energieën vergelijk je?',g:'de warmte die het huis krijgt en de elektrische energie',f:['de warmte uit de buitenlucht en de warmte die het huis krijgt','de warmte uit de buitenlucht en de energie van de zon'],h:'Vergelijk wat je wilt hebben met waar je voor betaalt.'},
+  {v:'Een warmtepomp geeft meer warmte af dan hij aan elektrische energie gebruikt. Klopt dat met de wet van behoud van energie?',g:'Ja, de rest is warmte uit de buitenlucht.',f:['Nee, er ontstaat extra energie.','Nee, daarom kan zo’n pomp niet bestaan.'],h:'Tel alles op wat erin gaat: de warmte van buiten én de elektrische energie.'},
+  {v:'Een elektrische kachel zet alle elektrische energie om in warmte. Welke COP heeft hij?',g:'1',f:['0','100'],h:'COP = afgegeven warmte / elektrische energie. Die twee zijn hier gelijk.'},
+  {v:'Buiten is het 2 °C. Zit er dan nog warmte in de lucht die een warmtepomp kan opnemen?',g:'Ja, ook de deeltjes in koude lucht bewegen.',f:['Nee, onder 10 °C is er geen warmte meer.','Nee, koude lucht bevat alleen kou.'],h:'Pas bij het absolute nulpunt (−273 °C) valt er niets meer te halen.'},
+];
+function genPomp(r,nv){
+  const E=kies(r,[1.2,1.6,2.4,3.2,4.8]),cop=kies(r,[2.5,3.5,4,4.5]),{warm,koud}=pomp(E,cop),b={scene:'pomp',E,cop,verberg:true},open={toon:{verberg:false}};
+  const soort=kies(r,['begrip','begrip','warm','cop','elek','kachel']);
+  if(soort==='begrip'){const q=kies(r,POMP);return {tag:'warmtepomp',prompt:q.v,groot:'',beeld:{scene:'pomp',E:1.5,cop:3,letters:true},stappen:[keuze(r,'Kies het goede antwoord.',q.g,q.f,{hint:q.h})],samen:q.g};}
+  if(soort==='warm')return {tag:'afgegeven warmte',prompt:`Een warmtepomp neemt in een uur ${komma(koud)} kWh warmte op uit de buitenlucht. Hij gebruikt ${komma(E)} kWh elektrische energie.`,groot:'Hoeveel warmte krijgt het huis?',beeld:b,
+    stappen:[keuze(r,'Wat weet je van de energie?','Alles wat erin gaat, komt eruit.',['De elektrische energie gaat verloren.','De warmte uit de lucht telt niet mee.'],{hint:'Er gelden geen uitzonderingen op de wet van behoud van energie.'}),
+      getal('Bereken de afgegeven warmte in kWh.',warm,'kWh',{hint:`Q warm = Q koud + E elektrisch = ${komma(koud)} + ${komma(E)}`,...open})],samen:`Q warm = ${komma(warm)} kWh`};
+  if(soort==='cop')return {tag:'COP',prompt:`Een warmtepomp neemt ${komma(koud)} kWh warmte op uit de bodem en gebruikt ${komma(E)} kWh elektrische energie.`,groot:'Bereken de COP',beeld:b,
+    stappen:[getal('Bereken eerst de afgegeven warmte in kWh.',warm,'kWh',{hint:`Tel op: ${komma(koud)} + ${komma(E)}.`}),
+      keuze(r,'Welke energieën vergelijk je voor de COP?','afgegeven warmte en elektrische energie',['opgenomen warmte en elektrische energie','opgenomen warmte en afgegeven warmte'],{hint:'Wat je wilt hebben, gedeeld door waar je voor betaalt.'}),
+      getal('Bereken de COP.',cop,'',{hint:`COP = Q warm / E elektrisch = ${komma(warm)} / ${komma(E)}`,...open})],samen:`COP = ${komma(cop)}`};
+  if(soort==='elek')return {tag:'elektrische energie',prompt:`Een huis heeft op een koude dag ${komma(warm*10)} kWh warmte nodig. De warmtepomp heeft een COP van ${komma(cop)}.`,groot:'Hoeveel elektrische energie is nodig?',beeld:{...b,E:E*10},
+    stappen:[getal('Bereken de elektrische energie in kWh.',E*10,'kWh',{hint:`E elektrisch = Q warm / COP = ${komma(warm*10)} / ${komma(cop)}`}),
+      getal('Hoeveel warmte komt uit de buitenlucht (kWh)?',koud*10,'kWh',{hint:`Q koud = Q warm − E elektrisch = ${komma(warm*10)} − ${komma(E*10)}`,...open})],samen:`${komma(E*10)} kWh elektrisch en ${komma(koud*10)} kWh uit de lucht`};
+  return {tag:'vergelijken',prompt:`Een kamer heeft ${komma(warm)} kWh warmte nodig. Dat kan met een elektrische kachel of met een warmtepomp met COP ${komma(cop)}.`,groot:'Hoeveel elektrische energie bespaart de warmtepomp?',beeld:b,
+    stappen:[getal('Hoeveel elektrische energie gebruikt de kachel (kWh)?',warm,'kWh',{hint:'Een elektrische kachel zet alles om in warmte. Zijn COP is 1.'}),
+      getal('Hoeveel gebruikt de warmtepomp (kWh)?',E,'kWh',{hint:`E elektrisch = Q warm / COP = ${komma(warm)} / ${komma(cop)}`}),
+      getal('Hoeveel bespaar je (kWh)?',warm-E,'kWh',{hint:`${komma(warm)} − ${komma(E)}`,...open})],samen:`${komma(warm-E)} kWh minder`};
+}
+
+/* 12. Debiet (havo, D1): volume per seconde door een buis */
+const STROOM=[
+  {v:'Wat is het debiet van een waterstroom?',g:'het volume dat per seconde langskomt',f:['de snelheid van het water','al het water dat in de buis past'],h:'Let op de eenheid: m³/s of liter per seconde.'},
+  {v:'Water stroomt van een wijde buis in een smalle buis. Er lekt niets weg. Wat gebeurt er met het debiet?',g:'Dat blijft gelijk.',f:['Dat wordt kleiner.','Dat wordt groter.'],h:'Al het water dat de wijde buis in gaat, moet door de smalle buis heen.',smal:true},
+  {v:'Water stroomt van een wijde buis in een smalle buis. Wat gebeurt er met de snelheid?',g:'Die wordt groter.',f:['Die wordt kleiner.','Die blijft gelijk.'],h:'Per seconde moet hetzelfde volume door een kleinere doorsnede.',smal:true},
+  {v:'De diameter van een buis wordt twee keer zo groot. De snelheid van het water blijft gelijk. Wat gebeurt er met het debiet?',g:'Dat wordt 4 keer zo groot.',f:['Dat wordt 2 keer zo groot.','Dat blijft gelijk.'],h:'De doorsnede A = π · r². De straal staat in het kwadraat.'},
+];
+const VUL=[['Een kraan vult een emmer van',[8,10,12]],['Een tuinslang vult een gieter van',[9,12,15]],['Een douche vult een bak van',[6,8,10]]];
+function genDebiet(r,nv){
+  const soort=kies(r,['begrip','vullen','tijd','buis','buis','snelheid']);
+  if(soort==='begrip'){const q=kies(r,STROOM);return {tag:'debiet',prompt:q.v,groot:'',beeld:{scene:'leiding',dcm:8,v:.5,smal:!!q.smal,verberg:true},stappen:[keuze(r,'Kies het goede antwoord.',q.g,q.f,{hint:q.h,toon:{verberg:false}})],samen:q.g};}
+  if(soort==='vullen'){const [zin,L]=kies(r,VUL),V=kies(r,L),t=kies(r,[40,50,60,80]),q=V/t;
+    return {tag:'debiet',prompt:`${zin} ${V} L in ${t} s.`,groot:'Bereken het debiet',beeld:{scene:'leiding',dcm:4,v:.4,los:true},
+      stappen:[getal('Bereken het debiet in L/s.',q,'L/s',{hint:`Q = V / t = ${V} / ${t}`}),getal('Reken om naar m³/s.',q/1000,'m³/s',{hint:'1 L = 0,001 m³. Deel dus door 1000.'})],samen:`Q = ${komma(q)} L/s = ${komma(q/1000)} m³/s`};}
+  if(soort==='tijd'){const V=kies(r,[90,120,150]),q=kies(r,[0.15,0.2,0.25]),t=V/q;
+    return {tag:'tijd',prompt:`Een bad van ${V} L loopt vol. Het debiet van de kraan is ${komma(q)} L/s.`,groot:'Hoelang duurt dat?',beeld:{scene:'leiding',dcm:4,v:.4,los:true},
+      stappen:[getal('Bereken de tijd in seconden.',t,'s',{hint:`t = V / Q = ${V} / ${komma(q)}`}),getal('Hoeveel minuten is dat?',t/60,'min',{hint:'Deel door 60.'})],samen:`${komma(t)} s = ${komma(t/60)} min`};}
+  const dcm=kies(r,[4,5,6,8,10]),d=dcm/100,A=doorsnede(d),v=kies(r,[0.2,0.3,0.6,0.8]),q=debiet(A,v),qR=+(q*1000).toPrecision(3),b={scene:'leiding',dcm,v,verberg:true};
+  const stapA=getal('Bereken de doorsnede A in m².',A,'m²',{hint:`A = π · r², met r = ${komma(d/2)} m (de helft van de diameter).`});
+  if(soort==='buis')return {tag:'buis',prompt:`Door een ronde buis met een diameter van ${dcm} cm stroomt water met ${komma(v)} m/s.`,groot:'Bereken het debiet',beeld:{...b,gegevenV:true},
+    stappen:[stapA,getal('Bereken het debiet in m³/s.',q,'m³/s',{hint:`In 1 s schuift het water ${komma(v)} m op. Q = A · v = ${komma(A)} · ${komma(v)}`}),getal('Hoeveel liter per seconde is dat?',q*1000,'L/s',{hint:'1 m³ is 1000 L.',toon:{verberg:false}})],samen:`Q = ${komma(q*1000)} L/s`};
+  return {tag:'snelheid',prompt:`Door een ronde buis met een diameter van ${dcm} cm stroomt ${komma(qR)} L water per seconde.`,groot:'Hoe snel stroomt het water?',beeld:b,
+    stappen:[getal('Reken het debiet om naar m³/s.',qR/1000,'m³/s',{hint:'Deel door 1000.'}),stapA,getal('Bereken de snelheid in m/s.',v,'m/s',{hint:`v = Q / A = ${komma(qR/1000)} / ${komma(A)}`,toon:{verberg:false}})],samen:`v = ${komma(v)} m/s`};
+}
+
+const GEN={begrip:genBegrip,transport:genTransport,opwarmen:genOpwarmen,warmte:genWarmte,terug:genTerug,mengen:genMengen,smelten:genSmelten,uitzetten:genUitzetten,kelvin:genKelvin,wand:genWand,pomp:genPomp,debiet:genDebiet};
 export function maakVraag(level,nv,r=Math.random){
   let id=level;
   if(level==='mix')id=kies(r,levelsVoor(nv).filter(l=>l.id!=='mix').map(l=>l.id));

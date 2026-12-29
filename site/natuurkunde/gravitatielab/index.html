@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Gravitatie – gravitatiekracht en satellietbanen | Oefenlab</title>
 <link rel="canonical" href="https://jtreinders.nl/natuurkunde/gravitatielab/index.html">
-<meta name="description" content="Gravitatiekracht, cirkelbewegingen, satellietbanen, gravitatie-energie en ellipsbanen voor vwo, met een baansimulator en het computermodel in Coach of Excel.">
+<meta name="description" content="Gravitatiekracht, cirkelbewegingen, satellietbanen, ellipsbanen en gravitatie-energie voor havo en vwo. Met een baansimulator en een computermodel.">
 <link rel="stylesheet" href="../../gedeeld/oefenlab.css">
 <link rel="stylesheet" href="../../gedeeld/lab.css">
 <link rel="icon" href="data:,">
@@ -27,7 +27,7 @@
 .ctlrij{display:grid;grid-template-columns:minmax(0,9em) minmax(0,1fr) minmax(0,7.5em);gap:6px 10px;align-items:center}
 .ctlrij label{font-weight:700;font-size:.92rem}
 .ctlrij output{font-variant-numeric:tabular-nums;text-align:right;font-weight:700}
-@media (max-width:520px){.ctlrij{grid-template-columns:minmax(0,1fr) auto}.ctlrij input[type=range]{grid-column:1/-1;order:3}}
+@media (max-width:520px){.ctlrij{grid-template-columns:minmax(0,1fr) auto;grid-auto-flow:dense}.ctlrij input[type=range]{grid-column:1/-1}}
 .telling td:last-child{text-align:right;font-variant-numeric:tabular-nums}
 .taalrij{display:flex;flex-wrap:wrap;gap:8px;align-items:center;font-size:.92rem}
 .taalvb{font-family:"Share Tech Mono",ui-monospace,monospace;background:var(--wash);border-radius:6px;padding:.25em .6em;font-size:.95rem}
@@ -55,6 +55,7 @@
   <header class="top">
     <div style="min-width:0"><h1 class="logo">Gravitatie <small>banen, krachten en energie</small></h1><oefenlab-visie></oefenlab-visie></div>
     <span class="score" id="score" aria-live="polite"></span>
+    <div class="nivwrap"><span>niveau</span><div class="seg" id="niv" role="group" aria-label="Niveau"><button type="button" data-n="havo" aria-pressed="true">havo</button><button type="button" data-n="vwo" aria-pressed="false">vwo</button></div></div>
     <nav class="tabs" role="tablist" aria-label="Werkvorm">
       <button type="button" role="tab" data-tab="vrij" aria-selected="false">Vrij proberen</button>
       <button type="button" role="tab" data-tab="uitleg" aria-selected="false">Uitleg</button>
@@ -81,15 +82,16 @@
 
   <details class="card docent uitklap">
     <summary>Voor de docent: model, opdrachttypen en bronnen</summary>
-    <p><b>Leerdoelen (vwo bovenbouw, gravitatie).</b> Gravitatiekracht en valversnelling aan een planeetoppervlak; derde wet van Newton en krachtenparen; gravitatie-energie en ontsnappingssnelheid; eenparige cirkelbeweging en middelpuntzoekende kracht; satellietbanen, geostationaire baan en de derde wet van Kepler; snelheid en energie in een ellipsbaan; banen analyseren met een numeriek model. Niveau 5 bevat ook een opgave met twee krachten (verticale draaimolen); in het centraal examen levert volgens de syllabus maar één kracht F<sub>mpz</sub>.</p>
+    <p><b>Niveaus.</b> Havo volgt de syllabus havo (domein E1): gravitatiekracht, valversnelling aan een oppervlak, cirkelbeweging met één kracht als F<sub>mpz</sub>, baansnelheid, omlooptijd en de geostationaire baan. De formule r³/T² = GM/4π² komt daar niet voor: leerlingen rekenen met F<sub>g</sub> = F<sub>mpz</sub> en v = 2πr/T. Vwo heeft daarnaast gravitatie-energie, ontsnappingssnelheid, ellipsbanen, de wetten van Kepler, de zwaartekrachtslinger en het computermodel. De voortgang van havo en vwo staat los van elkaar.</p>
+    <p><b>Leerdoelen (vwo bovenbouw, gravitatie).</b> Gravitatiekracht en valversnelling aan een planeetoppervlak; derde wet van Newton en krachtenparen; gravitatie-energie en ontsnappingssnelheid; eenparige cirkelbeweging en middelpuntzoekende kracht; satellietbanen, geostationaire baan en de derde wet van Kepler; snelheid en energie in een ellipsbaan; banen analyseren met een numeriek model. Onderdeel 5 bevat op vwo ook een opgave met twee krachten (verticale draaimolen); in het centraal examen levert volgens de syllabus maar één kracht F<sub>mpz</sub>.</p>
     <p><b>Opdrachttypen.</b> Berekenen (de meeste vragen), uitleggen en beredeneren (keuze met een reden), afleiden (stap voor stap kiezen), ordenen, en een computermodel aanvullen in Coach- of Excel-vorm. Elke vraag gaat in stappen; bij minder hulp vallen tussenstappen weg. Foute antwoorden krijgen een gerichte melding bij bekende denkfouten (h in plaats van R + h, kwadraat vergeten, km niet omgerekend, de 2 in v<sub>ontsnap</sub> vergeten, T in uren).</p>
     <p><b>Bronnen van de foto's.</b> ISS: NASA, S133-E-010480, gemaakt door de bemanning van STS-133 (publiek domein). Komeet 67P: ESA/Rosetta/NAVCAM, 22 augustus 2015, CC BY-SA 3.0 IGO.</p>
     <p><b>Het model.</b> De simulator rekent met het computermodel dat leerlingen zelf maken: eerst a = F<sub>g</sub>/m, dan v := v + a·dt, dan x := x + v·dt (semi-impliciete Euler). Met de keuze voor de tijdstap zie je wat een te grote dt doet. De centrale massa staat stil; luchtweerstand, de draaiing van de aarde en de aantrekking van andere hemellichamen tellen niet mee. Kleine hemellichamen worden vergroot getekend; dat staat dan in het beeld. Bij de zwaartekrachtslinger beweegt Jupiter eenparig rechtdoor (geen zon in het model).</p>
     <p><b>Beeld.</b> Banen worden getekend tegen een donkere sterrenhemel; dat is een bewuste afwijking van ‘altijd licht’ (besluit 31-10-2026), omdat planeten daar beter uitkomen. Het energiediagram, de krachtenparen en de cirkelbewegingen op aarde blijven licht. De hemellichamen zijn belichte, draaiende bollen met een eigen oppervlak; ze zijn niet op schaal.</p>
-    <p><b>Constructies.</b> In onderdeel 5 tekent de leerling de schuine kracht (zweefmolen, racemotor) zo dat de som met F<sub>z</sub> horizontaal is, meet F<sub>mpz</sub> met de geodriehoek en rekent v uit. Geodriehoek en vergrootglas zijn overgenomen uit Krachten tekenen. Goed bij een richting binnen 3° en een verticaal deel binnen 1,2 mm van F<sub>z</sub>; meten binnen 6 %.</p>
+    <p><b>Constructies.</b> In onderdeel 5 (vwo) tekent de leerling de schuine kracht (zweefmolen, racemotor) zo dat de som met F<sub>z</sub> horizontaal is, meet F<sub>mpz</sub> met de geodriehoek en rekent v uit. Geodriehoek en vergrootglas zijn overgenomen uit Krachten tekenen. Goed bij een richting binnen 3° en een verticaal deel binnen 1,2 mm van F<sub>z</sub>; meten binnen 6 %.</p>
     <p><b>Leg uit.</b> Na elke opgave, bij elke situatie in Vrij proberen en bij elke uitlegreeks staat een knop <i>Leg uit</i> met extra uitleg over de natuurkunde en het beeld.</p>
     <p><b>Waarden.</b> G = 6,674 × 10⁻¹¹ N m² kg⁻²; massa’s en stralen afgerond zoals in de gangbare tabellenboeken. Getallen worden goed gerekend binnen 3 %.</p>
-    <p><b>Examens.</b> Niveau 8 bevat opgaven in eigen woorden naar examencontexten: vwo 2016-I (Ruimtelift: geostationaire hoogte), vwo 2016-II (zwaartekrachtslinger langs Jupiter), vwo 2026-II (Sporen op Phobos: ontsnappingssnelheid en cirkelbaan aan het oppervlak), plus Rosetta/67P, Laplace en Kepler-18. Andere vwo-examenopgaven met gravitatie of cirkelbewegingen om in de klas te gebruiken (titels, niet door dit lab nagerekend): LEO-satelliet (2022-II), Kunstmatige meteoroïden (2024-II), Gravitron (2018-II), Looping (2021-II), Ruimtewiel (2008-I). De examens staan op examenblad.nl.</p>
+    <p><b>Examens.</b> Onderdeel 8 (vwo) bevat opgaven in eigen woorden naar examencontexten: vwo 2016-I (Ruimtelift: geostationaire hoogte), vwo 2016-II (zwaartekrachtslinger langs Jupiter), vwo 2026-II (Sporen op Phobos: ontsnappingssnelheid en cirkelbaan aan het oppervlak), plus Rosetta/67P, Laplace en Kepler-18. Andere vwo-examenopgaven met gravitatie of cirkelbewegingen om in de klas te gebruiken (titels, niet door dit lab nagerekend): LEO-satelliet (2022-II), Kunstmatige meteoroïden (2024-II), Gravitron (2018-II), Looping (2021-II), Ruimtewiel (2008-I). De examens staan op examenblad.nl.</p>
     <p><b>Niet in dit lab.</b> De voorkennis (bewegingsdiagrammen, tweede wet, energiebehoud) komt in een apart lab. Voortgang blijft alleen in deze browser (localStorage).</p>
   </details>
 </div>
@@ -97,7 +99,7 @@
 <!-- over-dit-onderdeel: gemaakt door tools/over_onderdeel.py -->
 <details class="over-onderdeel" style="max-width:68ch;margin:32px auto 16px;padding:0 16px;font-size:15px;line-height:1.5;color:#4a5568">
 <summary style="cursor:pointer;padding:12px 0">Over dit onderdeel</summary>
-<p>Gravitatiekracht, cirkelbewegingen, satellieten, ontsnappingssnelheid en ellipsbanen op vwo-niveau. Met een baansimulator, examencontexten en het rekenmodel in Coach of Excel.</p>
+<p>Gravitatiekracht, cirkelbewegingen, omlooptijd en geostationaire baan voor havo en vwo. Op vwo ook gravitatie-energie, ontsnappingssnelheid, Kepler en ellipsbanen. Met een baansimulator, examencontexten en het rekenmodel in Coach of Excel.</p>
 <p>Natuurkunde · Gravitatie en banen · havo/vwo</p>
 <p>Wat je hier leert:</p>
 <ul><li>Je kunt de gravitatiekracht berekenen met F = G·m·M/r² en redeneren wat er gebeurt als r of m verandert.</li><li>Je kunt de valversnelling aan het oppervlak en op hoogte berekenen met g = G·M/r².</li><li>Je kunt krachtenparen (actie en reactie) herkennen en onderscheiden van krachten in evenwicht.</li><li>Je kunt rekenen met gravitatie-energie, energiebehoud en de ontsnappingssnelheid.</li><li>Je kunt bij een eenparige cirkelbeweging de baansnelheid en de middelpuntzoekende kracht berekenen, en aangeven welke kracht die levert.</li><li>Je kunt met F_g = F_mpz rekenen aan satellieten en manen: baansnelheid, omlooptijd, geostationaire baan en de massa van een planeet.</li><li>Je kunt snelheid en energie in een ellipsbaan beschrijven en uitleggen hoe een computermodel een baan berekent.</li></ul>
@@ -107,6 +109,7 @@
 <script src="../../terug.js" defer></script>
 <script type="module">
 import * as M from './model.js';
+import '../../gedeeld/niveau.js';
 import '../../gedeeld/uitleghulp.js';
 import { HULP } from './uitleghulp.js';
 
@@ -122,6 +125,10 @@ const lees = (k, f) => { try { return JSON.parse(localStorage.getItem(APP + '-' 
 const bewaar = (k, v) => { try { localStorage.setItem(APP + '-' + k, JSON.stringify(v)); } catch (e) { } };
 const INST = lees('instellingen', { taal: 'coach' });
 const zetTaal = t => { INST.taal = t; bewaar('instellingen', INST); };
+/* Niveau. Wie hier al voortgang had, werkte op vwo: die leerling begint daar weer. */
+const NIVS = [{ id: 'havo', naam: 'havo' }, { id: 'vwo', naam: 'vwo', extra: 'gravitatie-energie, ontsnappen, ellipsbanen, de wetten van Kepler en computermodellen' }];
+let NIV = Niveau.start(NIVS, lees('niveau', null) ?? (lees('voortgang', null) ? 'vwo' : null));
+const vwo = () => NIV === 'vwo', levels = () => vwo() ? M.LEVELS : M.LEVELS_HAVO;
 const RM = window.matchMedia?.('(prefers-reduced-motion: reduce)').matches;
 const rotVan = (k, t) => ROTATIE[k] ? 2 * Math.PI * (t || 0) / ROTATIE[k] : 0;
 const kaal = h => String(h).replace(/<[^>]+>/g, '');
@@ -511,17 +518,17 @@ let PROG = lees('voortgang', {}), R = null, Q = null;
 function renderOefen() {
   if (R && R.klaar) return renderResultaat();
   if (Q) return renderVraag();
-  const next = M.LEVELS.find(l => !PROG[l.id]?.mastered) || M.LEVELS.at(-1);
+  const next = levels().find(l => !PROG[l.id]?.mastered) || levels().at(-1);
   toonScene({ type: 'baan', body: 'aarde', h: 410e3, label: 'ISS' }, ['Gravitatie', 'Kies een onderdeel. Hier zie je straks het beeld bij elke vraag.']);
   $('#left').innerHTML = `<section class="card"><div class="kop"><h2>Leerpad</h2>
       <details class="info"><summary aria-label="Hoe werkt het leerpad?"><span aria-hidden="true">?</span></summary><div><p>Elk onderdeel heeft rondes van ${ROUND_LEN} vragen. Heb je er ${MASTER} foutloos, dan beheers je het onderdeel.</p><p>Getallen mag je typen als 6,67e-11 of 6,67·10^-11. Een afwijking tot 3 % door afronden telt als goed.</p></div></details></div>
     <p class="hand">Werk van boven naar beneden. Je begint met veel hulp. Gaat het goed, dan wordt de hulp minder. Maak je een fout, dan krijg je weer meer hulp.</p>
-    <ol class="path">${M.LEVELS.map(l => { const p = PROG[l.id] || {}; return `<li class="${p.mastered ? 'mastered' : ''} ${l === next ? 'next' : ''}">
-      <span class="lvnum">${p.mastered ? '✓' : l.id}</span>
+    <ol class="path">${levels().map((l, li) => { const p = PROG[l.id] || {}; return `<li class="${p.mastered ? 'mastered' : ''} ${l === next ? 'next' : ''}">
+      <span class="lvnum">${p.mastered ? '✓' : li + 1}</span>
       <div class="lvtxt"><strong>${l.title}</strong><span class="small">${l.desc}</span><span class="ex">${l.ex}</span></div>
       <div class="lvact"><button type="button" class="btn sec" data-start="${l.id}">Start</button><span class="small">${p.mastered ? 'beheerst' : p.best !== undefined ? `beste: ${p.best} van ${ROUND_LEN}` : 'nog niet gedaan'}</span></div></li>`; }).join('')}</ol>
-    <div class="taalrij"><span>Computermodel in:</span>${taalKnop('taalO')}<code class="taalvb">${esc(M.MODEL[INST.taal][5][1])}</code></div>
-    <p class="small">Zo ziet een regel van het baanmodel eruit. Je gebruikt het model in onderdeel 7, bij Uitleg → Ellipsen en Kepler en bij Vrij proberen → Het rekenmodel.</p>
+    ${vwo() ? `<div class="taalrij"><span>Computermodel in:</span>${taalKnop('taalO')}<code class="taalvb">${esc(M.MODEL[INST.taal][5][1])}</code></div>
+    <p class="small">Zo ziet een regel van het baanmodel eruit. Je gebruikt het model in onderdeel 7, bij Uitleg → Ellipsen en Kepler en bij Vrij proberen → Het rekenmodel.</p>` : ''}
     <p class="small">Je voortgang blijft bewaard in deze browser.</p></section>`;
   bindTaal('taalO', renderOefen);
   $('#left').querySelectorAll('[data-start]').forEach(b => b.onclick = () => startRonde(+b.dataset.start));
@@ -555,10 +562,10 @@ function stapHtml(s, i) {
     <div class="fb" id="fb${i}" aria-live="polite"></div>${af && s.uitw ? `<p class="uitw">${s.uitw}</p>` : ''}${actief && s.t === 'num' && Q.pogingen >= 2 ? `<button type="button" class="link" id="toon">Toon de uitwerking (telt als fout)</button>` : ''}</section>`;
 }
 function renderVraag() {
-  const L = M.LEVELS.find(l => l.id === R.level);
+  const L = levels().find(l => l.id === R.level);
   if (Q.code && Q.taal !== INST.taal) M.wisselTaal(Q, INST.taal);
   const code = Q.code ? `<div class="taalrij"><span>Model in:</span>${taalKnop('taalQ')}</div>${modelHtml(INST.taal, { M: '5.972E24', m: '1000', x: '7.371E6', y: '0', vx: '0', vy: '7400', dt: '10' }, Q.code.leeg)}` : '';
-  $('#left').innerHTML = `<div class="qhead"><span>${L.id}. ${L.title} · vraag ${R.i + 1} van ${ROUND_LEN}</span><span class="tag">${Q.tag}</span>${supportDots()}<span class="grow"></span><button type="button" class="link" id="stop">Stoppen</button></div>
+  $('#left').innerHTML = `<div class="qhead"><span>${levels().indexOf(L) + 1}. ${L.title} · vraag ${R.i + 1} van ${ROUND_LEN}</span><span class="tag">${Q.tag}</span>${supportDots()}<span class="grow"></span><button type="button" class="link" id="stop">Stoppen</button></div>
     <div class="prompt"><div class="ask">${Q.ask}</div><div class="big">${Q.big}</div>${Q.ctx ? `<div class="ctx">${Q.ctx}</div>` : ''}${Q.bron ? `<div class="bron">${Q.bron}</div>` : ''}</div>
     ${code}${Q.vis.slice(0, Q.stap + 1).map((s, i) => stapHtml(s, i)).join('')}
     ${Q.klaar ? '' : `<div class="actions" id="voordoenrij">${Q.speelt ? `<span class="small" aria-live="polite">Wordt voorgedaan…</span><button type="button" class="btn sec" id="overslaan">⏭ Toon alles direct</button>` : `<button type="button" class="btn sec" id="voordoen">▶ Doe alles voor</button><span class="small">Telt niet als foutloos.</span>`}</div>`}<div id="nextwrap"></div>`;
@@ -660,6 +667,8 @@ const SIT = [
   { n: 'Steen aan een touw (proef)', touw: true }
 ];
 
+const SIT_HAVO = [0, 1, 2, 4, 5, 7, 10]; // zonder ontsnappen, ellipsbanen en zwaartekrachtslinger
+const sits = () => vwo() ? SIT.map((_, i) => i) : SIT_HAVO;
 const SIT_LU = [
   ['De satelliet valt steeds naar de aarde, maar beweegt zo snel opzij dat hij de aarde mist.', 'F<sub>g</sub> wijst steeds naar het midden; v staat er loodrecht op. Daardoor verandert alleen de richting, niet de grootte van de snelheid.', 'Probeer: maak de hoogte groter en klik op Cirkelbaan-snelheid. De snelheid wordt kleiner en de omlooptijd langer.'],
   ['Newton bedacht dit gedachte-experiment: een kanon op een heel hoge berg.', 'Langzaam valt de kogel terug. Vanaf 7,7 km/s (op 400 km) valt hij om de aarde heen.', 'Probeer 7, 8, 9, 10 en 11 km/s. Bij welke snelheid ontsnapt hij? Vergelijk met de ontsnappingssnelheid in de tabel.'],
@@ -681,6 +690,9 @@ const REEKS_LU = [
   ['De vlakjes worden in gelijke tijden doorlopen. Ze zijn even groot: smal en lang ver weg, breed en kort dichtbij.', 'Bij een grote tijdstap zie je losse punten: de rekenstappen van het model. Daartussen rekent het model niet.'],
   ['De oranje lijn is de baan van de sonde. De gestippelde lijn is de baan van Jupiter.', 'Kijk rechtsboven naar de snelheid. Vanaf Jupiter is die aan het eind gelijk aan het begin. Vanaf de zon is hij groter.']
 ];
+const SIT_LU_HAVO = { 1: ['Newton bedacht dit gedachte-experiment: een kanon op een heel hoge berg.', 'Langzaam valt de kogel terug. Bij 7,7 km/s (op 400 km) valt hij precies om de aarde heen: een cirkelbaan.', 'Probeer 6, 7 en 7,7 km/s. Ga je nog sneller, dan is de baan geen cirkel meer.'],
+  4: ['De maan doet 27,3 dagen over een rondje, op 384 000 km.', 'De aarde trekt aan de maan, en de maan even hard aan de aarde (derde wet).', 'Reken na: v = 2πr/T geeft ongeveer 1,0 km/s.'],
+  7: ['De aarde beweegt met bijna 30 km/s om de zon.', 'De baan is bijna een cirkel. De zon en de aarde zijn vergroot getekend; op schaal zie je ze niet.', 'Reken na: v = 2πr/T, met r = 1,496 × 10¹¹ m en T = 365,25 dagen.'] };
 let V = { i: 0, a: null, v: null, hoek: 0, stappen: 1500, frame: 'zon', voorspel: '', touw: { r: 0.3, T: 0.8, m: 0.025 } };
 function vrijR(s) { const b = HL[s.body]; return s.ae ? Math.max(V.a, 0.05) * AE : b.R + Math.max(V.a * km, b.R * 0.0005); }
 function vrijV(s) { return V.v * (s.ms ? 1 : kmps); }
@@ -716,32 +728,33 @@ function renderVrij() {
        <label for="vv">Snelheid</label><input type="range" id="vv" min="0" max="${s.vMax}" step="${s.vMax / 600}" value="${V.v}"><output id="vvO">${fmt(V.v, 3)} ${vU}</output>
        <label for="vh">Richting</label><input type="range" id="vh" min="-60" max="90" step="5" value="${V.hoek}"><output id="vhO">${V.hoek}°</output></div>
      <p class="small">Richting 0° = evenwijdig aan het oppervlak; 90° = recht omhoog.</p>
-     <div class="actions"><button type="button" class="btn sec" id="bc">Cirkelbaan-snelheid</button><button type="button" class="btn sec" id="bo">Ontsnappingssnelheid</button></div>
+     <div class="actions"><button type="button" class="btn sec" id="bc">Cirkelbaan-snelheid</button>${vwo() ? '<button type="button" class="btn sec" id="bo">Ontsnappingssnelheid</button>' : ''}</div>
      <label class="small" for="vpred">Voorspel eerst (mag ook overslaan)</label>
      <select id="vpred"><option value="">Wat gebeurt er?</option><option value="neer">Hij stort neer</option><option value="cirkel">Een cirkelbaan</option><option value="ellips">Een ellipsbaan</option><option value="weg">Hij ontsnapt</option></select>
      <div class="actions"><button type="button" class="btn" id="lanceer">▶ Lanceer</button>${s.echt ? '<button type="button" class="btn sec" id="echtknop">Echt bekeken: foto</button>' : ''}</div>
      <div class="fb" id="vfb" aria-live="polite"></div>
      <table class="telling" aria-label="Meetwaarden bij de start"><tbody>
        <tr><td>Afstand tot het middelpunt r</td><td id="o_r"></td></tr><tr><td>Gravitatiekracht F<sub>g</sub> (m = ${fmtE(s.m || 1000, 'kg', 3)})</td><td id="o_f"></td></tr>
-       <tr><td>Cirkelbaan-snelheid √(GM/r)</td><td id="o_vc"></td></tr><tr><td>Ontsnappingssnelheid √(2GM/r)</td><td id="o_ve"></td></tr>
-       <tr><td>E<sub>k</sub> + E<sub>g</sub> = E<sub>tot</sub></td><td id="o_e"></td></tr></tbody></table>
-     <details class="card uitklap" id="modeldet" ${V.modelOpen ? 'open' : ''}><summary>Het rekenmodel achter de simulatie</summary>
+       <tr><td>Cirkelbaan-snelheid √(GM/r)</td><td id="o_vc"></td></tr>${vwo() ? `<tr><td>Ontsnappingssnelheid √(2GM/r)</td><td id="o_ve"></td></tr>
+       <tr><td>E<sub>k</sub> + E<sub>g</sub> = E<sub>tot</sub></td><td id="o_e"></td></tr>` : ''}</tbody></table>
+     ${vwo() ? `<details class="card uitklap" id="modeldet" ${V.modelOpen ? 'open' : ''}><summary>Het rekenmodel achter de simulatie</summary>
        <p class="small">De simulator rekent precies zo: in kleine tijdstapjes dt. Kies een grove tijdstap en kijk wat er met de baan gebeurt.</p>
        <div class="taalrij">${taalKnop('taalV')}<label class="small" for="vdt">Tijdstap</label><select id="vdt" style="width:auto"><option value="1500" ${V.stappen === 1500 ? 'selected' : ''}>klein (1500 stappen per omloop)</option><option value="150" ${V.stappen === 150 ? 'selected' : ''}>middel (150 stappen)</option><option value="25" ${V.stappen === 25 ? 'selected' : ''}>groot (25 stappen)</option><option value="8" ${V.stappen === 8 ? 'selected' : ''}>veel te groot (8 stappen)</option></select></div>
-       <div id="modelcode"></div></details>`;
+       <div id="modelcode"></div></details>` : ''}`;
   }
   $('#left').innerHTML = `<section class="card"><div class="kop"><h2>Vrij proberen</h2>
-      <details class="info"><summary aria-label="Wat doe je hier?"><span aria-hidden="true">?</span></summary><div><p>Kies een situatie. Stel de hoogte, snelheid en richting in. Voorspel wat er gebeurt en lanceer.</p><p>Met de knop <b>Energie</b> onder het beeld zie je het (E,r)-diagram.</p></div></details></div>
+      <details class="info"><summary aria-label="Wat doe je hier?"><span aria-hidden="true">?</span></summary><div><p>Kies een situatie. Stel de hoogte, snelheid en richting in. Voorspel wat er gebeurt en lanceer.</p>${vwo() ? '<p>Met de knop <b>Energie</b> onder het beeld zie je het (E,r)-diagram.</p>' : ''}</div></details></div>
     <p>Hier zijn geen opgaven en geen score. Kies een situatie en kijk wat de zwaartekracht doet.</p>
-    <div class="pick"><div class="picklabel">Kies een situatie <span>(${SIT.length} situaties)</span></div>
+    <div class="pick"><div class="picklabel">Kies een situatie <span>(${sits().length} situaties)</span></div>
       <div class="pickrow"><button type="button" class="btn sec" id="vvor" aria-label="Vorige situatie">←</button>
-        <select id="vkies" aria-label="Situatie">${SIT.map((x, i) => `<option value="${i}" ${i === V.i ? 'selected' : ''}>${x.n}</option>`).join('')}</select>
+        <select id="vkies" aria-label="Situatie">${sits().map(i => `<option value="${i}" ${i === V.i ? 'selected' : ''}>${SIT[i].n}</option>`).join('')}</select>
         <button type="button" class="btn sec" id="vvol" aria-label="Volgende situatie">→</button></div></div>
-    ${inhoud}${legUitBlok('Leg uit', SIT_LU[V.i], 'lu-vrij-' + V.i)}</section>`;
+    ${inhoud}${legUitBlok('Leg uit', (!vwo() && SIT_LU_HAVO[V.i]) || SIT_LU[V.i], 'lu-vrij-' + V.i)}</section>`;
   const kies = i => { startVrij(i); renderVrij(); };
+  const schuif = d => { const l = sits(); kies(l[(l.indexOf(V.i) + d + l.length) % l.length]); };
   $('#vkies').onchange = e => kies(+e.target.value);
   verbergEcht(); if ($('#echtknop')) $('#echtknop').onclick = () => toonEcht(s.echt);
-  $('#vvor').onclick = () => kies((V.i - 1 + SIT.length) % SIT.length); $('#vvol').onclick = () => kies((V.i + 1) % SIT.length);
+  $('#vvor').onclick = () => schuif(-1); $('#vvol').onclick = () => schuif(1);
   if (s.slinger) return bindSlinger();
   if (s.touw) return bindTouw();
   bindBaan(s);
@@ -752,8 +765,8 @@ function bindBaan(s) {
     const r = vrijR(s), v = vrijV(s), m = s.m || 1000, Ek = 0.5 * m * v * v, Eg = M.eGrav(m, b.M, r);
     $('#vaO').textContent = `${fmt(V.a, 4)} ${aU}`; $('#vvO').textContent = `${fmt(V.v, 3)} ${vU}`; $('#vhO').textContent = `${V.hoek}°`;
     $('#o_r').textContent = fmtE(r, 'm'); $('#o_f').textContent = fmtE(M.fGrav(m, b.M, r), 'N');
-    $('#o_vc').textContent = fmtE(M.vCirkel(b, r) / (s.ms ? 1 : 1e3), vU); $('#o_ve').textContent = fmtE(M.vOntsnap(b, r) / (s.ms ? 1 : 1e3), vU);
-    $('#o_e').innerHTML = `${fmt(Ek, 3)} + (${fmt(Eg, 3)}) = <b>${fmt(Ek + Eg, 3)}</b> J`;
+    $('#o_vc').textContent = fmtE(M.vCirkel(b, r) / (s.ms ? 1 : 1e3), vU); if (vwo()) $('#o_ve').textContent = fmtE(M.vOntsnap(b, r) / (s.ms ? 1 : 1e3), vU);
+    if (vwo()) $('#o_e').innerHTML = `${fmt(Ek, 3)} + (${fmt(Eg, 3)}) = <b>${fmt(Ek + Eg, 3)}</b> J`;
     const det = $('#modeldet'); if (det?.open) toonModel(s);
   };
   const herteken = () => { werk(); voorbeeld(); $('#vfb').className = 'fb'; $('#vfb').textContent = ''; };
@@ -761,18 +774,18 @@ function bindBaan(s) {
   $('#vv').oninput = e => { V.v = +e.target.value; herteken(); };
   $('#vh').oninput = e => { V.hoek = +e.target.value; herteken(); };
   $('#bc').onclick = () => { V.v = +(M.vCirkel(b, vrijR(s)) / (s.ms ? 1 : kmps)).toFixed(4); V.hoek = 0; $('#vv').value = V.v; $('#vh').value = 0; herteken(); };
-  $('#bo').onclick = () => { V.v = +(M.vOntsnap(b, vrijR(s)) / (s.ms ? 1 : kmps) * 1.001).toFixed(4); $('#vv').value = V.v; herteken(); };
+  if ($('#bo')) $('#bo').onclick = () => { V.v = +(M.vOntsnap(b, vrijR(s)) / (s.ms ? 1 : kmps) * 1.001).toFixed(4); $('#vv').value = V.v; herteken(); };
   $('#lanceer').onclick = () => {
     const p = $('#vpred').value, d = baanDesc(s, false), info = M.baanInfo(b, vrijR(s), vrijV(s), V.hoek);
     toonScene(d, [s.n, `${M.SOORT_TEKST[info.soort][0].toUpperCase() + M.SOORT_TEKST[info.soort].slice(1)}${info.gebonden && info.soort !== 'neer' ? ` · omlooptijd ${fmtTijd(info.T)}` : ''}`]);
     $('#vfb').className = 'fb'; $('#vfb').textContent = ''; let gemeld = false;
     S.opEinde = () => { if (gemeld) return; gemeld = true; const fb = $('#vfb'); if (!fb) return; const uit = M.SOORT_TEKST[info.soort];
-      fb.className = 'fb info'; fb.innerHTML = `<b>De baan: ${uit}.</b> ${info.soort === 'cirkel' || info.soort === 'ellips' ? `E<sub>tot</sub> &lt; 0: gebonden. Omlooptijd ${fmtTijd(info.T)}.` : info.soort === 'weg' ? 'E<sub>tot</sub> ≥ 0: de gravitatie houdt hem niet meer vast.' : 'De baan raakt het oppervlak.'}${p ? (p === info.soort ? ' Je voorspelling klopt.' : ' Je voorspelling klopte niet.') : ''}`; };
+      fb.className = 'fb info'; fb.innerHTML = `<b>De baan: ${uit}.</b> ${info.soort === 'cirkel' || info.soort === 'ellips' ? `${vwo() ? 'E<sub>tot</sub> &lt; 0: gebonden. ' : ''}Omlooptijd ${fmtTijd(info.T)}.` : info.soort === 'weg' ? (vwo() ? 'E<sub>tot</sub> ≥ 0: de' : 'De') + ' gravitatie houdt hem niet meer vast.' : 'De baan raakt het oppervlak.'}${p ? (p === info.soort ? ' Je voorspelling klopt.' : ' Je voorspelling klopte niet.') : ''}`; };
     $('#vpred').value = '';
   };
-  $('#modeldet').ontoggle = e => { V.modelOpen = e.target.open; if (e.target.open) toonModel(s); };
+  if ($('#modeldet')) $('#modeldet').ontoggle = e => { V.modelOpen = e.target.open; if (e.target.open) toonModel(s); };
   bindTaal('taalV', () => { renderVrij(); });
-  $('#vdt').onchange = e => { V.stappen = +e.target.value; herteken(); };
+  if ($('#vdt')) $('#vdt').onchange = e => { V.stappen = +e.target.value; herteken(); };
   werk();
 }
 function toonModel(s) {
@@ -830,6 +843,8 @@ const REEKSEN = [
     { id: 'cb-breekt', t: 'Het touw breekt', p: 'Valt de kracht weg, dan gaat de steen <b>rechtdoor langs de raaklijn</b>. Hij vliegt niet naar buiten.', sc: { type: 'cirkel', obj: 'steen', kracht: 'F<sub>s</sub>', touw: true, breek: true } },
     { id: 'cb-auto', t: 'Een auto in de bocht', p: 'Bij een auto levert de <b>wrijvingskracht</b> F<sub>mpz</sub>. Rijd je te hard, of is de weg glad, dan is de wrijving te klein en vliegt de auto uit de bocht.', sc: { type: 'cirkel', obj: 'auto', kracht: 'F<sub>w</sub>', centrum: 'middelpunt bocht' } },
     { id: 'cb-satelliet', t: 'Een satelliet', p: 'Bij een satelliet levert de <b>gravitatiekracht</b> F<sub>mpz</sub>: G·m·M/r² = m·v²/r. Met v = 2πr/T volgt <b>r³/T² = G·M/4π²</b> (derde wet van Kepler).', sc: { type: 'baan', body: 'aarde', h: 2000e3, label: 'satelliet', view: 'baan' } },
+    { id: 'cb-satelliet-havo', niv: 'havo', t: 'Een satelliet', p: 'Bij een satelliet levert de <b>gravitatiekracht</b> F<sub>mpz</sub>: G·m·M/r² = m·v²/r. Daaruit volgt <b>v = √(G·M/r)</b>. Weet je v, dan vind je de omlooptijd met <b>T = 2π·r/v</b>.', sc: { type: 'baan', body: 'aarde', h: 2000e3, label: 'satelliet', view: 'baan' } },
+    { id: 'cb-geo-havo', niv: 'havo', t: 'Geostationair', p: 'Een geostationaire satelliet draait in 24 uur rond, boven de evenaar. Dan blijft hij boven hetzelfde punt (het driehoekje). Alleen op zo’n <b>36 000 km</b> hoogte is F<sub>g</sub> precies de F<sub>mpz</sub> die daarvoor nodig is.', sc: { type: 'baan', body: 'aarde', h: 35786e3, label: 'satelliet', draai: true, view: 'baan' } },
     { id: 'cb-geo', t: 'Geostationair', p: 'Een geostationaire satelliet draait in 24 uur rond, boven de evenaar. Dan blijft hij boven hetzelfde punt (het driehoekje). Uit r³/T² = GM/4π² volgt r = 4,2 × 10⁷ m: zo’n <b>36 000 km</b> boven het oppervlak.', sc: { type: 'baan', body: 'aarde', h: 35786e3, label: 'satelliet', draai: true, view: 'baan' } }] },
   { n: 'Ellipsen en Kepler', stappen: [
     { id: 'ke-ellips', t: 'Een ellipsbaan', p: 'Planeten en kometen draaien in een <b>ellips</b>. De zon staat in een brandpunt, niet in het midden. P is het perihelium (dichtbij), A het aphelium (ver weg).', sc: { type: 'ellips', stil: true, view: 'baan' } },
@@ -843,6 +858,11 @@ const REEKSEN = [
     { id: 'zs-zon', t: 'Gezien vanaf de zon', p: 'Jupiter beweegt met 13 km/s om de zon. Na de passage beweegt de sonde <b>mee met Jupiter</b>. Vanaf de zon gezien heeft hij snelheid gewonnen.', sc: { type: 'slinger', frame: 'zon' } },
     { id: 'zs-energie', t: 'Waar komt de energie vandaan?', p: 'De sonde krijgt bewegingsenergie van Jupiter. Jupiter is zo zwaar dat zijn eigen snelheid daardoor niet merkbaar verandert.', sc: { type: 'slinger', frame: 'zon' } }] }
 ];
+/* Per niveau. Op havo komt Cirkelbeweging vóór Newtons kanon, want het kanon gebruikt F_mpz. */
+const VWO_STAP = ['gk-energie', 'nk-ellips', 'nk-ontsnappen', 'cb-satelliet', 'cb-geo'];
+const RKS_VWO = REEKSEN.map((r, lu) => ({ n: r.n, lu, stappen: r.stappen.filter(x => x.niv !== 'havo') }));
+const RKS_HAVO = [0, 3, 1].map(lu => ({ n: REEKSEN[lu].n, lu, stappen: REEKSEN[lu].stappen.filter(x => !VWO_STAP.includes(x.id)) }));
+let RKS = vwo() ? RKS_VWO : RKS_HAVO;
 let WR = 0, WI = 0, SPEEL = null, SPEELT = null;
 function stopSpelen() { clearTimeout(SPEEL); SPEELT = null; }
 function speel(soort) { stopSpelen(); if (soort === 'alles') WR = 0; gaWalk(0, false, true); SPEELT = soort; renderUitleg(); plan(); }
@@ -851,41 +871,41 @@ function plan() {
   SPEEL = setTimeout(() => {
     if (!SPEELT || TAB !== 'uitleg') { SPEELT = null; return; }
     if (PAUZE) return plan();
-    if (WI < REEKSEN[WR].stappen.length - 1) gaWalk(WI + 1, false, true);
-    else if (SPEELT === 'alles' && WR < REEKSEN.length - 1) { WR++; gaWalk(0, false, true); }
+    if (WI < RKS[WR].stappen.length - 1) gaWalk(WI + 1, false, true);
+    else if (SPEELT === 'alles' && WR < RKS.length - 1) { WR++; gaWalk(0, false, true); }
     else { SPEELT = null; renderUitleg(); return; }
     plan();
   }, RM ? 9000 : 7500);
 }
 function gaWalk(i, alleenBeeld = false, doorSpeler = false) {
-  if (!doorSpeler) stopSpelen(); WI = i; const w = REEKSEN[WR].stappen[WI];
+  if (!doorSpeler) stopSpelen(); WI = i; const w = RKS[WR].stappen[WI];
   toonScene(w.sc, [w.t, kaal(w.p).split('. ')[0] + '.']);
   if (!alleenBeeld) renderUitleg();
 }
 function renderUitleg() {
-  const rk = REEKSEN[WR], w = rk.stappen[WI];
+  const rk = RKS[WR], w = rk.stappen[WI];
   $('#left').innerHTML = `<section class="card walk"><h2>Stap voor stap</h2>
-    <div class="wex" role="group" aria-label="Onderwerp">${REEKSEN.map((r, i) => `<button type="button" class="chipbtn" data-r="${i}" aria-pressed="${i === WR}">${r.n}</button>`).join('')}</div>
+    <div class="wex" role="group" aria-label="Onderwerp">${RKS.map((r, i) => `<button type="button" class="chipbtn" data-r="${i}" aria-pressed="${i === WR}">${r.n}</button>`).join('')}</div>
     <div class="wprog">Stap ${WI + 1} van ${rk.stappen.length}<span class="wdots">${rk.stappen.map((_, i) => `<button type="button" aria-label="Stap ${i + 1}" class="${i < WI ? 'done' : ''} ${i === WI ? 'on' : ''}" data-w="${i}"></button>`).join('')}</span></div>
     <div class="wstep"><h3>${WI + 1}. ${w.t}</h3><p>${w.p}</p></div>
     ${w.model ? `<div class="taalrij">${taalKnop('taalU')}</div>${modelHtml(INST.taal, { M: '5.972E24', m: '1000', x: '0', y: E(HL.aarde.R + 1e6), vx: '-8200', vy: '0', dt: w.sc.stappen ? E(M.omloop(HL.aarde, M.baanInfo(HL.aarde, HL.aarde.R + 1e6, 8200).a) / w.sc.stappen) : '5' })}` : ''}
-    ${UitlegHulp.html(w.id, HULP, { titel: w.t, laatste: WR === REEKSEN.length - 1 && WI === rk.stappen.length - 1 })}
+    ${UitlegHulp.html(w.id, HULP, { titel: w.t, laatste: WR === RKS.length - 1 && WI === rk.stappen.length - 1 })}
     <div class="actions"><button type="button" class="btn sec" id="wvor" ${WI === 0 ? 'disabled' : ''}>← Vorige</button><button type="button" class="btn" id="wvol" ${WI === rk.stappen.length - 1 ? 'disabled' : ''}>Volgende →</button><button type="button" class="btn sec" id="wspeel">${SPEELT === 'reeks' ? '■ Stop' : '▶ Speel deze reeks af'}</button></div>
-    <div class="actions"><button type="button" class="btn ${SPEELT === 'alles' ? 'sec' : ''}" id="walles">${SPEELT === 'alles' ? '■ Stop met afspelen' : `▶ Speel alle ${REEKSEN.length} onderdelen af`}</button>${SPEELT === 'alles' ? `<span class="small" aria-live="polite">Onderwerp ${WR + 1} van ${REEKSEN.length} · stap ${WI + 1} van ${rk.stappen.length}. Pauzeren kan onder het beeld.</span>` : ''}</div>${legUitBlok('Leg uit: wat zie je in het beeld?', REEKS_LU[WR], 'lu-uitleg-' + WR)}</section>
+    <div class="actions"><button type="button" class="btn ${SPEELT === 'alles' ? 'sec' : ''}" id="walles">${SPEELT === 'alles' ? '■ Stop met afspelen' : `▶ Speel alle ${RKS.length} onderdelen af`}</button>${SPEELT === 'alles' ? `<span class="small" aria-live="polite">Onderwerp ${WR + 1} van ${RKS.length} · stap ${WI + 1} van ${rk.stappen.length}. Pauzeren kan onder het beeld.</span>` : ''}</div>${legUitBlok('Leg uit: wat zie je in het beeld?', vwo() ? REEKS_LU[rk.lu] : REEKS_LU[rk.lu].filter(z => !/ellips|energiediagram/.test(z)), 'lu-uitleg-' + WR)}</section>
     <section class="card uitleg"><h2>Formules</h2>
       <table class="formules"><thead><tr><th>Formule</th><th>Betekenis</th></tr></thead><tbody>
         <tr><td>F<sub>g</sub> = G·m·M/r²</td><td>gravitatiekracht; r tussen de middelpunten</td></tr>
         <tr><td>g = G·M/R²</td><td>valversnelling aan het oppervlak</td></tr>
         <tr><td>F<sub>A op B</sub> = −F<sub>B op A</sub></td><td>derde wet van Newton</td></tr>
-        <tr><td>E<sub>g</sub> = −G·m·M/r</td><td>gravitatie-energie; 0 op oneindige afstand</td></tr>
-        <tr><td>v = √(2·G·M/R)</td><td>ontsnappingssnelheid</td></tr>
+        ${vwo() ? `<tr><td>E<sub>g</sub> = −G·m·M/r</td><td>gravitatie-energie; 0 op oneindige afstand</td></tr>
+        <tr><td>v = √(2·G·M/R)</td><td>ontsnappingssnelheid</td></tr>` : ''}
         <tr><td>v = 2π·r/T</td><td>baansnelheid</td></tr>
         <tr><td>F<sub>mpz</sub> = m·v²/r</td><td>middelpuntzoekende kracht</td></tr>
-        <tr><td>r³/T² = G·M/4π²</td><td>cirkelbaan (bij een ellips: a in plaats van r)</td></tr></tbody></table></section>
+        ${vwo() ? '<tr><td>r³/T² = G·M/4π²</td><td>cirkelbaan (bij een ellips: a in plaats van r)</td></tr>' : '<tr><td>v = √(G·M/r)</td><td>satelliet in een cirkelbaan; volgt uit F<sub>g</sub> = F<sub>mpz</sub></td></tr>'}</tbody></table></section>
     <section class="card"><h2>Zo pak je een opgave aan</h2><ol>
       <li><b>r</b> meet je vanaf het middelpunt: r = R + h.</li><li>Reken alles om naar m, kg en s.</li>
       <li>Bij een cirkelbaan: welke kracht levert F<sub>mpz</sub>? Stel die gelijk aan m·v²/r.</li>
-      <li>Grote hoogteverschillen: gebruik E<sub>g</sub> = −GmM/r, niet m·g·h.</li><li>Controleer je antwoord: klopt de grootte-orde?</li></ol></section>`;
+      ${vwo() ? '<li>Grote hoogteverschillen: gebruik E<sub>g</sub> = −GmM/r, niet m·g·h.</li>' : ''}<li>Controleer je antwoord: klopt de grootte-orde?</li></ol></section>`;
   bindTaal('taalU', renderUitleg);
   $('#left').querySelectorAll('[data-r]').forEach(b => b.onclick = () => { WR = +b.dataset.r; gaWalk(0); });
   $('#wvor').onclick = () => gaWalk(WI - 1); $('#wvol').onclick = () => gaWalk(WI + 1);
@@ -895,9 +915,29 @@ function renderUitleg() {
   UitlegHulp.koppel({ gaNaar: gaNaarStap });
 }
 /* Hulpknoppen onder een stap (gedeeld/uitleghulp.js): naar een stap springen via zijn vaste ID. */
-function gaNaarStap(id) { REEKSEN.forEach((r, ri) => r.stappen.forEach((x, si) => { if (x.id === id) { WR = ri; gaWalk(si); } })); }
+function gaNaarStap(id) { RKS.forEach((r, ri) => r.stappen.forEach((x, si) => { if (x.id === id) { WR = ri; gaWalk(si); } })); }
 document.addEventListener('keydown', e => { if (TAB !== 'uitleg' || e.target.closest('input,select,textarea,nav')) return;
-  if (e.key === 'ArrowRight' && WI < REEKSEN[WR].stappen.length - 1) gaWalk(WI + 1); if (e.key === 'ArrowLeft' && WI > 0) gaWalk(WI - 1); });
+  if (e.key === 'ArrowRight' && WI < RKS[WR].stappen.length - 1) gaWalk(WI + 1); if (e.key === 'ArrowLeft' && WI > 0) gaWalk(WI - 1); });
+
+/* =====================================================================
+   NIVEAU
+   ===================================================================== */
+function zetNiv(n, opslaan) {
+  NIV = n; RKS = vwo() ? RKS_VWO : RKS_HAVO; Niveau.regel(NIVS, n);
+  document.querySelectorAll('#niv button').forEach(b => b.setAttribute('aria-pressed', String(b.dataset.n === n)));
+  document.querySelector('[aria-label="Weergave"]').hidden = !vwo(); if (!vwo()) zetView('baan');
+  document.querySelector('.leren-link').href = '../../leren/index.html?lab=gravitatielab' + (vwo() ? '' : '-havo');
+  if (opslaan) { bewaar('niveau', n); Niveau.bewaar(NIVS, n); }
+}
+document.querySelectorAll('#niv button').forEach(b => b.onclick = () => {
+  if (b.dataset.n === NIV) return;
+  const id = RKS[WR].stappen[WI].id.replace(/-havo$/, '');
+  stopSpelen(); zetNiv(b.dataset.n, true); R = null; Q = null; $('#score').textContent = '';
+  WR = WI = 0; RKS.forEach((r, ri) => r.stappen.forEach((x, si) => { if (x.id.replace(/-havo$/, '') === id) { WR = ri; WI = si; } }));
+  if (!sits().includes(V.i)) V.i = 0;
+  kiesTab(TAB);
+});
+zetNiv(NIV, false);
 
 maat();
 /* Terug van een hulplink naar een ander lab: verder bij de stap waar de leerling was. Het losse beginscript klikt anders alsnog op

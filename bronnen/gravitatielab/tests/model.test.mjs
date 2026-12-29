@@ -106,3 +106,16 @@ test('krachten en versnellingen wijzen bij aantrekken naar elkaar toe en bij duw
   }
   assert.equal(M.GENERATORS.gFBereken().scene.duwt, undefined);
 });
+
+test('havo: geldige vragen, zonder stof die alleen bij vwo hoort', () => {
+  M.zetSeed(11);
+  for (const l of M.LEVELS_HAVO) for (let n = 0; n < 120; n++) {
+    const q = M.maakVraag(l.id, n);
+    const tekst = JSON.stringify([q.ask, q.big, q.ctx, q.steps, q.legUit]);
+    assert.doesNotMatch(tekst, /ontsnap|gravitatie-energie|Kepler|impuls|ellips|elektron|E<sub>g|NaN|undefined/i, q.gen);
+    assert.equal(q.steps.filter(s => s.kern).length, 1, q.gen);
+    assert.ok(q.legUit?.length, q.gen);
+    for (const s of q.steps) if (s.t === 'num') { assert.ok(Number.isFinite(s.ans)); (s.diag || []).forEach(([w]) => assert.equal(M.controleer(s, String(w)).ok, false, q.gen + ' ' + s.titel)); }
+      else { assert.equal(new Set(s.opties).size, s.opties.length, q.gen); assert.ok(s.opties[s.goed]); }
+  }
+});

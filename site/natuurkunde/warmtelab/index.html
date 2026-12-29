@@ -80,6 +80,7 @@
     <p><b>Deeltjes.</b> In een vaste stof trillen de deeltjes op een vaste plek, in een vloeistof zitten ze dicht op elkaar en schuiven ze langs elkaar, in een gas bewegen ze vrij door het hele vak. De snelheid van de deeltjes is een overdreven model: het verschil tussen 20 °C en 100 °C is in het echt kleiner. De gedeelde deeltjesmodule (<code>gedeeld/deeltjes.js</code>) heeft geen temperatuurknop; daarom tekent dit lab zijn eigen eenvoudige deeltjes.</p>
     <p><b>Uitzetten.</b> De uitzetting per meter bij 100 °C is afgerond (aluminium 2,3 mm, messing 1,9, koper 1,7, staal en beton 1,2, glas 0,8) en staat altijd in de opgave. De vmbo-Binas heeft er geen formule voor. Op havo/vwo staat ΔL = α · L<sub>0</sub> · ΔT in tabel 35C1, kolom <i>overige</i>. In het beeld is de uitzetting ruim honderd keer te groot getekend, en het buigen van het bimetaal is ook overdreven. De sluittemperatuur van 80 °C is een voorbeeld. Water wijkt af: tussen 0 en 4 °C krimpt het juist bij opwarmen, en ijs neemt meer ruimte in dan water.</p>
     <p><b>Kelvin.</b> Het lab rekent met 0 K = −273 °C (Binas vmbo tabel 1). Havo/vwo: 273,15 (tabel 35C1). Een antwoord met 273,15 wordt ook goed gerekend. Het beeld gebruikt een ideaal gas: de gemiddelde snelheid gaat met de wortel van de temperatuur in kelvin. Een echt gas wordt eerder vloeibaar of vast. Ook vlak bij 0 K houdt een stof een klein beetje bewegingsenergie. Dat laat het lab weg.</p>
+    <p><b>Warmtepomp en debiet (havo).</b> De syllabus havo (C2) vraagt een warmtepomp energetisch te bekijken: welke energieën vergelijk je voor een goede maat voor de efficiëntie? Het lab gebruikt daarvoor de COP. De koelkringloop zelf staat in het techniek-lab <i>Warmtepomp en koelkast</i>. Debiet hoort bij D1, met stroming door buizen. De syllabus geeft er geen formule bij: Q = A · v volgt uit het volume van een cilinder. In de tekening is het water overal even snel; in het echt stroomt het langs de wand langzamer.</p>
     <p><b>Isoleren.</b> De percentages warmteverlies per deel van het huis zijn ronde voorbeeldwaarden.</p>
   </details>
 </div>
@@ -88,7 +89,7 @@
 <!-- over-dit-onderdeel: gemaakt door tools/over_onderdeel.py -->
 <details class="over-onderdeel" style="max-width:68ch;margin:32px auto 16px;padding:0 16px;font-size:15px;line-height:1.5;color:#4a5568">
 <summary style="cursor:pointer;padding:12px 0">Over dit onderdeel</summary>
-<p>Verwarm stoffen en zie de deeltjes sneller bewegen. Oefen temperatuur en warmte, geleiding, stroming, straling en isoleren, soortelijke warmte, Q = m · c · ΔT, Q op = Q af, smelten en koken, uitzetten en krimpen, bimetaal, kelvin en het absolute nulpunt. Voor havo/vwo ook smeltwarmte, warmtestroom door een muur en de stookwaarde van aardgas.</p>
+<p>Verwarm stoffen en zie de deeltjes sneller bewegen. Oefen temperatuur en warmte, geleiding, stroming, straling en isoleren, soortelijke warmte, Q = m · c · ΔT, Q op = Q af, smelten en koken, uitzetten en krimpen, bimetaal, kelvin en het absolute nulpunt. Voor havo/vwo ook smeltwarmte, warmtestroom door een muur, de stookwaarde van aardgas, de warmtepomp met COP en debiet door een buis.</p>
 <p>Natuurkunde · Gassen en materialen · beide</p>
 <p>Wat je hier leert:</p>
 <ul><li>Je kunt uitleggen wat het verschil is tussen temperatuur en warmte.</li><li>Je kunt geleiding, stroming en straling herkennen.</li><li>Je kunt uitleggen hoe je warmteverlies in een huis kleiner maakt.</li><li>Je kunt uitleggen wat er met de temperatuur gebeurt bij smelten en koken.</li><li>Je kunt uitzetten en krimpen uitleggen met deeltjes en voorbeelden noemen.</li><li>Je kunt uitleggen hoe een bimetaal werkt.</li><li>Je kunt het absolute nulpunt noemen en °C en K in elkaar omrekenen.</li></ul>
@@ -195,13 +196,13 @@ function deeltjesStap(dt){
    ===================================================================== */
 const STD={scene:'opwarmen',stof:'water',stof2:null,vergelijk:false,m:500,P:1000,t:0,Tb:20,Te:null,toonT:true,ketel:false,
   modus:'geleiding',verberg:false,materiaal:'koper',iso:{dak:false,muur:false,glas:false},
-  blok:'koper',m1:300,T1:90,m2:400,T2:20,f:1,fase:null,tijd:0,wand:'baksteen',A:10,d:0.25,dT:15,metaal:'koper',L:10,T:20,klaar:false};
+  blok:'koper',m1:300,T1:90,m2:400,T2:20,f:1,fase:null,tijd:0,wand:'baksteen',A:10,d:0.25,dT:15,metaal:'koper',L:10,T:20,E:1.5,cop:3,letters:false,dcm:8,v:.5,smal:false,los:false,gegevenV:false,klaar:false};
 let B={...STD};
 function zetBeeld(o){B={...STD,...o};tekenBeeld();}
 // LEEFT geeft per beeld het bewegende deel; de lus ververst alleen dat deel
 let LEEFT=null,KLOK=2.6;
 const laag=f=>{LEEFT=f;return `<g id="leeft">${f(KLOK)}</g>`;};
-function tekenBeeld(){LEEFT=null;if(B.scene!=='smelten')DEEL.vakken=[];({opwarmen:tekenOpwarmen,transport:tekenTransport,mengen:tekenMengen,smelten:tekenSmelten,wand:tekenWand,uitzetten:tekenUitzetten,kelvin:tekenKelvin})[B.scene]();svg.classList.toggle('gepauzeerd',PAUZE);}
+function tekenBeeld(){LEEFT=null;if(B.scene!=='smelten')DEEL.vakken=[];({opwarmen:tekenOpwarmen,transport:tekenTransport,mengen:tekenMengen,smelten:tekenSmelten,wand:tekenWand,pomp:tekenPomp,leiding:tekenLeiding,uitzetten:tekenUitzetten,kelvin:tekenKelvin})[B.scene]();svg.classList.toggle('gepauzeerd',PAUZE);}
 const KOOK={water:100,alcohol:78};
 function Tvan(stof,t){const s=K.STOFFEN[stof];return K.opwarmen(B.P,t,B.m,s.c,B.Tb,KOOK[stof]??Infinity);}
 
@@ -372,6 +373,37 @@ function tekenWand(){
   svg.innerHTML=g;svg.setAttribute('aria-label',`Warmte stroomt door ${Wd.naam} van binnen naar buiten.`);
 }
 
+/* ---------- warmtepomp: de breedte van een pijl hoort bij de hoeveelheid energie ---------- */
+function tekenPomp(){
+  const {warm,koud}=K.pomp(B.E,B.cop),k=Math.min(12,96/warm),ver=B.verberg&&!B.klaar,w=x=>Math.max(3,x*k),y=170;
+  const pijl=(x1,x2,b,kl)=>`<path d="M${x1} ${f1(y-b/2)}H${x2-26}V${f1(y-b/2-12)}L${x2} ${y}L${x2-26} ${f1(y+b/2+12)}V${f1(y+b/2)}H${x1}Z" fill="${kl}" opacity=".85"/><path d="M${x1+6} ${y}H${x2-14}" stroke="#fff" stroke-width="3" class="stroomlijn"/>`;
+  let g=`<rect width="215" height="${H}" fill="#dbeafe"/><rect x="215" width="425" height="${H}" fill="#fff7ed"/><path d="M215 0V${H}" stroke="${INK}" stroke-width="4"/>`;
+  g+=pijl(60,250,w(koud),KOUD)+pijl(385,590,w(warm),WARM);
+  const e=w(B.E),x=318;g+=`<path d="M${f1(x-e/2)} 318V268H${f1(x-e/2-10)}L${x} 244L${f1(x+e/2+10)} 268H${f1(x+e/2)}V318Z" fill="#a16207"/>`;
+  g+=`<rect x="250" y="96" width="135" height="148" rx="10" fill="#fff" stroke="${INK}" stroke-width="3"/>`+tekst(x,164,'warmte-',INK,'middle',19,'font-weight="700"')+tekst(x,188,'pomp',INK,'middle',19,'font-weight="700"');
+  g+=tekst(107,34,'buiten: koud',KOUD,'middle',19,'font-weight="700"')+tekst(480,34,'binnen: warm',WARM,'middle',19,'font-weight="700"');
+  const n=x=>B.letters?'':ver?' = ?':` = ${komma(x)} kWh`;
+  g+=tekst(107,262,'warmte uit de lucht',INK,'middle',17)+tekst(107,286,`Q koud${n(koud)}`,INK,'middle',18,'font-weight="700"');
+  g+=tekst(505,262,'warmte voor het huis',INK,'middle',17)+tekst(505,286,`Q warm${n(warm)}`,INK,'middle',18,'font-weight="700"');
+  g+=tekst(226,344,`elektrische energie${n(B.E)}`,INK,'start',18,'font-weight="700"');
+  svg.innerHTML=g;svg.setAttribute('aria-label',`Een warmtepomp neemt warmte op uit de koude buitenlucht, gebruikt elektrische energie en geeft warmte af aan het huis.${ver||B.letters?'':` ${komma(koud)} kWh uit de lucht plus ${komma(B.E)} kWh elektrisch is ${komma(warm)} kWh warmte.`}`);
+}
+
+/* ---------- debiet: water door een buis, eventueel halverwege half zo wijd ---------- */
+function tekenLeiding(){
+  const h=B.dcm*15,h2=B.smal?h/2:h,y=160,x0=20,xm=320,x1=620,k=B.smal?4:1,ver=B.verberg&&!B.klaar,A=K.doorsnede(B.dcm/100),Q=K.debiet(A,B.v)*1000;
+  let g=`<path d="M${x0} ${y-h/2}H${xm-20}L${xm+20} ${y-h2/2}H${x1}V${y+h2/2}H${xm+20}L${xm-20} ${y+h/2}H${x0}Z" fill="#dbeafe"/><path d="M${x0} ${y-h/2}H${xm-20}L${xm+20} ${y-h2/2}H${x1}M${x0} ${y+h/2}H${xm-20}L${xm+20} ${y+h2/2}H${x1}" fill="none" stroke="${INK}" stroke-width="4"/>`;
+  // s telt langs de wijde buis; in de smalle buis legt hetzelfde water k keer zoveel weg
+  const La=xm-x0,S=La+(x1-xm)/k,rijen=Math.max(2,Math.round(B.dcm/1.6)),n=Math.round(S/30);
+  g+=laag(t=>{let s='';for(let j=0;j<rijen;j++)for(let i=0;i<n;i++){
+    const u=((i+(j%2)*.5)*S/n+t*B.v*90)%S,x=u<La?x0+u:xm+(u-La)*k,m=Math.max(0,Math.min(1,(x-xm+20)/40)),hh=h+(h2-h)*m;
+    s+=`<circle cx="${f1(x)}" cy="${f1(y+((j+.5)/rijen-.5)*(hh-14))}" r="4.5" fill="${KOUD}"/>`;}return s;});
+  const kant=(x,d,v)=>tekst(x,272,`diameter ${komma(d)} cm`,INK,'middle',18)+tekst(x,298,ver&&(B.smal||!B.gegevenV)?'v = ?':`v = ${komma(v)} m/s`,INK,'middle',18,'font-weight="700"');
+  if(!B.los)g+=B.smal?kant(165,B.dcm,B.v)+kant(480,B.dcm/2,B.v*4):kant(W/2,B.dcm,B.v);
+  g+=tekst(W/2,340,B.los?'debiet: hoeveel liter er per seconde langskomt':ver?'debiet Q = ?':`debiet Q = ${komma(Q)} L/s${B.smal?', links en rechts even groot':''}`,INK,'middle',20,'font-weight="700"');
+  svg.innerHTML=g;svg.setAttribute('aria-label',`Water stroomt door een buis met een diameter van ${komma(B.dcm)} cm${B.smal?', die halverwege half zo wijd wordt. In het smalle deel gaat het water sneller':''}.`);
+}
+
 /* ---------- uitzetten: een staaf met deeltjes, of een bimetaal ---------- */
 const DICHT_T=80;   // bij deze temperatuur raakt het bimetaal het contact (voorbeeld)
 const vlam=(x,y,s)=>s>0.02?`<path d="M${f1(x-11*s)} ${y} Q${f1(x-13*s)} ${f1(y-18*s)} ${x} ${f1(y-38*s)} Q${f1(x+13*s)} ${f1(y-18*s)} ${f1(x+11*s)} ${y} Z" fill="#f97316"/>`:'';
@@ -488,12 +520,14 @@ const SCENES=[
   {id:'mengen',n:'Warm en koud samen',t:'Een warm blok gaat in koud water. Warmte gaat van warm naar koud.'},
   {id:'smelten',n:'Smelten en koken',t:'Verwarm ijs van −20 °C. Kijk wat de temperatuur doet bij smelten en koken.'},
   {id:'wand',n:'Warmte door een muur',t:'Hoeveel warmte lekt door glas, baksteen of piepschuim?',min:'hv'},
+  {id:'pomp',n:'Warmtepomp',t:'Breng warmte van buiten naar binnen. Let op de breedte van de pijlen.',min:'hv'},
+  {id:'leiding',n:'Debiet: water door een buis',t:'Hoeveel water stroomt er per seconde door de buis?',min:'hv'},
   {id:'uitzetten',n:'Uitzetten en krimpen',t:'Maak een staaf warm of koud. Kijk naar de deeltjes en de lengte.'},
   {id:'kelvin',n:'Kelvin en het absolute nulpunt',t:'Maak een gas steeds kouder. Hoe koud kan het worden?'},
 ];
 let V=lees('vrij',null)||{};
 V={i:0,stof:'water',stof2:'olijfolie',vergelijk:false,m:500,P:1000,modus:'geleiding',materiaal:'koper',iso:{dak:false,muur:false,glas:false},
-  blok:'koper',m1:300,T1:90,m2:400,T2:20,ms:100,wand:'baksteen',A:10,dmm:250,dT:15,uz:'staaf',metaal:'koper',Lu:10,Tu:20,Tbi:20,Tk:20,legUit:false,...V};
+  blok:'koper',m1:300,T1:90,m2:400,T2:20,ms:100,wand:'baksteen',A:10,dmm:250,dT:15,uz:'staaf',metaal:'koper',Lu:10,Tu:20,Tbi:20,Tk:20,E:1.5,cop:3,dcm:8,vw:.5,smal:false,legUit:false,...V};
 {const i=SCENES.findIndex(s=>s.id===zoek.get('scene'));if(i>=0)V.i=i;}
 function kiesScene(i){V.i=i;V.legUit=false;bewaar('vrij',V);renderVrij();}
 const seg=(naam,lijst,huidig,attr)=>`<span class="seg" role="group" aria-label="${naam}">${lijst.map(([w,t])=>`<button type="button" data-${attr}="${w}" aria-pressed="${huidig===w}">${t}</button>`).join('')}</span>`;
@@ -518,6 +552,10 @@ function renderVrij(){
   if(s.id==='wand')bed=`<div class="knoprij">${seg('Wand',Object.entries(K.WANDEN).map(([k,w])=>[k,w.naam]),V.wand,'wand')}</div>
     ${schuif('swa','Oppervlakte A',1,20,0.5)}${schuif('swd',V.wand==='glas'?'Dikte d (mm)':'Dikte d (mm)',V.wand==='glas'?2:20,V.wand==='glas'?12:400,V.wand==='glas'?1:10)}${schuif('swt','Temperatuurverschil ΔT',5,30,1)}
     <p class="formule">${K.formule('warmtestroom',NIV)}</p><p class="small">Binas tabel 35C4 (alleen havo).</p>`;
+  if(s.id==='pomp')bed=`${schuif('spe','Elektrische energie per uur',0.5,3,0.1)}${schuif('spc','COP',1,6,0.5)}
+    <p class="formule">${K.formule('pomp',NIV)}</p><p class="formule">${K.formule('cop',NIV)}</p><p class="small">Hoe kleiner het temperatuurverschil tussen buiten en binnen, hoe groter de COP. Bij COP 1 werkt hij als een gewone elektrische kachel.</p>`;
+  if(s.id==='leiding')bed=`<div class="knoprij">${seg('Buis',[['nee','overal even wijd'],['ja','halverwege half zo wijd']],V.smal?'ja':'nee','smal')}</div>${schuif('sld','Diameter van de buis',4,12,1)}${schuif('slv','Snelheid van het water',0.1,1,0.1)}
+    <p class="formule">${K.formule('debiet',NIV)}</p>`;
   if(s.id==='uitzetten')bed=`<div class="knoprij">${seg('Wat',[['staaf','staaf'],['bimetaal','bimetaal']],V.uz,'uz')}</div>
     ${V.uz==='staaf'?`<div class="knoprij">${seg('Materiaal',Object.keys(K.UITZET).map(x=>[x,x]),V.metaal,'metaal')}</div>${schuif('sut','Temperatuur',-20,220,10)}${schuif('sul','Lengte bij 20 °C',1,100,1)}`:schuif('sub','Temperatuur',-20,120,5)}
     <div class="knoprij"><button type="button" class="btn sec" id="reset">Terug naar 20 °C</button></div>`;
@@ -545,6 +583,8 @@ function renderVrij(){
   bind('sm1','m1',x=>`${komma(x)} g`);bind('st1','T1',x=>`${x} °C`);bind('sm2','m2',x=>`${komma(x)} g`);bind('st2','T2',x=>`${x} °C`);
   bind('sms','ms',x=>`${komma(x)} g`);bind('swa','A',x=>`${komma(x)} m²`);bind('swd','dmm',x=>`${komma(x)} mm`);bind('swt','dT',x=>`${x} °C`);
   bind('sut','Tu',x=>`${komma(x)} °C`);bind('sul','Lu',x=>`${x} m`);bind('sub','Tbi',x=>`${komma(x)} °C`);bind('skt','Tk',x=>`${komma(x)} °C`);
+  bind('spe','E',x=>`${komma(x)} kWh`);bind('spc','cop',x=>komma(x));bind('sld','dcm',x=>`${x} cm`);bind('slv','vw',x=>`${komma(x)} m/s`);
+  L.querySelectorAll('[data-smal]').forEach(b=>b.onclick=()=>{V.smal=b.dataset.smal==='ja';renderVrij();$(`[data-smal="${b.dataset.smal}"]`).focus();});
   L.querySelectorAll('[data-uz]').forEach(b=>b.onclick=()=>{V.uz=b.dataset.uz;renderVrij();$(`[data-uz="${V.uz}"]`).focus();});
   L.querySelectorAll('[data-metaal]').forEach(b=>b.onclick=()=>{V.metaal=b.dataset.metaal;renderVrij();$(`[data-metaal="${V.metaal}"]`).focus();});
   L.querySelectorAll('[data-tk]').forEach(b=>b.onclick=()=>{V.Tk=+b.dataset.tk;$('#skt').value=V.Tk;$('#sktw').textContent=`${komma(V.Tk)} °C`;start();});
@@ -567,6 +607,7 @@ function start(){
     mengen:{scene:'mengen',blok:V.blok,m1:V.m1,T1:V.T1,m2:V.m2,T2:V.T2,f:0},
     smelten:{scene:'smelten',m:V.ms,tijd:0},
     wand:{scene:'wand',wand:V.wand,A:V.A,d:V.dmm/1000,dT:V.dT},
+    pomp:{scene:'pomp',E:V.E,cop:V.cop},leiding:{scene:'leiding',dcm:V.dcm,v:V.vw,smal:V.smal},
     uitzetten:{scene:'uitzetten',modus:V.uz,metaal:V.metaal,L:V.Lu,T:V.uz==='staaf'?V.Tu:V.Tbi},
     kelvin:{scene:'kelvin',T:V.Tk}}[s.id];
   zetBeeld({...o,klaar:s.id!=='mengen'});vrijBij(true);speelKnop();   // mengen begint met het blok boven het water
@@ -616,6 +657,21 @@ function vrijBij(volledig=true){
     uit=`P = λ · A · ΔT / d = ${komma(K.WANDEN[V.wand].lw)} · ${komma(V.A)} · ${V.dT} / ${komma(V.dmm/1000)} = <b>${komma(P)} W</b>. Een kleine λ (zoals piepschuim) en een grote dikte d geven weinig warmteverlies.`;
     legenda([[WARM,'warmtestroom']]);
   }
+  if(s.id==='pomp'){
+    const {warm,koud}=K.pomp(V.E,V.cop);
+    rijen=[['Warmte uit de buitenlucht',`${komma(koud)} kWh`],['Elektrische energie',`${komma(V.E)} kWh`],['Warmte voor het huis',`${komma(warm)} kWh`],['Een elektrische kachel gebruikt hiervoor',`${komma(warm)} kWh`]];
+    cap=[`COP = ${komma(V.cop)}`,V.cop===1?'Alle warmte komt uit het stopcontact, zoals bij een elektrische kachel.':'Het huis krijgt meer warmte dan de elektrische energie die je betaalt.'];
+    uit=`Alles wat erin gaat, komt eruit: ${komma(koud)} + ${komma(V.E)} = <b>${komma(warm)} kWh</b>. De pomp maakt dus geen energie. Voor de efficiëntie vergelijk je de warmte voor het huis met de elektrische energie: ${komma(warm)} / ${komma(V.E)} = <b>${komma(V.cop)}</b>.`;
+    legenda([[KOUD,'warmte uit de lucht'],['#a16207','elektrische energie'],[WARM,'warmte voor het huis']]);
+  }
+  if(s.id==='leiding'){
+    const A=K.doorsnede(V.dcm/100),Q=K.debiet(A,V.vw);
+    rijen=[['Doorsnede A',`${komma(A*1e4)} cm²`],['Debiet Q',`${komma(Q*1000)} L/s`],['Per minuut',`${komma(Q*60000)} L`]];
+    if(V.smal)rijen.push(['Snelheid in het smalle deel',`${komma(V.vw*4)} m/s`]);
+    cap=[`Q = ${komma(Q*1000)} L/s`,V.smal?'Er lekt niets weg. Het debiet is overal gelijk, dus het water gaat in het smalle deel sneller.':'Wijder of sneller: dan stroomt er meer water per seconde.'];
+    uit=`In 1 seconde schuift het water ${komma(V.vw)} m op. Dat is een cilinder met volume A · v = ${komma(A)} · ${komma(V.vw)} = <b>${komma(Q)} m³</b> per seconde.${V.smal?' Half zo wijd betekent een 4 keer zo kleine doorsnede. Het water moet daar dus 4 keer zo snel.':''}`;
+    legenda([[KOUD,'water']]);
+  }
   if(s.id==='uitzetten'){
     const T=B.T,S=K.UITZET[V.metaal],dL=K.uitzetting(S.u,V.Lu,T-20),anders=T>20?'langer':'korter';
     if(V.uz==='staaf'){
@@ -661,6 +717,10 @@ const WALK=[
   {id:'smeltwarmte',t:'Smeltwarmte',min:'hv',p:'Om 1 kg ijs van 0 °C te smelten is 334 · 10³ J nodig: de <b>soortelijke smeltwarmte</b> r<sub>s</sub>. <b>Q<sub>s</sub> = r<sub>s</sub> · m</b> (Binas tabel 11 en 35C4).',b:{scene:'smelten',m:100,fase:'smelten'}},
   {id:'warmtestroom',t:'Warmtestroom',min:'hv',p:'Door een muur lekt warmte: <b>P = λ · A · ΔT / d</b> (Binas 35C4, havo). λ is de warmtegeleidingscoëfficiënt: hoe kleiner, hoe beter het materiaal isoleert.',b:{scene:'wand',wand:'baksteen',A:10,d:0.25,dT:15}},
   {id:'verbranden',t:'Verbranden',min:'hv',p:'Bij verbranden komt chemische energie vrij. Voor aardgas: <b>E<sub>ch</sub> = r<sub>V</sub> · V</b>, met r<sub>V</sub> = 32 · 10⁶ J/m³ voor Gronings aardgas (Binas 28B). Een cv-ketel geeft een deel daarvan aan het water.',b:{scene:'opwarmen',stof:'water',m:2000,P:2000,t:200,tmax:300,ketel:true}},
+  {id:'warmtepomp',t:'Warmtepomp',min:'hv',p:'Een <b>warmtepomp</b> brengt warmte van een koude plek naar een warme plek. Dat gaat niet vanzelf: er is elektrische energie voor nodig. Het huis krijgt de warmte van buiten én de elektrische energie: <b>Q<sub>warm</sub> = Q<sub>koud</sub> + E<sub>elektrisch</sub></b>.',b:{scene:'pomp',E:1.5,cop:3}},
+  {id:'warmtepomp-cop',t:'Hoe zuinig is een warmtepomp?',min:'hv',p:'Vergelijk wat je wilt hebben met waar je voor betaalt: de warmte voor het huis en de elektrische energie. <b>COP = Q<sub>warm</sub> / E<sub>elektrisch</sub></b>. De warmte uit de buitenlucht is gratis. Hier is de COP 6,0 / 1,5 = 4. Een elektrische kachel heeft COP 1.',b:{scene:'pomp',E:1.5,cop:4}},
+  {id:'debiet',t:'Debiet',min:'hv',p:'Het <b>debiet</b> is het volume dat per seconde langskomt: <b>Q = V / t</b>, in m³/s. In een buis met doorsnede A schuift het water elke seconde een stuk v op. Dan is <b>Q = A · v</b>. Let op: deze Q is geen warmte.',b:{scene:'leiding',dcm:8,v:.5}},
+  {id:'debiet-smal',t:'Een smallere buis',min:'hv',p:'Wordt de buis smaller, dan blijft het debiet <b>gelijk</b>: er lekt niets weg. De doorsnede is kleiner, dus het water stroomt daar <b>sneller</b>. Half zo wijd is een 4 keer zo kleine doorsnede en een 4 keer zo grote snelheid.',b:{scene:'leiding',dcm:8,v:.4,smal:true}},
 ];
 let WS=Math.max(0,(+zoek.get('stap')||1)-1),SPEEL=null;
 const walk=()=>WALK.filter(w=>!w.min||K.vanaf(NIV,w.min));
@@ -673,7 +733,7 @@ function renderUitleg(){
     <div class="wstep"><h3>${WS+1}. ${w.t}${Niveau.label(K.NIVEAUS,NIV,n=>!w.min||K.vanaf(n,w.min))}</h3>${w.verdieping?verdiepingTag():''}<p>${pTekst(w)}</p></div>
     ${UitlegHulp.html(w.id,HULP,{titel:w.t,laatste:WS===L.length-1})}
     <div class="actions"><button type="button" class="btn sec" id="wvor" ${WS===0?'disabled':''}>← Vorige</button><button type="button" class="btn" id="wvol" ${WS===L.length-1?'disabled':''}>Volgende →</button><button type="button" class="btn sec" id="wspeel">▶ Speel alles af</button></div></section>
-    ${reken()?`<section class="card"><h2>Formules</h2><p class="formule">${K.formule('warmte',NIV)}</p><p class="formule">${K.formule('balans',NIV)}</p><p class="formule">${K.formule('kelvin',NIV)}</p>${isHV()?`<p class="formule">${K.formule('uitzetten',NIV)}</p>`:''}${isHV()?`<p class="formule">${K.formule('smelten',NIV)}</p><p class="formule">${K.formule('warmtestroom',NIV)} (havo)</p><p class="formule">${K.formule('chemisch',NIV)}</p>`:''}
+    ${reken()?`<section class="card"><h2>Formules</h2><p class="formule">${K.formule('warmte',NIV)}</p><p class="formule">${K.formule('balans',NIV)}</p><p class="formule">${K.formule('kelvin',NIV)}</p>${isHV()?`<p class="formule">${K.formule('uitzetten',NIV)}</p>`:''}${isHV()?`<p class="formule">${K.formule('smelten',NIV)}</p><p class="formule">${K.formule('warmtestroom',NIV)} (havo)</p><p class="formule">${K.formule('chemisch',NIV)}</p><p class="formule">${K.formule('pomp',NIV)}</p><p class="formule">${K.formule('cop',NIV)}</p><p class="formule">${K.formule('debiet',NIV)}</p>`:''}
       <p class="small">Binas ${K.BINAS.warmte[NIV]}; soortelijke warmte in ${isHV()?'tabel 8 en 11 (J/(kg·K))':'tabel 15 en 16 (J/(g·K))'}.</p></section>`:''}`;
   const ga=i=>{clearTimeout(SPEEL);WS=i;toonStap();renderUitleg();};
   $('#wvor').onclick=()=>ga(WS-1);$('#wvol').onclick=()=>ga(WS+1);

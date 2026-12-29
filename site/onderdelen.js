@@ -195,7 +195,7 @@ window.VAKKEN = [
                     (alle kaarten zijn even groot, besluit JT 10-12-2026)
    zoektekst        (mag weg) langere omschrijving: niet op de kaart, wel voor
                     zoeken en voor het blok "Over dit onderdeel" in de app
-   schooltype       vmbo, havo, vwo, havo/vwo, vmbo/vwo, beide (toont "Alle niveaus"),
+   schooltype       vmbo, havo, vwo, havo/vwo, vmbo/havo, vmbo/vwo, beide (toont "Alle niveaus"),
                     mbo, hoger (alleen hoger onderwijs), volwassen (volwassenonderwijs) of geen
    mbo: true             (mag weg) is ook geschikt voor mbo
    hogeronderwijs: true  (mag weg) heeft ook een niveau voor hbo/wo
@@ -609,7 +609,7 @@ window.ONDERDELEN = [
     vak: "natuurkunde", onderwerp: "materie",
     titel: "Warmte", schooltype: "beide", bouw: "beide",
     soort: "Lab",
-    tekst: "Verwarm stoffen en zie de deeltjes sneller gaan. Geleiding, stroming, straling en Q = m · c · ΔT.", zoektekst: "Verwarm stoffen en zie de deeltjes sneller bewegen. Oefen temperatuur en warmte, geleiding, stroming, straling en isoleren, soortelijke warmte, Q = m · c · ΔT, Q op = Q af, smelten en koken, uitzetten en krimpen, bimetaal, kelvin en het absolute nulpunt. Voor havo/vwo ook smeltwarmte, warmtestroom door een muur en de stookwaarde van aardgas.",
+    tekst: "Verwarm stoffen en zie de deeltjes sneller gaan. Geleiding, stroming, straling en Q = m · c · ΔT.", zoektekst: "Verwarm stoffen en zie de deeltjes sneller bewegen. Oefen temperatuur en warmte, geleiding, stroming, straling en isoleren, soortelijke warmte, Q = m · c · ΔT, Q op = Q af, smelten en koken, uitzetten en krimpen, bimetaal, kelvin en het absolute nulpunt. Voor havo/vwo ook smeltwarmte, warmtestroom door een muur, de stookwaarde van aardgas, de warmtepomp met COP en debiet door een buis.",
     plaatje: "img/warmtelab.jpg",
     bestand: "natuurkunde/warmtelab/index.html"
   },
@@ -2325,9 +2325,9 @@ window.ONDERDELEN = [
   {
     vak: "natuurkunde", onderwerp: "beweging",
     titel: "Bewegingsdiagrammen",
-    schooltype: "vmbo", bouw: "bovenbouw",
+    schooltype: "beide", bouw: "bovenbouw",
     soort: "Lab",
-    tekst: "Maak een stroboscoopfoto en teken het (s,t)-, (v,t)- en (a,t)-diagram.", zoektekst: "Maak een stroboscoopfoto van een scooter, sprinter, fietser of vallende bal. Teken het (s,t)-, (v,t)- en (a,t)-diagram en reken met snelheid, versnelling en vertraging.",
+    tekst: "Maak een stroboscoopfoto en teken het (s,t)-, (v,t)- en (a,t)-diagram.", zoektekst: "Maak een stroboscoopfoto van een scooter, sprinter, fietser of vallende bal. Teken het (s,t)-, (v,t)- en (a,t)-diagram en reken met snelheid, versnelling en vertraging. Voor havo en vwo ook met raaklijn, oppervlakte en luchtweerstand.",
     plaatje: "img/bewegingslab.jpg",
     bestand: "natuurkunde/bewegingslab/"
   },
@@ -2359,9 +2359,9 @@ window.ONDERDELEN = [
   {
     vak: "natuurkunde", onderwerp: "beweging",
     titel: "Kracht, beweging en energie",
-    schooltype: "vmbo/vwo", bouw: "bovenbouw",
+    schooltype: "beide", bouw: "bovenbouw",
     soort: "Lab",
-    tekst: "Zie hoe de nettokracht een beweging verandert. Reken met kracht, arbeid en energie.", zoektekst: "Zie hoe de nettokracht een beweging verandert. Reken met F = m · a en W = F · s, en volg zwaarte-energie en bewegingsenergie bij een vallende bal en een skateboarder.",
+    tekst: "Zie hoe de nettokracht een beweging verandert. Reken met kracht, arbeid en energie.", zoektekst: "Zie hoe de nettokracht een beweging verandert. Reken met F = m · a en W = F · s, en volg zwaarte-energie en bewegingsenergie bij een vallende bal en een skateboarder. Voor havo ook vrije val, actie en reactie en gewicht in een lift.",
     plaatje: "img/kracht-en-beweging.jpg",
     bestand: "natuurkunde/kracht-en-beweging/"
   },
@@ -2395,9 +2395,9 @@ window.ONDERDELEN = [
   {
     vak: "natuurkunde", onderwerp: "krachten",
     titel: "Krachten samenstellen",
-    schooltype: "vmbo/vwo", bouw: "bovenbouw",
+    schooltype: "beide", bouw: "bovenbouw",
     soort: "Lab",
-    tekst: "Vervang krachten door één resulterende kracht of ontbind een kracht.", zoektekst: "Vervang meerdere krachten door één resulterende kracht, of ontbind een kracht. Met kop-staart, parallellogram en examenopgaven.",
+    tekst: "Vervang krachten door één resulterende kracht of ontbind een kracht.", zoektekst: "Vervang meerdere krachten door één resulterende kracht, of ontbind een kracht. Met kop-staart, parallellogram en examenopgaven. Voor havo ook gewicht, normaalkracht en krachten op een helling.",
     plaatje: "img/krachten-samenstellen.jpg",
     bestand: "natuurkunde/krachten/krachten-samenstellen.html"
   },
@@ -2413,9 +2413,9 @@ window.ONDERDELEN = [
   {
     vak: "natuurkunde", onderwerp: "krachten",
     titel: "Hefbomen en katrollen",
-    schooltype: "vmbo", bouw: "bovenbouw",
+    schooltype: "vmbo/havo", bouw: "bovenbouw",
     soort: "Lab",
-    tekst: "Verplaats een grote last met een kleine kracht. Oefen met momenten, hefbomen en katrollen.", zoektekst: "Onderzoek hoe je met een kleine kracht een grote last verplaatst. Oefen met momenten, zwaartepunten, hefbomen en katrollen.",
+    tekst: "Verplaats een grote last met een kleine kracht. Oefen met momenten, hefbomen en katrollen.", zoektekst: "Onderzoek hoe je met een kleine kracht een grote last verplaatst. Oefen met momenten, zwaartepunten, hefbomen en katrollen. Voor havo ook met hefbomen in je lichaam: arm, voet, nek en kaak.",
     plaatje: "img/hefbomen-katrollen.jpg",
     bestand: "natuurkunde/hefbomen-katrollen.html"
   },
@@ -2604,7 +2604,7 @@ window.ONDERDELEN = [
     titel: "Gravitatie",
     schooltype: "havo/vwo", bouw: "bovenbouw",
     soort: "Lab",
-    tekst: "Gravitatiekracht, cirkelbewegingen, satellieten en ellipsbanen, met een baansimulator.", zoektekst: "Gravitatiekracht, cirkelbewegingen, satellieten, ontsnappingssnelheid en ellipsbanen op vwo-niveau. Met een baansimulator, examencontexten en het rekenmodel in Coach of Excel.",
+    tekst: "Gravitatiekracht, cirkelbewegingen, satellieten en ellipsbanen, met een baansimulator.", zoektekst: "Gravitatiekracht, cirkelbewegingen, omlooptijd en geostationaire baan voor havo en vwo. Op vwo ook gravitatie-energie, ontsnappingssnelheid, Kepler en ellipsbanen. Met een baansimulator, examencontexten en het rekenmodel in Coach of Excel.",
     plaatje: "img/gravitatielab.jpg",
     bestand: "natuurkunde/gravitatielab/index.html"
   },
@@ -3189,9 +3189,9 @@ window.ONDERDELEN = [
   {
     vak: "techniek", onderwerp: "bouwtechniek",
     titel: "Hefbomen en katrollen",
-    schooltype: "vmbo", bouw: "bovenbouw",
+    schooltype: "vmbo/havo", bouw: "bovenbouw",
     soort: "Lab",
-    tekst: "Verplaats een grote last met een kleine kracht. Oefen met momenten, hefbomen en katrollen.", zoektekst: "Onderzoek hoe je met een kleine kracht een grote last verplaatst. Oefen met momenten, zwaartepunten, hefbomen en katrollen.",
+    tekst: "Verplaats een grote last met een kleine kracht. Oefen met momenten, hefbomen en katrollen.", zoektekst: "Onderzoek hoe je met een kleine kracht een grote last verplaatst. Oefen met momenten, zwaartepunten, hefbomen en katrollen. Voor havo ook met hefbomen in je lichaam: arm, voet, nek en kaak.",
     plaatje: "img/hefbomen-katrollen.jpg",
     bestand: "natuurkunde/hefbomen-katrollen.html"
   },

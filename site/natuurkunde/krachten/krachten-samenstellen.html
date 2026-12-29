@@ -183,7 +183,7 @@ body.leerpad-actief #opties,body.leerpad-actief .gereedschap,body.leerpad-actief
       <button class="tab" role="tab" id="tab-uitleg" data-m="uitleg" aria-selected="false">Uitleg</button>
       <button class="tab" role="tab" id="tab-oefenen" data-m="oefenen" aria-selected="true">Oefenen</button>
     </nav>
-    <div class="nivwrap"><span>niveau</span><div class="seg" id="niv" role="group" aria-label="Niveau"><button type="button" data-n="tl" aria-pressed="true">vmbo-TL</button><button type="button" data-n="vwo" aria-pressed="false">vwo 3</button></div></div>
+    <div class="nivwrap"><span>niveau</span><div class="seg" id="niv" role="group" aria-label="Niveau"><button type="button" data-n="tl" aria-pressed="true">vmbo-TL</button><button type="button" data-n="havo" aria-pressed="false">havo</button><button type="button" data-n="vwo" aria-pressed="false">vwo 3</button></div></div>
     <a class="leren-link" href="../../leren/index.html?lab=krachten-samenstellen">Zo leer je dit</a>
   </header>
 
@@ -193,7 +193,7 @@ body.leerpad-actief #opties,body.leerpad-actief .gereedschap,body.leerpad-actief
     <button class="niveau" id="parallellogram" data-s="para" aria-pressed="false"><b>3</b><strong>Parallellogram</strong><span>Zelf evenwijdige hulplijnen trekken.</span></button>
     <button class="niveau" id="ontbinden" data-s="ontbind" aria-pressed="false"><b>4</b><strong>Ontbinden</strong><span>Eén kracht splitsen in twee krachten.</span></button>
     <button class="niveau" id="examen" data-s="examen" aria-pressed="false"><b>5</b><strong>Examenopgaven</strong><span>Zoals op het centraal examen.</span></button>
-    <button class="niveau alleen-vwo" id="gewicht" data-s="gewicht" aria-pressed="false"><b>6</b><strong>Gewicht en wrijving</strong><span>Vwo 3: gewicht, gewichtloos, wrijving terugrekenen.</span></button>
+    <button class="niveau alleen-vwo" id="gewicht" data-s="gewicht" aria-pressed="false"><b>6</b><strong>Gewicht en wrijving</strong><span>Vanaf havo: gewicht, gewichtloos, wrijving terugrekenen.</span></button>
   </nav>
 
   <div class="opties" id="opties">
@@ -268,7 +268,7 @@ body.leerpad-actief #opties,body.leerpad-actief .gereedschap,body.leerpad-actief
         <div class="kop"><h2 id="uitlegKop">Uitleg</h2><details class="info"><summary aria-label="Hoe werkt de uitleg?"><span aria-hidden="true">?</span></summary><div><p>Kies boven een onderdeel in het leerpad, of blader met Ander voorbeeld.</p><p>Klik op <b>Afspelen</b>: de uitleg loopt vanzelf en je kunt pauzeren. Of klik op <b>Stap voor stap</b>.</p></div></details></div>
         <div class="pick">
           <label class="picklabel" for="uitlegSec">Kies een onderdeel <span>(5 onderdelen)</span></label>
-          <div class="pickrow"><select id="uitlegSec"><option value="lijn">1. Op één lijn (nettokracht)</option><option value="kopstaart">2. Kop-staartmethode</option><option value="para">3. Parallellogram</option><option value="ontbind">4. Ontbinden</option><option value="examen">5. Examenopgaven</option><option value="gewicht" class="alleen-vwo">6. Gewicht en wrijving (vwo 3)</option></select></div>
+          <div class="pickrow"><select id="uitlegSec"><option value="lijn">1. Op één lijn (nettokracht)</option><option value="kopstaart">2. Kop-staartmethode</option><option value="para">3. Parallellogram</option><option value="ontbind">4. Ontbinden</option><option value="examen">5. Examenopgaven</option><option value="gewicht" class="alleen-vwo">6. Gewicht en wrijving</option></select></div>
         </div>
         <details id="samenvatting" open><summary>Samenvatting</summary><div class="theorie" id="uitlegTekst"></div></details>
         <div id="uitlegHulp"></div>
@@ -316,8 +316,9 @@ body.leerpad-actief #opties,body.leerpad-actief .gereedschap,body.leerpad-actief
     <p><b>Aansluiting.</b> NaSk1 leerjaar 3 vmbo-TL: evenwicht, de drie voorwaarden, nettokracht op één lijn, boot te water laten. Leerjaar 4 vmbo-TL: samenstellen op één lijn en met een parallellogram, ophijsen, ontbinden, kabels en trek- of drukkracht. Examen NaSk1 GL/TL, onderdeel constructies. Voor basis en kader: nettokracht.</p>
     <p><b>Leerpad.</b> Een ronde is 6 opgaven; 5 in één keer goed is beheerst. Na 2 (Met hulp) of 3 (Minder hulp) goede antwoorden op rij wordt de hulp minder, na een fout weer meer. De hulp is de stappenlijst bij de opgave: Met hulp zichtbaar, Minder hulp achter een knop, Zelfstandig weg. De schatvraag blijft altijd. Doe voor en Toon uitwerking tellen als niet foutloos. Bij de examenopgaven telt de puntentelling zoals voorheen.</p>
     <p><b>Begrippen.</b> <i>Nettokracht</i> en <i>resultante</i> betekenen hetzelfde. Dit lab noemt beide. De kop-staartmethode is een rekenconstructie; in de echte situatie verplaats je het aangrijpingspunt niet zomaar.</p>
-    <p><b>Niveau vwo 3.</b> Kies rechtsboven <i>vwo 3</i>. Het leerpad krijgt dan een extra onderdeel <i>Gewicht en wrijving</i>, over resulterende kracht: gewicht tegenover zwaartekracht, gewichtloosheid, de lift, wrijving als deel van F<sub>z</sub> (slee) en krachten terugrekenen bij een constante snelheid (bobslee, kraan). Overal geldt g = 9,8 N/kg. Alle opgaven zijn zelf gemaakt. De keuze blijft bewaard in de browser.</p>
-    <p><b>Links.</b> <code>#lijn</code>, <code>#kopstaart</code>, <code>#parallellogram</code>, <code>#ontbinden</code> en <code>#examen</code> starten direct een ronde van dat onderdeel; <code>#vrij</code> en <code>#uitleg</code> openen dat tabblad. Voor vwo 3: <code>?niveau=vwo3</code> opent het lab op dat niveau; <code>#gewicht</code> start direct een ronde Gewicht en wrijving.</p>
+    <p><b>Niveau havo.</b> Sluit aan bij de examenstof natuurkunde havo: krachten samenstellen en ontbinden met een parallellogram, zonder goniometrie. Er komt een onderdeel <i>Gewicht en wrijving</i> bij: gewicht en normaalkracht, gewichtloosheid, de lift, een blok dat stilligt op een helling, een lamp aan twee kabels en krachten terugrekenen bij constante snelheid. Op havo geldt g = 9,81 N/kg.</p>
+    <p><b>Niveau vwo 3.</b> Kies rechtsboven <i>vwo 3</i>. Het leerpad krijgt dan een extra onderdeel <i>Gewicht en wrijving</i>, over resulterende kracht: gewicht tegenover zwaartekracht, gewichtloosheid, de lift, wrijving als deel van F<sub>z</sub> (slee) en krachten terugrekenen bij een constante snelheid (bobslee, kraan). Op vwo 3 geldt g = 9,8 N/kg. Alle opgaven zijn zelf gemaakt. De keuze blijft bewaard in de browser.</p>
+    <p><b>Links.</b> <code>#lijn</code>, <code>#kopstaart</code>, <code>#parallellogram</code>, <code>#ontbinden</code> en <code>#examen</code> starten direct een ronde van dat onderdeel; <code>#vrij</code> en <code>#uitleg</code> openen dat tabblad. <code>?niveau=havo</code> en <code>?niveau=vwo3</code> openen het lab op dat niveau; <code>#gewicht</code> start direct een ronde Gewicht en wrijving.</p>
   </details>
   <nav class="vervolg" id="vervolg" aria-label="Andere onderdelen">
     <a href="krachten-tekenen.html">← Krachten tekenen</a>
@@ -330,8 +331,8 @@ body.leerpad-actief #opties,body.leerpad-actief .gereedschap,body.leerpad-actief
 <!-- over-dit-onderdeel: gemaakt door tools/over_onderdeel.py -->
 <details class="over-onderdeel" style="max-width:68ch;margin:32px auto 16px;padding:0 16px;font-size:15px;line-height:1.5;color:#4a5568">
 <summary style="cursor:pointer;padding:12px 0">Over dit onderdeel</summary>
-<p>Vervang meerdere krachten door één resulterende kracht, of ontbind een kracht. Met kop-staart, parallellogram en examenopgaven.</p>
-<p>Natuurkunde · Krachten · vmbo/vwo</p>
+<p>Vervang meerdere krachten door één resulterende kracht, of ontbind een kracht. Met kop-staart, parallellogram en examenopgaven. Voor havo ook gewicht, normaalkracht en krachten op een helling.</p>
+<p>Natuurkunde · Krachten · beide</p>
 <p>Wat je hier leert:</p>
 <ul><li>Je kunt de resulterende kracht bepalen van krachten op één lijn en uitleggen wanneer krachten in evenwicht zijn.</li><li>Je kunt het verschil uitleggen tussen zwaartekracht en gewicht, en uitleggen wanneer iets gewichtloos is.</li></ul>
 <p>Verwante onderdelen:</p>
@@ -772,8 +773,8 @@ function maakExamen(){
   return t;
 }
 
-/* ---------- vwo 3: gewicht, gewichtloos en wrijving terugrekenen. Eigen opgaven, g = 9,8 N/kg ---------- */
-var GV=9.8;
+/* ---------- havo en vwo 3: gewicht, gewichtloos en wrijving terugrekenen. Eigen opgaven. Havo: g = 9,81 N/kg, vwo 3: g = 9,8 N/kg ---------- */
+var GV=9.8;function gT(){return GV===9.81?'9,81':'9,8'}
 function tafelVaas(O){return '<rect class="f-hout rand" x="'+(O.x-150)+'" y="'+(O.y+40)+'" width="300" height="16" rx="3"/>'+L4(O.x-130,O.y+56,O.x-130,O.y+200)+L4(O.x+130,O.y+56,O.x+130,O.y+200)+
   '<path class="f-karton rand" d="M'+(O.x-18)+','+(O.y+40)+' Q'+(O.x-34)+','+(O.y-6)+' '+(O.x-14)+','+(O.y-40)+' L'+(O.x+14)+','+(O.y-40)+' Q'+(O.x+34)+','+(O.y-6)+' '+(O.x+18)+','+(O.y+40)+' Z"/>'}
 function slee(O){return L4(O.x-260,O.y+44,O.x+260,O.y+44)+'<path class="f-hout rand" d="M'+(O.x-70)+','+(O.y+30)+' H'+(O.x+60)+' Q'+(O.x+86)+','+(O.y+30)+' '+(O.x+86)+','+(O.y+6)+'"/>'+
@@ -784,7 +785,7 @@ function gTaak(o){o.O={x:600,y:300};o.vast=[];o.doel=[];o.tips=[];o.lijnen=[];o.
 function kg(x){return nl(x,1)}
 function f2(x){return nl(Math.round(x*100)/100)}
 function maakGewicht(){
-  var soort=kies(['wat','vaas','lift','los','slee','bob','kraan','deel']),t;
+  var soort=kies(S.niv==='havo'?['wat','vaas','lift','los','bob','kraan','helling','lamp']:['wat','vaas','lift','los','slee','bob','kraan','deel']),t;
   if(soort==='wat'){
     t=gTaak({soort:'redeneer',scene:tafelVaas({x:600,y:300}),tekst:'Een vaas staat stil op een tafel.',opdracht:'Welke kracht is het <b>gewicht</b> van de vaas?',
       keuzes:['De kracht van de vaas op de tafel','De kracht van de aarde op de vaas','De kracht van de tafel op de vaas','De massa van de vaas in kg'],goed:0,
@@ -793,9 +794,9 @@ function maakGewicht(){
   } else if(soort==='vaas'){
     var m=kies(reeks(8,25,1))/10,G=m*GV;
     t=gTaak({soort:'vwoReken',scene:tafelVaas({x:600,y:300}),tekst:'Een vaas met een massa van '+kg(m)+' kg staat stil op een tafel.',opdracht:'Bereken het gewicht van de vaas.',
-      invoer:[{label:'Gewicht',waarde:G,tol:0.06,eenheid:'N'}],fout:[[m*10,'Je rekende met 10 N/kg. Op het vwo gebruik je g = 9,8 N/kg.'],[m,'Dat is de massa in kg. Het gewicht is een kracht, in N.']],
-      hint:'De vaas staat stil. Dan is het gewicht even groot als de zwaartekracht: F = m × 9,8 N/kg.',
-      uitleg:['Zwaartekracht: F<sub>z</sub> = m × g = '+kg(m)+' × 9,8 = '+f2(G)+' N.','De vaas staat stil op de tafel. De tafel duwt even hard terug (normaalkracht) en de vaas duwt even hard op de tafel.','Het gewicht is dus ook '+f2(G)+' N. Het werkt op de tafel, niet op de vaas.']});
+      invoer:[{label:'Gewicht',waarde:G,tol:0.06,eenheid:'N'}],fout:[[m*10,'Je rekende met 10 N/kg. Gebruik g = '+gT()+' N/kg.'],[m,'Dat is de massa in kg. Het gewicht is een kracht, in N.']],
+      hint:'De vaas staat stil. Dan is het gewicht even groot als de zwaartekracht: F = m × '+gT()+' N/kg.',
+      uitleg:['Zwaartekracht: F<sub>z</sub> = m × g = '+kg(m)+' × '+gT()+' = '+f2(G)+' N.','De vaas staat stil op de tafel. De tafel duwt even hard terug (normaalkracht) en de vaas duwt even hard op de tafel.','Het gewicht is dus ook '+f2(G)+' N. Het werkt op de tafel, niet op de vaas.']});
   } else if(soort==='lift'){
     var v=kies([0,1,2,3]);
     t=gTaak({soort:'redeneer',scene:lift({x:600,y:330}),
@@ -817,9 +818,9 @@ function maakGewicht(){
     var ms=kies(reeks(30,60,5)),f=kies([0.05,0.08,0.10,0.15]),Fz=ms*GV,Fw=f*Fz;
     t=gTaak({soort:'vwoReken',scene:slee({x:520,y:330}),tekst:'Je trekt een slee met een kind over de sneeuw. Slee en kind hebben samen een massa van '+ms+' kg. De wrijving is '+nl(f)+' × de zwaartekracht. Je trekt horizontaal.',
       opdracht:'Met welke kracht moet je trekken om de slee met constante snelheid voort te trekken?',
-      invoer:[{label:'Trekkracht',waarde:Fw,tol:0.06,eenheid:'N'}],fout:[[Fz,'Dat is de zwaartekracht. De wrijving is maar een deel daarvan.'],[f*ms*10,'Je rekende met 10 N/kg. Gebruik g = 9,8 N/kg.']],
+      invoer:[{label:'Trekkracht',waarde:Fw,tol:0.06,eenheid:'N'}],fout:[[Fz,'Dat is de zwaartekracht. De wrijving is maar een deel daarvan.'],[f*ms*10,'Je rekende met 10 N/kg. Gebruik g = '+gT()+' N/kg.']],
       hint:'Bereken eerst de zwaartekracht. Neem daar het gegeven deel van. Bij constante snelheid is de trekkracht even groot als de wrijving.',
-      uitleg:['F<sub>z</sub> = '+ms+' × 9,8 = '+nl(r1(Fz))+' N.','F<sub>w</sub> = '+nl(f)+' × '+nl(r1(Fz))+' = '+f2(Fw)+' N.','Constante snelheid: de resulterende kracht is 0 N. Je trekt dus ook '+f2(Fw)+' N.']});
+      uitleg:['F<sub>z</sub> = '+ms+' × '+gT()+' = '+nl(r1(Fz))+' N.','F<sub>w</sub> = '+nl(f)+' × '+nl(r1(Fz))+' = '+f2(Fw)+' N.','Constante snelheid: de resulterende kracht is 0 N. Je trekt dus ook '+f2(Fw)+' N.']});
   } else if(soort==='bob'){
     var n=kies([2,4]),per=kies(reeks(40,90,5)),terug=Math.random()<0.5,W=n*per;
     t=gTaak({soort:'vwoReken',scene:bobslee({x:600,y:330}),
@@ -828,19 +829,33 @@ function maakGewicht(){
       invoer:[{label:terug?'Wrijving':'Kracht per persoon',waarde:terug?W:per,tol:0.01,eenheid:'N'}],fout:terug?[[per,'Dat is de kracht van één persoon. Tel alle duwkrachten op.']]:[[W,'Dat is de kracht van alle bobsleeërs samen. Deel door '+n+'.']],
       hint:'Constante snelheid: de duwkrachten samen zijn even groot als de wrijving.',
       uitleg:['De snelheid is constant, dus de resulterende kracht is 0 N.','Alle duwkrachten samen zijn even groot als de wrijving: '+n+' × '+per+' N = '+W+' N.',terug?'De wrijving is '+W+' N.':'Eén bobsleeër duwt '+W+' N : '+n+' = '+per+' N.']});
+  } else if(soort==='helling'){
+    var mb=kies(reeks(5,30,5)),ph=kies([20,25,30,35]),Fzb=mb*GV,lk=Math.round(Fzb*Math.sin(rad(ph))),ll=Math.round(Fzb*Math.cos(rad(ph))),nrm=Math.random()<0.4;
+    t=gTaak({soort:'vwoReken',scene:hellingScene({x:560,y:290},ph,false),tekst:'Een blok ligt stil op een helling. Je ontbindt de zwaartekracht. Langs de helling krijg je '+lk+' N, loodrecht op de helling '+ll+' N.',
+      opdracht:nrm?'Hoe groot is de normaalkracht op het blok?':'Hoe groot is de schuifwrijving op het blok?',
+      invoer:[{label:nrm?'Normaalkracht':'Schuifwrijving',waarde:nrm?ll:lk,tol:0.5,eenheid:'N'}],fout:[nrm?[lk,'Dat is de kracht langs de helling. De normaalkracht staat loodrecht op de helling.']:[ll,'Dat is de kracht loodrecht op de helling. De schuifwrijving werkt langs de helling.'],[Math.round(Fzb),'Dat is de hele zwaartekracht. Je hebt maar één van de twee delen nodig.']],
+      hint:'Het blok ligt stil. In elke richting is de resulterende kracht dus 0 N.',
+      uitleg:['Het blok ligt stil. Langs de helling én loodrecht op de helling is de resulterende kracht 0 N.',nrm?'De normaalkracht werkt loodrecht op de helling. Hij heft het loodrechte deel van de zwaartekracht op.':'De schuifwrijving werkt langs de helling omhoog. Hij heft het deel van de zwaartekracht langs de helling op.',(nrm?'De normaalkracht is '+ll:'De schuifwrijving is '+lk)+' N.']});
+  } else if(soort==='lamp'){
+    var mp=kies(reeks(15,60,5))/10,Fl=mp*GV;
+    t=gTaak({soort:'vwoReken',scene:giek()+L4(420,72,600,260,'lijn dik')+L4(780,72,600,260,'lijn dik')+'<path class="f-rood rand" d="M560,330 L580,260 H620 L640,330 Z"/><ellipse class="f-licht rand" cx="600" cy="330" rx="40" ry="8"/>',
+      tekst:'Een lamp van '+kg(mp)+' kg hangt stil aan twee schuine kabels.',opdracht:'Hoe groot is de resultante van de twee spankrachten samen?',
+      invoer:[{label:'Resultante',waarde:Fl,tol:0.06,eenheid:'N'}],fout:[[0,'0 N is de resulterende kracht van álle krachten: ook de zwaartekracht. Hier gaat het om de twee spankrachten.'],[Fl/2,'De twee spankrachten samen heffen de hele zwaartekracht op.'],[mp*10,'Je rekende met 10 N/kg. Gebruik g = '+gT()+' N/kg.'],[mp,'Dat is de massa in kg. Je zoekt een kracht, in N.']],
+      hint:'De lamp hangt stil. De twee spankrachten samen zijn even groot als de zwaartekracht, maar wijzen omhoog.',
+      uitleg:['F<sub>z</sub> = '+kg(mp)+' × '+gT()+' = '+f2(Fl)+' N, omlaag.','De lamp hangt stil: de resulterende kracht van alle krachten is 0 N.','De resultante van de twee spankrachten is dus '+f2(Fl)+' N, recht omhoog. Elke spankracht apart is groter dan de helft daarvan, omdat de kabels schuin lopen.']});
   } else if(soort==='kraan'){
     var mk=kies(reeks(200,900,50)),Fs=mk*GV;
     t=gTaak({soort:'vwoReken',scene:kraanKist(),tekst:'Een kraan hijst een kist van '+mk+' kg met constante snelheid omhoog. De luchtweerstand is verwaarloosbaar.',opdracht:'Bereken de spankracht in de kabel.',
-      invoer:[{label:'Spankracht',waarde:Fs,tol:0.5,eenheid:'N'}],fout:[[mk*10,'Je rekende met 10 N/kg. Gebruik g = 9,8 N/kg.'],[mk,'Dat is de massa in kg. De spankracht is een kracht, in N.']],
+      invoer:[{label:'Spankracht',waarde:Fs,tol:0.5,eenheid:'N'}],fout:[[mk*10,'Je rekende met 10 N/kg. Gebruik g = '+gT()+' N/kg.'],[mk,'Dat is de massa in kg. De spankracht is een kracht, in N.']],
       hint:'Constante snelheid: de spankracht omhoog is even groot als de zwaartekracht omlaag.',
-      uitleg:['F<sub>z</sub> = '+mk+' × 9,8 = '+getalTekst(Fs)+' N.','De kist gaat met constante snelheid omhoog. De resulterende kracht is 0 N.','De spankracht is even groot als de zwaartekracht: '+getalTekst(Fs)+' N, omhoog.']});
+      uitleg:['F<sub>z</sub> = '+mk+' × '+gT()+' = '+getalTekst(Fs)+' N.','De kist gaat met constante snelheid omhoog. De resulterende kracht is 0 N.','De spankracht is even groot als de zwaartekracht: '+getalTekst(Fs)+' N, omhoog.']});
   } else {
     var md=kies(reeks(20,50,5)),fd=kies([0.04,0.06,0.08,0.12]),Ft=Math.round(fd*md*GV*10)/10;
     t=gTaak({soort:'vwoReken',scene:kar({x:600,y:300}),tekst:'Je trekt een kar van '+md+' kg met constante snelheid over een vlakke vloer. Je trekt horizontaal met '+nl(Ft)+' N.',
       opdracht:'De wrijving is een deel van de zwaartekracht. Welk deel? Geef een getal, bijvoorbeeld 0,10.',
       invoer:[{label:'Deel',waarde:Ft/(md*GV),tol:0.005,eenheid:'× Fz'}],fout:[[md*GV/Ft,'Je deelde andersom. Deel = wrijving : zwaartekracht.']],
       hint:'Constante snelheid: de wrijving is even groot als je trekkracht. Deel die door de zwaartekracht.',
-      uitleg:['Constante snelheid: F<sub>w</sub> = trekkracht = '+nl(Ft)+' N.','F<sub>z</sub> = '+md+' × 9,8 = '+nl(r1(md*GV))+' N.','Deel = '+nl(Ft)+' : '+nl(r1(md*GV))+' ≈ '+f2(Ft/(md*GV))+'. De wrijving is dus ongeveer '+f2(Ft/(md*GV))+' × F<sub>z</sub>.']});
+      uitleg:['Constante snelheid: F<sub>w</sub> = trekkracht = '+nl(Ft)+' N.','F<sub>z</sub> = '+md+' × '+gT()+' = '+nl(r1(md*GV))+' N.','Deel = '+nl(Ft)+' : '+nl(r1(md*GV))+' ≈ '+f2(Ft/(md*GV))+'. De wrijving is dus ongeveer '+f2(Ft/(md*GV))+' × F<sub>z</sub>.']});
   }
   return t;
 }
@@ -1019,7 +1034,7 @@ function zetBeeld(){
 var STAPPEN={
   kopstaart:['Kies een kracht en maak er een kloon van.','Sleep de kloon met zijn staart naar de kop van de andere kracht.','Teken de resultante van P naar de kop van de kloon.','Meet de resultante en reken om met de krachtenschaal.'],
   para:['Trek door de punt van F₁ een lijn evenwijdig aan F₂.','Trek door de punt van F₂ een lijn evenwijdig aan F₁.','Teken de resultante van P naar het snijpunt.','Meet de resultante en reken om met de krachtenschaal.'],
-  gewicht:['Schrijf op welke krachten er op het voorwerp werken.','Is de snelheid constant of staat het voorwerp stil? Dan is de resulterende kracht 0 N.','Reken met F<sub>z</sub> = m × 9,8 N/kg.','Het gewicht is de kracht van het voorwerp op de ondergrond of het ophangpunt.'],
+  gewicht:['Schrijf op welke krachten er op het voorwerp werken.','Is de snelheid constant of staat het voorwerp stil? Dan is de resulterende kracht 0 N.','Reken met F<sub>z</sub> = m × '+gT()+' N/kg.','Het gewicht is de kracht van het voorwerp op de ondergrond of het ophangpunt.'],
   ontbind:['Trek door de punt van de kracht een lijn evenwijdig aan a.','Trek door de punt van de kracht een lijn evenwijdig aan b.','Teken de twee krachten vanuit P tot de snijpunten met a en b.','Meet de twee krachten en reken om met de krachtenschaal.']
 };
 function toon(){
@@ -1388,7 +1403,7 @@ $('afspelen').addEventListener('click',speelPauze);$('speelknop').addEventListen
 var THEORIE={
  lijn:['Krachten op één lijn','<ul><li>Alle krachten op een voorwerp samen heten de <b>nettokracht</b>. Andere woorden zijn <b>resultante</b> en <b>resulterende kracht</b>.</li><li>Twee krachten zijn in <b>evenwicht</b> als ze 1) even groot zijn, 2) op één lijn liggen en 3) een tegengestelde richting hebben. De nettokracht is dan 0 N.</li><li>Werken de krachten dezelfde kant op? Dan tel je ze op.</li><li>Werken ze tegen elkaar in? Dan trek je de kleinste af van de grootste.</li><li>De resulterende kracht wijst naar de kant die het sterkst trekt of duwt.</li><li>Zijn de krachten even groot en tegengesteld? Dan is de resulterende kracht 0 N.</li><li>Hangt of staat een voorwerp stil, dan is het in evenwicht. Ken je alle krachten op één na, dan kun je de laatste uitrekenen. Voorbeeld: een boot hangt aan een kraan en ligt deels in het water. Dan geldt: spankracht + opwaartse kracht = zwaartekracht.</li><li>Somkracht 0 betekent niet altijd draaievenwicht. Twee tegengestelde krachten op verschillende werklijnen kunnen samen een draaiend effect hebben. Onderzoek dit bij <a href="../hefbomen-katrollen.html">Hefboom in evenwicht</a>, onder Vrij proberen.</li></ul>'],
  kopstaart:['Kop-staartmethode','<ul><li>Verschuif voor de vectorsom een kopie van de ene kracht. Draai hem niet en maak hem niet langer of korter. Dit is een rekenconstructie: in de echte situatie verplaats je het aangrijpingspunt niet zomaar, want het moment kan dan veranderen.</li><li>Zet de staart van de kopie op de kop (de punt) van de andere kracht.</li><li>De resulterende kracht loopt van het begin van de eerste kracht naar de kop van de kopie.</li><li>Meet de lengte en reken om met de krachtenschaal.</li></ul>'],
- gewicht:['Gewicht en wrijving (vwo 3)','<ul><li>De <b>zwaartekracht</b> is de kracht van de aarde op een voorwerp: F<sub>z</sub> = m × g, met g = 9,8 N/kg.</li><li>Het <b>gewicht</b> is de kracht van het voorwerp op de ondergrond of op het ophangpunt. Staat of hangt het voorwerp stil, dan is het gewicht even groot als de zwaartekracht. Maar het werkt op iets anders.</li><li>Valt een voorwerp vrij, dan duwt het nergens op: het is <b>gewichtloos</b>. De zwaartekracht werkt dan nog wel. Ook een astronaut in een ruimtestation is gewichtloos.</li><li>In een lift die versnelt, verandert je gewicht. Omhoog versnellen: groter. Omlaag versnellen of omhoog afremmen: kleiner.</li><li>Beweegt iets met <b>constante snelheid</b>, dan is de resulterende kracht 0 N. Dan kun je een onbekende kracht terugrekenen, zoals de wrijving of de kracht per persoon.</li><li>Soms is de wrijving een deel van de zwaartekracht, bijvoorbeeld F<sub>w</sub> = 0,10 × F<sub>z</sub>.</li></ul>'],
+ gewicht:['Gewicht en wrijving',''],
  para:['Parallellogrammethode','<ul><li>Beide krachten beginnen in hetzelfde punt P.</li><li>Trek door de punt van F₁ een lijn evenwijdig aan F₂.</li><li>Trek door de punt van F₂ een lijn evenwijdig aan F₁.</li><li>Zo ontstaat een parallellogram. De resulterende kracht loopt van P naar het snijpunt van de lijnen.</li></ul>'],
  ontbind:['Ontbinden','<ul><li>Hijs je een voorwerp op, dan wordt de spankracht in de kabel steeds groter en de normaalkracht van de grond steeds kleiner. Komt het voorwerp los, dan is de normaalkracht 0 N.</li><li>Bij ontbinden splits je één kracht in twee krachten, langs twee richtingen a en b.</li><li>Trek door de punt van de kracht een lijn evenwijdig aan a en een lijn evenwijdig aan b.</li><li>De twee krachten lopen van P tot waar die lijnen a en b snijden.</li><li>Samen hebben ze hetzelfde effect als de oorspronkelijke kracht.</li></ul>'],
  examen:['Examenopgaven','<ul><li>Op het centraal examen NaSk1 (GL en TL) stel je krachten samen en ontbind je krachten in constructies. Denk aan kabels aan een haak, een pees van een boog of sleepboten.</li><li>Kabels staan bijna nooit loodrecht op elkaar. Je ontbindt altijd langs de kabels.</li><li>Lopen de kabels van het punt af naar boven, terwijl de kracht omlaag wijst? Verleng de kabels dan eerst door het punt. De krachten in de kabels liggen op die verlengde lijnen.</li><li>Trek door de punt van de kracht een lijn evenwijdig aan elke kabel. De kracht in een kabel loopt van het punt tot het snijpunt.</li><li>Krachtenschaal bepalen: meet de getekende pijl. Krachtenschaal = kracht ÷ lengte in cm.</li><li>Punten: 1 voor de constructie, 1 voor de getekende kracht en 1 voor de grootte. Is de constructie fout? Dan krijg je voor die vraag 0 punten.</li><li>Hangt iets aan twee kabels die niet even steil zijn? Dan is de kracht in de steilste kabel het grootst.</li><li>Maak je de hoek tussen de kabels groter? Dan wordt de kracht in elke kabel groter.</li></ul>']
@@ -1556,7 +1571,7 @@ var LEVELS=[
  {s:'ontbind',id:'ontbinden',title:'Ontbinden',desc:'Eén kracht splitsen in twee krachten.',ex:'langs a en langs b'},
  {s:'examen',id:'examen',title:'Examenopgaven',desc:'Zoals op het centraal examen.',ex:'kabels, resultante, redeneren'}
 ];
-var LEVELS_TL=LEVELS.slice(),LEVEL_VWO={s:'gewicht',id:'gewicht',title:'Gewicht en wrijving',desc:'Vwo 3: gewicht, gewichtloos en wrijving terugrekenen.',ex:'Fz = m × 9,8 N/kg'};
+var LEVELS_TL=LEVELS.slice(),LEVEL_VWO={s:'gewicht',id:'gewicht',title:'Gewicht en wrijving <span class="nivlabel">vanaf havo</span>',naam:'Gewicht en wrijving',desc:'Gewicht, gewichtloos en wrijving terugrekenen.',ex:''};
 function levelVan(x){return LEVELS.filter(function(l){return l.s===x})[0]}
 function nummer(x){return LEVELS.indexOf(levelVan(x))+1}
 var ROUND_LEN=6,MASTER=5,SUPPORT=['full','medium','none'],SUP_LABEL={full:'Met hulp',medium:'Minder hulp',none:'Zelfstandig'};
@@ -1576,7 +1591,7 @@ function renderLeerpad(){
     '<p class="leerpadzin">Werk van boven naar beneden. Je begint met veel hulp. Gaat het goed, dan wordt de hulp minder. Maak je een fout, dan krijg je weer meer hulp.</p>'+
     '<ol class="path">'+LEVELS.map(function(l,i){var p=PROG[l.s]||{};
       return '<li class="'+(p.mastered?'mastered ':'')+(l===next?'next':'')+'"><span class="lvnum">'+(p.mastered?'✓':i+1)+'</span><div class="lvtxt"><strong>'+l.title+'</strong><span class="small">'+l.desc+'</span><span class="ex">'+l.ex+'</span></div>'+
-        '<div class="lvact"><button type="button" class="btn sec" data-start="'+l.s+'" aria-label="Start '+esc(l.title)+'">Start</button><span class="small">'+(p.mastered?'beheerst':(p.best?'beste: '+p.best+' van '+ROUND_LEN:'nog niet gedaan'))+'</span></div></li>'}).join('')+'</ol>'+
+        '<div class="lvact"><button type="button" class="btn sec" data-start="'+l.s+'" aria-label="Start '+esc(l.naam||l.title)+'">Start</button><span class="small">'+(p.mastered?'beheerst':(p.best?'beste: '+p.best+' van '+ROUND_LEN:'nog niet gedaan'))+'</span></div></li>'}).join('')+'</ol>'+
     '<p class="small">Een ronde is '+ROUND_LEN+' opgaven. Heb je er '+MASTER+' in één keer goed, dan beheers je het onderdeel. Je voortgang blijft bewaard in deze browser.</p>';
   [].forEach.call($('leerpad').querySelectorAll('[data-start]'),function(b){b.addEventListener('click',function(){startRonde(b.dataset.start,true)})});
 }
@@ -1645,26 +1660,30 @@ $('volgende').addEventListener('click',function(e){
   if(RONDE.i>=ROUND_LEN){RONDE.klaar=true;var p=PROG[RONDE.level]||{};p.best=Math.max(p.best||0,RONDE.goed);if(RONDE.goed>=MASTER)p.mastered=true;PROG[RONDE.level]=p;bewaar('voortgang',PROG);zetHash('');oefStaat();window.scrollTo({top:0});return}
   S.nr++;_nieuw();
 },true);
-var NIVS=[{id: 'tl', naam: 'vmbo-TL', ook: ['vmbo']}, {id: 'vwo', naam: 'vwo 3', ook: ['vwo3'], extra: 'gewicht, gewichtloos zijn en wrijving terugrekenen'}];
+var NIVS=[{id: 'tl', naam: 'vmbo-TL', ook: ['vmbo']}, {id: 'havo', naam: 'havo', extra: 'gewicht, gewichtloos zijn, krachten op een helling en wrijving terugrekenen'}, {id: 'vwo', naam: 'vwo 3', ook: ['vwo3'], extra: 'gewicht, gewichtloos zijn en wrijving terugrekenen'}];
 function zetNiv(n,opslaan){
   Niveau.regel(NIVS,n);
-  S.vwo=n==='vwo';document.body.classList.toggle('niv-vwo',S.vwo);
+  /* S.vwo: havo of vwo 3, dus met het onderdeel Gewicht en wrijving. */
+  S.niv=n;S.vwo=n!=='tl';GV=n==='havo'?9.81:9.8;LEVEL_VWO.ex='Fz = m × '+gT()+' N/kg';
+  STAPPEN.gewicht[2]='Reken met F<sub>z</sub> = m × '+gT()+' N/kg.';
+  THEORIE.gewicht[1]='<ul><li>De <b>zwaartekracht</b> is de kracht van de aarde op een voorwerp: F<sub>z</sub> = m × g, met g = '+gT()+' N/kg.</li><li>Het <b>gewicht</b> is de kracht van het voorwerp op de ondergrond of op het ophangpunt. Staat of hangt het voorwerp stil, dan is het gewicht even groot als de zwaartekracht. Maar het werkt op iets anders.</li><li>Valt een voorwerp vrij, dan duwt het nergens op: het is <b>gewichtloos</b>. De zwaartekracht werkt dan nog wel. Ook een astronaut in een ruimtestation is gewichtloos.</li><li>In een lift die versnelt, verandert je gewicht. Omhoog versnellen: groter. Omlaag versnellen of omhoog afremmen: kleiner.</li><li>Beweegt iets met <b>constante snelheid</b>, dan is de resulterende kracht 0 N. Dan kun je een onbekende kracht terugrekenen, zoals de wrijving of de kracht per persoon.</li>'+(S.niv==='havo'?'<li>Ligt iets stil op een helling? Ontbind dan de zwaartekracht. De <b>schuifwrijving</b> is even groot als het deel langs de helling. De <b>normaalkracht</b> is even groot als het deel loodrecht op de helling.</li><li>Hangt iets stil aan twee kabels? Dan is de resultante van de twee spankrachten even groot als de zwaartekracht, maar omhoog gericht.</li>':'<li>Soms is de wrijving een deel van de zwaartekracht, bijvoorbeeld F<sub>w</sub> = 0,10 × F<sub>z</sub>.</li>')+'</ul>';
+  document.body.classList.toggle('niv-vwo',S.vwo);
   [].forEach.call(document.querySelectorAll('#niv button'),function(b){b.setAttribute('aria-pressed',String(b.dataset.n===n))});
   LEVELS=S.vwo?LEVELS_TL.slice(0,1).concat([LEVEL_VWO],LEVELS_TL.slice(1)):LEVELS_TL.slice();
   var o=document.querySelector('#uitlegSec option[value=gewicht]');if(o){o.disabled=!S.vwo;o.hidden=!S.vwo}
-  var ll=document.querySelector('.leren-link');if(ll)ll.href='../../leren/index.html?lab=krachten-samenstellen'+(S.vwo?'-vwo3':'');
+  var ll=document.querySelector('.leren-link');if(ll)ll.href='../../leren/index.html?lab=krachten-samenstellen'+({havo:'-havo',vwo:'-vwo3'}[n]||'');
   if(opslaan){bewaar('niveau',n);Niveau.bewaar(NIVS,n)}
 }
 [].forEach.call(document.querySelectorAll('#niv button'),function(b){b.addEventListener('click',function(){
-  if((b.dataset.n==='vwo')===!!S.vwo)return;
+  if(b.dataset.n===S.niv)return;
   zetNiv(b.dataset.n,true);RONDE=null;zetHash('');
   if(!S.vwo&&S.sec==='gewicht')kiesSec('lijn',false);
-  if(S.modus==='oefenen')oefStaat();
+  if(S.modus==='oefenen')oefStaat();else if(S.sec==='gewicht')kiesSec('gewicht',false);
 })});
 $('controleer').removeEventListener('click',_controleer);$('controleer').addEventListener('click',function(){controleer()});
 
 var hs=(location.hash||'').slice(1),start=document.getElementById(hs),startSec=start&&start.dataset&&start.dataset.s;
-zetNiv(startSec==='gewicht'?'vwo':Niveau.start(NIVS,lees('niveau',null)),false);
+var sn=Niveau.start(NIVS,lees('niveau',null));zetNiv(startSec==='gewicht'&&sn==='tl'?'havo':sn,false);
 kiesSec(startSec||'lijn',false);
 if(hs==='vrij'||hs==='uitleg')zetModus(hs,false);
 else if(startSec)startRonde(startSec,false);
@@ -1682,7 +1701,7 @@ KS.hulp=sec=>{const titel=[...kies.options].find(o=>o.value===sec).textContent.r
   vak.innerHTML=UitlegHulp.html(sec,HULP,{titel,laatste});UitlegHulp.koppel({gaNaar:id=>KS.sectie(id,false)});};
 document.addEventListener('click',e=>{if(e.target.closest('.uh-knop')&&KS.S.demo&&KS.S.demo.auto&&!OefenlabAnimatie.paused)document.getElementById('afspelen').click();});
 const terug=UitlegHulp.hervat();
-if(terug&&HULP[terug]){dispatchEvent(new Event('keydown'));if(terug==='gewicht'&&!KS.S.vwo)KS.niv('vwo');KS.modus('uitleg');KS.sectie(terug,false);}
+if(terug&&HULP[terug]){dispatchEvent(new Event('keydown'));if(terug==='gewicht'&&!KS.S.vwo)KS.niv('havo');KS.modus('uitleg');KS.sectie(terug,false);}
 else KS.hulp(KS.S.sec);
 </script>
 <script src="../../terug.js" defer></script>

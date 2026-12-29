@@ -3,7 +3,10 @@
    "foto" staan (stroboscoop). Onder het beeld groeit het (s,t)-, (v,t)- of (a,t)-diagram mee. */
 import {voertuigDefs, teken, wielHoek, MATEN} from '../../gedeeld/voertuigen.js';
 import {bereidBeeldVoor, rustigeAchtergrond, beeldDefs, ondergrond, railDetails, voertuigBeeld} from './beeld.js';
-import {beweging, soort, flitsen, stap, getal, leesGetal, klopt} from './model.js';
+import {beweging, soort, flitsen, stap, getal, leesGetal, klopt, eindSnelheid, valTijdLucht, G_HV} from './model.js';
+import {getalGoed, leesGetal as leesInvoerGetal} from '../../gedeeld/nakijken.js';
+import '../../gedeeld/niveau.js';
+import {WALK_HV, LEVELS_HV, maakHV, raaklijnLaag, vlakLaag} from './havo-vwo.js';
 import {HELLING, RIJDEN, STILSTAAN, hellingMarkering} from './uitleg-grafiek.js';
 import '../../gedeeld/uitleghulp.js';
 import {HULP} from './uitleghulp.js';
@@ -16,7 +19,11 @@ const bewaar = (k, v) => { try { localStorage.setItem(APP + '-' + k, JSON.string
 const rnd = (a, b) => a + Math.floor(Math.random() * (b - a + 1));
 const kies = l => l[Math.floor(Math.random() * l.length)];
 const G = (x, d = 2) => getal(x, d);
-const SUB = t => String(t).replace(/v_(gem|e|b)/g, 'v<sub>$1</sub>');
+/* Op havo/vwo heet het (s,t)-diagram een (x,t)-diagram en is g = 9,81 m/s². */
+let HV = false;
+const AS = t => HV ? String(t).replace(/\(s,t\)/g, '(x,t)').replace(/9,8 m\/s²(<\/b>)? \(in opgaven 10 m\/s²\)/g, '9,81 m/s²$1') : String(t);
+const SUB = t => AS(t).replace(/_(gem|eind|begin|raaklijn|e|b)(?![a-z])/g, '<sub>$1</sub>');
+const schud = l => { const c = l.slice(); for (let i = c.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [c[i], c[j]] = [c[j], c[i]]; } return c; };
 const REDUCED = matchMedia('(prefers-reduced-motion: reduce)').matches;
 
 /* ---------- situaties ---------- */
@@ -29,24 +36,28 @@ const SCEN = {
   fietser: {naam: 'Fietser remt af', vt: 'fietser', vb: 8, a: -2, T: 4.5, dt: .5, schaal: .95, grond: 'fietspad', ctrl: ['vb', 'vert'], vbMin: 2, vbMax: 12, aMin: .5, aMax: 4},
   karretje: {naam: 'Karretje op een schuine luchtkussenbaan', vt: 'karretje', vb: 0, hoek: 3, T: 3, dt: .25, schaal: 1.4, grond: 'baan-lk', ctrl: ['vb', 'hoek'], vbMax: 1},
   bal: {naam: 'Bal valt van een toren', vt: 'bal', vb: 0, a: 10, h: 5, dt: .1, schaal: 1, grond: 'val', ctrl: ['h', 'g'], val: true},
+  // alleen havo/vwo
+  keren: {hv: true, keert: true, naam: 'Auto remt en rijdt achteruit', vt: 'auto', vb: 8, a: -2, T: 7, dt: 1, schaal: .78, grond: 'straat', ctrl: ['vb', 'vert'], vbMin: 4, vbMax: 12, aMin: 1, aMax: 4},
+  strandbal: {hv: true, lucht: true, naam: 'Strandbal valt met luchtweerstand', vt: 'bal', straal: 17, vb: 0, a: G_HV, h: 20, massa: .1, dt: .25, schaal: 1, grond: 'val', ctrl: ['h', 'massa'], val: true},
 };
 const versnHoek = h => Math.round(9.8 * Math.sin(h * Math.PI / 180) * 100) / 100;   // a = g · sin(hoek), zonder wrijving
 const valTijd = (h, a, vb = 0) => (-vb + Math.sqrt(vb * vb + 2 * a * h)) / a;           // tijd tot de grond
 SCEN.karretje.a = versnHoek(SCEN.karretje.hoek);
 SCEN.bal.T = valTijd(SCEN.bal.h, SCEN.bal.a);
-const SKEYS = Object.keys(SCEN);
+SCEN.strandbal.T = valTijdLucht(SCEN.strandbal.h, G_HV, eindSnelheid(SCEN.strandbal.massa));
+const skeys = () => Object.keys(SCEN).filter(k => HV || !SCEN[k].hv);
 
 /* ---------- toestand van het beeld ---------- */
 let P = null;          // {key, vb, a, T, dt, m (model), t, spelend, tempo, flits, verberg, gTyp}
 let gTyp = 'st', raf = 0, laatst = 0, flitsTot = 0, toonFlitsen = true;
 function zetBeeld(key, o = {}) {
   const S = SCEN[key];
-  const vb = o.vb ?? S.vb, hoek = o.hoek ?? S.hoek, a = o.a ?? (hoek != null ? versnHoek(hoek) : S.a), h = o.h ?? S.h, T = o.T ?? (S.val ? valTijd(h, a, vb) : S.T), dt = o.dt ?? S.dt;
+  const vb = o.vb ?? S.vb, hoek = o.hoek ?? S.hoek, a = o.a ?? (hoek != null ? versnHoek(hoek) : S.a), h = o.h ?? S.h, ve = S.lucht ? eindSnelheid(o.massa ?? S.massa, a) : 0, T = o.T ?? (S.lucht ? valTijdLucht(h, a, ve) : S.val ? valTijd(h, a, vb) : S.T), dt = o.dt ?? S.dt;
   stopSpel();
-  P = {key, S, vb, a, T, dt, h, hoek, m: beweging({vb, a, T}), t: Math.min(o.t ?? 0, T), tempo: P?.tempo || 1, verberg: o.verberg || {}, label: o.label, helling: !!o.helling};
+  P = {key, S, vb, a, T, dt, h, hoek, m: beweging({vb, a, T, keert: S.keert, ve}), raak: o.raak, vlak: o.vlak, t: Math.min(o.t ?? 0, T), tempo: P?.tempo || 1, verberg: o.verberg || {}, label: o.label, helling: !!o.helling};
   P.fl = flitsen(T, dt);
   // schaal: past de hele beweging in beeld (met een nette meetlat)
-  const sMax = Math.max(P.m.sEind, S.val ? 1 : 2);
+  const sMax = Math.max(P.m.sTop, S.val ? 1 : 2);
   if (S.val) { P.sMax = h; P.lat = stap(h, 6); }
   else { P.lat = stap(sMax * 1.05, 8); P.sMax = Math.ceil(sMax * 1.08 / P.lat) * P.lat; }
   $('#terug').max = T; $('#terug').value = P.t;
@@ -103,7 +114,7 @@ function meetlat() {
     s += `<line x1="${x}" y1="${Y}" x2="${x}" y2="${Y + (groot ? 12 : 6) + d / 2}" stroke="#1d2433" stroke-width="${groot ? 1.4 : .8}"/>`;
     if (groot) s += `<text x="${x}" y="${lk ? Y + 26 : 292}" text-anchor="middle" ${lk ? 'style="font-size:12px"' : ''}>${G(k * klein)}</text>`;
   }
-  return s + (lk ? '' : `<text x="${X1}" y="312" text-anchor="end" class="lbl">s (m)</text>`) + '</g>';
+  return s + (lk ? '' : `<text x="${X1}" y="312" text-anchor="end" class="lbl">${HV ? 'x' : 's'} (m)</text>`) + '</g>';
 }
 function meetlatV() {
   const Y0 = 44, Y1 = 296, px = (Y1 - Y0) / P.sMax; let s = `<g class="as"><line x1="345" y1="${Y0}" x2="345" y2="${Y1}" stroke="#1d2433" stroke-width="1.5"/>`;
@@ -113,13 +124,13 @@ function meetlatV() {
     s += `<line x1="345" y1="${y}" x2="${groot ? 359 : 353}" y2="${y}" stroke="#1d2433" stroke-width="${groot ? 1.4 : .8}"/>`;
     if (groot) s += `<text x="367" y="${y + 5}">${G(k * klein)}</text>`;
   }
-  return s + `<text x="367" y="30" class="lbl">s (m) ↓</text></g>`;
+  return s + `<text x="367" y="30" class="lbl">${HV ? 'x' : 's'} (m) ↓</text></g>`;
 }
 function voertuigOp(sm, t, spook) {
   const S = P.S, vt = S.vt, maat = MATEN[vt] || {};
   if (S.val) {
     const y = 44 + sm * (296 - 44) / P.sMax;
-    const o = {x: 304, y, straal: 13, wiel: sm * 2};
+    const o = {x: 304, y, straal: S.straal || 13, wiel: sm * 2};
     const raster = voertuigBeeld('bal', o, spook);
     return `<g data-fototijd="${t}" data-meetpunt="${sm}" data-fototype="${spook ? 'flits' : 'live'}" ${spook ? 'opacity=".68"' : ''}><g ${spook && raster ? 'opacity=".44" filter="url(#bew-bleek)"' : ''}>${raster || teken('bal', o)}</g><line x1="318" y1="${y}" x2="345" y2="${y}" stroke="#d1124e" stroke-width="${spook ? 2 : 3}"/></g>`;
   }
@@ -151,7 +162,7 @@ function teken_(nu = performance.now()) {
   const VB = P.verberg; $('#scene').style.display = VB.scene ? 'none' : ''; $('.bedien').hidden = !!VB.scene; $('#uitlees').hidden = !!VB.scene; $('.gkeus').hidden = !!(VB.grafiek || VB.scene); $('#grafiek').style.display = VB.grafiek ? 'none' : '';
   $('#terug').value = P.t; $('#terugt').textContent = P.verberg.t ? '' : G(P.t) + ' s';
   const V = P.verberg;
-  $('#uitlees').innerHTML = [['t', V.t ? '?' : G(P.t) + ' s'], ['s', V.s ? '?' : G(P.m.s(P.t)) + ' m'], ['v', V.v ? '?' : G(P.m.v(P.t)) + ' m/s'], ['a', V.a ? '?' : G(P.m.a(P.t)) + ' m/s²']].map(([k, w]) => `<div>${k}<b>${w}</b></div>`).join('');
+  $('#uitlees').innerHTML = [['t', V.t ? '?' : G(P.t) + ' s'], [HV ? 'x' : 's', V.s ? '?' : G(P.m.s(P.t)) + ' m'], ['v', V.v ? '?' : G(P.m.v(P.t)) + ' m/s'], ['a', V.a ? '?' : G(P.m.a(P.t)) + ' m/s²']].map(([k, w]) => `<div>${k}<b>${w}</b></div>`).join('');
   tekenGrafiek();
   if (TAB === 'vrij') vrijTabel();
 }
@@ -160,8 +171,9 @@ function teken_(nu = performance.now()) {
 function tekenGrafiek() {
   if (!P || P.verberg.grafiek) return;
   const L = 78, R = 770, B = 250, Tp = 22, m = P.m, T = P.T;
-  const f = {st: m.s, vt: m.v, at: m.a}[gTyp], naam = {st: 's (m)', vt: 'v (m/s)', at: 'a (m/s²)'}[gTyp];
+  const f = {st: m.s, vt: m.v, at: m.a}[gTyp], naam = {st: HV ? 'x (m)' : 's (m)', vt: 'v (m/s)', at: 'a (m/s²)'}[gTyp];
   let ymin = 0, ymax = gTyp === 'st' ? P.sMax : gTyp === 'vt' ? Math.max(1, m.vMax) * 1.15 : Math.max(1, Math.abs(P.a)) * 1.3;
+  if (gTyp === 'vt' && m.vMin < 0) ymin = m.vMin * 1.15;
   if (gTyp === 'at' && P.a < 0) { ymin = -ymax; ymax = ymax * .5; }
   const ys = stap(ymax - ymin, 5); ymax = Math.ceil(ymax / ys) * ys; ymin = Math.floor(ymin / ys) * ys;
   const ts = stap(T, 8), X = t => L + t / T * (R - L), Y = y => B - (y - ymin) / (ymax - ymin) * (B - Tp);
@@ -169,6 +181,7 @@ function tekenGrafiek() {
   for (let t = 0; t <= T + 1e-9; t += ts) s += `<line x1="${X(t)}" y1="${Tp}" x2="${X(t)}" y2="${B}" stroke="#e3e8ef"/><text x="${X(t)}" y="${B + 22}" text-anchor="middle">${G(t)}</text>`;
   for (let y = ymin; y <= ymax + 1e-9; y += ys) s += `<line x1="${L}" y1="${Y(y)}" x2="${R}" y2="${Y(y)}" stroke="${Math.abs(y) < 1e-9 ? '#1d2433' : '#e3e8ef'}"/><text x="${L - 8}" y="${Y(y) + 5}" text-anchor="end">${G(y)}</text>`;
   s += `<line x1="${L}" y1="${Tp}" x2="${L}" y2="${B}" stroke="#1d2433" stroke-width="1.5"/><text x="${R}" y="${B + 44}" text-anchor="end" class="lbl">t (s)</text><text x="12" y="${Tp - 4}" class="lbl">${naam}</text></g>`;
+  if (P.vlak && gTyp === 'vt') s += vlakLaag(m.v, P.t, X, Y);
   // de lijn tot het huidige moment
   const n = 160, tEnd = P.t; let d = '';
   for (let k = 0; k <= n; k++) { const t = tEnd * k / n; d += (k ? 'L' : 'M') + X(t).toFixed(1) + ' ' + Y(f(t)).toFixed(1); }
@@ -178,11 +191,12 @@ function tekenGrafiek() {
   if (tEnd > 0) s += `<path d="${d}" fill="none" stroke="#c2410c" stroke-width="3.5" stroke-linejoin="round"/>`;
   if (toonFlitsen && gTyp !== 'at') P.fl.filter(t => t <= tEnd + 1e-9).forEach(t => s += `<circle cx="${X(t)}" cy="${Y(f(t))}" r="4.5" fill="#fff" stroke="#c2410c" stroke-width="2"/>`);
   if (tEnd > 0) s += `<circle cx="${X(tEnd)}" cy="${Y(f(tEnd))}" r="6" fill="#c2410c"/>`;
+  if (P.raak && tEnd >= P.raak.t0 && gTyp === (P.S.lucht ? 'vt' : 'st')) s += raaklijnLaag(f, P.raak, T, ymax, X, Y);
   if (P.helling && gTyp === 'st') s += hellingMarkering(m, tEnd, X, Y);
   $('#grafiek').innerHTML = s;
-  $('#grafiek').setAttribute('aria-label', `${{st: '(s,t)', vt: '(v,t)', at: '(a,t)'}[gTyp]}-diagram van ${P.label || P.S.naam}${P.helling && gTyp === 'st' && tEnd >= 4 ? '. Twee gemarkeerde punten: 10 meter bij 2 seconden en 14 meter bij 4 seconden.' : ''}`);
+  $('#grafiek').setAttribute('aria-label', AS(`${{st: '(s,t)', vt: '(v,t)', at: '(a,t)'}[gTyp]}-diagram van ${P.label || P.S.naam}${P.helling && gTyp === 'st' && tEnd >= 4 ? '. Twee gemarkeerde punten: 10 meter bij 2 seconden en 14 meter bij 4 seconden.' : ''}`));
 }
-function caption(f, t) { $('#caption').innerHTML = `<div class="f">${f}</div><div class="hand">${t}</div>`; }
+function caption(f, t) { $('#caption').innerHTML = AS(`<div class="f">${f}</div><div class="hand">${t}</div>`); }
 
 /* ---------- tabbladen ---------- */
 let TAB = 'vrij';
@@ -193,7 +207,7 @@ function render() { document.body.classList.toggle('vraag-actief', TAB === 'oefe
 /* =====================================================================
    OEFENEN – leerpad met tien onderdelen
    ===================================================================== */
-const LEVELS = [
+const LEVELS_VMBO = [
   {id: 1, title: 'Stroboscoopfoto lezen', ex: 'flits elke 0,5 s', desc: 'Lees tijd en afstand af. Welke soort beweging is het?'},
   {id: 2, title: '(s,t)-diagram en gemiddelde snelheid', ex: 'v_gem = s / t', desc: 'Bereken de gemiddelde snelheid uit een tabel of diagram.'},
   {id: 3, title: 'm/s en km/h', ex: '× 3,6 en ÷ 3,6', desc: 'Reken snelheden om.'},
@@ -205,6 +219,8 @@ const LEVELS = [
   {id: 9, title: 'Grafieken herkennen', ex: '(s,t) · (v,t) · (a,t)', desc: 'Welke beweging hoort bij welke grafiek?'},
   {id: 10, title: 'Alles door elkaar', ex: 'kies zelf de formule', desc: 'Opgaven uit alle onderdelen.'},
 ];
+let LEVELS = LEVELS_VMBO;
+const nrVan = id => LEVELS.findIndex(l => l.id === id) + 1;
 const ROUND_LEN = 6, MASTER = 5, SUPPORT = ['full', 'medium', 'none'], SUP_LABEL = {full: 'Met hulp', medium: 'Minder hulp', none: 'Zelfstandig'};
 let PROG = lees('voortgang', {}), R = null, Q = null;
 
@@ -276,14 +292,14 @@ const MAAK = {
       stappen: [num('v_e in m/s', ve, 'm/s', 'v_e = v_b + a · t.', `v_e = ${vb} + ${G(a)} × ${t} = ${G(ve)} m/s.`), num('v_gem in m/s', vg, 'm/s', 'v_gem = (v_b + v_e) / 2.', `v_gem = (${vb} + ${G(ve)}) / 2 = ${G(vg)} m/s.`), num('s in m', vg * t, 'm', 's = v_gem · t.', `s = ${G(vg)} × ${t} = ${G(vg * t)} m.`)]};
   },
   7() {
-    const vorm = kies(['v', 's', 'massa']);
+    const vorm = kies(['v', 's', 'massa']), g = HV ? G_HV : 10;
     if (vorm === 'massa') return {ask: 'Je laat een zware en een lichte bal tegelijk vallen. Er is geen luchtweerstand.', big: 'Welke bal komt het eerst beneden?', t: 'tegelijk: g is voor elke massa gelijk', beeld: {key: 'bal', o: {vb: 0, a: 10, T: 1, dt: .1, t: 0, verberg: {grafiek: 1}}},
       stappen: [mc('Kies.', ['de zware bal', 'de lichte bal', 'ze komen tegelijk beneden'], 'ze komen tegelijk beneden', 'Hangt de valversnelling af van de massa?', 'Zonder luchtweerstand vallen alle voorwerpen met dezelfde versnelling g. Ze komen tegelijk beneden.')]};
-    const t = kies([1, 1.5, 2, 2.5, 3]), ve = 10 * t;
-    if (vorm === 'v') return {ask: `Een steen valt ${G(t)} s vanaf een brug. Er is geen luchtweerstand. Gebruik g = 10 m/s².`, big: 'Hoe groot is de snelheid na die tijd?', t: `v_e = 0 + 10 × ${G(t)} = ${G(ve)} m/s`, beeld: {key: 'bal', o: {vb: 0, a: 10, T: 1, dt: .1, t: 1, verberg: {v: 1, grafiek: 1}}},
-      stappen: [num('v_e in m/s', ve, 'm/s', 'Bij vallen is v_b = 0 en a = g. Dus v_e = g · t.', `v_e = 10 × ${G(t)} = ${G(ve)} m/s.`)]};
-    return {ask: `Een bal valt ${G(t)} s lang. Er is geen luchtweerstand. Gebruik g = 10 m/s².`, big: 'Hoe ver is de bal gevallen?', t: `s = ${G(ve / 2)} × ${G(t)} = ${G(ve / 2 * t)} m`, beeld: {key: 'bal', o: {vb: 0, a: 10, T: 1, dt: .1, t: 1, verberg: {s: 1, v: 1, grafiek: 1}}},
-      stappen: [num('v_e in m/s', ve, 'm/s', 'v_e = g · t.', `v_e = 10 × ${G(t)} = ${G(ve)} m/s.`), num('v_gem in m/s', ve / 2, 'm/s', 'v_gem = (0 + v_e) / 2.', `v_gem = ${G(ve / 2)} m/s.`), num('s in m', ve / 2 * t, 'm', 's = v_gem · t.', `s = ${G(ve / 2)} × ${G(t)} = ${G(ve / 2 * t)} m.`)]};
+    const t = kies([1, 1.5, 2, 2.5, 3]), ve = g * t;
+    if (vorm === 'v') return {ask: `Een steen valt ${G(t)} s vanaf een brug. Er is geen luchtweerstand. Gebruik g = ${G(g)} m/s².`, big: 'Hoe groot is de snelheid na die tijd?', t: `v_e = 0 + ${G(g)} × ${G(t)} = ${G(ve)} m/s`, beeld: {key: 'bal', o: {vb: 0, a: 10, T: 1, dt: .1, t: 1, verberg: {v: 1, grafiek: 1}}},
+      stappen: [num('v_e in m/s', ve, 'm/s', 'Bij vallen is v_b = 0 en a = g. Dus v_e = g · t.', `v_e = ${G(g)} × ${G(t)} = ${G(ve)} m/s.`)]};
+    return {ask: `Een bal valt ${G(t)} s lang. Er is geen luchtweerstand. Gebruik g = ${G(g)} m/s².`, big: 'Hoe ver is de bal gevallen?', t: `s = ${G(ve / 2)} × ${G(t)} = ${G(ve / 2 * t)} m`, beeld: {key: 'bal', o: {vb: 0, a: 10, T: 1, dt: .1, t: 1, verberg: {s: 1, v: 1, grafiek: 1}}},
+      stappen: [num('v_e in m/s', ve, 'm/s', 'v_e = g · t.', `v_e = ${G(g)} × ${G(t)} = ${G(ve)} m/s.`), num('v_gem in m/s', ve / 2, 'm/s', 'v_gem = (0 + v_e) / 2.', `v_gem = ${G(ve / 2)} m/s.`), num('s in m', ve / 2 * t, 'm', 's = v_gem · t.', `s = ${G(ve / 2)} × ${G(t)} = ${G(ve / 2 * t)} m.`)]};
   },
   8() {
     const vorm = kies(['a', 've', 's']), vb = kies([8, 10, 12, 15, 20]), a = kies([2, 2.5, 4, 5]);
@@ -305,7 +321,8 @@ const MAAK = {
       stappen: [mc('Kies de beweging.', BEW, soort(a), {st: 'Kijk of de lijn recht is, steiler wordt of vlakker wordt.', vt: 'Blijft v gelijk, neemt v toe of neemt v af?', at: 'a = 0: geen snelheidsverandering. a > 0: versnellen. a < 0: vertragen.'}[g], `Bij een ${soort(a)}e beweging is het ${{st: '(s,t)', vt: '(v,t)', at: '(a,t)'}[g]}-diagram ${vormTxt}.`.replace('eenparige versneld', 'eenparig versnelde').replace('eenparig vertraagde', 'eenparig vertraagde'))]};
   },
 };
-MAAK[10] = () => MAAK[rnd(2, 9)]();
+Object.assign(MAAK, maakHV({G, kies, num, mc, schud}));
+MAAK[10] = () => MAAK[HV ? kies([2, 4, 5, 6, 7, 8, 9, 11, 12, 13, 14]) : rnd(2, 9)]();
 
 function renderOefen() {
   if (R && R.klaar) return renderResultaat();
@@ -315,8 +332,8 @@ function renderOefen() {
   $('#left').innerHTML = `<section class="card"><div class="kop"><h2>Leerpad</h2><details class="info"><summary aria-label="Hoe werkt de hulp?"><span aria-hidden="true">?</span></summary><div><p>Je begint <b>Met hulp</b>: de hint staat bij de vraag. Gaat het goed, dan krijg je <b>Minder hulp</b> (hint achter een knop) en daarna <b>Zelfstandig</b>. Maak je een fout, dan krijg je weer meer hulp.</p></div></details></div>
     <p class="hand">Werk van boven naar beneden. Je begint met veel hulp. Gaat het goed, dan wordt de hulp minder.</p>
     <ol class="path">${LEVELS.map(l => { const p = PROG[l.id] || {}; return `<li class="${p.mastered ? 'mastered' : ''} ${l === next ? 'next' : ''}">
-      <span class="lvnum">${p.mastered ? '✓' : l.id}</span>
-      <div class="lvtxt"><strong>${l.title}</strong><span class="small">${l.desc}</span><span class="ex">${SUB(l.ex)}</span></div>
+      <span class="lvnum">${p.mastered ? '✓' : nrVan(l.id)}</span>
+      <div class="lvtxt"><strong>${AS(l.title)}${l.label ? NIVLABEL : ''}</strong><span class="small">${AS(l.desc)}</span><span class="ex">${SUB(l.ex)}</span></div>
       <div class="lvact"><button type="button" class="btn ${l === next ? '' : 'sec'}" data-start="${l.id}">Start</button><span class="small">${p.mastered ? 'beheerst' : p.best ? `beste: ${p.best} van ${ROUND_LEN}` : 'nog niet gedaan'}</span></div></li>`; }).join('')}</ol>
     <p class="small">Een ronde is ${ROUND_LEN} vragen. Heb je er ${MASTER} in één keer goed, dan beheers je het onderdeel. Je voortgang blijft bewaard in deze browser.</p></section>`;
   $('#left').querySelectorAll('[data-start]').forEach(b => b.onclick = () => startRonde(+b.dataset.start));
@@ -336,14 +353,14 @@ function hint(tekst) {
 }
 function renderVraag() {
   const L = LEVELS.find(l => l.id === R.level);
-  let html = `<div class="qhead"><span>${L.id}. ${L.title} · vraag ${R.i + 1} van ${ROUND_LEN}</span>${supportDots()}<span class="grow"></span><button type="button" class="link" id="stop">Stoppen</button></div>
+  let html = `<div class="qhead"><span>${nrVan(L.id)}. ${AS(L.title)} · vraag ${R.i + 1} van ${ROUND_LEN}</span>${supportDots()}<span class="grow"></span><button type="button" class="link" id="stop">Stoppen</button></div>
     <div class="prompt"><div class="ask">${SUB(Q.ask)}</div><div class="big">${SUB(Q.big)}</div></div>`;
   Q.stappen.forEach((st, i) => {
     if (i > Q.stap) return;
     const klaar = i < Q.stap || Q.af;
     html += `<section class="card step ${klaar ? 'done' : ''}"><h3><span class="num">${i + 1}</span>${SUB(st.l)}</h3>`;
     if (!klaar) html += hint(SUB(st.hint));
-    if (st.opts) html += `<div class="choices">${st.opts.map((o, k) => `<button type="button" class="choice ${klaar && o === st.a ? 'ok' : ''}" data-k="${k}" ${klaar ? 'disabled' : ''}>${esc(o)}</button>`).join('')}</div>`;
+    if (st.opts) html += `<div class="choices">${st.opts.map((o, k) => `<button type="button" class="choice ${klaar && o === st.a ? 'ok' : ''}" data-k="${k}" ${klaar ? 'disabled' : ''}>${esc(AS(o))}</button>`).join('')}</div>`;
     else html += `<form class="inrow" data-f="${i}"><input inputmode="decimal" autocomplete="off" aria-label="${esc(st.l.replace(/_/g, ' '))}" ${klaar ? `disabled value="${G(st.a, 3)}"` : ''}><span>${st.unit}</span><button class="btn" ${klaar ? 'disabled' : ''}>Controleer</button></form>`;
     html += `<div class="fb ${klaar ? 'good' : ''}" id="fb${i}" aria-live="polite">${klaar ? `<b>Goed.</b> ${SUB(st.uitleg)}` : ''}</div></section>`;
   });
@@ -365,10 +382,11 @@ function renderVraag() {
   const fout = (txt) => { Q.fout = true; fb.className = 'fb bad'; fb.innerHTML = `<b>Niet goed.</b> ${txt}`; };
   if (st.opts) $('#left').querySelectorAll('.choice:not([disabled])').forEach(b => b.onclick = () => { const k = +b.dataset.k; if (st.opts[k] === st.a) goed(); else { b.classList.add('no'); fout(SUB(st.hint)); } });
   else $(`form[data-f="${Q.stap}"]`).addEventListener('submit', e => {
-    e.preventDefault(); const inp = e.target.querySelector('input'), v = leesGetal(inp.value);
+    e.preventDefault(); const inp = e.target.querySelector('input'), v = HV ? leesInvoerGetal(inp.value) : leesGetal(inp.value);
     if (!Number.isFinite(v)) { fb.className = 'fb hint'; fb.innerHTML = 'Vul een getal in. Gebruik een komma of een punt, zonder eenheid.'; return; }
     /* vmbo-marge van minstens 5 % (audit Vakinhoud, besluit JT 24-12-2026); 0 of het verkeerde teken is nooit goed */
-    if (klopt(v, st.a, Math.max(st.tol ?? 0, Math.abs(st.a) * .05)) && (st.a === 0 || v * st.a > 0)) goed(); else fout(SUB(st.hint) + (Math.abs(v - st.a * 3.6) < .02 * Math.abs(st.a * 3.6) || Math.abs(v * 3.6 - st.a) < .02 * Math.abs(st.a) ? ' Let op de eenheid: m/s of km/h?' : ''));
+    /* havo/vwo: de juiste waarde, goed afgerond; bij aflezen de marge van de vraag */
+    if (HV ? getalGoed({antwoord: st.a, tol: .02}, v) || (st.tol && klopt(v, st.a, st.tol) && v * st.a > 0) : klopt(v, st.a, Math.max(st.tol ?? 0, Math.abs(st.a) * .05)) && (st.a === 0 || v * st.a > 0)) goed(); else fout(SUB(st.hint) + (Math.abs(v - st.a * 3.6) < .02 * Math.abs(st.a * 3.6) || Math.abs(v * 3.6 - st.a) < .02 * Math.abs(st.a) ? ' Let op de eenheid: m/s of km/h?' : ''));
   });
 }
 function toonVerder() {
@@ -390,7 +408,7 @@ function renderResultaat() {
   $('#left').innerHTML = `<section class="card"><h2>Resultaat</h2>
     <div class="sumgrid"><div><b>${R.goed}</b>goed</div><div><b>${R.fout}</b>met een fout</div><div><b>${R.hints}</b>hints</div></div>
     ${R.goed >= MASTER ? `<div class="fb good"><b>Onderdeel beheerst.</b> Ga verder met het volgende onderdeel.</div>` : `<div class="fb bad"><b>Nog niet gehaald:</b> je hebt ${MASTER} van de ${ROUND_LEN} vragen foutloos nodig. Oefen dit onderdeel nog een keer.</div>`}
-    <ul class="reslist">${R.res.map(r => `<li><span class="mk ${r.ok ? 'ok' : 'no'}">${r.ok ? '✓' : '✗'}</span>${esc(r.t)}</li>`).join('')}</ul>
+    <ul class="reslist">${R.res.map(r => `<li><span class="mk ${r.ok ? 'ok' : 'no'}">${r.ok ? '✓' : '✗'}</span>${SUB(esc(r.t))}</li>`).join('')}</ul>
     <div class="actions"><button class="btn" id="terugpad">Naar het leerpad</button><button class="btn sec" id="nogeens">Nog een keer</button></div></section>`;
   $('#terugpad').onclick = () => { R = null; try { history.replaceState(null, '', location.pathname + location.search); } catch (e) {} render(); };
   $('#nogeens').onclick = () => startRonde(R.level);
@@ -406,34 +424,34 @@ function renderVrij() {
   $('#left').innerHTML = `<section class="card"><div class="kop"><h2>Vrij proberen</h2>
       <details class="info"><summary aria-label="Wat doe je hier?"><span aria-hidden="true">?</span></summary><div><p>Kies een situatie en stel de beweging in. Klik op <b>Afspelen</b>. Bij elke flits blijft een foto staan: zo ontstaat een stroboscoopfoto. Onder het beeld groeit de grafiek mee. Met <b>Terugkijken</b> spoel je terug, net als bij een video.</p></div></details></div>
     <p>Hier zijn geen opgaven en geen score.</p>
-    <div class="pick"><div class="picklabel">Kies een situatie <span>(${SKEYS.length} situaties)</span></div>
+    <div class="pick"><div class="picklabel">Kies een situatie <span>(${skeys().length} situaties)</span></div>
       <div class="pickrow"><button type="button" class="btn sec" id="vvor" aria-label="Vorige situatie">←</button>
-        <select id="vkies" aria-label="Situatie">${SKEYS.map(k => `<option value="${k}" ${k === VR.key ? 'selected' : ''}>${SCEN[k].naam}</option>`).join('')}</select>
+        <select id="vkies" aria-label="Situatie">${skeys().map(k => `<option value="${k}" ${k === VR.key ? 'selected' : ''}>${SCEN[k].naam}</option>`).join('')}</select>
         <button type="button" class="btn sec" id="vvol" aria-label="Volgende situatie">→</button></div></div>
     ${schuifjes(S)}
     <div class="schuif"><span><label for="sdt">Tijd tussen de flitsen</label><output id="odt">${G(dt)} s</output></span><input type="range" id="sdt" min="${S.val ? .05 : .1}" max="1" step="${S.val ? .05 : .1}" value="${dt}"></div>
     <label class="small" style="display:flex;gap:8px;align-items:center;min-height:44px"><input type="checkbox" id="vflits" ${toonFlitsen ? 'checked' : ''} style="width:22px;height:22px"> Stroboscoopfoto maken (flitsen)</label>
     <label class="small" for="vpred">Voorspel eerst (mag ook overslaan)</label>
-    <select id="vpred"><option value="">Hoe liggen de foto’s straks?</option><option value="eenparig">op gelijke afstanden</option><option value="eenparig versneld">steeds verder uit elkaar</option><option value="eenparig vertraagd">steeds dichter bij elkaar</option></select>
+    <select id="vpred"><option value="">Hoe liggen de foto’s straks?</option><option value="eenparig">op gelijke afstanden</option><option value="eenparig versneld">steeds verder uit elkaar</option><option value="eenparig vertraagd">steeds dichter bij elkaar</option>${HV ? '<option value="lucht">eerst steeds verder uit elkaar, daarna op gelijke afstanden</option><option value="keert">eerst steeds dichter bij elkaar, daarna terug</option>' : ''}</select>
     <div class="actions"><button type="button" class="btn" id="vgo">▶ Maak de opname</button></div>
     <div class="fb" id="vfb" aria-live="polite"></div></section>
     <section class="card"><h2>Meettabel</h2><p class="small">Bij elke flits komt er een rij bij: de tijd en de afstand vanaf de start.</p><div id="vtabel"></div></section>`;
   const herstel = () => { zetBeeld(VR.key, instel(VR)); };
   const kiesS = k => { VR = {key: k}; zetBeeld(k, instel(VR)); caption(SCEN[k].naam, 'Klik op Afspelen of Maak de opname.'); renderVrij(); };
   $('#vkies').onchange = e => kiesS(e.target.value);
-  $('#vvor').onclick = () => kiesS(SKEYS[(SKEYS.indexOf(VR.key) - 1 + SKEYS.length) % SKEYS.length]);
-  $('#vvol').onclick = () => kiesS(SKEYS[(SKEYS.indexOf(VR.key) + 1) % SKEYS.length]);
+  $('#vvor').onclick = () => kiesS(skeys().at(skeys().indexOf(VR.key) - 1));
+  $('#vvol').onclick = () => kiesS(skeys()[(skeys().indexOf(VR.key) + 1) % skeys().length]);
   $('#left').querySelectorAll('[data-sch]').forEach(el => el.oninput = el.onchange = () => { VR[el.dataset.sch] = Number(el.value); $('#o' + el.dataset.sch).innerHTML = uitSchuif(el.dataset.sch, VR[el.dataset.sch]); herstel(); });
   $('#sdt').oninput = e => { VR.dt = Number(e.target.value); $('#odt').textContent = G(VR.dt) + ' s'; herstel(); };
   $('#vflits').onchange = e => { toonFlitsen = e.target.checked; teken_(); };
   $('#vgo').onclick = () => {
     herstel(); P.t = 0; speel();
-    const p = $('#vpred').value, echt = soort(P.a), fb = $('#vfb');
+    const p = $('#vpred').value, echt = P.S.lucht ? 'lucht' : P.S.keert && P.m.vMin < 0 ? 'keert' : soort(P.a), fb = $('#vfb');
     fb.className = 'fb info';
-    fb.innerHTML = `Dit is een <b>${echt}e</b> beweging.`.replace('eenparig versnelde', 'eenparig versnelde').replace('eenparige', 'eenparige') + (p ? (p === echt ? ' Je voorspelling klopt.' : ' Je voorspelling klopte niet. Kijk naar de afstanden tussen de foto’s.') : '');
+    fb.innerHTML = ({lucht: 'De versnelling neemt af. De bal nadert een <b>constante eindsnelheid</b>.', keert: 'De auto remt, staat even stil en rijdt terug. De snelheid wordt <b>negatief</b>.'}[echt] || `Dit is een <b>${echt}e</b> beweging.`).replace('eenparig versnelde', 'eenparig versnelde').replace('eenparige', 'eenparige') + (p ? (p === echt ? ' Je voorspelling klopt.' : ' Je voorspelling klopte niet. Kijk naar de afstanden tussen de foto’s.') : '');
   };
   herstel();
-  caption(S.naam, `Flits elke ${G(dt)} s. ${S.val ? 'De bal valt zonder luchtweerstand.' : 'Het rode streepje onder elke foto is het meetpunt.'}`);
+  caption(S.naam, `Flits elke ${G(dt)} s. ${S.lucht ? 'De strandbal valt met luchtweerstand.' : S.val ? 'De bal valt zonder luchtweerstand.' : 'Het rode streepje onder elke foto is het meetpunt.'}`);
   vrijTabel();
 }
 /* de schuifjes die bij een situatie horen; een constante beweging heeft geen versnelling */
@@ -443,6 +461,7 @@ const SCH = {
   vert: S => ['Vertraging (remmen)', S.aMin, S.aMax, .25, -S.a],
   hoek: S => ['Helling van de baan', 1, 6, .5, S.hoek],
   h: S => ['Hoogte van de toren', 2, 20, 1, S.h],
+  massa: S => ['Massa van de strandbal', .05, .5, .05, S.massa],
 };
 function uitSchuif(k, v) {
   if (k === 'vb') return `${G(v)} m/s · ${G(v * 3.6, 1)} km/h`;
@@ -450,6 +469,7 @@ function uitSchuif(k, v) {
   if (k === 'vert') return `${G(v)} m/s²`;
   if (k === 'hoek') return `${G(v, 1)}° → a = ${G(versnHoek(v))} m/s²`;
   if (k === 'h') return `${G(v)} m`;
+  if (k === 'massa') return `${G(v)} kg`;
   if (k === 'g') return `${G(v, 1)} m/s²`;
   return G(v);
 }
@@ -457,7 +477,7 @@ function schuifjes(S) {
   let h = S.ctrl.filter(k => SCH[k]).map(k => { const [lab, mi, ma, st, std] = SCH[k](S), v = VR[k] ?? std;
     return `<div class="schuif"><span><label for="s${k}">${lab}</label><output id="o${k}">${uitSchuif(k, v)}</output></span><input type="range" id="s${k}" data-sch="${k}" min="${mi}" max="${ma}" step="${st}" value="${v}"></div>`; }).join('');
   if (S.ctrl.includes('g')) { const g = VR.g ?? S.a; h += `<div class="schuif"><span><label for="sg">Valversnelling g</label><output id="og">${G(g, 1)} m/s²</output></span><select id="sg" data-sch="g"><option value="10" ${g === 10 ? 'selected' : ''}>10 m/s² (afgerond, zoals in opdrachten)</option><option value="9.8" ${g === 9.8 ? 'selected' : ''}>9,8 m/s² (op aarde)</option><option value="1.6" ${g === 1.6 ? 'selected' : ''}>1,6 m/s² (op de maan)</option></select></div>`; }
-  if (!S.ctrl.includes('a') && !S.ctrl.includes('vert') && !S.ctrl.includes('hoek') && !S.ctrl.includes('g')) h += '<p class="small">Deze beweging is eenparig: de snelheid blijft gelijk, de versnelling is 0 m/s².</p>';
+  if (!S.ctrl.includes('a') && !S.ctrl.includes('vert') && !S.ctrl.includes('hoek') && !S.ctrl.includes('g') && !S.lucht) h += '<p class="small">Deze beweging is eenparig: de snelheid blijft gelijk, de versnelling is 0 m/s².</p>';
   return h;
 }
 function instel(V) {
@@ -467,20 +487,22 @@ function instel(V) {
   if (S.ctrl.includes('vert')) o.a = -(V.vert ?? -S.a);
   if (S.ctrl.includes('hoek')) o.hoek = V.hoek ?? S.hoek;
   if (S.ctrl.includes('h')) o.h = V.h ?? S.h;
+  if (S.ctrl.includes('massa')) o.massa = V.massa ?? S.massa;
   if (S.ctrl.includes('g')) o.a = V.g ?? S.a;
-  if (S.ctrl.includes('vert')) { const vb = o.vb ?? S.vb; o.T = Math.min(9, Math.ceil(vb / -o.a * 2 + 1) / 2); }
+  if (S.ctrl.includes('vert')) { const vb = o.vb ?? S.vb; o.T = S.keert ? Math.round(vb / -o.a * 1.75 * 2) / 2 : Math.min(9, Math.ceil(vb / -o.a * 2 + 1) / 2); }
   return o;
 }
 function vrijTabel() {
   const el = $('#vtabel'); if (!el || !P) return;
   const rij = P.fl.filter(t => t <= P.t + 1e-9);
-  el.innerHTML = rij.length && toonFlitsen ? `<table class="meettabel"><thead><tr><th>foto</th><th>t (s)</th><th>s (m)</th><th>v (m/s)</th></tr></thead><tbody>${rij.map((t, i) => `<tr class="${i === rij.length - 1 && P.spelend ? 'nieuw' : ''}"><td>${i + 1}</td><td>${G(t)}</td><td>${G(P.m.s(t))}</td><td>${G(P.m.v(t))}</td></tr>`).join('')}</tbody></table>` : '<p class="small">Nog geen foto’s. Klik op Maak de opname.</p>';
+  el.innerHTML = rij.length && toonFlitsen ? `<table class="meettabel"><thead><tr><th>foto</th><th>t (s)</th><th>${HV ? 'x' : 's'} (m)</th><th>v (m/s)</th></tr></thead><tbody>${rij.map((t, i) => `<tr class="${i === rij.length - 1 && P.spelend ? 'nieuw' : ''}"><td>${i + 1}</td><td>${G(t)}</td><td>${G(P.m.s(t))}</td><td>${G(P.m.v(t))}</td></tr>`).join('')}</tbody></table>` : '<p class="small">Nog geen foto’s. Klik op Maak de opname.</p>';
 }
 
 /* =====================================================================
    UITLEG – stap voor stap, het beeld speelt mee
    ===================================================================== */
-const WALK = [
+const NIVLABEL = ' <span class="nivlabel">havo/vwo</span>';
+const WALK_VMBO = [
   {id: 'vastleggen', t: '1. Een beweging vastleggen', p: 'Met een flitslamp maak je in het donker steeds na dezelfde tijd een foto. Op één foto zie je dan het voertuig op een paar plekken: een <b>stroboscoopfoto</b>. Met een video kan het ook: je kijkt beeld voor beeld terug.', b: ['scooter', {}], g: 'st'},
   {id: 'st-diagram', t: '2. Van foto naar tabel en (s,t)-diagram', p: 'Bij elke foto noteer je de tijd t en de afstand s vanaf de start. Uit die tabel teken je het <b>(s,t)-diagram</b>: de afstand uitgezet tegen de tijd.', b: ['auto', {}], g: 'st'},
   {id: 'gemiddeld', t: '3. Gemiddelde snelheid uit de grafiek', p: 'De hoogte van de lijn geeft de <b>plaats</b> aan, niet de snelheid. Lees twee punten van de remmende auto af: op t = 2 s is s = 10 m; op t = 4 s is s = 14 m. Hij rijdt dus 4 m in 2 s. De stippellijn is de gemiddelde helling tussen de punten.<br><span class="formule">v<sub>gem</sub> = Δs / Δt = (14 − 10) / (4 − 2) = 2 m/s</span><br>Omrekenen: 2 × 3,6 = 7,2 km/h. Terug: ÷ 3,6.', b: ['auto', HELLING], g: 'st', eindbeeld: true, caption: 'De blauwe driehoek toont het verschil in tijd en plaats. Gebruik Terugkijken om de twee meetpunten te bekijken.'},
@@ -491,16 +513,16 @@ const WALK = [
   {id: 'vertraagd', t: '8. Eenparig vertraagd', p: 'Bij remmen neemt de snelheid elke seconde evenveel af. De <b>vertraging</b> is <span class="formule">a = Δv / t</span> met Δv = v<sub>b</sub> − v<sub>e</sub>. <span class="formule">v<sub>e</sub> = v<sub>b</sub> − a · t</span>. Het (s,t)-diagram is een halve bergparabool.', b: ['fietser', {}], g: 'st'},
   {id: 'drie', t: '9. Drie bewegingen, drie grafieken', p: '<div class="drie"><div><b>eenparig</b><br>(s,t): rechte lijn<br>(v,t): horizontaal<br>(a,t): a = 0</div><div><b>versneld</b><br>(s,t): steeds steiler<br>(v,t): rechte lijn omhoog<br>(a,t): boven de as</div><div><b>vertraagd</b><br>(s,t): steeds vlakker<br>(v,t): rechte lijn omlaag<br>(a,t): onder de as</div></div>Wissel onder het beeld tussen (s,t), (v,t) en (a,t).', b: ['fietser', {}], g: 'at'},
 ];
-let W = 0, speelAlles = null;
+let WALK = WALK_VMBO, W = 0, speelAlles = null;
 function renderUitleg(nieuwBeeld = false) {
   const w = WALK[W];
   $('#left').innerHTML = `<section class="card walk"><h2>Stap voor stap</h2>
     <div class="wprog">Stap ${W + 1} van ${WALK.length}<span class="wdots">${WALK.map((_, i) => `<button type="button" aria-label="Stap ${i + 1}" class="${i < W ? 'done' : ''} ${i === W ? 'on' : ''}" data-w="${i}"></button>`).join('')}</span></div>
-    <div class="wstep"><h3>${w.t}</h3><p>${w.p}</p></div>
+    <div class="wstep"><h3>${AS(w.t)}${w.hv ? NIVLABEL : ''}</h3><p>${AS(w.p)}</p></div>
     ${w.vergelijk ? `<section aria-labelledby="vergelijk-vraag"><p id="vergelijk-vraag"><b>Controleer:</b> In welke grafiek betekent een horizontaal stuk boven nul dat de auto stilstaat?</p><div class="actions"><button type="button" class="btn sec" id="wplaats">Plaats (s,t)</button><button type="button" class="btn sec" id="wsnelheid">Snelheid (v,t)</button></div><div class="fb" id="wvergelijk-fb" aria-live="polite"></div></section>` : ''}
-    ${UitlegHulp.html(w.id, HULP, {titel: w.t, laatste: W === WALK.length - 1})}
+    ${AS(UitlegHulp.html(w.id, HULP, {titel: w.t, laatste: W === WALK.length - 1}))}
     <div class="actions"><button type="button" class="btn sec" id="wvor" ${W === 0 ? 'disabled' : ''}>← Vorige</button><button type="button" class="btn" id="wvol" ${W === WALK.length - 1 ? 'disabled' : ''}>Volgende →</button><button type="button" class="btn sec" id="wspeel">▶ Speel alles af</button></div></section>
-    <section class="card"><h2>De formules</h2><p><span class="formule">v<sub>gem</sub> = Δs / Δt</span> <span class="formule">a = Δv / t</span> <span class="formule">v<sub>e</sub> = v<sub>b</sub> ± a · t</span> <span class="formule">s = v<sub>gem</sub> · t</span></p><p class="small">m/s → km/h: × 3,6 · km/h → m/s: ÷ 3,6 · g = 9,8 m/s² (in opgaven 10 m/s²)</p></section>`;
+    <section class="card"><h2>De formules</h2><p><span class="formule">v<sub>gem</sub> = Δs / Δt</span> <span class="formule">a = Δv / t</span> <span class="formule">v<sub>e</sub> = v<sub>b</sub> ± a · t</span> <span class="formule">s = v<sub>gem</sub> · t</span>${HV ? ' <span class="formule">v = (Δx / Δt)<sub>raaklijn</sub></span> <span class="formule">a = (Δv / Δt)<sub>raaklijn</sub></span>' : ''}</p><p class="small">m/s → km/h: × 3,6 · km/h → m/s: ÷ 3,6 · g = ${HV ? '9,81 m/s² · oppervlakte onder de (v,t)-lijn = verplaatsing' : '9,8 m/s² (in opgaven 10 m/s²)'}</p></section>`;
   const ga = i => { clearTimeout(speelAlles); W = i; renderUitleg(true); };
   $('#wvor').onclick = () => ga(W - 1); $('#wvol').onclick = () => ga(W + 1);
   $('#left').querySelectorAll('[data-w]').forEach(b => b.onclick = () => ga(+b.dataset.w));
@@ -531,13 +553,31 @@ document.addEventListener('keydown', e => { if (TAB !== 'uitleg' || e.target.clo
 /* Hulp openen stopt het afspelen (gedeeld/uitleghulp.js). */
 document.addEventListener('click', e => { if (e.target.closest('.uh-knop')) clearTimeout(speelAlles); });
 
+/* ---------- niveau (gedeeld/niveau.js) ---------- */
+const NIVEAUS = [{id: 'vmbo', naam: 'vmbo'}, {id: 'hv', naam: 'havo/vwo', ook: ['havo', 'vwo'], extra: 'het (x,t)-diagram, de raaklijn, de oppervlakte onder de lijn en vallen met luchtweerstand'}];
+function zetNiv(n, opslaan) {
+  HV = n === 'hv';
+  document.querySelectorAll('#niv button').forEach(b => b.setAttribute('aria-pressed', String(b.dataset.n === n)));
+  document.querySelector('.gkeus [data-g=st]').textContent = AS('(s,t)');
+  Niveau.regel(NIVEAUS, n);
+  WALK = HV ? WALK_VMBO.concat(WALK_HV) : WALK_VMBO; if (W >= WALK.length) W = 0;
+  LEVELS = HV ? [...LEVELS_VMBO.slice(0, -1), ...LEVELS_HV, LEVELS_VMBO.at(-1)] : LEVELS_VMBO;
+  if (!HV && SCEN[VR.key].hv) VR = {key: 'scooter'};
+  if (opslaan) { bewaar('niveau', n); Niveau.bewaar(NIVEAUS, n); }
+}
+document.querySelectorAll('#niv button').forEach(b => b.onclick = () => {
+  if ((b.dataset.n === 'hv') === HV) return;
+  clearTimeout(speelAlles); zetNiv(b.dataset.n, true); R = null; Q = null; try { history.replaceState(null, '', location.pathname); } catch (e) {} kiesTab(TAB);
+});
+
 /* ---------- start ---------- */
-const terugId = UitlegHulp.hervat(), terug = WALK.findIndex(x => x.id === terugId);   // terug van een ander lab
-const h = /^#niveau(\d+)$/.exec(location.hash || '');
+const terugId = UitlegHulp.hervat(), h = /^#niveau(\d+)$/.exec(location.hash || '');   // terugId: terug van een ander lab
+zetNiv((h && +h[1] > 10) || WALK_HV.some(x => x.id === terugId) ? 'hv' : Niveau.start(NIVEAUS, lees('niveau', null)), false);
+const terug = WALK.findIndex(x => x.id === terugId);
 const tabUrl = new URLSearchParams(location.search).get('tab');
 if (terug >= 0) { W = terug; TAB = 'uitleg'; document.querySelectorAll('nav.tabs button').forEach(x => x.setAttribute('aria-selected', String(x.dataset.tab === TAB))); render(); }
 else if (h && LEVELS.some(l => l.id === +h[1])) { TAB = 'oefen'; document.querySelectorAll('nav.tabs button').forEach(x => x.setAttribute('aria-selected', String(x.dataset.tab === 'oefen'))); startRonde(+h[1]); }
 else { if (tabUrl && ['oefen', 'vrij', 'uitleg'].includes(tabUrl)) { TAB = tabUrl; document.querySelectorAll('nav.tabs button').forEach(x => x.setAttribute('aria-selected', String(x.dataset.tab === TAB))); } zetBeeld('scooter'); render(); }
-window.Bewegingslab = {zetBeeld, speel, toestand: () => ({TAB, P: P && {key: P.key, t: P.t, vb: P.vb, a: P.a, dt: P.dt}, Q: Q && {stap: Q.stap, af: !!Q.af, stappen: Q.stappen.map(s => s.a)}, R: R && {...R}}), maak: MAAK, LEVELS, kiesTab};
+window.Bewegingslab = {zetBeeld, speel, toestand: () => ({TAB, P: P && {key: P.key, t: P.t, vb: P.vb, a: P.a, dt: P.dt}, Q: Q && {stap: Q.stap, af: !!Q.af, stappen: Q.stappen.map(s => s.a)}, R: R && {...R}}), maak: MAAK, get LEVELS() { return LEVELS; }, zetNiv: n => zetNiv(n, false), kiesTab};
 
 bereidBeeldVoor(() => teken_());
