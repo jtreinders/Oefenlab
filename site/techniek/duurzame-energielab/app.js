@@ -374,9 +374,9 @@ const oefen = maakOefenen({ panel: oefenpaneel, lab: 'duurzame-energielab', nive
 
 function renderExercise() {
   const worksheet = $('#werkblad');
-  worksheet.innerHTML = `<div class="oef-niveaukeuze card"><label for="oef-niveau">Niveau</label>
+  worksheet.innerHTML = `<div class="oef-niveaukeuze card"><label for="oef-niveau">Moeilijkheid</label>
       <select id="oef-niveau">${NIVEAUS.map(([v, t]) => `<option value="${v}" ${Number(v) === niveau ? 'selected' : ''}>${t}</option>`).join('')}</select>
-      <details class="info"><summary aria-label="Uitleg over het niveau">?</summary><p>Bij Basis oefen je met kijken, voorspellen en instellen. Bij Gevorderd en Verdieping reken je ook met de meetwaarden.</p></details></div>`;
+      <details class="info"><summary aria-label="Uitleg over de moeilijkheid">?</summary><p>Bij Basis oefen je met kijken, voorspellen en instellen. Bij Gevorderd en Verdieping reken je ook met de meetwaarden.</p></details></div>`;
   worksheet.append(oefenpaneel);
   $('#oef-niveau').onchange = event => {
     niveau = Number(event.target.value);

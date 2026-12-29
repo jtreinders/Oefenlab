@@ -1,0 +1,23 @@
+// Beschikbaarheidsmarker wordt als laatste atomair gepubliceerd door de kaartuploader.
+// Geen marker = nooit een speelbare keuze. Een mislukte of onvolledige marker wordt genegeerd.
+export const KAARTEN = Object.freeze({ amsterdam: 'Amsterdam', utrecht: 'Utrecht', groningen: 'Groningen', ameland: 'Ameland', drachten: 'Drachten', lauwersmeer: 'Lauwersmeer', schiermonnikoog: 'Schiermonnikoog', sneekermeer: 'Sneekermeer', veluwe: 'Veluwe (Otterlo)', zuidhorn: 'Zuidhorn' });
+export const UITGELICHT = ['amsterdam','utrecht','groningen'];
+export const PILOTS = Object.keys(KAARTEN).filter(k=>!UITGELICHT.includes(k)).sort((a,b)=>KAARTEN[a].localeCompare(KAARTEN[b],'nl'));
+const PILOT_NAMEN={ameland:'Nes (Ameland, landproef)',lauwersmeer:'Lauwersoog (Lauwersmeer, landproef)',sneekermeer:'Terherne (Friese meren, landproef)'};
+const hash = /^[0-9a-f]{64}$/i, release = /^releases\/[a-zA-Z0-9_-]{1,80}\/$/, bundel = /^kaart\/-?\d+_-?\d+\.bin$/;
+export function leesMarker(slug, m) {
+  if (!PILOTS.includes(slug) || !m || m.schema!==1 || m.slug!==slug || m.status!=='beschikbaar' || m.modus!=='vrij' || m.formaat!=='kaart-v2' || !release.test(m.pad)) return null;
+  const a=m.gebied, F=m.bestanden;
+  if (!a || ![a.x,a.y,a.breed,a.hoog].every(Number.isFinite) || !Number.isSafeInteger(a.breed) || !Number.isSafeInteger(a.hoog) || !(a.breed>0 && a.hoog>0) || a.breed>60 || a.hoog>60 || !Array.isArray(a.nulpunt) || a.nulpunt.length!==2 || !a.nulpunt.every(Number.isFinite) || !F || typeof F!=='object') return null;
+  const vereiste=['net.bin','wegdek.bin','gebouwen.bin']; const entries=Object.entries(F);
+  if (vereiste.some(k=>!Object.hasOwn(F,k)) || !entries.some(([k,v])=>bundel.test(k)) || entries.some(([k,v])=>!vereiste.includes(k)&&!bundel.test(k) || !v || !Number.isSafeInteger(v.grootte) || v.grootte<=0 || !hash.test(v.sha256))) return null;
+  const cx=a.x+a.breed*250-a.nulpunt[0], cy=a.y+a.hoog*250-a.nulpunt[1], r=Math.max(a.breed,a.hoog)*250;
+  const auto=!['ameland','schiermonnikoog'].includes(slug)&&m.mogelijkheden?.auto===true;
+  const soorten=['fiets','ebike','fatbike',...(auto?['auto']:[])];
+  return {soorten,naam:PILOT_NAMEN[slug] || KAARTEN[slug]+' (kaartproef)',map:slug+'/'+m.pad,rondes:[[KAARTEN[slug],cx,cy,r,0]],eerst:[],plan:[cx,cy,a.breed*500,a.hoog*500],pilot:true,bron:'Kaartproef: geen verkeersles. Wegmarkeringen, verkeerslichten en lokale verkeersregels zijn nog niet volledig gecontroleerd.'};
+}
+export async function haalPilots(haal=fetch) {
+  // Alle aanvragen beperkt in tijd; de bestaande steden worden direct en onafhankelijk geladen.
+  const pairs=await Promise.all(PILOTS.map(async slug=>{const ctrl=new AbortController(),t=setTimeout(()=>ctrl.abort(),5000);try {const r=await haal(slug+'/kaart-manifest.json',{cache:'no-store',signal:ctrl.signal}); if(!r.ok||/html/i.test(r.headers.get('content-type')||''))return [slug,null]; return [slug,leesMarker(slug,await r.json())];} catch{return [slug,null];}finally{clearTimeout(t);}}));
+  return Object.fromEntries(pairs.filter(([,v])=>v));
+}
