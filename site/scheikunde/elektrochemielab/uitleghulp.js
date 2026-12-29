@@ -143,8 +143,6 @@ export const HULP = {
   },
 
   vervolg: [
-    { naar: '../redox/index.html', tekst: 'Redoxreacties', waarom: 'Daar oefen je halfreacties en totaalreacties met meer stoffen.' },
-    { naar: '../energie/index.html', tekst: 'Energie bij reacties', waarom: 'Daar bereken je hoeveel energie een reactie levert.' },
-    { naar: '../broeikaseffect/index.html', tekst: 'Broeikaseffect', waarom: 'Daar zie je waarom minder CO₂ ertoe doet.' }
+    { naar: '../../techniek/duurzame-energielab/index.html', tekst: 'Zonnepanelen, wind en waterstof', waarom: 'Daar gebruik je elektrolyse om energie op te slaan in waterstof.' }
   ]
 };

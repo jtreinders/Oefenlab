@@ -78,7 +78,7 @@ export const HULP = {
   'mt-legeringen': {
     meer: `<p>Koper is zacht en tin is zacht. Waarom is brons dan hard? In een zuiver metaal liggen alle atomen in <b>lagen</b> die over elkaar kunnen glijden. Grotere atomen ertussen maken de lagen hobbelig.</p><div data-uh-anim="mt-lagen"></div>`
   },
-  'mt-karaat': {
+  'mt-karaat': { voorkennis: [{ naar: '../../rekenen/procenten.html', tekst: 'Procenten', waarom: 'Daar oefen je met deel, geheel en percentage.' }],
     snap: `<p>Karaat lijkt op procent, maar je verdeelt het goud niet in 100 delen. Je verdeelt het in <b>24</b> delen. Het aantal karaat is het aantal delen goud.</p><div data-uh-anim="mt-karaat"></div>`
   },
   'mt-zwaar': {
@@ -100,7 +100,7 @@ export const HULP = {
     meer: `<p>Oud aluminium hoef je alleen te smelten. De elektrolyse, die zoveel stroom kost, sla je over. Je hebt nog maar ongeveer <b>5%</b> van de energie nodig.</p><div data-uh-anim="mt-blikjes"></div>`
   },
   vervolg: [
-    { naar: '../ontleden/index.html', tekst: 'Ontleden en aantonen', waarom: 'Daar zie je hoe je een stof met stroom ontleedt.' },
-    { naar: '../../natuurkunde/materialenlab.html', tekst: 'Materiaaleigenschappen', waarom: 'Daar vergelijk je metalen met andere materialen.' }
+    { naar: '../../natuurkunde/materialenlab.html', tekst: 'Materiaaleigenschappen', waarom: 'Daar kijk je naar eigenschappen van materialen. Voor havo en vwo ook naar rek en spanning.' },
+    { naar: '../redox/index.html', tekst: 'Redoxreacties', waarom: 'Voor havo en vwo: daar volg je de elektronen bij het corroderen van een metaal.' }
   ]
 };

@@ -115,8 +115,7 @@ export const HULP = {
   },
 
   vervolg: [
-    { naar: '../reactiemechanismen/index.html', tekst: 'Reactiemechanismen', waarom: 'Daar zie je hoe substitutie en additie stap voor stap verlopen.' },
-    { naar: '../polymeren/index.html', tekst: 'Polymeren', waarom: 'Daar worden additie en condensatie gebruikt om kunststoffen te maken.' },
-    { naar: '../industriele-chemie/index.html', tekst: 'Industriële chemie', waarom: 'Daar vergelijk je hoeveel van de atomen bij elk reactietype in het product komt.' }
+    { naar: '../polymeren/index.html', tekst: 'Polymeren', waarom: 'Daar maak je van kleine moleculen heel lange ketens.' },
+    { naar: '../industriele-chemie/index.html', tekst: 'Industriële chemie', waarom: 'Daar vergelijk je hoe schoon en zuinig een productieproces is.' }
   ]
 };

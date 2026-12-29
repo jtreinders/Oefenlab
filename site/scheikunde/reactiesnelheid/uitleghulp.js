@@ -79,7 +79,7 @@ export const HULP = {
   'rs-concentratie': {
     snap: `<p>Concentratie zegt hoe <b>vol</b> het is. Bij een hogere concentratie bewegen de deeltjes niet harder. Er zijn er alleen meer in dezelfde ruimte. Denk aan een schoolplein.</p><div data-uh-anim="rs-plein"></div>`
   },
-  'rs-temperatuur': {
+  'rs-temperatuur': { voorkennis: [{ naar: '../../natuurkunde/warmtelab/index.html', tekst: 'Warmte', waarom: 'Daar zie je dat deeltjes sneller bewegen als het warmer wordt.' }],
     snap: `<p>Niet elke botsing geeft een reactie. De deeltjes moeten hard genoeg botsen. Vergelijk het met ballen die je over een hek gooit.</p><div data-uh-anim="rs-hek"></div><p>Zijn de deeltjes sneller, dan halen meer botsingen het hek.</p>`,
     meer: `<p>Ook licht kan van een reactie komen. Dat zie je bij een <b>breekstaafje</b>. Leg er een in warm water en een in de vriezer. Dan zie je de reactiesnelheid gewoon aan het licht.</p><div data-uh-anim="rs-licht"></div>`
   },

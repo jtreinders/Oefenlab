@@ -132,7 +132,6 @@ export const HULP = {
   },
 
   vervolg: [
-    { naar: '../elektrochemielab/index.html', tekst: 'Elektrochemie', waarom: 'Daar bouw je met twee halfreacties een cel die stroom levert.' },
-    { naar: '../metalen/index.html', tekst: 'Metalen', waarom: 'Daar zie je redoxreacties van metalen, zoals roesten.' }
+    { naar: '../elektrochemielab/index.html', tekst: 'Elektrochemie', waarom: 'Daar bouw je een cel waarin de elektronen door een draad gaan.' }
   ]
 };

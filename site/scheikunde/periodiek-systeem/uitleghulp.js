@@ -574,8 +574,6 @@ export const HULP = {
   },
 
   vervolg: [
-    { naar: '../../hoger-onderwijs/orbitallab/', tekst: 'Orbitalen en elektronenconfiguratie', waarom: 'Daar zie je de vormen van de s-, p-, d- en f-orbitalen en de volgorde waarin ze worden gevuld.' },
-    { naar: '../../natuurkunde/radioactief-verval/index.html', tekst: 'Radioactief verval', waarom: 'Daar reken je met verval en halveringstijd, die in dit lab steeds terugkwamen.' },
-    { naar: '../bindingen/', tekst: 'Bindingen en roosters', waarom: 'Daar gebruik je de plek in het periodiek systeem om te voorspellen welke binding twee elementen vormen.' }
+    { naar: '../redox/index.html', tekst: 'Redoxreacties', waarom: 'Daar zie je welke atomen elektronen afstaan en welke ze opnemen.' }
   ]
 };

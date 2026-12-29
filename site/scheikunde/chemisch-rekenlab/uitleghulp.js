@@ -69,11 +69,11 @@ teken('cd-driewieler', 'Een driewieler bestaat uit één frame van 5 kilo en dri
 const OPZOEKEN = 'opzoeken in Binas; het beeld laat de kaartjes zien', EEN = 'één duidelijke handeling in de tabel', TERUG = 'dezelfde handeling als in het eerste voorbeeld';
 export const HULP = {
   'cr-vraag': { geen: 'alleen de vraag lezen' }, 'cr-atoom': { geen: OPZOEKEN }, 'cr-optellen': { geen: 'uitgelegd bij de voorbeelden Molecuulmassa en Formulemassa' },
-  'cr-verhouding': {
+  'cr-verhouding': { voorkennis: [{ naar: '../reactielab.html', tekst: 'Reactievergelijkingen', waarom: 'Daar leer je wat het getal vóór een formule betekent.' }],
     snap: `<p>Waarom doe je de massa nog keer het getal vóór de formule? Omdat er van die stof <b>zoveel deeltjes</b> meedoen. Het is net een recept. Kijk naar een tosti.</p><div data-uh-anim="cr-tosti"></div>`
   },
   'cr-massa': { geen: EEN },
-  'cr-een': {
+  'cr-een': { voorkennis: [{ naar: '../../rekenen/verhoudingen.html', tekst: 'Verhoudingen', waarom: 'Daar oefen je met de verhoudingstabel.' }],
     snap: `<p>Waarom die 1 in het midden? Van het ene getal naar het andere springen is lastig. Via <b>1</b> kan het altijd: eerst delen, dan vermenigvuldigen.</p><div data-uh-anim="cr-appels"></div>
 <p>In de tabel doe je hetzelfde. Beide rijen krijgen dezelfde pijlen.</p>`
   },
@@ -97,7 +97,7 @@ export const HULP = {
   },
   'ca-zoek': { geen: 'alleen de vraag lezen' }, 'ca-nodig': { geen: 'gegevens uit de vraag halen' }, 'ca-kies': { geen: 'de keuze wordt in de stap zelf uitgelegd' },
   vervolg: [
-    { naar: '../massalab.html', tekst: 'Massa en massapercentage', waarom: 'Daar zie je waarom de massa bij een reactie gelijk blijft.' },
-    { naar: 'vwo.html?niveau=havo', tekst: 'Chemisch rekenen voor havo en vwo', waarom: 'Daar reken je met de mol.' }
+    { naar: '../broeikaseffect/index.html', tekst: 'Broeikaseffect', waarom: 'Daar zie je wat de CO₂ uit verbranding met het klimaat doet.' },
+    { naar: 'vwo.html', tekst: 'Chemisch rekenen (havo/vwo)', waarom: 'Voor havo en vwo: daar reken je met de mol.' }
   ]
 };

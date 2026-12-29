@@ -76,6 +76,6 @@ export const HULP = {
   },
   vervolg: [
     { naar: '../../aardrijkskunde/energietransitie/index.html', tekst: 'Energietransitie', waarom: 'Daar zie je hoe een land minder fossiele brandstoffen kan gebruiken.' },
-    { naar: '../verbranding/index.html', tekst: 'Verbranden en blussen', waarom: 'Daar zie je hoe CO₂ bij een verbranding ontstaat.' }
+    { naar: '../../natuurkunde/energiebronnen/index.html', tekst: 'Energiebronnen en opslag', waarom: 'Daar vergelijk je de CO₂-uitstoot van energiebronnen.' }
   ]
 };
