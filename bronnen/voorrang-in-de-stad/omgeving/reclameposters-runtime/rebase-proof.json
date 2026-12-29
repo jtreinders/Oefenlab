@@ -1,0 +1,69 @@
+{
+  "base": "651b621bc9cd5b0eddbf860fc66e413f1f4ecf17",
+  "prior_frozen_base": "f5b1d89e634b6f5b9d4b4f79779d1bb4534507c3",
+  "prior_head": "6bc9f48fc14bd74c41c68edd18fdc4e90b95e5ce",
+  "poster_runtime_sha256": {
+    "app": "7126efc7cf73a2cf61621efe4ac28f3292edb27be234aece97dc78fe93ce7c9f",
+    "beeld": "3c3ee940f614c13209ce7369b0bc8192a364bb8539281545340dbed405b62ce2",
+    "gebouwen": "74a850a95ff6b4b23e80bb54d3425d098b1fb601ea6704ca4e0d1bf32bced823",
+    "scenery": "8a3312b3fafe35d25918f1b190fb15b66cb357bb2008708a80d60b9eeee22625"
+  },
+  "app_base_sha256": "cc403099560e6455426961127905159ae0046ddf8d2784ee012cffd7e45dee9e",
+  "app_only_exact_handshake_reversible": true,
+  "three_other_candidate_modules_unchanged": true,
+  "all_other_current_main_files_preserved": true,
+  "cpu_tests": {
+    "total": 88,
+    "passed": 88,
+    "failed": 0,
+    "old_scenery": 46,
+    "new_poster": 25,
+    "current_adjacent": 17,
+    "actual_exact_asset_cases": 6,
+    "command": "POSTER_PROOF_DATA=local-proof/data node --test bronnen/voorrang-in-de-stad/runtime/*.test.mjs"
+  },
+  "syntax_checks": 4,
+  "guard_readonly": "PASS",
+  "exact_candidate": "68cbf5188f1c7481cb5a274428aed370bfe2b00345d054eb5f7003b7e392c1ba",
+  "exact_atlas": "eb938b48075e10e8886eee6b85edf2dc2df10c8d83336084fb5589000a0e717a",
+  "net": "acfd9fbb88d4581eabb4809bd007f4aa36dd5fbe50e50a9cc6579d9eddb44590",
+  "wegdek": "4846a9055a9f99f0420b7e19a776631dac9d8664944cbc602e1dfb8a1c6d60f7",
+  "writer_blobs": [
+    {
+      "path": "bronnen/voorrang-in-de-stad/scenerypatch/scenerypakket.py",
+      "current": "2253a8c9dacba7536205e436db3fb615b0bcfa01",
+      "previous": "2253a8c9dacba7536205e436db3fb615b0bcfa01",
+      "unchanged": true
+    },
+    {
+      "path": "bronnen/voorrang-in-de-stad/scenerypatch/profielen.json",
+      "current": "f136ef8ce5a19ecdee7a82420e711776e8a9bac5",
+      "previous": "f136ef8ce5a19ecdee7a82420e711776e8a9bac5",
+      "unchanged": true
+    },
+    {
+      "path": "bronnen/voorrang-in-de-stad/scenerypatch/verzoek.py",
+      "current": "718c24f88716c132fef1d7330d867d8c4c95345a",
+      "previous": "718c24f88716c132fef1d7330d867d8c4c95345a",
+      "unchanged": true
+    },
+    {
+      "path": "bronnen/voorrang-in-de-stad/scenerypatch/publiceer_scenery.py",
+      "current": "1a09cbf345c1cd2befb8a4b96c5d6c4e63b063a1",
+      "previous": "1a09cbf345c1cd2befb8a4b96c5d6c4e63b063a1",
+      "unchanged": true
+    },
+    {
+      "path": ".github/workflows/kaart-scenery.yml",
+      "current": "7f238df50119de3f939d227aef5ad9b3586814de",
+      "previous": "7f238df50119de3f939d227aef5ad9b3586814de",
+      "unchanged": true
+    }
+  ],
+  "writer_refusal_verified": true,
+  "all_three_profiles_disabled": true,
+  "poster_profile_disabled": true,
+  "native_retested": false,
+  "prior_native_proof_only": true,
+  "publication": false
+}

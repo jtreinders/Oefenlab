@@ -1,6 +1,7 @@
 import { Terrein } from './terrein.js?stoeprand=1';
-import { SceneryPins, SCENERY_COMPAT } from './scenery.js';
-const sceneryPins=new SceneryPins();
+import * as Scenery from './scenery.js';
+const {SceneryPins,SCENERY_COMPAT}=Scenery;
+const sceneryPins=new SceneryPins({posterRuntime:Scenery.POSTER_COMPAT==='scenery-poster-v1'&&Beeld.posterCompat===Scenery.POSTER_COMPAT});
 import { KAARTEN, UITGELICHT, PILOTS, haalPilots } from './kaartcatalogus.js?laadstatus=1';
 import { liveLeerlingTekst } from './live-tekst.js';
 import { Vlucht } from './vlucht.js';

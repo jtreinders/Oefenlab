@@ -1,0 +1,22 @@
+{
+  "schema": "oefenlab-toekomstig-posterprofiel-v1",
+  "status": "concept-read-only",
+  "vrijgave": null,
+  "schrijven": false,
+  "compat": "scenery-poster-v1",
+  "slug": "amsterdam",
+  "basis_net_sha256": "acfd9fbb88d4581eabb4809bd007f4aa36dd5fbe50e50a9cc6579d9eddb44590",
+  "basis_wegdek_sha256": "4846a9055a9f99f0420b7e19a776631dac9d8664944cbc602e1dfb8a1c6d60f7",
+  "legacy_gebouwen": {"sha256":"b0816f75c2057d8afc5955a9e1af25f56c8face06906877efcec284a1f59154d","bytes":2217826},
+  "neutraal_2826": {"sha256":"253aeaccb84bcfbdd029320deab4063d439fb46dd747ad58d38b380770155a44","bytes":2221988},
+  "gebouwen": {"sha256":"68cbf5188f1c7481cb5a274428aed370bfe2b00345d054eb5f7003b7e392c1ba","bytes":2224519},
+  "atlas": {"sha256":"eb938b48075e10e8886eee6b85edf2dc2df10c8d83336084fb5589000a0e717a","bytes":87252,"width":608,"height":752},
+  "ouder_pak": {"sha256":"0d87b318c5a9e8dbce5af6185ccdc343431bf721371fc4d0ad70187b295e4f41","bytes":3928584},
+  "ouder_compat": "scenery-v1",
+  "ouder_asset": "kaart/2_3.bin",
+  "atlas_asset": "gebouwen/oefenlab-posters.webp",
+  "object_id":"G0363.1ac4385eb5864315a35d106b4bcef398",
+  "object_naam":"Reclamezuil Nieuwezijds Voorburgwal (illustratief detail)",
+  "object_rd":[121435.995,487762.802],
+  "triangles":144
+}

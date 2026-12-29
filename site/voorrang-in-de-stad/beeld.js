@@ -232,6 +232,7 @@ function golfTex() { const n = 256, c = document.createElement('canvas'); c.widt
 /* ---------- hoofdbeeld ---------- */
 const BLOK = 500, SUB = 250;
 export class Beeld {
+  static get posterCompat(){return Gebouwen.posterCompat==='scenery-poster-v1'?'scenery-poster-v1':null;}
   static get sceneryCompat(){return Gebouwen.sceneryCompat==='scenery-v1'?'scenery-v1':null;} // old cached renderer deliberately selects legacy
   constructor(canvas, net, D, map) {
     const r = this.r = new THREE.WebGLRenderer({ canvas, antialias: true, powerPreference: 'high-performance' });
