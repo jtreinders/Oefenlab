@@ -1,10 +1,10 @@
 {
   "schema": "oefenlab-kaartverzoek-v1",
-  "verzoek_id": "2026-12-29-drachten-publicatie-001",
+  "verzoek_id": "2026-12-29-sneekermeer-publicatie-001",
   "actie": "publiceren",
-  "kaart": "drachten",
-  "bouwrun": "52573130649",
-  "manifest_sha256": "e69df12961bad7e41d6e922b37fa7165010b2297759a94692479e8bea252e9cc",
+  "kaart": "sneekermeer",
+  "bouwrun": "52586808774",
+  "manifest_sha256": "1125051cb91b43245502d9a8ff03b3577e373876eda24cedbe21c095ca8f6b00",
   "runtime_sha256": "9bb436d1ab81a3ad914ba92adccbb47fa06de5e6682e7e508d6fa26d205d6f60",
   "bevestig": "PUBLICEREN_KAART"
 }
