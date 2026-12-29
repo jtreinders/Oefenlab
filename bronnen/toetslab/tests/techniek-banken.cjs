@@ -130,3 +130,16 @@ for(const id of BANKEN){
     }
   });
 }
+
+test('kader kiest alleen eigen of gedeelde onderbouwvragen uit gemengde techniekbanken',()=>{
+  const kies=run('filterNiveau');
+  for(const b of alle){
+    for(const [niveau] of run('NIVEAUS')){
+      const eigen=b.niveaus.includes(niveau);
+      const gedeeld=BANKEN.includes(b.id)&&niveau==='vmbo-kgt'&&b.niveaus.includes('vmbo-bk');
+      const code=kies(b,niveau);
+      assert.equal(code,eigen?niveau:gedeeld?'vmbo-bk':'',b.id+' '+niveau);
+      if(gedeeld) assert.ok(b.vragen.some(q=>q.niv.includes(code)),b.id);
+    }
+  }
+});

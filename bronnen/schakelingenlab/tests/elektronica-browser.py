@@ -52,8 +52,19 @@ def main():
                 expect(page.locator("#schema svg")).to_be_visible()
                 assert page.evaluate("document.documentElement.scrollWidth <= innerWidth"), (topic, width)
                 if topic in HERKEN:
-                    page.get_by_role("button", name=HERKEN[topic], exact=True).click()
-                    expect(page.locator("#doorsnede svg")).to_be_visible()
+                    knop = page.get_by_role("button", name=HERKEN[topic], exact=True)
+                    if topic in ("bjt", "mosfet", "diode", "led"):
+                        # De drageranimatie opent meteen. Test ook sluiten en heropenen.
+                        doek = page.locator("#doorsnede canvas")
+                        expect(doek).to_be_visible()
+                        knop.click()
+                        expect(doek).to_be_hidden()
+                        knop.click()
+                        expect(doek).to_be_visible()
+                        expect(page.locator(".dragertekst")).not_to_be_empty()
+                    else:
+                        knop.click()
+                        expect(page.locator("#doorsnede svg")).to_be_visible()
                     before = page.locator("#doorsnede").inner_html()
                 if topic in KEUZES:
                     field, option = KEUZES[topic]

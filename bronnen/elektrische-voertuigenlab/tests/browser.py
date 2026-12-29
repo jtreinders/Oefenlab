@@ -156,7 +156,7 @@ def oefenronde(page, url):
         page.get_by_role("button", name="Controleer").click()
     expect(page.locator("#werkblad")).to_contain_text("van 6 foutloos")
     page.reload()
-    expect(page.locator("#werkblad")).to_contain_text("op dit niveau")
+    expect(page.locator("#werkblad")).to_contain_text("bij deze moeilijkheid")
 
 
 def main():
