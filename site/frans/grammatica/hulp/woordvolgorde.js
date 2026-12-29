@@ -10,7 +10,8 @@ export default {
         ['Nederlands: wil en lezen staan ver uit elkaar.', { ...Z(45, 'je:ik w:wil*2 d:morgen b:een_boek v:lezen*2'), b: ['boek', 180, 175, { z: 1.4 }] }],
         ['In het Frans springt lezen naar wil toe.', { ...Z(45, 'je:ik w:wil*2 v:lezen*2 b:een_boek d:morgen'), b: ['boek', 180, 175, { z: 1.4 }] }],
         ['Je veux lire un livre demain.', { ...Z(45, 'je w:veux*2 v:lire*2 b:un_livre d:demain'), b: ['boek', 180, 175, { z: 1.4 }] }]
-      ])
+      ]),
+    voorkennis: [{ naar: 'werkwoorden-er.html?tab=uitleg', tekst: 'Werkwoorden op -er', waarom: 'Daar leer je het werkwoord vervoegen.' }]
   },
   ...geen({ 'vb-veut': 'Zelfde punt als bij de uitleg bovenaan, waar de hulp staat.', 'vb-n-a': 'De ontkenning heeft een eigen onderdeel met hulp.', 'vb-petit': 'De plaats van het bijvoeglijk naamwoord heeft een eigen onderdeel met hulp.' }),
   'zo-doe-je-het': {

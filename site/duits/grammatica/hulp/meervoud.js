@@ -10,7 +10,8 @@ export default {
         ['Eén boom: der Baum.', { ...Z(45, 'l:der B +k:a*3 +um'), a: ['boom', 130, 180, { z: 1.2 }] }],
         ['Er komt een boom bij. Der wordt die.', { ...Z(45, 'l:die*1 B +k:a*3 +um'), a: ['boom', 130, 180, { z: 1.2 }], b: ['boom', 230, 180, { z: 1.2 }] }],
         ['Puntjes op de a en een e erachter: die Bäume.', { ...Z(45, 'l:die*1 B +k:ä*2 +um +e*2'), a: ['boom', 130, 180, { z: 1.2 }], b: ['boom', 230, 180, { z: 1.2 }] }]
-      ])
+      ]),
+    voorkennis: [{ naar: 'lidwoorden.html?tab=uitleg', tekst: 'Lidwoorden: der, die, das, ein, eine', waarom: 'Daar leer je der, die en das.' }, { naar: 'hoofdletters-umlaut.html?tab=uitleg', tekst: 'Hoofdletters, umlaut en ß', waarom: 'Daar leer je wat een umlaut is.' }]
   },
   ...geen({ 'vb-hunde': 'Gewone vorm met een duidelijk voorbeeld.', 'vb-kinder': 'Gewone vorm met een duidelijk voorbeeld.', 'vb-schwestern': 'De regel voor vrouwelijke woorden staat bij Zo doe je het.' }),
   'zo-doe-je-het': {
@@ -28,5 +29,7 @@ export default {
         ['Nu zijn het twee puntjes: ä.', { a: T(180, 130, 'a', { m: 90 }), l1: ['lijn', 170, 62, { dx: 0, dy: 1, d: 10 }], l2: ['lijn', 190, 62, { dx: 0, dy: 1, d: 10 }] }]
       ], { hoog: 160 })
   },
-  vervolg: [{ naar: 'lidwoorden.html?tab=uitleg', tekst: 'Lidwoorden', waarom: 'Leer het lidwoord en het meervoud in één keer.' }]
+  vervolg: [
+    { naar: 'dativ.html?tab=uitleg', tekst: 'Dativ: dem, der, den', waarom: 'Daar krijgt het meervoud vaak nog een n erbij.' }
+  ]
 }

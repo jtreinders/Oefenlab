@@ -10,7 +10,8 @@ export default {
         ['Kijk naar de staart van het woord.', { ...Z(45, 'l:…*g heiz:Heiz +ung*2'), k: ['kat', 180, 180, { z: 1.3 }] }],
         ['-ung is altijd die: die Heizung (de verwarming).', { ...Z(45, 'l:die*6 heiz:Heiz +ung*2'), k: ['kat', 180, 180, { z: 1.3 }] }],
         ['Ander woord, zelfde staart: weer die.', { ...Z(45, 'l:die*6 heiz:Verschmutz +ung*2'), k: ['kat', 180, 180, { z: 1.3 }] }]
-      ])
+      ]),
+    voorkennis: [{ naar: 'lidwoorden.html?tab=uitleg', tekst: 'Lidwoorden: der, die, das, ein, eine', waarom: 'Daar leer je der, die en das.' }]
   },
   'vb-chen': {
     snap: P(`Een meisje is toch vrouwelijk? In het echt wel, maar het woord luistert naar zijn staart. ${e('-chen')} maakt iets klein, en alles wat klein gemaakt is, wordt ${e('das')}.`, `Het Nederlands doet hetzelfde: <i>de hond</i>, maar <i>het hondje</i>. En ook <i>het meisje</i>.`)

@@ -10,7 +10,8 @@ export default {
         ['Danser: haal -er eraf.', { ...Z(45, 'dans*3 +er*5'), p: ['pop', 150, 182, { arm: 1 }], g: ['geluid', 190, 170] }],
         ['Tu? Klik -es vast.', { ...Z(45, 'tu dans*3 +er:es*2'), p: ['pop', 150, 182, { arm: 1, k: 4 }], g: ['geluid', 190, 170] }],
         ['Nous? Klik -ons vast.', { ...Z(45, 'tu:nous dans*3 +er:ons*2'), p: ['pop', 150, 182, { arm: 1, k: 4 }], q: ['pop', 190, 182, { arm: 1 }], g: ['geluid', 230, 170] }]
-      ])
+      ]),
+    voorkennis: [{ naar: 'etre.html?tab=uitleg', tekst: 'être: je suis, tu es, il est …', waarom: 'Daar leer je je, tu, il en de andere personen.' }]
   },
   'vb-ecoutent': {
     snap: P(`Je oor bedriegt je. ${e('Je danse, tu danses, ils dansent')}: je hoort drie keer precies hetzelfde. De uitgangen ${e('-e, -es')} en ${e('-ent')} zijn stil.`, `Luister dus niet, maar kijk naar het onderwerp. Staat er ${e('ils')} of zijn het er meer? Schrijf ${e('-ent')}, ook al hoor je niets.`)

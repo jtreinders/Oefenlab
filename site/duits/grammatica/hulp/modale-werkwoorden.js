@@ -10,7 +10,8 @@ export default {
         ['Een gewone zin: ich backe einen Kuchen.', { ...Z(50, 'ich back*3 +u:e*3 einen_Kuchen'), t: ['taart', 180, 178, { z: 1.4 }] }],
         ['Will wil op die plek staan. Backen springt naar het einde.', { ...Z(50, 'ich will*2 einen_Kuchen back*3 +u:en*3'), t: ['taart', 180, 178, { z: 1.4 }] }],
         ['Achteraan blijft het heel: backen. Ook bij du.', { ...Z(50, 'ich:du will:willst*2 einen_Kuchen back*3 +u:en*3'), t: ['taart', 180, 178, { z: 1.4 }] }]
-      ])
+      ]),
+    voorkennis: [{ naar: 'praesens.html?tab=uitleg', tekst: 'Präsens: regelmatige werkwoorden', waarom: 'Daar leer je de gewone uitgangen. Hier wijken er een paar af.' }]
   },
   'vb-musst': {
     snap: P(`Let op het verschil tussen enkelvoud en meervoud. In het enkelvoud is de klinker anders: ${e('ich muss, du musst')}, maar ${e('wir müssen')}. De puntjes komen er pas bij als er meer mensen zijn.`, `Zo ook ${e('ich darf')} en ${e('wir dürfen')}, ${e('ich kann')} en ${e('wir können')}.`)
@@ -43,5 +44,8 @@ export default {
         ['Du darfst nicht: het is verboden.', { ...Z(35, 'du k:darfst*2 nicht warten'), p: ['pop', 100, 182, { boos: 1 }], d: ['deur', 250, 182, { z: 1.6 }], h: ['hek', 175, 182], x: ['kruis', 175, 138] }]
       ])
   },
-  vervolg: [{ naar: 'scheidbare-werkwoorden.html?tab=uitleg', tekst: 'Scheidbare werkwoorden', waarom: 'Na een modaal werkwoord blijven die aan elkaar.' }]
+  vervolg: [
+    { naar: 'scheidbare-werkwoorden.html?tab=uitleg', tekst: 'Scheidbare werkwoorden', waarom: 'Na een modaal werkwoord blijven die aan elkaar.' },
+    { naar: 'praeteritum-modaal.html?tab=uitleg', tekst: 'Verleden tijd: konnte, musste, wusste', waarom: 'Daar leer je de verleden tijd ervan.' }
+  ]
 }

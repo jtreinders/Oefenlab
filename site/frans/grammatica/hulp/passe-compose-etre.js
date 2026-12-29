@@ -10,7 +10,8 @@ export default {
         ['Il est arrivé: hij is aangekomen.', { ...Z(40, 'il est*2 arrivé*3'), h: ['huis', 200, 182, { z: 2.4 }], p: ['pop', 110, 182] }],
         ['Il est entré: hij is naar binnen gegaan.', { ...Z(40, 'il est*2 arrivé:entré*3'), h: ['huis', 200, 182, { z: 2.4 }], p: ['pop', 200, 182, { z: .7 }] }],
         ['Il est parti: hij is vertrokken.', { ...Z(40, 'il est*2 arrivé:parti*3'), h: ['huis', 200, 182, { z: 2.4 }], p: ['pop', 310, 182] }]
-      ])
+      ]),
+    voorkennis: [{ naar: 'etre.html?tab=uitleg', tekst: 'être: je suis, tu es, il est …', waarom: 'Je hebt suis, es en est nodig. Die oefen je daar.' }]
   },
   'vb-sont': {
     snap: P(`Bij ${e('être')} werkt het deelwoord als een bijvoeglijk naamwoord. Vergelijk ${e('elles sont petites')} met ${e('elles sont tombées')}. Je kijkt twee keer naar het onderwerp.`, `Vrouwelijk? Zet er een ${e('e')} bij. Meer dan één? Zet er een ${e('s')} bij. Bij ${e('elles')} dus allebei: ${e('-es')}.`)

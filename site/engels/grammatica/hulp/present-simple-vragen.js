@@ -11,7 +11,8 @@ export default {
         ['Voor een vraag komt er een hulpje vooraan: do.', { ...Z(60, 'do*1 he swim +s*2'), p: ['pop', 180, 182, { k: 3, arm: 1 }] }],
         ['De s springt naar het hulpje. Do wordt does.', { ...Z(60, 'do*1 +s:es*2 he swim'), p: ['pop', 180, 182, { k: 3, arm: 1 }] }],
         ['Swim is weer kaal: Does he swim?', { ...Z(60, 'do:Do*1 +s:es*2 he swim ?*t'), p: ['pop', 150, 182, { k: 3, arm: 1 }], v: ['vraag', 230, 176] }]
-      ])
+      ]),
+    voorkennis: [{ naar: 'present-simple-s.html?tab=uitleg', tekst: 'Present simple: he, she, it + s', waarom: 'Daar leer je wanneer er een s achter het werkwoord komt.' }]
   },
   'vb-doesn-t': {
     snap: P(`Ook bij <i>niet</i> heb je het hulpje nodig. Het hulpje draagt twee dingen: de s en het woordje ${e('not')}.`, `${e('He drinks milk')} wordt eerst ${e('he does not drink milk')}. Kort is dat ${e("doesn't")}. De o van not valt weg en daar komt een komma in de lucht.`)

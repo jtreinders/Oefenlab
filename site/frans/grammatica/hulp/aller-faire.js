@@ -10,7 +10,8 @@ export default {
         ['Zes vormen van aller door elkaar.', { ...Z(40, 'vais allons vas'), ...Z(80, 'allez va vont') }],
         ['Vier vormen beginnen met een v: je, tu, il en ils.', { ...Z(40, 'vais*3^je vas*3^tu va*3^il vont*3^ils', { x: 115, max: 200 }), ...Z(125, 'allons allez', { x: 260 }) }],
         ['Nous en vous houden all- van aller.', { ...Z(40, 'vais*3^je vas*3^tu va*3^il vont*3^ils', { x: 115, max: 200 }), ...Z(125, 'allons*2^nous allez*2^vous', { x: 260 }) }]
-      ])
+      ]),
+    voorkennis: [{ naar: 'etre.html?tab=uitleg', tekst: 'être: je suis, tu es, il est …', waarom: 'Daar leer je een ander werkwoord dat je uit je hoofd leert.' }]
   },
   ...geen({ 'vb-vais': 'De vorm komt rechtstreeks uit de tabel.', 'vb-fait': 'De vorm komt rechtstreeks uit de tabel.', 'vb-allons': 'Zelfde punt als bij de uitleg bovenaan, waar de hulp staat.', 'vb-font': 'De vorm komt rechtstreeks uit de tabel.' }),
   'zo-doe-je-het': {

@@ -15440,6 +15440,27 @@
     ]
   },
   {
+    "id": "talen-voorkennis-vervolg",
+    "publicatiedatum": null,
+    "titel": "Zie bij Engels, Frans en Duits wat je eerst moet kunnen",
+    "omschrijving": "Snap je een grammaticaregel nog niet? Dan zie je nu welk lab je eerst kunt doen. Aan het eind zie je waar je verder kunt. Dit staat bij Engels, Frans en Duits.",
+    "vak": "duits",
+    "lab": null,
+    "onderdeel": "Duitslabs",
+    "url": null,
+    "type": "verbeterd",
+    "prs": [
+      2842
+    ],
+    "status": "concept",
+    "publicatiebewijs": null,
+    "bewijsbestanden": [
+      "duits/grammatica/hulp/perfekt.js",
+      "frans/grammatica/hulp/passe-compose-avoir.js",
+      "engels/grammatica/hulp/much-many.js"
+    ]
+  },
+  {
     "id": "natuurkunde-voorkennis-vervolg",
     "publicatiedatum": null,
     "titel": "Natuurkunde: van elk lab naar de stof ervoor en erna",

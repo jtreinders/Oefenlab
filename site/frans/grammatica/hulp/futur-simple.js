@@ -16,7 +16,8 @@ export default {
         ['Een rijtje van avoir.', { ...Z(40, "a1:j'ai*2"), ...Z(80, 'a2:tu_as*2'), ...Z(120, 'a3:il_a*2'), ...Z(160, 'a4:ils_ont*2') }],
         ['Zet er een heel werkwoord voor.', { ...Z(40, 'v1:chanter*3 a1:ai*2'), ...Z(80, 'v2:chanter*3 a2:as*2'), ...Z(120, 'v3:chanter*3 a3:a*2'), ...Z(160, 'v4:chanter*3 a4:ont*2') }],
         ['Ze groeien aan elkaar: de futur simple.', { ...Z(40, 'v1:chanter*3 +a1:ai*2'), ...Z(80, 'v2:chanter*3 +a2:as*2'), ...Z(120, 'v3:chanter*3 +a3:a*2'), ...Z(160, 'v4:chanter*3 +a4:ont*2') }]
-      ])
+      ]),
+    voorkennis: [{ naar: 'avoir.html?tab=uitleg', tekst: 'avoir: j’ai, tu as, il a …', waarom: 'De uitgangen lijken op ai, as en a. Die leer je daar.' }]
   },
   ...geen({ 'vb-travaillerai': 'Zelfde punt als bij de uitleg bovenaan, waar de hulp staat.', 'vb-prendrons': 'Eén letter eraf; dat staat er al.', 'vb-fera': 'De eigen stammen moet je leren; ze staan in de lijst.' }),
   'zo-doe-je-het': {

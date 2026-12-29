@@ -555,8 +555,11 @@ const verband = (lab, stappen, H) => {
   if (lab.leerlijn) { const l = lab.leerlijn(); return { voor: l.voor.map(zonderIndex), na: l.na.map(zonderIndex) }; }
   return { voor: stappen.flatMap(id => H[id]?.voorkennis || []).filter(v => v.naar).map(pad), na: (H.vervolg || []).filter(v => v.naar).map(pad) };
 };
-const OP_ORDE = new Set(['natuurkunde', 'wiskunde', 'scheikunde', 'biologie', 'techniek', 'aardrijkskunde', 'nederlands', 'hoger onderwijs', 'lichamelijke opvoeding', 'maatschappijleer', 'geschiedenis', 'rekenen']);
-const BEGINLAB = { 'Rekenen, Hele getallen': 'het begin van rekenen', 'Starten met NaSk': 'het eerste lab van het vak', 'Zelfstandig naamwoord': 'de eerste woordsoort', 'Werkwoord': 'het begin van werkwoorden en zinsdelen',
+const OP_ORDE = new Set(['natuurkunde', 'wiskunde', 'scheikunde', 'biologie', 'techniek', 'aardrijkskunde', 'nederlands', 'hoger onderwijs', 'lichamelijke opvoeding', 'maatschappijleer', 'geschiedenis', 'rekenen', 'engels', 'frans', 'duits']);
+const BEGINLAB = { 'Voornaamwoorden: I, me, my …': 'het begin van Engels', 'a of an': 'het eerste lidwoord bij Engels',
+  'être: je suis, tu es, il est …': 'het eerste werkwoord bij Frans', 'Lidwoorden: le, la, les, un, une, des': 'het begin van Frans',
+  'sein en haben': 'de eerste werkwoorden bij Duits', 'Lidwoorden: der, die, das, ein, eine': 'het begin van Duits', 'Hoofdletters, umlaut en ß': 'zo schrijf je Duits; daar is niets voor nodig', 'Getallen en data': 'woorden om te leren; daar is niets voor nodig',
+  'Rekenen, Hele getallen': 'het begin van rekenen', 'Starten met NaSk': 'het eerste lab van het vak', 'Zelfstandig naamwoord': 'de eerste woordsoort', 'Werkwoord': 'het begin van werkwoorden en zinsdelen',
   'Teksten lezen': 'het eerste leeslab', 'Nederlands leren (NT2)': 'het begin voor wie Nederlands leert',
   ...Object.fromEntries(['Voetbal', 'Volleybal', 'Basketbal', 'Handbal', 'Hockey', 'Korfbal'].map(naam => [naam, 'spelregels; daar is geen leerstof voor nodig'])) };
 /* Labs die bewust geen vervolg tonen, met de reden. */

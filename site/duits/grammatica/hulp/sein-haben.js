@@ -31,5 +31,8 @@ export default {
         ['Bij ihr is de b weer terug: ihr habt.', { ...Z(50, 'o:ihr ha +b*2 +uit:t*3'), k: ['kop', 180, 178, { z: 1.4 }] }]
       ])
   },
-  vervolg: [{ naar: 'perfekt.html?tab=uitleg', tekst: 'Perfekt', waarom: 'Daar heb je sein en haben nodig voor de verleden tijd.' }]
+  vervolg: [
+    { naar: 'perfekt.html?tab=uitleg', tekst: 'Perfekt', waarom: 'Daar heb je sein en haben nodig voor de verleden tijd.' },
+    { naar: 'praesens.html?tab=uitleg', tekst: 'Präsens: regelmatige werkwoorden', waarom: 'Daar leer je de uitgangen van gewone werkwoorden.' }
+  ]
 }

@@ -10,7 +10,8 @@ export default {
         ['Le sac est vert. Mannelijk: niets erbij.', { ...Z(45, 'le sac est vert*4'), a: ['tas', 180, 180, { z: 1.4, k: 4 }] }],
         ['La porte est verte. Vrouwelijk: een e erbij.', { ...Z(45, 'le:la sac:porte est vert*4 +e*6'), b: ['deur', 180, 182, { z: 1.4, k: 4 }] }],
         ['Les portes sont vertes. Ook meervoud: nog een s erbij.', { ...Z(45, 'le:les sac:portes est:sont vert*4 +e*6 +s*2'), b: ['deur', 140, 182, { z: 1.4, k: 4 }], c: ['deur', 220, 182, { z: 1.4, k: 4 }] }]
-      ])
+      ]),
+    voorkennis: [{ naar: 'lidwoorden.html?tab=uitleg', tekst: 'Lidwoorden: le, la, les, un, une, des', waarom: 'Daar leer je of een woord mannelijk of vrouwelijk is.' }, { naar: 'meervoud.html?tab=uitleg', tekst: 'Meervoud', waarom: 'Daar leer je hoe je een meervoud maakt.' }]
   },
   'vb-petite': {
     snap: P(`De ${e('e')} achteraan hoor je zelf niet. Maar hij maakt de letter ervoor wakker. Bij ${e('petit')} slaapt de laatste ${e('t')}: je zegt <i>peti</i>. Komt er een ${e('e')} achter, dan hoor je de ${e('t')} wel: <i>petiet</i>.`, `Zo hoor je vaak of iemand over een man of een vrouw praat.`)
@@ -29,5 +30,8 @@ export default {
         ['Petit blijft wel vooraan staan.', { ...Z(45, 'une petite*3 fleur rose*6'), b: ['bloem', 180, 182, { z: .9 }] }]
       ])
   },
-  vervolg: [{ naar: 'vergelijken.html?tab=uitleg', tekst: 'Vergelijken', waarom: 'Daar zeg je dat iets groter of kleiner is.' }]
+  vervolg: [
+    { naar: 'vergelijken.html?tab=uitleg', tekst: 'Vergelijken', waarom: 'Daar zeg je dat iets groter of kleiner is.' },
+    { naar: 'bijwoord.html?tab=uitleg', tekst: 'Bijwoord', waarom: 'Van een bijvoeglijk naamwoord maak je daar een bijwoord.' }
+  ]
 }

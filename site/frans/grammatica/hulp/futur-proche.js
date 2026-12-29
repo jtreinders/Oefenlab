@@ -10,7 +10,8 @@ export default {
         ['Je vais dormir. Ik ga slapen. Het is nog niet zover.', { ...Z(45, 'je vais*2 dormir*3'), p: ['pop', 70, 182], b: ['bed', 270, 182, { z: 1.4 }] }],
         ['Een ander onderwerp: tu vas dormir.', { ...Z(45, 'je:tu vais:vas*2 dormir*3'), p: ['pop', 140, 182, { k: 4 }], b: ['bed', 270, 182, { z: 1.4 }] }],
         ['Il va dormir. Dormir bleef steeds hetzelfde.', { ...Z(45, 'je:il vais:va*2 dormir*3'), p: ['pop', 210, 182, { k: 2 }], b: ['bed', 270, 182, { z: 1.4 }] }]
-      ])
+      ]),
+    voorkennis: [{ naar: 'aller-faire.html?tab=uitleg', tekst: 'aller en faire', waarom: 'Je hebt vais, vas en va nodig. Die oefen je daar.' }]
   },
   ...geen({ 'vb-vais': 'De vergelijking tussen gaan naar en gaan doen staat al onder het voorbeeld.', 'vb-allons': 'De vorm komt rechtstreeks uit de tabel.', 'vb-vont': 'De vorm komt rechtstreeks uit de tabel.' }),
   'zo-doe-je-het': {
