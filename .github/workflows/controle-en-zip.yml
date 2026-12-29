@@ -85,6 +85,9 @@ jobs:
           python3 bronnen/tests/browserselectie.py
           python3 -m unittest discover -s tests/logboek
           python3 bronnen/gedichtenlab/bouw_rijm.py --check
+      - name: Modeltests techniek onderbouw
+        # Akkoord JT 29-12-2026 (#2673). Duurt ongeveer een seconde en houdt publicatie tegen bij een fout.
+        run: node --test bronnen/techniek-onderbouw/tests/*.test.mjs
 
   publicatietests:
     needs: controle
