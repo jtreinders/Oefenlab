@@ -61,7 +61,6 @@ export default {
   },
   boom: { geen: 'De beslisboom is zelf al hulp in kleine stappen, met een voorbeeld bij elke uitkomst.' },
   vervolg: [
-    { naar: 'wederkerend-verleden.html', tekst: 'Wederkerend: verleden tijd', waarom: 'Daar maak je de passé composé van werkwoorden zoals se lever.' },
     { naar: 'conditionnel.html', tekst: 'Conditionnel', waarom: 'Die tijd gebruikt dezelfde uitgangen als de imparfait.' }
   ]
 }

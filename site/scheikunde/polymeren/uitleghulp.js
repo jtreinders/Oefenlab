@@ -136,8 +136,6 @@ export const HULP = {
   },
 
   vervolg: [
-    { naar: '../biochemie/index.html', tekst: 'Chemie van het leven', waarom: 'Daar zie je dezelfde reacties bij vetten, suikers en eiwitten.' },
-    { naar: '../materialen/index.html', tekst: 'Materialen', waarom: 'Daar kijk je naar de eigenschappen van kunststoffen.' },
-    { naar: '../enzymen/index.html', tekst: 'Enzymen', waarom: 'Daar leer je hoe een enzym een binding knipt.' }
+    { naar: '../biochemie/index.html', tekst: 'Chemie van het leven', waarom: 'Daar zie je de ketens in je eigen lichaam: zetmeel, eiwit en DNA.' }
   ]
 };

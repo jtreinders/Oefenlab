@@ -148,7 +148,7 @@ const HULP={
     snap:`<p>25% van de <b>oude</b> prijs is meer dan 25% van de nieuwe prijs. De oude prijs was immers hoger.</p><p>Controleer altijd door vooruit te rekenen: 80 × 0,75 = 60 klopt. Met 75 als oude prijs krijg je 56,25 en dat klopt niet.</p>`},
   'fout-factor':{
     snap:`<p>Denk aan geld. 3% van € 100 is € 3. Je hebt dan € 103, en dat is 1,03 keer zoveel.</p><p>Bij factor 1,3 zou je € 130 hebben. Zo’n rente krijg je bij geen enkele bank. Een <b>schatting vooraf</b> helpt je deze fout te vinden.</p>`},
-  vervolg:[
-    {naar:'groeilab.html',tekst:'Groei',waarom:'Reken met groeifactoren bij bevolking, bacteriën en radioactief verval.'},
-    {naar:'kansverdelingen.html',tekst:'Kansverdelingen',waarom:'Koersen zijn onzeker. Daar leer je rekenen met toeval.'}]
+  vervolg: [
+    { naar: 'logaritmen.html', tekst: 'Logaritmen en het getal e', waarom: 'Daar bereken je na hoeveel jaar een bedrag is verdubbeld.' }
+  ]
 };

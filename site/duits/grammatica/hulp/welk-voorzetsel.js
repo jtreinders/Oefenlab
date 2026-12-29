@@ -44,5 +44,7 @@ export default {
       ]),
     voorkennis: [{ naar: 'keuzevoorzetsels.html?tab=uitleg', tekst: 'Keuzevoorzetsels', waarom: 'Daar leer je waarom in, an en auf bij naar de Akkusativ krijgen.' }]
   },
-  vervolg: [{ naar: 'voorzetsels-vaste-naamval.html?tab=uitleg', tekst: 'Voorzetsels met vaste naamval', waarom: 'Nach en zu horen bij het rijtje met Dativ.' }]
+  vervolg: [
+    { naar: 'naamval-kiezen.html?tab=uitleg', tekst: 'Welke naamval hoort hier?', waarom: 'Daar kies je de naamval in een hele zin.' }
+  ]
 };

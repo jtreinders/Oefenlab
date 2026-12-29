@@ -95,6 +95,6 @@ export const HULP = {
   },
   vervolg: [
     { naar: '../meetinstrumenten/index.html', tekst: 'Meetinstrumenten aflezen', waarom: 'Je kent de maatcilinder nu. Daar leer je hem precies aflezen.' },
-    { naar: '../../scheikunde/verbranding/index.html', tekst: 'Verbranden en blussen', waarom: 'Daar zie je waarom een vlam lucht nodig heeft.' }
+    { naar: '../../scheikunde/scheidingslab.html', tekst: 'Scheidingsmethoden', waarom: 'Daar gebruik je het practicummateriaal om mengsels te scheiden.' }
   ]
 };

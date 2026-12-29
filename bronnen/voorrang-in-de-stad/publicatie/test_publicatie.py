@@ -330,6 +330,63 @@ class Test(unittest.TestCase):
         state["entry"]="100644";state["oud_id"]=nieuw["verzoek_id"]
         with self.assertRaises(ValueError):v.push_verzoek("kaart",event,head,git)
         with self.assertRaises(ValueError):v.push_verzoek("kaart",dict(event,ref="refs/heads/ander"),head,git)
+    def test_readonly_batch_en_oude_single_matrix(self):
+        basis=dict(schema=v.BATCH_SCHEMA,verzoek_id="2026-12-29-amdn-bouw-001",actie="bouwen",kaarten=["ameland","drachten"])
+        output=v.controleer_batch(basis)
+        self.assertEqual(json.loads(output["kaarten"]),["ameland","drachten"])
+        self.assertEqual(output["actie"],"bouwen")
+        self.assertTrue(all(output[k]=="" for k in ("kaart","bouwrun","manifest_sha256","runtime_sha256","bevestig")))
+        self.assertEqual(json.loads(v.controleer_batch(dict(basis,kaarten=["ameland"]))["kaarten"]),["ameland"])
+        for wijziging in (
+                dict(basis,kaarten=[]),dict(basis,kaarten=["ameland","drachten","veluwe"]),
+                dict(basis,kaarten=["ameland","ameland"]),dict(basis,kaarten=["onbekend"]),
+                dict(basis,kaarten=["ameland\necho"]),dict(basis,kaarten=[{"kaart":"ameland"}]),
+                dict(basis,kaarten="ameland"),dict(basis,actie="publiceren"),
+                dict(basis,bevestig="PUBLICEREN_KAART"),dict(basis,bouwrun="15"),
+                dict(basis,manifest_sha256="a"*64),dict(basis,runtime_sha256="b"*64),
+                dict(basis,kaart="zuidhorn"),dict(basis,bbox=[1,2,3,4]),
+                dict(basis,verzoek_id="bad\nID"),dict(basis,schema=v.SCHEMA["kaart"])):
+            with self.subTest(wijziging=wijziging):
+                with self.assertRaises(ValueError):v.controleer_batch(wijziging)
+        with self.assertRaises(ValueError):v.controleer(basis,"kaart",dispatch=True)
+        oud=v.controleer({"actie":"bouwen","kaart":"zuidhorn"},"kaart",dispatch=True)
+        self.assertEqual(json.loads(v.kaartmatrix(oud)["kaarten"]),["zuidhorn"])
+        self.assertEqual(v.kaartmatrix(output),output)
+        productie=v.controleer(dict(actie="publiceren",kaart="zuidhorn",bouwrun="15",manifest_sha256="a"*64,
+                                    runtime_sha256="b"*64,bevestig="PUBLICEREN_KAART"),"kaart",dispatch=True)
+        self.assertEqual(json.loads(v.kaartmatrix(productie)["kaarten"]),[])
+        self.assertEqual(v.kaartmatrix(productie)["bevestig"],"PUBLICEREN_KAART")
+
+    def test_gitops_batch_alleen_zuiver_eigen_pad(self):
+        before="1"*40;head="2"*40;pad=v.BATCH_PAD
+        event=dict(ref="refs/heads/main",before=before,after=head)
+        nieuw=dict(schema=v.BATCH_SCHEMA,verzoek_id="2026-12-29-amdn-bouw-001",actie="bouwen",kaarten=["ameland","drachten"])
+        state={"diff":pad,"entry":"100644","oud_id":None}
+        def git(*args):
+            if args[0]=="rev-parse":return head.encode()
+            if args[0]=="diff":return state["diff"].encode()
+            if args[0]=="ls-tree":
+                if args[1]==before and state["oud_id"] is None:return b""
+                return f'{state["entry"]} blob {"0"*40}\t{pad}\n'.encode()
+            if args[0]=="show":
+                obj=nieuw if args[1].startswith(head) else dict(nieuw,verzoek_id=state["oud_id"])
+                return json.dumps(obj).encode()
+            raise AssertionError(args)
+        output=v.push_verzoek("kaart",event,head,git)
+        self.assertEqual(json.loads(output["kaarten"]),["ameland","drachten"])
+        with self.assertRaises(ValueError):v.push_verzoek("stad",event,head,git)
+        for diff in (pad+"\nsite/index.html",pad+"\n"+v.REQUESTS["kaart"],pad+"\n"+v.REQUESTS["stad"]):
+            state["diff"]=diff
+            with self.assertRaises(ValueError):v.push_verzoek("kaart",event,head,git)
+        state["diff"]=pad;state["entry"]="120000"
+        with self.assertRaises(ValueError):v.push_verzoek("kaart",event,head,git)
+        state["entry"]="100644";state["oud_id"]=nieuw["verzoek_id"]
+        with self.assertRaises(ValueError):v.push_verzoek("kaart",event,head,git)
+        state["oud_id"]="2026-12-29-amdn-bouw-000"
+        self.assertEqual(v.push_verzoek("kaart",event,head,git)["actie"],"bouwen")
+        with self.assertRaises(ValueError):v.push_verzoek("kaart",dict(event,ref="refs/heads/ander"),head,git)
+        with self.assertRaises(ValueError):v.push_verzoek("kaart",dict(event,after="3"*40),head,git)
+
     def test_artifact_herkomst(self):
         run=dict(id=14,event="workflow_dispatch",head_branch="main",path=a.WORKFLOW,
                  status="completed",conclusion="success",head_repository={"full_name":a.REPO},
@@ -337,6 +394,11 @@ class Test(unittest.TestCase):
         lijst={"artifacts":[dict(name="kaart-zuidhorn-14",expired=False,id=15)]}
         self.assertEqual(a.selecteer(run,lijst,"14",SLUG),(15,COMMIT))
         self.assertEqual(a.selecteer(dict(run,event="push"),lijst,"14",SLUG),(15,COMMIT))
+        batch_lijst={"artifacts":[dict(name="kaart-ameland-14",expired=False,id=16),dict(name="kaart-drachten-14",expired=False,id=17)]}
+        self.assertEqual(a.selecteer(dict(run,event="push"),batch_lijst,"14","ameland"),(16,COMMIT))
+        self.assertEqual(a.selecteer(dict(run,event="push"),batch_lijst,"14","drachten"),(17,COMMIT))
+        with self.assertRaises(ValueError):a.selecteer(dict(run,event="push",conclusion="failure"),batch_lijst,"14","ameland")
+        with self.assertRaises(ValueError):a.selecteer(dict(run,event="push"),batch_lijst,"14","zuidhorn")
         for veld, ander in [("head_branch","ander"),("path","ander"),("conclusion","failure")]:
             with self.assertRaises(ValueError):
                 a.selecteer(dict(run,**{veld:ander}),lijst,"14",SLUG)

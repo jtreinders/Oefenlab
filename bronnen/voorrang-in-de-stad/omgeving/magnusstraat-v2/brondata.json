@@ -1,0 +1,160 @@
+{
+  "schema": "magnusstraat-open-geometry-v1",
+  "crs": "EPSG:28992",
+  "bbox_rd": [
+    229510,
+    583555,
+    229655,
+    583675
+  ],
+  "provenance": {
+    "source/3dbag-tight-archive.json": {
+      "source": "https://archive.3dbag.nl/v20250903/api/features/collections/pand/items?bbox=229510,583555,229655,583675&limit=100",
+      "original_sha256": "66f10bdcbbae03543a1fb7345593e2be906d018f8db0a2412dba2a9c472d8bc8",
+      "license": "CC BY 4.0",
+      "credit": "© 3DBAG by tudelft3d and 3DGI",
+      "date": "2026-12-29",
+      "adaptation": "25 public BAG LoD2.2 geometry/transform and source height attributes; all other source attrs dropped"
+    },
+    "source/3dbag-tight-current.json": {
+      "source": "https://api.3dbag.nl/v20261215/features/collections/pand/items?bbox=229510,583555,229655,583675&limit=100",
+      "original_sha256": "d64b197d9b5bbfd202962bf92568a48a622a885012a6cac963255128d1d93efa",
+      "license": "CC BY 4.0",
+      "credit": "© 3DBAG by tudelft3d and 3DGI",
+      "date": "2026-12-29",
+      "adaptation": "25 public BAG LoD2.2 geometry/transform and source height attributes; all other source attrs dropped"
+    },
+    "BGT-pand.geojson": {
+      "source": "https://api.pdok.nl/kadaster/bgt/ogc/v1/collections/pand/items?f=json&bbox=229250%2C583420%2C229800%2C583770&bbox-crs=http%3A%2F%2Fwww.opengis.net%2Fdef%2Fcrs%2FEPSG%2F0%2F28992&crs=http%3A%2F%2Fwww.opengis.net%2Fdef%2Fcrs%2FEPSG%2F0%2F28992&limit=1000&filter=eind_registratie+IS+NULL&filter-lang=cql2-text",
+      "original_sha256": "ce75eb3ffda4de9ffa6b74fb86ac9e3755735871e1169867b9f883ed3b61b0d9",
+      "license": "CC0",
+      "date": "2026-12-29",
+      "adaptation": "original ordered geometry, limited source attributes, atlasbox+5m QA margin; only selected NWB line"
+    },
+    "BGT-wegdeel.geojson": {
+      "source": "https://api.pdok.nl/kadaster/bgt/ogc/v1/collections/wegdeel/items?f=json&bbox=229250%2C583420%2C229800%2C583770&bbox-crs=http%3A%2F%2Fwww.opengis.net%2Fdef%2Fcrs%2FEPSG%2F0%2F28992&crs=http%3A%2F%2Fwww.opengis.net%2Fdef%2Fcrs%2FEPSG%2F0%2F28992&limit=1000&filter=eind_registratie+IS+NULL&filter-lang=cql2-text",
+      "original_sha256": "cd3851a16ab07b2e04b4379918cff852afb21dae198f9220f7c7bbcd9d2bfc7c",
+      "license": "CC0",
+      "date": "2026-12-29",
+      "adaptation": "original ordered geometry, limited source attributes, atlasbox+5m QA margin; only selected NWB line"
+    },
+    "BGT-ondersteunendwegdeel.geojson": {
+      "source": "https://api.pdok.nl/kadaster/bgt/ogc/v1/collections/ondersteunendwegdeel/items?f=json&bbox=229250%2C583420%2C229800%2C583770&bbox-crs=http%3A%2F%2Fwww.opengis.net%2Fdef%2Fcrs%2FEPSG%2F0%2F28992&crs=http%3A%2F%2Fwww.opengis.net%2Fdef%2Fcrs%2FEPSG%2F0%2F28992&limit=1000&filter=eind_registratie+IS+NULL&filter-lang=cql2-text",
+      "original_sha256": "2c41bb512f3597871d35c965157809aef7d0892f360d7c8e15b9263fdfe5132f",
+      "license": "CC0",
+      "date": "2026-12-29",
+      "adaptation": "original ordered geometry, limited source attributes, atlasbox+5m QA margin; only selected NWB line"
+    },
+    "BGT-waterdeel.geojson": {
+      "source": "https://api.pdok.nl/kadaster/bgt/ogc/v1/collections/waterdeel/items?f=json&bbox=229250%2C583420%2C229800%2C583770&bbox-crs=http%3A%2F%2Fwww.opengis.net%2Fdef%2Fcrs%2FEPSG%2F0%2F28992&crs=http%3A%2F%2Fwww.opengis.net%2Fdef%2Fcrs%2FEPSG%2F0%2F28992&limit=1000&filter=eind_registratie+IS+NULL&filter-lang=cql2-text",
+      "original_sha256": "49e480a399fe1fcab0eb7fb43ee72c5d41ef348ec68b81cfa74244694eeff2ff",
+      "license": "CC0",
+      "date": "2026-12-29",
+      "adaptation": "original ordered geometry, limited source attributes, atlasbox+5m QA margin; only selected NWB line"
+    },
+    "BGT-overbruggingsdeel.geojson": {
+      "source": "https://api.pdok.nl/kadaster/bgt/ogc/v1/collections/overbruggingsdeel/items?f=json&bbox=229250%2C583420%2C229800%2C583770&bbox-crs=http%3A%2F%2Fwww.opengis.net%2Fdef%2Fcrs%2FEPSG%2F0%2F28992&crs=http%3A%2F%2Fwww.opengis.net%2Fdef%2Fcrs%2FEPSG%2F0%2F28992&limit=1000&filter=eind_registratie+IS+NULL&filter-lang=cql2-text",
+      "original_sha256": "a139354cf77beafe91b1ce944e07e53a4e757f36d14ace4efd2930de83008aba",
+      "license": "CC0",
+      "date": "2026-12-29",
+      "adaptation": "original ordered geometry, limited source attributes, atlasbox+5m QA margin; only selected NWB line"
+    },
+    "BGT-begroeidterreindeel.geojson": {
+      "source": "https://api.pdok.nl/kadaster/bgt/ogc/v1/collections/begroeidterreindeel/items?f=json&bbox=229250%2C583420%2C229800%2C583770&bbox-crs=http%3A%2F%2Fwww.opengis.net%2Fdef%2Fcrs%2FEPSG%2F0%2F28992&crs=http%3A%2F%2Fwww.opengis.net%2Fdef%2Fcrs%2FEPSG%2F0%2F28992&limit=1000&filter=eind_registratie+IS+NULL&filter-lang=cql2-text",
+      "original_sha256": "b8378dca6469420ade5c0d47f13610f7a7fefe19f9da4b16ce9fbf75892bbc1a",
+      "license": "CC0",
+      "date": "2026-12-29",
+      "adaptation": "original ordered geometry, limited source attributes, atlasbox+5m QA margin; only selected NWB line"
+    },
+    "BGT-onbegroeidterreindeel.geojson": {
+      "source": "https://api.pdok.nl/kadaster/bgt/ogc/v1/collections/onbegroeidterreindeel/items?f=json&bbox=229250%2C583420%2C229800%2C583770&bbox-crs=http%3A%2F%2Fwww.opengis.net%2Fdef%2Fcrs%2FEPSG%2F0%2F28992&crs=http%3A%2F%2Fwww.opengis.net%2Fdef%2Fcrs%2FEPSG%2F0%2F28992&limit=1000&filter=eind_registratie+IS+NULL&filter-lang=cql2-text",
+      "original_sha256": "9378599031cfaa18041e86c1d5d1d5f43515f0f3065735d0117121c223495e0b",
+      "license": "CC0",
+      "date": "2026-12-29",
+      "adaptation": "original ordered geometry, limited source attributes, atlasbox+5m QA margin; only selected NWB line"
+    },
+    "NWB-wegvakken.geojson": {
+      "source": "https://api.pdok.nl/rws/nationaal-wegenbestand-wegen/ogc/v1/collections/wegvakken/items?f=json&bbox=229250%2C583420%2C229800%2C583770&bbox-crs=http%3A%2F%2Fwww.opengis.net%2Fdef%2Fcrs%2FEPSG%2F0%2F28992&crs=http%3A%2F%2Fwww.opengis.net%2Fdef%2Fcrs%2FEPSG%2F0%2F28992&limit=1000",
+      "original_sha256": "5a945e53f98ef75601f06322a425ddb3d01213a553267173baf2be833d953ff0",
+      "license": "CC0",
+      "date": "2026-12-29",
+      "adaptation": "original ordered geometry, limited source attributes, atlasbox+5m QA margin; only selected NWB line"
+    },
+    "pand-selectie-25.json": {
+      "source": "https://api.pdok.nl/kadaster/bgt/ogc/v1/collections/pand/items",
+      "original_sha256": "6aa2cd0d11b73c2d4d3d76b1a83bd76556f7a365011ba9fb18e08f38140b9508",
+      "license": "CC0",
+      "date": "2026-12-29",
+      "adaptation": "ordered selected 25 public BAG ids and BGT footprints only"
+    }
+  },
+  "counts": {
+    "source/3dbag-tight-archive.json": 25,
+    "source/3dbag-tight-current.json": 25,
+    "BGT-pand.geojson": 57,
+    "BGT-wegdeel.geojson": 17,
+    "BGT-ondersteunendwegdeel.geojson": 0,
+    "BGT-waterdeel.geojson": 3,
+    "BGT-overbruggingsdeel.geojson": 1,
+    "BGT-begroeidterreindeel.geojson": 21,
+    "BGT-onbegroeidterreindeel.geojson": 8,
+    "NWB-wegvakken.geojson": 1
+  },
+  "files": {
+    "source/3dbag-tight-archive.json": {
+      "path": "open-geometry/source/3dbag-tight-archive.json",
+      "bytes": 87216,
+      "sha256": "e1e9b3d543b9dee8fae89bf22d7527875c4e2d7f18567b9f9a181804ccf34d47"
+    },
+    "source/3dbag-tight-current.json": {
+      "path": "open-geometry/source/3dbag-tight-current.json",
+      "bytes": 83708,
+      "sha256": "f4fab39fd376a7e26c5f8688bd23d1162b4645128283151182b95fc1353c09fa"
+    },
+    "BGT-pand.geojson": {
+      "path": "open-geometry/BGT-pand.geojson",
+      "bytes": 24977,
+      "sha256": "1b05f4ae0f781051450ecd196f3125c2355175f7cd9a83417f2e09449429ce04"
+    },
+    "BGT-wegdeel.geojson": {
+      "path": "open-geometry/BGT-wegdeel.geojson",
+      "bytes": 386870,
+      "sha256": "c00e40ac6c1b9ca17a1cadc51d33b60b9a79df189ac123aa320173657905c618"
+    },
+    "BGT-ondersteunendwegdeel.geojson": {
+      "path": "open-geometry/BGT-ondersteunendwegdeel.geojson",
+      "bytes": 46,
+      "sha256": "67645b1d8a84a4d969d43a178da4ed88c4fc2d7f3172fc3b657e4b1d4d3b5ac5"
+    },
+    "BGT-waterdeel.geojson": {
+      "path": "open-geometry/BGT-waterdeel.geojson",
+      "bytes": 342180,
+      "sha256": "b1a8394458edbca8f29fffc9ddd68757a82f922052d713d03f63b011d81313f1"
+    },
+    "BGT-overbruggingsdeel.geojson": {
+      "path": "open-geometry/BGT-overbruggingsdeel.geojson",
+      "bytes": 751,
+      "sha256": "2b2852fe0dc5c194a2beb17fc030308b6021dcab969c0b6c095751dbe8faffed"
+    },
+    "BGT-begroeidterreindeel.geojson": {
+      "path": "open-geometry/BGT-begroeidterreindeel.geojson",
+      "bytes": 279954,
+      "sha256": "5707bfb97b7aec41dfe06ab363d2d4baa7a24d38518cf4b7e7ce0c8b3f8618d5"
+    },
+    "BGT-onbegroeidterreindeel.geojson": {
+      "path": "open-geometry/BGT-onbegroeidterreindeel.geojson",
+      "bytes": 94391,
+      "sha256": "df1d401db6c22f5b6cd3f2833e8b228707330c4df30319d8140ecbaf6e38922b"
+    },
+    "NWB-wegvakken.geojson": {
+      "path": "open-geometry/NWB-wegvakken.geojson",
+      "bytes": 268,
+      "sha256": "2bac067ecf87e0b3d3cd07fe8fd7a96d9fcdfc68583d4ea47a74b939f9a7014a"
+    },
+    "pand-selectie-25.json": {
+      "path": "open-geometry/pand-selectie-25.json",
+      "bytes": 9417,
+      "sha256": "77782aa807f687f017fd3a33b1f770fb9f32d4999e709e57fd60f95f9c3d8ba1"
+    }
+  }
+}

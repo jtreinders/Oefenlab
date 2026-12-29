@@ -8,6 +8,13 @@ name: Site publiceren via SFTP
 on:
   push:
     branches: [main]
+    # Besluit JT 29-12-2026: zuivere kaartmetadata heeft geen sitebestanden.
+    # Bij ook maar één ander gewijzigd pad blijft de gewone route lopen.
+    paths-ignore:
+      - bronnen/voorrang-in-de-stad/publicatie/verzoek.json
+      - bronnen/voorrang-in-de-stad/stadspatch/verzoek.json
+      - bronnen/voorrang-in-de-stad/scenerypatch/verzoek.json
+      - bronnen/voorrang-in-de-stad/publicatie/bouwbatch.json
   schedule:
     # 23:00 in Nederland is 22:00 UTC in de winter en 21:00 UTC in de zomer.
     # Beide staan erin; de job 'wijzigingen' laat alleen de juiste doorgaan.

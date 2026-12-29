@@ -38,7 +38,7 @@ registreer(animaties);
 
 export const HULP = {
   'sc-spiralen': { geen: 'Het kleine rondje naast de tekening laat de beweging los van de spiraal zien.' },
-  'sc-naar-binnen': { snap: `<p>Hoe kan een ruimte opschuiven en tegelijk kleiner worden? Dat doe je zelf met een tube.</p>
+  'sc-naar-binnen': { voorkennis: [{ naar: 'index.html', tekst: 'Warmtepomp en koelkast', waarom: 'Daar zie je eerst de hele kringloop van een warmtepomp.' }], snap: `<p>Hoe kan een ruimte opschuiven en tegelijk kleiner worden? Dat doe je zelf met een tube.</p>
       <div data-uh-anim="sc-tube"></div>
       <p>In de compressor duwt niemand op een tube. Daar schuift de plek waar de spiralen elkaar raken naar binnen.</p>` },
   'sc-midden': { geen: 'Volg één kamer in de tekening van buiten naar het midden.' },
@@ -56,7 +56,6 @@ export const HULP = {
   'tx-regelen': { geen: 'De weegschaal bij de vorige stap laat ook het regelen zien.' },
   'tx-fout': { geen: 'Kies bij Toestand van de voeler beide fouten en vergelijk de tekeningen.' },
   vervolg: [
-    { naar: 'index.html', tekst: 'Warmtepomp en koelkast', waarom: 'De hele kringloop met alle onderdelen.' },
-    { naar: '../transmissielab/aandrijflijn.html', tekst: 'Automaat, CVT en lagers', waarom: 'Daar zie je hoe olie een draaiende as draagt.' }
+    { naar: '../installatietechnieklab/warmte-terugwinnen.html', tekst: 'Warmte terugwinnen', waarom: 'Daar hergebruik je warmte zonder compressor.' }
   ]
 };

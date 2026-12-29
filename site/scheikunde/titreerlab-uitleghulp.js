@@ -46,7 +46,7 @@ parenAnimatie('ti-paren', 'Drie OH⁻-ionen vormen paren met drie H⁺-ionen.', 
 ]);
 
 export const HULP = {
-  'ti-pipet': {
+  'ti-pipet': { voorkennis: [{ naar: '../natuurkunde/meetinstrumenten/index.html', tekst: 'Meetinstrumenten aflezen', waarom: 'Daar oefen je het aflezen van een schaal.' }],
     snap: `<p>Je meet het zuur heel precies af en gooit er dan zomaar <b>water</b> bij. Mag dat wel? Ja, want in water zit geen extra zuur.</p><div data-uh-anim="ti-water"></div>
 <p>Het water is alleen handig: je ziet de kleur beter en je kunt beter zwenken.</p>`
   },
@@ -61,7 +61,7 @@ export const HULP = {
     meer: `<p>Vlak bij het equivalentiepunt telt elke druppel. De pH maakt daar een <b>sprong</b>. Kijk wat drie druppels doen.</p><div data-uh-anim="ti-sprong"></div>
 <p>Hier is 10,00 mL zoutzuur van 0,100 mol/L met 20 mL water verdund. De natronloog is ook 0,100 mol/L.</p>`
   },
-  'ti-eindpunt': {
+  'ti-eindpunt': { voorkennis: [{ naar: 'zuren-basen/index.html', tekst: 'Zuren en basen', waarom: 'Daar leer je wat er gebeurt als een zuur en een base bij elkaar komen.' }],
     snap: `<p>Het <b>equivalentiepunt</b> is het moment waarop er precies genoeg base is. Het <b>eindpunt</b> is het moment waarop jij de kleur ziet omslaan. Dat is bijna hetzelfde.</p><div data-uh-anim="ti-finish"></div>`
   },
   'ti-reken': {
@@ -70,7 +70,7 @@ export const HULP = {
 <ol><li>OH⁻: 0,200 × 15,00 = 3,00 mmol</li><li>H⁺: ook 3,00 mmol</li><li>Zuur: 3,00 : 25,00 = 0,120 mol/L</li></ol>`
   },
   vervolg: [
-    { naar: 'zuren-basen/index.html', tekst: 'Zuren en basen', waarom: 'Daar zie je wat er met H⁺ en OH⁻ gebeurt.' },
-    { naar: 'buffers/titreren.html', tekst: 'Titreren met een zwak zuur', waarom: 'Daar ziet de grafiek er anders uit. Dit is stof voor havo en vwo.' }
+    { naar: 'buffers/titreren.html', tekst: 'Buffers: titreren', waarom: 'Voor havo en vwo: daar volg je de pH tijdens een titratie.' },
+    { naar: 'analyse/index.html', tekst: 'Analysetechnieken', waarom: 'Voor havo en vwo: daar vergelijk je titreren met andere manieren om een gehalte te bepalen.' }
   ]
 };

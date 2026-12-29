@@ -3,7 +3,7 @@
 import { anim, Z, P, geen } from '../../../gedeeld/taalbeeld.js';
 
 export default {
-  wat: {
+  wat: { voorkennis: [{ naar: '../grammaticalab/bijvoeglijk-naamwoord.html?tab=uitleg', tekst: 'Bijvoeglijk naamwoord', waarom: 'Daar leer je welk woord iets vertelt over een zelfstandig naamwoord.' }],
     snap: P('Zie de kern als een kapstok. De bijvoeglijke bepalingen zijn de jassen die eraan hangen. Haal je de jassen weg, dan blijft de kapstok staan en klopt de zin nog steeds.', '<i>De <b>gele</b> bus <b>uit Zwolle</b> stopt.</i> Haal weg wat extra is: <i>De bus stopt.</i> De kern is dus <i>bus</i>.')
       + anim('nl-bb-kapstok', 'Gele en uit Zwolle gaan weg. De bus stopt blijft over.', [
         ['De gele bus uit Zwolle stopt.', { ...Z(45, 'de gele*2 bus*3 uit_Zwolle*2 stopt'), a: ['bus', 180, 182, { z: 1.6 }] }],
@@ -20,5 +20,5 @@ export default {
         ['Welke vogel zingt? Die in de boom. Nu zit het vast.', { ...Z(40, 'de_vogel*3 +in_de_boom*2 zingt'), b: ['boom', 230, 182, { z: 1.7 }], v: ['vogel', 230, 118], w: ['vogel', 90, 182, { k: 5 }], g: ['geluid', 268, 115] }]
       ])
   },
-  vervolg: [{ naar: 'bijvoeglijke-bijzin.html?tab=uitleg', tekst: 'Bijvoeglijke bijzin', waarom: 'Daar is de extra informatie een hele zin.' }]
+  vervolg: [{ naar: 'bijvoeglijke-bijzin.html?tab=uitleg', tekst: 'Bijvoeglijke bijzin', waarom: 'Daar vertelt een hele bijzin iets over een woord.' }]
 }

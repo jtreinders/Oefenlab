@@ -10,7 +10,8 @@ export default {
         ['Tu as un chat. Een gewone zin.', { ...Z(45, 'tu as un chat'), a: ['kat', 180, 182, { z: 1.5 }] }],
         ['Zet est-ce que ervoor.', { ...Z(45, 'est-ce_que*2 tu as un chat'), a: ['kat', 180, 182, { z: 1.5 }] }],
         ['Klaar. De zin erachter is niet veranderd.', { ...Z(45, 'est-ce_que*2 tu*3 as*3 un*3 chat*3 +?*t'), a: ['kat', 180, 182, { z: 1.5 }], v: ['vraag', 250, 165] }]
-      ])
+      ]),
+    voorkennis: [{ naar: 'woordvolgorde.html?tab=uitleg', tekst: 'Woordvolgorde', waarom: 'Daar leer je de gewone volgorde. Die blijft na est-ce que hetzelfde.' }]
   },
   ...geen({ 'vb-zin': 'Zelfde punt als bij de uitleg bovenaan, waar de hulp staat.', 'vb-ou': 'Het vraagwoord vooraan staat bij Zo doe je het.', 'vb-quand': 'Het vraagwoord vooraan staat bij Zo doe je het.' }),
   'zo-doe-je-het': {

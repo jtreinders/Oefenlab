@@ -10,7 +10,8 @@ export default {
         ['Ik over mezelf: I sing. Geen s.', { ...Z(50, 'o:I sing'), a: ['pop', 180, 180, { k: 3, wijst: 0 }] }],
         ['Over één ander: she sings. De s komt erbij.', { ...Z(50, 'o:she*1 sing +s*2'), a: ['pop', 100, 180, { k: 3, wijst: 1 }], b: ['pop', 235, 180, { k: 6 }] }],
         ['Over een groep: they sing. De s gaat weer weg.', { ...Z(50, 'o:they sing'), a: ['pop', 100, 180, { k: 3, wijst: 1 }], b: ['pop', 205, 180, { k: 6 }], c: ['pop', 240, 180, { k: 4 }], d: ['pop', 275, 180, { k: 2 }] }]
-      ])
+      ]),
+    voorkennis: [{ naar: 'voornaamwoorden.html?tab=uitleg', tekst: 'Voornaamwoorden: I, me, my …', waarom: 'Daar leer je he, she en it.' }]
   },
   'vb-watches': {
     snap: P(`Probeer het maar te zeggen: <i>brushs</i>. De sj-klank en de s plakken aan elkaar. Je tong kan het niet.`, `Daarom komt er een ${e('e')} tussen. Die geeft je mond even lucht: ${e('brushes')}. Dat doe je na elke sis-klank, zoals ch, sh, x en s.`)

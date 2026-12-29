@@ -3,6 +3,10 @@ import './hulpbeelden.js';
 const NOEMT = 'noemt en toont één ding; het beeld is genoeg';
 const AFLEZEN = { naar: '../meetinstrumenten/index.html', tekst: 'Meetinstrumenten aflezen', waarom: 'Daar leer je stap voor stap een schaal aflezen.' };
 export const HULP = {
+  vervolg: [
+    { naar: '../warmtelab/index.html', tekst: 'Warmte', waarom: 'Daar zie je wat er met de deeltjes gebeurt als je een stof verwarmt.' },
+    { naar: '../../scheikunde/scheidingslab.html', tekst: 'Scheidingsmethoden', waarom: 'Daar gebruik je verdampen en condenseren om een mengsel te scheiden.' }
+  ],
   'fasen-drie': { geen: 'overzicht; de fasen komen hierna één voor één' },
   'fasen-ijs': { geen: 'het vergrootglas laat het zien' }, 'fasen-water': { geen: 'het vergrootglas laat het zien' },
   'fasen-damp': {

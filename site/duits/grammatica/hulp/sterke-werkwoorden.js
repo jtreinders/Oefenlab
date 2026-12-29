@@ -11,7 +11,8 @@ export default {
         ['du: de e springt om naar een i.', { ...Z(50, 'o:du h +k:i*1 +lf +u:st*2'), p: ['pop', 110, 182, { wijst: 1 }], q: ['pop', 240, 182, { k: 6 }] }],
         ['er: ook een i.', { ...Z(50, 'o:er h +k:i*1 +lf +u:t*2'), p: ['pop', 90, 182], q: ['pop', 270, 182, { k: 6 }], r: ['pop', 130, 182, { k: 4 }] }],
         ['wir: de e is weer terug.', { ...Z(50, 'o:wir h +k:e*3 +lf +u:en*2'), p: ['pop', 145, 182], q: ['pop', 215, 182, { k: 6 }], r: ['pop', 180, 182, { k: 4 }] }]
-      ])
+      ]),
+    voorkennis: [{ naar: 'praesens.html?tab=uitleg', tekst: 'Präsens: regelmatige werkwoorden', waarom: 'Daar leer je eerst de gewone uitgangen.' }]
   },
   'vb-fahrt': {
     snap: P(`De puntjes op de ä zijn geen versiering. Ze zeggen: hier is iets veranderd. ${e('Schlafen')} wordt ${e('er schläft')}.`, `Je hoort het ook. De a klinkt open, de ä klinkt als de e in <i>pet</i> of de ee in <i>beer</i>.`)

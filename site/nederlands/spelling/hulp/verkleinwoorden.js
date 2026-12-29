@@ -3,7 +3,7 @@
 import { anim, Z, P, geen } from '../../../gedeeld/taalbeeld.js';
 
 export default {
-  'vb-zonnetje': {
+  'vb-zonnetje': { voorkennis: [{ naar: 'meervouden.html?tab=uitleg', tekst: 'Meervouden', waarom: 'Daar oefen je eerst met dubbele letters en open lettergrepen.' }],
     snap: P('Zie de n als een muurtje achter de o. <i>Zon</i>: de o is kort. Bij <i>pannetje, sterretje, balletje</i> gaat het net zo. Er staan steeds <b>twee</b> medeklinkers, anders wordt de klank ervoor lang.', '<i>Baletje</i> met één l zou klinken als <i>baaletje</i>. Dat bedoel je niet.')
       + anim('nl-vk-bal', 'Bal wordt balletje, met twee keer een l.', [
         ['Een bal. De a is kort.', { ...Z(45, 'ba*3 +l*2'), a: ['bal', 180, 182, { z: 2 }] }],
@@ -20,5 +20,5 @@ export default {
       ])
   },
   ...geen({ wat: 'De regels staan kort in de tabel; de lastige hebben hulp bij het voorbeeld.', 'vb-stoeltje': 'Je hoort gewoon -tje; dat staat er al.', 'vb-kettinkje': 'Een vaste regel voor woorden op -ng; dat staat er al.', 'vb-blaadje': 'Een klein groepje woorden om te onthouden; dat staat er al.', 'zo-doe-je-het': 'De stappen horen bij de voorbeelden; daar staat de hulp.' }),
-  vervolg: [{ naar: 'meervouden.html?tab=uitleg', tekst: 'Meervouden', waarom: 'Daar oefen je ook met dubbele letters.' }]
+  vervolg: [{ naar: 'woordvorming.html?tab=uitleg', tekst: 'Woordvorming', waarom: 'Daar maak je nieuwe woorden met een stukje ervoor of erachter.' }]
 }

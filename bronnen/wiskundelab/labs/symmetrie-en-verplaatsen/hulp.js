@@ -158,7 +158,7 @@ const HULP={
     meer:`<p>Een <b>regelmatige veelhoek</b> heeft evenveel symmetrieassen als hoeken: een zeshoek heeft er 6. Een <b>cirkel</b> kun je langs elke lijn door het middelpunt vouwen. Een cirkel heeft dus oneindig veel symmetrieassen.</p>`},
   'verschuiven':{
     snap:`<p>Moet je alle punten apart uitzoeken? Nee. Bij schuiven gaat de hele figuur mee, zonder te draaien. Elk punt maakt dus <b>dezelfde stappen</b>.</p><div data-uh-anim="sv-schuif"></div><p>Weet je waar A′ ligt, dan weet je de stappen voor B en C ook.</p>`},
-  'draaien':{
+  'draaien':{ voorkennis: [{ naar: 'geodriehoek.html', tekst: 'Geodriehoek', waarom: 'Daar oefen je hoeken meten.' }],
     snap:`<p>Draai niet het punt, maar de <b>weg</b> van M naar het punt. Die weg is opzij en omhoog. Bij een kwartslag draaien allebei de stukken mee.</p><div data-uh-anim="sv-kwart"></div><p>De stukken blijven even lang. Alleen hun richting verandert.</p>`},
   'draaisymmetrie':{
     snap:`<p>Waarom deel je 360° door het <b>aantal keer</b> dat de figuur past? Kijk naar een ventilator met drie bladen.</p><div data-uh-anim="sv-ventilator"></div><p>De drie draaien zijn even groot. Samen maken ze één hele draai.</p>`},

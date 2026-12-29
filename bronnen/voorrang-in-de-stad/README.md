@@ -1,4 +1,4 @@
-# Voorrang in de stad: kaarten bouwen
+# Voorrang in de stad: kaarten bouwen en spel testen
 
 Dit zijn de scripts waarmee de kaarten van het verkeersspel zijn gemaakt (Verkeersles en Varen op jtreinders.nl).
 Ze halen open gegevens op en maken er wegen, kruisingen, hoogtes, gebouwen en bomen van.
@@ -6,8 +6,9 @@ Ze halen open gegevens op en maken er wegen, kruisingen, hoogtes, gebouwen en bo
 **Alleen scripts, geen kaartgegevens.** De kaarten zijn honderden MB groot en gaan niet via GitHub. JT zet ze zelf op de server,
 in `httpdocs/voorrang-in-de-stad/`. Zet dus nooit een werkmap, `.bin`, `.tif` of zip uit deze stappen in de repository.
 
-De code van het spel zelf staat ook niet in deze repository. Die is wel te lezen op de site:
-`https://jtreinders.nl/voorrang-in-de-stad/` met `app.js`, `verkeer.js`, `beeld.js` en `uitpak.js`.
+De code van het spel staat in `site/voorrang-in-de-stad/`; zie [runtime/README.md](runtime/README.md). Die gaat bij een merge vanzelf online.
+De serverkant van de live bussen en trams (`live.php`) en de lijnenlijst (`lijnen.json`) staan ter inzage in `server/`.
+Die twee worden **niet** automatisch gepubliceerd: JT zet ze met de hand op de server. De uitzondering voor PHP geldt alleen voor deze live-stand.
 
 ## Snel beginnen: een klein gebied
 
@@ -45,6 +46,32 @@ zet ze zelf als GeoJSON in `osm/g_Verkeerslichten.json` (uitleg in `lagen.py`).
 | `hoogte.py`, `z.py` | Terrein op 1 m en de hoogte van elke weg, met bruggen en tunnels |
 | `blok3.py` | Tekent elk blok: vlakken, gebouwen, bomen, foto |
 | `pak.py`, `bundel.py` | Maakt de blokken klein en zet er vier in een bestand van 1 x 1 km |
+
+## Het spel testen met de echte kaart
+
+`proefritten/` bevat automatische ritten. Een piloot rijdt netjes een route; elke fout of botsing wijst dus meestal op een fout in het spel of de kaart.
+Zet eerst een spelmap klaar **buiten** de repository, met de code uit `site/` en de kaartgegevens van de site:
+
+```sh
+mkdir -p /tmp/spel && cp -r site/voorrang-in-de-stad /tmp/spel/ && cd /tmp/spel/voorrang-in-de-stad
+for f in net water wegdek gebouwen; do curl -fsSO https://jtreinders.nl/voorrang-in-de-stad/$f.bin; sleep 2; done
+cd /tmp/spel && python3 -m http.server 8000 &
+export SPELMAP=/tmp/spel/voorrang-in-de-stad SPEL=http://localhost:8000/voorrang-in-de-stad/
+```
+
+| Opdracht (in `proefritten/`) | Wat het test |
+|---|---|
+| `node verkeer.mjs g auto 1 4` | Ritten zonder beeld, in seconden klaar; `g`, `u` of `a` voor de stad |
+| `node rijles.mjs g 1` | De rijlessen met instructeur |
+| `node zeilles.mjs g` | De zeillessen |
+| `node examen.mjs 1 3` | Het verkeersexamen op de fiets |
+| `node rijd.cjs groningen 0 11 fiets,auto,sloep` | Een route in het echte spel, met Playwright |
+| `node ingangen.cjs` | De drie ingangen, toetsen, een fout maken en opnieuw proberen |
+| `node snelheid.cjs` | Laadtijd en rekentijd per beeld |
+
+De eerste vier hebben alleen de `.bin`-bestanden nodig. De andere drie halen ook `kaart/`-bestanden op: download die uit dezelfde map op de site,
+alleen voor het stuk waar je rijdt. Haal bestanden rustig op, want bij veel verzoeken geeft de server een wachtpagina in plaats van het bestand.
+Voor Utrecht en Amsterdam zet je de bestanden in de mappen `utrecht/` en `amsterdam/`.
 
 ## De steden
 

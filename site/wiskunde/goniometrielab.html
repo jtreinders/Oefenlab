@@ -630,9 +630,11 @@ const HULP={
     snap:`<p>Een hoek kun je in <b>twee maten</b> meten: in graden en in radialen. Het is als kilometers en mijlen. Het getal 30 betekent dan iets heel anders.</p><div data-uh-anim="go-rad"></div><p>Controleer het aan het begin van elke toets met tan 45. Er moet 1 uitkomen.</p>`},
   'fout-verhouding':{geen:'fout en goed staan naast elkaar; het kiezen staat bij Zo kies je'},
   'fout-inverse':{geen:'fout en goed staan naast elkaar; de knop voor de weg terug staat bij Inverse'},
-  vervolg:[
-    {naar:'verbandenlab.html',tekst:'Periodieke functies en machten',waarom:'Daar zie je golven. De sinus is de bekendste golf.'},
-    {naar:'../natuurkunde/krachten/krachten-samenstellen.html',tekst:'Krachten samenstellen',waarom:'Daar gebruik je dezelfde driehoeken voor krachten.'}]
+  vervolg: [
+    { naar: '../natuurkunde/krachten/krachten-samenstellen.html', tekst: 'Krachten samenstellen', waarom: 'Daar gebruik je driehoeken om krachten te ontbinden.' },
+    { naar: 'sinusregel-cosinusregel.html', tekst: 'Sinusregel en cosinusregel', waarom: 'Voor havo en vwo: daar reken je ook in driehoeken zonder rechte hoek.' },
+    { naar: 'goniometrische-functies.html', tekst: 'Goniometrische functies', waarom: 'Voor havo en vwo: daar maak je van de sinus een grafiek.' }
+  ]
 };
 /* Goniometrielab: hellingen, tangens, sinus en cosinus in rechthoekige driehoeken. */
 const RAD=Math.PI/180,sin=g=>Math.sin(g*RAD),cos=g=>Math.cos(g*RAD),tan=g=>Math.tan(g*RAD);

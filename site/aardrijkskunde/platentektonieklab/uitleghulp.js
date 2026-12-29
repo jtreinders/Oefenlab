@@ -14,7 +14,7 @@ export const HULP = {
 <p>Let op: een plaat is <b>niet</b> hetzelfde als een werelddeel. Kijk op de kaart naar de Zuid-Amerikaanse plaat. Daar hoort het land bij, maar ook een groot stuk van de bodem van de Atlantische Oceaan.</p>
 <p>De grenzen van de platen lopen dus vaak midden door een oceaan, en niet langs de kust.</p>`
   },
-  'basis-2': {
+  'basis-2': { voorkennis: [{ naar: '../continenten-op-drift/index.html', tekst: 'Continenten op drift', waarom: 'Daar zie je hoe de aarde van binnen is opgebouwd en waarom platen bewegen.' }],
     snap: `<p>De mantel is <b>vast</b> gesteente dat toch stroomt. Dat lijkt niet te kunnen. Denk aan een gletsjer: ijs is hard, maar een gletsjer schuift in de loop van jaren langzaam het dal in.</p>
 <p>Gesteente in de mantel is heet en staat onder hoge druk. Over miljoenen jaren vervormt het, net als dat ijs.</p>
 <p>Een paar centimeter per jaar lijkt niets. Reken het eens door:</p>
@@ -75,7 +75,7 @@ export const HULP = {
   },
 
   /* ---------- Andes ---------- */
-  'andes-1': {
+  'andes-1': { voorkennis: [{ naar: '../../natuurkunde/dichtheid/index.html', tekst: 'Dichtheid', waarom: 'Daar zie je wat dichtheid is.' }],
     snap: `<p>'Dichter' betekent: zwaarder bij hetzelfde volume. Een blok oceaankorst weegt meer dan een even groot blok continentkorst.</p>
 <table><thead><tr><th>korst</th><th>gesteente</th><th>dichtheid</th></tr></thead><tbody>
 <tr><td>oceanisch</td><td>vooral basalt</td><td>ongeveer 3,0 g/cm³</td></tr>
@@ -266,6 +266,7 @@ export const HULP = {
   },
 
   vervolg: [
+    { naar: '../vulkanen/index.html', tekst: 'Vulkanen', waarom: 'Daar zie je hoe magma ontstaat en waarom de ene vulkaan rustig is en de andere niet.' },
     { naar: '../van-berg-tot-zandkorrel/index.html', tekst: 'Van berg tot zandkorrel', waarom: 'Daar zie je wat er met een gebergte gebeurt nadat het is ontstaan: verwering, erosie en afzetting.' }
   ]
 };

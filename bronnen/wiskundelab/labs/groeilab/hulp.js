@@ -85,7 +85,8 @@ const HULP={
   'fout-groeifactor':{geen:'fout en goed staan naast elkaar; de blokjes van 100% staan bij Procent erbij'},
   'fout-optellen':{geen:'fout en goed staan naast elkaar; waarom het keer is, staat bij Elk jaar keer g'},
   'fout-maand':{geen:'fout en goed staan naast elkaar; de controle met getallen staat bij Kleiner'},
-  vervolg:[
-    {naar:'verbandenlab.html',tekst:'Verbanden',waarom:'Daar vergelijk je exponentiële groei met andere soorten verbanden.'},
-    {naar:'lijnenlab.html',tekst:'Lijnen en stelsels',waarom:'Daar werk je verder met lineaire groei: een rechte lijn met een vaste toename.'}]
+  vervolg: [
+    { naar: 'logaritmen.html', tekst: 'Logaritmen en het getal e', waarom: 'Voor havo en vwo: daar bereken je wanneer een hoeveelheid is verdubbeld.' },
+    { naar: 'rente-en-beleggen.html', tekst: 'Rente en beleggen', waarom: 'Voor havo en vwo: daar gebruik je groeifactoren bij sparen en lenen.' }
+  ]
 };

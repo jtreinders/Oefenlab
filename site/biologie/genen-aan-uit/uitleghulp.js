@@ -232,8 +232,7 @@ export const HULP = {
 <tr><td>snelheid</td><td>seconden</td><td>uren</td></tr>
 <tr><td>duur van het effect</td><td>kort</td><td>lang</td></tr>
 <tr><td>voorbeeld</td><td>schrikreactie</td><td>meer mitochondriën na weken trainen</td></tr></tbody></table></div>
-<p>Cellen gebruiken beide. Voor een snelle reactie het eerste, voor een blijvende aanpassing het tweede.</p>`,
-    voorkennis: [{ naar: '../hormonen/index.html', tekst: 'Hormonen en regelkringen', waarom: 'Daar zie je hoe een hormoon bij een doelwitcel aankomt en wat een receptor doet.' }]
+<p>Cellen gebruiken beide. Voor een snelle reactie het eerste, voor een blijvende aanpassing het tweede.</p>`
   },
   'k-reporter': {
     snap: `<p>Een schakelaar zie je niet werken. Een lichtgevend eiwit wel. Daarom koppelen onderzoekers die twee aan elkaar.</p>

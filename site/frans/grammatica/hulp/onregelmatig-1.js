@@ -10,7 +10,8 @@ export default {
         ['Het hele werkwoord: pouvoir.', Z(35, 'h:pouvoir*2')],
         ['Nous en vous houden hetzelfde begin: pouv-.', { ...Z(35, 'h:pouvoir*2'), ...Z(80, 'a:pouv*2 +ons^nous b:pouv*2 +ez^vous') }],
         ['De andere vier hebben peu-.', { ...Z(35, 'h:pouvoir*2'), ...Z(80, 'a:pouv*2 +ons^nous b:pouv*2 +ez^vous'), ...Z(140, 'c:peux*3^je,_tu d:peut*3^il e:peuvent*3^ils') }]
-      ])
+      ]),
+    voorkennis: [{ naar: 'werkwoorden-ir-re.html?tab=uitleg', tekst: 'Werkwoorden op -ir en -re', waarom: 'Daar leer je eerst de regelmatige werkwoorden.' }]
   },
   ...geen({ 'vb-peuvent': 'Zelfde punt als bij de uitleg bovenaan, waar de hulp staat.', 'vb-devons': 'Zelfde punt als bij de uitleg bovenaan, waar de hulp staat.', 'vb-prennent': 'Een spelling om te onthouden; dat staat er al.' }),
   'zo-doe-je-het': {

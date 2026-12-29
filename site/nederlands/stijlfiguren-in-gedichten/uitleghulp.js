@@ -33,10 +33,10 @@ maak('sg-trap', {naam: 'Blokken op een rij worden een trap die steeds hoger word
 
 export const HULP = {
   'sg-beeldspraak': {geen: 'Overzicht; elke soort krijgt hierna een eigen stap.'},
-  'sg-vergelijking': {snap: tekst('sg-stal', 'Let niet te veel op het woordje <i>als</i>. Tel liever: staan er <strong>twee dingen</strong> die op elkaar lijken? Het echte ding én het beeld?', 'Dan is het een vergelijking. Dat kan ook met <i>is</i>, <i>was</i> of <i>lijkt wel</i>.')},
+  'sg-vergelijking': { voorkennis: [{ naar: '../spelling/beeldspraak.html?tab=uitleg', tekst: 'Beeldspraak', waarom: 'Daar leer je beeldspraak herkennen in gewone zinnen.' }],snap: tekst('sg-stal', 'Let niet te veel op het woordje <i>als</i>. Tel liever: staan er <strong>twee dingen</strong> die op elkaar lijken? Het echte ding én het beeld?', 'Dan is het een vergelijking. Dat kan ook met <i>is</i>, <i>was</i> of <i>lijkt wel</i>.')},
   'sg-metafoor': {snap: tekst('sg-weg', 'Bij een metafoor laat de dichter het echte ding weg. Jij moet het <strong>zelf raden</strong>.', 'Zeg de zin eens met <i>is als</i> ertussen. Moet je het eerste stuk zelf bedenken, dan was het een metafoor. Stond het er al, dan was het een vergelijking.')},
   'sg-personificatie': {snap: tekst('sg-wind', 'Zoek het <strong>werkwoord</strong> in de regel. Kan alleen een mens dat doen, zoals kloppen, vragen of zingen?', 'Kijk dan wie het doet. Is dat de wind, een boom of de nacht? Dan heeft de dichter er een persoon van gemaakt.')},
   'sg-stijlfiguren': {snap: tekst('sg-trap', 'Een opsomming en een climax zijn allebei een rij. Doe de <strong>wissel-test</strong>: zet de woorden in een andere volgorde.', 'Maakt het niets uit? Dan is het een gewone opsomming. Wordt het zwakker, omdat de rij niet meer oploopt? Dan was het een climax.')},
   'sg-oud': {geen: 'Uitleg bij een knop; proberen is duidelijker dan extra tekst.'},
-  vervolg: [{naar: '../rijm-en-vorm/index.html', tekst: 'Rijm en vorm in gedichten', waarom: 'Je kent nu de beelden. Daar kijk je naar rijm, strofen en ritme.'}, {naar: '../verhalen-lezen/index.html', tekst: 'Verhalen lezen', waarom: 'Daar zie je hoe schrijvers sfeer en spanning maken.'}]
+  vervolg: [{ naar: '../rijm-en-vorm/index.html', tekst: 'Rijm en vorm in gedichten', waarom: 'Je kent nu de beelden. Daar kijk je naar rijm, strofen en ritme.' }]
 };

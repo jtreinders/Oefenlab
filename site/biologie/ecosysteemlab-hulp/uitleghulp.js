@@ -23,8 +23,8 @@ window.HULP_ECOSYSTEMEN = {
   'weide-sloot': { geen: 'beschrijft dit leefgebied; de begrippen staan bij de stappen hierboven' },
   'model': { geen: 'achtergrond bij het rekenmodel' },
   vervolg: [
-    { naar: 'fotosynthese/fotosyntheselab.html', tekst: 'Fotosynthese', waarom: 'Bekijk hoe de eerste schakel van de keten zijn eigen voedsel maakt.' },
     { naar: 'simmier/index.html', tekst: 'Simmier', waarom: 'Bestuur zelf een mierenkolonie die voedsel zoekt.' },
-    { naar: 'kringlopen/index.html', tekst: 'Kringlopen en omslagpunten', waarom: 'Voor havo en vwo: rekenen aan koolstof en stikstof.' }
+    { naar: '../scheikunde/broeikaseffect/index.html', tekst: 'Broeikaseffect', waarom: 'Daar zie je wat er gebeurt als er te veel CO₂ in de lucht komt.' },
+    { naar: 'kringlopen/index.html', tekst: 'Kringlopen en omslagpunten', waarom: 'Voor havo en vwo: daar reken je aan koolstof en stikstof.' }
   ]
 };

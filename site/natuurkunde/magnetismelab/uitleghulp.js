@@ -79,7 +79,8 @@ export const HULP = {
     voorkennis: [{ naar: '../energielab/index.html?tab=uitleg&stap=3', tekst: 'Energie en vermogen', waarom: 'Daar leer je wat vermogen is.' }]
   },
   vervolg: [
-    { naar: '../../techniek/elektromotorlab/?route=nask', tekst: 'Elektromotoren', waarom: 'Zie hoe een spoel in een magneetveld gaat draaien.' },
-    { naar: '../elektriciteitsnetlab/index.html', tekst: 'Stroomnet en transformator', waarom: 'Volg de stroom van de centrale naar je huis.' }
+    { naar: '../../techniek/elektromotorlab/index.html', tekst: 'Elektromotoren', waarom: 'Daar zie je hoe magneten en stroom een motor laten draaien.' },
+    { naar: '../elektriciteitsnetlab/index.html', tekst: 'Stroomnet en transformator', waarom: 'Daar volg je de stroom van de centrale, via transformatoren, naar huis.' },
+    { naar: '../magnetische-velden/index.html', tekst: 'Magnetische velden', waarom: 'Voor havo en vwo: daar reken je met de lorentzkracht en met inductie.' }
   ]
 };

@@ -213,7 +213,8 @@ const HULP={
   'fout-e':{geen:'fout en goed staan naast elkaar; de hulp staat bij sin, cos, eˣ en ln'},
   'fout-top':{
     snap:`<p>Een vlak stuk in de weg is niet altijd een top. Denk aan een <b>fietser</b> op een lange klim. Pas als je na het vlakke stuk naar beneden gaat, was het een top.</p><div data-uh-anim="di-vlakstuk"></div>`},
-  vervolg:[
-    {naar:'../natuurkunde/raaklijn-en-oppervlakte/index.html',tekst:'Raaklijn en oppervlakte',waarom:'Daar gebruik je de raaklijn om snelheid en versnelling te bepalen.'},
-    {naar:'../natuurkunde/natuurwetten-modellen/index.html',tekst:'Natuurwetten en modellen',waarom:'Daar gebruik je afgeleiden bij natuurkundige modellen.'}]
+  vervolg: [
+    { naar: '../natuurkunde/raaklijn-en-oppervlakte/index.html', tekst: 'Raaklijn en oppervlakte', waarom: 'Daar gebruik je de helling om een snelheid te bepalen.' },
+    { naar: 'integreren.html', tekst: 'Integreren', waarom: 'Voor vwo: daar reken je terug: van de afgeleide naar de functie.' }
+  ]
 };

@@ -42,6 +42,13 @@ test('oefendata woorden raden en tekstdoel zijn bruikbaar', () => {
   for (const d of lj.tekstdoel) assert.ok(['informeren', 'instrueren', 'overtuigen', 'amuseren', 'activeren'].includes(d.antwoord), d.id);
 });
 
+test('onderwerp en woordbetekenis zijn niet te raden', () => {
+  const langst = LEES.filter(a => a.onderwerp[0].length > Math.max(a.onderwerp[1].length, a.onderwerp[2].length)).length;
+  assert.ok(langst <= LEES.length * 0.4, `goede onderwerp ${langst} van ${LEES.length} keer het langst`);
+  // Bij een synoniem mag het antwoord niet letterlijk in de tekst staan.
+  for (const w of lj.woordraden.filter(x => x.strategie === 'synoniem')) assert.ok(!w.tekst.includes(w.betekenis), w.id);
+});
+
 test('hoofdgedachte is niet te raden aan de lengte', () => {
   // Het goede antwoord mag niet steeds het langste zijn; de opties zijn ongeveer even lang.
   const langst = LEES.filter(a => a.hoofd[0].length > Math.max(a.hoofd[1].length, a.hoofd[2].length)).length;

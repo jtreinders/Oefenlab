@@ -3,7 +3,9 @@
 import fnmatch
 import importlib.util
 import os
+import shlex
 import subprocess
+import sys
 import tempfile
 from pathlib import Path
 import unittest
@@ -55,6 +57,108 @@ class Configuratie(unittest.TestCase):
         for naam in graph:
             bezoek(naam, [])
 
+    def test_kaartpublicatiecli_parseert_de_werkelijke_workflowaanroepen(self):
+        # Voer de argparse-definities zelf uit met de argumenten uit de YAML.
+        # Stop meteen na parse_args: geen netwerk/SFTP of publicatiecode.
+        # --help alleen volstaat niet, want argparse kan daarmee foute keuzes overslaan.
+        parser_proef = """
+import argparse, runpy, sys
+from pathlib import Path
+pad, *argumenten = sys.argv[1:]
+sys.path.insert(0, str(Path(pad).parent))
+sys.argv = [pad, *argumenten]
+origineel = argparse.ArgumentParser.parse_args
+def alleen_parse(self, *a, **k):
+    origineel(self, *a, **k)
+    raise SystemExit(0)
+argparse.ArgumentParser.parse_args = alleen_parse
+runpy.run_path(pad, run_name='__main__')
+raise SystemExit('CLI-parser niet aangeroepen')
+"""
+        waarden = {
+            '$KAART': 'zuidhorn', '$MANIFEST_SHA': '1' * 64,
+            '$PATCH_SHA': '2' * 64, '$RUNTIME_SHA': '3' * 64,
+            '$COMMIT': '4' * 40, '$BRONCOMMIT': '4' * 40,
+            '$RUNNER_TEMP/kaartpakket': '/tmp/kaartpakket',
+            '$RUNNER_TEMP/stadspatch': '/tmp/stadspatch',
+        }
+        for workflow, mapnaam, script, leesactie, schrijfacties in (
+                ('kaart-publicatie.yml', 'publicatie', 'publiceer.py', 'controleer', ('publiceren',)),
+                ('kaart-stadspatch.yml', 'stadspatch', 'publiceer_stad.py', 'controleren', ('publiceren', 'herstellen'))):
+            pad = ROOT / 'bronnen/voorrang-in-de-stad' / mapnaam / script
+            for jobnaam, verwacht in (
+                    ('controleren', [leesactie]), ('publiceren', [leesactie, '$ACTIE' if len(schrijfacties) > 1 else schrijfacties[0]])):
+                regels = [shlex.split(regel) for stap in WORKFLOWS[workflow]['jobs'][jobnaam]['steps']
+                          for regel in stap.get('run', '').splitlines()
+                          if regel.strip().startswith(f'python "$SCRIPT/{script}" ')]
+                self.assertEqual(len(regels), len(verwacht), (workflow, jobnaam))
+                for regel, werkwoord in zip(regels, verwacht):
+                    for actie in schrijfacties if regel[2] == '$ACTIE' else (regel[2],):
+                        args = [actie if token == '$ACTIE' else waarden.get(token, token) for token in regel[2:]]
+                        self.assertFalse(any('$' in token for token in args), args)
+                        resultaat = subprocess.run([sys.executable, '-c', parser_proef, str(pad), *args],
+                                                   capture_output=True, text=True, timeout=10)
+                        self.assertEqual(resultaat.returncode, 0, (workflow, jobnaam, args, resultaat.stderr))
+                    # De leescontrole mag niet per ongeluk een schrijvende actie worden.
+                    self.assertEqual(regel[2], werkwoord, (workflow, jobnaam, regel))
+
+    def test_gewone_sitepush_slaat_alleen_zuivere_kaartmetadata_over(self):
+        gewone = WORKFLOWS['publiceer-automatisch.yml']
+        push = gewone['on']['push']
+        self.assertEqual(push['branches'], ['main'])
+        self.assertEqual(set(push), {'branches','paths-ignore'})
+        verwacht = {
+            'bronnen/voorrang-in-de-stad/publicatie/verzoek.json',
+            'bronnen/voorrang-in-de-stad/stadspatch/verzoek.json',
+            'bronnen/voorrang-in-de-stad/publicatie/bouwbatch.json',
+            'bronnen/voorrang-in-de-stad/scenerypatch/verzoek.json',
+        }
+        self.assertEqual(set(push['paths-ignore']), verwacht)
+        self.assertEqual(set(gewone['on']), {'push','schedule','workflow_dispatch'})
+        self.assertEqual(gewone['on']['schedule'], [{'cron':'0 21 * * *'},{'cron':'0 22 * * *'}])
+        # GitHub paths-ignore slaat alleen over wanneer *alle* gewijzigde paden
+        # worden genegeerd; exact geen globpatronen in deze allowlist.
+        def gewone_push(paden):
+            return any(not any(fnmatch.fnmatchcase(p, patroon) for patroon in push['paths-ignore']) for p in paden)
+        for metapad in verwacht:
+            self.assertFalse(gewone_push([metapad]), metapad)
+            for ander in ('site/index.html','.github/workflows/kaart-publicatie.yml',
+                           'bronnen/voorrang-in-de-stad/publicatie/verzoek.py','README.md',metapad+'.bak'):
+                self.assertTrue(gewone_push([metapad,ander]), (metapad,ander))
+        self.assertFalse(gewone_push(list(verwacht)))  # kaartgates weigeren gemengde metadata
+        self.assertTrue(gewone_push(['site/index.html']))
+        self.assertTrue(gewone_push(['bronnen/voorrang-in-de-stad/test.py']))
+        self.assertNotIn('paths', push)
+
+    def test_scenery_scoped_workflow_en_guardregressies(self):
+        map_ = ROOT / 'bronnen/voorrang-in-de-stad/scenerypatch'
+        for naam in ('test_workflow.py','test_scenery.py'):
+            resultaat = subprocess.run([sys.executable,str(map_/naam)], capture_output=True,text=True,timeout=120)
+            self.assertEqual(resultaat.returncode,0,(naam,resultaat.stdout,resultaat.stderr))
+
+    def test_kaartbouwmatrix_is_readonly_en_begrensd(self):
+        kaart = WORKFLOWS['kaart-publicatie.yml']
+        verzoek = kaart['jobs']['verzoek']
+        bouw = kaart['jobs']['bouwen']
+        self.assertEqual(verzoek['outputs']['kaarten'], '${{ steps.valideer.outputs.kaarten }}')
+        self.assertEqual(bouw['strategy'], {'fail-fast':'false','max-parallel':'2',
+                                           'matrix':{'kaart':'${{ fromJSON(needs.verzoek.outputs.kaarten) }}'}})
+        self.assertEqual(bouw['env']['KAART'], '${{ matrix.kaart }}')
+        self.assertIn("needs.verzoek.outputs.actie == 'bouwen'", bouw['if'])
+        self.assertIn("needs.verzoek.result == 'success'", bouw['if'])
+        self.assertNotIn('concurrency', bouw)
+        self.assertNotIn('secrets.', str(bouw))
+        self.assertNotIn('PUBLICATIE_MODUS', str(bouw))
+        self.assertNotIn('SSH_PRIVATE_KEY', str(bouw))
+        artifact = next(s for s in bouw['steps'] if s.get('uses','').startswith('actions/upload-artifact@'))
+        self.assertEqual(artifact['with']['name'], 'kaart-${{ matrix.kaart }}-${{ github.run_id }}')
+        # Publicatie blijft een enkele expliciet gekozen slug, niet de bouwlijst.
+        pub = kaart['jobs']['publiceren']
+        self.assertNotIn('strategy',pub)
+        self.assertEqual(pub['env']['KAART'], '${{ needs.verzoek.outputs.kaart }}')
+        self.assertIn("needs.verzoek.outputs.actie == 'publiceren'", pub['if'])
+        self.assertIn("needs.verzoek.outputs.bevestig == 'PUBLICEREN_KAART'", pub['if'])
+
     def test_een_publicatiejob_en_gedeelde_groep(self):
         writers = []
         for naam, workflow in WORKFLOWS.items():
@@ -67,12 +171,13 @@ class Configuratie(unittest.TestCase):
         # De reguliere site-writer en hervatting blijven exact dezelfde.
         self.assertEqual(sorted(writers), [
             ('kaart-publicatie.yml', 'publiceren'),
+            ('kaart-scenery.yml', 'publiceren'),
             ('kaart-stadspatch.yml', 'publiceren'),
             ('publiceer-automatisch.yml', 'publiceren'),
             ('publiceer-automatisch.yml', 'publiceren_opnieuw')])
         kaart = WORKFLOWS['kaart-publicatie.yml']
         self.assertEqual(set(kaart['on']), {'workflow_dispatch','push'})
-        self.assertEqual(kaart['on']['push'], {'branches':['main'],'paths':['bronnen/voorrang-in-de-stad/publicatie/verzoek.json']})
+        self.assertEqual(kaart['on']['push'], {'branches':['main'],'paths':['bronnen/voorrang-in-de-stad/publicatie/verzoek.json','bronnen/voorrang-in-de-stad/publicatie/bouwbatch.json']})
         self.assertIn('verzoek.py',str(kaart['jobs']['verzoek']))
         self.assertNotIn('secrets.',str(kaart['jobs']['verzoek']))
         self.assertEqual(kaart['jobs']['publiceren']['needs'],'verzoek')
@@ -116,6 +221,14 @@ class Configuratie(unittest.TestCase):
         self.assertLess(verificatie,key)
         self.assertLess(key,upload)
         self.assertEqual(stappen_stad[-1]['if'],'always()')
+        scenery = WORKFLOWS['kaart-scenery.yml']
+        self.assertEqual(set(scenery['on']), {'workflow_dispatch','push'})
+        self.assertEqual(scenery['on']['push'], {'branches':['main'],'paths':['bronnen/voorrang-in-de-stad/scenerypatch/verzoek.json']})
+        self.assertEqual(scenery['permissions'], {'contents':'read','actions':'read'})
+        for jobnaam in ('bouwen','controleren','publiceren'):
+            self.assertEqual(scenery['jobs'][jobnaam]['concurrency'], WORKFLOWS['publiceer-automatisch.yml']['concurrency'])
+        for jobnaam in ('verzoek','bouwen','controleren'):
+            self.assertNotIn('secrets.',str(scenery['jobs'][jobnaam]))
         opnieuw = WORKFLOWS['publiceer-automatisch.yml']['jobs']['publiceren_opnieuw']
         self.assertEqual(opnieuw['needs'], ['publiceren'])
         self.assertIn("needs.publiceren.result == 'success'", opnieuw['if'])

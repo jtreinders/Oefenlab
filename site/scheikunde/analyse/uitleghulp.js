@@ -229,8 +229,6 @@ export const HULP = {
   },
 
   vervolg: [
-    { naar: '../titreerlab.html', tekst: 'Titreren', waarom: 'Daar voer je een titratie zelf uit, met buret en indicator.' },
-    { naar: '../../hoger-onderwijs/spectroscopie/', tekst: 'Spectroscopie', waarom: 'Daar ga je verder met IR- en massaspectra en komt NMR erbij (niveau hoger onderwijs).' },
-    { naar: '../naamgeving/', tekst: 'Organische naamgeving', waarom: 'Daar oefen je met de namen en groepen van de stoffen die je in de spectra tegenkomt.' }
+    { naar: '../../hoger-onderwijs/spectroscopie/index.html', tekst: 'Spectroscopie', waarom: 'Daar lees je spectra stap voor stap. Dit gaat verder dan de vwo-stof.' }
   ]
 };

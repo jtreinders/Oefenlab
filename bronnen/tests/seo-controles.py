@@ -91,6 +91,7 @@ with tempfile.TemporaryDirectory(prefix='oefenlab-seo-') as temp:
     shutil.copyfile(ROOT/'tools/over_onderdeel.py', repo/'tools/over_onderdeel.py')
     (repo/'bronnen').mkdir(exist_ok=True)
     shutil.copyfile(ROOT/'bronnen/beeldbeschrijvingen.json', repo/'bronnen/beeldbeschrijvingen.json')
+    shutil.copytree(ROOT/'bronnen/leerlijnen', repo/'bronnen/leerlijnen', ignore=shutil.ignore_patterns('__pycache__'))
     (repo/'overdracht').mkdir()
     shutil.copyfile(ROOT/'overdracht/logboek.json', repo/'overdracht/logboek.json')
     home = repo/'site/index.html'

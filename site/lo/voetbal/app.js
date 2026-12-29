@@ -90,7 +90,16 @@ const docent = `
   <p><strong>Bronnen.</strong> Alle teksten zijn eigen formulering.</p>
   <ul>${bronnen.map(([t, u]) => `<li><a href="${u}">${t}</a></li>`).join('')}</ul>`;
 
+// De reden bij een foute speler in een buitenspelvraag, uit hetzelfde model als het goede antwoord.
+function reden(q, actors, id) {
+  if (!q.passer) return null;
+  if (id === q.passer) return `${naam(id)} speelt de bal. De passer zelf kan niet buitenspel staan.`;
+  const r = buitenspel(actors, id[0], q.passer).spelers[id]?.reden;
+  return r ? `${naam(id)} ${redenTekst[r]}.` : null;
+}
+
 startSportApp({
+  reden,
   sportId: 'voetbal', naam: 'Voetbal', store: 'lovoetbal_', hulp: HULP, modules, kaarten, vragen, rondes, extraVoor, plekken, plekNaam, tekenGebied, tools, docent,
   stap: 2, rustbord: {opstelling: '4-4-2', B: '4-3-3'},
   pijlLegenda: 'Doorgetrokken pijl = looproute, stippelpijl = pass, rode pijl = druk zetten.',

@@ -52,6 +52,6 @@ export const HULP = {
   },
   'drijven-krachten': { geen: 'de stappen hiervoor leggen beide krachten al uit; het beeld toont ze' },
   vervolg: [
-    { naar: '../druk.html', tekst: 'Druk', waarom: 'Daar reken je verder met kracht en oppervlak.' }
+    { naar: '../../techniek/scheepvaarttechnieklab/index.html', tekst: 'Schepen: drijven en varen', waarom: 'Daar zie je waarom een zwaar schip toch drijft.' }
   ]
 };

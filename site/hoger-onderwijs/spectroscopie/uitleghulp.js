@@ -9,7 +9,7 @@ import { splitsAnimatie } from './splitsing.js';
 splitsAnimatie('buren-splitsen');
 
 export const HULP = {
-  'sp-nmr': {
+  'sp-nmr': { voorkennis: [{ naar: '../../scheikunde/analyse/index.html', tekst: 'Analysetechnieken', waarom: 'Daar vergelijk je eerst verschillende analysetechnieken.' }],
     snap: `<p>Je ziet de kern zelf niet. Je ziet alleen bij welke frequentie hij radiogolven opneemt. Loop het zo na:</p>
 <ol><li>Rond elke H-kern zitten elektronen. Die schermen het magneetveld een beetje af.</li>
 <li>Veel elektronen om de kern: de kern voelt een zwakker veld. Het signaal komt <b>rechts</b>, bij lage ppm.</li>
@@ -123,8 +123,6 @@ export const HULP = {
 <p>Zuurstof tel je niet mee. Een halogeen tel je als een H. Een benzeenring telt voor vier: één ring en drie dubbele bindingen. Kom je op vier of meer en zie je signalen bij 6,5–8 ppm, denk dan aan een aromaat.</p>`
   },
   vervolg: [
-    { naar: '../../scheikunde/analyse/index.html', tekst: 'Analysetechnieken', waarom: 'Massaspectrometrie en chromatografie: twee andere manieren om een stof te herkennen.' },
-    { naar: '../../natuurkunde/spectrumlab/index.html', tekst: 'Spectrum van waterstof', waarom: 'Ook daar neemt een deeltje alleen straling op met precies de goede energie.' },
-    { naar: '../aromatische-substitutie/index.html', tekst: 'Aromatische substitutie', waarom: 'Daar zie je waar de π-elektronen vandaan komen die de ringstroom geven.' }
+    { naar: '../../natuurkunde/medische-beeldvorming/index.html', tekst: 'Medische beeldvorming', waarom: 'Daar gebruikt een MRI-scanner ook een sterk magneetveld en radiogolven.' }
   ]
 };

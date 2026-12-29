@@ -3,7 +3,7 @@
 import { anim, Z, P, geen } from '../../../gedeeld/taalbeeld.js';
 
 export default {
-  'vb-regent': {
+  'vb-regent': { voorkennis: [{ naar: 'hoofdletters-leestekens.html?tab=uitleg', tekst: 'Hoofdletters en leestekens', waarom: 'Daar leer je eerst de punt, het vraagteken en de hoofdletter.' }],
     snap: P('Twee persoonsvormen naast elkaar zijn als twee auto\'s op een kruispunt. Ze horen elk bij een andere zin. De <b>komma</b> is het stoplicht: even wachten, dan de volgende.', '<i>Wie wint<b>,</b> krijgt een beker.</i> Bij <i>wint</i> hoort: wie wint. Bij <i>krijgt</i> hoort: krijgt een beker.')
       + anim('nl-lt-stop', 'Tussen wint en krijgt komt een komma.', [
         ['Wie wint krijgt een beker. Zoek de persoonsvormen.', { ...Z(45, 'wie wint*2 krijgt*3 een_beker'), b: ['beker', 180, 182, { z: 1.4 }] }],
@@ -20,5 +20,5 @@ export default {
       ])
   },
   ...geen({ wat: 'Drie tekens, elk met een eigen voorbeeld; de lastige hebben daar hulp.', 'vb-trein': 'Hier mag het allebei; dat staat er al.', 'vb-landen': 'De dubbele punt kondigt iets aan; dat staat er al.', 'vb-elektriciteit': 'Een woord dat je zelf bedoelt; dat staat er al.', 'zo-doe-je-het': 'De stappen zijn vragen die je één voor één beantwoordt.' }),
-  vervolg: [{ naar: 'samengestelde-zin.html?tab=uitleg', tekst: 'Samengestelde zin', waarom: 'Daar leer je waar de ene zin ophoudt en de andere begint.' }]
+  vervolg: [{ naar: 'zinsopbouw.html?tab=uitleg', tekst: 'Zinsopbouw en zinslengte', waarom: 'Daar kies je zelf tussen korte en lange zinnen.' }]
 }

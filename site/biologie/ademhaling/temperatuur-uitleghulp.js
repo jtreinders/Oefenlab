@@ -29,7 +29,7 @@ window.HULP_TEMPERATUUR = {
     voorkennis: [{ stap: 'tr-zweten', tekst: 'Bij warmte en sporten', waarom: 'Daar zie je waarom verdampen je afkoelt.' }]
   },
   vervolg: [
-    { naar: 'ademhalingslab.html', tekst: 'Ademhaling', waarom: 'Kijk hoe je aan de zuurstof komt waarmee je spieren warmte maken.' },
-    { naar: '../hormonen/index.html', tekst: 'Hormonen en regelkringen', waarom: 'Voor havo en vwo: een regelkring voor de suiker in je bloed.' }
+    { naar: '../trainingslab/index.html', tekst: 'Trainen en conditie', waarom: 'Daar zie je wat er in je lichaam gebeurt als je sport.' },
+    { naar: '../hormonen/index.html', tekst: 'Hormonen en regelkringen', waarom: 'Voor havo en vwo: daar zie je een regelkring voor de suiker in je bloed.' }
   ]
 };

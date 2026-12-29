@@ -370,7 +370,7 @@ window.ONDERDELEN = [
     titel: "Installaties in huis", soort: "Lab",
     schooltype: "vmbo", bouw: "geen", mbo: true, hogeronderwijs: true,
     tekst: "Cv-ketel, warm water, ventilatie, riool en isolatie. Meet, voorspel en zoek storingen.",
-    zoektekst: "Volg water, lucht en warmte door een woning. Verwarming en warm water: cv-ketel, HR-ketel, warmtewisselaar, warmtenet, zonneboiler en airco. Ventilatie, riool en isolatie: balansventilatie met warmteterugwinning (WTW), riolering, sifon, waterslot, gebouwisolatie, U-waarde, koudebrug en condensatie. Meet temperaturen en vermogens, oefen op het model en zoek storingen. Voor vmbo, mbo en hbo.",
+    zoektekst: "Volg water, lucht en warmte door een woning. Verwarming en warm water: cv-ketel, HR-ketel, warmtewisselaar, warmtenet, zonneboiler en airco. Ventilatie, riool en isolatie: balansventilatie met warmteterugwinning (WTW), riolering, sifon, waterslot, gebouwisolatie, U-waarde, koudebrug en condensatie. Meet temperaturen en vermogens, oefen op het model en zoek storingen. Ook warmte terugwinnen met pinch en exergie, rook door een open deur en regenwater met infiltratie en buffer. Voor vmbo, mbo en hbo.",
     plaatje: "img/installatietechnieklab.jpg",
     bestand: "techniek/installatietechnieklab/"
   },
@@ -478,7 +478,7 @@ window.ONDERDELEN = [
     titel: "Procestechniek", soort: "Lab",
     schooltype: "vmbo", bouw: "geen", mbo: true, hogeronderwijs: true,
     tekst: "Bedien reactoren, scheiders en een fabriek. Meet processtromen en onderzoek storingen.",
-    zoektekst: "Dertien interactieve procesproeven voor vmbo, mbo en hbo. Destillatie, raffinage, mengreactor, buisreactor, batchreactor, centrifuge, filtratie, kristallisatie, indampen, drogen, gaswassing, extractie, geïntegreerde procesinstallatie en appelsaplijn. Met massa- en energiebalansen, opbrengst, zuiverheid en rendement.",
+    zoektekst: "Dertien interactieve procesproeven voor vmbo, mbo en hbo. Destillatie, raffinage, mengreactor, buisreactor, batchreactor, centrifuge, filtratie, kristallisatie, indampen, drogen, gaswassing, extractie, geïntegreerde procesinstallatie en appelsaplijn. Met massa- en energiebalansen, opbrengst, zuiverheid en rendement. Ook een drukvat met drukregeling, veiligheidsklep en HAZOP.",
     plaatje: "img/procesindustrielab.jpg",
     bestand: "techniek/procesindustrielab/"
   },
@@ -2118,6 +2118,15 @@ window.ONDERDELEN = [
     tekst: "IJs, water en waterdamp: fasen, faseovergangen, smeltpunt en kookpunt.", zoektekst: "IJs, water en waterdamp: fasen, neerslag, de thermometer, zelf een schaal maken, faseovergangen, koken en smelt- en kookpunt. Met een bekerglas op de brander en een temperatuur-tijddiagram.",
     plaatje: "img/waterlab.jpg",
     bestand: "natuurkunde/waterlab/index.html"
+  },
+  {
+    vak: "natuurkunde", onderwerp: "basis",
+    titel: "Leerlijnen vmbo",
+    schooltype: "vmbo", bouw: "bovenbouw",
+    soort: "Hulpmiddel", kwaliteitsstatus: "ontwikkeling",
+    tekst: "Zie per onderwerp met welk lab je begint en wat daarna komt. Vink af wat je hebt gedaan.", zoektekst: "Leerlijn, leerroute, volgorde en planning voor NaSk 1 op vmbo basis, kader en gl/tl. Acht onderwerpen, met wat bij het centraal examen en het schoolexamen hoort.",
+    plaatje: "img/leerlijnen.jpg",
+    bestand: "natuurkunde/leerlijnen/index.html"
   },
   {
     vak: "natuurkunde", onderwerp: "basis",

@@ -169,8 +169,7 @@ export const HULP = {
   },
 
   vervolg: [
-    { naar: '../reactiesnelheid/index.html', tekst: 'Reactiesnelheid', waarom: 'Daar zie je wat de activeringsenergie en een katalysator met de snelheid doen.' },
-    { naar: '../evenwicht/index.html', tekst: 'Chemisch evenwicht', waarom: 'Daar gebruik je exotherm en endotherm om te voorspellen wat verwarmen doet.' },
-    { naar: '../elektrochemielab/index.html', tekst: 'Elektrochemie', waarom: 'Daar wordt chemische energie elektrische energie, zonder omweg via warmte.' }
+    { naar: '../evenwicht/index.html', tekst: 'Chemisch evenwicht', waarom: 'Daar zie je wat er gebeurt als een reactie twee kanten op gaat.' },
+    { naar: '../elektrochemielab/index.html', tekst: 'Elektrochemie', waarom: 'Daar haal je elektrische energie uit een reactie.' }
   ]
 };

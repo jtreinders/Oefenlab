@@ -10,7 +10,8 @@ export default {
         ['Have got hoort bij elkaar: samen betekent het hebben.', { ...Z(45, 'o:I have*1 +got*3 a_ball'), a: ['pop', 150, 180, { k: 3 }], b: ['bal', 200, 180, { z: 1.2 }] }],
         ['Nu heeft hij de bal. Have wordt has.', { ...Z(45, 'o:he have:has*2 +got*3 a_ball'), a: ['pop', 100, 180, { k: 3 }], c: ['pop', 235, 180, { k: 4 }], b: ['bal', 280, 180, { z: 1.2 }] }],
         ['Got is niet veranderd. Dat gebeurt nooit.', { ...Z(45, 'o:he have:has*2 +got*3 a_ball'), c: ['pop', 155, 180, { k: 4, arm: 1 }], b: ['bal', 200, 180, { z: 1.2 }] }]
-      ])
+      ]),
+    voorkennis: [{ naar: 'voornaamwoorden.html?tab=uitleg', tekst: 'Voornaamwoorden: I, me, my …', waarom: 'Daar leer je I, you, he en she.' }]
   },
   'vb-have-2': {
     snap: P(`Bij een vraag valt het blokje uit elkaar. Alleen ${e('have')} of ${e('has')} springt naar voren. ${e('Got')} blijft achter op zijn plek.`, `Gewone zin: ${e('She has got a dog.')} Vraag: ${e('Has she got a dog?')} Het onderwerp staat dan tussen de twee delen.`)
@@ -29,5 +30,8 @@ export default {
         ['Wie het gekregen heeft, heeft het nu: have got.', { ...Z(45, 'have*1 got*3'), h: T(180, 84, 'hebben'), a: ['pop', 80, 180, { k: 4 }], c: ['pop', 270, 180, { k: 3, arm: 1 }], b: ['doos', 215, 180, { k: 6 }] }]
       ])
   },
-  vervolg: [{ naar: 'some-any.html?tab=uitleg', tekst: 'some en any', waarom: 'Daar zeg je dat je wat of een paar dingen hebt.' }]
+  vervolg: [
+    { naar: 'some-any.html?tab=uitleg', tekst: 'some en any', waarom: 'Daar zeg je dat je wat of een paar dingen hebt.' },
+    { naar: 'present-perfect.html?tab=uitleg', tekst: 'Present perfect: have/has + voltooid deelwoord', waarom: 'Daar gebruik je have en has voor iets wat al gebeurd is.' }
+  ]
 }

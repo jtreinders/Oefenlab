@@ -3,7 +3,7 @@
 import { anim, Z, P, geen } from '../../../gedeeld/taalbeeld.js';
 
 export default {
-  wat: {
+  wat: { voorkennis: [{ naar: 'woordvorming.html?tab=uitleg', tekst: 'Woordvorming', waarom: 'Daar leer je hoe een woord uit delen is gebouwd.' }],
     snap: P('Je hebt thuis verschillende kleren: een trainingspak, een net pak, een pyjama. Welke je draagt, hangt af van waar je heen gaat. Met taal gaat het net zo.', 'Tegen vrienden praat je anders dan tegen de directeur. Geen van beide is fout. Je kiest de taal die <b>past</b>.')
       + anim('nl-nt-kleren', 'Bij een vriend gebruik je andere taal dan bij een directeur.', [
         ['Tegen een vriend: jongerentaal.', { a: ['pop', 110, 184, { k: 2 }], b: ['pop', 250, 184, { k: 4 }], c: ['ballon', 122, 138, { t: 'Yo, chill!' }] }],
@@ -20,5 +20,5 @@ export default {
       ])
   },
   ...geen({ 'vb-doekoe': 'Een woord uit een andere taal; dat staat er al.', 'vb-ontvolgen': 'Hoe je zo\'n woord bouwt, staat bij het onderdeel Woordvorming.', 'zo-doe-je-het': 'De stappen zijn vragen die je één voor één beantwoordt.' }),
-  vervolg: [{ naar: 'woordvorming.html?tab=uitleg', tekst: 'Woordvorming', waarom: 'Daar leer je hoe nieuwe woorden worden gebouwd.' }]
+  vervolg: [{ naar: 'leenwoorden.html?tab=uitleg', tekst: 'Leenwoorden', waarom: 'Daar schrijf je woorden uit andere talen.' }]
 }

@@ -1,0 +1,48 @@
+{
+ "natuurkunde": [
+  {"id": "stoffen", "naam": "Stoffen en materialen", "examen": "K4", "wat": "Je herkent stoffen aan hun eigenschappen en kiest materiaal dat past bij een product.", "stappen": [
+   ["scheikunde/stoffenlab.html?onderdeel=zm", "CCC", "Je herkent een stof aan de kleur, het kookpunt en andere stofeigenschappen."],
+   ["natuurkunde/dichtheid/index.html", "CCC", "Je ontdekt waarom een klein blok zwaarder kan zijn dan een groot blok."],
+   ["natuurkunde/drijvenlab/index.html", "-CC", "Je legt met dichtheid uit of iets drijft, zweeft of zinkt."],
+   ["techniek/materialen-verbinden/index.html", "CCC", "Je test materialen en kiest er een die past bij het product."]]},
+  {"id": "elektriciteit", "naam": "Elektriciteit", "examen": "K5", "wat": "Je begint met een stroomkring en eindigt met een automaat met sensoren.", "stappen": [
+   ["natuurkunde/schakelingenlab/schakelingenlab.html", "CCC", "Je bouwt zelf een stroomkring en meet spanning en stroom."],
+   ["natuurkunde/energielab/index.html", "CCC", "Je rekent met vermogen, energie en de kosten van apparaten."],
+   ["natuurkunde/schakelingen-berekenen/index.html", "CCC", "Je rekent aan serieschakelingen en parallelschakelingen."],
+   ["natuurkunde/elektriciteit-in-huis/index.html", "CCC", "Je ziet hoe zekeringen en de aardlekschakelaar je beschermen."],
+   ["natuurkunde/magnetismelab/", "-CC", "Je werkt met magneten, een elektromagneet en een dynamo."],
+   ["natuurkunde/elektriciteitsnetlab/", "-CC", "Je volgt de stroom van de centrale naar huis en rekent aan een transformator."],
+   ["natuurkunde/sensoren-en-automaten/index.html", "CCC", "Je maakt een automaat, bijvoorbeeld een lamp die vanzelf aangaat."]]},
+  {"id": "warmte", "naam": "Verbranden en verwarmen", "examen": "K6", "wat": "Je volgt warmte door een huis en bekijkt wat verbranden doet met het milieu.", "stappen": [
+   ["natuurkunde/warmtelab/index.html", "SCC", "Je leert wat warmte is en hoe warmte zich verplaatst."],
+   ["natuurkunde/warm-huis/index.html", "SCC", "Je isoleert in een spel een oud huis dat veel warmte verliest."],
+   ["scheikunde/verbranding/", "SCC", "Je leert wat er nodig is voor een brand en wat er bij verbranden ontstaat."],
+   ["natuurkunde/energiebronnen/index.html", "SCC", "Je vergelijkt energiebronnen en manieren om energie op te slaan."],
+   ["scheikunde/broeikaseffect/", "SCC", "Je ziet hoe broeikasgassen warmte vasthouden."]]},
+  {"id": "krachten", "naam": "Krachten en constructies", "examen": "K9 en V2", "wat": "Je meet en tekent krachten en gebruikt ze bij gereedschap en bruggen.", "stappen": [
+   ["natuurkunde/krachten/veren-krachtmeters.html", "CCC", "Je meet een kracht met een veer of een krachtmeter."],
+   ["natuurkunde/krachten/krachten-tekenen.html", "CCC", "Je tekent een kracht als een pijl op schaal."],
+   ["natuurkunde/krachten/krachten-samenstellen.html", "CCC", "Je vindt de nettokracht als er meer krachten werken."],
+   ["natuurkunde/hefbomen-katrollen.html", "CCC", "Je tilt iets zwaars met een kleine kracht."],
+   ["natuurkunde/druk.html", "CCC", "Je legt uit waarom een punaise prikt en een rupsband niet wegzakt."],
+   ["natuurkunde/constructielab/", "--C", "Je onderzoekt trek en druk in een brug."]]},
+  {"id": "beweging", "naam": "Beweging en verkeer", "examen": "K9 en V1", "wat": "Je leest diagrammen van een beweging en gebruikt ze voor veiligheid in het verkeer.", "stappen": [
+   ["natuurkunde/bewegingslab/", "CCC", "Je tekent en leest diagrammen van een beweging."],
+   ["natuurkunde/kracht-en-beweging/", "CCC", "Je ziet hoe de nettokracht een beweging verandert."],
+   ["natuurkunde/verkeerslab.html", "CCC", "Je berekent de stopafstand en ziet wat gordel en airbag doen."]]},
+  {"id": "geluid-licht", "naam": "Geluid en licht", "examen": "K8 en K7", "wat": "Je begint met trillingen en geluid. Daarna volg je lichtstralen.", "stappen": [
+   ["natuurkunde/geluidlab.html", "CCC", "Je onderzoekt toonhoogte, geluidssterkte en echo."],
+   ["natuurkunde/licht-en-schaduw/index.html", "SSS", "Je voorspelt waar een schaduw of een spiegelbeeld komt."],
+   ["natuurkunde/breking/index.html", "SSS", "Je ziet hoe licht van richting verandert in water en glas."],
+   ["natuurkunde/lenzenlab/index.html", "SSS", "Je maakt een scherp beeld met een lens."],
+   ["natuurkunde/kleur-en-spectrum/index.html", "SSS", "Je mengt gekleurd licht en ontdekt straling die je niet ziet."]]},
+  {"id": "straling", "naam": "Atomen en straling", "examen": "K10 en K11", "wat": "Je kijkt in het atoom en leert waar radioactieve straling vandaan komt.", "stappen": [
+   ["scheikunde/deeltjeslab.html", "SSS", "Je leert hoe een atoom is opgebouwd."],
+   ["natuurkunde/radioactief-verval/index.html", "-SS", "Je leert welke soorten straling er zijn en wat halveringstijd is."],
+   ["natuurkunde/kernsplijting-kernfusie/index.html", "-SS", "Je ziet hoe een kerncentrale energie haalt uit atoomkernen."]]},
+  {"id": "weer", "naam": "Het weer", "examen": "K12", "wat": "Je begint met druk en gebruikt dat om het weer te begrijpen.", "stappen": [
+   ["natuurkunde/druk.html", "CCC", "Je leert wat druk is en hoe je druk berekent."],
+   ["natuurkunde/luchtdruk/index.html", "-SS", "Je leest een barometer af en ziet hoe luchtdruk wind maakt."],
+   ["aardrijkskunde/weerlab/index.html", "-SS", "Je volgt de lucht en ziet hoe wolken en regen ontstaan."]]}
+ ]
+}

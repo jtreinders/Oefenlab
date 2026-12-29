@@ -45,6 +45,7 @@ export async function startRekenLab(labId){
   blok.append(rij('Wat moet je al kunnen?', voorkennis.map(labLink)));
   const verder = vervolg.map(labLink);
   for(const [titel, pad] of lab.wiskunde || []) verder.push(link(`../${pad}`, `${titel} (Wiskunde)`));
+  for(const [titel, pad] of lab.verder || []) verder.push(link(`../${pad}`, titel));
   blok.append(rij('Hierna:', verder, 'Oefen verder in Rekenen, of kies een ander lab.'));
   // Klassiek rekenen: dezelfde stof op de manier die veel ouders leerden.
   const klassiek = {delen:[['staartdelen.html', 'Staartdelen']], 'delers-veelvouden':[['priemgetallen.html', 'Priemgetallen en ontbinden']]}[labId];

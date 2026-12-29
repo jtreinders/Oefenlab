@@ -10,7 +10,8 @@ export default {
         ["Plus: L'arbre est plus haut que la maison.", { ...Z(45, "l'arbre est p:plus*2 haut que la_maison"), a: ['boom', 120, 182, { z: 2 }], b: ['huis', 240, 182, { z: 1.3 }] }],
         ['Aussi: even hoog.', { ...Z(45, "l'arbre est p:aussi*4 haut que la_maison"), a: ['boom', 120, 182, { z: 1.25 }], b: ['huis', 240, 182, { z: 1.3 }] }],
         ['Moins: minder hoog.', { ...Z(45, "l'arbre est p:moins*3 haut que la_maison"), a: ['boom', 120, 182, { z: .7 }], b: ['huis', 240, 182, { z: 1.3 }] }]
-      ])
+      ]),
+    voorkennis: [{ naar: 'bijvoeglijk-naamwoord.html?tab=uitleg', tekst: 'Bijvoeglijk naamwoord', waarom: 'Daar leer je grand, grande en grands.' }]
   },
   'vb-meilleur': {
     snap: P(`In het Nederlands zeg je ook niet <i>goeder</i>, maar <i>beter</i>. Het Frans doet hetzelfde: niet ${e('plus bon')}, maar ${e('meilleur')}.`, `Gaat het om wat iemand <b>doet</b>? Dan is het ${e('mieux')}: ${e('Elle nage mieux que moi.')} Gaat het om een <b>ding</b>? Dan ${e('meilleur')}: ${e('un meilleur livre')}.`)
@@ -30,5 +31,7 @@ export default {
         ['Dan geen de: plus rapide.', { ...Z(45, 'plus*2 rapide'), a: ['fiets', 130, 180], b: ['auto', 290, 125, { z: 1.2 }] }]
       ])
   },
-  vervolg: [{ naar: 'bijvoeglijk-naamwoord.html?tab=uitleg', tekst: 'Bijvoeglijk naamwoord', waarom: 'Daar oefen je de -e en -s die er ook hier bij komen.' }]
+  vervolg: [
+    { naar: 'qui-que.html?tab=uitleg', tekst: 'Qui of que', waarom: 'Daar maak je op een andere manier langere zinnen over iemand of iets.' }
+  ]
 }

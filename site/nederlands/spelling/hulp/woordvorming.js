@@ -3,7 +3,7 @@
 import { anim, Z, P, geen } from '../../../gedeeld/taalbeeld.js';
 
 export default {
-  wat: {
+  wat: { voorkennis: [{ naar: 'aan-elkaar-of-los.html?tab=uitleg', tekst: 'Aan elkaar of los?', waarom: 'Daar leer je hoe twee woorden samen één woord worden.' }],
     snap: P('Zie morfemen als bouwblokjes. Sommige blokjes kunnen <b>alleen</b> staan: <i>bed, lamp, vriend</i>. Andere blokjes hebben een buurman nodig: <i>on-, ver-, -heid, -loos</i>.', 'Twee blokjes die alleen kunnen staan? Dan is het een samenstelling: <i>bedlamp</i>. Zit er een blokje bij dat niet alleen kan? Dan is het een afleiding: <i>gekheid</i>.')
       + anim('nl-wv-blok', 'Bed en lamp kunnen allebei los staan. Heid kan dat niet.', [
         ['Bed en lamp: ze kunnen allebei los.', { ...Z(45, 'bed*3 lamp*2'), a: ['bed', 110, 182, { z: 1.4 }], b: ['lamp', 250, 182, { z: 1.4 }] }],
@@ -20,5 +20,5 @@ export default {
         ['De baas kiest het lidwoord: het schoolraam.', { ...Z(45, 'het*2 school*3 +raam*2'), b: ['raam', 180, 182, { z: 1.6 }], k: ['kroon', 234, 95] }]
       ])
   },
-  vervolg: [{ naar: 'tussenletters.html?tab=uitleg', tekst: 'Tussenletters in samenstellingen', waarom: 'Daar leer je welke letter er tussen de delen komt.' }]
+  vervolg: [{ naar: 'nieuwe-taal.html?tab=uitleg', tekst: 'Nieuwe taal', waarom: 'Daar zie je hoe er nieuwe woorden bij komen.' }, { naar: 'leenwoorden.html?tab=uitleg', tekst: 'Leenwoorden', waarom: 'Daar schrijf je woorden uit andere talen.' }]
 }

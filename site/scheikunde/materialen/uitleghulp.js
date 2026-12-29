@@ -155,8 +155,6 @@ export const HULP = {
   },
 
   vervolg: [
-    { naar: '../bindingen/', tekst: 'Bindingen en roosters', waarom: 'Daar ga je dieper in op de bindingen die de eigenschappen van een materiaal bepalen.' },
-    { naar: '../polymeren/', tekst: 'Polymeren', waarom: 'Daar zie je hoe kunststoffen worden gemaakt en hoe de bouw van de ketens de eigenschappen bepaalt.' },
-    { naar: '../../natuurkunde/materialenlab.html', tekst: 'Materiaaleigenschappen', waarom: 'Daar reken je aan stijfheid en sterkte met spanning en rek.' }
+    { naar: '../../techniek/bouwtechnieklab/index.html', tekst: 'Beton, balken en bruggen', waarom: 'Daar zie je waarom beton staal nodig heeft en hoe een balk belast wordt.' }
   ]
 };

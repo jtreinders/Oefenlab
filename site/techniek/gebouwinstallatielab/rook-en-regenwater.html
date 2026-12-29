@@ -1,0 +1,75 @@
+<!doctype html>
+<html lang="nl">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Rook en regenwater in en om het huis | Oefenlab</title>
+  <link rel="canonical" href="https://jtreinders.nl/techniek/gebouwinstallatielab/rook-en-regenwater.html">
+  <meta name="description" content="Onderzoek hoe rook door een open deur naar een andere kamer gaat. Volg regenwater van het dak naar riool, bodem, buffer en straat.">
+  <link rel="stylesheet" href="../../gedeeld/oefenlab.css">
+  <link rel="stylesheet" href="../../gedeeld/lab.css">
+  <link rel="stylesheet" href="../machines/stijl.css">
+  <link rel="stylesheet" href="../oefenen/oefenen.css">
+</head>
+<body data-vak="techniek" data-lab="rookregen">
+  <main class="wrap">
+    <header class="top">
+      <h1 class="logo">Rook en regenwater <small>Installaties in huis</small></h1>
+      <nav class="tabs" role="tablist" aria-label="Werkvorm">
+        <button id="tab-vrij" type="button" role="tab" data-tab="vrij" aria-controls="work" aria-selected="true">Vrij proberen</button>
+        <button id="tab-uitleg" type="button" role="tab" data-tab="uitleg" aria-controls="work" aria-selected="false">Uitleg</button>
+        <button id="tab-oefen" type="button" role="tab" data-tab="oefen" aria-controls="work" aria-selected="false">Oefenen</button>
+      </nav>
+    </header>
+    <div class="machine-selector">
+      <label for="module">Onderdeel<select id="module"></select></label>
+      <label for="level" hidden>Moeilijkheid<select id="level" aria-describedby="level-help"></select></label>
+      <span class="small" id="level-help" hidden>Basis · vmbo en mbo 2–3. Gevorderd · mbo 4 en havo/vwo. Verdieping · hbo.</span>
+    </div>
+    <div class="layout">
+      <div id="work" class="left machine-work" role="tabpanel" aria-labelledby="tab-vrij"></div>
+      <section class="viewer-card" aria-labelledby="module-title">
+        <div class="machine-heading">
+          <h2 id="module-title">Rook en een deur</h2>
+          <p id="machine-summary" class="small">Onderzoek hoe rook door een open deur naar een andere kamer gaat. Volg regenwater van het dak naar riool, bodem, buffer en straat.</p>
+        </div>
+        <div class="machine-visual">
+          <svg id="machine" viewBox="0 0 640 362" role="img" aria-label="Rook en een deur"></svg>
+          <p id="machine-snapshot" class="machine-snapshot" hidden></p>
+        </div>
+        <div id="machine-controls" class="vbar machine-controls">
+          <button type="button" id="play" class="chipbtn">Pauzeer</button>
+          <button type="button" id="slow" class="chipbtn" aria-pressed="false">Vertraag</button>
+          <button type="button" id="step" class="chipbtn">Stap</button>
+          <button type="button" id="reset" class="chipbtn">Reset</button>
+          <button type="button" id="labels" class="chipbtn" aria-pressed="true">Labels</button>
+          <button type="button" id="flow" class="chipbtn" aria-pressed="true">Stroming</button>
+          <button type="button" id="zoom" class="chipbtn" aria-pressed="false">Inzoomen</button>
+        </div>
+        <label class="machine-overlay" for="overlay">Beeldweergave<select id="overlay"></select></label>
+        <div class="legend machine-legend"><span>Grijze stippen zijn rook. Blauw is water. De dikte van een pijl hoort bij de hoeveelheid per minuut.</span></div>
+        <div class="machine-measure">
+          <h3>Meetwaarden</h3>
+          <dl id="meting"></dl>
+        </div>
+      </section>
+    </div>
+    <p><a href="index.html">Naar Installaties in huis</a></p>
+    <details class="card machine-docent"><summary>Voor de docent: model en bronnen</summary>
+      <p><b>Doelgroep.</b> Mbo installatietechniek en bouw. De proeven zijn ook te gebruiken bij NaSk over mengen, inhoud en balansen.</p>
+      <p><b>Rook.</b> Twee even grote kamers die elk helemaal gemengd zijn. De bron geeft tien minuten lang 1 eenheid per minuut. Per minuut gaat 0,12 deel van het verschil door een deur die helemaal open staat. Bij een kleinere opening is dat naar verhouding minder. Die waarde is gekozen en niet gemeten.</p>
+      <p><b>Wat ontbreekt.</b> Er is geen ventilatie, geen warme rooklaag onder het plafond en geen lek bij een dichte deur. De proef voorspelt geen brand en geen vluchttijd.</p>
+      <p><b>Regenwater.</b> Dak van 100 m², riool hoogstens 30 L/min, buffer 1000 L. De verdeler geeft voorrang aan het riool, daarna aan de bodem. Het model rekent per minuut. De buffer heeft geen eigen afvoer en loopt na de bui dus niet leeg. De tekening is een schema en staat niet op schaal.</p>
+    </details>
+  </main>
+  <script type="module">
+    import {start} from '../machines/app.js';
+    import {lessen} from './rookregenlessen.js';
+    import {hulpknoppen} from '../mechanismenlab/uitlegknoppen.js';
+    import {HULP} from './rookregenhulp.js';
+    hulpknoppen(lessen,HULP);
+    start(lessen);
+  </script>
+  <script src="../../terug.js" defer></script>
+</body>
+</html>

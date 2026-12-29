@@ -110,7 +110,7 @@ export const HULP = {
     meer: `<p>Genoeg energie is niet altijd genoeg. De moleculen moeten elkaar ook in de goede <b>stand</b> raken. Vergelijk het met een sleutel.</p><div data-uh-anim="rh-sleutel"></div>
 <p>Hoe ingewikkelder een molecuul, hoe kleiner de kans op de goede stand. In het vat van dit lab telt alleen de energie mee. Dat is een vereenvoudiging.</p>`
   },
-  'rh-ea': {
+  'rh-ea': { voorkennis: [{ naar: 'index.html', tekst: 'Reactiesnelheid', waarom: 'Daar zie je eerst welke dingen een reactie sneller maken.' }],
     snap: `<p>De activeringsenergie is een <b>grens</b> en geen voorraad die op raakt. Elke botsing heeft zijn eigen energie. Die is hoog genoeg of niet. Vergelijk het met ballen en een hek.</p><div data-uh-anim="rh-hek"></div>
 <p>In de grafiek is Eₐ de verticale lijn. Alles rechts daarvan komt over het hek.</p>`
   },

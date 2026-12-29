@@ -74,5 +74,8 @@ export const HULP = {
   'mo-draaistroom': { snap: h('Waarom draait de rotor langzamer dan het veld? Dat is geen fout. Zonder verschil komt er geen kracht. Dat zie je ook als je in een kop thee roert.', 'mo-thee') },
   'mo-ster': { snap: h('Op het plaatje staan twee spanningen, en dat is verwarrend. Onthoud één ding: elke <b>wikkeling</b> mag maar één spanning hebben. Hier is dat 230 V.', 'mo-ster') },
   'mo-vergelijken': { meer: h('Waar blijft het verschil tussen de twee auto’s? Een benzinemotor wordt zo heet dat hij een radiator nodig heeft. Die warmte is energie die niet helpt bij het rijden.', 'mo-remmen') },
-  vervolg: [{ naar: '../../natuurkunde/magnetismelab/index.html', tekst: 'Magnetisme', waarom: 'Draai het om: maak stroom met een bewegende magneet.' }, { naar: '../elektrische-voertuigenlab/index.html', tekst: 'Elektrische auto', waarom: 'Zie hoe een motor, accu en omvormer samenwerken.' }]
+  vervolg: [
+    { naar: '../elektrische-voertuigenlab/index.html', tekst: 'Elektrische auto', waarom: 'Zie hoe een motor, accu en omvormer samenwerken.' },
+    { naar: '../../natuurkunde/magnetische-velden/index.html', tekst: 'Magnetische velden', waarom: 'Voor havo en vwo: daar reken je aan de kracht op een stroomdraad.' }
+  ]
 };

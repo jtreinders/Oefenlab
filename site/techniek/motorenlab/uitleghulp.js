@@ -23,7 +23,7 @@ export const HULP = {
       <div data-uh-anim="motor-nokkenas"></div>
       <p>Vergelijk de twee tellers: de krukas staat steeds op het dubbele van de nokkenas.</p>`
   },
-  diesel: {
+  diesel: { voorkennis: [{ naar: '../../natuurkunde/gaslab.html', tekst: 'Gassen en druk', waarom: 'Daar zie je wat er gebeurt als je een gas samenperst.' }],
     snap: `<p>Hoe kan brandstof ontbranden zonder vonk? Denk aan een fietspomp. Pomp je hard, dan wordt de onderkant warm. Een dieselmotor perst de lucht nog veel sterker samen.</p>
       <div data-uh-anim="motor-diesel"></div>`
   },
@@ -50,7 +50,7 @@ export const HULP = {
       <p>Er blijven twee volgordes over: 1–3–4–2 en 1–2–4–3. Fabrikanten gebruiken ze allebei. De eerste komt het meest voor.</p>`
   },
   vervolg: [
-    { naar: '../transmissielab/index.html', tekst: 'Overbrengingen', waarom: 'Daar zie je hoe de kracht van de motor bij de wielen komt.' },
-    { naar: '../stoomlab/index.html', tekst: 'Stoom en warmte', waarom: 'Daar brandt het vuur buiten de cilinder in plaats van erin.' }
+    { naar: 'wankel.html', tekst: 'Wankelmotor', waarom: 'Daar zie je een motor zonder op en neer gaande zuiger.' },
+    { naar: '../turbinelab/index.html', tekst: 'Turbines en centrales', waarom: 'Daar brandt de brandstof aan één stuk door in een gasturbine.' }
   ]
 };

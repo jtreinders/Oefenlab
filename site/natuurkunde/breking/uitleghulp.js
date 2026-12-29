@@ -2,9 +2,13 @@
 import './hulpbeelden.js';
 const beeld = n => `<div data-uh-anim="${n}"></div>`;
 export const HULP = {
-  'breken': { snap: `<p>Zet een potlood schuin in een glas water. Het lijkt geknikt. Het potlood is nog recht. Het licht dat ervan af komt, is geknikt. Kijk naar het punt waar het licht van water naar lucht gaat. Daar verandert de richting.</p>${beeld('br-karretje')}`,
+  vervolg: [
+    { naar: '../lenzenlab/index.html', tekst: 'Lenzen', waarom: 'Daar gebruik je breking om een beeld te maken.' },
+    { naar: '../kleur-en-spectrum/index.html', tekst: 'Kleur en spectrum', waarom: 'Daar ga je verder met de kleuren uit het prisma.' }
+  ],
+  'breken': { voorkennis: [{ naar: '../licht-en-schaduw/index.html', tekst: 'Licht en schaduw', waarom: 'Daar zie je dat licht rechtdoor gaat zolang er niets in de weg staat.' }], snap: `<p>Zet een potlood schuin in een glas water. Het lijkt geknikt. Het potlood is nog recht. Het licht dat ervan af komt, is geknikt. Kijk naar het punt waar het licht van water naar lucht gaat. Daar verandert de richting.</p>${beeld('br-karretje')}`,
     meer: '<p>Hoe schuiner het licht invalt, hoe meer er terugkaatst. Daarom zie je bij een lage zon een felle streep op het water. Kijk je recht naar beneden, dan zie je de bodem beter.</p>' },
-  'normaal': { snap: '<p>Leg in gedachten je geodriehoek met de nul op de normaal. Tel dan naar de straal toe.</p><p>Staat er in een opgave een hoek met het oppervlak? Trek die van 90° af. Is de hoek met het oppervlak 30°, dan is i = 60°.</p>',
+  'normaal': { voorkennis: [{ naar: '../../wiskunde/geodriehoek.html', tekst: 'Geodriehoek', waarom: 'Daar oefen je hoeken meten.' }], snap: '<p>Leg in gedachten je geodriehoek met de nul op de normaal. Tel dan naar de straal toe.</p><p>Staat er in een opgave een hoek met het oppervlak? Trek die van 90° af. Is de hoek met het oppervlak 30°, dan is i = 60°.</p>',
     meer: '<p>Is het oppervlak krom, zoals bij een lens? Dan teken je de normaal loodrecht op het stukje waar de straal aankomt. Bij een cirkel gaat de normaal door het middelpunt.</p>' },
   'langzamer': { snap: `<p>Denk aan een karretje dat schuin van een glad pad het gras in rijdt. Het wiel dat eerst in het gras komt, gaat langzamer. Het andere wiel rijdt nog snel door. Het karretje draait.</p>${beeld('br-karretje')}`,
     meer: '<p>De kleur van het licht verandert niet in glas. De frequentie blijft gelijk. De snelheid en de golflengte worden wel kleiner. In dezelfde tijd passeren evenveel golftoppen, maar in glas liggen ze dichter bij elkaar.</p>' },
@@ -16,7 +20,7 @@ export const HULP = {
     meer: '<p>Kijk je recht van boven, dan lijkt water ongeveer driekwart zo diep als het is. Een zwembad van 2 meter lijkt dan 1,5 meter diep. Kijk je schuiner, dan lijkt het nog ondieper.</p>' },
   'index': { snap: '<p>Zie n als een rem. Lucht remt niet: n = 1. Water remt een beetje: n = 1,33. Diamant remt sterk: n = 2,42. Hoe harder de rem, hoe meer de straal knikt.</p>',
     meer: '<p>De snelheid in een stof is v = c/n. In water is dat 3,00·10⁸/1,33 = 2,26·10⁸ m/s. Voor twee stoffen samen geldt n₁·sin i = n₂·sin r.</p>' },
-  'rekenen': { snap: '<p>Werk in drie stappen. Schrijf op: van welke stof naar welke stof? Voorspel: wordt de hoek kleiner of groter? Reken dan pas.</p><p>Komt er iets anders uit dan je voorspelling? Dan heb je n aan de verkeerde kant gezet.</p>',
+  'rekenen': { voorkennis: [{ naar: '../../wiskunde/goniometrielab.html', tekst: 'Sinus, cosinus, tangens', waarom: 'Daar oefen je rekenen met de sinus.' }], snap: '<p>Werk in drie stappen. Schrijf op: van welke stof naar welke stof? Voorspel: wordt de hoek kleiner of groter? Reken dan pas.</p><p>Komt er iets anders uit dan je voorspelling? Dan heb je n aan de verkeerde kant gezet.</p>',
     meer: '<p>Je kunt n ook meten. Zet sin i uit tegen sin r. De punten liggen op een rechte lijn door de oorsprong. De steilheid is n.</p>' },
   'grens': { snap: `<p>Het karretje komt nu heel schuin uit het gras. Het wiel dat eruit is, gaat zo snel dat het karretje helemaal terugdraait. Het komt het gras niet uit.</p>${beeld('br-grens')}`,
     meer: '<p>Totale terugkaatsing kan alleen van een langzame naar een snelle stof. Van lucht naar glas komt er altijd licht in het glas. De invalshoek moet bovendien groter zijn dan de grenshoek. Meet beide hoeken vanaf de loodlijn op het grensvlak.</p>' },

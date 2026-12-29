@@ -3,7 +3,7 @@
 import { anim, Z, P, geen } from '../../../gedeeld/taalbeeld.js';
 
 export default {
-  'vb-vindt': {
+  'vb-vindt': { voorkennis: [{ naar: 'samengestelde-zin.html?tab=uitleg', tekst: 'Samengestelde zin', waarom: 'Daar leer je eerst hoe een samengestelde zin in elkaar zit.' }],
     snap: P('In een vraag valt de t weg: <i>Word jij rijk?</i> Dat komt doordat <i>jij</i> <b>achter</b> het werkwoord staat. In een bijzin staat <i>jij</i> altijd <b>ervoor</b>: <i>Ik hoop dat jij rijk wordt.</i>', 'Tussen <i>jij</i> en <i>wordt</i> kan van alles staan. Dat maakt niet uit. Jij staat ervoor, dus wel een t.')
       + anim('nl-ps-jij', 'In de vraag staat jij achter word. In de bijzin staat jij ervoor en komt er een t.', [
         ['Word jij rijk? Jij staat erachter: geen t.', { ...Z(45, 'word*3 jij*2 rijk +?*t'), p: ['pop', 150, 182], m: ['geld', 215, 180, { z: 1.2 }] }],
@@ -20,5 +20,5 @@ export default {
         ['Gewone volgorde: Milan zoekt zijn sleutel. Met een t.', { ...Z(45, 'Milan*2 zoek*3 +…:t*4 zijn_sleutel'), a: ['sleutel', 230, 178, { z: 1.4 }], p: ['pop', 130, 182], l: ['loep', 170, 170] }]
       ])
   },
-  vervolg: [{ naar: 'samengestelde-zin.html?tab=uitleg', tekst: 'Samengestelde zin', waarom: 'Daar oefen je het zoeken van de bijzin.' }]
+  vervolg: [{ naar: 'zinsdeelzinnen.html?tab=uitleg', tekst: 'Zinsdeelzinnen', waarom: 'Daar leer je bijzinnen die een heel zinsdeel zijn.' }]
 }

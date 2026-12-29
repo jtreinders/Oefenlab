@@ -250,7 +250,8 @@ const HULP={
   'fout-hele-zijde':{geen:'fout en goed staan naast elkaar; waarom je de hele zijde neemt, zie je in de animatie bij Snavel'},
   'fout-oppervlakte':{geen:'fout en goed staan naast elkaar; het tellen van de tegels staat bij Oppervlakte × k²'},
   'fout-letters':{geen:'fout en goed staan naast elkaar; hoe je de letters koppelt, staat bij Zo schrijf je het op'},
-  vervolg:[
-    {naar:'goniometrielab.html',tekst:'Sinus, cosinus, tangens',waarom:'Alle rechthoekige driehoeken met dezelfde hoek zijn gelijkvormig. Daar gebruik je dat om hoeken te berekenen.'},
-    {naar:'pythagoraslab.html',tekst:'Stelling van Pythagoras',waarom:'Daar bereken je een zijde als je er al twee weet.'}]
+  vervolg: [
+    { naar: 'goniometrielab.html', tekst: 'Sinus, cosinus, tangens', waarom: 'Daar gebruik je vaste verhoudingen in een rechthoekige driehoek.' },
+    { naar: 'cirkels-bewijzen.html', tekst: 'Cirkels en bewijzen', waarom: 'Voor vwo: daar bewijs je dat driehoeken gelijkvormig zijn.' }
+  ]
 };

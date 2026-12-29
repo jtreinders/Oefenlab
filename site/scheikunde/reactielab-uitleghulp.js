@@ -38,7 +38,7 @@ export const HULP = {
     voorkennis: [{ stap: 'rv-waterstof', tekst: 'Een getal vóór de formule', waarom: 'Daar zie je waarom je het kleine getal nooit verandert.' }]
   },
   'rv-eerste': { geen: EEN },
-  'rv-waterstof': {
+  'rv-waterstof': { voorkennis: [{ naar: 'formulelab.html', tekst: 'Formules en namen', waarom: 'Daar oefen je wat de kleine getallen in een formule betekenen.' }],
     snap: `<p>Waarom mag je het kleine getal niet veranderen? Vergelijk het met een fiets. Heb je meer wielen nodig, dan schroef je geen extra wielen aan de fiets. Je pakt <b>nog een fiets</b>.</p><div data-uh-anim="rv-fietsen"></div>`
   },
   'rv-zuurstof': {

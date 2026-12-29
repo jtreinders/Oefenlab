@@ -76,7 +76,7 @@ const TIEN = w => ({ meer: `<p>pH 2 klinkt maar een beetje zuurder dan pH 3. Toc
 const BLOEM = { meer: `<p>Ook in de tuin zie je indicatoren. De kleur van een <b>hortensia</b> hangt af van de grond.</p><div data-uh-anim="zb-hortensia"></div><p>Let op: bij de hortensia hoort blauw bij zuur. Bij lakmoespapier is dat juist rood. Elke indicator heeft dus zijn eigen kleuren.</p>` };
 export const HULP = {
   'zb-ph': TIEN('zb'), 'zb-indicator': BLOEM,
-  'zb-oplossen': {
+  'zb-oplossen': { voorkennis: [{ naar: '../deeltjeslab.html', tekst: 'Atomen en ionen', waarom: 'Daar zie je wat een ion is en hoe het aan zijn lading komt.' }],
     snap: `<p>Een molecuul heeft geen lading. Waar komen de <b>plus</b> en de <b>min</b> dan vandaan? Van één elektron, dat achterblijft.</p><div data-uh-anim="zb-elektron"></div><p>Tel je de ladingen op, dan kom je weer op nul uit. De oplossing als geheel is neutraal.</p>`
   },
   'zb-geleiden': { geen: 'het lab laat de ionen en het lampje zelf zien' },

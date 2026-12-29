@@ -87,11 +87,8 @@ def controle(page, lab, breedte):
         for toets in ["Home", "End"]:
             schuif.press(toets)
             assert box.locator("output").inner_text()
-    box.locator("details > summary").filter(has_text="Oefenen").click()
-    vragen = box.locator("details details summary").all()
-    assert len(vragen) >= (12 if lab == "gebouwinstallatie" else 6)
-    for vraag in vragen:
-        vraag.click()
+    # De oefenvragen staan sinds #2759 op een eigen pagina die het antwoord nakijkt.
+    assert box.locator('a[href$="/oefen"]').count() == 1
     box.locator("summary").first.click()
     page.wait_for_timeout(200)
     assert svg.evaluate("s=>s.animationsPaused()")

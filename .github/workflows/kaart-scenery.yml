@@ -1,0 +1,255 @@
+name: Scenery-only gecontroleerde release
+# Afzonderlijke, expliciete request-route. Bestaande kaart/publicatie/stadspatch onaangeroerd.
+on:
+  push:
+    branches: [main]
+    paths: [bronnen/voorrang-in-de-stad/scenerypatch/verzoek.json]
+  workflow_dispatch:
+    inputs:
+      actie:
+        description: 'Bouwen/controleren: read-only; publiceren/herstellen: exacte vrijgave'
+        type: choice
+        options: [bouwen, controleren, publiceren, herstellen]
+        default: bouwen
+      profiel:
+        description: 'Alleen vaste, brongebonden profielen'
+        type: choice
+        options: [magnusstraat-v3-groningen, amsterdam-stationsplein-tile-5-7, utrecht-westplein-tile-3-5]
+        default: magnusstraat-v3-groningen
+      bouwrun:
+        description: 'Eerdere geslaagde read-only bouwrun'
+        type: string
+        required: false
+      artifact_id:
+        description: 'Unieke artifact-ID uit deze bouwrun'
+        type: string
+        required: false
+      zip_sha256:
+        description: 'SHA-256 van exacte artifact-ZIP'
+        type: string
+        required: false
+      manifest_sha256:
+        description: 'SHA-256 van exact pakketmanifest'
+        type: string
+        required: false
+      runtime_sha256:
+        description: 'Exact compatibele live runtime-vfingerafdruk'
+        type: string
+        required: false
+      review_sha256:
+        description: 'SHA-256 van onafhankelijke, goedgekeurde review (alleen productie)'
+        type: string
+        required: false
+      bevestig:
+        description: 'PUBLICEREN_SCENERY of HERSTEL_SCENERY'
+        type: string
+        required: false
+
+permissions:
+  contents: read
+  actions: read
+env:
+  GIT_HTTP_LOW_SPEED_LIMIT: '1'
+  GIT_HTTP_LOW_SPEED_TIME: '120'
+  SCRIPT: bronnen/voorrang-in-de-stad/scenerypatch
+
+jobs:
+  verzoek:
+    if: github.repository == 'jtreinders/Oefenlab' && github.ref == 'refs/heads/main'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 3
+    outputs:
+      actie: ${{ steps.valideer.outputs.actie }}
+      profiel: ${{ steps.valideer.outputs.profiel }}
+      bouwrun: ${{ steps.valideer.outputs.bouwrun }}
+      artifact_id: ${{ steps.valideer.outputs.artifact_id }}
+      zip_sha256: ${{ steps.valideer.outputs.zip_sha256 }}
+      manifest_sha256: ${{ steps.valideer.outputs.manifest_sha256 }}
+      runtime_sha256: ${{ steps.valideer.outputs.runtime_sha256 }}
+      review_sha256: ${{ steps.valideer.outputs.review_sha256 }}
+      bevestig: ${{ steps.valideer.outputs.bevestig }}
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          sparse-checkout: bronnen/voorrang-in-de-stad/scenerypatch
+          fetch-depth: 2
+          persist-credentials: false
+      - name: Zuiver verzoek, exact profiel en vrijgave; nog geen secrets
+        id: valideer
+        env:
+          DISPATCH_INPUTS: ${{ toJSON(inputs) }}
+        run: python "$SCRIPT/verzoek.py"
+
+  bouwen:
+    needs: verzoek
+    if: github.repository == 'jtreinders/Oefenlab' && github.ref == 'refs/heads/main' && needs.verzoek.result == 'success' && needs.verzoek.outputs.actie == 'bouwen'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 30
+    concurrency:
+      group: mijndomein-handmatig
+      cancel-in-progress: false
+    env:
+      PROFIEL: ${{ needs.verzoek.outputs.profiel }}
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          sparse-checkout: |
+            bronnen/voorrang-in-de-stad
+            .github/scripts
+            site/voorrang-in-de-stad
+          persist-credentials: false
+      - uses: actions/setup-python@v7
+        with:
+          python-version: '3.12'
+      - uses: actions/setup-node@v7
+        with:
+          node-version: '24'
+      - name: Lokale guard-/pakketcontroles
+        run: python "$SCRIPT/test_scenery.py"
+      - name: Read-only bronbouw en manifest (kan stoppen bij onbekende basis of bron)
+        run: |
+          set -euo pipefail
+          python "$SCRIPT/bouw_bron.py" "$PROFIEL" --doel "$RUNNER_TEMP/scenery" --commit "$GITHUB_SHA"
+          {
+            echo "## Scenery kandidaat — niet gepubliceerd"
+            echo "Bouwrun: $GITHUB_RUN_ID"
+            echo "Manifest SHA-256: $(sha256sum "$RUNNER_TEMP/scenery/manifest.json" | cut -d' ' -f1)"
+            echo "Review exact artifact op echte native 390/1280, vóór nieuwe expliciete vrijgave."
+          } >> "$GITHUB_STEP_SUMMARY"
+      - uses: actions/upload-artifact@v7
+        with:
+          name: scenery-${{ needs.verzoek.outputs.profiel }}-${{ github.run_id }}
+          path: ${{ runner.temp }}/scenery/
+          retention-days: 30
+          if-no-files-found: error
+
+  controleren:
+    needs: verzoek
+    if: github.repository == 'jtreinders/Oefenlab' && github.ref == 'refs/heads/main' && needs.verzoek.result == 'success' && needs.verzoek.outputs.actie == 'controleren'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    concurrency:
+      group: mijndomein-handmatig
+      cancel-in-progress: false
+    env:
+      PROFIEL: ${{ needs.verzoek.outputs.profiel }}
+      BOUWRUN: ${{ needs.verzoek.outputs.bouwrun }}
+      ARTIFACT_ID: ${{ needs.verzoek.outputs.artifact_id }}
+      ZIP_SHA: ${{ needs.verzoek.outputs.zip_sha256 }}
+      MANIFEST_SHA: ${{ needs.verzoek.outputs.manifest_sha256 }}
+      RUNTIME_SHA: ${{ needs.verzoek.outputs.runtime_sha256 }}
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          sparse-checkout: |
+            bronnen/voorrang-in-de-stad
+            .github/scripts
+          persist-credentials: false
+      - uses: actions/setup-python@v7
+        with:
+          python-version: '3.12'
+      - uses: actions/setup-node@v7
+        with:
+          node-version: '24'
+      - name: Exact eerder gebouwd artifact en live basis/runtime controleren (geen SSH)
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          COMMIT=$(python "$SCRIPT/artifact.py" "$PROFIEL" "$BOUWRUN" "$ARTIFACT_ID" "$ZIP_SHA" "$MANIFEST_SHA" "$RUNNER_TEMP/scenery")
+          python "$SCRIPT/publiceer_scenery.py" controleren "$PROFIEL" --map "$RUNNER_TEMP/scenery" --commit "$COMMIT" --manifest-sha "$MANIFEST_SHA" --runtime-sha "$RUNTIME_SHA"
+
+  publiceren:
+    needs: verzoek
+    if: >-
+      github.repository == 'jtreinders/Oefenlab' &&
+      github.ref == 'refs/heads/main' &&
+      needs.verzoek.result == 'success' &&
+      vars.SFTP_PUBLICATIE_ACTIEF == 'true' &&
+      ((needs.verzoek.outputs.actie == 'publiceren' && needs.verzoek.outputs.bevestig == 'PUBLICEREN_SCENERY') ||
+       (needs.verzoek.outputs.actie == 'herstellen' && needs.verzoek.outputs.bevestig == 'HERSTEL_SCENERY'))
+    runs-on: ubuntu-24.04
+    timeout-minutes: 30
+    concurrency:
+      group: mijndomein-handmatig
+      cancel-in-progress: false
+    env:
+      PROFIEL: ${{ needs.verzoek.outputs.profiel }}
+      ACTIE: ${{ needs.verzoek.outputs.actie }}
+      BOUWRUN: ${{ needs.verzoek.outputs.bouwrun }}
+      ARTIFACT_ID: ${{ needs.verzoek.outputs.artifact_id }}
+      ZIP_SHA: ${{ needs.verzoek.outputs.zip_sha256 }}
+      MANIFEST_SHA: ${{ needs.verzoek.outputs.manifest_sha256 }}
+      RUNTIME_SHA: ${{ needs.verzoek.outputs.runtime_sha256 }}
+      REVIEW_SHA: ${{ needs.verzoek.outputs.review_sha256 }}
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          sparse-checkout: |
+            bronnen/voorrang-in-de-stad
+            .github/scripts
+          persist-credentials: false
+      - uses: actions/setup-python@v7
+        with:
+          python-version: '3.12'
+      - uses: actions/setup-node@v7
+        with:
+          node-version: '24'
+      - name: Onafhankelijke exacte vrijgave vóór secrets
+        run: |
+          set -euo pipefail
+          python "$SCRIPT/publiceer_scenery.py" vrijgave "$PROFIEL" --bouwrun "$BOUWRUN" --artifact-id "$ARTIFACT_ID" --zip-sha "$ZIP_SHA" --manifest-sha "$MANIFEST_SHA" --runtime-sha "$RUNTIME_SHA" --review-sha "$REVIEW_SHA"
+      - name: Exact artifact en live runtime onder het schrijverslot verifiëren
+        id: artifact
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          COMMIT=$(python "$SCRIPT/artifact.py" "$PROFIEL" "$BOUWRUN" "$ARTIFACT_ID" "$ZIP_SHA" "$MANIFEST_SHA" "$RUNNER_TEMP/scenery")
+          python "$SCRIPT/publiceer_scenery.py" controleren "$PROFIEL" --map "$RUNNER_TEMP/scenery" --commit "$COMMIT" --manifest-sha "$MANIFEST_SHA" --runtime-sha "$RUNTIME_SHA"
+          echo "commit=$COMMIT" >> "$GITHUB_OUTPUT"
+      - name: SFTP-bibliotheek installeren
+        run: pip install 'paramiko==3.5.1'
+      - name: SSH configureren met bestaande vertrouwde hostkey
+        env:
+          SSH_PRIVATE_KEY: ${{ secrets.SSH_PRIVATE_KEY }}
+          SSH_KNOWN_HOSTS: ${{ vars.SSH_KNOWN_HOSTS }}
+        run: |
+          set -eu
+          umask 077
+          mkdir -p ~/.ssh
+          chmod 700 ~/.ssh
+          test -n "$SSH_PRIVATE_KEY"
+          test -n "$SSH_KNOWN_HOSTS"
+          printf '%s\n' "$SSH_PRIVATE_KEY" > ~/.ssh/id_ed25519
+          printf '%s\n' "$SSH_KNOWN_HOSTS" > ~/.ssh/known_hosts
+      - name: Immutable sceneassets en CAS-marker met SFTP/HTTPS-readback
+        env:
+          SSH_HOST: ${{ secrets.SSH_HOST }}
+          SSH_USER: ${{ secrets.SSH_USER }}
+          SSH_PORT: ${{ vars.SSH_PORT }}
+          DEPLOY_PATH: ${{ vars.DEPLOY_PATH }}
+          DEPLOY_CONFIRM: ${{ needs.verzoek.outputs.bevestig }}
+          PUBLICATIE_MODUS: publiceren
+          BRONCOMMIT: ${{ steps.artifact.outputs.commit }}
+        run: |
+          set -euo pipefail
+          python "$SCRIPT/publiceer_scenery.py" "$ACTIE" "$PROFIEL" --map "$RUNNER_TEMP/scenery" --commit "$BRONCOMMIT" --bouwrun "$BOUWRUN" --artifact-id "$ARTIFACT_ID" --zip-sha "$ZIP_SHA" --manifest-sha "$MANIFEST_SHA" --runtime-sha "$RUNTIME_SHA" --review-sha "$REVIEW_SHA"
+      - name: SSH-sleutel opruimen
+        if: always()
+        run: rm -f ~/.ssh/id_ed25519 ~/.ssh/known_hosts
+
+  geweigerd:
+    needs: verzoek
+    if: >-
+      (needs.verzoek.outputs.actie == 'publiceren' || needs.verzoek.outputs.actie == 'herstellen') &&
+      (github.repository != 'jtreinders/Oefenlab' || github.ref != 'refs/heads/main' ||
+       vars.SFTP_PUBLICATIE_ACTIEF != 'true' ||
+       (needs.verzoek.outputs.actie == 'publiceren' && needs.verzoek.outputs.bevestig != 'PUBLICEREN_SCENERY') ||
+       (needs.verzoek.outputs.actie == 'herstellen' && needs.verzoek.outputs.bevestig != 'HERSTEL_SCENERY'))
+    runs-on: ubuntu-24.04
+    timeout-minutes: 1
+    steps:
+      - run: |
+          echo '::error::Geen toegestane productieschrijfactie'
+          exit 1

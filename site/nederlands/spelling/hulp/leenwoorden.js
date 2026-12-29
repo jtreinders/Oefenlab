@@ -3,7 +3,7 @@
 import { anim, Z, T, P, geen } from '../../../gedeeld/taalbeeld.js';
 
 export default {
-  'vb-back-up': {
+  'vb-back-up': { voorkennis: [{ naar: 'koppelteken.html?tab=uitleg', tekst: 'Koppelteken en weglatingsstreepje', waarom: 'Daar leer je wanneer er een streepje in een woord komt.' }],
     snap: P('Knip het woord in tweeën en kijk naar het <b>laatste</b> stuk. Is dat een klein Engels richtingwoordje, zoals <i>up, in, out</i> of <i>off</i>? Dan komt er een streepje: <i>make-up</i>.', 'Is het laatste stuk een gewoon ding? Dan schrijf je alles aan elkaar: <i>skateboard</i>.')
       + anim('nl-lw-up', 'Bij make-up komt een streepje, bij skateboard niet.', [
         ['Make + up. Up is een richtingwoordje.', { ...Z(45, 'make*3 up*2'), a: ['pijl', 180, 170, { dx: 0, dy: -60 }] }],
@@ -20,5 +20,5 @@ export default {
       ])
   },
   ...geen({ wat: 'Elke groep heeft een eigen regel; de lastige hebben hulp bij het voorbeeld.', 'vb-babysitter': 'Gewoon aan elkaar, net als een Nederlandse samenstelling.', 'vb-intensive': 'Een vaste woordgroep moet je leren of opzoeken.', 'vb-hotel': 'Geen accent nodig; het verschil staat bij café.', 'zo-doe-je-het': 'De stappen lopen de groepen één voor één na.' }),
-  vervolg: [{ naar: 'engelse-werkwoorden.html?tab=uitleg', tekst: 'Engelse werkwoorden', waarom: 'Daar vervoeg je werkwoorden als updaten en liken.' }]
+  vervolg: [{ naar: 'engelse-werkwoorden.html?tab=uitleg', tekst: 'Engelse werkwoorden', waarom: 'Daar vervoeg je werkwoorden uit het Engels.' }]
 }

@@ -2,7 +2,12 @@
 import './hulpbeelden.js';
 const beeld = n => `<div data-uh-anim="${n}"></div>`;
 export const HULP = {
-  'steil': { snap: '<p>Kijk naar één stap van een seconde op de tijdas. Hoeveel meter gaat de lijn in die seconde omhoog? Dat getal is de snelheid. Gaat hij 12 meter omhoog, dan is de snelheid 12 m/s.</p>',
+  vervolg: [
+    { naar: '../videometen/index.html', tekst: 'Videometen', waarom: 'Daar maak je zulke diagrammen van je eigen filmpje.' },
+    { naar: '../arbeid-en-energie/index.html', tekst: 'Arbeid en energie', waarom: 'Daar kijk je naar de energie bij een beweging.' },
+    { naar: '../../wiskunde/differentieren.html', tekst: 'Differentiëren', waarom: 'Daar bereken je de helling van een raaklijn met een formule.' }
+  ],
+  'steil': { voorkennis: [{ naar: '../bewegingslab/index.html', tekst: 'Bewegingsdiagrammen', waarom: 'Daar leer je eerst een (s,t)-diagram lezen.' }], snap: '<p>Kijk naar één stap van een seconde op de tijdas. Hoeveel meter gaat de lijn in die seconde omhoog? Dat getal is de snelheid. Gaat hij 12 meter omhoog, dan is de snelheid 12 m/s.</p>',
     meer: '<p>Gaat de lijn omlaag, dan rijdt de auto terug. Bij afstand kan dat niet, want een afstand wordt nooit kleiner. Dan staat er plaats of positie langs de as: het (x,t)-diagram.</p>' },
   'gemiddeld': { snap: '<ol><li>Lees s af op het eerste moment.</li><li>Lees s af op het tweede moment.</li><li>Trek de twee waarden van elkaar af: Δs.</li><li>Deel door het verschil in tijd: Δt.</li></ol><p>Deel dus niet zomaar s door t. Dat mag alleen als je bij nul begint.</p>',
     meer: '<p>Bij trajectcontrole op de snelweg gebeurt dit ook. Een camera legt vast wanneer je het traject oprijdt en een tweede wanneer je eraf gaat. Zo kennen ze Δs en Δt en dus je gemiddelde snelheid.</p>' },
@@ -14,7 +19,7 @@ export const HULP = {
     meer: '<p>Let op de eenheden: m/s keer s is m. Zo zie je dat de oppervlakte een afstand is en geen gewone oppervlakte in m². In de wiskunde heet dit integreren.</p>' },
   'hokjes': { snap: '<ol><li>Bepaal hoeveel meter één hokje waard is.</li><li>Tel de hele hokjes onder de lijn.</li><li>Neem twee halve hokjes samen als één heel hokje.</li><li>Vermenigvuldig met de waarde van één hokje.</li></ol>',
     meer: '<p>Kleinere hokjes geven een nauwkeuriger antwoord. Een computer doet het ook zo: hij deelt de tijd in heel kleine stapjes en telt duizenden smalle strookjes op.</p>' },
-  'versnelling': { snap: '<p>Een versnelling van 2 m/s² betekent: elke seconde komt er 2 m/s bij. Na één seconde ga je 2 m/s, na twee seconden 4 m/s en na drie seconden 6 m/s. In het diagram gaat de lijn dan elke seconde 2 hokjes van 1 m/s omhoog.</p>',
+  'versnelling': { voorkennis: [{ naar: '../kracht-en-beweging/index.html', tekst: 'Kracht, beweging en energie', waarom: 'Daar zie je hoe een kracht een versnelling geeft.' }], snap: '<p>Een versnelling van 2 m/s² betekent: elke seconde komt er 2 m/s bij. Na één seconde ga je 2 m/s, na twee seconden 4 m/s en na drie seconden 6 m/s. In het diagram gaat de lijn dan elke seconde 2 hokjes van 1 m/s omhoog.</p>',
     meer: '<p>Het minteken zegt alleen iets over de richting. Rijd je achteruit en ga je steeds sneller, dan is de versnelling ook negatief. Kijk dus altijd eerst welke kant je positief noemt.</p>' },
   'lucht': { snap: '<p>Steek je hand uit het raam van een auto. Hoe harder je rijdt, hoe harder de lucht duwt. Bij een parachutist is dat ook zo. Op een gegeven moment duwt de lucht net zo hard omhoog als de zwaartekracht omlaag trekt. De snelheid verandert dan niet meer.</p>',
     meer: '<p>Aan het begin is er nog geen luchtweerstand. De raaklijn op t = 0 s zou bij een echte sprong dus een versnelling van 9,81 m/s² geven. In dit lab is een eenvoudiger model gebruikt, waarin de weerstand evenredig is met de snelheid.</p>' },

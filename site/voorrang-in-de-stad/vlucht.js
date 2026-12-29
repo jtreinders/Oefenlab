@@ -1,12 +1,16 @@
 // Vrij rondkijken: geen speler, geen score en geen wijziging van de wegsimulatie.
-const LIM = [65, 145], clamp = (x, a, b) => Math.max(a, Math.min(b, x));
+const LIM = [65, 145], KIJKHOEK = [5, 90], STANDAARD_KIJKHOEK = Math.atan2(1, .35) * 180 / Math.PI, clamp = (x, a, b) => Math.max(a, Math.min(b, x));
 export class Vlucht {
   constructor([x, y, z = 0], richting = 0) {
     this.begin = [x, y, z]; this.richting0 = richting; this.reset();
   }
-  reset() { [this.x, this.y, this.grond] = this.begin; this.richting = this.richting0; this.hoogte = 100; this.kijkhoek=.35; this.snelheid = 0; this.auto = false; this.rand = false; }
+  reset() { [this.x, this.y, this.grond] = this.begin; this.richting = this.richting0; this.hoogte = 100; this.kijkhoek = STANDAARD_KIJKHOEK; this.snelheid = 0; this.auto = false; this.rand = false; }
   draai(rad) { this.richting = Math.atan2(Math.sin(this.richting + rad), Math.cos(this.richting + rad)); }
-  kantel(delta) { if(Number.isFinite(delta)) this.kijkhoek=clamp(this.kijkhoek+delta,.12,.58); }
+  // Graden omlaag vanaf de horizon; de kijkhoek verandert nooit hoogte of beweging.
+  zetKijkhoek(graden) { if (Number.isFinite(graden)) this.kijkhoek = clamp(graden, ...KIJKHOEK); }
+  // Oude app: de drag gebruikte de horizontale/verticale verhouding, niet graden.
+  kantel(delta) { if (Number.isFinite(delta)) this.zetKijkhoek(Math.atan2(1, clamp(1 / Math.tan(this.kijkhoek * Math.PI / 180) + delta, .12, .58)) * 180 / Math.PI); }
+  kantelGraden(delta) { if (Number.isFinite(delta)) this.zetKijkhoek(this.kijkhoek + delta); }
   zetHoogte(m) { if (Number.isFinite(m)) this.hoogte = clamp(m, ...LIM); }
   stil() { this.auto = false; this.snelheid = 0; }
   stap(dt, invoer, gedekt) {
@@ -20,6 +24,12 @@ export class Vlucht {
     else { this.rand = true; this.stil(); }
     this.zetHoogte(this.hoogte + clamp(invoer.hoog || 0, -1, 1) * dt * 30);
   }
-  // Een neerwaartse kijkhoek houdt het zicht binnen de lokaal geladen tegels.
-  stand() { const z = this.grond + this.hoogte, f = this.hoogte * this.kijkhoek; return { positie: [this.x, z, -this.y], doel: [this.x + Math.cos(this.richting) * f, this.grond, -(this.y + Math.sin(this.richting) * f)] }; }
+  // De originele standaard is atan(1/.35) omlaag. De richting-afhankelijke omhoogvector
+  // voorkomt de lookAt-singulariteit op 90°: recht omlaag blijft voorwaarts boven in beeld.
+  stand() {
+    const p = this.kijkhoek * Math.PI / 180, z = this.grond + this.hoogte,
+      c = Math.cos(this.richting), s = Math.sin(this.richting), f = this.hoogte / Math.tan(p),
+      sp = Math.sin(p), cp = Math.cos(p);
+    return { positie: [this.x, z, -this.y], doel: [this.x + c * f, this.grond, -(this.y + s * f)], omhoog: [c * sp, cp, -s * sp] };
+  }
 }

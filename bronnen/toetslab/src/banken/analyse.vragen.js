@@ -1,6 +1,6 @@
 /* Vragenbank: Analysetechnieken (scheikunde, havo/vwo bovenbouw)
    Eigen vragen bij het lab Analysetechnieken: massaspectrometrie, IR,
-   ijklijn en gehaltebepaling met een titratie.
+   ijklijn, gehaltebepaling met een titratie en chromatografie.
    Velden: zie banken/LEESMIJ.txt. Geen tekst uit een methode. */
 (function(){
 const L=['../scheikunde/analyse/','Oefen dit bij Analysetechnieken'];
@@ -11,12 +11,13 @@ TOETSLAB.add({
   verhouding:{t:'Je vergeet de molverhouding',tip:'Gebruik de coëfficiënten uit de reactievergelijking.'},
  },
  id:'analyse', vak:'scheikunde', titel:'Analysetechnieken', jaren:[5,6], niveaus:['havo'], niveauNamen:{'havo':'havo/vwo'},
- omschrijving:'Massaspectrometrie, infraroodspectroscopie, ijklijn en gehaltebepaling.',
+ omschrijving:'Massaspectrometrie, infraroodspectroscopie, ijklijn, gehaltebepaling en chromatografie.',
  leerdoelen:[
   {id:'ms',t:'Je kunt een massaspectrum van een molecuul gebruiken: molecuulpiek, fragmenten, isotopen.',lab:L},
   {id:'ir',t:'Je kunt karakteristieke groepen herkennen in een IR-spectrum.',lab:L},
   {id:'ijk',t:'Je kunt een concentratie bepalen met een ijklijn.',lab:L},
   {id:'tit',t:'Je kunt een gehalte berekenen uit een titratie.',lab:L},
+  {id:'chrom',t:'Je kunt stoffen herkennen met chromatografie: Rf-waarde, retentietijd en piekoppervlak.',lab:L},
  ],
  vragen:[
  {id:'an01',rtti:'R',ld:'ms',type:'mc',q:'Wat is de molecuulpiek in een massaspectrum?',opts:['de piek van het hele molecuul min één elektron','de hoogste piek','de piek van het lichtste fragment','de piek van het eerste elektron'],a:0,ftag:{1:'basispiek'},uitleg:'De molecuulpiek geeft de molecuulmassa; de hoogste piek heet de basispiek.'},
@@ -32,6 +33,12 @@ TOETSLAB.add({
  {id:'an11',rtti:'T1',ld:'tit',type:'getal',q:'10,00 mL azijn wordt getitreerd met 0,100 M natronloog: 15,20 mL. CH₃COOH + OH⁻ → CH₃COO⁻ + H₂O. Hoeveel mmol ethaanzuur zat er in het monster (drie decimalen)?',a:1.52,tol:0.002,uitleg:'0,100 × 15,20 = 1,520 mmol OH⁻ = 1,520 mmol ethaanzuur (1 : 1).'},
  {id:'an12',rtti:'T2',ld:'tit',type:'getal',q:'Een maagtablet wordt getitreerd: 18,00 mL 0,500 M zoutzuur. CaCO₃ + 2 H₃O⁺ → Ca²⁺ + CO₂ + 3 H₂O. Hoeveel mg CaCO₃ (100,09 g/mol) zat er in de tablet (één decimaal)?',a:450.4,tol:0.3,ftag:'verhouding',uitleg:'9,000 mmol H₃O⁺ / 2 = 4,500 mmol CaCO₃ × 100,09 = 450,4 mg.'},
  {id:'an13',rtti:'I',ld:'tit',type:'mc',q:'Waarom gebruik je bij een maagtablet vaak een terugtitratie?',opts:['Calciumcarbonaat lost slecht op en reageert traag','Er is geen indicator','Zoutzuur is te zwak','Het tablet bevat geen calcium'],a:0,uitleg:'Je voegt een bekende overmaat zuur toe en titreert wat over is.'},
+ {id:'an14',rtti:'R',ld:'chrom',type:'mc',q:'Wat is de retentietijd bij gaschromatografie?',opts:['de tijd die een stof nodig heeft om door de kolom te gaan','de tijd waarin het hele mengsel verdampt','de breedte van een piek in minuten','de tijd tussen twee pieken'],a:0,uitleg:'Elke stof komt na een eigen tijd uit de kolom. Door die tijd te vergelijken met die van een zuivere stof herken je de stof.'},
+ {id:'an15',rtti:'T1',ld:'chrom',type:'getal',q:'Op een papierchromatogram staat een vlek 5,4 cm boven de startlijn. Het loopmiddelfront staat 7,5 cm boven de startlijn. Bereken de Rf-waarde (twee decimalen).',a:0.72,tol:0.005,uitleg:'Rf = afstand van de vlek / afstand van het front = 5,4 / 7,5 = 0,72. Een Rf-waarde is nooit groter dan 1.'},
+ {id:'an16',rtti:'T1',ld:'chrom',type:'getal',q:'Een kleurstof heeft een Rf-waarde van 0,45. Het loopmiddelfront staat 8,0 cm boven de startlijn. Hoeveel cm boven de startlijn verwacht je de vlek (één decimaal)?',a:3.6,tol:0.05,uitleg:'Afstand van de vlek = Rf × afstand van het front = 0,45 × 8,0 = 3,6 cm.'},
+ {id:'an17',rtti:'T2',ld:'chrom',type:'mc',q:'Een mengsel geeft twee vlekken, op 2,4 cm en 5,6 cm. Het front staat op 8,0 cm. Bij hetzelfde loopmiddel geldt: Rf(P) = 0,30, Rf(Q) = 0,56 en Rf(S) = 0,70. Welke stoffen kunnen in het mengsel zitten?',opts:['P en S','P en Q','Q en S','P, Q en S'],a:0,uitleg:'2,4 / 8,0 = 0,30 (P) en 5,6 / 8,0 = 0,70 (S). Bij 0,56 is geen vlek te zien.'},
+ {id:'an18',rtti:'T2',ld:'chrom',type:'getal',q:'Een gaschromatogram heeft drie pieken met oppervlak 360, 90 en 150. Elke stof geeft per gram even veel oppervlak. Wat is het massapercentage van de stof met piekoppervlak 90 (heel getal)?',a:15,tol:0.5,uitleg:'Totaal oppervlak = 360 + 90 + 150 = 600. Dus 90 / 600 × 100 % = 15 %.'},
+ {id:'an19',rtti:'I',ld:'chrom',type:'mc',q:'Een leerling herhaalt een papierchromatogram met een ander loopmiddel. Dezelfde kleurstof heeft nu een andere Rf-waarde. Hoe komt dat?',opts:['De kleurstof verdeelt zich anders over het papier en het loopmiddel','De kleurstof heeft een andere molecuulmassa gekregen','Het front is verder gelopen, dus de Rf-waarde wordt altijd groter','De Rf-waarde hangt af van de hoeveelheid kleurstof'],a:0,uitleg:'Hoe beter een stof oplost in het loopmiddel en hoe minder hij aan het papier hecht, hoe verder hij komt. Vergelijk Rf-waarden dus alleen bij hetzelfde loopmiddel.'},
  ]
 });
 })();

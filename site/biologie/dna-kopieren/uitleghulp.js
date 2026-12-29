@@ -8,7 +8,7 @@ pcrAnimatie('pcr-rondes');
 
 export const HULP = {
   /* ---------- Bouw van DNA ---------- */
-  'b-nucleotiden': {
+  'b-nucleotiden': { voorkennis: [{ naar: '../cellen/cellenlab.html', tekst: 'Cellen', waarom: 'Daar zie je waar het DNA in een cel ligt.' }],
     snap: `<p>Een nucleotide is één schakel van de DNA-ketting. Elke schakel heeft drie delen.</p>
 <div class="tabelvak"><table><thead><tr><th>deel</th><th>taak</th><th>verschilt per schakel?</th></tr></thead><tbody>
 <tr><td>fosfaatgroep</td><td>verbindt de schakel met de volgende</td><td>nee</td></tr>
@@ -72,8 +72,7 @@ export const HULP = {
 <p>Dat de basen binnenin zitten, is nuttig. De informatie is afgeschermd van stoffen in de cel die een base kunnen beschadigen. Om het DNA te lezen of te kopiëren, moet de helix eerst open.</p>`,
     meer: `<p>De helix is niet aan alle kanten gelijk. Er lopen twee groeven omheen: een brede en een smalle. In de brede groef zijn de randen van de basen van buitenaf te "voelen".</p>
 <p>Eiwitten die een gen moeten aan- of uitzetten, gebruiken dat. Ze herkennen een bepaalde volgorde van basen zonder de helix open te maken.</p>
-<p>De vorm werd in 1953 gevonden. Rosalind Franklin maakte de röntgenfoto waarop een kruis te zien is: het teken van een schroefvorm. Watson en Crick bouwden met die foto en de regel van Chargaff hun model.</p>`,
-    voorkennis: [{ naar: '../genen-aan-uit/index.html', tekst: 'Genen aan en uit', waarom: 'Daar zie je hoe eiwitten aan het DNA binden om een gen aan of uit te zetten.' }]
+<p>De vorm werd in 1953 gevonden. Rosalind Franklin maakte de röntgenfoto waarop een kruis te zien is: het teken van een schroefvorm. Watson en Crick bouwden met die foto en de regel van Chargaff hun model.</p>`
   },
   'b-histonen': {
     snap: `<p>Het probleem: in één celkern zit ongeveer twee meter DNA. De kern is zo klein dat je hem met het blote oog niet ziet.</p>
@@ -87,8 +86,7 @@ export const HULP = {
 <ul><li>Zit het DNA strak om de histonen, dan kunnen de enzymen er niet bij. Genen op die plek staan uit.</li>
 <li>Zit het losser, dan zijn de genen bereikbaar.</li></ul>
 <p>De cel regelt dat door kleine groepen aan de histonen te zetten of eraf te halen. Dat verandert hun lading en daarmee hoe strak het DNA vastzit.</p>
-<p>Bij replicatie moeten de nucleosomen even los. Achter de replicatievork worden ze direct weer opgebouwd, half uit oude en half uit nieuwe histonen.</p>`,
-    voorkennis: [{ naar: '../genen-aan-uit/index.html', tekst: 'Genen aan en uit', waarom: 'Daar zie je hoe groepen aan histonen een gen bereikbaar of onbereikbaar maken.' }]
+<p>Bij replicatie moeten de nucleosomen even los. Achter de replicatievork worden ze direct weer opgebouwd, half uit oude en half uit nieuwe histonen.</p>`
   },
   'b-chromosomen': {
     snap: `<p>De woorden lijken op elkaar. Zet ze naast elkaar.</p>
@@ -174,8 +172,7 @@ export const HULP = {
 <p>Ook de ene primer van de leidende streng wordt zo vervangen.</p>`,
     meer: `<p>Ligase is voor de cel een algemene reparateur. Elke breuk in één streng van het DNA wordt door ligase gedicht, ook na schade door straling of bij het herstellen van een fout.</p>
 <p>In het laboratorium is ligase een onmisbaar gereedschap. Wil een onderzoeker een gen in een stuk DNA van een bacterie zetten, dan knipt hij beide open met een knipenzym en plakt ze met ligase aan elkaar.</p>
-<p>Het polymerase dat de primers vervangt, is een ander enzym dan het polymerase dat de lange stukken bouwt. Het werkt langzamer.</p>`,
-    voorkennis: [{ naar: '../dna-veranderen/index.html', tekst: 'DNA veranderen en veredelen', waarom: 'Daar zie je hoe je met knipenzymen en ligase een gen in ander DNA zet.' }]
+<p>Het polymerase dat de primers vervangt, is een ander enzym dan het polymerase dat de lange stukken bouwt. Het werkt langzamer.</p>`
   },
   'k-semi': {
     snap: `<p><b>Semi</b> betekent half. <b>Conservatief</b> betekent behoudend. Van elk nieuw DNA-molecuul is de helft behouden uit het oude.</p>
@@ -456,8 +453,7 @@ export const HULP = {
     meer: `<p>De meeste SNP's doen niets. Ze liggen tussen genen, of ze veranderen een triplet in een ander triplet voor hetzelfde aminozuur.</p>
 <p>Een enkele ligt in een gen en verandert één aminozuur in het eiwit, of ligt in een stuk DNA dat regelt hoe vaak een gen wordt afgelezen. Die kan wel een verschil maken.</p>
 <p>Een voorbeeld: of je als volwassene lactose kunt verteren, hangt af van één SNP vlak voor het gen voor lactase.</p>
-<p>Ook de werking van medicijnen kan ervan afhangen. Sommige mensen breken een medicijn door een SNP langzamer af. Een arts kan de dosis daarop aanpassen.</p>`,
-    voorkennis: [{ naar: '../dna-naar-eiwit/index.html', tekst: 'Van DNA naar eiwit', waarom: 'Daar zie je wat één andere base doet met het eiwit dat een gen maakt.' }]
+<p>Ook de werking van medicijnen kan ervan afhangen. Sommige mensen breken een medicijn door een SNP langzamer af. Een arts kan de dosis daarop aanpassen.</p>`
   },
 
   vervolg: [

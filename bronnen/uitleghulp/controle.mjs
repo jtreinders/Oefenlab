@@ -123,7 +123,7 @@ const skLos = (naam, bestand, re) => ({ naam, vak: 'scheikunde', pagina: `scheik
 /* Stoffen, Scheidingsmethoden, Meten en eenheden, Atomen en ionen en Materiaaleigenschappen delen één bron (bronnen/stoffenlab/): stappen met een vaste uid, hulp in src/uitleghulp.js. */
 const stoffen = (naam, bestand, delen, vak = 'scheikunde') => { const hoort = id => delen.includes(id.split('-')[0]); return { naam, vak, pagina: `${vak}/${bestand}.html`,
   stappen: () => ['walks', 'rekenen', 'concentratie', 'onderbouw', 'scheidingsproef', 'deeltjes', 'deel3d', 'isotopen'].flatMap(f => alle(lees(`bronnen/stoffenlab/src/${f}.js`), /(?:uid:'|STEP_SCH\(')([a-z]+-[^']+)'/g)).filter(hoort),
-  hulp: async () => { await laad('site/scheikunde/uitlegbeeld.js'); await laad('site/scheikunde/stoffen-hulpbeelden.js'); await laad('bronnen/stoffenlab/src/uitleghulp.js'); await laad('site/natuurkunde/materialenlab-hulpbeelden.js'); await laad('site/natuurkunde/gaslab-hulpbeelden.js'); await laad('bronnen/stoffenlab/src/uitleghulp-gas.js'); return Object.fromEntries(Object.entries(window.HULP_STOFFEN).filter(([id]) => hoort(id))); } }; };
+  hulp: async () => { await laad('site/scheikunde/uitlegbeeld.js'); await laad('site/scheikunde/stoffen-hulpbeelden.js'); await laad('bronnen/stoffenlab/src/uitleghulp.js'); await laad('site/natuurkunde/materialenlab-hulpbeelden.js'); await laad('site/natuurkunde/gaslab-hulpbeelden.js'); await laad('bronnen/stoffenlab/src/uitleghulp-gas.js'); return { ...Object.fromEntries(Object.entries(window.HULP_STOFFEN).filter(([id]) => hoort(id))), ...(window.HULP_VERVOLG?.[bestand] && { vervolg: window.HULP_VERVOLG[bestand] }) }; } }; };
 
 /* Technieklabs (#2276, ronde 7). `techWalk`: stappen in WALK in index.html (Overbrengingen, Hydrauliek en ronde 10). `machines`: labs op techniek/machines/app.js,
    met de ID's in `stapIds` naast `steps`; elke stap moet een ID hebben. */
@@ -149,10 +149,13 @@ const onderbouwBio = (naam, pagina, map, hulpnaam, stappen) => ({ naam, vak: 'bi
 const UITLEG_ID = /\{id: '([^']+)', (?:niv: 'vwo', )?titel:/g;
 
 /* Rekenlabs: een stap is hier een vaardigheid (één knop per vaardigheid). Hulp voor alle rekenlabs staat in één bestand; vaardigheden uit site/rekenen/labs.js. */
-const { labPerId } = await laad('site/rekenen/labs.js'), REKENHULP = (await laad('site/wiskunde/rekenlab/uitleg/hulp.mjs')).HULP;
+const { labPerId, leerlijn } = await laad('site/rekenen/labs.js'), { skills: REKENSKILLS } = await laad('site/wiskunde/rekenlab/skills.mjs'), REKENHULP = (await laad('site/wiskunde/rekenlab/uitleg/hulp.mjs')).HULP;
 Object.assign(window.UitlegHulp.animaties, (await laad('site/wiskunde/rekenlab/uitleg/hulp-animaties.mjs')).ANIMATIES);
 const rekenen = id => { const lab = labPerId.get(id); return { naam: 'Rekenen, ' + lab.titel, vak: 'rekenen', pagina: `rekenen/${id}.html`,
   stappen: () => lab.vaardigheden,
+  /* Voorkennis en vervolg staan bij rekenlabs bovenaan de pagina (site/rekenen/lab.js), niet in de hulp. */
+  leerlijn: () => { const { voorkennis, vervolg } = leerlijn(id, REKENSKILLS), eigen = l => resolve(SITE, `rekenen/${l.id}.html`);
+    return { voor: voorkennis.map(eigen), na: [...vervolg.map(eigen), ...[...lab.verder || [], ...lab.wiskunde || []].map(([, p]) => resolve(SITE, p))] }; },
   hulp: async () => Object.fromEntries(Object.entries(REKENHULP).filter(([k]) => lab.vaardigheden.includes(k))) }; };
 const REKENLABS = ['hele-getallen', 'optellen-aftrekken', 'tafels', 'delen', 'rekenregels', 'delers-veelvouden', 'breuken', 'rekenen-met-breuken', 'kommagetallen', 'rekenen-met-kommagetallen', 'negatieve-getallen', 'machten-wortels', 'schatten-rekenmachine', 'procenten', 'verhoudingen', 'breuk-van-hoeveelheid', 'procentuele-verandering', 'snelheid-prijs', 'geld-budget', 'schaal', 'maten-omrekenen', 'tijd', 'omtrek-oppervlakte', 'cirkel', 'inhoud', 'ruimtefiguren', 'hoeken-figuren', 'plaats-symmetrie', 'pythagoras', 'tabellen', 'groei', 'patronen', 'grafieken', 'diagrammen', 'gemiddelde', 'kans', 'meten', 'formules', 'vergelijkingen'];
 
@@ -411,6 +414,9 @@ const LABS = [
   machineProef('Compoundmachine', 'stoomlab', 'compound', 'compound'),
   machineProef('Aandrijflijn', 'transmissielab', 'aandrijflijn', 'aandrijf'),
   machineProef('Scroll en ventiel', 'warmtepomplab', 'scroll-en-ventiel', 'scroll'),
+  machineProef('Drukvat', 'procesindustrielab', 'drukvat', 'drukvat'),
+  machineProef('Rook en regenwater', 'gebouwinstallatielab', 'rook-en-regenwater', 'rookregen'),
+  machineProef('Warmte terugwinnen', 'installatietechnieklab', 'warmte-terugwinnen', 'terugwin'),
   techWalk('Verbrandingsmotoren', 'motorenlab'),
   techWalk('Stoom en warmte', 'stoomlab'),
   techWalk('Warmtepomp en koelkast', 'warmtepomplab'),
@@ -543,6 +549,21 @@ const inRekenlab = new Set(REKENLABS.flatMap(id => labPerId.get(id).vaardigheden
 let fouten = 0; const fout = t => { fouten++; console.log('FOUT  ' + t); };
 const regels = [];
 for (const id of Object.keys(REKENHULP)) if (!inRekenlab.has(id)) fout(`Rekenen: hulp voor ${id}, maar het lab staat niet in REKENLABS`);
+/* Links naar andere labs, als volledig pad: uit de hulp van het lab, of uit de leerlijn (rekenlabs). */
+const verband = (lab, stappen, H) => {
+  const zonderIndex = p => p.replace(/\/index\.html$/, ''), pad = v => zonderIndex(resolve(dirname(resolve(SITE, lab.pagina)), v.naar.split(/[?#]/)[0]));
+  if (lab.leerlijn) { const l = lab.leerlijn(); return { voor: l.voor.map(zonderIndex), na: l.na.map(zonderIndex) }; }
+  return { voor: stappen.flatMap(id => H[id]?.voorkennis || []).filter(v => v.naar).map(pad), na: (H.vervolg || []).filter(v => v.naar).map(pad) };
+};
+const OP_ORDE = new Set(['natuurkunde', 'wiskunde', 'scheikunde', 'biologie', 'techniek', 'aardrijkskunde', 'nederlands', 'hoger onderwijs', 'lichamelijke opvoeding', 'maatschappijleer', 'geschiedenis', 'rekenen', 'engels', 'frans', 'duits']);
+const BEGINLAB = { 'Voornaamwoorden: I, me, my …': 'het begin van Engels', 'a of an': 'het eerste lidwoord bij Engels',
+  'être: je suis, tu es, il est …': 'het eerste werkwoord bij Frans', 'Lidwoorden: le, la, les, un, une, des': 'het begin van Frans',
+  'sein en haben': 'de eerste werkwoorden bij Duits', 'Lidwoorden: der, die, das, ein, eine': 'het begin van Duits', 'Hoofdletters, umlaut en ß': 'zo schrijf je Duits; daar is niets voor nodig', 'Getallen en data': 'woorden om te leren; daar is niets voor nodig',
+  'Rekenen, Hele getallen': 'het begin van rekenen', 'Starten met NaSk': 'het eerste lab van het vak', 'Zelfstandig naamwoord': 'de eerste woordsoort', 'Werkwoord': 'het begin van werkwoorden en zinsdelen',
+  'Teksten lezen': 'het eerste leeslab', 'Nederlands leren (NT2)': 'het begin voor wie Nederlands leert',
+  ...Object.fromEntries(['Voetbal', 'Volleybal', 'Basketbal', 'Handbal', 'Hockey', 'Korfbal'].map(naam => [naam, 'spelregels; daar is geen leerstof voor nodig'])) };
+/* Labs die bewust geen vervolg tonen, met de reden. */
+const ZONDER_VERVOLG = { 'Voortplanting': 'de laatste stap is Waar kun je terecht; een rijtje labs leidt daar af' };
 for (const lab of LABS) {
   const stappen = await lab.stappen(), H = await lab.hulp(), map = dirname(resolve(SITE, lab.pagina));
   if (!stappen.length) fout(`${lab.naam}: geen uitlegstappen gevonden`);
@@ -568,9 +589,28 @@ for (const lab of LABS) {
   for (const k of Object.keys(H)) if (k !== 'vervolg' && !stappen.includes(k)) fout(`${lab.naam}: hulp voor onbekende stap ${k}`);
   if (H.vervolg && (H.vervolg.length < 1 || H.vervolg.length > 3)) fout(`${lab.naam}: vervolg heeft niet 1 tot 3 links`);
   (H.vervolg || []).forEach(v => link(v, 'vervolg'));
-  regels.push({ lab, n: stappen.length, snap, meer, zonder, ws: snap ? Math.round(ws / snap) : 0, wm: meer ? Math.round(wm / meer) : 0 });
+  /* Vakken die op orde zijn (#2810): elk lab heeft voorkennis (of is een beginlab) en een vervolg, en een lab is nooit allebei. */
+  if (OP_ORDE.has(lab.vak)) {
+    const { voor, na } = verband(lab, stappen, H);
+    if (lab.leerlijn) for (const p of [...voor, ...na]) if (!existsSync(p) && !existsSync(resolve(p, 'index.html'))) fout(`${lab.naam}: ${p.slice(SITE.length + 1)} bestaat niet`);
+    if (!voor.length && !BEGINLAB[lab.naam]) fout(`${lab.naam}: geen voorkennis uit een ander lab`);
+    if (!na.length && !ZONDER_VERVOLG[lab.naam]) fout(`${lab.naam}: geen vervolg naar een ander lab`);
+    for (const p of na) if (voor.includes(p)) fout(`${lab.naam}: ${p.slice(SITE.length + 1)} is voorkennis én vervolg`);
+  }
+  lab.H = H; regels.push({ lab, stappen, n: stappen.length, snap, meer, zonder, ws: snap ? Math.round(ws / snap) : 0, wm: meer ? Math.round(wm / meer) : 0 });
 }
 for (const [naam, a] of Object.entries(window.UitlegHulp.animaties)) for (const t of [0, 0.25, 0.5, 0.75, 1]) { const r = a.teken(t); if (!r.svg.startsWith('<svg') || !r.tekst) fout(`animatie ${naam}: geen beeld of tekst bij t = ${t}`); }
 for (const r of regels) console.log(`${fouten ? '  ' : 'ok'}  ${r.lab.naam}: ${r.n} stappen · ${r.snap} × Ik snap het nog niet (gem. ${r.ws} woorden) · ${r.meer} × Leg me meer uit (gem. ${r.wm} woorden) · ${r.zonder.length} zonder knop`);
+/* --verbanden [vak]: per lab de voorkennis en het vervolg naar andere labs, en de telling per vak (issue: voorkennis en vervolg per vak). */
+if (process.argv.includes('--verbanden')) {
+  const wil = process.argv[process.argv.indexOf('--verbanden') + 1], tel = {};
+  for (const r of regels) {
+    const kort = p => p.slice(SITE.length + 1), { voor: v0, na: n0 } = verband(r.lab, r.stappen, r.lab.H), voor = [...new Set(v0)].map(kort), na = n0.map(kort);
+    const t = tel[r.lab.vak] ??= { labs: 0, voorkennis: 0, vervolg: 0, beide: 0 };
+    t.labs++; if (voor.length) t.voorkennis++; if (na.length) t.vervolg++; if (voor.length && na.length) t.beide++;
+    if (wil === r.lab.vak) console.log(`${r.lab.naam} (${r.lab.pagina})\n    voorkennis: ${voor.join(', ') || '-'}\n    vervolg:    ${na.join(', ') || '-'}`);
+  }
+  console.table(tel);
+}
 if (process.argv.includes('--verslag')) for (const r of regels) { console.log(`\n### ${r.lab.naam} (${r.lab.vak})`); r.zonder.forEach(z => console.log('- ' + z)); }
 process.exit(fouten ? 1 : 0);

@@ -220,7 +220,7 @@ export const HULP = {
   'analyse-formule': { geen: 'De formules oefen je stap voor stap bij Oefenen, met een hint per vraag.' },
   'analyse-onderzoek': { geen: ONDERZOEK },
   vervolg: [
-    { naar: '../regeltechnieklab/index.html', tekst: 'Regeltechniek', waarom: 'Daar gebruik je een meting om iets bij te sturen.' },
-    { naar: '../storingsdiagnoselab/index.html', tekst: 'Storingzoeken', waarom: 'Daar zoek je met metingen uit wat er kapot is.' }
+    { naar: '../procesindustrielab/index.html', tekst: 'Procestechniek', waarom: 'Daar gebruik je metingen om een fabriek te besturen.' },
+    { naar: '../roboticalab/index.html', tekst: 'Robotica', waarom: 'Daar zie je hoe een robot zijn sensoren gebruikt.' }
   ]
 };

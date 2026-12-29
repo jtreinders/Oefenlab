@@ -51,7 +51,8 @@ def play_trial(page, route):
 def desktop(page, route):
     open_lab(page, route)
     expect(page.get_by_role('tab', name='Vrij proberen')).to_have_attribute('aria-selected', 'true')
-    expect(page.locator('[data-animatie-pauze]')).to_have_text('▶ Afspelen')
+    expect(page.locator('[data-animatie-pauze]')).to_have_text('Afspelen')
+    expect(page.locator('[data-animatie-pauze]')).to_have_attribute('aria-pressed','true')
     expect(page.get_by_role('link', name='Terug naar Techniek')).to_have_attribute('href', route.split('/techniek/')[0] + '/index.html#vak-techniek')
     for module in MODULES:
         select(page, '#module', module)

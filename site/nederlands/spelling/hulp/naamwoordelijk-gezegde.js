@@ -3,7 +3,7 @@
 import { anim, Z, P, geen, vloer } from '../../../gedeeld/taalbeeld.js';
 
 export default {
-  wat: {
+  wat: { voorkennis: [{ naar: 'soorten-werkwoorden.html?tab=uitleg', tekst: 'Soorten werkwoorden', waarom: 'Daar leer je wat een koppelwerkwoord is.' }],
     snap: P('Vervang het werkwoord door <b>=</b>. <i>De lucht is grijs</i> wordt: lucht <b>=</b> grijs. Dat klopt! Dan is het een naamwoordelijk gezegde.', '<i>De lucht trekt open.</i> Lucht = open? Nee, er <b>gebeurt</b> iets. Dan is het een werkwoordelijk gezegde.')
       + anim('nl-ng-is', 'Bij is kun je een isgelijkteken zetten. Bij rolt gebeurt er iets.', [
         ['De bal is rood.', { ...Z(45, 'de_bal*3 is*2 rood*2'), a: ['bal', 180, 182, { z: 2, k: '#e0594f' }] }],
@@ -20,5 +20,5 @@ export default {
       ])
   },
   ...geen({ 'vb-is': 'Zelfde punt als bij de uitleg bovenaan, waar de hulp staat.', 'vb-wil': 'De hulpwerkwoorden horen bij het gezegde; dat staat er al.', 'vb-zijn': 'Een plaats is geen eigenschap; dat staat er al.', 'zo-doe-je-het': 'De stappen zijn vragen; in beeld staan ze bij de uitleg en bij wordt.' }),
-  vervolg: [{ naar: 'soorten-werkwoorden.html?tab=uitleg', tekst: 'Soorten werkwoorden', waarom: 'Daar leer je koppelwerkwoorden herkennen.' }]
+  vervolg: [{ naar: 'samengestelde-zin.html?tab=uitleg', tekst: 'Samengestelde zin', waarom: 'Daar ontleed je zinnen met meer dan één gezegde.' }]
 }

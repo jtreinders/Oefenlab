@@ -10,7 +10,8 @@ export default {
         ['Nu: ich bin müde.', { ...Z(35, 'ich v:bin*3 müde'), ...tijdlijn(160, 260, { zonderLater: 1 }), p: ['pop', 260, 150] }],
         ['Gisteren, lang: ich bin müde gewesen.', { ...Z(35, 'ich v:bin*3 müde gewesen*3'), ...tijdlijn(160, 260, { zonderLater: 1 }), p: ['pop', 90, 150], m: ['maan', 130, 120] }],
         ['Gisteren, kort: ich war müde.', { ...Z(35, 'ich v:war*2 müde'), ...tijdlijn(160, 260, { zonderLater: 1 }), p: ['pop', 90, 150], m: ['maan', 130, 120] }]
-      ])
+      ]),
+    voorkennis: [{ naar: 'sein-haben.html?tab=uitleg', tekst: 'sein en haben', waarom: 'Daar leer je de tegenwoordige tijd.' }]
   },
   ...geen({ 'vb-war': 'Een vorm uit de tabel.', 'vb-hattest': 'De uitgangen worden uitgelegd bij Zo doe je het.', 'vb-waren': 'De uitgangen worden uitgelegd bij Zo doe je het.' }),
   'zo-doe-je-het': {
@@ -22,5 +23,7 @@ export default {
         ['sie waren: + en.', { ...Z(50, 'o:sie war*3 +u:en*2'), q: ['pop', 145, 182, { k: 6 }], r: ['pop', 180, 182, { k: 4 }], s: ['pop', 215, 182, { k: 2 }] }]
       ])
   },
-  vervolg: [{ naar: 'perfekt.html?tab=uitleg', tekst: 'Perfekt', waarom: 'De andere werkwoorden gebruik je bij het praten vaak in die verleden tijd.' }]
+  vervolg: [
+    { naar: 'praeteritum-regelmatig.html?tab=uitleg', tekst: 'Verleden tijd: wohnte, arbeitete', waarom: 'Daar leer je de verleden tijd van gewone werkwoorden.' }
+  ]
 }

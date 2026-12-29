@@ -52,7 +52,7 @@ registreer(animaties);
 
 export const HULP = {
   'pl-delen': { geen: 'De tekening benoemt de vier delen.' },
-  'pl-vast': { snap: `<p>Waarom gaat de drager langzamer dan het wiel dat duwt? Leg een plank op een ronde paal en kijk.</p>
+  'pl-vast': { voorkennis: [{ naar: 'index.html', tekst: 'Overbrengingen', waarom: 'Daar zie je eerst hoe gewone tandwielen elkaar aandrijven.' }], snap: `<p>Waarom gaat de drager langzamer dan het wiel dat duwt? Leg een plank op een ronde paal en kijk.</p>
       <div data-uh-anim="tr-plank"></div>
       <p>De paal is het planeetwiel. De grond is het vaste ringwiel en de plank is het zonnewiel. De drager zit vast aan het midden van de paal.</p>` },
   'pl-achteruit': { geen: 'Twee wielen met een tussenwiel staan al uitgelegd bij Tandwielen en versnellingsbak.' },
@@ -90,7 +90,6 @@ export const HULP = {
       <p>De draaiende as trekt olie de smalle spleet in. Daar loopt de druk op, net als onder de ski.</p>` },
   'gl-kromme': { geen: 'Verander het toerental en volg het punt in het diagram.' },
   vervolg: [
-    { naar: '../mechanismenlab/index.html', tekst: 'Mechanismen', waarom: 'Daar vind je ook de plaatkoppeling en het kogellager.' },
-    { naar: 'index.html', tekst: 'Tandwielen en versnellingsbak', waarom: 'De handgeschakelde bak en het differentieel.' }
+    { naar: '../mechanismenlab/index.html', tekst: 'Lagers, koppelingen en mechanismen', waarom: 'Daar bekijk je de lagers en koppelingen die een as dragen en verbinden.' }
   ]
 };

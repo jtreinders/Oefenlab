@@ -10,7 +10,8 @@ export default {
         ['Je + ai: twee klinkers naast elkaar.', { ...Z(45, 'j +e*2 ai*3'), m: ['mond', 180, 160, { z: 1.6 }] }],
         ['Ze botsen. Dat zegt niet lekker.', { ...Z(45, 'j +e*2 +ai*3'), m: ['mond', 180, 160, { z: 1.6, open: 1 }], k: ['kruis', 240, 160] }],
         ["De e valt weg: j'ai.", { ...Z(45, "j:j' +ai*3"), m: ['mond', 180, 160, { z: 1.6 }], k: ['vink', 240, 160] }]
-      ])
+      ]),
+    voorkennis: [{ naar: 'etre.html?tab=uitleg', tekst: 'être: je suis, tu es, il est …', waarom: 'Daar leer je je, tu, il en de andere personen.' }]
   },
   'vb-ont': {
     snap: P(`${e('Ont')} en ${e('sont')} schelen maar één letter. ${e('Ont')} is <b>hebben</b>. ${e('Sont')} is <b>zijn</b>.`, `Vul het Nederlands in. ${e('Ils ont un vélo')}: zij <b>hebben</b> een fiets. ${e('Ils sont petits')}: zij <b>zijn</b> klein.`)

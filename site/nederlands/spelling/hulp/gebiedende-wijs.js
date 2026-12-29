@@ -3,7 +3,7 @@
 import { anim, Z, P, geen } from '../../../gedeeld/taalbeeld.js';
 
 export default {
-  wat: {
+  wat: { voorkennis: [{ naar: '../grammaticalab/onderwerp.html?tab=uitleg', tekst: 'Onderwerp', waarom: 'Daar leer je wat het onderwerp is. In de gebiedende wijs ontbreekt dat.' }],
     snap: P('Vergelijk <i>Jij loopt door</i> met <i>Loop door!</i> In de opdracht is <i>jij</i> verdwenen. De <b>t</b> hoorde bij <i>jij</i>. Dus die gaat mee.', 'Wat overblijft is de kale ik-vorm: <i>loop</i>. Geen onderwerp, geen t.')
       + anim('nl-gw-loop', 'Jij verdwijnt en neemt de t mee.', [
         ['Jij loopt door. Een gewone zin.', { ...Z(45, 'jij*2 loop*3 +t*2 door'), p: ['pop', 80, 182] }],
@@ -20,5 +20,5 @@ export default {
       ])
   },
   ...geen({ 'vb-kom': 'Zelfde punt als bij de uitleg bovenaan, waar de hulp staat.', 'vb-word': 'Geen jij, dus geen t; dat staat in beeld bij de uitleg bovenaan.', 'vb-wees': 'Een eigen vorm om te onthouden; dat staat er al.', 'vb-houd': 'Geen jij, dus geen t; dat staat in beeld bij de uitleg bovenaan.', 'zo-doe-je-het': 'Korte stappen; de lastige punten staan bij de uitleg en bij komt.' }),
-  vervolg: [{ naar: 'pv-tegenwoordige-tijd.html?tab=uitleg', tekst: 'Persoonsvorm: tegenwoordige tijd', waarom: 'Daar oefen je wanneer er wel een t achter komt.' }]
+  vervolg: [{ naar: 'pv-tegenwoordige-tijd.html?tab=uitleg', tekst: 'Persoonsvorm: tegenwoordige tijd', waarom: 'Daar leer je de andere vormen van de tegenwoordige tijd.' }]
 }

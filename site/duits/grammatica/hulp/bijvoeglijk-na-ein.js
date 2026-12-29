@@ -36,5 +36,7 @@ export default {
       ]),
     voorkennis: [{ naar: 'mein-kein-naamvallen.html?tab=uitleg', tekst: 'Mein en kein in elke naamval', waarom: 'Je moet de uitgang van mein en kein herkennen.' }]
   },
-  vervolg: [{ naar: 'vergelijken.html?tab=uitleg', tekst: 'Vergelijken', waarom: 'Daar maak je van klein kleiner en am kleinsten.' }]
+  vervolg: [
+    { naar: 'vergelijken.html?tab=uitleg', tekst: 'Vergelijken', waarom: 'Daar maak je van klein kleiner en am kleinsten.' }
+  ]
 };

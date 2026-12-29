@@ -69,12 +69,15 @@ export const HULP = {
   ...geen('Het beeld zet beide worpen naast elkaar.', 'we-arm'),
   'we-hoek': {meer: hulp('we-hoogte', 'Waarom is 45° niet altijd de beste hoek? Gooi je <strong>van hoger</strong>, dan is de bal sowieso langer onderweg. Hij moet immers ook nog dat extra stuk omlaag.', 'Je hoeft hem dan minder omhoog te gooien om tijd te winnen. Je kunt meer van je kracht naar voren gebruiken. Hoe hoger je loslaat en hoe zachter je gooit, hoe groter dit verschil. In de animatie is de luchtweerstand weggelaten.')},
   'kr-arm': {snap: hulp('kr-tas', 'Een zware tas draag je liever dicht tegen je aan. De tas wordt niet zwaarder als je je arm strekt. Alleen de <strong>afstand</strong> wordt groter.', 'Die afstand meet je niet langs je arm, maar recht opzij: van het gewricht tot de lijn waarlangs de last trekt.')},
-  'kr-moment': {snap: hulp('kr-wip', 'Bij draaien telt niet alleen hoe zwaar iets is, maar ook <strong>hoe ver</strong> het van het draaipunt zit.', 'Op een wip kan een licht kind een zwaar kind optillen, als het verder naar achteren gaat zitten. Je heup is het midden van de wip. De last zit aan de ene kant, je spieren trekken aan de andere.')},
+  'kr-moment': { voorkennis: [{ naar: '../hefbomen-katrollen.html', tekst: 'Hefbomen en katrollen', waarom: 'Daar leer je hoe een hefboom en een moment werken.' }],snap: hulp('kr-wip', 'Bij draaien telt niet alleen hoe zwaar iets is, maar ook <strong>hoe ver</strong> het van het draaipunt zit.', 'Op een wip kan een licht kind een zwaar kind optillen, als het verder naar achteren gaat zitten. Je heup is het midden van de wip. De last zit aan de ene kant, je spieren trekken aan de andere.')},
   ...geen('Past de momentarm van de vorige stappen toe; het beeld vergelijkt twee uitvoeringen.', 'kr-dicht', 'kr-squat'),
   'ba-steunvlak': {snap: hulp('ba-elastiek', 'Het steunvlak is meer dan je voetzolen. Ook de vloer <strong>tussen</strong> je voeten telt mee.', 'Leg in gedachten een strak elastiek om alles waarmee je de grond raakt. Wat erbinnen ligt, is je steunvlak. Een wandelstok of een hand op de grond maakt het dus ook groter.')},
   'ba-zwaartepunt': {snap: hulp('ba-doos', 'Je gewicht zit verspreid over je hele lichaam. Maar je mag doen alsof het in <strong>één punt</strong> zit: het zwaartepunt.', 'Laat vanaf dat punt een lijn recht naar beneden zakken. Komt die tussen je voeten uit, dan sta je. Komt hij ernaast uit, dan val je om, net als de doos.')},
   ...geen('Past het steunvlak en het zwaartepunt toe; het beeld vergelijkt één voet en twee voeten.', 'ba-klein'),
   ...geen('Een aanwijzing om de grafiek af te lezen.', 'pr-tijd', 'pr-helling', 'pr-vergelijk'),
   'pr-omkeer': {snap: hulp('pr-trap', '<strong>Hoogte</strong> en <strong>afgelegde weg</strong> zijn twee verschillende dingen. De hoogte zegt waar je bent. De afgelegde weg telt alles op wat je onderweg hebt gedaan.', 'Een stappenteller loopt daarom gewoon door als je de trap weer af gaat.')},
-  vervolg: [{naar: '../krachten/index.html', tekst: 'Krachten', waarom: 'Je hebt gezien hoe de vloer terugduwt. Daar leer je krachten tekenen en vergelijken.'}, {naar: '../tactieklab/index.html', tekst: 'Tactiek bij teamsporten', waarom: 'Van één beweging naar samen spelen.'}]
+  vervolg: [
+    { naar: '../../biologie/trainingslab/index.html', tekst: 'Trainen en conditie', waarom: 'Daar maak je een schema om beter te worden.' },
+    { naar: '../krachten/index.html', tekst: 'Krachten', waarom: 'Daar teken je de krachten op een voorwerp.' }
+  ]
 };

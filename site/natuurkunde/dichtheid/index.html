@@ -82,7 +82,7 @@
 <p>Ontdek wat dichtheid is, vanaf groep 7 en 8 tot klas 1. Vergelijk blokken op een weegschaal, kijk naar de deeltjes, reken uit hoeveel gram één kubusje weegt, laat blokken drijven of zinken en bouw een laagjestoren van honing, siroop, water en olie. In klas 1 reken je met ρ = m : V.</p>
 <p>Natuurkunde · NaSk basis · beide</p>
 <p>Verwante onderdelen:</p>
-<ul><li><a href="../../natuurkunde/waterlab/index.html">Water</a></li><li><a href="../../natuurkunde/nask-startlab/index.html">Starten met NaSk</a></li><li><a href="../../natuurkunde/veilig-werken/index.html">Veilig werken en practicummateriaal</a></li><li><a href="../../natuurkunde/meetinstrumenten/index.html">Meetinstrumenten aflezen</a></li><li><a href="../../natuurkunde/onderzoeken/index.html">Onderzoeken</a></li><li><a href="../../natuurkunde/rekenen-met-formules/index.html">Rekenen met formules</a></li></ul>
+<ul><li><a href="../../natuurkunde/waterlab/index.html">Water</a></li><li><a href="../../natuurkunde/leerlijnen/index.html">Leerlijnen vmbo</a></li><li><a href="../../natuurkunde/nask-startlab/index.html">Starten met NaSk</a></li><li><a href="../../natuurkunde/veilig-werken/index.html">Veilig werken en practicummateriaal</a></li><li><a href="../../natuurkunde/meetinstrumenten/index.html">Meetinstrumenten aflezen</a></li><li><a href="../../natuurkunde/onderzoeken/index.html">Onderzoeken</a></li></ul>
 </details>
 <!-- /over-dit-onderdeel -->
 <script type="module">
@@ -497,7 +497,7 @@ function renderUitleg(){
   $('#left').innerHTML=`<section class="card walk"><h2>Stap voor stap</h2>
     <div class="wprog">Stap ${W+1} van ${WALK.length}<span class="wdots">${WALK.map((_,i)=>`<button type="button" aria-label="Stap ${i+1}" class="${i<W?'done':''} ${i===W?'on':''}" data-w="${i}"></button>`).join('')}</span></div>
     <div class="wstep"><h3>${w.t}</h3><p>${w.p}</p></div>
-    ${UitlegHulp.html(w.id,HULP,{titel:w.t})}
+    ${UitlegHulp.html(w.id,HULP,{titel:w.t,laatste:W===WALK.length-1})}
     <div class="actions"><button type="button" class="btn sec" id="wvor" ${W===0?'disabled':''}>← Vorige</button><button type="button" class="btn" id="wvol" ${W===WALK.length-1?'disabled':''}>Volgende →</button><button type="button" class="btn sec" id="wspeel">${speel?'⏸ Stop afspelen':'▶ Speel alles af'}</button></div></section>
     <section class="card"><h2>Samengevat</h2>
       <p><b>Dichtheid</b> zegt hoe zwaar een stof is voor zijn grootte: hoeveel gram één kubusje (1 cm³) weegt.</p>

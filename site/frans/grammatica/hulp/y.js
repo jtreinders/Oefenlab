@@ -10,7 +10,8 @@ export default {
         ['Je vais à la maison. Een plaats.', { ...Z(45, 'je vais*3 o:à_la_maison*2'), p: ['pop', 70, 182], h: ['huis', 270, 182, { z: 1.5 }] }],
         ['De plaats ken je al. De invaller is y.', { ...Z(45, 'je vais*3 o:y*2'), p: ['pop', 130, 182], h: ['huis', 270, 182, { z: 1.5 }] }],
         ["Y springt voor vais. Je wordt j': j'y vais.", { ...Z(45, "je:j' +o:y*2 vais*3"), p: ['pop', 215, 182], h: ['huis', 270, 182, { z: 1.5 }] }]
-      ])
+      ]),
+    voorkennis: [{ naar: 'a-de-lidwoord.html?tab=uitleg', tekst: 'au, aux, du, des: à en de met een lidwoord', waarom: 'Daar leer je au, à la en aux. Zo herken je de plaats.' }]
   },
   ...geen({ 'vb-y': 'Zelfde punt als bij de uitleg bovenaan, waar de hulp staat.', 'vb-n-y': 'De ontkenning gaat om y en het werkwoord heen; dat staat er al.', 'vb-y-2': 'De plaats bij een heel werkwoord staat al in stap 3.' }),
   'zo-doe-je-het': {
