@@ -46,7 +46,12 @@ class Lijn {
 
 /* ---------- wegennet ---------- */
 export class Net {
-  constructor(D) { this.scholen = D.school || [];
+  constructor(D, stad = '') { this.scholen = D.school || [];
+    // Tijdelijke onderwijsroutebeperking (#2836/#2839), geen wijziging aan wegtoegang of verkeersregels.
+    const U = stad === 'utrecht' && !D.water, delen = [[7875,16501,8997,15213,9081],[7923,13798,9067,12477,8951],[7856,12483,8953,11898,8910],[7852,11904,8912,10709,8821],[7865,10710,8820,10327,8813],[7824,14603,9088,13840,9099]];
+    // De IDs horen bij deze gecontroleerde kaartversie; na een andere kaartbouw niet stilzwijgend een andere straat uitsluiten.
+    this.routeBronOnzeker = U && delen.some(([i,x,y,a,b]) => { const w=D.wegen[i]; return w?.n !== 'Biltstraat' || w.t !== 'RB' || w.p[0] !== x || w.p[1] !== y || w.p.at(-2) !== a || w.p.at(-1) !== b; });
+    this.onzekereAutoroutes = U ? new Set(this.routeBronOnzeker ? D.wegen.keys() : delen.map(d=>d[0])) : null;
     this.water = !!D.water; this.toeter = D.toeter || null; this.zetTram(D.tram);
     this.wegen = D.wegen; this.knopen = D.knopen.map(([x, y, t, zeker, ar], id) => ({ id, x, y, t, zeker, ar: ar.map(([e, s, stop, r, tand]) => ({ e, s, stop, rang: ['gelijk', 'hoofd', 'zij'][r], tand })) }));
     this.rij = new Map(); this.vbs = new Map(); this.zn = new Map(); this.vak = new Map();
@@ -132,50 +137,59 @@ export class Net {
   }
 
   /* ---------- route zoeken ---------- */
-  route(soort, van, doel, mag = () => true, kort = false, max = 1e9) { // kortste weg; toestand = weg + rijrichting; doel mag een lijst zijn
-    const D = Array.isArray(doel) ? doel : [doel]; doel = -1;
+  planFilter(soort) { return soort === 'auto' ? this.onzekereAutoroutes : null; }
+  planToegestaan(soort, q) { const v = this.planFilter(soort); return !!q?.length && (!v || q.every(n => !v.has(n >> 1))); }
+  snelheidOnzeker(w) { return !!this.onzekereAutoroutes && !!w && (this.routeBronOnzeker || w.i === 7824); }
+  route(soort, van, doel, mag = () => true, kort = false, max = 1e9, vermijd = null) { // kortste weg; toestand = weg + rijrichting; doel mag een lijst zijn
+    const D = (Array.isArray(doel) ? doel : [doel]).filter(q => !vermijd?.has(q >> 1)); doel = -1;
+    if (vermijd?.has(van >> 1) || !D.length) return null;
     const N = this.wegen.length * 2, d = new Float64Array(N).fill(1e9), v = new Int32Array(N).fill(-1), H = [[0, van]]; d[van] = 0;
     while (H.length) { let m = 0; const [c, q] = H[0], l = H.pop(); if (H.length) { H[0] = l; for (;;) { const a = 2 * m + 1; if (a >= H.length) break; const b = a + 1 < H.length && H[a + 1][0] < H[a][0] ? a + 1 : a; if (H[b][0] >= H[m][0]) break; [H[b], H[m]] = [H[m], H[b]]; m = b; } }
       if (c > d[q]) continue; if (c > max) return null; if (D.includes(q) && q !== van) { doel = q; break; } const w = this.wegen[q >> 1], ri = q & 1, k = this.knopen[ri ? w.a : w.b], i = k.ar.findIndex(a => a.e === w.i && a.s === (ri ? 0 : 1)); if (!mag(k)) continue;
-      for (const j of this.keuzes(k, i, soort)) { const a = k.ar[j], n = a.e * 2 + this.uit(a), c2 = kort ? c + this.wegen[a.e].L * (this.wegen[a.e].t === 'ERF' ? 1.3 : 1) + (this.richting(k, i, j) === 'rechtdoor' ? 0 : 3) : c + this.wegen[a.e].L * (this.wegen[a.e].t === 'ERF' ? 2 : this.wegen[a.e].t === 'HR' ? this.hrf ?? 1.6 : 1) + (k.zeker ? -8 : 14) + (this.richting(k, i, j) === 'rechtdoor' ? 0 : 6); const cc = Math.max(c + 1, c2); if (cc < d[n]) { d[n] = cc; v[n] = q; H.push([cc, n]); let x = H.length - 1; while (x) { const p = (x - 1) >> 1; if (H[p][0] <= H[x][0]) break; [H[p], H[x]] = [H[x], H[p]]; x = p; } } } }
+      for (const j of this.keuzes(k, i, soort)) { const a = k.ar[j], n = a.e * 2 + this.uit(a); if (vermijd?.has(a.e)) continue; const c2 = kort ? c + this.wegen[a.e].L * (this.wegen[a.e].t === 'ERF' ? 1.3 : 1) + (this.richting(k, i, j) === 'rechtdoor' ? 0 : 3) : c + this.wegen[a.e].L * (this.wegen[a.e].t === 'ERF' ? 2 : this.wegen[a.e].t === 'HR' ? this.hrf ?? 1.6 : 1) + (k.zeker ? -8 : 14) + (this.richting(k, i, j) === 'rechtdoor' ? 0 : 6); const cc = Math.max(c + 1, c2); if (cc < d[n]) { d[n] = cc; v[n] = q; H.push([cc, n]); let x = H.length - 1; while (x) { const p = (x - 1) >> 1; if (H[p][0] <= H[x][0]) break; [H[p], H[x]] = [H[x], H[p]]; x = p; } } } }
     if (doel < 0 || v[doel] < 0) return null; const u = [doel]; while (u[0] !== van) u.unshift(v[u[0]]); return u;
   }
   stappen(r) { return r.slice(0, -1).map((q, n) => { const w = this.wegen[q >> 1], ri = q & 1, k = this.knopen[ri ? w.a : w.b], z = this.wegen[r[n + 1] >> 1]; return { k, i: k.ar.findIndex(a => a.e === w.i && a.s === (ri ? 0 : 1)), j: k.ar.findIndex(a => a.e === z.i && a.s === (r[n + 1] & 1)) }; }); }
   // Welke wegvakken (met rijrichting) hangen samen? b = goed als begin, e = goed als eind, v = allebei.
-  bereik(soort) {
-    this.ber ??= {}; if (this.ber[soort]) return this.ber[soort]; const N = this.wegen.length * 2, uit = [], terug = Array.from({ length: N }, () => []);
-    for (let q = 0; q < N; q++) { const w = this.wegen[q >> 1], ri = q & 1; uit[q] = []; if (!this.mag(w, ri, soort)) continue; const k = this.knopen[ri ? w.a : w.b], i = k.ar.findIndex(a => a.e === w.i && a.s === (ri ? 0 : 1)); for (const j of this.keuzes(k, i, soort)) { const a = k.ar[j], n = a.e * 2 + this.uit(a); uit[q].push(n); terug[n].push(q); } }
+  bereik(soort, vermijd = null) {
+    // Gescheiden caches: de vrije rit/OV behoudt de oorspronkelijke graaf.
+    this.ber ??= {}; this.berPlan ??= new WeakMap();
+    if (vermijd && !this.berPlan.has(vermijd)) this.berPlan.set(vermijd, {});
+    const cache = vermijd ? this.berPlan.get(vermijd) : this.ber; if (cache[soort]) return cache[soort]; const N = this.wegen.length * 2, uit = [], terug = Array.from({ length: N }, () => []);
+    for (let q = 0; q < N; q++) { const w = this.wegen[q >> 1], ri = q & 1; uit[q] = []; if (!this.mag(w, ri, soort) || vermijd?.has(w.i)) continue; const k = this.knopen[ri ? w.a : w.b], i = k.ar.findIndex(a => a.e === w.i && a.s === (ri ? 0 : 1)); for (const j of this.keuzes(k, i, soort)) { const a = k.ar[j], n = a.e * 2 + this.uit(a); if (vermijd?.has(a.e)) continue; uit[q].push(n); terug[n].push(q); } }
     const loop = (G, s) => { const S = new Set([s]), l = [s]; while (l.length) for (const n of G[l.pop()]) if (!S.has(n)) { S.add(n); l.push(n); } return S; }; let best = null;
     for (let t = 0; t < 30; t++) { const s = (t * 7919 + 13) % N; if (!uit[s].length || best?.v.has(s)) continue; const e = loop(uit, s), b = loop(terug, s), v = new Set([...e].filter(x => b.has(x))); if (!best || v.size > best.v.size) best = { e, b, v }; if (v.size > N / 3) break; }
-    return this.ber[soort] = best; }
+    return cache[soort] = best || { e: new Set(), b: new Set(), v: new Set() }; }
   // Dichtstbijzijnde plek op een weg waar dit voertuig kan komen; rol = b(egin), e(ind) of v(ia).
-  klik(x, y, soort, max = 120, rol = 'v') { const goed = this.bereik(soort)[rol]; let b = null; for (const w of this.wegen) { if (w.t === 'NRB' || w.t === 'HR' || w.L < 12 || !(goed.has(w.i * 2) || goed.has(w.i * 2 + 1))) continue; if (Math.min(...[0, w.x.length >> 1, w.x.length - 1].map(i => hyp(w.x[i] - x, w.y[i] - y))) > w.L / 2 + max) continue;
+  klik(x, y, soort, max = 120, rol = 'v', vermijd = null) { const goed = this.bereik(soort, vermijd)[rol]; let b = null; for (const w of this.wegen) { if (w.t === 'NRB' || w.t === 'HR' || w.L < 12 || !(goed.has(w.i * 2) || goed.has(w.i * 2 + 1))) continue; if (Math.min(...[0, w.x.length >> 1, w.x.length - 1].map(i => hyp(w.x[i] - x, w.y[i] - y))) > w.L / 2 + max) continue;
       for (let i = 0; i < w.x.length - 1; i++) { const ax = w.x[i], ay = w.y[i], dx = w.x[i + 1] - ax, dy = w.y[i + 1] - ay, t = Math.max(0, Math.min(1, ((x - ax) * dx + (y - ay) * dy) / (dx * dx + dy * dy || 1))), d = hyp(ax + dx * t - x, ay + dy * t - y); if (d < max && (!b || d < b.d)) b = { d, w: w.i, s: w.c[i] + t * (w.c[i + 1] - w.c[i]), x: ax + dx * t, y: ay + dy * t }; } }
     return b; }
   opLijn(w, ri, s) { const vol = w.L - w.stop[0] - w.stop[1]; return Math.max(0, Math.min(vol, ri ? w.L - w.stop[1] - s : s - w.stop[0])); }
   // Eigen route langs aangeklikte punten: begin, tussenpunten, eind.
-  eigen(soort, P) {
-    const B = this.bereik(soort), kan = (p, i) => [0, 1].map(r => p.w * 2 + r).filter(q => (p.ri === undefined || p.ri === (q & 1)) && this.mag(this.wegen[p.w], q & 1, soort) && (i === 0 ? B.b : i === P.length - 1 ? B.e : B.v).has(q)); let best = null, mis = 0;
+  eigen(soort, P, vermijd = this.planFilter(soort)) {
+    if (P.some(p => vermijd?.has(p.w))) return { mis: P.findIndex(p => vermijd.has(p.w)) };
+    const B = this.bereik(soort, vermijd), kan = (p, i) => [0, 1].map(r => p.w * 2 + r).filter(q => (p.ri === undefined || p.ri === (q & 1)) && this.mag(this.wegen[p.w], q & 1, soort) && (i === 0 ? B.b : i === P.length - 1 ? B.e : B.v).has(q)); let best = null, mis = 0;
     for (const a of kan(P[0], 0)) { let q = [a], m = 0; for (let i = 1; i < P.length && q; i++) { const p = P[i], nu = q.at(-1); if (nu >> 1 === p.w) { const w = this.wegen[p.w], v = P[i - 1]; if (v.w === p.w && (nu & 1 ? p.s < v.s : p.s > v.s) && i < P.length - 1) continue; if (v.w !== p.w && i < P.length - 1) continue; }
-        const r = this.route(soort, nu, kan(p, i), undefined, true); if (!r) { mis = Math.max(mis, i); q = null; break; } q.push(...r.slice(1)); }
+        const r = this.route(soort, nu, kan(p, i), undefined, true, undefined, vermijd); if (!r) { mis = Math.max(mis, i); q = null; break; } q.push(...r.slice(1)); }
       if (!q || q.length < 2) continue; const f = this.wegen[q[0] >> 1], l = this.wegen[q.at(-1) >> 1], be = this.opLijn(f, q[0] & 1, P[0].s), ei = this.opLijn(l, q.at(-1) & 1, P.at(-1).s); m = q.slice(1, -1).reduce((s, x) => s + this.wegen[x >> 1].L, 0) + f.L - f.stop[0] - f.stop[1] - be + ei; if (!best || m < best.m) best = { q, m, st: this.stappen(q), be, ei }; }
     return best || { mis }; }
   // Kiest een rit binnen een cirkel, met zoveel mogelijk verschillende situaties.
   maakRoute(soort, R, geb, lang, nieuw = null, opt = null) { // opt.keur: eigen beoordeling van een route, voor de rijles
-    this.hrf = opt?.hrf; try { return opt?.anker ? this.lesRit(R, geb, lang, opt) : this.zoekRit(soort, R, geb, lang, nieuw, opt); } finally { this.hrf = undefined; } }
+    this.hrf = opt?.hrf; const vermijd = this.planFilter(soort); try { return opt?.anker ? this.lesRit(R, geb, lang, opt, vermijd) : this.zoekRit(soort, R, geb, lang, nieuw, opt, vermijd); } finally { this.hrf = undefined; } }
   // Rijles: ritten door een kruispunt dat bij de les hoort (opt.anker), gekozen op opt.keur. Zoekt hoogstens opt.ms milliseconden.
-  lesRit(R, geb, lang, opt) { const [cx, cy, r] = geb, mag = k => hyp(k.x - cx, k.y - cy) < r, B = this.bereik('auto'), S = this.wegen.filter(w => (w.t === 'RB' || w.t === 'VW') && w.L > 28 && mag({ x: w.x[0], y: w.y[0] })), A = []; let best = null;
+  lesRit(R, geb, lang, opt, vermijd = this.planFilter('auto')) { const [cx, cy, r] = geb, mag = k => hyp(k.x - cx, k.y - cy) < r, B = this.bereik('auto', vermijd), S = this.wegen.filter(w => !vermijd?.has(w.i) && (w.t === 'RB' || w.t === 'VW') && w.L > 28 && mag({ x: w.x[0], y: w.y[0] })), A = []; let best = null;
     for (const k of this.knopen) if (k.ar.length > 2 && mag(k)) for (let i = 0; i < k.ar.length; i++) { const a = k.ar[i], q = a.e * 2 + (a.s ? 0 : 1); if (!B.v.has(q) || !opt.anker(k, i)) continue; for (const j of this.keuzes(k, i, 'auto')) { const b = k.ar[j], u = b.e * 2 + this.uit(b); if (b.e !== a.e && B.v.has(u)) A.push([k, q, u]); } } if (!A.length) return null;
     this.rooster ??= new Map(); const t0 = performance.now(), ver = lang * .6; let ok = 0;
     for (let p = 0; p < 4000 && ok < 400 && (performance.now() - t0 < opt.ms || !best && performance.now() - t0 < opt.ms * 3); p++) { const [k, q1, q2] = A[Math.floor(R() * A.length)]; let P = this.rooster.get(k); if (!P) { P = S.filter(w => hyp(w.x[0] - k.x, w.y[0] - k.y) < ver && w.i !== q1 >> 1 && w.i !== q2 >> 1); this.rooster.set(k, P); } if (P.length < 4) continue;
       for (let t = 0; t < 4; t++) { const a = P[Math.floor(R() * P.length)], b = P[Math.floor(R() * P.length)], qa = a.i * 2 + (a.e || R() < .5 ? 0 : 1), qb = b.i * 2 + (b.e || R() < .5 ? 0 : 1); if (a === b || !B.b.has(qa) || !B.e.has(qb) || hyp(a.x[0] - b.x[0], a.y[0] - b.y[0]) < lang * .15) continue;
-        const u = this.route('auto', qa, q1, mag, false, lang * 2), v = u && this.route('auto', q2, qb, mag, false, lang * 2); if (!v) continue; const q = [...u, ...v]; if (new Set(q.map(x => x >> 1)).size < q.length) continue; const m = q.reduce((s, x) => s + this.wegen[x >> 1].L, 0); if (m > lang * 1.5 || m < lang * .6) continue; ok++; const st = this.stappen(q), sc = opt.keur(q, st); if (sc !== null && (!best || sc + R() > best.sc)) best = { sc, q, m, st }; } }
+        const u = this.route('auto', qa, q1, mag, false, lang * 2, vermijd), v = u && this.route('auto', q2, qb, mag, false, lang * 2, vermijd); if (!v) continue; const q = [...u, ...v]; if (new Set(q.map(x => x >> 1)).size < q.length) continue; const m = q.reduce((s, x) => s + this.wegen[x >> 1].L, 0); if (m > lang * 1.5 || m < lang * .6) continue; ok++; const st = this.stappen(q), sc = opt.keur(q, st); if (sc !== null && (!best || sc + R() > best.sc)) best = { sc, q, m, st }; } }
     this.rooster.clear(); return best; }
-  zoekRit(soort, R, geb, lang, nieuw, opt) {
-    const [cx, cy, r] = geb, mag = k => hyp(k.x - cx, k.y - cy) < r, E = this.wegen.filter(w => (w.t === 'RB' || w.t === 'VW' || (soort === 'fiets' && w.t === 'FP')) && w.L > 28 && mag({ x: w.x[0], y: w.y[0] }) && mag({ x: w.x.at(-1), y: w.y.at(-1) })), S = E.filter(w => (w.t === 'RB' || w.t === 'VW') && this.mag(w, 0, soort)); let best = null;
+  zoekRit(soort, R, geb, lang, nieuw, opt, vermijd = this.planFilter(soort)) {
+    const [cx, cy, r] = geb, mag = k => hyp(k.x - cx, k.y - cy) < r, E = this.wegen.filter(w => !vermijd?.has(w.i) && (w.t === 'RB' || w.t === 'VW' || (soort === 'fiets' && w.t === 'FP')) && w.L > 28 && mag({ x: w.x[0], y: w.y[0] }) && mag({ x: w.x.at(-1), y: w.y.at(-1) })), S = E.filter(w => (w.t === 'RB' || w.t === 'VW') && this.mag(w, 0, soort)); let best = null;
+    if (S.length < 2) return null;
     const verw = nieuw ? S.filter(w => hyp(w.x[0] - cx, w.y[0] - cy) > nieuw) : S;
     for (let p = 0, ok = 0; p < (this.water ? 1600 : 260) && ok < 14; p++) { const pool = p % 2 && verw.length > 8 ? verw : S, a = pool[Math.floor(R() * pool.length)], b = S[Math.floor(R() * S.length)], af = hyp(a.x[0] - b.x[0], a.y[0] - b.y[0]); if (a === b || af < lang * .4 || af > lang * .95) continue;
-      const ra = a.e || R() < .5 ? 0 : 1, rb = b.e || R() < .5 ? 0 : 1, q = this.route(soort, a.i * 2 + ra, b.i * 2 + rb, mag, false, lang * 2.6 + 200); if (!q || q.length < 4) continue; const st = this.stappen(q), m = q.reduce((s, x) => s + this.wegen[x >> 1].L, 0); if (m > lang * 1.6 || m < lang * .6) continue; ok++;
+      const ra = a.e || R() < .5 ? 0 : 1, rb = b.e || R() < .5 ? 0 : 1, q = this.route(soort, a.i * 2 + ra, b.i * 2 + rb, mag, false, lang * 2.6 + 200, vermijd); if (!q || q.length < 4) continue; const st = this.stappen(q), m = q.reduce((s, x) => s + this.wegen[x >> 1].L, 0); if (m > lang * 1.6 || m < lang * .6) continue; ok++;
       const set = new Set(st.map(s => s.k.t + s.k.ar[s.i].rang + (s.k.zeker || s.k.t === 'licht'))), z = st.filter(s => s.k.zeker).length, bo = st.filter(s => this.richting(s.k, s.i, s.j) !== 'rechtdoor').length, ze = q.filter(x => this.wegen[x >> 1].z.length).length, vl = st.filter(s => s.k.t === 'licht').length, on = st.filter(s => !s.k.zeker && s.k.t !== 'licht' && s.k.t !== 'geen').length;
       const sc = z * (this.water ? 5 : 1.5) + set.size * 1.5 + Math.min(4, bo) + Math.min(3, ze) * 1.3 + Math.min(2, vl) * 2 - on * 1.1 - Math.abs(m - lang) / lang * 3 + R(); if (!best || sc > best.sc) best = { sc, q, m, st }; }
     return best;
@@ -296,7 +310,8 @@ export class Wereld {
     if (tel('helft', vrij && !w.e && w.t !== 'FP' && w.w > 4.4 && V > 2 && o.rechts < (auto ? -.35 : -.2) && !(p.vl?.gap < 12), 1.6)) this.let('weghelft');
     if (tel('fp', vrij && auto && w.t === 'FP' && V > 1.5, 1.2)) this.let('fietspad');
     if (tel('rb', vrij && !auto && w.t === 'RB' && !w.fi && V > 1.5, 5)) this.let('rijbaan', 40);
-    const lim = w.t === 'FP' ? 0 : w.lim; if (tel('snel', auto && vrij && lim && V * 3.6 > lim + 5, 2.6)) this.let('snelheid', 16, { lim });
+    const onzeker = this.n.snelheidOnzeker(w); if (auto && onzeker) p.snelheidOnbeoordeeld = true;
+    const lim = w.t === 'FP' || onzeker ? 0 : w.lim; if (tel('snel', auto && vrij && lim && V * 3.6 > lim + 5, 2.6)) this.let('snelheid', 16, { lim });
     if (!this.los && q && q.k.ar.length > 2 && q.ri !== 'rechtdoor' && q.k.t !== 'rotonde' && !q.knipklaar && q.s0 - p.s < 1.5 && p.d < 3) { q.knipklaar = true; if (p.les) p.les.afslag++; const vq = p.pas[p.volgPas - 1]; if (p.knip !== q.ri && !(vq && q.s0 - vq.s1 < 22)) this.let('richting', 6, { ri: q.ri }); } // vlak na een andere bocht is er geen tijd voor
     if (this.les) this.lesgedrag(p, o, q, V, lim, tel);
     if (p.knip && p.knipS !== undefined && p.s > p.knipS + 3) { p.knip = ''; p.knipS = undefined; } if (p.knip && q && q.ri === p.knip && p.s > q.s0) p.knipS = q.s1;
