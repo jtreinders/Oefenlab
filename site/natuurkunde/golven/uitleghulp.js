@@ -2,7 +2,7 @@
 import './hulpbeelden.js';
 const beeld = n => `<div data-uh-anim="${n}"></div>`;
 export const HULP = {
-  'golf': { snap: `<p>Denk aan een wave in een stadion. Iedereen gaat even staan en weer zitten. De wave gaat het stadion rond, maar niemand loopt mee.</p>${beeld('go-wave')}`,
+  'golf': { snap: `<p>Denk aan een wave in een stadion. Iedereen gaat even staan en weer zitten. De wave gaat het stadion rond, maar niemand loopt mee. Volg één toeschouwer met je ogen en vergelijk zijn beweging met de richting van de wave.</p>${beeld('go-wave')}`,
     meer: '<p>Een kurk op het water gaat bijna alleen op en neer als er een golf langskomt. De golf brengt wel energie over. Dat merk je als een grote golf op het strand slaat.</p>' },
   'longitudinaal': { snap: `<p>Stel je een rij mensen voor. De eerste geeft een duwtje, en iedereen geeft dat door. Iedereen gaat even naar voren en weer terug. Het duwtje loopt door tot het eind van de rij.</p>${beeld('go-duw')}`,
     meer: '<p>In een vacuüm zijn er geen deeltjes om het duwtje door te geven. Daarom gaat geluid daar niet door. Licht heeft geen deeltjes nodig en komt wel door de ruimte.</p>' },
