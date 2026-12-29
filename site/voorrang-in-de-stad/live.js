@@ -1,8 +1,8 @@
-// Live-stand: echte bussen en trams op de kaart. Posities komen elke minuut via live.php (bron: OVapi, open OV-gegevens).
-// Het spel loopt ongeveer twee minuten achter, zodat we tussen twee bekende plekken weten welke route een bus reed.
+// Live-stand: echte bussen en trams op de kaart (bron: OVapi, open OV-gegevens).
+// Speel gebufferd tussen bekende posities; de werkelijke feedcadans bepaalt de achterstand.
 // De bus zelf rijdt gewoon mee in de verkeersmotor: hij remt voor jou en houdt zich aan voorrang en verkeerslichten.
 const hyp = Math.hypot, klem = (x, a, b) => Math.max(a, Math.min(b, x));
-const ACHTER = 115, POLL = 20000; // na een fout; anders één keer per minuut, vlak nadat er een nieuwe stand is
+const POLL = 20000, MIN_ACHTER = 115; // seconden; geen voorspelling voorbij bekende posities
 
 // WGS84 naar Rijksdriehoek (benadering van Schreutelkamp en Strang van Hees), nauwkeurig tot ongeveer een halve meter.
 const RX = [[0, 1, 190094.945], [1, 1, -11832.228], [2, 1, -114.221], [0, 3, -32.391], [1, 0, -.705], [3, 1, -2.34], [1, 3, -.608], [0, 2, -.008], [2, 3, .148]];
@@ -11,7 +11,7 @@ export function rd(la, lo) { const a = .36 * (la - 52.1551744), b = .36 * (lo - 
 
 export class Live {
   constructor(net, nul, stad, haal = u => fetch(u, { cache: 'no-store' }).then(r => { if (!r.ok) throw Error(r.status); return r.json(); })) {
-    this.n = net; this.nul = nul; this.stad = stad; this.haal = haal; this.r = new Map(); this.best = {}; this.rij = []; this.lijnen = null; this.laatst = 0; this.scheef = 0; this.eerst = 0; this.fout = 0; this.aan = false; this.nu = () => Date.now() / 1000; }
+    this.n = net; this.nul = nul; this.stad = stad; this.haal = haal; this.r = new Map(); this.best = {}; this.rij = []; this.lijnen = null; this.laatst = 0; this.scheef = 0; this.eerst = 0; this.fout = 0; this.aan = false; this.cadans = 60; this.vertraging = MIN_ACHTER; this.geschikt = 0; this.bronAantal = 0; this.afspeelT = null; this.nu = () => Date.now() / 1000; }
 
   /* ---------- ophalen ---------- */
   start() { if (this.aan) return; this.aan = true; this.poll(); }
@@ -22,14 +22,29 @@ export class Live {
       if (!this.lijnen) try { this.lijnen = await this.haal('lijnen.json'); } catch { this.lijnen = {}; }
       const d = await this.haal(`live.php?stad=${this.stad}&na=${this.laatst}`); this.neem(d); this.fout = 0;
     } catch { this.fout++; }
-    if (this.aan) this.wekker = setTimeout(() => this.poll(), this.fout ? POLL * Math.min(6, 1 + this.fout) : klem(this.laatst + 72 - this.nu() - this.scheef, 12, 62) * 1000); this.klaar?.(); }
-  neem(d) { this.scheef = d.nu - this.nu(); Object.assign(this.best, d.b); for (const m of d.m) { if (m.t <= this.laatst) continue; if (m.t - this.laatst > 400) { this.r.clear(); this.rij = []; this.eerst = 0; } this.laatst = m.t; this.eerst ||= m.t; for (const v of m.v) this.rij.push([m.t, v]); this.rij.push([m.t, null]); }
+    if (this.aan) this.wekker = setTimeout(() => this.poll(), this.fout ? POLL * Math.min(6, 1 + this.fout) : klem(this.laatst + this.cadans + 5 - this.nu() - this.scheef, 12, 62) * 1000); this.klaar?.(); }
+  neem(d) { if (!Number.isFinite(d.nu) || !Array.isArray(d.m)) throw Error('Ongeldige live-stand'); this.scheef = d.nu - this.nu(); Object.assign(this.best, d.b); const vers = d.m.filter(m => m.t > this.laatst).sort((a,b) => a.t-b.t);
+    if (vers.length) {
+      // De openbare standen kwamen ook om de 120s; een vaste 115s laat het spel daardoor geregeld voor de data uitlopen.
+      const tijden = [...(this.laatst ? [this.laatst] : []), ...vers.map(m => m.t)];
+      const gaps = tijden.slice(1).map((t,i) => t-tijden[i]).filter(g => g>=10 && g<=180);
+      if (gaps.length) this.cadans = Math.max(...gaps);
+      const leeftijden = vers.flatMap(m => m.v.map(v => m.t-v[3])).filter(a => a>=0 && a<=120).sort((a,b) => a-b);
+      const leeftijd = leeftijden[Math.floor(.95 * (leeftijden.length-1))] || 0;
+      // Niet versnellen of terugspoelen als het interval verandert. Reserve voor verlate voertuigberichten en ophalen.
+      this.vertraging = Math.max(this.vertraging, klem(this.cadans + leeftijd + 30, MIN_ACHTER, 270));
+      this.bronAantal = vers.at(-1).v.length;
+    }
+    for (const m of vers) { if (m.t - this.laatst > 400) { this.r.clear(); this.rij = []; this.eerst = 0; this.geschikt = 0; } this.laatst = m.t; this.eerst ||= m.t; for (const v of m.v) this.rij.push([m.t, v]); this.rij.push([m.t, null]); }
     if (this.inEens) this.werk(1e9); else this.werk(5); }
   // Verwerken in kleine stukjes, zodat het beeld niet hapert.
-  werk(ms) { clearTimeout(this.wk); const t0 = performance.now(); while (this.rij.length && performance.now() - t0 < ms) { const [t, v] = this.rij.shift(); if (v) this.plek(t, ...v); else for (const [id, r] of this.r) if (t - r.gezien > 240) { this.r.delete(id); delete this.best[id]; } } if (this.rij.length) this.wk = setTimeout(() => this.werk(5), 25); else this.klaar?.(); }
-  // Het moment dat het spel nu laat zien. Bij het begin iets korter achter, zodat je minder lang wacht.
-  get t() { const t = this.nu() + this.scheef, v = this.eerst ? klem((t - this.eerst - 85) * .1, 0, ACHTER - 85) : 0; return t - 85 - v; }
-  get wacht() { return this.eerst ? Math.max(0, Math.ceil(this.eerst - 10 - this.t)) : 70; }
+  werk(ms) { clearTimeout(this.wk); const t0 = performance.now(); while (this.rij.length && performance.now() - t0 < ms) { const [t, v] = this.rij.shift(); if (v) this.plek(t, ...v); else for (const [id, r] of this.r) if (t - r.gezien > 240) { this.r.delete(id); delete this.best[id]; } } if (this.rij.length) this.wk = setTimeout(() => this.werk(5), 25); else { this.geschikt = [...this.r.values()].filter(r => r.pts.length > 1).length; this.klaar?.(); } }
+  // Echte vertraagde afspeelklok; nooit terug in tijd als de buffer groeit.
+  get t() { const t = this.nu() + this.scheef - this.vertraging; return this.eerst ? (this.afspeelT = Math.max(this.afspeelT ?? -Infinity, t)) : t; }
+  get achterstand() { return Math.max(0, this.nu() + this.scheef - this.t); }
+  get wacht() { return this.eerst ? Math.max(0, Math.ceil(this.eerst - this.t)) : 70; }
+  get verouderd() { return !this.laatst || this.nu() + this.scheef - this.laatst > Math.max(180, 2 * this.cadans + 30); }
+  get bruikbaar() { if (this.verouderd || !this.geschikt || this.wacht > 0) return false; const t = this.t; for (const r of this.r.values()) if (r.pts.length > 1 && t >= r.pts[0].t && t <= r.pts.at(-1).t + 150) return true; return false; }
 
   /* ---------- plekken op de weg leggen ---------- */
   plek(nu, id, la, lo, t) {
@@ -71,7 +86,7 @@ export class Live {
   keuze(v) { const r = this.r.get(v.live); if (!r || r.serie !== v.serie) return undefined; const i = v.pi + 1; if (i >= r.q.length) return -1; const w = this.n.wegen[v.e], k = this.n.knopen[v.ri ? w.a : w.b], q = r.q[i], j = k.ar.findIndex(a => a.e === q >> 1 && this.n.uit(a) === (q & 1)); if (j < 0) return undefined; v.pi = i; return j; }
   // Meters langs de route waar deze bus nu echt is.
   gereden(r, v, w) { const q = w.pos(v); let b = null, m = -r.van; for (let i = 0; i <= Math.min(v.pi, r.q.length - 1); i++) { const W = this.n.wegen[r.q[i] >> 1]; if (i >= v.pi - 9) for (let k = 0; k < W.x.length - 1; k++) { const ax = W.x[k], ay = W.y[k], dx = W.x[k + 1] - ax, dy = W.y[k + 1] - ay, f = klem(((q.x - ax) * dx + (q.y - ay) * dy) / (dx * dx + dy * dy || 1), 0, 1), d = hyp(ax + dx * f - q.x, ay + dy * f - q.y), s = W.c[k] + f * (W.c[k + 1] - W.c[k]); if (!b || d < b.d - .01) b = { d, m: m + (r.q[i] & 1 ? W.L - s : s) }; } m += W.L; } return b?.m ?? 0; }
-  stap(w) { // elke tik; het rekenwerk vier keer per seconde
+  stap(w) { if (!this.bruikbaar) { for (const v of w.v) if (v.live) v.weg = true; for (const v of w.trams) if (v.live) v.weg = true; w.liveVol = false; return; } // elke tik; het rekenwerk vier keer per seconde
     for (const v of w.v) if (v.live && v.halt) { v.wacht = Math.min(v.wacht, 1.5); v.uit = Math.min(2.3, (v.uit || 0) + (v.halt > 25 ? .02 : 0)); } if (w.t < (w.liveT ?? 0)) return; const dt = .25; w.liveT = w.t + dt; const t = this.t, er = new Map(), wd = w.wijd(), begin = !w.liveVol; w.liveVol = this.r.size > 0;
     for (const v of w.v) if (v.live) { const r = this.r.get(v.live); if (!r || r.serie !== v.serie) { v.live = null; v.halt = 0; v.S = { ...v.S, vmax: v.vm0 }; continue; } er.set(r.id, v); const o = this.op(r, t); if (!o) { this.tempo(v, 0, dt); continue; } const m = this.gereden(r, v, w), d = o.m - m; v.achter_m = d; if (v.L.len - v.s < 5) { this.tempo(v, 0, dt); continue; } if (Math.abs(d) > 350 && w.af(w.pos(v)) > 95) { v.weg = true; continue; } this.tempo(v, d < 1 && o.v < .5 ? 0 : klem(o.v + d / 7, d > 3 ? 1.5 : 0, v.vm0), dt); }
     for (const s of w.trams) if (s.live) { const r = this.r.get(s.live); if (!r) { s.live = null; s.doel = undefined; continue; } if (r.serie !== s.serie) { const p = this.n.opSpoor(s.b, s.s), q = r.pts.length ? this.spoor(p.x, p.y).get(r.b) : null; if (!q || q.d > 2.5 || Math.cos(this.n.opSpoor(r.b, q.s).hoek - p.hoek) < .9) { if (r.pts.length) { s.live = null; s.doel = undefined; } else s.doel = 0; if (s.live) er.set(r.id, s); continue; } s.b = r.b; s.s = q.s; s.serie = r.serie; } er.set(r.id, s); const o = this.op(r, t); if (!o) { s.doel = 0; continue; } const d = o.m - s.s; if (Math.abs(d) > 400 && w.af(this.n.opSpoor(s.b, s.s)) > 110) { s.weg = true; continue; } s.doel = d < 1 && o.v < .5 ? 0 : klem(o.v + d / 7, d > 3 ? 1.5 : 0, 14); if (!s.doel) s.wacht = Math.min(s.wacht || 0, 2); }
@@ -92,5 +107,5 @@ export class Live {
       if (!lijn) return; const P = u.m || g.position, ver = P.distanceToSquared(beeld.c.position) > 1200; let s = u.lijnb; if (!s && ver) { s = u.lijnb = new THREE.Sprite(new THREE.SpriteMaterial({ map: doek(lijn, 128, 64, q => { q.fillStyle = '#14202c'; q.fillRect(0, 0, 128, 64); q.fillStyle = '#ffc81f'; q.font = '700 46px Overpass,sans-serif'; q.textAlign = 'center'; q.textBaseline = 'middle'; q.fillText(lijn, 64, 36, 116); }), toneMapped: false })); s.scale.set(2.4, 1.2, 1); g.add(s); } if (!s) return; s.visible = ver; if (u.m) s.position.copy(u.m).y += 4.7; else s.position.set(0, 4.3, 0); };
     const W = w.decor || w; for (const v of W.v) if (v.live) zet(beeld.auto.get(W === w ? v.id : 'd' + v.id), v, false); for (const t of W.trams) if (t.live) zet(beeld.auto.get('t' + t.id), t, true); }
   // Stippen op de kaart in het menu.
-  stippen(g, X, Y, bij = () => true) { for (const p of this.lijst()) { if (!bij(p.x, p.y)) continue; g.beginPath(); g.arc(X(p.x), Y(p.y), 4.5, 0, 7); g.fillStyle = p.r.soort === 'tram' ? '#6a3fa0' : '#0a7d4f'; g.fill(); g.strokeStyle = '#fff'; g.lineWidth = 1.5; g.stroke(); } }
+  stippen(g, X, Y, bij = () => true) { if (!this.bruikbaar) return; for (const p of this.lijst()) { if (!bij(p.x, p.y)) continue; g.beginPath(); g.arc(X(p.x), Y(p.y), 4.5, 0, 7); g.fillStyle = p.r.soort === 'tram' ? '#6a3fa0' : '#0a7d4f'; g.fill(); g.strokeStyle = '#fff'; g.lineWidth = 1.5; g.stroke(); } }
 }
