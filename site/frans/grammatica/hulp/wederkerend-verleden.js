@@ -10,7 +10,8 @@ export default {
         ['Ik heb me gewassen.', { ...Z(45, 'je:ik h:heb*5 me*3 v:gewassen*4'), p: ['pop', 180, 182, { z: 1.1 }], r: ['regen', 180, 125] }],
         ['In het Frans geen hebben, maar zijn: suis.', { ...Z(45, 'je me*3 h:suis*2 v:lavé*4'), p: ['pop', 180, 182, { z: 1.1 }], r: ['regen', 180, 125] }],
         ['Me suis is één blokje.', { ...Z(45, 'je me*3 +h:suis*2 v:lavé*4'), p: ['pop', 180, 182, { z: 1.1, arm: 1 }] }]
-      ])
+      ]),
+    voorkennis: [{ naar: 'wederkerend.html?tab=uitleg', tekst: 'Wederkerende werkwoorden: se laver', waarom: 'Daar leer je me, te en se in de tegenwoordige tijd.' }, { naar: 'passe-compose-etre.html?tab=uitleg', tekst: 'Passé composé met être', waarom: 'Wederkerende werkwoorden krijgen ook être.' }]
   },
   'vb-se': {
     snap: P(`Het blokje ${e('se sont')} laat zich niet openbreken. ${e('Ne')} en ${e('pas')} gaan dus om het hele blokje heen: ${e('ils ne se sont pas perdus')}.`, 'Zie het als een pakje: het touw gaat eromheen, niet ertussendoor.')
@@ -29,5 +30,7 @@ export default {
         ["Dat staat erachter. Geen e: elle s'est lavé les cheveux.", { ...Z(45, "elle s'est*2 lavé*4 les_cheveux*3"), p: ['pop', 180, 184, { z: 1.3, k: 6 }], k: ['kring', 180, 131, { b: 50, h: 36 }] }]
       ])
   },
-  vervolg: [{ naar: 'passe-compose-etre.html?tab=uitleg', tekst: 'Passé composé met être', waarom: 'Daar oefen je de extra -e en -s.' }]
+  vervolg: [
+    { naar: 'passe-compose-imparfait.html?tab=uitleg', tekst: 'Passé composé of imparfait', waarom: 'Daar kies je tussen twee verleden tijden.' }
+  ]
 }

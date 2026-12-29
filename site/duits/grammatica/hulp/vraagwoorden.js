@@ -9,7 +9,8 @@ export default {
         ['Wie zingt daar? Je zoekt een persoon.', { ...Z(45, 'w:…*g singt da ?*t'), p: ['pop', 180, 182, { arm: 1 }] }],
         ['wer: de r van er. Wer singt da?', { ...Z(45, 'w:wer*2 singt da ?*t'), p: ['pop', 180, 182, { arm: 1 }] }],
         ['Hoe zingt hij? Dat is wie. Wie singt er?', { ...Z(45, 'w:wie*4 singt da:er ?*t'), p: ['pop', 180, 182, { arm: 1 }], g: ['geluid', 205, 160] }]
-      ])
+      ]),
+    voorkennis: [{ naar: 'sein-haben.html?tab=uitleg', tekst: 'sein en haben', waarom: 'Daar leer je bist, ist en sind. Die staan vaak in een vraag.' }]
   },
   'vb-wohin': {
     snap: P(`In ${e('wohin')} zit ${e('hin')}: van hier weg, ernaartoe. In ${e('woher')} zit ${e('her')}: naar hier toe, ervandaan. Bij ${e('wo')} staat alles stil.`, `Het Nederlands doet dat ook: <i>waar</i>, <i>waarheen</i>, <i>waarvandaan</i>. Alleen zeg je in het Nederlands vaak kortweg <i>waar ga je heen?</i>`)

@@ -30,5 +30,7 @@ export default {
       ]),
     voorkennis: [{ naar: 'futur-simple.html?tab=uitleg', tekst: 'Futur simple', waarom: 'Daar leer je de stam met de r.' }, { naar: 'imparfait.html?tab=uitleg', tekst: 'Imparfait', waarom: 'Daar leer je de uitgangen.' }]
   },
-  vervolg: [{ naar: 'futur-simple.html?tab=oefenen', tekst: 'Futur simple', waarom: 'Oefen het verschil tussen -ai en -ais.' }]
+  vervolg: [
+    { naar: 'vragen.html?tab=uitleg', tekst: 'Vragen stellen: est-ce que', waarom: 'Met je voudrais ben je beleefd. Daar leer je vragen stellen.' }
+  ]
 }

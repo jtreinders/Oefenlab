@@ -10,7 +10,8 @@ export default {
         ['Iets glimt. Het doet dat zelf.', { ...Z(45, "qu'est-ce …*g brille"), s: ['ster', 180, 180, { z: 1.6 }] }],
         ["Wat is het onderwerp: qu'est-ce qui.", { ...Z(45, "qu'est-ce …:qui*2 brille"), s: ['ster', 180, 180, { z: 1.9 }] }],
         ["Jij tekent iets. Tu is het onderwerp: qu'est-ce que.", { ...Z(45, "qu'est-ce …:que*3 tu dessines"), p: ['pop', 110, 182, { wijst: 1 }], t: ['potlood', 150, 170], v: ['vraag', 230, 170] }]
-      ])
+      ]),
+    voorkennis: [{ naar: 'vragen.html?tab=uitleg', tekst: 'Vragen stellen: est-ce que', waarom: 'Daar leer je eerst een gewone vraag stellen.' }]
   },
   'vb-quelle': {
     snap: P(`${e('Quel')} is eigenlijk <i>welk</i>. ${e('Quel est ton sport?')} is: welk is jouw sport? Wij zeggen <i>wat is jouw sport</i>, maar het Frans vraagt <i>welk</i>.`, `Omdat het <i>welk</i> is, past het zich aan het woord erachter aan. ${e('Chanson')} is vrouwelijk: ${e('Quelle est ta chanson préférée?')}`)
