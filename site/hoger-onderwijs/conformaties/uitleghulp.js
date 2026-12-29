@@ -125,7 +125,6 @@ export const HULP = {
     voorkennis: [{ stap: 'cf-axiaal', tekst: 'Stap: Axiaal en equatoriaal', waarom: 'Daar staat welke posities boven en onder zitten.' }]
   },
   vervolg: [
-    { naar: '../reactiemechanismen/index.html', tekst: 'Substitutie en eliminatie', waarom: 'Bij E2 bepaalt de conformatie of de reactie kan.' },
-    { naar: '../stereolab/index.html', tekst: 'Stereochemie', waarom: 'Daar gaat het om verschillen die blijven, ook als het molecuul draait.' }
+    { naar: '../reactiemechanismen/index.html', tekst: 'Substitutie en eliminatie', waarom: 'Daar zie je waarom de stand van een molecuul uitmaakt bij een reactie.' }
   ]
 };

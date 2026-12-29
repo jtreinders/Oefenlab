@@ -28,8 +28,11 @@ export const HULP = {
   'tr-specificiteit': {snap: hulp('tr-kampvuur', 'De drie systemen wachten niet op elkaar. Ze werken <strong>vanaf de eerste tel samen</strong>, zoals een lucifer, takjes en een blok hout in een kampvuur.', 'Alleen wie de meeste energie levert, verandert. Hoe langer je bezig bent, hoe belangrijker het houtblok wordt. In een echt vuur is altijd zuurstof nodig, dus op dat punt klopt de vergelijking niet.')},
   'tr-herstel': {snap: hulp('tr-bad', 'Let op het verschil: de grafiek van de vermoeidheid gaat <strong>omlaag</strong> als het béter met je gaat.', 'Denk aan een bad. Het water is je vermoeidheid. Trainen is de kraan, rust is de afvoer. Is er genoeg rust, dan loopt het bad leeg voor de volgende training.')},
   'tr-fitt': {geen: 'Een korte lijst met vier letters en wat ze betekenen.'},
-  'tr-zones': {snap: hulp('tr-lat', 'Waarom reken je niet gewoon een percentage van het maximum uit? Omdat je hart ook in <strong>rust</strong> al klopt. Je begint niet bij nul.', 'Je kijkt daarom alleen naar het stuk tussen rust en maximum. Daar neem je een deel van. En dan tel je de rusthartslag er weer bij op, want daar begon je.')},
+  'tr-zones': { voorkennis: [{ naar: '../bloedsomloop/bloedsomlooplab.html', tekst: 'Hart en bloedsomloop', waarom: 'Daar zie je hoe je hart het bloed rondpompt.' }],snap: hulp('tr-lat', 'Waarom reken je niet gewoon een percentage van het maximum uit? Omdat je hart ook in <strong>rust</strong> al klopt. Je begint niet bij nul.', 'Je kijkt daarom alleen naar het stuk tussen rust en maximum. Daar neem je een deel van. En dan tel je de rusthartslag er weer bij op, want daar begon je.')},
   'tr-lichaam': {meer: hulp('tr-slagen', 'Waarom klopt een getraind hart in rust langzamer? Je lichaam heeft in rust ongeveer evenveel bloed nodig, getraind of niet.', 'Een getraind hart is sterker en pompt <strong>meer per slag</strong>. Dan zijn er minder slagen nodig. Topsporters in duursporten hebben soms een rusthartslag van rond de 40. De getallen in de animatie zijn voorbeelden.')},
   'tr-schemas': {geen: 'Twee voorbeelden die je in de schemabouwer kunt zetten.'},
-  vervolg: [{naar: '../ademhaling/ademhalingslab.html', tekst: 'Ademhaling', waarom: 'Je weet dat je spieren zuurstof vragen. Daar zie je hoe die in je bloed komt.'}, {naar: '../../natuurkunde/bewegingsanalyselab/index.html', tekst: 'Sportbewegingen', waarom: 'Daar zie je welke spieren bij welke beweging werken.'}]
+  vervolg: [
+    { naar: '../ademhaling/ademhalingslab.html', tekst: 'Ademhaling', waarom: 'Je weet dat je spieren zuurstof vragen. Daar zie je hoe die in je bloed komt.' },
+    { naar: '../spieren/index.html', tekst: 'Spieren', waarom: 'Voor vwo: daar zie je hoe een spier van binnen werkt.' }
+  ]
 };

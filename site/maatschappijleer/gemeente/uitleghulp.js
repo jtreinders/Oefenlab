@@ -35,10 +35,12 @@ maak('gm-wie', {naam: 'Drie huishoudens: een huiseigenaar, een huurder en een ge
 export const HULP = {
   'gm-taken': {geen: 'Opsomming van bekende voorzieningen; de grafiek staat ernaast.'},
   'gm-inkomsten': {snap: tekst('gm-zakgeld', 'Vergelijk de gemeente met iemand die <strong>kleedgeld</strong> krijgt en daarnaast een bijbaan heeft.', 'De grote pot komt van iemand anders: het Rijk. Aan de kleine pot kan de gemeente zelf iets doen. Daarom gaat het in de raad zo vaak over de ozb.')},
-  'gm-sluitend': {snap: tekst('gm-koffer', 'Sluitend betekent: <strong>alle plannen passen in het geld</strong> dat er is. Past het niet, dan zijn er maar twee knoppen: minder uitgeven of meer binnenhalen.', 'Voor iets groots dat jaren meegaat, zoals een school, mag een gemeente wel lenen. De rente en de aflossing moeten dan elk jaar in de begroting passen.')},
-  'gm-college-raad': {snap: tekst('gm-feest', 'De namen lijken op elkaar, maar het zijn twee groepen. Denk aan een <strong>klassenfeest</strong>.', 'Een paar mensen maken het plan en voeren het uit. De hele klas zegt ja of nee en kijkt na of het goed ging. Zo houdt de een de ander in de gaten.')},
+  'gm-sluitend': { voorkennis: [{ naar: '../rijksbegroting/index.html', tekst: 'De Rijksbegroting', waarom: 'Daar zie je dat het Rijk wel een tekort mag hebben.' }],snap: tekst('gm-koffer', 'Sluitend betekent: <strong>alle plannen passen in het geld</strong> dat er is. Past het niet, dan zijn er maar twee knoppen: minder uitgeven of meer binnenhalen.', 'Voor iets groots dat jaren meegaat, zoals een school, mag een gemeente wel lenen. De rente en de aflossing moeten dan elk jaar in de begroting passen.')},
+  'gm-college-raad': { voorkennis: [{ naar: '../bestuurslagen/index.html', tekst: 'Bestuurslagen', waarom: 'Daar zie je wat de gemeente doet en wat andere besturen doen.' }],snap: tekst('gm-feest', 'De namen lijken op elkaar, maar het zijn twee groepen. Denk aan een <strong>klassenfeest</strong>.', 'Een paar mensen maken het plan en voeren het uit. De hele klas zegt ja of nee en kijkt na of het goed ging. Zo houdt de een de ander in de gaten.')},
   'gm-coalitie': {geen: 'De begrippen staan met een korte uitleg in de stap.'},
   'gm-keuzes': {snap: tekst('gm-wie', 'Stel bij elke maatregel twee vragen: <strong>wie krijgt de rekening</strong>, en <strong>wie raakt iets kwijt</strong>?', 'Dat zijn vaak andere mensen. Daarom kunnen twee partijen allebei goed gerekend hebben en toch iets anders kiezen.')},
   'gm-invloed': {geen: 'Opsomming van manieren om mee te doen.'},
-  vervolg: [{naar: '../rijksbegroting/index.html', tekst: 'De Rijksbegroting', waarom: 'Je hebt nu de begroting van een gemeente gezien. Daar doe je hetzelfde voor het hele land.'}, {naar: '../bestuurslagen/index.html', tekst: 'Bestuurslagen', waarom: 'Daar zie je welke dingen de gemeente niet regelt, en wie dan wel.'}]
+  vervolg: [
+    { naar: '../../aardrijkskunde/waar-zet-je-het/index.html', tekst: 'Waar zet je het neer?', waarom: 'Daar kies je plekken voor windmolens en zonneparken en merk je wie boos wordt.' }
+  ]
 };

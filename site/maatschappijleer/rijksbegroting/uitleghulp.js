@@ -31,7 +31,9 @@ export const HULP = {
   'rb-uitgaven': {geen: 'De grafiek ernaast laat de verdeling zien.'},
   'rb-tekort': {snap: tekst('rb-kraan', '<strong>Tekort</strong> en <strong>schuld</strong> worden vaak door elkaar gehaald. Een tekort gaat over één jaar. De schuld is alles wat er in alle jaren samen geleend is en nog niet terugbetaald.', 'Wordt het tekort kleiner, dan groeit de schuld dus nog steeds. Alleen langzamer.')},
   'rb-europa': {snap: tekst('rb-verhouding', 'Waarom een percentage en geen bedrag? Een schuld zegt pas iets als je weet <strong>hoeveel iemand verdient</strong>.', 'Een groot land kan een hogere schuld dragen dan een klein land. Door te delen door het bbp kun je landen eerlijk vergelijken.')},
-  'rb-keuzes': {snap: tekst('rb-btw', 'Relatief hard betekent: het is een <strong>groter deel van je geld</strong>. Het gaat dus niet om het bedrag, maar om hoeveel je overhoudt.', 'Wie weinig heeft, geeft bijna alles uit aan gewone dingen. Daar zit btw op. Wie veel heeft, spaart ook een deel. Daar betaal je geen btw over.')},
+  'rb-keuzes': { voorkennis: [{ naar: '../wetgeving/index.html', tekst: 'Hoe een wet ontstaat', waarom: 'Daar zie je hoe de Tweede en de Eerste Kamer over een wet beslissen.' }],snap: tekst('rb-btw', 'Relatief hard betekent: het is een <strong>groter deel van je geld</strong>. Het gaat dus niet om het bedrag, maar om hoeveel je overhoudt.', 'Wie weinig heeft, geeft bijna alles uit aan gewone dingen. Daar zit btw op. Wie veel heeft, spaart ook een deel. Daar betaal je geen btw over.')},
   'rb-kamer': {geen: 'Eén begrip met een korte uitleg.'},
-  vervolg: [{naar: '../gemeente/index.html', tekst: 'De gemeente', waarom: 'Een gemeente mag geen tekort hebben. Probeer daar of het jou lukt.'}, {naar: '../wetgeving/index.html', tekst: 'Hoe een wet ontstaat', waarom: 'De begroting is ook een wet. Daar volg je zo’n wet stap voor stap.'}]
+  vervolg: [
+    { naar: '../gemeente/index.html', tekst: 'De gemeente', waarom: 'Daar maak je de begroting van een gemeente.' }
+  ]
 };
