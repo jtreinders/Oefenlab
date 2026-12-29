@@ -96,3 +96,58 @@ Na elke nieuwe `net.bin` draai je stap 4 opnieuw.
 | Verkeersdrukte | Rijkswaterstaat, INWEVA 2025 | open data |
 | Rijstroken, bruglagen, scholen, plaatsnamen | OpenStreetMap-bijdragers | ODbL 1.0 |
 | Bomen, lichtmasten, verkeerslichten | gemeenten Groningen, Utrecht en Amsterdam, provincie Utrecht | CC BY 4.0, publiek domein of open data |
+
+## Gerichte kaartreparaties zonder volledige herbouw
+
+De nacontrole van 29 december na 12:45 CET omvatte alle toegestane auto- en fietsrijrichtingen: 10.156.984 rijlijnpunten en 7.900.725 kruispuntbochtpunten in de drie steden. 5.568 rijlijnpunten liepen buiten `D.blok`, verdeeld over 27 wegvakken (3 Groningen, 23 Utrecht, 1 Amsterdam) en 20 werkelijk ontbrekende 500m-blokken; geen bochtpunt liep buiten kaart. Dit zijn puntmetingen, **geen** 5.568 onafhankelijke gaten. De nieuwe broncontrole `kaart/gebied/dekking.py` controleert elk NWB-lijnsegment inclusief een veilige marge tegen het volledige blokmasker, niet slechts de eindpunten. De losse historische stadsbouwers verwachten daarom ook `dekking.py` in hun werkmap. Als een weg door de kaartgrens gaat, wordt dit bij de bronselectie gemeld; voeg de benodigde blokken toe als de route behouden moet blijven. `kaart/steden/gedeeld/randblokken_20261229.json` is de exacte lijst van te bouwen blokken, nadrukkelijk **niet** een lijst reeds aanwezige blokken.
+
+### Eén ontbrekend renderblok
+
+Met de originele kleine gebiedsbouwer kun je nu exact één ontbrekend blok opnieuw opbouwen rond de bestaande weggeometrie, zonder het landnet te vervangen. Kies een nieuwe werkmap buiten de repository en gebruik een geverifieerde kopie van het bestaande net. De nieuwe lidbytes komen in `uit/pak/<i>_<j>.bin`. De builder gebruikt het RD-nulpunt en de lokale gridhoek uit het bronnet; het tussentijdse net is **alleen** voor terreinberekening, geen speelbare kaart. Er verandert niets aan de bestaande bestanden.
+
+```sh
+python3 bronnen/voorrang-in-de-stad/kaart/gebied/bouw_randblok.py /tmp/waterschapsweg /tmp/live/net.bin -5 -18
+```
+
+Voor de drie steden geeft `randblokken_20261229.json` coördinaten en getroffen wegvakken. Bouw blokken één voor één of beperkt parallel met de bestaande open-data-bronnen. Een gerenderd blok is nog geen vrijgave: controleer visuele hoogtes, laagkeuze en aansluiting op de bestaande buren.
+
+Voeg een daadwerkelijk gebouwd lid toe aan een aparte kandidaat. De overlay controleert de lokale subtegelcoördinaten, foto- en geometrieheader, bewaart alle oude leden byte-identiek en weigert een bestaand lid te overschrijven. De bestaande pakketmap hoeft voor deze gerichte stap alleen de pakketten met de toe te voegen leden en hun geregistreerde oude buren te bevatten; voor een volledige pakketcontrole is de hele kaartset nodig.
+
+```sh
+python3 bronnen/voorrang-in-de-stad/kaart/gebied/voeg_randblokken_toe.py \
+  /tmp/live/net.bin /tmp/live/kaart /tmp/voorstel \
+  --lid -5 -18 /tmp/waterschapsweg/uit/pak/-5_-18.bin
+```
+
+Uit de overlay komt een nieuwe `net.bin` en alleen de gewijzigde kaartpakketten. Zet in de uiteindelijke publicatie **eerst** de nieuwe kaartpakketten klaar, pas na verificatie het bijbehorende `net.bin`. Vergelijk bronhash en publicatiehash, houd terugzetmateriaal beschikbaar. Geen `.bin`-bestanden in GitHub; gebruik een gecontroleerde artifact/SFTP-route als beschikbaar, Plesk ZIP alleen als noodoplossing.
+
+### Runtime-dekkingscontrole
+
+Gebruik een lokaal gekopieerde, actuele `verkeer.js` en bijbehorende imports. De tool gebruikt de werkelijke `Net.lijn`, `Net.vb` en toegestane richtingen. De optionele pakketcontrole verifieert de geregistreerde blokleden in de lokale pakketten (niet de volledige visuele rendering). De tool weigert een groen resultaat als rijlijnen buiten de kaart of pakketleden ontbreken; uitkomst 1 is een bevinding, geen crash. Voor verwerking van een legacy kaart kan dit bestaande afwijkingen geven: vergelijk met de oude meting en los ze op vóór vrijgave van een nieuwe kaart.
+
+```sh
+node bronnen/voorrang-in-de-stad/kaart/steden/gedeeld/controleer-netdekking.mjs \
+  /tmp/voorstel/net.bin /tmp/runtime/verkeer.js --rapport /tmp/dekking.json \
+  --pakketten /tmp/volledige-kaart/kaart
+```
+
+### Parkweg, specifieke fietsrichting (Groningen)
+
+Actuele BGT-wegdeeldata tonen dat de uitgaande fietsrijlijn op Parkweg onder het viaduct op het voetpad lag. De echte rijbaan op niveau 0 ligt iets verder links in deze rijrichting; brugdek niveau 1 blijft op 5,24 m. Voor de exacte brongeometrie wordt de rijlijnafstand van 6,15 naar 4,15 m teruggebracht, uitsluitend fietsrichting 0. Het BGT-voetpad is `G0014.5fb9dfaf3c554a6b8f143c787a273b38`, aangrenzende rijbaan niveau 0 `G0014.404f9259e4140015e053660013ac6945` en viaduct `G0014.404f925ad1da0015e053660013ac6945`. Lokale echte meshcontrole: 136 punten op één rijlijn en vijf aansluitende bochten, 19 hoogteafwijkingen >0,35 m en één zonder wegdriehoek worden nul; andere 44.260 van 44.261 toegestane Groningen-rijrichtingen zijn identiek. Geen Google- of Street View-data gebruikt. Gezichtscontrole in het spel blijft nodig.
+
+Eerst de achterwaarts-compatibele optionele runtime-ondersteuning voor `fietsAfstand` publiceren (als veld ontbreekt is de bestaande rijlijn ongewijzigd). Pas daarna, op de actuele Groningen-bronversie, deze afzonderlijke datakandidaat genereren:
+
+```sh
+python3 bronnen/voorrang-in-de-stad/kaart/steden/gedeeld/parkweg_fietsafstand.py /tmp/live/net.bin /tmp/parkweg-net.bin
+```
+
+Het script matcht exacte geometriehash, nulpunt, naam en knopen; bij een andere bouw weigert het automatisch. Hermeet dan vóór correctie. Geen hoogteprofiel of weg-ID wordt aangepast. Voor bronherschrijving, voer deze datacorrectie na de laatste net-export (bijvoorbeeld na ring `afmaak.py` en overige netnabewerkingen) uit in aparte staging. Voor een gecombineerde randblok- en Parkweg-kandidaat kan de uitvoer van deze stap de invoer van de pakketoverlay zijn, nadat beide correcties afzonderlijk zijn getest.
+
+### Kleine offline regressies
+
+```sh
+python3 -m unittest discover -s bronnen/voorrang-in-de-stad/tests -p test_dekking.py -v
+node --test bronnen/voorrang-in-de-stad/tests/test_dekking.mjs
+```
+
+De tests voeren geen downloads en geen publicaties uit; code en testbewijs horen wél in GitHub. Een nieuwe kaart moet daarnaast daadwerkelijk met de actuele spelmotor en echte kaartpakketten worden gecontroleerd.
