@@ -16,6 +16,7 @@ def validate(folder,require_pass=False):
     assert abs(b['s']-a['s']-d['actual_distance_m'])<.001 and abs(b['t']-d['simulated_seconds'])<1e-8
     assert b['step_count']==b['brake_frames']+b['gas_frames'] and abs(b['step_count']/60-b['t'])<1e-5
     assert not d['fatal'] and not d['js_errors'] and not d['missing_requests']
+    assert all(v['name'].endswith('/kaart-manifest.json') and v['name'].split('/')[0] != r['city'] for v in d.get('omitted_unrelated_catalog_markers',[]))
     for i,rec in enumerate(s):
         assert rec['road_id']==q[i]>>1 and rec['direction']==q[i]&1
         length=max(0,min(b['s'],rec['b'])-max(a['s'],rec['a']))
@@ -53,3 +54,4 @@ def main():
     print(json.dumps(validate(x.folder,x.require_pass),ensure_ascii=False))
     if x.compare: print(json.dumps(compare(x.folder,x.compare),ensure_ascii=False))
 if __name__=='__main__':main()
+
