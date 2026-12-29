@@ -72,9 +72,9 @@ export const HULP = {
   },
   'a-repolarisatie': {
     snap: `<p>Het draait om twee soorten poorten met een verschillend tempo.</p>
-<table><thead><tr><th>poort</th><th>gaat open</th><th>daarna</th></tr></thead><tbody>
+<div class="tabelvak"><table><thead><tr><th>poort</th><th>gaat open</th><th>daarna</th></tr></thead><tbody>
 <tr><td>Na⁺</td><td>snel</td><td>blokkeert vanzelf na ongeveer 1 ms</td></tr>
-<tr><td>K⁺</td><td>traag</td><td>sluit ook traag</td></tr></tbody></table>
+<tr><td>K⁺</td><td>traag</td><td>sluit ook traag</td></tr></tbody></table></div>
 <p>Op het moment dat de Na⁺-poorten blokkeren, staan de K⁺-poorten net open. De binnenkant is dan positief en er zit veel K⁺ binnen. K⁺ stroomt naar buiten en neemt plus-lading mee. De binnenkant wordt weer negatief.</p>
 <p>Let op: de <b>pomp</b> doet dit niet. De pomp is hiervoor veel te langzaam.</p>`
   },
@@ -195,10 +195,10 @@ export const HULP = {
 <li>De spiervezel krijgt geen impuls en trekt niet samen.</li></ol>
 <p>De impuls in de zenuwcel is er dus nog wel. Hij komt alleen niet meer over de spleet.</p>`,
     meer: `<p>Een stof kan op drie plekken ingrijpen. Het gevolg verschilt per plek.</p>
-<table><thead><tr><th>de stof</th><th>voorbeeld</th><th>gevolg voor de spier</th></tr></thead><tbody>
+<div class="tabelvak"><table><thead><tr><th>de stof</th><th>voorbeeld</th><th>gevolg voor de spier</th></tr></thead><tbody>
 <tr><td>stopt het vrijkomen</td><td>botox</td><td>blijft slap</td></tr>
 <tr><td>bezet de receptor zonder de poort te openen</td><td>curare, een pijlgif</td><td>blijft slap</td></tr>
-<tr><td>remt het enzym dat opruimt</td><td>sommige insectengiffen</td><td>blijft aangespannen</td></tr></tbody></table>
+<tr><td>remt het enzym dat opruimt</td><td>sommige insectengiffen</td><td>blijft aangespannen</td></tr></tbody></table></div>
 <p>In het derde geval blijft de neurotransmitter in de spleet en blijven de poorten open.</p>`
   },
 

@@ -11,7 +11,7 @@
 - de rest: door de strenge regels in kandidaten.py gekomen, niet gelezen. Alleen in Vrij proberen, met melding.
 JT keurde alle zinnen op logica goed (kolom beoordeling in de csv's); de ontleding is apart gecontroleerd.
 """
-import gzip, json, sys, collections
+import gzip, json, re, sys, collections
 from pathlib import Path
 
 HIER = Path(__file__).resolve().parent
@@ -127,8 +127,21 @@ def vz_ok(r):
 
 # Telwoord (tw) en voegwoord (vg), toegevoegd in december 2026 (leerjaar 2). Zelfde aanpak als ww en vz.
 # Rangtelwoorden (eerste, tweede …) staan in het corpus als bijvoeglijk naamwoord; ze krijgen code 't'.
-ORDINAAL = set('eerste tweede derde vierde vijfde zesde zevende achtste negende tiende elfde twaalfde dertiende veertiende '
-               'vijftiende twintigste dertigste honderdste duizendste'.split())
+# Ook samengestelde vormen (zeventiende, eenentwintigste, tweehonderdste), net als RANG in uitleg.js. Het patroon is
+# hier strenger, want het kijkt naar alle bijvoeglijke naamwoorden: hetzelfde en geschilderde zijn geen rangtelwoord.
+_EEN = 'een|één|twee|drie|vier|vijf|zes|zeven|acht|negen'
+_TIG = 'twintig|dertig|veertig|vijftig|zestig|zeventig|tachtig|negentig'
+ORDINAAL = re.compile(rf'(?:(?:{_EEN})?(?:honderd|duizend)(?:en)?)?(?:'
+                      r'eerste|tweede|derde|vierde|vijfde|zesde|zevende|achtste|negende|tiende|elfde|twaalfde|'
+                      r'(?:der|veer|vijf|zes|zeven|acht|negen)tiende|'
+                      rf'(?:(?:{_EEN})(?:en|ën))?(?:{_TIG})ste)'
+                      rf'|(?:{_EEN}|tien|elf|twaalf)?(?:honderd|duizend|miljoen)ste')
+
+
+def is_rang(w):
+    return ORDINAAL.fullmatch(w) is not None
+
+
 GETAL = set('nul één eén twee drie vier vijf zes zeven acht negen tien elf twaalf dertien veertien vijftien zestien zeventien '
             'achttien negentien twintig dertig veertig vijftig zestig zeventig tachtig negentig honderd duizend miljoen '
             'tweehonderd driehonderd vijfhonderd tweeduizend drieduizend tienduizend honderdduizend'.split())
@@ -136,7 +149,7 @@ ONBEPAALD_TW = set('veel vele weinig weinige enkele meeste zoveel hoeveel talloz
 
 
 def is_tw(t):
-    return t[1] == 'tw' or (t[1] == 'bn' and t[0].lower() in ORDINAAL)
+    return t[1] == 'tw' or (t[1] == 'bn' and is_rang(t[0].lower()))
 
 
 def tw_ok(r):
@@ -146,10 +159,10 @@ def tw_ok(r):
     for j, t in enumerate(toks):
         w = t[0].lower()
         if not is_tw(t):
-            if w in GETAL or w in ORDINAAL or w in ONBEPAALD_TW:
+            if w in GETAL or is_rang(w) or w in ONBEPAALD_TW:
                 return False   # telwoord met een ander label: antwoord zou onvolledig zijn
             continue
-        if w in GETAL or w in ORDINAAL:
+        if w in GETAL or is_rang(w):
             continue
         if w not in ONBEPAALD_TW:
             return False   # een, meer, minder, genoeg, eentje …: telwoord, lidwoord of bijwoord? Twijfel: weg
