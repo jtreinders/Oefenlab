@@ -244,6 +244,13 @@ window.ONDERDELEN = [
     zoektekst: "Koken en scheikunde: gist, gisten, vergisting, bakpoeder, zuiveringszout, natriumwaterstofcarbonaat, koolstofdioxide, CO2, deeg, kneden, gluten, brood bakken, oven, ovenrijs, zuurdesem, cake, soes, bladerdeeg.",
     plaatje: "img/koken-rijzen.jpg", bestand: "koken/rijzen/index.html"
   },
+  {
+    vak: "koken", onderwerp: "keuken", titel: "Mayonaise, room en schuim", soort: "Lab",
+    schooltype: "geen", bouw: "geen", kwaliteitsstatus: "ontwikkeling",
+    tekst: "Meng olie en water en klop room. Ontdek waarom mayonaise stevig is en waarom een saus schift.",
+    zoektekst: "Koken en scheikunde: emulsie, emulgator, lecithine, eigeel, olie en water, mayonaise, schiften, slagroom, room kloppen, boter, karnemelk, margarine, vetbolletjes, schuim, E322, E471, mosterd, dressing.",
+    plaatje: "img/koken-emulsies.jpg", bestand: "koken/emulsies/index.html"
+  },
   /* ================= Ontwikkelmarathon ================= */
   {
     vak: "aardrijkskunde", onderwerp: "platentektoniek",

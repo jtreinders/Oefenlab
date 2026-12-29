@@ -477,6 +477,7 @@ const LABS = [
   walk('Medische beeldvorming', 'medische-beeldvorming/index.html', 'medische-beeldvorming/uitleghulp.js', 'medische-beeldvorming/uitleg.js'),
   walk('Sensoren en automaten', 'sensoren-en-automaten/index.html', 'sensoren-en-automaten/uitleghulp.js', 'sensoren-en-automaten/uitleg.js'),
   koken('Het ei', 'ei'),
+  koken('Mayonaise, room en schuim', 'emulsies'),
   koken('Rijzen', 'rijzen'),
   koken('Bruin bakken', 'bruin-bakken'),
   walk('Luchtdruk', 'luchtdruk/index.html', 'luchtdruk/uitleghulp.js', 'luchtdruk/uitleg.js'),

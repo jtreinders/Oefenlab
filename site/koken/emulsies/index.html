@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html lang="nl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Mayonaise, room en schuim – emulsies | Oefenlab</title>
+<link rel="canonical" href="https://jtreinders.nl/koken/emulsies/index.html">
+<meta name="description" content="Meng olie en water, maak mayonaise en klop room. Ontdek wat een emulgator doet, waarom een saus schift en hoe slagroom boter wordt.">
+<link rel="stylesheet" href="../../gedeeld/oefenlab.css">
+<link rel="stylesheet" href="../../gedeeld/lab.css">
+<link rel="stylesheet" href="../../gedeeld/stappenlab.css">
+<link rel="icon" href="data:,">
+<script src="../../gedeeld/vraag-in-beeld.js"></script>
+<script src="../../gedeeld/onderwijsvisie.js" defer></script>
+</head>
+<body data-vak="koken">
+<div class="wrap">
+  <header class="top">
+    <div style="min-width:0"><h1 class="logo">Mayonaise, room en schuim <small>hoe blijft olie bij water?</small></h1><oefenlab-visie></oefenlab-visie></div>
+    <span class="score" id="score" aria-live="polite"></span>
+    <div class="nivwrap" hidden><span>niveau</span><div class="seg" id="niv" role="group" aria-label="Niveau"></div></div>
+    <nav class="tabs" role="tablist" aria-label="Werkvorm">
+      <button type="button" role="tab" data-tab="vrij" aria-selected="true">Vrij proberen</button>
+      <button type="button" role="tab" data-tab="uitleg" aria-selected="false">Uitleg</button>
+      <button type="button" role="tab" data-tab="oefen" aria-selected="false">Oefenen</button>
+    </nav>
+  </header>
+
+  <div class="layout">
+    <main class="left" id="left"></main>
+    <aside class="viewer-card" aria-label="Beeld">
+      <div class="stage" id="stage"><svg id="beeld" viewBox="0 0 480 330" role="img" aria-label="Een oliedruppel met emulgator"></svg></div>
+      <div class="vbar"><button type="button" class="chipbtn" id="pauze" aria-pressed="false">Pauzeren</button></div>
+      <div class="legend plegend" id="legenda"></div>
+      <div class="caption" id="caption" aria-live="polite"></div>
+    </aside>
+  </div>
+
+  <details class="card docent uitklap">
+    <summary>Voor de docent: model en bronnen</summary>
+    <p><b>Mayonaise.</b> Het lab rekent met 30 mL dooier, azijn en mosterd samen. De grens van 74% is de dichtste stapeling van even grote bollen. In echte mayonaise zijn de druppels ongelijk, dus de overgang gaat geleidelijk. Dat de saus schift boven 90% olie, is een aanname.</p>
+    <p><b>Room.</b> Het netwerk ontstaat door gedeeltelijke samenvloeiing van half vaste vetbolletjes (<a href="https://edepot.wur.nl/121577">Wageningen University, proefschrift over room kloppen</a>). De kloptijden zijn een schatting voor een handmixer. De temperatuurgrens ligt in het lab bij ongeveer 12 °C. In het echt gaat het geleidelijk.</p>
+    <p><b>Beelden.</b> Emulgatoren zijn in het echt miljoenen keren kleiner dan een druppel. Aantal en grootte zijn schematisch. Lecithine heeft twee staarten. Andere emulgatoren hebben er vaak één.</p>
+    <p><b>E-nummers.</b> Uitleg over E322 en E471 staat bij het <a href="https://www.voedingscentrum.nl/encyclopedie/e-nummers.aspx">Voedingscentrum</a>.</p>
+    <p><b>Veiligheid.</b> Verse mayonaise bevat rauw ei. Bewaar hem gekoeld en eet hem binnen 24 uur op. Voor zwangeren, jonge kinderen, ouderen en mensen met een lage weerstand is hij niet geschikt (<a href="https://www.voedingscentrum.nl/Assets/Uploads/voedingscentrum/Documents/Consumenten/Mijn%20boodshappen/Veilig%20eten/5x_eieren.pdf">Voedingscentrum</a>).</p>
+  </details>
+</div>
+
+
+<!-- over-dit-onderdeel: gemaakt door tools/over_onderdeel.py -->
+<details class="over-onderdeel" style="max-width:68ch;margin:32px auto 16px;padding:0 16px;font-size:15px;line-height:1.5;color:#4a5568">
+<summary style="cursor:pointer;padding:12px 0">Over dit onderdeel</summary>
+<p>Koken en scheikunde: emulsie, emulgator, lecithine, eigeel, olie en water, mayonaise, schiften, slagroom, room kloppen, boter, karnemelk, margarine, vetbolletjes, schuim, E322, E471, mosterd, dressing.</p>
+<p>Koken · Scheikunde in de keuken</p>
+<p>Verwante onderdelen:</p>
+<ul><li><a href="../../koken/ei/index.html">Het ei</a></li><li><a href="../../koken/bruin-bakken/index.html">Bruin bakken</a></li><li><a href="../../koken/rijzen/index.html">Rijzen</a></li></ul>
+</details>
+<!-- /over-dit-onderdeel -->
+<script type="module">
+import * as K from './kern.js';
+import {startLab} from '../../gedeeld/stappenlab.js';
+import {teken} from './beeld.js';
+import {WALK} from './uitleg.js';
+import {HULP} from './uitleghulp.js';
+const schuif = (k, label, min, max, step, toon) => ({soort: 'schuif', k, label, min, max, step, toon}), knoppen = (k, label, opties) => ({soort: 'knoppen', k, label, opties}), hoofd = t => t[0].toUpperCase() + t.slice(1), kom = x => String(x).replace('.', ','), min = x => x === 1 ? '1 minuut' : `${kom(x)} minuten`;
+startLab({
+  app: 'koken-emulsies', kern: K, walk: WALK, hulp: HULP, teken,
+  vrij: {
+    begin: {scene: 'fles', emul: 'nee', olie: 40, giet: 'druppels', m: 1, T: 5},
+    scenes: [
+      {id: 'fles', n: 'Olie en water schudden', t: 'De fles is net geschud. Kijk wat er gebeurt, met en zonder emulgator.'},
+      {id: 'mayo', n: 'Mayonaise maken', t: 'Klop olie door één dooier met azijn. Maak de mayonaise stevig zonder dat hij schift.'},
+      {id: 'room', n: 'Room kloppen', t: 'Klop de room stijf. Wat gebeurt er als je doorgaat, of als de room warm is?'}
+    ],
+    bediening: (V, nv, s) => ({
+      fles: [knoppen('emul', 'In de fles', [['nee', 'olie en water'], ['ja', 'ook een emulgator']])],
+      mayo: [schuif('olie', 'Olie', 0, 300, 10, x => `${x} mL`), knoppen('giet', 'De olie gaat erbij', [['druppels', 'beetje bij beetje'], ['ineens', 'in één keer']])],
+      room: [schuif('m', 'Kloppen', 0, 9, .5, min), schuif('T', 'Temperatuur van de room', 2, 24, 1, x => `${x} °C`)]
+    })[s.id],
+    toestand: (V, nv, s) => {
+      if (s.id === 'mayo') { const d = K.oliedeel(V.olie), q = K.mayo(V.olie, V.giet), g = q === 'geschift'; return {beeld: {scene: 'mayo', olie: V.olie, giet: V.giet}, rijen: [['deel olie', `${Math.round(100 * d)}%`], ['mayonaise', q]], titel: hoofd(q), tekst: g ? (V.giet === 'ineens' ? 'De olie kwam te snel. De druppels zijn samengevloeid.' : 'Er is te weinig water over voor zo veel druppels.') : V.olie < 1 ? 'Dooier, azijn en mosterd. De emulgator staat klaar.' : d >= K.VOL ? 'De druppels zitten klem. Daarom blijft de mayonaise staan.' : 'De druppels kunnen nog langs elkaar bewegen.', uit: g ? 'Klop een geschifte saus langzaam door een nieuwe dooier. Dan is er weer genoeg emulgator en water.' : 'Meer olie geeft meer druppels en minder ruimte. Vanaf ongeveer 74% raken ze elkaar aan alle kanten.'}; }
+      if (s.id === 'room') { const q = K.room(V.m, V.T); return {beeld: {scene: 'room', m: V.m, T: V.T}, rijen: [['toestand', q.toestand], ['volume', `${kom(q.vol.toFixed(1))} keer het begin`]], titel: hoofd(q.toestand), tekst: q.boter > .9 ? 'De vetbolletjes zijn samengeklonterd. Het vocht eromheen is karnemelk.' : V.m < .5 ? 'De vetbolletjes zweven los in het water.' : K.koud(V.T) <= .4 ? 'Het vet is te zacht. De bolletjes maken geen stevig netwerk.' : q.boter > 0 ? 'Stop nu. De room wordt al korrelig.' : 'De vetbolletjes gaan om de luchtbellen zitten en plakken aan elkaar.', uit: 'Bij ongeveer 5 °C is het vet half vast. Dan plakken de bolletjes goed. Klop je te lang, dan wordt het boter.'}; }
+      const e = V.emul === 'ja'; return {beeld: {scene: 'fles', emul: e}, rijen: [['na een tijdje', e ? 'nog steeds gemengd' : 'een laag olie op het water']], titel: e ? 'De druppels blijven verdeeld' : 'De olie gaat weer drijven', tekst: e ? 'Om elke druppel zit een laagje emulgator.' : 'De druppels stijgen op en vloeien samen.', uit: e ? 'Dit heet een emulsie. Na heel lange tijd kan ook een emulsie nog splitsen.' : 'Watermoleculen trekken elkaar sterk aan. Olie hoort daar niet bij en wordt weggeduwd.'};
+    }
+  },
+  start: () => ({beeld: {scene: 'grens'}, titel: 'Een emulgator', tekst: 'De kop zit in het water, de staart in de olie.'})
+});
+</script>
+<script src="../../terug.js" defer></script>
+</body>
+</html>
