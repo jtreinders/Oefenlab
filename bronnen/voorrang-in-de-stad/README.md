@@ -131,6 +131,20 @@ node bronnen/voorrang-in-de-stad/kaart/steden/gedeeld/controleer-netdekking.mjs 
   --pakketten /tmp/volledige-kaart/kaart
 ```
 
+### Controleer werkelijk gerenderde wegdekmesh na elke nieuwe artifact-bouw
+
+Een geldige `D.blok`-catalogus bewijst nog **geen** echte wegdriehoek. Gebruik daarom `controleer-nieuwe-wegmesh.mjs` met de actuele `verkeer.js` en `uitpak.js`: hij controleert alle werkelijk nieuw gedekte auto-/fietsrijlijnpunten tegen de echte uitgepakte mesh in de nieuwe pakketten. Bij viaducten kiest hij de dichtstbijzijnde weglaag, niet automatisch het hoogste dek. Andere vlakken (bijvoorbeeld stoep) tellen niet als bewezen wegdriehoek; ontbrekende leden, ontbrekend wegdek en hoogteafwijking >0,35 m zijn blokkerende bevindingen. Dit is een technische meshcontrole, geen bewijs van verkeersrechtelijke toestemming. Voeg een gerichte `--probe` toe voor een gewijzigde bestaande rijrichting; hij meet ook alle toegestane aangrenzende bochten van die rijrichting. De oude kaartmap is optioneel voor probes in bestaande tegels. Bij een verwachte deelupdate worden alleen nieuw gedekte routepunten gemeten; resterende ongedekte, bewust nog niet uitgegeven blokken zijn apart zichtbaar in `controleer-netdekking.mjs`.
+
+Groningen kandidaat (drie randblokken + Parkweg):
+
+```sh
+node bronnen/voorrang-in-de-stad/kaart/steden/gedeeld/controleer-nieuwe-wegmesh.mjs \
+  /tmp/live/net.bin /tmp/kandidaat/net.bin /tmp/runtime/verkeer.js /tmp/runtime/uitpak.js /tmp/kandidaat/kaart \
+  --oud-kaartmap /tmp/live/kaart --probe 1069:fiets:0 --verwacht-punten 616 --verwacht-probepunten 136 --rapport /tmp/mesh-groningen.json
+```
+
+Utrecht twaalf-blokken-deelkandidaat inclusief bouwplaats-uitsluiting: dezelfde commandoregel zonder Parkweg-probe/oud-kaartmap en `--verwacht-punten 3499`. De twee genoemde stagingkandidaten zijn via deze exacte tool groen. Voor een nieuw gebouwde artifact moet de tool opnieuw groen zijn; gebruik geen oude teststatus als bewijs voor nieuwe bytes.
+
 ### Parkweg, specifieke fietsrichting (Groningen)
 
 Actuele BGT-wegdeeldata tonen dat de uitgaande fietsrijlijn op Parkweg onder het viaduct op het voetpad lag. De echte rijbaan op niveau 0 ligt iets verder links in deze rijrichting; brugdek niveau 1 blijft op 5,24 m. Voor de exacte brongeometrie wordt de rijlijnafstand van 6,15 naar 4,15 m teruggebracht, uitsluitend fietsrichting 0. Het BGT-voetpad is `G0014.5fb9dfaf3c554a6b8f143c787a273b38`, aangrenzende rijbaan niveau 0 `G0014.404f9259e4140015e053660013ac6945` en viaduct `G0014.404f925ad1da0015e053660013ac6945`. Lokale echte meshcontrole: 136 punten op één rijlijn en vijf aansluitende bochten, 19 hoogteafwijkingen >0,35 m en één zonder wegdriehoek worden nul; andere 44.260 van 44.261 toegestane Groningen-rijrichtingen zijn identiek. Geen Google- of Street View-data gebruikt. Gezichtscontrole in het spel blijft nodig.
