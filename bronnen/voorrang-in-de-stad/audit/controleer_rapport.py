@@ -22,9 +22,12 @@ def validate(folder,require_pass=False):
         assert abs(length-rec['actual_distance_m'])<.001 and rec['actual_distance_m']>1
         assert abs(length/max(.001,rec['b']-rec['a'])-rec['covered_fraction'])<.0001
     assert len(frames)>=len(q) and set(f['road_index'] for f in frames)==set(range(len(q)))
+    assert len(set(f['sha256'] for f in frames))>=len(q), 'Niet genoeg unieke WebGL-beelden'
     for f in frames:
         p=(folder/f['file']).resolve();assert p.is_relative_to(folder.resolve()) and p.is_file() and sha(p)==f['sha256']
         assert 0<=f['camera_bearing_deg']<360 and f['camera'] in (0,1,2)
+        cx,cy,cz=f['camera_position'];vx,vy,vz=f['position']
+        assert math.hypot(cx-vx,cz+vy)<30 and abs(cy-vz)<55, 'Camera volgt voertuig niet'
         assert abs(f['rd_x']-f['position'][0]-d['origin_rd'][0])<1e-8 and abs(f['rd_y']-f['position'][1]-d['origin_rd'][1])<1e-8
     assert len(samples)>10
     for old,new in zip(samples,samples[1:]):
