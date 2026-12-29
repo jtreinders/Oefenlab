@@ -3,6 +3,7 @@ import * as K from './kern.js';
 import {teken} from './beeld.js';
 import {WALK} from './uitleg.js';
 import {HULP} from './uitleghulp.js';
+import {FOTO} from './fotos.js';
 import {startRoute} from '../onderbouw/route.js';
 import {kies} from '../onderbouw/vraag.js';
 const hoofd = t => t[0].toUpperCase() + t.slice(1), VER = '../../natuurkunde/';
@@ -12,6 +13,7 @@ startRoute({
   app: 'instap-elektriciteit', onderdelen: K.ONDERDELEN, walk: WALK, hulp: HULP, teken, maakVraag: K.maakVraag,
   start: () => ({beeld: {scene: 'zaklamp', n: 2, aan: true, klikbaar: true}, titel: 'Een zaklamp van binnen', tekst: 'Klik op een onderdeel, of kies wat je wilt oefenen.'}),
   naslag: `<section class="card"><h3>Verder in de elektriciteit</h3><p>Ken je dit? Ga dan verder met <a href="${VER}schakelingenlab/schakelingenlab.html">Schakelingen bouwen</a>, <a href="${VER}schakelingenlab/practicum.html">Practicum elektriciteit</a>, <a href="${VER}elektriciteit-in-huis/index.html">Elektriciteit in huis</a> of, later, <a href="${VER}schakelingen-berekenen/index.html">Schakelingen berekenen</a>.</p></section>`,
+  foto: B => B.scene === 'zaklamp' && !B.storing ? FOTO.zaklamp : undefined,
   vrij: {
     begin: {scene: 'zaklamp', n: 2, om: false, aan: true, voor: true, achter: true, faan: true, ding: 'spijker', meter: 'V', punt: 'lamp', maan: true, mn: 2, fout: 'lamp', gemeten: [], gok: ''},
     scenes: [{id: 'zaklamp', n: 'Zaklamp', t: 'Verander de batterijen en de schakelaar. Klik op een onderdeel voor uitleg.'}, {id: 'geleidt', n: 'Geleidt het stroom?', t: 'Klem een voorwerp in de kring. Voorspel eerst wat er gebeurt.'}, {id: 'fiets', n: 'Fietslamp', t: 'Maak een lampje kapot en kijk wat het andere doet.'}, {id: 'meten', n: 'Meten', t: 'Kies een meter en lees hem af.'}, {id: 'storing', n: 'Zoek de storing', t: 'De zaklamp doet het niet. Meet, denk na en kies de oorzaak.'}],
