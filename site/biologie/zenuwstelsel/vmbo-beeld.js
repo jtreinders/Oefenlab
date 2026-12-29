@@ -16,14 +16,15 @@ const balk = (g, kop, zin) => { g.vak(0, 336, 460, 68, 8, g.K.wash, null); g.tek
 const inRand = (g, fn) => { const c = g.ctx; c.save(); c.beginPath(); c.roundRect(0, 0, 460, 330, 10); c.clip(); fn(); c.restore(); g.vak(0, 0, 460, 330, 10, null, g.K.line, 2); };
 
 /* ---------- het hele zenuwstelsel in een lichaam ---------- */
-const X = 200, LIJF = g => { const L = (P, w) => { g.lijn(P, INK, w + 4); g.lijn(P, HUID, w); }; [-1, 1].forEach(s => { L([[X + s * 38, 100], [X + s * 62, 158], [X + s * 78, 216]], 18); L([[X + s * 19, 206], [X + s * 24, 270], [X + s * 26, 316]], 24); }); g.vak(X - 43, 84, 86, 134, 26, HUID, INK, 2.4); g.vak(X - 13, 70, 26, 22, 4, HUID, null); ovaal(g, X, 42, 36, 40, HUID, INK, 2.4); };
+export const lijf = (g, X = 200) => { const L = (P, w) => { g.lijn(P, INK, w + 4); g.lijn(P, HUID, w); }; [-1, 1].forEach(s => { L([[X + s * 38, 100], [X + s * 62, 158], [X + s * 78, 216]], 18); L([[X + s * 19, 206], [X + s * 24, 270], [X + s * 26, 316]], 24); }); g.vak(X - 43, 84, 86, 134, 26, HUID, INK, 2.4); g.vak(X - 13, 70, 26, 22, 4, HUID, null); ovaal(g, X, 42, 36, 40, HUID, INK, 2.4); };
+const X = 200;
 const TAK = s => [rond([[X, 100], [X + s * 34, 106], [X + s * 60, 158], [X + s * 77, 214]]), rond([[X, 190], [X + s * 14, 206], [X + s * 23, 268], [X + s * 25, 314]]), [[X, 122], [X + s * 34, 134]], [[X, 146], [X + s * 34, 158]], [[X, 168], [X + s * 32, 182]]];
 /** Heenweg (voelen in de hand) en terugweg (bewegen van het been). */
 const HEEN = rond([[X + 77, 214], [X + 60, 158], [X + 34, 106], [X + 3, 100], [X + 2, 70], [X, 36]]), TERUG = rond([[X, 36], [X - 2, 70], [X - 3, 130], [X - 3, 190], [X - 14, 206], [X - 23, 268], [X - 25, 314]]);
 function stelsel(g, S) {
   const t = S.stil ? 3 : g.t, d = S.deel, aan = k => !d || d === k || (d === 'centraal' && M.DEEL[k].c), w = k => aan(k) ? 1 : .22, puls = S.stil ? .7 : .6 + .3 * Math.sin(g.t * 3); g.kader(460, 404, () => {
     inRand(g, () => {
-      vlak(g, '#f6f3ee'); LIJF(g);
+      vlak(g, '#f6f3ee'); lijf(g);
       doorzicht(g, w('zenuwen'), () => [-1, 1].forEach(s => TAK(s).forEach(P => zenuw(g, P, SENS, 4))));
       doorzicht(g, w('merg'), () => { if (d && aan('merg')) doorzicht(g, puls, () => g.lijn([[X, 74], [X, 194]], '#ffc21a', 20)); g.lijn([[X, 62], [X, 194]], '#a58a55', 11); g.lijn([[X, 62], [X, 194]], '#fbeccb', 8); });
       doorzicht(g, w('hersenen'), () => { if (d && aan('hersenen')) doorzicht(g, puls, () => ovaal(g, X, 32, 38, 32, '#ffc21a', null)); ovaal(g, X, 32, 28, 23, '#f1c9c0', '#a5685a', 2.2); g.lijn([[X, 10], [X, 54]], '#a5685a', 1.6); [-1, 1].forEach(s => g.lijn(rond([[X + s * 6, 20], [X + s * 16, 26], [X + s * 10, 36], [X + s * 20, 42]]), '#a5685a', 1.6)); });
