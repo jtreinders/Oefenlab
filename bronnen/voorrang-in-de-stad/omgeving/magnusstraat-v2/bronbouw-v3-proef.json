@@ -1,0 +1,204 @@
+{
+  "schema": "magnusstraat-v3-source-build-proof-v1",
+  "status": "PASS",
+  "source_lock_sha256": "ccfc83893c1530a567c2761fabc390229ebbe0557209b441164ff52392de9280",
+  "open_geometry_sha256": "800d971b05674e50c958490a41cdec4c3ca84a9335b711a73eb76ac3c66e10b9",
+  "geometry_inputs": {
+    "BGT-begroeidterreindeel.geojson": {
+      "bytes": 279930,
+      "sha256": "23592bc94107018191da066c6a6a536cde7daa50def7e406a34cd8a8b14d60ff"
+    },
+    "BGT-onbegroeidterreindeel.geojson": {
+      "bytes": 94380,
+      "sha256": "69d973059ffa1deb76f4f32caca034ddebccca5d96ee7546264006a8c26e3761"
+    },
+    "BGT-ondersteunendwegdeel.geojson": {
+      "bytes": 42,
+      "sha256": "ed778c73ea51338d6576fb5992b189f2b94d9f3d5e199f46c1af520d6b0b3e6c"
+    },
+    "BGT-overbruggingsdeel.geojson": {
+      "bytes": 747,
+      "sha256": "8d1450f2210a745c873b112b1cbb6f90fb5dd5a15e8bcd4077fc10c5db36424b"
+    },
+    "BGT-pand.geojson": {
+      "bytes": 24917,
+      "sha256": "cca0c7b2fc21f065cf69491cb386636dd72ae5f02e907905b229941bf81b473e"
+    },
+    "BGT-waterdeel.geojson": {
+      "bytes": 342174,
+      "sha256": "e50c55f963ee5c1d26fcee5d00247815da540008829c0cb7cd6ebc7b27929d27"
+    },
+    "BGT-wegdeel.geojson": {
+      "bytes": 386850,
+      "sha256": "fdce88c5fa34fe8a138ed8a876c726e883699cd49c9aeb3e712ae1009923b1a3"
+    },
+    "NWB-wegvakken.geojson": {
+      "bytes": 264,
+      "sha256": "b182387f725695482455000d29f184ec923e27645ef730f3607c163680e10653"
+    },
+    "pand-selectie-25.json": {
+      "bytes": 9416,
+      "sha256": "1cf048709fdeffaf5862fa20d87e09fc18bc9ce67a1853f78f6ecf6bd51fc0c7"
+    },
+    "source/3dbag-tight-archive.json": {
+      "bytes": 87188,
+      "sha256": "9fbfff2f944f74044510fa71057469ceeb55b0dd7a69bfdb828cbf370700c606"
+    },
+    "source/3dbag-tight-current.json": {
+      "bytes": 83680,
+      "sha256": "638cecc39548d2f75312bb0ac176c151f8ea57d027cb3fa3e8299cc5e7b64456"
+    }
+  },
+  "raster_inputs": {
+    "source/roof-ortho-2026.jpg": {
+      "bytes": 273903,
+      "sha256": "809ea169010a4a38292971356132bf8ca6fadee2212b57d251dd8ff362a8d9b5"
+    },
+    "source/magnus-atlas-dsm_05m.tif": {
+      "bytes": 209483,
+      "sha256": "335434c986d1757ef49b1c6412ea1d71c18fd9081a88b4a0f66b17e6e1907afd"
+    },
+    "source/magnus-atlas-dtm_05m.tif": {
+      "bytes": 167344,
+      "sha256": "1fe52696d1bacda3d3a35691f5b8dad11d3ea706ffbb22f445b4c84c46d740ca"
+    }
+  },
+  "generated_inputs": {
+    "source/base-mesh.json": {
+      "bytes": 411974,
+      "sha256": "ba5345f7fabb9c60580b8e9ed0c0853ed7ba2457c33c71a52e0ab9bae4815dd0"
+    },
+    "source/ground-mesh.json": {
+      "bytes": 1562785,
+      "sha256": "9e64c397b0e9a355a5386bb4e7f7443fd3862d0f413107c3993932fce05508c0"
+    },
+    "source/facade-mesh.json": {
+      "bytes": 423324,
+      "sha256": "be210b5cb604f8c1d9bc1d99b124504610cc4ddc8aa6879dd0a4033626a9aed9"
+    },
+    "source/analyse-25.json": {
+      "bytes": 15757,
+      "sha256": "64ec9e53ab981b9438fcca5412745c558c4ab864b40132e6382f483183a0bf98"
+    }
+  },
+  "basis_gebouwen": {
+    "bytes": 1039062,
+    "sha256": "d78daed82e9fb9d6fd57bf4c054b8490f2ae04617f8c6607c889acdf7600c36c"
+  },
+  "kaart_packs": {
+    "-2_2.bin": {
+      "bytes": 951412,
+      "sha256": "c8d8033b56540a16bdb8a2032c0adfda84290c750a8d9d4e699d0adb1fdc5133"
+    },
+    "-2_3.bin": {
+      "bytes": 705180,
+      "sha256": "a60cf3b78373d10b454c611f5184edddea2f5b2ba6f2b0230672c811fab6d8b3"
+    },
+    "-3_2.bin": {
+      "bytes": 450228,
+      "sha256": "8bbc7cfaaa0b172b9dffe2de935354e159a48c332c5720b6ba9f77c0da0b91a4"
+    },
+    "-3_3.bin": {
+      "bytes": 349148,
+      "sha256": "7b694b206db0c59ac411380373263fb060f97f4a5c6a5c4b9059bb0e654dd9ef"
+    }
+  },
+  "native_decoder_sha256": "8627503c2764e912df080d380998262354824994e13d7912744d32b551a14c1a",
+  "bouwsel_sha256": "d10b5869b1bd7b9b62a65cee875ad8d9cf41d562c5cb5b717686dae017918305",
+  "toolchain": {
+    "python": "3.12",
+    "python_full": "3.12.16",
+    "node": "v24.24.0",
+    "machine": "x86_64",
+    "numpy": "2.6.0",
+    "shapely": "2.2.0",
+    "geos": "3.14.1",
+    "mapbox_earcut": "2.1.0",
+    "Pillow": "13.0.0",
+    "webp": "1.6.0",
+    "jpg": "6.2"
+  },
+  "source_assessment": {
+    "bag_volumes": 25,
+    "max_peak_delta_m": 0.2119003032684308,
+    "roof_vertices_all_match": true,
+    "o17_bgt_discrepancy_kept_no_guessed_building": true
+  },
+  "qa_v2": {
+    "status": "PASS",
+    "unchanged_original_custom_records": 25,
+    "exact_original_roof_triangles": 550,
+    "original_facade_wall_triangles_preserved": {
+      "gevel": 377,
+      "muur": 714
+    },
+    "no_new_scenery_in_bgt_road_or_water_or_building": true,
+    "minimum_scenery_clearance_m": 0.27328857464404044,
+    "all_material_buffers_valid": true,
+    "additional_scene_triangles": 7071
+  },
+  "qa_v3": {
+    "status": "PASS",
+    "unchanged_original_custom_records": 25,
+    "exact_original_roof_triangles": 550,
+    "original_facade_wall_triangles_preserved": {
+      "gevel": 377,
+      "muur": 714
+    },
+    "no_new_scenery_in_bgt_road_or_water_or_building": true,
+    "minimum_scenery_clearance_m": 0.27328857464404044,
+    "all_material_buffers_valid": true,
+    "additional_scene_triangles": 10566,
+    "new_v3_garden_triangles": 3495,
+    "v2_geometry_and_roofs_preserved": true,
+    "garden_modules": 25,
+    "decorative_paths_clear_of_borders_and_plants_m": {
+      "natuursteen": 0.0808782663313697,
+      "bladgroen": 0.9027181176868003
+    }
+  },
+  "output_files": {
+    "gebouwen.bin": {
+      "bytes": 1214158,
+      "sha256": "59bf37260b5f8d5a6b72e83a5c809a304fd3c80f881cba02e8cc24355c19efe4"
+    },
+    "gebouwen/magnusstraat-dakatlas.webp": {
+      "bytes": 38544,
+      "sha256": "a07bb5716dc3bdf251d75e3560ca13616b0a4beb024f2be7627775cb140e8ba9"
+    }
+  },
+  "scope": "Read-only source reproduction; no hosting/marker/publication; only two exact previously tested payloads; do not activate without separate guarded publisher approval.",
+  "negative_guard_tests": {
+    "unit": 16,
+    "status": "PASS",
+    "missing_exact_pack_cli": "exit nonzero, no outputs/report",
+    "wrong_base_cli": "exit nonzero, no outputs/report",
+    "existing_out_cli": "untouched sentinel",
+    "url_and_raster_hash": "mocked wrong hash/oversize/redirect all reject",
+    "frozen_geometry_lock": "reject changed digest"
+  },
+  "reproducibility": {
+    "build_1_output_files": {
+      "gebouwen.bin": {
+        "bytes": 1214158,
+        "sha256": "59bf37260b5f8d5a6b72e83a5c809a304fd3c80f881cba02e8cc24355c19efe4"
+      },
+      "gebouwen/magnusstraat-dakatlas.webp": {
+        "bytes": 38544,
+        "sha256": "a07bb5716dc3bdf251d75e3560ca13616b0a4beb024f2be7627775cb140e8ba9"
+      }
+    },
+    "build_2_output_files": {
+      "gebouwen.bin": {
+        "bytes": 1214158,
+        "sha256": "59bf37260b5f8d5a6b72e83a5c809a304fd3c80f881cba02e8cc24355c19efe4"
+      },
+      "gebouwen/magnusstraat-dakatlas.webp": {
+        "bytes": 38544,
+        "sha256": "a07bb5716dc3bdf251d75e3560ca13616b0a4beb024f2be7627775cb140e8ba9"
+      }
+    },
+    "exact_equal_to_frozen_v3": true,
+    "raster_source_refetched_exact": true
+  }
+}
