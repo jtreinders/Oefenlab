@@ -130,7 +130,6 @@ export const HULP = {
   },
   'roerblad-schroef': { geen: 'De stap zelf legt uit waar de stroming vandaan komt.' },
   vervolg: [
-    { naar: '../luchtvaarttechnieklab/index.html', tekst: 'Vliegtuig en helikopter', waarom: 'Daar werkt lucht zoals hier het water.' },
-    { naar: '../../natuurkunde/drijvenlab/index.html', tekst: 'Drijven en zinken', waarom: 'Oefen met dichtheid en opwaartse kracht.' }
+    { naar: '../luchtvaarttechnieklab/index.html', tekst: 'Vliegtuig en helikopter', waarom: 'Daar gebruik je lift en weerstand in de lucht.' }
   ]
 };

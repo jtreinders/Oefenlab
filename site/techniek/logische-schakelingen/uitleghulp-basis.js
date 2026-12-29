@@ -8,7 +8,7 @@ import './hulpanimaties.js';
 export const HULP1 = {
   'sb-hoog-laag': { geen: 'De stap spreekt twee woorden af: hoog is 1, laag is 0.' },
   'sb-invoer-uitvoer': { geen: 'De stap benoemt drie groepen. In het beeld staan ze van links naar rechts.' },
-  'sb-comparator': {
+  'sb-comparator': { voorkennis: [{ naar: '../instap-elektriciteit/index.html', tekst: 'Eerste stroomkringen', waarom: 'Daar zie je wat spanning is en hoe je die meet.' }],
     snap: `<p>Een sensor geeft allerlei spanningen, maar een poort kent alleen hoog en laag. De comparator maakt er een ja of een nee van. Net als de meetlat bij een achtbaan.</p>
       <div data-uh-anim="log-meetlat"></div>`
   },
@@ -35,7 +35,7 @@ export const HULP1 = {
 
 /* Niveau 2 · Booleaanse algebra (havo/vwo) */
 export const HULP2 = {
-  'ba-notatie': {
+  'ba-notatie': { voorkennis: [{ naar: '../../wiskunde/logica-bewijzen.html', tekst: 'Logica, verzamelingen en bewijzen', waarom: 'Daar oefen je met en, of en niet in gewone taal.' }],
     snap: `<p>De tekens lijken op rekenen, maar je rekent niet met getallen. 0 en 1 betekenen <strong>niet waar</strong> en <strong>waar</strong>.</p>
       <p>Bij · merk je geen verschil: 1·1 = 1 en 1·0 = 0, net als bij vermenigvuldigen. Bij + wel:</p>
       <p class="uh-som">1 + 1 = 1</p>

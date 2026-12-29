@@ -48,7 +48,7 @@ export const HULP = {
   omdraaien: { geen: 'Met de knoppen bij de doorsnede vergelijk je zelf de twee klepstanden.' },
   veilig: { geen: 'De stap noemt drie duidelijke regels met de reden erbij.' },
   vervolg: [
-    { naar: '../stoomlab/index.html', tekst: 'Stoom en warmte', waarom: 'Een warmtemotor is een warmtepomp achterstevoren: warmte erin, arbeid eruit.' },
-    { naar: '../installatietechnieklab/index.html', tekst: 'Installaties in huis', waarom: 'Daar zie je de verwarming waar de warmtepomp op aangesloten zit.' }
+    { naar: 'scroll-en-ventiel.html', tekst: 'Scroll en ventiel', waarom: 'Daar bekijk je de compressor en het expansieventiel van dichtbij.' },
+    { naar: '../installatietechnieklab/warmte-terugwinnen.html', tekst: 'Warmte terugwinnen', waarom: 'Daar hergebruik je warmte zonder compressor.' }
   ]
 };

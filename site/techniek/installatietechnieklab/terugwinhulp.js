@@ -47,7 +47,7 @@ registreer(animaties);
 
 export const HULP = {
   'tw-twee': { geen: 'De tekening laat de koeler en de verwarmer zien. Bij deze stap gaat er nog geen warmte door de wand.' },
-  'tw-wand': { snap: `<p>Hoe kan iets warm worden zonder te mengen? Zet een beker thee in een bak koud water.</p>
+  'tw-wand': { voorkennis: [{ naar: '../../natuurkunde/warmtelab/index.html', tekst: 'Warmte', waarom: 'Daar zie je hoe warmte door een wand heen gaat.' }], snap: `<p>Hoe kan iets warm worden zonder te mengen? Zet een beker thee in een bak koud water.</p>
       <div data-uh-anim="tw-beker"></div>
       <p>In de wisselaar stromen thee en water als het ware langs elkaar. Er komt steeds nieuwe warme en nieuwe koude vloeistof bij.</p>` },
   'tw-tegen': { snap: `<p>Maakt de richting echt uit? Vergelijk de twee manieren.</p>
@@ -66,7 +66,6 @@ export const HULP = {
     meer: `<p>Voor hbo: het exergieverlies volgt uit de entropie die in de wisselaar ontstaat. Reken met kelvin. T₀ is de omgeving, hier 293,15 K.</p>
       <p class="uh-som">verlies = T₀ × C × [ln(T warm uit : T warm in) + ln(T koud uit : T koud in)]</p>` },
   vervolg: [
-    { naar: 'index.html', tekst: 'Installaties in huis', waarom: 'Bekijk warmtewisselaars in een ketel en een warmtenet.' },
-    { naar: '../warmtepomplab/index.html', tekst: 'Warmtepomp en koelkast', waarom: 'Een warmtepomp maakt van lauwe warmte weer bruikbare warmte.' }
+    { naar: '../warmtepomplab/index.html', tekst: 'Warmtepomp en koelkast', waarom: 'Daar maak je van lauwe warmte weer bruikbare warmte.' }
   ]
 };

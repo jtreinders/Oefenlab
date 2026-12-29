@@ -32,7 +32,7 @@ export const HULP = {
 <p>Veel rood, een beetje groen en bijna geen blauw.</p>
 <p>Met n bits maak je 2ⁿ verschillende waarden. Eén byte (8 bits) loopt daarom van 0 tot en met 255, en twee hexadecimale cijfers ook: van 00 tot FF.</p>`
   },
-  'dt-minterm': {
+  'dt-minterm': { voorkennis: [{ naar: '../../wiskunde/logica-bewijzen.html', tekst: 'Logica, verzamelingen en bewijzen', waarom: 'Daar oefen je met beweringen die waar of niet waar zijn.' }],
     snap: `<p>Een minterm is een product dat bij <b>precies één rij</b> van de tabel 1 wordt, en bij alle andere rijen 0.</p>
 <p>Zo maak je hem: staat er in de rij een 1 onder een letter, schrijf dan de letter. Staat er een 0, schrijf dan ¬ voor de letter.</p>
 <p>Voorbeeld met twee ingangen:</p>
