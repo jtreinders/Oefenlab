@@ -19,3 +19,19 @@ Kaartdata blijven momenteel buiten GitHub. Een toekomstige reguliere artifact-SF
 `node --test bronnen/voorrang-in-de-stad/runtime/vlucht.test.mjs` test de geïsoleerde vliegbeweging en dekking. Voor echte browserproeven is lokale of bestaande live kaartdata vereist; test dezelfde webingang bij 390 en 1280 px, doorrijdend verkeer tijdens fly-over, stoppen/hoogte/reset, terug naar menu en gewone rit, de `#examen`- en `#varen`-ingangen. Geen kaartdownload door een gewone CI-run.
 
 De algemene lokale browsertest heeft uitsluitend voor het exacte bestand `voorrang-in-de-stad/net.bin` een verwachte 404 wanneer dit bestand aantoonbaar ontbreekt uit deze checkout. In dat geval moet de echte pagina expliciet melden dat de kaart niet geladen kon worden; iedere andere 4xx/5xx, JS-fout en externe aanvraag blijft een fout. Met beschikbare lokale kaartdata geldt deze uitzondering niet. Dit is geen vervanging van de hierboven beschreven WebGL-proef met echte data.
+
+## Verstelbare fly-over-kijkhoek
+
+De gewone startkijkhoek blijft exact de eerdere `atan(1/.35)` (~70,71° omlaag). In de fly-over kan de kijkhoek nu onafhankelijk van de vlieghoogte van **5° bijna horizontaal tot 90° recht omlaag**. De twee duidelijke knoppen Horizon/Omlaag werken meteen; de schuifregelaar kiest ook tussenstanden, toetsen Page Up/Down in stappen van 5° en verticaal slepen kantelt het bestaande 3D-beeld. Horizontaal slepen blijft draaien, Q/E/hoger/lager blijft hoogte, pijlen/WASD/joystick blijft vliegen. Bij recht omlaag blijft de gekozen voorwaartse richting boven in beeld; geen singulariteit/ongewenste cameraflip. Kaartdekking en fysica veranderen niet. De nabij geladen kaartgrenzen en bestaande mist begrenzen natuurlijk het zicht richting de horizon; er is geen oneindig landschap toegevoegd.
+
+Beeld vrij verbergt het bedieningspaneel zodat ook op een kleine telefoon de horizon of de weg onderin het scherm zichtbaar is. De altijd zichtbare toegankelijke knop Bediening tonen brengt het paneel onmiddellijk terug, zonder positie, richting, hoogte, kijkhoek of auto-vlucht te resetten. Een actieve handmatige joystick wordt veilig vrijgegeven wanneer hij verborgen wordt; toetsen en auto-vlucht blijven onafhankelijk. Terug naar start is de expliciete resetknop zoals voorheen. Wandeltocht, terrein, gewone verkeersrit, examen en varen krijgen geen fly-over-kijkhoekpaneel. De aanvullende waarnemingen boven wegen staan in [audit/README](../audit/README.md), nooit als gereden wegdeel tellen.
+
+Modeltest: `node --test bronnen/voorrang-in-de-stad/runtime/vlucht.test.mjs`. Native controle (vereist geverifieerde lokale runtime/kaartdata, geen CI-download):
+
+```sh
+python3 bronnen/voorrang-in-de-stad/runtime/proef-flyover-kijkhoek.py \
+  --runtime site/voorrang-in-de-stad --data /pad/naar/gecontroleerde/data-snapshot \
+  --city zuidhorn --output /tmp/kijkhoek-qa --chromium /pad/chromium --layout all
+```
+
+Deze proef gebruikt echte Chromium/WebGL en 1280×720 desktop, 390×844 en 844×390 coarse-pointer touch via CDP. De echte kaartkeuze moet beschikbaar zijn. Onvolledige overige kaartmarkers worden expliciet geregistreerd zonder kaarten af te dwingen. Bewijs: werkelijk gemeten camerahoek, positie, bediening, joystick-release, hoogte, auto-vlucht bij compact paneel, terug naar bediening en expliciete reset. Geen fysieke-telefoon/FPS-claim. Gebruik uitsluitend dezelfde betrouwbare lokale gegevens; ontbrekende bestanden zijn een blocker, geen downloadfallback in CI.

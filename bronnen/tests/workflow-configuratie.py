@@ -111,6 +111,7 @@ raise SystemExit('CLI-parser niet aangeroepen')
             'bronnen/voorrang-in-de-stad/publicatie/verzoek.json',
             'bronnen/voorrang-in-de-stad/stadspatch/verzoek.json',
             'bronnen/voorrang-in-de-stad/publicatie/bouwbatch.json',
+            'bronnen/voorrang-in-de-stad/scenerypatch/verzoek.json',
         }
         self.assertEqual(set(push['paths-ignore']), verwacht)
         self.assertEqual(set(gewone['on']), {'push','schedule','workflow_dispatch'})
@@ -128,6 +129,12 @@ raise SystemExit('CLI-parser niet aangeroepen')
         self.assertTrue(gewone_push(['site/index.html']))
         self.assertTrue(gewone_push(['bronnen/voorrang-in-de-stad/test.py']))
         self.assertNotIn('paths', push)
+
+    def test_scenery_scoped_workflow_en_guardregressies(self):
+        map_ = ROOT / 'bronnen/voorrang-in-de-stad/scenerypatch'
+        for naam in ('test_workflow.py','test_scenery.py'):
+            resultaat = subprocess.run([sys.executable,str(map_/naam)], capture_output=True,text=True,timeout=120)
+            self.assertEqual(resultaat.returncode,0,(naam,resultaat.stdout,resultaat.stderr))
 
     def test_kaartbouwmatrix_is_readonly_en_begrensd(self):
         kaart = WORKFLOWS['kaart-publicatie.yml']
@@ -164,6 +171,7 @@ raise SystemExit('CLI-parser niet aangeroepen')
         # De reguliere site-writer en hervatting blijven exact dezelfde.
         self.assertEqual(sorted(writers), [
             ('kaart-publicatie.yml', 'publiceren'),
+            ('kaart-scenery.yml', 'publiceren'),
             ('kaart-stadspatch.yml', 'publiceren'),
             ('publiceer-automatisch.yml', 'publiceren'),
             ('publiceer-automatisch.yml', 'publiceren_opnieuw')])
@@ -213,6 +221,14 @@ raise SystemExit('CLI-parser niet aangeroepen')
         self.assertLess(verificatie,key)
         self.assertLess(key,upload)
         self.assertEqual(stappen_stad[-1]['if'],'always()')
+        scenery = WORKFLOWS['kaart-scenery.yml']
+        self.assertEqual(set(scenery['on']), {'workflow_dispatch','push'})
+        self.assertEqual(scenery['on']['push'], {'branches':['main'],'paths':['bronnen/voorrang-in-de-stad/scenerypatch/verzoek.json']})
+        self.assertEqual(scenery['permissions'], {'contents':'read','actions':'read'})
+        for jobnaam in ('bouwen','controleren','publiceren'):
+            self.assertEqual(scenery['jobs'][jobnaam]['concurrency'], WORKFLOWS['publiceer-automatisch.yml']['concurrency'])
+        for jobnaam in ('verzoek','bouwen','controleren'):
+            self.assertNotIn('secrets.',str(scenery['jobs'][jobnaam]))
         opnieuw = WORKFLOWS['publiceer-automatisch.yml']['jobs']['publiceren_opnieuw']
         self.assertEqual(opnieuw['needs'], ['publiceren'])
         self.assertIn("needs.publiceren.result == 'success'", opnieuw['if'])
