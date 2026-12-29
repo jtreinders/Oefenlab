@@ -17131,5 +17131,24 @@
     ],
     "status": "concept",
     "publicatiebewijs": null
+  },
+  {
+    "id": "energie-meter-en-groep",
+    "titel": "Energie en vermogen: opdracht over een groep van 16 A",
+    "omschrijving": "Bij Vrij proberen staat een nieuwe opdracht: hoeveel apparaten kan één groep in de meterkast aan? Bij de oefenvragen staat de kWh-meter nu stil tot je het antwoord hebt gegeven.",
+    "bewijsbestanden": [
+      "natuurkunde/energielab/index.html"
+    ],
+    "publicatiedatum": null,
+    "vak": "natuurkunde",
+    "lab": null,
+    "onderdeel": "Energie en vermogen",
+    "url": "natuurkunde/energielab/index.html",
+    "type": "verbeterd",
+    "prs": [
+      2824
+    ],
+    "status": "concept",
+    "publicatiebewijs": null
   }
 ]
