@@ -16805,20 +16805,23 @@
     "id": "vaarbewijs-eerste-proef",
     "publicatiedatum": null,
     "titel": "Vaarbewijs: eerste oefenversie",
-    "omschrijving": "Onderzoek lichtsectoren, vaarregels, diepte, bruggen en koers. Oefen de basis met uitleg en vragen.",
+    "omschrijving": "Oefen vaarregels, scheepstekens en seinen, kruisen en inhalen, bruggen, sluizen, navigatie en veiligheid met 14 uitlegstappen en 106 vragen.",
     "vak": "overig",
     "lab": "overig/vaarbewijs/",
     "onderdeel": null,
     "url": null,
     "type": "nieuw",
     "prs": [
-      2753
+      2753,
+      2766
     ],
     "status": "concept",
     "publicatiebewijs": null,
     "bewijsbestanden": [
       "overig/vaarbewijs/index.html",
       "overig/vaarbewijs/model.mjs",
+      "overig/vaarbewijs/verdieping.mjs",
+      "overig/vaarbewijs/verdieping-beeld.mjs",
       "onderdelen.js",
       "homepage-niveaus.js"
     ]
