@@ -5,6 +5,7 @@
 .logo small {line-height:1.4;margin-top:.3rem;white-space:normal}
 .selector {display:grid;grid-template-columns:minmax(0,2fr) minmax(0,1fr);gap:10px 18px;
   margin:12px 0 16px;padding:12px 16px;border:1px solid var(--ol-line);border-radius:10px;background:var(--vak-soft)}
+.selector:has(> label[hidden]) {grid-template-columns:minmax(0,1fr)}
 .selector p {grid-column:1/-1;margin:0;color:var(--ol-soft)}
 .selector label,.field {display:grid;gap:4px;min-width:0;font-weight:700}
 select,input:not([type=range],[type=radio]),textarea {max-width:100%;min-width:0;min-height:44px;

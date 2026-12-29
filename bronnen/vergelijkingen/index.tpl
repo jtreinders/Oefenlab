@@ -1,6 +1,7 @@
 <!DOCTYPE html>
 <html lang="nl">
 <head>
+<script src="../../gedeeld/niveau.js"></script>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Vergelijkingen oplossen</title>
@@ -76,7 +77,10 @@ window.addEventListener('message',function(e){var d=e.data||{};$$('iframe.appfra
 </script>
 <script>
 var PAGES=/*META*/;
+/* Het niveau wordt voor de hele site onthouden (gedeeld/niveau.js, LABSTIJL §4a). Past die keuze hier niet, dan telt de keuze in dit lab. */
+var NIVS=[{id:'k',naam:'vmbo kader/TL',soort:['basis','kader','gt']},{id:'t',naam:'TL',soort:['gt']},{id:'h',naam:'havo/vwo'}];
 var LKIES=LVset()?LV():null;
+if(Niveau.gekozen().some(function(s){return NIVS.some(function(n){return Niveau.soorten(n).indexOf(s)>=0})})){LKIES=Niveau.start(NIVS,LKIES||(Niveau.gekozen().join()==='gt'?'t':null));try{localStorage.setItem(LKEY,LKIES)}catch(e){}}
 function lv(){return LKIES||'t'}
 function zichtbaar(){return PAGES.filter(function(p){return p.lv.indexOf(lv())>=0})}
 function stand(p){
@@ -118,7 +122,7 @@ function tekenUitleg(){
 function teken(){tekenPad();tekenUitleg()}
 $('#path').onclick=function(e){var b=e.target.closest('.kies');if(!b)return;KEUZE=b.dataset.id;tekenPad();$('.kies[data-id="'+KEUZE+'"]').focus();
   if(window.matchMedia('(max-width:880px)').matches)$('#detail').scrollIntoView({block:'nearest'})};
-$('#niv').onclick=function(e){var b=e.target.closest('button');if(!b)return;LKIES=b.dataset.l;try{localStorage.setItem(LKEY,LKIES)}catch(_){}KEUZE=null;teken()};
+$('#niv').onclick=function(e){var b=e.target.closest('button');if(!b)return;LKIES=b.dataset.l;Niveau.bewaar(NIVS,LKIES);try{localStorage.setItem(LKEY,LKIES)}catch(_){}KEUZE=null;teken()};
 var arm=false;
 $('#wis').onclick=function(){
   var m=$('#wisMsg');

@@ -33,7 +33,8 @@ function loop(draw){
   },stop};
 }
 function lab(module,{controls,stage,meter,status,actions,plots}){
-  let basis=false;
+  // In Oefenen bepaalt de moeilijkheid welke meetwaarden je ziet, daarbuiten de knop 'Alle meetwaarden'.
+  let basis=true, alleMetingen=false, werkvorm='vrij';
   let q=[...home], type='six',tool='parallel',closed=false,camera='iso',reach=false,target,path,blockedPath,part,hit;
   const cell=module.id==='robotcel';
   let celInBeeld=false; // Oefenen: de pak-en-plaatsmissie toont werktafel en opslagbak
@@ -78,6 +79,7 @@ function lab(module,{controls,stage,meter,status,actions,plots}){
       ['Segmenten',hand(lengths)+' m'],['Gereedschapsas X',hand(rotation.map(row=>row[0]))],
       ['Gereedschapsas Y',hand(rotation.map(row=>row[1]))],['Gereedschapsas Z',hand(rotation.map(row=>row[2]))]
     ]:[['Aandrijving',types[type].drive],['Vrijheidsgraden',String(types[type].axes.length)]];
+    meerKnop.hidden=werkvorm==='oefen'||!['six','cobot'].includes(type);
     readings(meter,[...rows,...extra]);
   }
   const sensorReadings=()=>cell?[['Virtuele fotosensor',dist(position(),scenario[0])<.075?'Positie bezet':'Positie vrij']]:[];
@@ -86,9 +88,16 @@ function lab(module,{controls,stage,meter,status,actions,plots}){
     if(frame.part){closed=frame.closed;part=frame.part==='gedragen'?position():stations[frame.part];}
     paint([['Afspeeltijd',fmt(frame.x??frame.seconds??0)+' s'],...sensorReadings(),...(frame.teller===undefined?[]:[['Teller',String(frame.teller)],['Sensor',sensorActive(q,frame.part)?'Actief':'Vrij']])]);
   });
+  const meerKnop=button('Alle meetwaarden',()=>{
+    alleMetingen=basis;basis=!alleMetingen;
+    meerKnop.setAttribute('aria-pressed',String(alleMetingen));
+    paint();
+  });
+  meerKnop.setAttribute('aria-pressed','false');
+  const zetMetingen=(tab,level)=>{werkvorm=tab;basis=tab==='oefen'?level===0:!alleMetingen;};
   const panels=node('div',undefined,{className:'mc-grid'});
   const viewControls=node('div',undefined,{className:'mc-grid'});
-  actions.append(viewControls);
+  actions.append(viewControls,meerKnop);
   axisKey=node('p','3D-assen: X rood, Y groen, Z blauw.',{className:'mc-note'});
   actions.after(axisKey);
   select(viewControls,'Camera',[['iso','Schuin'],['front','Voor'],['right','Rechts'],['top','Boven']],camera,v=>{camera=v;paint();});
@@ -325,11 +334,12 @@ function lab(module,{controls,stage,meter,status,actions,plots}){
     }
     input.oninput=()=>{motion.stop();result=null;sources[mode]=input.value;};
     part=stations.PAK;
-    return {practice:true,pause:motion.stop,redraw:paint,oefenBeeld,mode(tab,level){basis=level===0;if(mode!==tab){mode=tab;input.value=sources[tab]??'';result=null;}taskText();}};
+    return {practice:true,pause:motion.stop,redraw:paint,oefenBeeld,mode(tab,level){zetMetingen(tab,level);if(mode!==tab){mode=tab;input.value=sources[tab]??'';result=null;}taskText();}};
   }
-  let previousLevel;
+  let previousLevel=0;
   return {pause:motion.stop,redraw:paint,oefenBeeld,mode(tab,level){
-    basis=level===0;
+    zetMetingen(tab,level);
+    if(tab!=='oefen')return;
     if(planar&&level!==previousLevel){
       side=level===0;projection.value=side?'2d':'3d';
       if(side)q[0]=0;

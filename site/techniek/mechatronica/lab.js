@@ -111,7 +111,7 @@ export function start(modules, {hulp} = {}) {
   const nav = [...document.querySelectorAll('[data-tab]')];
   const moduleSelect = select(selectors, 'Onderdeel', modules.map(m => [m.id, m.title]), initialModule.id,
     id => navigate(id, tab));
-  const levelSelect = select(selectors, 'Onderwijsniveau', levels.map((l,i) => [l, l + [' · vmbo en mbo 2–3',' · mbo 4 en havo/vwo',' · hbo'][i]]),
+  const levelSelect = select(selectors, 'Moeilijkheid', levels.map((l,i) => [l, l + [' · vmbo en mbo 2–3',' · mbo 4 en havo/vwo',' · hbo'][i]]),
     levelDefault, () => render());
   function navigate(id, nextTab) {
     const hash = '#' + id + '/' + nextTab;
@@ -174,6 +174,8 @@ export function start(modules, {hulp} = {}) {
       b.tabIndex = selected ? 0 : -1;
     }
     work.setAttribute('aria-labelledby', 'tab-' + tab);
+    // De moeilijkheid verandert alleen de vragen en staat daarom alleen bij Oefenen (LABSTIJL §4a).
+    levelSelect.closest('label').hidden = tab !== 'oefen';
     get('module-title').textContent = module.title;
     get('module-summary').textContent = module.summary;
     work.replaceChildren();

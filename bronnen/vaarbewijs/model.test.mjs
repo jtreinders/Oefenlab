@@ -4,7 +4,7 @@ import fs from 'node:fs';
 import vm from 'node:vm';
 import {onderwerpen,vragen,ronde,vector,marge,afbouw,snelheidOverGrond,lichtSector,ontmoeten} from '../../site/overig/vaarbewijs/model.mjs';
 test('exacte examendomeinen met minimaal zes unieke vragen per thema',()=>{
- assert.deepEqual(onderwerpen.map(o=>o.code),['A1','A2','A3','A4','B','C','D','E','F']);
+ assert.deepEqual(onderwerpen.map(o=>o.code),['A1','A2','A3','A4','A2','A3','A4','A4','A3','B','C','D','E','F']);
  for(const o of onderwerpen){
   const q=vragen(o.id);assert(q.length>=6);
   assert.equal(new Set(q.map(v=>v.tekst)).size,q.length);
@@ -52,4 +52,14 @@ test('lichtsectoren bij rechte kijkrichtingen en classificatie ontmoetingen',()=
  assert.deepEqual(lichtSector(180),{bakboord:false,stuurboord:false,top:false,hek:true});
  assert.deepEqual(lichtSector(270),{bakboord:true,stuurboord:false,top:true,hek:false});
  assert.equal(ontmoeten('motor','motor'),'beide');assert.equal(ontmoeten('motor','zeil'),'a');assert.equal(ontmoeten('zeil','motor'),'b');assert.equal(ontmoeten('spier','zeil'),'a');assert.equal(ontmoeten('zeil','groot'),'a');
+});
+
+test('uitgebreide situaties hebben 47 originele vragen en correcte domeinafbakening',()=>{
+ const ids=['daglicht','kruisen','doorgang','seinen','rijn'];
+ assert.equal(ids.flatMap(vragen).length,47);
+ for(const id of ids) for(const q of vragen(id)){assert.equal(q.beeld.type,'extra');assert.equal(q.beeld.groep,id);assert(q.feedback.includes(id==='rijn'?'R':'BPR'));}
+ assert.equal(vragen('doorgang').filter(q=>q.beeld.lichten?.join(',')==='rood,groen').length,2);
+ for(const q of vragen('doorgang').filter(q=>q.beeld.lichten?.join(',')==='rood,groen')) assert(q.opties[q.goed].startsWith('Verboden'));
+ const blauw=vragen('daglicht').filter(q=>q.beeld.kleur==='blauw');
+ assert.equal(blauw.length,6);for(const q of blauw)assert.equal(q.goed,q.beeld.aantal-1);
 });

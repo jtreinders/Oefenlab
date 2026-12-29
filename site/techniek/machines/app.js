@@ -162,6 +162,8 @@ export function start(modules) {
       button.tabIndex=on?0:-1;
     }
     panel.setAttribute('aria-labelledby',`tab-${tab}`);
+    // De moeilijkheid verandert alleen de vragen en staat daarom alleen bij Oefenen (LABSTIJL §4a).
+    $('#level').closest('label').hidden=$('#level-help').hidden=tab!=='oefen';
     measures.parentElement.hidden=tab!=='oefen'&&Boolean(active.builder);
     snapshot.classList.toggle('hidden',tab==='oefen');
     controls.hidden=tab==='oefen';
