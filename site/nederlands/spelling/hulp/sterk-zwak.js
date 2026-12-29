@@ -3,7 +3,7 @@
 import { anim, Z, P, geen, tijdlijn } from '../../../gedeeld/taalbeeld.js';
 
 export default {
-  wat: {
+  wat: { voorkennis: [{ naar: 'pv-tegenwoordige-tijd.html?tab=uitleg', tekst: 'Persoonsvorm: tegenwoordige tijd', waarom: 'Daar oefen je eerst de tegenwoordige tijd.' }],
     snap: P('Een <b>sterk</b> werkwoord is sterk genoeg om zelf te veranderen: <i>zwemmen, zwom</i>. Het heeft geen hulp nodig.', 'Een <b>zwak</b> werkwoord kan dat niet. Het blijft hetzelfde en heeft een steuntje nodig: <b>-de</b> of <b>-te</b>. <i>Koken, kook<b>te</b>. Bouwen, bouw<b>de</b>.</i>')
       + anim('nl-sz2-vis', 'Zwemmen verandert zelf in zwom. Bouwen krijgt een steuntje: bouwde.', [
         ['Nu: zwemmen en bouwen.', { ...Z(45, 'zw +e:e*2 +m bouw*3'), a: ['vis', 110, 175, { z: 1.3 }], b: ['huis', 250, 182, { z: 1.3 }] }],

@@ -3,7 +3,7 @@
 import { anim, Z, P, geen } from '../../../gedeeld/taalbeeld.js';
 
 export default {
-  wat: {
+  wat: { voorkennis: [{ naar: '../grammaticalab/zelfstandig-naamwoord.html?tab=uitleg', tekst: 'Zelfstandig naamwoord', waarom: 'Daar leer je wat een zelfstandig naamwoord is.' }],
     snap: P('Bij een samenstelling maak je van twee woorden één nieuw ding. Een appel en een taart zijn twee dingen. Een <b>appeltaart</b> is één ding. Dus schrijf je ook één woord.', 'Je hoort het ook. Zeg het hardop en klap mee op de klemtoon: APpeltaart. Eén harde klap, dus één woord.')
       + anim('nl-ae-taart', 'Een appel en een taart worden samen één appeltaart.', [
         ['Appel en taart: twee dingen, twee woorden.', { ...Z(45, 'appel*3 taart*2'), a: ['appel', 110, 180, { z: 1.3 }], b: ['taart', 250, 180, { z: 1.5 }] }],
@@ -28,5 +28,5 @@ export default {
         ['Ik ga mijn kamer opruimen: weer één woord.', { ...Z(45, 'ik ga mijn_kamer op*2 +ruim:ruimen*3'), d: ['doos', 180, 182, { z: 1.4, dicht: 1 }] }]
       ])
   },
-  vervolg: [{ naar: 'tussenletters.html?tab=uitleg', tekst: 'Tussenletters', waarom: 'Soms komt er een letter tussen de twee delen.' }, { naar: 'koppelteken.html?tab=uitleg', tekst: 'Koppelteken', waarom: 'Soms komt er een streepje tussen.' }]
+  vervolg: [{ naar: 'tussenletters.html?tab=uitleg', tekst: 'Tussenletters in samenstellingen', waarom: 'Schrijf je er een -s-, -e- of -en- tussen?' }, { naar: 'koppelteken.html?tab=uitleg', tekst: 'Koppelteken en weglatingsstreepje', waarom: 'Wanneer zet je een streepje in een woord?' }]
 }

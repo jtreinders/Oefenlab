@@ -3,7 +3,7 @@
 import { anim, Z, P, geen } from '../../../gedeeld/taalbeeld.js';
 
 export default {
-  wat: {
+  wat: { voorkennis: [{ naar: '../grammaticalab/voornaamwoord.html?tab=uitleg', tekst: 'Voornaamwoord', waarom: 'Daar leer je wat een voornaamwoord is.' }],
     snap: P('Zie het woord als een pijl die <b>terugwijst</b>. <i>De kat die op het bed slaapt, is van mij.</i> Welke kat? De kat op het bed. <i>Die</i> wijst terug naar <i>de kat</i>.', 'Is er niets om naar terug te wijzen? <i>Ik denk dat het lukt.</i> Dan is <i>dat</i> geen pijl, maar lijm tussen twee zinnen: een voegwoord.')
       + anim('nl-bv-pijl', 'Die wijst met een pijl terug naar de kat.', [
         ['De kat … Welke kat?', { ...Z(75, 'de_kat*3 …*g'), a: ['kat', 90, 182, { z: 1.1 }], b: ['bed', 250, 182, { z: 1.4 }], c: ['kat', 250, 165, { z: 1.1 }] }],
@@ -20,5 +20,5 @@ export default {
         ['Het hoort bij dat, allebei met een t.', { ...Z(45, 'l:het*2 w:hondje v:dat*2 blaft'), a: ['hond', 180, 182, { z: .8 }], g: ['geluid', 215, 178, { z: .7 }] }]
       ])
   },
-  vervolg: [{ naar: 'bijvoeglijke-bijzin.html?tab=uitleg', tekst: 'Bijvoeglijke bijzin', waarom: 'Dat is de bijzin die met zo’n woord begint.' }]
+  vervolg: [{ naar: 'bijvoeglijke-bijzin.html?tab=uitleg', tekst: 'Bijvoeglijke bijzin', waarom: 'Daar zie je de hele bijzin die ermee begint.' }]
 }

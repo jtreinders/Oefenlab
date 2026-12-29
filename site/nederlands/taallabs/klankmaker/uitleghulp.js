@@ -3,7 +3,7 @@
 import { anim, Z, T, P } from '../../../gedeeld/taalbeeld.js';
 
 export const HULP = {
-  'tong-voor': {
+  'tong-voor': { voorkennis: [{ naar: '../uitspraak/index.html?tab=uitleg', tekst: 'Uitspraak', waarom: 'Daar hoor je eerst echte woorden met deze klanken.' }],
     snap: P('Blaas over een fles. Zit er veel water in? Dan is er weinig ruimte voor de lucht en klinkt de toon <b>hoog</b>. Is de fles bijna leeg? Dan klinkt hij <b>laag</b>.', 'Je mond werkt net zo. Bij <i>ie</i> ligt je tong voorin. Vóór je tong is weinig ruimte: je hoort hoge tonen. Bij <i>oe</i> ligt je tong achterin en is er veel ruimte.')
       + anim('km-fles', 'Weinig lucht in de fles geeft een hoge toon, veel lucht een lage toon.', [
         ['Volle fles: weinig lucht. De toon is hoog.', { f: ['fles', 180, 170, { z: 2, v: 1 }], g: ['geluid', 230, 120], t: T(290, 105, 'hoog', { m: 20 }) }],
@@ -27,5 +27,5 @@ export const HULP = {
         ['De tong bleef liggen. Je hoort uu.', { ...Z(40, 'k:uu*3', { m: 24 }), p: ['pop', 110, 186, { z: 1.8 }], t: ['taart', 250, 184, { z: 1.4 }], g: ['geluid', 145, 135] }]
       ])
   },
-  vervolg: [{ naar: '../uitspraak/index.html?tab=uitleg', tekst: 'Uitspraak', waarom: 'Oefen met echte woorden die bijna hetzelfde klinken.' }]
+  vervolg: [{ naar: '../gesprek/index.html?tab=uitleg', tekst: 'Gesprekken voeren', waarom: 'Gebruik je uitspraak in een gesprek.' }]
 };

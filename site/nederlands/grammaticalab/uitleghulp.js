@@ -23,10 +23,10 @@ export const HULP = {
           ['Allebei zijn het zelfstandige naamwoorden.', { ...Z(45, 'hond*2 Bello*3'), a: ['hond', 90, 182], b: ['hond', 180, 182], c: ['hond', 270, 182], k: ['vink', 180, 105] }]
         ])
     },
-    vervolg: [{ naar: 'lidwoord.html?tab=uitleg', tekst: 'Lidwoord', waarom: 'Het woord dat vaak voor een zelfstandig naamwoord staat.' }]
+    vervolg: [{ naar: 'lidwoord.html?tab=uitleg', tekst: 'Lidwoord', waarom: 'Het woord dat vaak voor een zelfstandig naamwoord staat.' }, { naar: 'bijvoeglijk-naamwoord.html?tab=uitleg', tekst: 'Bijvoeglijk naamwoord', waarom: 'Het woord dat iets over een zelfstandig naamwoord vertelt.' }]
   },
   lw: { ...vast,
-    wat: {
+    wat: { voorkennis: [{ naar: 'zelfstandig-naamwoord.html?tab=uitleg', tekst: 'Zelfstandig naamwoord', waarom: 'Bij dat woord hoort het lidwoord.' }],
       snap: P('Je staat bij een mand vol appels. <i>Pak <b>een</b> appel</i>: het maakt niet uit welke. Dat is <b>onbepaald</b>.', '<i>Pak <b>de</b> appel die bovenop ligt</i>: nu weet je precies welke. Dat is <b>bepaald</b>. <i>Het</i> werkt net zo als <i>de</i>, maar hoort bij andere woorden: <i>het ei</i>.')
         + anim('gl-lw-appel', 'Een appel kan elke appel zijn. De appel is er precies één.', [
           ['Een rij appels.', { ...Z(45, 'l:…*g appel*2'), a: ['appel', 90, 180, { z: 1.2 }], b: ['appel', 150, 180, { z: 1.2 }], c: ['appel', 210, 180, { z: 1.2 }], d: ['appel', 270, 180, { z: 1.2 }] }],
@@ -45,7 +45,7 @@ export const HULP = {
     vervolg: [{ naar: '../spelling/de-het.html?tab=uitleg', tekst: 'De- en het-woorden', waarom: 'Daar leer je wanneer het de is en wanneer het.' }]
   },
   bn: { ...vast,
-    wat: {
+    wat: { voorkennis: [{ naar: 'zelfstandig-naamwoord.html?tab=uitleg', tekst: 'Zelfstandig naamwoord', waarom: 'Over dat woord vertelt het bijvoeglijk naamwoord iets.' }],
       snap: P('Iemand zegt: <i>een auto</i>. Je ziet nog niet veel voor je. Nu zegt hij: <i>een <b>rode</b> auto</i>. En dan: <i>een <b>kleine rode</b> auto</i>. Bij elk woord wordt het plaatje duidelijker.', 'De woorden die het plaatje inkleuren, zijn bijvoeglijke naamwoorden. Haal je ze weg, dan blijft de auto over.')
         + anim('gl-bn-auto', 'Een auto wordt een rode auto en dan een kleine rode auto.', [
           ['Een auto. Wat voor auto?', { ...Z(45, 'een auto*3'), a: ['auto', 180, 182, { z: 2.2, k: 0 }] }],
@@ -64,7 +64,7 @@ export const HULP = {
     vervolg: [{ naar: '../spelling/bijvoeglijk-naamwoord.html?tab=uitleg', tekst: 'Bijvoeglijk naamwoord spellen', waarom: 'Daar leer je wanneer er een -e achter komt.' }]
   },
   vn: { ...vast,
-    wat: {
+    wat: { voorkennis: [{ naar: 'zelfstandig-naamwoord.html?tab=uitleg', tekst: 'Zelfstandig naamwoord', waarom: 'Daarvoor valt een voornaamwoord vaak in.' }],
       snap: P('Een voornaamwoord is een <b>invaller</b>. <i>Tom roept de hond. Tom aait de hond.</i> Dat klinkt raar, want je zegt alles dubbel. Laat invallers meedoen: <i><b>Hij</b> aait <b>hem</b>.</i>', 'Hij valt in voor Tom. Hem valt in voor de hond. Je noemt ze niet meer, maar je weet toch wie het zijn.')
         + anim('gl-vn-invaller', 'Hij valt in voor Tom en hem valt in voor de hond.', [
           ['Tom aait de hond.', { ...Z(45, 'a:Tom*3 aait b:de_hond*2'), p: ['pop', 130, 184, { wijst: 1 }], h: ['hond', 215, 184] }],
@@ -102,7 +102,7 @@ export const HULP = {
     vervolg: [{ naar: 'persoonsvorm.html?tab=uitleg', tekst: 'Persoonsvorm', waarom: 'Het ene werkwoord dat met het onderwerp meedoet.' }, { naar: '../spelling/soorten-werkwoorden.html?tab=uitleg', tekst: 'Soorten werkwoorden', waarom: 'Hulpwerkwoord, koppelwerkwoord en zelfstandig werkwoord.' }]
   },
   vz: { ...vast,
-    wat: {
+    wat: { voorkennis: [{ naar: 'zelfstandig-naamwoord.html?tab=uitleg', tekst: 'Zelfstandig naamwoord', waarom: 'Voor dat woord staat vaak een voorzetsel.' }],
       snap: P('Neem een kat en een doos. Waar is de kat? <i><b>Op</b> de doos, <b>naast</b> de doos, <b>achter</b> de doos.</i> De kat en de doos blijven hetzelfde. Alleen dat ene kleine woord vertelt waar ze is.', 'Dat kleine woord is het voorzetsel. Het staat vóór <i>de doos</i>. Je kunt het onthouden aan de naam: je <b>zet</b> het er<b>voor</b>.')
         + anim('gl-vz-doos', 'De kat zit op, naast en bij de doos. Alleen het voorzetsel verandert.', [
           ['De kat zit op de doos.', { ...Z(45, 'de_kat zit x:op*2 de_doos*3'), d: ['doos', 180, 184, { z: 1.4, dicht: 1 }], k: ['kat', 180, 134] }],
@@ -118,10 +118,10 @@ export const HULP = {
           ['Op hoort bij eet: opeten. Geen voorzetsel.', { ...Z(45, 'op*4 +eet:eten*4'), a: ['pop', 140, 184, { arm: 1 }], k: ['kruis', 230, 150] }]
         ])
     },
-    vervolg: [{ naar: 'werkwoordelijk-gezegde.html?tab=uitleg', tekst: 'Werkwoordelijk gezegde', waarom: 'Daar neem je het losse deel van een werkwoord juist wel mee.' }]
+    vervolg: [{ naar: '../spelling/bijvoeglijke-bepaling.html?tab=uitleg', tekst: 'Bijvoeglijke bepaling', waarom: 'Die begint vaak met een voorzetsel.' }]
   },
   tw: { ...vast,
-    wat: {
+    wat: { voorkennis: [{ naar: 'zelfstandig-naamwoord.html?tab=uitleg', tekst: 'Zelfstandig naamwoord', waarom: 'Het telwoord zegt hoeveel er daarvan zijn.' }],
       snap: P('Er staan vier honden op een rij. Tel ze allemaal: <b>vier</b>. Dat zegt <b>hoeveel</b> het er zijn. Vier is een hoofdtelwoord.', 'Wijs nu één hond aan: de <b>derde</b>. Dat zegt welke plaats hij heeft in de <b>rang</b>orde. Derde is een rangtelwoord. Bij een hoofdtelwoord tel je de groep, bij een rangtelwoord wijs je er één aan.')
         + anim('gl-tw-rij', 'Vier telt de hele rij. Derde wijst er één aan.', [
           ['Honden op een rij.', { ...Z(45, 'x:…*g h:honden'), a: ['hond', 70, 182, { z: .9 }], b: ['hond', 143, 182, { z: .9 }], c: ['hond', 216, 182, { z: .9 }], d: ['hond', 289, 182, { z: .9 }] }],
@@ -140,7 +140,7 @@ export const HULP = {
     vervolg: [{ naar: 'lidwoord.html?tab=uitleg', tekst: 'Lidwoord', waarom: 'Daar zie je het verschil tussen een en één.' }]
   },
   vg: { ...vast,
-    wat: {
+    wat: { voorkennis: [{ naar: 'persoonsvorm.html?tab=uitleg', tekst: 'Persoonsvorm', waarom: 'Daarmee zie je hoeveel zinnen het voegwoord verbindt.' }],
       snap: P('Een voegwoord is <b>lijm</b>. Je hebt twee losse stukken: <i>de peer</i> en <i>de appel</i>. Met <b>en</b> plak je ze aan elkaar. Met <b>of</b> ook, maar dan moet je kiezen.', 'Haal je de lijm weg, dan vallen de stukken uit elkaar. Zo vind je het voegwoord: zoek de twee stukken en kijk wat ertussen zit.')
         + anim('gl-vg-lijm', 'En en of plakken peer en appel aan elkaar.', [
           ['Twee losse stukken.', { ...Z(45, 'peer x:…*g appel'), a: ['peer', 110, 182, { z: 1.5 }], b: ['appel', 250, 182, { z: 1.5 }], l: ['lijm', 180, 180] }],
@@ -159,7 +159,7 @@ export const HULP = {
     vervolg: [{ naar: '../spelling/samengestelde-zin.html?tab=uitleg', tekst: 'Samengestelde zin', waarom: 'Daar plak je hele zinnen aan elkaar.' }]
   },
   pv: { ...vast,
-    wat: {
+    wat: { voorkennis: [{ naar: 'werkwoord.html?tab=uitleg', tekst: 'Werkwoord', waarom: 'De persoonsvorm is een werkwoord. Daar leer je dat herkennen.' }],
       snap: P('Zet de hele zin een dag terug. Eén woord moet dan mee veranderen. <i>Noor <b>gaat</b> vroeg slapen</i> wordt <i>Noor <b>ging</b> vroeg slapen</i>.', 'Kijk goed: <i>slapen</i> is ook een werkwoord, maar het blijft hetzelfde. Dus <i>slapen</i> is niet de persoonsvorm. <i>Gaat</i> wel, want dat is het enige woord dat beweegt.')
         + anim('gl-pv-gisteren', 'Gaat wordt ging. Slapen blijft hetzelfde.', [
           ['Vandaag: Noor gaat vroeg slapen.', { ...Z(45, 'Noor g:gaat*5 vroeg slapen*5'), p: ['pop', 110, 184, { k: 6 }], b: ['bed', 230, 184, { z: 1.5 }] }],
@@ -178,7 +178,7 @@ export const HULP = {
     vervolg: [{ naar: 'werkwoordelijk-gezegde.html?tab=uitleg', tekst: 'Werkwoordelijk gezegde', waarom: 'De persoonsvorm met alle andere werkwoorden erbij.' }, { naar: '../spelling/pv-tegenwoordige-tijd.html?tab=uitleg', tekst: 'Persoonsvorm: tegenwoordige tijd', waarom: 'Daar leer je hoe je hem schrijft.' }]
   },
   wg: { ...vast,
-    wat: {
+    wat: { voorkennis: [{ naar: 'persoonsvorm.html?tab=uitleg', tekst: 'Persoonsvorm', waarom: 'De persoonsvorm hoort altijd bij het gezegde.' }],
       snap: P('Zie de werkwoorden als een <b>team</b>. De persoonsvorm is de aanvoerder. Is hij de enige? Dan is hij het hele team. <i>Bas leest.</i>', 'Vaak doen er meer mee. <i>Bas zal de brief lezen.</i> De aanvoerder is <i>zal</i>, maar <i>lezen</i> speelt ook mee. Het gezegde is het hele team: <b>zal lezen</b>. <i>De brief</i> is geen werkwoord en speelt niet mee.')
         + anim('gl-wg-team', 'Zal en lezen vormen samen het gezegde.', [
           ['Zal is de persoonsvorm: de aanvoerder.', { ...Z(45, 'Bas zal*2 de_brief lezen'), p: ['pop', 130, 184], b: ['brief', 220, 180, { z: 1.4 }] }],
@@ -197,7 +197,7 @@ export const HULP = {
     vervolg: [{ naar: '../spelling/naamwoordelijk-gezegde.html?tab=uitleg', tekst: 'Naamwoordelijk gezegde', waarom: 'De andere soort gezegde, met is, wordt of blijft.' }]
   },
   og: { ...vast,
-    wat: {
+    wat: { voorkennis: [{ naar: 'persoonsvorm.html?tab=uitleg', tekst: 'Persoonsvorm', waarom: 'Met de persoonsvorm vind je het onderwerp.' }],
       snap: P('Zie de zin als een filmpje. Wie of wat is er bezig? <i>De kat jaagt op een muis.</i> Vraag: <b>wie jaagt?</b> De kat. Dus <i>de kat</i> is het onderwerp.', 'De muis zit ook in het filmpje, maar die jaagt niet. Stel de vraag altijd met het <b>gezegde</b> erin. Dan kom je vanzelf bij de goede uit.')
         + anim('gl-og-kat', 'De kat jaagt, dus de kat is het onderwerp.', [
           ['De kat jaagt op een muis.', { ...Z(45, 'de_kat jaagt op_een_muis'), k: ['kat', 110, 184, { z: 1.2 }], m: ['muis', 250, 184, { flip: 1 }] }],
@@ -222,7 +222,7 @@ export const HULP = {
     vervolg: [{ naar: 'lijdend-voorwerp.html?tab=uitleg', tekst: 'Lijdend voorwerp', waarom: 'De volgende stap als je onderwerp en gezegde hebt.' }, { naar: '../spelling/gebiedende-wijs.html?tab=uitleg', tekst: 'Gebiedende wijs', waarom: 'Zinnen zonder onderwerp.' }]
   },
   lv: { ...vast,
-    wat: {
+    wat: { voorkennis: [{ naar: 'onderwerp.html?tab=uitleg', tekst: 'Onderwerp', waarom: 'Dat heb je nodig voor de vraag naar het lijdend voorwerp.' }],
       snap: P('Teken een pijl in de zin. <i>Het meisje opent de doos.</i> De pijl begint bij wie het <b>doet</b>: het meisje. Hij eindigt bij wat er <b>iets mee gebeurt</b>: de doos gaat open.', 'Het begin van de pijl is het onderwerp. Het einde is het lijdend voorwerp. <i>Lijdend</i> betekent hier niet dat het pijn doet. De doos ondergaat gewoon wat het meisje doet.')
         + anim('gl-lv-pijl', 'De pijl loopt van het meisje naar de doos, en de doos gaat open.', [
           ['Het meisje doet iets: het onderwerp.', { ...Z(45, 'het_meisje*3 opent de_doos'), p: ['pop', 100, 184, { k: 6 }], d: ['doos', 260, 184, { z: 1.3, dicht: 1 }] }],
@@ -241,7 +241,7 @@ export const HULP = {
     vervolg: [{ naar: 'meewerkend-voorwerp.html?tab=uitleg', tekst: 'Meewerkend voorwerp', waarom: 'Wie krijgt het lijdend voorwerp?' }, { naar: '../spelling/bijvoeglijke-bepaling.html?tab=uitleg', tekst: 'Bijvoeglijke bepaling', waarom: 'Een stukje dat bij een ander zinsdeel hoort.' }]
   },
   mv: { ...vast,
-    wat: {
+    wat: { voorkennis: [{ naar: 'lijdend-voorwerp.html?tab=uitleg', tekst: 'Lijdend voorwerp', waarom: 'Dat zoek je eerst, voordat je naar het meewerkend voorwerp vraagt.' }],
       snap: P('Denk aan een cadeau. Er is een <b>gever</b>, een <b>cadeau</b> en een <b>krijger</b>. <i>Bas geeft oma een taart.</i> Bas geeft: onderwerp. De taart wordt gegeven: lijdend voorwerp.', 'Oma krijgt hem: <b>meewerkend voorwerp</b>. Dat werkt ook bij vertellen of sturen. Dan is het cadeau een verhaal of een kaart.')
         + anim('gl-mv-taart', 'Bas geeft, de taart gaat naar oma, en oma krijgt hem.', [
           ['Bas geeft: het onderwerp.', { ...Z(45, 'Bas*3 geeft oma een_taart'), p: ['pop', 90, 184, { wijst: 1 }], t: ['taart', 140, 184], o: ['pop', 280, 184, { k: 5 }] }],
@@ -257,6 +257,6 @@ export const HULP = {
           ['Nee. Hier is oma het onderwerp.', { ...Z(45, 'oma*3 krijgt een_taart'), t: ['taart', 185, 184], o: ['pop', 230, 184, { k: 5, arm: 1 }] }]
         ])
     },
-    vervolg: [{ naar: 'lijdend-voorwerp.html?tab=uitleg', tekst: 'Lijdend voorwerp', waarom: 'Zoek je altijd eerst.' }]
+    vervolg: [{ naar: '../spelling/bijvoeglijke-bepaling.html?tab=uitleg', tekst: 'Bijvoeglijke bepaling', waarom: 'Daar ontleed je binnen een zinsdeel.' }]
   }
 };

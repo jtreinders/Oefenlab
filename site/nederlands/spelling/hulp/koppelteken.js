@@ -3,7 +3,7 @@
 import { anim, Z, P, geen } from '../../../gedeeld/taalbeeld.js';
 
 export default {
-  'vb-zee-egel': {
+  'vb-zee-egel': { voorkennis: [{ naar: 'aan-elkaar-of-los.html?tab=uitleg', tekst: 'Aan elkaar of los?', waarom: 'Daar leer je eerst welke woorden je aan elkaar schrijft.' }],
     snap: P('Lees <i>zeeegel</i> eens snel. Je struikelt. Je ogen zien drie e\'s en weten niet waar het ene woord ophoudt. De klinkers botsen.', 'Zet er een streepje tussen als een hekje: <i>zee-eend</i>. Nu zie je meteen: zee en eend.')
       + anim('nl-kt-hek', 'Tussen zee en eend komt een streepje, omdat de klinkers botsen.', [
         ['Zee en eend: twee woorden.', { ...Z(45, 'zee*3 eend*2'), a: ['vogel', 180, 178, { z: 1.4, k: 2 }], g: ['lijn', 100, 180, { dx: 160, dy: 0 }] }],
@@ -20,5 +20,5 @@ export default {
       ])
   },
   ...geen({ wat: 'De twee streepjes hebben elk hulp bij het voorbeeld.', 'vb-rijexamen': 'Geen botsing, dus geen streepje; het botsen staat bij zee-egel.', 'vb-noord-italie': 'Een vaste regel voor windrichting en plaats; dat staat er al.', 'vb-hoge': 'Een heel woord weglaten geeft geen streepje; dat staat er al.', 'zo-doe-je-het': 'De stappen sluiten één voor één een geval uit.' }),
-  vervolg: [{ naar: 'aan-elkaar-of-los.html?tab=uitleg', tekst: 'Aan elkaar of los?', waarom: 'Daar oefen je de gewone samenstellingen.' }]
+  vervolg: [{ naar: 'leenwoorden.html?tab=uitleg', tekst: 'Leenwoorden', waarom: 'Daar schrijf je woorden als back-up.' }]
 }
