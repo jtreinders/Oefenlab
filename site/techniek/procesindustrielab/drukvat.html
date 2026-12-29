@@ -1,0 +1,88 @@
+<!doctype html>
+<html lang="nl">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Drukvat: regelen en beveiligen | Oefenlab</title>
+  <link rel="canonical" href="https://jtreinders.nl/techniek/procesindustrielab/drukvat.html">
+  <meta name="description" content="Onderzoek hoe een regelaar de druk in een vat regelt. Zie wat er gebeurt als de afvoer dichtgaat en waarom een veiligheidsklep een veer heeft.">
+  <link rel="stylesheet" href="../../gedeeld/oefenlab.css">
+  <link rel="stylesheet" href="../../gedeeld/lab.css">
+  <link rel="stylesheet" href="../machines/stijl.css">
+  <link rel="stylesheet" href="../oefenen/oefenen.css">
+  <link rel="stylesheet" href="../motorenlab/praktijkbeelden.css">
+</head>
+<body data-vak="techniek" data-lab="drukvat">
+  <main class="wrap">
+    <header class="top">
+      <h1 class="logo">Drukvat <small>Procestechniek</small></h1>
+      <nav class="tabs" role="tablist" aria-label="Werkvorm">
+        <button id="tab-vrij" type="button" role="tab" data-tab="vrij" aria-controls="work" aria-selected="true">Vrij proberen</button>
+        <button id="tab-uitleg" type="button" role="tab" data-tab="uitleg" aria-controls="work" aria-selected="false">Uitleg</button>
+        <button id="tab-oefen" type="button" role="tab" data-tab="oefen" aria-controls="work" aria-selected="false">Oefenen</button>
+      </nav>
+    </header>
+    <div class="machine-selector">
+      <label for="module">Onderdeel<select id="module"></select></label>
+      <label for="level" hidden>Moeilijkheid<select id="level" aria-describedby="level-help"></select></label>
+      <span class="small" id="level-help" hidden>Basis · vmbo en mbo 2–3. Gevorderd · mbo 4 en havo/vwo. Verdieping · hbo.</span>
+    </div>
+    <div class="layout">
+      <div id="work" class="left machine-work" role="tabpanel" aria-labelledby="tab-vrij"></div>
+      <section class="viewer-card" aria-labelledby="module-title">
+        <div class="machine-heading">
+          <h2 id="module-title">Drukvat met veiligheidsklep</h2>
+          <p id="machine-summary" class="small">Onderzoek hoe een regelaar de druk in een vat regelt. Zie wat er gebeurt als de afvoer dichtgaat en waarom een veiligheidsklep een veer heeft.</p>
+        </div>
+        <div class="machine-visual">
+          <svg id="machine" viewBox="0 0 640 362" role="img" aria-label="Drukvat met veiligheidsklep"></svg>
+          <p id="machine-snapshot" class="machine-snapshot" hidden></p>
+        </div>
+        <div id="machine-controls" class="vbar machine-controls">
+          <button type="button" id="play" class="chipbtn">Pauzeer</button>
+          <button type="button" id="slow" class="chipbtn" aria-pressed="false">Vertraag</button>
+          <button type="button" id="step" class="chipbtn">Stap</button>
+          <button type="button" id="reset" class="chipbtn">Reset</button>
+          <button type="button" id="labels" class="chipbtn" aria-pressed="true">Labels</button>
+          <button type="button" id="flow" class="chipbtn" aria-pressed="true">Stroming</button>
+          <button type="button" id="zoom" class="chipbtn" aria-pressed="false">Inzoomen</button>
+        </div>
+        <label class="machine-overlay" for="overlay">Beeldweergave<select id="overlay"></select></label>
+        <div class="legend machine-legend"><span>Lichtblauw is gas. Hoe meer stippen, hoe hoger de druk. De stippellijn is een meetsignaal.</span></div>
+        <div class="machine-measure">
+          <h3>Meetwaarden</h3>
+          <dl id="meting"></dl>
+        </div>
+      </section>
+    </div>
+    <p><a href="index.html">Naar Procestechniek</a></p>
+    <details class="card uitklap praktijkbeelden">
+      <summary>Een veiligheidsklep in het echt</summary>
+      <div class="praktijkpaar">
+        <figure>
+          <img src="beelden/veiligheidsklep-ketelhuis.webp" width="800" height="1200" loading="lazy" style="max-width:480px" alt="Blauwe veiligheidsklep op een korte rode buis. Aan de zijkant gaat een rode afvoerbuis naar beneden. Bovenop zit een hendel.">
+          <figcaption>De druk komt van onderen. In het hoge blauwe huis zit de veer. Opent de klep, dan gaat het gas of de stoom door de rode buis aan de zijkant weg. Met de hendel test een monteur of de klep nog beweegt.
+            <a href="https://commons.wikimedia.org/wiki/File:Relief_valve01.jpg">Markus Schweiss, Wikimedia Commons</a> · <a href="https://creativecommons.org/licenses/by-sa/3.0/">CC BY-SA 3.0</a>. Verkleind.
+          </figcaption>
+        </figure>
+      </div>
+    </details>
+    <details class="card machine-docent"><summary>Voor de docent: model en bronnen</summary>
+      <p><b>Doelgroep.</b> Mbo procestechniek en verdieping bij natuurkunde. Hbo kan de proef gebruiken als begin van een gesprek over HAZOP en beveiligingslagen.</p>
+      <p><b>Model.</b> Een abstract gas bij vast volume en vaste temperatuur. Druk en hoeveelheid zijn gelijk op te schalen: 1 eenheid gas geeft 1 eenheid druk. Het model rekent in hele tijdstappen. De toevoer is altijd 0,5 per stap.</p>
+      <p><b>Regelaar.</b> Alleen een proportionele actie: opening = 0,5 + 0,4 × (meting − doel), begrensd tussen 0 en 1. De afvoer is de opening maal √((p − 1) : 2). Daardoor houdt de regelaar bij andere doelen dan 3 een blijvende afwijking.</p>
+      <p><b>Veiligheidsklep.</b> De klep opent boven druk 5, evenredig met de overdruk. Een echte klep opent vaak sneller en sluit pas bij een lagere druk. De beweging van de schijf is vergroot getekend.</p>
+      <p><b>Let op.</b> Alle getallen zijn zonder schaal. De proef is geen ontwerp- of veiligheidsadvies.</p>
+    </details>
+  </main>
+  <script type="module">
+    import {start} from '../machines/app.js';
+    import {lessen} from './drukvatlessen.js';
+    import {hulpknoppen} from '../mechanismenlab/uitlegknoppen.js';
+    import {HULP} from './drukvathulp.js';
+    hulpknoppen(lessen,HULP);
+    start(lessen);
+  </script>
+  <script src="../../terug.js" defer></script>
+</body>
+</html>

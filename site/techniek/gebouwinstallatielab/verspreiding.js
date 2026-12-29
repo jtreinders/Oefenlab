@@ -1,8 +1,9 @@
 // Twee gelijke, ideaal gemengde kamers. Regen op 100 m², stap van één minuut.
+// open is de deuropening van 0 (dicht) tot 1 (helemaal open).
 export function balans(open,regen,grond,tijd){
   let a=0,b=0,vat=0,put=0,bodem=0,straat=0;
   for(let i=0;i<tijd;i++){
-    const wissel=open ? .12*(a-b) : 0;
+    const wissel=.12*open*(a-b);
     a+=(i<10?1:0)-wissel;
     b+=wissel;
     vat+=regen/600;
@@ -15,8 +16,8 @@ export function balans(open,regen,grond,tijd){
   }
   return {a,b,vat,put,bodem,straat};
 }
-if(typeof document!=='undefined'){
-  const box=document.querySelector('#proef30');
+const box=globalThis.document?.querySelector?.('#proef30');
+if(box){
   const [deur,r,g,t]=box.querySelectorAll('select,input');
   const svg=box.querySelector('svg');
   const start=box.querySelector('#stappen30');

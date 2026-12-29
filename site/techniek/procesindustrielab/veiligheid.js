@@ -14,8 +14,8 @@ export function vat(storing, doel, tijd) {
   }
   return {p,uit,veilig,regel,lift,lijn};
 }
-if(typeof document!=='undefined'){
-  const box=document.querySelector('#proef30');
+const box=globalThis.document?.querySelector?.('#proef30');
+if(box){
   const [f,d,t]=box.querySelectorAll('select,input');
   const beeld=box.querySelector('svg');
   function toon(){

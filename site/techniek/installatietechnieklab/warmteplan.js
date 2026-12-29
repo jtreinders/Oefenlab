@@ -4,8 +4,8 @@ export function plan(ua,minimaal){
   const verlies=293.15*(Math.log((373.15-q)/373.15)+Math.log((293.15+q)/293.15));
   return {q,verlies};
 }
-if(typeof document!=='undefined'){
-  const box=document.querySelector('#proef30');
+const box=globalThis.document?.querySelector?.('#proef30');
+if(box){
   const [u,m]=box.querySelectorAll('input');
   const svg=box.querySelector('svg'), knop=box.querySelector('#beweeg30');
   let zichtbaar=false,pauze=matchMedia('(prefers-reduced-motion: reduce)').matches;

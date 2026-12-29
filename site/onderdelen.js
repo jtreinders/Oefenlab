@@ -370,7 +370,7 @@ window.ONDERDELEN = [
     titel: "Installaties in huis", soort: "Lab",
     schooltype: "vmbo", bouw: "geen", mbo: true, hogeronderwijs: true,
     tekst: "Cv-ketel, warm water, ventilatie, riool en isolatie. Meet, voorspel en zoek storingen.",
-    zoektekst: "Volg water, lucht en warmte door een woning. Verwarming en warm water: cv-ketel, HR-ketel, warmtewisselaar, warmtenet, zonneboiler en airco. Ventilatie, riool en isolatie: balansventilatie met warmteterugwinning (WTW), riolering, sifon, waterslot, gebouwisolatie, U-waarde, koudebrug en condensatie. Meet temperaturen en vermogens, oefen op het model en zoek storingen. Voor vmbo, mbo en hbo.",
+    zoektekst: "Volg water, lucht en warmte door een woning. Verwarming en warm water: cv-ketel, HR-ketel, warmtewisselaar, warmtenet, zonneboiler en airco. Ventilatie, riool en isolatie: balansventilatie met warmteterugwinning (WTW), riolering, sifon, waterslot, gebouwisolatie, U-waarde, koudebrug en condensatie. Meet temperaturen en vermogens, oefen op het model en zoek storingen. Ook warmte terugwinnen met pinch en exergie, rook door een open deur en regenwater met infiltratie en buffer. Voor vmbo, mbo en hbo.",
     plaatje: "img/installatietechnieklab.jpg",
     bestand: "techniek/installatietechnieklab/"
   },
@@ -478,7 +478,7 @@ window.ONDERDELEN = [
     titel: "Procestechniek", soort: "Lab",
     schooltype: "vmbo", bouw: "geen", mbo: true, hogeronderwijs: true,
     tekst: "Bedien reactoren, scheiders en een fabriek. Meet processtromen en onderzoek storingen.",
-    zoektekst: "Dertien interactieve procesproeven voor vmbo, mbo en hbo. Destillatie, raffinage, mengreactor, buisreactor, batchreactor, centrifuge, filtratie, kristallisatie, indampen, drogen, gaswassing, extractie, geïntegreerde procesinstallatie en appelsaplijn. Met massa- en energiebalansen, opbrengst, zuiverheid en rendement.",
+    zoektekst: "Dertien interactieve procesproeven voor vmbo, mbo en hbo. Destillatie, raffinage, mengreactor, buisreactor, batchreactor, centrifuge, filtratie, kristallisatie, indampen, drogen, gaswassing, extractie, geïntegreerde procesinstallatie en appelsaplijn. Met massa- en energiebalansen, opbrengst, zuiverheid en rendement. Ook een drukvat met drukregeling, veiligheidsklep en HAZOP.",
     plaatje: "img/procesindustrielab.jpg",
     bestand: "techniek/procesindustrielab/"
   },
