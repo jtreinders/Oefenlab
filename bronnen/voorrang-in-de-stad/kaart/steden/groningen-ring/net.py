@@ -5,6 +5,8 @@ from shapely.affinity import translate
 from shapely.strtree import STRtree
 from bordcode import bordcode
 from gebied import OX,OY,VAK,RING,KERN,BX,BY,binnen,inkern,X0,Y0
+# Bij de losse stadsarchieven: kopieer ook kaart/gebied/dekking.py naar de werkmap.
+from dekking import ontbrekende_blokken
 def polys(g):
   if g.is_empty:return []
   return [g] if g.geom_type=='Polygon' else [p for p in getattr(g,'geoms',[]) if p.geom_type=='Polygon']
@@ -34,12 +36,16 @@ if __name__=='__main__':
   S={}
   for f in glob.glob('osm/m_*.json'):
     for e in json.load(open(f))['features']:S[e['properties']['wvkId']]=e
-  E=[];pos={}
+  E=[];pos={};randwegen=[]
   for w,e in S.items():
     p=e['properties'];b=p['bstCode']
     if b not in('RB','NRB','MRB','GRB','FP','VBW','VBD','ERF','HR','OPR','AFR','TRB'):continue
     g=e['geometry'];c=g['coordinates'][0] if g['type']=='MultiLineString' else g['coordinates'];c=[(x[0]-OX,x[1]-OY) for x in c]
+    if len(c)<2:continue
     if not all(binnen(*q) for q in(c[0],c[-1])) or all(inkern(*q) for q in(c[0],c[-1])):continue
+    buiten=ontbrekende_blokken(c,VAK,BX-OX,BY-OY)
+    if buiten:
+      randwegen.append((w,p.get('sttNaam'),sorted(buiten)));continue
     if os.environ.get('TEST') and not any(os.path.exists(f'bgt/{int((q[0]+OX-BX)//500)}_{int((q[1]+OY-BY)//500)}.pkl') for q in(c[0],c[-1])):continue
     L=LineString(c).length
     if L<.3:continue
@@ -47,6 +53,7 @@ if __name__=='__main__':
     if d=='T':c=c[::-1];a,z=z,a
     pos[a]=c[0];pos[z]=c[-1]
     E.append({'w':int(w),'a':a,'b':z,'c':c,'L':L,'t':'NRB' if b in('NRB','MRB','GRB','TRB') else b if b in('FP','ERF') else 'HR' if b in('HR','OPR','AFR','VBW','VBD') else 'RB','een':d in'HT' and d!='','naam':p['sttNaam'],'frc':int(p['frc'])})
+  print('NWB-randwegen buiten volledige kaartcorridor',len(randwegen),randwegen[:20],flush=True)
   VAST={n for n in pos if inkern(*pos[n])};print('edges',len(E),'vast aan de kern',len(VAST))
   F=[]
   for f in json.load(open('osm/signs.json'))['features']:F.append(f)

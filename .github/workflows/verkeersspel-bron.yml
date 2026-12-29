@@ -1,0 +1,23 @@
+name: Verkeersspel broncontroles
+# Alleen kleine, offline regressies; geen kaartdownloads of publicatie.
+on:
+  pull_request:
+    types: [opened, synchronize, reopened, ready_for_review]
+    paths:
+      - 'bronnen/voorrang-in-de-stad/**'
+      - '.github/workflows/verkeersspel-bron.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  bron:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          sparse-checkout: bronnen/voorrang-in-de-stad
+      - name: Geometrie, Parkweg en pakketoverlays
+        run: python3 -m unittest discover -s bronnen/voorrang-in-de-stad/tests -p test_dekking.py -v
+      - name: Runtime-dekkingscontrole en pakketheaders
+        run: node --test bronnen/voorrang-in-de-stad/tests/test_dekking.mjs
