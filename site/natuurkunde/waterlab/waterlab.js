@@ -600,8 +600,20 @@ let PROG = lees('voortgang', {}), R = null, Q = null;
 
 /* vraagbouwers: kies(...) en getal(...) zijn stappen */
 const kies = (vraag, opties, goed, hint, uitleg) => ({soort: 'kies', vraag, opties: schud(opties), goed, hint, uitleg});
-const getal = (vraag, goed, eenheid, hint, uitleg, marge = 0) => ({soort: 'getal', vraag, goed, eenheid, hint, uitleg, marge});
+const getal = (vraag, goed, eenheid, hint, uitleg, fouten = [], marge = 0) => ({soort: 'getal', vraag, goed, eenheid, hint, uitleg, fouten, marge});
+// Bekende fout bij een getalvraag: fouten = [[uitkomst, uitleg], ...]. Is alleen het teken fout, dan is het minteken vergeten of te veel.
+const foutBijGetal = (st, v) => st.fouten.find(([f]) => Math.abs(f - v) < 1e-9)?.[1]
+  || (v !== 0 && Math.abs(v + st.goed) < 1e-9 ? (st.goed < 0 ? 'Je bent het minteken vergeten. De temperatuur is onder 0.' : 'Het getal klopt, maar het minteken hoort er niet.') : 'Kijk nog eens.');
 const zonder = (a, x) => a.filter(y => y !== x);
+
+// Bekende fouten bij het aflezen van een thermometer met een getal bij elke 10 graden.
+const fouteAflezing = (T, stapT) => {
+  const onder = Math.floor(T / 10) * 10, stapjes = Math.round((T - onder) / stapT), uit = [];
+  if (stapjes) uit.push([onder, 'Je las alleen het getal onder de vloeistof af. Tel de kleine streepjes erbij.'], [onder + 10, 'Je las het getal boven de vloeistof af. Zo ver komt de vloeistof nog niet.']);
+  if (stapT > 1) uit.push([onder + stapjes, `Je telde elk streepje als 1 graad. Eén streepje is hier ${stapT} graden.`]);
+  if (T < 0 && stapjes) uit.push([-(-onder + stapjes * stapT), 'Je telde de verkeerde kant op. Onder 0 komt het getal naar boven toe dichter bij 0.']);
+  return uit.filter(([f], i) => f !== T && uit.findIndex(([g]) => g === f) === i);
+};
 
 const GEN = {
   fasen() {
@@ -657,16 +669,19 @@ const GEN = {
     if (soort <= 2) {       // aflezen, ook onder 0
       const stapT = pick([1, 2, 5]), T = stapT * rnd(Math.ceil(-18 / stapT), Math.floor(98 / stapT));
       return {tag: 'aflezen', ask: 'Lees de thermometer af.', big: 'Hoeveel graden is het?', beeld: () => thermoVraag({T, stapT}),
-        stappen: [getal('Hoeveel graden is één klein streepje?', stapT, '°C', 'Tussen twee getallen staan een paar streepjes. Deel het verschil door het aantal stapjes.', `Eén klein streepje is ${stapT} °C.`),
-                  getal('Welke temperatuur geeft de thermometer aan?', T, '°C', 'Zoek het getal net onder de bovenkant van de vloeistof. Tel dan de streepjes erbij.' + (T < 0 ? ' Onder 0 tel je naar beneden: het getal wordt negatief.' : ''), `De thermometer geeft ${fmt(T)} °C aan.`)]}; }
+        stappen: [getal('Hoeveel graden is één klein streepje?', stapT, '°C', 'Tussen twee getallen staan een paar streepjes. Deel het verschil door het aantal stapjes.', `Eén klein streepje is ${stapT} °C.`,
+                    [[10, 'Dat is het verschil tussen twee getallen op de schaal. Ertussen staan nog kleine streepjes.'], [10 / stapT, 'Je telde de stapjes. Deel het verschil door dat aantal.']].filter(([f]) => f !== stapT)),
+                  getal('Welke temperatuur geeft de thermometer aan?', T, '°C', 'Zoek het getal net onder de bovenkant van de vloeistof. Tel dan de streepjes erbij.' + (T < 0 ? ' Onder 0 tel je naar beneden: het getal wordt negatief.' : ''), `De thermometer geeft ${fmt(T)} °C aan.`, fouteAflezing(T, stapT))]}; }
     if (soort === 3) { const p0 = 10 * rnd(2, 5), p100 = p0 + 10 * pick([16, 18, 20]), T = 10 * rnd(1, 9), pos = positieBij(T, p0, p100), per10 = (p100 - p0) / 10;
       return {tag: 'ijken', ask: `Het nulpunt staat op ${p0} mm, het honderdpunt op ${p100} mm.`, big: `Waar zet je het streepje voor ${T} °C?`, beeld: () => thermoVraag({schaal: 'blanco', merk0: p0 * 1.2, merk100: p100 * 1.2, T: -40, toonWaarde: false}),
-        stappen: [getal('Hoeveel mm is 10 °C op deze schaal?', per10, 'mm', `Verdeel de afstand tussen 0 °C en 100 °C (${p100 - p0} mm) in tien gelijke delen.`, `${p100 - p0} mm : 10 = ${per10} mm per 10 °C.`),
-                  getal(`Op welke hoogte (in mm) zet je het streepje voor ${T} °C?`, pos, 'mm', `Begin bij het nulpunt (${p0} mm) en tel ${T / 10} × ${per10} mm erbij.`, `${p0} + ${T / 10} × ${per10} = ${pos} mm.`)]}; }
+        stappen: [getal('Hoeveel mm is 10 °C op deze schaal?', per10, 'mm', `Verdeel de afstand tussen 0 °C en 100 °C (${p100 - p0} mm) in tien gelijke delen.`, `${p100 - p0} mm : 10 = ${per10} mm per 10 °C.`,
+                    [[p100 - p0, 'Dat is de afstand voor 100 °C. Deel door tien.'], [(p100 - p0) / 100, 'Dat is de afstand voor 1 °C. Je zoekt die voor 10 °C.'], [p100 / 10, 'Trek eerst de hoogte van het nulpunt af. Deel daarna door tien.']]),
+                  getal(`Op welke hoogte (in mm) zet je het streepje voor ${T} °C?`, pos, 'mm', `Begin bij het nulpunt (${p0} mm) en tel ${T / 10} × ${per10} mm erbij.`, `${p0} + ${T / 10} × ${per10} = ${pos} mm.`,
+                    [[pos - p0, 'Je bent het nulpunt vergeten. Tel de hoogte van het nulpunt erbij.']])]}; }
     if (soort === 4) return {tag: 'ijkpunten', ask: 'Je maakt zelf een schaal.', big: pick([0, 100]) === 0 ? 'Waar zet je de thermometer voor het nulpunt (0 °C)?' : 'Waar zet je de thermometer voor het honderdpunt (100 °C)?',
       beeld: () => thermoVraag({schaal: 'blanco', toonWaarde: false}), stappen: [], dyn: true};
     if (soort === 5) return {tag: 'verdelen', ask: 'Je hebt de streepjes voor 0 °C en 100 °C gezet.', big: 'Je verdeelt de afstand in tien gelijke delen. Hoeveel graden is één deel?', beeld: () => thermoVraag({schaal: 'blanco', merk0: 48, merk100: 264, T: -40, toonWaarde: false}),
-      stappen: [getal('Hoeveel graden is één deel?', 10, '°C', 'Van 0 tot 100 °C is 100 graden. Deel door het aantal delen.', '100 : 10 = 10 °C per deel.')], na: () => { V.th.verdeeld = true; }};
+      stappen: [getal('Hoeveel graden is één deel?', 10, '°C', 'Van 0 tot 100 °C is 100 graden. Deel door het aantal delen.', '100 : 10 = 10 °C per deel.', [[100, 'Dat is de hele schaal. Verdeel die over de delen.'], [1, 'Dan zou de schaal in honderd delen verdeeld zijn. Tel de delen.']])], na: () => { V.th.verdeeld = true; }};
     const fout = pick(['verschoven', 'ongelijk']);
     return {tag: 'schaal herstellen', ask: 'Deze schaal is fout gemaakt.', big: 'Wat is er mis?', beeld: () => thermoVraag({fout, stapT: 10, T: 50}),
       stappen: [kies('Wat is er mis met deze schaal?', ['het nulpunt zit op de verkeerde plek', 'de streepjes staan niet even ver uit elkaar', 'er is niets mis'], fout === 'verschoven' ? 'het nulpunt zit op de verkeerde plek' : 'de streepjes staan niet even ver uit elkaar',
@@ -703,7 +718,7 @@ const GEN = {
     if (soort === 4) return {tag: 'verklaren', ask: 'Het water is 95 °C.', big: 'Waarom verdwijnen de dampbellen voordat ze boven zijn?', beeld: () => panVraag('heet', {T: 95, gas: true, houd: true}),
       stappen: [kies('Waarom verdwijnen de dampbellen?', ['bovenin is het water nog iets koeler: de damp wordt weer water', 'de bellen lossen op in de lucht', 'de bellen ontploffen', 'de brander is te zwak'], 'bovenin is het water nog iets koeler: de damp wordt weer water', 'Waar is het water het warmst: bij de bodem of bovenin?', 'Onderin, vlak boven de vlam, is het water het warmst. Bovenin is het nog geen 100 °C. Daar condenseert de damp weer.')]};
     if (soort === 5) return {tag: 'kookpunt', ask: 'Water koken', big: 'Bij welke temperatuur kookt water?', beeld: () => panVraag('heet', {gas: true}),
-      stappen: [getal('Bij welke temperatuur kookt water?', 100, '°C', 'Kijk naar het honderdpunt van een thermometer.', 'Water kookt bij 100 °C. Dat is het kookpunt van water.')]};
+      stappen: [getal('Bij welke temperatuur kookt water?', 100, '°C', 'Kijk naar het honderdpunt van een thermometer.', 'Water kookt bij 100 °C. Dat is het kookpunt van water.', [[0, 'Dat is het smeltpunt van ijs, het nulpunt van de thermometer.']])]};
     return {tag: 'voorspellen', ask: 'Het water kookt. De brander blijft aan.', big: 'Wat doet de temperatuur?', beeld: () => panVraag('koken', {gas: true}),
       stappen: [kies('Wat doet de temperatuur als je blijft verwarmen?', ['die blijft 100 °C', 'die stijgt verder', 'die daalt'], 'die blijft 100 °C', 'Kijk naar het diagram onder het beeld.', 'De temperatuur blijft 100 °C. De warmte gaat naar het verdampen van het water.')]};
   },
@@ -719,7 +734,8 @@ const GEN = {
         extra: true, stappen: [kies('Welke stof kan het zijn? Kijk in de tabel.', opts, st.n, 'Elke stof heeft een eigen kookpunt.', `${st.n[0].toUpperCase() + st.n.slice(1)} kookt bij ${fmt(st.k)} °C. Het kookpunt is een stofeigenschap: zo kun je een stof herkennen.`)]}; }
     if (soort === 4) { const st = pick(STOFFEN), d = st.k - st.s;
       return {tag: 'rekenen', ask: `${st.n[0].toUpperCase() + st.n.slice(1)} smelt bij ${fmt(st.s)} °C en kookt bij ${fmt(st.k)} °C.`, big: 'Hoeveel graden zit er tussen smeltpunt en kookpunt?', beeld: () => fasebalkVraag(st, Math.round((st.s + st.k) / 2), false),
-        stappen: [getal('Hoeveel graden zit ertussen?', d, '°C', st.s < 0 ? `Van ${fmt(st.s)} naar 0 is ${-st.s} graden. Tel daar het stuk van 0 tot ${fmt(st.k)} bij.` : 'Trek het smeltpunt af van het kookpunt.', `${fmt(st.k)} − (${fmt(st.s)}) = ${d} °C.`)]}; }
+        stappen: [getal('Hoeveel graden zit ertussen?', d, '°C', st.k < 0 ? `Beide temperaturen liggen onder 0. Trek ${-st.k} af van ${-st.s}.` : st.s < 0 ? `Van ${fmt(st.s)} naar 0 is ${-st.s} graden. Tel daar het stuk van 0 tot ${fmt(st.k)} bij.` : 'Trek het smeltpunt af van het kookpunt.', `${fmt(st.k)} − (${fmt(st.s)}) = ${d} °C.`,
+                    st.k < 0 ? [[-st.k - st.s, 'Je telde de getallen op. Beide temperaturen liggen onder 0: trek ze van elkaar af.']] : st.s < 0 ? [[st.k + st.s, 'Je bent vergeten dat het smeltpunt onder 0 ligt. Tel de twee stukken bij elkaar op.']] : [[st.k + st.s, 'Je telde de getallen op. Je zoekt het verschil.']])]}; }
     if (soort === 5) return {tag: 'zout', ask: 'In de winter strooien ze zout op de weg.', big: 'Waarom?', beeld: () => panVraag('ijs0', {zout: true}),
       stappen: [kies('Waarom strooien ze zout op de weg?', ['zout maakt het vriespunt van water lager', 'zout maakt het ijs warmer', 'zout maakt het kookpunt lager', 'zout lost het ijs op zonder dat het smelt'], 'zout maakt het vriespunt van water lager', 'Bij welke temperatuur bevriest zout water?', 'Met zout bevriest water pas bij een lagere temperatuur. Antivries in een auto werkt net zo.')]};
     if (soort === 6) return {tag: 'stofeigenschap', ask: 'Kookpunt en smeltpunt', big: 'Waarom zijn kookpunt en smeltpunt stofeigenschappen?', beeld: () => { zetBeeld('pan'); toonTabelCaption(); },
@@ -818,7 +834,7 @@ function antwoord(i, v) {
     Q.fout = true; (Q.gekozen[i] = Q.gekozen[i] || []).push(v);
     if (st.soort === 'kies') { const b = [...$('#left').querySelectorAll(`.choice[data-i="${i}"]`)].find(x => x.dataset.o === v); if (b) { b.classList.add('no'); b.disabled = true; } }
     const fb = $('#fb' + i); fb.className = 'fb bad';
-    fb.innerHTML = `<b>Niet goed.</b> ${st.soort === 'getal' && !Number.isFinite(v) ? 'Dat is geen getal.' : 'Kijk nog eens.'} ${st.hint}`;
+    fb.innerHTML = `<b>Niet goed.</b> ${st.soort === 'getal' && !Number.isFinite(v) ? 'Dat is geen getal.' : st.soort === 'getal' ? foutBijGetal(st, v) : 'Kijk nog eens.'} ${st.hint}`;
     return;
   }
   Q.si = i + 1;

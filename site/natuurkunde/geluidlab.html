@@ -724,6 +724,112 @@ const LEVELS=[
 const ROUND_LEN=6,MASTER=5,SUPPORT=['full','medium','none'],SUP_LABEL={full:'Met hulp',medium:'Minder hulp',none:'Zelfstandig'};
 let PROG=lees('voortgang',{}),R=null,Q=null;
 
+/* Uitleg bij een foute keuze. Een eigen tekst bij de vraag (wm) gaat voor. */
+const FOUTUITLEG={
+  "Doordat lucht wegstroomt.":"Stromende lucht is wind. Voor geluid moet iets heen en weer trillen.",
+  "Doordat iets warm wordt.":"Warmte alleen geeft geen geluid. Er moet iets trillen.",
+  "Doordat licht weerkaatst.":"Licht dat weerkaatst zie je. Je hoort het niet.",
+  "Hetzelfde geluid.":"Dan moet er nog lucht zijn om de trilling door te geven.",
+  "Een harder geluid.":"Minder lucht maakt het geluid juist zachter.",
+  "Een hoger geluid.":"De toonhoogte hangt af van de bron, niet van de lucht om de bron.",
+  "Ze staan stil.":"Kijk naar het rode deeltje: het beweegt wel.",
+  "Ze draaien in rondjes.":"Kijk naar het rode deeltje: het gaat heen en weer, niet rond.",
+  "De magneet blaast lucht naar buiten.":"Een magneet kan niet blazen. Hij trekt aan en stoot af.",
+  "De luidspreker wordt warm en zet uit.":"Uitzetten gaat veel te langzaam voor geluid.",
+  "De stroom springt over naar de lucht.":"De stroom blijft in de spoel. Er is iets anders dat de lucht laat trillen.",
+  "Een plek zonder deeltjes.":"Er zitten juist wel deeltjes. Kijk hoe dicht ze op elkaar zitten.",
+  "Een plek waar de deeltjes stilstaan.":"Ook daar trillen de deeltjes. Kijk hoe dicht ze op elkaar zitten.",
+  "Een plek waar het geluid ophoudt.":"Het geluid gaat door. Een verdichting schuift met het geluid mee.",
+  "aambeeld – hamer – stijgbeugel":"De hamer zit vast aan het trommelvlies, dus die komt eerst.",
+  "stijgbeugel – aambeeld – hamer":"Dit is de omgekeerde volgorde. Begin bij het trommelvlies.",
+  "hamer – stijgbeugel – aambeeld":"De hamer is goed als eerste. De stijgbeugel zit tegen het slakkenhuis.",
+  "in het trommelvlies":"Het trommelvlies trilt mee, maar er zitten geen zintuigcellen voor het horen in.",
+  "in de gehoorgang":"De gehoorgang leidt het geluid alleen naar binnen.",
+  "in de oorschelp":"De oorschelp vangt het geluid alleen op.",
+  "van 0 Hz tot 2000 Hz":"Een trilling van 0 Hz bestaat niet, en je hoort veel hogere tonen dan 2000 Hz.",
+  "van 200 Hz tot 200 000 Hz":"200 000 Hz is ultrageluid. Dat hoor je niet. Tonen onder 200 Hz hoor je wel.",
+  "van 20 Hz tot 2000 Hz":"De ondergrens klopt. Je hoort ook tonen die veel hoger zijn dan 2000 Hz.",
+  "Die wordt hoger.":"Oudere mensen horen hoge tonen juist slechter.",
+  "Die blijft gelijk.":"Er verandert wel iets: oudere mensen horen sommige tonen niet meer.",
+  "Je hoort juist lage tonen niet meer.":"De onderste gehoorgrens verandert bijna niet. Denk aan de andere kant.",
+  "Je ziet waar het geluid vandaan komt.":"Ook met je ogen dicht hoor je waar geluid vandaan komt.",
+  "Het geluid klinkt in je ene oor hoger.":"De toon is in beide oren even hoog.",
+  "Je trommelvlies draait naar het geluid.":"Je trommelvlies kan niet draaien.",
+  "het slakkenhuis":"Het slakkenhuis is het deel waarmee je hoort.",
+  "de gehoorzenuw":"De gehoorzenuw brengt impulsen naar je hersenen.",
+  "het trommelvlies":"Het trommelvlies zit tussen de gehoorgang en de trommelholte.",
+  "ze zijn even hoog":"Tel de trillingen. De twee tonen hebben er niet evenveel.",
+  "ze zijn even hard":"Vergelijk hoe hoog de golven uitslaan. Dat is niet gelijk.",
+  "lengte, kleur en spanning":"Lengte en spanning kloppen. De kleur maakt niet uit.",
+  "dikte, kleur en de klankkast":"De klankkast maakt de toon harder, niet hoger. En de kleur maakt niet uit.",
+  "Hij meet hoe hard een geluid is in dB.":"Dat doet een decibelmeter.",
+  "Hij neemt geluid op en bewaart het.":"Dat doet een geluidsrecorder.",
+  "50 Hz":"50 trillingen per seconde is weinig. Dat geeft een lage bromtoon.",
+  "allebei":"De twee frequenties verschillen veel. Dan klinken ze ook heel anders.",
+  "geen van beide":"Een van de twee trilt duizenden keren per seconde.",
+  "Weerkaatst geluid gaat langzamer.":"De geluidssnelheid blijft na het weerkaatsen gelijk.",
+  "De muur houdt het geluid even vast.":"De muur kaatst het geluid meteen terug.",
+  "Je oor moet eerst wennen aan het geluid.":"Je oor hoort het geluid zodra het aankomt.",
+  "Hij ziet heel goed in het donker.":"In het donker heeft hij weinig aan zijn ogen. Hij gebruikt zijn oren.",
+  "Hij ruikt de mot van ver.":"Hij gebruikt niet zijn neus, maar zijn oren.",
+  "Hij voelt de trillingen van de vleugels van de mot.":"Hij maakt zelf geluid en gebruikt dat om de mot te vinden.",
+  "Met röntgenstraling.":"Dat is een röntgenfoto. Bij een echo gebruikt de arts geluid.",
+  "Met licht dat door de huid schijnt.":"Licht komt niet ver genoeg door het lichaam.",
+  "Met een microfoon die het hart hoort.":"Dan hoor je alleen het hart. Er ontstaat geen beeld.",
+  "dB(A) is nauwkeuriger bij harde geluiden.":"Het gaat niet om nauwkeurigheid, maar om wat je oor hoort.",
+  "dB(A) meet alleen lage tonen.":"De lage tonen tellen in dB(A) juist minder mee.",
+  "De trillingstijd wordt groter.":"Dan wordt de toon lager, niet harder.",
+  "De geluidssnelheid wordt groter.":"De snelheid hangt af van de stof waar het geluid doorheen gaat.",
+  "Het hardste geluid dat je kunt verdragen.":"Je zoekt juist de ondergrens.",
+  "De hoogste toon die je kunt horen.":"Dat gaat over de frequentie. Hier gaat het over hoe hard het geluid is.",
+  "Het geluid waarbij gehoorschade begint.":"Schade begint pas bij veel harder geluid.",
+  "Het zachtste geluid dat je kunt horen.":"Dat is de gehoordrempel.",
+  "Het geluid waarbij je doof wordt.":"Het woord zegt het al: het gaat om pijn.",
+  "80 dB(A)":"Bij 80 dB(A) kan schade beginnen, maar het doet nog geen pijn.",
+  "110 dB(A)":"Dit is heel hard, maar de pijngrens ligt hoger.",
+  "200 dB(A)":"De pijngrens ligt lager.",
+  "hard en glad materiaal, zoals glas":"Hard en glad materiaal kaatst geluid juist terug.",
+  "dun metaal":"Metaal is hard en kaatst geluid terug.",
+  "gladde tegels":"Gladde tegels kaatsen geluid terug. Daarom galmt een badkamer.",
+  "zacht schuimrubber":"Schuimrubber neemt geluid op. Het scherm moet terugkaatsen.",
+  "dikke gordijnen":"Gordijnen nemen geluid op. Het scherm moet terugkaatsen.",
+  "een dunne laag stof":"Zachte stof kaatst geluid slecht terug.",
+  "Alleen van hoe hoog de toon is.":"Een zachte hoge toon is niet schadelijk. Denk aan hoe hard en hoe lang.",
+  "Alleen van je leeftijd.":"Ook jonge mensen kunnen gehoorschade krijgen.",
+  "30 dB":"30 dB is heel zacht, zoals fluisteren.",
+  "55 dB":"55 dB is ongeveer een gewoon gesprek. Dat is veilig.",
+  "Je oren zijn extra goed gaan horen.":"Een piep na harde muziek is juist een slecht teken.",
+  "Er zit water in je oor.":"De piep komt door de harde muziek.",
+  "Je oren raken gewend aan muziek.":"Oren wennen niet aan hard geluid. Ze raken beschadigd.",
+  "Vooraan staan, dan hoor je het goed.":"Vooraan is het geluid het hardst.",
+  "Af en toe je handen op je oren doen.":"Dan krijgen je oren de rest van de tijd nog te veel geluid.",
+  "Alleen bij het laatste nummer oordoppen in.":"Dan heb je al die tijd ervoor te veel geluid gehad.",
+  "De lucht wegblazen.":"Blazen maakt wind en nieuw geluid. Er moet een dal bij een top komen.",
+  "Niets doen en wachten.":"Dan gaat het geluid gewoon door.",
+  "een kind dat plotseling gilt":"Een gil komt plotseling en is hoog. Het antigeluid komt dan te laat.",
+  "een fluitje":"Een fluittoon is hoog. Een klein beetje te laat is dan al te veel.",
+  "brekend glas":"Dit geluid is hoog en plotseling. Het antigeluid komt dan te laat.",
+  "helemaal niets":"De golven heffen elkaar hier niet precies op.",
+  "Het lawaai maakt het water warmer.":"Geluid verwarmt het water niet merkbaar.",
+  "Dolfijnen horen onder water niets.":"Dolfijnen horen onder water juist heel goed.",
+  "infrageluid":"Infrageluid ligt onder 20 Hz.",
+  "ultrageluid":"Ultrageluid ligt boven 20 000 Hz.",
+  "een echo":"Een echo is geluid dat terugkaatst. Dat zegt niets over de frequentie.",
+  "een boventoon":"Een boventoon hoort bij een andere toon. Kijk naar de gehoorgrenzen.",
+  "f = T × 1000":"De frequentie is 1 gedeeld door de trillingstijd. Hier vermenigvuldig je.",
+  "f = T":"De frequentie en de trillingstijd zijn niet gelijk. De een is 1 gedeeld door de ander.",
+  "T = f × 1000":"De trillingstijd is 1 gedeeld door de frequentie. Hier vermenigvuldig je.",
+  "T = f":"De trillingstijd en de frequentie zijn niet gelijk. De een is 1 gedeeld door de ander.",
+  "s = t / v":"Hoe langer het geluid reist en hoe sneller het gaat, hoe groter de afstand. Dan deel je niet.",
+  "v = s · t":"Deze formule klopt niet: snelheid is afstand gedeeld door tijd. En jij zoekt s.",
+  "s = v / t":"Bij een langere tijd wordt de afstand groter. Dan deel je niet door de tijd.",
+  "t = s · v":"Bij een grotere snelheid duurt het korter. Dan vermenigvuldig je niet.",
+  "s = v · t":"Die formule klopt, maar geeft s. Jij zoekt t.",
+  "t = v / s":"De deling staat andersom. Een grotere afstand duurt langer.",
+  "λ = f / v":"De deling staat andersom. Een hogere frequentie geeft een kortere golf.",
+  "λ = v · f":"Een hogere frequentie geeft een kortere golf. Dan vermenigvuldig je niet.",
+  "λ = 1 / f":"Dat is de trillingstijd. Je hebt ook de geluidssnelheid nodig."
+};
 const mc=(title,juist,fout,x={})=>{const opts=x.vast?[juist,...fout].sort((a,b)=>x.vast.indexOf(a)-x.vast.indexOf(b)):schud([juist,...fout]);return {type:'mc',title,opts,a:opts.indexOf(juist),...x};};
 const num=(title,label,a,unit,x={})=>({type:'num',title,label,a,unit,...x});
 const bijna=(v,a,tol=.025)=>Math.abs(v-a)<=Math.max(1e-9,Math.abs(a)*tol);
@@ -747,10 +853,10 @@ const G1=[
   ()=>{const s=kies(SCEN),andere=schud(SCEN.filter(x=>x.bron!==s.bron)).slice(0,2).map(x=>x.bron);
     const tussen=schud(['lucht','water','het ijzer van de rails','vacuüm','je trommelvlies'].filter(x=>x!==s.tus)).slice(0,3);
     return {key:'rol'+s.bron,ask:s.t,big:'Bron en tussenstof',view:['deeltjes',{stof:s.stof,f:400,amp:.6},'Geluid onderweg','Bron, tussenstof en ontvanger.'],
-      steps:[mc('Wat is de geluidsbron?',s.bron,[...andere,'je oor'],{hint:'De geluidsbron is het ding dat trilt en het geluid maakt.',wm:{'je oor':'Je oor is de ontvanger: het vangt het geluid op.'}}),
-             mc('Wat is de tussenstof?',s.tus,tussen,{hint:'De tussenstof is de stof waar het geluid doorheen gaat.',why:'Bron → tussenstof → ontvanger.',wm:{'vacuüm':'In vacuüm gaat geluid niet. Kies een stof.','je trommelvlies':'Je trommelvlies hoort bij de ontvanger.'}})],res:s.t};},
+      steps:[mc('Wat is de geluidsbron?',s.bron,[...andere,'je oor'],{hint:'De geluidsbron is het ding dat trilt en het geluid maakt.',wm:{...Object.fromEntries([...andere].map(x=>[x,`Kijk naar de situatie: ${x} maakt hier niet het geluid.`])),'je oor':'Je oor is de ontvanger: het vangt het geluid op.'}}),
+             mc('Wat is de tussenstof?',s.tus,tussen,{hint:'De tussenstof is de stof waar het geluid doorheen gaat.',why:'Bron → tussenstof → ontvanger.',wm:{...Object.fromEntries(tussen.map(x=>[x,`Het geluid gaat hier niet door ${x}. Waar zijn de bron en je oor?`])),'vacuüm':'In vacuüm gaat geluid niet. Kies een stof.','je trommelvlies':'Je trommelvlies hoort bij de ontvanger.'}})],res:s.t};},
   ()=>({key:'snelst',ask:'Geluidssnelheid',big:'In welke stof gaat geluid het snelst?',view:['deeltjes',{stof:'lucht',f:400,amp:.6},'Geluid in een stof','Kies hieronder.'],
-    steps:[mc('Kies het goede antwoord','ijzer',['lucht','water','vacuüm'],{hint:'Denk aan je oor op de rails: je hoort de trein eerder door het ijzer dan door de lucht.',why:'In ijzer ongeveer 5100 m/s, in water ongeveer 1480 m/s en in lucht ongeveer 340 m/s.',wm:{'vacuüm':'In vacuüm gaat geluid helemaal niet.'},na:()=>beeld('deeltjes',{stof:'ijzer',f:400,amp:.6},'Geluid in ijzer','ijzer: 5100 m/s','De deeltjes zitten dicht op elkaar en geven de trilling snel door.')})],res:'Snelste stof'}),
+    steps:[mc('Kies het goede antwoord','ijzer',['lucht','water','vacuüm'],{hint:'Denk aan je oor op de rails: je hoort de trein eerder door het ijzer dan door de lucht.',why:'In ijzer ongeveer 5100 m/s, in water ongeveer 1480 m/s en in lucht ongeveer 340 m/s.',wm:{'lucht':'In lucht zitten de deeltjes ver uit elkaar. Ze geven de trilling langzamer door.','water':'In water gaat geluid sneller dan in lucht, maar er is een stof waarin het nog sneller gaat.','vacuüm':'In vacuüm gaat geluid helemaal niet.'},na:()=>beeld('deeltjes',{stof:'ijzer',f:400,amp:.6},'Geluid in ijzer','ijzer: 5100 m/s','De deeltjes zitten dicht op elkaar en geven de trilling snel door.')})],res:'Snelste stof'}),
   ()=>({key:'luidspreker',ask:'Een luidspreker',big:'Hoe brengt een luidspreker de lucht in trilling?',view:['deeltjes',{stof:'lucht',f:200,amp:.9},'Luidspreker','Kijk naar de conus links.'],
     steps:[mc('Kies het goede antwoord','De conus beweegt snel heen en weer.',['De magneet blaast lucht naar buiten.','De luidspreker wordt warm en zet uit.','De stroom springt over naar de lucht.'],{hint:'De conus is het dunne ronde vel van de luidspreker.',why:'Aan de conus zit een spoel. De spoel wordt een elektromagneet met polen die steeds omwisselen. De magneet trekt de spoel aan en stoot hem af. Zo gaat de conus heen en weer.'})],res:'Luidspreker'}),
   ()=>({key:'verdichting',ask:'Een geluidsgolf',big:'Wat is een verdichting?',view:['deeltjes',{stof:'lucht',f:300,amp:.9},'Geluid in lucht','De gekleurde banden lopen mee met de golf.'],
@@ -765,11 +871,11 @@ const G2=[
     const zelfdeF=x=>OOR[x].f.split(':')[0]===OOR[id].f.split(':')[0];
     const fout=schud(Object.keys(OOR).filter(x=>x!==id&&!(['hamer','aambeeld','stijgbeugel'].includes(x)&&['hamer','aambeeld','stijgbeugel'].includes(id))&&!zelfdeF(x))).slice(0,3).map(x=>OOR[x].f);
     return {key:'deel'+id,ask:'Het oor',big:'Welk deel is gekleurd?',view:['oor',{hl:[id],labels:false,vraag:true},'Het oor','Kijk naar het gekleurde deel.'],
-      steps:[mc('Welk deel is gekleurd?',OOR[id].n,andere.map(x=>OOR[x].n),{hint:'Volg de weg van het geluid: van buiten naar binnen.',na:()=>{VIEW.p.labels=true;}}),
-             mc('Wat doet dit deel?',OOR[id].f,fout,{hint:'Denk aan wat er met de trilling gebeurt op deze plek.'})],res:'Deel van het oor: '+OOR[id].n};},
+      steps:[mc('Welk deel is gekleurd?',OOR[id].n,andere.map(x=>OOR[x].n),{hint:'Volg de weg van het geluid: van buiten naar binnen.',wm:Object.fromEntries(andere.map(x=>[OOR[x].n,`Het deel ${OOR[x].n} ligt op een andere plek.`])),na:()=>{VIEW.p.labels=true;}}),
+             mc('Wat doet dit deel?',OOR[id].f,fout,{hint:'Denk aan wat er met de trilling gebeurt op deze plek.',wm:Object.fromEntries(Object.values(OOR).map(o=>[o.f,`Dat hoort bij een ander deel: ${o.n}.`]))})],res:'Deel van het oor: '+OOR[id].n};},
   ()=>{const i=rnd(0,5),nu=KETEN[i],nxt=KETEN[i+1];const fout=schud(KETEN.filter(x=>x!==nxt&&x!==nu)).slice(0,3);
     return {key:'keten'+i,ask:`Het geluid is bij: ${nu}.`,big:'Waar gaat de trilling daarna heen?',view:['oor',{hl:KETENHL[nu],labels:true},'De weg van het geluid',`Het geluid is bij: ${nu}.`],
-      steps:[mc('Kies het goede antwoord',nxt,fout,{hint:'oorschelp → gehoorgang → trommelvlies → gehoorbeentjes → slakkenhuis → gehoorzenuw → hersenen',na:()=>{VIEW.p.hl=KETENHL[nxt];}})],res:`Na ${nu} komt ${nxt}`};},
+      steps:[mc('Kies het goede antwoord',nxt,fout,{hint:'oorschelp → gehoorgang → trommelvlies → gehoorbeentjes → slakkenhuis → gehoorzenuw → hersenen',wm:Object.fromEntries(fout.map(x=>[x,KETEN.indexOf(x)<i?`Hier is de trilling al geweest: ${x}.`:`Er komt eerst nog een ander deel, vóór: ${x}.`])),na:()=>{VIEW.p.hl=KETENHL[nxt];}})],res:`Na ${nu} komt ${nxt}`};},
   ()=>({key:'beentjes',ask:'De gehoorbeentjes',big:'Welke volgorde hebben ze, vanaf het trommelvlies?',view:['oor',{hl:['hamer','aambeeld','stijgbeugel'],labels:false,vraag:true},'De gehoorbeentjes','Drie kleine botjes in de trommelholte.'],
     steps:[mc('Kies het goede antwoord','hamer – aambeeld – stijgbeugel',['aambeeld – hamer – stijgbeugel','stijgbeugel – aambeeld – hamer','hamer – stijgbeugel – aambeeld'],{hint:'De stijgbeugel zit tegen het slakkenhuis aan.',na:()=>{VIEW.p.labels=true;}})],res:'Volgorde gehoorbeentjes'}),
   ()=>({key:'impulsen',ask:'Het binnenoor',big:'Waar wordt de trilling omgezet in impulsen voor je hersenen?',view:['oor',{labels:true},'Het oor','Waar zitten de zintuigcellen?'],
@@ -779,7 +885,7 @@ const G2=[
   ()=>{const v=kies([{f:30000,j:'hond',fo:['mens','olifant','duif'],soort:'ultrageluid'},{f:120000,j:kies(['vleermuis','dolfijn']),fo:['mens','hond','olifant'],soort:'ultrageluid'},{f:10,j:kies(['olifant','duif']),fo:['mens','hond','vleermuis'],soort:'infrageluid'}]);
     const N=id=>DIEREN.find(d=>d.id===id).n.toLowerCase();
     return {key:'dier'+v.f,ask:`Een toon van ${nl(v.f,0)} Hz`,big:'Wie kan deze toon horen?',view:['bereik',{mark:v.f},'Gehoorbereik','Lees af in het diagram.'],
-      steps:[mc('Lees het diagram af',N(v.j),v.fo.map(N),{hint:'Zoek de stippellijn. Welke balk loopt door tot die lijn?',na:()=>{VIEW.p.hl=v.j;}}),
+      steps:[mc('Lees het diagram af',N(v.j),v.fo.map(N),{wm:Object.fromEntries(v.fo.map(x=>[N(x),`${nl(v.f,0)} Hz ligt buiten deze balk (${N(x)}).`])),hint:'Zoek de stippellijn. Welke balk loopt door tot die lijn?',na:()=>{VIEW.p.hl=v.j;}}),
              mc(`Hoe heet geluid van ${nl(v.f,0)} Hz?`,v.soort,[v.soort==='ultrageluid'?'infrageluid':'ultrageluid','een echo','een boventoon'],{hint:'Onder 20 Hz: infrageluid. Boven 20 000 Hz: ultrageluid.'})],res:`Wie hoort ${nl(v.f,0)} Hz?`};},
   ()=>({key:'leeftijd',ask:'Ouder worden',big:'Wat gebeurt er met je bovenste gehoorgrens als je ouder wordt?',view:['bereik',{leeftijd:15,hl:'mens'},'Gehoorbereik','Mens van 15 jaar.'],
     steps:[mc('Kies het goede antwoord','Die wordt lager: hoge tonen hoor je minder goed.',['Die wordt hoger.','Die blijft gelijk.','Je hoort juist lage tonen niet meer.'],{hint:'Denk aan een opa of oma: horen ze de hoge pieptonen nog?',why:'Je trommelvlies wordt minder soepel. De onderste gehoorgrens verandert bijna niet.',na:()=>beeld('bereik',{leeftijd:75,hl:'mens'},'Gehoorbereik','Mens van 75 jaar','De bovenste gehoorgrens is veel lager.')})],res:'Gehoor en leeftijd'}),
@@ -796,7 +902,7 @@ function scopeKeuze(){
 const G3=[
   ()=>{const f1=kies([200,300,400]),r=kies([2,3]),hoogA=Math.random()<.5;const fa=hoogA?f1*r:f1,fb=hoogA?f1:f1*r;
     return {key:'hoogst'+fa+fb,ask:'Twee tonen op de oscilloscoop',big:'Welke toon is het hoogst?',view:['scope',{f:fa,amp:2.4,twee:{f:fb,amp:2.4},tdiv:1},'Oscilloscoop','Tel de trillingen.'],
-      steps:[mc('Kies het goede antwoord',hoogA?'toon A':'toon B',[hoogA?'toon B':'toon A','ze zijn even hoog'],{vast:['toon A','toon B','ze zijn even hoog'],hint:'Een hoge toon trilt vaker per seconde. Tel de trillingen op het scherm.',why:'Meer trillingen in dezelfde tijd: een hogere frequentie en dus een hogere toon.'})],res:'Hoogste toon'};},
+      steps:[mc('Kies het goede antwoord',hoogA?'toon A':'toon B',[hoogA?'toon B':'toon A','ze zijn even hoog'],{vast:['toon A','toon B','ze zijn even hoog'],wm:{'toon A':'Toon A heeft minder trillingen in dezelfde tijd.','toon B':'Toon B heeft minder trillingen in dezelfde tijd.'},hint:'Een hoge toon trilt vaker per seconde. Tel de trillingen op het scherm.',why:'Meer trillingen in dezelfde tijd: een hogere frequentie en dus een hogere toon.'})],res:'Hoogste toon'};},
   ()=>{const s=scopeKeuze();
     return {key:'scope'+s.n+s.td,ask:`Tijdbasis: ${nl(s.td)} ms per hokje`,big:'Bepaal T en f',view:['scope',{f:s.f,amp:2.5,tdiv:s.td},'Oscilloscoop',`${nl(s.td)} ms per hokje`],
       steps:[num('Tel de hokjes','Hoeveel hokjes is één trilling?',s.n,'hokjes',{help:true,hint:'Zoek twee toppen naast elkaar. Tel de hokjes ertussen.',na:()=>{VIEW.p.markT=true;}}),
@@ -818,13 +924,13 @@ const G3=[
       {t:'De snaar wordt slapper.',a:'De toon wordt lager.',voor:{L:.66,dikte:'middel',F:140},na:{L:.66,dikte:'middel',F:60}},
       {t:'Je spant een langere snaar, even dik en even strak.',a:'De toon wordt lager.',voor:{L:.4,dikte:'middel',F:80},na:{L:.9,dikte:'middel',F:80}}]);
     return {key:'snaar'+v.t.length,ask:v.t,big:'Wat gebeurt er met de toon?',view:['snaar',{...v.voor,toonF:false,pluk:T},'Snaar','Zo was het eerst.'],
-      steps:[mc('Kies het goede antwoord',v.a,['De toon wordt hoger.','De toon wordt lager.','De toon blijft even hoog.'].filter(x=>x!==v.a),{vast:['De toon wordt hoger.','De toon wordt lager.','De toon blijft even hoog.'],hint:'Korter, strakker of dunner: hoger. Langer, slapper of dikker: lager.',why:'Lengte, dikte en spanning bepalen de toonhoogte van een snaar.',na:()=>beeld('snaar',{...v.na,pluk:T},'Snaar','Na de verandering',`f ≈ ${nl(snaarF(v.na),0)} Hz`)})],res:'Snaar en toonhoogte'};},
+      steps:[mc('Kies het goede antwoord',v.a,['De toon wordt hoger.','De toon wordt lager.','De toon blijft even hoog.'].filter(x=>x!==v.a),{vast:['De toon wordt hoger.','De toon wordt lager.','De toon blijft even hoog.'],wm:{'De toon blijft even hoog.':'Er verandert iets aan de lengte, de spanning of de dikte. Dan verandert de toon ook.','De toon wordt hoger.':'Een langere, slappere of dikkere snaar trilt langzamer.','De toon wordt lager.':'Een kortere, strakkere of dunnere snaar trilt sneller.'},hint:'Korter, strakker of dunner: hoger. Langer, slapper of dikker: lager.',why:'Lengte, dikte en spanning bepalen de toonhoogte van een snaar.',na:()=>beeld('snaar',{...v.na,pluk:T},'Snaar','Na de verandering',`f ≈ ${nl(snaarF(v.na),0)} Hz`)})],res:'Snaar en toonhoogte'};},
   ()=>({key:'drie',ask:'Een snaar',big:'Welke drie dingen bepalen de toonhoogte van een snaar?',view:['snaar',{L:.66,dikte:'middel',F:80,pluk:T},'Snaar',''],
     steps:[mc('Kies het goede antwoord','lengte, dikte en spanning',['lengte, kleur en spanning','dikte, kleur en de klankkast','lengte, dikte en hoe hard je tokkelt'],{hint:'Kleur maakt niet uit.',wm:{'lengte, dikte en hoe hard je tokkelt':'Hoe hard je tokkelt bepaalt hoe hard de toon klinkt, niet hoe hoog.'}})],res:'Drie factoren van een snaar'}),
   ()=>{const osc=Math.random()<.5;
     return {key:'apparaat'+osc,ask:osc?'De oscilloscoop':'De toongenerator',big:osc?'Wat doet een oscilloscoop?':'Wat doet een toongenerator?',view:['scope',{f:500,amp:2,tdiv:.5},'Oscilloscoop',''],
       steps:[mc('Kies het goede antwoord',osc?'Hij laat een elektrisch signaal zien: horizontaal de tijd, verticaal de uitwijking.':'Hij maakt een elektrisch signaal met een frequentie die je kunt instellen.',
-        [osc?'Hij maakt een elektrisch signaal met een frequentie die je kunt instellen.':'Hij laat een elektrisch signaal zien: horizontaal de tijd, verticaal de uitwijking.','Hij meet hoe hard een geluid is in dB.','Hij neemt geluid op en bewaart het.'],{hint:osc?'Het beeld rechts is een oscilloscoop.':'Met een luidspreker erop hoor je een toon met dezelfde frequentie.'})],res:osc?'Oscilloscoop':'Toongenerator'};},
+        [osc?'Hij maakt een elektrisch signaal met een frequentie die je kunt instellen.':'Hij laat een elektrisch signaal zien: horizontaal de tijd, verticaal de uitwijking.','Hij meet hoe hard een geluid is in dB.','Hij neemt geluid op en bewaart het.'],{wm:{'Hij maakt een elektrisch signaal met een frequentie die je kunt instellen.':'Dat doet een toongenerator.','Hij laat een elektrisch signaal zien: horizontaal de tijd, verticaal de uitwijking.':'Dat doet een oscilloscoop.'},hint:osc?'Het beeld rechts is een oscilloscoop.':'Met een luidspreker erop hoor je een toon met dezelfde frequentie.'})],res:osc?'Oscilloscoop':'Toongenerator'};},
   ()=>({key:'piep',ask:'Twee tonen: 50 Hz en 10 000 Hz',big:'Welke toon is een hoge pieptoon?',view:['bereik',{},'Gehoorbereik',''],
     steps:[mc('Kies het goede antwoord','10 000 Hz',['50 Hz','allebei','geen van beide'],{vast:['50 Hz','10 000 Hz','allebei','geen van beide'],hint:'Hoe hoger de frequentie, hoe hoger de toon.',why:'50 Hz is een lage bromtoon, 10 000 Hz een hoge pieptoon.',na:()=>{VIEW.p.mark=10000;}})],res:'Hoge en lage tonen'})
 ];
@@ -865,7 +971,7 @@ const G4=[
 const G5=[
   ()=>{const groot=Math.random()<.5;
     return {key:'hardst'+groot,ask:'Twee tonen op de oscilloscoop',big:'Welke toon is het hardst?',view:['scope',{f:400,amp:groot?3:1.2,twee:{f:400,amp:groot?1.2:3},tdiv:1},'Oscilloscoop',''],
-      steps:[mc('Kies het goede antwoord',groot?'toon A':'toon B',[groot?'toon B':'toon A','ze zijn even hard'],{vast:['toon A','toon B','ze zijn even hard'],hint:'Kijk hoe hoog de golf uitslaat.',why:'Een grotere amplitude geeft een harder geluid. Beide tonen zijn even hoog: dezelfde frequentie.'})],res:'Hardste toon'};},
+      steps:[mc('Kies het goede antwoord',groot?'toon A':'toon B',[groot?'toon B':'toon A','ze zijn even hard'],{vast:['toon A','toon B','ze zijn even hard'],wm:{'toon A':'De golf van toon A slaat minder ver uit.','toon B':'De golf van toon B slaat minder ver uit.'},hint:'Kijk hoe hoog de golf uitslaat.',why:'Een grotere amplitude geeft een harder geluid. Beide tonen zijn even hoog: dezelfde frequentie.'})],res:'Hardste toon'};},
   ()=>{const n=kies([1,1.5,2,2.5,3]),vd=kies([2,5,10,20]),A=n*vd;
     return {key:'amp'+n+vd,ask:`Gevoeligheid: ${vd} mV per hokje`,big:'Bepaal de amplitude',view:['scope',{f:250,amp:n,tdiv:1,vdiv:vd},'Oscilloscoop',`${vd} mV per hokje`],
       steps:[num('Tel de hokjes','Hoeveel hokjes is de amplitude?',n,'hokjes',{help:true,hint:'Tel vanaf de middenlijn tot de top.',wf:v=>bijna(v,2*n)?'Dat is van dal tot top. De amplitude meet je vanaf de middenlijn.':'',na:()=>{VIEW.p.markA=true;}}),
@@ -896,7 +1002,7 @@ const G5=[
 const G6=[
   ()=>{const m=kies(MAATR);
     return {key:'maatr'+m.id,ask:m.n,big:'Waar neem je deze maatregel tegen geluidshinder?',view:['hinder',{m:{}},'Geluidshinder','Snelweg en huis.'],
-      steps:[mc('Kies het goede antwoord',CATN[m.c],Object.values(CATN).filter(x=>x!==CATN[m.c]),{vast:Object.values(CATN),hint:'Bron: minder geluid maken. Tussenstof: geluid tegenhouden onderweg. Ontvanger: het geluid bij het oor tegenhouden.',na:()=>{VIEW.p.m={[m.id]:true};VIEW.p.hl=m.c;}})],res:m.n};},
+      steps:[mc('Kies het goede antwoord',CATN[m.c],Object.values(CATN).filter(x=>x!==CATN[m.c]),{vast:Object.values(CATN),wm:{[CATN.bron]:'Bij de bron betekent: er wordt minder geluid gemaakt. Dat gebeurt hier niet.',[CATN.tussenstof]:'In de tussenstof betekent: het geluid wordt onderweg tegengehouden. Dat gebeurt hier niet.',[CATN.ontvanger]:'Bij de ontvanger betekent: het geluid wordt bij het oor tegengehouden. Dat gebeurt hier niet.'},hint:'Bron: minder geluid maken. Tussenstof: geluid tegenhouden onderweg. Ontvanger: het geluid bij het oor tegenhouden.',na:()=>{VIEW.p.m={[m.id]:true};VIEW.p.hl=m.c;}})],res:m.n};},
   ()=>{const abs=Math.random()<.5;
     return {key:'mat'+abs,ask:abs?'Een muziekstudio wil weinig galm.':'Langs de snelweg komt een geluidsscherm. Het moet geluid terugkaatsen.',big:abs?'Welk materiaal absorbeert geluid goed?':'Welk materiaal kies je?',view:['hinder',{m:abs?{}:{scherm:true}},'Geluidshinder',''],
       steps:[mc('Kies het goede antwoord',abs?'zacht materiaal, zoals schuimrubber of dikke gordijnen':'hard materiaal met een glad oppervlak',abs?['hard en glad materiaal, zoals glas','dun metaal','gladde tegels']:['zacht schuimrubber','dikke gordijnen','een dunne laag stof'],{hint:'Zacht materiaal neemt de trilling op. Hard en glad materiaal kaatst het geluid terug, zoals een spiegel licht.'})],res:abs?'Geluid absorberen':'Geluid terugkaatsen'};},
@@ -914,7 +1020,7 @@ const G6=[
     steps:[mc('Kies het goede antwoord','het lage gebrom van een vliegtuigmotor',['een kind dat plotseling gilt','een fluitje','brekend glas'],{hint:'Lage tonen hebben een lange trillingstijd. Een klein beetje te laat valt dan bijna niet op.',why:'Bij lage, gelijkmatige geluiden past het antigeluid bijna precies. Bij hoge of plotselinge geluiden komt het te laat.'})],res:'Antigeluid en lage tonen'}),
   ()=>{const laat=Math.random()<.5;
     return {key:'antirest'+laat,ask:laat?'Het antigeluid komt een halve trilling te laat.':'Het antigeluid is maar half zo sterk als het lawaai. Het komt precies op tijd.',big:'Wat hoor je?',view:['anti',{f:300,ms:laat?1000/600:0,k:laat?1:.5,geheim:true},'Antigeluid','Tel golf 1 en golf 2 in gedachten op.'],
-      steps:[mc('Kies het goede antwoord',laat?'een harder geluid dan eerst':'een zachter geluid dan eerst',[laat?'een zachter geluid dan eerst':'een harder geluid dan eerst','helemaal niets','een hogere toon'],{hint:laat?'Kijk of de toppen boven elkaar staan of een top boven een dal.':'Het dal van golf 2 is minder diep dan de top van golf 1 hoog is.',why:laat?'De toppen vallen nu samen. De twee golven versterken elkaar.':'De golven werken elkaar tegen, maar er blijft een stukje over.',wm:{'een hogere toon':'De frequentie blijft gelijk, dus ook de toonhoogte.'},na:()=>{VIEW.p.geheim=false;}})],res:laat?'Antigeluid te laat':'Antigeluid te zwak'};},
+      steps:[mc('Kies het goede antwoord',laat?'een harder geluid dan eerst':'een zachter geluid dan eerst',[laat?'een zachter geluid dan eerst':'een harder geluid dan eerst','helemaal niets','een hogere toon'],{hint:laat?'Kijk of de toppen boven elkaar staan of een top boven een dal.':'Het dal van golf 2 is minder diep dan de top van golf 1 hoog is.',why:laat?'De toppen vallen nu samen. De twee golven versterken elkaar.':'De golven werken elkaar tegen, maar er blijft een stukje over.',wm:{'een zachter geluid dan eerst':'Kijk naar de toppen van de twee golven. Vallen ze samen, dan versterken ze elkaar.','een harder geluid dan eerst':'Een top en een dal werken elkaar tegen. Dan wordt het niet harder.','een hogere toon':'De frequentie blijft gelijk, dus ook de toonhoogte.'},na:()=>{VIEW.p.geheim=false;}})],res:laat?'Antigeluid te laat':'Antigeluid te zwak'};},
   ()=>({key:'dolfijn',ask:'Lawaai op zee',big:'Waarom is lawaai van motorboten een probleem voor dolfijnen?',view:['deeltjes',{stof:'water',f:300,amp:.7},'Geluid in water',''],
     steps:[mc('Kies het goede antwoord','Dolfijnen communiceren met geluid. Het lawaai overstemt dat.',['Het lawaai maakt het water warmer.','Dolfijnen horen onder water niets.','Onder water gaat geluid langzamer.'],{hint:'Geluid gaat onder water ver en snel.',why:'Dolfijnen en walvissen mijden lawaaiige kusten. Daardoor vinden ze minder voedsel.',wm:{'Onder water gaat geluid langzamer.':'Onder water gaat geluid juist sneller dan in lucht.'}})],res:'Lawaai en dolfijnen'})
 ];
@@ -977,11 +1083,12 @@ function renderVraag(){
   if(Q.klaar){$('#verder').onclick=()=>{R.i++;if(R.i>=ROUND_LEN){R.klaar=true;Q=null;bewaarRonde();render();}else nieuweVraag();};}
   $('#score').textContent=`${R.goed} van ${R.i+(Q.klaar?1:0)} foutloos`;
 }
+const foutUitleg=(s,optie)=>s.wm?.[optie]||FOUTUITLEG[optie]||'Lees de vraag nog eens en kies opnieuw.';
 function kiesOptie(si,k){
   const s=Q.steps[si];if(si!==Q.stap)return;
   if(k===s.a){s.fbk='good';s.fbt=`<b>Goed!</b> ${s.why||''}`;volgende();return;}
   Q.fout=true;s.fouten.push(k);s.fbk='bad';
-  s.fbt=`<b>Niet goed.</b> ${(s.wm&&s.wm[s.opts[k]])||'Lees de vraag nog eens en kies opnieuw.'}`;
+  s.fbt=`<b>Niet goed.</b> ${foutUitleg(s,s.opts[k])}`;
   renderVraag();
   const nb=$(`#left .choice[data-s="${si}"]:not(:disabled)`);if(nb)nb.focus();
 }

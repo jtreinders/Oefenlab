@@ -121,3 +121,13 @@ test('transformator: het onderschrift verklapt de hoogste spanning niet vóór h
   const src=readFileSync(new URL('../../site/natuurkunde/magnetismelab/index.html',import.meta.url),'utf8');
   assert.match(src,/if\(!M\.verbergUs\)s\+=tekst\(300,392,/,'de zin over meer/minder windingen staat alleen in beeld als Us niet verborgen is');
 });
+
+test('rekenvragen over de transformator herkennen de omgekeerde verhouding (#1574)', () => {
+  let gezien = 0;
+  for (let i = 0; i < 400; i++) for (const stap of K.maakVraag(6).stappen.filter(s => s.fouten)) {
+    gezien++;
+    assert.equal(K.rekenfout(stap, stap.antwoord), '', stap.titel);
+    for (const [fout, uitleg] of stap.fouten) if (!K.getalGoed(stap, fout)) assert.equal(K.rekenfout(stap, fout).length > 0, true, uitleg);
+  }
+  assert.ok(gezien > 100);
+});
