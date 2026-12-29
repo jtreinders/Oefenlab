@@ -15298,6 +15298,26 @@
     ]
   },
   {
+    "id": "wiskunde-voorkennis-vervolg",
+    "publicatiedatum": null,
+    "titel": "Wiskunde: van elk lab naar de stof ervoor en erna",
+    "omschrijving": "Snap je een stap niet? Dan staat er bij welk lab je eerst kunt herhalen. Aan het eind van de uitleg zie je welke stof er echt op volgt.",
+    "vak": "wiskunde",
+    "lab": null,
+    "onderdeel": "Wiskundelabs",
+    "url": null,
+    "type": "verbeterd",
+    "prs": [
+      2817
+    ],
+    "status": "concept",
+    "publicatiebewijs": null,
+    "bewijsbestanden": [
+      "wiskunde/rijen.html",
+      "wiskunde/construeren/uitleghulp.js"
+    ]
+  },
+  {
     "id": "natuurkunde-voorkennis-vervolg",
     "publicatiedatum": null,
     "titel": "Natuurkunde: van elk lab naar de stof ervoor en erna",
@@ -17128,6 +17148,27 @@
     "type": "verbeterd",
     "prs": [
       2818
+    ],
+    "status": "concept",
+    "publicatiebewijs": null
+  },
+  {
+    "id": "zandstrooier-fietsdynamo-foto",
+    "titel": "Foto's van een zandstrooier, boegschroef en fietsdynamo",
+    "omschrijving": "Bij de remweg van een trein zie je nu een echte zandstrooier. Bij het manoeuvreren van een schip zie je een boegschroef en bij de fietslamp een koplamp met dynamo.",
+    "bewijsbestanden": [
+      "techniek/spoorwegtechnieklab/fotos.js",
+      "techniek/instap-elektriciteit/fotos.js",
+      "techniek/scheepvaarttechnieklab/fotos.js"
+    ],
+    "publicatiedatum": null,
+    "vak": "techniek",
+    "lab": "techniek/spoorwegtechnieklab/",
+    "onderdeel": null,
+    "url": null,
+    "type": "verbeterd",
+    "prs": [
+      2820
     ],
     "status": "concept",
     "publicatiebewijs": null

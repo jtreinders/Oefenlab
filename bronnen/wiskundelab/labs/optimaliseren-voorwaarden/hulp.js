@@ -288,7 +288,7 @@ const HULP={
     snap:`<p>Een grens is iets anders dan een minimum. “Iedereen in de klas is langer dan 1 meter” is waar. Toch is niemand precies 1 meter lang.</p><p>Vraag daarom altijd: <b>welke x</b> haalt de grens? Vind je er geen, dan ligt het minimum hoger.</p>`,
     voorkennis:[{stap:'ov-som',tekst:'Stap: Vast product, kleinste som',waarom:'Daar staat wanneer de som precies gelijk is aan de grens.'}]},
   'ov-f-d3':{geen:'fout en goed staan naast elkaar; de hulp staat bij De discriminant D = −4p³ − 27q²'},
-  vervolg:[
-    {naar:'imaginaire-getallen.html',tekst:'Imaginaire getallen',waarom:'Daar vind je de oplossingen die je in de grafiek niet ziet.'},
-    {naar:'logica-bewijzen.html',tekst:'Logica, verzamelingen en bewijzen',waarom:'Daar leer je hoe je een ongelijkheid voor alle getallen bewijst.'}]
+  vervolg: [
+    { naar: 'differentieren.html', tekst: 'Differentiëren', waarom: 'Daar vind je een hoogste of laagste punt met de afgeleide.' }
+  ]
 };

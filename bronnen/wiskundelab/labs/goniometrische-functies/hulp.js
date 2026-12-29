@@ -207,7 +207,8 @@ const HULP={
   'fout-tweede':{geen:'fout en goed staan naast elkaar; waarom er twee oplossingen zijn, staat bij sin x = ½ en cos x = −½'},
   'fout-haakjes':{
     snap:`<p>Test het beginpunt door in te vullen. Bij het begin moet er tussen de haakjes <b>0</b> uitkomen. Vul x = π/3 in: 2 · π/3 − π/3 = π/3. Dat is geen 0. Vul x = π/6 in: 2 · π/6 − π/3 = 0. Dat is het begin.</p>`},
-  vervolg:[
-    {naar:'verbandenlab.html',tekst:'Periodieke functies en machten',waarom:'Daar oefen je het aflezen van periode en amplitude nog een keer.'},
-    {naar:'poolvorm-euler.html',tekst:'Poolvorm en Euler',waarom:'Daar gebruik je sinus en cosinus om met complexe getallen te draaien.'}]
+  vervolg: [
+    { naar: '../natuurkunde/trillingen/index.html', tekst: 'Trillingen', waarom: 'Daar beschrijf je een trilling met een sinus.' },
+    { naar: 'differentieren.html', tekst: 'Differentiëren', waarom: 'Daar bereken je hoe steil een grafiek is.' }
+  ]
 };

@@ -214,7 +214,7 @@ const HULP={
     snap:`<p>Hoe weet je zeker dat de som naar één getal gaat? Neem stroken die zeker te laag zijn en stroken die zeker te hoog zijn. De echte oppervlakte zit <b>ertussen</b>.</p><div data-uh-anim="in-klem"></div><p>Met steeds meer stroken blijft er maar één getal over dat ertussen past.</p>`},
   'teken':{
     snap:`<p>Het teken ziet er moeilijk uit, maar het zegt alleen: <b>tel op</b>. Het is een uitgerekte letter S.</p><div data-uh-anim="in-teken"></div><p>De dx achteraan vertelt welke kant je op loopt. Vergeet hem niet: zonder breedte heeft een strook geen oppervlakte.</p>`},
-  'terug':{
+  'terug':{ voorkennis: [{ naar: 'differentieren.html', tekst: 'Differentiëren', waarom: 'Primitiveren is differentiëren andersom. Daar oefen je de rekenregels.' }],
     snap:`<p>Differentiëren kun je al. Bij primitiveren krijg je het antwoord en zoek je de vraag. Het is een film die je <b>terugspoelt</b>.</p><div data-uh-anim="in-film"></div><p>Handig: je kunt jezelf altijd nakijken. Differentieer je antwoord. Komt f eruit, dan is het goed.</p>`},
   'macht':{
     snap:`<p>Waarom moet je delen? Omdat er bij het differentiëren een getal <b>voor</b> komt te staan. Dat getal moet je vooraf al weghalen.</p><div data-uh-anim="in-macht"></div><p>Staat er al een getal voor de macht, dan laat je dat staan. Je vermenigvuldigt het met de breuk.</p>`,
@@ -258,7 +258,9 @@ const HULP={
   'fout-teken':{geen:'fout en goed staan naast elkaar; de kuil en de hoop bij Onder de x-as laten het verschil zien'},
   'fout-kwadraat':{
     snap:`<p>Bij een vaas telt een dikke schijf veel <b>zwaarder</b> dan een dunne. Neem je eerst alles samen en kwadrateer je daarna, dan raak je dat kwijt.</p><div data-uh-anim="in-cirkels"></div><p>Volgorde: kwadrateer f(x), primitiveer dat, vul de grenzen in en doe pas dan keer π.</p>`},
-  vervolg:[
-    {naar:'../natuurkunde/raaklijn-en-oppervlakte/index.html',tekst:'Raaklijn en oppervlakte',waarom:'Daar gebruik je de oppervlakte onder een grafiek om een afstand te vinden.'},
-    {naar:'../natuurkunde/arbeid-en-energie/index.html',tekst:'Arbeid en energie',waarom:'De arbeid is de oppervlakte onder een grafiek van kracht tegen afstand.'}]
+  vervolg: [
+    { naar: 'differentiaalvergelijkingen.html', tekst: 'Differentiaalvergelijkingen', waarom: 'Daar zoek je een functie bij een gegeven verband met haar afgeleide.' },
+    { naar: '../natuurkunde/raaklijn-en-oppervlakte/index.html', tekst: 'Raaklijn en oppervlakte', waarom: 'Daar is de oppervlakte onder een (v,t)-diagram de afstand.' },
+    { naar: '../natuurkunde/arbeid-en-energie/index.html', tekst: 'Arbeid en energie', waarom: 'Daar is de oppervlakte onder een kracht-uitrekkinggrafiek de arbeid.' }
+  ]
 };

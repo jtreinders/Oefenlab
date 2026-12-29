@@ -206,7 +206,7 @@
 <p>Kijk maar naar een ophaalbrug met twee kleppen.</p>${anim('vf-brug')}`
     },
     'vf-hzh-start': { geen: 'alleen de start' }, 'vf-hzh-zijde': { geen: EEN }, 'vf-hzh-koers-a': { geen: BEELD },
-    'vf-hzh-lijn-a': {
+    'vf-hzh-lijn-a': { voorkennis: [{ naar: '../geodriehoek.html', tekst: 'Geodriehoek', waarom: 'Daar oefen je welke schaal je moet aflezen.' }],
       snap: `<p>Waarom reken je hier 360 min de hoek? De schaal loopt maar <b>één kant</b> op, net als de wijzer van een klok.</p>
 <p>Moet je been de andere kant op? Dan draai je bijna een heel rondje. Alleen het laatste stukje, jouw hoek, sla je over.</p>${anim('vf-klok')}`
     },

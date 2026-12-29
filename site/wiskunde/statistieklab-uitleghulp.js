@@ -199,6 +199,7 @@
     'fout-sorteren': { geen: 'fout en goed staan naast elkaar' }, 'fout-even': { geen: 'fout en goed staan naast elkaar' }, 'fout-spreiding': { geen: 'fout en goed staan naast elkaar' },
     vervolg: [
       { naar: 'kanslab/index.html', tekst: 'Kans', waarom: 'Daar voorspel je uitkomsten in plaats van ze achteraf te tellen.' },
-      { naar: 'procentenlab/index.html', tekst: 'Procenten', waarom: 'Daar reken je verder met percentages uit tabellen en diagrammen.' }]
+      { naar: 'steekproef-en-toetsen.html', tekst: 'Steekproef en toetsen', waarom: 'Voor havo en vwo: daar zeg je met een steekproef iets over een grote groep.' }
+    ]
   };
 })();

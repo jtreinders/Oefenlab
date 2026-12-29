@@ -170,7 +170,8 @@ const HULP={
   'fout-kant':{geen:'fout en goed staan naast elkaar; de twee bogen staan in de animatie bij De koordenvierhoek'},
   'fout-meten':{geen:'fout en goed staan naast elkaar; het bewijs met de drie stralen oefen je bij Een bewijs opbouwen'},
   'fout-cirkel':{geen:'fout en goed staan naast elkaar met dezelfde stelling'},
-  vervolg:[
-    {naar:'vectoren.html',tekst:'Vectoren en coördinaten',waarom:'Daar bereken je cirkels en raaklijnen met een vergelijking.'},
-    {naar:'gelijkvormigheidslab.html',tekst:'Gelijkvormigheid',waarom:'Ook gelijkvormige driehoeken gebruik je vaak in een bewijs.'}]
+  vervolg: [
+    { naar: 'vectoren.html', tekst: 'Vectoren en coördinaten', waarom: 'Daar reken je met cirkels en lijnen in een assenstelsel.' },
+    { naar: 'kegelsneden.html', tekst: 'Kegelsneden', waarom: 'Daar zie je welke figuren je krijgt als je een kegel doorsnijdt.' }
+  ]
 };
