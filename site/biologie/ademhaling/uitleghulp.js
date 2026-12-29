@@ -26,7 +26,7 @@ window.HULP_ADEMHALING = {
   'longblaasjes': {
     meer: '<p>Vouw je alle longblaasjes open en leg je ze naast elkaar, dan krijg je een vloer van ongeveer <b>70 vierkante meter</b>. Dat is groter dan de meeste klaslokalen.</p><p>Dat past in je borst doordat het zo veel kleine blaasjes zijn. Eén grote ballon zou veel minder oppervlak hebben.</p>'
   },
-  'wisseling-longen': {
+  'wisseling-longen': { voorkennis: [{ naar: '../bloedsomloop/bloedsomlooplab.html', tekst: 'Hart en bloedsomloop', waarom: 'Daar zie je hoe het bloed steeds weer langs je longen stroomt.' }],
     snap: '<p>Hoe weet zuurstof welke kant het op moet? Dat weet het niet. Deeltjes bewegen zomaar rond. Toch gaan er meer van <b>veel naar weinig</b>.</p><div data-uh-anim="adem-lokalen"></div><p>In je longen wordt het nooit gelijk. Er stroomt steeds nieuw bloed langs en je ademt steeds nieuwe lucht in.</p>'
   },
   'wisseling-cellen': { geen: 'dezelfde regel als in de stap ervoor' },
@@ -62,7 +62,6 @@ window.HULP_ADEMHALING = {
   'kikkers': { geen: 'noemt per leeftijd hoe het dier ademt' },
   'regenwormen': { geen: 'één duidelijke regel' },
   vervolg: [
-    { naar: '../bloedsomloop/bloedsomlooplab.html', tekst: 'Hart en bloedsomloop', waarom: 'Volg de zuurstof verder door je lichaam.' },
     { naar: 'temperatuurregeling.html', tekst: 'Temperatuurregeling', waarom: 'Ontdek hoe je lichaam op temperatuur blijft.' },
     { naar: '../fotosynthese/fotosyntheselab.html', tekst: 'Fotosynthese', waarom: 'Bekijk hoe planten de zuurstof maken die jij inademt.' }
   ]

@@ -546,8 +546,10 @@ const inRekenlab = new Set(REKENLABS.flatMap(id => labPerId.get(id).vaardigheden
 let fouten = 0; const fout = t => { fouten++; console.log('FOUT  ' + t); };
 const regels = [];
 for (const id of Object.keys(REKENHULP)) if (!inRekenlab.has(id)) fout(`Rekenen: hulp voor ${id}, maar het lab staat niet in REKENLABS`);
-const OP_ORDE = new Set(['natuurkunde', 'wiskunde', 'scheikunde']);
+const OP_ORDE = new Set(['natuurkunde', 'wiskunde', 'scheikunde', 'biologie']);
 const BEGINLAB = { 'Starten met NaSk': 'het eerste lab van het vak' };
+/* Labs die bewust geen vervolg tonen, met de reden. */
+const ZONDER_VERVOLG = { 'Voortplanting': 'de laatste stap is Waar kun je terecht; een rijtje labs leidt daar af' };
 for (const lab of LABS) {
   const stappen = await lab.stappen(), H = await lab.hulp(), map = dirname(resolve(SITE, lab.pagina));
   if (!stappen.length) fout(`${lab.naam}: geen uitlegstappen gevonden`);
@@ -578,7 +580,7 @@ for (const lab of LABS) {
     const pad = v => resolve(map, v.naar.split(/[?#]/)[0]).replace(/\/index\.html$/, ''), na = (H.vervolg || []).filter(v => v.naar).map(pad);
     const voor = stappen.flatMap(id => H[id]?.voorkennis || []).filter(v => v.naar).map(pad);
     if (!voor.length && !BEGINLAB[lab.naam]) fout(`${lab.naam}: geen voorkennis uit een ander lab`);
-    if (!na.length) fout(`${lab.naam}: geen vervolg naar een ander lab`);
+    if (!na.length && !ZONDER_VERVOLG[lab.naam]) fout(`${lab.naam}: geen vervolg naar een ander lab`);
     for (const p of na) if (voor.includes(p)) fout(`${lab.naam}: ${p.slice(SITE.length + 1)} is voorkennis én vervolg`);
   }
   lab.H = H; regels.push({ lab, stappen, n: stappen.length, snap, meer, zonder, ws: snap ? Math.round(ws / snap) : 0, wm: meer ? Math.round(wm / meer) : 0 });

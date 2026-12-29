@@ -384,8 +384,6 @@ export const HULP = {
   'o-aneurysma-foto': { geen: 'Foto bij de stap ervoor; daar staan de hulpteksten.' },
 
   vervolg: [
-    { naar: '../hart-en-bloeddruk/index.html', tekst: 'Hart en bloeddruk', waarom: 'Daar zie je waar de bloeddruk vandaan komt en hoe je lichaam die regelt.' },
-    { naar: '../nieren/index.html', tekst: 'Nieren', waarom: 'Daar werken dezelfde twee krachten in een haarvat dat is gebouwd om te filteren.' },
-    { naar: '../afweer/index.html', tekst: 'Afweer', waarom: 'Daar ga je verder met wat er in een lymfeknoop gebeurt.' }
+    { naar: '../nieren/index.html', tekst: 'Nieren', waarom: 'Daar werken dezelfde twee krachten in een haarvat dat is gebouwd om te filteren.' }
   ]
 };
