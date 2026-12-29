@@ -17273,5 +17273,24 @@
     ],
     "status": "concept",
     "publicatiebewijs": null
+  },
+  {
+    "id": "analysetechnieken-chromatografie-toets",
+    "titel": "Oefentoets Analysetechnieken: vragen over chromatografie",
+    "omschrijving": "In de oefentoets Analysetechnieken staan nu zes vragen over chromatografie. Je oefent met de Rf-waarde, de retentietijd en het piekoppervlak.",
+    "bewijsbestanden": [
+      "toetslab/banken/analyse.vragen.js"
+    ],
+    "publicatiedatum": null,
+    "vak": "scheikunde",
+    "lab": null,
+    "onderdeel": "Analysetechnieken",
+    "url": "toetslab/toetslab.html?toets=analyse",
+    "type": "verbeterd",
+    "prs": [
+      2827
+    ],
+    "status": "concept",
+    "publicatiebewijs": null
   }
 ]
