@@ -234,6 +234,15 @@ export const oefenvragen = {
   ventielen: {vragen: ventielSjablonen},
   vacuum: {
     reken: [{
+      id: 'modelgrens', doel: 'Modelgrens met factor 2', eenheid: 'N', gegeven: ['Theoretische houdkracht'], digits: 1,
+      vraag: () => 'In deze proef rekent het model met de helft van de theoretische houdkracht. Bereken de modelgrens.',
+      formule: {juist: 'Fgrens = F ÷ 2', fout: [
+        ['Fgrens = F × 2', 'De grens is kleiner dan de houdkracht.'],
+        ['Fgrens = F − 2', 'De factor is een verhouding, geen aantal newton.']]},
+      geldig: g => g['Theoretische houdkracht'] > 0,
+      bereken: g => g['Theoretische houdkracht'] / 2,
+      invullen: g => fmt(g['Theoretische houdkracht'], 1) + ' N ÷ 2'
+    }, {
       id: 'houdkracht', doel: 'Theoretische houdkracht', eenheid: 'N', gegeven: ['Drukverschil', 'd'], digits: 0,
       vraag: () => 'De buitenlucht drukt het voorwerp tegen de zuignap. Bereken de theoretische houdkracht.',
       formule: {juist: 'F = Δp × A', fout: [

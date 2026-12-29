@@ -369,7 +369,7 @@ window.ONDERDELEN = [
     titel: "Auto: remmen, sturen en veren", soort: "Lab",
     schooltype: "vmbo", bouw: "beide", mbo: true,
     tekst: "Kijk in remmen, stuurhuis en wielophanging. Vergelijk remmen met en zonder ABS.",
-    zoektekst: "Onderzoek schijfrem, trommelrem, ABS, ESP, stuurbekrachtiging, vering, schokdempers en wielophanging. Geschikt voor vmbo en mbo.",
+    zoektekst: "gewichtsverplaatsing en grip. Onderzoek schijfrem, trommelrem, ABS, ESP, stuurbekrachtiging, vering, schokdempers en wielophanging. Geschikt voor vmbo en mbo.",
     plaatje: "img/autotechnieklab.jpg",
     bestand: "techniek/autotechnieklab/"
   },
@@ -432,7 +432,7 @@ window.ONDERDELEN = [
     titel: "Fiets", soort: "Lab",
     schooltype: "vmbo", bouw: "beide", mbo: true, hogeronderwijs: true,
     tekst: "Schakel, rem en fiets over een heuvel. Bekijk acht proeven van binnen.",
-    zoektekst: "Onderzoek derailleur, ketting, naafversnelling, vrijloop, fietsremmen, e-bike, fietsdynamica en rijweerstand. Voor vmbo, mbo en hbo.",
+    zoektekst: "trapfrequentie en verzet. Onderzoek derailleur, ketting, naafversnelling, vrijloop, fietsremmen, e-bike, fietsdynamica en rijweerstand. Voor vmbo, mbo en hbo.",
     plaatje: "img/fietstechnieklab.jpg",
     bestand: "techniek/fietstechnieklab/"
   },
@@ -441,7 +441,7 @@ window.ONDERDELEN = [
     titel: "Trein en spoor", soort: "Lab",
     schooltype: "vmbo", bouw: "beide", mbo: true, hogeronderwijs: true,
     tekst: "Kijk in een treinrem, laat een wissel bewegen en volg de stroom naar een tractiemotor.",
-    zoektekst: "Onderzoek elektrische en diesel-elektrische treintractie, spoorvoeding, pneumatische treinremmen, wiel-railcontact, draaistellen, wissels, blokbeveiliging, ATB en ERTMS. Voor vmbo, mbo en hbo.",
+    zoektekst: "remweg en adhesie. Onderzoek elektrische en diesel-elektrische treintractie, spoorvoeding, pneumatische treinremmen, wiel-railcontact, draaistellen, wissels, blokbeveiliging, ATB en ERTMS. Voor vmbo, mbo en hbo.",
     plaatje: "img/spoorwegtechnieklab.jpg",
     bestand: "techniek/spoorwegtechnieklab/"
   },
@@ -450,7 +450,7 @@ window.ONDERDELEN = [
     titel: "Schepen: drijven en varen", soort: "Lab",
     schooltype: "beide", bouw: "bovenbouw", mbo: true, hogeronderwijs: true,
     tekst: "Belaad en stuur een schip. Onderzoek ballast, scheepsschroeven en rompvormen.",
-    zoektekst: "Onderzoek drijfvermogen, stabiliteit, ballast, scheepsschroeven, cavitatie, roeren, scheepsaandrijving, rompweerstand en een civiele onderzeeër. Voor vmbo, havo/vwo, mbo en hbo.",
+    zoektekst: "roer in doorsnede. Onderzoek drijfvermogen, stabiliteit, ballast, scheepsschroeven, cavitatie, roeren, scheepsaandrijving, rompweerstand en een civiele onderzeeër. Voor vmbo, havo/vwo, mbo en hbo.",
     plaatje: "img/scheepvaarttechnieklab.jpg",
     bestand: "techniek/scheepvaarttechnieklab/"
   },
@@ -459,7 +459,7 @@ window.ONDERDELEN = [
     titel: "Vliegtuig en helikopter", soort: "Lab",
     schooltype: "beide", bouw: "bovenbouw", mbo: true, hogeronderwijs: true,
     tekst: "Onderzoek hoe vleugels lift maken en hoe vliegtuigen en helikopters bewegen.",
-    zoektekst: "Onderzoek lift, stuurvlakken, flaps, slats, spoilers, straalmotoren, propellers, helikopters, landingsgestel, antiskid en cabinedruk. Voor vmbo, havo/vwo, mbo en hbo.",
+    zoektekst: "krachten per vluchtfase. Onderzoek lift, stuurvlakken, flaps, slats, spoilers, straalmotoren, propellers, helikopters, landingsgestel, antiskid en cabinedruk. Voor vmbo, havo/vwo, mbo en hbo.",
     plaatje: "img/luchtvaarttechnieklab.jpg",
     bestand: "techniek/luchtvaarttechnieklab/"
   },
@@ -2869,7 +2869,7 @@ window.ONDERDELEN = [
     titel: "Verbrandingsmotoren",
     schooltype: "vmbo", mbo: true, bouw: "geen",
     soort: "Lab",
-    tekst: "Kijk in een tweetakt-, viertakt- en dieselmotor en volg de slagen en de kleppen.", zoektekst: "Kijk in een tweetakt-, viertakt- en dieselmotor. Volg de slagen, de kleppen en de nokkenas, en reken aan slagvolume en compressieverhouding. Volg ook vier cilinders, ontstekingsvolgorde, sportieve kleptiming en gasdrukkoppel.",
+    tekst: "Kijk in een tweetakt-, viertakt- en dieselmotor en volg de slagen en de kleppen.", zoektekst: "wankelmotor. Kijk in een tweetakt-, viertakt- en dieselmotor. Volg de slagen, de kleppen en de nokkenas, en reken aan slagvolume en compressieverhouding. Volg ook vier cilinders, ontstekingsvolgorde, sportieve kleptiming en gasdrukkoppel.",
     plaatje: "img/motorenlab.jpg",
     bestand: "techniek/motorenlab/"
   },
@@ -2887,7 +2887,7 @@ window.ONDERDELEN = [
     titel: "Stoom en warmte",
     schooltype: "beide", mbo: true, bouw: "geen",
     soort: "Lab",
-    tekst: "Kijk in een stoommachine, een Stirlingmotor en een centrale. Hoe wordt warmte arbeid?", zoektekst: "Kijk in een stoommachine, een Stirlingmotor en een centrale met stoomturbine. Ontdek hoe warmte arbeid wordt en reken met de energiebalans, het rendement en Carnot.",
+    tekst: "Kijk in een stoommachine, een Stirlingmotor en een centrale. Hoe wordt warmte arbeid?", zoektekst: "compoundmachine. Kijk in een stoommachine, een Stirlingmotor en een centrale met stoomturbine. Ontdek hoe warmte arbeid wordt en reken met de energiebalans, het rendement en Carnot.",
     plaatje: "img/stoomlab.jpg",
     bestand: "techniek/stoomlab/"
   },
@@ -2905,7 +2905,7 @@ window.ONDERDELEN = [
     titel: "Overbrengingen",
     schooltype: "beide", mbo: true, bouw: "geen",
     soort: "Lab",
-    tekst: "Laat tandwielen, een versnellingsbak en een differentieel draaien.", zoektekst: "Laat tandwielen, een versnellingsbak en een differentieel draaien. Reken met de overbrengingsverhouding, het toerental, het koppel en de snelheid van een auto.",
+    tekst: "Laat tandwielen, een versnellingsbak en een differentieel draaien.", zoektekst: "automaat, CVT en planeetwielstel. Laat tandwielen, een versnellingsbak en een differentieel draaien. Reken met de overbrengingsverhouding, het toerental, het koppel en de snelheid van een auto.",
     plaatje: "img/transmissielab.jpg",
     bestand: "techniek/transmissielab/"
   },
@@ -2924,7 +2924,7 @@ window.ONDERDELEN = [
     titel: "Warmtepomp en koelkast",
     schooltype: "vmbo", mbo: true, bouw: "geen",
     soort: "Lab",
-    tekst: "Volg het koudemiddel door een warmtepomp, een koelkast en een airco.", zoektekst: "Volg het koudemiddel door een warmtepomp, een koelkast en een airco. Ontdek hoe warmte van koud naar warm gaat en reken met de energiebalans en de COP.",
+    tekst: "Volg het koudemiddel door een warmtepomp, een koelkast en een airco.", zoektekst: "scrollcompressor en expansieventiel. Volg het koudemiddel door een warmtepomp, een koelkast en een airco. Ontdek hoe warmte van koud naar warm gaat en reken met de energiebalans en de COP.",
     plaatje: "img/warmtepomplab.jpg",
     bestand: "techniek/warmtepomplab/"
   },
@@ -2987,7 +2987,7 @@ window.ONDERDELEN = [
     titel: "Robotica",
     schooltype: "beide", mbo: true, hogeronderwijs: true, bouw: "geen",
     soort: "Lab",
-    tekst: "Bedien een robotarm. Vergelijk robottypen en programmeer virtuele trajecten.", zoektekst: "Robottechniek, robottypen, voorwaartse en inverse kinematica, grijpers, trajectplanning en botsingsdetectie. Voor vmbo, mbo, havo/vwo en hbo.",
+    tekst: "Bedien een robotarm. Vergelijk robottypen en programmeer virtuele trajecten.", zoektekst: "sensorfusie, embedded systems en inverse kinematica. Robottechniek, robottypen, voorwaartse en inverse kinematica, grijpers, trajectplanning en botsingsdetectie. Voor vmbo, mbo, havo/vwo en hbo.",
     plaatje: "img/roboticalab.jpg",
     bestand: "techniek/roboticalab/"
   },
@@ -3023,7 +3023,7 @@ window.ONDERDELEN = [
     titel: "Besturen met een PLC",
     schooltype: "vmbo", mbo: true, bouw: "geen",
     soort: "Lab",
-    tekst: "Bedien een transportband, een tank en een pers met een PLC en zoek storingen.", zoektekst: "Bedien een transportband, een tank met pomp en een pers met een PLC. Lees het contactplan, leer zelfhouding en timers, en zoek storingen met de LED's.",
+    tekst: "Bedien een transportband, een tank en een pers met een PLC en zoek storingen.", zoektekst: "PLC-sequenties en embedded systems. Bedien een transportband, een tank met pomp en een pers met een PLC. Lees het contactplan, leer zelfhouding en timers, en zoek storingen met de LED's.",
     plaatje: "img/plclab.jpg",
     bestand: "techniek/plclab/"
   },
@@ -3041,7 +3041,7 @@ window.ONDERDELEN = [
     titel: "Lassen",
     schooltype: "vmbo", mbo: true, bouw: "geen",
     soort: "Lab",
-    tekst: "Bekijk MIG/MAG-, TIG-, elektrode- en puntlassen. Leer veilig lassen.", zoektekst: "Bekijk MIG/MAG-lassen, TIG-lassen, elektrodelassen en puntlassen. Herken de methodes, reken met de warmte-inbreng en leer veilig lassen en lasfouten herkennen.",
+    tekst: "Bekijk MIG/MAG-, TIG-, elektrode- en puntlassen. Leer veilig lassen.", zoektekst: "lasnaadfouten en inspectie. Bekijk MIG/MAG-lassen, TIG-lassen, elektrodelassen en puntlassen. Herken de methodes, reken met de warmte-inbreng en leer veilig lassen en lasfouten herkennen.",
     plaatje: "img/laslab.jpg",
     bestand: "techniek/laslab/"
   },
@@ -3053,6 +3053,42 @@ window.ONDERDELEN = [
     zoektekst: "Gereedschap herkennen en kiezen: duimstok, rolmaat, schuifmaat, winkelhaak, kraspen, centerpons, lijmklem, bankschroef, fijnzaag, ijzerzaag, figuurzaag, vijl, rasp, schroevendraaier, klauwhamer, combinatietang en accuboormachine. Werkvolgorde van een klus. Machines in het technieklokaal: kolomboormachine, lintzaag, figuurzaagmachine, schuurmachine, bankslijpmachine, draaibank en soldeerstation. Veilig werken in de werkplaats met gebodsborden en noodstop.",
     plaatje: "img/gereedschap.jpg",
     bestand: "techniek/gereedschap/index.html"
+  },
+  {
+    vak: "techniek", onderwerp: "basis",
+    titel: "Technisch tekenen", soort: "Lab",
+    schooltype: "beide", bouw: "onderbouw", kwaliteitsstatus: "ontwikkeling",
+    tekst: "Teken aanzichten van blokjesmodellen en werk met maatlijnen, schaal en doorsneden.",
+    zoektekst: "Vooraanzicht, zijaanzicht, bovenaanzicht, isometrisch tekenen, ruimtelijk inzicht, maatlijn, schaal, doorsnede.",
+    plaatje: "img/technisch-tekenen.jpg",
+    bestand: "techniek/technisch-tekenen/index.html"
+  },
+  {
+    vak: "techniek", onderwerp: "basis",
+    titel: "Papieren brug", soort: "Lab",
+    schooltype: "beide", bouw: "onderbouw", kwaliteitsstatus: "ontwikkeling",
+    tekst: "Ontwerp een brug van één vel papier, test hem en maak hem beter.",
+    zoektekst: "Ontwerpcyclus, programma van eisen, profiel, druk en trek, prototype, testen, practicum, docentkaart, rubriek.",
+    plaatje: "img/papieren-brug.jpg",
+    bestand: "techniek/papieren-brug/index.html"
+  },
+  {
+    vak: "techniek", onderwerp: "basis",
+    titel: "Materialen kiezen en verbinden", soort: "Lab",
+    schooltype: "beide", bouw: "onderbouw", kwaliteitsstatus: "ontwikkeling",
+    tekst: "Test materialen, kies er een bij een product en verbind ze op de goede manier.",
+    zoektekst: "Hout, metaal, kunststof, glas, composiet, eigenschappen, schroeven, spijkeren, lijmen, klinken, solderen, lassen.",
+    plaatje: "img/materialen-verbinden.jpg",
+    bestand: "techniek/materialen-verbinden/index.html"
+  },
+  {
+    vak: "techniek", onderwerp: "basis",
+    titel: "Eerste stroomkringen", soort: "Lab",
+    schooltype: "beide", bouw: "onderbouw", kwaliteitsstatus: "ontwikkeling",
+    tekst: "Kijk in een zaklamp en een fietslamp, meet de spanning en zoek de storing.",
+    zoektekst: "Zaklamp, fietslamp, batterij, schakelaar, gesloten stroomkring, geleider, isolator, voltmeter, ampèremeter, storing zoeken.",
+    plaatje: "img/instap-elektriciteit.jpg",
+    bestand: "techniek/instap-elektriciteit/index.html"
   },
   {
     vak: "techniek", onderwerp: "basis",

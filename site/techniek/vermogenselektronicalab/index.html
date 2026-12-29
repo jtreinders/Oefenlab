@@ -21,7 +21,8 @@
         <button id="tab-uitleg" type="button" role="tab" data-tab="uitleg" aria-controls="werkblad" aria-selected="false" tabindex="-1">Uitleg</button>
         <button id="tab-oefen" type="button" role="tab" data-tab="oefen" aria-controls="werkblad" aria-selected="false" tabindex="-1">Oefenen</button>
       </nav>
-    </header>
+      <a class="leren-link" href="../../leren/index.html?lab=vermogenselektronicalab">Zo leer je dit</a>
+  </header>
     <div class="module-select card">
       <label for="module">Onderdeel</label>
       <select id="module" class="pick"></select>
@@ -60,6 +61,12 @@
           <div id="trap" class="buttons" role="group" aria-label="Deel van de frequentieregelaar" hidden>
             <button type="button" class="btn sec" id="front" aria-pressed="true">Brug en tussenkring</button>
             <button type="button" class="btn sec" id="output" aria-pressed="false">Inverter en motor</button>
+            <button type="button" class="btn sec" id="filter" aria-pressed="false">Uitgangsfilter</button>
+          </div>
+          <div id="aanloop-onderdeel" class="buttons" role="group" aria-label="Doorsnede ster-driehoekaanloop" hidden>
+            <button type="button" class="btn sec" id="stuurrelais" aria-pressed="false">Stuurrelais</button>
+            <button type="button" class="btn sec" id="contactors" aria-pressed="true">Contactors</button>
+            <button type="button" class="btn sec" id="aanloopmotor" aria-pressed="false">Draaistroommotor</button>
           </div>
           <div id="converter-onderdeel" class="buttons" role="group" aria-label="Doorsnede converter" hidden>
             <button type="button" class="btn sec" id="spoel" aria-pressed="true">Spoel</button>
@@ -106,6 +113,9 @@
       <ul>
         <li><a href="https://www.allaboutcircuits.com/textbook/semiconductors/chpt-3/rectifier-circuits/">All About Circuits — gelijkrichting en diodebruggen</a></li>
         <li><a href="https://ocw.mit.edu/courses/6-622-power-electronics-spring-2023/">MIT OpenCourseWare 6.622 — schakelaars, converters en invertermodulatie</a></li>
+        <li><a href="https://ocw.mit.edu/courses/6-685-electric-machines-fall-2013/">MIT OpenCourseWare 6.685 — asynchrone machines en vermogensoverdracht over de luchtspleet</a></li>
+        <li><a href="https://www.ti.com/lit/ml/slua618a/slua618a.pdf">Texas Instruments SLUA618A — gatelading en Millerplateau</a></li>
+        <li><a href="https://www.electrical-installation.org/enwiki/Induction_motors#Motor_starting_current">Electrical Installation Guide — aanloopstroom van draaistroommotoren</a></li>
         <li><a href="../elektromotorlab/">Elektromotorlab — motorkoppel, tegen-EMK en draaiveld</a></li>
         <li><a href="../../natuurkunde/schakelingenlab/schakelingenlab.html">Schakelingenlab — symbolen en onderdelen</a></li>
       </ul>
@@ -115,7 +125,7 @@
   <!-- over-dit-onderdeel: handmatig -->
   <details class="over-onderdeel">
     <summary>Over dit onderdeel</summary>
-    <p>Wissel tussen zeven virtuele schakelingen. Lees spanning, stroom en schakelstanden af. Voor vmbo, mbo en hbo.</p>
+    <p>Wissel tussen virtuele schakelingen en aandrijvingen. Lees spanning, stroom en schakelstanden af. Voor vmbo, mbo en hbo.</p>
     <p>Techniek · Mechatronica</p>
   </details>
   <!-- /over-dit-onderdeel -->

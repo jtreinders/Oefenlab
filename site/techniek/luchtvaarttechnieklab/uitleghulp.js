@@ -117,6 +117,17 @@ export const HULP = {
       <div data-uh-anim="lucht-badkuip"></div>`,
     voorkennis: [{ naar: '../regeltechnieklab/index.html', tekst: 'Regeltechniek', waarom: 'Daar leer je hoe een regelaar meet, vergelijkt en bijstuurt.' }]
   },
+  'fase-start': { geen: 'De stap beschrijft wat je ziet. De pijl bij de wielen laat zien wat ze nog dragen.' },
+  'fase-klim': {
+    snap: `<p>Hoe kan een vliegtuig klimmen zonder extra lift? Denk aan een <strong>kar</strong> die je een helling op duwt.</p>
+      <div data-uh-anim="lucht-kar"></div>`
+  },
+  'fase-kruis': {
+    snap: `<p>Als de krachten in evenwicht zijn, waarom valt het vliegtuig dan niet stil? Kijk naar een <strong>steen</strong> op glad ijs.</p>
+      <div data-uh-anim="lucht-ijssteen"></div>`
+  },
+  'fase-nadering': { geen: 'Hoe flaps lift geven, staat uitgelegd bij Flaps, slats en spoilers.' },
+  'fase-uitrol': { geen: 'De stap legt het verband uit. Een oefenvraag gaat hierover.' },
   vervolg: [
     { naar: '../scheepvaarttechnieklab/index.html', tekst: 'Schepen: drijven en varen', waarom: 'Daar werkt een schroef in water in plaats van in lucht.' },
     { naar: '../turbinelab/index.html', tekst: 'Turbines en centrales', waarom: 'Daar draait een turbine om stroom te maken.' }

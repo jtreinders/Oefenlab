@@ -1,7 +1,7 @@
 /* Animaties bij de hulpknoppen van Auto: remmen, sturen en veren (issue #2276, ronde 16). Geen DOM.
    Getest in bronnen/tests/uitleghulp-techniek-voertuigen-energie.test.mjs. */
-import { INKT, VAK, ZACHT, TWEE, DONKER, klem, f1, tekst, lijn, vlak, rond, pijl, popje, maak, registreer } from '../mechanismenlab/animatiebasis.js';
-import { op, schijn, pad, draai, zet, wiel, veer, grafiek, assen, hand, HEET, HOUT, GOED, FOUT } from '../mechanismenlab/animatiedelen.js';
+import { INKT, VAK, ZACHT, TWEE, DONKER, klem, f1, tekst, lijn, vlak, rond, pijl, popje, mens, maak, registreer } from '../mechanismenlab/animatiebasis.js';
+import { op, schijn, pad, draai, zet, wiel, veer, grafiek, assen, hand, auto, HEET, HOUT, GOED, FOUT, KOUD } from '../mechanismenlab/animatiedelen.js';
 
 /** Auto van boven, neus naar rechts, midden op (0, 0). `rem` is het wiel dat remt (0 tot 3: links voor, rechts voor, links achter, rechts achter). */
 export const bovenaf = (rem = -1, stuur = 0) => [[30, -20], [30, 20], [-30, -20], [-30, 20]].map(([x, y], i) => draai(i < 2 ? stuur : 0, x, y, vlak(x - 9, y - 4, 18, 8, i === rem ? FOUT : INKT, 2, INKT, 1))).join('') + vlak(-46, -18, 92, 36, VAK, 12) + vlak(4, -13, 16, 26, '#fff', 4, INKT, 1.5) + vlak(-34, -12, 12, 24, '#fff', 3, INKT, 1.5);
@@ -206,4 +206,48 @@ export const bocht = maak({
   }
 });
 
-registreer({ 'auto-lijmtang': lijmtang, 'auto-deur': deur, 'auto-bezem': bezem, 'auto-slip': slip, 'auto-knijpen': knijpen, 'auto-grind': grind, 'auto-gieren': gieren, 'auto-kano': kano, 'auto-portie': portie, 'auto-kast': kast, 'auto-torsie': torsie, 'auto-dempen': dempen, 'auto-schommel': schommel, 'auto-bogen': bogen, 'auto-bocht': bocht });
+export const bus = maak({
+  duur: 17000, hoogte: 206, naam: 'Iemand staat in een bus. De bus remt en de persoon helt naar voren. Met gebogen knieën gaat het beter.',
+  teksten: ['De bus rijdt met vaste snelheid. Je staat gewoon rechtop.', 'De bus remt. Je voeten remmen mee, maar je bovenlijf gaat door. Je helt naar voren.', 'Je tenen dragen nu bijna alles en je hakken bijna niets.', 'Een auto doet hetzelfde. De voorwielen zijn de tenen, de achterwielen de hakken.'],
+  teken(p, k) {
+    const a = k(3), h = 17 * k(1) + 1.5 * Math.sin(p * 12) * (k(1) - k(2)), x = 180;
+    let s = schijn(1 - a, vlak(40, 20, 280, 150, '#fff', 14, INKT, 3) + [58, 130, 250].map(q => vlak(q, 36, 52, 46, '#dbe9f0', 5, INKT, 1.5)).join('') + lijn(40, 160, 320, 160, INKT, 5) + rond(90, 178, 15, INKT) + rond(270, 178, 15, INKT) + draai(h, x + 7, 158, mens(x, 158)));
+    if (k(1) > .1 && a < .9) s += schijn(1 - a, pijl(312, 194, -56, 0, HEET, 6) + tekst(238, 199, 'remmen', { a: 'end', b: 1, k: DONKER }));
+    if (k(2) > .1 && a < .9) s += schijn(k(2) * (1 - a), pijl(x + 24, 158, 0, -50, GOED, 7) + pijl(x - 24, 158, 0, -13, GOED, 5) + tekst(x + 36, 128, 'tenen', { a: 'start', b: 1, k: GOED }) + tekst(x - 34, 150, 'hakken', { a: 'end', b: 1, k: GOED }));
+    return s + schijn(a, lijn(30, 160, 330, 160, INKT, 4) + zet(180, 160, draai(4, 0, 0, auto(0, 0, 0)), 1.6) + pijl(278, 160, 0, -88, GOED, 7) + pijl(82, 160, 0, -34, GOED, 7) + tekst(278, 58, 'voor: veel', { b: 1, k: GOED }) + tekst(62, 112, 'achter: weinig', { b: 1, k: GOED }));
+  }
+});
+
+export const grens = maak({
+  duur: 17000, hoogte: 200, naam: 'Iemand op ijs duwt tegen een doos. Zacht duwen lukt. Bij hard duwen glijden de voeten weg.',
+  teksten: ['Je staat op glad ijs en wilt een doos wegduwen.', 'Je duwt zacht. Je schoenen houden het nog net. De doos schuift.', 'Je duwt harder. Nu glijden je voeten weg. De doos krijgt geen extra duw.', 'Bij de band is het net zo. De weg geeft nooit meer kracht dan de grip toelaat.'],
+  teken(p, k) {
+    const d = 26 * k(1) + 8 * k(2), v = 46 * k(2), b = k(3); let s = schijn(1 - b, vlak(10, 160, 340, 26, '#cfe8f3', 0, KOUD, 2) + vlak(206 + d, 96, 66, 64, HOUT, 3) + draai(12 + 26 * k(2), 176 + d - v * .3, 90, mens(168 + d - v * .3, 158, lijn(170 + d - v * .3, 98, 204 + d - v * .1, 108, INKT, 7))));
+    if (k(1) > .2 && b < .9) s += schijn(1 - b, pijl(280 + d, 128, 34, 0, GOED, 6)); if (k(2) > .3 && b < .9) s += schijn(1 - b, pijl(136, 176, -56, 0, FOUT, 6) + tekst(90, 150, 'glijdt weg', { b: 1, k: FOUT }));
+    return s + schijn(b, lijn(24, 166, 336, 166, INKT, 4) + wiel(110, 116, 48, 40) + pijl(150, 176, -80, 0, GOED, 7) + tekst(110, 196, 'kracht van de weg', { b: 1, k: GOED }) + vlak(206, 60, 120, 24, '#fff', 4) + vlak(206, 60, 120, 24, HEET, 4) + lijn(326, 48, 326, 96, FOUT, 5) + tekst(266, 116, 'grip: tot hier', { b: 1, k: FOUT }));
+  }
+});
+
+/** Remweg in tegels: n keer zo snel geeft n × n tegels. */
+export const tegels = n => n * n;
+export const remtegels = maak({
+  duur: 17000, hoogte: 206, naam: 'De remweg in tegels: één tegel bij 1 keer de snelheid, vier bij 2 keer en negen bij 3 keer.',
+  teksten: ['Een auto rijdt langzaam. Zijn remweg is één tegel lang.', 'Twee keer zo snel. Het remmen duurt dan twee keer zo lang, en je rijdt gemiddeld ook twee keer zo hard. Dat zijn vier tegels.', 'Drie keer zo snel. Drie keer zo lang en drie keer zo hard: negen tegels.', 'De reactieafstand groeit minder hard. Die is alleen drie keer zo lang bij drie keer zo snel.'],
+  teken(p, k) {
+    const rij = (y, n, u, naam) => schijn(u, tekst(16, y + 19, naam, { a: 'start', b: 1 }) + Array.from({ length: tegels(n) }, (_, i) => i / tegels(n) < u ? vlak(66 + i * 30, y, 28, 26, HEET, 3) : '').join('') + tekst(66 + tegels(n) * 30 + 8 - (n === 3 ? 30 : 0), y + (n === 3 ? 45 : 19), String(tegels(n)), { a: n === 3 ? 'middle' : 'start', b: 1, s: 17 }));
+    return rij(14, 1, 1, '1 ×') + rij(56, 2, k(1), '2 ×') + rij(98, 3, k(2), '3 ×') + schijn(k(3), tekst(16, 188, 'Reactie:', { a: 'start', b: 1 }) + [0, 1, 2].map(i => vlak(84 + i * 30, 170, 28, 26, KOUD, 3)).join('') + tekst(184, 188, '3 bij 3 × zo snel', { a: 'start', b: 1 }));
+  }
+});
+
+export const dozen = maak({
+  duur: 16000, hoogte: 206, naam: 'Een hoge smalle doos en een lage brede doos. Er wordt even hard aan getrokken. De hoge doos kantelt.',
+  teksten: ['Twee dozen zijn even zwaar. De ene is hoog en smal, de andere laag en breed. De stip is het zwaartepunt.', 'Je trekt aan allebei even hard opzij.', 'De hoge doos kantelt over zijn rand. De lage doos blijft staan.', 'Ook een auto met een hoog zwaartepunt en een smal spoor kantelt eerder.'],
+  teken(p, k) {
+    const h = 24 * k(2); let s = lijn(16, 168, 344, 168, INKT, 4) + draai(h, 122, 168, vlak(70, 48, 52, 120, HOUT, 3) + rond(96, 108, 6, FOUT)) + vlak(226, 112, 110, 56, HOUT, 3) + rond(281, 140, 6, FOUT);
+    if (k(1) > .1) s += schijn(k(1), pijl(100 + 46 * k(2), 108, 62, 0, HEET, 6) + pijl(288, 140, 62, 0, HEET, 6));
+    s += tekst(96, 192, 'hoog en smal', { b: 1 }) + tekst(281, 192, 'laag en breed', { b: 1 });
+    return s + schijn(k(3), tekst(120, 28, 'kantelt', { b: 1, k: FOUT, s: 17 }) + tekst(281, 96, 'blijft staan', { b: 1, k: GOED, s: 17 }));
+  }
+});
+
+registreer({ 'auto-bus': bus, 'auto-grens': grens, 'auto-tegels': remtegels, 'auto-dozen': dozen, 'auto-lijmtang': lijmtang, 'auto-deur': deur, 'auto-bezem': bezem, 'auto-slip': slip, 'auto-knijpen': knijpen, 'auto-grind': grind, 'auto-gieren': gieren, 'auto-kano': kano, 'auto-portie': portie, 'auto-kast': kast, 'auto-torsie': torsie, 'auto-dempen': dempen, 'auto-schommel': schommel, 'auto-bogen': bogen, 'auto-bocht': bocht });

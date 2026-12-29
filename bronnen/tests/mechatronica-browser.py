@@ -28,9 +28,14 @@ def view(page, lab, module):
         page.locator('#selectors select').first.locator('option:checked').inner_text()
     )
     expect(page.locator('#visual').locator('svg,canvas').first).to_be_visible()
-    if lab == 'regeltechnieklab' and module not in ('staprespons', 'bode'):
-        page.get_by_role('button', name='Simuleer tot 60 s').click()
+    run_to_end = page.get_by_role('button', name='Simuleer tot 60 s')
+    next_tick = page.get_by_role('button', name='Volgende tijdstap')
+    if run_to_end.count():
+        run_to_end.click()
         expect(page.locator('#visual')).to_contain_text('60 s')
+    elif next_tick.count():
+        next_tick.click()
+        expect(page.get_by_role('slider', name='Tijdstap')).to_have_value('1')
     if lab == 'storingsdiagnoselab':
         if module == 'thermografie':
             page.get_by_role('button', name='Stap +0,5 s').click()

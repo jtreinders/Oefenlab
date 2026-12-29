@@ -21,7 +21,8 @@
         <button id="tab-uitleg" type="button" role="tab" data-tab="uitleg" aria-controls="work" aria-selected="false">Uitleg</button>
         <button id="tab-oefen" type="button" role="tab" data-tab="oefen" aria-controls="work" aria-selected="false">Oefenen</button>
       </nav>
-    </header>
+      <a class="leren-link" href="../../leren/index.html?lab=productielab">Zo leer je dit</a>
+  </header>
     <div class="machine-selector">
       <label for="module">Onderdeel<select id="module"></select></label>
       <label for="level">Niveau voor oefenen<select id="level" aria-describedby="level-help"></select></label>
@@ -76,7 +77,9 @@
 <!-- /over-dit-onderdeel -->
 <script type="module">
     import {start} from '../machines/app.js';
-    import {modules} from './modules.js';
+    import {modules as basis} from './modules.js';
+    import {kanban,kwaliteit,assembleren} from './dienst.js';
+    const modules=[...basis,kanban,kwaliteit,assembleren];
     import {hulpknoppen} from '../mechanismenlab/uitlegknoppen.js';
     import {HULP} from './uitleghulp.js';
     hulpknoppen(modules,HULP);

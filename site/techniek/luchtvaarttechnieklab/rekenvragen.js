@@ -45,5 +45,10 @@ export const calculations = {
     const outside=24+3*n, cabin=81;
     return [`Bij ${outside} kPa buitenluchtdruk houdt de cabine een druk van ${cabin} kPa. In het model is de rompradius 2,15 m en de wanddikte 3,2 mm.`,
       'Bereken de geschatte omtrekspanning.',(cabin-outside)*2.15/3.2,'MPa','Gebruik Δp × r / wanddikte. Met kPa, meter en millimeter krijg je direct MPa.'];
+  },
+  vluchtfasen(n) {
+    const mass=50+2*n, drag=30+2*n;
+    return [`Een vliegtuig van ${mass} t klimt met vaste snelheid onder een hoek van 5°. De weerstand is ${drag} kN.`,
+      'Bereken de stuwkracht.',drag+mass*G*Math.sin(5*Math.PI/180),'kN','Stuwkracht = weerstand + gewicht × sin(klimhoek). Het gewicht is massa × 9,81.'];
   }
 };

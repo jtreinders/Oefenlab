@@ -273,7 +273,7 @@ function compareTable(module, p, state) {
 }
 
 // ---------- Oefenen op het model (gedeelde techniekmotor, zie ../oefenen/LEESMIJ.md) ----------
-const NIVEAUS = [['0', 'Basis (vmbo)'], ['1', 'Gevorderd (mbo)'], ['2', 'Verdieping (hbo)']];
+const NIVEAUS = [['0', 'Basis'], ['1', 'Gevorderd'], ['2', 'Verdieping']];
 let niveau = 0;
 try { niveau = Math.min(2, Math.max(0, Number(localStorage.getItem('installatietechnieklab-niveau')) || 0)); } catch {}
 // Eén paneel en één motor: een lopende ronde blijft bewaard bij wisselen van tab of installatie.
@@ -282,7 +282,7 @@ oefenpaneel.id = 'oefenpaneel';
 const oefen = maakOefenen({ panel: oefenpaneel, lab: 'installatietechnieklab', niveau: () => niveau, vernieuw: () => updateViewer() });
 
 function renderExercise() {
-  panel.innerHTML = `<div class="oef-niveaukeuze card"><label for="oef-niveau">Niveau</label>
+  panel.innerHTML = `<div class="oef-niveaukeuze card"><label for="oef-niveau">Moeilijkheid</label>
       <select id="oef-niveau">${NIVEAUS.map(([v, t]) => `<option value="${v}" ${Number(v) === niveau ? 'selected' : ''}>${t}</option>`).join('')}</select>
       ${help('Bij Basis oefen je met kijken, voorspellen en instellen. Bij Gevorderd en Verdieping reken je ook met de meetwaarden.')}</div>
 `;

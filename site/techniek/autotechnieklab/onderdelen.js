@@ -1,0 +1,63 @@
+// Wat elk aanklikbaar onderdeel doet. De plek komt uit de tekening zelf (onderdelenOp in beeld.js).
+export const onderdelen = {
+  schijfrem: {
+    'Remschijf': 'Zit vast aan de naaf en draait met het wiel mee. De wrijving van de blokken remt de schijf af. Daarbij wordt hij heet.',
+    'Remklauw': 'Zit aan de wielophanging en draait niet mee. De klauw kan zijwaarts schuiven, zodat beide blokken even hard drukken.',
+    'Remleiding': 'Brengt de druk van de remvloeistof van het rempedaal naar de zuiger.',
+    'Zuiger': 'De vloeistof duwt tegen de zuiger. Kracht = druk × oppervlak van de zuiger.',
+    'Remblokken': 'De voering heeft een hoge wrijving en slijt langzaam. Zijn de blokken te dun, dan moeten ze worden vervangen.',
+  },
+  trommelrem: {
+    'Trommel': 'Draait met het wiel mee. De schoenen drukken aan de binnenkant.',
+    'Wielcilinder': 'Heeft twee zuigers. De remdruk duwt ze uit elkaar, elk tegen een schoen.',
+    'Aflopende schoen': 'De draaiende trommel duwt deze schoen een beetje terug. Hij remt daardoor minder.',
+    'Oplopende schoen': 'De draaiende trommel trekt deze schoen vaster aan. Hij levert de meeste remkracht.',
+    'Terugtrekveer': 'Trekt de schoenen terug als de remdruk wegvalt. Zo slepen ze niet tegen de trommel.',
+  },
+  abs: {
+    'Wielsensor': 'Telt de tanden die langskomen. Zo weet de regelaar hoe snel het wiel draait.',
+    'Sensorwiel met tanden': 'Draait met het wiel mee. Hoe sneller de tanden langskomen, hoe sneller het wiel draait.',
+    'Band': 'Geeft de remkracht door aan de weg. De meeste grip is er bij een klein beetje slip.',
+    'Velg': 'Draagt de band en zit met bouten aan de naaf.',
+    'ABS-regelaar': 'Vergelijkt de wielsnelheid met de snelheid van de auto. Slipt het wiel te veel, dan stuurt hij de kleppen aan.',
+    'Inlaatklep': 'Staat zonder stroom open. Met stroom sluit hij de druk van het pedaal af.',
+    'Uitlaatklep': 'Staat zonder stroom dicht. Met stroom laat hij remvloeistof weg bij de klauw. De druk daalt en het wiel gaat weer draaien.',
+    'Pomp': 'Pompt de afgevoerde remvloeistof terug. Dat voel je als trillen in het pedaal.',
+    'Remcilinder': 'De voet duwt hier op een zuiger. Die maakt de druk in de remleidingen.',
+    'Remklauw': 'Klemt de blokken om de remschijf. De kracht volgt de druk achter de kleppen.',
+  },
+  esp: {
+    'Auto met ESP': 'Draait de auto anders dan je stuurt, dan remt ESP één wiel. Dat rode wiel draait de auto terug naar het gewenste spoor.',
+    'Auto zonder ESP': 'Deze auto krijgt geen hulp. Is de grip van een as op, dan glijdt die as weg.',
+    'Gewenst spoor': 'De weg die de auto zou volgen als de banden nooit wegglijden.',
+  },
+  sturen: {
+    'Stuurwiel': 'De bestuurder draait hier. Met stuurhulp is minder koppel nodig.',
+    'Tandheugel': 'Een stang met tanden. Hij schuift heen en weer en neemt de spoorstangen mee.',
+    'Rondsel': 'Klein tandwiel onder aan de stuurkolom. Het zet draaien om in schuiven.',
+    'Spoorstang': 'Verbindt de tandheugel met het wiel. De lengte bepaalt of de wielen recht staan.',
+    'Wiel': 'Draait om het fuseepunt. De banden geven de kracht om de bocht te maken.',
+  },
+  vering: {
+    'Veer': 'Draagt de auto en slaat energie op als hij wordt ingedrukt. Kracht = veerconstante × indrukking.',
+    'Schokdemper': 'Duwt olie door kleine openingen. Zo wordt de beweging van de veer omgezet in warmte.',
+    'Wegprofiel': 'De hobbel in de weg brengt eerst het wiel in beweging.',
+    'Carrosserie': 'De afgeveerde massa: alles wat op de veren rust.',
+    'Wiel met band': 'De niet-afgeveerde massa. De band veert zelf ook een beetje.',
+  },
+  ophanging: {
+    'Bovenste draagarm': 'Leidt de bovenkant van het wiel. Is hij korter dan de onderste, dan kantelt het wiel bij inveren naar binnen.',
+    'Onderste draagarm': 'Leidt de onderkant van het wiel en neemt grote krachten op.',
+    'Fusee': 'Verbindt beide draagarmen. Hieraan zitten de naaf en het wiel.',
+    'Wiel': 'Staat het wiel rechtop, dan ligt de hele band op de weg.',
+  },
+  gewicht: {
+    'Voorwiel': 'Draagt meer bij remmen en minder bij optrekken. Daarom zijn de remmen voor meestal groter dan achter.',
+    'Achterwiel': 'Draagt minder bij remmen. Remt het dan te hard, dan blokkeert het en kan de auto uitbreken.',
+    'Zwaartepunt': 'Het punt waar je het gewicht van de hele auto mag denken. Hoe hoger, hoe meer last er verschuift.',
+    'Buitenste wiel': 'Draagt in de bocht het meest en levert dan ook de meeste zijkracht.',
+    'Binnenste wiel': 'Draagt in de bocht minder. Is de last nul, dan komt het los van de weg.',
+    'Reactieafstand': 'De afstand die je rijdt voordat je remt. Afstand = snelheid × reactietijd.',
+    'Remweg': 'De afstand vanaf het remmen tot stilstand. Twee keer zo snel geeft een vier keer zo lange remweg.',
+  },
+};

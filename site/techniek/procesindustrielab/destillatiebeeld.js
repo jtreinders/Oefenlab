@@ -144,16 +144,26 @@ export function drawDestillatie(d,v) {
       const hue=Math.max(0,Math.min(1,(temperature-75)/35));
       d.rect(left,y-8,right-left,8,`hsl(${174-14*hue} 37% 66%)`,null,2);
       d.rect(left,y,right-left,5,'#55788a',null,2);
-      for(let j=0;j<7;j++)d.ball(left+9+j*(right-left-18)/6,y+2.5,1.3,'#d3e2e8',null);
-      const x=i%2?right-2:left+2;
+      // Dezelfde perforaties voor elke schotel, buiten de valpijpen.
+      for(const x of [344,352,360,368,376])d.rect(x-2,y,4,5,'#d3e2e8',null,0);
+      const x=i%2?right+4:left-4;
       if(i<rows.length-1){
-        d.line([[x,y-10],[x,y+delta-5]],'#225e69',2.6);
-        if(v.reflux>0||i>=Math.floor(rows.length/2))arrowhead(d,x,y+delta-11,'down',liquid);
+        const nat=v.reflux>0||i>=Math.floor(rows.length/2);
+        const start=i%2?left:right;
+        d.line([[x,y-8],[x,y+delta-5]],'#225e69',3);
+        if(nat){
+          const snelheid=i<Math.floor(rows.length/2)?v.reflux:1+v.reflux;
+          const afstand=Math.abs(start-x);
+          for(let j=0;j<4;j++){
+            const stap=(d.phase*35*v.flow*snelheid+j*(afstand+delta)/4)%(afstand+delta);
+            d.ball(start+Math.sign(x-start)*Math.min(stap,afstand),y-5+Math.max(0,stap-afstand),2,liquid,null);
+          }
+        }
       }
     });
-    for(let i=0;i<6;i++) {
-      const y=455-((i*48+d.phase*38*v.flow*(1+v.reflux)/3)%275);
-      arrowhead(d,i%2?350:365,y,'up',vapor);
+    for(let i=0;i<16;i++) {
+      const y=455-((i*47+d.phase*38*v.flow*(1+v.reflux)/3)%295);
+      d.ball(344+8*(i%5),y,1.9,vapor,null);
     }
     d.rect(514,99,152,76,d.gradient(514,99,152),ink,15);
     d.rect(526,109,128,56,'#d1eaf4','#4080a1',8);

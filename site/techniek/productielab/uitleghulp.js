@@ -4,6 +4,18 @@ import './uitleganimaties.js';
 import './hulpanimaties.js';
 
 export const HULP = {
+  'kaart-terug': {snap:'<p>Een kaart is toestemming voor één product. In het rek blijft die kaart bij het product tot de klant het meeneemt.</p>'},
+  bestelpunt: {snap:'<p>Tel hoeveel stuks je nog verbruikt terwijl de levering onderweg is. Houd extra voorraad aan als de levertijd onzeker is.</p>'},
+  breuk: {snap:'<p>Een aanwijzing is nog geen bewijs. Controleer of de trilling na een beurt afneemt en of ook de maatfouten verdwijnen.</p>'},
+  beurt: {snap:'<p>Een vast interval telt cycli. Een voorspelling gebruikt een gemeten signaal. Beide kunnen een breuk voor zijn.</p>'},
+  steekproef: {snap:'<p>Je bekijkt maar een deel van de partij. Ook als alle gemeten stuks passen, kan tussen de overige stuks een fout zitten.</p>'},
+  grenzen: {snap:'<p>De klant bepaalt welke maten passen. De regelgrenzen beschrijven hoe het proces gewoonlijk varieert.</p>'},
+  verloop: {snap:'<p>Vergelijk dezelfde reeks met verloop nul. Zo zie je wat alleen de toevallige spreiding doet.</p>'},
+  fmea: {snap:'<p>Een hoge detectiescore betekent hier dat je de fout gemakkelijk mist.</p>'},
+  volgorde: {geen:'De doorsnede laat de opening zien.'},
+  passing: {snap:'<p>Beide maten beginnen bij 10 mm. Bij het aftrekken blijven alleen de afwijkingen over.</p>'},
+  maatketen: {snap:'<p>Maak in gedachten tegelijk de as groter en het gat kleiner. Beide veranderingen kosten ruimte.</p>'},
+  klikrand: {geen:'De sluiting is zichtbaar in de doorsnede.'},
   'band-aandrijving': { geen: 'De stap benoemt de onderdelen van de band.' },
   'band-sensor': { geen: 'Het beeld laat de lichtbundel zien.' },
   'band-capaciteit': {

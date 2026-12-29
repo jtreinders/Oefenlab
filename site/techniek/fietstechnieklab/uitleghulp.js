@@ -64,6 +64,14 @@ export const HULP = {
       <p>Je legt per seconde ook nog twee keer zoveel meters af. Voor de lucht alleen heb je dus 4 × 2 = <strong>8 keer</strong> zoveel vermogen nodig. Daarom buigen wielrenners zo diep.</p>`
   },
 
+  'een-traprondje': { geen: 'De balk onder de fiets laat de afstand per rondje zien. Hoe je met tanden rekent, staat bij F1.' },
+  'verzet-zwaar': { geen: 'Wat zwaar trappen is, weten leerlingen uit ervaring. Het beeld laat de kracht zien.' },
+  'verzet-licht': {
+    snap: `<p>Hoe kan het vermogen gelijk blijven als trappen lichter voelt? Vergelijk het met een zware stapel boeken die naar boven moet.</p>
+      <div data-uh-anim="fiets-boeken"></div>`
+  },
+  'verzet-helling': { geen: 'De stap past de vorige twee stappen toe op een helling.' },
+
   vervolg: [
     { naar: '../transmissielab/index.html', tekst: 'Overbrengingen', waarom: 'Dezelfde tandwielen, maar dan in een auto.' },
     { naar: '../../natuurkunde/verkeerslab.html', tekst: 'Remweg en veiligheid', waarom: 'Hier komt ook de reactieafstand erbij.' }

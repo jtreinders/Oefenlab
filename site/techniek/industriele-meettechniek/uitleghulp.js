@@ -7,6 +7,12 @@ import '../elektrische-voertuigenlab/uitleganimaties.js';
 const ONDERZOEK = 'Een onderzoeksopdracht. De uitkomst vind je door zelf te meten.';
 
 export const HULP = {
+  'positie-reflective': {
+    snap: '<p>Bekijk de zender en ontvanger in de doorsnede. De led geeft een bundel af. Hoeveel licht terugkomt bij de ontvanger hangt af van het doel en de afstand. De getekende lichtbeweging is vertraagd.</p>'
+  },
+  'encoders-magnetic': {
+    snap: '<p>De Hall-chip meet twee richtingen van hetzelfde magneetveld. Samen wijzen die naar de hoek van de draaibare magneet. Vergroot de luchtspleet tot het veld te zwak wordt.</p>'
+  },
   'druk-mano': {
     snap: `<p>Hoe meet je druk met alleen maar <strong>water in een buis</strong>? Dat zie je als je in een doorzichtige slang blaast.</p>
       <div data-uh-anim="meet-rietje"></div>

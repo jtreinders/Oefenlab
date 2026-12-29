@@ -147,6 +147,32 @@ export const lessons = {
     ],
     depth: 'De bovenste kogel volgt het snijpunt van twee cirkels. De ene straal is de bovenarmlengte, de andere de afstand tussen beide fuseekogels. Wielvlucht ten opzichte van de weg bevat ook de carrosserierol.',
   },
+  gewicht: {
+    title: 'Gewichtsverplaatsing, remweg en grip', visual: 'Lasten op de wielen, grip en stopafstand',
+    intro: 'Rem, trek op of neem een bocht. Meet hoeveel elk wiel draagt, hoeveel grip je gebruikt en waar de auto stilstaat.',
+    controls: [
+      choice('manoeuvre', 'Wat doet de auto?', 'remmen', [['remmen', 'Remmen'], ['optrekken', 'Optrekken'], ['bocht', 'Bocht naar links']]),
+      range('speed', 'Beginsnelheid', 'km/h', 50, 10, 130, 5),
+      range('demand', 'Gevraagde versnelling of vertraging', 'm/s²', 6, 1, 10, 0.5),
+      choice('surface', 'Wegdek', 'droog', Object.entries(surfaces).filter(([key]) => key !== 'grind').map(([key, value]) => [key, value.name])),
+      range('height', 'Hoogte zwaartepunt', 'cm', 55, 40, 100, 5),
+      range('mass', 'Massa van de auto', 'kg', 1300, 800, 2500, 50),
+      range('reaction', 'Reactietijd (alleen bij remmen)', 's', 1, 0, 2, 0.1),
+    ],
+    presets: [['Noodstop op nat wegdek', { surface: 'nat', demand: 10 }], ['Optrekken', { manoeuvre: 'optrekken', speed: 10, demand: 4 }],
+      ['Bocht naar links', { manoeuvre: 'bocht', demand: 6 }], ['Hoge auto in een scherpe bocht', { manoeuvre: 'bocht', demand: 10, height: 100, mass: 2000 }]],
+    research: 'Noteer de remweg bij 30, 60 en 120 km/h. Houd de rest gelijk. Zoek daarna uit of een zwaardere auto in dit model een langere remweg heeft. Leg uit wat je vindt.',
+    limit: 'Stijve auto met wielbasis 2,60 m en spoorbreedte 1,54 m. De remkracht is ideaal over de wielen verdeeld en is er meteen. Alleen de voorwielen trekken aan. Grip is evenredig met de last op het wiel. Motorvermogen, luchtweerstand, dempers, bandentype en warme remmen ontbreken. Het duiken en overhellen is schematisch. Gebruik de afstanden niet voor het verkeer.',
+    stapIds: ['gewicht-rust', 'gewicht-remmen', 'gewicht-grip', 'gewicht-afstand', 'gewicht-bocht'],   // horen bij uitleghulp.js, in dezelfde volgorde als steps
+    steps: [
+      [0, 'Zo staat de auto in rust', 'De weg duwt elk wiel omhoog. Alle duwkrachten samen zijn even groot als het gewicht van de auto. Het zwaartepunt ligt iets dichter bij de voorwielen. Daarom dragen die iets meer.'],
+      [1.6, 'Bij remmen dragen de voorwielen meer', 'De remkracht werkt laag, bij de weg. Het zwaartepunt ligt hoger. Daardoor wil de auto voorover draaien. De voorwielen worden zwaarder belast en de achterwielen lichter. Het totale gewicht blijft gelijk.'],
+      [1.6, 'Grip heeft een grens', 'Een band kan maar een beperkte kracht aan de weg geven. De cirkel laat die grens zien. Komt de pijl tot aan de rand, dan is alle grip op. Harder op de rem trappen helpt dan niet. Kies het voorbeeld Noodstop op nat wegdek.'],
+      ['end', 'Stopafstand is reactieafstand plus remweg', 'Tijdens je reactietijd rijdt de auto nog even hard door. Daarna begint de remweg. De remweg groeit met het kwadraat van de snelheid. De reactieafstand groeit gewoon mee met de snelheid.'],
+      [1.6, 'In een bocht dragen de buitenste wielen meer', 'Kies het voorbeeld Bocht naar links. De weg duwt de banden naar links. De auto helt naar rechts en de rechterwielen dragen meer. Bij een hoog zwaartepunt komen de binnenste wielen eerder los. De auto kan dan kantelen.'],
+    ],
+    depth: 'Lastverplaatsing in de lengte: ΔF = m · a · h / L. Opzij: ΔF = m · a · h / b, met b de spoorbreedte. Bij ideale remmen geldt a max = μ · g. De massa valt dan weg: een zwaardere auto heeft meer remkracht nodig, maar krijgt ook meer grip. Remweg = v² / (2a). Kantelen begint als a = g · b / (2h).',
+  },
 };
 
 export function settingsFor(lesson) {

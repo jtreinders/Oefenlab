@@ -87,7 +87,21 @@ const elevation = (p, x) => p.height * (1 - Math.cos(x * 2 * Math.PI / routeLeng
 const slope = (p, x) => p.height * Math.PI / routeLength * Math.sin(x * 2 * Math.PI / routeLength) * 100;
 const ride = (p, x) => resistance(p.mass, p.speed / 3.6, p.wind / 3.6, [0.65, 0.47, 0.31][p.posture], slope(p, x));
 
+export const omtrek = 2.1;
+/** Zelfde snelheid, ander verzet: het vermogen blijft gelijk, de trapfrequentie en de pedaalkracht ruilen. */
+export function cadence(p) {
+  const v = p.speed / 3.6, ratio = p.front / p.rear, development = ratio * omtrek;
+  const rpm = 60 * v / development, omega = rpmToRad(rpm);
+  const power = resistance(p.mass, v, 0, 0.55, p.grade).power / 0.97;
+  const torque = power / omega, crank = p.crank / 1000;
+  // Eén been tegelijk duwt; langs de cirkel volgt de kracht sin², met de top halverwege.
+  return {v, ratio, development, rpm, power, torque, mean: torque / crank, top: 2 * torque / crank,
+    feel: rpm < 60 ? 'Langzaam en zwaar' : rpm <= 100 ? 'Prettig voor de meesten' : 'Snel en licht',
+    effort: power < 100 ? 'Rustig' : power < 200 ? 'Stevig' : power < 400 ? 'Zwaar' : 'Alleen kort vol te houden'};
+}
+
 const ref = {
+  cadans: ['Leirdal en Ettema · The relationship between cadence, pedalling technique and gross efficiency in cycling', 'https://pmc.ncbi.nlm.nih.gov/articles/PMC3218268/'],
   park: ['Park Tool · Achterderailleur afstellen', 'https://www.parktool.com/en-us/blog/repair-help/rear-derailleur-adjustment'],
   chain: ['Spicer e.a. · Efficiency of bicycle chain drives', 'https://doi.org/10.1115/1.1412848'],
   shimano: ['Shimano · Technische documentatie', 'https://si.shimano.com/'],
@@ -304,6 +318,31 @@ export const modules = [
     formula:'Flucht = ½ ρ CdA |vrel| vrel. Frol = Crr mg cos θ. Fhelling = mg sin θ. Energie = ∫ F ds.',
     limit:'De snelheid is opgelegd. De ritklok loopt zes keer sneller. ρ = 1,225 kg/m³ en Crr = 0,006. Bij negatief netto vermogen rem je om de snelheid constant te houden. Geen terugwinning.',
     sources:[ref.drag,ref.mech],
+  },
+  {
+    id:'trapfrequentie',code:'F9',title:'Trapfrequentie en verzet',
+    intro:'Rijd met een vaste snelheid en kies een ander verzet. Kijk hoe snel en hoe hard je dan moet trappen.',
+    inputs:[r('front','Tanden voor',30,52,1,44),r('rear','Tanden achter',11,34,1,18),r('speed','Snelheid',8,45,1,22,'km/h'),
+      r('grade','Helling',0,12,0.5,0,'%'),r('mass','Massa fiets en rijder',55,140,1,85,'kg'),r('crank','Lengte trapper (crank)',150,180,2.5,170,'mm')],
+    init:()=>({angle:-1,wheel:0}),
+    step:(p,s,dt)=>{const a=cadence(p);s.angle+=rpmToRad(a.rpm)*dt;s.wheel+=a.v/(omtrek/(2*Math.PI))*dt;},
+    read:p=>{const a=cadence(p);return [m('Trapfrequentie',a.rpm,'omw/min',0),m('Verzet',a.development,'m',2),
+      m('Trapvermogen',a.power,'W',0),m('Gemiddelde pedaalkracht',a.mean,'N',0),m('Hoogste pedaalkracht',a.top,'N',0),
+      m('Zo trapt het',a.feel,''),m('Inspanning',a.effort,'')];},
+    plot:p=>({label:'Pedaalkracht bij hetzelfde vermogen',x:'Trapfrequentie',xUnit:'omw/min',name:'Gemiddelde pedaalkracht',unit:'N',from:30,to:130,
+      sample:x=>cadence(p).power/rpmToRad(x)/(p.crank/1000)}),
+    parts:['Trapper en been','Ketting en tandwielen','Trapfrequentie','Verzet'],
+    demo:[['Eén traprondje',{},'Eén keer rondtrappen brengt je een vaste afstand vooruit. Die afstand heet het <strong>verzet</strong>. Met 44 tanden voor en 18 achter is dat 44 ÷ 18 × 2,1 m ≈ 5,1 m.',{id:'een-traprondje',licht:3}],
+      ['Zwaar verzet',{front:50,rear:12},'Met een zwaar verzet kom je per traprondje ver. Je hoeft maar langzaam te trappen, maar wel met veel <strong>kracht</strong>. Dat belast je spieren en knieën.',{id:'verzet-zwaar',licht:0}],
+      ['Licht verzet',{front:34,rear:22},'Met een licht verzet trap je <strong>sneller</strong>, met minder kracht per traprondje. De snelheid blijft gelijk. Het vermogen dat je levert ook.',{id:'verzet-licht',licht:2}],
+      ['Een helling op',{grade:6,speed:12,front:34,rear:28},'Op een helling is veel meer vermogen nodig. Met een licht verzet houd je de kracht op het pedaal klein. Zo blijf je soepel rondtrappen.',{id:'verzet-helling',licht:0}]],
+    question:['Je rijdt even hard, maar kiest een lichter verzet. Wat verandert er aan het vermogen dat je moet leveren?',['Dat blijft bijna gelijk','Dat halveert'],0,'Vermogen = weerstand × snelheid. Die veranderen niet. Je ruilt kracht voor trapfrequentie.'],
+    research:['Zoek bij 22 km/h een verzet waarbij je ongeveer 80 omw/min trapt.',
+      'Verdubbel het aantal tanden achter. Vergelijk trapfrequentie, pedaalkracht en vermogen.',
+      'Zoek voor een helling van 8% een verzet met minstens 60 omw/min. Beoordeel of het vermogen vol te houden is en noem wat dit model over spieren weglaat.'],
+    formula:'Verzet = tanden voor / tanden achter × wielomtrek. Trapfrequentie = snelheid / verzet. M = P / ω. Gemiddelde pedaalkracht = M / cranklengte.',
+    limit:'De snelheid is opgelegd, zonder wind. Wielomtrek 2,10 m, kettingrendement 97%, CdA 0,55 m². De pedaalkracht is het deel dat echt draait. In dit model duwt één been tegelijk en is de kracht halverwege het grootst (sin²). De groene zone van 60 tot 100 omw/min is een vuistregel; de beste trapfrequentie verschilt per persoon en per vermogen.',
+    sources:[ref.cadans,ref.drag,ref.mech],
   },
 ];
 

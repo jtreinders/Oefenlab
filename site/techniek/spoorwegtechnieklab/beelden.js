@@ -1,6 +1,6 @@
 import {zuigerweg} from '../motorenlab/kern.js';
 import {color} from '../fietstechnieklab/tekenen.js';
-import {traction,diesel,supply,contact,headway} from './proeven.js';
+import {traction,diesel,supply,contact,headway,remkracht,remweg,autoRemweg} from './proeven.js';
 import {clamp} from '../fietstechnieklab/model.js';
 import {rijtuigen,luchtremRoutes,luchtremStroompaden,UITLAAT,waardeKlein} from './luchtrem-routes.js';
 const {ink,metal,dark,paper,motion,force,electric,air,gold}=color;
@@ -416,13 +416,14 @@ function blocks(d,p,s,outside){
   if(p.system!==2)d.part(1,()=>{
     for(let i=0;i<6;i++){
       const [x,y]=pos(i);
-      d.box(x-6,y-9,12,18,ink);
+      d.box(x-6,y-9,12,18,ink);if(i===0&&!outside)d.klik('Sein',x,y);
       d.disk(x,y,4.3,occupied.has(i)?'#f48f7c':'#88d2b9');
     }
   });
   d.part(3,()=>{
     s.trains.slice(0,p.count).forEach((t,index)=>{
       const [x,y]=pos(t.x),[x2,y2]=pos(t.x+0.01);
+      if(!index&&!outside)d.klik('Trein',x,y);
       trainTrack(d,x,y,Math.atan2(y2-y,x2-x),['#a8d7e8','#e6c19a','#cad7a4'][index]);
     });
   });
@@ -440,7 +441,65 @@ function blocks(d,p,s,outside){
   }
 }
 
+const mooi=x=>Math.round(x).toLocaleString('nl-NL');
+function braking(d,p,s,outside){
+  const a=remkracht(p,s.v,s.t),weg=remweg(p),auto=autoRemweg(p.speed);
+  const nodig=weg?weg.afstand:Math.max(s.x,4000),stap=[50,100,200,500,1000,2000,5000].find(n=>nodig/n<=6)??10000,eind=Math.ceil(nodig/stap)*stap;
+  const px=m=>78+Math.min(m,eind)/eind*560;
+  // Boven: beide voertuigen beginnen op hetzelfde punt met remmen.
+  d.part(0,()=>{
+    rail(d,40,108,690);
+    if(weg)d.stroke([[px(0),116],[px(weg.afstand),116]],'#e0a07f',5);
+    trainSide(d,px(s.x),103);d.klik('Trein',px(s.x)-26,92);
+    if(weg){d.ctx.save();d.ctx.textAlign='right';d.text(690,62,'Trein: '+mooi(weg.afstand)+' m',force,17);d.ctx.restore();}
+    else{d.ctx.save();d.ctx.textAlign='right';d.text(690,62,'De trein komt niet tot stilstand',force,17);d.ctx.restore();}
+  });
+  d.part(1,()=>{
+    d.stroke([[40,166],[690,166]],dark,4);
+    d.stroke([[px(0),172],[px(auto),172]],'#7fb8a0',5);
+    // De auto remt met een vaste vertraging op dezelfde klok.
+    const rem=0.8*9.81,v0=p.speed/3.6,t=Math.min(s.t,v0/rem),x=v0*t-rem*t*t/2,cx=px(x);
+    d.stroke([[cx-30,163],[cx-30,153],[cx-22,143],[cx-8,143],[cx-1,152],[cx+2,154],[cx+2,163]],ink,1.6,true,'#bc745a');
+    d.disk(cx-23,163,4.5,dark);d.disk(cx-5,163,4.5,dark);d.klik('Auto',cx-14,154);
+    d.ctx.save();d.ctx.textAlign='right';d.text(690,152,'Auto: '+mooi(auto)+' m',motion,17);d.ctx.restore();
+  });
+  for(let i=0;i<=eind/stap;i++){const x=px(i*stap);d.stroke([[x,176],[x,183]],dark,1.6);d.ctx.save();d.ctx.textAlign='center';d.text(x,199,mooi(i*stap)+(i===eind/stap?' m':''),dark,13);d.ctx.restore();}
+  if(outside)return;
+  // Onder: het wiel met remblok op de rail.
+  const wx=196,wy=262,R=56,vast=a.glijdt&&!p.wsp&&!s.stil;
+  d.part(2,()=>{
+    d.box(30,wy+R,330,22,'#a9b8c4');
+    if(p.surface===2)for(let i=0;i<14;i++){const x=36+((i*24-s.stip*4)%324+324)%324;d.at(x,wy+R-2,i,()=>{d.ctx.beginPath();d.ctx.ellipse(0,0,8,3,0,0,TAU);d.ctx.fillStyle=i%2?'#8a5a12':'#a9762c';d.ctx.fill();});}
+    if(p.surface===1)d.stroke([[32,wy+R-1],[358,wy+R-1]],'#5fa8d3',4);
+    for(let i=0;i<9;i++){const x=34+((i*40-s.stip*4)%324+324)%324;d.stroke([[x,wy+R+8],[x+14,wy+R+8]],'#6d808f',2);}
+    d.wheel(wx,wy,R,s.wiel,true);
+    if(vast){d.stroke([[wx-13,wy+R-1],[wx+13,wy+R-1]],force,5);d.text(wx-190+30,wy-34,'Wiel glijdt',force,16);}
+    const vr=!s.stil&&a.rem>0.01;
+    d.box(wx-R-(vr?13:18),wy-20,12,40,'#c58b56',ink,2);d.klik('Remblok',wx-R-8,wy);
+    d.klik('Contactvlak',wx,wy+R);
+    if(!s.stil&&!outside){const kn=a.rem*p.mass;const pijl=d.krachten([a.vraag*p.mass,a.grens*p.mass,kn],88,'kN',360,222);pijl(wx+4,wy+R+11,-kn,0,force);}
+  });
+  // Rechts: gevraagd, grens en geleverd in één staafbeeld.
+  d.part(3,()=>{
+    const x=420,y=326,h=92,max=Math.max(p.demand,adh(p),0.5)*1.1,hoog=v=>v/max*h;
+    d.stroke([[x-6,y],[x+262,y]],dark,2);
+    [['Gevraagd',a.vraag,'#c9b48f'],['Geleverd',s.stil?0:a.rem,force]].forEach(([naam,v,vul],i)=>{
+      d.box(x+16+i*92,y-hoog(v),56,Math.max(1,hoog(v)),vul,ink,1);
+      d.ctx.save();d.ctx.textAlign='center';d.text(x+44+i*92,y+16,naam,ink,14);d.ctx.restore();});
+    const gy=y-hoog(a.grens);
+    if(gy>214){d.ctx.save();d.ctx.setLineDash([8,5]);d.stroke([[x-6,gy],[x+176,gy]],air,3);d.ctx.restore();d.text(x+182,gy+5,'Grens',air,15);d.klik('Adhesiegrens',x+88,gy);}
+  });
+}
+const adh=p=>remkracht({...p},0,0).grens;
+function trainSide(d,x,y){
+  // Voorkant (rechts) staat op x.
+  d.stroke([[x-58,y],[x-58,y-22],[x-13,y-22],[x-3,y-10],[x,y]],ink,2,true,'#f2c230');
+  d.stroke([[x-57,y-5],[x-1,y-5]],'#2b5fa8',4);
+  for(let i=0;i<4;i++)d.box(x-52+i*10,y-18,7,6,'#d9f0f8',ink,1);
+  for(const i of [-48,-38,-20,-10])d.disk(x+i,y+1,3.4,dark,ink,1);
+}
+
 export const scenes={
   'elektrische-tractie':electricTrain,'diesel-elektrisch':dieselTrain,spoorvoeding:power,luchtrem:pneumatic,
-  'wiel-rail':wheelRail,draaistel:suspension,wissels:turnout,treinbeveiliging:blocks,
+  'wiel-rail':wheelRail,draaistel:suspension,wissels:turnout,treinbeveiliging:blocks,remweg:braking,
 };

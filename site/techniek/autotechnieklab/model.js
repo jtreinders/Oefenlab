@@ -231,3 +231,51 @@ export function axleRun({ geometry, height, side, coupling }) {
       leftCamber: (left.camber + roll) / rad, rightCamber: (right.camber - roll) / rad };
   });
 }
+
+// Gewichtsverplaatsing, grip en stopafstand. Vooruit is positief; een bocht naar links is positief.
+export const auto = { wielbasis: 2.6, voor: 1.15, spoor: 1.54 };
+
+/** Lasten op assen en wielzijden bij een constante versnelling in de lengte (ax) en opzij (ay). */
+export function wheelLoads({ mass, height }, ax, ay) {
+  const h = height / 100, W = mass * g, L = auto.wielbasis;
+  const front = W * (L - auto.voor) / L - mass * ax * h / L;
+  const side = Math.min(mass * ay * h / auto.spoor, W / 2);
+  return { front, rear: W - front, left: W / 2 - side, right: W / 2 + side };
+}
+
+/** Grootst haalbare versnelling. Remmen: alle wielen op de grens. Optrekken: alleen de voorwielen trekken.
+ *  Bocht: glijden, of eerder de binnenste wielen los bij een hoog zwaartepunt. */
+export function gripLimit({ manoeuvre, surface, height }) {
+  const mu = surfaces[surface].peak, h = height / 100, L = auto.wielbasis;
+  if (manoeuvre === 'optrekken') return mu * g * (L - auto.voor) / L / (1 + mu * h / L);
+  return manoeuvre === 'bocht' ? Math.min(mu * g, g * auto.spoor / (2 * h)) : mu * g;
+}
+
+export function loadRun(settings) {
+  const { manoeuvre, speed, demand, surface, reaction, mass } = settings;
+  const v0 = speed / 3.6, limit = gripLimit(settings), size = Math.min(demand, limit);
+  const mu = surfaces[surface].peak;
+  const tipping = manoeuvre === 'bocht' && demand >= limit && limit < mu * g;
+  const start = manoeuvre === 'remmen' ? reaction : 0.5;
+  const reactionDistance = v0 * reaction, brakeDistance = v0 ** 2 / (2 * size);
+  const stop = start + v0 / size;
+  const duration = manoeuvre === 'remmen' ? stop + 0.6 : 5;
+  // De beweging is met formules bekend. Alleen het duiken en overhellen loopt vertraagd na.
+  return trace(duration, { lean: 0 }, (s, t) => {
+    const busy = t >= start && (manoeuvre !== 'remmen' || t < stop);
+    s.lean += ((busy ? size : 0) - s.lean) * dt / 0.12;
+  }, (s, t) => {
+    const u = Math.max(0, t - start);
+    const busy = t >= start && (manoeuvre !== 'remmen' || t < stop);
+    const ax = !busy || manoeuvre === 'bocht' ? 0 : manoeuvre === 'remmen' ? -size : size;
+    const ay = busy && manoeuvre === 'bocht' ? size : 0;
+    const v = manoeuvre === 'remmen' ? Math.max(0, v0 - size * u) : manoeuvre === 'optrekken' ? v0 + size * u : v0;
+    const x = manoeuvre === 'remmen'
+      ? v0 * Math.min(t, start) + (u >= v0 / size ? brakeDistance : v0 * u - size * u * u / 2)
+      : v0 * t + (manoeuvre === 'optrekken' ? size * u * u / 2 : 0);
+    return { t, manoeuvre, v, x, ax, ay, size: busy ? size : 0, demand, limit, busy, lean: s.lean,
+      ...wheelLoads(settings, ax, ay), mu, mass, height: settings.height, radius: v0 ** 2 / size,
+      used: busy ? 100 * size / limit : 0, short: demand > limit + 1e-9, tipping: tipping && busy,
+      reactionDistance, brakeDistance, stopped: manoeuvre === 'remmen' && t >= stop };
+  });
+}

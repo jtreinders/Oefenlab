@@ -167,3 +167,38 @@ export function cabinStep(p,s,dt) {
   return {pressure:clamp(s.pressure+dt*(r.supply-r.outflow-r.loss),r.outside,103),
     temperature:s.temperature+r.heat*dt};
 }
+
+/** Standen per vluchtfase van een middelgroot passagiersvliegtuig (vleugel 122 m²). Hoeken in graden, snelheid in m/s. */
+export const phases = {
+  'Startrol': {v:62,h:0,path:0,flap:12,slat:18,gear:true,ground:true,thrust:210,mu:.02,cl:.75},
+  'Klim': {v:130,h:3000,path:5,flap:0,slat:0},
+  'Kruisvlucht': {v:230,h:11000,path:0,flap:0,slat:0},
+  'Daling': {v:140,h:4000,path:-3,flap:0,slat:0},
+  'Nadering': {v:70,h:300,path:-3,flap:36,slat:25,gear:true},
+  'Uitrol': {v:50,h:0,path:0,flap:36,slat:25,gear:true,ground:true,spoiler:true,thrust:0,mu:.3,cl:.35}
+};
+export function phase(p) {
+  const f = phases[p.fase], S = 122, g = G, W = p.mass*g, gamma = f.path*rad;
+  const speed = f.v*p.factor/100, rho = atmosphere(f.h).density, q = .5*rho*speed**2/1000;
+  const clMax = 1.5+.9*f.flap/36+.2*f.slat/25;
+  // In de lucht houdt de piloot de baan recht: de lift past bij het gewicht. Op de grond ligt de stand van de vleugel vast.
+  const needed = f.ground ? f.cl : W*Math.cos(gamma)/(q*S), stalled = !f.ground && needed > clMax;
+  const cl = stalled ? clMax*.75 : needed;
+  const cd = .02+.04*cl**2+.045*(f.flap/36)**2+(f.gear ? .02 : 0)+(f.spoiler ? .1 : 0)+(stalled ? .12 : 0);
+  const lift = q*S*cl, drag = q*S*cd, wheel = f.ground ? Math.max(0,W-lift) : 0;
+  const thrust = f.ground ? f.thrust : Math.max(0,drag+W*Math.sin(gamma)), brake = wheel*(f.mu ?? 0);
+  const accel = (thrust-drag-brake-W*Math.sin(gamma))/p.mass;
+  return {...f, speed, height:f.h, weight:W, lift, drag, thrust, wheel, brake, accel, cl, clMax, stalled, ratio:lift/drag,
+    alpha:f.ground ? 0 : clamp((cl-.25-.75*f.flap/36)/.1,-5,20), margin:f.ground ? null : 100*(Math.sqrt(clMax/needed)-1),
+    vertical:speed*Math.sin(gamma)};
+}
+
+/** Orthografische camera bij de stuurvlakken: schuin van boven, zodat het toestel niet vervormt.
+ *  Geeft x en y op het scherm en de diepte. Het richtingsroer naar rechts (+y, naar de kijker) draait ook de neus naar rechts. */
+export function controlsView(r,[x,y,z]) {
+  const yaw=(-r.yaw-35)*rad,pitch=r.pitch*rad,roll=r.roll*rad,elev=26*rad,k=1.12;
+  const yy=y*Math.cos(roll)-z*Math.sin(roll), zz=y*Math.sin(roll)+z*Math.cos(roll);
+  const xx=x*Math.cos(pitch)+zz*Math.sin(pitch), up=-x*Math.sin(pitch)+zz*Math.cos(pitch);
+  const across=xx*Math.cos(yaw)-yy*Math.sin(yaw), deep=xx*Math.sin(yaw)+yy*Math.cos(yaw);
+  return [320+k*across, 190+k*(deep*Math.sin(elev)-up*Math.cos(elev)), deep*Math.cos(elev)+up*Math.sin(elev)];
+}

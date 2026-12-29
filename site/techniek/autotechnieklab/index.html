@@ -22,11 +22,12 @@
       <button type="button" id="tab-uitleg" role="tab" data-tab="uitleg" aria-controls="werkblad" aria-selected="false" tabindex="-1">Uitleg</button>
       <button type="button" id="tab-oefen" role="tab" data-tab="oefen" aria-controls="werkblad" aria-selected="false" tabindex="-1">Oefenen</button>
     </nav>
+    <a class="leren-link" href="../../leren/index.html?lab=autotechnieklab">Zo leer je dit</a>
   </header>
   <p id="simulatie-startmelding" role="status">De simulatie wordt geladen. Laad de pagina opnieuw als dit bericht blijft staan.</p>
 
   <div class="pick modulekeuze">
-    <label class="picklabel" for="module">Kies een onderdeel <span>(7 modules)</span></label>
+    <label class="picklabel" for="module">Kies een onderdeel <span>(8 modules)</span></label>
     <div class="pickrow">
       <button type="button" class="btn sec" id="vorige-module" aria-label="Vorig onderdeel">←</button>
       <select id="module"></select>
@@ -59,6 +60,12 @@
           <input type="range" id="tijd" min="0" max="0" step="1" value="0">
           <output id="tijdwaarde" for="tijd" aria-live="off"></output>
         </div>
+        <details class="onderdelen" id="onderdelen">
+          <summary>Onderdelen in de tekening</summary>
+          <p>Klik op een naam, of klik op het onderdeel in de tekening.</p>
+          <div class="onderdeelknoppen" id="onderdeelknoppen"></div>
+        </details>
+        <p class="onderdeeltekst" id="onderdeeltekst" role="status" hidden></p>
         <div class="caption" id="caption" aria-live="polite"></div>
         <dl id="waarden" class="waarden"></dl>
       </aside>

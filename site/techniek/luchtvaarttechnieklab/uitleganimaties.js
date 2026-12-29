@@ -277,6 +277,27 @@ export const badkuip = maak({
   }
 });
 
-registreer({ 'lucht-lepel': lepel, 'lucht-glijbaan': glijbaan, 'lucht-krappebocht': krappebocht, 'lucht-helling': helling, 'lucht-trapwind': trapwind, 'lucht-scheef': scheef, 'lucht-jaknik': jaknik, 'lucht-neeschud': neeschud, 'lucht-vogel': vogel,
+export const karhelling = maak({
+  duur: 17000, hoogte: 206, naam: 'Een kar op een vlakke weg en op een helling. De weg draagt de kar, de persoon duwt extra.',
+  teksten: ['Je duwt een kar over een vlakke weg. De weg draagt de kar. Je duwt alleen een beetje.', 'Nu ga je een helling op. De weg draagt de kar nog steeds, zelfs iets minder.', 'Een deel van het gewicht trekt de kar terug. Daarvoor moet je harder duwen.', 'Een klimmend vliegtuig doet hetzelfde: de vleugel draagt, de motoren duwen extra.'],
+  teken(p, k) {
+    const h = -16 * k(1), v = k(3), duw = 34 + 44 * k(2);
+    let s = draai(h, 60, 168, lijn(10, 168, 350, 168, INKT, 5) + schijn(1 - v, vlak(170, 112, 84, 40, HOUT, 4) + rond(188, 158, 9, INKT) + rond(236, 158, 9, INKT) + mens(142, 164, lijn(142, 104, 172, 124, INKT, 7))) + schijn(v, `<path d="M150 146H262Q292 146 300 130Q292 116 262 114H176L152 84H140L150 120Z" fill="#fff" stroke="${INKT}" stroke-width="3" stroke-linejoin="round"/><path d="M196 138L232 138L206 158Z" fill="${VAK}"/>`) + pijl(212, 108, 0, -56, GOED, 7) + pijl(264, 132, duw, 0, HEET, 7));
+    return s + tekst(64, 28, v > .5 ? 'vleugel draagt' : 'weg draagt', { b: 1, k: GOED }) + (k(2) > .5 ? tekst(262, 196, v > .5 ? 'motoren duwen extra' : 'harder duwen', { a: 'middle', b: 1, k: DONKER }) : '');
+  }
+});
+export const ijssteen = maak({
+  duur: 16000, hoogte: 190, naam: 'Een steen glijdt over glad ijs. Zonder remmende kracht houdt hij dezelfde snelheid. Met een duw even groot als de wrijving ook.',
+  teksten: ['Je geeft een steen op glad ijs een zet.', 'Daarna glijdt hij door, ook al duwt niemand meer. Hij houdt zijn snelheid.', 'Op ruw ijs remt de wrijving hem af. Duw je even hard als de wrijving, dan blijft de snelheid ook gelijk.', 'Zo vliegt een vliegtuig door: de stuwkracht is precies even groot als de weerstand.'],
+  teken(p, k) {
+    const x = 60 + 60 * k(1) + 70 * k(2) + 30 * k(3), v = k(3); let s = vlak(8, 140, 344, 28, k(2) > .5 && v < .5 ? '#c3d3dc' : '#dff1f8', 0, KOUD, 2);
+    s += schijn(1 - v, `<path d="M${f1(x - 30)} 138Q${f1(x - 36)} 112 ${f1(x)} 110Q${f1(x + 36)} 112 ${f1(x + 30)} 138Z" fill="${VAK}" stroke="${INKT}" stroke-width="3"/>` + pad([[x, 110], [x, 98], [x + 20, 98]], INKT, 6)) + schijn(v, `<path d="M130 124H242Q272 124 280 108Q272 94 242 92H156L132 62H120L130 98Z" fill="#fff" stroke="${INKT}" stroke-width="3" stroke-linejoin="round"/><path d="M176 116L212 116L186 136Z" fill="${VAK}"/>`);
+    if (k(1) < .3) s += pijl(6, 124, 26, 0, HEET, 6);
+    if (k(2) > .2) { const a = v > .5 ? 122 : x - 38, b = v > .5 ? 286 : x + 38; s += pijl(b, 118, 46, 0, GOED, 6) + pijl(a, 118, -46, 0, FOUT, 6); }
+    return s + tekst(180, 34, k(1) > .5 ? 'snelheid blijft gelijk' : '', { b: 1, k: GOED });
+  }
+});
+
+registreer({ 'lucht-kar': karhelling, 'lucht-ijssteen': ijssteen, 'lucht-lepel': lepel, 'lucht-glijbaan': glijbaan, 'lucht-krappebocht': krappebocht, 'lucht-helling': helling, 'lucht-trapwind': trapwind, 'lucht-scheef': scheef, 'lucht-jaknik': jaknik, 'lucht-neeschud': neeschud, 'lucht-vogel': vogel,
   'lucht-bandpomp': bandpomp, 'lucht-kaarsmolen': kaarsmolen, 'lucht-ballenkar': ballenkar, 'lucht-ventilatorkar': ventilatorkar, 'lucht-versnelling': versnelling, 'lucht-jaloezie': jaloezie, 'lucht-draaimolen': scheveDraaimolen, 'lucht-kruk': kruk, 'lucht-esdoorn': esdoorn,
   'lucht-sprong': sprong, 'lucht-step': step, 'lucht-kussens': kussens, 'lucht-chips': chips, 'lucht-badkuip': badkuip });

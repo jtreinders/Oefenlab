@@ -1,4 +1,5 @@
 import {les, choice, range, metric, begrens} from '../productietechniek/les.js';
+import {fotoBlok} from './fotos.js';
 import {c, lijn, metLabels, pad, r, repeat, text, werkvloer} from '../productietechniek/beeld.js';
 
 const staal = 'url(#snede)';
@@ -26,7 +27,10 @@ function penetrant(p,s,t,v) {
     (s.ontwikkelaar?r(102,86,436,194,`rgba(255,255,255,${s.ontwikkelaar*.82})`,7):'')+
     (s.indicatie?lijn('M216 193l30 -7 33 8 37 -13 45 4',rood,4+10*s.indicatie):'')+
     text(s.indicatie?'Rode indicatie op het oppervlak':'Oppervlak vóór indicatie',320,320);
-  return werkvloer()+proefstuk()+
+  // Spuitbussen en doek: rood is penetrant, wit is ontwikkelaar.
+  const bus = (x,kleur,nevel)=>r(x,38,30,56,kleur,6)+r(x+8,27,14,11,'#526982',2)+(v.flow?repeat(14,i=>{const f=(t*2+i/14)%1;return c(x-3-f*(34+i%4*12),33+f*(96-i%3*7),1.8,nevel,'none');}):'');
+  const spuit = s.klok<2.2 ? bus(238+s.klok*110,'#b61d4f','#b61d4f') : s.klok>4.4&&s.klok<5.6 ? bus(238+(s.klok-4.4)*190,'#f7f7f0','#aab3ad') : '';
+  return werkvloer()+proefstuk()+spuit+
     (s.open?lijn(scheur,'#2c3b4e',6):holte())+
     (s.vulling?`<path d="${scheur}" pathLength="1" stroke="${rood}" stroke-width="3.3" fill="none" stroke-dasharray="${s.vulling} 1"/>`:'')+
     (s.film?r(146,oppervlak-7*s.film,350,7*s.film,`rgba(182,29,79,${s.film})`,1):'')+veeg+
@@ -42,6 +46,7 @@ export const penetrantModule = les({
   model:penetrantModel,draw:penetrant,
   metrics:s=>[metric('Fase',s.klok<3?'Binnendringen':s.klok<4?'Oppervlak afnemen':s.klok<5.3?'Ontwikkelaar aanbrengen':'Indicatie beoordelen'),
     metric('Indicatie',s.indicatie?'Zichtbaar':'Geen zichtbare indicatie')],
+  stapIds:['penetrant-capillair','penetrant-schoon','penetrant-ontwikkelaar','penetrant-beoordelen'],
   steps:[
     ['Capillaire werking','Penetrant bevochtigt de wand van een nauwe opening. Daardoor trekt de vloeistof de open scheur in.',2.5],
     ['Oppervlak afnemen','Overtollige vloeistof verdwijnt van het oppervlak. In de nauwe scheur blijft penetrant achter.',3.7],
@@ -75,15 +80,17 @@ function magneet(p,s,t,v) {
       repeat(Math.round(s.signaal*28),i=>c(319+6*Math.sin(i*9.3),126+i*3.4,1.8,'#882755','none'))+
       text('Hoek tussen veld en scheur',320,318);
   }
+  // De scheur is 45 px diep. De bovenste veldlijnen wijken naar buiten uit, de onderste buigen onder de scheur door.
   const flux = repeat(5,i=>{
     const yy = 149+i*15;
-    const hoogte = 83*s.koppeling*(1-i*.13);
+    const hoogte = s.koppeling*(i<2 ? 34-i*8 : -(196+(i-2)*9-yy));
     const d = `M131 ${yy}Q226 ${yy} 268 ${yy}C286 ${yy} 295 ${yy-hoogte} 320 ${yy-hoogte}S354 ${yy} 372 ${yy}H509`;
     return lijn(d,groen,1.5);
   });
   return werkvloer()+proefstuk()+
-    r(119,111,31,45,'url(#staal)',3)+r(490,111,31,45,'url(#staal)',3)+
-    text('N',134,136)+text('Z',505,136)+
+    lijn('M134 142V92Q134 62 164 62H476Q506 62 506 92V142','#283e50',35)+lijn('M134 142V92Q134 62 164 62H476Q506 62 506 92V142','#8ea2b3',30)+
+    repeat(9,i=>lijn(`M${276+i*11} 46v32`,'#b06a35',6))+(v.flow&&s.ferromagnetisch?repeat(3,i=>c(276+((t*34+i*32)%92),62,3,'#fff','#b06a35')):'')+
+    text('N',134,132)+text('Z',506,132)+
     (v.flow&&s.ferromagnetisch?flux:'')+lijn('M320 142l-3 12 6 14 -3 15','#273a50',4)+
     repeat(33,i=>{
       const f=begrens((s.klok-i*.09)/2.6);
@@ -91,8 +98,8 @@ function magneet(p,s,t,v) {
       const spreiding = 56*(1-f*s.koppeling);
       return c(320+Math.sin(i*2.39)*spreiding,140-3*Math.cos(i)-22*(1-f),1.7,'#85214c','none');
     })+
-    metLabels([['Magnetische deeltjes',92,70,293,132],
-      [s.koppeling>.15?'Lekkend veld':'Zwak of geen lekveld',546,70,349,109,'end'],
+    metLabels([['Magnetische deeltjes',176,102,303,136],['Elektromagneet (juk)',36,34,170,62],
+      [s.koppeling>.15?'Lekkend veld':'Zwak of geen lekveld',474,102,330,s.koppeling>.15?124:140,'end'],
       ['Oppervlaktescheur',90,320,322,156],['Proefstuk',551,320,469,220,'end']]);
 }
 export const magneetModule=les({
@@ -101,9 +108,10 @@ export const magneetModule=les({
     range('hoek','Hoek tussen veld en scheur','°',90,0,90,5)],
   model:magneetModel,draw:magneet,
   metrics:s=>[metric('Lekveld in model',s.koppeling,'rel.',2),metric('Ophoping in model',s.signaal,'rel.',2)],
+  stapIds:['magnetisch-veld','magnetisch-lekveld','magnetisch-richting','magnetisch-materiaal'],
   steps:[
-    ['Veld in het werkstuk','Ferromagnetisch staal biedt een gunstige weg voor de magnetische flux. Het veld loopt tussen de polen door het staal.',2],
-    ['Lekveld','Bij een oppervlaktescheur dwars op het veld wijken veldlijnen uit het materiaal. Deeltjes hopen zich daar op.',5],
+    ['Veld in het werkstuk','Ferromagnetisch staal biedt een gunstige weg voor de magnetische flux. Het veld loopt tussen de polen door het staal.'+fotoBlok('juk'),2],
+    ['Lekveld','Bij een oppervlaktescheur dwars op het veld wijken veldlijnen uit het materiaal. Deeltjes hopen zich daar op.'+fotoBlok('scheur'),5],
     ['Richting telt','Zet de hoek op nul. Dan loopt het veld langs de scheur en volgt in dit onderwijsmodel geen ophoping. Controle in meerdere richtingen helpt verschillende scheuren vinden.',6,'Veldrichting van boven',{hoek:0}],
     ['Materiaal telt','Aluminium is niet ferromagnetisch en geeft hier geen meetbare ophoping. Bij echte inspecties zijn een geschikte procedure en kennis van het materiaal nodig.',6,'Doorsnede',{materiaal:magnetischMateriaal[1]}]
   ]
@@ -172,6 +180,7 @@ export const echoModule=les({
   metrics:s=>[metric('Verstreken meettijd',s.pulstijd,'µs',2),
     metric('Foutecho ontvangen',s.bovenFout&&s.pulstijd>=s.fouttijd?`${s.fouttijd.toFixed(2).replace('.',',')} µs`:'—'),
     metric('Achterwandecho ontvangen',s.pulstijd>=s.wandtijd?`${s.wandtijd.toFixed(2).replace('.',',')} µs`:'—')],
+  stapIds:['ultrasoon-puls','ultrasoon-echo','ultrasoon-achterwand','ultrasoon-grens'],
   steps:[
     ['Puls naar binnen','Een meetkop zendt een korte geluidspuls het staal in. In het model loopt het geluid recht onder de kop. De tijd in het beeld is sterk vertraagd.',1.4],
     ['Echo uit de fout','Een deel van het geluid keert terug bij het foutvlak. De grafiek toont de echo zodra de terugkerende puls de kop bereikt.',2.3],
@@ -230,6 +239,7 @@ export const radioModule=les({
   model:radioModel,draw:radiografie,
   metrics:s=>[metric('Opname',s.opbouw>=1?'Gereed':'Wordt opgebouwd'),
     metric('Relatieve transmissie midden',s.velden[18],'',2),metric('Relatieve transmissie rand',s.velden[1],'',2)],
+  stapIds:['radio-plaat','radio-porie','radio-insluiting','radio-grens'],
   steps:[
     ['Door de plaat','Het materiaal verzwakt de bundel. De detector bereikt op verschillende plekken een andere intensiteit.',3],
     ['Porie','Een holte neemt minder straling weg dan even dik massief staal. Op dit gesimuleerde filmbeeld wordt de plek donkerder.',5,'Virtueel filmbeeld'],

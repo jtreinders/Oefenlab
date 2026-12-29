@@ -3,6 +3,8 @@ import {maakDetailkaart} from '../machines/detailkaart.js';
 import {BREED, CASSETTE, HOOG, begin, kransNr, schakel, schakeltekst, tekenSchakelen} from './schakelbeeld.js';
 import {modules} from './proeven.js';
 import {scenes} from './beelden.js';
+import {fotos} from './fotos.js';
+import {onderdelen} from './onderdelen.js';
 import {oefenvragen} from './oefenvragen.js';
 import '../../gedeeld/uitleghulp.js';
 import {HULP} from './uitleghulp.js';
@@ -30,6 +32,6 @@ const metDetail=Object.fromEntries(Object.entries(scenes).map(([id,scene])=>[id,
   scene(d,p,s,buiten);
 }]));
 
-startLab({id:'fietstechnieklab', modules, scenes:metDetail, oefenvragen, hulp:HULP});
+startLab({id:'fietstechnieklab', modules, scenes:metDetail, oefenvragen, hulp:HULP, onderdelen, fotos});
 kaart=maakDetailkaart(document.getElementById('schakeldetail'),{titel:'Zo wisselt de ketting van kransje',
   breed:BREED,hoog:HOOG,teken,tekst:schakeltekst,haal:detail});

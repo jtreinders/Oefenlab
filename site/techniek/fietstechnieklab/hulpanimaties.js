@@ -26,4 +26,17 @@ export const wind = maak({
   }
 });
 
-registreer({ 'fiets-remspoor': remspoor, 'fiets-wind': wind });
+/** Boeken naar boven: in één keer 6 of in drie keer 2. Evenveel werk, een andere verdeling. */
+export const BOEKEN = { zwaar: { keer: 1, per: 6 }, licht: { keer: 3, per: 2 } };
+export const boeken = maak({
+  duur: 17000, hoogte: 206, naam: 'Zes boeken gaan naar een hoge plank: in één keer, of in drie keer twee.',
+  teksten: ['Zes boeken moeten naar de plank. Je hebt daar even lang de tijd voor.', 'Alles in één keer: je loopt één keer, maar je tilt zwaar.', 'Steeds twee boeken: je tilt licht, maar je moet drie keer.', 'Boven liggen beide keren zes boeken. Kracht en aantal keren ruilen. Zo werkt een licht verzet ook.'],
+  teken(p, k) {
+    const stapel = (x, y, n, kl) => Array.from({ length: n }, (_, i) => vlak(x - 24, y - 11 * (i + 1), 48, 10, i % 2 ? kl : TWEE, 2, INKT, 1.5)).join('');
+    const kolom = (x, naam, per, keer, u, kl) => { const n = Math.min(per * keer, Math.round(u * keer) * per), f = (u * keer) % 1, bezig = u > .01 && u < .99; return lijn(x - 56, 100, x + 56, 100, INKT, 5) + lijn(x - 70, 178, x + 70, 178, INKT, 4) + stapel(x, 99, n, kl) + stapel(x, 177, per * keer - n - (bezig && f < .5 ? per : 0), kl) + (bezig && f < .5 ? stapel(x, 177 - 76 * f * 2, per, kl) : '') + tekst(x, 200, naam, { b: 1 }); };
+    let s = kolom(92, '1 × zwaar', 6, 1, k(1), KOUD) + kolom(268, '3 × licht', 2, 3, k(2), HEET);
+    return s + schijn(k(3), tekst(180, 60, '=', { b: 1, s: 34, k: GOED }));
+  }
+});
+
+registreer({ 'fiets-boeken': boeken, 'fiets-remspoor': remspoor, 'fiets-wind': wind });

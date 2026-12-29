@@ -60,6 +60,14 @@ const bank = {
     q('Waardoor kan de wielvlucht ten opzichte van de weg veranderen bij even lange parallelle armen?', 'Door een kantelende carrosserie', ['Door een korter wordende bovenarm', 'Door een stilstaande demper'], 'Onderscheid de hoek ten opzichte van de carrosserie van die ten opzichte van de weg.', 'De armen houden de fusee parallel aan de carrosserie. Als die rolt, kantelt het wiel mee.'),
     q('Je zet volgen op 0% en rijdt rechts op een drempel. Wat verandert bij een korte bovenarm?', 'Rechts verandert de wielvlucht terwijl de carrosserie horizontaal blijft.', ['Alleen links verandert de wielvlucht.', 'De carrosserie helt mee en beide wielhoeken blijven gelijk.'], 'Bij 0% is de carrosserie in deze proef vastgezet.', 'Vooral het rechterwiel veert in. De ongelijke armlengten laten de fusee kantelen.'),
   ],
+  gewicht: [
+    q('Je remt hard. Welke wielen dragen dan het meest?', 'De voorwielen', ['De achterwielen', 'Alle wielen evenveel'], 'Denk aan de neus van de auto. Gaat die omlaag of omhoog?', 'De remkracht werkt bij de weg, onder het zwaartepunt. Daardoor komt er meer last op de vooras.'),
+    q('Verandert het totale gewicht van de auto als je remt?', 'Nee, alleen de verdeling verandert.', ['Ja, de auto wordt zwaarder.', 'Ja, de auto wordt lichter.'], 'Tel de last van beide assen op, voor en tijdens het remmen.', 'Wat de vooras erbij krijgt, gaat er bij de achteras af.'),
+    q('Je rijdt twee keer zo snel. Hoe verandert de remweg bij dezelfde vertraging?', 'Vier keer zo lang', ['Twee keer zo lang', 'Even lang'], 'Kijk naar het kwadraat in v² / (2a).', '2 × 2 = 4. De remweg groeit met het kwadraat van de snelheid.'),
+    q('Je rijdt twee keer zo snel. Hoe verandert de reactieafstand?', 'Twee keer zo lang', ['Vier keer zo lang', 'Even lang'], 'Tijdens je reactietijd is de snelheid nog constant.', 'Afstand = snelheid × tijd. De reactietijd blijft gelijk.'),
+    q('De pijl in de gripcirkel raakt de rand. Je trapt nog harder op de rem. Wat gebeurt er met de vertraging?', 'Die wordt niet groter.', ['Die wordt twee keer zo groot.', 'Die wordt nul.'], 'Wat betekent de rand van de cirkel?', 'De rand is de grens van de grip. Meer trappen geeft geen extra remkracht. Zonder ABS blokkeren de wielen.'),
+    q('Twee auto’s hebben dezelfde banden en ideale remmen. De ene is twee keer zo zwaar. Wat zegt dit model over de remweg bij een noodstop?', 'Beide remwegen zijn even lang.', ['De zware auto heeft een twee keer zo lange remweg.', 'De zware auto heeft een half zo lange remweg.'], 'Meer massa vraagt meer remkracht. Wat gebeurt er met de grip?', 'De benodigde kracht en de grip worden allebei twee keer zo groot. In het echt kunnen zware voertuigen toch slechter remmen, bijvoorbeeld door hete remmen of andere banden.'),
+  ],
 };
 
 export const roundLength = 6;

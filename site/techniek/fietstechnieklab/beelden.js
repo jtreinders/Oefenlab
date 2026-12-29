@@ -1,5 +1,5 @@
 import {color,bicycle,ratelstraal} from './tekenen.js';
-import {gearing,bikeBrake,dynamics,ebike,elevation,ride} from './proeven.js';
+import {cadence,gearing,bikeBrake,dynamics,ebike,elevation,ride} from './proeven.js';
 import {clamp} from './model.js';
 const {ink,metal,dark,paper,motion,force,electric,gold}=color;
 const TAU=Math.PI*2;
@@ -210,7 +210,7 @@ function brakes(d,p,s,outside){
       }
       d.at(225,201,s.angle,()=>{for(let i=0;i<10;i++)d.at(0,0,i*TAU/10,()=>d.disk(44,0,4,paper));});
     }
-    d.label(276,p.type?196:103,372,104,p.type?'Remschijf':'Velgflank');
+    d.label(276,p.type?196:103,p.type?372:322,p.type?104:84,p.type?'Remschijf':'Velgflank');
   });
   // De rem op het wiel (#1418): het remblok zit op de velg of de klauw op de schijf.
   // Een gestippelde cirkel en lijnen verbinden die plek met de doorsnede rechts.
@@ -290,6 +290,7 @@ function lean(d,p,s,outside){
     pijl(gx,gy,0,Fz);
     pijl(x,y,a.force,0);
     d.stroke([[gx,gy],[x,y]],'#9f8491',1.5);
+    d.klik('Bandcontact',x,y);
     d.text(54,334,'Zwaartekracht en bandkracht',force,14);
   });
   d.part(3,()=>{
@@ -299,7 +300,7 @@ function lean(d,p,s,outside){
     d.disk(cx,cy,radius,null,paper,1);
     const angle=s.angle*0.62, px=cx+Math.cos(angle)*radius,py=cy+Math.sin(angle)*radius;
     d.at(px,py,angle+Math.PI/2,()=>{d.box(-12,-5,24,10,motion,motion);d.stroke([[9,-8],[9,8]],ink,3);});
-    d.arrow(px,py,cx,cy,force,2);
+    d.arrow(px,py,cx,cy,force,2);d.klik('Bochtbaan',cx,cy);
     d.text(459,289,'Bocht van boven',motion);d.text(459,309,'Pijl geeft alleen de richting',dark,13);
   });
   d.part(2,()=>{
@@ -324,6 +325,7 @@ function road(d,p,s,outside){
   bicycle(d,bx-20,y-12,0.16,s.x,s.x,s.x,p.posture+1);
   d.disk(x,y,5,gold);
   if(outside)return;
+  d.klik('Fiets op de heuvel',bx,y-20);
   const a=ride(p,s.x);
   const pijl=d.krachten([a.drag,a.roll,a.climb],80,'N',704,122);
   const parts=[['Lucht',a.drag,force],['Rol',a.roll,gold],['Helling',a.climb,motion]];
@@ -332,12 +334,65 @@ function road(d,p,s,outside){
     d.text(x-38,y-15,name,ink);
     d.stroke([[x,y-8],[x,y+8]],dark);
     pijl(x,y,-value,0,ink);
+    d.klik(['Luchtweerstand','Rolweerstand','Hellingskracht'][i],x,y);
   }));
+}
+
+// Knie van een been van heup tot voet: twee even lange botten, knie naar voren.
+function knie([hx,hy],[vx,vy],bot){
+  const dx=vx-hx,dy=vy-hy,L=Math.min(Math.hypot(dx,dy),2*bot-0.01),h=Math.sqrt(bot*bot-L*L/4);
+  return [hx+dx/2+dy/L*h,hy+dy/2-dx/L*h];
+}
+function trappen(d,p,s,outside){
+  const a=cadence(p),k=0.98,x0=84,y0=238,bb=[x0+113*k,y0+k],heup=[x0+73*k,y0-134*k],crank=p.crank/170*38;
+  const voet=i=>[bb[0]+crank*Math.cos(s.angle+i*Math.PI),bb[1]+crank*Math.sin(s.angle+i*Math.PI)];
+  const been=(i,ink)=>{const v=voet(i),kn=knie(heup,v,92);d.stroke([heup,kn,v],ink,13);d.stroke([[v[0]-8,v[1]+2],[v[0]+17,v[1]+2]],color.ink,8);};
+  d.stroke([[20,302],[468,302]],dark,4);
+  been(1,'#a9b4bf');
+  bicycle(d,x0,y0,k,s.wheel,s.wheel,s.angle);
+  const rv=p.front*0.55,ra=p.rear*0.55;
+  d.part(1,()=>{
+    d.gear(...bb,rv,p.front,s.angle);d.gear(x0,y0,ra,p.rear,s.angle*a.ratio);
+    chainLoop(d,[[bb[0],bb[1],rv,1],[x0,y0,ra,1]],s.angle*p.front/TAU);
+    d.klik('Voorblad',bb[0]+rv*0.7,bb[1]-rv*0.7);d.klik('Tandwiel achter',x0,y0);
+  });
+  d.part(0,()=>{
+    d.stroke([bb,voet(0)],color.ink,9);d.stroke([bb,voet(0)],'#c4d0da',5);been(0,'#5d7f9b');
+    const schouder=[heup[0]+80,heup[1]-36];
+    d.stroke([heup,schouder],'#5d7f9b',20);d.stroke([schouder,[x0+240*k,y0-142*k]],'#5d7f9b',8);d.disk(schouder[0]+15,schouder[1]-17,12,'#e9b18a');
+    const pijl=d.krachten([a.top],78,'N',470,60);
+    [0,1].forEach(i=>{
+      const h=s.angle+i*Math.PI,sin=Math.sin(h+Math.PI/2);
+      if(sin<=0||outside)return;
+      const F=a.top*sin*sin,v=voet(i);pijl(v[0],v[1],-Math.sin(h)*F,Math.cos(h)*F);
+    });
+    d.klik('Trapper',...voet(0));
+  });
+  if(outside)return;
+  // Toerenteller met de zone die de meeste mensen prettig vinden.
+  const cx=590,cy=172,R=88,hoek=n=>Math.PI*(1+clamp(n,0,140)/140);
+  d.part(2,()=>{
+    const boog=(van,tot,ink,b)=>{const pts=[];for(let i=0;i<=24;i++){const h=hoek(van+(tot-van)*i/24);pts.push([cx+R*Math.cos(h),cy+R*Math.sin(h)]);}d.stroke(pts,ink,b);};
+    boog(0,140,'#c9d4de',18);boog(60,100,'#4f9a72',18);
+    for(let n=0;n<=140;n+=20){const h=hoek(n);d.ctx.save();d.ctx.textAlign='center';d.text(cx+(R+22)*Math.cos(h),cy+(R+18)*Math.sin(h)+5,String(n),dark,13);d.ctx.restore();}
+    const h=hoek(a.rpm);d.stroke([[cx,cy],[cx+(R-14)*Math.cos(h),cy+(R-14)*Math.sin(h)]],force,5);d.disk(cx,cy,8,ink);
+    d.ctx.save();d.ctx.textAlign='center';d.text(cx,cy+32,a.rpm>140?'meer dan 140 omw/min':Math.round(a.rpm)+' omw/min',ink,18);d.text(cx,cy+54,a.feel,a.rpm>=60&&a.rpm<=100?'#17703f':force,15);d.ctx.restore();
+    d.klik('Trapfrequentie',cx,cy-R);
+  });
+  // Eén traprondje als afstand op de weg.
+  d.part(3,()=>{
+    const m=45,x=30,y=336;
+    d.stroke([[x,y],[x+a.development*m,y]],motion,9);
+    for(let i=0;i<=Math.min(13,Math.ceil(a.development));i++){d.stroke([[x+i*m,y-9],[x+i*m,y+9]],dark,1.6);}
+    const deel=((s.angle/TAU)%1+1)%1;d.disk(x+deel*a.development*m,y,8,gold);
+    d.klik('Verzet',x+a.development*m/2,y);
+    d.text(530,316,'Eén traprondje:',motion,15);d.text(530,340,a.development.toLocaleString('nl-NL',{maximumFractionDigits:1})+' m vooruit',motion,18);
+  });
 }
 
 export const scenes={
   derailleur:(d,p,s,o)=>drivetrain(d,p,s,o,true),
   ketting:(d,p,s,o)=>drivetrain(d,p,s,o,false),
   naaf:gearbox,vrijloop:freewheel,remmen:brakes,
-  'elektrische-fiets':electricBike,dynamica:lean,rijweerstand:road,
+  'elektrische-fiets':electricBike,dynamica:lean,rijweerstand:road,trapfrequentie:trappen,
 };

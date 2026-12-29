@@ -123,9 +123,13 @@ export function drawing(ctx, focus) {
   function label(x,y,x2,y2,title,ink=color.ink){
     stroke([[x,y],[x2,y2],[x2+8,y2]],ink,1.3);
     disk(x,y,2.6,ink,ink,1);
+    // Witte rand om de letters: het bijschrift blijft leesbaar als het over de tekening valt.
+    ctx.save();ctx.font='700 14px Atkinson Hyperlegible, sans-serif';ctx.lineJoin='round';ctx.strokeStyle='#f7fafc';ctx.lineWidth=5;ctx.strokeText(title,x2+12,y2-5);ctx.restore();
     text(x2+12,y2-5,title,ink,14);
   }
-  return {ctx,stroke,disk,box,text,at,part,arrow,krachten,flow,gear,wheel,spring,actuator,motor,label};
+  // Aanklikbaar punt zonder bijschrift; de werkbank onthoudt de plek.
+  function klik(){}
+  return {ctx,stroke,disk,box,text,at,part,arrow,krachten,flow,gear,wheel,spring,actuator,motor,label,klik};
 }
 
 export function paintBase(ctx, title, mode){

@@ -46,5 +46,10 @@ export const calculations = {
     const depth=12+8*n;
     return [`Een civiel onderzoeksvaartuig is ${depth} m diep. De waterdichtheid is 1025 kg/m³ en de druk aan het oppervlak 101,325 kPa.`,
       'Bereken de absolute waterdruk.',101.325+1.025*G*depth,'kPa','Gebruik p = p₀ + ρgh. Deel de hydrostatische term door 1000 om kPa te krijgen.'];
+  },
+  roerdoorsnede(n) {
+    const force=60+15*n, arm=50+10*n;
+    return [`Het roer duwt met ${force} kN opzij. De afstand tot het draaipunt van het schip is ${arm} m.`,
+      'Bereken het draaimoment.',force*arm/1000,'MN·m','Moment = kracht × arm. Deel kN·m door 1000 om MN·m te krijgen.'];
   }
 };

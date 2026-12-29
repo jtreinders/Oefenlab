@@ -1,7 +1,7 @@
 import { leesGetal } from '../plclab/kern.js';
 import {
   analysis, bridge, calibration, defaults, disturbances, encoder, flow, g, imperfections, level,
-  newProbe, plant, position, pressure, regulate, spectrum, temperature, transmitter, trigger, vibration
+  magneticAngle, newProbe, plant, position, pressure, regulate, spectrum, temperature, transmitter, trigger, vibration
 } from './model.js';
 import { bySensor, modules, plantFields, sensorFields, settings, uitlegStappen } from './lessen.js';
 import { draw, vibrateSamples } from './beeld.js';
@@ -52,6 +52,8 @@ let educationalLevel = Number(read('niveau', 0));
 if (![0, 1, 2].includes(educationalLevel)) educationalLevel = 0;
 const progress = read('voortgang', {});
 const process = { ...defaults };
+const uartInput = new URLSearchParams(location.search).get('uart');
+const uartByte = /^\d{1,3}$/.test(uartInput ?? '') && Number(uartInput) <= 255 ? Number(uartInput) : null;
 const states = new Map();
 const rounds = new Map();
 const onderzoekWerk = read('onderzoek', {});
@@ -65,7 +67,8 @@ function stateFor(m) {
     const probes = new Map(m.sensors.map(sensor => [
       sensor.id, { config: { ...disturbances, lag: sensor.lag, resolution: sensor.resolution,
         noise: ['encoders', 'scope', 'signaal'].includes(m.id) ? 0 : disturbances.noise },
-      settings: { ...settings }, connected: true, memory: newProbe(), zero: 0 }
+      settings: { ...settings, ...(sensor.id === 'scope' && uartByte !== null
+        ? {shape:'uart', uartByte, amplitude:3.3, triggerLevel:1.6, falling:true, channelB:false} : {}) }, connected: true, memory: newProbe(), zero: 0 }
     ]));
     states.set(m.id, {
       probes, sensor: m.sensors[0].id, comparison: '', view: m.id === 'pid' ? 'pid' : 'cut',
@@ -94,6 +97,7 @@ function measures(id, p, k, st, m) {
     case 'kracht': return bridge(p, k, id);
     case 'positie': return position(id, p, k);
     case 'encoders': {
+      if (id === 'magnetic') return magneticAngle(angle, p.rpm, k.gap, k.lines);
       const value = encoder(angle - (id === 'incremental' ? st.baseline : 0), p.rpm, k.lines, id);
       value.extra = id === 'incremental' ? [value.pulses, 'Hz', 'Pulsfrequentie A']
         : [360 / k.lines, '°', 'Sectorresolutie'];
@@ -465,7 +469,9 @@ function renderViewer() {
     if (module.id === 'encoders' && reading.value != null && fault === 'ok') {
       html += tile('Toerental', quantity(reading.rpm, 'omw/min', 0));
       if (instrument.id === 'absolute') html += tile('Graycode', reading.gray);
-      else {
+      else if (instrument.id === 'magnetic') {
+        html += tile('Hall X / Y', quantity(reading.bx, 'mT') + ' / ' + quantity(reading.by, 'mT'));
+      } else {
         html += tile('A / B / Z', reading.channel.join(' / ') + ' / ' + reading.index);
         html += tile('Hoek per flank', quantity(360 / (4 * k.lines), '°'));
       }
@@ -483,6 +489,7 @@ function renderViewer() {
     if (!connected) textIfChanged(status, 'Instrument A is losgekoppeld.');
     else if (reading.value == null) {
       textIfChanged(status, fault === 'open' ? 'Geen meting: onderbroken verbinding.'
+        : instrument.id === 'magnetic' ? 'Geen hoekmeting: de luchtspleet is te groot.'
         : module.id === 'signaal' ? 'Stel de bovengrens hoger in dan de ondergrens.'
           : instrument.id === 'mag' ? 'Te weinig geleidbaarheid: deze meter heeft minstens 5 µS/cm nodig.'
             : ['ultra', 'radar'].includes(instrument.id) ? 'De vloeistofspiegel zit in de blinde zone van de meetkop.'
@@ -495,7 +502,8 @@ function renderViewer() {
       const stable = trigger(k, reading.value) != null && fault !== 'low' && fault !== 'stuck' && (k.triggerChannel !== 'b' || k.channelB);
       const words = stable ? 'Trigger vergrendeld.' : 'Vrijlopende tijdbasis. Kies een geldig triggerniveau en kanaal.';
       const channels = k.channelB ? ' Kanaal A: doorgetrokken. Kanaal B: gestreept.' : ' Alleen kanaal A aangesloten.';
-      textIfChanged(status, words + channels);
+      const source = k.shape === 'uart' ? ' Virtueel UART-meetpunt met databyte 0x' + (k.uartByte ?? 0x53).toString(16).padStart(2, '0').toUpperCase() + '.' : '';
+      textIfChanged(status, words + channels + source);
     } else if (view === 'pid') textIfChanged(status, symbols[st.symbol][1]);
     else if (view === 'wave') textIfChanged(status, 'Tijdsignaal. Elke seconde bevat 128 meetpunten.');
     else if (view === 'spectrum') textIfChanged(status, 'Frequentieanalyse van één seconde. Elke staaf is één frequentieband van 1 Hz.');
@@ -830,7 +838,7 @@ work.addEventListener('submit', event => {
   work.querySelector(r.correct || r.showAnswer ? '[data-action="next-question"]' : '[name="answer"]').focus();
 });
 
-let inView = true;
+let inView = false;
 let viewerInView = true;
 const brief = $('#mobielmeting');
 new IntersectionObserver(([entry]) => { inView = entry.isIntersecting; }).observe(canvas);

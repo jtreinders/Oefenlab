@@ -189,6 +189,8 @@ function batch(p, fault, time = 0) {
     storage: s.level, massUnit: 'kg',
     readings: [...metrics('Omzetting A', x, 'B in opgeloste stoffen (mol)', x),
       reading('Temperatuur', s.temperature, '°C'), reading('Vatinhoud', s.level, 'kg'),
+      reading('Volle batches in 8 uur zonder omsteltijd', Math.floor(480 / total), 'stuks'),
+      reading('Resterende tijd na die batches', 480 % total, 'min'),
       reading('Product B in afvoer (A+B)', p.concentration * s.drain * x, 'mol')],
     energy: energy(heat * s.warm, heat * (s.warm - s.cool), heat * s.cool, 'Warmte in batch', 'Koelwarmte afgevoerd', 'MJ'),
     charts: [chart('Batchtijd (min)', ticks, curve('Temperatuur', '°C', ticks.map(ti => snapshot(ti).temperature)),

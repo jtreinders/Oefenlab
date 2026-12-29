@@ -364,7 +364,7 @@ function updateLesson(reset) {
 }
 
 // ---------- Oefenen op het model (gedeelde techniekmotor, zie ../oefenen/LEESMIJ.md) ----------
-const NIVEAUS = [['0', 'Basis (vmbo)'], ['1', 'Gevorderd (mbo)'], ['2', 'Verdieping (hbo)']];
+const NIVEAUS = [['0', 'Basis'], ['1', 'Gevorderd'], ['2', 'Verdieping']];
 let niveau = 0;
 try { niveau = Math.min(2, Math.max(0, Number(localStorage.getItem('gebouwinstallatielab-niveau')) || 0)); } catch {}
 // Eén paneel en één motor: een lopende ronde blijft bewaard bij wisselen van tab of onderdeel.
@@ -373,9 +373,9 @@ const oefen = maakOefenen({ panel: oefenpaneel, lab: 'gebouwinstallatielab', niv
 
 function renderPractice() {
   graphData = [];
-  work.innerHTML = `<div class="oef-niveaukeuze card"><label for="oef-niveau">Niveau</label>
+  work.innerHTML = `<div class="oef-niveaukeuze card"><label for="oef-niveau">Moeilijkheid</label>
       <select id="oef-niveau">${NIVEAUS.map(([v, t]) => `<option value="${v}" ${Number(v) === niveau ? 'selected' : ''}>${t}</option>`).join('')}</select>
-      <details class="info"><summary aria-label="Uitleg over het niveau">?</summary><p>Bij Basis oefen je met kijken, voorspellen en instellen. Bij Gevorderd en Verdieping reken je ook met de meetwaarden.</p></details></div>`;
+      <details class="info"><summary aria-label="Uitleg over de moeilijkheid">?</summary><p>Bij Basis oefen je met kijken, voorspellen en instellen. Bij Gevorderd en Verdieping reken je ook met de meetwaarden.</p></details></div>`;
   work.append(oefenpaneel);
   $('#oef-niveau').onchange = event => {
     niveau = Number(event.target.value);

@@ -1,3 +1,5 @@
+import {regelDetails} from './onderdelen.js';
+import {lineair, lineaireHulp} from './lineair.js';
 import {start, node, range, select, button, readings, fmt, reducedMotion, oefenReadings, metricEntries, stapTeksten} from '../mechatronica/lab.js';
 import {chart} from '../mechatronica/grafiek.js';
 import {defaults, initial, step, dt, rpm, flows, disturbanceAt, targetFor, targetUnit, response, frequency, margins} from './model.js';
@@ -28,6 +30,7 @@ function session(module,{controls,stage,meter,status,actions,plots}) {
   const knobs=node('div', undefined,{className:'mc-grid'});
   controls.append(settings,knobs);
   const drawMachine=processDrawing(stage);
+  const drawDetails=regelDetails(stage);
   const output=chart(plots,'Procesrespons',[
     {key:'y',label:'Werkelijke waarde'},{key:'goal',label:'Gewenste waarde'},{key:'measure',label:'Gemeten waarde'},
     ...(compare[module.id]?[{key:'ref',label:compare[module.id]+' ter vergelijking'}]:[])
@@ -67,6 +70,7 @@ function session(module,{controls,stage,meter,status,actions,plots}) {
   function paint() {
     const unit=targetUnit[p.plant];
     drawMachine(p,s);
+    drawDetails(p,s);
     output(rows);
     actionGraph(rows);
     const settled=s.t>=5 && s.t-s.lastOutside>=5;
@@ -117,8 +121,15 @@ function session(module,{controls,stage,meter,status,actions,plots}) {
     paint();
     if(s.t>=60) pause();
   }
+  let visible=false;
+  new IntersectionObserver(([entry])=>{visible=entry.isIntersecting;}).observe(stage);
   function frame(now) {
     if(!running)return;
+    if(!visible||document.hidden||window.OefenlabAnimatie?.paused){
+      last=0;
+      raf=requestAnimationFrame(frame);
+      return;
+    }
     elapsed+=last?Math.min(.15,(now-last)/1000)*3:0;
     last=now;
     if(elapsed>=.1) {advance(.1);elapsed-=.1;}
@@ -126,6 +137,8 @@ function session(module,{controls,stage,meter,status,actions,plots}) {
   }
   function pause() {running=false;cancelAnimationFrame(raf);play.textContent='Start';}
   function run() {
+    if(reducedMotion.matches)return;
+    window.OefenlabAnimatie?.pause(false);
     if(s.t>=60) restart();
     running=true;last=0;elapsed=0;play.textContent='Pauzeer';raf=requestAnimationFrame(frame);
   }
@@ -177,7 +190,7 @@ function session(module,{controls,stage,meter,status,actions,plots}) {
     if(!ov){if(oefenBeeldActief){oefenBeeldActief=false;paint();}return;}
     oefenBeeldActief=true;pause();
     const pp=naarModel(module,ov.params), r=simuleer(pp);
-    drawMachine(pp,r.s);output(r.rows);actionGraph(r.rows);
+    drawMachine(pp,r.s);drawDetails(pp,r.s,true);output(r.rows);actionGraph(r.rows);
     status.textContent='';
     oefenReadings(meter,metricEntries(module,ov.params,ov.t),ov.dek,ov.markeer);
   }
@@ -245,8 +258,8 @@ stapTeksten({
   reken:['Kies de formule, vul de waarden in en reken uit.','Bij welke temperatuur gaat de kachel aan?'],
   mix:['Alle soorten vragen van dit onderdeel gemengd.','Benoem, voorspel, stel in en reken.']
 });
-start(modules.map(lesson=>{
+start([...modules.map(lesson=>{
   const module=koppel({...lesson});
   module.mount=ctx=>module.id==='staprespons'?stepResponse(module,ctx):module.id==='bode'?bode(module,ctx):session(module,ctx);
   return module;
-}),{hulp:HULP});
+}), ...lineair],{hulp:{...HULP,...lineaireHulp}});
