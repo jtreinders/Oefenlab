@@ -17559,5 +17559,25 @@
     "bewijsbestanden": [
       "techniek/vermogenselektronicalab/index.html"
     ]
+  },
+  {
+    "id": "koken-bruin-bakken",
+    "publicatiedatum": null,
+    "titel": "Nieuw lab: Bruin bakken",
+    "omschrijving": "Bij Koken staat het lab Bruin bakken. Je ontdekt waarom een korst bruin wordt, waarom nat vlees grijs blijft en wanneer friet te bruin is.",
+    "vak": "koken",
+    "lab": "koken/bruin-bakken/index.html",
+    "onderdeel": null,
+    "url": null,
+    "type": "nieuw",
+    "prs": [
+      2868
+    ],
+    "status": "concept",
+    "publicatiebewijs": null,
+    "bewijsbestanden": [
+      "koken/bruin-bakken/index.html",
+      "onderdelen.js"
+    ]
   }
 ]
