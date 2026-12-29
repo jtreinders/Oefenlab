@@ -189,7 +189,7 @@ with sync_playwright() as pw:
         phone.locator("#demo").tap()
         expect(phone.locator("#pause")).to_be_enabled()
         phone.locator("#pause").tap()
-        expect(phone.locator("#pause")).to_have_text("Hervatten")
+        expect(phone.locator("#pause")).to_have_text("Afspelen")
         paused = phone.locator("#stage .cargo").get_attribute("y")
         phone.wait_for_timeout(160)
         assert paused == phone.locator("#stage .cargo").get_attribute("y")

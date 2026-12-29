@@ -117,7 +117,7 @@ with sync_playwright() as pw:
     desktop.locator('[data-key="fault"]').select_option("ok")
     expect(readout(desktop, "Instrument A")).not_to_have_text("—")
     desktop.get_by_role("button", name="Leg meetpunt vast").click()
-    expect(desktop.get_by_role("table")).to_be_visible()
+    expect(desktop.get_by_role("region", name="Vastgelegde meetreeks").get_by_role("table")).to_be_visible()
     with desktop.expect_download() as exported:
         desktop.get_by_role("button", name="Download meetreeks").click()
     csv = exported.value.path().read_text(encoding="utf-8-sig")

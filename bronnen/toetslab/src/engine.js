@@ -131,9 +131,17 @@ function pickQuestions(bank,st){
 const maxP=q=>q.p||1;
 
 /* ============================================================ STARTSCHERM */
+// Zoals bij Zo leer je dit kan kader de onderbouwvragen van gemengde
+// techniekbanken gebruiken. TL en mbo zijn geen vervanging voor kader.
+function filterNiveau(bank, keuze){
+  const niveaus=bank.niveaus||[];
+  if(niveaus.includes(keuze)) return keuze;
+  if(keuze==='vmbo-kgt' && bank.vak==='techniek' && niveaus.includes('hbo') && niveaus.includes('vmbo-bk')) return 'vmbo-bk';
+  return '';
+}
 function renderHome(){ if(TOETSLAB.ruimInvoerOp)TOETSLAB.ruimInvoerOp(); CUR=null; setVak(SEL.vak);
   const B=TOETSLAB.banken, vakken=[...new Set(B.map(b=>b.vak))], jaren=[...new Set(B.flatMap(b=>b.jaren||[]))].sort(), nivs=NIVEAUS.filter(([k])=>B.some(b=>(b.niveaus||[]).includes(k)));
-  const match=B.filter(b=>(!SEL.vak||b.vak===SEL.vak)&&(!SEL.jaar||(b.jaren||[]).includes(SEL.jaar))&&(!SEL.niv||(b.niveaus||[]).includes(SEL.niv)));
+  const match=B.filter(b=>(!SEL.vak||b.vak===SEL.vak)&&(!SEL.jaar||(b.jaren||[]).includes(SEL.jaar))&&(!SEL.niv||filterNiveau(b,SEL.niv)));
   const seg=(id,opts,cur)=>`<div class="ol-seg" id="${id}" role="group">${opts.map(([v,t])=>`<button type="button" data-v="${v}" aria-pressed="${String(v)===String(cur)}">${t}</button>`).join('')}</div>`;
   view.innerHTML=`<section class="ol-card"><h2 class="ol-h2">Kies je toets</h2>
     <div class="filters"><div><span class="ol-label">Vak</span>${seg('fvak',[['','alle'],...vakken.map(v=>[v,VAKKEN[v]||v])],SEL.vak)}</div>
@@ -147,12 +155,14 @@ function renderHome(){ if(TOETSLAB.ruimInvoerOp)TOETSLAB.ruimInvoerOp(); CUR=nul
    <p class="ol-muted small">Je antwoorden en scores blijven alleen in deze browser. Er wordt niets opgestuurd.</p>`;
   const wire=(id,key,cast)=>view.querySelectorAll('#'+id+' button').forEach(b=>b.onclick=()=>{ SEL[key]=cast(b.dataset.v); saveJ('toetslab-keuze',SEL); renderHome(); });
   wire('fvak','vak',String); wire('fjaar','jaar',Number); wire('fniv','niv',String);
-  view.querySelectorAll('[data-open]').forEach(b=>b.onclick=()=>renderToets(b.dataset.open));
+  view.querySelectorAll('[data-open]').forEach(b=>b.onclick=()=>renderToets(b.dataset.open,SEL.niv));
 }
 
 /* ============================================================ TOETSPAGINA (instellen) */
-function renderToets(id){ if(TOETSLAB.ruimInvoerOp)TOETSLAB.ruimInvoerOp(); const b=TOETSLAB.banken.find(x=>x.id===id); if(!b) return renderHome(); setVak(b.vak);
-  const pref=loadJ('toetslab-pref-'+id,{}); const niv=pref.niv&&b.niveaus.includes(pref.niv)?pref.niv:(SEL.niv&&b.niveaus.includes(SEL.niv)?SEL.niv:b.niveaus[0]);
+function renderToets(id,filter){ if(TOETSLAB.ruimInvoerOp)TOETSLAB.ruimInvoerOp(); const b=TOETSLAB.banken.find(x=>x.id===id); if(!b) return renderHome(); setVak(b.vak);
+  const pref=loadJ('toetslab-pref-'+id,{}); const gekozen=filterNiveau(b,filter);
+  const niv=gekozen|| (b.niveaus.includes(pref.niv)?pref.niv:b.niveaus[0]);
+  if(gekozen && gekozen!==pref.niv) delete pref.lds;
   const st={niv,mode:pref.mode||'oefen',n:[0,10,15,25].includes(pref.n)?pref.n:15,soort:pref.soort||'alle',wordAntw:pref.wordAntw!==false,lds:pref.lds&&pref.lds.length?pref.lds:b.leerdoelen.map(l=>l.id)};
   if(b.generatief||b.jaarKeuze){
     st.jaar=b.jaren.includes(SEL.jaar)?SEL.jaar:(b.jaren.includes(pref.jaar)?pref.jaar:0);
