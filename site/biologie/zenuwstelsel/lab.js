@@ -1,15 +1,20 @@
 import { startLab } from '../labschil.js';
 import { laadOrganen } from '../processen.js';
-import { LEVELS } from './vragen.js';
+import { LEVELS as VWO_LEVELS } from './vragen.js';
 import { SCENES, laadSnee, raakGebied } from './beeld.js';
 import { laadBrein } from './processen.js';
 import { FOTOS } from './foto.js';
-import { HULP } from './uitleghulp.js';
-import { SITUATIES, REEKSEN, NASLAG, LEGENDA, STAND, beschrijf } from './inhoud.js';
+import { HULP as VWO_HULP } from './uitleghulp.js';
+import * as HAVO from './havo.js';
+import { kiesNiveau } from '../niveaukeuze.js';
+import { SITUATIES as VWO_SITUATIES, REEKSEN as VWO_REEKSEN, NASLAG, LEGENDA, STAND, beschrijf } from './inhoud.js';
 
+const NIV = kiesNiveau('zenuwstelsel', { extra: 'de bloed-hersenbarrière, spierspoeltjes en peeslichaampjes, de thalamus, basale ganglia en het beloningscentrum' });
+const { LEVELS, HULP, SITUATIES, REEKSEN } = NIV === 'havo' ? HAVO : { LEVELS: VWO_LEVELS, HULP: VWO_HULP, SITUATIES: VWO_SITUATIES, REEKSEN: VWO_REEKSEN };
+const HAVO_IDS = new Set(HAVO.REEKSEN.flatMap(r => r.stappen.map(x => x.id)));
 await Promise.all([laadOrganen(), laadSnee(), laadBrein()]);
 startLab({
-  app: 'zenuwstelsel', levels: LEVELS, scenes: SCENES, situaties: SITUATIES, reeksen: REEKSEN, naslag: NASLAG, legenda: LEGENDA, stand: STAND, fotos: FOTOS, hulp: HULP, hoog: ['proces', 'kring'], beschrijf,
+  app: NIV === 'havo' ? 'zenuwstelsel_havo' : 'zenuwstelsel', levels: LEVELS, scenes: SCENES, situaties: SITUATIES, reeksen: REEKSEN, naslag: NASLAG, legenda: LEGENDA, stand: STAND, fotos: FOTOS, hulp: HULP, nivlabel: id => HAVO_IDS.has(id) ? '' : ' <span class="nivlabel">vwo</span>', hoog: ['proces', 'kring'], beschrijf,
   vrijIntro: 'Tik op een knie, knip een zenuw door, wijs gebieden in de hersenen aan en schakel van rust naar actie.',
   start: { scene: { type: 'reflex' }, titel: 'Zenuwstelsel en reflexen', tekst: 'Kies een onderdeel. Hier zie je het beeld bij elke vraag.' }
 });

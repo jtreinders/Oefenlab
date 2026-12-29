@@ -42,3 +42,8 @@ export function kiesVragen(vragen, gens) {
   const naam = v => typeof v === 'function' ? v().gen : v.gen;
   return gens.map(x => { const v = vragen.find(q => naam(q) === x) || vragen.find(q => typeof q === 'function' && naam(q).startsWith(x)); if (!v) throw new Error(`Vraag ${x} bestaat niet`); return v; });
 }
+/** Hulpteksten bij de gekozen stappen: `over` vervangt velden, en verwijzingen naar stappen die er niet zijn vallen weg. */
+export function kiesHulp(HULP, REEKSEN, over = {}) {
+  const ids = new Set(REEKSEN.flatMap(r => r.stappen.map(s => s.id))), schoon = l => l && l.filter(x => !x.stap || ids.has(x.stap));
+  return Object.fromEntries([...ids].filter(id => HULP[id] || over[id]).map(id => { const h = { ...HULP[id], ...over[id] }; ['voorkennis', 'verder'].forEach(k => { if (h[k]) { h[k] = schoon(h[k]); if (!h[k].length) delete h[k]; } }); if (h.meer === null) delete h.meer; return [id, h]; }));
+}
