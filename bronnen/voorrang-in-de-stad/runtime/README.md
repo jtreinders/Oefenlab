@@ -17,3 +17,5 @@ Kaartdata blijven momenteel buiten GitHub. Een toekomstige reguliere artifact-SF
 ## Lokale controles
 
 `node --test bronnen/voorrang-in-de-stad/runtime/vlucht.test.mjs` test de geïsoleerde vliegbeweging en dekking. Voor echte browserproeven is lokale of bestaande live kaartdata vereist; test dezelfde webingang bij 390 en 1280 px, doorrijdend verkeer tijdens fly-over, stoppen/hoogte/reset, terug naar menu en gewone rit, de `#examen`- en `#varen`-ingangen. Geen kaartdownload door een gewone CI-run.
+
+De algemene lokale browsertest heeft uitsluitend voor het exacte bestand `voorrang-in-de-stad/net.bin` een verwachte 404 wanneer dit bestand aantoonbaar ontbreekt uit deze checkout. In dat geval moet de echte pagina expliciet melden dat de kaart niet geladen kon worden; iedere andere 4xx/5xx, JS-fout en externe aanvraag blijft een fout. Met beschikbare lokale kaartdata geldt deze uitzondering niet. Dit is geen vervanging van de hierboven beschreven WebGL-proef met echte data.

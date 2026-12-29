@@ -199,10 +199,10 @@ function startVlucht() {
   if (boot() || INGANG !== 'verkeer') return;
   if (!dek(kijkpunt[0], kijkpunt[1])) { const [x0, y0] = D.x0 || [-2000,-2000]; const b = D.blok.map(k => k.split('_').map(Number)).map(([i,j]) => [x0+i*500+250,y0+j*500+250]); b.sort((a,b) => Math.hypot(a[0]-kijkpunt[0],a[1]-kijkpunt[1])-Math.hypot(b[0]-kijkpunt[0],b[1]-kijkpunt[1])); if (!b.length) return; kijkpunt = [...b[0],0]; }
   vlucht = new Vlucht(kijkpunt, draai); wisVluchtInvoer(); vluchtT = vluchtGrond = 0;
-  S.fase = 'kijk'; S.cam = 0; w.mid = [vlucht.x,vlucht.y]; beeld.s.fog.near = 140; beeld.s.fog.far = 330;
+  S.fase = 'kijk'; S.cam = 0; w.mid = [vlucht.x,vlucht.y]; vlucht.mist=[beeld.s.fog.near,beeld.s.fog.far]; beeld.s.fog.near = 140; beeld.s.fog.far = 330;
   cv.setAttribute('aria-label','3D-fly-over van de omgeving'); scherm(); vluchtUI(); $('vliegvoor').focus({preventScroll:true});
 }
-function stopVlucht() { if (!vlucht) return; vlucht.stil(); vlucht = null; wisVluchtInvoer(); cv.setAttribute('aria-label','3D-beeld van het kruispunt'); if (beeld?.s.fog) { beeld.s.fog.near = 80; beeld.s.fog.far = 265; } }
+function stopVlucht() { if (!vlucht) return; vlucht.stil(); const mist=vlucht.mist; vlucht = null; wisVluchtInvoer(); cv.setAttribute('aria-label','3D-beeld van het kruispunt'); if (beeld?.s.fog) { beeld.s.fog.near = mist[0]; beeld.s.fog.far = mist[1]; } }
 function vluchtUI() { if (!vlucht) return; $('vluchthoogte').value = Math.round(vlucht.hoogte); $('vluchthoog').textContent = Math.round(vlucht.hoogte) + ' m'; $('vluchtauto').setAttribute('aria-pressed', String(vlucht.auto)); $('vluchtstatus').textContent = vlucht.rand ? 'Rand van de kaart. Draai om.' : vlucht.auto ? 'Automatisch vliegen' : 'Vrij rondkijken'; }
 function vluchtStap(dt) {
   const actief = naam => flyTouch.has(naam) || Object.entries(flyKeys).some(([k,v]) => v && FLYKEY[k] === naam);
