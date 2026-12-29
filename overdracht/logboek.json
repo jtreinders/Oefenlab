@@ -16824,6 +16824,27 @@
     ]
   },
   {
+    "id": "verkeersexamen-fiets-tegel",
+    "publicatiedatum": null,
+    "titel": "Nieuw: Verkeersexamen fiets",
+    "omschrijving": "Fiets een oefenexamen door Groningen met 11 controleposten. Je oefent eerst met hulp en ziet daarna per post wat goed ging.",
+    "vak": null,
+    "lab": null,
+    "onderdeel": "Verkeersexamen fiets",
+    "url": "index.html",
+    "type": "nieuw",
+    "prs": [
+      2752,
+      2761
+    ],
+    "status": "concept",
+    "publicatiebewijs": null,
+    "bewijsbestanden": [
+      "index.html",
+      "img/homepage/verkeersexamen-fiets.svg"
+    ]
+  },
+  {
     "id": "techniek-moeilijkheid-bij-oefenen",
     "publicatiedatum": null,
     "titel": "Techniek: moeilijkheid kies je bij Oefenen",
@@ -16834,8 +16855,8 @@
     "url": null,
     "type": "verbeterd",
     "prs": [
-        2763
-      ],
+      2763
+    ],
     "status": "concept",
     "publicatiebewijs": null,
     "bewijsbestanden": [
