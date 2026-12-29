@@ -25,3 +25,4 @@ test('stoeprandtoelating doorbreekt geen water, muur, gebouw, boom, auto, kaartg
   v.reset();loop(v,{voor:1},160,meet,vrij,(x,y)=>x<5);assert.ok(v.x+v.p.l<5.001);
  }
 });
+

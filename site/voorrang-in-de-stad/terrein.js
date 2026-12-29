@@ -20,3 +20,4 @@ export class Terrein {
  if(!q){this.stil();this.bericht='Geen vrije ondergrond hier. Draai om of kies terug naar start.';return;}
  this.x=x;this.y=y;this.z=q.z;this.h=h;this.grondsoort=q.soort;this.bericht='';}
 }
+
