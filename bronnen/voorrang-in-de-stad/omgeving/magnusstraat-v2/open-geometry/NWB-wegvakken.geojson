@@ -1,0 +1,4 @@
+{"type":"FeatureCollection",
+"features":[
+{"type":"Feature","geometry":{"type":"MultiLineString","coordinates":[[[229509.311999999,583585.1330000013],[229514.3599999994,583586.0500000007],[229631.21799999848,583648.0520000011]]]},"properties":{"wvk_id":459567008}}
+]}
