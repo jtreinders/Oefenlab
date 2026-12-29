@@ -738,7 +738,7 @@ window.HULP_STOFFEN = {
     snap: `<p>Haal je de twee woorden door elkaar? Denk aan koffiezetten.</p>
 <ul><li><b>Residu</b> lijkt op <i>rest</i>: de koffiedik die in het filter blijft.</li><li><b>Filtraat</b> gaat door het <i>filter</i>: de koffie in de kan.</li></ul>`
   },
-  'sf-oplossing': {
+  'sf-oplossing': { voorkennis: [{ naar: 'stoffenlab.html', tekst: 'Stoffen', waarom: 'Daar leer je het verschil tussen een oplossing en een ander mengsel.' }],
     snap: `<p>Een voetbaldoel heeft een net. Een bal blijft erin hangen. Gooi je een hand zand, dan vliegt die er zo doorheen.</p>
 <p>Een korrel krijt is de bal: miljarden deeltjes aan elkaar. Een opgeloste stof is het zand: <b>losse deeltjes</b>, veel te klein voor het filter.</p>`
   },
@@ -764,7 +764,7 @@ window.HULP_STOFFEN = {
     meer: `<p>In warme landen doet de <b>zon</b> dit werk. Zeewater stroomt in grote, ondiepe bakken. Het water verdampt langzaam. Na weken ligt er een laag wit zout.</p>
 <p>Het water hoeft dus niet te koken. Verdampen kan ook bij een gewone temperatuur. Het duurt alleen langer.</p>`
   },
-  'sk-destilleren': {
+  'sk-destilleren': { voorkennis: [{ naar: '../natuurkunde/waterlab/index.html', tekst: 'Water', waarom: 'Daar zie je hoe water verdampt en condenseert.' }],
     snap: `<p>Het lijkt moeilijk, maar je kent het van een pan met een deksel. Water verdampt, raakt het koude deksel en wordt weer druppels.</p>
 <ol><li><b>Verwarmen:</b> er ontstaat damp.</li><li><b>Koelen:</b> de damp wordt weer vloeistof.</li><li><b>Opvangen:</b> de druppels komen in een ander glas.</li></ol>
 <p>De stof met het laagste kookpunt gaat vooral als eerste over.</p>`
@@ -921,7 +921,7 @@ window.HULP_STOFFEN = {
   /* ---------- Atomen en ionen: elementen en verbindingen ---------- */
   'sv-groepen': { geen: 'noemt de indeling; het verschil zelf staat bij Stoffen' },
   'sv-scheiden': { geen: 'het verschil met ontleden komt bij de volgende stap' },
-  'sv-verbinding': {
+  'sv-verbinding': { voorkennis: [{ naar: 'stoffenlab.html', tekst: 'Stoffen', waarom: 'Daar leer je wat een zuivere stof en wat een mengsel is.' }],
     snap: `<p>Scheiden en ontleden lijken op elkaar. Denk aan een doos met torentjes en losse blokjes.</p>
 <ul><li><b>Scheiden</b> is sorteren. De torentjes blijven heel.</li><li><b>Ontleden</b> is een torentje zelf uit elkaar halen. Dan krijg je iets nieuws.</li></ul><div data-uh-anim="sv-bouwsels"></div>`
   },
@@ -1117,6 +1117,25 @@ window.HULP_VERVOLG = Object.assign(window.HULP_VERVOLG || {}, { materialenlab: 
   { naar: 'constructielab/index.html', tekst: 'Bruggen en constructies', waarom: 'Daar zie je welke delen van een brug trek en druk te verduren krijgen.' },
   { naar: '../scheikunde/materialen/index.html', tekst: 'Materialen', waarom: 'Voor havo en vwo: daar verklaar je de eigenschappen van een materiaal uit de bouw.' }
 ] });
+window.HULP_VERVOLG = Object.assign(window.HULP_VERVOLG || {}, {
+  stoffenlab: [
+    { naar: 'scheidingslab.html', tekst: 'Scheidingsmethoden', waarom: 'Daar haal je de stoffen in een mengsel weer uit elkaar.' },
+    { naar: 'deeltjeslab.html', tekst: 'Atomen en ionen', waarom: 'Daar kijk je waar een stof uit bestaat.' }
+  ],
+  scheidingslab: [
+    { naar: 'koolstof/index.html', tekst: 'Aardolie en kunststoffen', waarom: 'Daar scheid je aardolie in een destillatiekolom.' },
+    { naar: 'analyse/index.html', tekst: 'Analysetechnieken', waarom: 'Voor havo en vwo: daar zoek je uit welke stof het is en hoeveel het is.' }
+  ],
+  meetlab: [
+    { naar: 'massalab.html', tekst: 'Massa en massapercentage', waarom: 'Daar reken je met de massa van stoffen.' },
+    { naar: '../natuurkunde/rekenen-met-formules/index.html', tekst: 'Rekenen met formules', waarom: 'Daar gebruik je grootheden en eenheden in een formule.' }
+  ],
+  deeltjeslab: [
+    { naar: 'formulelab.html', tekst: 'Formules en namen', waarom: 'Daar maak je formules van zouten en moleculaire stoffen.' },
+    { naar: '../natuurkunde/radioactief-verval/index.html', tekst: 'Radioactief verval', waarom: 'Daar zie je wat er gebeurt als een atoomkern niet stabiel is.' },
+    { naar: 'periodiek-systeem/index.html', tekst: 'Periodiek systeem: ontstaan en grenzen', waarom: 'Voor havo en vwo: daar zie je waarom elk element op zijn plek staat.' }
+  ]
+});
 
 /* Origineel Teclu-model naar de stijlreferenties. Alle 2D-opstellingen houden
    dezelfde ankers: brandermond (100,150), midden onder de voet (100,350).

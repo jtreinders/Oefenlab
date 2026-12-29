@@ -59,7 +59,7 @@ spaghettiAnimatie('ks-spaghetti');
 export const HULP = {
   'ks-fossiel': { geen: 'noemt de drie brandstoffen en hoe ze ontstaan' },
   'ks-mengsel': { geen: 'hoe het scheiden werkt, staat bij de volgende stap' },
-  'ks-fracties': {
+  'ks-fracties': { voorkennis: [{ naar: '../scheidingslab.html', tekst: 'Scheidingsmethoden', waarom: 'Daar zie je eerst hoe destilleren werkt.' }],
     snap: `<p>Waarom komt de ene stof bovenin uit en de andere onderin? Dat hangt af van de <b>lengte van de moleculen</b>. Lange moleculen trekken elkaar sterker aan. Ze worden al vloeibaar als het nog heet is.</p><div data-uh-anim="ks-trap"></div>`
   },
   'ks-alkanen': {
@@ -83,7 +83,7 @@ export const HULP = {
     snap: `<p>Plastic breekt in zee wel in stukjes. Waarom zeg je dan dat het niet wordt <b>afgebroken</b>? Een klein stukje plastic is nog steeds plastic. Afbreken betekent dat er andere stoffen ontstaan, zoals water en CO₂.</p><div data-uh-anim="ks-plastic"></div>`
   },
   vervolg: [
-    { naar: '../verbranding/index.html', tekst: 'Verbranden en blussen', waarom: 'Daar zie je wat er gebeurt als je fossiele brandstoffen verbrandt.' },
-    { naar: '../broeikaseffect/index.html', tekst: 'Broeikaseffect', waarom: 'Daar zie je wat het CO₂ uit die verbranding doet.' }
+    { naar: '../broeikaseffect/index.html', tekst: 'Broeikaseffect', waarom: 'Daar zie je wat het verbranden van aardolie met het klimaat doet.' },
+    { naar: '../naamgeving/index.html', tekst: 'Organische naamgeving', waarom: 'Voor havo en vwo: daar leer je de systematische namen van koolstofverbindingen.' }
   ]
 };

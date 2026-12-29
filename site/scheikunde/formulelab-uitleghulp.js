@@ -29,7 +29,7 @@ export const HULP = {
   /* ---------- een zout: van naam naar formule ---------- */
   'fn-zout-naam': { geen: 'de kaart Zout of moleculaire stof? eronder zet de keuze naast elkaar' },
   'fn-zout-ionen': { geen: 'alleen opzoeken; de tabel staat eronder' },
-  'fn-zout-nul': {
+  'fn-zout-nul': { voorkennis: [{ naar: 'deeltjeslab.html', tekst: 'Atomen en ionen', waarom: 'Daar zie je hoe een ion aan zijn lading komt.' }],
     snap: `<p>Bouw twee torens. Links komen de plussen, rechts de minnen. Is een toren te laag? Leg er dan een ion bij. Ga door tot ze <b>even hoog</b> zijn.</p>
 <p>Verzonnen voorbeeld: X⁴⁺ en Y³⁻.</p><div data-uh-anim="fn-torens"></div>`
   },

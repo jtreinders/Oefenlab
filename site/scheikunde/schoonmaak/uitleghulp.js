@@ -41,7 +41,7 @@ export const HULP = {
     snap: `<p>Waarom stoten water en vet elkaar af? Dat doen ze eigenlijk niet. Water trekt vooral <b>zichzelf</b> aan. Vergelijk watermoleculen met magneetjes en vet met houten blokjes.</p><div data-uh-anim="sm-magneet"></div>`,
     voorkennis: [{ stap: 'sm-polair', tekst: 'Waarom mengen water en vet niet?', waarom: 'Daar zie je waar de plus en de min in een watermolecuul zitten.' }]
   },
-  'sm-hydrofoob': {
+  'sm-hydrofoob': { voorkennis: [{ naar: '../stoffenlab.html', tekst: 'Stoffen', waarom: 'Daar leer je over oplossen en over mengsels.' }],
     snap: `<p>De moeilijke woorden komen uit het Grieks. Knip ze in stukken:</p>
 <ul><li><b>hydro</b> = water</li><li><b>foob</b> = bang. Denk aan een fobie. Hydro<b>foob</b> is dus bang voor water: de staart.</li><li><b>fiel</b> = houdt van. Hydro<b>fiel</b> houdt van water: de kop.</li></ul>
 <p>Een micel bestaat alleen uit zeep. Zit er vloeibare olie in het midden, dan is het een oliedruppel met zeep eromheen.</p>`
@@ -62,7 +62,7 @@ export const HULP = {
     meer: `<p>In een <b>luier</b> zit bijna dezelfde truc. De korrels in een luier bestaan ook uit lange, opgerolde ketens. Komt er vocht bij, dan rollen ze uit en ontstaat er een gel. Daarom loopt een volle luier niet leeg.</p><div data-uh-anim="sm-luier"></div>`
   },
   vervolg: [
-    { naar: '../zouten/index.html', tekst: 'Zouten', waarom: 'Daar zie je hoe je hard water zachter maakt.' },
-    { naar: '../koolstof/index.html', tekst: 'Aardolie en kunststoffen', waarom: 'Daar leer je meer over lange ketens, zoals die in een gel.' }
+    { naar: '../koolstof/index.html', tekst: 'Aardolie en kunststoffen', waarom: 'Daar zie je de lange ketens waar ook olie en kunststof uit bestaan.' },
+    { naar: '../biochemie/index.html', tekst: 'Chemie van het leven', waarom: 'Voor havo en vwo: daar bouw je zelf een vetmolecuul.' }
   ]
 };

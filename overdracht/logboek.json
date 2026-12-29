@@ -15318,6 +15318,26 @@
     ]
   },
   {
+    "id": "scheikunde-voorkennis-vervolg",
+    "publicatiedatum": null,
+    "titel": "Scheikunde: van elk lab naar de stof ervoor en erna",
+    "omschrijving": "Snap je een stap niet? Dan staat er bij welk lab je eerst kunt herhalen. Aan het eind van de uitleg zie je welke stof er echt op volgt.",
+    "vak": "scheikunde",
+    "lab": null,
+    "onderdeel": "Scheikundelabs",
+    "url": null,
+    "type": "verbeterd",
+    "prs": [
+      2825
+    ],
+    "status": "concept",
+    "publicatiebewijs": null,
+    "bewijsbestanden": [
+      "scheikunde/stoffenlab.html",
+      "scheikunde/koolstof/uitleghulp.js"
+    ]
+  },
+  {
     "id": "natuurkunde-voorkennis-vervolg",
     "publicatiedatum": null,
     "titel": "Natuurkunde: van elk lab naar de stof ervoor en erna",
@@ -17169,6 +17189,25 @@
     "type": "verbeterd",
     "prs": [
       2820
+    ],
+    "status": "concept",
+    "publicatiebewijs": null
+  },
+  {
+    "id": "energie-meter-en-groep",
+    "titel": "Energie en vermogen: opdracht over een groep van 16 A",
+    "omschrijving": "Bij Vrij proberen staat een nieuwe opdracht: hoeveel apparaten kan één groep in de meterkast aan? Bij de oefenvragen staat de kWh-meter nu stil tot je het antwoord hebt gegeven.",
+    "bewijsbestanden": [
+      "natuurkunde/energielab/index.html"
+    ],
+    "publicatiedatum": null,
+    "vak": "natuurkunde",
+    "lab": null,
+    "onderdeel": "Energie en vermogen",
+    "url": "natuurkunde/energielab/index.html",
+    "type": "verbeterd",
+    "prs": [
+      2824
     ],
     "status": "concept",
     "publicatiebewijs": null

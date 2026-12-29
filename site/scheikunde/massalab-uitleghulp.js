@@ -40,7 +40,7 @@ export const HULP = {
   'ma-tel': { geen: 'aflezen uit de formule' },
   'ma-atoommassa': { geen: 'opzoeken; de staaf laat het verschil in massa zien' },
   'ma-soort': { geen: EEN }, 'ma-totaal': { geen: EEN },
-  'ma-delen': {
+  'ma-delen': { voorkennis: [{ naar: '../rekenen/procenten.html', tekst: 'Procenten', waarom: 'Daar oefen je met deel, geheel en percentage.' }],
     snap: `<p>2 van de 5 atomen zijn ijzer. Dat is 40%. Waarom is het antwoord dan niet 40%? Omdat het om de <b>massa</b> gaat en niet om het aantal. Een ijzeratoom is veel zwaarder dan een zuurstofatoom.</p>
 <p>Kijk maar naar twee zware kogels en drie lichte ballen.</p><div data-uh-anim="ma-ballen"></div>`
   },
@@ -51,7 +51,7 @@ export const HULP = {
 <p>Ongeveer duizend jaar geleden wreven mensen in China een naald langs zo’n steen. De naald wees daarna naar het noorden: een <b>kompas</b>.</p>`
   },
   'ma-houtskool': { geen: 'stelt alleen de vraag' }, 'ma-molecuulmassa': { geen: EEN }, 'ma-verhouding': { geen: 'alle coëfficiënten zijn 1; de staven laten de verhouding zien' },
-  'ma-tabel': {
+  'ma-tabel': { voorkennis: [{ naar: '../rekenen/verhoudingen.html', tekst: 'Verhoudingen', waarom: 'Daar oefen je met de verhoudingstabel.' }],
     snap: `<p>Denk aan een <b>recept</b>. Neem je 3 keer zoveel meel, dan neem je ook 3 keer zoveel melk. Dat getal 3 is de <b>factor</b>. Je vindt hem zo: wat je hebt, gedeeld door wat er in het recept staat.</p><div data-uh-anim="ma-recept"></div>`
   },
   'ma-overmaat': {
@@ -59,11 +59,10 @@ export const HULP = {
   },
   'ma-overmaat-reken': { geen: 'de vergelijking met fietsen staat bij de vorige stap' },
   'ma-methaan': { geen: 'stelt alleen de vraag' }, 'ma-voor': { geen: EEN }, 'ma-na': { geen: EEN },
-  'ma-behoud': {
+  'ma-behoud': { voorkennis: [{ naar: 'reactielab.html', tekst: 'Reactievergelijkingen', waarom: 'Daar zie je dat er voor en na een reactie evenveel atomen zijn.' }],
     snap: `<p>Een brandende kaars wordt steeds korter. Het lijkt alsof er massa verdwijnt. Dat komt doordat je de <b>gassen</b> niet ziet. Vang je alles op, dan verandert de massa niet.</p><div data-uh-anim="ma-pot"></div>`
   },
   vervolg: [
-    { naar: 'chemisch-rekenlab/index.html', tekst: 'Chemisch rekenen', waarom: 'Daar reken je verder met massaverhoudingen in een verhoudingstabel.' },
-    { naar: 'reactielab.html', tekst: 'Reactievergelijkingen', waarom: 'Daar oefen je met de getallen vóór de formules.' }
+    { naar: 'chemisch-rekenlab/index.html', tekst: 'Chemisch rekenen', waarom: 'Daar reken je uit hoeveel stof je nodig hebt en hoeveel er ontstaat.' }
   ]
 };

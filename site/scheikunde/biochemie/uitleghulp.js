@@ -121,8 +121,7 @@ export const HULP = {
   },
 
   vervolg: [
-    { naar: '../../biologie/dna-naar-eiwit/index.html', tekst: 'Van DNA naar eiwit', waarom: 'Daar zie je hoe het RNA de volgorde van de aminozuren bepaalt.' },
-    { naar: '../enzymen/index.html', tekst: 'Enzymen', waarom: 'Daar zie je wat de vorm van een eiwit doet.' },
-    { naar: '../polymeren/index.html', tekst: 'Polymeren', waarom: 'Daar oefen je de condensatie en hydrolyse zelf.' }
+    { naar: '../../biologie/dna-naar-eiwit/index.html', tekst: 'Van DNA naar eiwit', waarom: 'Daar zie je hoe een cel met DNA een eiwit maakt.' },
+    { naar: '../enzymen/index.html', tekst: 'Enzymen', waarom: 'Daar zie je wat een eiwit in een reactie kan doen.' }
   ]
 };

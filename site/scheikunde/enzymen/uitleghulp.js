@@ -231,8 +231,7 @@ export const HULP = {
     voorkennis: [{ naar: '../biochemie/index.html', tekst: 'Chemie van het leven', waarom: 'Daar worden aminozuren en peptidebindingen stap voor stap opgebouwd.' }]
   },
   vervolg: [
-    { naar: '../../biologie/eiwitten-in-de-cel/index.html', tekst: 'Eiwitten in de cel', waarom: 'Hoe de cel eiwitten vouwt, verplaatst en afbreekt.' },
-    { naar: '../../biologie/dissimilatie/index.html', tekst: 'Dissimilatie', waarom: 'Een lange keten van enzymen die energie vrijmaakt uit glucose.' },
-    { naar: '../evenwicht/index.html', tekst: 'Chemisch evenwicht', waarom: 'Alle stappen van een enzymreactie zijn evenwichten.' }
+    { naar: '../../biologie/eiwitten-in-de-cel/index.html', tekst: 'Eiwitten in de cel', waarom: 'Daar zie je hoe de cel eiwitten vouwt, verplaatst en afbreekt.' },
+    { naar: '../../biologie/dissimilatie/index.html', tekst: 'Dissimilatie', waarom: 'Daar zie je een lange keten van enzymen die energie vrijmaakt uit glucose.' }
   ]
 };
