@@ -24,7 +24,7 @@ try:
             page.locator('#model').wait_for()
             assert page.locator('#tab-vrij').get_attribute('aria-selected') == 'true'
             assert 'Theoretisch verschil' in page.locator('#vrijresultaat').inner_text()
-            page.locator('#ruimte').fill('3.2')
+            page.locator('#ruimte').evaluate("el => { el.value = '3.2'; el.dispatchEvent(new Event('input',{bubbles:true})); }")
             assert '1,9 m' in page.locator('#vrijresultaat').inner_text()
             for model in ('brug','vector','sluis','licht','diepte'):
                 page.locator('#model').select_option(model)
