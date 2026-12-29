@@ -1,0 +1,231 @@
+name: Kaartgebied bouwen en gecontroleerd publiceren
+
+# Besluit JT 29-12-2026: alleen dispatch of zuivere expliciete GitOps-verzoekpush; geen normale PR/push/schedule met schrijfrechten.
+# Een beoordeelde bouwrun wordt later exact (run + twee hashes) geselecteerd.
+on:
+  push:
+    branches: [main]
+    paths: [bronnen/voorrang-in-de-stad/publicatie/verzoek.json]
+  workflow_dispatch:
+    inputs:
+      actie:
+        description: 'Bouwen = artifact; controleren = artifact + live runtime; publiceren = SFTP'
+        type: choice
+        options: [bouwen, controleren, publiceren]
+        default: bouwen
+      kaart:
+        description: 'Begrensde, geteste proefkaart voor Vrij verkennen'
+        type: choice
+        options: [zuidhorn, drachten, lauwersmeer, sneekermeer, schiermonnikoog, veluwe, ameland]
+        default: zuidhorn
+      bouwrun:
+        description: 'Geslaagde eerdere bouwrun-ID (bij controleren/publiceren)'
+        type: string
+        required: false
+      manifest_sha256:
+        description: 'SHA-256 van het vooraf beoordeelde kaartmanifest'
+        type: string
+        required: false
+      runtime_sha256:
+        description: 'SHA-256 vingerafdruk van vooraf geteste live spel-runtime'
+        type: string
+        required: false
+      bevestig:
+        description: 'Alleen bij publiceren: PUBLICEREN_KAART'
+        type: string
+        required: false
+
+permissions:
+  contents: read
+  actions: read
+env:
+  GIT_HTTP_LOW_SPEED_LIMIT: '1'
+  GIT_HTTP_LOW_SPEED_TIME: '120'
+  SCRIPT: bronnen/voorrang-in-de-stad/publicatie
+
+jobs:
+  verzoek:
+    if: github.repository == 'jtreinders/Oefenlab' && github.ref == 'refs/heads/main'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 3
+    outputs:
+      actie: ${{ steps.valideer.outputs.actie }}
+      kaart: ${{ steps.valideer.outputs.kaart }}
+      bouwrun: ${{ steps.valideer.outputs.bouwrun }}
+      manifest_sha256: ${{ steps.valideer.outputs.manifest_sha256 }}
+      runtime_sha256: ${{ steps.valideer.outputs.runtime_sha256 }}
+      bevestig: ${{ steps.valideer.outputs.bevestig }}
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          sparse-checkout: bronnen/voorrang-in-de-stad/publicatie
+          fetch-depth: 2
+          persist-credentials: false
+      - name: Controleer zuiver verzoek vóór build of secret-toegang
+        id: valideer
+        env:
+          DISPATCH_INPUTS: ${{ toJSON(inputs) }}
+        run: python3 "$SCRIPT/verzoek.py" kaart
+
+  bouwen:
+    needs: verzoek
+    env:
+      KAART: ${{ needs.verzoek.outputs.kaart }}
+    if: github.repository == 'jtreinders/Oefenlab' && github.ref == 'refs/heads/main' && needs.verzoek.result == 'success' && needs.verzoek.outputs.actie == 'bouwen'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          sparse-checkout: |
+            bronnen/voorrang-in-de-stad
+            .github/scripts
+            site/voorrang-in-de-stad
+          persist-credentials: false
+      - uses: actions/setup-python@v7
+        with:
+          python-version: '3.12'
+      - uses: actions/setup-node@v7
+        with:
+          node-version: '24'
+      - name: Gecontroleerde publicatiescripts testen
+        run: |
+          pip install 'paramiko==3.5.1'
+          python "$SCRIPT/test_publicatie.py"
+      - name: Exact geteste kaartbouwbibliotheken installeren
+        run: pip install 'numpy==2.6.0' 'opencv-python-headless==5.1.0.95' 'shapely==2.2.0' 'mapbox_earcut==2.1.0' 'pyproj==3.8.0' 'scipy==1.18.1'
+      - name: Kaart bouwen uit openbare bronnen
+        run: |
+          set -euo pipefail
+          read -r X Y BREED HOOG <<< "$(python "$SCRIPT/kaartpakket.py" bbox "$KAART")"
+          # Exact oorspronkelijke kaartbouwer, in lege werkmap buiten checkout.
+          # Eerst géén SFTP; de kaart gaat als artifact naar de onafhankelijke review.
+          python bronnen/voorrang-in-de-stad/kaart/gebied/bouw.py "$RUNNER_TEMP/kaartwerk" "$X" "$Y" "$BREED" "$HOOG"
+          python "$SCRIPT/kaartpakket.py" maak "$KAART" --bron "$RUNNER_TEMP/kaartwerk/uit" --doel "$RUNNER_TEMP/kaartpakket" --commit "$GITHUB_SHA"
+          node "$SCRIPT/controleer-runtime.mjs" "$RUNNER_TEMP/kaartpakket" site/voorrang-in-de-stad bronnen/voorrang-in-de-stad/kaart/steden/gedeeld/controleer-netdekking.mjs
+          {
+            echo "## Kaartpakket $KAART (nog niet gepubliceerd)"
+            echo "Bouwrun: $GITHUB_RUN_ID"
+            echo "Manifest SHA-256: $(sha256sum "$RUNNER_TEMP/kaartpakket/kaart-manifest.json" | cut -d' ' -f1)"
+            echo "Controleer dit exacte artifact met de actuele spel-runtime (echte rit/WebGL), vóór de publicatiedispatch."
+          } >> "$GITHUB_STEP_SUMMARY"
+      - uses: actions/upload-artifact@v7
+        with:
+          name: kaart-${{ needs.verzoek.outputs.kaart }}-${{ github.run_id }}
+          path: ${{ runner.temp }}/kaartpakket/
+          if-no-files-found: error
+          retention-days: 7
+
+  controleren:
+    needs: verzoek
+    env:
+      KAART: ${{ needs.verzoek.outputs.kaart }}
+      BOUWRUN: ${{ needs.verzoek.outputs.bouwrun }}
+      MANIFEST_SHA: ${{ needs.verzoek.outputs.manifest_sha256 }}
+      RUNTIME_SHA: ${{ needs.verzoek.outputs.runtime_sha256 }}
+    if: github.repository == 'jtreinders/Oefenlab' && github.ref == 'refs/heads/main' && needs.verzoek.result == 'success' && needs.verzoek.outputs.actie == 'controleren'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          sparse-checkout: |
+            bronnen/voorrang-in-de-stad
+            .github/scripts
+          persist-credentials: false
+      - uses: actions/setup-python@v7
+        with:
+          python-version: '3.12'
+      - name: Artifact en live runtime controleren (geen SFTP)
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          COMMIT=$(python "$SCRIPT/artifact.py" "$KAART" "$BOUWRUN" "$MANIFEST_SHA" "$RUNNER_TEMP/kaartpakket")
+          python "$SCRIPT/publiceer.py" controleren "$KAART" --map "$RUNNER_TEMP/kaartpakket" --manifest-sha "$MANIFEST_SHA" --runtime-sha "$RUNTIME_SHA" --commit "$COMMIT"
+
+  publiceren:
+    needs: verzoek
+    env:
+      KAART: ${{ needs.verzoek.outputs.kaart }}
+      BOUWRUN: ${{ needs.verzoek.outputs.bouwrun }}
+      MANIFEST_SHA: ${{ needs.verzoek.outputs.manifest_sha256 }}
+      RUNTIME_SHA: ${{ needs.verzoek.outputs.runtime_sha256 }}
+    if: >-
+      github.repository == 'jtreinders/Oefenlab' &&
+      github.ref == 'refs/heads/main' &&
+      needs.verzoek.result == 'success' &&
+      needs.verzoek.outputs.actie == 'publiceren' &&
+      needs.verzoek.outputs.bevestig == 'PUBLICEREN_KAART' &&
+      vars.SFTP_PUBLICATIE_ACTIEF == 'true'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 30
+    # De gewone site-upload gebruikt exact deze groep; nooit gelijktijdige
+    # productie-upload of runtimewijziging door de andere workflow.
+    concurrency:
+      group: mijndomein-handmatig
+      cancel-in-progress: false
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          sparse-checkout: |
+            bronnen/voorrang-in-de-stad
+            .github/scripts
+          persist-credentials: false
+      - uses: actions/setup-python@v7
+        with:
+          python-version: '3.12'
+      - name: Exact eerder beoordeeld artifact en runtime verifiëren
+        id: artifact
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          COMMIT=$(python "$SCRIPT/artifact.py" "$KAART" "$BOUWRUN" "$MANIFEST_SHA" "$RUNNER_TEMP/kaartpakket")
+          python "$SCRIPT/publiceer.py" controleren "$KAART" --map "$RUNNER_TEMP/kaartpakket" --manifest-sha "$MANIFEST_SHA" --runtime-sha "$RUNTIME_SHA" --commit "$COMMIT"
+          echo "commit=$COMMIT" >> "$GITHUB_OUTPUT"
+      - name: SFTP-bibliotheek installeren
+        run: pip install 'paramiko==3.5.1'
+      - name: SSH configureren met bestaande vertrouwde hostkey
+        env:
+          SSH_PRIVATE_KEY: ${{ secrets.SSH_PRIVATE_KEY }}
+          SSH_KNOWN_HOSTS: ${{ vars.SSH_KNOWN_HOSTS }}
+        run: |
+          set -eu
+          umask 077
+          mkdir -p ~/.ssh
+          chmod 700 ~/.ssh
+          test -n "$SSH_PRIVATE_KEY"
+          test -n "$SSH_KNOWN_HOSTS"
+          printf '%s\n' "$SSH_PRIVATE_KEY" > ~/.ssh/id_ed25519
+          printf '%s\n' "$SSH_KNOWN_HOSTS" > ~/.ssh/known_hosts
+      - name: Nieuwe kaartrelease schrijven en via HTTPS teruglezen
+        env:
+          SSH_HOST: ${{ secrets.SSH_HOST }}
+          SSH_USER: ${{ secrets.SSH_USER }}
+          SSH_PORT: ${{ vars.SSH_PORT }}
+          DEPLOY_PATH: ${{ vars.DEPLOY_PATH }}
+          DEPLOY_CONFIRM: ${{ needs.verzoek.outputs.bevestig }}
+          PUBLICATIE_MODUS: publiceren
+          BRONCOMMIT: ${{ steps.artifact.outputs.commit }}
+        run: |
+          set -euo pipefail
+          python "$SCRIPT/publiceer.py" publiceren "$KAART" --map "$RUNNER_TEMP/kaartpakket" --manifest-sha "$MANIFEST_SHA" --runtime-sha "$RUNTIME_SHA" --commit "$BRONCOMMIT"
+      - name: SSH-sleutel opruimen
+        if: always()
+        run: rm -f ~/.ssh/id_ed25519 ~/.ssh/known_hosts
+
+  geweigerd:
+    needs: verzoek
+    if: >-
+      needs.verzoek.outputs.actie == 'publiceren' &&
+      (github.repository != 'jtreinders/Oefenlab' ||
+       github.ref != 'refs/heads/main' ||
+       needs.verzoek.outputs.bevestig != 'PUBLICEREN_KAART' ||
+       vars.SFTP_PUBLICATIE_ACTIEF != 'true')
+    runs-on: ubuntu-24.04
+    timeout-minutes: 1
+    steps:
+      - run: |
+          echo '::error::Productiepublicatie niet toegestaan: hoofdbranch, actieve SFTP en PUBLICEREN_KAART vereist.'
+          exit 1

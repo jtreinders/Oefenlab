@@ -63,7 +63,36 @@ class Configuratie(unittest.TestCase):
                     if step.get('env', {}).get('PUBLICATIE_MODUS') == 'publiceren':
                         writers.append((naam, jobnaam))
         # De tweede poging (zelfde stappen via YAML-anker) draait alleen na een onbereikbare server.
-        self.assertEqual(writers, [('publiceer-automatisch.yml', 'publiceren'), ('publiceer-automatisch.yml', 'publiceren_opnieuw')])
+        # Voorstel extra kaartrelease-job: uitsluitend na expliciete toestemming JT.
+        # De reguliere site-writer en hervatting blijven exact dezelfde.
+        self.assertEqual(sorted(writers), [
+            ('kaart-publicatie.yml', 'publiceren'),
+            ('publiceer-automatisch.yml', 'publiceren'),
+            ('publiceer-automatisch.yml', 'publiceren_opnieuw')])
+        kaart = WORKFLOWS['kaart-publicatie.yml']
+        self.assertEqual(set(kaart['on']), {'workflow_dispatch','push'})
+        self.assertEqual(kaart['on']['push'], {'branches':['main'],'paths':['bronnen/voorrang-in-de-stad/publicatie/verzoek.json']})
+        self.assertIn('verzoek.py',str(kaart['jobs']['verzoek']))
+        self.assertNotIn('secrets.',str(kaart['jobs']['verzoek']))
+        self.assertEqual(kaart['jobs']['publiceren']['needs'],'verzoek')
+        self.assertEqual(kaart['permissions'], {'contents':'read', 'actions':'read'})
+        kjob = kaart['jobs']['publiceren']
+        self.assertEqual(kjob['concurrency'], WORKFLOWS['publiceer-automatisch.yml']['concurrency'])
+        for voorwaarde in ("github.ref == 'refs/heads/main'", "github.repository == 'jtreinders/Oefenlab'",
+                           "needs.verzoek.outputs.actie == 'publiceren'", "needs.verzoek.outputs.bevestig == 'PUBLICEREN_KAART'",
+                           "needs.verzoek.result == 'success'",
+                           "vars.SFTP_PUBLICATIE_ACTIEF == 'true'"):
+            self.assertIn(voorwaarde, kjob['if'])
+        for jobnaam in ('bouwen','controleren'):
+            self.assertNotIn('secrets.', str(kaart['jobs'][jobnaam]))
+        stappen_kaart = kjob['steps']
+        verificatie = next(i for i,s in enumerate(stappen_kaart) if 'artifact.py' in s.get('run',''))
+        key = next(i for i,s in enumerate(stappen_kaart) if 'SSH_PRIVATE_KEY' in s.get('env',{}))
+        upload_kaart = next(i for i,s in enumerate(stappen_kaart) if s.get('env',{}).get('PUBLICATIE_MODUS')=='publiceren')
+        self.assertLess(verificatie,key)
+        self.assertLess(key,upload_kaart)
+        self.assertIn('publiceer.py" publiceren', stappen_kaart[upload_kaart]['run'])
+        self.assertEqual(stappen_kaart[-1]['if'],'always()')
         opnieuw = WORKFLOWS['publiceer-automatisch.yml']['jobs']['publiceren_opnieuw']
         self.assertEqual(opnieuw['needs'], ['publiceren'])
         self.assertIn("needs.publiceren.result == 'success'", opnieuw['if'])
