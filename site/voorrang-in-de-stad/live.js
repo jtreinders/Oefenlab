@@ -43,7 +43,7 @@ export class Live {
   get t() { const t = this.nu() + this.scheef - this.vertraging; return this.eerst ? (this.afspeelT = Math.max(this.afspeelT ?? -Infinity, t)) : t; }
   get achterstand() { return Math.max(0, this.nu() + this.scheef - this.t); }
   get wacht() { return this.eerst ? Math.max(0, Math.ceil(this.eerst - this.t)) : 70; }
-  get verouderd() { return !this.laatst || this.nu() + this.scheef - this.laatst > Math.max(180, 2 * this.cadans + 30); }
+  get verouderd() { return !this.laatst || this.nu() + this.scheef - this.laatst > Math.max(180, 2 * this.cadans + 30) || this.t > this.laatst; }
   get bruikbaar() { if (this.verouderd || !this.geschikt || this.wacht > 0) return false; const t = this.t; for (const r of this.r.values()) if (r.pts.length > 1 && t >= r.pts[0].t && t <= r.pts.at(-1).t + 150) return true; return false; }
 
   /* ---------- plekken op de weg leggen ---------- */
