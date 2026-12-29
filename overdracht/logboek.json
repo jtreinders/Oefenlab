@@ -15418,6 +15418,28 @@
     ]
   },
   {
+    "id": "rekenen-voorkennis-vervolg",
+    "publicatiedatum": null,
+    "titel": "Zie wat je al moet kunnen en waar je verder kunt",
+    "omschrijving": "Bij de labs van rekenen, maatschappijleer, geschiedenis, sport en hoger onderwijs zie je nu beter wat je eerst moet kunnen. Ook zie je met welk lab je daarna verder kunt.",
+    "vak": "rekenen",
+    "lab": null,
+    "onderdeel": "Rekenenlabs",
+    "url": null,
+    "type": "verbeterd",
+    "prs": [
+      2841
+    ],
+    "status": "concept",
+    "publicatiebewijs": null,
+    "bewijsbestanden": [
+      "rekenen/labs.js",
+      "rekenen/lab.js",
+      "maatschappijleer/wetgeving/uitleghulp.js",
+      "geschiedenis/handelslab/uitleghulp.js"
+    ]
+  },
+  {
     "id": "natuurkunde-voorkennis-vervolg",
     "publicatiedatum": null,
     "titel": "Natuurkunde: van elk lab naar de stof ervoor en erna",

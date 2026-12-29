@@ -176,8 +176,6 @@ export const HULP = {
     voorkennis: [{ stap: 'ob-vulvolgorde', tekst: 'De vulvolgorde', waarom: 'Onder Leg me meer uit staat daar waarom 3d onder 4s zakt zodra het gevuld wordt.' }]
   },
   vervolg: [
-    { naar: '../../scheikunde/periodiek-systeem/index.html', tekst: 'Periodiek systeem: ontstaan en grenzen', waarom: 'Hoe het systeem is ontstaan en waarom het ergens ophoudt.' },
-    { naar: '../../scheikunde/bindingen/index.html', tekst: 'Bindingen en roosters', waarom: 'Wat valentie-elektronen doen als atomen een binding vormen.' },
-    { naar: '../../natuurkunde/quantummechanicalab.html', tekst: 'Quantummechanica', waarom: 'Waar golffuncties, knopen en vaste energieniveaus vandaan komen.' }
+    { naar: '../../natuurkunde/energiebanden/index.html', tekst: 'Energiebanden en halfgeleiders', waarom: 'Daar zie je wat er met energieniveaus gebeurt als heel veel atomen bij elkaar zitten.' }
   ]
 };

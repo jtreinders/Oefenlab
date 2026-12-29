@@ -41,12 +41,15 @@ maak('ir-paard', {naam: 'Hetzelfde paard trekt een kar over een weg en een boot 
 
 export const HULP = {
   'ir-machines': {snap: tekst('ir-weerbericht', 'Bij geschiedenis kom je twee soorten informatie tegen: iets wat is <strong>uitgerekend</strong> en iets wat is <strong>opgeschreven</strong>.', 'Een model volgt regels die iemand heeft bedacht. Verander je de regels, dan verandert de uitkomst. Een bron komt uit de tijd zelf. Vraag daarbij altijd: wie schreef dit, en waarom?')},
-  'ir-urbanisatie': {snap: tekst('ir-tien', 'Urbanisatie gaat over het <strong>deel</strong> van de mensen in de stad. Groeien stad en platteland even hard, dan is er geen urbanisatie. Ook al is de stad groter.', 'Het deel verandert pas als mensen verhuizen, of als de stad sneller groeit dan de rest.')},
+  'ir-urbanisatie': { voorkennis: [{ naar: '../../rekenen/procenten.html', tekst: 'Procenten', waarom: 'Daar oefen je met een deel van het geheel.' }],snap: tekst('ir-tien', 'Urbanisatie gaat over het <strong>deel</strong> van de mensen in de stad. Groeien stad en platteland even hard, dan is er geen urbanisatie. Ook al is de stad groter.', 'Het deel verandert pas als mensen verhuizen, of als de stad sneller groeit dan de rest.')},
   'ir-woningnood': {geen: 'Het beeld met poppetjes per huis laat dit direct zien.'},
   'ir-loon': {snap: tekst('ir-loonstrook', 'Kijk niet alleen naar wat er <strong>binnenkomt</strong>. Kijk naar wat er <strong>overblijft</strong> als de vaste lasten betaald zijn.', 'Van dat laatste koop je eten en kleren. Zo kan iemand een hogere loonstrook hebben en toch minder kunnen kopen.')},
   'ir-kinderarbeid': {geen: 'De tekst en de historische foto vertellen het; een vergelijking voegt niets toe.'},
   'ir-wetten': {snap: tekst('ir-badmeester', 'Een wet is eerst alleen <strong>tekst op papier</strong>. Een fabrieksbaas die hem niet volgde, merkte daar niets van zolang er niemand kwam kijken.', 'Daarom daalt de lijn pas goed als er ook inspecteurs zijn. Een regel werkt door de controle erbij.')},
-  'ir-transport': {snap: tekst('ir-paard', 'Waarom is vervoer zo belangrijk voor een fabriek? Er moet elke dag <strong>veel zwaar spul</strong> naar binnen en weer naar buiten.', 'Is het vervoer duur, dan is het product ook duur. Kan er in één keer meer mee, dan betaal je per kist minder.')},
+  'ir-transport': { voorkennis: [{ naar: '../handelslab/index.html', tekst: 'Handelsroutes', waarom: 'Daar zie je hoe goederen eerder over zee gingen.' }],snap: tekst('ir-paard', 'Waarom is vervoer zo belangrijk voor een fabriek? Er moet elke dag <strong>veel zwaar spul</strong> naar binnen en weer naar buiten.', 'Is het vervoer duur, dan is het product ook duur. Kan er in één keer meer mee, dan betaal je per kist minder.')},
   'ir-twente': {geen: 'Herhaalt de eerdere stappen voor Nederland; de grafiek vergelijkt beide steden.'},
-  vervolg: [{naar: '../handelslab/index.html', tekst: 'Handelsroutes', waarom: 'De fabrieken hadden katoen nodig. Daar zie je langs welke routes goederen kwamen, en wie ervoor moest werken.'}, {naar: '../tijdreislab/index.html', tekst: 'Grenzen door de tijd', waarom: 'Daar zie je hoe de kaart van Europa er in 1815 en 1923 uitzag.'}]
+  vervolg: [
+    { naar: '../../techniek/stoomlab/index.html', tekst: 'Stoom en warmte', waarom: 'Daar zie je hoe een stoommachine van binnen werkt.' },
+    { naar: '../../aardrijkskunde/de-stad/index.html', tekst: 'De stad', waarom: 'Daar zie je hoe een stad daarna verder groeide.' }
+  ]
 };

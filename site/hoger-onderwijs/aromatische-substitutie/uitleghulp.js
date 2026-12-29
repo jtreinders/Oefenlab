@@ -130,8 +130,6 @@ export const HULP = {
 <p>De volgorde van sterkte: groepen met een vrij paar op N of O, dan alkylgroepen, dan halogenen, en als laatste de meta-sturende groepen.</p>`
   },
   vervolg: [
-    { naar: '../additie/index.html', tekst: 'Additie aan alkenen', waarom: 'Dezelfde elektrofielen, maar daar blijft het product niet aromatisch en komt er wél iets bij.' },
-    { naar: '../spectroscopie/index.html', tekst: 'Spectroscopie', waarom: 'Met NMR en IR controleer je welk product je hebt gemaakt: ortho, meta of para.' },
-    { naar: '../reactiemechanismen/index.html', tekst: 'Substitutie en eliminatie', waarom: 'Substitutie aan een verzadigd C-atoom loopt heel anders: S<sub>N</sub>1 en S<sub>N</sub>2.' }
+    { naar: '../spectroscopie/index.html', tekst: 'Spectroscopie', waarom: 'Daar toon je aan welk product er is ontstaan.' }
   ]
 };

@@ -130,8 +130,6 @@ export const HULP = {
 <p>Zo kies je bij een synthese het reagens dat de groep op de goede plek én aan de goede kant zet.</p>`
   },
   vervolg: [
-    { naar: '../reactiemechanismen/index.html', tekst: 'Substitutie en eliminatie', waarom: 'De omgekeerde weg: van een halogeenalkaan naar een alkeen of een andere groep.' },
-    { naar: '../aromatische-substitutie/index.html', tekst: 'Aromatische substitutie', waarom: 'Waarom benzeen met dezelfde elektrofielen juist geen additie geeft.' },
-    { naar: '../stereolab/index.html', tekst: 'Stereochemie', waarom: 'R, S, meso en racemisch oefenen met de producten van deze reacties.' }
+    { naar: '../aromatische-substitutie/index.html', tekst: 'Aromatische substitutie', waarom: 'Daar zie je waarom een benzeenring anders reageert dan een dubbele binding.' }
   ]
 };
