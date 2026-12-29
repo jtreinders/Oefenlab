@@ -109,7 +109,7 @@ film('lz-maan', 'De maan is ver weg en klein. Een beeldje dichtbij je oog lijkt 
 
 const h = (tekst, naam, na = '') => `<p>${tekst}</p>${beeld(naam)}${na ? `<p>${na}</p>` : ''}`;
 export const HULP = {
-  'lz-breken': { snap: h('Waarom gaat licht niet gewoon rechtdoor? In glas gaat licht <b>langzamer</b> dan in lucht. Kijk wat er gebeurt met een karretje dat schuin het zand in rijdt.', 'lz-kar'),
+  'lz-breken': { voorkennis: [{ naar: '../breking/index.html', tekst: 'Breking', waarom: 'Daar zie je waarom licht van richting verandert als het glas in gaat.' }], snap: h('Waarom gaat licht niet gewoon rechtdoor? In glas gaat licht <b>langzamer</b> dan in lucht. Kijk wat er gebeurt met een karretje dat schuin het zand in rijdt.', 'lz-kar'),
     voorkennis: [{ naar: '../licht-en-schaduw/index.html', tekst: 'Licht en schaduw', waarom: 'Daar zie je dat licht rechtdoor gaat zolang er niets in de weg staat.' }] },
   'lz-bol': { snap: h('Je hebt vast weleens met een vergrootglas in de zon gespeeld. Het kleine, felle puntje op het papier is het <b>brandpunt</b>. Daar komt de naam vandaan: papier kan er gaan branden.', 'lz-zon') },
   'lz-hol': { snap: h('Hoe kan een brandpunt <b>vóór</b> de lens liggen? Er komt daar echt geen licht samen. Het lijkt alleen zo, als je de stralen terug volgt.', 'lz-spot') },
@@ -127,5 +127,8 @@ export const HULP = {
   'lz-telescoop': { snap: h('Een telescoop haalt de maan niet echt dichterbij. Hij maakt een klein beeld <b>vlak bij je oog</b>. Daar kijk je met een loep naar.', 'lz-maan'), meer: '<p>Een lens breekt blauw licht iets sterker dan rood. Daardoor krijgt een ster een gekleurd randje: <b>kleurschifting</b>. Grote telescopen gebruiken daarom een holle spiegel. Een spiegel kaatst elke kleur hetzelfde terug. Bij <a href="../breking/index.html?tab=uitleg">Breking</a> zie je waarom kleuren anders breken.</p>' },
   'lz-oog': { snap: h('Bij een camera schuift de lens naar voren of naar achteren. In je oog kan dat niet: het netvlies zit vast. Daarom verandert de ooglens zelf van <b>vorm</b>.', 'lz-oog') },
   'lz-bril': { snap: h('Welke bril hoort bij wie? Kijk alleen naar de plek waar het licht samenkomt. Ligt die te dichtbij, dan moet hij naar achteren. Een holle lens doet dat.', 'lz-bril') },
-  vervolg: [{ naar: '../breking/index.html', tekst: 'Breking', waarom: 'Daar zie je waarom licht in glas van richting verandert.' }, { naar: '../licht-en-schaduw/index.html', tekst: 'Licht en schaduw', waarom: 'Oefen met lichtstralen, spiegels en schaduw.' }]
+  vervolg: [
+    { naar: '../kleur-en-spectrum/index.html', tekst: 'Kleur en spectrum', waarom: 'Daar ontdek je uit welke kleuren licht bestaat.' },
+    { naar: '../../biologie/zintuigen/index.html', tekst: 'Zintuigen', waarom: 'Voor vwo: daar volg je het licht verder, tot in de zintuigcellen van je oog.' }
+  ]
 };

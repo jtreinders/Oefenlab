@@ -5,7 +5,7 @@ import './hulpbeelden.js';
 import '../../gedeeld/uitleghulp.js';
 
 export const HULP = {
-  'golf': {
+  'golf': { voorkennis: [{ naar: '../golven/index.html', tekst: 'Golven', waarom: 'Daar oefen je met golflengte en frequentie.' }],
     snap: `<p>Denk aan golven op het water bij een steiger.</p>
 <ul><li>De <b>golflengte</b> λ is de afstand van de ene top tot de volgende.</li>
 <li>De <b>frequentie</b> f is het aantal toppen dat per seconde langskomt.</li></ul>
@@ -57,8 +57,7 @@ export const HULP = {
 <p>Tien jaar later kwam De Broglie met een verklaring. Een elektron gedraagt zich ook als een golf. Op een baan rond de kern moet die golf op zichzelf aansluiten. Dat lukt alleen als er precies een heel aantal golflengten op de omtrek past: één, twee, drie, enzovoort.</p>
 <p>Dat hele aantal is n.</p>
 <p>Reken je daarmee verder, dan volgt dat de straal van de baan groeit met n², en dat de energie gelijk is aan een constante gedeeld door n². Die constante komt voor waterstof uit op 13,6 eV.</p>
-<div data-uh-anim="sp-debroglie"></div>`,
-    voorkennis: [{ naar: '../quantummechanicalab.html', tekst: 'Quantummechanica', waarom: 'Daar zie je hoe een elektron zich als golf gedraagt en waarom dat vaste energieën geeft.' }]
+<div data-uh-anim="sp-debroglie"></div>`
   },
   'terugvallen': {
     snap: `<p>Energie verdwijnt niet. Wat het elektron bij de sprong verliest, krijgt het foton mee.</p>
@@ -142,8 +141,8 @@ export const HULP = {
   },
 
   vervolg: [
-    { naar: '../energiebanden/index.html', tekst: 'Energiebanden en halfgeleiders', waarom: 'Daar zie je wat er met de energieniveaus gebeurt als heel veel atomen dicht bij elkaar zitten.' },
     { naar: '../quantummechanicalab.html', tekst: 'Quantummechanica', waarom: 'Daar ga je verder met het elektron als golf.' },
+    { naar: '../sterrenlicht/index.html', tekst: 'Sterrenlicht', waarom: 'Daar herken je de stoffen in een ster aan hun lijnen.' },
     { naar: '../../hoger-onderwijs/orbitallab/index.html', tekst: 'Orbitalen en elektronenconfiguratie', waarom: 'Daar zie je de orbitalen die het model van Bohr opvolgen. Dit lab gaat verder dan de vwo-stof.' }
   ]
 };

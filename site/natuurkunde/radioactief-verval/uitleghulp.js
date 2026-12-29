@@ -164,5 +164,8 @@ export const HULP = {
   'rv-ouderdom': { snap: h('Koolstof-14 werkt als een klok die pas gaat lopen na de dood. Je leest de tijd af aan wat er nog over is, net als bij een accu.', 'rv-accu') },
   'rv-rookmelder': { snap: h('Lucht geleidt normaal geen stroom. In een rookmelder wel, een heel klein beetje. Dat komt door de straling.', 'rv-rook', 'Er zijn ook rookmelders zonder radioactieve stof. Die werken met licht.') },
   'rv-gmteller': { snap: h('Een teller weet niet waar een deeltje vandaan komt. Hij telt alles op. Daarom meet je eerst <b>zonder</b> bron. Dat heet de achtergrondstraling. Die trek je er later weer af.', 'rv-tellen') },
-  vervolg: [{ naar: '../kernsplijting-kernfusie/index.html', tekst: 'Kernsplijting en kernfusie', waarom: 'Zie hoe je energie uit een kern haalt.' }]
+  vervolg: [
+    { naar: '../kernsplijting-kernfusie/index.html', tekst: 'Kernsplijting en kernfusie', waarom: 'Daar zie je hoe je energie haalt uit kernen.' },
+    { naar: '../medische-beeldvorming/index.html', tekst: 'Medische beeldvorming', waarom: 'Voor havo en vwo: daar gebruik je straling om in het lichaam te kijken.' }
+  ]
 };
