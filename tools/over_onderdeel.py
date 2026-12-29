@@ -53,7 +53,7 @@ VAKNAAM = {'wiskunde': 'Wiskunde', 'natuurkunde': 'Natuurkunde', 'scheikunde': '
            'nederlands': 'Nederlands', 'frans': 'Frans', 'duits': 'Duits',
            'maatschappijleer': 'Maatschappijleer', 'rekenen': 'Rekenen', 'techniek': 'Techniek',
            'geschiedenis': 'Geschiedenis', 'lichamelijke-opvoeding': 'Lichamelijke opvoeding',
-           'hoger-onderwijs': 'Hoger onderwijs'}
+           'hoger-onderwijs': 'Hoger onderwijs', 'koken': 'Koken'}
 
 LADER = r"""
 const fs=require('fs'),vm=require('vm'),path=require('path');
@@ -169,7 +169,7 @@ def blok(rel):
     naam = onderwerpnaam(vak, hoofd.get('onderwerp'))
     if naam:
         kenmerken.append(schoon(naam))
-    if hoofd.get('schooltype') and hoofd['schooltype'] != 'hoger':   # 'hoger' staat al in de vaknaam
+    if hoofd.get('schooltype') and hoofd['schooltype'] not in ('hoger', 'geen'):   # 'hoger' staat al in de vaknaam
         kenmerken.append(schoon(hoofd['schooltype']))
     regels.append('<p>' + ' · '.join(k for k in kenmerken if k) + '</p>')
     doelen = leerdoelen(rel)

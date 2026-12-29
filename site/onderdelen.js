@@ -179,6 +179,9 @@ window.VAKKEN = [
     { id: "spelling", naam: "Spelling en getallen", icoon: "boek", tussenpagina: "duits/overzicht/grammatica.html", groep: "Grammatica" },
     { id: "spreken", naam: "Spreken en luisteren", icoon: "boek" }
   ]},
+  { id: "koken", naam: "Koken", kleur: "#74305a", onderwerpen: [
+    { id: "keuken", naam: "Scheikunde in de keuken", icoon: "kolf" }
+  ]},
   { id: "overig", naam: "Overig", kleur: "#475569", onderwerpen: [
     { id: "vaarbewijs", naam: "Vaarbewijs", icoon: "ster" }
   ]}
@@ -218,6 +221,14 @@ window.ONDERDELEN = [
     tekst: "Oefen vaarregels, veiligheid, diepte, bruggen en koers voor het Klein Vaarbewijs.",
     zoektekst: "Klein Vaarbewijs I en II, vaarregels, BPR, veiligheid aan boord, sluizen, navigatie, koers en stroom. Eerste oefenversie voor volwassenonderwijs.",
     plaatje: "img/vaarbewijs.jpg", bestand: "overig/vaarbewijs/"
+  },
+  /* ================= Koken ================= */
+  {
+    vak: "koken", onderwerp: "keuken", titel: "Het ei", soort: "Lab",
+    schooltype: "geen", bouw: "geen", kwaliteitsstatus: "ontwikkeling",
+    tekst: "Verwarm, kook en klop een ei. Zie waarom het hard wordt en waar schuim vandaan komt.",
+    zoektekst: "Koken en scheikunde: eiwit, proteïne, dooier, stollen, denatureren, denaturatie, netwerk, kooktijd, zachtgekookt en hardgekookt ei, groene rand, ijzersulfide, eiwit kloppen, schuim, meringue, ovalbumine, ceviche.",
+    plaatje: "img/koken-ei.jpg", bestand: "koken/ei/index.html"
   },
   /* ================= Ontwikkelmarathon ================= */
   {
