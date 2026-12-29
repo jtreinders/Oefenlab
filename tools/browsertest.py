@@ -10,7 +10,7 @@
 Installeren (eenmalig):  pip install playwright && playwright install chromium
 Gebruik:                 python3 tools/browsertest.py
 """
-import argparse, asyncio, os, re, sys, threading, functools, http.server, socketserver
+import argparse, asyncio, json, os, re, sys, threading, functools, http.server, socketserver
 from pathlib import Path
 from browserselectie import selecteer
 
@@ -93,6 +93,76 @@ def externe_kaart_afwezig(rel, root=ROOT):
     return rel == 'voorrang-in-de-stad/index.html' and not os.path.isfile(os.path.join(root, 'voorrang-in-de-stad/net.bin'))
 
 
+SCENERY_STEDEN = ('groningen', 'utrecht', 'amsterdam')
+
+
+def scenery_marker_paden(rel):
+    """Uitsluitend de drie door de scenery-runtime ondersteunde markereindpunten."""
+    if rel != 'voorrang-in-de-stad/index.html':
+        return {}
+    return {BASE + f'voorrang-in-de-stad/scenery/{slug}/actief.json': slug
+            for slug in SCENERY_STEDEN}
+
+
+def optionele_scenery_markers(rel, root=ROOT):
+    """Een 404 is normaal vóór vrijgave, uitsluitend voor een lokaal afwezige marker.
+
+    Kaart/scenerybestanden staan buiten Git. Zodra voor een stad een vrijgave is
+    geregistreerd, mag een ontbrekende marker niet door deze uitzondering heen.
+    Bij ontbrekende of onleesbare bronprofielen geldt geen uitzondering.
+    """
+    paden = scenery_marker_paden(rel)
+    if not paden:
+        return set()
+    root = Path(root)
+    try:
+        profielen = json.loads((root.parent / 'bronnen/voorrang-in-de-stad/scenerypatch/profielen.json').read_text(encoding='utf-8'))
+    except (OSError, UnicodeError, ValueError):
+        return set()
+    if not isinstance(profielen, dict) or not all(isinstance(p, dict) and isinstance(p.get('slug'), str) for p in profielen.values()):
+        return set()
+    optioneel = set()
+    for url, slug in paden.items():
+        stad = [p for p in profielen.values() if p['slug'] == slug]
+        lokaal = root / f'voorrang-in-de-stad/scenery/{slug}/actief.json'
+        if stad and all('vrijgave' in p and p['vrijgave'] is None for p in stad) and not os.path.lexists(lokaal):
+            optioneel.add(url)
+    return optioneel
+
+
+def ontbrekend_bestand(status, url, uitzonderingen):
+    """Alleen een exacte verwachte 404 mag worden genegeerd; nooit andere HTTP-fouten."""
+    return status >= 400 and not (status == 404 and url in uitzonderingen)
+
+
+async def scenery_marker_fouten(pg, reacties, paden):
+    """Controleer een aanwezige marker met dezelfde parser als de echte runtime.
+
+    De runtime valt veilig terug op de basis als de marker corrupt is. Dat mag
+    echter geen corrupte release als groen laten eindigen in de browsercontrole.
+    """
+    fouten = []
+    for r in reacties:
+        if r.status == 404 or r.status >= 400:
+            continue  # HTTP-bewaking hierboven meldt alle niet-verwachte fouten.
+        try:
+            if r.status != 200 or 'html' in r.headers.get('content-type', '').lower():
+                raise ValueError('geen JSON-marker')
+            inhoud = await r.body()
+            if len(inhoud) > 16 * 1024:
+                raise ValueError('marker te groot')
+            marker = json.loads(inhoud.decode('utf-8'))
+            geldig = await pg.evaluate("""async ({slug, marker}) => {
+                const {leesSceneryMarker} = await import('./scenery.js');
+                return !!leesSceneryMarker(slug, marker);
+            }""", {'slug': paden[r.url], 'marker': marker})
+            if not geldig:
+                raise ValueError('runtime weigert marker')
+        except Exception:
+            fouten.append(r.url[len(BASE):] + ': ongeldige scenerymarker')
+    return fouten
+
+
 async def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument('--gewijzigd', type=Path, help='Git-diff met repositorypaden, één per regel; zonder bestand volledige test')
@@ -140,7 +210,20 @@ async def main():
                 # Geplande kaarten missen hun publicatiemarkers lokaal. Alleen deze zeven
                 # exacte bekende paden zijn optioneel, en alléén als ze lokaal ontbreken.
                 markers = {BASE+f'voorrang-in-de-stad/{slug}/kaart-manifest.json': slug for slug in ['ameland','drachten','lauwersmeer','schiermonnikoog','sneekermeer','veluwe','zuidhorn'] if rel == 'voorrang-in-de-stad/index.html' and not os.path.isfile(os.path.join(ROOT,f'voorrang-in-de-stad/{slug}/kaart-manifest.json'))}
-                pg.on('response', lambda r: mist.append(r.url[len(BASE):][:100]) if r.status >= 400 and not (r.status == 404 and (kaart_lokaal_afwezig and r.url == kaart_url or r.url in markers)) else None)
+                scenery_paden = scenery_marker_paden(rel)
+                uitzonderingen = set(markers) | optionele_scenery_markers(rel)
+                if kaart_lokaal_afwezig:
+                    uitzonderingen.add(kaart_url)
+                scenery_reacties = []
+
+                def antwoord(r):
+                    if ontbrekend_bestand(r.status, r.url, uitzonderingen):
+                        mist.append(r.url[len(BASE):][:100])
+                    if r.url in scenery_paden:
+                        scenery_reacties.append(r)
+
+                pg.on('response', antwoord)
+                pg.on('requestfailed', lambda r: mist.append(r.url[len(BASE):] + ': scenerymarker niet geladen') if r.url in scenery_paden else None)
                 try:
                     await pg.goto(BASE + rel, wait_until='load', timeout=30000)
                     await pg.wait_for_timeout(1500)
@@ -151,6 +234,7 @@ async def main():
                         opt = pg.locator(f'#kaartstad option[value={slug}]')
                         if await opt.count() != 1 or not await opt.evaluate('o => o.disabled'):
                             fouten.append(f'{rel}: niet-gepubliceerde kaart {slug} is niet veilig uitgeschakeld')
+                    fouten.extend(f'{rel}: {f}' for f in await scenery_marker_fouten(pg, scenery_reacties, scenery_paden))
                     breed = await pg.evaluate('document.documentElement.scrollWidth')
                     if breedte == 1280 and AXE_AAN:
                         try:
