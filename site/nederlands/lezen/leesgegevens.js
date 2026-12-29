@@ -300,7 +300,7 @@ export default [
   ],
   "onderwerp": [
    "het wad bij eb en vloed",
-   "vogels in Nederland",
+   "vogels die in Nederland broeden",
    "spelen op het strand"
   ],
   "alineas": [
@@ -347,7 +347,7 @@ export default [
   ],
   "onderwerp": [
    "gewone zeehonden op zandplaten",
-   "vissen in de Waddenzee",
+   "vissen en garnalen in de Waddenzee",
    "boottochten op zee"
   ],
   "alineas": [
@@ -444,7 +444,7 @@ export default [
   "onderwerp": [
    "de geluiden van de grote bonte specht",
    "bomen in het bos",
-   "vogels die zingen"
+   "vogels die in het voorjaar het mooist zingen"
   ],
   "alineas": [
    {
@@ -540,7 +540,7 @@ export default [
   ],
   "onderwerp": [
    "de paardenbloem en haar pluis",
-   "gele bloemen in de berm",
+   "gele bloemen in de berm langs de weg",
    "parachutespringen"
   ],
   "alineas": [
@@ -587,7 +587,7 @@ export default [
   ],
   "onderwerp": [
    "regenwormen in de bodem",
-   "gras maaien",
+   "gras maaien met een grasmaaier",
    "planten in de tuin"
   ],
   "alineas": [
@@ -635,7 +635,7 @@ export default [
   ],
   "onderwerp": [
    "hoe een duin ontstaat",
-   "zwemmen in zee",
+   "veilig zwemmen in de zee",
    "gras in de tuin"
   ],
   "alineas": [
@@ -684,7 +684,7 @@ export default [
   "onderwerp": [
    "uiterwaarden langs de rivier",
    "koeien in de wei",
-   "dijken van vroeger"
+   "hoe mensen vroeger dijken bouwden"
   ],
   "alineas": [
    {
@@ -779,7 +779,7 @@ export default [
   ],
   "onderwerp": [
    "statiegeld op flessen en blikjes",
-   "boodschappen doen",
+   "goedkoop boodschappen doen in de supermarkt",
    "afval scheiden thuis"
   ],
   "alineas": [
@@ -827,7 +827,7 @@ export default [
   ],
   "onderwerp": [
    "in- en uitchecken in het openbaar vervoer",
-   "treinen op het station",
+   "de verschillende soorten treinen op een station",
    "een reis plannen"
   ],
   "alineas": [
@@ -921,7 +921,7 @@ export default [
   ],
   "onderwerp": [
    "hergebruik van glazen verpakkingen",
-   "glas blazen",
+   "hoe je van heet glas een vaas blaast",
    "een kapot drinkglas"
   ],
   "alineas": [
@@ -1162,7 +1162,7 @@ export default [
   "onderwerp": [
    "de postcode op een brief",
    "postzegels",
-   "brieven schrijven"
+   "een nette brief leren schrijven"
   ],
   "alineas": [
    {
@@ -1258,7 +1258,7 @@ export default [
   ],
   "onderwerp": [
    "de catalogus van de bibliotheek",
-   "boeken schrijven",
+   "schrijvers die boeken voor jongeren maken",
    "spelregels van voetbal"
   ],
   "alineas": [
@@ -1305,7 +1305,7 @@ export default [
   ],
   "onderwerp": [
    "de elektriciteitsmeter",
-   "apparaten in huis",
+   "kapotte apparaten in huis repareren",
    "de meterkast opruimen"
   ],
   "alineas": [
