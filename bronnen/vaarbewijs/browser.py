@@ -27,17 +27,30 @@ try:
             assert 'Theoretisch verschil' in page.locator('#vrijresultaat').inner_text()
             page.locator('#ruimte').evaluate("el => { el.value = '3.2'; el.dispatchEvent(new Event('input',{bubbles:true})); }")
             assert '1,9 m' in page.locator('#vrijresultaat').inner_text()
-            for model in ('brug','vector','sluis','licht','diepte'):
+            for model in ('brug','vector','sluis','licht','extra','diepte'):
                 page.locator('#model').select_option(model)
                 assert page.locator('#stage svg').count() == 1
+            page.locator('#model').select_option('extra')
+            for groep in ('daglicht','kruisen','doorgang','seinen','rijn'):
+                page.locator('#extra-groep').select_option(groep)
+                for opt in page.locator('#extra-situatie option').all():
+                    page.locator('#extra-situatie').select_option(opt.get_attribute('value'))
+                    assert page.locator('#stage svg').count() == 1
+                    assert len(page.locator('#caption').inner_text()) > 10
+                    assert page.locator('.fb.info strong').inner_text()
+                    assert page.evaluate('document.documentElement.scrollWidth <= innerWidth+1')
+            page.locator('#model').select_option('diepte')
             page.locator('#tab-uitleg').click()
             assert page.get_by_role('button',name='Ik snap het nog niet').count() == 1
             page.get_by_role('button',name='Ik snap het nog niet').click()
             assert page.locator('.uh-vak:not([hidden])').count() >= 1
-            for i in range(9):
+            for i in range(page.locator('#les option').count()):
                 page.locator('#les').select_option(str(i))
                 assert page.locator('#stage svg').count() == 1
                 assert page.locator('.wstep h3').inner_text()
+                if page.locator('#uitleg-situatie').count():
+                    page.locator('#uitleg-situatie').select_option('1')
+                    assert page.locator('#stage svg').count() == 1
             page.locator('#tab-oefen').click()
             page.locator('[data-start="mix"]').click()
             for i in range(6):
@@ -51,6 +64,13 @@ try:
                     assert page.locator('#next').is_visible()
                 page.locator('#next').click()
             page.get_by_text('Resultaat van je oefenronde').wait_for()
+            for groep in ('daglicht','kruisen','doorgang','seinen','rijn'):
+                page.locator('#leerpad').click()
+                page.locator(f'[data-start="{groep}"]').click()
+                for i in range(6):
+                    page.locator('.choice').first.click()
+                    page.locator('#next').click()
+                page.get_by_text('Resultaat van je oefenronde').wait_for()
             assert page.evaluate('JSON.parse(localStorage.getItem("vaarbewijs-voortgang")).mix !== undefined')
             assert page.evaluate('document.documentElement.scrollWidth <= innerWidth+1')
             assert not errors, errors
@@ -71,7 +91,7 @@ try:
             page.locator('#model').wait_for()
             assert page.url.endswith('/overig/vaarbewijs/')
             assert not errors,errors
-            print(f'{width}px: lab, 5 modellen, 9 uitlegstappen, hulp, ronde, geheugen, catalogusfilter en tegelroute geslaagd',flush=True)
+            print(f'{width}px: lab, 6 modellen, 14 uitlegstappen, 47 extra vrije situaties, 5 extra oefenrondes, hulp, ronde, geheugen, catalogusfilter en tegelroute geslaagd',flush=True)
             page.close()
         browser.close()
 finally:

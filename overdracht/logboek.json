@@ -16800,26 +16800,28 @@
       "index.html",
       "img/homepage/varen.svg"
     ]
-  }
-,
+  },
   {
     "id": "vaarbewijs-eerste-proef",
     "publicatiedatum": null,
     "titel": "Vaarbewijs: eerste oefenversie",
-    "omschrijving": "Onderzoek lichtsectoren, vaarregels, diepte, bruggen en koers. Oefen de basis met uitleg en vragen.",
+    "omschrijving": "Oefen vaarregels, scheepstekens en seinen, kruisen en inhalen, bruggen, sluizen, navigatie en veiligheid met 14 uitlegstappen en 106 vragen.",
     "vak": "overig",
     "lab": "overig/vaarbewijs/",
     "onderdeel": null,
     "url": null,
     "type": "nieuw",
     "prs": [
-      2753
+      2753,
+      2766
     ],
     "status": "concept",
     "publicatiebewijs": null,
     "bewijsbestanden": [
       "overig/vaarbewijs/index.html",
       "overig/vaarbewijs/model.mjs",
+      "overig/vaarbewijs/verdieping.mjs",
+      "overig/vaarbewijs/verdieping-beeld.mjs",
       "onderdelen.js",
       "homepage-niveaus.js"
     ]
@@ -16865,5 +16867,108 @@
       "voorrang-in-de-stad/app.js",
       "voorrang-in-de-stad/vlucht.js"
     ]
+  },
+  {
+    "id": "techniek-moeilijkheid-bij-oefenen",
+    "publicatiedatum": null,
+    "titel": "Techniek: moeilijkheid kies je bij Oefenen",
+    "omschrijving": "In de technieklabs, zoals Fiets, Vliegtuig en helikopter en Robotica, kies je de moeilijkheid nu bij Oefenen. Vrij proberen en Uitleg zijn voor iedereen gelijk.",
+    "vak": "techniek",
+    "lab": null,
+    "onderdeel": "Technieklabs",
+    "url": null,
+    "type": "verbeterd",
+    "prs": [
+      2763
+    ],
+    "status": "concept",
+    "publicatiebewijs": null,
+    "bewijsbestanden": [
+      "techniek/fietstechnieklab/werkbank.js",
+      "techniek/machines/app.js"
+    ]
+  },
+  {
+    "id": "verkeersspel-kaartkeuze",
+    "publicatiedatum": null,
+    "titel": "Verkeersspel: kies een kaartgebied",
+    "omschrijving": "Kies Groningen, Utrecht of Amsterdam bovenaan en bekijk welke nieuwe gebieden gepland of beschikbaar zijn. Beschikbare kaartproeven zijn bedoeld om vrij te verkennen, niet voor een verkeersexamen.",
+    "vak": null,
+    "lab": null,
+    "onderdeel": "Verkeersles",
+    "url": "voorrang-in-de-stad/index.html",
+    "type": "verbeterd",
+    "prs": [
+      2765
+    ],
+    "status": "concept",
+    "publicatiebewijs": null,
+    "bewijsbestanden": [
+      "voorrang-in-de-stad/index.html",
+      "voorrang-in-de-stad/kaartcatalogus.js"
+    ]
+  },
+  {
+    "id": "verkeersspel-mobiele-flyover",
+    "titel": "Verkeersspel: vlieg met twee duimen",
+    "omschrijving": "Bedien de fly-over op je telefoon met een duimjoystick en grote hoogteknoppen. Sleep het beeld om rond te kijken. Je kunt verticaal of horizontaal spelen.",
+    "bewijsbestanden": [
+      "voorrang-in-de-stad/index.html",
+      "voorrang-in-de-stad/app.js",
+      "voorrang-in-de-stad/vlucht.js"
+    ],
+    "publicatiedatum": null,
+    "vak": null,
+    "lab": null,
+    "onderdeel": "Verkeersles",
+    "url": "voorrang-in-de-stad/index.html",
+    "type": "verbeterd",
+    "prs": [
+      2779
+    ],
+    "status": "concept",
+    "publicatiebewijs": null
+  },
+  {
+    "id": "verkeersspel-wandelen-offroad",
+    "titel": "Verkeersspel: wandel of verken het terrein",
+    "omschrijving": "Loop rond of verken met een fiets, e-bike, fatbike of auto. Je blijft binnen de geladen kaart en betrouwbare modelondergrond; het is vrij verkennen, geen verkeersles of toestemming om ergens te rijden.",
+    "bewijsbestanden": [
+      "voorrang-in-de-stad/app.js",
+      "voorrang-in-de-stad/terrein.js",
+      "voorrang-in-de-stad/beeld.js"
+    ],
+    "publicatiedatum": null,
+    "vak": null,
+    "lab": null,
+    "onderdeel": "Verkeersles",
+    "url": "voorrang-in-de-stad/index.html",
+    "type": "verbeterd",
+    "prs": [
+      2779
+    ],
+    "status": "concept",
+    "publicatiebewijs": null
+  },
+  {
+    "id": "verkeersspel-ov-buffer",
+    "titel": "Verkeersspel: bussen en trams blijven beter bewegen",
+    "omschrijving": "Echte OV-posities worden met een passende vertraging afgespeeld. Je ziet de werkelijke geschatte achterstand; bij ontbrekende of verouderde gegevens valt het spel terug op gewone simulatie.",
+    "bewijsbestanden": [
+      "voorrang-in-de-stad/live.js",
+      "voorrang-in-de-stad/app.js",
+      "voorrang-in-de-stad/verkeer.js"
+    ],
+    "publicatiedatum": null,
+    "vak": null,
+    "lab": null,
+    "onderdeel": "Verkeersles",
+    "url": "voorrang-in-de-stad/index.html",
+    "type": "verbeterd",
+    "prs": [
+      2779
+    ],
+    "status": "concept",
+    "publicatiebewijs": null
   }
 ]

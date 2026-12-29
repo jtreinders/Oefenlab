@@ -4,6 +4,7 @@ import importlib.util
 import io
 import json
 import runpy
+import re
 import sys
 from contextlib import redirect_stdout
 from urllib.error import HTTPError
@@ -27,6 +28,49 @@ SITEMAP = """<?xml version='1.0' encoding='utf-8'?>
   <url><loc>https://jtreinders.nl/natuurkunde/waterlab/index.html</loc></url>
 </urlset>
 """
+
+
+# Verkeersles, Verkeersexamen fiets en Varen zijn drie ingangen van één
+# los hulpmiddel, geen vakken in onderdelen.js. Alleen deze exacte routes
+# in Handige tools vallen buiten het vakkenregister; andere links niet.
+VERKEERSTOOLS = {
+    'voorrang-in-de-stad/index.html': 'verkeer',
+    'voorrang-in-de-stad/index.html#examen': 'examen',
+    'voorrang-in-de-stad/index.html#varen': 'varen',
+}
+
+
+def bronpad(href):
+    pad = href.split('#', 1)[0]
+    return pad + 'index.html' if pad.endswith('/') else pad
+
+
+class HomepageNav(HTMLParser):
+    def __init__(self):
+        super().__init__()
+        self.in_nav, self.links, self.vakken, self.verkeerstools = False, [], [], []
+
+    def handle_starttag(self, tag, attrs):
+        attrs = dict(attrs)
+        # Toetslab, Presentaties en Examentrainer staan onder Handige tools,
+        # maar hebben wel een vak in de catalogus.
+        if tag == 'nav' and attrs.get('id') == 'subject-nav':
+            self.in_nav = 'nav'
+        if tag == 'div' and 'tool-grid' in (attrs.get('class') or '').split():
+            self.in_nav = 'div'
+        href = attrs.get('href') or ''
+        # Ankers op dezelfde pagina (de tegel Alle vakken) zijn geen bronlinks.
+        if self.in_nav and tag == 'a' and not href.startswith('#'):
+            self.links.append(href)
+            if self.in_nav == 'div' and href in VERKEERSTOOLS:
+                self.verkeerstools.append(href)
+            else:
+                # Een vaktegel kan naar een andere map wijzen (LO → natuurkunde).
+                self.vakken.append(attrs.get('data-vak-tegel') or href.split('/')[0])
+
+    def handle_endtag(self, tag):
+        if tag == self.in_nav:
+            self.in_nav = False
 
 
 class Vindbaarheid(unittest.TestCase):
@@ -159,35 +203,58 @@ class Vindbaarheid(unittest.TestCase):
                     self.assertEqual(netwerk.call_count, 1)
 
     def test_homepage_bronlinks_dekken_actuele_zichtbare_vakken(self):
-        class Nav(HTMLParser):
-            def __init__(self):
-                super().__init__()
-                self.in_nav, self.links, self.vakken = False, [], []
-            def handle_starttag(self, tag, attrs):
-                attrs = dict(attrs)
-                # Vakken staan in de vaknavigatie; Toetslab en Presentaties staan sinds
-                # de nieuwe homepage (#781) als statische links onder Handige tools (#791).
-                if tag == 'nav' and attrs.get('id') == 'subject-nav':
-                    self.in_nav = 'nav'
-                if tag == 'div' and 'tool-grid' in (attrs.get('class') or '').split():
-                    self.in_nav = 'div'
-                # Ankers op dezelfde pagina (zoals de tegel Alle vakken, #1079) zijn geen bronlinks.
-                if self.in_nav and tag == 'a' and not (attrs.get('href') or '').startswith('#'):
-                    self.links.append(attrs.get('href'))
-                    # Een vaktegel mag naar een lab in een andere map wijzen (LO → natuurkunde/bewegingsanalyselab, #1343).
-                    self.vakken.append(attrs.get('data-vak-tegel') or attrs.get('href').split('/')[0])
-            def handle_endtag(self, tag):
-                if tag == self.in_nav:
-                    self.in_nav = False
-        nav = Nav()
+        nav = HomepageNav()
         nav.feed((ROOT / 'site/index.html').read_text())
         catalog = json.loads(subprocess.check_output(['node', '-e',
             "global.window={};require('./site/onderdelen.js');console.log(JSON.stringify(window.VAKKEN.filter(v=>window.ONDERDELEN.some(x=>x.vak===v.id)).map(v=>v.id)))"], cwd=ROOT, text=True))
         self.assertEqual(set(nav.vakken), set(catalog))
+        self.assertEqual(set(nav.verkeerstools), set(VERKEERSTOOLS))
         self.assertEqual(len(nav.links), len(set(nav.links)))
+        sitemap = v.sitemap_urls()
         for link in nav.links:
-            self.assertTrue((ROOT / 'site' / link).is_file(), link)
-            self.assertIn(v.ORIGIN + link, v.sitemap_urls())
+            pad = bronpad(link)
+            self.assertTrue((ROOT / 'site' / pad).is_file(), link)
+            if link in nav.verkeerstools:
+                # Het spel verklaart bewust noindex; de drie ingangen delen
+                # één HTML-bestand en zijn geen drie SEO-pagina's.
+                self.assertNotIn(v.ORIGIN + pad, sitemap)
+            else:
+                self.assertNotIn('#', link, 'Onbekende fragmentingang: ' + link)
+                self.assertIn(v.ORIGIN + pad, sitemap)
+
+    def test_verkeerstools_uitgesloten_van_index_met_geldige_spelingangen(self):
+        pad = ROOT / 'site/voorrang-in-de-stad/index.html'
+        class Robots(HTMLParser):
+            def __init__(self):
+                super().__init__()
+                self.directieven = []
+            def handle_starttag(self, tag, attrs):
+                attrs = dict(attrs)
+                if tag == 'meta' and attrs.get('name', '').lower() == 'robots':
+                    self.directieven += re.split(r'[\s,]+', attrs.get('content', '').lower())
+        robots = Robots()
+        robots.feed(pad.read_text(encoding='utf-8'))
+        self.assertIn('noindex', robots.directieven)
+        self.assertNotIn(v.ORIGIN + pad.relative_to(ROOT / 'site').as_posix(), v.sitemap_urls())
+        # De echte router kiest verkeer zonder fragment en selecteert de twee
+        # andere ingangen op location.hash. Controleer de routewaarden zelf.
+        js = (pad.parent / 'app.js').read_text(encoding='utf-8')
+        route = re.search(r"\bconst\s+INGANG\s*=\s*\{([^}]+)\}\s*\[location\.hash\]\s*\|\|\s*['\"]([^'\"]+)['\"]", js)
+        self.assertIsNotNone(route, 'De spelrouter moet de tegelingangen herkennen')
+        ingangen = dict(re.findall(r"['\"](#[^'\"]+)['\"]\s*:\s*['\"]([^'\"]+)['\"]", route.group(1)))
+        for link, ingang in VERKEERSTOOLS.items():
+            _, _, fragment = link.partition('#')
+            self.assertEqual(ingangen.get('#' + fragment) if fragment else route.group(2), ingang, link)
+
+    def test_alleen_exacte_verkeerstools_buiten_vaknavigatie(self):
+        nav = HomepageNav()
+        nav.feed("<nav id='subject-nav'><a href='voorrang-in-de-stad/index.html'>Vak</a></nav>"
+                 "<div class='tool-grid'><a href='voorrang-in-de-stad/index.html#examen'>Examen</a>"
+                 "<a href='voorrang-in-de-stad/index.html#onbekend'>Onbekend</a>"
+                 "<a href='toetslab/toetslab.html'>Toetslab</a></div>")
+        self.assertEqual(nav.verkeerstools, ['voorrang-in-de-stad/index.html#examen'])
+        self.assertEqual(nav.vakken, ['voorrang-in-de-stad', 'voorrang-in-de-stad', 'toetslab'])
+        self.assertEqual(len(nav.links), 4)
 
 
 if __name__ == '__main__':

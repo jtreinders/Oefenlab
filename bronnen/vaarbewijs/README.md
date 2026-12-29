@@ -65,3 +65,22 @@ De officiële BWB-SRU-zoekdienst leverde exact één geldige BPR-toestand voor d
 - [Scheepvaartverkeerswet versie 04-06-2026](https://wetten.overheid.nl/BWBR0004364/2026-06-04), officiële BWB-toestand-XML, art. 27. Veiligheidsadvies 'vaar nuchter' blijft een advies; geen vereenvoudigde wettelijke alcoholgrenzen opgenomen.
 
 De vereenvoudigde waterdiepte/brughoogte- en stroomvectormodellen zijn wiskundige modellen, geen wettelijke veiligheidsmarges. De actuele specifieke regels voor grotere of bijzondere vaargebieden, CBR-matrijs en verdere leerlijn blijven vervolgissue #2754. De huidige proef pretendeert uitdrukkelijk geen examenvolledigheid.
+
+## Tweede ronde: uitbreiding Hoofdstuk 1 (29 december 2026)
+
+14 stappen, 106 oorspronkelijke vragen (59 + 47), 6 vrije modellen (waaronder een verkenner met 47 selecteerbare situaties). De tekeningen zijn zelf getekende vereenvoudigingen en tonen alleen relevante tekens; geen officiële schipperskaart of toelating tot doorvaart. Alle nieuwe vragen hebben directe feedback en verwijzen in de uitleg naar de officiële bron. Vijf thema's hebben alternatieve uitleg.
+
+| Deel hoofdstuk 1 | Toegevoegd | Nog niet volledig |
+|---|---|---|
+| Optische tekens | 12: zwart dagteken zeil+motor/anker, rode wimpel, gevaarlijke lading 1/2/3 dag/nacht, werktuigmarkering, kleine motorboot en veerpont | identificatie, volledige lichten/sleep/duw, alle uitzonderingen, ligplaatsregels |
+| Kruisen en oplopen | 10: stuurboordzijde, klein/groot, motor/zeil/spierkracht, stuurboordsboeg/bakboordsboeg, haven, veilige passage, bakboord/stuurboord/loef | engten, overige uitzonderingen, volledige vaarwegmarkering, veerponten, gelijke boeg uitgebreide casuïstiek |
+| Brug/sluis | 12: vijf vaste rood/groencombinaties per kunstwerk, volgorde klein/groot, motor uit bij meren | geel en flikkerlichten (alleen genoemd in uitleg, geen beslismodel), andere borden, uitvaren en uitzonderingen, gevaarlijke-ladingafstanden |
+| Geluids-/noodseinen | 7: stootduur, brug/sluisverzoek, medische hulp, noodstoten, zeer korte reeks, noodteken | overige seinen/manoeuvreseinen, radar/mist, andere noodtekens; tijdlijn is stil |
+| RPR en bijzondere BPR | 6: RPR 6.02, 6.04 grote opvaart/afvaart, blauw bord, bijzondere BPR 6.04a/6.05 | exacte toepassingsgebieden in routekaart, volledige RPR, Westerschelde en andere reglementen |
+
+Gecontroleerd in officiële XML:
+- [BPR BWBR0003628, geldig vanaf 17-06-2026](https://repository.officiele-overheidspublicaties.nl/bwb/BWBR0003628/2026-06-17_0/xml/BWBR0003628_2026-06-17_0.xml), art. 3.13 lid 2/7, 3.14 lid 1–3, 3.16, 3.17, 3.20 lid 4–5, 3.25 lid 1, 3.30 lid 1/3, 4.01 lid 4, bijlage 6 (duur), 6.04a lid 2–4, 6.05 lid 1–8, 6.09, 6.10 lid 1–2, 6.16 lid 1/3, 6.17 lid 1–3/6–9, 6.26 lid 4/6, 6.28 lid 4/5/9e/19 en 6.28a lid 1.
+- [RPR 01-12-2026](https://puc.overheid.nl/nsi/doc/PUC_804225_14/20261201/) en [officiële toestand-XML](https://repository.officiele-overheidspublicaties.nl/bwb/BWBR0006923/2026-12-01_0/xml/BWBR0006923_2026-12-01_0.xml), art. 6.02 en 6.04; kleine schepen hebben eigen algemene ruimteverplichting, grote opvaart/afvaart is afzonderlijk afgebakend.
+- Geen juridische bron of inhoud verondersteld bij ontbrekende regels. Actualiteit 29-12-2026. Volledige CBR-matrijs en verdere leerlijn blijven #2754, geen examenvolledigheidsclaim.
+
+De eerdere hoofdstuk-1-matrix is historisch (eerste proef); deze tabel geeft de tweede ronde weer. Tests: bankintegriteit, gelote rondes, lichtcombinaties, blauwe tekens; browserproef 320/390/1280 met alle voorbeelden en extra oefenrondes via de echte catalogusroute.
