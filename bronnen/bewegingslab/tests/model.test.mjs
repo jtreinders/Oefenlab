@@ -42,3 +42,21 @@ test('uitleg: horizontale lijnen boven nul betekenen verschillende dingen', () =
   for (const t of [2,3,4,5,6]) { assert.equal(stil.s(t),4); assert.equal(stil.v(t),0); }
   for (const t of [0,1,2,3,4]) { assert.equal(rijdt.v(t),2); assert.equal(rijdt.s(t),2*t); }
 });
+test('havo/vwo: strandbal met luchtweerstand klopt met een numerieke berekening', async () => {
+  const {eindSnelheid, valTijdLucht, K_STRAND, G_HV} = await import('../../../site/natuurkunde/bewegingslab/model.js');
+  for (const massa of [.05, .1, .5]) {
+    const ve = eindSnelheid(massa), T = valTijdLucht(20, G_HV, ve), m = beweging({a: G_HV, T, ve});
+    let v = 0, s = 0; const dt = 1e-4; for (let t = 0; t < T; t += dt) { const a = G_HV - K_STRAND * v * v / massa; v += a * dt; s += v * dt; }
+    assert.ok(Math.abs(m.s(T) - 20) < 1e-6); assert.ok(Math.abs(s - 20) < .02); assert.ok(Math.abs(v - m.v(T)) < .01);
+    assert.ok(Math.abs(m.a(0) - G_HV) < 1e-9 && m.a(T) < m.a(0));
+  }
+});
+test('havo/vwo: keren geeft een negatieve snelheid, raaklijn en opgaven kloppen', async () => {
+  const m = beweging({vb: 8, a: -2, T: 7, keert: true});
+  assert.deepEqual([m.s(4), m.s(7), m.v(7), m.sTop], [16, 7, -6, 16]);
+  const {raakPunten, maakHV} = await import('../../../site/natuurkunde/bewegingslab/havo-vwo.js');
+  const r = raakPunten(t => t * t, 3, 5, 30);
+  assert.ok(Math.abs(r.helling - 6) < 1e-6 && Math.abs(r.A[0] - 1.5) < 1e-6 && Math.abs(r.B[1] - 21) < 1e-6);
+  const kies = l => l[Math.floor(Math.random() * l.length)], M = maakHV({G: x => String(x), kies, schud: l => l, num: (l, a) => ({l, a}), mc: (l, opts, a) => ({l, opts, a})});
+  for (const n of [11, 12, 13, 14]) for (let i = 0; i < 300; i++) for (const st of M[n]().stappen) assert.ok(st.opts ? st.opts.includes(st.a) && new Set(st.opts).size === 3 : Number.isFinite(st.a), n + ' ' + st.l);
+});

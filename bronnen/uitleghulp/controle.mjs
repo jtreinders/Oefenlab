@@ -484,7 +484,9 @@ const LABS = [
   walk('Energiebronnen en opslag', 'energiebronnen/index.html', 'energiebronnen/uitleghulp.js', 'energiebronnen/uitleg.js'),
   walk('Licht en schaduw', 'licht-en-schaduw/index.html', 'licht-en-schaduw/uitleghulp.js', 'licht-en-schaduw/uitleg.js'),
   walk('Elektriciteit in huis', 'elektriciteit-in-huis/index.html', 'elektriciteit-in-huis/uitleghulp.js', 'elektriciteit-in-huis/uitleg.js'),
-  walk('Bewegingsdiagrammen', 'bewegingslab/index.html', 'bewegingslab/uitleghulp.js', 'bewegingslab/app.js'),
+  { naam: 'Bewegingsdiagrammen', vak: 'natuurkunde', pagina: 'natuurkunde/bewegingslab/index.html',   // de stappen voor havo/vwo staan in havo-vwo.js
+    stappen: () => [stuk(lees('site/natuurkunde/bewegingslab/app.js'), 'const WALK_VMBO = [', '\n];'), lees('site/natuurkunde/bewegingslab/havo-vwo.js')].flatMap(t => alle(t, /\{id: '([^']+)', (?:hv: true, )?t: '/g)),
+    hulp: async () => (await laad('site/natuurkunde/bewegingslab/uitleghulp.js')).HULP },
   { naam: 'Machten van 10', vak: 'rekenen', pagina: 'natuurkunde/schaallab/index.html',
     stappen: async () => Object.entries((await laad('site/natuurkunde/schaallab/werkvormen.js')).routes).flatMap(([r, st]) => st.map((_, i) => `${r}-${i}`)),
     hulp: async () => (await laad('site/natuurkunde/schaallab/uitleghulp.js')).HULP },

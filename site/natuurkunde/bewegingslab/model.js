@@ -2,14 +2,30 @@
    Eenparige, eenparig versnelde en eenparig vertraagde beweging langs een rechte lijn.
    s in m, v in m/s, a in m/s², t in s. Een vertraagde beweging stopt bij v = 0 en blijft dan staan. */
 
-export function beweging({vb = 0, a = 0, T = 5}) {
+export const G_HV = 9.81;                                    // havo en vwo (Binas)
+/* Strandbal, diameter 30 cm: F_lucht = k·v², met k = ½ · ρ · c_w · A. */
+export const K_STRAND = .5 * 1.2 * .47 * Math.PI * .15 * .15;
+export const eindSnelheid = (massa, g = G_HV) => Math.sqrt(massa * g / K_STRAND);
+
+/* keert = true: na het stoppen rijdt het voertuig achteruit (v wordt negatief). ve = eindsnelheid bij vallen met luchtweerstand. */
+export function beweging({vb = 0, a = 0, T = 5, keert = false, ve = 0}) {
+  if (ve) { // vallen vanuit rust met F_lucht = k·v²
+    const s = t => ve * ve / a * Math.log(Math.cosh(a * t / ve)), v = t => ve * Math.tanh(a * t / ve);
+    return {vb: 0, a, T, tStop: Infinity, s, v, a: t => a * (1 - (v(t) / ve) ** 2), sEind: s(T), sTop: s(T), vMax: v(T), vMin: 0};
+  }
+  if (keert && a < 0) {
+    const s = t => vb * t + .5 * a * t * t, v = t => vb + a * t;
+    return {vb, a, T, tStop: Infinity, s, v, a: () => a, sEind: s(T), sTop: s(Math.min(T, vb / -a)), vMax: vb, vMin: Math.min(0, v(T))};
+  }
   const tStop = a < 0 && vb > 0 ? vb / -a : Infinity;
   const te = t => Math.max(0, Math.min(t, tStop));
   const s = t => { const x = te(t); return vb * x + .5 * a * x * x; };
   const v = t => { const x = te(t); return Math.max(0, vb + a * x); };
   const acc = t => (t > tStop + 1e-9 ? 0 : a);
-  return {vb, a, T, tStop, s, v, a: acc, sEind: s(T), vMax: Math.max(v(0), v(T))};
+  return {vb, a, T, tStop, s, v, a: acc, sEind: s(T), sTop: s(T), vMax: Math.max(v(0), v(T)), vMin: 0};
 }
+/* valtijd over hoogte h met eindsnelheid ve */
+export const valTijdLucht = (h, g, ve) => ve / g * Math.acosh(Math.exp(g * h / (ve * ve)));
 
 export const soort = (a) => Math.abs(a) < 1e-9 ? 'eenparig' : a > 0 ? 'eenparig versneld' : 'eenparig vertraagd';
 
@@ -33,7 +49,7 @@ export const ms = kmh_ => kmh_ / 3.6;
 /* afronden en tonen met komma */
 export function getal(x, dec = 2) {
   const r = Math.round(x * 10 ** dec) / 10 ** dec;
-  return r.toLocaleString('nl-NL', {maximumFractionDigits: dec}).replace(/\./g,'\u00a0');
+  return r.toLocaleString('nl-NL', {maximumFractionDigits: dec}).replace(/\./g,'\u00a0').replace('-', '−');
 }
 
 /* invoer van een leerling: komma of punt, geen duizendtalscheiding */

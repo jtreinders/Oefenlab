@@ -2,6 +2,7 @@
    Spaarzaam: alleen bij een echt struikelpunt. De getallen komen niet in Oefenen voor. Stap 'eenparig' heeft een controlevraag:
    de hulp daar geeft het antwoord niet en gebruikt een grafiek van iets anders. */
 import './hulpbeelden.js';
+import '../raaklijn-en-oppervlakte/hulpbeelden.js';   // ro-heuvel en ro-tegels
 import { maak, zet, INKT, VAK, BLAUW, GRIJS, f, letter, getal } from '../hulpbeeld.js';
 
 /* Hamer en veer: op aarde remt de lucht de veer, op de maan is er geen lucht. Hoogte in meter, tijd in seconden. */
@@ -81,6 +82,21 @@ export const HULP = {
   drie: {
     snap: `<p>De drie grafieken horen bij <b>dezelfde</b> rit. Ze zien er anders uit, omdat er iets anders op de as staat. Volg één rit in alle drie tegelijk.</p><div data-uh-anim="be-drie"></div>`,
     voorkennis: [{ stap: 'eenparig', tekst: '4. Eenparig: constante snelheid', waarom: 'Daar leer je eerst naar de as te kijken.' }]
+  },
+  /* havo/vwo */
+  plaats: {
+    snap: `<p>Verplaatsing en afgelegde weg lijken op elkaar. Denk aan een wandeling: je loopt naar de brievenbus en een stuk terug.</p><div data-uh-anim="be-heenterug"></div><p>Je <b>benen</b> tellen elke stap: dat is de afgelegde weg. De <b>kaart</b> kijkt alleen waar je begon en waar je nu bent: dat is de verplaatsing.</p>`
+  },
+  moment: {
+    snap: `<p>Waarom een raaklijn, en niet gewoon x gedeeld door t? Daarmee krijg je het gemiddelde vanaf de start. Je wilt weten hoe steil de lijn <b>precies hier</b> is.</p><div data-uh-anim="ro-heuvel"></div><p>Een kromme heeft op elke plek een andere steilheid. De raaklijn is recht, dus daarvan kun je de steilheid wel meten.</p>`,
+    voorkennis: [{ stap: 'gemiddeld', tekst: '3. Gemiddelde snelheid uit de grafiek', waarom: 'Daar oefen je met Δs en Δt.' }]
+  },
+  oppervlakte: {
+    snap: `<p>Hoe kan een oppervlakte nu een afstand zijn? Leg voor elke meter een <b>tegel</b> neer.</p><div data-uh-anim="ro-tegels"></div><p>De hoogte van een kolom is het aantal meters in die ene seconde. Alle tegels samen zijn dus alle meters.</p>`
+  },
+  luchtweerstand: {
+    snap: `<p>De versnelling wordt kleiner. Valt de bal dan <b>langzamer</b>? Nee, hij gaat nog steeds sneller. Er komt alleen steeds minder snelheid bij.</p><div data-uh-anim="be-lucht"></div><p>Kijk in het (v,t)-diagram: de lijn gaat <b>omhoog</b>, maar steeds minder steil. Pas als de lijn vlak loopt, blijft de snelheid gelijk.</p>`,
+    meer: `<p>Een zwaardere bal van dezelfde grootte haalt een <b>hogere</b> eindsnelheid. De luchtweerstand moet dan verder groeien voordat hij even groot is als de zwaartekracht. Probeer het bij <b>Vrij proberen</b>: kies de strandbal en verander de massa.</p>`
   },
   vervolg: [
     { naar: '../verkeerslab.html', tekst: 'Remweg en veiligheid', waarom: 'Daar gebruik je het bij remmen en stoppen.' },

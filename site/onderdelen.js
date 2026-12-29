@@ -2325,9 +2325,9 @@ window.ONDERDELEN = [
   {
     vak: "natuurkunde", onderwerp: "beweging",
     titel: "Bewegingsdiagrammen",
-    schooltype: "vmbo", bouw: "bovenbouw",
+    schooltype: "beide", bouw: "bovenbouw",
     soort: "Lab",
-    tekst: "Maak een stroboscoopfoto en teken het (s,t)-, (v,t)- en (a,t)-diagram.", zoektekst: "Maak een stroboscoopfoto van een scooter, sprinter, fietser of vallende bal. Teken het (s,t)-, (v,t)- en (a,t)-diagram en reken met snelheid, versnelling en vertraging.",
+    tekst: "Maak een stroboscoopfoto en teken het (s,t)-, (v,t)- en (a,t)-diagram.", zoektekst: "Maak een stroboscoopfoto van een scooter, sprinter, fietser of vallende bal. Teken het (s,t)-, (v,t)- en (a,t)-diagram en reken met snelheid, versnelling en vertraging. Voor havo en vwo ook met raaklijn, oppervlakte en luchtweerstand.",
     plaatje: "img/bewegingslab.jpg",
     bestand: "natuurkunde/bewegingslab/"
   },
