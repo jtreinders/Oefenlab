@@ -173,7 +173,7 @@ const HULP={
     snap:`<p>Zoek je je sleutels en vind je ze niet, dan zijn ze misschien toch in huis. Je hebt ze alleen <b>nog niet gevonden</b>.</p><p>Zo is het ook bij een toets. Een kleine steekproef vindt vaak niets. Dat bewijst niet dat er niets is.</p>`},
   'fout-precies':{geen:'fout en goed staan naast elkaar; de animatie staat bij Overschrijdingskans'},
   'fout-interval':{geen:'fout en goed staan naast elkaar; de animatie staat bij Interval voor een gemiddelde'},
-  vervolg:[
-    {naar:'kansverdelingen.html',tekst:'Kansverdelingen',waarom:'Oefen de binomiale en de normale verdeling, die je bij elke toets gebruikt.'},
-    {naar:'statistieklab.html',tekst:'Statistiek',waarom:'Daar vat je gegevens samen met gemiddelde, mediaan en boxplot.'}]
+  vervolg: [
+    { naar: '../natuurkunde/natuurwetten-modellen/index.html', tekst: 'Natuurwetten en modellen', waarom: 'Voor vwo: daar zoek je het verband in natuurkundige metingen.' }
+  ]
 };

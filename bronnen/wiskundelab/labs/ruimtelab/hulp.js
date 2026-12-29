@@ -236,7 +236,7 @@ const HULP={
   'fout-uitslag':{
     snap:`<p>Waarom kan <b>vijf op een rij</b> niet? Rondom een kubus is maar plaats voor vier vierkanten.</p><div data-uh-anim="ru-vijf"></div><p>Het vijfde heeft geen eigen plek meer. De boven- of onderkant blijft dan open.</p>`},
   'fout-volgorde':{geen:'fout en goed staan naast elkaar; de hulp staat bij Coördinaten in de ruimte'},
-  vervolg:[
-    {naar:'pythagoraslab.html',tekst:'Stelling van Pythagoras',waarom:'Daar bereken je diagonalen, ook in de ruimte.'},
-    {naar:'../rekenen/inhoud.html',tekst:'Inhoud',waarom:'Daar reken je uit hoeveel er in een ruimtefiguur past.'}]
+  vervolg: [
+    { naar: '../rekenen/inhoud.html', tekst: 'Inhoud en oppervlak van lichamen', waarom: 'Daar bereken je inhoud en buitenoppervlak.' }
+  ]
 };

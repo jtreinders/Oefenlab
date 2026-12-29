@@ -124,7 +124,7 @@ export const HULP = {
   afstand: { snap: '<p>Van een punt naar een lijn kun je op veel manieren. Met <b>afstand</b> bedoelen we altijd de kortste weg. Denk aan zwemmen naar de kant.</p><div data-uh-anim="mc-kant"></div><p>De kortste weg herken je aan de rechte hoek van 90° met de lijn.</p>' },
   middelloodlijn: { snap: '<p>Waarom moet de opening <b>meer dan de helft van AB</b> zijn? Kijk wat er gebeurt als je te klein begint.</p><div data-uh-anim="mc-opening"></div><p>De precieze opening maakt niet uit. Als hij maar groot genoeg is, en bij A en B hetzelfde.</p>' },
   'even-ver-punten': { snap: '<p>Een <b>meetkundige plaats</b> is een verzameling: alle punten die aan één eis voldoen. Hier is de eis: even ver van A als van B.</p><div data-uh-anim="mc-even"></div><p>Zoek je een plek die eerlijk is voor twee mensen? Dan zoek je dus op de middelloodlijn.</p>' },
-  bissectrice: {
+  bissectrice: { voorkennis: [{ naar: '../geodriehoek.html', tekst: 'Geodriehoek', waarom: 'Daar oefen je hoeken meten.' }],
     snap: '<p>Een <b>bissectrice</b> is een vouwlijn. Leg de twee benen van een papieren hoek op elkaar en strijk de vouw glad.</p><div data-uh-anim="mc-vouw"></div><p>Op papier in je schrift kun je niet vouwen. Daarom vind je dezelfde lijn met de passer.</p>',
     meer: '<p>Waarom werkt het met de passer? De bogen maken ongemerkt een <b>ruit</b>: een vierhoek met vier gelijke zijden.</p><div data-uh-anim="mc-ruit"></div><p>Je mag voor de laatste twee bogen ook een andere opening nemen. Dan krijg je een vlieger. Die is ook symmetrisch, dus de lijn blijft goed.</p>'
   },
@@ -140,7 +140,7 @@ export const HULP = {
   },
   hoogtelijn: { snap: '<p>Een <b>hoogtelijn</b> is een schietlood: een touwtje met een gewichtje dat recht naar beneden hangt. Soms hangt het naast de driehoek.</p><div data-uh-anim="mc-lood"></div><p>Dat is geen fout. De hoogte van een scheve toren meet je ook recht naar beneden, naast de toren.</p>' },
   vervolg: [
-    { naar: '../geodriehoek.html', tekst: 'Geodriehoek', waarom: 'Daar oefen je hoeken meten en loodlijnen tekenen.' },
-    { naar: '../vlakke-figuren/index.html', tekst: 'Vlakke figuren', waarom: 'Daar zie je welke eigenschappen een ruit, een vlieger en een driehoek hebben.' },
-    { naar: '../oppervlaktelab.html', tekst: 'Oppervlakte', waarom: 'Daar gebruik je de hoogte om de oppervlakte van een driehoek uit te rekenen.' }]
+    { naar: '../oppervlaktelab.html', tekst: 'Oppervlakte', waarom: 'Daar gebruik je de hoogtelijn om een oppervlakte te berekenen.' },
+    { naar: '../cirkels-bewijzen.html', tekst: 'Cirkels en bewijzen', waarom: 'Voor vwo: daar bewijs je eigenschappen van cirkels en driehoeken.' }
+  ]
 };

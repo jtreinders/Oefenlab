@@ -145,7 +145,9 @@ const HULP={
   'fout-kwadrant':{
     snap:`<p>Maak eerst een <b>schetsje</b> van de pijl. Reken dan zonder mintekens: tan⁻¹(2 : 3) ≈ 33,7°.</p><ul><li>rechtsboven: 33,7°</li><li>linksboven: 180° − 33,7° = 146,3°</li><li>linksonder: 180° + 33,7° = 213,7°</li><li>rechtsonder: 360° − 33,7° = 326,3°</li></ul>`},
   'fout-teken':{geen:'fout en goed staan naast elkaar met dezelfde vergelijking'},
-  vervolg:[
-    {naar:'sinusregel-cosinusregel.html',tekst:'Sinusregel en cosinusregel',waarom:'Daar reken je met hoeken en zijden zonder assenstelsel.'},
-    {naar:'../natuurkunde/krachten-samenstellen.html',tekst:'Krachten samenstellen',waarom:'Daar tel je echte krachten op en ontbind je ze.'}]
+  vervolg: [
+    { naar: 'matrices.html', tekst: 'Matrices en determinanten', waarom: 'Daar vervorm je het vlak met een blok getallen.' },
+    { naar: 'kegelsneden.html', tekst: 'Kegelsneden', waarom: 'Daar reken je met parabolen, ellipsen en hyperbolen.' },
+    { naar: '../natuurkunde/krachten/krachten-samenstellen.html', tekst: 'Krachten samenstellen', waarom: 'Daar tel je krachten als pijlen bij elkaar op.' }
+  ]
 };

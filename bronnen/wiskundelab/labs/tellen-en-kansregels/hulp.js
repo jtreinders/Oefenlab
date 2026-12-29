@@ -159,7 +159,8 @@ const HULP={
   'fout-dubbel':{geen:'fout en goed staan naast elkaar; de animatie staat bij Somregel'},
   'fout-omkeren':{
     snap:`<p>Vergelijk twee zinnen. Alle honden zijn dieren: de kans op dier, als je weet dat het een hond is, is 1. Andersom is lang niet elk dier een hond.</p><p>De <b>woorden</b> zijn gelijk, maar de groep is anders. Schrijf daarom eerst op wat je al weet. Dat getal komt onder de deelstreep.</p>`},
-  vervolg:[
-    {naar:'kanslab/index.html',tekst:'Kans',waarom:'Gooi zelf met munten, dobbelstenen en een Galtonbord. In het Galtonbord herken je de driehoek van Pascal.'},
-    {naar:'complexe-getallen.html',tekst:'Rekenen met complexe getallen',waarom:'Ook daar werk je haakjes uit, met een getal waarvan het kwadraat −1 is.'}]
+  vervolg: [
+    { naar: 'kansverdelingen.html', tekst: 'Kansverdelingen', waarom: 'Daar reken je met de binomiale en de normale verdeling.' },
+    { naar: 'groepen-permutaties.html', tekst: 'Groepen en permutaties', waarom: 'Voor vwo: daar onderzoek je wat er gebeurt als je een volgorde verandert.' }
+  ]
 };

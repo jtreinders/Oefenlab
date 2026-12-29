@@ -168,7 +168,8 @@ const HULP={
   'fout-termen':{geen:'fout en goed staan naast elkaar; waarom de som blijft groeien, zie je in de animatie bij Eerst naar de termen kijken'},
   'fout-faculteit':{
     snap:`<p>De faculteit <b>herstelt</b> wat er bij het differentiëren bij komt. Zonder die deling buigt de lijn te hard.</p><div data-uh-anim="li-krom"></div><p>Bij x³ is het drie keer differentiëren: dan komt er 3 · 2 · 1 = 6 voor. Daarom deel je daar door 3! = 6.</p>`},
-  vervolg:[
-    {naar:'rijen.html',tekst:'Rijen en sommen',waarom:'Daar oefen je de meetkundige reeks, waarmee je andere reeksen vergelijkt.'},
-    {naar:'integreren.html',tekst:'Integreren',waarom:'Een integraal is ook een limiet: van steeds smallere stroken.'}]
+  vervolg: [
+    { naar: 'differentieren.html', tekst: 'Differentiëren', waarom: 'De afgeleide is een limiet. Daar zie je de snijlijn een raaklijn worden.' },
+    { naar: 'integreren.html', tekst: 'Integreren', waarom: 'De integraal is een limiet van een som. Daar maak je de stroken steeds smaller.' }
+  ]
 };
