@@ -209,7 +209,8 @@ const HULP={
     snap:`<p>Het woord <b>omgekeerd</b> zegt het al: wordt het ene groter, dan wordt het andere kleiner. Leg een rechthoek met een vast aantal tegels.</p><div data-uh-anim="vb-tegels"></div><p>Controleer het in een tabel: boven keer onder geeft steeds hetzelfde getal.</p>`},
   'trapgrafiek':{
     snap:`<p>Bij parkeren betaal je per <b>begonnen</b> uur. De prijs loopt dus niet mee met elke minuut. Hij blijft staan en springt dan.</p><div data-uh-anim="vb-trap"></div><p>Een open rondje betekent: dit punt hoort er niet bij. Een dicht rondje hoort er wel bij.</p>`},
-  vervolg:[
-    {naar:'goniometrielab.html',tekst:'Sinus, cosinus, tangens',waarom:'De golf van het reuzenrad heeft alles met de sinus te maken. Daar leer je wat een sinus is.'},
-    {naar:'groeilab.html',tekst:'Groei',waarom:'Daar staat de variabele zelf in de macht, zoals bij 2 tot de macht t.'}]
+  vervolg: [
+    { naar: 'goniometrische-functies.html', tekst: 'Goniometrische functies', waarom: 'Voor havo en vwo: daar maak je formules bij sinusgrafieken.' },
+    { naar: 'functies-en-transformaties.html', tekst: 'Functies en transformaties', waarom: 'Voor havo en vwo: daar verschuif en rek je grafieken.' }
+  ]
 };

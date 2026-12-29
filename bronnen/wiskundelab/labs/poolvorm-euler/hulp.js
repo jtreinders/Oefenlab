@@ -320,8 +320,7 @@ const HULP={
 <p>Computers gebruiken dit de hele dag. Een geluid of foto wordt met eenheidswortels uit elkaar gehaald in trillingen (de Fouriertransformatie). Zo werkt ook het samenpersen van muziek.</p>`,
     voorkennis:[{stap:'pe-drie',tekst:'Stap: Drie wortels',waarom:'Daar staat waarom er meer dan één oplossing is.'}]
   },
-  vervolg:[
-    {naar:'complexe-vergelijkingen.html',tekst:'Vergelijkingen met complexe oplossingen',waarom:'De abc-formule als de discriminant negatief is.'},
-    {naar:'../natuurkunde/quantummechanicalab.html',tekst:'Quantummechanica',waarom:'In dat vak zijn golffuncties vaak complexe getallen in poolvorm.'}
+  vervolg: [
+    { naar: '../natuurkunde/quantummechanicalab.html', tekst: 'Quantummechanica', waarom: 'Daar komt de complexe golf voor bij het beschrijven van een elektron.' }
   ]
 };

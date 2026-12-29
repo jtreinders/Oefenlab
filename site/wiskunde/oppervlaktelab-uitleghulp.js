@@ -138,7 +138,7 @@
   teken: s => { const r = 38, X = j => 54 + j * 84; return C(180, 48, r, { k: '#fff3dc' }) + (s.v < 3.98 ? V([[180, 48], ...Array.from({ length: 41 }, (_, j) => pk(180, 48, r, 90 + (360 * (1 - s.v / 4)) * j / 40))], { k: 2, r: false }) : '') + C(180, 48, r, { k: 'none' }) + rij(4, j => { const q = klem(s.v - j); return C(X(j), 150, r, { k: 0 }) + (q >= .995 ? C(X(j), 150, r, { k: 2 }) : q > .01 ? V([[X(j), 150], ...Array.from({ length: 41 }, (_, i) => pk(X(j), 150, r, 90 - 360 * q * i / 40))], { k: 2, r: false }) + C(X(j), 150, r, { k: 'none' }) : '') + T(X(j), 208, j + 1); }); } }));
 
   globalThis.HULP_OPPERVLAKTE = {
-    'rechthoek-hokjes': {
+    'rechthoek-hokjes': { voorkennis: [{ naar: '../rekenen/omtrek-oppervlakte.html', tekst: 'Omtrek en oppervlakte', waarom: 'Daar oefen je het verschil tussen omtrek en oppervlakte.' }],
       snap: `<p>Haal je <b>omtrek</b> en <b>oppervlakte</b> door elkaar? Denk aan een tuin. De omtrek is het <b>hek</b> eromheen. De oppervlakte is het <b>gras</b> erin.</p>
 <p>Een hek koop je per meter. Gras koop je per vierkante meter. Daarom horen er andere eenheden bij: m en m².</p>${anim('op-tuin')}`
     },

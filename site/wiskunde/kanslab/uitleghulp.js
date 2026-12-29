@@ -56,7 +56,7 @@
 
   globalThis.HULP_KANS = {
     'toeval': { geen: 'legt één woord uit, met een voorbeeld' }, 'uitkomst': { geen: BEELD },
-    'theoretisch': {
+    'theoretisch': { voorkennis: [{ naar: '../../rekenen/breuken.html', tekst: 'Breuken', waarom: 'Een kans schrijf je vaak als breuk. Daar oefen je vereenvoudigen.' }],
       snap: `<p>Het woord <b>gunstig</b> is verwarrend. Het betekent niet dat je het leuk vindt. Het betekent: de uitkomsten die je <b>zoekt</b>.</p>
 <p class="uh-som">12 enveloppen, in 3 zit een prijs. Vraag je naar een prijs, dan zijn er 3 gunstig: 3/12 = 25%. Vraag je naar géén prijs, dan zijn er 9 gunstig: 9/12 = 75%.</p>${anim('ka-enveloppen')}`
     },
@@ -82,6 +82,7 @@
     },
     vervolg: [
       { naar: '../statistieklab.html', tekst: 'Statistiek', waarom: 'Daar verwerk je de uitkomsten van een proef in tabellen en diagrammen.' },
-      { naar: '../../rekenen/kans.html', tekst: 'Rekenen: kans', waarom: 'Daar oefen je kansen als breuk en als procent.' }]
+      { naar: '../tellen-en-kansregels.html', tekst: 'Tellen en kansregels', waarom: 'Voor havo en vwo: daar tel je handig hoeveel mogelijkheden er zijn.' }
+    ]
   };
 })();

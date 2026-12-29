@@ -514,7 +514,7 @@ const HULP={
   'gn-gewicht':{
     snap:`<p>Laat twee <b>fietsers</b> tegelijk vertrekken. Eén neemt de directe weg, één de omweg.</p>${an('gn-omweg')}<p>Tel dus geen takken, maar tel de getallen op.</p><p>Minder takken betekent niet altijd een kortere weg.</p>`,
     meer:`<p>Een gewicht hoeft geen afstand te zijn. Een routeplanner kan er ook de reistijd in zetten. Bij een file wordt het gewicht hoger. Dan verandert de kortste route, terwijl de wegen gelijk blijven.</p>`},
-  'gn-dijkstra':{
+  'gn-dijkstra':{ voorkennis: [{ naar: '../rekenen/patronen.html', tekst: 'Patronen, algoritmen en netwerken', waarom: 'Daar volg je een stappenplan en zoek je een korte route in een klein netwerk.' }],
     snap:`<p>Zie de takken als <b>buizen</b>. Zet bij het begin de kraan open.</p>${an('gn-water')}<p>Dijkstra rekent precies dit uit: welke knoop wordt als volgende nat?</p><p>Het water komt altijd eerst aan bij de knoop die het dichtst bij is.</p>`,
     meer:`<p>Edsger Dijkstra was een Nederlandse informaticus. Hij bedacht het algoritme in 1956. Naar eigen zeggen kostte dat twintig minuten, op een terras in Amsterdam, zonder pen en papier.</p><p>Het werkt alleen als geen gewicht negatief is. Anders kan een omweg later toch nog korter worden. Dan is een vaste knoop niet echt zeker.</p>`},
   'gn-bijwerken':{
