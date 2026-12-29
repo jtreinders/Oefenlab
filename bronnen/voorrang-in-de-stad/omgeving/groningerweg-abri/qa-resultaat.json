@@ -1,0 +1,420 @@
+{
+  "390": {
+    "intent": "deliberate partial 23.1s source-scene ride; not a full route",
+    "distance_m": 163.265,
+    "sim_seconds": 23.099999999999827,
+    "trajectory_exact": true,
+    "same_frames": 7,
+    "request_counts": [
+      42,
+      42
+    ],
+    "changed_hashes": {
+      "gebouwen.bin": [
+        "59bf37260b5f8d5a6b72e83a5c809a304fd3c80f881cba02e8cc24355c19efe4",
+        "b4b7c410a7edda60c34ea40cb029f2504c733919a4f65dbea3ba043c200b709e"
+      ]
+    },
+    "js_errors": [
+      [],
+      []
+    ],
+    "missing_requests": [
+      [],
+      []
+    ],
+    "frames": [
+      {
+        "file": "00-start-146-Groningerweg-RD234098_584716-cam1.jpg",
+        "same_camera_and_time": true,
+        "before_abri_meshes": 0,
+        "after_abri_meshes": 3,
+        "ground_before": {
+          "z": 0.10000000148988875,
+          "soort": "stoep"
+        },
+        "ground_after": {
+          "z": 0.10000000148988875,
+          "soort": "stoep"
+        },
+        "before": {
+          "calls": 132,
+          "triangles": 201261,
+          "textures": 48,
+          "geometries": 145
+        },
+        "after": {
+          "calls": 132,
+          "triangles": 201261,
+          "textures": 48,
+          "geometries": 145
+        }
+      },
+      {
+        "file": "01-weg-147-Groningerweg-RD234167_584683-cam1.jpg",
+        "same_camera_and_time": true,
+        "before_abri_meshes": 0,
+        "after_abri_meshes": 3,
+        "ground_before": {
+          "z": 0.10000000148988875,
+          "soort": "stoep"
+        },
+        "ground_after": {
+          "z": 0.10000000148988875,
+          "soort": "stoep"
+        },
+        "before": {
+          "calls": 147,
+          "triangles": 201150,
+          "textures": 59,
+          "geometries": 186
+        },
+        "after": {
+          "calls": 150,
+          "triangles": 201474,
+          "textures": 59,
+          "geometries": 189
+        }
+      },
+      {
+        "file": "02-abri-127.22568895994823-147-Groningerweg-RD234190_584711-cam1.jpg",
+        "same_camera_and_time": true,
+        "before_abri_meshes": 0,
+        "after_abri_meshes": 3,
+        "ground_before": {
+          "z": 0.10000000148988875,
+          "soort": "stoep"
+        },
+        "ground_after": {
+          "z": 0.10000000148988875,
+          "soort": "stoep"
+        },
+        "before": {
+          "calls": 144,
+          "triangles": 225571,
+          "textures": 59,
+          "geometries": 208
+        },
+        "after": {
+          "calls": 147,
+          "triangles": 225895,
+          "textures": 59,
+          "geometries": 211
+        }
+      },
+      {
+        "file": "03-abri-142.22568895994823-147-Groningerweg-RD234199_584722-cam1.jpg",
+        "same_camera_and_time": true,
+        "before_abri_meshes": 0,
+        "after_abri_meshes": 3,
+        "ground_before": {
+          "z": 0.10000000148988875,
+          "soort": "stoep"
+        },
+        "ground_after": {
+          "z": 0.10000000148988875,
+          "soort": "stoep"
+        },
+        "before": {
+          "calls": 138,
+          "triangles": 236178,
+          "textures": 60,
+          "geometries": 210
+        },
+        "after": {
+          "calls": 141,
+          "triangles": 236502,
+          "textures": 60,
+          "geometries": 213
+        }
+      },
+      {
+        "file": "04-abri-156.22568895994823-147-Groningerweg-RD234208_584733-cam0.jpg",
+        "same_camera_and_time": true,
+        "before_abri_meshes": 0,
+        "after_abri_meshes": 3,
+        "ground_before": {
+          "z": 0.10000000148988875,
+          "soort": "stoep"
+        },
+        "ground_after": {
+          "z": 0.10000000148988875,
+          "soort": "stoep"
+        },
+        "before": {
+          "calls": 194,
+          "triangles": 342243,
+          "textures": 72,
+          "geometries": 229
+        },
+        "after": {
+          "calls": 197,
+          "triangles": 342567,
+          "textures": 72,
+          "geometries": 232
+        }
+      },
+      {
+        "file": "05-abri-165.22568895994823-147-Groningerweg-RD234214_584740-cam0.jpg",
+        "same_camera_and_time": true,
+        "before_abri_meshes": 0,
+        "after_abri_meshes": 3,
+        "ground_before": {
+          "z": 0.10000000148988875,
+          "soort": "stoep"
+        },
+        "ground_after": {
+          "z": 0.10000000148988875,
+          "soort": "stoep"
+        },
+        "before": {
+          "calls": 193,
+          "triangles": 318931,
+          "textures": 74,
+          "geometries": 229
+        },
+        "after": {
+          "calls": 196,
+          "triangles": 319255,
+          "textures": 74,
+          "geometries": 232
+        }
+      },
+      {
+        "file": "06-einde-147-Groningerweg-RD234214_584740-cam1.jpg",
+        "same_camera_and_time": true,
+        "before_abri_meshes": 0,
+        "after_abri_meshes": 3,
+        "ground_before": {
+          "z": 0.10000000148988875,
+          "soort": "stoep"
+        },
+        "ground_after": {
+          "z": 0.10000000148988875,
+          "soort": "stoep"
+        },
+        "before": {
+          "calls": 197,
+          "triangles": 483500,
+          "textures": 81,
+          "geometries": 242
+        },
+        "after": {
+          "calls": 197,
+          "triangles": 483500,
+          "textures": 81,
+          "geometries": 245
+        }
+      }
+    ]
+  },
+  "1280": {
+    "intent": "deliberate partial 23.1s source-scene ride; not a full route",
+    "distance_m": 163.265,
+    "sim_seconds": 23.099999999999827,
+    "trajectory_exact": true,
+    "same_frames": 7,
+    "request_counts": [
+      42,
+      42
+    ],
+    "changed_hashes": {
+      "gebouwen.bin": [
+        "59bf37260b5f8d5a6b72e83a5c809a304fd3c80f881cba02e8cc24355c19efe4",
+        "b4b7c410a7edda60c34ea40cb029f2504c733919a4f65dbea3ba043c200b709e"
+      ]
+    },
+    "js_errors": [
+      [],
+      []
+    ],
+    "missing_requests": [
+      [],
+      []
+    ],
+    "frames": [
+      {
+        "file": "00-start-146-Groningerweg-RD234098_584716-cam1.jpg",
+        "same_camera_and_time": true,
+        "before_abri_meshes": 0,
+        "after_abri_meshes": 3,
+        "ground_before": {
+          "z": 0.10000000148988875,
+          "soort": "stoep"
+        },
+        "ground_after": {
+          "z": 0.10000000148988875,
+          "soort": "stoep"
+        },
+        "before": {
+          "calls": 200,
+          "triangles": 278726,
+          "textures": 50,
+          "geometries": 181
+        },
+        "after": {
+          "calls": 200,
+          "triangles": 278726,
+          "textures": 50,
+          "geometries": 181
+        }
+      },
+      {
+        "file": "01-weg-147-Groningerweg-RD234167_584683-cam1.jpg",
+        "same_camera_and_time": true,
+        "before_abri_meshes": 0,
+        "after_abri_meshes": 3,
+        "ground_before": {
+          "z": 0.10000000148988875,
+          "soort": "stoep"
+        },
+        "ground_after": {
+          "z": 0.10000000148988875,
+          "soort": "stoep"
+        },
+        "before": {
+          "calls": 177,
+          "triangles": 212611,
+          "textures": 65,
+          "geometries": 205
+        },
+        "after": {
+          "calls": 180,
+          "triangles": 212935,
+          "textures": 65,
+          "geometries": 208
+        }
+      },
+      {
+        "file": "02-abri-127.22568895994823-147-Groningerweg-RD234190_584711-cam1.jpg",
+        "same_camera_and_time": true,
+        "before_abri_meshes": 0,
+        "after_abri_meshes": 3,
+        "ground_before": {
+          "z": 0.10000000148988875,
+          "soort": "stoep"
+        },
+        "ground_after": {
+          "z": 0.10000000148988875,
+          "soort": "stoep"
+        },
+        "before": {
+          "calls": 175,
+          "triangles": 237771,
+          "textures": 65,
+          "geometries": 226
+        },
+        "after": {
+          "calls": 178,
+          "triangles": 238095,
+          "textures": 65,
+          "geometries": 229
+        }
+      },
+      {
+        "file": "03-abri-142.22568895994823-147-Groningerweg-RD234199_584722-cam1.jpg",
+        "same_camera_and_time": true,
+        "before_abri_meshes": 0,
+        "after_abri_meshes": 3,
+        "ground_before": {
+          "z": 0.10000000148988875,
+          "soort": "stoep"
+        },
+        "ground_after": {
+          "z": 0.10000000148988875,
+          "soort": "stoep"
+        },
+        "before": {
+          "calls": 182,
+          "triangles": 311439,
+          "textures": 66,
+          "geometries": 237
+        },
+        "after": {
+          "calls": 185,
+          "triangles": 311763,
+          "textures": 66,
+          "geometries": 240
+        }
+      },
+      {
+        "file": "04-abri-156.22568895994823-147-Groningerweg-RD234208_584733-cam0.jpg",
+        "same_camera_and_time": true,
+        "before_abri_meshes": 0,
+        "after_abri_meshes": 3,
+        "ground_before": {
+          "z": 0.10000000148988875,
+          "soort": "stoep"
+        },
+        "ground_after": {
+          "z": 0.10000000148988875,
+          "soort": "stoep"
+        },
+        "before": {
+          "calls": 242,
+          "triangles": 410165,
+          "textures": 78,
+          "geometries": 256
+        },
+        "after": {
+          "calls": 245,
+          "triangles": 410489,
+          "textures": 78,
+          "geometries": 259
+        }
+      },
+      {
+        "file": "05-abri-165.22568895994823-147-Groningerweg-RD234214_584740-cam0.jpg",
+        "same_camera_and_time": true,
+        "before_abri_meshes": 0,
+        "after_abri_meshes": 3,
+        "ground_before": {
+          "z": 0.10000000148988875,
+          "soort": "stoep"
+        },
+        "ground_after": {
+          "z": 0.10000000148988875,
+          "soort": "stoep"
+        },
+        "before": {
+          "calls": 242,
+          "triangles": 388184,
+          "textures": 80,
+          "geometries": 257
+        },
+        "after": {
+          "calls": 245,
+          "triangles": 388508,
+          "textures": 80,
+          "geometries": 260
+        }
+      },
+      {
+        "file": "06-einde-147-Groningerweg-RD234214_584740-cam1.jpg",
+        "same_camera_and_time": true,
+        "before_abri_meshes": 0,
+        "after_abri_meshes": 3,
+        "ground_before": {
+          "z": 0.10000000148988875,
+          "soort": "stoep"
+        },
+        "ground_after": {
+          "z": 0.10000000148988875,
+          "soort": "stoep"
+        },
+        "before": {
+          "calls": 265,
+          "triangles": 663964,
+          "textures": 85,
+          "geometries": 287
+        },
+        "after": {
+          "calls": 268,
+          "triangles": 664288,
+          "textures": 85,
+          "geometries": 290
+        }
+      }
+    ]
+  }
+}
