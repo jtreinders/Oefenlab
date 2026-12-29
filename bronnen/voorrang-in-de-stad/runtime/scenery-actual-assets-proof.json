@@ -1,0 +1,33 @@
+{
+  "groningen": {
+    "status": "actief",
+    "reden": null,
+    "calls": [
+      "scenery/groningen/actief.json",
+      "scenery/groningen/releases/1111111111111111111111111111111111111111111111111111111111111111/gebouwen.bin",
+      "scenery/groningen/releases/1111111111111111111111111111111111111111111111111111111111111111/gebouwen/magnusstraat-dakatlas.webp"
+    ],
+    "gebouwen": 32,
+    "kaart": null
+  },
+  "amsterdam": {
+    "status": "actief",
+    "reden": null,
+    "calls": [
+      "scenery/amsterdam/actief.json",
+      "scenery/amsterdam/releases/2222222222222222222222222222222222222222222222222222222222222222/kaart/2_3.bin"
+    ],
+    "gebouwen": null,
+    "kaart": 3928584
+  },
+  "utrecht": {
+    "status": "actief",
+    "reden": null,
+    "calls": [
+      "scenery/utrecht/actief.json",
+      "scenery/utrecht/releases/3333333333333333333333333333333333333333333333333333333333333333/kaart/1_2.bin"
+    ],
+    "gebouwen": null,
+    "kaart": 2004572
+  }
+}

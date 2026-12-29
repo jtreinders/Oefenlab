@@ -13,6 +13,7 @@ on:
     paths-ignore:
       - bronnen/voorrang-in-de-stad/publicatie/verzoek.json
       - bronnen/voorrang-in-de-stad/stadspatch/verzoek.json
+      - bronnen/voorrang-in-de-stad/scenerypatch/verzoek.json
       - bronnen/voorrang-in-de-stad/publicatie/bouwbatch.json
   schedule:
     # 23:00 in Nederland is 22:00 UTC in de winter en 21:00 UTC in de zomer.

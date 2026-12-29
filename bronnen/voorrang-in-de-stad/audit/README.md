@@ -73,3 +73,21 @@ python3 routeaudit.py --runtime /pad/runtime-snapshot --data /pad/data-snapshot 
 python3 controleer_rapport.py /tmp/routeaudit-utrecht --require-pass
 ```
 Data-snapshot: noodzakelijke Groningen-menubron net.bin/wegdek.bin/gebouwen.bin, Utrecht net.bin/wegdek.bin/gebouwen.bin en alleen Utrecht kaartpakketten 1_2, 1_3, 2_2, 2_3. Geen Groningen-preview-tegels.
+
+## Aanvullende vliegcamerawaarneming: belijning en kruisingen
+
+Gebruik een fly-over als **aanvullende visuele controle** wanneer een kruising, rijstrookverdeling, gescheiden rijbaan of belijningspatroon vanuit de bestuurderscamera niet goed te overzien is. Horizontaal (5° naar beneden) toont de omgeving; recht omlaag (90°) toont het wegpatroon, met de gekozen kijkrichting boven in beeld. De gewone 5–10 daadwerkelijk gereden wegdelen blijven de afzonderlijke routeaudit; een stilstaande fly-over-camera telt **nul gereden meters en nul gereden wegdelen**, ook als de camera een hele straat ziet.
+
+De nieuwe `flyoveraudit.py` gebruikt dezelfde lokale, hash-gecontroleerde openbare spelruntime en echte kaartkeuzemenu. Een vooraf gekozen RD-kijkpunt wordt **alleen als diagnostische previewcamera vóór de fly-over ingesteld**, op basis van een in de geladen kaart aanwezige nabije weg/modelhoogte. Daarna de bestaande knop Vrij rondkijken / fly-over, native camera met `zetHoogte` en `zetKijkhoek`, echte WebGL-frame(s) en werkelijke cameravector. De camera verplaatst geen speler; er wordt geen route gecreëerd. Geen kaartdekking buiten de geladen blokken of fictieve markeringen. Ontbrekende verplichte bestanden of onbekende/eindige hoogte geven een onvolledige audit, geen netwerkfallback.
+
+```sh
+python3 flyoveraudit.py --runtime /pad/runtime-snapshot --data /pad/data-snapshot \
+  --output /tmp/flyover-zuidhorn-schipsloot --city zuidhorn --origin-rd 233500 582500 \
+  --rd 221857 584502 --bearing 145 --altitude 100 --pitches 5 71 90 \
+  --omit-unrelated-catalog-markers --chromium /pad/chromium \
+  --source-note 'Hoendiep Oostzijde / Schipsloot; kaartproef, echte belijning nog niet volledig gecontroleerd.'
+```
+
+`--data` bevat de hele benodigde map-root (ook het standaard net.bin voor initialisatie, en voor pilots de werkelijke marker plus immutable releasebestanden). Voor een bestaande stad moeten de beperkte geselecteerde tegelbundels aanwezig zijn. `flyoveraudit.json` bevat request-hashes, RD en lokaal nulpunt, modelgrond, kijkhoogte boven het modelmaaiveld, kijkrichting azimut (noord=0°, met klok mee), opgegeven en gemeten pitch omlaag, FOV, cameravector, beeldhash, datum/release uit het bijbehorende snapshotmanifest, fouten en expliciete nulwegdekking. Bij exact 90° wordt azimut uit de gewenste camerabearing gehaald: de horizontale component van de kijkvector is dan nul, maar de voorwaartse richting ligt boven in beeld.
+
+Vergelijk de gamebeelden **altijd apart** met gedateerde officiële BGT/NWB/RWS/NDW/PDOK of gelicenseerde actuele wegbeelden. Noteer wegvak-ID, datum bron, aantal bekende rijstroken per rijrichting, doorgetrokken/onderbroken/afwezige lijn, onzekerheid en concrete kandidaat-afwijking. Een luchtfoto bepaalt niet automatisch de juridische rijrichting of voorrang. Een lietbare/stilstaande vliegcameraview is geen nieuwe gereden route. Zeker bij kaartproeven ontbreken gedetailleerde echte belijning en lokale regels bewust; geen afwezige lijn automatisch als fout rapporteren. Gebruik deze output als extra referentie om een gerichte native rit of broncheck te kiezen, niet als dubbele dekking in #2771.

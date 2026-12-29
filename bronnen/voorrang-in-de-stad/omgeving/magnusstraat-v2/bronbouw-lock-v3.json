@@ -1,0 +1,97 @@
+{
+  "schema": "magnusstraat-reproducible-v3-source-v1",
+  "base_gebouwen": {
+    "sha256": "d78daed82e9fb9d6fd57bf4c054b8490f2ae04617f8c6607c889acdf7600c36c",
+    "bytes": 1039062
+  },
+  "kaart_packs": {
+    "-2_2.bin": {
+      "sha256": "c8d8033b56540a16bdb8a2032c0adfda84290c750a8d9d4e699d0adb1fdc5133",
+      "bytes": 951412
+    },
+    "-2_3.bin": {
+      "sha256": "a60cf3b78373d10b454c611f5184edddea2f5b2ba6f2b0230672c811fab6d8b3",
+      "bytes": 705180
+    },
+    "-3_2.bin": {
+      "sha256": "8bbc7cfaaa0b172b9dffe2de935354e159a48c332c5720b6ba9f77c0da0b91a4",
+      "bytes": 450228
+    },
+    "-3_3.bin": {
+      "sha256": "7b694b206db0c59ac411380373263fb060f97f4a5c6a5c4b9059bb0e654dd9ef",
+      "bytes": 349148
+    }
+  },
+  "decoder_sha256": "8627503c2764e912df080d380998262354824994e13d7912744d32b551a14c1a",
+  "bouwsel_sha256": "d10b5869b1bd7b9b62a65cee875ad8d9cf41d562c5cb5b717686dae017918305",
+  "brondata_sha256": "800d971b05674e50c958490a41cdec4c3ca84a9335b711a73eb76ac3c66e10b9",
+  "rasters": [
+    {
+      "path": "source/roof-ortho-2026.jpg",
+      "url": "https://service.pdok.nl/hwh/luchtfotorgb/wms/v1_0?SERVICE=WMS&VERSION=1.3.0&REQUEST=GetMap&LAYERS=2026_orthoHR&CRS=EPSG%3A28992&BBOX=229510%2C583555%2C229655%2C583675&WIDTH=1450&HEIGHT=1200&FORMAT=image%2Fjpeg&STYLES=",
+      "bytes": 273903,
+      "sha256": "809ea169010a4a38292971356132bf8ca6fadee2212b57d251dd8ff362a8d9b5",
+      "license": "CC BY 4.0",
+      "credit": "Samenwerkingsverband Beeldmateriaal / PDOK"
+    },
+    {
+      "path": "source/magnus-atlas-dsm_05m.tif",
+      "url": "https://service.pdok.nl/rws/ahn/wcs/v1_0?service=WCS&version=2.0.1&request=GetCoverage&coverageId=dsm_05m&subset=x%28229510%2C229655%29&subset=y%28583555%2C583675%29&format=image%2Ftiff",
+      "bytes": 209483,
+      "sha256": "335434c986d1757ef49b1c6412ea1d71c18fd9081a88b4a0f66b17e6e1907afd",
+      "license": "CC0",
+      "credit": "AHN / PDOK"
+    },
+    {
+      "path": "source/magnus-atlas-dtm_05m.tif",
+      "url": "https://service.pdok.nl/rws/ahn/wcs/v1_0?service=WCS&version=2.0.1&request=GetCoverage&coverageId=dtm_05m&subset=x%28229510%2C229655%29&subset=y%28583555%2C583675%29&format=image%2Ftiff",
+      "bytes": 167344,
+      "sha256": "1fe52696d1bacda3d3a35691f5b8dad11d3ea706ffbb22f445b4c84c46d740ca",
+      "license": "CC0",
+      "credit": "AHN / PDOK"
+    }
+  ],
+  "generated_source_sha256": {
+    "source/base-mesh.json": "ba5345f7fabb9c60580b8e9ed0c0853ed7ba2457c33c71a52e0ab9bae4815dd0",
+    "source/facade-mesh.json": "be210b5cb604f8c1d9bc1d99b124504610cc4ddc8aa6879dd0a4033626a9aed9",
+    "source/ground-mesh.json": "9e64c397b0e9a355a5386bb4e7f7443fd3862d0f413107c3993932fce05508c0",
+    "source/analyse-25.json": "64ec9e53ab981b9438fcca5412745c558c4ab864b40132e6382f483183a0bf98"
+  },
+  "expected_v2_sha256": "9b26e7c6861b10e4b17f548384d9201c1345310d7c58bafd93b4d5aed31b6888",
+  "expected_v3_files": {
+    "gebouwen.bin": {
+      "sha256": "59bf37260b5f8d5a6b72e83a5c809a304fd3c80f881cba02e8cc24355c19efe4",
+      "bytes": 1214158
+    },
+    "gebouwen/magnusstraat-dakatlas.webp": {
+      "sha256": "a07bb5716dc3bdf251d75e3560ca13616b0a4beb024f2be7627775cb140e8ba9",
+      "bytes": 38544
+    }
+  },
+  "reference_qa": {
+    "v3_model_objects": 32,
+    "roof_triangles": 550,
+    "walls_original": 1091,
+    "garden_modules": 25,
+    "scene_triangles": 10566,
+    "new_v3_garden_triangles": 3495,
+    "minimum_clearance_m": 0.27328857464404044,
+    "path_clearance_m": {
+      "natuursteen": 0.0808782663313697,
+      "bladgroen": 0.9027181176868003
+    }
+  },
+  "toolchain": {
+    "python": "3.12",
+    "node_major": 24,
+    "machine": "x86_64",
+    "numpy": "2.6.0",
+    "shapely": "2.2.0",
+    "geos": "3.14.1",
+    "mapbox_earcut": "2.1.0",
+    "Pillow": "13.0.0",
+    "webp": "1.6.0",
+    "jpg": "6.2"
+  },
+  "note": "Hashes bind only this previously accepted V3 source reproduction; public raster service drift or changed foundation stops, no forced update. Current base net/wegdek and runtime guarded separately by publisher."
+}
