@@ -60,6 +60,8 @@ EIGEN_OPMAAK = {
 # Hele map: eigen opmaak, donker, eigen lettertype, geen terug.js, geen tegel. Wel noindex en niets van buiten.
 SPEELHAL = re.compile(r'^(speelhal|deeltjesstorm)/')
 # Externe links die geen geladen bron zijn (gewone <a href> naar een andere site mag).
+# Verkeersles: JT zet dit spel zelf op de server, want de kaarten (550 MB) zijn te groot voor deze repository.
+LOS_GEPLAATST = 'voorrang-in-de-stad/index.html'
 EXTERN_TOEGESTAAN = re.compile(r'^https?://(www\.)?(w3\.org|wes\.casio\.com|input-entertainment\.de)')
 
 fouten, waarschuwingen = [], []
@@ -178,6 +180,7 @@ for rel in alle_html:
         if not url or re.match(r'^(https?:|mailto:|data:|blob:|javascript:|tel:)', url): continue
         if any(t in url for t in ('${', "'+", '" +', '+ ', '{{')): continue      # stukje JavaScript
         if url.endswith(('/',)): url += 'index.html'
+        if rel == 'index.html' and url == LOS_GEPLAATST: continue
         doel = os.path.normpath(os.path.join(os.path.dirname(pad), url))
         if not doel.startswith(ROOT): fout(rel, f'pad wijst buiten de site: {url}'); continue
         if not os.path.exists(doel):

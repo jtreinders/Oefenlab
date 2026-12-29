@@ -131,6 +131,7 @@ button { padding: 7px 15px; cursor: pointer; font-weight: 700; }
 .tool-card > span { flex: 1; min-width: 0; }
 .tool-card strong { display: block; font: 800 clamp(1.15rem, 1.5vw, 1.38rem)/1.1 var(--font-heading); margin-bottom: 3px; }
 .tool-card span span { display: block; font-size: .93rem; line-height: 1.25; }
+.tool-card .pill { display: inline-block; margin-top: 5px; }
 .tool-card::after { content: ""; width: 16px; height: 16px; background: url("img/homepage/chevron.svg") center / contain no-repeat; transform: rotate(-90deg); flex: none; }
 .tool-card img { flex: none; }
 

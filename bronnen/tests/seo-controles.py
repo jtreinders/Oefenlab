@@ -72,6 +72,8 @@ for rel, p in pages.items():
         u = urlsplit(urljoin(ORIGIN+rel, href))
         if u.scheme not in ('http', 'https') or u.netloc != 'jtreinders.nl':
             continue
+        if rel == 'index.html' and u.path == '/voorrang-in-de-stad/index.html':
+            continue  # Verkeersles: door JT los op de server gezet, zie LOS_GEPLAATST in tools/controleer.py
         target = SITE / unquote(u.path.lstrip('/'))
         if target.is_dir():
             target /= 'index.html'
