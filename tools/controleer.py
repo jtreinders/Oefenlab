@@ -34,7 +34,7 @@ ROOT = os.path.normpath(ROOT)
 
 # Bestanden die bewust afwijken (zie AGENTS.md, "Bekende uitzonderingen").
 # De zelfstandige logboekpagina gebruikt het woordmerk als teruglink naar Oefenlab.
-GEEN_TERUG = re.compile(r'^(wiskunde/vergelijkingen/\d-|natuurkunde/straling/index\.html$|wat-is-er-nieuw/index\.html$)')
+GEEN_TERUG = re.compile(r'^(wiskunde/vergelijkingen/\d-|natuurkunde/straling/index\.html$|wat-is-er-nieuw/index\.html$|voorrang-in-de-stad/index\.html$)')
 # Vastgelegde bestaande afwijkingen; nieuwe pagina’s erven geen mapuitzondering.
 EIGEN_OPMAAK = {
     'aardrijkskunde/boerenlab-groningen.html',
@@ -55,12 +55,13 @@ EIGEN_OPMAAK = {
     'scheikunde/massalab.html',
     'scheikunde/reactielab.html',
     'scheikunde/titreerlab.html',
+    'voorrang-in-de-stad/index.html', # bestaande zelfstandige verkeerssimulatie met eigen 3D-bediening en teruglink
 }
 # Speelhal (besluit JT 12-12-2026): verborgen spellen met een eigen arcadestijl.
 # Hele map: eigen opmaak, donker, eigen lettertype, geen terug.js, geen tegel. Wel noindex en niets van buiten.
 SPEELHAL = re.compile(r'^(speelhal|deeltjesstorm)/')
 # Externe links die geen geladen bron zijn (gewone <a href> naar een andere site mag).
-# Verkeersles: JT zet dit spel zelf op de server, want de kaarten (550 MB) zijn te groot voor deze repository.
+# Verkeerslescode staat nu in site/; zware kaartbundels blijven extern beheerd.
 LOS_GEPLAATST = 'voorrang-in-de-stad/index.html'
 EXTERN_TOEGESTAAN = re.compile(r'^https?://(www\.)?(w3\.org|wes\.casio\.com|input-entertainment\.de)')
 
@@ -180,7 +181,7 @@ for rel in alle_html:
         if not url or re.match(r'^(https?:|mailto:|data:|blob:|javascript:|tel:)', url): continue
         if any(t in url for t in ('${', "'+", '" +', '+ ', '{{')): continue      # stukje JavaScript
         if url.endswith(('/',)): url += 'index.html'
-        if rel == 'index.html' and url == LOS_GEPLAATST: continue
+        if rel == 'index.html' and url == LOS_GEPLAATST and not os.path.exists(os.path.join(ROOT, LOS_GEPLAATST)): continue
         doel = os.path.normpath(os.path.join(os.path.dirname(pad), url))
         if not doel.startswith(ROOT): fout(rel, f'pad wijst buiten de site: {url}'); continue
         if not os.path.exists(doel):

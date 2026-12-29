@@ -1,0 +1,11 @@
+import { test } from 'node:test';
+import assert from 'node:assert/strict';
+import { readFile } from 'node:fs/promises';
+const bron = await readFile(new URL('../../../site/voorrang-in-de-stad/vlucht.js',import.meta.url));
+const { Vlucht } = await import('data:text/javascript;base64,'+bron.toString('base64'));
+const dek = (x,y) => x >= 0 && x < 200 && y >= 0 && y < 200;
+const stap = (v, input, n = 120) => { for(let i=0;i<n;i++) v.stap(1/60,input,dek); };
+test('stilstand en auto-vlucht, handmatig terug', () => { const v = new Vlucht([100,100,2]); stap(v,{}); assert.equal(v.x,100); v.auto=true; stap(v,{}); assert.ok(v.x>100); v.stil(); const x=v.x; stap(v,{voor:-1}); assert.ok(v.x<x); });
+test('grenzen en stop: geen beweging buiten de kaart',()=>{const v=new Vlucht([199,100,0]); v.auto=true; stap(v,{}); assert.ok(v.x<200); assert.equal(v.auto,false); assert.equal(v.snelheid,0); assert.ok(v.rand || dek(v.x,v.y)); });
+test('richting, hoogte en reset',()=>{const v=new Vlucht([100,100,2]); v.draai(Math.PI/2); stap(v,{voor:1}); assert.ok(v.y>100); assert.ok(Math.abs(v.x-100)<1e-8); v.zetHoogte(999); assert.equal(v.hoogte,145); v.zetHoogte(-5); assert.equal(v.hoogte,65); assert.equal(v.stand().positie[1],67); v.reset(); assert.deepEqual([v.x,v.y,v.grond,v.hoogte],[100,100,2,100]); });
+test('geen grote dt sprong of niet-numerieke hoogte',()=>{const v=new Vlucht([100,100,0]); v.stap(5,{voor:1},dek); assert.ok(v.x<100.2); v.zetHoogte(NaN); assert.equal(v.hoogte,100); });
