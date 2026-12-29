@@ -157,6 +157,8 @@ function show() {
     tab.setAttribute('aria-selected',String(selected));
   }
   work.setAttribute('aria-labelledby','tab-'+mode);
+  // De moeilijkheid verandert alleen de vragen en staat daarom alleen bij Oefenen (LABSTIJL §4a).
+  levelChooser.closest('label').hidden=$('levels').hidden=mode!=='oefen';
   document.body.dataset.mode=mode;
   toonPraktijkfoto($('praktijkfoto'),mode==='oefen'?null:fotos[active.id]);
   $('view').value=mode==='vrij'?state.view:'scene';
@@ -279,7 +281,7 @@ function freePanel() {
     <div class="scenario-row">${active.action?button(esc(active.action[0]),'action',false):''}
     ${button('Standaardwaarden','default-values')}</div>
     ${active.action?'<p id="action-note" class="small" role="status"></p>':''}</section>
-    <section class="card"><h2>Onderzoek</h2><ol class="research">${active.research.slice(0,level+1).map(text=>`<li>${esc(text)}</li>`).join('')}</ol>
+    <section class="card"><h2>Onderzoek</h2><ol class="research">${active.research.map((text,i)=>`<li>${esc(text)}${i?` <span class="nivlabel">${levels[i].toLowerCase()}</span>`:''}</li>`).join('')}</ol>
     <label class="field" for="notitie">Waarneming<textarea id="notitie" rows="2">${esc(state.note)}</textarea></label>
     <div class="scenario-row">${button('Bewaar meting A','save-measure')}${button('Wis meting A','clear-measure')}</div></section>`;
   $('clear-measure').disabled=!state.baseline;

@@ -16800,8 +16800,7 @@
       "index.html",
       "img/homepage/varen.svg"
     ]
-  }
-,
+  },
   {
     "id": "vaarbewijs-eerste-proef",
     "publicatiedatum": null,
@@ -16864,6 +16863,26 @@
       "voorrang-in-de-stad/index.html",
       "voorrang-in-de-stad/app.js",
       "voorrang-in-de-stad/vlucht.js"
+    ]
+  },
+  {
+    "id": "techniek-moeilijkheid-bij-oefenen",
+    "publicatiedatum": null,
+    "titel": "Techniek: moeilijkheid kies je bij Oefenen",
+    "omschrijving": "In de technieklabs, zoals Fiets, Vliegtuig en helikopter en Robotica, kies je de moeilijkheid nu bij Oefenen. Vrij proberen en Uitleg zijn voor iedereen gelijk.",
+    "vak": "techniek",
+    "lab": null,
+    "onderdeel": "Technieklabs",
+    "url": null,
+    "type": "verbeterd",
+    "prs": [
+      2763
+    ],
+    "status": "concept",
+    "publicatiebewijs": null,
+    "bewijsbestanden": [
+      "techniek/fietstechnieklab/werkbank.js",
+      "techniek/machines/app.js"
     ]
   }
 ]

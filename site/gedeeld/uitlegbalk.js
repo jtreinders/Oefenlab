@@ -208,9 +208,9 @@
     if (sel.closest('[data-geen-uitlegbalk],#setup')) return;
     const oudvak = sel.closest('.pick');
     if (oudvak && oudvak.querySelectorAll('button').length > 1) { sel.parentElement.classList.add('ol-pijlenrij'); return; }   // heeft al een menu met pijlen
-    const naam = sel.dataset.onderdeel || 'onderdeel', meer = sel.dataset.meervoud || (naam === 'onderdeel' ? 'onderdelen' : naam + 'en');
+    const naam = sel.dataset.onderdeel || 'onderdeel';
     const vak = document.createElement('div'); vak.className = 'ol-onderdeel';
-    vak.innerHTML = `<b>Kies een ${naam} <span>(${sel.options.length} ${sel.options.length === 1 ? naam : meer})</span></b><div class="ol-onderdeelrij"><button type="button" data-pijl="-1" aria-label="Vorig ${naam}">←</button><button type="button" data-pijl="1" aria-label="Volgend ${naam}">→</button></div>`;
+    vak.innerHTML = `<b>Kies een ${naam} <span></span></b><div class="ol-onderdeelrij"><button type="button" data-pijl="-1" aria-label="Vorig ${naam}">←</button><button type="button" data-pijl="1" aria-label="Volgend ${naam}">→</button></div>`;
     let label = sel.closest('label'); const los = !label && sel.id ? document.querySelector(`label[for="${sel.id}"]`) : null; const plek = label || sel; plek.before(vak);
     vak.querySelector('.ol-onderdeelrij button').after(sel); if (label) label.remove(); if (los) los.classList.add('ol-oud-afspelen');
     sel.setAttribute('aria-label', 'Kies een ' + naam);
@@ -228,6 +228,8 @@
   function stel(sel) {
     const r = sel.parentElement, kan = d => { let i = sel.selectedIndex + d; while (sel.options[i]?.disabled) i += d; return !!sel.options[i]; };
     for (const d of [-1, 1]) { const b = r.querySelector(`[data-pijl="${d}"]`), uit = !kan(d); if (b.disabled !== uit) b.disabled = uit; }
+    const tel = r.previousElementSibling?.querySelector('span'), n = sel.options.length;   // een lab kan zijn lijst later vullen
+    if (tel) { const naam = sel.dataset.onderdeel || 'onderdeel', tekst = `(${n} ${n === 1 ? naam : sel.dataset.meervoud || (naam === 'onderdeel' ? 'onderdelen' : naam + 'en')})`; if (tel.textContent !== tekst) tel.textContent = tekst; }
   }
 
   /* Alleen kijken als er iets verandert dat ertoe doet: knoppen of keuzelijsten, een andere stap of een ander zichtbaar deel. */

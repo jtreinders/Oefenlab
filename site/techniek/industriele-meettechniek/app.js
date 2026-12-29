@@ -519,6 +519,8 @@ function renderViewer() {
 function render() {
   $('#module').value = module.id;
   $('#niveau').value = String(educationalLevel);
+  // De moeilijkheid verandert alleen de vragen en staat daarom alleen bij Oefenen (LABSTIJL §4a).
+  $('#niveau').closest('label').hidden = mode !== 'oefen';
   document.querySelectorAll('[data-tab]').forEach(button => {
     const chosen = button.dataset.tab === mode;
     button.setAttribute('aria-selected', String(chosen));

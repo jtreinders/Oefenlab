@@ -122,9 +122,9 @@ const oefen = maakOefenen({ panel: oefenpaneel, lab: 'elektriciteitsnetlab', niv
   vernieuw: () => { if (mode === 'oefenen') updateModel(); } });
 
 function renderExercise() {
-  $('oefenen').innerHTML = `<div class="card oef-niveaukeuze"><label for="level">Niveau</label>
+  $('oefenen').innerHTML = `<div class="card oef-niveaukeuze"><label for="level">Moeilijkheid</label>
     <select id="level">${levels.map(l => `<option value="${l}" ${l === level ? 'selected' : ''}>${levelNames[l]}</option>`).join('')}</select>
-    <details class="info"><summary aria-label="Uitleg over het niveau"><span>?</span></summary><div><p>Bij Basis kijk je eerst naar het schema en voorspel je. Daarna reken je. Bij Gevorderd en Verdieping reken je meer en met moeilijkere formules.</p></div></details></div>`;
+    <details class="info"><summary aria-label="Uitleg over de moeilijkheid"><span>?</span></summary><div><p>Bij Basis kijk je eerst naar het schema en voorspel je. Daarna reken je. Bij Gevorderd en Verdieping reken je meer en met moeilijkere formules.</p></div></details></div>`;
   $('oefenen').append(oefenpaneel);
   oefen.toon(oefenmodules[id]);
 }

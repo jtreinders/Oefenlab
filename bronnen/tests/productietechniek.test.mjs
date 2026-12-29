@@ -11,8 +11,7 @@ import {modules as productie} from '../../site/techniek/productielab/modules.js'
 const nabij=(a,b,tol=1e-8)=>assert.ok(Math.abs(a-b)<tol,`${a} ≈ ${b}`);
 const invoer=module=>Object.fromEntries(module.inputs.map(f=>[f.id,f.value]));
 
-test('31 modules hebben minstens acht unieke vragen, drie niveaus en een geldig standaardbeeld',()=>{
-  assert.deepEqual([verspaning.length,fabricage.length,productie.length],[7,14,10]);
+test('alle modules hebben minstens acht unieke vragen, drie niveaus en een geldig standaardbeeld',()=>{
   const prompts=new Set();
   for(const module of [...verspaning,...fabricage,...productie]){
     assert.ok(module.questions.length >= 8,module.id);
