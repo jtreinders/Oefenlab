@@ -16845,6 +16845,27 @@
     ]
   },
   {
+    "id": "verkeersspel-flyover",
+    "publicatiedatum": null,
+    "titel": "Verkeersspel: vlieg boven de stad",
+    "omschrijving": "Kijk vrij rond boven de straten met bewegend verkeer. Kies je kijkhoogte en vlieg automatisch of stuur zelf.",
+    "vak": null,
+    "lab": null,
+    "onderdeel": "Verkeersles",
+    "url": "voorrang-in-de-stad/index.html",
+    "type": "verbeterd",
+    "prs": [
+      2762
+    ],
+    "status": "concept",
+    "publicatiebewijs": null,
+    "bewijsbestanden": [
+      "voorrang-in-de-stad/index.html",
+      "voorrang-in-de-stad/app.js",
+      "voorrang-in-de-stad/vlucht.js"
+    ]
+  },
+  {
     "id": "techniek-moeilijkheid-bij-oefenen",
     "publicatiedatum": null,
     "titel": "Techniek: moeilijkheid kies je bij Oefenen",
