@@ -125,7 +125,7 @@ queries en outputhashes vastleggen:
 3. Draai bouw-v2.py en verify-v2.py, pin output
    9b26e7c6861b10e4b17f548384d9201c1345310d7c58bafd93b4d5aed31b6888,
    dan bouw-v3.py en verify-v3.py met oorspronkelijke profielen en
-   requirements.txt; verwacht exact 59bf3726… en a07bb571…. Alle bestaande
+   requirements-v3.lock, met pip --require-hashes --only-binary=:all:; verwacht exact 59bf3726… en a07bb571…. Het V3 bronbouwbewijs moet het schema magnusstraat-v3-source-build-proof-v1, PASS en de exacte bestandsgrootten en SHA-256-hashes bevestigen. Alle bestaande
    geometry, masks/UV/broncredits en oude records behouden; geen Google-
    afleidingen of privé-details. Twee deterministische builds, recheck actuele
    basis/runtime, daarna lokale maak-validator integreren in read-only

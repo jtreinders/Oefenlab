@@ -2,7 +2,7 @@
 """Read-only bronbouw. Alleen exact bekende openbare bronresponses; geen private input of SFTP."""
 import argparse, subprocess, sys, tempfile, urllib.request, urllib.error
 from pathlib import Path
-from scenerypakket import HERE, PROFIELEN, LIMITS, CONTEXT, PARENT, MANIFEST, MAX_JSON, sha, canonical, eis, profiel, maak_manifest, gewone, exacte_bestanden
+from scenerypakket import HERE, PROFIELEN, LIMITS, CONTEXT, PARENT, MANIFEST, MAX_JSON, sha, canonical, eis, profiel, maak_manifest, gewone, exacte_bestanden, lees, keys, identiek
 from publiceer_scenery import beide, vingerafdruk, markerpad, MAX_BASE
 
 SCOPED_URLS={
@@ -21,6 +21,23 @@ def bron(naam,p):
     p.write_bytes(data);return p
 def run(*args):
     subprocess.run([str(x) for x in args],check=True,timeout=300)
+def dependencies(src,kind):
+    lock=src/("requirements-v3.lock" if kind=="buildings" else "requirements.txt")
+    eis(lock.is_file() and not lock.is_symlink(),"Goedgekeurde bronbouwvereisten ontbreken")
+    flags=["--require-hashes","--only-binary=:all:"] if kind=="buildings" else []
+    return (sys.executable,"-m","pip","install",*flags,"-r",lock)
+def v3_output(out,report,expected):
+    proof=lees(gewone(report,MAX_JSON))
+    eis(type(proof) is dict and proof.get("schema")=="magnusstraat-v3-source-build-proof-v1" and proof.get("status")=="PASS","V3 bronbouwbewijs ontbreekt of is niet geslaagd")
+    records=proof.get("output_files")
+    keys(records,expected)
+    exacte_bestanden(out,set(expected))
+    result={}
+    for asset,h in expected.items():
+        data=gewone(out/asset,LIMITS[asset])
+        eis(sha(data)==h and identiek(records[asset],dict(bytes=len(data),sha256=h)),"V3 output of bronbouwbewijs niet exact")
+        result[asset]=data
+    return result
 def bouw(naam,doel,commit):
     p=profiel(naam)
     bronmap={"buildings":"magnusstraat-v2","mesh":"amsterdam-stationsplein","texture":"utrecht-westplein"}[p["kind"]]
@@ -28,7 +45,8 @@ def bouw(naam,doel,commit):
     builder=src/("bronbouw-v3.py" if p["kind"]=="buildings" else "bouw.py")
     # Geen V3 artifact zolang de exact gereviewde reproduceerbare wrapper
     # ontbreekt. Die mag uitsluitend openbare, hashgebonden brondata verwerken.
-    eis(builder.is_file() and (src/"requirements.txt").is_file(),"Goedgekeurde bronbouwer staat nog niet op main")
+    eis(builder.is_file() and not builder.is_symlink(),"Goedgekeurde bronbouwer staat nog niet op main")
+    install=dependencies(src,p["kind"])
     rt,decoder=vingerafdruk();prefix=p["base_prefix"]
     net=beide(prefix+"net.bin",MAX_BASE);wegdek=beide(prefix+"wegdek.bin",MAX_BASE)
     parent=beide(markerpad(p["slug"]),MAX_JSON,missing=True)
@@ -42,15 +60,13 @@ def bouw(naam,doel,commit):
         old=doel/"voor"/key;new=doel/"na"/key;old.parent.mkdir(parents=True);new.parent.mkdir(parents=True)
         old.write_bytes(beide(prefix+key,LIMITS[key]));eis(sha(old.read_bytes())==p["before"][key],"Live basispack gewijzigd")
         # Dependency versions are pinned by reviewed builder source, not a workflow input.
-        run(sys.executable,"-m","pip","install","-r",src/"requirements.txt")
+        run(*install)
         if p["kind"]=="buildings":
             kaartmap=temp/"kaart";kaartmap.mkdir()
             for pad,h in p["supporting"].items():
                 b=beide(prefix+pad,MAX_BASE);eis(sha(b)==h,"Exact ondersteunend spelpack gewijzigd");(kaartmap/Path(pad).name).write_bytes(b)
             out=temp/"out";run(sys.executable,builder,"--basis-gebouwen",old,"--kaartmap",kaartmap,"--out",out,"--report",temp/"verification.json")
-            exacte_bestanden(out,set(p["after"]))
-            for asset,h in p["after"].items():
-                f=out/asset;data=gewone(f,LIMITS[asset]);eis(sha(data)==h,"V3 output niet exact")
+            for asset,data in v3_output(out,temp/"verification.json",p["after"]).items():
                 dest=doel/"na"/asset;dest.parent.mkdir(parents=True,exist_ok=True);dest.write_bytes(data)
         elif p["kind"]=="mesh":
             ar=bron("ams_archief",temp/"3dbag-archief.json");cu=bron("ams_actueel",temp/"3dbag-actueel.json")

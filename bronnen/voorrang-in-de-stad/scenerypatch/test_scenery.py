@@ -7,6 +7,7 @@ import scenerypakket as k
 import verzoek as v
 import artifact as a
 import publiceer_scenery as p
+import bouw_bron as bron
 
 COMMIT="a"*40
 NAME="utrecht-westplein-tile-3-5"
@@ -321,4 +322,39 @@ class Test(unittest.TestCase):
                 self.publish(sftp=sftp);self.assertEqual(self.marker.read_bytes(),k.canonical(self.m["marker"]));self.publish(sftp=sftp,rollback=True)
                 self.assertEqual(self.marker.read_bytes(),k.canonical(self.m["rollback"]))
         finally:client.close();server.close()
+class BronbouwV3(unittest.TestCase):
+    def setUp(self):
+        t=tempfile.TemporaryDirectory();self.addCleanup(t.cleanup);self.root=Path(t.name)
+        self.out=self.root/"out";self.out.mkdir();self.report=self.root/"report.json"
+        self.data={"gebouwen.bin":b"gebouwen","gebouwen/magnusstraat-dakatlas.webp":b"atlas"}
+        self.expected={key:k.sha(data) for key,data in self.data.items()}
+        for key,data in self.data.items():
+            f=self.out/key;f.parent.mkdir(exist_ok=True,parents=True);f.write_bytes(data)
+        self.proof=dict(schema="magnusstraat-v3-source-build-proof-v1",status="PASS",output_files={key:dict(bytes=len(data),sha256=k.sha(data)) for key,data in self.data.items()})
+        self.report.write_bytes(k.canonical(self.proof))
+    def test_hash_locked_v3_only(self):
+        (self.root/"requirements.txt").touch()
+        with self.assertRaises(ValueError):bron.dependencies(self.root,"buildings")
+        (self.root/"requirements-v3.lock").touch()
+        self.assertIn("--require-hashes",bron.dependencies(self.root,"buildings"))
+        self.assertIn("--only-binary=:all:",bron.dependencies(self.root,"buildings"))
+        self.assertNotIn("--require-hashes",bron.dependencies(self.root,"mesh"))
+        self.assertEqual(bron.dependencies(self.root,"buildings")[-1],self.root/"requirements-v3.lock")
+    def test_exact_v3_proof(self):
+        self.assertEqual(bron.v3_output(self.out,self.report,self.expected),self.data)
+    def test_v3_failed_or_different_proof(self):
+        for bad in (dict(self.proof,status="FAIL"),dict(self.proof,schema="v0"),dict(self.proof,output_files={}),dict(self.proof,output_files={"gebouwen.bin":self.proof["output_files"]["gebouwen.bin"],"gebouw":{}})):
+            self.report.write_bytes(k.canonical(bad))
+            with self.assertRaises(ValueError):bron.v3_output(self.out,self.report,self.expected)
+        for key,value in (("bytes",True),("bytes",999),("sha256","0"*64),("extra","bad")):
+            bad=copy.deepcopy(self.proof);bad["output_files"]["gebouwen.bin"][key]=value;self.report.write_bytes(k.canonical(bad))
+            with self.assertRaises(ValueError):bron.v3_output(self.out,self.report,self.expected)
+    def test_v3_missing_or_modified(self):
+        self.report.unlink()
+        with self.assertRaises(ValueError):bron.v3_output(self.out,self.report,self.expected)
+        self.report.write_bytes(k.canonical(self.proof))
+        (self.out/"gebouwen.bin").write_bytes(b"other")
+        with self.assertRaises(ValueError):bron.v3_output(self.out,self.report,self.expected)
+        (self.out/"gebouwen.bin").write_bytes(self.data["gebouwen.bin"]);(self.out/"extra").touch()
+        with self.assertRaises(ValueError):bron.v3_output(self.out,self.report,self.expected)
 if __name__=="__main__":unittest.main(verbosity=2)
