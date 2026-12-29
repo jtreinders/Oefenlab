@@ -436,8 +436,7 @@ export const HULP = {
 <p>Een zoon krijgt zijn X altijd van zijn moeder. Een vader geeft de ziekte dus niet door aan zijn zoon.</p>`,
     meer: `<p>Waarom staat er <i>meestal</i>? In elke cel van een vrouw is één van de twee X-chromosomen uitgeschakeld. Welke van de twee, is in het vroege embryo per cel door toeval bepaald.</p>
 <p>Een draagster heeft dus twee soorten spiercelkernen: met het goede gen aan, en met het veranderde gen aan. Meestal is de verdeling ongeveer half om half en maakt de spier genoeg dystrofine.</p>
-<p>Valt de verdeling toevallig ongunstig uit, dan kan een draagster wel klachten krijgen, bijvoorbeeld aan het hart. Draagsters krijgen daarom het advies hun hart te laten controleren.</p>`,
-    voorkennis: [{ naar: '../genen-aan-uit/index.html', tekst: 'Genen aan en uit', waarom: 'Daar zie je hoe een cel een heel X-chromosoom uitschakelt.' }]
+<p>Valt de verdeling toevallig ongunstig uit, dan kan een draagster wel klachten krijgen, bijvoorbeeld aan het hart. Draagsters krijgen daarom het advies hun hart te laten controleren.</p>`
   },
   'd-duchenne': {
     snap: `<p>Een exon bevat niet altijd een aantal basen dat deelbaar is door drie. Een codon kan beginnen in het ene exon en eindigen in het volgende. In het beeld zie je dat aan de vorm van de rand: twee exons passen als puzzelstukjes.</p>

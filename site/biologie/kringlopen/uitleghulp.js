@@ -462,7 +462,7 @@ export const HULP = {
   },
 
   vervolg: [
-    { naar: '../fotosynthese-vwo/index.html', tekst: 'Fotosynthese van dichtbij', waarom: 'Daar zie je hoe planten koolstof uit de lucht vastleggen.' },
-    { naar: '../dissimilatie/index.html', tekst: 'Dissimilatie', waarom: 'Daar zie je hoe organismen die koolstof weer vrijmaken, met en zonder zuurstof.' }
+    { naar: '../../scheikunde/broeikaseffect/index.html', tekst: 'Broeikaseffect', waarom: 'Daar zie je wat extra CO₂ in de lucht met de temperatuur doet.' },
+    { naar: '../../aardrijkskunde/energietransitie/index.html', tekst: 'Energietransitie', waarom: 'Daar zie je hoe een land minder fossiele brandstoffen kan gebruiken.' }
   ]
 };

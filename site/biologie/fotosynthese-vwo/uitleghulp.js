@@ -273,8 +273,7 @@ export const HULP = {
     meer: `<p>Sommige bacteriën kunnen N₂ wel losmaken. Zij zetten stikstofgas om in ammonium. Dat heet stikstofbinding.</p>
 <p>Planten zoals klaver, bonen en erwten werken met zulke bacteriën samen. De bacteriën wonen in knolletjes aan de wortels. Ze krijgen suiker van de plant en geven stikstofverbindingen terug.</p>
 <p>Boeren gebruiken dat al eeuwen. Na een jaar klaver is de grond rijker aan stikstof.</p>
-<p>Sinds ongeveer honderd jaar kan de mens het ook. In een fabriek wordt N₂ onder hoge druk omgezet in ammoniak, de grondstof voor kunstmest. Dat proces kost wel veel energie.</p>`,
-    voorkennis: [{ naar: '../kringlopen/index.html', tekst: 'Kringlopen en omslagpunten', waarom: 'Daar zie je waar het nitraat in de bodem vandaan komt.' }]
+<p>Sinds ongeveer honderd jaar kan de mens het ook. In een fabriek wordt N₂ onder hoge druk omgezet in ammoniak, de grondstof voor kunstmest. Dat proces kost wel veel energie.</p>`
   },
   'b-macro-micro': {
     snap: `<p>Macro en micro zeggen iets over de <b>hoeveelheid</b>. Ze zeggen niets over hoe belangrijk een element is. Zonder een micronutriënt gaat een plant net zo goed dood.</p>
@@ -360,8 +359,7 @@ export const HULP = {
 <p>Een hoge bruto productie betekent niet vanzelf een hoge netto productie.</p>
 <ul><li>In een tropisch regenwoud is het altijd warm. De planten maken veel glucose, maar verbruiken zelf ook veel.</li>
 <li>Een jong bos groeit snel. Bijna alles is blad, en er is weinig hout dat onderhouden moet worden.</li>
-<li>In een oud bos staat heel veel levend hout. Dat verbruikt glucose en maakt zelf niets. De netto productie is er laag.</li></ul>`,
-    voorkennis: [{ naar: '../kringlopen/index.html', tekst: 'Kringlopen en omslagpunten', waarom: 'Daar volg je de koolstof verder door een ecosysteem.' }]
+<li>In een oud bos staat heel veel levend hout. Dat verbruikt glucose en maakt zelf niets. De netto productie is er laag.</li></ul>`
   },
   'p-compensatie': {
     snap: `<p>Een plant doet twee dingen tegelijk. In de chloroplasten maakt hij glucose. In de mitochondriën verbruikt hij glucose. Dat laatste stopt nooit.</p>
@@ -446,7 +444,6 @@ export const HULP = {
 
   vervolg: [
     { naar: '../transport-in-planten/index.html', tekst: 'Transport in planten', waarom: 'Daar zie je hoe water bij het blad komt en hoe de suiker het blad verlaat.' },
-    { naar: '../dissimilatie/index.html', tekst: 'Dissimilatie', waarom: 'Daar zie je hoe een cel de energie uit glucose weer vrijmaakt.' },
     { naar: '../kringlopen/index.html', tekst: 'Kringlopen en omslagpunten', waarom: 'Daar volg je de koolstof uit de fotosynthese door een ecosysteem.' }
   ]
 };

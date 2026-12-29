@@ -432,7 +432,7 @@ export const HULP = {
   },
 
   vervolg: [
-    { naar: '../zenuwstelsel/index.html', tekst: 'Zenuwstelsel en reflexen', waarom: 'Daar zie je wat de hersenen doen met de impulsen uit je zintuigen.' },
-    { naar: '../zenuwcellen/index.html', tekst: 'Zenuwcellen en impulsen', waarom: 'Daar zie je van dichtbij hoe een impuls ontstaat en over een axon loopt.' }
+    { naar: '../spieren/index.html', tekst: 'Spieren', waarom: 'Daar zie je hoe een spier reageert op de opdracht die na een prikkel volgt.' },
+    { naar: '../../natuurkunde/kleur-en-spectrum/index.html', tekst: 'Kleur en spectrum', waarom: 'Daar onderzoek je uit welke kleuren het licht bestaat dat je oog opvangt.' }
   ]
 };

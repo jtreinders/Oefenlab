@@ -44,7 +44,7 @@ window.HULP_CELLEN = {
   'klein-virussen': {
     snap: '<p>Zie een virus als een <b>recept zonder keuken</b>. Op het recept staat hoe je nieuwe virussen maakt. Maar het virus heeft geen pannen en geen fornuis.</p><p>Daarom dringt het een cel binnen. De cel volgt het recept en maakt nieuwe virussen. Buiten een cel gebeurt er niets.</p>'
   },
-  'klein-hoe-groot': {
+  'klein-hoe-groot': { voorkennis: [{ naar: '../../rekenen/maten-omrekenen.html', tekst: 'Maten omrekenen', waarom: 'Daar oefen je het omrekenen van lengtematen.' }],
     snap: '<p>Maak alles in gedachten 10 000 keer zo groot:</p><ul><li>Een <b>cel</b> van je wang is dan 60 cm: een flinke strandbal.</li><li>Een <b>bacterie</b> is dan 2 cm: een knikker.</li><li>Een <b>virus</b> is dan 1 mm: een korrel zand.</li></ul><p>Jijzelf zou dan meer dan 15 kilometer lang zijn.</p>'
   },
   'kern-dna': {
@@ -59,5 +59,10 @@ window.HULP_CELLEN = {
   'kern-worteltop': { geen: 'een kijkopdracht bij de foto' },
   'kern-specialiseren': {
     snap: '<p>Hoe kunnen cellen <b>verschillend</b> zijn met hetzelfde DNA? Twee koks hebben hetzelfde kookboek. De een maakt alleen soep, de ander alleen taart. Ze lezen andere bladzijden.</p><p>Een spiercel en een zenuwcel lezen ook andere stukken van hetzelfde DNA.</p>'
-  }
+  },
+  vervolg: [
+    { naar: '../osmose/osmoselab.html', tekst: 'Osmose', waarom: 'Daar zie je hoe water een cel in en uit gaat.' },
+    { naar: '../voortplanting/voortplantingslab.html', tekst: 'Voortplanting', waarom: 'Daar zie je hoe uit twee cellen een mens groeit.' },
+    { naar: '../dna-kopieren/index.html', tekst: 'DNA kopiëren en lezen', waarom: 'Voor havo en vwo: daar zie je hoe een cel zijn DNA kopieert.' }
+  ]
 };
