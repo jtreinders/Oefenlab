@@ -1,9 +1,9 @@
 {
   "schema": "oefenlab-kaartbouwbatch-v1",
-  "verzoek_id": "2026-12-29-schier-sneek-bouw-001",
+  "verzoek_id": "2026-12-29-lauwers-veluwe-bouw-001",
   "actie": "bouwen",
   "kaarten": [
-    "schiermonnikoog",
-    "sneekermeer"
+    "lauwersmeer",
+    "veluwe"
   ]
 }
