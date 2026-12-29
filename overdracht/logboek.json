@@ -17231,5 +17231,27 @@
     ],
     "status": "concept",
     "publicatiebewijs": null
+  },
+  {
+    "id": "naaf-wissel-landing-golfkarton-foto",
+    "titel": "Foto's van een naaf, wissel, landing en golfkarton",
+    "omschrijving": "Je ziet nu alle onderdelen van een naafversnelling, een echte spoorwissel, een landend vliegtuig en golfkarton van opzij.",
+    "bewijsbestanden": [
+      "techniek/fietstechnieklab/fotos.js",
+      "techniek/spoorwegtechnieklab/fotos.js",
+      "techniek/luchtvaarttechnieklab/fotos.js",
+      "techniek/papieren-brug/fotos.js"
+    ],
+    "publicatiedatum": null,
+    "vak": "techniek",
+    "lab": "techniek/fietstechnieklab/",
+    "onderdeel": null,
+    "url": null,
+    "type": "verbeterd",
+    "prs": [
+      2832
+    ],
+    "status": "concept",
+    "publicatiebewijs": null
   }
 ]
