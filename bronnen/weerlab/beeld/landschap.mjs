@@ -211,11 +211,14 @@ export function tekenLandschap(svg, res, opties) {
   el('path', {d: `M${wx[0]} ${wy} L${wx[1]} ${wy}`, stroke: '#16233b', 'stroke-width': 4, 'marker-end': 'url(#wl-pijl-inkt)'}, wind);
   tekst(smal ? 'wind' : aan ? 'wind van zee naar land' : 'wind van land naar zee', aan ? 24 : 976, smal ? 28 : 24, {'font-size': 14, 'text-anchor': aan ? 'start' : 'end'}, wind);
   // achter de berg (binnenland of kust)
-  const achter = el('g', {'data-onderdeel': 'achter', class: 'wl-klik', tabindex: 0, role: 'button', 'aria-label': aan ? 'Achter de berg' : 'Kust achter de berg'}, svg);
+  // De zichtbare tekst staat ook in de naam voor de schermlezer (WCAG 2.5.3).
+  const achterTekst = [woorden.vocht(s.rvEind)];
+  if (!smal) achterTekst.push(`en ${woorden.warmteZin(s.tempEind - res.invoer.temperatuur, res.invoer.wind)}`);
+  const achter = el('g', {'data-onderdeel': 'achter', class: 'wl-klik', tabindex: 0, role: 'button', 'aria-label': `${aan ? 'Achter de berg' : 'Kust achter de berg'}: ${achterTekst.join(' ')}`}, svg);
   const ax = aan ? X(43) : X(8);
   el('rect', {x: ax - (smal ? 120 : 80), y: ZEE - (smal ? 120 : 78), width: smal ? 240 : 160, height: smal ? 80 : 46, rx: 8, fill: '#fff', opacity: .92, stroke: '#c9d4e5'}, achter);
-  tekst(woorden.vocht(s.rvEind), ax, ZEE - (smal ? 70 : 50), {'font-size': 14, 'font-weight': 700, 'text-anchor': 'middle'}, achter);
-  if (!smal) tekst(`en ${woorden.warmteZin(s.tempEind - res.invoer.temperatuur, res.invoer.wind)}`, ax, ZEE - 34, {'font-size': 12, 'text-anchor': 'middle', fill: 'var(--ol-soft)'}, achter);
+  tekst(smal ? achterTekst[0] : achterTekst[0] + ' ', ax, ZEE - (smal ? 70 : 50), {'font-size': 14, 'font-weight': 700, 'text-anchor': 'middle'}, achter);
+  if (!smal) tekst(achterTekst[1], ax, ZEE - 34, {'font-size': 12, 'text-anchor': 'middle', fill: 'var(--ol-soft)'}, achter);
   if (!smal) {
     el('rect',{x:758,y:HOOGTE-22,width:237,height:19,rx:4,fill:'#fff',opacity:.93,'pointer-events':'none'},svg);
     tekst('hoogte sterk overdreven · doorsnede 50 km', BREEDTE - 9, HOOGTE - 8, {'font-size': 11, fill: 'var(--ol-soft)', 'text-anchor': 'end'});

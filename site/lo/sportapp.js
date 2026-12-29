@@ -6,7 +6,7 @@ import {$, metrics, focusHeading} from './sportlab.js';
 import {line} from './sportbeeld.js';
 import {makeField} from '../natuurkunde/tactieklab/veld.js';
 import {sports} from '../natuurkunde/tactieklab/model.js';
-import {maat, opBord, bordVoor as basisBord} from './sportbord.js';
+import {maat, opBord, passReden, bordVoor as basisBord} from './sportbord.js';
 
 const tabNames = ['vrij', 'uitleg', 'oefen'];
 const afstand = (a, b) => Math.hypot(a.x - b.x, a.y - b.y);
@@ -556,11 +556,17 @@ export function startSportApp(cfg) {
     if (out) out.textContent = `Gekozen: ${plekNaam(p)}.`;
     paintPractice();
   }
+  // Bij een foute speler: eerst de tekst bij de vraag, dan de reden uit het model (passlijn, of een regel van de sport via cfg.reden).
+  function foutReden(q) {
+    if (q.fout?.[round.picked]) return q.fout[round.picked];
+    const reden = cfg.reden?.(q, round.actors, round.picked) || (q.toonLijnen && passReden(round.actors, q.toonLijnen, round.picked, spelerNaam));
+    return reden ? hoofd(reden) : null;
+  }
   function beoordeel(q) {
     if (q.type === 'kies') return round.picked === 0 ? {goed: true, tekst: q.uitleg} : {goed: false, tekst: q.opties[round.picked][1]};
     if (q.type === 'speler') {
       const goed = typeof q.goed === 'function' ? q.goed(round.actors) : q.goed;
-      return goed.includes(round.picked) ? {goed: true, tekst: q.uitleg} : {goed: false, tekst: q.fout?.[round.picked] || `${hoofd(spelerNaam(round.picked))} is niet het goede antwoord.`};
+      return goed.includes(round.picked) ? {goed: true, tekst: q.uitleg} : {goed: false, tekst: foutReden(q) || `${hoofd(spelerNaam(round.picked))} is niet het goede antwoord.`};
     }
     if (q.type === 'plek') return q.goed(round.picked) ? {goed: true, tekst: q.uitleg} : {goed: false, tekst: `Je koos ${plekNaam(round.picked)}. ${q.mis(round.picked)}`};
     return q.goed(round.actors) ? {goed: true, tekst: q.uitleg} : {goed: false, tekst: q.mis(round.actors)};

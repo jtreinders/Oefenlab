@@ -5,7 +5,9 @@ name: Kaartgebied bouwen en gecontroleerd publiceren
 on:
   push:
     branches: [main]
-    paths: [bronnen/voorrang-in-de-stad/publicatie/verzoek.json]
+    paths:
+      - bronnen/voorrang-in-de-stad/publicatie/verzoek.json
+      - bronnen/voorrang-in-de-stad/publicatie/bouwbatch.json
   workflow_dispatch:
     inputs:
       actie:
@@ -51,6 +53,7 @@ jobs:
     outputs:
       actie: ${{ steps.valideer.outputs.actie }}
       kaart: ${{ steps.valideer.outputs.kaart }}
+      kaarten: ${{ steps.valideer.outputs.kaarten }}
       bouwrun: ${{ steps.valideer.outputs.bouwrun }}
       manifest_sha256: ${{ steps.valideer.outputs.manifest_sha256 }}
       runtime_sha256: ${{ steps.valideer.outputs.runtime_sha256 }}
@@ -69,8 +72,15 @@ jobs:
 
   bouwen:
     needs: verzoek
+    # Alleen de exact gevalideerde kaartlijst uit de read-only verzoekgate.
+    # Bij een enkel bouwverzoek bevat deze matrix één gebied, bij een batch max. twee.
+    strategy:
+      fail-fast: false
+      max-parallel: 2
+      matrix:
+        kaart: ${{ fromJSON(needs.verzoek.outputs.kaarten) }}
     env:
-      KAART: ${{ needs.verzoek.outputs.kaart }}
+      KAART: ${{ matrix.kaart }}
     if: github.repository == 'jtreinders/Oefenlab' && github.ref == 'refs/heads/main' && needs.verzoek.result == 'success' && needs.verzoek.outputs.actie == 'bouwen'
     runs-on: ubuntu-24.04
     timeout-minutes: 30
@@ -111,7 +121,7 @@ jobs:
           } >> "$GITHUB_STEP_SUMMARY"
       - uses: actions/upload-artifact@v7
         with:
-          name: kaart-${{ needs.verzoek.outputs.kaart }}-${{ github.run_id }}
+          name: kaart-${{ matrix.kaart }}-${{ github.run_id }}
           path: ${{ runner.temp }}/kaartpakket/
           if-no-files-found: error
           retention-days: 7

@@ -123,7 +123,7 @@ const skLos = (naam, bestand, re) => ({ naam, vak: 'scheikunde', pagina: `scheik
 /* Stoffen, Scheidingsmethoden, Meten en eenheden, Atomen en ionen en Materiaaleigenschappen delen één bron (bronnen/stoffenlab/): stappen met een vaste uid, hulp in src/uitleghulp.js. */
 const stoffen = (naam, bestand, delen, vak = 'scheikunde') => { const hoort = id => delen.includes(id.split('-')[0]); return { naam, vak, pagina: `${vak}/${bestand}.html`,
   stappen: () => ['walks', 'rekenen', 'concentratie', 'onderbouw', 'scheidingsproef', 'deeltjes', 'deel3d', 'isotopen'].flatMap(f => alle(lees(`bronnen/stoffenlab/src/${f}.js`), /(?:uid:'|STEP_SCH\(')([a-z]+-[^']+)'/g)).filter(hoort),
-  hulp: async () => { await laad('site/scheikunde/uitlegbeeld.js'); await laad('site/scheikunde/stoffen-hulpbeelden.js'); await laad('bronnen/stoffenlab/src/uitleghulp.js'); await laad('site/natuurkunde/materialenlab-hulpbeelden.js'); await laad('site/natuurkunde/gaslab-hulpbeelden.js'); await laad('bronnen/stoffenlab/src/uitleghulp-gas.js'); return Object.fromEntries(Object.entries(window.HULP_STOFFEN).filter(([id]) => hoort(id))); } }; };
+  hulp: async () => { await laad('site/scheikunde/uitlegbeeld.js'); await laad('site/scheikunde/stoffen-hulpbeelden.js'); await laad('bronnen/stoffenlab/src/uitleghulp.js'); await laad('site/natuurkunde/materialenlab-hulpbeelden.js'); await laad('site/natuurkunde/gaslab-hulpbeelden.js'); await laad('bronnen/stoffenlab/src/uitleghulp-gas.js'); return { ...Object.fromEntries(Object.entries(window.HULP_STOFFEN).filter(([id]) => hoort(id))), ...(window.HULP_VERVOLG?.[bestand] && { vervolg: window.HULP_VERVOLG[bestand] }) }; } }; };
 
 /* Technieklabs (#2276, ronde 7). `techWalk`: stappen in WALK in index.html (Overbrengingen, Hydrauliek en ronde 10). `machines`: labs op techniek/machines/app.js,
    met de ID's in `stapIds` naast `steps`; elke stap moet een ID hebben. */
@@ -546,6 +546,10 @@ const inRekenlab = new Set(REKENLABS.flatMap(id => labPerId.get(id).vaardigheden
 let fouten = 0; const fout = t => { fouten++; console.log('FOUT  ' + t); };
 const regels = [];
 for (const id of Object.keys(REKENHULP)) if (!inRekenlab.has(id)) fout(`Rekenen: hulp voor ${id}, maar het lab staat niet in REKENLABS`);
+const OP_ORDE = new Set(['natuurkunde', 'wiskunde', 'scheikunde', 'biologie']);
+const BEGINLAB = { 'Starten met NaSk': 'het eerste lab van het vak' };
+/* Labs die bewust geen vervolg tonen, met de reden. */
+const ZONDER_VERVOLG = { 'Voortplanting': 'de laatste stap is Waar kun je terecht; een rijtje labs leidt daar af' };
 for (const lab of LABS) {
   const stappen = await lab.stappen(), H = await lab.hulp(), map = dirname(resolve(SITE, lab.pagina));
   if (!stappen.length) fout(`${lab.naam}: geen uitlegstappen gevonden`);
@@ -571,9 +575,29 @@ for (const lab of LABS) {
   for (const k of Object.keys(H)) if (k !== 'vervolg' && !stappen.includes(k)) fout(`${lab.naam}: hulp voor onbekende stap ${k}`);
   if (H.vervolg && (H.vervolg.length < 1 || H.vervolg.length > 3)) fout(`${lab.naam}: vervolg heeft niet 1 tot 3 links`);
   (H.vervolg || []).forEach(v => link(v, 'vervolg'));
-  regels.push({ lab, n: stappen.length, snap, meer, zonder, ws: snap ? Math.round(ws / snap) : 0, wm: meer ? Math.round(wm / meer) : 0 });
+  /* Vakken die op orde zijn (#2810): elk lab heeft voorkennis (of is een beginlab) en een vervolg, en een lab is nooit allebei. */
+  if (OP_ORDE.has(lab.vak)) {
+    const pad = v => resolve(map, v.naar.split(/[?#]/)[0]).replace(/\/index\.html$/, ''), na = (H.vervolg || []).filter(v => v.naar).map(pad);
+    const voor = stappen.flatMap(id => H[id]?.voorkennis || []).filter(v => v.naar).map(pad);
+    if (!voor.length && !BEGINLAB[lab.naam]) fout(`${lab.naam}: geen voorkennis uit een ander lab`);
+    if (!na.length && !ZONDER_VERVOLG[lab.naam]) fout(`${lab.naam}: geen vervolg naar een ander lab`);
+    for (const p of na) if (voor.includes(p)) fout(`${lab.naam}: ${p.slice(SITE.length + 1)} is voorkennis én vervolg`);
+  }
+  lab.H = H; regels.push({ lab, stappen, n: stappen.length, snap, meer, zonder, ws: snap ? Math.round(ws / snap) : 0, wm: meer ? Math.round(wm / meer) : 0 });
 }
 for (const [naam, a] of Object.entries(window.UitlegHulp.animaties)) for (const t of [0, 0.25, 0.5, 0.75, 1]) { const r = a.teken(t); if (!r.svg.startsWith('<svg') || !r.tekst) fout(`animatie ${naam}: geen beeld of tekst bij t = ${t}`); }
 for (const r of regels) console.log(`${fouten ? '  ' : 'ok'}  ${r.lab.naam}: ${r.n} stappen · ${r.snap} × Ik snap het nog niet (gem. ${r.ws} woorden) · ${r.meer} × Leg me meer uit (gem. ${r.wm} woorden) · ${r.zonder.length} zonder knop`);
+/* --verbanden [vak]: per lab de voorkennis en het vervolg naar andere labs, en de telling per vak (issue: voorkennis en vervolg per vak). */
+if (process.argv.includes('--verbanden')) {
+  const wil = process.argv[process.argv.indexOf('--verbanden') + 1], tel = {};
+  for (const r of regels) {
+    const H = r.lab.H, pad = v => resolve(dirname(resolve(SITE, r.lab.pagina)), v.naar.split(/[?#]/)[0]).slice(SITE.length + 1).replace(/\/index\.html$/, '');
+    const voor = [...new Set(r.stappen.flatMap(id => H[id]?.voorkennis || []).filter(v => v.naar).map(pad))], na = (H.vervolg || []).filter(v => v.naar).map(pad);
+    const t = tel[r.lab.vak] ??= { labs: 0, voorkennis: 0, vervolg: 0, beide: 0 };
+    t.labs++; if (voor.length) t.voorkennis++; if (na.length) t.vervolg++; if (voor.length && na.length) t.beide++;
+    if (wil === r.lab.vak) console.log(`${r.lab.naam} (${r.lab.pagina})\n    voorkennis: ${voor.join(', ') || '-'}\n    vervolg:    ${na.join(', ') || '-'}`);
+  }
+  console.table(tel);
+}
 if (process.argv.includes('--verslag')) for (const r of regels) { console.log(`\n### ${r.lab.naam} (${r.lab.vak})`); r.zonder.forEach(z => console.log('- ' + z)); }
 process.exit(fouten ? 1 : 0);

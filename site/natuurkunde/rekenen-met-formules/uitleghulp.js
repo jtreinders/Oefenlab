@@ -33,8 +33,8 @@ export const HULP = {
   'rf-lees': { snap: `<p>Begin niet meteen te rekenen. Zoek eerst twee dingen: <b>welke getallen</b> krijg je, en <b>wat</b> wil de vraag weten? Soms staat er ook een getal in dat je niet nodig hebt.</p>${beeld('rf-lees')}` },
   'rf-gegeven': { snap: `<p>Weet je niet welk symbool bij een getal hoort? Kijk dan naar de <b>eenheid</b>. Die is een soort naamkaartje. Bij elke eenheid hoort een grootheid.</p>${beeld('rf-kaartje')}` },
   'rf-gevraagd': { geen: 'één duidelijke handeling, en het blad ernaast doet hem voor' },
-  'rf-formule': { snap: `<p>Staat de gevraagde letter niet alleen? Dan schrijf je de formule om. Twijfel je of je moet delen of vermenigvuldigen? Probeer het eerst met <b>makkelijke getallen</b>.</p>${beeld('rf-omdraaien')}` },
-  'rf-berekening': { snap: `<p>De meeste fouten komen door eenheden die niet bij elkaar passen. Reken daarom <b>eerst</b> alles om. Vul daarna pas de formule in. Zo hoef je achteraf niets meer te herstellen.</p>${beeld('rf-eenheid')}` },
+  'rf-formule': { voorkennis: [{ naar: '../../rekenen/vergelijkingen.html', tekst: 'Vergelijkingen en modellen', waarom: 'Daar oefen je hoe je een vergelijking oplost.' }], snap: `<p>Staat de gevraagde letter niet alleen? Dan schrijf je de formule om. Twijfel je of je moet delen of vermenigvuldigen? Probeer het eerst met <b>makkelijke getallen</b>.</p>${beeld('rf-omdraaien')}` },
+  'rf-berekening': { voorkennis: [{ naar: '../../rekenen/maten-omrekenen.html', tekst: 'Maten omrekenen', waarom: 'Daar oefen je het omrekenen van eenheden.' }], snap: `<p>De meeste fouten komen door eenheden die niet bij elkaar passen. Reken daarom <b>eerst</b> alles om. Vul daarna pas de formule in. Zo hoef je achteraf niets meer te herstellen.</p>${beeld('rf-eenheid')}` },
   'rf-antwoord': { snap: `<p>Je rekenmachine zegt nooit dat iets gek is. Dat moet jij doen. Vergelijk je antwoord met iets wat je kent, zoals wandelen, fietsen of autorijden.</p>${beeld('rf-klopt')}` },
   vervolg: [{ naar: '../oefenen-in-binas/index.html', tekst: 'Oefenen in Binas', waarom: 'Leer formules en eenheden sneller vinden.' }]
 };

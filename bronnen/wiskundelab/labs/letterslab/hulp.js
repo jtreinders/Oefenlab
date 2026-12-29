@@ -147,7 +147,8 @@ const HULP={
   'fout-delen':{geen:'fout en goed staan naast elkaar; het wegstrepen staat bij Delen: exponenten aftrekken'},
   'fout-negatief':{geen:'fout en goed staan naast elkaar; het rijtje met halveren staat bij Exponent 0'},
   'fout-omschrijven':{geen:'fout en goed staan naast elkaar; controleren met een getal staat bij Naar de vorm y = …'},
-  vervolg:[
-    {naar:'herleidlab.html',tekst:'Herleiden',waarom:'Daar ga je verder met twee haakjes, merkwaardige producten en breuken met letters.'},
-    {naar:'vergelijkingen/index.html',tekst:'Vergelijkingen',waarom:'Bij het oplossen van vergelijkingen gebruik je het samennemen en het wegwerken van haakjes.'}]
+  vervolg: [
+    { naar: 'herleidlab.html', tekst: 'Herleiden', waarom: 'Daar ga je verder met haakjes, breuken en wortels.' },
+    { naar: 'kwadratische-vergelijkingen/index.html', tekst: 'Kwadratische vergelijkingen', waarom: 'Daar gebruik je ontbinden om een vergelijking op te lossen.' }
+  ]
 };

@@ -551,9 +551,8 @@ export const HULP = {
   },
 
   vervolg: [
-    { naar: '../gravitatielab/index.html', tekst: 'Gravitatie', waarom: 'Daar gebruik je de kwadratenwet en computermodellen voor banen van planeten en satellieten.' },
-    { naar: '../impuls-botsingen/index.html', tekst: 'Impuls en botsingen', waarom: 'Daar werk je behoud van impuls en energie verder uit.' },
-    { naar: '../energiebanden/index.html', tekst: 'Energiebanden en halfgeleiders', waarom: 'Daar zie je het model achter de zonnecel in detail.' }
+    { naar: '../../wiskunde/differentiaalvergelijkingen.html', tekst: 'Differentiaalvergelijkingen', waarom: 'Daar zie je de wiskunde achter een model dat in kleine stapjes rekent.' },
+    { naar: '../sterrenlicht/index.html', tekst: 'Sterrenlicht', waarom: 'Daar gebruik je de kwadratenwet bij het licht van sterren.' }
   ]
 };
 

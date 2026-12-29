@@ -1,4 +1,5 @@
 /* Papieren brug – koppelt kern, beeld en uitleg aan de motor van de onderbouwroutes. */
+import {FOTO} from './fotos.js';
 import * as K from './kern.js';
 import {teken, optie} from './beeld.js';
 import {WALK} from './uitleg.js';
@@ -50,6 +51,7 @@ startRoute({
   app: 'papieren-brug', onderdelen: K.ONDERDELEN, walk: WALK, hulp: HULP, teken,
   maakVraag: (o, r, stand) => K.maakVraag(o, r, stand, optie),
   start: () => ({beeld: {scene: 'bank', id: 'vierkant', vellen: 1, L: 200, gram: 200}, titel: 'Eén vel papier, een gat van 20 cm', tekst: 'Kies een onderdeel.'}),
+  foto: B => B.scene === 'vergelijk' || B.id === 'zigzag' ? FOTO.golfkarton : undefined,
   vrij: {
     begin: {scene: 'bank', id: 'plat', vellen: 1, L: 200, last: 0, fase: 'probleem', blad: 0, schets: [[], [], []], tekst: {}, meet: [['', '', ''], ['', '', '']], pa: 'zigzag', pb: 'vierkant', eis: 200},
     scenes: [{id: 'bank', n: 'Testbank', t: 'Kies een vorm en zet er steeds meer gewicht op.'}, {id: 'doos', n: 'Druk en trek bekijken', t: 'Klik in de doorsnede op een deel van de brug.'}, {id: 'bureau', n: 'Ontwerp je eigen brug', t: 'Doorloop de zeven stappen. Wat je invult, blijft bewaard in deze browser.'}, {id: 'metingen', n: 'Mijn metingen', t: 'Vul in wat jij hebt gemeten met je echte bruggen.'}],

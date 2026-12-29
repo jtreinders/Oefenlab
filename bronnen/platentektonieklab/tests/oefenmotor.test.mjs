@@ -20,3 +20,12 @@ test('een ronde herhaalt geen vragen en begint niet met de laatste vraag', () =>
     assert.ok(twee.filter(q => een.some(e => e.id === q.id)).length <= 2);
   }
 });
+
+test('keuzes met letters staan op volgorde, andere keuzes blijven compleet', async () => {
+  const {keuzeVolgorde} = await import('../../../site/aardrijkskunde/oefenmotor.mjs');
+  for (let i = 0; i < 20; i++) assert.deepEqual(keuzeVolgorde(['Bad B', 'Bad C', 'Bad A']), ['Bad A', 'Bad B', 'Bad C']);
+  const gewoon = ['het water', 'de cel', 'vitamine C'];
+  assert.deepEqual([...keuzeVolgorde(gewoon)].sort(), [...gewoon].sort());
+  const eerste = new Set(Array.from({length: 60}, () => keuzeVolgorde(gewoon)[0]));
+  assert.ok(eerste.size > 1, 'gewone keuzes worden gehusseld');
+});

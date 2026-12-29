@@ -45,7 +45,7 @@
     return V([q(-138, -20), q(138, -20), q(138, 20), q(-138, 20)], { k: '#5b6472' }) + rij(5, j => L(...q(-72 + 32 * j, 0), ...q(-56 + 32 * j, 0), { k: '#fff', d: 3 })) + nr(-112, '06', 60) + nr(112, '24', 240) + (s.t < .5 ? vlieg(-110 + 130 * s.u, false, '#f4b03c') : vlieg(110 - 130 * klem(2 * s.t - 1), true, '#e39bc4')) + pijl(326, 226, 326, 178, { k: INKT, d: 2.5 }) + T(340, 188, 'N', { m: 16 }) + (i ? T(66, 34, i === 1 ? 'koers 60°' : 'koers 240°', { m: 17, k: ROOD }) : ''); } }));
 
   window.HULP_KOERSHOEKMETER = {
-    'beginstand': {
+    'beginstand': { voorkennis: [{ naar: 'geodriehoek.html', tekst: 'Geodriehoek', waarom: 'Daar meet je eerst hoeken tot 180°.' }],
       snap: `<p>Waarom eerst de <b>beginstand</b>? De rode lijn moet bij 0 beginnen. Anders tel je te veel of te weinig. Bij een weegschaal is dat net zo.</p><div data-uh-anim="ko-weegschaal"></div>` },
     'midden': { geen: 'één duidelijke handeling; het beeld doet het voor' },
     'noordpijl': {
@@ -56,7 +56,8 @@
       snap: `<p>Ligt je bestemming <b>links</b>? Dan wil je misschien linksom draaien. Dat mag niet: een koershoek telt altijd vanaf het noorden met de klok mee. Hij kan dus groter zijn dan 180°.</p><div data-uh-anim="ko-lang"></div>`,
       meer: `<p>Piloten gebruiken ook koersen. Een baan op Schiphol heet <b>06-24</b>. Dat zijn geen huisnummers, maar twee koersen zonder de laatste nul.</p><div data-uh-anim="ko-baan"></div><p>De nummers zijn afgerond. Ze gaan uit van het noorden dat een kompas aanwijst.</p>` },
     vervolg: [
-      { naar: 'geodriehoek.html', tekst: 'Geodriehoek', waarom: 'Daar meet en teken je hoeken met een ander instrument.' },
-      { naar: '../aardrijkskunde/kaarten-lezen/index.html', tekst: 'Kaarten lezen', waarom: 'Daar gebruik je windrichtingen op echte kaarten.' }]
+      { naar: '../aardrijkskunde/kaarten-lezen/index.html', tekst: 'Kaarten lezen', waarom: 'Daar oefen je verder met kaarten, met schaal en hoogtelijnen.' },
+      { naar: 'sinusregel-cosinusregel.html', tekst: 'Sinusregel en cosinusregel', waarom: 'Voor havo en vwo: daar bereken je afstanden met koersen.' }
+    ]
   };
 })();

@@ -59,7 +59,7 @@ export const DELEN = zet('hk-touwen', maak({ naam: 'Een last van 120 newton hang
 
 export const STAPPEN = ['arm', 'moment', 'evenwicht', 'werktuigen', 'balk', 'katrollen', 'praktijk'];
 export const HULP = {
-  arm: { snap: `<p>De arm is de <b>kortste</b> afstand van D tot de werklijn. Maar hoe vind je die? Denk dat jij op D staat en dat de werklijn een straat is.</p><div data-uh-anim="hk-straat"></div>` },
+  arm: { voorkennis: [{ naar: 'krachten/krachten-tekenen.html', tekst: 'Krachten tekenen', waarom: 'Daar leer je waar een krachtpijl begint en welke kant hij op wijst.' }], snap: `<p>De arm is de <b>kortste</b> afstand van D tot de werklijn. Maar hoe vind je die? Denk dat jij op D staat en dat de werklijn een straat is.</p><div data-uh-anim="hk-straat"></div>` },
   moment: { snap: `<p>Kracht en arm tellen <b>allebei</b>. Dat merk je aan een deur. Probeer het straks zelf eens.</p><div data-uh-anim="hk-deur"></div><p>Daarom zit een deurklink zo ver mogelijk van het scharnier.</p>` },
   evenwicht: {
     snap: `<p>Vergelijk nooit alleen de krachten. Reken eerst aan elke kant <b>kracht × arm</b> uit. Een voorbeeld met een onbekende arm:</p><ol><li>Links: 300 N op 0,4 m. Dat is 300 × 0,4 = 120 N·m.</li><li>Rechts moet dus ook 120 N·m zijn.</li><li>Rechts werkt 150 N. De arm is 120 : 150 = 0,8 m.</li></ol>

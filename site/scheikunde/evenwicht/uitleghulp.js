@@ -83,7 +83,7 @@ export const HULP = {
 <p>Voeg je dan een edelgas toe, dan schuift de zuiger omhoog. Het volume wordt groter en de concentraties van NO₂ en N₂O₄ dalen. Nu verandert Q wel. Het evenwicht verschuift naar de kant met de meeste gasdeeltjes: links.</p>
 <p>Lees in een opgave dus altijd of het volume of de druk gelijk blijft.</p>`
   },
-  'ev-temperatuur': {
+  'ev-temperatuur': { voorkennis: [{ naar: '../energie/index.html', tekst: 'Energie bij reacties', waarom: 'Daar leer je het verschil tussen exotherm en endotherm.' }],
     snap: `<p>Bij alle andere verstoringen verandert Q en blijft K gelijk. Hier is het andersom: <b>K verandert</b>.</p>
 <p>Een ezelsbruggetje: schrijf de warmte als deelnemer in de vergelijking.</p>
 <p class="uh-som">2 NO₂ ⇌ N₂O₄ + warmte</p>

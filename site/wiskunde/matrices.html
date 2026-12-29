@@ -577,9 +577,10 @@ const HULP={
   'fout-plek':{geen:'fout en goed staan naast elkaar; rij keer kolom staat in de animatie bij Matrix keer vector'},
   'fout-teken':{geen:'fout en goed staan naast elkaar met dezelfde getallen'},
   'fout-inverse':{geen:'fout en goed staan naast elkaar met dezelfde matrix'},
-  vervolg:[
-    {naar:'vectoren.html',tekst:'Vectoren en coördinaten',waarom:'Een kolom van een matrix is een vector.'},
-    {naar:'complexe-getallen.html',tekst:'Complexe getallen',waarom:'Ook daarmee kun je het vlak draaien en vergroten.'}]
+  vervolg: [
+    { naar: 'complexe-getallen.html', tekst: 'Rekenen met complexe getallen', waarom: 'Vermenigvuldigen met een complex getal is ook draaien en rekken.' },
+    { naar: 'groepen-permutaties.html', tekst: 'Groepen en permutaties', waarom: 'Daar onderzoek je wat er gebeurt als je draaien en spiegelen na elkaar doet.' }
+  ]
 };
 /* Matrices en determinanten: rekenen met matrices, determinant, inverse, stelsels met twee en drie onbekenden, Cramer en matrices als afbeelding. */
 const O=[0,0],nz=(a,b)=>{let x;do x=rnd(a,b);while(!x);return x;},hk=x=>x<0?`(${nl(x)})`:nl(x);

@@ -53,8 +53,8 @@ window.HULP_FOTOSYNTHESE = {
   },
   vervolg: [
     { naar: '../ecosysteemlab.html', tekst: 'Ecosystemen', waarom: 'Kijk wie de planten eet en wat er dan met de energie gebeurt.' },
-    { naar: '../ademhaling/ademhalingslab.html', tekst: 'Ademhaling', waarom: 'Volg de zuurstof van de plant tot in jouw bloed.' },
-    { naar: '../fotosynthese-vwo/index.html', tekst: 'Fotosynthese van dichtbij', waarom: 'Voor havo en vwo: wat er in de bladgroenkorrel gebeurt.' }
+    { naar: '../transport-in-planten/index.html', tekst: 'Transport in planten', waarom: 'Voor havo en vwo: daar zie je hoe water bij het blad komt.' },
+    { naar: '../fotosynthese-vwo/index.html', tekst: 'Fotosynthese van dichtbij', waarom: 'Voor havo en vwo: daar zie je wat er in de bladgroenkorrel gebeurt.' }
   ]
 };
 window.koppelFotosyntheseHulp = function (lessen) {

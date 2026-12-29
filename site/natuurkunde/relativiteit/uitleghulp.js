@@ -189,7 +189,7 @@ export const HULP = {
   },
 
   /* ---------- Magnetisme, massa en licht ---------- */
-  'mm-magnetisme-relatief': {
+  'mm-magnetisme-relatief': { voorkennis: [{ naar: '../magnetische-velden/index.html', tekst: 'Magnetische velden', waarom: 'Daar leer je wat een magnetisch veld doet met een stroomdraad en een geladen deeltje.' }],
     snap: `<p>Dit is de beschrijving die je kent uit de elektriciteitsleer.</p>
 <ol><li>Door de draad loopt stroom. Een stroom maakt een magnetisch veld om de draad.</li>
 <li>Het losse elektron <b>beweegt</b> door dat veld.</li>

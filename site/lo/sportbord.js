@@ -30,6 +30,14 @@ export function vrijeLijnen(actors, van, grens = 3) {
     .map(r => ({...r, vrij: r.ruimte >= grens}));
 }
 
+// Waarom is een speler niet vrij aanspeelbaar? naam(id) geeft de naam van een speler. null = geen reden uit het model.
+export function passReden(actors, van, id, naam) {
+  if (id === van) return `${naam(van)} heeft zelf de bal. Kies een medespeler.`;
+  const ruimte = t => passLane({[van]: actors[van], [id]: actors[id], [t]: actors[t]}, van, id);
+  const ingreep = Object.keys(actors).filter(t => t !== 'bal' && t[0] !== van[0]).sort((a, b) => ruimte(a) - ruimte(b))[0];
+  return ingreep ? `${naam(ingreep)} staat in of dicht bij de passlijn van ${naam(van)} naar ${naam(id)}.` : null;
+}
+
 // Basistekeningen voor elk bord. hook(bord, actors, toon, extra, overlay) voegt sportregels toe (buitenspel, rotatie, ...).
 // toon = false: oplossingen (lijnen, ringen) nog verbergen.
 export function maakExtraVoor({grens = 3, hook} = {}) {

@@ -69,7 +69,7 @@ window.HULP_BLOEDSOMLOOP = {
   'ziekteverwekkers': { geen: 'noemt voorbeelden' },
   'linie-1': { geen: 'noemt de delen; je kunt ze in het beeld aanklikken' },
   'linie-2': { geen: 'twee soorten cellen met elk één taak' },
-  'linie-3': {
+  'linie-3': { voorkennis: [{ naar: '../cellen/cellenlab.html', tekst: 'Cellen', waarom: 'Daar zie je het verschil tussen een bacterie en een virus.' }],
     snap: '<p>Twee woorden lijken op elkaar:</p><ul><li><b>Antistoffen</b> maakt je lichaam zelf. Elke soort past op één ziekteverwekker, zoals een sleutel op één slot.</li><li><b>Antibiotica</b> zijn medicijnen. Die krijg je van de dokter. Ze werken alleen tegen bacteriën, niet tegen virussen.</li></ul>'
   },
   'geheugen': {
@@ -110,7 +110,7 @@ window.HULP_BLOEDSOMLOOP = {
   'vier-harten': { geen: 'het beeld zet de harten naast elkaar' },
   vervolg: [
     { naar: '../ademhaling/ademhalingslab.html', tekst: 'Ademhaling', waarom: 'Ontdek hoe de zuurstof in je bloed komt.' },
-    { naar: '../spijsvertering/spijsverteringslab.html', tekst: 'Spijsvertering', waarom: 'Ontdek hoe voedingsstoffen in je bloed komen.' },
-    { naar: '../hart-en-bloeddruk/index.html', tekst: 'Hart en bloeddruk', waarom: 'Voor havo en vwo: hoe het hart druk maakt.' }
+    { naar: '../trainingslab/index.html', tekst: 'Trainen en conditie', waarom: 'Kijk wat er met je hartslag gebeurt als je traint.' },
+    { naar: '../hart-en-bloeddruk/index.html', tekst: 'Hart en bloeddruk', waarom: 'Voor havo en vwo: daar zie je hoe het hart druk maakt.' }
   ]
 };

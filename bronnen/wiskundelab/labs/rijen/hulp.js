@@ -155,7 +155,7 @@ const HULP={
     snap:`<p>Het lijkt vreemd om bij 0 te beginnen. Toch is het handig: het nummer vertelt dan hoeveel <b>stappen</b> je hebt gedaan.</p><div data-uh-anim="ri-lift"></div><p>Begint een rij bij u₁, dan is het nummer één meer dan het aantal stappen.</p>`},
   'rekenkundig':{
     snap:`<p>Bij een rekenkundige rij maakt het niet uit hoe groot de term al is. Er komt altijd <b>even veel</b> bij.</p><div data-uh-anim="ri-stoelen"></div><p>Gaat er steeds evenveel af, dan is de rij ook rekenkundig. Het verschil v is dan negatief.</p>`},
-  'meetkundig':{
+  'meetkundig':{ voorkennis: [{ naar: 'groeilab.html', tekst: 'Groei', waarom: 'Een meetkundige rij is exponentiële groei in losse stappen.' }],
     snap:`<p>Bij een meetkundige rij hangt de groei af van wat er al is. Hoe <b>groter</b> de term, hoe groter de volgende stap.</p><div data-uh-anim="ri-vouw"></div><p>Is r kleiner dan 1, zoals 0,5, dan worden de termen juist kleiner. Is r negatief, dan wisselt het teken steeds.</p>`},
   'recursie':{
     snap:`<p>Recursie betekent: je bouwt steeds voort op de <b>vorige</b> uitkomst.</p><div data-uh-anim="ri-estafette"></div><p>In de formule is uₙ wat je nu hebt en uₙ₊₁ wat je krijgt. Op een rekenmachine werkt dit snel: tik de regel in met de vorige uitkomst en herhaal.</p>`},
@@ -189,7 +189,8 @@ const HULP={
   'fout-percentage':{
     snap:`<p>Een percentage is een deel van wat er <b>nu</b> is, niet van wat er aan het begin was.</p><div data-uh-anim="ri-sneeuwbal"></div><p>Reken daarom met een factor. Keer 1,1 en nog eens keer 1,1 is keer 1,21 en niet keer 1,2.</p>`},
   'fout-reeks':{geen:'fout en goed staan naast elkaar; waarom de termen kleiner moeten worden, zie je in de animatie bij Oneindig veel termen'},
-  vervolg:[
-    {naar:'groeilab.html',tekst:'Groei',waarom:'Een meetkundige rij is exponentiële groei in losse stappen.'},
-    {naar:'integreren.html',tekst:'Integreren',waarom:'Een integraal is een som van heel veel smalle stroken.'}]
+  vervolg: [
+    { naar: 'rente-en-beleggen.html', tekst: 'Rente en beleggen', waarom: 'Daar gebruik je rijen en sommen bij sparen en lenen.' },
+    { naar: 'limieten.html', tekst: 'Limieten en reeksen', waarom: 'Voor vwo: daar kijk je waar een oneindige rij of som naartoe gaat.' }
+  ]
 };

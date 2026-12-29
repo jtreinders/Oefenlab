@@ -287,8 +287,7 @@ export const HULP = {
   },
 
   vervolg: [
-    { naar: '../afweer/index.html', tekst: 'Afweer', waarom: 'Daar zie je de hele afweer: van fagocyt tot geheugencel, en wat er misgaat bij allergie en auto-immuunziekten.' },
     { naar: '../haarvaten/index.html', tekst: 'Haarvaten, lymfe en stolling', waarom: 'Daar zie je wat stollen is. Dat is iets anders dan het klonteren uit dit lab.' },
-    { naar: '../dna-naar-eiwit/index.html', tekst: 'Van DNA naar eiwit', waarom: 'Daar volg je de weg van een allel naar een enzym.' }
+    { naar: '../dna-veranderen/index.html', tekst: 'DNA veranderen en veredelen', waarom: 'Daar zie je hoe onderzoekers een gen in een cel aanpassen.' }
   ]
 };

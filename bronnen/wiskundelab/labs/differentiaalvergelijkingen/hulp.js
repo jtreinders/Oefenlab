@@ -160,7 +160,7 @@ const HULP={
     snap:`<p>Reken je model altijd even na met een <b>gewoon getal</b>. Gebeurt er wat je in het echt ook verwacht?</p><div data-uh-anim="dv-teken"></div><p>Test ook een getal aan de andere kant. Iets kouds in een warme kamer moet juist opwarmen.</p>`},
   'fout-euler':{
     snap:`<p>De eerste helling geldt alleen in het begin. Daarna moet je <b>bijsturen</b>.</p><div data-uh-anim="dv-bocht"></div><p>Schrijf bij elke stap eerst het nieuwe punt op. Vul dát punt in de vergelijking in, en niet het oude.</p>`},
-  vervolg:[
-    {naar:'integreren.html',tekst:'Integreren',waarom:'Hoe beter je primitieven kent, hoe makkelijker je vergelijkingen oplost.'},
-    {naar:'limieten.html',tekst:'Limieten en reeksen',waarom:'Daar zie je waarom kleinere stappen naar het echte antwoord gaan.'}]
+  vervolg: [
+    { naar: '../natuurkunde/natuurwetten-modellen/index.html', tekst: 'Natuurwetten en modellen', waarom: 'Daar reken je met modellen in kleine stapjes, in Coach of Excel.' }
+  ]
 };

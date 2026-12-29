@@ -53,7 +53,7 @@ export const HULP = {
   },
   'vb-explosie-echt': { geen: 'voorbeelden bij de vorige stap' },
   'vb-blussen': { geen: 'past de branddriehoek toe; meer uitleg zou oefenvragen over blussen verklappen' },
-  'vb-volledig': {
+  'vb-volledig': { voorkennis: [{ naar: '../reactielab.html', tekst: 'Reactievergelijkingen', waarom: 'Daar oefen je het kloppend maken van een reactie.' }],
     snap: `<p>Kijk wat er met één <b>C-atoom</b> gebeurt. Het kan twee O-atomen binden. Hoeveel het er krijgt, hangt af van de hoeveelheid zuurstof. Zo ontstaan drie verschillende stoffen.</p><div data-uh-anim="vb-co"></div>`
   },
   'vb-koolstofmonoxide': {
