@@ -8823,6 +8823,27 @@
     "bewijsbestanden": []
   },
   {
+    "id": "leerlijnen-natuurkunde-vmbo",
+    "publicatiedatum": null,
+    "titel": "Leerlijnen natuurkunde voor vmbo",
+    "omschrijving": "Zie per onderwerp met welk lab je begint en wat daarna komt. Kies basis, kader of gl/tl, zie wat bij het examen hoort en vink af wat je hebt gedaan. Docenten kunnen per leerlijn een link delen.",
+    "vak": "natuurkunde",
+    "lab": "natuurkunde/leerlijnen/index.html",
+    "onderdeel": null,
+    "url": null,
+    "type": "nieuw",
+    "prs": [
+      2858
+    ],
+    "status": "concept",
+    "publicatiebewijs": null,
+    "bewijsbestanden": [
+      "natuurkunde/leerlijnen/index.html",
+      "natuurkunde/leerlijnen/leerlijnen.js",
+      "natuurkunde/leerlijnen/leerlijnen.css"
+    ]
+  },
+  {
     "id": "tekstenbank-leerlingstart-1f",
     "publicatiedatum": "2026-12-21",
     "titel": "Begin met korte teksten op 1F",

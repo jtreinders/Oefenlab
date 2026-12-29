@@ -122,6 +122,12 @@ for _regel in _ov.stdout.splitlines():
 if _ov.returncode not in (0, 1):
     fout('over-dit-onderdeel', 'tools/over_onderdeel.py faalde: ' + (_ov.stderr.strip()[-200:] or 'onbekende fout'))
 
+# Leerlijnen: elke stap bestaat, heeft een vmbo-label en de pagina is gebouwd uit onderdelen.js.
+_ll = subprocess.run([sys.executable, os.path.join(os.path.dirname(ROOT), 'bronnen', 'leerlijnen', 'bouw.py'), '--check'],
+                     capture_output=True, text=True)
+if _ll.returncode:
+    fout('leerlijnen', _ll.stderr.strip()[-300:] or 'bouw.py --check faalde')
+
 alle_html = []
 for d, _, files in os.walk(ROOT):
     for f in files:
