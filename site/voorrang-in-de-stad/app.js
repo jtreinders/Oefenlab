@@ -1,5 +1,5 @@
 import { Terrein } from './terrein.js?stoeprand=1';
-import { KAARTEN, UITGELICHT, PILOTS, haalPilots } from './kaartcatalogus.js';
+import { KAARTEN, UITGELICHT, PILOTS, haalPilots } from './kaartcatalogus.js?laadstatus=1';
 import { liveLeerlingTekst } from './live-tekst.js';
 import { Vlucht } from './vlucht.js';
 import { Beeld, THREE } from './beeld.js';
@@ -134,9 +134,36 @@ function zeilLos() { const p = w.speler, q = p.o?.q, u = w.wind.uit; if (q) { p.
 $('zelfzeilen').onclick = () => { S.blad = 'zeil'; scherm(); $('zeillessen').scrollTop = 0; }; $('zeillijst').onclick = e => { const b = e.target.closest('[data-zeil]'); if (b) toonZeil(b.dataset.zeil); }; $('schootauto').onclick = () => { S.schootauto = !S.schootauto; zeillijst(); }; $('zeiluit').onclick = () => { S.blad = ''; kies(); scherm(); $('zelfzeilen').focus({ preventScroll: true }); };
 
 /* ---------- bediening ---------- */
-function tekenKaartkeuze() { const sel=$('kaartstad'); sel.replaceChildren(); const groep=label=>{const g=document.createElement('optgroup');g.label=label;sel.append(g);return g;}; const opt=(g,k,disabled=false)=>{const o=new Option((STEDEN[k]?.naam || KAARTEN[k])+(disabled?' (gepland)':''),k);o.disabled=disabled;g.append(o);}; const a=groep('Uitgelicht');UITGELICHT.forEach(k=>opt(a,k)); if(INGANG==='verkeer') { const b=groep('Overige gebieden'); PILOTS.forEach(k=>opt(b,k,!STEDEN[k])); if(STEDEN.proef)opt(b,'proef'); } sel.value=S.stad; }
+const kaartStatus=new Map(PILOTS.map(k=>[k,'laden']));
+const kaartOpties=new Map();
+const kaartStatusTekst={laden:'wordt geladen',gepland:'nog niet beschikbaar',tijdelijk:'ophalen mislukt',ongeldig:'niet beschikbaar'};
+function tekenKaartkeuze() { const sel=$('kaartstad'); sel.replaceChildren(); const groep=label=>{const g=document.createElement('optgroup');g.label=label;sel.append(g);return g;}; const opt=(g,k,disabled=false)=>{const o=new Option((STEDEN[k]?.naam || KAARTEN[k])+(disabled?' ('+kaartStatusTekst[kaartStatus.get(k)]+')':''),k);o.disabled=disabled;g.append(o);kaartOpties.set(k,o);}; const a=groep('Uitgelicht');UITGELICHT.forEach(k=>opt(a,k)); if(INGANG==='verkeer') { const b=groep('Overige gebieden'); PILOTS.forEach(k=>opt(b,k,!STEDEN[k])); if(STEDEN.proef)opt(b,'proef'); } sel.value=S.stad; }
+function toonKaartStatus() {
+  const stat=$('kaartstatus'), opnieuw=$('kaartopnieuw');
+  const laden=PILOTS.filter(k=>kaartStatus.get(k)==='laden').length;
+  const tijdelijk=PILOTS.some(k=>kaartStatus.get(k)==='tijdelijk');
+  if(stat) stat.textContent=laden?'Kaartproeven worden opgehaald…':tijdelijk?'Niet alle kaartproeven konden worden opgehaald.':'';
+  if(stat) stat.hidden=!laden&&!tijdelijk;
+  if(opnieuw) opnieuw.hidden=!!laden||!tijdelijk;
+}
+function meldKaart(k,status,waarde) {
+  kaartStatus.set(k,status);
+  if(waarde) STEDEN[k]=waarde;
+  const o=kaartOpties.get(k);
+  if(o) {o.textContent=waarde?waarde.naam:KAARTEN[k]+' ('+kaartStatusTekst[status]+')';o.disabled=!waarde;}
+  toonKaartStatus();
+}
+async function probeerKaartproeven(slugs=PILOTS) {
+  for(const k of slugs) meldKaart(k,'laden',null);
+  const gevonden=await haalPilots(fetch,meldKaart,{slugs});
+  // Ook bij een oude module in de cache blijven geldige, opgehaalde kaarten bruikbaar.
+  for(const k of slugs) if(kaartStatus.get(k)==='laden') meldKaart(k,gevonden[k]?'beschikbaar':'tijdelijk',gevonden[k]||null);
+}
 tekenKaartkeuze(); $('kaartstad').onchange = e=>{const k=e.target.value;if(STEDEN[k]&&k!==S.stad)naarStad(k);};
-if(INGANG==='verkeer') haalPilots().then(p=>{Object.assign(STEDEN,p);tekenKaartkeuze();});
+if(INGANG==='verkeer') {
+  if($('kaartopnieuw')) $('kaartopnieuw').onclick=()=>probeerKaartproeven(PILOTS.filter(k=>kaartStatus.get(k)==='tijdelijk'));
+  probeerKaartproeven();
+}
 $('rondes').onclick = e => { const b = e.target.closest('[data-r]'); if (!b) return; S.ronde = +b.dataset.r; kies(); const x = $('rondes').scrollLeft; scherm(); $('rondes').scrollLeft = x; };
 document.querySelectorAll('[data-soort]').forEach(b => b.onclick = () => naarSoort(b.dataset.soort));
 $('start').onclick = () => start(); $('los').onclick = () => STEDEN[S.stad].pilot ? startVlucht() : plan(true); document.querySelectorAll('[data-stuur]').forEach(b => b.onclick = () => { S.stuur = !!+b.dataset.stuur; scherm(); }); $('streek').onchange = () => { S.streek = +$('streek').value; vrij(); scherm(); }; $('bft').onchange = () => { S.bft = +$('bft').value; vrij(); scherm(); }; $('dag').onchange = () => { S.dag = +$('dag').value; vrij(); scherm(); }; $('uur').oninput = tijdTekst; $('uur').onchange = () => { S.uur = +$('uur').value; vrij(); scherm(); }; document.querySelectorAll('[data-druk]').forEach(b => b.onclick = () => { S.druk = +b.dataset.druk; vrij(); scherm(); }); $('hulp').onclick = () => { S.hulp = !S.hulp; scherm(); }; $('anders').onclick = () => { kies(); }; $('meekijken').onclick = () => { if (!boot() && INGANG === 'verkeer') startVlucht(); else { S.fase = 'kijk'; scherm(); } }; $('naarmenu').onclick = menu; $('menuknop').onclick = () => S.los && S.fase === 'rit' && w.uitslagen.length ? eind() : menu();

@@ -16,8 +16,25 @@ export function leesMarker(slug, m) {
   const soorten=['fiets','ebike','fatbike',...(auto?['auto']:[])];
   return {soorten,naam:PILOT_NAMEN[slug] || KAARTEN[slug]+' (kaartproef)',map:slug+'/'+m.pad,rondes:[[KAARTEN[slug],cx,cy,r,0]],eerst:[],plan:[cx,cy,a.breed*500,a.hoog*500],pilot:true,bron:'Kaartproef: geen verkeersles. Wegmarkeringen, verkeerslichten en lokale verkeersregels zijn nog niet volledig gecontroleerd.'};
 }
-export async function haalPilots(haal=fetch) {
-  // Alle aanvragen beperkt in tijd; de bestaande steden worden direct en onafhankelijk geladen.
-  const pairs=await Promise.all(PILOTS.map(async slug=>{const ctrl=new AbortController(),t=setTimeout(()=>ctrl.abort(),5000);try {const r=await haal(slug+'/kaart-manifest.json',{cache:'no-store',signal:ctrl.signal}); if(!r.ok||/html/i.test(r.headers.get('content-type')||''))return [slug,null]; return [slug,leesMarker(slug,await r.json())];} catch{return [slug,null];}finally{clearTimeout(t);}}));
+// De drie steden blijven onmiddellijk beschikbaar. Elke pilot wordt apart bijgewerkt.
+export async function haalPilots(haal=fetch, meld=()=>{}, opties={}) {
+  const { slugs=PILOTS, timeout=15000 }=opties;
+  const pairs=await Promise.all(slugs.filter(slug=>PILOTS.includes(slug)).map(async slug=>{
+    const ctrl=new AbortController(),t=setTimeout(()=>ctrl.abort(),timeout);
+    let status='tijdelijk', waarde=null;
+    try {
+      const r=await haal(slug+'/kaart-manifest.json',{cache:'no-store',signal:ctrl.signal});
+      if(r.status===404||r.status===410) status='gepland';
+      else if(r.ok) {
+        if(/^(?:application\/(?:[\w.+-]*\+)?json)(?:\s*;|\s*$)/i.test(r.headers.get('content-type')||'')) {
+          try { waarde=leesMarker(slug,await r.json()); } catch(e) { if(ctrl.signal.aborted) throw e; }
+        }
+        status=waarde?'beschikbaar':'ongeldig';
+      }
+    } catch { status='tijdelijk'; }
+    finally {clearTimeout(t);}
+    meld(slug,status,waarde);
+    return [slug,waarde];
+  }));
   return Object.fromEntries(pairs.filter(([,v])=>v));
 }
