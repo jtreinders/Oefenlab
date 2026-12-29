@@ -1,9 +1,10 @@
-import { DC, nSync } from '../elektromotorlab/model.js';
+import { DC, dsKoppel, nSync } from '../elektromotorlab/model.js';
 
 const TAU = 2 * Math.PI;
 const diode = 0.7;
 const sourceR = 1;
 const windingK = DC.K;
+export const OUTPUT_FILTER = {resistance:1200, capacitance:1e-6};
 const inertia = 0.00006;
 const friction = 0.000015;
 const series = (length, sample) => Array.from({length}, (_, index) => sample(index));
@@ -28,26 +29,35 @@ function bridgeCurrent(input, dc) {
   return Math.max(0, (Math.abs(input) - 2 * diode - dc) / sourceR);
 }
 
-export function rectifier({voltage, frequency, resistance, capacitance}) {
+export function rectifier({voltage, frequency, resistance, capacitance, topology = 'bridge'}) {
   const count = 720;
   const dt = 1 / (frequency * count);
   const c = capacitance * 1e-6;
+  const three = topology === 'three';
+  const center = topology === 'center';
   let output = 0;
   function sample(k) {
     const t = k * dt;
-    const input = voltage * Math.sin(TAU * frequency * t);
-    if (!c) output = Math.max(0, Math.abs(input) - 2 * diode) * resistance / (sourceR + resistance);
-    const charging = bridgeCurrent(input, output);
+    const theta = TAU * frequency * t;
+    const input = voltage * Math.sin(theta);
+    const lines = [input, voltage * Math.sin(theta - TAU / 3), voltage * Math.sin(theta + TAU / 3)];
+    const high = three ? lines.indexOf(Math.max(...lines)) : input >= 0 ? 0 : 1;
+    const low = three ? lines.indexOf(Math.min(...lines)) : 1 - high;
+    const source = Math.max(0, (three ? lines[high] - lines[low] : Math.abs(input)) - (center ? diode : 2 * diode));
+    if (!c) output = source * resistance / (sourceR + resistance);
+    const charging = Math.max(0, (source - output) / sourceR);
     const load = output / resistance;
     const capacitor = c ? charging - load : 0;
-    const phase = charging > 1e-8 ? input > 0 ? 'positive' : 'negative' : c ? 'discharge' : 'blocked';
-    const frame = {t, input, output, charging, load, capacitor, phase};
+    const phase = charging > 1e-8 ? three ? 'pair' + high + low : input > 0 ? 'positive' : 'negative'
+      : c ? 'discharge' : 'blocked';
+    const frame = {t, input, output, charging, load, capacitor, phase, lines, high, low};
     if (c) output = Math.max(0, output + dt * capacitor / c);
     return frame;
   }
   for (let k = -12 * count; k < 0; k++) sample(k);
   const frames = series(count * 2, sample);
-  return result(frames, [mean(frames, 'output'), span(frames, 'output'), Math.max(...frames.map(f => f.charging)), 2 * frequency]);
+  return result(frames, [mean(frames, 'output'), span(frames, 'output'), Math.max(...frames.map(f => f.charging)),
+    (three ? 6 : 2) * frequency]);
 }
 
 export function transistor({voltage, drive, resistance, device}) {
@@ -139,9 +149,13 @@ export function hBridge({voltage, command, initial, load}) {
     Math.max(...frames.map(f => Math.abs(f.current))), commandAt * 1000], {Schakelovergang: [0.048, 0.065]});
 }
 
-export function converter({voltage, frequency, duty, inductance, capacitance, resistance, topology}) {
+export function converter({voltage, frequency, duty, inductance, capacitance, resistance, topology, losses = 'ideal'}) {
   const d = duty / 100;
+  const buck = topology === 'buck';
   const boost = topology === 'boost';
+  const negative = topology === 'inverting';
+  const combine = !buck && !boost;
+  const polarity = negative ? -1 : 1;
   const l = inductance * 1e-3;
   const c = capacitance * 1e-6;
   const count = 480;
@@ -150,26 +164,67 @@ export function converter({voltage, frequency, duty, inductance, capacitance, re
   const settle = Math.max(0.06, 16 * resistance * c, 32 * l / resistance);
   const warmup = Math.ceil(settle * frequency);
   const edge = Math.round(d * count);
+  const pathR = losses === 'ideal' ? 0 : 0.18;
+  const diodeDrop = losses === 'ideal' || topology === 'noninverting' ? 0 : 0.45;
   let current = 0;
   let output = boost ? voltage : 0;
   for (let cycle = -warmup; cycle < 2; cycle++) {
     for (let k = 0; k < count; k++) {
       const on = k < edge;
-      const diodeOn = !on && current > 1e-10;
-      const winding = on ? voltage - (boost ? 0 : output) : diodeOn ? (boost ? voltage : 0) - output : 0;
-      const capacitor = (boost && !diodeOn ? 0 : current) - output / resistance;
-      const phase = on ? 'store' : diodeOn ? 'transfer' : 'idle';
-      if (cycle >= 0) frames.push({t: (cycle * count + k) * dt, current, output,
-        winding, capacitor, phase, energy: 500 * l * current ** 2, electric: 500 * c * output ** 2});
-      current = Math.max(0, current + dt * winding / l);
-      output = Math.max(0, output + dt * capacitor / c);
+      const transfer = !on && current > 1e-10;
+      const supplies = on || (boost && transfer);
+      const feedsLoad = buck ? on || transfer : transfer;
+      const pathDrop = transfer ? diodeDrop : 0;
+      const phase = on ? 'store' : transfer ? 'transfer' : 'idle';
+      const sourceVoltage = supplies ? voltage : 0;
+      const coupled = feedsLoad ? 1 : 0;
+      // Implicit midpoint for the coupled L/C step. The same midpoint
+      // current and voltage are used in both energy equations.
+      function midpoint(duration) {
+        const a = duration / (2 * l);
+        const b = duration / (2 * c);
+        const denominator = 1 + b / resistance;
+        const middleI = (current + a * (sourceVoltage - pathDrop - coupled * output / denominator)) /
+          (1 + a * pathR + a * b * coupled / denominator);
+        return [middleI, (output + b * coupled * middleI) / denominator];
+      }
+      let duration = dt;
+      let [middleI, middleV] = phase === 'idle' ? [0, output / (1 + dt / (2 * c * resistance))] : midpoint(dt);
+      if (transfer && 2 * middleI < current) {
+        let low = 0;
+        let high = dt;
+        for (let split = 0; split < 18; split++) {
+          const tentative = (low + high) / 2;
+          if (2 * midpoint(tentative)[0] > current) low = tentative;
+          else high = tentative;
+        }
+        duration = (low + high) / 2;
+        [middleI,middleV] = midpoint(duration);
+      }
+      const next = 2 * middleV - output;
+      const endVoltage = next * Math.exp(-(dt - duration) / (resistance * c));
+      const activeFraction = duration / dt;
+      if (cycle >= 0) frames.push({t: (cycle * count + k) * dt, current, output: polarity * output,
+        winding: phase === 'idle' ? 0 : sourceVoltage - coupled * output - current * pathR - pathDrop,
+        capacitor: coupled * current - output / resistance, phase,
+        energy: 500 * l * current ** 2, electric: 500 * c * output ** 2,
+        inputPower: supplies ? voltage * middleI * activeFraction : 0,
+        outputPower: middleV ** 2 / resistance * activeFraction + c * (next ** 2 - endVoltage ** 2) / (2 * dt),
+        loss: middleI * (pathR * middleI + pathDrop) * activeFraction});
+      current = duration < dt ? 0 : Math.max(0, 2 * middleI - current);
+      output = endVoltage;
     }
   }
+  const inputPower = mean(frames, 'inputPower');
+  const outputPower = mean(frames, 'outputPower');
+  const loss = mean(frames, 'loss');
   return result(frames, [mean(frames, 'output'), span(frames, 'output') * 1000, span(frames, 'current'),
-    boost ? voltage / (1 - d) : voltage * d, 100 * frames.filter(f => f.phase === 'idle').length / frames.length]);
+    polarity * voltage * (buck ? d : combine ? d / (1 - d) : 1 / (1 - d)),
+    100 * frames.filter(f => f.phase === 'idle').length / frames.length,
+    inputPower, outputPower, loss, outputPower ? 100 * outputPower / (outputPower + loss) : 0]);
 }
 
-export function inverter({voltage, frequency, carrier, modulation, capacitance, resistance, sequence, poles}) {
+export function inverter({voltage, frequency, carrier, modulation, capacitance, resistance, sequence, poles, waveform = 'pwm', machine = 'rl', shaftLoad = 5}) {
   const cap = capacitance * 1e-6;
   const omega = TAU * frequency;
   const count = 80;
@@ -183,6 +238,14 @@ export function inverter({voltage, frequency, carrier, modulation, capacitance, 
   const settle = 0.4;
   let currents = [0, 0, 0];
   let bus = 0;
+  let rotorSpeed = 0;
+  let rotorAngle = 0;
+  let field = 0;
+  let filtered = 0;
+  const sync = omega / poles;
+  const motor = machine === 'motor';
+  const {resistance:filterResistance, capacitance:filterCapacitance} = OUTPUT_FILTER;
+  const filterAlpha = -Math.expm1(-dt / (filterResistance * filterCapacitance));
   for (let k = -Math.ceil(settle / dt); k < Math.ceil(recorded / dt); k++) {
     const t = k * dt;
     const input = voltage * Math.sin(TAU * 50 * t);
@@ -190,17 +253,39 @@ export function inverter({voltage, frequency, carrier, modulation, capacitance, 
     const saw = ((k % count) + count) % count / count;
     const triangle = 4 * Math.abs(saw - 0.5) - 1;
     const references = phases.map(offset => m * Math.sin(omega * t + offset));
-    const upper = references.map(value => value >= triangle ? 1 : 0);
+    const upper = references.map(value => value >= (waveform === 'block' ? 0 : triangle) ? 1 : 0);
     const neutral = (upper[0] + upper[1] + upper[2]) / 3;
     const line = (upper[0] - upper[1]) * bus;
-    const busCurrent = upper.reduce((sum, bit, index) => sum + bit * currents[index], 0);
+    const slip = 1 - rotorSpeed / sync;
+    const active = neutral > 0 && neutral < 1 && bus > 3;
+    const torque = motor && active ? 0.04 * dsKoppel(slip, 3, field) : 0;
+    const airGap = torque * sync;
+    const shaftPower = torque * rotorSpeed;
+    // The simplified torque branch draws real power during active vectors.
+    // Its balanced current vector accounts for this power at the DC bus.
+    const voltageVector = upper.map(bit => (bit - neutral) * bus);
+    const vectorSquared = voltageVector.reduce((sum, v) => sum + v ** 2, 0);
+    const motorCurrent = vectorSquared > 4 ? voltageVector.map(v => airGap * v / vectorSquared) : [0, 0, 0];
+    const actual = currents.map((i, index) => i + motorCurrent[index]);
+    const busCurrent = upper.reduce((sum, bit, index) => sum + bit * actual[index], 0);
+    const filterCurrent = (line - filtered) / filterResistance;
     if (k >= 0 && k % 2 === 0) {
       frames.push({t, input, rectified, bus, line, busCurrent, triangle, ref: references[0],
-        a: currents[0], b: currents[1], c: currents[2], voltagePhase: (upper[0] - neutral) * bus,
-        upper, angle: order * omega * t, front: rectified <= 1e-8 ? 'discharge' : input > 0 ? 'positive' : 'negative',
+        a: actual[0], b: actual[1], c: actual[2], filtered, filterCurrent, voltagePhase: (upper[0] - neutral) * bus,
+        upper, angle: order * omega * t / poles, rotorAngle: order * rotorAngle,
+        speed: order * rotorSpeed * 60 / TAU, synchronous: order * nSync(frequency, poles),
+        slip: motor ? slip * 100 : 0, torque: order * torque * 1000,
+        shaftPower, rotorLoss: airGap - shaftPower, airGap, front: rectified <= 1e-8 ? 'discharge' : input > 0 ? 'positive' : 'negative',
         phase: upper.join('')});
     }
+    filtered += filterAlpha * (line - filtered);
     bus = Math.max(0, bus + dt * (rectified - busCurrent) / cap);
+    if (motor) {
+      const targetField = Math.min(1.2, bus * (waveform === 'block' ? 4 / Math.PI : m) / 18 * 40 / frequency);
+      field += -Math.expm1(-dt / 0.08) * (targetField - field);
+      rotorSpeed = Math.max(0, rotorSpeed + dt * (torque - shaftLoad * 0.001 - 0.000025 * rotorSpeed) / 0.00004);
+      rotorAngle += rotorSpeed * dt;
+    }
     currents = currents.map((i, index) => i + dt * ((upper[index] - neutral) * bus - resistance * i) / inductance);
   }
   const last = frames.at(-1).t;
@@ -209,7 +294,8 @@ export function inverter({voltage, frequency, carrier, modulation, capacitance, 
   const sin = cycles => cycles.reduce((sum, f) => sum + f.line * Math.sin(omega * f.t), 0);
   const cos = cycles => cycles.reduce((sum, f) => sum + f.line * Math.cos(omega * f.t), 0);
   const fundamental = Math.SQRT2 * Math.hypot(sin(cycle), cos(cycle)) / cycle.length;
-  return result(frames, [mean(recentBus, 'bus'), span(recentBus, 'bus'), fundamental, order * nSync(frequency, poles)],
+  return result(frames, [mean(recentBus, 'bus'), span(recentBus, 'bus'), fundamental, order * nSync(frequency, poles),
+    mean(cycle, 'speed'), mean(cycle, 'slip'), mean(cycle, 'torque'), mean(cycle, 'rotorLoss')],
     {Netperiode: [last - 0.02, last], 'Motorperiode': [last - 1 / frequency, last],
       'Drie PWM-perioden': [last - 3 / carrier, last]});
 }

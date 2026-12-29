@@ -86,6 +86,26 @@ export const HULP = {
   },
   'oph-rollen': { geen: 'Een afleesopdracht bij de tweede grafiek.' },
   'oph-drempels': { geen: 'Wat de rolhoek doet, is een oefenvraag.' },
+  'gewicht-rust': { geen: 'De stap benoemt wat je in het beeld ziet.' },
+  'gewicht-remmen': {
+    snap: `<p>Waarom gaat de last naar voren? Je kent het gevoel uit een <strong>bus</strong> die remt. De vloer remt je voeten af, maar je bovenlijf wil door.</p>
+      <div data-uh-anim="auto-bus"></div>
+      <p>Hoe hoger je zwaartepunt, hoe sterker je voorover valt. Daarom zak je door je knieën.</p>`
+  },
+  'gewicht-grip': {
+    snap: `<p>Hoe kan harder trappen niets opleveren? Duw eens tegen een <strong>doos</strong> die op ijs staat, terwijl je zelf ook op ijs staat. Als je schoenen glijden, kun je de doos nauwelijks vooruit duwen.</p>
+      <div data-uh-anim="auto-grens"></div>`,
+    voorkennis: [{ stap: 'abs-regelaar', tekst: 'De ABS-regelaar grijpt in', waarom: 'ABS houdt de band dicht bij de grens van de grip.' }]
+  },
+  'gewicht-afstand': {
+    snap: `<p>Waarom telt de snelheid bij de remweg zo zwaar? Leg de remweg uit in <strong>tegels</strong>. Bij dubbele snelheid moet de rem vier keer zoveel bewegingsenergie omzetten.</p>
+      <div data-uh-anim="auto-tegels"></div>`
+  },
+  'gewicht-bocht': {
+    snap: `<p>Wanneer kantelt iets? Vergelijk een hoge smalle doos met een lage brede doos. Trek allebei even hard opzij.</p>
+      <div data-uh-anim="auto-dozen"></div>
+      <p>In het lab bepaal je de hoogte van het zwaartepunt. De breedte van de auto blijft gelijk.</p>`
+  },
   vervolg: [
     { naar: '../fietstechnieklab/index.html', tekst: 'Fiets', waarom: 'Hoe je met je benen en tandwielen een wiel aandrijft.' },
     { naar: '../elektrische-voertuigenlab/index.html', tekst: 'Elektrische auto', waarom: 'Een elektrische auto remt voor een deel met zijn motor.' }

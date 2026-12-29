@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="nl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Eerste stroomkringen – zaklamp en fietslamp | Oefenlab</title>
+  <link rel="canonical" href="https://jtreinders.nl/techniek/instap-elektriciteit/index.html">
+<meta name="description" content="Kijk in een zaklamp en een fietslamp. Ontdek de gesloten stroomkring, meet spanning en stroom en zoek de storing.">
+<link rel="stylesheet" href="../../gedeeld/oefenlab.css">
+<link rel="stylesheet" href="../../gedeeld/lab.css">
+<link rel="stylesheet" href="../../gedeeld/stappenlab.css">
+<link rel="stylesheet" href="../onderbouw/route.css">
+<link rel="icon" href="data:,">
+<script src="../../gedeeld/vraag-in-beeld.js"></script>
+<script src="../../gedeeld/onderwijsvisie.js" defer></script>
+</head>
+<body data-vak="techniek">
+<div class="wrap">
+  <header class="top">
+    <div style="min-width:0"><h1 class="logo">Eerste stroomkringen <small>zaklamp en fietslamp</small></h1><oefenlab-visie></oefenlab-visie></div>
+    <span class="score" id="score" aria-live="polite"></span>
+    <nav class="tabs" role="tablist" aria-label="Werkvorm">
+      <button type="button" role="tab" data-tab="vrij" aria-selected="true">Vrij proberen</button>
+      <button type="button" role="tab" data-tab="uitleg" aria-selected="false" tabindex="-1">Uitleg</button>
+      <button type="button" role="tab" data-tab="oefen" aria-selected="false" tabindex="-1">Oefenen</button>
+    </nav>
+  </header>
+
+  <div class="layout">
+    <main class="left" id="left"></main>
+    <aside class="viewer-card" aria-label="Beeld">
+      <div class="stage" id="stage"><svg id="beeld" viewBox="0 0 480 330" role="img" aria-label="Zaklamp"></svg></div>
+      <div class="vbar" id="vbar"></div>
+      <div class="legend plegend" id="legenda"></div>
+      <div class="caption" id="caption" aria-live="polite"></div>
+    </aside>
+  </div>
+
+  <details class="card docent uitklap">
+    <summary>Voor de docent: inhoud, model en bronnen</summary>
+    <p><b>Leerstof.</b> Onderdelen van een zaklamp, gesloten en open stroomkring, geleiders en isolatoren, batterijen in serie, twee lampjes parallel (fiets), eenvoudig meten en storing zoeken. Klas 1 en 2. Rekenen met weerstand zit er bewust niet in.</p>
+    <p><b>Aansluiting.</b> Daarna kunnen leerlingen verder met <a href="../../natuurkunde/schakelingenlab/schakelingenlab.html">Schakelingen bouwen</a>, <a href="../../natuurkunde/schakelingenlab/practicum.html">Practicum elektriciteit</a>, <a href="../../natuurkunde/elektriciteit-in-huis/index.html">Elektriciteit in huis</a> en in de bovenbouw <a href="../../natuurkunde/schakelingen-berekenen/index.html">Schakelingen berekenen</a>.</p>
+    <p><b>Model.</b> Zaklamp: cellen van 1,5 V en een lampje van 3 V en 0,3 A, alles in serie. Lege batterijen geven 0,2 V per stuk. Fiets: 6 V, koplamp 0,4 A (2,4 W) en achterlicht 0,1 A (0,6 W), parallel. Tekening, schema en meetwaarden komen uit dezelfde berekening.</p>
+    <p><b>Vereenvoudigd.</b> Het lampje heeft een vaste weerstand; een echte gloeidraad heeft koud een veel kleinere weerstand. Batterijen hebben geen inwendige weerstand. Een lege batterij kan zonder belasting nog bijna 1,5 V aanwijzen; meet hem daarom terwijl het lampje is aangesloten. De bolletjes laten de afgesproken stroomrichting zien, van plus naar min, en gaan veel sneller dan elektronen in het echt. Veel zaklampen en fietslampen hebben nu een led. Die werkt maar in één richting.</p>
+    <p><b>Practicum.</b> Geef elk tweetal twee AA-batterijen in een houder, een lampje van 2,5 of 3,5 V in een fitting, drie snoertjes met klemmen en een bakje voorwerpen. Laat ze eerst voorspellen, dan testen. Maak daarna per tweetal één storing: een strookje plakband op een contact, een kapot lampje of een omgekeerde batterij. Een ander tweetal zoekt hem met een multimeter.</p>
+    <p><b>Veilig.</b> Alleen batterijen, nooit het stopcontact. Sluit een batterij niet kort met een draad: hij wordt heet. Gebruik geen losse lithiumcellen.</p>
+    <p><b>Rechtstreeks linken.</b> <code>?scene=zaklamp</code>, <code>geleidt</code>, <code>fiets</code>, <code>meten</code> of <code>storing</code>; <code>?tab=oefen&amp;onderdeel=</code> met delen, kring, geleiders, cellen, meten of storing.</p>
+  </details>
+</div>
+
+<!-- over-dit-onderdeel: gemaakt door tools/over_onderdeel.py -->
+<details class="over-onderdeel" style="max-width:68ch;margin:32px auto 16px;padding:0 16px;font-size:15px;line-height:1.5;color:#4a5568">
+<summary style="cursor:pointer;padding:12px 0">Over dit onderdeel</summary>
+<p>Zaklamp, fietslamp, batterij, schakelaar, gesloten stroomkring, geleider, isolator, voltmeter, ampèremeter, storing zoeken.</p>
+<p>Techniek · Basis techniek · beide</p>
+<p>Verwante onderdelen:</p>
+<ul><li><a href="../../techniek/gereedschap/index.html">Gereedschap en machines</a></li><li><a href="../../techniek/technisch-tekenen/index.html">Technisch tekenen</a></li><li><a href="../../techniek/papieren-brug/index.html">Papieren brug</a></li><li><a href="../../techniek/materialen-verbinden/index.html">Materialen kiezen en verbinden</a></li><li><a href="../../natuurkunde/veilig-werken/index.html">Veilig werken en practicummateriaal</a></li><li><a href="../../natuurkunde/schakelingenlab/schakelingenlab.html">Schakelingen bouwen</a></li></ul>
+</details>
+<!-- /over-dit-onderdeel -->
+<script type="module" src="app.js"></script>
+<script src="../../terug.js" defer></script>
+</body>
+</html>

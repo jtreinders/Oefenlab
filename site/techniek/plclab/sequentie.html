@@ -1,0 +1,43 @@
+<!doctype html>
+<html lang="nl">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>PLC-sequenties | Oefenlab</title>
+  <link rel="canonical" href="https://jtreinders.nl/techniek/plclab/sequentie.html">
+  <meta name="description" content="Programmeer overgangsvoorwaarden voor een indexeeras. Volg een teller, timer en interlock door de PLC-scan.">
+  <link rel="stylesheet" href="../../gedeeld/oefenlab.css">
+  <link rel="stylesheet" href="../../gedeeld/lab.css">
+  <link rel="stylesheet" href="../mechatronica/stijl.css">
+  <link rel="stylesheet" href="../oefenen/oefenen.css">
+</head>
+<body class="mc" data-vak="techniek" data-lab="sequentie">
+  <main class="wrap">
+    <header class="top">
+      <h1 class="logo">PLC-sequenties<small>Van scan tot beweging</small></h1>
+      <nav class="tabs" role="tablist" aria-label="Werkvorm">
+        <button id="tab-vrij" type="button" role="tab" data-tab="vrij" aria-controls="work" aria-selected="true">Vrij proberen</button>
+        <button id="tab-uitleg" type="button" role="tab" data-tab="uitleg" aria-controls="work" aria-selected="false">Uitleg</button>
+        <button id="tab-oefen" type="button" role="tab" data-tab="oefen" aria-controls="work" aria-selected="false">Oefenen</button>
+      </nav>
+    </header>
+    <div class="mc-selectors" id="selectors"></div>
+    <div class="layout">
+      <div id="work" class="left" role="tabpanel" aria-labelledby="tab-vrij"></div>
+      <section class="viewer-card" aria-labelledby="module-title">
+        <h2 id="module-title">PLC-sequenties</h2>
+        <p id="module-summary">Programmeer overgangsvoorwaarden voor een indexeeras. Volg een teller, timer en interlock door de PLC-scan.</p>
+        <div id="visual"></div>
+      </section>
+    </div>
+    <details class="card mc-docent">
+      <summary>Voor de docent</summary>
+      <p>Deze virtuele proef gebruikt een vaste scantijd van 100 ms. Het hek, Reset en Start illustreren voorwaarden in een sequentie. Een echte installatie vereist een afzonderlijk ontworpen en gevalideerde veiligheidsfunctie.</p>
+    </details>
+  </main>
+  <noscript>Schakel JavaScript in om de simulatie te gebruiken.</noscript>
+  <script src="../../gedeeld/animatie-bediening.js" data-animatie-anchor="#visual" data-animatie-restart="[data-tijdproef-herstart]" defer></script>
+  <script type="module" src="./sequentie.js"></script>
+  <script src="../../terug.js" defer></script>
+</body>
+</html>

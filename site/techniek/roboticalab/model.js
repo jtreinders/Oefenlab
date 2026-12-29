@@ -41,6 +41,36 @@ export function inverse([x,y,z]) {
   }
   return {solutions,singular,reason:solutions.length?'':'Binnen de armlengte, buiten de toegestane gewrichtsstanden.'};
 }
+export function orientation(roll,pitch,yaw) {
+  return [rz(yaw*rad),ry(pitch*rad),rx(roll*rad)].reduce(multiply);
+}
+
+export function inversePose(point, rotation) {
+  const pos = inverse(point);
+  const solutions = [];
+  for (const candidate of pos.solutions) {
+    const [base,a,b] = candidate.q;
+    const arm = multiply(rz(base*rad),ry(-(a+b)*rad));
+    const transpose = arm[0].map((_,i)=>arm.map(row=>row[i]));
+    const wrist = multiply(transpose,rotation);
+    const bend = Math.acos(bounded(wrist[0][0],-1,1));
+    const singular = Math.abs(Math.sin(bend)) < 1e-7;
+    const wrists = singular ? [[0, -bend/rad, Math.atan2(wrist[2][1],wrist[1][1])/rad]]
+      : [1,-1].map(sign=>[
+        Math.atan2(sign*wrist[1][0],-sign*wrist[2][0])/rad,
+        -sign*bend/rad,
+        Math.atan2(sign*wrist[0][1],sign*wrist[0][2])/rad
+      ]);
+    wrists.forEach((angles,i)=>{
+      if (angles.every((angle,j)=>angle>=limits[j+3][0]-1e-8 && angle<=limits[j+3][1]+1e-8)) {
+        solutions.push({...candidate,q:[base,a,b,...angles],label:candidate.label+' · pols '+(i+1),singular});
+      }
+    });
+  }
+  return {...pos, solutions, singular:pos.singular || solutions.some(s=>s.singular),
+    reason:solutions.length?'':pos.reason||'Deze oriëntatie past bij geen van de berekende polsstanden binnen de limieten.'};
+}
+
 export const obstacles=[
   {name:'Werktafel',min:[.54,-.54,0],max:[1.07,.54,.24]},
   {name:'Opslagbak',min:[.63,-.16,.24],max:[.84,.16,.47]},
@@ -86,12 +116,15 @@ export function trajectory(points,{space='cart',shape='straight',seconds=4,ease=
   const coords=space==='cart'?points:points.map(match);
   if(coords.some(point=>!point))return {frames,error:'Een ingesteld punt heeft geen gekozen gewrichtsoplossing.'};
   const interpolate=shape==='curve'?curved:linear;
+  function jointsAt(raw) {
+    const value=interpolate(coords,ease?eased(raw):raw);
+    return space==='joint'?value:match(value);
+  }
   let previous=null;
   let collisionAt=null;
   for(let i=0;i<=count;i++){
-    const raw=i/count,t=ease?eased(raw):raw;
-    const value=interpolate(coords,t);
-    const q=space==='joint'?value:match(value);
+    const raw=i/count;
+    const q=jointsAt(raw);
     if(!q)return {frames,error:'Het traject passeert een onbereikbare positie of verliest de gekozen elleboogstand bij '+Math.round(raw*100)+'%.'};
     if(previous && dist(q,previous.q)>45) return {frames,error:'Het traject kruist een sprong in de gewrichtsoplossing.'};
     const tcp=forward(q).tcp;
@@ -100,8 +133,30 @@ export function trajectory(points,{space='cart',shape='straight',seconds=4,ease=
     const acceleration=i>1?Math.hypot(...tcp.map((v,j)=>(v-2*previous.tcp[j]+frames.at(-2).tcp[j])/h**2)):0;
     const hit=cell?collision(q):'';
     const frame={x:raw*seconds,tcp,q,speed,acceleration,hit};
+    if(cell && previous && !collisionAt) {
+      // Snel bewegende gewrichten krijgen extra botsingsmonsters tussen de
+      // grafiekmonsters. De straal omvat ook de gereedschapverlenging.
+      const angularTravel=q.reduce((sum,v,j)=>sum+Math.abs(v-previous.q[j])*rad,0);
+      const subdivisions=Math.max(1,Math.ceil(1.3*angularTravel/.008));
+      for(let j=1;j<subdivisions;j++) {
+        const sampleTime=(i-1+j/subdivisions)/count;
+        const sample=jointsAt(sampleTime);
+        if(!sample) return {frames,error:'Het traject passeert een onbereikbare tussenstand.'};
+        const contact=collision(sample);
+        if(contact) {
+          const tcpAtHit=forward(sample).tcp;
+          collisionAt={x:seconds*sampleTime,tcp:tcpAtHit,q:sample,hit:contact,
+            speed:dist(tcpAtHit,previous.tcp)/(seconds*sampleTime-previous.x),acceleration};
+          break;
+        }
+      }
+    }
     if(hit&&!collisionAt)collisionAt=frame;
     frames.push(frame);previous=frame;
+  }
+  if(collisionAt && !frames.includes(collisionAt)) {
+    const after=frames.findIndex(frame=>frame.x>collisionAt.x);
+    frames.splice(after,0,collisionAt);
   }
   return {frames,collisionAt};
 }

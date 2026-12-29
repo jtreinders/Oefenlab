@@ -14,6 +14,7 @@ modules = {
     "sturen": "Handkoppel",
     "vering": "Geschatte eigenfrequentie",
     "ophanging": "Wielvlucht rechts",
+    "gewicht": "Last vooras",
 }
 
 
@@ -148,4 +149,4 @@ with sync_playwright() as playwright:
         desktop.locator("#stage").screenshot(path=Path(destination))
     browser.close()
 
-print("Chromium: zeven modules, onderzoek, uitleg, oefenronde, toetsenbord en 1280/390/320 px geslaagd.")
+print(f"Chromium: {len(modules)} modules, onderzoek, uitleg, oefenronde, toetsenbord en 1280/390/320 px geslaagd.")

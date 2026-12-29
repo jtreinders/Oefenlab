@@ -67,11 +67,11 @@ const definitie = [
     overlays:['Doorsnede','Infill'],inputs:[s('laag','Laagdikte','mm',.2,.08,.36,.02),s('infill','Infill','%',25,0,100,5),
       k('orientatie','Oriëntatie',['Liggend','Staand']),s('snelheid','Printsnelheid','mm/s',50,15,120,5),s('nozzle','Nozzle','mm',.4,.4,.8,.1),k('steun','Steunen',['Aan','Uit'])],
     model:model.fdm,draw:beeld.fdm,metrics:r=>[m('Voltooide lagen',`${r.boven} / ${r.lagen}`),m('Modelprinttijd',r.seconden/60,'min'),m('Materiaalvolume',r.volume/1000,'cm³'),
-      m('Belastingsrichting',r.staand?'Meer belasting dwars op lagen in dit voorbeeld':'Meer belasting in het laagvlak in dit voorbeeld')],
+      m('Treksterkte-index (voorbeeld)',r.index,'/ 100'),m('Belastingsrichting',r.staand?'Meer belasting dwars op lagen in dit voorbeeld':'Meer belasting in het laagvlak in dit voorbeeld')],
     stapIds:['fdm-spoor','fdm-raster','fdm-orientatie'],
     steps:[['Van filament naar spoor','De extruder voert thermoplast aan. Het hotend smelt het filament. De nozzle legt een spoor op het bed of de vorige laag.',3],
       ['Laag en raster','De laagdikte bepaalt hoeveel lagen nodig zijn. Infill is het raster binnen de buitenwand. Een dichter raster vraagt materiaal en tijd.',6,'Infill'],
-      ['Oriëntatie en steunen','Een overhang kan steunen vragen. Geprinte lagen hebben richtingafhankelijke sterkte. Verwarming en motoren gebruiken elektrische energie.',7,null,{orientatie:'Staand'}]]},
+      ['Oriëntatie en steunen','Een overhang kan steunen vragen. Trek langs de lange as. Dwars op de lagen nemen we als voorbeeld 60% van de sterkte in het laagvlak. De wand telt voor 40 punten, de invulling voor maximaal 60. Dit zijn fictieve verhoudingen. Verwarming en motoren gebruiken elektrische energie.',7,null,{orientatie:'Staand'}]]},
   {id:'sla-sls',title:'3D-printen met SLA en SLS',summary:'Vergelijk filament, lichtuithardende hars en een selectief verwarmd poederbed.',
     inputs:[k('proces','Proces',['FDM','SLA','SLS'],'SLA')],model:model.laagproces,draw:beeld.laagproces,
     metrics:r=>[m('Materiaal',r.materiaal),m('Nauwkeurigheid (relatief)',r.nauw),m('Oppervlak',r.kwaliteit),m('Ondersteuning',r.steun),m('Toepassing',r.gebruik)],
@@ -83,11 +83,11 @@ const definitie = [
   {id:'productiemethode',title:'Productiemethode kiezen',summary:'Stel producteisen in en vergelijk geschikte methoden op één prioriteit.',
     inputs:[k('materiaal','Materiaal',['Kunststof','Metaal','Hars']), k('vorm','Productvorm',['Complex','Massief','Prismatisch','Lang profiel','Plaat']),
       s('aantal','Aantal producten','stuks',100,1,5000),k('nauw','Nauwkeurigheid',model.eisen),k('glad','Oppervlakte-eis',model.eisen),
-      k('prioriteit','Rangschik op',['Kosten','Productietijd','Materiaalverlies']),k('eigen','Jouw keuze',model.methodes.map(m=>m.naam),'FDM')],
-    model:model.keuze,draw:beeld.keuze,speed:()=>0,metrics:r=>{
+      k('prioriteit','Rangschik op',['Kosten','Productietijd','Materiaalverlies']),k('eigen','Jouw keuze',model.methodes.map(m=>m.naam),'FDM'),s('stijfheid','Gewicht stijfheid (rest voor laag gewicht)','',3,0,5)],
+    model:model.keuze,draw:beeld.keuze,speed:()=>0,metrics:(r,p)=>{
       const beste=r.find(m=>m.geldig);
       const gekozen=r.find(m=>m.gekozen);
-      return [m('Jouw keuze',gekozen.naam),m('Voldoet aan de eisen',gekozen.geldig?'Ja':'Nee'),
+      return [...model.matrix(p).map(x=>m(x.naam+' (materiaalkeuze)',x.score,'/ 25',0)),m('Jouw keuze',gekozen.naam),m('Voldoet aan de eisen',gekozen.geldig?'Ja':'Nee'),
         m('Voorbereiding',gekozen.setup,'€',2),m('Kosten per stuk',gekozen.stuk,'€',2),m('Seriekosten',gekozen.kosten,'€',2),
         m('Productietijd',gekozen.productietijd,'min'),m('Materiaalverlies',gekozen.verlies,'%'),
         m('Beste binnen de gekozen prioriteit',beste?.naam??'Geen methode voldoet')];
@@ -95,7 +95,7 @@ const definitie = [
     stapIds:['methode-filteren','methode-kosten','methode-afwegen'],
     steps:[['Filteren','Materiaal, vorm, maat en oppervlak bepalen welke methoden in aanmerking komen. Een doorlopend profiel past bij extrusie.',0],
       ['Kosten berekenen','De seriekosten zijn de vaste voorbereiding plus aantal × stukprijs. Bij een grotere serie tellen de vaste kosten per product minder zwaar mee.',0,null,{aantal:2000}],
-      ['Afwegen','Een andere prioriteit kan een andere eerste keuze geven. De waarden zijn fictieve onderwijswaarden. Praktijkkosten hangen ook af van uitval, nabewerking en machinebezetting.',0,null,{prioriteit:'Materiaalverlies'}]]}
+      ['Afwegen','Verdeel vijf punten over stijfheid en lichtheid. Vermenigvuldig de gewichten met de fictieve scores voor metaal (5, 1), kunststof (2, 5) en hars (3, 2). Kies het materiaal daarna zelf en controleer de maakbaarheid. Een andere prioriteit kan een andere eerste keuze geven. De waarden zijn fictieve onderwijswaarden. Praktijkkosten hangen ook af van uitval, nabewerking en machinebezetting.',0,null,{prioriteit:'Materiaalverlies'}]]}
 ];
 
 export const modules=definitie.map(item=>les(item,vragen[item.id]));

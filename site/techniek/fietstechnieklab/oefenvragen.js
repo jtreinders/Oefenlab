@@ -229,5 +229,47 @@ export const oefenvragen = {
         'De luchtweerstand', [['De rolweerstand', 'De rolweerstand hangt bijna niet van de snelheid af. Bij hoge snelheid is hij klein vergeleken met de lucht.'], ['De kracht door de helling', 'De weg is vlak. Dan is er geen kracht door de helling.']],
         {hint: 'Welke weerstand groeit het hardst als je sneller gaat?', uitleg: 'De luchtweerstand groeit met de snelheid in het kwadraat. Bij hoge snelheid is hij veruit het grootst.'})
     ]
+  },
+  trapfrequentie: {
+    tijd: 0.3,
+    velden: {front: 'Aantal tanden voor', rear: 'Aantal tanden achter', speed: 'Snelheid', grade: 'Helling', mass: 'Massa van fiets en fietser', crank: 'Lengte van de trapper'},
+    namen: {'Verzet': 'Afstand per traprondje (verzet)', 'Trapvermogen': 'Vermogen dat je moet trappen', 'Gemiddelde pedaalkracht': 'Gemiddelde kracht op het pedaal'},
+    metingen: ['Trapfrequentie', 'Verzet', 'Trapvermogen', 'Gemiddelde pedaalkracht'],
+    waarom: {'rear:Trapfrequentie': 'Met meer tanden achter kom je per traprondje minder ver. Voor dezelfde snelheid moet je dus sneller rondtrappen.',
+      'front:Trapfrequentie': 'Met meer tanden voor kom je per traprondje verder. Voor dezelfde snelheid hoef je minder snel rond te trappen.',
+      'rear:Vermogen dat je moet trappen': 'De snelheid en de weerstand veranderen niet. Het vermogen dus ook niet.',
+      'crank:Gemiddelde kracht op het pedaal': 'Een langere trapper is een langere hefboom. Je hebt dan minder kracht nodig.'},
+    hints: {rear: 'De snelheid blijft gelijk. Hoe ver kom je nu per traprondje?', front: 'De snelheid blijft gelijk. Hoe ver kom je nu per traprondje?'},
+    reken: [{
+      id: 'verzet', niveau: 0, doel: 'Afstand per traprondje (verzet)', eenheid: 'm', digits: 2,
+      gegeven: ['front', 'rear'],
+      vraag: () => 'Hoeveel meter kom je vooruit in één traprondje? De omtrek van het wiel is 2,1 m.',
+      formule: {juist: 'verzet = tanden voor ÷ tanden achter × omtrek', fout: [
+        ['verzet = tanden achter ÷ tanden voor × omtrek', 'Je deelt andersom. Een groot voorblad brengt je juist verder.'],
+        ['verzet = tanden voor ÷ tanden achter', 'Dat zijn de rondjes van het wiel. Vermenigvuldig nog met de omtrek.']]},
+      bereken: g => g.front / g.rear * 2.1,
+      invullen: g => `${fmt(g.front, 0)} ÷ ${fmt(g.rear, 0)} × 2,1`,
+      fouten: [[g => g.front / g.rear, 'Dit is het aantal rondjes van het wiel. Doe dit nog keer de omtrek van 2,1 m.']],
+      tol: 0.02, absTol: 0.03
+    }, {
+      id: 'cadans', niveau: 1, doel: 'Trapfrequentie', eenheid: 'omw/min', digits: 0,
+      gegeven: ['speed', 'Afstand per traprondje (verzet)'],
+      vraag: () => 'Bereken hoeveel traprondjes je per minuut maakt. Reken de snelheid eerst om naar meter per minuut.',
+      formule: {juist: 'trapfrequentie = meter per minuut ÷ verzet', fout: [
+        ['trapfrequentie = meter per minuut × verzet', 'Met een groot verzet hoef je juist minder vaak rond. Je moet delen.'],
+        ['trapfrequentie = verzet ÷ meter per minuut', 'Je deelt andersom. Hoe vaak past het verzet in de afstand van één minuut?']]},
+      bereken: g => g.speed * 1000 / 60 / g['Afstand per traprondje (verzet)'],
+      invullen: g => `(${fmt(g.speed, 0)} × 1000 ÷ 60) ÷ ${fmt(g['Afstand per traprondje (verzet)'], 2)}`,
+      fouten: [[g => g.speed / 3.6 / g['Afstand per traprondje (verzet)'], 'Dit is het aantal rondjes per seconde. Vermenigvuldig met 60.']],
+      tol: 0.03, absTol: 1
+    }],
+    vragen: [
+      eigen('trap-boven', 'kijk', {}, 'Je trapper staat precies boven in de cirkel. Je duwt recht omlaag.', 'Hoeveel draaikracht levert dat op?',
+        'Bijna niets', [['De meeste draaikracht', 'De kracht wijst dan recht naar de trapas. Zo draait er niets.'], ['Evenveel als halverwege', 'Halverwege staat de trapper vlak naar voren. Dan werkt je kracht op de volle hefboom.']],
+        {hint: 'Welke kant moet de trapper boven in de cirkel op? En welke kant duw jij op?', uitleg: 'Halverwege de slag naar beneden levert dezelfde duw de meeste draaikracht.'}),
+      eigen('trap-klim', 'voorspel', {grade: 6, speed: 12, front: 44, rear: 14}, 'Je fietst met een zwaar verzet een steile helling op. Je snelheid blijft gelijk en je schakelt naar een groter tandwiel achter.', 'Wat merk je?',
+        'Je trapt sneller, met minder kracht', [['Je trapt langzamer, met minder kracht', 'Bij dezelfde snelheid kom je nu per rondje minder ver. Je moet dus vaker rond.'], ['Je trapt sneller, met meer kracht', 'Het vermogen blijft gelijk. Vaker rond betekent dan minder kracht per rondje.']],
+        {hint: 'Vermogen = draaikracht × draaisnelheid. Het vermogen blijft gelijk.', uitleg: 'Je ruilt kracht voor draaisnelheid.', na: {params: {rear: 30}, t: 0.3, tekst: 'Getest met het model: vergelijk de trapfrequentie en de kracht op het pedaal.'}})
+    ]
   }
 };

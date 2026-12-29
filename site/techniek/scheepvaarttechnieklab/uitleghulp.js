@@ -119,6 +119,16 @@ export const HULP = {
       <div data-uh-anim="schip-lagen"></div>
       <p>Lees in het lab de buitenwaterdruk af en controleer of het klopt met de blokken.</p>`
   },
+  'roerblad-vleugel': { geen: 'De stap toont de beginstand, met gelijke druk aan beide kanten.' },
+  'roerblad-kracht': {
+    snap: `<p>Hoe kan water opzij duwen als het recht op je afkomt? Steek je <strong>hand</strong> uit het raam van een rijdende auto en kantel hem een beetje.</p>
+      <div data-uh-anim="schip-hand"></div>`
+  },
+  'roerblad-los': {
+    snap: `<p>Waarom kan het water het blad niet blijven volgen? Vergelijk het met een <strong>skateboarder</strong> die een helling af rijdt. Bij een scherpe knik gaat hij even rechtdoor en raakt hij de helling kwijt.</p>
+      <div data-uh-anim="schip-schans"></div>`
+  },
+  'roerblad-schroef': { geen: 'De stap zelf legt uit waar de stroming vandaan komt.' },
   vervolg: [
     { naar: '../luchtvaarttechnieklab/index.html', tekst: 'Vliegtuig en helikopter', waarom: 'Daar werkt lucht zoals hier het water.' },
     { naar: '../../natuurkunde/drijvenlab/index.html', tekst: 'Drijven en zinken', waarom: 'Oefen met dichtheid en opwaartse kracht.' }

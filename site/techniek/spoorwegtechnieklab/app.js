@@ -3,6 +3,8 @@ import {maakDetailkaart} from '../machines/detailkaart.js';
 import {BREED, HOOG, motortekst, tekenMotor} from '../machines/motordetail.js';
 import {diesel, modules, traction} from './proeven.js';
 import {scenes} from './beelden.js';
+import {fotos} from './fotos.js';
+import {onderdelen} from './onderdelen.js';
 import {oefenvragen} from './oefenvragen.js';
 import '../../gedeeld/uitleghulp.js';
 import {HULP} from './uitleghulp.js';
@@ -36,7 +38,7 @@ const metDetail=Object.fromEntries(Object.entries(scenes).map(([id,teken])=>[id,
   teken(d,p,s,buiten);
 }]));
 
-startLab({id:'spoorwegtechnieklab', modules, scenes:metDetail, oefenvragen, hulp:HULP});
+startLab({id:'spoorwegtechnieklab', modules, scenes:metDetail, oefenvragen, hulp:HULP, onderdelen, fotos});
 kaart=maakDetailkaart(document.getElementById('motordetail'),{titel:titels['elektrische-tractie'],breed:BREED,hoog:HOOG,
   teken:tekenMotor,tekst:motortekst,haal:detail});
 sleutel='';bij();

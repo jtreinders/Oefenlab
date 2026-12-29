@@ -1,0 +1,96 @@
+<!doctype html>
+<html lang="nl">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Automaat, CVT, riem en glijlager | Oefenlab</title>
+  <link rel="canonical" href="https://jtreinders.nl/techniek/transmissielab/aandrijflijn.html">
+  <meta name="description" content="Kijk in een planeetwielstel, koppelomvormer, automaat en CVT. Onderzoek riemen, kettingen en de oliefilm in een glijlager.">
+  <link rel="stylesheet" href="../../gedeeld/oefenlab.css">
+  <link rel="stylesheet" href="../../gedeeld/lab.css">
+  <link rel="stylesheet" href="../machines/stijl.css">
+  <link rel="stylesheet" href="../oefenen/oefenen.css">
+  <link rel="stylesheet" href="praktijkbeelden.css">
+</head>
+<body data-vak="techniek" data-lab="aandrijflijn">
+  <main class="wrap">
+    <header class="top">
+      <h1 class="logo">Automaat, CVT en lagers <small>Overbrengingen</small></h1>
+      <nav class="tabs" role="tablist" aria-label="Werkvorm">
+        <button id="tab-vrij" type="button" role="tab" data-tab="vrij" aria-controls="work" aria-selected="true">Vrij proberen</button>
+        <button id="tab-uitleg" type="button" role="tab" data-tab="uitleg" aria-controls="work" aria-selected="false">Uitleg</button>
+        <button id="tab-oefen" type="button" role="tab" data-tab="oefen" aria-controls="work" aria-selected="false">Oefenen</button>
+      </nav>
+    </header>
+    <div class="machine-selector">
+      <label for="module">Onderdeel<select id="module"></select></label>
+      <label for="level">Niveau voor oefenen<select id="level" aria-describedby="level-help"></select></label>
+      <span class="small" id="level-help">Basis · vmbo en mbo 2–3. Gevorderd · mbo 4 en havo/vwo. Verdieping · hbo.</span>
+    </div>
+    <div class="layout">
+      <div id="work" class="left machine-work" role="tabpanel" aria-labelledby="tab-vrij"></div>
+      <section class="viewer-card" aria-labelledby="module-title">
+        <div class="machine-heading">
+          <h2 id="module-title">Planeetwielstel</h2>
+          <p id="machine-summary" class="small">Kijk in een planeetwielstel, koppelomvormer, automaat en CVT. Onderzoek riemen, kettingen en de oliefilm in een glijlager.</p>
+        </div>
+        <div class="machine-visual">
+          <svg id="machine" viewBox="0 0 640 362" role="img" aria-label="Automaat, CVT en lagers"></svg>
+          <p id="machine-snapshot" class="machine-snapshot" hidden></p>
+        </div>
+        <div id="machine-controls" class="vbar machine-controls">
+          <button type="button" id="play" class="chipbtn">Pauzeer</button>
+          <button type="button" id="slow" class="chipbtn" aria-pressed="false">Vertraag</button>
+          <button type="button" id="step" class="chipbtn">Stap</button>
+          <button type="button" id="reset" class="chipbtn">Reset</button>
+          <button type="button" id="labels" class="chipbtn" aria-pressed="true">Labels</button>
+          <button type="button" id="flow" class="chipbtn" aria-pressed="true">Stroming</button>
+          <button type="button" id="zoom" class="chipbtn" aria-pressed="false">Inzoomen</button>
+        </div>
+        <label class="machine-overlay" for="overlay">Beeldweergave<select id="overlay"></select></label>
+        <div class="legend machine-legend"><span>Oranje is de ingang, blauw de uitgang. Grijze delen staan stil.</span></div>
+        <div class="machine-measure">
+          <h3>Meetwaarden</h3>
+          <dl id="meting"></dl>
+        </div>
+      </section>
+    </div>
+    <p><a href="index.html">Naar Tandwielen en versnellingsbak</a> · <a href="../mechanismenlab/index.html">Naar Mechanismen: plaatkoppeling en kogellager</a></p>
+    <details class="card uitklap praktijkbeelden">
+      <summary>Koppelomvormer en automaat in het echt</summary>
+      <div class="praktijkpaar">
+        <figure>
+          <img src="beelden/koppelomvormer-doorsnede.webp" width="750" height="1000" loading="lazy" alt="Opengewerkte koppelomvormer met gebogen schoepen onder en boven en een as in het midden.">
+          <figcaption>Een opengewerkte koppelomvormer. Je ziet de gebogen schoepen van pomp en turbine, met het leidwiel ertussen bij de as.
+            <a href="https://commons.wikimedia.org/wiki/File:Bauma_2007_ZF_Drehmomentwandler.jpg">Aconcagua, Wikimedia Commons</a> · <a href="https://creativecommons.org/licenses/by-sa/3.0/">CC BY-SA 3.0</a>.
+          </figcaption>
+        </figure>
+        <figure>
+          <img src="beelden/automaat-doorsnede.webp" width="1200" height="802" loading="lazy" alt="Opengewerkte automatische versnellingsbak. Links zit de koppelomvormer, daarachter liggen platenkoppelingen en planeetwielstellen.">
+          <figcaption>Een automaat met vier versnellingen. Links zit de koppelomvormer. Daarachter liggen de platenkoppelingen en de planeetwielstellen op één lijn.
+            <a href="https://commons.wikimedia.org/wiki/File:4-speed_Jatco_E4N71B_automatic_transmission_(2015-08-29).jpg">OSX, Wikimedia Commons</a> · publiek domein.
+          </figcaption>
+        </figure>
+      </div>
+    </details>
+    <details class="card machine-docent"><summary>Voor de docent: model en bronnen</summary>
+      <p><b>Doelgroep.</b> Mbo (motorvoertuigentechniek, werktuigbouw) en verdieping bij natuurkunde en NaSk. De meeste uitleg is ook op vmbo-niveau te volgen.</p>
+      <p><b>Planeetwielstel en automaat.</b> Toerentallen volgen de regel van Willis: z(zon) · n(zon) + z(ring) · n(ring) = (z(zon) + z(ring)) · n(drager). Verliezen tellen niet mee. De automaat is een Simpson-stelsel met drie versnellingen (2,5 · 1,5 · 1) en achteruit (−2). Moderne automaten hebben er meer. De werking van de koppelingen en remmen blijft gelijk.</p>
+      <p><b>Koppelomvormer.</b> De koppelversterking en de opname volgen een vereenvoudigde kromme: 2,1 bij een stilstaande turbine, 1 vanaf ongeveer 86% snelheid. Echte krommen verschillen per type.</p>
+      <p><b>CVT.</b> De loopstralen volgen uit een vaste bandlengte en asafstand. De knijpkracht is een schatting met een wrijvingsgetal voor staal in olie.</p>
+      <p><b>Riem.</b> De grens van slip volgt uit de formule van Euler-Eytelwein. Een V-snaar krijgt een hoger schijnbaar wrijvingsgetal door de wigvorm. Riemgewicht en middelpuntvliedende kracht tellen niet mee.</p>
+      <p><b>Glijlager.</b> Korte-lagertheorie van Ocvirk met één vaste olietemperatuur. De speling is in de tekening sterk vergroot. Gebruik de waarden niet voor een ontwerp.</p>
+      <p><b>Bronnen.</b> <a href="https://ntrs.nasa.gov/citations/19930092184">Ocvirk en DuBois, NACA Report 1157</a> over glijlagers. De formules van Willis en Euler-Eytelwein staan in elk handboek voor machineonderdelen.</p>
+    </details>
+  </main>
+  <script type="module">
+    import {start} from '../machines/app.js';
+    import {lessen} from './aandrijflessen.js';
+    import {hulpknoppen} from '../mechanismenlab/uitlegknoppen.js';
+    import {HULP} from './aandrijfhulp.js';
+    hulpknoppen(lessen,HULP);
+    start(lessen);
+  </script>
+  <script src="../../terug.js" defer></script>
+</body>
+</html>

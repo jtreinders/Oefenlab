@@ -196,5 +196,34 @@ export const oefenvragen = {
         'Een rood sein aan het begin van dat blok', [['Een groen sein', 'Groen betekent: het blok is vrij.'], ['Niets, de machinist moet zelf kijken', 'Een machinist kan niet ver genoeg vooruit kijken om op tijd te remmen. Daarom zijn er seinen.']],
         {hint: 'Een trein heeft een remweg van honderden meters. Hoe weet de machinist dat hij moet stoppen?', uitleg: 'Het sein beschermt het bezette blok.'})
     ]
+  },
+  remweg: {
+    tijd: 1.5,
+    velden: {speed: 'Snelheid bij het begin', demand: 'Gevraagde vertraging', surface: 'Spoor', wsp: 'Glijbeveiliging', build: 'Tijd om de remmen aan te zetten', grade: 'Helling (min = bergaf)', mass: 'Massa van de trein'},
+    metingen: ['Remweg', 'Remweg auto op droog asfalt', 'Adhesiegrens nu'],
+    namen: {'Adhesiegrens nu': 'Grootste kracht die de rail kan geven'},
+    waarom: {'speed:Remweg': 'Bij een hogere snelheid duurt het remmen langer en leg je per seconde meer af. Daarom groeit de remweg zo snel.',
+      'surface:Remweg': 'Glad spoor kan minder remkracht geven. De trein remt dan minder hard.',
+      'build:Remweg': 'Tijdens het aanzetten remt de trein nog niet op volle kracht. Hij rijdt dan bijna op volle snelheid door.',
+      'grade:Remweg': 'Bergop helpt de zwaartekracht met remmen. Bergaf werkt hij juist tegen.',
+      'mass:Remweg': 'Meer massa vraagt meer remkracht. De remmen en het gewicht op de rail groeien in dit model even hard mee.'},
+    reken: [{
+      id: 'verhouding', niveau: 0, doel: 'Hoeveel keer zo lang', eenheid: 'keer', digits: 1,
+      gegeven: ['Remweg', 'Remweg auto op droog asfalt'],
+      vraag: () => 'Hoeveel keer zo lang is de remweg van de trein als die van de auto?',
+      formule: {juist: 'remweg trein ÷ remweg auto', fout: [['remweg auto ÷ remweg trein', 'Je deelt andersom. De trein heeft de langste remweg, dus het antwoord is groter dan 1.'], ['remweg trein − remweg auto', 'Dat is het verschil in meter. Hoeveel keer zo lang vind je door te delen.']]},
+      bereken: g => g.Remweg / g['Remweg auto op droog asfalt'],
+      invullen: g => `${fmt(g.Remweg, 0)} ÷ ${fmt(g['Remweg auto op droog asfalt'], 0)}`,
+      fouten: [[g => g['Remweg auto op droog asfalt'] / g.Remweg, 'Je deelt andersom. Deel de lange remweg door de korte.']],
+      dek: [], geldig: (g, p, a) => Number.isFinite(a) && a > 1.2 && a < 60, tol: 0.03, absTol: 0.1
+    }],
+    vragen: [
+      eigen('rem-staal', 'kijk', {}, 'Een trein en een auto remmen vanaf dezelfde snelheid.', 'Waarom staat de auto veel eerder stil?',
+        'Rubber op asfalt geeft meer grip dan staal op staal', [['De trein is zwaarder', 'Een zware trein drukt ook harder op de rail. Het gaat om de grip per kilogram.'], ['De trein heeft geen remmen op elk wiel', 'In dit model remmen alle wielen mee. Toch blijft de remweg lang.']],
+        {hint: 'Kijk naar het materiaal van het wiel en van de ondergrond.', uitleg: 'Daarom krijgt een machinist al lang van tevoren een sein.'}),
+      eigen('rem-glijden', 'voorspel', {surface: 'Bladeren op het spoor', wsp: 'Uit'}, 'Er liggen bladeren op het spoor. De wielen glijden. Je zet de glijbeveiliging aan.', 'Wat gebeurt er met de remweg?',
+        'Die wordt korter', [['Die wordt langer', 'De beveiliging laat wel even remkracht los, maar een draaiend wiel heeft meer grip dan een glijdend wiel.'], ['Die blijft gelijk', 'Een glijdend wiel geeft minder remkracht dan een wiel dat net niet glijdt.']],
+        {hint: 'Denk aan ABS bij een auto op nat asfalt.', uitleg: 'Ook voorkomt de beveiliging vlakke plekken op de wielen.', na: {params: {wsp: 'Aan'}, t: 1.5, tekst: 'Getest met het model: vergelijk de remweg.', markeer: 'Remweg'}})
+    ]
   }
 };

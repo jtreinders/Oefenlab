@@ -58,7 +58,7 @@
     <a class="leren-link" href="../../leren/index.html?lab=laslab">Zo leer je dit</a>
   </header>
 
-  <p><a href="verdieping.html#laser/vrij">Meer lasprocessen en lasonderzoek</a></p>
+  <p><a href="verdieping.html#vergelijken/vrij">Verder met lasprocessen, solderen, snijden en lasonderzoek</a></p>
   <div class="layout">
     <main class="left" id="left"></main>
     <aside class="viewer-card beeld-klein" aria-label="Beeld van het lassen">
@@ -67,6 +67,7 @@
       <div class="vbar">
         <button type="button" class="chipbtn pauzeknop" id="speel" aria-pressed="false">Pauzeren</button>
         <span class="grow"></span>
+        <button type="button" class="chipbtn" id="chipDicht" aria-pressed="false">Van dichtbij</button>
         <button type="button" class="chipbtn" id="chipNamen" aria-pressed="false">Namen</button>
         <button type="button" class="chipbtn" id="chipWaarden" aria-pressed="true">Waarden</button>
       </div>
@@ -80,6 +81,7 @@
     <p><b>Doelgroep.</b> Mbo (werktuigbouw, constructie, carrosserie) en vmbo PIE als kennismaking. Het lab werkt zonder niveaukeuze en vervangt geen praktijkles. Het hoort bij het ideeënregister Techniek.</p>
     <p><b>Rekenen.</b> Vermogen van de boog: P = U · I. Warmte-inbreng: Q = k · U · I : v (kJ/mm, v in mm/s). Het thermisch rendement k volgt NEN-EN 1011-1 en ISO/TR 17671: 0,8 voor MIG/MAG en BMBE, 0,6 voor TIG. Puntlassen: Q = I² · R · t.</p>
     <p><b>Schematisch model.</b> De vorm van de rups, de doorsnede en het oordeel (te weinig warmte, goed, te veel warmte) komen uit een eenvoudig <b>lesmodel</b>. Daarin hangt het goede gebied voor de warmte-inbreng alleen af van de plaatdikte. Bij puntlassen ligt het tussen 800 en 2000 J voor twee platen van 1 mm. Dit laat de richting zien (meer warmte geeft een diepere inbranding), maar het zijn <b>geen lasinstellingen</b>. In het echt gelden de lasmethodebeschrijving (WPS), het materiaal, de lasnaadvorm en de positie. Daarom staat er in het beeld steeds "schematisch".</p>
+    <p><b>Van dichtbij.</b> Het beeld is een lengtedoorsnede. Druppels, draad en gas bewegen sterk vertraagd. De grenzen voor kortsluitboog en sproeiboog gelden voor draad van 1,2 mm in argon met CO₂ (<a href="https://www.twi-global.com/technical-knowledge/job-knowledge/mig-welding-004">TWI</a>). Bij een andere draad of ander gas liggen ze anders. De warmte-beïnvloede zone is hier geschat; bij Staal rond de las wordt hij berekend. De kleur op de gasfles volgt EN 1089-3: donkergroen voor argon, lichtgroen voor een menggas zonder brandgevaar.</p>
     <p><b>Veiligheid.</b> De vragen gaan over uv-straling, lasrook, brandgevaar, de massaklem en gasflessen. Het lab noemt geen kerngetallen van lasfilters: die hangen af van de methode en de stroom (zie NEN-EN-ISO 16321, de opvolger van NEN-EN 169, en de handleiding van de helm).</p>
     <p><b>Controle.</b> De vakinhoud is in december 2026 met openbare bronnen gecontroleerd. Een collega techniek leest de veiligheidsregels nog na.</p>
   </details>
@@ -88,16 +90,17 @@
 <!-- over-dit-onderdeel: gemaakt door tools/over_onderdeel.py -->
 <details class="over-onderdeel" style="max-width:68ch;margin:32px auto 16px;padding:0 16px;font-size:15px;line-height:1.5;color:#4a5568">
 <summary style="cursor:pointer;padding:12px 0">Over dit onderdeel</summary>
-<p>Bekijk MIG/MAG-lassen, TIG-lassen, elektrodelassen en puntlassen. Herken de methodes, reken met de warmte-inbreng en leer veilig lassen en lasfouten herkennen.</p>
+<p>lasnaadfouten en inspectie. Bekijk MIG/MAG-lassen, TIG-lassen, elektrodelassen en puntlassen. Herken de methodes, reken met de warmte-inbreng en leer veilig lassen en lasfouten herkennen.</p>
 <p>Techniek · Lassen en verbinden · vmbo</p>
 <p>Wat je hier leert:</p>
-<ul><li>Je kunt MIG/MAG, TIG, elektrodelassen en puntlassen herkennen aan hun kenmerken.</li><li>Je kunt de onderdelen van een lasopstelling herkennen en zeggen wat ze doen.</li><li>Je kunt het vermogen van de lasboog berekenen met P = U · I.</li><li>Je kunt de warmte-inbreng berekenen en zeggen wat de lassnelheid doet.</li><li>Je kunt bij puntlassen rekenen met Q = I² · R · t.</li><li>Je kunt de gevaren van lassen noemen en zeggen hoe je je beschermt.</li><li>Je kunt een lasfout herkennen en zeggen wat je moet veranderen.</li></ul>
+<ul><li>Je kunt een lasproces kiezen en instellen.</li><li>Je kunt rekenen met lasvermogen en warmte-inbreng.</li><li>Je kunt uitleggen wat warmte met staal doet en scheuren voorkomen.</li><li>Je kunt lasfouten herkennen en verklaren.</li><li>Je kunt een onderzoeksmethode voor lassen kiezen.</li><li>Je kunt een lasverbinding ontwerpen en controleren.</li><li>Je kunt MIG/MAG, TIG, elektrodelassen en puntlassen herkennen aan hun kenmerken.</li><li>Je kunt de onderdelen van een lasopstelling herkennen en zeggen wat ze doen.</li><li>Je kunt het vermogen van de lasboog berekenen met P = U · I.</li><li>Je kunt de warmte-inbreng berekenen en zeggen wat de lassnelheid doet.</li><li>Je kunt bij puntlassen rekenen met Q = I² · R · t.</li><li>Je kunt de gevaren van lassen noemen en zeggen hoe je je beschermt.</li><li>Je kunt een lasfout herkennen en zeggen wat je moet veranderen.</li></ul>
 </details>
 <!-- /over-dit-onderdeel -->
 <script type="module">
 import * as K from './kern.js';
 import '../../gedeeld/uitleghulp.js';
 import {HULP} from './uitleghulp.js';
+import * as T from './toortsen.js';
 
 /* ---------- hulpjes ---------- */
 const $=s=>document.querySelector(s);
@@ -114,15 +117,16 @@ const tekst=(x,y,t,o={})=>`<text x="${x}" y="${y}" font-size="${o.s||12}" ${o.a?
 /* ---------- toestand ---------- */
 const INST=lees('instellingen',{});
 const std=()=>Object.fromEntries(K.METHODEN.map(m=>[m.id,{...m.std,d:K.DIKTE.std}]));
-const A={m:K.methode(INST.m||'mag').id,speelt:!MINDER,namen:!!INST.namen,waarden:INST.waarden!==false,markeer:null,verberg:false,inst:{...std(),...(INST.inst||{})}};
-function bewaarInst(){bewaar('instellingen',{m:A.m,namen:A.namen,waarden:A.waarden,inst:A.inst});}
-let tijd=0;
+const A={m:K.methode(INST.m||'mag').id,speelt:!MINDER,namen:!!INST.namen,waarden:INST.waarden!==false,dicht:!!INST.dicht,leeg:false,ziet:'',markeer:null,verberg:false,inst:{...std(),...(INST.inst||{})}};
+function bewaarInst(){bewaar('instellingen',{m:A.m,dicht:A.dicht,namen:A.namen,waarden:A.waarden,inst:A.inst});}
+let tijd=0,weg=70;   // weg = gelaste afstand in beeldeenheden; loopt met de lassnelheid mee
+const BAAN=200;
 const M=()=>K.methode(A.m),O=()=>A.inst[A.m];
 
 /* ================= BOOGLASSEN ================= */
 const PL={x0:30,x1:430,y:243,h:26};
 function boogSvg(){
-  const m=M(),o=O(),r=K.rups(m,o),cyc=(MINDER?0.55:((tijd*0.09)%1)),xt=PL.x0+40+cyc*200;
+  const m=M(),o=O(),r=K.rups(m,o),cyc=MINDER?0.55:(weg%BAAN)/BAAN,xs=PL.x0+(m.id==='tig'?70:40),xt=xs+cyc*(m.id==='tig'?150:180);
   const draadWeg=MINDER?0:tijd*o.I/6;   // meer stroom: de draad smelt sneller en wordt sneller aangevoerd
   const hR=r.oordeel==='koud'?10:r.oordeel==='heet'?3:6,bR=10*r.breedte;
   let s='';
@@ -138,36 +142,30 @@ function boogSvg(){
   s+=`<g data-deel="apparaat"><rect x="330" y="296" width="120" height="78" rx="6" fill="#dbe4ee" stroke="${ink}" stroke-width="2"/><rect x="336" y="302" width="40" height="20" rx="3" fill="#0f172a"/>${tekst(356,317,`${o.U} V`,{a:'middle',s:11,b:true,k:'#86efac'})}`+
     `<circle cx="348" cy="360" r="7" fill="#fff" stroke="${ink}" stroke-width="2"/>${tekst(348,364,plusToorts?'−':'+',{a:'middle',s:12,b:true})}<circle cx="378" cy="360" r="7" fill="#fff" stroke="${ink}" stroke-width="2"/>${tekst(378,364,plusToorts?'+':'−',{a:'middle',s:12,b:true})}${(m.id==='mag'?tekst(336,338,'lasapparaat',{s:10,b:true,k:'#55647e',h:1}):tekst(394,371,'lasapparaat',{s:10,b:true,k:'#55647e',h:1}))}</g>`;
   if(m.id==='mag')s+=`<g data-deel="haspel"><circle cx="426" cy="346" r="16" fill="#fff" stroke="${ink}" stroke-width="2"/><circle cx="426" cy="346" r="11" fill="none" stroke="#b45309" stroke-width="4"/><circle cx="426" cy="346" r="3" fill="${ink}"/><path d="M378 353 V340 H410" fill="none" stroke="#b45309" stroke-width="2"/><g transform="rotate(${(-draadWeg*2.4%360).toFixed(1)} 426 346)">${[0,60,120].map(a=>`<line x1="417" y1="346" x2="435" y2="346" stroke="${ink}" stroke-width="1.6" transform="rotate(${a} 426 346)"/>`).join('')}</g>${[[418,1],[434,-1]].map(([x,d])=>`<g transform="rotate(${(d*draadWeg*7%360).toFixed(1)} ${x} 324)"><circle cx="${x}" cy="324" r="6" fill="#cbd5e1" stroke="${ink}" stroke-width="1.5"/><line x1="${x-5}" y1="324" x2="${x+5}" y2="324" stroke="${ink}" stroke-width="1.5"/></g>`).join('')}</g>`;
-  if(gasNodig)s+=`<g data-deel="fles"><rect x="262" y="306" width="30" height="68" rx="12" fill="${m.id==='tig'?'#64748b':'#4d7c0f'}" stroke="${ink}" stroke-width="2"/><rect x="270" y="294" width="14" height="14" fill="#9ca3af" stroke="${ink}"/><circle cx="292" cy="300" r="7" fill="#fff" stroke="${ink}" stroke-width="1.5"/></g>`+
-    `<path d="M299 300 H316 V312 H330" fill="none" stroke="#2563eb" stroke-width="3"/>`;
+  if(gasNodig)s+=T.gasfles(m.id==='tig')+`<path d="M308 302 H318 V312 H330" fill="none" stroke="#2563eb" stroke-width="3"/>`;
   s+=kabel(`M${PL.x0+15} ${Y-6} V${Y+44} H318 V360 H341`,plusToorts?'#93c5fd':rood);
   // rups achter de toorts
-  if(xt>PL.x0+40){s+=`<path d="M${PL.x0+40} ${PL.y} Q${PL.x0+40} ${PL.y-hR} ${PL.x0+40+bR} ${PL.y-hR} H${xt-14} Q${xt-4} ${PL.y-hR} ${xt-4} ${PL.y} Z" fill="${RUPS}" stroke="${ink}" stroke-width="1.5"/>`;
-    for(let x=PL.x0+46;x<xt-14;x+=8)s+=`<path d="M${x} ${PL.y-hR+1} q4 3 0 ${hR-2}" fill="none" stroke="#5b6470" stroke-width="1"/>`;
-    if(m.id==='bmbe')s+=`<g data-deel="slak"><path d="M${PL.x0+40} ${PL.y-hR} H${Math.max(PL.x0+40,xt-40)} V${PL.y-hR-5} H${PL.x0+40} Z" fill="${SLAK}" stroke="${ink}"/></g>`;
-    if(r.oordeel==='heet')s+=`<path d="M${PL.x0+44} ${PL.y+1} H${xt-16}" stroke="#7f1d1d" stroke-width="3"/>`;}
+  if(xt>xs+bR+14){s+=`<path d="M${xs} ${PL.y} Q${xs} ${PL.y-hR} ${xs+bR} ${PL.y-hR} H${xt-14} Q${xt-4} ${PL.y-hR} ${xt-4} ${PL.y} Z" fill="${RUPS}" stroke="${ink}" stroke-width="1.5"/>`;
+    for(let x=xs+6;x<xt-14;x+=8)s+=`<path d="M${x} ${PL.y-hR+1} q4 3 0 ${hR-2}" fill="none" stroke="#5b6470" stroke-width="1"/>`;
+    if(m.id==='bmbe')s+=`<g data-deel="slak"><path d="M${xs} ${PL.y-hR} H${Math.max(xs,xt-24)} L${xt-30} ${PL.y-hR-5} H${xs+4} Z" fill="${SLAK}" stroke="${ink}"/></g>`;
+    if(r.oordeel==='heet')s+=`<path d="M${xs+4} ${PL.y+1} H${xt-16}" stroke="#7f1d1d" stroke-width="3"/>`;}
   // smeltbad
   s+=`<g data-deel="bad"><ellipse cx="${xt}" cy="${PL.y}" rx="${8+6*r.breedte}" ry="5" fill="${HEET}" stroke="#b45309" stroke-width="1.5"/></g>`;
   // massaklem
   s+=`<g data-deel="klem"><rect x="${PL.x0+4}" y="${PL.y-18}" width="22" height="16" rx="3" fill="#374151" stroke="${ink}"/></g>`;
   // boog
   const boog=`<g data-deel="boog"><circle cx="${xt}" cy="${PL.y-14}" r="${A.verberg?0:12}" fill="#fff7cc" opacity=".9"/><path d="M${xt} ${PL.y-26} L${xt-3} ${PL.y-14} L${xt+3} ${PL.y-12} L${xt} ${PL.y-2}" fill="none" stroke="#fbbf24" stroke-width="3"/></g>`;
-  // gas
-  const gas=()=>{let g='';for(let i=0;i<14;i++){const a=i/14*Math.PI+Math.PI,rr=18+((tijd*30+i*7)%14);g+=`<circle cx="${(xt+rr*Math.cos(a)*1.2).toFixed(1)}" cy="${(PL.y-18+rr*Math.sin(a)*0.7).toFixed(1)}" r="2.5" fill="${GAS}" opacity=".8"/>`;}return `<g data-deel="gas">${g}</g>`;};
+  const gas=b=>`<g data-deel="gas">${T.gasstroom(xt,PL.y-44,PL.y-7,b,26,MINDER?.4:tijd,14)}</g>`;
   if(m.id==='mag'){
-    s+=gas()+boog+`<g data-deel="draad"><line x1="${xt}" y1="${PL.y-26}" x2="${xt}" y2="${PL.y-48}" stroke="#b45309" stroke-width="3"/><line x1="${xt}" y1="${PL.y-48}" x2="${xt}" y2="${PL.y-26}" stroke="#fde7c7" stroke-width="3" stroke-dasharray="3 5" stroke-dashoffset="${(-draadWeg%8).toFixed(1)}"/>${A.verberg||MINDER?'':[0,1].map(i=>{const f=(tijd*2.2+i/2)%1;return `<circle cx="${xt}" cy="${(PL.y-25+22*f*f).toFixed(1)}" r="${(3.4-f).toFixed(1)}" fill="${HEET}" stroke="#b45309" stroke-width="1"/>`;}).join('')}</g>`;
-    s+=`<g data-deel="toorts"><path d="M${xt-10} ${PL.y-48} L${xt+10} ${PL.y-48} L${xt+22} ${PL.y-120} L${xt+60} ${PL.y-170} L${xt+48} ${PL.y-178} L${xt+8} ${PL.y-128} L${xt-6} ${PL.y-120} Z" fill="#4b5563" stroke="${ink}" stroke-width="2"/></g><g data-deel="mondstuk"><rect x="${xt-12}" y="${PL.y-60}" width="24" height="14" rx="3" fill="#d1d5db" stroke="${ink}"/><rect x="${xt-3}" y="${PL.y-50}" width="6" height="5" fill="#b45309"/></g>`;
-    s+=kabel(`M${xt+54} ${PL.y-174} C${xt+100} ${PL.y-176} 470 200 426 330`,rood);   // kabel blijft onder de meetwaarden linksboven
+    s+=gas(10)+boog+`<g data-deel="draad"><line x1="${xt}" y1="${PL.y-26}" x2="${xt}" y2="${PL.y-48}" stroke="#b45309" stroke-width="3"/><line x1="${xt}" y1="${PL.y-48}" x2="${xt}" y2="${PL.y-26}" stroke="#fde7c7" stroke-width="3" stroke-dasharray="3 5" stroke-dashoffset="${(-draadWeg%8).toFixed(1)}"/>${A.verberg||MINDER?'':[0,1].map(i=>{const f=(tijd*2.2+i/2)%1;return `<circle cx="${xt}" cy="${(PL.y-25+22*f*f).toFixed(1)}" r="${(3.4-f).toFixed(1)}" fill="${HEET}" stroke="#b45309" stroke-width="1"/>`;}).join('')}</g>`;
+    s+=T.magToorts(xt,PL.y)+kabel(`M${xt+T.MAGKABEL[0]} ${PL.y+T.MAGKABEL[1]} C${xt+125} ${PL.y-138} 420 190 426 330`,rood);
   }else if(m.id==='tig'){
-    s+=gas()+boog+`<g data-deel="elektrode"><line x1="${xt}" y1="${PL.y-24}" x2="${xt}" y2="${PL.y-46}" stroke="#6b7280" stroke-width="3"/></g>`;
-    s+=`<g data-deel="toorts-tig"><path d="M${xt-11} ${PL.y-44} L${xt+11} ${PL.y-44} L${xt+14} ${PL.y-110} L${xt-14} ${PL.y-110} Z" fill="#4b5563" stroke="${ink}" stroke-width="2"/><rect x="${xt-9}" y="${PL.y-130}" width="18" height="22" rx="4" fill="#9ca3af" stroke="${ink}"/></g><g data-deel="mondstuk"><path d="M${xt-11} ${PL.y-44} L${xt+11} ${PL.y-44} L${xt+8} ${PL.y-30} L${xt-8} ${PL.y-30} Z" fill="#f5e6d3" stroke="${ink}" stroke-width="1.5"/></g>`;
-    const sx=xt+18,sy=PL.y-6;s+=`<g data-deel="staaf"><line x1="${sx}" y1="${sy}" x2="${sx+80}" y2="${sy-60}" stroke="#d6a76c" stroke-width="4" stroke-linecap="round"/></g>`;
-    s+=kabel(`M${xt} ${PL.y-130} C${xt} 84 470 160 378 353`,'#93c5fd');
+    s+=gas(9)+boog+T.tigToorts(xt,PL.y);
+    const duw=MINDER?0:5*Math.sin(tijd*2.4),sx=xt+17-duw,sy=PL.y-5+duw*.4;s+=`<g data-deel="staaf"><line x1="${sx.toFixed(1)}" y1="${sy.toFixed(1)}" x2="${(sx+86).toFixed(1)}" y2="${(sy-46).toFixed(1)}" stroke="#7c4a1e" stroke-width="5" stroke-linecap="round"/><line x1="${sx.toFixed(1)}" y1="${sy.toFixed(1)}" x2="${(sx+86).toFixed(1)}" y2="${(sy-46).toFixed(1)}" stroke="#d6a76c" stroke-width="3" stroke-linecap="round"/></g>`;
+    s+=kabel(`M${xt+T.TIGKABEL[0]} ${PL.y+T.TIGKABEL[1]} C${xt-100} 84 ${xt+60} 92 ${xt+90} 130 S420 220 378 353`,'#93c5fd');
   }else{
-    const lang=110-cyc*70;
-    s+=boog+`<g data-deel="elektrode"><line x1="${xt}" y1="${PL.y-26}" x2="${xt+lang*0.35}" y2="${PL.y-26-lang}" stroke="#a16207" stroke-width="7" stroke-linecap="round"/><line x1="${xt}" y1="${PL.y-26}" x2="${xt+lang*0.35}" y2="${PL.y-26-lang}" stroke="#d6a76c" stroke-width="4" stroke-linecap="round"/></g>`;
-    const hx=xt+lang*0.35,hy=PL.y-26-lang;
-    s+=`<g data-deel="houder"><path d="M${hx-8} ${hy+6} L${hx+8} ${hy-6} L${hx+50} ${hy-46} L${hx+38} ${hy-56} Z" fill="#111827" stroke="${ink}" stroke-width="2"/></g>`+kabel(`M${hx+44} ${hy-52} C${hx+90} ${Math.max(72,hy-100)} 470 200 378 353`,rood);
+    const lang=110-cyc*66,[hx,hy]=T.houderKabel(xt,PL.y,lang);
+    s+=boog+T.elektrodeHouder(xt,PL.y,lang)+kabel(`M${hx.toFixed(1)} ${hy.toFixed(1)} C${(hx+50).toFixed(1)} ${(hy+30).toFixed(1)} 450 210 378 353`,rood);
     for(let i=0;i<6;i++){const a=(i/6)*Math.PI+Math.PI+0.3,rr=14+((tijd*24+i*5)%10);s+=`<circle cx="${(xt+rr*Math.cos(a)).toFixed(1)}" cy="${(PL.y-14+rr*Math.sin(a)*0.6).toFixed(1)}" r="2.2" fill="#d1d5db" opacity=".8"/>`;}
   }
   s+=doorsnede(r);
@@ -176,24 +174,27 @@ function boogSvg(){
   return s;
 }
 function doorsnede(r){
-  const x=352,y=86,w=88,d=O().d,t=8+d*4,dd=Math.min(t,(r.inbranding??r.klont??1)*t*0.85),b=14+12*(r.breedte??1);
+  const x=354,y=90,w=88,d=A.m==='punt'?3:O().d,t=8+d*4,b=14+12*(r.breedte??1),dd=Math.min(t,(r.inbranding??1)*t*.85),mx=x+w/2;
   const kleur=r.oordeel==='goed'?'#17703f':r.oordeel==='koud'?'#2563eb':'#b3261e';
-  let s=`<g aria-hidden="true"><rect x="${x-6}" y="${y-30}" width="${w+12}" height="${t+70}" rx="6" fill="#fff" stroke="#cbd5e1"/>${tekst(x+w/2,y-14,'doorsnede (schematisch)',{a:'middle',s:10,k:'#55647e',w:'-'})}`;
-  if(A.m==='punt'){const kl=Math.max(2,30*(r.klont||0));s+=`<rect x="${x}" y="${y}" width="${w}" height="${t/2}" fill="${STAAL}" stroke="${ink}"/><rect x="${x}" y="${y+t/2}" width="${w}" height="${t/2}" fill="${STAAL}" stroke="${ink}"/><ellipse cx="${x+w/2}" cy="${y+t/2}" rx="${kl}" ry="${Math.min(t/2,kl/3)}" fill="${HEET}" stroke="#b45309"/>`;}
-  else{const hR=r.oordeel==='koud'?8:r.oordeel==='heet'?2:5;s+=`<rect x="${x}" y="${y}" width="${w}" height="${t}" fill="${STAAL}" stroke="${ink}"/><line x1="${x+w/2}" y1="${y}" x2="${x+w/2}" y2="${y+t}" stroke="${ink}" stroke-dasharray="2 2"/>`+
-    `<path d="M${x+w/2-b/2} ${y} Q${x+w/2} ${y+dd*2} ${x+w/2+b/2} ${y} Z" fill="${HEET}" stroke="#b45309"/><path d="M${x+w/2-b/2} ${y} Q${x+w/2} ${y-hR*2} ${x+w/2+b/2} ${y} Z" fill="${RUPS}" stroke="${ink}"/>`;}
-  if(A.waarden)s+=tekst(x+w/2,y+t+28,K.OORDEEL[r.oordeel].kort,{a:'middle',s:12,b:true,k:kleur,w:'Las in doorsnede'});
+  let s=`<g aria-hidden="true"><rect x="${x-6}" y="${y-38}" width="${w+12}" height="${t+76}" rx="6" fill="#fff" stroke="#cbd5e1"/>${tekst(mx,y-24,'doorsnede,',{a:'middle',s:11,b:true,k:'#55647e',w:'-'})}${tekst(mx,y-12,'schematisch',{a:'middle',s:11,k:'#55647e',w:'-'})}`;
+  if(A.m==='punt'){const kl=Math.max(2,30*(r.klont||0));s+=`<rect x="${x}" y="${y}" width="${w}" height="${t/2}" fill="${STAAL}" stroke="${ink}"/><rect x="${x}" y="${y+t/2}" width="${w}" height="${t/2}" fill="${STAAL}" stroke="${ink}"/><ellipse cx="${mx}" cy="${y+t/2}" rx="${kl+5}" ry="${Math.min(t/2,kl/3+3)}" fill="#d9b48a"/><ellipse cx="${mx}" cy="${y+t/2}" rx="${kl}" ry="${Math.min(t/2-1,kl/3)}" fill="${RUPS}" stroke="${ink}"/>`;}
+  else{const hR=r.oordeel==='koud'?8:r.oordeel==='heet'?2:5,U=(bb,h)=>`M${mx-bb/2} ${y} C${mx-bb*.42} ${y+h*.75} ${mx-bb*.2} ${y+h} ${mx} ${y+h} C${mx+bb*.2} ${y+h} ${mx+bb*.42} ${y+h*.75} ${mx+bb/2} ${y} Z`;
+    s+=`<clipPath id="dsplaat"><rect x="${x}" y="${y}" width="${w}" height="${t}"/></clipPath><rect x="${x}" y="${y}" width="${w}" height="${t}" fill="${STAAL}" stroke="${ink}"/><line x1="${mx}" y1="${y}" x2="${mx}" y2="${y+t}" stroke="${ink}" stroke-dasharray="2 2"/>`+
+    `<g clip-path="url(#dsplaat)"><path d="${U(b+16,dd+6)}" fill="#d9b48a"/><path d="${U(b,dd)}" fill="${RUPS}" stroke="${ink}"/></g><path d="M${mx-b/2} ${y} Q${mx} ${y-hR*2} ${mx+b/2} ${y} Z" fill="${RUPS}" stroke="${ink}"/>`;}
+  if(A.waarden)s+=tekst(mx,y+t+26,K.OORDEEL[r.oordeel].kort,{a:'middle',s:12,b:true,k:kleur,w:'Las in doorsnede'});
   return s+'</g>';
 }
 
 /* ================= PUNTLASSEN ================= */
 function puntSvg(){
-  const m=M(),o=O(),r=K.rups(m,o),f=MINDER?0.6:(tijd*0.35)%1,druk=f>0.1&&f<0.85,stroom=f>0.25&&f<0.6,groei=Math.min(1,Math.max(0,(f-0.25)/0.35));
-  const kl=(druk?groei:f>=0.6?1:0)*Math.max(4,36*(r.klont||0)),cx=250,cy=250,gap=druk?0:16;
+  const m=M(),o=O(),r=K.rups(m,o),f=MINDER?0.55:(tijd*0.2)%1,F=T.puntfase(f),{druk,stroom,groei}=F;
+  const kl=(druk?groei:f>=0.6?1:0)*Math.max(4,36*(r.klont||0)),cx=250,cy=250,gap=16*F.open;
   let s=`<g data-deel="platen"><rect x="120" y="${cy-12}" width="260" height="12" fill="${STAAL}" stroke="${ink}" stroke-width="2"/><rect x="120" y="${cy}" width="260" height="12" fill="${STAAL}" stroke="${ink}" stroke-width="2"/></g>`;
   if(kl>0)s+=`<g data-deel="klont"><ellipse cx="${cx}" cy="${cy}" rx="${kl}" ry="${Math.min(10,kl/3)}" fill="${stroom?HEET:'#8b95a3'}" stroke="${ink}" stroke-width="1.5"/></g>`;else s+=`<g data-deel="klont"><circle cx="${cx}" cy="${cy}" r="2" fill="${ink}"/></g>`;
   s+=`<g data-deel="elektroden"><path d="M${cx-14} ${cy-120} H${cx+14} V${cy-34-gap} L${cx+7} ${cy-13-gap} H${cx-7} L${cx-14} ${cy-34-gap} Z" fill="#c2763a" stroke="${ink}" stroke-width="2"/><path d="M${cx-14} ${cy+120} H${cx+14} V${cy+34+gap} L${cx+7} ${cy+13+gap} H${cx-7} L${cx-14} ${cy+34+gap} Z" fill="#c2763a" stroke="${ink}" stroke-width="2"/></g>`;
-  const fase=f<0.1?'1. platen plaatsen':f<0.25?'2. aandrukken':f<0.6?'3. lassen: stroom aan':f<0.85?'4. nahouden: stollen onder druk':'5. openen';
+  // koelwater stroomt door de holle elektroden
+  s+=[-1,1].map(z=>`<g data-deel="koelwater"><rect x="${cx-7}" y="${z<0?cy-120:cy+44+gap}" width="14" height="${76-gap}" rx="5" fill="#bfdbfe" stroke="${ink}"/>${[0,1,2,3].map(i=>{const q=(tijd*.4+i/4)%1,u=q<.5?q*2:2-q*2;return `<circle cx="${cx+(q<.5?-3:3)}" cy="${(cy+z*(116-(64-gap)*u)).toFixed(1)}" r="2" fill="#2563eb"/>`;}).join('')}</g>`).join('');
+  const fase=T.PUNTFASEN[F.nr];
   if(druk){s+=`<path d="M${cx} ${cy-150} V${cy-126}" stroke="${ink}" stroke-width="3"/><path d="M${cx-6} ${cy-134} L${cx} ${cy-124} L${cx+6} ${cy-134}" fill="none" stroke="${ink}" stroke-width="3"/>`;}
   s+=tekst(cx,cy-156,fase,{a:'middle',s:12,b:true,k:stroom?'#b3261e':ink});
   s+=`<g data-deel="trafo"><rect x="20" y="200" width="70" height="100" rx="6" fill="#e5e7eb" stroke="${ink}" stroke-width="2"/><path d="M38 220 q8 -8 16 0 q8 8 16 0 M38 240 q8 -8 16 0 q8 8 16 0 M38 260 q8 -8 16 0 q8 8 16 0" fill="none" stroke="${ink}" stroke-width="2"/></g>`;
@@ -217,52 +218,74 @@ function waardenOnder(svg){
   const h=[...g].map(([k,l])=>`<li><b>${k}:</b> ${l.map(esc).join(' · ')}</li>`).join('');
   if(h!==onderNu){onderNu=h;$('#waardenOnder').innerHTML=h;$('#waardenOnder').hidden=!h;}
 }
+/** Omhullend vak van een onderdeel in de maten van het beeld. getBBox telt een verschuiving of draaiing niet mee. */
+function vakVan(g){
+  const b=g.getBBox(),m=$('#beeld').getScreenCTM().inverse().multiply(g.getScreenCTM());
+  const h=[[0,0],[1,0],[0,1],[1,1]].map(([i,j])=>new DOMPoint(b.x+i*b.width,b.y+j*b.height).matrixTransform(m)),x=Math.min(...h.map(q=>q.x)),y=Math.min(...h.map(q=>q.y));
+  return {x,y,width:Math.max(...h.map(q=>q.x))-x,height:Math.max(...h.map(q=>q.y))-y};
+}
+/** De las van dichtbij, in lengtedoorsnede. */
+function dichtSvg(){
+  const m=M(),o=O(),r=K.rups(m,o);
+  let s=T.dichtbij({m:m.id,o,r,t:MINDER?.25:tijd,weg,namen:A.namen,stil:MINDER});
+  if(A.waarden)s+=m.id==='punt'?tekst(10,44,`Q = ${komma(r.Q,0)} J`,{s:13,b:true,h:1,w:'Warmte'}):tekst(10,m.id==='mag'?44:24,`Q = ${komma(r.Q,2)} kJ/mm`,{s:13,b:true,h:1,w:'Warmte'})+tekst(10,m.id==='mag'?62:42,`plaat ${o.d} mm`,{s:12,k:'#55647e',h:1,w:'Instelling'});
+  return s;
+}
+/** Bij een vraag over kenmerken verraadt het beeld de methode niet. */
+const leegSvg=()=>`<rect x="40" y="250" width="186" height="34" fill="${STAAL}" stroke="${ink}" stroke-width="2"/><rect x="234" y="250" width="186" height="34" fill="${STAAL}" stroke="${ink}" stroke-width="2"/><path d="M226 250l8 34M234 250l-8 34" stroke="${ink}" stroke-width="1.5"/>${tekst(230,190,'?',{a:'middle',s:90,b:true,k:'#55647e'})}${tekst(230,320,'Welke lasmethode is dit?',{a:'middle',s:15})}`;
 function tekenBeeld(){
-  const svg=$('#beeld');svg.innerHTML=(A.m==='punt'?puntSvg():boogSvg())+'<g id="overlay"></g>';
+  const svg=$('#beeld');
+  if(A.leeg){svg.innerHTML=leegSvg();svg.setAttribute('aria-label','Twee platen met een vraagteken. Het beeld verschijnt na je antwoord.');waardenOnder(svg);return;}
+  svg.innerHTML=(A.dicht?dichtSvg():A.m==='punt'?puntSvg():boogSvg())+'<g id="overlay"></g>';
   let o='';
-  if(A.markeer){const g=[...svg.querySelectorAll(`[data-deel="${A.markeer}"]`)];if(g.length){const b=g[0].getBBox();o+=`<rect x="${b.x-6}" y="${b.y-6}" width="${b.width+12}" height="${b.height+12}" rx="6" fill="none" stroke="#f0b414" stroke-width="5" stroke-dasharray="9 5"/>`;}}
-  if(A.namen&&NAAMPOS[A.m])for(const [d,x,y,an] of NAAMPOS[A.m]){const g=svg.querySelector(`[data-deel="${d}"]`);if(!g)continue;const b=g.getBBox(),t=K.ONDERDELEN[A.m][d].naam,w=t.length*6.8+10;
+  if(A.markeer){const g=[...svg.querySelectorAll(`[data-deel="${A.markeer}"]`)];if(g.length){const b=vakVan(g[0]);o+=`<rect x="${b.x-6}" y="${b.y-6}" width="${b.width+12}" height="${b.height+12}" rx="6" fill="none" stroke="#f0b414" stroke-width="5" stroke-dasharray="9 5"/>`;}}
+  if(A.dicht){/* de namen staan al in het beeld van dichtbij */}
+  else if(A.namen&&NAAMPOS[A.m])for(const [d,x,y,an] of NAAMPOS[A.m]){const g=svg.querySelector(`[data-deel="${d}"]`);if(!g)continue;const b=vakVan(g),t=K.ONDERDELEN[A.m][d].naam,w=t.length*6.8+10;
     const x0=an==='end'?x-w:x,cx=b.x+b.width/2,cy=b.y+b.height/2,ax=cx<x0?x0:cx>x0+w?x0+w:cx;
     o+=`<line x1="${ax}" y1="${y-3}" x2="${cx}" y2="${cy}" stroke="${ink}" stroke-width="1"/><circle cx="${cx}" cy="${cy}" r="2.5" fill="${ink}"/><rect x="${x0}" y="${y-12}" width="${w}" height="18" rx="4" fill="#fff" stroke="${ink}"/>${tekst(x0+w/2,y+1,t,{a:'middle',s:11})}`;}
   else if(A.namen){const bezet=[];
-    for(const d of Object.keys(K.ONDERDELEN[A.m])){const g=svg.querySelector(`[data-deel="${d}"]`);if(!g)continue;const b=g.getBBox(),t=K.ONDERDELEN[A.m][d].naam,w=t.length*6.8+10;
+    for(const d of Object.keys(K.ONDERDELEN[A.m])){const g=svg.querySelector(`[data-deel="${d}"]`);if(!g)continue;const b=vakVan(g),t=K.ONDERDELEN[A.m][d].naam,w=t.length*6.8+10;
       let xx=Math.min(456-w/2,Math.max(4+w/2,b.x+b.width/2)),y=Math.max(14,b.y-10);
       const botst=()=>bezet.some(r=>Math.abs(r.x-xx)<(r.w+w)/2+2&&Math.abs(r.y-y)<20);
       for(let n=0;n<12&&botst();n++)y+=20;
       bezet.push({x:xx,y,w});o+=`<line x1="${xx}" y1="${y+6}" x2="${b.x+b.width/2}" y2="${b.y+b.height/2}" stroke="${ink}" stroke-width="1"/><rect x="${xx-w/2}" y="${y-12}" width="${w}" height="18" rx="4" fill="#fff" stroke="${ink}"/>${tekst(xx,y+1,t,{a:'middle',s:11})}`;}}
   svg.querySelector('#overlay').innerHTML=o;
   waardenOnder(svg);
-  svg.setAttribute('aria-label',`${M().naam}. ${K.OORDEEL[K.rups(M(),O()).oordeel].kort}.`);
+  svg.setAttribute('aria-label',A.ziet||`${M().naam}${A.dicht?', van dichtbij in doorsnede':''}. ${(A.m==='punt'?K.OORDEEL_PUNT:K.OORDEEL)[K.rups(M(),O()).oordeel].kort}.`);
 }
-function legenda(){$('#legenda').innerHTML=`<span><i style="background:${HEET};display:inline-block;width:12px;height:12px;border-radius:50%;border:1px solid ${ink};margin-right:5px;vertical-align:-1px"></i>gesmolten metaal</span><span><i style="background:${RUPS};display:inline-block;width:12px;height:12px;border:1px solid ${ink};margin-right:5px;vertical-align:-1px"></i>lasrups</span>`+(A.m==='mag'||A.m==='tig'?`<span><i style="background:${GAS};display:inline-block;width:12px;height:12px;border-radius:50%;margin-right:5px;vertical-align:-1px"></i>beschermgas</span>`:'')+(A.m==='bmbe'?`<span><i style="background:${SLAK};display:inline-block;width:12px;height:12px;border:1px solid ${ink};margin-right:5px;vertical-align:-1px"></i>slak</span>`:'');}
+function legenda(){$('#speel').hidden=A.leeg;$('#legenda').innerHTML=A.leeg?'':(`<span><i style="background:${HEET};display:inline-block;width:12px;height:12px;border-radius:50%;border:1px solid ${ink};margin-right:5px;vertical-align:-1px"></i>gesmolten metaal</span><span><i style="background:${RUPS};display:inline-block;width:12px;height:12px;border:1px solid ${ink};margin-right:5px;vertical-align:-1px"></i>lasrups</span><span><i style="background:#d9b48a;display:inline-block;width:12px;height:12px;border:1px solid ${ink};margin-right:5px;vertical-align:-1px"></i>verhit, niet gesmolten</span>`+(A.m==='mag'||A.m==='tig'?`<span><i style="background:${GAS};display:inline-block;width:12px;height:12px;border-radius:50%;margin-right:5px;vertical-align:-1px"></i>beschermgas</span>`:'')+(A.m==='bmbe'?`<span><i style="background:${SLAK};display:inline-block;width:12px;height:12px;border:1px solid ${ink};margin-right:5px;vertical-align:-1px"></i>slak</span>`:''));}
 let capNu='';
 function caption(f,t){const h=`<div class="f">${f}</div><div class="hand">${t}</div>`;if(h!==capNu){capNu=h;$('#caption').innerHTML=h;}}
 function tekenAlles(){tekenBeeld();if(TAB==='vrij')statusBij();}
 
 /* ---------- animatie ---------- */
-let laatst=null;
+let laatst=null,zichtbaar=true;
+if('IntersectionObserver'in window)new IntersectionObserver(l=>{zichtbaar=l.at(-1).isIntersecting;}).observe($('#stage'));   // buiten beeld staat de animatie stil
 function stap(ts){const dt=laatst==null?0:Math.min(0.1,(ts-laatst)/1000);laatst=ts;
-  if(!document.hidden&&A.speelt&&!MINDER){tijd+=dt;tekenAlles();}requestAnimationFrame(stap);}
+  if(!document.hidden&&zichtbaar&&A.speelt&&!MINDER){tijd+=dt;if(A.m!=='punt')weg+=dt*O().v*3.6;tekenAlles();}requestAnimationFrame(stap);}
 function zetSpelen(aan){A.speelt=aan;$('#speel').setAttribute('aria-pressed',String(!aan));$('#speel').textContent=aan?'Pauzeren':'Afspelen';}
 $('#speel').onclick=()=>zetSpelen(!A.speelt);
 const chip=(id,sl)=>{$(id).onclick=()=>{A[sl]=!A[sl];$(id).setAttribute('aria-pressed',String(A[sl]));if(TAB==='vrij')bewaarInst();tekenAlles();};};
-function syncChips(){$('#chipNamen').setAttribute('aria-pressed',String(A.namen));$('#chipWaarden').setAttribute('aria-pressed',String(A.waarden));
-  const vraag=TAB==='oefen'&&!!Q&&!Q.klaar;$('#chipNamen').hidden=vraag;$('#chipWaarden').hidden=vraag;}
-chip('#chipNamen','namen');chip('#chipWaarden','waarden');
+function syncChips(){$('#chipDicht').setAttribute('aria-pressed',String(A.dicht));$('#chipNamen').setAttribute('aria-pressed',String(A.namen));$('#chipWaarden').setAttribute('aria-pressed',String(A.waarden));
+  const vraag=TAB==='oefen'&&!!Q&&!Q.klaar;$('#chipDicht').hidden=TAB==='oefen';$('#chipNamen').hidden=vraag;$('#chipWaarden').hidden=vraag;}
+chip('#chipNamen','namen');
+$('#chipDicht').onclick=()=>{A.dicht=!A.dicht;if(A.dicht)A.namen=true;if(TAB==='vrij'){bewaarInst();}kiesDeel(null);syncChips();legenda();tekenAlles();};
+chip('#chipWaarden','waarden');
 
 /* ---------- tabbladen ---------- */
 let TAB='vrij';
 const tabs=[...document.querySelectorAll('nav.tabs button')];
 tabs.forEach((b,i)=>{b.onclick=()=>kiesTab(b.dataset.tab);b.onkeydown=e=>{if(e.key==='ArrowRight'||e.key==='ArrowLeft'){const n=tabs[(i+(e.key==='ArrowRight'?1:tabs.length-1))%tabs.length];n.focus();kiesTab(n.dataset.tab);}};});
 let bewaardBeeld=null;
-const kopie=()=>({m:A.m,namen:A.namen,waarden:A.waarden,inst:JSON.parse(JSON.stringify(A.inst)),speelt:A.speelt});
+const kopie=()=>({m:A.m,dicht:A.dicht,namen:A.namen,waarden:A.waarden,inst:JSON.parse(JSON.stringify(A.inst)),speelt:A.speelt});
 function kiesTab(t){
   if(t===TAB)return;
   if(TAB==='vrij')bewaardBeeld=kopie();
   TAB=t;tabs.forEach(x=>x.setAttribute('aria-selected',String(x.dataset.tab===t)));
-  A.markeer=null;A.verberg=false;clearTimeout(walkTimer);
-  if(t==='vrij'&&bewaardBeeld){const b=bewaardBeeld;Object.assign(A,{m:b.m,namen:b.namen,waarden:b.waarden,inst:JSON.parse(JSON.stringify(b.inst))});zetSpelen(b.speelt);}
+  A.markeer=null;A.verberg=false;A.leeg=false;A.ziet='';clearTimeout(walkTimer);
+  if(t==='vrij'&&bewaardBeeld){const b=bewaardBeeld;Object.assign(A,{m:b.m,dicht:b.dicht,namen:b.namen,waarden:b.waarden,inst:JSON.parse(JSON.stringify(b.inst))});zetSpelen(b.speelt);}
   if(t!=='vrij'&&!bewaardBeeld)bewaardBeeld=kopie();
+  if(t==='oefen')A.dicht=false;
   if(t==='uitleg')zetWalkBeeld();
   if(t==='oefen'&&Q&&!Q.klaar)beeldVoorVraag();
   render();
@@ -276,16 +299,24 @@ function render(){
   syncChips();legenda();tekenAlles();
 }
 
+/* ---------- een onderdeel aanklikken ---------- */
+const DEEL={...Object.fromEntries(K.METHODEN.map(m=>[m.id,{...K.ONDERDELEN[m.id],...K.DICHTBIJ[m.id]}]))};
+const deelNamen=()=>Object.keys(DEEL[A.m]).filter(d=>A.dicht?K.DICHTDELEN[A.m].includes(d):d in K.ONDERDELEN[A.m]);
+function kiesDeel(d){A.markeer=d;const u=$('#deeluitleg'),x=d&&DEEL[A.m][d];if(!u)return;
+  u.innerHTML=x?`<b>${esc(x.naam[0].toUpperCase()+x.naam.slice(1))}.</b> ${esc(x.wat)}`:'Kies een onderdeel of tik het aan in het beeld.';
+  $('#delen').innerHTML=deelNamen().map(k=>`<button type="button" class="chipbtn" data-kies="${k}" aria-pressed="${k===d}">${esc(DEEL[A.m][k].naam)}</button>`).join('');}
+$('#beeld').addEventListener('pointerdown',e=>{if(TAB!=='vrij')return;const g=e.target.closest('[data-deel]'),d=g&&g.dataset.deel;if(d&&deelNamen().includes(d)){kiesDeel(d);tekenAlles();}});
+
 /* ---------- Vrij proberen ---------- */
 function statusBij(){
   const el=$('#vstatus');if(!el)return;const m=M(),o=O(),r=K.rups(m,o),row=(a,b)=>`<tr><td>${a}</td><td>${b}</td></tr>`,OO=(m.id==='punt'?K.OORDEEL_PUNT:K.OORDEEL)[r.oordeel];
   if(m.id==='punt')el.innerHTML=row('Warmte Q = I² · R · t',`<b>${komma(r.Q,0)} J</b>`)+row('Goed gebied in dit lesmodel',`${r.min} tot ${r.max} J`)+row('Oordeel (schematisch)',`<span class="fasenaam">${OO.kort}</span>`);
-  else el.innerHTML=row('Vermogen P = U · I',`${komma(K.vermogen(o.U,o.I),0)} W`)+row(`Warmte-inbreng (k = ${komma(m.k,1)})`,`<b>${komma(r.Q,2)} kJ/mm</b>`)+row('Goed gebied in dit lesmodel',`${komma(r.min,2)} tot ${komma(r.max,2)} kJ/mm`)+row('Oordeel (schematisch)',`<span class="fasenaam">${OO.kort}</span>`);
+  else el.innerHTML=row('Vermogen P = U · I',`${komma(K.vermogen(o.U,o.I),0)} W`)+row(`Warmte-inbreng (k = ${komma(m.k,1)})`,`<b>${komma(r.Q,2)} kJ/mm</b>`)+row('Goed gebied in dit lesmodel',`${komma(r.min,2)} tot ${komma(r.max,2)} kJ/mm`)+(m.id==='mag'?row('Soort boog (draad 1,2 mm)',K.BOOG[K.boogsoort(o.U,o.I)].naam):'')+row('Oordeel (schematisch)',`<span class="fasenaam">${OO.kort}</span>`);
   caption(OO.kort[0].toUpperCase()+OO.kort.slice(1),`${OO.wat} ${r.oordeel==='goed'?'':OO.doe}`);
 }
 const sl=(id,label,min,max,stap,w,eenh)=>`<div class="schuif"><label for="${id}">${label} <span class="waarde" id="${id}w">${String(w).replace('.',',')} ${eenh}</span></label><input type="range" id="${id}" min="${min}" max="${max}" step="${stap}" value="${w}"></div>`;
 function renderVrij(){
-  A.markeer=null;A.verberg=false;
+  A.markeer=null;A.verberg=false;A.leeg=false;A.ziet='';
   const m=M(),o=O(),opties=K.METHODEN.map(x=>[x.id,x.naam]);
   const inh=m.id==='punt'?`${sl('vI','Lasstroom I',m.I[0],m.I[1],500,o.I,'A')}${sl('vt','Lastijd t',m.t[0],m.t[1],0.05,o.t,'s')}`:
     `${sl('vI','Lasstroom I',m.I[0],m.I[1],5,o.I,'A')}${sl('vU','Boogspanning U',m.U[0],m.U[1],1,o.U,'V')}${sl('vv','Lassnelheid v',m.v[0],m.v[1],0.5,o.v,'mm/s')}${sl('vd','Plaatdikte',K.DIKTE.min,K.DIKTE.max,1,o.d,'mm')}`;
@@ -300,8 +331,11 @@ function renderVrij(){
     ${inh}<div class="knoprij"><button type="button" class="btn sec" id="vstd">Terug naar de standaardinstelling</button></div>
     <table class="telling status"><tbody id="vstatus"></tbody></table>
     <p class="small">Schematisch lesmodel. Echte instellingen haal je uit de lasprocedure (WPS) en de handleiding van het apparaat.</p></section>
+    <section class="card"><h2>Onderdelen</h2><div class="knoprij" id="delen"></div><p id="deeluitleg" aria-live="polite"></p></section>
     <section class="card"><h2>Vier methodes naast elkaar</h2><div class="tabelvak"><table class="telling"><thead><tr><th></th><th>Bescherming</th><th>Toevoegmateriaal</th></tr></thead><tbody>
       ${K.METHODEN.map(x=>`<tr><td>${x.kort}</td><td>${esc(x.gas)}</td><td>${esc(x.toevoeg)}</td></tr>`).join('')}</tbody></table></div></section>`;
+  kiesDeel(null);
+  $('#delen').onclick=e=>{const b=e.target.closest('[data-kies]');if(!b)return;const d=b.dataset.kies;kiesDeel(A.markeer===d?null:d);tekenAlles();$(`#delen [data-kies="${d}"]`)?.focus();};
   const kies=id=>{A.m=id;bewaarInst();renderVrij();legenda();tekenAlles();};
   $('#vkies').onchange=e=>kies(e.target.value);
   const i=opties.findIndex(x=>x[0]===m.id),n=opties.length;$('#vvor').onclick=()=>kies(opties[(i+n-1)%n][0]);$('#vvol').onclick=()=>kies(opties[(i+1)%n][0]);
@@ -326,7 +360,8 @@ const WALK=[
       "license": "CC BY-SA 4.0",
       "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/"
   }},
-  {id:'tig',t:'4. TIG-lassen',m:'tig',namen:true,p:'Een <b>wolfraamelektrode</b> smelt niet af. Met de andere hand voeg je een <b>lasstaaf</b> toe. <b>Argon</b> beschermt het smeltbad. Langzaam, maar heel netjes en precies: voor rvs, aluminium en dunne plaat.',foto:{
+  {id:'boogsoorten',t:'4. Kort of open?',m:'mag',dicht:true,namen:true,zet:{U:29,I:270,v:8,d:8},p:'Bij MAG kiest de instelling hoe de draad afsmelt. Bij een <b>kortsluitboog</b> (weinig stroom) raakt de draad steeds het bad. Bij een <b>sproeiboog</b> (veel stroom en spanning) vliegen fijne druppels door de open boog. Daartussen vallen grote druppels en krijg je veel spatten. Kortsluitboog is goed voor dunne plaat, sproeiboog voor dikke plaat. Het beeld loopt vertraagd.'},
+  {id:'tig',t:'5. TIG-lassen',m:'tig',namen:true,p:'Een <b>wolfraamelektrode</b> smelt niet af. Met de andere hand voeg je een <b>lasstaaf</b> toe. <b>Argon</b> beschermt het smeltbad. Langzaam, maar heel netjes en precies: voor rvs, aluminium en dunne plaat.',foto:{
       "file": "tig-toorts-en-lasstaaf.webp",
       "width": 960,
       "height": 676,
@@ -337,7 +372,7 @@ const WALK=[
       "license": "Publiek domein",
       "licenseUrl": "https://creativecommons.org/publicdomain/mark/1.0/"
   }},
-  {id:'elektrode',t:'5. Elektrodelassen (BMBE)',m:'bmbe',namen:true,p:'BMBE betekent: booglassen met beklede elektrode. De <b>bekleding</b> smelt en ontleedt. Daarbij ontstaan gas en <b>slak</b>. Die beschermen de las. Geen gasfles nodig, dus ook buiten goed te gebruiken. Na het lassen tik je de slak eraf.',foto:{
+  {id:'elektrode',t:'6. Elektrodelassen (BMBE)',m:'bmbe',namen:true,p:'BMBE betekent: booglassen met beklede elektrode. De <b>bekleding</b> smelt en ontleedt. Daarbij ontstaan gas en <b>slak</b>. Die beschermen de las. Geen gasfles nodig, dus ook buiten goed te gebruiken. Na het lassen tik je de slak eraf.',foto:{
       "file": "beklede-elektrode-bij-buis.webp",
       "width": 614,
       "height": 495,
@@ -348,12 +383,23 @@ const WALK=[
       "license": "CC BY 3.0",
       "licenseUrl": "https://creativecommons.org/licenses/by/3.0/"
   }},
-  {id:'plus-min',t:'6. Plus of min?',m:'tig',namen:true,p:'Het lasapparaat heeft een <b>+</b> en een <b>−</b> aansluiting. Bij <b>MAG</b> zit de toorts aan de +: de draad smelt dan goed af. Bij <b>TIG</b> zit de toorts aan de −: zo blijft de wolfraamelektrode koel en wordt het werkstuk heet. Bij <b>BMBE</b> staat op de doos van de elektroden welke pool je gebruikt; basische elektroden las je meestal aan de +. Aluminium TIG-las je met <b>wisselstroom</b>: die breekt de oxidehuid open.'},
-  {id:'gas',t:'7. Welk gas?',m:'mag',namen:true,p:'Het <b>beschermgas</b> hangt af van het metaal. Staal: <b>menggas</b> (argon met 18% CO₂) of zuiver CO₂: dat is MAG. Roestvast staal: argon met een beetje CO₂ of zuurstof. Aluminium: zuiver <b>argon</b>, dat is MIG. Bij TIG gebruik je bijna altijd argon. Op de fles zit een <b>drukregelaar</b>: daarmee stel je de gasstroom in. Vuistregel bij MAG: 8 tot 10 liter per minuut bij een korte boog (kortsluitboog), 14 tot 16 liter per minuut bij een lange, open boog.'},
-  {id:'lasnaden',t:'8. Lasnaden en posities',m:'mag',namen:true,p:'Platen kun je op verschillende manieren verbinden. <b>Stompe naad</b>: kant tegen kant. Bij dikke plaat slijp je eerst een <b>V-naad</b> zodat je tot onderin kunt lassen. <b>Hoeknaad</b>: twee platen haaks op elkaar. <b>Overlapnaad</b>: platen over elkaar. Lassen <b>onder de hand</b> (plaat plat, PA) is het makkelijkst. Verticaal (PF omhoog) en <b>boven het hoofd</b> (PE) zijn moeilijker: het smeltbad wil naar beneden lopen.'},
-  {id:'steken-trekken',t:'9. Duwend of trekkend',m:'mag',p:'Je kunt de toorts iets schuin houden. <b>Stekend</b> of duwend (de toorts wijst in de lasrichting): een vlakke, brede rups met weinig inbranding. Goed voor dunne plaat. <b>Trekkend</b> (de toorts wijst naar de rups): diepere inbranding en een hogere rups. Bij BMBE las je trekkend, zodat de slak niet voor het smeltbad uit loopt.'},
-  {id:'warmte-inbreng',t:'10. De warmte-inbreng',m:'mag',p:'Hoeveel warmte komt er per millimeter las? <span class="formule">Q = k · U · I : v</span>. U is de spanning, I de stroom, v de lassnelheid en k het <b>thermisch rendement</b> (0,8 bij MAG en BMBE, 0,6 bij TIG). Te weinig warmte: geen binding. Te veel: doorbranden en vervormen. Probeer het in Vrij proberen.'},
-  {id:'puntlassen',t:'11. Puntlassen',m:'punt',namen:true,p:'Bij <b>puntlassen</b> knijpen twee <b>koperen elektroden</b> twee platen samen. Een heel grote stroom loopt een fractie van een seconde. Door de weerstand tussen de platen ontstaat warmte: <span class="formule">Q = I² · R · t</span>. Er ontstaat een <b>lasklont</b>. Autofabrieken gebruiken dit met robots.',foto:{
+  {id:'plus-min',t:'7. Plus of min?',m:'tig',namen:true,p:'Het lasapparaat heeft een <b>+</b> en een <b>−</b> aansluiting. Bij <b>MAG</b> zit de toorts aan de +: de draad smelt dan goed af. Bij <b>TIG</b> zit de toorts aan de −: zo blijft de wolfraamelektrode koel en wordt het werkstuk heet. Bij <b>BMBE</b> staat op de doos van de elektroden welke pool je gebruikt; basische elektroden las je meestal aan de +. Aluminium TIG-las je met <b>wisselstroom</b>: die breekt de oxidehuid open.'},
+  {id:'gas',t:'8. Welk gas?',m:'mag',namen:true,p:'Het <b>beschermgas</b> hangt af van het metaal. Staal: <b>menggas</b> (argon met 18% CO₂) of zuiver CO₂: dat is MAG. Roestvast staal: argon met een beetje CO₂ of zuurstof. Aluminium: zuiver <b>argon</b>, dat is MIG. Bij TIG gebruik je bijna altijd argon. Op de fles zit een <b>drukregelaar</b>: daarmee stel je de gasstroom in. Vuistregel bij MAG: 8 tot 10 liter per minuut bij een korte boog (kortsluitboog), 14 tot 16 liter per minuut bij een lange, open boog.'},
+  {id:'lasnaden',t:'9. Lasnaden en posities',m:'mag',namen:true,p:'Platen kun je op verschillende manieren verbinden. <b>Stompe naad</b>: kant tegen kant. Bij dikke plaat slijp je eerst een <b>V-naad</b> zodat je tot onderin kunt lassen. <b>Hoeknaad</b>: twee platen haaks op elkaar. <b>Overlapnaad</b>: platen over elkaar. Lassen <b>onder de hand</b> (plaat plat, PA) is het makkelijkst. Verticaal (PF omhoog) en <b>boven het hoofd</b> (PE) zijn moeilijker: het smeltbad wil naar beneden lopen.'},
+  {id:'steken-trekken',t:'10. Duwend of trekkend',m:'mag',p:'Je kunt de toorts iets schuin houden. <b>Stekend</b> of duwend (de toorts wijst in de lasrichting): een vlakke, brede rups met weinig inbranding. Goed voor dunne plaat. <b>Trekkend</b> (de toorts wijst naar de rups): diepere inbranding en een hogere rups. Bij BMBE las je trekkend, zodat de slak niet voor het smeltbad uit loopt.'},
+  {id:'warmte-inbreng',t:'11. De warmte-inbreng',m:'mag',p:'Hoeveel warmte komt er per millimeter las? <span class="formule">Q = k · U · I : v</span>. U is de spanning, I de stroom, v de lassnelheid en k het <b>thermisch rendement</b> (0,8 bij MAG en BMBE, 0,6 bij TIG). Te weinig warmte: geen binding. Te veel: doorbranden en vervormen. Probeer het in Vrij proberen.'},
+  {id:'warmtezone',t:'12. Naast het smeltbad',m:'mag',dicht:true,namen:true,p:'Kijk van dichtbij. Naast het gesmolten metaal ligt een strook die <b>wel heet werd, maar niet smolt</b>. Dat is de <b>warmte-beïnvloede zone</b>. Het staal verandert daar van binnen: de korrels groeien of het staal wordt hard. Hard staal kan scheuren. Meer daarover zie je bij <a href="verdieping.html#lasstructuur/uitleg">Staal rond de las</a>.',foto:{
+      "file": "macro-v-las.webp",
+      "width": 960,
+      "height": 720,
+      "alt": "Doorgezaagde las in een dikke stalen plaat, naast een rolmaat. De las heeft de vorm van een V. Langs de rand loopt een donkere strook.",
+      "caption": "Een echte las in staal van 40 mm dik: doorgezaagd, geslepen en geëtst. a = las, b = plaat, c = onderkant, d = bovenkant, e = smeltlijn. Bij f zie je de donkere warmte-beïnvloede zone.",
+      "author": "Alu.cz",
+      "source": "https://commons.wikimedia.org/wiki/File:V-butt-weld.jpg",
+      "license": "Publiek domein",
+      "licenseUrl": "https://creativecommons.org/publicdomain/mark/1.0/"
+  }},
+  {id:'puntlassen',t:'13. Puntlassen',m:'punt',namen:true,p:'Bij <b>puntlassen</b> knijpen twee <b>koperen elektroden</b> twee platen samen. Een heel grote stroom loopt een fractie van een seconde. Door de weerstand tussen de platen ontstaat warmte: <span class="formule">Q = I² · R · t</span>. Er ontstaat een <b>lasklont</b>. Autofabrieken gebruiken dit met robots.',foto:{
       "file": "puntlasmachine-werkplaats.webp",
       "width": 721,
       "height": 960,
@@ -364,10 +410,10 @@ const WALK=[
       "license": "CC BY-SA 2.5",
       "licenseUrl": "https://creativecommons.org/licenses/by-sa/2.5/"
   }},
-  {id:'veilig',t:'12. Veilig lassen',m:'mag',p:'Draag een <b>lashelm</b> met een donker filter en bedek je huid: uv-straling verbrandt ogen en huid. Zuig de <b>lasrook</b> af: na jaren kun je er ernstig ziek van worden. Haal alles weg wat kan branden en zet een blusmiddel klaar. Zet de <b>massaklem</b> goed vast, dicht bij de las. Zet <b>gasflessen</b> rechtop vast met een ketting.'},
+  {id:'veilig',t:'14. Veilig lassen',m:'mag',p:'Draag een <b>lashelm</b> met een donker filter en bedek je huid: uv-straling verbrandt ogen en huid. Zuig de <b>lasrook</b> af: na jaren kun je er ernstig ziek van worden. Haal alles weg wat kan branden en zet een blusmiddel klaar. Zet de <b>massaklem</b> goed vast, dicht bij de las. Zet <b>gasflessen</b> rechtop vast met een ketting.'},
 ];
 let W=0,walkTimer=null;
-function zetWalkBeeld(){const w=WALK[W];A.m=w.m;A.inst=std();A.namen=!!w.namen;A.waarden=true;A.markeer=w.markeer||null;A.verberg=false;zetSpelen(!MINDER);
+function zetWalkBeeld(){const w=WALK[W];A.m=w.m;A.dicht=!!w.dicht;A.inst=std();Object.assign(A.inst[A.m],w.zet||{});A.namen=!!w.namen;A.waarden=true;A.markeer=w.markeer||null;A.verberg=false;zetSpelen(!MINDER);
   caption(w.t.replace(/^\d+\.\s*/,''),w.p.replace(/<[^>]+>/g,'').split('. ')[0]+'.');syncChips();legenda();}
 function renderUitleg(){
   const w=WALK[W], foto=w.foto;
@@ -415,14 +461,14 @@ function beeldVoorVraag(){
   for(const k of ['U','I','v','t'])if(b[k]!=null)x[k]=b[k];
   if(b.oordeel==='koud'){if(m.id==='punt'){x.I=m.I[0];x.t=m.t[0];}else{x.I=m.I[0];x.v=m.v[1];}}
   if(b.oordeel==='heet'){if(m.id==='punt'){x.I=m.I[1];x.t=m.t[1];}else{x.I=m.I[1];x.v=m.v[0];x.d=3;}}
-  A.markeer=b.markeer||null;A.namen=false;A.waarden=false;A.verberg=!!b.verberg;
+  A.markeer=b.markeer||null;A.namen=false;A.waarden=false;A.verberg=!!b.verberg;A.leeg=!!b.leeg;A.ziet=b.ziet||'Beeld bij de vraag.';A.dicht=false;
   zetSpelen(!MINDER);syncChips();legenda();
   caption(`Vraag ${R.i+1} van ${ROUND_LEN}`,b.voorAntwoord?'Kijk goed naar het beeld.':'Het beeld hoort bij het onderwerp.');
 }
 function renderOefen(){
   if(R&&R.klaar)return renderResultaat();
   if(Q)return renderVraag();
-  A.markeer=null;A.verberg=false;A.waarden=true;
+  A.markeer=null;A.verberg=false;A.leeg=false;A.ziet='';A.waarden=true;
   const next=K.NIVEAUS.find(l=>!PROG[l.id]?.mastered)||K.NIVEAUS.at(-1);
   caption('Oefenen','Kies een onderdeel van het leerpad.');
   $('#left').innerHTML=`<section class="card"><h2>Leerpad</h2>
@@ -434,9 +480,9 @@ function renderOefen(){
     <p class="small">Een ronde is ${ROUND_LEN} vragen. Met ${MASTER} foutloos beheers je het onderdeel. Je voortgang blijft bewaard in deze browser.</p></section>`;
   $('#left').querySelectorAll('[data-start]').forEach(b=>b.onclick=()=>startRonde(+b.dataset.start));
 }
-function startRonde(id){R={level:id,i:0,goed:0,fout:0,hints:0,support:'full',streak:0,res:[]};$('#score').textContent='';nieuweVraag();}
+function startRonde(id){R={level:id,i:0,goed:0,fout:0,hints:0,support:'full',streak:0,res:[],gehad:new Set()};$('#score').textContent='';nieuweVraag();}
 function nieuweVraag(){
-  Q=K.maakVraag(R.level);Q.stap=0;Q.fout=false;Q.klaar=false;Q.voorgedaan=false;
+  Q=K.maakVraag(R.level,Math.random,R.gehad);Q.stap=0;Q.fout=false;Q.klaar=false;Q.voorgedaan=false;
   Q.zicht=Q.stappen.map(s=>R.support!=='none'||!s.tussen);
   if(!Q.zicht.some(Boolean))Q.zicht[Q.zicht.length-1]=true;
   Q.stap=Q.zicht.indexOf(true);
@@ -462,12 +508,15 @@ function stapHtml(s,i){
   return `<section class="card step ${klaar?'done':''}"><h3><span class="num">${klaar?'✓':nr}</span>${fx(s.titel)}</h3>
     ${!klaar?hint(staphint(s)):''}${inv}<div class="fb" id="fb${i}" aria-live="polite"></div></section>`;
 }
+function vraagfoto(f){const w=WALK.find(x=>x.id===f.stap).foto;
+  return `<figure class="laspraktijk"><img src="beelden/${w.file}" width="${w.width}" height="${w.height}" alt="${esc(f.alt)}"><figcaption><small>Foto: <a href="${w.source}">${w.author}</a> · <a href="${w.licenseUrl}">${w.license}</a> · verkleind.</small></figcaption></figure>`;}
 function renderVraag(){
   const L=K.NIVEAUS.find(l=>l.id===R.level);
   $('#left').innerHTML=`<div class="qhead"><span>${L.id}. ${L.titel} · vraag ${R.i+1} van ${ROUND_LEN}</span><span class="tag">${esc(Q.tag)}</span>${supportDots()}<span class="grow"></span><button type="button" class="link" id="voordoen">Doe alles voor</button><button type="button" class="link" id="stop">Stoppen</button></div>
     <div class="prompt"><div class="ask">${fx(Q.vraag)}</div><div class="big" style="font-size:clamp(1.3rem,3.4vw,1.8rem)">${fx(Q.groot)}</div></div>
+    ${Q.foto?vraagfoto(Q.foto):''}
     ${Q.stappen.map(stapHtml).join('')}<div id="nextwrap"></div>`;
-  $('#stop').onclick=()=>{R=null;Q=null;A.markeer=null;A.verberg=false;A.waarden=true;zetSpelen(!MINDER);render();};
+  $('#stop').onclick=()=>{R=null;Q=null;A.markeer=null;A.verberg=false;A.leeg=false;A.ziet='';A.waarden=true;zetSpelen(!MINDER);render();};
   $('#voordoen').onclick=voordoen;$('#voordoen').hidden=Q.klaar;
   $('#left').querySelectorAll('[data-hint]').forEach(b=>b.onclick=()=>{b.nextElementSibling.hidden=false;b.remove();R.hints++;});
   $('#left').querySelectorAll('.choice:not([disabled])').forEach(b=>b.onclick=()=>{
@@ -496,8 +545,8 @@ function afronden(){
   Q.melding=Q.voorgedaan?'':adapt(schoon);
   $('#score').textContent=`${R.goed} van ${R.i+1} foutloos`;
   if(Q.beeld.markeer)A.namen=true;
-  A.waarden=true;A.verberg=false;
-  renderVraag();syncChips();tekenAlles();
+  A.waarden=true;A.verberg=false;A.leeg=false;A.ziet='';
+  renderVraag();syncChips();legenda();tekenAlles();
 }
 function toonAfsluiting(){
   const laatste=R.i===ROUND_LEN-1;

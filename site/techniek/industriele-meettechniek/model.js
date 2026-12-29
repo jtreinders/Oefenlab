@@ -1,3 +1,4 @@
+import {telegram} from '../mechatronica/embedded-model.js';
 import { response } from '../regeltechnieklab/model.js';
 import { c, scan } from '../plclab/kern.js';
 
@@ -110,8 +111,10 @@ export function position(sensor, p, k) {
   if (sensor === 'pot') return { value: x, raw: [k.excite * x / 100, 'V', 'Loperspanning'] };
   const strength = { inductive: k.targetMaterial === 'metaal' ? 1 : 0,
     capacitive: { metaal: 1, kunststof: 0.42, magneet: 1 }[k.targetMaterial],
+    reflective: { metaal: .85, kunststof: .5, magneet: .22 }[k.targetMaterial],
     hall: k.targetMaterial === 'magneet' ? 1 : 0 }[sensor];
-  const field = strength * Math.exp(-x / (sensor === 'capacitive' ? 32 : 20));
+  const field = sensor === 'reflective' ? strength / (1 + (x / 20) ** 2)
+    : strength * Math.exp(-x / (sensor === 'capacitive' ? 32 : 20));
   return { value: field > 0.05 ? x : null, raw: [field >= k.threshold / 100 ? 1 : 0, '', 'Schakeluitgang'],
     extra: [field * 100, '%', 'Veldsignaal'] };
 }
@@ -127,6 +130,15 @@ export function encoder(angle, rpm, lines, mode) {
     gray: (index ^ (index >> 1)).toString(2).padStart(Math.ceil(Math.log2(lines)), '0'),
     channel, pulses: Math.abs(rpm) / 60 * lines, rpm, index: wrap(step, lines * 4) === 0 ? 1 : 0
   };
+}
+
+export function magneticAngle(angle, rpm, gap, sectors) {
+  const magnitude = 50 / (1 + (gap / 2) ** 3);
+  const a = angle * tau / 360;
+  const bx = magnitude * Math.cos(a), by = magnitude * Math.sin(a);
+  const phase = wrap(Math.atan2(by,bx) * 360 / tau,360);
+  return {value:magnitude >= 5 ? Math.floor((phase+1e-10)*sectors/360)%sectors*360/sectors : null,
+    bx,by,rpm,raw:[magnitude,'mT','Veldsterkte op chip'],extra:[360/sectors,'°','Sectorresolutie']};
 }
 
 export function vibration(p, k) {
@@ -150,8 +162,14 @@ export function spectrum(samples, fs) {
   });
 }
 
-export function wave(shape, cycles) {
+export function uartLevels(data) {
+  return telegram('UART',data).frames.map(frame => frame.lines[0]);
+}
+
+const uartDefault = uartLevels(0x53);
+export function wave(shape, cycles, levels = uartDefault) {
   const x = wrap(cycles, 1);
+  if (shape === 'uart') return levels[Math.floor(x * levels.length)];
   if (shape === 'block') return x < 0.5 ? 1 : -1;
   if (shape === 'triangle') return 1 - 4 * Math.abs(wrap(x + 0.25, 1) - 0.5);
   if (shape === 'saw') return 2 * x - 1;
@@ -163,6 +181,12 @@ export function trigger(k, measuredAmplitude = k.amplitude) {
   if (amplitude <= 0) return null;
   const phase = k.triggerChannel === 'b' ? k.phase / 360 : 0;
   const v = k.triggerLevel / amplitude;
+  if (k.shape === 'uart') {
+    if (v<=0 || v>=1) return null;
+    const levels = uartLevels(k.uartByte ?? 0x53);
+    const i = levels.findIndex((bit,j) => bit===+!k.falling && levels[(j-1+levels.length)%levels.length]!==bit);
+    return i < 0 ? null : wrap(i/levels.length-phase,1);
+  }
   if (Math.abs(v) >= 1) return null;
   let crossing;
   if (k.shape === 'block') crossing = k.falling ? 0.5 : 0;

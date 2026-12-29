@@ -24,7 +24,8 @@ def check_page(page, base, lab, size):
     assert page.get_by_role("tab", name="Vrij proberen").get_attribute("aria-selected") == "true"
     page.get_by_role("link", name="Terug naar Techniek").wait_for()
     ids = page.locator("#module option").evaluate_all("(options) => options.map(o=>o.value)")
-    assert len(ids) == 9
+    assert len(set(ids)) == len(ids) and len(ids) >= 10
+    assert ("roerdoorsnede" if lab == LABS[0] else "vluchtfasen") in ids
     for module in ids:
         page.select_option("#module", module)
         no_overflow(page)
@@ -64,7 +65,7 @@ def check_page(page, base, lab, size):
         no_overflow(page)
         page.get_by_role("tab", name="Vrij proberen").click()
         assert field.input_value() == field.get_attribute("min")
-    print(f"{lab} · Chromium {size} px · negen onderdelen, alle grafieken en werkvormen")
+    print(f"{lab} · Chromium {size} px · {len(ids)} onderdelen, alle grafieken en werkvormen")
 
 
 def exercise_round(page, base, lab):

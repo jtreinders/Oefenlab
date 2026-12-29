@@ -283,5 +283,28 @@ export const lagen = maak({
   }
 });
 
-registreer({ 'schip-beker': beker, 'schip-ei': ei, 'schip-rand': rand, 'schip-duikelaar': duikelaar, 'schip-bakje': bakje, 'schip-tas': tas, 'schip-rubberboot': rubberboot, 'schip-ober': ober, 'schip-houtschroef': houtschroef, 'schip-blad': blad, 'schip-muur': muur,
+export const handroer = maak({
+  duur: 16000, hoogte: 206, naam: 'Een hand in de wind. Vlak gebeurt er niets, schuin wordt de hand opzij geduwd.',
+  teksten: ['Je houdt je hand vlak in de wind. De lucht gaat er aan twee kanten langs.', 'Je kantelt je hand een beetje. Hij buigt de lucht naar beneden af.', 'De lucht gaat omlaag, dus je hand wordt omhoog geduwd.', 'Een roer doet dit met water, alleen dan opzij. Het hek van het schip schuift weg.'],
+  teken(p, k) {
+    const h = 20 * k(1), w = k(3), y = 104 - 26 * k(2) * (1 - w), buig = 58 * k(1); let s = '';
+    for (const o of [-46, -22, 22, 46]) { const q = o * (1 - Math.abs(o) / 260), eind = o + buig * (1 - Math.abs(o) / 90); s += `<path d="M16 ${f1(104 + o)}H130C190 ${f1(104 + q)} 210 ${f1(104 + q + buig * .25)} 340 ${f1(104 + eind)}" fill="none" stroke="${KOUD}" stroke-width="3" stroke-dasharray="14 8" stroke-dashoffset="${f1(-p * 90)}"/>`; }
+    s += schijn(1 - w, draai(h, 190, y, vlak(150, y - 8, 82, 16, HUID, 8) + vlak(226, y - 11, 40, 22, VAK, 4)));
+    s += schijn(w, draai(20, 180, 104, `<path d="M130 104Q136 90 160 90Q200 92 240 104Q200 116 160 118Q136 118 130 104Z" fill="${VAK}" stroke="${INKT}" stroke-width="3"/>` + rond(158, 104, 5, '#fff')));
+    if (k(2) > .1) s += pijl(180, y - 16, 0, -56, GOED, 7); return s + schijn(w, tekst(196, 42, 'hek gaat opzij', { a: 'start', b: 1, k: GOED }));
+  }
+});
+export const schans = maak({
+  duur: 17000, hoogte: 206, naam: 'Een skateboarder rijdt een flauwe helling af en blijft op de baan. Bij een steile helling schiet hij los.',
+  teksten: ['Een skateboarder rijdt op een vlak dak met een flauwe helling erachter.', 'De helling is flauw. De skateboarder blijft op de baan en volgt de vorm.', 'Nu is de helling heel steil. De skateboarder schiet rechtdoor en raakt los.', 'Zo gaat het ook met water langs een roer. Onder de losse stroming ontstaan wervels.'],
+  teken(p, k) {
+    const st = k(2), d = 44 + 66 * st, pad1 = [[14, 74], [130, 74], [330, 74 + d], [330, 190], [14, 190]];
+    let s = pad(pad1, INKT, 3, ZACHT, true); const u = st > .02 ? st : k(1), x = st > .02 ? 70 + 200 * u : 70 + 180 * u, v = x > 130 ? (x - 130) / 200 * (st > .02 ? 30 : d) : 0, los = st > .02 && x > 135;
+    s += schijn(1 - k(3), draai(los ? 6 : x > 130 ? 12 : 0, x, 74 + v, lijn(x - 20, 66 + v, x + 20, 66 + v, HOUT, 6) + rond(x - 12, 71 + v, 4, INKT) + rond(x + 12, 71 + v, 4, INKT) + zet(x, 63 + v, mens(0, 0), .5)));
+    s += schijn(k(3), `<path d="M14 58H130Q220 62 344 86M14 40H130Q220 42 344 60" fill="none" stroke="${KOUD}" stroke-width="4"/>` + [[226, 98], [272, 118]].map(([a, b], i) => draai(p * 200 + i * 90, a, b, `<path d="M${a - 12} ${b}a12 12 0 1 0 12-12" fill="none" stroke="${FOUT}" stroke-width="3.5"/>`)).join('') + tekst(90, 28, 'water', { b: 1, k: '#2c6f9f' }) + tekst(80, 140, 'roerblad', { b: 1 }));
+    return s + (st > .8 && k(3) < .2 ? tekst(300, 58, 'los!', { b: 1, k: FOUT, s: 18 }) : '');
+  }
+});
+
+registreer({ 'schip-hand': handroer, 'schip-schans': schans, 'schip-beker': beker, 'schip-ei': ei, 'schip-rand': rand, 'schip-duikelaar': duikelaar, 'schip-bakje': bakje, 'schip-tas': tas, 'schip-rubberboot': rubberboot, 'schip-ober': ober, 'schip-houtschroef': houtschroef, 'schip-blad': blad, 'schip-muur': muur,
   'schip-spuit': spuit, 'schip-inklap': inklap, 'schip-peddel': peddel, 'schip-driehoek': driehoek, 'schip-snoer': snoer, 'schip-kranen': kranen, 'schip-kaarten': kaarten, 'schip-badgolf': badgolf, 'schip-waterski': waterski, 'schip-flesje': flesje, 'schip-ballon': ballon, 'schip-lagen': lagen });

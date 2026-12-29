@@ -112,17 +112,66 @@
   }
 
   function uitlegLink(l, bankLd) {
+    if (LAB.onderdelen && LAB.onderdelen[l.id]) return LAB.bestand + '#' + LAB.onderdelen[l.id] + '/uitleg';
     if (LAB.uitleg && LAB.uitleg[l.id]) return LAB.uitleg[l.id];
     if (bankLd && bankLd.lab && bankLd.lab[0]) return bankLd.lab[0];   // vanuit toetslab/, dus ook vanuit leren/ geldig
     return LAB.bestand;
   }
   function oefenLink(url) {
+    if (LAB.onderdelen) return url.replace(/\/uitleg$/, '/' + LAB.oefen);
     if (LAB.oefen === 'tab') return /tab=uitleg/.test(url) ? url.replace('tab=uitleg', 'tab=oefen') : url + (url.indexOf('?') < 0 ? '?' : '&') + 'tab=oefen';
     if (LAB.oefen === 'hash') return url.split('#')[0] + '#oefen';
     return url;
   }
 
+  function kiesNiveau() {
+    var banken = Object.values(BANKEN);
+    if (!banken.some(function (b) { return (b.niveaus || []).includes('hbo'); })) return;
+    var lijst = [
+      {id:'vmbo-bk', naam:'vmbo basis', ook:['vmbo','basis']},
+      {id:'vmbo-kgt', naam:'vmbo kader', ook:['kader']},
+      {id:'vmbo-gt', naam:'vmbo gl/tl', ook:['gt']},
+      {id:'havo', naam:'havo/vwo', ook:['hv','vwo']},
+      {id:'mbo-23', naam:'mbo 2/3', ook:['mbo']},
+      {id:'mbo-4', naam:'mbo 4'},
+      {id:'hbo', naam:'hbo/wo', ook:['hbo/wo']}
+    ];
+    var sleutel = 'leren-niveau-' + LAB.id, eigen;
+    try { eigen = localStorage.getItem(sleutel); } catch (e) {}
+    var niveau = Niveau.start(lijst, eigen);
+    var label = document.createElement('label'), menu = document.createElement('select');
+    label.textContent = 'Niveau ';
+    lijst.forEach(function (n) { menu.add(new Option(n.naam, n.id)); });
+    menu.value = niveau;
+    menu.onchange = function () {
+      Niveau.bewaar(lijst, menu.value);
+      try { localStorage.setItem(sleutel, menu.value); } catch (e) {}
+      var url = new URL(location.href);
+      url.searchParams.set('niveau', menu.value);
+      location.assign(url.href);
+    };
+    label.appendChild(menu);
+    $('#z-tabs').before(label);
+    // Filter vóór het maken van kaarten, oefenreeksen en toetsen.
+    banken.forEach(function (b) {
+      if (b.vragen) b.vragen = b.vragen.filter(function (q) {
+        var codes = q.niv || b.niveaus;
+        return !codes || codes.includes(niveau) ||
+          (niveau === 'vmbo-gt' && codes.includes('vmbo-kgt')) ||
+          (niveau === 'vmbo-kgt' && codes.includes('vmbo-bk'));
+      });
+    });
+    return niveau;
+  }
+
   function start() {
+    var niveau = kiesNiveau();
+    if (niveau) {
+      SLEUTEL += "_" + niveau;
+      STAAT = laad(SLEUTEL, STAAT);
+      STAAT.kaarten = STAAT.kaarten || {};
+      STAAT.ld = STAAT.ld || {};
+    }
     LAB.banken.forEach(function (bk) {
       var bank = BANKEN[bk.bank];
       if (!bank) return;
@@ -139,11 +188,16 @@
           kaarten: bank.generatief ? [] : maakKaarten(bank, ldId),
           vragen: bank.generatief ? [] : (bank.vragen || []).filter(function (q) { return q.ld === ldId && bruikbareVraag(q); })
         };
+        if (niveau && !item.generatief && !item.kaarten.length && !item.vragen.length) return;
         LD.push(item); LDKEY[key] = item;
       });
     });
     if (!LD.length) {
       $('#p-kies').hidden = false;
+      if (niveau) {
+        $('#p-kies').textContent = 'Voor dit niveau zijn er nog geen kaarten of vragen. Kies bovenaan een ander niveau of ga terug naar het lab.';
+        return;
+      }
       $('#z-labs').innerHTML = feedback('fout', 'De leerdoelen konden niet geladen worden.', 'Ververs de pagina. Lukt het dan nog niet? Ga terug naar het lab.');
       return;
     }

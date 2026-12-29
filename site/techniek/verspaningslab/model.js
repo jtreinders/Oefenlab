@@ -62,7 +62,9 @@ export function spaan(p, tijd) {
   const hoek = 90 - p.spaanhoek - p.vrijloop;
   const type = p.snede === 'Onderbroken' || p.materiaal === 'Gietijzer' ? 'Onderbroken spaan'
     : p.snelheid < 55 && p.materiaal === 'Constructiestaal' ? 'Opbouwsnijkant mogelijk' : 'Continue spaan';
-  return {hoek, type, slijtage: begrens(p.snijtijd / 20 * p.snelheid / 170), fase: fase(tijd, 2)};
+  const kracht=(p.voeding??.15)*(p.diepte??2)*[1800,700,1200][materialen.indexOf(p.materiaal)];
+  const ra=1000*(p.voeding??.15)**2/(32*(p.radius??.8));
+  return {kracht,ra,vermogen:kracht*p.snelheid/60000,hoek, type, slijtage: begrens(p.snijtijd / 20 * p.snelheid / 170), fase: fase(tijd, 2)};
 }
 
 export function rekenen(p) {

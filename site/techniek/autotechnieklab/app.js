@@ -1,6 +1,7 @@
 import { clamp, sampleStep } from './model.js';
 import { lessons, settingsFor } from './lessen.js';
-import { draw, viewBox } from './beeld.js';
+import { draw, onderdelenOp, viewBox } from './beeld.js';
+import { onderdelen } from './onderdelen.js';
 import { graphs, simulation, spatialContext, number, readings, describe } from './meting.js';
 import { maakOefenen } from '../oefenen/oefenen.js';
 import { oefenmodules, decimalen } from './oefenmodel.js';
@@ -33,6 +34,7 @@ let running = '';
 let visible = true;
 let lastTime = 0;
 let elapsed = 0;
+let gekozen = null; // aangeklikt onderdeel in de tekening
 
 const state = () => states[id];
 const lesson = () => lessons[id];
@@ -119,6 +121,7 @@ function toonPraktijkfoto() {
 function navigate(nextId, nextMode, fromHistory = false) {
   if (nextId === id && nextMode === mode) return;
   stop();
+  if (nextId !== id) gekozen = null;
   id = nextId;
   mode = nextMode;
   if (!fromHistory) history.pushState(null, '', `#${id}/${mode}`);
@@ -132,7 +135,9 @@ function navigate(nextId, nextMode, fromHistory = false) {
   }
   work.setAttribute('aria-labelledby', `tab-${mode}`);
   $('#indeling').classList.toggle('oefenen', mode === 'oefen');
-  $('#meten').hidden = mode === 'oefen';
+  $('#meten').hidden = $('#onderdelen').hidden = mode === 'oefen';
+  if (mode === 'oefen') $('#onderdeeltekst').hidden = true;
+  picture.classList.toggle('aanklikbaar', mode !== 'oefen');
   document.querySelector('.bediening').hidden = document.querySelector('.tijdregel').hidden = mode === 'oefen';
   toonPraktijkfoto();
   if (mode === 'oefen') renderPractice();
@@ -157,6 +162,8 @@ function rebuild(settings, position) {
   time.max = frames.length - 1;
   $('#beeldtitel').textContent = lesson().visual;
   renderGraphs();
+  index = 0;
+  toonOnderdelen();
   seek(typeof position === 'function' ? position() : position, true);
 }
 
@@ -166,7 +173,7 @@ function seek(next, announce = false) {
   if (mode === 'uitleg') state().lessonPosition = index;
   const frame = frames[index];
   picture.setAttribute('viewBox', viewBox(id));
-  picture.innerHTML = draw(id, frame, { ...spatial, index });
+  picture.innerHTML = draw(id, frame, { ...spatial, index }) + merkteken();
   picture.setAttribute('role', 'img');
   time.value = index;
   const text = `${number(frame.t, 2)} s`;
@@ -190,6 +197,41 @@ function seek(next, announce = false) {
     if (caption.textContent !== text) caption.textContent = text;
   }
 }
+
+// ---------- Onderdelen aanklikken ----------
+const punten = () => onderdelenOp(id, frames[index], { ...spatial, index });
+
+function merkteken() {
+  const p = gekozen && punten().find(({ naam }) => naam === gekozen);
+  return p ? `<g pointer-events="none"><circle cx="${p.x}" cy="${p.y}" r="17" fill="none" stroke="#fff" stroke-width="7"/><circle cx="${p.x}" cy="${p.y}" r="17" fill="none" stroke="#b13b12" stroke-width="3.5"/></g>` : '';
+}
+
+function toonOnderdelen() {
+  // Welke onderdelen er zijn, kan per instelling verschillen (bocht of remmen).
+  const namen = punten().map(({ naam }) => naam).filter(naam => onderdelen[id][naam]);
+  if (!namen.includes(gekozen)) gekozen = null;
+  $('#onderdeelknoppen').innerHTML = namen.map(naam => `<button type="button" class="btn sec" aria-pressed="${naam === gekozen}">${naam}</button>`).join('');
+  $('#onderdeelknoppen').querySelectorAll('button').forEach((knop, i) => { knop.onclick = () => kiesOnderdeel(namen[i]); });
+  const tekst = $('#onderdeeltekst');
+  tekst.hidden = !gekozen;
+  tekst.innerHTML = gekozen ? `<strong>${gekozen}</strong> ${onderdelen[id][gekozen]}` : '';
+}
+
+function kiesOnderdeel(naam) {
+  gekozen = gekozen === naam ? null : naam;
+  $('#onderdeelknoppen').querySelectorAll('button').forEach(knop => knop.setAttribute('aria-pressed', String(knop.textContent === gekozen)));
+  const tekst = $('#onderdeeltekst');
+  tekst.hidden = !gekozen;
+  tekst.innerHTML = gekozen ? `<strong>${gekozen}</strong> ${onderdelen[id][gekozen]}` : '';
+  picture.innerHTML = draw(id, frames[index], { ...spatial, index }) + merkteken();
+}
+
+picture.addEventListener('click', event => {
+  if (mode === 'oefen') return;
+  const p = new DOMPoint(event.clientX, event.clientY).matrixTransform(picture.getScreenCTM().inverse());
+  const dichtbij = punten().filter(({ naam }) => onderdelen[id][naam]).map(q => ({ ...q, d: Math.hypot(q.x - p.x, q.y - p.y) })).sort((a, b) => a.d - b.d)[0];
+  if (dichtbij?.d < 45) kiesOnderdeel(dichtbij.naam);
+});
 
 function announceFrame() {
   const frame = frames[index];

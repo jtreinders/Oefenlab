@@ -1,6 +1,7 @@
 <!DOCTYPE html>
 <html lang="nl">
 <head>
+<script src="../../gedeeld/niveau.js"></script>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Procestechniek | Oefenlab</title>
@@ -17,12 +18,38 @@
       <h1 class="logo">Procestechniek</h1>
       <p class="subtitle">Volg wat er door de installatie stroomt.</p>
     </div>
+    <div class="nivwrap"><div class="seg" id="niv" role="group" aria-label="Niveau">
+      <button type="button">vmbo</button><button type="button">mbo</button><button type="button">hbo/wo</button>
+    </div></div>
     <nav class="tabs" role="tablist" aria-label="Werkvorm">
       <button type="button" role="tab" id="tab-vrij" aria-controls="werkblad" data-mode="vrij" aria-selected="true">Vrij proberen</button>
       <button type="button" role="tab" id="tab-uitleg" aria-controls="werkblad" data-mode="uitleg" aria-selected="false" tabindex="-1">Uitleg</button>
       <button type="button" role="tab" id="tab-oefenen" aria-controls="werkblad" data-mode="oefenen" aria-selected="false" tabindex="-1">Oefenen</button>
     </nav>
+    <a class="leren-link" href="../../leren/index.html?lab=procesindustrielab">Zo leer je dit</a>
   </header>
+  <details id="proef30" class="card" style="padding:14px;margin:12px auto;max-width:68ch;line-height:1.55">
+    <summary style="cursor:pointer;font-weight:bold">Procesveiligheid · onderzoek een drukvat</summary>
+    <h3>Vrij proberen</h3>
+    <details class="info"><summary aria-label="Hulp bij de proef">?</summary><p>Kies Geen afvoer en speel vanaf stap nul. Kijk wanneer de rode schijf loskomt. Vergelijk de werkelijke druk met de stippellijn.</p></details>
+    <label>HAZOP · afwijking <select><option value="0">Normaal</option><option value="1">Geen afvoer</option><option value="2">Te lage meting</option></select></label><label style="display:block">Doeldruk <input type="range" min="2" max="5" value="3" step="1"></label><label style="display:block">Tijdstap <input type="range" min="0" max="24" value="12" step="1"></label><button type="button" class="btn sec">Pauze</button>
+    <button type="button" class="btn sec" id="stappen30">Speel tijdstappen</button>
+    <p id="extra30" hidden></p>
+    <svg viewBox="0 0 300 250" style="display:block;width:100%;max-width:420px;margin:auto" role="group" aria-label="Procesveiligheid · onderzoek een drukvat"></svg>
+    <output style="display:block"></output>
+    <p class="duiding"></p>
+    <p class="detail30" aria-live="polite"></p>
+    <details><summary>Uitleg</summary><p>Volg de stippellijn in het leidingschema (P&amp;ID). De drukmeter PT stuurt de meting naar regelaar PC. Die opent de regelklep verder bij hoge druk. De veer reageert onafhankelijk op de echte druk boven de streep bij 5. Kies een afwijking en schuif de tijd vooruit. De animatie herhaalt de laatste stap. In dit fictieve vat zijn druk en hoeveelheid evenredig. Alle getallen zijn dimensieloos. Geen ontwerp- of veiligheidsadvies.</p></details>
+    <details><summary>Oefenen · voorspel eerst en open dan het antwoord</summary>
+    <details><summary>Waardoor blijft de druk bij doel 3 eerst gelijk?</summary><p>De halve opening laat bij druk 3 precies de toevoer van 0,5 door.</p></details>
+<details><summary>Wat betekent de stippellijn tussen PT en PC?</summary><p>Er gaat een meetsignaal doorheen, geen gas.</p></details>
+<details><summary>Wanneer begint ontlasting bij geen afvoer?</summary><p>Na vier stappen is de druk 5, na vijf 5,5. In stap zes reageert de veer.</p></details>
+<details><summary>Wat doet een te lage meting?</summary><p>De regelaar opent minder, waardoor meer gas achterblijft.</p></details>
+<details><summary>Waarom blijft de veer werken bij een meetfout?</summary><p>De druk werkt rechtstreeks op de klepschijf.</p></details>
+<details><summary>Is een hogere doeldruk altijd haalbaar?</summary><p>Nee. De vaste toevoer en beide uitlaten begrenzen het evenwicht.</p></details>
+</details>
+  </details>
+  <script type="module" src="veiligheid.js"></script>
   <p id="simulatie-startmelding" role="status">De simulatie wordt geladen. Laad de pagina opnieuw als dit bericht blijft staan.</p>
 
   <div class="selectbar">
@@ -33,14 +60,6 @@
         <select id="module"></select>
         <button type="button" class="btn sec icon" id="next" aria-label="Volgende module">→</button>
       </div>
-    </div>
-    <div class="level-picker">
-      <label for="level">Niveau</label>
-      <select id="level">
-        <option value="0">Vmbo</option>
-        <option value="1">Mbo</option>
-        <option value="2">Hbo</option>
-      </select>
     </div>
   </div>
 
@@ -138,6 +157,8 @@
 <summary style="cursor:pointer;padding:12px 0">Over dit onderdeel</summary>
 <p>Dertien interactieve procesproeven voor vmbo, mbo en hbo. Destillatie, raffinage, mengreactor, buisreactor, batchreactor, centrifuge, filtratie, kristallisatie, indampen, drogen, gaswassing, extractie, geïntegreerde procesinstallatie en appelsaplijn. Met massa- en energiebalansen, opbrengst, zuiverheid en rendement.</p>
 <p>Techniek · Procesindustrie · vmbo</p>
+<p>Wat je hier leert:</p>
+<ul><li>Je kunt de juiste scheidingsmethode kiezen en uitleggen.</li><li>Je kunt uitleggen hoe een destillatiekolom werkt.</li><li>Je kunt uitleggen hoe een batchreactor, mengreactor en buisreactor werken.</li><li>Je kunt een massabalans en een energiebalans opstellen.</li><li>Je kunt een processchema en een regelkring lezen.</li><li>Je kunt storingen en gevaren in een fabriek herkennen.</li></ul>
 </details>
 <!-- /over-dit-onderdeel -->
 <script src="../../simulatie-start.js" data-module="app.js" defer></script>

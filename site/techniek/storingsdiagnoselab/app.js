@@ -1,3 +1,4 @@
+import {elektronica, elektronicaHulp} from './elektronica.js';
 import {start, node, select, button, readings, fmt, reducedMotion, oefenReadings} from '../mechatronica/lab.js';
 import {chart} from '../mechatronica/grafiek.js';
 import {investigation,measure,compatible,diagnose,repair,quality} from '../mechatronica/diagnose.js';
@@ -233,7 +234,7 @@ function mount(system,{controls,stage,meter,status,actions,plots}){
     }
   };
 }
-start(systems.map(system=>({
+start([...systems.map(system=>({
   ...system,...oefenvragenVoor(system),practiceTitle:'Open onderzoek: zoek zelf de storing (met beoordeling van je methode)',
   mount:ctx=>mount(system,ctx),action:'Bouw een storing in en meet',
   stapIds:['diag-volg','diag-hypothese','diag-toets'], // bij elke installatie dezelfde drie stappen
@@ -242,4 +243,4 @@ start(systems.map(system=>({
     ['Leg hypotheses naast elkaar','Meet eerst bij een punt dat twee mogelijke oorzaken verschillend zou laten reageren. Vergelijk met de normale referentie. Noteer een hypothese en sluit een alternatief uit zodra je meetbewijs hebt.'],
     ['Toets je diagnose','Kies een oorzaak en controleer het bewijs. Voer de virtuele herstelactie uit. Meet daarna op een punt waar de storing eerder zichtbaar was.']
   ]
-})),{hulp:HULP});
+})), elektronica],{hulp:{...HULP,...elektronicaHulp}});

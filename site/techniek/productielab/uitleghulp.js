@@ -4,6 +4,18 @@ import './uitleganimaties.js';
 import './hulpanimaties.js';
 
 export const HULP = {
+  'kaart-terug': {snap:'<p>Een kaart is toestemming voor één product. In het rek blijft die kaart bij het product tot de klant het meeneemt. Pas dan kan die kaart terug naar de productie.</p>'},
+  bestelpunt: {snap:'<p>Tel hoeveel stuks je nog verbruikt terwijl de levering onderweg is. Houd extra voorraad aan als de levertijd onzeker is. Vergelijk dat aantal met de voorraad op het bestelmoment.</p>'},
+  breuk: {snap:'<p>Een aanwijzing is nog geen bewijs. Controleer of de trilling na een beurt afneemt en of ook de maatfouten verdwijnen. Blijven de fouten bestaan, zoek dan verder naar een andere oorzaak.</p>'},
+  beurt: {snap:'<p>Een vast interval telt cycli. Een voorspelling gebruikt een gemeten signaal. Beide kunnen een breuk voor zijn. Vergelijk ook hoe vaak de lijn voor onderhoud moet stoppen.</p>'},
+  steekproef: {snap:'<p>Je bekijkt maar een deel van de partij. Ook als alle gemeten stuks passen, kan tussen de overige stuks een fout zitten. Een steekproef geeft dus geen zekerheid.</p>'},
+  grenzen: {snap:'<p>De klant bepaalt welke maten passen. De regelgrenzen beschrijven hoe het proces gewoonlijk varieert. Een punt binnen de regelgrenzen kan daardoor toch buiten de toegestane maten vallen.</p>'},
+  verloop: {snap:'<p>Vergelijk dezelfde reeks met verloop nul. Zo zie je wat alleen de toevallige spreiding doet. Zet daarna het verloop aan en volg de richting van de groepsgemiddelden.</p>'},
+  fmea: {snap:'<p>Een hoge detectiescore betekent hier dat je de fout gemakkelijk mist. Vergelijk twee fouten met dezelfde ernst en kans. Welke van de twee ontdekt de controle het minst vaak?</p>'},
+  volgorde: {geen:'De doorsnede laat de opening zien.'},
+  passing: {snap:'<p>Beide maten beginnen bij 10 mm. Bij het aftrekken blijven alleen de afwijkingen over. Trek de asmaat af van de gatmaat. Een negatieve uitkomst betekent dat de as te groot is.</p>'},
+  maatketen: {snap:'<p>Maak in gedachten tegelijk de as groter en het gat kleiner. Beide veranderingen kosten ruimte. Het kleinste gat en de grootste as geven samen de kleinste speling.</p>'},
+  klikrand: {geen:'De sluiting is zichtbaar in de doorsnede.'},
   'band-aandrijving': { geen: 'De stap benoemt de onderdelen van de band.' },
   'band-sensor': { geen: 'Het beeld laat de lichtbundel zien.' },
   'band-capaciteit': {

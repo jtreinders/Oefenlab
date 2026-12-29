@@ -6,6 +6,10 @@ import { grafiekData, metingen } from './meting.js';
 import '../../gedeeld/uitleghulp.js';
 import { HULP } from './uitleghulp.js';
 
+import { modellen } from './proeven.js';
+import { voegProevenToe } from './proeflessen.js';
+voegProevenToe(modules, opgaven, HULP);
+
 const $ = id => document.getElementById(id);
 const tabs = [...document.querySelectorAll('[data-tab]')];
 const ids = Object.keys(modules);
@@ -55,6 +59,7 @@ const instellingen = () => {
 };
 
 function model(p) {
+  if (modellen[id]) return modellen[id](p);
   if (id === 'beton' || id === 'voorspanning') return betonModel({ staal: 0, ...p });
   if (id === 'fundering') return funderingModel(p);
   if (id === 'balk') return balkModel(p);
@@ -101,7 +106,7 @@ function vrij() {
     </div><p>${actueel().opdracht}</p>
     ${regelaars(p, model(p))}
     <div class="bouw-proefknoppen">
-      <button class="btn primary" type="button" data-actie="belast">Bouw de last op</button>
+      <button class="btn primary" type="button" data-actie="belast">${id === 'montage' ? 'Monteer de ringen' : id === 'dijk' ? 'Verhoog het peil' : 'Bouw de last op'}</button>
       ${'positie' in p ? '<button class="btn sec" type="button" data-actie="rij">Beweeg de last</button>' : ''}
       <button class="btn sec" type="button" data-actie="herstel">Herstel instellingen</button>
     </div>
@@ -188,7 +193,7 @@ function renderBeeld(p = instellingen(), tussenbeeld = false) {
   const verborgen = modus === 'oefen' && ronde() && !ronde().klaar && !vraag().regel && !ronde().goed;
   $('constructie').innerHTML = verborgen
     ? '<rect width="650" height="300" fill="#e8f0f7"/><text x="325" y="146" text-anchor="middle">Doe eerst je voorspelling of berekening.</text>'
-    : teken(id, p, m);
+    : m.beeld ?? teken(id, p, m);
   tekst('beeldnaam', verborgen ? 'Doorsnede na controle' : actueel().titel);
   $('meetvak').hidden = Boolean(verborgen);
   $('legenda').hidden = Boolean(verborgen);
@@ -199,14 +204,14 @@ function renderBeeld(p = instellingen(), tussenbeeld = false) {
     tekst('kernmeting', '');
     return;
   }
-  const { meters, tekst: toestand, grens } = metingen(id, p, m);
+  const { meters, tekst: toestand, grens } = m.data ? m : metingen(id, p, m);
   const kern = id === 'beton' ? [meters[2], meters[4]]
     : id === 'voorspanning' ? [meters[1], meters[2]]
     : id === 'fundering' ? [meters[0], meters.at(-1)]
     : id === 'balk' ? [meters[0], meters[1], meters[4]]
     : id === 'brug' && !m.staven ? [meters[4], meters[3]] : [meters[0], meters[3]];
   tekst('kernmeting', kern.filter(Boolean).map(([naam, waarde]) => `${naam}: ${waarde}`).join(' · ') || 'Geen statische meting');
-  if (tussenbeeld) return;
+  if (tussenbeeld && !m.data) return;
   $('grens').hidden = !grens;
   $('metingen').innerHTML = meters.map(([naam, waarde]) => `<div><dt>${naam}</dt><dd>${waarde}</dd></div>`).join('');
   const grond = id === 'fundering';
@@ -214,6 +219,7 @@ function renderBeeld(p = instellingen(), tussenbeeld = false) {
     <span><i class="druk" aria-hidden="true">−</i> ${grond ? 'Grondreactie' : 'Druk'}</span>
     ${grond ? '' : '<span><i class="trek" aria-hidden="true">+</i> Trek</span>'}
     <span>${grond ? 'Zetting' : 'Vervorming'} uitvergroot in de doorsnede</span>`;
+  if (m.data) $('legenda').innerHTML = 'Schematische weergave · maten niet op schaal';
   tekst('caption', toestand);
   tekst('grens', grens ? `! ${grens}` : '');
   const labels = id === 'balk' || (id === 'brug' && p.type === 'ligger')
@@ -231,7 +237,7 @@ function renderBeeld(p = instellingen(), tussenbeeld = false) {
 }
 
 function tekenGrafiek(p, m, label = $('grafiek-keuze').selectedOptions[0].text) {
-  const data = grafiekData(id, p, m, grafiekKeuze);
+  const data = m.data ?? grafiekData(id, p, m, grafiekKeuze);
   const diagram = grafiek(data, meetFractie);
   $('grafiek').innerHTML = diagram.beeld;
   $('grafiek').setAttribute('aria-label', label);
@@ -256,7 +262,7 @@ const formules = {
 };
 function render() {
   $('module').value = id;
-  $('docent').innerHTML = `<p>${actueel().grens}</p><p>${formules[id]}</p>`;
+  $('docent').innerHTML = `<p>${actueel().grens}</p><p>${actueel().formule ?? formules[id]}</p>`;
   renderWerkblad();
   renderBeeld();
 }
@@ -302,6 +308,15 @@ function controleer() {
 }
 
 function stopAnimatie() {
+  if (regeling && modellen[id] && modus === 'vrij') {
+    for (const key of Object.keys(actueel().velden)) {
+      const invoer = $('regel-' + key);
+      if (invoer) {
+        invoer.value = vrijeProeven[id][key];
+        werkSchuifBij(invoer);
+      }
+    }
+  }
   cancelAnimationFrame(frame);
   regeling = null;
   gepauzeerd = false;
@@ -332,6 +347,14 @@ function beginAnimatie(actie) {
 }
 function animatie(tijd) {
   if (!regeling || gepauzeerd) return;
+  if (modellen[id]) {
+    const vak = $('constructie').getBoundingClientRect();
+    if (vak.bottom <= 0 || vak.top >= innerHeight) {
+      vorigeTijd = tijd;
+      frame = requestAnimationFrame(animatie);
+      return;
+    }
+  }
   regeling.tijd += vorigeTijd && !document.hidden ? Math.min(tijd - vorigeTijd, 80) : 0;
   vorigeTijd = tijd;
   const { actie, tijd: verstreken, waarde } = regeling;
@@ -349,6 +372,7 @@ function animatie(tijd) {
   } else if (verstreken >= 2500) {
     if (actie === 'rij') vrijeProeven[id].positie = 100;
     stopAnimatie();
+
     if (actie === 'rij') $('regel-positie').value = 100;
     if (actie === 'rij') werkSchuifBij($('regel-positie'));
     renderBeeld();
@@ -356,6 +380,18 @@ function animatie(tijd) {
   } else if (tijd - vorigeTekenTijd > 33) {
     const deel = verstreken / 2500;
     const p = actie === 'rij' ? { ...waarde, positie: 100 * deel } : { ...waarde, P: waarde.P * deel, ...(waarde.q ? { q: waarde.q * deel } : {}) };
+    if (modellen[id]) {
+      p.fase = verstreken / 1000;
+      if (id === 'as') p.F = waarde.F * deel;
+      if (id === 'staaf') p.T = waarde.T * deel;
+      if (id === 'gat') p.t = waarde.t * deel;
+      const velden = actueel().velden;
+      for (const key of Object.keys(velden)) {
+        const invoer = $('regel-' + key);
+        invoer.value = p[key];
+        werkSchuifBij(invoer);
+      }
+    }
     renderBeeld(p, true);
     vorigeTekenTijd = tijd;
   }
@@ -387,9 +423,11 @@ function werkSchuifBij(invoer) {
 }
 
 function bewerk(invoer) {
+  const invoerwaarde = invoer.value;
   const sleutel = invoer.dataset.regel;
   stopAnimatie();
   const p = instellingen();
+  invoer.value = invoerwaarde;
   p[sleutel] = invoer.type === 'range' || sleutel === 'staaf' ? Number(invoer.value) : invoer.value;
   if (invoer.type === 'range') werkSchuifBij(invoer);
   if (sleutel === 'type' || sleutel.startsWith('v')) {

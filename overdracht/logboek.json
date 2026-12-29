@@ -16380,5 +16380,385 @@
       "wiskunde/optimaliseren-voorwaarden.html",
       "onderdelen.js"
     ]
+  },
+  {
+    "id": "voertuigen-auto-c3",
+    "publicatiedatum": null,
+    "titel": "Remmen met gewicht op de voorwielen",
+    "omschrijving": "Bekijk hoe het gewicht bij remmen en in de bocht verschuift. Klik in de tekening op een onderdeel voor uitleg.",
+    "vak": "techniek",
+    "lab": null,
+    "onderdeel": "Remmen met gewicht op de voorwielen",
+    "url": "techniek/autotechnieklab/",
+    "type": "verbeterd",
+    "prs": [
+      2744
+    ],
+    "status": "concept",
+    "publicatiebewijs": null,
+    "bewijsbestanden": [
+      "techniek/autotechnieklab/index.html"
+    ]
+  },
+  {
+    "id": "voertuigen-fiets-c3",
+    "publicatiedatum": null,
+    "titel": "Licht of zwaar trappen?",
+    "omschrijving": "Kies een verzet en zie hoe snel en hoe hard je moet trappen. Klik in de tekening op een onderdeel voor uitleg.",
+    "vak": "techniek",
+    "lab": null,
+    "onderdeel": "Licht of zwaar trappen?",
+    "url": "techniek/fietstechnieklab/",
+    "type": "verbeterd",
+    "prs": [
+      2744
+    ],
+    "status": "concept",
+    "publicatiebewijs": null,
+    "bewijsbestanden": [
+      "techniek/fietstechnieklab/index.html"
+    ]
+  },
+  {
+    "id": "voertuigen-trein-c3",
+    "publicatiedatum": null,
+    "titel": "Waarom een trein zo ver doorrijdt",
+    "omschrijving": "Vergelijk de remweg van een trein op droog, nat en glad spoor met die van een auto.",
+    "vak": "techniek",
+    "lab": null,
+    "onderdeel": "Waarom een trein zo ver doorrijdt",
+    "url": "techniek/spoorwegtechnieklab/",
+    "type": "verbeterd",
+    "prs": [
+      2744
+    ],
+    "status": "concept",
+    "publicatiebewijs": null,
+    "bewijsbestanden": [
+      "techniek/spoorwegtechnieklab/index.html"
+    ]
+  },
+  {
+    "id": "voertuigen-schip-c3",
+    "publicatiedatum": null,
+    "titel": "Kijk onder water naar het roer",
+    "omschrijving": "Draai het roer en zie hoe het water het hek van het schip opzij duwt. Ontdek waarom te veel roer slechter werkt.",
+    "vak": "techniek",
+    "lab": null,
+    "onderdeel": "Kijk onder water naar het roer",
+    "url": "techniek/scheepvaarttechnieklab/",
+    "type": "verbeterd",
+    "prs": [
+      2744
+    ],
+    "status": "concept",
+    "publicatiebewijs": null,
+    "bewijsbestanden": [
+      "techniek/scheepvaarttechnieklab/index.html"
+    ]
+  },
+  {
+    "id": "voertuigen-vliegtuig-c3",
+    "publicatiedatum": null,
+    "titel": "Welke krachten werken tijdens een vlucht?",
+    "omschrijving": "Volg een vliegtuig van start tot landing en vergelijk lift, gewicht, stuwkracht en weerstand.",
+    "vak": "techniek",
+    "lab": null,
+    "onderdeel": "Welke krachten werken tijdens een vlucht?",
+    "url": "techniek/luchtvaarttechnieklab/",
+    "type": "verbeterd",
+    "prs": [
+      2744
+    ],
+    "status": "concept",
+    "publicatiebewijs": null,
+    "bewijsbestanden": [
+      "techniek/luchtvaarttechnieklab/index.html"
+    ]
+  },
+  {
+    "id": "techniek-31-technisch-tekenen",
+    "publicatiedatum": null,
+    "titel": "Technisch tekenen",
+    "omschrijving": "Draai een blokjesmodel en teken het vooraanzicht, zijaanzicht en bovenaanzicht.",
+    "vak": "techniek",
+    "lab": null,
+    "onderdeel": "Technisch tekenen",
+    "url": "techniek/technisch-tekenen/",
+    "type": "nieuw",
+    "prs": [
+      2744
+    ],
+    "status": "concept",
+    "publicatiebewijs": null,
+    "bewijsbestanden": [
+      "techniek/technisch-tekenen/index.html"
+    ]
+  },
+  {
+    "id": "techniek-31-papieren-brug",
+    "publicatiedatum": null,
+    "titel": "Een brug van papier",
+    "omschrijving": "Vergelijk brugvormen in een simulatie. Bouw daarna zelf een brug en meet wat die kan dragen.",
+    "vak": "techniek",
+    "lab": null,
+    "onderdeel": "Een brug van papier",
+    "url": "techniek/papieren-brug/",
+    "type": "nieuw",
+    "prs": [
+      2744
+    ],
+    "status": "concept",
+    "publicatiebewijs": null,
+    "bewijsbestanden": [
+      "techniek/papieren-brug/index.html"
+    ]
+  },
+  {
+    "id": "techniek-31-materialen-verbinden",
+    "publicatiedatum": null,
+    "titel": "Materialen kiezen en verbinden",
+    "omschrijving": "Vergelijk materialen en bekijk hoe een schroef, lijmlaag of las vasthoudt.",
+    "vak": "techniek",
+    "lab": null,
+    "onderdeel": "Materialen kiezen en verbinden",
+    "url": "techniek/materialen-verbinden/",
+    "type": "nieuw",
+    "prs": [
+      2744
+    ],
+    "status": "concept",
+    "publicatiebewijs": null,
+    "bewijsbestanden": [
+      "techniek/materialen-verbinden/index.html"
+    ]
+  },
+  {
+    "id": "techniek-31-instap-elektriciteit",
+    "publicatiedatum": null,
+    "titel": "Eerste stroomkringen",
+    "omschrijving": "Kijk in een zaklamp en zoek uit waarom het lampje niet brandt.",
+    "vak": "techniek",
+    "lab": null,
+    "onderdeel": "Eerste stroomkringen",
+    "url": "techniek/instap-elektriciteit/",
+    "type": "nieuw",
+    "prs": [
+      2744
+    ],
+    "status": "concept",
+    "publicatiebewijs": null,
+    "bewijsbestanden": [
+      "techniek/instap-elektriciteit/index.html"
+    ]
+  },
+  {
+    "id": "techniek-31-wankel",
+    "publicatiedatum": null,
+    "titel": "De wankelmotor",
+    "omschrijving": "Volg de rotor en kijk hoe de kamers groter en kleiner worden.",
+    "vak": "techniek",
+    "lab": null,
+    "onderdeel": "De wankelmotor",
+    "url": "techniek/motorenlab/wankel.html",
+    "type": "verbeterd",
+    "prs": [
+      2744
+    ],
+    "status": "concept",
+    "publicatiebewijs": null,
+    "bewijsbestanden": [
+      "techniek/motorenlab/wankel.html"
+    ]
+  },
+  {
+    "id": "techniek-31-aandrijflijn",
+    "publicatiedatum": null,
+    "titel": "Automaat en riem",
+    "omschrijving": "Kijk hoe tandwielen samenwerken en vergelijk een automaat en een CVT.",
+    "vak": "techniek",
+    "lab": null,
+    "onderdeel": "Automaat en riem",
+    "url": "techniek/transmissielab/aandrijflijn.html",
+    "type": "verbeterd",
+    "prs": [
+      2744
+    ],
+    "status": "concept",
+    "publicatiebewijs": null,
+    "bewijsbestanden": [
+      "techniek/transmissielab/aandrijflijn.html"
+    ]
+  },
+  {
+    "id": "techniek-31-compound",
+    "publicatiedatum": null,
+    "titel": "Twee cilinders",
+    "omschrijving": "Volg de stoom van de eerste naar de tweede cilinder.",
+    "vak": "techniek",
+    "lab": null,
+    "onderdeel": "Twee cilinders",
+    "url": "techniek/stoomlab/compound.html",
+    "type": "verbeterd",
+    "prs": [
+      2744
+    ],
+    "status": "concept",
+    "publicatiebewijs": null,
+    "bewijsbestanden": [
+      "techniek/stoomlab/compound.html"
+    ]
+  },
+  {
+    "id": "techniek-31-scroll-en-ventiel",
+    "publicatiedatum": null,
+    "titel": "In de warmtepomp",
+    "omschrijving": "Bekijk de compressor en onderzoek hoe het expansieventiel reageert.",
+    "vak": "techniek",
+    "lab": null,
+    "onderdeel": "In de warmtepomp",
+    "url": "techniek/warmtepomplab/scroll-en-ventiel.html",
+    "type": "verbeterd",
+    "prs": [
+      2744
+    ],
+    "status": "concept",
+    "publicatiebewijs": null,
+    "bewijsbestanden": [
+      "techniek/warmtepomplab/scroll-en-ventiel.html"
+    ]
+  },
+  {
+    "id": "techniek-31-vermogenselektronicalab",
+    "publicatiedatum": null,
+    "titel": "Van voeding tot motor",
+    "omschrijving": "Vergelijk vier omzetters en volg stroom, vermogen en warmte.",
+    "vak": "techniek",
+    "lab": null,
+    "onderdeel": "Van voeding tot motor",
+    "url": "techniek/vermogenselektronicalab/",
+    "type": "verbeterd",
+    "prs": [
+      2744
+    ],
+    "status": "concept",
+    "publicatiebewijs": null,
+    "bewijsbestanden": [
+      "techniek/vermogenselektronicalab/index.html"
+    ]
+  },
+  {
+    "id": "techniek-31-plclab",
+    "publicatiedatum": null,
+    "titel": "Een reeks stappen",
+    "omschrijving": "Onderzoek hoe een PLC een reeks stappen uitvoert en wanneer de teller verandert.",
+    "vak": "techniek",
+    "lab": null,
+    "onderdeel": "Een reeks stappen",
+    "url": "techniek/plclab/",
+    "type": "verbeterd",
+    "prs": [
+      2744
+    ],
+    "status": "concept",
+    "publicatiebewijs": null,
+    "bewijsbestanden": [
+      "techniek/plclab/index.html"
+    ]
+  },
+  {
+    "id": "techniek-31-bouwtechnieklab",
+    "publicatiedatum": null,
+    "titel": "Krachten in de bouw",
+    "omschrijving": "Verplaats de belasting en volg de krachten van vloer tot fundering.",
+    "vak": "techniek",
+    "lab": null,
+    "onderdeel": "Krachten in de bouw",
+    "url": "techniek/bouwtechnieklab/",
+    "type": "verbeterd",
+    "prs": [
+      2744
+    ],
+    "status": "concept",
+    "publicatiebewijs": null,
+    "bewijsbestanden": [
+      "techniek/bouwtechnieklab/index.html"
+    ]
+  },
+  {
+    "id": "techniek-31-productielab",
+    "publicatiedatum": null,
+    "titel": "Productie en kwaliteit",
+    "omschrijving": "Volg een bestelling en bekijk wat een storing met de voorraad doet.",
+    "vak": "techniek",
+    "lab": null,
+    "onderdeel": "Productie en kwaliteit",
+    "url": "techniek/productielab/",
+    "type": "verbeterd",
+    "prs": [
+      2744
+    ],
+    "status": "concept",
+    "publicatiebewijs": null,
+    "bewijsbestanden": [
+      "techniek/productielab/index.html"
+    ]
+  },
+  {
+    "id": "techniek-31-procesindustrielab",
+    "publicatiedatum": null,
+    "titel": "Drukregeling",
+    "omschrijving": "Onderzoek in een model hoe de druk en de klepstand samen veranderen.",
+    "vak": "techniek",
+    "lab": null,
+    "onderdeel": "Drukregeling",
+    "url": "techniek/procesindustrielab/",
+    "type": "verbeterd",
+    "prs": [
+      2744
+    ],
+    "status": "concept",
+    "publicatiebewijs": null,
+    "bewijsbestanden": [
+      "techniek/procesindustrielab/index.html"
+    ]
+  },
+  {
+    "id": "techniek-31-laslab",
+    "publicatiedatum": null,
+    "titel": "Een las van dichtbij",
+    "omschrijving": "Vergelijk lasprocessen en kies een onderzoek dat bij de fout past.",
+    "vak": "techniek",
+    "lab": null,
+    "onderdeel": "Een las van dichtbij",
+    "url": "techniek/laslab/",
+    "type": "verbeterd",
+    "prs": [
+      2744
+    ],
+    "status": "concept",
+    "publicatiebewijs": null,
+    "bewijsbestanden": [
+      "techniek/laslab/index.html"
+    ]
+  },
+  {
+    "id": "techniek-31-toetslab",
+    "publicatiedatum": null,
+    "titel": "Oefentoetsen bij techniek",
+    "omschrijving": "Kies een niveau en oefen met vragen over onder meer fietsen, robots en het stroomnet.",
+    "vak": "techniek",
+    "lab": null,
+    "onderdeel": "Oefentoetsen bij techniek",
+    "url": "toetslab/toetslab.html",
+    "type": "verbeterd",
+    "prs": [
+      2744
+    ],
+    "status": "concept",
+    "publicatiebewijs": null,
+    "bewijsbestanden": [
+      "toetslab/toetslab.html"
+    ]
   }
 ]

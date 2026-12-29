@@ -1,10 +1,14 @@
 import {les, choice, range, metric, begrens} from '../productietechniek/les.js';
+import {fotoBlok} from './fotos.js';
 import {c, lijn, metLabels, pad, r, repeat, rol, text, werkvloer} from '../productietechniek/beeld.js';
 import {flow, pipe} from '../machines/beeld.js';
 
 const oppervlak = 238;
 const procesduur = 10;
 const vlamtypen = ['Neutraal', 'Carburerend', 'Oxiderend'];
+const staafplekken = ['Staaf vóór de vlam','Staaf achter de vlam'];
+// Invloed op een smeltbad in gewoon staal.
+const vlamgevolg = {Neutraal:'Rustig en schoon',Carburerend:'Neemt koolstof op, wordt brosser',Oxiderend:'Vormt oxides, schuimt en spat'};
 const hoofdstuk = '#526982';
 const gassen = {zuurstof:'#087a9a', brandstof:'#986519', mengsel:'#685198'};
 
@@ -120,12 +124,16 @@ function gaslassen(p,s,t,v) {
       ['Mengkamer',462,159,322,151],['Uitlaat',200,232,300,206],
       ['Vlamzones',472,290,336,265]]);
   const punt = 225+Math.sin(t*5)*5;
-  return werkvloer()+lasdefinities+platen(s.x,55)+lasnaad(s,26,38,t) +
+  const voor = p.staaf===staafplekken[0], kant = voor?-1:1;
+  const [diep,breed] = voor?[20,34]:[31,40];   // met de staaf achter de vlam blijft de warmte langer in het bad
+  const spat = s.actief&&v.flow&&p.vlam==='Oxiderend' ? repeat(7,k=>{const f=(t*1.3+k/7)%1;return c(-14+(k-3)*(4+9*f),232-46*f+52*f*f,2,'#ff9d3c','none');}) : '';
+  const roet = s.actief&&p.vlam==='Carburerend' ? repeat(6,k=>c(-26+k*5,247+(k%3)*4,1.7,'#2b2f36','none')) : '';
+  return werkvloer()+lasdefinities+platen(s.x,55)+lasnaad(s,diep,breed,t) +
     `<g transform="translate(${s.x} 0)">${brander(p,s,t,v)}${vlam}
-    ${pad(`M-94 185l6 -7L${-9+(punt-225)*.5} ${punt-2}l-5 7Z`,'url(#staal)')}
-    ${s.actief&&v.flow?c(-10,228+(t*22)%8,2.1,'#ffb44c','none'):''}</g>`+
+    <g transform="scale(${kant} 1)">${pad(`M-94 185l6 -7L${-9+(punt-225)*.5} ${punt-2}l-5 7Z`,'url(#staal)')}
+    ${s.actief&&v.flow?c(-10,228+(t*22)%8,2.1,'#ffb44c','none'):''}</g>${spat}${roet}</g>`+
     metLabels([['Zuurstof',75,33,s.x-104,59],['Brandstofgas',570,33,s.x+104,59,'end'],
-      ['Toevoegstaaf',72,144,s.x-72,195],['Vlamkegel',539,155,s.x+7,200,'end'],
+      ...(voor?[['Toevoegstaaf',566,168,s.x+72,195,'end'],['Vlamkegel',72,144,s.x-7,200]]:[['Toevoegstaaf',72,144,s.x-72,195],['Vlamkegel',539,155,s.x+7,200,'end']]),
       ['Gestolde naad',101,327,Math.max(195,s.x-56),252],['Smeltbad',531,328,s.x,245,'end']]);
 }
 
@@ -207,6 +215,7 @@ export const laserModule = les({
   model:laserModel, draw:laserlassen,
   metrics:s=>[status(s),metric('Lasregime',s.dieplas?'Dieplassen':'Warmtegeleidingslassen'),
     metric('Indringdiepte in model',s.diepte,'mm',1),metric('Relatieve energie per lengte',s.lijnenergie,'',2)],
+  stapIds:['laser-focus','laser-geleiding','laser-diep','laser-veilig'],
   steps:[
     ['Van bron naar focus','De optiek maakt de bundel ongeveer evenwijdig. De focuslens buigt de stralen naar een kleine plek op het werkstuk.',2,'Optiek'],
     ['Warmtegeleiding','Het oppervlak neemt licht op. Warmte verspreidt zich het metaal in. De plas is relatief breed en ondiep. Achter de bron stolt de naad.',4,'Doorsnede',{energie:55,dikte:8}],
@@ -226,13 +235,15 @@ Welke invloed heeft bij gelijke indringdiepte een dikkere plaat?|Een kleiner dee
 
 export const gasModule = les({
   id:'autogeen', title:'Autogeen lassen', summary:'Volg de twee gassen tot de mengkamer en vergelijk de vlamzones.',
-  overlays:['Doorsnede','Gasmengkamer'],inputs:[choice('vlam','Vlamtype',vlamtypen)],
+  overlays:['Doorsnede','Gasmengkamer'],inputs:[choice('vlam','Vlamtype',vlamtypen),choice('staaf','Plek van de staaf',staafplekken)],
   model:(_,t)=>laspassage(t),draw:gaslassen,
-  metrics:(s,p)=>[status(s),metric('Getoonde vlam',p.vlam)],
+  metrics:(s,p)=>[status(s),metric('Getoonde vlam',p.vlam),metric('Smeltbad in staal',vlamgevolg[p.vlam]),metric('Past bij',p.staaf===staafplekken[0]?'Dunne plaat':'Dikkere plaat')],
+  stapIds:['autogeen-toevoer','autogeen-vlam','autogeen-naad','autogeen-staaf','autogeen-werkplaats'],
   steps:[
     ['Twee aparte toevoeren','Zuurstof en brandstofgas blijven gescheiden tot de mengkamer. Het mengsel stroomt via het mondstuk naar buiten.',2,'Gasmengkamer'],
     ['Drie vlamtypen','Een carburerende vlam met brandstofoverschot vertoont een extra lichte veer. Bij zuurstofoverschot is de kern korter. Een neutrale vlam heeft geen uitgesproken veer.',3,'Gasmengkamer'],
     ['Van vlam naar naad','Verbranding levert warmte aan het werkstuk. De plaatranden smelten. De staaf brengt extra metaal in de plas, die achter de brander stolt.',5,'Doorsnede'],
+    ['Staaf voor of achter','Bij dunne plaat gaat de <b>staaf voorop</b>. De vlam wijst naar het koude metaal en het bad blijft klein. Vaklui noemen dat naar links lassen. Bij dikkere plaat volgt de staaf de vlam: naar rechts lassen. De vlam wijst dan naar het bad en de las wordt dieper.',5,'Doorsnede',{staaf:staafplekken[1]}],
     ['Werkplaats','De brander wordt gebruikt bij plaatselijk werk aan metaal. Brand, hete delen en gas vormen gevaren. Deze simulatie vergelijkt werkingsprincipes.',6]
   ]
 },`
@@ -252,9 +263,10 @@ export const poederModule = les({
   inputs:[range('voeding','Relatieve voortbewegingssnelheid','%',80,50,100,5)],
   model:(p,t)=>laspassage(t,p.voeding/100),draw:poederlassen,
   metrics:s=>[status(s),metric('Bewerkt spoor',s.passage*100,'%',0)],
+  stapIds:['onderpoeder-draad','onderpoeder-boog','onderpoeder-lagen','onderpoeder-toepassing'],
   steps:[
     ['Draad aanvoeren','De rollen drijven de elektrodedraad aan. De contactbuis voert ook stroom over op de draad.',1,'Poederdek'],
-    ['Kijk onder het dek','De boog overspant de ruimte tussen het draadeinde en het bad. De draad smelt af en wordt voortdurend aangevuld.',4,'Boog onder het poeder'],
+    ['Kijk onder het dek','De boog overspant de ruimte tussen het draadeinde en het bad. De draad smelt af en wordt voortdurend aangevuld.' + fotoBlok('poeder'),4,'Boog onder het poeder'],
     ['Twee lagen','Een deel van het poeder smelt en vormt slak boven het vloeibare metaal. Verder achter de boog zijn de naad en de slak gestold. <a href="beelden/onderpoeder-slak.webp">Bekijk echte slakstukken</a>.',6,'Poederdek'],
     ['Toepassing','Deze methode past bij lange naden of een ronddraaiende cilinder. Het poederdek bedekt de boog tijdens normaal bedrijf. Hete delen, elektrisch vermogen en stof blijven werkplaatsrisico’s.',7]
   ]
@@ -274,6 +286,7 @@ export const roerModule = les({
   overlays:['Doorsnede','Materiaal rond de pen'],inputs:[range('rotatie','Relatieve rotatie','%',60,30,100)],
   model:(_,t)=>laspassage(t),draw:roerlassen,
   metrics:s=>[status(s),metric('Materiaal in de roerzone',s.klok>0?'Warm en plastisch vervormd':'Vast, onbewerkt')],
+  stapIds:['roer-gereedschap','roer-materiaal','roer-voeg','roer-toepassing'],
   steps:[
     ['Gereedschap','De schouder maakt contact met de bovenzijde. De uitstekende pen zit in de voeg en draait samen met de schouder.',2],
     ['Materiaal rond de pen','Wrijving en plastische vervorming wekken warmte op. Het warmere metaal geeft onder belasting mee en stroomt rond de pen.',4,'Materiaal rond de pen'],

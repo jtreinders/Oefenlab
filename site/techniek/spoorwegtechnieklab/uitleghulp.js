@@ -72,6 +72,20 @@ export const HULP = {
   },
   atb: { geen: 'De stap zegt wat ATB bewaakt en hoe het model dat laat zien.' },
   ertms: { geen: 'De stap zegt wat de machinist in de cabine ziet.' },
+  'rem-lang': {
+    snap: `<p>Waarom heeft een trein zo weinig grip? Vergelijk hoe een <strong>rubberen band</strong> en een <strong>stalen wiel</strong> de grond raken. Staal op staal geeft minder wrijving dan rubber op droog asfalt.</p>
+      <div data-uh-anim="spoor-munt"></div>`
+  },
+  'rem-blad': {
+    snap: `<p>Waarom is harder remmen niet altijd beter? Probeer eens hard te remmen met je <strong>schoenen</strong> op een gladde vloer. Zodra je glijdt, kun je minder goed afzetten tegen de vloer.</p>
+      <div data-uh-anim="spoor-sokken"></div>`
+  },
+  'rem-glij': {
+    snap: `<p>De beveiliging laat de rem los om beter te remmen. Dat klinkt gek. Kijk wat het wiel doet. Door de remdruk te verlagen kan het wiel weer gaan rollen.</p>
+      <div data-uh-anim="spoor-tikken"></div>`,
+    voorkennis: [{ stap: 'rem-blad', tekst: 'Bladeren op het spoor', waarom: 'Daar zie je waardoor het wiel gaat glijden.' }]
+  },
+  'rem-bergaf': { geen: 'Dat bergaf remmen moeilijker is, weten leerlingen van het fietsen.' },
   vervolg: [
     { naar: '../elektromotorlab/index.html', tekst: 'Elektromotoren', waarom: 'Hier kijk je hoe een motor van binnen werkt.' },
     { naar: '../pneumatieklab/index.html', tekst: 'Perslucht en pneumatiek', waarom: 'Hier zie je hoe lucht een cilinder laat bewegen.' }

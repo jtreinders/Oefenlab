@@ -283,7 +283,8 @@ Waarom stopt de proef bij de dampdruk?|Omdat de waterkolom kan onderbreken|Omdat
 Wat blijft vast aan de reservoirzijde?|De druk|De snelheid|De afsluiterstand|De drukgolf kan de voorwaarde aan het reservoir niet veranderen.
 Waar komt de eerste drukverandering aan?|Bij de schuif|Overal tegelijk|Bij het reservoir|De golf begint op de plaats waar water wordt afgeremd.
 Welk effect heeft een trage sluiting?|De drukstijging wordt doorgaans kleiner|De drukgolf verdwijnt altijd|Het water verandert meteen in damp|Tijdens trager sluiten kaatsen de eerste golven al terug.
-Wat modelleert deze proef na dampvorming?|Alleen het bereiken van de grens|Het dichtklappen van de dampbel|De drukstoot bij het opnieuw sluiten van de kolom|Een aaneengesloten waterkolom is voor dit model vereist.`)[0]; });
+Wat modelleert deze proef na dampvorming?|Alleen het bereiken van de grens|Het dichtklappen van de dampbel|De drukstoot bij het opnieuw sluiten van de kolom|Een aaneengesloten waterkolom is voor dit model vereist.
+De meetplek ligt 120 m van de schuif. De drukgolf gaat 600 m per seconde. Wanneer komt de eerste drukverandering daar aan?|Na 0,2 s|Na 5 s|Na 0,4 s|De eerste golf legt de afstand één keer af. Deel 120 m door 600 m per seconde.`)[0]; });
 
 function profileAtCenter(speed, blend) {
   return speed * (2 * (1 - blend) + (60 / 49) * blend);

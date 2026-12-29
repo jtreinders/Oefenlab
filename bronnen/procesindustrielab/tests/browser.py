@@ -118,7 +118,7 @@ def desktop(browser):
     page.locator("#fault").select_option("afvoer")
     page.locator("#model-time").press("End")
     expect(page.locator("#timeline")).to_contain_text("Afvoerklep verder open")
-    page.get_by_label("Niveau", exact=True).select_option("2")
+    page.get_by_role("button", name="hbo/wo", exact=True).click()
     expect(page.get_by_label("Warmtedoorgang wisselaar")).to_be_visible()
     page.get_by_label("Route productstroom").select_option("Omloop om warmtewisselaar")
     expect(page.locator("#readings")).to_contain_text("22 °C")

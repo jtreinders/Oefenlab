@@ -188,3 +188,41 @@ test('iedere oefenronde telt zes vragen met precies één antwoord', () => {
     }
   }
 });
+
+test('gewichtsverplaatsing: totaal blijft gelijk, krachten en momenten kloppen', async () => {
+  const { wheelLoads, loadRun, gripLimit, auto } = await import('../../../site/techniek/autotechnieklab/model.mjs');
+  const basis = { manoeuvre: 'remmen', speed: 72, demand: 5, surface: 'droog', height: 60, mass: 1300, reaction: 1 };
+  const g = 9.81, dicht = (a, b, e = 1e-6) => assert.ok(Math.abs(a - b) <= e, `${a} ≠ ${b}`);
+  for (const manoeuvre of ['remmen', 'optrekken', 'bocht']) for (const surface of ['droog', 'nat', 'ijs']) for (const height of [40, 100]) for (const f of loadRun({ ...basis, manoeuvre, surface, height, demand: 10 })) {
+    dicht(f.front + f.rear, 1300 * g, 1e-6); dicht(f.left + f.right, 1300 * g, 1e-6);
+    assert.ok(Math.min(f.front, f.rear, f.left, f.right) >= -1e-6 && f.used <= 100 + 1e-9);
+    // de aangedreven vooras levert nooit meer dan zijn eigen grip
+    if (f.ax > 0) assert.ok(f.mass * f.ax <= f.mu * f.front + 1e-6);
+  }
+  dicht(wheelLoads(basis, -5, 0).front - wheelLoads(basis, 0, 0).front, 1300 * 5 * .6 / auto.wielbasis);
+  const eind = s => loadRun({ ...basis, ...s }).at(-1);
+  dicht(eind({}).x, 20 * 1 + 400 / 10, 1e-6);                                   // v·t + v²/(2a)
+  dicht(eind({ speed: 144 }).brakeDistance / eind({}).brakeDistance, 4);
+  dicht(eind({ speed: 144 }).reactionDistance / eind({}).reactionDistance, 2);
+  dicht(eind({ mass: 2500, demand: 10 }).x, eind({ demand: 10 }).x);              // massa valt weg
+  assert.ok(eind({ surface: 'ijs', demand: 10 }).x > eind({ surface: 'nat', demand: 10 }).x);
+  dicht(gripLimit({ ...basis, manoeuvre: 'bocht', height: 100 }), g * 1.54 / 2);   // kantelen vóór glijden
+  assert.ok(loadRun({ ...basis, manoeuvre: 'bocht', height: 100, demand: 10 }).at(-1).left < 1e-6);
+});
+
+test('elk aanklikbaar onderdeel heeft uitleg en staat in beeld', async () => {
+  const { lessons, settingsFor } = await import('../../../site/techniek/autotechnieklab/lessen.mjs');
+  const { simulation, spatialContext } = await import('../../../site/techniek/autotechnieklab/meting.mjs');
+  const { onderdelenOp, viewBox } = await import('../../../site/techniek/autotechnieklab/beeld.mjs');
+  const { onderdelen } = await import('../../../site/techniek/autotechnieklab/onderdelen.js');
+  for (const id of Object.keys(lessons)) {
+    const gezien = new Set(), [, , b, h] = viewBox(id).split(' ').map(Number);
+    for (const [, extra] of [['', {}], ...lessons[id].presets]) {
+      const frames = simulation(id, { ...settingsFor(lessons[id]), ...extra }), context = spatialContext(id, frames);
+      for (let i = 0; i < frames.length; i += 20) for (const p of onderdelenOp(id, frames[i], { ...context, index: i })) {
+        gezien.add(p.naam); assert.ok(p.x >= 0 && p.x <= b && p.y >= 0 && p.y <= h, `${id}: ${p.naam} op ${p.x}, ${p.y}`);
+      }
+    }
+    assert.deepEqual([...gezien].sort(), Object.keys(onderdelen[id]).sort(), id);
+  }
+});

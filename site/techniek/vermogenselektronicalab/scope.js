@@ -4,8 +4,8 @@ const top = 10;
 const bottom = 102;
 const width = 600;
 const height = 126;
-const colors = ['#17658b', '#a33d12', '#60429b'];
-const patterns = ['', '8 3', '3 3'];
+const colors = ['#17658b', '#a33d12', '#60429b', '#3d6945'];
+const patterns = ['', '8 3', '3 3', '8 3 2 3'];
 export const format = (number, digits = 2) => number.toLocaleString('nl-NL', {maximumFractionDigits: digits});
 const xAt = (t, start, end) => left + (t - start) / (end - start) * (right - left);
 
@@ -35,7 +35,7 @@ function wave(frames, key, x, y) {
   return 'M' + segments.join(' L');
 }
 
-function plot(frames, unit, traces) {
+function plot(frames, unit, traces, formatTime) {
   const start = frames[0].t;
   const end = frames.at(-1).t;
   let min = 0;
@@ -68,12 +68,12 @@ function plot(frames, unit, traces) {
     ${curves}
     <line class="cursor" x1="${left}" y1="${top}" x2="${left}" y2="${bottom}"/>
     <text x="5" y="120">${unit}</text>
-    <text x="${left}" y="120">${format(start * 1000)} ms</text>
-    <text x="${right}" y="120" text-anchor="end">${format(end * 1000)} ms</text>
+    <text x="${left}" y="120">${formatTime(start)}</text>
+    <text x="${right}" y="120" text-anchor="end">${formatTime(end)}</text>
   </svg>`;
 }
 
-export function prepareScope(plots, readouts, frames, groups, hidden, seek) {
+export function prepareScope(plots, readouts, frames, groups, hidden, seek, formatTime = t => `${format(t * 1000)} ms`) {
   const channels = [];
   plots.innerHTML = groups.map(([unit, ...traces]) => {
     const group = traces.map((trace, i) => ({...trace, unit, color: colors[i], pattern: patterns[i]}));
@@ -81,7 +81,7 @@ export function prepareScope(plots, readouts, frames, groups, hidden, seek) {
     const buttons = group.map(({id,label,color}) =>
       `<button type="button" class="btn sec trace-toggle" data-trace="${id}" aria-pressed="${!hidden.has(id)}">
         <span class="trace-dot" style="--trace:${color}"></span>${label}</button>`).join('');
-    return `<figure class="scope-plot">${plot(frames,unit,group)}
+    return `<figure class="scope-plot">${plot(frames,unit,group,formatTime)}
       <figcaption class="trace-controls buttons">${buttons}</figcaption></figure>`;
   }).join('');
   readouts.innerHTML = channels.map(({id,label,color}) =>

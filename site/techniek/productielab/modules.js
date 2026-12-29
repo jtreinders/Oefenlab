@@ -1,3 +1,4 @@
+import {kanban, kwaliteit, assembleren} from './dienst.js';
 import {cameraModule} from './camera.js';
 import {sorteercel} from './sorteercel.js';
 import {les, choice as k, range as s, metric as m} from '../productietechniek/les.js';
@@ -121,3 +122,5 @@ const onderzoek = {
 for (const module of modules) {
   if (onderzoek[module.id]) module.onderzoek = onderzoek[module.id];
 }
+
+modules.push(kanban, kwaliteit, assembleren);

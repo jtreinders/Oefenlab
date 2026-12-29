@@ -5,6 +5,15 @@ import {modules as bike, gearing, bikeBrake, resistance, ebike, hub, dynamics} f
 import {modules as rail, traction, diesel, supply, airInitial, airStep, contact, bogieInitial, bogieStep,
   switchInitial,switchStep,headway,blockInitial,blockStep} from '../../site/techniek/spoorwegtechnieklab/proeven.mjs';
 
+import {cadence} from '../../site/techniek/fietstechnieklab/proeven.js';
+import {adhesie, remweg} from '../../site/techniek/spoorwegtechnieklab/proeven.js';
+import {onderdelen as bikeParts} from '../../site/techniek/fietstechnieklab/onderdelen.js';
+import {onderdelen as railParts} from '../../site/techniek/spoorwegtechnieklab/onderdelen.js';
+import {scenes as bikeScenes} from '../../site/techniek/fietstechnieklab/beelden.js';
+import {scenes as railScenes} from '../../site/techniek/spoorwegtechnieklab/beelden.js';
+import {drawing} from '../../site/techniek/fietstechnieklab/tekenen.js';
+import {canvasLabels} from '../../site/techniek/oefenen/adapter-werkbank.js';
+
 const near=(a,b,tolerance=1e-6)=>assert.ok(Math.abs(a-b)<=tolerance, a+' verschilt van '+b);
 const byId=id=>[...bike,...rail].find(module=>module.id===id);
 const p=(id,change)=>({...defaults(byId(id)),...change});
@@ -202,5 +211,39 @@ test('luchtrem: de verdeelklep voedt of ontlucht per rijtuig, de leiding voedt d
     state.stromen.forEach((f,i)=>{
       for(const path of luchtremStroompaden(rijtuigen[i],f))assert.ok(painted.some(p=>JSON.stringify(p)===JSON.stringify(path.pad)));
     });
+  }
+});
+
+test('F9 · verzet ruilt kracht voor trapfrequentie bij gelijk vermogen',()=>{
+  const zwaar=cadence(p('trapfrequentie',{front:50,rear:12})), licht=cadence(p('trapfrequentie',{front:34,rear:22}));
+  near(zwaar.power,licht.power,1e-9);
+  assert.ok(zwaar.rpm<licht.rpm&&zwaar.mean>licht.mean);
+  near(zwaar.mean*zwaar.rpm,licht.mean*licht.rpm,1e-6);
+  const basis=cadence(p('trapfrequentie',{}));
+  near(basis.rpm*basis.development/60,basis.v,1e-9);
+});
+test('S9 · remweg volgt snelheid, spoor en glijbeveiliging, niet de massa',()=>{
+  const q=change=>p('remweg',{surface:0,wsp:1,...change}), weg=change=>remweg(q(change)).afstand;
+  // Bij een vaste vertraging en direct volle remmen geldt s = v²/2a.
+  near(weg({speed:100,demand:0.5,build:0.5}),(100/3.6)**2+100/3.6*0.25,4);
+  assert.ok(weg({surface:1,demand:2})>weg({demand:2}));
+  assert.ok(weg({surface:2,wsp:0})>weg({surface:2,wsp:1}));
+  near(weg({mass:600}),weg({mass:50}),1e-9);
+  assert.ok(weg({grade:-20})>weg({grade:0}));
+  // Curtius en Kniffler, droog: 0,331 bij stilstand en ongeveer 0,213 bij 100 km/h.
+  near(adhesie(0,0),0.331,0.002);near(adhesie(100/3.6,0),0.213,0.002);
+  assert.equal(remweg(q({grade:-25,surface:2,wsp:0,speed:140,demand:0.2})),null);
+});
+test('Elk onderdeel met uitleg bestaat ook als label in de tekening',()=>{
+  for(const [labs,scenes,teksten] of [[bike,bikeScenes,bikeParts],[rail,railScenes,railParts]])for(const module of labs){
+    const namen=new Set(), base=defaults(module);
+    const standen=[base,...module.demo.map(([,change])=>({...base,...change})),...module.inputs.filter(i=>i.options).flatMap(i=>i.options.map((_,n)=>({...base,[i.id]:n})))];
+    for(const input of standen){
+      const s=module.init(input);loop(1,dt=>module.step(input,s,dt));
+      for(const label of canvasLabels(scenes[module.id],c=>({...drawing(c,-1),klik:naam=>namen.add(naam)}),input,s))namen.add(label.naam);
+    }
+    const uitleg=Object.keys(teksten[module.id]??{});
+    assert.ok(uitleg.length>=2,module.id);
+    for(const naam of uitleg)assert.ok(namen.has(naam),module.id+' mist '+naam);
   }
 });

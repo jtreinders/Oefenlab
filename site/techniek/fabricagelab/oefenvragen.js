@@ -51,7 +51,47 @@ const verbindenOefenen = {
   }]
 };
 
+// De leerling werkt met de afgeronde waarden uit de meetkaart.
+const warmtevragen = [
+  ['opwarmen', 'Hoeveel graden is het proefstuk warmer geworden sinds de start bij 20 °C?',
+    ['Harden','Gloeien','Normaliseren'], [1,2,3], 'Trek de begintemperatuur af van de huidige temperatuur.',
+    (s, temp) => [temp - 20, `${temp} − 20`]],
+  ['resterend', 'Hoeveel graden moet het proefstuk nog opwarmen tot de ingestelde temperatuur?',
+    ['Ontlaten','Harden'], [1,2,3], 'Trek de huidige temperatuur af van de ingestelde temperatuur.',
+    (s, temp) => [s.r.top - temp, `${s.r.top} − ${temp}`]],
+  ['afkoelen', 'Hoeveel graden is het staal afgekoeld sinds het einde van de houdtijd?',
+    ['Normaliseren','Gloeien','Harden'], [7,8,9], 'Gebruik de piek als beginwaarde en de meting als eindwaarde.',
+    (s, temp) => [s.r.top - temp, `${s.r.top} − ${temp}`]],
+  ['kern', 'Hoeveel graden warmer is de huid dan de kern?',
+    ['Oppervlakteharden'], [2,3,4,5], 'Bij inductie warmt vooral de buitenlaag op. Vergelijk de twee metingen.',
+    (s, temp) => [temp - Math.round(s.kern), `${temp} − ${Math.round(s.kern)}`]],
+  ['tempo', 'Hoe snel steeg de temperatuur gemiddeld in de eerste vier modelseconden?',
+    ['Harden','Gloeien','Ontlaten','Normaliseren'], [4], 'Deel de stijging vanaf 20 °C door de opwarmtijd.',
+    (s, temp) => [(temp - 20)/4, `(${temp} − 20) ÷ 4`]]
+].map(([id,vraag,processen,tijden,hint,bereken]) => ({
+  id, stap:'reken', niveau:id==='tempo'?1:0,
+  maak(rng,{module}){
+    const params={proces:kies(rng,processen)}, t=kies(rng,tijden);
+    const s=module.model(params,t);
+    const temp=Math.round(s.temperatuur);
+    const [antwoord,som]=bereken(s,temp);
+    const eenheid=id==='tempo'?'°C/s':'°C';
+    const tweede=id==='kern'?Math.round(s.kern):id==='opwarmen'||id==='tempo'?20:s.r.top;
+    const fouten=id==='tempo'
+      ? [{waarde:temp/4,tekst:'Trek eerst de begintemperatuur af voordat je door de tijd deelt.'},
+         {waarde:temp-20,tekst:'Je hebt de stijging gevonden. Deel die nog door de opwarmtijd.'}]
+      : [{waarde:temp+tweede,tekst:'Je hebt de temperaturen opgeteld. Gevraagd is het verschil.'},
+         {waarde:-antwoord,tekst:'Trek voor dit verschil de lagere temperatuur af van de hogere.'}];
+    return {params,t,tag:'Temperatuurverloop',
+      vraag:`${params.proces} na ${t} s. De ingestelde temperatuur is ${s.r.top} °C. Gebruik de afgeronde meetwaarden.`,
+      stappen:[getalStap('Reken uit',vraag,antwoord,eenheid,{
+        hint,fouten,tol:.01,goedTekst:`${som} = ${fmt(antwoord,2)} ${eenheid}.`
+      })]};
+  }
+}));
+
 export const oefenvragen = {
+  warmtebehandeling:{vragen:warmtevragen},
   spuitgieten: {},
   extrusie: {
     reken: [{

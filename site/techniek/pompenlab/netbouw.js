@@ -178,7 +178,12 @@ export const netbouw = {
   oefenen:maakNetOefenen(overview),
   questions:bank(`Waar kan water tussen twee takken wisselen?|Bij een gedeeld knooppunt|Bij elke getekende kruising|Ook zonder verbinding|Een getekende kruising vormt pas een verbinding als daar een knooppunt staat.
 Wat betekent een debiet van −3 m³/h?|3 m³/h tegen de montagerichting in|De buis is leeg|De waterhoogte is negatief|Het teken geeft de richting aan.
-Wat doet de terugslagklep als de druk aan de perszijde te groot is?|Hij sluit|Hij draait de pomp om|Hij vergroot de leiding|Een terugslagklep blokkeert terugstroming.`)[0],
+Wat doet de terugslagklep als de druk aan de perszijde te groot is?|Hij sluit|Hij draait de pomp om|Hij vergroot de leiding|Een terugslagklep blokkeert terugstroming.
+Bij een splitsing komt 9 m³/h binnen. Door de ene tak gaat 4 m³/h weg. Hoeveel gaat door de andere tak weg?|5 m³/h|13 m³/h|4 m³/h|Zonder opslag is de som van de uitgaande debieten gelijk aan het inkomende debiet.
+Twee takken voeren 2 en 6 m³/h naar één afvoer. Wat is het debiet in de afvoer?|8 m³/h|4 m³/h|3 m³/h|Beide takken voeren water aan, dus tel je de debieten op.
+Welke grootheid heeft op één knooppunt één waarde voor alle aangesloten leidingen?|De druk op het knooppunt|De snelheid in elke leiding|Het debiet in elke tak|De leidingen delen één aansluitpunt. Hun debieten en doorsneden kunnen verschillen.
+Wat geldt voor twee leidingen tussen dezelfde twee knooppunten?|Het drukverschil tussen de uiteinden is gelijk|De lengtes zijn altijd gelijk|De stroomsnelheden zijn altijd gelijk|Beide leidingen hebben dezelfde begin- en einddruk.
+Een volle buis heeft een debiet van nul. Wat weet je dan zeker?|Er is geen netto watertransport|De druk is nul|De buis is lek|Stilstaand water kan wel onder druk staan.`)[0],
   draw:(_p,r,t,view)=>view.overlay==='Pompdoorsnede'
     ? centrifugalView({n:1200},{q:r.flows[0].q},t*.46,{...view,overlay:'Geen'}) : overview(networkExample,r,t,view)
 };
