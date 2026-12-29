@@ -17047,5 +17047,27 @@
     ],
     "status": "concept",
     "publicatiebewijs": null
+  },
+  {
+    "id": "voertuiglabs-praktijkfotos",
+    "titel": "Echte foto's bij auto, fiets, trein en schip",
+    "omschrijving": "Onder de tekening zie je nu hoe een ABS-blok, een vrijloop, een stroomafnemer en een scheepsschroef er in het echt uitzien.",
+    "bewijsbestanden": [
+      "techniek/autotechnieklab/app.js",
+      "techniek/fietstechnieklab/fotos.js",
+      "techniek/spoorwegtechnieklab/fotos.js",
+      "techniek/scheepvaarttechnieklab/fotos.js"
+    ],
+    "publicatiedatum": null,
+    "vak": "techniek",
+    "lab": "techniek/fietstechnieklab/",
+    "onderdeel": null,
+    "url": null,
+    "type": "verbeterd",
+    "prs": [
+      2812
+    ],
+    "status": "concept",
+    "publicatiebewijs": null
   }
 ]
