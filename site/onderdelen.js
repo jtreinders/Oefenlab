@@ -178,6 +178,9 @@ window.VAKKEN = [
     { id: "zinsbouw", naam: "Zinsbouw", icoon: "boek", tussenpagina: "duits/overzicht/grammatica.html", groep: "Grammatica" },
     { id: "spelling", naam: "Spelling en getallen", icoon: "boek", tussenpagina: "duits/overzicht/grammatica.html", groep: "Grammatica" },
     { id: "spreken", naam: "Spreken en luisteren", icoon: "boek" }
+  ]},
+  { id: "overig", naam: "Overig", kleur: "#475569", onderwerpen: [
+    { id: "vaarbewijs", naam: "Vaarbewijs", icoon: "ster" }
   ]}
 ];
 
@@ -190,7 +193,7 @@ window.VAKKEN = [
    zoektekst        (mag weg) langere omschrijving: niet op de kaart, wel voor
                     zoeken en voor het blok "Over dit onderdeel" in de app
    schooltype       vmbo, havo, vwo, havo/vwo, vmbo/vwo, beide (toont "Alle niveaus"),
-                    mbo, hoger (alleen hoger onderwijs) of geen
+                    mbo, hoger (alleen hoger onderwijs), volwassen (volwassenonderwijs) of geen
    mbo: true             (mag weg) is ook geschikt voor mbo
    hogeronderwijs: true  (mag weg) heeft ook een niveau voor hbo/wo
    bouw             onderbouw, bovenbouw, beide of geen; alleen onderbouw of
@@ -209,6 +212,13 @@ window.VAKKEN = [
    slot: true       (mag weg) toont een slotje: er is een vraag nodig
    --------------------------------------------------------------------- */
 window.ONDERDELEN = [
+  {
+    vak: "overig", onderwerp: "vaarbewijs", titel: "Vaarbewijs", soort: "Lab",
+    schooltype: "volwassen", bouw: "geen", kwaliteitsstatus: "ontwikkeling",
+    tekst: "Oefen vaarregels, veiligheid, diepte, bruggen en koers voor het Klein Vaarbewijs.",
+    zoektekst: "Klein Vaarbewijs I en II, vaarregels, BPR, veiligheid aan boord, sluizen, navigatie, koers en stroom. Eerste oefenversie voor volwassenonderwijs.",
+    plaatje: "img/vaarbewijs.jpg", bestand: "overig/vaarbewijs/"
+  },
   /* ================= Ontwikkelmarathon ================= */
   {
     vak: "aardrijkskunde", onderwerp: "platentektoniek",
