@@ -17190,6 +17190,120 @@
     ]
   },
   {
+    "id": "bewegingsdiagrammen-havo-vwo",
+    "publicatiedatum": null,
+    "titel": "Bewegingsdiagrammen voor havo en vwo",
+    "omschrijving": "Kies havo of vwo en werk met de raaklijn, de oppervlakte onder de grafiek en vallen met luchtweerstand.",
+    "vak": "natuurkunde",
+    "lab": "natuurkunde/bewegingslab/",
+    "onderdeel": null,
+    "url": "natuurkunde/bewegingslab/",
+    "type": "verbeterd",
+    "prs": [
+      2876
+    ],
+    "status": "concept",
+    "publicatiebewijs": null,
+    "bewijsbestanden": [
+      "natuurkunde/bewegingslab/havo-vwo.js"
+    ]
+  },
+  {
+    "id": "kracht-beweging-energie-havo",
+    "publicatiedatum": null,
+    "titel": "Kracht, beweging en energie nu ook voor havo",
+    "omschrijving": "Ga met een weegschaal de lift in en oefen gewicht, vrije val en de wetten van Newton op havo-niveau.",
+    "vak": "natuurkunde",
+    "lab": "natuurkunde/kracht-en-beweging/",
+    "onderdeel": null,
+    "url": "natuurkunde/kracht-en-beweging/",
+    "type": "verbeterd",
+    "prs": [
+      2876
+    ],
+    "status": "concept",
+    "publicatiebewijs": null,
+    "bewijsbestanden": [
+      "natuurkunde/kracht-en-beweging/havo.js"
+    ]
+  },
+  {
+    "id": "krachten-samenstellen-havo",
+    "publicatiedatum": null,
+    "titel": "Krachten samenstellen nu ook voor havo",
+    "omschrijving": "Kies havo en teken en bereken krachten op een helling en bij een lamp aan twee kabels.",
+    "vak": "natuurkunde",
+    "lab": "natuurkunde/krachten/krachten-samenstellen.html",
+    "onderdeel": null,
+    "url": "natuurkunde/krachten/krachten-samenstellen.html",
+    "type": "verbeterd",
+    "prs": [
+      2876
+    ],
+    "status": "concept",
+    "publicatiebewijs": null,
+    "bewijsbestanden": [
+      "natuurkunde/krachten/krachten-samenstellen.html"
+    ]
+  },
+  {
+    "id": "hefbomen-lichaam-havo",
+    "publicatiedatum": null,
+    "titel": "Hefbomen in je lichaam",
+    "omschrijving": "Kies havo en bereken de spierkracht in je arm, voet, nek en kaak.",
+    "vak": "natuurkunde",
+    "lab": "natuurkunde/hefbomen-katrollen.html",
+    "onderdeel": null,
+    "url": "natuurkunde/hefbomen-katrollen.html",
+    "type": "verbeterd",
+    "prs": [
+      2876
+    ],
+    "status": "concept",
+    "publicatiebewijs": null,
+    "bewijsbestanden": [
+      "natuurkunde/hefbomen-katrollen.html"
+    ]
+  },
+  {
+    "id": "gravitatie-havo",
+    "publicatiedatum": null,
+    "titel": "Gravitatie nu ook voor havo",
+    "omschrijving": "Kies havo voor gravitatiekracht, cirkelbeweging en satellieten, zonder de extra stof van vwo.",
+    "vak": "natuurkunde",
+    "lab": "natuurkunde/gravitatielab/index.html",
+    "onderdeel": null,
+    "url": "natuurkunde/gravitatielab/index.html",
+    "type": "verbeterd",
+    "prs": [
+      2876
+    ],
+    "status": "concept",
+    "publicatiebewijs": null,
+    "bewijsbestanden": [
+      "natuurkunde/gravitatielab/model.js"
+    ]
+  },
+  {
+    "id": "warmtepomp-debiet-havo",
+    "publicatiedatum": null,
+    "titel": "Warmtepomp en debiet in het lab Warmte",
+    "omschrijving": "Bekijk hoe zuinig een warmtepomp een huis verwarmt en hoeveel water er per seconde door een buis stroomt.",
+    "vak": "natuurkunde",
+    "lab": "natuurkunde/warmtelab/index.html",
+    "onderdeel": null,
+    "url": "natuurkunde/warmtelab/index.html",
+    "type": "verbeterd",
+    "prs": [
+      2876
+    ],
+    "status": "concept",
+    "publicatiebewijs": null,
+    "bewijsbestanden": [
+      "natuurkunde/warmtelab/kern.js"
+    ]
+  },
+  {
     "id": "verkeersspel-mobiele-flyover",
     "titel": "Verkeersspel: vlieg met twee duimen",
     "omschrijving": "Bedien de fly-over op je telefoon met een duimjoystick en grote hoogteknoppen. Sleep het beeld om rond te kijken. Je kunt verticaal of horizontaal spelen.",
