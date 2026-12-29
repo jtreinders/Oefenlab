@@ -1397,8 +1397,8 @@ function arrow(a,b,cls='fy-kracht',label=''){
 }
 K.pijlSVG=arrow;
 K.plot=(q,{antwoord=null,model=false,rooster=true}={})=>{
-  let s='<svg class="fy-plot" viewBox="0 0 480 400" role="img" xmlns="http://www.w3.org/2000/svg" aria-label="Werkvlak in modelcentimeters. Horizontaal x naar rechts, verticaal y omhoog. De rastermaat is geen fysieke schermcentimeter."><title>Werkvlak met modelcentimeters</title>';
-  if(rooster){for(let i=0;i<=24;i++)s+=`<path d="M${X(i/2)} ${Y(0)}V${Y(10)}" class="fy-grid"/>`;for(let i=0;i<=20;i++)s+=`<path d="M${X(0)} ${Y(i/2)}H${X(12)}" class="fy-grid"/>`;for(let i=0;i<=12;i+=2)s+=`<text x="${X(i)}" y="383" text-anchor="middle">${i}</text>`;for(let i=0;i<=10;i+=2)s+=`<text x="38" y="${Y(i)+6}" text-anchor="end">${i}</text>`;s+='<text x="48" y="20">y (cm) ↑</text><text x="432" y="392" text-anchor="end">x (cm) →</text>';}
+  let s='<svg class="fy-plot" viewBox="0 0 480 412" role="img" xmlns="http://www.w3.org/2000/svg" aria-label="Werkvlak in modelcentimeters. Horizontaal x naar rechts, verticaal y omhoog. De rastermaat is geen fysieke schermcentimeter."><title>Werkvlak met modelcentimeters</title>';
+  if(rooster){for(let i=0;i<=24;i++)s+=`<path d="M${X(i/2)} ${Y(0)}V${Y(10)}" class="fy-grid"/>`;for(let i=0;i<=20;i++)s+=`<path d="M${X(0)} ${Y(i/2)}H${X(12)}" class="fy-grid"/>`;for(let i=0;i<=12;i+=2)s+=`<text x="${X(i)}" y="383" text-anchor="middle">${i}</text>`;for(let i=0;i<=10;i+=2)s+=`<text x="38" y="${Y(i)+6}" text-anchor="end">${i}</text>`;s+='<text x="48" y="20">y (cm) ↑</text><text x="432" y="405" text-anchor="end">x (cm) →</text>';}
   const z=q.scenario||{},cx=z.cx??6,cy=z.cy??5,w=z.w??3,h=z.h??2;
   if(['doos','lamp','veer'].includes(z.soort)){
     s+=`<rect x="${X(cx-w/2)}" y="${Y(cy+h/2)}" width="${w*32}" height="${h*32}" class="fy-last"/>`;
