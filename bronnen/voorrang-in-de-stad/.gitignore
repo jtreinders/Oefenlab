@@ -1,0 +1,7 @@
+# Kaartgegevens horen niet in deze repository
+*.bin
+*.tif
+*.npy
+*.pkl
+*.zip
+__pycache__/
