@@ -17599,5 +17599,25 @@
       "koken/rijzen/index.html",
       "onderdelen.js"
     ]
+  },
+  {
+    "id": "koken-emulsies",
+    "publicatiedatum": null,
+    "titel": "Nieuw lab: Mayonaise, room en schuim",
+    "omschrijving": "Bij Koken staat het lab Mayonaise, room en schuim. Je mengt olie en water, maakt mayonaise en klopt room tot slagroom en boter.",
+    "vak": "koken",
+    "lab": "koken/emulsies/index.html",
+    "onderdeel": null,
+    "url": null,
+    "type": "nieuw",
+    "prs": [
+      2870
+    ],
+    "status": "concept",
+    "publicatiebewijs": null,
+    "bewijsbestanden": [
+      "koken/emulsies/index.html",
+      "onderdelen.js"
+    ]
   }
 ]
