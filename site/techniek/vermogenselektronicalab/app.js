@@ -166,7 +166,7 @@ function updateWork() {
       <div class="buttons"><button class="btn sec" data-step="-1"${step === 0 ? ' disabled' : ''}>← Vorige</button>
       <button class="btn sec" data-step="1"${step + 1 === m.steps.length ? ' disabled' : ''}>Volgende →</button>
       <button class="btn sec" data-action="play-lesson">Speel alle stappen af</button></div>`;
-    uitlegHulp.koppel({});
+    uitlegHulp.koppel({ gaNaar: naarStap });
     return;
   }
   const state = exerciseState();
@@ -308,6 +308,17 @@ function show() {
   else rebuild();
   if (mode === 'oefen' || motion.matches) clock.pause(true);
   updateHash();
+}
+
+/** Springt naar de uitlegstap met deze vaste ID (hulpknoppen, terugkomen uit een ander lab). */
+function naarStap(id) {
+  const index = modules.findIndex(m => m.stapIds?.includes(id));
+  if (index < 0) return false;
+  moduleIndex = index;
+  mode = 'uitleg';
+  show();
+  nextLesson(modules[index].stapIds.indexOf(id));
+  return true;
 }
 
 function decorateCurrent() {
@@ -620,4 +631,5 @@ const visibility = new IntersectionObserver(entries => {
 visibility.observe(el('stage'));
 visibility.observe(el('plots'));
 window.addEventListener('hashchange', readHash);
-readHash();
+const terug = uitlegHulp.hervat();
+if (!terug || !naarStap(terug)) readHash();

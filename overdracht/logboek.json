@@ -17540,5 +17540,24 @@
       "koken/ei/index.html",
       "onderdelen.js"
     ]
+  },
+  {
+    "id": "hulpknoppen-techniek-omvormers",
+    "publicatiedatum": null,
+    "titel": "Extra uitleg bij gelijkrichten, PWM en omvormers",
+    "omschrijving": "Bij Gelijkrichten, PWM en omvormers kun je nu bij bijna elke uitlegstap op Ik snap het nog niet drukken. Je krijgt dan dezelfde stof op een andere manier uitgelegd, met een animatie erbij.",
+    "vak": "techniek",
+    "lab": null,
+    "onderdeel": "Gelijkrichten, PWM en omvormers",
+    "url": null,
+    "type": "verbeterd",
+    "prs": [
+      2866
+    ],
+    "status": "concept",
+    "publicatiebewijs": null,
+    "bewijsbestanden": [
+      "techniek/vermogenselektronicalab/index.html"
+    ]
   }
 ]
