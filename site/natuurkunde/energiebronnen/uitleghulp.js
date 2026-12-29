@@ -2,13 +2,17 @@
 import './hulpbeelden.js';
 const beeld = n => `<div data-uh-anim="${n}"></div>`;
 export const HULP = {
+  vervolg: [
+    { naar: '../elektriciteitsnetlab/index.html', tekst: 'Stroomnet en transformator', waarom: 'Daar volg je de stroom van de centrale naar de wijk.' },
+    { naar: '../../techniek/duurzame-energielab/index.html', tekst: 'Zonnepanelen, wind en waterstof', waarom: 'Daar houd je productie, opslag en verbruik in balans.' }
+  ],
   'bronnen': { snap: `<p>Een pot met snoep raakt leeg als je steeds pakt. Een kraan niet: er komt steeds nieuw water. Fossiel is de pot. Hernieuwbaar is de kraan.</p>${beeld('eb-pot')}`,
     meer: '<p>Ook fossiele brandstof groeit aan, maar dat duurt miljoenen jaren. Wij gebruiken het veel sneller op. Hout zit er tussenin. Het is alleen hernieuwbaar als je net zoveel bomen plant als je kapt.</p>' },
   'centrale': { snap: `<p>Denk aan een fluitketel met een molentje voor de tuit. De stoom blaast het molentje rond. In een centrale is dat molentje zo groot als een vrachtwagen.</p>${beeld('eb-ketel')}`,
     meer: '<p>In een moderne gascentrale draait het hete verbrandingsgas zelf ook een turbine rond. Met de warmte die overblijft, maakt hij daarna nog stoom. Daardoor is het rendement hoger dan bij kolen.</p>' },
   'kern': { snap: `<p>Zie het als dezelfde waterkoker op een andere kookplaat. Wat eronder zit, is anders. Wat erna komt, blijft gelijk. In beide centrales maakt warmte stoom. De stoom laat een turbine draaien die de generator aandrijft.</p>${beeld('eb-kookplaat')}`,
     meer: '<p>Uit 1 kg uraan-235 kan ongeveer 80 miljoen MJ komen. Uit 1 kg steenkool ongeveer 30 MJ. Meer over splijten staat bij <a href="../kernsplijting-kernfusie/index.html">Kernsplijting en kernfusie</a>.</p>' },
-  'draaien': { snap: `<p>Draai een magneet rond bij een spoel en er gaat een lampje branden. Het maakt niet uit wie er draait: je been, de wind of vallend water.</p>${beeld('eb-dynamo')}`,
+  'draaien': { voorkennis: [{ naar: '../magnetismelab/index.html', tekst: 'Magnetisme', waarom: 'Daar zie je hoe een magneet en een spoel stroom opwekken.' }], snap: `<p>Draai een magneet rond bij een spoel en er gaat een lampje branden. Het maakt niet uit wie er draait: je been, de wind of vallend water.</p>${beeld('eb-dynamo')}`,
     meer: '<p>Waarom ontstaat er spanning als een magneet draait? Dat zie je bij <a href="../magnetismelab/index.html">Magnetisme</a>. Door de draaiing verandert het magnetisch veld door de spoel. Hoe sneller de magnetische flux verandert, hoe groter de opgewekte spanning.</p>' },
   'zon': { snap: `<p>Licht geeft een lading een schop omhoog. Daarna kan hij door de draad terug naar beneden. Onderweg laat hij een lampje branden. In een gesloten kring kan die stroom blijven lopen zolang de zonnecel voldoende licht krijgt.</p>${beeld('eb-schop')}`,
     meer: '<p>Waarom lukt dat alleen in een halfgeleider? Dat zie je bij <a href="../energiebanden/index.html">Energiebanden en halfgeleiders</a> (vwo). In de zonnecel kan licht elektronen vrijmaken. Een ingebouwd elektrisch veld scheidt de vrijgekomen elektronen van de achtergebleven gaten.</p>' },
@@ -20,7 +24,7 @@ export const HULP = {
     meer: '<p>Je kunt ook je verbruik verschuiven. Zet de wasmachine aan als de zon schijnt. Dan heb je minder opslag nodig. De stroom gaat dan rechtstreeks naar de machine. Zo vermijd je ook het energieverlies bij laden en ontladen.</p>' },
   'capaciteit': { snap: `<p>Zie de accu als een bak water en de stroom als een kraan. Bij een grote straal is de bak eerder leeg. De bak wordt niet kleiner.</p>${beeld('eb-bak')}`,
     meer: '<p>Een oude accu heeft minder capaciteit dan een nieuwe. Ook in de kou levert een accu minder. Bij een heel grote stroom is hij nog iets eerder leeg dan je uitrekent.</p>' },
-  'wattuur': { snap: `<p>Laat evenveel ballen vallen, maar van een twee keer zo hoge plank. Elke bal geeft twee keer zoveel energie. De spanning is de hoogte van de plank. De capaciteit is het aantal ballen.</p>${beeld('eb-plank')}`,
+  'wattuur': { voorkennis: [{ naar: '../energielab/index.html', tekst: 'Energie en vermogen', waarom: 'Daar leer je rekenen met vermogen en energie.' }], snap: `<p>Laat evenveel ballen vallen, maar van een twee keer zo hoge plank. Elke bal geeft twee keer zoveel energie. De spanning is de hoogte van de plank. De capaciteit is het aantal ballen.</p>${beeld('eb-plank')}`,
     meer: '<p>Op een powerbank staat vaak 10 000 mAh. Dat geldt bij 3,7 V, de spanning van de cel binnenin. Je telefoon krijgt 5 V of meer. Daarom kun je er minder mAh uit halen dan erop staat.</p>' },
   'waterstof': { snap: `<p>Wissel euro’s om naar vreemd geld en weer terug. Bij elke keer wisselen betaal je kosten. Je eindigt met minder. Bij de omzetting van stroom naar waterstof en weer terug komt een deel van de energie vrij als warmte.</p>${beeld('eb-wissel')}`,
     meer: '<p>Waarom doe je het dan toch? In grote tanks of ondergrondse holtes kun je waterstof maandenlang bewaren. Voor zoveel energie zijn accu’s veel te duur en te zwaar.</p>' },

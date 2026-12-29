@@ -220,5 +220,8 @@ export const HULP = {
   'ex-satelliet': { snap: h('Waarom valt een satelliet niet naar beneden? Hij valt wél, de hele tijd. Hij gaat alleen zo snel opzij dat hij de aarde steeds <b>mist</b>.', 'ex-kanon') },
   'ex-terugval': { snap: h('Lucht houdt niet ergens ineens op. Ze wordt steeds dunner. Ook een heel klein beetje lucht remt, als je er jaren doorheen vliegt. Een satelliet zakt daardoor langzaam omlaag.', 'ex-zakken') },
   'ex-planeet': { snap: h('Hoe vind je iets dat je niet kunt zien? Je kijkt naar wat het <b>doet</b> met het licht. Denk aan een mot bij een lamp.', 'ex-mot') },
-  vervolg: [{ naar: '../schaal-universum/index.html', tekst: 'Schaal van het universum', waarom: 'Zoom uit van de aarde tot het hele heelal.' }]
+  vervolg: [
+    { naar: '../schaal-universum/index.html', tekst: 'Schaal van het universum', waarom: 'Zoom uit van de aarde tot het hele heelal.' },
+    { naar: '../gravitatielab/index.html', tekst: 'Gravitatie', waarom: 'Voor havo en vwo: daar zie je waarom planeten en manen in hun baan blijven.' }
+  ]
 };

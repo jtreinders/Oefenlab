@@ -3,6 +3,9 @@
    Geen blok vervolg: de kaart Verder oefenen staat al onder de uitleg. */
 import './hulpbeelden.js';
 export const HULP = {
+  vervolg: [
+    { naar: '../drijvenlab/index.html', tekst: 'Drijven en zinken', waarom: 'Daar voorspel je met de dichtheid of iets drijft, zweeft of zinkt.' }
+  ],
   'groot-zwaar': {
     snap: `<p>Leg in de winkel een grote zak chips in je ene hand en een pak suiker in de andere. De zak chips is veel <b>groter</b>. Het pak suiker is veel <b>zwaarder</b>.</p>
 <p>Groot gaat over hoeveel ruimte iets inneemt. Zwaar gaat over hoeveel het weegt. Dat zijn twee verschillende dingen.</p>

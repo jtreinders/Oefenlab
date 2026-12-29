@@ -50,11 +50,11 @@ export const DRIE = zet('be-drie', maak({ naam: 'Eén rit in drie grafieken onde
 
 export const HULP = {
   vastleggen: { geen: 'benoemt alleen wat een stroboscoopfoto is, en het beeld laat het zien' },
-  'st-diagram': {
+  'st-diagram': { voorkennis: [{ naar: '../../rekenen/grafieken.html', tekst: 'Assenstelsel en grafieken', waarom: 'Daar oefen je punten zetten en aflezen.' }],
     snap: `<p>Een grafiek is geen <b>plaatje van de weg</b>. Gaat de lijn omhoog, dan rijdt de auto geen heuvel op. Hij is alleen verder van de start.</p><p>Elke foto wordt één punt. Kijk hoe laat hij gemaakt is: zo ver ga je naar <b>rechts</b>. Kijk hoe ver de auto toen was: zo ver ga je <b>omhoog</b>.</p>
 <div data-uh-anim="be-punten"></div>`
   },
-  gemiddeld: {
+  gemiddeld: { voorkennis: [{ naar: '../../rekenen/snelheid-prijs.html', tekst: 'Snelheid en prijs per maat', waarom: 'Daar oefen je met snelheid, afstand en tijd.' }],
     snap: `<p>Deel niet de afstand door de tijd van één punt. Je wilt weten wat er <b>tussen</b> twee punten gebeurt. Trek dus twee keer af. Stel: op t = 1 s is s = 3 m, op t = 4 s is s = 24 m.</p><ol><li>Afstand: 24 − 3 = 21 m</li><li>Tijd: 4 − 1 = 3 s</li><li>21 / 3 = 7 m/s</li></ol><p>En 3,6? Met 1 m/s kom je in een uur 3600 m ver. Dat is 3,6 km.</p>
 <div data-uh-anim="be-twee"></div>`
   },
@@ -83,7 +83,8 @@ export const HULP = {
     voorkennis: [{ stap: 'eenparig', tekst: '4. Eenparig: constante snelheid', waarom: 'Daar leer je eerst naar de as te kijken.' }]
   },
   vervolg: [
-    { naar: '../verkeerslab.html', tekst: 'Remweg en veiligheid', waarom: 'Gebruik vertragen bij remmen in het verkeer.' },
-    { naar: '../kracht-en-beweging/index.html', tekst: 'Kracht, beweging en energie', waarom: 'Zie welke krachten een beweging veranderen.' }
+    { naar: '../verkeerslab.html', tekst: 'Remweg en veiligheid', waarom: 'Daar gebruik je het bij remmen en stoppen.' },
+    { naar: '../kracht-en-beweging/index.html', tekst: 'Kracht, beweging en energie', waarom: 'Daar zie je welke krachten een beweging veranderen.' },
+    { naar: '../raaklijn-en-oppervlakte/index.html', tekst: 'Raaklijn en oppervlakte', waarom: 'Voor havo en vwo: daar bepaal je de snelheid met een raaklijn.' }
   ]
 };

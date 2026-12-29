@@ -721,7 +721,7 @@ window.HULP_STOFFEN = {
   },
   /* ---------- Materiaaleigenschappen: rek (havo/vwo) ---------- */
   'rek-verlenging': { geen: 'één aftreksom' },
-  'rek-relatief': {
+  'rek-relatief': { voorkennis: [{ naar: '../rekenen/procenten.html', tekst: 'Procenten', waarom: 'De relatieve rek is een deel van de beginlengte. Daar oefen je met deel en geheel.' }],
     snap: `<p>Waarom deel je door de beginlengte? Twee elastieken worden allebei 10 cm langer.</p>
 <ul><li>Het ene was 20 cm: 10 / 20 = 0,50. Dat is flink uitgerekt.</li><li>Het andere was 200 cm: 10 / 200 = 0,050. Dat merk je amper.</li></ul>
 <p>Met de rek kun je ze eerlijk vergelijken.</p>
@@ -736,13 +736,13 @@ window.HULP_STOFFEN = {
   },
   /* ---------- Materiaaleigenschappen: spanning (havo/vwo) ---------- */
   'spa-draad': { geen: 'stelt de vraag en noemt de gegevens' }, 'spa-kracht': { geen: EEN },
-  'spa-doorsnede': {
+  'spa-doorsnede': { voorkennis: [{ naar: '../rekenen/cirkel.html', tekst: 'Cirkel', waarom: 'Daar oefen je de oppervlakte van een cirkel.' }],
     snap: `<p>Doe het in een vaste volgorde. Voorbeeld: d = 4,0 mm.</p>
 <ol><li>Halveer: r = 2,0 mm.</li><li>Reken om naar meter: r = 2,0·10⁻³ m.</li><li>Kwadrateer en doe × π: A = π · (2,0·10⁻³)² = 1,3·10⁻⁵ m².</li></ol>
 <p>Reken je pas na het kwadraat om, dan moet je delen door 1000², niet door 1000.</p>
 <div data-uh-anim="ma-doorsnede"></div>`
   },
-  'spa-spanning': {
+  'spa-spanning': { voorkennis: [{ naar: 'druk.html', tekst: 'Druk', waarom: 'Ook daar deel je een kracht door een oppervlakte.' }],
     snap: `<p>De kracht zegt niet genoeg. Het gaat erom hoeveel materiaal die kracht moet <b>dragen</b>. Zie een draad als een bundel dunne touwtjes. Een dikke draad heeft er veel. Dan krijgt elk touwtje maar een klein deel.</p><div data-uh-anim="spa-touwtjes"></div>`
   },
   'spa-breekt': { geen: 'vergelijkt alleen twee getallen' },
@@ -762,3 +762,9 @@ window.HULP_STOFFEN = {
   'emod-verlenging': { geen: 'zelfde formule als bij Rek' }, 'emod-welk-metaal': { geen: 'één keer invullen en opzoeken' }
 };
 })();
+
+/* Vervolg bij de laatste uitlegstap van dit lab. */
+window.HULP_VERVOLG = Object.assign(window.HULP_VERVOLG || {}, { materialenlab: [
+  { naar: 'constructielab/index.html', tekst: 'Bruggen en constructies', waarom: 'Daar zie je welke delen van een brug trek en druk te verduren krijgen.' },
+  { naar: '../scheikunde/materialen/index.html', tekst: 'Materialen', waarom: 'Voor havo en vwo: daar verklaar je de eigenschappen van een materiaal uit de bouw.' }
+] });

@@ -1070,7 +1070,7 @@ window.HULP_STOFFEN = {
   },
   /* ---------- Materiaaleigenschappen: rek (havo/vwo) ---------- */
   'rek-verlenging': { geen: 'één aftreksom' },
-  'rek-relatief': {
+  'rek-relatief': { voorkennis: [{ naar: '../rekenen/procenten.html', tekst: 'Procenten', waarom: 'De relatieve rek is een deel van de beginlengte. Daar oefen je met deel en geheel.' }],
     snap: `<p>Waarom deel je door de beginlengte? Twee elastieken worden allebei 10 cm langer.</p>
 <ul><li>Het ene was 20 cm: 10 / 20 = 0,50. Dat is flink uitgerekt.</li><li>Het andere was 200 cm: 10 / 200 = 0,050. Dat merk je amper.</li></ul>
 <p>Met de rek kun je ze eerlijk vergelijken.</p>
@@ -1085,13 +1085,13 @@ window.HULP_STOFFEN = {
   },
   /* ---------- Materiaaleigenschappen: spanning (havo/vwo) ---------- */
   'spa-draad': { geen: 'stelt de vraag en noemt de gegevens' }, 'spa-kracht': { geen: EEN },
-  'spa-doorsnede': {
+  'spa-doorsnede': { voorkennis: [{ naar: '../rekenen/cirkel.html', tekst: 'Cirkel', waarom: 'Daar oefen je de oppervlakte van een cirkel.' }],
     snap: `<p>Doe het in een vaste volgorde. Voorbeeld: d = 4,0 mm.</p>
 <ol><li>Halveer: r = 2,0 mm.</li><li>Reken om naar meter: r = 2,0·10⁻³ m.</li><li>Kwadrateer en doe × π: A = π · (2,0·10⁻³)² = 1,3·10⁻⁵ m².</li></ol>
 <p>Reken je pas na het kwadraat om, dan moet je delen door 1000², niet door 1000.</p>
 <div data-uh-anim="ma-doorsnede"></div>`
   },
-  'spa-spanning': {
+  'spa-spanning': { voorkennis: [{ naar: 'druk.html', tekst: 'Druk', waarom: 'Ook daar deel je een kracht door een oppervlakte.' }],
     snap: `<p>De kracht zegt niet genoeg. Het gaat erom hoeveel materiaal die kracht moet <b>dragen</b>. Zie een draad als een bundel dunne touwtjes. Een dikke draad heeft er veel. Dan krijgt elk touwtje maar een klein deel.</p><div data-uh-anim="spa-touwtjes"></div>`
   },
   'spa-breekt': { geen: 'vergelijkt alleen twee getallen' },
@@ -1111,6 +1111,12 @@ window.HULP_STOFFEN = {
   'emod-verlenging': { geen: 'zelfde formule als bij Rek' }, 'emod-welk-metaal': { geen: 'één keer invullen en opzoeken' }
 };
 })();
+
+/* Vervolg bij de laatste uitlegstap van dit lab. */
+window.HULP_VERVOLG = Object.assign(window.HULP_VERVOLG || {}, { materialenlab: [
+  { naar: 'constructielab/index.html', tekst: 'Bruggen en constructies', waarom: 'Daar zie je welke delen van een brug trek en druk te verduren krijgen.' },
+  { naar: '../scheikunde/materialen/index.html', tekst: 'Materialen', waarom: 'Voor havo en vwo: daar verklaar je de eigenschappen van een materiaal uit de bouw.' }
+] });
 
 /* Origineel Teclu-model naar de stijlreferenties. Alle 2D-opstellingen houden
    dezelfde ankers: brandermond (100,150), midden onder de voet (100,350).
@@ -4151,7 +4157,7 @@ function renderUitleg(){
   left.innerHTML=`<section class="card walk"><div class="parthead"><h2>Uitleg</h2>${partSelect()}</div>
      <div class="wprog"><span>Stap ${i+1} van ${n}</span><span class="wdots">${steps.map((x,k)=>`<button type="button" class="dot2 ${k===i?'on':k<i?'done':''}" data-k="${k}" aria-label="Stap ${k+1}: ${esc(x.h)}"${k===i?' aria-current="step"':''}></button>`).join('')}</span></div>
      <div class="wstep" aria-live="polite"><h3><span class="num">${i+1}</span><span>${esc(s.h)}${nivLabel(L)}</span></h3><p class="stappar">${s.p}</p></div>
-     ${window.HULP_STOFFEN&&window.UitlegHulp?UitlegHulp.html(s.uid,HULP_STOFFEN,{titel:s.h}):''}
+     ${window.HULP_STOFFEN&&window.UitlegHulp?UitlegHulp.html(s.uid,{[s.uid]:HULP_STOFFEN[s.uid],vervolg:(window.HULP_VERVOLG||{})[APPID]},{titel:s.h,laatste:last&&parts().at(-1).id===L.id}):''}
      <div class="actions stapnav"><button class="btn sec" id="sprev" type="button" ${i===0?'disabled':''}>← Vorige</button><button class="btn" id="snext" type="button" ${last?'disabled':''}>Volgende →</button><button class="btn sec" id="wplay" type="button">▶ Speel alles af</button></div>
      <p class="small" style="margin:0">Pijltjestoetsen werken ook.</p>
      ${last?`<div class="fb good" style="margin:0"><b>Klaar met de uitleg.</b> Probeer het nu zelf of ga oefenen.</div><div class="actions golinks">${crossLinks(L,'uitleg-end')}</div>${moreLinks(ONDER_ALIAS[L.id]||L.id)}`:`<div class="actions golinks">${crossLinks(L,'uitleg')}</div>`}</section>

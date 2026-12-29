@@ -1,6 +1,10 @@
 /* Hulpteksten bij Uitleg van Starten met NaSk (gedeeld/uitleghulp.js, regels: LABSTIJL.md §7a). Kort: alleen bij een echt struikelpunt. */
 import './hulpbeelden.js';
 export const HULP = {
+  vervolg: [
+    { naar: '../veilig-werken/index.html', tekst: 'Veilig werken en practicummateriaal', waarom: 'Daar leer je hoe je veilig proeven doet en hoe het glaswerk heet.' },
+    { naar: '../meetinstrumenten/index.html', tekst: 'Meetinstrumenten aflezen', waarom: 'Daar leer je een thermometer, een maatcilinder en andere meters aflezen.' }
+  ],
   'vak-nask': { geen: 'zegt alleen wat het vak is' },
   'vak-natuurkunde': { geen: 'noemt de onderwerpen; het kiezen komt bij Eén foto, drie vakken' },
   'vak-scheikunde': {

@@ -309,8 +309,7 @@ export const HULP = {
     meer: `<p>Waarom is Ψ nul op de wand? In dit model is de wand oneindig hoog. Het deeltje kan er op geen enkele manier in. De kans om het in de wand te vinden is nul, dus Ψ is daar nul. En Ψ maakt geen sprongen: vlak vóór de wand moet hij dus ook naar nul gaan.</p>
 <p>Echte wanden zijn nooit oneindig hoog. Dan lekt de golf een klein stukje de wand in, net als bij tunneling. De golflengtes worden daardoor iets langer en de energieën iets lager dan in dit model.</p>
 <p>Een echte "put" is bijvoorbeeld een quantumdot: een kristalletje van een paar nanometer waarin een elektron opgesloten zit. De kleur van het licht dat zo'n kristalletje uitzendt, hangt af van zijn grootte. Dat gebruikt men in beeldschermen.</p>
-<div data-uh-anim="qu-lek"></div>`,
-    voorkennis: [{ naar: 'energiebanden/index.html', tekst: 'Energiebanden en halfgeleiders', waarom: 'Daar begint de uitleg ook met één elektron in een energieput.' }]
+<div data-uh-anim="qu-lek"></div>`
   },
   'put-niveaus': {
     snap: `<p>Een deeltje in de put kan niet elke energie hebben. Alleen de waarden die bij een passend golfpatroon horen. Het is een trap, geen helling.</p>
@@ -479,9 +478,8 @@ export const HULP = {
   },
 
   vervolg: [
-    { naar: 'spectrumlab/index.html', tekst: 'Spectrum van waterstof', waarom: 'Daar gebruik je de energieniveaus om de kleuren van het licht van waterstof uit te rekenen.' },
     { naar: 'energiebanden/index.html', tekst: 'Energiebanden en halfgeleiders', waarom: 'Daar zie je wat er met energieniveaus gebeurt als heel veel atomen bij elkaar zitten.' },
-    { naar: '../scheikunde/periodiek-systeem/index.html', tekst: 'Periodiek systeem: ontstaan en grenzen', waarom: 'Daar zie je hoe de quantumgetallen de vorm van het periodiek systeem bepalen.' }
+    { naar: '../hoger-onderwijs/orbitallab/index.html', tekst: 'Orbitalen en elektronenconfiguratie', waarom: 'Daar bouw je de elektronenwolk van een atoom op. Dit lab gaat verder dan de vwo-stof.' }
   ]
 };
 
