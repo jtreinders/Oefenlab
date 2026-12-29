@@ -1135,7 +1135,7 @@ function renderUitleg() {
       <div class="fb ${kookKeuze ? KOOKVERGELIJK[kookKeuze].goed ? 'good' : 'bad' : ''}" id="kookvergelijk-fb" aria-live="polite">${kookKeuze ? `<b>${KOOKVERGELIJK[kookKeuze].goed ? 'Goed!' : 'Let op:'}</b> ${KOOKVERGELIJK[kookKeuze].feedback}` : ''}</div>
       <p class="small">Kies beide antwoorden om de twee situaties te bekijken. Zet het vergrootglas aan als je het niet ziet. Je bekijkt een momentopname; er is geen score.</p></div>` : ''}
     ${w.neerslagVergelijk ? neerslagVergelijking() : ''}
-    ${UitlegHulp.html(w.id, HULP, {titel: w.t})}
+    ${UitlegHulp.html(w.id, HULP, {titel: w.t, laatste: W === Object.values(WALKS).at(-1) && WI === W.length - 1})}
     <div class="actions"><button type="button" class="btn sec" id="wvor" ${WI === 0 ? 'disabled' : ''}>← Vorige</button><button type="button" class="btn" id="wvol" ${WI === W.length - 1 ? 'disabled' : ''}>Volgende →</button>
       <button type="button" class="btn sec" id="wspeel">${SPEEL ? '■ Stoppen' : '▶ Speel alles af'}</button></div>
     <p class="small">Pijltjestoetsen werken ook.</p></section>${ondNav(() => { WI = 0; zetWalk(); })}`;

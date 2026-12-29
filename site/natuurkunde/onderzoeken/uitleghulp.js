@@ -104,7 +104,7 @@ export const HULP = {
   },
   vervolg: [
     { naar: '../dichtheid/index.html', tekst: 'Dichtheid', waarom: 'Daar vergelijk je stoffen eerlijk: met even grote stukjes.' },
-    { naar: '../../rekenen/grafieken.html', tekst: 'Assenstelsel en grafieken', waarom: 'Daar oefen je grafieken tekenen en aflezen.' }
+    { naar: '../krachten/veren-krachtmeters.html', tekst: 'Veren en krachtmeters', waarom: 'Daar meet je zelf aan een veer en maak je een grafiek van je metingen.' }
   ],
   /* Ontwerpen: rode draad is een bruggetje van karton voor een speelgoedauto. De theebeker staat in de uitleg zelf. */
   'ontwerpen-verschil': {

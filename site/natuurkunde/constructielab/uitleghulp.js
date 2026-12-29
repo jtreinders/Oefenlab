@@ -57,16 +57,18 @@ film('br-marge', 'Een lift voor vier personen hangt aan een kabel die veel meer 
 
 const h = (tekst, naam, na = '') => `<p>${tekst}</p>${beeld(naam)}${na ? `<p>${na}</p>` : ''}`;
 export const HULP = {
-  'br-trekdruk': { snap: h('Trek en druk voel je zelf in je armen. Het maakt niet uit welke kant de kracht op wijst. Vraag je af: word ik <b>uitgerekt</b> of <b>ingedrukt</b>?', 'br-turner') },
+  'br-trekdruk': { voorkennis: [{ naar: '../krachten/krachten-tekenen.html', tekst: 'Krachten tekenen', waarom: 'Daar leer je een kracht als pijl tekenen.' }], snap: h('Trek en druk voel je zelf in je armen. Het maakt niet uit welke kant de kracht op wijst. Vraag je af: word ik <b>uitgerekt</b> of <b>ingedrukt</b>?', 'br-turner') },
   'br-balk': { snap: h('Hoe kan één balk tegelijk korter en langer worden? Dat zie je niet aan een houten plank. Bij een zachte spons zie je het wel.', 'br-spons') },
   'br-kant': { snap: h('Pak een lange liniaal en probeer het zelf. Leg hem eerst plat over de tafelrand en zet hem daarna op zijn kant. Duw steeds even hard op het uiteinde.', 'br-liniaal') },
   'br-beton': { snap: h('Beton lijkt overal sterk tegen. Toch heeft het een zwakke plek: trek. Een schoolkrijtje gedraagt zich net zo.', 'br-krijt', 'Een balk wordt onderin uitgerekt. Daarom ligt het staal onderin.') },
   'br-vierkant': { snap: h('Je zou denken dat vier sterke staven een sterk frame maken. Toch gaat het mis. De zwakke plek zit in de <b>hoeken</b>. Daar kan alles draaien.', 'br-vierkant') },
   'br-driehoek': { snap: h('Eén extra latje maakt alles anders. Vergelijk dit met het vierkant uit de vorige stap. De hoeken zijn nog steeds los.', 'br-driehoek', 'Zie je ergens een schuine staaf, zoek dan de driehoeken.') },
   'br-vakwerk': { meer: h('Waarom bouw je een brug vol gaten? Een dichte balk lijkt toch sterker? Bij een lange brug is het eigen gewicht het grootste probleem. Alles wat je weglaat, hoeft de brug niet te dragen.', 'br-gaten') },
-  'br-tui': { snap: h('De kabels trekken en de pyloon wordt ingedrukt. Hoe kan dat tegelijk? Speel zelf voor brug.', 'br-tassen', 'Links en rechts moet het ongeveer even zwaar zijn. Anders val je om.') },
+  'br-tui': { voorkennis: [{ naar: '../krachten/krachten-samenstellen.html', tekst: 'Krachten samenstellen', waarom: 'Daar tel je schuine krachten bij elkaar op.' }], snap: h('De kabels trekken en de pyloon wordt ingedrukt. Hoe kan dat tegelijk? Speel zelf voor brug.', 'br-tassen', 'Links en rechts moet het ongeveer even zwaar zijn. Anders val je om.') },
   'br-materiaal': { snap: h('Een staaf die wordt ingeduwd, kan op twee manieren stukgaan. Hij kan verbrijzelen, of hij schiet opzij: <b>knikken</b>. Dat laatste gebeurt vooral bij lange, dunne staven.', 'br-knik') },
   'br-ontwerp': { meer: h('Een ontwerper rekent nooit tot de laatste kilo. Materiaal kan een foutje hebben, en mensen doen soms iets onverwachts. Daarom blijft er altijd ruimte over. Kijk naar een lift.', 'br-marge') },
-  vervolg: [{ naar: '../../techniek/bouwtechnieklab/index.html', tekst: 'Beton, balken en bruggen', waarom: 'Ga verder met rekenen aan balken en gewapend beton.' },
-    { naar: '../krachten/krachten-samenstellen.html', tekst: 'Krachten samenstellen', waarom: 'Teken zelf hoe schuine kabels samen een last dragen.' }]
+  vervolg: [
+    { naar: '../../techniek/bouwtechnieklab/index.html', tekst: 'Beton, balken en bruggen', waarom: 'Daar zie je hoe beton, balken en bruggen echt gebouwd worden.' },
+    { naar: '../materialenlab.html', tekst: 'Materiaaleigenschappen', waarom: 'Daar kijk je naar eigenschappen van materialen. Voor havo en vwo ook naar rek en spanning.' }
+  ]
 };

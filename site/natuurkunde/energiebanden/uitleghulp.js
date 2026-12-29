@@ -428,9 +428,7 @@ export const HULP = {
   },
 
   vervolg: [
-    { naar: '../spectrumlab/index.html', tekst: 'Spectrum van waterstof', waarom: 'Daar zie je de losse energieniveaus van één atoom en het licht dat bij een sprong hoort.' },
-    { naar: '../quantummechanicalab.html', tekst: 'Quantummechanica', waarom: 'Daar ga je verder met golven, opgesloten deeltjes en tunnelen.' },
-    { naar: '../natuurwetten-modellen/index.html', tekst: 'Natuurwetten en modellen', waarom: 'Daar komt de zonnecel terug als voorbeeld van een model met een optimum.' }
+    { naar: '../schakelingenlab/elektronica.html', tekst: 'Elektronica en netwerken', waarom: 'Daar meet je aan een diode, een led en een transistor.' }
   ]
 };
 

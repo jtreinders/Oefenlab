@@ -56,12 +56,12 @@ export const HULP = {
 <div data-uh-anim="ev-klein"></div>`
   },
   kosten: { geen: 'één vermenigvuldiging met een voorbeeld; het struikelpunt (eerst naar kW) staat bij de kilowattuur' },
-  'p-is-ui': {
+  'p-is-ui': { voorkennis: [{ naar: '../../rekenen/vergelijkingen.html', tekst: 'Vergelijkingen en modellen', waarom: 'Daar oefen je terugrekenen in een vergelijking.' }],
     snap: `<p>Weet je niet hoe je moet terugrekenen? Vul makkelijke getallen in. Je weet dat 6 = 3 × 2. Dan is 2 = 6 : 3.</p><p>P staat op de plek van de 6, U op de plek van de 3 en I op de plek van de 2. Dus I = P : U. Bij 24 W en 12 V loopt er 24 : 12 = 2 A.</p>
 <div data-uh-anim="ev-driehoek"></div>`
   },
   groepen: { geen: 'één optelling, en het beeld laat de te grote stroom zien' },
-  rendement: {
+  rendement: { voorkennis: [{ naar: '../../rekenen/procenten.html', tekst: 'Procenten', waarom: 'Daar oefen je met deel, geheel en percentage.' }],
     snap: `<p>Rendement is net als een score: hoeveel van de 100 zijn raak? Er gaat 50 J in een apparaat. Daarvan is 20 J nuttig.</p><p class="uh-som">20 : 50 × 100% = 40%</p><p>Van elke 100 J zijn er dus 40 nuttig. Deel altijd door wat <b>erin</b> gaat. Kom je boven de 100% uit? Dan heb je de getallen omgedraaid.</p>
 <div data-uh-anim="ev-raak"></div>`
   },

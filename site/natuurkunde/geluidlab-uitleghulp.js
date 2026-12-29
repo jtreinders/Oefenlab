@@ -49,7 +49,7 @@ export const HULP = {
 <div data-uh-anim="ge-groepen"></div>`
   },
   frequentie: { geen: 'één duidelijke regel; het verschil met hard en zacht staat bij de amplitude' },
-  trillingstijd: {
+  trillingstijd: { voorkennis: [{ naar: '../wiskunde/eenhedenlab.html', tekst: 'Afronden en omrekenen', waarom: 'Daar oefen je omrekenen met voorvoegsels, zoals milli.' }],
     snap: `<p>Het gaat vaak mis bij <b>ms</b>. De formule wil <b>seconden</b>. Stel: één trilling is 5 hokjes en elk hokje is 10 ms.</p>
 <ol><li>T = 5 · 10 = 50 ms</li><li>Deel door 1000: T = 0,05 s</li><li>f = 1 / 0,05 = 20 Hz</li></ol><p>Klopt dat? Een trilling duurt 0,05 s. Daarvan passen er 20 in één seconde. Ja dus.</p>
 <div data-uh-anim="ge-hokjes"></div>`
@@ -57,7 +57,7 @@ export const HULP = {
   amplitude: {
     snap: `<p>Een <b>hoge</b> toon en een <b>harde</b> toon zijn niet hetzelfde. Denk aan een piano. Sla je dezelfde toets harder aan, dan wordt de toon harder. Neem je een andere toets, dan wordt de toon hoger of lager.</p><div data-uh-anim="ge-knop"></div>`
   },
-  echo: {
+  echo: { voorkennis: [{ naar: '../rekenen/snelheid-prijs.html', tekst: 'Snelheid en prijs per maat', waarom: 'Daar oefen je met snelheid, afstand en tijd.' }],
     snap: `<p>De tijd die je meet, hoort bij de weg <b>heen én terug</b>. Stel: een muur staat op 102 m.</p><ol><li>Heen en terug: 2 · 102 = 204 m</li><li>Tijd: 204 / 340 = 0,6 s</li></ol>
 <p>Weet je juist de tijd? Reken dan eerst de hele weg uit. Deel daarna door 2, want de muur staat op de helft.</p>
 <div data-uh-anim="ge-heenterug"></div>`

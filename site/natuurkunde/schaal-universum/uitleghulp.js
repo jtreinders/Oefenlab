@@ -53,7 +53,7 @@ film('su-kaart', 'Een ansichtkaart is drie weken onderweg. Wat je leest is oud n
 const h = (tekst, naam, na = '') => `<p>${tekst}</p>${beeld(naam)}${na ? `<p>${na}</p>` : ''}`;
 export const HULP = {
   'su-aarde': { snap: h('Grote getallen zeggen je weinig. Daarom gebruiken we steeds hetzelfde <b>vliegtuig</b>. Hoeveel uur, dagen of jaren vlieg je? Dan kun je de afstanden goed met elkaar vergelijken.', 'su-vlucht') },
-  'su-zon': { snap: h('109 keer zo breed: hoe groot is dat? Maak alles kleiner. We doen alsof de zon een <b>voetbal</b> is. De aarde wordt dan natuurlijk net zoveel keer kleiner.', 'su-voetbal') },
+  'su-zon': { voorkennis: [{ naar: '../schaallab/index.html', tekst: 'Machten van 10', waarom: 'Daar oefen je met heel grote getallen, zoals 10⁹.' }], snap: h('109 keer zo breed: hoe groot is dat? Maak alles kleiner. We doen alsof de zon een <b>voetbal</b> is. De aarde wordt dan natuurlijk net zoveel keer kleiner.', 'su-voetbal') },
   'su-stelsel': { snap: h('Op plaatjes staan de planeten vlak naast elkaar. Dat klopt niet. In het echt is er vooral heel veel <b>leegte</b>. Leg de voetbal maar eens op straat.', 'su-straat') },
   'su-rand': { snap: h('Een <b>lichtdag</b> klinkt als een tijd, maar het is een <b>afstand</b>. Het is hoe ver licht komt in één dag. Niets gaat sneller. Ook een lichtjaar is dus een afstand.', 'su-bericht') },
   'su-ster': { snap: h('Alle sterren die je ’s nachts ziet, staan vreselijk ver weg. Kijk maar waar de volgende voetbal ligt. Wij blijven bij de zon als voetbal, op een sportveld in Nederland.', 'su-oceaan') },
@@ -61,5 +61,8 @@ export const HULP = {
   'su-groep': { snap: h('Andromeda staat op 2,5 miljoen lichtjaar. Dat lijkt eindeloos ver. Toch zijn sterrenstelsels voor hun <b>grootte</b> juist dichte buren. Vergelijk hoe breed iets is met hoe ver het volgende staat.', 'su-borden') },
   'su-laniakea': { snap: h('Waar houdt zo’n reuzengroep op? Er staat geen hek omheen. Sterrenkundigen kijken <b>waar alles naartoe beweegt</b>, net als bij regenwater op een berg. Daar loopt ook een grens, zonder dat je hem ziet.', 'su-regen') },
   'su-heelal': { snap: h('Terugkijken in de tijd klinkt als toveren. Toch doe je het altijd: ook het licht van de zon is al 8 minuten oud. Vergelijk het met een kaart die lang onderweg is.', 'su-kaart') },
-  vervolg: [{ naar: '../heelallab/index.html', tekst: 'Zon, maan en sterren', waarom: 'Bekijk dag en nacht, seizoenen, planeten en sterrenbeelden.' }]
+  vervolg: [
+    { naar: '../heelallab/index.html', tekst: 'Zon, maan en sterren', waarom: 'Bekijk dag en nacht, seizoenen, planeten en sterrenbeelden.' },
+    { naar: '../sterrenlicht/index.html', tekst: 'Sterrenlicht', waarom: 'Voor havo en vwo: daar ontdek je wat het licht van een ster vertelt.' }
+  ]
 };

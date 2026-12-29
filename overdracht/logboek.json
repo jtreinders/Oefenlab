@@ -15298,6 +15298,26 @@
     ]
   },
   {
+    "id": "natuurkunde-voorkennis-vervolg",
+    "publicatiedatum": null,
+    "titel": "Natuurkunde: van elk lab naar de stof ervoor en erna",
+    "omschrijving": "Snap je een stap niet? Dan staat er vaker bij welk lab je eerst kunt herhalen. Aan het eind van de uitleg zie je bij elk natuurkundelab waar je verder kunt.",
+    "vak": "natuurkunde",
+    "lab": null,
+    "onderdeel": "Natuurkundelabs",
+    "url": null,
+    "type": "verbeterd",
+    "prs": [
+      2813
+    ],
+    "status": "concept",
+    "publicatiebewijs": null,
+    "bewijsbestanden": [
+      "natuurkunde/golven/uitleghulp.js",
+      "natuurkunde/waterlab/uitleghulp.js"
+    ]
+  },
+  {
     "id": "duits-bovenbouw-alles",
     "publicatiedatum": null,
     "titel": "Duits: twaalf grammaticalabs voor de bovenbouw, met oefentoets",

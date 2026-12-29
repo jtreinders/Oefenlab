@@ -12,6 +12,10 @@ zet('huis-poort', maak({ naam: 'Tellen bij de poort', hoog: 210, duur: 14000, so
   { tekst: 'Er komen er maar vier terug. Bij de poort weet je: hier klopt iets niet.', items: { deur, 1: kind(20), 2: kind(48, 100, BLAUW), 3: kind(76), 4: kind(104, 100, BLAUW), t: ['tekst', 90, 60, { t: 'heen: 5' }], u: ['tekst', 270, 60, { t: 'terug: 4' }] } }
 ] }));
 export const HULP = {
+  vervolg: [
+    { naar: '../schakelingen-berekenen/index.html', tekst: 'Schakelingen berekenen', waarom: 'Daar reken je zelf aan parallelle apparaten.' },
+    { naar: '../elektriciteitsnetlab/index.html', tekst: 'Stroomnet en transformator', waarom: 'Daar zie je hoe de stroom bij je huis komt.' }
+  ],
   'groepen': { snap: `<p>Denk aan een school met drie gangen. Elke gang heeft een eigen deur. Is er een probleem in één gang, dan gaat alleen die deur dicht. In de andere gangen gaan de lessen door.</p>
 <div data-uh-anim="eh-gangen"></div>` },
   'parallel': { geen: 'Het beeld laat de aparte wegen al zien.' },

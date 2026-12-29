@@ -61,7 +61,7 @@ export const HULP = {
     meer: `<p>Bij een balk ligt Z in het midden. Maar bij een <b>bezem</b>? Je vindt Z zonder te meten, met twee vingers.</p><div data-uh-anim="kt-vingers"></div><p>Hoe kan dat? De vinger die het dichtst bij Z is, draagt het meest. Daar is de wrijving groter, dus die vinger blijft haken. Dan schuift de andere.</p>`
   },
   moment: { geen: 'verwijst alleen door naar Hefbomen en katrollen' },
-  rekenen: { snap: `<p>Moet je delen of vermenigvuldigen? Een krachtenschaal werkt als de schaal van een <b>landkaart</b>. Elke centimeter staat voor een vaste hoeveelheid. Je zoekt dus: hoeveel stukken passen erin?</p><div data-uh-anim="kt-schaal"></div>` },
+  rekenen: { voorkennis: [{ naar: '../../rekenen/verhoudingen.html', tekst: 'Verhoudingen', waarom: 'Een krachtenschaal is een verhouding. Daar oefen je met de verhoudingstabel.' }], snap: `<p>Moet je delen of vermenigvuldigen? Een krachtenschaal werkt als de schaal van een <b>landkaart</b>. Elke centimeter staat voor een vaste hoeveelheid. Je zoekt dus: hoeveel stukken passen erin?</p><div data-uh-anim="kt-schaal"></div>` },
   voordoen: { geen: 'de pijl wordt hier stap voor stap voorgedaan, met steeds een andere opgave' },
   vervolg: [
     { naar: 'krachten-samenstellen.html', tekst: 'Krachten samenstellen', waarom: 'Tel twee of meer krachten bij elkaar op.' },

@@ -75,7 +75,7 @@ export const WASLIJN = zet('ks-waslijn', maak({ naam: 'Een natte trui van 40 new
 
 export const STAPPEN = ['lijn', 'kopstaart', 'para', 'ontbind', 'examen', 'gewicht'];
 export const HULP = {
-  lijn: { snap: `<p>Waarom trek je krachten van elkaar af als ze tegen elkaar in werken? Denk aan <b>touwtrekken</b>.</p><div data-uh-anim="ks-touw"></div><p>Zijn beide kanten even sterk, dan streep je iedereen weg. Er blijft dan 0 N over.</p>` },
+  lijn: { voorkennis: [{ naar: 'krachten-tekenen.html', tekst: 'Krachten tekenen', waarom: 'Daar leer je een kracht als pijl tekenen, met een schaal.' }], snap: `<p>Waarom trek je krachten van elkaar af als ze tegen elkaar in werken? Denk aan <b>touwtrekken</b>.</p><div data-uh-anim="ks-touw"></div><p>Zijn beide kanten even sterk, dan streep je iedereen weg. Er blijft dan 0 N over.</p>` },
   kopstaart: { snap: `<p>Waarom zet je de ene pijl achter de andere? Zie een pijl als een <b>stukje lopen</b>.</p><div data-uh-anim="ks-lopen"></div><p>Je telt dus niet gewoon de lengtes op: 4 + 3 is hier geen 7. Alleen als je twee keer dezelfde kant op loopt, mag dat.</p>` },
   para: {
     snap: `<p><b>Evenwijdig</b> betekent: dezelfde richting, zoals twee treinrails. De hulplijn is een kopie van de andere pijl. Je schuift hem op en draait hem niet.</p><div data-uh-anim="ks-para"></div><p>Komen je lijnen niet mooi uit? Dan is er één scheef gegaan bij het schuiven.</p>`,

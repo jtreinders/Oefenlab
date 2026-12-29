@@ -63,7 +63,7 @@ export const HULP = {
     meer: `<p>Een pascal is heel <b>weinig</b>. Een vel papier dat plat op tafel ligt, drukt met ongeveer 0,8 Pa.</p><p>De lucht om je heen drukt met ongeveer 100 000 Pa. Dat is 10 N op elke cm² van je lichaam, alsof er overal een pak suiker op staat. Je merkt er niets van, want je lichaam drukt van binnenuit even hard terug.</p>
 <div data-uh-anim="dr-lucht"></div>`
   },
-  'vierkante-meter': {
+  'vierkante-meter': { voorkennis: [{ naar: '../rekenen/maten-omrekenen.html', tekst: 'Maten omrekenen', waarom: 'Daar oefen je oppervlaktematen omrekenen.' }],
     snap: `<p>1 m is 100 cm. Waarom is 1 m² dan geen 100 cm²? Een vierkant is niet alleen 100 cm <b>breed</b>, maar ook 100 cm <b>hoog</b>.</p><div data-uh-anim="dr-meter"></div>`
   },
   'oppervlakte-getal': {
@@ -83,7 +83,7 @@ export const HULP = {
   optellen: { geen: 'heeft al een uitgewerkt voorbeeld met een zelfcheck' },
   volgorde: { geen: 'zegt alleen dat je in een vaste volgorde werkt' },
   gegevens: { geen: 'één duidelijke handeling' },
-  kracht: {
+  kracht: { voorkennis: [{ naar: 'krachten/krachten-tekenen.html', tekst: 'Krachten tekenen', waarom: 'Daar leer je het verschil tussen massa en zwaartekracht.' }],
     snap: `<p>Kilogram is een <b>massa</b>, geen kracht. In p = F / A hoort een kracht, in newton. Een krukje van 5 kg heeft drie poten van elk 8 cm²:</p><ol><li>F = 5 · 10 = 50 N</li><li>A = 3 × 8 = 24 cm²</li></ol><p>Tel alle poten mee, want ze dragen het krukje <b>samen</b>. Neem je één poot, dan komt er een drie keer te grote druk uit.</p>
 <div data-uh-anim="dr-kruk"></div>`
   },

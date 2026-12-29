@@ -24,7 +24,7 @@ film('bi-factor', 'Een prijslijst waarin duizend euro in de kop staat. Van 300 w
 export const HULP = {
   'bi-zoekwoord': { snap: `<p>Een opzoekvraag bestaat bijna altijd uit <b>twee</b> zoekwoorden: waar gaat het over, en wat wil je ervan weten? Haal die twee eerst uit de vraag.</p>${beeld('bi-woorden')}` },
   'bi-tabel': { snap: `<p>Ga niet bladeren tot je iets ziet. Dat kost veel tijd. Gebruik het <b>register</b> achterin. Zoek daar op de grootheid, niet op de stof. Achter het woord staat de tabel.</p>${beeld('bi-register')}` },
-  'bi-regel': { snap: `<p>Een tabel lees je net als het spel zeeslag. Je hebt een <b>rij</b> en een <b>kolom</b> nodig. Pak er een liniaal bij, dan schuif je niet naar de verkeerde regel.</p>${beeld('bi-zeeslag')}` },
+  'bi-regel': { voorkennis: [{ naar: '../../rekenen/tabellen.html', tekst: 'Tabellen', waarom: 'Daar oefen je het aflezen van een rij en een kolom.' }], snap: `<p>Een tabel lees je net als het spel zeeslag. Je hebt een <b>rij</b> en een <b>kolom</b> nodig. Pak er een liniaal bij, dan schuif je niet naar de verkeerde regel.</p>${beeld('bi-zeeslag')}` },
   'bi-antwoord': { snap: `<p>Een getal zonder eenheid is geen antwoord. De eenheid staat in de <b>kop</b> van de kolom. Soms staat daar ook een factor. Die hoort bij elk getal eronder.</p>${beeld('bi-factor')}` },
   vervolg: [{ naar: '../rekenen-met-formules/index.html', tekst: 'Rekenen met formules', waarom: 'Gebruik wat je in Binas vindt om opgaven uit te rekenen.' }]
 };
