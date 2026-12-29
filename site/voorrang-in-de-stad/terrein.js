@@ -10,7 +10,8 @@ export class Terrein {
  // Test rondom het echte lichaam/voertuig, niet alleen het middelpunt.
  voetafdruk(x,y,h){const {l,r}=this.p,c=Math.cos(h),s=Math.sin(h);return [[x,y],...[-l,l].flatMap(a=>[-r,r].map(b=>[x+a*c-b*s,y+a*s+b*c]))];}
  plek(x,y,h,meet,dek,obstakel){const punten=this.voetafdruk(x,y,h);if(punten.some(([a,b])=>!dek(a,b)||obstakel(a,b,.12)))return null;const L=punten.map(([a,b])=>meet(a,b));if(L.some(q=>!q||!Number.isFinite(q.z)))return null;
- const z=L[0].z, d=Math.hypot(x-this.x,y-this.y), max=Math.max(...L.map(q=>q.z)),min=Math.min(...L.map(q=>q.z));if(Math.abs(z-this.z)>Math.max(.15,this.p.helling*d)||max-min>Math.max(.24,this.p.helling*2*this.p.l))return null;return L[0];}
+ // Een gewone stoeprand (19 cm) mag te voet en op de fiets; een auto houdt zijn lage vrije hoogte.
+ const z=L[0].z, d=Math.hypot(x-this.x,y-this.y), max=Math.max(...L.map(q=>q.z)),min=Math.min(...L.map(q=>q.z));if(Math.abs(z-this.z)>Math.max(this.soort==='auto'?.15:.22,this.p.helling*d)||max-min>Math.max(.24,this.p.helling*2*this.p.l))return null;return L[0];}
  stap(dt,I,meet,dek,obstakel){dt=clamp(Number.isFinite(dt)?dt:0,0,.05);const P=this.p,voor=clamp(I.voor||0,-1,1),draai=clamp(I.draai||0,-1,1),doel=voor*(voor<0?Math.min(1.7,P.v):P.v)*(hard.has(this.grondsoort)?1:P.ruw), v0=this.v;
  this.v+=clamp(doel-this.v,-P.a*dt,P.a*dt);this.acc=dt?(this.v-v0)/dt:0;
  const dh=draai*dt*(this.soort==='voet'?1.7:Math.min(1.1,Math.abs(this.v)*.42))*((this.soort!=='voet'&&this.v<0)?-1:1),h=norm(this.h+dh),x=this.x+Math.cos(h)*this.v*dt,y=this.y+Math.sin(h)*this.v*dt;
@@ -19,3 +20,4 @@ export class Terrein {
  if(!q){this.stil();this.bericht='Geen vrije ondergrond hier. Draai om of kies terug naar start.';return;}
  this.x=x;this.y=y;this.z=q.z;this.h=h;this.grondsoort=q.soort;this.bericht='';}
 }
+
