@@ -17579,5 +17579,25 @@
       "koken/bruin-bakken/index.html",
       "onderdelen.js"
     ]
+  },
+  {
+    "id": "koken-rijzen",
+    "publicatiedatum": null,
+    "titel": "Nieuw lab: Rijzen",
+    "omschrijving": "Bij Koken staat het lab Rijzen. Je laat deeg rijzen, kneedt een netwerk en vergelijkt gist met bakpoeder.",
+    "vak": "koken",
+    "lab": "koken/rijzen/index.html",
+    "onderdeel": null,
+    "url": null,
+    "type": "nieuw",
+    "prs": [
+      1
+    ],
+    "status": "concept",
+    "publicatiebewijs": null,
+    "bewijsbestanden": [
+      "koken/rijzen/index.html",
+      "onderdelen.js"
+    ]
   }
 ]
