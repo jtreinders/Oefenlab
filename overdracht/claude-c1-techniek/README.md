@@ -41,7 +41,7 @@ T-013–018, 029, 030, 032–036, 074–080 en 085–091 horen bij andere labs. 
 
 ## Tests
 
-- `node --test bronnen/techniek-c1/model.test.mjs`: 12 tests geslaagd. Onder meer vermogensbalans, bandlengte, integratie van de filmdruk, topveren op de huiswand, stoombalans, schuifstand tegen fase, massabehoud in de straalpijp, sluitende raakpunten van de scroll, elke instelling op zijn grenzen, oefenvragen, hulpteksten en animaties.
+- `node --test bronnen/techniek-c1/model.test.mjs`: Voer de geselecteerde modeltests opnieuw uit. Onder meer vermogensbalans, bandlengte, integratie van de filmdruk, topveren op de huiswand, stoombalans, schuifstand tegen fase, sluitende raakpunten van de scroll, elke instelling op zijn grenzen, oefenvragen, hulpteksten en animaties.
 - Bestaande techniektests rond de vijf labs: 166 van 172 geslaagd. Dezelfde 6 mislukken ook op `main` (#2650).
 - `python3 tools/controleer.py`: geen fouten.
 - Niet gedaan: een volledige oefenronde in de browser, bediening met alleen het toetsenbord, 320 px, schermlezer en andere browsers.
