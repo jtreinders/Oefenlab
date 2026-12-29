@@ -77,7 +77,7 @@
     <p><b>Havo/vwo-extra.</b> Windvermogen P = ½ · ρ · A · v³ staat in tabel 35A4 in de kolom <i>overige</i> (geen examenformule). U = ΔE / Q staat in 35D1 (kolom vwo). De dichtheid van lucht wordt in de opgaven gegeven (1,2 kg/m³).</p>
     <p><b>Voorbeeldwaarden.</b> De vermogens van apparaten en de rendementen in de energiestroomdiagrammen zijn ronde voorbeeldwaarden om mee te rekenen, geen metingen of Binaswaarden. De stroomprijs is in Vrij proberen instelbaar en in opgaven altijd gegeven.</p>
     <p><b>Groep.</b> Model: één groep van 230 V met een zekering van 16 A (3680 W). Echte installaties verschillen.</p>
-    <p><b>kWh-meter.</b> In het beeld loopt 1 seconde als 1 uur. Met <i>Pauzeren</i> of bij "minder beweging" staat de meter stil.</p>
+    <p><b>kWh-meter.</b> In het beeld loopt 1 seconde als 1 uur. Met <i>Pauzeren</i> of bij "minder beweging" staat de meter stil. Bij een vraag loopt de meter pas na je antwoord.</p>
   </details>
 </div>
 
@@ -115,7 +115,7 @@ function tekst(x,y,t,k=INK,a='middle',s=13,extra=''){return `<text x="${f1(x)}" 
 /* =====================================================================
    HET BEELD
    ===================================================================== */
-const STD={scene:'huis',aan:[],meter:true,stroom:null,verberg:false,in:false,nut:false,verlies:false,U:230,I:1,naam:null,lading:false,onbekend:[],v:8,d:40,klaar:false,uren:{}};
+const STD={scene:'huis',aan:[],meter:true,stroom:null,verberg:false,in:false,nut:false,verlies:false,U:230,I:1,naam:null,lading:false,onbekend:[],v:8,d:40,klaar:false,stil:false,uren:{}};
 let B={...STD};
 function zetBeeld(o){B={...STD,...o};tekenBeeld();}
 function tekenBeeld(){
@@ -154,8 +154,8 @@ function tekenHuis(){
     g+=tekst(572,42,'kWh-meter',GRIJS,'middle',11.5);
     g+=`<rect x="530" y="50" width="84" height="28" rx="4" fill="${INK}"/>`;
     g+=`<text id="meterstand" x="608" y="70" text-anchor="end" font-size="17" fill="#fde68a" font-family="Share Tech Mono, monospace">${METER.toFixed(2).replace('.',',')}</text>`;
-    g+=tekst(572,96,'1 s in beeld = 1 uur',GRIJS,'middle',10.5);
-    g+=tekst(572,110,B.klaar||!B.onbekend.length?`nu ${komma(door?0:P/1000)} kW`:'',INK,'middle',11.5,'font-weight="700"');
+    g+=tekst(572,96,B.stil?'meter staat stil':'1 s in beeld = 1 uur',GRIJS,'middle',10.5);
+    g+=tekst(572,110,!B.stil&&(B.klaar||!B.onbekend.length)?`nu ${komma(door?0:P/1000)} kW`:'',INK,'middle',11.5,'font-weight="700"');
   }
   // groep van 16 A
   const breed=360,geheim=B.onbekend.includes('I')&&!B.klaar,vol=geheim?0:Math.min(I/K.GROEP,1.25);
@@ -169,7 +169,7 @@ function tekenHuis(){
 }
 const APPARATEN_ZICHT=()=>K.APPARATEN;
 function meterLoop(t){
-  if(laatst!=null&&!PAUZE&&!MINDER&&B.scene==='huis'&&B.meter){
+  if(laatst!=null&&!PAUZE&&!MINDER&&B.scene==='huis'&&B.meter&&!B.stil){
     const dt=Math.min(0.1,(t-laatst)/1000),P=B.aan.reduce((s,id)=>s+K.apparaat(id).P,0);
     if(P>0&&!doorgeslagen()){METER+=P/1000*dt;const el=$('#meterstand');if(el)el.textContent=METER.toFixed(2).replace('.',',');}
   }
@@ -308,6 +308,9 @@ function renderVrij(){
     const a=K.apparaat(V.keuze);
     bed=`<p class="small">Tik op een apparaat om het aan of uit te zetten.</p>
       <div class="apparaten" role="group" aria-label="Apparaten">${K.APPARATEN.map(x=>`<button type="button" class="chipbtn" data-app="${x.id}" aria-pressed="${V.aan.includes(x.id)}">${x.naam}</button>`).join('')}</div>
+      <details id="groepopdracht" ${V.opdracht?'open':''}><summary style="cursor:pointer;font-weight:700;padding:10px 0">Opdracht: hoeveel kan één groep aan?</summary>
+        <p>Een groep in de meterkast kan 16 A aan. Hoeveel watt is dat bij 230 V? Reken met P = U × I. Zet daarna twee apparaten aan die samen te veel zijn.</p>
+        <details id="groepantwoord" ${V.nakijken?'open':''}><summary style="cursor:pointer;font-weight:700;padding:10px 0">Kijk na</summary><p>P = 230 × 16 = 3680 W. De waterkoker (2200 W) en de föhn (1800 W) zijn samen 4000 W. Dat is te veel: de zekering schakelt de groep uit.</p></details></details>
       <div class="schuif"><label for="kiesapp">Gebruikstijd per dag instellen voor:</label><select id="kiesapp">${K.APPARATEN.map(x=>`<option value="${x.id}" ${x.id===V.keuze?'selected':''}>${x.naam}</option>`).join('')}</select></div>
       <div class="schuif"><label for="suren">${a.naam}: <span class="waarde" id="surenw"></span> per dag</label><input type="range" id="suren" min="0" max="12" step="0.25"></div>
       <div class="schuif"><label for="sprijs">Stel: stroom kost <span class="waarde" id="sprijsw"></span> per kWh</label><input type="range" id="sprijs" min="0.1" max="0.6" step="0.01"></div>`;
@@ -333,6 +336,7 @@ function renderVrij(){
     <div class="fb info" id="vuitleg" aria-live="polite" ${V.legUit?'':'hidden'}></div>
     <table class="status" id="vstatus"></table></section>`;
   $('#vkies').onchange=e=>kiesScene(+e.target.value);
+  if($('#groepopdracht')){$('#groepopdracht').ontoggle=e=>{if(e.target.id==='groepopdracht')V.opdracht=e.target.open;};$('#groepantwoord').ontoggle=e=>{V.nakijken=e.target.open;};}
   $('#vvor').onclick=()=>kiesScene(zicht[(zicht.indexOf(V.i)-1+zicht.length)%zicht.length]);
   $('#vvol').onclick=()=>kiesScene(zicht[(zicht.indexOf(V.i)+1)%zicht.length]);
   const L=$('#left');
@@ -464,6 +468,8 @@ function vraagBeeld(){
   if(b.scene==='huis'&&['vergelijken','betekenis','W → kW','kW → W'].includes(Q.tag))o.meter=false;
   for(let i=0;i<Q.stap;i++)Object.assign(o,Q.stappen[i].toon||{});
   if(Q.stap>=Q.stappen.length)Object.assign(o,{klaar:true,verberg:false});
+  // De meter loopt pas na het antwoord: tijdens de vraag zou hij de energie laten zien (#1538).
+  o.stil=!o.klaar;
   return o;
 }
 function supportDots(){const i=SUPPORT.indexOf(R.support);return `<span class="sup" title="Hoeveel hulp je krijgt">${[0,1,2].map(k=>`<i class="${k<=2-i?'on':''}"></i>`).join('')} ${SUP_LABEL[R.support]}</span>`;}
