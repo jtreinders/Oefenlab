@@ -6,7 +6,7 @@ import { LABELS } from '../bevolkingslab/model.js';
 import { stedelijkeAandelen } from './stedelijke-aandelen.js';
 import { maakOefenen } from '../oefenmotor.js';
 import { vragen } from './vragen.js';
-import { HULP } from './uitleghulp.js';
+import { HULP, VERVOLG_THEMA } from './uitleghulp.js';
 
 const { UitlegHulp } = window;
 const $ = id => document.getElementById(id);
@@ -283,7 +283,8 @@ function renderSteps() {
   }));
   $('prev-step').disabled = state.step === 0;
   $('next-step').disabled = state.step === steps.length - 1;
-  $('steps-help').innerHTML = UitlegHulp.html(step.id, HULP, { titel: step.title });
+  $('steps-help').innerHTML = UitlegHulp.html(step.id, { ...HULP, vervolg: VERVOLG_THEMA[thema] ?? HULP.vervolg },
+    { titel: step.title, laatste: key === keys.at(-1) && state.step === steps.length - 1 });
   UitlegHulp.koppel({ gaNaar: gaNaarStap });
 }
 

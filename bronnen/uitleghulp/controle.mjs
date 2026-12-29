@@ -546,7 +546,7 @@ const inRekenlab = new Set(REKENLABS.flatMap(id => labPerId.get(id).vaardigheden
 let fouten = 0; const fout = t => { fouten++; console.log('FOUT  ' + t); };
 const regels = [];
 for (const id of Object.keys(REKENHULP)) if (!inRekenlab.has(id)) fout(`Rekenen: hulp voor ${id}, maar het lab staat niet in REKENLABS`);
-const OP_ORDE = new Set(['natuurkunde', 'wiskunde', 'scheikunde', 'biologie', 'techniek']);
+const OP_ORDE = new Set(['natuurkunde', 'wiskunde', 'scheikunde', 'biologie', 'techniek', 'aardrijkskunde']);
 const BEGINLAB = { 'Starten met NaSk': 'het eerste lab van het vak' };
 /* Labs die bewust geen vervolg tonen, met de reden. */
 const ZONDER_VERVOLG = { 'Voortplanting': 'de laatste stap is Waar kun je terecht; een rijtje labs leidt daar af' };

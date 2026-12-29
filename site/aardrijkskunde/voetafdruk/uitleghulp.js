@@ -19,12 +19,14 @@ export const HULP = {
   draagkracht: { snap: `<p>Je hebt een appelboom. Eet je alleen de appels, dan heb je volgend jaar weer appels. Hak je ook takken af om te stoken, dan komen er elk jaar minder. Zo teer je in op de voorraad.</p>${anim('voet-voorraad')}` },
   "persoon-totaal": { snap: `<p>Rekenvoorbeeld met verzonnen landen.</p><p class="uh-som">Land A: 8 hectare × 1 miljoen mensen = 8 miljoen hectare</p><p class="uh-som">Land B: 2 hectare × 50 miljoen mensen = 100 miljoen hectare</p><p>Een inwoner van A gebruikt het meest. Land B gebruikt als geheel het meest.</p>` },
   arm: { geen: `Duidelijke redenering in de stap zelf.` },
-  water: { snap: `<p>Het water zit niet <b>in</b> het T-shirt. Het is gebruikt om het te maken. Het meeste ging naar de katoenplant, die maandenlang moest groeien. Een deel was nodig om te verven en te wassen.</p>${anim('voet-shirt')}` },
+  water: { voorkennis: [{ naar: '../waterbalans/index.html', tekst: 'Waterbalans en watertekort', waarom: 'Daar zie je waar het water voor de landbouw vandaan komt.' }], snap: `<p>Het water zit niet <b>in</b> het T-shirt. Het is gebruikt om het te maken. Het meeste ging naar de katoenplant, die maandenlang moest groeien. Een deel was nodig om te verven en te wassen.</p>${anim('voet-shirt')}` },
   "regen-rivier": { geen: `De stap geeft zelf de vergelijking.` },
   vlees: { snap: `<p>Je kunt een boon zelf opeten. Of je geeft veel bonen aan een dier en eet daarna het vlees. Bij die extra stap gaat het grootste deel verloren aan warmte en beweging.</p>${anim('voet-bonen')}`, meer: `<p>Ongeveer de helft van het bewoonbare land op aarde is landbouwgrond. Het grootste deel daarvan is weiland en grond voor veevoer. Toch leveren vlees en zuivel samen minder dan een vijfde van alle calorieën die mensen eten.</p>` },
   elders: { geen: `Het begrip staat er met een voorbeeld bij.` },
   helpt: { geen: `De stap ordent zelf al; oefenen kan bij Vrij proberen.` },
   grenzen: { snap: `<p>Vergelijk het met je gemiddelde cijfer. Handig, want het is één getal. Maar je ziet er niet aan dat je een 9 hebt voor Engels en een 4 voor wiskunde. Een optelsom verbergt altijd iets.</p>${anim('voet-cijfer')}` },
   duurzaam: { snap: `<p>Er zijn twee grenzen. De <b>onderkant</b>: niemand mag te weinig hebben. De <b>bovenkant</b>: samen mogen we niet meer gebruiken dan de aarde aankan. Duurzaam leven zit ertussenin.</p>${anim('voet-tussen')}`, meer: `<p>Om te meten of mensen goed leven, gebruikt men vaak de <b>Human Development Index</b>. Die combineert levensverwachting, onderwijs en inkomen in één getal tussen 0 en 1.</p><p>Bijna geen enkel land scoort daarop hoog én blijft binnen één aarde. Dat maakt duurzame ontwikkeling zo lastig: er is nog geen land dat precies voordoet hoe het moet.</p>` },
-  vervolg: [{"naar": "../energietransitie/index.html", "tekst": "Energietransitie", "waarom": "Het grootste deel van de afdruk komt van energie."}, {"naar": "../waterbalans/index.html", "tekst": "Waterbalans en watertekort", "waarom": "Wat gebeurt er waar het water opraakt?"}]
+  vervolg: [
+    { naar: '../energietransitie/index.html', tekst: 'Energietransitie', waarom: 'Het grootste deel van de afdruk komt van energie.' }
+  ]
 };

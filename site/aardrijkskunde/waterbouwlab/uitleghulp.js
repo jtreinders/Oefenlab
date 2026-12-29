@@ -61,7 +61,6 @@ export const HULP = {
   'wb-slib': { geen: 'legt de nieuwe woorden in de stap zelf uit' },
   vervolg: [
     { naar: '../hoogwater/index.html', tekst: 'Hoogwater', waarom: 'Kijk wat er gebeurt als een rivier te veel water krijgt.' },
-    { naar: '../hoe-nederland-ontstond/index.html', tekst: 'Hoe Nederland ontstond', waarom: 'Zie waar het zand, de klei en het veen vandaan komen.' },
     { naar: '../waterbalans/index.html', tekst: 'Waterbalans en watertekort', waarom: 'Het omgekeerde probleem: te weinig water.' }
   ]
 };
