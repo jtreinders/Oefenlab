@@ -237,6 +237,13 @@ window.ONDERDELEN = [
     zoektekst: "Koken en scheikunde: maillard, maillardreactie, karamel, karamelliseren, suiker, aminozuren, korst, brood, vlees aanbraden, dichtschroeien, friet, acrylamide, pretzel, loog, geurstoffen, melanoïdinen.",
     plaatje: "img/koken-bruin-bakken.jpg", bestand: "koken/bruin-bakken/index.html"
   },
+  {
+    vak: "koken", onderwerp: "keuken", titel: "Rijzen", soort: "Lab",
+    schooltype: "geen", bouw: "geen", kwaliteitsstatus: "ontwikkeling",
+    tekst: "Laat deeg rijzen met gist of bakpoeder. Ontdek waar de gaatjes in brood vandaan komen.",
+    zoektekst: "Koken en scheikunde: gist, gisten, vergisting, bakpoeder, zuiveringszout, natriumwaterstofcarbonaat, koolstofdioxide, CO2, deeg, kneden, gluten, brood bakken, oven, ovenrijs, zuurdesem, cake, soes, bladerdeeg.",
+    plaatje: "img/koken-rijzen.jpg", bestand: "koken/rijzen/index.html"
+  },
   /* ================= Ontwikkelmarathon ================= */
   {
     vak: "aardrijkskunde", onderwerp: "platentektoniek",
