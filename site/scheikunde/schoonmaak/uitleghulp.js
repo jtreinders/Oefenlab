@@ -63,6 +63,7 @@ export const HULP = {
   },
   vervolg: [
     { naar: '../koolstof/index.html', tekst: 'Aardolie en kunststoffen', waarom: 'Daar zie je de lange ketens waar ook olie en kunststof uit bestaan.' },
-    { naar: '../biochemie/index.html', tekst: 'Chemie van het leven', waarom: 'Voor havo en vwo: daar bouw je zelf een vetmolecuul.' }
+    { naar: '../biochemie/index.html', tekst: 'Chemie van het leven', waarom: 'Voor havo en vwo: daar bouw je zelf een vetmolecuul.' },
+    { naar: '../../koken/emulsies/index.html', tekst: 'Mayonaise, room en schuim', waarom: 'Daar houdt een emulgator olie en water bij elkaar, net als zeep.' }
   ]
 };

@@ -110,6 +110,7 @@ export const HULP = {
   'z3-titreren': { geen: 'het lab Titreren legt dit stap voor stap uit; de link staat bij het vervolg' },
   vervolg: [
     { naar: '../titreerlab.html', tekst: 'Titreren', waarom: 'Daar draai je zelf aan de kraan van een buret.' },
-    { naar: 'vwo.html?niveau=havo', tekst: 'Zuren en basen voor havo en vwo', waarom: 'Daar reken je de pH uit.' }
+    { naar: 'vwo.html?niveau=havo', tekst: 'Zuren en basen voor havo en vwo', waarom: 'Daar reken je de pH uit.' },
+    { naar: '../../koken/rijzen/index.html', tekst: 'Rijzen', waarom: 'Daar laat een zuur met een base een beslag rijzen.' }
   ]
 };

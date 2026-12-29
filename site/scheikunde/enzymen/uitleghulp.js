@@ -232,6 +232,7 @@ export const HULP = {
   },
   vervolg: [
     { naar: '../../biologie/eiwitten-in-de-cel/index.html', tekst: 'Eiwitten in de cel', waarom: 'Daar zie je hoe de cel eiwitten vouwt, verplaatst en afbreekt.' },
-    { naar: '../../biologie/dissimilatie/index.html', tekst: 'Dissimilatie', waarom: 'Daar zie je een lange keten van enzymen die energie vrijmaakt uit glucose.' }
+    { naar: '../../biologie/dissimilatie/index.html', tekst: 'Dissimilatie', waarom: 'Daar zie je een lange keten van enzymen die energie vrijmaakt uit glucose.' },
+    { naar: '../../koken/ei/index.html', tekst: 'Het ei', waarom: 'Daar zie je wat er met eiwitten gebeurt als je een ei kookt of klopt.' }
   ]
 };

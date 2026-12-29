@@ -93,6 +93,7 @@ export const HULP = {
   },
   vervolg: [
     { naar: '../verbranding/index.html', tekst: 'Verbranden en blussen', waarom: 'Daar zie je waarom fijn hout veel sneller brandt dan een blok.' },
-    { naar: 'vwo.html?niveau=havo', tekst: 'Reactiesnelheid voor havo en vwo', waarom: 'Daar reken je de snelheid uit en zie je hoeveel energie een botsing nodig heeft.' }
+    { naar: 'vwo.html?niveau=havo', tekst: 'Reactiesnelheid voor havo en vwo', waarom: 'Daar reken je de snelheid uit en zie je hoeveel energie een botsing nodig heeft.' },
+    { naar: '../../koken/bruin-bakken/index.html', tekst: 'Bruin bakken', waarom: 'Daar zie je wat temperatuur doet met brood, vlees en suiker.' }
   ]
 };
