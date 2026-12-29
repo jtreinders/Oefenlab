@@ -43,12 +43,12 @@ registreer(animaties);
 export const HULP = {
   'rk-bron': { geen: 'De stippen in de tekening zijn de rook. Hoe meer stippen, hoe meer rook.' },
   'rk-dicht': { geen: 'Vergelijk in Vrij proberen de deuropening 0% met 100%.' },
-  'rk-open': { snap: `<p>Waarom gaat rook naar de andere kamer en niet terug? Rook beweegt alle kanten op. Maar waar veel is, vertrekt ook veel.</p>
+  'rk-open': { voorkennis: [{ naar: 'index.html', tekst: 'Ventilatie, riool en isolatie', waarom: 'Daar zie je hoe lucht door een huis stroomt.' }], snap: `<p>Waarom gaat rook naar de andere kamer en niet terug? Rook beweegt alle kanten op. Maar waar veel is, vertrekt ook veel.</p>
       <div data-uh-anim="rk-siroop"></div>
       <p>Met rook in lucht gaat het net zo. Alleen beweegt lucht veel sneller dan stilstaand water.</p>` },
   'rk-kier': { geen: 'De grafiek laat het verschil tussen een kier en een open deur zien.' },
   'rk-na': { geen: 'De bakken met kleurstof bij de stap De deur is open laten hetzelfde zien.' },
-  'rg-dak': { snap: `<p>Een millimeter is een lengte en een liter is een inhoud. Hoe kan dat hetzelfde zijn? Kijk naar een bak van 1 m².</p>
+  'rg-dak': { voorkennis: [{ naar: '../../rekenen/maten-omrekenen.html', tekst: 'Maten omrekenen', waarom: 'Daar oefen je met liters en kubieke meters.' }], snap: `<p>Een millimeter is een lengte en een liter is een inhoud. Hoe kan dat hetzelfde zijn? Kijk naar een bak van 1 m².</p>
       <div data-uh-anim="rg-liter"></div>
       <p>Heb je 100 van zulke bakken, dan heb je 100 liter.</p>`,
     meer: `<p>Reken het na in decimeter. 1 m² is 10 dm bij 10 dm. 1 mm is 0,01 dm.</p>
@@ -61,7 +61,6 @@ export const HULP = {
   'rg-over': { geen: 'De grafiek laat het moment van overlopen zien.' },
   'rg-balans': { geen: 'Tel de vier meetwaarden zelf op en vergelijk met Gevallen regen.' },
   vervolg: [
-    { naar: 'index.html', tekst: 'Installaties in huis', waarom: 'Bekijk ook ventilatie, riool en isolatie.' },
-    { naar: 'beveiligingen.html', tekst: 'Elektrische beveiliging', waarom: 'Onderzoek zekeringen, automaten en de aardlekschakelaar.' }
+    { naar: 'beveiligingen.html', tekst: 'Beveiligingen', waarom: 'Daar zie je hoe zekeringen en aardlekschakelaars een huis beveiligen.' }
   ]
 };

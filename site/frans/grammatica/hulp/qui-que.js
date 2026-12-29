@@ -10,7 +10,8 @@ export default {
         ['De hond … Doet hij iets, of doet een ander iets?', { ...Z(45, 'le_chien*3 …*g'), h: ['hond', 200, 182, { z: 1.4 }] }],
         ['De hond blaft zelf: le chien qui aboie.', { ...Z(45, 'le_chien*3 …:qui*2 aboie'), h: ['hond', 200, 182, { z: 1.4 }], g: ['geluid', 245, 170] }],
         ['Ik zie de hond: le chien que je vois.', { ...Z(45, 'le_chien*3 …:que*4 je vois'), h: ['hond', 200, 182, { z: 1.4 }], p: ['pop', 80, 182, { wijst: 1 }], q: ['pijl', 105, 150, { dx: 55, dy: 0 }] }]
-      ])
+      ]),
+    voorkennis: [{ naar: 'woordvolgorde.html?tab=uitleg', tekst: 'Woordvolgorde', waarom: 'Daar leer je wat het onderwerp en het werkwoord zijn.' }]
   },
   ...geen({ 'vb-qui': 'Zelfde punt als bij de uitleg bovenaan, waar de hulp staat.', 'vb-que': 'Zelfde punt als bij de uitleg bovenaan, waar de hulp staat.', 'vb-qu-elle': 'De e valt weg voor een klinker; dat staat er al.' }),
   'zo-doe-je-het': {
@@ -21,5 +22,7 @@ export default {
         ['Plak ze aan elkaar. Na qui staat meteen het werkwoord.', { ...Z(40, 'voici a:le_vélo*3 b:qui*2 est rapide'), f: ['fiets', 250, 182, { z: 1.6 }] }]
       ])
   },
-  vervolg: [{ naar: 'wat-vertalen.html?tab=uitleg', tekst: 'Wat vertalen', waarom: 'Daar werkt hetzelfde verschil tussen qui en que.' }]
+  vervolg: [
+    { naar: 'voorwerp.html?tab=uitleg', tekst: 'Le, la, les, lui en leur', waarom: 'Ook daar vervangt een kort woord een persoon of een ding.' }
+  ]
 }

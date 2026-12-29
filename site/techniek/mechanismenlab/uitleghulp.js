@@ -45,12 +45,12 @@ export const HULP = {
   },
   'cardan-uitlijnfout': { geen: 'Een onderzoeksopdracht. Hulp zou de uitkomst verklappen.' },
 
-  spindel: {
+  spindel: { voorkennis: [{ naar: '../transmissielab/index.html', tekst: 'Overbrengingen', waarom: 'Daar zie je eerst hoe tandwielen en riemen een beweging doorgeven.' }],
     snap: `<p>Neem een bout en een moer. Houd de moer vast, zodat hij niet kan meedraaien, en draai de bout. De moer schuift dan langs de bout.</p>
       <div data-uh-anim="mech-bout"></div>
       <p>Bij een spoed van 5 mm schuift hij per omwenteling 5 mm op. Na 3 omwentelingen is dat 3 × 5 = 15 mm. In dit lab zit de slede vast aan de moer. Bij <em>Vrij proberen</em> zie je hem bewegen.</p>`
   },
-  'stappen-tellen': {
+  'stappen-tellen': { voorkennis: [{ naar: '../elektromotorlab/index.html', tekst: 'Elektromotoren', waarom: 'Daar zie je hoe een elektromotor gaat draaien.' }],
     snap: `<p>Hoe kan een motor zijn plaats kwijt zijn zonder dat de aansturing het weet? Hij stuurt pulsen en telt die, maar kijkt niet of de stap echt is gemaakt. Tel zelf eens stappen met je ogen dicht.</p>
       <div data-uh-anim="mech-blind"></div>`
   },
@@ -75,7 +75,7 @@ export const HULP = {
   overgang: { geen: 'Een onderzoeksopdracht. Hulp zou de uitkomst verklappen.' },
 
   vervolg: [
-    { naar: '../transmissielab/index.html', tekst: 'Overbrengingen', waarom: 'Hier zie je de koppeling en de assen samen in een auto.' },
-    { naar: '../storingsdiagnoselab/index.html', tekst: 'Storingzoeken', waarom: 'Hier gebruik je trillingen om een storing te vinden.' }
+    { naar: '../storingsdiagnoselab/index.html', tekst: 'Storingzoeken', waarom: 'Daar zoek je stap voor stap de fout in een installatie.' },
+    { naar: '../roboticalab/index.html', tekst: 'Robotica', waarom: 'Daar zie je hoe motoren een robotarm laten bewegen.' }
   ]
 };

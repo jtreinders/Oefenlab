@@ -3,7 +3,7 @@
 import { anim, Z, P, geen } from '../../../gedeeld/taalbeeld.js';
 
 export default {
-  wat: {
+  wat: { voorkennis: [{ naar: '../grammaticalab/voornaamwoord.html?tab=uitleg', tekst: 'Voornaamwoord', waarom: 'Daar leer je wat een voornaamwoord is.' }],
     snap: P('Bij een aanwijzend voornaamwoord zou je je vinger kunnen uitsteken. Iets dichtbij is <b>deze</b> of <b>dit</b>. Iets verder weg is <b>die</b> of <b>dat</b>.', 'Bij een vragend voornaamwoord wijs je juist niet. Je weet het nog niet en wilt het horen: <b>welke</b> boom?')
       + anim('nl-av-vinger', 'Iemand wijst een boom dichtbij aan en daarna een boom ver weg.', [
         ['Deze boom: dichtbij.', { ...Z(40, 'deze*3 boom'), p: ['pop', 80, 182, { wijst: 1 }], a: ['boom', 135, 182, { z: 1.2 }], b: ['boom', 310, 182, { z: 1.2 }], k: ['kring', 135, 152, { b: 60, h: 76 }] }],
@@ -20,5 +20,5 @@ export default {
       ])
   },
   ...geen({ 'vb-deze': 'Zelfde punt als bij de uitleg bovenaan, waar de hulp staat.', 'vb-welke': 'Zelfde punt als bij de uitleg bovenaan, waar de hulp staat.', 'zo-doe-je-het': 'De stappen zijn vragen die je één voor één beantwoordt; de lastigste staat bij dat.' }),
-  vervolg: [{ naar: 'betrekkelijk-voornaamwoord.html?tab=uitleg', tekst: 'Betrekkelijk voornaamwoord', waarom: 'Daar wijzen die en dat terug naar een woord ervoor.' }]
+  vervolg: [{ naar: 'betrekkelijk-voornaamwoord.html?tab=uitleg', tekst: 'Betrekkelijk voornaamwoord', waarom: 'Daar leer je die en dat in een bijzin gebruiken.' }, { naar: 'verwijswoorden.html?tab=uitleg', tekst: 'Verwijswoorden: die, dat, deze, dit', waarom: 'Daar kies je tussen die, dat, deze en dit.' }]
 }

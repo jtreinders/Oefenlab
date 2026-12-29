@@ -5,7 +5,7 @@ import './hulpanimaties.js';
 
 export const HULP = {
   aanzuigen: { geen: 'Het beeld laat zien hoe de kamer zich vult.' },
-  comprimeren: {
+  comprimeren: { voorkennis: [{ naar: '../../natuurkunde/gaslab.html', tekst: 'Gassen en druk', waarom: 'Daar zie je wat er gebeurt als je een gas samenperst.' }],
     snap: `<p>Wat een compressor doet, kun je zelf voelen met een <strong>fietspomp</strong>.</p>
       <div data-uh-anim="pneu-fietspomp"></div>
       <p>Een compressor doet hetzelfde, maar dan met een motor in plaats van jouw arm.</p>`
@@ -48,7 +48,7 @@ export const HULP = {
       <div data-uh-anim="pneu-blazen"></div>
       <p>In de mengkamer gebeurt dat ook. De straal sleept lucht mee naar de uitlaat. In de kamer blijft minder lucht over, dus de druk daalt daar. De lucht uit de zuignap stroomt ernaartoe.</p>`
   },
-  'vacuum-kracht': {
+  'vacuum-kracht': { voorkennis: [{ naar: '../../natuurkunde/druk.html', tekst: 'Druk', waarom: 'Daar leer je rekenen met druk en oppervlakte.' }],
     snap: `<p>Een zuignap trekt niet. De <strong>buitenlucht duwt</strong>.</p>
       <div data-uh-anim="pneu-zuignap"></div>
       <p>Het verschil is hier 60 kPa. Dat is 6 N op elke cm². Bij een nap van 20 cm² is de kracht 6 × 20 = 120 N.</p>`,
@@ -64,7 +64,6 @@ export const HULP = {
   'diagnose-cilinder': { geen: 'Het koppelen van meting en oorzaak is precies wat je bij Oefenen doet.' },
   'diagnose-eindstand': { geen: 'Het koppelen van meting en oorzaak is precies wat je bij Oefenen doet.' },
   vervolg: [
-    { naar: '../hydraulieklab/index.html', tekst: 'Hydrauliek', waarom: 'Ook cilinders en ventielen, maar dan met olie. Die laat zich bijna niet samenpersen.' },
-    { naar: '../storingsdiagnoselab/index.html', tekst: 'Storingzoeken', waarom: 'Hier zoek je storingen in meer soorten installaties.' }
+    { naar: '../storingsdiagnoselab/index.html', tekst: 'Storingzoeken', waarom: 'Daar zoek je stap voor stap de fout in een installatie.' }
   ]
 };

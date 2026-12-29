@@ -3,7 +3,7 @@
 import { anim, Z, P, geen } from '../../../gedeeld/taalbeeld.js';
 
 export default {
-  'vb-jassen': {
+  'vb-jassen': { voorkennis: [{ naar: '../grammaticalab/zelfstandig-naamwoord.html?tab=uitleg', tekst: 'Zelfstandig naamwoord', waarom: 'Daar leer je wat een zelfstandig naamwoord is.' }],
     snap: P('Zeg <i>bom</i> en <i>boom</i>. De ene klank is kort, de andere lang. In het meervoud wil je dat verschil houden: <i>bommen</i> en <i>bomen</i>.', 'Een korte klank heeft bewaking nodig: <b>twee</b> medeklinkers. Schrijf je er maar één, dan wordt de klank lang en krijg je een ander woord.')
       + anim('nl-mv-pot', 'Eén pot, twee potten. Met één t staat er poten.', [
         ['Eén pot. De o is kort.', { ...Z(45, 'po*3 +t*2'), a: ['kop', 180, 182, { z: 1.5 }] }],
@@ -20,5 +20,5 @@ export default {
       ])
   },
   ...geen({ wat: 'De regels staan kort in de tabel; de lastige hebben hulp bij het voorbeeld.', 'vb-brieven': 'De v hoor je als je het woord hardop zegt; dat staat er al.', 'vb-ganzen': 'De z hoor je als je het woord hardop zegt; dat staat er al.', 'vb-wielrenners': 'Er komt alleen een s achter.', 'zo-doe-je-het': 'De stappen horen bij de voorbeelden; daar staat de hulp.' }),
-  vervolg: [{ naar: 'verkleinwoorden.html?tab=uitleg', tekst: 'Verkleinwoorden', waarom: 'Ook daar verdubbel je soms een letter.' }]
+  vervolg: [{ naar: 'verkleinwoorden.html?tab=uitleg', tekst: 'Verkleinwoorden', waarom: 'Daar maak je woorden klein, zoals zonnetje.' }, { naar: 'd-of-t.html?tab=uitleg', tekst: 'Laatste letter: d of t', waarom: 'Daar maak je een woord langer om de laatste letter te horen.' }]
 }

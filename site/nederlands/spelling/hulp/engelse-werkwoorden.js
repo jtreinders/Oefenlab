@@ -3,7 +3,7 @@
 import { anim, Z, T, P, geen } from '../../../gedeeld/taalbeeld.js';
 
 export default {
-  wat: {
+  wat: { voorkennis: [{ naar: 'verleden-tijd-zwak.html?tab=uitleg', tekst: 'Verleden tijd: zwakke werkwoorden', waarom: 'Daar leer je de regel voor -de en -te.' }],
     snap: P('Doe alsof het een Nederlands werkwoord is. Vergelijk <i>timen</i> met <i>werken</i>. Ik werk, hij werk<b>t</b>. Ik time, hij time<b>t</b>.', 'De Engelse e van <i>time</i> ziet er vreemd uit, maar hij blijft altijd staan. Je plakt er alleen iets achter. Haal dus nooit de e weg voor de t.')
       + anim('nl-ew-time', 'Achter time komt een t, net als bij werkt.', [
         ['Ik werk. Ik time.', { ...Z(40, 'a:ik werk*3'), ...Z(85, 'b:ik time*2'), k: ['klok', 180, 185, { u: 0 }] }],
@@ -20,5 +20,5 @@ export default {
       ])
   },
   ...geen({ 'vb-updatet': 'Zelfde punt als bij de uitleg bovenaan, waar de hulp staat.', 'vb-downloadde': 'Het luisteren naar de laatste klank wordt uitgelegd bij skatete.', 'vb-geliket': 'Het luisteren naar de laatste klank wordt uitgelegd bij skatete.', 'vb-gegamed': 'Het luisteren naar de laatste klank wordt uitgelegd bij skatete.', 'zo-doe-je-het': 'De twee lastige punten, de e en de klank, staan bij de uitleg en bij skatete.' }),
-  vervolg: [{ naar: 'verleden-tijd-zwak.html?tab=uitleg', tekst: 'Verleden tijd: zwakke werkwoorden', waarom: 'Daar leer je hoe ’t ex-fokschaap werkt.' }]
+  vervolg: [{ naar: 'werkwoordstijden.html?tab=uitleg', tekst: 'Werkwoordstijden', waarom: 'Daar zet je alle tijden naast elkaar.' }]
 }

@@ -10,7 +10,8 @@ export default {
         ['In het woordenboek zit alles vast: zumachen.', { ...Z(50, 'zu*2 +mach*3 +u:en*3'), d: ['doos', 180, 182, { z: 1.7 }] }],
         ['In de zin laat zu los.', { ...Z(50, 'ich zu*2 mach*3 +u:e*3 die_Kiste'), d: ['doos', 180, 182, { z: 1.7 }] }],
         ['Zu springt naar het einde: ich mache die Kiste zu.', { ...Z(50, 'ich mach*3 +u:e*3 die_Kiste zu*2'), d: ['doos', 180, 182, { z: 1.7, dicht: 1 }] }]
-      ])
+      ]),
+    voorkennis: [{ naar: 'woordvolgorde.html?tab=uitleg', tekst: 'Woordvolgorde: werkwoord op plaats twee', waarom: 'Daar leer je dat het werkwoord op plaats twee staat.' }]
   },
   'vb-stehe': {
     snap: P(`Hoe lang de zin ook wordt, het voorvoegsel blijft achteraan. Je kunt er steeds meer tussen zetten.`, `${e('Ich räume auf.')} – ${e('Ich räume heute auf.')} – ${e('Ich räume heute mein Zimmer auf.')} Lees dus altijd tot het eind. Pas dan weet je welk werkwoord het is.`)
@@ -35,5 +36,7 @@ export default {
         ['verkaufen: ver hoor je zacht. Het blijft vast: ich verkaufe.', { ...Z(50, 'ich ab:ver*5 +holen:kaufe'), o: ['oor', 180, 175, { z: 1.4 }], s: ['sleutel', 290, 170] }]
       ])
   },
-  vervolg: [{ naar: 'woordvolgorde.html?tab=uitleg', tekst: 'Woordvolgorde', waarom: 'Daar leer je waar de andere delen van de zin staan.' }]
+  vervolg: [
+    { naar: 'perfekt.html?tab=uitleg', tekst: 'Perfekt: haben/sein + voltooid deelwoord', waarom: 'Daar komt er ook een deel van het werkwoord achteraan.' }
+  ]
 }

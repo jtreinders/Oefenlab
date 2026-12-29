@@ -11,7 +11,8 @@ export default {
         ['De maker is weg. Wanneer het was, weet je niet.', { ...tijdlijn(150, 240, { zonderLater: 1 }), s: ['sneeuw', 130, 140], v: ['vraag', 90, 135] }],
         ['Maar nu staat hij er nog. Dat telt.', { ...tijdlijn(150, 240, { zonderLater: 1 }), s: ['sneeuw', 240, 140, { z: 1.2 }] }],
         ['He has made a snowman.', { ...tijdlijn(150, 240, { zonderLater: 1 }), s: ['sneeuw', 240, 140, { z: 1.2 }], ...Z(40, 'he has*1 made*2 a_snowman') }]
-      ])
+      ]),
+    voorkennis: [{ naar: 'past-simple-regelmatig.html?tab=uitleg', tekst: 'Past simple: regelmatig (-ed)', waarom: 'Bij regelmatige werkwoorden is het voltooid deelwoord hetzelfde als de vorm met -ed.' }]
   },
   'vb-have': {
     snap: P(`In het Nederlands mag je zeggen: <i>ik heb gisteren gekookt</i>. In het Engels niet. Staat er een moment bij dat voorbij is, dan gaat de deur naar nu dicht.`, `Dus ${e('I have cooked')} zonder moment, en ${e('I cooked last night')} met een moment.`)
@@ -31,5 +32,7 @@ export default {
       ]),
     voorkennis: [{ naar: 'have-got.html?tab=uitleg', tekst: 'have got / has got', waarom: 'Daar oefen je alleen de keuze tussen have en has.' }]
   },
-  vervolg: [{ naar: 'past-simple-onregelmatig.html?tab=uitleg', tekst: 'Past simple: onregelmatig', waarom: 'Die vormen helpen je bij de derde vorm.' }]
+  vervolg: [
+    { naar: 'woordvolgorde.html?tab=uitleg', tekst: 'Woordvolgorde', waarom: 'Daar oefen je waar elk stukje van de zin hoort.' }
+  ]
 }

@@ -57,7 +57,7 @@ function pijl(x1, y1, x2, y2, kleur, dik = 3, kop = 10) {
 }
 const halo = 'paint-order="stroke" stroke="#fff" stroke-width="4" stroke-linejoin="round"';
 const VB = {vakwerk: [0, 70, 640, 400], tui: [0, 40, 640, 400], balk: [0, 40, 640, 400]};
-function titel(t) { return `<text x="16" y="${VB[S.scene][1] + 26}" font-size="18" font-weight="700" fill="${KL.inkt}">${t}</text>`; }
+function titel(t) { return `<text class="beeldtitel" x="16" y="${VB[S.scene][1] + 26}" font-size="18" font-weight="700" fill="${KL.inkt}">${t}</text>`; }
 
 // Decor en materiaal blijven onder de interactieve krachtenlaag. De modelcoördinaten
 // bepalen alle knopen, staven, lastpunten en de vorm van de doorbuiging.
@@ -117,7 +117,7 @@ function vrachtwagen(x, ton, zak = 0, hoek = 0) {
   const last = lang > 0 ? `<line x1="${X}" y1="${van}" x2="${X}" y2="${tot}" stroke="#fff" stroke-width="7" stroke-linecap="round"/><circle cx="${X}" cy="${van}" r="5" fill="${KL.inkt}" stroke="#fff" stroke-width="2"/>${pijl(X, van, X, tot, KL.inkt, 3, Math.min(10, lang * .6))}` : '';
   const links = X > 560;
   return `<g aria-hidden="true" transform="rotate(${hoek} ${X} ${y + 4})">${wagen}</g>
-    ${last}<text x="${X + (links ? -10 : 10)}" y="${Math.max(tot, Y0() + zak + 24)}" font-size="16" font-weight="700" text-anchor="${links ? 'end' : 'start'}" fill="${KL.inkt}" ${halo}>${nl(ton * G)} kN</text>`;
+    ${last}<text class="lastlabel" x="${X + (links ? -10 : 10)}" y="${Math.max(tot, Y0() + zak + 24)}" font-size="16" font-weight="700" text-anchor="${links ? 'end' : 'start'}" fill="${KL.inkt}" ${halo}>${nl(ton * G)} kN</text>`;
 }
 
 /** Teken een vakwerk of tuibrug met de krachten. */
@@ -170,7 +170,7 @@ function tekenConstructie() {
     s += `<line ${lijn} stroke="${kleur}" stroke-width="${slag}" ${kapot ? 'stroke-dasharray="8 6"' : ''}/>`;
     const mx = (a.x + b.x) / 2, my = (a.y + b.y) / 2;
     if (kapot) s += `<text x="${mx}" y="${my + 7}" font-size="22" font-weight="700" text-anchor="middle" fill="${KL.fout}" ${halo}>✗</text>`;
-    if (S.markeer === n && S.vraagteken) s += `<text x="${mx}" y="${my + 8}" font-size="24" font-weight="700" text-anchor="middle" fill="${KL.inkt}" ${halo}>?</text>`;
+    if (S.markeer === n && S.vraagteken) s += `<text class="vraagteken" x="${mx}" y="${my + 8}" font-size="24" font-weight="700" text-anchor="middle" fill="${KL.inkt}" ${halo}>?</text>`;
     else if (S.getallen && !S.vraagteken && res.stabiel && soort !== 'geen') s += `<text x="${mx}" y="${my + 5}" font-size="14" font-weight="700" text-anchor="middle" fill="${KL[soort]}" ${halo}>${soort === 'trek' ? 'T' : 'D'} ${nl(Math.abs(f))}</text>`;
   });
   if (!S.vraagteken && c.soort === 'vakwerk') for (const {x, y} of pos) {
@@ -184,9 +184,9 @@ function tekenConstructie() {
   const helling = (db.y - da.y) / (db.x - da.x || 1);
   s += vrachtwagen(S.pos, S.ton, da.y + helling * (wx - da.x) - Y0(), Math.atan(helling) * 180 / Math.PI);
   if (S.ton) s += krachtenschaal(515, VB[S.scene][1] + 20);
-  if (!res.stabiel) s += `<text x="320" y="${Y0() + 118}" font-size="20" font-weight="700" text-anchor="middle" fill="${KL.fout}" ${halo}>Niet stevig: deze brug klapt in</text>`;
-  else if (breuk.length) s += `<text x="320" y="${Y0() + 118}" font-size="20" font-weight="700" text-anchor="middle" fill="${KL.fout}" ${halo}>Te zwaar: ${breuk.length === 1 ? 'een staaf' : `${breuk.length} staven`} ${breuk.length === 1 ? (breuk[0].f < 0 ? 'knikt of breekt' : 'breekt') : (breuk.some(b => b.f < 0) ? 'knikken of breken' : 'breken')}</text>`;
-  if (soortZak) s += `<text x="320" y="${Y0() + 140}" font-size="14" text-anchor="middle" fill="${KL.inkt}" ${halo}>Hoe ver de brug zakt, is schematisch getekend.</text>`;
+  if (!res.stabiel) s += `<text class="beeldoordeel" x="320" y="${Y0() + 118}" font-size="20" font-weight="700" text-anchor="middle" fill="${KL.fout}" ${halo}>Niet stevig: deze brug klapt in</text>`;
+  else if (breuk.length) s += `<text class="beeldoordeel" x="320" y="${Y0() + 118}" font-size="20" font-weight="700" text-anchor="middle" fill="${KL.fout}" ${halo}>Te zwaar: ${breuk.length === 1 ? 'een staaf' : `${breuk.length} staven`} ${breuk.length === 1 ? (breuk[0].f < 0 ? 'knikt of breekt' : 'breekt') : (breuk.some(b => b.f < 0) ? 'knikken of breken' : 'breken')}</text>`;
+  if (soortZak) s += `<text class="beeldnoot" x="320" y="${Y0() + 140}" font-size="14" text-anchor="middle" fill="${KL.inkt}" ${halo}>Hoe ver de brug zakt, is schematisch getekend.</text>`;
   return {s, res, c, breuk};
 }
 
@@ -210,9 +210,9 @@ function tekenBalk() {
     const ym = y0 + d;
     const blok = Math.min(80, 56 + Math.sqrt(S.kg) * 0.5), rand = blok / 2 + 8, yb = x => y0 + zak((x - x0) / L) - h / 2 - 10;
     s += pijl(320 - rand - 34, yb(320 - rand - 34), 320 - rand, yb(320 - rand), KL.druk, 3, 9) + pijl(320 + rand + 34, yb(320 + rand + 34), 320 + rand, yb(320 + rand), KL.druk, 3, 9);
-    s += `<text x="${320 + rand + 42}" y="${yb(320 + rand + 34) - 6}" font-size="16" font-weight="700" fill="${KL.druk}" ${halo}>druk (ingedrukt)</text>`;
+    s += `<text class="balklabel" x="${320 + rand + 42}" y="${yb(320 + rand + 34) - 6}" font-size="16" font-weight="700" fill="${KL.druk}" ${halo}>druk (ingedrukt)</text>`;
     s += pijl(320 - 8, ym + h / 2 + 14, 320 - 40, ym + h / 2 + 14, KL.trek, 3, 9) + pijl(320 + 8, ym + h / 2 + 14, 320 + 40, ym + h / 2 + 14, KL.trek, 3, 9);
-    s += `<text x="${370}" y="${ym + h / 2 + 20}" font-size="16" font-weight="700" fill="${KL.trek}" ${halo}>trek (uitgerekt)</text>`;
+    s += `<text class="balklabel" x="${370}" y="${ym + h / 2 + 20}" font-size="16" font-weight="700" fill="${KL.trek}" ${halo}>trek (uitgerekt)</text>`;
     // last
     s += `<rect x="${320 - blok / 2}" y="${ym - h / 2 - blok}" width="${blok}" height="${blok}" rx="4" fill="#64748b"/><text x="320" y="${ym - h / 2 - blok / 2 + 6}" font-size="15" font-weight="700" text-anchor="middle" fill="#fff">${S.kg} kg</text>`;
   }

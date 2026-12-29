@@ -58,8 +58,7 @@ export const HULP = {
   'ketting-riem-planeet': { geen: 'De stap noemt varianten van dezelfde formule. Het planeetstelsel staat uitgelegd in het lab Fiets.' },
 
   vervolg: [
-    { naar: '../fietstechnieklab/index.html#naaf/uitleg', tekst: 'Fiets: naafversnelling', waarom: 'Hier zie je een planeetstelsel van binnen.' },
-    { naar: '../mechanismenlab/index.html#koppeling/uitleg', tekst: 'Lagers, koppelingen en mechanismen', waarom: 'Hier zie je de droge plaatkoppeling van dichtbij.' },
-    { naar: '../motorenlab/index.html', tekst: 'Verbrandingsmotoren', waarom: 'Daar komen het toerental en het koppel vandaan.' }
+    { naar: '../mechanismenlab/index.html', tekst: 'Lagers, koppelingen en mechanismen', waarom: 'Daar bekijk je de lagers en koppelingen die een as dragen en verbinden.' },
+    { naar: '../motorenlab/index.html', tekst: 'Verbrandingsmotoren', waarom: 'Daar zie je de motor die de overbrenging aandrijft.' }
   ]
 };

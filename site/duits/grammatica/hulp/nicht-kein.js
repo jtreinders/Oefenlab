@@ -10,7 +10,8 @@ export default {
         ['ein Hut: een hoed.', { ...Z(50, 'ein*3 Hut'), h: ['hoed', 180, 172, { z: 1.7 }] }],
         ['Er komt een k voor …', { ...Z(50, 'k*2 +ein*3 Hut'), h: ['hoed', 180, 172, { z: 1.7 }] }],
         ['… en de hoed is weg: kein Hut.', { ...Z(50, 'k*2 +ein*3 Hut'), x: ['kruis', 180, 172, { z: 1.4 }] }]
-      ])
+      ]),
+    voorkennis: [{ naar: 'lidwoorden.html?tab=uitleg', tekst: 'Lidwoorden: der, die, das, ein, eine', waarom: 'Kein lijkt op ein. Dat leer je daar.' }]
   },
   ...geen({ 'vb-keine': 'De uitgang werkt als bij eine; dat staat bij Bezittelijk en Lidwoorden.', 'vb-nicht': 'De plaats van nicht wordt uitgelegd bij Zo doe je het.' }),
   'vb-kein': {

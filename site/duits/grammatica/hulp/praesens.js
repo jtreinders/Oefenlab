@@ -11,7 +11,8 @@ export default {
         ['Bij ich komt de wagon -e.', { ...Z(50, 'o:ich lach*3 +u:e*2'), p: ['pop', 180, 182, { arm: 1 }] }],
         ['Bij du komt de wagon -st.', { ...Z(50, 'o:du lach*3 +u:st*2'), q: ['pop', 110, 182, { wijst: 1, k: 4 }], p: ['pop', 230, 182, { arm: 1 }] }],
         ['Bij er of sie komt de wagon -t. De stam is hetzelfde gebleven.', { ...Z(50, 'o:sie lach*3 +u:t*2'), q: ['pop', 80, 182, { k: 4 }], r: ['pop', 120, 182, { k: 2 }], p: ['pop', 260, 182, { arm: 1 }] }]
-      ])
+      ]),
+    voorkennis: [{ naar: 'sein-haben.html?tab=uitleg', tekst: 'sein en haben', waarom: 'Daar leer je ich, du, er en de andere personen.' }]
   },
   'vb-arbeitet': {
     snap: P(`Probeer het te zeggen: <i>er wartt</i>. Je hoort de tweede t niet. Hij plakt aan de eerste vast.`, `Een ${e('e')} ertussen geeft lucht: ${e('er wartet')}. Dat doe je als de stam op een t of d eindigt: ${e('sie redet, du findest')}.`)

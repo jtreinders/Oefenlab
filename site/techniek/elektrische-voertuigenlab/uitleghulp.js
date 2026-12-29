@@ -101,7 +101,7 @@ export const HULP = {
       <div data-uh-anim="ev-procent"></div>`
   },
   vervolg: [
-    { naar: '../vermogenselektronicalab/index.html', tekst: 'Gelijkrichten, PWM en omvormers', waarom: 'Kijk hoe de inverter van binnen schakelt.' },
-    { naar: '../duurzame-energielab/index.html', tekst: 'Duurzame energie', waarom: 'Waar de stroom voor de auto vandaan kan komen.' }
+    { naar: '../vermogenselektronicalab/index.html', tekst: 'Gelijkrichten, PWM en omvormers', waarom: 'Daar zie je hoe een omvormer van gelijkstroom wisselstroom maakt.' },
+    { naar: '../../natuurkunde/elektriciteitsnetlab/index.html', tekst: 'Stroomnet en transformator', waarom: 'Daar zie je hoe de stroom bij een laadpaal komt.' }
   ]
 };

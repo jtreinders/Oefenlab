@@ -3,7 +3,7 @@
 import { anim, Z, P, geen, tijdlijn } from '../../../gedeeld/taalbeeld.js';
 
 export default {
-  'vb-vindt': {
+  'vb-vindt': { voorkennis: [{ naar: '../grammaticalab/persoonsvorm.html?tab=uitleg', tekst: 'Persoonsvorm', waarom: 'Daar leer je hoe je de persoonsvorm vindt.' }],
     snap: P('Je hoort bij <i>hij wordt</i> maar één t. Toch staat er <b>dt</b>. Gebruik je oor hier niet. Vervang het werkwoord door <i>lopen</i>: hij loop<b>t</b>.', 'Hoor je bij <i>lopen</i> een t? Dan krijgt <i>word</i> hem ook: word + t = <i>wordt</i>. De d was er al.')
       + anim('nl-pt-lopen', 'Hij loopt heeft een t, dus hij wordt ook.', [
         ['Hij word… Komt er een t bij?', { ...Z(45, 'hij word*3 +…*g ziek'), p: ['pop', 100, 182], b: ['bed', 260, 182, { z: 1.3 }] }],
@@ -28,5 +28,5 @@ export default {
         ['Bakt werd bakte. Dat is de persoonsvorm.', { ...Z(40, 'vandaag:gisteren pv:bakte*2 Lisa een_brood'), ...tijdlijn(160, 270), p: ['pop', 130, 150, { k: 6 }], b: ['brood', 165, 150, { z: .7 }] }]
       ])
   },
-  vervolg: [{ naar: 'verleden-tijd-zwak.html?tab=uitleg', tekst: 'Verleden tijd: zwakke werkwoorden', waarom: 'De volgende stap: wat gebeurde er gisteren?' }]
+  vervolg: [{ naar: 'onregelmatige-werkwoorden.html?tab=uitleg', tekst: 'Onregelmatige werkwoorden', waarom: 'Daar leer je werkwoorden die anders gaan, zoals kunnen.' }, { naar: 'verleden-tijd-zwak.html?tab=uitleg', tekst: 'Verleden tijd: zwakke werkwoorden', waarom: 'Daar kies je tussen -de en -te.' }]
 }

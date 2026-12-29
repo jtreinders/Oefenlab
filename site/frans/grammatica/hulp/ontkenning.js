@@ -10,7 +10,8 @@ export default {
         ['Je danse. Ik dans.', { ...Z(45, 'je danse*2'), p: ['pop', 180, 182, { arm: 1, z: 1.2 }], n: ['geluid', 215, 170] }],
         ['Ne komt ervoor.', { ...Z(45, 'je ne*3 danse*2'), p: ['pop', 180, 182, { arm: 1, z: 1.2 }] }],
         ['Pas komt erachter: je ne danse pas.', { ...Z(45, 'je ne*3 danse*2 pas*3'), p: ['pop', 180, 182, { z: 1.2 }], k: ['kruis', 225, 150] }]
-      ])
+      ]),
+    voorkennis: [{ naar: 'woordvolgorde.html?tab=uitleg', tekst: 'Woordvolgorde', waarom: 'Daar leer je waar het werkwoord staat. Daar komt ne … pas omheen.' }]
   },
   ...geen({ 'vb-ne': 'Zelfde punt als bij de uitleg bovenaan, waar de hulp staat.', 'vb-ne-2': 'Zelfde punt als bij de uitleg bovenaan, waar de hulp staat.', 'vb-ne-3': 'Ook in een vraag blijft de plaats gelijk; dat staat er al.', 'vb-ne-4': 'Zelfde punt als bij de uitleg bovenaan, waar de hulp staat.' }),
   'zo-doe-je-het': {
@@ -21,5 +22,7 @@ export default {
         ["Nul. Dan wordt une de: je n'ai pas de voiture.", { ...Z(45, "je n'ai pas une:de*2 voiture"), p: ['pop', 100, 182], b: ['kader', 220, 160, { b: 76, h: 44, streep: 1 }] }]
       ])
   },
-  vervolg: [{ naar: 'delend-lidwoord.html?tab=uitleg', tekst: 'Delend lidwoord', waarom: 'Ook du en de la worden de na pas.' }]
+  vervolg: [
+    { naar: 'vragen.html?tab=uitleg', tekst: 'Vragen stellen: est-ce que', waarom: 'Na nee zeggen leer je daar vragen stellen.' }
+  ]
 }

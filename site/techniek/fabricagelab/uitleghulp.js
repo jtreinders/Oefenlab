@@ -35,7 +35,7 @@ export const HULP = {
       <div data-uh-anim="fabricage-deeg"></div>`
   },
   'wals-structuur': { geen: 'Het verschil tussen koud en warm walsen is een oefenvraag.' },
-  'plaat-buigen': {
+  'plaat-buigen': { voorkennis: [{ naar: '../../natuurkunde/materialenlab.html', tekst: 'Materiaaleigenschappen', waarom: 'Daar zie je hoe een materiaal uitrekt.' }],
     snap: `<p>Eén plaat, en toch rekt de ene kant uit terwijl de andere korter wordt. Probeer het met een <strong>gum</strong>.</p>
       <div data-uh-anim="fabricage-gum"></div>
       <p>Hoe scherper de bocht, hoe meer de buitenkant moet rekken. Rekt die te ver, dan scheurt de plaat.</p>`
@@ -55,7 +55,7 @@ export const HULP = {
   'laser-graveren': { geen: 'De stap geeft het verschil met snijden.' },
   'straal-onderzoek': { geen: 'Een onderzoeksopdracht. Hulp zou de uitkomst verklappen.' },
   'brand-voorverwarmen': { geen: 'De stap geeft één regel. Waarom de vlammen nodig zijn, is een oefenvraag.' },
-  'brand-oxidatie': {
+  'brand-oxidatie': { voorkennis: [{ naar: '../../scheikunde/verbranding/index.html', tekst: 'Verbranding', waarom: 'Daar zie je wat er nodig is voor een verbranding.' }],
     snap: `<p>Kan staal <strong>branden</strong>? Ja, als het heet genoeg is en er veel zuurstof bij komt. Denk aan een sterretje met oud en nieuw: ook daarin verbranden stukjes metaal.</p>
       <div data-uh-anim="fab-sterretje"></div>
       <p>Bij snijbranden is het staal in de snede dus zelf een brandstof. De vlam maakt het heet. Daarna reageert het ijzer met de zuivere zuurstof uit de straal. Daarbij komt nieuwe warmte vrij, en die verhit het volgende stukje staal.</p>`
@@ -114,7 +114,7 @@ export const HULP = {
   },
   'methode-afwegen': { geen: 'Een onderzoeksopdracht. Hulp zou de uitkomst verklappen.' },
   vervolg: [
-    { naar: '../verspaningslab/index.html', tekst: 'Draaien, frezen en CNC', waarom: 'Hier haal je materiaal weg in plaats van het te vormen.' },
-    { naar: '../laslab/index.html', tekst: 'Lassen', waarom: 'Hier smelten de platen zelf aan elkaar.' }
+    { naar: '../productielab/index.html', tekst: 'Productielijn en kwaliteit', waarom: 'Daar zet je losse bewerkingen achter elkaar in een productielijn.' },
+    { naar: '../../scheikunde/metalen/index.html', tekst: 'Metalen', waarom: 'Daar zie je hoe een metaal uit erts komt en waarom het roest.' }
   ]
 };

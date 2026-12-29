@@ -3,7 +3,7 @@
 import { anim, Z, P, geen } from '../../../gedeeld/taalbeeld.js';
 
 export default {
-  wat: {
+  wat: { voorkennis: [{ naar: '../grammaticalab/werkwoord.html?tab=uitleg', tekst: 'Werkwoord', waarom: 'Daar leer je hoe je een werkwoord herkent.' }],
     snap: P('Drie soorten, drie banen. Het <b>zelfstandig werkwoord</b> doet het echte werk: <i>zwemmen, koken</i>. Het <b>hulpwerkwoord</b> is de assistent: het helpt en kan niet alleen. Het <b>koppelwerkwoord</b> is de lijm: het plakt een eigenschap aan het onderwerp.', 'Kijk dus altijd wat het werkwoord <b>in deze zin</b> doet.')
       + anim('nl-sw-banen', 'Koken doet het werk, wil helpt en is plakt.', [
         ['Omar kookt: het echte werk.', { ...Z(45, 'Omar kookt*3'), p: ['pop', 130, 182], a: ['taart', 200, 182, { z: 1.2 }] }],
@@ -20,5 +20,5 @@ export default {
       ])
   },
   ...geen({ 'vb-heb': 'Zelfde punt als bij de uitleg bovenaan, waar de hulp staat.', 'vb-is': 'De drie rollen van zijn staan bij het volgende voorbeeld.', 'vb-worden': 'De twee rollen van worden staan bij Naamwoordelijk gezegde.', 'vb-wordt': 'De twee rollen van worden staan bij Naamwoordelijk gezegde.', 'zo-doe-je-het': 'De stappen zijn vragen; in beeld staan ze bij de uitleg.' }),
-  vervolg: [{ naar: 'naamwoordelijk-gezegde.html?tab=uitleg', tekst: 'Naamwoordelijk gezegde', waarom: 'Daar gebruik je het koppelwerkwoord om het gezegde te vinden.' }]
+  vervolg: [{ naar: 'naamwoordelijk-gezegde.html?tab=uitleg', tekst: 'Naamwoordelijk gezegde', waarom: 'Daar gebruik je het koppelwerkwoord.' }]
 }

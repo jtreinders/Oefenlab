@@ -10,7 +10,8 @@ export default {
         ['Een hele pizza. Je telt: één.', { ...Z(45, 'une*3 pizza'), a: ['pizza', 180, 185, { z: 2.1 }] }],
         ['Er gaan stukken weg. Tellen kan niet meer.', { ...Z(45, 'une:…*g pizza'), a: ['pizza', 180, 185, { z: 2.1, n: 5 }], p: ['pop', 90, 182] }],
         ['Wat pizza: de la pizza.', { ...Z(45, 'une:de_la*2 pizza'), a: ['pizza', 180, 185, { z: 2.1, n: 1 }], p: ['pop', 90, 182, { arm: 1 }] }]
-      ])
+      ]),
+    voorkennis: [{ naar: 'lidwoorden.html?tab=uitleg', tekst: 'Lidwoorden: le, la, les, un, une, des', waarom: 'Daar leer je eerst de gewone lidwoorden.' }]
   },
   ...geen({ 'vb-du': 'Zelfde punt als bij de uitleg bovenaan, waar de hulp staat.', 'vb-de': 'Vrouwelijk: de la. De hulp staat bij de uitleg bovenaan.', 'vb-des': 'De drie vergelijkingen staan al onder het voorbeeld.' }),
   'zo-doe-je-het': {

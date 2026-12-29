@@ -39,7 +39,7 @@ export const HULP = {
   'velgrem-droog': { geen: 'De stap beschrijft één beweging, die je in het beeld ziet.' },
   'velgrem-nat': { geen: 'De stap noemt twee gevolgen van water.' },
   schijfrem: { geen: 'De meetwaarden tonen de verschuiving van het gewicht. Meer uitleg zou een oefenvraag verklappen.' },
-  'rem-rekenen': {
+  'rem-rekenen': { voorkennis: [{ naar: '../../natuurkunde/bewegingslab/index.html', tekst: 'Bewegingsdiagrammen', waarom: 'Daar leer je wat een vertraging is.' }],
     snap: `<p>Waar komt <strong>s = v² ÷ (2 × a)</strong> vandaan? Neem 5 m/s en een vertraging van 2,5 m/s².</p>
       <div data-uh-anim="fiets-remspoor"></div>
       <ol><li>Hoe lang rem je? Er gaat elke seconde 2,5 m/s af: 5 ÷ 2,5 = 2 s.</li>
@@ -66,7 +66,7 @@ export const HULP = {
 
   'een-traprondje': { geen: 'De balk onder de fiets laat de afstand per rondje zien. Hoe je met tanden rekent, staat bij F1.' },
   'verzet-zwaar': { geen: 'Wat zwaar trappen is, weten leerlingen uit ervaring. Het beeld laat de kracht zien.' },
-  'verzet-licht': {
+  'verzet-licht': { voorkennis: [{ naar: '../../natuurkunde/energielab/index.html', tekst: 'Energie en vermogen', waarom: 'Daar leer je wat vermogen is.' }],
     snap: `<p>Hoe kan het vermogen gelijk blijven als trappen lichter voelt? Vergelijk het met een zware stapel boeken die naar boven moet. Verdeel de boeken over meer ritten en houd de totale tijd gelijk.</p>
       <div data-uh-anim="fiets-boeken"></div>`
   },

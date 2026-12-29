@@ -38,5 +38,7 @@ export default {
       ]),
     voorkennis: [{ naar: 'perfekt.html?tab=uitleg', tekst: 'Perfekt', waarom: 'Daar leer je wanneer je haben of sein gebruikt.' }]
   },
-  vervolg: [{ naar: 'praeteritum-regelmatig.html?tab=uitleg', tekst: 'Verleden tijd: regelmatig', waarom: 'Vergelijk de sterke werkwoorden met wohnte en arbeitete.' }]
+  vervolg: [
+    { naar: 'werden.html?tab=uitleg', tekst: 'Werden (worden)', waarom: 'Dat werkwoord heeft ook eigen vormen: wird, wurde en geworden.' }
+  ]
 };

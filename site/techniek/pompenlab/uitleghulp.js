@@ -5,7 +5,7 @@ import './hulpanimaties.js';
 
 export const HULP = {
   waaieroog: { geen: 'De stap beschrijft de weg van het water. De pijlen in het beeld laten die zien.' },
-  'snelheid-druk': {
+  'snelheid-druk': { voorkennis: [{ naar: '../../natuurkunde/druk.html', tekst: 'Druk', waarom: 'Daar leer je wat druk is: kracht per oppervlakte.' }],
     snap: `<p>Langzamer water en toch <strong>meer</strong> druk? Houd je hand voor een waterstraal. Het water remt af tegen je hand en je voelt het duwen. De snelheid is weg, maar de energie niet: die is nu druk.</p>
       <div data-uh-anim="pomp-handstraal"></div>
       <p>In het pomphuis gebeurt dat geleidelijk. De waaier geeft het water snelheid. Het huis wordt wijder, het water remt af en een deel van die snelheid wordt druk.</p>`
@@ -23,7 +23,7 @@ export const HULP = {
   'membraan-persen': { geen: 'Zelfde werking als de zuigerpomp.' },
   'membraan-materiaal': { geen: 'De stap noemt eisen aan het materiaal.' },
 
-  dampvorming: {
+  dampvorming: { voorkennis: [{ naar: '../../natuurkunde/waterlab/index.html', tekst: 'Water', waarom: 'Daar zie je wat er gebeurt als water verdampt.' }],
     snap: `<p>Kan water <strong>koken</strong> zonder dat je het verwarmt? Ja, als de druk laag genoeg is. Boven op de Mount Everest is de luchtdruk ongeveer een derde van die bij ons. Water kookt daar al bij ongeveer 70 °C.</p>
       <div data-uh-anim="pomp-berg"></div>
       <p>Bij het waaieroog is de druk nog lager. Dan kookt zelfs lauw of koud water op die plek. De bellen zijn dus waterdamp, geen lucht.</p>`
@@ -143,7 +143,6 @@ export const HULP = {
   'net-pomp': { geen: 'De centrifugaalpomp is al uitgelegd bij het onderdeel Centrifugaalpomp.' },
 
   vervolg: [
-    { naar: '../hydraulieklab/index.html', tekst: 'Hydrauliek', waarom: 'Hier zie je wat een cilinder met de olie van een pomp doet.' },
-    { naar: '../turbinelab/index.html', tekst: 'Turbines en centrales', waarom: 'Het omgekeerde van een pomp: stroming drijft een wiel aan.' }
+    { naar: '../turbinelab/index.html', tekst: 'Turbines en centrales', waarom: 'Daar gaat het andersom: een stroom laat een wiel draaien.' }
   ]
 };

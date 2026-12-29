@@ -3,7 +3,7 @@
 import { anim, Z, P, geen } from '../../../gedeeld/taalbeeld.js';
 
 export default {
-  wat: {
+  wat: { voorkennis: [{ naar: 'beter-formuleren.html?tab=uitleg', tekst: 'Beter formuleren', waarom: 'Daar leer je eerst hoe je duidelijk schrijft.' }],
     snap: P('Pleonasme of tautologie? Stel één vraag: <b>zit het ene woord al in het andere</b>? In <i>witte sneeuw</i> zit wit al in sneeuw. Dat is een pleonasme.', 'In <i>stil en geluidloos</i> zit niets in elkaar. Er staan twee woorden naast elkaar die hetzelfde betekenen. Dat is een tautologie.')
       + anim('nl-so-sneeuw', 'Wit zit al in sneeuw. Stil en geluidloos staan naast elkaar.', [
         ['Witte sneeuw. Is sneeuw ooit niet wit?', { ...Z(45, 'witte*2 sneeuw*3'), a: ['sneeuw', 180, 182, { z: 1.4 }] }],
@@ -20,5 +20,5 @@ export default {
       ])
   },
   ...geen({ 'vb-ronde': 'Zelfde punt als bij de uitleg bovenaan, waar de hulp staat.', 'vb-blij': 'Zelfde punt als bij de uitleg bovenaan, waar de hulp staat.', 'zo-doe-je-het': 'De stappen zijn vragen; in beeld staan ze bij de uitleg en bij kost duur.' }),
-  vervolg: [{ naar: 'beter-formuleren.html?tab=uitleg', tekst: 'Beter formuleren', waarom: 'Daar maak je zinnen korter en prettiger.' }]
+  vervolg: [{ naar: 'zakelijke-email.html?tab=uitleg', tekst: 'Zakelijke e-mail', waarom: 'Daar gebruik je alles in een echte e-mail.' }]
 }

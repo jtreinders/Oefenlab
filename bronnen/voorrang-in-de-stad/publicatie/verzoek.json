@@ -1,10 +1,10 @@
 {
   "schema": "oefenlab-kaartverzoek-v1",
-  "verzoek_id": "2026-12-29-zuidhorn-publicatie-002",
+  "verzoek_id": "2026-12-29-lauwersmeer-publicatie-001",
   "actie": "publiceren",
-  "kaart": "zuidhorn",
-  "bouwrun": "52534550417",
-  "manifest_sha256": "8e7d768ae214df1b97f64e7add517b92abbfdd8c33a68772b49f6e53c4df39c7",
+  "kaart": "lauwersmeer",
+  "bouwrun": "52587532368",
+  "manifest_sha256": "63970df767380bb7fa06bede900efdd85062a33858c96aae79c52941aa0c3728",
   "runtime_sha256": "9bb436d1ab81a3ad914ba92adccbb47fa06de5e6682e7e508d6fa26d205d6f60",
   "bevestig": "PUBLICEREN_KAART"
 }

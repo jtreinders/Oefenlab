@@ -8823,6 +8823,27 @@
     "bewijsbestanden": []
   },
   {
+    "id": "leerlijnen-natuurkunde-vmbo",
+    "publicatiedatum": null,
+    "titel": "Leerlijnen natuurkunde voor vmbo",
+    "omschrijving": "Zie per onderwerp met welk lab je begint en wat daarna komt. Kies basis, kader of gl/tl, zie wat bij het examen hoort en vink af wat je hebt gedaan. Docenten kunnen per leerlijn een link delen.",
+    "vak": "natuurkunde",
+    "lab": "natuurkunde/leerlijnen/index.html",
+    "onderdeel": null,
+    "url": null,
+    "type": "nieuw",
+    "prs": [
+      2858
+    ],
+    "status": "concept",
+    "publicatiebewijs": null,
+    "bewijsbestanden": [
+      "natuurkunde/leerlijnen/index.html",
+      "natuurkunde/leerlijnen/leerlijnen.js",
+      "natuurkunde/leerlijnen/leerlijnen.css"
+    ]
+  },
+  {
     "id": "tekstenbank-leerlingstart-1f",
     "publicatiedatum": "2026-12-21",
     "titel": "Begin met korte teksten op 1F",
@@ -15338,6 +15359,129 @@
     ]
   },
   {
+    "id": "biologie-voorkennis-vervolg",
+    "publicatiedatum": null,
+    "titel": "Biologie: van elk lab naar de stof ervoor en erna",
+    "omschrijving": "Snap je een stap niet? Dan staat er bij welk lab je eerst kunt herhalen. Aan het eind van de uitleg zie je welke stof er echt op volgt.",
+    "vak": "biologie",
+    "lab": null,
+    "onderdeel": "Biologielabs",
+    "url": null,
+    "type": "verbeterd",
+    "prs": [
+      2828
+    ],
+    "status": "concept",
+    "publicatiebewijs": null,
+    "bewijsbestanden": [
+      "biologie/cellen/cellen-uitleghulp.js",
+      "biologie/zenuwcellen/uitleghulp.js"
+    ]
+  },
+  {
+    "id": "techniek-voorkennis-vervolg",
+    "publicatiedatum": null,
+    "titel": "Techniek: van elk lab naar de stof ervoor en erna",
+    "omschrijving": "Snap je een stap niet? Dan staat er bij welk lab je eerst kunt herhalen. Aan het eind van de uitleg zie je welke stof er echt op volgt.",
+    "vak": "techniek",
+    "lab": null,
+    "onderdeel": "Technieklabs",
+    "url": null,
+    "type": "verbeterd",
+    "prs": [
+      2829
+    ],
+    "status": "concept",
+    "publicatiebewijs": null,
+    "bewijsbestanden": [
+      "techniek/gereedschap/uitleghulp.js",
+      "techniek/pompenlab/uitleghulp.js"
+    ]
+  },
+  {
+    "id": "aardrijkskunde-voorkennis-vervolg",
+    "publicatiedatum": null,
+    "titel": "Aardrijkskunde: van elk lab naar de stof ervoor en erna",
+    "omschrijving": "Snap je een stap niet? Dan staat er bij welk lab je eerst kunt herhalen. Aan het eind van de uitleg zie je welke stof er echt op volgt.",
+    "vak": "aardrijkskunde",
+    "lab": null,
+    "onderdeel": "Aardrijkskundelabs",
+    "url": null,
+    "type": "verbeterd",
+    "prs": [
+      2835
+    ],
+    "status": "concept",
+    "publicatiebewijs": null,
+    "bewijsbestanden": [
+      "aardrijkskunde/verdieping/uitleghulp.js",
+      "aardrijkskunde/zeestromen/uitleghulp.js"
+    ]
+  },
+  {
+    "id": "nederlands-voorkennis-vervolg",
+    "publicatiedatum": null,
+    "titel": "Nederlands: van elk lab naar de stof ervoor en erna",
+    "omschrijving": "Snap je een stap niet? Dan staat er bij welk lab je eerst kunt herhalen. Aan het eind van de uitleg zie je welke stof er echt op volgt.",
+    "vak": "nederlands",
+    "lab": null,
+    "onderdeel": "Nederlandslabs",
+    "url": null,
+    "type": "verbeterd",
+    "prs": [
+      2838
+    ],
+    "status": "concept",
+    "publicatiebewijs": null,
+    "bewijsbestanden": [
+      "nederlands/spelling/hulp/sterk-zwak.js",
+      "nederlands/grammaticalab/uitleghulp.js"
+    ]
+  },
+  {
+    "id": "rekenen-voorkennis-vervolg",
+    "publicatiedatum": null,
+    "titel": "Zie wat je al moet kunnen en waar je verder kunt",
+    "omschrijving": "Bij de labs van rekenen, maatschappijleer, geschiedenis, sport en hoger onderwijs zie je nu beter wat je eerst moet kunnen. Ook zie je met welk lab je daarna verder kunt.",
+    "vak": "rekenen",
+    "lab": null,
+    "onderdeel": "Rekenenlabs",
+    "url": null,
+    "type": "verbeterd",
+    "prs": [
+      2841
+    ],
+    "status": "concept",
+    "publicatiebewijs": null,
+    "bewijsbestanden": [
+      "rekenen/labs.js",
+      "rekenen/lab.js",
+      "maatschappijleer/wetgeving/uitleghulp.js",
+      "geschiedenis/handelslab/uitleghulp.js"
+    ]
+  },
+  {
+    "id": "talen-voorkennis-vervolg",
+    "publicatiedatum": null,
+    "titel": "Zie bij Engels, Frans en Duits wat je eerst moet kunnen",
+    "omschrijving": "Snap je een grammaticaregel nog niet? Dan zie je nu welk lab je eerst kunt doen. Aan het eind zie je waar je verder kunt. Dit staat bij Engels, Frans en Duits.",
+    "vak": "duits",
+    "lab": null,
+    "onderdeel": "Duitslabs",
+    "url": null,
+    "type": "verbeterd",
+    "prs": [
+      2842
+    ],
+    "status": "concept",
+    "publicatiebewijs": null,
+    "bewijsbestanden": [
+      "duits/grammatica/hulp/perfekt.js",
+      "frans/grammatica/hulp/passe-compose-avoir.js",
+      "engels/grammatica/hulp/much-many.js"
+    ]
+  },
+  {
     "id": "natuurkunde-voorkennis-vervolg",
     "publicatiedatum": null,
     "titel": "Natuurkunde: van elk lab naar de stof ervoor en erna",
@@ -17208,6 +17352,112 @@
     "type": "verbeterd",
     "prs": [
       2824
+    ],
+    "status": "concept",
+    "publicatiebewijs": null
+  },
+  {
+    "id": "naaf-wissel-landing-golfkarton-foto",
+    "titel": "Foto's van een naaf, wissel, landing en golfkarton",
+    "omschrijving": "Je ziet nu alle onderdelen van een naafversnelling, een echte spoorwissel, een landend vliegtuig en golfkarton van opzij.",
+    "bewijsbestanden": [
+      "techniek/fietstechnieklab/fotos.js",
+      "techniek/spoorwegtechnieklab/fotos.js",
+      "techniek/luchtvaarttechnieklab/fotos.js",
+      "techniek/papieren-brug/fotos.js"
+    ],
+    "publicatiedatum": null,
+    "vak": "techniek",
+    "lab": "techniek/fietstechnieklab/",
+    "onderdeel": null,
+    "url": null,
+    "type": "verbeterd",
+    "prs": [
+      2832
+    ],
+    "status": "concept",
+    "publicatiebewijs": null
+  },
+  {
+    "id": "analysetechnieken-chromatografie-toets",
+    "titel": "Oefentoets Analysetechnieken: vragen over chromatografie",
+    "omschrijving": "In de oefentoets Analysetechnieken staan nu zes vragen over chromatografie. Je oefent met de Rf-waarde, de retentietijd en het piekoppervlak.",
+    "bewijsbestanden": [
+      "toetslab/banken/analyse.vragen.js"
+    ],
+    "publicatiedatum": null,
+    "vak": "scheikunde",
+    "lab": null,
+    "onderdeel": "Analysetechnieken",
+    "url": "toetslab/toetslab.html?toets=analyse",
+    "type": "verbeterd",
+    "prs": [
+      2827
+    ],
+    "status": "concept",
+    "publicatiebewijs": null
+  },
+  {
+    "id": "verkeersspel-utrecht-veilige-autoroutes",
+    "titel": "Verkeersspel: Utrecht-routekeuze voorzichtig aangepast",
+    "omschrijving": "Het spel kiest voor de auto in Utrecht tijdelijk een route om enkele nog te controleren wegdelen heen. Op een wegdeel met een onzekere snelheidslimiet krijg je geen snelheidsoordeel. Fietsroutes blijven hetzelfde.",
+    "bewijsbestanden": [
+      "voorrang-in-de-stad/index.html",
+      "voorrang-in-de-stad/app.js",
+      "voorrang-in-de-stad/verkeer.js",
+      "voorrang-in-de-stad/rijles.js"
+    ],
+    "publicatiedatum": null,
+    "vak": null,
+    "lab": null,
+    "onderdeel": "Verkeersles",
+    "url": "voorrang-in-de-stad/index.html",
+    "type": "verbeterd",
+    "prs": [
+      2857
+    ],
+    "status": "concept",
+    "publicatiebewijs": null
+  },
+  {
+    "id": "verkeersspel-terrein-bediening-live-tekst",
+    "titel": "Verkeersspel: beter wandelen en vrij verkennen",
+    "omschrijving": "Loop of fiets over gewone stoepranden en blijf je speler zien. Gebruik op je telefoon de joystick; bij Live bussen en trams lees je in gewone taal wat je ziet.",
+    "bewijsbestanden": [
+      "voorrang-in-de-stad/index.html",
+      "voorrang-in-de-stad/app.js",
+      "voorrang-in-de-stad/terrein.js",
+      "voorrang-in-de-stad/live-tekst.js"
+    ],
+    "publicatiedatum": null,
+    "vak": null,
+    "lab": null,
+    "onderdeel": "Verkeersles",
+    "url": "voorrang-in-de-stad/index.html",
+    "type": "opgelost",
+    "prs": [
+      2856
+    ],
+    "status": "concept",
+    "publicatiebewijs": null
+  },
+  {
+    "id": "verkeersspel-flyover-kijkhoek",
+    "titel": "Verkeersspel: kijk verder tijdens de fly-over",
+    "omschrijving": "Kijk bijna horizontaal, recht naar beneden of ergens daartussen. Je kunt de bediening ook tijdelijk verbergen om het landschap beter te zien.",
+    "bewijsbestanden": [
+      "voorrang-in-de-stad/index.html",
+      "voorrang-in-de-stad/app.js",
+      "voorrang-in-de-stad/vlucht.js"
+    ],
+    "publicatiedatum": null,
+    "vak": null,
+    "lab": null,
+    "onderdeel": "Verkeersles",
+    "url": "voorrang-in-de-stad/index.html",
+    "type": "verbeterd",
+    "prs": [
+      2830
     ],
     "status": "concept",
     "publicatiebewijs": null

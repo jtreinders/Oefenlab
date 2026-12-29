@@ -10,7 +10,8 @@ export default {
         ['Op dit moment zingt hij. Het is bezig.', { ...Z(45, 'he sing'), p: ['pop', 180, 182, { k: 3, arm: 1 }], g: ['geluid', 225, 160], g2: ['geluid', 135, 160, { flip: 1 }] }],
         ['Deel 1: is. Hij is …', { ...Z(45, 'he is*1 sing'), p: ['pop', 180, 182, { k: 3, arm: 1 }], g: ['geluid', 225, 160], g2: ['geluid', 135, 160, { flip: 1 }] }],
         ['Deel 2: -ing. He is singing: hij is aan het zingen.', { ...Z(45, 'he is*1 sing +ing*2'), p: ['pop', 180, 182, { k: 3, arm: 1 }], g: ['geluid', 225, 160], g2: ['geluid', 135, 160, { flip: 1 }] }]
-      ])
+      ]),
+    voorkennis: [{ naar: 'to-be.html?tab=uitleg', tekst: 'to be: am, is, are', waarom: 'Je hebt am, is of are nodig. Dat oefen je daar.' }]
   },
   'vb-is': {
     snap: P(`Een stille e aan het eind maakt plaats. Denk aan een stoel in de bus: ${e('-ing')} wil zitten en de e staat op.`, `${e('dance')} wordt ${e('dancing')}, ${e('drive')} wordt ${e('driving')}. Schrijf dus nooit <i>danceing</i>.`)

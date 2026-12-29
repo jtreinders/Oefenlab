@@ -10,7 +10,8 @@ export default {
         ['Eén boom: high.', { a: ['boom', 70, 160, { z: .9 }], ...Z(182, 'high', { x: 70 }) }],
         ['Twee bomen vergelijken: higher than.', { a: ['boom', 70, 160, { z: .9 }], b: ['boom', 170, 160, { z: 1.7 }], ...Z(182, 'high', { x: 70 }), ...Z(182, 'h2:high +er*1', { x: 170 }) }],
         ['De winnaar van allemaal: the highest.', { a: ['boom', 70, 160, { z: .9 }], b: ['boom', 170, 160, { z: 1.7 }], c: ['boom', 285, 160, { z: 3 }], ...Z(182, 'high', { x: 70 }), ...Z(182, 'h2:high +er*1', { x: 170 }), ...Z(182, 'the*3 h3:high +est*2', { x: 285 }) }]
-      ])
+      ]),
+    voorkennis: [{ naar: 'to-be.html?tab=uitleg', tekst: 'to be: am, is, are', waarom: 'Je hebt is en are nodig in een zin als: He is taller.' }]
   },
   'vb-most': {
     snap: P(`Een lang woord kan geen extra staart dragen. <i>Dangerouser</i> struikel je over. Daarom zet je er een hulpje voor: ${e('more dangerous')}, ${e('the most dangerous')}.`, 'Tel de lettergrepen. Drie of meer? Dan het hulpje. Eén? Dan de staart.')

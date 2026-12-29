@@ -38,5 +38,7 @@ export default {
       ]),
     voorkennis: [{ naar: 'praeteritum-modaal.html?tab=uitleg', tekst: 'Verleden tijd: konnte, musste', waarom: 'De vorm met puntjes begint bij deze verleden tijd.' }]
   },
-  vervolg: [{ naar: 'werden.html?tab=uitleg', tekst: 'Werden', waarom: 'Daar oefen je wurde en geworden.' }]
+  vervolg: [
+    { naar: 'persoonlijke-voornaamwoorden.html?tab=uitleg', tekst: 'Persoonlijke voornaamwoorden: ich, mich, mir …', waarom: 'In een beleefde vraag staat vaak mir of mich. Die oefen je daar.' }
+  ]
 };

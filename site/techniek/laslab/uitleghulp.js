@@ -37,12 +37,12 @@ export const HULP = {
       <div data-uh-anim="las-druppels"></div>
       <p>Een sproeiboog sist zacht. De druppels zijn klein en raken het bad niet meer als draad. Dan is er zo veel vloeibaar metaal dat het bij lassen boven je hoofd naar beneden zou vallen.</p>`
   },
-  warmtezone: {
+  warmtezone: { voorkennis: [{ naar: '../../natuurkunde/warmtelab/index.html', tekst: 'Warmte', waarom: 'Daar zie je hoe warmte zich door een stof verplaatst.' }],
     snap: `<p>Denk aan een pan met een ei. Het ei in het midden stolt en wordt wit. De rand van de pan wordt ook heet, maar er gebeurt iets anders. Zo is het hier ook: heet zijn is niet hetzelfde als smelten.</p>
       <div data-uh-anim="las-warmtezone"></div>
       <p>De strook is vaak maar een paar millimeter breed. Aan de buitenkant zie je hem niet goed. Daarom zaagt een onderzoeker een proefstuk door en etst het.</p>`
   },
-  puntlassen: {
+  puntlassen: { voorkennis: [{ naar: '../../natuurkunde/schakelingen-berekenen/index.html', tekst: 'Schakelingen berekenen', waarom: 'Daar reken je met stroom, spanning en weerstand.' }],
     snap: `<p>Er loopt overal dezelfde stroom, door het koper en door de platen. Waarom smelt het dan alleen <strong>tussen</strong> de platen?</p>
       <div data-uh-anim="las-contact"></div>
       <p>Kijk naar R in de formule. Koper geleidt goed: kleine weerstand, weinig warmte. Waar de twee platen elkaar raken, is het contact het slechtst. Daar is de weerstand het grootst, dus daar ontstaat de meeste warmte.</p>

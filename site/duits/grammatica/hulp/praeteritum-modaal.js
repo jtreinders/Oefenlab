@@ -10,7 +10,8 @@ export default {
         ['können: de puntjes zitten op de o.', { ...Z(110, 'k +k:ö*3 +nn +u:en', { m: 24 }), a: ['vogel', 135, 78, { z: .8 }], b: ['vogel', 185, 78, { z: .8 }] }],
         ['Verleden tijd: de vogels vliegen weg.', { ...Z(110, 'k +k:o*2 +nn +u:…*g', { m: 24 }), a: ['vogel', 235, 55, { z: .8 }], b: ['vogel', 285, 50, { z: .8 }] }],
         ['Er komt -te achter: konnte.', { ...Z(110, 'k +k:o*2 +nn +u:te*4', { m: 24 }), a: ['vogel', 300, 45, { z: .8 }], b: ['vogel', 335, 40, { z: .8 }] }]
-      ])
+      ]),
+    voorkennis: [{ naar: 'modale-werkwoorden.html?tab=uitleg', tekst: 'Modale werkwoorden: können, müssen, wollen …', waarom: 'Daar leer je de tegenwoordige tijd ervan.' }]
   },
   'vb-konnte': {
     snap: P(`Met of zonder puntjes maakt veel uit. ${e('Konnte')} gaat over gisteren: het is echt zo geweest. ${e('Könnte')} is een droom of een beleefde vraag: ik zou kunnen.`, `Twijfel je? Vervang het door <i>kon</i>. Klopt de zin met gisteren erbij, dan schrijf je geen puntjes.`)

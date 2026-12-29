@@ -3,7 +3,7 @@
 import { anim, Z, P, geen, vloer } from '../../../gedeeld/taalbeeld.js';
 
 export default {
-  wat: {
+  wat: { voorkennis: [{ naar: '../grammaticalab/voegwoord.html?tab=uitleg', tekst: 'Voegwoord', waarom: 'Daar leer je de woorden die twee zinnen aan elkaar plakken.' }],
     snap: P('Zie een hoofdzin als een auto: hij rijdt zelf. Een bijzin is een aanhanger: die kan niet alleen rijden. <i>Ik neem een jas mee | omdat het waait.</i>', 'Zeg de tweede helft los: <i>Omdat het waait.</i> Dat klinkt niet af. Je wacht op meer. Dus een bijzin.')
       + anim('nl-sz-trein', 'De hoofdzin kan alleen rijden, de bijzin niet.', [
         ['Een hoofdzin rijdt zelf.', { ...Z(45, 'ik_neem_een_jas_mee*3'), a: ['auto', 200, 182, { z: 1.4 }], ...vloer(184) }],
@@ -20,5 +20,5 @@ export default {
       ])
   },
   ...geen({ 'vb-omdat': 'Zelfde punt als bij de uitleg bovenaan, waar de hulp staat.', 'vb-die': 'Het terugwijzen wordt uitgelegd bij Betrekkelijk voornaamwoord.', 'vb-als': 'Een bijzin mag ook vooraan staan; dat staat er al.', 'zo-doe-je-het': 'De stappen zijn vragen; in beeld staan ze bij de uitleg en bij want.' }),
-  vervolg: [{ naar: 'leestekens.html?tab=uitleg', tekst: 'Komma, dubbele punt en aanhalingstekens', waarom: 'Daar leer je waar de komma komt in een lange zin.' }]
+  vervolg: [{ naar: 'pv-samengestelde-zin.html?tab=uitleg', tekst: 'Persoonsvorm in een samengestelde zin', waarom: 'Daar vind je elke persoonsvorm in zo’n zin.' }, { naar: 'leestekens.html?tab=uitleg', tekst: 'Komma, dubbele punt en aanhalingstekens', waarom: 'Daar leer je waar de komma komt.' }, { naar: 'zinsdeelzinnen.html?tab=uitleg', tekst: 'Zinsdeelzinnen', waarom: 'Daar leer je bijzinnen die een heel zinsdeel zijn.' }]
 }

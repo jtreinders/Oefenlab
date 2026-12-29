@@ -7,7 +7,7 @@ import { glasAnimatie } from './glasplaat.js';
 glasAnimatie('glasplaat');
 
 export const HULP = {
-  'st-hand': {
+  'st-hand': { voorkennis: [{ naar: '../../scheikunde/naamgeving/index.html', tekst: 'Organische naamgeving', waarom: 'Daar leer je wat isomeren zijn.' }],
     snap: `<p>Doe de proef in vaste stappen:</p>
 <ol><li>Maak het spiegelbeeld.</li><li>Draai dat spiegelbeeld in de ruimte. Alles mag, behalve een binding breken of opnieuw spiegelen.</li><li>Kijk of elk atoom op een gelijk atoom valt.</li></ol>
 <p>Lukt het op één manier, dan zijn molecuul en spiegelbeeld hetzelfde: niet chiraal.</p>

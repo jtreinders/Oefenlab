@@ -25,7 +25,7 @@ for(const [vak,taal,labId,marker1,marker2] of checks) test(labId+': uitlegvergel
   const get=s=>nodes[s], doc={querySelectorAll:()=>[]};
   const audioVoor=(id,t)=>{const key=zinSleutel(spreekTekst(t));assert.ok(keys.includes(key));const url=new URL('audio/'+id+'/'+key+'.mp3',base);assert.ok(existsSync(url));return url.href;};
   const luisterKnop=(url,id)=>url?`<button id="${id}" data-url="${url}">Luister naar de zin</button>`:'';
-  const render=new Function('$','esc','taal','LAB','labId','MIX','EXTRA','S','document','maakItem','zinTekst','audioVoor','luisterKnop','render','kiesTab','speelZin',renderCode)(get,esc,taal,LAB,labId,'alles-door-elkaar',null,S,doc,maakItem,zinTekst,audioVoor,luisterKnop,()=>{},()=>{},()=>{});
+  const render=new Function('$','esc','taal','LAB','labId','MIX','EXTRA','S','document','maakItem','zinTekst','audioVoor','luisterKnop','render','kiesTab','speelZin','UitlegHulp',renderCode)(get,esc,taal,LAB,labId,'alles-door-elkaar',null,S,doc,maakItem,zinTekst,audioVoor,luisterKnop,()=>{},()=>{},()=>{},{html:()=>'',koppel(){}});
   const html=[];
   for(const [k,v] of LAB.uitleg.voorbeelden.entries()){
     S.uitleg=k;render();html.push(nodes['#caption'].innerHTML+' '+nodes['#left'].innerHTML);

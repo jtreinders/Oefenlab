@@ -10,7 +10,8 @@ export default {
         ['Je vais à … le parc: twee losse woordjes.', { ...Z(45, 'je vais à*2 le*3 parc'), p: ['pop', 60, 180], b: ['boom', 270, 180, { z: 1.6 }] }],
         ['Ze schuiven tegen elkaar aan.', { ...Z(45, 'je vais à*2 +le*3 parc'), p: ['pop', 110, 180], b: ['boom', 270, 180, { z: 1.6 }] }],
         ['Samen worden ze één woord: au.', { ...Z(45, 'je vais à:au*4 parc'), p: ['pop', 210, 180], b: ['boom', 270, 180, { z: 1.6 }] }]
-      ])
+      ]),
+    voorkennis: [{ naar: 'lidwoorden.html?tab=uitleg', tekst: 'Lidwoorden: le, la, les, un, une, des', waarom: 'Daar leer je le, la, l’ en les.' }]
   },
   'vb-du': {
     snap: P(`Haal je ${e('au')} en ${e('du')} door elkaar? Kijk naar de richting. ${e('Au')} is ergens <b>naartoe</b>. ${e('Du')} is ergens <b>vandaan</b>.`, `${e('Il va au parc')}: het park is het doel. ${e('Il vient du parc')}: het park is het begin.`)

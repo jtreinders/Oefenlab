@@ -327,8 +327,7 @@ export const HULP = {
     meer: `<p>Krijgen cellen geen glucose binnen, dan gaan ze vet verbranden. Daarbij ontstaan zure stoffen. Zonder behandeling kan het bloed daardoor gevaarlijk verzuren.</p>
 <p>Insuline moet worden ingespoten of met een pompje onder de huid gebracht. Slikken werkt niet: insuline is een eiwit en wordt in maag en darm verteerd.</p>
 <p>Type 1 is een auto-immuunziekte. Het begint vaak op jonge leeftijd en komt niet door leefstijl.</p>`,
-    voorkennis: [{ naar: '../nieren/index.html', tekst: 'Nieren', waarom: 'Daar zie je waarom er een maximum is aan wat de nier aan glucose kan terughalen.' },
-      { naar: '../afweer/index.html', tekst: 'Afweer', waarom: 'Daar staat hoe de afweer eigen cellen kan aanvallen.' }]
+    voorkennis: [{ naar: '../afweer/index.html', tekst: 'Afweer', waarom: 'Daar staat hoe de afweer eigen cellen kan aanvallen.' }]
   },
   'g-type2': {
     snap: `<p>Zet de twee typen naast elkaar.</p>
@@ -590,6 +589,6 @@ export const HULP = {
 
   vervolg: [
     { naar: '../nieren/index.html', tekst: 'Nieren', waarom: 'Daar zie je hoe ADH en aldosteron de hoeveelheid water en zout regelen.' },
-    { naar: '../zenuwstelsel/index.html', tekst: 'Zenuwstelsel en reflexen', waarom: 'Daar ga je verder met het andere systeem dat je organen aanstuurt.' }
+    { naar: '../vertering/index.html', tekst: 'Vertering, opname en lever', waarom: 'Daar zie je hoe de lever glucose opslaat en weer afgeeft.' }
   ]
 };

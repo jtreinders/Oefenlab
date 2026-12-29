@@ -3,7 +3,7 @@
 import { anim, Z, P, geen, vloer } from '../../../gedeeld/taalbeeld.js';
 
 export default {
-  wat: {
+  wat: { voorkennis: [{ naar: '../tekstverbanden/index.html', tekst: 'Tekstverbanden', waarom: 'Daar leer je hoe oorzaak, gevolg en doel bij elkaar horen.' }],
     snap: P('Zie een opdrachtwoord als een verkeersbord. Het zegt niet waar de vraag over gaat, maar <b>wat jij moet doen</b>. Rijd je de verkeerde kant op, dan krijg je geen punten, ook al weet je alles.', '<i>Noem</i>: maak een lijstje. <i>Verklaar</i>: vertel waarom. Zelfde onderwerp, ander antwoord.')
       + anim('nl-st-bord', 'Noem vraagt om een lijstje, verklaar vraagt om een reden.', [
         ['Een vraag over de zon. Wat moet je doen?', { ...Z(45, '…*g de_zon'), w: ['wegwijzer', 90, 184, { z: 1.4 }], z: ['zon', 230, 160, { z: 1.4 }] }],
@@ -20,5 +20,5 @@ export default {
       ])
   },
   ...geen({ 'vb-verklaar': 'Zelfde punt als bij de uitleg bovenaan, waar de hulp staat.', 'vb-vergelijk': 'Overeenkomsten én verschillen; dat staat er al met een voorbeeld.', 'vb-noem': 'Zelfde punt als bij de uitleg bovenaan, waar de hulp staat.', 'vb-hypothese': 'De volgorde van hypothese en conclusie staat bij Let op.', 'zo-doe-je-het': 'Vijf korte stappen die je bij elke toetsvraag kunt volgen.' }),
-  vervolg: [{ naar: 'woordvorming.html?tab=uitleg', tekst: 'Woordvorming', waarom: 'Daar leer je lange woorden in stukken te knippen.' }]
+  vervolg: [{ naar: 'woordvorming.html?tab=uitleg', tekst: 'Woordvorming', waarom: 'Daar raad je de betekenis van een woord uit de delen.' }]
 }

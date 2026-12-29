@@ -10,7 +10,8 @@ export default {
         ['Ik heb gekookt: twee delen.', { ...Z(45, "ik:ik h:heb*2 v:gekookt*3"), p: ['pop', 150, 182], t: ['taart', 215, 182, { z: 1.2 }] }],
         ["In het Frans ook: j'ai cuisiné.", { ...Z(45, "ik:j' +h:ai*2 v:cuisiné*3"), p: ['pop', 150, 182], t: ['taart', 215, 182, { z: 1.2 }] }],
         ['Een ander: tu as cuisiné. Alleen avoir verandert.', { ...Z(45, "ik:tu h:as*2 v:cuisiné*3"), p: ['pop', 150, 182, { k: 4 }], t: ['taart', 215, 182, { z: 1.2 }] }]
-      ])
+      ]),
+    voorkennis: [{ naar: 'avoir.html?tab=uitleg', tekst: 'avoir: j’ai, tu as, il a …', waarom: 'Je hebt ai, as en a nodig. Die oefen je daar.' }]
   },
   ...geen({ 'vb-j-ai': 'Zelfde punt als bij de uitleg bovenaan; de spelling staat bij Zo doe je het.', 'vb-avons': 'Een vaste regel voor werkwoorden op -ir; dat staat er al.', 'vb-a': 'Een onregelmatige vorm om te leren; dat staat er al.' }),
   'zo-doe-je-het': {

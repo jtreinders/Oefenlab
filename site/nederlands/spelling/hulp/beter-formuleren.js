@@ -3,7 +3,7 @@
 import { anim, Z, P, geen } from '../../../gedeeld/taalbeeld.js';
 
 export default {
-  wat: {
+  wat: { voorkennis: [{ naar: 'zinsopbouw.html?tab=uitleg', tekst: 'Zinsopbouw en zinslengte', waarom: 'Daar leer je een zin goed opbouwen.' }],
     snap: P('Lees dit hardop: <i>De kat sliep. De kat werd wakker. De kat had honger.</i> Na drie keer <i>de kat</i> ben je het zat. Je weet nu wel over wie het gaat.', 'Noem de kat één keer. Gebruik daarna een invaller, zoals <b>hij</b> of <b>het dier</b>: <i>De kat sliep. Hij werd wakker en had honger.</i>')
       + anim('nl-bf-kat', 'Drie keer de kat wordt één keer de kat en daarna hij.', [
         ['Drie keer de kat.', { ...Z(30, 'a:de_kat*2 sliep'), ...Z(68, 'b:de_kat*2 werd_wakker'), ...Z(106, 'c:de_kat*2 had_honger'), k: ['kat', 180, 188, { z: 1.2 }] }],
@@ -20,5 +20,5 @@ export default {
       ])
   },
   ...geen({ 'vb-neem': 'Een vast begin voor een voorbeeld; dat staat er al.', 'vb-zoals': 'Een vast woord voor een voorbeeld; dat staat er al.', 'zo-doe-je-het': 'Elke stap hoort bij een regel uit de tabel, met een voorbeeld erbij.' }),
-  vervolg: [{ naar: 'verwijswoorden.html?tab=uitleg', tekst: 'Verwijswoorden', waarom: 'Daar oefen je met invallers zoals die, dat en deze.' }, { naar: 'zinsopbouw.html?tab=uitleg', tekst: 'Zinsopbouw', waarom: 'Daar maak je lange zinnen korter.' }]
+  vervolg: [{ naar: 'stijlfouten.html?tab=uitleg', tekst: 'Stijlfouten', waarom: 'Daar haal je veelgemaakte fouten uit een zin.' }]
 }

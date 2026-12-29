@@ -10,7 +10,8 @@ export default {
         ['Eén stoel: a chair.', { ...Z(45, 'a chair'), a: ['stoel', 100, 180, { z: 1.4 }] }],
         ['Er komt een stoel bij. Het woord krijgt een s.', { ...Z(45, 'a:two chair +s*2'), a: ['stoel', 100, 180, { z: 1.4 }], b: ['stoel', 175, 180, { z: 1.4 }] }],
         ['Drie stoelen: nog steeds één s.', { ...Z(45, 'a:three chair +s*2'), a: ['stoel', 100, 180, { z: 1.4 }], b: ['stoel', 175, 180, { z: 1.4 }], c: ['stoel', 250, 180, { z: 1.4 }] }]
-      ])
+      ]),
+    voorkennis: [{ naar: 'a-an.html?tab=uitleg', tekst: 'a of an', waarom: 'Daar leer je wat je bij één ding zegt.' }]
   },
   'vb-boxes': {
     snap: P(`Zeg eens <i>dishs</i>. Dat gaat niet: twee sis-klanken achter elkaar. Er moet lucht tussen.`, `De ${e('e')} geeft die lucht: ${e('dishes')}. Je hoort dan ook een extra lettergreep: di-shes. Hoor je die extra lettergreep, dan schrijf je ${e('-es')}.`)
@@ -38,5 +39,7 @@ export default {
       ])
   },
   ...geen({ 'vb-books': 'De gewone regel, met het beeld bij de uitleg bovenaan.', 'zo-doe-je-het': 'De stappen verwijzen naar de voorbeelden, waar de hulp staat.' }),
-  vervolg: [{ naar: 'much-many.html?tab=uitleg', tekst: 'much en many', waarom: 'Daar zie je welke woorden geen meervoud hebben.' }]
+  vervolg: [
+    { naar: 'much-many.html?tab=uitleg', tekst: 'much en many', waarom: 'Daar zie je welke woorden geen meervoud hebben.' }
+  ]
 }

@@ -11,7 +11,8 @@ export default {
         ['Hij gaat over de rand: wohin? Ins Wasser. Akkusativ.', { w: ['kader', 235, 135, { b: 200, h: 90, k: 3 }], v: ['vis', 180, 150, { flip: 1 }], g: ['pijl', 40, 110, { dx: 120, dy: 0 }], ...Z(35, 'wohin?*t l:ins*2 Wasser') }],
         ['Nu zwemt hij rond. Hij beweegt, maar blijft binnen.', { w: ['kader', 235, 135, { b: 200, h: 90, k: 3 }], v: ['vis', 295, 165, { flip: 1 }], ...Z(35, 'wo?*t l:im*4 Wasser') }],
         ['Wo? Im Wasser. Dativ.', { w: ['kader', 235, 135, { b: 200, h: 90, k: 3 }], v: ['vis', 200, 140, {}], ...Z(35, 'wo?*t l:im*4 Wasser') }]
-      ])
+      ]),
+    voorkennis: [{ naar: 'voorzetsels-vaste-naamval.html?tab=uitleg', tekst: 'Voorzetsels met een vaste naamval', waarom: 'Daar leer je eerst de voorzetsels met één naamval.' }]
   },
   'vb-auf': {
     snap: P(`Maak een foto in je hoofd. Kun je de plek op één foto laten zien? ${e('Die Katze liegt auf dem Bett.')} Ja: ze ligt er. Dat is ${e('wo')}, dus Dativ.`, `Heb je een filmpje nodig om te laten zien waar iets terechtkomt? Dan is het ${e('wohin')}.`)
@@ -39,5 +40,7 @@ export default {
         ['De hand is weg. Die Flasche steht auf dem Tisch. Dativ.', { t: ['tafel', 240, 180, { z: 1.7 }], f: ['fles', 230, 138, { z: .8 }], ...Z(30, 'die_Flasche steht*4 auf dem*4 Tisch') }]
       ])
   },
-  vervolg: [{ naar: 'voorzetsels-vaste-naamval.html?tab=uitleg', tekst: 'Voorzetsels met een vaste naamval', waarom: 'Bij die voorzetsels hoef je niet te kiezen.' }]
+  vervolg: [
+    { naar: 'welk-voorzetsel.html?tab=uitleg', tekst: 'Naar: nach, zu, in, an of auf?', waarom: 'Daar kies je zelf het goede woord voor naar.' }
+  ]
 }

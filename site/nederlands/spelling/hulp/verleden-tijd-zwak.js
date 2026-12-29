@@ -3,7 +3,7 @@
 import { anim, Z, P, geen } from '../../../gedeeld/taalbeeld.js';
 
 export default {
-  'vb-leefde': {
+  'vb-leefde': { voorkennis: [{ naar: 'sterk-zwak.html?tab=uitleg', tekst: 'Sterk of zwak?', waarom: 'Daar leer je het verschil tussen sterk en zwak.' }],
     snap: P('Kijk niet naar <i>ik verf</i>, maar naar <i>verven</i>. Haal <i>-en</i> eraf. Je houdt <i>ver<b>v</b></i> over. Zit de v in ’t ex-fokschaap? Nee. Dus <b>-de</b>.', 'Daarna schrijf je het netjes. Een woord eindigt nooit op een v, dus je gebruikt de ik-vorm: <i>ver<b>f</b> + de = verfde</i>.')
       + anim('nl-vz-verven', 'Van verven gaat en eraf. De v zit niet in het fokschaap, dus verfde.', [
         ['Verven. Haal -en eraf.', { ...Z(45, 'ver*3 +v*2 en*5'), h: ['huis', 180, 182, { z: 1.6, k: 0 }], s: ['schaar', 300, 105] }],
@@ -28,5 +28,5 @@ export default {
         ['Tekenen → de n zit er niet in: tekende.', { ...Z(40, 'klap:teken*3 +uit:de*4'), ...Z(110, 't*5 x*5 f*5 k*5 s*5 ch*5 p*5'), m: ['mand', 180, 190, { z: 1.8 }], q: ['potlood', 300, 60] }]
       ])
   },
-  vervolg: [{ naar: 'voltooid-deelwoord.html?tab=uitleg', tekst: 'Voltooid deelwoord', waarom: 'Daar helpt het fokschaap je kiezen tussen t en d.' }]
+  vervolg: [{ naar: 'voltooid-deelwoord.html?tab=uitleg', tekst: 'Voltooid deelwoord', waarom: 'Daar maak je de vorm na heb of ben.' }]
 }

@@ -3,7 +3,7 @@
 import { anim, Z, P, geen } from '../../../gedeeld/taalbeeld.js';
 
 export default {
-  'vb-frisse': {
+  'vb-frisse': { voorkennis: [{ naar: '../grammaticalab/bijvoeglijk-naamwoord.html?tab=uitleg', tekst: 'Bijvoeglijk naamwoord', waarom: 'Daar leer je hoe je een bijvoeglijk naamwoord herkent.' }],
     snap: P('Zie de medeklinker als een muurtje. Bij <i>wit</i> staat er een t achter de i. Die houdt de klank <b>kort</b>. Zet je er een e achter, dan loopt de t mee naar de volgende lettergreep: <i>wi-te</i>. Dat klinkt als <i>wiete</i>.', 'Bouw dus een extra muurtje: <b>wit-te</b>. Nu blijft de i kort.')
       + anim('nl-bn-muur', 'Een extra t houdt de i van witte kort.', [
         ['Wit: de t houdt de i kort.', { ...Z(45, 'wi*3 +t*2'), a: ['huis', 180, 182, { z: 1.5, k: 0 }] }],
@@ -28,5 +28,5 @@ export default {
         ['Meer dan één: ook een -e.', { ...Z(45, 'l:de*3 klein*2 +e*4 h:huizen'), a: ['huis', 130, 182], b: ['huis', 180, 182], c: ['huis', 230, 182] }]
       ])
   },
-  vervolg: [{ naar: 'meervouden.html?tab=uitleg', tekst: 'Meervouden', waarom: 'Daar gebruik je dezelfde regels voor dubbele en enkele letters.' }]
+  vervolg: [{ naar: 'trappen-van-vergelijking.html?tab=uitleg', tekst: 'Trappen van vergelijking', waarom: 'Daar maak je de vormen groot, groter en grootst.' }]
 }

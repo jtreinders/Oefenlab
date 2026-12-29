@@ -15,7 +15,7 @@ export const HULP = {
       <div data-uh-anim="versp-spaankleur"></div>
       <p>Een blauwe spaan is niet per se slecht nieuws. De warmte vliegt dan met de spaan weg en blijft niet in de beitel of het werkstuk. Pak een spaan nooit met je hand: hij is heet en vlijmscherp.</p>`
   },
-  'draai-rekenen': {
+  'draai-rekenen': { voorkennis: [{ naar: '../../rekenen/cirkel.html', tekst: 'Cirkel', waarom: 'Daar oefen je de omtrek van een cirkel.' }],
     snap: `<p>De snijsnelheid is het aantal <strong>meters metaal</strong> dat in een minuut langs de beitel komt. Eén rondje is één omtrek.</p>
       <div data-uh-anim="versp-rollen"></div>
       <p>Bij 500 omw/min zijn dat 500 van zulke rondjes per minuut.</p>
@@ -38,7 +38,7 @@ export const HULP = {
   },
   'slijp-vlak-rond': { geen: 'Het beeld laat het verschil zien.' },
   'slijp-warmte': { geen: 'De stap noemt drie verbanden. Daar gaan ook oefenvragen over.' },
-  'cnc-coordinaten': {
+  'cnc-coordinaten': { voorkennis: [{ naar: '../../rekenen/grafieken.html', tekst: 'Assenstelsel en grafieken', waarom: 'Daar oefen je met punten in een assenstelsel.' }],
     snap: `<p>Dezelfde regel kan twee dingen betekenen. Is X25 een <strong>plek</strong> of een <strong>afstand</strong>?</p>
       <div data-uh-anim="versp-straat"></div>
       <p>G90 of G91 blijft gelden tot je de andere code geeft. Kijk dus altijd eerst welke het laatst in het programma stond.</p>`
