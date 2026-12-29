@@ -33,6 +33,11 @@ const walk = (naam, pagina, hulp, bron = pagina) => ({ naam, vak: 'natuurkunde',
   stappen: () => alle(stuk(lees(`site/natuurkunde/${bron}`).replace(/const WALK ?= ?\[/, 'const WALK=['), 'const WALK=[', '\n];'), /\{id: ?'([^']+)', ?(?:vwo: true, )?t: ?'/g),
   hulp: async () => (await laad(`site/natuurkunde/${hulp}`)).HULP });
 
+/* Labs van Koken: stappen uit WALK in uitleg.js, hulp uit uitleghulp.js in dezelfde map. */
+const koken = (naam, map) => ({ naam, vak: 'koken', pagina: `koken/${map}/index.html`,
+  stappen: () => alle(lees(`site/koken/${map}/uitleg.js`), /\{id: '([^']+)', t: '/g),
+  hulp: async () => (await laad(`site/koken/${map}/uitleghulp.js`)).HULP });
+
 /* Labs over de atoomkern: stappen uit STAPPEN in inhoud.js, hulp uit uitleghulp.js in dezelfde map. */
 const atoomkern = (naam, map) => ({ naam, vak: 'natuurkunde', pagina: `natuurkunde/${map}/index.html`,
   stappen: () => alle(stuk(lees(`site/natuurkunde/${map}/inhoud.js`), 'export const STAPPEN', '\n];'), /\{ id: '([^']+)', t: '/g),
@@ -468,6 +473,7 @@ const LABS = [
   walk('Sterrenlicht', 'sterrenlicht/index.html', 'sterrenlicht/uitleghulp.js', 'sterrenlicht/uitleg.js'),
   walk('Medische beeldvorming', 'medische-beeldvorming/index.html', 'medische-beeldvorming/uitleghulp.js', 'medische-beeldvorming/uitleg.js'),
   walk('Sensoren en automaten', 'sensoren-en-automaten/index.html', 'sensoren-en-automaten/uitleghulp.js', 'sensoren-en-automaten/uitleg.js'),
+  koken('Het ei', 'ei'),
   walk('Luchtdruk', 'luchtdruk/index.html', 'luchtdruk/uitleghulp.js', 'luchtdruk/uitleg.js'),
   walk('Energiebronnen en opslag', 'energiebronnen/index.html', 'energiebronnen/uitleghulp.js', 'energiebronnen/uitleg.js'),
   walk('Licht en schaduw', 'licht-en-schaduw/index.html', 'licht-en-schaduw/uitleghulp.js', 'licht-en-schaduw/uitleg.js'),
@@ -555,7 +561,7 @@ const verband = (lab, stappen, H) => {
   if (lab.leerlijn) { const l = lab.leerlijn(); return { voor: l.voor.map(zonderIndex), na: l.na.map(zonderIndex) }; }
   return { voor: stappen.flatMap(id => H[id]?.voorkennis || []).filter(v => v.naar).map(pad), na: (H.vervolg || []).filter(v => v.naar).map(pad) };
 };
-const OP_ORDE = new Set(['natuurkunde', 'wiskunde', 'scheikunde', 'biologie', 'techniek', 'aardrijkskunde', 'nederlands', 'hoger onderwijs', 'lichamelijke opvoeding', 'maatschappijleer', 'geschiedenis', 'rekenen', 'engels', 'frans', 'duits']);
+const OP_ORDE = new Set(['natuurkunde', 'wiskunde', 'scheikunde', 'biologie', 'techniek', 'aardrijkskunde', 'nederlands', 'hoger onderwijs', 'lichamelijke opvoeding', 'maatschappijleer', 'geschiedenis', 'rekenen', 'engels', 'frans', 'duits', 'koken']);
 const BEGINLAB = { 'Voornaamwoorden: I, me, my …': 'het begin van Engels', 'a of an': 'het eerste lidwoord bij Engels',
   'être: je suis, tu es, il est …': 'het eerste werkwoord bij Frans', 'Lidwoorden: le, la, les, un, une, des': 'het begin van Frans',
   'sein en haben': 'de eerste werkwoorden bij Duits', 'Lidwoorden: der, die, das, ein, eine': 'het begin van Duits', 'Hoofdletters, umlaut en ß': 'zo schrijf je Duits; daar is niets voor nodig', 'Getallen en data': 'woorden om te leren; daar is niets voor nodig',

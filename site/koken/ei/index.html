@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<html lang="nl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Het ei – waarom wordt een ei hard? | Oefenlab</title>
+<link rel="canonical" href="https://jtreinders.nl/koken/ei/index.html">
+<meta name="description" content="Verwarm een ei en zie eiwitten uitrollen en een netwerk vormen. Kies de kooktijd, klop eiwit tot schuim en ontdek waar de groene rand vandaan komt.">
+<link rel="stylesheet" href="../../gedeeld/oefenlab.css">
+<link rel="stylesheet" href="../../gedeeld/lab.css">
+<link rel="stylesheet" href="../../gedeeld/stappenlab.css">
+<link rel="icon" href="data:,">
+<script src="../../gedeeld/vraag-in-beeld.js"></script>
+<script src="../../gedeeld/onderwijsvisie.js" defer></script>
+</head>
+<body data-vak="koken">
+<div class="wrap">
+  <header class="top">
+    <div style="min-width:0"><h1 class="logo">Het ei <small>waarom wordt het hard?</small></h1><oefenlab-visie></oefenlab-visie></div>
+    <span class="score" id="score" aria-live="polite"></span>
+    <div class="nivwrap" hidden><span>niveau</span><div class="seg" id="niv" role="group" aria-label="Niveau"></div></div>
+    <nav class="tabs" role="tablist" aria-label="Werkvorm">
+      <button type="button" role="tab" data-tab="vrij" aria-selected="true">Vrij proberen</button>
+      <button type="button" role="tab" data-tab="uitleg" aria-selected="false">Uitleg</button>
+      <button type="button" role="tab" data-tab="oefen" aria-selected="false">Oefenen</button>
+    </nav>
+  </header>
+
+  <div class="layout">
+    <main class="left" id="left"></main>
+    <aside class="viewer-card" aria-label="Beeld">
+      <div class="stage" id="stage"><svg id="beeld" viewBox="0 0 480 330" role="img" aria-label="Een ei en eiwitketens"></svg></div>
+      <div class="vbar"><button type="button" class="chipbtn" id="pauze" aria-pressed="false">Pauzeren</button></div>
+      <div class="legend plegend" id="legenda"></div>
+      <div class="caption" id="caption" aria-live="polite"></div>
+    </aside>
+  </div>
+
+  <details class="card docent uitklap" style="margin-top:16px">
+    <summary>Voor de docent: model en bronnen</summary>
+    <p><b>Stollen.</b> De grenzen 60–65 °C (wit) en 62–70 °C (dooier) gelden voor een ei dat lang op temperatuur is. Bronnen: <a href="https://opentextbc.ca/modernpastryandplateddesserts/chapter/coagulation/">BCcampus, Coagulation</a> en <a href="https://news.ncsu.edu/2019/01/why-do-egg-whites-turn-white-when-you-cook-them">NC State University</a>. Ovotransferrine (12% van het eiwit in het wit) rolt uit rond 61 °C, ovalbumine (54%) rond 84 °C (<a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC4452139/table/Tab1">overzichtstabel, PMC4452139</a>).</p>
+    <p><b>Kooktijd.</b> Het ei is een bol van 44 mm met een dooier van 30 mm. De buitenkant is meteen 100 °C. De warmtevereffeningscoëfficiënt is 0,14 mm²/s. Een echt ei is langwerpig, dus de tijden zijn een schatting. Een schil die eenmaal gestold is, blijft gestold.</p>
+    <p><b>Grijsgroene rand.</b> Dat lang en heet garen de rand geeft, staat vast (<a href="https://food.unl.edu/how-avoid-green-ring-hard-boiled-egg-yolks/">University of Nebraska</a>). Hoe snel hij in dit lab kleurt, is een aanname: vanaf 1 minuut boven 88 °C aan de rand van de dooier.</p>
+    <p><b>Schuim.</b> Volume en tijden zijn schattingen voor een handmixer. De volgorde klopt: losse bellen, zachte pieken, stijve pieken, korrelig.</p>
+    <p><b>Ketens.</b> Het patroon van oranje en blauwe stukjes is schematisch. Echte ketens zijn veel langer. In het vergrote beeld rollen drie van de zeven ketens vroeg uit. Dat is geen echte verhouding. Beweging en grootte zijn uitvergroot.</p>
+    <p><b>Veiligheid.</b> Het Voedingscentrum raadt rauw ei af voor zwangeren, jonge kinderen, ouderen en mensen met een lage weerstand (<a href="https://www.voedingscentrum.nl/Assets/Uploads/voedingscentrum/Documents/Consumenten/Mijn%20boodshappen/Veilig%20eten/5x_eieren.pdf">5x eieren</a>).</p>
+  </details>
+</div>
+
+
+<!-- over-dit-onderdeel: gemaakt door tools/over_onderdeel.py -->
+<details class="over-onderdeel" style="max-width:68ch;margin:32px auto 16px;padding:0 16px;font-size:15px;line-height:1.5;color:#4a5568">
+<summary style="cursor:pointer;padding:12px 0">Over dit onderdeel</summary>
+<p>Koken en scheikunde: eiwit, proteïne, dooier, stollen, denatureren, denaturatie, netwerk, kooktijd, zachtgekookt en hardgekookt ei, groene rand, ijzersulfide, eiwit kloppen, schuim, meringue, ovalbumine, ceviche.</p>
+<p>Koken · Scheikunde in de keuken</p>
+</details>
+<!-- /over-dit-onderdeel -->
+<script type="module">
+import * as K from './kern.js';
+import {startLab} from '../../gedeeld/stappenlab.js';
+import {teken} from './beeld.js';
+import {WALK} from './uitleg.js';
+import {HULP} from './uitleghulp.js';
+const schuif = (k, label, min, max, step, toon) => ({soort: 'schuif', k, label, min, max, step, toon}), knoppen = (k, label, opties) => ({soort: 'knoppen', k, label, opties}), hoofd = t => t[0].toUpperCase() + t.slice(1), kom = x => String(x).replace('.', ',');
+startLab({
+  app: 'koken-ei', kern: K, walk: WALK, hulp: HULP, teken,
+  vrij: {
+    begin: {scene: 'temp', T: 20, t: 6, T0: 4, koel: 'koud', m: 2, bij: 'niets'},
+    scenes: [
+      {id: 'temp', n: 'Wit en dooier verwarmen', t: 'Maak het ei langzaam warmer. Wat stolt het eerst?'},
+      {id: 'koken', n: 'Een ei koken', t: 'Kies de kooktijd. Hoe ziet het ei er van binnen uit?'},
+      {id: 'laten', n: 'Na het koken: afkoelen of niet?', t: 'Leg het ei in koud water of laat het in de hete pan. Let op de rand om de dooier.'},
+      {id: 'schuim', n: 'Eiwit kloppen', t: 'Klop steeds langer. Doe er ook eens dooier of citroensap bij.'}
+    ],
+    bediening: (V, nv, s) => ({
+      temp: [schuif('T', 'Temperatuur van het ei', 20, 100, 1, x => `${x} °C`)],
+      koken: [schuif('t', 'Kooktijd', 1, 15, 1, x => x === 1 ? '1 minuut' : `${x} minuten`), knoppen('T0', 'Het ei komt uit', [[4, 'de koelkast (4 °C)'], [20, 'de kast (20 °C)']])],
+      laten: [schuif('t', 'Kooktijd', 1, 15, 1, x => x === 1 ? '1 minuut' : `${x} minuten`), knoppen('koel', 'Daarna 6 minuten', [['koud', 'in koud water'], ['pan', 'in de hete pan']])],
+      schuim: [schuif('m', 'Kloppen', 0, 12, .5, x => `${kom(x)} minuten`), knoppen('bij', 'Erbij', [['niets', 'niets'], ['dooier', 'wat dooier'], ['zuur', 'citroensap']])]
+    })[s.id],
+    toestand: (V, nv, s) => {
+      if (s.id === 'temp') { const w = K.toestandWit(V.T), d = K.toestandGeel(V.T); return {beeld: {scene: 'temp', T: V.T}, rijen: [['het wit', w], ['de dooier', d]], titel: `${V.T} °C: wit ${w}, dooier ${d}`, tekst: V.T < 60 ? 'De ketens trillen, maar blijven opgevouwen.' : V.T < 82 ? 'Een deel van de ketens is uitgerold en haakt aan elkaar.' : 'Bijna alle ketens doen mee. Het netwerk is dicht en het wit wordt rubberachtig.', uit: 'Dit is het ei als het lang op deze temperatuur blijft. Wit stolt tussen 60 en 65 °C. De dooier is stevig vanaf ongeveer 70 °C.'}; }
+      if (s.id === 'schuim') { const q = K.schuim(V.m, V.bij); return {beeld: {scene: 'schuim', m: V.m, bij: V.bij}, rijen: [['volume', V.m ? `ongeveer ${kom(q.volume.toFixed(1))} keer zo groot` : 'nog geen lucht erin'], ['toestand', V.m ? q.pieken : 'vloeibaar']], titel: V.m ? hoofd(q.pieken) : 'Nog niet geklopt', tekst: V.bij === 'dooier' ? 'Vet en andere stoffen uit de dooier verstoren het vliesje om de bellen.' : q.lek ? 'Het netwerk trekt te strak. Het perst vocht naar buiten.' : 'Uitgerolde eiwitten gaan om de luchtbellen zitten.', uit: 'Citroensap remt sterke bindingen tussen de eiwitten. Je hebt dan meer tijd voordat het schuim korrelig wordt.'}; }
+      const na = s.id === 'laten' ? 6 : 0, T0 = na ? 4 : V.T0, q = K.schillen(V.t, T0, V.koel, na), m = Math.round(q.max[0]), r = K.rand(q.heet);
+      return {beeld: {scene: 'koken', t: V.t, T0, na, koel: V.koel}, rijen: [['heetste temperatuur in het midden', `${m} °C`], ['de dooier', m < 50 ? 'vloeibaar' : m < 62 ? 'warm, nog vloeibaar in het midden' : m < 70 ? 'dik en smeuïg' : 'helemaal stevig'], ...(na ? [['grijsgroene rand', r < .05 ? 'nee' : r < .5 ? 'een beetje' : 'ja, duidelijk']] : [])],
+        titel: na ? (r < .05 ? 'Geen rand om de dooier' : 'Er komt een rand om de dooier') : m < 50 ? 'Een zachtgekookt ei' : m < 70 ? 'Een halfzacht ei' : 'Een hardgekookt ei',
+        tekst: na ? (V.koel === 'pan' ? 'In de hete pan gaat het garen gewoon door.' : 'In koud water stopt het garen. Het midden wordt nog even warmer.') : 'De warmte gaat van buiten naar binnen. Het midden is het laatst gaar.', uit: na ? 'De rand is ijzersulfide. Hij ontstaat als de buitenkant van de dooier lang heel heet is. Je kunt het ei gewoon eten.' : 'Dit is een middelgroot ei. Een groter ei heeft meer tijd nodig.'};
+    }
+  },
+  start: () => ({beeld: {scene: 'ei'}, titel: 'Een ei van binnen', tekst: 'Vooral water, met eiwit en vet.'})
+});
+</script>
+<script src="../../terug.js" defer></script>
+</body>
+</html>
