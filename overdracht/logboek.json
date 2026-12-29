@@ -16801,4 +16801,27 @@
       "img/homepage/varen.svg"
     ]
   }
+,
+  {
+    "id": "vaarbewijs-eerste-proef",
+    "publicatiedatum": null,
+    "titel": "Vaarbewijs: eerste oefenversie",
+    "omschrijving": "Onderzoek lichtsectoren, vaarregels, diepte, bruggen en koers. Oefen de basis met uitleg en vragen.",
+    "vak": "overig",
+    "lab": "overig/vaarbewijs/",
+    "onderdeel": null,
+    "url": null,
+    "type": "nieuw",
+    "prs": [
+      2753
+    ],
+    "status": "concept",
+    "publicatiebewijs": null,
+    "bewijsbestanden": [
+      "overig/vaarbewijs/index.html",
+      "overig/vaarbewijs/model.mjs",
+      "onderdelen.js",
+      "homepage-niveaus.js"
+    ]
+  }
 ]
