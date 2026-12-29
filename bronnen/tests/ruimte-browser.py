@@ -50,7 +50,7 @@ with sync_playwright() as pw:
   # Besluit JT 10-12-2026: een gekleurd label per niveau; bouw alleen als die beperkt is (apart label).
   # Besluit JT 17-12-2026: onderdelen met een tussenpagina staan niet los op de startpagina.
   catalogus=page.evaluate('window.ONDERDELEN.filter(o=>!window.VAKKEN.find(v=>v.id===o.vak)?.onderwerpen.find(t=>t.id===o.onderwerp)?.tussenpagina)')
-  school={'vmbo':['Vmbo'],'havo':['Havo'],'vwo':['Vwo'],'havo/vwo':['Havo','Vwo'],'vmbo/vwo':['Vmbo','Vwo'],'beide':['Alle niveaus'],'hoger':['Hoger onderwijs']}
+  school={'vmbo':['Vmbo'],'havo':['Havo'],'vwo':['Vwo'],'havo/vwo':['Havo','Vwo'],'vmbo/havo':['Vmbo','Havo'],'vmbo/vwo':['Vmbo','Vwo'],'beide':['Alle niveaus'],'hoger':['Hoger onderwijs']}
   bouw={'onderbouw':['Onderbouw'],'bovenbouw':['Bovenbouw']}
   school['mbo']=['Mbo']
   school['volwassen']=['Volwassenonderwijs']

@@ -25,7 +25,7 @@ if(app){
     const read=()=>{
       if(app==='druk'){const original=window.Druk.getState(),state={c:original.c,mode:original.mode,fraction:original.fraction,context:$('#context').value};return {key:JSON.stringify([state.c,state.mode,state.context]),build:()=>pressureModel(state)};}
       if(app==='kracht')return forceModel(window.KT,true);
-      if(app==='hefbomen'){const state=window.Hefbomen.getState();if(state.topic!==3){const c={...state.c};delete c.pull;return {key:JSON.stringify([state.topic,state.mode,state.step,state.solved,c,state.task?.hide]),build:()=>state.topic===5?pulleyModel(()=>window.Hefbomen.getState()):leverModel(()=>window.Hefbomen.getState(),window.Hefbomen.model.arm)};}}
+      if(app==='hefbomen'){const state=window.Hefbomen.getState();if(state.topic!==3&&state.topic!==7){const c={...state.c};delete c.pull;return {key:JSON.stringify([state.topic,state.mode,state.step,state.solved,c,state.task?.hide]),build:()=>state.topic===5?pulleyModel(()=>window.Hefbomen.getState()):leverModel(()=>window.Hefbomen.getState(),window.Hefbomen.model.arm)};}}
       if(app==='verkeer'){const s=window.Verkeerslab.getScene();return {key:s.vehicle,build:()=>trafficModel(()=>window.Verkeerslab.getScene()),note:(s.v*3.6).toLocaleString('nl-NL',{maximumFractionDigits:1})+' km/u · '+s.x.toLocaleString('nl-NL',{maximumFractionDigits:1})+' m'};}
       if(app==='massa'){
         const data=window.OefenlabRuimteData?.();if(!data?.length)return null;return {key:JSON.stringify(data)+(data.animation?.start||''),build:()=>data.animation?reactionModel(data.animation,()=>window.OefenlabAnimatie.now()):moleculeModel(data)};

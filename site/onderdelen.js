@@ -195,7 +195,7 @@ window.VAKKEN = [
                     (alle kaarten zijn even groot, besluit JT 10-12-2026)
    zoektekst        (mag weg) langere omschrijving: niet op de kaart, wel voor
                     zoeken en voor het blok "Over dit onderdeel" in de app
-   schooltype       vmbo, havo, vwo, havo/vwo, vmbo/vwo, beide (toont "Alle niveaus"),
+   schooltype       vmbo, havo, vwo, havo/vwo, vmbo/havo, vmbo/vwo, beide (toont "Alle niveaus"),
                     mbo, hoger (alleen hoger onderwijs), volwassen (volwassenonderwijs) of geen
    mbo: true             (mag weg) is ook geschikt voor mbo
    hogeronderwijs: true  (mag weg) heeft ook een niveau voor hbo/wo
@@ -2395,9 +2395,9 @@ window.ONDERDELEN = [
   {
     vak: "natuurkunde", onderwerp: "krachten",
     titel: "Krachten samenstellen",
-    schooltype: "vmbo/vwo", bouw: "bovenbouw",
+    schooltype: "beide", bouw: "bovenbouw",
     soort: "Lab",
-    tekst: "Vervang krachten door één resulterende kracht of ontbind een kracht.", zoektekst: "Vervang meerdere krachten door één resulterende kracht, of ontbind een kracht. Met kop-staart, parallellogram en examenopgaven.",
+    tekst: "Vervang krachten door één resulterende kracht of ontbind een kracht.", zoektekst: "Vervang meerdere krachten door één resulterende kracht, of ontbind een kracht. Met kop-staart, parallellogram en examenopgaven. Voor havo ook gewicht, normaalkracht en krachten op een helling.",
     plaatje: "img/krachten-samenstellen.jpg",
     bestand: "natuurkunde/krachten/krachten-samenstellen.html"
   },
@@ -2413,9 +2413,9 @@ window.ONDERDELEN = [
   {
     vak: "natuurkunde", onderwerp: "krachten",
     titel: "Hefbomen en katrollen",
-    schooltype: "vmbo", bouw: "bovenbouw",
+    schooltype: "vmbo/havo", bouw: "bovenbouw",
     soort: "Lab",
-    tekst: "Verplaats een grote last met een kleine kracht. Oefen met momenten, hefbomen en katrollen.", zoektekst: "Onderzoek hoe je met een kleine kracht een grote last verplaatst. Oefen met momenten, zwaartepunten, hefbomen en katrollen.",
+    tekst: "Verplaats een grote last met een kleine kracht. Oefen met momenten, hefbomen en katrollen.", zoektekst: "Onderzoek hoe je met een kleine kracht een grote last verplaatst. Oefen met momenten, zwaartepunten, hefbomen en katrollen. Voor havo ook met hefbomen in je lichaam: arm, voet, nek en kaak.",
     plaatje: "img/hefbomen-katrollen.jpg",
     bestand: "natuurkunde/hefbomen-katrollen.html"
   },
@@ -3189,9 +3189,9 @@ window.ONDERDELEN = [
   {
     vak: "techniek", onderwerp: "bouwtechniek",
     titel: "Hefbomen en katrollen",
-    schooltype: "vmbo", bouw: "bovenbouw",
+    schooltype: "vmbo/havo", bouw: "bovenbouw",
     soort: "Lab",
-    tekst: "Verplaats een grote last met een kleine kracht. Oefen met momenten, hefbomen en katrollen.", zoektekst: "Onderzoek hoe je met een kleine kracht een grote last verplaatst. Oefen met momenten, zwaartepunten, hefbomen en katrollen.",
+    tekst: "Verplaats een grote last met een kleine kracht. Oefen met momenten, hefbomen en katrollen.", zoektekst: "Onderzoek hoe je met een kleine kracht een grote last verplaatst. Oefen met momenten, zwaartepunten, hefbomen en katrollen. Voor havo ook met hefbomen in je lichaam: arm, voet, nek en kaak.",
     plaatje: "img/hefbomen-katrollen.jpg",
     bestand: "natuurkunde/hefbomen-katrollen.html"
   },

@@ -20,7 +20,7 @@ sys.path.insert(0, str(ROOT / 'tools'))
 from over_onderdeel import voeg_toe as over_onderdeel  # noqa: E402
 
 REL = 'natuurkunde/leerlijnen/index.html'
-VMBO = {'vmbo', 'vmbo/vwo', 'beide'}
+VMBO = {'vmbo', 'vmbo/havo', 'vmbo/vwo', 'beide'}
 EXAMEN = {'C': 'Centraal examen', 'S': 'Schoolexamen', '-': 'Extra'}
 
 

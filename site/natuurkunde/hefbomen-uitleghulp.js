@@ -57,7 +57,7 @@ export const DELEN = zet('hk-touwen', maak({ naam: 'Een last van 120 newton hang
   { tekst: 'Met drie touwen draagt elk touw 40 N. Bij een takel houd jij maar één van die delen vast.', items: hangt(3) }
 ] }));
 
-export const STAPPEN = ['arm', 'moment', 'evenwicht', 'werktuigen', 'balk', 'katrollen', 'praktijk'];
+export const STAPPEN = ['arm', 'moment', 'evenwicht', 'werktuigen', 'balk', 'katrollen', 'praktijk', 'lichaam'];
 export const HULP = {
   arm: { voorkennis: [{ naar: 'krachten/krachten-tekenen.html', tekst: 'Krachten tekenen', waarom: 'Daar leer je waar een krachtpijl begint en welke kant hij op wijst.' }], snap: `<p>De arm is de <b>kortste</b> afstand van D tot de werklijn. Maar hoe vind je die? Denk dat jij op D staat en dat de werklijn een straat is.</p><div data-uh-anim="hk-straat"></div>` },
   moment: { snap: `<p>Kracht en arm tellen <b>allebei</b>. Dat merk je aan een deur. Probeer het straks zelf eens.</p><div data-uh-anim="hk-deur"></div><p>Daarom zit een deurklink zo ver mogelijk van het scharnier.</p>` },
@@ -70,6 +70,8 @@ export const HULP = {
   balk: { snap: `<p>Kan een balk draaien zonder dat er iemand op duwt? Ja. Leg maar eens een <b>liniaal</b> over de rand van je tafel.</p><div data-uh-anim="hk-liniaal"></div><p>De tafelrand is hier het draaipunt D. Ligt Z precies boven D, dan is de arm nul.</p>` },
   katrollen: { snap: `<p>Waar blijft de rest van de kracht? Die wordt gedragen door de <b>andere touwdelen</b>, en die zitten vast aan het plafond of de balk.</p><div data-uh-anim="hk-touwen"></div>` },
   praktijk: { geen: 'past de vorige onderwerpen toe; de hulp staat bij Moment en bij Hefboom in evenwicht' },
+  lichaam: { snap: `<p>Waarom moet een spier zo hard trekken? Voel het zelf. Houd een <b>tas aan een bezemsteel</b>, met je hand aan het uiteinde van de steel.</p><div data-uh-anim="hk-steel"></div><p>Je arm werkt net zo. De tas hangt ver van je elleboog, de spier zit er vlakbij.</p>`,
+    voorkennis: [{ stap: 'evenwicht', tekst: 'Hefboom in evenwicht', waarom: 'Daar leer je rekenen met twee gelijke momenten.' }] },
   vervolg: [
     { naar: '../techniek/hijstechnieklab/index.html', tekst: 'Kranen, takels en liften', waarom: 'Daar zie je takels en kranen aan het werk.' },
     { naar: 'constructielab/index.html', tekst: 'Bruggen en constructies', waarom: 'Ook een brug moet in evenwicht zijn.' }
