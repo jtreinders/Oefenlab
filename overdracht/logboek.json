@@ -17619,5 +17619,84 @@
       "koken/emulsies/index.html",
       "onderdelen.js"
     ]
+  },
+  {
+    "id": "biologie-zintuigen-niveaus",
+    "publicatiedatum": null,
+    "titel": "Zintuigen en huid voor vmbo en havo",
+    "omschrijving": "Kies je niveau en ontdek ook wat je huid doet bij warmte, kou en zon. Voor vmbo is er een eigen pagina en een oefentoets.",
+    "vak": "biologie",
+    "lab": "biologie/zintuigen/index.html",
+    "onderdeel": "Zintuigen",
+    "url": "biologie/zintuigen/index.html",
+    "type": "verbeterd",
+    "prs": [
+      2873
+    ],
+    "status": "concept",
+    "publicatiebewijs": null,
+    "bewijsbestanden": [
+      "biologie/zintuigen/vmbo.html",
+      "biologie/zintuigen/havo.js"
+    ]
+  },
+  {
+    "id": "biologie-zenuwstelsel-niveaus",
+    "publicatiedatum": null,
+    "titel": "Zenuwstelsel voor vmbo en havo",
+    "omschrijving": "Bekijk op je eigen niveau hoe een reflex werkt en wat je hersenen doen. Ook is een knop bij de proef over bloeddruk hersteld.",
+    "vak": "biologie",
+    "lab": "biologie/zenuwstelsel/index.html",
+    "onderdeel": "Zenuwstelsel en reflexen",
+    "url": "biologie/zenuwstelsel/index.html",
+    "type": "verbeterd",
+    "prs": [
+      2873
+    ],
+    "status": "concept",
+    "publicatiebewijs": null,
+    "bewijsbestanden": [
+      "biologie/zenuwstelsel/vmbo.html",
+      "biologie/zenuwstelsel/havo.js"
+    ]
+  },
+  {
+    "id": "biologie-zenuwcellen-havo",
+    "publicatiedatum": null,
+    "titel": "Zenuwcellen nu ook voor havo",
+    "omschrijving": "Kies havo en volg een impuls door een zenuwcel en een synaps, met uitleg en vragen op jouw niveau.",
+    "vak": "biologie",
+    "lab": "biologie/zenuwcellen/index.html",
+    "onderdeel": "Zenuwcellen en impulsen",
+    "url": "biologie/zenuwcellen/index.html",
+    "type": "verbeterd",
+    "prs": [
+      2873
+    ],
+    "status": "concept",
+    "publicatiebewijs": null,
+    "bewijsbestanden": [
+      "biologie/zenuwcellen/havo.js"
+    ]
+  },
+  {
+    "id": "biologie-hormonen-niveaus",
+    "publicatiedatum": null,
+    "titel": "Hormonen voor vmbo en havo",
+    "omschrijving": "Zoek de hormoonklieren, stuur je bloedsuiker bij en zie wat adrenaline doet. Kies vmbo, havo of vwo.",
+    "vak": "biologie",
+    "lab": "biologie/hormonen/index.html",
+    "onderdeel": "Hormonen en regelkringen",
+    "url": "biologie/hormonen/index.html",
+    "type": "verbeterd",
+    "prs": [
+      2873
+    ],
+    "status": "concept",
+    "publicatiebewijs": null,
+    "bewijsbestanden": [
+      "biologie/hormonen/vmbo.html",
+      "biologie/hormonen/havo.js"
+    ]
   }
 ]
