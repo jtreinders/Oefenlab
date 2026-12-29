@@ -268,7 +268,7 @@ export const HULP = {
   },
 
   vervolg: [
-    { naar: '../hart-en-bloeddruk/index.html', tekst: 'Hart en bloeddruk', waarom: 'Daar ga je verder met de bloeddruk die de nier nodig heeft om te filteren.' },
-    { naar: '../haarvaten/index.html', tekst: 'Haarvaten, lymfe en stolling', waarom: 'Daar zie je dezelfde twee krachten, bloeddruk en eiwitten, in de haarvaten van de rest van je lichaam.' }
+    { naar: '../vertering/index.html', tekst: 'Vertering, opname en lever', waarom: 'Daar zie je hoe de lever het ureum maakt dat de nier uitscheidt.' },
+    { naar: '../bloedgroepen/index.html', tekst: 'Bloedgroepen en transplantatie', waarom: 'Daar zie je welke donornier bij een patiënt past.' }
   ]
 };

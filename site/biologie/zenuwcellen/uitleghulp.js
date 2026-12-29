@@ -8,7 +8,7 @@ summatieAnimatie('epsp-optellen');
 
 export const HULP = {
   /* ---------- Neuron en zenuw ---------- */
-  'z-neuron': {
+  'z-neuron': { voorkennis: [{ naar: '../cellen/cellenlab.html', tekst: 'Cellen', waarom: 'Daar zie je eerst hoe een gewone dierlijke cel is gebouwd.' }],
     snap: `<p>Vier nieuwe woorden in één keer is veel. Onthoud de <b>richting</b> van het signaal, dan volgt de rest.</p>
 <ol><li><b>Dendrieten</b>: de ontvangers. Hier komen signalen binnen.</li>
 <li><b>Cellichaam</b>: hier zit de celkern. De signalen komen hier samen.</li>
@@ -37,7 +37,7 @@ export const HULP = {
   'z-zenuw-foto': { geen: 'Kijkopdracht bij een foto. Wat myeline doet, staat bij het onderwerp Geleiding.' },
 
   /* ---------- De actiepotentiaal ---------- */
-  'a-rust': {
+  'a-rust': { voorkennis: [{ naar: '../../scheikunde/deeltjeslab.html', tekst: 'Atomen en ionen', waarom: 'Daar zie je wat een ion is en hoe het aan zijn lading komt.' }],
     snap: `<p>Waarom is de binnenkant negatief? Bouw het op in stappen.</p>
 <ol><li>De pomp zorgt voor een <b>ongelijke verdeling</b>: veel K⁺ binnen, veel Na⁺ buiten.</li>
 <li>In rust staan er bijna alleen lekkanalen voor <b>K⁺</b> open.</li>

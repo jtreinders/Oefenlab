@@ -425,8 +425,6 @@ export const HULP = {
   'l-ferritine': { geen: 'Afbeelding bij de stap ervoor; daar staan de hulpteksten.' },
 
   vervolg: [
-    { naar: '../nieren/index.html', tekst: 'Nieren', waarom: 'Daar zie je hoe het ureum uit de lever je lichaam verlaat.' },
-    { naar: '../hormonen/index.html', tekst: 'Hormonen en regelkringen', waarom: 'Daar ga je verder met insuline en glucagon, die de lever aansturen.' },
-    { naar: '../haarvaten/index.html', tekst: 'Haarvaten, lymfe en stolling', waarom: 'Daar zie je hoe LDL in de vaatwand een plaque vormt.' }
+    { naar: '../dissimilatie/index.html', tekst: 'Dissimilatie', waarom: 'Daar zie je hoe een cel energie haalt uit de glucose die je hebt opgenomen.' }
   ]
 };

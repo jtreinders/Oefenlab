@@ -559,8 +559,7 @@ export const HULP = {
   },
 
   vervolg: [
-    { naar: '../dissimilatie/index.html', tekst: 'Dissimilatie', waarom: 'Daar zie je hoe een spiercel het ATP maakt dat de myosinekoppen en de pompen gebruiken.' },
-    { naar: '../zenuwstelsel/index.html', tekst: 'Zenuwstelsel en reflexen', waarom: 'Daar ga je verder met de aansturing: van hersenen en ruggenmerg naar de spier.' },
-    { naar: '../hart-en-bloeddruk/index.html', tekst: 'Hart en bloeddruk', waarom: 'Daar zie je de hartspier aan het werk als pomp.' }
+    { naar: '../../natuurkunde/hefbomen-katrollen.html', tekst: 'Hefbomen en katrollen', waarom: 'Daar zie je hoe een kracht via een arm iets laat draaien. Zo werkt een spier aan een bot.' },
+    { naar: '../trainingslab/index.html', tekst: 'Trainen en conditie', waarom: 'Daar zie je wat training met je spieren en je conditie doet.' }
   ]
 };

@@ -353,7 +353,7 @@ export const HULP = {
   },
 
   vervolg: [
-    { naar: '../fotosynthese-vwo/index.html', tekst: 'Fotosynthese van dichtbij', waarom: 'Daar zie je wat het blad doet met het water en het CO₂ dat binnenkomt.' },
-    { naar: '../dissimilatie/index.html', tekst: 'Dissimilatie', waarom: 'Daar zie je hoe cellen in de wortel energie halen uit de suiker die ze krijgen.' }
+    { naar: '../dissimilatie/index.html', tekst: 'Dissimilatie', waarom: 'Daar zie je hoe cellen in de wortel energie halen uit de suiker die ze krijgen.' },
+    { naar: '../kringlopen/index.html', tekst: 'Kringlopen en omslagpunten', waarom: 'Daar zie je hoe stikstof in de bodem komt en weer in de plant.' }
   ]
 };

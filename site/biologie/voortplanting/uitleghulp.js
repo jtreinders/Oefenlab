@@ -6,7 +6,7 @@ window.HULP_VOORTPLANTING = {
   'kenmerken': {
     snap: '<p>De moeilijke woorden zijn eigenlijk <b>telwoorden</b>:</p><ul><li><b>Primair</b> = eerst. Je hebt het al bij je geboorte.</li><li><b>Secundair</b> = daarna. Het komt er later bij, in de puberteit.</li><li><b>Tertiair</b> = als derde. Het hoort niet bij je lichaam, maar bij wat mensen gewend zijn.</li></ul>'
   },
-  'hormonen': {
+  'hormonen': { voorkennis: [{ naar: '../bloedsomloop/bloedsomlooplab.html', tekst: 'Hart en bloedsomloop', waarom: 'Daar volg je het bloed dat de hormonen vervoert.' }],
     snap: '<p>Een hormoon komt met het bloed <b>overal</b> langs. Hoe kan het dan dat maar één orgaan reageert? Dat orgaan heeft de goede ontvanger.</p><div data-uh-anim="vp-ontvanger"></div><p>Het lijkt op een sleutel die je in elke deur probeert. Hij past maar op één slot.</p>'
   },
   'groeispurt': {
@@ -77,7 +77,7 @@ window.HULP_VOORTPLANTING = {
   'noodgevallen': { geen: 'advies dat in één keer duidelijk moet zijn' },
   'soa-wat': { geen: 'legt het begrip uit' },
   'soa-merken': { geen: 'noemt de klachten' },
-  'bacterie-virus': {
+  'bacterie-virus': { voorkennis: [{ naar: '../cellen/cellenlab.html', tekst: 'Cellen', waarom: 'Daar zie je hoe een bacterie en een virus zijn gebouwd.' }],
     snap: '<p>Waarom helpen antibiotica niet tegen een virus? Een bacterie is een levend celletje. Antibiotica maken zo’n celletje kapot.</p><p>Een virus is geen cel. Het zit verstopt <b>in je eigen cellen</b>. Daar kunnen antibiotica niets tegen doen. Je afweer moet het virus zelf opruimen, soms met hulp van andere medicijnen.</p>'
   },
   'soa-testen': { geen: 'advies dat in één keer duidelijk moet zijn' },

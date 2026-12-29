@@ -165,7 +165,7 @@ function tekenStap() {
   $('#u-stapnr').innerHTML = 'Stap ' + (uStap + 1) + ' van ' + st.length + (s.th ? '<span class="th">extra · vmbo-t, havo, vwo</span>' : '');
   $('#u-titel').textContent = s.titel;
   $('#u-tekst').innerHTML = s.tekst;
-  $('#u-hulp').innerHTML = UitlegHulp.html(s.id, window.HULP_CELLEN, {titel: s.titel});
+  $('#u-hulp').innerHTML = UitlegHulp.html(s.id, window.HULP_CELLEN, {titel: s.titel, laatste: uStap === st.length - 1 && uOnd === U.length - 1});
   UitlegHulp.koppel({gaNaar: naarStap});
   $('#u-vorige').disabled = uStap === 0;
   var laatste = uStap === st.length - 1 && uOnd === U.length - 1;
