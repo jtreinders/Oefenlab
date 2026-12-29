@@ -57,7 +57,7 @@ test('de standaardgetallen: de afgesproken beelden', () => {
 });
 test('eigen getallen: de animatie staat in de hulp en verklapt geen oefenvraag', () => {
   for (const id of ['r-negatief', 'r-positief']) assert.ok(HULP[id].snap.includes('<div data-uh-anim="terugkoppeling"></div>'), id);
-  assert.equal(Object.values(HULP).filter(h => /data-uh-anim/.test((h.snap || '') + (h.meer || ''))).length, 2);
+  assert.equal(Object.values(HULP).filter(h => /data-uh-anim="terugkoppeling"/.test((h.snap || '') + (h.meer || ''))).length, 2);
   const vragen = JSON.stringify(LEVELS), mijn = [true, false].flatMap(o => verloop(o).flatMap(r => [r.gemeten, r.nieuw]));
   for (const g of new Set(mijn)) assert.ok(!new RegExp(`(^|[^\\d,.])${g}([^\\d,.]|$)`).test(vragen), `${g} komt voor in vragen.js`);
 });

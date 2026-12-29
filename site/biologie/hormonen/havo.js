@@ -13,8 +13,11 @@ import { LEVELS as VWO } from './vragen.js';
 import { HULP as VH } from './uitleghulp.js';
 
 /* Op havo heet het hormoon oestrogeen (vwo: oestradiol). Zo hoeft geen tekst dubbel te worden bijgehouden. */
-const zeg = s => s.replace(/oestradiol/g, 'oestrogeen').replace(/Oestradiol/g, 'Oestrogeen');
-const om = x => typeof x === 'string' ? zeg(x) : Array.isArray(x) ? x.map(om) : x && Object.getPrototypeOf(x) === Object.prototype ? Object.fromEntries(Object.entries(x).map(([k, v]) => [k, om(v)])) : x;
+const zeg = s => s.replace(/oestradiol/g, 'oestrogeen').replace(/Oestradiol/g, 'Oestrogeen').replace(/bètacellen/g, 'cellen die insuline maken');
+const om = x => anders(x, {});
+
+/** Losse teksten in bestaande vragen vervangen. */
+const anders = (x, w) => typeof x === 'string' ? zeg(w[x] ?? x) : Array.isArray(x) ? x.map(y => anders(y, w)) : x && Object.getPrototypeOf(x) === Object.prototype ? Object.fromEntries(Object.entries(x).map(([k, v]) => [k, anders(v, w)])) : x;
 
 Object.assign(PROCES, {
   h_merg: variant(PROCES.stMerg, [[0, 'Een zenuw eindigt op een cel van de bijnier.'], [2.2, 'Uit het uiteinde komt een neurotransmitter vrij. Die bindt aan receptoren op de cel.'], [5.2, 'De cel krijgt daardoor een signaal.'], [7.6, 'Blaasjes met adrenaline versmelten met het celmembraan.'], [11, 'Adrenaline zit nu in het bloed. Dit duurt maar een paar seconden.']], { acetylcholine: 'neurotransmitter', 'Ca²⁺': '' }, 'cel in de bijnier')
@@ -84,7 +87,7 @@ export const LEVELS = [
     q('exo', 'soorten klieren', 'Een speekselklier geeft speeksel af in je mond.', 'Wat voor klier is dit?', exo(V), exo(), 'exocrien, want er is een afvoerbuis', [['endocrien, want er is een afvoerbuis', 'Een endocriene klier heeft juist geen afvoerbuis.'], ['endocrien, want speeksel is een hormoon', 'Speeksel gaat niet door het bloed naar een doelwitorgaan.']], 'Hoe komt het speeksel in je mond?', 'Speeksel-, zweet- en traanklieren zijn exocrien.'),
     () => { const k = kies(Object.keys(KLIER)), x = KLIER[k]; return q(`wijs-${k}`, 'hormoonklieren', 'Je ziet een lichaam met één gemarkeerde plek.', 'Welke hormoonklier is dit?', { ...L(k), ...V }, L(k), x.n, FOUT[k].map(f => [KLIER[f].n, `Die ligt ergens anders. ${KLIER[f].doet}`]), `Deze klier maakt: ${x.h}.`, `Dit zijn of is: ${x.n}. Hormoon: ${lc(x.h)}.`); },
     q('conc', 'hormoonconcentratie', 'Een arts meet dat de concentratie adrenaline in iemands bloed snel daalt. De hartslag daalt ook.', 'Welke uitleg past?', { type: 'terug', soort: 'negatief', ...V }, { type: 'terug', soort: 'negatief' }, 'Er zijn minder receptoren bezet, dus het hart reageert minder.', [['Het hart heeft geen receptoren voor adrenaline.', 'Dan zou de hartslag nooit door adrenaline stijgen.'], ['Er zijn meer receptoren bezet, dus het hart wordt moe.', 'Bij een lagere concentratie zijn er juist minder bezet.']], 'Wat betekent minder hormoon voor de receptoren?', 'De hormoonconcentratie bepaalt hoe sterk het effect is.')] },
-  { ...Lv(2), nr: 2, vragen: om(Lv(2).vragen) },
+  { ...Lv(2), nr: 2, vragen: anders(Lv(2).vragen, { 'second messengers': 'doelwitorganen', 'Dat zijn boodschappers in de cel.': 'Dat zijn organen die op een hormoon reageren.' }) },
   { ...Lv(3), nr: 3, title: 'Hypofyse, schildklier en bijnier', desc: 'De keten naar de schildklier, en adrenaline', vragen: [...pak(3, ['keten', 'schild-traag', 'hypofyse-traag', 'jood']),
     q('merg', 'adrenaline', 'Je schrikt. Binnen een paar seconden zit er extra adrenaline in je bloed.', 'Hoe krijgt de bijnier zo snel het bevel?', P('h_merg', V), P('h_merg'), 'via een zenuw', [['via TSH uit de hypofyse', 'TSH stuurt de schildklier aan. Een hormoon is ook trager.'], ['via glucagon uit de alvleesklier', 'Glucagon werkt op de lever.']], 'Wat is sneller: een impuls of een hormoon?', 'Een zenuw stuurt de bijnier rechtstreeks aan.'),
     q('adr-lever', 'adrenaline', 'Een sprinter staat klaar voor de start. De hoeveelheid glucose in het bloed stijgt, zonder dat er gegeten is.', 'Hoe komt dat?', P('stOrganen', V), P('stOrganen', { stap: 4 }), 'Adrenaline laat de lever glycogeen afbreken.', [['Adrenaline laat de spieren glucose afgeven.', 'Spieren gebruiken hun glucose zelf.'], ['Insuline laat de lever glycogeen afbreken.', 'Insuline zorgt juist voor de opbouw van glycogeen.']], 'Welk orgaan geeft glucose aan het bloed?', 'Adrenaline en glucagon verhogen allebei de glucoseconcentratie.'),
