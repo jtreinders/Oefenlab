@@ -143,6 +143,16 @@ python3 bronnen/voorrang-in-de-stad/kaart/steden/gedeeld/parkweg_fietsafstand.py
 
 Het script matcht exacte geometriehash, nulpunt, naam en knopen; bij een andere bouw weigert het automatisch. Hermeet dan vóór correctie. Geen hoogteprofiel of weg-ID wordt aangepast. Voor bronherschrijving, voer deze datacorrectie na de laatste net-export (bijvoorbeeld na ring `afmaak.py` en overige netnabewerkingen) uit in aparte staging. Voor een gecombineerde randblok- en Parkweg-kandidaat kan de uitvoer van deze stap de invoer van de pakketoverlay zijn, nadat beide correcties afzonderlijk zijn getest.
 
+### Utrecht: tijdelijke uitsluiting Hannie Schaftsingel
+
+In de actuele 29-december-snapshot heeft het spel de NWB-lijn 601651540 (bronjaar 2025, type RB) als berijdbare weg opgenomen. De volledige 198-puntshartlijn van wegvak 6420 ligt echter buiten alle actuele BGT-wegdelen; de open luchtfoto van voorjaar 2026 toont zandig bouwterrein. Alle 1.556 rijlijnpunten van auto/fiets ontberen in het oude/nieuwe kaartbeeld een wegdriehoek. De weg is een doodlopende tak, geen noodzakelijke doorgaande verbinding. Daarom sluiten we specifiek deze tak tijdelijk uit van het auto-/fietsrouteaanbod totdat actueel wegdek en verkeersfunctie zijn aangetoond. Het landschapblok blijft echt bronmateriaal, geen fictief asfalt. `Net.bereik` vóór/na: per voertuig één begin- en één eindrichting van dit vak verwijderd, nul andere richtingen en nul via-richtingen gewijzigd. De runtime hoeft hiervoor geen nieuw veld te leren.
+
+```sh
+python3 bronnen/voorrang-in-de-stad/kaart/steden/gedeeld/bouwplaats_hannie.py /tmp/live-utrecht/net.bin /tmp/hannie-net.bin
+```
+
+Het script vereist de exacte bekende bronnet-SHA, identiteit, geometrie en doodlopende knoop; toepassing op een nieuwe publicatie is expres verboden. Controleer nieuw BGT-wegdek vóór heropenen. De twaalf-blokken-deelkandidaat (elf volledig correcte nieuwe wegdekblokken, plus echt landschapblok van de bouwplaats) heeft nu 1.078 resterende ongedekte routepunten op vier andere blokken in plaats van 4.868. Die vier zijn niet vrijgegeven: Rijksweg 2, Oudenrijn, Nieuwegein 16 en Lunetten hebben nieuwe mesh-/hoogtemismatches en vragen een breder herbouwgebied. Niet oplossen door bestaande routes blind af te vlakken of de ontbrekende blokken ongecontroleerd toe te voegen.
+
 ### Kleine offline regressies
 
 ```sh

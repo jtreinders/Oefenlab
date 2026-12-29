@@ -98,4 +98,20 @@ class Randbron(unittest.TestCase):
         n={'x0':[-2500,-2500],'wegen':[{'p':[-30000,-22500,-15000,-22500]},{'p':[0,0,100,100]}]}
         self.assertEqual(M.lokale_wegen(n,0,0),[n['wegen'][0]])
 
+class Bouwplaats(unittest.TestCase):
+    def test_sluit_alleen_exacte_doodlopende_tak_uit(self):
+        import hashlib
+        from unittest.mock import patch
+        H=load('bouwplaats_hannie','kaart/steden/gedeeld/bouwplaats_hannie.py')
+        weg={'n':'Hannie Schaftsingel','p':[0,0,10,10],'a':5133,'b':5134,'au':1,'fi':1,'ft':0}
+        net={'o':[136500,455500],'wegen':[{} for _ in range(6420)]+[weg],'knopen':[None]*5134+[[0,0,'geen',0,[[6420,1,1,0,0]]]]}
+        h=hashlib.sha256(json.dumps(weg['p'],separators=(',',':')).encode()).hexdigest()
+        with patch.object(H,'GEOMETRIE',h):
+            n=copy.deepcopy(net);self.assertEqual(H.pas_toe(n),6420)
+            self.assertEqual(n['wegen'][6420]['au'],0);self.assertEqual(n['wegen'][6420]['fi'],0)
+            n['wegen'][6420].update(au=1,fi=1);self.assertEqual(n,net)
+            net['knopen'][5134][4].append([0,0,1,0,0]);old=copy.deepcopy(net)
+            with self.assertRaises(ValueError):H.pas_toe(net)
+            self.assertEqual(net,old)
+
 if __name__ == '__main__': unittest.main()
