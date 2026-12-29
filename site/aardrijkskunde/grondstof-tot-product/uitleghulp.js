@@ -11,7 +11,7 @@ A['stof-kring'] = { duur: 14000, fasen: 2, naam: 'Een rechte lijn en een kring v
 
 export const HULP = {
   telefoon: { geen: `Inleidende stap.` },
-  mijn: { snap: `<p>Erts is als deeg met een paar rozijnen. Je wilt de rozijnen, maar je moet al het deeg opgraven. De rest is afval. Hoe minder rozijnen, hoe groter de berg afval.</p>${anim('stof-rozijnen')}` },
+  mijn: { voorkennis: [{ naar: '../../rekenen/procenten.html', tekst: 'Procenten', waarom: 'Daar oefen je wat een procent is.' }], snap: `<p>Erts is als deeg met een paar rozijnen. Je wilt de rozijnen, maar je moet al het deeg opgraven. De rest is afval. Hoe minder rozijnen, hoe groter de berg afval.</p>${anim('stof-rozijnen')}` },
   lithium: { geen: `Uit te proberen bij De route van een metaal.` },
   kobalt: { geen: `De stap beschrijft een situatie; de afweging staat erbij.` },
   raffineren: { snap: `<p>Winnen en raffineren zijn twee verschillende stappen. <b>Winnen</b> is het erts uit de grond halen. <b>Raffineren</b> is het metaal eruit halen en schoonmaken. Vergelijk het met suiker: de boer haalt de bieten van het land, de fabriek maakt er witte suiker van.</p>${anim('stof-zuiver')}`, meer: `<p>Wie raffineert, heeft macht in de keten. Alle mijnen, waar ook ter wereld, hebben die fabrieken nodig. China heeft hier tientallen jaren in geïnvesteerd. Het raffineren is ook vervuilend en kost veel energie. Dat is een reden waarom andere landen het lieten gaan.</p><p>De Europese Unie wil nu weer meer zelf raffineren en recyclen, om minder afhankelijk te zijn van één land.</p>` },
