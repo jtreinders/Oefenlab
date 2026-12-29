@@ -4,7 +4,7 @@
 publiceert nog steeds de bestaande site zoals voorheen. Gebruik de
 kaartworkflow uitsluitend na merge van de gecontroleerde kaartbron en
 compatibele runtime, met vrijgave van het specifieke artifact. Geen
-automatische productieschrijfactie bij push of pull request.
+automatische productieschrijfactie bij een gewone push of pull request. Een zuivere, expliciet beoordeelde GitOps-verzoek-PR is alternatief voor de Actions-knop; uitsluitend de hieronder beschreven verzoekmetadata mag wijzigen.
 
 ## Waarom een aparte route?
 
@@ -20,7 +20,17 @@ Er zijn geen extra secrets.
 ## Werkwijze
 
 1. Kies **Kaartgebied bouwen en gecontroleerd publiceren** → **bouwen** op
-   main. Voorlopig zijn alleen zeven onafhankelijke, structureel geteste land-proefgebieden toegestaan:
+   main. Zonder aangemelde Actions-interface: maak een afzonderlijke PR die
+   alleen bronnen/voorrang-in-de-stad/publicatie/verzoek.json wijzigt.
+   Bijvoorbeeld:
+
+       {"schema":"oefenlab-kaartverzoek-v1","verzoek_id":"2026-12-29-zuidhorn-bouw-001","actie":"bouwen","kaart":"zuidhorn"}
+
+   Alleen een main-push van exact dat ene gewone bestand met nieuwe
+   verzoek-ID wordt geaccepteerd. Geen productievelden in een bouwverzoek;
+   geen secrets in de bouwjob. Een gewone merge/push triggert dit niet.
+   Een verzoek dat met andere bestanden wordt meegenomen, wordt geweigerd.
+   Hetzelfde verzoek opnieuw bewerken met dezelfde ID wordt ook geweigerd. Voorlopig zijn alleen zeven onafhankelijke, structureel geteste land-proefgebieden toegestaan:
    Zuidhorn (RD 221000, 584000, 3×2 blokken), Drachten (202000, 568500, 2×2),
    Lauwersoog (209500, 601500, 2×2), Terherne (180500, 561000, 2×2),
    Schiermonnikoog (206000, 610000, 2×2, uitsluitend fiets/fly-over),
@@ -56,7 +66,19 @@ Er zijn geen extra secrets.
    en bevestiging `PUBLICEREN_KAART`. Ook de bestaande repositoryvariabele
    SFTP_PUBLICATIE_ACTIEF moet actief zijn. Geen automatisch opnieuw bouwen
    tijdens publicatie: exact eerder beoordeelde bytes. Het artifact vervalt
-   na zeven dagen.
+   na zeven dagen. Zonder Actions-interface: na onafhankelijke beoordeling
+   een afzonderlijke request-PR met exact:
+
+       {"schema":"oefenlab-kaartverzoek-v1","verzoek_id":"2026-12-29-zuidhorn-publicatie-001","actie":"publiceren","kaart":"zuidhorn","bouwrun":"123","manifest_sha256":"<64 hex>","runtime_sha256":"<64 hex>","bevestig":"PUBLICEREN_KAART"}
+
+   De voorbeeld-ID en hashes zijn geen geldige live aanvraag; gebruik
+   uitsluitend de daadwerkelijk beoordeelde waarden. De aanvraag wordt
+   in een aparte PR beoordeeld en gemerged. Een controleren-verzoek
+   bevat dezelfde vier velden, maar bevestig is de lege tekst.
+   Kaartpublicatie en gewone sitepublicatie gebruiken dezelfde
+   concurrencygroep; coördineer merges zodat geen wachtrun verdrongen
+   wordt. Een workflow- of bronwijziging tegelijk met request
+   zorgt juist voor blokkade.
 
 ## Releaseprotocol
 
