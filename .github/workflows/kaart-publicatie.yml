@@ -1,6 +1,6 @@
 name: Kaartgebied bouwen en gecontroleerd publiceren
 
-# VOORSTEL: alleen dispatch; geen PR/push/schedule met productieschrijfrechten.
+# Besluit JT 29-12-2026: alleen dispatch; geen PR/push/schedule met productieschrijfrechten.
 # Een beoordeelde bouwrun wordt later exact (run + twee hashes) geselecteerd.
 on:
   workflow_dispatch:
@@ -13,7 +13,7 @@ on:
       kaart:
         description: 'Begrensde, geteste proefkaart voor Vrij verkennen'
         type: choice
-        options: [zuidhorn, drachten, lauwersmeer, sneekermeer, schiermonnikoog, veluwe]
+        options: [zuidhorn, drachten, lauwersmeer, sneekermeer, schiermonnikoog, veluwe, ameland]
         default: zuidhorn
       bouwrun:
         description: 'Geslaagde eerdere bouwrun-ID (bij controleren/publiceren)'

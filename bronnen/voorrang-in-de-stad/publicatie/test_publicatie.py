@@ -290,8 +290,8 @@ class Test(unittest.TestCase):
         finally:
             client.close()
             server.close()
-    def test_zes_kaarten_en_capabilities(self):
-        self.assertEqual(len(k.KAARTEN),6)
+    def test_zeven_kaarten_en_capabilities(self):
+        self.assertEqual(len(k.KAARTEN),7)
         self.assertEqual(set(k.KAARTEN),set(k.NAMEN))
         self.assertFalse(self.m["mogelijkheden"]["varen"])
         self.assertFalse(self.m["mogelijkheden"]["examen"])

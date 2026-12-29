@@ -1,10 +1,10 @@
-# Concept: bewaakte bestaande Groningen-patch
+# Bewaakte bestaande Groningen-patch
 
-Deze tweede concept-PR is gestapeld op de nieuwe kaartreleases (#2767) en
-vereist dat de broncorrecties van #2764 eerst in main staan. De uitbreiding
-van de SFTP-publicatiewerkwijze vraagt expliciet akkoord JT. Er wordt niets
-automatisch op push of pull request gepubliceerd, en vóór akkoord/runtime-
-vrijgave wordt ook geen schrijvende dispatch uitgevoerd.
+Deze route is onderdeel van de door JT op 29-12-2026 goedgekeurde
+gecontroleerde kaartpublicatie. De nieuwe kaartreleases (#2767) en
+broncorrecties van #2764 moeten eerst in main staan, evenals de compatibele
+runtime. Er wordt niets automatisch op push of pull request gepubliceerd;
+geen schrijvende dispatch zonder vrijgave van het specifieke artifact.
 
 Anders dan nieuwe kaartgebieden heeft Groningen nog een rechtstreeks
 bestandspad onder `/httpdocs/voorrang-in-de-stad/`. Deze eenmalige, passende

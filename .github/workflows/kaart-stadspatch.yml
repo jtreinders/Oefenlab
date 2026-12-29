@@ -1,6 +1,6 @@
 name: Bestaande Groningen-kaart bewaakt repareren
 
-# Concept: aparte dispatch, geen automatische writes. Alleen het gevalideerde
+# Besluit JT 29-12-2026: aparte dispatch, geen automatische writes. Alleen het gevalideerde
 # Groningen-bronprofiel van 29-12-2026; geen vrije paden/andere steden.
 on:
   workflow_dispatch:
