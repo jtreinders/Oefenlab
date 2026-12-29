@@ -17812,5 +17812,27 @@
       "biologie/hormonen/vmbo.html",
       "biologie/hormonen/havo.js"
     ]
+  },
+  {
+    "id": "verkeersspel-gelede-stadsbussen",
+    "publicatiedatum": null,
+    "titel": "Grotere stadsbussen in het verkeersspel",
+    "omschrijving": "Stadsbussen hebben meer herkenbare details. In de simulatie kunnen ook gelede bussen rijden. Bij echt openbaar vervoer zijn de lijn en bestemming afkomstig uit de bron; de busvorm is een voorbeeld.",
+    "vak": null,
+    "lab": null,
+    "onderdeel": "Verkeersles",
+    "url": "voorrang-in-de-stad/index.html",
+    "type": "verbeterd",
+    "prs": [
+      2785
+    ],
+    "status": "concept",
+    "publicatiebewijs": null,
+    "bewijsbestanden": [
+      "voorrang-in-de-stad/app.js",
+      "voorrang-in-de-stad/beeld.js",
+      "voorrang-in-de-stad/busmodel.js",
+      "voorrang-in-de-stad/verkeer.js"
+    ]
   }
 ]

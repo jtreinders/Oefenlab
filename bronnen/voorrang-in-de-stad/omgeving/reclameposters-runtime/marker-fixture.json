@@ -1,0 +1,46 @@
+{
+  "before": {
+    "schema": "oefenlab-scenery-actief-v1",
+    "status": "actief",
+    "slug": "amsterdam",
+    "basis_net_sha256": "acfd9fbb88d4581eabb4809bd007f4aa36dd5fbe50e50a9cc6579d9eddb44590",
+    "basis_wegdek_sha256": "4846a9055a9f99f0420b7e19a776631dac9d8664944cbc602e1dfb8a1c6d60f7",
+    "compat": "scenery-v1",
+    "release_id": "861c6ccf54ccabec7052a33e11bf0be8bdc8d966b8f5ff5104dbe4b655a7ea76",
+    "parent_marker_sha256": null,
+    "assets": {
+      "kaart/2_3.bin": {
+        "release_id": "861c6ccf54ccabec7052a33e11bf0be8bdc8d966b8f5ff5104dbe4b655a7ea76",
+        "sha256": "0d87b318c5a9e8dbce5af6185ccdc343431bf721371fc4d0ad70187b295e4f41",
+        "bytes": 3928584
+      }
+    }
+  },
+  "after": {
+    "schema": "oefenlab-scenery-actief-v1",
+    "status": "actief",
+    "slug": "amsterdam",
+    "basis_net_sha256": "acfd9fbb88d4581eabb4809bd007f4aa36dd5fbe50e50a9cc6579d9eddb44590",
+    "basis_wegdek_sha256": "4846a9055a9f99f0420b7e19a776631dac9d8664944cbc602e1dfb8a1c6d60f7",
+    "compat": "scenery-poster-v1",
+    "release_id": "a27529adec7ecc4b21f5f55a19185c9a7adcf5451243521fbca5baf421aef525",
+    "parent_marker_sha256": "9477e9bd5208abbabefb5fa18c9836176e3b788db2b327fdc8624cefd186e900",
+    "assets": {
+      "kaart/2_3.bin": {
+        "release_id": "861c6ccf54ccabec7052a33e11bf0be8bdc8d966b8f5ff5104dbe4b655a7ea76",
+        "sha256": "0d87b318c5a9e8dbce5af6185ccdc343431bf721371fc4d0ad70187b295e4f41",
+        "bytes": 3928584
+      },
+      "gebouwen.bin": {
+        "release_id": "a27529adec7ecc4b21f5f55a19185c9a7adcf5451243521fbca5baf421aef525",
+        "sha256": "68cbf5188f1c7481cb5a274428aed370bfe2b00345d054eb5f7003b7e392c1ba",
+        "bytes": 2224519
+      },
+      "gebouwen/oefenlab-posters.webp": {
+        "release_id": "a27529adec7ecc4b21f5f55a19185c9a7adcf5451243521fbca5baf421aef525",
+        "sha256": "eb938b48075e10e8886eee6b85edf2dc2df10c8d83336084fb5589000a0e717a",
+        "bytes": 87252
+      }
+    }
+  }
+}
