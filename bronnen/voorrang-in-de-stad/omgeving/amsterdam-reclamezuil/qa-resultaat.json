@@ -1,0 +1,52 @@
+{
+  "390": {
+    "distance_m": 159.843,
+    "seconds": 28.566666666666183,
+    "frames": 9,
+    "request_count": 35,
+    "requests_difference": [
+      "amsterdam/gebouwen.bin"
+    ],
+    "trajectory_exact": true,
+    "target_ground": {
+      "z": 0.10000000149011612,
+      "soort": "stoep"
+    },
+    "new_meshes": 2,
+    "new_calls_triangles": [
+      2,
+      414
+    ],
+    "texture_count_before_after": [
+      119,
+      118
+    ],
+    "errors": [],
+    "scope": "deliberate partial 159m through target, not a full ride or traffic-rule audit; native fixed physical time and settled normal custom-building queue"
+  },
+  "1280": {
+    "distance_m": 159.843,
+    "seconds": 28.566666666666183,
+    "frames": 9,
+    "request_count": 35,
+    "requests_difference": [
+      "amsterdam/gebouwen.bin"
+    ],
+    "trajectory_exact": true,
+    "target_ground": {
+      "z": 0.10000000149011612,
+      "soort": "stoep"
+    },
+    "new_meshes": 2,
+    "new_calls_triangles": [
+      2,
+      414
+    ],
+    "texture_count_before_after": [
+      147,
+      147
+    ],
+    "errors": [],
+    "scope": "deliberate partial 159m through target, not a full ride or traffic-rule audit; native fixed physical time and settled normal custom-building queue"
+  }
+}
