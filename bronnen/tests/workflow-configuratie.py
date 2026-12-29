@@ -67,6 +67,7 @@ class Configuratie(unittest.TestCase):
         # De reguliere site-writer en hervatting blijven exact dezelfde.
         self.assertEqual(sorted(writers), [
             ('kaart-publicatie.yml', 'publiceren'),
+            ('kaart-stadspatch.yml', 'publiceren'),
             ('publiceer-automatisch.yml', 'publiceren'),
             ('publiceer-automatisch.yml', 'publiceren_opnieuw')])
         kaart = WORKFLOWS['kaart-publicatie.yml']
@@ -93,6 +94,28 @@ class Configuratie(unittest.TestCase):
         self.assertLess(key,upload_kaart)
         self.assertIn('publiceer.py" publiceren', stappen_kaart[upload_kaart]['run'])
         self.assertEqual(stappen_kaart[-1]['if'],'always()')
+        stad = WORKFLOWS['kaart-stadspatch.yml']
+        self.assertEqual(set(stad['on']), {'workflow_dispatch','push'})
+        self.assertEqual(stad['on']['push'], {'branches':['main'],'paths':['bronnen/voorrang-in-de-stad/stadspatch/verzoek.json']})
+        self.assertIn('verzoek.py',str(stad['jobs']['verzoek']))
+        self.assertNotIn('secrets.',str(stad['jobs']['verzoek']))
+        self.assertEqual(stad['jobs']['publiceren']['needs'],'verzoek')
+        self.assertEqual(stad['permissions'], {'contents':'read','actions':'read'})
+        self.assertEqual(stad['jobs']['publiceren']['concurrency'], WORKFLOWS['publiceer-automatisch.yml']['concurrency'])
+        for voorwaarde in ("github.ref == 'refs/heads/main'", "github.repository == 'jtreinders/Oefenlab'",
+                            "needs.verzoek.outputs.stad == 'groningen'", "needs.verzoek.outputs.actie == 'publiceren'",
+                            "needs.verzoek.outputs.bevestig == 'PUBLICEREN_STADSPATCH'", "needs.verzoek.outputs.actie == 'herstellen'",
+                            "needs.verzoek.outputs.bevestig == 'HERSTEL_STADSPATCH'", "needs.verzoek.result == 'success'", "vars.SFTP_PUBLICATIE_ACTIEF == 'true'"):
+            self.assertIn(voorwaarde,stad['jobs']['publiceren']['if'])
+        for jobnaam in ('bouwen','controleren'):
+            self.assertNotIn('secrets.',str(stad['jobs'][jobnaam]))
+        stappen_stad=stad['jobs']['publiceren']['steps']
+        verificatie=next(i for i,s in enumerate(stappen_stad) if 'artifact.py' in s.get('run',''))
+        key=next(i for i,s in enumerate(stappen_stad) if 'SSH_PRIVATE_KEY' in s.get('env',{}))
+        upload=next(i for i,s in enumerate(stappen_stad) if s.get('env',{}).get('PUBLICATIE_MODUS')=='publiceren')
+        self.assertLess(verificatie,key)
+        self.assertLess(key,upload)
+        self.assertEqual(stappen_stad[-1]['if'],'always()')
         opnieuw = WORKFLOWS['publiceer-automatisch.yml']['jobs']['publiceren_opnieuw']
         self.assertEqual(opnieuw['needs'], ['publiceren'])
         self.assertIn("needs.publiceren.result == 'success'", opnieuw['if'])
