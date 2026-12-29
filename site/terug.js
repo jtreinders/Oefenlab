@@ -38,7 +38,7 @@
   if (document.body.dataset.terug) map = document.body.dataset.terug;
   var a = document.createElement('a');
   a.href = start + 'index.html' + (map ? '#vak-' + encodeURIComponent(map) : '');
-  var vaknaam = { overig: 'Overig', nederlands: 'Nederlands', rekenen: 'Rekenen', wiskunde: 'Wiskunde', natuurkunde: 'Natuurkunde', scheikunde: 'Scheikunde', biologie: 'Biologie', aardrijkskunde: 'Aardrijkskunde', geschiedenis: 'Geschiedenis', 'lichamelijke-opvoeding': 'Lichamelijke opvoeding', engels: 'Engels', frans: 'Frans', duits: 'Duits', toetslab: 'Oefentoetsen', presentatielab: 'Presentaties', 'hoger-onderwijs': 'Hoger onderwijs', techniek: 'Techniek', proefjes: 'Proefjes', maatschappijleer: 'Maatschappijleer' }[map];
+  var vaknaam = { overig: 'Overig', koken: 'Koken', nederlands: 'Nederlands', rekenen: 'Rekenen', wiskunde: 'Wiskunde', natuurkunde: 'Natuurkunde', scheikunde: 'Scheikunde', biologie: 'Biologie', aardrijkskunde: 'Aardrijkskunde', geschiedenis: 'Geschiedenis', 'lichamelijke-opvoeding': 'Lichamelijke opvoeding', engels: 'Engels', frans: 'Frans', duits: 'Duits', toetslab: 'Oefentoetsen', presentatielab: 'Presentaties', 'hoger-onderwijs': 'Hoger onderwijs', techniek: 'Techniek', proefjes: 'Proefjes', maatschappijleer: 'Maatschappijleer' }[map];
   var terugtekst = vaknaam ? 'Terug naar ' + vaknaam : 'Terug naar alle vakken';
 
   // Kwam je van een pagina met tegels (startpagina, tussenpagina)? Dan ga je daarheen terug,

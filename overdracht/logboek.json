@@ -17478,5 +17478,25 @@
     "bewijsbestanden": [
       "natuurkunde/schakelingenlab/schakelingenlab.html"
     ]
+  },
+  {
+    "id": "koken-het-ei",
+    "publicatiedatum": null,
+    "titel": "Nieuw onderdeel Koken, met het lab Het ei",
+    "omschrijving": "Ontdek waarom een ei hard wordt, hoe lang je het kookt en waarom eiwit schuim kan worden. Je kunt vrij proberen, uitleg volgen en oefenen.",
+    "vak": "koken",
+    "lab": "koken/ei/index.html",
+    "onderdeel": null,
+    "url": null,
+    "type": "nieuw",
+    "prs": [
+      0
+    ],
+    "status": "concept",
+    "publicatiebewijs": null,
+    "bewijsbestanden": [
+      "koken/ei/index.html",
+      "onderdelen.js"
+    ]
   }
 ]
