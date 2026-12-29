@@ -1,0 +1,13 @@
+{
+  "status": "PASS",
+  "unchanged_original_custom_records": 25,
+  "exact_original_roof_triangles": 550,
+  "original_facade_wall_triangles_preserved": {
+    "gevel": 377,
+    "muur": 714
+  },
+  "no_new_scenery_in_bgt_road_or_water_or_building": true,
+  "minimum_scenery_clearance_m": 0.27328857464404044,
+  "all_material_buffers_valid": true,
+  "additional_scene_triangles": 7071
+}

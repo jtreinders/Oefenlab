@@ -1,0 +1,550 @@
+{
+  "schema": 2,
+  "before_gebouwen": "d78daed82e9fb9d6fd57bf4c054b8490f2ae04617f8c6607c889acdf7600c36c",
+  "after_gebouwen": "9b26e7c6861b10e4b17f548384d9201c1345310d7c58bafd93b4d5aed31b6888",
+  "atlas_sha256": "a07bb5716dc3bdf251d75e3560ca13616b0a4beb024f2be7627775cb140e8ba9",
+  "atlas_bytes": 38544,
+  "source_roof_geometry": "550 exact existing 3DBAG roof triangles; new source 20261215 already equivalent; 1091 original facade/wall triangles preserved; original colors/UV/material untouched",
+  "roof_groups": [
+    {
+      "group": 1,
+      "ids": [
+        "0014100010953574",
+        "0014100010931825",
+        "0014100010925268",
+        "0014100010946037",
+        "0014100010918189",
+        "0014100010917732"
+      ],
+      "triangles": 130
+    },
+    {
+      "group": 2,
+      "ids": [
+        "0014100010925269",
+        "0014100010953085",
+        "0014100010946569",
+        "0014100010960234",
+        "0014100010953576",
+        "0014100010931828"
+      ],
+      "triangles": 111
+    },
+    {
+      "group": 3,
+      "ids": [
+        "0014100010953577",
+        "0014100010931829",
+        "0014100010953578",
+        "0014100010924717",
+        "0014100010932352",
+        "0014100010946038"
+      ],
+      "triangles": 153
+    },
+    {
+      "group": 4,
+      "ids": [
+        "0014100010911203",
+        "0014100010953086",
+        "0014100010925270",
+        "0014100010924718",
+        "0014100010939285",
+        "0014100010904154",
+        "0014100010932353"
+      ],
+      "triangles": 156
+    }
+  ],
+  "verified_building_volumes": 25,
+  "geometry_rebuilt": 0,
+  "ground_area_m2": {
+    "grasdetail": 485.7224201369024,
+    "klinker": 829.2129329300296,
+    "erfgrond": 889.4463142550143
+  },
+  "ground_fragments": {
+    "grasdetail": 84,
+    "klinker": 118,
+    "erfgrond": 247
+  },
+  "vegetation": [
+    {
+      "source": "AHN low vegetation proxy + PDOK ortho green, generalized",
+      "type": "laag groen illustratief",
+      "rd": [
+        229519.4,
+        583605.0
+      ],
+      "radius": 0.42400100540842184,
+      "height": 1.22,
+      "ahn_dsm_minus_dtm_m": 1.4691000282764435,
+      "game_ground": 0.0
+    },
+    {
+      "source": "AHN low vegetation proxy + PDOK ortho green, generalized",
+      "type": "laag groen illustratief",
+      "rd": [
+        229520.85,
+        583603.55
+      ],
+      "radius": 0.48058652602551466,
+      "height": 1.22,
+      "ahn_dsm_minus_dtm_m": 1.2247499823570251,
+      "game_ground": 0.0
+    },
+    {
+      "source": "AHN low vegetation proxy + PDOK ortho green, generalized",
+      "type": "laag groen illustratief",
+      "rd": [
+        229520.85,
+        583605.0
+      ],
+      "radius": 0.36525957934882214,
+      "height": 1.22,
+      "ahn_dsm_minus_dtm_m": 1.3039000034332275,
+      "game_ground": 0.0
+    },
+    {
+      "source": "AHN low vegetation proxy + PDOK ortho green, generalized",
+      "type": "laag groen illustratief",
+      "rd": [
+        229522.3,
+        583603.55
+      ],
+      "radius": 0.3970259781986111,
+      "height": 0.6765999794006348,
+      "ahn_dsm_minus_dtm_m": 0.6765999794006348,
+      "game_ground": 0.0
+    },
+    {
+      "source": "AHN low vegetation proxy + PDOK ortho green, generalized",
+      "type": "laag groen illustratief",
+      "rd": [
+        229522.3,
+        583605.0
+      ],
+      "radius": 0.5070869469372068,
+      "height": 0.6642999649047852,
+      "ahn_dsm_minus_dtm_m": 0.6642999649047852,
+      "game_ground": 0.0
+    },
+    {
+      "source": "AHN low vegetation proxy + PDOK ortho green, generalized",
+      "type": "laag groen illustratief",
+      "rd": [
+        229523.75,
+        583597.75
+      ],
+      "radius": 0.5389697579405877,
+      "height": 0.32919996976852417,
+      "ahn_dsm_minus_dtm_m": 0.32919996976852417,
+      "game_ground": 0.0
+    },
+    {
+      "source": "AHN low vegetation proxy + PDOK ortho green, generalized",
+      "type": "laag groen illustratief",
+      "rd": [
+        229529.55,
+        583600.65
+      ],
+      "radius": 0.418462155119968,
+      "height": 0.407600000500679,
+      "ahn_dsm_minus_dtm_m": 0.407600000500679,
+      "game_ground": 0.0
+    },
+    {
+      "source": "AHN low vegetation proxy + PDOK ortho green, generalized",
+      "type": "laag groen illustratief",
+      "rd": [
+        229536.8,
+        583593.4
+      ],
+      "radius": 0.4221346533571946,
+      "height": 0.9056999981403351,
+      "ahn_dsm_minus_dtm_m": 0.9056999981403351,
+      "game_ground": 0.0
+    },
+    {
+      "source": "AHN low vegetation proxy + PDOK ortho green, generalized",
+      "type": "laag groen illustratief",
+      "rd": [
+        229539.7,
+        583593.4
+      ],
+      "radius": 0.47240609477477996,
+      "height": 1.22,
+      "ahn_dsm_minus_dtm_m": 1.4629999995231628,
+      "game_ground": 0.0
+    },
+    {
+      "source": "AHN low vegetation proxy + PDOK ortho green, generalized",
+      "type": "laag groen illustratief",
+      "rd": [
+        229539.7,
+        583594.85
+      ],
+      "radius": 0.4173811542656545,
+      "height": 1.22,
+      "ahn_dsm_minus_dtm_m": 1.315049946308136,
+      "game_ground": 0.0
+    },
+    {
+      "source": "AHN low vegetation proxy + PDOK ortho green, generalized",
+      "type": "laag groen illustratief",
+      "rd": [
+        229545.5,
+        583612.25
+      ],
+      "radius": 0.3808316657032539,
+      "height": 0.4008999466896057,
+      "ahn_dsm_minus_dtm_m": 0.4008999466896057,
+      "game_ground": 0.0
+    },
+    {
+      "source": "AHN low vegetation proxy + PDOK ortho green, generalized",
+      "type": "laag groen illustratief",
+      "rd": [
+        229558.55,
+        583603.55
+      ],
+      "radius": 0.4085566969753883,
+      "height": 0.858299970626831,
+      "ahn_dsm_minus_dtm_m": 0.858299970626831,
+      "game_ground": 0.0
+    },
+    {
+      "source": "AHN low vegetation proxy + PDOK ortho green, generalized",
+      "type": "laag groen illustratief",
+      "rd": [
+        229560.0,
+        583603.55
+      ],
+      "radius": 0.48663837971538737,
+      "height": 1.22,
+      "ahn_dsm_minus_dtm_m": 1.4861500412225723,
+      "game_ground": 0.0
+    },
+    {
+      "source": "AHN low vegetation proxy + PDOK ortho green, generalized",
+      "type": "laag groen illustratief",
+      "rd": [
+        229560.0,
+        583620.95
+      ],
+      "radius": 0.4736628102086935,
+      "height": 0.5873000025749207,
+      "ahn_dsm_minus_dtm_m": 0.5873000025749207,
+      "game_ground": 0.0
+    },
+    {
+      "source": "AHN low vegetation proxy + PDOK ortho green, generalized",
+      "type": "laag groen illustratief",
+      "rd": [
+        229560.0,
+        583622.4
+      ],
+      "radius": 0.40223951363130805,
+      "height": 0.534600019454956,
+      "ahn_dsm_minus_dtm_m": 0.534600019454956,
+      "game_ground": 0.0
+    },
+    {
+      "source": "AHN low vegetation proxy + PDOK ortho green, generalized",
+      "type": "laag groen illustratief",
+      "rd": [
+        229561.45,
+        583619.5
+      ],
+      "radius": 0.49670393164304233,
+      "height": 0.35724999010562897,
+      "ahn_dsm_minus_dtm_m": 0.35724999010562897,
+      "game_ground": 0.0
+    },
+    {
+      "source": "AHN low vegetation proxy + PDOK ortho green, generalized",
+      "type": "laag groen illustratief",
+      "rd": [
+        229561.45,
+        583622.4
+      ],
+      "radius": 0.4960172677363155,
+      "height": 0.3144499957561493,
+      "ahn_dsm_minus_dtm_m": 0.3144499957561493,
+      "game_ground": 0.0
+    },
+    {
+      "source": "AHN low vegetation proxy + PDOK ortho green, generalized",
+      "type": "laag groen illustratief",
+      "rd": [
+        229562.9,
+        583605.0
+      ],
+      "radius": 0.4505911383466287,
+      "height": 1.22,
+      "ahn_dsm_minus_dtm_m": 1.4557999670505524,
+      "game_ground": 0.0
+    },
+    {
+      "source": "AHN low vegetation proxy + PDOK ortho green, generalized",
+      "type": "laag groen illustratief",
+      "rd": [
+        229562.9,
+        583619.5
+      ],
+      "radius": 0.4166440400908997,
+      "height": 0.40084996819496155,
+      "ahn_dsm_minus_dtm_m": 0.40084996819496155,
+      "game_ground": 0.0
+    },
+    {
+      "source": "AHN low vegetation proxy + PDOK ortho green, generalized",
+      "type": "laag groen illustratief",
+      "rd": [
+        229571.6,
+        583612.25
+      ],
+      "radius": 0.491191423326938,
+      "height": 0.7110999822616577,
+      "ahn_dsm_minus_dtm_m": 0.7110999822616577,
+      "game_ground": 0.0
+    },
+    {
+      "source": "AHN low vegetation proxy + PDOK ortho green, generalized",
+      "type": "laag groen illustratief",
+      "rd": [
+        229574.5,
+        583612.25
+      ],
+      "radius": 0.4904735818424296,
+      "height": 1.22,
+      "ahn_dsm_minus_dtm_m": 1.5522999465465546,
+      "game_ground": 0.0
+    },
+    {
+      "source": "AHN low vegetation proxy + PDOK ortho green, generalized",
+      "type": "laag groen illustratief",
+      "rd": [
+        229574.5,
+        583613.7
+      ],
+      "radius": 0.43682075224585226,
+      "height": 0.4855000078678131,
+      "ahn_dsm_minus_dtm_m": 0.4855000078678131,
+      "game_ground": 0.0
+    },
+    {
+      "source": "AHN low vegetation proxy + PDOK ortho green, generalized",
+      "type": "laag groen illustratief",
+      "rd": [
+        229575.95,
+        583613.7
+      ],
+      "radius": 0.42931053235231204,
+      "height": 0.5867000222206116,
+      "ahn_dsm_minus_dtm_m": 0.5867000222206116,
+      "game_ground": 0.0
+    },
+    {
+      "source": "AHN low vegetation proxy + PDOK ortho green, generalized",
+      "type": "laag groen illustratief",
+      "rd": [
+        229577.4,
+        583613.7
+      ],
+      "radius": 0.5144643600184607,
+      "height": 1.22,
+      "ahn_dsm_minus_dtm_m": 1.2431000024080276,
+      "game_ground": 0.0
+    },
+    {
+      "source": "AHN low vegetation proxy + PDOK ortho green, generalized",
+      "type": "laag groen illustratief",
+      "rd": [
+        229578.85,
+        583613.7
+      ],
+      "radius": 0.3901415093175735,
+      "height": 1.22,
+      "ahn_dsm_minus_dtm_m": 1.2511000037193298,
+      "game_ground": 0.0
+    },
+    {
+      "source": "AHN low vegetation proxy + PDOK ortho green, generalized",
+      "type": "laag groen illustratief",
+      "rd": [
+        229580.3,
+        583629.65
+      ],
+      "radius": 0.48554582338492225,
+      "height": 0.7515999674797058,
+      "ahn_dsm_minus_dtm_m": 0.7515999674797058,
+      "game_ground": 0.0
+    },
+    {
+      "source": "AHN low vegetation proxy + PDOK ortho green, generalized",
+      "type": "laag groen illustratief",
+      "rd": [
+        229597.7,
+        583639.8
+      ],
+      "radius": 0.5333679173115095,
+      "height": 0.4310000240802765,
+      "ahn_dsm_minus_dtm_m": 0.4310000240802765,
+      "game_ground": 0.0
+    },
+    {
+      "source": "AHN low vegetation proxy + PDOK ortho green, generalized",
+      "type": "laag groen illustratief",
+      "rd": [
+        229609.3,
+        583632.55
+      ],
+      "radius": 0.5250111685737047,
+      "height": 1.22,
+      "ahn_dsm_minus_dtm_m": 1.4591000080108643,
+      "game_ground": 0.0
+    },
+    {
+      "source": "AHN low vegetation proxy + PDOK ortho green, generalized",
+      "type": "laag groen illustratief",
+      "rd": [
+        229610.75,
+        583629.65
+      ],
+      "radius": 0.4630187815791357,
+      "height": 1.22,
+      "ahn_dsm_minus_dtm_m": 1.2662999629974365,
+      "game_ground": 0.0
+    },
+    {
+      "source": "AHN low vegetation proxy + PDOK ortho green, generalized",
+      "type": "laag groen illustratief",
+      "rd": [
+        229610.75,
+        583631.1
+      ],
+      "radius": 0.4557809007398252,
+      "height": 1.22,
+      "ahn_dsm_minus_dtm_m": 1.5869998931884766,
+      "game_ground": 0.0
+    },
+    {
+      "source": "AHN low vegetation proxy + PDOK ortho green, generalized",
+      "type": "laag groen illustratief",
+      "rd": [
+        229613.65,
+        583649.95
+      ],
+      "radius": 0.37799239228232173,
+      "height": 0.8837999403476715,
+      "ahn_dsm_minus_dtm_m": 0.8837999403476715,
+      "game_ground": 0.0
+    },
+    {
+      "source": "AHN low vegetation proxy + PDOK ortho green, generalized",
+      "type": "laag groen illustratief",
+      "rd": [
+        229615.1,
+        583647.05
+      ],
+      "radius": 0.3704051806584325,
+      "height": 0.44224998354911804,
+      "ahn_dsm_minus_dtm_m": 0.44224998354911804,
+      "game_ground": 0.0
+    },
+    {
+      "source": "AHN low vegetation proxy + PDOK ortho green, generalized",
+      "type": "laag groen illustratief",
+      "rd": [
+        229618.0,
+        583649.95
+      ],
+      "radius": 0.519067479413405,
+      "height": 0.9028000235557556,
+      "ahn_dsm_minus_dtm_m": 0.9028000235557556,
+      "game_ground": 0.0
+    },
+    {
+      "source": "AHN low vegetation proxy + PDOK ortho green, generalized",
+      "type": "laag groen illustratief",
+      "rd": [
+        229619.45,
+        583651.4
+      ],
+      "radius": 0.4213297752518763,
+      "height": 1.22,
+      "ahn_dsm_minus_dtm_m": 1.5578000843524933,
+      "game_ground": 0.0
+    },
+    {
+      "source": "AHN low vegetation proxy + PDOK ortho green, generalized",
+      "type": "laag groen illustratief",
+      "rd": [
+        229625.25,
+        583636.9
+      ],
+      "radius": 0.40236232950689205,
+      "height": 0.49379999935626984,
+      "ahn_dsm_minus_dtm_m": 0.49379999935626984,
+      "game_ground": 0.0
+    },
+    {
+      "source": "AHN low vegetation proxy + PDOK ortho green, generalized",
+      "type": "laag groen illustratief",
+      "rd": [
+        229628.15,
+        583639.8
+      ],
+      "radius": 0.5143171163384589,
+      "height": 0.7178000211715698,
+      "ahn_dsm_minus_dtm_m": 0.7178000211715698,
+      "game_ground": 0.0
+    },
+    {
+      "source": "AHN low vegetation proxy + PDOK ortho green, generalized",
+      "type": "laag groen illustratief",
+      "rd": [
+        229635.4,
+        583661.55
+      ],
+      "radius": 0.42671774836874987,
+      "height": 1.0925999879837036,
+      "ahn_dsm_minus_dtm_m": 1.0925999879837036,
+      "game_ground": 0.0
+    }
+  ],
+  "total_added_groups": 6,
+  "total_scene_triangles": 7071,
+  "source_ortho_sha": "809ea169010a4a38292971356132bf8ca6fadee2212b57d251dd8ff362a8d9b5",
+  "bewijsniveaus": {
+    "A": "Exact 550 bestaande brongeverifieerde daken, 25 BAG IDs, BGT erf-/weg-/water-/pandgrenzen, AHN hoogteproxy; alle fysieke weggegevens en geveldetails behouden",
+    "B": "PDOK 2026 dakbeeld, algemene kleur-/groenzones uit 10cm ortho; AHN raster latest 0.5m actual capture date unknown",
+    "C": "Generieke neutrale erfgrond in ongespecificeerde BGT erf; laag groen vorm/soort, geen exacte privé tuinobjecten; originele raam-/deurtextuur illustratief"
+  },
+  "source_inputs_sha256": {
+    "source/base-mesh.json": "ba5345f7fabb9c60580b8e9ed0c0853ed7ba2457c33c71a52e0ab9bae4815dd0",
+    "source/ground-mesh.json": "9e64c397b0e9a355a5386bb4e7f7443fd3862d0f413107c3993932fce05508c0",
+    "source/3dbag-tight-archive.json": "66f10bdcbbae03543a1fb7345593e2be906d018f8db0a2412dba2a9c472d8bc8",
+    "source/3dbag-tight-current.json": "d64b197d9b5bbfd202962bf92568a48a622a885012a6cac963255128d1d93efa",
+    "source/analyse-25.json": "64ec9e53ab981b9438fcca5412745c558c4ab864b40132e6382f483183a0bf98",
+    "source/magnus-atlas-dsm_05m.tif": "335434c986d1757ef49b1c6412ea1d71c18fd9081a88b4a0f66b17e6e1907afd",
+    "source/magnus-atlas-dtm_05m.tif": "1fe52696d1bacda3d3a35691f5b8dad11d3ea706ffbb22f445b4c84c46d740ca",
+    "pand-selectie-25.json": "6aa2cd0d11b73c2d4d3d76b1a83bd76556f7a365011ba9fb18e08f38140b9508",
+    "NWB-wegvakken.geojson": "5a945e53f98ef75601f06322a425ddb3d01213a553267173baf2be833d953ff0",
+    "BGT-pand.geojson": "ce75eb3ffda4de9ffa6b74fb86ac9e3755735871e1169867b9f883ed3b61b0d9",
+    "BGT-wegdeel.geojson": "cd3851a16ab07b2e04b4379918cff852afb21dae198f9220f7c7bbcd9d2bfc7c",
+    "BGT-ondersteunendwegdeel.geojson": "2c41bb512f3597871d35c965157809aef7d0892f360d7c8e15b9263fdfe5132f",
+    "BGT-waterdeel.geojson": "49e480a399fe1fcab0eb7fb43ee72c5d41ef348ec68b81cfa74244694eeff2ff",
+    "BGT-overbruggingsdeel.geojson": "a139354cf77beafe91b1ce944e07e53a4e757f36d14ace4efd2930de83008aba",
+    "BGT-begroeidterreindeel.geojson": "b8378dca6469420ade5c0d47f13610f7a7fefe19f9da4b16ce9fbf75892bbc1a",
+    "BGT-onbegroeidterreindeel.geojson": "9378599031cfaa18041e86c1d5d1d5f43515f0f3065735d0117121c223495e0b"
+  },
+  "BGT_erf_source_ids": [
+    "G0014.404f9259e52d0015e053660013ac6945",
+    "G0014.404f925a5ca60015e053660013ac6945",
+    "G0014.404f925a74b30015e053660013ac6945"
+  ],
+  "no_road_data_changed": true,
+  "note": "No exact facade/garden claim. BGT/PDOK ground categories only; no private objects. No traffic/pedestrian route/terrain mutation."
+}
