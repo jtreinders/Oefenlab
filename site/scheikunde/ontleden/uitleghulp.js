@@ -41,7 +41,6 @@ export const HULP = {
     voorkennis: [{ naar: '../reactielab.html?tab=uitleg', tekst: 'Reactievergelijkingen', waarom: 'Daar leer je de vergelijking daarna kloppend maken.' }]
   },
   vervolg: [
-    { naar: '../verbranding/index.html', tekst: 'Verbranden en blussen', waarom: 'Daar zie je wat er gebeurt bij te weinig zuurstof.' },
-    { naar: '../metalen/index.html', tekst: 'Metalen', waarom: 'Daar lees je meer over metalen maken uit erts.' }
+    { naar: '../metalen/index.html', tekst: 'Metalen', waarom: 'Daar zie je hoe je een metaal uit erts haalt.' }
   ]
 };

@@ -75,7 +75,6 @@ export const HULP={
   },
 
   vervolg: [
-    { naar: './bloed.html', tekst: 'Buffer in je bloed', waarom: 'Daar zie je een buffer aan het werk in je lichaam.' },
-    { naar: '../titreerlab.html', tekst: 'Titreren', waarom: 'Daar bepaal je zelf een onbekende concentratie.' }
+    { naar: 'bloed.html', tekst: 'Buffer in je bloed', waarom: 'Daar zie je hoe een buffer de pH van je bloed bijna gelijk houdt.' }
   ]
 };

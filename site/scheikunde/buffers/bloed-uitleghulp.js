@@ -76,7 +76,6 @@ export const HULP={
   },
 
   vervolg: [
-    { naar: '../../biologie/ademhaling/ademhaling-vwo.html', tekst: 'Gaswisseling en hemoglobine', waarom: 'Daar gaat het verder over zuurstof en CO₂ in je lichaam.' },
-    { naar: '../evenwicht/index.html', tekst: 'Chemisch evenwicht', waarom: 'Daar verstoor je andere evenwichten.' }
+    { naar: '../../biologie/nieren/index.html', tekst: 'Nieren', waarom: 'Voor vwo: daar zie je hoe ook je nieren de pH van je bloed regelen.' }
   ]
 };

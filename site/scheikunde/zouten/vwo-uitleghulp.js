@@ -27,7 +27,7 @@ export const HULP = {
     meer: `<p>Kristalwater kun je <b>voelen en zien</b>. In een gipsverband zit poeder waaruit het grootste deel van het kristalwater is verdwenen. Maakt de verpleegkundige het nat, dan nemen de ionen weer water op in hun rooster. Er groeien nieuwe kristallen die in elkaar haken. Daarom wordt het gips hard, ook zonder dat het droogt. Er komt warmte bij vrij: dat voel je door het verband heen.</p>
 <p>Bij koper(II)sulfaat verandert de <b>kleur</b>. Met water rond het koper-ion is het blauw, zonder water is het wit.</p>`
   },
-  'zv-molair': {
+  'zv-molair': { voorkennis: [{ naar: '../formulelab.html', tekst: 'Formules en namen', waarom: 'Daar oefen je de formules van zouten.' }],
     snap: `<p>De punt in de formule is <b>geen keerteken</b>. Hij betekent: dit zout, <b>met daarbij</b> dit water. Je telt dus op. Het getal voor H₂O geldt voor het hele watermolecuul.</p>
 <p>Een voorbeeld met CoCl₂·6H₂O:</p>
 <div class="tabelvak"><table><tr><td>CoCl₂</td><td>58,93 + 2 × 35,45 = 129,83</td></tr><tr><td>6 H₂O</td><td>6 × 18,02 = 108,12</td></tr><tr><td><b>samen</b></td><td><b>237,95 g/mol</b></td></tr></table></div>
@@ -44,7 +44,7 @@ export const HULP = {
     snap: `<p>Hoe kan [Cl⁻] groter zijn dan de concentratie van het zout zelf? Je telt <b>andere deeltjes</b>. Het volume blijft gelijk, maar uit één formule-eenheid komen twee chloride-ionen. Vergelijk het met fietsen op een plein die je uit elkaar haalt.</p><div data-uh-anim="zv-fietsen"></div>
 <p>In de oplossing is het zout zelf er niet meer. [CaCl₂] vertelt alleen hoeveel je hebt opgelost.</p>`
   },
-  'zv-maken': {
+  'zv-maken': { voorkennis: [{ naar: '../chemisch-rekenlab/vwo.html', tekst: 'Chemisch rekenen (havo/vwo)', waarom: 'Daar oefen je rekenen met de mol.' }],
     snap: `<p>Volg de eenheden, dan kun je de volgorde niet verwisselen:</p>
 <ol><li>liter × mol per liter = <b>mol</b></li><li>mol × gram per mol = <b>gram</b></li></ol>
 <p>Waarom vul je aan <b>tot</b> de streep en doe je er niet gewoon 500 mL water bij? De concentratie gaat over het volume van de <b>oplossing</b>, niet van het water. Het opgeloste zout verandert het volume ook een beetje. Met 500 mL water kom je dus niet precies op 500 mL oplossing uit.</p>`
@@ -58,7 +58,7 @@ export const HULP = {
 <p>Met getallen: 2,0 mmol in 20 mL is 0,10 M. Komt er 30 mL bij, dan is het 2,0 / 50 = 0,040 M.</p>`
   },
   vervolg: [
-    { naar: '../chemisch-rekenlab/vwo.html?niveau=havo', tekst: 'Chemisch rekenen', waarom: 'Daar oefen je verder met mol, molaire massa en molverhouding.' },
-    { naar: '../evenwicht/index.html', tekst: 'Chemisch evenwicht', waarom: 'Daar zie je wat er gebeurt als een reactie niet helemaal afloopt.' }
+    { naar: '../evenwicht/index.html', tekst: 'Chemisch evenwicht', waarom: 'Daar zie je dat een reactie ook twee kanten op kan gaan.' },
+    { naar: '../analyse/index.html', tekst: 'Analysetechnieken', waarom: 'Daar bepaal je hoeveel van een stof er in een oplossing zit.' }
   ]
 };

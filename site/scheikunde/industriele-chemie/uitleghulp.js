@@ -145,8 +145,6 @@ export const HULP = {
   },
 
   vervolg: [
-    { naar: '../evenwicht/index.html', tekst: 'Chemisch evenwicht', waarom: 'Daar zie je hoe druk en temperatuur de opbrengst van een fabriek bepalen.' },
-    { naar: '../energie/index.html', tekst: 'Energie bij reacties', waarom: 'Daar reken je uit hoeveel warmte een proces kost of oplevert.' },
-    { naar: '../../techniek/procesindustrielab/index.html', tekst: 'Procestechniek', waarom: 'Daar zie je de apparaten achter de blokken van het schema.' }
+    { naar: '../../techniek/procesindustrielab/index.html', tekst: 'Procestechniek', waarom: 'Daar zie je hoe een fabriek pompen, vaten en regelingen gebruikt.' }
   ]
 };
