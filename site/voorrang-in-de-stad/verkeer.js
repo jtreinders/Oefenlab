@@ -348,7 +348,7 @@ export class Wereld {
     return { gap: best, vj }; }
   // Noodrem: ander verkeer remt voor de speler als die een botsing zelf niet meer kan of wil voorkomen, ook als de speler fout zit.
   // Vooruitkijken in stappen van 0,15 s: raken we elkaar als ik doorrijd, en scheelt remmen?
-  noodrem(v) { const p = this.speler; if (!p || v === p) return false; const P = p.nu ??= this.pos(p), A = v.nu ??= this.pos(v), d = hyp(P.x - A.x, P.y - A.y), V = Math.abs(p.v); if (d > 8 + (V + v.v) * 2.4 + v.S.len + p.S.len || Math.abs(P.z - A.z) > 2.5 || (v.v < .05 && V < .3) || !this.samen(p, v) && !p.vrij) return false;
+  noodrem(v) { const p = this.speler || this.explorateur; if (!p || v === p) return false; const P = p.nu ??= this.pos(p), A = v.nu ??= this.pos(v), d = hyp(P.x - A.x, P.y - A.y), V = Math.abs(p.v); if (d > 8 + (V + v.v) * 2.4 + v.S.len + p.S.len || Math.abs(P.z - A.z) > 2.5 || (v.v < .05 && V < .3) || !this.samen(p, v) && !p.vrij) return false;
     const wa = this.n.water, T = wa ? 6 : 2.4, dt = wa ? .3 : .15, sp = p.v, straal = v.S.br / 2 + p.S.br / 2 + (wa ? .5 : .2), draai = p.vrij ? Math.max(-1, Math.min(1, (p.sa || 0))) * Math.min(p.soort === 'fiets' ? .5 : .235, (p.soort === 'fiets' ? 3.4 : 6) / Math.max(1, V * V)) * sp : 0;
     const plek = (t) => { if (p.vrij) { const h = p.h + (wa ? 0 : draai * Math.min(t, .8)); return { x: p.x + Math.cos(p.h + (h - p.h) / 2) * sp * t, y: p.y + Math.sin(p.h + (h - p.h) / 2) * sp * t, h }; } const q = p.L.op(p.s + sp * t - p.S.len / 2); return { x: q.x, y: q.y, h: q.hoek }; };
     // raken de voertuigen elkaar als dit voertuig op plek s is en de speler op q? Geeft waar op mijn lengte (0 = voorkant, 1 = achterkant), of -1
