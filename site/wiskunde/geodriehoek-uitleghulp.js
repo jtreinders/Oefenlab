@@ -43,7 +43,7 @@
     return half(X, Y, 118) + (i ? L(X, Y, X + (links ? -160 : 160), Y, { d: 4 }) + L(X, Y, ...pk(X, Y, 165, links ? 120 : 60), { d: 4 }) + boog(X, Y, 118, van, tot, { k: '#c2410c', d: 7 }) + C(...pk(X, Y, 118, tot), 8, { k: 2 }) : '') + getallen(92, false, VAK) + getallen(138, true, BRUIN); } }));
 
   globalThis.HULP_GEODRIEHOEK = {
-    'scherp-stomp': {
+    'scherp-stomp': { voorkennis: [{ naar: '../rekenen/hoeken-figuren.html', tekst: 'Lijnen, hoeken en figuren', waarom: 'Daar leer je de namen van hoeken en lijnen.' }],
       snap: `<p>Je weet niet zeker of een hoek groter is dan 90°? Pak een <b>blad papier</b>. De hoek van het papier is precies 90°.</p>
 <p>Leg hem op het hoekpunt. Steekt het andere been erbuiten, dan is de hoek stomp.</p>${anim('geo-papier')}`
     },

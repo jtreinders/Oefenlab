@@ -148,7 +148,8 @@ const HULP={
   'fout-plek':{geen:'fout en goed staan naast elkaar; rij keer kolom staat in de animatie bij Matrix keer vector'},
   'fout-teken':{geen:'fout en goed staan naast elkaar met dezelfde getallen'},
   'fout-inverse':{geen:'fout en goed staan naast elkaar met dezelfde matrix'},
-  vervolg:[
-    {naar:'vectoren.html',tekst:'Vectoren en coördinaten',waarom:'Een kolom van een matrix is een vector.'},
-    {naar:'complexe-getallen.html',tekst:'Complexe getallen',waarom:'Ook daarmee kun je het vlak draaien en vergroten.'}]
+  vervolg: [
+    { naar: 'complexe-getallen.html', tekst: 'Rekenen met complexe getallen', waarom: 'Vermenigvuldigen met een complex getal is ook draaien en rekken.' },
+    { naar: 'groepen-permutaties.html', tekst: 'Groepen en permutaties', waarom: 'Daar onderzoek je wat er gebeurt als je draaien en spiegelen na elkaar doet.' }
+  ]
 };

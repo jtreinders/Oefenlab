@@ -254,10 +254,8 @@ const HULP={
   'gp-f-orde':{geen:'fout en goed staan naast elkaar; de hulp staat bij Orde: wanneer is alles terug?'},
   'gp-f-even':{geen:'fout en goed staan naast elkaar; de hulp staat bij Even en oneven'},
   'gp-f-lagrange':{geen:'fout en goed staan naast elkaar; de hulp staat bij Andersom klopt het niet altijd'},
-  vervolg:[
-    {naar:'getaltheorie.html',tekst:'Getaltheorie',waarom:'Daar reken je verder met resten, inversen en de stelling van Euler.'},
-    {naar:'poolvorm-euler.html',tekst:'Poolvorm en Euler',waarom:'Daar is draaien hetzelfde als vermenigvuldigen met een complex getal.'},
-    {naar:'logica-bewijzen.html',tekst:'Logica, verzamelingen en bewijzen',waarom:'Daar oefen je de bewijzen die je bij groepen nodig hebt.'}
+  vervolg: [
+    { naar: 'poolvorm-euler.html', tekst: 'Poolvorm en Euler', waarom: 'Daar liggen de wortels van een getal als hoekpunten op een cirkel. Dit gaat verder dan de vwo-stof.' }
   ]
 };
 /* Een kring breekt niet af aan het eind van een regel. */

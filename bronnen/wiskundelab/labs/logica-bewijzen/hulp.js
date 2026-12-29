@@ -255,7 +255,7 @@ const HULP={
   'wortel-twee':{
     snap:`<p>Het lastige stuk is het einde. Waarom is het erg dat a en b allebei even zijn? Kijk naar de <b>breuk</b>.</p>${lbA('lb-halveren')}<p>En waarom is a even als a² even is? Omdat een oneven getal keer een oneven getal altijd oneven is.</p>`,
     meer:`<p>Bij √3 werkt hetzelfde bewijs met “deelbaar door 3” in plaats van “even”. Bij √4 gaat het mis, en maar goed ook, want √4 = 2. Uit “a² is deelbaar door 4” volgt namelijk niet dat a deelbaar is door 4. Neem maar a = 2. De stap werkt bij elk <b>priemgetal</b>.</p>`},
-  'priemgetallen':{
+  'priemgetallen':{ voorkennis: [{ naar: '../rekenen/delers-veelvouden.html', tekst: 'Delers en veelvouden', waarom: 'Daar onderzoek je of een getal deelbaar is.' }],
     snap:`<p>Waarom is die <b>+ 1</b> zo slim? Leg de blokjes in groepjes en kijk wat er overblijft.</p>${lbA('lb-rest')}<p>De rest is bij elk getal uit de lijst 1. Dus geen enkel getal uit de lijst past er precies in.</p>`,
     meer:`<p>Pas op: het nieuwe getal hoeft zelf <b>geen</b> priemgetal te zijn. Bij de lijst 2, 3, 5, 7, 11, 13 krijg je 30031 = 59 · 509. Het bewijs klopt dan nog steeds: 59 en 509 zijn priemgetallen die niet in de lijst stonden. Dit bewijs is meer dan tweeduizend jaar oud en komt van Euclides.</p>`},
   'dominostenen':{
@@ -288,8 +288,9 @@ const HULP={
   'fout-letter':{geen:'fout en goed staan naast elkaar; het beeld met twee groepen blokjes staat bij Een direct bewijs'},
   'fout-basis':{
     snap:`<p>Je kunt een perfecte rij neerzetten en toch gebeurt er niets.</p>${lbA('lb-geenduw')}<p>Controleer daarom bij elk inductiebewijs twee dingen: valt de eerste steen, en gooit elke steen de volgende om?</p>`},
-  vervolg:[
-    {naar:'../techniek/logische-schakelingen/index.html',tekst:'Logische schakelingen',waarom:'Daar bouw je met dezelfde waarheidstabellen echte schakelingen van poorten.'},
-    {naar:'imaginaire-getallen.html',tekst:'Imaginaire getallen',waarom:'Een nieuw soort getal. Ook daar volg je de regels precies en kijk je wat eruit komt.'},
-    {naar:'herleidlab.html',tekst:'Herleiden',waarom:'Haakjes wegwerken en buiten haakjes halen heb je in bijna elk bewijs nodig.'}]
+  vervolg: [
+    { naar: '../techniek/logische-schakelingen/index.html', tekst: 'Logische schakelingen', waarom: 'Daar bouw je en, of en niet na met schakelingen.' },
+    { naar: 'getaltheorie.html', tekst: 'Getaltheorie', waarom: 'Daar gebruik je bewijzen bij resten en delers.' },
+    { naar: 'cirkels-bewijzen.html', tekst: 'Cirkels en bewijzen', waarom: 'Daar bouw je zelf een bewijs in de meetkunde.' }
+  ]
 };
