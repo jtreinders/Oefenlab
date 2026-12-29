@@ -96,7 +96,7 @@ export class Net {
   keuzes(k, i, soort) { if (this.water && k.ar.length === 1) return [0]; /* keren aan het eind */ const u = []; k.ar.forEach((a, j) => { if (j !== i && this.mag(this.wegen[a.e], this.uit(a), soort) && Math.abs(this.hoek(k, i, j)) < (this.water ? 3 : soort==='geledebus'?1.7:2.5) && (soort!=='geledebus'||busHoofdweg(this.wegen[a.e])&&this.busBocht(k,i,j))) u.push(j); }); return u; }
   // Scharnier past alleen als de werkelijke rijlijn voor de hele combinatie ruim genoeg is.
   // Cache per knoop/arm; gewone auto's en fietsen blijven dezelfde routekeuzes gebruiken.
-  busBocht(k,i,j){const C=this.busBochten??=new Map(),key=k.id*1024+i*64+j;if(C.has(key))return C.get(key);
+  busBocht(k,i,j){if(k.ar.length>6)return false;const C=this.busBochten??=new Map(),key=k.id*1024+i*64+j;if(C.has(key))return C.get(key);
     const a=k.ar[i],b=k.ar[j],A=this.lijn(a.e,this.in(a),'geledebus'),B=this.lijn(b.e,this.uit(b),'geledebus'),L=new Lijn();
     L.voeg(A,8);const voor=L.len;L.voeg(this.vb(k,i,j,'geledebus').pts,8);const na=L.len;L.voeg(B,8);
     let ok=voor>=20&&L.len-na>=20;for(let s=Math.max(GELEED.lengte,voor-3);ok&&s<=Math.min(L.len,na+GELEED.lengte+3);s+=.5){const H=busHouding(L.op(s),L.op(s-GELEED.scharnier),L.op(s-GELEED.lengte));if(!Number.isFinite(H.knik)||Math.abs(H.knik)>.94)ok=false;}
@@ -375,7 +375,7 @@ export class Wereld {
   stap(dt) {
     this.t += dt; const n = this.n; this.live?.stap(this);
     this.straks = this.straks.filter(x => { if (x.op > this.t) return true; if (this.v.some(j => { const a = j.L.op(j.s), b = x.v.L.op(x.v.s); return hyp(a.x - b.x, a.y - b.y) < 7; })) return this.t - x.op < 2; this.v.push(x.v); return false; });
-    for (const v of this.v) { v.nu = this.pos(v); const kp = this.pasNu(v); if (!v.speler && !v.spook && kp && v.s > kp.s0 - 1 && v.wacht > (n.water ? 35 : 11) && !this.rood(v, kp)) v.spook = kp; else if (v.spook && kp !== v.spook) v.spook = null; // knoop op het kruispunt lost zichzelf op
+    for (const v of this.v) { v.nu = this.pos(v); const kp = this.pasNu(v); if (!v.speler && v.soort!=='geledebus' && !v.spook && kp && v.s > kp.s0 - 1 && v.wacht > (n.water ? 35 : 11) && !this.rood(v, kp)) v.spook = kp; else if (v.spook && kp !== v.spook) v.spook = null; // knoop op het kruispunt lost zichzelf op
       v.gr = this.grens(v); if (!v.speler) while (v.L.len - v.s < 60 && !v.dood) { const q = this.verder(v); if (q === null) break; if (!q) v.dood = true; } }
     for (const v of this.v) { if (v.vrij) { v.vl = this.voorligger(v); continue; } const { S } = v, g = v.gr, vl = v.speler && v.gas ? this.voorligger(v) : this.voorligger(v); v.vl = vl; let acc = v.v > g ? -Math.min(S.b, (v.v - g) * 2.5) : S.a * (1 - (v.v / g) ** 4);
       if (vl.gap < 30 || vl.gap < v.v * 3.4) { const d = (v.soort === 'fiets' ? .8 : 1.5) + Math.max(0, v.v * (v.v > 15 ? 1.1 : .7) + v.v * (v.v - vl.vj) / (2 * Math.sqrt(S.a * S.b))); if (!v.speler || vl.vj > 0 || vl.gap > 0) if (!v.speler || vl.vj > .01) acc = Math.min(acc, S.a * (1 - (v.v / g) ** 4 - (d / Math.max(.1, vl.gap)) ** 2)); else if (vl.gap < 1.2) acc = Math.min(acc, -v.v * 4); }

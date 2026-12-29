@@ -1,6 +1,6 @@
 // Gedeeld scharnier voor beeld en botsingsvakken. Illustratief 18 m lagevloermodel.
 export const GELEED=Object.freeze({lengte:18,breedte:2.55,scharnier:10.15,voor:10.15,achter:7.85,balg:.35});
-export const busHoofdweg=w=>w?.t==='RB'&&w.f>=3&&w.f<=5&&w.w>=6.8&&w.au;
+export const busHoofdweg=w=>w?.t==='RB'&&w.f>=3&&w.f<=5&&w.w>=6.8&&w.au&&!w.e;
 const hoek=(y,x)=>Math.atan2(y,x);
 const norm=h=>Math.atan2(Math.sin(h),Math.cos(h));
 export function busHouding(a,k,b){
