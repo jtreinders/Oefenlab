@@ -373,7 +373,7 @@ export const HULP = {
     vervolg: [{ naar: 'delen.html', tekst: 'Delen en rest', waarom: 'Daar oefen je delen op de manier van nu.' }, { naar: 'klassieke-breuken.html', tekst: 'Klassiek rekenen met breuken', waarom: 'Een deling met rest kun je ook als breuk schrijven.' }]
   },
   priemgetallen: {
-    'deelbaar-wat': { snap: '<p><b>Deelbaar</b> betekent: je kunt er volle rijen van maken en er blijft niets over. Je ziet het als je met blokjes gaat leggen.</p><div data-uh-anim="kl-rijen"></div><p>Bij deelbaar gaat het alleen om de rest. Hoe groot de uitkomst is, maakt niet uit.</p>' },
+    'deelbaar-wat': { snap: '<p><b>Deelbaar</b> betekent: je kunt er volle rijen van maken en er blijft niets over. Je ziet het als je met blokjes gaat leggen.</p><div data-uh-anim="kl-rijen"></div><p>Bij deelbaar gaat het alleen om de rest. Hoe groot de uitkomst is, maakt niet uit.</p>', voorkennis: [{ naar: 'delen.html', tekst: 'Delen en rest', waarom: 'Daar oefen je eerst delen met een rest.' }] },
     'deelbaar-laatste': { snap: '<p>Waarom hoef je bij 2, 5 en 10 niet naar de andere cijfers te kijken? Omdat <b>tientallen</b> altijd vanzelf goed uitkomen.</p><div data-uh-anim="kl-laatste"></div><p>Bij 5 gaat het net zo: een staaf van 10 is precies twee vijftallen.</p>' },
     'deelbaar-cijfersom': { snap: '<p>Cijfers optellen lijkt een trucje. Toch zit er iets eenvoudigs achter: 10 is <b>9 + 1</b>.</p><div data-uh-anim="kl-cijfersom"></div><p>Met honderdtallen gaat het net zo, want 100 is 99 + 1. Elk honderdtal laat dus ook 1 blokje over.</p>' },
     'deelbaar-cijfers': { snap: '<p>Bij 4 kijk je naar twee cijfers en bij 8 naar drie. Dat komt doordat <b>100</b> precies in viertallen past en 1000 precies in achttallen.</p><div data-uh-anim="kl-viertallen"></div><p>10 past niet in viertallen. Daarom is één cijfer hier niet genoeg.</p>' },
@@ -400,7 +400,7 @@ export const HULP = {
     vervolg: [{ naar: 'klassieke-breuken.html', tekst: 'Klassiek rekenen met breuken', waarom: 'Daar gebruik je het kgv om breuken gelijknamig te maken.' }, { naar: 'getalproeven.html', tekst: 'Negenproef en elfproef', waarom: 'Daar gebruik je de cijfersom om sommen te controleren.' }]
   },
   'klassiek-cijferen': {
-    op: { snap: '<p>Wat is dat kleine cijfer dat je onthoudt? Het is een <b>nieuwe staaf van 10</b>. Die hoort bij de tientallen en niet bij de losse blokjes.</p><div data-uh-anim="kl-onthouden"></div><p>Tel hem daarom mee in de volgende kolom. Vergeet je hem, dan kom je precies 10 te laag uit.</p>' },
+    op: { snap: '<p>Wat is dat kleine cijfer dat je onthoudt? Het is een <b>nieuwe staaf van 10</b>. Die hoort bij de tientallen en niet bij de losse blokjes.</p><div data-uh-anim="kl-onthouden"></div><p>Tel hem daarom mee in de volgende kolom. Vergeet je hem, dan kom je precies 10 te laag uit.</p>', voorkennis: [{ naar: 'optellen-aftrekken.html', tekst: 'Optellen en aftrekken', waarom: 'Daar oefen je kleinere sommen eerst uit je hoofd.' }] },
     af: { snap: '<p><b>Lenen</b> is eigenlijk wisselen. Je krijgt er niets bij. Je breekt een staaf van 10 in losse blokjes.</p><div data-uh-anim="kl-lenen"></div><p>Draai nooit het bovenste en onderste cijfer om. 3 − 7 is iets anders dan 7 − 3.</p>' },
     nul: { snap: '<p>Waar komen die <b>negens</b> vandaan? Doe het met geld. Je moet twee keer wisselen, want er zijn geen tientjes.</p><div data-uh-anim="kl-nullen"></div><p>Bij nog meer nullen gaat het steeds zo door. Elke nul in het midden wordt een 9. Alleen de laatste plek wordt 10.</p>' },
     keer: { snap: '<p>Waarom komt er een nul achter de tweede rij? Teken de som als een <b>tuin</b> en knip hem in twee stukken.</p><div data-uh-anim="kl-tuin"></div><p>In de tweede rij reken je niet met 1, maar met 10. De nul zorgt dat elk cijfer op de goede plek staat.</p>' },
@@ -412,7 +412,7 @@ export const HULP = {
     elf: { snap: '<p>Waarom trek je hier soms cijfers <b>af</b>? Omdat 10 net te klein is voor een groep van 11. Elk tiental heeft een gat.</p><div data-uh-anim="kl-elf"></div><p>Bij 100 is het weer plus, want 100 is 99 + 1 en 99 is 9 × 11. Zo wisselen plus en min elkaar af.</p>' },
     blind: { snap: '<p>Een proef kan een fout <b>missen</b>. Op de klok zie je waarom: na precies één hele ronde sta je weer op dezelfde plek.</p><div data-uh-anim="kl-ronde"></div><p>Een fout van 9 maak je snel. Dat gebeurt bijvoorbeeld als je twee cijfers verwisselt, zoals 23 en 32.</p>' },
     deel: { snap: '<p>Een deling controleer je door de film <b>terug te draaien</b>. Delen en vermenigvuldigen zijn elkaars tegengestelde.</p><div data-uh-anim="kl-dozen"></div><p>Met de resten doe je hetzelfde: rest van de deler keer rest van de uitkomst.</p>' },
-    vervolg: [{ naar: 'klassiek-cijferen.html', tekst: 'Cijferen', waarom: 'Maak daar een som en controleer hem met een proef.' }]
+    vervolg: [{ naar: 'staartdelen.html', tekst: 'Staartdelen', waarom: 'Maak daar een deling en controleer hem met de negenproef.' }]
   },
   'klassieke-breuken': {
     kgv: { snap: '<p>Gelijknamig maken is <b>dezelfde maat snijden</b>. Snijd twee repen zo, dat alle stukjes even groot worden.</p><div data-uh-anim="kl-strepen"></div><p>Je kunt ook 24 stukjes maken. Dat klopt ook, maar met 12 heb je minder werk.</p>',
@@ -425,11 +425,11 @@ export const HULP = {
     vervolg: [{ naar: 'verhoudingen.html', tekst: 'Verhoudingen', waarom: 'Daar los je zulke sommen op met een verhoudingstabel.' }]
   },
   worteltrekken: {
-    kwadraat: { snap: '<p>Een wortel is de <b>zijde van een vierkant</b>. Je kent het aantal tegels en zoekt hoe lang de zijde is. Bouw het plein in stappen.</p><div data-uh-anim="kl-plein"></div><p>De twee randen verklaren waarom je op papier de wortel tot nu toe verdubbelt: er is een rand rechts en een rand onder.</p>' },
+    kwadraat: { snap: '<p>Een wortel is de <b>zijde van een vierkant</b>. Je kent het aantal tegels en zoekt hoe lang de zijde is. Bouw het plein in stappen.</p><div data-uh-anim="kl-plein"></div><p>De twee randen verklaren waarom je op papier de wortel tot nu toe verdubbelt: er is een rand rechts en een rand onder.</p>', voorkennis: [{ naar: 'machten-wortels.html', tekst: 'Machten en wortels', waarom: 'Daar leer je wat een kwadraat en een wortel zijn.' }] },
     nul: { snap: '<p>Soms is de rest te klein voor een nieuwe rand. Dan schrijf je een <b>0</b> en ga je verder met een smallere rand.</p><div data-uh-anim="kl-rand"></div><p>Sla je de 0 over, dan staat er 12 in plaats van 102. Dat scheelt nogal!</p>' },
     komma: { snap: '<p>De meeste wortels komen nooit precies uit. Je kunt ze wel steeds beter <b>insluiten</b> tussen twee getallen.</p><div data-uh-anim="kl-zoom"></div><p>Je kapt af: je schrijft het laatste cijfer op dat nog past. 1,73 is dus een beetje te klein.</p>' },
     invoer: { snap: '<p>Waarom neem je cijfers in <b>paren</b>? Kijk naar een vierkante meter. De zijde deel je in 10, maar dan krijg je 100 vakjes.</p><div data-uh-anim="kl-paar"></div><p>Eén cijfer in de wortel hoort dus bij twee cijfers onder de wortel, aan beide kanten van de komma.</p>' },
-    vervolg: [{ naar: 'machten-wortels.html', tekst: 'Machten en wortels', waarom: 'Daar oefen je bekende kwadraten en schatten.' }, { naar: '../wiskunde/pythagoraslab.html', tekst: 'Stelling van Pythagoras', waarom: 'Daar heb je wortels nodig om een zijde uit te rekenen.' }]
+    vervolg: [{ naar: '../wiskunde/pythagoraslab.html', tekst: 'Stelling van Pythagoras', waarom: 'Daar heb je wortels nodig om een zijde uit te rekenen.' }]
   }
 };
 

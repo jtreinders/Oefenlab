@@ -119,7 +119,7 @@ zet('mt-brood', maak({ naam: 'Rozijnen in rijzend deeg raken steeds verder van e
   teken: s => { const cx = 180, cy = 108, m = s.s; return `<ellipse cx="${cx}" cy="${cy}" rx="${(68 * m).toFixed(1)}" ry="${(46 * m).toFixed(1)}" fill="#f3d9a8" stroke="${BRUIN}" stroke-width="3"/>` + (s.t > .5 ? pijl(cx + 30 * m, cy - 10 * m, cx + 7, cy - 3, { k: ROOD, d: 3 }) : '') + M.brood.map(([x, y], i) => `<ellipse cx="${(cx + x * m).toFixed(1)}" cy="${(cy + y * m).toFixed(1)}" rx="7" ry="5.5" fill="${i ? '#5b3a4a' : VAK}" stroke="${INKT}" stroke-width="1.5"/>`).join('') + T(cx, cy + 24 , 'wij', { m: 15, k: VAK }); } }));
 
 export const HULP = {
-  'stappen-0': { snap: '<p>10⁰ is 1. Dat voelt vreemd, want waar blijft de 10? Kijk naar de <b>rij</b> en ga steeds één stap terug.</p><div data-uh-anim="mt-rij"></div><p>De exponent telt hoe vaak je een 1 met 10 vermenigvuldigt. Bij 0 doe je dat geen enkele keer. Dan blijft de 1 over.</p>' },
+  'stappen-0': { snap: '<p>10⁰ is 1. Dat voelt vreemd, want waar blijft de 10? Kijk naar de <b>rij</b> en ga steeds één stap terug.</p><div data-uh-anim="mt-rij"></div><p>De exponent telt hoe vaak je een 1 met 10 vermenigvuldigt. Bij 0 doe je dat geen enkele keer. Dan blijft de 1 over.</p>', voorkennis: [{ naar: '../../rekenen/machten-wortels.html', tekst: 'Machten en wortels', waarom: 'Daar oefen je eerst met kleine machten.' }] },
   'stappen-1': { snap: '<p>Eén erbij in de exponent lijkt weinig. Toch wordt alles meteen <b>10 keer</b> zo groot. Bouw het met blokjes.</p><div data-uh-anim="mt-groei"></div><p>Twee erbij in de exponent is dus 10 × 10 = 100 keer zo groot.</p>' },
   'stappen-2': { geen: 'zelfde stap als hiervoor; de nullen tellen staat in de tekst' },
   'stappen-3': { snap: '<p>Een <b>min</b> in de exponent maakt het getal niet negatief. Het betekent: delen in plaats van vermenigvuldigen. Snijd maar mee.</p><div data-uh-anim="mt-klein"></div><p>Je kunt zo altijd doorgaan. De stukjes worden steeds kleiner, maar nooit 0.</p>' },
@@ -143,6 +143,5 @@ export const HULP = {
   'kosmos-2': { snap: '<p>Een <b>lichtjaar</b> is geen tijd, maar een afstand. Net als "een uur lopen" iets zegt over hoe ver het is.</p><div data-uh-anim="mt-licht"></div><p>Eén lichtjaar is ongeveer 9,5 × 10¹⁵ meter. Dat is 9,5 biljoen kilometer.</p>' },
   'kosmos-3': { snap: '<p>Het heelal is 13,8 miljard jaar oud. Hoe kan het dan 93 miljard lichtjaar breed zijn? Denk aan <b>rijzend brood</b> met rozijnen.</p><div data-uh-anim="mt-brood"></div><p>Het brood heeft een rand en een midden. Van het heelal weten we dat niet. Daar klopt de vergelijking dus niet.</p>' },
   vervolg: [
-    { naar: '../van-atoom-tot-heelal/index.html', tekst: 'Van atoom tot heelal', waarom: 'Daar zoom je zelf door alle maten heen.' },
-    { naar: '../../rekenen/machten-wortels.html', tekst: 'Machten en wortels', waarom: 'Daar oefen je rekenen met machten.' }]
+    { naar: '../van-atoom-tot-heelal/index.html', tekst: 'Van atoom tot heelal', waarom: 'Daar zoom je zelf door alle maten heen.' }]
 };

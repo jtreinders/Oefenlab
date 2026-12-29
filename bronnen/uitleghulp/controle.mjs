@@ -149,10 +149,13 @@ const onderbouwBio = (naam, pagina, map, hulpnaam, stappen) => ({ naam, vak: 'bi
 const UITLEG_ID = /\{id: '([^']+)', (?:niv: 'vwo', )?titel:/g;
 
 /* Rekenlabs: een stap is hier een vaardigheid (één knop per vaardigheid). Hulp voor alle rekenlabs staat in één bestand; vaardigheden uit site/rekenen/labs.js. */
-const { labPerId } = await laad('site/rekenen/labs.js'), REKENHULP = (await laad('site/wiskunde/rekenlab/uitleg/hulp.mjs')).HULP;
+const { labPerId, leerlijn } = await laad('site/rekenen/labs.js'), { skills: REKENSKILLS } = await laad('site/wiskunde/rekenlab/skills.mjs'), REKENHULP = (await laad('site/wiskunde/rekenlab/uitleg/hulp.mjs')).HULP;
 Object.assign(window.UitlegHulp.animaties, (await laad('site/wiskunde/rekenlab/uitleg/hulp-animaties.mjs')).ANIMATIES);
 const rekenen = id => { const lab = labPerId.get(id); return { naam: 'Rekenen, ' + lab.titel, vak: 'rekenen', pagina: `rekenen/${id}.html`,
   stappen: () => lab.vaardigheden,
+  /* Voorkennis en vervolg staan bij rekenlabs bovenaan de pagina (site/rekenen/lab.js), niet in de hulp. */
+  leerlijn: () => { const { voorkennis, vervolg } = leerlijn(id, REKENSKILLS), eigen = l => resolve(SITE, `rekenen/${l.id}.html`);
+    return { voor: voorkennis.map(eigen), na: [...vervolg.map(eigen), ...[...lab.verder || [], ...lab.wiskunde || []].map(([, p]) => resolve(SITE, p))] }; },
   hulp: async () => Object.fromEntries(Object.entries(REKENHULP).filter(([k]) => lab.vaardigheden.includes(k))) }; };
 const REKENLABS = ['hele-getallen', 'optellen-aftrekken', 'tafels', 'delen', 'rekenregels', 'delers-veelvouden', 'breuken', 'rekenen-met-breuken', 'kommagetallen', 'rekenen-met-kommagetallen', 'negatieve-getallen', 'machten-wortels', 'schatten-rekenmachine', 'procenten', 'verhoudingen', 'breuk-van-hoeveelheid', 'procentuele-verandering', 'snelheid-prijs', 'geld-budget', 'schaal', 'maten-omrekenen', 'tijd', 'omtrek-oppervlakte', 'cirkel', 'inhoud', 'ruimtefiguren', 'hoeken-figuren', 'plaats-symmetrie', 'pythagoras', 'tabellen', 'groei', 'patronen', 'grafieken', 'diagrammen', 'gemiddelde', 'kans', 'meten', 'formules', 'vergelijkingen'];
 
@@ -546,8 +549,14 @@ const inRekenlab = new Set(REKENLABS.flatMap(id => labPerId.get(id).vaardigheden
 let fouten = 0; const fout = t => { fouten++; console.log('FOUT  ' + t); };
 const regels = [];
 for (const id of Object.keys(REKENHULP)) if (!inRekenlab.has(id)) fout(`Rekenen: hulp voor ${id}, maar het lab staat niet in REKENLABS`);
-const OP_ORDE = new Set(['natuurkunde', 'wiskunde', 'scheikunde', 'biologie', 'techniek', 'aardrijkskunde', 'nederlands', 'hoger onderwijs', 'lichamelijke opvoeding', 'maatschappijleer', 'geschiedenis']);
-const BEGINLAB = { 'Starten met NaSk': 'het eerste lab van het vak', 'Zelfstandig naamwoord': 'de eerste woordsoort', 'Werkwoord': 'het begin van werkwoorden en zinsdelen',
+/* Links naar andere labs, als volledig pad: uit de hulp van het lab, of uit de leerlijn (rekenlabs). */
+const verband = (lab, stappen, H) => {
+  const zonderIndex = p => p.replace(/\/index\.html$/, ''), pad = v => zonderIndex(resolve(dirname(resolve(SITE, lab.pagina)), v.naar.split(/[?#]/)[0]));
+  if (lab.leerlijn) { const l = lab.leerlijn(); return { voor: l.voor.map(zonderIndex), na: l.na.map(zonderIndex) }; }
+  return { voor: stappen.flatMap(id => H[id]?.voorkennis || []).filter(v => v.naar).map(pad), na: (H.vervolg || []).filter(v => v.naar).map(pad) };
+};
+const OP_ORDE = new Set(['natuurkunde', 'wiskunde', 'scheikunde', 'biologie', 'techniek', 'aardrijkskunde', 'nederlands', 'hoger onderwijs', 'lichamelijke opvoeding', 'maatschappijleer', 'geschiedenis', 'rekenen']);
+const BEGINLAB = { 'Rekenen, Hele getallen': 'het begin van rekenen', 'Starten met NaSk': 'het eerste lab van het vak', 'Zelfstandig naamwoord': 'de eerste woordsoort', 'Werkwoord': 'het begin van werkwoorden en zinsdelen',
   'Teksten lezen': 'het eerste leeslab', 'Nederlands leren (NT2)': 'het begin voor wie Nederlands leert',
   ...Object.fromEntries(['Voetbal', 'Volleybal', 'Basketbal', 'Handbal', 'Hockey', 'Korfbal'].map(naam => [naam, 'spelregels; daar is geen leerstof voor nodig'])) };
 /* Labs die bewust geen vervolg tonen, met de reden. */
@@ -579,8 +588,8 @@ for (const lab of LABS) {
   (H.vervolg || []).forEach(v => link(v, 'vervolg'));
   /* Vakken die op orde zijn (#2810): elk lab heeft voorkennis (of is een beginlab) en een vervolg, en een lab is nooit allebei. */
   if (OP_ORDE.has(lab.vak)) {
-    const pad = v => resolve(map, v.naar.split(/[?#]/)[0]).replace(/\/index\.html$/, ''), na = (H.vervolg || []).filter(v => v.naar).map(pad);
-    const voor = stappen.flatMap(id => H[id]?.voorkennis || []).filter(v => v.naar).map(pad);
+    const { voor, na } = verband(lab, stappen, H);
+    if (lab.leerlijn) for (const p of [...voor, ...na]) if (!existsSync(p) && !existsSync(resolve(p, 'index.html'))) fout(`${lab.naam}: ${p.slice(SITE.length + 1)} bestaat niet`);
     if (!voor.length && !BEGINLAB[lab.naam]) fout(`${lab.naam}: geen voorkennis uit een ander lab`);
     if (!na.length && !ZONDER_VERVOLG[lab.naam]) fout(`${lab.naam}: geen vervolg naar een ander lab`);
     for (const p of na) if (voor.includes(p)) fout(`${lab.naam}: ${p.slice(SITE.length + 1)} is voorkennis én vervolg`);
@@ -593,8 +602,7 @@ for (const r of regels) console.log(`${fouten ? '  ' : 'ok'}  ${r.lab.naam}: ${r
 if (process.argv.includes('--verbanden')) {
   const wil = process.argv[process.argv.indexOf('--verbanden') + 1], tel = {};
   for (const r of regels) {
-    const H = r.lab.H, pad = v => resolve(dirname(resolve(SITE, r.lab.pagina)), v.naar.split(/[?#]/)[0]).slice(SITE.length + 1).replace(/\/index\.html$/, '');
-    const voor = [...new Set(r.stappen.flatMap(id => H[id]?.voorkennis || []).filter(v => v.naar).map(pad))], na = (H.vervolg || []).filter(v => v.naar).map(pad);
+    const kort = p => p.slice(SITE.length + 1), { voor: v0, na: n0 } = verband(r.lab, r.stappen, r.lab.H), voor = [...new Set(v0)].map(kort), na = n0.map(kort);
     const t = tel[r.lab.vak] ??= { labs: 0, voorkennis: 0, vervolg: 0, beide: 0 };
     t.labs++; if (voor.length) t.voorkennis++; if (na.length) t.vervolg++; if (voor.length && na.length) t.beide++;
     if (wil === r.lab.vak) console.log(`${r.lab.naam} (${r.lab.pagina})\n    voorkennis: ${voor.join(', ') || '-'}\n    vervolg:    ${na.join(', ') || '-'}`);
