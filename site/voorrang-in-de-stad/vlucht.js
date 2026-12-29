@@ -8,7 +8,9 @@ export class Vlucht {
   draai(rad) { this.richting = Math.atan2(Math.sin(this.richting + rad), Math.cos(this.richting + rad)); }
   // Graden omlaag vanaf de horizon; de kijkhoek verandert nooit hoogte of beweging.
   zetKijkhoek(graden) { if (Number.isFinite(graden)) this.kijkhoek = clamp(graden, ...KIJKHOEK); }
-  kantel(delta) { if (Number.isFinite(delta)) this.zetKijkhoek(this.kijkhoek + delta); }
+  // Oude app: de drag gebruikte de horizontale/verticale verhouding, niet graden.
+  kantel(delta) { if (Number.isFinite(delta)) this.zetKijkhoek(Math.atan2(1, clamp(1 / Math.tan(this.kijkhoek * Math.PI / 180) + delta, .12, .58)) * 180 / Math.PI); }
+  kantelGraden(delta) { if (Number.isFinite(delta)) this.zetKijkhoek(this.kijkhoek + delta); }
   zetHoogte(m) { if (Number.isFinite(m)) this.hoogte = clamp(m, ...LIM); }
   stil() { this.auto = false; this.snelheid = 0; }
   stap(dt, invoer, gedekt) {

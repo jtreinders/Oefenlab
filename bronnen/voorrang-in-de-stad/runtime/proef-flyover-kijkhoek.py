@@ -9,8 +9,8 @@ from urllib.parse import urlparse,unquote
 from playwright.sync_api import sync_playwright
 
 def main():
- p=argparse.ArgumentParser(description=__doc__);p.add_argument('--runtime',type=Path,required=True);p.add_argument('--data',type=Path,required=True);p.add_argument('--output',type=Path,required=True);p.add_argument('--chromium',type=Path);p.add_argument('--city',default='zuidhorn');p.add_argument('--layout',choices=['desktop','portrait','landscape','all'],default='all');a=p.parse_args();runtime=a.runtime.resolve();data=a.data.resolve();out=a.output.resolve();out.mkdir(parents=True,exist_ok=True)
- layouts={'desktop':(1280,720,False),'portrait':(390,844,True),'landscape':(844,390,True)};wanted=list(layouts) if a.layout=='all' else [a.layout];all_results={}
+ p=argparse.ArgumentParser(description=__doc__);p.add_argument('--runtime',type=Path,required=True);p.add_argument('--data',type=Path,required=True);p.add_argument('--output',type=Path,required=True);p.add_argument('--chromium',type=Path);p.add_argument('--city',default='zuidhorn');p.add_argument('--legacy-dir',type=Path);p.add_argument('--legacy-files',default='',help='Komma-gescheiden oude app.js/index.html/vlucht.js uit dezelfde runtimebasis');p.add_argument('--layout',choices=['desktop','portrait','landscape','all'],default='all');a=p.parse_args();runtime=a.runtime.resolve();data=a.data.resolve();out=a.output.resolve();out.mkdir(parents=True,exist_ok=True)
+ layouts={'desktop':(1280,720,False),'portrait':(390,844,True),'landscape':(844,390,True)};wanted=list(layouts) if a.layout=='all' else [a.layout];all_results={};legacy=set(filter(None,a.legacy_files.split(',')));assert legacy<=set(['app.js','index.html','vlucht.js']);assert not legacy or a.legacy_dir
  with sync_playwright() as pw:
   launch={'headless':True,'args':['--no-sandbox','--disable-dev-shm-usage','--use-gl=angle','--use-angle=swiftshader','--enable-unsafe-swiftshader']}
   if a.chromium:launch['executable_path']=str(a.chromium)
@@ -22,7 +22,7 @@ def main():
    def req(r):
     u=urlparse(r.request.url)
     if u.hostname!='audit.local':missing.append({'external':r.request.url});r.abort();return
-    n=unquote(u.path.removeprefix('/voorrang-in-de-stad/')) or 'index.html';f=locate(runtime,n) or locate(data,n)
+    n=unquote(u.path.removeprefix('/voorrang-in-de-stad/')) or 'index.html';f=locate(a.legacy_dir.resolve(),n) if n in legacy else locate(runtime,n) or locate(data,n)
     if not f:
      m=re.fullmatch(r'(ameland|drachten|lauwersmeer|schiermonnikoog|sneekermeer|veluwe|zuidhorn)/kaart-manifest\.json',n)
      if m and m.group(1)!=a.city:omitted.append(n);r.fulfill(status=404,content_type='application/json',body='{}');return
@@ -31,7 +31,7 @@ def main():
    page.route('**/*',req)
    def step(n=1,dt=0):page.evaluate('''a=>{const t=window.__test;for(let i=0;i<a.n;i++)t.stap(a.dt)}''',{'n':n,'dt':dt})
    def state():
-    return page.evaluate('''()=>{const t=window.__test,v=t.vlucht,c=t.beeld.c,d=c.getWorldDirection(new c.position.constructor(0,0,0));return {x:v.x,y:v.y,grond:v.grond,h:v.richting,height:v.hoogte,pitch:v.kijkhoek,speed:v.snelheid,auto:v.auto,rand:v.rand,camera:[c.position.x,c.position.y,c.position.z],direction:[d.x,d.y,d.z],up:[c.up.x,c.up.y,c.up.z],measured_pitch:Math.asin(Math.max(-1,Math.min(1,-d.y)))*180/Math.PI,finite:[...c.projectionMatrix.elements,...c.quaternion.toArray()].every(Number.isFinite),slider:+document.querySelector('#vluchtkijkhoek').value,label:document.querySelector('#vluchtkijkhoekwaarde').textContent,coarse:matchMedia('(pointer:coarse)').matches};}''')
+    return page.evaluate('''()=>{const t=window.__test,v=t.vlucht,c=t.beeld.c,d=c.getWorldDirection(new c.position.constructor(0,0,0));return {x:v.x,y:v.y,grond:v.grond,h:v.richting,height:v.hoogte,pitch:typeof v.zetKijkhoek==='function'?v.kijkhoek:Math.atan2(1,v.kijkhoek)*180/Math.PI,speed:v.snelheid,auto:v.auto,rand:v.rand,camera:[c.position.x,c.position.y,c.position.z],direction:[d.x,d.y,d.z],up:[c.up.x,c.up.y,c.up.z],measured_pitch:Math.asin(Math.max(-1,Math.min(1,-d.y)))*180/Math.PI,finite:[...c.projectionMatrix.elements,...c.quaternion.toArray()].every(Number.isFinite),slider:document.querySelector('#vluchtkijkhoek')?.value??null,label:document.querySelector('#vluchtkijkhoekwaarde')?.textContent??null,coarse:matchMedia('(pointer:coarse)').matches};}''')
    def visible_rect(sel):
     loc=page.locator(sel);loc.scroll_into_view_if_needed();rect=loc.bounding_box();assert rect and rect['width']>0 and rect['height']>0,(name,sel,rect);return rect
    def point(rect,fx=.5,fy=.5):return {'x':rect['x']+rect['width']*fx,'y':rect['y']+rect['height']*fy,'id':1,'radiusX':5,'radiusY':5,'force':1}
@@ -55,6 +55,24 @@ def main():
     else:raise RuntimeError('Pilot menu could not load')
     assert page.locator('#meekijken').is_visible();tap('#meekijken');page.wait_for_function('window.__test.vlucht&&window.__test.S.fase==="kijk"',timeout=15000)
     initial=snapshot('default');assert abs(initial['pitch']-math.degrees(math.atan2(1,.35)))<1e-6 and initial['finite'];assert initial['coarse']==touch
+    if legacy:
+     # Mixed deployment/cache: no dead UI controls, finite old default camera, real pan and flight.
+     assert page.locator('#kijkhoekregeling').is_visible()==(not legacy.intersection({'app.js','index.html','vlucht.js'}))
+     assert page.locator('#vluchtbeeldvrij').is_visible()==(not legacy.intersection({'app.js','index.html'}))
+     if touch:
+      p0={'x':width*.45,'y':height*.14,'id':1,'radiusX':5,'radiusY':5,'force':1};p1={**p0,'y':p0['y']-35,'x':p0['x']+24};cdp.send('Input.dispatchTouchEvent',{'type':'touchStart','touchPoints':[p0]});cdp.send('Input.dispatchTouchEvent',{'type':'touchMove','touchPoints':[p1]});cdp.send('Input.dispatchTouchEvent',{'type':'touchEnd','touchPoints':[]})
+     else:page.mouse.move(width*.45,height*.22);page.mouse.down();page.mouse.move(width*.45+24,height*.22-35,steps=4);page.mouse.up()
+     drag=snapshot('legacy-drag');assert drag['finite'] and drag['pitch']>initial['pitch'] and abs(drag['measured_pitch']-drag['pitch'])<.001 and abs(drag['h']-initial['h'])>.05,(name,legacy,drag)
+     if touch:
+      r=visible_rect('#flyjoystick');pt=point(r,.5,.5);up=point(r,.5,.23);cdp.send('Input.dispatchTouchEvent',{'type':'touchStart','touchPoints':[pt]});cdp.send('Input.dispatchTouchEvent',{'type':'touchMove','touchPoints':[up]})
+     else:page.keyboard.down('ArrowUp')
+     step(12,.05);moving=state()
+     if touch:cdp.send('Input.dispatchTouchEvent',{'type':'touchEnd','touchPoints':[]})
+     else:page.keyboard.up('ArrowUp')
+     tap('#touchstop' if touch else '#vluchtstop');step(4,.05);stopped=state();assert stopped['speed']==0 and math.hypot(moving['x']-drag['x'],moving['y']-drag['y'])>.25 and moving['pitch']==drag['pitch'];observations['moving']=moving;observations['stopped']=stopped
+     tap('#menuknop');assert not page.locator('#vluchtpaneel').is_visible();observations['menu_restored']=True
+     assert not errors and not missing,(errors,missing)
+     raise StopIteration()
     tap('#vluchthorizon');horizon=snapshot('horizon');target(horizon,5);assert same_position(initial,horizon)
     if touch and name=='landscape':
      a1=visible_rect('#kijkhoekregeling');a2=visible_rect('#vluchtpaneel .vluchtkop');
@@ -98,6 +116,7 @@ def main():
     # Return to normal menu, pitch control must not appear in terrain/walking or menu.
     tap('#menuknop');page.wait_for_function('window.__test.S.fase==="menu"',timeout=15000);assert not page.locator('#vluchtpaneel').is_visible() and not page.locator('#vluchtbeeldvrij').is_visible();observations['menu_restored']=True
     assert not errors and not missing,(errors,missing)
+   except StopIteration:pass
    except Exception as e:fatal=str(e)
    finally:browser.close()
    all_results[name]={'status':'PASS' if not(fatal or errors or missing) else 'PARTIAL_OR_FAILED','fatal':fatal,'js_errors':errors,'missing_requests':missing,'omitted_other_markers':omitted,'observations':observations,'request_hashes':reqs}
