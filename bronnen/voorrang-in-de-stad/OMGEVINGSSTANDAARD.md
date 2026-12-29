@@ -1,6 +1,6 @@
 # OMGEVINGSSTANDAARD — Verkeersles, Varen en vrije verkenning
 
-Versie 1.0, voorstel 29 december 2026. Geldt voor iedere nieuwe kaart en iedere verbetering van een bestaande omgeving. Lees naast [README](README.md), de kaartbouw- en publicatieafspraken en de verkeersaudit in [#2771](https://github.com/jtreinders/Oefenlab/issues/2771). Uitvoeringsproject: [#2791](https://github.com/jtreinders/Oefenlab/issues/2791).
+Versie 1.1, voorstel 29 december 2026. Geldt voor iedere nieuwe kaart en iedere verbetering van een bestaande omgeving. Lees naast [README](README.md), de kaartbouw- en publicatieafspraken en de verkeersaudit in [#2771](https://github.com/jtreinders/Oefenlab/issues/2771). Uitvoeringsproject: [#2791](https://github.com/jtreinders/Oefenlab/issues/2791).
 
 ## 1. Doel en vrijgave-eis
 
@@ -45,6 +45,7 @@ Gebruik drie expliciete bewijsniveaus per element:
 
 ### Openbare ruimte en groen
 - Breng straatbreedte, trottoir, stoeprand, fietspad, opritten, parkeerplaatsen, bermen en overgang naar voortuinen in samenhang in beeld. Vermijd vlakke grote grijze leegtes als brongegevens onderscheid ondersteunen.
+- **Voortuin per erf:** laat bij woonstraten de overgang huis–tuin–stoep zichtbaar en gevarieerd zijn. Gebruik BGT-erf- en groenbegrenzing, open luchtfoto en hoogtegegevens voor herkenbare gazons, plantvakken, zichtbare hagen, tegelpaadjes en erfafscheidingen waar de bronnen dat dragen. Voeg binnen de onderbouwde tuinzone zo nodig subtiele generieke varianten van beplanting en bestrating toe (bewijsniveau C). Geen fictieve exacte privé-indeling, geen blokkade van een entree, inrit of openbaar voetpad, geen herhaling van dezelfde tuin bij alle woningen. Controleer minstens één straatbeeld waarin de voortuin tussen gevel en stoep zichtbaar is; een brede uniforme groenstrook alleen is niet voldoende wanneer herkenbare voortuinen bestaan.
 - Plaats bomen op gecontroleerde register-/BGT-posities, met plausibele natuurlijke kroonhoogte, breedte en variatie. Controleer of ze al bestaan; geen dubbele bomen of bomen op wegen of in water. Gebruik bron-bevestigde hagen, struiken, groenstroken, gazons, plantvakken en waterranden; extra details zonder betrouwbare bron uitsluitend als herkenbare illustratieve benadering. Geen uniforme groene mat of steeds identieke bomen op regelmatige afstand.
 - Voeg waar bron en schaal het ondersteunen de publieke straatinrichting toe: verlichting, paaltjes, bankjes, hekken, fietsenrekken, plantvakken, brugleuningen, groen-/waterovergangen. Voorkom obstakels op de werkelijk berijdbare lijn en het voet-/fietspad. Geen borden/markeringen of inritten verzinnen. Openbare en private ruimte duidelijk onderscheiden.
 - Controleer de hele zichtkegel: verre bomen/gebouwen als achtergrond, stoep en middenafstand, voorgrond bij inrit/halte en aangrenzende gevels. Een geloofwaardig straatbeeld hoeft niet elk huis exact te reproduceren, maar wel samenhangend te zijn.
@@ -97,4 +98,4 @@ Geen live marker of bijgewerkte data zonder succesvolle technische én visuele c
 
 ## Referentieles: Magnusstraat (29 december 2026)
 
-De eerste versie herbouwde 25 geometrisch gecontroleerde volumes en maakte de dakbeelden scherper, maar had minder zichtbare geveldetails dan het bestaande straatbeeld. Die versie is visueel afgekeurd, ook al waren de technische route-, roof- en LOD-tests groen. De vervolgproef moet het bestaande geveldetail behouden, de straatomgeving verbreden en betrouwbare begroeiing toevoegen. Het doel is herkenbare **leefomgeving**, niet maximale vervanging door nieuwe meshes.
+De eerste versie herbouwde 25 geometrisch gecontroleerde volumes en maakte de dakbeelden scherper, maar had minder zichtbare geveldetails dan het bestaande straatbeeld. Die versie is visueel afgekeurd, ook al waren de technische route-, roof- en LOD-tests groen. De tweede proef behield de oorspronkelijke gevels en voegde groen en bestrating toe. JT keurde de richting goed, maar vroeg ook herkenbare individuele voortuintjes mee te nemen. De volgende proef moet daarom erfvariatie en een geloofwaardige overgang gevel–tuin–stoep tonen, zonder de exacte privé-indeling te verzinnen. Het doel is herkenbare **leefomgeving**, niet maximale vervanging door nieuwe meshes.
