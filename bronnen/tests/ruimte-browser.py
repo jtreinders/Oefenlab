@@ -53,6 +53,7 @@ with sync_playwright() as pw:
   school={'vmbo':['Vmbo'],'havo':['Havo'],'vwo':['Vwo'],'havo/vwo':['Havo','Vwo'],'vmbo/vwo':['Vmbo','Vwo'],'beide':['Alle niveaus'],'hoger':['Hoger onderwijs']}
   bouw={'onderbouw':['Onderbouw'],'bovenbouw':['Bovenbouw']}
   school['mbo']=['Mbo']
+  school['volwassen']=['Volwassenonderwijs']
   def niveaus(o):return school.get(o.get('schooltype'),[])+(['Mbo'] if o.get('mbo') is True and o.get('schooltype')!='mbo' else [])+(['Hoger onderwijs'] if o.get('hogeronderwijs') is True and o.get('schooltype')!='hoger' else [])
   actual=page.locator('.niveau-label').all_text_contents()
   verwacht=[label for o in catalogus for label in niveaus(o)]
@@ -70,6 +71,19 @@ with sync_playwright() as pw:
    assert gezien==sorted((niveaus(x),bouw.get(x.get('bouw'),[])) for x in zelfde),o['titel']
   for label in page.locator('.niveau-label').all():expect(label).to_be_visible()
   assert page.evaluate('document.documentElement.scrollWidth')<=width+2
+  # Volwassenonderwijs is een zelfstandig schooltype. Verifieer zowel insluiting als uitsluiting.
+  volwassenen=[o for o in catalogus if o.get('schooltype')=='volwassen']
+  assert any(o['bestand']=='overig/vaarbewijs/' for o in volwassenen)
+  if not page.locator('#level').is_visible():page.locator('#uitgebreid summary').click()
+  page.locator('#level').select_option('volwassen')
+  assert page.locator('.app-card:visible').count()==len(volwassenen)
+  for o in volwassenen:
+   volwassen=page.locator('.app-card:visible').filter(has=page.locator(f'a[href="{o["bestand"]}"]'))
+   expect(volwassen.locator('.niveau-label',has_text='Volwassenonderwijs')).to_be_visible()
+  page.locator('#level').select_option('vmbo')
+  assert page.locator('.app-card:visible .niveau-label',has_text='Volwassenonderwijs').count()==0
+  page.locator('#level').select_option('all')
+  assert page.locator('.app-card:visible').count()==len(catalogus)
   shot('start-'+str(width))
  print('PASS volledige catalogus met niveau- en bouwlabels gerenderd op desktop en mobiel',flush=True)
  page.set_viewport_size({'width':1280,'height':900})

@@ -26,7 +26,7 @@ De motor is techniekcode; hij staat bewust niet in `site/gedeeld/`.
 - Een fout antwoord krijgt **feedback per denkfout** en een **tweede kans**. Na de tweede fout toont de motor het
   goede antwoord. Daarna laat het model de situatie zien (*Getest met het model: …*).
 - **Voortgang** staat in `localStorage` onder `<lab>-oefenen` (bijvoorbeeld `pompenlab-oefenen`), altijd in try/catch.
-- Het niveau (Basis/Gevorderd/Verdieping) bepaalt welke reken- en begripvragen meedoen (`niveau` 0, 1 of 2).
+- De moeilijkheid (Basis/Gevorderd/Verdieping; de keuze staat alleen bij Oefenen, zie LABSTIJL §4a) bepaalt welke reken- en begripvragen meedoen (`niveau` 0, 1 of 2).
 
 ## Vraagsoorten
 

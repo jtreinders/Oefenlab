@@ -88,6 +88,11 @@ async def afbeeldingsfouten(pg):
     return fouten
 
 
+def externe_kaart_afwezig(rel, root=ROOT):
+    """Uitsluitend de bewust buiten git gehouden kaart van de 3D-verkeersles."""
+    return rel == 'voorrang-in-de-stad/index.html' and not os.path.isfile(os.path.join(root, 'voorrang-in-de-stad/net.bin'))
+
+
 async def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument('--gewijzigd', type=Path, help='Git-diff met repositorypaden, één per regel; zonder bestand volledige test')
@@ -127,10 +132,25 @@ async def main():
                 js, extern, mist = [], [], []
                 pg.on('pageerror', lambda e: js.append(str(e).splitlines()[0][:150]))
                 pg.on('request', lambda r: extern.append(r.url[:100]) if not r.url.startswith((BASE, 'data:', 'blob:', 'about:')) else None)
-                pg.on('response', lambda r: mist.append(r.url[len(BASE):][:100]) if r.status >= 400 else None)
+                # Verkeerslescode is lokaal, grote kaartdata worden afzonderlijk gepubliceerd.
+                # Test exact de foutmelding voor dit bewust afwezige productiebestand; laat alle
+                # andere ontbrekende bestanden, ook modules in dezelfde app, gewoon fouten geven.
+                kaart_lokaal_afwezig = externe_kaart_afwezig(rel)
+                kaart_url = BASE + 'voorrang-in-de-stad/net.bin'
+                # Geplande kaarten missen hun publicatiemarkers lokaal. Alleen deze zeven
+                # exacte bekende paden zijn optioneel, en alléén als ze lokaal ontbreken.
+                markers = {BASE+f'voorrang-in-de-stad/{slug}/kaart-manifest.json': slug for slug in ['ameland','drachten','lauwersmeer','schiermonnikoog','sneekermeer','veluwe','zuidhorn'] if rel == 'voorrang-in-de-stad/index.html' and not os.path.isfile(os.path.join(ROOT,f'voorrang-in-de-stad/{slug}/kaart-manifest.json'))}
+                pg.on('response', lambda r: mist.append(r.url[len(BASE):][:100]) if r.status >= 400 and not (r.status == 404 and (kaart_lokaal_afwezig and r.url == kaart_url or r.url in markers)) else None)
                 try:
                     await pg.goto(BASE + rel, wait_until='load', timeout=30000)
                     await pg.wait_for_timeout(1500)
+                    if kaart_lokaal_afwezig:
+                        if not await pg.locator('#laden').is_visible() or 'De kaart kon niet worden geladen' not in (await pg.locator('#laadt').inner_text()):
+                            fouten.append(f'{rel}: ontbrekende lokale kaart geeft geen duidelijke laadmelding')
+                    for slug in markers.values():
+                        opt = pg.locator(f'#kaartstad option[value={slug}]')
+                        if await opt.count() != 1 or not await opt.evaluate('o => o.disabled'):
+                            fouten.append(f'{rel}: niet-gepubliceerde kaart {slug} is niet veilig uitgeschakeld')
                     breed = await pg.evaluate('document.documentElement.scrollWidth')
                     if breedte == 1280 and AXE_AAN:
                         try:
