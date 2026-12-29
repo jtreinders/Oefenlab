@@ -15298,6 +15298,26 @@
     ]
   },
   {
+    "id": "wiskunde-voorkennis-vervolg",
+    "publicatiedatum": null,
+    "titel": "Wiskunde: van elk lab naar de stof ervoor en erna",
+    "omschrijving": "Snap je een stap niet? Dan staat er bij welk lab je eerst kunt herhalen. Aan het eind van de uitleg zie je welke stof er echt op volgt.",
+    "vak": "wiskunde",
+    "lab": null,
+    "onderdeel": "Wiskundelabs",
+    "url": null,
+    "type": "verbeterd",
+    "prs": [
+      2817
+    ],
+    "status": "concept",
+    "publicatiebewijs": null,
+    "bewijsbestanden": [
+      "wiskunde/rijen.html",
+      "wiskunde/construeren/uitleghulp.js"
+    ]
+  },
+  {
     "id": "natuurkunde-voorkennis-vervolg",
     "publicatiedatum": null,
     "titel": "Natuurkunde: van elk lab naar de stof ervoor en erna",
