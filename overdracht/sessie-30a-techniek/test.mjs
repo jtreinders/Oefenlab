@@ -37,3 +37,33 @@ assert.equal(snede.vermogen,1.2);
 assert.ok(Math.abs(snede.ra-1.5625)<1e-8);
 assert.equal(matrix({stijfheid:5})[0].score,25);
 assert.equal(fdm({orientatie:'Staand',infill:100,laag:.2,nozzle:.4,snelheid:50},2).index,60);
+
+// Leg de nummers en de aanpak van de voorbeelden vast, onafhankelijk van Vrij proberen.
+import {modelvragen, sjablonen, maakVraag, maakRng, controleer} from '../../site/techniek/oefenen/motor.js';
+import {modules as fabricage} from '../../site/techniek/fabricagelab/modules.js';
+const warmte=fabricage.find(m=>m.id==='warmtebehandeling');
+const plasma=fabricage.find(m=>m.id==='plasma');
+for(const m of [kanban,kwaliteit,assembleren,warmte,plasma]){
+  assert.ok(modelvragen(m).length>=12,m.id);
+  for(const q of sjablonen(m))for(let h=0;h<3;h++){
+    const vraag=maakVraag(m,q.id,h,maakRng(5+97*h));
+    assert.ok(vraag?.stappen.length,q.id);
+    for(const stap of vraag.stappen){
+      if(stap.soort==='getal')assert.ok(controleer(stap,String(stap.antwoord)).goed,q.id);
+      if(stap.soort==='keuze')assert.equal(stap.opties.filter(o=>o.goed).length,1,q.id);
+    }
+  }
+}
+const kern=maakVraag(warmte,'eigen:kern',2,maakRng(77));
+const verhit=warmte.model(kern.params,kern.t);
+const huidT=Math.round(verhit.temperatuur), kernT=Math.round(verhit.kern);
+assert.equal(kern.stappen[0].antwoord,huidT-kernT);
+assert.match(controleer(kern.stappen[0],String(huidT+kernT)).tekst,/opgeteld/);
+for(const [plan,goed,stil,fout] of [['Correctief',42,15,3],['Preventief',50,10,0],['Predictief',52,8,0]]){
+  const r=dienst({...kanban.steps[0][4],plan,punt:9,vraag:1},30);
+  assert.deepEqual([r.goed,r.stil,r.fout],[goed,stil,fout]);
+}
+const voorbeeld=kwaliteit.steps[2];
+assert.equal(kaart(voorbeeld[4],voorbeeld[2]).alarm,2);
+assert.equal(voorbeeld[3],'Regelkaart');
+assert.equal(montage(assembleren.steps[1][4],1.8).geblokkeerd,true);

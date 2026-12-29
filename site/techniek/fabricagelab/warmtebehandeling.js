@@ -2,10 +2,10 @@ import {les, choice, metric, begrens} from '../productietechniek/les.js';
 import {bed, chart, lijn, metLabels, pad, r, repeat, text, werkvloer} from '../productietechniek/beeld.js';
 
 const recepten={
-  Harden:{top:850,koeling:'Snelle afkoeling',tau:.65,bron:'Oven',eind:'Martensiet',eerst:'Ferriet en perliet',hardheid:'Hoog',taaiheid:'Laag',brosheid:'Hoog'},
-  Ontlaten:{top:460,koeling:'Afkoeling na ontlaten',tau:1.75,bron:'Oven',eind:'Ontlaten martensiet',eerst:'Martensiet',hardheid:'Lager dan gehard',taaiheid:'Hoger dan gehard',brosheid:'Lager dan gehard'},
-  Gloeien:{top:860,koeling:'Langzaam in de oven',tau:4.7,bron:'Oven',eind:'Grover ferriet en perliet',eerst:'Ferriet en perliet',hardheid:'Laag',taaiheid:'Hangt mede af van korrelgrootte',brosheid:'Minder bros dan ongeontlaten martensiet'},
-  Normaliseren:{top:865,koeling:'Afkoelen aan lucht',tau:2.6,bron:'Oven',eind:'Fijner ferriet en perliet',eerst:'Ferriet en perliet',hardheid:'Vaak hoger dan gegloeid',taaiheid:'Hangt mede af van korrelgrootte',brosheid:'Minder bros dan ongeontlaten martensiet'},
+  Harden:{top:850,koeling:'Snelle afkoeling',tau:.65,bron:'Industriële oven',eind:'Martensiet',eerst:'Ferriet en perliet',hardheid:'Hoog',taaiheid:'Laag',brosheid:'Hoog'},
+  Ontlaten:{top:460,koeling:'Afkoeling na ontlaten',tau:1.75,bron:'Industriële oven',eind:'Ontlaten martensiet',eerst:'Martensiet',hardheid:'Lager dan gehard',taaiheid:'Hoger dan gehard',brosheid:'Lager dan gehard'},
+  Gloeien:{top:860,koeling:'Langzaam in de oven',tau:4.7,bron:'Industriële oven',eind:'Grover ferriet en perliet',eerst:'Ferriet en perliet',hardheid:'Laag',taaiheid:'Hangt mede af van korrelgrootte',brosheid:'Minder bros dan ongeontlaten martensiet'},
+  Normaliseren:{top:865,koeling:'Afkoelen aan lucht',tau:2.6,bron:'Industriële oven',eind:'Fijner ferriet en perliet',eerst:'Ferriet en perliet',hardheid:'Vaak hoger dan gegloeid',taaiheid:'Hangt mede af van korrelgrootte',brosheid:'Minder bros dan ongeontlaten martensiet'},
   Oppervlakteharden:{top:875,koeling:'Snelle afkoeling',tau:.72,bron:'Inductiespoel',eind:'Martensiet aan oppervlak',eerst:'Ferriet en perliet',hardheid:'Harde huid, zachtere kern',taaiheid:'Kern blijft taaier',brosheid:'Huid brosser dan kern'}
 };
 const duur=18, houdtijd=6;

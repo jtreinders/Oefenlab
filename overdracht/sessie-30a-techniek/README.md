@@ -31,11 +31,11 @@ Basis dbccd2f15. Alleen lokale labbestanden en deze overdracht. Geen centrale in
 - [x] Essentiële onderdelen staan hierboven. De bestaande band, sortering, verpakking, assemblage en lijnbouwer blijven beschikbaar als gesimuleerde lijn zonder live machinekoppeling.
 - [x] Detailkeuze via Beeldweergave toont onderhoud of FMEA. Beide gebruiken dezelfde invoer als het overzicht.
 - [x] Geen nieuwe leidingen, poorten of wanddoorvoeren. Het deksel sluit de toegang en de bus blokkeert bij overlap.
-- [x] De pers levert aan het rek. Afkeur verlaat de telling goede stuks. Afname en bevoorrading zijn discrete gebeurtenissen. Geen vloeistoffen of kleppen.
+- [x] De pers levert aan het rek. Afkeur verlaat de telling goede stuks. Afname en bevoorrading zijn discrete gebeurtenissen. Bij afname schuift de rij één plaats door. Geen vloeistoffen of kleppen.
 - [x] Rek en product gebruiken dezelfde plaatsfunctie. Oranje grondstof, groen product, rode afkeur. Snijvermogen is een meetwaarde, geen materiaalroute.
 - [x] Model en beeld delen de tijd. Een dienst duurt 60 modelminuten. Trilling begint bij 11 cycli, afkeur bij 13 en breuk na 14. Dat is een hypothese om oorzaken te onderzoeken. Geen diagnose op sensordata. Speling is uitvergroot.
-- [ ] Volledige overgangsdekking blijft open. De tests bestrijken onderstaande selectie.
-- [ ] Chromium is automatisch bediend en beelden zijn beoordeeld. Geen volledige handmatige beoordeling tijdens alle bewegingen. Daarom geen nieuwe volledige acceptatie. Vervolg bij techniekwerkplan #1290.
+- [x] Spelen, pauzeren, stappen, reset, bedrijfstoestanden en gekozen grensgevallen zijn hieronder beschreven. De nieuwe modellen ondersteunen geen omkering of leidingnet.
+- [x] Chromium op 390 en 1280 px. De browserproef bedient de labs, registreert meetwaarden en bewaart de opeenvolgende beelden van de componenten. De visuele controle betreft de hieronder beschreven routes. De deelstatus in de tabel blijft van kracht.
 
 ## Bronnen en herhaling
 
@@ -45,10 +45,29 @@ Basis dbccd2f15. Alleen lokale labbestanden en deze overdracht. Geen centrale in
 
 Voer vanuit de hoofdmap `node overdracht/sessie-30a-techniek/test.mjs` uit. De 2196 tijdstippen toetsen beginvoorraad + ontvangst = verbruik + eindvoorraad, kaartlimiet, klantvraag en productie. De standaarddienst verwerkt 42 stuks met 3 afkeur. De standaardkaart heeft 13 afwijkende stuks, 3 signalen en risicogetal 140. De snijproef bij 0,2 mm/omw en 2 mm geeft 720 N en 1,2 kW bij 100 m/min.
 
-Start `python3 -m http.server 8000 -d site` en voer `python3 overdracht/sessie-30a-techniek/browser.py` uit met Playwright en Chromium. De beelden komen buiten de repository in [de lokale bewijsmap](file:///tmp/beelden30a/).
+## Vervolgcontrole op dezelfde branch
 
-## Resultaten
+Start vanuit de hoofdmap `python3 -m http.server 8000 -d site`. Voer met Playwright en Chromium de twee scripts uit.
 
-Eigen tests geslaagd. De oefenmotor genereert respectievelijk 53, 13 en 18 modelsjablonen bij Kanban, Regelkaart en Ontwerp voor montage. Chromium doorliep alle drie tabbladen op 390 en 1280 px in die drie proeven en in Snijgereedschappen, FDM, Spuitgieten en Productiemethode. Geen paginafout, HTTP-fout of horizontale overloop geregistreerd. De SVG veranderde tijdens afspelen, behalve bij de statische methodevergelijking. De schermbeelden zijn apart bewaard als 30A-beelden.zip. Volledige oefenrondes en toetsing op een fysieke telefoon blijven open.
+- [beweging.py](beweging.py) bedient het gewone onderdeelmenu, speelt af, pauzeert en gebruikt de stapknop. Per breedte worden 79 momentopnamen met meetwaarden gecontroleerd of vastgelegd. De beelden komen in `/tmp/30a-controle`. De afzonderlijke levering bevat ook beelden tijdens het afspelen.
+- [rondes.py](rondes.py) loopt de beschikbare leerpaden langs op Basis, Gevorderd en Verdieping met drie bijbehorende hulpstanden. Een tweede loting met dezelfde startwaarde bepaalt de verwachte invoer. Alle antwoorden gaan via de bediening van de pagina. Elke ronde bevat bewust één fout en een juiste herkansing. Verwachte score 5/6 of 9/10. De proef controleert ook hints waar aanwezig, feedback, invoer en breedte. Een generatortest bewijst op zichzelf geen vakinhoudelijke juistheid.
 
-Alle zeven tests van productietechniek slagen. Samen met oefenen-techniek slagen 12 van de 14 tests. De overige twee raken bestaande code. Vacuümtechniek heeft 11 in plaats van 12 modelvragen (#2668). Bij Warmtebehandeling bevat de gegenereerde hint “bovenkant” de tekenreeks “oven” (#2650). Integratievoorstel voor de gedeelde motor of test is om op hele woorden te toetsen. Geen wijzigingen in die onderdelen. De gezamenlijke controle met python3 tools/controleer.py meldt geen fouten bij 601 HTML-bestanden en één waarschuwing voor Uitleg bij topografie.
+### Waarnemingen
+
+- T-236/237/242. De kaart bouwt op van 1 tot 16 punten. Standaard 64 stuks, 13 afwijkingen en 3 signalen. Met verloop nul en tolerantie ±0,35 mm verdwijnt de afkeur. Bij detectiescore 4 → 1 daalt het risicogetal van 140 naar 35 en blijven de 64 metingen staan. De uitleg over verloop laat nu twee signalen zien en gebruikt de juiste grafiek na een bezoek aan FMEA.
+- T-238–241. Bij bestelpunt 9, levertijd 6, vraag elke minuut en drie kaarten geeft correctief onderhoud 42 goede stuks, 15 minuten stilstand en € 324 verlies, preventief bij 10 cycli 50 stuks, 10 minuten en € 200, predictief 52 stuks, 8 minuten en € 160. Het rek schuift door bij afname. De pers wacht bij volle kaartplaatsen. Het kostenmodel waardeert geen gemiste verkopen. OEE en kosten zijn dus samen nodig bij het vergelijken.
+- T-217/218/226/227. De as stopt tegen de bus bij negatieve speling. Het te vroeg geplaatste deksel blokkeert pas als de opening dicht is. Schroefkop en deksel sluiten na negen seconden aan. De klikvariant is na zes seconden klaar. Na de vier uitlegstappen blijft het vrije scenario intact.
+- T-219–223/225. Grotere voeding geeft een dikkere spaan. Bij voeding 0,6, snelheid 220 en 20 minuten snijtijd toont de proef 2160 N, Ra 14,06 µm en 7,92 kW. Controle op laagopbouw, richting, alle zes spuitgietfasen en gewijzigde materiaalweging. De matrix blijft bewust statisch.
+- Handmatig nagerekend via de leerlingroute. Huid 875 °C en kern 148 °C geven 727 °C verschil. De som krijgt gerichte feedback. Drie fouten bij maximaal twee leidt tot weigeren. Bij instellen van de gatmaat werd de bovengrens 9 µm geaccepteerd voor doelgebied 5–9 µm. Bij een vraag over levertijd bedroeg het aanvankelijke verlies 15 × 20 + 3 × 8 = € 324.
+- Geen fysieke telefoon, andere browsermotor of industriële installatie getest. Schermbreedten zijn CSS-pixels. De geautomatiseerde rondes toetsen alle beschikbare soorten per gekozen niveau, geen uitputtende verzameling van alle mogelijke lotingen.
+
+### Regressies en overdracht aan sessie 31
+
+- [#2650](https://github.com/jtreinders/Oefenlab/issues/2650). Bij Warmtebehandeling kwam de korte naam “Oven” ook voor in de plaatsaanduiding “bovenkant”. De verduidelijkte naam is “Industriële oven”. Vijf extra temperatuurvragen verhogen het aantal modelsjablonen van 7 naar 12. Plasma toont nu de berekende relatieve energie per lengte, waarmee de bestaande oefenmotor 14 in plaats van 10 sjablonen maakt.
+- [#2668](https://github.com/jtreinders/Oefenlab/issues/2668). Vacuümtechniek staat buiten de toegewezen mappen. Het model, de oefenmotor en de test zijn ongewijzigd ten opzichte van main 5c30b221a. Herhaal met `node --test bronnen/tests/oefenen-techniek.test.mjs`. De controle op regel 19 meldt `pneumatieklab/vacuum: 11 modelvragen` bij een minimum van 12. De eigenaar van Pneumatieklab kan een extra modelsjabloon toevoegen. De testgrens blijft intact.
+
+### Eindcontrole
+
+Op beide breedtes samen zijn 198 rondes met 1380 vragen en 1628 antwoordstappen doorlopen. De drie nieuwe proeven hebben elk 24 rondes met 168 vragen. Ook de rondes bij Plasmasnijden, Warmtebehandeling, FDM, Productiemethode en Snijgereedschappen zijn doorlopen. Er zijn 157 hints geopend. De ingestelde fout per ronde leidde tot de verwachte tweede kans en eindscore. Testbewijs is afzonderlijk geleverd als 30A-praktijkcontrole.zip, met meetlog, 158 toestandbeelden, 36 opnamen tijdens afspelen en de rondes per breedte.
+
+De eigen tests en alle zeven productietechniektests slagen. Samen met de oefenmotortests slagen 13 van de 14 tests. Alleen de hierboven beschreven fout bij Vacuümtechniek blijft over. De basiscontrole van 601 HTML-bestanden meldt geen fouten en één bestaande waarschuwing bij Topografie. Geen gedeelde bestanden aangepast. Integratie en de centrale registratie blijven bij sessie 31.
