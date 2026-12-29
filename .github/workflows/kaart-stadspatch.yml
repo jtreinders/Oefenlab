@@ -78,10 +78,14 @@ jobs:
           sparse-checkout: |
             bronnen/voorrang-in-de-stad
             .github/scripts
+            site/voorrang-in-de-stad
           persist-credentials: false
       - uses: actions/setup-python@v7
         with:
           python-version: '3.12'
+      - uses: actions/setup-node@v7
+        with:
+          node-version: '24'
       - name: Lokale patchcontroles
         run: python "$SCRIPT/test_patch.py"
       - name: Exact geteste kaartbouwbibliotheken installeren
@@ -89,7 +93,7 @@ jobs:
       - name: Exacte bronbytes ophalen en drie randblokken opnieuw bouwen
         run: |
           set -euo pipefail
-          python "$SCRIPT/patchpakket.py" bouw --werk "$RUNNER_TEMP/patchwerk" --doel "$RUNNER_TEMP/stadspatch" --commit "$GITHUB_SHA"
+          python "$SCRIPT/patchpakket.py" bouw --werk "$RUNNER_TEMP/patchwerk" --doel "$RUNNER_TEMP/stadspatch" --commit "$GITHUB_SHA" --runtime site/voorrang-in-de-stad
           {
             echo "## Groningen-patch (nog niet gepubliceerd)"
             echo "Bouwrun: $GITHUB_RUN_ID"

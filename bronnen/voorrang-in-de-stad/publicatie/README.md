@@ -43,7 +43,7 @@ Er zijn geen extra secrets.
 2. De builder levert een artifact op met uitsluitend `net.bin`, `wegdek.bin`,
    `gebouwen.bin`, `kaart/*.bin` en `kaart-manifest.json`. De validator
    controleert padnamen, SHA-256, grootte, nulpunt, netwerk/reciproke aansluitingen,
-   volledige bemonsterde weglijnen, kaartblokdekking en bundel/tegelstructuur.
+   volledige bemonsterde weglijnen, kaartblokdekking en bundel/tegelstructuur. De build gate draait ook echte Net-rijlijn-/bochtdekking en uitpak van iedere tegel tegen de op main vastgelegde spel-runtime (#2764/#2762).
    De samenvatting toont de manifesthash en bouwrun-ID.
 3. Download het exacte artifact in een tijdelijke lokale testomgeving (niet
    over de live server). Test de werkelijk te gebruiken runtime, bijbehorende

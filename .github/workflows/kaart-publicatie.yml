@@ -80,10 +80,14 @@ jobs:
           sparse-checkout: |
             bronnen/voorrang-in-de-stad
             .github/scripts
+            site/voorrang-in-de-stad
           persist-credentials: false
       - uses: actions/setup-python@v7
         with:
           python-version: '3.12'
+      - uses: actions/setup-node@v7
+        with:
+          node-version: '24'
       - name: Gecontroleerde publicatiescripts testen
         run: |
           pip install 'paramiko==3.5.1'
@@ -98,6 +102,7 @@ jobs:
           # Eerst géén SFTP; de kaart gaat als artifact naar de onafhankelijke review.
           python bronnen/voorrang-in-de-stad/kaart/gebied/bouw.py "$RUNNER_TEMP/kaartwerk" "$X" "$Y" "$BREED" "$HOOG"
           python "$SCRIPT/kaartpakket.py" maak "$KAART" --bron "$RUNNER_TEMP/kaartwerk/uit" --doel "$RUNNER_TEMP/kaartpakket" --commit "$GITHUB_SHA"
+          node "$SCRIPT/controleer-runtime.mjs" "$RUNNER_TEMP/kaartpakket" site/voorrang-in-de-stad bronnen/voorrang-in-de-stad/kaart/steden/gedeeld/controleer-netdekking.mjs
           {
             echo "## Kaartpakket $KAART (nog niet gepubliceerd)"
             echo "Bouwrun: $GITHUB_RUN_ID"

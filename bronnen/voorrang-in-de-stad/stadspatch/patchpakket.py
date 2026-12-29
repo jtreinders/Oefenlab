@@ -30,6 +30,9 @@ LEDEN = {"kaart/-3_-9.bin":(-5,-18),"kaart/-9_-1.bin":(-17,-1),"kaart/7_10.bin":
 MARKER = "patch-manifest.json"
 MAX_PAKKET = 128*1024**2
 BLOKKEN = {f"{i}_{j}" for i,j in LEDEN.values()}
+PROBE = {"1_0.bin":"7c2e3cf4ebf24727d7f05b278b3dca6b6f44f4e7877af8ba5898f603eb526741",
+         "2_0.bin":"addcb0bd219bdfbaf5f4ae94cc5a759402aae1d51924a6b41eae91a178fdd9c3"}
+UITPAK_SHA="8627503c2764e912df080d380998262354824994e13d7912744d32b551a14c1a"
 
 
 def publieke_bytes(pad):
@@ -159,7 +162,25 @@ def verifieer(map_, verwacht_sha=None, commit=None):
     return m,sha(raw)
 
 
-def bouw(werk, doel, commit):
+def controleer_runtime(bron,kandidaat,runtime,oud_kaart,rapport,scripts=None):
+    """Echte route- en meshcontrole, met twee exact goedgekeurde Parkweg-probetegels."""
+    scripts=scripts or HERE.parent/"kaart"
+    gedeeld=scripts/"steden/gedeeld"
+    verkeer=runtime/"verkeer.js"; uitpak=runtime/"uitpak.js"
+    eis(sha(gewone_bytes(uitpak))==UITPAK_SHA,"Uitpak-runtime gewijzigd; mesh opnieuw beoordelen")
+    eis(b"fietsAfstand" in gewone_bytes(verkeer),"Runtime mist Parkweg-veld")
+    for naam,h in PROBE.items():
+        eis(sha(gewone_bytes(oud_kaart/naam))==h,"Voorheen beoordeelde Parkweg-tegel gewijzigd")
+    subprocess.run(["node",str(gedeeld/"controleer-netdekking.mjs"),
+                    str(kandidaat/"net.bin"),str(verkeer),"--rapport",str(rapport/"net.json")],check=True)
+    subprocess.run(["node",str(gedeeld/"controleer-nieuwe-wegmesh.mjs"),
+                    str(bron/"net.bin"),str(kandidaat/"net.bin"),str(verkeer),str(uitpak),
+                    str(kandidaat/"kaart"),"--oud-kaartmap",str(oud_kaart),
+                    "--probe","1069:fiets:0","--verwacht-punten","616",
+                    "--verwacht-probepunten","136","--rapport",str(rapport/"mesh.json")],check=True)
+
+
+def bouw(werk, doel, commit, runtime):
     """Herbouw bronpatch uit exact huidige, openbare snapshot; geen SFTP."""
     werk.mkdir()
     bron=werk/"voor"
@@ -179,6 +200,13 @@ def bouw(werk, doel, commit):
     kandidaat=werk/"kandidaat"
     subprocess.run([sys.executable,str(scripts/"gebied/voeg_randblokken_toe.py"),
                    str(tussen),str(bron/"kaart"),str(kandidaat),*args],check=True)
+    probe=werk/"probe"
+    probe.mkdir()
+    for naam,h in PROBE.items():
+        data=ophalen("kaart/"+naam,MAX_BESTAND)
+        eis(sha(data)==h,"Voorheen beoordeelde Parkweg-tegel gewijzigd")
+        (probe/naam).write_bytes(data)
+    controleer_runtime(bron,kandidaat,runtime,probe,werk)
     return maak(bron,kandidaat,doel,commit)
 
 
@@ -208,9 +236,9 @@ def main():
     p.add_argument("actie",choices=["bouw","maak","controleer"])
     p.add_argument("--bron",type=Path);p.add_argument("--kandidaat",type=Path)
     p.add_argument("--werk",type=Path);p.add_argument("--doel",type=Path,required=True)
-    p.add_argument("--commit");p.add_argument("--sha")
+    p.add_argument("--commit");p.add_argument("--sha");p.add_argument("--runtime",type=Path)
     a=p.parse_args()
-    if a.actie=="bouw":m,h=bouw(a.werk,a.doel,a.commit)
+    if a.actie=="bouw":m,h=bouw(a.werk,a.doel,a.commit,a.runtime)
     elif a.actie=="maak":m,h=maak(a.bron,a.kandidaat,a.doel,a.commit)
     else:m,h=verifieer(a.doel,a.sha,a.commit)
     print(f"Patch {m['stad']}: {len(m['bestanden'])} bestanden; manifest SHA-256 {h}")

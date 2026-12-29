@@ -35,6 +35,12 @@ andere live release wordt geweigerd, niet automatisch opnieuw geïnterpreteerd.
    voegt drie randblokken toe en past uitsluitend Parkweg richting 0
    fietsafstand (4,15) aan in net.bin. Pakketvalidator vergelijkt de hele
    oude/nieuwe JSON-boom en exacte bundelleden; onverwachte wijziging blokkeert.
+   De bouwjob draait ook echte Net-dekking én daadwerkelijke wegmesh-gate
+   (#2764) tegen de op main vastgelegde spel-runtime (Node24): 616 nieuwe
+   rijlijnpunten en 136 Parkweg-rijlijn/bochtprobes, geen ontbrekende
+   wegdriehoek of hoogteverschil >0,35m. Twee bestaande probes zijn
+   SHA-gepind en uitpak.js is SHA-gepind; gewijzigde bron/runtime stopt
+   deze eenmalige kandidaat vóór artifactupload.
 3. Het artifact bevat alleen `voor/` (originele bestanden voor herstel),
    `na/` (de vier kandidaatbestanden) en `patch-manifest.json` met exacte
    voor- en na-SHA's, bestandsgrootten, volgorde en broncommit. Download en
