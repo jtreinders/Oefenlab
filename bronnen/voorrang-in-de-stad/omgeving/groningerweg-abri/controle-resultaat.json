@@ -1,0 +1,27 @@
+{
+  "unchanged_records": 32,
+  "new_records": 1,
+  "triangle_counts": {
+    "glas": 12,
+    "metaal": 276,
+    "verf": 36
+  },
+  "bytes_extra": 3456,
+  "object_bounds_game_z_m": [
+    [
+      234218.683,
+      234222.573
+    ],
+    [
+      584736.54,
+      584740.86
+    ],
+    [
+      0.1,
+      2.46
+    ]
+  ],
+  "min_BGT_traffic_distance_m": 1.122949813938109,
+  "no_road_intersection": true,
+  "exact_BGT_platform_and_model_stoep": true
+}
