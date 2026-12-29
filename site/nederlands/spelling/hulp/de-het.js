@@ -3,7 +3,7 @@
 import { anim, Z, P, geen } from '../../../gedeeld/taalbeeld.js';
 
 export default {
-  wat: {
+  wat: { voorkennis: [{ naar: '../grammaticalab/lidwoord.html?tab=uitleg', tekst: 'Lidwoord', waarom: 'Daar leer je wat een lidwoord is.' }],
     snap: P('Waarom is het <i>de tafel</i> en <i>het bed</i>? Daar is meestal geen reden voor. Je leert het per woord. Maar twee groepen kun je <b>altijd</b> goed hebben.', 'Klein gemaakt: altijd <b>het</b>. <i>De hond, het hondje.</i> Meer dan één: altijd <b>de</b>. <i>De honden, de hondjes.</i>')
       + anim('nl-dh-hondje', 'De hond wordt klein: het hondje. Meer hondjes: de hondjes.', [
         ['De hond.', { ...Z(45, 'l:de*3 w:hond'), a: ['hond', 180, 182, { z: 1.8 }] }],
@@ -20,5 +20,5 @@ export default {
         ['De bos: een bundel bloemen.', { ...Z(45, 'l:de*3 bos'), a: ['bloem', 165, 182, { rot: -14, z: 1.2 }], b: ['bloem', 180, 182, { z: 1.3, k: 2 }], c: ['bloem', 195, 182, { rot: 14, z: 1.2 }] }]
       ])
   },
-  vervolg: [{ naar: 'verwijswoorden.html?tab=uitleg', tekst: 'Verwijswoorden', waarom: 'Daar heb je de en het nodig om die of dat te kiezen.' }]
+  vervolg: [{ naar: 'verwijswoorden.html?tab=uitleg', tekst: 'Verwijswoorden: die, dat, deze, dit', waarom: 'Daar kies je die of dat bij een de-woord of een het-woord.' }]
 }

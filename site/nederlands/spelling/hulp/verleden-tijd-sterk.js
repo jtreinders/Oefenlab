@@ -3,7 +3,7 @@
 import { anim, Z, P, geen } from '../../../gedeeld/taalbeeld.js';
 
 export default {
-  'vb-werd': {
+  'vb-werd': { voorkennis: [{ naar: 'sterk-zwak.html?tab=uitleg', tekst: 'Sterk of zwak?', waarom: 'Daar leer je het verschil tussen sterk en zwak.' }],
     snap: P('Je hoort <i>vont</i>. Schrijf je dan <i>vont</i>, <i>vond</i> of <i>vondt</i>? Maak er <b>wij</b> van: <i>wij von<b>d</b>en</i>. Nu hoor je de d.', 'Die ene d schrijf je ook bij <i>ik</i> en <i>hij</i>: <i>vond</i>. Er komt in de verleden tijd <b>nooit</b> nog een t achter. <i>Hij vondt</i> bestaat niet.')
       + anim('nl-vs-vond', 'Hij vond: het meervoud vonden laat de d horen.', [
         ['Hij von… de sleutel. D, t of dt?', { ...Z(45, 'hij von*3 +d:…*g'), p: ['pop', 110, 182], s: ['sleutel', 230, 178, { z: 1.3 }] }],
@@ -20,5 +20,5 @@ export default {
         ['Met meer mensen: wij sliepen. Alleen -en erbij.', { ...Z(45, 'ik:wij sl +kl:ie*2 +p +en*4'), b: ['bed', 110, 182, { z: 1.8 }], c: ['bed', 250, 182, { z: 1.8 }], m: ['maan', 320, 110] }]
       ])
   },
-  vervolg: [{ naar: 'sterk-zwak.html?tab=uitleg', tekst: 'Sterk of zwak?', waarom: 'Daar leer je zien welk soort werkwoord het is.' }]
+  vervolg: [{ naar: 'voltooid-deelwoord.html?tab=uitleg', tekst: 'Voltooid deelwoord', waarom: 'Daar maak je de vorm na heb of ben.' }]
 }

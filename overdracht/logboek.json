@@ -15398,6 +15398,26 @@
     ]
   },
   {
+    "id": "nederlands-voorkennis-vervolg",
+    "publicatiedatum": null,
+    "titel": "Nederlands: van elk lab naar de stof ervoor en erna",
+    "omschrijving": "Snap je een stap niet? Dan staat er bij welk lab je eerst kunt herhalen. Aan het eind van de uitleg zie je welke stof er echt op volgt.",
+    "vak": "nederlands",
+    "lab": null,
+    "onderdeel": "Nederlandslabs",
+    "url": null,
+    "type": "verbeterd",
+    "prs": [
+      2838
+    ],
+    "status": "concept",
+    "publicatiebewijs": null,
+    "bewijsbestanden": [
+      "nederlands/spelling/hulp/sterk-zwak.js",
+      "nederlands/grammaticalab/uitleghulp.js"
+    ]
+  },
+  {
     "id": "natuurkunde-voorkennis-vervolg",
     "publicatiedatum": null,
     "titel": "Natuurkunde: van elk lab naar de stof ervoor en erna",

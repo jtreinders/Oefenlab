@@ -3,7 +3,7 @@
 import { anim, Z, P, geen } from '../../../gedeeld/taalbeeld.js';
 
 export default {
-  wat: {
+  wat: { voorkennis: [{ naar: 'verleden-tijd-zwak.html?tab=uitleg', tekst: 'Verleden tijd: zwakke werkwoorden', waarom: 'Daar leer je wanneer je een d hoort en wanneer een t.' }],
     snap: P('Een voltooid deelwoord vertelt dat iets <b>klaar</b> is. Het heeft een helper nodig. <i>Ik heb de taart gebakken.</i> <b>Heb</b> is de helper, <b>gebakken</b> is het deelwoord.', 'De twee staan vaak ver uit elkaar, als twee boekensteunen. Zoek dus eerst de helper: een vorm van <i>hebben, zijn</i> of <i>worden</i>. Kijk daarna achteraan.')
       + anim('nl-vd-taart', 'Eerst de taart bakken, dan is hij gebakken.', [
         ['Ik bak een taart. Nog bezig.', { ...Z(45, 'ik bak*3 een_taart'), p: ['pop', 110, 182, { wijst: 1 }], k: ['klok', 230, 182, { u: 3 }] }],
@@ -20,5 +20,5 @@ export default {
       ])
   },
   ...geen({ 'vb-gefietst': 'De verlengproef staat in beeld bij gebeld.', 'vb-gelopen': 'Sterk, dus op -en; dat staat er al.', 'vb-betaald': 'Een vaste regel voor be-, ge- en ver-; dat staat er al.', 'vb-verhuisd': 'Het kijken naar het hele werkwoord heeft hulp bij Verleden tijd: zwakke werkwoorden.', 'zo-doe-je-het': 'De stappen horen bij de uitleg en bij gebeld; daar staat de hulp.', boom: 'De beslisboom is zelf al hulp in kleine stappen.' }),
-  vervolg: [{ naar: 'homofone-werkwoordsvormen.html?tab=uitleg', tekst: 'Homofone werkwoordsvormen', waarom: 'Daar kies je tussen bestelt en besteld.' }]
+  vervolg: [{ naar: 'homofone-werkwoordsvormen.html?tab=uitleg', tekst: 'Homofone werkwoordsvormen', waarom: 'Daar kies je tussen vormen die hetzelfde klinken.' }, { naar: 'werkwoordstijden.html?tab=uitleg', tekst: 'Werkwoordstijden', waarom: 'Daar zet je alle tijden naast elkaar.' }]
 }

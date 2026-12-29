@@ -6,7 +6,7 @@ const lettergreep = (id, x, t, sterk) => ({ ['w.' + id]: ['woord', x, 60, { t, k
 
 // Eén plek per onderdeel: de hulp geldt voor alle voorbeelden en alle vier de talen.
 export const HULP = {
-  klanken: {
+  klanken: { voorkennis: [{ naar: '../nt2/index.html?tab=uitleg', tekst: 'Nederlands leren (NT2)', waarom: 'Daar leer je eerst de letters en de klinkers.' }],
     snap: P('Eén klank anders, en je zegt een heel ander woord. Zeg <i>muis</i> en dan <i>mus</i>. Het begin en het eind zijn gelijk. Alleen het midden verandert.', 'Hoor je het verschil niet? Zeg de woorden heel langzaam en overdrijf. Kijk in een spiegel naar je mond en voel waar je tong ligt.')
       + anim('us-muis', 'Met één andere klank wordt een muis een mus.', [
         ['Muis. Het midden is ui.', { ...Z(45, 'm +k:ui*3 +s', { m: 22 }), a: ['muis', 180, 182, { z: 1.8 }] }],

@@ -3,7 +3,7 @@
 import { anim, Z, P, geen, vloer } from '../../../gedeeld/taalbeeld.js';
 
 export default {
-  wat: {
+  wat: { voorkennis: [{ naar: 'de-het.html?tab=uitleg', tekst: 'De- en het-woorden', waarom: 'Daar leer je of een woord een de-woord of een het-woord is.' }],
     snap: P('Een verwijswoord is een pijl naar iets wat al genoemd is. De pijl moet bij het lidwoord passen. <b>De</b> hoort bij <b>die</b> en <b>deze</b>. <b>Het</b> hoort bij <b>dat</b> en <b>dit</b>.', 'Kijk naar de laatste letter: he<b>t</b>, da<b>t</b>, di<b>t</b>. Alle drie met een t. <i>De gitaar? Die is van mij. Het mes? Dat is scherp.</i>')
       + anim('nl-vw2-pijl', 'De gitaar: die. Het mes: dat.', [
         ['De gitaar. Welk verwijswoord past erbij?', { ...Z(45, 'l:de*3 gitaar v:…*g'), a: ['gitaar', 180, 182, { z: 1.6 }] }],
@@ -20,5 +20,5 @@ export default {
       ])
   },
   ...geen({ 'vb-die': 'Zelfde punt als bij de uitleg bovenaan, waar de hulp staat.', 'vb-dat': 'Zelfde punt als bij de uitleg bovenaan, waar de hulp staat.', 'vb-die-2': 'Meervoud heeft altijd de, dus altijd die.', 'vb-dit': 'Zelfde punt als bij de uitleg bovenaan, waar de hulp staat.', 'zo-doe-je-het': 'De stappen zijn klein; in beeld staan ze bij de uitleg.' }),
-  vervolg: [{ naar: 'de-het.html?tab=uitleg', tekst: 'De- en het-woorden', waarom: 'Weet je het lidwoord, dan weet je ook die of dat.' }]
+  vervolg: [{ naar: 'betrekkelijk-voornaamwoord.html?tab=uitleg', tekst: 'Betrekkelijk voornaamwoord', waarom: 'Daar gebruik je die en dat in een bijzin.' }]
 }

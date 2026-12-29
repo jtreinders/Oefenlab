@@ -4,7 +4,7 @@ import { anim, Z, P, geen } from '../../../gedeeld/taalbeeld.js';
 
 // kort-1 t/m 3: de stappen bij een kort gesprek; lang-1 t/m 3: bij een langer gesprek.
 export const HULP = {
-  'kort-1': {
+  'kort-1': { voorkennis: [{ naar: '../uitspraak/index.html?tab=uitleg', tekst: 'Uitspraak', waarom: 'Daar oefen je hoe je een zin laat klinken als een vraag.' }],
     snap: P('Zie een gesprek als een wandeling. Je moet weten waar je heen wilt. Wil je een nieuwe afspraak? Of wil je alleen iets vragen? Dat is je <b>doel</b>.', 'Kies het doel vóór je begint te praten. Kijk bij elke reactie: kom ik zo dichterbij? Een goede zin die niet bij je doel past, brengt je de verkeerde kant op.')
       + anim('ge-doel', 'De wegwijzer laat het doel zien. Elke reactie brengt je dichterbij.', [
         ['Waar wil je heen? Kies eerst je doel.', { ...Z(40, 'x:doel*2'), p: ['pop', 80, 184, { z: 1.2 }], w: ['wegwijzer', 180, 184, { z: 1.3 }], v: ['vraag', 80, 110] }],
@@ -37,5 +37,5 @@ export const HULP = {
         ['Hetzelfde doel, een betere toon.', { a: ['pop', 90, 186, { z: 1.2, arm: 1 }], b: ['pop', 270, 186, { z: 1.2, k: 5 }], g: ['glas', 135, 184, { v: .8 }], v: ['vink', 180, 100] }]
       ])
   },
-  vervolg: [{ naar: '../uitspraak/index.html?tab=uitleg', tekst: 'Uitspraak', waarom: 'Oefen hoe je een zin laat klinken als een vraag.' }]
+  vervolg: [{ naar: '../../spelling/volledige-zinnen.html?tab=uitleg', tekst: 'Volledige zinnen', waarom: 'Daar maak je hele zinnen op papier.' }]
 };
