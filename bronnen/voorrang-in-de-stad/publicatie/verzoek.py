@@ -14,6 +14,8 @@ REQUESTS={
     "stad":"bronnen/voorrang-in-de-stad/stadspatch/verzoek.json",
 }
 SCHEMA={"kaart":"oefenlab-kaartverzoek-v1","stad":"oefenlab-stadspatchverzoek-v1"}
+BATCH_PAD="bronnen/voorrang-in-de-stad/publicatie/bouwbatch.json"
+BATCH_SCHEMA="oefenlab-kaartbouwbatch-v1"
 ID=re.compile(r"[a-z0-9][a-z0-9-]{5,79}")
 RUN=re.compile(r"[1-9][0-9]{0,20}")
 
@@ -62,6 +64,30 @@ def controleer(verzoek, soort, *, dispatch=False):
     return {"actie":actie,target:verzoek[target],**values}
 
 
+def controleer_batch(verzoek):
+    """Uitsluitend read-only matrix van één of twee bestaande toegestane kaarten."""
+    eis(isinstance(verzoek,dict) and set(verzoek)=={"schema","verzoek_id","actie","kaarten"},
+        "Onjuiste batchvelden; geen productiegegevens")
+    eis(verzoek["schema"]==BATCH_SCHEMA and isinstance(verzoek["verzoek_id"],str)
+        and ID.fullmatch(verzoek["verzoek_id"]) and verzoek["actie"]=="bouwen",
+        "Ongeldig uitsluitend read-only batchverzoek")
+    kaarten=verzoek["kaarten"]
+    eis(isinstance(kaarten,list) and 1<=len(kaarten)<=2
+        and all(isinstance(k,str) and k in KAARTEN for k in kaarten)
+        and len(set(kaarten))==len(kaarten),"Batch vereist 1–2 unieke toegestane kaartslugs")
+    # Nooit een productiekaart, buildrun, hash of bevestiging uit een batch.
+    return {"actie":"bouwen","kaart":"","kaarten":json.dumps(kaarten,separators=(",",":")),
+            "bouwrun":"","manifest_sha256":"","runtime_sha256":"","bevestig":""}
+
+
+def kaartmatrix(outputs):
+    """Ook oude single-slug bouwverzoeken gebruiken één read-only matrixlid."""
+    if "kaarten" not in outputs:
+        kaarten=[outputs["kaart"]] if outputs["actie"]=="bouwen" else []
+        return {**outputs,"kaarten":json.dumps(kaarten,separators=(",",":"))}
+    return outputs
+
+
 def git(*args):
     return subprocess.check_output(["git",*args])
 
@@ -75,7 +101,8 @@ def push_verzoek(soort,event,head,git_fn=git):
     eis(git_fn("rev-parse","HEAD").decode().strip()==head,"Checkout niet exact")
     # --no-renames: verplaatsen/extra wijzigingen zijn nooit een zuiver verzoek.
     gewijzigd=git_fn("diff","--no-renames","--name-only",before,head).decode().splitlines()
-    pad=REQUESTS[soort]
+    batch=soort=="kaart" and gewijzigd==[BATCH_PAD]
+    pad=BATCH_PAD if batch else REQUESTS[soort]
     eis(gewijzigd==[pad],"Niet uitsluitend het expliciete verzoekbestand gewijzigd")
     entry=git_fn("ls-tree",head,pad).decode()
     eis(entry.startswith("100644 blob ") and entry.rstrip().endswith("\t"+pad),
@@ -89,7 +116,7 @@ def push_verzoek(soort,event,head,git_fn=git):
         eis(len(oud)<=8192,"Oud verzoek te groot")
         oud=lees(oud)
         eis(oud.get("verzoek_id")!=nieuw.get("verzoek_id"),"Zelfde verzoek-ID niet opnieuw gebruiken")
-    return controleer(nieuw,soort)
+    return controleer_batch(nieuw) if batch else controleer(nieuw,soort)
 
 
 def main():
@@ -106,10 +133,12 @@ def main():
         outputs=controleer(lees(os.environ["DISPATCH_INPUTS"]),a.soort,dispatch=True)
     else:
         raise ValueError("Alleen expliciete request-push of workflow_dispatch")
+    if a.soort=="kaart":
+        outputs=kaartmatrix(outputs)
     with open(os.environ["GITHUB_OUTPUT"],"a",encoding="utf-8") as f:
         for k,v in outputs.items():
             f.write(f"{k}={v}\n")
-    print("Zuiver verzoek gevalideerd:",outputs["actie"],outputs.get("kaart",outputs.get("stad")))
+    print("Zuiver verzoek gevalideerd:",outputs["actie"],outputs.get("kaart") or outputs.get("kaarten") or outputs.get("stad"))
 
 
 if __name__=="__main__":main()

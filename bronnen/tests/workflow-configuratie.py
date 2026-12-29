@@ -102,6 +102,56 @@ raise SystemExit('CLI-parser niet aangeroepen')
                     # De leescontrole mag niet per ongeluk een schrijvende actie worden.
                     self.assertEqual(regel[2], werkwoord, (workflow, jobnaam, regel))
 
+    def test_gewone_sitepush_slaat_alleen_zuivere_kaartmetadata_over(self):
+        gewone = WORKFLOWS['publiceer-automatisch.yml']
+        push = gewone['on']['push']
+        self.assertEqual(push['branches'], ['main'])
+        self.assertEqual(set(push), {'branches','paths-ignore'})
+        verwacht = {
+            'bronnen/voorrang-in-de-stad/publicatie/verzoek.json',
+            'bronnen/voorrang-in-de-stad/stadspatch/verzoek.json',
+            'bronnen/voorrang-in-de-stad/publicatie/bouwbatch.json',
+        }
+        self.assertEqual(set(push['paths-ignore']), verwacht)
+        self.assertEqual(set(gewone['on']), {'push','schedule','workflow_dispatch'})
+        self.assertEqual(gewone['on']['schedule'], [{'cron':'0 21 * * *'},{'cron':'0 22 * * *'}])
+        # GitHub paths-ignore slaat alleen over wanneer *alle* gewijzigde paden
+        # worden genegeerd; exact geen globpatronen in deze allowlist.
+        def gewone_push(paden):
+            return any(not any(fnmatch.fnmatchcase(p, patroon) for patroon in push['paths-ignore']) for p in paden)
+        for metapad in verwacht:
+            self.assertFalse(gewone_push([metapad]), metapad)
+            for ander in ('site/index.html','.github/workflows/kaart-publicatie.yml',
+                           'bronnen/voorrang-in-de-stad/publicatie/verzoek.py','README.md',metapad+'.bak'):
+                self.assertTrue(gewone_push([metapad,ander]), (metapad,ander))
+        self.assertFalse(gewone_push(list(verwacht)))  # kaartgates weigeren gemengde metadata
+        self.assertTrue(gewone_push(['site/index.html']))
+        self.assertTrue(gewone_push(['bronnen/voorrang-in-de-stad/test.py']))
+        self.assertNotIn('paths', push)
+
+    def test_kaartbouwmatrix_is_readonly_en_begrensd(self):
+        kaart = WORKFLOWS['kaart-publicatie.yml']
+        verzoek = kaart['jobs']['verzoek']
+        bouw = kaart['jobs']['bouwen']
+        self.assertEqual(verzoek['outputs']['kaarten'], '${{ steps.valideer.outputs.kaarten }}')
+        self.assertEqual(bouw['strategy'], {'fail-fast':'false','max-parallel':'2',
+                                           'matrix':{'kaart':'${{ fromJSON(needs.verzoek.outputs.kaarten) }}'}})
+        self.assertEqual(bouw['env']['KAART'], '${{ matrix.kaart }}')
+        self.assertIn("needs.verzoek.outputs.actie == 'bouwen'", bouw['if'])
+        self.assertIn("needs.verzoek.result == 'success'", bouw['if'])
+        self.assertNotIn('concurrency', bouw)
+        self.assertNotIn('secrets.', str(bouw))
+        self.assertNotIn('PUBLICATIE_MODUS', str(bouw))
+        self.assertNotIn('SSH_PRIVATE_KEY', str(bouw))
+        artifact = next(s for s in bouw['steps'] if s.get('uses','').startswith('actions/upload-artifact@'))
+        self.assertEqual(artifact['with']['name'], 'kaart-${{ matrix.kaart }}-${{ github.run_id }}')
+        # Publicatie blijft een enkele expliciet gekozen slug, niet de bouwlijst.
+        pub = kaart['jobs']['publiceren']
+        self.assertNotIn('strategy',pub)
+        self.assertEqual(pub['env']['KAART'], '${{ needs.verzoek.outputs.kaart }}')
+        self.assertIn("needs.verzoek.outputs.actie == 'publiceren'", pub['if'])
+        self.assertIn("needs.verzoek.outputs.bevestig == 'PUBLICEREN_KAART'", pub['if'])
+
     def test_een_publicatiejob_en_gedeelde_groep(self):
         writers = []
         for naam, workflow in WORKFLOWS.items():
@@ -119,7 +169,7 @@ raise SystemExit('CLI-parser niet aangeroepen')
             ('publiceer-automatisch.yml', 'publiceren_opnieuw')])
         kaart = WORKFLOWS['kaart-publicatie.yml']
         self.assertEqual(set(kaart['on']), {'workflow_dispatch','push'})
-        self.assertEqual(kaart['on']['push'], {'branches':['main'],'paths':['bronnen/voorrang-in-de-stad/publicatie/verzoek.json']})
+        self.assertEqual(kaart['on']['push'], {'branches':['main'],'paths':['bronnen/voorrang-in-de-stad/publicatie/verzoek.json','bronnen/voorrang-in-de-stad/publicatie/bouwbatch.json']})
         self.assertIn('verzoek.py',str(kaart['jobs']['verzoek']))
         self.assertNotIn('secrets.',str(kaart['jobs']['verzoek']))
         self.assertEqual(kaart['jobs']['publiceren']['needs'],'verzoek')

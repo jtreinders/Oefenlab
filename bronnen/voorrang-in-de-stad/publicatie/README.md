@@ -30,7 +30,26 @@ Er zijn geen extra secrets.
    verzoek-ID wordt geaccepteerd. Geen productievelden in een bouwverzoek;
    geen secrets in de bouwjob. Een gewone merge/push triggert dit niet.
    Een verzoek dat met andere bestanden wordt meegenomen, wordt geweigerd.
-   Hetzelfde verzoek opnieuw bewerken met dezelfde ID wordt ook geweigerd. Voorlopig zijn alleen zeven onafhankelijke, structureel geteste land-proefgebieden toegestaan:
+   Hetzelfde verzoek opnieuw bewerken met dezelfde ID wordt ook geweigerd.
+   Besluit JT 29-12-2026: een **afzonderlijk read-only** requestbestand
+   `bronnen/voorrang-in-de-stad/publicatie/bouwbatch.json` kan één of twee
+   unieke vaste allowlistkaarten in een matrix bouwen, bijvoorbeeld:
+
+       {"schema":"oefenlab-kaartbouwbatch-v1","verzoek_id":"2026-12-29-amdn-bouw-001","actie":"bouwen","kaarten":["ameland","drachten"]}
+
+   Exact één gewijzigd bestand met een nieuwe ID; batchschema accepteert
+   uitsluitend bouwen, geen productievelden, geen andere paden. De matrix
+   draait maximaal twee afgeschermde read-only jobs (geen SSH-secrets),
+   ieder dezelfde vaste bouw- en runtimecontroles en eigen
+   `kaart-<slug>-<runID>` artifact/manifesthash. Publicatie blijft altijd
+   afzonderlijk één slug en twee beoordeelde hashes. De bouwrun moet als
+   geheel geslaagd zijn, ook bij batch (geen versoepelde artifactguard).
+   Mislukt één matrixdeel, eerst succesvol afhandelen met dezelfde
+   gecontroleerde bouw of een afzonderlijk nieuw single-slug bouwverzoek.
+   De drie zuivere kaart-/stadspatch-metadatapaden slaan alleen de dubbele
+   gewone siteworkflow over. Een gemengde push met ook een ander pad start
+   wél de gewone workflow en de kaartgate weigert de gemengde push.
+   Voorlopig zijn alleen zeven onafhankelijke, structureel geteste land-proefgebieden toegestaan:
    Zuidhorn (RD 221000, 584000, 3×2 blokken), Drachten (202000, 568500, 2×2),
    Lauwersoog (209500, 601500, 2×2), Terherne (180500, 561000, 2×2),
    Schiermonnikoog (206000, 610000, 2×2, uitsluitend fiets/fly-over),
@@ -61,7 +80,7 @@ Er zijn geen extra secrets.
 5. Start desgewenst eerst `controleren` met dezelfde run-ID en de twee
    expliciet beoordeelde hashes. Deze modus heeft geen SFTP-toegang en schrijft
    niets op de server. De herkomst van het artifact wordt geverifieerd via
-   GitHub (eigen repository, geslaagde dispatch, main, exacte bouwworkflow).
+   GitHub (eigen repository, geslaagde dispatch of zuivere requestpush, main, exacte bouwworkflow).
 6. Alleen na vrijgave: start `publiceren` op main met dezelfde run-ID en hashes
    en bevestiging `PUBLICEREN_KAART`. Ook de bestaande repositoryvariabele
    SFTP_PUBLICATIE_ACTIEF moet actief zijn. Geen automatisch opnieuw bouwen
