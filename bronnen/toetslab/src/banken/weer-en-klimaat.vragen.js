@@ -4,7 +4,7 @@
    Velden: zie banken/LEESMIJ.txt. Geen hoofdstuknummers en geen tekst uit een methode. */
 (function(){
 const BERG=['../aardrijkskunde/weerlab/index.html','Oefen dit in het Weerlab: berg en weer'];
-const WERELD=['../aardrijkskunde/weerlab/wereld.html','Oefen dit in het Weerlab: wereldkaart en regio’s'];
+const WERELD=['../aardrijkskunde/weerlab/index.html?deel=wereld','Oefen dit in het Weerlab: wereldkaart en regio’s'];
 
 TOETSLAB.add({
  foutsoorten:{
