@@ -8,6 +8,13 @@
 
 const hulpNamen = ['Met hulp', 'Minder hulp', 'Zelfstandig'];
 
+/* Keuzes als "Bad A", "Bad B" en "Bad C" staan op volgorde van de letter; andere keuzes worden gehusseld. */
+export function keuzeVolgorde(opties) {
+  const begin = o => String(o).replace(/[A-Z]$/, '');
+  const letters = opties.length > 1 && opties.every(o => /(^| )[A-Z]$/.test(o) && begin(o) === begin(opties[0]));
+  return letters ? [...opties].sort() : hussel(opties);
+}
+
 export function hussel(items) {
   const kopie = [...items];
   for (let i = kopie.length - 1; i > 0; i--) {
@@ -70,7 +77,7 @@ export function maakOefenen({ panel, levels, sleutel, toonBeeld, rondeGrootte = 
   function nieuweVraag() {
     const vraag = ronde.qs[ronde.index];
     laatste = vraag.id;
-    const opties = vraag.soort ? [] : hussel([vraag.goed, ...vraag.fout.map(([optie]) => optie)]);
+    const opties = vraag.soort ? [] : keuzeVolgorde([vraag.goed, ...vraag.fout.map(([optie]) => optie)]);
     ronde.q = { opties, keuze: null, invoer: '', schoon: true, klaar: false, hint: false, status: '', feedback: '' };
   }
 
