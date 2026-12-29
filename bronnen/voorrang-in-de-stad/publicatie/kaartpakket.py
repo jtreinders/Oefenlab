@@ -23,10 +23,12 @@ KAARTEN = {
     "sneekermeer": (180500, 561000, 2, 2),
     "schiermonnikoog": (206000, 610000, 2, 2),
     "veluwe": (181000, 456500, 2, 2),
+    "ameland": (180500, 606000, 2, 2),
 }
 NAMEN = {"zuidhorn": "Zuidhorn", "drachten": "Drachten",
          "lauwersmeer": "Lauwersoog (landverkenning)", "sneekermeer": "Terherne (landverkenning)",
-         "schiermonnikoog": "Schiermonnikoog (fiets)", "veluwe": "Otterlo (Veluwe)"}
+         "schiermonnikoog": "Schiermonnikoog (fiets)", "veluwe": "Otterlo (Veluwe)",
+         "ameland": "Nes (Ameland, fiets)"}
 NULPUNT = [233500, 582500]
 BASIS = {"net.bin", "wegdek.bin", "gebouwen.bin"}
 MARKER = "kaart-manifest.json"
@@ -188,7 +190,7 @@ def maak_manifest(map_, slug, broncommit, data):
     eis(COMMIT.fullmatch(broncommit), "Onjuiste broncommit")
     m = dict(schema=1, slug=slug, status="beschikbaar", modus="vrij", formaat="kaart-v2",
              gebied=gebied(slug), naam=NAMEN[slug],
-             mogelijkheden=dict(auto=slug!="schiermonnikoog", fiets=True, flyover=True,
+             mogelijkheden=dict(auto=slug not in {"schiermonnikoog","ameland"}, fiets=True, flyover=True,
                                 varen=False, examen=False),
              broncommit=broncommit, bestanden=data,
              controle=controleer_geometrie(map_, slug))
