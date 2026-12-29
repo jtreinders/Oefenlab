@@ -606,6 +606,61 @@ function gKGebonden() {
     scene: { type: 'baan', body: k, h, stil: true, label: 'sonde', view: 'energie' }, naScene: { type: 'baan', body: k, h, v, hoek: 20, label: 'sonde', view: 'energie' }, res: weg ? 'ontsnapt' : 'gebonden' };
 }
 /* Modelregels: coach en excel. Excel: kolommen A t, B x, C y, D vx, E vy, F r, G Fg, H a, I ax, J ay; constanten L2 G, L3 M, L4 m, L5 dt. */
+/* ===== Havo: satellieten met alleen F_g = F_mpz en v = 2πr/T (syllabus havo E1) =====
+   De derde wet van Kepler, gravitatie-energie en ontsnappen horen bij vwo en komen hier niet voor. */
+const WELKE_BAAN = { t: 'choice', titel: 'Welke kracht levert F<sub>mpz</sub>?', hint: 'Er werkt maar één kracht op de satelliet.' };
+const baanKracht = () => ({ ...WELKE_BAAN, ...opties('De gravitatiekracht', ['De motorkracht van de satelliet', 'Er is geen kracht: in de ruimte zweeft alles', 'De middelpuntvliedende kracht'],
+  { 'Er is geen kracht: in de ruimte zweeft alles': 'Zonder kracht zou de satelliet rechtdoor vliegen.', 'De motorkracht van de satelliet': 'Een satelliet in zijn baan heeft geen motor nodig.', 'De middelpuntvliedende kracht': 'Die kracht bestaat niet.' }), uitw: 'F<sub>mpz</sub> = F<sub>g</sub>' });
+function hSV() {
+  const k = kies(['aarde', 'aarde', 'mars', 'maan']), b = HL[k], h = (k === 'aarde' ? tussen(300, 2000, 50) : tussen(100, 1000, 50)) * 1e3, r = b.R + h, v = vCirkel(b, r);
+  return { tag: 'afleiden + berekenen', ask: `Een satelliet draait in een cirkelbaan op ${km(h)} boven ${b.n} (M = ${F(b.M, 'kg')}, R = ${F(b.R, 'm')}).`, big: 'Hoe groot is de baansnelheid?', ctx: `G = ${F(G, 'N m² kg⁻²', 4)}`,
+    steps: [baanKracht(),
+      { t: 'choice', titel: 'Wat volgt uit F<sub>g</sub> = F<sub>mpz</sub>?', hint: 'G·m·M/r² = m·v²/r. Deel door m en vermenigvuldig met r.', ...opties('v = √(G·M/r)', ['v = G·M/r²', 'v = √(G·M·r)', 'v = √(G·m·M/r)'], { 'v = √(G·m·M/r)': 'De massa m van de satelliet staat aan beide kanten. Die valt weg.', 'v = G·M/r²': 'Dat is de valversnelling op die afstand.' }), uitw: 'GmM/r² = mv²/r → v² = GM/r' },
+      { t: 'num', kern: true, titel: 'Bereken v', label: 'v =', eenheid: 'm/s', ans: v, hint: 'Gebruik r = R + h.',
+        diag: [[vCirkel(b, h), 'Je hebt h gebruikt in plaats van r = R + h.'], [vCirkel(b, b.R), 'Je hebt R gebruikt. Tel de hoogte h erbij op.'], [gm(b) / r, 'De wortel ontbreekt.']], uitw: `v = √(${F(gm(b), '', 4)} / ${fmt(r, 4)}) = ${F(v, 'm/s')}` }],
+    scene: { type: 'baan', body: k, h, stil: true, label: 'satelliet' }, naScene: { type: 'baan', body: k, h, label: 'satelliet' }, res: `${km(h)} boven ${b.N}: v = ${F(v, 'm/s')}` };
+}
+function hST() {
+  const c = kies([{ b: 'aarde', h: 410e3, n: 'Het ISS' }, { b: 'aarde', h: tussen(500, 1500, 50) * 1e3, n: 'Een aardobservatiesatelliet' }, { b: 'mars', h: tussen(250, 400, 10) * 1e3, n: 'Een satelliet' }, { b: 'maan', h: 100e3, n: 'Een maanverkenner' }]);
+  const b = HL[c.b], r = b.R + c.h, v = vCirkel(b, r), T = omloop(b, r), vt = Number(v.toPrecision(3));
+  return { tag: 'berekenen', ask: `${c.n} draait in een cirkelbaan op ${km(c.h)} boven ${b.n}. De baansnelheid is ${F(vt, 'm/s')}.`, big: 'Bereken de omlooptijd in minuten.', ctx: `R = ${F(b.R, 'm', 4)}`,
+    steps: [
+      { t: 'num', titel: 'Hoe groot is de baanstraal r?', hint: 'De baanstraal meet je vanaf het middelpunt: r = R + h.', label: 'r =', eenheid: 'm', ans: r, tol: 0.01, diag: [[c.h, 'Dat is de hoogte. Tel R erbij op.']], uitw: `r = ${F(b.R, 'm', 4)} + ${F(c.h, 'm')} = ${F(r, 'm', 4)}` },
+      { t: 'num', titel: 'Bereken de omlooptijd in seconden', hint: 'v = 2π·r/T → T = 2π·r/v', label: 'T =', eenheid: 's', ans: T,
+        diag: [[r / v, 'Je bent 2π vergeten: één rondje is de omtrek 2πr.'], [2 * Math.PI * c.h / v, 'Je hebt h gebruikt in plaats van r = R + h.'], [2 * Math.PI * b.R / v, 'Je hebt R gebruikt. Tel de hoogte h erbij op.'], [v / (2 * Math.PI * r), 'Je hebt de breuk omgedraaid: T = 2πr/v.']], uitw: `T = 2π · ${fmt(r, 4)} / ${fmt(vt, 3)} = ${F(T, 's')}` },
+      { t: 'num', kern: true, titel: 'Reken om naar minuten', hint: 'Deel door 60.', label: 'T =', eenheid: 'min', ans: T / 60, diag: [[T, 'Dat is de tijd in seconden.']], uitw: `T = ${fmt(T / 60, 3)} minuten` }],
+    scene: { type: 'baan', body: c.b, h: c.h, stil: true, label: 'satelliet' }, naScene: { type: 'baan', body: c.b, h: c.h, label: 'satelliet' }, res: `${c.n}: T = ${fmt(T / 60, 3)} min` };
+}
+function hSGeo() {
+  const b = HL.aarde, T = 24 * 3600, h = 3.58e7, r = b.R + h, m = tussen(1000, 5000, 200), v = 2 * Math.PI * r / T, Fm = m * v * v / r, Fg = fGrav(m, b.M, r);
+  return { tag: 'aantonen', ask: `Een geostationaire satelliet van ${m} kg hangt steeds boven hetzelfde punt van de evenaar, op ${F(h, 'm')} hoogte.`, big: 'Laat met een berekening zien dat F<sub>g</sub> daar gelijk is aan F<sub>mpz</sub>.',
+    ctx: `M<sub>aarde</sub> = ${F(b.M, 'kg', 4)} · R<sub>aarde</sub> = ${F(b.R, 'm', 4)} · G = ${F(G, 'N m² kg⁻²', 4)}`,
+    steps: [
+      { t: 'num', titel: 'Bereken de baansnelheid', hint: `De omlooptijd is 24 uur = 86 400 s. r = R + h = ${F(r, 'm', 4)}. v = 2π·r/T`, label: 'v =', eenheid: 'm/s', ans: v,
+        diag: [[2 * Math.PI * h / T, 'Je hebt h gebruikt in plaats van r = R + h.'], [2 * Math.PI * r / 24, 'Je hebt T in uren ingevuld.'], [r / T, 'Je bent 2π vergeten.']], uitw: `v = 2π · ${fmt(r, 4)} / 86 400 = ${F(v, 'm/s')}` },
+      { t: 'num', titel: 'Bereken de middelpuntzoekende kracht die nodig is', hint: 'F<sub>mpz</sub> = m·v²/r', label: 'F<sub>mpz</sub> =', eenheid: 'N', ans: Fm, diag: [[m * v / r, 'Je bent het kwadraat van v vergeten.'], [m * v * v / h, 'Je hebt h gebruikt in plaats van r.']], uitw: `F<sub>mpz</sub> = ${m} · (${fmt(v, 3)})² / ${fmt(r, 4)} = ${F(Fm, 'N')}` },
+      { t: 'num', kern: true, titel: 'Bereken de gravitatiekracht op de satelliet', hint: 'F<sub>g</sub> = G·m·M/r²', label: 'F<sub>g</sub> =', eenheid: 'N', ans: Fg, diag: [[fGrav(m, b.M, h), 'Je hebt h gebruikt in plaats van r = R + h.'], [Fg * r, 'Je bent het kwadraat van r vergeten.']], uitw: `F<sub>g</sub> = ${F(Fg, 'N')}. Dat is even groot als F<sub>mpz</sub>: de satelliet blijft in zijn baan.` }],
+    scene: { type: 'baan', body: 'aarde', h, stil: true, label: 'satelliet' }, naScene: { type: 'baan', body: 'aarde', h, label: 'geostationair', draai: true }, res: `geostationair: F_g = F_mpz = ${F(Fg, 'N')}` };
+}
+function hSMassa() {
+  const k = kies(['io', 'phobos', 'titan', 'maan', 'aarde']), mb = HL[k], cb = HL[mb.baan.om], r = mb.baan.r, T = mb.baan.T, Td = T / DAG, v = 2 * Math.PI * r / T, M = v * v * r / G;
+  return { tag: 'berekenen', ask: `${mb.N} draait om ${cb.n} in ${Td > 2 ? fmt(Td, 4) + ' dagen' : fmt(T / 3600, 3) + ' uur'}, op een gemiddelde afstand van ${F(r, 'm', 4)}.`, big: `Bereken de massa van ${cb.n}.`, ctx: `Neem aan dat de baan een cirkel is. G = ${F(G, 'N m² kg⁻²', 4)}`,
+    steps: [
+      { t: 'num', titel: `Bereken de baansnelheid van ${mb.n}`, hint: 'v = 2π·r/T, met T in seconden.', label: 'v =', eenheid: 'm/s', ans: v, diag: [[2 * Math.PI * r / Td, 'Je hebt T in dagen ingevuld.'], [2 * Math.PI * r / (T / 3600), 'Je hebt T in uren ingevuld.'], [r / T, 'Je bent 2π vergeten.']], uitw: `v = 2π · ${fmt(r, 4)} / ${fmt(T, 4)} = ${F(v, 'm/s')}` },
+      { t: 'choice', titel: 'Hoe vind je M?', hint: 'G·m·M/r² = m·v²/r. Deel door m en maak M vrij.', ...opties('M = v²·r/G', ['M = v·r/G', 'M = G·r/v²', 'Dat kan niet: je hebt de massa van de maan nodig'], { 'M = v·r/G': 'Het kwadraat van v ontbreekt.', 'Dat kan niet: je hebt de massa van de maan nodig': 'De massa m van het voorwerp dat ronddraait, staat aan beide kanten. Die valt weg.' }), uitw: 'GM/r = v² → M = v²·r/G' },
+      { t: 'num', kern: true, titel: `Bereken de massa van ${cb.n}`, hint: 'M = v²·r/G', label: 'M =', eenheid: 'kg', ans: M, diag: [[v * r / G, 'Je bent het kwadraat van v vergeten.'], [v * v * r, 'Je bent G vergeten.']], uitw: `M = (${fmt(v, 3)})² · ${fmt(r, 4)} / ${F(G, '', 4)} = ${F(M, 'kg')} (tabel: ${F(cb.M, 'kg')})` }],
+    scene: { type: 'baan', body: mb.baan.om, r, stil: true, label: mb.N, satKl: mb.kl, satHL: k }, naScene: { type: 'baan', body: mb.baan.om, r, label: mb.N, satKl: mb.kl, satHL: k }, res: `${cb.N}: M = ${F(M, 'kg')}` };
+}
+function hSHoger() {
+  const lager = rnd() < 0.5, goed = lager ? 'Hij gaat sneller en doet korter over een rondje' : 'Hij gaat langzamer en doet langer over een rondje';
+  return { tag: 'redeneren', ask: `Een satelliet krijgt een nieuwe cirkelbaan, ${lager ? 'dichter bij' : 'verder van'} de aarde.`, big: 'Wat verandert er aan de baansnelheid en de omlooptijd?',
+    steps: [{ t: 'choice', kern: true, titel: 'Kies je antwoord', hint: 'v = √(G·M/r) en T = 2π·r/v.', ...opties(goed, ['Hij gaat sneller en doet korter over een rondje', 'Hij gaat langzamer en doet langer over een rondje', 'Hij gaat even snel, maar het rondje is ' + (lager ? 'korter' : 'langer'), lager ? 'Hij gaat langzamer en doet korter over een rondje' : 'Hij gaat sneller en doet langer over een rondje'].filter(x => x !== goed),
+      { ['Hij gaat even snel, maar het rondje is ' + (lager ? 'korter' : 'langer')]: 'De snelheid hangt ook van r af: de gravitatiekracht is daar anders.' }),
+      uitw: lager ? 'Dichterbij is F<sub>g</sub> groter. De satelliet moet sneller gaan, en het rondje is ook nog korter.' : 'Verder weg is F<sub>g</sub> kleiner. De satelliet gaat langzamer, en het rondje is ook nog langer.' }],
+    scene: { type: 'baan', body: 'aarde', h: 2000e3, stil: true, label: 'satelliet' }, naScene: { type: 'baan', body: 'aarde', h: lager ? 800e3 : 6000e3, label: 'satelliet' }, res: lager ? 'lagere baan: sneller, kortere T' : 'hogere baan: langzamer, langere T' };
+}
+function hCWelke() { let q; do q = gCWelke(); while (/elektron/.test(q.ask)); return q; }
+
 export const MODEL = {
   coach: [
     ['r', 'r := sqrt(x^2 + y^2)'], ['Fg', 'Fg := G*M*m/r^2'], ['a', 'a := Fg/m'], ['ax', 'ax := -(x/r)*a'], ['ay', 'ay := -(y/r)*a'],
@@ -775,7 +830,7 @@ export const LEGUIT = Object.fromEntries(Object.entries({
   gGFactor: ['g = G·M/R². Een factor in M geeft dezelfde factor in g.', 'Een factor in R telt in het kwadraat, onder de deelstreep.'],
   gGDichtheid: ['Van een kleine planetoïde ken je vaak alleen de grootte en de dichtheid.', 'Massa = dichtheid × volume, met V = 4/3·π·r³.', 'Bij gelijke dichtheid is g evenredig met r. Een kleine planetoïde heeft dus een heel kleine g.'],
   gNPaar: ['Een krachtenpaar gaat altijd over twee voorwerpen: A op B en B op A.', 'De krachten zijn even groot en tegengesteld, ook als de massa’s heel verschillend zijn.', 'Ze heffen elkaar niet op: ze werken op verschillende voorwerpen.', 'De versnelling verschilt wel: a = F/m. Daarom beweegt de aarde nauwelijks als een appel valt.'],
-  gNStoelen: ['Beide leerlingen krijgen een even grote kracht (derde wet).', 'De lichtste krijgt de grootste versnelling (tweede wet): a = F/m.', 'm·a is voor beide gelijk. Zo blijft ook de impuls behouden.'],
+  gNStoelen: ['Beide leerlingen krijgen een even grote kracht (derde wet).', 'De lichtste krijgt de grootste versnelling (tweede wet): a = F/m.', 'm·a is voor beide gelijk.'],
   gNLancering: ['Tijdens het duwen werken even grote, tegengestelde krachten even lang.', 'Daarom krijgen sonde en lander een even grote impulsverandering m·Δv, de andere kant op.', 'De zware sonde krijgt daardoor maar een kleine snelheid.'],
   gNGewicht: ['Zwaartekracht: de aarde trekt aan jou. Gewicht: jij duwt op de vloer.', 'Volgens de derde wet is je gewicht even groot als de normaalkracht van de vloer op jou.', 'Versnelt de lift omhoog, dan is F_n groter dan F_z: je voelt je zwaarder.', 'In vrije val is F_n = 0. Je bent gewichtloos, terwijl de zwaartekracht gewoon werkt.'],
   gEEg: ['Afspraak: op oneindige afstand is E_g = 0.', 'Dichterbij komen levert energie op. Daarom is E_g negatief.', 'Let op: bij E_g deel je door r, bij F_g door r².', 'Dicht bij het oppervlak geeft het verschil in E_g hetzelfde als m·g·Δh.'],
@@ -794,6 +849,11 @@ export const LEGUIT = Object.fromEntries(Object.entries({
   gST: ['Combineer v = √(GM/r) met v = 2πr/T, of gebruik direct r³/T² = GM/4π².', 'r is de afstand tot het middelpunt: r = R + h.', 'Het ISS doet ongeveer anderhalf uur over een rondje, de maan bijna een maand.'],
   gSGeo: ['Geostationair: dezelfde omlooptijd als de draaiing van de aarde, en boven de evenaar.', 'Uit r³/T² = GM/4π² volgt één vaste baanstraal: ongeveer 42 000 km vanaf het middelpunt.', 'Trek de straal van de aarde eraf voor de hoogte: ongeveer 36 000 km.'],
   gSMassa: ['Uit de baan van een maan bepaal je de massa van de planeet.', 'De massa van de maan zelf valt weg in F_g = F_mpz.', 'Zo is ook de massa van de zon bepaald: uit de baan van de aarde.'],
+  hSV: ['Bij een satelliet levert de gravitatiekracht de middelpuntzoekende kracht.', 'G·m·M/r² = m·v²/r geeft v = √(GM/r). De massa van de satelliet valt weg.', 'Hoe hoger de baan, hoe langzamer de satelliet.'],
+  hST: ['In één omlooptijd T legt de satelliet de omtrek 2πr af.', 'Uit v = 2πr/T volgt T = 2πr/v.', 'r is de afstand tot het middelpunt: r = R + h.'],
+  hSGeo: ['Geostationair: T is gelijk aan één draaiing van de aarde, en de baan ligt boven de evenaar.', 'Op die ene hoogte is F_g precies zo groot als de F_mpz die nodig is voor T = 24 uur.', 'Lager is F_g groter: daar gaat een satelliet sneller rond dan de aarde draait.'],
+  hSMassa: ['Uit de baan van een maan bepaal je de massa van de planeet.', 'Eerst v = 2πr/T, daarna M = v²·r/G.', 'De massa van de maan zelf valt weg in F_g = F_mpz.'],
+  hSHoger: ['Verder weg is de gravitatiekracht kleiner. Er is dus minder F_mpz: de snelheid is lager.', 'Het rondje is ook langer. Daarom wordt T veel groter.', 'Het ISS doet er ongeveer anderhalf uur over, de maan bijna een maand.'],
   gSAfleiding: ['Begin bij de krachten: F_g = F_mpz.', 'Werk m en een factor r weg: v² = GM/r.', 'Vervang v door 2πr/T en breng alles met r en T naar links.'],
   gSGewichtloos: ['Gewichtloos betekent niet: zonder zwaartekracht.', 'ISS en astronaut vallen allebei steeds naar de aarde. Ze bewegen zo snel opzij dat ze de aarde blijven missen.', 'Alles valt even snel. De astronaut duwt dus niet op de vloer: zijn gewicht is nul.'],
   gKSnel: ['De totale energie in de baan blijft gelijk.', 'Dicht bij de zon is E_g het laagst (het meest negatief), dus E_k het grootst.', 'Dat zegt ook de perkenwet: in gelijke tijden gelijke oppervlakken.'],
@@ -809,6 +869,7 @@ export const LEGUIT = Object.fromEntries(Object.entries({
   exLaplace: ['Laplace redeneerde in 1796 met de wetten van Newton: is v_ontsnap groter dan de lichtsnelheid, dan kan licht niet weg.', 'Bij gelijke dichtheid is v_ontsnap evenredig met R: een grotere ster houdt alles beter vast.', 'Zo’n ster noemen we nu een zwart gat. De echte verklaring komt uit de relativiteitstheorie.'],
   exExoplaneet: ['Uit één planeet volgt de massa van de ster: M = 4π²r³/(GT²).', 'Voor een tweede planeet om dezelfde ster geldt dezelfde r³/T².', 'Kepler-18 blijkt bijna even zwaar als de zon.']
 }).map(([k, v]) => [k, v.map(S_)]));
+LEGUIT.hCWelke = LEGUIT.gCWelke;
 
 /* ---------------------------------------------------------------- leerpad */
 export const LEVELS = [
@@ -823,9 +884,20 @@ export const LEVELS = [
 ];
 export const ALLE_GENS = LEVELS.slice(0, 7).flatMap(l => l.gens);
 
+/* Havo: dezelfde vragen waar dat kan, zonder dichtheid, impuls, twee krachten, energie, Kepler en ellipsen. Eigen ids: de voortgang staat los van vwo. */
+export const LEVELS_HAVO = [
+  { ...LEVELS[0], id: 101 },
+  { ...LEVELS[1], id: 102, gens: [gGOpp, gGHoogte, gGFactor] },
+  { ...LEVELS[2], id: 103, gens: [gNPaar, gNPaar, gNStoelen, gNGewicht] },
+  { ...LEVELS[4], id: 104, gens: [gCV, gCFmpz, hCWelke, gCFactor, gCBreek] },
+  { id: 105, title: 'Satellieten en manen', ex: 'F<sub>g</sub> = F<sub>mpz</sub>', desc: 'Baansnelheid, omlooptijd, geostationaire baan en de massa van een planeet uit de baan van een maan.', gens: [hSV, hST, hSGeo, hSMassa, hSHoger, gSGewichtloos] },
+  { id: 106, title: 'Alles door elkaar', ex: 'gemengd', desc: 'Je kiest zelf de juiste formule.' }
+];
+LEVELS_HAVO[5].gens = [...new Set(LEVELS_HAVO.slice(0, 5).flatMap(l => l.gens))];
+
 /** Maakt een vraag voor een niveau. Bij niveau 8: om en om een examencontext en een gewone vraag. */
 export function maakVraag(levelId, i = 0, taal = 'coach', vermijd = []) {
-  const L = LEVELS.find(l => l.id === levelId);
+  const L = [...LEVELS, ...LEVELS_HAVO].find(l => l.id === levelId);
   // afwisseling binnen een ronde: liefst een soort vraag die nog niet geweest is
   const uit = lijst => { const vrij = lijst.filter(g => !vermijd.includes(g.name)); return kies(vrij.length ? vrij : lijst); };
   const gen = L.mix ? (i % 2 === 0 ? uit(L.gens) : uit(ALLE_GENS)) : uit(L.gens);
@@ -847,4 +919,4 @@ export function wisselTaal(q, naar) {
   q.code.regels = MODEL[naar]; q.taal = naar;
   return q;
 }
-export const GENERATORS = { gFBereken, gFFactor, gFOrden, gGOpp, gGHoogte, gGFactor, gGDichtheid, gNPaar, gNStoelen, gNLancering, gEEg, gEEsc, gEBehoud, gEFactor, gCV, gCFmpz, gCWelke, gCFactor, gCBreek, gCKermis, gSV, gST, gSGeo, gSMassa, gSAfleiding, gSGewichtloos, gNGewicht, gCZweef, gCConstructie, gKUitkomst, gKSnel, gKVisviva, gKKepler3, gKGebonden, gKModel, exRuimtelift, exPhobos, exSlinger, exRosetta, exLaplace, exExoplaneet };
+export const GENERATORS = { gFBereken, gFFactor, gFOrden, gGOpp, gGHoogte, gGFactor, gGDichtheid, gNPaar, gNStoelen, gNLancering, gEEg, gEEsc, gEBehoud, gEFactor, gCV, gCFmpz, gCWelke, gCFactor, gCBreek, gCKermis, gSV, gST, gSGeo, gSMassa, gSAfleiding, gSGewichtloos, gNGewicht, gCZweef, gCConstructie, gKUitkomst, gKSnel, gKVisviva, gKKepler3, gKGebonden, gKModel, exRuimtelift, exPhobos, exSlinger, exRosetta, exLaplace, exExoplaneet, hSV, hST, hSGeo, hSMassa, hSHoger, hCWelke };

@@ -84,3 +84,30 @@ film('wa-wand', 'Door een dunne wand lekt 100 watt. Maak je de wand twee keer zo
   ['Een wand van 0,2 m dik. Binnen is het 10 °C warmer dan buiten. Er lekt 100 W.', wand(40, 4, '0,2 m: 100 W')],
   ['Maak de wand twee keer zo dik. De warmte moet nu twee keer zo ver. Er lekt nog maar 50 W.', wand(80, 2, '0,4 m: 50 W')],
   ['Groter getal voor d, kleiner antwoord. Daarom staat d onder de streep.', { ...wand(80, 2, '0,4 m: 50 W') }], S);
+const breed = (x, y, l, b, k) => ['pad', x, y, { d: `M0 ${-b / 2}H${l - 16}V${-b / 2 - 8}L${l} 0L${l - 16} ${b / 2 + 8}V${b / 2}H0Z`, k }];
+const huis = { h: ['pad', 285, 110, { d: 'M-60 60V-14L0 -62L60 -14V60Z', k: '#fff3e0' }], p: ['blok', 180, 118, { b: 50, h: 70, k: WIT, t: 'pomp', m: 15 }] };
+film('wa-pomp', 'Een warmtepomp: 5 kilowattuur uit de lucht en 2 kilowattuur elektrisch geven samen 7 kilowattuur in huis.', 215, { h: huis.h, p: huis.p },
+  ['De pomp haalt warmte uit de koude buitenlucht. Hier is dat 5 kWh.', { a: breed(30, 118, 118, 40, BLAUW), ta: T(82, 84, '5 kWh', { m: 18 }) }],
+  ['Daar is elektrische energie voor nodig: 2 kWh.', { a: breed(30, 118, 118, 40, BLAUW), ta: T(82, 84, '5 kWh', { m: 18 }), e: P(180, 196, 0, -36, { k: GEEL, b: 12 }), te: T(120, 194, '2 kWh', { m: 18 }) }],
+  ['Alles komt in huis terecht: 5 + 2 = 7 kWh. Er verdwijnt niets en er komt niets uit het niets.', { a: breed(30, 118, 118, 40, BLAUW), ta: T(82, 84, '5 kWh', { m: 18 }), e: P(180, 196, 0, -36, { k: GEEL, b: 12 }), te: T(120, 194, '2 kWh', { m: 18 }), w: breed(208, 118, 100, 56, ROOD), tw: T(285, 194, '7 kWh', { m: 18 }) }], S);
+const KRING = { r: ['pad', 180, 105, { d: 'M-90 -60H90V60H-90Z', k: 'none' }], b: T(40, 26, 'buiten'), i: T(322, 26, 'binnen') };
+film('wa-kring', 'De kringloop in een warmtepomp: buiten verdampt de vloeistof, de pomp perst de damp samen, binnen condenseert de damp.', 215, KRING,
+  ['Buiten verdampt de vloeistof. Daar is warmte voor nodig. Die komt uit de lucht.', { d: ['deeltjes', 90, 105, { b: 60, h: 90, n: 9, v: 30, vul: IJS }], p: P(12, 105, 40, 0, { k: BLAUW }), t: T(180, 110, 'verdampen', { m: 17 }) }],
+  ['De pomp perst de damp samen. De deeltjes gaan sneller: de damp wordt heet.', { d: ['deeltjes', 180, 45, { b: 70, h: 40, n: 9, v: 130, vul: '#fbd0bb' }], t: T(180, 110, 'samenpersen', { m: 17 }) }],
+  ['Binnen wordt de hete damp weer vloeibaar. Daarbij komt de warmte vrij in huis.', { d: ['deeltjes', 270, 105, { b: 60, h: 90, n: 9, v: 60, vul: '#fbd0bb' }], p: P(306, 105, 40, 0, { k: ROOD }), t: T(180, 110, 'condenseren', { m: 17 }) }], S);
+const hokjes = (id, n, x, y, k) => rij(n, i => [id + i, ['blok', x + i * 34, y, { b: 32, h: 30, k, rond: 2 }]]);
+film('wa-cop', 'Zeven blokjes warmte in huis, waarvan je er twee betaalt. De COP is 7 gedeeld door 2.', 205, {},
+  ['Dit wil je hebben: 7 kWh warmte in huis. Elk blokje is 1 kWh.', { ...hokjes('w', 7, 78, 60, ROOD), t: T(180, 30, 'warmte in huis') }],
+  ['Hier betaal je voor: 2 kWh elektrische energie. De andere 5 kWh komt gratis uit de lucht.', { ...hokjes('w', 7, 78, 60, ROOD), t: T(180, 30, 'warmte in huis'), ...hokjes('e', 2, 78, 120, GEEL), u: T(230, 125, 'elektrisch') }],
+  ['Deel die twee: 7 : 2 = 3,5. Voor elke kWh die je betaalt, krijg je 3,5 kWh warmte.', { ...hokjes('w', 7, 78, 60, ROOD), t: T(180, 30, 'warmte in huis'), ...hokjes('e', 2, 78, 120, GEEL), u: T(230, 125, 'elektrisch'), c: T(180, 180, 'COP = 7 : 2 = 3,5', { m: 20 }) }], S);
+const pijp = { b: ['blok', 180, 90, { b: 330, h: 64, k: IJS, rond: 0 }], s: L(110, 44, 0, 92, { d: 3, k: ROOD }) };
+film('wa-debiet', 'In 1 seconde schuift een cilinder water langs de streep. Het volume daarvan is de doorsnede keer de snelheid.', 205, pijp,
+  ['Water stroomt door een buis. Let op de rode streep.', { p: P(30, 90, 50, 0, { k: INKT }) }],
+  ['Na 1 seconde is dit stuk water langs de streep geschoven. Het is 3 m lang.', { c: ['blok', 200, 90, { b: 180, h: 62, k: BLAUW, rond: 0 }], l: P(112, 150, 176, 0, { k: INKT }), t: T(200, 176, '3 m in 1 s', { m: 18 }) }],
+  ['Volume is grondvlak keer lengte: 0,002 · 3 = 0,006 m³. Dat is 6 liter per seconde.', { c: ['blok', 200, 90, { b: 180, h: 62, k: BLAUW, rond: 0 }], t: T(200, 176, 'Q = A · v = 6 L/s', { m: 20 }) }], S);
+const auto = (x, y) => ['blok', x, y, { b: 26, h: 14, k: VAK, rond: 4 }];
+const weg = { w: ['pad', 180, 90, { d: 'M-170 -34H-10L20 -14H170V14H20L-10 34H-170Z', k: '#d8dee8' }] };
+film('wa-smal', 'Auto’s van twee banen moeten samen over één baan. Daar moeten ze sneller rijden, net als water in een smalle buis.', 190, weg,
+  ['Twee banen met auto’s komen samen op één baan.', { ...rij(8, i => ['a' + i, auto(30 + Math.floor(i / 2) * 38, i % 2 ? 107 : 73)]) }],
+  ['Per minuut moeten er evenveel auto’s door. Op de ene baan rijden ze sneller, met meer ruimte ertussen.', { ...rij(4, i => ['a' + i, auto(68 + Math.floor(i / 2) * 38, i % 2 ? 107 : 73)]), ...rij(4, i => ['b' + i, auto(190 + i * 40, 90)]), p: P(60, 145, 40, 0, { k: INKT }), q: P(210, 145, 100, 0, { k: INKT }) }],
+  ['Water doet dat ook. In het smalle stuk van een buis stroomt het sneller. Het debiet blijft gelijk.', { w: ['pad', 180, 90, { d: 'M-170 -34H-10L20 -14H170V14H20L-10 34H-170Z', k: IJS }], p: P(60, 90, 40, 0, { k: BLAUW }), q: P(210, 90, 100, 0, { k: BLAUW }), t: T(180, 160, 'evenveel liter per seconde', { m: 17 }) }], S);

@@ -292,6 +292,8 @@ window.LEREN_LABS = [
 
   { id: 'gravitatielab', titel: 'Gravitatie', vak: 'natuurkunde', bestand: '../natuurkunde/gravitatielab/index.html',
     banken: [{ bank: 'gravitatie', ld: ['fg', 'g', 'paren', 'energie', 'cirkel', 'satelliet', 'ellips'] }] },
+  { id: 'gravitatielab-havo', titel: 'Gravitatie (havo)', vak: 'natuurkunde', bestand: '../natuurkunde/gravitatielab/index.html?niveau=havo',
+    banken: [{ bank: 'gravitatie', ld: ['fg', 'g', 'paren', 'cirkel', 'satelliet'] }] },
   { id: 'natuurwetten-modellen', titel: 'Natuurwetten en modellen', vak: 'natuurkunde', bestand: '../natuurkunde/natuurwetten-modellen/index.html', oefen: 'tab',
     banken: [{ bank: 'natuurwetten-modellen', ld: ['verband', 'vergelijking', 'rechtmaken', 'afgeleide', 'behoud', 'model', 'grenzen'] }] },
   { id: 'impuls-botsingen', titel: 'Impuls en botsingen', vak: 'natuurkunde', bestand: '../natuurkunde/impuls-botsingen/index.html', oefen: 'tab',

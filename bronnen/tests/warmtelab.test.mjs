@@ -81,3 +81,14 @@ test('bewegend beeld: lucht blijft in de kamer, straling bereikt de persoon, dee
     assert.equal(V.vast+V.los+V.gas,n);P.verdeel(p,V);for(const s of ['vast','los','gas'])assert.equal(p.filter(q=>q.st===s).length,V[s],`${f} ${d} ${s}`);}
   assert.deepEqual([K.ijsCurve(200,(100*42+100*334*.25)/200,100)].map(c=>[c.fase,Math.round(c.deel*100)]),[['smelten',25]]);
 });
+
+test('warmtepomp en debiet: energie en volume kloppen, alleen op havo/vwo',()=>{
+  const {warm,koud}=K.pomp(1.5,4);dicht(warm,6);dicht(koud+1.5,warm);
+  const A=K.doorsnede(.08);dicht(K.debiet(A,.5),K.debiet(K.doorsnede(.04),2));
+  for(const nv of ['bb','kb','gt'])assert.ok(!K.levelsVoor(nv).some(l=>l.id==='pomp'||l.id==='debiet'));
+  assert.ok(['pomp','debiet'].every(x=>K.levelsVoor('hv').some(l=>l.id===x)));
+  const r=rng(5);
+  for(let i=0;i<300;i++)for(const id of ['pomp','debiet']){const q=K.maakVraag(id,'hv',r);
+    assert.doesNotMatch(JSON.stringify(q),/NaN|undefined|null/);
+    for(const s of q.stappen)if(s.soort==='getal')assert.ok(K.kloptStap(s,+s.antwoord.toPrecision(3),'hv'),s.vraag);}
+});

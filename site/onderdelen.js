@@ -609,7 +609,7 @@ window.ONDERDELEN = [
     vak: "natuurkunde", onderwerp: "materie",
     titel: "Warmte", schooltype: "beide", bouw: "beide",
     soort: "Lab",
-    tekst: "Verwarm stoffen en zie de deeltjes sneller gaan. Geleiding, stroming, straling en Q = m · c · ΔT.", zoektekst: "Verwarm stoffen en zie de deeltjes sneller bewegen. Oefen temperatuur en warmte, geleiding, stroming, straling en isoleren, soortelijke warmte, Q = m · c · ΔT, Q op = Q af, smelten en koken, uitzetten en krimpen, bimetaal, kelvin en het absolute nulpunt. Voor havo/vwo ook smeltwarmte, warmtestroom door een muur en de stookwaarde van aardgas.",
+    tekst: "Verwarm stoffen en zie de deeltjes sneller gaan. Geleiding, stroming, straling en Q = m · c · ΔT.", zoektekst: "Verwarm stoffen en zie de deeltjes sneller bewegen. Oefen temperatuur en warmte, geleiding, stroming, straling en isoleren, soortelijke warmte, Q = m · c · ΔT, Q op = Q af, smelten en koken, uitzetten en krimpen, bimetaal, kelvin en het absolute nulpunt. Voor havo/vwo ook smeltwarmte, warmtestroom door een muur, de stookwaarde van aardgas, de warmtepomp met COP en debiet door een buis.",
     plaatje: "img/warmtelab.jpg",
     bestand: "natuurkunde/warmtelab/index.html"
   },
@@ -2604,7 +2604,7 @@ window.ONDERDELEN = [
     titel: "Gravitatie",
     schooltype: "havo/vwo", bouw: "bovenbouw",
     soort: "Lab",
-    tekst: "Gravitatiekracht, cirkelbewegingen, satellieten en ellipsbanen, met een baansimulator.", zoektekst: "Gravitatiekracht, cirkelbewegingen, satellieten, ontsnappingssnelheid en ellipsbanen op vwo-niveau. Met een baansimulator, examencontexten en het rekenmodel in Coach of Excel.",
+    tekst: "Gravitatiekracht, cirkelbewegingen, satellieten en ellipsbanen, met een baansimulator.", zoektekst: "Gravitatiekracht, cirkelbewegingen, omlooptijd en geostationaire baan voor havo en vwo. Op vwo ook gravitatie-energie, ontsnappingssnelheid, Kepler en ellipsbanen. Met een baansimulator, examencontexten en het rekenmodel in Coach of Excel.",
     plaatje: "img/gravitatielab.jpg",
     bestand: "natuurkunde/gravitatielab/index.html"
   },

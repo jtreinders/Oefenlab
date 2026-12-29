@@ -120,7 +120,7 @@ export const HULP = {
     meer: `<p>De snelheid volgt uit twee formules die je aan elkaar gelijk zet. De gravitatiekracht is de enige kracht, en die moet precies de middelpuntzoekende kracht leveren.</p>
 <p class="uh-som">G·m·M/r² = m·v²/r &nbsp;→&nbsp; v² = G·M/r</p>
 <p>Er valt nog iets op: r staat onder de deelstreep. Een satelliet in een <b>hogere</b> baan gaat dus <b>langzamer</b>. Het ISS (400 km) haalt 7,7 km/s. De maan, op 384 000 km, doet het met 1,0 km/s.</p>
-<p>Is de snelheid niet precies goed voor een cirkel, dan valt de satelliet niet meteen neer. De baan wordt dan een ellips. Dat zie je in de volgende stap.</p>
+<p>Is de snelheid niet precies goed voor een cirkel, dan valt de satelliet niet meteen neer. De baan wordt dan een ellips. Dat is een uitgerekte cirkel.</p>
 <div data-uh-anim="gv-hogebaan"></div>`,
     voorkennis: [{ stap: 'cb-fmpz', tekst: 'Een kracht naar het midden', waarom: 'Daar staat wat de middelpuntzoekende kracht is.' }]
   },
@@ -290,6 +290,35 @@ export const HULP = {
 <p>Je kunt een satelliet dus niet op een willekeurige hoogte een willekeurig tempo laten vliegen. Een satelliet die vaker per dag over hetzelfde gebied moet komen, moet lager vliegen. Een satelliet die lang boven één gebied moet blijven, moet hoger. Bij het ontwerp van een missie is de hoogte daarom de eerste keuze.</p>
 <div data-uh-anim="gv-iss"></div>`,
     voorkennis: [{ stap: 'cb-eenparig', tekst: 'Eenparige cirkelbeweging', waarom: 'Daar staat v = 2π·r/T.' }]
+  },
+  'cb-satelliet-havo': {
+    snap: `<p>Je rekent in twee stappen. Schrijf ze zelf een keer over.</p>
+<ol><li><b>Baansnelheid:</b> de gravitatiekracht levert de middelpuntzoekende kracht.
+<p class="uh-som">G·m·M/r² = m·v²/r &nbsp;→&nbsp; v = √(G·M/r)</p></li>
+<li><b>Omlooptijd:</b> in één rondje legt de satelliet de omtrek 2π·r af.
+<p class="uh-som">v = 2π·r/T &nbsp;→&nbsp; T = 2π·r/v</p></li></ol>
+<p>De massa m van de satelliet staat aan beide kanten en valt weg. Zwaar of licht: op dezelfde afstand gaan ze even snel.</p>
+<p>Verder weg gaat een satelliet langzamer, en het rondje is ook langer. De omlooptijd groeit dus om twee redenen.</p>
+<div data-uh-anim="gv-baan-tijd"></div>`,
+    meer: `<p>Een voorbeeld met het ISS, op 410 km hoogte. Dan is r = 6,371 × 10⁶ + 0,410 × 10⁶ = 6,781 × 10⁶ m.</p>
+<p class="uh-som">v = √(6,674 × 10⁻¹¹ × 5,972 × 10²⁴ / 6,781 × 10⁶) = 7,67 × 10³ m/s</p>
+<p class="uh-som">T = 2π × 6,781 × 10⁶ / 7,67 × 10³ = 5,6 × 10³ s ≈ 93 minuten</p>
+<p>De astronauten zien daardoor ongeveer zestien keer per dag de zon opkomen.</p>
+<div data-uh-anim="gv-iss"></div>`,
+    voorkennis: [{ stap: 'cb-eenparig', tekst: 'Eenparige cirkelbeweging', waarom: 'Daar staat v = 2π·r/T.' }]
+  },
+  'cb-geo-havo': {
+    snap: `<p>De aarde draait in 24 uur om haar as. Een satelliet die ook in 24 uur ronddraait, in dezelfde richting, draait precies met de grond mee. Vanaf de grond lijkt hij stil te hangen.</p>
+<p>Waarom maar op één hoogte? Lager is de gravitatiekracht groter. De satelliet gaat dan sneller rond dan de aarde draait. Hoger is de kracht kleiner en gaat hij te langzaam.</p>
+<p>Waarom boven de evenaar? Het middelpunt van elke baan is het middelpunt van de aarde. Een baan die schuin staat, komt afwisselend boven het noordelijk en het zuidelijk halfrond.</p>
+<div data-uh-anim="gv-stil"></div>`,
+    meer: `<p>Controleer het met een berekening. De baanstraal is r = 6,37 × 10⁶ + 3,58 × 10⁷ = 4,22 × 10⁷ m. De omlooptijd is 24 × 3600 = 86 400 s.</p>
+<p class="uh-som">v = 2π·r/T = 2π × 4,22 × 10⁷ / 86 400 = 3,07 × 10³ m/s</p>
+<p class="uh-som">v = √(G·M/r) = √(6,674 × 10⁻¹¹ × 5,972 × 10²⁴ / 4,22 × 10⁷) = 3,07 × 10³ m/s</p>
+<p>De twee snelheden zijn gelijk. De gravitatiekracht houdt de satelliet dus precies in deze baan.</p>
+<p>Zo'n satelliet staat stil aan de hemel. Daarom hoef je een schotelantenne nooit te verzetten.</p>
+<div data-uh-anim="gv-schotel"></div>`,
+    voorkennis: [{ stap: 'cb-satelliet-havo', tekst: 'Een satelliet', waarom: 'Daar staan de formules voor de baansnelheid en de omlooptijd.' }]
   },
   'cb-geo': {
     snap: `<p>De aarde draait in 24 uur om haar as. Een satelliet die ook in 24 uur ronddraait, in dezelfde richting, draait precies met de grond mee. Vanaf de grond lijkt hij stil te hangen.</p>
