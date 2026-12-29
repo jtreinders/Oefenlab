@@ -1,5 +1,6 @@
 """Rooktest van de echte lab- en homepage-entrypoints."""
 from pathlib import Path
+import os
 from shutil import which
 from http.server import ThreadingHTTPServer, SimpleHTTPRequestHandler
 from functools import partial
@@ -14,7 +15,7 @@ Thread(target=server.serve_forever, daemon=True).start()
 base = f'http://127.0.0.1:{server.server_port}'
 try:
     with sync_playwright() as p:
-        browser = p.chromium.launch(headless=True)
+        browser = p.chromium.launch(headless=True, executable_path=os.environ.get("CHROMIUM_PATH"))
         for width in (320,390,1280):
             page = browser.new_page(viewport={'width': width, 'height': 820}, reduced_motion='reduce')
             errors, fails = [], []
@@ -59,6 +60,8 @@ try:
             card=page.locator('article.app-card').filter(has=page.get_by_role('link',name='Vaarbewijs',exact=True))
             assert card.get_by_text('Volwassenonderwijs',exact=True).is_visible()
             assert card.get_by_text('In ontwikkeling',exact=True).is_visible()
+            if not page.locator('#level').is_visible():
+                page.locator('#uitgebreid summary').click()
             page.locator('#level').select_option('volwassen')
             assert card.is_visible()
             page.locator('#level').select_option('vmbo')
