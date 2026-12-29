@@ -89,6 +89,7 @@ body.vrij #tip{bottom:168px}
 #vluchtpaneel .vluchtknoppen{display:grid;grid-template-columns:repeat(3,1fr);gap:6px;margin-bottom:8px}
 #vluchtpaneel button{min-height:44px;font-size:14px;padding:6px;background:#e8eef4}#vluchtpaneel button[aria-pressed=true]{background:var(--geel)}#vluchtpaneel label{display:flex;align-items:center;gap:12px}#vluchtpaneel input{width:100%;min-height:36px}#vluchtpaneel output{white-space:nowrap;min-width:4ch}#vluchtpaneel p{margin:4px 0;font-size:13px}#vluchtpaneel .vluchtknoppen .leeg{visibility:hidden}
 @media (max-height:520px){#vluchtpaneel{width:min(360px,calc(100% - 20px));padding:6px}#vluchtpaneel p{display:none}}
+.kaartkeuze{display:grid;gap:4px;margin:0 0 12px;font-weight:700}.kaartkeuze select{font:inherit;width:100%;padding:10px;min-height:48px;border:1px solid #8797a7;border-radius:8px;background:#fff;color:inherit}#pilotinfo{background:#fff4d0;padding:10px;border-radius:8px}
 </style>
 <script type="importmap">{"imports":{"three":"./three.module.min.js"}}</script>
 </head>
@@ -112,7 +113,7 @@ body.vrij #tip{bottom:168px}
 <div id="windm" role="img" hidden><svg viewBox="0 0 40 40" aria-hidden="true"><circle cx="20" cy="20" r="18" fill="#e4edf3"/><path id="windp" d="M20 35V10M20 5l-8 11h16z" fill="#0a4a9c" stroke="#0a4a9c" stroke-width="4"/></svg><span>Wind<b id="windt"></b></span></div>
 <section id="menu" class="vel" hidden>
   <h1 id="titel">Voorrang in Groningen</h1>
-  <div class="rijtje smal drie3"><button data-stad="groningen">Groningen</button><button data-stad="utrecht">Utrecht</button><button data-stad="amsterdam">Amsterdam</button></div>
+  <label class="kaartkeuze" for="kaartstad">Kies kaartgebied<select id="kaartstad" aria-label="Kaartgebied"></select></label><p id="pilotinfo" hidden>Kaartproef: vrij rondkijken, nog geen verkeersles. De belijning en lokale regels zijn niet volledig gecontroleerd.</p>
   <p id="intro">Rijd een echte route door de stad. Elke ronde wordt je gebied groter.</p>
   <canvas id="kaart" role="img" aria-label="Kaart van Groningen met je gebied en route"></canvas>
   <div class="scroll" id="rondes"></div>
