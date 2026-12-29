@@ -17069,6 +17069,49 @@
     "publicatiebewijs": null
   },
   {
+    "id": "voertuiglabs-praktijkfotos",
+    "titel": "Echte foto's bij auto, fiets, trein, schip en helikopter",
+    "omschrijving": "Onder de tekening zie je nu hoe een ABS-blok, een vrijloop, een stroomafnemer, een scheepsschroef en een rotorkop er in het echt uitzien.",
+    "bewijsbestanden": [
+      "techniek/autotechnieklab/app.js",
+      "techniek/fietstechnieklab/fotos.js",
+      "techniek/spoorwegtechnieklab/fotos.js",
+      "techniek/scheepvaarttechnieklab/fotos.js",
+      "techniek/luchtvaarttechnieklab/fotos.js"
+    ],
+    "publicatiedatum": null,
+    "vak": "techniek",
+    "lab": "techniek/fietstechnieklab/",
+    "onderdeel": null,
+    "url": null,
+    "type": "verbeterd",
+    "prs": [
+      2812
+    ],
+    "status": "concept",
+    "publicatiebewijs": null
+  },
+  {
+    "id": "materialen-zaklamp-praktijkfotos",
+    "titel": "Foto's van verbindingen en een zaklamp",
+    "omschrijving": "Bij lijmen, blindklinken, solderen en lassen zie je onder de tekening nu ook een echte foto. Dat geldt ook voor de zaklamp.",
+    "bewijsbestanden": [
+      "techniek/materialen-verbinden/fotos.js",
+      "techniek/instap-elektriciteit/fotos.js"
+    ],
+    "publicatiedatum": null,
+    "vak": "techniek",
+    "lab": "techniek/materialen-verbinden/index.html",
+    "onderdeel": null,
+    "url": null,
+    "type": "verbeterd",
+    "prs": [
+      2812
+    ],
+    "status": "concept",
+    "publicatiebewijs": null
+  },
+  {
     "id": "natuurkunde-gerichte-foutuitleg",
     "titel": "Geluid, Water en Magnetisme: betere uitleg bij een fout",
     "omschrijving": "Kies je bij Geluid een verkeerd antwoord, dan lees je nu waarom het niet klopt. Bij Water en bij de transformator herkent het lab bekende rekenfouten, zoals een vergeten minteken of een omgedraaide deling.",

@@ -3,12 +3,14 @@ import * as K from './kern.js';
 import {teken} from './beeld.js';
 import {WALK} from './uitleg.js';
 import {HULP} from './uitleghulp.js';
+import {FOTO} from './fotos.js';
 import {startRoute} from '../onderbouw/route.js';
 const MATS = K.IDS.map(id => [id, K.Naam(id) + (K.MAT[id].kort ? ` (${K.MAT[id].kort})` : '')]), hoofd = t => t[0].toUpperCase() + t.slice(1);
 
 startRoute({
   app: 'materialen-verbinden', onderdelen: K.ONDERDELEN, walk: WALK, hulp: HULP, teken, maakVraag: K.maakVraag,
   start: () => ({beeld: {scene: 'groepen'}, titel: 'Vijf groepen materialen', tekst: 'Kies een onderdeel.'}),
+  foto: B => B.scene === 'verbinding' ? FOTO[B.id] : undefined,
   vrij: {
     begin: {scene: 'proef', proef: 'buigen', a: 'pp', b: 'vuren', prod: 'pan', mat: 'alu', verb: 'schroef', doe: 'maken'},
     scenes: [{id: 'proef', n: 'Materialen testen', t: 'Kies twee materialen en een proef.'}, {id: 'product', n: 'Maak een product', t: 'Kies een product en een materiaal. Haalt het alle eisen?'}, {id: 'verb', n: 'Verbindingen maken', t: 'Kies een verbinding, bekijk hem van binnen en trek eraan.'}],
