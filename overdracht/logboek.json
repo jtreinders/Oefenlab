@@ -16865,5 +16865,25 @@
       "voorrang-in-de-stad/app.js",
       "voorrang-in-de-stad/vlucht.js"
     ]
+  },
+  {
+    "id": "verkeersspel-kaartkeuze",
+    "publicatiedatum": null,
+    "titel": "Verkeersspel: kies een kaartgebied",
+    "omschrijving": "Kies Groningen, Utrecht of Amsterdam bovenaan en bekijk welke nieuwe gebieden gepland of beschikbaar zijn. Beschikbare kaartproeven zijn bedoeld om vrij te verkennen, niet voor een verkeersexamen.",
+    "vak": null,
+    "lab": null,
+    "onderdeel": "Verkeersles",
+    "url": "voorrang-in-de-stad/index.html",
+    "type": "verbeterd",
+    "prs": [
+      2765
+    ],
+    "status": "concept",
+    "publicatiebewijs": null,
+    "bewijsbestanden": [
+      "voorrang-in-de-stad/index.html",
+      "voorrang-in-de-stad/kaartcatalogus.js"
+    ]
   }
 ]
