@@ -48,6 +48,16 @@ const formatted = (value, unit) => `${typeof value === 'number' ? number(value, 
 
 // Foto's tonen echte onderdelen naast het model; nooit aanwijzingen prijsgeven in Oefenen.
 const praktijkFotos = {
+  "abs": [
+    "abs-blok",
+    "ABS_HCU_April_2018.jpg",
+    "Samf4u",
+    "by-sa/4.0",
+    "Het hydraulische blok van een ABS",
+    "Links zit de elektromotor die de pomp aandrijft. Rechts steken de kleppen uit het metalen blok. Ze regelen de remdruk. De behuizing en de elektronica zijn eraf gehaald.",
+    960,
+    720
+  ],
   "schijfrem": [
     "klauw",
     "Brake_calipers.jpg",
@@ -109,7 +119,7 @@ function toonPraktijkfoto() {
   const commons = 'https://commons.wikimedia.org/wiki/File:' + encodeURIComponent(source);
   const rights = license
     ? '<a href="https://creativecommons.org/licenses/' + license + '/">' +
-       ({'by-sa/3.0':'CC BY-SA 3.0','by/2.0':'CC BY 2.0'})[license] + '</a>'
+       ({'by-sa/4.0':'CC BY-SA 4.0','by-sa/3.0':'CC BY-SA 3.0','by/2.0':'CC BY 2.0'})[license] + '</a>'
     : 'publiek domein';
   panel.innerHTML = '<div class="praktijk-inhoud"><h3>Zo ziet het er in het echt uit</h3>' +
     '<figure><img src="beelden/' + file + '.webp" width="' + w + '" height="' + h + '" loading="lazy" decoding="async" alt="' + title + '">' +
