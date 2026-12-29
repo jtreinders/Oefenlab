@@ -105,6 +105,7 @@ def main():
     p.add_argument('--map-prefix',default='proef/',help='Path in browser for single-map data root; e.g. proef/')
     p.add_argument('--map-root',action='store_true',help='Data contains every city prefix; no stripping')
     p.add_argument('--defer-preview',action='store_true',help='Local snapshot only: freeze initial random city unrelated preview; choose fixed route via existing test hook before true start. Not for switching city.')
+    p.add_argument('--omit-unrelated-catalog-markers',action='store_true',help='For isolated existing-city audit only: record omitted unrelated map manifests as unavailable, never as playable')
     p.add_argument('--mode',choices=['auto','fiets'],default='auto');p.add_argument('--roads',type=int,choices=range(5,11),default=8)
     p.add_argument('--route-q',help='JSON array of integer road_id*2+direction; runtime-specific stable seed replay')
     p.add_argument('--seed',type=int,default=53);p.add_argument('--round',type=int,default=0);p.add_argument('--area',nargs=3,type=float)
@@ -115,8 +116,7 @@ def main():
     x=p.parse_args();assert 0<x.batch_seconds<=5 and 10<=x.max_seconds<=900
     runtime=x.runtime.resolve();data=x.data.resolve();out=x.output.resolve();out.mkdir(parents=True,exist_ok=True)
     assert (runtime/'index.html').is_file() and (runtime/'app.js').is_file()
-    if x.defer_preview and x.city:raise ValueError('--defer-preview supports only current default city or #proef')
-    request=[];missing=[];errors=[];frames=[];samples=[];events=[];last=None;route=None;initial=None;fatal=None;requested_origins={}
+    request=[];missing=[];optional=[];errors=[];frames=[];samples=[];events=[];last=None;route=None;initial=None;fatal=None;requested_origins={}
     start=time.monotonic()
     def safe(root,name):
         f=(root/name).resolve()
@@ -135,7 +135,14 @@ def main():
             if not f:
                 if x.map_root:f=safe(data,name)
                 elif name.startswith(x.map_prefix):f=safe(data,name[len(x.map_prefix):])
-            if not f:missing.append({'url':r.request.url,'reason':'snapshot file unavailable'});r.fulfill(status=404,body='missing snapshot file');return
+            if not f:
+                # The catalog asynchronously requests other maps' availability markers. An existing city
+                # audit can explicitly omit them, but the selected map's data is always mandatory.
+                marker=re.fullmatch(r'(ameland|drachten|lauwersmeer|schiermonnikoog|sneekermeer|veluwe|zuidhorn)/kaart-manifest\.json',name)
+                if x.omit_unrelated_catalog_markers and marker and marker.group(1)!=x.city:
+                    optional.append({'name':name,'reason':'unrelated manifest intentionally not in isolated snapshot'})
+                    r.fulfill(status=404,content_type='application/json',body='{}');return
+                missing.append({'url':r.request.url,'reason':'snapshot file unavailable'});r.fulfill(status=404,body='missing snapshot file');return
             request.append({'name':name,'sha256':sha(f),'bytes':f.stat().st_size})
             if name.endswith('net.bin'):
                 try:requested_origins[name]=json.loads(gzip.decompress(f.read_bytes())).get('o')
@@ -147,8 +154,8 @@ def main():
             page.wait_for_function("window.__test && window.__test.S.route && window.__test.net?.wegen.length>0" if x.defer_preview else "window.__test && window.__test.S.fase==='menu' && window.__test.net?.wegen.length>0",timeout=90000)
             if x.city and x.entry=='verkeer':
                 # Same user-visible selector when available; only known existing id.
-                page.evaluate("""city=>{let b=[...document.querySelectorAll('[data-stad]')].find(v=>v.dataset.stad===city);if(b){b.click();return;}let s=document.querySelector('#kaartkeuze');if(s&&[...s.options].some(o=>o.value===city&&!o.disabled)){s.value=city;s.dispatchEvent(new Event('change',{bubbles:true}));return;}if(window.__test.S.stad!==city)throw Error('Kaartkeuze niet beschikbaar');}""",x.city)
-                page.wait_for_function("city=>window.__test.S.stad===city&&window.__test.S.fase==='menu'",arg=x.city,timeout=90000)
+                page.evaluate("""city=>{let b=[...document.querySelectorAll('[data-stad]')].find(v=>v.dataset.stad===city);if(b){b.click();return;}let s=document.querySelector('#kaartstad,#kaartkeuze');if(s&&[...s.options].some(o=>o.value===city&&!o.disabled)){s.value=city;s.dispatchEvent(new Event('change',{bubbles:true}));return;}if(window.__test.S.stad!==city)throw Error('Kaartkeuze niet beschikbaar');}""",x.city)
+                page.wait_for_function("city=>window.__test.S.stad===city&&window.__test.w&&window.__test.S.route&&window.__test.net?.wegen.length>0" if x.defer_preview else "city=>window.__test.S.stad===city&&window.__test.S.fase==='menu'",arg=x.city,timeout=90000)
             # Browser-visible route and mode selected before start, not a position change.
             route=page.evaluate(ROUTE_JS,{'q':json.loads(x.route_q) if x.route_q else None,'roads':x.roads,'seed':x.seed,'round':x.round,'mode':x.mode,'traffic':x.traffic,'area':x.area,'length':x.length})
             origin=requested_origins.get(route['map_prefix']+'net.bin')
@@ -192,7 +199,7 @@ def main():
           'actual_distance_m':round(travel,3),'interval_m':round(row['b']-row['a'],3),'covered_fraction':round(travel/max(.001,row['b']-row['a']),4),'status':'covered' if travel>1 else 'not-covered'})
     for s in samples:s.update(rd_x=s['x']+x.origin_rd[0],rd_y=s['y']+x.origin_rd[1])
     status='PASS' if not (fatal or errors or missing) and last and last['reached'] and not (last['incident'] or last['safety_stop']) and len(segments)>=5 and all(s['actual_distance_m']>1 for s in segments) else 'PARTIAL_OR_FAILED'
-    manifest={'status':status,'method':'offline WebGL entry, built-in Wereld.piloot, physics batch 1/60s, sampled WebGL frames, no teleport/no forced recovery; not real-time full-frame rendering or human driving','snapshot_app_sha256':sha(runtime/'app.js'),'snapshot_index_sha256':sha(runtime/'index.html'),'snapshot_root':str(runtime.name),'deferred_initial_unrelated_preview':x.defer_preview,'origin_rd':x.origin_rd,'route':route,'initial':initial,'last':last,'actual_distance_m':round(last['s']-initial['s'],3) if last and initial else 0,'simulated_seconds':last['t'] if last else None,'wall_seconds':round(time.monotonic()-start,2),'fatal':fatal,'js_errors':errors,'missing_requests':missing,'requests':list({r['name']:r for r in request}.values()),'segments':segments,'frames':frames,'events':events,'limitations':'This does not validate traffic rules, current lane marking, building likeness, or road permissions.'}
+    manifest={'status':status,'method':'offline WebGL entry, built-in Wereld.piloot, physics batch 1/60s, sampled WebGL frames, no teleport/no forced recovery; not real-time full-frame rendering or human driving','snapshot_app_sha256':sha(runtime/'app.js'),'snapshot_index_sha256':sha(runtime/'index.html'),'snapshot_root':str(runtime.name),'deferred_initial_unrelated_preview':x.defer_preview,'origin_rd':x.origin_rd,'route':route,'initial':initial,'last':last,'actual_distance_m':round(last['s']-initial['s'],3) if last and initial else 0,'simulated_seconds':last['t'] if last else None,'wall_seconds':round(time.monotonic()-start,2),'fatal':fatal,'js_errors':errors,'missing_requests':missing,'omitted_unrelated_catalog_markers':optional,'requests':list({r['name']:r for r in request}.values()),'segments':segments,'frames':frames,'events':events,'limitations':'This does not validate traffic rules, current lane marking, building likeness, or road permissions.'}
     writejson(out/'audit.json',manifest);writejson(out/'trajectory.json',samples)
     csvfile(out/'wegdelen.csv',segments,['index','road_id','direction','street','a','b','initial_offset_m','actual_distance_m','interval_m','covered_fraction','status','model_width_m','model_lane_data','model_speed_limit'])
     csvfile(out/'trajectory.csv',samples,['sim_t_s','s_m','x','y','z','rd_x','rd_y','road_index','speed_m_s','gas','phase'])
@@ -210,3 +217,4 @@ def main():
     print(json.dumps({k:manifest[k] for k in ('status','actual_distance_m','simulated_seconds','wall_seconds','fatal','js_errors','missing_requests')},ensure_ascii=False))
     return 0 if status=='PASS' else 1
 if __name__=='__main__':raise SystemExit(main())
+
