@@ -27,7 +27,7 @@ const metEenheid = s => [...s.matchAll(/(-?\d{1,3}(?:[ .]\d{3})+(?:,\d+)?|-?\d+(
 
 test('geen enkel gevraagd getal staat vooraf in het beeld', () => {
   const gelekt = new Map();
-  for (const niveau of [2, 4, 5, 6, 7, 8, 11, 12, 13, 14]) for (let n = 0; n < 400; n++) {
+  for (const niveau of [2, 4, 5, 6, 7, 8, 11, 12, 13, 14, 15]) for (let n = 0; n < 400; n++) {
     const q = K.MAAK[niveau](), vraag = kaal(q.ask + ' ' + q.big), bekend = metEenheid(vraag);
     K.zet(q.beeld.deel, q.beeld.o);
     const b = beeld(), zichtbaar = metEenheid(b.scene + ' ; ' + b.uitlees);

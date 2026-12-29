@@ -2359,9 +2359,9 @@ window.ONDERDELEN = [
   {
     vak: "natuurkunde", onderwerp: "beweging",
     titel: "Kracht, beweging en energie",
-    schooltype: "vmbo/vwo", bouw: "bovenbouw",
+    schooltype: "beide", bouw: "bovenbouw",
     soort: "Lab",
-    tekst: "Zie hoe de nettokracht een beweging verandert. Reken met kracht, arbeid en energie.", zoektekst: "Zie hoe de nettokracht een beweging verandert. Reken met F = m · a en W = F · s, en volg zwaarte-energie en bewegingsenergie bij een vallende bal en een skateboarder.",
+    tekst: "Zie hoe de nettokracht een beweging verandert. Reken met kracht, arbeid en energie.", zoektekst: "Zie hoe de nettokracht een beweging verandert. Reken met F = m · a en W = F · s, en volg zwaarte-energie en bewegingsenergie bij een vallende bal en een skateboarder. Voor havo ook vrije val, actie en reactie en gewicht in een lift.",
     plaatje: "img/kracht-en-beweging.jpg",
     bestand: "natuurkunde/kracht-en-beweging/"
   },

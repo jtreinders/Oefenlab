@@ -7,6 +7,7 @@ import '../../gedeeld/niveau.js';
 import {HULP} from './uitleghulp.js';
 import {voertuigDefs, teken, wielHoek, omgeving, MATEN} from '../../gedeeld/voertuigen.js';
 import * as M from './model.js';
+import {maakHavo, G_HAVO} from './havo.js';
 
 const {getal, leesGetal, klopt, stap} = M;
 const $ = s => document.querySelector(s);
@@ -17,7 +18,7 @@ const bewaar = (k, v) => { try { localStorage.setItem(APP + '-' + k, JSON.string
 const rnd = (a, b) => a + Math.floor(Math.random() * (b - a + 1));
 const kies = l => l[Math.floor(Math.random() * l.length)];
 const G = (x, d = 2) => getal(x, d);
-const SUB = t => String(t).replace(/c_w/g, 'c<sub>w</sub>').replace(/F_a\b/g, 'F<sub>a</sub>').replace(/E_(z|k)/g, 'E<sub>$1</sub>').replace(/v_(gem|e|b)/g, 'v<sub>$1</sub>').replace(/F_(net|z|w)/g, 'F<sub>$1</sub>');
+const SUB = t => String(t).replace(/c_w/g, 'c<sub>w</sub>').replace(/F_a\b/g, 'F<sub>a</sub>').replace(/E_(z|k)/g, 'E<sub>$1</sub>').replace(/v_(gem|e|b)/g, 'v<sub>$1</sub>').replace(/F_(net|z|w|n)\b/g, 'F<sub>$1</sub>');
 const REDUCED = matchMedia('(prefers-reduced-motion: reduce)').matches;
 const INK = '#1d2433';
 const KL = {aandrijf: '#15803d', lucht: '#1d4fd8', rol: '#6d28d9', rem: '#b3261e', net: INK, Ez: '#1d4fd8', Ek: '#c2410c', Q: '#7d8899', W: '#15803d', zw: '#6d28d9', hijs: '#15803d'};
@@ -563,7 +564,7 @@ const para = {
 };
 
 const DEEL = {rit, trek, puck, arbeid: arbeidD, val, pijp, een, para};
-const DKEYS = ['rit', 'trek', 'puck', 'arbeid', 'val', 'pijp']; // te kiezen bij Vrij proberen
+const DKEYS_TL = ['rit', 'trek', 'puck', 'arbeid', 'val', 'pijp']; let DKEYS = DKEYS_TL; // te kiezen bij Vrij proberen
 
 /* ---------- de animatielus ---------- */
 let D = null, spelend = false, raf = 0, laatst = 0, tempo = 1;
@@ -627,14 +628,21 @@ const LEVELS_TL = [
   {id: 8, title: 'Energie omzetten', ex: 'E_z boven = E_k onder', desc: 'Halfpipe, vallende bal, twee ballen.'},
   {id: 9, title: 'Alles door elkaar', ex: 'kies zelf de formule', desc: 'Opgaven uit alle onderdelen.'},
 ];
-/* vwo 3: extra onderdelen (eigen opgaven, g = 9,8 N/kg) */
+/* havo en vwo 3: extra onderdelen (eigen opgaven). Havo rekent met g = 9,81 m/s², vwo 3 met 9,8. */
 const LEVELS_VWO = [
-  {id: 11, title: 'Weerstand uit een tabel', ex: 'constante snelheid: F_a = F_w', desc: 'Vwo 3: luchtwrijving aflezen, topsnelheid en versnelling.'},
-  {id: 12, title: 'Vrije val', ex: 'a = g = 9,8 m/s²', desc: 'Vwo 3: vallen met en zonder luchtwrijving.'},
-  {id: 13, title: 'Actie, reactie en schuifwrijving', ex: 'actie = −reactie', desc: 'Vwo 3: derde wet van Newton en schuifwrijving.'},
-  {id: 14, title: 'Luchtwrijvingsformule (verdieping)', ex: 'F = ½ · c_w · ρ · A · v²', desc: 'Vwo 3, verdieping: rekenen met de luchtwrijving.'},
+  {id: 11, title: 'Weerstand uit een tabel', ex: 'constante snelheid: F_a = F_w', desc: 'Luchtwrijving aflezen, topsnelheid en versnelling.'},
+  {id: 12, title: 'Vrije val', get ex() { return `a = g = ${gS()} m/s²`; }, desc: 'Vallen met en zonder luchtwrijving.'},
+  {id: 13, title: 'Actie, reactie en schuifwrijving', ex: 'actie = −reactie', desc: 'Derde wet van Newton en schuifwrijving.'},
+  {id: 14, title: 'Luchtwrijvingsformule (verdieping)', ex: 'F = ½ · c_w · ρ · A · v²', desc: 'Verdieping: rekenen met de luchtwrijving.'},
 ];
-let VWO = false, LEVELS = LEVELS_TL.slice();
+const LEVELS_HAVO = [...LEVELS_VWO.slice(0, 3), {id: 15, title: 'Gewicht en de wetten van Newton', ex: 'F_net = m · a', desc: 'Weegschaal in een lift, en optrekken met wrijving.'}];
+const NIVEAUS = [{id: 'tl', naam: 'vmbo-TL', ook: ['vmbo']}, {id: 'havo', naam: 'havo', extra: 'vrije val, actie en reactie, schuifwrijving en gewicht'}, {id: 'vwo', naam: 'vwo 3', ook: ['vwo3'], extra: 'luchtwrijving, vrije val, actie en reactie'}];
+let NIV = 'tl';
+const gN = () => NIV === 'havo' ? G_HAVO : 9.8, gS = () => NIV === 'havo' ? '9,81' : '9,8';
+const levelsVan = n => ({tl: LEVELS_TL, havo: LEVELS_TL.concat(LEVELS_HAVO), vwo: LEVELS_TL.concat(LEVELS_VWO)})[n];
+/* Label bij een stap of onderdeel dat niet op elk niveau voorkomt: "vanaf havo", "vwo 3" of alleen "havo". */
+const nivLabel = heeft => heeft('havo') && !heeft('vwo') ? ' <span class="nivlabel">havo</span>' : Niveau.label(NIVEAUS, NIV, heeft);
+let LEVELS = LEVELS_TL.slice();
 const ROUND_LEN = 6, MASTER = 5, SUPPORT = ['full', 'medium', 'none'], SUP_LABEL = {full: 'Met hulp', medium: 'Minder hulp', none: 'Zelfstandig'};
 let PROG = lees('voortgang', {}), R = null, Q = null;
 const nrVan = id => LEVELS.findIndex(l => l.id === id) + 1;
@@ -787,24 +795,24 @@ MAAK[11] = () => {
   return Object.assign(q, {ask, big: q.ask + ' Kies het goede antwoord.'});
 };
 MAAK[12] = () => {
-  const vorm = kies(['v', 'v', 't', 'para', 'zwaar', 'maan', 'eind']), g = 9.8;
+  const vorm = kies(['v', 'v', 't', 'para', 'zwaar', 'maan', 'eind']), g = gN();
   if (vorm === 'v') { const tt = kies([.5, 1, 1.5, 2, 2.5, 3]), v = g * tt;
-    return {ask: `Je laat een steen vallen vanuit stilstand. Verwaarloos de luchtwrijving. Gebruik g = 9,8 m/s².`, big: `Hoe groot is de snelheid na ${G(tt)} s?`, t: `v = 9,8 × ${G(tt)} = ${G(v)} m/s`, beeld: {deel: 'val', o: {een: true, m1: 1, h: 45, g, verberg: {v: 1, E: 1}}},
-      stappen: [num('v in m/s', v, 'm/s', 'Bij een vrije val is a = g = 9,8 m/s². Elke seconde komt er 9,8 m/s bij: v = g · t.', `v = 9,8 × ${G(tt)} = ${G(v)} m/s.`, .05)]}; }
-  if (vorm === 't') { const v = kies([4.9, 9.8, 14.7, 19.6, 24.5]), tt = v / g;
-    return {ask: `Een bal valt vanuit stilstand. Verwaarloos de luchtwrijving. Gebruik g = 9,8 m/s².`, big: `Na hoeveel seconden is de snelheid ${G(v)} m/s?`, t: `t = ${G(v)} / 9,8 = ${G(tt)} s`, beeld: {deel: 'val', o: {een: true, m1: .5, h: 45, g, verberg: {v: 1, E: 1}}},
-      stappen: [num('t in s', tt, 's', 'v = g · t, dus t = v : g.', `t = ${G(v)} / 9,8 = ${G(tt)} s.`, .02)]}; }
+    return {ask: `Je laat een steen vallen vanuit stilstand. Verwaarloos de luchtwrijving. Gebruik g = ${gS()} m/s².`, big: `Hoe groot is de snelheid na ${G(tt)} s?`, t: `v = ${gS()} × ${G(tt)} = ${G(v)} m/s`, beeld: {deel: 'val', o: {een: true, m1: 1, h: 45, g, verberg: {v: 1, E: 1}}},
+      stappen: [num('v in m/s', v, 'm/s', `Bij een vrije val is a = g = ${gS()} m/s². Elke seconde komt er ${gS()} m/s bij: v = g · t.`, `v = ${gS()} × ${G(tt)} = ${G(v)} m/s.`, .05)]}; }
+  if (vorm === 't') { const v = g * kies([.5, 1, 1.5, 2, 2.5]), tt = v / g;
+    return {ask: `Een bal valt vanuit stilstand. Verwaarloos de luchtwrijving. Gebruik g = ${gS()} m/s².`, big: `Na hoeveel seconden is de snelheid ${G(v)} m/s?`, t: `t = ${G(v)} / ${gS()} = ${G(tt)} s`, beeld: {deel: 'val', o: {een: true, m1: .5, h: 45, g, verberg: {v: 1, E: 1}}},
+      stappen: [num('t in s', tt, 's', 'v = g · t, dus t = v : g.', `t = ${G(v)} / ${gS()} = ${G(tt)} s.`, .02)]}; }
   if (vorm === 'para') { const m = kies([60, 70, 80, 90]), Fz = m * g, Fl = kies([200, 300, 400, 500]), Fn = Fz - Fl, a = Fn / m;
-    return {ask: `Een parachutist (m = ${m} kg, met uitrusting) valt. Op dit moment is de luchtwrijving ${Fl} N. Gebruik g = 9,8 N/kg.`, big: 'Bereken de versnelling op dit moment.', t: `a = ${G(Fn, 0)} / ${m} = ${G(a)} m/s²`, beeld: {deel: 'para', o: {m, g, Fl, verberg: {Fz: 1, net: 1, a: 1, v: 1}}},
-      stappen: [num('F_z in N', Fz, 'N', 'F_z = m · g, met g = 9,8 N/kg.', `F_z = ${m} × 9,8 = ${G(Fz, 0)} N.`, .5),
+    return {ask: `Een parachutist (m = ${m} kg, met uitrusting) valt. Op dit moment is de luchtwrijving ${Fl} N. Gebruik g = ${gS()} N/kg.`, big: 'Bereken de versnelling op dit moment.', t: `a = ${G(Fn, 0)} / ${m} = ${G(a)} m/s²`, beeld: {deel: 'para', o: {m, g, Fl, verberg: {Fz: 1, net: 1, a: 1, v: 1}}},
+      stappen: [num('F_z in N', Fz, 'N', `F_z = m · g, met g = ${gS()} N/kg.`, `F_z = ${m} × ${gS()} = ${G(Fz, 0)} N.`, .5),
         num('F_net in N', Fn, 'N', 'De zwaartekracht wijst omlaag, de luchtwrijving omhoog. Trek af.', `${G(Fz, 0)} − ${Fl} = ${G(Fn, 0)} N, omlaag.`, .5),
-        num('a in m/s²', a, 'm/s²', 'a = F_net : m.', `a = ${G(Fn, 0)} / ${m} = ${G(a)} m/s². Dat is minder dan 9,8 m/s², door de luchtwrijving.`, .02)]}; }
+        num('a in m/s²', a, 'm/s²', 'a = F_net : m.', `a = ${G(Fn, 0)} / ${m} = ${G(a)} m/s². Dat is minder dan ${gS()} m/s², door de luchtwrijving.`, .02)]}; }
   if (vorm === 'zwaar') return mcVraag(['Een bal van 0,5 kg en een bal van 5 kg (even groot) vallen tegelijk van dezelfde hoogte. Er is geen luchtwrijving. Welke is het eerst beneden?', ['ze komen tegelijk aan', 'de bal van 5 kg', 'de bal van 0,5 kg'], 0, 'Kijk naar a = F : m. De zware bal heeft een grotere zwaartekracht, maar ook een grotere massa.', 'De zware bal krijgt tien keer zoveel zwaartekracht, maar heeft ook tien keer zoveel massa. a = F : m = g is voor beide gelijk: ze vallen even snel.'], {deel: 'val', o: {m1: .5, m2: 5, h: 20, g}});
   if (vorm === 'maan') return mcVraag(['Een astronaut laat op de maan een hamer en een veer tegelijk vallen. Op de maan is geen lucht. Wat zie je?', ['ze komen tegelijk op de grond', 'de hamer is het eerst beneden', 'de veer blijft zweven'], 0, 'Zonder lucht is er geen luchtwrijving.', 'Zonder luchtwrijving vallen alle voorwerpen met dezelfde versnelling. Op de maan is die 1,6 m/s². Ze komen tegelijk aan.'], {deel: 'val', o: {m1: .1, m2: 2, h: 20, g: 1.6}});
   return mcVraag(['Een parachutist valt al een tijdje met een constante snelheid. Wat is juist?', ['De luchtwrijving is even groot als de zwaartekracht.', 'De zwaartekracht is groter dan de luchtwrijving.', 'Er werkt geen zwaartekracht meer.'], 0, 'Constante snelheid: hoe groot is de nettokracht dan?', 'Bij een constante snelheid is de nettokracht 0 N. De luchtwrijving omhoog is dan even groot als de zwaartekracht omlaag.'], {deel: 'para', o: {m: 80, g, verberg: {pijlen: 1}}});
 };
 MAAK[13] = () => {
-  const vorm = kies(['paar', 'paar', 'constant', 'kist', 'start', 'schaats']), g = 9.8;
+  const vorm = kies(['paar', 'paar', 'constant', 'kist', 'start', 'schaats']);
   const kist = (F, o) => ({deel: 'arbeid', o: {soort: 'kist', F, s: 4, ...o}});
   if (vorm === 'paar') { const q = kies([
       ['Je staat op een skateboard en duwt tegen een muur. Wat gebeurt er?', ['De muur duwt jou even hard terug, dus jij rolt achteruit.', 'De muur duwt niet terug, want hij beweegt niet.', 'Jij duwt harder, dus de muur beweegt.']],
@@ -835,6 +843,7 @@ MAAK[14] = () => {
         num('v in m/s', v, 'm/s', 'v² = F : (½ · c_w · ρ · A). Neem daarna de wortel.', `v² = ${G(Fa, 1)} / (0,5 × 0,9 × 1,2 × 0,5) = ${G(v * v, 1)}, dus v = ${G(v, 1)} m/s.`, .1)]}; }
   return mcVraag(['Een fietser gaat rechtop zitten. Zijn frontaal oppervlak A wordt twee keer zo groot. De snelheid blijft gelijk. Wat gebeurt er met de luchtwrijving?', ['die wordt twee keer zo groot', 'die wordt vier keer zo groot', 'die blijft gelijk'], 0, 'Kijk hoe A in F = ½ · c_w · ρ · A · v² staat.', 'A staat niet in het kwadraat. Twee keer zo groot oppervlak geeft twee keer zoveel luchtwrijving.'], beeld);
 };
+MAAK[15] = () => HV.opgave();
 
 function renderOefen() {
   if (R && R.klaar) return renderResultaat();
@@ -845,7 +854,7 @@ function renderOefen() {
     <p class="hand">Werk van boven naar beneden. Je begint met veel hulp. Gaat het goed, dan wordt de hulp minder.</p>
     <ol class="path">${LEVELS.map(l => { const p = PROG[l.id] || {}; return `<li class="${p.mastered ? 'mastered' : ''} ${l === next ? 'next' : ''}">
       <span class="lvnum">${p.mastered ? '✓' : nrVan(l.id)}</span>
-      <div class="lvtxt"><strong>${l.title}</strong><span class="small">${l.desc}</span><span class="ex">${SUB(l.ex)}</span></div>
+      <div class="lvtxt"><strong>${l.title}${nivLabel(n => levelsVan(n).includes(l))}</strong><span class="small">${l.desc}</span><span class="ex">${SUB(l.ex)}</span></div>
       <div class="lvact"><button type="button" class="btn ${l === next ? '' : 'sec'}" data-start="${l.id}">Start</button><span class="small">${p.mastered ? 'beheerst' : p.best ? `beste: ${p.best} van ${ROUND_LEN}` : 'nog niet gedaan'}</span></div></li>`; }).join('')}</ol>
     <p class="small">Een ronde is ${ROUND_LEN} vragen. Heb je er ${MASTER} in één keer goed, dan beheers je het onderdeel. Je voortgang blijft bewaard in deze browser.</p></section>`;
   $('#left').querySelectorAll('[data-start]').forEach(b => b.onclick = () => startRonde(+b.dataset.start));
@@ -927,7 +936,7 @@ function renderResultaat() {
 /* =====================================================================
    VRIJ PROBEREN – zes onderdelen met eigen instellingen
    ===================================================================== */
-let VR = {key: 'rit', o: {rit: {vt: 'fietser'}, trek: {}, puck: {}, arbeid: {soort: 'kist'}, val: {}, pijp: {}}};
+let VR = {key: 'rit', o: {rit: {vt: 'fietser'}, trek: {}, puck: {}, arbeid: {soort: 'kist'}, val: {}, pijp: {}, lift: {}}};
 const schuif = (id, lab, min, max, st, v, uit) => `<div class="schuif"><span><label for="${id}">${lab}</label><output id="o${id}">${uit}</output></span><input type="range" id="${id}" min="${min}" max="${max}" step="${st}" value="${v}"></div>`;
 const keuze = (id, lab, opts, v) => `<div class="keus"><label for="${id}">${lab}</label><select id="${id}">${opts.map(([k, t]) => `<option value="${k}" ${String(k) === String(v) ? 'selected' : ''}>${t}</option>`).join('')}</select></div>`;
 const MASSA = [[.1, '0,1 kg'], [.5, '0,5 kg'], [1, '1 kg'], [2, '2 kg'], [5, '5 kg'], [10, '10 kg']];
@@ -1003,6 +1012,9 @@ const VRIJ = {
     },
   },
 };
+/* Havo: de lift met weegschaal en het onderdeel gewicht. */
+const HV = maakHavo({G, N, kies, num, mc, mcVraag, pijl, krachtenschaal, grafiek, KL, INK, VASTE_PIJL, schuif, keuze, zetBeeld: (k, o) => zet(k, o), speel, $});
+DEEL.lift = HV.lift; VRIJ.lift = HV.vrij;
 function renderVrij() {
   const k = VR.key, o = VR.o[k], V = VRIJ[k];
   $('#left').innerHTML = `<section class="card"><div class="kop"><h2>Vrij proberen</h2>
@@ -1038,18 +1050,20 @@ const WALK = [
   {id: 'behoud', t: '10. Energie blijft behouden', p: 'Zonder wrijving geldt: <b>zwaarte-energie op het hoogste punt = bewegingsenergie op het laagste punt</b>. Daarmee bereken je de snelheid onderin: m · g · h = ½ · m · v². De skateboarder komt aan de andere kant weer even hoog. Met wrijving wordt een deel warmte en komt hij steeds minder hoog.', b: ['pijp', {h: 3, m: 50}]},
 ];
 WALK.push(
-  {id: 'vrije-val', vwo: true, t: 'Vwo 3: vrije val', p: 'Zonder luchtwrijving werkt alleen de zwaartekracht. Dan geldt voor elk voorwerp <span class="formule">a = g = 9,8 m/s²</span>. Zwaar en licht vallen even snel: de zware bal krijgt meer zwaartekracht, maar heeft ook meer massa. Mét luchtwrijving wordt de versnelling kleiner, tot de luchtwrijving even groot is als de zwaartekracht. Dan valt het voorwerp met constante snelheid.', b: ['val', {m1: .5, m2: 5, h: 45, g: 9.8, lucht: true}]},
-  {id: 'newton3', vwo: true, t: 'Vwo 3: luchtwrijving, actie en reactie', p: 'De luchtwrijving groeit met v²: twee keer zo snel geeft vier keer zoveel luchtwrijving. Verdieping: <span class="formule">F = ½ · c<sub>w</sub> · ρ · A · v²</span>. Bij de topsnelheid is de aandrijfkracht even groot als alle wrijving samen.<br><b>Derde wet van Newton:</b> duwt A op B, dan duwt B even hard terug op A. Je voet duwt de grond naar achteren; de grond duwt jou naar voren. Actie en reactie werken op verschillende voorwerpen en heffen elkaar dus niet op.', b: ['rit', {vt: 'auto'}]});
-const WL = () => VWO ? WALK : WALK.filter(w => !w.vwo);
+  {id: 'vrije-val', niv: 'havo vwo', t: '11. Vrije val', p: 'Zonder luchtwrijving werkt alleen de zwaartekracht. Dan geldt voor elk voorwerp <span class="formule">a = g = 9,8 m/s²</span>. Zwaar en licht vallen even snel: de zware bal krijgt meer zwaartekracht, maar heeft ook meer massa. Mét luchtwrijving wordt de versnelling kleiner, tot de luchtwrijving even groot is als de zwaartekracht. Dan valt het voorwerp met constante snelheid.', b: ['val', {m1: .5, m2: 5, h: 45, g: 9.8, lucht: true}]},
+  {id: 'newton3', niv: 'havo vwo', t: '12. Luchtwrijving, actie en reactie', p: 'De luchtwrijving groeit met v²: twee keer zo snel geeft vier keer zoveel luchtwrijving.<span data-vwo> Verdieping: <span class="formule">F = ½ · c<sub>w</sub> · ρ · A · v²</span>.</span> Bij de topsnelheid is de aandrijfkracht even groot als alle wrijving samen.<br><b>Derde wet van Newton:</b> duwt A op B, dan duwt B even hard terug op A. Je voet duwt de grond naar achteren; de grond duwt jou naar voren. Actie en reactie werken op verschillende voorwerpen en heffen elkaar dus niet op.', b: ['rit', {vt: 'auto'}]},
+  {id: 'gewicht', niv: 'havo', t: '13. Zwaartekracht, normaalkracht en gewicht', p: 'De <b>zwaartekracht</b> is de kracht van de aarde op jou: F<sub>z</sub> = m · g. Jij drukt op de vloer: dat is je <b>gewicht</b>. De vloer duwt even hard terug: de <b>normaalkracht</b> F<sub>n</sub>. In stilstand zijn F<sub>n</sub> en F<sub>z</sub> even groot. Versnelt de lift omhoog, dan is de nettokracht omhoog en is F<sub>n</sub> groter:<br><span class="formule">F<sub>net</sub> = F<sub>n</sub> − F<sub>z</sub> = m · a</span><br>Hier: 70 kg en a = 2 m/s². F<sub>net</sub> = 140 N, dus F<sub>n</sub> = 687 + 140 = 827 N. Bij een vrije val is F<sub>n</sub> = 0 N: je bent gewichtloos, maar de zwaartekracht werkt nog steeds.', b: ['lift', {m: 70, a: 2}]});
+const WL = () => WALK.filter(w => !w.niv || w.niv.includes(NIV));
+const uitlegTekst = w => NIV === 'havo' ? w.p.replace(/<span data-vwo>.*?<\/span>\.<\/span>/, '').replace(/9,8 m/g, '9,81 m') : w.p;
 let W = 0, speelAlles = null;
 function renderUitleg() {
   const w = WL()[W];
   $('#left').innerHTML = `<section class="card walk"><h2>Stap voor stap</h2>
     <div class="wprog">Stap ${W + 1} van ${WL().length}<span class="wdots">${WL().map((_, i) => `<button type="button" aria-label="Stap ${i + 1}" class="${i < W ? 'done' : ''} ${i === W ? 'on' : ''}" data-w="${i}"></button>`).join('')}</span></div>
-    <div class="wstep"><h3>${w.t}</h3><p>${w.p}</p></div>
+    <div class="wstep"><h3>${w.t}${nivLabel(n => !w.niv || w.niv.includes(n))}</h3><p>${uitlegTekst(w)}</p></div>
     ${UitlegHulp.html(w.id, HULP, {titel: w.t.replace(/^\d+\. /, ''), laatste: W === WL().length - 1})}
     <div class="actions"><button type="button" class="btn sec" id="wvor" ${W === 0 ? 'disabled' : ''}>← Vorige</button><button type="button" class="btn" id="wvol" ${W === WL().length - 1 ? 'disabled' : ''}>Volgende →</button><button type="button" class="btn sec" id="wspeel">▶ Speel alles af</button></div></section>
-    <section class="card"><h2>De formules</h2><p><span class="formule">F = m · a</span> <span class="formule">W = F · s</span> <span class="formule">E<sub>z</sub> = m · g · h</span> <span class="formule">E<sub>k</sub> = ½ · m · v²</span></p><p class="small">F in N · m in kg · a in m/s² · s en h in m · v in m/s · W en E in J · g = 9,8 N/kg (in opgaven soms 10 N/kg)</p></section>`;
+    <section class="card"><h2>De formules</h2><p><span class="formule">F = m · a</span> <span class="formule">W = F · s</span> <span class="formule">E<sub>z</sub> = m · g · h</span> <span class="formule">E<sub>k</sub> = ½ · m · v²</span></p><p class="small">F in N · m in kg · a in m/s² · s en h in m · v in m/s · W en E in J · g = ${gS()} N/kg (in opgaven soms ${NIV === 'havo' ? '10 of 9,8' : '10'} N/kg)</p></section>`;
   const ga = i => { clearTimeout(speelAlles); W = i; const x = WL()[W]; zet(x.b[0], x.b[1]); tempo = x.tempo || 1; $('#tempo').value = String(tempo); caption(x.t.replace(/^\d+\. /, ''), 'Het beeld speelt mee.'); renderUitleg(); speel(true); };
   $('#wvor').onclick = () => ga(W - 1); $('#wvol').onclick = () => ga(W + 1);
   $('#left').querySelectorAll('[data-w]').forEach(b => b.onclick = () => ga(+b.dataset.w));
@@ -1064,24 +1078,25 @@ document.addEventListener('keydown', e => { if (TAB !== 'uitleg' || e.target.clo
 
 /* ---------- start ---------- */
 window.KrachtBeweging = {kiesTab, MAAK, get LEVELS() { return LEVELS; }, zetNiv: n => zetNiv(n, false), zet, speel, M, toestand: () => ({TAB, Q: Q && {stap: Q.stap, af: !!Q.af, stappen: Q.stappen.map(s => s.a)}, R: R && {...R}, D: D && {key: D.key, t: D.t}})};
-const NIVEAUS = [{id: 'tl', naam: 'vmbo-TL', ook: ['vmbo']}, {id: 'vwo', naam: 'vwo 3', ook: ['vwo3'], extra: 'luchtwrijving, vrije val, actie en reactie'}];
 function zetNiv(n, opslaan) {
-  VWO = n === 'vwo'; document.body.classList.toggle('niv-vwo', VWO);
+  NIV = n; document.body.classList.toggle('niv-vwo', n === 'vwo');
+  DKEYS = n === 'havo' ? DKEYS_TL.concat('lift') : DKEYS_TL; if (!DKEYS.includes(VR.key)) VR.key = 'rit';
   document.querySelectorAll('#niv button').forEach(b => b.setAttribute('aria-pressed', String(b.dataset.n === n)));
   Niveau.regel(NIVEAUS, n);
-  LEVELS = VWO ? LEVELS_TL.concat(LEVELS_VWO) : LEVELS_TL.slice();
-  const ll = document.querySelector('.leren-link'); if (ll) ll.href = '../../leren/index.html?lab=kracht-en-beweging' + (VWO ? '-vwo3' : '');
+  LEVELS = levelsVan(n);
+  const ll = document.querySelector('.leren-link'); if (ll) ll.href = '../../leren/index.html?lab=kracht-en-beweging' + (n === 'tl' ? '' : n === 'havo' ? '-havo' : '-vwo3');
   if (W >= WL().length) W = 0;
   if (opslaan) { bewaar('niveau', n); Niveau.bewaar(NIVEAUS, n); }
 }
 document.querySelectorAll('#niv button').forEach(b => b.onclick = () => {
-  if ((b.dataset.n === 'vwo') === VWO) return;
+  if (b.dataset.n === NIV) return;
   zetNiv(b.dataset.n, true); R = null; Q = null; try { history.replaceState(null, '', location.pathname + location.search); } catch (e) {} render();
 });
 const hh = /^#niveau(\d+)$/.exec(location.hash || '');
-zetNiv((hh && +hh[1] > 10) ? 'vwo' : Niveau.start(NIVEAUS, lees('niveau', null)), false);
+const startNiv = Niveau.start(NIVEAUS, lees('niveau', null));
+zetNiv(hh && !levelsVan(startNiv).some(l => l.id === +hh[1]) ? (+hh[1] === 15 ? 'havo' : +hh[1] > 10 ? 'vwo' : startNiv) : startNiv, false);
 let tabUrl = new URLSearchParams(location.search).get('tab');
 const terugId = UitlegHulp.hervat();   // terug van een ander lab, bij dezelfde stap (één keer lezen: hervat() wist zichzelf)
-if (terugId && WALK.some(x => x.id === terugId)) { if (WALK.find(x => x.id === terugId).vwo && !VWO) zetNiv('vwo', false); W = WL().findIndex(x => x.id === terugId); tabUrl = 'uitleg'; }
+if (terugId && WALK.some(x => x.id === terugId)) { const stp = WALK.find(x => x.id === terugId); if (stp.niv && !stp.niv.includes(NIV)) zetNiv(stp.niv.split(' ')[0], false); W = WL().findIndex(x => x.id === terugId); tabUrl = 'uitleg'; }
 if (tabUrl !== 'uitleg' && hh && LEVELS.some(l => l.id === +hh[1])) { TAB = 'oefen'; document.querySelectorAll('nav.tabs button').forEach(x => x.setAttribute('aria-selected', String(x.dataset.tab === 'oefen'))); startRonde(+hh[1]); }
 else { if (tabUrl && ['oefen', 'vrij', 'uitleg'].includes(tabUrl)) { TAB = tabUrl; document.querySelectorAll('nav.tabs button').forEach(x => x.setAttribute('aria-selected', String(x.dataset.tab === TAB))); } render(); }

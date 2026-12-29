@@ -511,7 +511,7 @@ const LABS = [
   blad('Krachten samenstellen', 'krachten/krachten-samenstellen.html', 'krachten/krachten-samenstellen-uitleghulp.js', s => alle(stuk(s, 'id="uitlegSec"', '</select>'), /<option value="([^"]+)"/g)),
   blad('Hefbomen en katrollen', 'hefbomen-katrollen.html', 'hefbomen-uitleghulp.js', s => alle(stuk(s, 'const topics=[', '];'), /name:'([^']+)'/g).length),
   { naam: 'Kracht, beweging en energie', vak: 'natuurkunde', pagina: 'natuurkunde/kracht-en-beweging/index.html',
-    stappen: () => alle(stuk(lees('site/natuurkunde/kracht-en-beweging/app.js'), 'const WALK = [', 'const WL ='), /\{id: '([^']+)', (?:vwo: true, )?t: '/g),
+    stappen: () => alle(stuk(lees('site/natuurkunde/kracht-en-beweging/app.js'), 'const WALK = [', 'const WL ='), /\{id: '([^']+)', (?:niv: '[a-z ]+', )?t: '/g),
     hulp: async () => (await laad('site/natuurkunde/kracht-en-beweging/uitleghulp.js')).HULP },
   walk('Remweg en veiligheid', 'verkeerslab.html', 'verkeerslab-uitleghulp.js', 'verkeerslab-app.js'),
   ...[['Voetbal', 'voetbal'], ['Volleybal', 'volleybal'], ['Basketbal', 'basketbal'], ['Handbal', 'handbal'], ['Hockey', 'hockey'], ['Korfbal', 'korfbal']].map(s => sport(...s)),
