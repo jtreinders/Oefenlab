@@ -540,8 +540,8 @@ function renderVraag(){
     const i=+f.dataset.f,s=Q.stappen[i],inp=$('#in'+i),fb=$('#fb'+i),v=K.leesGetal(inp.value);
     if(inp.value.trim()===''||Number.isNaN(v)){fb.className='fb hint';fb.textContent='Vul een getal in. Gebruik een komma voor decimalen.';return;}
     if(K.getalGoed(s,v))return stapGoed(i);
-    Q.fout=true;fb.className='fb bad';const omgekeerd=s.antwoord!==0&&Math.abs(v*s.antwoord-1)<0.02;
-    fb.innerHTML=`<b>Niet goed.</b> ${esc(komma(v,3))} klopt niet.${omgekeerd?' Je hebt de deling omgedraaid.':''} ${R.support!=='none'&&s.hint?esc(s.hint):'Probeer het nog eens.'}`;}));
+    Q.fout=true;fb.className='fb bad';const bekend=K.rekenfout(s,v),omgekeerd=s.antwoord!==0&&Math.abs(v*s.antwoord-1)<0.02;
+    fb.innerHTML=`<b>Niet goed.</b> ${esc(komma(v,3))} klopt niet.${bekend?' '+esc(bekend):omgekeerd?' Je hebt de deling omgedraaid.':''} ${R.support!=='none'&&s.hint?esc(s.hint):'Probeer het nog eens.'}`;}));
   if(Q.klaar)toonAfsluiting();
 }
 function stapGoed(i){

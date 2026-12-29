@@ -17110,5 +17110,26 @@
     ],
     "status": "concept",
     "publicatiebewijs": null
+  },
+  {
+    "id": "natuurkunde-gerichte-foutuitleg",
+    "titel": "Geluid, Water en Magnetisme: betere uitleg bij een fout",
+    "omschrijving": "Kies je bij Geluid een verkeerd antwoord, dan lees je nu waarom het niet klopt. Bij Water en bij de transformator herkent het lab bekende rekenfouten, zoals een vergeten minteken of een omgedraaide deling.",
+    "bewijsbestanden": [
+      "natuurkunde/geluidlab.html",
+      "natuurkunde/waterlab/waterlab.js",
+      "natuurkunde/magnetismelab/kern.js"
+    ],
+    "publicatiedatum": null,
+    "vak": "natuurkunde",
+    "lab": null,
+    "onderdeel": "Geluid",
+    "url": "natuurkunde/geluidlab.html",
+    "type": "verbeterd",
+    "prs": [
+      2818
+    ],
+    "status": "concept",
+    "publicatiebewijs": null
   }
 ]
