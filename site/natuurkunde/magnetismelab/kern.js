@@ -149,6 +149,8 @@ const tussen = (rnd, a, b) => a + Math.floor(rnd() * (b - a + 1));
 function schud(rnd, l) { const a = l.slice(); for (let i = a.length - 1; i > 0; i--) { const j = Math.floor(rnd() * (i + 1)); [a[i], a[j]] = [a[j], a[i]]; } return a; }
 function keuze(rnd, titel, goed, fout, extra = {}) { const opties = schud(rnd, [goed, ...fout]); return {soort: 'keuze', titel, opties, goed: opties.indexOf(goed), ...extra}; }
 const getal = (titel, antwoord, extra = {}) => ({soort: 'getal', titel, antwoord, tol: 0.01, ...extra});
+// Herkent een bekende rekenfout (fouten: [[uitkomst, uitleg], ...]) en geeft de uitleg, of ''.
+export const rekenfout = (stap, v) => (stap.fouten || []).find(([fout]) => Math.abs(v - fout) <= Math.abs(fout) * 0.02)?.[1] || '';
 export const komma = (x, d = 1) => (Math.round(x * 10 ** d) / 10 ** d).toLocaleString('nl-NL', {maximumFractionDigits: d, useGrouping: false});
 
 export const STOFFEN = [
@@ -284,21 +286,21 @@ function vraagTrafo(rnd) {
   }
   if (soort === 'Us') return {niveau: 6, tag: 'rekenen', vraag: `Primaire spanning Up = ${Up} V. Np = ${Np} windingen, Ns = ${Ns} windingen.`, groot: 'Bereken de secundaire spanning Us.', beeld,
     stappen: [Ns > Np
-        ? getal('Hoeveel keer zo veel windingen heeft de secundaire spoel? (Ns : Np)', Ns / Np, {tussen: true, eenheid: 'keer', tol: 0.02, hint: `${Ns} : ${Np}`})
-        : getal('Hoeveel keer zo veel windingen heeft de primaire spoel? (Np : Ns)', Np / Ns, {tussen: true, eenheid: 'keer', tol: 0.02, hint: `${Np} : ${Ns}`}),
-      getal('Secundaire spanning Us', Us, {eenheid: 'V', hint: Ns > Np ? 'De spanning wordt evenveel keer groter als het aantal windingen.' : 'De spanning wordt evenveel keer kleiner als het aantal windingen.'})],
+        ? getal('Hoeveel keer zo veel windingen heeft de secundaire spoel? (Ns : Np)', Ns / Np, {tussen: true, eenheid: 'keer', tol: 0.02, hint: `${Ns} : ${Np}`, fouten: [[Np / Ns, 'Je deelde andersom: Np : Ns in plaats van Ns : Np.']]})
+        : getal('Hoeveel keer zo veel windingen heeft de primaire spoel? (Np : Ns)', Np / Ns, {tussen: true, eenheid: 'keer', tol: 0.02, hint: `${Np} : ${Ns}`, fouten: [[Ns / Np, 'Je deelde andersom: Ns : Np in plaats van Np : Ns.']]}),
+      getal('Secundaire spanning Us', Us, {eenheid: 'V', fouten: [[Up * Np / Ns, Ns > Np ? 'Je deelde door de verhouding. De secundaire spoel heeft meer windingen, dus de spanning wordt groter.' : 'Je vermenigvuldigde met de verhouding. De secundaire spoel heeft minder windingen, dus de spanning wordt kleiner.']], hint: Ns > Np ? 'De spanning wordt evenveel keer groter als het aantal windingen.' : 'De spanning wordt evenveel keer kleiner als het aantal windingen.'})],
     uitleg: Ns > Np ? `Ns : Np = ${komma(Ns / Np, 2)}. Us = ${Up} × ${komma(Ns / Np, 2)} = ${komma(Us)} V.` : `Np : Ns = ${komma(Np / Ns, 2)}. Us = ${Up} : ${komma(Np / Ns, 2)} = ${komma(Us)} V.`, kort: `Us = ${komma(Us)} V`};
   if (soort === 'Np') {
     const doel = komma(Us);
     return {niveau: 6, tag: 'rekenen', vraag: `Een transformator maakt van ${Up} V een spanning van ${doel} V. De secundaire spoel heeft ${Ns} windingen.`, groot: 'Hoeveel windingen heeft de primaire spoel?', beeld,
-      stappen: [getal('Primaire windingen Np', Np, {eenheid: 'windingen', tol: 0.01, hint: 'Np : Ns = Up : Us, dus Np = Ns × Up : Us.'})],
+      stappen: [getal('Primaire windingen Np', Np, {eenheid: 'windingen', tol: 0.01, fouten: [[Ns * Us / Up, 'Je gebruikte de verhouding andersom: Us : Up in plaats van Up : Us.']], hint: 'Np : Ns = Up : Us, dus Np = Ns × Up : Us.'})],
       uitleg: `Np = ${Ns} × ${Up} : ${doel} = ${Np} windingen.`, kort: `Np = ${Np}`};
   }
   if (soort === 'Ip') {
     const Is = kies(rnd, [0.5, 1, 2, 2.5, 4]), P = Us * Is;
     return {niveau: 6, tag: 'ideale transformator', vraag: `Ideale transformator. Up = ${Up} V, Us = ${komma(Us)} V. De secundaire stroom is ${komma(Is)} A.`, groot: 'Bereken de primaire stroom Ip.', beeld: {...beeld, verbergUs: false},
       stappen: [getal('Vermogen aan de secundaire kant (P = U × I)', P, {tussen: true, eenheid: 'W', hint: `P = ${komma(Us)} × ${komma(Is)}`}),
-        getal('Primaire stroom Ip', P / Up, {eenheid: 'A', tol: 0.02, afrond: 2, hint: 'Bij een ideale transformator is Pp = Ps. Dus Ip = P : Up.'})],
+        getal('Primaire stroom Ip', P / Up, {eenheid: 'A', tol: 0.02, afrond: 2, fouten: [[P * Up, 'Je vermenigvuldigde met Up. Deel het vermogen door Up.'], [Up / P, 'Je deelde andersom: Up : P in plaats van P : Up.'], [Is * Up / Us, 'Je gebruikte de verhouding andersom. Bij de hoogste spanning hoort de kleinste stroom.']], hint: 'Bij een ideale transformator is Pp = Ps. Dus Ip = P : Up.'})],
       uitleg: `Ps = ${komma(Us)} × ${komma(Is)} = ${komma(P)} W. Ideaal: Pp = Ps, dus Ip = ${komma(P)} : ${Up} = ${komma(P / Up, 3)} A.`, kort: `Ip = ${komma(P / Up, 3)} A`};
   }
   if (soort === 'gelijk') return {niveau: 6, tag: 'gelijkspanning', vraag: 'Je sluit een transformator aan op een batterij (gelijkspanning).', groot: 'Welke spanning levert de secundaire spoel?', beeld: {...beeld, wissel: false},
