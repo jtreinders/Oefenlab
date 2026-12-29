@@ -1,0 +1,1090 @@
+{
+  "schema": 1,
+  "base_gebouwen_sha256": "d78daed82e9fb9d6fd57bf4c054b8490f2ae04617f8c6607c889acdf7600c36c",
+  "after_gebouwen_sha256": "426f8340dab208a059dfa4b009637fd6ebae187f5a65a1b0547ca9c14a67f9ba",
+  "before_objects": 25,
+  "after_objects": 29,
+  "new_groups": 4,
+  "updated_building_volumes": 25,
+  "atlas_sha256": "3250df1dfa808ac08e029e5b9e399e7e0b592e008421f96112a3217b3227dc2e",
+  "atlas_bytes": 38578,
+  "atlas_bbox_rd": [
+    229510,
+    583555,
+    229655,
+    583675
+  ],
+  "atlas_resolution": [
+    1450,
+    1200
+  ],
+  "before_bytes": 1039062,
+  "after_bytes": 1078829,
+  "source_archive_sha256": "66f10bdcbbae03543a1fb7345593e2be906d018f8db0a2412dba2a9c472d8bc8",
+  "source_current_sha256": "d64b197d9b5bbfd202962bf92568a48a622a885012a6cac963255128d1d93efa",
+  "source_photo_sha256": "809ea169010a4a38292971356132bf8ca6fadee2212b57d251dd8ff362a8d9b5",
+  "volumes": [
+    {
+      "bag_id": "0014100010953574",
+      "group": 1,
+      "footprint_iou_current_bgt": 0.9998519404431349,
+      "current_archive_iou": 0.9909371229519686,
+      "archive_peak_game_m": 9.942000328063965,
+      "current_peak_game_m": 9.902100018835068,
+      "game_ground_offset_m": -0.0009999909400937312,
+      "roof_faces": 3,
+      "wall_faces": 23,
+      "illustrative_facade_details": 5,
+      "triangle_count": 104,
+      "material_ranges": {
+        "dakfoto": [
+          0,
+          28
+        ],
+        "steen": [
+          0,
+          46
+        ],
+        "verf": [
+          0,
+          20
+        ],
+        "glas": [
+          0,
+          10
+        ]
+      },
+      "facade_status": "illustrative typology, no verified street-level imagery",
+      "roof_status": "exact 3DBAG v20261215 LoD2.2 + masked PDOK 2026 roof atlas"
+    },
+    {
+      "bag_id": "0014100010931825",
+      "group": 1,
+      "footprint_iou_current_bgt": 0.9997089331653509,
+      "current_archive_iou": 0.990553925808368,
+      "archive_peak_game_m": 9.049000328063965,
+      "current_peak_game_m": 9.091100013351442,
+      "game_ground_offset_m": 0.0010000047683713653,
+      "roof_faces": 5,
+      "wall_faces": 31,
+      "illustrative_facade_details": 4,
+      "triangle_count": 123,
+      "material_ranges": {
+        "dakfoto": [
+          28,
+          63
+        ],
+        "steen": [
+          46,
+          110
+        ],
+        "verf": [
+          20,
+          36
+        ],
+        "glas": [
+          10,
+          18
+        ]
+      },
+      "facade_status": "illustrative typology, no verified street-level imagery",
+      "roof_status": "exact 3DBAG v20261215 LoD2.2 + masked PDOK 2026 roof atlas"
+    },
+    {
+      "bag_id": "0014100010925268",
+      "group": 1,
+      "footprint_iou_current_bgt": 0.9999506493215454,
+      "current_archive_iou": 0.9897556314387466,
+      "archive_peak_game_m": 9.924500328063964,
+      "current_peak_game_m": 9.961600000476837,
+      "game_ground_offset_m": 0.0025000028610226988,
+      "roof_faces": 2,
+      "wall_faces": 14,
+      "illustrative_facade_details": 5,
+      "triangle_count": 74,
+      "material_ranges": {
+        "dakfoto": [
+          63,
+          77
+        ],
+        "steen": [
+          110,
+          140
+        ],
+        "verf": [
+          36,
+          56
+        ],
+        "glas": [
+          18,
+          28
+        ]
+      },
+      "facade_status": "illustrative typology, no verified street-level imagery",
+      "roof_status": "exact 3DBAG v20261215 LoD2.2 + masked PDOK 2026 roof atlas"
+    },
+    {
+      "bag_id": "0014100010946037",
+      "group": 1,
+      "footprint_iou_current_bgt": 0.9999229980291082,
+      "current_archive_iou": 0.9852781301542708,
+      "archive_peak_game_m": 9.069500328063963,
+      "current_peak_game_m": 9.087599999761581,
+      "game_ground_offset_m": 0.0004999926090241136,
+      "roof_faces": 3,
+      "wall_faces": 18,
+      "illustrative_facade_details": 4,
+      "triangle_count": 79,
+      "material_ranges": {
+        "dakfoto": [
+          77,
+          94
+        ],
+        "steen": [
+          140,
+          178
+        ],
+        "verf": [
+          56,
+          72
+        ],
+        "glas": [
+          28,
+          36
+        ]
+      },
+      "facade_status": "illustrative typology, no verified street-level imagery",
+      "roof_status": "exact 3DBAG v20261215 LoD2.2 + masked PDOK 2026 roof atlas"
+    },
+    {
+      "bag_id": "0014100010918189",
+      "group": 1,
+      "footprint_iou_current_bgt": 0.9999588806771992,
+      "current_archive_iou": 0.9897320709353125,
+      "archive_peak_game_m": 9.848000328063964,
+      "current_peak_game_m": 9.940100011205674,
+      "game_ground_offset_m": 0.0020000145435332684,
+      "roof_faces": 3,
+      "wall_faces": 15,
+      "illustrative_facade_details": 4,
+      "triangle_count": 70,
+      "material_ranges": {
+        "dakfoto": [
+          94,
+          108
+        ],
+        "steen": [
+          178,
+          210
+        ],
+        "verf": [
+          72,
+          88
+        ],
+        "glas": [
+          36,
+          44
+        ]
+      },
+      "facade_status": "illustrative typology, no verified street-level imagery",
+      "roof_status": "exact 3DBAG v20261215 LoD2.2 + masked PDOK 2026 roof atlas"
+    },
+    {
+      "bag_id": "0014100010917732",
+      "group": 1,
+      "footprint_iou_current_bgt": 0.9995833252072907,
+      "current_archive_iou": 0.9894582844469099,
+      "archive_peak_game_m": 9.043000328063965,
+      "current_peak_game_m": 9.051100017404558,
+      "game_ground_offset_m": 2.9087066533151074e-08,
+      "roof_faces": 3,
+      "wall_faces": 21,
+      "illustrative_facade_details": 2,
+      "triangle_count": 75,
+      "material_ranges": {
+        "dakfoto": [
+          108,
+          127
+        ],
+        "steen": [
+          210,
+          254
+        ],
+        "verf": [
+          88,
+          96
+        ],
+        "glas": [
+          44,
+          48
+        ]
+      },
+      "facade_status": "illustrative typology, no verified street-level imagery",
+      "roof_status": "exact 3DBAG v20261215 LoD2.2 + masked PDOK 2026 roof atlas"
+    },
+    {
+      "bag_id": "0014100010925269",
+      "group": 2,
+      "footprint_iou_current_bgt": 0.9984765572411174,
+      "current_archive_iou": 0.9925165151039907,
+      "archive_peak_game_m": 9.884500328063965,
+      "current_peak_game_m": 9.898599999761583,
+      "game_ground_offset_m": 0.0034999928474421793,
+      "roof_faces": 3,
+      "wall_faces": 15,
+      "illustrative_facade_details": 4,
+      "triangle_count": 71,
+      "material_ranges": {
+        "dakfoto": [
+          0,
+          15
+        ],
+        "steen": [
+          0,
+          32
+        ],
+        "verf": [
+          0,
+          16
+        ],
+        "glas": [
+          0,
+          8
+        ]
+      },
+      "facade_status": "illustrative typology, no verified street-level imagery",
+      "roof_status": "exact 3DBAG v20261215 LoD2.2 + masked PDOK 2026 roof atlas"
+    },
+    {
+      "bag_id": "0014100010953085",
+      "group": 2,
+      "footprint_iou_current_bgt": 0.9999559762973687,
+      "current_archive_iou": 0.9911890497545246,
+      "archive_peak_game_m": 9.230000328063964,
+      "current_peak_game_m": 9.018100024795533,
+      "game_ground_offset_m": -0.0009999880790712012,
+      "roof_faces": 4,
+      "wall_faces": 27,
+      "illustrative_facade_details": 4,
+      "triangle_count": 112,
+      "material_ranges": {
+        "dakfoto": [
+          15,
+          47
+        ],
+        "steen": [
+          32,
+          88
+        ],
+        "verf": [
+          16,
+          32
+        ],
+        "glas": [
+          8,
+          16
+        ]
+      },
+      "facade_status": "illustrative typology, no verified street-level imagery",
+      "roof_status": "exact 3DBAG v20261215 LoD2.2 + masked PDOK 2026 roof atlas"
+    },
+    {
+      "bag_id": "0014100010946569",
+      "group": 2,
+      "footprint_iou_current_bgt": 0.9999565618334577,
+      "current_archive_iou": 0.9898013716597124,
+      "archive_peak_game_m": 9.864000328063964,
+      "current_peak_game_m": 9.927099995708467,
+      "game_ground_offset_m": 0.0020000050067898734,
+      "roof_faces": 3,
+      "wall_faces": 17,
+      "illustrative_facade_details": 4,
+      "triangle_count": 78,
+      "material_ranges": {
+        "dakfoto": [
+          47,
+          65
+        ],
+        "steen": [
+          88,
+          124
+        ],
+        "verf": [
+          32,
+          48
+        ],
+        "glas": [
+          16,
+          24
+        ]
+      },
+      "facade_status": "illustrative typology, no verified street-level imagery",
+      "roof_status": "exact 3DBAG v20261215 LoD2.2 + masked PDOK 2026 roof atlas"
+    },
+    {
+      "bag_id": "0014100010960234",
+      "group": 2,
+      "footprint_iou_current_bgt": 0.9994803685786982,
+      "current_archive_iou": 0.9913236472875943,
+      "archive_peak_game_m": 9.016000328063964,
+      "current_peak_game_m": 9.081100001907348,
+      "game_ground_offset_m": 0.0020000135898587956,
+      "roof_faces": 5,
+      "wall_faces": 34,
+      "illustrative_facade_details": 0,
+      "triangle_count": 110,
+      "material_ranges": {
+        "dakfoto": [
+          65,
+          105
+        ],
+        "steen": [
+          124,
+          194
+        ]
+      },
+      "facade_status": "illustrative typology, no verified street-level imagery",
+      "roof_status": "exact 3DBAG v20261215 LoD2.2 + masked PDOK 2026 roof atlas"
+    },
+    {
+      "bag_id": "0014100010953576",
+      "group": 2,
+      "footprint_iou_current_bgt": 0.9999326724331973,
+      "current_archive_iou": 0.9907319135774716,
+      "archive_peak_game_m": 9.886500328063965,
+      "current_peak_game_m": 9.896600004529954,
+      "game_ground_offset_m": -0.0015000023841857946,
+      "roof_faces": 4,
+      "wall_faces": 21,
+      "illustrative_facade_details": 4,
+      "triangle_count": 94,
+      "material_ranges": {
+        "dakfoto": [
+          105,
+          133
+        ],
+        "steen": [
+          194,
+          236
+        ],
+        "verf": [
+          48,
+          64
+        ],
+        "glas": [
+          24,
+          32
+        ]
+      },
+      "facade_status": "illustrative typology, no verified street-level imagery",
+      "roof_status": "exact 3DBAG v20261215 LoD2.2 + masked PDOK 2026 roof atlas"
+    },
+    {
+      "bag_id": "0014100010931828",
+      "group": 2,
+      "footprint_iou_current_bgt": 0.999958548611284,
+      "current_archive_iou": 0.9909264699114729,
+      "archive_peak_game_m": 9.074500328063966,
+      "current_peak_game_m": 9.086599996423722,
+      "game_ground_offset_m": 0.0004999852180480602,
+      "roof_faces": 3,
+      "wall_faces": 20,
+      "illustrative_facade_details": 4,
+      "triangle_count": 86,
+      "material_ranges": {
+        "dakfoto": [
+          133,
+          153
+        ],
+        "steen": [
+          236,
+          278
+        ],
+        "verf": [
+          64,
+          80
+        ],
+        "glas": [
+          32,
+          40
+        ]
+      },
+      "facade_status": "illustrative typology, no verified street-level imagery",
+      "roof_status": "exact 3DBAG v20261215 LoD2.2 + masked PDOK 2026 roof atlas"
+    },
+    {
+      "bag_id": "0014100010953577",
+      "group": 3,
+      "footprint_iou_current_bgt": 0.9999558986398149,
+      "current_archive_iou": 0.9901112711120492,
+      "archive_peak_game_m": 9.851000328063964,
+      "current_peak_game_m": 9.849100007152558,
+      "game_ground_offset_m": -0.0010000071525579912,
+      "roof_faces": 4,
+      "wall_faces": 17,
+      "illustrative_facade_details": 4,
+      "triangle_count": 78,
+      "material_ranges": {
+        "dakfoto": [
+          0,
+          20
+        ],
+        "steen": [
+          0,
+          34
+        ],
+        "verf": [
+          0,
+          16
+        ],
+        "glas": [
+          0,
+          8
+        ]
+      },
+      "facade_status": "illustrative typology, no verified street-level imagery",
+      "roof_status": "exact 3DBAG v20261215 LoD2.2 + masked PDOK 2026 roof atlas"
+    },
+    {
+      "bag_id": "0014100010931829",
+      "group": 3,
+      "footprint_iou_current_bgt": 0.999956556052896,
+      "current_archive_iou": 0.9913356065715797,
+      "archive_peak_game_m": 9.070000328063964,
+      "current_peak_game_m": 9.097100014066697,
+      "game_ground_offset_m": -0.0019999997615813836,
+      "roof_faces": 3,
+      "wall_faces": 22,
+      "illustrative_facade_details": 2,
+      "triangle_count": 78,
+      "material_ranges": {
+        "dakfoto": [
+          20,
+          40
+        ],
+        "steen": [
+          34,
+          80
+        ],
+        "verf": [
+          16,
+          24
+        ],
+        "glas": [
+          8,
+          12
+        ]
+      },
+      "facade_status": "illustrative typology, no verified street-level imagery",
+      "roof_status": "exact 3DBAG v20261215 LoD2.2 + masked PDOK 2026 roof atlas"
+    },
+    {
+      "bag_id": "0014100010953578",
+      "group": 3,
+      "footprint_iou_current_bgt": 0.9999405878418375,
+      "current_archive_iou": 0.9912734559075861,
+      "archive_peak_game_m": 9.896000328063964,
+      "current_peak_game_m": 9.878099978780748,
+      "game_ground_offset_m": -7.867813067718998e-09,
+      "roof_faces": 4,
+      "wall_faces": 23,
+      "illustrative_facade_details": 9,
+      "triangle_count": 127,
+      "material_ranges": {
+        "dakfoto": [
+          40,
+          65
+        ],
+        "steen": [
+          80,
+          128
+        ],
+        "verf": [
+          24,
+          60
+        ],
+        "glas": [
+          12,
+          30
+        ]
+      },
+      "facade_status": "illustrative typology, no verified street-level imagery",
+      "roof_status": "exact 3DBAG v20261215 LoD2.2 + masked PDOK 2026 roof atlas"
+    },
+    {
+      "bag_id": "0014100010924717",
+      "group": 3,
+      "footprint_iou_current_bgt": 0.999946195434117,
+      "current_archive_iou": 0.9859448853056109,
+      "archive_peak_game_m": 9.091000328063965,
+      "current_peak_game_m": 9.099099983549118,
+      "game_ground_offset_m": 0.0019999859333041936,
+      "roof_faces": 3,
+      "wall_faces": 20,
+      "illustrative_facade_details": 4,
+      "triangle_count": 86,
+      "material_ranges": {
+        "dakfoto": [
+          65,
+          85
+        ],
+        "steen": [
+          128,
+          170
+        ],
+        "verf": [
+          60,
+          76
+        ],
+        "glas": [
+          30,
+          38
+        ]
+      },
+      "facade_status": "illustrative typology, no verified street-level imagery",
+      "roof_status": "exact 3DBAG v20261215 LoD2.2 + masked PDOK 2026 roof atlas"
+    },
+    {
+      "bag_id": "0014100010932352",
+      "group": 3,
+      "footprint_iou_current_bgt": 0.6899251650392334,
+      "current_archive_iou": 0.9943832329930734,
+      "archive_peak_game_m": 9.949000328063963,
+      "current_peak_game_m": 9.938099987602234,
+      "game_ground_offset_m": -0.0009999995231630976,
+      "roof_faces": 6,
+      "wall_faces": 24,
+      "illustrative_facade_details": 4,
+      "triangle_count": 103,
+      "material_ranges": {
+        "dakfoto": [
+          85,
+          114
+        ],
+        "steen": [
+          170,
+          220
+        ],
+        "verf": [
+          76,
+          92
+        ],
+        "glas": [
+          38,
+          46
+        ]
+      },
+      "facade_status": "illustrative typology, no verified street-level imagery",
+      "roof_status": "exact 3DBAG v20261215 LoD2.2 + masked PDOK 2026 roof atlas"
+    },
+    {
+      "bag_id": "0014100010946038",
+      "group": 3,
+      "footprint_iou_current_bgt": 0.9970843940021272,
+      "current_archive_iou": 0.9916681106753643,
+      "archive_peak_game_m": 9.096000328063964,
+      "current_peak_game_m": 9.077099994516372,
+      "game_ground_offset_m": 0.003000007629394119,
+      "roof_faces": 5,
+      "wall_faces": 29,
+      "illustrative_facade_details": 0,
+      "triangle_count": 92,
+      "material_ranges": {
+        "dakfoto": [
+          114,
+          146
+        ],
+        "steen": [
+          220,
+          280
+        ]
+      },
+      "facade_status": "illustrative typology, no verified street-level imagery",
+      "roof_status": "exact 3DBAG v20261215 LoD2.2 + masked PDOK 2026 roof atlas"
+    },
+    {
+      "bag_id": "0014100010911203",
+      "group": 4,
+      "footprint_iou_current_bgt": 0.9999453492307716,
+      "current_archive_iou": 0.9944886469076167,
+      "archive_peak_game_m": 9.905000328063963,
+      "current_peak_game_m": 9.90510001335144,
+      "game_ground_offset_m": -2.384181740922031e-10,
+      "roof_faces": 4,
+      "wall_faces": 20,
+      "illustrative_facade_details": 4,
+      "triangle_count": 90,
+      "material_ranges": {
+        "dakfoto": [
+          0,
+          26
+        ],
+        "steen": [
+          0,
+          40
+        ],
+        "verf": [
+          0,
+          16
+        ],
+        "glas": [
+          0,
+          8
+        ]
+      },
+      "facade_status": "illustrative typology, no verified street-level imagery",
+      "roof_status": "exact 3DBAG v20261215 LoD2.2 + masked PDOK 2026 roof atlas"
+    },
+    {
+      "bag_id": "0014100010953086",
+      "group": 4,
+      "footprint_iou_current_bgt": 0.9999617598975487,
+      "current_archive_iou": 0.994217959003552,
+      "archive_peak_game_m": 9.075000328063965,
+      "current_peak_game_m": 9.075100010013582,
+      "game_ground_offset_m": 0.0020000035762786084,
+      "roof_faces": 3,
+      "wall_faces": 20,
+      "illustrative_facade_details": 4,
+      "triangle_count": 86,
+      "material_ranges": {
+        "dakfoto": [
+          26,
+          46
+        ],
+        "steen": [
+          40,
+          82
+        ],
+        "verf": [
+          16,
+          32
+        ],
+        "glas": [
+          8,
+          16
+        ]
+      },
+      "facade_status": "illustrative typology, no verified street-level imagery",
+      "roof_status": "exact 3DBAG v20261215 LoD2.2 + masked PDOK 2026 roof atlas"
+    },
+    {
+      "bag_id": "0014100010925270",
+      "group": 4,
+      "footprint_iou_current_bgt": 0.9999567414697025,
+      "current_archive_iou": 0.9941057786665054,
+      "archive_peak_game_m": 9.956000328063965,
+      "current_peak_game_m": 9.937100003814697,
+      "game_ground_offset_m": 0.0010000054836272199,
+      "roof_faces": 3,
+      "wall_faces": 21,
+      "illustrative_facade_details": 5,
+      "triangle_count": 99,
+      "material_ranges": {
+        "dakfoto": [
+          46,
+          71
+        ],
+        "steen": [
+          82,
+          126
+        ],
+        "verf": [
+          32,
+          52
+        ],
+        "glas": [
+          16,
+          26
+        ]
+      },
+      "facade_status": "illustrative typology, no verified street-level imagery",
+      "roof_status": "exact 3DBAG v20261215 LoD2.2 + masked PDOK 2026 roof atlas"
+    },
+    {
+      "bag_id": "0014100010924718",
+      "group": 4,
+      "footprint_iou_current_bgt": 0.9999509150498587,
+      "current_archive_iou": 0.9941917500385343,
+      "archive_peak_game_m": 9.332000328063964,
+      "current_peak_game_m": 9.317099994516372,
+      "game_ground_offset_m": -0.0010000013113020678,
+      "roof_faces": 4,
+      "wall_faces": 27,
+      "illustrative_facade_details": 2,
+      "triangle_count": 98,
+      "material_ranges": {
+        "dakfoto": [
+          71,
+          101
+        ],
+        "steen": [
+          126,
+          182
+        ],
+        "verf": [
+          52,
+          60
+        ],
+        "glas": [
+          26,
+          30
+        ]
+      },
+      "facade_status": "illustrative typology, no verified street-level imagery",
+      "roof_status": "exact 3DBAG v20261215 LoD2.2 + masked PDOK 2026 roof atlas"
+    },
+    {
+      "bag_id": "0014100010939285",
+      "group": 4,
+      "footprint_iou_current_bgt": 0.9999666138169907,
+      "current_archive_iou": 0.9948113132072952,
+      "archive_peak_game_m": 9.975000328063965,
+      "current_peak_game_m": 10.00310000190735,
+      "game_ground_offset_m": -0.001000001668929329,
+      "roof_faces": 3,
+      "wall_faces": 17,
+      "illustrative_facade_details": 5,
+      "triangle_count": 86,
+      "material_ranges": {
+        "dakfoto": [
+          101,
+          123
+        ],
+        "steen": [
+          182,
+          216
+        ],
+        "verf": [
+          60,
+          80
+        ],
+        "glas": [
+          30,
+          40
+        ]
+      },
+      "facade_status": "illustrative typology, no verified street-level imagery",
+      "roof_status": "exact 3DBAG v20261215 LoD2.2 + masked PDOK 2026 roof atlas"
+    },
+    {
+      "bag_id": "0014100010904154",
+      "group": 4,
+      "footprint_iou_current_bgt": 0.9999493476406703,
+      "current_archive_iou": 0.994288379374782,
+      "archive_peak_game_m": 9.982500328063963,
+      "current_peak_game_m": 9.940599993801117,
+      "game_ground_offset_m": -0.0015000104904174805,
+      "roof_faces": 3,
+      "wall_faces": 15,
+      "illustrative_facade_details": 5,
+      "triangle_count": 78,
+      "material_ranges": {
+        "dakfoto": [
+          123,
+          141
+        ],
+        "steen": [
+          216,
+          246
+        ],
+        "verf": [
+          80,
+          100
+        ],
+        "glas": [
+          40,
+          50
+        ]
+      },
+      "facade_status": "illustrative typology, no verified street-level imagery",
+      "roof_status": "exact 3DBAG v20261215 LoD2.2 + masked PDOK 2026 roof atlas"
+    },
+    {
+      "bag_id": "0014100010932353",
+      "group": 4,
+      "footprint_iou_current_bgt": 0.999914956027108,
+      "current_archive_iou": 0.9951798707288255,
+      "archive_peak_game_m": 9.932000328063962,
+      "current_peak_game_m": 9.940099986410141,
+      "game_ground_offset_m": -1.4305125972668975e-09,
+      "roof_faces": 5,
+      "wall_faces": 24,
+      "illustrative_facade_details": 0,
+      "triangle_count": 80,
+      "material_ranges": {
+        "dakfoto": [
+          141,
+          173
+        ],
+        "steen": [
+          246,
+          294
+        ]
+      },
+      "facade_status": "illustrative typology, no verified street-level imagery",
+      "roof_status": "exact 3DBAG v20261215 LoD2.2 + masked PDOK 2026 roof atlas"
+    }
+  ],
+  "note": "No road/net/wegdek/water/bundle changes. 6 public BGT elements verified unchanged. O17 current source BGT discrepancy no unsupported added volume.",
+  "renderer_before_sha256": "ea1900483d54c66a368b779e8fbe2870d04328efbe160650f3b0c1461fd50414",
+  "renderer_after_sha256": "85b914eb569e981891250b21a1530ad24857936c610035bcb204733f26d3d033",
+  "unmodified_map_files": {
+    "net.bin": {
+      "before_sha256": "1aefe01473596b0052260e4427ab35d674fe445bd43f9dbe11ed0dabae99de1c",
+      "after_sha256": "1aefe01473596b0052260e4427ab35d674fe445bd43f9dbe11ed0dabae99de1c",
+      "stage_member": false
+    },
+    "wegdek.bin": {
+      "before_sha256": "6ef6575764aaa75dc9b99e46b0ec6b92a81a6747f3e10b32ba35d714a96c3303",
+      "after_sha256": "6ef6575764aaa75dc9b99e46b0ec6b92a81a6747f3e10b32ba35d714a96c3303",
+      "stage_member": false
+    },
+    "water.bin": {
+      "stage_member": false,
+      "status": "not downloaded for this route, not touched"
+    },
+    "kaart/-2_2.bin": {
+      "before_sha256": "c8d8033b56540a16bdb8a2032c0adfda84290c750a8d9d4e699d0adb1fdc5133",
+      "after_sha256": "c8d8033b56540a16bdb8a2032c0adfda84290c750a8d9d4e699d0adb1fdc5133",
+      "stage_member": false
+    },
+    "kaart/-2_3.bin": {
+      "before_sha256": "a60cf3b78373d10b454c611f5184edddea2f5b2ba6f2b0230672c811fab6d8b3",
+      "after_sha256": "a60cf3b78373d10b454c611f5184edddea2f5b2ba6f2b0230672c811fab6d8b3",
+      "stage_member": false
+    },
+    "kaart/-3_2.bin": {
+      "before_sha256": "8bbc7cfaaa0b172b9dffe2de935354e159a48c332c5720b6ba9f77c0da0b91a4",
+      "after_sha256": "8bbc7cfaaa0b172b9dffe2de935354e159a48c332c5720b6ba9f77c0da0b91a4",
+      "stage_member": false
+    },
+    "kaart/-3_3.bin": {
+      "before_sha256": "7b694b206db0c59ac411380373263fb060f97f4a5c6a5c4b9059bb0e654dd9ef",
+      "after_sha256": "7b694b206db0c59ac411380373263fb060f97f4a5c6a5c4b9059bb0e654dd9ef",
+      "stage_member": false
+    }
+  },
+  "validation": {
+    "preserved_old_entries": 25,
+    "removed_selected_triangles": 1641,
+    "missed_selected_triangles": 0,
+    "extra_nonselected_triangles": 0,
+    "minimum_current_roof_iou": 0.998601895621939,
+    "maximum_encoded_roof_peak_error_m": 0.004899989986418163,
+    "per_bag": [
+      {
+        "bag_id": "0014100010953574",
+        "projected_roof_iou_current": 0.9989593977221197,
+        "encoded_roof_peak_difference_m": 0.0021000188350672744,
+        "encoded_roof_triangles": 28,
+        "current_bgt_iou": 0.9998519404431349
+      },
+      {
+        "bag_id": "0014100010931825",
+        "projected_roof_iou_current": 0.9991295625899522,
+        "encoded_roof_peak_difference_m": 0.0011000133514418309,
+        "encoded_roof_triangles": 35,
+        "current_bgt_iou": 0.9997089331653509
+      },
+      {
+        "bag_id": "0014100010925268",
+        "projected_roof_iou_current": 0.9989462687735844,
+        "encoded_roof_peak_difference_m": 0.001600000476836172,
+        "encoded_roof_triangles": 14,
+        "current_bgt_iou": 0.9999506493215454
+      },
+      {
+        "bag_id": "0014100010946037",
+        "projected_roof_iou_current": 0.9992258239707483,
+        "encoded_roof_peak_difference_m": 0.002400000238418798,
+        "encoded_roof_triangles": 17,
+        "current_bgt_iou": 0.9999229980291082
+      },
+      {
+        "bag_id": "0014100010918189",
+        "projected_roof_iou_current": 0.9987595756109375,
+        "encoded_roof_peak_difference_m": 0.00010001120567437738,
+        "encoded_roof_triangles": 14,
+        "current_bgt_iou": 0.9999588806771992
+      },
+      {
+        "bag_id": "0014100010917732",
+        "projected_roof_iou_current": 0.9989034849517952,
+        "encoded_roof_peak_difference_m": 0.0011000174045570077,
+        "encoded_roof_triangles": 19,
+        "current_bgt_iou": 0.9995833252072907
+      },
+      {
+        "bag_id": "0014100010925269",
+        "projected_roof_iou_current": 0.999174835465725,
+        "encoded_roof_peak_difference_m": 0.0014000002384175758,
+        "encoded_roof_triangles": 15,
+        "current_bgt_iou": 0.9984765572411174
+      },
+      {
+        "bag_id": "0014100010953085",
+        "projected_roof_iou_current": 0.998889207225082,
+        "encoded_roof_peak_difference_m": 0.0018999752044663865,
+        "encoded_roof_triangles": 32,
+        "current_bgt_iou": 0.9999559762973687
+      },
+      {
+        "bag_id": "0014100010946569",
+        "projected_roof_iou_current": 0.9992966193754635,
+        "encoded_roof_peak_difference_m": 0.0029000042915328095,
+        "encoded_roof_triangles": 18,
+        "current_bgt_iou": 0.9999565618334577
+      },
+      {
+        "bag_id": "0014100010960234",
+        "projected_roof_iou_current": 0.9989877633716367,
+        "encoded_roof_peak_difference_m": 0.0011000019073481582,
+        "encoded_roof_triangles": 40,
+        "current_bgt_iou": 0.9994803685786982
+      },
+      {
+        "bag_id": "0014100010953576",
+        "projected_roof_iou_current": 0.9990953682385317,
+        "encoded_roof_peak_difference_m": 0.00339999547004588,
+        "encoded_roof_triangles": 28,
+        "current_bgt_iou": 0.9999326724331973
+      },
+      {
+        "bag_id": "0014100010931828",
+        "projected_roof_iou_current": 0.9991449895669594,
+        "encoded_roof_peak_difference_m": 0.00340000357627801,
+        "encoded_roof_triangles": 20,
+        "current_bgt_iou": 0.999958548611284
+      },
+      {
+        "bag_id": "0014100010953577",
+        "projected_roof_iou_current": 0.9990540689088254,
+        "encoded_roof_peak_difference_m": 0.0008999928474420216,
+        "encoded_roof_triangles": 20,
+        "current_bgt_iou": 0.9999558986398149
+      },
+      {
+        "bag_id": "0014100010931829",
+        "projected_roof_iou_current": 0.9989483488674162,
+        "encoded_roof_peak_difference_m": 0.002899985933302318,
+        "encoded_roof_triangles": 20,
+        "current_bgt_iou": 0.999956556052896
+      },
+      {
+        "bag_id": "0014100010953578",
+        "projected_roof_iou_current": 0.9992152830172761,
+        "encoded_roof_peak_difference_m": 0.0019000212192530341,
+        "encoded_roof_triangles": 25,
+        "current_bgt_iou": 0.9999405878418375
+      },
+      {
+        "bag_id": "0014100010924717",
+        "projected_roof_iou_current": 0.999023415812397,
+        "encoded_roof_peak_difference_m": 0.0009000164508812247,
+        "encoded_roof_triangles": 20,
+        "current_bgt_iou": 0.999946195434117
+      },
+      {
+        "bag_id": "0014100010932352",
+        "projected_roof_iou_current": 0.998698407769721,
+        "encoded_roof_peak_difference_m": 0.0019000123977654937,
+        "encoded_roof_triangles": 29,
+        "current_bgt_iou": 0.6899251650392334
+      },
+      {
+        "bag_id": "0014100010946038",
+        "projected_roof_iou_current": 0.9988965484189462,
+        "encoded_roof_peak_difference_m": 0.002900005483628121,
+        "encoded_roof_triangles": 32,
+        "current_bgt_iou": 0.9970843940021272
+      },
+      {
+        "bag_id": "0014100010911203",
+        "projected_roof_iou_current": 0.9988811378252623,
+        "encoded_roof_peak_difference_m": 0.004899986648560173,
+        "encoded_roof_triangles": 26,
+        "current_bgt_iou": 0.9999453492307716
+      },
+      {
+        "bag_id": "0014100010953086",
+        "projected_roof_iou_current": 0.998601895621939,
+        "encoded_roof_peak_difference_m": 0.004899989986418163,
+        "encoded_roof_triangles": 20,
+        "current_bgt_iou": 0.9999617598975487
+      },
+      {
+        "bag_id": "0014100010925270",
+        "projected_roof_iou_current": 0.9993001630067095,
+        "encoded_roof_peak_difference_m": 0.002899996185302456,
+        "encoded_roof_triangles": 25,
+        "current_bgt_iou": 0.9999567414697025
+      },
+      {
+        "bag_id": "0014100010924718",
+        "projected_roof_iou_current": 0.9992583275619732,
+        "encoded_roof_peak_difference_m": 0.002900005483628121,
+        "encoded_roof_triangles": 30,
+        "current_bgt_iou": 0.9999509150498587
+      },
+      {
+        "bag_id": "0014100010939285",
+        "projected_roof_iou_current": 0.9992070134847758,
+        "encoded_roof_peak_difference_m": 0.0031000019073506024,
+        "encoded_roof_triangles": 22,
+        "current_bgt_iou": 0.9999666138169907
+      },
+      {
+        "bag_id": "0014100010904154",
+        "projected_roof_iou_current": 0.9988581335669959,
+        "encoded_roof_peak_difference_m": 0.0005999938011171935,
+        "encoded_roof_triangles": 18,
+        "current_bgt_iou": 0.9999493476406703
+      },
+      {
+        "bag_id": "0014100010932353",
+        "projected_roof_iou_current": 0.9987471113087592,
+        "encoded_roof_peak_difference_m": 9.998641014163923e-05,
+        "encoded_roof_triangles": 32,
+        "current_bgt_iou": 0.999914956027108
+      }
+    ]
+  },
+  "source_urls": {
+    "archive": "https://archive.3dbag.nl/v20250903/api/features/collections/pand/items?bbox=229510,583555,229655,583675&limit=100",
+    "current": "https://api.3dbag.nl/v20261215/features/collections/pand/items?bbox=229510,583555,229655,583675&limit=100",
+    "roof_photo": "https://service.pdok.nl/hwh/luchtfotorgb/wms/v1_0?SERVICE=WMS&VERSION=1.3.0&REQUEST=GetMap&LAYERS=2026_orthoHR&CRS=EPSG%3A28992&BBOX=229510%2C583555%2C229655%2C583675&WIDTH=1450&HEIGHT=1200&FORMAT=image%2Fjpeg&STYLES=",
+    "bgt": "https://api.pdok.nl/kadaster/bgt/ogc/v1/collections/pand/items"
+  },
+  "attribution": "© 3DBAG by tudelft3d and 3DGI, CC BY 4.0 (v20261215, LoD2.2); Samenwerkingsverband Beeldmateriaal / PDOK 2026_orthoHR, CC BY 4.0 (roof-only cropped/masked/remapped). BGT CC0.",
+  "QA": {
+    "before": {
+      "wall_seconds": 16.73,
+      "distance_m": 734.583,
+      "sim_seconds": 106.31666666666177,
+      "frames": 13,
+      "js_errors": 0,
+      "missing": 0
+    },
+    "after": {
+      "wall_seconds": 17.97,
+      "distance_m": 734.583,
+      "sim_seconds": 106.31666666666177,
+      "frames": 13,
+      "js_errors": 0,
+      "missing": 0,
+      "atlas_requests": 1
+    },
+    "atlas404": {
+      "wall_seconds": 18.09,
+      "distance_m": 734.583,
+      "sim_seconds": 106.31666666666177,
+      "frames": 13,
+      "js_errors": 0,
+      "missing_intentional": 1
+    },
+    "note": "batch physics + sampled WebGL, not realtime FPS"
+  },
+  "build_elapsed_minutes_approx": 11,
+  "release_status": "STAGED ONLY"
+}

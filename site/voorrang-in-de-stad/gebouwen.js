@@ -15,6 +15,35 @@ const PATROON = {
 const M = {};
 function mat(k) { if (M[k]) return M[k]; const p = PATROON[k], o = { vertexColors: true, side: THREE.DoubleSide, roughness: .8 }; if (p) { o.map = doek(256, 256, p[3]); o.map.repeat.set(1 / p[0], 1 / p[1]); o.roughness = p[2]; }
   if (k === 'glas') { o.roughness = .12; o.metalness = .55; o.envMapIntensity = 1.2; } if (k === 'metaal') { o.roughness = .38; o.metalness = .7; } if (k === 'verf') o.roughness = .55; return M[k] = new THREE.MeshStandardMaterial(o); }
+// Optional source-licensed roof atlas. One same-origin texture/material shared
+// by the loaded buildings in a local cluster. No atlas = existing vertex-colour
+// fallback. Loaded atlas is freed when the last LOD group leaves its radius.
+const ATLAS = new Map();
+function roofAtlas(b) {
+  const f=b.foto, bb=f?.bbox;
+  if (!f || typeof f.pad!=='string' || !/^gebouwen\/[a-z0-9][a-z0-9-]*\.webp$/.test(f.pad) ||
+      !Array.isArray(bb) || bb.length!==4 || !bb.every(Number.isFinite) || !(bb[2]>bb[0]&&bb[3]>bb[1]) ||
+      bb[2]-bb[0]>1000 || bb[3]-bb[1]>1000) return null;
+  let a=ATLAS.get(f.pad);
+  if(!a) {
+    a={refs:0,texture:null,mat:new THREE.MeshStandardMaterial({vertexColors:true,side:THREE.DoubleSide,roughness:.8})};
+    ATLAS.set(f.pad,a);
+    const key=f.pad;
+    try {
+      new THREE.TextureLoader().load(new URL(key,import.meta.url).href,t=>{
+        if(ATLAS.get(key)!==a){t.dispose();return;}
+        t.colorSpace=THREE.SRGBColorSpace;t.anisotropy=4;a.texture=t;
+        a.mat.map=t;a.mat.vertexColors=false;a.mat.needsUpdate=true;
+      },undefined,()=>{/* preserve colour fallback */});
+    } catch { /* preserve colour fallback */ }
+  }
+  a.refs++;b.atlasKey=f.pad;return a.mat;
+}
+function releaseAtlas(b) {
+  const key=b.atlasKey;if(!key)return;
+  const a=ATLAS.get(key);b.atlasKey=null;
+  if(a&&--a.refs===0){ATLAS.delete(key);a.texture?.dispose();a.mat.dispose();}
+}
 const binnen = (P, x, y) => { let r = false; for (let i = 0, j = P.length - 1; i < P.length; j = i++) { const [a, b] = P[i], [c, d] = P[j]; if (b > y !== d > y && x < (c - a) * (y - b) / (d - b) + a) r = !r; } return r; };
 export class Gebouwen {
   constructor(scene) { this.s = scene; this.l = []; }
@@ -22,9 +51,12 @@ export class Gebouwen {
   stad(L) { for (const b of this.l) this.ruim(b); this.l = (L || []).map(b => ({ ...b, g: null })); }
   // Ligt dit punt in een gebouw dat wij zelf tekenen? Alleen gebouwen die in de buurt van het vak liggen meenemen.
   bij(x0, y0, x1, y1) { const W = []; for (const b of this.l) for (const p of b.weg) { const X = p.map(q => q[0]), Y = p.map(q => q[1]); if (Math.min(...X) < x1 && Math.max(...X) > x0 && Math.min(...Y) < y1 && Math.max(...Y) > y0) W.push(p); } return W.length ? (x, y) => W.some(p => binnen(p, x, y)) : null; }
-  ruim(b) { if (!b.g) return; this.s.remove(b.g); b.g.traverse(o => { if (o.isInstancedMesh) o.dispose(); else o.geometry?.dispose(); }); b.g = null; }
+  ruim(b) { if (!b.g) return; this.s.remove(b.g); b.g.traverse(o => { if (o.isInstancedMesh) o.dispose(); else o.geometry?.dispose(); }); b.g = null; releaseAtlas(b); }
   rond(x, y, autos) { for (const b of this.l) { const d = Math.hypot(b.x - x, b.y - y), r = b.r || 900; if (!b.g && d < r) { this.maak(b, autos); return; } if (b.g && d > r + 150) this.ruim(b); } }
   maak(b, autos) { const g = b.g = new THREE.Group(); g.position.set(b.x, b.z || 0, -b.y); for (const [k, D] of Object.entries(b.d)) { const n = D.p.length / 3, P = new Float32Array(n * 3), C = new Float32Array(n * 3), kl = D.k.map(c => new THREE.Color(c)); for (let i = 0; i < n; i++) { P[3 * i] = D.p[3 * i] / 100; P[3 * i + 1] = D.p[3 * i + 2] / 100; P[3 * i + 2] = -D.p[3 * i + 1] / 100; const c = kl[D.c[i / 3 | 0]]; C[3 * i] = c.r; C[3 * i + 1] = c.g; C[3 * i + 2] = c.b; }
-      const ge = new THREE.BufferGeometry(); ge.setAttribute('position', new THREE.BufferAttribute(P, 3)); ge.setAttribute('color', new THREE.BufferAttribute(C, 3)); ge.setAttribute('uv', new THREE.BufferAttribute(Float32Array.from(D.u || new Array(n * 2).fill(0), v => v / 100), 2)); ge.computeVertexNormals(); const x = new THREE.Mesh(ge, mat(k)); x.castShadow = x.receiveShadow = true; g.add(x); }
+      const ge = new THREE.BufferGeometry(); ge.setAttribute('position', new THREE.BufferAttribute(P, 3)); ge.setAttribute('color', new THREE.BufferAttribute(C, 3)); const roof=k==='dakfoto'?roofAtlas(b):null;
+      let uv=Float32Array.from(D.u || new Array(n*2).fill(0),v=>v/100);
+      if(roof){const [x0,y0,x1,y1]=b.foto.bbox;uv=new Float32Array(n*2);for(let i=0;i<n;i++){uv[i*2]=(P[i*3]+b.x-x0)/(x1-x0);uv[i*2+1]=(-P[i*3+2]+b.y-y0)/(y1-y0);}}
+      ge.setAttribute('uv', new THREE.BufferAttribute(uv, 2)); ge.computeVertexNormals(); const x = new THREE.Mesh(ge, roof||mat(k)); x.castShadow = x.receiveShadow = true; g.add(x); }
     if (b.autos) autos(g, b.autos); this.s.add(g); }
 }

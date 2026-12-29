@@ -1,0 +1,127 @@
+{
+  "original_entries_preserved": 25,
+  "new_groups": 4,
+  "unique_source_volumes": 25,
+  "triangles": 2257,
+  "illustrative_facade_features_manifest": 92,
+  "group_verification": [
+    {
+      "group": 1,
+      "actual_geometry_triangles": 525,
+      "verified_manifest_triangles": 525,
+      "bag_ids": [
+        "0014100010953574",
+        "0014100010931825",
+        "0014100010925268",
+        "0014100010946037",
+        "0014100010918189",
+        "0014100010917732"
+      ],
+      "source": {
+        "geometrie": "3DBAG v20261215 LoD2.2 (CC BY 4.0)",
+        "ids": [
+          "0014100010953574",
+          "0014100010931825",
+          "0014100010925268",
+          "0014100010946037",
+          "0014100010918189",
+          "0014100010917732"
+        ],
+        "gevel": "illustratieve typologie; geen gemeten raamposities"
+      }
+    },
+    {
+      "group": 2,
+      "actual_geometry_triangles": 551,
+      "verified_manifest_triangles": 551,
+      "bag_ids": [
+        "0014100010925269",
+        "0014100010953085",
+        "0014100010946569",
+        "0014100010960234",
+        "0014100010953576",
+        "0014100010931828"
+      ],
+      "source": {
+        "geometrie": "3DBAG v20261215 LoD2.2 (CC BY 4.0)",
+        "ids": [
+          "0014100010925269",
+          "0014100010953085",
+          "0014100010946569",
+          "0014100010960234",
+          "0014100010953576",
+          "0014100010931828"
+        ],
+        "gevel": "illustratieve typologie; geen gemeten raamposities"
+      }
+    },
+    {
+      "group": 3,
+      "actual_geometry_triangles": 564,
+      "verified_manifest_triangles": 564,
+      "bag_ids": [
+        "0014100010953577",
+        "0014100010931829",
+        "0014100010953578",
+        "0014100010924717",
+        "0014100010932352",
+        "0014100010946038"
+      ],
+      "source": {
+        "geometrie": "3DBAG v20261215 LoD2.2 (CC BY 4.0)",
+        "ids": [
+          "0014100010953577",
+          "0014100010931829",
+          "0014100010953578",
+          "0014100010924717",
+          "0014100010932352",
+          "0014100010946038"
+        ],
+        "gevel": "illustratieve typologie; geen gemeten raamposities"
+      }
+    },
+    {
+      "group": 4,
+      "actual_geometry_triangles": 617,
+      "verified_manifest_triangles": 617,
+      "bag_ids": [
+        "0014100010911203",
+        "0014100010953086",
+        "0014100010925270",
+        "0014100010924718",
+        "0014100010939285",
+        "0014100010904154",
+        "0014100010932353"
+      ],
+      "source": {
+        "geometrie": "3DBAG v20261215 LoD2.2 (CC BY 4.0)",
+        "ids": [
+          "0014100010911203",
+          "0014100010953086",
+          "0014100010925270",
+          "0014100010924718",
+          "0014100010939285",
+          "0014100010904154",
+          "0014100010932353"
+        ],
+        "gevel": "illustratieve typologie; geen gemeten raamposities"
+      }
+    }
+  ],
+  "changed_assets": {
+    "data/gebouwen.bin": {
+      "before": "d78daed82e9fb9d6fd57bf4c054b8490f2ae04617f8c6607c889acdf7600c36c",
+      "after": "426f8340dab208a059dfa4b009637fd6ebae187f5a65a1b0547ca9c14a67f9ba"
+    },
+    "data/gebouwen/magnusstraat-dakatlas.webp": {
+      "before": null,
+      "after": "3250df1dfa808ac08e029e5b9e399e7e0b592e008421f96112a3217b3227dc2e"
+    },
+    "runtime/gebouwen.js": {
+      "before": "ea1900483d54c66a368b779e8fbe2870d04328efbe160650f3b0c1461fd50414",
+      "after": "85b914eb569e981891250b21a1530ad24857936c610035bcb204733f26d3d033"
+    }
+  },
+  "unchanged_asset_count": 28,
+  "note": "Independent staged data decode; original entries exactly equal. No net, road, water, tile, app or other runtime modification. Geometry count is rebuilt source volumes, not 25 visually recognized exact façades."
+}
