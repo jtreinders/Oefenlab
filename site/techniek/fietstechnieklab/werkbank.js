@@ -124,7 +124,6 @@ export function startLab({id,modules,scenes,oefenvragen={},hulp=null,onderdelen=
   $('level').addEventListener('change',e=>{
     level=e.target.value;persist();
     if(mode==='oefenen'){render();draw();report(true);}
-    else if(mode==='vrij')$('research-task').textContent=current().research[levels.indexOf(level)];
   });
   const tabs=[...document.querySelectorAll('[role=tab]')];
   for(const tab of tabs)tab.addEventListener('click',()=>navigate(index,tab.dataset.mode));
@@ -344,18 +343,20 @@ export function startLab({id,modules,scenes,oefenvragen={},hulp=null,onderdelen=
   function showTeacher(){
     const module=current();
     $('teacher-content').innerHTML='<p>'+module.limit+'</p><p>'+module.formula+'</p>'+
-      '<p>Oefenen: de vragen komen uit hetzelfde model als Vrij proberen. De leerling wijst onderdelen aan, voorspelt en test, stelt in en rekent in stappen. Het beeld blijft staan; alleen de gevraagde meetwaarde is afgedekt. Het niveau (Basis, Gevorderd, Verdieping) bepaalt welke rekenvragen meedoen.</p><ul>'+
+      '<p>Oefenen: de vragen komen uit hetzelfde model als Vrij proberen. De leerling wijst onderdelen aan, voorspelt en test, stelt in en rekent in stappen. Het beeld blijft staan; alleen de gevraagde meetwaarde is afgedekt. De moeilijkheid (Basis, Gevorderd, Verdieping) bepaalt welke rekenvragen meedoen.</p><ul>'+
       module.sources.map(([label,href])=>'<li><a href="'+href+'">'+label+'</a></li>').join('')+'</ul>';
   }
   function render(){
     const module=current();
+    // De moeilijkheid verandert alleen de vragen en staat daarom alleen bij Oefenen (LABSTIJL §4a).
+    $('level').parentElement.hidden=mode!=='oefenen';
     toonPraktijkfoto(fotovak,mode==='oefenen'?null:fotos[module.id]);
     if(mode==='vrij'){
       work.innerHTML='<section class="card"><div class="kop"><h2>'+module.title+'</h2><details class="info"><summary aria-label="Hulp bij de proef">?</summary><p>'+
         'Verander één instelling per keer en lees de meetkaart. Zet het beeld stil om een onderdeel uit te lichten.</p></details></div><p>'+
         module.intro+'</p><p class="no-score">Hier zijn geen opgaven en geen score.</p>'+controls()+'<div class="actions">'+(module.action?btn(module.action[0],'experiment',''):'')+btn('Beginwaarden','defaults')+
-        '</div></section><section class="card"><h3>Onderzoek</h3><p id="research-task">'+module.research[levels.indexOf(level)]+
-        '</p><p>Voorspel de uitkomst. Herhaal je meting en verklaar het verschil.</p></section>';
+        '</div></section><section class="card"><h3>Onderzoek</h3><ol id="research-task">'+module.research.map((taak,i)=>'<li>'+taak+(i?' <span class="nivlabel">'+['','gevorderd','verdieping'][i]+'</span>':'')+'</li>').join('')+
+        '</ol><p>Voorspel de uitkomst. Herhaal je meting en verklaar het verschil.</p></section>';
     }else if(mode==='uitleg'){
       const step=entry().demo, [title,,desc,extra={}]=module.demo[step];
       work.innerHTML='<section class="card walk"><h2>Stap voor stap</h2><p>Stap '+(step+1)+' van '+module.demo.length+'</p>'+

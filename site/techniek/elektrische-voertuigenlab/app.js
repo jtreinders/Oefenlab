@@ -179,10 +179,10 @@ function renderOefenKaart() {
   if (!ronde) {
     const best = progress[id]?.[niveau] ?? (niveau==='vmbo' && progress[id]?.goed != null ? { goed: progress[id].goed } : null);
     werk.innerHTML = `<section class="card"><h2>Leerpad · ${les().titel}</h2>
-      <div class="regel"><label for="oef-niveau">Niveau</label><select id="oef-niveau">${opties(NIVEAUS,niveau)}</select></div>
-      <p>Maak zes opgaven op het gekozen niveau. Je begint makkelijk en het wordt steeds moeilijker. Bij elke opgave zie je het beeld van die situatie. Bij een voorspelling is de meetwaarde afgedekt; na je antwoord laat het model zien wat er gebeurt.</p>
+      <div class="regel"><label for="oef-niveau">Moeilijkheid</label><select id="oef-niveau">${opties(NIVEAUS,niveau)}</select></div>
+      <p>Maak zes opgaven. Je begint makkelijk en het wordt steeds moeilijker. Bij elke opgave zie je het beeld van die situatie. Bij een voorspelling is de meetwaarde afgedekt; na je antwoord laat het model zien wat er gebeurt.</p>
       <ol class="path"><li class="${niveau==='vmbo'?'next':''}"><div class="lvtxt"><b>Basis (vmbo)</b> · onderdelen, energieroute, voorspellen en aflezen</div></li><li class="${niveau==='mbo'?'next':''}"><div class="lvtxt"><b>Gevorderd (mbo)</b> · meten en rekenen</div></li><li class="${niveau==='hbo'?'next':''}"><div class="lvtxt"><b>Verdieping (hbo)</b> · model en energiebalans</div></li></ol>
-      <p>${best?.goed>=5?'✓ Beheerst op dit niveau':best?`Beste ronde op dit niveau: ${best.goed} van 6 foutloos`:'Beheerst bij vijf van de zes foutloze opgaven.'}</p>
+      <p>${best?.goed>=5?'✓ Beheerst bij deze moeilijkheid':best?`Beste ronde bij deze moeilijkheid: ${best.goed} van 6 foutloos`:'Beheerst bij vijf van de zes foutloze opgaven.'}</p>
       <div class="actions">${knop('start-ronde','Start ronde','','')}</div></section>`;
     return;
   }
