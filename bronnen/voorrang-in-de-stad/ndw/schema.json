@@ -1,0 +1,40 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Oefenlab NDW verkeersdrukteschatting, v1",
+  "type": "object",
+  "required": ["schema", "bron", "geschat", "publicatieTijd", "berekendOp", "vervaltOp", "gebieden"],
+  "properties": {
+    "schema": {"const": 1},
+    "geschat": {"const": true},
+    "bron": {"type":"object","required":["naam","licentie","url","documentatie","voorwaarden"],"properties":{"naam":{"const":"NDW"},"licentie":{"const":"CC0-1.0"},"url":{"type":"string","format":"uri"},"documentatie":{"type":"string","format":"uri"},"voorwaarden":{"type":"string","format":"uri"}}},
+    "publicatieTijd": {"$ref":"#/$defs/tijd"},
+    "berekendOp": {"type":"string","format":"date-time"},
+    "vervaltOp": {"$ref":"#/$defs/tijd"},
+    "meetkwaliteit": {"type":"object","additionalProperties":{"type":"integer","minimum":0}},
+    "gebieden": {"type":"object","additionalProperties":{"type":"object","required":["wegen","koppeling"],"properties":{"wegen":{"type":"object","required":["snelweg","hoofdweg","wijkweg"],"properties":{"snelweg":{"$ref":"#/$defs/wegtype"},"hoofdweg":{"$ref":"#/$defs/wegtype"},"wijkweg":{"$ref":"#/$defs/wegtype"}},"additionalProperties":false},"koppeling":{"type":"object","additionalProperties":{"type":"integer","minimum":0}}}}}
+  },
+  "$defs": {
+    "tijd": {"type":["string","null"],"format":"date-time"},
+    "wegtype": {
+      "type":"object",
+      "required":["drukte","status","vertrouwen","meetlocaties","geconfigureerdeLocaties","dekkingCellen","metingenVan","metingenTot"],
+      "properties":{
+        "drukte":{"enum":["rustig","normaal","druk",null]},
+        "status":{"enum":["geschat","onvoldoende-data"]},
+        "vertrouwen":{"enum":["redelijk","beperkt","onvoldoende"]},
+        "meetlocaties":{"type":"integer","minimum":0},
+        "geconfigureerdeLocaties":{"type":"integer","minimum":0},
+        "dekkingCellen":{"type":"integer","minimum":0},
+        "medianeVoertuigenPerUurPerRijstrook":{"type":["integer","null"],"minimum":0},
+        "medianeSnelheidKmh":{"type":["integer","null"],"minimum":0},
+        "metingenVan":{"$ref":"#/$defs/tijd"},
+        "metingenTot":{"$ref":"#/$defs/tijd"},
+        "verdeling":{"type":"object","additionalProperties":{"type":"integer","minimum":0}}
+      },
+      "allOf":[
+        {"if":{"properties":{"status":{"const":"onvoldoende-data"}}},"then":{"properties":{"drukte":{"const":null},"vertrouwen":{"const":"onvoldoende"}}}},
+        {"if":{"properties":{"status":{"const":"geschat"}}},"then":{"properties":{"drukte":{"enum":["rustig","normaal","druk"]},"meetlocaties":{"minimum":3},"dekkingCellen":{"minimum":3}}}}
+      ]
+    }
+  }
+}
