@@ -17375,5 +17375,27 @@
     ],
     "status": "concept",
     "publicatiebewijs": null
+  },
+  {
+    "id": "verkeersspel-utrecht-veilige-autoroutes",
+    "titel": "Verkeersspel: Utrecht-routekeuze voorzichtig aangepast",
+    "omschrijving": "Het spel kiest voor de auto in Utrecht tijdelijk een route om enkele nog te controleren wegdelen heen. Op een wegdeel met een onzekere snelheidslimiet krijg je geen snelheidsoordeel. Fietsroutes blijven hetzelfde.",
+    "bewijsbestanden": [
+      "voorrang-in-de-stad/index.html",
+      "voorrang-in-de-stad/app.js",
+      "voorrang-in-de-stad/verkeer.js",
+      "voorrang-in-de-stad/rijles.js"
+    ],
+    "publicatiedatum": null,
+    "vak": null,
+    "lab": null,
+    "onderdeel": "Verkeersles",
+    "url": "voorrang-in-de-stad/index.html",
+    "type": "verbeterd",
+    "prs": [
+      2857
+    ],
+    "status": "concept",
+    "publicatiebewijs": null
   }
 ]
