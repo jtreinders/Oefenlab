@@ -31,7 +31,7 @@ node bronnen/toetslab/nakijken/tolerantie.cjs bronnen/toetslab/src/banken/*.vrag
 | maatschappijleer (2 vaste banken) | nagekeken 28-12-2026 | #2692 |
 | Engels (1 vaste bank) | nagekeken 28-12-2026, geen fouten | #2692 |
 | natuurkunde, 3 banken van na #2272 (Drijven en vloeistofdruk, Energie en vermogen, Warmte) | nagekeken 28-12-2026, geen fouten | #2692 |
-| de 30 techniekbanken uit #2671 | nog niet | |
+| de 30 techniekbanken uit #2671 | nagekeken 29-12-2026 | zie *Wat bij de 30 nieuwe techniekbanken is hersteld* |
 
 De banken met een generator (Krachten, Vergelijkingen, Vlakke figuren, Stoffenlab, Scheidingslab) hebben
 eigen modeltests in `bronnen/toetslab/tests/`. Die zijn niet vraag voor vraag gelezen.
@@ -98,7 +98,16 @@ Alle rekenvragen kloppen.
 - **Op papier te begrijpen:** Hydrauliek hy14, Warmtepomp wp11 en wp15 en PLC pl18 begonnen met "dezelfde krik",
   "hetzelfde toestel" of "dezelfde regel", terwijl de vorige vraag er niet altijd bij staat.
 - **Vraagtekst:** Lassen ls16 vroeg "hoeveel meer", maar het antwoord is "hoeveel keer zo veel".
-- **Niet gelezen:** de 30 nieuwe techniekbanken uit #2671.
+
+## Wat bij de 30 nieuwe techniekbanken is hersteld
+Alle 906 vragen zijn gelezen en de rekenvragen nagerekend. Een steekproef van feiten en getallen is naast een bron gelegd;
+de rest is alleen op vakkennis beoordeeld.
+- **Dubbele antwoorden:** in aa30, la04, pn20, pn29, po24, rt05, rt30 en th06 stond twee keer bijna hetzelfde foute antwoord.
+- **Twee goede antwoorden:** bs15 had "NIET A EN B", wat je ook als het goede antwoord kunt lezen; er staan nu haakjes.
+- **Vakinhoud:** la18 (304L is roestvast staal met weinig koolstof, geen laag-koolstofstaal), pt26 (kristallen groeien in
+  een oververzadigde stroop), ih15 (legionella groeit volgens het RIVM tussen 20 en 50 °C) en pn30 (rendement van
+  perslucht volgens RVO ongeveer 5%).
+- **Vraagtekst:** de14, fa12 en rt21.
 
 ## Wat bij Nederlands is hersteld
 - **Vakinhoud:** Spelling ns09 noemde lachen een zwak werkwoord, maar het is gemengd (lachte, gelachen); de vraag gaat
