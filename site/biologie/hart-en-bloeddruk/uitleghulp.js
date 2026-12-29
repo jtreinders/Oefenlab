@@ -353,7 +353,6 @@ export const HULP = {
   'h-okapi': { geen: 'Kijkopdracht bij een foto. De redenering staat in de stappen ervoor.' },
 
   vervolg: [
-    { naar: '../haarvaten/index.html', tekst: 'Haarvaten, lymfe en stolling', waarom: 'Daar zie je wat er met het bloed gebeurt als het in de haarvaten is aangekomen.' },
-    { naar: '../ademhaling/ademhaling-vwo.html', tekst: 'Gaswisseling en hemoglobine', waarom: 'Daar ga je verder met het zuurstof dat het bloed in de longen opneemt.' }
+    { naar: '../haarvaten/index.html', tekst: 'Haarvaten, lymfe en stolling', waarom: 'Daar zie je wat er met het bloed gebeurt als het in de haarvaten is aangekomen.' }
   ]
 };

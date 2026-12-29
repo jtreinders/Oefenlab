@@ -3,7 +3,7 @@
 import { anim, Z, P, geen } from '../../../gedeeld/taalbeeld.js';
 
 export default {
-  wat: {
+  wat: { voorkennis: [{ naar: 'pv-tegenwoordige-tijd.html?tab=uitleg', tekst: 'Persoonsvorm: tegenwoordige tijd', waarom: 'Daar leer je eerst de gewone regel.' }],
     snap: P('Bij een gewoon werkwoord krijgt <i>hij</i> een t: hij loop<b>t</b>. Bij deze werkwoorden niet: hij <b>wil</b>, hij <b>kan</b>, hij <b>mag</b>, hij <b>zal</b>. De ik-vorm en de hij-vorm zijn gelijk.', 'Dus niet <i>hij wilt</i>. Zeg <i>ik wil, hij wil</i> een paar keer achter elkaar. Dan blijft het hangen.')
       + anim('nl-ow-wil', 'Hij loopt heeft een t, hij wil niet.', [
         ['Gewoon werkwoord: hij loopt, met een t.', { ...Z(45, 'hij loop*3 +t*2'), p: ['pop', 140, 182] }],
@@ -20,5 +20,5 @@ export default {
       ])
   },
   ...geen({ 'vb-ben': 'De vorm komt rechtstreeks uit de tabel.', 'vb-heeft': 'De vorm komt rechtstreeks uit de tabel.', 'vb-kunt': 'Wat er gebeurt als jij achteraan staat, zie je bij kun.', 'vb-wilden': 'De vorm komt rechtstreeks uit de tabel.', 'vb-mag': 'De vorm komt rechtstreeks uit de tabel.', 'vb-kocht': 'De vorm komt rechtstreeks uit de tabel.', 'zo-doe-je-het': 'De stappen wijzen de weg in de tabel.', boom: 'De beslisboom is zelf al hulp in kleine stappen.' }),
-  vervolg: [{ naar: 'pv-tegenwoordige-tijd.html?tab=uitleg', tekst: 'Persoonsvorm: tegenwoordige tijd', waarom: 'Daar staan de regels voor de gewone werkwoorden.' }]
+  vervolg: [{ naar: 'sterk-zwak.html?tab=uitleg', tekst: 'Sterk of zwak?', waarom: 'Daar leer je hoe een werkwoord in de verleden tijd verandert.' }]
 }

@@ -10,7 +10,8 @@ export default {
         ['Stoel 1: ich. Stoel 2: koche.', { a: ['stoel', 75, 175, { z: 1.3, l: '1' }], b: ['stoel', 180, 175, { z: 1.3, l: '2' }], c: ['stoel', 285, 175, { z: 1.3, l: '3' }], ...Z(80, 'ich*3', { x: 80 }), ...Z(80, 'koche*2', { x: 185 }), ...Z(80, 'morgen*4', { x: 290 }) }],
         ['Morgen wil op stoel 1. Ich maakt plaats.', { a: ['stoel', 75, 175, { z: 1.3, l: '1' }], b: ['stoel', 180, 175, { z: 1.3, l: '2' }], c: ['stoel', 285, 175, { z: 1.3, l: '3' }], ...Z(80, 'morgen*4', { x: 80 }), ...Z(80, 'koche*2', { x: 185 }), ...Z(80, 'ich*3', { x: 290 }) }],
         ['Koche is blijven zitten: Morgen koche ich.', { a: ['stoel', 75, 175, { z: 1.3, l: '1' }], b: ['stoel', 180, 175, { z: 1.3, l: '2' }], c: ['stoel', 285, 175, { z: 1.3, l: '3' }], ...Z(80, 'morgen*4', { x: 80 }), ...Z(80, 'koche*2', { x: 185 }), ...Z(80, 'ich*3', { x: 290 }), k: ['kring', 185, 80, { b: 84, h: 48 }] }]
-      ])
+      ]),
+    voorkennis: [{ naar: 'praesens.html?tab=uitleg', tekst: 'Präsens: regelmatige werkwoorden', waarom: 'Daar leer je het werkwoord vervoegen.' }]
   },
   'vb-spielen': {
     snap: P(`Een stoel is niet hetzelfde als een woord. Op één stoel past een heel groepje woorden dat bij elkaar hoort.`, `Test: kun je het groepje in één keer verplaatsen? ${e('In der großen Pause')} (in de grote pauze) gaat altijd samen. Het is dus één zinsdeel. Daarna komt het werkwoord: ${e('In der großen Pause essen wir.')}`)

@@ -3,7 +3,7 @@
 import { anim, Z, P, geen, tijdlijn } from '../../../gedeeld/taalbeeld.js';
 
 export default {
-  wat: {
+  wat: { voorkennis: [{ naar: 'voltooid-deelwoord.html?tab=uitleg', tekst: 'Voltooid deelwoord', waarom: 'Daar leer je hoe je een voltooid deelwoord maakt.' }],
     snap: P('Zie de afkorting als een postcode. Elke letter geeft antwoord op één vraag. Letter 1: is het <b>klaar</b>? (v = voltooid, o = nog niet.) Letter 2: is het nu of <b>vroeger</b>? (t of v.) Soms een extra t: komt het nog? De laatste t betekent gewoon <i>tijd</i>.', 'Je hoeft de acht namen dus niet te leren. Je bouwt ze zelf.')
       + anim('nl-wt-code', 'De afkorting wordt letter voor letter opgebouwd.', [
         ['Ik had gegeten. Letter 1: klaar? Ja: v.', { ...Z(40, 'ik had*0 gegeten*2'), ...Z(105, 'a:v*2^voltooid b:…*g c:…*g', { m: 20 }), p: ['pop', 50, 184, { arm: 1 }], q: ['kop', 90, 184] }],
@@ -20,5 +20,5 @@ export default {
       ])
   },
   ...geen({ 'vb-hebben': 'Zelfde punt als bij de uitleg bovenaan, waar de hulp staat.', 'vb-zal': 'Een vorm van zullen geeft de extra t; dat staat er al.', 'vb-zou': 'Zelfde punt als bij de uitleg bovenaan, waar de hulp staat.', 'vb-is': 'Geen voltooid deelwoord, dus een o; dat staat er al.', 'zo-doe-je-het': 'De vier stappen staan in beeld bij de uitleg bovenaan.', boom: 'De beslisboom is zelf al hulp in kleine stappen.' }),
-  vervolg: [{ naar: 'voltooid-deelwoord.html?tab=uitleg', tekst: 'Voltooid deelwoord', waarom: 'Dat moet je kunnen vinden voor de eerste letter.' }]
+  vervolg: [{ naar: 'soorten-werkwoorden.html?tab=uitleg', tekst: 'Soorten werkwoorden', waarom: 'Daar zie je wat hebben, zijn en worden in een zin doen.' }]
 }

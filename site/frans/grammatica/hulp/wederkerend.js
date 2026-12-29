@@ -10,7 +10,8 @@ export default {
         ['Je lave le chien. Ik was de hond.', { ...Z(45, 'je lave*3 le_chien'), p: ['pop', 110, 182, { wijst: 1 }], h: ['hond', 230, 182, { z: 1.2 }], q: ['pijl', 135, 150, { dx: 60, dy: 0 }] }],
         ['De hond gaat weg. Ik was mezelf.', { ...Z(45, 'je …*g lave*3'), p: ['pop', 180, 182, { z: 1.2 }], h: ['hond', 335, 182, { z: .7 }] }],
         ['De actie komt terug bij mij: je me lave.', { ...Z(45, 'je …:me*2 lave*3'), p: ['pop', 180, 182, { z: 1.2 }], r: ['regen', 180, 125], q: ['pijl', 240, 150, { dx: -38, dy: 0 }] }]
-      ])
+      ]),
+    voorkennis: [{ naar: 'werkwoorden-er.html?tab=uitleg', tekst: 'Werkwoorden op -er', waarom: 'Laver en appeler eindigen op -er. Daar leer je de uitgangen.' }]
   },
   'vb-nous': {
     snap: P(`Twee keer ${e('nous')} lijkt een tikfout, maar het klopt. De eerste ${e('nous')} is <b>wij</b>: het onderwerp. De tweede is <b>ons</b>: het spiegelwoordje.`, `${e('Nous nous reposons')}: wij rusten uit. Bij ${e('vous')} gaat het net zo: ${e('vous vous préparez')}.`)

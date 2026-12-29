@@ -77,8 +77,7 @@ export const HULP = {
 <ul><li>In de spieren die je oog bewegen, stuurt één cel maar een paar spiervezels aan. Daarmee kun je heel precies sturen.</li>
 <li>In je bovenbeen stuurt één cel honderden tot duizenden vezels aan. Dat geeft kracht, maar weinig precisie.</li></ul>
 <p>Voor meer kracht doen er meer eenheden mee, en geven ze meer impulsen per seconde.</p>
-<p>Bij de ziekte ALS sterven juist deze cellen af. De spieren zijn gezond, maar krijgen geen opdracht meer.</p>`,
-    voorkennis: [{ naar: '../spieren/index.html', tekst: 'Spieren', waarom: 'Daar zie je wat er in de spiervezel gebeurt als de impuls aankomt.' }]
+<p>Bij de ziekte ALS sterven juist deze cellen af. De spieren zijn gezond, maar krijgen geen opdracht meer.</p>`
   },
   'b-barriere': {
     snap: `<p>Een barrière is een afsluiting. Deze zit tussen het bloed en de vloeistof om de hersencellen.</p>
@@ -135,8 +134,7 @@ export const HULP = {
 <p>Het oog is dus de camera. De visuele schors is het scherm.</p>`,
     meer: `<p>De visuele schors bouwt een beeld op uit onderdelen. Sommige cellen reageren alleen op een lijn in één bepaalde richting. Andere alleen op beweging, of op kleur.</p>
 <p>Gebieden eromheen zetten die onderdelen in elkaar. Eén route loopt naar de slaapkwab en gaat over <b>wat</b> je ziet. Een andere loopt naar boven en gaat over <b>waar</b> het is en hoe het beweegt.</p>
-<p>Schade in zo'n gebied geeft vreemde uitval. Iemand kan dan bijvoorbeeld alles zien, maar geen beweging meer: een rijdende auto is een reeks stilstaande beelden.</p>`,
-    voorkennis: [{ naar: '../zintuigen/index.html', tekst: 'Zintuigen', waarom: 'Daar zie je hoe het netvlies licht omzet in impulsen.' }]
+<p>Schade in zo'n gebied geeft vreemde uitval. Iemand kan dan bijvoorbeeld alles zien, maar geen beweging meer: een rijdende auto is een reeks stilstaande beelden.</p>`
   },
   'h-primair': {
     snap: `<p>Waarnemen gaat in twee stappen. Elke stap heeft een eigen gebied.</p>
@@ -170,8 +168,7 @@ export const HULP = {
 <p><b>Hypo</b> betekent onder: de hypothalamus ligt onder de thalamus. De twee hebben verder een heel andere taak.</p>`,
     meer: `<p>De biologische klok is een groepje zenuwcellen vlak boven de plek waar de oogzenuwen kruisen. Elke cel heeft een eigen ritme van ongeveer 24 uur, door genen die elkaar om de beurt aan- en uitzetten.</p>
 <p>Zonder daglicht loopt de klok door, maar net niet precies gelijk met de dag. Licht zet hem elke ochtend gelijk. Speciale cellen in het netvlies geven de lichtsterkte door.</p>
-<p>De klok laat de pijnappelklier 's avonds <b>melatonine</b> afgeven. Bij een jetlag loopt je klok nog op de tijd van thuis.</p>`,
-    voorkennis: [{ naar: '../hormonen/index.html', tekst: 'Hormonen en regelkringen', waarom: 'Daar zie je hoe de hypothalamus de hypofyse aanstuurt.' }]
+<p>De klok laat de pijnappelklier 's avonds <b>melatonine</b> afgeven. Bij een jetlag loopt je klok nog op de tijd van thuis.</p>`
   },
   'h-klein': {
     snap: `<p>De kleine hersenen geven zelf geen bevel om te bewegen. Ze <b>controleren</b>.</p>
@@ -383,8 +380,7 @@ export const HULP = {
 <tr><td>weg</td><td>axon naar één orgaan</td><td>via het bloed naar alle organen</td></tr>
 <tr><td>begint na</td><td>een fractie van een seconde</td><td>enkele seconden</td></tr>
 <tr><td>houdt aan</td><td>kort</td><td>minuten</td></tr></tbody></table></div>
-<p>Het bijniermerg is eigenlijk een omgebouwde zenuwknoop. De cellen geven hun stof niet af in een synaps, maar aan het bloed. Daardoor blijf je na een schrik nog een tijd trillerig, ook als het gevaar al weg is.</p>`,
-    voorkennis: [{ naar: '../hormonen/index.html', tekst: 'Hormonen en regelkringen', waarom: 'Daar zie je hoe een hormoon via het bloed bij zijn doelwitcellen komt.' }]
+<p>Het bijniermerg is eigenlijk een omgebouwde zenuwknoop. De cellen geven hun stof niet af in een synaps, maar aan het bloed. Daardoor blijf je na een schrik nog een tijd trillerig, ook als het gevaar al weg is.</p>`
   },
   'a-dubbel': {
     snap: `<p><b>Innervatie</b> betekent: voorzien van zenuwen. Dubbel: van twee soorten.</p>
@@ -407,8 +403,7 @@ export const HULP = {
     meer: `<p>De grootte van je pupil wordt door twee dingen bepaald.</p>
 <ul><li><b>Licht.</b> Bij veel licht start een reflex via de hersenstam. De kringspier trekt samen. Dat beschermt het netvlies en maakt het beeld scherper.</li>
 <li><b>Je toestand.</b> Bij schrik, spanning of grote aandacht worden je pupillen groter, ook bij gelijk licht.</li></ul>
-<p>Schijn je in één oog, dan worden beide pupillen kleiner. De reflex schakelt in de hersenstam naar beide kanten door.</p>`,
-    voorkennis: [{ naar: '../zintuigen/index.html', tekst: 'Zintuigen', waarom: 'Daar zie je de bouw van het oog en wat het netvlies met licht doet.' }]
+<p>Schijn je in één oog, dan worden beide pupillen kleiner. De reflex schakelt in de hersenstam naar beide kanten door.</p>`
   },
   'a-meten': {
     snap: `<p>Om iets constant te houden, moet je het eerst meten. Daarvoor zitten er zintuigcellen in de wand van je grootste slagaders.</p>

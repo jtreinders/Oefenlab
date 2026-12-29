@@ -69,7 +69,7 @@ maak('vl-afgrond', {naam: 'Een wandelaar, een waarschuwingsbord en een afgrond.'
       + (s.b ? L(130, 150, 130, 108, {d: 4, v: s.b}) + P('M130 74L154 112H106Z', {k: GEEL, v: s.b}) + T(130, 106, '!', {m: 20, halo: false, v: s.b}) : '') + mens({x: s.x, y: 150, k: ORANJE, been: s.e > .5 ? [-10, 50] : [-w, w], arm: s.e > .5 ? [-100, 120] : [-w, w], buk: (s.e || 0) * 10}) + (s.e ? kaartje(270, 40, 'einde hoofdstuk 3', {v: s.e}) : ''); }});
 
 export const HULP = {
-  'vl-fictie': {snap: tekst('vl-opzoeken', 'Fictie betekent niet dat iets onmogelijk is. Het betekent dat iemand het heeft <strong>verzonnen</strong>. Er hoeft geen draak in te zitten.', 'Vraag je af: kan ik deze persoon opzoeken en bestaat hij buiten het boek? Zo nee, dan is het fictie.')},
+  'vl-fictie': { voorkennis: [{ naar: '../lezen/index.html', tekst: 'Teksten lezen', waarom: 'Daar leer je hoe je een tekst stap voor stap leest.' }],snap: tekst('vl-opzoeken', 'Fictie betekent niet dat iets onmogelijk is. Het betekent dat iemand het heeft <strong>verzonnen</strong>. Er hoeft geen draak in te zitten.', 'Vraag je af: kan ik deze persoon opzoeken en bestaat hij buiten het boek? Zo nee, dan is het fictie.')},
   'vl-personages': {snap: tekst('vl-camera', 'De hoofdpersoon is niet altijd de liefste of de sterkste. Denk aan een film: bij wie blijft de <strong>camera</strong> als mensen uit elkaar gaan?', 'Die persoon volg je. Van hem of haar weet je ook wat die denkt en voelt.')},
   'vl-genres': {geen: 'Overzicht om op te zoeken; de kenmerken staan in de tabel.'},
   'vl-ik': {snap: tekst('vl-aanhaling', 'Het woord <i>ik</i> bewijst nog niets. Een personage kan het ook zeggen. Zet je vinger op alles <strong>tussen aanhalingstekens</strong> en lees de rest.', 'Staat er dan nog steeds <i>ik</i>, <i>mij</i> of <i>mijn</i>? Dan is het een ik-verteller.')},
@@ -80,5 +80,5 @@ export const HULP = {
   'vl-lijnen': {snap: tekst('vl-sporen', 'Een verhaallijn is als een gekleurde draad. Bij elke draad hoort een <strong>eigen personage</strong> met een eigen probleem.', 'Springt het verhaal naar iemand anders op een andere plek, dan pakt de schrijver een andere draad op. Vaak komen de draden aan het eind samen.')},
   'vl-spanning': {snap: tekst('vl-afgrond', 'Een vooruitwijzing en een cliffhanger lijken op elkaar: bij allebei wil je doorlezen. Kijk <strong>waar</strong> ze staan.', 'Een vooruitwijzing komt vooraf, als een bord langs de weg. Een cliffhanger is het moment zelf: de schrijver stopt precies als het misgaat.')},
   'vl-dystopie': {geen: 'Eén begrip met een duidelijk voorbeeld ernaast.'},
-  vervolg: [{naar: '../stijlfiguren-in-gedichten/index.html', tekst: 'Stijlfiguren in gedichten', waarom: 'Schrijvers maken sfeer met beelden. Daar leer je die beelden herkennen.'}, {naar: '../lezen/index.html', tekst: 'Teksten lezen', waarom: 'Daar lees je non-fictie, stap voor stap.'}]
+  vervolg: [{ naar: '../stijlfiguren-in-gedichten/index.html', tekst: 'Stijlfiguren in gedichten', waarom: 'Schrijvers maken sfeer met beelden. Daar leer je die beelden herkennen.' }]
 };

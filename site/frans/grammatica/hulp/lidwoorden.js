@@ -21,5 +21,8 @@ export default {
         ['Is arbre nu le of la? Met un zie je het wel: mannelijk.', { ...Z(45, 'l:un*3 arbre'), b: ['boom', 180, 182, { z: 1.7 }], v: ['vink', 260, 140] }]
       ])
   },
-  vervolg: [{ naar: 'delend-lidwoord.html?tab=uitleg', tekst: 'Delend lidwoord', waarom: 'Daar leer je du en de la.' }]
+  vervolg: [
+    { naar: 'delend-lidwoord.html?tab=uitleg', tekst: 'Delend lidwoord', waarom: 'Daar leer je du en de la.' },
+    { naar: 'meervoud.html?tab=uitleg', tekst: 'Meervoud', waarom: 'Daar leer je wat er met het woord zelf gebeurt na les en des.' }
+  ]
 }

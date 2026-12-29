@@ -11,7 +11,8 @@ export default {
         ['Dat komt steeds terug: he swims. Present simple.', { k: ['kader', 95, 105, { b: 150, h: 130, t: 'dinsdag' }], v1: ['vink', 55, 105], v2: ['vink', 95, 105], v3: ['vink', 135, 105], v4: ['vink', 55, 150], v5: ['vink', 95, 150], ...Z(188, 'he swim +s*2', { x: 95 }) }],
         ['Een foto van nu. Hij ligt in het water.', { k: ['kader', 95, 105, { b: 150, h: 130, t: 'dinsdag' }], v1: ['vink', 55, 105], v2: ['vink', 95, 105], v3: ['vink', 135, 105], v4: ['vink', 55, 150], v5: ['vink', 95, 150], ...Z(188, 'he swim +s*2', { x: 95 }), f: ['kader', 265, 105, { b: 150, h: 130, t: 'nu', k: '#fff' }], p: ['pop', 265, 150, { k: 2, arm: 1 }], w: ['kader', 265, 146, { b: 130, h: 34, k: 3 }] }],
         ['Nu bezig: he is swimming. Present continuous.', { k: ['kader', 95, 105, { b: 150, h: 130, t: 'dinsdag' }], v1: ['vink', 55, 105], v2: ['vink', 95, 105], v3: ['vink', 135, 105], v4: ['vink', 55, 150], v5: ['vink', 95, 150], ...Z(188, 'he swim +s*2', { x: 95 }), f: ['kader', 265, 105, { b: 150, h: 130, t: 'nu', k: '#fff' }], p: ['pop', 265, 150, { k: 2, arm: 1 }], w: ['kader', 265, 146, { b: 130, h: 34, k: 3 }], ...Z(188, 'n1:he n2:is*1 n3:swimm +n4:ing*1', { x: 265 }) }]
-      ], { hoog: 212 })
+      ], { hoog: 212 }),
+    voorkennis: [{ naar: 'present-simple-s.html?tab=uitleg', tekst: 'Present simple: he, she, it + s', waarom: 'Daar oefen je de eerste vorm.' }, { naar: 'present-continuous.html?tab=uitleg', tekst: 'Present continuous: am/is/are + -ing', waarom: 'Daar oefen je de tweede vorm.' }]
   },
   ...geen({ 'vb-every': 'Het signaalwoord wijst duidelijk de weg.', 'vb-now': 'Het signaalwoord wijst duidelijk de weg.', 'vb-never': 'Never wordt al genoemd als gewoonte: iets wat nul keer gebeurt, blijft een gewoonte.' }),
   'zo-doe-je-het': {

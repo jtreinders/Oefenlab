@@ -10,7 +10,8 @@ export default {
         ['La clé: één sleutel.', { ...Z(45, 'la*3 clé'), a: ['sleutel', 230, 175, { z: 1.3 }], o: ['oor', 100, 175, { z: 1.5 }] }],
         ['Meer sleutels. Er komt een s, maar die is stil.', { ...Z(45, 'la:…*g clé +s*5'), a: ['sleutel', 210, 175, { z: 1.3 }], b: ['sleutel', 270, 175, { z: 1.3 }], o: ['oor', 100, 175, { z: 1.5 }] }],
         ['Je hoort het aan les: les clés.', { ...Z(45, 'la:les*2 clé +s*5'), a: ['sleutel', 210, 175, { z: 1.3 }], b: ['sleutel', 270, 175, { z: 1.3 }], o: ['oor', 100, 175, { z: 1.5 }], g: ['geluid', 140, 175] }]
-      ])
+      ]),
+    voorkennis: [{ naar: 'lidwoorden.html?tab=uitleg', tekst: 'Lidwoorden: le, la, les, un, une, des', waarom: 'Daar leer je le, la en les.' }]
   },
   'vb-animaux': {
     snap: P(`Hier komt er niets achter. Een stuk wordt <b>vervangen</b>. Van ${e('canal')} haal je ${e('-al')} eraf. Op die plek komt ${e('-aux')}: ${e('canaux')}.`, `Je zegt <i>kanoo</i>. Dit meervoud hoor je dus wel. Schrijf geen ${e('canals')} of ${e('canalx')}.`)

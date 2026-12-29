@@ -3,7 +3,7 @@
 import { anim, Z, P, geen } from '../../../gedeeld/taalbeeld.js';
 
 export default {
-  'vb-morgens': {
+  'vb-morgens': { voorkennis: [{ naar: 'volledige-zinnen.html?tab=uitleg', tekst: 'Volledige zinnen', waarom: 'Daar leer je waar een zin begint en eindigt.' }],
     snap: P('<i>’s</i> is een restje van het oude woord <i>des</i>. Het is te klein om een hoofdletter te dragen. Daarom geeft het de hoofdletter door aan zijn buurman.', '<i>’s Winters is het koud.</i> Staat het midden in de zin? Dan is er geen hoofdletter nodig: <i>Het is ’s winters koud.</i>')
       + anim('nl-hl-s', 'De hoofdletter springt van ’s naar het volgende woord.', [
         ['De zin begint met ’s. Wie krijgt de hoofdletter?', { ...Z(45, '’s*2 w:w*3 +inters is_het_koud'), k: ['kroon', 90, 110], s: ['sneeuw', 180, 185, { z: 1.2 }] }],
@@ -28,5 +28,5 @@ export default {
       ])
   },
   ...geen({ wat: 'De regels staan kort in de tabel; de lastige gevallen hebben hulp bij de voorbeelden.', 'vb-bjorn': 'Namen en het begin van de zin; dat staat er al.', 'vb-juli': 'Een vaste regel: maanden krijgen een kleine letter.', 'zo-doe-je-het': 'De stappen zijn korte regels; de lastige gevallen hebben hulp bij de voorbeelden.' }),
-  vervolg: [{ naar: 'leestekens.html?tab=uitleg', tekst: 'Komma, dubbele punt en aanhalingstekens', waarom: 'De andere leestekens die een tekst leesbaar maken.' }]
+  vervolg: [{ naar: 'leestekens.html?tab=uitleg', tekst: 'Komma, dubbele punt en aanhalingstekens', waarom: 'Daar ga je verder met de komma, de dubbele punt en aanhalingstekens.' }]
 }

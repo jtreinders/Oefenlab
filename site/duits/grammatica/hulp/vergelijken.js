@@ -10,7 +10,8 @@ export default {
         ['De auto is snel: schnell.', { ...Z(40, 'am:…*g schnell +uit:…*g'), a: ['auto', 80, 182] }],
         ['De trein is sneller: schneller.', { ...Z(40, 'am:…*g schnell +uit:er*2'), a: ['auto', 80, 182], t: ['trein', 180, 160] }],
         ['Het vliegtuig is het snelst: am schnellsten.', { ...Z(40, 'am:am*4 schnell +uit:sten*4'), a: ['auto', 80, 182], t: ['trein', 180, 160], v: ['vliegtuig', 285, 120] }]
-      ])
+      ]),
+    voorkennis: [{ naar: 'sein-haben.html?tab=uitleg', tekst: 'sein en haben', waarom: 'Je hebt bin, bist en ist nodig. Die oefen je daar.' }, { naar: 'hoofdletters-umlaut.html?tab=uitleg', tekst: 'Hoofdletters, umlaut en ß', waarom: 'Daar leer je wat een umlaut is.' }]
   },
   'vb-aelter': {
     snap: P(`Bij korte woorden met a, o of u komen er vaak puntjes: ${e('alt, älter')} en ${e('kurz, kürzer')}. Je hoort het verschil. Lange woorden doen dat niet: ${e('langsam, langsamer')}.`, `Niet elk kort woord doet mee. ${e('Voll')} en ${e('schlank')} houden hun klinker. Leer de belangrijkste daarom als paar.`)
@@ -37,5 +38,7 @@ export default {
       ])
   },
   ...geen({ 'zo-doe-je-het': 'De keuze tussen als en wie staat bij het tweede voorbeeld.' }),
-  vervolg: [{ naar: 'bijvoeglijk-na-der.html?tab=uitleg', tekst: 'Bijvoeglijk naamwoord na der', waarom: 'Ook größer en größte krijgen een uitgang voor een zelfstandig naamwoord.' }]
+  vervolg: [
+    { naar: 'persoonlijke-voornaamwoorden.html?tab=uitleg', tekst: 'Persoonlijke voornaamwoorden: ich, mich, mir …', waarom: 'Na als staat vaak ich, du of er. Die oefen je daar.' }
+  ]
 };

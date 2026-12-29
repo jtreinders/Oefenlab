@@ -10,7 +10,8 @@ export default {
         ['Tu manges la pomme. Een gewone zin.', { ...Z(45, 'tu*5 mange*3 +s*2 la_pomme'), a: ['pop', 90, 182], b: ['pop', 240, 182, { k: 4 }], c: ['appel', 270, 160, { z: .8 }] }],
         ['Een opdracht: tu gaat weg.', { ...Z(45, 'mange*3 +s*2 la_pomme'), a: ['pop', 90, 182, { wijst: 1 }], b: ['pop', 240, 182, { k: 4 }], c: ['appel', 270, 160, { z: .8 }] }],
         ['De s ook: mange la pomme!', { ...Z(45, 'mange*3 la_pomme +!'), a: ['pop', 90, 182, { wijst: 1 }], b: ['pop', 240, 182, { k: 4, arm: 1 }], c: ['appel', 260, 160, { z: .6 }] }]
-      ])
+      ]),
+    voorkennis: [{ naar: 'werkwoorden-er.html?tab=uitleg', tekst: 'Werkwoorden op -er', waarom: 'Je begint met de vorm bij tu, nous of vous. Die leer je daar.' }]
   },
   'vb-asseyez-vous': {
     snap: P(`Een zin mag niet beginnen met een klein woordje als ${e('te')}. Dus springt het erachter, met een streepje. Daar achteraan krijgt het klemtoon en wordt het langer: ${e('te')} wordt ${e('toi')}.`, `${e('Tu te laves')} wordt ${e('lave-toi!')} Bij ${e('nous')} en ${e('vous')} verandert het woordje niet.`)

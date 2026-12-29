@@ -10,7 +10,8 @@ export default {
         ['Ouvrir eindigt op -ir.', { ...Z(45, 'ouvr*3 +ir*5'), p: ['pop', 180, 184, { z: 1.7 }], m: ['masker', 180, 140, { z: .8 }] }],
         ['Je verwacht dus ouvris, zoals bij finir. Dat is fout.', { ...Z(45, 'tu*0 ouvr*3 +ir:is*5'), p: ['pop', 180, 184, { z: 1.7 }], m: ['masker', 180, 140, { z: .8 }], k: ['kruis', 260, 150] }],
         ['Het masker gaat af. De uitgang komt van -er: tu ouvres.', { ...Z(45, 'tu*0 ouvr*3 +ir:es*2'), p: ['pop', 180, 184, { z: 1.7, arm: 1 }], m: ['masker', 90, 180, { rot: -20 }], k: ['vink', 260, 150] }]
-      ])
+      ]),
+    voorkennis: [{ naar: 'werkwoorden-er.html?tab=uitleg', tekst: 'Werkwoorden op -er', waarom: 'Daar leer je de uitgangen die ouvrir ook krijgt.' }]
   },
   ...geen({ wat: 'Een tabel om te leren; hoe je dat handig doet, staat in de stappen.', 'vb-dites': 'Eén bijzondere vorm; dat staat er al.', 'vb-croyons': 'Eén letter die verandert bij nous en vous; dat staat er al.' }),
   'zo-doe-je-het': {
@@ -21,5 +22,7 @@ export default {
         ['Je weet het: je sais où est la gare.', { ...Z(45, 'je …:sais*2 où_est_la_gare'), p: ['pop', 70, 182, { wijst: 1 }], v: ['lamp', 70, 130], t: ['trein', 230, 182, { z: 1.3 }] }]
       ])
   },
-  vervolg: [{ naar: 'onregelmatig-1.html?tab=uitleg', tekst: 'Onregelmatig 1', waarom: 'Daar staan pouvoir, vouloir, devoir en savoir.' }]
+  vervolg: [
+    { naar: 'passe-compose-avoir.html?tab=uitleg', tekst: 'Passé composé met avoir', waarom: 'Daar maak je er de verleden tijd van.' }
+  ]
 }

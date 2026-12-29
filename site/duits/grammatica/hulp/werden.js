@@ -30,5 +30,7 @@ export default {
       ]),
     voorkennis: [{ naar: 'perfekt.html?tab=uitleg', tekst: 'Perfekt', waarom: 'Daar leer je wanneer je sein gebruikt en waar het deelwoord staat.' }]
   },
-  vervolg: [{ naar: 'praeteritum-sein-haben.html?tab=uitleg', tekst: 'Präteritum van sein en haben', waarom: 'War en hatte zijn net zo belangrijk als wurde.' }]
+  vervolg: [
+    { naar: 'wuerde-haette.html?tab=uitleg', tekst: 'Würde, könnte, hätte', waarom: 'Het woord würde komt van werden.' }
+  ]
 }

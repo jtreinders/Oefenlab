@@ -76,7 +76,7 @@ export const HULP = {
       <p>De ladder is hier de arm met alles wat eraan vastzit.</p>`
   },
   vervolg: [
-    { naar: '../plclab/index.html', tekst: 'Besturen met een PLC', waarom: 'Daar programmeer je een hele machine.' },
-    { naar: '../regeltechnieklab/index.html', tekst: 'Regeltechniek', waarom: 'Daar zie je hoe een motor zijn doel precies bereikt.' }
+    { naar: '../plclab/index.html', tekst: 'Besturen met een PLC', waarom: 'Daar programmeer je de besturing van een machine.' },
+    { naar: '../productielab/index.html', tekst: 'Productielijn en kwaliteit', waarom: 'Daar werken machines samen in een productielijn.' }
   ]
 };

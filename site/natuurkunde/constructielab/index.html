@@ -37,6 +37,8 @@
 .decide.trekdruk .a{background:#dbeafe;border-color:#2563eb}.decide.trekdruk .b{background:#fde2df;border-color:#c0392b}
 /* Telefoon, tijdens een vraag: de tekening links en de pauzeknop rechts ernaast, zodat hij niets bedekt (#2034). */
 @media (max-width:480px){body.vraag-actief .stage{display:flex;justify-content:flex-start}body.vraag-actief .stage svg{width:auto;height:100%;flex:none}}
+/* Klein beeld op de telefoon tijdens een vraag: alleen de staaf en de last, met grotere letters (#1576). */
+@media (max-width:480px){body.vraag-actief .stage .beeldtitel,body.vraag-actief .stage .krachtenschaal,body.vraag-actief .stage .beeldnoot{display:none}body.vraag-actief .stage .lastlabel{font-size:32px;transform:translateY(12px)}body.vraag-actief .stage .beeldoordeel{font-size:27px}body.vraag-actief .stage .balklabel{font-size:26px}body.vraag-actief .stage .vraagteken{font-size:40px}}
 @media (max-width:880px){.vakken{grid-template-columns:repeat(2,minmax(0,1fr))}}
 </style>
 <script src="../../gedeeld/vraag-in-beeld.js"></script>

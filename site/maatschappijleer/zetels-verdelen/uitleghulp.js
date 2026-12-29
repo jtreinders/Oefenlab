@@ -42,11 +42,14 @@ export const HULP = {
   'zv-kamer': {geen: 'Eén begrip met een voorbeeld; de zaal staat ernaast.'},
   'zv-geldig': {geen: 'Benoemt alleen welke stemmen meetellen.'},
   'zv-kiesdeler': {snap: tekst('zv-prijs', 'Zie de kiesdeler als de <strong>prijs van één zetel</strong>, betaald in stemmen.', 'Er zijn 150 zetels te koop en alle geldige stemmen samen zijn het geld. Verdeel het geld over de zetels en je weet wat één zetel kost. Bij meer stemmers wordt een zetel dus duurder.')},
-  'zv-volle': {snap: tekst('zv-over', 'Waarom niet gewoon afronden? Denk aan een <strong>winkel</strong>. Kost iets 50 euro en heb je er 145, dan koop je er twee. Niet bijna drie.', 'De stemmen die overblijven, zijn niet weg. Ze helpen straks bij de restzetels.')},
+  'zv-volle': { voorkennis: [{ naar: '../../rekenen/delen.html', tekst: 'Delen en rest', waarom: 'Daar oefen je delen met rest.' }],snap: tekst('zv-over', 'Waarom niet gewoon afronden? Denk aan een <strong>winkel</strong>. Kost iets 50 euro en heb je er 145, dan koop je er twee. Niet bijna drie.', 'De stemmen die overblijven, zijn niet weg. Ze helpen straks bij de restzetels.')},
   'zv-drempel': {geen: 'Volgt direct uit de kiesdeler: te weinig stemmen voor één zetel.'},
   'zv-rest': {snap: tekst('zv-denkbeeldig', 'Die <strong>+ 1</strong> is de zetel waar het om gaat. Je doet bij elke partij alsof die hem krijgt.', 'Kijk dan hoeveel stemmen er achter elke zetel staan. De partij met de meeste stemmen per zetel heeft er het meeste recht op. Dat is dus niet altijd de grootste partij.')},
   'zv-alle': {geen: 'Herhaalt de vorige stap voor elke volgende restzetel.'},
   'zv-voorkeur': {snap: tekst('zv-lijst', 'Een lijst is een <strong>rij bij de deur</strong>. Er mogen er zoveel naar binnen als de partij zetels heeft, van voor naar achter.', 'Heeft iemand achteraan zelf veel stemmen gekregen? Dan mag die voordringen. De partij krijgt daar geen zetel extra door.')},
   'zv-meerderheid': {snap: tekst('zv-weegschaal', 'Waarom 76 en niet 75? De helft van 150 is 75. Maar bij 75 tegen 75 is het <strong>gelijk</strong>, en dan gaat een plan niet door.', 'Je hebt dus altijd de helft nodig én nog één erbij.')},
-  vervolg: [{naar: '../verkiezingen/index.html', tekst: 'Verkiezingen', waarom: 'Je kunt nu zetels verdelen. Daar voer je campagne en vorm je een kabinet.'}, {naar: '../wetgeving/index.html', tekst: 'Hoe een wet ontstaat', waarom: 'Daar zie je waar die meerderheid voor nodig is.'}]
+  vervolg: [
+    { naar: '../verkiezingen/index.html', tekst: 'Verkiezingen', waarom: 'Daar zie je een hele verkiezing van begin tot eind.' },
+    { naar: '../bestuurslagen/index.html', tekst: 'Bestuurslagen', waarom: 'Daar zie je welke besturen je allemaal kiest.' }
+  ]
 };

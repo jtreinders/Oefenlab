@@ -58,5 +58,26 @@ export const HULP = {
   'bodem-planten': { geen: 'oorzaak en gevolg staan er al in korte zinnen' },
   'handel-mijn': { geen: 'beschrijft de reis; de kaart laat hem zien' },
   'handel-afhankelijk': { geen: 'de stap stelt de vraag en geeft meteen het antwoord' },
-  'handel-omvaren': { geen: 'twee korte regels; de kaart laat de omweg zien' }
+  'handel-omvaren': { geen: 'twee korte regels; de kaart laat de omweg zien' },
+  vervolg: [
+    { naar: '../hoogwater/index.html', tekst: 'Hoogwater', waarom: 'Kijk wat er gebeurt als een rivier te veel water krijgt.' },
+    { naar: '../waterbouwlab/index.html', tekst: 'Sluizen, dijken en polders', waarom: 'Kijk hoe een dijk en een gemaal van binnen werken.' },
+    { naar: '../landschapszones/index.html', tekst: 'Landschapszones en landdegradatie', waarom: 'Voor havo en vwo: daar zie je welke bodem bij welk klimaat hoort.' }
+  ]
+};
+
+/* Deze pagina heeft vier thema's (?thema=). HULP.vervolg hoort bij landschappen, dit bij de andere drie. */
+export const VERVOLG_THEMA = {
+  weer: [
+    { naar: '../zeestromen/index.html', tekst: 'Zeestromen', waarom: 'Daar zie je wat zeestromen met het klimaat doen.' },
+    { naar: '../../scheikunde/broeikaseffect/index.html', tekst: 'Broeikaseffect', waarom: 'Daar zie je hoe broeikasgassen de aarde warmer maken.' }
+  ],
+  bevolking: [
+    { naar: '../de-stad/index.html', tekst: 'De stad', waarom: 'Daar zie je hoe steden groeien.' },
+    { naar: '../wereldcijferslab/index.html', tekst: 'Wereld in cijfers', waarom: 'Vergelijk zelf twee landen met echte cijfers.' }
+  ],
+  handel: [
+    { naar: '../grondstof-tot-product/index.html', tekst: 'Van grondstof tot product', waarom: 'Volg een telefoon van mijn tot afval.' },
+    { naar: '../globalisering/index.html', tekst: 'Globalisering', waarom: 'Voor havo en vwo: daar zie je hoe wereldhandel landen verbindt.' }
+  ]
 };

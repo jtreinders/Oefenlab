@@ -9,7 +9,8 @@ export default {
         ['Drie uur: je vertrekt. drei Uhr.', { ...Z(45, 't:drei_Uhr*3'), w: ['lijn', 50, 170, { dx: 260, dy: 0, d: 3 }], a: ['bord', 50, 168, { t: '3', z: .8 }], b: ['bord', 310, 168, { t: '4', z: .8 }], f: ['fiets', 85, 168, { z: .9 }] }],
         ['Net vertrokken, je kijkt achterom: nach drei.', { ...Z(45, 't:Viertel_nach_drei*3'), w: ['lijn', 50, 170, { dx: 260, dy: 0, d: 3 }], a: ['bord', 50, 168, { t: '3', z: .8 }], b: ['bord', 310, 168, { t: '4', z: .8 }], f: ['fiets', 125, 168, { z: .9 }] }],
         ['Halverwege kijk je vooruit: halb vier.', { ...Z(45, 't:halb_vier*2'), w: ['lijn', 50, 170, { dx: 260, dy: 0, d: 3 }], a: ['bord', 50, 168, { t: '3', z: .8 }], b: ['bord', 310, 168, { t: '4', z: .8 }], f: ['fiets', 180, 168, { z: .9 }] }]
-      ])
+      ]),
+    voorkennis: [{ naar: 'getallen-en-data.html?tab=uitleg', tekst: 'Getallen en data', waarom: 'Daar leer je de getallen.' }]
   },
   'vb-bijhalf': {
     snap: P(`Rond het halve uur doe je twee stappen. Eerst: welk half uur is dichtbij? Dan: zit je ervoor of erna?`, `Op 11.25 is het bijna ${e('halb zwölf')}. Nog vijf minuten: ${e('fünf vor halb zwölf')}. Op 11.35 is ${e('halb zwölf')} net voorbij: ${e('fünf nach halb zwölf')}.`)
@@ -28,5 +29,7 @@ export default {
         ['Ochtend of avond? Zeg abends erbij.', { ...Z(40, 'zehn*2 vor*2 neun*2 abends*5'), p: ['pop', 225, 182], q: ['pop', 275, 182, { k: 6 }], k: ['klok', 90, 185, { u: 8, min: 50, z: 1.6 }], m: ['maan', 325, 120] }]
       ])
   },
-  vervolg: [{ naar: 'getallen-en-data.html?tab=uitleg', tekst: 'Getallen en data', waarom: 'Daar leer je de getallen boven de twaalf en de datum.' }]
+  vervolg: [
+    { naar: 'woordvolgorde.html?tab=uitleg', tekst: 'Woordvolgorde: werkwoord op plaats twee', waarom: 'Begint een zin met de tijd? Daar zie je waar het werkwoord dan komt.' }
+  ]
 }

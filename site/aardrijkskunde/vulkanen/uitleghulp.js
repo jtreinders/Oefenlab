@@ -53,6 +53,7 @@ export const HULP = {
     snap: `<p>Houd <b>gevaar</b> en <b>risico</b> uit elkaar.</p><ul><li>Een vulkaan op een onbewoond eiland: groot gevaar, klein risico.</li><li>Een kleinere vulkaan naast een miljoenenstad: minder gevaar, veel groter risico.</li></ul><p class="uh-som">risico = kans op de gebeurtenis × gevolgen voor mensen en spullen</p><p>De gevolgen hangen af van hoeveel mensen er wonen én van hoe goed ze zich kunnen redden.</p>${anim('vulkaan-risico')}`,
     meer: `<p>Bij Napels wonen honderdduizenden mensen in de gevarenzone van de Vesuvius. De laatste uitbarsting was in 1944. De regering heeft geld geboden om te verhuizen, maar weinig mensen gingen. Werk, familie en grond wegen zwaarder dan een kans die ver weg lijkt.</p><p>Voor arme boeren op Java is de afweging nog scherper. De vruchtbare helling voedt het gezin elke dag. Weggaan betekent zeker inkomensverlies, blijven betekent misschien gevaar. Risicoperceptie gaat dus niet alleen over kennis, maar ook over keuzes die mensen wel of niet hebben.</p>` },
   vervolg: [
-    { naar: '../platentektonieklab/index.html', tekst: 'Platentektoniek en aardbevingen', waarom: 'Bekijk de plaatgrenzen zelf en reken aan aardbevingen en tsunami’s.' },
-    { naar: '../van-berg-tot-zandkorrel/index.html', tekst: 'Van berg tot zandkorrel', waarom: 'Wat gebeurt er daarna met het gesteente? Verwering en erosie breken de vulkaan weer af.' }]
+    { naar: '../gesteentekringloop/index.html', tekst: 'Gesteentekringloop', waarom: 'Daar zie je welk gesteente er uit magma ontstaat.' },
+    { naar: '../van-berg-tot-zandkorrel/index.html', tekst: 'Van berg tot zandkorrel', waarom: 'Wat gebeurt er daarna met het gesteente? Verwering en erosie breken de vulkaan weer af.' }
+  ]
 };

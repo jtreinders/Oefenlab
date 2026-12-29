@@ -53,7 +53,7 @@ export const HULP = {
       <p>In de zomer gaat dezelfde warmte ongebruikt naar buiten. Zo is het bij een centrale ook: warmte is alleen nuttig als er iemand is die haar op dat moment nodig heeft.</p>`
   },
   'wkk-onderzoek': { geen: 'Een onderzoeksopdracht. Hulp zou de uitkomst verklappen.' },
-  'gas-pvt': {
+  'gas-pvt': { voorkennis: [{ naar: '../../natuurkunde/gaslab.html', tekst: 'Gassen en druk', waarom: 'Daar zie je hoe druk, volume en temperatuur bij elkaar horen.' }],
     snap: `<p>Bij pV = nRT gaat het bijna altijd mis met de eenheden. Volume moet in m³ en temperatuur in K.</p>
       <div data-uh-anim="turb-fles"></div>
       <ol><li>V = 10 L = 0,010 m³</li><li>T = 27 °C = 300 K</li><li>n = 1 mol en R = 8,314 J/(mol·K)</li></ol>
@@ -82,7 +82,7 @@ export const HULP = {
     voorkennis: [{ stap: 'carnot-isotherm-uit', tekst: 'Isotherm uitzetten', waarom: 'Daar begint de kringloop.' }]
   },
   'fase-voelbaar': { geen: 'De stap zegt wanneer de temperatuur verandert. Het verschil met koken staat bij Latente warmte.' },
-  'fase-latent': {
+  'fase-latent': { voorkennis: [{ naar: '../stoomlab/index.html', tekst: 'Stoom en warmte', waarom: 'Daar zie je eerst hoe stoom een machine aandrijft.' }],
     snap: `<p>Verwarmen en toch niet warmer worden: dat zie je bij een pan kokend water.</p>
       <div data-uh-anim="turbine-pan"></div>
       <p>De dampkwaliteit x zegt hoeveel van de <strong>massa</strong> al damp is. Is van 10 g water 4 g damp geworden, dan is x = 4 ÷ 10 = 0,4.</p>`
@@ -96,7 +96,7 @@ export const HULP = {
       <p>Eén kilo water is 1 liter. Dezelfde kilo als stoom bij gewone luchtdruk is ongeveer <strong>1700 liter</strong>. Al die liters samenpersen zou bijna alles kosten wat de turbine oplevert. Eén litertje water op druk brengen kost bijna niets. Daarom kan de pomp klein zijn, ook in een grote centrale.</p>`
   },
   vervolg: [
-    { naar: '../stoomlab/index.html', tekst: 'Stoom en warmte', waarom: 'Hier volg je de stoom van de ketel tot de machine.' },
-    { naar: '../warmtepomplab/index.html', tekst: 'Warmtepomp en koelkast', waarom: 'Ook een kringloop met verdampen en condenseren, maar dan andersom gebruikt.' }
+    { naar: '../../natuurkunde/elektriciteitsnetlab/index.html', tekst: 'Stroomnet en transformator', waarom: 'Daar zie je hoe de stroom van een centrale bij jou thuis komt.' },
+    { naar: '../warmtepomplab/index.html', tekst: 'Warmtepomp en koelkast', waarom: 'Daar loopt de kringloop andersom: arbeid verplaatst warmte.' }
   ]
 };

@@ -32,8 +32,10 @@ export const HULP = {
   'rvs': {snap: tekst('wg-keuring', 'Niet bindend klinkt alsof het advies niet telt. Dat is niet zo. Vergelijk het met een <strong>keurder</strong> die een huis bekijkt.', 'Hij beslist niet, maar iedereen kan zijn rapport lezen. Wie het advies naast zich neerlegt, moet goed uitleggen waarom. Dat doet de minister in het nader rapport.')},
   'indienen': {geen: 'Benoemt alleen welke stukken meegaan.'},
   'tk': {geen: 'Het amendement komt in de hulp bij de Eerste Kamer terug, naast het verschil tussen de twee Kamers.'},
-  'ek': {snap: tekst('wg-taart', 'De Tweede Kamer staat in de <strong>keuken</strong>: ze mag het recept nog veranderen. De Eerste Kamer krijgt de taart op tafel: eten of terugsturen.', 'Wil de Eerste Kamer toch een ander ingrediënt, dan maakt de minister een novelle. Die moet eerst weer langs de keuken.')},
+  'ek': { voorkennis: [{ naar: '../bestuurslagen/index.html', tekst: 'Bestuurslagen', waarom: 'Daar zie je hoe de Eerste Kamer wordt gekozen.' }],snap: tekst('wg-taart', 'De Tweede Kamer staat in de <strong>keuken</strong>: ze mag het recept nog veranderen. De Eerste Kamer krijgt de taart op tafel: eten of terugsturen.', 'Wil de Eerste Kamer toch een ander ingrediënt, dan maakt de minister een novelle. Die moet eerst weer langs de keuken.')},
   'teken': {geen: 'Eén korte handeling met één begrip.'},
   'staatsblad': {snap: tekst('wg-prikbord', 'Waarom is een wet niet meteen klaar na de handtekening? Omdat je je alleen aan een regel kunt houden die je <strong>kunt kennen</strong>.', 'Daarom wordt elke wet eerst voor iedereen bekendgemaakt, met de dag waarop hij ingaat.')},
-  vervolg: [{naar: '../bestuurslagen/index.html', tekst: 'Bestuurslagen', waarom: 'Je weet nu hoe het Rijk wetten maakt. Daar zie je wie de andere regels maakt.'}, {naar: '../rijksbegroting/index.html', tekst: 'De Rijksbegroting', waarom: 'Ook de begroting is een wet. Daar kies je zelf waar het geld heen gaat.'}]
+  vervolg: [
+    { naar: '../rijksbegroting/index.html', tekst: 'De Rijksbegroting', waarom: 'Ook de begroting is een wet. Daar verdeel je het geld van het Rijk.' }
+  ]
 };

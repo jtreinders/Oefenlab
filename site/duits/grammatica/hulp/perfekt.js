@@ -10,7 +10,8 @@ export default {
         ['Twee boterhammen: habe en gekocht.', { ...Z(50, 'ich habe*2 gekocht*2'), a: ['brood', 180, 130, { z: 1.5 }], b: ['brood', 180, 180, { z: 1.5 }] }],
         ['Het beleg komt ertussen: Suppe.', { ...Z(50, 'ich habe*2 Suppe*4 gekocht*2'), a: ['brood', 180, 118, { z: 1.5 }], b: ['brood', 180, 180, { z: 1.5 }], c: ['kader', 180, 138, { b: 74, h: 12, k: 4 }] }],
         ['Nog meer beleg. De boterhammen blijven buitenom.', { ...Z(50, 'ich habe*2 gestern*3 Suppe*4 gekocht*2'), a: ['brood', 180, 108, { z: 1.5 }], b: ['brood', 180, 184, { z: 1.5 }], c: ['kader', 180, 143, { b: 74, h: 12, k: 4 }], d: ['kader', 180, 127, { b: 74, h: 12, k: 3 }] }]
-      ])
+      ]),
+    voorkennis: [{ naar: 'sein-haben.html?tab=uitleg', tekst: 'sein en haben', waarom: 'Je hebt habe en bin nodig. Die oefen je daar.' }]
   },
   'vb-habe': {
     snap: P(`Het voltooid deelwoord bouw je om de stam heen, met een stukje ervoor en een stukje erachter: ${e('ge')} + stam + ${e('t')}.`, `${e('lachen')}: stam ${e('lach')}, dus ${e('gelacht')}. In het Nederlands bouw je <i>ge-werk-t</i> op dezelfde manier.`)
@@ -29,5 +30,8 @@ export default {
       ])
   },
   ...geen({ 'vb-hat': 'Een onregelmatige vorm om te onthouden.', 'zo-doe-je-het': 'De drie stappen worden een voor een getoond bij de voorbeelden.' }),
-  vervolg: [{ naar: 'praeteritum-sein-haben.html?tab=uitleg', tekst: 'Präteritum: war en hatte', waarom: 'Voor zijn en hebben gebruik je liever die kortere verleden tijd.' }]
+  vervolg: [
+    { naar: 'praeteritum-sein-haben.html?tab=uitleg', tekst: 'Präteritum: war en hatte', waarom: 'Voor zijn en hebben gebruik je liever die kortere verleden tijd.' },
+    { naar: 'sterke-werkwoorden-vormen.html?tab=uitleg', tekst: 'Sterke werkwoorden: fahren, fuhr, gefahren', waarom: 'Daar leer je onregelmatige vormen zoals gefahren.' }
+  ]
 }

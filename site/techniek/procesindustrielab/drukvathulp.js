@@ -51,13 +51,13 @@ export const HULP = {
   'dv-balans': { snap: `<p>Hoe kan er steeds gas bij komen zonder dat de druk stijgt? Denk aan een bad met een open kraan.</p>
       <div data-uh-anim="dv-bad"></div>
       <p>Bij het vat is het net zo. Alleen gaat het om gas, en in plaats van het peil verandert de druk.</p>` },
-  'dv-kring': { snap: `<p>Een regelaar doet steeds drie dingen. Een thermostaat in huis doet dat ook.</p>
+  'dv-kring': { voorkennis: [{ naar: '../regeltechnieklab/index.html', tekst: 'Regeltechniek', waarom: 'Daar zie je hoe een regelaar meet, vergelijkt en bijstuurt.' }], snap: `<p>Een regelaar doet steeds drie dingen. Een thermostaat in huis doet dat ook.</p>
       <div data-uh-anim="dv-verwarming"></div>
       <p>Bij het vat meet PT de druk. PC vergelijkt en stuurt de regelklep.</p>`,
     meer: `<p>De regelaar in dit model werkt met een eenvoudige regel. Is de gemeten druk gelijk aan het doel, dan staat de klep half open. Elke eenheid te veel opent hem 40% verder.</p>
       <p class="uh-som">opening = 0,5 + 0,4 × (gemeten druk − doel)</p>
       <p>Zo’n regelaar haalt niet elk doel precies. Bij doel 2 en bij doel 5 blijft er een klein verschil over.</p>` },
-  'dv-veer': { snap: `<p>De klep krijgt geen signaal. Toch gaat hij op het goede moment open. Er duwen twee dingen tegen de schijf.</p>
+  'dv-veer': { voorkennis: [{ naar: '../../natuurkunde/druk.html', tekst: 'Druk', waarom: 'Daar leer je dat druk kracht per oppervlakte is.' }], snap: `<p>De klep krijgt geen signaal. Toch gaat hij op het goede moment open. Er duwen twee dingen tegen de schijf.</p>
       <div data-uh-anim="dv-hand"></div>
       <p>Hoe sterker de veer, hoe hoger de druk waarbij de klep opengaat.</p>` },
   'dv-dicht': { geen: 'De grafiek laat de stijging en de vlakke lijn zien. De veer staat bij de vorige stap.' },
@@ -66,7 +66,7 @@ export const HULP = {
       <p>Daarom krijgt een belangrijk vat vaak meer dan één meter, en altijd een beveiliging die los van de meter werkt.</p>` },
   'dv-lagen': { geen: 'De tekening laat de twee lagen zien: de regelklep rechts en de veiligheidsklep boven.' },
   vervolg: [
-    { naar: 'index.html', tekst: 'Procestechniek', waarom: 'Bekijk hoe een fabriek stoffen maakt en scheidt.' },
-    { naar: '../regeltechnieklab/index.html', tekst: 'Regeltechniek', waarom: 'Onderzoek hoe een regelaar op het doel uitkomt.' }
+    { naar: '../industriele-meettechniek/index.html', tekst: 'Sensoren en meettechniek', waarom: 'Daar zie je hoe een sensor iets meet en waarom een meter kan afwijken.' },
+    { naar: '../storingsdiagnoselab/index.html', tekst: 'Storingzoeken', waarom: 'Daar zoek je stap voor stap de fout in een installatie.' }
   ]
 };

@@ -11,7 +11,8 @@ export default {
         ['Kun je tellen? Dan many eggs.', { e1: ['ei', 50, 165, { z: 1.2, l: '1' }], e2: ['ei', 90, 165, { z: 1.2, l: '2' }], e3: ['ei', 130, 165, { z: 1.2, l: '3' }], ...Z(60, 'many*1 eggs', { x: 90 }) }],
         ['Melk giet je. Je zegt niet: één melk, twee melken.', { e1: ['ei', 50, 165, { z: 1.2, l: '1' }], e2: ['ei', 90, 165, { z: 1.2, l: '2' }], e3: ['ei', 130, 165, { z: 1.2, l: '3' }], ...Z(60, 'many*1 eggs', { x: 90 }), g: ['glas', 265, 165, { z: 1.6, v: .2, k: '#eef3f8' }] }],
         ['Kun je niet tellen? Dan much milk.', { e1: ['ei', 50, 165, { z: 1.2, l: '1' }], e2: ['ei', 90, 165, { z: 1.2, l: '2' }], e3: ['ei', 130, 165, { z: 1.2, l: '3' }], ...Z(60, 'many*1 eggs', { x: 90 }), g: ['glas', 265, 165, { z: 1.6, v: .9, k: '#eef3f8' }], ...Z(60, 'much*2 milk', { x: 265 }) }]
-      ])
+      ]),
+    voorkennis: [{ naar: 'meervoud.html?tab=uitleg', tekst: 'Meervoud', waarom: 'Bij many staat altijd een meervoud. Daar leer je hoe je dat maakt.' }]
   },
   ...geen({ 'vb-books': 'De teltest bij de uitleg past hier direct.', 'vb-time': 'De teltest bij de uitleg past hier direct.', 'vb-people': 'People is al meervoud; de teltest bij de uitleg past hier.' }),
   'zo-doe-je-het': {
@@ -28,5 +29,7 @@ export default {
         ['a lot of eggs, a lot of milk', { e1: ['ei', 70, 170, { z: 1.2 }], e2: ['ei', 105, 170, { z: 1.2 }], g: ['glas', 260, 170, { z: 1.4, v: .9, k: '#eef3f8' }], ...Z(100, 'eggs', { x: 88 }), ...Z(100, 'milk', { x: 260 }), ...Z(65, 'a_lot_of*4', { x: 88 }), ...Z(65, 'al2:a_lot_of*4', { x: 260 }) }]
       ])
   },
-  vervolg: [{ naar: 'some-any.html?tab=uitleg', tekst: 'some en any', waarom: 'Nog twee woorden voor een hoeveelheid, die afhangen van de soort zin.' }]
+  vervolg: [
+    { naar: 'some-any.html?tab=uitleg', tekst: 'some en any', waarom: 'Nog twee woorden voor een hoeveelheid, die afhangen van de soort zin.' }
+  ]
 }

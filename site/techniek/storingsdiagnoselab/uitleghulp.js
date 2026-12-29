@@ -3,7 +3,7 @@
 import './uitleganimaties.js';
 
 export const HULP = {
-  'diag-volg': {
+  'diag-volg': { voorkennis: [{ naar: '../instap-elektriciteit/index.html', tekst: 'Eerste stroomkringen', waarom: 'Daar zoek je eerst de fout in een eenvoudige stroomkring.' }],
     snap: `<p>Een grote installatie lijkt ingewikkeld. Toch is het een <strong>keten</strong> van onderdelen die elkaar nodig hebben. Oefen het eerst met een <strong>bureaulamp</strong>.</p>
       <div data-uh-anim="diag-keten"></div>
       <p>In het beeld van je installatie zijn de genummerde knoppen de meetplekken.</p>`

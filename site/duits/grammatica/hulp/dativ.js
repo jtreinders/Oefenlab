@@ -10,7 +10,8 @@ export default {
         ['Wie geeft? Der Mann.', { ...Z(40, 'der_Mann*3 gibt'), a: ['pop', 80, 182, { wijst: 1 }], b: ['bal', 125, 165], c: ['pop', 280, 182, { k: 4, z: .75 }] }],
         ['Wat geeft hij? Einen Ball.', { ...Z(40, 'der_Mann*3 gibt einen_Ball*2'), a: ['pop', 80, 182, { wijst: 1 }], b: ['bal', 185, 165], c: ['pop', 280, 182, { k: 4, z: .75 }] }],
         ['Aan wie? Dem Kind. De krijger staat in de Dativ.', { ...Z(40, 'der_Mann*3 gibt dem_Kind*4 einen_Ball*2'), a: ['pop', 80, 182], b: ['bal', 252, 182], c: ['pop', 280, 182, { k: 4, z: .75, arm: 1 }] }]
-      ])
+      ]),
+    voorkennis: [{ naar: 'nominativ-akkusativ.html?tab=uitleg', tekst: 'Nominativ en Akkusativ', waarom: 'Daar leer je eerst de eerste twee naamvallen.' }]
   },
   'vb-der': {
     snap: P(`Je kent ${e('der')} als mannelijk. In de Dativ is ${e('der')} juist <b>vrouwelijk</b>. Dat voelt als een verkleedpartij.`, `Vraag dus altijd eerst: wat is het gewone lidwoord? ${e('Die Oma')} is vrouwelijk. In de Dativ wordt dat ${e('der')}: ${e('Ich helfe der Oma.')}`)
@@ -29,5 +30,7 @@ export default {
         ['En het woord ook: den Hunden.', { ...Z(50, 'l:de +n*2 Hunde +n2:n*2'), a: ['hond', 130, 180], b: ['hond', 230, 180] }]
       ])
   },
-  vervolg: [{ naar: 'keuzevoorzetsels.html?tab=uitleg', tekst: 'Keuzevoorzetsels', waarom: 'Daar kies je zelf tussen Dativ en Akkusativ.' }]
+  vervolg: [
+    { naar: 'voorzetsels-vaste-naamval.html?tab=uitleg', tekst: 'Voorzetsels met een vaste naamval', waarom: 'Daar zie je na welke voorzetsels de Dativ komt.' }
+  ]
 }

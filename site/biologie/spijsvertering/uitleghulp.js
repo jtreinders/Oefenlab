@@ -11,10 +11,10 @@ window.HULP_SPIJSVERTERING = {
   'maag': {
     meer: '<p>Je maag maakt zuur dat stukken vlees kan aantasten. Waarom verteert je maag <b>zichzelf</b> dan niet?</p><p>De binnenkant is bedekt met een dikke laag slijm. Die houdt het zuur tegen. De bovenste cellen van de wand slijten toch. Daarom maakt je lichaam elke paar dagen nieuwe.</p>'
   },
-  'twaalfvingerige-darm': {
+  'twaalfvingerige-darm': { voorkennis: [{ naar: '../../scheikunde/schoonmaak/index.html', tekst: 'Zeep en schoonmaken', waarom: 'Daar zie je hoe afwasmiddel vet in kleine druppels verdeelt.' }],
     snap: '<p>Wat doet <b>gal</b> precies, als het geen enzym is? Gal werkt als afwasmiddel in een vette pan.</p><div data-uh-anim="eten-vetdruppel"></div><p>Gal breekt het vet dus niet af. Het maakt het werk klaar voor het enzym.</p>'
   },
-  'dunne-darm': {
+  'dunne-darm': { voorkennis: [{ naar: '../cellen/cellenlab.html', tekst: 'Cellen', waarom: 'Daar zie je hoe cellen samen een weefsel en een orgaan vormen.' }],
     snap: '<p>Hoe maken uitsteeksels een oppervlak <b>groter</b>, terwijl de darm even lang blijft? Denk aan een badhanddoek met lusjes. Die neemt meer water op dan een gladde theedoek.</p><div data-uh-anim="eten-vlokken"></div>'
   },
   'dikke-darm': {

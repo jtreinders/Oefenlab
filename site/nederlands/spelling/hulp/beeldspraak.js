@@ -3,7 +3,7 @@
 import { anim, Z, P, geen } from '../../../gedeeld/taalbeeld.js';
 
 export default {
-  wat: {
+  wat: { voorkennis: [{ naar: '../taal-herkennen/index.html', tekst: 'Taal herkennen', waarom: 'Daar leer je het verschil tussen letterlijk en figuurlijk.' }],
     snap: P('Bij beeldspraak zijn er twee dingen: het <b>echte ding</b> en het <b>plaatje</b> dat erop lijkt. Kijk welke van de twee je in de zin ziet.', '<i>Sam is zo stil als een muis.</i> Sam en de muis staan er allebei: vergelijking. <i>Daar komt onze muis binnen.</i> Alleen de muis staat er. Dat het om Sam gaat, moet je raden: metafoor.')
       + anim('nl-bs-muis', 'Bij een vergelijking zie je Sam en de muis. Bij een metafoor zie je alleen de muis.', [
         ['Sam is heel stil. Dat is het echte ding.', { ...Z(40, 'Sam*3 is stil'), a: ['pop', 110, 182, { z: 1.2 }] }],
@@ -20,5 +20,5 @@ export default {
       ])
   },
   ...geen({ 'vb-beer': 'Zelfde punt als bij de uitleg bovenaan, waar de hulp staat.', 'vb-schip': 'Zelfde punt als bij de uitleg bovenaan, waar de hulp staat.', 'zo-doe-je-het': 'De stappen zijn vragen die je één voor één beantwoordt; in beeld staan ze bij de uitleg.' }),
-  vervolg: [{ naar: 'stijlfiguren.html?tab=uitleg', tekst: 'Stijlfiguren', waarom: 'Nog meer manieren om iets mooi of opvallend te zeggen.' }]
+  vervolg: [{ naar: 'stijlfiguren.html?tab=uitleg', tekst: 'Stijlfiguren', waarom: 'Daar leer je andere manieren om taal sterker te maken.' }]
 }

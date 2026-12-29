@@ -10,7 +10,8 @@ export default {
         ['De hoed van Paul: son chapeau.', { ...Z(40, 'son*3 chapeau'), a: ['pop', 100, 182, { l: 'Paul' }], b: ['pop', 260, 182, { k: 6, l: 'Julie' }], h: ['hoed', 100, 135] }],
         ['De hoed van Julie: ook son chapeau. De hoed is dezelfde.', { ...Z(40, 'son*3 chapeau'), a: ['pop', 100, 182, { l: 'Paul' }], b: ['pop', 260, 182, { k: 6, l: 'Julie' }], h: ['hoed', 260, 135] }],
         ['Een lamp is vrouwelijk: sa lampe. Ook bij Paul.', { ...Z(40, 'son:sa*6 chapeau:lampe'), a: ['pop', 100, 182, { l: 'Paul' }], b: ['pop', 260, 182, { k: 6, l: 'Julie' }], h: ['lamp', 150, 182] }]
-      ])
+      ]),
+    voorkennis: [{ naar: 'lidwoorden.html?tab=uitleg', tekst: 'Lidwoorden: le, la, les, un, une, des', waarom: 'Daar leer je mannelijk, vrouwelijk en meervoud. Die heb je hier nodig.' }]
   },
   ...geen({ 'vb-mon': 'Zelfde punt als bij de uitleg bovenaan, waar de hulp staat.', 'vb-ma': 'Zelfde punt als bij de uitleg bovenaan, waar de hulp staat.', 'vb-mes': 'Meervoud is altijd mes; dat staat er al.' }),
   'zo-doe-je-het': {
@@ -21,5 +22,7 @@ export default {
         ['Met de n van mon gaat het soepel: mon idée.', { ...Z(45, 'm +a:on*3 idée*6'), l: ['lamp', 180, 180, { z: 1.4 }], k: ['vink', 270, 150] }]
       ])
   },
-  vervolg: [{ naar: 'lidwoorden.html?tab=uitleg', tekst: 'Lidwoorden', waarom: 'Daar oefen je of een woord mannelijk of vrouwelijk is.' }]
+  vervolg: [
+    { naar: 'bijvoeglijk-naamwoord.html?tab=uitleg', tekst: 'Bijvoeglijk naamwoord', waarom: 'Ook dat woord past zich aan het zelfstandig naamwoord aan.' }
+  ]
 }

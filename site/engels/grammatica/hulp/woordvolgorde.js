@@ -10,7 +10,8 @@ export default {
         ['Nederlands en Engels lijken eerst hetzelfde.', { ...Z(40, 'ik*2 zing*3 vandaag'), nl: ['vlag', 30, 60, { t: 'nl' }], ...Z(130, 'I*2 sing*3 today'), en: ['vlag', 30, 150, { t: 'en' }] }],
         ['Vandaag gaat vooraan. In het Nederlands ruilen ik en zing.', { ...Z(40, 'vandaag zing*3 ik*2'), nl: ['vlag', 30, 60, { t: 'nl' }], ...Z(130, 'I*2 sing*3 today'), en: ['vlag', 30, 150, { t: 'en' }] }],
         ['In het Engels blijft I sing aan elkaar vast.', { ...Z(40, 'vandaag zing*3 ik*2'), nl: ['vlag', 30, 60, { t: 'nl' }], ...Z(130, 'today I*2 sing*3'), en: ['vlag', 30, 150, { t: 'en' }] }]
-      ])
+      ]),
+    voorkennis: [{ naar: 'present-simple-s.html?tab=uitleg', tekst: 'Present simple: he, she, it + s', waarom: 'Daar oefen je eerst korte zinnen.' }]
   },
   'vb-always': {
     snap: P(`Woorden als ${e('always')} en ${e('never')} zoeken een plekje bij het werkwoord. Meestal gaan ze ervoor staan: ${e('I never cry')}.`, `Alleen ${e('am, is')} en ${e('are')} laten zich niet inhalen. Dan gaat het woord erachter staan: ${e('I am never sad')}.`)

@@ -23,7 +23,7 @@ export const HULP = {
       <p>In het programma staat hier dus een gewoon maakcontact. Een kapotte draad lijkt op een open deur. De machine stopt, en dat is veilig.</p>`
   },
   aansluiten: { geen: 'De draden zijn in het beeld te volgen.' },
-  'en-of': {
+  'en-of': { voorkennis: [{ naar: '../logische-schakelingen/index.html', tekst: 'Logische schakelingen', waarom: 'Daar oefen je met de EN-poort en de OF-poort.' }],
     snap: `<p>Zie de sport als een weg van links naar rechts. Elk contact is een ophaalbrug. Een brug die dicht is, kun je over. Een contact dat dicht is, laat stroom door.</p>
       <div data-uh-anim="plc-bruggen"></div>`
   },
@@ -45,8 +45,7 @@ export const HULP = {
   noodstop: { geen: 'De stap geeft de regel met de reden erbij.' },
   merker: { geen: 'De stap vergelijkt twee begrippen en geeft een voorbeeld.' },
   vervolg: [
-    { naar: '../logische-schakelingen/index.html', tekst: 'Logische schakelingen', waarom: 'Dezelfde EN, OF en NIET, maar dan met poorten in plaats van contacten.' },
-    { naar: '../pneumatieklab/index.html', tekst: 'Perslucht en pneumatiek', waarom: 'Daar zie je de kleppen en cilinders die een PLC aanstuurt.' },
-    { naar: '../storingsdiagnoselab/index.html', tekst: 'Storingzoeken', waarom: 'Daar oefen je het zoeken met meten aan een hele installatie.' }
+    { naar: '../pneumatieklab/index.html', tekst: 'Perslucht en pneumatiek', waarom: 'Daar bedien je cilinders met perslucht.' },
+    { naar: '../storingsdiagnoselab/index.html', tekst: 'Storingzoeken', waarom: 'Daar zoek je stap voor stap de fout in een installatie.' }
   ]
 };

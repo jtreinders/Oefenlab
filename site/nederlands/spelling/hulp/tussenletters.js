@@ -3,7 +3,7 @@
 import { anim, Z, P, geen } from '../../../gedeeld/taalbeeld.js';
 
 export default {
-  'vb-lampenkap': {
+  'vb-lampenkap': { voorkennis: [{ naar: 'aan-elkaar-of-los.html?tab=uitleg', tekst: 'Aan elkaar of los?', waarom: 'Daar leer je eerst welke woorden je aan elkaar schrijft.' }],
     snap: P('Je hoort <i>panne</i>, zonder n. Je oor zegt dus niets over de n. Kijk alleen naar het <b>meervoud</b> van het linkerdeel. Eén pan, twee pann<b>en</b>. Dan schrijf je die -en- ook in <i>pannendeksel</i>.', 'Ook als het maar om één pan gaat. De regel telt geen pannen. Hij kijkt alleen naar het woord.')
       + anim('nl-tl-kat', 'Kat heeft het meervoud katten, dus wordt het kattenmand.', [
         ['Een mand voor een kat. Katte- of katten-?', { ...Z(45, 'katte*3 +n:…*g +mand'), a: ['mand', 180, 182, { z: 1.8 }], b: ['kat', 80, 182] }],
@@ -20,5 +20,5 @@ export default {
       ])
   },
   ...geen({ wat: 'De twee tussenletters hebben elk hulp bij het voorbeeld.', 'vb-onweersbui': 'Je hoort de s gewoon; dat staat er al.', 'vb-zonnebloem': 'Er is er maar één van; dat staat er al.', 'vb-groentesoep': 'Een meervoud op -s erbij; dat staat er al.', 'zo-doe-je-het': 'De stappen horen bij de voorbeelden; daar staat de hulp.' }),
-  vervolg: [{ naar: 'aan-elkaar-of-los.html?tab=uitleg', tekst: 'Aan elkaar of los?', waarom: 'Daar oefen je wanneer je een samenstelling maakt.' }]
+  vervolg: [{ naar: 'woordvorming.html?tab=uitleg', tekst: 'Woordvorming', waarom: 'Daar zie je nog meer manieren om een woord te maken.' }]
 }

@@ -10,7 +10,8 @@ export default {
         ['De eigenaar is een jongen: sein.', { ...Z(45, 'sein*3'), p: ['pop', 130, 180], l: ['pijl', 136, 128, { dx: 28, dy: -58 }] }],
         ['Het ding is die Tasche, vrouwelijk. Dat geeft een -e.', { ...Z(45, 'sein*3 +e*6 Tasche'), p: ['pop', 130, 180], t: ['tas', 210, 180], l: ['pijl', 210, 134, { dx: -32, dy: -62 }] }],
         ['Is het ding mannelijk? Dan geen -e: sein Ball.', { ...Z(45, 'sein*3 Tasche:Ball'), p: ['pop', 130, 180], t: ['bal', 210, 180, { z: 1.3 }] }]
-      ])
+      ]),
+    voorkennis: [{ naar: 'lidwoorden.html?tab=uitleg', tekst: 'Lidwoorden: der, die, das, ein, eine', waarom: 'Mein krijgt dezelfde uitgangen als ein. Dat leer je daar.' }]
   },
   ...geen({ 'vb-mein': 'Zelfde punt als bij de uitleg bovenaan, waar de hulp staat.', 'vb-meine': 'Zelfde punt als bij de uitleg bovenaan, waar de hulp staat.', 'vb-unsere': 'Zelfde punt als bij de uitleg bovenaan, waar de hulp staat.', 'vb-ihr': 'De hoofdletter staat bij Let op.' }),
   'vb-eure': {
@@ -29,5 +30,8 @@ export default {
         ['De fiets is van hen samen: ook ihr.', { ...Z(45, 'w:ihr*4 Fahrrad'), f: ['fiets', 230, 180, { z: 1.3 }], a: ['pop', 130, 182, { k: 6 }], b: ['pop', 95, 182, { k: 3 }], c: ['pop', 60, 182, { k: 4 }] }]
       ])
   },
-  vervolg: [{ naar: 'nicht-kein.html?tab=uitleg', tekst: 'nicht of kein', waarom: 'Kein krijgt dezelfde uitgangen als mein.' }]
+  vervolg: [
+    { naar: 'nicht-kein.html?tab=uitleg', tekst: 'nicht of kein', waarom: 'Kein krijgt dezelfde uitgangen als mein.' },
+    { naar: 'mein-kein-naamvallen.html?tab=uitleg', tekst: 'Mein en kein in elke naamval', waarom: 'Daar oefen je mein in alle naamvallen.' }
+  ]
 }

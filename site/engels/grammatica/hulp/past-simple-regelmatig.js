@@ -11,7 +11,8 @@ export default {
         ['Gisteren ligt links van nu. Het is voorbij.', { ...tijdlijn(150, 200), p: ['pop', 80, 140], ...Z(35, 'I walk'), g: T(80, 172, '') }],
         ['Het werkwoord krijgt een stempel: walked.', { ...tijdlijn(150, 200), p: ['pop', 80, 140], ...Z(35, 'I walk +ed*2') }],
         ['Hetzelfde stempel voor iedereen: they walked.', { ...tijdlijn(150, 200), p: ['pop', 80, 140], q: ['pop', 110, 140, { k: 6 }], r: ['pop', 50, 140, { k: 4 }], ...Z(35, 'i:they walk +ed*2') }]
-      ])
+      ]),
+    voorkennis: [{ naar: 'present-simple-s.html?tab=uitleg', tekst: 'Present simple: he, she, it + s', waarom: 'Daar leer je eerst de tegenwoordige tijd.' }]
   },
   'vb-studied': {
     snap: P(`Kijk weer naar de letter vóór de y. Bij ${e('cry')} staat er een r: de y wordt een i, en dan ${e('ed')}: ${e('cried')}.`, `Bij ${e('enjoy')} staat er een o, een klinker. Dan blijft de y: ${e('enjoyed')}. Het is dezelfde regel als bij ${e('cries')} en ${e('enjoys')}.`)

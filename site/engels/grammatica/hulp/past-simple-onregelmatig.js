@@ -10,7 +10,8 @@ export default {
         ['walk trekt een jas aan: + ed.', { ...Z(50, 'walk +ed*2', { x: 95 }), p: ['pop', 80, 180], j: ['jas', 125, 175, { k: 2 }] }],
         ['drink trekt geen jas aan.', { ...Z(50, 'walk +ed*2', { x: 95 }), p: ['pop', 80, 180], j: ['jas', 125, 175, { k: 2 }], ...Z(50, 'dr +i*3 +nk', { x: 265 }), q: ['pop', 265, 180, { k: 6 }] }],
         ['Het verandert vanbinnen: drank.', { ...Z(50, 'walk +ed*2', { x: 95 }), p: ['pop', 80, 180], j: ['jas', 125, 175, { k: 2 }], ...Z(50, 'dr +i:a*1 +nk', { x: 265 }), q: ['pop', 265, 180, { k: 4, arm: 1 }] }]
-      ])
+      ]),
+    voorkennis: [{ naar: 'past-simple-regelmatig.html?tab=uitleg', tekst: 'Past simple: regelmatig (-ed)', waarom: 'Daar leer je eerst de gewone regel met -ed.' }]
   },
   ...geen({ 'vb-went': 'Een vorm om te onthouden; er is niets uit te leggen.', 'vb-saw': 'Een vorm om te onthouden; er is niets uit te leggen.', 'vb-bought': 'Een vorm om te onthouden; er is niets uit te leggen.' }),
   'zo-doe-je-het': {

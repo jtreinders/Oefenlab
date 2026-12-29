@@ -29,5 +29,8 @@ export default {
         ['-chen trekt altijd das aan: das Kätzchen (het katje).', { ...Z(50, '…:das*4 Zeit:Kätz +ung:chen*2'), m: ['magneet', 110, 175, { z: 1.3 }], k: ['kat', 230, 175, { z: .8 }] }]
       ])
   },
-  vervolg: [{ naar: 'nominativ-akkusativ.html?tab=uitleg', tekst: 'Nominativ en Akkusativ', waarom: 'Daar zie je wanneer der verandert in den.' }]
+  vervolg: [
+    { naar: 'nominativ-akkusativ.html?tab=uitleg', tekst: 'Nominativ en Akkusativ', waarom: 'Daar zie je wanneer der verandert in den.' },
+    { naar: 'geslacht-regels.html?tab=uitleg', tekst: 'Der, die of das: de regels', waarom: 'Daar leer je trucs om der, die of das te kiezen.' }
+  ]
 }

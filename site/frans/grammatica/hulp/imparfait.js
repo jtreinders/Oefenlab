@@ -10,7 +10,8 @@ export default {
         ['Eén zomer lang geleden.', { ...Z(35, 'on nageait*3 en_été'), ...tijdlijn(150, 290), a: ['vis', 70, 140, { k: 3 }] }],
         ['En de zomer daarna weer.', { ...Z(35, 'on nageait*3 en_été'), ...tijdlijn(150, 290), a: ['vis', 70, 140, { k: 3 }], b: ['vis', 150, 140, { k: 3 }] }],
         ['En weer. Zo ging het altijd: imparfait.', { ...Z(35, 'on nageait*3 en_été'), ...tijdlijn(150, 290), a: ['vis', 70, 140, { k: 3 }], b: ['vis', 150, 140, { k: 3 }], c: ['vis', 230, 140, { k: 3 }], d: ['balk', 45, 85, { b: 215, k: 1, t: 'altijd weer' }] }]
-      ])
+      ]),
+    voorkennis: [{ naar: 'werkwoorden-ir-re.html?tab=uitleg', tekst: 'Werkwoorden op -ir en -re', waarom: 'Je begint met de vorm bij nous. Die leer je daar.' }]
   },
   'vb-finissaient': {
     snap: P(`Vergeet het hele werkwoord even. Begin altijd bij ${e('nous')}. ${e('Nous choisissons')}: knip ${e('-ons')} eraf en je houdt ${e('choisiss-')} over.`, `Aan dat stuk plak je de nieuwe uitgang: ${e('ils choisissaient')}. Zo weet je zeker dat de dubbele ${e('s')} erin blijft.`)

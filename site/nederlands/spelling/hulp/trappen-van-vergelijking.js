@@ -3,7 +3,7 @@
 import { anim, Z, P, geen } from '../../../gedeeld/taalbeeld.js';
 
 export default {
-  'vb-als': {
+  'vb-als': { voorkennis: [{ naar: 'bijvoeglijk-naamwoord.html?tab=uitleg', tekst: 'Bijvoeglijk naamwoord', waarom: 'Daar leer je eerst hoe je een bijvoeglijk naamwoord schrijft.' }],
     snap: P('Zet twee dingen naast elkaar. Zijn ze <b>gelijk</b>? Dan <i>als</i>: <i>even zwaar als, net zo oud als</i>. Is er een <b>verschil</b>? Dan <i>dan</i>: <i>zwaarder dan, ouder dan</i>.', 'Ezelsbrug: hoor je <b>-er</b> aan het eind? Dan volgt er <i>dan</i>. Ook bij <i>anders</i>: anders <b>dan</b> ik dacht.')
       + anim('nl-tv-hoog', 'Even hoog als bij gelijk, hoger dan bij verschil.', [
         ['Twee bomen, gelijk: even groot als.', { ...Z(45, 'even*4 groot als*4'), a: ['boom', 130, 182, { z: 1.6 }], b: ['boom', 230, 182, { z: 1.6 }], l: ['lijn', 90, 111, { dx: 180, dy: 0 }] }],
@@ -20,5 +20,5 @@ export default {
       ])
   },
   ...geen({ wat: 'De drie trappen staan duidelijk in de tabel.', 'vb-dieper': 'De keuze tussen als en dan staat bij het voorbeeld met even hoog.', 'vb-duurder': 'Een vaste regel voor woorden op een r; dat staat er al.', 'vb-diepst': 'Een vaste regel; dat staat er al.', 'zo-doe-je-het': 'De stappen horen bij de voorbeelden; daar staat de hulp.' }),
-  vervolg: [{ naar: 'bijvoeglijk-naamwoord.html?tab=uitleg', tekst: 'Bijvoeglijk naamwoord', waarom: 'Daar leer je wanneer je letters verdubbelt of weglaat.' }]
+  vervolg: [{ naar: 'stijlfouten.html?tab=uitleg', tekst: 'Stijlfouten', waarom: 'Daar haal je veelgemaakte fouten uit een zin.' }]
 }

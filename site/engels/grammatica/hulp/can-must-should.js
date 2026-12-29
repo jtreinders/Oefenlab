@@ -10,7 +10,8 @@ export default {
         ['Can: de weg is open. Het kan.', { ...Z(35, 'can*1 drive'), v: ['lijn', 14, 180, { dx: 332, dy: 0 }], a: ['auto', 60, 180, { z: 1.4 }], l: ['zon', 300, 90] }],
         ['Must: een stopbord. Je hebt geen keus.', { ...Z(35, 'must*2 stop'), v: ['lijn', 14, 180, { dx: 332, dy: 0 }], a: ['auto', 150, 180, { z: 1.4 }], l: ['zon', 300, 90], b: ['bord', 215, 180, { z: 1.3 }] }],
         ['Should: een wegwijzer. Dit is slim, maar je kiest zelf.', { ...Z(35, 'should*3 turn'), v: ['lijn', 14, 180, { dx: 332, dy: 0 }], a: ['auto', 150, 180, { z: 1.4 }], l: ['zon', 300, 90], w: ['wegwijzer', 230, 180, { z: 1.3, k: 3 }] }]
-      ])
+      ]),
+    voorkennis: [{ naar: 'present-simple-s.html?tab=uitleg', tekst: 'Present simple: he, she, it + s', waarom: 'Daar leer je de s bij he, she en it. Bij can, must en should komt die er juist niet.' }]
   },
   ...geen({ 'vb-can': 'Een kort voorbeeld bij de tabel.', 'vb-must': 'Een kort voorbeeld bij de tabel; het beeld staat bij de uitleg.', 'vb-should': 'Een kort voorbeeld bij de tabel; het beeld staat bij de uitleg.' }),
   'zo-doe-je-het': {
@@ -27,5 +28,7 @@ export default {
         ['Dat doet iemand met plezier.', { a: ['pop', 90, 182, { k: 4 }], b: ['pop', 250, 182, { k: 6, wijst: 1 }], r: ['raam', 305, 140, { z: 1.4 }], h: ['hart', 170, 160] }]
       ])
   },
-  vervolg: [{ naar: 'toekomst.html?tab=uitleg', tekst: 'Toekomst: will en going to', waarom: 'Ook na will komt het hele werkwoord, zonder to en zonder s.' }]
+  vervolg: [
+    { naar: 'woordvolgorde.html?tab=uitleg', tekst: 'Woordvolgorde', waarom: 'Daar oefen je waar elk stukje van de zin hoort.' }
+  ]
 }

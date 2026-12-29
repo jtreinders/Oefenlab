@@ -3,7 +3,7 @@
 import { anim, Z, P, geen } from '../../../gedeeld/taalbeeld.js';
 
 export default {
-  wat: {
+  wat: { voorkennis: [{ naar: 'voltooid-deelwoord.html?tab=uitleg', tekst: 'Voltooid deelwoord', waarom: 'Daar leer je hoe je een voltooid deelwoord maakt.' }],
     snap: P('Zie ze als een tweeling. Ze klinken precies gelijk, maar ze doen iets anders. <i>Noor bestel<b>t</b> een pizza.</i> Dat gebeurt nu: persoonsvorm. <i>Noor heeft een pizza bestel<b>d</b>.</i> Dat is al klaar: voltooid deelwoord.', 'Luister dus niet naar de tweeling, maar kijk wat hij doet in de zin. Staat er al een persoonsvorm, zoals <i>heeft</i>? Dan is de ander het voltooid deelwoord.')
       + anim('nl-hw-pizza', 'Noor bestelt nu een pizza. Even later is hij besteld.', [
         ['Noor bestelt een pizza. Nu bezig: met een t.', { ...Z(40, 'Noor bestel*3 +t*2 pizza'), p: ['pop', 90, 182, { k: 6 }], t: ['telefoon', 125, 170] }],
@@ -20,5 +20,5 @@ export default {
       ])
   },
   ...geen({ 'vb-gebeurt': 'Zelfde punt als bij de uitleg bovenaan, waar de hulp staat.', 'vb-gebeurd': 'Zelfde punt als bij de uitleg bovenaan, waar de hulp staat.', 'vb-verhuist': 'Zelfde punt als bij de uitleg bovenaan, waar de hulp staat.', 'zo-doe-je-het': 'De stappen volgen het schema; de lastige punten staan bij de uitleg en bij wachtten.', boom: 'De beslisboom is zelf al hulp in kleine stappen.' }),
-  vervolg: [{ naar: 'voltooid-deelwoord.html?tab=uitleg', tekst: 'Voltooid deelwoord', waarom: 'Daar oefen je de keuze tussen t en d aan het eind.' }]
+  vervolg: [{ naar: 'engelse-werkwoorden.html?tab=uitleg', tekst: 'Engelse werkwoorden', waarom: 'Daar gebruik je dezelfde regels bij Engelse werkwoorden.' }]
 }

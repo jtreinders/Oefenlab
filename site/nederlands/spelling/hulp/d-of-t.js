@@ -3,7 +3,7 @@
 import { anim, Z, T, P, geen } from '../../../gedeeld/taalbeeld.js';
 
 export default {
-  wat: {
+  wat: { voorkennis: [{ naar: 'meervouden.html?tab=uitleg', tekst: 'Meervouden', waarom: 'Daar oefen je een woord langer maken.' }],
     snap: P('Aan het eind van een woord verstopt de <b>d</b> zich. Je zegt <i>broot</i>, maar er staat <i>brood</i>. Je oor helpt je dus niet.', 'Maak het woord langer. Dan staat de letter niet meer aan het eind en komt hij tevoorschijn: <i>bro<b>d</b>en</i>. Nu hoor je de d. Die schrijf je ook in <i>broo<b>d</b></i>.')
       + anim('nl-dt-brood', 'Bij brood hoor je een t. Bij broden hoor je de d.', [
         ['Je hoort: broot. Is het een d of een t?', { ...Z(45, 'broo*3 +d:?*g'), a: ['brood', 180, 182, { z: 1.4 }], o: ['oor', 60, 180, { z: 1.3 }] }],
@@ -20,5 +20,5 @@ export default {
         ['Dus: web, met een b.', { ...Z(45, 'we*3 +b*2'), o: ['oor', 110, 180, { z: 1.4 }], k: ['vink', 230, 165, { z: 1.3 }] }]
       ])
   },
-  vervolg: [{ naar: 'pv-tegenwoordige-tijd.html?tab=uitleg', tekst: 'Persoonsvorm: tegenwoordige tijd', waarom: 'Bij een persoonsvorm werkt de verlengproef niet. Daar leer je wat je dan doet.' }]
+  vervolg: [{ naar: 'pv-tegenwoordige-tijd.html?tab=uitleg', tekst: 'Persoonsvorm: tegenwoordige tijd', waarom: 'Daar kies je tussen d, t en dt bij werkwoorden.' }]
 }

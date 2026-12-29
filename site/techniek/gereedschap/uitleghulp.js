@@ -4,7 +4,7 @@ import './uitleganimaties.js';
 
 export const HULP = {
   'herkennen-groepen': { geen: 'overzicht; de groepen komen hierna één voor één' },
-  'herkennen-meten': {
+  'herkennen-meten': { voorkennis: [{ naar: '../../rekenen/maten-omrekenen.html', tekst: 'Maten omrekenen', waarom: 'Daar oefen je met millimeters en centimeters.' }],
     snap: `<p>Hoe klein is een tiende van een millimeter? Ongeveer zo dik als <b>één vel papier</b>. Dat zie je niet op een duimstok, want daar zitten de streepjes 1 mm uit elkaar.</p>
       <div data-uh-anim="ger-papier"></div>
 <p>Bij een plank maakt een vel papier niet uit. Bij een as die precies in een gat moet draaien wel.</p>`
@@ -104,5 +104,9 @@ export const HULP = {
       <div data-uh-anim="ger-noodstop"></div>
 <p>Zet de machines daarna niet zelf weer aan. Dat doet je docent, als alles veilig is.</p>`
   },
-  'veilig-mis': { geen: 'één duidelijke instructie' }
+  'veilig-mis': { geen: 'één duidelijke instructie' },
+  vervolg: [
+    { naar: '../verspaningslab/index.html', tekst: 'Draaien, frezen en CNC', waarom: 'Daar werk je met een draaibank en een computergestuurde freesmachine. Dit gaat verder dan de onderbouw.' },
+    { naar: '../laslab/index.html', tekst: 'Lassen', waarom: 'Daar verbind je metaal door het te smelten. Dit gaat verder dan de onderbouw.' }
+  ]
 };
