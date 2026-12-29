@@ -389,6 +389,9 @@ const LABS = [
   techLessen('Zonnepanelen, wind en waterstof', 'duurzame-energielab', 'lessen.js', m => Object.values(m.modules)),
   techLessen('Beton, balken en bruggen', 'bouwtechnieklab', 'lesstof.js', m => Object.values(m.modules)),
   techLessen('Elektrische auto', 'elektrische-voertuigenlab', 'lessen.js', m => Object.values(m.lessen).flatMap(l => l.voorbeelden)),
+  { naam: 'Gelijkrichten, PWM en omvormers', vak: 'techniek', pagina: 'techniek/vermogenselektronicalab/index.html',   // drie beelden komen uit het lab zelf, via registreerHulp
+    stappen: async () => (await laad('site/techniek/vermogenselektronicalab/lessen.js')).modules.flatMap(m => m.stapIds?.length === m.steps.length ? m.stapIds : [`${m.id}: aantal IDs klopt niet`]),
+    hulp: async () => { const m = await laad('site/techniek/vermogenselektronicalab/uitleghulp.js'); m.registreerHulp(window.UitlegHulp); return m.hulp; } },
   techLessen('Schepen: drijven en varen', 'scheepvaarttechnieklab', 'lessen.js', m => m.modules),
   techLessen('Vliegtuig en helikopter', 'luchtvaarttechnieklab', 'lessen.js', m => m.modules),
   techLessen('Robotica', 'roboticalab', 'lessen.js', m => m.modules),
