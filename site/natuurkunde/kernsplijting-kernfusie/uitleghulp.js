@@ -69,5 +69,8 @@ export const HULP = {
   'kf-behoud': { snap: h('Je hoeft de scheikunde hier niet te kennen. Het is tellen, net als met blokjes. Er raakt er geen één kwijt.', 'kf-lego', 'Doe daarna hetzelfde met de onderste getallen, de ladingen.') },
   'kf-massa': { snap: h('Een heel klein beetje massa geeft enorm veel energie. Dat komt door <b>c²</b>: de lichtsnelheid keer zichzelf. Vergelijk het met iets kleins dat je kent.', 'kf-gram') },
   'kf-aarde': { snap: h('Geen enkel materiaal kan tegen 150 miljoen °C. Hoe houd je het hete gas dan vast? Je zorgt dat het <b>niets aanraakt</b>. Dat kan met magneten.', 'kf-ring') },
-  vervolg: [{ naar: '../radioactief-verval/index.html', tekst: 'Radioactief verval', waarom: 'Oefen met halveringstijd en soorten straling.' }]
+  vervolg: [
+    { naar: '../energiebronnen/index.html', tekst: 'Energiebronnen en opslag', waarom: 'Daar vergelijk je een kerncentrale met andere energiebronnen.' },
+    { naar: '../kern-deeltjesprocessen/index.html', tekst: 'Kern- en deeltjesprocessen', waarom: 'Voor vwo: daar reken je met het massadefect en met behoudswetten.' }
+  ]
 };

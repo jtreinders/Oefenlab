@@ -13,7 +13,12 @@ zet('schakeling-wegen', maak({ naam: 'Auto’s op een weg die splitst', hoog: 20
   { tekst: 'Daarna komen ze weer samen. Het zijn er nog steeds vijf.', items: { ...weg, 1: auto(334, 107), 2: auto(317, 107, BLAUW), 3: auto(300, 107), 4: auto(283, 107, BLAUW), 5: auto(262, 107), t: ['tekst', 180, 190, { t: '3 + 2 = 5' }] } }
 ] }));
 export const HULP = {
-  'ohm': {
+  vervolg: [
+    { naar: '../elektriciteit-in-huis/index.html', tekst: 'Elektriciteit in huis', waarom: 'Daar zie je wat een parallelschakeling in een huis betekent.' },
+    { naar: '../sensoren-en-automaten/index.html', tekst: 'Sensoren en automaten', waarom: 'Daar gebruik je een spanningsdeler om een automaat te maken.' },
+    { naar: '../schakelingenlab/elektronica.html', tekst: 'Elektronica en netwerken', waarom: 'Daar ga je verder met diodes, transistors en condensatoren.' }
+  ],
+  'ohm': { voorkennis: [{ naar: '../schakelingenlab/schakelingenlab.html', tekst: 'Schakelingen bouwen', waarom: 'Daar bouw je zelf een schakeling en zie je de stroom lopen.' }],
     snap: `<p>Denk aan een rietje. Hoe harder je zuigt, hoe meer er per seconde doorheen gaat. Dat is als de <b>spanning</b>. Knijp je het rietje dicht, dan gaat er minder door. Dat is als de <b>weerstand</b>.</p>
 <p>Meer spanning geeft dus meer stroom. Meer weerstand geeft minder stroom.</p>
 <div data-uh-anim="sr-rietje"></div>`
@@ -32,7 +37,7 @@ export const HULP = {
   'parallel-stroom': {
     snap: `<p>Denk aan auto’s op een weg die splitst. Er verdwijnt geen auto. Na de splitsing komen ze allemaal weer samen. Met lading gaat het net zo. Wat het knooppunt in gaat, komt er ook weer uit. Tel daarom de stromen van de takken bij elkaar op.</p><div data-uh-anim="schakeling-wegen"></div>`
   },
-  'parallel-formule': {
+  'parallel-formule': { voorkennis: [{ naar: '../../rekenen/rekenen-met-breuken.html', tekst: 'Rekenen met breuken', waarom: 'Daar oefen je breuken optellen.' }],
     snap: `<p>1/R zegt hoe <b>makkelijk</b> de stroom door een tak gaat. Twee takken samen gaan makkelijker dan één. Dus die getallen mag je optellen.</p>
 <p>Daarna wil je weer weten hoe <b>moeilijk</b> het gaat. Daarom doe je nog 1 gedeeld door je uitkomst.</p>
 <div data-uh-anim="sr-makkelijk"></div>`
@@ -49,7 +54,7 @@ export const HULP = {
 <p>Daarom staat de lengte <b>boven</b> de deelstreep en de doorsnede <b>eronder</b>.</p>
 <div data-uh-anim="sr-gang"></div>`
   },
-  'lading': {
+  'lading': { voorkennis: [{ naar: '../energielab/index.html', tekst: 'Energie en vermogen', waarom: 'Daar leer je wat vermogen en energie zijn.' }],
     snap: `<p>Een batterij is als een spaarpot. De capaciteit is wat erin zit. De stroomsterkte is wat je per uur uitgeeft. Met € 20 in de pot en € 4 per uur kom je 20 : 4 = 5 uur vooruit.</p>
 <div data-uh-anim="sr-spaarpot"></div>`
   },

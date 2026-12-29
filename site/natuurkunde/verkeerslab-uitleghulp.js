@@ -76,6 +76,6 @@ export const HULP = {
   'remweg-v2': { geen: 'de formule volgt uit stap 3 en 4, waar de hulp al staat' },
   vervolg: [
     { naar: 'kracht-en-beweging/index.html', tekst: 'Kracht, beweging en energie', waarom: 'Daar leer je meer over F = m · a en traagheid.' },
-    { naar: 'bewegingslab/index.html', tekst: 'Bewegingsdiagrammen', waarom: 'Oefen met snelheid en grafieken.' }
+    { naar: 'impuls-botsingen/index.html', tekst: 'Impuls en botsingen', waarom: 'Voor havo en vwo: daar reken je aan botsingen met impuls.' }
   ]
 };

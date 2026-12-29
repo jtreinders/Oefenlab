@@ -2,9 +2,13 @@
 import './hulpbeelden.js';
 const beeld = n => `<div data-uh-anim="${n}"></div>`;
 export const HULP = {
-  'golf': { snap: `<p>Denk aan een wave in een stadion. Iedereen gaat even staan en weer zitten. De wave gaat het stadion rond, maar niemand loopt mee. Volg één toeschouwer met je ogen en vergelijk zijn beweging met de richting van de wave.</p>${beeld('go-wave')}`,
+  vervolg: [
+    { naar: '../sterrenlicht/index.html', tekst: 'Sterrenlicht', waarom: 'Daar gebruik je het dopplereffect om de snelheid van een ster te vinden.' },
+    { naar: '../spectrumlab/index.html', tekst: 'Spectrum van waterstof', waarom: 'Voor vwo: daar zie je dat licht een golf is, maar ook uit pakketjes bestaat.' }
+  ],
+  'golf': { voorkennis: [{ naar: '../trillingen/index.html', tekst: 'Trillingen', waarom: 'Elk punt van een golf trilt. Daar leer je wat T, f en de amplitude zijn.' }], snap: `<p>Denk aan een wave in een stadion. Iedereen gaat even staan en weer zitten. De wave gaat het stadion rond, maar niemand loopt mee. Volg één toeschouwer met je ogen en vergelijk zijn beweging met de richting van de wave.</p>${beeld('go-wave')}`,
     meer: '<p>Een kurk op het water gaat bijna alleen op en neer als er een golf langskomt. De golf brengt wel energie over. Dat merk je als een grote golf op het strand slaat.</p>' },
-  'longitudinaal': { snap: `<p>Stel je een rij mensen voor. De eerste geeft een duwtje, en iedereen geeft dat door. Iedereen gaat even naar voren en weer terug. Het duwtje loopt door tot het eind van de rij.</p>${beeld('go-duw')}`,
+  'longitudinaal': { voorkennis: [{ naar: '../geluidlab.html', tekst: 'Geluid', waarom: 'Daar zie je hoe geluid door de lucht gaat.' }], snap: `<p>Stel je een rij mensen voor. De eerste geeft een duwtje, en iedereen geeft dat door. Iedereen gaat even naar voren en weer terug. Het duwtje loopt door tot het eind van de rij.</p>${beeld('go-duw')}`,
     meer: '<p>In een vacuüm zijn er geen deeltjes om het duwtje door te geven. Daarom gaat geluid daar niet door. Licht heeft geen deeltjes nodig en komt wel door de ruimte.</p>' },
   'snelheid': { snap: `<p>Denk aan een trein die langs een paal rijdt. De snelheid is het aantal wagons per seconde keer de lengte van één wagon. Bij een golf is één golflengte een wagon.</p>${beeld('go-trein')}`,
     meer: '<p>De golfsnelheid hangt af van de stof waar de golf doorheen gaat. De frequentie hangt af van de bron. Gaat geluid van lucht naar water, dan blijft f gelijk en wordt v groter. De golflengte wordt dan dus ook groter.</p>' },
@@ -22,7 +26,7 @@ export const HULP = {
     meer: '<p>Is één kant dicht, dan zijn de frequenties 1, 3, 5 … keer de grondtoon. De even tonen ontbreken. Een buis die aan één kant dicht is, klinkt ook lager dan een open buis van dezelfde lengte. λ is dan 4ℓ in plaats van 2ℓ.</p><p>In het echt ligt de buik net buiten het open eind. Dat stukje laten we hier weg.</p>' },
   'interferentie': { snap: `<p>Twee mensen gaan op en neer. Gelijk op: samen een grote beweging. Om de beurt: samen niets. Zo komen ook twee golven in P aan.</p><p>Het wegverschil bepaalt of ze gelijk aankomen. Eén golflengte verder is weer gelijk. Een halve golflengte verder is om de beurt.</p>${beeld('go-samen')}`,
     meer: '<p>Een koptelefoon met ruisonderdrukking gebruikt dit. Een microfoon meet het geluid van buiten. De koptelefoon maakt hetzelfde geluid in tegenfase. Samen blijft er weinig over.</p>' },
-  'tralie': { snap: `<p>Schuin naar voren lopen de golven niet meer gelijk. Elke spleet loopt een stukje achter op zijn buur. Bij één hoek is dat stukje precies één golflengte. Dan lopen ze weer gelijk en versterken ze elkaar.</p>${beeld('go-samen')}`,
+  'tralie': { voorkennis: [{ naar: '../../wiskunde/goniometrielab.html', tekst: 'Sinus, cosinus, tangens', waarom: 'Daar oefen je rekenen met de sinus.' }], snap: `<p>Schuin naar voren lopen de golven niet meer gelijk. Elke spleet loopt een stukje achter op zijn buur. Bij één hoek is dat stukje precies één golflengte. Dan lopen ze weer gelijk en versterken ze elkaar.</p>${beeld('go-samen')}`,
     meer: '<p>Rood licht heeft een grotere golflengte dan blauw en wordt daarom verder afgebogen. Wit licht valt zo uiteen in kleuren. Zo onderzoek je het licht van een ster of een lamp.</p><p>De grootste orde vind je met sin α = 1: n kan niet groter zijn dan d/λ.</p>' },
   'doppler': { snap: `<p>Kijk naar een zwemmende eend. Hij gaat zijn eigen golven achterna. Voor hem liggen de golven dicht op elkaar. Achter hem liggen ze ver uit elkaar.</p>${beeld('go-eend')}`,
     meer: '<p>De golven zelf gaan niet sneller. Alleen de afstand ertussen verandert. Een flitspaal met radar en een echo van de bloedstroom gebruiken dit om een snelheid te meten.</p>' },

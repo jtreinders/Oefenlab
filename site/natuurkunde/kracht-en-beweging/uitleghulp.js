@@ -89,7 +89,8 @@ export const HULP = {
 <div data-uh-anim="kb-steedsminder"></div>` },
   newton3: { snap: `<p>Zijn de krachten even groot, waarom beweegt er dan iets? Omdat ze op <b>twee verschillende</b> dingen werken.</p><div data-uh-anim="kb-bootjes"></div><p>Kijk dus steeds naar één bootje. Daar werkt maar één van de twee krachten op.</p>` },
   vervolg: [
-    { naar: '../verkeerslab.html', tekst: 'Remweg en veiligheid', waarom: 'Gebruik kracht en vertraging bij remmen en botsen.' },
-    { naar: '../energielab/index.html', tekst: 'Energie en vermogen', waarom: 'Hoeveel energie gebruik je per seconde?' }
+    { naar: '../verkeerslab.html', tekst: 'Remweg en veiligheid', waarom: 'Daar gebruik je kracht en energie bij remmen en botsen.' },
+    { naar: '../energielab/index.html', tekst: 'Energie en vermogen', waarom: 'Daar reken je met energie en vermogen van apparaten.' },
+    { naar: '../arbeid-en-energie/index.html', tekst: 'Arbeid en energie', waarom: 'Voor havo en vwo: daar reken je met schuine krachten, veren en wrijving.' }
   ]
 };

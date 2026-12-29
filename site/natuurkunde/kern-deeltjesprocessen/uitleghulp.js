@@ -441,9 +441,8 @@ export const HULP = {
   },
 
   vervolg: [
-    { naar: '../relativiteit/index.html', tekst: 'Relativiteit', waarom: 'Daar reken je met deeltjes die bijna de lichtsnelheid hebben.' },
-    { naar: '../kernsplijting-kernfusie/index.html', tekst: 'Kernsplijting en kernfusie', waarom: 'Daar zie je hoe een kerncentrale en een fusiereactor de bindingsenergie gebruiken.' },
-    { naar: '../quantummechanicalab.html', tekst: 'Quantummechanica', waarom: 'Daar ga je verder met deeltjes die zich als golven gedragen.' }
+    { naar: '../quantummechanicalab.html', tekst: 'Quantummechanica', waarom: 'Daar ga je verder met deeltjes die zich als golven gedragen.' },
+    { naar: '../medische-beeldvorming/index.html', tekst: 'Medische beeldvorming', waarom: 'Daar zie je hoe een PET-scan het verdwijnen van een positron en een elektron gebruikt.' }
   ]
 };
 
