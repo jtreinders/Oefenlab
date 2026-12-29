@@ -3,7 +3,9 @@
 import fnmatch
 import importlib.util
 import os
+import shlex
 import subprocess
+import sys
 import tempfile
 from pathlib import Path
 import unittest
@@ -54,6 +56,51 @@ class Configuratie(unittest.TestCase):
                 bezoek(doel, stack + [naam])
         for naam in graph:
             bezoek(naam, [])
+
+    def test_kaartpublicatiecli_parseert_de_werkelijke_workflowaanroepen(self):
+        # Voer de argparse-definities zelf uit met de argumenten uit de YAML.
+        # Stop meteen na parse_args: geen netwerk/SFTP of publicatiecode.
+        # --help alleen volstaat niet, want argparse kan daarmee foute keuzes overslaan.
+        parser_proef = """
+import argparse, runpy, sys
+from pathlib import Path
+pad, *argumenten = sys.argv[1:]
+sys.path.insert(0, str(Path(pad).parent))
+sys.argv = [pad, *argumenten]
+origineel = argparse.ArgumentParser.parse_args
+def alleen_parse(self, *a, **k):
+    origineel(self, *a, **k)
+    raise SystemExit(0)
+argparse.ArgumentParser.parse_args = alleen_parse
+runpy.run_path(pad, run_name='__main__')
+raise SystemExit('CLI-parser niet aangeroepen')
+"""
+        waarden = {
+            '$KAART': 'zuidhorn', '$MANIFEST_SHA': '1' * 64,
+            '$PATCH_SHA': '2' * 64, '$RUNTIME_SHA': '3' * 64,
+            '$COMMIT': '4' * 40, '$BRONCOMMIT': '4' * 40,
+            '$RUNNER_TEMP/kaartpakket': '/tmp/kaartpakket',
+            '$RUNNER_TEMP/stadspatch': '/tmp/stadspatch',
+        }
+        for workflow, mapnaam, script, leesactie, schrijfacties in (
+                ('kaart-publicatie.yml', 'publicatie', 'publiceer.py', 'controleer', ('publiceren',)),
+                ('kaart-stadspatch.yml', 'stadspatch', 'publiceer_stad.py', 'controleren', ('publiceren', 'herstellen'))):
+            pad = ROOT / 'bronnen/voorrang-in-de-stad' / mapnaam / script
+            for jobnaam, verwacht in (
+                    ('controleren', [leesactie]), ('publiceren', [leesactie, '$ACTIE' if len(schrijfacties) > 1 else schrijfacties[0]])):
+                regels = [shlex.split(regel) for stap in WORKFLOWS[workflow]['jobs'][jobnaam]['steps']
+                          for regel in stap.get('run', '').splitlines()
+                          if regel.strip().startswith(f'python "$SCRIPT/{script}" ')]
+                self.assertEqual(len(regels), len(verwacht), (workflow, jobnaam))
+                for regel, werkwoord in zip(regels, verwacht):
+                    for actie in schrijfacties if regel[2] == '$ACTIE' else (regel[2],):
+                        args = [actie if token == '$ACTIE' else waarden.get(token, token) for token in regel[2:]]
+                        self.assertFalse(any('$' in token for token in args), args)
+                        resultaat = subprocess.run([sys.executable, '-c', parser_proef, str(pad), *args],
+                                                   capture_output=True, text=True, timeout=10)
+                        self.assertEqual(resultaat.returncode, 0, (workflow, jobnaam, args, resultaat.stderr))
+                    # De leescontrole mag niet per ongeluk een schrijvende actie worden.
+                    self.assertEqual(regel[2], werkwoord, (workflow, jobnaam, regel))
 
     def test_een_publicatiejob_en_gedeelde_groep(self):
         writers = []

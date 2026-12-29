@@ -142,7 +142,7 @@ jobs:
         run: |
           set -euo pipefail
           COMMIT=$(python "$SCRIPT/artifact.py" "$KAART" "$BOUWRUN" "$MANIFEST_SHA" "$RUNNER_TEMP/kaartpakket")
-          python "$SCRIPT/publiceer.py" controleren "$KAART" --map "$RUNNER_TEMP/kaartpakket" --manifest-sha "$MANIFEST_SHA" --runtime-sha "$RUNTIME_SHA" --commit "$COMMIT"
+          python "$SCRIPT/publiceer.py" controleer "$KAART" --map "$RUNNER_TEMP/kaartpakket" --manifest-sha "$MANIFEST_SHA" --runtime-sha "$RUNTIME_SHA" --commit "$COMMIT"
 
   publiceren:
     needs: verzoek
@@ -182,7 +182,7 @@ jobs:
         run: |
           set -euo pipefail
           COMMIT=$(python "$SCRIPT/artifact.py" "$KAART" "$BOUWRUN" "$MANIFEST_SHA" "$RUNNER_TEMP/kaartpakket")
-          python "$SCRIPT/publiceer.py" controleren "$KAART" --map "$RUNNER_TEMP/kaartpakket" --manifest-sha "$MANIFEST_SHA" --runtime-sha "$RUNTIME_SHA" --commit "$COMMIT"
+          python "$SCRIPT/publiceer.py" controleer "$KAART" --map "$RUNNER_TEMP/kaartpakket" --manifest-sha "$MANIFEST_SHA" --runtime-sha "$RUNTIME_SHA" --commit "$COMMIT"
           echo "commit=$COMMIT" >> "$GITHUB_OUTPUT"
       - name: SFTP-bibliotheek installeren
         run: pip install 'paramiko==3.5.1'
