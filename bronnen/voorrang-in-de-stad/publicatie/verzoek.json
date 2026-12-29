@@ -1,10 +1,10 @@
 {
   "schema": "oefenlab-kaartverzoek-v1",
-  "verzoek_id": "2026-12-29-ameland-publicatie-001",
+  "verzoek_id": "2026-12-29-drachten-publicatie-001",
   "actie": "publiceren",
-  "kaart": "ameland",
+  "kaart": "drachten",
   "bouwrun": "52573130649",
-  "manifest_sha256": "88c5f7ca2a2dfc50d3567cc051de94102652670af1e652ee93e94ce902655e76",
+  "manifest_sha256": "e69df12961bad7e41d6e922b37fa7165010b2297759a94692479e8bea252e9cc",
   "runtime_sha256": "9bb436d1ab81a3ad914ba92adccbb47fa06de5e6682e7e508d6fa26d205d6f60",
   "bevestig": "PUBLICEREN_KAART"
 }
