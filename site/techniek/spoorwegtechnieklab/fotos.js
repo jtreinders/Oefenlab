@@ -5,5 +5,11 @@ export const fotos = {
     titel: "Stroomafnemers op het dak van een bergtrein",
     tekst: "De beugels drukken tegen de draden boven de trein en nemen zo stroom af. Deze Zwitserse Jungfraubahn heeft twee stroomafnemers naast elkaar, omdat zij op driefasige wisselstroom rijdt. Een Nederlandse trein rijdt op gelijkstroom of eenfasige wisselstroom. Daarvoor hangt er per spoor één bovenleiding.",
     maker: "Spsmiler", licentie: 'publiek domein', pagina: "https://commons.wikimedia.org/wiki/File:Jungfraubahn_close-up_both_pantographs.jpg"
+  },
+  "remweg": {
+    src: 'foto/zandstrooier.webp', w: 960, h: 720,
+    titel: "Zandstrooier bij het wiel van een locomotief",
+    tekst: "Rechts onder zie je een gebogen pijp die vlak voor het wiel uitkomt. Daardoor valt zand op de rail als die glad is. Het wiel krijgt dan meer grip.",
+    maker: "Florian Pépellin", licentie: 'CC BY-SA 4.0', pagina: "https://commons.wikimedia.org/wiki/File:Essieu_et_sablière_de_BB_22200_en_Savoie_(août_2022)_1.JPG"
   }
 };
