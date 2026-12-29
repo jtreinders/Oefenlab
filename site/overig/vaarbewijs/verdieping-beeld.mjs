@@ -20,7 +20,7 @@ export function extraBeeld(v){
    const x=v.vorm==='wimpel'?130:245;
    inner+=`<path d="M${x} 176V43" stroke="${nacht?'#97acb9':'#445a6a'}" stroke-width="4"/>`;
    if(v.vorm==='kegel'&&v.kleur==='zwart')inner+='<path d="M245 78V176H325Z" fill="#faf8f3" stroke="#445a6a"/>';for(let i=0;i<v.aantal;i++)inner+=teken(x,56+i*48,v.vorm,v.kleur);
-   desc=`${nacht?'Nacht':'Dag'}: ${v.aantal} ${v.kleur==='wit'&&!(v.aantal===1&&v.vorm==='licht')?'witt':v.kleur==='zwart'?'zwart':v.kleur}${v.aantal===1 && v.vorm==='licht'?'':'e'} ${v.aantal===1?v.vorm:v.vorm==='licht'?'lichten':v.vorm==='bol'?'bollen':v.vorm+'s'} op een schematisch schip. Alleen het relevante teken is uitgelicht.`;
+   desc=`${nacht?'Nacht':'Dag'}: ${v.aantal} ${v.aantal===1&&v.vorm==='licht'?v.kleur:({wit:'witte',zwart:'zwarte',rood:'rode',blauw:'blauwe',groen:'groene'})[v.kleur]} ${v.aantal===1?v.vorm:v.vorm==='licht'?'lichten':v.vorm==='bol'?'bollen':v.vorm+'s'} op een schematisch schip. Alleen het relevante teken is uitgelicht.`;
   }
  }else if(v.groep==='doorgang'){
   inner='<rect width="480" height="300" fill="#b9dded"/><rect width="105" height="300" fill="#acbd92"/><rect x="375" width="105" height="300" fill="#acbd92"/>';

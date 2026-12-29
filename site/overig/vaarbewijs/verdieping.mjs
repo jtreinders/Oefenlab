@@ -73,3 +73,22 @@ export const extraHulp={
  seinen:{snap:'<p>Op de tijdlijn zijn lange stoten vier keer zo breed als korte. De witte ruimte tussen gekleurde balken is de stilte. Lees de balken van links naar rechts.</p>'},
  rijn:{snap:'<p>Stroomopwaarts en stroomafwaarts zijn tegengesteld. Grote opvaart moet onder RPR een geschikte weg voor afvaart vrijlaten. Als kleine boot moet je vooral ruimte geven.</p>',meer:'<p>De hoofdregel kan door een bijzondere situatie anders uitpakken. Kijk op kaarten welk reglement geldt en let op verkeersaanwijzingen.</p>'}
 };
+
+export function situatieNaam(q){
+ const v=q.beeld;
+ if(v.groep==='daglicht'){
+  if(v.vorm==='werk')return 'Werkzaamheden · ruiten en bol';
+  if(v.vorm==='veer')return 'Veerpont · nacht';
+  const kleur=v.kleur;
+  return (v.nacht?'Nacht · ':'Dag · ')+v.aantal+' '+kleur+' ('+v.vorm+')';
+ }
+ if(v.groep==='doorgang')return v.soort+' · '+v.lichten.join(' / ');
+ if(v.groep==='seinen')return v.nood?'Noodteken overdag':v.stoten.map(t=>t===4?'lang':t===1?'kort':'zeer kort').join(' – ');
+ if(v.scene==='cross')return 'Kruisen · '+v.a+' / '+v.b;
+ if(v.scene==='bank')return 'Kruisen · stuurboordzijde';
+ if(v.scene==='wind')return 'Zeilboten · oplopen';
+ if(v.scene==='overtake')return 'Motorboten · oplopen';
+ if(v.scene==='haven')return 'Van haven naar hoofdvaarwater';
+ if(v.scene==='blauw')return 'Blauw bord · '+(q.feedback.startsWith('RPR')?'RPR':'BPR');
+ return 'Opvaart en afvaart · '+(v.klein?'klein/groot':'groot/groot');
+}

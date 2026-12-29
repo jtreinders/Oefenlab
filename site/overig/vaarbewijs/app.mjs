@@ -1,6 +1,6 @@
 import '../../gedeeld/uitleghulp.js';
 import {onderwerpen,bronnen,nl,marge,vector,ronde,afbouw,lichtSector,ontmoeten} from './model.mjs';
-import {extraCases,extraOnderwerpen} from './verdieping.mjs';
+import {extraCases,extraOnderwerpen,situatieNaam} from './verdieping.mjs';
 import {extraBeeld} from './verdieping-beeld.mjs';
 import {HULP} from './uitleghulp.mjs';
 const $=s=>document.querySelector(s);
@@ -12,7 +12,7 @@ const save=()=>{try{localStorage.setItem('vaarbewijs-voortgang',JSON.stringify(v
 let TAB=['vrij','uitleg','oefen'].includes(new URLSearchParams(location.search).get('tab'))?new URLSearchParams(location.search).get('tab'):'vrij';
 let extraGroep='daglicht', extraIndex=0;
 let les=0, V={type:'diepte',ruimte:2.4,boot:1.3,vaart:5,stroom:2,koers:0,stroomrichting:90,peil:1,hoek:45}, R=null;
-const controls=[{id:'diepte',label:'Vrije ruimte onder de kiel'},{id:'brug',label:'Vrije ruimte onder een brug'},{id:'vector',label:'Koers en stroom'},{id:'sluis',label:'Waterstand in een sluis'},{id:'licht',label:'Navigatieverlichting rondom een schip'}, {id:'extra',label:'Vaarregels en signalen verkennen'}];
+const controls=[{id:'diepte',label:'Vrije ruimte onder de kiel'},{id:'brug',label:'Vrije ruimte onder een brug'},{id:'vector',label:'Koers en stroom'},{id:'sluis',label:'Waterstand in een sluis'},{id:'licht',label:'Navigatieverlichting rondom een schip'}, {id:'extra',label:'Vaarregels en seinen'}];
 const svg=(inner,desc)=>`<svg viewBox="0 0 480 300" role="img" aria-label="${esc(desc)}" xmlns="http://www.w3.org/2000/svg"><defs><marker id="arr" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto"><path d="M0 0L8 4 0 8Z" fill="#334155"/></marker></defs><rect width="480" height="300" fill="#eef5fb" rx="8"/>${inner}</svg>`;
 const boot=(x,y,w=100)=>`<g transform="translate(${x} ${y})"><path d="M0 0 H${w} L${w-12} 18 H12Z" fill="#475569"/><rect x="${w*.3}" y="-18" width="${w*.4}" height="18" rx="3" fill="#f3f6fb" stroke="#475569"/></g>`;
 const label=(x,y,t,anchor='middle')=>`<text x="${x}" y="${y}" text-anchor="${anchor}" font-family="sans-serif" font-size="15" font-weight="600" fill="#25364b">${esc(t)}</text>`;
@@ -105,7 +105,7 @@ function renderVrij(){
 }
 function renderExtra(){
  const cases=extraCases[extraGroep], vraag=cases[extraIndex];
- werk.innerHTML=`<section class="card"><h2>Vrij proberen</h2><p>Verken voorbeelden van tekens en voorrangsregels. Geen score; wissel de situatie om verschillen te zien.</p><div class="pick"><label for="model" class="picklabel">Kies een model</label><select id="model" data-onderdeel>${controls.map(t=>`<option value="${t.id}" ${t.id==='extra'?'selected':''}>${t.label}</option>`).join('')}</select></div><div class="pick"><label for="extra-groep">Onderwerp</label><select id="extra-groep">${extraOnderwerpen.map(t=>`<option value="${t.id}" ${t.id===extraGroep?'selected':''}>${t.titel}</option>`).join('')}</select></div><div class="pick"><label for="extra-situatie">Situatie</label><select id="extra-situatie">${cases.map((t,i)=>`<option value="${i}" ${i===extraIndex?'selected':''}>Situatie ${i+1}</option>`).join('')}</select></div><p>${esc(vraag.tekst)}</p><div class="fb info"><strong>${esc(vraag.opties[vraag.goed])}</strong><p>${esc(vraag.feedback)}</p></div><p class="small"><a href="${bronnen[extraOnderwerpen.find(o=>o.id===extraGroep).bron]}">Bekijk de officiële bron</a></p></section>`;
+ werk.innerHTML=`<section class="card"><h2>Vrij proberen</h2><p>Verken voorbeelden van tekens en voorrangsregels. Geen score; wissel de situatie om verschillen te zien.</p><div class="pick"><label for="model" class="picklabel">Kies een model</label><select id="model" data-onderdeel>${controls.map(t=>`<option value="${t.id}" ${t.id==='extra'?'selected':''}>${t.label}</option>`).join('')}</select></div><div class="pick"><label for="extra-groep">Onderwerp</label><select id="extra-groep">${extraOnderwerpen.map(t=>`<option value="${t.id}" ${t.id===extraGroep?'selected':''}>${t.titel}</option>`).join('')}</select></div><div class="pick"><label for="extra-situatie">Situatie</label><select id="extra-situatie">${cases.map((t,i)=>`<option value="${i}" ${i===extraIndex?'selected':''}>${i+1}. ${esc(situatieNaam(t))}</option>`).join('')}</select></div><p>${esc(vraag.tekst)}</p><div class="fb info"><strong>${esc(vraag.opties[vraag.goed])}</strong><p>${esc(vraag.feedback)}</p></div><p class="small"><a href="${bronnen[extraOnderwerpen.find(o=>o.id===extraGroep).bron]}">Bekijk de officiële bron</a></p></section>`;
  $('#model').onchange=e=>{V.type=e.target.value;renderVrij()};
  $('#extra-groep').onchange=e=>{extraGroep=e.target.value;extraIndex=0;renderExtra();$('#extra-groep').focus()};
  $('#extra-situatie').onchange=e=>{extraIndex=Number(e.target.value);renderExtra();$('#extra-situatie').focus()};
@@ -120,7 +120,7 @@ function renderUitleg(){
  $('#volgende').onclick=()=>{les++;renderUitleg();$('#volgende').disabled?$('#vorige').focus():$('#volgende').focus()};
  window.UitlegHulp.koppel({gaNaar:id=>{const i=onderwerpen.findIndex(o=>o.id===id);if(i>=0){les=i;renderUitleg()}}});
  draw(voorbeeld,true);
- if(extraCases[o.id]){const caseSelect=document.createElement('select');caseSelect.id='uitleg-situatie';caseSelect.setAttribute('aria-label','Kies een uitlegvoorbeeld');caseSelect.innerHTML=extraCases[o.id].map((q,i)=>'<option value="'+i+'">Voorbeeld '+(i+1)+'</option>').join('');const box=document.createElement('div');box.className='step';const label=document.createElement('label');label.htmlFor=caseSelect.id;label.textContent='Bekijk een voorbeeld';const uitleg=document.createElement('p');const show=()=>{const q=extraCases[o.id][Number(caseSelect.value)];uitleg.textContent=q.tekst+' '+q.feedback;draw(q.beeld,true)};caseSelect.onchange=show;box.append(label,caseSelect,uitleg);werk.querySelector('.wstep').after(box);show();}
+ if(extraCases[o.id]){const caseSelect=document.createElement('select');caseSelect.id='uitleg-situatie';caseSelect.setAttribute('aria-label','Kies een uitlegvoorbeeld');caseSelect.innerHTML=extraCases[o.id].map((q,i)=>'<option value="'+i+'">'+(i+1)+'. '+esc(situatieNaam(q))+'</option>').join('');const box=document.createElement('div');box.className='step';const label=document.createElement('label');label.htmlFor=caseSelect.id;label.textContent='Bekijk een voorbeeld';const uitleg=document.createElement('p');const show=()=>{const q=extraCases[o.id][Number(caseSelect.value)];uitleg.textContent=q.tekst+' '+q.feedback;draw(q.beeld,true)};caseSelect.onchange=show;box.append(label,caseSelect,uitleg);werk.querySelector('.wstep').after(box);show();}
 }
 function start(id){R={id,vragen:ronde(id),i:0,goed:0,fout:0,hints:0,s:0,streak:0,antwoord:null,hadFout:false,gezienHint:false,klaar:false,res:[]};setTab('oefen');werk.querySelector('.choice')?.focus()}
 function renderOefen(){
