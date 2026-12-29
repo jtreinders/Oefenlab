@@ -1,6 +1,10 @@
 {
   "schema": "oefenlab-stadspatchverzoek-v1",
-  "verzoek_id": "2026-12-29-groningen-bouw-001",
-  "actie": "bouwen",
-  "stad": "groningen"
+  "verzoek_id": "2026-12-29-groningen-publicatie-001",
+  "actie": "publiceren",
+  "stad": "groningen",
+  "bouwrun": "52537611150",
+  "patch_sha256": "0ca6a6a29ec4d14aab2c804e24640c50173cb82df2404a7b2d7e17df41cbbdbe",
+  "runtime_sha256": "6c105a9e13ebe7f236674ed6bdcd56d699239a8e1bc9e4d2734dab55bcbb707a",
+  "bevestig": "PUBLICEREN_STADSPATCH"
 }
