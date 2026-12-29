@@ -30,7 +30,7 @@ export const HULP = {
   'cs-weg': { geen: 'De pijlen in de tekening laten de weg van de stoom zien.' },
   'cs-schuif': { geen: 'Zet het beeld op Vertraag en volg de schuif. Dat is duidelijker dan een los plaatje.' },
   'cs-receiver': { geen: 'De druk in de receiver staat bij de meetwaarden en in de tekening.' },
-  'cs-groot': { snap: `<p>Hoe kan stoom met lage druk nog flink duwen? Druk is kracht per stukje oppervlak. Heb je meer stukjes, dan heb je ook meer kracht.</p>
+  'cs-groot': { voorkennis: [{ naar: 'index.html', tekst: 'Stoom en warmte', waarom: 'Daar zie je eerst hoe een stoommachine met één cilinder werkt.' }], snap: `<p>Hoe kan stoom met lage druk nog flink duwen? Druk is kracht per stukje oppervlak. Heb je meer stukjes, dan heb je ook meer kracht.</p>
       <div data-uh-anim="cs-duwen"></div>
       <p>Daarom is de lagedrukcilinder altijd de grootste van de twee.</p>` },
   'cs-warmte': { snap: `<p>Waarom is een koude cilinderwand zo slecht? Denk aan een badkamer. De spiegel is koud en beslaat.</p>
@@ -38,7 +38,6 @@ export const HULP = {
       <p>Water duwt geen zuiger weg. Stoom die op de wand neerslaat, heb je dus voor niets gemaakt.</p>` },
   'cs-krukken': { geen: 'Zet de animatie stil als één zuiger aan het eind van zijn slag is. De andere staat dan ongeveer in het midden.' },
   vervolg: [
-    { naar: 'index.html', tekst: 'Stoom en warmte', waarom: 'De gewone stoommachine met één cilinder en de stirlingmotor.' },
-    { naar: '../turbinelab/index.html', tekst: 'Turbines en centrales', waarom: 'Een turbine laat stoom in nog veel meer stappen uitzetten.' }
+    { naar: '../turbinelab/index.html', tekst: 'Turbines en centrales', waarom: 'Daar draait stoom een wiel rond, zonder zuigers.' }
   ]
 };

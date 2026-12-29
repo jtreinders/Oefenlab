@@ -11,7 +11,7 @@ export const HULP = {
       <div data-uh-anim="stoom-ruimte"></div>
       <p>In een dichte ketel is die ruimte er niet. Dan loopt de druk op.</p>`
   },
-  'druk-kookpunt': {
+  'druk-kookpunt': { voorkennis: [{ naar: '../../natuurkunde/waterlab/index.html', tekst: 'Water', waarom: 'Daar zie je hoe water verdampt en condenseert.' }],
     snap: `<p>Water kookt als er bellen van damp in het water kunnen groeien. De druk op het water werkt dat tegen.</p>
       <div data-uh-anim="stoom-dampbel"></div>
       <p>Andersom werkt het ook. Hoog in de bergen is de luchtdruk lager. Daar kookt water al onder de 100 °C.</p>`
@@ -47,7 +47,7 @@ export const HULP = {
       <div data-uh-anim="stoom-sjaal"></div>
       <p>In de motor is het geen stof maar bijvoorbeeld fijn gaas van metaal. Dat neemt snel warmte op en geeft die ook snel weer af.</p>`
   },
-  carnot: {
+  carnot: { voorkennis: [{ naar: '../../natuurkunde/gaslab.html', tekst: 'Gassen en druk', waarom: 'Daar oefen je met temperaturen in kelvin.' }],
     snap: `<p>Waarom moet het in <strong>kelvin</strong>? De formule deelt twee temperaturen op elkaar. Dat kan alleen op een schaal die bij het echte nulpunt begint. 0 °C is dat niet: het kan nog veel kouder.</p>
       <div data-uh-anim="stoom-nulpunt"></div>
       <p>Neem een hete kant van 327 °C en een koude kant van 27 °C.</p>

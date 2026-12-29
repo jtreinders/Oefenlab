@@ -129,7 +129,6 @@ export const HULP = {
   'fase-nadering': { geen: 'Hoe flaps lift geven, staat uitgelegd bij Flaps, slats en spoilers.' },
   'fase-uitrol': { geen: 'De stap legt het verband uit. Een oefenvraag gaat hierover.' },
   vervolg: [
-    { naar: '../scheepvaarttechnieklab/index.html', tekst: 'Schepen: drijven en varen', waarom: 'Daar werkt een schroef in water in plaats van in lucht.' },
-    { naar: '../turbinelab/index.html', tekst: 'Turbines en centrales', waarom: 'Daar draait een turbine om stroom te maken.' }
+    { naar: '../turbinelab/index.html', tekst: 'Turbines en centrales', waarom: 'Daar zie je de straalmotor van binnen.' }
   ]
 };

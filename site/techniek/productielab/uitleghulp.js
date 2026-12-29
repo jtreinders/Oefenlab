@@ -53,7 +53,7 @@ export const HULP = {
   'knelpunt-versnellen': { geen: 'Een onderzoeksopdracht. Hulp zou de uitkomst verklappen.' },
   'knelpunt-stilstand': { geen: 'Een onderzoeksopdracht. Hulp zou de uitkomst verklappen.' },
   'oee-beschikbaarheid': { geen: 'De stap geeft één deling. Het hele rekenvoorbeeld staat bij de volgende stap.' },
-  'oee-vermenigvuldigen': {
+  'oee-vermenigvuldigen': { voorkennis: [{ naar: '../../rekenen/procenten.html', tekst: 'Procenten', waarom: 'Daar oefen je met deel, geheel en percentage.' }],
     snap: `<p>Waarom vermenigvuldigen? Omdat elk verlies af gaat van wat er <strong>nog over</strong> was. Een machine zou in 10 uur 1000 producten kunnen maken.</p>
       <div data-uh-anim="prod-overhouden"></div>
       <div class="tabelvak"><table><thead><tr><th>Verlies</th><th>Fractie</th><th>Nog over</th></tr></thead><tbody>
@@ -76,7 +76,7 @@ export const HULP = {
   },
   'camera-onderzoek': { geen: 'Een onderzoeksopdracht. Hulp zou de uitkomst verklappen.' },
   vervolg: [
-    { naar: '../plclab/index.html', tekst: 'Besturen met een PLC', waarom: 'Hier schrijf je zelf de regels voor een machine.' },
-    { naar: '../roboticalab/index.html', tekst: 'Robotica', waarom: 'Hier kijk je hoe een robotarm zijn plek vindt.' }
+    { naar: '../plclab/index.html', tekst: 'Besturen met een PLC', waarom: 'Daar programmeer je de besturing van een machine.' },
+    { naar: '../storingsdiagnoselab/index.html', tekst: 'Storingzoeken', waarom: 'Daar zoek je stap voor stap de fout in een installatie.' }
   ]
 };

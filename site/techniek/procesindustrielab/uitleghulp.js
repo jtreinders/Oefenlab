@@ -132,7 +132,7 @@ export const HULP = {
       <p>De naverwarmer is dus klein, maar je kunt hem niet missen.</p>`
   },
   vervolg: [
-    { naar: '../installatietechnieklab/index.html#wisselaar', tekst: 'Warmtewisselaars', waarom: 'Vergelijk vijf soorten warmtewisselaars.' },
-    { naar: '../pompenlab/index.html', tekst: 'Pompen', waarom: 'Hoe vloeistoffen door de fabriek worden geduwd.' }
+    { naar: '../pompenlab/index.html', tekst: 'Pompen', waarom: 'Daar zie je hoe een pomp de vloeistof door de leidingen duwt.' },
+    { naar: 'drukvat.html', tekst: 'Drukvat', waarom: 'Daar houd je de druk in een vat veilig.' }
   ]
 };

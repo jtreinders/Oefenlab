@@ -4,7 +4,7 @@ import './uitleganimaties.js';
 
 export const HULP = {
   // ---------- index.html ----------
-  'vent-luchtweg': {
+  'vent-luchtweg': { voorkennis: [{ naar: '../../natuurkunde/warmtelab/index.html', tekst: 'Warmte', waarom: 'Daar zie je hoe warmte zich door lucht verplaatst.' }],
     snap: `<p>Waarom gaat koude lucht onderin naar binnen en warme lucht boven naar buiten? Denk aan een luchtballon.</p>
       <div data-uh-anim="geb-ballon"></div>
       <p>Je huis is de ballon die niet kan opstijgen. In plaats daarvan stroomt de warme lucht eruit. Kijk in het beeld naar de onderste opening.</p>`
@@ -203,7 +203,7 @@ export const HULP = {
   'wand-condens': { geen: 'Waarom damp op een koude wand neerslaat, staat bij Condensatie. Het aflopen zie je in het beeld.' },
   // ---------- beveiligingen.html ----------
   'bev-normaal': { geen: 'Er gebeurt hier nog niets bijzonders: de automaat blijft dicht. De volgende stap laat zien wanneer dat verandert.' },
-  'bev-overbelasting': {
+  'bev-overbelasting': { voorkennis: [{ naar: '../../natuurkunde/elektriciteit-in-huis/index.html', tekst: 'Elektriciteit in huis', waarom: 'Daar zie je wat overbelasting en kortsluiting zijn.' }],
     snap: `<p>Waarom buigt een strip van twee metalen? De ene kant wordt langer dan de andere.</p>
       <div data-uh-anim="geb-bimetaal"></div>
       <p>Opwarmen kost tijd. Een kleine overbelasting schakelt daarom pas na een tijdje uit.</p>`
@@ -258,7 +258,7 @@ export const HULP = {
   },
   'sel-verdeler': { geen: 'De plek van de fout zie je in het schema. De boom bij de eerste stap helpt hier ook: de fout zit nu in de stam.' },
   vervolg: [
-    { naar: '../installatietechnieklab/index.html', tekst: 'Installaties in huis', waarom: 'De andere helft: verwarming, warm water en koeling.' },
-    { naar: '../turbinelab/index.html', tekst: 'Turbines en centrales', waarom: 'Waar de stroom vandaan komt.' }
+    { naar: 'rook-en-regenwater.html', tekst: 'Rook en regenwater', waarom: 'Daar zie je hoe rook zich door een huis verspreidt en waar regenwater blijft.' },
+    { naar: '../installatietechnieklab/warmte-terugwinnen.html', tekst: 'Warmte terugwinnen', waarom: 'Daar reken je uit hoeveel warmte een wisselaar terugwint.' }
   ]
 };

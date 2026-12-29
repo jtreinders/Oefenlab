@@ -28,7 +28,7 @@ registreer(animaties);
 
 export const HULP = {
   'wa-kamers': { geen: 'De letters en kleuren in de tekening laten de drie kamers zien.' },
-  'wa-inlaat': { snap: `<p>Er is geen pomp die het mengsel naar binnen duwt. Toch stroomt het de kamer in. Dat werkt net als bij een spuit.</p>
+  'wa-inlaat': { voorkennis: [{ naar: 'index.html', tekst: 'Verbrandingsmotoren', waarom: 'Daar zie je eerst hoe een motor met een zuiger werkt.' }], snap: `<p>Er is geen pomp die het mengsel naar binnen duwt. Toch stroomt het de kamer in. Dat werkt net als bij een spuit.</p>
       <div data-uh-anim="wa-spuit"></div>
       <p>In de wankelmotor is de rotor de zuiger. Hij maakt de kamer eerst groter en daarna weer kleiner.</p>` },
   'wa-compressie': { geen: 'De spuit bij de vorige stap laat ook het samenpersen zien.' },
@@ -40,7 +40,6 @@ export const HULP = {
       <p class="uh-som">n(as) : n(rotor) = 51 : (51 − 34) = 3</p>` },
   'wa-veren': { geen: 'Zet de topveren op Versleten. Dan zie je het lek in de tekening en de daling in de meetwaarden.' },
   vervolg: [
-    { naar: 'index.html', tekst: 'Verbrandingsmotoren', waarom: 'Vergelijk met tweetakt, viertakt en diesel.' },
-    { naar: '../transmissielab/aandrijflijn.html', tekst: 'Automaat, CVT en lagers', waarom: 'Hoe het vermogen van de motor bij de wielen komt.' }
+    { naar: '../transmissielab/aandrijflijn.html', tekst: 'Aandrijflijn', waarom: 'Daar zie je hoe de draaiing van de motor bij de wielen komt.' }
   ]
 };
