@@ -17,7 +17,7 @@ with sync_playwright() as p:
     page.on('pageerror',lambda e:errors.append(str(e)))
     page.goto(args.url+'/toetslab/toetslab.html')
     labels=page.locator('#niveau option').all_text_contents() if page.locator('#niveau').count() else page.evaluate('NIVEAUS.map(n=>n[1])')
-    assert labels==['vmbo basis','vmbo kader/TL','TL','havo/vwo'],labels
+    assert labels==['vmbo basis','vmbo kader/TL','TL','havo/vwo','mbo 2/3','mbo 4','hbo/wo'],labels
     print('PASS niveaunamen en ongewijzigde codes')
     page.goto(args.url+'/wiskunde/vlakke-figuren/driehoeken-tekenen.html#hzh')
     page.click('#views [data-v=oefen]');page.evaluate('window.__solve()')
