@@ -1,0 +1,7 @@
+import {test} from 'node:test';import assert from 'node:assert/strict';import {readFile} from 'node:fs/promises';
+const src=await readFile(new URL('../../../site/voorrang-in-de-stad/terrein.js',import.meta.url));const {Terrein,terreinSoorten}=await import('data:text/javascript;base64,'+src.toString('base64'));
+const dek=(x,y)=>Math.abs(x)<=50&&Math.abs(y)<=50, vlak=(x,y)=>({z:0,soort:'grond'}), vrij=()=>false;
+const loop=(v,I,n=120,meet=vlak,obstakel=vrij,d=dek)=>{for(let i=0;i<n;i++)v.stap(.05,I,meet,d,obstakel)};
+test('alle vijf verkenners: snelheid en ondergrond, geen boot',()=>{assert.equal(terreinSoorten.length,5);assert.throws(()=>new Terrein('sloep',[0,0,0]));for(const soort of terreinSoorten){const v=new Terrein(soort,[0,0,0]);loop(v,{voor:1},60);assert.ok(v.x>0);const a=v.v;v.reset();loop(v,{voor:1},120,(x,y)=>({z:0,soort:'asfalt'}));assert.ok(v.v>=a);v.stil();assert.equal(v.v,0);}});
+test('water, steile hoogte en obstakels blokkeren de gehele voetafdruk',()=>{for(const soort of terreinSoorten){const v=new Terrein(soort,[0,0,0]);loop(v,{voor:1},300,(x,y)=>x>8?null:vlak(x,y));assert.ok(v.x+v.p.l<=8.00001);v.reset();loop(v,{voor:1},300,(x,y)=>x>8?{z:3,soort:'grond'}:vlak(x,y));assert.ok(v.x+v.p.l<=8.00001);v.reset();loop(v,{voor:1},300,vlak,(x,y)=>x>8);assert.ok(v.x+v.p.l<=8.00001);}});
+test('kaartgrens, reset en eindige coördinaten',()=>{const v=new Terrein('auto',[0,0,0]);loop(v,{voor:1},300,vlak,vrij,(x,y)=>x<5);assert.ok(v.x+v.p.l<5);v.reset();assert.deepEqual([v.x,v.y,v.z,v.v],[0,0,0,0]);});
