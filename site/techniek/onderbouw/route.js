@@ -19,6 +19,7 @@
                 Een bediening is {soort: 'schuif'|'knoppen'|'lijst'|'doe'|'html'|'eigen', …}; 'eigen' heeft html en koppel(el, V, bij).
      start      () => ({beeld, titel, tekst})        beeld bij het leerpad
      naslag     html onder de uitleg
+     foto       B => praktijkfoto bij dit beeld of undefined (zie fietstechnieklab/praktijkfoto.js); nooit in Oefenen
      soorten    {naam: {html(st, S), koppel(el, st, S, api), antwoord(st) => html}}
    })
 
@@ -31,6 +32,7 @@
 import '../../gedeeld/uitleghulp.js';
 import {leesGetal, getalGoed} from '../../gedeeld/nakijken.js';
 import {schud, komma} from './vraag.js';
+import {toonPraktijkfoto} from '../fietstechnieklab/praktijkfoto.js';
 
 export const RONDE = 6, BEHEERST = 5;
 const STANDEN = ['veel', 'minder', 'geen'], NAAM = {veel: 'Met hulp', minder: 'Minder hulp', geen: 'Zelfstandig'};
@@ -46,6 +48,8 @@ export function startRoute(o) {
 
   /* ---------- beeld: vaste laag, bewegende laag, klikbare laag ---------- */
   let PAUZE = MINDER, klok = 0, vorig = null, uit = {}, scene = null, laatste = null, DEEL = '', zichtbaar = !('IntersectionObserver' in window);
+  let fotovak = null;
+  if (o.foto) { fotovak = document.createElement('section'); fotovak.className = 'praktijkfoto'; fotovak.hidden = true; $('#caption').after(fotovak); }
   function zetBeeld(B) {
     laatste = B; uit = o.teken(B);
     if (B.scene !== scene || B.herstart) { klok = PAUZE ? uit.eind || 0 : 0; scene = B.scene; DEEL = ''; }
@@ -59,6 +63,7 @@ export function startRoute(o) {
     $('#pauze').hidden = $('#opnieuw').hidden = !uit.los;
     $('#draai').hidden = !uit.draai;
     $('#vbar').hidden = !uit.los && !uit.draai;
+    if (fotovak) toonPraktijkfoto(fotovak, TAB === 'oefen' ? null : o.foto(B));
   }
   function loop(t) {
     if (vorig != null && !PAUZE && uit.los && zichtbaar && !document.hidden) { klok += Math.min(.1, (t - vorig) / 1000); const g = $('#los'); if (g) g.innerHTML = uit.los(klok); }
