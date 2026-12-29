@@ -17113,11 +17113,12 @@
   },
   {
     "id": "zandstrooier-fietsdynamo-foto",
-    "titel": "Foto's van een zandstrooier en een fietsdynamo",
-    "omschrijving": "Bij de remweg van een trein zie je nu een echte zandstrooier. Bij de fietslamp zie je een koplamp met dynamo.",
+    "titel": "Foto's van een zandstrooier, boegschroef en fietsdynamo",
+    "omschrijving": "Bij de remweg van een trein zie je nu een echte zandstrooier. Bij het manoeuvreren van een schip zie je een boegschroef en bij de fietslamp een koplamp met dynamo.",
     "bewijsbestanden": [
       "techniek/spoorwegtechnieklab/fotos.js",
-      "techniek/instap-elektriciteit/fotos.js"
+      "techniek/instap-elektriciteit/fotos.js",
+      "techniek/scheepvaarttechnieklab/fotos.js"
     ],
     "publicatiedatum": null,
     "vak": "techniek",
