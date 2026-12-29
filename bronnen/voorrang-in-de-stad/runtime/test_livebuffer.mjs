@@ -21,6 +21,7 @@ for(const [gaps,period] of [[[60,60],60],[[120,120],120],[[60,150],150]]){
  let w={v:[{live:'bus'},{soort:'auto'}],trams:[{live:'tram'}],liveVol:true};L.stap(w);assert.equal(w.v[0].weg,true);assert.equal(w.v[1].weg,undefined);assert.equal(w.trams[0].weg,true);assert.equal(w.liveVol,false);
 }
 const x=fixture([120,120]);x.advance(300);x.update(x.clock-5);assert.equal(x.L.cadans,120,'uitval van 300s telt niet als normale cadans');
+const exhausted=fixture([120,120]);exhausted.advance(exhausted.L.vertraging+1);assert.equal(exhausted.L.verouderd,true,'lege afspeelbuffer, ook voor maximale ouderdom'); assert.equal(exhausted.L.bruikbaar,false);
 const empty=new Live({},[0,0],'g');assert.equal(empty.bruikbaar,false);empty.neem({nu:empty.nu(),m:[],b:{}});assert.equal(empty.verouderd,true);
 const warm=fixture([120,120]);const t0=warm.L.t;warm.advance(150);warm.update(warm.clock-5);assert.ok(warm.L.t>=t0);
 console.log('PASS synthetisch 60/120/150 sec, 300 sec uitval, lege feed, monotone buffer, terugval naar simulatie');
