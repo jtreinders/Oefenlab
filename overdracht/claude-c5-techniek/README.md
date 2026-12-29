@@ -84,8 +84,8 @@ Eerder gevonden verschillen met de centrale audit:
 
 | Plek | Wat is er mis | Gemeld in |
 |---|---|---|
-| Zes labs met een keuzemenu | Boven het menu staat “0 onderdelen”, terwijl er wel onderdelen zijn. Het gaat om Beton, balken en bruggen, Elektrische voertuigen, Fiets, Industriële meettechniek, Procesindustrie en Spoor. | #2758 |
-| Drie nieuwe uitklapproeven: procesveiligheid, rook en regenwater, warmte hergebruiken | Oefenen toont alleen het antwoord. Het controleert niet wat de leerling denkt. Ze hebben ook geen eigen link. | #2759 |
+| Zes labs met een keuzemenu | Boven het menu staat “0 onderdelen”, terwijl er wel onderdelen zijn. Het gaat om Beton, balken en bruggen, Elektrische voertuigen, Fiets, Industriële meettechniek, Procesindustrie en Spoor. **Hersteld op 29 december.** | #2758 |
+| Drie nieuwe uitklapproeven: procesveiligheid, rook en regenwater, warmte hergebruiken | Oefenen toont alleen het antwoord. Het controleert niet wat de leerling denkt. Ze hebben ook geen eigen link. **Hersteld op 29 december:** elke proef heeft een eigen pagina met Oefenen dat nakijkt. | #2759 |
 | `productietechniek.test.mjs` | De test verwacht 10 onderdelen in Productielab, het zijn er 13. Het lab is goed, de test is verouderd. | #2650 |
 | Technieklabs in Zo leer je dit | De koppeling met leerdoelen en de 30 oefentoetsen van C6 is nog niet nagelopen in deze audit. | #2089, #1545 |
 

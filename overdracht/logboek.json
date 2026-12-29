@@ -16743,6 +16743,63 @@
     ]
   },
   {
+    "id": "techniek-drukvat-oefenen",
+    "publicatiedatum": null,
+    "titel": "Een vat onder druk",
+    "omschrijving": "Regel de druk in een vat en zoek uit wat er bij een storing gebeurt. Je antwoorden worden meteen nagekeken.",
+    "vak": "techniek",
+    "lab": null,
+    "onderdeel": "Een vat onder druk",
+    "url": "techniek/procesindustrielab/drukvat.html",
+    "type": "verbeterd",
+    "prs": [
+      0
+    ],
+    "status": "concept",
+    "publicatiebewijs": null,
+    "bewijsbestanden": [
+      "techniek/procesindustrielab/drukvat.html"
+    ]
+  },
+  {
+    "id": "techniek-rook-en-regenwater",
+    "publicatiedatum": null,
+    "titel": "Rook en regenwater",
+    "omschrijving": "Volg rook door een open deur en regenwater van het dak naar de straat. Oefen daarna met vragen bij het model.",
+    "vak": "techniek",
+    "lab": null,
+    "onderdeel": "Rook en regenwater",
+    "url": "techniek/gebouwinstallatielab/rook-en-regenwater.html",
+    "type": "verbeterd",
+    "prs": [
+      0
+    ],
+    "status": "concept",
+    "publicatiebewijs": null,
+    "bewijsbestanden": [
+      "techniek/gebouwinstallatielab/rook-en-regenwater.html"
+    ]
+  },
+  {
+    "id": "techniek-warmte-terugwinnen",
+    "publicatiedatum": null,
+    "titel": "Warmte terugwinnen",
+    "omschrijving": "Laat een warme stroom een koude stroom verwarmen en ontdek wanneer een grotere wisselaar niet meer helpt.",
+    "vak": "techniek",
+    "lab": null,
+    "onderdeel": "Warmte terugwinnen",
+    "url": "techniek/installatietechnieklab/warmte-terugwinnen.html",
+    "type": "verbeterd",
+    "prs": [
+      0
+    ],
+    "status": "concept",
+    "publicatiebewijs": null,
+    "bewijsbestanden": [
+      "techniek/installatietechnieklab/warmte-terugwinnen.html"
+    ]
+  },
+  {
     "id": "techniek-31-toetslab",
     "publicatiedatum": null,
     "titel": "Oefentoetsen bij techniek",

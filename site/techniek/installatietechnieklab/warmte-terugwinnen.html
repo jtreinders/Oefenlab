@@ -1,0 +1,88 @@
+<!doctype html>
+<html lang="nl">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Warmte terugwinnen met een wisselaar | Oefenlab</title>
+  <link rel="canonical" href="https://jtreinders.nl/techniek/installatietechnieklab/warmte-terugwinnen.html">
+  <meta name="description" content="Laat een warme stroom een koude stroom verwarmen. Onderzoek de grootte van de wisselaar, het kleinste temperatuurverschil en het exergieverlies.">
+  <link rel="stylesheet" href="../../gedeeld/oefenlab.css">
+  <link rel="stylesheet" href="../../gedeeld/lab.css">
+  <link rel="stylesheet" href="../machines/stijl.css">
+  <link rel="stylesheet" href="../oefenen/oefenen.css">
+  <link rel="stylesheet" href="../motorenlab/praktijkbeelden.css">
+</head>
+<body data-vak="techniek" data-lab="terugwinnen">
+  <main class="wrap">
+    <header class="top">
+      <h1 class="logo">Warmte terugwinnen <small>Installaties in huis</small></h1>
+      <nav class="tabs" role="tablist" aria-label="Werkvorm">
+        <button id="tab-vrij" type="button" role="tab" data-tab="vrij" aria-controls="work" aria-selected="true">Vrij proberen</button>
+        <button id="tab-uitleg" type="button" role="tab" data-tab="uitleg" aria-controls="work" aria-selected="false">Uitleg</button>
+        <button id="tab-oefen" type="button" role="tab" data-tab="oefen" aria-controls="work" aria-selected="false">Oefenen</button>
+      </nav>
+    </header>
+    <div class="machine-selector">
+      <label for="module">Onderdeel<select id="module"></select></label>
+      <label for="level" hidden>Moeilijkheid<select id="level" aria-describedby="level-help"></select></label>
+      <span class="small" id="level-help" hidden>Basis · vmbo en mbo 2–3. Gevorderd · mbo 4 en havo/vwo. Verdieping · hbo.</span>
+    </div>
+    <div class="layout">
+      <div id="work" class="left machine-work" role="tabpanel" aria-labelledby="tab-vrij"></div>
+      <section class="viewer-card" aria-labelledby="module-title">
+        <div class="machine-heading">
+          <h2 id="module-title">Warmte terugwinnen</h2>
+          <p id="machine-summary" class="small">Laat een warme stroom een koude stroom verwarmen. Onderzoek de grootte van de wisselaar, het kleinste temperatuurverschil en het exergieverlies.</p>
+        </div>
+        <div class="machine-visual">
+          <svg id="machine" viewBox="0 0 640 362" role="img" aria-label="Warmte terugwinnen"></svg>
+          <p id="machine-snapshot" class="machine-snapshot" hidden></p>
+        </div>
+        <div id="machine-controls" class="vbar machine-controls">
+          <button type="button" id="play" class="chipbtn">Pauzeer</button>
+          <button type="button" id="slow" class="chipbtn" aria-pressed="false">Vertraag</button>
+          <button type="button" id="step" class="chipbtn">Stap</button>
+          <button type="button" id="reset" class="chipbtn">Reset</button>
+          <button type="button" id="labels" class="chipbtn" aria-pressed="true">Labels</button>
+          <button type="button" id="flow" class="chipbtn" aria-pressed="true">Stroming</button>
+          <button type="button" id="zoom" class="chipbtn" aria-pressed="false">Inzoomen</button>
+        </div>
+        <label class="machine-overlay" for="overlay">Beeldweergave<select id="overlay"></select></label>
+        <div class="legend machine-legend"><span>Rood is warm en blauw is koud. De paarse pijlen zijn warmte. Er gaat geen water door de wand.</span></div>
+        <div class="machine-measure">
+          <h3>Meetwaarden</h3>
+          <dl id="meting"></dl>
+        </div>
+      </section>
+    </div>
+    <p><a href="index.html">Naar Installaties in huis</a></p>
+    <details class="card uitklap praktijkbeelden">
+      <summary>Een warmtewisselaar in het echt</summary>
+      <div class="praktijkpaar">
+        <figure>
+          <img src="beelden/platenwisselaar-open.webp" width="800" height="1076" loading="lazy" style="max-width:480px" alt="Opengemaakte platenwarmtewisselaar. Tussen twee blauwe eindplaten hangt een pak dunne metalen platen met ribbels en ronde openingen in de hoeken.">
+          <figcaption>Deze wisselaar is open voor onderhoud. Tussen de dunne platen stroomt om en om warme en koude vloeistof. Veel platen geven veel oppervlak, dus een hoge NTU.
+            <a href="https://commons.wikimedia.org/wiki/File:Plate_heat_exchanger_-_dismantled_pic01.jpg">RomanM82, Wikimedia Commons</a> · <a href="https://creativecommons.org/licenses/by-sa/4.0/">CC BY-SA 4.0</a>. Verkleind.
+          </figcaption>
+        </figure>
+      </div>
+    </details>
+    <details class="card machine-docent"><summary>Voor de docent: model en bronnen</summary>
+      <p><b>Doelgroep.</b> Mbo installatietechniek en procestechniek. De exergievragen bij Verdieping zijn voor hbo.</p>
+      <p><b>Model.</b> Ideale tegenstroom met twee stromen die elk 1 kW per graad vervoeren. De effectiviteit is NTU : (1 + NTU). De overdracht stopt bij 60 kW, want dan zijn beide doelen gehaald, of zodra het temperatuurverschil op de gekozen ondergrens zit.</p>
+      <p><b>Pinch.</b> Omdat beide stromen even veel warmte per graad vervoeren, is het verschil overal gelijk. In een echte fabriek met meer stromen zit de pinch op één plek.</p>
+      <p><b>Exergie.</b> Verlies = 293,15 K × som van C · ln(T<sub>uit</sub> : T<sub>in</sub>), met temperaturen in kelvin. Dit is alleen het verlies in de wisselaar, dus zonder de nakoeler en de bijverwarmer.</p>
+      <p><b>Wat ontbreekt.</b> Warmteverlies naar buiten, drukverlies en vervuiling van de wand.</p>
+    </details>
+  </main>
+  <script type="module">
+    import {start} from '../machines/app.js';
+    import {lessen} from './terugwinlessen.js';
+    import {hulpknoppen} from '../mechanismenlab/uitlegknoppen.js';
+    import {HULP} from './terugwinhulp.js';
+    hulpknoppen(lessen,HULP);
+    start(lessen);
+  </script>
+  <script src="../../terug.js" defer></script>
+</body>
+</html>

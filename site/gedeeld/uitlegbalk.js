@@ -214,7 +214,6 @@
     let label = sel.closest('label'); const los = !label && sel.id ? document.querySelector(`label[for="${sel.id}"]`) : null; const plek = label || sel; plek.before(vak);
     vak.querySelector('.ol-onderdeelrij button').after(sel); if (label) label.remove(); if (los) los.classList.add('ol-oud-afspelen');
     sel.setAttribute('aria-label', 'Kies een ' + naam);
-    if (!sel.querySelector('optgroup') && ![...sel.options].some(o => /^\d/.test(o.text))) [...sel.options].forEach((o, i) => { o.text = `${i + 1}. ${o.text}`; });
     vak.querySelectorAll('[data-pijl]').forEach(b => { b.onclick = () => {
       const d = +b.dataset.pijl; let i = sel.selectedIndex + d; while (sel.options[i]?.disabled) i += d;
       if (!sel.options[i]) return;
@@ -226,6 +225,7 @@
     sel.addEventListener('change', () => stel(sel)); stel(sel);
   }
   function stel(sel) {
+    if (!sel.querySelector('optgroup') && ![...sel.options].some(o => /^[A-Z]?\d/.test(o.text))) [...sel.options].forEach((o, i) => { o.text = `${i + 1}. ${o.text}`; });   // ook als een lab zijn lijst later vult; een eigen code zoals F1 blijft staan
     const r = sel.parentElement, kan = d => { let i = sel.selectedIndex + d; while (sel.options[i]?.disabled) i += d; return !!sel.options[i]; };
     for (const d of [-1, 1]) { const b = r.querySelector(`[data-pijl="${d}"]`), uit = !kan(d); if (b.disabled !== uit) b.disabled = uit; }
     const tel = r.previousElementSibling?.querySelector('span'), n = sel.options.length;   // een lab kan zijn lijst later vullen
