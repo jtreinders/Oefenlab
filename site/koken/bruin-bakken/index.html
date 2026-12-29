@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html lang="nl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Bruin bakken – maillard en karamel | Oefenlab</title>
+<link rel="canonical" href="https://jtreinders.nl/koken/bruin-bakken/index.html">
+<meta name="description" content="Bak vlees, brood en friet bruin. Ontdek de maillardreactie, waarom water het bruin worden tegenhoudt en bij welke temperatuur suiker karamel wordt.">
+<link rel="stylesheet" href="../../gedeeld/oefenlab.css">
+<link rel="stylesheet" href="../../gedeeld/lab.css">
+<link rel="stylesheet" href="../../gedeeld/stappenlab.css">
+<link rel="icon" href="data:,">
+<script src="../../gedeeld/vraag-in-beeld.js"></script>
+<script src="../../gedeeld/onderwijsvisie.js" defer></script>
+</head>
+<body data-vak="koken">
+<div class="wrap">
+  <header class="top">
+    <div style="min-width:0"><h1 class="logo">Bruin bakken <small>waar komt die korst vandaan?</small></h1><oefenlab-visie></oefenlab-visie></div>
+    <span class="score" id="score" aria-live="polite"></span>
+    <div class="nivwrap" hidden><span>niveau</span><div class="seg" id="niv" role="group" aria-label="Niveau"></div></div>
+    <nav class="tabs" role="tablist" aria-label="Werkvorm">
+      <button type="button" role="tab" data-tab="vrij" aria-selected="true">Vrij proberen</button>
+      <button type="button" role="tab" data-tab="uitleg" aria-selected="false">Uitleg</button>
+      <button type="button" role="tab" data-tab="oefen" aria-selected="false">Oefenen</button>
+    </nav>
+  </header>
+
+  <div class="layout">
+    <main class="left" id="left"></main>
+    <aside class="viewer-card" aria-label="Beeld">
+      <div class="stage" id="stage"><svg id="beeld" viewBox="0 0 480 330" role="img" aria-label="Suikers en aminozuren die bruine stoffen vormen"></svg></div>
+      <div class="vbar"><button type="button" class="chipbtn" id="pauze" aria-pressed="false">Pauzeren</button></div>
+      <div class="legend plegend" id="legenda"></div>
+      <div class="caption" id="caption" aria-live="polite"></div>
+    </aside>
+  </div>
+
+  <details class="card docent uitklap">
+    <summary>Voor de docent: model en bronnen</summary>
+    <p><b>Maillard.</b> De reactie verloopt ook bij lagere temperatuur, maar dan langzaam. De grens van 140 °C is een praktische grens. Suikers en aminozuren zijn schematisch getekend. In het echt zijn er honderden tussenstappen. Bron: <a href="https://rogerslab.uoguelph.ca/home/an-introduction-to-food-nutritional-sciences/food-chemistry/carbohydrate-chemistry/caramelization-and-maillard-reaction">University of Guelph</a>. Daar staan ook de begintemperaturen van de vijf suikers.</p>
+    <p><b>Pan en oven.</b> De vlakke lijn op 100 °C klopt met de werkelijkheid. De droogtijd, de stijging daarna en het tempo zijn aannames: het tempo verdubbelt per 12 °C. De minuten zijn dus een schatting. Gebruik ze om te vergelijken, niet als recept.</p>
+    <p><b>Zuurgraad.</b> Dat een basische omgeving het bruinen versnelt en zuur het remt, staat vast. De factoren 0,35 en 3 zijn aannames. Over loog bij pretzels: <a href="https://www.npr.org/sections/thesalt/2014/08/09/338591194/for-a-proper-pretzel-crust-count-on-chemistry-and-memories">NPR</a>.</p>
+    <p><b>Acrylamide.</b> De meter volgt de kleur en geeft geen gemeten waarde. Het advies (goudgeel, hoogstens 175 °C, aardappels niet in de koelkast) komt van het <a href="https://www.voedingscentrum.nl/encyclopedie/acrylamide.aspx">Voedingscentrum</a>.</p>
+    <p><b>Dichtschroeien.</b> Proeven met wegen voor en na het bakken laten zien dat aangebraden vlees niet minder vocht verliest (<a href="https://amazingribs.com/more-technique-and-science/more-cooking-science/myth-searing-steaks-seals-juices">uitleg met proef</a>).</p>
+    <p><b>Veiligheid.</b> Loog en hete karamel geven ernstige brandwonden. Doe proeven daarmee alleen onder toezicht, met een bril en handschoenen.</p>
+  </details>
+</div>
+
+
+<!-- over-dit-onderdeel: gemaakt door tools/over_onderdeel.py -->
+<details class="over-onderdeel" style="max-width:68ch;margin:32px auto 16px;padding:0 16px;font-size:15px;line-height:1.5;color:#4a5568">
+<summary style="cursor:pointer;padding:12px 0">Over dit onderdeel</summary>
+<p>Koken en scheikunde: maillard, maillardreactie, karamel, karamelliseren, suiker, aminozuren, korst, brood, vlees aanbraden, dichtschroeien, friet, acrylamide, pretzel, loog, geurstoffen, melanoïdinen.</p>
+<p>Koken · Scheikunde in de keuken</p>
+<p>Verwante onderdelen:</p>
+<ul><li><a href="../../koken/ei/index.html">Het ei</a></li></ul>
+</details>
+<!-- /over-dit-onderdeel -->
+<script type="module">
+import * as K from './kern.js';
+import {startLab} from '../../gedeeld/stappenlab.js';
+import {teken} from './beeld.js';
+import {WALK} from './uitleg.js';
+import {HULP} from './uitleghulp.js';
+const schuif = (k, label, min, max, step, toon) => ({soort: 'schuif', k, label, min, max, step, toon}), knoppen = (k, label, opties) => ({soort: 'knoppen', k, label, opties}), hoofd = t => t[0].toUpperCase() + t.slice(1), min = x => x === 1 ? '1 minuut' : `${String(x).replace('.', ',')} minuten`, gr = x => `${x} °C`;
+startLab({
+  app: 'koken-bruin-bakken', kern: K, walk: WALK, hulp: HULP, teken,
+  vrij: {
+    begin: {scene: 'pan', T: 160, t: 2, water: 'nat', S: 100, o: 10, F: 175, ft: 4},
+    scenes: [
+      {id: 'pan', n: 'Vlees in de pan', t: 'Maak het vlees mooi bruin, maar niet zwart. Probeer het ook met drooggedept vlees.'},
+      {id: 'suiker', n: 'Vijf suikers op een hete plaat', t: 'Maak de plaat langzaam heter. Welke suiker wordt het eerst bruin?'},
+      {id: 'zuurgraad', n: 'Drie broodjes in de oven', t: 'Bak de broodjes even lang. Welk broodje kleurt het snelst?'},
+      {id: 'friet', n: 'Friet: goudgeel of te bruin', t: 'Kies de temperatuur en de tijd. Houd de meter voor acrylamide laag.'}
+    ],
+    bediening: (V, nv, s) => ({
+      pan: [schuif('T', 'Temperatuur van de pan', 100, 220, 10, gr), schuif('t', 'Baktijd', 0, 10, .5, min), knoppen('water', 'Het vlees is', [['nat', 'nat'], ['droog', 'drooggedept']])],
+      suiker: [schuif('S', 'Temperatuur van de plaat', 80, 220, 5, gr)],
+      zuurgraad: [schuif('o', 'Tijd in de oven', 0, 20, 1, min)],
+      friet: [schuif('F', 'Temperatuur', 100, 200, 5, x => x === 100 ? '100 °C (koken in water)' : gr(x)), schuif('ft', 'Baktijd', 0, 10, .5, min)]
+    })[s.id],
+    toestand: (V, nv, s) => {
+      if (s.id === 'suiker') { const w = K.karamel(V.S); return {beeld: {scene: 'suiker', T: V.S}, rijen: [['worden bruin', w.length ? w.join(', ') : 'nog geen']], titel: w.length ? `${w.length} van de vijf suikers ${w.length === 1 ? 'wordt' : 'worden'} bruin` : 'Alle suikers zijn nog wit', tekst: 'Hoe verder boven de begintemperatuur, hoe sneller de karamel zwart wordt.', uit: 'Karamel ontstaat uit suiker alleen. Er zijn geen aminozuren nodig. Dit is dus geen maillardreactie.'}; }
+      if (s.id === 'zuurgraad') { const k = z => K.kleurnaam(K.broodje(V.o, z)); return {beeld: {scene: 'zuurgraad', t: V.o}, rijen: [['zuur', k('zuur')], ['gewoon', k('gewoon')], ['basisch', k('basisch')]], titel: `Na ${min(V.o)} in de oven`, tekst: 'Basisch kleurt het snelst, zuur het langzaamst.', uit: 'In een basische omgeving zit er minder H⁺ op de aminozuren. Ze kunnen dan sneller met suiker reageren. Zo krijgt een pretzel zijn donkere korst.'}; }
+      if (s.id === 'friet') { const b = K.friet(V.ft, V.F), n = K.kleurnaam(b); return {beeld: {scene: 'friet', T: V.F, t: V.ft}, rijen: [['kleur', n], ['acrylamide', V.F < 120 ? 'ontstaat niet' : b < .75 ? 'laag' : 'te veel']], titel: hoofd(n), tekst: V.F < 120 ? 'Water wordt niet heter dan 100 °C. De friet blijft bleek.' : n === 'goudgeel' ? 'Dit is het moment om te stoppen.' : n === 'bleek' ? 'De friet is nog niet klaar.' : 'Dit is te bruin. Bak korter of minder heet.', uit: 'Acrylamide ontstaat bij het bakken van zetmeelrijke producten boven ongeveer 120 °C. Hoe bruiner, hoe meer. Bak friet op hoogstens 175 °C.'}; }
+      const o = Math.round(K.oppervlak(V.t, V.T, V.water)), n = K.kleurnaam(K.bruining(V.t, V.T, V.water)), nat = V.t < K.droogtijd(V.T, V.water);
+      return {beeld: {scene: 'pan', T: V.T, t: V.t, water: V.water}, rijen: [['oppervlak', gr(o)], ['water', nat ? 'er verdampt nog water' : 'het oppervlak is droog'], ['onderkant', n]], titel: `De onderkant is ${n}`, tekst: nat ? 'Zolang er water verdampt, wordt het oppervlak niet heter dan 100 °C.' : o < K.BRUIN ? 'Het oppervlak is droog en wordt snel heter.' : 'Het oppervlak is droog en heet. De maillardreactie gaat nu snel.', uit: 'Verdampen kost warmte. Daarom blijft de lijn eerst vlak. Hoe minder water, hoe eerder het vlees bruin wordt.'};
+    }
+  },
+  start: () => ({beeld: {scene: 'reactie', u0: 0, u1: 1}, titel: 'Suiker en aminozuur', tekst: 'Samen maken ze eten bruin en lekker.'})
+});
+</script>
+<script src="../../terug.js" defer></script>
+</body>
+</html>

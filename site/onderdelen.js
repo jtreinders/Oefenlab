@@ -230,6 +230,13 @@ window.ONDERDELEN = [
     zoektekst: "Koken en scheikunde: eiwit, proteïne, dooier, stollen, denatureren, denaturatie, netwerk, kooktijd, zachtgekookt en hardgekookt ei, groene rand, ijzersulfide, eiwit kloppen, schuim, meringue, ovalbumine, ceviche.",
     plaatje: "img/koken-ei.jpg", bestand: "koken/ei/index.html"
   },
+  {
+    vak: "koken", onderwerp: "keuken", titel: "Bruin bakken", soort: "Lab",
+    schooltype: "geen", bouw: "geen", kwaliteitsstatus: "ontwikkeling",
+    tekst: "Bak vlees, brood en friet. Ontdek waarom een korst bruin wordt en waarom water dat tegenhoudt.",
+    zoektekst: "Koken en scheikunde: maillard, maillardreactie, karamel, karamelliseren, suiker, aminozuren, korst, brood, vlees aanbraden, dichtschroeien, friet, acrylamide, pretzel, loog, geurstoffen, melanoïdinen.",
+    plaatje: "img/koken-bruin-bakken.jpg", bestand: "koken/bruin-bakken/index.html"
+  },
   /* ================= Ontwikkelmarathon ================= */
   {
     vak: "aardrijkskunde", onderwerp: "platentektoniek",
