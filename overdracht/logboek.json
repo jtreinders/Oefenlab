@@ -15338,6 +15338,26 @@
     ]
   },
   {
+    "id": "biologie-voorkennis-vervolg",
+    "publicatiedatum": null,
+    "titel": "Biologie: van elk lab naar de stof ervoor en erna",
+    "omschrijving": "Snap je een stap niet? Dan staat er bij welk lab je eerst kunt herhalen. Aan het eind van de uitleg zie je welke stof er echt op volgt.",
+    "vak": "biologie",
+    "lab": null,
+    "onderdeel": "Biologielabs",
+    "url": null,
+    "type": "verbeterd",
+    "prs": [
+      2828
+    ],
+    "status": "concept",
+    "publicatiebewijs": null,
+    "bewijsbestanden": [
+      "site/biologie/cellen/cellen-uitleghulp.js",
+      "site/biologie/zenuwcellen/uitleghulp.js"
+    ]
+  },
+  {
     "id": "natuurkunde-voorkennis-vervolg",
     "publicatiedatum": null,
     "titel": "Natuurkunde: van elk lab naar de stof ervoor en erna",
