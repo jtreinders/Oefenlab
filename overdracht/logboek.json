@@ -17397,5 +17397,27 @@
     ],
     "status": "concept",
     "publicatiebewijs": null
+  },
+  {
+    "id": "verkeersspel-terrein-bediening-live-tekst",
+    "titel": "Verkeersspel: beter wandelen en vrij verkennen",
+    "omschrijving": "Loop of fiets over gewone stoepranden en blijf je speler zien. Gebruik op je telefoon de joystick; bij Live bussen en trams lees je in gewone taal wat je ziet.",
+    "bewijsbestanden": [
+      "voorrang-in-de-stad/index.html",
+      "voorrang-in-de-stad/app.js",
+      "voorrang-in-de-stad/terrein.js",
+      "voorrang-in-de-stad/live-tekst.js"
+    ],
+    "publicatiedatum": null,
+    "vak": null,
+    "lab": null,
+    "onderdeel": "Verkeersles",
+    "url": "voorrang-in-de-stad/index.html",
+    "type": "opgelost",
+    "prs": [
+      2856
+    ],
+    "status": "concept",
+    "publicatiebewijs": null
   }
 ]
