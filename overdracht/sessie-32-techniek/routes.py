@@ -37,6 +37,13 @@ with sync_playwright() as pw:
                 p.locator(f'a.app-link[href="{link}"]').first.click()
                 if ingang=='via installatie':
                     p.locator('a[data-deel="gebouwinstallatielab"]').first.click()
+                p.wait_for_url(re.compile('^'+re.escape(base+route)),wait_until='load')
+                if route=='techniek/storingsdiagnoselab/':
+                    p.wait_for_selector('#work > *',state='attached')
+                if route=='techniek/stoomlab/':
+                    p.wait_for_selector('#beeld > *',state='attached')
+                if route=='techniek/spoorwegtechnieklab/':
+                    p.wait_for_selector('#module option',state='attached')
                 p.wait_for_timeout(350)
                 if route.endswith('/practicum.html'):
                     p.locator('.lcard').first.click()
@@ -72,25 +79,52 @@ with sync_playwright() as pw:
                     if i==0:
                         p.screenshot(path=out/(key+'.jpg'),quality=65)
                         actie = p.get_by_role('button',name=re.compile(
-                            r'^(Hard remmen|Bouw de last op|Heet dak|Bewaar huidige meting|Ompolen.*|Stap( \+.*)?|Rolmaat|Verplaats naar doelhoogte|Pompen|Leg meetpunt vast|Grafiek|Uit|Zweven bij kleine hoek|Volgende slag.*|2 vellen op elkaar|Nieuw pakket|Simuleer 60 s|Toon werkbereik|Zout water|Kwart omwenteling.*|Testcyclus|Tussenwiel|Volg het koudemiddel.*|Rij over de brug|3D|Pauzeer beweging|Pauzeren|→)$'
+                            r'^(Hard remmen|Bouw de last op|Heet dak|Bewaar huidige meting|Ompolen.*|Stap( \+.*)?|Rolmaat|Verplaats naar doelhoogte|Pompen|Leg meetpunt vast|Grafiek|Uit|Zweven bij kleine hoek|Volgende slag.*|2 vellen op elkaar|Nieuw pakket|Simuleer 60 s|Toon werkbereik|Zout water|Kwart omwenteling.*|Testcyclus|Tussenwiel|Volg het koudemiddel.*|Rij over de brug|3D|Speel beweging af|Pauzeer beweging|Pauzeren|→)$'
                         )).filter(visible=True)
                         actie=actie.and_(p.locator('button:enabled'))
+                        extra={'techniek/technisch-tekenen/':'⟳','techniek/logische-schakelingen/':'ANSI (vormen)','natuurkunde/veilig-werken/':'Toon de plekken'}
+                        for prefix,naam in extra.items():
+                            if route.startswith(prefix):
+                                actie=p.get_by_role('button',name=naam,exact=True)
                         if actie.count():
                             knop=actie.last if actie.first.inner_text()=='→' else actie.first
                             data['actie']=knop.inner_text()
                             knop.press('Enter')
                             p.wait_for_timeout(400)
+                        elif 'technisch-tekenen/' in route:
+                            knop=p.locator('button').filter(has_text='⟳').first
+                            knop.press('Enter')
+                            data['actie']='⟳'
+                        assert data.get('actie'), route
                         p.screenshot(path=out/(key+'-na.jpg'),quality=65)
                     if i==2:
-                        start=p.locator('.path [data-start]:visible').first
+                        start=p.locator('[data-start]:visible,.lvact [data-level]:visible').first
                         if start.count():
                             start.press('Enter')
                             p.wait_for_timeout(250)
-                            keuze=p.locator('.oef-actief .choice:enabled').first
+                            if route.endswith('materialenlab.html'):
+                                p.locator('#sp .opt').first.press('Enter')
+                            if route.endswith('hefbomen-katrollen.html'):
+                                if p.locator('#answer').is_visible():
+                                    p.fill('#answer','123456')
+                                elif p.locator('#choice').is_visible():
+                                    p.locator('#choice').select_option(index=1)
+                                p.click('#check')
+                                data['feedback']=p.locator('#feedback p').inner_text()[:130]
+                                assert data['feedback'].strip()
+                            volgorde=p.locator('.step:not(.done) .volg [data-v]')
+                            keuze=p.locator('.step:not(.done) .choice:enabled:visible,.step .opt:enabled:visible').first
                             if keuze.count():
-                                keuze.press('Enter')
-                                p.wait_for_selector('.step .fb:not(:empty)')
-                                data['feedback']=p.locator('.step .fb:not(:empty)').first.inner_text()[:130]
+                                if volgorde.count():
+                                    for n in range(volgorde.count()):
+                                        volgorde.nth(n).press('Enter')
+                                    p.locator('.step:not(.done) [data-kijk]').press('Enter')
+                                else:
+                                    keuze.press('Enter')
+                                reactie=p.locator('.step .fb:not(:empty):visible, #nextwrap .fb.good:visible').first
+                                reactie.wait_for()
+                                data['feedback']=reactie.inner_text()[:130]
+                                assert data['feedback'].strip()
             except Exception as e:
                 errors.append(str(e)[:120])
                 data['tekst']=p.locator('body').inner_text()[:350]

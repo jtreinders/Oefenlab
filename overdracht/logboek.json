@@ -17440,5 +17440,43 @@
     ],
     "status": "concept",
     "publicatiebewijs": null
+  },
+  {
+    "id": "techniek-32-niveau",
+    "publicatiedatum": null,
+    "titel": "Oefentoets op het gekozen niveau",
+    "omschrijving": "Je niveaukeuze gaat voor op een eerder opgeslagen toets. Bij vmbo kader/TL vind je ook techniektoetsen met gedeelde onderbouwvragen.",
+    "vak": "techniek",
+    "lab": null,
+    "onderdeel": "Oefentoetsen bij techniek",
+    "url": "toetslab/toetslab.html",
+    "type": "opgelost",
+    "prs": [
+      2860
+    ],
+    "status": "concept",
+    "publicatiebewijs": null,
+    "bewijsbestanden": [
+      "toetslab/toetslab.html"
+    ]
+  },
+  {
+    "id": "techniek-32-meettabel",
+    "publicatiedatum": null,
+    "titel": "Meten op je telefoon",
+    "omschrijving": "Bij Schakelingen bouwen kun je de knoppenbalk opzij schuiven en de spanning en stroomsterkte in de meettabel zetten.",
+    "vak": "techniek",
+    "lab": null,
+    "onderdeel": "Schakelingen bouwen",
+    "url": "natuurkunde/schakelingenlab/schakelingenlab.html",
+    "type": "opgelost",
+    "prs": [
+      2860
+    ],
+    "status": "concept",
+    "publicatiebewijs": null,
+    "bewijsbestanden": [
+      "natuurkunde/schakelingenlab/schakelingenlab.html"
+    ]
   }
 ]
