@@ -1,0 +1,880 @@
+{
+  "schema": "oefenlab-scenery-flyover-integratie-v1",
+  "date": "2026-12-29",
+  "status": "PASS_OFFLINE_NOT_DEPLOYED",
+  "source_scope": {
+    "base_main": "34831f9bba445a2210e0832344861ba24a2a72a1",
+    "tested_tree_head": "07232d871b7c748a9dcb234a84645ea9ab29933f",
+    "source_heads": {
+      "2814": {
+        "head_sha": "a278caa900a6c330386052126ac79d403bfbb333",
+        "merge_base": "b0cfe0aa684175a856d6e0eecc7f9d6cc9596769",
+        "files": [
+          "bronnen/voorrang-in-de-stad/runtime/scenery-actual-assets-proof.json",
+          "bronnen/voorrang-in-de-stad/runtime/scenery-compare-native.py",
+          "bronnen/voorrang-in-de-stad/runtime/scenery-contract.md",
+          "bronnen/voorrang-in-de-stad/runtime/scenery-full-route-proof.json",
+          "bronnen/voorrang-in-de-stad/runtime/scenery-native-switch-proof.json",
+          "bronnen/voorrang-in-de-stad/runtime/scenery-native-switch.py",
+          "bronnen/voorrang-in-de-stad/runtime/scenery.test.mjs",
+          "site/voorrang-in-de-stad/app.js",
+          "site/voorrang-in-de-stad/beeld.js",
+          "site/voorrang-in-de-stad/gebouwen.js",
+          "site/voorrang-in-de-stad/scenery.js"
+        ]
+      },
+      "2821": {
+        "head_sha": "52046a425481e12a8c392337cf38b366d7d1c944",
+        "merge_base": "af600b8d3ae84971fb69f5f037945ee514fd2faf",
+        "files": [
+          "bronnen/voorrang-in-de-stad/audit/README.md",
+          "bronnen/voorrang-in-de-stad/audit/flyoveraudit.py",
+          "bronnen/voorrang-in-de-stad/runtime/README.md",
+          "bronnen/voorrang-in-de-stad/runtime/TOUCH.md",
+          "bronnen/voorrang-in-de-stad/runtime/proef-flyover-kijkhoek.py",
+          "bronnen/voorrang-in-de-stad/runtime/vlucht.test.mjs",
+          "site/voorrang-in-de-stad/app.js",
+          "site/voorrang-in-de-stad/index.html",
+          "site/voorrang-in-de-stad/vlucht.js"
+        ]
+      },
+      "2819": {
+        "head_sha": "1f547dd17f983234560f1d481fd627065f69bb49",
+        "merge_base": "3297cc2b34cea58cbc8d944255a62de8aa633dc3",
+        "files": [
+          ".github/workflows/kaart-scenery.yml",
+          ".github/workflows/publiceer-automatisch.yml",
+          "AGENTS.md",
+          "bronnen/tests/workflow-configuratie.py",
+          "bronnen/voorrang-in-de-stad/scenerypatch/README.md",
+          "bronnen/voorrang-in-de-stad/scenerypatch/artifact.py",
+          "bronnen/voorrang-in-de-stad/scenerypatch/bouw_bron.py",
+          "bronnen/voorrang-in-de-stad/scenerypatch/controleer-scenery.mjs",
+          "bronnen/voorrang-in-de-stad/scenerypatch/profielen.json",
+          "bronnen/voorrang-in-de-stad/scenerypatch/publiceer_scenery.py",
+          "bronnen/voorrang-in-de-stad/scenerypatch/scenerypakket.py",
+          "bronnen/voorrang-in-de-stad/scenerypatch/test_scenery.py",
+          "bronnen/voorrang-in-de-stad/scenerypatch/test_workflow.py",
+          "bronnen/voorrang-in-de-stad/scenerypatch/verzoek.py"
+        ]
+      },
+      "2823": {
+        "head_sha": "e43d7df2ecd93fc3574d454d5ec2877479945ce5",
+        "merge_base": "17a304c74eb690dd534110b9e9577a3c7b89679c",
+        "files": [
+          "bronnen/voorrang-in-de-stad/omgeving/magnusstraat-v2/BRONBOUW-V3.md",
+          "bronnen/voorrang-in-de-stad/omgeving/magnusstraat-v2/README-v3.md",
+          "bronnen/voorrang-in-de-stad/omgeving/magnusstraat-v2/README.md",
+          "bronnen/voorrang-in-de-stad/omgeving/magnusstraat-v2/analyse_panden.py",
+          "bronnen/voorrang-in-de-stad/omgeving/magnusstraat-v2/bouw-v2.py",
+          "bronnen/voorrang-in-de-stad/omgeving/magnusstraat-v2/bouw-v3.py",
+          "bronnen/voorrang-in-de-stad/omgeving/magnusstraat-v2/bronbouw-lock-v3.json",
+          "bronnen/voorrang-in-de-stad/omgeving/magnusstraat-v2/bronbouw-v3-proef.json",
+          "bronnen/voorrang-in-de-stad/omgeving/magnusstraat-v2/bronbouw-v3.py",
+          "bronnen/voorrang-in-de-stad/omgeving/magnusstraat-v2/brondata.json",
+          "bronnen/voorrang-in-de-stad/omgeving/magnusstraat-v2/export-facades.mjs",
+          "bronnen/voorrang-in-de-stad/omgeving/magnusstraat-v2/export-ground.mjs",
+          "bronnen/voorrang-in-de-stad/omgeving/magnusstraat-v2/export-mesh.mjs",
+          "bronnen/voorrang-in-de-stad/omgeving/magnusstraat-v2/open-geometry/BGT-begroeidterreindeel.geojson",
+          "bronnen/voorrang-in-de-stad/omgeving/magnusstraat-v2/open-geometry/BGT-onbegroeidterreindeel.geojson",
+          "bronnen/voorrang-in-de-stad/omgeving/magnusstraat-v2/open-geometry/BGT-ondersteunendwegdeel.geojson",
+          "bronnen/voorrang-in-de-stad/omgeving/magnusstraat-v2/open-geometry/BGT-overbruggingsdeel.geojson",
+          "bronnen/voorrang-in-de-stad/omgeving/magnusstraat-v2/open-geometry/BGT-pand.geojson",
+          "bronnen/voorrang-in-de-stad/omgeving/magnusstraat-v2/open-geometry/BGT-waterdeel.geojson",
+          "bronnen/voorrang-in-de-stad/omgeving/magnusstraat-v2/open-geometry/BGT-wegdeel.geojson",
+          "bronnen/voorrang-in-de-stad/omgeving/magnusstraat-v2/open-geometry/NWB-wegvakken.geojson",
+          "bronnen/voorrang-in-de-stad/omgeving/magnusstraat-v2/open-geometry/pand-selectie-25.json",
+          "bronnen/voorrang-in-de-stad/omgeving/magnusstraat-v2/open-geometry/source/3dbag-tight-archive.json",
+          "bronnen/voorrang-in-de-stad/omgeving/magnusstraat-v2/open-geometry/source/3dbag-tight-current.json",
+          "bronnen/voorrang-in-de-stad/omgeving/magnusstraat-v2/requirements-v3.lock",
+          "bronnen/voorrang-in-de-stad/omgeving/magnusstraat-v2/requirements.txt",
+          "bronnen/voorrang-in-de-stad/omgeving/magnusstraat-v2/test_bronbouw_v3.py",
+          "bronnen/voorrang-in-de-stad/omgeving/magnusstraat-v2/verify-v2.py",
+          "bronnen/voorrang-in-de-stad/omgeving/magnusstraat-v2/verify-v3.py"
+        ]
+      },
+      "2796": {
+        "head_sha": "16ef1f2d5a3040765c5b5a2503c73e049c1d4fa2",
+        "merge_base": "cec6e5a9899ff2c25ca39f40bfe0b8d7eb331d3c",
+        "files": [
+          "bronnen/voorrang-in-de-stad/OMGEVINGSSTANDAARD.md"
+        ]
+      }
+    },
+    "files": 63,
+    "scope_exact_except_intentional_3_way_app_merge": true,
+    "overlap": [
+      "site/voorrang-in-de-stad/app.js"
+    ],
+    "profile_locks": 3,
+    "release_request_absent": true,
+    "runtime_sha256": {
+      "site/voorrang-in-de-stad/app.js": "5466329057b5d60bde3f221f6f5d2e0d318a416baa00625bdae416d29438c5cc",
+      "site/voorrang-in-de-stad/beeld.js": "a711d8079f2defc4287ee67aa2d10bea1daa33dccd4cfb89912fff01e3f0e423",
+      "site/voorrang-in-de-stad/gebouwen.js": "114ed498d92d2e6255dc1ff6d01e1271260790b81504d8dc0592b0f887627d0a",
+      "site/voorrang-in-de-stad/index.html": "2be172299fd49220a05ffef40d6e9b73d3ecd764da8d4c599d2dc1869dc20214",
+      "site/voorrang-in-de-stad/scenery.js": "a7f405b68d4ad6d567bb29b1d6963a51fca62ff86ffca14d77c287c0d0506eee",
+      "site/voorrang-in-de-stad/vlucht.js": "5215b98cce3d63499368c32ac0c2f3cba239c958e179fadb5e8191862c3a3ceb"
+    }
+  },
+  "routes": {
+    "status": "PASS",
+    "pairs": 7,
+    "total_actual_route_m_before_and_after": 9701.686,
+    "tests": [
+      {
+        "test": "G planned #2799, 390",
+        "distance_m": 734.583,
+        "simulation_s": 106.31666666666177,
+        "trajectory_samples": 220,
+        "trajectory_sha256": "cceed44a9f2b8cb5e1ffe4a531c3d7d0d6a3afadd5993f8f42c6d9e7876baa30",
+        "wegdelen_sha256": "2b19eb88674354479263c6fe9010d6fbaa1060f5b9288657dba25a4c62a7d361",
+        "same_route": true,
+        "same_continuous_trajectory": true,
+        "before_runtime_app_sha256": "8eee37662ce674772da8cb2d2ca4188f0ffc2603c64d84df1c00232761e4fb28",
+        "after_runtime_app_sha256": "5466329057b5d60bde3f221f6f5d2e0d318a416baa00625bdae416d29438c5cc",
+        "before_wall_s": 17.16,
+        "after_wall_s": 41.16,
+        "frames": 9,
+        "pixel_changed_above_12_percent": {
+          "00-start-5101-Magnusstraat-RD229629_583655-cam1.jpg": 0.0,
+          "01-weg-5184-De-Cockstraat-RD229601_583716-cam1.jpg": 0.0,
+          "02-weg-4978-Bernardusstraat-RD229670_583753-cam1.jpg": 0.0,
+          "03-weg-4974-Bernardusstraat-RD229717_583732-cam0.jpg": 0.0,
+          "04-weg-5104-Magnusstraat-RD229746_583714-cam1.jpg": 0.0,
+          "05-weg-5130-Magnusstraat-RD229626_583647-cam1.jpg": 2.8196,
+          "06-weg-5116-Magnusstraat-RD229504_583581-cam0.jpg": 0.0,
+          "07-weg-5102-Magnusstraat-RD229391_583522-cam1.jpg": 0.0,
+          "08-einde-5102-Magnusstraat-RD229307_583478-cam1.jpg": 0.0
+        },
+        "scenery_requests": [
+          {
+            "name": "scenery/groningen/actief.json",
+            "sha256": "38597e45191baa27b9833e5f903fb1d2590c305bf8fa48219c22aac409c2c88d",
+            "bytes": 791
+          },
+          {
+            "name": "scenery/groningen/releases/1111111111111111111111111111111111111111111111111111111111111111/gebouwen.bin",
+            "sha256": "59bf37260b5f8d5a6b72e83a5c809a304fd3c80f881cba02e8cc24355c19efe4",
+            "bytes": 1214158
+          },
+          {
+            "name": "scenery/groningen/releases/1111111111111111111111111111111111111111111111111111111111111111/gebouwen/magnusstraat-dakatlas.webp",
+            "sha256": "a07bb5716dc3bdf251d75e3560ca13616b0a4beb024f2be7627775cb140e8ba9",
+            "bytes": 38544
+          }
+        ],
+        "basis_net_sha256": "65a656c3589722963872738da7d4a9724f6ca2eda1ec306ccacc3876aa05a9f2",
+        "basis_wegdek_sha256": "6ef6575764aaa75dc9b99e46b0ec6b92a81a6747f3e10b32ba35d714a96c3303",
+        "unexpected_js_or_missing": 0
+      },
+      {
+        "test": "G still-live old net, 1280",
+        "distance_m": 734.583,
+        "simulation_s": 106.31666666666177,
+        "trajectory_samples": 220,
+        "trajectory_sha256": "cceed44a9f2b8cb5e1ffe4a531c3d7d0d6a3afadd5993f8f42c6d9e7876baa30",
+        "wegdelen_sha256": "2b19eb88674354479263c6fe9010d6fbaa1060f5b9288657dba25a4c62a7d361",
+        "same_route": true,
+        "same_continuous_trajectory": true,
+        "before_runtime_app_sha256": "8eee37662ce674772da8cb2d2ca4188f0ffc2603c64d84df1c00232761e4fb28",
+        "after_runtime_app_sha256": "5466329057b5d60bde3f221f6f5d2e0d318a416baa00625bdae416d29438c5cc",
+        "before_wall_s": 31.9,
+        "after_wall_s": 56.92,
+        "frames": 9,
+        "pixel_changed_above_12_percent": {
+          "00-start-5101-Magnusstraat-RD229629_583655-cam1.jpg": 0.5885,
+          "01-weg-5184-De-Cockstraat-RD229601_583716-cam1.jpg": 0.0,
+          "02-weg-4978-Bernardusstraat-RD229670_583753-cam1.jpg": 0.0,
+          "03-weg-4974-Bernardusstraat-RD229717_583732-cam0.jpg": 0.0,
+          "04-weg-5104-Magnusstraat-RD229746_583714-cam1.jpg": 0.0,
+          "05-weg-5130-Magnusstraat-RD229626_583647-cam1.jpg": 10.2056,
+          "06-weg-5116-Magnusstraat-RD229504_583581-cam0.jpg": 0.0,
+          "07-weg-5102-Magnusstraat-RD229391_583522-cam1.jpg": 0.0,
+          "08-einde-5102-Magnusstraat-RD229307_583478-cam1.jpg": 0.0
+        },
+        "scenery_requests": [
+          {
+            "name": "scenery/groningen/actief.json",
+            "sha256": "4f4e7778537e58f04b5f61bfb3d42c4d63ebd8e5337bd8006e71b9910a7e5cfb",
+            "bytes": 791
+          },
+          {
+            "name": "scenery/groningen/releases/1111111111111111111111111111111111111111111111111111111111111111/gebouwen.bin",
+            "sha256": "59bf37260b5f8d5a6b72e83a5c809a304fd3c80f881cba02e8cc24355c19efe4",
+            "bytes": 1214158
+          },
+          {
+            "name": "scenery/groningen/releases/1111111111111111111111111111111111111111111111111111111111111111/gebouwen/magnusstraat-dakatlas.webp",
+            "sha256": "a07bb5716dc3bdf251d75e3560ca13616b0a4beb024f2be7627775cb140e8ba9",
+            "bytes": 38544
+          }
+        ],
+        "basis_net_sha256": "1aefe01473596b0052260e4427ab35d674fe445bd43f9dbe11ed0dabae99de1c",
+        "basis_wegdek_sha256": "6ef6575764aaa75dc9b99e46b0ec6b92a81a6747f3e10b32ba35d714a96c3303",
+        "unexpected_js_or_missing": 0
+      },
+      {
+        "test": "U 390",
+        "distance_m": 725.014,
+        "simulation_s": 160.00000000002154,
+        "trajectory_samples": 327,
+        "trajectory_sha256": "631978f9def6c75b391abb5be1da8de041224a1055d13c397a8641b290a68016",
+        "wegdelen_sha256": "17f4744b3d6595f22324ea6ab99d755e7080cc37f3abdb9b8694bb595350c1ff",
+        "same_route": true,
+        "same_continuous_trajectory": true,
+        "before_runtime_app_sha256": "8eee37662ce674772da8cb2d2ca4188f0ffc2603c64d84df1c00232761e4fb28",
+        "after_runtime_app_sha256": "5466329057b5d60bde3f221f6f5d2e0d318a416baa00625bdae416d29438c5cc",
+        "before_wall_s": 38.29,
+        "after_wall_s": 95.05,
+        "frames": 9,
+        "pixel_changed_above_12_percent": {
+          "00-start-8822-Croeselaan-RD135681_455701-cam1.jpg": 0.0,
+          "01-weg-7716-Jaarbeursplein-RD135688_455641-cam1.jpg": 0.0,
+          "02-weg-7623-Jaarbeursplein-RD135738_455776-cam1.jpg": 0.0,
+          "03-weg-8827-Croeselaan-RD135655_455730-cam0.jpg": 0.0,
+          "04-weg-5949-Westplein-RD135619_455732-cam1.jpg": 0.0,
+          "05-weg-5892-Westplein-RD135713_455845-cam1.jpg": 1.5603,
+          "06-weg-5897-Westplein-RD135726_455869-cam0.jpg": 17.9803,
+          "07-weg-5844-Mineurslaan-RD135739_455855-cam1.jpg": 0.0,
+          "08-einde-5844-Mineurslaan-RD135782_455811-cam1.jpg": 0.0
+        },
+        "scenery_requests": [
+          {
+            "name": "scenery/groningen/actief.json",
+            "sha256": "38597e45191baa27b9833e5f903fb1d2590c305bf8fa48219c22aac409c2c88d",
+            "bytes": 791
+          },
+          {
+            "name": "scenery/groningen/releases/1111111111111111111111111111111111111111111111111111111111111111/gebouwen.bin",
+            "sha256": "59bf37260b5f8d5a6b72e83a5c809a304fd3c80f881cba02e8cc24355c19efe4",
+            "bytes": 1214158
+          },
+          {
+            "name": "scenery/groningen/releases/1111111111111111111111111111111111111111111111111111111111111111/gebouwen/magnusstraat-dakatlas.webp",
+            "sha256": "a07bb5716dc3bdf251d75e3560ca13616b0a4beb024f2be7627775cb140e8ba9",
+            "bytes": 38544
+          },
+          {
+            "name": "scenery/utrecht/actief.json",
+            "sha256": "81951b6849c88aca517455cbe4a25de643c748d44c26224e14fd1b7e84f592e2",
+            "bytes": 580
+          },
+          {
+            "name": "scenery/utrecht/releases/3333333333333333333333333333333333333333333333333333333333333333/kaart/1_2.bin",
+            "sha256": "0d5c5e7a708c59669edaccfe12b5bac2ce726289973569962578068b3c4e06bf",
+            "bytes": 2004572
+          }
+        ],
+        "basis_net_sha256": "ef59739c2d06b665c67ea005ecac77aa210c00890336f79ed74598e7e6cd865e",
+        "basis_wegdek_sha256": "47a49e97326a1cd73fef48c732c44df8c010f7d6833fc29f26942ddf0526e537",
+        "unexpected_js_or_missing": 0
+      },
+      {
+        "test": "U 1280",
+        "distance_m": 725.014,
+        "simulation_s": 160.00000000002154,
+        "trajectory_samples": 327,
+        "trajectory_sha256": "631978f9def6c75b391abb5be1da8de041224a1055d13c397a8641b290a68016",
+        "wegdelen_sha256": "17f4744b3d6595f22324ea6ab99d755e7080cc37f3abdb9b8694bb595350c1ff",
+        "same_route": true,
+        "same_continuous_trajectory": true,
+        "before_runtime_app_sha256": "8eee37662ce674772da8cb2d2ca4188f0ffc2603c64d84df1c00232761e4fb28",
+        "after_runtime_app_sha256": "5466329057b5d60bde3f221f6f5d2e0d318a416baa00625bdae416d29438c5cc",
+        "before_wall_s": 107.66,
+        "after_wall_s": 162.3,
+        "frames": 9,
+        "pixel_changed_above_12_percent": {
+          "00-start-8822-Croeselaan-RD135681_455701-cam1.jpg": 0.0005,
+          "01-weg-7716-Jaarbeursplein-RD135688_455641-cam1.jpg": 0.0,
+          "02-weg-7623-Jaarbeursplein-RD135738_455776-cam1.jpg": 0.0,
+          "03-weg-8827-Croeselaan-RD135655_455730-cam0.jpg": 0.0,
+          "04-weg-5949-Westplein-RD135619_455732-cam1.jpg": 0.0,
+          "05-weg-5892-Westplein-RD135713_455845-cam1.jpg": 0.7796,
+          "06-weg-5897-Westplein-RD135726_455869-cam0.jpg": 18.3211,
+          "07-weg-5844-Mineurslaan-RD135739_455855-cam1.jpg": 0.0,
+          "08-einde-5844-Mineurslaan-RD135782_455811-cam1.jpg": 0.0
+        },
+        "scenery_requests": [
+          {
+            "name": "scenery/groningen/actief.json",
+            "sha256": "38597e45191baa27b9833e5f903fb1d2590c305bf8fa48219c22aac409c2c88d",
+            "bytes": 791
+          },
+          {
+            "name": "scenery/groningen/releases/1111111111111111111111111111111111111111111111111111111111111111/gebouwen.bin",
+            "sha256": "59bf37260b5f8d5a6b72e83a5c809a304fd3c80f881cba02e8cc24355c19efe4",
+            "bytes": 1214158
+          },
+          {
+            "name": "scenery/groningen/releases/1111111111111111111111111111111111111111111111111111111111111111/gebouwen/magnusstraat-dakatlas.webp",
+            "sha256": "a07bb5716dc3bdf251d75e3560ca13616b0a4beb024f2be7627775cb140e8ba9",
+            "bytes": 38544
+          },
+          {
+            "name": "scenery/utrecht/actief.json",
+            "sha256": "81951b6849c88aca517455cbe4a25de643c748d44c26224e14fd1b7e84f592e2",
+            "bytes": 580
+          },
+          {
+            "name": "scenery/utrecht/releases/3333333333333333333333333333333333333333333333333333333333333333/kaart/1_2.bin",
+            "sha256": "0d5c5e7a708c59669edaccfe12b5bac2ce726289973569962578068b3c4e06bf",
+            "bytes": 2004572
+          }
+        ],
+        "basis_net_sha256": "ef59739c2d06b665c67ea005ecac77aa210c00890336f79ed74598e7e6cd865e",
+        "basis_wegdek_sha256": "47a49e97326a1cd73fef48c732c44df8c010f7d6833fc29f26942ddf0526e537",
+        "unexpected_js_or_missing": 0
+      },
+      {
+        "test": "A 390",
+        "distance_m": 598.533,
+        "simulation_s": 104.41666666666188,
+        "trajectory_samples": 217,
+        "trajectory_sha256": "cd638132cda01bf46f276402babfac9557b43525969450c1fc8faaf3c04b2947",
+        "wegdelen_sha256": "5fa5b36636447ecb65abbaaddbdffdd50c29653fd8ebdd83502b4dd747c124fa",
+        "same_route": true,
+        "same_continuous_trajectory": true,
+        "before_runtime_app_sha256": "8eee37662ce674772da8cb2d2ca4188f0ffc2603c64d84df1c00232761e4fb28",
+        "after_runtime_app_sha256": "5466329057b5d60bde3f221f6f5d2e0d318a416baa00625bdae416d29438c5cc",
+        "before_wall_s": 43.16,
+        "after_wall_s": 86.72,
+        "frames": 10,
+        "pixel_changed_above_12_percent": {
+          "00-start-2750-De-Ruijterkade-RD121521_488359-cam1.jpg": 0.0,
+          "01-weg-2754-De-Ruijterkade-RD121578_488280-cam1.jpg": 0.0,
+          "02-weg-2777-De-Ruijterkade-RD121599_488264-cam1.jpg": 0.0,
+          "03-weg-2739-Stationsplein-RD121618_488216-cam0.jpg": 2.4304,
+          "04-weg-2774-Stationsplein-RD121569_488105-cam1.jpg": 69.6345,
+          "05-weg-2886-0013-Brug-RD121683_488011-cam1.jpg": 0.0,
+          "06-weg-2887-0013-Brug-RD121633_487942-cam0.jpg": 0.0,
+          "07-weg-2660-Prins-Hendrikkade-RD121624_487941-cam1.jpg": 0.0,
+          "08-weg-2643-Prins-Hendrikkade-RD121625_487951-cam1.jpg": 0.0,
+          "09-einde-2643-Prins-Hendrikkade-RD121618_487968-cam1.jpg": 0.0
+        },
+        "scenery_requests": [
+          {
+            "name": "scenery/groningen/actief.json",
+            "sha256": "38597e45191baa27b9833e5f903fb1d2590c305bf8fa48219c22aac409c2c88d",
+            "bytes": 791
+          },
+          {
+            "name": "scenery/groningen/releases/1111111111111111111111111111111111111111111111111111111111111111/gebouwen.bin",
+            "sha256": "59bf37260b5f8d5a6b72e83a5c809a304fd3c80f881cba02e8cc24355c19efe4",
+            "bytes": 1214158
+          },
+          {
+            "name": "scenery/groningen/releases/1111111111111111111111111111111111111111111111111111111111111111/gebouwen/magnusstraat-dakatlas.webp",
+            "sha256": "a07bb5716dc3bdf251d75e3560ca13616b0a4beb024f2be7627775cb140e8ba9",
+            "bytes": 38544
+          },
+          {
+            "name": "scenery/amsterdam/actief.json",
+            "sha256": "236709cadf192ae9f1362618fc2bc60321a836768cfb93b900228cdac1ccabd5",
+            "bytes": 582
+          },
+          {
+            "name": "scenery/amsterdam/releases/2222222222222222222222222222222222222222222222222222222222222222/kaart/2_3.bin",
+            "sha256": "0d87b318c5a9e8dbce5af6185ccdc343431bf721371fc4d0ad70187b295e4f41",
+            "bytes": 3928584
+          }
+        ],
+        "basis_net_sha256": "acfd9fbb88d4581eabb4809bd007f4aa36dd5fbe50e50a9cc6579d9eddb44590",
+        "basis_wegdek_sha256": "4846a9055a9f99f0420b7e19a776631dac9d8664944cbc602e1dfb8a1c6d60f7",
+        "unexpected_js_or_missing": 0
+      },
+      {
+        "test": "A 1280",
+        "distance_m": 598.533,
+        "simulation_s": 104.41666666666188,
+        "trajectory_samples": 217,
+        "trajectory_sha256": "cd638132cda01bf46f276402babfac9557b43525969450c1fc8faaf3c04b2947",
+        "wegdelen_sha256": "5fa5b36636447ecb65abbaaddbdffdd50c29653fd8ebdd83502b4dd747c124fa",
+        "same_route": true,
+        "same_continuous_trajectory": true,
+        "before_runtime_app_sha256": "8eee37662ce674772da8cb2d2ca4188f0ffc2603c64d84df1c00232761e4fb28",
+        "after_runtime_app_sha256": "5466329057b5d60bde3f221f6f5d2e0d318a416baa00625bdae416d29438c5cc",
+        "before_wall_s": 77.53,
+        "after_wall_s": 142.45,
+        "frames": 10,
+        "pixel_changed_above_12_percent": {
+          "00-start-2750-De-Ruijterkade-RD121521_488359-cam1.jpg": 0.0,
+          "01-weg-2754-De-Ruijterkade-RD121578_488280-cam1.jpg": 0.573,
+          "02-weg-2777-De-Ruijterkade-RD121599_488264-cam1.jpg": 0.0,
+          "03-weg-2739-Stationsplein-RD121618_488216-cam0.jpg": 1.9989,
+          "04-weg-2774-Stationsplein-RD121569_488105-cam1.jpg": 70.8175,
+          "05-weg-2886-0013-Brug-RD121683_488011-cam1.jpg": 0.0,
+          "06-weg-2887-0013-Brug-RD121633_487942-cam0.jpg": 0.0,
+          "07-weg-2660-Prins-Hendrikkade-RD121624_487941-cam1.jpg": 0.144,
+          "08-weg-2643-Prins-Hendrikkade-RD121625_487951-cam1.jpg": 0.0,
+          "09-einde-2643-Prins-Hendrikkade-RD121618_487968-cam1.jpg": 0.0
+        },
+        "scenery_requests": [
+          {
+            "name": "scenery/groningen/actief.json",
+            "sha256": "38597e45191baa27b9833e5f903fb1d2590c305bf8fa48219c22aac409c2c88d",
+            "bytes": 791
+          },
+          {
+            "name": "scenery/groningen/releases/1111111111111111111111111111111111111111111111111111111111111111/gebouwen.bin",
+            "sha256": "59bf37260b5f8d5a6b72e83a5c809a304fd3c80f881cba02e8cc24355c19efe4",
+            "bytes": 1214158
+          },
+          {
+            "name": "scenery/groningen/releases/1111111111111111111111111111111111111111111111111111111111111111/gebouwen/magnusstraat-dakatlas.webp",
+            "sha256": "a07bb5716dc3bdf251d75e3560ca13616b0a4beb024f2be7627775cb140e8ba9",
+            "bytes": 38544
+          },
+          {
+            "name": "scenery/amsterdam/actief.json",
+            "sha256": "236709cadf192ae9f1362618fc2bc60321a836768cfb93b900228cdac1ccabd5",
+            "bytes": 582
+          },
+          {
+            "name": "scenery/amsterdam/releases/2222222222222222222222222222222222222222222222222222222222222222/kaart/2_3.bin",
+            "sha256": "0d87b318c5a9e8dbce5af6185ccdc343431bf721371fc4d0ad70187b295e4f41",
+            "bytes": 3928584
+          }
+        ],
+        "basis_net_sha256": "acfd9fbb88d4581eabb4809bd007f4aa36dd5fbe50e50a9cc6579d9eddb44590",
+        "basis_wegdek_sha256": "4846a9055a9f99f0420b7e19a776631dac9d8664944cbc602e1dfb8a1c6d60f7",
+        "unexpected_js_or_missing": 0
+      },
+      {
+        "test": "G planned #2799, 1280",
+        "distance_m": 734.583,
+        "simulation_s": 106.31666666666177,
+        "trajectory_samples": 220,
+        "trajectory_sha256": "cceed44a9f2b8cb5e1ffe4a531c3d7d0d6a3afadd5993f8f42c6d9e7876baa30",
+        "wegdelen_sha256": "2b19eb88674354479263c6fe9010d6fbaa1060f5b9288657dba25a4c62a7d361",
+        "same_route": true,
+        "same_continuous_trajectory": true,
+        "before_runtime_app_sha256": "8eee37662ce674772da8cb2d2ca4188f0ffc2603c64d84df1c00232761e4fb28",
+        "after_runtime_app_sha256": "5466329057b5d60bde3f221f6f5d2e0d318a416baa00625bdae416d29438c5cc",
+        "before_wall_s": 20.37,
+        "after_wall_s": 59.93,
+        "frames": 9,
+        "pixel_changed_above_12_percent": {
+          "00-start-5101-Magnusstraat-RD229629_583655-cam1.jpg": 0.5885,
+          "01-weg-5184-De-Cockstraat-RD229601_583716-cam1.jpg": 0.0,
+          "02-weg-4978-Bernardusstraat-RD229670_583753-cam1.jpg": 0.0,
+          "03-weg-4974-Bernardusstraat-RD229717_583732-cam0.jpg": 0.0,
+          "04-weg-5104-Magnusstraat-RD229746_583714-cam1.jpg": 0.0,
+          "05-weg-5130-Magnusstraat-RD229626_583647-cam1.jpg": 10.2056,
+          "06-weg-5116-Magnusstraat-RD229504_583581-cam0.jpg": 0.0,
+          "07-weg-5102-Magnusstraat-RD229391_583522-cam1.jpg": 0.0,
+          "08-einde-5102-Magnusstraat-RD229307_583478-cam1.jpg": 0.0
+        },
+        "scenery_requests": [
+          {
+            "name": "scenery/groningen/actief.json",
+            "sha256": "38597e45191baa27b9833e5f903fb1d2590c305bf8fa48219c22aac409c2c88d",
+            "bytes": 791
+          },
+          {
+            "name": "scenery/groningen/releases/1111111111111111111111111111111111111111111111111111111111111111/gebouwen.bin",
+            "sha256": "59bf37260b5f8d5a6b72e83a5c809a304fd3c80f881cba02e8cc24355c19efe4",
+            "bytes": 1214158
+          },
+          {
+            "name": "scenery/groningen/releases/1111111111111111111111111111111111111111111111111111111111111111/gebouwen/magnusstraat-dakatlas.webp",
+            "sha256": "a07bb5716dc3bdf251d75e3560ca13616b0a4beb024f2be7627775cb140e8ba9",
+            "bytes": 38544
+          }
+        ],
+        "basis_net_sha256": "65a656c3589722963872738da7d4a9724f6ca2eda1ec306ccacc3876aa05a9f2",
+        "basis_wegdek_sha256": "6ef6575764aaa75dc9b99e46b0ec6b92a81a6747f3e10b32ba35d714a96c3303",
+        "unexpected_js_or_missing": 0
+      }
+    ],
+    "limitations": "Offline intercepted actual game entry; software WebGL, not physical iPhone FPS. Fixture markers are dummy release IDs, actual candidate bytes and base hashes exact."
+  },
+  "switches": {
+    "active-390": {
+      "initial": {
+        "slug": "groningen",
+        "map": "",
+        "status": "actief",
+        "release": "1111111111111111111111111111111111111111111111111111111111111111",
+        "gebouwen": 32,
+        "n": 14616,
+        "phase": "laden",
+        "compat": "scenery-v1",
+        "markerPin": "groningen"
+      },
+      "afterRide": 25.35968629190984,
+      "amsterdam": {
+        "slug": "amsterdam",
+        "map": "amsterdam/",
+        "status": "actief",
+        "release": "2222222222222222222222222222222222222222222222222222222222222222",
+        "gebouwen": 37,
+        "n": 27695,
+        "phase": "laden",
+        "compat": "scenery-v1",
+        "markerPin": "amsterdam"
+      },
+      "utrecht": {
+        "slug": "utrecht",
+        "map": "utrecht/",
+        "status": "actief",
+        "release": "3333333333333333333333333333333333333333333333333333333333333333",
+        "gebouwen": 35,
+        "n": 17871,
+        "phase": "laden",
+        "compat": "scenery-v1",
+        "markerPin": "utrecht"
+      },
+      "return": {
+        "slug": "groningen",
+        "map": "",
+        "status": "actief",
+        "release": "1111111111111111111111111111111111111111111111111111111111111111",
+        "gebouwen": 32,
+        "n": 14616,
+        "phase": "laden",
+        "compat": "scenery-v1",
+        "markerPin": "groningen"
+      },
+      "marker_requests": {
+        "groningen": 1,
+        "amsterdam": 1,
+        "utrecht": 1
+      },
+      "amsterdam_members": {
+        "4_6": "8a3c8a6d7ddf16555cdb84b1f8f3588f9e984da9e3bbf2ea35d36105665d58ee",
+        "4_7": "bd25a61dffb2567f3aaccfa8c1cbb06bc2f82545cf14a52184b74589c1356f0b",
+        "5_6": "42220d9228e0e7225e27df7035bbe2234e6f1a3c6ec40b7f0c99e41ae8df0d55",
+        "5_7": "292afd3edf34c3677497f7cebe7d23694ba65a5279679aacbd497fa8085a6ac2"
+      },
+      "utrecht_members": {
+        "2_4": "76e813b1b8a9b6b3bfbd62f5b98b9836405596fbb86ee22d07f4711d7e9c1b2e",
+        "2_5": "f7bd2d90650c654c56dded7dee292d387c55852bf13e52ce88b179a3a5ef9f2a",
+        "3_4": "42c1aaafce561a7f5235da0d9bee0fe72eca1eab18ebcc649d58306c161b8eeb",
+        "3_5": "cba4e95a9445335e586cd9f9b3a3138e2704c93a5280603fda3a8d598b8f535b"
+      },
+      "lod": {
+        "groups": 7,
+        "materials": 1,
+        "textures": 1,
+        "freed": true,
+        "md": 1,
+        "td": 1,
+        "blob": true,
+        "vehiclePosUnchanged": true
+      },
+      "rapid_switch": {
+        "slug": "groningen",
+        "map": "",
+        "status": "actief",
+        "release": "1111111111111111111111111111111111111111111111111111111111111111",
+        "gebouwen": 32,
+        "n": 14616,
+        "phase": "laden",
+        "compat": "scenery-v1",
+        "markerPin": "groningen"
+      },
+      "errors": [],
+      "missing": []
+    },
+    "active-1280": {
+      "initial": {
+        "slug": "groningen",
+        "map": "",
+        "status": "actief",
+        "release": "1111111111111111111111111111111111111111111111111111111111111111",
+        "gebouwen": 32,
+        "n": 14616,
+        "phase": "laden",
+        "compat": "scenery-v1",
+        "markerPin": "groningen"
+      },
+      "afterRide": 25.35968629190984,
+      "amsterdam": {
+        "slug": "amsterdam",
+        "map": "amsterdam/",
+        "status": "actief",
+        "release": "2222222222222222222222222222222222222222222222222222222222222222",
+        "gebouwen": 37,
+        "n": 27695,
+        "phase": "laden",
+        "compat": "scenery-v1",
+        "markerPin": "amsterdam"
+      },
+      "utrecht": {
+        "slug": "utrecht",
+        "map": "utrecht/",
+        "status": "actief",
+        "release": "3333333333333333333333333333333333333333333333333333333333333333",
+        "gebouwen": 35,
+        "n": 17871,
+        "phase": "laden",
+        "compat": "scenery-v1",
+        "markerPin": "utrecht"
+      },
+      "return": {
+        "slug": "groningen",
+        "map": "",
+        "status": "actief",
+        "release": "1111111111111111111111111111111111111111111111111111111111111111",
+        "gebouwen": 32,
+        "n": 14616,
+        "phase": "laden",
+        "compat": "scenery-v1",
+        "markerPin": "groningen"
+      },
+      "marker_requests": {
+        "groningen": 1,
+        "amsterdam": 1,
+        "utrecht": 1
+      },
+      "amsterdam_members": {
+        "4_6": "8a3c8a6d7ddf16555cdb84b1f8f3588f9e984da9e3bbf2ea35d36105665d58ee",
+        "4_7": "bd25a61dffb2567f3aaccfa8c1cbb06bc2f82545cf14a52184b74589c1356f0b",
+        "5_6": "42220d9228e0e7225e27df7035bbe2234e6f1a3c6ec40b7f0c99e41ae8df0d55",
+        "5_7": "292afd3edf34c3677497f7cebe7d23694ba65a5279679aacbd497fa8085a6ac2"
+      },
+      "utrecht_members": {
+        "2_4": "76e813b1b8a9b6b3bfbd62f5b98b9836405596fbb86ee22d07f4711d7e9c1b2e",
+        "2_5": "f7bd2d90650c654c56dded7dee292d387c55852bf13e52ce88b179a3a5ef9f2a",
+        "3_4": "42c1aaafce561a7f5235da0d9bee0fe72eca1eab18ebcc649d58306c161b8eeb",
+        "3_5": "cba4e95a9445335e586cd9f9b3a3138e2704c93a5280603fda3a8d598b8f535b"
+      },
+      "lod": {
+        "groups": 7,
+        "materials": 1,
+        "textures": 1,
+        "freed": true,
+        "md": 1,
+        "td": 1,
+        "blob": true,
+        "vehiclePosUnchanged": true
+      },
+      "rapid_switch": {
+        "slug": "groningen",
+        "map": "",
+        "status": "actief",
+        "release": "1111111111111111111111111111111111111111111111111111111111111111",
+        "gebouwen": 32,
+        "n": 14616,
+        "phase": "laden",
+        "compat": "scenery-v1",
+        "markerPin": "groningen"
+      },
+      "errors": [],
+      "missing": []
+    },
+    "marker-404": {
+      "status": {
+        "slug": "groningen",
+        "map": "",
+        "status": "basis",
+        "release": null,
+        "gebouwen": 25,
+        "n": 14616,
+        "phase": "laden",
+        "compat": "scenery-v1",
+        "markerPin": "groningen"
+      },
+      "asset_calls": [
+        "scenery/groningen/actief.json"
+      ],
+      "members": null,
+      "errors": [],
+      "missing": []
+    },
+    "base-mismatch": {
+      "status": {
+        "slug": "groningen",
+        "map": "",
+        "status": "basis",
+        "release": null,
+        "gebouwen": 25,
+        "n": 14616,
+        "phase": "laden",
+        "compat": "scenery-v1",
+        "markerPin": "groningen"
+      },
+      "asset_calls": [
+        "scenery/groningen/actief.json"
+      ],
+      "members": null,
+      "errors": [],
+      "missing": []
+    },
+    "atlas-404": {
+      "status": {
+        "slug": "groningen",
+        "map": "",
+        "status": "basis",
+        "release": null,
+        "gebouwen": 25,
+        "n": 14616,
+        "phase": "laden",
+        "compat": "scenery-v1",
+        "markerPin": "groningen"
+      },
+      "asset_calls": [
+        "scenery/groningen/actief.json",
+        "scenery/groningen/releases/1111111111111111111111111111111111111111111111111111111111111111/gebouwen.bin",
+        "scenery/groningen/releases/1111111111111111111111111111111111111111111111111111111111111111/gebouwen/magnusstraat-dakatlas.webp"
+      ],
+      "members": null,
+      "errors": [],
+      "missing": []
+    },
+    "atlas-sha": {
+      "status": {
+        "slug": "groningen",
+        "map": "",
+        "status": "basis",
+        "release": null,
+        "gebouwen": 25,
+        "n": 14616,
+        "phase": "laden",
+        "compat": "scenery-v1",
+        "markerPin": "groningen"
+      },
+      "asset_calls": [
+        "scenery/groningen/actief.json",
+        "scenery/groningen/releases/1111111111111111111111111111111111111111111111111111111111111111/gebouwen.bin",
+        "scenery/groningen/releases/1111111111111111111111111111111111111111111111111111111111111111/gebouwen/magnusstraat-dakatlas.webp"
+      ],
+      "members": null,
+      "errors": [],
+      "missing": []
+    },
+    "pack-404": {
+      "status": {
+        "slug": "amsterdam",
+        "map": "amsterdam/",
+        "status": "basis",
+        "release": null,
+        "gebouwen": 37,
+        "n": 27695,
+        "phase": "laden",
+        "compat": "scenery-v1",
+        "markerPin": "amsterdam"
+      },
+      "asset_calls": [
+        "scenery/groningen/actief.json",
+        "scenery/groningen/releases/1111111111111111111111111111111111111111111111111111111111111111/gebouwen.bin",
+        "scenery/groningen/releases/1111111111111111111111111111111111111111111111111111111111111111/gebouwen/magnusstraat-dakatlas.webp",
+        "scenery/amsterdam/actief.json",
+        "scenery/amsterdam/releases/2222222222222222222222222222222222222222222222222222222222222222/kaart/2_3.bin"
+      ],
+      "members": {
+        "4_6": "8a3c8a6d7ddf16555cdb84b1f8f3588f9e984da9e3bbf2ea35d36105665d58ee",
+        "4_7": "bd25a61dffb2567f3aaccfa8c1cbb06bc2f82545cf14a52184b74589c1356f0b",
+        "5_6": "42220d9228e0e7225e27df7035bbe2234e6f1a3c6ec40b7f0c99e41ae8df0d55",
+        "5_7": "02b9af4969b85a5b525f9bc7d4f1febc7ac6e766b3d982b40a5971e8a95a3594"
+      },
+      "errors": [],
+      "missing": []
+    },
+    "old-client": {
+      "status": {
+        "slug": "groningen",
+        "map": "",
+        "status": "legacy",
+        "release": null,
+        "gebouwen": 25,
+        "n": 14616,
+        "phase": "laden",
+        "compat": null,
+        "markerPin": null
+      },
+      "asset_calls": [],
+      "members": null,
+      "errors": [],
+      "missing": []
+    },
+    "mixed-old-beeld": {
+      "status": {
+        "slug": "groningen",
+        "map": "",
+        "status": "legacy",
+        "release": null,
+        "gebouwen": 25,
+        "n": 14616,
+        "phase": "laden",
+        "compat": null,
+        "markerPin": null
+      },
+      "asset_calls": [],
+      "members": null,
+      "errors": [],
+      "missing": []
+    },
+    "mixed-old-gebouwen": {
+      "status": {
+        "slug": "groningen",
+        "map": "",
+        "status": "legacy",
+        "release": null,
+        "gebouwen": 25,
+        "n": 14616,
+        "phase": "laden",
+        "compat": null,
+        "markerPin": null
+      },
+      "asset_calls": [],
+      "members": null,
+      "errors": [],
+      "missing": []
+    },
+    "old-app-new-renderer": {
+      "status": {
+        "slug": "groningen",
+        "map": "",
+        "status": "legacy",
+        "release": null,
+        "gebouwen": 25,
+        "n": 14616,
+        "phase": "laden",
+        "compat": "scenery-v1",
+        "markerPin": null
+      },
+      "asset_calls": [],
+      "members": null,
+      "errors": [],
+      "missing": []
+    }
+  },
+  "test_counts": {
+    "node_combined": 62,
+    "source_build_guards": 16,
+    "scenery_writer": 41,
+    "workflow_cli": 3,
+    "workflow_config": 19,
+    "actionlint": 2,
+    "new_combined_native_route_runs": 7,
+    "exact_reused_legacy_baselines": 7,
+    "native_switch_scenarios": 11,
+    "standalone_flight_mixed_combos": 6,
+    "combined_flight_full_viewports": 2,
+    "combined_flight_active_v3_smoke": 1,
+    "combined_flight_old_module_smoke": 1
+  },
+  "source_build_frozen_outputs": {
+    "gebouwen.bin": {
+      "sha256": "59bf37260b5f8d5a6b72e83a5c809a304fd3c80f881cba02e8cc24355c19efe4",
+      "bytes": 1214158
+    },
+    "gebouwen/magnusstraat-dakatlas.webp": {
+      "sha256": "a07bb5716dc3bdf251d75e3560ca13616b0a4beb024f2be7627775cb140e8ba9",
+      "bytes": 38544
+    }
+  },
+  "release_conditions": [
+    "#2799 separate Groningen net patch and exact live verification first",
+    "ordinary exact-source CI and runtime SFTP verification both domains",
+    "separate profile approval and guarded source-built reviewable artifact; no existing city file overwrites",
+    "all three scenery profiles remain null and no request/marker shipped"
+  ],
+  "limits": [
+    "software WebGL and offline exact candidate fixtures; not real phone hardware or FPS",
+    "A/U candidate route tested but production source profiles intentionally not enabled",
+    "facade/garden illustrative details not exact verified private property depiction"
+  ]
+}

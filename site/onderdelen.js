@@ -179,6 +179,9 @@ window.VAKKEN = [
     { id: "spelling", naam: "Spelling en getallen", icoon: "boek", tussenpagina: "duits/overzicht/grammatica.html", groep: "Grammatica" },
     { id: "spreken", naam: "Spreken en luisteren", icoon: "boek" }
   ]},
+  { id: "koken", naam: "Koken", kleur: "#74305a", onderwerpen: [
+    { id: "keuken", naam: "Scheikunde in de keuken", icoon: "kolf" }
+  ]},
   { id: "overig", naam: "Overig", kleur: "#475569", onderwerpen: [
     { id: "vaarbewijs", naam: "Vaarbewijs", icoon: "ster" }
   ]}
@@ -218,6 +221,35 @@ window.ONDERDELEN = [
     tekst: "Oefen vaarregels, veiligheid, diepte, bruggen en koers voor het Klein Vaarbewijs.",
     zoektekst: "Klein Vaarbewijs I en II, vaarregels, BPR, veiligheid aan boord, sluizen, navigatie, koers en stroom. Eerste oefenversie voor volwassenonderwijs.",
     plaatje: "img/vaarbewijs.jpg", bestand: "overig/vaarbewijs/"
+  },
+  /* ================= Koken ================= */
+  {
+    vak: "koken", onderwerp: "keuken", titel: "Het ei", soort: "Lab",
+    schooltype: "geen", bouw: "geen", kwaliteitsstatus: "ontwikkeling",
+    tekst: "Verwarm, kook en klop een ei. Zie waarom het hard wordt en waar schuim vandaan komt.",
+    zoektekst: "Koken en scheikunde: eiwit, proteïne, dooier, stollen, denatureren, denaturatie, netwerk, kooktijd, zachtgekookt en hardgekookt ei, groene rand, ijzersulfide, eiwit kloppen, schuim, meringue, ovalbumine, ceviche.",
+    plaatje: "img/koken-ei.jpg", bestand: "koken/ei/index.html"
+  },
+  {
+    vak: "koken", onderwerp: "keuken", titel: "Bruin bakken", soort: "Lab",
+    schooltype: "geen", bouw: "geen", kwaliteitsstatus: "ontwikkeling",
+    tekst: "Bak vlees, brood en friet. Ontdek waarom een korst bruin wordt en waarom water dat tegenhoudt.",
+    zoektekst: "Koken en scheikunde: maillard, maillardreactie, karamel, karamelliseren, suiker, aminozuren, korst, brood, vlees aanbraden, dichtschroeien, friet, acrylamide, pretzel, loog, geurstoffen, melanoïdinen.",
+    plaatje: "img/koken-bruin-bakken.jpg", bestand: "koken/bruin-bakken/index.html"
+  },
+  {
+    vak: "koken", onderwerp: "keuken", titel: "Rijzen", soort: "Lab",
+    schooltype: "geen", bouw: "geen", kwaliteitsstatus: "ontwikkeling",
+    tekst: "Laat deeg rijzen met gist of bakpoeder. Ontdek waar de gaatjes in brood vandaan komen.",
+    zoektekst: "Koken en scheikunde: gist, gisten, vergisting, bakpoeder, zuiveringszout, natriumwaterstofcarbonaat, koolstofdioxide, CO2, deeg, kneden, gluten, brood bakken, oven, ovenrijs, zuurdesem, cake, soes, bladerdeeg.",
+    plaatje: "img/koken-rijzen.jpg", bestand: "koken/rijzen/index.html"
+  },
+  {
+    vak: "koken", onderwerp: "keuken", titel: "Mayonaise, room en schuim", soort: "Lab",
+    schooltype: "geen", bouw: "geen", kwaliteitsstatus: "ontwikkeling",
+    tekst: "Meng olie en water en klop room. Ontdek waarom mayonaise stevig is en waarom een saus schift.",
+    zoektekst: "Koken en scheikunde: emulsie, emulgator, lecithine, eigeel, olie en water, mayonaise, schiften, slagroom, room kloppen, boter, karnemelk, margarine, vetbolletjes, schuim, E322, E471, mosterd, dressing.",
+    plaatje: "img/koken-emulsies.jpg", bestand: "koken/emulsies/index.html"
   },
   /* ================= Ontwikkelmarathon ================= */
   {

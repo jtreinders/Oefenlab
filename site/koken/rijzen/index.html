@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html lang="nl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Rijzen – gist, bakpoeder en brood | Oefenlab</title>
+<link rel="canonical" href="https://jtreinders.nl/koken/rijzen/index.html">
+<meta name="description" content="Laat deeg rijzen met gist, kneed een netwerk van gluten en maak gas met bakpoeder. Ontdek waarom een brood in de oven groeit en niet inzakt.">
+<link rel="stylesheet" href="../../gedeeld/oefenlab.css">
+<link rel="stylesheet" href="../../gedeeld/lab.css">
+<link rel="stylesheet" href="../../gedeeld/stappenlab.css">
+<link rel="icon" href="data:,">
+<script src="../../gedeeld/vraag-in-beeld.js"></script>
+<script src="../../gedeeld/onderwijsvisie.js" defer></script>
+</head>
+<body data-vak="koken">
+<div class="wrap">
+  <header class="top">
+    <div style="min-width:0"><h1 class="logo">Rijzen <small>waar komen de gaatjes vandaan?</small></h1><oefenlab-visie></oefenlab-visie></div>
+    <span class="score" id="score" aria-live="polite"></span>
+    <div class="nivwrap" hidden><span>niveau</span><div class="seg" id="niv" role="group" aria-label="Niveau"></div></div>
+    <nav class="tabs" role="tablist" aria-label="Werkvorm">
+      <button type="button" role="tab" data-tab="vrij" aria-selected="true">Vrij proberen</button>
+      <button type="button" role="tab" data-tab="uitleg" aria-selected="false">Uitleg</button>
+      <button type="button" role="tab" data-tab="oefen" aria-selected="false">Oefenen</button>
+    </nav>
+  </header>
+
+  <div class="layout">
+    <main class="left" id="left"></main>
+    <aside class="viewer-card" aria-label="Beeld">
+      <div class="stage" id="stage"><svg id="beeld" viewBox="0 0 480 330" role="img" aria-label="Een gistcel die gas maakt"></svg></div>
+      <div class="vbar"><button type="button" class="chipbtn" id="pauze" aria-pressed="false">Pauzeren</button></div>
+      <div class="legend plegend" id="legenda"></div>
+      <div class="caption" id="caption" aria-live="polite"></div>
+    </aside>
+  </div>
+
+  <details class="card docent uitklap">
+    <summary>Voor de docent: model en bronnen</summary>
+    <p><b>Gist en temperatuur.</b> De vorm van de lijn klopt met metingen: langzaam in de koelkast, het snelst rond 35 °C en dood vanaf ongeveer 55 °C (<a href="https://bakerpedia.com/ingredients/yeast/">BAKERpedia, Yeast</a>). De precieze hoogte per temperatuur is een schatting. Gist groeit het best bij een iets lagere temperatuur dan waarbij hij het snelst gas maakt.</p>
+    <p><b>Rijstijd.</b> Het model neemt aan dat het deeg bij 30 °C in ongeveer een uur verdubbelt. De hoeveelheid gist, zout en suiker doet niet mee. Boven drie keer de begingrootte zakt het deeg in. Dat is een aanname.</p>
+    <p><b>Kneden.</b> Tien minuten is een richtlijn voor kneden met de hand. De draden zijn schematisch.</p>
+    <p><b>Bakpoeder.</b> 84 g NaHCO₃ geeft 44 g CO₂. Dat is 24 L bij 20 °C, dus 0,29 L per gram. In elke fles zit evenveel NaHCO₃. De grootte van de ballonnen is een schatting. In bakpoeder zit maar voor een deel NaHCO₃. De rest is zuur en zetmeel.</p>
+    <p><b>Oven.</b> De kerntemperatuur is een vloeiende lijn voor een brood van ongeveer 500 gram. Een groter brood heeft meer tijd nodig.</p>
+    <p><b>Proef in de klas.</b> De flessen met ballon kun je goed nadoen met azijn en zuiveringszout. Sluit een fles nooit af met een dop. De druk kan te hoog worden.</p>
+  </details>
+</div>
+
+
+<!-- over-dit-onderdeel: gemaakt door tools/over_onderdeel.py -->
+<details class="over-onderdeel" style="max-width:68ch;margin:32px auto 16px;padding:0 16px;font-size:15px;line-height:1.5;color:#4a5568">
+<summary style="cursor:pointer;padding:12px 0">Over dit onderdeel</summary>
+<p>Koken en scheikunde: gist, gisten, vergisting, bakpoeder, zuiveringszout, natriumwaterstofcarbonaat, koolstofdioxide, CO2, deeg, kneden, gluten, brood bakken, oven, ovenrijs, zuurdesem, cake, soes, bladerdeeg.</p>
+<p>Koken · Scheikunde in de keuken</p>
+<p>Verwante onderdelen:</p>
+<ul><li><a href="../../koken/ei/index.html">Het ei</a></li><li><a href="../../koken/bruin-bakken/index.html">Bruin bakken</a></li><li><a href="../../koken/emulsies/index.html">Mayonaise, room en schuim</a></li></ul>
+</details>
+<!-- /over-dit-onderdeel -->
+<script type="module">
+import * as K from './kern.js';
+import {startLab} from '../../gedeeld/stappenlab.js';
+import {teken} from './beeld.js';
+import {WALK} from './uitleg.js';
+import {HULP} from './uitleghulp.js';
+const schuif = (k, label, min, max, step, toon) => ({soort: 'schuif', k, label, min, max, step, toon}), kom = x => String(x).replace('.', ','), min = x => x === 1 ? '1 minuut' : `${kom(x)} minuten`, gr = x => `${x} °C`;
+startLab({
+  app: 'koken-rijzen', kern: K, walk: WALK, hulp: HULP, teken,
+  vrij: {
+    begin: {scene: 'rijs', T: 20, u: 1, k: 2, P: 20, o: 5},
+    scenes: [
+      {id: 'rijs', n: 'Deeg laten rijzen', t: 'Maak het deeg twee keer zo groot. Bij welke temperatuur gaat dat het snelst?'},
+      {id: 'kneden', n: 'Deeg kneden', t: 'Kneed steeds langer. Welke bellen blijven zitten?'},
+      {id: 'poeder', n: 'Bakpoeder en zuiveringszout', t: 'In elke fles zit evenveel zuiveringszout. Maak de vloeistof warmer. Welke ballon groeit?'},
+      {id: 'oven', n: 'Een brood in de oven', t: 'Volg het midden van het brood. Wanneer stopt het met groeien?'}
+    ],
+    bediening: (V, nv, s) => ({
+      rijs: [schuif('T', 'Temperatuur', 0, 70, 1, gr), schuif('u', 'Rijstijd', 0, 8, .5, x => `${kom(x)} uur`)],
+      kneden: [schuif('k', 'Kneden', 0, 12, 1, min)],
+      poeder: [schuif('P', 'Temperatuur van de vloeistof', 10, 80, 5, gr)],
+      oven: [schuif('o', 'Tijd in de oven', 0, 40, 1, min)]
+    })[s.id],
+    toestand: (V, nv, s) => {
+      if (s.id === 'kneden') { const n = K.netwerk(V.k); return {beeld: {scene: 'kneden', k: V.k}, rijen: [['gluten', n < .35 ? 'losse draden' : n < .8 ? 'begin van een netwerk' : 'stevig netwerk'], ['gas dat blijft zitten', n < .35 ? 'weinig' : n < .8 ? 'een deel' : 'bijna alles']], titel: n < .35 ? 'De bellen ontsnappen' : n < .8 ? 'Het netwerk groeit' : 'Het deeg houdt het gas vast', tekst: 'Water en kneden maken van eiwitten uit het meel een rekbaar netwerk.', uit: 'Kneden rekt en vouwt het deeg. Zo komen de eiwitten naast elkaar te liggen en maken ze zich aan elkaar vast.'}; }
+      if (s.id === 'poeder') { const w = g => g < .1 ? 'bijna geen gas' : g < .6 ? 'een beetje gas' : 'veel gas'; return {beeld: {scene: 'poeder', T: V.P}, rijen: K.POEDER.map(p => [`${p.n} ${p.w}`, w(p.gas(V.P))]), titel: `Drie flessen bij ${V.P} °C`, tekst: V.P < 60 ? 'Zuiveringszout heeft een zuur nodig.' : 'Boven ongeveer 60 °C valt zuiveringszout ook zonder zuur langzaam uiteen.', uit: 'Azijn is een zuur. Bakpoeder heeft zijn eigen zuur bij zich. Dat werkt pas goed als het warm wordt.'}; }
+      if (s.id === 'oven') { const T = Math.round(K.kern(V.o)), h = Math.round((K.hoogte(V.o) - 1) * 100), fa = K.fase(V.o); return {beeld: {scene: 'oven', t: V.o}, rijen: [['midden van het brood', gr(T)], ['gegroeid', `${h}%`], ['nu', fa]], titel: `Na ${min(V.o)} in de oven`, tekst: T < 55 ? 'Gas zet uit door de warmte. De gist maakt ook nog gas.' : T < 70 ? 'De gist is dood. Het gas zet nog wel uit.' : 'Zetmeel en eiwit zijn stevig. Het brood groeit niet meer.', uit: 'Het kruim blijft onder de 100 °C, omdat er water in zit. Alleen de korst wordt droog en veel heter.'}; }
+      const v = K.deeg(V.u, V.T), zak = K.ingezakt(V.u, V.T), d = K.dubbel(V.T), g = K.gist(V.T), dood = V.T >= K.DOOD;
+      return {beeld: {scene: 'rijs', T: V.T, u: V.u}, rijen: [['gist', dood ? 'dood' : g < .15 ? 'werkt heel langzaam' : g < .8 ? 'werkt rustig' : 'werkt op zijn snelst'], ['grootte', `${kom(Math.round(v * 10) / 10)} keer het begin`], ['dubbel na', dood ? 'nooit' : d < 1.5 ? `ongeveer ${Math.round(d * 60 / 5) * 5} minuten` : `ongeveer ${Math.round(d)} uur`]], titel: dood ? 'De gist is dood' : zak ? 'Het deeg is ingezakt' : v < 1.2 ? 'Het deeg is bijna even groot' : v < 1.9 ? 'Het deeg is aan het rijzen' : 'Het deeg is klaar', tekst: dood ? 'Er komt geen gas meer bij.' : zak ? 'De vliesjes zijn te dun geworden en gescheurd.' : v >= 1.9 ? 'Het is groot genoeg. Tijd om te bakken.' : 'Laat het nog even staan, of maak het warmer.', uit: 'Gist maakt CO₂ uit suiker. Hoe warmer, hoe sneller, tot ongeveer 35 °C. Daarna gaat het juist minder goed.'};
+    }
+  },
+  start: () => ({beeld: {scene: 'gist'}, titel: 'Een gistcel aan het werk', tekst: 'Suiker erin, koolstofdioxide en alcohol eruit.'})
+});
+</script>
+<script src="../../terug.js" defer></script>
+</body>
+</html>

@@ -37,6 +37,11 @@ const walk = (naam, pagina, hulp, bron = pagina) => ({ naam, vak: 'natuurkunde',
   stappen: () => alle(stuk(lees(`site/natuurkunde/${bron}`).replace(/const WALK ?= ?\[/, 'const WALK=['), 'const WALK=[', '\n];'), /\{id: ?'([^']+)', ?(?:vwo: true, )?t: ?'/g),
   hulp: async () => (await laad(`site/natuurkunde/${hulp}`)).HULP });
 
+/* Labs van Koken: stappen uit WALK in uitleg.js, hulp uit uitleghulp.js in dezelfde map. */
+const koken = (naam, map) => ({ naam, vak: 'koken', pagina: `koken/${map}/index.html`,
+  stappen: () => alle(lees(`site/koken/${map}/uitleg.js`), /\{id: '([^']+)', t: '/g),
+  hulp: async () => (await laad(`site/koken/${map}/uitleghulp.js`)).HULP });
+
 /* Labs over de atoomkern: stappen uit STAPPEN in inhoud.js, hulp uit uitleghulp.js in dezelfde map. */
 const atoomkern = (naam, map) => ({ naam, vak: 'natuurkunde', pagina: `natuurkunde/${map}/index.html`,
   stappen: () => alle(stuk(lees(`site/natuurkunde/${map}/inhoud.js`), 'export const STAPPEN', '\n];'), /\{ id: '([^']+)', t: '/g),
@@ -396,6 +401,9 @@ const LABS = [
   techLessen('Zonnepanelen, wind en waterstof', 'duurzame-energielab', 'lessen.js', m => Object.values(m.modules)),
   techLessen('Beton, balken en bruggen', 'bouwtechnieklab', 'lesstof.js', m => Object.values(m.modules)),
   techLessen('Elektrische auto', 'elektrische-voertuigenlab', 'lessen.js', m => Object.values(m.lessen).flatMap(l => l.voorbeelden)),
+  { naam: 'Gelijkrichten, PWM en omvormers', vak: 'techniek', pagina: 'techniek/vermogenselektronicalab/index.html',   // drie beelden komen uit het lab zelf, via registreerHulp
+    stappen: async () => (await laad('site/techniek/vermogenselektronicalab/lessen.js')).modules.flatMap(m => m.stapIds?.length === m.steps.length ? m.stapIds : [`${m.id}: aantal IDs klopt niet`]),
+    hulp: async () => { const m = await laad('site/techniek/vermogenselektronicalab/uitleghulp.js'); m.registreerHulp(window.UitlegHulp); return m.hulp; } },
   techLessen('Schepen: drijven en varen', 'scheepvaarttechnieklab', 'lessen.js', m => m.modules),
   techLessen('Vliegtuig en helikopter', 'luchtvaarttechnieklab', 'lessen.js', m => m.modules),
   techLessen('Robotica', 'roboticalab', 'lessen.js', m => m.modules),
@@ -475,6 +483,10 @@ const LABS = [
   walk('Sterrenlicht', 'sterrenlicht/index.html', 'sterrenlicht/uitleghulp.js', 'sterrenlicht/uitleg.js'),
   walk('Medische beeldvorming', 'medische-beeldvorming/index.html', 'medische-beeldvorming/uitleghulp.js', 'medische-beeldvorming/uitleg.js'),
   walk('Sensoren en automaten', 'sensoren-en-automaten/index.html', 'sensoren-en-automaten/uitleghulp.js', 'sensoren-en-automaten/uitleg.js'),
+  koken('Het ei', 'ei'),
+  koken('Mayonaise, room en schuim', 'emulsies'),
+  koken('Rijzen', 'rijzen'),
+  koken('Bruin bakken', 'bruin-bakken'),
   walk('Luchtdruk', 'luchtdruk/index.html', 'luchtdruk/uitleghulp.js', 'luchtdruk/uitleg.js'),
   walk('Energiebronnen en opslag', 'energiebronnen/index.html', 'energiebronnen/uitleghulp.js', 'energiebronnen/uitleg.js'),
   walk('Licht en schaduw', 'licht-en-schaduw/index.html', 'licht-en-schaduw/uitleghulp.js', 'licht-en-schaduw/uitleg.js'),
@@ -562,7 +574,7 @@ const verband = (lab, stappen, H) => {
   if (lab.leerlijn) { const l = lab.leerlijn(); return { voor: l.voor.map(zonderIndex), na: l.na.map(zonderIndex) }; }
   return { voor: stappen.flatMap(id => H[id]?.voorkennis || []).filter(v => v.naar).map(pad), na: (H.vervolg || []).filter(v => v.naar).map(pad) };
 };
-const OP_ORDE = new Set(['natuurkunde', 'wiskunde', 'scheikunde', 'biologie', 'techniek', 'aardrijkskunde', 'nederlands', 'hoger onderwijs', 'lichamelijke opvoeding', 'maatschappijleer', 'geschiedenis', 'rekenen', 'engels', 'frans', 'duits']);
+const OP_ORDE = new Set(['natuurkunde', 'wiskunde', 'scheikunde', 'biologie', 'techniek', 'aardrijkskunde', 'nederlands', 'hoger onderwijs', 'lichamelijke opvoeding', 'maatschappijleer', 'geschiedenis', 'rekenen', 'engels', 'frans', 'duits', 'koken']);
 const BEGINLAB = { 'Voornaamwoorden: I, me, my …': 'het begin van Engels', 'a of an': 'het eerste lidwoord bij Engels',
   'être: je suis, tu es, il est …': 'het eerste werkwoord bij Frans', 'Lidwoorden: le, la, les, un, une, des': 'het begin van Frans',
   'sein en haben': 'de eerste werkwoorden bij Duits', 'Lidwoorden: der, die, das, ein, eine': 'het begin van Duits', 'Hoofdletters, umlaut en ß': 'zo schrijf je Duits; daar is niets voor nodig', 'Getallen en data': 'woorden om te leren; daar is niets voor nodig',

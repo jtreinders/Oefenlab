@@ -1,0 +1,205 @@
+{
+  "magnusstraat-v3-groningen": {
+    "slug": "groningen",
+    "kind": "buildings",
+    "base_prefix": "",
+    "bounds": [
+      229510,
+      583555,
+      229655,
+      583675
+    ],
+    "before": {
+      "gebouwen.bin": "d78daed82e9fb9d6fd57bf4c054b8490f2ae04617f8c6607c889acdf7600c36c"
+    },
+    "after": {
+      "gebouwen.bin": "59bf37260b5f8d5a6b72e83a5c809a304fd3c80f881cba02e8cc24355c19efe4",
+      "gebouwen/magnusstraat-dakatlas.webp": "a07bb5716dc3bdf251d75e3560ca13616b0a4beb024f2be7627775cb140e8ba9"
+    },
+    "atlas_bytes": 38544,
+    "groups": 7,
+    "triangles": 10566,
+    "issue": 2800,
+    "source": "3DBAG CC BY 4.0; PDOK/Beeldmateriaal CC BY 4.0; BGT/AHN CC0",
+    "vrijgave": null,
+    "origin": [
+      233500,
+      582500
+    ],
+    "supporting": {
+      "kaart/-2_2.bin": "c8d8033b56540a16bdb8a2032c0adfda84290c750a8d9d4e699d0adb1fdc5133",
+      "kaart/-2_3.bin": "a60cf3b78373d10b454c611f5184edddea2f5b2ba6f2b0230672c811fab6d8b3",
+      "kaart/-3_2.bin": "8bbc7cfaaa0b172b9dffe2de935354e159a48c332c5720b6ba9f77c0da0b91a4",
+      "kaart/-3_3.bin": "7b694b206db0c59ac411380373263fb060f97f4a5c6a5c4b9059bb0e654dd9ef"
+    }
+  },
+  "amsterdam-stationsplein-tile-5-7": {
+    "slug": "amsterdam",
+    "kind": "mesh",
+    "base_prefix": "amsterdam/",
+    "bounds": [
+      121565.81,
+      488087.75,
+      121595.34,
+      488120.64
+    ],
+    "before": {
+      "kaart/2_3.bin": "3cf8a4d8f107b2254b8142b091154637645952a9d24b8a973c8461d142e21edc"
+    },
+    "after": {
+      "kaart/2_3.bin": "0d87b318c5a9e8dbce5af6185ccdc343431bf721371fc4d0ad70187b295e4f41"
+    },
+    "before_bytes": 3912284,
+    "after_bytes": 3928584,
+    "member": [
+      5,
+      7
+    ],
+    "pack": [
+      2,
+      3
+    ],
+    "before_members": [
+      [
+        4,
+        6,
+        "8a3c8a6d7ddf16555cdb84b1f8f3588f9e984da9e3bbf2ea35d36105665d58ee"
+      ],
+      [
+        4,
+        7,
+        "bd25a61dffb2567f3aaccfa8c1cbb06bc2f82545cf14a52184b74589c1356f0b"
+      ],
+      [
+        5,
+        6,
+        "42220d9228e0e7225e27df7035bbe2234e6f1a3c6ec40b7f0c99e41ae8df0d55"
+      ],
+      [
+        5,
+        7,
+        "02b9af4969b85a5b525f9bc7d4f1febc7ac6e766b3d982b40a5971e8a95a3594"
+      ]
+    ],
+    "after_members": [
+      [
+        4,
+        6,
+        "8a3c8a6d7ddf16555cdb84b1f8f3588f9e984da9e3bbf2ea35d36105665d58ee"
+      ],
+      [
+        4,
+        7,
+        "bd25a61dffb2567f3aaccfa8c1cbb06bc2f82545cf14a52184b74589c1356f0b"
+      ],
+      [
+        5,
+        6,
+        "42220d9228e0e7225e27df7035bbe2234e6f1a3c6ec40b7f0c99e41ae8df0d55"
+      ],
+      [
+        5,
+        7,
+        "292afd3edf34c3677497f7cebe7d23694ba65a5279679aacbd497fa8085a6ac2"
+      ]
+    ],
+    "issue": 2801,
+    "source": "3DBAG CC BY 4.0; BGT CC0; PDOK/Beeldmateriaal CC BY 4.0",
+    "vrijgave": null,
+    "origin": [
+      121500,
+      487000
+    ],
+    "grid": [
+      -2500,
+      -2500
+    ],
+    "sub": [
+      125,
+      1125
+    ]
+  },
+  "utrecht-westplein-tile-3-5": {
+    "slug": "utrecht",
+    "kind": "texture",
+    "base_prefix": "utrecht/",
+    "bounds": [
+      135717.935,
+      455850.667,
+      135727.507,
+      455872.203
+    ],
+    "before": {
+      "kaart/1_2.bin": "bc151748fe26192cdbb4c6cd1e26cb202553378f7523dab54b9a9f7d746708ae"
+    },
+    "after": {
+      "kaart/1_2.bin": "0d5c5e7a708c59669edaccfe12b5bac2ce726289973569962578068b3c4e06bf"
+    },
+    "before_bytes": 1888612,
+    "after_bytes": 2004572,
+    "member": [
+      3,
+      5
+    ],
+    "pack": [
+      1,
+      2
+    ],
+    "before_members": [
+      [
+        2,
+        4,
+        "76e813b1b8a9b6b3bfbd62f5b98b9836405596fbb86ee22d07f4711d7e9c1b2e"
+      ],
+      [
+        2,
+        5,
+        "f7bd2d90650c654c56dded7dee292d387c55852bf13e52ce88b179a3a5ef9f2a"
+      ],
+      [
+        3,
+        4,
+        "42c1aaafce561a7f5235da0d9bee0fe72eca1eab18ebcc649d58306c161b8eeb"
+      ],
+      [
+        3,
+        5,
+        "38418a9563526493231cfe3fa2b9fbbb20924976bd94427f05de970f45d9ff16"
+      ]
+    ],
+    "after_members": [
+      [
+        2,
+        4,
+        "76e813b1b8a9b6b3bfbd62f5b98b9836405596fbb86ee22d07f4711d7e9c1b2e"
+      ],
+      [
+        2,
+        5,
+        "f7bd2d90650c654c56dded7dee292d387c55852bf13e52ce88b179a3a5ef9f2a"
+      ],
+      [
+        3,
+        4,
+        "42c1aaafce561a7f5235da0d9bee0fe72eca1eab18ebcc649d58306c161b8eeb"
+      ],
+      [
+        3,
+        5,
+        "cba4e95a9445335e586cd9f9b3a3138e2704c93a5280603fda3a8d598b8f535b"
+      ]
+    ],
+    "geometry_sha": "2dad38611136759777b504d1918ba2383d529b1b55cdb580a4b3064cd41e5c64",
+    "issue": 2806,
+    "source": "BGT CC0; PDOK/Beeldmateriaal CC BY 4.0",
+    "vrijgave": null,
+    "origin": [
+      136500,
+      455500
+    ],
+    "grid": [
+      -2500,
+      -2500
+    ]
+  }
+}

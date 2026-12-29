@@ -26,6 +26,7 @@ export const modules = [
     traces: [['V', trace('input', 'Bron'), trace('output', 'Uitgang'), trace('junction', 'Anode − kathode')],
       ['A', trace('current', 'Belasting')]],
     phases: {conduct: 'Diode geleidt', reverse: 'Diode spert', threshold: 'Onder doorlaatspanning'},
+    stapIds: ['diode-voorwaarts','diode-sper','diode-nuldoorgang'],
     steps: [
       ['Voorwaarts', 'De anode is positiever dan de kathode. Boven 0,7 V gaat de diode in dit model geleiden. De weerstand krijgt de bronspanning min de spanningsval.', 'conduct'],
       ['In sperrichting', 'Het elektrisch veld maakt de verarmingslaag breder. De diode onderbreekt de stroomkring en over de weerstand staat 0 V.', 'reverse'],
@@ -93,6 +94,7 @@ export const modules = [
       ['A', trace('current', 'Belasting'), trace('base', 'Basis')]],
     phases: {blocked: 'Geblokkeerd', limited: 'NPN in actief gebied', saturated: 'NPN in verzadiging',
       channel: 'MOSFET zwak aangestuurd', enhanced: 'MOSFET geleidende toestand'},
+    stapIds: ['schakelaar-uit','schakelaar-zwak','schakelaar-verzadiging','schakelaar-mosfet'],
     steps: [
       ['Uit', 'De belastingsstroom is nul. Bij een open schakelaar staat vrijwel de hele voeding over de schakelaar zelf.', 'blocked'],
       ['NPN zwak aansturen', 'De basisstroom bepaalt hoeveel collectorstroom mogelijk is. Bij weinig basisstroom blijft er veel spanning over de transistor staan. De transistor kan dan relatief veel vermogen dissiperen.', 'limited', {device: 'npn', drive: 2}],
@@ -120,6 +122,7 @@ export const modules = [
       measurement('Stroomrimpel top–top', 'A'), measurement('Stationair toerental', 'omw/min', 0)],
     traces: [['V', trace('pulse', 'PWM-puls'), trace('terminal', 'Motorklemmen')], ['A', trace('current', 'Wikkeling')]],
     phases: {on: 'Schakelaar aan', flyback: 'Uit · vrijloopdiode geleidt', idle: 'Uit · stroom nul'},
+    stapIds: ['pwm-aan','pwm-uit','pwm-nul'],
     steps: [
       ['Aan-tijd', 'De voeding staat over de motorklemmen. De wikkeling heeft zelfinductie, dus de stroom springt niet in één keer omhoog.', 'on'],
       ['Uit-tijd', 'De spoel houdt de stroom in dezelfde richting op gang. De ideale vrijloopdiode sluit de stroomkring tot de stroom nul wordt.', 'flyback'],
@@ -150,6 +153,7 @@ export const modules = [
     traces: [['V', trace('terminal', 'Motor A − B')], ['A', trace('current', 'Stroom A → B')], ['omw/min', trace('speed', 'Toerental')]],
     phases: {forward: 'Rechtsom aangestuurd', reverse: 'Linksom aangestuurd', brake: 'Motor kortgesloten',
       return: 'Wikkelenergie terug via diodes', coast: 'Alle schakelaars open · motor rolt uit'},
+    stapIds: ['hbrug-diagonaal','hbrug-remmen','hbrug-vrijloop','hbrug-uitrollen'],
     steps: [
       ['Diagonale paren', 'Bij rechtsom staat A aan plus en B aan min. De andere diagonaal keert deze polariteit om. De stroom en daarna het toerental veranderen van teken.', 'reverse', {command: 'reverse'}],
       ['Dynamisch remmen', 'De onderste schakelaars verbinden beide motorklemmen met min. De draaiende motor maakt een tegenspanning. Die drijft een remstroom door de gesloten kring.', 'brake'],

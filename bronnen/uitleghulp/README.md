@@ -555,6 +555,9 @@ en bladert de leerling zelf door de beelden.
 - **Techniek, ronde 19 van #2276.** Ventilatie, riool en isolatie (`techniek/gebouwinstallatielab/`), de tweede helft van Installaties in huis: 48 hulpteksten met elk een eigen beeld bij 46 stappen, 15 stappen bewust zonder knop.
   Drie pagina's (`index.html`, `lucht-en-warmte.html`, `beveiligingen.html`) delen één `uitleghulp.js`; de beelden staan per pagina in `uitleganimaties.js`, `-lucht.js` en `-beveiliging.js`.
   De vaste stap-ID's staan naast `steps`. Vergeleken met het lab: de geleiding van steenwol, het dauwpunt en de lekstroom bij 230 V. Test: `bronnen/tests/uitleghulp-techniek-ronde-19.test.mjs`.
+- **Techniek, ronde 20 van #2276.** Gelijkrichten, PWM en omvormers (`techniek/vermogenselektronicalab/`), het laatste technieklab: 37 hulpteksten bij 36 stappen, 6 stappen bewust zonder knop.
+  34 nieuwe beelden in `uitleganimaties.js` (diode tot en met H-brug) en `uitleganimaties-omvormers.js`. Drie beelden (contactor, omschakelpauze, gateplateau) komen uit de tekening van het lab, via `registreerHulp`.
+  De vaste stap-ID's staan in `lessen.js` en `uitbreiding.js`. Test: `bronnen/tests/uitleghulp-techniek-ronde-20.test.mjs`.
 - **Techniek, ronde 10** (issue #2276). Zelfde opzet: `uitleganimaties.js` in de map van het lab. In `animatiebasis.js` staan nu ook `popje` (geschaald poppetje) en
   `thermometer`. Test, ook van de getallen in de hulpteksten: `bronnen/tests/uitleghulp-techniek-ronde-10.test.mjs`.
   - Verbrandingsmotoren: *De nokkenas* (half zo snel), *Dieselpomp* (samenpersen maakt heet), *De knijpfles* (carter als pomp).
