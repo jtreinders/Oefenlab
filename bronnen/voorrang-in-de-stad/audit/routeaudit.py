@@ -74,12 +74,19 @@ BATCH_JS=r"""arg => {
 FRAME_JS=r"""arg=>{
  const t=window.__test,w=t.w,p=w.speler,q=w.pos(p);
  if(!window.__stil)throw Error('Auditframe zonder freeze');
- t.S.cam=arg.cam;t.beeld.ogen=arg.cam===1;t.stap(0);
+ t.S.cam=arg.cam;t.beeld.ogen=arg.cam===1;
+ // Camera interpolates using dt, so dt=0 leaves the camera frozen at the start.
+ // Pause only the app phase during camera settling; physics state must remain unchanged.
+ const phase=t.S.fase, beforeS=p.s,beforeT=w.t;
+ try { t.S.fase='audit-pauze'; t.stap(.25); }
+ finally {t.S.fase=phase;}
+ if(w.t!==beforeT||p.s!==beforeS)throw Error('Camera heeft fysica verplaatst');
+
  if(!t.beeld.dichtbij(w.mid[0],w.mid[1]))return {ready:false,position:[q.x,q.y,q.z]};
  let canvas=t.beeld.r.domElement;
  const cam=t.beeld.c, dir=cam.getWorldDirection(new cam.position.constructor(0,0,0));
  const bearing=(Math.atan2(dir.x,-dir.z)*180/Math.PI+360)%360;
- return {ready:true,position:[q.x,q.y,q.z],s:p.s,sim_t:w.t-window.__routeaudit.t0,camera:t.S.cam,camera_bearing_deg:bearing,
+ return {ready:true,position:[q.x,q.y,q.z],s:p.s,sim_t:w.t-window.__routeaudit.t0,camera:t.S.cam,camera_bearing_deg:bearing,camera_position:[cam.position.x,cam.position.y,cam.position.z],
   image:canvas.toDataURL('image/jpeg',.84)};
 }"""
 
@@ -97,6 +104,7 @@ def main():
     p.add_argument('--entry',choices=['proef','verkeer'],default='proef');p.add_argument('--city',help='Existing runtime city selector (only verkeer entry)')
     p.add_argument('--map-prefix',default='proef/',help='Path in browser for single-map data root; e.g. proef/')
     p.add_argument('--map-root',action='store_true',help='Data contains every city prefix; no stripping')
+    p.add_argument('--defer-preview',action='store_true',help='Local snapshot only: freeze initial random city unrelated preview; choose fixed route via existing test hook before true start. Not for switching city.')
     p.add_argument('--mode',choices=['auto','fiets'],default='auto');p.add_argument('--roads',type=int,choices=range(5,11),default=8)
     p.add_argument('--route-q',help='JSON array of integer road_id*2+direction; runtime-specific stable seed replay')
     p.add_argument('--seed',type=int,default=53);p.add_argument('--round',type=int,default=0);p.add_argument('--area',nargs=3,type=float)
@@ -107,6 +115,7 @@ def main():
     x=p.parse_args();assert 0<x.batch_seconds<=5 and 10<=x.max_seconds<=900
     runtime=x.runtime.resolve();data=x.data.resolve();out=x.output.resolve();out.mkdir(parents=True,exist_ok=True)
     assert (runtime/'index.html').is_file() and (runtime/'app.js').is_file()
+    if x.defer_preview and x.city:raise ValueError('--defer-preview supports only current default city or #proef')
     request=[];missing=[];errors=[];frames=[];samples=[];events=[];last=None;route=None;initial=None;fatal=None;requested_origins={}
     start=time.monotonic()
     def safe(root,name):
@@ -117,6 +126,7 @@ def main():
         if x.chromium:launch['executable_path']=str(x.chromium)
         browser=pw.chromium.launch(**launch);page=browser.new_page(viewport={'width':x.width,'height':x.height})
         page.on('pageerror',lambda e:errors.append(str(e)))
+        if x.defer_preview:page.add_init_script('window.__stil=true')
         def route_req(r):
             u=urlparse(r.request.url)
             if u.hostname!='audit.local':missing.append({'url':r.request.url,'reason':'external network intentionally disabled'});r.abort();return
@@ -134,7 +144,7 @@ def main():
         page.route('**/*',route_req)
         try:
             page.goto('http://audit.local/voorrang-in-de-stad/#'+x.entry,wait_until='domcontentloaded',timeout=45000)
-            page.wait_for_function("window.__test && window.__test.S.fase==='menu' && window.__test.net?.wegen.length>0",timeout=90000)
+            page.wait_for_function("window.__test && window.__test.S.route && window.__test.net?.wegen.length>0" if x.defer_preview else "window.__test && window.__test.S.fase==='menu' && window.__test.net?.wegen.length>0",timeout=90000)
             if x.city and x.entry=='verkeer':
                 # Same user-visible selector when available; only known existing id.
                 page.evaluate("""city=>{let b=[...document.querySelectorAll('[data-stad]')].find(v=>v.dataset.stad===city);if(b){b.click();return;}let s=document.querySelector('#kaartkeuze');if(s&&[...s.options].some(o=>o.value===city&&!o.disabled)){s.value=city;s.dispatchEvent(new Event('change',{bubbles:true}));return;}if(window.__test.S.stad!==city)throw Error('Kaartkeuze niet beschikbaar');}""",x.city)
@@ -146,7 +156,7 @@ def main():
             # Freeze before start, then call real game setup/render with dt=0 until ready.
             # No initial real-time frame may advance physics before measurement.
             page.evaluate("()=>{window.__stil=true}")
-            page.locator('#start').evaluate('(b)=>b.click()')
+            page.locator('#start').evaluate('(b)=>b.click()') # existing native start handler
             for _ in range(120):
                 if page.evaluate("()=>{window.__test.stap(0);return window.__test.S.fase==='rit'&&!!window.__test.w?.speler;}"):break
                 page.wait_for_timeout(200)
@@ -182,7 +192,7 @@ def main():
           'actual_distance_m':round(travel,3),'interval_m':round(row['b']-row['a'],3),'covered_fraction':round(travel/max(.001,row['b']-row['a']),4),'status':'covered' if travel>1 else 'not-covered'})
     for s in samples:s.update(rd_x=s['x']+x.origin_rd[0],rd_y=s['y']+x.origin_rd[1])
     status='PASS' if not (fatal or errors or missing) and last and last['reached'] and not (last['incident'] or last['safety_stop']) and len(segments)>=5 and all(s['actual_distance_m']>1 for s in segments) else 'PARTIAL_OR_FAILED'
-    manifest={'status':status,'method':'offline WebGL entry, built-in Wereld.piloot, physics batch 1/60s, sampled WebGL frames, no teleport/no forced recovery; not real-time full-frame rendering or human driving','snapshot_app_sha256':sha(runtime/'app.js'),'snapshot_index_sha256':sha(runtime/'index.html'),'snapshot_root':str(runtime.name),'origin_rd':x.origin_rd,'route':route,'initial':initial,'last':last,'actual_distance_m':round(last['s']-initial['s'],3) if last and initial else 0,'simulated_seconds':last['t'] if last else None,'wall_seconds':round(time.monotonic()-start,2),'fatal':fatal,'js_errors':errors,'missing_requests':missing,'requests':list({r['name']:r for r in request}.values()),'segments':segments,'frames':frames,'events':events,'limitations':'This does not validate traffic rules, current lane marking, building likeness, or road permissions.'}
+    manifest={'status':status,'method':'offline WebGL entry, built-in Wereld.piloot, physics batch 1/60s, sampled WebGL frames, no teleport/no forced recovery; not real-time full-frame rendering or human driving','snapshot_app_sha256':sha(runtime/'app.js'),'snapshot_index_sha256':sha(runtime/'index.html'),'snapshot_root':str(runtime.name),'deferred_initial_unrelated_preview':x.defer_preview,'origin_rd':x.origin_rd,'route':route,'initial':initial,'last':last,'actual_distance_m':round(last['s']-initial['s'],3) if last and initial else 0,'simulated_seconds':last['t'] if last else None,'wall_seconds':round(time.monotonic()-start,2),'fatal':fatal,'js_errors':errors,'missing_requests':missing,'requests':list({r['name']:r for r in request}.values()),'segments':segments,'frames':frames,'events':events,'limitations':'This does not validate traffic rules, current lane marking, building likeness, or road permissions.'}
     writejson(out/'audit.json',manifest);writejson(out/'trajectory.json',samples)
     csvfile(out/'wegdelen.csv',segments,['index','road_id','direction','street','a','b','initial_offset_m','actual_distance_m','interval_m','covered_fraction','status','model_width_m','model_lane_data','model_speed_limit'])
     csvfile(out/'trajectory.csv',samples,['sim_t_s','s_m','x','y','z','rd_x','rd_y','road_index','speed_m_s','gas','phase'])
