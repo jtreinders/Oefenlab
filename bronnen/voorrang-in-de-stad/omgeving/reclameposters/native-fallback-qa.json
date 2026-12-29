@@ -1,0 +1,59 @@
+{
+  "404": {
+    "stats": {
+      "case": "404",
+      "fetches": 1,
+      "textureCreates": 0,
+      "textureDisposes": 0,
+      "materialDisposes": 0,
+      "bodyChildren": 2,
+      "textureMemory": 0
+    },
+    "requests": [
+      "/native-atlas.html",
+      "/three.module.min.js",
+      "/gebouwen.js",
+      "/atlas-proof/zuil-mesh-demo.json",
+      "/atlas-proof/oefenlab-posters.webp"
+    ],
+    "errors": []
+  },
+  "wrong-bytes": {
+    "stats": {
+      "case": "wrong-bytes",
+      "fetches": 1,
+      "textureCreates": 0,
+      "textureDisposes": 0,
+      "materialDisposes": 0,
+      "bodyChildren": 2,
+      "textureMemory": 0
+    },
+    "requests": [
+      "/native-atlas.html",
+      "/three.module.min.js",
+      "/gebouwen.js",
+      "/atlas-proof/zuil-mesh-demo.json",
+      "/atlas-proof/oefenlab-posters.webp"
+    ],
+    "errors": []
+  },
+  "wrong-length": {
+    "stats": {
+      "case": "wrong-length",
+      "fetches": 1,
+      "textureCreates": 0,
+      "textureDisposes": 0,
+      "materialDisposes": 0,
+      "bodyChildren": 2,
+      "textureMemory": 0
+    },
+    "requests": [
+      "/native-atlas.html",
+      "/three.module.min.js",
+      "/gebouwen.js",
+      "/atlas-proof/zuil-mesh-demo.json",
+      "/atlas-proof/oefenlab-posters.webp"
+    ],
+    "errors": []
+  }
+}

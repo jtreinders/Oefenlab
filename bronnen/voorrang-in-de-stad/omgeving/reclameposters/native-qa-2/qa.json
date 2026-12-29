@@ -1,0 +1,172 @@
+{
+  "status": "PASS",
+  "scope": "Isolated actual Gebouwen renderer + optional experimental atlas adapter; not live city or full game; no code deployed",
+  "results": {
+    "390": {
+      "viewport": [
+        390,
+        844
+      ],
+      "frames": [
+        {
+          "angle": 300,
+          "dist": 4.2,
+          "show": false,
+          "drawcalls": 3,
+          "triangles": 416,
+          "textures": 0,
+          "file": "390-wegzijde-voor.png",
+          "sha256": "995ad05df8c4cc1c6c57eb9f92f8b5b9815fde3407a32f50e754102b0022b55b"
+        },
+        {
+          "angle": 300,
+          "dist": 4.2,
+          "show": true,
+          "drawcalls": 4,
+          "triangles": 560,
+          "textures": 1,
+          "file": "390-wegzijde-na.png",
+          "sha256": "be2d70a979966e640a6572e5dee86417a211b5eb5f0947ba1799989e52e10b0b"
+        },
+        {
+          "angle": 180,
+          "dist": 4.2,
+          "show": false,
+          "drawcalls": 3,
+          "triangles": 416,
+          "textures": 1,
+          "file": "390-oefenlab-voor.png",
+          "sha256": "ad0a13b13214b8f688b5162fe0c09fdd6aeccd95c1ce6c8b7fe3c6aa1b405b33"
+        },
+        {
+          "angle": 180,
+          "dist": 4.2,
+          "show": true,
+          "drawcalls": 4,
+          "triangles": 560,
+          "textures": 1,
+          "file": "390-oefenlab-na.png",
+          "sha256": "737e227a34789e73892981451a60364137814dd06cb5f64fbe18c9220c505ea0"
+        },
+        {
+          "angle": 60,
+          "dist": 4.2,
+          "show": false,
+          "drawcalls": 3,
+          "triangles": 416,
+          "textures": 1,
+          "file": "390-easter-egg-voor.png",
+          "sha256": "35bd4a261ca68a080a1569a0c925be34b547efc906b32a20deab40d7f522b58b"
+        },
+        {
+          "angle": 60,
+          "dist": 4.2,
+          "show": true,
+          "drawcalls": 4,
+          "triangles": 560,
+          "textures": 1,
+          "file": "390-easter-egg-na.png",
+          "sha256": "3cfbfbfd6b8419dd693939397fd36c187d3acd6749e9cbd8ccb40ba24f338c30"
+        }
+      ],
+      "stats": {
+        "fetches": 1,
+        "textureCreates": 1,
+        "textureDisposes": 1,
+        "materialDisposes": 1,
+        "bodyChildren": 2
+      },
+      "request_paths": [
+        "/native-atlas.html",
+        "/three.module.min.js",
+        "/gebouwen.js",
+        "/atlas-proof/zuil-mesh-demo.json",
+        "/atlas-proof/oefenlab-posters.webp"
+      ],
+      "errors": []
+    },
+    "1280": {
+      "viewport": [
+        1280,
+        800
+      ],
+      "frames": [
+        {
+          "angle": 300,
+          "dist": 4.2,
+          "show": false,
+          "drawcalls": 3,
+          "triangles": 416,
+          "textures": 0,
+          "file": "1280-wegzijde-voor.png",
+          "sha256": "333ffe860760464a35efc5a55db22ff8656bb67ef871304837ddce90fc4f13c5"
+        },
+        {
+          "angle": 300,
+          "dist": 4.2,
+          "show": true,
+          "drawcalls": 4,
+          "triangles": 560,
+          "textures": 1,
+          "file": "1280-wegzijde-na.png",
+          "sha256": "7214d416ba6462a139b4304902b2b05969aa88ee1614d1369339bc614c6c6d92"
+        },
+        {
+          "angle": 180,
+          "dist": 4.2,
+          "show": false,
+          "drawcalls": 3,
+          "triangles": 416,
+          "textures": 1,
+          "file": "1280-oefenlab-voor.png",
+          "sha256": "03ebcf4c89d233367325c0abff98d0a4aea7e04dfedbd9e18884bc3839d48847"
+        },
+        {
+          "angle": 180,
+          "dist": 4.2,
+          "show": true,
+          "drawcalls": 4,
+          "triangles": 560,
+          "textures": 1,
+          "file": "1280-oefenlab-na.png",
+          "sha256": "08638b7a00010a19a6005243ab470a7c250b1a7ed09b195715382a0fb2fc9d26"
+        },
+        {
+          "angle": 60,
+          "dist": 4.2,
+          "show": false,
+          "drawcalls": 3,
+          "triangles": 416,
+          "textures": 1,
+          "file": "1280-easter-egg-voor.png",
+          "sha256": "66a9668444b8da3b29c91f0741205a84e9db9e51d27218d6bbd40fbf35fae88d"
+        },
+        {
+          "angle": 60,
+          "dist": 4.2,
+          "show": true,
+          "drawcalls": 4,
+          "triangles": 560,
+          "textures": 1,
+          "file": "1280-easter-egg-na.png",
+          "sha256": "6d8e2c59047be272bf4078289d032a8c4f93adba581373c86f1a23bc6db97a6e"
+        }
+      ],
+      "stats": {
+        "fetches": 1,
+        "textureCreates": 1,
+        "textureDisposes": 1,
+        "materialDisposes": 1,
+        "bodyChildren": 2
+      },
+      "request_paths": [
+        "/native-atlas.html",
+        "/three.module.min.js",
+        "/gebouwen.js",
+        "/atlas-proof/zuil-mesh-demo.json",
+        "/atlas-proof/oefenlab-posters.webp"
+      ],
+      "errors": []
+    }
+  }
+}
