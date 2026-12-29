@@ -139,3 +139,5 @@ Bronbewijs ZIP SHA256
 ad755bc68666f172581e52a0c2ad6375238bb18ba5e294ea6d8be5a5f8ddacce.
 De ZIPs staan buiten GitHub. Deze draft bevat uitsluitend broncode, openbare
 selectie en compacte bewijscijfers; geen kaartbinair bestand of atlas.
+
+Native LOD-diagnose geslaagd: bij naderen 4/4 groepen geladen, één gedeelde materiaal- en texture-UUID, één atlasrequest. Diagnostisch ver weg 4/4 unloaded en exact één materiaal- en één texture-dispose-event; terug 4/4 geladen met nieuw gedeeld materiaal/texture, browsercache hergebruikt de atlas (totaal één request), nul JS/missing. Zie lod-diagnose.json. Dit is geen physics/FPS-meting.

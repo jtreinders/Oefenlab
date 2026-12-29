@@ -1,0 +1,94 @@
+{
+  "scope": "native renderer LOD lifecycle, diagnostic viewpoint only; no physics or FPS claim",
+  "near_local": [
+    -3925.75,
+    1118.5
+  ],
+  "before": {
+    "loaded": [
+      true,
+      true,
+      true,
+      true
+    ],
+    "keys": [
+      "gebouwen/magnusstraat-dakatlas.webp",
+      "gebouwen/magnusstraat-dakatlas.webp",
+      "gebouwen/magnusstraat-dakatlas.webp",
+      "gebouwen/magnusstraat-dakatlas.webp"
+    ],
+    "material": [
+      "0375bc26-9b88-4612-87fa-b66f082eb01a",
+      "0375bc26-9b88-4612-87fa-b66f082eb01a",
+      "0375bc26-9b88-4612-87fa-b66f082eb01a",
+      "0375bc26-9b88-4612-87fa-b66f082eb01a"
+    ],
+    "texture": [
+      "6fd0dda6-c539-4489-ba4d-f3ca13af1052",
+      "6fd0dda6-c539-4489-ba4d-f3ca13af1052",
+      "6fd0dda6-c539-4489-ba4d-f3ca13af1052",
+      "6fd0dda6-c539-4489-ba4d-f3ca13af1052"
+    ]
+  },
+  "far": {
+    "loaded": [
+      false,
+      false,
+      false,
+      false
+    ],
+    "keys": [
+      null,
+      null,
+      null,
+      null
+    ],
+    "material": [
+      null,
+      null,
+      null,
+      null
+    ],
+    "texture": [
+      null,
+      null,
+      null,
+      null
+    ]
+  },
+  "dispose_events": {
+    "material": 1,
+    "texture": 1
+  },
+  "reload": {
+    "loaded": [
+      true,
+      true,
+      true,
+      true
+    ],
+    "keys": [
+      "gebouwen/magnusstraat-dakatlas.webp",
+      "gebouwen/magnusstraat-dakatlas.webp",
+      "gebouwen/magnusstraat-dakatlas.webp",
+      "gebouwen/magnusstraat-dakatlas.webp"
+    ],
+    "material": [
+      "b4d194bd-3c79-4712-a777-fd0d6b44d199",
+      "b4d194bd-3c79-4712-a777-fd0d6b44d199",
+      "b4d194bd-3c79-4712-a777-fd0d6b44d199",
+      "b4d194bd-3c79-4712-a777-fd0d6b44d199"
+    ],
+    "texture": [
+      "86656480-3a74-4baf-8ec7-686c814f2cc2",
+      "86656480-3a74-4baf-8ec7-686c814f2cc2",
+      "86656480-3a74-4baf-8ec7-686c814f2cc2",
+      "86656480-3a74-4baf-8ec7-686c814f2cc2"
+    ]
+  },
+  "atlas_requests_before": 1,
+  "atlas_requests_total": 1,
+  "page_errors": [],
+  "missing_nonmarker_snapshot": [],
+  "pass": true
+}
