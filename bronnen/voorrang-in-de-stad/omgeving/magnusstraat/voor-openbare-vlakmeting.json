@@ -1,0 +1,83 @@
+{
+  "objects": [
+    {
+      "id": "O25",
+      "label": "Lokale doorgaande rijbaan – centrale plus aansluitende sectie",
+      "BGT_id": "G0014.404f925c368f0015e053660013ac6945",
+      "area_m2": 1235.4899571280694,
+      "expected_model_material_class": "asfalt",
+      "material_overlap_pct": {
+        "asfalt": 99.56,
+        "stoep": 0.02
+      },
+      "note": "Model polygon union overlap against exact BGT area. Percentages can overlap because layers/bridges may overlap. Does not verify color, fine surface or current traffic markings."
+    },
+    {
+      "id": "O26",
+      "label": "Kruising aan zuidwestzijde kern",
+      "BGT_id": "G0014.404f925ae7210015e053660013ac6945",
+      "area_m2": 58.658211500092875,
+      "expected_model_material_class": "klinkers",
+      "material_overlap_pct": {
+        "klinkers": 99.93
+      },
+      "note": "Model polygon union overlap against exact BGT area. Percentages can overlap because layers/bridges may overlap. Does not verify color, fine surface or current traffic markings."
+    },
+    {
+      "id": "O27",
+      "label": "Haakse afzonderlijke fietsverbinding",
+      "BGT_id": "G0014.404f925c36400015e053660013ac6945",
+      "area_m2": 330.6076900000917,
+      "expected_model_material_class": "fiets",
+      "material_overlap_pct": {
+        "fiets": 99.37,
+        "groen": 0.59,
+        "klinkers": 0.0,
+        "stoep": 0.0,
+        "dek-fiets": 0.0
+      },
+      "note": "Model polygon union overlap against exact BGT area. Percentages can overlap because layers/bridges may overlap. Does not verify color, fine surface or current traffic markings."
+    },
+    {
+      "id": "O28",
+      "label": "Langsvoetpad aan noordoostzijde kern",
+      "BGT_id": "G0014.404f925c43270015e053660013ac6945",
+      "area_m2": 304.77235251639297,
+      "expected_model_material_class": "stoep",
+      "material_overlap_pct": {
+        "klinkers": 0.0,
+        "groen": 0.0,
+        "stoep": 99.9,
+        "asfalt": 0.18,
+        "fiets": 0.0
+      },
+      "note": "Model polygon union overlap against exact BGT area. Percentages can overlap because layers/bridges may overlap. Does not verify color, fine surface or current traffic markings."
+    },
+    {
+      "id": "O29",
+      "label": "Openbare groenstrook naast haaks pad",
+      "BGT_id": "G0014.404f925b957e0015e053660013ac6945",
+      "area_m2": 132.59733550128294,
+      "expected_model_material_class": "groen",
+      "material_overlap_pct": {
+        "fiets": 0.08,
+        "groen": 99.99,
+        "dek-fiets": 0.0
+      },
+      "note": "Model polygon union overlap against exact BGT area. Percentages can overlap because layers/bridges may overlap. Does not verify color, fine surface or current traffic markings."
+    },
+    {
+      "id": "O30",
+      "label": "Noordelijke wijkwatergang",
+      "BGT_id": "G0014.404f925a4a000015e053660013ac6945",
+      "area_m2": 1549.4808153256308,
+      "expected_model_material_class": "water",
+      "material_overlap_pct": {
+        "water": 99.88,
+        "dek-fiets": 1.68
+      },
+      "note": "Model polygon union overlap against exact BGT area. Percentages can overlap because layers/bridges may overlap. Does not verify color, fine surface or current traffic markings."
+    }
+  ],
+  "method": "Projected actual source tile q.v/q.wat triangles, clipped against six source BGT polygon geometries, dissolved per material. Expected class from source function and physical surface, not exact material/color."
+}

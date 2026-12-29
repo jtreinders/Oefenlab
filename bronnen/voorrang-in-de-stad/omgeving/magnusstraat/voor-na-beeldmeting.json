@@ -1,0 +1,162 @@
+{
+  "physics_identical": true,
+  "frames": [
+    {
+      "file_before": "00-start-5101-Magnusstraat-RD229629_583655-cam1.jpg",
+      "file_after": "00-start-5101-Magnusstraat-RD229629_583655-cam1.jpg",
+      "road_index": 0,
+      "camera": 1,
+      "rd": [
+        229628.8299394779,
+        583655.2610482102
+      ],
+      "changed_pixel_pct_max_channel_gt12": 13.11,
+      "mean_abs_channel_difference": 3.314
+    },
+    {
+      "file_before": "01-weg-5184-De-Cockstraat-RD229601_583716-cam1.jpg",
+      "file_after": "01-weg-5184-De-Cockstraat-RD229601_583716-cam1.jpg",
+      "road_index": 1,
+      "camera": 1,
+      "rd": [
+        229600.99995534125,
+        583716.2219551478
+      ],
+      "changed_pixel_pct_max_channel_gt12": 0.0,
+      "mean_abs_channel_difference": 0.0
+    },
+    {
+      "file_before": "02-weg-4978-Bernardusstraat-RD229670_583753-cam1.jpg",
+      "file_after": "02-weg-4978-Bernardusstraat-RD229670_583753-cam1.jpg",
+      "road_index": 2,
+      "camera": 1,
+      "rd": [
+        229670.37063041353,
+        583753.2432957286
+      ],
+      "changed_pixel_pct_max_channel_gt12": 0.0,
+      "mean_abs_channel_difference": 0.0
+    },
+    {
+      "file_before": "03-weg-4974-Bernardusstraat-RD229717_583732-cam0.jpg",
+      "file_after": "03-weg-4974-Bernardusstraat-RD229717_583732-cam0.jpg",
+      "road_index": 3,
+      "camera": 0,
+      "rd": [
+        229716.76684521968,
+        583731.9970615377
+      ],
+      "changed_pixel_pct_max_channel_gt12": 0.0,
+      "mean_abs_channel_difference": 0.0
+    },
+    {
+      "file_before": "04-weg-5104-Magnusstraat-RD229746_583714-cam1.jpg",
+      "file_after": "04-weg-5104-Magnusstraat-RD229746_583714-cam1.jpg",
+      "road_index": 4,
+      "camera": 1,
+      "rd": [
+        229745.6743722878,
+        583713.5264836187
+      ],
+      "changed_pixel_pct_max_channel_gt12": 0.0,
+      "mean_abs_channel_difference": 0.0
+    },
+    {
+      "file_before": "05-weg-5130-Magnusstraat-RD229626_583647-cam1.jpg",
+      "file_after": "05-weg-5130-Magnusstraat-RD229626_583647-cam1.jpg",
+      "road_index": 5,
+      "camera": 1,
+      "rd": [
+        229625.88862684218,
+        583646.7986744655
+      ],
+      "changed_pixel_pct_max_channel_gt12": 21.79,
+      "mean_abs_channel_difference": 8.47
+    },
+    {
+      "file_before": "06-detail-400-5130-Magnusstraat-RD229586_583626-cam1.jpg",
+      "file_after": "06-detail-400-5130-Magnusstraat-RD229586_583626-cam1.jpg",
+      "road_index": 5,
+      "camera": 1,
+      "rd": [
+        229586.3729991526,
+        583625.7014998009
+      ],
+      "changed_pixel_pct_max_channel_gt12": 29.04,
+      "mean_abs_channel_difference": 9.438
+    },
+    {
+      "file_before": "07-detail-440-5130-Magnusstraat-RD229566_583615-cam1.jpg",
+      "file_after": "07-detail-440-5130-Magnusstraat-RD229566_583615-cam1.jpg",
+      "road_index": 5,
+      "camera": 1,
+      "rd": [
+        229565.63488627758,
+        583614.7143522905
+      ],
+      "changed_pixel_pct_max_channel_gt12": 23.44,
+      "mean_abs_channel_difference": 7.406
+    },
+    {
+      "file_before": "08-dakdetail-440-5130-Magnusstraat-RD229566_583615-cam2.jpg",
+      "file_after": "08-dakdetail-440-5130-Magnusstraat-RD229566_583615-cam2.jpg",
+      "road_index": 5,
+      "camera": 2,
+      "rd": [
+        229565.63488627758,
+        583614.7143522905
+      ],
+      "changed_pixel_pct_max_channel_gt12": 46.07,
+      "mean_abs_channel_difference": 17.152
+    },
+    {
+      "file_before": "09-detail-480-5130-Magnusstraat-RD229526_583594-cam1.jpg",
+      "file_after": "09-detail-480-5130-Magnusstraat-RD229526_583594-cam1.jpg",
+      "road_index": 5,
+      "camera": 1,
+      "rd": [
+        229526.1163883767,
+        583593.7365790798
+      ],
+      "changed_pixel_pct_max_channel_gt12": 3.82,
+      "mean_abs_channel_difference": 1.018
+    },
+    {
+      "file_before": "10-weg-5116-Magnusstraat-RD229504_583581-cam0.jpg",
+      "file_after": "10-weg-5116-Magnusstraat-RD229504_583581-cam0.jpg",
+      "road_index": 6,
+      "camera": 0,
+      "rd": [
+        229504.36267080382,
+        583581.4303735833
+      ],
+      "changed_pixel_pct_max_channel_gt12": 0.0,
+      "mean_abs_channel_difference": 0.0
+    },
+    {
+      "file_before": "11-weg-5102-Magnusstraat-RD229391_583522-cam1.jpg",
+      "file_after": "11-weg-5102-Magnusstraat-RD229391_583522-cam1.jpg",
+      "road_index": 7,
+      "camera": 1,
+      "rd": [
+        229390.95151121303,
+        583522.1674989813
+      ],
+      "changed_pixel_pct_max_channel_gt12": 0.0,
+      "mean_abs_channel_difference": 0.0
+    },
+    {
+      "file_before": "12-einde-5102-Magnusstraat-RD229307_583478-cam1.jpg",
+      "file_after": "12-einde-5102-Magnusstraat-RD229307_583478-cam1.jpg",
+      "road_index": 7,
+      "camera": 1,
+      "rd": [
+        229307.4211162055,
+        583477.9834704131
+      ],
+      "changed_pixel_pct_max_channel_gt12": 0.0,
+      "mean_abs_channel_difference": 0.0
+    }
+  ],
+  "note": "Pictorial difference only; changed pixels do not prove closer fidelity. Compare source mesh and geometry per object separately."
+}
