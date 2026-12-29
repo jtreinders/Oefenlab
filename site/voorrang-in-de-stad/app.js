@@ -138,8 +138,8 @@ for (const [id, h] of [['kl', 1], ['kr', -1]]) { const b = $(id); b.onpointerdow
 addEventListener('keydown', e => { if (vlucht && S.fase === 'kijk') { if (e.target?.matches('input,select,textarea')) return; const k = e.key.toLowerCase(); if (FLYKEY[k]) { flyKeys[k] = true; e.preventDefault(); } else if (k === 'escape') menu(); else if (k === ' ') { if (!e.repeat) vlucht.stil(); e.preventDefault(); } return; } if (S.fase !== 'rit') return; const q = e.key; if (w.speler?.vrij) { if (/^Arrow|^ $/.test(q)) TOETS[q] = true; else if (q === 't' && boot()) toeter(); else if (q === 'q') w.knipper('links'); else if (q === 'e') w.knipper('rechts'); else if (q === 'r') { if (!e.repeat) w.schakel(); } else if (q === 'a') kijkDoel = 1; else if (q === 'd') kijkDoel = -1; else if (q === 's' && examen) examen.kijkOm(); else if (q === 'c') $('cam').click(); else return; e.preventDefault(); return; } if (q === 'ArrowUp') gas(true); else if (q === 'ArrowDown' || q === ' ') gas(false); else if (q === 'ArrowLeft') kijkDoel = 1; else if (q === 'ArrowRight') kijkDoel = -1; else if (q === 'c') $('cam').click(); else return; e.preventDefault(); });
 addEventListener('blur', () => { for (const k in TOETS) TOETS[k] = false; wisVluchtInvoer(); vlucht?.stil(); });
 addEventListener('keyup', e => { delete flyKeys[e.key.toLowerCase()]; TOETS[e.key] = false; if (/^[ad]$/.test(e.key)) kijkDoel = 0; if (w?.speler?.vrij) return; if (/ArrowLeft|ArrowRight/.test(e.key)) kijkDoel = 0; });
-const cv = $('beeld'); cv.onpointerdown = e => { sleep = [e.clientX, e.clientY]; cv.setPointerCapture(e.pointerId); }; cv.onpointerup = cv.onpointercancel = () => { sleep = null; if (S.fase === 'rit') kijkDoel = 0; };
-cv.onpointermove = e => { if (!sleep) return; const dx = e.clientX - sleep[0], dy = e.clientY - sleep[1]; if (vlucht && S.fase === 'kijk') { vlucht.draai(-dx * .007); vlucht.zetHoogte(vlucht.hoogte + dy * .25); sleep = [e.clientX, e.clientY]; return; } if (S.fase === 'rit') kijkDoel = Math.max(-1, Math.min(1, dx / 130)); else { draai -= dx * .006; hoog = Math.max(.2, Math.min(1.35, hoog + dy * .004)); sleep = [e.clientX, e.clientY]; } };
+let vliegSleepId=null; const cv = $('beeld'); cv.onpointerdown = e => { if(vlucht&&S.fase==='kijk'){if(vliegSleepId!==null)return;vliegSleepId=e.pointerId;e.preventDefault();} sleep = [e.clientX, e.clientY]; cv.setPointerCapture(e.pointerId); }; cv.onpointerup = cv.onpointercancel = cv.onlostpointercapture = e => { if(vliegSleepId!==null&&e.pointerId!==vliegSleepId)return;vliegSleepId=null; sleep = null; if (S.fase === 'rit') kijkDoel = 0; };
+cv.onpointermove = e => { if (!sleep) return; const dx = e.clientX - sleep[0], dy = e.clientY - sleep[1]; if (vlucht && S.fase === 'kijk') { if(e.pointerId!==vliegSleepId)return; vlucht.draai(-dx * .007); vlucht.kantel(dy*.003);  sleep = [e.clientX, e.clientY]; return; } if (S.fase === 'rit') kijkDoel = Math.max(-1, Math.min(1, dx / 130)); else { draai -= dx * .006; hoog = Math.max(.2, Math.min(1.35, hoog + dy * .004)); sleep = [e.clientX, e.clientY]; } };
 addEventListener('resize', () => { beeld?.maat(); if (S.fase === 'menu') kaart(); if (examen && S.fase === 'menu') examen.kaart(); if (S.fase === 'plan') teken2(); });
 
 /* ---------- stuur, pedalen, toetsen en gamecontroller ---------- */
@@ -196,21 +196,22 @@ $('planrij').onclick = () => { if (!PL.r) return; S.route = PL.r; S.eigen = true
 
 /* ---------- vrij vliegen: verkeer loopt gewoon door ---------- */
 let vlucht = null, vluchtT = 0, vluchtGrond = 0;
+const joy={id:null,voor:0,draai:0};
 const FLYKEY = { arrowup: 'voor', w: 'voor', arrowdown: 'achter', s: 'achter', arrowleft: 'links', a: 'links', arrowright: 'rechts', d: 'rechts', q: 'lager', e: 'hoger' }, flyKeys = {}, flyTouch = new Set();
-const wisVluchtInvoer = () => { for (const k in flyKeys) delete flyKeys[k]; flyTouch.clear(); };
+const wisVluchtInvoer = () => { for (const k in flyKeys) delete flyKeys[k]; flyTouch.clear(); wisJoy(); vliegSleepId=null; sleep=null; };
 function startVlucht() {
   if (boot() || INGANG !== 'verkeer') return;
   if (!dek(kijkpunt[0], kijkpunt[1])) { const [x0, y0] = D.x0 || [-2000,-2000]; const b = D.blok.map(k => k.split('_').map(Number)).map(([i,j]) => [x0+i*500+250,y0+j*500+250]); b.sort((a,b) => Math.hypot(a[0]-kijkpunt[0],a[1]-kijkpunt[1])-Math.hypot(b[0]-kijkpunt[0],b[1]-kijkpunt[1])); if (!b.length) return; kijkpunt = [...b[0],0]; }
   vlucht = new Vlucht(kijkpunt, draai); wisVluchtInvoer(); vluchtT = vluchtGrond = 0;
   S.fase = 'kijk'; S.cam = 0; w.mid = [vlucht.x,vlucht.y]; vlucht.mist=[beeld.s.fog.near,beeld.s.fog.far]; beeld.s.fog.near = 140; beeld.s.fog.far = 330;
-  cv.setAttribute('aria-label','3D-fly-over van de omgeving'); scherm(); vluchtUI(); $('vliegvoor').focus({preventScroll:true});
+  cv.setAttribute('aria-label','3D-fly-over van de omgeving'); $('verkenuitleg').textContent=matchMedia('(pointer:coarse)').matches?'Sleep de joystick met je duim, gebruik hoger/lager met de andere duim. Sleep het beeld om rond te kijken. Laat los om te stoppen.':'Houd knoppen vast of gebruik pijltjes/WASD; Q/E voor hoogte. Sleep het beeld om te draaien en kantelen.'; scherm(); vluchtUI(); if(!matchMedia('(pointer:coarse)').matches)$('vliegvoor').focus({preventScroll:true});
 }
 function stopVlucht() { if (!vlucht) return; vlucht.stil(); const mist=vlucht.mist; vlucht = null; wisVluchtInvoer(); cv.setAttribute('aria-label','3D-beeld van het kruispunt'); if (beeld?.s.fog) { beeld.s.fog.near = mist[0]; beeld.s.fog.far = mist[1]; } }
-function vluchtUI() { if (!vlucht) return; $('vluchthoogte').value = Math.round(vlucht.hoogte); $('vluchthoog').textContent = Math.round(vlucht.hoogte) + ' m'; $('vluchtauto').setAttribute('aria-pressed', String(vlucht.auto)); $('vluchtstatus').textContent = vlucht.rand ? 'Rand van de kaart. Draai om.' : vlucht.auto ? 'Automatisch vliegen' : 'Vrij rondkijken'; }
+function vluchtUI() { if (!vlucht) return; $('vluchthoogte').value = Math.round(vlucht.hoogte); $('vluchthoog').textContent = Math.round(vlucht.hoogte) + ' m'; $('vluchtauto').setAttribute('aria-pressed', String(vlucht.auto)); $('touchauto').setAttribute('aria-pressed',String(vlucht.auto)); $('touchhoog').textContent=Math.round(vlucht.hoogte)+' m'; $('vluchtstatus').textContent = vlucht.rand ? 'Rand van de kaart. Draai om.' : vlucht.auto ? 'Automatisch vliegen' : 'Vrij rondkijken'; }
 function vluchtStap(dt) {
   const actief = naam => flyTouch.has(naam) || Object.entries(flyKeys).some(([k,v]) => v && FLYKEY[k] === naam);
-  const f = { voor: Number(actief('voor'))-Number(actief('achter')), draai: Number(actief('links'))-Number(actief('rechts')), hoog: Number(actief('hoger'))-Number(actief('lager')) };
-  if (f.voor) vlucht.auto = false;
+  const f = { voor: joy.voor || Number(actief('voor'))-Number(actief('achter')), draai: joy.draai || Number(actief('links'))-Number(actief('rechts')), hoog: Number(actief('hoger'))-Number(actief('lager')) };
+  if (f.voor || joy.draai) vlucht.auto = false;
   vlucht.stap(dt,f,dek);
   if ((vluchtGrond += dt) > .6) { vluchtGrond = 0; const k = net.klik(vlucht.x,vlucht.y,'auto',280) || net.klik(vlucht.x,vlucht.y,'fiets',280); if (k) { const g = net.punt(net.wegen[k.w],k.s).z; if (Number.isFinite(g)) vlucht.grond += Math.max(-15,Math.min(15,g-vlucht.grond))*.3; } }
   kijkpunt = [vlucht.x,vlucht.y,vlucht.grond]; w.mid = [vlucht.x,vlucht.y];
@@ -218,12 +219,18 @@ function vluchtStap(dt) {
 }
 for (const b of document.querySelectorAll('[data-vlieg]')) {
   const k = b.dataset.vlieg; b.onpointerdown = e => { b.setPointerCapture(e.pointerId); flyTouch.add(k); e.preventDefault(); };
-  b.onpointerup = b.onpointercancel = b.onlostpointercapture = () => flyTouch.delete(k);
+  b.onpointerup = b.onpointercancel = b.onlostpointercapture = e => { flyTouch.delete(k); if(e.pointerType==='touch'&&['voor','achter'].includes(k)&&vlucht&&joy.id===null)vlucht.stil(); };
   b.oncontextmenu = e => e.preventDefault();
   b.onkeydown = e => { if (e.key === 'Enter' || e.key === ' ') { flyTouch.add(k); e.preventDefault(); e.stopPropagation(); } };
   b.onkeyup = e => { if (e.key === 'Enter' || e.key === ' ') { flyTouch.delete(k); e.preventDefault(); e.stopPropagation(); } };
   b.onblur = () => flyTouch.delete(k);
 }
+// Duimjoystick: één onafhankelijke pointer, hoogteknoppen kunnen met de andere duim tegelijk.
+function wisJoy(){const id=joy.id;joy.id=null;joy.voor=joy.draai=0;const j=$('flyjoystick');j.classList.remove('actief');$('flyknop').style.transform='translate(-50%,-50%)';if(id!==null&&j.hasPointerCapture(id))j.releasePointerCapture(id);}
+function joyPos(e){const r=$('flyjoystick').getBoundingClientRect(),R=r.width*.37;let dx=(e.clientX-r.left-r.width/2)/R,dy=(e.clientY-r.top-r.height/2)/R;const l=Math.hypot(dx,dy);if(l>1){dx/=l;dy/=l;}if(l<.13)dx=dy=0;joy.voor=-dy;joy.draai=-dx;$('flyknop').style.transform=`translate(calc(-50% + ${dx*R}px),calc(-50% + ${dy*R}px))`;}
+const J=$('flyjoystick');J.onpointerdown=e=>{if(!vlucht||S.fase!=='kijk'||joy.id!==null)return;e.preventDefault();J.setPointerCapture(e.pointerId);joy.id=e.pointerId;vlucht.stil();J.classList.add('actief');joyPos(e);};J.onpointermove=e=>{if(e.pointerId===joy.id){e.preventDefault();joyPos(e);}};J.onpointerup=J.onpointercancel=J.onlostpointercapture=e=>{if(e.pointerId!==joy.id)return;wisJoy();vlucht?.stil();vluchtUI();};J.oncontextmenu=e=>e.preventDefault();
+$('touchauto').onclick=()=>$('vluchtauto').click();$('touchstop').onclick=()=>$('vluchtstop').click();$('touchreset').onclick=()=>$('vluchtreset').click();$('touchmeer').onclick=()=>{wisVluchtInvoer();vlucht?.stil();const a=$('vluchtpaneel').classList.toggle('touch-alt');$('touchmeer').setAttribute('aria-pressed',String(a));$('touchmeer').textContent=a?'Joystick':'Knoppen';};
+document.addEventListener('visibilitychange',()=>{if(document.hidden){wisVluchtInvoer();vlucht?.stil();}});
 $('vluchtauto').onclick = () => { if (vlucht) { vlucht.auto = !vlucht.auto; vluchtUI(); } };
 $('vluchtstop').onclick = () => { if (vlucht) { vlucht.stil(); wisVluchtInvoer(); vluchtUI(); } };
 $('vluchtreset').onclick = () => { if (vlucht) { vlucht.reset(); wisVluchtInvoer(); vluchtUI(); } };
