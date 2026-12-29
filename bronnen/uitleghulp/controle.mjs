@@ -18,6 +18,10 @@ const laad = async p => import(pathToFileURL(resolve(ROOT, p)));
 const bio = (naam, map, pagina = `biologie/${map}/index.html`) => ({ naam, vak: 'biologie', pagina,
   stappen: () => alle(stuk(lees(`site/biologie/${map}/inhoud.js`), 'export const REEKSEN', 'export const NASLAG'), /\{ id: '([^']+)', t:/g),
   hulp: async () => (await laad(`site/biologie/${map}/uitleghulp.js`)).HULP });
+/* De vmbo-pagina van een biologielab: vmbo-inhoud.js en vmbo-hulp.js in dezelfde map. Havo gebruikt dezelfde stap-ID's als vwo; de eigen stappen staan in havo.js en vallen onder de tests in bronnen/tests. */
+const bioVmbo = (naam, map) => ({ naam: `${naam} (vmbo)`, vak: 'biologie', pagina: `biologie/${map}/vmbo.html`,
+  stappen: () => alle(stuk(lees(`site/biologie/${map}/vmbo-inhoud.js`), 'export const REEKSEN', 'export const NASLAG'), /\{ id: '([^']+)', t:/g),
+  hulp: async () => (await laad(`site/biologie/${map}/vmbo-hulp.js`)).HULP });
 
 /* Aardrijkskundelabs met een eigen opbouw van de uitleg (ronde 13 van #2276): hulp uit uitleghulp.js in dezelfde map. */
 const aard = (naam, map, stappen) => ({ naam, vak: 'aardrijkskunde', pagina: `aardrijkskunde/${map}/index.html`, stappen,
@@ -208,6 +212,7 @@ const LABS = [
   aard('Rivier, kust, gletsjer en bodem', 'verdieping', async () => Object.values((await laad('site/aardrijkskunde/verdieping/inhoud.js')).proeven).flatMap(p => p.steps.map(s => s.id))),
   bio('Gaswisseling en hemoglobine', 'gaswisseling', 'biologie/ademhaling/ademhaling-vwo.html'),
   bio('Hormonen en regelkringen', 'hormonen'),
+  bioVmbo('Hormonen en regelkringen', 'hormonen'),
   bio('Nieren', 'nieren'),
   bio('Afweer', 'afweer'),
   bio('Hart en bloeddruk', 'hart-en-bloeddruk'),
@@ -216,7 +221,9 @@ const LABS = [
   bio('Bloedgroepen en transplantatie', 'bloedgroepen'),
   bio('Haarvaten, lymfe en stolling', 'haarvaten'),
   bio('Zenuwstelsel en reflexen', 'zenuwstelsel'),
+  bioVmbo('Zenuwstelsel en reflexen', 'zenuwstelsel'),
   bio('Zintuigen', 'zintuigen'),
+  bioVmbo('Zintuigen', 'zintuigen'),
   bio('DNA kopiëren en lezen', 'dna-kopieren'),
   bio('Van DNA naar eiwit', 'dna-naar-eiwit'),
   bio('Genen aan en uit', 'genen-aan-uit'),

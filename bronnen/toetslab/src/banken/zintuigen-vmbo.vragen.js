@@ -1,0 +1,40 @@
+/* Vragenbank: Zintuigen en huid (biologie, vmbo leerjaar 3 en 4)
+   Eigen vragen bij het lab. Velden: zie banken/LEESMIJ.txt.
+   Geen hoofdstuknummers en geen tekst uit een methode. */
+(function(){
+const LAB=['../biologie/zintuigen/vmbo.html',"Oefen dit in Zintuigen en huid"], KG=['vmbo-kgt','vmbo-gt'];
+
+TOETSLAB.add({
+ id:'zintuigen-vmbo', vak:'biologie', titel:"Zintuigen en huid", jaren:[3,4], niveaus:['vmbo-bk','vmbo-kgt','vmbo-gt'],
+ omschrijving:"Prikkels, de huid, het oog en het oor.",
+ leerdoelen:[
+  {id:'prikkel',t:"Je kunt uitleggen wat een prikkel, een impuls, de drempelwaarde en gewenning zijn.",lab:LAB},
+  {id:'huid',t:"Je kunt de lagen en de taken van de huid beschrijven.",lab:LAB},
+  {id:'oog',t:"Je kunt de delen van het oog en hun taak noemen.",lab:LAB},
+  {id:'zien',t:"Je kunt de pupilreflex, scherpstellen en brillen uitleggen.",lab:LAB},
+  {id:'oor',t:"Je kunt de weg van geluid door het oor en gehoorschade uitleggen.",lab:LAB},
+ ],
+ vragen:[
+ {id:'zv01',rtti:'R',ld:'prikkel',type:'koppel',q:"Koppel het zintuig aan de prikkel.",paren:[["oog", "licht"], ["oor", "geluid"], ["neus", "geurstoffen in de lucht"], ["tong", "smaakstoffen"]],p:4,ftag:'verwisseling',uitleg:"Elk zintuig is gevoelig voor één soort prikkel."},
+ {id:'zv02',rtti:'R',ld:'prikkel',type:'mc',q:"Wat maakt een zintuigcel als hij een prikkel opvangt?",opts:["een impuls", "een hormoon", "zuurstof", "een geluid"],a:0,p:1,ftag:'redenering',uitleg:"Impulsen gaan door zenuwen naar je hersenen."},
+ {id:'zv03',rtti:'T1',ld:'prikkel',type:'mc',q:"Je komt een bakkerij binnen en ruikt vers brood. Na tien minuten ruik je het bijna niet meer. Hoe heet dit?",opts:["gewenning", "drempelwaarde", "een reflex", "accommoderen"],a:0,p:1,ftag:'redenering',uitleg:"De zintuigcellen maken steeds minder impulsen bij dezelfde prikkel."},
+ {id:'zv04',rtti:'T2',ld:'prikkel',niv:KG,type:'mc',q:"Sara hoort een muggenzoem net wel, haar opa niet. Wat klopt?",opts:["De drempelwaarde van opa voor dit geluid is hoger.", "De drempelwaarde van opa voor dit geluid is lager.", "Opa heeft geen zintuigcellen in zijn oren.", "Sara is aan het geluid gewend."],a:0,p:1,ftag:'redenering',uitleg:"Een hogere drempelwaarde betekent: er is een sterkere prikkel nodig."},
+ {id:'zv05',rtti:'R',ld:'huid',type:'koppel',q:"Koppel het deel van de huid aan de taak.",paren:[["hoornlaag", "beschermt tegen beschadiging en uitdrogen"], ["kiemlaag", "maakt nieuwe huidcellen"], ["zweetklier", "koelt je af"], ["onderhuids bindweefsel", "bewaart vet als warmtelaag"]],p:4,ftag:'verwisseling',uitleg:"De hoornlaag en de kiemlaag vormen samen de opperhuid."},
+ {id:'zv06',rtti:'T1',ld:'huid',type:'mc',q:"Je staat in een warme zaal. Je gezicht wordt rood. Hoe komt dat?",opts:["De bloedvaten in je huid worden wijder.", "De bloedvaten in je huid worden nauwer.", "De haarspiertjes trekken samen.", "De hoornlaag wordt dunner."],a:0,p:1,ftag:'redenering',uitleg:"Er stroomt meer warm bloed door je huid. Zo raak je warmte kwijt."},
+ {id:'zv07',rtti:'T1',ld:'huid',type:'mm',q:"Wat gebeurt er in je huid als je het koud hebt? Kies alle goede antwoorden.",opts:["De bloedvaten worden nauwer.", "De haarspiertjes trekken samen.", "De zweetklieren maken veel zweet.", "De bloedvaten worden wijder."],a:[0, 1],p:2,ftag:'begrip',uitleg:"Zo houdt je lichaam warmte vast. Je krijgt kippenvel."},
+ {id:'zv08',rtti:'T2',ld:'huid',type:'open',q:"Een schaafwond op je knie bloedt niet, maar er komt wel wat vocht uit. Een diepe snee bloedt wel. Leg het verschil uit.",model:"In de opperhuid zitten geen bloedvaten. Die zitten in de lederhuid. De diepe snee gaat tot in de lederhuid.",punten:[["De opperhuid heeft geen bloedvaten.", 1], ["De diepe snee raakt bloedvaten in de lederhuid.", 1]],p:2,ftag:'redenering',uitleg:"Bloedvaten liggen in de lederhuid, niet in de opperhuid."},
+ {id:'zv09',rtti:'T1',ld:'huid',type:'mc',q:"Wat doet pigment in je huid?",opts:["Het houdt een deel van de uv-straling tegen.", "Het maakt de huid waterdicht.", "Het maakt zweet.", "Het voelt warmte en kou."],a:0,p:1,ftag:'redenering',uitleg:"In de zon maakt je huid meer pigment: je wordt bruin."},
+ {id:'zv10',rtti:'R',ld:'oog',type:'koppel',q:"Koppel het deel van het oog aan de taak.",paren:[["pupil", "laat licht door"], ["lens", "maakt het beeld scherp"], ["netvlies", "bevat de zintuigcellen"], ["oogzenuw", "brengt impulsen naar de hersenen"]],p:4,ftag:'verwisseling',uitleg:"De pupil is een opening in de iris."},
+ {id:'zv11',rtti:'R',ld:'oog',type:'volgorde',q:"Zet in volgorde waar het licht langs komt.",items:["hoornvlies", "pupil", "lens", "glasachtig lichaam", "netvlies"],p:1,ftag:'redenering',uitleg:"Pas op het netvlies worden impulsen gemaakt."},
+ {id:'zv12',rtti:'T1',ld:'oog',niv:KG,type:'mc',q:"Bij schemering zie je bijna geen kleuren meer. Hoe komt dat?",opts:["Alleen de staafjes werken dan nog goed.", "Alleen de kegeltjes werken dan nog goed.", "De blinde vlek wordt dan groter.", "De lens laat dan geen kleur door."],a:0,p:1,ftag:'redenering',uitleg:"Kegeltjes zien kleur, maar hebben veel licht nodig."},
+ {id:'zv13',rtti:'T1',ld:'oog',type:'mc',q:"Wat is de taak van traanvocht?",opts:["je oog vochtig en schoon houden", "het licht breken", "je oog van kleur veranderen", "impulsen doorgeven"],a:0,p:1,ftag:'redenering',uitleg:"Traanvocht loopt daarna via de traanbuis naar je neus. Daarom loopt je neus als je huilt."},
+ {id:'zv14',rtti:'T1',ld:'zien',type:'mc',q:"Je loopt van een donkere kamer de zon in. Wat gebeurt er met je pupil?",opts:["Hij wordt kleiner, zodat er minder licht binnenkomt.", "Hij wordt groter, zodat er meer licht binnenkomt.", "Hij wordt kleiner, zodat er meer licht binnenkomt.", "Hij wordt groter, zodat er minder licht binnenkomt."],a:0,p:1,ftag:'redenering',uitleg:"Dit is de pupilreflex. Hij beschermt je netvlies."},
+ {id:'zv15',rtti:'T1',ld:'zien',niv:KG,type:'mc',q:"Je kijkt van het bord naar je schrift. Wat doet je ooglens?",opts:["Hij wordt boller.", "Hij wordt platter.", "Hij wordt groter en platter.", "Hij verandert niet."],a:0,p:1,ftag:'redenering',uitleg:"Voor dichtbij is een bolle lens nodig."},
+ {id:'zv16',rtti:'T2',ld:'zien',niv:KG,type:'mc',q:"Tim ziet dichtbij scherp, maar het bord is wazig. Wat is er aan de hand, en welke bril helpt?",opts:["Hij is bijziend en heeft holle glazen nodig.", "Hij is bijziend en heeft bolle glazen nodig.", "Hij is verziend en heeft holle glazen nodig.", "Hij is verziend en heeft bolle glazen nodig."],a:0,p:1,ftag:'redenering',uitleg:"Bijziend: dichtbij zie je goed. Het beeld van ver weg valt vóór het netvlies."},
+ {id:'zv17',rtti:'T2',ld:'zien',type:'open',q:"Je doet één oog dicht en probeert een draad door een naald te halen. Dat lukt slecht. Leg uit waarom.",model:"Met twee ogen zie je alles van twee kanten. Je hersenen maken daar diepte van. Met één oog kun je de afstand slecht schatten.",punten:[["Met twee ogen zie je diepte.", 1], ["Met één oog kun je de afstand slecht schatten.", 1]],p:2,ftag:'redenering',uitleg:"Diepte zien doe je met twee ogen samen."},
+ {id:'zv18',rtti:'R',ld:'oor',type:'volgorde',q:"Zet de weg van geluid door het oor in volgorde.",items:["gehoorgang", "trommelvlies", "gehoorbeentjes", "slakkenhuis", "gehoorzenuw"],p:1,ftag:'redenering',uitleg:"In het slakkenhuis maken zintuigcellen impulsen."},
+ {id:'zv19',rtti:'T1',ld:'oor',niv:KG,type:'mc',q:"Je zit in een vliegtuig dat daalt. Je oren gaan dicht zitten. Je slikt en het is over. Welk deel ging open?",opts:["de buis van Eustachius", "de gehoorgang", "het slakkenhuis", "het trommelvlies"],a:0,p:1,ftag:'redenering',uitleg:"De buis verbindt je middenoor met je keel. Zo wordt de luchtdruk aan beide kanten gelijk."},
+ {id:'zv20',rtti:'T2',ld:'oor',type:'mc',q:"Een dj draagt jarenlang geen oordoppen. Hij hoort nu hoge tonen slecht. Wat is er waarschijnlijk kapot?",opts:["zintuigcellen in het slakkenhuis", "de oorschelp", "de gehoorgang", "de buis van Eustachius"],a:0,p:1,ftag:'redenering',uitleg:"Kapotte zintuigcellen in het slakkenhuis groeien niet terug."},
+ ]
+});
+})();

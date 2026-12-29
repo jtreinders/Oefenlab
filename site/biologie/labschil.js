@@ -17,6 +17,7 @@
        beschrijf:(S) => tekst voor de schermlezer,
        fotos:    {id: {f, titel, zie, maker, licentie, bron}},
        tekeningen: idem, alleen voor de bronnenlijst,
+       nivlabel: (stapId) => html,       label achter de titel van een stap (zie niveaukeuze.js),
        hoog:     ['kring', …]            scènes die op een telefoon meer hoogte krijgen
      });
    Een scène {type:'foto', id} toont een foto met bronvermelding.
@@ -254,7 +255,7 @@ export function startLab(L) {
     const r = L.reeksen[WR], w = r.stappen[WI], eind = WI === r.stappen.length - 1;
     $('#left').innerHTML = `<section class="card walk"><h2>Stap voor stap</h2><div class="wex" role="group" aria-label="Onderwerp">${L.reeksen.map((x, i) => `<button type="button" class="chipbtn" data-r="${i}" aria-pressed="${i === WR}">${x.n}</button>`).join('')}</div>
       <div class="wprog">Stap ${WI + 1} van ${r.stappen.length}<span class="wdots">${r.stappen.map((_, i) => `<button type="button" aria-label="Stap ${i + 1}" class="${i < WI ? 'done' : ''} ${i === WI ? 'on' : ''}" data-w="${i}"></button>`).join('')}</span></div>
-      <div class="wstep"><h3>${WI + 1}. ${w.t}</h3><p>${w.p}</p></div>
+      <div class="wstep"><h3>${WI + 1}. ${w.t}${L.nivlabel?.(w.id) || ''}</h3><p>${w.p}</p></div>
       ${L.hulp ? UitlegHulp.html(w.id, L.hulp, { titel: w.t, laatste: eind && WR === L.reeksen.length - 1 }) : ''}
       <div class="actions"><button type="button" class="btn sec" id="wvor" ${WI ? '' : 'disabled'}>← Vorige</button><button type="button" class="btn" id="wvol">${!eind ? 'Volgende →' : WR < L.reeksen.length - 1 ? 'Volgend onderwerp →' : 'Naar Oefenen →'}</button><button type="button" class="btn sec" id="walles">${SPEELT ? '■ Stop' : '▶ Speel alles af'}</button></div>${legUit('Leg uit: wat zie je in het beeld?', r.legUit, 'lu-uitleg-' + WR)}</section>${L.naslag || ''}`;
     document.querySelectorAll('[data-r]').forEach(b => b.onclick = () => { WR = +b.dataset.r; gaStap(0); });

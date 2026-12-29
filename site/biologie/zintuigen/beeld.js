@@ -6,15 +6,16 @@ import { ZINTUIG, prent, VERH } from './processen.js';
 import { zenuw, impuls, spoor, SENS } from '../zenuwstelsel/processen.js';
 import { klem, F, meng, INK, TAU, ovaal, vlak, label, doorzicht, rond, maat } from '../tekenhulp.js';
 import { DWARS } from './dwars.js';
+import { huid, huidzon } from './huid.js';
 Object.assign(PROCES, ZINTUIG, DWARS);
 void spoor; void F; void klem;
 const letter = (g, l, x, y) => { g.bol(x, y, 12, '#fff', g.K.ink, 2); g.tekst(l, x, y + 5, { uitlijn: 'center', grootte: 14 }); };
 
 /* ---------- bouw van oog en oor ---------- */
 const VAK = { oog: [30, 4, 400], oor: [10, 0, 440] };
-export const raakDeel = (x, y, wat) => { const [ox, oy, w] = VAK[wat], h = w * VERH[wat], L = Object.entries(M[wat === 'oog' ? 'OOG' : 'OOR']).map(([k, v]) => [k, Math.hypot(ox + v.p[0] * w - x, oy + v.p[1] * h - y)]).sort((a, b) => a[1] - b[1]); return L[0][1] < 30 ? L[0][0] : undefined; };
+export const raakDeel = (x, y, wat, delen = M[wat === 'oog' ? 'OOG' : 'OOR']) => { const [ox, oy, w] = VAK[wat], h = w * VERH[wat], L = Object.entries(delen).map(([k, v]) => [k, Math.hypot(ox + v.p[0] * w - x, oy + v.p[1] * h - y)]).sort((a, b) => a[1] - b[1]); return L[0][1] < 30 ? L[0][0] : undefined; };
 function bouw(g, S) {
-  const wat = S.wat || 'oog', L = M[wat === 'oog' ? 'OOG' : 'OOR'], [ox, oy, w] = VAK[wat], K = g.K; g.kader(460, 404, () => { prent(g, wat, ox, oy, w); const h = w * VERH[wat], P = k => [ox + L[k].p[0] * w, oy + L[k].p[1] * h], puls = S.stil ? 1 : 1 + .16 * Math.sin(g.t * 4); if (S.letters) S.letters.forEach((k, i) => letter(g, 'ABCD'[i], ...P(k))); else Object.keys(L).forEach(k => { const aan = k === S.deel; if (S.vraag && !aan) return; if (aan) doorzicht(g, .5, () => g.bol(...P(k), 17 * puls, '#ffc21a', null)); g.bol(...P(k), aan ? 8 : 6, aan ? '#c2410c' : '#fff', INK, 2); });
+  const wat = S.wat || 'oog', L = S.delen || M[wat === 'oog' ? 'OOG' : 'OOR'], [ox, oy, w] = VAK[wat], K = g.K; g.kader(460, 404, () => { prent(g, wat, ox, oy, w); const h = w * VERH[wat], P = k => [ox + L[k].p[0] * w, oy + L[k].p[1] * h], puls = S.stil ? 1 : 1 + .16 * Math.sin(g.t * 4); if (S.letters) S.letters.forEach((k, i) => letter(g, 'ABCD'[i], ...P(k))); else Object.keys(L).forEach(k => { const aan = k === S.deel; if (S.vraag && !aan) return; if (aan) doorzicht(g, .5, () => g.bol(...P(k), 17 * puls, '#ffc21a', null)); g.bol(...P(k), aan ? 8 : 6, aan ? '#c2410c' : '#fff', INK, 2); });
     if (S.vraag || S.letters) return; if (S.deel && L[S.deel]) { g.vak(0, 336, 460, 68, 8, K.wash, null); g.tekst(L[S.deel].n, 12, 359, { grootte: 18, kleur: K.vak }); g.tekst(L[S.deel].doet, 12, 382, { grootte: 14, vet: false, max: 436 }); } else g.tekst('Tik op een punt', 230, 372, { uitlijn: 'center', grootte: 16, kleur: K.soft }); });
 }
 /* ---------- toonhoogte in het slakkenhuis (uitgerold) ---------- */
@@ -48,5 +49,5 @@ function diepte(g, S) {
 }
 /* ---------- blinde vlek zelf vinden ---------- */
 function vlek(g, S) { const K = g.K, a = S.a ?? 260; g.kader(460, 404, () => { g.vak(0, 0, 460, 220, 10, '#fff', K.line, 2); const x = 50; g.lijn([[x - 14, 110], [x + 14, 110]], INK, 5); g.lijn([[x, 96], [x, 124]], INK, 5); g.bol(x + a + 60, 110, 13, '#b3261e', null); ['1. Houd je linkeroog dicht.', '2. Kijk met je rechteroog naar het plusje.', '3. Kom langzaam dichterbij of ga verder weg.', '4. Ergens verdwijnt de rode stip.'].forEach((r, i) => g.tekst(r, 8, 256 + i * 32, { grootte: 16, vet: false })); }); }
-export const SCENES = { bouw, toon, kleur, veld, diepte, vlek, proces: (g, S) => proces(g, { ...S, stap: S.vraag ? 1 : S.stap || 0, mini: S.vraag }) };
+export const SCENES = { huid, huidzon, bouw, toon, kleur, veld, diepte, vlek, proces: (g, S) => proces(g, { ...S, stap: S.vraag ? 1 : S.stap || 0, mini: S.vraag }) };
 void TAU;

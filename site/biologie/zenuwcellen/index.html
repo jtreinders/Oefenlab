@@ -3,9 +3,9 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Zenuwcellen en impulsen – actiepotentiaal, synaps en summatie | Oefenlab</title>
+<title>Zenuwcellen en impulsen – havo en vwo | Oefenlab</title>
 <link rel="canonical" href="https://jtreinders.nl/biologie/zenuwcellen/index.html">
-<meta name="description" content="Prikkel een axon en zie de ionpoorten en de membraanpotentiaal tegelijk. Met myeline, de synaps, summatie en vragen op examenniveau (vwo).">
+<meta name="description" content="Zie hoe een impuls ontstaat, over een axon loopt en via een synaps een volgende cel bereikt. Met oefenvragen (havo en vwo).">
 <link rel="stylesheet" href="../../gedeeld/oefenlab.css">
 <link rel="stylesheet" href="../../gedeeld/lab.css">
 <link rel="stylesheet" href="../labschil.css">
@@ -18,6 +18,7 @@
   <header class="top">
     <div style="min-width:0"><h1 class="logo">Zenuwcellen en impulsen <small>van prikkel tot synaps</small></h1><oefenlab-visie></oefenlab-visie></div>
     <span class="score" id="score" aria-live="polite" hidden></span>
+    <div class="nivwrap"><span>niveau</span><div class="seg" role="group" aria-label="Niveau"><button type="button" data-niveau="havo" aria-pressed="false">havo</button><button type="button" data-niveau="vwo" aria-pressed="false">vwo</button></div></div>
     <nav class="tabs" role="tablist" aria-label="Werkvorm">
       <button type="button" role="tab" data-tab="vrij" aria-selected="true">Vrij proberen</button>
       <button type="button" role="tab" data-tab="uitleg" aria-selected="false">Uitleg</button>
@@ -36,6 +37,8 @@
   </div>
   <details class="card docent uitklap">
     <summary>Voor de docent: leerdoelen, model en bronnen</summary>
+    <p><b>Niveaus.</b> Kies bovenaan havo of vwo. Havo behandelt bouw, geleiding en synaps zonder ionen en potentialen. Stappen met het label <i>vwo</i> staan alleen op vwo. Vmbo vindt de soorten zenuwcellen in <a href="../zenuwstelsel/vmbo.html">Zenuwstelsel en reflexen</a>.</p>
+    <p><b>Model op havo.</b> Het aantal impulsen bij een bepaalde druk is een voorbeeld, geen meting.</p>
     <p><b>Leerdoelen (vwo bovenbouw).</b> Bouw en functie van typen neuronen en van een zenuw; het ontstaan van een actiepotentiaal op molecuulniveau; alles-of-niets; geleiding langs het membraan; overdracht via een synaps; summatie.</p>
     <p><b>Membraan.</b> Het beeld rekent met het model van Hodgkin en Huxley (<i>J. Physiol.</i> 117, 1952) voor het reuze-axon van de pijlinktvis bij 6,3 °C, verschoven naar een rustpotentiaal van −70 mV. Drempel, top en hyperpolarisatie liggen daardoor rond −50, +35 en −81 mV. De prikkelsterkte is in µA/cm². De getekende aantallen ionen zijn niet op schaal: per impuls verplaatst maar een heel klein deel van de ionen.</p>
     <p><b>Geleiding.</b> De wedstrijd gebruikt vaste snelheden (1 en 60 m/s). <b>Summatie.</b> De bijdragen per synaps zijn verzonnen; het beeld telt alleen op en laat de tijd weg. <b>Remming</b> is getekend met K⁺-poorten; GABA<sub>A</sub>-receptoren zijn in werkelijkheid Cl⁻-kanalen.</p>
@@ -50,10 +53,10 @@
 <!-- over-dit-onderdeel: gemaakt door tools/over_onderdeel.py -->
 <details class="over-onderdeel" style="max-width:68ch;margin:32px auto 16px;padding:0 16px;font-size:15px;line-height:1.5;color:#4a5568">
 <summary style="cursor:pointer;padding:12px 0">Over dit onderdeel</summary>
-<p>Neuron, dendriet, axon, myeline, insnoering van Ranvier, rustpotentiaal, actiepotentiaal, depolarisatie, repolarisatie, hyperpolarisatie, prikkeldrempel, alles-of-niets, refractaire periode, sprongsgewijze geleiding, synaps, neurotransmitter, acetylcholine, dopamine, EPSP, IPSP, summatie, MS, botox en curare.</p>
-<p>Biologie · Zenuwen, hormonen en nieren · vwo</p>
+<p>Neuron, dendriet, axon, myeline, insnoering van Ranvier, rustpotentiaal, actiepotentiaal, depolarisatie, repolarisatie, hyperpolarisatie, prikkeldrempel, alles-of-niets, refractaire periode, sprongsgewijze geleiding, synaps, neurotransmitter, acetylcholine, dopamine, EPSP, IPSP, summatie, MS, botox en curare, cel van Schwann, myelineschede, impulsfrequentie, neurotransmitter.</p>
+<p>Biologie · Zenuwen, hormonen en nieren · havo/vwo</p>
 <p>Wat je hier leert:</p>
-<ul><li>Je kunt de bouw en functie van typen neuronen en van een zenuw beschrijven.</li><li>Je kunt met ionen en poorten uitleggen hoe een actiepotentiaal ontstaat.</li><li>Je kunt alles-of-niets, impulsfrequentie en refractaire periode uitleggen.</li><li>Je kunt uitleggen hoe een impuls langs een axon loopt en eraan rekenen.</li><li>Je kunt de overdracht via een synaps beschrijven en voorspellen wat stoffen daar doen.</li><li>Je kunt met summatie uitleggen of er een impuls ontstaat.</li></ul>
+<ul><li>Je kunt de bouw en functie van typen neuronen en van een zenuw beschrijven.</li><li>Je kunt met ionen en poorten uitleggen hoe een actiepotentiaal ontstaat (alleen vwo).</li><li>Je kunt alles-of-niets, impulsfrequentie en refractaire periode uitleggen.</li><li>Je kunt uitleggen hoe een impuls langs een axon loopt en eraan rekenen.</li><li>Je kunt de overdracht via een synaps beschrijven en voorspellen wat stoffen daar doen.</li><li>Je kunt met summatie uitleggen of er een impuls ontstaat (alleen vwo).</li></ul>
 <p>Verwante onderdelen:</p>
 <ul><li><a href="../../biologie/hormonen/index.html">Hormonen en regelkringen</a></li><li><a href="../../biologie/nieren/index.html">Nieren</a></li><li><a href="../../biologie/zenuwstelsel/index.html">Zenuwstelsel en reflexen</a></li><li><a href="../../biologie/zintuigen/index.html">Zintuigen</a></li></ul>
 </details>

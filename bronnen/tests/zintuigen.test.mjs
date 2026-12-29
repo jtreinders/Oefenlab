@@ -21,3 +21,8 @@ test('elk beeld is over de hele looptijd te tekenen', async () => {
   nepBrowser(); const { SCENES } = await import('../../site/biologie/zintuigen/beeld.js'), I = await import('../../site/biologie/zintuigen/inhoud.js'); assert.ok(tekenAlles({ SCENES, LEVELS, ...I, PROCES: { ...ZINTUIG, ...DWARS } }) > 60);
 });
 test('dwarsverbindingen: naast de lichtvlek de minste impulsen', () => { const r = [0, 1, 2, 3, 4, 5].map(i => vuur(i, 1)); assert.ok(r[1] < r[0] && r[4] < r[5] && r[2] > 3 * r[0]); assert.equal(vuur(0, 0), vuur(1, 0)); });
+test('havo: een eigen keuze, elke stap heeft hulp en alles is te tekenen', async () => {
+  nepBrowser(); globalThis.document ??= { querySelector: () => null }; const H = await import('../../site/biologie/zintuigen/havo.js'), I = await import('../../site/biologie/zintuigen/inhoud.js'), { SCENES } = await import('../../site/biologie/zintuigen/beeld.js');
+  controleerLab(H.LEVELS); for (const r of H.REEKSEN) for (const s of r.stappen) assert.ok(H.HULP[s.id], s.id);
+  assert.ok(!H.REEKSEN.some(r => r.stappen.some(s => /second messenger|polarisatie|receptieve/i.test(s.p)))); assert.ok(tekenAlles({ SCENES, STAND: I.STAND, ...H }) > 40);
+});

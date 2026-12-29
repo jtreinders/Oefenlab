@@ -88,6 +88,42 @@ export const HULP = {
     voorkennis: [{ ...STELSEL, waarom: 'Daar zie je waar de thalamus ligt en wat hij doorgeeft aan de schors.' }]
   },
 
+  /* ---------- De huid ---------- */
+  'hd-lagen': {
+    snap: `<p>Van buiten naar binnen, met de taak van elke laag:</p>
+<div class="tabelvak"><table><thead><tr><th>laag</th><th>bevat</th><th>taak</th></tr></thead><tbody>
+<tr><td>opperhuid</td><td>dode hoornlaag, delende kiemlaag, pigmentcellen</td><td>beschermen</td></tr>
+<tr><td>lederhuid</td><td>bloedvaten, receptoren, zweet- en talgklieren, haarzakjes</td><td>waarnemen, warmte regelen</td></tr>
+<tr><td>onderhuids bindweefsel</td><td>vetcellen</td><td>isoleren, reserve</td></tr></tbody></table></div>`,
+    meer: `<p>De opperhuid heeft geen bloedvaten. Zuurstof en voedingsstoffen komen uit de haarvaten in de lederhuid en gaan door <b>diffusie</b> naar de kiemlaag. Hoe verder een cel omhoogschuift, hoe slechter die aanvoer wordt. De cellen maken hoornstof en gaan dood.</p>`
+  },
+  'hd-receptoren': {
+    snap: `<p>Eén aanraking kan meer receptoren prikkelen. Je hersenen combineren die signalen.</p>
+<ul><li>Een veertje: alleen de ondiepe tastreceptoren.</li><li>Een stevige duw: ook de diepe drukreceptoren.</li><li>Een ijsklontje: temperatuurreceptoren voor kou.</li></ul>
+<p>Alle receptoren in de huid horen bij <b>gevoelszenuwcellen</b>.</p>`,
+    meer: `<p>De dichtheid verschilt per plek. Op je vingertoppen voel je twee punten al apart als ze 2 tot 3 millimeter uit elkaar staan. Op je rug moet er een paar centimeter tussen zitten. Je vingertoppen krijgen ook een veel groter deel van de hersenschors.</p>`,
+    voorkennis: [{ ...STELSEL, waarom: 'Daar zie je hoeveel schors elk lichaamsdeel krijgt.' }]
+  },
+  'hd-pijn': {
+    snap: `<p>De meeste receptoren reageren op één soort prikkel. Een pijnreceptor reageert op <b>schade</b>, of op iets dat bijna schade geeft. De oorzaak maakt niet uit.</p>
+<p>Je went nauwelijks aan pijn. Dat is nuttig: zolang de schade er is, blijf je gewaarschuwd.</p>`,
+    meer: `<p>Beschadigd weefsel maakt onder andere <b>prostaglandinen</b>. Die maken pijnreceptoren gevoeliger: hun drempelwaarde daalt. Daarom doet een gewone aanraking pijn op een verbrande huid. Ibuprofen remt de aanmaak van prostaglandinen.</p>`
+  },
+  'hd-warm': {
+    snap: `<ol><li>Je bloed wordt warmer dan de norm, ongeveer 37 °C.</li><li>De hypothalamus meet dat.</li><li>Bloedvaten in de huid worden wijder. Er stroomt meer warm bloed langs de buitenkant.</li><li>Zweet verdampt en neemt warmte mee.</li><li>Je bloed koelt af. De reactie stopt.</li></ol>`,
+    meer: `<p>Is de lucht warmer dan je huid, dan helpen wijde bloedvaten niet meer. Je neemt dan juist warmte op uit de lucht. Verdampen is de enige manier die overblijft. Bij hitte is drinken daarom zo belangrijk.</p>`,
+    voorkennis: [{ naar: '../hormonen/index.html', tekst: 'Hormonen en regelkringen', waarom: 'Daar zie je hoe een regelkring met negatieve terugkoppeling werkt.' }]
+  },
+  'hd-koud': {
+    snap: `<p>Bij kou gebeurt het omgekeerde. Nauwe bloedvaten houden het warme bloed binnen. Dat zie je: je wordt bleek.</p><p>Is dat niet genoeg, dan ga je <b>rillen</b>. Spieren die samentrekken, maken warmte.</p>`,
+    meer: `<p>Kippenvel helpt mensen bijna niet. Bij dieren met een vacht houden rechtopstaande haren een laag stilstaande lucht vast. Lucht geleidt warmte slecht. Bij ons is de reflex overgebleven, maar de vacht niet.</p>`
+  },
+  'hd-pigment': {
+    snap: `<p>Uv-straling kan het DNA in een celkern beschadigen. In de kiemlaag delen cellen vaak. Een fout in het DNA wordt daar snel doorgegeven.</p><p>Het pigment ligt precies boven de kern, zoals een parasol. Meer zon geeft na een paar dagen meer pigment: je wordt bruin.</p>`,
+    meer: `<p>Mensen met een lichte en met een donkere huid hebben ongeveer evenveel pigmentcellen. Het verschil zit in hoeveel pigment die cellen maken en welk soort.</p><p>Uv-straling is ook nuttig: je huid maakt er <b>vitamine D</b> mee. Die heb je nodig om calcium op te nemen.</p>`
+  },
+  'hd-foto': { geen: 'foto van echte huid; de lagen zijn hiervoor uitgelegd' },
+
   /* ---------- Evenwicht ---------- */
   'e-kanalen': {
     snap: `<p>Je hoofd kan om drie assen draaien. Probeer ze uit.</p>
