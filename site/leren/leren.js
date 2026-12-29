@@ -112,11 +112,13 @@
   }
 
   function uitlegLink(l, bankLd) {
+    if (LAB.onderdelen && LAB.onderdelen[l.id]) return LAB.bestand + '#' + LAB.onderdelen[l.id] + '/uitleg';
     if (LAB.uitleg && LAB.uitleg[l.id]) return LAB.uitleg[l.id];
     if (bankLd && bankLd.lab && bankLd.lab[0]) return bankLd.lab[0];   // vanuit toetslab/, dus ook vanuit leren/ geldig
     return LAB.bestand;
   }
   function oefenLink(url) {
+    if (LAB.onderdelen) return url.replace(/\/uitleg$/, '/' + LAB.oefen);
     if (LAB.oefen === 'tab') return /tab=uitleg/.test(url) ? url.replace('tab=uitleg', 'tab=oefen') : url + (url.indexOf('?') < 0 ? '?' : '&') + 'tab=oefen';
     if (LAB.oefen === 'hash') return url.split('#')[0] + '#oefen';
     return url;
@@ -164,6 +166,12 @@
 
   function start() {
     var niveau = kiesNiveau();
+    if (niveau) {
+      SLEUTEL += "_" + niveau;
+      STAAT = laad(SLEUTEL, STAAT);
+      STAAT.kaarten = STAAT.kaarten || {};
+      STAAT.ld = STAAT.ld || {};
+    }
     LAB.banken.forEach(function (bk) {
       var bank = BANKEN[bk.bank];
       if (!bank) return;

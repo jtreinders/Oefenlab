@@ -134,6 +134,12 @@ const techLessen = (naam, map, bestand, delen) => ({ naam, vak: 'techniek', pagi
 const techWalk = (naam, map) => ({ naam, vak: 'techniek', pagina: `techniek/${map}/index.html`,
   stappen: () => alle(stuk(lees(`site/techniek/${map}/index.html`), 'const WALK=[', '\n];'), /\{id:'([^']+)',t:/g),
   hulp: async () => (await laad(`site/techniek/${map}/uitleghulp.js`)).HULP });
+const instap = (naam, map) => ({ naam, vak: 'techniek', pagina: `techniek/${map}/index.html`,
+  stappen: async () => (await laad(`site/techniek/${map}/uitleg.js`)).WALK.map(s => s.id),
+  hulp: async () => (await laad(`site/techniek/${map}/uitleghulp.js`)).HULP });
+const machineProef = (naam, map, pagina, bron) => ({ naam, vak: 'techniek', pagina: `techniek/${map}/${pagina}.html`,
+  stappen: async () => (await laad(`site/techniek/${map}/${bron}lessen.js`)).lessen.flatMap(m => m.steps.map((_, i) => m.stapIds[i])),
+  hulp: async () => (await laad(`site/techniek/${map}/${bron}hulp.js`)).HULP });
 const machines = (naam, map) => ({ naam, vak: 'techniek', pagina: `techniek/${map}/index.html`,
   stappen: async () => (await laad(`site/techniek/${map}/modules.js`)).modules.flatMap(m => m.steps.map((s, i) => m.stapIds?.[i] ?? `${m.id}: '${s[0]}' heeft geen ID`)),
   hulp: async () => (await laad(`site/techniek/${map}/uitleghulp.js`)).HULP });
@@ -397,6 +403,14 @@ const LABS = [
     hulp: async () => (await laad('site/techniek/hijstechnieklab/uitleghulp.js')).HULP },
   techWalk('Overbrengingen', 'transmissielab'),
   techWalk('Hydrauliek', 'hydraulieklab'),
+  instap('Technisch tekenen', 'technisch-tekenen'),
+  instap('Papieren brug', 'papieren-brug'),
+  instap('Materialen kiezen en verbinden', 'materialen-verbinden'),
+  instap('Eerste stroomkringen', 'instap-elektriciteit'),
+  machineProef('Wankelmotor', 'motorenlab', 'wankel', 'wankel'),
+  machineProef('Compoundmachine', 'stoomlab', 'compound', 'compound'),
+  machineProef('Aandrijflijn', 'transmissielab', 'aandrijflijn', 'aandrijf'),
+  machineProef('Scroll en ventiel', 'warmtepomplab', 'scroll-en-ventiel', 'scroll'),
   techWalk('Verbrandingsmotoren', 'motorenlab'),
   techWalk('Stoom en warmte', 'stoomlab'),
   techWalk('Warmtepomp en koelkast', 'warmtepomplab'),

@@ -235,6 +235,7 @@ export const oefenvragen = {
   vacuum: {
     reken: [{
       id: 'modelgrens', doel: 'Modelgrens met factor 2', eenheid: 'N', gegeven: ['Theoretische houdkracht'], digits: 1,
+      kies: (_, p) => ({...p, action: "Grijp"}),
       vraag: () => 'In deze proef rekent het model met de helft van de theoretische houdkracht. Bereken de modelgrens.',
       formule: {juist: 'Fgrens = F ÷ 2', fout: [
         ['Fgrens = F × 2', 'De grens is kleiner dan de houdkracht.'],
@@ -244,6 +245,7 @@ export const oefenvragen = {
       invullen: g => fmt(g['Theoretische houdkracht'], 1) + ' N ÷ 2'
     }, {
       id: 'houdkracht', doel: 'Theoretische houdkracht', eenheid: 'N', gegeven: ['Drukverschil', 'd'], digits: 0,
+      kies: (_, p) => ({...p, action: "Grijp"}),
       vraag: () => 'De buitenlucht drukt het voorwerp tegen de zuignap. Bereken de theoretische houdkracht.',
       formule: {juist: 'F = Δp × A', fout: [
         ['F = Δp ÷ A', 'Een grotere zuignap houdt juist meer vast.'],

@@ -1,6 +1,14 @@
 # Techniek · dekkingsmatrix sessie 31
 
-**Voorlopige beoordeling van de conceptbranch #2744.** Van de 276 onderwerpen zijn er 218 volledig, 53 gedeeltelijk en 5 ontbrekend. Volledig betekent dat de kern met een bedienbaar model, uitleg en oefening in de bronbestanden is terug te vinden. De integratie is nog niet door de browser- en modelproeven gegaan. Testverwijzingen beschrijven het bewijs uit de bijdragen. Ze geven geen nieuwe groene uitslag voor deze combinatie.
+**Voorlopige beoordeling van de conceptbranch #2744.** Van de 276 onderwerpen zijn er 218 volledig, 53 gedeeltelijk en 5 ontbrekend. Volledig betekent dat de kern met een bedienbaar model, uitleg en oefening in de bronbestanden is terug te vinden. De aantallen geven inhoudelijke dekking weer. Onderstaande controles gelden voor de gezamenlijke branch. De verwijzingen per rij geven aanvullend bewijs uit de bijdragen.
+
+## Controle van de integratie
+
+- De basiscontrole van 643 html-bestanden, de sitemapcontrole en beide bouwcontroles (Toetslab en scheepvaart/luchtvaart) slagen. De 30 banken bevatten samen 906 vragen.
+- Chromium op 390 en 1280 px doorliep de 26 ingangen en de gekoppelde uitleg- en oefenroutes. Robotcel is afzonderlijk opnieuw gecontroleerd na een te korte wachttijd. Start een server op poort 3000 met site als hoofdmap en voer `python3 overdracht/sessie-31-techniek/niveaus.py` uit voor de niveauproef via Auto. Die controleert kaarten, de toets, begeleid oefenen en een lege staat bij Vermogenselektronica.
+- C3 is ook onafhankelijk gecontroleerd met de modeltests en browserproeven voor auto, fiets/spoor en scheepvaart/luchtvaart. Procestechniek doorliep 13 modules en drie werkvormen op 320, 390 en 1280 px. De 30A-proeven omvatten 198 rondes en 79 bedrijfstoestanden per breedte voor de beeldcontrole.
+- Vacuümtechniek geeft 13 modelvragen. Alle zeven controles in oefenen-techniek slagen. In de gecombineerde Node-testreeks slagen 915 van de 916 tests. De vaste Rankine-reeks bevat op main en de branch zeven vragen waar machines.test.mjs acht verwacht. De uitgesloten turbinebijdrage is niet overgenomen.
+- De hulpcontrole meldt dezelfde 61 lengtefouten als op main (5c30b221), buiten de gewijzigde technieklessen. Er is geen vrijgave zolang controles rood zijn.
 
 De [C5-audit](../claude-c5-techniek/dekkingsmatrix.md) blijft de historische vergelijking. De kolom voor de toenmalige main is het uitgangspunt. De rijen hieronder nemen de aangebrachte proeven mee. Bij de vereenvoudigde bouw-, productie- en procesmodellen is de deelstatus behouden zolang de volledige ontwerptaak ontbreekt. T-224 en T-228 vallen buiten 30A. Bij T-228 staat alleen het vaste voorbeeld van sessie 29. Open blijven T-012, T-059, T-061, T-251 en T-252.
 

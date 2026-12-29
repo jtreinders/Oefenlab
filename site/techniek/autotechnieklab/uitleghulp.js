@@ -93,12 +93,12 @@ export const HULP = {
       <p>Hoe hoger je zwaartepunt, hoe sterker je voorover valt. Daarom zak je door je knieën.</p>`
   },
   'gewicht-grip': {
-    snap: `<p>Hoe kan harder trappen niets opleveren? Duw eens tegen een <strong>doos</strong> die op ijs staat, terwijl je zelf ook op ijs staat.</p>
+    snap: `<p>Hoe kan harder trappen niets opleveren? Duw eens tegen een <strong>doos</strong> die op ijs staat, terwijl je zelf ook op ijs staat. Als je schoenen glijden, kun je de doos nauwelijks vooruit duwen.</p>
       <div data-uh-anim="auto-grens"></div>`,
     voorkennis: [{ stap: 'abs-regelaar', tekst: 'De ABS-regelaar grijpt in', waarom: 'ABS houdt de band dicht bij de grens van de grip.' }]
   },
   'gewicht-afstand': {
-    snap: `<p>Waarom telt de snelheid bij de remweg zo zwaar? Leg de remweg uit in <strong>tegels</strong>.</p>
+    snap: `<p>Waarom telt de snelheid bij de remweg zo zwaar? Leg de remweg uit in <strong>tegels</strong>. Bij dubbele snelheid moet de rem vier keer zoveel bewegingsenergie omzetten.</p>
       <div data-uh-anim="auto-tegels"></div>`
   },
   'gewicht-bocht': {

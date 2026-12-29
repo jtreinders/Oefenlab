@@ -67,7 +67,7 @@ export const HULP = {
   'een-traprondje': { geen: 'De balk onder de fiets laat de afstand per rondje zien. Hoe je met tanden rekent, staat bij F1.' },
   'verzet-zwaar': { geen: 'Wat zwaar trappen is, weten leerlingen uit ervaring. Het beeld laat de kracht zien.' },
   'verzet-licht': {
-    snap: `<p>Hoe kan het vermogen gelijk blijven als trappen lichter voelt? Vergelijk het met een zware stapel boeken die naar boven moet.</p>
+    snap: `<p>Hoe kan het vermogen gelijk blijven als trappen lichter voelt? Vergelijk het met een zware stapel boeken die naar boven moet. Verdeel de boeken over meer ritten en houd de totale tijd gelijk.</p>
       <div data-uh-anim="fiets-boeken"></div>`
   },
   'verzet-helling': { geen: 'De stap past de vorige twee stappen toe op een helling.' },

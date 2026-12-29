@@ -11,14 +11,14 @@ parser.add_argument("--screenshots", type=Path)
 args = parser.parse_args()
 root = Path(__file__).resolve().parents[2]
 labs = {
-    "fietstechnieklab": ["derailleur", "ketting", "naaf", "vrijloop", "remmen", "elektrische-fiets", "dynamica", "rijweerstand"],
-    "spoorwegtechnieklab": ["elektrische-tractie", "diesel-elektrisch", "spoorvoeding", "luchtrem", "wiel-rail", "draaistel", "wissels", "treinbeveiliging"],
+    "fietstechnieklab": ["derailleur", "ketting", "naaf", "vrijloop", "remmen", "elektrische-fiets", "dynamica", "rijweerstand", "trapfrequentie"],
+    "spoorwegtechnieklab": ["elektrische-tractie", "diesel-elektrisch", "spoorvoeding", "luchtrem", "wiel-rail", "draaistel", "wissels", "treinbeveiliging", "remweg"],
 }
 
 
 def go(page, lab, fragment=""):
     page.goto(f"{args.url}/techniek/{lab}/" + fragment)
-    expect(page.locator("#module option")).to_have_count(8)
+    expect(page.locator("#module option")).to_have_count(len(labs[lab]))
 
 
 def fit(page):
@@ -48,6 +48,7 @@ with sync_playwright() as pw:
         expect(page.get_by_role("link", name="Terug naar Techniek")).to_be_visible()
         for index, module in enumerate(modules):
             page.select_option("#module", str(index))
+            page.get_by_role("tab", name="Vrij proberen").click()
             expect(page.locator("#work h2")).to_be_visible()
             fit(page)
             expect(page.locator("#meters dd").first).to_be_visible()
@@ -100,7 +101,7 @@ with sync_playwright() as pw:
                 args.screenshots.mkdir(parents=True, exist_ok=True)
                 page.evaluate("document.fonts.ready")
                 page.locator("#stage").screenshot(path=args.screenshots / f"{module}.png", scale="css")
-        print(lab + ": 8 modules × 3 werkvormen, beeldbediening en meetgrafiek")
+        print(lab + f": {len(modules)} modules × 3 werkvormen, beeldbediening en meetgrafiek")
 
     go(page, "fietstechnieklab", "#derailleur/vrij")
     amount = page.locator("#param-rear")
@@ -187,7 +188,8 @@ with sync_playwright() as pw:
     canvas.scroll_into_view_if_needed()
     before = canvas.evaluate("c => c.toDataURL()")
     animated.wait_for_function("(data) => document.querySelector('#stage').toDataURL() !== data", arg=before)
-    animated.get_by_role("button", name="Pauzeren").click()
+    expect(animated.locator("#pause")).to_have_text("Pauzeren")
+    animated.locator("#pause").click()
     still = canvas.evaluate("c => c.toDataURL()")
     animated.wait_for_function("() => new Promise(resolve => requestAnimationFrame(() => requestAnimationFrame(() => resolve(true))))")
     assert canvas.evaluate("c => c.toDataURL()") == still

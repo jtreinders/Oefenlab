@@ -119,11 +119,11 @@ export const HULP = {
   },
   'fase-start': { geen: 'De stap beschrijft wat je ziet. De pijl bij de wielen laat zien wat ze nog dragen.' },
   'fase-klim': {
-    snap: `<p>Hoe kan een vliegtuig klimmen zonder extra lift? Denk aan een <strong>kar</strong> die je een helling op duwt.</p>
+    snap: `<p>Hoe kan een vliegtuig klimmen zonder extra lift? Denk aan een <strong>kar</strong> die je een helling op duwt. Je duwkracht helpt de kar omhoog tegen de zwaartekracht in.</p>
       <div data-uh-anim="lucht-kar"></div>`
   },
   'fase-kruis': {
-    snap: `<p>Als de krachten in evenwicht zijn, waarom valt het vliegtuig dan niet stil? Kijk naar een <strong>steen</strong> op glad ijs.</p>
+    snap: `<p>Als de krachten in evenwicht zijn, waarom valt het vliegtuig dan niet stil? Kijk naar een <strong>steen</strong> op glad ijs. Zonder tegenkracht blijft de steen met dezelfde snelheid doorglijden.</p>
       <div data-uh-anim="lucht-ijssteen"></div>`
   },
   'fase-nadering': { geen: 'Hoe flaps lift geven, staat uitgelegd bij Flaps, slats en spoilers.' },

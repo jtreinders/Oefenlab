@@ -34,6 +34,7 @@ def controle(page, lab, breedte):
         schijf = svg.locator('rect[fill="#973825"]')
         voor = schijf.get_attribute("y")
         box.locator("#stappen30").click()
+        svg.scroll_into_view_if_needed()
         expect(schijf).not_to_have_attribute("y", voor)
         box.locator("#stappen30").click()
         assert svg.locator("animate").count() == 2

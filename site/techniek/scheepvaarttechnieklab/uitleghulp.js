@@ -125,7 +125,7 @@ export const HULP = {
       <div data-uh-anim="schip-hand"></div>`
   },
   'roerblad-los': {
-    snap: `<p>Waarom kan het water het blad niet blijven volgen? Vergelijk het met een <strong>skateboarder</strong> die een helling af rijdt.</p>
+    snap: `<p>Waarom kan het water het blad niet blijven volgen? Vergelijk het met een <strong>skateboarder</strong> die een helling af rijdt. Bij een scherpe knik gaat hij even rechtdoor en raakt hij de helling kwijt.</p>
       <div data-uh-anim="schip-schans"></div>`
   },
   'roerblad-schroef': { geen: 'De stap zelf legt uit waar de stroming vandaan komt.' },

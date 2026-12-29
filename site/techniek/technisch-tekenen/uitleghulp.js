@@ -53,16 +53,16 @@ const A = n => `<div data-uh-anim="${n}"></div>`;
 
 export const HULP = {
   aanzicht: {snap: `<p>Denk aan een <b>schaduw</b>. Schijn met een lamp recht op een bouwsel. Op de muur zie je een platte vorm.</p>${A('tt-lamp')}<p>Een aanzicht is ook plat. Je tekent er alleen de randen in die je van die kant ziet.</p>`},
-  drie: {snap: `<p>Je ziet per kolom alleen de <b>hoogste</b> stapel. Een lage stapel erachter verstopt zich, net als een lage flat achter een hoge flat.</p>${A('tt-flats')}`},
+  drie: {snap: `<p>Je ziet per kolom alleen de <b>hoogste</b> stapel. Een lage stapel erachter verstopt zich, net als een lage flat achter een hoge flat. Draai het model een kwartslag en kijk welke stapels nu achter elkaar staan.</p>${A('tt-flats')}`},
   plek: {snap: `<p>Het voelt raar dat <b>links</b> aan de rechterkant staat. Denk aan een doos die je openklapt.</p>${A('tt-doos')}<p>Wat je van links ziet, komt op de wand aan de overkant. Dat is de rechterwand.</p>`,
     meer: '<p>In Amerika staat het linkerzijaanzicht juist links en het bovenaanzicht boven. Dat heet de Amerikaanse methode. Op een tekening staat daarom vaak een klein teken met een kegel. Daaraan zie je welke methode is gebruikt.</p>'},
   terug: {snap: `<p>Zoek per plek <b>twee getallen</b>: hoe hoog is de kolom van voren, en hoe hoog is de rij van links? De kleinste van die twee is de hoogste stapel die daar kan staan.</p>${A('tt-toren')}`,
     voorkennis: [{stap: 'plek', tekst: 'Elk aanzicht heeft een vaste plek', waarom: 'Daar zie je waar de voorkant zit in elk aanzicht.'}]},
   iso: {snap: `<p>Begin klein: teken één blokje in vier beurten.</p>${A('tt-zeshoek')}<p>Voor een groter model plak je er steeds een blokje aan. Lijnen tussen twee vlakken die gelijk liggen, laat je weg.</p>`,
     meer: '<p>Bij isometrisch tekenen blijven evenwijdige lijnen evenwijdig. Dingen achteraan zijn even groot als dingen vooraan. Je mag dus gewoon meten langs de drie richtingen. Op een foto kan dat niet: daar is wat ver weg is kleiner.</p>'},
-  maten: {snap: `<p>Zet een maat in drie stappen neer: hulplijnen, maatlijn, getal.</p>${A('tt-duim')}`},
-  schaal: {snap: `<p>Schaal werkt als <b>krimpen</b>. Alles wordt even veel keer kleiner.</p>${A('tt-kaart')}<p>Het eerste getal is altijd de tekening, het tweede is het echte voorwerp.</p>`},
-  doorsnede: {snap: `<p>Denk aan een <b>taart</b>. Pas als je hem doorsnijdt, zie je wat erin zit.</p>${A('tt-taart')}`,
+  maten: {snap: `<p>Zet een maat in drie stappen neer: hulplijnen, maatlijn, getal. Trek vanaf beide uiteinden een dunne hulplijn en zet de maatlijn met pijlen ertussen. Schrijf de echte lengte erbij.</p>${A('tt-duim')}`},
+  schaal: {snap: `<p>Schaal werkt als <b>krimpen</b>. Alles wordt even veel keer kleiner. Op schaal 1 op 5 wordt een lengte van 20 centimeter op papier dus 4 centimeter.</p>${A('tt-kaart')}<p>Het eerste getal is altijd de tekening, het tweede is het echte voorwerp.</p>`},
+  doorsnede: {snap: `<p>Denk aan een <b>taart</b>. Pas als je hem doorsnijdt, zie je wat erin zit. Teken alleen arcering waar je mes door materiaal gaat. Laat een holte wit.</p>${A('tt-taart')}`,
     meer: '<p>Architecten gebruiken ook doorsneden. Een <b>plattegrond</b> is een huis dat ongeveer een meter boven de vloer is doorgezaagd. De muren zijn doorgezaagd en dus gearceerd of zwart. De kamers zijn leeg.</p>'},
   vervolg: [{naar: '../papieren-brug/index.html', tekst: 'Ontwerp een papieren brug', waarom: 'Daar gebruik je een doorsnede om een sterk profiel te kiezen.'}, {naar: '../../wiskunde/ruimtelab.html', tekst: 'Ruimtefiguren', waarom: 'Daar oefen je uitslagen en aanzichten bij wiskunde.'}, {naar: '../gereedschap/index.html', tekst: 'Gereedschap en machines', waarom: 'Daar meet je af en maak je wat je hebt getekend.'}]
 };
