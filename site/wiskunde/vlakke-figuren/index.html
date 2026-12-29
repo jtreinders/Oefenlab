@@ -1,6 +1,7 @@
 <!DOCTYPE html>
 <html lang="nl">
 <head>
+<script src="../../gedeeld/niveau.js"></script>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Vlakke figuren – namen, hoeken en tekenen | Oefenlab</title>
@@ -1171,7 +1172,10 @@ function roundSum(a,total){var r=a.map(Math.floor),rest=total-r.reduce(function(
 </script>
 <script>
 var PAGES=[{"f": "namen.html", "t": "Namen van vlakke figuren", "k": "Driehoeken, vierhoeken, veelhoeken en de tekens in een tekening.", "lead": "Elke figuur heeft een naam. Die naam vertelt iets over de zijden en de hoeken.", "id": "p1", "lv": "kt", "extra": false, "parts": [{"id": "tekens", "g": 4, "lv": ""}, {"id": "drie", "g": 4, "lv": ""}, {"id": "vier", "g": 5, "lv": ""}, {"id": "veel", "g": 3, "lv": ""}, {"id": "raadsel", "g": 4, "lv": ""}]}, {"f": "hoeken-driehoek.html", "t": "Hoeken in een driehoek", "k": "Hoekensom 180°, bijzondere driehoeken en de gestrekte hoek.", "lead": "De drie hoeken van een driehoek zijn samen altijd 180°.", "id": "p2", "lv": "kt", "extra": false, "parts": [{"id": "som", "g": 4, "lv": ""}, {"id": "bijz", "g": 4, "lv": ""}, {"id": "gestrekt", "g": 3, "lv": ""}, {"id": "puzzel", "g": 3, "lv": ""}]}, {"f": "driehoeken-tekenen.html", "t": "Driehoeken tekenen", "k": "Schets maken, tekenen met koershoekmeter en passer.", "lead": "Je tekent een driehoek met een liniaal, een koershoekmeter of een passer.", "id": "p3", "lv": "kt", "extra": false, "parts": [{"id": "schets", "g": 3, "lv": ""}, {"id": "hzh", "g": 2, "lv": ""}, {"id": "zhz", "g": 2, "lv": ""}, {"id": "zzz", "g": 2, "lv": ""}, {"id": "kan", "g": 3, "lv": "t"}]}, {"f": "parallellogram-ruit.html", "t": "Parallellogram en ruit", "k": "Eigenschappen, vierde punt in een rooster en tekenen met maten.", "lead": "Een parallellogram heeft twee paar evenwijdige zijden. Een ruit is een parallellogram met vier even lange zijden.", "id": "p4", "lv": "kt", "extra": false, "parts": [{"id": "eig", "g": 4, "lv": ""}, {"id": "punt", "g": 3, "lv": ""}, {"id": "ruit", "g": 3, "lv": ""}, {"id": "maten", "g": 2, "lv": ""}]}, {"f": "vlieger-trapezium.html", "t": "Vlieger en trapezium", "k": "Eigenschappen, spiegelen en het vierde punt kiezen.", "lead": "Een vlieger heeft een diagonaal als symmetrieas. Een trapezium heeft twee evenwijdige zijden.", "id": "p5", "lv": "kt", "extra": false, "parts": [{"id": "eig", "g": 4, "lv": ""}, {"id": "vlieger", "g": 3, "lv": ""}, {"id": "welke", "g": 3, "lv": ""}, {"id": "trap", "g": 4, "lv": ""}]}, {"f": "hoeken-vierhoek.html", "t": "Hoeken in vierhoeken", "k": "Hoekensom 360°, eigenschappen gebruiken en veelhoeken.", "lead": "De vier hoeken van een vierhoek zijn samen 360°.", "id": "p6", "lv": "kt", "extra": false, "parts": [{"id": "som", "g": 4, "lv": ""}, {"id": "eig", "g": 4, "lv": ""}, {"id": "veel", "g": 3, "lv": ""}]}, {"f": "hoeken-lijnen.html", "t": "Hoeken bij lijnen", "k": "Overstaande hoeken, gestrekte hoek, F-hoeken en Z-hoeken.", "lead": "Weet je één hoek? Dan vind je de andere hoeken met vaste regels.", "id": "p8", "lv": "kt", "extra": false, "parts": [{"id": "kruis", "g": 4, "lv": ""}, {"id": "herken", "g": 4, "lv": ""}, {"id": "fz", "g": 4, "lv": ""}, {"id": "combi", "g": 4, "lv": ""}]}, {"f": "door-elkaar.html", "t": "Alles door elkaar", "k": "Opgaven uit alle onderdelen door elkaar, plus tekenen.", "lead": "Nu staan alle soorten opgaven door elkaar. Herken eerst wat voor figuur het is.", "id": "p7", "lv": "kt", "extra": false, "parts": [{"id": "mix", "g": 8, "lv": ""}, {"id": "teken", "g": 2, "lv": ""}]}];
+/* Het niveau wordt voor de hele site onthouden (gedeeld/niveau.js, LABSTIJL §4a). Past die keuze hier niet, dan telt de keuze in dit lab. */
+var NIVS=[{id:'k',naam:'vmbo kader/TL',soort:['basis','kader','gt']},{id:'t',naam:'TL',soort:['gt']}];
 var LKIES=LVset()?LV():null;
+if(Niveau.gekozen().some(function(s){return NIVS.some(function(n){return Niveau.soorten(n).indexOf(s)>=0})})){LKIES=Niveau.start(NIVS,LKIES||(Niveau.gekozen().join()==='gt'?'t':null));try{localStorage.setItem(LKEY,LKIES)}catch(e){}}
 function lv(){return LKIES||'t'}
 function zichtbaar(){return PAGES.filter(function(p){return p.lv.indexOf(lv())>=0})}
 function stand(p){
@@ -1213,7 +1217,7 @@ function tekenUitleg(){
 function teken(){tekenPad();tekenUitleg()}
 $('#path').onclick=function(e){var b=e.target.closest('.kies');if(!b)return;KEUZE=b.dataset.id;tekenPad();$('.kies[data-id="'+KEUZE+'"]').focus();
   if(window.matchMedia('(max-width:880px)').matches)$('#detail').scrollIntoView({block:'nearest'})};
-$('#niv').onclick=function(e){var b=e.target.closest('button');if(!b)return;LKIES=b.dataset.l;try{localStorage.setItem(LKEY,LKIES)}catch(_){}KEUZE=null;teken()};
+$('#niv').onclick=function(e){var b=e.target.closest('button');if(!b)return;LKIES=b.dataset.l;Niveau.bewaar(NIVS,LKIES);try{localStorage.setItem(LKEY,LKIES)}catch(_){}KEUZE=null;teken()};
 var arm=false;
 $('#wis').onclick=function(){
   var m=$('#wisMsg');

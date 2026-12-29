@@ -1,5 +1,7 @@
 /* Origineel oefenmateriaal, geen CBR-vragen. Bronverantwoording in README. */
+import {extraOnderwerpen,extraVragen} from './verdieping.mjs';
 export const bronnen = {
+  rpr:'https://puc.overheid.nl/nsi/doc/PUC_804225_14/20261201/',
   doelen: 'https://zoek.officielebekendmakingen.nl/stcrt-2019-71361.html',
   regels: 'https://www.rijkswaterstaat.nl/water/wetten-regels-en-vergunningen/scheepvaart/scheepvaartverkeerswet',
   veilig: 'https://www.rijkswaterstaat.nl/water/scheepvaart/pleziervaart/veilig-varen',
@@ -13,7 +15,7 @@ export const bronnen = {
   alcohol:'https://www.rijksoverheid.nl/documenten/vraag-en-antwoord/scheepvaart-en-havens/wat-zijn-de-regels-voor-alcoholgebruik-op-het-water',
   bpr2026:'https://zoek.officielebekendmakingen.nl/stb-2026-143.html'
 };
-export const onderwerpen = [
+const basisOnderwerpen = [
   {id:'regels', code:'A1', examen:1, titel:'Regels en vaargebied', uitleg:'Controleer voor vertrek welk reglement op je vaarwater geldt. Het BPR geldt op veel Nederlandse binnenwateren; niet overal. Een gewone recreatieve motorboot korter dan 15 meter die door zijn eigen motor sneller dan 20 km/u door het water kan varen, valt onder de vaarbewijsplicht. Het gaat om wat de boot kan halen, niet alleen hoe hard je op dit moment vaart. Vaar nuchter en voorkom gevaarlijke situaties.', hint:'Kijk niet alleen naar je vaarsnelheid. Welk water en welk type boot zijn het?', bron:'vaarplicht'},
   {id:'lichten',code:'A2',examen:1,titel:'Navigatieverlichting',uitleg:'De boeg is de voorkant, het hek de achterkant. Kijk in de eigen vaarrichting: bakboord is links en stuurboord rechts. De gewone boordlichten zijn rood aan bakboord en groen aan stuurboord. Een toplicht is wit en is zichtbaar over 225°. Het witte heklicht beslaat 135°. Elk boordlicht beslaat 112,5°. Dit zijn de lichtsectoren, niet voor elk schip een verplichte combinatie. Kleine schepen kunnen onder voorwaarden andere toegestane verlichting voeren.',hint:'Bekijk het schip vanuit zijn eigen vaarrichting. Rood hoort links, groen rechts.',bron:'bprtekst'},
   {id:'ontmoeten',code:'A3',examen:1,titel:'Tegemoetkomende schepen',uitleg:'In deze oefensituaties geldt de hoofdregel van het BPR (artikel 6.04), zonder bijzondere aanwijzingen, engte of afwijkende gebiedsregels. Twee boten naderen elkaar op tegengestelde koersen met gevaar voor aanvaring en volgen geen van beide de stuurboordzijde van het vaarwater. Twee kleine motorboten wijken beide uit naar hun eigen stuurboordzijde. Een klein motorschip geeft een klein zeilschip of een klein roeischip ruimte. Een roeischip geeft een klein zeilschip ruimte. Een klein schip wijkt voor een groot schip. Voorkom altijd een aanvaring, ook als je volgens de regels voorrang hebt.',hint:'Kijk eerst of de voorwaarden van de hoofdregel gelden. Gebruik daarna pas het onderscheid groot, motor, spierkracht en zeil.',bron:'bprtekst'},
@@ -24,6 +26,7 @@ export const onderwerpen = [
   {id:'ruim',code:'E',examen:2,titel:'Regels op ruim water',uitleg:'Voor onder meer het IJsselmeer en de Waddenzee is bij een vaarbewijsplichtig schip Klein Vaarbewijs II nodig. De reglementen kunnen variëren per gebied. Oefen eerst het onderscheid tussen vaargebieden; de specifieke uitwijkregels volgen in de uitbreiding.',hint:'Een ruimer vaargebied vraagt andere kennis dan een gewoon kanaal. Controleer het toepasselijke reglement.',bron:'gebied'},
   {id:'navigatie',code:'F',examen:2,titel:'Koers, vaart en afdrift',uitleg:'Een koers meet je vanaf het ware noorden met de klok mee. Noord = 000°, oost = 090°, zuid = 180° en west = 270°. De snelheid door het water en de stroom vormen samen de snelheid over de grond. In dit model is de koers waar, dus kompasafwijkingen zijn niet inbegrepen.',hint:'Tel de stroomvector bij de bewegingsvector door het water op. Staat de stroom mee of tegen?',bron:'doelen'}
 ];
+export const onderwerpen=[...basisOnderwerpen.slice(0,4),...extraOnderwerpen,...basisOnderwerpen.slice(4)];
 /* Geïdealiseerde sectoren met halfopen grenzen; kijkrichting gemeten vanaf de boeg. */
 export function lichtSector(hoek){
   const a=(hoek%360+360)%360;
@@ -114,7 +117,7 @@ export function vragen(id){
       r.push(q(id,`Je vaart ${vaart} knopen door het water. Er staat ${stroom} knopen stroom precies ${mee?'mee':'tegen'}. Hoe groot is je snelheid over de grond?`,[nl(uit)+' kn',nl(vaart+(mee?-stroom:stroom))+' kn',nl(vaart)+' kn'],0,`Bij stroom ${mee?'mee tel je op.':'tegen trek je af.'} De snelheid over de grond is ${uit} knopen.`,{type:'vector',vaart,stroom,koers:0,stroomrichting:mee?0:180}));
     }
   }
-  return r;
+  return r.length?r:extraVragen(id);
 }
 export function shuffle(a,random=Math.random){const b=[...a];for(let i=b.length-1;i>0;i--){const j=Math.floor(random()*(i+1));[b[i],b[j]]=[b[j],b[i]];}return b;}
 export function ronde(id,random=Math.random){

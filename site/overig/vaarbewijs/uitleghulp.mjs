@@ -1,4 +1,6 @@
+import {extraHulp} from './verdieping.mjs';
 export const HULP = {
+ ...extraHulp,
  regels:{snap:'<p>Maak onderscheid tussen de maximale snelheid van de boot en je huidige snelheid. Een boot die 25 km/u kan varen, blijft een snelle motorboot wanneer je maar 8 km/u vaart.</p>',meer:'<p>De plaatselijke regels en het vaarbewijs zijn twee verschillende dingen. Ook met een passend vaarbewijs moet je je bijvoorbeeld aan de aangegeven maximumsnelheid houden.</p>'},
  lichten:{snap:'<p>Ga in gedachten op de boot staan en kijk naar de boeg. Links is bakboord (rood); rechts is stuurboord (groen). Draai daarna in Vrij proberen om het schip heen.</p>',meer:'<p>De lichtsectoren helpen je te zien welke zijde van een ander schip naar je toe is gericht. Een rood licht alleen bepaalt niet automatisch welk type schip het is.</p>'},
  ontmoeten:{snap:'<p>Stel je eerst twee kleine motorboten voor die recht op elkaar af varen in een gewone, vrije BPR-situatie. Beide gaan naar hun eigen rechterkant. Daardoor passeren de linkerzijden elkaar.</p>',meer:'<p>Voorrangsregels zijn afhankelijk van de situatie. Stuurboordzijde volgen, bijzondere tekens, de vaarweg en het type schip kunnen de uitkomst veranderen. Gebruik dus de volledige vraagstelling.</p>'},

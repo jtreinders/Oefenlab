@@ -1,0 +1,86 @@
+{
+  "source": "https://jtreinders.nl/voorrang-in-de-stad/",
+  "date": "2026-12-29",
+  "files": {
+    "Sky.js": {
+      "sha256": "eacd17d5debec3b909d1208304d70024a59c38c58b6533fcd4711f8a6a0b63bc",
+      "bytes": 6819
+    },
+    "app.js": {
+      "sha256": "640a19d52531951c7b0d9e98d0cc0a4f1e0962717456bfc52791c7643b58c5e9",
+      "bytes": 77472
+    },
+    "beeld.js": {
+      "sha256": "6beffd23c435267e91b13a2cb395541df1cebee26cf50e55a2ee24ffe5201098",
+      "bytes": 74590
+    },
+    "borden.js": {
+      "sha256": "cdd3b596ad45e2f1fa79d90455d319eaa08c596ba0f66636a166232fcbed9322",
+      "bytes": 17917
+    },
+    "examen.js": {
+      "sha256": "d108647152521dddebe5f94e6d206978f173e867b468f9d8deabde41d509ec73",
+      "bytes": 20858
+    },
+    "gebouwen.js": {
+      "sha256": "ea1900483d54c66a368b779e8fbe2870d04328efbe160650f3b0c1461fd50414",
+      "bytes": 5160
+    },
+    "index.html": {
+      "sha256": "5399a34bf3c30a3a5ff6e15cd29421245ecd8c70fec62a6f6388e5e2d2361835",
+      "bytes": 27815
+    },
+    "live.js": {
+      "sha256": "ff4fbbcd463e5ec9a13b96fcc7c2313c873da99a3ea806555d84931a236bc1e7",
+      "bytes": 17393
+    },
+    "nacht.js": {
+      "sha256": "f21157d8ad2604b8bd4f0b9f027e735e60d952b7671e0f96b0c05fad7abb577f",
+      "bytes": 9066
+    },
+    "opname.js": {
+      "sha256": "7122232e90089b39bed0326ef644ad9875169b4205975457819de4ce3ceaa4b3",
+      "bytes": 5019
+    },
+    "overpass.woff2": {
+      "sha256": "6dba3eef3ccc3cc54320a29504edf26d6cc2a20a4c00b748dc7a31ddf86fde9f",
+      "bytes": 39904
+    },
+    "rijles.js": {
+      "sha256": "3cdcdae51c1ff9214a253989a057dddbbfae4b1cd5feb1685fdbdf842fb6de5d",
+      "bytes": 15127
+    },
+    "three.module.min.js": {
+      "sha256": "08fd7545d13d2c7fb65ab691530a802dafefd638596501854f267d0fb13c39e7",
+      "bytes": 691648
+    },
+    "uitpak.js": {
+      "sha256": "8627503c2764e912df080d380998262354824994e13d7912744d32b551a14c1a",
+      "bytes": 2441
+    },
+    "vaarborden.js": {
+      "sha256": "870c63989bdb5e3a7c68ba640028dce68ceaf8f08104f1167a25401ffac4eba5",
+      "bytes": 10048
+    },
+    "vaarles.js": {
+      "sha256": "28b1d1773a660300dac4a680bfa63fcf6faf1ed9ef2e7ec15f9c0ab87c20e5aa",
+      "bytes": 33130
+    },
+    "verkeer.js": {
+      "sha256": "19c259f20481ecfda37288a6bcf611d093aaf4ba542db9c20e40a35b6083742c",
+      "bytes": 98424
+    },
+    "wegdek.js": {
+      "sha256": "3d2aded428c679298ed75f91355550354c160b8d44fa0d6c8904809ba7c592d6",
+      "bytes": 16963
+    },
+    "zeil.js": {
+      "sha256": "5530e15d422eb8c39894f26ad0a9f62a04a1994c2447aa1dbd597f848607991e",
+      "bytes": 16722
+    },
+    "zeilles.js": {
+      "sha256": "93e46c766bfa45842ebbe1ff20fc66a48476adf0fc24bc71dd43741e4936b613",
+      "bytes": 7788
+    }
+  }
+}

@@ -2,6 +2,7 @@
 .wrap { max-width: 1370px; }
 .top .tabs { margin-left: auto; }
 .modulekeuze { display: grid; grid-template-columns: minmax(0, 3fr) minmax(104px, 1fr); gap: 12px; margin-bottom: 16px; }
+.modulekeuze:has(> [hidden]) { grid-template-columns: minmax(0, 1fr); }
 .modulekeuze > div { min-width: 0; }
 .modulekeuze label, .field label { display: block; font-weight: 700; }
 select, input[type="text"] {
@@ -70,7 +71,7 @@ select, input[type="text"] {
   header.top { gap: 6px; }
   .top .tabs { margin-left: 0; }
   nav.tabs button[role="tab"] { padding-inline: 8px; }
-  .modulekeuze { grid-template-columns: minmax(0, 1fr) 77px; gap: 7px; padding: 8px; }
+  .modulekeuze { grid-template-columns: minmax(0, 1fr); gap: 7px; padding: 8px; }
   #visual-tools { gap: 6px; padding-inline: 8px; }
   .actions { gap: 6px; }
   #visual-tools .btn { padding-inline: 10px; }

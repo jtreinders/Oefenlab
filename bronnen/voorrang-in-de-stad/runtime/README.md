@@ -1,0 +1,21 @@
+# Spelruntime in versiebeheer
+
+Statische bestanden uit de bestaande, door JT beheerde installatie van 29 december 2026 (`https://jtreinders.nl/voorrang-in-de-stad/`) staan nu in `site/voorrang-in-de-stad/`. Zie `baseline.json` voor oorspronkelijke SHA-256 per bestand. De aanwezige kaarten, wegwijzers, lijnenlijst en live.php blijven op dezelfde serverlocatie. Geen servercode, persoonsgegevens, data- of kaartbundels toegevoegd. Programmeerwijzigingen in deze map kunnen na de gewone review en SFTP-publicatie online. De bestaande uploader verwijdert geen extra serverbestanden; check vóór merge dat de live installatie nog dezelfde basisversie heeft en na publicatie dat de werkelijke pagina en benodigde netwerkbestanden correct zijn. De app is bewust een zelfstandige 3D-spelpagina met eigen bedieningsindeling en teruglink, buiten de sitemap (zoals de bestaande game). Three.js r170 en Overpass hebben hun oorspronkelijke licentie.
+
+## Fly-over, eerste stap #2755
+
+De gewone verkeersles houdt dezelfde routes, bediening en score. Vanuit Alleen kijken / fly-over is er een onafhankelijke vliegcamera, met bewegend gesimuleerd verkeer. Pijltjes/WASD of ingedrukte aanraakknoppen sturen en draaien; Q/E of schuifregelaar verandert de hoogte. Automatisch vliegen, stoppen en terug naar start zitten in het paneel. Kaartgrenzen begrenzen de vlucht; het gewone tegel- en verkeersmechanisme blijft actief. Varen behoudt de oorspronkelijke Alleen kijken; het fietsexamen heeft geen fly-over. De vliegcamera is geen fysieke drone- of vliegtuigsimulatie. Offroad, wandelen en kaartkeuze met nieuwe gebieden zijn aparte volgende stappen.
+
+## Schema-afspraak fietsAfstand
+
+Optioneel bij een wegobject in net.bin: `fietsAfstand:[afstand_richting_0, afstand_richting_1]` in meters. Alleen eindige numerieke waarden gelden, begrensd tussen 0,55 en de oorspronkelijke berekende afstand. Ontbrekend veld of null behoudt exact het oude gedrag. De bijbehorende geometrisch getoetste correcties/data komen onafhankelijk uit de kaartbouw-PR en mogen pas worden gepubliceerd als deze runtimeversie online staat.
+
+## Datapublicatie
+
+Kaartdata blijven momenteel buiten GitHub. Een toekomstige reguliere artifact-SFTP-route moet alleen een getekend/controleerbaar manifest toelaten met relatieve paden onder `voorrang-in-de-stad/`, hashes en omvang per bestand, een gecontroleerde bronversie en dezelfde SFTP-authenticatie en atomaire bestandsvervanging als de bestaande uploader. Geen extra writes of workflowwijzigingen zonder expliciet JT-akkoord; geen verwijderingen. Publiceer afhankelijkheden/nieuwe kaartbundels vóór een nieuwe menukeuze en controleer de hashes live. Gebruik geen brondata, testfixtures of volledige ZIP als docroot-inhoud.
+
+## Lokale controles
+
+`node --test bronnen/voorrang-in-de-stad/runtime/vlucht.test.mjs` test de geïsoleerde vliegbeweging en dekking. Voor echte browserproeven is lokale of bestaande live kaartdata vereist; test dezelfde webingang bij 390 en 1280 px, doorrijdend verkeer tijdens fly-over, stoppen/hoogte/reset, terug naar menu en gewone rit, de `#examen`- en `#varen`-ingangen. Geen kaartdownload door een gewone CI-run.
+
+De algemene lokale browsertest heeft uitsluitend voor het exacte bestand `voorrang-in-de-stad/net.bin` een verwachte 404 wanneer dit bestand aantoonbaar ontbreekt uit deze checkout. In dat geval moet de echte pagina expliciet melden dat de kaart niet geladen kon worden; iedere andere 4xx/5xx, JS-fout en externe aanvraag blijft een fout. Met beschikbare lokale kaartdata geldt deze uitzondering niet. Dit is geen vervanging van de hierboven beschreven WebGL-proef met echte data.

@@ -1,0 +1,437 @@
+{
+  "bron": "Nacontrole live 29-12-2026 na 12:45 CET; dit zijn te bouwen randblokken, geen reeds bestaande pakketten",
+  "steden": {
+    "groningen": {
+      "nulpunt": [
+        233500,
+        582500
+      ],
+      "gridlokalehoek": [
+        -2000,
+        -2000
+      ],
+      "blokken": [
+        {
+          "blok": [
+            -17,
+            -1
+          ],
+          "rd_bbox": [
+            223000,
+            580000,
+            223500,
+            580500
+          ],
+          "wegvakken": [
+            {
+              "id": 12712,
+              "naam": "Lettelberterdijk"
+            }
+          ]
+        },
+        {
+          "blok": [
+            -5,
+            -18
+          ],
+          "rd_bbox": [
+            229000,
+            571500,
+            229500,
+            572000
+          ],
+          "wegvakken": [
+            {
+              "id": 12297,
+              "naam": "Waterschapsweg"
+            }
+          ]
+        },
+        {
+          "blok": [
+            15,
+            20
+          ],
+          "rd_bbox": [
+            239000,
+            590500,
+            239500,
+            591000
+          ],
+          "wegvakken": [
+            {
+              "id": 13129,
+              "naam": "Schultingaweg"
+            }
+          ]
+        }
+      ]
+    },
+    "utrecht": {
+      "nulpunt": [
+        136500,
+        455500
+      ],
+      "gridlokalehoek": [
+        -2500,
+        -2500
+      ],
+      "blokken": [
+        {
+          "blok": [
+            -10,
+            13
+          ],
+          "rd_bbox": [
+            129000,
+            459500,
+            129500,
+            460000
+          ],
+          "wegvakken": [
+            {
+              "id": 6420,
+              "naam": "Hannie Schaftsingel"
+            }
+          ]
+        },
+        {
+          "blok": [
+            -10,
+            18
+          ],
+          "rd_bbox": [
+            129000,
+            462000,
+            129500,
+            462500
+          ],
+          "wegvakken": [
+            {
+              "id": 9389,
+              "naam": "Zwanenkamp"
+            }
+          ]
+        },
+        {
+          "blok": [
+            -11,
+            16
+          ],
+          "rd_bbox": [
+            128500,
+            461000,
+            129000,
+            461500
+          ],
+          "wegvakken": [
+            {
+              "id": 775,
+              "naam": "Rijksweg 2"
+            }
+          ]
+        },
+        {
+          "blok": [
+            -11,
+            2
+          ],
+          "rd_bbox": [
+            128500,
+            454000,
+            129000,
+            454500
+          ],
+          "wegvakken": [
+            {
+              "id": 12354,
+              "naam": "Veldhuizerweg"
+            }
+          ]
+        },
+        {
+          "blok": [
+            -12,
+            10
+          ],
+          "rd_bbox": [
+            128000,
+            458000,
+            128500,
+            458500
+          ],
+          "wegvakken": [
+            {
+              "id": 6561,
+              "naam": "Joostenlaan"
+            }
+          ]
+        },
+        {
+          "blok": [
+            -1,
+            -1
+          ],
+          "rd_bbox": [
+            133500,
+            452500,
+            134000,
+            453000
+          ],
+          "wegvakken": [
+            {
+              "id": 1510,
+              "naam": "Knooppunt Oudenrijn"
+            },
+            {
+              "id": 1883,
+              "naam": "Papendorpseweg"
+            },
+            {
+              "id": 1911,
+              "naam": "Papendorpseweg"
+            }
+          ]
+        },
+        {
+          "blok": [
+            -2,
+            0
+          ],
+          "rd_bbox": [
+            133000,
+            453000,
+            133500,
+            453500
+          ],
+          "wegvakken": [
+            {
+              "id": 10828,
+              "naam": "C.H. Letschertweg"
+            }
+          ]
+        },
+        {
+          "blok": [
+            -3,
+            0
+          ],
+          "rd_bbox": [
+            132500,
+            453000,
+            133000,
+            453500
+          ],
+          "wegvakken": [
+            {
+              "id": 10828,
+              "naam": "C.H. Letschertweg"
+            }
+          ]
+        },
+        {
+          "blok": [
+            -7,
+            19
+          ],
+          "rd_bbox": [
+            130500,
+            462500,
+            131000,
+            463000
+          ],
+          "wegvakken": [
+            {
+              "id": 15018,
+              "naam": "Diependaalsedijk"
+            }
+          ]
+        },
+        {
+          "blok": [
+            -9,
+            18
+          ],
+          "rd_bbox": [
+            129500,
+            462000,
+            130000,
+            462500
+          ],
+          "wegvakken": [
+            {
+              "id": 9389,
+              "naam": "Zwanenkamp"
+            }
+          ]
+        },
+        {
+          "blok": [
+            10,
+            1
+          ],
+          "rd_bbox": [
+            139000,
+            453500,
+            139500,
+            454000
+          ],
+          "wegvakken": [
+            {
+              "id": 8168,
+              "naam": "Rijksweg 27"
+            },
+            {
+              "id": 8171,
+              "naam": "Rijksweg 27"
+            }
+          ]
+        },
+        {
+          "blok": [
+            1,
+            -2
+          ],
+          "rd_bbox": [
+            134500,
+            452000,
+            135000,
+            452500
+          ],
+          "wegvakken": [
+            {
+              "id": 10152,
+              "naam": "Nieuwegein 16"
+            },
+            {
+              "id": 10153,
+              "naam": "Nieuwegein 16"
+            }
+          ]
+        },
+        {
+          "blok": [
+            1,
+            15
+          ],
+          "rd_bbox": [
+            134500,
+            460500,
+            135000,
+            461000
+          ],
+          "wegvakken": [
+            {
+              "id": 13022,
+              "naam": "Zuilense Ring"
+            },
+            {
+              "id": 13023,
+              "naam": "Zuilense Ring"
+            }
+          ]
+        },
+        {
+          "blok": [
+            2,
+            -3
+          ],
+          "rd_bbox": [
+            135000,
+            451500,
+            135500,
+            452000
+          ],
+          "wegvakken": [
+            {
+              "id": 10178,
+              "naam": "Gelderlantlaan"
+            }
+          ]
+        },
+        {
+          "blok": [
+            6,
+            12
+          ],
+          "rd_bbox": [
+            137000,
+            459000,
+            137500,
+            459500
+          ],
+          "wegvakken": [
+            {
+              "id": 4669,
+              "naam": "Albert Schweitzerdreef"
+            },
+            {
+              "id": 4670,
+              "naam": "Albert Schweitzerdreef"
+            },
+            {
+              "id": 4672,
+              "naam": "Albert Schweitzerdreef"
+            },
+            {
+              "id": 4730,
+              "naam": "Pahud de Mortangesdreef"
+            },
+            {
+              "id": 7102,
+              "naam": "Gageldijk"
+            }
+          ]
+        },
+        {
+          "blok": [
+            8,
+            -3
+          ],
+          "rd_bbox": [
+            138000,
+            451500,
+            138500,
+            452000
+          ],
+          "wegvakken": [
+            {
+              "id": 1989,
+              "naam": "Knooppunt Lunetten"
+            }
+          ]
+        }
+      ]
+    },
+    "amsterdam": {
+      "nulpunt": [
+        121500,
+        487000
+      ],
+      "gridlokalehoek": [
+        -2500,
+        -2500
+      ],
+      "blokken": [
+        {
+          "blok": [
+            15,
+            -14
+          ],
+          "rd_bbox": [
+            126500,
+            477500,
+            127000,
+            478000
+          ],
+          "wegvakken": [
+            {
+              "id": 22404,
+              "naam": "Sleewijkstraat"
+            }
+          ]
+        }
+      ]
+    }
+  }
+}
