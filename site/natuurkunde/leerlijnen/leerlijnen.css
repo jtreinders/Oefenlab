@@ -1,0 +1,34 @@
+/* Leerlijnen: opmaak van de lijst met stappen. Volgt de tussenpagina's (bronnen/tussenpaginas/bouw.py). */
+.wrap{max-width:900px;margin:0 auto;padding:20px 16px 48px}
+h1,h2{font-family:Kalam,var(--ol-font);line-height:1.2}
+h1{margin:0;font-size:1.9rem}
+h2{margin:0;font-size:1.35rem}
+.inleiding{margin:6px 0 16px;color:var(--ol-soft)}
+#nivkeuze .ol-label{margin:0 0 6px}
+.legenda{margin:14px 0;max-width:68ch;font-size:.95rem}
+.kies{list-style:none;margin:0;padding:0;display:flex;flex-wrap:wrap;gap:8px}
+.kies a{display:inline-flex;align-items:center;flex-wrap:wrap;gap:0 6px;min-height:44px;padding:6px 14px;border:1px solid var(--ol-line);border-radius:999px;background:var(--ol-surface);color:var(--ol-ink);font-weight:700;text-decoration:none}
+.kies a:hover{border-color:var(--vak);text-decoration:underline}
+.kies span{font-weight:400;color:var(--ol-soft)}
+.lijn{margin-top:28px;scroll-margin-top:12px}
+.lijn:focus{outline:none}
+.wat{margin:4px 0 12px;max-width:68ch;color:var(--ol-soft)}
+.stappen{list-style:none;margin:0 0 12px;padding:0;counter-reset:stap;display:flex;flex-direction:column;gap:10px}
+.stap{counter-increment:stap;display:grid;grid-template-columns:auto 1fr auto;gap:4px 14px;align-items:center;background:var(--ol-surface);border:1px solid var(--ol-line);border-left:5px solid var(--vak);border-radius:10px;padding:12px 14px}
+.stap::before{content:counter(stap);display:grid;place-items:center;width:34px;height:34px;border-radius:50%;background:var(--vak-soft);color:var(--ol-ink);font-weight:700}
+.stap.klaar{border-left-color:var(--ol-good)}
+.stap.klaar::before{content:"✓";background:var(--ol-good-bg);color:var(--ol-good)}
+.stapin{min-width:0;overflow-wrap:anywhere}
+.stapin a{display:inline-block;padding:4px 0;color:var(--ol-ink);font-weight:700;font-size:1.08rem}
+.stapin p{margin:0;font-size:.95rem;line-height:1.4;color:var(--ol-soft)}
+.stapin .labels{display:flex;flex-wrap:wrap;gap:6px;margin-top:8px}
+.label{padding:2px 10px;border-radius:999px;background:var(--vak-soft);color:var(--ol-ink);font-size:.88rem;font-weight:700}
+.label.maak{background:var(--ol-hint-bg);color:var(--ol-hint)}
+.label.extra{background:var(--ol-surface);box-shadow:inset 0 0 0 1px var(--ol-veldrand)}
+.opslag{margin:28px 0 12px;color:var(--ol-soft);font-size:.95rem}
+.docent{max-width:68ch}
+.docent summary{min-height:44px;padding:10px 0;font-weight:700;cursor:pointer}
+@media (max-width:560px){
+  .stap{grid-template-columns:auto 1fr;align-items:start}
+  .stap .ol-check{grid-column:2}
+}

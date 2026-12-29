@@ -1,0 +1,70 @@
+/* Leerlijnen: niveau kiezen, stappen afvinken en een link delen. De stappen zelf staan in index.html (gebouwd). */
+(function () {
+  const LIJST = [{id: 'basis', naam: 'basis'}, {id: 'kader', naam: 'kader'}, {id: 'gt', naam: 'gl/tl'}];
+  const TEKST = {C: 'Centraal examen', S: 'Schoolexamen', '-': 'Extra'};
+  const SLEUTEL = 'leerlijnen_natuurkunde';
+  const alle = (s, in_ = document) => [...in_.querySelectorAll(s)];
+  let gedaan = {};
+  try { gedaan = JSON.parse(localStorage.getItem(SLEUTEL)) || {}; } catch (e) { /* geen opslag */ }
+
+  let niv = Niveau.start(LIJST, null);
+  const link = new URLSearchParams(location.search).get('niveau');
+  if (LIJST.some(n => n.id === link)) Niveau.bewaar(LIJST, link);   // een gedeelde link geldt ook voor de labs die je daarna opent
+
+  function toonNiveau() {
+    const i = LIJST.findIndex(n => n.id === niv);
+    alle('#niv button').forEach(b => b.setAttribute('aria-pressed', b.dataset.niv === niv));
+    alle('.stap').forEach(li => {
+      const code = li.dataset.examen[i], label = li.querySelector('.ex');
+      label.textContent = TEKST[code];
+      label.classList.toggle('extra', code === '-');
+    });
+  }
+  function toonStand() {
+    alle('.stap').forEach(li => {
+      const klaar = !!gedaan[li.dataset.lab];
+      li.classList.toggle('klaar', klaar);
+      li.querySelector('input').checked = klaar;
+    });
+    alle('.lijn').forEach(s => {
+      document.querySelector(`[data-tel="${s.id}"]`).textContent = `(${alle('.klaar', s).length} van ${alle('.stap', s).length} gedaan)`;
+    });
+  }
+
+  LIJST.forEach(n => {
+    const b = document.createElement('button');
+    b.type = 'button'; b.textContent = n.naam; b.dataset.niv = n.id;
+    b.addEventListener('click', () => {
+      niv = n.id; Niveau.bewaar(LIJST, niv);
+      const u = new URL(location.href);
+      if (u.searchParams.has('niveau')) { u.searchParams.set('niveau', niv); history.replaceState(history.state, '', u); }
+      toonNiveau();
+    });
+    document.getElementById('niv').append(b);
+  });
+  document.getElementById('nivkeuze').hidden = false;
+
+  alle('.stap').forEach(li => {
+    li.querySelector('.ol-check').hidden = false;
+    li.querySelector('input').addEventListener('change', e => {
+      if (e.target.checked) gedaan[li.dataset.lab] = 1; else delete gedaan[li.dataset.lab];
+      try { localStorage.setItem(SLEUTEL, JSON.stringify(gedaan)); } catch (err) { /* zonder opslag werkt het tot je de pagina sluit */ }
+      toonStand();
+    });
+  });
+
+  alle('.lijn').forEach(s => {
+    const knop = s.querySelector('.deel'), melding = s.querySelector('.melding');
+    knop.hidden = false;
+    knop.setAttribute('aria-describedby', 'kop-' + s.id);
+    knop.addEventListener('click', async () => {
+      const u = new URL(location.href);
+      u.search = '?niveau=' + niv; u.hash = s.id;
+      melding.textContent = '';
+      try { await navigator.clipboard.writeText(u.href); melding.textContent = '✓ Link gekopieerd'; }
+      catch (e) { melding.textContent = 'Kopieer deze link: ' + u.href; melding.style.overflowWrap = 'anywhere'; }
+    });
+  });
+  toonNiveau();
+  toonStand();
+})();
