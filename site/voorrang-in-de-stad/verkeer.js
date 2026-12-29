@@ -19,6 +19,8 @@ const PI = Math.PI, norm = a => { a %= 2 * PI; return a > PI ? a - 2 * PI : a < 
 export function loting(z) { return () => { z |= 0; z = z + 0x6D2B79F5 | 0; let t = Math.imul(z ^ z >>> 15, 1 | z); t = t + Math.imul(t ^ t >>> 7, 61 | t) ^ t; return ((t ^ t >>> 14) >>> 0) / 4294967296; }; }
 
 /* ---------- drukte per soort weg, dag en uur ---------- */
+// Same categories as NDW offline mapping; input is aggregate estimated traffic.
+export function ndwWegklasse(w) { const sn=w.sn||0; if(w.t==='HR'&&sn>=70)return 'snelweg'; if(w.t==='ERF'||w.t==='RB'&&(sn===15||sn===30))return 'wijkweg'; if(['HR','NRB','RB'].includes(w.t)&&sn>=40)return 'hoofdweg'; return null; }
 // Rijkswegen en ringen: getelde werkdaggemiddelden van Rijkswaterstaat (w.q, per rijrichting, in honderden). Andere wegen: schatting naar wegsoort, voertuigen per rijrichting per werkdag.
 const ETMAAL = { HR: [55000, 50000, 11000, 20000, 11000, 7500, 3000, 1000], RB: [9000, 9000, 9000, 9000, 6000, 3500, 350, 120], ERF: [120, 120, 120, 120, 120, 200, 120, 80], NRB: [1200, 1200, 1200, 1200, 1200, 1200, 1200, 1200] };
 // Deel van het etmaal per uur, in procenten. Auto: telling van Rijkswaterstaat (2025). Fiets en lopen: schatting.
@@ -400,11 +402,14 @@ export class Wereld {
     this.v = this.v.filter(v => v.speler || !v.weg && (v.s < v.L.len - 1 && v.wacht < 90 && this.af(v.L.op(v.s)) < 185 * this.wijd())); for (const m of this.p) if (this.af(m) > 125) { m.weg = true; m.z?.wie.splice(m.z.wie.indexOf(m), 1); } this.p = this.p.filter(m => !m.weg); if (this.t > this.volgend) { this.volgend = this.t + .3; for (let i = 0; i < 4; i++) this.vul(); }
   }
   zetDruk(f) { this.druk = { auto: Math.round(11 * f), fiets: Math.round(16 * f), voet: Math.round(26 * (f > 1 ? 1.4 : f)) }; this.kans = f < .7 ? .45 : 1; }
+  // Optional NDW factors affect only newly generated motor traffic. Existing
+  // vehicles, fiets/voet/vaarverkeer and all driving/priority rules remain intact.
+  zetNDW(klassen) { const uit={}; if(!this.n.water&&klassen)for(const k of ['snelweg','hoofdweg','wijkweg'])if([.4,1,1.8].includes(klassen[k]))uit[k]=klassen[k]; const nieuw=Object.keys(uit).length?uit:null; if(JSON.stringify(nieuw)!==JSON.stringify(this.ndwDrukte??null)){this.ndwDrukte=nieuw;this.buurt=null;} }
   // Hoeveel verkeer hoort hier op dit tijdstip? Aantal voertuigen = voertuigen per uur x lengte / snelheid, per weg opgeteld.
-  telBuurt() { const n = this.n, tf = this.tf, wd = this.wijd(), E = n.bij(...this.mid, 165 * wd), ga = [], gf = []; let ta = 0, tb = 0, som = 0, fl = 0, sch = 0; const stuk = new Map();
+  telBuurt() { const n = this.n, tf = this.tf, wd = this.wijd(), E = n.bij(...this.mid, 165 * wd), ga = [], gf = []; let ta = 0, tb = 0, som = 0, somLive = 0, fl = 0, sch = 0; const stuk = new Map();
     for (const e of E) { const w = n.wegen[e], S = tf.school * n.bijSchool(w); sch = Math.max(sch, S); let a = 0, b = 0, L = w.L; if (L > 60) { let s0 = 1e9, s1 = 0; for (let s = 5; s < w.L; s += 15) { const q = n.punt(w, s); if (hyp(q.x - this.mid[0], q.y - this.mid[1]) < 175 * wd) { s0 = Math.min(s0, s); s1 = s; } } L = Math.max(0, s1 - s0); stuk.set(e, [s0, s1]); } if (!L) { ga.push(ta); gf.push(tb); continue; }
-      if (w.au && w.t !== 'NRB') { a = Math.min(1700, n.stroom(w) * tf.auto * (1 + S * 1.2)) * L / 3600 / w.vm * (w.e ? 1 : 2) + (w.f > 5 ? L * .0011 * Math.min(1, tf.auto / .05) : 0); som += a; } if (w.fi) { b = L * (w.t === 'FP' ? 2 : 1) * (1 + S * 3); fl += L; } ga.push(ta += a); gf.push(tb += b); }
-    return { x: this.mid[0], y: this.mid[1], E, stuk, ga, gf, ta, tf: tb, school: sch, auto: Math.max(tf.auto > .02 ? 5 : 1, Math.min(26, som * 1.1)), fiets: Math.min(1.7, tf.fiets * (.35 + .65 * Math.min(1, fl / 1500)) * (1 + sch * .7)) }; }
+      if (w.au && w.t !== 'NRB') { a = Math.min(1700, n.stroom(w) * tf.auto * (1 + S * 1.2)) * L / 3600 / w.vm * (w.e ? 1 : 2) + (w.f > 5 ? L * .0011 * Math.min(1, tf.auto / .05) : 0); som += a; if(this.ndwDrukte&&this.druk.auto>0){const f0=this.druk.auto/11; a *= (this.ndwDrukte[ndwWegklasse(w)] ?? f0)/f0; somLive += a;} } if (w.fi) { b = L * (w.t === 'FP' ? 2 : 1) * (1 + S * 3); fl += L; } ga.push(ta += a); gf.push(tb += b); }
+    return { x: this.mid[0], y: this.mid[1], E, stuk, ga, gf, ta, tf: tb, school: sch, auto: Math.max(tf.auto > .02 ? 5 : 1, Math.min(26, som * 1.1)), fiets: Math.min(1.7, tf.fiets * (.35 + .65 * Math.min(1, fl / 1500)) * (1 + sch * .7)), ...(this.ndwDrukte&&som>0&&this.druk.auto>0?{autoFactor:Math.max(0,Math.min(2,this.druk.auto/11*somLive/som))}:{}) }; }
   // Snelwegen: een deel van de auto's rijdt links van de rechterstrook. Bij te weinig stroken schuiven ze terug als er plek is.
   kiesBaan(v, w) { if (!w.bn || v.S.len > 9 || v.soort === 'fiets') return; const n = Math.max(...w.bn.filter((_, i) => i % 2 === 0)), r = this.R(); v.baan = n > 3 && r < .12 ? 2 : n > 1 && r < .42 ? 1 : 0; }
   stroken(v, dt) { if (!v.baan && !v.bu) return; let k = v.baan || 0; while (v.st.length > 1 && v.st[0][1] < v.s - 30) v.st.shift();
@@ -423,7 +428,7 @@ export class Wereld {
   vul(begin) { if (this.n.water) return this.vulWater(begin); // houdt straten gevuld, op afstand van de speler
     const R = this.R, n = this.n, tf = this.tf, f0 = this.druk.auto / 11, wd = this.wijd(); if (!(this.buurt && hyp(this.buurt.x - this.mid[0], this.buurt.y - this.mid[1]) < 40)) this.buurt = this.telBuurt(); const B = this.buurt, E = B.E; if (!E.length) return;
     const na = this.v.filter(v => v.soort !== 'fiets').length, nf = this.v.length - na, kies = (l, tot) => { let r = R() * tot, a = 0, b = l.length - 1; while (a < b) { const m = a + b >> 1; if (l[m] < r) a = m + 1; else b = m; } return n.wegen[E[a]]; };
-    for (const f of [0, 1]) { if (f ? nf >= this.druk.fiets * B.fiets : na >= B.auto * f0) continue; const w = f ? kies(B.gf, B.tf) : kies(B.ga, B.ta), ri = w.e && !f || R() < .5 ? 0 : 1; let soort = 'fiets';
+    for (const f of [0, 1]) { if (f ? nf >= this.druk.fiets * B.fiets : na >= B.auto * (B.autoFactor ?? f0)) continue; const w = f ? kies(B.gf, B.tf) : kies(B.ga, B.ta), ri = w.e && !f || R() < .5 ? 0 : 1; let soort = 'fiets';
       if (!f) { const r = R(), vr = (w.qv ? w.qv / 100 : w.f < 4 ? .08 : w.f < 6 ? .05 : .015) * tf.vracht, lb = !this.live?.bruikbaar && w.f < 6 && w.f > 2 && w.w > 5.5 ? .045 * tf.bus : 0; soort = r < vr ? (w.f < 6 ? 'truck' : 'bus') : r < vr + lb ? 'lijnbus' : r < vr + lb + .13 ? 'bus' : 'auto'; }
       if (w.t === 'NRB' || w.L - w.stop[0] - w.stop[1] < 16 || !n.mag(w, ri, soort)) continue;
       const vol = w.L - w.stop[0] - w.stop[1], ln = SOORT[soort].len, st = B.stuk.get(w.i), [a0, a1] = st ? (ri ? [w.L - st[1], w.L - st[0]] : st) : [0, vol], d = Math.max(0, Math.min(vol - (ln > 9 ? ln + 8 : 12), a0 + R() * (a1 - a0) - (ln > 9 ? ln : 0))); if (ln > 9 && vol < ln + 10) continue;
