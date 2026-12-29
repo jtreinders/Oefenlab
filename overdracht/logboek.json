@@ -15353,8 +15353,8 @@
     "status": "concept",
     "publicatiebewijs": null,
     "bewijsbestanden": [
-      "site/biologie/cellen/cellen-uitleghulp.js",
-      "site/biologie/zenuwcellen/uitleghulp.js"
+      "biologie/cellen/cellen-uitleghulp.js",
+      "biologie/zenuwcellen/uitleghulp.js"
     ]
   },
   {
