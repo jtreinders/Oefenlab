@@ -16760,5 +16760,25 @@
     "bewijsbestanden": [
       "toetslab/toetslab.html"
     ]
+  },
+  {
+    "id": "verkeersles-tegel",
+    "publicatiedatum": null,
+    "titel": "Nieuw: Verkeersles",
+    "omschrijving": "Oefen voorrang in Groningen, Utrecht of Amsterdam. Je rijdt of vaart zelf, met de fiets, auto of sloep.",
+    "vak": null,
+    "lab": null,
+    "onderdeel": "Verkeersles",
+    "url": "index.html",
+    "type": "nieuw",
+    "prs": [
+      2747
+    ],
+    "status": "concept",
+    "publicatiebewijs": null,
+    "bewijsbestanden": [
+      "index.html",
+      "img/homepage/verkeersles.svg"
+    ]
   }
 ]
