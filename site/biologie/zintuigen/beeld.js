@@ -6,6 +6,7 @@ import { ZINTUIG, prent, VERH } from './processen.js';
 import { zenuw, impuls, spoor, SENS } from '../zenuwstelsel/processen.js';
 import { klem, F, meng, INK, TAU, ovaal, vlak, label, doorzicht, rond, maat } from '../tekenhulp.js';
 import { DWARS } from './dwars.js';
+import { huid, huidzon } from './huid.js';
 Object.assign(PROCES, ZINTUIG, DWARS);
 void spoor; void F; void klem;
 const letter = (g, l, x, y) => { g.bol(x, y, 12, '#fff', g.K.ink, 2); g.tekst(l, x, y + 5, { uitlijn: 'center', grootte: 14 }); };
@@ -48,5 +49,5 @@ function diepte(g, S) {
 }
 /* ---------- blinde vlek zelf vinden ---------- */
 function vlek(g, S) { const K = g.K, a = S.a ?? 260; g.kader(460, 404, () => { g.vak(0, 0, 460, 220, 10, '#fff', K.line, 2); const x = 50; g.lijn([[x - 14, 110], [x + 14, 110]], INK, 5); g.lijn([[x, 96], [x, 124]], INK, 5); g.bol(x + a + 60, 110, 13, '#b3261e', null); ['1. Houd je linkeroog dicht.', '2. Kijk met je rechteroog naar het plusje.', '3. Kom langzaam dichterbij of ga verder weg.', '4. Ergens verdwijnt de rode stip.'].forEach((r, i) => g.tekst(r, 8, 256 + i * 32, { grootte: 16, vet: false })); }); }
-export const SCENES = { bouw, toon, kleur, veld, diepte, vlek, proces: (g, S) => proces(g, { ...S, stap: S.vraag ? 1 : S.stap || 0, mini: S.vraag }) };
+export const SCENES = { huid, huidzon, bouw, toon, kleur, veld, diepte, vlek, proces: (g, S) => proces(g, { ...S, stap: S.vraag ? 1 : S.stap || 0, mini: S.vraag }) };
 void TAU;
