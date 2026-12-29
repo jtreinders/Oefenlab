@@ -22,6 +22,6 @@ export const HULP = {
     meer: '<p>Je kunt nog een stap verder gaan. De steilheid van het (v,t)-diagram geeft het (a,t)-diagram. De oppervlakte onder het (a,t)-diagram is de verandering van de snelheid.</p>' },
   'formules': { snap: `<p>Onthoud alleen de driehoek. De basis is de tijd en de hoogte is de eindsnelheid. De oppervlakte is ½ · basis · hoogte = ½ · t · a·t. Zo kom je zelf op ½·a·t².</p>${beeld('ro-tegels')}`,
     meer: '<p>Rijd je al voordat je versnelt, dan staat de driehoek op een rechthoek. De afstand is dan s = v₀·t + ½·a·t². Rijd je twee keer zo snel en rem je even hard, dan is de remweg vier keer zo lang: de driehoek is twee keer zo hoog én twee keer zo breed.</p>' },
-  'film': { snap: `<p>Leg de stok van 1 meter in gedachten naast de beweging. Hoe vaak past hij erin? Zo reken je pixels om naar meters.</p>${beeld('ro-schaal')}`,
+  'film': { snap: `<p>Leg de stok van 1 meter in gedachten naast de beweging. Hoe vaak past hij erin? Zo reken je pixels om naar meters. Meet je voor de stok 40 pixels, dan stelt een verplaatsing van 60 pixels dus 1,5 meter voor.</p>${beeld('ro-schaal')}`,
     meer: '<p>Staat de stok dichter bij de camera dan de bal, dan lijkt de stok te groot en komt je snelheid te laag uit. Beweegt iets snel, kies dan een camera met meer beeldjes per seconde. In het onderdeel <a href="../videometen/index.html">Videometen</a> meet je in je eigen filmpje.</p>' }
 };
