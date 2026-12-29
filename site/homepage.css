@@ -227,6 +227,7 @@ footer p + p { margin-top: 8px; }
 .niveau-alle { background:#15803d; }
 .niveau-mbo { background:#475569; }
 .niveau-hoger { background:#1f2937; }
+.niveau-volwassen { background:#155e63; }
 .bouw-label { font-weight:700; background:var(--paper); }
 .slot { font-weight:700; background:var(--ink); color:white; }
 .variants { display:flex; flex-wrap:wrap; gap:8px; margin-top:12px; }
