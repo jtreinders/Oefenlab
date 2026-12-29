@@ -94,12 +94,20 @@ export class Net {
   snel(k, i, j) { const A = this.wegen[k.ar[i].e], B = this.wegen[k.ar[j].e]; return A.vm > 12 && B.vm > 12 && (k.ar.length === 2 || k.ar.every(a => this.wegen[a.e].t === 'HR') && k.t !== 'licht'); }
   richting(k, i, j) { const d = this.hoek(k, i, j); return Math.abs(d) < .66 ? 'rechtdoor' : d > 0 ? 'links' : 'rechts'; }
   keuzes(k, i, soort) { if (this.water && k.ar.length === 1) return [0]; /* keren aan het eind */ const u = []; k.ar.forEach((a, j) => { if (j !== i && this.mag(this.wegen[a.e], this.uit(a), soort) && Math.abs(this.hoek(k, i, j)) < (this.water ? 3 : soort==='geledebus'?1.7:2.5) && (soort!=='geledebus'||busHoofdweg(this.wegen[a.e])&&this.busBocht(k,i,j))) u.push(j); }); return u; }
+  // Voorkom dat een lange stijve carrosserie de binnenbocht buiten zijn rijlijn afsnijdt.
+  // Een conservatieve 0,55 m afwijking laat marge binnen een brede hoofdwegstrook.
+  busPast(L,s){const H=busHouding(L.op(s),L.op(s-GELEED.scharnier),L.op(s-GELEED.lengte));
+    if(!Number.isFinite(H.knik)||Math.abs(H.knik)>.94)return false;
+    for(const [lengte,h,teken] of [[GELEED.voor,H.voor,1],[GELEED.achter,H.achter,-1]])for(const f of [.25,.5,.75,1]){
+      const d=lengte*f*teken,q=L.op(s-GELEED.scharnier+d);
+      if(hyp(H.x+Math.cos(h)*d-q.x,H.y+Math.sin(h)*d-q.y)>.55)return false;
+    }return true;}
   // Scharnier past alleen als de werkelijke rijlijn voor de hele combinatie ruim genoeg is.
   // Cache per knoop/arm; gewone auto's en fietsen blijven dezelfde routekeuzes gebruiken.
   busBocht(k,i,j){if(k.ar.length>6)return false;const C=this.busBochten??=new Map(),key=k.id*1024+i*64+j;if(C.has(key))return C.get(key);
     const a=k.ar[i],b=k.ar[j],A=this.lijn(a.e,this.in(a),'geledebus'),B=this.lijn(b.e,this.uit(b),'geledebus'),L=new Lijn();
     L.voeg(A,8);const voor=L.len;L.voeg(this.vb(k,i,j,'geledebus').pts,8);const na=L.len;L.voeg(B,8);
-    let ok=voor>=20&&L.len-na>=20;for(let s=Math.max(GELEED.lengte,voor-3);ok&&s<=Math.min(L.len,na+GELEED.lengte+3);s+=.5){const H=busHouding(L.op(s),L.op(s-GELEED.scharnier),L.op(s-GELEED.lengte));if(!Number.isFinite(H.knik)||Math.abs(H.knik)>.94)ok=false;}
+    let ok=voor>=20&&L.len-na>=20;for(let s=Math.max(GELEED.lengte,voor-3);ok&&s<=Math.min(L.len,na+GELEED.lengte+3);s+=.5){if(!this.busPast(L,s))ok=false;}
     C.set(key,ok);return ok;}
   // Verbinding over het kruispunt van arm i naar arm j.
   vb(k, i, j, soort) {
@@ -428,7 +436,7 @@ export class Wereld {
         const q=n.punt(w,ri?w.L-w.stop[1]-front:w.stop[0]+front),af=this.af(q);if(af<minAf||af>maxAf)continue;
         if(this.v.some(o=>hyp(this.pos(o).x-q.x,this.pos(o).y-q.y)<L+o.S.len+6))continue;
         const v=this.maak('geledebus',w.i,ri,front-L);v.s=L+.5;if(v.L.len<v.s+2||this.v.some(o=>this.botst(v,o)))continue;
-        let ok=true;for(let at=L;at<=v.L.len;at+=.5){const H=busHouding(v.L.op(at),v.L.op(at-GELEED.scharnier),v.L.op(at-L));if(Math.abs(H.knik)>.94){ok=false;break;}}if(!ok)continue;
+        let ok=true;for(let at=L;at<=v.L.len;at+=.5){if(!n.busPast(v.L,at)){ok=false;break;}}if(!ok)continue;
         this.v.push(v);return true;
       }
     }}return false;
