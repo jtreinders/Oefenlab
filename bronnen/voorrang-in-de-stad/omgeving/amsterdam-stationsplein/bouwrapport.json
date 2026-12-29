@@ -1,0 +1,85 @@
+{
+  "source": "0363100012178503",
+  "archive_sha": "c5b5d4e56e2ffa49a4ffa4fbe894187ad25f59294350904ea304570599ae44a1",
+  "current_sha": "6d40a87193cd2ab0ee1a1c0886d4b017fade3652733a173cbab66327eb5f00f2",
+  "base_sha": "3cf8a4d8f107b2254b8142b091154637645952a9d24b8a973c8461d142e21edc",
+  "candidate_sha": "0d87b318c5a9e8dbce5af6185ccdc343431bf721371fc4d0ad70187b295e4f41",
+  "old_bytes": 3912284,
+  "new_bytes": 3928584,
+  "original_vertex_match": 187,
+  "source_to_game_z_m": -1.2275009613037113,
+  "replaced_members": [
+    [
+      5,
+      7
+    ]
+  ],
+  "before_members": [
+    [
+      4,
+      6,
+      "8a3c8a6d7ddf16555cdb84b1f8f3588f9e984da9e3bbf2ea35d36105665d58ee"
+    ],
+    [
+      4,
+      7,
+      "bd25a61dffb2567f3aaccfa8c1cbb06bc2f82545cf14a52184b74589c1356f0b"
+    ],
+    [
+      5,
+      6,
+      "42220d9228e0e7225e27df7035bbe2234e6f1a3c6ec40b7f0c99e41ae8df0d55"
+    ],
+    [
+      5,
+      7,
+      "02b9af4969b85a5b525f9bc7d4f1febc7ac6e766b3d982b40a5971e8a95a3594"
+    ]
+  ],
+  "after_members": [
+    [
+      4,
+      6,
+      "8a3c8a6d7ddf16555cdb84b1f8f3588f9e984da9e3bbf2ea35d36105665d58ee"
+    ],
+    [
+      4,
+      7,
+      "bd25a61dffb2567f3aaccfa8c1cbb06bc2f82545cf14a52184b74589c1356f0b"
+    ],
+    [
+      5,
+      6,
+      "42220d9228e0e7225e27df7035bbe2234e6f1a3c6ec40b7f0c99e41ae8df0d55"
+    ],
+    [
+      5,
+      7,
+      "292afd3edf34c3677497f7cebe7d23694ba65a5279679aacbd497fa8085a6ac2"
+    ]
+  ],
+  "untouched_old_payload_and_texture": true,
+  "field_changes": {
+    "gevel": {
+      "untouched_triangles": 259,
+      "removed": 62,
+      "added": 82
+    },
+    "muur": {
+      "untouched_triangles": 268,
+      "removed": 141,
+      "added": 1110
+    },
+    "dak": {
+      "untouched_triangles": 275,
+      "removed": 126,
+      "added": 185
+    }
+  },
+  "source_counts": {
+    "RoofSurface": 185,
+    "OuterCeilingSurface": 324,
+    "WallSurface": 868
+  },
+  "quantized_degenerate_dropped": 1
+}
