@@ -8666,6 +8666,26 @@
     "bewijsbestanden": []
   },
   {
+    "id": "nederlands-voorleesgeluid-aangevuld",
+    "titel": "Nederlands: voorleesknop weer bij alle zinnen",
+    "omschrijving": "Bij elf zinnen in vijf spellinglabs ontbrak het geluid, bijvoorbeeld bij Stijlfiguren en Verwijswoorden. Je kunt ze nu weer laten voorlezen.",
+    "bewijsbestanden": [
+      "nederlands/spelling/audio/stijlfiguren.js",
+      "nederlands/spelling/audio/verwijswoorden.js"
+    ],
+    "publicatiedatum": null,
+    "vak": "nederlands",
+    "lab": null,
+    "onderdeel": "Nederlands",
+    "url": "nederlands/spelling/index.html",
+    "type": "verbeterd",
+    "prs": [
+      2802
+    ],
+    "status": "concept",
+    "publicatiebewijs": null
+  },
+  {
     "id": "zetels-verdelen-voorkeursdrempel",
     "publicatiedatum": "2026-12-19",
     "titel": "Wanneer haal je de voorkeursdrempel?",
