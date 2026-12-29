@@ -16780,5 +16780,23 @@
       "index.html",
       "img/homepage/verkeersles.svg"
     ]
+  },
+  {
+    "id": "varen-tegel",
+    "publicatiedatum": null,
+    "titel": "Nieuw: Varen",
+    "omschrijving": "Vaar met een sloep door de stad, leer zelf zeilen en oefen vragen voor het vaarbewijs.",
+    "vak": null,
+    "lab": null,
+    "onderdeel": "Varen",
+    "url": "index.html",
+    "type": "nieuw",
+    "prs": [],
+    "status": "concept",
+    "publicatiebewijs": null,
+    "bewijsbestanden": [
+      "index.html",
+      "img/homepage/varen.svg"
+    ]
   }
 ]
