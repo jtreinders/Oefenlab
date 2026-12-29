@@ -25,9 +25,14 @@ test('slow markers independently announce availability; timeout, absent and inva
   },(s,status,v)=>meld.push([s,status,!!v,Date.now()-begin]),{timeout:100});
   assert.deepEqual(Object.keys(result),['ameland','zuidhorn']);assert.equal(meld.length,7);
   assert.ok(meld.findIndex(([s])=>s==='ameland')<meld.findIndex(([s])=>s==='zuidhorn'));const stat=Object.fromEntries(meld.map(([s,st])=>[s,st]));
-  assert.deepEqual(stat,{ameland:'beschikbaar',lauwersmeer:'gepland',veluwe:'ongeldig',schiermonnikoog:'ongeldig',drachten:'tijdelijk',zuidhorn:'beschikbaar',sneekermeer:'tijdelijk'});
+  assert.deepEqual(stat,{ameland:'beschikbaar',lauwersmeer:'gepland',veluwe:'tijdelijk',schiermonnikoog:'tijdelijk',drachten:'tijdelijk',zuidhorn:'beschikbaar',sneekermeer:'tijdelijk'});
 });
 test('manual retry only missing slugs; old API default return remains compatible',async()=>{
   const requested=[]; const p=await haalPilots(async u=>{requested.push(u); return new Response(JSON.stringify(m),{headers:{'Content-Type':'application/json; charset=utf-8'}});},()=>{}, {slugs:['zuidhorn','not-a-map'],timeout:100});
   assert.deepEqual(requested,['zuidhorn/kaart-manifest.json']);assert.ok(p.zuidhorn);
+});
+
+test('echte JSON met fout schema blijft ongeldig, niet tijdelijk of beschikbaar',async()=>{
+ const status=[];const p=await haalPilots(async ()=>new Response(JSON.stringify({...m,schema:999}),{headers:{'Content-Type':'application/json'}}),(s,st)=>status.push(st),{slugs:['zuidhorn']});
+ assert.deepEqual(p,{});assert.deepEqual(status,['ongeldig']);
 });

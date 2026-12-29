@@ -17478,5 +17478,26 @@
     "bewijsbestanden": [
       "natuurkunde/schakelingenlab/schakelingenlab.html"
     ]
+  },
+  {
+    "id": "verkeersspel-kaartproeven-laden",
+    "titel": "Kaartproeven ook bij trage verbinding",
+    "omschrijving": "Nieuwe kaartgebieden verschijnen zodra hun gegevens binnen zijn. Als de verbinding hapert, kun je het ophalen opnieuw proberen. Een gebied dat nog niet online staat is niet selecteerbaar.",
+    "bewijsbestanden": [
+      "voorrang-in-de-stad/index.html",
+      "voorrang-in-de-stad/app.js",
+      "voorrang-in-de-stad/kaartcatalogus.js"
+    ],
+    "publicatiedatum": null,
+    "vak": null,
+    "lab": null,
+    "onderdeel": "Verkeersles",
+    "url": "voorrang-in-de-stad/index.html",
+    "type": "opgelost",
+    "prs": [
+      2862
+    ],
+    "status": "concept",
+    "publicatiebewijs": null
   }
 ]

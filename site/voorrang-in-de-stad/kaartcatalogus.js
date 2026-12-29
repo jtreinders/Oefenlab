@@ -28,8 +28,8 @@ export async function haalPilots(haal=fetch, meld=()=>{}, opties={}) {
       else if(r.ok) {
         if(/^(?:application\/(?:[\w.+-]*\+)?json)(?:\s*;|\s*$)/i.test(r.headers.get('content-type')||'')) {
           try { waarde=leesMarker(slug,await r.json()); } catch(e) { if(ctrl.signal.aborted) throw e; }
-        }
-        status=waarde?'beschikbaar':'ongeldig';
+          status=waarde?'beschikbaar':'ongeldig';
+        } // HTML/wachtpagina en andere onverwachte inhoud blijven tijdelijk en gesloten.
       }
     } catch { status='tijdelijk'; }
     finally {clearTimeout(t);}
