@@ -290,6 +290,12 @@ class Test(unittest.TestCase):
         finally:
             client.close()
             server.close()
+    def test_zes_kaarten_en_capabilities(self):
+        self.assertEqual(len(k.KAARTEN),6)
+        self.assertEqual(set(k.KAARTEN),set(k.NAMEN))
+        self.assertFalse(self.m["mogelijkheden"]["varen"])
+        self.assertFalse(self.m["mogelijkheden"]["examen"])
+        self.assertTrue(self.m["mogelijkheden"]["fiets"])
     def test_artifact_herkomst(self):
         run=dict(id=14,event="workflow_dispatch",head_branch="main",path=a.WORKFLOW,
                  status="completed",conclusion="success",head_repository={"full_name":a.REPO},

@@ -20,8 +20,13 @@ Er zijn geen extra secrets.
 ## Werkwijze
 
 1. Kies **Kaartgebied bouwen en gecontroleerd publiceren** → **bouwen** op
-   main. Voorlopig zijn alleen onafhankelijke, geteste proefgebieden toegestaan:
-   Zuidhorn (RD 221000, 584000, 3×2 blokken), Drachten (202000, 568500, 2×2).
+   main. Voorlopig zijn alleen zes onafhankelijke, structureel geteste land-proefgebieden toegestaan:
+   Zuidhorn (RD 221000, 584000, 3×2 blokken), Drachten (202000, 568500, 2×2),
+   Lauwersoog (209500, 601500, 2×2), Terherne (180500, 561000, 2×2),
+   Schiermonnikoog (206000, 610000, 2×2, uitsluitend fiets/fly-over),
+   Otterlo (181000, 456500, 2×2). Voor Lauwersoog moet eerst de
+   corridorcorrectie van de kaartbouwer uit #2764 in main staan.
+   Lauwersmeer/Sneekermeer zijn nadrukkelijk **landverkenning**, geen Varen.
    Elk blok is 500×500 m. De originele builder draait met Python 3.12 en geteste
    versies van de zes benodigde bibliotheken. Downloads zijn klein begrensd
    gehouden; de brongegevens kunnen tussen bouwruns veranderen.
@@ -67,7 +72,7 @@ laten rijden.
 Het manifest bij `<slug>/kaart-manifest.json` is de enige activatiemarker:
 `schema:1`, exacte slug, `status:beschikbaar`, `modus:vrij`,
 `formaat:kaart-v2`, RD-bounds/nulpunt (breed/hoog in blokken), broncommit,
-file sizes/hashes, gecontroleerde aantallen, `pad:releases/<sha>/`. De runtime
+file sizes/hashes, gecontroleerde aantallen, naam en mogelijkheden (varen/examen altijd false, auto bij Schiermonnikoog false), `pad:releases/<sha>/`. De runtime
 negeert onbekende of ongeldige manifesten en schakelt de kaart alleen aan
 als die geldige marker aanwezig is. Manifest wordt als laatste atomair
 vervangen, nadat de nieuwe bestanden via SFTP zijn teruggelezen en via

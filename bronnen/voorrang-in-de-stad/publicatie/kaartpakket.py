@@ -16,7 +16,17 @@ from itertools import pairwise
 
 # Alleen daadwerkelijk door de kaartbouwer geteste proefgebieden. Geen vrije
 # workflow-input voor coördinaten, pad of shellopdrachten.
-KAARTEN = {"zuidhorn": (221000, 584000, 3, 2), "drachten": (202000, 568500, 2, 2)}
+KAARTEN = {
+    "zuidhorn": (221000, 584000, 3, 2),
+    "drachten": (202000, 568500, 2, 2),
+    "lauwersmeer": (209500, 601500, 2, 2),
+    "sneekermeer": (180500, 561000, 2, 2),
+    "schiermonnikoog": (206000, 610000, 2, 2),
+    "veluwe": (181000, 456500, 2, 2),
+}
+NAMEN = {"zuidhorn": "Zuidhorn", "drachten": "Drachten",
+         "lauwersmeer": "Lauwersoog (landverkenning)", "sneekermeer": "Terherne (landverkenning)",
+         "schiermonnikoog": "Schiermonnikoog (fiets)", "veluwe": "Otterlo (Veluwe)"}
 NULPUNT = [233500, 582500]
 BASIS = {"net.bin", "wegdek.bin", "gebouwen.bin"}
 MARKER = "kaart-manifest.json"
@@ -177,7 +187,10 @@ def controleer_geometrie(map_, slug):
 def maak_manifest(map_, slug, broncommit, data):
     eis(COMMIT.fullmatch(broncommit), "Onjuiste broncommit")
     m = dict(schema=1, slug=slug, status="beschikbaar", modus="vrij", formaat="kaart-v2",
-             gebied=gebied(slug), broncommit=broncommit, bestanden=data,
+             gebied=gebied(slug), naam=NAMEN[slug],
+             mogelijkheden=dict(auto=slug!="schiermonnikoog", fiets=True, flyover=True,
+                                varen=False, examen=False),
+             broncommit=broncommit, bestanden=data,
              controle=controleer_geometrie(map_, slug))
     m["pad"] = f"releases/{sha(json_bytes(dict(slug=slug, formaat=m['formaat'], bestanden=data)))}/"
     return m

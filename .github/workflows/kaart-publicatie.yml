@@ -13,7 +13,7 @@ on:
       kaart:
         description: 'Begrensde, geteste proefkaart voor Vrij verkennen'
         type: choice
-        options: [zuidhorn, drachten]
+        options: [zuidhorn, drachten, lauwersmeer, sneekermeer, schiermonnikoog, veluwe]
         default: zuidhorn
       bouwrun:
         description: 'Geslaagde eerdere bouwrun-ID (bij controleren/publiceren)'
