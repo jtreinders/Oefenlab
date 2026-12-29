@@ -5,7 +5,7 @@
 const LAB=['../biologie/zenuwcellen/index.html',"Oefen dit in Zenuwcellen en impulsen"];
 
 TOETSLAB.add({
- id:'zenuwcellen', vak:'biologie', titel:"Zenuwcellen en impulsen", jaren:[4,5,6], niveaus:['havo','vwo'],
+ id:'zenuwcellen', vak:'biologie', titel:"Zenuwcellen en impulsen", jaren:[4,5,6], niveaus:['havo','vwo'], niveauNamen:{havo:'havo'},
  omschrijving:"Typen neuronen, de actiepotentiaal, geleiding met en zonder myeline, de synaps en summatie.",
  leerdoelen:[
   {id:'neuron',t:"Je kunt de bouw en functie van typen neuronen en van een zenuw beschrijven.",lab:LAB},

@@ -5,7 +5,7 @@
 const LAB=['../biologie/zintuigen/index.html',"Oefen dit in Zintuigen"];
 
 TOETSLAB.add({
- id:'zintuigen', vak:'biologie', titel:"Zintuigen", jaren:[4,5,6], niveaus:['havo','vwo'],
+ id:'zintuigen', vak:'biologie', titel:"Zintuigen", jaren:[4,5,6], niveaus:['havo','vwo'], niveauNamen:{havo:'havo'},
  omschrijving:"Prikkel en adaptatie, evenwicht, gehoor, bouw van het oog, staafjes en kegeltjes, en de weg van netvlies naar hersenen.",
  leerdoelen:[
   {id:'prikkel',t:"Je kunt uitleggen hoe een zintuigcel een prikkel omzet in impulsen en wat adaptatie is.",lab:LAB},

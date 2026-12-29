@@ -5,7 +5,7 @@
 const LAB=['../biologie/hormonen/index.html',"Oefen dit in Hormonen en regelkringen"];
 
 TOETSLAB.add({
- id:'hormonen', vak:'biologie', titel:"Hormonen en regelkringen", jaren:[4,5,6], niveaus:['havo','vwo'],
+ id:'hormonen', vak:'biologie', titel:"Hormonen en regelkringen", jaren:[4,5,6], niveaus:['havo','vwo'], niveauNamen:{havo:'havo'},
  omschrijving:"Doelwitcellen, regelkringen, hypothalamus en hypofyse, werking in de cel, glucose en diabetes, calcium, zuurstof en water.",
  leerdoelen:[
   {id:'cyclus',t:"Je kunt de cyclus uitleggen als regelkring met negatieve en positieve terugkoppeling.",lab:LAB},

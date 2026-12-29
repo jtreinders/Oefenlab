@@ -5,7 +5,7 @@
 const LAB=['../biologie/zenuwstelsel/index.html',"Oefen dit in Zenuwstelsel en reflexen"];
 
 TOETSLAB.add({
- id:'zenuwstelsel', vak:'biologie', titel:"Zenuwstelsel en reflexen", jaren:[4,5,6], niveaus:['havo','vwo'],
+ id:'zenuwstelsel', vak:'biologie', titel:"Zenuwstelsel en reflexen", jaren:[4,5,6], niveaus:['havo','vwo'], niveauNamen:{havo:'havo'},
  omschrijving:"Bouw en bescherming, delen van de hersenen, kruisende banen en uitval, reflexen, meten en bijsturen, en het autonome zenuwstelsel.",
  leerdoelen:[
   {id:'bouw',t:"Je kunt de bouw en bescherming van hersenen en ruggenmerg beschrijven.",lab:LAB},
