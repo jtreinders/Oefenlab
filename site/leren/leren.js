@@ -126,7 +126,7 @@
 
   function kiesNiveau() {
     var banken = Object.values(BANKEN);
-    if (!banken.some(function (b) { return (b.niveaus || []).includes('hbo'); })) return;
+    if (!LAB.niveaus && !banken.some(function (b) { return (b.niveaus || []).includes('hbo'); })) return;
     var lijst = [
       {id:'vmbo-bk', naam:'vmbo basis', ook:['vmbo','basis']},
       {id:'vmbo-kgt', naam:'vmbo kader', ook:['kader']},
@@ -138,9 +138,23 @@
     ];
     var sleutel = 'leren-niveau-' + LAB.id, eigen;
     try { eigen = localStorage.getItem(sleutel); } catch (e) {}
-    var niveau = Niveau.start(lijst, eigen);
+    var niveau;
+    if (LAB.niveaus) {
+      // Alleen expliciet aangeboden codes. Geen automatische keuze van een naburig niveau.
+      lijst = lijst.filter(function (n) { return LAB.niveaus.includes(n.id); });
+      var link = new URLSearchParams(location.search).get('niveau');
+      var voorkeur = Niveau.gekozen();
+      var passend = lijst.filter(function (n) { return Niveau.soorten(n).some(function (s) { return voorkeur.includes(s); }); });
+      niveau = eigen;
+      if (voorkeur.length) niveau = passend.length === 1 && voorkeur.length === 1 ? passend[0].id : '';
+      if (link !== null) niveau = link;
+      if (!LAB.niveaus.includes(niveau)) niveau = '';
+    } else {
+      niveau = Niveau.start(lijst, eigen);
+    }
     var label = document.createElement('label'), menu = document.createElement('select');
     label.textContent = 'Niveau ';
+    if (LAB.niveaus && !niveau) menu.add(new Option('Kies je niveau', ''));
     lijst.forEach(function (n) { menu.add(new Option(n.naam, n.id)); });
     menu.value = niveau;
     menu.onchange = function () {
@@ -152,10 +166,18 @@
     };
     label.appendChild(menu);
     $('#z-tabs').before(label);
+    if (LAB.niveaus && !niveau) {
+      $('#z-lead').textContent = LAB.titel;
+      $('#z-studieplanner').hidden = true;
+      $('#p-kies').hidden = false;
+      $('#p-kies').textContent = 'Voor deze leerdoelen zijn er alleen kaarten en vragen voor vmbo basis en vmbo kader. Kies je niveau of ga terug naar het lab.';
+      return '';
+    }
     // Filter vóór het maken van kaarten, oefenreeksen en toetsen.
     banken.forEach(function (b) {
       if (b.vragen) b.vragen = b.vragen.filter(function (q) {
         var codes = q.niv || b.niveaus;
+        if (LAB.niveaus) return b.niveaus.includes(niveau) && codes.includes(niveau);
         return !codes || codes.includes(niveau) ||
           (niveau === 'vmbo-gt' && codes.includes('vmbo-kgt')) ||
           (niveau === 'vmbo-kgt' && codes.includes('vmbo-bk'));
@@ -166,6 +188,7 @@
 
   function start() {
     var niveau = kiesNiveau();
+    if (niveau === '') return;
     if (niveau) {
       SLEUTEL += "_" + niveau;
       STAAT = laad(SLEUTEL, STAAT);
