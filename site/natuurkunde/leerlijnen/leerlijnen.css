@@ -1,8 +1,9 @@
 /* Leerlijnen: opmaak van de lijst met stappen. Volgt de tussenpagina's (bronnen/tussenpaginas/bouw.py). */
 .wrap{max-width:900px;margin:0 auto;padding:20px 16px 48px}
-h1,h2{font-family:Kalam,var(--ol-font);line-height:1.2}
+h1,h2,h3{font-family:Kalam,var(--ol-font);line-height:1.2}
 h1{margin:0;font-size:1.9rem}
-h2{margin:0;font-size:1.35rem}
+h2{margin:20px 0 10px;font-size:1.5rem}
+h3{margin:0;font-size:1.35rem}
 .inleiding{margin:6px 0 16px;color:var(--ol-soft)}
 #nivkeuze .ol-label{margin:0 0 6px}
 .legenda{margin:14px 0;max-width:68ch;font-size:.95rem}

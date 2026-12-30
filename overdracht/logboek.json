@@ -17325,6 +17325,25 @@
     "publicatiebewijs": null
   },
   {
+    "id": "leerlijnen-natuurkunde-havo-vwo",
+    "publicatiedatum": null,
+    "titel": "Leerlijnen natuurkunde voor havo en vwo",
+    "omschrijving": "Kies havo of vwo en zie per onderwerp met welk lab je begint, wat daarna komt en wat bij het examen hoort.",
+    "vak": "natuurkunde",
+    "lab": "natuurkunde/leerlijnen/index.html",
+    "onderdeel": null,
+    "url": "natuurkunde/leerlijnen/index.html",
+    "type": "verbeterd",
+    "prs": [
+      2881
+    ],
+    "status": "concept",
+    "publicatiebewijs": null,
+    "bewijsbestanden": [
+      "natuurkunde/leerlijnen/index.html"
+    ]
+  },
+  {
     "id": "verkeersspel-wandelen-offroad",
     "titel": "Verkeersspel: wandel of verken het terrein",
     "omschrijving": "Loop rond of verken met een fiets, e-bike, fatbike of auto. Je blijft binnen de geladen kaart en betrouwbare modelondergrond; het is vrij verkennen, geen verkeersles of toestemming om ergens te rijden.",

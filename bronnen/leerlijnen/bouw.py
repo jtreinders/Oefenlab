@@ -4,8 +4,9 @@
     python3 bronnen/leerlijnen/bouw.py           # schrijft de pagina
     python3 bronnen/leerlijnen/bouw.py --check   # meldt of de pagina verouderd is (foutcode 1)
 
-lijnen.json: per stap [bestand uit onderdelen.js, examen, zin voor de leerling].
-Examen heeft drie tekens, voor basis, kader en gl/tl: C = centraal examen, S = schoolexamen, - = extra (geen examenstof).
+lijnen.json: per stap [bestand uit onderdelen.js, examen, zin voor de leerling, eventueel een eigen pagina voor dit niveau].
+Examen heeft bij vmbo drie tekens, voor basis, kader en gl/tl, en bij havo en vwo één teken:
+C = centraal examen, S = schoolexamen, K = schoolexamen, keuze van de school, - = extra (geen examenstof).
 Titel en het label "In ontwikkeling" komen uit onderdelen.js.
 """
 import json
@@ -20,8 +21,8 @@ sys.path.insert(0, str(ROOT / 'tools'))
 from over_onderdeel import voeg_toe as over_onderdeel  # noqa: E402
 
 REL = 'natuurkunde/leerlijnen/index.html'
-VMBO = {'vmbo', 'vmbo/havo', 'vmbo/vwo', 'beide'}
-EXAMEN = {'C': 'Centraal examen', 'S': 'Schoolexamen', '-': 'Extra'}
+SOORTEN = {'vmbo': {'vmbo', 'vmbo/havo', 'vmbo/vwo', 'beide'}, 'havo': {'havo', 'vmbo/havo', 'havo/vwo', 'beide'}, 'vwo': {'vwo', 'havo/vwo', 'vmbo/vwo', 'beide'}}
+EXAMEN = {'C': 'Centraal examen', 'S': 'Schoolexamen', 'K': 'Schoolexamen, keuze', '-': 'Extra'}   # ook in leerlijnen.js
 
 
 def catalogus():
@@ -29,21 +30,23 @@ def catalogus():
     return {o['bestand']: o for o in json.loads(subprocess.run(['node', '-e', js], capture_output=True, text=True, check=True).stdout) if o.get('bestand')}
 
 
-def stap(lab, examen, zin, onderdelen):
+def stap(soort, lab, examen, zin, pagina=None, *, onderdelen):
     o = onderdelen.get(lab)
     if not o:
         sys.exit(f'Leerlijnen: {lab} staat niet in site/onderdelen.js')
-    if o.get('schooltype') not in VMBO:
-        sys.exit(f'Leerlijnen: {o["titel"]} heeft geen vmbo-label meer')
-    if len(examen) != 3 or set(examen) - set(EXAMEN):
+    if o.get('schooltype') not in SOORTEN[soort]:
+        sys.exit(f'Leerlijnen: {o["titel"]} heeft geen {soort}-label meer')
+    if len(examen) != (3 if soort == 'vmbo' else 1) or set(examen) - set(EXAMEN):
         sys.exit(f'Leerlijnen: examen van {lab} klopt niet: {examen}')
+    if pagina and not (SITE / pagina).is_file():
+        sys.exit(f'Leerlijnen: {pagina} bestaat niet')
     nieuw = ' <span class="label maak">In ontwikkeling</span>' if o.get('kwaliteitsstatus') == 'ontwikkeling' else ''
     return f'''
       <li class="stap" data-lab="{escape(lab)}" data-examen="{examen}">
         <div class="stapin">
-          <a href="../../{escape(lab)}">{escape(o['titel'])}</a>
+          <a href="../../{escape(pagina or lab)}">{escape(o['titel'])}</a>
           <p>{escape(zin)}</p>
-          <p class="labels"><span class="label ex">{EXAMEN[examen[2]]}</span>{nieuw}</p>
+          <p class="labels"><span class="label ex">{EXAMEN[examen[-1]]}</span>{nieuw}</p>
         </div>
         <label class="ol-check" hidden><input type="checkbox"> Gedaan<span class="ol-sr">: {escape(o['titel'])}</span></label>
       </li>'''
@@ -52,25 +55,35 @@ def stap(lab, examen, zin, onderdelen):
 def pagina():
     onderdelen = catalogus()
     lijnen = json.loads((Path(__file__).parent / 'lijnen.json').read_text(encoding='utf-8'))['natuurkunde']
-    nav = ''.join(f'\n      <li><a href="#{l["id"]}">{escape(l["naam"])} <span data-tel="{l["id"]}">({len(l["stappen"])} labs)</span></a></li>' for l in lijnen)
-    secties = ''.join(f'''
+    groepen = codes = ''
+    for soort, lijst in lijnen.items():
+        nav = ''.join(f'\n        <li><a href="#{l["id"]}">{escape(l["naam"])} <span data-tel="{l["id"]}">({len(l["stappen"])} {"lab" if len(l["stappen"]) == 1 else "labs"})</span></a></li>' for l in lijst)
+        secties = ''.join(f'''
   <section class="lijn" id="{l['id']}" aria-labelledby="kop-{l['id']}" tabindex="-1">
-    <h2 id="kop-{l['id']}">{escape(l['naam'])}</h2>
+    <h3 id="kop-{l['id']}">{escape(l['naam'])}</h3>
     <p class="wat">{escape(l['wat'])}</p>
-    <ol class="stappen">{''.join(stap(*s, onderdelen) for s in l['stappen'])}
+    <ol class="stappen">{''.join(stap(soort, *s, onderdelen=onderdelen) for s in l['stappen'])}
     </ol>
     <div class="ol-row"><button class="ol-btn-ghost deel" type="button" hidden>Kopieer link naar deze leerlijn</button><span class="melding" role="status"></span></div>
-  </section>''' for l in lijnen)
-    codes = ''.join(f'<li>{escape(l["naam"])}: {escape(l["examen"])}</li>' for l in lijnen)
+  </section>''' for l in lijst)
+        groepen += f'''
+  <div class="groep" data-soort="{soort}">
+    <h2>Leerlijnen {soort}</h2>
+    <nav aria-label="Leerlijnen {soort}">
+      <ul class="kies">{nav}
+      </ul>
+    </nav>{secties}
+  </div>'''
+        codes += f'<li>{soort.capitalize()}: ' + '; '.join(f'{escape(l["naam"])} ({escape(l["examen"])})' for l in lijst) + '.</li>'
     html = f'''<!DOCTYPE html>
 <!-- Gebouwd door bronnen/leerlijnen/bouw.py uit lijnen.json en onderdelen.js. Niet met de hand aanpassen. -->
 <html lang="nl">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Leerlijnen natuurkunde vmbo – labs op volgorde | Oefenlab</title>
+<title>Leerlijnen natuurkunde – vmbo, havo en vwo | Oefenlab</title>
 <link rel="canonical" href="https://jtreinders.nl/{REL}">
-<meta name="description" content="Acht leerlijnen voor NaSk 1 op het vmbo. Per onderwerp zie je met welk lab je begint, wat daarna komt en wat bij het examen hoort.">
+<meta name="description" content="Leerlijnen natuurkunde voor vmbo, havo en vwo. Per onderwerp zie je met welk lab je begint, wat daarna komt en wat bij het examen hoort.">
 <link rel="stylesheet" href="../../gedeeld/oefenlab.css">
 <link rel="stylesheet" href="leerlijnen.css">
 <link rel="icon" href="data:,">
@@ -78,25 +91,23 @@ def pagina():
 </head>
 <body data-vak="natuurkunde">
 <main class="wrap">
-  <h1 data-naam="Leerlijnen vmbo">Leerlijnen natuurkunde vmbo</h1>
-  <p class="inleiding">Kies een onderwerp en werk de labs van boven naar beneden af. Je mag ook ergens anders beginnen.</p>
+  <h1 data-naam="Leerlijnen">Leerlijnen natuurkunde</h1>
+  <p class="inleiding">Kies je niveau en een onderwerp. Werk de labs van boven naar beneden af. Je mag ook ergens anders beginnen.</p>
   <div id="nivkeuze" hidden>
     <p class="ol-label" id="nivkop">Wat is jouw niveau?</p>
     <div class="ol-seg" id="niv" role="group" aria-labelledby="nivkop"></div>
   </div>
-  <p class="legenda"><b>Centraal examen</b> en <b>Schoolexamen</b>: dit onderwerp hoort bij dat examen. <b>Extra</b>: dit hoort op jouw niveau niet bij de examenstof. Een lab kan ook meer behandelen dan je voor het examen nodig hebt.</p>
-  <nav aria-label="Leerlijnen">
-    <ul class="kies">{nav}
-    </ul>
-  </nav>{secties}
+  <p class="legenda"><b>Centraal examen</b> en <b>Schoolexamen</b>: dit onderwerp hoort bij dat examen. <b>Schoolexamen, keuze</b>: je school kiest of je dit onderwerp krijgt. <b>Extra</b>: dit hoort op jouw niveau niet bij de examenstof. Een lab kan ook meer behandelen dan je voor het examen nodig hebt.</p>
+{groepen}
   <p class="opslag">Wat je afvinkt, blijft alleen in deze browser staan.</p>
   <details class="docent">
     <summary>Voor de docent</summary>
     <p>De volgorde volgt de voorkennis die de labs zelf noemen. De leerlijnen zijn een advies: alle labs blijven los te openen.</p>
-    <p>De labels volgen de syllabus NaSk 1 vmbo voor het centraal examen van 2027 op Examenblad. Ze gelden voor het onderwerp van het lab, niet voor elke opgave. Wat precies in het schoolexamen komt, staat in het PTA van de school.</p>
+    <p>De labels volgen de syllabi voor het centraal examen van 2027 op Examenblad: NaSk 1 vmbo, natuurkunde havo en natuurkunde vwo. Ze gelden voor het onderwerp van het lab, niet voor elke opgave. Wat precies in het schoolexamen komt, staat in het PTA van de school.</p>
     <ul>{codes}</ul>
     <p>Met <i>Kopieer link naar deze leerlijn</i> deel je één leerlijn. Het gekozen niveau gaat mee in de link.</p>
-    <p>Voor havo en vwo komen er later leerlijnen bij.</p>
+    <p>Bij havo kiest de school twee van deze vier onderdelen: optica (B3), aarde en klimaat (E2), menselijk lichaam (F) en technische automatisering (G2). Bij vwo zijn dat kern- en deeltjesprocessen (E3), relativiteit (F2), biofysica (G1) en geofysica (G2). Voor E2 en F op de havo en G1 en G2 op het vwo is er nog geen leerlijn.</p>
+    <p>Kracht, beweging en energie en Krachten samenstellen hebben voor vwo alleen het niveau vwo 3. Gebruik ze in de bovenbouw als herhaling.</p>
   </details>
 </main>
 <script src="../../gedeeld/niveau.js"></script>

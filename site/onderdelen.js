@@ -2153,10 +2153,10 @@ window.ONDERDELEN = [
   },
   {
     vak: "natuurkunde", onderwerp: "basis",
-    titel: "Leerlijnen vmbo",
-    schooltype: "vmbo", bouw: "bovenbouw",
+    titel: "Leerlijnen",
+    schooltype: "beide", bouw: "bovenbouw",
     soort: "Hulpmiddel", kwaliteitsstatus: "ontwikkeling",
-    tekst: "Zie per onderwerp met welk lab je begint en wat daarna komt. Vink af wat je hebt gedaan.", zoektekst: "Leerlijn, leerroute, volgorde en planning voor NaSk 1 op vmbo basis, kader en gl/tl. Acht onderwerpen, met wat bij het centraal examen en het schoolexamen hoort.",
+    tekst: "Zie per onderwerp met welk lab je begint en wat daarna komt. Vink af wat je hebt gedaan.", zoektekst: "Leerlijn, leerroute, volgorde en planning voor NaSk 1 op vmbo basis, kader en gl/tl en voor natuurkunde op havo en vwo, met wat bij het centraal examen en het schoolexamen hoort.",
     plaatje: "img/leerlijnen.jpg",
     bestand: "natuurkunde/leerlijnen/index.html"
   },

@@ -1,7 +1,7 @@
 /* Leerlijnen: niveau kiezen, stappen afvinken en een link delen. De stappen zelf staan in index.html (gebouwd). */
 (function () {
-  const LIJST = [{id: 'basis', naam: 'basis'}, {id: 'kader', naam: 'kader'}, {id: 'gt', naam: 'gl/tl'}];
-  const TEKST = {C: 'Centraal examen', S: 'Schoolexamen', '-': 'Extra'};
+  const LIJST = [{id: 'basis', naam: 'basis'}, {id: 'kader', naam: 'kader'}, {id: 'gt', naam: 'gl/tl'}, {id: 'havo', naam: 'havo'}, {id: 'vwo', naam: 'vwo'}];
+  const TEKST = {C: 'Centraal examen', S: 'Schoolexamen', K: 'Schoolexamen, keuze', '-': 'Extra'};
   const SLEUTEL = 'leerlijnen_natuurkunde';
   const alle = (s, in_ = document) => [...in_.querySelectorAll(s)];
   let gedaan = {};
@@ -11,11 +11,20 @@
   const link = new URLSearchParams(location.search).get('niveau');
   if (LIJST.some(n => n.id === link)) Niveau.bewaar(LIJST, link);   // een gedeelde link geldt ook voor de labs die je daarna opent
 
+  const groepVan = id => ['havo', 'vwo'].includes(id) ? id : 'vmbo';
+  /* Een link naar een leerlijn van een ander schooltype opent dat schooltype. */
+  const doel = document.getElementById(location.hash.slice(1)), doelgroep = doel?.closest('.groep')?.dataset.soort;
+  if (doelgroep && doelgroep !== groepVan(niv)) {
+    niv = doelgroep === 'vmbo' ? 'basis' : doelgroep;
+    if (doelgroep !== 'vmbo') Niveau.bewaar(LIJST, niv);
+  }
+
   function toonNiveau() {
     const i = LIJST.findIndex(n => n.id === niv);
+    alle('.groep').forEach(g => { g.hidden = g.dataset.soort !== groepVan(niv); });
     alle('#niv button').forEach(b => b.setAttribute('aria-pressed', b.dataset.niv === niv));
     alle('.stap').forEach(li => {
-      const code = li.dataset.examen[i], label = li.querySelector('.ex');
+      const codes = li.dataset.examen, code = codes.length > 1 ? codes[i] || codes[0] : codes, label = li.querySelector('.ex');
       label.textContent = TEKST[code];
       label.classList.toggle('extra', code === '-');
     });
@@ -67,4 +76,5 @@
   });
   toonNiveau();
   toonStand();
+  if (doelgroep) doel.scrollIntoView();
 })();
