@@ -1,8 +1,10 @@
-/* Leerlijnen: niveau kiezen, stappen afvinken en een link delen. De stappen zelf staan in index.html (gebouwd). */
+/* Leerlijnen van alle vakken: niveau kiezen, stappen afvinken en een link delen. De stappen zelf staan in index.html (gebouwd). */
 (function () {
-  const LIJST = [{id: 'basis', naam: 'basis'}, {id: 'kader', naam: 'kader'}, {id: 'gt', naam: 'gl/tl'}, {id: 'havo', naam: 'havo'}, {id: 'vwo', naam: 'vwo'}];
+  const NIVEAUS = [{id: 'basis', naam: 'basis'}, {id: 'kader', naam: 'kader'}, {id: 'gt', naam: 'gl/tl'}, {id: 'havo', naam: 'havo'}, {id: 'vwo', naam: 'vwo'}];
+  const inPagina = document.getElementById('niv').dataset.niveaus.split(' ');
+  const LIJST = NIVEAUS.filter(n => inPagina.includes(n.id));
   const TEKST = {C: 'Centraal examen', S: 'Schoolexamen', K: 'Schoolexamen, keuze', '-': 'Extra'};
-  const SLEUTEL = 'leerlijnen_natuurkunde';
+  const SLEUTEL = 'leerlijnen_' + document.body.dataset.vak;
   const alle = (s, in_ = document) => [...in_.querySelectorAll(s)];
   let gedaan = {};
   try { gedaan = JSON.parse(localStorage.getItem(SLEUTEL)) || {}; } catch (e) { /* geen opslag */ }
@@ -15,7 +17,7 @@
   /* Een link naar een leerlijn van een ander schooltype opent dat schooltype. */
   const doel = document.getElementById(location.hash.slice(1)), doelgroep = doel?.closest('.groep')?.dataset.soort;
   if (doelgroep && doelgroep !== groepVan(niv)) {
-    niv = doelgroep === 'vmbo' ? 'basis' : doelgroep;
+    niv = doelgroep === 'vmbo' ? LIJST[0].id : doelgroep;
     if (doelgroep !== 'vmbo') Niveau.bewaar(LIJST, niv);
   }
 

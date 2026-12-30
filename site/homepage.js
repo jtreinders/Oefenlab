@@ -328,7 +328,7 @@ function mountHome(){
     section.append(info);
    }
    /* Leerlijnen: labs op volgorde per onderwerp (besluit JT 29-12-2026). Alleen als dit vak gekozen is. */
-   const LEERLIJNEN={natuurkunde:["natuurkunde/leerlijnen/index.html","Leerlijnen: labs op volgorde"]};
+   const LEERLIJNEN={natuurkunde:["natuurkunde/leerlijnen/index.html","Leerlijnen: labs op volgorde"],scheikunde:["scheikunde/leerlijnen/index.html","Leerlijnen: labs op volgorde"]};
    if(vak.value===s.id&&LEERLIJNEN[s.id]){
     const lijn=el("a","subject-info-link",LEERLIJNEN[s.id][1]);
     lijn.href=LEERLIJNEN[s.id][0];

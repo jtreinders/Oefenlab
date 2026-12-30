@@ -1,0 +1,921 @@
+<!DOCTYPE html>
+<!-- Gebouwd door bronnen/leerlijnen/bouw.py uit lijnen.json en onderdelen.js. Niet met de hand aanpassen. -->
+<html lang="nl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Leerlijnen scheikunde – vmbo, havo en vwo | Oefenlab</title>
+<link rel="canonical" href="https://jtreinders.nl/scheikunde/leerlijnen/index.html">
+<meta name="description" content="Leerlijnen scheikunde voor vmbo, havo en vwo. Per onderwerp zie je met welk lab je begint, wat daarna komt en wat bij het examen hoort.">
+<link rel="stylesheet" href="../../gedeeld/oefenlab.css">
+<link rel="stylesheet" href="../../natuurkunde/leerlijnen/leerlijnen.css">
+<link rel="icon" href="data:,">
+<script src="../../gedeeld/plek.js" defer></script>
+</head>
+<body data-vak="scheikunde">
+<main class="wrap">
+  <h1 data-naam="Leerlijnen scheikunde">Leerlijnen scheikunde</h1>
+  <p class="inleiding">Kies je niveau en een onderwerp. Werk de labs van boven naar beneden af. Je mag ook ergens anders beginnen.</p>
+  <div id="nivkeuze" hidden>
+    <p class="ol-label" id="nivkop">Wat is jouw niveau?</p>
+    <div class="ol-seg" id="niv" data-niveaus="gt havo vwo" role="group" aria-labelledby="nivkop"></div>
+  </div>
+  <p class="legenda"><b>Centraal examen</b> en <b>Schoolexamen</b>: dit onderwerp hoort bij dat examen. <b>Extra</b>: dit hoort op jouw niveau niet bij de examenstof. <b>Vmbo-niveau</b>: dit lab is voor het vmbo gemaakt. Je frist er de basis mee op. Een lab kan ook meer behandelen dan je voor het examen nodig hebt.</p>
+
+  <div class="groep" data-soort="vmbo">
+    <h2>Leerlijnen vmbo gl/tl</h2>
+    <nav aria-label="Leerlijnen vmbo gl/tl">
+      <ul class="kies">
+        <li><a href="#stoffen">Stoffen en scheiden <span data-tel="stoffen">(2 labs)</span></a></li>
+        <li><a href="#atomen">Atomen, formules en zouten <span data-tel="atomen">(3 labs)</span></a></li>
+        <li><a href="#reacties">Reacties <span data-tel="reacties">(3 labs)</span></a></li>
+        <li><a href="#verbranding">Verbranding en aardolie <span data-tel="verbranding">(3 labs)</span></a></li>
+        <li><a href="#zuren">Water, zuren en basen <span data-tel="zuren">(3 labs)</span></a></li>
+        <li><a href="#rekenen">Rekenen bij scheikunde <span data-tel="rekenen">(3 labs)</span></a></li>
+        <li><a href="#metalen">Metalen <span data-tel="metalen">(1 lab)</span></a></li>
+      </ul>
+    </nav>
+  <section class="lijn" id="stoffen" aria-labelledby="kop-stoffen" tabindex="-1">
+    <h3 id="kop-stoffen">Stoffen en scheiden</h3>
+    <p class="wat">Je herkent stoffen aan hun eigenschappen en haalt mengsels uit elkaar.</p>
+    <ol class="stappen">
+      <li class="stap" data-lab="scheikunde/stoffenlab.html?onderdeel=zm" data-examen="C">
+        <div class="stapin">
+          <a href="../../scheikunde/stoffenlab.html?onderdeel=zm">Stoffen</a>
+          <p>Je herkent een stof aan stofeigenschappen en ziet het verschil tussen een zuivere stof en een mengsel.</p>
+          <p class="labels"><span class="label ex">Centraal examen</span></p>
+        </div>
+        <label class="ol-check" hidden><input type="checkbox"> Gedaan<span class="ol-sr">: Stoffen</span></label>
+      </li>
+      <li class="stap" data-lab="scheikunde/scheidingslab.html" data-examen="C">
+        <div class="stapin">
+          <a href="../../scheikunde/scheidingslab.html">Scheidingsmethoden</a>
+          <p>Je kiest een methode om een mengsel te scheiden, zoals filtreren of destilleren.</p>
+          <p class="labels"><span class="label ex">Centraal examen</span></p>
+        </div>
+        <label class="ol-check" hidden><input type="checkbox"> Gedaan<span class="ol-sr">: Scheidingsmethoden</span></label>
+      </li>
+    </ol>
+    <div class="ol-row"><button class="ol-btn-ghost deel" type="button" hidden>Kopieer link naar deze leerlijn</button><span class="melding" role="status"></span></div>
+  </section>
+  <section class="lijn" id="atomen" aria-labelledby="kop-atomen" tabindex="-1">
+    <h3 id="kop-atomen">Atomen, formules en zouten</h3>
+    <p class="wat">Je begint bij het atoom en eindigt bij het maken van een zout.</p>
+    <ol class="stappen">
+      <li class="stap" data-lab="scheikunde/deeltjeslab.html" data-examen="C">
+        <div class="stapin">
+          <a href="../../scheikunde/deeltjeslab.html">Atomen en ionen</a>
+          <p>Je leert hoe atomen en ionen zijn opgebouwd en leest het periodiek systeem.</p>
+          <p class="labels"><span class="label ex">Centraal examen</span></p>
+        </div>
+        <label class="ol-check" hidden><input type="checkbox"> Gedaan<span class="ol-sr">: Atomen en ionen</span></label>
+      </li>
+      <li class="stap" data-lab="scheikunde/formulelab.html" data-examen="C">
+        <div class="stapin">
+          <a href="../../scheikunde/formulelab.html">Formules en namen</a>
+          <p>Je schrijft formules en namen van moleculaire stoffen en zouten.</p>
+          <p class="labels"><span class="label ex">Centraal examen</span></p>
+        </div>
+        <label class="ol-check" hidden><input type="checkbox"> Gedaan<span class="ol-sr">: Formules en namen</span></label>
+      </li>
+      <li class="stap" data-lab="scheikunde/zouten/" data-examen="C">
+        <div class="stapin">
+          <a href="../../scheikunde/zouten/">Zouten</a>
+          <p>Je voorspelt met de oplosbaarheidstabel of er een neerslag ontstaat.</p>
+          <p class="labels"><span class="label ex">Centraal examen</span></p>
+        </div>
+        <label class="ol-check" hidden><input type="checkbox"> Gedaan<span class="ol-sr">: Zouten</span></label>
+      </li>
+    </ol>
+    <div class="ol-row"><button class="ol-btn-ghost deel" type="button" hidden>Kopieer link naar deze leerlijn</button><span class="melding" role="status"></span></div>
+  </section>
+  <section class="lijn" id="reacties" aria-labelledby="kop-reacties" tabindex="-1">
+    <h3 id="kop-reacties">Reacties</h3>
+    <p class="wat">Je schrijft een reactie op en onderzoekt hoe je hem sneller maakt.</p>
+    <ol class="stappen">
+      <li class="stap" data-lab="scheikunde/reactielab.html" data-examen="C">
+        <div class="stapin">
+          <a href="../../scheikunde/reactielab.html">Reactievergelijkingen</a>
+          <p>Je maakt reactievergelijkingen kloppend.</p>
+          <p class="labels"><span class="label ex">Centraal examen</span></p>
+        </div>
+        <label class="ol-check" hidden><input type="checkbox"> Gedaan<span class="ol-sr">: Reactievergelijkingen</span></label>
+      </li>
+      <li class="stap" data-lab="scheikunde/ontleden/" data-examen="C">
+        <div class="stapin">
+          <a href="../../scheikunde/ontleden/">Ontleden en aantonen</a>
+          <p>Je ontleedt stoffen met warmte, licht of stroom en toont de producten aan.</p>
+          <p class="labels"><span class="label ex">Centraal examen</span></p>
+        </div>
+        <label class="ol-check" hidden><input type="checkbox"> Gedaan<span class="ol-sr">: Ontleden en aantonen</span></label>
+      </li>
+      <li class="stap" data-lab="scheikunde/reactiesnelheid/" data-examen="C">
+        <div class="stapin">
+          <a href="../../scheikunde/reactiesnelheid/">Reactiesnelheid</a>
+          <p>Je onderzoekt wat een reactie sneller of langzamer maakt.</p>
+          <p class="labels"><span class="label ex">Centraal examen</span></p>
+        </div>
+        <label class="ol-check" hidden><input type="checkbox"> Gedaan<span class="ol-sr">: Reactiesnelheid</span></label>
+      </li>
+    </ol>
+    <div class="ol-row"><button class="ol-btn-ghost deel" type="button" hidden>Kopieer link naar deze leerlijn</button><span class="melding" role="status"></span></div>
+  </section>
+  <section class="lijn" id="verbranding" aria-labelledby="kop-verbranding" tabindex="-1">
+    <h3 id="kop-verbranding">Verbranding en aardolie</h3>
+    <p class="wat">Je leert hoe een brand ontstaat, wat je uit aardolie maakt en wat de uitstoot doet.</p>
+    <ol class="stappen">
+      <li class="stap" data-lab="scheikunde/verbranding/" data-examen="C">
+        <div class="stapin">
+          <a href="../../scheikunde/verbranding/">Verbranden en blussen</a>
+          <p>Je leert wat een brand nodig heeft en wat er bij verbranden ontstaat.</p>
+          <p class="labels"><span class="label ex">Centraal examen</span></p>
+        </div>
+        <label class="ol-check" hidden><input type="checkbox"> Gedaan<span class="ol-sr">: Verbranden en blussen</span></label>
+      </li>
+      <li class="stap" data-lab="scheikunde/koolstof/" data-examen="C">
+        <div class="stapin">
+          <a href="../../scheikunde/koolstof/">Aardolie en kunststoffen</a>
+          <p>Je scheidt aardolie, kraakt lange moleculen en maakt kunststoffen.</p>
+          <p class="labels"><span class="label ex">Centraal examen</span></p>
+        </div>
+        <label class="ol-check" hidden><input type="checkbox"> Gedaan<span class="ol-sr">: Aardolie en kunststoffen</span></label>
+      </li>
+      <li class="stap" data-lab="scheikunde/broeikaseffect/" data-examen="C">
+        <div class="stapin">
+          <a href="../../scheikunde/broeikaseffect/">Broeikaseffect</a>
+          <p>Je ziet hoe broeikasgassen warmte vasthouden.</p>
+          <p class="labels"><span class="label ex">Centraal examen</span></p>
+        </div>
+        <label class="ol-check" hidden><input type="checkbox"> Gedaan<span class="ol-sr">: Broeikaseffect</span></label>
+      </li>
+    </ol>
+    <div class="ol-row"><button class="ol-btn-ghost deel" type="button" hidden>Kopieer link naar deze leerlijn</button><span class="melding" role="status"></span></div>
+  </section>
+  <section class="lijn" id="zuren" aria-labelledby="kop-zuren" tabindex="-1">
+    <h3 id="kop-zuren">Water, zuren en basen</h3>
+    <p class="wat">Je begint met water en zeep. Daarna meet je hoe zuur een oplossing is.</p>
+    <ol class="stappen">
+      <li class="stap" data-lab="scheikunde/schoonmaak/" data-examen="C">
+        <div class="stapin">
+          <a href="../../scheikunde/schoonmaak/">Zeep en schoonmaken</a>
+          <p>Je legt uit hoe zeep werkt en wat hard water is.</p>
+          <p class="labels"><span class="label ex">Centraal examen</span></p>
+        </div>
+        <label class="ol-check" hidden><input type="checkbox"> Gedaan<span class="ol-sr">: Zeep en schoonmaken</span></label>
+      </li>
+      <li class="stap" data-lab="scheikunde/zuren-basen/" data-examen="C">
+        <div class="stapin">
+          <a href="../../scheikunde/zuren-basen/">Zuren en basen</a>
+          <p>Je onderzoekt zure en basische oplossingen met indicatoren en de pH.</p>
+          <p class="labels"><span class="label ex">Centraal examen</span></p>
+        </div>
+        <label class="ol-check" hidden><input type="checkbox"> Gedaan<span class="ol-sr">: Zuren en basen</span></label>
+      </li>
+      <li class="stap" data-lab="scheikunde/titreerlab.html" data-examen="C">
+        <div class="stapin">
+          <a href="../../scheikunde/titreerlab.html">Titreren</a>
+          <p>Je voert een titratie uit en berekent het gehalte.</p>
+          <p class="labels"><span class="label ex">Centraal examen</span></p>
+        </div>
+        <label class="ol-check" hidden><input type="checkbox"> Gedaan<span class="ol-sr">: Titreren</span></label>
+      </li>
+    </ol>
+    <div class="ol-row"><button class="ol-btn-ghost deel" type="button" hidden>Kopieer link naar deze leerlijn</button><span class="melding" role="status"></span></div>
+  </section>
+  <section class="lijn" id="rekenen" aria-labelledby="kop-rekenen" tabindex="-1">
+    <h3 id="kop-rekenen">Rekenen bij scheikunde</h3>
+    <p class="wat">Je oefent eerst met eenheden en rekent daarna aan reacties.</p>
+    <ol class="stappen">
+      <li class="stap" data-lab="scheikunde/meetlab.html" data-examen="C">
+        <div class="stapin">
+          <a href="../../scheikunde/meetlab.html">Meten en eenheden</a>
+          <p>Je rekent eenheden om en rondt goed af.</p>
+          <p class="labels"><span class="label ex">Centraal examen</span></p>
+        </div>
+        <label class="ol-check" hidden><input type="checkbox"> Gedaan<span class="ol-sr">: Meten en eenheden</span></label>
+      </li>
+      <li class="stap" data-lab="scheikunde/massalab.html" data-examen="C">
+        <div class="stapin">
+          <a href="../../scheikunde/massalab.html">Massa en massapercentage</a>
+          <p>Je rekent met massapercentage, massaverhouding en overmaat.</p>
+          <p class="labels"><span class="label ex">Centraal examen</span></p>
+        </div>
+        <label class="ol-check" hidden><input type="checkbox"> Gedaan<span class="ol-sr">: Massa en massapercentage</span></label>
+      </li>
+      <li class="stap" data-lab="scheikunde/chemisch-rekenlab/" data-examen="C">
+        <div class="stapin">
+          <a href="../../scheikunde/chemisch-rekenlab/">Chemisch rekenen</a>
+          <p>Je berekent met een verhoudingstabel hoeveel stof je nodig hebt.</p>
+          <p class="labels"><span class="label ex">Centraal examen</span></p>
+        </div>
+        <label class="ol-check" hidden><input type="checkbox"> Gedaan<span class="ol-sr">: Chemisch rekenen</span></label>
+      </li>
+    </ol>
+    <div class="ol-row"><button class="ol-btn-ghost deel" type="button" hidden>Kopieer link naar deze leerlijn</button><span class="melding" role="status"></span></div>
+  </section>
+  <section class="lijn" id="metalen" aria-labelledby="kop-metalen" tabindex="-1">
+    <h3 id="kop-metalen">Metalen</h3>
+    <p class="wat">Je vergelijkt metalen en volgt ijzer van erts tot staal.</p>
+    <ol class="stappen">
+      <li class="stap" data-lab="scheikunde/metalen/" data-examen="S">
+        <div class="stapin">
+          <a href="../../scheikunde/metalen/">Metalen</a>
+          <p>Je leert welke metalen snel roesten en hoe je ze beschermt.</p>
+          <p class="labels"><span class="label ex">Schoolexamen</span></p>
+        </div>
+        <label class="ol-check" hidden><input type="checkbox"> Gedaan<span class="ol-sr">: Metalen</span></label>
+      </li>
+    </ol>
+    <div class="ol-row"><button class="ol-btn-ghost deel" type="button" hidden>Kopieer link naar deze leerlijn</button><span class="melding" role="status"></span></div>
+  </section>
+  </div>
+  <div class="groep" data-soort="havo">
+    <h2>Leerlijnen havo</h2>
+    <nav aria-label="Leerlijnen havo">
+      <ul class="kies">
+        <li><a href="#havo-stoffen">Stoffen en scheiden <span data-tel="havo-stoffen">(2 labs)</span></a></li>
+        <li><a href="#havo-atomen">Atomen, bindingen en zouten <span data-tel="havo-atomen">(5 labs)</span></a></li>
+        <li><a href="#havo-rekenen">Rekenen en analyseren <span data-tel="havo-rekenen">(4 labs)</span></a></li>
+        <li><a href="#havo-reacties">Reacties, energie en evenwicht <span data-tel="havo-reacties">(4 labs)</span></a></li>
+        <li><a href="#havo-zuren">Zuren en basen <span data-tel="havo-zuren">(2 labs)</span></a></li>
+        <li><a href="#havo-redox">Redox en elektrochemie <span data-tel="havo-redox">(3 labs)</span></a></li>
+        <li><a href="#havo-koolstof">Koolstofchemie <span data-tel="havo-koolstof">(2 labs)</span></a></li>
+        <li><a href="#havo-materialen">Polymeren en materialen <span data-tel="havo-materialen">(2 labs)</span></a></li>
+        <li><a href="#havo-leven">Chemie van het leven <span data-tel="havo-leven">(2 labs)</span></a></li>
+        <li><a href="#havo-milieu">Brandstoffen en milieu <span data-tel="havo-milieu">(3 labs)</span></a></li>
+      </ul>
+    </nav>
+  <section class="lijn" id="havo-stoffen" aria-labelledby="kop-havo-stoffen" tabindex="-1">
+    <h3 id="kop-havo-stoffen">Stoffen en scheiden</h3>
+    <p class="wat">Je herkent stoffen en haalt mengsels uit elkaar.</p>
+    <ol class="stappen">
+      <li class="stap" data-lab="scheikunde/stoffenlab.html?onderdeel=zm" data-examen="C">
+        <div class="stapin">
+          <a href="../../scheikunde/stoffenlab.html?onderdeel=zm">Stoffen</a>
+          <p>Je ziet het verschil tussen een zuivere stof en een mengsel.</p>
+          <p class="labels"><span class="label ex">Centraal examen</span></p>
+        </div>
+        <label class="ol-check" hidden><input type="checkbox"> Gedaan<span class="ol-sr">: Stoffen</span></label>
+      </li>
+      <li class="stap" data-lab="scheikunde/scheidingslab.html" data-examen="C">
+        <div class="stapin">
+          <a href="../../scheikunde/scheidingslab.html">Scheidingsmethoden</a>
+          <p>Je kiest een scheidingsmethode en noemt het verschil in stofeigenschap.</p>
+          <p class="labels"><span class="label ex">Centraal examen</span></p>
+        </div>
+        <label class="ol-check" hidden><input type="checkbox"> Gedaan<span class="ol-sr">: Scheidingsmethoden</span></label>
+      </li>
+    </ol>
+    <div class="ol-row"><button class="ol-btn-ghost deel" type="button" hidden>Kopieer link naar deze leerlijn</button><span class="melding" role="status"></span></div>
+  </section>
+  <section class="lijn" id="havo-atomen" aria-labelledby="kop-havo-atomen" tabindex="-1">
+    <h3 id="kop-havo-atomen">Atomen, bindingen en zouten</h3>
+    <p class="wat">Je begint bij het atoom en verklaart daarna eigenschappen met bindingen.</p>
+    <ol class="stappen">
+      <li class="stap" data-lab="scheikunde/deeltjeslab.html" data-examen="C">
+        <div class="stapin">
+          <a href="../../scheikunde/deeltjeslab.html">Atomen en ionen</a>
+          <p>Je leert hoe atomen, isotopen en ionen zijn opgebouwd.</p>
+          <p class="labels"><span class="label ex">Centraal examen</span></p>
+        </div>
+        <label class="ol-check" hidden><input type="checkbox"> Gedaan<span class="ol-sr">: Atomen en ionen</span></label>
+      </li>
+      <li class="stap" data-lab="scheikunde/formulelab.html" data-examen="C">
+        <div class="stapin">
+          <a href="../../scheikunde/formulelab.html">Formules en namen</a>
+          <p>Je schrijft formules en namen van moleculaire stoffen en zouten.</p>
+          <p class="labels"><span class="label ex">Centraal examen</span> <span class="label extra">Vmbo-niveau</span></p>
+        </div>
+        <label class="ol-check" hidden><input type="checkbox"> Gedaan<span class="ol-sr">: Formules en namen</span></label>
+      </li>
+      <li class="stap" data-lab="scheikunde/bindingen/" data-examen="C">
+        <div class="stapin">
+          <a href="../../scheikunde/bindingen/">Bindingen en roosters</a>
+          <p>Je legt uit welke binding verbreekt als een stof smelt of verdampt.</p>
+          <p class="labels"><span class="label ex">Centraal examen</span></p>
+        </div>
+        <label class="ol-check" hidden><input type="checkbox"> Gedaan<span class="ol-sr">: Bindingen en roosters</span></label>
+      </li>
+      <li class="stap" data-lab="scheikunde/zouten/" data-examen="C">
+        <div class="stapin">
+          <a href="../../scheikunde/zouten/">Zouten</a>
+          <p>Je lost zouten op en voorspelt of er een neerslag ontstaat.</p>
+          <p class="labels"><span class="label ex">Centraal examen</span></p>
+        </div>
+        <label class="ol-check" hidden><input type="checkbox"> Gedaan<span class="ol-sr">: Zouten</span></label>
+      </li>
+      <li class="stap" data-lab="scheikunde/periodiek-systeem/index.html" data-examen="-">
+        <div class="stapin">
+          <a href="../../scheikunde/periodiek-systeem/index.html">Periodiek systeem: ontstaan en grenzen</a>
+          <p>Je ziet hoe het periodiek systeem is ontstaan en hoe het verder kan gaan.</p>
+          <p class="labels"><span class="label ex">Extra</span> <span class="label maak">In ontwikkeling</span></p>
+        </div>
+        <label class="ol-check" hidden><input type="checkbox"> Gedaan<span class="ol-sr">: Periodiek systeem: ontstaan en grenzen</span></label>
+      </li>
+    </ol>
+    <div class="ol-row"><button class="ol-btn-ghost deel" type="button" hidden>Kopieer link naar deze leerlijn</button><span class="melding" role="status"></span></div>
+  </section>
+  <section class="lijn" id="havo-rekenen" aria-labelledby="kop-havo-rekenen" tabindex="-1">
+    <h3 id="kop-havo-rekenen">Rekenen en analyseren</h3>
+    <p class="wat">Je leert rekenen met de mol en gebruikt dat in een laboratorium en een fabriek.</p>
+    <ol class="stappen">
+      <li class="stap" data-lab="scheikunde/meetlab.html" data-examen="C">
+        <div class="stapin">
+          <a href="../../scheikunde/meetlab.html">Meten en eenheden</a>
+          <p>Je rekent eenheden om en gebruikt significante cijfers.</p>
+          <p class="labels"><span class="label ex">Centraal examen</span></p>
+        </div>
+        <label class="ol-check" hidden><input type="checkbox"> Gedaan<span class="ol-sr">: Meten en eenheden</span></label>
+      </li>
+      <li class="stap" data-lab="scheikunde/chemisch-rekenlab/" data-examen="C">
+        <div class="stapin">
+          <a href="../../scheikunde/chemisch-rekenlab/">Chemisch rekenen</a>
+          <p>Je rekent met de mol, molverhoudingen en concentratie.</p>
+          <p class="labels"><span class="label ex">Centraal examen</span></p>
+        </div>
+        <label class="ol-check" hidden><input type="checkbox"> Gedaan<span class="ol-sr">: Chemisch rekenen</span></label>
+      </li>
+      <li class="stap" data-lab="scheikunde/analyse/" data-examen="C">
+        <div class="stapin">
+          <a href="../../scheikunde/analyse/">Analysetechnieken</a>
+          <p>Je leest een chromatogram af en gebruikt een ijklijn of titratie.</p>
+          <p class="labels"><span class="label ex">Centraal examen</span></p>
+        </div>
+        <label class="ol-check" hidden><input type="checkbox"> Gedaan<span class="ol-sr">: Analysetechnieken</span></label>
+      </li>
+      <li class="stap" data-lab="scheikunde/industriele-chemie/" data-examen="C">
+        <div class="stapin">
+          <a href="../../scheikunde/industriele-chemie/">Industriële chemie</a>
+          <p>Je leest een blokschema en berekent rendement, atoomeconomie en E-factor.</p>
+          <p class="labels"><span class="label ex">Centraal examen</span></p>
+        </div>
+        <label class="ol-check" hidden><input type="checkbox"> Gedaan<span class="ol-sr">: Industriële chemie</span></label>
+      </li>
+    </ol>
+    <div class="ol-row"><button class="ol-btn-ghost deel" type="button" hidden>Kopieer link naar deze leerlijn</button><span class="melding" role="status"></span></div>
+  </section>
+  <section class="lijn" id="havo-reacties" aria-labelledby="kop-havo-reacties" tabindex="-1">
+    <h3 id="kop-havo-reacties">Reacties, energie en evenwicht</h3>
+    <p class="wat">Je maakt een reactie kloppend en onderzoekt snelheid, energie en evenwicht.</p>
+    <ol class="stappen">
+      <li class="stap" data-lab="scheikunde/reactielab.html" data-examen="C">
+        <div class="stapin">
+          <a href="../../scheikunde/reactielab.html">Reactievergelijkingen</a>
+          <p>Je maakt reactievergelijkingen kloppend.</p>
+          <p class="labels"><span class="label ex">Centraal examen</span> <span class="label extra">Vmbo-niveau</span></p>
+        </div>
+        <label class="ol-check" hidden><input type="checkbox"> Gedaan<span class="ol-sr">: Reactievergelijkingen</span></label>
+      </li>
+      <li class="stap" data-lab="scheikunde/reactiesnelheid/" data-examen="C">
+        <div class="stapin">
+          <a href="../../scheikunde/reactiesnelheid/">Reactiesnelheid</a>
+          <p>Je verklaart de reactiesnelheid met botsende deeltjes.</p>
+          <p class="labels"><span class="label ex">Centraal examen</span></p>
+        </div>
+        <label class="ol-check" hidden><input type="checkbox"> Gedaan<span class="ol-sr">: Reactiesnelheid</span></label>
+      </li>
+      <li class="stap" data-lab="scheikunde/energie/" data-examen="C">
+        <div class="stapin">
+          <a href="../../scheikunde/energie/">Energie bij reacties</a>
+          <p>Je leest een energiediagram en berekent de reactiewarmte.</p>
+          <p class="labels"><span class="label ex">Centraal examen</span></p>
+        </div>
+        <label class="ol-check" hidden><input type="checkbox"> Gedaan<span class="ol-sr">: Energie bij reacties</span></label>
+      </li>
+      <li class="stap" data-lab="scheikunde/evenwicht/" data-examen="S">
+        <div class="stapin">
+          <a href="../../scheikunde/evenwicht/">Chemisch evenwicht</a>
+          <p>Je ziet hoe een evenwicht ontstaat en hoe het verschuift.</p>
+          <p class="labels"><span class="label ex">Schoolexamen</span></p>
+        </div>
+        <label class="ol-check" hidden><input type="checkbox"> Gedaan<span class="ol-sr">: Chemisch evenwicht</span></label>
+      </li>
+    </ol>
+    <div class="ol-row"><button class="ol-btn-ghost deel" type="button" hidden>Kopieer link naar deze leerlijn</button><span class="melding" role="status"></span></div>
+  </section>
+  <section class="lijn" id="havo-zuren" aria-labelledby="kop-havo-zuren" tabindex="-1">
+    <h3 id="kop-havo-zuren">Zuren en basen</h3>
+    <p class="wat">Je volgt H⁺-ionen van een zuur naar een base.</p>
+    <ol class="stappen">
+      <li class="stap" data-lab="scheikunde/zuren-basen/" data-examen="C">
+        <div class="stapin">
+          <a href="../../scheikunde/zuren-basen/">Zuren en basen</a>
+          <p>Je herkent zuren en basen en rekent met de pH.</p>
+          <p class="labels"><span class="label ex">Centraal examen</span></p>
+        </div>
+        <label class="ol-check" hidden><input type="checkbox"> Gedaan<span class="ol-sr">: Zuren en basen</span></label>
+      </li>
+      <li class="stap" data-lab="scheikunde/titreerlab.html" data-examen="C">
+        <div class="stapin">
+          <a href="../../scheikunde/titreerlab.html">Titreren</a>
+          <p>Je voert een titratie uit en leest het verbruik af.</p>
+          <p class="labels"><span class="label ex">Centraal examen</span> <span class="label extra">Vmbo-niveau</span></p>
+        </div>
+        <label class="ol-check" hidden><input type="checkbox"> Gedaan<span class="ol-sr">: Titreren</span></label>
+      </li>
+    </ol>
+    <div class="ol-row"><button class="ol-btn-ghost deel" type="button" hidden>Kopieer link naar deze leerlijn</button><span class="melding" role="status"></span></div>
+  </section>
+  <section class="lijn" id="havo-redox" aria-labelledby="kop-havo-redox" tabindex="-1">
+    <h3 id="kop-havo-redox">Redox en elektrochemie</h3>
+    <p class="wat">Je volgt elektronen, eerst bij roesten en daarna in een batterij.</p>
+    <ol class="stappen">
+      <li class="stap" data-lab="scheikunde/metalen/" data-examen="C">
+        <div class="stapin">
+          <a href="../../scheikunde/metalen/">Metalen</a>
+          <p>Je leert welke metalen edel zijn en hoe je corrosie voorkomt.</p>
+          <p class="labels"><span class="label ex">Centraal examen</span> <span class="label extra">Vmbo-niveau</span></p>
+        </div>
+        <label class="ol-check" hidden><input type="checkbox"> Gedaan<span class="ol-sr">: Metalen</span></label>
+      </li>
+      <li class="stap" data-lab="scheikunde/redox/" data-examen="C">
+        <div class="stapin">
+          <a href="../../scheikunde/redox/">Redoxreacties</a>
+          <p>Je wijst de oxidator en de reductor aan en stelt de reactie op.</p>
+          <p class="labels"><span class="label ex">Centraal examen</span> <span class="label maak">In ontwikkeling</span></p>
+        </div>
+        <label class="ol-check" hidden><input type="checkbox"> Gedaan<span class="ol-sr">: Redoxreacties</span></label>
+      </li>
+      <li class="stap" data-lab="scheikunde/elektrochemielab/" data-examen="C">
+        <div class="stapin">
+          <a href="../../scheikunde/elektrochemielab/">Elektrochemie</a>
+          <p>Je bouwt een elektrochemische cel, een accu en een brandstofcel.</p>
+          <p class="labels"><span class="label ex">Centraal examen</span></p>
+        </div>
+        <label class="ol-check" hidden><input type="checkbox"> Gedaan<span class="ol-sr">: Elektrochemie</span></label>
+      </li>
+    </ol>
+    <div class="ol-row"><button class="ol-btn-ghost deel" type="button" hidden>Kopieer link naar deze leerlijn</button><span class="melding" role="status"></span></div>
+  </section>
+  <section class="lijn" id="havo-koolstof" aria-labelledby="kop-havo-koolstof" tabindex="-1">
+    <h3 id="kop-havo-koolstof">Koolstofchemie</h3>
+    <p class="wat">Je begint met namen en gaat daarna reacties maken.</p>
+    <ol class="stappen">
+      <li class="stap" data-lab="scheikunde/naamgeving/" data-examen="C">
+        <div class="stapin">
+          <a href="../../scheikunde/naamgeving/">Organische naamgeving</a>
+          <p>Je geeft een koolstofverbinding de systematische naam.</p>
+          <p class="labels"><span class="label ex">Centraal examen</span></p>
+        </div>
+        <label class="ol-check" hidden><input type="checkbox"> Gedaan<span class="ol-sr">: Organische naamgeving</span></label>
+      </li>
+      <li class="stap" data-lab="scheikunde/organische-reacties/" data-examen="C">
+        <div class="stapin">
+          <a href="../../scheikunde/organische-reacties/">Organische reacties</a>
+          <p>Je herkent substitutie, additie, condensatie en kraken.</p>
+          <p class="labels"><span class="label ex">Centraal examen</span></p>
+        </div>
+        <label class="ol-check" hidden><input type="checkbox"> Gedaan<span class="ol-sr">: Organische reacties</span></label>
+      </li>
+    </ol>
+    <div class="ol-row"><button class="ol-btn-ghost deel" type="button" hidden>Kopieer link naar deze leerlijn</button><span class="melding" role="status"></span></div>
+  </section>
+  <section class="lijn" id="havo-materialen" aria-labelledby="kop-havo-materialen" tabindex="-1">
+    <h3 id="kop-havo-materialen">Polymeren en materialen</h3>
+    <p class="wat">Je bouwt lange ketens en verklaart eigenschappen van materialen met hun opbouw.</p>
+    <ol class="stappen">
+      <li class="stap" data-lab="scheikunde/polymeren/" data-examen="C">
+        <div class="stapin">
+          <a href="../../scheikunde/polymeren/">Polymeren</a>
+          <p>Je bouwt polymeren door additie en condensatie.</p>
+          <p class="labels"><span class="label ex">Centraal examen</span></p>
+        </div>
+        <label class="ol-check" hidden><input type="checkbox"> Gedaan<span class="ol-sr">: Polymeren</span></label>
+      </li>
+      <li class="stap" data-lab="scheikunde/materialen/" data-examen="C">
+        <div class="stapin">
+          <a href="../../scheikunde/materialen/">Materialen</a>
+          <p>Je verklaart waarom keramiek breekt en metaal buigt.</p>
+          <p class="labels"><span class="label ex">Centraal examen</span></p>
+        </div>
+        <label class="ol-check" hidden><input type="checkbox"> Gedaan<span class="ol-sr">: Materialen</span></label>
+      </li>
+    </ol>
+    <div class="ol-row"><button class="ol-btn-ghost deel" type="button" hidden>Kopieer link naar deze leerlijn</button><span class="melding" role="status"></span></div>
+  </section>
+  <section class="lijn" id="havo-leven" aria-labelledby="kop-havo-leven" tabindex="-1">
+    <h3 id="kop-havo-leven">Chemie van het leven</h3>
+    <p class="wat">Je bekijkt de bouwstenen van levende organismen en hoe enzymen werken.</p>
+    <ol class="stappen">
+      <li class="stap" data-lab="scheikunde/biochemie/" data-examen="C">
+        <div class="stapin">
+          <a href="../../scheikunde/biochemie/">Chemie van het leven</a>
+          <p>Je bouwt vetten, koolhydraten en eiwitten.</p>
+          <p class="labels"><span class="label ex">Centraal examen</span></p>
+        </div>
+        <label class="ol-check" hidden><input type="checkbox"> Gedaan<span class="ol-sr">: Chemie van het leven</span></label>
+      </li>
+      <li class="stap" data-lab="scheikunde/enzymen/" data-examen="C">
+        <div class="stapin">
+          <a href="../../scheikunde/enzymen/">Enzymen</a>
+          <p>Je onderzoekt hoe temperatuur en pH de werking van een enzym veranderen.</p>
+          <p class="labels"><span class="label ex">Centraal examen</span></p>
+        </div>
+        <label class="ol-check" hidden><input type="checkbox"> Gedaan<span class="ol-sr">: Enzymen</span></label>
+      </li>
+    </ol>
+    <div class="ol-row"><button class="ol-btn-ghost deel" type="button" hidden>Kopieer link naar deze leerlijn</button><span class="melding" role="status"></span></div>
+  </section>
+  <section class="lijn" id="havo-milieu" aria-labelledby="kop-havo-milieu" tabindex="-1">
+    <h3 id="kop-havo-milieu">Brandstoffen en milieu</h3>
+    <p class="wat">Je volgt aardolie van raffinaderij tot uitstoot.</p>
+    <ol class="stappen">
+      <li class="stap" data-lab="scheikunde/koolstof/" data-examen="C">
+        <div class="stapin">
+          <a href="../../scheikunde/koolstof/">Aardolie en kunststoffen</a>
+          <p>Je ziet hoe je aardolie scheidt en kraakt.</p>
+          <p class="labels"><span class="label ex">Centraal examen</span> <span class="label extra">Vmbo-niveau</span></p>
+        </div>
+        <label class="ol-check" hidden><input type="checkbox"> Gedaan<span class="ol-sr">: Aardolie en kunststoffen</span></label>
+      </li>
+      <li class="stap" data-lab="scheikunde/verbranding/" data-examen="C">
+        <div class="stapin">
+          <a href="../../scheikunde/verbranding/">Verbranden en blussen</a>
+          <p>Je leert wat er bij volledige en onvolledige verbranding ontstaat.</p>
+          <p class="labels"><span class="label ex">Centraal examen</span> <span class="label extra">Vmbo-niveau</span></p>
+        </div>
+        <label class="ol-check" hidden><input type="checkbox"> Gedaan<span class="ol-sr">: Verbranden en blussen</span></label>
+      </li>
+      <li class="stap" data-lab="scheikunde/broeikaseffect/" data-examen="C">
+        <div class="stapin">
+          <a href="../../scheikunde/broeikaseffect/">Broeikaseffect</a>
+          <p>Je ziet hoe broeikasgassen warmte vasthouden.</p>
+          <p class="labels"><span class="label ex">Centraal examen</span> <span class="label extra">Vmbo-niveau</span></p>
+        </div>
+        <label class="ol-check" hidden><input type="checkbox"> Gedaan<span class="ol-sr">: Broeikaseffect</span></label>
+      </li>
+    </ol>
+    <div class="ol-row"><button class="ol-btn-ghost deel" type="button" hidden>Kopieer link naar deze leerlijn</button><span class="melding" role="status"></span></div>
+  </section>
+  </div>
+  <div class="groep" data-soort="vwo">
+    <h2>Leerlijnen vwo</h2>
+    <nav aria-label="Leerlijnen vwo">
+      <ul class="kies">
+        <li><a href="#vwo-stoffen">Stoffen en scheiden <span data-tel="vwo-stoffen">(2 labs)</span></a></li>
+        <li><a href="#vwo-atomen">Atomen, bindingen en zouten <span data-tel="vwo-atomen">(5 labs)</span></a></li>
+        <li><a href="#vwo-rekenen">Rekenen en analyseren <span data-tel="vwo-rekenen">(4 labs)</span></a></li>
+        <li><a href="#vwo-reacties">Reacties, energie en evenwicht <span data-tel="vwo-reacties">(4 labs)</span></a></li>
+        <li><a href="#vwo-zuren">Zuren en basen <span data-tel="vwo-zuren">(4 labs)</span></a></li>
+        <li><a href="#vwo-redox">Redox en elektrochemie <span data-tel="vwo-redox">(3 labs)</span></a></li>
+        <li><a href="#vwo-koolstof">Koolstofchemie <span data-tel="vwo-koolstof">(3 labs)</span></a></li>
+        <li><a href="#vwo-materialen">Polymeren en materialen <span data-tel="vwo-materialen">(2 labs)</span></a></li>
+        <li><a href="#vwo-leven">Chemie van het leven <span data-tel="vwo-leven">(2 labs)</span></a></li>
+        <li><a href="#vwo-milieu">Brandstoffen en milieu <span data-tel="vwo-milieu">(3 labs)</span></a></li>
+      </ul>
+    </nav>
+  <section class="lijn" id="vwo-stoffen" aria-labelledby="kop-vwo-stoffen" tabindex="-1">
+    <h3 id="kop-vwo-stoffen">Stoffen en scheiden</h3>
+    <p class="wat">Je herkent stoffen en haalt mengsels uit elkaar.</p>
+    <ol class="stappen">
+      <li class="stap" data-lab="scheikunde/stoffenlab.html?onderdeel=zm" data-examen="C">
+        <div class="stapin">
+          <a href="../../scheikunde/stoffenlab.html?onderdeel=zm">Stoffen</a>
+          <p>Je ziet het verschil tussen een zuivere stof en een mengsel.</p>
+          <p class="labels"><span class="label ex">Centraal examen</span></p>
+        </div>
+        <label class="ol-check" hidden><input type="checkbox"> Gedaan<span class="ol-sr">: Stoffen</span></label>
+      </li>
+      <li class="stap" data-lab="scheikunde/scheidingslab.html" data-examen="C">
+        <div class="stapin">
+          <a href="../../scheikunde/scheidingslab.html">Scheidingsmethoden</a>
+          <p>Je kiest een scheidingsmethode en noemt het verschil in stofeigenschap.</p>
+          <p class="labels"><span class="label ex">Centraal examen</span></p>
+        </div>
+        <label class="ol-check" hidden><input type="checkbox"> Gedaan<span class="ol-sr">: Scheidingsmethoden</span></label>
+      </li>
+    </ol>
+    <div class="ol-row"><button class="ol-btn-ghost deel" type="button" hidden>Kopieer link naar deze leerlijn</button><span class="melding" role="status"></span></div>
+  </section>
+  <section class="lijn" id="vwo-atomen" aria-labelledby="kop-vwo-atomen" tabindex="-1">
+    <h3 id="kop-vwo-atomen">Atomen, bindingen en zouten</h3>
+    <p class="wat">Je begint bij het atoom en verklaart daarna eigenschappen met bindingen.</p>
+    <ol class="stappen">
+      <li class="stap" data-lab="scheikunde/deeltjeslab.html" data-examen="C">
+        <div class="stapin">
+          <a href="../../scheikunde/deeltjeslab.html">Atomen en ionen</a>
+          <p>Je leert hoe atomen, isotopen en ionen zijn opgebouwd.</p>
+          <p class="labels"><span class="label ex">Centraal examen</span></p>
+        </div>
+        <label class="ol-check" hidden><input type="checkbox"> Gedaan<span class="ol-sr">: Atomen en ionen</span></label>
+      </li>
+      <li class="stap" data-lab="scheikunde/formulelab.html" data-examen="C">
+        <div class="stapin">
+          <a href="../../scheikunde/formulelab.html">Formules en namen</a>
+          <p>Je schrijft formules en namen van moleculaire stoffen en zouten.</p>
+          <p class="labels"><span class="label ex">Centraal examen</span> <span class="label extra">Vmbo-niveau</span></p>
+        </div>
+        <label class="ol-check" hidden><input type="checkbox"> Gedaan<span class="ol-sr">: Formules en namen</span></label>
+      </li>
+      <li class="stap" data-lab="scheikunde/bindingen/" data-examen="C">
+        <div class="stapin">
+          <a href="../../scheikunde/bindingen/">Bindingen en roosters</a>
+          <p>Je legt uit welke binding verbreekt als een stof smelt of verdampt.</p>
+          <p class="labels"><span class="label ex">Centraal examen</span></p>
+        </div>
+        <label class="ol-check" hidden><input type="checkbox"> Gedaan<span class="ol-sr">: Bindingen en roosters</span></label>
+      </li>
+      <li class="stap" data-lab="scheikunde/zouten/" data-examen="C">
+        <div class="stapin">
+          <a href="../../scheikunde/zouten/">Zouten</a>
+          <p>Je lost zouten op en voorspelt of er een neerslag ontstaat.</p>
+          <p class="labels"><span class="label ex">Centraal examen</span></p>
+        </div>
+        <label class="ol-check" hidden><input type="checkbox"> Gedaan<span class="ol-sr">: Zouten</span></label>
+      </li>
+      <li class="stap" data-lab="scheikunde/periodiek-systeem/index.html" data-examen="-">
+        <div class="stapin">
+          <a href="../../scheikunde/periodiek-systeem/index.html">Periodiek systeem: ontstaan en grenzen</a>
+          <p>Je ziet hoe het periodiek systeem is ontstaan en hoe het verder kan gaan.</p>
+          <p class="labels"><span class="label ex">Extra</span> <span class="label maak">In ontwikkeling</span></p>
+        </div>
+        <label class="ol-check" hidden><input type="checkbox"> Gedaan<span class="ol-sr">: Periodiek systeem: ontstaan en grenzen</span></label>
+      </li>
+    </ol>
+    <div class="ol-row"><button class="ol-btn-ghost deel" type="button" hidden>Kopieer link naar deze leerlijn</button><span class="melding" role="status"></span></div>
+  </section>
+  <section class="lijn" id="vwo-rekenen" aria-labelledby="kop-vwo-rekenen" tabindex="-1">
+    <h3 id="kop-vwo-rekenen">Rekenen en analyseren</h3>
+    <p class="wat">Je leert rekenen met de mol en gebruikt dat in een laboratorium en een fabriek.</p>
+    <ol class="stappen">
+      <li class="stap" data-lab="scheikunde/meetlab.html" data-examen="C">
+        <div class="stapin">
+          <a href="../../scheikunde/meetlab.html">Meten en eenheden</a>
+          <p>Je rekent eenheden om en gebruikt significante cijfers.</p>
+          <p class="labels"><span class="label ex">Centraal examen</span></p>
+        </div>
+        <label class="ol-check" hidden><input type="checkbox"> Gedaan<span class="ol-sr">: Meten en eenheden</span></label>
+      </li>
+      <li class="stap" data-lab="scheikunde/chemisch-rekenlab/" data-examen="C">
+        <div class="stapin">
+          <a href="../../scheikunde/chemisch-rekenlab/">Chemisch rekenen</a>
+          <p>Je rekent met de mol, molverhoudingen en concentratie.</p>
+          <p class="labels"><span class="label ex">Centraal examen</span></p>
+        </div>
+        <label class="ol-check" hidden><input type="checkbox"> Gedaan<span class="ol-sr">: Chemisch rekenen</span></label>
+      </li>
+      <li class="stap" data-lab="scheikunde/analyse/" data-examen="C">
+        <div class="stapin">
+          <a href="../../scheikunde/analyse/">Analysetechnieken</a>
+          <p>Je leest een chromatogram en een massaspectrum en rekent aan een titratie.</p>
+          <p class="labels"><span class="label ex">Centraal examen</span></p>
+        </div>
+        <label class="ol-check" hidden><input type="checkbox"> Gedaan<span class="ol-sr">: Analysetechnieken</span></label>
+      </li>
+      <li class="stap" data-lab="scheikunde/industriele-chemie/" data-examen="C">
+        <div class="stapin">
+          <a href="../../scheikunde/industriele-chemie/">Industriële chemie</a>
+          <p>Je leest een blokschema en berekent rendement, atoomeconomie en E-factor.</p>
+          <p class="labels"><span class="label ex">Centraal examen</span></p>
+        </div>
+        <label class="ol-check" hidden><input type="checkbox"> Gedaan<span class="ol-sr">: Industriële chemie</span></label>
+      </li>
+    </ol>
+    <div class="ol-row"><button class="ol-btn-ghost deel" type="button" hidden>Kopieer link naar deze leerlijn</button><span class="melding" role="status"></span></div>
+  </section>
+  <section class="lijn" id="vwo-reacties" aria-labelledby="kop-vwo-reacties" tabindex="-1">
+    <h3 id="kop-vwo-reacties">Reacties, energie en evenwicht</h3>
+    <p class="wat">Je maakt een reactie kloppend en onderzoekt snelheid, energie en evenwicht.</p>
+    <ol class="stappen">
+      <li class="stap" data-lab="scheikunde/reactielab.html" data-examen="C">
+        <div class="stapin">
+          <a href="../../scheikunde/reactielab.html">Reactievergelijkingen</a>
+          <p>Je maakt reactievergelijkingen kloppend.</p>
+          <p class="labels"><span class="label ex">Centraal examen</span> <span class="label extra">Vmbo-niveau</span></p>
+        </div>
+        <label class="ol-check" hidden><input type="checkbox"> Gedaan<span class="ol-sr">: Reactievergelijkingen</span></label>
+      </li>
+      <li class="stap" data-lab="scheikunde/reactiesnelheid/" data-examen="C">
+        <div class="stapin">
+          <a href="../../scheikunde/reactiesnelheid/">Reactiesnelheid</a>
+          <p>Je verklaart de reactiesnelheid met botsende deeltjes.</p>
+          <p class="labels"><span class="label ex">Centraal examen</span></p>
+        </div>
+        <label class="ol-check" hidden><input type="checkbox"> Gedaan<span class="ol-sr">: Reactiesnelheid</span></label>
+      </li>
+      <li class="stap" data-lab="scheikunde/energie/" data-examen="C">
+        <div class="stapin">
+          <a href="../../scheikunde/energie/">Energie bij reacties</a>
+          <p>Je leest een energiediagram en berekent de reactiewarmte.</p>
+          <p class="labels"><span class="label ex">Centraal examen</span></p>
+        </div>
+        <label class="ol-check" hidden><input type="checkbox"> Gedaan<span class="ol-sr">: Energie bij reacties</span></label>
+      </li>
+      <li class="stap" data-lab="scheikunde/evenwicht/" data-examen="C">
+        <div class="stapin">
+          <a href="../../scheikunde/evenwicht/">Chemisch evenwicht</a>
+          <p>Je rekent met de evenwichtsconstante en verklaart hoe een evenwicht verschuift.</p>
+          <p class="labels"><span class="label ex">Centraal examen</span></p>
+        </div>
+        <label class="ol-check" hidden><input type="checkbox"> Gedaan<span class="ol-sr">: Chemisch evenwicht</span></label>
+      </li>
+    </ol>
+    <div class="ol-row"><button class="ol-btn-ghost deel" type="button" hidden>Kopieer link naar deze leerlijn</button><span class="melding" role="status"></span></div>
+  </section>
+  <section class="lijn" id="vwo-zuren" aria-labelledby="kop-vwo-zuren" tabindex="-1">
+    <h3 id="kop-vwo-zuren">Zuren en basen</h3>
+    <p class="wat">Je volgt H⁺-ionen van een zuur naar een base. Doe eerst het lab Chemisch evenwicht.</p>
+    <ol class="stappen">
+      <li class="stap" data-lab="scheikunde/zuren-basen/" data-examen="C">
+        <div class="stapin">
+          <a href="../../scheikunde/zuren-basen/">Zuren en basen</a>
+          <p>Je herkent zuren en basen en rekent met de pH.</p>
+          <p class="labels"><span class="label ex">Centraal examen</span></p>
+        </div>
+        <label class="ol-check" hidden><input type="checkbox"> Gedaan<span class="ol-sr">: Zuren en basen</span></label>
+      </li>
+      <li class="stap" data-lab="scheikunde/titreerlab.html" data-examen="C">
+        <div class="stapin">
+          <a href="../../scheikunde/titreerlab.html">Titreren</a>
+          <p>Je voert een titratie uit en leest het verbruik af.</p>
+          <p class="labels"><span class="label ex">Centraal examen</span> <span class="label extra">Vmbo-niveau</span></p>
+        </div>
+        <label class="ol-check" hidden><input type="checkbox"> Gedaan<span class="ol-sr">: Titreren</span></label>
+      </li>
+      <li class="stap" data-lab="scheikunde/buffers/" data-examen="C">
+        <div class="stapin">
+          <a href="../../scheikunde/buffers/">Buffers</a>
+          <p>Je legt uit hoe een buffer werkt en berekent de pH.</p>
+          <p class="labels"><span class="label ex">Centraal examen</span></p>
+        </div>
+        <label class="ol-check" hidden><input type="checkbox"> Gedaan<span class="ol-sr">: Buffers</span></label>
+      </li>
+      <li class="stap" data-lab="scheikunde/amfolyten/" data-examen="-">
+        <div class="stapin">
+          <a href="../../scheikunde/amfolyten/">Amfolyten</a>
+          <p>Je onderzoekt een deeltje dat als zuur en als base kan reageren.</p>
+          <p class="labels"><span class="label ex">Extra</span> <span class="label maak">In ontwikkeling</span></p>
+        </div>
+        <label class="ol-check" hidden><input type="checkbox"> Gedaan<span class="ol-sr">: Amfolyten</span></label>
+      </li>
+    </ol>
+    <div class="ol-row"><button class="ol-btn-ghost deel" type="button" hidden>Kopieer link naar deze leerlijn</button><span class="melding" role="status"></span></div>
+  </section>
+  <section class="lijn" id="vwo-redox" aria-labelledby="kop-vwo-redox" tabindex="-1">
+    <h3 id="kop-vwo-redox">Redox en elektrochemie</h3>
+    <p class="wat">Je volgt elektronen, eerst bij roesten en daarna in een batterij.</p>
+    <ol class="stappen">
+      <li class="stap" data-lab="scheikunde/metalen/" data-examen="C">
+        <div class="stapin">
+          <a href="../../scheikunde/metalen/">Metalen</a>
+          <p>Je leert welke metalen edel zijn en hoe je corrosie voorkomt.</p>
+          <p class="labels"><span class="label ex">Centraal examen</span> <span class="label extra">Vmbo-niveau</span></p>
+        </div>
+        <label class="ol-check" hidden><input type="checkbox"> Gedaan<span class="ol-sr">: Metalen</span></label>
+      </li>
+      <li class="stap" data-lab="scheikunde/redox/" data-examen="C">
+        <div class="stapin">
+          <a href="../../scheikunde/redox/">Redoxreacties</a>
+          <p>Je wijst de oxidator en de reductor aan en stelt de reactie op.</p>
+          <p class="labels"><span class="label ex">Centraal examen</span> <span class="label maak">In ontwikkeling</span></p>
+        </div>
+        <label class="ol-check" hidden><input type="checkbox"> Gedaan<span class="ol-sr">: Redoxreacties</span></label>
+      </li>
+      <li class="stap" data-lab="scheikunde/elektrochemielab/" data-examen="C">
+        <div class="stapin">
+          <a href="../../scheikunde/elektrochemielab/">Elektrochemie</a>
+          <p>Je bouwt een elektrochemische cel, een accu en een brandstofcel.</p>
+          <p class="labels"><span class="label ex">Centraal examen</span></p>
+        </div>
+        <label class="ol-check" hidden><input type="checkbox"> Gedaan<span class="ol-sr">: Elektrochemie</span></label>
+      </li>
+    </ol>
+    <div class="ol-row"><button class="ol-btn-ghost deel" type="button" hidden>Kopieer link naar deze leerlijn</button><span class="melding" role="status"></span></div>
+  </section>
+  <section class="lijn" id="vwo-koolstof" aria-labelledby="kop-vwo-koolstof" tabindex="-1">
+    <h3 id="kop-vwo-koolstof">Koolstofchemie</h3>
+    <p class="wat">Je begint met namen en gaat daarna reacties maken.</p>
+    <ol class="stappen">
+      <li class="stap" data-lab="scheikunde/naamgeving/" data-examen="C">
+        <div class="stapin">
+          <a href="../../scheikunde/naamgeving/">Organische naamgeving</a>
+          <p>Je geeft een koolstofverbinding de systematische naam.</p>
+          <p class="labels"><span class="label ex">Centraal examen</span></p>
+        </div>
+        <label class="ol-check" hidden><input type="checkbox"> Gedaan<span class="ol-sr">: Organische naamgeving</span></label>
+      </li>
+      <li class="stap" data-lab="scheikunde/organische-reacties/" data-examen="C">
+        <div class="stapin">
+          <a href="../../scheikunde/organische-reacties/">Organische reacties</a>
+          <p>Je herkent substitutie, additie, eliminatie en condensatie.</p>
+          <p class="labels"><span class="label ex">Centraal examen</span></p>
+        </div>
+        <label class="ol-check" hidden><input type="checkbox"> Gedaan<span class="ol-sr">: Organische reacties</span></label>
+      </li>
+      <li class="stap" data-lab="scheikunde/reactiemechanismen/" data-examen="C">
+        <div class="stapin">
+          <a href="../../scheikunde/reactiemechanismen/">Reactiemechanismen</a>
+          <p>Je volgt met pijlen hoe elektronen bij een reactie verplaatsen.</p>
+          <p class="labels"><span class="label ex">Centraal examen</span></p>
+        </div>
+        <label class="ol-check" hidden><input type="checkbox"> Gedaan<span class="ol-sr">: Reactiemechanismen</span></label>
+      </li>
+    </ol>
+    <div class="ol-row"><button class="ol-btn-ghost deel" type="button" hidden>Kopieer link naar deze leerlijn</button><span class="melding" role="status"></span></div>
+  </section>
+  <section class="lijn" id="vwo-materialen" aria-labelledby="kop-vwo-materialen" tabindex="-1">
+    <h3 id="kop-vwo-materialen">Polymeren en materialen</h3>
+    <p class="wat">Je bouwt lange ketens en verklaart eigenschappen van materialen met hun opbouw.</p>
+    <ol class="stappen">
+      <li class="stap" data-lab="scheikunde/polymeren/" data-examen="C">
+        <div class="stapin">
+          <a href="../../scheikunde/polymeren/">Polymeren</a>
+          <p>Je bouwt polymeren door additie en condensatie.</p>
+          <p class="labels"><span class="label ex">Centraal examen</span></p>
+        </div>
+        <label class="ol-check" hidden><input type="checkbox"> Gedaan<span class="ol-sr">: Polymeren</span></label>
+      </li>
+      <li class="stap" data-lab="scheikunde/materialen/" data-examen="C">
+        <div class="stapin">
+          <a href="../../scheikunde/materialen/">Materialen</a>
+          <p>Je verklaart waarom keramiek breekt en metaal buigt.</p>
+          <p class="labels"><span class="label ex">Centraal examen</span></p>
+        </div>
+        <label class="ol-check" hidden><input type="checkbox"> Gedaan<span class="ol-sr">: Materialen</span></label>
+      </li>
+    </ol>
+    <div class="ol-row"><button class="ol-btn-ghost deel" type="button" hidden>Kopieer link naar deze leerlijn</button><span class="melding" role="status"></span></div>
+  </section>
+  <section class="lijn" id="vwo-leven" aria-labelledby="kop-vwo-leven" tabindex="-1">
+    <h3 id="kop-vwo-leven">Chemie van het leven</h3>
+    <p class="wat">Je bekijkt de bouwstenen van levende organismen en hoe enzymen werken.</p>
+    <ol class="stappen">
+      <li class="stap" data-lab="scheikunde/biochemie/" data-examen="C">
+        <div class="stapin">
+          <a href="../../scheikunde/biochemie/">Chemie van het leven</a>
+          <p>Je bouwt vetten, koolhydraten, eiwitten en DNA.</p>
+          <p class="labels"><span class="label ex">Centraal examen</span></p>
+        </div>
+        <label class="ol-check" hidden><input type="checkbox"> Gedaan<span class="ol-sr">: Chemie van het leven</span></label>
+      </li>
+      <li class="stap" data-lab="scheikunde/enzymen/" data-examen="C">
+        <div class="stapin">
+          <a href="../../scheikunde/enzymen/">Enzymen</a>
+          <p>Je onderzoekt hoe temperatuur en pH de werking van een enzym veranderen.</p>
+          <p class="labels"><span class="label ex">Centraal examen</span></p>
+        </div>
+        <label class="ol-check" hidden><input type="checkbox"> Gedaan<span class="ol-sr">: Enzymen</span></label>
+      </li>
+    </ol>
+    <div class="ol-row"><button class="ol-btn-ghost deel" type="button" hidden>Kopieer link naar deze leerlijn</button><span class="melding" role="status"></span></div>
+  </section>
+  <section class="lijn" id="vwo-milieu" aria-labelledby="kop-vwo-milieu" tabindex="-1">
+    <h3 id="kop-vwo-milieu">Brandstoffen en milieu</h3>
+    <p class="wat">Je volgt aardolie van raffinaderij tot uitstoot.</p>
+    <ol class="stappen">
+      <li class="stap" data-lab="scheikunde/koolstof/" data-examen="-">
+        <div class="stapin">
+          <a href="../../scheikunde/koolstof/">Aardolie en kunststoffen</a>
+          <p>Je ziet hoe je aardolie scheidt en kraakt.</p>
+          <p class="labels"><span class="label ex">Extra</span> <span class="label extra">Vmbo-niveau</span></p>
+        </div>
+        <label class="ol-check" hidden><input type="checkbox"> Gedaan<span class="ol-sr">: Aardolie en kunststoffen</span></label>
+      </li>
+      <li class="stap" data-lab="scheikunde/verbranding/" data-examen="C">
+        <div class="stapin">
+          <a href="../../scheikunde/verbranding/">Verbranden en blussen</a>
+          <p>Je leert wat er bij volledige en onvolledige verbranding ontstaat.</p>
+          <p class="labels"><span class="label ex">Centraal examen</span> <span class="label extra">Vmbo-niveau</span></p>
+        </div>
+        <label class="ol-check" hidden><input type="checkbox"> Gedaan<span class="ol-sr">: Verbranden en blussen</span></label>
+      </li>
+      <li class="stap" data-lab="scheikunde/broeikaseffect/" data-examen="C">
+        <div class="stapin">
+          <a href="../../scheikunde/broeikaseffect/">Broeikaseffect</a>
+          <p>Je ziet hoe broeikasgassen warmte vasthouden.</p>
+          <p class="labels"><span class="label ex">Centraal examen</span> <span class="label extra">Vmbo-niveau</span></p>
+        </div>
+        <label class="ol-check" hidden><input type="checkbox"> Gedaan<span class="ol-sr">: Broeikaseffect</span></label>
+      </li>
+    </ol>
+    <div class="ol-row"><button class="ol-btn-ghost deel" type="button" hidden>Kopieer link naar deze leerlijn</button><span class="melding" role="status"></span></div>
+  </section>
+  </div>
+  <p class="opslag">Wat je afvinkt, blijft alleen in deze browser staan.</p>
+  <details class="docent">
+    <summary>Voor de docent</summary>
+    <p>De volgorde volgt de voorkennis die de labs zelf noemen. De leerlijnen zijn een advies: alle labs blijven los te openen.</p>
+    <p>De labels volgen de syllabi voor het centraal examen van 2027 op Examenblad: NaSk 2 vmbo, scheikunde havo en scheikunde vwo. Ze gelden voor het onderwerp van het lab, niet voor elke opgave. Wat precies in het schoolexamen komt, staat in het PTA van de school.</p>
+    <ul><li>Vmbo gl/tl: Stoffen en scheiden (K10 en V2); Atomen, formules en zouten (K10 en K11); Reacties (K10 en V2); Verbranding en aardolie (K5); Water, zuren en basen (K7 en V2); Rekenen bij scheikunde (K10 en V1); Metalen (K9).</li><li>Havo: Stoffen en scheiden (B2 en D1); Atomen, bindingen en zouten (B1 en B3); Rekenen en analyseren (C2, D1 en F1); Reacties, energie en evenwicht (C1, C3, C6 en C4); Zuren en basen (C1, C2 en D1); Redox en elektrochemie (C1 en F3); Koolstofchemie (B1, C1 en C8); Polymeren en materialen (B4, B5, C8 en E1); Chemie van het leven (G1); Brandstoffen en milieu (F3 en G2).</li><li>Vwo: Stoffen en scheiden (B2 en D1); Atomen, bindingen en zouten (B1 en B3); Rekenen en analyseren (C2, D1, F1 en F2); Reacties, energie en evenwicht (C1, C4, C5 en C6); Zuren en basen (C1, C2 en D1); Redox en elektrochemie (C1 en F3); Koolstofchemie (B1, C1 en D3); Polymeren en materialen (B4 en D3); Chemie van het leven (G1 en E2); Brandstoffen en milieu (F3).</li></ul>
+    <p>Met <i>Kopieer link naar deze leerlijn</i> deel je één leerlijn. Het gekozen niveau gaat mee in de link.</p>
+    <p>NaSk 2 is alleen een examenvak op gl/tl. Daarom staan basis en kader hier niet bij.</p>
+    <p>De onderdelen gebruik van stoffen (K4), werken bij practicum (K6), reinigingsmiddelen en cosmetica (K8) en chemie en industrie (K9) horen alleen bij het schoolexamen. Van die vier heeft alleen metalen (K9) een eigen leerlijn.</p>
+    <p>Labs met het label <b>Vmbo-niveau</b> hebben nog geen niveau voor havo en vwo. Gebruik ze als herhaling. Het examen vraagt vaak meer dan het lab.</p>
+    <p>Chemisch evenwicht hoort bij havo alleen bij het schoolexamen. Buffers en Amfolyten staan daarom alleen bij vwo.</p>
+  </details>
+</main>
+
+<!-- over-dit-onderdeel: gemaakt door tools/over_onderdeel.py -->
+<details class="over-onderdeel" style="max-width:68ch;margin:32px auto 16px;padding:0 16px;font-size:15px;line-height:1.5;color:#4a5568">
+<summary style="cursor:pointer;padding:12px 0">Over dit onderdeel</summary>
+<p>Leerlijn, leerroute, volgorde en planning voor NaSk 2 op vmbo gl/tl en voor scheikunde op havo en vwo, met wat bij het centraal examen en het schoolexamen hoort.</p>
+<p>Scheikunde · Stoffen en mengsels · beide</p>
+<p>Verwante onderdelen:</p>
+<ul><li><a href="../../scheikunde/stoffenlab.html">Stoffen (onderbouw)</a></li><li><a href="../../natuurkunde/dichtheid/index.html">Dichtheid</a></li><li><a href="../../scheikunde/scheidingslab.html">Scheidingsmethoden</a></li><li><a href="../../scheikunde/analyse/index.html">Analysetechnieken</a></li><li><a href="../../scheikunde/materialen/index.html">Materialen</a></li><li><a href="../../scheikunde/deeltjeslab.html">Atomen en ionen</a></li></ul>
+</details>
+<!-- /over-dit-onderdeel -->
+<script src="../../gedeeld/niveau.js"></script>
+<script src="../../natuurkunde/leerlijnen/leerlijnen.js"></script>
+<script src="../../terug.js" defer></script>
+</body>
+</html>

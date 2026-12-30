@@ -708,5 +708,624 @@
     ]
    }
   ]
+ },
+ "scheikunde": {
+  "vmbo": [
+   {
+    "id": "stoffen",
+    "naam": "Stoffen en scheiden",
+    "examen": "K10 en V2",
+    "wat": "Je herkent stoffen aan hun eigenschappen en haalt mengsels uit elkaar.",
+    "stappen": [
+     [
+      "scheikunde/stoffenlab.html?onderdeel=zm",
+      "C",
+      "Je herkent een stof aan stofeigenschappen en ziet het verschil tussen een zuivere stof en een mengsel."
+     ],
+     [
+      "scheikunde/scheidingslab.html",
+      "C",
+      "Je kiest een methode om een mengsel te scheiden, zoals filtreren of destilleren."
+     ]
+    ]
+   },
+   {
+    "id": "atomen",
+    "naam": "Atomen, formules en zouten",
+    "examen": "K10 en K11",
+    "wat": "Je begint bij het atoom en eindigt bij het maken van een zout.",
+    "stappen": [
+     [
+      "scheikunde/deeltjeslab.html",
+      "C",
+      "Je leert hoe atomen en ionen zijn opgebouwd en leest het periodiek systeem."
+     ],
+     [
+      "scheikunde/formulelab.html",
+      "C",
+      "Je schrijft formules en namen van moleculaire stoffen en zouten."
+     ],
+     [
+      "scheikunde/zouten/",
+      "C",
+      "Je voorspelt met de oplosbaarheidstabel of er een neerslag ontstaat."
+     ]
+    ]
+   },
+   {
+    "id": "reacties",
+    "naam": "Reacties",
+    "examen": "K10 en V2",
+    "wat": "Je schrijft een reactie op en onderzoekt hoe je hem sneller maakt.",
+    "stappen": [
+     [
+      "scheikunde/reactielab.html",
+      "C",
+      "Je maakt reactievergelijkingen kloppend."
+     ],
+     [
+      "scheikunde/ontleden/",
+      "C",
+      "Je ontleedt stoffen met warmte, licht of stroom en toont de producten aan."
+     ],
+     [
+      "scheikunde/reactiesnelheid/",
+      "C",
+      "Je onderzoekt wat een reactie sneller of langzamer maakt."
+     ]
+    ]
+   },
+   {
+    "id": "verbranding",
+    "naam": "Verbranding en aardolie",
+    "examen": "K5",
+    "wat": "Je leert hoe een brand ontstaat, wat je uit aardolie maakt en wat de uitstoot doet.",
+    "stappen": [
+     [
+      "scheikunde/verbranding/",
+      "C",
+      "Je leert wat een brand nodig heeft en wat er bij verbranden ontstaat."
+     ],
+     [
+      "scheikunde/koolstof/",
+      "C",
+      "Je scheidt aardolie, kraakt lange moleculen en maakt kunststoffen."
+     ],
+     [
+      "scheikunde/broeikaseffect/",
+      "C",
+      "Je ziet hoe broeikasgassen warmte vasthouden."
+     ]
+    ]
+   },
+   {
+    "id": "zuren",
+    "naam": "Water, zuren en basen",
+    "examen": "K7 en V2",
+    "wat": "Je begint met water en zeep. Daarna meet je hoe zuur een oplossing is.",
+    "stappen": [
+     [
+      "scheikunde/schoonmaak/",
+      "C",
+      "Je legt uit hoe zeep werkt en wat hard water is."
+     ],
+     [
+      "scheikunde/zuren-basen/",
+      "C",
+      "Je onderzoekt zure en basische oplossingen met indicatoren en de pH."
+     ],
+     [
+      "scheikunde/titreerlab.html",
+      "C",
+      "Je voert een titratie uit en berekent het gehalte."
+     ]
+    ]
+   },
+   {
+    "id": "rekenen",
+    "naam": "Rekenen bij scheikunde",
+    "examen": "K10 en V1",
+    "wat": "Je oefent eerst met eenheden en rekent daarna aan reacties.",
+    "stappen": [
+     [
+      "scheikunde/meetlab.html",
+      "C",
+      "Je rekent eenheden om en rondt goed af."
+     ],
+     [
+      "scheikunde/massalab.html",
+      "C",
+      "Je rekent met massapercentage, massaverhouding en overmaat."
+     ],
+     [
+      "scheikunde/chemisch-rekenlab/",
+      "C",
+      "Je berekent met een verhoudingstabel hoeveel stof je nodig hebt."
+     ]
+    ]
+   },
+   {
+    "id": "metalen",
+    "naam": "Metalen",
+    "examen": "K9",
+    "wat": "Je vergelijkt metalen en volgt ijzer van erts tot staal.",
+    "stappen": [
+     [
+      "scheikunde/metalen/",
+      "S",
+      "Je leert welke metalen snel roesten en hoe je ze beschermt."
+     ]
+    ]
+   }
+  ],
+  "havo": [
+   {
+    "id": "havo-stoffen",
+    "naam": "Stoffen en scheiden",
+    "examen": "B2 en D1",
+    "wat": "Je herkent stoffen en haalt mengsels uit elkaar.",
+    "stappen": [
+     [
+      "scheikunde/stoffenlab.html?onderdeel=zm",
+      "C",
+      "Je ziet het verschil tussen een zuivere stof en een mengsel."
+     ],
+     [
+      "scheikunde/scheidingslab.html",
+      "C",
+      "Je kiest een scheidingsmethode en noemt het verschil in stofeigenschap."
+     ]
+    ]
+   },
+   {
+    "id": "havo-atomen",
+    "naam": "Atomen, bindingen en zouten",
+    "examen": "B1 en B3",
+    "wat": "Je begint bij het atoom en verklaart daarna eigenschappen met bindingen.",
+    "stappen": [
+     [
+      "scheikunde/deeltjeslab.html",
+      "C",
+      "Je leert hoe atomen, isotopen en ionen zijn opgebouwd."
+     ],
+     [
+      "scheikunde/formulelab.html",
+      "Cv",
+      "Je schrijft formules en namen van moleculaire stoffen en zouten."
+     ],
+     [
+      "scheikunde/bindingen/",
+      "C",
+      "Je legt uit welke binding verbreekt als een stof smelt of verdampt."
+     ],
+     [
+      "scheikunde/zouten/",
+      "C",
+      "Je lost zouten op en voorspelt of er een neerslag ontstaat."
+     ],
+     [
+      "scheikunde/periodiek-systeem/index.html",
+      "-",
+      "Je ziet hoe het periodiek systeem is ontstaan en hoe het verder kan gaan."
+     ]
+    ]
+   },
+   {
+    "id": "havo-rekenen",
+    "naam": "Rekenen en analyseren",
+    "examen": "C2, D1 en F1",
+    "wat": "Je leert rekenen met de mol en gebruikt dat in een laboratorium en een fabriek.",
+    "stappen": [
+     [
+      "scheikunde/meetlab.html",
+      "C",
+      "Je rekent eenheden om en gebruikt significante cijfers."
+     ],
+     [
+      "scheikunde/chemisch-rekenlab/",
+      "C",
+      "Je rekent met de mol, molverhoudingen en concentratie."
+     ],
+     [
+      "scheikunde/analyse/",
+      "C",
+      "Je leest een chromatogram af en gebruikt een ijklijn of titratie."
+     ],
+     [
+      "scheikunde/industriele-chemie/",
+      "C",
+      "Je leest een blokschema en berekent rendement, atoomeconomie en E-factor."
+     ]
+    ]
+   },
+   {
+    "id": "havo-reacties",
+    "naam": "Reacties, energie en evenwicht",
+    "examen": "C1, C3, C6 en C4",
+    "wat": "Je maakt een reactie kloppend en onderzoekt snelheid, energie en evenwicht.",
+    "stappen": [
+     [
+      "scheikunde/reactielab.html",
+      "Cv",
+      "Je maakt reactievergelijkingen kloppend."
+     ],
+     [
+      "scheikunde/reactiesnelheid/",
+      "C",
+      "Je verklaart de reactiesnelheid met botsende deeltjes."
+     ],
+     [
+      "scheikunde/energie/",
+      "C",
+      "Je leest een energiediagram en berekent de reactiewarmte."
+     ],
+     [
+      "scheikunde/evenwicht/",
+      "S",
+      "Je ziet hoe een evenwicht ontstaat en hoe het verschuift."
+     ]
+    ]
+   },
+   {
+    "id": "havo-zuren",
+    "naam": "Zuren en basen",
+    "examen": "C1, C2 en D1",
+    "wat": "Je volgt H⁺-ionen van een zuur naar een base.",
+    "stappen": [
+     [
+      "scheikunde/zuren-basen/",
+      "C",
+      "Je herkent zuren en basen en rekent met de pH."
+     ],
+     [
+      "scheikunde/titreerlab.html",
+      "Cv",
+      "Je voert een titratie uit en leest het verbruik af."
+     ]
+    ]
+   },
+   {
+    "id": "havo-redox",
+    "naam": "Redox en elektrochemie",
+    "examen": "C1 en F3",
+    "wat": "Je volgt elektronen, eerst bij roesten en daarna in een batterij.",
+    "stappen": [
+     [
+      "scheikunde/metalen/",
+      "Cv",
+      "Je leert welke metalen edel zijn en hoe je corrosie voorkomt."
+     ],
+     [
+      "scheikunde/redox/",
+      "C",
+      "Je wijst de oxidator en de reductor aan en stelt de reactie op."
+     ],
+     [
+      "scheikunde/elektrochemielab/",
+      "C",
+      "Je bouwt een elektrochemische cel, een accu en een brandstofcel."
+     ]
+    ]
+   },
+   {
+    "id": "havo-koolstof",
+    "naam": "Koolstofchemie",
+    "examen": "B1, C1 en C8",
+    "wat": "Je begint met namen en gaat daarna reacties maken.",
+    "stappen": [
+     [
+      "scheikunde/naamgeving/",
+      "C",
+      "Je geeft een koolstofverbinding de systematische naam."
+     ],
+     [
+      "scheikunde/organische-reacties/",
+      "C",
+      "Je herkent substitutie, additie, condensatie en kraken."
+     ]
+    ]
+   },
+   {
+    "id": "havo-materialen",
+    "naam": "Polymeren en materialen",
+    "examen": "B4, B5, C8 en E1",
+    "wat": "Je bouwt lange ketens en verklaart eigenschappen van materialen met hun opbouw.",
+    "stappen": [
+     [
+      "scheikunde/polymeren/",
+      "C",
+      "Je bouwt polymeren door additie en condensatie."
+     ],
+     [
+      "scheikunde/materialen/",
+      "C",
+      "Je verklaart waarom keramiek breekt en metaal buigt."
+     ]
+    ]
+   },
+   {
+    "id": "havo-leven",
+    "naam": "Chemie van het leven",
+    "examen": "G1",
+    "wat": "Je bekijkt de bouwstenen van levende organismen en hoe enzymen werken.",
+    "stappen": [
+     [
+      "scheikunde/biochemie/",
+      "C",
+      "Je bouwt vetten, koolhydraten en eiwitten."
+     ],
+     [
+      "scheikunde/enzymen/",
+      "C",
+      "Je onderzoekt hoe temperatuur en pH de werking van een enzym veranderen."
+     ]
+    ]
+   },
+   {
+    "id": "havo-milieu",
+    "naam": "Brandstoffen en milieu",
+    "examen": "F3 en G2",
+    "wat": "Je volgt aardolie van raffinaderij tot uitstoot.",
+    "stappen": [
+     [
+      "scheikunde/koolstof/",
+      "Cv",
+      "Je ziet hoe je aardolie scheidt en kraakt."
+     ],
+     [
+      "scheikunde/verbranding/",
+      "Cv",
+      "Je leert wat er bij volledige en onvolledige verbranding ontstaat."
+     ],
+     [
+      "scheikunde/broeikaseffect/",
+      "Cv",
+      "Je ziet hoe broeikasgassen warmte vasthouden."
+     ]
+    ]
+   }
+  ],
+  "vwo": [
+   {
+    "id": "vwo-stoffen",
+    "naam": "Stoffen en scheiden",
+    "examen": "B2 en D1",
+    "wat": "Je herkent stoffen en haalt mengsels uit elkaar.",
+    "stappen": [
+     [
+      "scheikunde/stoffenlab.html?onderdeel=zm",
+      "C",
+      "Je ziet het verschil tussen een zuivere stof en een mengsel."
+     ],
+     [
+      "scheikunde/scheidingslab.html",
+      "C",
+      "Je kiest een scheidingsmethode en noemt het verschil in stofeigenschap."
+     ]
+    ]
+   },
+   {
+    "id": "vwo-atomen",
+    "naam": "Atomen, bindingen en zouten",
+    "examen": "B1 en B3",
+    "wat": "Je begint bij het atoom en verklaart daarna eigenschappen met bindingen.",
+    "stappen": [
+     [
+      "scheikunde/deeltjeslab.html",
+      "C",
+      "Je leert hoe atomen, isotopen en ionen zijn opgebouwd."
+     ],
+     [
+      "scheikunde/formulelab.html",
+      "Cv",
+      "Je schrijft formules en namen van moleculaire stoffen en zouten."
+     ],
+     [
+      "scheikunde/bindingen/",
+      "C",
+      "Je legt uit welke binding verbreekt als een stof smelt of verdampt."
+     ],
+     [
+      "scheikunde/zouten/",
+      "C",
+      "Je lost zouten op en voorspelt of er een neerslag ontstaat."
+     ],
+     [
+      "scheikunde/periodiek-systeem/index.html",
+      "-",
+      "Je ziet hoe het periodiek systeem is ontstaan en hoe het verder kan gaan."
+     ]
+    ]
+   },
+   {
+    "id": "vwo-rekenen",
+    "naam": "Rekenen en analyseren",
+    "examen": "C2, D1, F1 en F2",
+    "wat": "Je leert rekenen met de mol en gebruikt dat in een laboratorium en een fabriek.",
+    "stappen": [
+     [
+      "scheikunde/meetlab.html",
+      "C",
+      "Je rekent eenheden om en gebruikt significante cijfers."
+     ],
+     [
+      "scheikunde/chemisch-rekenlab/",
+      "C",
+      "Je rekent met de mol, molverhoudingen en concentratie."
+     ],
+     [
+      "scheikunde/analyse/",
+      "C",
+      "Je leest een chromatogram en een massaspectrum en rekent aan een titratie."
+     ],
+     [
+      "scheikunde/industriele-chemie/",
+      "C",
+      "Je leest een blokschema en berekent rendement, atoomeconomie en E-factor."
+     ]
+    ]
+   },
+   {
+    "id": "vwo-reacties",
+    "naam": "Reacties, energie en evenwicht",
+    "examen": "C1, C4, C5 en C6",
+    "wat": "Je maakt een reactie kloppend en onderzoekt snelheid, energie en evenwicht.",
+    "stappen": [
+     [
+      "scheikunde/reactielab.html",
+      "Cv",
+      "Je maakt reactievergelijkingen kloppend."
+     ],
+     [
+      "scheikunde/reactiesnelheid/",
+      "C",
+      "Je verklaart de reactiesnelheid met botsende deeltjes."
+     ],
+     [
+      "scheikunde/energie/",
+      "C",
+      "Je leest een energiediagram en berekent de reactiewarmte."
+     ],
+     [
+      "scheikunde/evenwicht/",
+      "C",
+      "Je rekent met de evenwichtsconstante en verklaart hoe een evenwicht verschuift."
+     ]
+    ]
+   },
+   {
+    "id": "vwo-zuren",
+    "naam": "Zuren en basen",
+    "examen": "C1, C2 en D1",
+    "wat": "Je volgt H⁺-ionen van een zuur naar een base. Doe eerst het lab Chemisch evenwicht.",
+    "stappen": [
+     [
+      "scheikunde/zuren-basen/",
+      "C",
+      "Je herkent zuren en basen en rekent met de pH."
+     ],
+     [
+      "scheikunde/titreerlab.html",
+      "Cv",
+      "Je voert een titratie uit en leest het verbruik af."
+     ],
+     [
+      "scheikunde/buffers/",
+      "C",
+      "Je legt uit hoe een buffer werkt en berekent de pH."
+     ],
+     [
+      "scheikunde/amfolyten/",
+      "-",
+      "Je onderzoekt een deeltje dat als zuur en als base kan reageren."
+     ]
+    ]
+   },
+   {
+    "id": "vwo-redox",
+    "naam": "Redox en elektrochemie",
+    "examen": "C1 en F3",
+    "wat": "Je volgt elektronen, eerst bij roesten en daarna in een batterij.",
+    "stappen": [
+     [
+      "scheikunde/metalen/",
+      "Cv",
+      "Je leert welke metalen edel zijn en hoe je corrosie voorkomt."
+     ],
+     [
+      "scheikunde/redox/",
+      "C",
+      "Je wijst de oxidator en de reductor aan en stelt de reactie op."
+     ],
+     [
+      "scheikunde/elektrochemielab/",
+      "C",
+      "Je bouwt een elektrochemische cel, een accu en een brandstofcel."
+     ]
+    ]
+   },
+   {
+    "id": "vwo-koolstof",
+    "naam": "Koolstofchemie",
+    "examen": "B1, C1 en D3",
+    "wat": "Je begint met namen en gaat daarna reacties maken.",
+    "stappen": [
+     [
+      "scheikunde/naamgeving/",
+      "C",
+      "Je geeft een koolstofverbinding de systematische naam."
+     ],
+     [
+      "scheikunde/organische-reacties/",
+      "C",
+      "Je herkent substitutie, additie, eliminatie en condensatie."
+     ],
+     [
+      "scheikunde/reactiemechanismen/",
+      "C",
+      "Je volgt met pijlen hoe elektronen bij een reactie verplaatsen."
+     ]
+    ]
+   },
+   {
+    "id": "vwo-materialen",
+    "naam": "Polymeren en materialen",
+    "examen": "B4 en D3",
+    "wat": "Je bouwt lange ketens en verklaart eigenschappen van materialen met hun opbouw.",
+    "stappen": [
+     [
+      "scheikunde/polymeren/",
+      "C",
+      "Je bouwt polymeren door additie en condensatie."
+     ],
+     [
+      "scheikunde/materialen/",
+      "C",
+      "Je verklaart waarom keramiek breekt en metaal buigt."
+     ]
+    ]
+   },
+   {
+    "id": "vwo-leven",
+    "naam": "Chemie van het leven",
+    "examen": "G1 en E2",
+    "wat": "Je bekijkt de bouwstenen van levende organismen en hoe enzymen werken.",
+    "stappen": [
+     [
+      "scheikunde/biochemie/",
+      "C",
+      "Je bouwt vetten, koolhydraten, eiwitten en DNA."
+     ],
+     [
+      "scheikunde/enzymen/",
+      "C",
+      "Je onderzoekt hoe temperatuur en pH de werking van een enzym veranderen."
+     ]
+    ]
+   },
+   {
+    "id": "vwo-milieu",
+    "naam": "Brandstoffen en milieu",
+    "examen": "F3",
+    "wat": "Je volgt aardolie van raffinaderij tot uitstoot.",
+    "stappen": [
+     [
+      "scheikunde/koolstof/",
+      "-v",
+      "Je ziet hoe je aardolie scheidt en kraakt."
+     ],
+     [
+      "scheikunde/verbranding/",
+      "Cv",
+      "Je leert wat er bij volledige en onvolledige verbranding ontstaat."
+     ],
+     [
+      "scheikunde/broeikaseffect/",
+      "Cv",
+      "Je ziet hoe broeikasgassen warmte vasthouden."
+     ]
+    ]
+   }
+  ]
  }
 }
