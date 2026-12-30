@@ -2639,6 +2639,15 @@ window.ONDERDELEN = [
   /* ================= Scheikunde ================= */
   {
     vak: "scheikunde", onderwerp: "stoffen",
+    titel: "Leerlijnen scheikunde",
+    schooltype: "beide", bouw: "bovenbouw",
+    soort: "Hulpmiddel", kwaliteitsstatus: "ontwikkeling",
+    tekst: "Zie per onderwerp met welk lab je begint en wat daarna komt. Vink af wat je hebt gedaan.", zoektekst: "Leerlijn, leerroute, volgorde en planning voor NaSk 2 op vmbo gl/tl en voor scheikunde op havo en vwo, met wat bij het centraal examen en het schoolexamen hoort.",
+    plaatje: "img/leerlijnen-scheikunde.jpg",
+    bestand: "scheikunde/leerlijnen/index.html"
+  },
+  {
+    vak: "scheikunde", onderwerp: "stoffen",
     titel: "Stoffen (onderbouw)",
     schooltype: "vmbo", bouw: "onderbouw",
     soort: "Lab",
