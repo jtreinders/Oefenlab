@@ -162,9 +162,23 @@ niet zelf een formulier met allemaal true genereren. Bron-/beeldcontrole
 volgens v1.1; huidige G V3, Amsterdam en Utrecht zijn nog niet vrijgegeven
 voor exact nieuwe runtime/publicatieartifact. Live runtimefingerprint
 omvat vaste volledige lokale renderer/moduleclosure incl scenery.js,
-gebouwen.js, uitpak.js, Three/importmap en font. Beide publieke domeinen
-exact; www dezelfde path canonical naar apex toegestaan, overige redirect
-en HTML-wachtpagina niet.
+gebouwen.js, uitpak.js, busgeometrie.js, busmodel.js, live-tekst.js,
+Three/importmap en font. Naast alle 27 onversierde bestanden worden de
+zes exact bekende module-URL's met cachequery gehasht, apart per URL en van
+beide publieke domeinen. Elke versie moet ook byte-identiek zijn aan het
+bijbehorende onversierde bestand. Www dezelfde URL canonical naar apex
+toegestaan (inclusief query), overige redirect en HTML-wachtpagina niet.
+De index moet precies de bekende importmap en module-ingang gebruiken.
+De bestaande Node 24-runtime parseert de echte statische ES-moduleketen
+zonder ook maar één module te linken of uit te voeren. Onbekende imports
+(ook re-exports), cachequeries, importsoorten, afwijkende closure of
+dynamische importtokens blokkeren; de lijst volgt nooit zelf een nieuwe
+URL. Een nieuwe module of cachequery vereist dus een kleine beoordeelde
+bronwijziging en regressietests. De uitgebreidere fingerprint uit #2885
+verandert bewust ook bij verder identieke sitebytes: oudere runtimehashes
+zijn geen geldige vrijgave meer. Alle vrijgaven blijven uit; bereken pas
+een nieuwe live fingerprint wanneer beide domeinen betrouwbaar leesbaar
+zijn en laat het exacte artifact en native beeldbewijs opnieuw beoordelen.
 
 Zuiver uiteindelijke GitOps-verzoek (of dispatch) eist unieke verzoek_id,
 schema, exacte profielnaam/actie, dezelfde vrijgavehashes en expliciete

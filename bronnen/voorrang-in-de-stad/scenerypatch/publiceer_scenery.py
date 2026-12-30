@@ -1,6 +1,7 @@
 #!/usr/bin/env python3
 """Afzonderlijke scenery-only schrijver. Alleen immutable data en exacte CAS-marker."""
-import argparse, concurrent.futures, os, posixpath, re, stat, sys, tempfile, time
+import argparse, concurrent.futures, os, posixpath, re, stat, subprocess, sys, tempfile, time
+from html.parser import HTMLParser
 from pathlib import Path
 import urllib.error, urllib.request, urllib.parse
 from scenerypakket import (HERE, PROFIELEN, LIMITS, CITY_KEYS, MAX_JSON, sha, canonical, lees,
@@ -13,7 +14,17 @@ WWW="https://www.jtreinders.nl/voorrang-in-de-stad/"
 RUNTIME=("index.html","app.js","beeld.js","gebouwen.js","scenery.js","uitpak.js","verkeer.js",
          "wegdek.js","terrein.js","kaartcatalogus.js","vlucht.js","borden.js","vaarborden.js",
          "Sky.js","nacht.js","opname.js","live.js","zeil.js","zeilles.js","vaarles.js","examen.js",
-         "rijles.js","three.module.min.js","overpass.woff2")
+         "rijles.js","three.module.min.js","overpass.woff2",
+         "busgeometrie.js","busmodel.js","live-tekst.js")
+# Alleen deze exacte lokale cacheversies mogen extra worden opgehaald.
+# De onversierde bestanden blijven ook vastgepind; geen algemene querytoelating.
+RUNTIME_ENTRY="app.js?utrecht-routefilter=1&terrein-tekst=1&scenery-v1=1&kaart-laadstatus=1&stadsbus=1"
+RUNTIME_VERSIES=(RUNTIME_ENTRY,"terrein.js?stoeprand=1","kaartcatalogus.js?laadstatus=1",
+                  "beeld.js?stadsbus=1","verkeer.js?utrecht-routefilter=1&stadsbus=1",
+                  "rijles.js?utrecht-routefilter=1")
+RUNTIME_URLS=RUNTIME+RUNTIME_VERSIES
+RUNTIME_MAX=10*1024**2
+RUNTIME_TOTAL=32*1024**2
 MAX_BASE=64*1024**2
 CHECKS={"structuur","bronlicentie","bestaande_gevels","route_en_zicht","net_en_wegdek",
         "webgl_390","webgl_1280","oude_runtime_legacy","marker_fallback","cache_en_lod","onafhankelijk_visueel","privacy"}
@@ -25,7 +36,8 @@ class StrictRedirect(urllib.request.HTTPRedirectHandler):
         return super().redirect_request(req,fp,code,msg,headers,newurl)
 OPENER=urllib.request.build_opener(StrictRedirect)
 def ophalen(host,pad,maximum,missing=False):
-    eis(host in (APEX,WWW) and re.fullmatch(r"[A-Za-z0-9._/-]+",pad) and all(x not in (".","..","") for x in pad.split("/")),"Onveilig HTTP-pad")
+    eis(host in (APEX,WWW) and (pad in RUNTIME_VERSIES or
+        (re.fullmatch(r"[A-Za-z0-9._/-]+",pad) and all(x not in (".","..","") for x in pad.split("/")))),"Onveilig HTTP-pad")
     url=host+pad
     req=urllib.request.Request(url,headers={"User-Agent":"Oefenlab-scenerypublicatie/1","Cache-Control":"no-cache"})
     try:
@@ -41,9 +53,72 @@ def beide(pad,maximum,missing=False,fetch=ophalen):
         a,b=[f.result() for f in [pool.submit(fetch,h,pad,maximum,missing) for h in (APEX,WWW)]]
     eis(a==b,"Publieke domeinen verschillen: "+pad)
     return a
+class RuntimeHTML(HTMLParser):
+    """Alleen de beoordeelde module-ingang en importmap, zonder base/extra scripts."""
+    def __init__(self):
+        super().__init__(convert_charrefs=True);self.scripts=[];self.actief=None
+    def handle_starttag(self,tag,attrs):
+        eis(tag!="base","Onbekende runtime-base")
+        if tag=="meta":
+            eis(not any(k=="http-equiv" and (v or "").lower().strip()=="refresh" for k,v in attrs),"HTML-refresh in runtime")
+        if tag=="script":
+            eis(self.actief is None and len(attrs)==len(dict(attrs)),"Ongeldige runtime-script")
+            self.actief=[dict(attrs),[]];self.scripts.append(self.actief)
+    def handle_data(self,data):
+        if self.actief is not None:self.actief[1].append(data)
+    def handle_endtag(self,tag):
+        if tag=="script":
+            eis(self.actief is not None,"Ongeldige runtime-script");self.actief=None
+    def handle_startendtag(self,tag,attrs):
+        eis(tag not in ("base","script"),"Ongeldige runtime-tag")
+        self.handle_starttag(tag,attrs)
+
+def controleer_runtimeketen(data):
+    eis(set(data)==set(RUNTIME_URLS),"Onvolledige runtimebestanden")
+    eis(all(type(b) is bytes and 0<len(b)<=RUNTIME_MAX for b in data.values())
+        and sum(map(len,data.values()))<=RUNTIME_TOTAL,"Ongeldige runtimebytes/grootte")
+    html=RuntimeHTML();html.feed(data["index.html"].decode("utf-8"));html.close()
+    eis(html.actief is None and len(html.scripts)==2,"Onbekende runtime-scriptindeling")
+    (attrs,raw),(module,inhoud)=html.scripts
+    eis(attrs=={"type":"importmap"} and lees("".join(raw))=={"imports":{"three":"./three.module.min.js"}},
+        "Onbekende runtime-importmap")
+    eis(module=={"type":"module","src":RUNTIME_ENTRY} and not "".join(inhoud).strip(),
+        "Onbekende runtime-module-ingang")
+    eis(data["overpass.woff2"].startswith(b"wOF2"),"Ongeldig runtimefont")
+    for url in RUNTIME_VERSIES:
+        eis(data[url]==data[url.split("?",1)[0]],"Runtime-cacheversie wijkt af: "+url)
+    # Node's echte ECMAScript-parser (al Node 24 in alle bestaande sceneryjobs).
+    # Alleen parsen, nooit linken of evalueren van gedownloade JavaScript.
+    modules={p:data[p].decode("utf-8") for p in RUNTIME if p.endswith(".js")}
+    try:
+        resultaat=subprocess.run(["node","--experimental-vm-modules",str(HERE/"runtime-imports.mjs")],
+            input=canonical(modules),stdout=subprocess.PIPE,stderr=subprocess.PIPE,timeout=15,check=True)
+    except (OSError,subprocess.SubprocessError) as e:
+        raise ValueError("Runtime-moduleketen niet veilig parseerbaar") from e
+    imports=lees(resultaat.stdout)
+    keys(imports,modules)
+    toegestaan=set(RUNTIME_URLS)-{"index.html","overpass.woff2"}
+    keten={}
+    for naam,refs in imports.items():
+        eis(type(refs) is list and all(type(ref) is str for ref in refs),"Ongeldige runtime-imports")
+        deps=[]
+        for ref in refs:
+            doel="three.module.min.js" if ref=="three" else ref[2:] if ref.startswith("./") else None
+            eis(doel in toegestaan,"Onbeoordeelde runtime-import in "+naam+": "+ref)
+            deps.append(doel)
+        keten[naam]=deps
+    bezocht=set();wacht=[RUNTIME_ENTRY]
+    while wacht:
+        url=wacht.pop()
+        if url in bezocht:continue
+        bezocht.add(url);wacht.extend(keten[url.split("?",1)[0]])
+    eis({u.split("?",1)[0] for u in bezocht}==set(modules) and set(RUNTIME_VERSIES)<=bezocht,
+        "Runtime-allowlist en werkelijke moduleclosure verschillen")
+
 def vingerafdruk(fetch=ophalen):
     with concurrent.futures.ThreadPoolExecutor(max_workers=6) as pool:
-        data=dict(zip(RUNTIME,pool.map(lambda x:beide(x,10*1024**2,fetch=fetch),RUNTIME)))
+        data=dict(zip(RUNTIME_URLS,pool.map(lambda x:beide(x,RUNTIME_MAX,fetch=fetch),RUNTIME_URLS)))
+    controleer_runtimeketen(data)
     eis(b"scenery-v1" in data["scenery.js"] and b"scenery.js" in data["app.js"],"Live runtime mist scenecontract")
     return sha(canonical({x:sha(b) for x,b in data.items()})),data["uitpak.js"]
 def markerpad(slug):
