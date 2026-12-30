@@ -45,6 +45,22 @@ parenAnimatie('ti-paren', 'Drie OH⁻-ionen vormen paren met drie H⁺-ionen.', 
   ['Elke OH⁻ hoort bij één H⁺. Er was dus ook 3 mmol H⁺. Zo tel je het zuur via de base.', 3, 'dus ook 3 mmol H⁺']
 ]);
 
+/* havo/vwo: tellen door te wegen, dezelfde hoeveelheid in meer water, en 2 OH⁻ per zuurdeeltje */
+const weeg = (n, stand, u) => ({ s: blok(180, 128, 170, 14, '#9aa7b8', '', { rond: 4 }), v: blok(180, 152, 120, 32, '#1d211c', '', { rond: 6 }), vs: ['teller', 180, 159, { t: stand }], ...rij(n, i => ['m' + i, bol(125 + (i % 6) * 22, 112 - Math.floor(i / 6) * 20, 9, '#d8dde5')]), u: T(180, 190, u) });
+teken('ti-wegen', 'Een weegschaal met kogeltjes. Eén kogeltje weegt 2 gram. Uit de totale massa volgt het aantal.', 202, [
+  ['Je hebt een bak met heel veel gelijke kogeltjes. Eén kogeltje weegt 2 g.', weeg(1, '2 g', '1 kogeltje = 2 g')], ['Tellen is te veel werk. Leg alles op de weegschaal: 36 g.', weeg(18, '36 g', 'hoeveel kogeltjes?')],
+  ['Deel de massa door de massa van één kogeltje: 36 : 2 = 18 kogeltjes. Zo tel je door te wegen.', weeg(18, '36 g', '36 : 2 = 18')]
+], { teller: r => `<text text-anchor="middle" font-size="20" font-weight="700" fill="#fff">${r.t}</text>` });
+const siroop = (v, u) => ({ g: ['glas', 180, 158, { v, w: 150 }], ...inGlas(180, 158, v, 6, '#d84a3a', '', { r: 9 }), u: T(180, 190, u) });
+teken('ti-siroop', 'Een glas met zes bolletjes siroop. Er komt water bij. Het aantal bolletjes blijft gelijk, maar per liter zijn het er minder.', 202, [
+  ['In dit glas zit 6 mol opgeloste stof in 1 liter. De concentratie is 6 mol per liter.', siroop(62, '6 mol in 1 L')], ['Je vult aan met water tot 2 liter. De hoeveelheid stof blijft 6 mol.', siroop(124, 'nog steeds 6 mol')],
+  ['Per liter is het nu de helft: 6 : 2 = 3 mol per liter.', siroop(124, '6 mol : 2 L = 3 mol/L')]
+], GLAS);
+const paar = (n, los, u) => ({ ...rij(3, i => ['z' + i, bol(70 + i * 110, 60, 26, '#f8dd8e', 'zuur', { m: 15 })]), ...rij(6, i => { const p = Math.floor(i / 2), k = i % 2 ? 1 : -1; return ['o' + i, i < n ? bol(70 + p * 110 + k * 24, 104, 18, '#bfe0f5', 'OH⁻', { m: 14 }) : bol(50 + i * 52, 152, 18, '#bfe0f5', 'OH⁻', { m: 14 })]; }), u: T(180, 192, u) });
+teken('ti-twee', 'Drie zuurdeeltjes nemen elk twee OH⁻-ionen op. Uit zes OH⁻ volgt dat er drie zuurdeeltjes waren.', 204, [
+  ['Je hebt 6 OH⁻ gebruikt. Elk zuurdeeltje kan 2 H⁺ afstaan en heeft dus 2 OH⁻ nodig.', paar(0, 6, '6 OH⁻')], ['Het eerste zuurdeeltje neemt er 2.', paar(2, 4, 'nog 4 OH⁻ over')], ['De 6 OH⁻ zijn genoeg voor 3 zuurdeeltjes. Je deelt dus door 2.', paar(6, 0, '6 : 2 = 3 zuurdeeltjes')]
+]);
+
 export const HULP = {
   'ti-pipet': { voorkennis: [{ naar: '../natuurkunde/meetinstrumenten/index.html', tekst: 'Meetinstrumenten aflezen', waarom: 'Daar oefen je het aflezen van een schaal.' }],
     snap: `<p>Je meet het zuur heel precies af en gooit er dan zomaar <b>water</b> bij. Mag dat wel? Ja, want in water zit geen extra zuur.</p><div data-uh-anim="ti-water"></div>
@@ -69,6 +85,22 @@ export const HULP = {
 <p>Een voorbeeld: je gebruikt 15,00 mL natronloog van 0,200 mol/L voor 25,00 mL zuur.</p>
 <ol><li>OH⁻: 0,200 × 15,00 = 3,00 mmol</li><li>H⁺: ook 3,00 mmol</li><li>Zuur: 3,00 : 25,00 = 0,120 mol/L</li></ol>`
   },
+  /* ---------- havo/vwo: rekenen met mol ---------- */
+  'ti-mol-gram': { voorkennis: [{ naar: 'chemisch-rekenlab/index.html', tekst: 'Chemisch rekenen', waarom: 'Daar oefen je de stap van gram naar mol.' }],
+    snap: `<p>Een <b>mol</b> is een vast aantal deeltjes, net als een dozijn een vast aantal eieren is. Deeltjes kun je niet tellen, maar wel <b>wegen</b>.</p><div data-uh-anim="ti-wegen"></div>
+<p>De massa van één kogeltje is hier de molaire massa. Je deelt dus de totale massa door de molaire massa.</p>`,
+    meer: `<p>In één mol zitten 6,02 · 10²³ deeltjes. Dat is het <b>getal van Avogadro</b>. Eén mol watermoleculen is maar 18 g: een flinke slok.</p>`
+  },
+  'ti-mol-molariteit': { snap: `<p>Bedenk het verschil tussen <b>hoeveel</b> er is (mol) en <b>hoe dicht</b> het op elkaar zit (mol per liter). Doe je er water bij, dan verandert het eerste niet en het tweede wel.</p><div data-uh-anim="ti-siroop"></div>` },
+  'ti-mol-ionen': { snap: `<p>Kijk hoeveel ionen er uit één eenheid van het zout komen. Het kleine getal in de formule vertelt dat.</p><ul><li>KBr: 1 K⁺ en 1 Br⁻</li><li>BaBr₂: 1 Ba²⁺ en 2 Br⁻</li></ul><p>In BaBr₂-oplossing van 0,10 mol/L is [Br⁻] dus 0,20 mol/L.</p>` },
+  'ti-mol-afwegen': { geen: 'dezelfde twee formules, in omgekeerde volgorde' },
+  /* ---------- havo/vwo: molverhouding ---------- */
+  'ti-ver-reactie': { voorkennis: [{ naar: 'reactielab.html', tekst: 'Reactievergelijkingen', waarom: 'Daar oefen je het kloppend maken. De getallen ervóór zijn de molverhouding.' }],
+    snap: `<p>De molverhouding lees je af aan de getallen <b>vóór</b> de formules. Staat er geen getal, dan is het 1.</p><p>Voorbeeld: in H₃PO₄ + 3 OH⁻ → PO₄³⁻ + 3 H₂O is H₃PO₄ : OH⁻ = 1 : 3.</p>` },
+  'ti-ver-base': { geen: 'zelfde berekening als bij zoutzuur' },
+  'ti-ver-delen': { snap: `<p>Delen of vermenigvuldigen? Bedenk van welke stof er het <b>minst</b> nodig is. Eén zuurdeeltje neemt 2 OH⁻ op. Er zijn dus altijd minder zuurdeeltjes dan OH⁻-ionen. Daarom deel je.</p><div data-uh-anim="ti-twee"></div>` },
+  'ti-ver-conc': { geen: 'zelfde berekening als bij zoutzuur' },
+  'ti-ver-gehalte': { meer: `<p>Wil je een <b>massapercentage</b>? Dan heb je ook de dichtheid nodig. Weegt 1 liter oplossing 1050 g en zit er 42 g stof in, dan is dat 42 : 1050 × 100% = 4,0%.</p><p>Zo controleert een laboratorium of een etiket klopt.</p>` },
   vervolg: [
     { naar: 'buffers/titreren.html', tekst: 'Buffers: titreren', waarom: 'Voor havo en vwo: daar volg je de pH tijdens een titratie.' },
     { naar: 'analyse/index.html', tekst: 'Analysetechnieken', waarom: 'Voor havo en vwo: daar vergelijk je titreren met andere manieren om een gehalte te bepalen.' }

@@ -79,7 +79,7 @@ export const HULP = {
   /* ---------- havo/vwo: ladingsbalans ---------- */
   'rv-lad-formules': { geen: 'schrijft alleen de deeltjes op' },
   'rv-lad-tellen': {
-    snap: `<p>Kloppen de atomen, dan ben je er nog niet. Kijk naar tin met zilverionen: daar zie je de valkuil.</p><div data-uh-anim="rv-lading"></div>`,
+    snap: `<p>Kloppen de atomen, dan ben je er nog niet. Lading kan ook niet zomaar ontstaan of verdwijnen. Kijk naar tin met zilverionen. Daar kloppen de atomen meteen, maar de lading niet.</p><div data-uh-anim="rv-lading"></div>`,
     voorkennis: [{ naar: 'deeltjeslab.html', tekst: 'Atomen en ionen', waarom: 'Daar leer je hoe een ion aan zijn lading komt.' }],
     meer: `<p>Waarom blijft de lading gelijk? Bij zo'n reactie springen <b>elektronen</b> van het ene deeltje naar het andere. Tin staat er 2 af en elk zilverion neemt er 1 op. Er zijn dus 2 zilverionen nodig.</p>
 <p>Een reactie waarbij elektronen overgaan heet een <b>redoxreactie</b>. De ladingsbalans is eigenlijk een telling van die elektronen.</p>`
@@ -92,7 +92,7 @@ export const HULP = {
   /* ---------- havo/vwo: zelf een verbranding opstellen ---------- */
   'rv-op-stoffen': {
     snap: `<p>Je hoeft de producten niet te raden. Kijk welke atomen in de brandstof zitten. Elk atoom gaat samen met zuurstof:</p><ul><li>C wordt CO₂</li><li>H wordt H₂O</li><li>S wordt SO₂</li></ul><p>Zit er O in de brandstof? Dan is dat zuurstof die je al hebt. Er ontstaat geen extra product door.</p>`,
-    voorkennis: [{ naar: 'verbranding/index.html', tekst: 'Verbranden en blussen', waarom: 'Daar leer je het verschil tussen volledig en onvolledig verbranden.' }]
+    voorkennis: [{ stap: 'rv-formules', tekst: 'Een verbranding in formules', waarom: 'Daar zie je welke stoffen er bij methaan ontstaan.' }]
   },
   'rv-op-ch': { geen: VOLGT },
   'rv-op-zuurstof': {

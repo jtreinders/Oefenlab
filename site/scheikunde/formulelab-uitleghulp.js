@@ -112,7 +112,7 @@ export const HULP = {
   'fn-hyd-warm': { geen: 'het beeld laat zien dat het water weggaat' },
   /* ---------- havo/vwo: structuurformules ---------- */
   'fn-str-cov': {
-    snap: `<p>Zie de covalentie als het aantal <b>handen</b> van een atoom. Elke hand wil een andere hand vasthouden. Er mag geen hand over zijn.</p><div data-uh-anim="fn-handen"></div>`,
+    snap: `<p>Zie de covalentie als het aantal <b>handen</b> van een atoom. Elke hand wil een andere hand vasthouden. Er mag geen hand over zijn. Is er toch een hand over? Dan mist er een atoom of een dubbele binding.</p><div data-uh-anim="fn-handen"></div>`,
     meer: `<p>Een atoom wil evenveel buitenste elektronen als een edelgas: 8, en bij waterstof 2. Zuurstof heeft er 6 en komt er dus 2 tekort. Met twee gedeelde elektronenparen heeft het er 8. Daarom is de covalentie van O gelijk aan 2.</p>`
   },
   'fn-str-midden': {
