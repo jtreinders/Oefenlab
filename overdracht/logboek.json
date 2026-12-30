@@ -15084,6 +15084,27 @@
     ]
   },
   {
+    "id": "veilig-werken-vmbo-leren",
+    "publicatiedatum": null,
+    "titel": "Zo leer je dit bij Veilig werken",
+    "omschrijving": "Op vmbo basis en kader kun je met kaartjes en vragen oefenen met veiligheidsregels, glaswerk en de brander. Na elk antwoord krijg je feedback.",
+    "vak": "natuurkunde",
+    "lab": "natuurkunde/veilig-werken/index.html",
+    "onderdeel": null,
+    "url": null,
+    "type": "verbeterd",
+    "prs": [
+      2903
+    ],
+    "status": "concept",
+    "publicatiebewijs": null,
+    "bewijsbestanden": [
+      "natuurkunde/veilig-werken/index.html",
+      "leren/labs.js",
+      "leren/leren.js"
+    ]
+  },
+  {
     "id": "nask-basis-vakinhoud-nagekeken",
     "publicatiedatum": null,
     "titel": "Veilig werken, Meetinstrumenten en Onderzoeken nagekeken",
