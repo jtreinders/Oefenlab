@@ -14,6 +14,7 @@
                'tab'  = de link naar Uitleg eindigt op tab=uitleg; vervang door tab=oefen
                'hash' = voeg #oefen toe
      banken    [{ bank: id van de vragenbank, ld: [leerdoelen uit die bank] }]
+     niveaus   (mag weg) uitsluitend deze bankcodes toelaten, zonder terugval op een ander niveau
      uitleg    (mag weg) link per leerdoel als de bank er geen heeft
      uitleggen (mag weg, pilot #545) waarom-vragen per leerdoel voor de strategie Zelf uitleggen:
                { <leerdoel-id>: [{ v: vraag, kern: [kernpunten], model: voorbeeldantwoord }] }
@@ -415,6 +416,10 @@ window.LEREN_LABS = [
     banken: [{ bank: 'besturingstechniek', ld: ['plc', 'program', 'signaal', 'veilig'] }, { bank: 'plc', ld: ['io', 'contact', 'logica', 'zelfhouding', 'timer', 'lezen', 'storing'] }] },
   { id: 'laslab', titel: 'Lassen', vak: 'techniek', bestand: '../techniek/laslab/', oefen: 'hash',
     banken: [{ bank: 'lastechniek', ld: ['proces', 'warmte', 'staal', 'fout', 'keur', 'ontwerp'] }, { bank: 'lassen', ld: ['methode', 'onderdelen', 'vermogen', 'inbreng', 'punt', 'veilig', 'fouten'] }] },
+  { id: 'veilig-werken', titel: 'Veilig werken en practicummateriaal', vak: 'natuurkunde',
+    bestand: '../natuurkunde/veilig-werken/index.html', oefen: 'tab',
+    niveaus: ['vmbo-bk', 'vmbo-kgt'],
+    banken: [{ bank: 'nask-start', ld: ['veilig', 'glas', 'brander'] }] },
   { id: 'gereedschap', titel: 'Gereedschap en machines', vak: 'techniek', bestand: '../techniek/gereedschap/index.html', oefen: 'tab',
     banken: [{ bank: 'gereedschap', ld: ['herkennen', 'kiezen', 'volgorde', 'machines', 'veilig'] }] },
 

@@ -63,6 +63,7 @@
       <button type="button" role="tab" data-tab="uitleg" aria-selected="false" tabindex="-1">Uitleg</button>
       <button type="button" role="tab" data-tab="oefen" aria-selected="false" tabindex="-1">Oefenen</button>
     </nav>
+    <a class="leren-link" href="../../leren/index.html?lab=veilig-werken">Zo leer je dit</a>
   </header>
   <div class="layout">
     <main class="left" id="left"></main>
@@ -345,6 +346,10 @@ function renderResultaat(){
 
 /* ---------- start ---------- */
 const par=new URLSearchParams(location.search),o0=ond(par.get('onderdeel'))?.id;
+if(par.has('niveau')) {
+  const leren=document.querySelector('.leren-link');
+  leren.href+='&niveau='+encodeURIComponent(par.get('niveau'));
+}
 if(o0){V.ond=o0;U.ond=o0;}
 const t0=TABS.includes(par.get('tab'))?par.get('tab'):'vrij';
 const h0=zoekStap(UitlegHulp.hervat());if(h0)Object.assign(U,h0);

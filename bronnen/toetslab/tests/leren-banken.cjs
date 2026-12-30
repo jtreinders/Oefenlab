@@ -43,8 +43,8 @@ const BANKEN={
   'vliegtuig':'techniek',
 'nederlands-grammatica':'nederlands','nederlands-grammatica-2':'nederlands','nederlands-spelling':'nederlands','nederlands-spelling-2':'nederlands','nederlands-stijl':'nederlands','nederlands-woordenschat':'nederlands','nederlands-lezen':'nederlands','nederlands-fictie':'nederlands','engels-grammatica':'engels','frans-grammatica':'frans','frans-bovenbouw':'frans','duits-grammatica':'duits','duits-grammatica-2':'duits','duits-bovenbouw':'duits',
   'geluid':'natuurkunde','warmte':'natuurkunde','energie-en-vermogen':'natuurkunde','drijven-en-vloeistofdruk':'natuurkunde','ecosystemen':'biologie','hoeken-meten':'wiskunde','bevolking':'aardrijkskunde','vulkanen':'aardrijkskunde','wereldsteden-vs':'aardrijkskunde','randstad-en-wijk':'aardrijkskunde','zuid-amerika':'aardrijkskunde','landschapszones':'aardrijkskunde','globalisering':'aardrijkskunde','continenten-op-drift':'aardrijkskunde','gesteentekringloop':'aardrijkskunde','motoren':'techniek','atoombouw':'hoger-onderwijs','stereochemie':'hoger-onderwijs','quantummechanica':'natuurkunde','titreren':'scheikunde','schakelingen':'natuurkunde','evenwicht':'scheikunde','metalen':'scheikunde','ontleden':'scheikunde','broeikaseffect':'scheikunde','energie-bij-reacties':'scheikunde','reactiesnelheid-vwo':'scheikunde','spectrum':'natuurkunde','isotopen':'scheikunde','aromatische-substitutie':'hoger-onderwijs','logische-schakelingen':'techniek','elektromotoren':'techniek','constructies':'natuurkunde','stoom-en-warmte':'techniek','voortplanting':'biologie','cellen':'biologie','hydrauliek':'techniek','overbrengingen':'techniek','warmtepomp':'techniek','plc':'techniek','lassen':'techniek','conformaties':'hoger-onderwijs','reactiemechanismen':'hoger-onderwijs','spectroscopie':'hoger-onderwijs','additie':'hoger-onderwijs','construeren':'wiskunde','gassen':'natuurkunde','materiaaleigenschappen':'natuurkunde','rekenen-met-letters':'wiskunde','bindingen':'scheikunde','chemisch-rekenen-vwo':'scheikunde','zuren-basen-vwo':'scheikunde','naamgeving':'scheikunde','reactiemechanismen-vwo':'scheikunde','materialen':'scheikunde','zouten-vwo':'scheikunde','analyse':'scheikunde','organische-reacties':'scheikunde','industriele-chemie':'scheikunde','polymeren':'scheikunde','biochemie':'scheikunde','redox':'scheikunde','rekenen-getallen':'wiskunde','rekenen-toepassen':'wiskunde','nask-start':'natuurkunde','natuurwetten-modellen':'natuurkunde','impuls-botsingen':'natuurkunde','energiebanden':'natuurkunde','energiebronnen':'natuurkunde','luchtdruk':'natuurkunde','sensoren-en-automaten':'natuurkunde','medische-beeldvorming':'natuurkunde','sterrenlicht':'natuurkunde','lenzen':'natuurkunde','licht-en-schaduw':'natuurkunde','kleur-en-spectrum':'natuurkunde','breking':'natuurkunde','arbeid-en-energie':'natuurkunde','raaklijn-en-oppervlakte':'natuurkunde','magnetische-velden':'natuurkunde','elektrische-velden':'natuurkunde','golven':'natuurkunde','trillingen':'natuurkunde','kern-deeltjesprocessen':'natuurkunde','relativiteit':'natuurkunde','van-berg-tot-zandkorrel':'aardrijkskunde','kaarten-lezen':'aardrijkskunde','hoe-nederland-ontstond':'aardrijkskunde','hoogwater':'aardrijkskunde','zeestromen':'aardrijkskunde','voetafdruk':'aardrijkskunde','energietransitie':'aardrijkskunde','grondstof-tot-product':'aardrijkskunde','waterbalans':'aardrijkskunde','transport-in-planten':'biologie','fotosynthese-vwo':'biologie','spieren':'biologie','eiwitten-in-de-cel':'biologie','dissimilatie':'biologie','dna-veranderen':'biologie','genen-aan-uit':'biologie','dna-naar-eiwit':'biologie','dna-kopieren':'biologie','zintuigen':'biologie','zenuwstelsel':'biologie','haarvaten':'biologie','bloedgroepen':'biologie','vertering':'biologie','gaswisseling':'biologie','kringlopen':'biologie','hart-en-bloeddruk':'biologie','afweer':'biologie','nieren':'biologie','de-stad':'aardrijkskunde','hormonen':'biologie','hormonen-vmbo':'biologie','zenuwstelsel-vmbo':'biologie','zintuigen-vmbo':'biologie','zenuwcellen':'biologie'};
-// Oefentoets bij vier NaSk-labs; die labs hebben (nog) geen knop Zo leer je dit.
-const ZONDER_LEREN=new Set(['nask-start']);
+// De andere drie NaSk-labs hebben nog geen leerroute. Houd de ontbrekende doelen expliciet.
+const NOG_LOS={'nask-start':['vak','stof','nieuw','instrument','aflezen','onderzoek','ontwerpen']};
 const TAAL=['nederlands','engels','frans','duits'];
 const aanwezig=Object.keys(BANKEN).filter(id=>fs.existsSync(path.join(site,'toetslab/banken',id+'.vragen.js')));
 
@@ -137,7 +137,7 @@ for(const id of aanwezig){
     }
   });
 
-  if(!ZONDER_LEREN.has(id))test(id+': Zo leer je dit gebruikt alle leerdoelen van deze bank',()=>{
+  test(id+': Zo leer je dit koppelt precies de verwachte leerdoelen',()=>{
     const ctx={window:{}};vm.createContext(ctx);vm.runInContext(lees('leren/labs.js'),ctx);
     const labs=ctx.window.LEREN_LABS.filter(l=>l.banken.some(b=>b.bank===id));
     assert(labs.length>=1,'minstens één lab');
@@ -148,6 +148,11 @@ for(const id of aanwezig){
       const bestand=lab.bestand.replace(/^\.\.\//,'').split('?')[0];
       assert.match(lees(bestand.endsWith('/')?bestand+'index.html':bestand),new RegExp('leren/index\\.html\\?lab='+lab.id+'"'),lab.id+': knop');
     }
-    assert.deepEqual([...gebruikt].sort(),[...alle].sort(),'niet alle leerdoelen hangen aan een lab');
+    assert.deepEqual([...alle].filter(ld=>!gebruikt.has(ld)).sort(),[...(NOG_LOS[id]||[])].sort());
+    if(id==='nask-start'){
+      assert.deepEqual(Array.from(labs,l=>l.id),['veilig-werken']);
+      assert.deepEqual(Array.from(labs[0].niveaus),['vmbo-bk','vmbo-kgt']);
+      assert.deepEqual([...gebruikt].sort(),['brander','glas','veilig']);
+    }
   });
 }
