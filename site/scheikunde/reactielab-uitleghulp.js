@@ -28,6 +28,14 @@ export const RECEPT = zet('rv-recept', maak({ naam: 'Een recept met anderhalf ei
   { tekst: 'De twee halve eieren zijn samen 1 ei. Nu staan er alleen hele getallen: 2, 3 en 4.', items: { ...regel(0, 50), ...regel(1, 112, -1), h0: ['half', 150, 81, { kant: 1 }], h1: ['half', 150, 81, { kant: -1 }], t: ['tekst', 180, 176, { t: '2 meel + 3 ei → 4', m: 18 }] } }
 ] }));
 
+/* Lading tellen met een reactie die niet in de oefenlijst staat: tin met zilverionen. */
+const ion = (x, y, t, k, r = 26) => ['bol', x, y, { r, k, t, m: 16 }], tk = (x, y, t, m = 17) => ['tekst', x, y, { t, m }];
+export const LADING = zet('rv-lading', maak({ naam: 'Tin met zilverionen. De atomen kloppen eerst wel, de lading niet. Met twee zilverionen kloppen ze allebei.', hoog: 210, scenes: [
+  { tekst: 'Een tinatoom en een zilverion worden een tin-ion en een zilveratoom. Van elke soort is er 1 vóór en 1 na de pijl. De atomen kloppen.', items: { sn: ion(50, 74, 'Sn', 1), a1: ion(120, 74, 'Ag⁺', 2), p: tk(180, 82, '→', 26), sm: ion(240, 74, 'Sn²⁺', 1), b1: ion(310, 74, 'Ag', 2), l: tk(85, 182, 'lading ?'), rr: tk(275, 182, 'lading ?') } },
+  { tekst: 'Tel nu de lading. Vóór de pijl 1+. Na de pijl 2+. Er is lading bijgekomen uit het niets. Dat kan niet.', items: { sn: ion(50, 74, 'Sn', 1), a1: ion(120, 74, 'Ag⁺', 2), p: tk(180, 82, '→', 26), sm: ion(240, 74, 'Sn²⁺', 1), b1: ion(310, 74, 'Ag', 2), l: tk(85, 182, 'lading 1+'), is: tk(180, 184, '≠', 24), rr: tk(275, 182, 'lading 2+') } },
+  { tekst: 'Neem een tweede zilverion. Vóór de pijl is de lading nu 2 × 1+ = 2+. Er ontstaan dan ook 2 zilveratomen. Nu klopt alles.', items: { sn: ion(50, 74, 'Sn', 1), a1: ion(120, 46, 'Ag⁺', 2), a2: ion(120, 108, 'Ag⁺', 2), p: tk(180, 82, '→', 26), sm: ion(240, 74, 'Sn²⁺', 1), b1: ion(310, 46, 'Ag', 2), b2: ion(310, 108, 'Ag', 2), l: tk(85, 182, 'lading 2+'), is: tk(180, 184, '=', 24), rr: tk(275, 182, 'lading 2+') } }
+] }));
+
 export const HULP = {
   /* ---------- methaan ---------- */
   'rv-formules': { geen: 'schrijft alleen de reactie op' },
@@ -68,6 +76,29 @@ export const HULP = {
     snap: `<p>Verdubbel <b>elk</b> getal, niet alleen het halve. Anders klopt de rest niet meer. Het gaat net als bij een recept: maak je twee keer zoveel, dan heb je van alles twee keer zoveel nodig.</p><div data-uh-anim="rv-recept"></div>`
   },
   'rv-me-kijk': { geen: 'controle, zoals bij methaan' },
+  /* ---------- havo/vwo: ladingsbalans ---------- */
+  'rv-lad-formules': { geen: 'schrijft alleen de deeltjes op' },
+  'rv-lad-tellen': {
+    snap: `<p>Kloppen de atomen, dan ben je er nog niet. Kijk naar tin met zilverionen: daar zie je de valkuil.</p><div data-uh-anim="rv-lading"></div>`,
+    voorkennis: [{ naar: 'deeltjeslab.html', tekst: 'Atomen en ionen', waarom: 'Daar leer je hoe een ion aan zijn lading komt.' }],
+    meer: `<p>Waarom blijft de lading gelijk? Bij zo'n reactie springen <b>elektronen</b> van het ene deeltje naar het andere. Tin staat er 2 af en elk zilverion neemt er 1 op. Er zijn dus 2 zilverionen nodig.</p>
+<p>Een reactie waarbij elektronen overgaan heet een <b>redoxreactie</b>. De ladingsbalans is eigenlijk een telling van die elektronen.</p>`
+  },
+  'rv-lad-gelijk': {
+    snap: `<p>Reken met lading zoals met geld. Een 2+-ion is een munt van 2 euro, een 1+-ion een munt van 1 euro. Je wilt aan beide kanten <b>evenveel geld</b>.</p>
+<p>Tegenover één munt van 2 leg je dus twee munten van 1. Een minion werkt als schuld: 1− trekt 1 af.</p>`
+  },
+  'rv-lad-samen': { geen: 'zelfde truc als het kleinste gemeenschappelijke getal bij aluminium en zuurstof' }, 'rv-lad-opnieuw': { geen: 'de stap legt zelf uit waarom je opnieuw telt' }, 'rv-lad-kijk': { geen: 'controle, zoals bij methaan' },
+  /* ---------- havo/vwo: zelf een verbranding opstellen ---------- */
+  'rv-op-stoffen': {
+    snap: `<p>Je hoeft de producten niet te raden. Kijk welke atomen in de brandstof zitten. Elk atoom gaat samen met zuurstof:</p><ul><li>C wordt CO₂</li><li>H wordt H₂O</li><li>S wordt SO₂</li></ul><p>Zit er O in de brandstof? Dan is dat zuurstof die je al hebt. Er ontstaat geen extra product door.</p>`,
+    voorkennis: [{ naar: 'verbranding/index.html', tekst: 'Verbranden en blussen', waarom: 'Daar leer je het verschil tussen volledig en onvolledig verbranden.' }]
+  },
+  'rv-op-ch': { geen: VOLGT },
+  'rv-op-zuurstof': {
+    snap: `<p>De brandstof brengt zelf al wat zuurstof mee. Vergelijk het met een etentje: er zijn 10 borden nodig en een gast brengt er 1 mee. Dan hoef jij er nog maar 9 te pakken.</p><p>De borden staan per 2 in de kast. Voor 9 borden pak je 4 stapeltjes en een half stapeltje.</p>`
+  },
+  'rv-op-dubbel': { geen: 'zelfde stap als bij methanol' }, 'rv-op-kijk': { geen: 'controle, zoals bij methaan' },
   /* ---------- alleen bij een zelfgekozen reactie ---------- */
   'rv-lastig': { geen: 'toont de oplossing van een zelfgekozen reactie' }, 'rv-grootste': { geen: 'de stap legt de andere aanpak zelf uit' }, 'rv-kleiner': { geen: EEN },
   vervolg: [

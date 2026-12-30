@@ -10,6 +10,8 @@
 <link rel="stylesheet" href="../gedeeld/lab.css">
 <style>
 /* De opmaak staat in gedeeld/lab.css (zie LABSTIJL.md). Hier alleen wat bij dit lab hoort. */
+.weq{font-weight:700}
+@media (min-width:881px) and (max-width:1420px){.logo small{display:none}}
 html,body{height:100%}
 [hidden]{display:none!important}
 .left>*{min-width:0}
@@ -79,6 +81,19 @@ ol.steps{margin:0;padding-left:1.3em;display:grid;gap:4px}
 .ps .x{border-style:dashed}.ps .x b{font-weight:400}
 .pshint{display:none}
 @media (max-width:600px){.pshint{display:block}}
+/* structuurformule tekenen (havo/vwo) */
+.bord{display:block;width:100%;height:auto;margin:0 auto;font-family:inherit}
+.bord .at{font-size:25px;font-weight:700;text-anchor:middle;fill:var(--ink)}
+.bord .kr{fill:var(--card);stroke:transparent;stroke-width:3}
+.bord .vol .kr{stroke:var(--good)} .bord .fout .kr{stroke:var(--bad)}
+.bord .tel{font-size:12px;font-weight:700;text-anchor:middle;fill:var(--muted)} .bord .vol .tel{fill:var(--good)}
+.bord .bd{stroke:var(--ink);stroke-width:3.5;stroke-linecap:round} .bord .nieuw .bd{stroke:var(--red)}
+.bord .plek{stroke:var(--ol-veldrand);stroke-width:2.5;stroke-dasharray:3 6;stroke-linecap:round}
+.bord .bk{fill:transparent;cursor:pointer} .bord .slot:hover .bk{fill:var(--wash)}
+.bord .slot:focus{outline:none} .bord .slot:focus-visible .bk{stroke:var(--vak);stroke-width:3}
+.stage-bord{width:min(92%,420px)}
+.prompt .bord{max-width:300px}
+.covrow{display:flex;flex-wrap:wrap;gap:6px 10px;align-items:center}.covrow>b{min-width:7.5em}.covrow .opts{gap:6px}
 /* telefoon: het beeld blijft klein bovenin staan, tijdens een vraag en bij Vrij proberen */
 @media (max-width:880px){
   body:has(#left .prompt) .viewer-card,body.tab-verken .viewer-card{position:sticky;top:0;z-index:6;box-shadow:0 4px 10px rgba(0,0,0,.08)}
@@ -96,6 +111,7 @@ ol.steps{margin:0;padding-left:1.3em;display:grid;gap:4px}
 <div class="wrap">
   <header class="top">
     <div style="min-width:0"><h1 class="logo">Formules en namen <small>zouten &amp; moleculen</small></h1><oefenlab-visie></oefenlab-visie></div>
+    <div class="nivwrap"><span>niveau</span><div class="seg" id="niv" role="group" aria-label="Niveau"><button type="button" data-n="vmbo" aria-pressed="true">vmbo</button><button type="button" data-n="hv" aria-pressed="false">havo/vwo</button></div></div>
     <span class="score" id="score" aria-live="polite"></span>
     <nav class="tabs" role="tablist" aria-label="Werkvorm">
       <button type="button" role="tab" id="tab-verken" aria-selected="true">Vrij proberen</button>
@@ -124,10 +140,11 @@ ol.steps{margin:0;padding-left:1.3em;display:grid;gap:4px}
   <details class="card docent uitklap">
     <summary>Voor de docent: inhoud, nakijken en model</summary>
     <p><b>Inhoud.</b> Namen en formules van zouten (enkelvoudige en samengestelde ionen, Romeinse cijfers) en van moleculaire stoffen met twee atoomsoorten, met voorvoegsels tot en met penta. Combinaties die volgens Binas tabel 35 niet bestaan, komen niet in de vragen. Bij <i>Eigen mix</i> kies je zelf de soorten, de richting en het aantal vragen. Daar zet je ook Cu⁺, Sn⁴⁺ en Pb⁴⁺ aan.</p>
+    <p><b>Havo/vwo.</b> Extra: de overige ionen uit de syllabus 2027 (permanganaat en thiosulfaat alleen in de ionentabel en bij <i>Vrij proberen</i>, met het label <i>vwo</i>), hydraten, de stoffen met een eigen naam, covalentie en structuurformules tekenen uit de molecuulformule. De ligging van de atomen is bij het tekenen gegeven. De leerling kiest de bindingen. Tussen H-atomen staan ook plekken waar geen binding hoort. Lewisstructuren staan bij <i>Bindingen en roosters</i>, organische namen bij <i>Organische naamgeving</i>.</p>
     <p><b>Nakijken.</b> Hoofdletters, spaties en streepjes in een naam maken niet uit. <i>Monoxide</i>, <i>tetroxide</i> en <i>pentoxide</i> zijn ook goed. Bij <i>kooldioxide</i> en <i>koolmonoxide</i> vraagt de app om de scheikundige naam; dat telt niet als fout. Dat geldt ook als alleen de haakjes om het Romeinse cijfer ontbreken. In een formule tellen hoofdletters wel.</p>
     <p><b>Hulp.</b> De leerling begint met veel hulp. Na 2 vragen foutloos op rij (daarna 3) wordt de hulp minder, na een fout weer meer. Met <i>Doe alles voor</i> maakt de app een vraag stap voor stap af. Zo'n vraag telt als <i>antwoord bekeken</i>.</p>
     <p><b>Model.</b> Schematisch: afstanden en groottes zijn niet op schaal en bindingen zijn als één staafje getekend, ook dubbele. Bij een zout is <i>Eén deeltje</i> de kleinste verhouding van de ionen, geen molecuul. Het rooster laat de verhouding zien, niet de echte kristalstructuur. P₂O₃ en P₂O₅ zijn getekend zoals de formule; in het echt zijn het moleculen P₄O₆ en P₄O₁₀.</p>
-    <p><b>Links.</b> <code>?tab=oefenen</code> en <code>?tab=uitleg</code> openen dat tabblad. Voortgang staat alleen in deze browser.</p>
+    <p><b>Links.</b> <code>?tab=oefenen</code> en <code>?tab=uitleg</code> openen dat tabblad. <code>?niveau=havo</code> opent het niveau havo/vwo. Voortgang staat alleen in deze browser.</p>
   </details>
 </div>
 
@@ -141,6 +158,7 @@ ol.steps{margin:0;padding-left:1.3em;display:grid;gap:4px}
 <ul><li>Je kunt de verhoudingsformule en de naam van een zout opstellen, ook met samengestelde ionen.</li><li>Je kunt de naam en formule van een moleculaire stof opstellen met Griekse telwoorden.</li></ul>
 </details>
 <!-- /over-dit-onderdeel -->
+<script src="../gedeeld/niveau.js"></script>
 <script src="../gedeeld/uitleghulp.js"></script>
 <script type="importmap">
 {"imports":{"three":"../gedeeld/three/three.module.min.js","three/addons/":"../gedeeld/three/addons/"}}
@@ -148,6 +166,11 @@ ol.steps{margin:0;padding-left:1.3em;display:grid;gap:4px}
 
 <script type="module">
 import { HULP } from './formulelab-uitleghulp.js';
+import * as HV from './formulelab-hv.js';
+/* Niveau: vmbo of havo/vwo (LABSTIJL.md §4a). Op havo/vwo komen er ionen, hydraten, eigen namen en structuurformules bij. */
+const NIVEAUS=[{id:'vmbo',naam:'vmbo'},{id:'hv',naam:'havo/vwo',ook:['havo','vwo'],extra:'meer ionen, hydraten, stoffen met een eigen naam, covalentie en structuurformules'}];
+let NIV=Niveau.start(NIVEAUS,(()=>{try{return localStorage.getItem('formulelab-niveau');}catch(e){return null;}})());
+const hv=()=>NIV==='hv', HVLABEL=()=>Niveau.label(NIVEAUS,NIV,id=>id==='hv');
 /* ============================================================
    DATA
    ============================================================ */
@@ -156,8 +179,10 @@ const PS_NAMES = {1:['H','waterstof'],2:['He','helium'],3:['Li','lithium'],4:['B
 const NONMETALS = new Set('H He B C N O F Ne Si P S Cl Ar Ge As Se Br Kr Sb Te I Xe At Rn'.split(' '));
 /* Exameneenheid NASK2/K/11, punt 7 */
 const SYLLABUS = new Set('Ag Al Ar Au Ba Br C Ca Cd Cl Cr Cu F Fe H He Hg I K Mg N Na Ne Ni O P Pb Pt S Si Sn Zn'.split(' '));
+const SYLLABUS_HV = new Set('Li Mn Co'.split(' '));   // extra symbolen in de havo- en vwo-syllabus 2027 (en U, buiten de tabel)
 const ELNAME = {}; const ELSET = new Set();
 for (const z in PS_NAMES){ ELNAME[PS_NAMES[z][0]] = PS_NAMES[z][1]; ELSET.add(PS_NAMES[z][0]); }
+ELNAME.U='uraan'; ELSET.add('U');   // havo/vwo; buiten het getekende deel van het periodiek systeem
 function psPos(z){ z=+z;
   if (z===1) return [1,1]; if (z===2) return [1,18];
   if (z<=4) return [2,z-2]; if (z<=10) return [2,z+8];
@@ -200,7 +225,10 @@ const IONS = [
   {id:'CO3',f:'CO3',q:-2,nm:'carbonaat',poly:true},
   {id:'SO4',f:'SO4',q:-2,nm:'sulfaat',poly:true},
   {id:'PO4',f:'PO4',q:-3,nm:'fosfaat',poly:true},
+  ...HV.IONEN_HV,
 ];
+const HV_TOCH=['Sn4','Pb4'];   // op vmbo een keuze, op havo/vwo gewone leerstof
+const ionMag=i=>i.hv?hv()&&!i.tabel:(!i.extra||S.extraIons||(hv()&&HV_TOCH.includes(i.id)));
 const ION = Object.fromEntries(IONS.map(i=>[i.id,i]));
 /* combinaties die volgens Binas tabel 35 niet bestaan (of niet zinvol zijn) */
 const EXCLUDE = new Set(['Ag|OH','Al|S','Al|CO3','Fe3|CO3','Fe3|I','Cu2|I','NH4|OH','NH4|O','NH4|S','NH4|CO3','NH4|PO4','Sn2|NO3','Sn2|CO3']);
@@ -243,19 +271,21 @@ function saltCounts(c,a){const g=gcd(c.q,-a.q);return [(-a.q)/g,c.q/g];}
 function part(ion,n){return n===1?ion.f:(ion.poly?'('+ion.f+')'+n:ion.f+n);}
 function saltFormula(c,a){const [x,y]=saltCounts(c,a);return part(c,x)+part(a,y);}
 let S; // instellingen
-function needsRoman(c){return !!c.rom && (c.f==='Fe' || S.strictRoman || S.extraIons);}
+function needsRoman(c){return !!c.rom && (hv() || c.f==='Fe' || S.strictRoman || S.extraIons);}
 function cationName(c,withRoman){return c.nm+(withRoman&&c.rom?'('+c.rom+')':'');}
 function saltName(c,a){return cationName(c,needsRoman(c))+a.nm;}
-function saltAlts(c,a){const alts=[];if(c.rom&&!needsRoman(c))alts.push(cationName(c,true)+a.nm);if(c.alt)alts.push(c.alt+a.nm);return alts;}
+function saltAlts(c,a){const alts=[];if(c.rom&&!needsRoman(c))alts.push(cationName(c,true)+a.nm);if(c.alt)alts.push(c.alt+a.nm);if(a.alt)alts.push(saltName(c,{nm:a.alt}));return alts;}
 function saltCat(c,a){return (c.rom&&needsRoman(c))?'rom':(c.poly||a.poly)?'poly':'simple';}
 
 /* weergave */
 const esc=s=>String(s).replace(/[&<>"]/g,m=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[m]));
-const fmt=f=>esc(f).replace(/(\d+)/g,'<sub>$1</sub>');
+/* na de punt van een hydraat staat eerst een gewoon getal: CuSO4·5H2O */
+const perDeel=(f,doe)=>f.split('·').map((d,i)=>{const k=i?d.match(/^\d*/)[0]:'';return k+doe(d.slice(k.length));}).join('·');
+const fmt=f=>perDeel(esc(f),d=>d.replace(/(\d+)/g,'<sub>$1</sub>'));
 const qStr=q=>(Math.abs(q)>1?Math.abs(q):'')+(q>0?'+':'−');
 const ionHTML=i=>fmt(i.f)+'<sup>'+qStr(i.q)+'</sup>';
 const SUBS='₀₁₂₃₄₅₆₇₈₉', SUPS='⁰¹²³⁴⁵⁶⁷⁸⁹';
-const uniF=f=>f.replace(/\d/g,d=>SUBS[d]);
+const uniF=f=>perDeel(f,d=>d.replace(/\d/g,c=>SUBS[c]));
 const uniIon=i=>uniF(i.f)+(Math.abs(i.q)>1?SUPS[Math.abs(i.q)]:'')+(i.q>0?'⁺':'⁻');
 function ionName(i){const n=i.q>0?cationName(i,true):i.nm;return /e$/.test(n)?n+'-ion':n+'ion';}
 
@@ -270,6 +300,7 @@ const stripRoman=s=>s.replace(/\([ivx]+\)/g,'');
 const ARAB2ROM={1:'i',2:'ii',3:'iii',4:'iv',5:'v'};
 
 function checkName(q,input){
+  if(q.kind==='hyd'||q.kind==='eig') return checkNameHV(q,input);
   const n=normName(input); if(!n) return {ok:false,msg:'Typ eerst een naam.'};
   const canon=normName(q.name), alts=(q.alts||[]).map(normName);
   if(n===canon||alts.includes(n)) return {ok:true};
@@ -309,14 +340,17 @@ function checkName(q,input){
   if(/ion$/.test(n)&&stripPre(n.replace(/ion$/,''))===stripPre(canon)) return {ok:false,code:'other',msg:'Je hoeft het woord "ion" niet in de naam van een zout te zetten.'};
   if(!a.poly){ const plain=NM[a.f][0]; if(n.includes(plain)&&!n.includes(normName(a.nm))) return {ok:false,code:'ide',msg:'Het negatieve ion heeft een <b>-ide</b>-naam: '+plain+' wordt '+a.nm+'.'}; }
   const cn=normName(c.nm);
+  const ander=IONS.find(i=>i.q<0&&ionMag(i)&&i.id!==a.id&&n===normName(cationName(c,needsRoman(c))+i.nm));
+  if(ander) return {ok:false,code:'anion',msg:`Het positieve ion klopt. Maar ${ander.nm} is ${ionHTML(ander)}, en in deze stof zit ${ionHTML(a)}.`};
   if(n.includes(cn)&&n.indexOf(cn)>0) return {ok:false,code:'order',msg:'Noem eerst het positieve ion (het metaal of ammonium), daarna het negatieve ion.'};
   if(!n.startsWith(cn)) return {ok:false,code:'other',msg:'Begin met de naam van het positieve ion. Welk metaal (of ammonium) zit erin?'};
   return {ok:false,code:'other',msg:'Nog niet goed. Naam zout = naam positief ion + naam negatief ion. Kijk in de ionentabel bij Uitleg.'};
 }
 const cap=s=>/^ij/.test(s)?'IJ'+s.slice(2):s[0].toUpperCase()+s.slice(1);
 
-function normFormula(s){return s.replace(/\s+/g,'').replace(/[₀-₉]/g,d=>SUBS.indexOf(d));}
+function normFormula(s){return s.replace(/\s+/g,'').replace(/[₀-₉]/g,d=>SUBS.indexOf(d)).replace(/[.*•∙⋅]/g,'·');}
 function checkFormula(q,input){
+  if(q.kind!=='mol'&&q.kind!=='salt') return checkFormulaHV(q,input);
   const s=normFormula(input); if(!s) return {ok:false,msg:'Typ eerst een formule.'};
   const canon=q.formula;
   if(s===canon) return {ok:true};
@@ -334,6 +368,7 @@ function checkFormula(q,input){
     return {ok:false,code:'symbol',msg:'Er zitten andere atoomsoorten in dan in de naam. '+ks.map(k=>NM[k][0]+' = '+k).join(', ')+'.'};
   }
   const c=q.cat,a=q.an;
+  if(a.id==='Ac'&&[part(a,saltCounts(c,a)[1])+part(c,saltCounts(c,a)[0])].includes(s)) return {ok:true};   // CH3COONa schrijf je ook zo
   if(canon.includes('(')&&!s.includes('(')&&s.includes(a.poly&&canon.includes('('+a.f)?a.f:c.f)&&/\d/.test(s)) {
     const pi=canon.includes('('+c.f)?c:a;
     return {ok:false,code:'paren',msg:'Zet het samengestelde ion '+ionHTML(pi)+' tussen haakjes: het komt meer dan één keer voor.'};
@@ -348,35 +383,79 @@ function checkFormula(q,input){
   const ratio=m[ks[0]]/want[ks[0]];
   if(Number.isInteger(ratio)&&ratio>1&&ks.every(k=>m[k]===want[k]*ratio)&&Object.keys(m).length===ks.length)
     return {ok:false,code:'ratio',msg:'De verhouding klopt, maar gebruik de kleinste aantallen.'};
-  if(c.rom){ const other=IONS.find(i=>i.f===c.f&&i.id!==c.id&&(!i.extra||S.extraIons)&&!EXCLUDE.has(i.id+'|'+a.id));
+  if(c.rom){ const other=IONS.find(i=>i.f===c.f&&i.id!==c.id&&ionMag(i)&&!EXCLUDE.has(i.id+'|'+a.id));
     if(other && sameCounts(m,parseFormula(saltFormula(other,a)))) return {ok:false,code:'roman',msg:'Kijk naar het Romeinse cijfer: '+cationName(c,true)+' betekent '+ionHTML(c)+', niet '+ionHTML(other)+'.'}; }
+  const anderAn=IONS.find(i=>i.q<0&&ionMag(i)&&i.id!==a.id&&sameCounts(m,parseFormula(saltFormula(c,i))));
+  if(anderAn) return {ok:false,code:'anion',msg:`Je hebt ${ionHTML(anderAn)} gebruikt. Dat is ${anderAn.nm}. Zoek het ${ionName(a)} op in de ionentabel.`};
   if(!Object.keys(m).every(k=>want[k])||!ks.every(k=>m[k])) return {ok:false,code:'symbol',msg:'Er zitten andere atomen in. Welke ionen horen bij de naam? Kijk in de ionentabel bij Uitleg.'};
   if(/(\d+|\))\d*$/.test(s)&&!canon.includes('(')&&s.length>canon.length+1) return {ok:false,code:'other',msg:'De aantallen kloppen niet. Maak de totale lading 0.'};
   return {ok:false,code:'charge0',msg:'De aantallen kloppen niet. Maak de totale lading 0: welke lading heeft het positieve ion, en welke het negatieve?'};
 }
 
+/* havo/vwo: hydraten, eigen namen en molecuulformules bij een structuurformule */
+const zoutVan=q=>({kind:'salt',cat:q.cat,an:q.an,formula:saltFormula(q.cat,q.an),name:saltName(q.cat,q.an),alts:saltAlts(q.cat,q.an)});
+function checkNameHV(q,input){
+  const n=normName(input); if(!n) return {ok:false,msg:'Typ eerst een naam.'};
+  if([q.name,...(q.alts||[])].map(normName).includes(n)) return {ok:true};
+  if(q.kind==='eig') return {ok:false,code:'eigen',msg:/^di|^mono|hydride|oxide$/.test(n)&&q.name!=='waterstofperoxide'?'Deze stof heeft een eigen naam. Die maak je niet met voorvoegsels: je moet hem kennen.':'Dat is een andere stof. Kijk naar de atomen in de formule. Welke eigen naam hoort daarbij?'};
+  const m=n.match(/^(.*?)(mono|di|tri|tetra|penta|hexa|hepta|octa|nona|deca)?hydraat$/);
+  if(!m) return {ok:false,code:'water',msg:'Je mist het water. Een zout met kristalwater eindigt op <b>-hydraat</b>, met een voorvoegsel voor het aantal watermoleculen.'};
+  const r=checkName(zoutVan(q),m[1]); if(!r.ok) return {...r,code:r.code||'other',msg:'Kijk eerst naar het zout, vóór <i>hydraat</i>. '+r.msg};
+  return {ok:false,code:'prefix',msg:`Het zout klopt. Maar het voorvoegsel voor <i>hydraat</i> niet. Er ${q.water===1?'staat':'staan'} ${q.water} H<sub>2</sub>O in de formule.`};
+}
+function checkFormulaHV(q,input){
+  const s=normFormula(input); if(!s) return {ok:false,msg:'Typ eerst een formule.'};
+  if(q.kind==='hyd'){
+    if(s===q.formula) return {ok:true};
+    const [z,w,...rest]=s.split('·');
+    if(w==null||rest.length) return {ok:false,code:'water',msg:'Schrijf eerst de formule van het zout. Zet daarachter een punt, het aantal watermoleculen en H<sub>2</sub>O. Je mag een gewone punt typen.'};
+    const r=checkFormula(zoutVan(q),z); if(!r.ok) return {...r,code:r.code||'other',msg:'Kijk naar het zout, vóór de punt. '+r.msg};
+    const k=w.match(/^(\d*)H2O$/);
+    if(!k) return {ok:false,code:'water',msg:'Het zout klopt. Na de punt schrijf je het aantal watermoleculen en dan H<sub>2</sub>O.'};
+    if(+(k[1]||1)===q.water) return {ok:true};
+    return {ok:false,code:'prefix',msg:`Het zout klopt. Het aantal watermoleculen niet: lees het voorvoegsel voor <i>hydraat</i>. ${HV.TEL[q.water]} betekent niet ${k[1]||1}.`};
+  }
+  const m=parseFormula(s), want=parseFormula(q.formula);
+  if(s===q.formula||(q.ook||[]).includes(s)) return {ok:true};
+  if(!m){ if(s.toLowerCase()===q.formula.toLowerCase()) return {ok:false,code:'case',msg:'Let op hoofdletters en kleine letters. Een symbool begint met een hoofdletter.'};
+    return {ok:false,code:'read',msg:'Deze formule kan ik niet lezen. Elk symbool begint met een hoofdletter, cijfers komen achter het symbool.'}; }
+  if(sameCounts(m,want)) return q.kind==='str'?{ok:true}:{ok:false,code:'order',msg:'De atomen en aantallen kloppen, maar deze formule schrijf je in een andere volgorde.'};
+  const mis=Object.keys(want).find(k=>!m[k]), teveel=Object.keys(m).find(k=>!want[k]);
+  if(q.kind==='str'){ const k=mis||teveel||Object.keys(want).find(x=>m[x]!==want[x]); return {ok:false,code:'tel',msg:`Tel de ${k}-atomen in de tekening nog eens.`}; }
+  if(teveel) return {ok:false,code:'symbol',msg:`In ${q.name} zit geen ${ELNAME[teveel]}.`};
+  if(mis) return {ok:false,code:'symbol',msg:`Je mist nog een atoomsoort: ${ELNAME[mis]}.`};
+  return {ok:false,code:'tel',msg:'De atoomsoorten kloppen, maar een aantal niet. Deze formule moet je kennen. Kijk zo nodig in de tabel bij Uitleg.'};
+}
+
 /* ============================================================
    VRAGEN
    ============================================================ */
-const DEFAULTS={mol:true,simple:true,poly:true,rom:true,n2f:true,f2n:true,build:true,strictRoman:true,extraIons:false,count:10};
+const DEFAULTS={mol:true,simple:true,poly:true,rom:true,n2f:true,f2n:true,build:true,strictRoman:true,extraIons:false,count:10,meer:true,hyd:true,eig:true,str:true};
 function loadSettings(){try{const s=JSON.parse(localStorage.getItem('formulelab-instellingen')||'null');return Object.assign({},DEFAULTS,s||{});}catch(e){return {...DEFAULTS};}}
 function saveSettings(){try{localStorage.setItem('formulelab-instellingen',JSON.stringify(S));}catch(e){}}
 S=loadSettings();
 
 function allSalts(){
   const out=[];
-  for(const c of IONS.filter(i=>i.q>0)){ if(c.extra&&!S.extraIons) continue;
-    for(const a of IONS.filter(i=>i.q<0)){
+  for(const c of IONS.filter(i=>i.q>0&&ionMag(i))){
+    for(const a of IONS.filter(i=>i.q<0&&ionMag(i))){
       if(EXCLUDE.has(c.id+'|'+a.id)) continue;
-      if(c.extra&&!EXTRA_OK[c.id].includes(a.id)) continue;
-      out.push({kind:'salt',cat:c,an:a,formula:saltFormula(c,a),name:saltName(c,a),alts:saltAlts(c,a),group:saltCat(c,a)});
+      const extra=hv()&&(HV.isExtra(c)||HV.isExtra(a));
+      if(extra?!HV.magHV(c,a)||(c.id==='Cu1'):c.extra&&!EXTRA_OK[c.id].includes(a.id)) continue;
+      out.push({kind:'salt',cat:c,an:a,formula:saltFormula(c,a),name:saltName(c,a),alts:saltAlts(c,a),group:c.vwo||a.vwo?'vwo':extra?'meer':saltCat(c,a)});
     }}
   return out;
 }
-function allItems(){return [...MOLS.map(m=>({kind:'mol',mol:m,formula:m.f,name:m.n,alts:[],group:'mol'})),...allSalts()];}
+/* Extra stoffen op havo/vwo. Een molecuul met `geo` heeft een eigen 3D-vorm. */
+const hydItem=([ci,ai,w])=>{const c=ION[ci],a=ION[ai];return {kind:'hyd',cat:c,an:a,water:w,formula:saltFormula(c,a)+'·'+(w>1?w:'')+'H2O',name:saltName(c,a)+'-'+HV.TEL[w]+'hydraat',alts:saltAlts(c,a).map(n=>n+HV.TEL[w]+'hydraat'),group:'hyd',key:'hyd:'+ci+'|'+ai};};
+const strItem=s=>({kind:'str',str:s,mol:{f:s.f,n:s.naam,get geo(){return HV.vormVan(s,bl);}},formula:s.f,name:s.naam,alts:[],group:'str',key:'str:'+s.id});
+const eigItem=e=>({kind:'eig',eig:e,str:e.str,mol:{f:e.f,n:e.n,get geo(){return HV.vormEigen(e,bl);}},formula:e.f,name:e.n,alts:e.alts||[],ook:e.ook,group:'eig',key:'eig:'+e.f});
+const hvItems=()=>hv()?[...HV.HYDRATEN.map(hydItem),...HV.EIGEN.map(eigItem),...HV.STRUCTUREN.map(strItem)]:[];
+const isMol=it=>it.kind!=='salt'&&it.kind!=='hyd';
+function allItems(){return [...MOLS.map(m=>({kind:'mol',mol:m,formula:m.f,name:m.n,alts:[],group:'mol'})),...allSalts(),...hvItems()];}
 const shuffle=a=>{for(let i=a.length-1;i>0;i--){const j=Math.random()*(i+1)|0;[a[i],a[j]]=[a[j],a[i]];}return a;};
 function makeRound(o){
-  o=o||{groups:['mol','simple','poly','rom'].filter(g=>S[g]),dirs:[S.n2f&&'n2f',S.f2n&&'f2n'].filter(Boolean),count:S.count};
+  o=o||{groups:['mol','simple','poly','rom',...(hv()?['meer','hyd','eig','str']:[])].filter(g=>S[g]),dirs:[S.n2f&&'n2f',S.f2n&&'f2n'].filter(Boolean),count:S.count};
   const groups={}; for(const it of allItems()){ if(!o.groups.includes(it.group)) continue; (groups[it.group]=groups[it.group]||[]).push(it); }
   Object.values(groups).forEach(shuffle);
   const dirs=o.dirs;
@@ -394,8 +473,8 @@ function makeRound(o){
 /* ============================================================
    3D-GEOMETRIE
    ============================================================ */
-const RAD={H:.36,C:.62,N:.6,O:.58,F:.55,Si:.78,P:.74,S:.74,Cl:.74,Br:.82,I:.92};
-const COL={H:0xf4f4f0,C:0x4a4a4a,N:0x4d8fe0,O:0xef6a6a,F:0x9fe070,Si:0xd8b88a,P:0xa77ce0,S:0xf1d03a,Cl:0x5cc35c,Br:0xa8503a,I:0x8a4cc4};
+const RAD={Mn:.85,H:.36,C:.62,N:.6,O:.58,F:.55,Si:.78,P:.74,S:.74,Cl:.74,Br:.82,I:.92};
+const COL={Mn:0x9c7ac7,H:0xf4f4f0,C:0x4a4a4a,N:0x4d8fe0,O:0xef6a6a,F:0x9fe070,Si:0xd8b88a,P:0xa77ce0,S:0xf1d03a,Cl:0x5cc35c,Br:0xa8503a,I:0x8a4cc4};
 const DARK_EL=new Set(['C','Br','I']);
 const dispR=ion=>0.5+ion.r*0.6;
 const AF=0.84; // atomen iets kleiner dan de bindingslengte, zodat de staafjes zichtbaar zijn
@@ -438,9 +517,10 @@ function geom(f,g,s){
   atoms.forEach(a=>a.p=a.p.map((v,i)=>v-c[i]));
   return {atoms,bonds};
 }
-const ION_GEOM={NH4:['NH4','cen','TET'],OH:['OH','dia'],NO3:['NO3','cen','TRI'],CO3:['CO3','cen','TRI'],SO4:['SO4','cen','TET'],PO4:['PO4','cen','TET']};
-const molGeom=m=>geom(m.f,m.g,m.s);
-const ionGeom=id=>geom(...ION_GEOM[id]);
+const ION_GEOM={NH4:['NH4','cen','TET'],OH:['OH','dia'],NO3:['NO3','cen','TRI'],CO3:['CO3','cen','TRI'],SO4:['SO4','cen','TET'],PO4:['PO4','cen','TET'],NO2:['NO2','cen',115],SO3:['SO3','cen','PYR'],MnO4:['MnO4','cen','TET']};
+const molGeom=m=>m.geo||geom(m.f,m.g,m.s);
+function thio(){ const g=geom('SO4','cen','TET'), b=g.bonds[0][1], a=g.atoms[b]; a.el='S'; a.p=a.p.map(v=>v*1.15); return g; }   // S₂O₃²⁻: één O van sulfaat is een S
+const ionGeom=id=>id==='S2O3'?thio():HV.ION_GRAAF[id]?HV.vorm(...HV.ION_GRAAF[id],bl):geom(...ION_GEOM[id]);
 
 /* ============================================================
    3D-VIEWER
@@ -492,6 +572,12 @@ class Viewer{
     const o=new THREE.Mesh(this.cyl,this.outline); o.scale.set(.18,len,.18); o.position.copy(mid); o.quaternion.copy(q);
     parent.add(o,m);
   }
+  /* binding: een dubbele of drievoudige binding is twee of drie staafjes naast elkaar (structuurformules op havo/vwo) */
+  bond(parent,p1,p2,orde=1){
+    if(orde<2){ this.stick(parent,p1,p2); return; }
+    const d=nrm(p2.map((v,i)=>v-p1[i])), z=Math.abs(d[2])<.9?[0,0,1]:[0,1,0], k=nrm([d[1]*z[2]-d[2]*z[1],d[2]*z[0]-d[0]*z[2],d[0]*z[1]-d[1]*z[0]]);
+    for(let i=0;i<orde;i++){ const s=(i-(orde-1)/2)*.36; this.stick(parent,add(p1,k,s),add(p2,k,s)); }
+  }
   textTex(text,{fg='#1d211c',bg=null,w=256,h=128,font=74}={}){
     const k=[text,fg,bg,w,h,font].join('|'); if(this.texCache[k]) return this.texCache[k];
     const c=document.createElement('canvas'); c.width=w; c.height=h; const x=c.getContext('2d');
@@ -519,7 +605,7 @@ class Viewer{
     geo.atoms.forEach(a=>{const p=a.p.map(v=>v*scale),r=RAD[a.el]*scale*AF;this.ball(g,COL[a.el],r,p);
       this.label(g,a.el,p,r,{fg:DARK_EL.has(a.el)?'#ffffff':'#1d211c',w:128,h:128,font:a.el.length>1?66:80,scale:r*1.15});
       R=Math.max(R,Math.hypot(...p)+r);});
-    geo.bonds.forEach(([i,j])=>this.stick(g,geo.atoms[i].p.map(v=>v*scale),geo.atoms[j].p.map(v=>v*scale)));
+    geo.bonds.forEach(([i,j,o])=>this.bond(g,geo.atoms[i].p.map(v=>v*scale),geo.atoms[j].p.map(v=>v*scale),o));
     return {g,r:R};
   }
   ionGroup(ion,scale=1,lattice=false){
@@ -570,7 +656,7 @@ class Viewer{
   arrangeMolecule(m){
     const geo=molGeom(m), used=new Set(), tok=this.token;
     geo.atoms.forEach(a=>{const p=this.particles.find((p,i)=>p.kind===a.el&&!used.has(p)); if(p){used.add(p);p.target.set(...a.p);}});
-    window.OefenlabAnimatie.timeout(()=>{ if(tok!==this.token) return; const g=new THREE.Group(); geo.bonds.forEach(([i,j])=>this.stick(g,geo.atoms[i].p,geo.atoms[j].p)); this.bondG=g; this.root.add(g); },this.reduced?0:650);
+    window.OefenlabAnimatie.timeout(()=>{ if(tok!==this.token) return; const g=new THREE.Group(); geo.bonds.forEach(([i,j,o])=>this.bond(g,geo.atoms[i].p,geo.atoms[j].p,o)); this.bondG=g; this.root.add(g); },this.reduced?0:650);
   }
   arrangeSalt(c,a,nc,na){
     const pos=this.unitLayout(c,a,nc,na); const usedC=this.particles.filter(p=>p.kind===c.id), usedA=this.particles.filter(p=>p.kind===a.id);
@@ -592,7 +678,7 @@ class Viewer{
     this.clear();
     if(mode!=='many'){const geo=molGeom(m);
       geo.atoms.forEach(a=>this.addParticle(this.atomGroup(a.el),a.el,a.p,false).g.position.set(...a.p));
-      const g=new THREE.Group(); geo.bonds.forEach(([i,j])=>this.stick(g,geo.atoms[i].p,geo.atoms[j].p)); this.bondG=g; this.root.add(g);
+      const g=new THREE.Group(); geo.bonds.forEach(([i,j,o])=>this.bond(g,geo.atoms[i].p,geo.atoms[j].p,o)); this.bondG=g; this.root.add(g);
       return;}
     const N=8;
     for(let i=0;i<N;i++){const obj=this.moleculeGroup(molGeom(m));obj.g.rotation.set(Math.random()*6,Math.random()*6,Math.random()*6);
@@ -613,6 +699,21 @@ class Viewer{
     const ctr=dims.map(d=>(d-1)/2);
     pts.forEach(p=>{const t=chosen.has(p)?minor:(minor==='c'?'a':'c'); const ion=t==='c'?c:a; const v=p.map((u,i)=>(u-ctr[i])*sp);
       const pp=this.addParticle(this.ionGroup(ion,1,true),ion.id,v,false); pp.g.position.copy(pp.target).multiplyScalar(1.4);});
+  }
+  /* hydraat: de ionen van het zout met de watermoleculen eromheen (schematisch) */
+  showHydraat(c,a,n,mode){
+    this.clear(); const [nc,na]=saltCounts(c,a), k=mode==='many'?3:1, W=HV.vormVan(HV.STRUCTUREN.find(s=>s.naam==='water'),bl);
+    const kern=[]; for(let i=0;i<k;i++) this.unitLayout(c,a,nc,na).forEach(([t,v])=>kern.push([t,[v[0],v[1]+(i-(k-1)/2)*4.6,v[2]]]));
+    kern.forEach(([t,v])=>{const ion=t==='c'?c:a; const p=this.addParticle(this.ionGroup(ion,1,k>1),ion.id,v,false); p.g.position.copy(p.target);});
+    const rx=Math.max(...kern.map(([,v])=>Math.abs(v[0])))+2.7, ry=Math.max(...kern.map(([,v])=>Math.abs(v[1])))+2.7;
+    for(let i=0;i<n*k;i++){ const h=i/(n*k)*Math.PI*2+.4, o=this.moleculeGroup(W,.62); o.g.rotation.set(i*1.3,i*2.1,i*.7);
+      const p=this.addParticle(o,'w',[Math.cos(h)*rx,Math.sin(h)*ry,k>1?(i%2?1:-1)*.9:0],false); p.g.position.copy(p.target).multiplyScalar(1.5); }
+    this.relax();
+  }
+  /* verwarmen: het kristalwater gaat eruit */
+  droog(){
+    const tok=this.token; this.particles.filter(p=>p.kind==='w').forEach(p=>p.target.multiplyScalar(3.2)); this.userZoom=true;
+    window.OefenlabAnimatie.timeout(()=>{ if(tok!==this.token) return; this.particles=this.particles.filter(p=>{ if(p.kind!=='w') return true; this.root.remove(p.g); return false; }); },this.reduced?0:1500);
   }
   setLabels(on){this.showLabels=on;this.labels.forEach(L=>L.s.visible=on);}
   tick(dt){
@@ -652,14 +753,17 @@ function stage(msg){ stageMsg.hidden=!msg; if(msg) stageMsg.innerHTML='<div><b>?
 function show(item,opts={}){ // item: {kind, mol|cat,an}
   shown=item; if(!viewer){return;}
   stage(null);
-  if(item.kind==='mol') viewer.showMolecule(item.mol,vMode); else viewer.showSalt(item.cat,item.an,vMode);
+  if(isMol(item)) viewer.showMolecule(item.mol,vMode); else if(item.kind==='hyd') viewer.showHydraat(item.cat,item.an,item.water,vMode); else viewer.showSalt(item.cat,item.an,vMode);
   updateCaption(item);
 }
 function updateCaption(item,extra=''){
   if(!item){caption.innerHTML=extra;return;}
   const hide=tab==='oefen'&&Q&&item===Q&&!Q.done;
   const F=hide&&Q.dir==='n2f'?'?':fmt(item.formula), NMx=hide&&Q.dir==='f2n'?'naam: ?':esc(item.name);
-  if(item.kind==='mol'){
+  if(item.kind==='hyd'){
+    const [nc,na]=saltCounts(item.cat,item.an);
+    caption.innerHTML=`<div><span class="f">${F}</span> · ${NMx}</div><div class="hand">Schematisch: ${nc} × ${ionHTML(item.cat)}, ${na} × ${ionHTML(item.an)} en ${item.water} × H<sub>2</sub>O${vMode==='many'?', drie keer getekend':''}. Het water zit vast tussen de ionen.</div>${extra}`;
+  } else if(isMol(item)){
     caption.innerHTML=`<div><span class="f">${F}</span> · ${NMx}</div>
      <div class="hand">${vMode==='many'?'Een moleculaire stof bestaat uit heel veel losse moleculen.':'Eén molecuul: niet-metaalatomen die aan elkaar vastzitten.'}</div>${extra}`;
   } else {
@@ -687,8 +791,13 @@ const LEVELS=[
   {id:2,title:'Zouten met enkelvoudige ionen',groups:['simple'],ex:'Al₂O₃ · aluminiumoxide',desc:'Metaal + niet-metaal. Maak de totale lading 0, geen voorvoegsels.'},
   {id:3,title:'Zouten met samengestelde ionen',groups:['poly'],ex:'Ca(NO₃)₂ · calciumnitraat',desc:'Ionen als NO₃⁻, SO₄²⁻ en NH₄⁺. Haakjes als het ion vaker voorkomt.'},
   {id:4,title:'De onbekende lading vinden',groups:['rom'],ex:'Fe₂O₃ · ijzer(III)oxide',desc:'Reken met de ionen die je kent de lading van het metaalion uit. Die lading komt als Romeins cijfer in de naam.',f2nBias:.7},
-  {id:5,title:'Alles door elkaar',groups:['mol','simple','poly','rom'],ex:'zout of moleculair?',desc:'Eerst zelf bepalen: is het een zout of een moleculaire stof? Dan de naam of formule.'},
+  {id:5,title:'Alles door elkaar',mix:true,groups:['mol','simple','poly','rom'],ex:'zout of moleculair?',desc:'Eerst zelf bepalen: is het een zout of een moleculaire stof? Dan de naam of formule.'},
+  {id:6,hv:true,title:'Meer ionen',groups:['meer'],ex:'Mg(HCO₃)₂ · magnesiumwaterstofcarbonaat',desc:'Zouten met nitriet, sulfiet, acetaat en waterstofcarbonaat, en met de ionen van lithium, goud, kwik, tin, lood en uraan.'},
+  {id:7,hv:true,title:'Hydraten',groups:['hyd'],ex:'CuSO₄·5H₂O · koper(II)sulfaat-pentahydraat',desc:'Zouten met kristalwater. Het voorvoegsel zegt hoeveel watermoleculen erbij horen.'},
+  {id:8,hv:true,title:'Stoffen met een eigen naam',groups:['eig'],ex:'HNO₃ · salpeterzuur',desc:'Acht stoffen en zeven elementen waarvan je de naam en de formule uit je hoofd kent.'},
+  {id:9,hv:true,title:'Structuurformules',groups:['str'],ex:'CH₂O · C met een dubbele binding naar O',desc:'Gebruik de covalentie van elk atoom. Teken alle bindingen in het molecuul.'},
 ];
+const levels=()=>LEVELS.filter(l=>!l.hv||hv());
 const ROUND_LEN=10, MASTER=8;
 const SUPPORT=['full','medium','none'];
 const SUP_LABEL={full:'Met hulp',medium:'Minder hulp',none:'Zelfstandig'};
@@ -697,8 +806,10 @@ function saveProg(){try{localStorage.setItem('formulelab-voortgang',JSON.stringi
 let PROG=loadProg();
 const isRomF2n=q=>q.kind==='salt'&&needsRoman(q.cat)&&q.dir==='f2n';
 function cfgFor(q){
+  if(round.level==='mix'&&(q.kind==='hyd'||q.kind==='eig'||q.kind==='str')) return {hints:'show',extra:S.build};
   if(round.level==='mix') return {type:true,charge:isRomF2n(q)&&S.build,build:S.build&&!isRomF2n(q),hints:'show'};
   const sup=round.support;
+  if(q.kind==='hyd'||q.kind==='eig'||q.kind==='str') return {hints:sup==='full'?'show':sup==='medium'?'button':'hide',extra:sup!=='none'};
   return {type:round.level===5,charge:isRomF2n(q)&&sup!=='none',build:sup!=='none'&&!isRomF2n(q),hints:sup==='full'?'show':sup==='medium'?'button':'hide'};
 }
 function hint(text){
@@ -725,14 +836,14 @@ function supportDots(){ if(round.level==='mix') return '';
 function renderOefen(){
   if(round&&Q){ renderQuestion(); restoreViewer(); return; }
   if(round&&round.finished){ renderSummary(); return; }
-  const next=LEVELS.find(l=>!(PROG[l.id]&&PROG[l.id].mastered))||LEVELS[4];
+  const LV=levels(), next=LV.find(l=>!(PROG[l.id]&&PROG[l.id].mastered))||LV[LV.length-1];
   left.innerHTML=`
   <section class="card" style="display:grid;gap:12px">
     <div><div class="kop"><h2>Leerpad</h2><details class="info"><summary aria-label="Hoe werkt het leerpad?"><span aria-hidden="true">?</span></summary><div><p>Je ziet aan de drie stipjes hoeveel hulp je krijgt. Na 2 of 3 vragen goed op rij krijg je minder hulp. Na een fout krijg je weer meer hulp.</p><p>Een onderdeel is gehaald bij ${MASTER} van de ${ROUND_LEN} vragen foutloos. Kom je er niet uit? Kies <b>Doe alles voor</b>. Die vraag telt dan niet als foutloos.</p></div></details></div><p class="hand" style="margin:.2em 0 0">Werk van boven naar beneden. Je begint met veel hulp. Gaat het goed, dan wordt de hulp minder. Maak je een fout, dan krijg je weer meer hulp.</p></div>
-    <ol class="path">${LEVELS.map(l=>{const p=PROG[l.id]||{};return `
+    <ol class="path">${LV.map(l=>{const p=PROG[l.id]||{};return `
       <li class="${p.mastered?'mastered':''} ${l===next?'next':''}">
         <span class="lvnum">${p.mastered?'✓':l.id}</span>
-        <div class="lvtxt"><b>${l.title}</b><div class="small">${l.desc}</div><div class="ex">${l.ex}</div></div>
+        <div class="lvtxt"><b>${l.title}</b>${l.hv?HVLABEL():''}<div class="small">${l.desc}</div><div class="ex">${l.ex}</div></div>
         <div class="lvact"><button class="btn ${l===next?'':'sec'}" data-level="${l.id}">${p.best!=null?'Opnieuw':'Start'}</button>
           <span class="small">${p.best!=null?`beste: ${p.best} van ${ROUND_LEN}`:'nog niet gedaan'}</span></div>
       </li>`;}).join('')}</ol>
@@ -746,6 +857,7 @@ function renderOefen(){
         <label><input type="checkbox" id="s-simple" ${S.simple?'checked':''}><span>Zouten met enkelvoudige ionen</span></label>
         <label><input type="checkbox" id="s-poly" ${S.poly?'checked':''}><span>Zouten met samengestelde ionen</span></label>
         <label><input type="checkbox" id="s-rom" ${S.rom?'checked':''}><span>Zouten met Romeinse cijfers</span></label>
+        ${hv()?[['meer','Zouten met de extra ionen'],['hyd','Hydraten'],['eig','Stoffen met een eigen naam'],['str','Structuurformules']].map(([k,n])=>`<label><input type="checkbox" id="s-${k}" ${S[k]?'checked':''}><span>${n}</span></label>`).join(''):''}
       </fieldset>
       <fieldset><legend>Richting</legend>
         <label><input type="checkbox" id="s-n2f" ${S.n2f?'checked':''}><span>Naam → formule</span></label>
@@ -754,8 +866,8 @@ function renderOefen(){
         <label><input type="checkbox" id="s-build" ${S.build?'checked':''}><span>Bouwen met deeltjes en lading uitrekenen</span></label>
       </fieldset>
       <fieldset><legend>Romeinse cijfers (ook in het leerpad)</legend>
-        <label><input type="checkbox" id="s-strictRoman" ${S.strictRoman?'checked':''}><span>Ook verplicht bij koper, lood en tin <span class="small">(uit: alleen bij ijzer)</span></span></label>
-        <label><input type="checkbox" id="s-extraIons" ${S.extraIons?'checked':''}><span>Extra ionen Cu<sup>+</sup>, Sn<sup>4+</sup>, Pb<sup>4+</sup> <span class="small">(niet in de exameneenheid)</span></span></label>
+        ${hv()?'':`<label><input type="checkbox" id="s-strictRoman" ${S.strictRoman?'checked':''}><span>Ook verplicht bij koper, lood en tin <span class="small">(uit: alleen bij ijzer)</span></span></label>`}
+        <label><input type="checkbox" id="s-extraIons" ${S.extraIons?'checked':''}><span>${hv()?'Extra ion Cu<sup>+</sup> <span class="small">(niet in de syllabus)</span>':'Extra ionen Cu<sup>+</sup>, Sn<sup>4+</sup>, Pb<sup>4+</sup> <span class="small">(niet in de exameneenheid)</span>'}</span></label>
       </fieldset>
       <fieldset><legend>Aantal vragen</legend>
         ${[10,20,30].map(n=>`<label><input type="radio" name="cnt" value="${n}" ${S.count===n?'checked':''}><span>${n}</span></label>`).join('')}
@@ -767,7 +879,7 @@ function renderOefen(){
   try{ if(localStorage.getItem('formulelab-mixopen')==='1') $('#mixbox').open=true; }catch(e){}
   $('#mixbox').ontoggle=e=>{try{localStorage.setItem('formulelab-mixopen',e.target.open?'1':'0');}catch(_){}};
   const upd=()=>{
-    for(const k of ['mol','simple','poly','rom','n2f','f2n','build','strictRoman','extraIons']) S[k]=$('#s-'+k).checked;
+    for(const k of ['mol','simple','poly','rom','n2f','f2n','build','strictRoman','extraIons','meer','hyd','eig','str']) if($('#s-'+k)) S[k]=$('#s-'+k).checked;
     S.count=+document.querySelector('input[name=cnt]:checked').value; saveSettings();
     const n=allItems().filter(i=>S[i.group]).length, ok=n&&(S.n2f||S.f2n);
     $('#start').disabled=!ok; $('#poolinfo').textContent=ok?n+' stoffen in de vragenbak':'Kies minstens één soort stof en één richting.';
@@ -781,9 +893,13 @@ function renderOefen(){
 /* ---------- vraag ---------- */
 function startQuestion(){
   const it=round.qs[round.i];
-  Q=Object.assign({},it,{si:0,mist:{type:0,charge:0,build:0,answer:0},counts:{},done:false,revealed:false,typed:'',chargeA:null});
+  Q=Object.assign({},it,{si:0,mist:{type:0,charge:0,build:0,answer:0,mc:0,cov:0,teken:0},counts:{},done:false,revealed:false,typed:'',chargeA:null});
   Q.cfg=cfgFor(Q);
   Q.steps=[Q.cfg.type&&'type',Q.cfg.charge&&'charge',Q.cfg.build&&'build','answer'].filter(Boolean);
+  if(Q.kind==='hyd') Q.steps=Q.cfg.extra?['mc','answer']:['answer'];
+  if(Q.kind==='eig') Q.steps=Q.cfg.extra&&Q.dir==='n2f'?['mc','answer']:['answer'];
+  if(Q.kind==='str'){ Q.steps=Q.dir==='f2n'?['answer']:Q.cfg.extra?['cov','teken']:['teken']; Q.orde=HV.plan(Q.str).plekken.map(()=>0); Q.cov={}; }
+  if(Q.steps.includes('mc')) Q.mc=maakMc(Q);
   setVMode('one'); shown=null; if(viewer) viewer.clear();
   stage('Hier verschijnen de deeltjes'); updateCaption(null,'');
   renderQuestion(); enterStep(true); window.scrollTo({top:0,behavior:'smooth'});
@@ -791,6 +907,8 @@ function startQuestion(){
 const curStep=()=>Q.steps[Q.si];
 function enterStep(first){ // viewer + caption bij het begin van een stap
   const s=curStep();
+  if(s==='mc'){ if(Q.dir==='f2n'){ show(Q); return; } stage(Q.kind==='hyd'?'Eerst het water tellen':'Eerst de atoomsoorten'); updateCaption(null,''); return; }
+  if(s==='cov'||s==='teken'){ if(viewer)viewer.clear(); stage('Teken eerst de structuurformule. Daarna zie je het molecuul in 3D.'); updateCaption(null,''); return; }
   if(s==='type'){ updateCaption(null,'<span class="small">Bepaal eerst: zout of moleculaire stof?</span>'); return; }
   if(s==='charge'){ if(viewer)viewer.clear(); stage('Eerst de lading uitrekenen'); updateCaption(null,'<span class="small">De deeltjes verschijnen als je de lading hebt gevonden.</span>'); return; }
   if(s==='build'){ if(viewer){viewer.clear();stage('Kies deeltjes. Ze verschijnen hier.');} updateCaption(null,buildCaption()); return; }
@@ -802,6 +920,7 @@ function restoreViewer(){
   const s=curStep();
   if(s==='build'){ viewer.clear(); stage(Object.values(Q.counts).some(n=>n>0)?null:'Kies deeltjes. Ze verschijnen hier.'); for(const k in Q.counts) for(let i=0;i<Q.counts[k];i++) viewer.addBuild(k,Q.kind==='salt'); updateCaption(null,buildCaption()); return; }
   if(s==='answer'&&((Q.dir==='f2n'&&!(isRomF2n(Q)&&!Q.steps.includes('charge')))||Q.steps.includes('build'))){ show(Q); if(Q.dir==='n2f') caption.innerHTML='<div class="hand">Schrijf nu de formule.</div>'; return; }
+  if(s==='mc'||s==='cov'||s==='teken'){ enterStep(); return; }
   viewer.clear(); stage(s==='charge'?'Eerst de lading uitrekenen':'Hier verschijnen de deeltjes'); updateCaption(null,'');
 }
 function advance(){
@@ -809,6 +928,9 @@ function advance(){
   const el=document.getElementById('st-'+curStep()); el&&el.scrollIntoView({behavior:'smooth',block:'nearest'});
 }
 function typeExplain(q){
+  if(q.kind==='hyd') return `Dit is een <b>zout met kristalwater</b>: een <b>hydraat</b>. Tussen de ionen van ${esc(saltName(q.cat,q.an))} zitten watermoleculen vast. Bij elke kleinste verhouding ionen ${q.water===1?'hoort':'horen'} er <b>${q.water}</b>.`;
+  if(q.kind==='eig') return (q.eig.twee?'Dit is een <b>element</b>, geen verbinding. Het bestaat uit moleculen van twee dezelfde atomen.':'Deze <b>moleculaire stof</b> heeft een <b>eigen naam</b> (triviale naam). Die maak je niet met voorvoegsels. Je moet hem kennen.')+(q.str?tekenSvg(q.str,HV.goed(q.str),{}):'');
+  if(q.kind==='str') return `Zo teken je dit molecuul met de <b>covalentie</b>: H 1, O en S 2, N en P 3, C en Si 4.${tekenSvg(q.str,HV.goed(q.str),{})}<span class="small">De tekening is plat. In het echt is het molecuul ruimtelijk: kijk in 3D.</span>`;
   if(q.kind==='mol'){
     const els=parseOrdered(q.formula).map(e=>e[0]);
     return `<div class="elchips">${els.map(e=>`<span class="elchip n">${e} ${NM[e][0]}</span>`).join('')}</div>
@@ -823,12 +945,12 @@ function typeExplain(q){
 }
 function renderQuestion(){
   const q=Q, N=round.qs.length;
-  const prompt=q.dir==='n2f'?esc(q.name):fmt(q.formula);
+  const teken=q.kind==='str', prompt=teken?(q.dir==='n2f'?fmt(q.formula):tekenSvg(q.str,HV.goed(q.str),{})):q.dir==='n2f'?esc(q.name):fmt(q.formula);
   const L=LEVELS.find(l=>l.id===round.level);
-  const kindTag=!q.cfg.type?`<div class="kind">${q.kind==='mol'?'moleculaire stof · alleen niet-metalen':'zout · bestaat uit ionen'}</div>`:'';
+  const kindTag=!q.cfg.type?`<div class="kind">${q.kind==='hyd'?'zout met kristalwater':q.kind==='eig'?(q.eig.twee?'element · moleculen van 2 atomen':'moleculaire stof met een eigen naam'):teken?esc(q.name)+(q.dir==='n2f'?' · alle bindingen als streepje':' · structuurformule'):q.kind==='mol'?'moleculaire stof · alleen niet-metalen':'zout · bestaat uit ionen'}</div>`:'';
   left.innerHTML=`
-   <div class="qhead"><span>${L?L.id+'. '+L.title:'Eigen mix'} · vraag ${round.i+1} van ${N}</span><span class="tag">${q.dir==='n2f'?'naam → formule':'formule → naam'}</span>${supportDots()}<span class="grow"></span><button class="link" id="stop">Stoppen</button></div>
-   <div class="prompt"><div class="ask">${q.dir==='n2f'?'Wat is de formule van':'Wat is de naam van'}</div><div class="big">${prompt}</div>${kindTag}</div>
+   <div class="qhead"><span>${L?L.id+'. '+L.title:'Eigen mix'} · vraag ${round.i+1} van ${N}</span><span class="tag">${teken?(q.dir==='n2f'?'molecuulformule → tekening':'tekening → molecuulformule'):q.dir==='n2f'?'naam → formule':'formule → naam'}</span>${supportDots()}<span class="grow"></span><button class="link" id="stop">Stoppen</button></div>
+   <div class="prompt"><div class="ask">${teken?(q.dir==='n2f'?'Teken de structuurformule van':'Wat is de molecuulformule van'):q.dir==='n2f'?'Wat is de formule van':'Wat is de naam van'}</div><div class="big">${prompt}</div>${kindTag}</div>
    ${q.steps.map(s=>`<div id="wrap-${s}"></div>`).join('')}<div class="actions" id="voorwrap"><button class="btn sec" type="button" id="voor">▶ Doe alles voor</button><span class="small">Deze vraag telt dan niet als foutloos.</span></div><div id="nextwrap"></div>`;
   $('#voor').onclick=doeVoor; toonVoor();
   $('#stop').onclick=()=>{Q=null;round=null;shown=null;renderOefen();};
@@ -848,7 +970,12 @@ async function doeVoor(){
     await wacht(300);
     while(actief()){
       const s=curStep();
-      if(s==='type'){ $(`#st-type [data-t="${q.kind==='mol'?'mol':'salt'}"]`).click(); await wacht(2500); }
+      if(s==='mc'){ $(`#st-mc [data-v="${q.mc.goed}"]`).click(); await wacht(2500); }
+      else if(s==='cov'){ for(const e of covEls(q)){ if(!actief()) break; const b=$(`#st-cov [data-el="${e}"] [data-v="${HV.COVALENTIE[e]}"]`); if(b&&!b.disabled) b.click(); await wacht(900); } await wacht(900); }
+      else if(s==='teken'){ const g=HV.goed(q.str); q.orde=q.orde.map(()=>0); renderTeken(q.si+1);
+        for(let k=0;k<g.length&&actief();k++) if(g[k]){ q.orde[k]=g[k]; q.nieuw=k; renderTeken(q.si+1); await wacht(700); }
+        if(!actief()) break; q.nieuw=null; q.revealed=true; renderTeken(q.si+1); const e=$('#fb-teken'); e.className='fb info'; e.innerHTML=tekenKlaar(); finish(true); }
+      else if(s==='type'){ $(`#st-type [data-t="${q.kind==='mol'?'mol':'salt'}"]`).click(); await wacht(2500); }
       else if(s==='charge'){
         const [,na]=saltCounts(q.cat,q.an);
         if(!q.chargeA){ $(`#o1 [data-v="${na*-q.an.q}"]`).click(); await wacht(2200); if(!actief()) break; }
@@ -858,7 +985,7 @@ async function doeVoor(){
         for(const k in want) for(let i=0;i<want[k]&&actief();i++){ $(`#st-build .pc[data-id="${k}"] .add`).click(); await wacht(700); }
         if(!actief()) break; $('#chk2').click(); await wacht(2200); }
       else { // antwoord: eerst typen, dan uitleggen
-        const t=q.dir==='n2f'?q.formula:q.name, f=$('#in3'); f.value='';
+        const t=q.dir==='n2f'||q.kind==='str'?q.formula:q.name, f=$('#in3'); f.value='';
         for(const c of t){ if(!actief()) break; const e=$('#in3'); e.value+=c; e.dispatchEvent(new Event('input')); await wacht(70); }
         if(!actief()) break;
         q.revealed=true; const e=$('#fb3'); e.className='fb info'; e.innerHTML=revealMsg(); finish(true); }
@@ -866,8 +993,79 @@ async function doeVoor(){
   } finally { if(voorLoopt===q) voorLoopt=null; if(Q===q) toonVoor(); }
 }
 function renderStep(i){ const s=Q.steps[i], n=i+1;
-  if(s==='type') renderType(n); else if(s==='charge') renderCharge(n); else if(s==='build') renderBuild(n); else renderAnswer(n); }
+  if(s==='mc') renderMc(n); else if(s==='cov') renderCov(n); else if(s==='teken') renderTeken(n); else if(s==='type') renderType(n); else if(s==='charge') renderCharge(n); else if(s==='build') renderBuild(n); else renderAnswer(n); }
 const stepDone=name=>Q.steps.indexOf(name)<Q.si||Q.done;
+
+/* ---------- havo/vwo: een keuzestap vooraf (watermoleculen tellen, atoomsoorten) ---------- */
+function maakMc(q){
+  if(q.kind==='hyd'){ const w=q.water, ops=q.dir==='n2f'?shuffle([w,...shuffle([2,3,4,5,6,7,8,9,10].filter(x=>x!==w)).slice(0,3)]).sort((a,b)=>a-b):shuffle([w,...shuffle([2,3,4,5,6,7,8,9,10].filter(x=>x!==w)).slice(0,3)]);
+    return q.dir==='n2f'?{titel:'Hoeveel watermoleculen?',hint:'Kijk naar het voorvoegsel vóór <i>hydraat</i>: di 2 · tri 3 · tetra 4 · penta 5 · hexa 6 · hepta 7 · octa 8 · nona 9 · deca 10.',opts:ops.map(x=>[x,x+' × H<sub>2</sub>O']),goed:w,uit:`<b>${HV.TEL[w]}</b> betekent ${w}. Er ${w===1?'hoort':'horen'} ${w} watermoleculen bij.`}
+      :{titel:'Welk voorvoegsel hoort bij het water?',hint:'Het getal ná de punt is het aantal watermoleculen. Di 2 · tri 3 · tetra 4 · penta 5 · hexa 6 · hepta 7 · octa 8 · nona 9 · deca 10.',opts:ops.map(x=>[x,HV.TEL[x]+'hydraat']),goed:w,uit:`Na de punt staat ${w} H<sub>2</sub>O: <b>${HV.TEL[w]}hydraat</b>.`}; }
+  const soort=f=>Object.keys(parseFormula(f)).sort().join(', '), g=soort(q.formula);
+  const ander=[...new Set(['H, O','H, N','C, H, O','H, N, O','H, O, S','H, O, P','H, S','N, O','C, H','O','H','N','Cl','Br','F','I'])].filter(x=>x!==g), dicht=ander.filter(x=>x.split(', ').length===g.split(', ').length);
+  const ops=shuffle([g,...shuffle([...dicht]).slice(0,2),...shuffle(ander.filter(x=>!dicht.includes(x))).slice(0,1)]);
+  return {titel:'Welke atoomsoorten zitten erin?',hint:q.eig.tip,opts:ops.map(x=>[x,x]),goed:g,uit:`In ${esc(q.name)} zit: ${g.split(', ').map(e=>`${e} (${ELNAME[e]})`).join(', ')}.`};
+}
+function renderMc(n){
+  const q=Q, m=q.mc, done=stepDone('mc');
+  $('#wrap-mc').innerHTML=`<section class="card step ${done?'done':''}" id="st-mc"><h3><span class="num">${n}</span>${m.titel}</h3>${hint(m.hint)}
+    <div class="opts">${m.opts.map(([v,t])=>`<button class="opt" type="button" data-v="${v}">${t}</button>`).join('')}</div><div class="fb" id="fb-mc"></div></section>`;
+  const bs=$('#st-mc').querySelectorAll('.opt'), fb=$('#fb-mc'), klaar=()=>{ bs.forEach(b=>{b.disabled=true;if(b.dataset.v===String(m.goed))b.classList.add('ok');}); fb.className='fb good'; fb.innerHTML='<b>Goed!</b> '+m.uit; };
+  if(done){ klaar(); return; }
+  bs.forEach(b=>b.onclick=()=>{ if(b.dataset.v===String(m.goed)){ klaar(); $('#st-mc').classList.add('done'); advance(); return; }
+    q.mist.mc++; b.classList.add('no'); b.disabled=true; fb.className='fb bad'; fb.innerHTML='<b>Niet goed.</b> '+m.hint; });
+}
+/* ---------- havo/vwo: covalentie per atoomsoort ---------- */
+const covEls=q=>Object.keys(parseFormula(q.formula));
+function renderCov(n){
+  const q=Q, els=covEls(q), done=stepDone('cov');
+  $('#wrap-cov').innerHTML=`<section class="card step ${done?'done':''}" id="st-cov"><h3><span class="num">${n}</span>Hoeveel bindingen maakt elk atoom?</h3>
+    ${hint('De covalentie is het aantal bindingen van een atoom. H, F, Cl, Br en I: 1. O en S: 2. N en P: 3. C en Si: 4.')}
+    ${els.map(e=>`<div class="covrow" data-el="${e}"><b>${e} <span class="small">${ELNAME[e]}</span></b><div class="opts">${[1,2,3,4].map(v=>`<button class="opt" type="button" data-v="${v}" aria-label="${ELNAME[e]}: ${v}">${v}</button>`).join('')}</div></div>`).join('')}
+    <div class="fb" id="fb-cov"></div></section>`;
+  const fb=(k,m)=>{const e=$('#fb-cov');e.className='fb '+k;e.innerHTML=m;}, vast=e=>$(`#st-cov [data-el="${e}"]`).querySelectorAll('.opt').forEach(b=>{b.disabled=true;if(+b.dataset.v===HV.COVALENTIE[e])b.classList.add('ok');});
+  const tekst=()=>'<b>Goed!</b> '+els.map(e=>`${e} maakt ${HV.COVALENTIE[e]} ${HV.COVALENTIE[e]===1?'binding':'bindingen'}`).join(', ')+'.';
+  els.forEach(e=>{ if(done||q.cov[e]) vast(e); }); if(done){ fb('good',tekst()); return; }
+  $('#st-cov').querySelectorAll('.opt').forEach(b=>b.onclick=()=>{ const e=b.closest('[data-el]').dataset.el, c=HV.COVALENTIE[e];
+    if(+b.dataset.v!==c){ q.mist.cov++; b.classList.add('no'); b.disabled=true; fb('bad',`<b>Niet goed.</b> Kijk in het periodiek systeem naar de groep van ${e}. ${ELNAME[e][0].toUpperCase()+ELNAME[e].slice(1)} staat ${c} ${c===1?'plek':'plekken'} vóór een edelgas.`); return; }
+    q.cov[e]=true; vast(e); if(els.every(x=>q.cov[x])){ fb('good',tekst()); $('#st-cov').classList.add('done'); advance(); } else fb('good','Klopt. Nu de volgende atoomsoort.'); });
+}
+/* ---------- havo/vwo: structuurformule tekenen ---------- */
+/* o.tel: laat bij elk atoom zien hoeveel bindingen er zijn; o.kies: de plekken zijn knoppen; o.nieuw: deze binding is net getekend; o.fout: dit atoom klopt niet */
+function tekenSvg(s,orde,o={}){
+  const p=HV.plan(s), Z=72, B=p.breed*Z, H=p.hoog*Z, X=a=>a.x*Z+Z/2, Y=a=>a.y*Z+Z/2, st=HV.stand(s,orde);
+  const lijnen=p.plekken.map(([i,j],k)=>{ const a=p.atomen[i], b=p.atomen[j], hor=a.y===b.y, n=orde[k], ax=X(a)+(hor?19:0), ay=Y(a)+(hor?0:19), bx=X(b)-(hor?19:0), by=Y(b)-(hor?0:19);
+    let uit=''; for(let m=0;m<n;m++){ const d=(m-(n-1)/2)*7; uit+=`<line class="bd" x1="${ax+(hor?0:d)}" y1="${ay+(hor?d:0)}" x2="${bx+(hor?0:d)}" y2="${by+(hor?d:0)}"/>`; }
+    if(!o.kies) return n?`<g class="${o.nieuw===k?'nieuw':''}">${uit}</g>`:'';
+    if(!n) uit=`<line class="plek" x1="${ax}" y1="${ay}" x2="${bx}" y2="${by}"/>`;
+    return `<g class="slot ${o.nieuw===k?'nieuw':''}" role="button" tabindex="0" data-k="${k}" aria-label="Tussen ${a.el} en ${b.el}, rij ${a.y+1}, plek ${a.x+1}: ${HV.SOORT_BINDING[n]}"><rect class="bk" x="${(X(a)+X(b))/2-21}" y="${(Y(a)+Y(b))/2-21}" width="42" height="42" rx="8"/>${uit}</g>`; }).join('');
+  const atomen=p.atomen.map((a,i)=>`<g class="${o.fout===i?'fout':o.tel&&st[i].nu===st[i].moet?'vol':''}"><circle class="kr" cx="${X(a)}" cy="${Y(a)}" r="18"/><text class="at" x="${X(a)}" y="${Y(a)+9}">${a.el}</text>${o.tel?`<text class="tel" x="${X(a)+25}" y="${Y(a)-16}">${st[i].nu}/${st[i].moet}</text>`:''}</g>`).join('');
+  const naam=p.plekken.map(([i,j],k)=>orde[k]?`${p.atomen[i].el}${['','–','=','≡'][orde[k]]}${p.atomen[j].el}`:'').filter(Boolean).join(', ')||'nog geen bindingen';
+  return `<svg class="bord ${o.klas||''}" viewBox="0 0 ${B} ${H}" style="max-width:${Math.round(B*(o.schaal||1))}px" ${o.kies?'role="group" aria-label="Tekenbord met atomen"':`role="img" aria-label="Structuurformule: ${naam}"`}>${lijnen}${atomen}</svg>`;
+}
+/* Een tekenbord in een vak: tik op een plek voor geen, een enkele, dubbele of drievoudige binding. */
+function tekenBord(vak,s,orde,o,bijWissel){
+  const teken=()=>{ vak.innerHTML=tekenSvg(s,orde,{...o,kies:true}); vak.querySelectorAll('.slot').forEach(g=>{ const wissel=()=>{ const k=+g.dataset.k; orde[k]=(orde[k]+1)%4; o={...o,fout:null}; teken(); vak.querySelector(`[data-k="${k}"]`).focus({preventScroll:true}); bijWissel&&bijWissel(); };
+    g.onclick=wissel; g.onkeydown=e=>{ if(e.key==='Enter'||e.key===' '){ e.preventDefault(); wissel(); } }; }); };
+  teken();
+}
+const tekenKlaar=()=>{ const p=HV.plan(Q.str), g=HV.goed(Q.str), d=g.map((o,k)=>o>1?`${p.atomen[p.plekken[k][0]].el} en ${p.atomen[p.plekken[k][1]].el} hebben een ${HV.SOORT_BINDING[o]}`:'').filter(Boolean); return `Elk atoom heeft zijn covalentie.${d.length?' '+d.join('. ')+'.':' Alle bindingen zijn enkel.'} Dit is <b>${esc(Q.name)}</b>. Rechts zie je het molecuul in 3D.`; };
+function renderTeken(n){
+  const q=Q, tel=q.cfg.hints==='show';
+  $('#wrap-teken').innerHTML=`<section class="card step ${q.done?'done':''}" id="st-teken"><h3><span class="num">${n}</span>Teken de bindingen</h3>
+    ${hint('Tik op een stippellijn. Eén keer is een enkele binding, nog een keer een dubbele, dan een drievoudige. Begin met één binding tussen de grote atomen. Heeft een atoom daarna te weinig? Maak dan een binding dubbel of drievoudig.')}
+    <div id="bord"></div>
+    <div class="actions"><button class="btn" type="button" id="chkT">Controleer</button><button class="btn sec" type="button" id="wisT">Alles weg</button><button class="link" type="button" id="toonT" ${q.mist.teken>=2&&!q.done?'':'hidden'}>Toon het antwoord</button></div>
+    <div class="fb" id="fb-teken"></div></section>`;
+  const vak=$('#bord'), fb=(k,m)=>{const e=$('#fb-teken');e.className='fb '+k;e.innerHTML=m;};
+  if(q.done||q.revealed||voorLoopt===q){ vak.innerHTML=tekenSvg(q.str,q.orde,{tel:true,nieuw:q.nieuw}); $('#st-teken').querySelectorAll('button').forEach(b=>b.disabled=true); if(q.done) fb(q.revealed?(q.voor?'info':'bad'):'good',(q.revealed?'':'<b>Goed!</b> ')+tekenKlaar()); return; }
+  tekenBord(vak,q.str,q.orde,{tel},()=>fb('',''));
+  $('#wisT').onclick=()=>{ q.orde.fill(0); renderTeken(n); };
+  $('#chkT').onclick=()=>{ const r=HV.controleer(q.str,q.orde);
+    if(r.ok){ q.done=true; renderTeken(n); finish(false); return; }
+    if(!r.leeg) q.mist.teken++; tekenBord(vak,q.str,q.orde,{tel:tel||q.mist.teken>1,fout:r.atoom},()=>fb('','')); fb(r.leeg?'hint':'bad',(r.leeg?'':'<b>Niet goed.</b> ')+r.msg); if(q.mist.teken>=2) $('#toonT').hidden=false; };
+  $('#toonT').onclick=()=>{ q.orde=[...HV.goed(q.str)]; q.revealed=true; q.done=true; renderTeken(n); finish(true); };
+}
 
 /* ---------- stap: zout of moleculair ---------- */
 function renderType(n){
@@ -905,7 +1103,7 @@ function renderCharge(n){
         <div class="opts" id="o1">${opts1.map(v=>`<button class="opt" data-v="${v}">${negStr(v)}</button>`).join('')}</div></div></div>
       <div class="cl" id="cl2" ${q.chargeA?'':'hidden'}><span class="ln">b</span><div>Dan zijn de positieve ionen samen <b>${posStr(neg)}</b>. Er ${nc===1?'is':'zijn'} <b>${nc}</b> ${c.nm}ion${nc>1?'en':''}.
         ${full&&nc>1?`<span class="small">Deel ${posStr(neg)} door ${nc}.</span>`:''} Eén ${c.nm}ion heeft lading:
-        <div class="opts" id="o2">${[1,2,3,4].map(v=>`<button class="opt" data-v="${v}">${posStr(v)}</button>`).join('')}</div></div></div>
+        <div class="opts" id="o2">${[...new Set([1,2,3,4,c.q])].map(v=>`<button class="opt" data-v="${v}">${posStr(v)}</button>`).join('')}</div></div></div>
     </div>
     <div class="fb" id="fb-charge"></div></section>`;
   const fb=(k,m)=>{const e=$('#fb-charge');e.className='fb '+k;e.innerHTML=m;};
@@ -935,7 +1133,7 @@ function buildCaption(){
 function totalCharge(){let s=0;for(const k in Q.counts)s+=ION[k].q*Q.counts[k];return s;}
 function renderBuild(n){
   const q=Q, salt=q.kind==='salt', wrap=$('#wrap-build'), locked=()=>stepDone('build');
-  const items=salt?IONS.filter(i=>!i.extra||S.extraIons):Object.keys(NM).filter(e=>e!=='H').map(e=>({id:e}));
+  const items=salt?IONS.filter(i=>ionMag(i)&&(q.group==='meer'||!HV.isExtra(i)||!hv())&&!i.vwo):Object.keys(NM).filter(e=>e!=='H').map(e=>({id:e}));
   const chip=i=>{ const k=q.counts[i.id]||0; const cls=salt?(i.q>0?'c':'a'):'at';
     const lab=salt?ionHTML(i):`${i.id} <span class="small" style="font-weight:400">${NM[i.id][0]}</span>`;
     return `<span class="pc ${cls} ${k?'has':''}" data-id="${i.id}"><button class="add" title="voeg ${salt?ionName(i):NM[i.id][0]+'atoom'} toe">${lab}</button><span class="cnt">${k}</span><button class="min" aria-label="− één ${salt?i.f+qStr(i.q):i.id} weghalen">−</button></span>`; };
@@ -1013,11 +1211,13 @@ function checkBuild(auto){
 
 /* ---------- stap: antwoord ---------- */
 function renderAnswer(n){
-  const q=Q, wrap=$('#wrap-answer'), f=q.dir==='n2f';
+  const q=Q, wrap=$('#wrap-answer'), f=q.dir==='n2f'||q.kind==='str';
   wrap.innerHTML=`
    <section class="card step ${q.done?'done':''}" id="st-answer">
      <h3><span class="num">${n}</span>${f?'Schrijf de formule':'Schrijf de naam'}</h3>
-     ${hint(f?(q.kind==='salt'?'Eerst het positieve ion, dan het negatieve. Haakjes om een samengesteld ion dat vaker voorkomt.':'Symbolen in de volgorde van de naam, het aantal klein erachter.')
+     ${hint(q.kind==='hyd'?(f?'Schrijf eerst het zout. Dan een punt, het aantal watermoleculen en H<sub>2</sub>O. Typ gewoon een punt: die wordt vanzelf goed gezet.':'Naam van het zout + voorvoegsel + hydraat.')
+        :q.kind==='eig'?q.eig.tip:q.kind==='str'?'Tel elke atoomsoort in de tekening. Zet C vooraan, dan H, dan de rest.'
+        :f?(q.kind==='salt'?'Eerst het positieve ion, dan het negatieve. Haakjes om een samengesteld ion dat vaker voorkomt.':'Symbolen in de volgorde van de naam, het aantal klein erachter.')
         :(q.kind==='salt'?'Naam positief ion + naam negatief ion. Geen voorvoegsels'+(needsRoman(q.cat)?', wel een Romeins cijfer voor de lading.':'.'):'Voorvoegsel + naam eerste atoom + voorvoegsel + -ide-naam van het tweede atoom.'))}
      <form class="inrow" id="f3" autocomplete="off">
        <input id="in3" aria-label="${f?'formule':'naam'}" placeholder="${f?'Typ de formule':'Typ de naam'}" spellcheck="false" autocapitalize="off" value="${esc(q.typed||'')}">
@@ -1043,12 +1243,15 @@ function renderAnswer(n){
 }
 function doneMsg(){ const q=Q; return `${fmt(q.formula)} heet <b>${esc(q.name)}</b>.`+(q.alts&&q.alts.length?` <span class="small">(Ook goed: ${q.alts.map(esc).join(', ')}.)</span>`:''); }
 function revealMsg(){ const q=Q; let why='';
-  if(q.kind==='salt'){ const [nc,na]=saltCounts(q.cat,q.an);
+  if(q.kind==='hyd') why=`${cap(saltName(q.cat,q.an))} is ${fmt(saltFormula(q.cat,q.an))}. ${cap(HV.TEL[q.water])} betekent ${q.water}: er horen ${q.water} watermoleculen bij.`;
+  else if(q.kind==='eig') why=q.eig.tip;
+  else if(q.kind==='str') why='Tel de atomen in de tekening: '+Object.entries(parseFormula(q.formula)).map(([e,k])=>k+' × '+e).join(', ')+'.';
+  else if(q.kind==='salt'){ const [nc,na]=saltCounts(q.cat,q.an);
     why=`${nc} × ${ionHTML(q.cat)} (${ionName(q.cat)}) en ${na} × ${ionHTML(q.an)} (${ionName(q.an)}) geven samen lading 0.`;
     if(q.formula.includes('(')) why+=' Een samengesteld ion dat meer dan één keer voorkomt, zet je tussen haakjes.';
     if(needsRoman(q.cat)) why+=` Het Romeinse cijfer (${q.cat.rom}) is de lading van het ${q.cat.nm}ion.`;
   } else why=parseOrdered(q.formula).map(([e,n],i)=>`${n} × ${e} → ${i===0?(n>1?PRE[n]:'(geen voorvoegsel)'):PRE[n]} + ${NM[e][i===0?0:1]}`).join('; ')+'.';
-  return `Het antwoord is <b>${q.dir==='n2f'?fmt(q.formula):esc(q.name)}</b>. ${why}`; }
+  return `Het antwoord is <b>${q.dir==='n2f'||q.kind==='str'?fmt(q.formula):esc(q.name)}</b>. ${why}`; }
 function adapt(clean){
   if(round.level==='mix') return '';
   const i=SUPPORT.indexOf(round.support);
@@ -1059,8 +1262,8 @@ function adapt(clean){
 }
 function finish(revealed){
   const q=Q; q.done=true; q.revealed=revealed;
-  document.querySelectorAll('#st-answer input,#st-answer button').forEach(b=>b.disabled=true); $('#st-answer').classList.add('done');
-  const m=q.mist, clean=!revealed&&!q.voor&&m.type+m.charge+m.build+m.answer===0;
+  document.querySelectorAll('#st-answer input,#st-answer button').forEach(b=>b.disabled=true); const einde=$('#st-answer')||$('#st-teken'); einde.classList.add('done');
+  const m=q.mist, clean=!revealed&&!q.voor&&Object.values(m).every(x=>!x);
   round.results.push({q,clean,revealed:revealed||!!q.voor,support:round.support}); tally.tot++; if(clean)tally.ok++; setScore();
   q.adapt=adapt(clean);
   if(viewer){ if(shown!==q) show(q); else updateCaption(q,''); }
@@ -1079,11 +1282,11 @@ function renderSummary(){
   const L=LEVELS.find(l=>l.id===round.level);
   let verdict='';
   if(L&&!round.saved){ const p=PROG[L.id]||{}; p.best=Math.max(p.best||0,clean); if(clean>=MASTER) p.mastered=true; PROG[L.id]=p; saveProg(); round.saved=true; }
-  if(L){ const nextL=LEVELS.find(l=>l.id===L.id+1);
+  if(L){ const nextL=levels().find(l=>l.id===L.id+1);
     verdict=clean>=MASTER?`<div class="fb good"><b>Onderdeel gehaald!</b> ${nextL?`Ga door naar ${nextL.id}. ${nextL.title}.`:'Je beheerst alles. Blijf af en toe oefenen met de mix.'}</div>`
       :`<div class="fb bad">Nog niet gehaald: je hebt ${MASTER} van de ${ROUND_LEN} vragen foutloos nodig. Oefen dit onderdeel nog een keer.</div>`; }
-  const why=r=>{const m=r.q.mist,t=[];if(m.type)t.push('zout/moleculair');if(m.charge)t.push('lading');if(m.build)t.push('deeltjes');if(m.answer)t.push(r.q.dir==='n2f'?'formule':'naam');return (t.length?'fout bij: '+t.join(', '):'')+(L?` <span class="small">(${SUP_LABEL[r.support].toLowerCase()})</span>`:'');};
-  const nextL=L&&clean>=MASTER?LEVELS.find(l=>l.id===L.id+1):null;
+  const why=r=>{const m=r.q.mist,t=[];if(m.type)t.push('zout/moleculair');if(m.charge)t.push('lading');if(m.build)t.push('deeltjes');if(m.mc)t.push(r.q.kind==='hyd'?'aantal watermoleculen':'atoomsoorten');if(m.cov)t.push('covalentie');if(m.teken)t.push('tekening');if(m.answer)t.push(r.q.dir==='n2f'||r.q.kind==='str'?'formule':'naam');return (t.length?'fout bij: '+t.join(', '):'')+(L?` <span class="small">(${SUP_LABEL[r.support].toLowerCase()})</span>`:'');};
+  const nextL=L&&clean>=MASTER?levels().find(l=>l.id===L.id+1):null;
   left.innerHTML=`<section class="card" style="display:grid;gap:14px">
     <h2>Resultaat${L?': '+L.title:''}</h2>
     <div class="sumgrid"><div><b>${clean}</b>foutloos</div><div><b>${fix}</b>na verbeteren</div><div><b>${rev}</b>antwoord bekeken</div></div>
@@ -1097,15 +1300,17 @@ function renderSummary(){
 
 /* ---------- vrij proberen ---------- */
 let verkenSel='salt:Al|SO4', uitlegSel='salt:Ca|NO3', uitlegCustom=false;
-function stofOptions(sel){ const opt=(v,t)=>`<option value="${v}" ${v===sel?'selected':''}>${t}</option>`;
-  return `<optgroup label="Moleculaire stoffen">${MOLS.map(m=>opt('mol:'+m.f,uniF(m.f)+' – '+m.n)).join('')}</optgroup><optgroup label="Zouten">${allSalts().map(x=>opt('salt:'+x.cat.id+'|'+x.an.id,uniF(x.formula)+' – '+x.name)).join('')}</optgroup>`; }
+/* metStappen: laat stoffen weg waarvoor geen stap-voor-stap-uitleg bestaat */
+function stofOptions(sel,metStappen){ const opt=(v,t)=>`<option value="${v}" ${v===sel?'selected':''}>${t}</option>`;
+  return `<optgroup label="Moleculaire stoffen">${MOLS.map(m=>opt('mol:'+m.f,uniF(m.f)+' – '+m.n)).join('')}</optgroup><optgroup label="Zouten">${allSalts().map(x=>opt('salt:'+x.cat.id+'|'+x.an.id,uniF(x.formula)+' – '+x.name)).join('')}</optgroup>`
+  +(hv()?[['hyd','Hydraten'],['eig','Stoffen met een eigen naam'],['str','Structuurformules']].map(([g,n])=>`<optgroup label="${n}">${hvItems().filter(x=>x.group===g&&!(metStappen&&x.kind==='eig'&&!x.str)).map(x=>opt(x.key,uniF(x.formula)+' – '+x.name)).join('')}</optgroup>`).join(''):''); }
+const aantalStoffen=()=>MOLS.length+allSalts().length+hvItems().length;
 const FREE={mode:'salt',counts:{}};
 function renderVerken(){
-  const sal=allSalts(); const opt=(v,t)=>`<option value="${v}" ${v===verkenSel?'selected':''}>${t}</option>`;
-  left.innerHTML=`<section class="card" style="display:grid;gap:12px">
+    left.innerHTML=`<section class="card" style="display:grid;gap:12px">
     <h2>Vrij proberen</h2>
     <p style="margin:0">Hier zijn geen opgaven en geen score. Bekijk een stof, of bouw zelf een stof met deeltjes.</p>
-    <div class="pick"><label for="vsel" class="picklabel">Kies een stof <span>(${MOLS.length+sal.length} stoffen)</span></label>
+    <div class="pick"><label for="vsel" class="picklabel">Kies een stof <span>(${aantalStoffen()} stoffen)</span></label>
     <p id="vselhelp">Tik op het menu en kies een stof. Of blader met ← en →.</p>
     <div class="pickrow"><button class="btn sec" type="button" id="vprev" aria-label="Vorige stof">←</button>
     <select id="vsel" aria-describedby="vselhelp">${stofOptions(verkenSel)}</select>
@@ -1114,21 +1319,22 @@ function renderVerken(){
     <div class="actions"><button class="btn sec" type="button" id="vexplain">Leg deze stof stap voor stap uit</button></div></section>
   <section class="card free" id="free"></section>`;
   const go=()=>{ verkenSel=$('#vsel').value; const it=itemFrom(verkenSel); show(it);
-    $('#vinfo').innerHTML=`<div class="fb info">${typeExplain(it)}</div>`; };
+    $('#vinfo').innerHTML=`<div class="fb info">${typeExplain(it)}</div>`; $('#vexplain').hidden=it.kind==='eig'&&!it.str; };
   const stepPick=d=>{ const sel=$('#vsel'), n=sel.options.length; sel.selectedIndex=(sel.selectedIndex+d+n)%n; go(); };
   $('#vexplain').onclick=()=>{ uitlegSel=verkenSel; uitlegCustom=true; $('#tab-uitleg').click(); const w=document.getElementById('walk'); if(w) w.scrollIntoView({behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'auto':'smooth',block:'start'}); };
   $('#vsel').onchange=go; $('#vprev').onclick=()=>stepPick(-1); $('#vnext').onclick=()=>stepPick(1); go();
   renderFree(false);
 }
 function renderFree(clearView=true){
+  if(FREE.mode==='str'){ renderTekenVrij(clearView); return; }
   const salt=FREE.mode==='salt';
-  const items=salt?IONS.filter(i=>!i.extra||S.extraIons):Object.keys(NM).filter(e=>e!=='H').map(e=>({id:e}));
+  const items=salt?IONS.filter(ionMag):Object.keys(NM).filter(e=>e!=='H'||hv()).map(e=>({id:e}));
   const chip=i=>{ const k=FREE.counts[i.id]||0; const cls=salt?(i.q>0?'c':'a'):'at';
     const lab=salt?ionHTML(i):`${i.id} <span class="small" style="font-weight:400">${NM[i.id][0]}</span>`;
     return `<span class="pc ${cls} ${k?'has':''}" data-id="${i.id}"><button class="add" type="button" title="voeg ${salt?ionName(i):NM[i.id][0]+'atoom'} toe">${lab}</button><span class="cnt">${k}</span><button class="min" type="button" aria-label="− één ${salt?i.f+qStr(i.q):i.id} weghalen">−</button></span>`; };
-  $('#free').innerHTML=`<div class="kop"><h2>Bouw zelf een stof</h2><details class="info"><summary aria-label="Welke stoffen herkent de app?"><span aria-hidden="true">?</span></summary><div><p>Bij zouten herkent de app elke combinatie van één soort positief ion en één soort negatief ion met totale lading 0. Staat het zout niet in Binas, dan zegt de app dat.</p><p>Bij moleculen kent de app ${MOLS.length} stoffen. Je ziet ze in de keuzelijst bij <b>Kies een stof</b>.</p></div></details></div>
+  $('#free').innerHTML=`<div class="kop"><h2>Bouw zelf een stof</h2><details class="info"><summary aria-label="Welke stoffen herkent de app?"><span aria-hidden="true">?</span></summary><div><p>Bij zouten herkent de app elke combinatie van één soort positief ion en één soort negatief ion met totale lading 0. Bestaat het zout niet, dan zegt de app dat.</p><p>Bij moleculen kent de app ${vrijMols().length} stoffen. Je ziet ze in de keuzelijst bij <b>Kies een stof</b>.</p></div></details></div>
     <p style="margin:0">Kies deeltjes. Rechts zie je ze verschijnen. De app vertelt welke stof je hebt gebouwd.</p>
-    <span class="seg" role="group" aria-label="Wat wil je bouwen?"><button type="button" data-m="salt" aria-pressed="${salt}">Een zout (ionen)</button><button type="button" data-m="mol" aria-pressed="${!salt}">Een molecuul (atomen)</button></span>
+    <span class="seg" role="group" aria-label="Wat wil je bouwen?"><button type="button" data-m="salt" aria-pressed="${salt}">Een zout (ionen)</button><button type="button" data-m="mol" aria-pressed="${!salt}">Een molecuul (atomen)</button>${hv()?'<button type="button" data-m="str" aria-pressed="false">Een structuurformule</button>':''}</span>
     <div class="palette">${salt?`<div class="row"><span class="lbl">Positieve ionen</span>${items.filter(i=>i.q>0).map(chip).join('')}</div>
       <div class="row"><span class="lbl">Negatieve ionen</span>${items.filter(i=>i.q<0).map(chip).join('')}</div>`
       :`<div class="row"><span class="lbl">Niet-metaalatomen</span>${items.map(chip).join('')}</div>`}</div>
@@ -1137,7 +1343,7 @@ function renderFree(clearView=true){
     <div class="fb" id="ffb"></div>`;
   $('#free').querySelectorAll('[data-m]').forEach(b=>b.onclick=()=>{ FREE.mode=b.dataset.m; FREE.counts={}; renderFree(); });
   $('#free').querySelectorAll('.pc').forEach(p=>{ const id=p.dataset.id;
-    p.querySelector('.add').onclick=()=>{ if((FREE.counts[id]||0)>=6){ fb('bad','Maximaal 6 van één soort.'); return; } if(!Object.keys(FREE.counts).length&&viewer) viewer.clear();
+    p.querySelector('.add').onclick=()=>{ const max=id==='H'?12:6; if((FREE.counts[id]||0)>=max){ fb('bad',`Maximaal ${max} van één soort.`); return; } if(!Object.keys(FREE.counts).length&&viewer) viewer.clear();
       FREE.counts[id]=(FREE.counts[id]||0)+1; if(viewer){ stage(null); viewer.addBuild(id,salt); } sync(); };
     p.querySelector('.min').onclick=()=>{ if(!FREE.counts[id]) return; FREE.counts[id]--; if(!FREE.counts[id]) delete FREE.counts[id]; viewer&&viewer.removeBuild(id); sync(); }; });
   $('#fclr').onclick=()=>{ FREE.counts={}; viewer&&viewer.clear(); sync(); };
@@ -1153,14 +1359,14 @@ function renderFree(clearView=true){
       if(cs.length>1||as.length>1){ fb('bad','Gebruik één soort positief ion en één soort negatief ion.'); return; }
       if(t!==0){ fb('bad',`De totale lading is ${t>0?'+'+t:'−'+(-t)}. Voeg ionen toe of haal ze weg tot de lading 0 is.`); return; }
       const c=ION[cs[0]], a=ION[as[0]], [nc,na]=saltCounts(c,a), k=FREE.counts[c.id]/nc;
-      if(EXCLUDE.has(c.id+'|'+a.id)){ fb('bad',`De lading is 0, maar ${esc(saltName(c,a))} staat in Binas tabel 35 niet als bestaand zout.`); return; }
+      if(HV.isExtra(c)||HV.isExtra(a)?hv()&&!HV.magHV(c,a):EXCLUDE.has(c.id+'|'+a.id)){ fb('bad',`De lading is 0, maar ${esc(saltName(c,a))} is geen zout dat je tegenkomt.`); return; }
       const extra=k>1?` Je hebt ${k} keer de kleinste verhouding gebouwd. De formule geeft altijd de kleinste verhouding.`:'';
       fb('good',`<b>Lading 0!</b> Je hebt <b>${esc(saltName(c,a))}</b> gebouwd: ${fmt(saltFormula(c,a))}.${extra}`);
       if(viewer&&k===1) viewer.arrangeSalt(c,a,nc,na);
       caption.innerHTML=`<div><span class="f">${fmt(saltFormula(c,a))}</span> · ${esc(saltName(c,a))}</div><div class="hand">${nc} × ${ionHTML(c)} en ${na} × ${ionHTML(a)}: samen lading 0.</div>`;
     } else {
       if(!ks.length){ $('#ffb').className='fb'; $('#ffb').innerHTML='Kies atomen.'; if(!init) caption.innerHTML='<div class="hand">Bouw een molecuul van niet-metaalatomen.</div>'; return; }
-      const m=MOLS.find(x=>{ const p=parseFormula(x.f); return Object.keys(p).length===ks.length&&ks.every(k=>p[k]===FREE.counts[k]); });
+      const m=vrijMols().find(x=>{ const p=parseFormula(x.f); return Object.keys(p).length===ks.length&&ks.every(k=>p[k]===FREE.counts[k]); });
       const txt=ks.map(k=>`${FREE.counts[k]} × ${k}`).join(' + ');
       if(m){ fb('good',`Je hebt een molecuul <b>${esc(m.n)}</b> gebouwd: ${fmt(m.f)}.`); if(viewer) viewer.arrangeMolecule(m);
         caption.innerHTML=`<div><span class="f">${fmt(m.f)}</span> · ${esc(m.n)}</div><div class="hand">${txt}</div>`; }
@@ -1171,21 +1377,42 @@ function renderFree(clearView=true){
   if(clearView!==false&&viewer){ viewer.clear(); stage(null); for(const k in FREE.counts) for(let i=0;i<FREE.counts[k];i++) viewer.addBuild(k,salt); }
   sync(clearView===false);
 }
+/* alle moleculen die de app bij het bouwen herkent; op havo/vwo ook die met een eigen naam of een structuurformule */
+function vrijMols(){ const uit=[...MOLS], f=new Set(MOLS.map(m=>m.f)); if(hv()) for(const x of hvItems()) if(x.mol&&!f.has(x.mol.f)&&!(x.eig&&x.eig.ook)){ f.add(x.mol.f); uit.push(x.mol); } return uit; }
+let tekenKeuze=null, tekenOrde=null;
+function renderTekenVrij(clearView){
+  tekenKeuze=tekenKeuze||HV.STRUCTUREN.find(s=>s.naam==='methanal'); tekenOrde=tekenOrde||HV.plan(tekenKeuze).plekken.map(()=>0);
+  $('#free').innerHTML=`<h2>Bouw zelf een stof</h2><p style="margin:0">Kies een molecuul en teken de bindingen. Bij elk atoom zie je hoeveel bindingen het heeft en hoeveel het er nodig heeft.</p>
+    <span class="seg" role="group" aria-label="Wat wil je bouwen?"><button type="button" data-m="salt" aria-pressed="false">Een zout (ionen)</button><button type="button" data-m="mol" aria-pressed="false">Een molecuul (atomen)</button><button type="button" data-m="str" aria-pressed="true">Een structuurformule</button></span>
+    <label for="tsel" class="picklabel">Welk molecuul teken je?</label><select id="tsel">${HV.STRUCTUREN.map(s=>`<option value="${s.id}" ${s===tekenKeuze?'selected':''}>${uniF(s.f)} – ${s.naam}</option>`).join('')}</select>
+    <p class="hand" style="margin:0">Tik op een stippellijn: enkel, dubbel, drievoudig en weer weg.</p><div id="tbord"></div>
+    <div class="actions"><button class="btn sec" type="button" id="twis">Alles weg</button></div><div class="fb" id="tfb" aria-live="polite"></div>`;
+  $('#free').querySelectorAll('[data-m]').forEach(b=>b.onclick=()=>{ FREE.mode=b.dataset.m; FREE.counts={}; renderFree(); });
+  $('#tsel').onchange=e=>{ tekenKeuze=HV.STRUCTUREN.find(s=>s.id===e.target.value); tekenOrde=null; renderTekenVrij(); $('#tsel').focus(); };
+  $('#twis').onclick=()=>{ tekenOrde=null; renderTekenVrij(); };
+  const kijk=()=>{ const r=HV.controleer(tekenKeuze,tekenOrde), e=$('#tfb'); e.className='fb '+(r.ok?'good':'info'); e.innerHTML=r.ok?`<b>Klaar!</b> Elk atoom heeft zijn covalentie. Dit is ${esc(tekenKeuze.naam)}.`:r.msg;
+    if(r.ok) show(strItem(tekenKeuze)); };
+  tekenBord($('#tbord'),tekenKeuze,tekenOrde,{tel:true},kijk);
+  if(clearView!==false){ viewer&&viewer.clear(); stage('Is de tekening klaar? Dan zie je het molecuul in 3D.'); caption.innerHTML=''; }
+  if(tekenOrde.some(o=>o)) kijk();
+}
 function itemFrom(key){ const [k,v]=key.split(':');
+  if(k==='hyd'||k==='eig'||k==='str') return hvItems().find(x=>x.key===key);
   if(k==='mol'){const m=MOLS.find(x=>x.f===v);return {kind:'mol',mol:m,formula:m.f,name:m.n,alts:[]};}
   const [c,a]=v.split('|'); const C=ION[c],A=ION[a]; return {kind:'salt',cat:C,an:A,formula:saltFormula(C,A),name:saltName(C,A),alts:saltAlts(C,A)}; }
 
 /* ---------- uitleg ---------- */
 function renderUitleg(){
-  const pos=IONS.filter(i=>i.q>0&&!i.extra), neg=IONS.filter(i=>i.q<0);
+  const pos=IONS.filter(i=>i.q>0&&!i.hv&&!i.extra), neg=IONS.filter(i=>i.q<0&&!i.hv), pos2=IONS.filter(i=>i.q>0&&(i.hv||HV_TOCH.includes(i.id))), neg2=IONS.filter(i=>i.q<0&&i.hv);
+  const ionRij=i=>`<li><span>${ionHTML(i)}</span><span>${ionName(i)}${i.alt&&i.hv?' (ethanoaation)':''}${i.vwo?' <span class="nivlabel">vwo</span>':''}</span></li>`;
   const see=(key,txt)=>`<button class="see" data-see="${key}">${txt}</button>`;
   const cells=[]; for(const z in PS_NAMES){const [p,g]=psPos(z);const [s,n]=PS_NAMES[z];
-    cells.push(`<div class="${isMetal(s)?'m':'n'} ${SYLLABUS.has(s)?'':'x'}" style="grid-row:${p};grid-column:${g}" title="${n} (${z})"><b>${s}</b>${z}</div>`);}
-  const EX=FL_WALK(), CI=EX.length;
+    cells.push(`<div class="${isMetal(s)?'m':'n'} ${SYLLABUS.has(s)||(hv()&&SYLLABUS_HV.has(s))?'':'x'}" style="grid-row:${p};grid-column:${g}" title="${n} (${z})"><b>${s}</b>${z}</div>`);}
+  const EX=[...FL_WALK(),...extraWalks()], CI=EX.length;
   EX.push({label:'Andere stof kiezen',custom:true,steps:flWalkSteps(itemFrom(uitlegSel))});
-  const pickHTML=`<div class="pick" id="wpick" hidden><label for="wsel" class="picklabel">Kies een stof <span>(${MOLS.length+allSalts().length} stoffen)</span></label>
+  const pickHTML=`<div class="pick" id="wpick" hidden><label for="wsel" class="picklabel">Kies een stof</label>
     <p id="wselhelp">De app legt de naam en de formule van de gekozen stof stap voor stap uit.</p>
-    <div class="pickrow"><button class="btn sec" type="button" id="wprev2" aria-label="Vorige stof">←</button><select id="wsel" aria-describedby="wselhelp">${stofOptions(uitlegSel)}</select><button class="btn sec" type="button" id="wnext2" aria-label="Volgende stof">→</button></div></div>`;
+    <div class="pickrow"><button class="btn sec" type="button" id="wprev2" aria-label="Vorige stof">←</button><select id="wsel" aria-describedby="wselhelp">${stofOptions(uitlegSel,true)}</select><button class="btn sec" type="button" id="wnext2" aria-label="Volgende stof">→</button></div></div>`;
   left.innerHTML=`<div class="uitleg">${walkHTML(EX,'Stap voor stap',pickHTML)}
    <section class="card" style="display:grid;gap:10px"><h2>Zout of moleculaire stof?</h2>
     <p class="hand" style="margin:0">Kijk eerst naar de atoomsoorten. Dat bepaalt hoe je de naam maakt.</p>
@@ -1196,7 +1423,7 @@ function renderUitleg(){
     <p class="small" style="margin:0">Let op: ook sommige elementen bestaan uit moleculen, zoals O<sub>2</sub>, N<sub>2</sub> en Cl<sub>2</sub>. Die zijn geen verbinding.</p>
    </section>
    <section class="card" style="display:grid;gap:10px"><h2>Moleculaire stoffen: naam en formule</h2>
-    <div class="cols2"><div class="tbl"><table><tr><th>aantal</th><th>voorvoegsel</th></tr>${[1,2,3,4,5].map(n=>`<tr><td>${n}</td><td>${PRE[n]}</td></tr>`).join('')}</table></div>
+    <div class="cols2"><div class="tbl"><table><tr><th>aantal</th><th>voorvoegsel</th></tr>${(hv()?[1,2,3,4,5,6,7,8,9,10]:[1,2,3,4,5]).map(n=>`<tr><td>${n}</td><td>${HV.TEL[n]}</td></tr>`).join('')}</table></div>
     <div class="tbl"><table><tr><th>atoom</th><th>vooraan</th><th>achteraan</th></tr>${['C','N','O','F','P','S','Cl','Br','I','Si'].map(e=>`<tr><td><b>${e}</b></td><td>${NM[e][0]}</td><td>${NM[e][1]}</td></tr>`).join('')}</table></div></div>
     <ol class="steps"><li>Noem de atomen in de volgorde van de formule.</li><li>Het laatste atoom krijgt de <b>-ide</b>-naam (zuurstof → oxide).</li><li>Zet voor elk atoom het voorvoegsel voor het aantal. Is er maar één van het <b>eerste</b> atoom? Dan geen voorvoegsel. Bij het laatste atoom zeg je wél mono.</li></ol>
     <p style="margin:0">${see('mol:CO','CO koolstofmono-oxide')} · ${see('mol:P2O5','P₂O₅ difosforpentaoxide')} · ${see('mol:PCl3','PCl₃ fosfortrichloride')}</p>
@@ -1207,6 +1434,22 @@ function renderUitleg(){
     <div><b>Negatieve ionen</b><ul>${neg.map(i=>`<li><span>${ionHTML(i)}</span><span>${ionName(i)}</span></li>`).join('')}</ul></div></div>
     <p class="small" style="margin:0">Samengestelde ionen (NH<sub>4</sub><sup>+</sup>, OH<sup>−</sup>, NO<sub>3</sub><sup>−</sup>, CO<sub>3</sub><sup>2−</sup>, SO<sub>4</sub><sup>2−</sup>, PO<sub>4</sub><sup>3−</sup>) zijn een groepje atomen met samen één lading. ${see('salt:NH4|NO3','NH₄NO₃ bekijken')}</p>
    </section>
+   ${hv()?`<section class="card" style="display:grid;gap:10px"><h2>Meer ionen ${HVLABEL()}</h2>
+    <div class="ions"><div><b>Positieve ionen</b><ul>${pos2.map(ionRij).join('')}</ul></div><div><b>Negatieve ionen</b><ul>${neg2.map(ionRij).join('')}</ul></div></div>
+    <p class="small" style="margin:0">Kwik(I) komt in stoffen altijd in paren voor (Hg<sub>2</sub><sup>2+</sup>). Daarom oefen je hier alleen met kwik(II).</p>
+    <p style="margin:0">${see('salt:Mg|HCO3','Mg(HCO₃)₂')} · ${see('salt:Na|SO3','Na₂SO₃')} · ${see('salt:Ca|Ac','Ca(CH₃COO)₂')} · ${see('salt:Pb4|O','PbO₂ lood(IV)oxide')}</p>
+   </section>
+   <section class="card" style="display:grid;gap:10px"><h2>Stoffen met een eigen naam ${HVLABEL()}</h2>
+    <p class="hand" style="margin:0">Deze namen maak je niet met voorvoegsels. Leer ze uit je hoofd.</p>
+    <div class="cols2"><div class="tbl"><table><tr><th>naam</th><th>formule</th></tr>${HV.EIGEN.filter(e=>!e.twee).map(e=>`<tr><td>${e.n}</td><td>${see('eig:'+e.f,uniF(e.f))}</td></tr>`).join('')}</table></div>
+    <div class="tbl"><table><tr><th>element</th><th>formule</th></tr>${HV.EIGEN.filter(e=>e.twee).map(e=>`<tr><td>${e.n}</td><td>${see('eig:'+e.f,uniF(e.f))}</td></tr>`).join('')}</table></div></div>
+   </section>
+   <section class="card" style="display:grid;gap:10px"><h2>Covalentie en structuurformule ${HVLABEL()}</h2>
+    <div class="tbl"><table><tr><th>groep</th><th>atomen</th><th>covalentie</th></tr><tr><td>1</td><td>H</td><td>1</td></tr><tr><td>14</td><td>C, Si</td><td>4</td></tr><tr><td>15</td><td>N, P</td><td>3</td></tr><tr><td>16</td><td>O, S</td><td>2</td></tr><tr><td>17</td><td>F, Cl, Br, I</td><td>1</td></tr></table></div>
+    <ol class="steps"><li>Zoek de covalentie van elk atoom op.</li><li>Zet atomen met een hoge covalentie in het midden.</li><li>Teken eerst tussen alle buren één binding.</li><li>Mist een atoom nog bindingen? Maak een binding dubbel of drievoudig.</li></ol>
+    <p style="margin:0">${see('str:'+HV.STRUCTUREN.find(s=>s.naam==='koolstofdioxide').id,'CO₂')} · ${see('str:'+HV.STRUCTUREN.find(s=>s.naam==='stikstof').id,'N₂')} · ${see('str:'+HV.STRUCTUREN.find(s=>s.naam==='etheen').id,'C₂H₄')}</p>
+    <p class="small" style="margin:0">Eén molecuulformule kan bij meer tekeningen horen: C<sub>2</sub>H<sub>6</sub>O is ${see('str:'+HV.STRUCTUREN.find(s=>s.naam==='ethanol').id,'ethanol')} of ${see('str:'+HV.STRUCTUREN.find(s=>s.naam==='methoxymethaan').id,'methoxymethaan')}. Sommige moleculen, zoals SO<sub>3</sub> en PCl<sub>5</sub>, houden zich niet aan deze covalenties.</p>
+   </section>`:''}
    <section class="card" style="display:grid;gap:10px"><h2>Stappenplan formule van een zout</h2>
     <ol class="steps"><li><b>Positief ion</b> kiezen (metaalion of NH<sub>4</sub><sup>+</sup>).</li><li><b>Negatief ion</b> kiezen (niet-metaalion of samengesteld ion).</li><li><b>Maak de lading 0</b>: kies de kleinste aantallen waarbij plus en min gelijk zijn.</li><li><b>Haakjes</b> om een samengesteld ion dat <b>meer dan één keer</b> voorkomt.</li></ol>
     <p style="margin:0">${see('salt:Ca|NO3','Ca(NO₃)₂')} · ${see('salt:Na|SO4','Na₂SO₄')} · ${see('salt:Al|SO4','Al₂(SO₄)₃')} · ${see('salt:Al|O','Al₂O₃')}</p>
@@ -1238,7 +1481,7 @@ function renderUitleg(){
 const WALK={timer:null,token:0,stop:null};
 function walkHTML(examples,title='Stap voor stap',extra=''){
   return `<section class="card walk" id="walk"><div class="walkhead"><h2>${title}</h2>
-   ${examples.length>1?`<div class="wex" role="group" aria-label="Kies een voorbeeld">${examples.map((e,i)=>`<button type="button" class="chipbtn" data-ex="${i}" aria-pressed="${i===0}">${e.label}</button>`).join('')}</div>`:''}</div>${extra}
+   ${examples.length>1?`<div class="wex" role="group" aria-label="Kies een voorbeeld">${examples.map((e,i)=>`<button type="button" class="chipbtn" data-ex="${i}" aria-pressed="${i===0}">${e.label}${e.hv?HVLABEL():''}</button>`).join('')}</div>`:''}</div>${extra}
    <div class="wprog"><span id="wcount"></span><span class="wdots" id="wdots"></span></div>
    <div class="wstep" id="wstep" aria-live="polite"></div>
    <div id="whulp"></div>
@@ -1285,6 +1528,8 @@ const chg=t=>t===0?'0':t>0?t+'+':(-t)+'−';
 /* ---------- uitleg bij een zelfgekozen stof ---------- */
 function flWalkSteps(it){
   const cap=html=>{ caption.innerHTML=html; };
+  if(it.kind==='hyd') return hydWalk(it);
+  if(it.str) return strWalk(it);
   if(it.kind==='mol'){
     const m=it.mol, p=parseOrdered(m.f), [a,b]=p, F=fmt(m.f);
     const atoms=p.flatMap(([e,n])=>Array(n).fill(e));
@@ -1307,8 +1552,9 @@ function flWalkSteps(it){
     ];
   }
   const C=it.cat, A=it.an, [x,y]=saltCounts(C,A), rom=needsRoman(C), F=fmt(it.formula);
-  const catTiles=C.poly?parseOrdered(C.f).map(([e])=>[e,NM[e][0],0]):[[C.f,C.nm,1]];
-  const anTiles=parseOrdered(A.f).map(([e])=>[e,NM[e][0],0]);
+  const soorten=f=>Object.keys(parseFormula(f)).map(e=>[e,ELNAME[e],isMetal(e)]);
+  const catTiles=C.poly?soorten(C.f):[[C.f,C.nm,1]];
+  const anTiles=soorten(A.f);
   const seq=[]; for(let k=0;k<Math.max(x,y);k++){ if(k<x) seq.push(C.id); if(k<y) seq.push(A.id); }
   const cName=cationName(C,rom)+'ion', aName=A.nm+(A.nm.endsWith('ide')?'-ion':'ion');
   const haak=(C.poly&&x>1)||(A.poly&&y>1);
@@ -1329,6 +1575,58 @@ function flWalkSteps(it){
   ];
 }
 function cap1(t){ return /^ij/.test(t)?'IJ'+t.slice(2):t.charAt(0).toUpperCase()+t.slice(1); }
+
+/* ---------- havo/vwo: hydraten, structuurformules en ionen op -iet ---------- */
+function hydWalk(it){
+  const cap=html=>{ caption.innerHTML=html; }, C=it.cat, A=it.an, [x,y]=saltCounts(C,A), z=saltName(C,A), F=fmt(saltFormula(C,A)), w=it.water, blauw=C.id==='Cu2'&&A.id==='SO4';
+  const ionen=[...Array(x).fill(C.id),...Array(y).fill(A.id)];
+  return [
+    {uid:'fn-hyd-zout',t:`1. Zoek eerst het zout: ${esc(z)}`,h:`<p>In de naam <b>${esc(it.name)}</b> staat vooraan een gewoon zout: ${esc(z)}. De formule daarvan is ${F}.</p>`,
+     go:tok=>{ setVMode('one'); wtBuild(ionen,true); window.OefenlabAnimatie.timeout(()=>{ if(tok===WALK.token&&viewer) viewer.arrangeSalt(C,A,x,y); },500); cap(`<div><span class="f">${F}</span> · ${esc(z)}</div>`); }},
+    {uid:'fn-hyd-water',t:'2. Tussen de ionen zit water',h:`<p>Sommige zouten bouwen bij het kristalliseren <b>watermoleculen</b> in. Dat heet <b>kristalwater</b>. Het zout met water erin is een <b>hydraat</b>. Het voelt gewoon droog aan.</p><p>Hier horen er <b>${w}</b> watermoleculen bij elke ${ionHTML(C)}${x>1?' (× '+x+')':''} en ${ionHTML(A)}${y>1?' (× '+y+')':''}.</p>`,dur:7,
+     go:()=>{ setVMode('one'); show(it); }},
+    {uid:'fn-hyd-formule',t:'3. De formule: met een punt',h:`<p>Schrijf het zout. Zet er een punt achter, dan het aantal watermoleculen en H<sub>2</sub>O.</p><p class="wbig">${fmt(it.formula)}</p><p>De punt is geen keerteken. Hij betekent: dit water hoort erbij.</p>`,
+     go:()=>{ setVMode('one'); show(it); }},
+    {uid:'fn-hyd-naam',t:'4. De naam: voorvoegsel + hydraat',h:`<p>${w} watermoleculen: <b>${HV.TEL[w]}</b>. Daarachter komt <b>hydraat</b>.</p><p class="wbig">${esc(it.name)}</p><p class="small">6 hexa · 7 hepta · 8 octa · 9 nona · 10 deca. Voor de ionen zelf gebruik je nog steeds geen voorvoegsels.</p>`,
+     go:()=>{ setVMode('one'); show(it); }},
+    {uid:'fn-hyd-warm',t:'5. Verwarmen: het water gaat eruit',h:`<p>Verwarm je het hydraat, dan komt het kristalwater vrij als waterdamp. ${esc(cap1(z))} blijft over.${blauw?' De blauwe kristallen worden dan <b>wit</b>. Doe je er water bij, dan worden ze weer blauw.':''}</p>${C.poly||A.id==='NO3'||A.id==='Ac'||(A.id==='Cl'&&!['Ba','Ca'].includes(C.id))?'<p class="small">Bij te hoge temperatuur kan ook het zout zelf ontleden.</p>':`<p class="weq">${fmt(it.formula)}(s) → ${F}(s) + ${w} H<sub>2</sub>O(g)</p>`}`,dur:7,
+     go:tok=>{ setVMode('one'); show(it); window.OefenlabAnimatie.timeout(()=>{ if(tok===WALK.token&&viewer){ viewer.droog(); cap(`<div class="hand">Het water verdampt. ${F} blijft over.</div>`); } },1800); }},
+  ];
+}
+/* de tekening in het grote vak */
+function stageBord(s,orde,o={}){ viewer&&viewer.clear(); stageMsg.hidden=false; stageMsg.innerHTML=`<div class="stage-bord">${tekenSvg(s,orde,{schaal:1.25,...o})}</div>`; }
+function strWalk(it){
+  const cap=html=>{ caption.innerHTML=html; }, s=it.str, p=HV.plan(s), g=HV.goed(s), nul=g.map(()=>0), een=g.map(o=>Math.min(o,1)), els=Object.keys(parseFormula(s.f)), F=fmt(s.f);
+  const meer=g.some(o=>o>1), st=HV.stand(s,een), over=st.map((a,i)=>[a,i]).filter(([a])=>a.nu<a.moet), wie=[...new Set(over.map(([a])=>a.el))];
+  const cen=els.filter(e=>HV.COVALENTIE[e]===Math.max(...els.map(x=>HV.COVALENTIE[x]))), k2=g.findIndex(o=>o>1);
+  return [
+    {uid:'fn-str-cov',t:`1. Zoek de covalentie op: ${F}`,h:`<p>De <b>covalentie</b> is het aantal bindingen dat een atoom maakt.</p><p>${els.map(e=>`${e}: <b>${HV.COVALENTIE[e]}</b>`).join(' · ')}</p><p>De covalentie volgt uit de groep in het periodiek systeem. Groep 14 heeft covalentie 4, groep 15 heeft 3, groep 16 heeft 2 en groep 17 heeft 1. Waterstof heeft 1.</p>`,
+     go:()=>{ setVMode('one'); stageEls(els.map(e=>[e,'covalentie '+HV.COVALENTIE[e],0]),'Zoveel bindingen maakt elk atoom'); cap(`<div><span class="f">${F}</span> · ${esc(s.naam)}</div>`); }},
+    {uid:'fn-str-midden',t:'2. Zet de atomen op hun plek',h:`<p>Atomen met een <b>hoge</b> covalentie komen in het midden${els.length>1&&cen.length<els.length?`: hier ${cen.join(' en ')}`:''}. Atomen met covalentie 1 zitten altijd aan de <b>buitenkant</b>. Ze kunnen maar aan één ander atoom vastzitten.</p>`,
+     go:()=>{ setVMode('one'); stageBord(s,nul,{tel:true}); cap('<div class="hand">Bij elk atoom staat: bindingen nu / bindingen nodig.</div>'); }},
+    {uid:'fn-str-enkel',t:'3. Verbind de atomen met één streepje',h:'<p>Elk streepje is één <b>atoombinding</b>: een gedeeld elektronenpaar. Het telt voor beide atomen mee.</p><p class="wtally" id="wtally"></p>',dur:Math.max(5,een.filter(Boolean).length*.7+3),
+     go:tok=>{ setVMode('one'); const o=[...nul]; stageBord(s,o,{tel:true}); cap('<div class="hand">Een groene rand: dit atoom heeft genoeg bindingen.</div>'); const rij=een.map((v,k)=>v?k:-1).filter(k=>k>=0);
+       walkSeq(tok,[()=>{},...rij.map((k,n)=>()=>{ o[k]=1; stageBord(s,o,{tel:true,nieuw:k}); const e=document.getElementById('wtally'); if(e) e.textContent=`${n+1} van de ${rij.length} bindingen`; })],700); }},
+    {uid:'fn-str-over',t:'4. Heeft elk atoom genoeg?',h:meer?`<p>Tel bij elk atoom de streepjes. ${wie.length===1?`Bij ${wie[0]}`:`Bij ${wie.join(' en ')}`} ${wie.length===1&&over.length===1?'mist':'missen'} er nog bindingen. Die atomen zitten naast elkaar. Dan maak je de binding ertussen <b>${g[k2]===3?'drievoudig':'dubbel'}</b>.</p>`:'<p>Tel bij elk atoom de streepjes. Elk atoom heeft precies zijn covalentie. Je hebt hier dus geen dubbele binding nodig.</p>',
+     go:()=>{ setVMode('one'); stageBord(s,een,{tel:true,fout:over.length?over[0][1]:null}); cap(`<div class="hand">${meer?'Rode rand: hier mist nog een binding.':'Alles klopt.'}</div>`); }},
+    ...(meer?[{uid:'fn-str-dubbel',t:`5. Maak ${g.filter(o=>o>1).length>1?'dubbele bindingen':g[k2]===3?'een drievoudige binding':'een dubbele binding'}`,h:`<p>${[...new Set(g.map((o,k)=>o>1?`${p.atomen[p.plekken[k][0]].el} en ${p.atomen[p.plekken[k][1]].el} krijgen een ${HV.SOORT_BINDING[o]}`:'').filter(Boolean))].join('. ')}. Nu heeft elk atoom zijn covalentie.</p>`,
+     go:tok=>{ setVMode('one'); const o=[...een]; stageBord(s,o,{tel:true}); walkSeq(tok,[()=>{},...g.map((v,k)=>v>1?k:-1).filter(k=>k>=0).map(k=>()=>{ o[k]=g[k]; stageBord(s,o,{tel:true,nieuw:k}); })],1100); cap('<div class="hand">Elk atoom heeft een groene rand.</div>'); }}]:[]),
+    {uid:'fn-str-ruimte',t:`${meer?6:5}. Zo ziet het molecuul eruit`,h:`<p>De tekening is plat, het molecuul niet altijd. In 3D zie je de echte vorm.</p>${tekenSvg(s,g,{})}<p><b>${F}</b> is de <b>molecuulformule</b>: die telt alleen de atomen. De <b>structuurformule</b> laat ook zien welk atoom aan welk atoom vastzit.</p>`,
+     go:()=>{ setVMode('one'); show(it); }},
+  ];
+}
+function ietWalk(){
+  const cap=html=>{ caption.innerHTML=html; }, een=(...ids)=>()=>{ setVMode('one'); wtBuild(ids,true); cap(ids.map(i=>`<span class="f">${ionHTML(ION[i])}</span> ${ionName(ION[i])}`).join(' · ')); }, I=i=>ionHTML(ION[i]);
+  return [
+    {uid:'fn-iet-ide',t:'1. Op -ide: alleen het atoom',h:`<p>Een <b>sulfide-ion</b> is één zwavelatoom met lading 2−: ${I('S')}. Er zit geen zuurstof in.</p>`,go:een('S')},
+    {uid:'fn-iet-aat',t:'2. Op -aat: met zuurstof',h:`<p>Een <b>sulfaation</b> bestaat uit zwavel met zuurstof: ${I('SO4')}. De atomen zitten aan elkaar vast en hebben samen lading 2−.</p>`,go:een('SO4')},
+    {uid:'fn-iet-iet',t:'3. Op -iet: één O minder',h:`<p>Een <b>sulfietion</b> is ${I('SO3')}: één O-atoom minder dan sulfaat. De lading blijft gelijk: 2−.</p><p>Let op: SO<sub>3</sub> <b>zonder</b> lading is een moleculaire stof, zwaveltrioxide.</p>`,go:een('SO4','SO3')},
+    {uid:'fn-iet-stikstof',t:'4. Zo ook bij stikstof',h:`<p>Nitraat is ${I('NO3')}. Nitriet heeft één O minder: ${I('NO2')}. Weer blijft de lading gelijk: 1−.</p>`,go:een('NO3','NO2')},
+    {uid:'fn-iet-waterstof',t:'5. Een H⁺ erbij: waterstofcarbonaat',h:`<p>Neemt een carbonaation ${I('CO3')} een H<sup>+</sup> op, dan ontstaat ${I('HCO3')}: <b>waterstofcarbonaat</b>. De lading gaat van 2− naar 1−, want er komt 1+ bij.</p><p>In zuiveringszout (baksoda) zit natriumwaterstofcarbonaat, NaHCO<sub>3</sub>.</p>`,go:een('CO3','HCO3')},
+    {uid:'fn-iet-acetaat',t:'6. Acetaat hoort bij azijnzuur',h:`<p>Azijnzuur is CH<sub>3</sub>COOH. Staat het zijn H<sup>+</sup> af, dan blijft het <b>acetaation</b> over: ${I('Ac')}. Je mag ook <i>ethanoaat</i> zeggen.</p>`,go:een('Ac')},
+  ];
+}
+const extraWalks=()=>hv()?[{label:'Ionen op -ide, -iet en -aat',steps:ietWalk(),hv:true},{label:'Hydraat: koper(II)sulfaat',steps:hydWalk(itemFrom('hyd:Cu2|SO4')),hv:true},{label:'Structuurformule: CH₂O',steps:strWalk(hvItems().find(x=>x.kind==='str'&&x.name==='methanal')),hv:true},{label:'Structuurformule: ethanol',steps:strWalk(hvItems().find(x=>x.kind==='str'&&x.name==='ethanol')),hv:true}]:[];
 
 function FL_WALK(){
   const Al=ION.Al, SO4=ION.SO4, Fe3=ION.Fe3, O=ION.O, N2O4=MOLS.find(m=>m.f==='N2O4');
@@ -1380,6 +1678,12 @@ function FL_WALK(){
 }
 
 /* ---------- start ---------- */
+const NIVKNOPPEN=document.querySelectorAll('#niv button');
+function toonNiveau(){ NIVKNOPPEN.forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.n===NIV))); Niveau.regel(NIVEAUS,NIV); }
+NIVKNOPPEN.forEach(b=>b.onclick=()=>{ if(b.dataset.n===NIV) return; NIV=b.dataset.n; Niveau.bewaar(NIVEAUS,NIV); try{localStorage.setItem('formulelab-niveau',NIV);}catch(e){}
+  WALK.stop&&WALK.stop(); round=null; Q=null; shown=null; setVMode('one'); FREE.mode='salt'; FREE.counts={}; const kan=k=>k.startsWith('mol:')||allSalts().some(x=>'salt:'+x.cat.id+'|'+x.an.id===k)||hvItems().some(x=>x.key===k); if(!kan(verkenSel)) verkenSel='salt:Al|SO4'; if(!kan(uitlegSel)) uitlegSel='salt:Ca|NO3';
+  toonNiveau(); render(); });
+toonNiveau();
 const terugBij=UitlegHulp.hervat(); if(terugBij) tab='uitleg';   // terug van een ander lab
 document.querySelectorAll('nav.tabs button').forEach(b=>b.setAttribute('aria-selected',b.id==='tab-'+tab));
 render(); if(terugBij) WALK.naar(terugBij);
@@ -1392,7 +1696,7 @@ render(); if(terugBij) WALK.naar(terugBij);
 })();
 function restoreAfterLoad(){ if(tab==='oefen'&&Q) restoreViewer(); else if(tab==='uitleg'){ const b=document.querySelector('#wdots button.on'); b&&b.click(); } else if(tab==='verken'&&Object.keys(FREE.counts).length){ renderFree(); } else if(shown) show(shown); }
 OefenlabAnimatie.restart=()=>{if(tab==='uitleg')OefenlabAnimatie.walkRestart?.();else{restoreAfterLoad();}};
-window.FL={Q:()=>Q,checkName,checkFormula,allItems,allSalts,MOLS,makeRound,S:()=>S,saltFormula,ION};
+window.FL={Q:()=>Q,checkName,checkFormula,allItems,allSalts,MOLS,makeRound,S:()=>S,saltFormula,ION,HV,hvItems,itemFrom,flWalkSteps,FL_WALK,levels:()=>levels()};
 </script>
 
 <script>
