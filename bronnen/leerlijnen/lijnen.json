@@ -992,8 +992,8 @@
     "stappen": [
      [
       "scheikunde/metalen/",
-      "Cv",
-      "Je leert welke metalen edel zijn en hoe je corrosie voorkomt."
+      "C",
+      "Je voorspelt met halfreacties en de redoxtabel of een metaal reageert."
      ],
      [
       "scheikunde/redox/",
@@ -1069,18 +1069,18 @@
     "stappen": [
      [
       "scheikunde/koolstof/",
-      "Cv",
-      "Je ziet hoe je aardolie scheidt en kraakt."
+      "C",
+      "Je verklaart kookpunten en volgt aardolie van destilleren en kraken tot plastic."
      ],
      [
       "scheikunde/verbranding/",
-      "Cv",
-      "Je leert wat er bij volledige en onvolledige verbranding ontstaat."
+      "C",
+      "Je rekent aan verbranding en verklaart smog en zure depositie."
      ],
      [
       "scheikunde/broeikaseffect/",
-      "Cv",
-      "Je ziet hoe broeikasgassen warmte vasthouden."
+      "C",
+      "Je vergelijkt de CO₂ per joule van brandstoffen en volgt de koolstofkringloop."
      ]
     ]
    }
@@ -1229,8 +1229,8 @@
     "stappen": [
      [
       "scheikunde/metalen/",
-      "Cv",
-      "Je leert welke metalen edel zijn en hoe je corrosie voorkomt."
+      "C",
+      "Je voorspelt met halfreacties en de redoxtabel of een metaal reageert."
      ],
      [
       "scheikunde/redox/",
@@ -1311,18 +1311,18 @@
     "stappen": [
      [
       "scheikunde/koolstof/",
-      "-v",
-      "Je ziet hoe je aardolie scheidt en kraakt."
+      "-",
+      "Je verklaart kookpunten en volgt aardolie van destilleren en kraken tot plastic."
      ],
      [
       "scheikunde/verbranding/",
-      "Cv",
-      "Je leert wat er bij volledige en onvolledige verbranding ontstaat."
+      "C",
+      "Je rekent aan verbranding en verklaart smog en zure depositie."
      ],
      [
       "scheikunde/broeikaseffect/",
-      "Cv",
-      "Je ziet hoe broeikasgassen warmte vasthouden."
+      "C",
+      "Je vergelijkt de CO₂ per joule van brandstoffen en volgt de koolstofkringloop."
      ]
     ]
    }

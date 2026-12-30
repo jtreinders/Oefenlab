@@ -36,6 +36,14 @@ export const BUS = zet('vb-bus', maak({ naam: 'Een rode bloedcel met vier plaats
 
 blokjesAnimatie('vb-oppervlak', { stof: 'steenkool' });
 
+/* Katalysator: twee NO en twee CO. De N-atomen vormen samen N₂; elk O-atoom gaat naar een CO. */
+const N = (x, y) => ['bol', x, y, { r: 17, k: '#6f97d8', t: 'N', tk: '#fff' }], Ok = (x, y) => ['bol', x, y, { r: 16, k: '#ef6a6a', t: 'O' }], Ck = (x, y) => ['bol', x, y, { r: 17, k: '#4a4a4a', t: 'C', tk: '#fff' }], wand = { w: ['blok', 180, 152, { b: 330, h: 22, k: '#d8dde2', rond: 4 }] };
+export const KATALYSATOR = zet('vb-kat', maak({ naam: 'Twee moleculen NO en twee moleculen CO komen op de katalysator. Er ontstaan één molecuul stikstof en twee moleculen koolstofdioxide.', hoog: 204, scenes: [
+  { tekst: 'Uit de motor komen NO en CO. Allebei zijn ze giftig.', items: { ...wand, n0: N(50, 50), o0: Ok(78, 50), n1: N(280, 50), o1: Ok(308, 50), c0: Ck(136, 50), p0: Ok(108, 50), c1: Ck(222, 50), p1: Ok(250, 50), t: ['tekst', 180, 192, { t: '2 NO + 2 CO' }] } },
+  { tekst: 'De moleculen hechten zich aan de katalysator. NO valt daar uit elkaar in N en O.', items: { ...wand, n0: N(164, 122), o0: Ok(118, 122), n1: N(196, 122), o1: Ok(242, 122), c0: Ck(72, 122), p0: Ok(44, 122), c1: Ck(288, 122), p1: Ok(316, 122), t: ['tekst', 180, 192, { t: 'op de katalysator' }] } },
+  { tekst: 'De twee N-atomen vormen samen N₂. Elk CO krijgt er een O-atoom bij en wordt CO₂.', items: { ...wand, n0: N(166, 60), o0: Ok(104, 60), n1: N(194, 60), o1: Ok(256, 60), c0: Ck(76, 60), p0: Ok(48, 60), c1: Ck(284, 60), p1: Ok(312, 60), t: ['tekst', 180, 192, { t: 'N₂ + 2 CO₂' }] } }
+] }));
+
 export const HULP = {
   'vb-verbranding': { geen: 'noemt en toont één ding; het beeld is genoeg' },
   'vb-driehoek': {
@@ -65,6 +73,20 @@ export const HULP = {
 <tr><td>zure regen</td><td>Zure stoffen komen met de regen naar beneden.</td></tr>
 <tr><td>gat in de ozonlaag</td><td>Hoog in de lucht verdwijnt ozon. Er komt meer uv-straling door.</td></tr>
 <tr><td>broeikaseffect</td><td>De lucht houdt warmte vast. De aarde wordt warmer.</td></tr></table></div>`
+  },
+  'vb-zwavel': {
+    snap: `<p>Zie de verbranding als een sorteerbak. Elk soort atoom gaat naar zijn eigen vak. Uit elk <b>C-atoom</b> komt één CO₂. Uit elke <b>twee H-atomen</b> komt één H₂O. Uit elk <b>S-atoom</b> komt één SO₂. Zijn die vakken klaar, dan weet je hoeveel O-atomen er nodig zijn.</p>`
+  },
+  'vb-lucht-rekenen': {
+    snap: `<p>Volg het voorbeeld met 10 g propaan. Eerst mol: 10 : 44,10 = 0,227 mol. Voor elke mol propaan is 5 mol O₂ nodig: 1,13 mol. Vermenigvuldig met 24,5: dat is 27,8 dm³ zuivere zuurstof (niet tussendoor afronden). Lucht bestaat maar voor een vijfde deel uit zuurstof. Je hebt dus bijna <b>vijf keer</b> zoveel lucht nodig: 132 dm³.</p>`,
+    voorkennis: [{ naar: '../chemisch-rekenlab/index.html', tekst: 'Chemisch rekenen', waarom: 'Daar leer je rekenen met mol en molair volume.' }]
+  },
+  'vb-depositie': {
+    snap: `<p>Haal smog en zure depositie niet door elkaar. <b>Smog</b> hangt in de lucht en merk je meteen, bijvoorbeeld door te hoesten. <b>Zure depositie</b> komt op de grond en werkt langzaam: bomen en meren gaan na jaren achteruit. De stoffen SO₂ en NOₓ spelen bij allebei een rol.</p>`,
+    meer: `<p>Vroeger was zure regen in Europa een veel groter probleem. Door <b>ontzwavelde brandstof</b>, filters en katalysatoren is de uitstoot van SO₂ sterk gedaald. Nu is stikstof belangrijker. NOₓ uit verkeer en <b>ammoniak</b> uit de veeteelt komen op de bodem. Dat werkt als mest: brandnetels en gras groeien harder en andere planten verdwijnen.</p>`
+  },
+  'vb-katalysator': {
+    snap: `<p>Hoe kan één reactie twee giftige gassen tegelijk opruimen? Het ene gas heeft een O-atoom <b>te veel</b>, het andere een O-atoom <b>te weinig</b>. Op de katalysator schuift dat O-atoom door.</p><div data-uh-anim="vb-kat"></div>`
   },
   vervolg: [
     { naar: '../ontleden/index.html', tekst: 'Ontleden en aantonen', waarom: 'Daar toon je aan welke stoffen er bij een verbranding ontstaan.' },

@@ -2774,9 +2774,9 @@ window.ONDERDELEN = [
   {
     vak: "scheikunde", onderwerp: "reacties",
     titel: "Verbranden en blussen",
-    schooltype: "vmbo", bouw: "bovenbouw",
+    schooltype: "beide", bouw: "bovenbouw",
     soort: "Lab",
-    tekst: "Oefen met de branddriehoek, blussen en volledige en onvolledige verbranding.", zoektekst: "Oefen met de branddriehoek, blussen en brandklassen, en volledige en onvolledige verbranding met de gasbrander. Met de CO-melder in de caravan en verbrandingsvergelijkingen.",
+    tekst: "Oefen met de branddriehoek, blussen en volledige en onvolledige verbranding.", zoektekst: "Oefen met de branddriehoek, blussen en brandklassen, en volledige en onvolledige verbranding met de gasbrander. Met de CO-melder in de caravan en verbrandingsvergelijkingen. Voor havo en vwo ook zwavel in brandstof, rekenen met mol en lucht, smog, zure depositie en de katalysator.",
     plaatje: "img/verbrandingslab.jpg",
     bestand: "scheikunde/verbranding/"
   },
@@ -2792,9 +2792,9 @@ window.ONDERDELEN = [
   {
     vak: "scheikunde", onderwerp: "reacties",
     titel: "Broeikaseffect",
-    schooltype: "vmbo", bouw: "bovenbouw",
+    schooltype: "beide", bouw: "bovenbouw",
     soort: "Lab",
-    tekst: "Zie hoe broeikasgassen warmte vasthouden en wat er gebeurt als er meer CO₂ komt.", zoektekst: "Zie hoe broeikasgassen warmte vasthouden en wat er gebeurt als er meer CO₂, methaan en lachgas in de lucht komen. Met gevolgen, maatregelen en CO₂-uitstoot berekenen.",
+    tekst: "Zie hoe broeikasgassen warmte vasthouden en wat er gebeurt als er meer CO₂ komt.", zoektekst: "Zie hoe broeikasgassen warmte vasthouden en wat er gebeurt als er meer CO₂, methaan en lachgas in de lucht komen. Met gevolgen, maatregelen en CO₂-uitstoot berekenen. Voor havo en vwo ook CO₂ per joule, de koolstofkringloop en biobrandstof.",
     plaatje: "img/broeikaslab.jpg",
     bestand: "scheikunde/broeikaseffect/"
   },
@@ -2846,9 +2846,9 @@ window.ONDERDELEN = [
   {
     vak: "scheikunde", onderwerp: "metalen",
     titel: "Metalen",
-    schooltype: "vmbo", bouw: "bovenbouw",
+    schooltype: "beide", bouw: "bovenbouw",
     soort: "Lab",
-    tekst: "Edel of onedel? Laat metalen corroderen, bescherm ze en volg ijzer van erts tot metaal.", zoektekst: "Edel of onedel? Laat metalen corroderen en bescherm ze, reken met karaat en volg ijzer en aluminium van erts tot metaal. Met staal en recycling.",
+    tekst: "Edel of onedel? Laat metalen corroderen, bescherm ze en volg ijzer van erts tot metaal.", zoektekst: "Edel of onedel? Laat metalen corroderen en bescherm ze, reken met karaat en volg ijzer en aluminium van erts tot metaal. Met staal en recycling. Voor havo en vwo ook halfreacties, de redoxtabel en een opofferingsmetaal.",
     plaatje: "img/metalenlab.jpg",
     bestand: "scheikunde/metalen/"
   },
@@ -2873,9 +2873,9 @@ window.ONDERDELEN = [
   {
     vak: "scheikunde", onderwerp: "koolstof",
     titel: "Aardolie en kunststoffen",
-    schooltype: "vmbo", bouw: "bovenbouw",
+    schooltype: "beide", bouw: "bovenbouw",
     soort: "Lab",
-    tekst: "Scheid aardolie in de destillatiekolom, kraak lange ketens en maak polymeren.", zoektekst: "Bouw alkanen en alkenen, scheid aardolie in de destillatiekolom, kraak lange ketens en maak polymeren. Met kunststoffen, kelvin en de gevolgen voor het milieu.",
+    tekst: "Scheid aardolie in de destillatiekolom, kraak lange ketens en maak polymeren.", zoektekst: "Bouw alkanen en alkenen, scheid aardolie in de destillatiekolom, kraak lange ketens en maak polymeren. Met kunststoffen, kelvin en de gevolgen voor het milieu. Voor havo en vwo ook kookpunten en vanderwaalsbinding, vertakte moleculen, kraken en plastic recyclen.",
     plaatje: "img/koolstoflab.jpg",
     bestand: "scheikunde/koolstof/"
   },

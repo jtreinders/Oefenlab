@@ -6,7 +6,7 @@ import {spawnSync} from 'node:child_process';
 const read = path => readFileSync(new URL('../../site/scheikunde/'+path, import.meta.url), 'utf8');
 const verbranding = read('verbranding/index.html');
 const step = (html, title) => {
-  const line = html.split('\n').find(l => l.includes("{t:'"+title+"'"));
+  const line = html.split('\n').find(l => l.includes(",t:'"+title+"'"));
   assert.ok(line, 'Uitlegstap '+title+' ontbreekt');
   return line;
 };

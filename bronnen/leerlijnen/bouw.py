@@ -31,7 +31,6 @@ NATUURKUNDE_DOCENT = """
 SCHEIKUNDE_DOCENT = """
     <p>NaSk 2 is alleen een examenvak op gl/tl. Daarom staan basis en kader hier niet bij.</p>
     <p>De onderdelen gebruik van stoffen (K4), werken bij practicum (K6), reinigingsmiddelen en cosmetica (K8) en chemie en industrie (K9) horen alleen bij het schoolexamen. Van die vier heeft alleen metalen (K9) een eigen leerlijn.</p>
-    <p>Labs met het label <b>Vmbo-niveau</b> hebben nog geen niveau voor havo en vwo. Gebruik ze als herhaling. Het examen vraagt vaak meer dan het lab.</p>
     <p>Chemisch evenwicht hoort bij havo alleen bij het schoolexamen. Buffers en Amfolyten staan daarom alleen bij vwo.</p>"""
 VAKKEN = {
     'natuurkunde': dict(kop='Leerlijnen', niveaus='basis kader gt havo vwo', vmbo='vmbo', map='', syllabi='NaSk 1 vmbo, natuurkunde havo en natuurkunde vwo', docent=NATUURKUNDE_DOCENT),

@@ -3,9 +3,9 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Verbranden en blussen | Oefenlab</title>
+<title>Verbranden en blussen – brand, gasbrander en verbrandingsgassen | Oefenlab</title>
 <link rel="canonical" href="https://jtreinders.nl/scheikunde/verbranding/index.html">
-<meta name="description" content="Oefen met de branddriehoek, blussen en brandklassen, volledige en onvolledige verbranding met de gasbrander, koolstofmonoxide en verbrandingsvergelijkingen.">
+<meta name="description" content="Oefen met brand, blussen en volledige en onvolledige verbranding. Voor havo en vwo ook rekenen met mol en lucht, smog en zure depositie.">
 <link rel="stylesheet" href="../../gedeeld/oefenlab.css">
 <link rel="stylesheet" href="../../gedeeld/lab.css">
 <style>
@@ -88,7 +88,11 @@
 .exp-legenda span{display:inline-flex;align-items:center;gap:6px}
 .exp-onder{display:flex;flex-wrap:wrap;align-items:center;gap:6px 12px}
 .exp-onder p{margin:0;flex:1 1 220px}
+.lvtxt [class*=niv],.wstep [class*=niv]{justify-self:start}
+.vseg button[hidden]{display:none}
+@media (min-width:881px) and (max-width:1420px){.logo small{display:none}header.top{column-gap:10px}.nivwrap>span:first-child{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}}
 </style>
+<script src="../../gedeeld/niveau.js"></script>
 <script src="../../gedeeld/onderwijsvisie.js" defer></script>
 </head>
 <body data-vak="scheikunde">
@@ -96,6 +100,7 @@
   <header class="top">
     <div style="min-width:0"><h1 class="logo">Verbranden en blussen <small>branden, blussen en de gasbrander</small></h1><oefenlab-visie></oefenlab-visie></div>
     <span class="score" id="score" aria-live="polite"></span>
+    <div class="nivwrap"><span>niveau</span><div class="seg" id="niv" role="group" aria-label="Niveau"><button type="button" data-n="vmbo" aria-pressed="true">vmbo</button><button type="button" data-n="hv" aria-pressed="false">havo/vwo</button></div></div>
     <nav class="tabs" role="tablist" aria-label="Werkvorm">
       <button type="button" role="tab" data-tab="vrij" aria-selected="false">Vrij proberen</button>
       <button type="button" role="tab" data-tab="uitleg" aria-selected="false">Uitleg</button>
@@ -116,6 +121,7 @@
   <details class="card docent uitklap">
     <summary>Voor de docent: aansluiting en model</summary>
     <p><b>Aansluiting.</b> NaSk2 leerjaar 4 vmbo-TL: verbrandingsreacties, brand blussen, volledige en onvolledige verbranding en milieuvervuiling (alleen in Uitleg en Oefenen). Rekenen aan verbrandingen staat bij Massa en massapercentage, reactiesnelheid bij Reactiesnelheid.</p>
+    <p><b>Havo/vwo.</b> Er komen vier uitlegstappen en drie oefeningen bij: verbranding van stoffen met zwavel, rekenen met mol en molair volume, en smog en zure depositie. In de syllabus 2027 staan zure depositie en smogvorming bij havo (subsfeer T3) en de emissies CO₂, NOₓ en SO₂ bij havo en vwo. De app rekent met 24,5 dm³/mol (298 K, p₀) en 21 volume% zuurstof, en rondt pas aan het eind af op drie significante cijfers.</p>
     <p><b>Model.</b> Bij de explosie is koolstof de brandstof (C + O₂ → CO₂). Elk bolletje stelt een klein beetje koolstof voor. Beide bakken bevatten evenveel brandstof en zuurstof; alleen de verdeling verschilt. In het echt loopt er een vlamfront door het stof. De stikstof is weggelaten en de tijd is niet op schaal. De gasbrander en de caravan zijn schematisch. De verhouding tussen CO₂, CO en roet en het zuurstofpercentage in de caravan zijn geen meetwaarden, maar laten zien wat er verandert. De tijd in de caravan loopt versneld. De brandklassen worden als lesvoorbeelden getoond, niet als noodinstructie. Bekijk bij noodsituaties de informatie van de <a href="https://www.brandweer.nl/onderwerpen/het-juiste-blusmiddel/">Brandweer over blusmiddelen</a> en <a href="https://www.brandweer.nl/onderwerpen/koolmonoxide/">over koolmonoxide</a>.</p>
     <p><b>Samenstelling lucht.</b> De afgeronde verdeling (78%, 21%, 1%) geldt voor droge lucht. Bron: <a href="https://www.noaa.gov/jetstream/atmosphere">NOAA, The Atmosphere</a>; CO₂ behoort tot de overige gassen.</p>
     <details class="uitklap">
@@ -134,8 +140,8 @@
 <!-- over-dit-onderdeel: gemaakt door tools/over_onderdeel.py -->
 <details class="over-onderdeel" style="max-width:68ch;margin:32px auto 16px;padding:0 16px;font-size:15px;line-height:1.5;color:#4a5568">
 <summary style="cursor:pointer;padding:12px 0">Over dit onderdeel</summary>
-<p>Oefen met de branddriehoek, blussen en brandklassen, en volledige en onvolledige verbranding met de gasbrander. Met de CO-melder in de caravan en verbrandingsvergelijkingen.</p>
-<p>Scheikunde · Reacties · vmbo</p>
+<p>Oefen met de branddriehoek, blussen en brandklassen, en volledige en onvolledige verbranding met de gasbrander. Met de CO-melder in de caravan en verbrandingsvergelijkingen. Voor havo en vwo ook zwavel in brandstof, rekenen met mol en lucht, smog, zure depositie en de katalysator.</p>
+<p>Scheikunde · Reacties · beide</p>
 <p>Wat je hier leert:</p>
 <ul><li>Je kunt de drie verbrandingsvoorwaarden noemen en de samenstelling van lucht beschrijven.</li><li>Je kunt verbrandingsverschijnselen beschrijven en uitleggen hoe een explosie ontstaat.</li><li>Je kunt zes brandstoffen en hun toepassing noemen.</li><li>Je kunt beschrijven dat je bij blussen een of meer verbrandingsvoorwaarden wegneemt, en een geschikte blusmethode kiezen.</li><li>Je kunt uitleggen wanneer een verbranding onvolledig is, welke stoffen dan ontstaan en wat de gevolgen zijn.</li><li>Je kunt uitleggen hoe zure regen, het gat in de ozonlaag en stikstofuitstoot ontstaan, welke maatregelen helpen en wat de impact van biobrandstoffen is.</li></ul>
 <p>Verwante onderdelen:</p>
@@ -145,6 +151,7 @@
 <script type="module">
 import {maakBrander, branderSVG, branderToestand} from '../../gedeeld/brander.js';
 import {maakExplosie} from './explosie.js';
+import * as HV from './hv.js';
 import '../../gedeeld/uitleghulp.js';
 import {HULP} from './uitleghulp.js';
 
@@ -154,6 +161,11 @@ const esc=t=>String(t).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;',
 const APP='verbrandingslab';
 const lees=(k,f)=>{try{return JSON.parse(localStorage.getItem(APP+'-'+k)||'null')??f;}catch(e){return f;}};
 const bewaar=(k,v)=>{try{localStorage.setItem(APP+'-'+k,JSON.stringify(v));}catch(e){}};
+/* Niveau: vmbo of havo/vwo (LABSTIJL.md §4a). De extra stof staat in hv.js. */
+const NIVEAUS=[{id:'vmbo',naam:'vmbo'},{id:'hv',naam:'havo/vwo',ook:['havo','vwo'],extra:'brandstof met zwavel, rekenen met mol en lucht, smog en zure depositie'}];
+let NIV=Niveau.start(NIVEAUS,lees('niveau',null));
+const hv=()=>NIV==='hv',HVLABEL=()=>Niveau.label(NIVEAUS,NIV,id=>id==='hv');
+const LV=()=>hv()?[...LEVELS,...HV.LEVELS]:LEVELS;
 const pick=a=>a[Math.random()*a.length|0];
 const shuffle=a=>{a=[...a];for(let i=a.length-1;i>0;i--){const j=Math.random()*(i+1)|0;[a[i],a[j]]=[a[j],a[i]];}return a;};
 const glad=(a,b,x)=>{const t=Math.max(0,Math.min(1,(x-a)/(b-a)));return t*t*(3-2*t);};
@@ -238,6 +250,9 @@ function driehoekSVG(weg=''){
   </svg>`; }
 function driehoekFiguur(weg=''){return `<figure class="vb-drieluik">${driehoekSVG(weg)}${weg?'':vbBron('hout')}</figure>`;}
 function toonDriehoek(weg=''){ leegBeeld(); $('#stage').innerHTML=`<div class="beeld een">${driehoekFiguur(weg)}</div>`; }
+
+/* beelden van havo/vwo: svg uit hv.js */
+function toonHV(b){ leegBeeld(); const [svg,aria]=HV.beeld(b); $('#stage').innerHTML=`<div role="img" aria-label="${esc(aria)}">${svg}</div>`; }
 
 /* blusmiddelen per brandklasse */
 const KLASSEN=[['A','vaste stoffen'],['B','vloeistoffen'],['C','gassen'],['D','metalen'],['F','vetten']];
@@ -354,6 +369,7 @@ let PROG=lees('voortgang',{}),RND=null,Q=null;
 
 function uit(set,arr,g){let s,n=0;do s=pick(arr);while(set.has(s)&&n++<40);set.add(s);return s;}
 function maakVraag(type,g){
+  if(HV.LEVELS.some(l=>l.type===type)){let q,n=0;do q=HV.maakVraag(type);while(g.has(q.sleutel)&&n++<60);g.add(q.sleutel);return {...q,tekst:esc(q.tekst),beeld:()=>toonHV(q.scene),na:q.na&&(()=>toonHV(q.na))};}
   if(type==='drie'){const s=uit(g,DRIE);return {type,tekst:esc(s[0]),beeld:()=>toonDriehoek(),na:()=>toonDriehoek(s[1]==='ontbrandingstemperatuur'?'temperatuur':s[1]),
     steps:[{vraag:'Welke verbrandingsvoorwaarde ontbreekt of wordt weggenomen?',opts:VW,goed:VW.indexOf(s[1]),hint:'De drie voorwaarden zijn brandstof, zuurstof en de ontbrandingstemperatuur. Welke is hier weg?',uitleg:s[2]}]};}
   if(type==='blus'){const s=uit(g,BLUS),opts=shuffle([s[2],...s[3]]);return {type,tekst:esc(s[0]),beeld:()=>toonTabel(),na:()=>toonTabel(s[1]),
@@ -373,22 +389,22 @@ function maakVraag(type,g){
 function renderOefen(){
   if(RND&&RND.klaar) return renderResultaat();
   if(Q) return renderVraag();
-  const next=LEVELS.find(l=>!PROG[l.id]?.mastered)||LEVELS.at(-1);
+  const next=LV().find(l=>!PROG[l.id]?.mastered)||LV().at(-1);
   toonBrander({lucht:.5,labels:true,extra:false});caption('Verbranden','Een verbranding is een reactie van een brandstof met zuurstof.');
   $('#left').innerHTML=`<section class="card"><h2>Leerpad</h2>
     <p class="hand">Werk van boven naar beneden. Je begint met veel hulp. Gaat het goed, dan wordt de hulp minder. Maak je een fout, dan krijg je weer meer hulp.</p>
-    <ol class="path">${LEVELS.map(l=>{const p=PROG[l.id]||{};return `<li class="${p.mastered?'mastered':''} ${l===next?'next':''}">
+    <ol class="path">${LV().map(l=>{const p=PROG[l.id]||{};return `<li class="${p.mastered?'mastered':''} ${l===next?'next':''}">
       <span class="lvnum">${p.mastered?'✓':l.id}</span>
-      <div class="lvtxt"><strong>${l.title}</strong><span class="small">${l.desc}</span><span class="ex">${l.ex}</span></div>
+      <div class="lvtxt"><strong>${l.title}</strong>${l.hv?HVLABEL():''}<span class="small">${l.desc}</span><span class="ex">${l.ex}</span></div>
       <div class="lvact"><button type="button" class="btn ${l===next?'':'sec'}" data-start="${l.id}">${p.best!=null?'Opnieuw':'Start'}</button><span class="small">${p.mastered?'beheerst':p.best!=null?`beste: ${p.best} van ${ROUND_LEN}`:'nog niet gedaan'}</span></div></li>`;}).join('')}</ol>
     <p class="small">Een ronde heeft ${ROUND_LEN} vragen. Een onderdeel is gehaald bij ${MASTER} van de ${ROUND_LEN} foutloos. Je voortgang blijft bewaard in deze browser.</p>
     <p class="small">Rekenen aan verbrandingen oefen je bij <a href="../massalab.html">Massa en massapercentage</a>, reactiesnelheid bij <a href="../reactiesnelheid/">Reactiesnelheid</a>.</p></section>`;
   $('#left').querySelectorAll('[data-start]').forEach(b=>b.onclick=()=>startRonde(+b.dataset.start));
 }
-function startRonde(id){const L=LEVELS.find(l=>l.id===id),g=new Set(),types=['drie','blus','vol','opst','co','drie'];
+function startRonde(id){const L=LV().find(l=>l.id===id),g=new Set(),types=['drie','blus','vol','opst','co','drie'];
   const qs=[];for(let i=0;i<ROUND_LEN;i++)qs.push(maakVraag(L.type==='mix'?types[i]:L.type,g));
   RND={level:id,qs:L.type==='mix'?shuffle(qs):qs,i:0,goed:0,fout:0,support:'full',streak:0,res:[]};nieuweVraag();}
-function nieuweVraag(){Q=Object.assign({},RND.qs[RND.i],{stap:0,fout:false,mis:0,vals:[]});Q.beeld();caption(LEVELS.find(l=>l.id===RND.level).title,'Kijk rechts mee.');render();}
+function nieuweVraag(){Q=Object.assign({},RND.qs[RND.i],{stap:0,fout:false,mis:0,vals:[]});Q.beeld();caption(LV().find(l=>l.id===RND.level).title,'Kijk rechts mee.');render();}
 function supportDots(){const i=SUPPORT.indexOf(RND.support);return `<span class="sup" title="Hoeveel hulp je krijgt">${[0,1,2].map(k=>`<i class="${k<=2-i?'on':''}"></i>`).join('')} ${SUP_LABEL[RND.support]}</span>`;}
 function hint(t){if(RND.support==='none')return '';if(RND.support==='medium')return `<div><button class="link hintbtn" type="button" data-hint>Hint</button><p class="hand" hidden>${t}</p></div>`;return `<p class="hand">${t}</p>`;}
 const EQTXT=(v,c)=>`${c?c[0]:''} ${sub(v.f)} + ${c?c[1]:''} O<sub>2</sub> → ${c?c[2]:''} ${v.prod==='CO2'?'CO<sub>2</sub>':v.prod} + ${c?c[3]:''} H<sub>2</sub>O`;
@@ -398,7 +414,7 @@ function invulHTML(n,klaar){ const v=Q.v, cel=i=>`<input inputmode="numeric" id=
 function telAtomen(c){ const v=Q.v,{C:x,H:y,O:z}=telF(v.f),oP=v.prod==='CO2'?2:v.prod==='CO'?1:0;
   return {L:{C:c[0]*x,H:c[0]*y,O:c[0]*z+2*c[1]},R:{C:c[2],H:2*c[3],O:c[2]*oP+c[3]}}; }
 function renderVraag(){
-  const L=LEVELS.find(l=>l.id===RND.level);
+  const L=LV().find(l=>l.id===RND.level);
   const stappen=Q.steps.map((s,n)=>{ if(n>Q.stap) return '';const klaar=n<Q.stap;
     return `<section class="card step ${klaar?'done':''}"><h3><span class="num">${n+1}</span>${s.vraag}</h3>${!klaar?hint(s.hint):''}
       ${s.invul?invulHTML(n,klaar):`<div class="choices">${s.opts.map((o,i)=>`<button type="button" class="choice ${klaar&&i===s.goed?'ok':''}" data-s="${n}" data-k="${i}" ${klaar?'disabled':''}>${o}</button>`).join('')}</div>`}
@@ -438,7 +454,7 @@ function adapt(schoon){const i=SUPPORT.indexOf(RND.support);
   else{RND.streak=0;if(i>0){RND.support=SUPPORT[i-1];return `<div class="fb info">Bij de volgende vraag krijg je weer meer hulp: <b>${SUP_LABEL[RND.support]}</b>.</div>`;}}
   return '';}
 function bewaarRonde(){const p=PROG[RND.level]||{};p.best=Math.max(p.best||0,RND.goed);if(RND.goed>=MASTER)p.mastered=true;PROG[RND.level]=p;bewaar('voortgang',PROG);}
-function renderResultaat(){$('#score').textContent='';const L=LEVELS.find(l=>l.id===RND.level),nxt=RND.goed>=MASTER?LEVELS[LEVELS.indexOf(L)+1]:null;
+function renderResultaat(){$('#score').textContent='';const L=LV().find(l=>l.id===RND.level),nxt=RND.goed>=MASTER?LV()[LV().indexOf(L)+1]:null;
   $('#left').innerHTML=`<section class="card"><h2>Resultaat: ${L.title}</h2>
     <div class="sumgrid"><div><b>${RND.goed}</b>foutloos</div><div><b>${RND.fout}</b>met een fout</div></div>
     ${RND.goed>=MASTER?`<div class="fb good"><b>Onderdeel gehaald!</b> ${nxt?`Ga door naar ${nxt.id}. ${nxt.title}.`:'Je beheerst alles.'}</div>`:`<div class="fb bad"><b>Nog niet gehaald:</b> je hebt ${MASTER} van de ${ROUND_LEN} vragen foutloos nodig.</div>`}
@@ -449,10 +465,10 @@ function renderResultaat(){$('#score').textContent='';const L=LEVELS.find(l=>l.i
 /* ============================================================
    VRIJ PROBEREN
    ============================================================ */
-const ONDERDELEN=[['brander','De gasbrander'],['driehoek','De branddriehoek'],['caravan','In de caravan'],['blussen','Blusmiddelen']];
-let VI=Math.max(0,ONDERDELEN.findIndex(o=>o[0]===lees('onderdeel','brander'))), VB={lucht:.5,gas:1,labels:true}, DH={gas:true,stolp:false,aan:false,tijd:null};
+const ALLE=[['brander','De gasbrander'],['driehoek','De branddriehoek'],['caravan','In de caravan'],['blussen','Blusmiddelen'],['lucht','Hoeveel lucht is er nodig?']],ONDERDELEN=()=>ALLE.filter(o=>hv()||o[0]!=='lucht');
+let VL={b:'propaan',m:10,doel:'lucht'},VI=Math.max(0,ONDERDELEN().findIndex(o=>o[0]===lees('onderdeel','brander'))), VB={lucht:.5,gas:1,labels:true}, DH={gas:true,stolp:false,aan:false,tijd:null};
 function renderVrij(){
-  const o=ONDERDELEN[VI][0]; bewaar('onderdeel',o);
+  VI=Math.min(VI,ONDERDELEN().length-1); const o=ONDERDELEN()[VI][0]; bewaar('onderdeel',o);
   let inhoud='';
   if(o==='brander') inhoud=`<label class="small" for="vl"><b>Luchtschijf</b></label><input type="range" id="vl" min="0" max="100" value="${VB.lucht*100}">
     <label class="small" for="vg"><b>Gasregelknop</b></label><input type="range" id="vg" min="0" max="100" value="${VB.gas*100}">
@@ -466,15 +482,20 @@ function renderVrij(){
     <p class="small">Een CO-melder geeft alarm bij te veel koolstofmonoxide. Je ziet en ruikt dat gas zelf niet.</p>`;
   if(o==='blussen') inhoud=`<p>Kies een brandklasse. Rechts zie je welke blusmiddelen geschikt zijn.</p><div class="ctlrij">${KLASSEN.map(([k,t])=>`<button type="button" class="btn sec" data-kl="${k}">${k}: ${t}</button>`).join('')}</div>
     <p class="small">In dit model koel je een stof af, beperk je de zuurstoftoevoer of neem je de brandstof weg.</p>`;
+  if(o==='lucht') inhoud=`<p>Kies een brandstof en een massa. Rechts zie je het rekenschema.</p>
+    <label class="small" for="lb">Brandstof</label><select id="lb">${HV.BRANDSTOF.map(b=>`<option value="${b.id}" ${b.id===VL.b?'selected':''}>${b.naam} (${b.f})</option>`).join('')}</select>
+    <label class="small" for="lm">Massa: <b id="lmt"></b></label><input type="range" id="lm" min="1" max="100" value="${VL.m}">
+    <label class="small" for="ld">Wat wil je weten?</label><select id="ld"><option value="lucht" ${VL.doel==='lucht'?'selected':''}>het volume lucht dat nodig is</option><option value="co2" ${VL.doel==='co2'?'selected':''}>de massa CO₂ die ontstaat</option></select>
+    <div class="fb info" id="vfb" aria-live="polite"></div>`;
   $('#left').innerHTML=`<section class="card"><div class="kop"><h2>Vrij proberen</h2>
       <details class="info"><summary aria-label="Wat doe je hier?"><span aria-hidden="true">?</span></summary><div><p>Kies een onderdeel. Verander de instellingen en kijk wat er gebeurt.</p></div></details></div>
     <p>Hier zijn geen opgaven en geen score.</p>
-    <div class="pick"><div class="picklabel">Kies een onderdeel <span>(${ONDERDELEN.length} onderdelen)</span></div>
+    <div class="pick"><div class="picklabel">Kies een onderdeel <span>(${ONDERDELEN().length} onderdelen)</span></div>
       <div class="pickrow"><button type="button" class="btn sec" id="vvor" aria-label="Vorig onderdeel">←</button>
-        <select id="vkies" aria-label="Onderdeel">${ONDERDELEN.map(([k,t],i)=>`<option value="${i}" ${i===VI?'selected':''}>${t}</option>`).join('')}</select>
+        <select id="vkies" aria-label="Onderdeel">${ONDERDELEN().map(([k,t],i)=>`<option value="${i}" ${i===VI?'selected':''}>${t}</option>`).join('')}</select>
         <button type="button" class="btn sec" id="vvol" aria-label="Volgend onderdeel">→</button></div></div>
     ${inhoud}</section>`;
-  const kies=i=>{VI=(i+ONDERDELEN.length)%ONDERDELEN.length;renderVrij();};
+  const kies=i=>{VI=(i+ONDERDELEN().length)%ONDERDELEN().length;renderVrij();};
   $('#vkies').onchange=e=>kies(+e.target.value);$('#vvor').onclick=()=>kies(VI-1);$('#vvol').onclick=()=>kies(VI+1);
   if(o==='brander'){ toonBrander(VB); const upd=()=>{VB.lucht=$('#vl').value/100;VB.gas=$('#vg').value/100;zetBrander(VB.lucht,VB.gas);const z=branderToestand(VB.lucht,VB.gas);$('#vfb').innerHTML=`<b>${z.kort[0].toUpperCase()+z.kort.slice(1)}.</b> ${z.uitleg}`;caption('De gasbrander',z.kort);};
     $('#vl').oninput=upd;$('#vg').oninput=upd;upd();$('#vlab').onclick=()=>{VB.labels=!VB.labels;toonBrander(VB);upd();$('#vlab').setAttribute('aria-pressed',String(VB.labels));}; }
@@ -484,13 +505,16 @@ function renderVrij(){
       $('#dsvg').innerHTML=driehoekFiguur(!DH.gas?'brandstof':DH.stolp?'zuurstof':!DH.aan?'temperatuur':'');
       $('#vfb').innerHTML=msg; caption(brandt?'De brander brandt':'Geen vlam',brandt?'Brandstof, zuurstof en de ontbrandingstemperatuur zijn er alle drie.':'Er ontbreekt een verbrandingsvoorwaarde.'); };
     $('#dgas').onclick=()=>{DH.gas=!DH.gas;if(!DH.gas)DH.aan=false;renderVrij();};
-    $('#dstolp').onclick=()=>{DH.stolp=!DH.stolp;renderVrij();if(DH.stolp&&DH.aan){toon('De stolp sluit de lucht af. De vlam verbruikt de zuurstof…');clearTimeout(DH.tijd);DH.tijd=setTimeout(()=>{DH.aan=false;if(TAB==='vrij'&&ONDERDELEN[VI][0]==='driehoek')toon('<b>De vlam is uit.</b> Onder de stolp is de zuurstof op.');},2500);}};
+    $('#dstolp').onclick=()=>{DH.stolp=!DH.stolp;renderVrij();if(DH.stolp&&DH.aan){toon('De stolp sluit de lucht af. De vlam verbruikt de zuurstof…');clearTimeout(DH.tijd);DH.tijd=setTimeout(()=>{DH.aan=false;if(TAB==='vrij'&&ONDERDELEN()[VI][0]==='driehoek')toon('<b>De vlam is uit.</b> Onder de stolp is de zuurstof op.');},2500);}};
     $('#daan').onclick=()=>{ if(!DH.gas) return toon('<b>Er gebeurt niets.</b> Er stroomt geen gas: er is geen brandstof.'); if(DH.stolp) return toon('<b>Je kunt er niet bij.</b> Haal eerst de stolp weg.'); DH.aan=true; toon('<b>De brander brandt.</b> De vlam van de aansteker maakt het gas heet genoeg: de ontbrandingstemperatuur.'); };
     const brandt0=DH.aan&&DH.gas&&!DH.stolp; if(DH.stolp&&DH.aan){BR.zet({gas:1});$('#dsvg').innerHTML=driehoekFiguur('');$('#vfb').textContent='De stolp sluit de lucht af. De vlam verbruikt de zuurstof…';}
     else toon(brandt0?'<b>De brander brandt.</b>':!DH.gas?'Draai de gaskraan open en steek de brander aan.':DH.stolp?'Haal de stolp weg en steek de brander aan.':'Steek de brander aan.'); }
   if(o==='caravan'){ toonCaravan(); const cvCap=()=>caption('In de caravan',CV.ramen==='dicht'?'Ramen dicht: de zuurstof raakt langzaam op.':'Ramen open: er komt steeds verse lucht met zuurstof binnen.');cvCap();
     $('#cr').onclick=()=>{CV.ramen=CV.ramen==='dicht'?'open':'dicht';$('#cr').textContent=CV.ramen==='dicht'?'Ramen openzetten':'Ramen dichtdoen';$('#cr').setAttribute('aria-pressed',String(CV.ramen==='dicht'));cvCap();};
     $('#cre').onclick=()=>{Object.assign(CV,{o2:21,co:0,t:0,ramen:'open'});renderVrij();}; }
+  if(o==='lucht'){ const upd=()=>{VL.b=$('#lb').value;VL.m=+$('#lm').value;VL.doel=$('#ld').value;$('#lmt').textContent=VL.m+' g';toonHV(['reken',VL.b,VL.m,3,VL.doel]);
+      const b=HV.BRANDSTOF.find(x=>x.id===VL.b),x=HV.reken(b,VL.m);$('#vfb').innerHTML=VL.doel==='lucht'?`<b>Er is ${HV.sig(x.lucht)} dm³ lucht nodig.</b> Komt er minder lucht bij, dan is de verbranding onvolledig.`:`<b>Er ontstaat ${HV.sig(x.mCO2)} g CO₂.</b> Dat is meer dan de massa van de brandstof: de zuurstof uit de lucht telt mee.`;caption(x.v.vgl,b.naam);};
+    $('#lb').onchange=upd;$('#lm').oninput=upd;$('#ld').onchange=upd;upd(); }
   if(o==='blussen'){ toonTabel(); caption('Blusmiddelen','Elke brandklasse vraagt om een ander blusmiddel.');
     $('#left').querySelectorAll('[data-kl]').forEach(b=>b.onclick=()=>{toonTabel(b.dataset.kl);caption('Brandklasse '+b.dataset.kl,KLASSEN.find(k=>k[0]===b.dataset.kl)[1]+': ✓ = geschikt.');}); }
 }
@@ -510,15 +534,20 @@ const WALK=[
  {id:'vb-volledig',t:'9. Volledig of onvolledig',p:'Bij <b>volledige</b> verbranding van een koolwaterstof ontstaan koolstofdioxide en water. Bij zuurstoftekort kan de verbranding <b>onvolledig</b> zijn: er kan onder meer <b>koolstofmonoxide</b> (CO) en/of <b>roet</b> (C) ontstaan. Bij deze gasbrander wijst de gele vlam op onvolledige verbranding, maar de vlamkleur is geen betrouwbare CO-meting.',b:()=>toonBrander({lucht:.05})},
  {id:'vb-koolstofmonoxide',t:'10. Koolstofmonoxide',p:'CO is giftig, kleurloos en geurloos. Het hecht aan je rode bloedcellen, zodat die geen zuurstof meer vervoeren. Eerst krijg je hoofdpijn, dan word je moe. Een CO-melder waarschuwt je. Laat de cv-ketel elk jaar nakijken.',b:()=>{Object.assign(CV,{o2:21,co:0,t:0,ramen:'dicht'});toonCaravan();}},
  {id:'vb-milieu',t:'11. Milieu',p:'Zwavel in brandstof geeft <b>zwaveldioxide</b>; bij hoge temperatuur ontstaan <b>stikstofoxiden</b>. Samen geven ze <b>zure regen</b>. Daarom worden brandstoffen ontzwaveld en worden rookgassen gereinigd. <b>Cfk’s</b> maakten een gat in de ozonlaag; nu zijn ze verboden. Ammoniak uit de veeteelt verzuurt de bodem. <b>Biobrandstoffen</b> zijn hernieuwbaar, maar kunnen bossen schaden.',b:()=>toonBrander({lucht:.5,extra:false})},
+ {id:'vb-zwavel',t:'12. Zwavel in de brandstof',hv:true,p:'Bij een volledige verbranding krijgt elke atoomsoort zijn eigen oxide. C wordt CO₂, H wordt H₂O en <b>S wordt SO₂</b>. Verbrandt methaanthiol, dan geldt: CH₄S + 3 O₂ → CO₂ + 2 H₂O + SO₂. Maak eerst C, H en S kloppend. Tel de O-atomen als laatste.',b:()=>toonHV(['atomen','CH₄S',null,true])},
+ {id:'vb-lucht-rekenen',t:'13. Hoeveel lucht is er nodig?',hv:true,p:'Reken in drie stappen. Eerst van gram naar mol: <b>n = m : M</b>. Dan gebruik je de <b>molverhouding</b> uit de vergelijking. Bij propaan is die 1 : 5. Daarna reken je om naar volume: 1 mol gas is 24,5 dm³ bij 298 K. Lucht bevat 21% zuurstof, dus deel je door 0,21.',b:()=>toonHV(['reken','propaan',10,3,'lucht'])},
+ {id:'vb-depositie',t:'14. Smog en zure depositie',hv:true,p:'<b>SO₂</b> en <b>NOₓ</b> vormen in de lucht zwavelzuur en salpeterzuur. Die komen op de bodem, met regen of als droog stof: <b>zure depositie</b>. <b>Smog</b> is vervuilde lucht waar je last van hebt. In de winter komt die vooral door SO₂, roet en fijnstof. In de zomer maakt zonlicht <b>ozon</b> uit NOₓ en onverbrande koolwaterstoffen.',b:()=>toonHV(['lucht','bodem'])},
+ {id:'vb-katalysator',t:'15. Uitlaatgassen schoner maken',hv:true,p:'In een motor is het zo heet dat stikstof en zuurstof uit de lucht reageren: N₂ + O₂ → 2 NO. In de uitlaat zit een <b>katalysator</b>. Daar reageert NO met CO: 2 NO + 2 CO → N₂ + 2 CO₂. De katalysator versnelt deze reactie en wordt zelf niet verbruikt. In een centrale haalt <b>kalk</b> de SO₂ uit de rookgassen.',b:()=>toonHV(['lucht','auto'])},
 ];
+const ST=()=>WALK.filter(s=>hv()||!s.hv);
 let WI=0,speel=null;
 function renderUitleg(){
-  const w=WALK[WI];
+  const w=ST()[WI];
   $('#left').innerHTML=`<section class="card walk"><h2>Stap voor stap</h2>
-    <div class="wprog">Stap ${WI+1} van ${WALK.length}<span class="wdots">${WALK.map((_,i)=>`<button type="button" aria-label="Stap ${i+1}" class="${i<WI?'done':''} ${i===WI?'on':''}" data-w="${i}"></button>`).join('')}</span></div>
-    <div class="wstep"><h3>${w.t}</h3><p>${w.p}</p></div>
-    ${UitlegHulp.html(w.id,HULP,{titel:w.t,laatste:WI===WALK.length-1})}
-    <div class="actions"><button type="button" class="btn sec" id="wvor" ${WI===0?'disabled':''}>← Vorige</button><button type="button" class="btn" id="wvol" ${WI===WALK.length-1?'disabled':''}>Volgende →</button><button type="button" class="btn sec" id="wspeel">▶ Speel alles af</button></div></section>
+    <div class="wprog">Stap ${WI+1} van ${ST().length}<span class="wdots">${ST().map((_,i)=>`<button type="button" aria-label="Stap ${i+1}" class="${i<WI?'done':''} ${i===WI?'on':''}" data-w="${i}"></button>`).join('')}</span></div>
+    <div class="wstep"><h3>${w.t}</h3>${w.hv?HVLABEL():''}<p>${w.p}</p></div>
+    ${UitlegHulp.html(w.id,HULP,{titel:w.t,laatste:WI===ST().length-1})}
+    <div class="actions"><button type="button" class="btn sec" id="wvor" ${WI===0?'disabled':''}>← Vorige</button><button type="button" class="btn" id="wvol" ${WI===ST().length-1?'disabled':''}>Volgende →</button><button type="button" class="btn sec" id="wspeel">▶ Speel alles af</button></div></section>
     <section class="card"><h2>Begrippen</h2><table class="telling"><tbody>
       <tr><td>verbranding</td><td>reactie met zuurstof, met verbrandingsverschijnselen</td></tr>
       <tr><td>ontbrandingstemperatuur</td><td>temperatuur waarboven een stof gaat branden</td></tr>
@@ -528,20 +557,25 @@ function renderUitleg(){
       <tr><td>koolwaterstof</td><td>verbinding van koolstof- en waterstofatomen</td></tr>
       <tr><td>onvolledige verbranding</td><td>verbranding met te weinig zuurstof</td></tr>
       <tr><td>fijnstof</td><td>heel kleine deeltjes, zoals roet; geven klachten zoals astma</td></tr></tbody></table></section>`;
-  const ga=i=>{clearTimeout(speel);WI=i;WALK[WI].b();caption(WALK[WI].t.replace(/^\d+\.\s*/,''),'Stap '+(WI+1)+' van '+WALK.length);renderUitleg();};
+  const ga=i=>{clearTimeout(speel);WI=Math.min(i,ST().length-1);ST()[WI].b();caption(ST()[WI].t.replace(/^\d+\.\s*/,''),'Stap '+(WI+1)+' van '+ST().length);renderUitleg();};
   $('#wvor').onclick=()=>ga(WI-1);$('#wvol').onclick=()=>ga(WI+1);
   $('#left').querySelectorAll('[data-w]').forEach(b=>b.onclick=()=>ga(+b.dataset.w));
-  $('#wspeel').onclick=()=>{ga(0);const door=()=>{if(WI<WALK.length-1){speel=setTimeout(()=>{ga(WI+1);door();},WALK[WI].ms||8000);}};door();};
-  UitlegHulp.koppel({gaNaar:id=>{const i=WALK.findIndex(s=>s.id===id);if(i>=0)ga(i);}});
-  if(!renderUitleg.klaar){renderUitleg.klaar=true;WALK[WI].b();caption(WALK[WI].t.replace(/^\d+\.\s*/,''),'Stap '+(WI+1)+' van '+WALK.length);}
+  $('#wspeel').onclick=()=>{ga(0);const door=()=>{if(WI<ST().length-1){speel=setTimeout(()=>{ga(WI+1);door();},ST()[WI].ms||8000);}};door();};
+  UitlegHulp.koppel({gaNaar:id=>{const i=ST().findIndex(s=>s.id===id);if(i>=0)ga(i);}});
+  if(!renderUitleg.klaar){renderUitleg.klaar=true;ST()[WI].b();caption(ST()[WI].t.replace(/^\d+\.\s*/,''),'Stap '+(WI+1)+' van '+ST().length);}
 }
 document.addEventListener('click',e=>{if(e.target.closest('.uh-knop'))clearTimeout(speel);});   // wie hulp opent, krijgt niet vanzelf de volgende stap
 document.addEventListener('keydown',e=>{if(TAB!=='uitleg'||e.target.closest('input,select,textarea'))return;
-  if(e.key==='ArrowRight'&&WI<WALK.length-1)$('#wvol').click();if(e.key==='ArrowLeft'&&WI>0)$('#wvor').click();});
+  if(e.key==='ArrowRight'&&WI<ST().length-1)$('#wvol').click();if(e.key==='ArrowLeft'&&WI>0)$('#wvor').click();});
 
+const NIVKNOPPEN=document.querySelectorAll('#niv button');
+function toonNiveau(){NIVKNOPPEN.forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.n===NIV)));Niveau.regel(NIVEAUS,NIV);}
+NIVKNOPPEN.forEach(b=>b.onclick=()=>{if(b.dataset.n===NIV)return;NIV=b.dataset.n;Niveau.bewaar(NIVEAUS,NIV);bewaar('niveau',NIV);
+  if(!hv()&&RND&&RND.level>6){RND=null;Q=null;}WI=Math.min(WI,ST().length-1);toonNiveau();document.querySelector('nav.tabs [aria-selected=true]').click();});
+toonNiveau();
 window.VL={OPST,vergelijking};
 // Begin op Vrij proberen (besluit JT 31-10-2026). Een tab in de link (#oefen, #vrij, #uitleg) gaat voor; wie al geoefend heeft, gaat verder met Oefenen.
-{const id=UitlegHulp.hervat(),terug=WALK.findIndex(s=>s.id===id);if(terug>=0)WI=terug;   // terug van een ander lab: verder bij dezelfde stap
+{const id=UitlegHulp.hervat(),terug=ST().findIndex(s=>s.id===id);if(terug>=0)WI=terug;   // terug van een ander lab: verder bij dezelfde stap
  const h=terug>=0?'uitleg':location.hash.slice(1).replace('oefenen','oefen'),start=['oefen','vrij','uitleg'].includes(h)?h:(Object.keys(PROG||{}).length?'oefen':'vrij');if(start==='oefen')render();else document.querySelector('nav.tabs [data-tab="'+start+'"]').click();}
 </script>
 <script src="../../terug.js" defer></script>
