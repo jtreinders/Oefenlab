@@ -58,6 +58,129 @@ class Disk:
     def chmod(self,rel,mode):self.path(rel).chmod(mode)
     def posix_rename(self,src,dst):
         self.writes.append(dst);os.replace(self.path(src),self.path(dst))
+def runtime_fixture():
+    root=k.HERE.parents[2]/"site/voorrang-in-de-stad"
+    return {u:(root/u.split("?",1)[0]).read_bytes() for u in p.RUNTIME_URLS}
+
+def wijzig_module(data,naam,nieuw):
+    return {url:nieuw if url.split("?",1)[0]==naam else b for url,b in data.items()}
+
+class RuntimeTest(unittest.TestCase):
+    @classmethod
+    def setUpClass(cls):
+        cls.data=runtime_fixture()
+    def fingerprint(self,data=None):
+        data=self.data if data is None else data
+        return p.vingerafdruk(lambda host,url,max_,missing=False:data[url])
+    def test_exact_repo_runtime_both_domains_and_query_urls(self):
+        verzoeken=[]
+        def fetch(host,url,max_,missing=False):
+            verzoeken.append((host,url,missing));return self.data[url]
+        digest,decoder=p.vingerafdruk(fetch)
+        self.assertCountEqual(verzoeken,[(h,u,False) for h in (p.APEX,p.WWW) for u in p.RUNTIME_URLS])
+        self.assertEqual(digest,k.sha(k.canonical({u:k.sha(b) for u,b in self.data.items()})))
+        self.assertEqual(decoder,self.data["uitpak.js"])
+        self.assertTrue({"busgeometrie.js","busmodel.js","live-tekst.js"}<=set(p.RUNTIME))
+        # Ook de voorheen niet gehashte query-URL's zitten afzonderlijk in de fingerprint.
+        self.assertNotEqual(digest,k.sha(k.canonical({u:k.sha(self.data[u]) for u in p.RUNTIME})))
+    def test_each_local_javascript_byte_change_changes_fingerprint(self):
+        expected,_=self.fingerprint()
+        for naam in p.RUNTIME:
+            if naam.endswith(".js"):
+                with self.subTest(naam=naam):
+                    changed=wijzig_module(self.data,naam,self.data[naam]+b"\n// gewijzigde bron\n")
+                    self.assertNotEqual(self.fingerprint(changed)[0],expected)
+    def test_each_query_variant_mixed_or_missing_rejected(self):
+        for url in p.RUNTIME_VERSIES:
+            with self.subTest(url=url):
+                changed=dict(self.data);changed[url]+=b"\n// oude cache\n"
+                with self.assertRaisesRegex(ValueError,"cacheversie"):
+                    self.fingerprint(changed)
+                del changed[url]
+                with self.assertRaises(KeyError):
+                    self.fingerprint(changed)
+    def test_unknown_transitive_imports_never_fetched(self):
+        for code in (b"import './nieuw.js';",b"export {x} from\n './nieuw.js';",
+                     b"import './busmodel.js?onbekend=1';",b"import 'https://example.invalid/a.js';",
+                     b"import '../busmodel.js';",b"import 'andere';",
+                     b"import './busmodel.js' with {type:'json'};",b"import /* nieuw */ ('./nieuw.js');"):
+            with self.subTest(code=code):
+                naam="busgeometrie.js"
+                changed=wijzig_module(self.data,naam,self.data[naam]+b"\n"+code)
+                requested=[]
+                def fetch(host,url,max_,missing=False):
+                    requested.append(url);return changed[url]
+                with self.assertRaises(ValueError):
+                    p.vingerafdruk(fetch)
+                self.assertEqual(set(requested),set(p.RUNTIME_URLS))
+    def test_unreachable_pinned_module_rejected(self):
+        naam="app.js";oude=self.data[naam]
+        nieuw=oude.replace(b"import { liveLeerlingTekst } from './live-tekst.js';",b"")
+        self.assertNotEqual(nieuw,oude)
+        with self.assertRaisesRegex(ValueError,"moduleclosure"):
+            self.fingerprint(wijzig_module(self.data,naam,nieuw))
+    def test_unknown_importmap_entry_base_or_wait_page(self):
+        html=self.data["index.html"]
+        for changed in (b"<!doctype html><html><title>Een ogenblik</title></html>",
+            html.replace(b'"three":"./three.module.min.js"',b'"three":"./andere.js"'),
+            html.replace(b"stadsbus=1",b"stadsbus=2"),
+            html.replace(b"</head>",b'<base href="/andere/"></head>'),
+            html.replace(b"</head>",b'<script src="ander.js"></script></head>'),
+            html.replace(b"</head>",b'<meta http-equiv="refresh" content="0;url=/"></head>')):
+            with self.subTest(changed=changed[:100]):
+                self.assertNotEqual(changed,html)
+                with self.assertRaises(ValueError):
+                    self.fingerprint(dict(self.data,**{"index.html":changed}))
+    def test_both_domains_must_match_each_exact_path(self):
+        for url in ("busgeometrie.js","busmodel.js","live-tekst.js",p.RUNTIME_ENTRY):
+            with self.subTest(url=url):
+                def fetch(host,pad,max_,missing=False):
+                    return self.data[pad]+(b"\n// afwijking" if host==p.WWW and pad==url else b"")
+                with self.assertRaisesRegex(ValueError,"domeinen verschillen"):
+                    p.vingerafdruk(fetch)
+    def test_http_only_fixed_query_and_exact_canonical(self):
+        url=p.RUNTIME_ENTRY
+        with patch.object(p,"OPENER") as opener:
+            for pad in ("app.js?evil=1","../app.js","kaart/1_2.bin?evil=1","app.js#x",
+                        p.RUNTIME_ENTRY+"&onbekend=1","https://example.invalid/app.js"):
+                with self.subTest(pad=pad),self.assertRaisesRegex(ValueError,"Onveilig"):
+                    p.ophalen(p.APEX,pad,100)
+            opener.open.assert_not_called()
+            response=opener.open.return_value.__enter__.return_value
+            response.status=200;response.geturl.return_value=p.APEX+url
+            response.headers={"Content-Type":"application/javascript"};response.read.return_value=b"export {};"
+            self.assertEqual(p.ophalen(p.WWW,url,100),b"export {};")
+            self.assertEqual(opener.open.call_args.args[0].full_url,p.WWW+url)
+            for dst in (p.APEX+"app.js",p.APEX+url+"&anders=1","https://example.invalid/"+url):
+                response.geturl.return_value=dst
+                with self.subTest(dst=dst),self.assertRaisesRegex(ValueError,"HTTP-status"):
+                    p.ophalen(p.WWW,url,100)
+            response.geturl.return_value=p.APEX+url
+            response.headers={"Content-Type":"text/html; charset=UTF-8"}
+            with self.assertRaisesRegex(ValueError,"HTML"):
+                p.ophalen(p.WWW,url,100)
+    def test_redirect_handler_keeps_exact_query_before_following(self):
+        import urllib.request
+        handler=p.StrictRedirect();url=p.RUNTIME_ENTRY
+        req=urllib.request.Request(p.WWW+url)
+        self.assertEqual(handler.redirect_request(req,None,302,"Found",{},p.APEX+url).full_url,p.APEX+url)
+        for dst in (p.APEX+"app.js",p.APEX+url+"&anders=1","https://example.invalid/"+url):
+            with self.subTest(dst=dst),self.assertRaisesRegex(ValueError,"doorverwijzing"):
+                handler.redirect_request(req,None,302,"Found",{},dst)
+    def test_html_disguised_as_binary_or_javascript_fails(self):
+        html=b"<!doctype html><html><title>Even wachten</title></html>"
+        for naam in ("busgeometrie.js","overpass.woff2"):
+            with self.subTest(naam=naam),self.assertRaises(ValueError):
+                self.fingerprint(wijzig_module(self.data,naam,html))
+
+    def test_missing_module_or_query_not_optional(self):
+        import urllib.error
+        for pad in ("busmodel.js",p.RUNTIME_ENTRY):
+            with patch.object(p,"OPENER") as opener:
+                opener.open.side_effect=urllib.error.HTTPError(p.APEX+pad,404,"Not found",{},None)
+                with self.assertRaises(urllib.error.HTTPError):
+                    p.ophalen(p.APEX,pad,100)
+
 class Test(unittest.TestCase):
     def setUp(self):
         t=tempfile.TemporaryDirectory();self.addCleanup(t.cleanup);self.root=Path(t.name)
@@ -87,6 +210,21 @@ class Test(unittest.TestCase):
         self.assertEqual(self.disk.path("/httpdocs/versie.json").read_bytes(),b"site")
         self.assertEqual(self.disk.path(p.DOEL+"/net.bin").read_bytes(),b"andere stad")
         self.assertEqual(self.disk.path(p.DOEL+"/utrecht/"+self.key).read_bytes(),self.before)
+    def test_changed_actual_runtime_rejected_before_first_write(self):
+        data=runtime_fixture()
+        runtime,decoder=p.vingerafdruk(lambda host,url,max_,missing=False:data[url])
+        self.m["context"].update(runtime_sha256=runtime,uitpak_sha256=k.sha(decoder))
+        for naam in ("busgeometrie.js","busmodel.js","live-tekst.js"):
+            with self.subTest(naam=naam):
+                changed=wijzig_module(data,naam,data[naam]+b"\n// nieuw\n")
+                def fetch(host,url,max_,missing=False):
+                    if url in changed:return changed[url]
+                    return self.fetch(host,url,max_,missing)
+                with self.assertRaisesRegex(ValueError,"Live runtime wijkt af"):
+                    self.publish(guard=lambda:p.check_live(self.m,fetch),fetch=fetch)
+                self.assertEqual(self.disk.writes,[])
+                self.assertFalse(self.marker.exists())
+
     def test_exact_package(self):
         self.assertEqual(k.verifieer(self.map,NAME,self.hash,COMMIT),self.m)
         with self.assertRaises(ValueError):k.verifieer(self.map,NAME,"0"*64,COMMIT)
