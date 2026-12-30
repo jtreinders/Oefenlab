@@ -3,9 +3,9 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>Titreren – indicatoren en titratieberekening | Oefenlab</title>
+<title>Titreren – indicatoren, mol en molariteit | Oefenlab</title>
 <link rel="canonical" href="https://jtreinders.nl/scheikunde/titreerlab.html">
-<meta name="description" content="Indicatoren opzoeken (Binas tabel 36) en titreren: zoutzuur met natronloog, ook een onbekend zuur met verdunning.">
+<meta name="description" content="Zoek indicatoren op en titreer zoutzuur met natronloog. Op havo en vwo reken je ook met mol, molariteit en molverhouding.">
 <link rel="stylesheet" href="../gedeeld/oefenlab.css">
 <link rel="stylesheet" href="../gedeeld/lab.css">
 <style>
@@ -133,7 +133,7 @@ input[type=checkbox]{width:1.15em;height:1.15em;accent-color:var(--vak)}
 /* telefoon: de opstelling staat boven de tekst; tijdens het titreren klein en plakkend */
 @media (max-width:880px){
   #right{order:0}
-  body.opstelling .ol-animatie-kolom{order:-1}
+  body.opstelling .ol-animatie-kolom,body.hvbeeld .ol-animatie-kolom{order:-1}
   body.opstelling #app{max-height:300px}
   body.vraag-actief .ol-animatie-kolom{position:sticky;top:0;z-index:6}
   body.vraag-actief #right{position:static;box-shadow:none}
@@ -153,21 +153,37 @@ input[type=checkbox]{width:1.15em;height:1.15em;accent-color:var(--vak)}
   .irow:not(.twee) .ibar,.irow:not(.twee) .axis{grid-column:1/-1;grid-row:2}
   .irow.head:not(.twee)>span{display:none}
 }
+body.hvbeeld .ol-ruimte-balk,body.hvbeeld .ol-animatie-bediening{display:none}
+.hvkaart{display:grid;gap:10px}
+.hvrx{margin:0;font-weight:700;overflow-wrap:anywhere}
+.hvverh{width:100%;max-width:360px;height:auto}
+.hvkolf{width:100%;max-width:300px;height:auto;justify-self:center}
+.hvschema{list-style:none;margin:0;padding:0;display:grid;gap:4px;max-width:420px}
+.hvschema li{display:grid;gap:4px;margin:0}
+.hvvak{display:flex;justify-content:space-between;gap:12px;border:2px solid var(--ol-line);border-radius:10px;padding:8px 12px;background:#fff}
+.hvvak b{white-space:nowrap}
+.hvschema .in .hvvak{border-color:var(--vak);background:var(--vak-soft)}
+.hvdoe{font-size:15px;padding-left:14px}
+.hvdoe::before{content:"↓ ";font-weight:700}
+.plegend .pk.so{background:#f2cf2a}
+.lvtxt [class*=niv]{justify-self:start}
+@media (min-width:881px) and (max-width:1420px){.logo small{display:none}header.top{column-gap:10px}.nivwrap>span:first-child{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}}
 </style>
 
-<script src="../gedeeld/animatie-bediening.js" data-animatie-anchor="#right" data-animatie-restart="#vnew"></script><script src="../gedeeld/uitleghulp.js"></script><script src="../gedeeld/onderwijsvisie.js" defer></script>
+<script src="../gedeeld/animatie-bediening.js" data-animatie-anchor="#right" data-animatie-restart="#vnew"></script><script src="../gedeeld/uitleghulp.js"></script><script src="../gedeeld/niveau.js"></script><script src="titreerlab-hv.js"></script><script src="../gedeeld/onderwijsvisie.js" defer></script>
 </head>
 <body data-vak="scheikunde">
 <div class="wrap">
   <header class="top">
     <div style="min-width:0"><h1 class="logo">Titreren <small>zuren &amp; basen</small></h1><oefenlab-visie></oefenlab-visie></div>
+    <div class="nivwrap"><span>niveau</span><div class="seg" id="niv" role="group" aria-label="Niveau"><button type="button" data-n="vmbo" aria-pressed="true">vmbo</button><button type="button" data-n="hv" aria-pressed="false">havo/vwo</button></div></div>
     <nav class="tabs" role="tablist" aria-label="Werkvorm">
       <button type="button" role="tab" data-tab="vrij" aria-selected="true">Vrij proberen</button>
       <button type="button" role="tab" data-tab="uitleg" aria-selected="false">Uitleg</button>
       <button type="button" role="tab" data-tab="oefen" aria-selected="false">Oefenen</button>
     </nav>
     <a class="leren-link" href="../leren/index.html?lab=titreerlab">Zo leer je dit</a>
-    <a class="leren-link" href="verdieping/?proef=titreren">Titratiecurven vergelijken</a>
+    <a class="leren-link" href="verdieping/?proef=titreren">Titratiecurven</a>
   </header>
   <div class="layout">
     <main class="left" id="left"></main>
@@ -178,10 +194,11 @@ input[type=checkbox]{width:1.15em;height:1.15em;accent-color:var(--vak)}
     <summary>Voor de docent: inhoud, nakijken en model</summary>
     <label class="foot"><input type="checkbox" id="meterToggle"> pH-meter tonen bij de buret, ook bij Oefenen en Uitleg</label>
     <p><b>Inhoud.</b> Indicatoren opzoeken in Binas tabel 36, de buret aflezen, titreren tot het eindpunt, rekenen met het verbruik en terugrekenen bij een verdunning. Alles met zoutzuur en natronloog, in de verhouding 1 : 1. <a href="verdieping/?proef=titreren">Titratiecurven vergelijken</a> is verdieping.</p>
+    <p><b>Havo/vwo.</b> Er komen drie oefeningen bij: rekenen met mol en molariteit, titraties met een andere molverhouding (zuur-base en redox, de reactievergelijking is gegeven) en het gehalte van een product in mg of massapercentage. Bij <i>Vrij proberen</i> kun je een oplossing maken en ook zwavelzuur titreren. De app rekent met molaire massa's volgens Binas tabel 99. Zwavelzuur telt als een zuur dat beide H⁺-ionen volledig afstaat; in het echt gaat de tweede stap niet volledig. Het verbruik bij het equivalentiepunt verandert daar niet door. De verzonnen meetwaarden passen bij gewone gehaltes, niet bij een bepaald merk.</p>
     <p><b>Nakijken.</b> Aflezen is goed binnen 0,03 mL. Bij rekenen mag het antwoord 1,5% afwijken. De app let niet op het aantal significante cijfers. Bij een titratie keurt de app meer dan 0,10 mL voorbij het equivalentiepunt af als <i>te ver</i>.</p>
     <p><b>Feedback.</b> De app herkent veelgemaakte fouten, zoals aflezen bij de rand van de meniscus, de buret in de verkeerde richting lezen, mol en mmol verwisselen en de verdunningsfactor omdraaien.</p>
     <p><b>Hulp.</b> Bij aflezen en rekenen neemt de hulp af na 2 opgaven foutloos op rij. Zelfstandig vult de leerling bij rekenen alleen het eindantwoord in. Met <i>Doe alles voor</i> maakt de app de oefening stap voor stap af. Dat telt niet mee voor de voortgang.</p>
-    <p><b>Model.</b> De app berekent de pH voor een sterk zuur en een sterke base bij 25 °C, met 20 mL extra water in de erlenmeyer. De app rekent met druppels van 0,05 mL. In het deeltjesbeeld staan veel te weinig watermoleculen. De kleuren van de indicatoren zijn een benadering. Het equivalentiepunt is stoichiometrisch; het eindpunt wordt waargenomen. Zie <a href="https://goldbook.iupac.org/terms/view/T06389">IUPAC</a> en <a href="https://openstax.org/books/chemistry-2e/pages/14-7-acid-base-titrations">OpenStax titratiecurven</a>. De omslagtrajecten komen uit Binas vmbo-kgt tabel 36. Havo en vwo gebruiken tabel 52A; daar begint fenolrood bij 6,6 in plaats van 6,8, en staat rodekoolsap er niet in.</p>
+    <p><b>Model.</b> De app berekent de pH voor een sterk zuur en een sterke base bij 25 °C, met 20 mL extra water in de erlenmeyer. De app rekent met druppels van 0,05 mL. In het deeltjesbeeld staan veel te weinig watermoleculen. De kleuren van de indicatoren zijn een benadering. Het equivalentiepunt is stoichiometrisch; het eindpunt wordt waargenomen. Zie <a href="https://goldbook.iupac.org/terms/view/T06389">IUPAC</a> en <a href="https://openstax.org/books/chemistry-2e/pages/14-7-acid-base-titrations">OpenStax titratiecurven</a>. De omslagtrajecten komen uit Binas vmbo-kgt tabel 36. Op het niveau havo/vwo gebruikt de app tabel 52A: daar begint fenolrood bij 6,6 in plaats van 6,8, en staat rodekoolsap er niet in.</p>
     <p><b>Links.</b> <code>?tab=oefenen</code> en <code>?tab=uitleg</code> openen dat tabblad. Voortgang staat alleen in deze browser.</p>
   </details>
 </div>
@@ -189,8 +206,8 @@ input[type=checkbox]{width:1.15em;height:1.15em;accent-color:var(--vak)}
 <!-- over-dit-onderdeel: gemaakt door tools/over_onderdeel.py -->
 <details class="over-onderdeel" style="max-width:68ch;margin:32px auto 16px;padding:0 16px;font-size:15px;line-height:1.5;color:#4a5568">
 <summary style="cursor:pointer;padding:12px 0">Over dit onderdeel</summary>
-<p>Zoek op welke kleur een indicator heeft bij elke pH en voer zelf een titratie uit. Onderzoek in de verdieping ook de equivalentiepunten bij fosforzuur en de titratie van een zwakke base.</p>
-<p>Scheikunde · Zuren en basen · vmbo</p>
+<p>Zoek op welke kleur een indicator heeft bij elke pH en voer zelf een titratie uit. Voor havo en vwo ook rekenen met mol, molariteit, molverhouding en massapercentage. Onderzoek in de verdieping ook de equivalentiepunten bij fosforzuur en de titratie van een zwakke base.</p>
+<p>Scheikunde · Zuren en basen · beide</p>
 <p>Wat je hier leert:</p>
 <ul><li>Je kunt in Binas tabel 36 het omslagtraject en de kleur van een indicator bij een pH aflezen.</li><li>Je kunt een indicator kiezen waarvan het omslagtraject in de pH-sprong rond het equivalentiepunt ligt.</li><li>Je kunt een titratie nauwkeurig uitvoeren: pipet, buret aflezen en het eindpunt herkennen.</li><li>Je kunt uit het verbruik de concentratie van het zuur berekenen.</li><li>Je kunt een verdunning kiezen en de concentratie in de fles terugrekenen.</li></ul>
 <p>Verwante onderdelen:</p>
@@ -207,7 +224,7 @@ const num=s=>{ s=String(s??'').trim().replace(',','.').replace(/[^\d.\-eE]/g,'')
 const esc=s=>String(s).replace(/[&<>"]/g,m=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[m]));
 const reduced=matchMedia('(prefers-reduced-motion: reduce)').matches;
 
-/* ---------- indicatoren: omslagtrajecten zoals in Binas tabel 36 ---------- */
+/* ---------- indicatoren: omslagtrajecten zoals in Binas tabel 36 (vmbo); havo en vwo gebruiken tabel 52A ---------- */
 const KLEUR={rood:[216,38,43],geel:[243,212,23],oranje:[239,142,31],blauw:[31,45,120],paars:[125,42,126],groen:[47,143,58],kleurloos:null};
 const IND=[
  {id:'thymolblauw',name:'thymolblauw',stops:[[0,'rood'],[1.2,'rood'],[2.8,'geel'],[8.0,'geel'],[9.6,'blauw'],[14,'blauw']]},
@@ -223,6 +240,13 @@ const IND=[
 ];
 const zacht=n=>n.replace('broom','broom&shy;'); // plek om een lange naam af te breken op een smal scherm
 const INDM=Object.fromEntries(IND.map(i=>[i.id,i]));
+/* Niveau: vmbo of havo/vwo (LABSTIJL.md §4a). Op havo/vwo komt rekenen met mol, molariteit en molverhouding erbij (titreerlab-hv.js). */
+const NIVEAUS=[{id:'vmbo',naam:'vmbo'},{id:'hv',naam:'havo/vwo',ook:['havo','vwo'],extra:'rekenen met mol, molariteit, molverhouding en massapercentage'}];
+let NIV='vmbo';
+const hv=()=>NIV==='hv', HVLABEL=()=>Niveau.label(NIVEAUS,NIV,id=>id==='hv'), BINAS=()=>hv()?'Binas tabel 52A':'Binas tabel 36';
+/* tabel 52A: fenolrood begint bij 6,6 en rodekoolsap staat er niet in */
+const RODEKOOL=IND[IND.length-1];
+function zetIndicatoren(){ IND.length=9; if(!hv()) IND.push(RODEKOOL); const f=INDM.fenolrood.stops; f[1][0]=hv()?6.6:6.8; }
 function trajecten(ind){ const t=[]; for(let i=0;i<ind.stops.length-1;i++){ const [a,ca]=ind.stops[i],[b,cb]=ind.stops[i+1]; if(ca!==cb) t.push([a,b,ca,cb]); } return t; }
 /* kleur bij een pH: {rgb, alpha, label} */
 function colorAt(ind,pH){
@@ -240,8 +264,8 @@ function gradientStops(ind){ return ind.stops.map(([p,c])=>{ const k=KLEUR[c]; r
 
 /* ---------- chemie van de titratie: sterk zuur + sterke base ---------- */
 const KW=1e-14, WATER=20; // mL water dat je bij de erlenmeyer doet
-function pHof(T,vB){ const nH=T.cA*T.vA, nOH=T.cB*vB, V=(T.vA+WATER+vB)/1000; const d=(nH-nOH)/1000/V; const H=(d+Math.sqrt(d*d+4*KW))/2; return -Math.log10(H); }
-const veq=T=>T.cA*T.vA/T.cB;
+function pHof(T,vB){ const nH=T.cA*T.vA*(T.z||1), nOH=T.cB*vB, V=(T.vA+WATER+vB)/1000; const d=(nH-nOH)/1000/V; const H=(d+Math.sqrt(d*d+4*KW))/2; return -Math.log10(H); }
+const veq=T=>T.cA*T.vA*(T.z||1)/T.cB; // T.z: aantal H⁺ per zuurmolecuul
 
 /* ============================================================
    APPARATUUR: buret, erlenmeyer, vergrootglas
@@ -310,7 +334,7 @@ function addVolume(dv){
   T.dropRemainder+=T.vB-beforeV;const emitted=Math.floor((T.dropRemainder+1e-8)/0.05);T.dropSerial+=emitted;T.dropRemainder-=emitted*0.05;
   T.log.push([T.vB,pHof(T,T.vB)]);
   // de NaOH kleurt eerst plaatselijk; hoe dichter bij het eindpunt, hoe langer de kleur blijft
-  const exA=Math.max(0,T.cA*T.vA-T.cB*T.vB), rel=exA/(T.cA*T.vA);
+  const nZ=T.cA*T.vA*(T.z||1), exA=Math.max(0,nZ-T.cB*T.vB), rel=exA/nZ;
   blobTau=reduced?0.05:0.35+2.8/(1+rel*60); blobT=blobTau;
   if(T.ind){ const c=colorAt(INDM[T.ind],12.5); $('#blob').setAttribute('fill', c.alpha>0?`rgba(${c.rgb.join(',')},.95)`:'none'); }
   if(!T.flow){ if(dv>=0.3){ streamT=.45; for(let k=0;k<3;k++) dropAnim(450+k*120); } else dropAnim(); }
@@ -391,6 +415,7 @@ class Box{
         case 'h2o': ball(x,y,PR.w,'#e8343c'); hball(...off(-0.9,PR.w+2)); hball(...off(0.9,PR.w+2)); break;
         case 'h': hball(x,y); break;
         case 'cl': ball(x,y,PR.cl,'#7a2d8f','#4d1a5c'); break;
+        case 'so4': ball(x,y,PR.cl+1,'#f2cf2a'); break;
         case 'hcl': ball(x,y,PR.cl,'#7a2d8f','#4d1a5c'); hball(...off(0,PR.cl+2)); break;
         case 'na': ball(x,y,PR.na,'#2d9a48','#1c6a30'); break;
         case 'oh': ball(x,y,PR.w,'#e8343c'); hball(...off(0,PR.w+2)); break;
@@ -408,7 +433,7 @@ const legendHTML=items=>`<div class="plegend">${items.map(([cls,t])=>`<span><i c
 
 /* klein venster naast de buret: wat zit er nu in de erlenmeyer? */
 function flaskBoxSync(){
-  if(!flaskBox||!T) return; const nH0=T.cA*T.vA; if(!nH0){ return; }
+  if(!flaskBox||!T) return; const nH0=T.cA*T.vA*(T.z||1); if(!nH0){ return; }
   const N=8, nOH=T.cB*T.vB, H=Math.max(0,Math.round(N*(nH0-nOH)/nH0)), OH=Math.min(10,Math.max(0,Math.round(N*(nOH-nH0)/nH0))), Na=Math.min(18,Math.round(N*nOH/nH0));
   const b=flaskBox; const fix=(t,n,onRemove)=>{ while(b.count(t)<n) { const p=b.add(t); if(t==='na'||t==='oh'){ p.y=12; p.vy=30; } } while(b.count(t)>n){ const p=b.P.filter(q=>q.type===t).pop(); onRemove?onRemove(p):b.remove(p); } };
   fix('na',Na); fix('oh',OH);
@@ -419,7 +444,7 @@ function flaskBoxSync(){
 function initFlaskBox(){
   const cv=$('#flaskbox'); if(!cv) { flaskBox=null; return; }
   flaskBox=new Box(cv,{w:340,h:150}); flaskBox.speed=.8;
-  for(let i=0;i<14;i++) flaskBox.add('h2o'); for(let i=0;i<8;i++) flaskBox.add('cl');
+  for(let i=0;i<14;i++) flaskBox.add('h2o'); for(let i=0;i<(T?.z===2?4:8);i++) flaskBox.add(T?.z===2?'so4':'cl');
   flaskBoxSync();
 }
 
@@ -464,8 +489,8 @@ function reveal(id){ const s=$('#'+id); if(s){ s.hidden=false; s.scrollIntoView(
 let lookPH=7.0;
 function renderIndicatoren(){
   showApparatus(false);
-  $('#left').innerHTML=`<section class="card" style="display:grid;gap:12px"><div><div class="kop"><h2>Indicatoren opzoeken</h2><details class="info"><summary aria-label="Wat is een omslagtraject?"><span aria-hidden="true">?</span></summary><div><p>Een indicator verandert niet bij één pH van kleur, maar in een gebied. Dat gebied heet het <b>omslagtraject</b>. Daaronder zie je de ene kleur, daarboven de andere.</p><p>Rodekoolsap en thymolblauw hebben meer dan één omslagtraject.</p></div></details></div>
-    <p class="hand" style="margin:.2em 0 0">Dit werkt zoals Binas tabel 36. Schuif met de pH. Lees bij elke indicator de kleur af. Waar de kleur verloopt, ligt het omslagtraject. Daar zie je een mengkleur.</p></div>
+  $('#left').innerHTML=`<section class="card" style="display:grid;gap:12px"><div><div class="kop"><h2>Indicatoren opzoeken</h2><details class="info"><summary aria-label="Wat is een omslagtraject?"><span aria-hidden="true">?</span></summary><div><p>Een indicator verandert niet bij één pH van kleur, maar in een gebied. Dat gebied heet het <b>omslagtraject</b>. Daaronder zie je de ene kleur, daarboven de andere.</p><p>${hv()?'Thymolblauw heeft twee omslagtrajecten.':'Rodekoolsap en thymolblauw hebben meer dan één omslagtraject.'}</p></div></details></div>
+    <p class="hand" style="margin:.2em 0 0">Dit werkt zoals ${BINAS()}. Schuif met de pH. Lees bij elke indicator de kleur af. Waar de kleur verloopt, ligt het omslagtraject. Daar zie je een mengkleur.</p></div>
     <label class="phrow" for="phs"><span>pH</span><input type="range" id="phs" min="0" max="14" step="0.1" value="${lookPH}"><input class="nin" id="phn" inputmode="decimal" value="${nl(lookPH,1)}" style="width:4.2em" aria-label="pH invullen"></label>
     <div class="tbl"><div class="indtab" id="indtab"></div></div>
     <p class="small" style="margin:0">Oefenen met aflezen? Kies Oefenen → Kleur van een indicator aflezen.</p></section>`;
@@ -489,11 +514,11 @@ let QZ=null;
    TAB 2 EN 3: TITREREN
    ============================================================ */
 function showApparatus(on,opt={}){
-  document.body.classList.toggle('opstelling',on); document.body.classList.remove('vraag-actief');
+  document.body.classList.toggle('opstelling',on); document.body.classList.remove('vraag-actief','hvbeeld');
   if(!on){ T&&(T.flow=false); return; }
   $('#right').innerHTML=`<div class="card appcard"><div class="appgrid"><div class="appwrap">${apparatusSVG()}</div>
     <div class="side"><div class="zlabel">Vergroting buret</div><div id="zoomwrap"></div><div class="small">Lees af bij de onderkant van de meniscus, in twee decimalen.</div><div id="phmeter" class="meter"></div></div></div>
-    <div class="pinset"><div class="pinhead"><span class="zlabel">In de erlenmeyer (deeltjes)</span>${hToggle()}<details class="info"><summary aria-label="Wat zie je bij de deeltjes?"><span aria-hidden="true">?</span></summary><div><p>Je ziet maar een paar deeltjes. In het echt zijn het er heel veel meer, vooral watermoleculen.</p><p>Een geel kringetje betekent: hier is net een watermolecuul ontstaan uit H⁺ en OH⁻. De Cl⁻-ionen en Na⁺-ionen doen niet mee.</p></div></details></div>${boxCanvas('flaskbox')}${legendHTML([['w','water'],['h','<span class="hlbl">'+HL()+'</span>'],['cl','Cl⁻'],['na','Na⁺'],['oh','OH⁻']])}<div class="small" id="fbcount"></div></div>
+    <div class="pinset"><div class="pinhead"><span class="zlabel">In de erlenmeyer (deeltjes)</span>${hToggle()}<details class="info"><summary aria-label="Wat zie je bij de deeltjes?"><span aria-hidden="true">?</span></summary><div><p>Je ziet maar een paar deeltjes. In het echt zijn het er heel veel meer, vooral watermoleculen.</p><p>Een geel kringetje betekent: hier is net een watermolecuul ontstaan uit H⁺ en OH⁻. De ${opt.z===2?'SO₄²⁻':'Cl⁻'}-ionen en Na⁺-ionen doen niet mee.</p></div></details></div>${boxCanvas('flaskbox')}${legendHTML([['w','water'],['h','<span class="hlbl">'+HL()+'</span>'],[opt.z===2?'so':'cl',opt.z===2?'SO₄²⁻':'Cl⁻'],['na','Na⁺'],['oh','OH⁻']])}<div class="small" id="fbcount"></div></div>
     ${opt.controls===false?'':controlsHTML()}<div id="curve"></div></div>`;
   if(opt.controls!==false) wireControls(); wireHToggles($('#right')); HUPD=[flaskBoxSync]; drawApp(); initFlaskBox(); startKlok();
 }
@@ -516,7 +541,7 @@ function endColor(id){ const i=INDM[id]; const c=colorAt(i,10.5); return c.label
 /* ---------- titratie 1: vaste hoeveelheden ---------- */
 let S1=null;
 const H1={
- ind:['Rond het equivalentiepunt springt de pH bij één druppel van ongeveer 4 naar ongeveer 10.','Kies een indicator waarvan het omslagtraject (Binas tabel 36) tussen pH 4 en 10 ligt.','Bijvoorbeeld broomthymolblauw (6,0–7,6) of fenolftaleïne (8,2–10,0).'],
+ ind:['Rond het equivalentiepunt springt de pH bij één druppel van ongeveer 4 naar ongeveer 10.',()=>`Kies een indicator waarvan het omslagtraject (${BINAS()}) tussen pH 4 en 10 ligt.`,'Bijvoorbeeld broomthymolblauw (6,0–7,6) of fenolftaleïne (8,2–10,0).'],
  begin:['Kijk in de vergroting naast de buret.','Lees af bij de onderkant van de gebogen vloeistofrand (de meniscus).','De getallen worden naar beneden groter. Elk streepje is 0,1 mL; schat de tweede decimaal.',fillHint('b1',()=>T.begin)],
  titr:['Je verwacht ongeveer 10 mL nodig te hebben: evenveel mol NaOH als HCl.','Laat eerst snel ongeveer 8 à 9 mL lopen. Werk daarna met scheutjes en de laatste milliliter druppel voor druppel.','Het eindpunt is bereikt als de kleur na zwenken blijft. Een kleur die weer verdwijnt, is nog geen eindpunt.'],
  eind:['Lees de buret opnieuw af in de vergroting.','Onderkant van de meniscus, twee decimalen.',fillHint('e1',()=>level())],
@@ -715,7 +740,7 @@ function renderUitleg(){
    <p style="margin:0">Azijnzuur (CH₃COOH, kort: HAc). Het blauwe duo staat voor het deel zonder H. <b>Sommige</b> H⁺-ionen komen los, sommige niet.</p>
    ${boxCanvas('bx2')}<div class="actions"><button class="btn" id="bx2go" type="button">Los op in water</button><button class="btn sec" id="bx2r" type="button">Opnieuw</button>${hToggle()}<span class="small" id="bx2c"></span></div></section>
   <section class="card" style="display:grid;gap:10px"><h2>Natronloog: OH⁻-ionen</h2>
-   <p style="margin:0">Natronloog is NaOH in water: Na⁺-ionen en OH⁻-ionen. Een OH⁻-ion kan een H⁺-ion opnemen. Dan ontstaat een watermolecuul. (Op het vmbo maken we geen onderscheid tussen sterke en zwakke basen.)</p>
+   <p style="margin:0">Natronloog is NaOH in water: Na⁺-ionen en OH⁻-ionen. Een OH⁻-ion kan een H⁺-ion opnemen. Dan ontstaat een watermolecuul. ${hv()?'NaOH is een sterke base: het valt helemaal uiteen. Ammoniak (NH₃) is een zwakke base: maar een klein deel neemt een H⁺ op.':'(Op het vmbo maken we geen onderscheid tussen sterke en zwakke basen.)'}</p>
    ${boxCanvas('bx3')}<div class="actions"><button class="btn" id="bx3go" type="button">Los op in water</button><button class="btn sec" id="bx3r" type="button">Opnieuw</button>${hToggle()}</div></section>
   <section class="card" style="display:grid;gap:10px"><h2>Neutralisatie: H⁺ + OH⁻ → H₂O</h2>
    <p style="margin:0">Doe natronloog bij zoutzuur. Elk OH⁻-ion pakt een H⁺-ion: er ontstaat een watermolecuul (geel kringetje). Met H₃O⁺ geschreven: H₃O⁺ + OH⁻ → 2 H₂O. Zijn er precies genoeg OH⁻-ionen toegevoegd om alle H⁺-ionen te laten reageren? Dan is het <b>equivalentiepunt</b> bereikt. Bij zoutzuur en natronloog is de oplossing dan bij 25 °C neutraal: pH 7.</p>
@@ -732,9 +757,11 @@ function renderUitleg(){
    <li>Verbruik = eindstand − beginstand. Doe liefst een controletitratie.</li></ol></section>
   <section class="card" style="display:grid;gap:10px"><h2>Rekenen</h2>
    <ol class="steps"><li>mmol OH⁻ = concentratie natronloog (mol/L) × verbruik (mL)</li><li>mmol H⁺ = mmol OH⁻</li><li>concentratie zuur = mmol H⁺ / volume getitreerd zuur (mL)</li><li>verdund? × verdunningsfactor (volume maatkolf / volume pipet)</li></ol>
+   ${hv()?`<p style="margin:0"><b>Op havo en vwo${HVLABEL()}</b> gebruik je bij stap 2 de <b>molverhouding</b> uit de reactievergelijking. Bij zoutzuur is die 1 : 1, bij zwavelzuur 1 : 2 en bij citroenzuur 1 : 3.</p>
+   <ul class="tips"><li>n = m : M (mol = gram : gram per mol)</li><li>c = n : V (mol per liter = mol : liter)</li><li>massapercentage = massa van de stof : totale massa × 100%</li></ul>`:''}
    <p style="margin:0">Voorbeeld: 10,00 mL in 100,0 mL (factor 10). Van de verdunde oplossing titreer je 20,00 mL; verbruik 16,40 mL natronloog 0,100 mol/L. 0,100 × 16,40 = 1,640 mmol OH⁻ = 1,640 mmol H⁺. 1,640 / 20,00 = 0,0820 mol/L. × 10 = <b>0,820 mol/L</b>.</p></section>
   <section class="card" style="display:grid;gap:10px"><h2>Een indicator kiezen</h2>
-   <p style="margin:0">Kies een indicator waarvan het omslagtraject (Binas tabel 36) in de sprong ligt. Bij een sterk zuur en een sterke base zijn dat bijvoorbeeld methylrood, broomthymolblauw, fenolrood en fenolftaleïne. Thymolblauw heeft twee omslagen: de eerste (pH 1,2–2,8) zie je al aan het begin. Rodekoolsap heeft zoveel kleuren dat het eindpunt slecht te zien is.</p>
+   <p style="margin:0">Kies een indicator waarvan het omslagtraject (${BINAS()}) in de sprong ligt. Bij een sterk zuur en een sterke base zijn dat bijvoorbeeld methylrood, broomthymolblauw, fenolrood en fenolftaleïne. Thymolblauw heeft twee omslagen: de eerste (pH 1,2–2,8) zie je al aan het begin. ${hv()?'':'Rodekoolsap heeft zoveel kleuren dat het eindpunt slecht te zien is.'}</p>
    <p style="margin:0">Waarom een sprong? In dit voorbeeld verandert de pH rond het equivalentiepunt in een heel klein volumegebied van ongeveer 4 naar 10. Een indicator met een omslagtraject in die sprong geeft een eindpunt dicht bij het equivalentiepunt. Bij andere titraties ligt het equivalentiepunt niet altijd op pH 7: bij azijnzuur met natronloog ligt het boven pH 7. <a href="verdieping/?proef=titreren">Vergelijk titratiecurven</a>.</p></section></div>`;
   wireUitlegBoxes();
   const keep=HUPD; wireWalk(TL_WALK()); HUPD=keep.concat([flaskBoxSync]);
@@ -837,21 +864,22 @@ function renderOefen(){
   const best=k=>PROGT[k]!=null?`beste: ${PROGT[k]} van ${RONDE}`:'nog niet gedaan';
   // sleutel, titel, omschrijving, stand, beheerst
   const items=[
-    ['quiz','Kleur van een indicator aflezen','Zoek in Binas tabel 36 op welke kleur een indicator heeft. 10 vragen.',PROGT.quiz!=null?`beste: ${PROGT.quiz} van 10`:'nog niet gedaan',PROGT.quiz>=8],
+    ['quiz','Kleur van een indicator aflezen',`Zoek in ${BINAS()} op welke kleur een indicator heeft. 10 vragen.`,PROGT.quiz!=null?`beste: ${PROGT.quiz} van 10`:'nog niet gedaan',PROGT.quiz>=8],
     ['lees','De buret aflezen','Lees de stand af in twee decimalen. Bereken daarna het verbruik. 6 opgaven.',best('lees'),PROGT.lees>=HAAL],
     ['t1','Titreren met vaste hoeveelheden','Titreer 10,00 mL zoutzuur met natronloog tot het eindpunt.',PROGT.t1?'gedaan':'nog niet gedaan',!!PROGT.t1],
     ['reken','Rekenen met het verbruik','Bereken de concentratie van het zoutzuur. 6 opgaven.',best('reken'),PROGT.reken>=HAAL],
     ['verd','Rekenen met een verdunning','Het zuur is eerst verdund. Bereken de concentratie in de fles. 6 opgaven.',best('verd'),PROGT.verd>=HAAL],
-    ['t2','Een onbekend zuur','Kies zelf een verdunning en een hoeveelheid. Bereken de concentratie van het zuur in de fles.',PROGT.t2!=null?`beste afwijking: ${nl(PROGT.t2,1)}%`:'nog niet gedaan',PROGT.t2!=null]];
-  const next=items.find(i=>!i[4])||items[5];
+    ['t2','Een onbekend zuur','Kies zelf een verdunning en een hoeveelheid. Bereken de concentratie van het zuur in de fles.',PROGT.t2!=null?`beste afwijking: ${nl(PROGT.t2,1)}%`:'nog niet gedaan',PROGT.t2!=null],
+    ...(hv()?HVPAD.map(([k,d])=>[k,TitreerHV.SOORT[k],d,best(k),PROGT[k]>=HAAL,1]):[])];
+  const next=items.find(i=>!i[4])||items[items.length-1];
   $('#left').innerHTML=`<section class="card" style="display:grid;gap:12px"><div><div class="kop"><h2>Leerpad</h2><details class="info"><summary aria-label="Hoe werkt het leerpad?"><span aria-hidden="true">?</span></summary><div><p>Bij <b>De buret aflezen</b> en bij het <b>rekenen</b> laten drie stipjes zien hoeveel hulp je krijgt. Na 2 opgaven goed op rij krijg je minder hulp. Na een fout krijg je weer meer hulp.</p><p>Zo’n onderdeel is gehaald bij ${HAAL} van de ${RONDE} foutloos. De kleurvragen zijn gehaald bij 8 van de 10.</p><p>Kom je er niet uit? Kies <b>Doe alles voor</b>. Die opgave telt dan niet mee.</p></div></details></div>
     <p style="margin:.2em 0 0">Werk van boven naar beneden. Wil je eerst rustig kijken? Kies dan Uitleg of Vrij proberen.</p></div>
-    <ol class="path">${items.map(([k,t,d,p,ok],n)=>`<li class="${ok?'mastered':''} ${next[0]===k?'next':''}"><span class="lvnum">${ok?'✓':n+1}</span>
-      <div class="lvtxt"><b>${t}</b><div class="small">${d}</div></div>
+    <ol class="path">${items.map(([k,t,d,p,ok,extra],n)=>`<li class="${ok?'mastered':''} ${next[0]===k?'next':''}"><span class="lvnum">${ok?'✓':n+1}</span>
+      <div class="lvtxt"><b>${t}</b>${extra?HVLABEL():''}<div class="small">${d}</div></div>
       <div class="lvact"><button class="btn ${next[0]===k?'':'sec'}" type="button" data-sub="${k}">${p!=='nog niet gedaan'?'Opnieuw':'Start'}</button><span class="small">${p}</span></div></li>`).join('')}</ol>
     <p class="small" style="margin:0">Je voortgang blijft bewaard in deze browser.</p></section>`;
   $('#left').querySelectorAll('[data-sub]').forEach(b=>b.onclick=()=>{ OEF=b.dataset.sub; if(OEF==='t1') S1=null; if(OEF==='t2') S2=null; if(OEF==='quiz') QZ=null; if(RSOORT[OEF]) startRonde(OEF); else renderOefen(); });
-  $('#right').innerHTML=`<div class="card" style="display:grid;gap:10px"><h3><span>Binas tabel 36: zuur-base-indicatoren</span></h3><div class="tbl"><div class="indtab">${indTableStatic()}</div></div></div>`;
+  $('#right').innerHTML=`<div class="card" style="display:grid;gap:10px"><h3><span>${BINAS()}: zuur-base-indicatoren</span></h3><div class="tbl"><div class="indtab">${indTableStatic()}</div></div></div>`;
 }
 function indTableStatic(){
   const ticks=[0,2,4,6,8,10,12,14].map(v=>`<span style="left:${v/14*100}%">${v}</span>`).join('');
@@ -861,7 +889,7 @@ function indTableStatic(){
 /* kleur aflezen: 10 vragen, met ook vragen naar het omslagtraject */
 function renderQuiz(){
   showApparatus(false);
-  $('#right').innerHTML=`<div class="card" style="display:grid;gap:10px"><h3><span>Binas tabel 36: zuur-base-indicatoren</span></h3><div class="tbl"><div class="indtab">${indTableStatic()}</div></div><p class="small" style="margin:0">Zoek het antwoord op in deze tabel.</p></div>`;
+  $('#right').innerHTML=`<div class="card" style="display:grid;gap:10px"><h3><span>${BINAS()}: zuur-base-indicatoren</span></h3><div class="tbl"><div class="indtab">${indTableStatic()}</div></div><p class="small" style="margin:0">Zoek het antwoord op in deze tabel.</p></div>`;
   if(!QZ) QZ={n:0,ok:0};
   if(QZ.n>=10){ PROGT.quiz=Math.max(PROGT.quiz??0,QZ.ok); saveJ('titreerlab-voortgang',PROGT);
     $('#left').innerHTML=`<section class="card" style="display:grid;gap:12px"><h2>Resultaat</h2><div class="sumgrid" style="grid-template-columns:repeat(2,minmax(0,1fr))"><div><b>${QZ.ok}</b>goed</div><div><b>${10-QZ.ok}</b>fout</div></div>
@@ -925,13 +953,15 @@ async function voorT2({klik,vul,opnieuw,titreer}){
    RONDES VAN 6 OPGAVEN MET AFLOPENDE HULP: buret aflezen en rekenen
    ============================================================ */
 const RONDE=6, HAAL=5, HULP=['full','medium','none'], HULPNAAM={full:'Met hulp',medium:'Minder hulp',none:'Zelfstandig'};
-const RSOORT={lees:'De buret aflezen',reken:'Rekenen met het verbruik',verd:'Rekenen met een verdunning'}, RNR={lees:2,reken:4,verd:5};
-const RVOLG={lees:['Titreren met vaste hoeveelheden',()=>{ OEF='t1'; S1=null; renderOefen(); }],reken:['Rekenen met een verdunning',()=>startRonde('verd')],verd:['Een onbekend zuur',()=>{ OEF='t2'; S2=null; renderOefen(); }]};
+const RSOORT={lees:'De buret aflezen',reken:'Rekenen met het verbruik',verd:'Rekenen met een verdunning',...TitreerHV.SOORT}, RNR={lees:2,reken:4,verd:5,mol:7,verh:8,gehalte:9};
+const HVPAD=[['mol','Van gram naar mol naar mol per liter, en terug. 6 opgaven.'],['verh','Titraties die niet 1 : 1 gaan. Gebruik de reactievergelijking. 6 opgaven.'],['gehalte','Van een titratie naar milligram of massapercentage in een tablet, poeder of fles. 6 opgaven.']];
+const RVOLG={lees:['Titreren met vaste hoeveelheden',()=>{ OEF='t1'; S1=null; renderOefen(); }],reken:['Rekenen met een verdunning',()=>startRonde('verd')],verd:['Een onbekend zuur',()=>{ OEF='t2'; S2=null; renderOefen(); }],mol:[TitreerHV.SOORT.verh,()=>startRonde('verh')],verh:[TitreerHV.SOORT.gehalte,()=>startRonde('gehalte')],gehalte:['Alle oefeningen',()=>{ OEF=null; renderOefen(); }]};
 let R=null;
 const kies=l=>l[Math.random()*l.length|0], r2=x=>Math.round(x*100)/100;
 function startRonde(soort){ OEF=soort; R={soort,i:0,uit:[],hulp:'full',reeks:0,q:null}; R.q=maakOpgave(); renderOefen(); window.scrollTo({top:0}); }
 function maakOpgave(){
   const basis={mist:0,klaar:false,bekeken:false,melding:'',velden:{}};
+  if(TitreerHV.SOORT[R.soort]) return Object.assign(basis,TitreerHV.maak(R.soort,R.i));
   if(R.soort==='lees'){ const b=r2(.1+Math.random()*3); const e=r2(b+6+Math.random()*34);
     return Object.assign(basis,R.i<3?{soort:'stand',stand:R.i%2?e:b}:{soort:'verbruik',b,e}); }
   // rekenen: kies de meting zo dat de buret (50 mL) genoeg is
@@ -942,6 +972,7 @@ function maakOpgave(){
 }
 /* de regels van een opgave: goede waarde, marge, uitleg en veelgemaakte fouten */
 function regels(q){
+  if(q.hv) return q.regels;
   const stand=(id,l,L)=>({id,label:l,eenheid:'mL',goed:L,tekst:nl(L),ok:v=>near(v,L,.03),hulp:'onderkant van de meniscus, twee decimalen',
     fouten:[[v=>near(v,L-.12,.03),'Je las af bij de rand. Lees af bij de <b>onderkant</b> van de gebogen vloeistofrand.'],[v=>!near(v,L,.15)&&(near(v,Math.ceil(L)-(L-Math.floor(L)),.05)||near(v,Math.floor(L)-(L-Math.floor(L)),.05)),'Let op de richting: in een buret worden de getallen naar <b>beneden</b> groter.'],[v=>near(v,L,.15),'Bijna. Elk streepje is 0,1 mL. Schat de tweede decimaal.']],
     uitleg:'Zoek het hele getal boven de vloeistofrand. Tel daarna de streepjes naar beneden.'});
@@ -966,11 +997,12 @@ function renderRonde(){
   if(lees){ showApparatus(false); document.body.classList.add('opstelling');
     const z=(L,t)=>`<figure>${zoomSVG(L,full)}<figcaption>${t}</figcaption></figure>`;
     $('#right').innerHTML=`<div class="card"><div class="zlabel">Vergroting buret</div><div class="zooms">${q.soort==='stand'?z(q.stand,'stand'):z(q.b,'beginstand')+z(q.e,'eindstand')}</div>${full?'<p class="small">De stippellijn loopt langs de onderkant van de meniscus.</p>':''}</div>`;
+  } else if(q.hv){ showApparatus(false); toonHV(q,q.klaar);
   } else { showApparatus(true,{controls:false});
     T=newTitration({cA:q.cB*q.v/q.vt,vA:q.vt,cB:q.cB,begin:q.b,vB:q.v,ind:'methylrood',locked:true,mode:1}); $('#flaskLbl').textContent=`${q.vt},00 mL zoutzuur`; initFlaskBox(); drawApp(); }
-  bezig(true);
-  const vraag={stand:'Lees de stand van de buret af',verbruik:'Lees twee keer af en bereken het verbruik',reken:'Bereken de concentratie van het zoutzuur',verd:'Bereken de concentratie van het zoutzuur in de fles'}[q.soort];
-  const feiten=lees?(q.soort==='stand'?'<span>twee decimalen</span>':'<span>begin van de titratie en eindpunt</span>'):
+  bezig(!q.hv);
+  const vraag=q.hv?q.vraag:{stand:'Lees de stand van de buret af',verbruik:'Lees twee keer af en bereken het verbruik',reken:'Bereken de concentratie van het zoutzuur',verd:'Bereken de concentratie van het zoutzuur in de fles'}[q.soort];
+  const feiten=q.hv?q.feiten.map(x=>`<span>${x}</span>`).join(''):lees?(q.soort==='stand'?'<span>twee decimalen</span>':'<span>begin van de titratie en eindpunt</span>'):
     `${q.soort==='verd'?`<span>verdund: <b>${q.P},00 mL</b> uit de fles in een maatkolf van <b>${q.K},0 mL</b></span>`:''}<span>erlenmeyer: <b>${q.vt},00 mL</b> ${q.soort==='verd'?'verdund ':''}zoutzuur</span><span>buret: natronloog <b>${nl(q.cB,3)} mol/L</b></span><span>beginstand <b>${nl(q.b)} mL</b>, eindstand <b>${nl(q.e)} mL</b></span>`;
   const i=HULP.indexOf(q.hulp);
   $('#left').innerHTML=`<div class="qhead"><span>${RNR[R.soort]}. ${RSOORT[R.soort]} · opgave ${R.i+1} van ${RONDE}</span><span class="sup">${[0,1,2].map(k=>`<i class="${k<=2-i?'on':''}"></i>`).join('')} ${HULPNAAM[q.hulp]}</span></div>
@@ -990,13 +1022,14 @@ function renderRonde(){
   wireVoor(async({vul,wacht})=>{ q.bekeken=true; for(const x of l) await vul(x.id,x.tekst); await wacht(500); $('#rok').click(); });
   if(q.klaar) toonKlaar();
 }
+function toonHV(q,klaar){ $('#right').innerHTML=TitreerHV.beeld(q,q.hulp,klaar); }
 function opgaveKlaar(){ const q=R.q; if(q.klaar) return; q.klaar=true; const schoon=!q.mist&&!q.bekeken; R.uit.push(q.bekeken?'bekeken':schoon?'goed':'verbeterd');
   const k=HULP.indexOf(R.hulp);
   if(schoon){ if(++R.reeks>=2&&k<2){ R.hulp=HULP[k+1]; R.reeks=0; q.melding='Goed bezig. Bij de volgende opgave krijg je minder hulp.'; } }
   else { R.reeks=0; if(k>0){ R.hulp=HULP[k-1]; q.melding='Bij de volgende opgave krijg je weer meer hulp.'; } }
   toonKlaar(); }
-function toonKlaar(){ const q=R.q, alles=regels(q); done('rstap'); $('#voorwrap').hidden=true; $('#rtoon').hidden=true;
-  const som=q.soort==='stand'?`De stand is ${nl(q.stand)} mL.`:q.soort==='verbruik'?`${nl(q.e)} − ${nl(q.b)} = ${nl(q.e-q.b)} mL.`:
+function toonKlaar(){ const q=R.q, alles=regels(q); if(q.hv) toonHV(q,true); done('rstap'); $('#voorwrap').hidden=true; $('#rtoon').hidden=true;
+  const som=q.hv?q.som:q.soort==='stand'?`De stand is ${nl(q.stand)} mL.`:q.soort==='verbruik'?`${nl(q.e)} − ${nl(q.b)} = ${nl(q.e-q.b)} mL.`:
     `${nl(q.cB,3)} × ${nl(q.v)} = ${nl(q.cB*q.v,3)} mmol OH⁻, dus ook ${nl(q.cB*q.v,3)} mmol H⁺. ${nl(q.cB*q.v,3)} / ${q.vt},00 = ${nl(q.cB*q.v/q.vt,4)} mol/L.${q.soort==='verd'?` Verdunningsfactor ${q.K} / ${q.P} = ${nl(q.K/q.P,1)}. ${nl(q.cB*q.v/q.vt,4)} × ${nl(q.K/q.P,1)} = ${alles[alles.length-1].tekst} mol/L.`:''}`;
   fb('#rfb',q.bekeken?'info':'good',`<b>${q.bekeken?'Zo doe je het.':'Klopt!'}</b> ${som}`);
   $('#rnext').innerHTML=`${q.melding?`<div class="fb info" style="flex-basis:100%">${q.melding}</div>`:''}<button class="btn" type="button" id="rvolg">${R.i+1<RONDE?'Volgende opgave →':'Bekijk je resultaat'}</button>`;
@@ -1011,27 +1044,46 @@ function rondeKlaar(){ showApparatus(false); const n=t=>R.uit.filter(x=>x===t).l
 /* ============================================================
    VRIJ PROBEREN: indicatoren opzoeken en vrij titreren
    ============================================================ */
-let VRIJ='ind', VT={ind:'broomthymolblauw',cA:0.100,vA:10};
+let VRIJ='ind', VT={ind:'broomthymolblauw',cA:0.100,vA:10,z:1}, VM={s:0,m:5,V:250};
 function renderVrij(){
   const head=`<section class="card" style="display:grid;gap:10px"><h2>Vrij proberen</h2><p style="margin:0">Hier zijn geen opgaven en geen score. Probeer zelf wat er gebeurt.</p>
-    <span class="vseg" role="group" aria-label="Kies"><button type="button" data-v="ind" aria-pressed="${VRIJ==='ind'}">Indicatoren opzoeken</button><button type="button" data-v="tit" aria-pressed="${VRIJ==='tit'}">Vrij titreren</button></span></section>`;
+    <span class="vseg" role="group" aria-label="Kies"><button type="button" data-v="ind" aria-pressed="${VRIJ==='ind'}">Indicatoren opzoeken</button><button type="button" data-v="tit" aria-pressed="${VRIJ==='tit'}">Vrij titreren</button>${hv()?`<button type="button" data-v="maak" aria-pressed="${VRIJ==='maak'}">Oplossing maken</button>`:''}</span></section>`;
   if(VRIJ==='ind'){ renderIndicatoren(); $('#left').insertAdjacentHTML('afterbegin',head); }
+  else if(VRIJ==='maak') renderMaken(head);
   else renderVrijTitreren(head);
   $('#left').querySelectorAll('.vseg button').forEach(b=>b.onclick=()=>{ VRIJ=b.dataset.v; renderVrij(); });
 }
+/* havo/vwo: weeg een stof af en vul aan in een maatkolf. Massa, mol en molariteit rekenen mee. */
+function renderMaken(head){ showApparatus(false); document.body.classList.add('hvbeeld');
+  $('#left').innerHTML=head+`<section class="card" style="display:grid;gap:12px"><div class="kop"><h2>Oplossing maken${HVLABEL()}</h2><details class="info"><summary aria-label="Wat kun je uitproberen?"><span aria-hidden="true">?</span></summary><div><p>Neem een twee keer zo grote maatkolf. Wat gebeurt er met het aantal mol? En met de molariteit?</p><p>Kies een andere stof met dezelfde massa. Waarom is het aantal mol anders?</p></div></details></div>
+    <p style="margin:0">Kies een stof, een massa en een maatkolf. Voorspel eerst wat er met de molariteit gebeurt.</p>
+    <div class="pick" id="mstof"><b style="width:100%">Stof</b>${TitreerHV.MAKEN.map((s,i)=>`<button class="choice small3 ${VM.s===i?'sel':''}" type="button" data-i="${i}" aria-pressed="${VM.s===i}">${s.naam}</button>`).join('')}</div>
+    <label class="phrow" for="mm"><span>massa</span><input type="range" id="mm" min="0.5" max="20" step="0.5" value="${VM.m}"><b id="mmw" style="min-width:4em"></b></label>
+    <div class="pick" id="mkolf"><b style="width:100%">Maatkolf</b>${[100,250,500,1000].map(v=>`<button class="choice small3 ${VM.V===v?'sel':''}" type="button" data-i="${v}" aria-pressed="${VM.V===v}">${v} mL</button>`).join('')}</div>
+    <div id="mschema"></div></section>`;
+  const teken=()=>{ const s=TitreerHV.MAKEN[VM.s], n=VM.m/s.M, c=n/(VM.V/1000), g=TitreerHV.sig; $('#mmw').textContent=`${nl(VM.m,1)} g`;
+    $('#mschema').innerHTML=TitreerHV.schema([['massa '+s.f,`${nl(VM.m,1)} g`],['hoeveelheid',`${g(n)} mol`,`: molaire massa (${nl(s.M)} g/mol)`],['molariteit',`${g(c)} mol/L = ${g(c)} M`,`: volume (${nl(VM.V/1000,3)} L)`],...(s.k>1?[['concentratie '+s.ion,`${g(c*s.k)} mol/L`,`× ${s.k}, want in elke ${s.f} zitten ${s.k} ${s.ion}`]]:[])]);
+    if(s.f==='KMnO₄'&&c>.4) $('#mschema').insertAdjacentHTML('beforeend','<div class="fb info"><b>Let op.</b> In het echt lost dit niet helemaal op. Bij 20 °C kan er ongeveer 64 g kaliumpermanganaat in 1 liter water. Neem een grotere maatkolf of minder stof.</div>');
+    $('#right').innerHTML=`<div class="card hvkaart"><h3><span>${VM.V} mL ${s.naam}oplossing</span></h3>${TitreerHV.kolfSVG(s,n,VM.V)}<p class="small">Elk geel stipje staat voor 0,005 mol opgeloste stof (hoogstens 80 stipjes). De kolven staan niet precies op schaal.</p></div>`; };
+  $('#mm').oninput=e=>{ VM.m=+e.target.value; teken(); };
+  for(const [id,k] of [['#mstof','s'],['#mkolf','V']]) $(id).querySelectorAll('button').forEach(b=>b.onclick=()=>{ VM[k]=+b.dataset.i; $(id).querySelectorAll('button').forEach(x=>{ x.classList.toggle('sel',x===b); x.setAttribute('aria-pressed',x===b); }); teken(); });
+  teken(); }
 function renderVrijTitreren(head){
-  showApparatus(true);
-  $('#left').innerHTML=head+`<section class="card settings2"><div class="kop"><h2>Vrij titreren</h2><details class="info"><summary aria-label="Wat kun je uitproberen?"><span aria-hidden="true">?</span></summary><div><p>Neem twee keer zoveel zoutzuur. Hoeveel natronloog heb je dan nodig?</p><p>Kies een andere indicator. Slaat de kleur dan eerder of later om?</p><p>Zet de pH-meter uit en probeer het eindpunt alleen aan de kleur te zien.</p></div></details></div>
-    <p style="margin:0">Kies een indicator en een hoeveelheid zoutzuur. Titreer zo snel of zo voorzichtig als je wilt. De pH-meter en de grafiek laten zien wat er gebeurt. Markeer je eindpunt zodra je de blijvende kleuromslag ziet.</p>
-    <div class="pick"><b style="width:100%">Zoutzuur</b>${[0.05,0.1,0.2].map(c=>`<button class="choice small3 ${VT.cA===c?'sel':''}" type="button" data-c="${c}">${nl(c,3)} mol/L</button>`).join('')}</div>
-    <div class="pick"><b style="width:100%">Hoeveelheid zoutzuur</b>${[5,10,20].map(v=>`<button class="choice small3 ${VT.vA===v?'sel':''}" type="button" data-va="${v}">${v} mL</button>`).join('')}</div>
+  const z=hv()?VT.z:1, zuur=z===2?'zwavelzuur':'zoutzuur', Zuur=z===2?'Zwavelzuur':'Zoutzuur';
+  showApparatus(true,{z});
+  $('#left').innerHTML=head+`<section class="card settings2"><div class="kop"><h2>Vrij titreren</h2><details class="info"><summary aria-label="Wat kun je uitproberen?"><span aria-hidden="true">?</span></summary><div><p>Neem twee keer zoveel ${zuur}. Hoeveel natronloog heb je dan nodig?</p><p>Kies een andere indicator. Slaat de kleur dan eerder of later om?</p>${hv()?'<p>Vergelijk zoutzuur en zwavelzuur met dezelfde concentratie. Waarom heb je bij zwavelzuur twee keer zoveel natronloog nodig?</p>':''}<p>Zet de pH-meter uit en probeer het eindpunt alleen aan de kleur te zien.</p></div></details></div>
+    <p style="margin:0">Kies een indicator en een hoeveelheid ${zuur}. Titreer zo snel of zo voorzichtig als je wilt. De pH-meter en de grafiek laten zien wat er gebeurt. Markeer je eindpunt zodra je de blijvende kleuromslag ziet.</p>
+    ${hv()?`<div class="pick"><b style="width:100%">Zuur</b>${[[1,'zoutzuur, HCl'],[2,'zwavelzuur, H₂SO₄']].map(([k,n])=>`<button class="choice small3 ${VT.z===k?'sel':''}" type="button" data-z="${k}">${n}</button>`).join('')}</div>`:''}
+    <div class="pick"><b style="width:100%">${Zuur}</b>${[0.05,0.1,0.2].map(c=>`<button class="choice small3 ${VT.cA===c?'sel':''}" type="button" data-c="${c}">${nl(c,3)} mol/L</button>`).join('')}</div>
+    <div class="pick"><b style="width:100%">Hoeveelheid ${zuur}</b>${[5,10,20].map(v=>`<button class="choice small3 ${VT.vA===v?'sel':''}" type="button" data-va="${v}">${v} mL</button>`).join('')}</div>
     <b>Indicator</b>${indPicker('ipv')}
     <label class="chk"><input type="checkbox" id="vmeter" ${METER.vrij?'checked':''}> pH-meter tonen</label>
     <div class="actions"><button class="btn sec" type="button" id="vnew">Opnieuw vullen</button><button class="btn sec" type="button" id="markEnd">Markeer mijn eindpunt</button></div>
     <div class="fb info" id="vinfo"></div></section>`;
-  const start=()=>{ T=newTitration({cA:VT.cA,vA:VT.vA,cB:0.100,begin:0.50,ind:VT.ind,locked:false,mode:3}); T.log=[[0,pHof(T,0)]];
-    $('#flaskLbl').textContent=`${VT.vA} mL zoutzuur`; initFlaskBox(); drawApp(); setControls(true); drawLive(); const m=$('#ctlmsg'); if(m){ m.className='fb'; m.innerHTML=''; }
-    $('#vinfo').innerHTML=`Verwacht equivalentiepunt: ${nl(VT.cA*VT.vA,3)} mmol H⁺ vraagt ${nl(VT.cA*VT.vA/0.1,2)} mL natronloog (0,100 mol/L).`; };
+  const start=()=>{ T=newTitration({z,cA:VT.cA,vA:VT.vA,cB:0.100,begin:0.50,ind:VT.ind,locked:false,mode:3}); T.log=[[0,pHof(T,0)]];
+    $('#flaskLbl').textContent=`${VT.vA} mL ${zuur}`; initFlaskBox(); drawApp(); setControls(true); drawLive(); const m=$('#ctlmsg'); if(m){ m.className='fb'; m.innerHTML=''; }
+    $('#vinfo').innerHTML=`Verwacht equivalentiepunt: ${z===2?`${nl(VT.cA*VT.vA,3)} mmol H₂SO₄ geeft `:''}${nl(z*VT.cA*VT.vA,3)} mmol H⁺ ${z===2?'en ':''}vraagt ${nl(z*VT.cA*VT.vA/0.1,2)} mL natronloog (0,100 mol/L).${z===2?' De app rekent met beide H⁺ als volledig afgestaan.':''}`; };
+  $('#left').querySelectorAll('[data-z]').forEach(b=>b.onclick=()=>{ VT.z=+b.dataset.z; renderVrij(); });
   $('#left').querySelectorAll('[data-c]').forEach(b=>b.onclick=()=>{ VT.cA=+b.dataset.c; renderVrij(); });
   $('#left').querySelectorAll('[data-va]').forEach(b=>b.onclick=()=>{ VT.vA=+b.dataset.va; renderVrij(); });
   wirePicker('ipv',id=>{ VT.ind=id; if(T){ T.ind=id; delete T.observedEnd; drawApp(); drawLive(); } });
@@ -1058,7 +1110,8 @@ function drawLive(){
 }
 
 /* ---------- stap-voor-stap: zo titreer je ---------- */
-function tWalkState(o){ T=newTitration(Object.assign({cA:0.100,vA:10,cB:0.100,begin:0.50,ind:'broomthymolblauw',locked:true,mode:1},o)); T.log=[[0,pHof(T,0)]]; $('#flaskLbl').textContent=T.vA>0?'10,00 mL zoutzuur':'leeg'; initFlaskBox(); drawApp(); }
+function tWalkState(o){ if(!$('#app')){ const keep=HUPD; showApparatus(true,{controls:false}); HUPD=keep.concat(HUPD); }
+   T=newTitration(Object.assign({cA:0.100,vA:10,cB:0.100,begin:0.50,ind:'broomthymolblauw',locked:true,mode:1},o)); T.log=[[0,pHof(T,0)]]; $('#flaskLbl').textContent=T.vA>0?'10,00 mL zoutzuur':'leeg'; initFlaskBox(); drawApp(); }
 const BLAUW=7.6; // vanaf deze pH is broomthymolblauw echt blauw
 function vEnd(){ const t=newTitration({cA:0.1,vA:10,cB:0.1}); let v=9; while(pHof(t,v)<BLAUW) v=Math.round((v+0.05)*100)/100; return v; }
 function pulseZoom(){ const z=$('#zoomwrap'); if(!z) return; z.classList.remove('pulse'); void z.offsetWidth; z.classList.add('pulse'); }
@@ -1081,6 +1134,25 @@ function TL_WALK(){
     {uid:'ti-reken',t:'7. Lees de eindstand af en reken',h:`<p>Eindstand: <b>${nl(eind)} mL</b>. Verbruik = ${nl(eind)} − 0,50 = <b>${nl(ve)} mL</b>.</p>
       <p>mmol OH⁻ = 0,100 × ${nl(ve)} = ${nl(n,3)} mmol = mmol H⁺</p><p>concentratie zoutzuur = ${nl(n,3)} / 10,00 = <b>${nl(c,4)} mol/L</b></p>`,dur:7,
      go:()=>{ tWalkState({}); T.vB=ve; T.observedEnd=ve; drawApp(); drawCurve(); pulseZoom(); }},
+  ]},...(hv()?hvWalk():[])];
+}
+/* havo/vwo: rekenen met de mol en met een molverhouding; rechts groeit het rekenschema mee */
+function hvWalk(){
+  const mol=[['natriumhydroxide, NaOH','1,20 g'],['hoeveelheid NaOH','0,0300 mol',': molaire massa (40,00 g/mol)'],['molariteit','0,120 mol/L',': volume (0,2500 L)']], weeg=[['gevraagd','0,0500 mol/L'],['hoeveelheid H₂C₂O₄','0,00500 mol','× volume (0,1000 L)'],['massa','0,450 g','× molaire massa (90,03 g/mol)']];
+  const Z=TitreerHV.REACTIES.zwavelzuur, zw=[['verbruik natronloog','17,40 mL'],['hoeveelheid OH⁻','1,740 mmol','× 0,100 mol/L'],['hoeveelheid H₂SO₄','0,870 mmol',': 2 (molverhouding 1 : 2)'],['concentratie H₂SO₄','0,0348 mol/L',': 25,00 mL'],['gehalte H₂SO₄','3,41 g/L','× molaire massa (98,08 g/mol)']];
+  const rechts=(titel,html)=>()=>{ if(T) T.flow=false; showApparatus(false); document.body.classList.add('hvbeeld'); $('#right').innerHTML=`<div class="card hvkaart"><h3><span>${titel}</span></h3>${html}</div>`; };
+  const kaart=(st,n)=>rechts('Rekenschema',TitreerHV.schema(st,n)), kz=n=>rechts('Zwavelzuur met natronloog',`<p class="hvrx">${Z.rx}</p>${TitreerHV.verhoudingSVG(Z)}${n?TitreerHV.schema(zw.slice(0,n+1),n):''}`);
+  return [{label:'Rekenen met mol'+HVLABEL(),steps:[
+    {uid:'ti-mol-gram',t:'1. Van gram naar mol',h:'<p>Je weegt <b>1,20 g</b> natriumhydroxide (NaOH) af. De <b>molaire massa</b> is de massa van één mol: 22,99 + 16,00 + 1,01 = 40,00 g/mol. Die zoek je op of reken je uit.</p><p>n = m : M = 1,20 : 40,00 = <b>0,0300 mol</b></p>',dur:7,go:kaart(mol,2)},
+    {uid:'ti-mol-molariteit',t:'2. Van mol naar mol per liter',h:'<p>Los het op en vul aan tot <b>250,0 mL</b>. Reken om: 250,0 mL = 0,2500 L.</p><p>c = n : V = 0,0300 : 0,2500 = <b>0,120 mol/L</b></p><p>Dit heet de <b>molariteit</b>. Je mag ook schrijven: 0,120 M. Je zegt: “0,120 molair”.</p>',dur:7,go:kaart(mol,3)},
+    {uid:'ti-mol-ionen',t:'3. De ionen in de oplossing',h:'<p>NaOH valt in water uiteen in Na⁺ en OH⁻. Uit elke NaOH komt één OH⁻. Dus [OH⁻] = 0,120 mol/L. De haken [ ] betekenen: concentratie in mol/L.</p><p>Bij Ba(OH)₂ van 0,120 mol/L is [OH⁻] twee keer zo groot: 0,240 mol/L.</p>',dur:7,go:kaart([...mol,['[OH⁻]','0,120 mol/L','× 1, want in NaOH zit 1 OH⁻']],4)},
+    {uid:'ti-mol-afwegen',t:'4. Andersom: hoeveel moet je afwegen?',h:'<p>Je wilt <b>100,0 mL</b> oxaalzuuroplossing van <b>0,0500 mol/L</b>. Reken terug.</p><p>n = c × V = 0,0500 × 0,1000 = 0,00500 mol</p><p>m = n × M = 0,00500 × 90,03 = <b>0,450 g</b></p>',dur:7,go:kaart(weeg,3)},
+  ]},{label:'Titratie met verhouding 1 : 2'+HVLABEL(),steps:[
+    {uid:'ti-ver-reactie',t:'1. Begin bij de reactievergelijking',h:'<p>Je titreert <b>25,00 mL zwavelzuur</b> met natronloog van 0,100 mol/L. Eén H₂SO₄ kan <b>2 H⁺</b> afstaan. Er zijn dus 2 OH⁻ nodig.</p><p>H₂SO₄ + 2 OH⁻ → SO₄²⁻ + 2 H₂O</p><p>De <b>molverhouding</b> H₂SO₄ : OH⁻ is 1 : 2.</p>',dur:7,go:kz(0)},
+    {uid:'ti-ver-base',t:'2. Hoeveel OH⁻ heb je toegevoegd?',h:'<p>Het verbruik is <b>17,40 mL</b>.</p><p>n(OH⁻) = 0,100 × 17,40 = <b>1,740 mmol</b></p><p>Let op: mol/L × mL geeft mmol.</p>',go:kz(2)},
+    {uid:'ti-ver-delen',t:'3. Gebruik de molverhouding',h:'<p>Voor elke 2 OH⁻ was er 1 H₂SO₄. Deel dus door 2.</p><p>n(H₂SO₄) = 1,740 : 2 = <b>0,870 mmol</b></p>',go:kz(3)},
+    {uid:'ti-ver-conc',t:'4. Bereken de concentratie',h:'<p>Dit zat in 25,00 mL.</p><p>c = 0,870 : 25,00 = <b>0,0348 mol/L</b></p>',go:kz(4)},
+    {uid:'ti-ver-gehalte',t:'5. Van mol per liter naar gram per liter',h:'<p>Op een etiket staat vaak gram per liter. Vermenigvuldig met de molaire massa van H₂SO₄.</p><p>0,0348 × 98,08 = <b>3,41 g/L</b></p>',go:kz(5)},
   ]}];
 }
 
@@ -1092,6 +1164,11 @@ function setTab(t){ WALK.stop&&WALK.stop(); tab=t; document.querySelectorAll('na
   ({oefen:renderOefen,vrij:renderVrij,uitleg:renderUitleg})[t](); window.scrollTo({top:0}); }
 document.querySelectorAll('nav.tabs button').forEach(b=>b.onclick=()=>setTab(b.dataset.tab));
 $('#meterToggle').onchange=e=>{ METER.docent=e.target.checked; drawApp(); };
+NIV=Niveau.start(NIVEAUS,(()=>{try{return localStorage.getItem('titreerlab-niveau');}catch(e){return null;}})());
+function toonNiveau(){ zetIndicatoren(); document.querySelectorAll('#niv button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.n===NIV)); Niveau.regel(NIVEAUS,NIV); }
+document.querySelectorAll('#niv button').forEach(b=>b.onclick=()=>{ if(b.dataset.n===NIV) return; NIV=b.dataset.n; Niveau.bewaar(NIVEAUS,NIV); try{localStorage.setItem('titreerlab-niveau',NIV);}catch(e){}
+  OEF=null; S1=S2=QZ=null; if(!hv()&&VRIJ==='maak') VRIJ='ind'; if(VT.ind==='rodekoolsap') VT.ind='broomthymolblauw'; toonNiveau(); setTab(tab); });
+toonNiveau();
 const terugBij=UitlegHulp.hervat();   // terug van een ander lab: verder bij dezelfde stap
 setTab(terugBij?'uitleg':TABS[new URLSearchParams(location.search).get('tab')]||'vrij'); if(terugBij) WALK.naar(terugBij);
 OefenlabAnimatie.restart=()=>{if(tab==='uitleg'){OefenlabAnimatie.walkRestart?.();}else if(tab==='oefen'){ if(OEF==='t1') $('#r3').click(); else if(OEF==='t2'&&S2.ind) $('#ru4').click(); }else if(document.querySelector('#vnew'))document.querySelector('#vnew').click();else if(T){T.vB=0;T.log=[];T.dropSerial=0;T.dropRemainder=0;T.flow=false;drawApp();}};

@@ -17384,6 +17384,63 @@
     "publicatiebewijs": null
   },
   {
+    "id": "formules-namen-havo-vwo",
+    "publicatiedatum": null,
+    "titel": "Formules en namen ook voor havo en vwo",
+    "omschrijving": "Oefen met meer ionen, hydraten en eigennamen. Teken structuurformules en controleer de covalentie.",
+    "vak": "scheikunde",
+    "lab": "scheikunde/formulelab.html",
+    "onderdeel": null,
+    "url": "scheikunde/formulelab.html",
+    "type": "verbeterd",
+    "prs": [
+      2900
+    ],
+    "status": "concept",
+    "publicatiebewijs": null,
+    "bewijsbestanden": [
+      "scheikunde/formulelab-hv.js"
+    ]
+  },
+  {
+    "id": "reactievergelijkingen-havo-vwo",
+    "publicatiedatum": null,
+    "titel": "Reactievergelijkingen ook voor havo en vwo",
+    "omschrijving": "Maak vergelijkingen met ionen kloppend. Let op de atomen én de lading. Stel ook zelf verbrandingen op.",
+    "vak": "scheikunde",
+    "lab": "scheikunde/reactielab.html",
+    "onderdeel": null,
+    "url": "scheikunde/reactielab.html",
+    "type": "verbeterd",
+    "prs": [
+      2900
+    ],
+    "status": "concept",
+    "publicatiebewijs": null,
+    "bewijsbestanden": [
+      "scheikunde/reactielab-hv.js"
+    ]
+  },
+  {
+    "id": "titreren-havo-vwo",
+    "publicatiedatum": null,
+    "titel": "Titreren ook voor havo en vwo",
+    "omschrijving": "Reken met mol, molariteit en molverhouding. Bepaal het gehalte van een tablet, poeder of fles.",
+    "vak": "scheikunde",
+    "lab": "scheikunde/titreerlab.html",
+    "onderdeel": null,
+    "url": "scheikunde/titreerlab.html",
+    "type": "verbeterd",
+    "prs": [
+      2900
+    ],
+    "status": "concept",
+    "publicatiebewijs": null,
+    "bewijsbestanden": [
+      "scheikunde/titreerlab-hv.js"
+    ]
+  },
+  {
     "id": "verkeersspel-ov-buffer",
     "titel": "Verkeersspel: bussen en trams blijven beter bewegen",
     "omschrijving": "Echte OV-posities worden met een passende vertraging afgespeeld. Je ziet de werkelijke geschatte achterstand; bij ontbrekende of verouderde gegevens valt het spel terug op gewone simulatie.",

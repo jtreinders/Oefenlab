@@ -2729,18 +2729,18 @@ window.ONDERDELEN = [
   {
     vak: "scheikunde", onderwerp: "formules",
     titel: "Formules en namen",
-    schooltype: "vmbo", bouw: "bovenbouw",
+    schooltype: "beide", bouw: "bovenbouw",
     soort: "Lab",
-    tekst: "Oefen de formules en namen van zouten en moleculaire stoffen.", zoektekst: "Oefen de formules en namen van zouten en moleculaire stoffen, van enkelvoudige tot samengestelde ionen.",
+    tekst: "Oefen de formules en namen van zouten en moleculaire stoffen.", zoektekst: "Oefen de formules en namen van zouten en moleculaire stoffen, van enkelvoudige tot samengestelde ionen. Voor havo en vwo ook hydraten, structuurformules en covalentie.",
     plaatje: "img/formulelab.jpg",
     bestand: "scheikunde/formulelab.html"
   },
   {
     vak: "scheikunde", onderwerp: "reacties",
     titel: "Reactievergelijkingen",
-    schooltype: "vmbo", bouw: "bovenbouw",
+    schooltype: "beide", bouw: "bovenbouw",
     soort: "Lab",
-    tekst: "Maak reactievergelijkingen kloppend. Tel de atomen en bouw de reactie met moleculen.", zoektekst: "Maak reactievergelijkingen kloppend. Tel de atomen en bouw de reactie met moleculen, met steeds minder hulp.",
+    tekst: "Maak reactievergelijkingen kloppend. Tel de atomen en bouw de reactie met moleculen.", zoektekst: "Maak reactievergelijkingen kloppend. Tel de atomen en bouw de reactie met moleculen, met steeds minder hulp. Voor havo en vwo ook ionen, ladingsbalans en volledige verbranding.",
     plaatje: "img/reactielab.jpg",
     bestand: "scheikunde/reactielab.html"
   },
@@ -3279,9 +3279,9 @@ window.ONDERDELEN = [
   {
     vak: "scheikunde", onderwerp: "zuren-basen",
     titel: "Titreren",
-    schooltype: "vmbo", bouw: "bovenbouw",
+    schooltype: "beide", bouw: "bovenbouw",
     soort: "Lab",
-    tekst: "Zoek op welke kleur een indicator heeft bij elke pH en voer zelf een titratie uit.", zoektekst: "Zoek op welke kleur een indicator heeft bij elke pH en voer zelf een titratie uit. Onderzoek in de verdieping ook de equivalentiepunten bij fosforzuur en de titratie van een zwakke base.",
+    tekst: "Zoek op welke kleur een indicator heeft bij elke pH en voer zelf een titratie uit.", zoektekst: "Zoek op welke kleur een indicator heeft bij elke pH en voer zelf een titratie uit. Voor havo en vwo ook rekenen met mol, molariteit, molverhouding en massapercentage. Onderzoek in de verdieping ook de equivalentiepunten bij fosforzuur en de titratie van een zwakke base.",
     plaatje: "img/titreerlab.jpg",
     bestand: "scheikunde/titreerlab.html"
   },
