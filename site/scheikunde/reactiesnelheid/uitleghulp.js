@@ -40,6 +40,22 @@ teken('rs-licht', 'Twee breekstaafjes. In warm water geeft het staafje fel licht
   ['Het warme staafje is het eerst uit. Het koude geeft nog zwak licht: daar zijn de beginstoffen nog niet op.', staafjes(0, .2, 'veel later')]
 ], { staaf });
 
+/* Drie stoffen in hetzelfde water: alleen de stof verschilt. De tijden zijn een orde van grootte. */
+const NAT = [70, 180, 290], BELLEN = [[50, 94], [70, 100], [90, 94], [60, 56], [82, 52]];
+const inWater = (na, roest, u) => ({ ...Object.fromEntries(NAT.map((x, i) => ['g' + i, ['bak', x, 142, {}]])), na: ['klont', 70, 74, { g: na }], fe: ['spijker', 180, 118, { r: roest }], au: ['ring', 290, 120, {}],
+  l0: T(70, 166, 'natrium', 16), l1: T(180, 166, 'ijzer', 16), l2: T(290, 166, 'goud', 16), u: T(180, 194, u) });
+teken('rs-stoffen', 'Drie bakjes water met natrium, ijzer en goud. Het natrium is na een paar seconden weg, het ijzer roest in weken en het goud blijft hetzelfde.', 204, [
+  ['Drie bakjes met hetzelfde water, even warm. In elk bakje ligt een andere stof.', inWater(1, 0, 'start')],
+  ['Natrium reageert meteen heftig met water. Er komt waterstofgas vrij. Aan ijzer en goud zie je nog niets.', { ...inWater(.6, 0, 'na een paar seconden'), ...rij(5, i => ['b' + i, bol(...BELLEN[i], 6, 'wit')]) }],
+  ['Het natrium is al lang op. Nu zit er roest op de ijzeren spijker.', inWater(0, 1, 'na een paar weken')],
+  ['Het goud glanst na jaren nog steeds. Alles was gelijk, behalve de stof. De soort stof bepaalt dus mee hoe snel het gaat.', inWater(0, 1.8, 'na jaren')]
+], {
+  bak: () => `<path d="M-44 -68H44V0H-44Z" fill="#dcecfb"/><path d="M-44 -92V0H44V-92" fill="none" stroke="${INKT}" stroke-width="3"/>`,
+  klont: r => r.g > .02 ? `<rect x="${(-13 * r.g).toFixed(1)}" y="${(-11 * r.g).toFixed(1)}" width="${(26 * r.g).toFixed(1)}" height="${(20 * r.g).toFixed(1)}" rx="4" fill="#cbd0d6" stroke="${INKT}" stroke-width="2"/>` : '',
+  spijker: r => `<path d="M-30 -7V7M-30 -4H20L32 0L20 4H-30" fill="#9aa1a8" stroke="${INKT}" stroke-width="2"/><path d="M-28 -2L-20 -3L-14 0L-18 3H-28ZM-8 -3H4L8 1L0 3L-6 1ZM12 -3H20L26 0L18 3Z" fill="#b4531a" stroke="#b4531a" stroke-width="${(3 * r.r).toFixed(1)}" stroke-linejoin="round" opacity="${Math.min(1, r.r).toFixed(2)}"/>`,
+  ring: () => `<circle r="16" fill="none" stroke="${INKT}" stroke-width="10"/><circle r="16" fill="none" stroke="#f2c230" stroke-width="6"/>`
+});
+
 /* De pont: brengt steeds mensen over en blijft zelf over. */
 const pont = () => `<path d="M-32 0H32L22 16H-22Z" fill="#8a5a00" stroke="${INKT}" stroke-width="2"/>`, OEVER = { l: blok(58, 150, 116, 50, '#d9e8c4', '', { rond: 0 }), r: blok(302, 150, 116, 50, '#d9e8c4', '', { rond: 0 }), w: blok(180, 158, 128, 34, '#cfe4f7', '', { rond: 0 }) };
 const lnks = i => [18 + 18 * i, 125], rechts = i => [252 + 18 * i, 125], man = (i, [x, y]) => ['m' + i, ['mens', x, y, { k: 1 }]];
@@ -83,7 +99,9 @@ export const HULP = {
     snap: `<p>Niet elke botsing geeft een reactie. De deeltjes moeten hard genoeg botsen. Vergelijk het met ballen die je over een hek gooit.</p><div data-uh-anim="rs-hek"></div><p>Zijn de deeltjes sneller, dan halen meer botsingen het hek.</p>`,
     meer: `<p>Ook licht kan van een reactie komen. Dat zie je bij een <b>breekstaafje</b>. Leg er een in warm water en een in de vriezer. Dan zie je de reactiesnelheid gewoon aan het licht.</p><div data-uh-anim="rs-licht"></div>`
   },
-  'rs-stof': { geen: 'twijfelpunt over de brandstof bij de pomp; ligt bij JT' },
+  'rs-stof': {
+    snap: `<p>Soms is alles gelijk: even warm, even fijn, evenveel water. Toch reageert de ene stof snel en de andere bijna niet. Dat ligt aan de <b>stof zelf</b>. Vergelijk drie metalen in water.</p><div data-uh-anim="rs-stoffen"></div><p>Probeer dit niet zelf: natrium in water is gevaarlijk.</p>`
+  },
   'rs-katalysator': {
     snap: `<p>Een katalysator doet wel mee, maar raakt niet op. Hoe kan dat? Vergelijk hem met een <b>pont</b> over een rivier.</p><div data-uh-anim="rs-pont"></div><p>Zo gebruikt een klein beetje katalysator steeds dezelfde route opnieuw.</p>`,
     meer: `<p>Ook in je lichaam zitten katalysatoren. Ze heten <b>enzymen</b>. In je bloed zit een enzym dat waterstofperoxide heel snel ontleedt. Komt er waterstofperoxide op een wondje, dan gaat het schuimen. De belletjes zijn zuurstof. Het enzym doet dus hetzelfde als bruinsteen.</p><div data-uh-anim="rs-wond"></div>`

@@ -73,3 +73,14 @@ test('titreren: de sprong is nagerekend en het voorbeeld klopt', () => {
   [[9.9, '3,6'], [9.95, '3,9'], [10, '7,0'], [10.05, '10,1']].forEach(([v, t], i) => { assert.equal(pH(v).toFixed(1).replace('.', ','), t); assert.ok(bij('ti-sprong', i).includes('pH ' + t)); });
   assert.equal(12368 - 12350, 18); assert.equal(+(.2 * 15).toFixed(2), 3); assert.equal(+(3 / 25).toFixed(3), .12); for (const i of [0, 1, 2]) assert.equal(dingen(bij('ti-water', i), 'p').length, 8);
 });
+test('besluiten uit #2619: geen tanken, zout als katalysator of steken meer; geen dubbel goede afleider bij de maagtablet', async () => {
+  assert.ok(!/brandstof tanken|sneller roesten/.test(lees('reactiesnelheid/index.html')));
+  for (const p of ['zuren-basen/index.html', 'zuren-basen/kern.js', '../toetslab/banken/water-3tl.vragen.js', '../speelhal/outlabrun/vragen.js']) assert.ok(!/wesp|bijengif/i.test(lees(p)), p);
+  const Z = await laad('zuren-basen/kern.js'), gezien = new Set();
+  for (let i = 0; i < 1500; i++) {
+    const q = Z.maakVraag(35, null); if (q.tag !== 'reactieschema') continue;
+    const maag = q.ask.includes('maagtablet'); if (maag || q.ask.includes('citroensap')) gezien.add(maag);
+    for (const s of q.stappen) { assert.equal(new Set(s.opties).size, s.opties.length); if (maag) assert.ok(!s.opties.includes('zoutzuur') && !s.opties.includes('kalk'), s.opties.join()); }
+  }
+  assert.equal(gezien.size, 2);
+});
