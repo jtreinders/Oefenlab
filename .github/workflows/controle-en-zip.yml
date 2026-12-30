@@ -85,6 +85,7 @@ jobs:
           python3 bronnen/tests/browserselectie.py
           python3 -m unittest discover -s tests/logboek
           python3 bronnen/gedichtenlab/bouw_rijm.py --check
+          python3 bronnen/gedichtenlab/bouw.py --check
       - name: Modeltests techniek onderbouw
         # Akkoord JT 29-12-2026 (#2673). Duurt ongeveer een seconde en houdt publicatie tegen bij een fout.
         run: node --test bronnen/techniek-onderbouw/tests/*.test.mjs
@@ -99,6 +100,10 @@ jobs:
       - uses: actions/setup-python@v7
         with:
           python-version: '3.12'
+      # De runtimecontrole van scenerypatch vraagt Node 24 (akkoord JT 30-12-2026, #2892).
+      - uses: actions/setup-node@v7
+        with:
+          node-version: '24'
       - run: pip install 'paramiko==3.5.1' 'PyYAML==6.0.2'
       - run: |
           python3 bronnen/tests/publicatie-diagnose.py
