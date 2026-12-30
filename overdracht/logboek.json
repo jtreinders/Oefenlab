@@ -17854,5 +17854,26 @@
       "voorrang-in-de-stad/busmodel.js",
       "voorrang-in-de-stad/verkeer.js"
     ]
+  },
+  {
+    "id": "scheikunde-voorbeelden-verbeterd",
+    "publicatiedatum": null,
+    "titel": "Betere voorbeelden bij Reactiesnelheid en Zuren en basen",
+    "omschrijving": "Drie voorbeelden die niet goed klopten, zijn vervangen. Je oefent nu met enzymen in wasmiddel, een maagtablet en soda met citroensap. Bij Soort stof zie je in een animatie hoe natrium, ijzer en goud in water verschillen.",
+    "vak": "scheikunde",
+    "lab": null,
+    "onderdeel": "Reactiesnelheid en Zuren en basen",
+    "url": null,
+    "type": "verbeterd",
+    "prs": [
+      2894
+    ],
+    "status": "concept",
+    "publicatiebewijs": null,
+    "bewijsbestanden": [
+      "scheikunde/reactiesnelheid/index.html",
+      "scheikunde/reactiesnelheid/uitleghulp.js",
+      "scheikunde/zuren-basen/kern.js"
+    ]
   }
 ]

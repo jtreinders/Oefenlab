@@ -496,24 +496,25 @@ function t4(){
 const SCHEMA3=[
   {ctx:'Je giet natronloog bij zoutzuur tot de oplossing neutraal is. Er ontstaat een keukenzoutoplossing.',zuur:'zoutzuur',base:'natronloog',prod:'keukenzoutoplossing',beeld:{stof:'zoutzuur',indicator:'fenolftaleine'},na:{mix:'natronloog'}},
   {ctx:'Je kookt azijn in een waterkoker met kalkaanslag. De kalk verdwijnt en er ontstaan belletjes koolstofdioxide.',zuur:'azijn',base:'kalk',prod:'heldere oplossing + koolstofdioxide',beeld:{toepassing:'ontkalken'},na:{toepassingKlaar:true}},
-  {ctx:'Een wesp steekt je. Het gif is basisch. Je dept de steek met azijn.',zuur:'azijn',base:'wespengif',prod:'neutrale oplossing',beeld:{stof:'azijn'}},
-  {ctx:'Een bij steekt je. Het gif is zuur. Je dept de steek met ammonia.',zuur:'bijengif',base:'ammonia',prod:'neutrale oplossing',beeld:{stof:'ammonia'}},
+  {ctx:'Sanne heeft last van maagzuur. Ze kauwt een maagtablet. Daarin zit een base. Er ontstaat een beetje koolstofdioxide.',zuur:'maagzuur',base:'maagtablet',prod:'zoutoplossing + koolstofdioxide',niet:['zoutzuur','kalk'],beeld:{toepassing:'maag'},na:{toepassingKlaar:true}},
+  {ctx:'Je giet een sodaoplossing bij citroensap. Het bruist: er ontstaat koolstofdioxide.',zuur:'citroensap',base:'soda',prod:'zoutoplossing + koolstofdioxide',beeld:{stof:'citroensap'},na:{mix:'soda'}},
   {ctx:'Een melkfabriek heeft basisch afvalwater. Ze voegen zoutzuur toe tot het afvalwater neutraal is.',zuur:'zoutzuur',base:'basisch afvalwater',prod:'neutraal afvalwater',beeld:{stof:'natronloog',indicator:'fenolftaleine'},na:{mix:'zoutzuur'}},
   {ctx:'Een boer strooit kalk op zure grond. De grond wordt minder zuur.',zuur:'zure grond',base:'kalk',prod:'minder zure grond',beeld:{stof:'azijn'}},
 ];
-const BASEN3=['natronloog','kalk','ammonia','wespengif','basisch afvalwater','soda'],ZUREN3=['zoutzuur','azijn','bijengif','zure grond','citroensap'];
+// niet: afleiders die bij deze context ook goed zouden zijn (maagzuur bevat zoutzuur, een maagtablet bevat calciumcarbonaat)
+const BASEN3=['natronloog','kalk','ammonia','maagtablet','basisch afvalwater','soda'],ZUREN3=['zoutzuur','azijn','maagzuur','zure grond','citroensap'];
 function t5(){
   const v=kies(['schema','schema','invullen','isreactie','neutraliseren','betekenis']);
   if(v==='schema'||v==='invullen'){
-    const r=kies(SCHEMA3),juist=`${r.zuur} + ${r.base} → ${r.prod}`;
+    const r=kies(SCHEMA3),past=x=>!(r.niet||[]).includes(x),juist=`${r.zuur} + ${r.base} → ${r.prod}`;
     const st=[];
     if(v==='schema'){
-      st.push(keuze('Wat is hier het zuur?',r.zuur,ZUREN3.concat([r.base]).filter((x,i,a)=>a.indexOf(x)===i),{hint:'Het zuur heeft een pH onder 7.'}));
-      st.push(keuze('Wat is hier de base?',r.base,BASEN3.concat([r.zuur]).filter((x,i,a)=>a.indexOf(x)===i).slice(0,5),{hint:'De base heeft een pH boven 7. Kalk is ook een base.'}));
+      st.push(keuze('Wat is hier het zuur?',r.zuur,ZUREN3.concat([r.base]).filter((x,i,a)=>past(x)&&a.indexOf(x)===i),{hint:'Het zuur heeft een pH onder 7.'}));
+      st.push(keuze('Wat is hier de base?',r.base,BASEN3.concat([r.zuur]).filter((x,i,a)=>past(x)&&a.indexOf(x)===i).slice(0,5),{hint:'De base heeft een pH boven 7. Kalk is ook een base.'}));
       st.push(keuze('Welk reactieschema klopt?',juist,[`${r.prod} → ${r.zuur} + ${r.base}`,`${r.zuur} → ${r.base} + ${r.prod}`,`${r.zuur} + ${r.prod} → ${r.base}`],{kern:true,hint:'Links van de pijl de beginstoffen (zuur + base), rechts de reactieproducten.',na:r.na||null}));
     }else{
       const vraagZuur=RNG()<.5,goed=vraagZuur?r.zuur:r.base;
-      st.push(keuze(`Wat hoort op de lege plek? ${vraagZuur?`… + ${r.base} → ${r.prod}`:`${r.zuur} + … → ${r.prod}`}`,goed,(vraagZuur?ZUREN3:BASEN3).filter(x=>x!==goed).slice(0,3).concat(['water']),{kern:true,hint:vraagZuur?'Op de lege plek komt het zuur.':'Op de lege plek komt de base. Wat neutraliseert het zuur?',na:r.na||null}));
+      st.push(keuze(`Wat hoort op de lege plek? ${vraagZuur?`… + ${r.base} → ${r.prod}`:`${r.zuur} + … → ${r.prod}`}`,goed,(vraagZuur?ZUREN3:BASEN3).filter(x=>x!==goed&&past(x)).slice(0,3).concat(['water']),{kern:true,hint:vraagZuur?'Op de lege plek komt het zuur.':'Op de lege plek komt de base. Wat neutraliseert het zuur?',na:r.na||null}));
     }
     // bij invullen mag het beeld het antwoord niet verraden: toon de andere stof (of water)
     const ID3={zoutzuur:'zoutzuur',azijn:'azijn',natronloog:'natronloog',ammonia:'ammonia'};
