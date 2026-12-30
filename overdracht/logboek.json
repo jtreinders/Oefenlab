@@ -17854,5 +17854,26 @@
       "voorrang-in-de-stad/busmodel.js",
       "voorrang-in-de-stad/verkeer.js"
     ]
+  },
+  {
+    "id": "verkeersspel-amsterdam-middenweg-route",
+    "publicatiedatum": null,
+    "titel": "Autoroutes op de Middenweg aangepast",
+    "omschrijving": "Geplande autoritten en rijlessen vermijden tijdelijk twee wegdelen die nog worden gecontroleerd. Als er geen passende route is, kun je een ander punt kiezen. Fietsroutes en vrij rijden blijven hetzelfde.",
+    "vak": null,
+    "lab": null,
+    "onderdeel": "Verkeersles",
+    "url": "voorrang-in-de-stad/index.html",
+    "type": "verbeterd",
+    "prs": [
+      2884
+    ],
+    "status": "concept",
+    "publicatiebewijs": null,
+    "bewijsbestanden": [
+      "voorrang-in-de-stad/index.html",
+      "voorrang-in-de-stad/app.js",
+      "voorrang-in-de-stad/verkeer.js"
+    ]
   }
 ]
