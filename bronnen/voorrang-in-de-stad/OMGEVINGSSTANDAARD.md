@@ -52,6 +52,7 @@ Gebruik drie expliciete bewijsniveaus per element:
 - Controleer de hele zichtkegel: verre bomen/gebouwen als achtergrond, stoep en middenafstand, voorgrond bij inrit/halte en aangrenzende gevels. Een geloofwaardig straatbeeld hoeft niet elk huis exact te reproduceren, maar wel samenhangend te zijn.
 
 ### Materialen, licht en details
+- Volg voor licht, materialen, tekenwerk en meten de werkwijze in [TEKENSTIJL-3D](TEKENSTIJL-3D.md).
 - Gebruik natuurlijke gedempte tinten en variatie, bestaande licht/shaders en passende schaal. Materialen horen niet overal dezelfde kleur, reflectie of korrel te hebben. Gebruik lage-resolutie herbruikbare texture-atlassen, geen bronnen met toevallige mensen/auto's als daktekening. Geen nieuwe artificiële glans, herhalende rare patroonstroken of grote vage luchtfotovlakken op verticale muren.
 - Voor foto's: snij uitsluitend rechtmatig beschikbare bronbeelden voor passend vlak; bewaar licentie/credit/datum. Abstracter materiaal is beter dan een fout gefototextureerd gevelvlak.
 
