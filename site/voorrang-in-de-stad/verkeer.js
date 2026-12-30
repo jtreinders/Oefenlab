@@ -53,7 +53,13 @@ export class Net {
     const U = stad === 'utrecht' && !D.water, delen = [[7875,16501,8997,15213,9081],[7923,13798,9067,12477,8951],[7856,12483,8953,11898,8910],[7852,11904,8912,10709,8821],[7865,10710,8820,10327,8813],[7824,14603,9088,13840,9099]];
     // De IDs horen bij deze gecontroleerde kaartversie; na een andere kaartbouw niet stilzwijgend een andere straat uitsluiten.
     this.routeBronOnzeker = U && delen.some(([i,x,y,a,b]) => { const w=D.wegen[i]; return w?.n !== 'Biltstraat' || w.t !== 'RB' || w.p[0] !== x || w.p[1] !== y || w.p.at(-2) !== a || w.p.at(-1) !== b; });
-    this.onzekereAutoroutes = U ? new Set(this.routeBronOnzeker ? D.wegen.keys() : delen.map(d=>d[0])) : null;
+    // Middenweg (#2882): alleen de twee brononderbouwde BUS-delen in het onderwijsplan vermijden.
+    // De gewone rijbaan ernaast blijft bestaan. Dit is geen definitief juridisch toegangs- of snelheidsoordeel.
+    const A = stad === 'amsterdam' && !D.water, middenweg = [[9554,27039,-21391,27536,-21878],[9584,27547,-21875,28929,-23312]];
+    this.middenwegBronOnzeker = A && (D.o?.[0] !== 121500 || D.o?.[1] !== 487000 || middenweg.some(([i,x,y,a,b]) => { const w=D.wegen[i]; return w?.n !== 'Middenweg' || w.t !== 'RB' || w.p[0] !== x || w.p[1] !== y || w.p.at(-2) !== a || w.p.at(-1) !== b; }));
+    // Bij onbekende kaartidentiteit geen willekeurige andere weg-ID blokkeren: bied tijdelijk geen autoroute aan.
+    this.onzekereAutoroutes = U ? new Set(this.routeBronOnzeker ? D.wegen.keys() : delen.map(d=>d[0])) : A ? new Set(this.middenwegBronOnzeker ? D.wegen.keys() : middenweg.map(d=>d[0])) : null;
+    this.middenwegPlanVersie = 1; this.utrechtSnelheid = U;
     this.water = !!D.water; this.toeter = D.toeter || null; this.zetTram(D.tram);
     this.wegen = D.wegen; this.knopen = D.knopen.map(([x, y, t, zeker, ar], id) => ({ id, x, y, t, zeker, ar: ar.map(([e, s, stop, r, tand]) => ({ e, s, stop, rang: ['gelijk', 'hoofd', 'zij'][r], tand })) }));
     this.rij = new Map(); this.vbs = new Map(); this.zn = new Map(); this.vak = new Map();
@@ -156,7 +162,7 @@ export class Net {
   /* ---------- route zoeken ---------- */
   planFilter(soort) { return soort === 'auto' ? this.onzekereAutoroutes : null; }
   planToegestaan(soort, q) { const v = this.planFilter(soort); return !!q?.length && (!v || q.every(n => !v.has(n >> 1))); }
-  snelheidOnzeker(w) { return !!this.onzekereAutoroutes && !!w && (this.routeBronOnzeker || w.i === 7824); }
+  snelheidOnzeker(w) { return this.utrechtSnelheid && !!w && (this.routeBronOnzeker || w.i === 7824); }
   route(soort, van, doel, mag = () => true, kort = false, max = 1e9, vermijd = null) { // kortste weg; toestand = weg + rijrichting; doel mag een lijst zijn
     const D = (Array.isArray(doel) ? doel : [doel]).filter(q => !vermijd?.has(q >> 1)); doel = -1;
     if (vermijd?.has(van >> 1) || !D.length) return null;

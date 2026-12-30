@@ -7,7 +7,7 @@ import { KAARTEN, UITGELICHT, PILOTS, haalPilots } from './kaartcatalogus.js?laa
 import { liveLeerlingTekst } from './live-tekst.js';
 import { Vlucht } from './vlucht.js';
 import { Beeld, THREE } from './beeld.js?stadsbus=1';
-import { Net, Wereld, loting, SOORT } from './verkeer.js?utrecht-routefilter=1&stadsbus=1'; import { Opname } from './opname.js'; import { Live } from './live.js'; import { KORT, STREEK, KRACHT, zeilwater } from './zeil.js'; import { ZEILLESSEN, Zeilles, plan as zeilplan, zetZeiler, leesZeil, bewaarZeil } from './zeilles.js'; import { theorie } from './vaarles.js'; import { maakExamen } from './examen.js'; import { LESSEN, lesroute, Instructeur, leskaart, OORDEEL, lees, bewaar as bewaarLes, stem, leesVoor, zwijg } from './rijles.js?utrecht-routefilter=1';
+import { Net, Wereld, loting, SOORT } from './verkeer.js?utrecht-routefilter=1&stadsbus=1&middenweg=1'; import { Opname } from './opname.js'; import { Live } from './live.js'; import { KORT, STREEK, KRACHT, zeilwater } from './zeil.js'; import { ZEILLESSEN, Zeilles, plan as zeilplan, zetZeiler, leesZeil, bewaarZeil } from './zeilles.js'; import { theorie } from './vaarles.js'; import { maakExamen } from './examen.js'; import { LESSEN, lesroute, Instructeur, leskaart, OORDEEL, lees, bewaar as bewaarLes, stem, leesVoor, zwijg } from './rijles.js?utrecht-routefilter=1';
 const $ = i => document.getElementById(i);
 // Rondes: midden (x, y), straal en routelengte in meters.
 const STEDEN = {
@@ -355,7 +355,7 @@ async function laadStad() { // elke stad is een eigen pakket: alleen de gekozen 
   try {d.gebouwen=pin?.status==='actief'&&pin.gebouwen?pin.gebouwen:await haalJson(st.map+'gebouwen.bin');}catch{d.gebouwen=[];}
   if(!geldig())return false;
   d.scenery=pin;
-  D = d; const r = b => (st.eerst.indexOf(b[0]) + 100) % 100; D.buurt.sort((a, b) => r(a) - r(b)); net = new Net(D, id); if (typeof net.planFilter !== 'function' || typeof net.planToegestaan !== 'function' || typeof net.snelheidOnzeker !== 'function') { mis('De spelbestanden zijn niet uit dezelfde versie. Ververs de pagina.'); return false; } RONDES = st.rondes; $('titel').textContent = `Voorrang in ${st.naam}`; $('bronstad').textContent = st.bron; for (const i of ['kaart', 'plan']) $(i).setAttribute('aria-label', $(i).getAttribute('aria-label').replace(/Kaart van \S+?(?=[ .])/, `Kaart van ${st.naam}`));
+  D = d; const r = b => (st.eerst.indexOf(b[0]) + 100) % 100; D.buurt.sort((a, b) => r(a) - r(b)); net = new Net(D, id); if (typeof net.planFilter !== 'function' || typeof net.planToegestaan !== 'function' || typeof net.snelheidOnzeker !== 'function' || (id === 'amsterdam' && net.middenwegPlanVersie !== 1)) { mis('De spelbestanden zijn niet uit dezelfde versie. Ververs de pagina.'); return false; } RONDES = st.rondes; $('titel').textContent = `Voorrang in ${st.naam}`; $('bronstad').textContent = st.bron; for (const i of ['kaart', 'plan']) $(i).setAttribute('aria-label', $(i).getAttribute('aria-label').replace(/Kaart van \S+?(?=[ .])/, `Kaart van ${st.naam}`));
   const vak = new Set(D.blok), [vx, vy] = D.x0 || [-2000, -2000]; dek = (x, y) => vak.has(Math.floor((x - vx) / 500) + '_' + Math.floor((y - vy) / 500)); net.dek = dek; // waar is er kaart?
   weg = net; vaar = null; leegPlan();
   if (beeld) beeld.stad(net, D, st.map); else try { beeld = new Beeld(cv, net, D, st.map); } catch (e) { console.error(e); mis('Dit apparaat of deze browser ondersteunt geen 3D (WebGL).'); return false; } return true; }
