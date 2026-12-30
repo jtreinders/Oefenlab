@@ -1,0 +1,56 @@
+{
+  "390": {
+    "actual_distance": 159.843,
+    "simulated_seconds": 28.566666666666183,
+    "frames_exact": 9,
+    "request_changes": {
+      "amsterdam/gebouwen.bin": [
+        "253aeaccb84bcfbdd029320deab4063d439fb46dd747ad58d38b380770155a44",
+        null
+      ],
+      "scenery/amsterdam/actief.json": [
+        "9477e9bd5208abbabefb5fa18c9836176e3b788db2b327fdc8624cefd186e900",
+        "a9cc1ba22522bad01163bcd77f24a6a2a7062a721cc508dcb9d2a35ea780264d"
+      ],
+      "scenery/amsterdam/releases/a27529adec7ecc4b21f5f55a19185c9a7adcf5451243521fbca5baf421aef525/gebouwen.bin": [
+        null,
+        "68cbf5188f1c7481cb5a274428aed370bfe2b00345d054eb5f7003b7e392c1ba"
+      ],
+      "scenery/amsterdam/releases/a27529adec7ecc4b21f5f55a19185c9a7adcf5451243521fbca5baf421aef525/gebouwen/oefenlab-posters.webp": [
+        null,
+        "eb938b48075e10e8886eee6b85edf2dc2df10c8d83336084fb5589000a0e717a"
+      ]
+    },
+    "poster_visible_from_frame": 1,
+    "scene_render_budget_note": "Desktop +144 triangles, +1 drawcall, +1 texture at near visible frames; mobile async tile loading makes whole-scene totals non-comparable. Actual poster geometry exactly 144 tris, one shared material/texture.",
+    "errors": [],
+    "full_route": false
+  },
+  "1280": {
+    "actual_distance": 159.843,
+    "simulated_seconds": 28.566666666666183,
+    "frames_exact": 9,
+    "request_changes": {
+      "amsterdam/gebouwen.bin": [
+        "253aeaccb84bcfbdd029320deab4063d439fb46dd747ad58d38b380770155a44",
+        null
+      ],
+      "scenery/amsterdam/actief.json": [
+        "9477e9bd5208abbabefb5fa18c9836176e3b788db2b327fdc8624cefd186e900",
+        "a9cc1ba22522bad01163bcd77f24a6a2a7062a721cc508dcb9d2a35ea780264d"
+      ],
+      "scenery/amsterdam/releases/a27529adec7ecc4b21f5f55a19185c9a7adcf5451243521fbca5baf421aef525/gebouwen.bin": [
+        null,
+        "68cbf5188f1c7481cb5a274428aed370bfe2b00345d054eb5f7003b7e392c1ba"
+      ],
+      "scenery/amsterdam/releases/a27529adec7ecc4b21f5f55a19185c9a7adcf5451243521fbca5baf421aef525/gebouwen/oefenlab-posters.webp": [
+        null,
+        "eb938b48075e10e8886eee6b85edf2dc2df10c8d83336084fb5589000a0e717a"
+      ]
+    },
+    "poster_visible_from_frame": 1,
+    "scene_render_budget_note": "Desktop +144 triangles, +1 drawcall, +1 texture at near visible frames; mobile async tile loading makes whole-scene totals non-comparable. Actual poster geometry exactly 144 tris, one shared material/texture.",
+    "errors": [],
+    "full_route": false
+  }
+}

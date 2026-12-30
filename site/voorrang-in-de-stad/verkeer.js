@@ -1,11 +1,13 @@
 // Verkeersmotor voor een doorlopend wegennet: rijlijnen, voorrangsregels, verkeerslichten, zebrapaden, voetgangers en beoordeling.
 // Geen beeld, dus los te testen. Assen: x = oost, y = noord, in meters.
 import { Zeilvaart, wind, vaarZeil } from './zeil.js';
+import { GELEED, busHoofdweg, busHouding, busVakken } from './busgeometrie.js';
 export const SOORT = {
   auto:  { naam: 'auto', len: 4.3, br: 1.8, vmax: 34, a: 2, b: 2.6 },
   bus:   { naam: 'bestelbus', len: 5.4, br: 2.0, vmax: 27, a: 1.6, b: 2.4 },
   truck: { naam: 'vrachtwagen', len: 9.6, br: 2.5, vmax: 22.5, a: .8, b: 2 },
   lijnbus: { naam: 'stadsbus', len: 12, br: 2.55, vmax: 21, a: 1, b: 2 },
+  geledebus: { naam: 'gelede stadsbus', len: GELEED.lengte, br: GELEED.breedte, vmax: 18.5, a: .8, b: 2 },
   fiets: { naam: 'fietser', len: 1.8, br: 0.7, vmax: 4.8, a: 1.1, b: 2.2 },
   sloep: { naam: 'sloep', len: 5.8, br: 2.1, vmax: 2.6, a: .35, b: .5 },
   kano:  { naam: 'kano', len: 4.6, br: .8, vmax: 1.3, a: .4, b: .6 },
@@ -96,7 +98,22 @@ export class Net {
   // Doorgaan op een snelle weg: een samenvoeging, splitsing of een punt waar alleen de weg van nummer wisselt. Daar rem je niet af.
   snel(k, i, j) { const A = this.wegen[k.ar[i].e], B = this.wegen[k.ar[j].e]; return A.vm > 12 && B.vm > 12 && (k.ar.length === 2 || k.ar.every(a => this.wegen[a.e].t === 'HR') && k.t !== 'licht'); }
   richting(k, i, j) { const d = this.hoek(k, i, j); return Math.abs(d) < .66 ? 'rechtdoor' : d > 0 ? 'links' : 'rechts'; }
-  keuzes(k, i, soort) { if (this.water && k.ar.length === 1) return [0]; /* keren aan het eind */ const u = []; k.ar.forEach((a, j) => { if (j !== i && this.mag(this.wegen[a.e], this.uit(a), soort) && Math.abs(this.hoek(k, i, j)) < (this.water ? 3 : 2.5)) u.push(j); }); return u; }
+  keuzes(k, i, soort) { if (this.water && k.ar.length === 1) return [0]; /* keren aan het eind */ const u = []; k.ar.forEach((a, j) => { if (j !== i && this.mag(this.wegen[a.e], this.uit(a), soort) && Math.abs(this.hoek(k, i, j)) < (this.water ? 3 : soort==='geledebus'?1.7:2.5) && (soort!=='geledebus'||busHoofdweg(this.wegen[a.e])&&this.busBocht(k,i,j))) u.push(j); }); return u; }
+  // Voorkom dat een lange stijve carrosserie de binnenbocht buiten zijn rijlijn afsnijdt.
+  // Een conservatieve 0,55 m afwijking laat marge binnen een brede hoofdwegstrook.
+  busPast(L,s){const H=busHouding(L.op(s),L.op(s-GELEED.scharnier),L.op(s-GELEED.lengte));
+    if(!Number.isFinite(H.knik)||Math.abs(H.knik)>.94)return false;
+    for(const [lengte,h,teken] of [[GELEED.voor,H.voor,1],[GELEED.achter,H.achter,-1]])for(const f of [.25,.5,.75,1]){
+      const d=lengte*f*teken,q=L.op(s-GELEED.scharnier+d);
+      if(hyp(H.x+Math.cos(h)*d-q.x,H.y+Math.sin(h)*d-q.y)>.55)return false;
+    }return true;}
+  // Scharnier past alleen als de werkelijke rijlijn voor de hele combinatie ruim genoeg is.
+  // Cache per knoop/arm; gewone auto's en fietsen blijven dezelfde routekeuzes gebruiken.
+  busBocht(k,i,j){if(k.ar.length>6)return false;const C=this.busBochten??=new Map(),key=k.id*1024+i*64+j;if(C.has(key))return C.get(key);
+    const a=k.ar[i],b=k.ar[j],A=this.lijn(a.e,this.in(a),'geledebus'),B=this.lijn(b.e,this.uit(b),'geledebus'),L=new Lijn();
+    L.voeg(A,8);const voor=L.len;L.voeg(this.vb(k,i,j,'geledebus').pts,8);const na=L.len;L.voeg(B,8);
+    let ok=voor>=20&&L.len-na>=20;for(let s=Math.max(GELEED.lengte,voor-3);ok&&s<=Math.min(L.len,na+GELEED.lengte+3);s+=.5){if(!this.busPast(L,s))ok=false;}
+    C.set(key,ok);return ok;}
   // Verbinding over het kruispunt van arm i naar arm j.
   vb(k, i, j, soort) {
     const f = soort === 'fiets', key = k.id * 1024 + i * 64 + j * 4 + this.kl(soort); let v = this.vbs.get(key); if (v) return v;
@@ -354,9 +371,9 @@ export class Wereld {
   // Kruisend verkeer telt alleen bij een gedeeld kruispunt; anders is het een viaduct of tunnel.
   samen(a, b) { const f = v => { const i = v.volgPas; return [v.pas[i - 1]?.k, v.pas[i]?.k]; }, A = f(a), B = f(b); return A.some(k => k && B.includes(k)) || A[1] === undefined || B[1] === undefined; }
   voorligger(v) { let best = Infinity, vj = 0; const X = v.L.x, Y = v.L.y, i0 = Math.floor(v.s * 2) + 1, n = X.length, nu = this.pos(v), Z = Math.max(36, v.v * 3.4 + 6), Zi = Math.max(60, (Z - 6) * 2), P = this.pasNu(v);
-    for (const j of this.v) { if (j === v || (v.spook && !j.speler)) continue; const J = j.nu ??= this.pos(j); if (j.spook && Math.cos(J.hoek - nu.hoek) < .5) continue; if (Math.abs(J.x - nu.x) > Z + j.S.len || Math.abs(J.y - nu.y) > Z + j.S.len) continue; const dw = Math.cos(J.hoek - nu.hoek), voor = (J.x - nu.x) * Math.cos(nu.hoek) + (J.y - nu.y) * Math.sin(nu.hoek); if (dw > .8 && (voor < -.05 || (voor < .05 && v.id < j.id))) continue; if (dw < -.8 && v.wacht > 2) continue; if (Math.abs(dw) < .8 && !this.samen(v, j)) continue; const w = (v.S.br + j.S.br) / 2 + (dw < -.8 ? -.2 : v.vrij ? .45 : j.speler && j.soort === 'fiets' && v.soort !== 'fiets' ? .8 : .15); // een fietser haal je alleen in met genoeg ruimte
+    for (const j of this.v) { if (j === v || (v.spook && !j.speler)) continue; const J = j.nu ??= this.pos(j); if (j.spook && Math.cos(J.hoek - nu.hoek) < .5) continue; if (Math.abs(J.x - nu.x) > Z + j.S.len || Math.abs(J.y - nu.y) > Z + j.S.len) continue; const dw = Math.cos(J.hoek - nu.hoek), voor = (J.x - nu.x) * Math.cos(nu.hoek) + (J.y - nu.y) * Math.sin(nu.hoek); if (dw > .8 && (voor < -.05 || (voor < .05 && v.id < j.id))) continue; if (dw < -.8 && v.wacht > 2) continue; if (Math.abs(dw) < .8 && !this.samen(v, j)) continue; const w = (v.S.br + j.S.br) / 2 + (j.soort==='geledebus'?.35:0) + (dw < -.8 ? -.2 : v.vrij ? .45 : j.speler && j.soort === 'fiets' && v.soort !== 'fiets' ? .8 : .15); // een fietser haal je alleen in met genoeg ruimte
 
-      for (const deel of j.S.len > 9 ? Array.from({ length: Math.ceil(j.S.len / 4) + 1 }, (_, i) => j.S.len * i / Math.ceil(j.S.len / 4)) : [j.S.len, j.S.len / 2, 0]) { const q = this.pos(j, deel); if (v.bu || v.uit) { const o = (v.bu || 0) + (v.uit || 0); q.x -= Math.sin(nu.hoek) * o; q.y += Math.cos(nu.hoek) * o; } if (hyp(q.x - nu.x, q.y - nu.y) > Z || Math.abs(q.z - nu.z) > 5.5) continue;
+      for (const deel of j.S.len > 9 ? Array.from({ length: Math.ceil(j.S.len / (j.soort==='geledebus'?2:4)) + 1 }, (_, i) => j.S.len * i / Math.ceil(j.S.len / (j.soort==='geledebus'?2:4))) : [j.S.len, j.S.len / 2, 0]) { const q = this.pos(j, deel); if (v.bu || v.uit) { const o = (v.bu || 0) + (v.uit || 0); q.x -= Math.sin(nu.hoek) * o; q.y += Math.cos(nu.hoek) * o; } if (hyp(q.x - nu.x, q.y - nu.y) > Z || Math.abs(q.z - nu.z) > 5.5) continue;
         for (let i = i0; i < Math.min(n, i0 + Zi); i++) { const dx = X[i] - q.x, dy = Y[i] - q.y; if (dx * dx + dy * dy < w * w && Math.abs(v.L.z[i] - q.z) < 2.2) { const gelijk = Math.cos(q.hoek - v.L.op(i / 2).hoek) > .4, gap = i / 2 - v.s - (gelijk ? 0 : 1.2); if (!gelijk && v.wacht > (v.s > (P?.s0 ?? 1e9) || !P ? 3 : 6) && (j.wacht < v.wacht || (j.wacht === v.wacht && j.id > v.id)) && gap > .3) break; if ((gelijk || gap < 7) && gap < best) { best = gap; vj = gelijk ? j.v : 0; } break; } } } }
     for (const m of this.p) { if (m.st !== 'steekt') continue; if (Math.abs(m.x - nu.x) > 24 || Math.abs(m.y - nu.y) > 24) continue; const w = v.S.br / 2 + .75; for (let i = i0; i < Math.min(n, i0 + 40); i++) { const dx = X[i] - m.x, dy = Y[i] - m.y; if (dx * dx + dy * dy < w * w && Math.abs(v.L.z[i] - m.h) < 2.2) { const g = i / 2 - v.s - .9; if (g < best) { best = g; vj = 0; } break; } } }
     for (const m of this.speler?.zeilt && v !== this.speler ? [...this.z, this.speler] : this.z) { if (Math.abs(m.x - nu.x) > 40 || Math.abs(m.y - nu.y) > 40) continue; const w = v.S.br / 2 + 1.5, C = Math.cos(m.h), D = Math.sin(m.h), T = Math.min(5, hyp(m.x - nu.x, m.y - nu.y) / 3); for (const e of [-2.6, 0, 2.6, 2.6 + m.v * T]) { const x = m.x + C * e, y = m.y + D * e; for (let i = i0; i < Math.min(n, i0 + Zi); i++) { const dx = X[i] - x, dy = Y[i] - y; if (dx * dx + dy * dy < w * w) { const gelijk = Math.cos(m.h - v.L.op(i / 2).hoek) > .6, g = i / 2 - v.s - 1; if (g > -2 && g < best && !(v.wacht > 12 && !gelijk)) { best = g; vj = gelijk ? m.v : 0; } break; } } } }
@@ -381,7 +398,7 @@ export class Wereld {
   stap(dt) {
     this.t += dt; const n = this.n; this.live?.stap(this);
     this.straks = this.straks.filter(x => { if (x.op > this.t) return true; if (this.v.some(j => { const a = j.L.op(j.s), b = x.v.L.op(x.v.s); return hyp(a.x - b.x, a.y - b.y) < 7; })) return this.t - x.op < 2; this.v.push(x.v); return false; });
-    for (const v of this.v) { v.nu = this.pos(v); const kp = this.pasNu(v); if (!v.speler && !v.spook && kp && v.s > kp.s0 - 1 && v.wacht > (n.water ? 35 : 11) && !this.rood(v, kp)) v.spook = kp; else if (v.spook && kp !== v.spook) v.spook = null; // knoop op het kruispunt lost zichzelf op
+    for (const v of this.v) { v.nu = this.pos(v); const kp = this.pasNu(v); if (!v.speler && v.soort!=='geledebus' && !v.spook && kp && v.s > kp.s0 - 1 && v.wacht > (n.water ? 35 : 11) && !this.rood(v, kp)) v.spook = kp; else if (v.spook && kp !== v.spook) v.spook = null; // knoop op het kruispunt lost zichzelf op
       v.gr = this.grens(v); if (!v.speler) while (v.L.len - v.s < 60 && !v.dood) { const q = this.verder(v); if (q === null) break; if (!q) v.dood = true; } }
     for (const v of this.v) { if (v.vrij) { v.vl = this.voorligger(v); continue; } const { S } = v, g = v.gr, vl = v.speler && v.gas ? this.voorligger(v) : this.voorligger(v); v.vl = vl; let acc = v.v > g ? -Math.min(S.b, (v.v - g) * 2.5) : S.a * (1 - (v.v / g) ** 4);
       if (vl.gap < 30 || vl.gap < v.v * 3.4) { const d = (v.soort === 'fiets' ? .8 : 1.5) + Math.max(0, v.v * (v.v > 15 ? 1.1 : .7) + v.v * (v.v - vl.vj) / (2 * Math.sqrt(S.a * S.b))); if (!v.speler || vl.vj > 0 || vl.gap > 0) if (!v.speler || vl.vj > .01) acc = Math.min(acc, S.a * (1 - (v.v / g) ** 4 - (d / Math.max(.1, vl.gap)) ** 2)); else if (vl.gap < 1.2) acc = Math.min(acc, -v.v * 4); }
@@ -420,10 +437,29 @@ export class Wereld {
     for (const k of [0, 1]) { if (k ? nk >= 4 * f : nb >= 7 * f) continue; const w = this.n.wegen[E[Math.floor(R() * E.length)]], ri = R() < .5 ? 0 : 1, soort = k ? 'kano' : w.gr && R() < .25 ? 'vracht' : R() < .25 ? 'rondvaart' : 'sloep', vol = w.L - w.stop[0] - w.stop[1]; if (vol < 16 || !this.n.mag(w, ri, soort)) continue; const v = this.maak(soort, w.i, ri, R() * (vol - 12)), q = v.L.op(0), af = this.af(q); if (af > 178 || af < (begin ? 32 : 95)) continue;
       if (this.v.some(j => { const a = j.L.op(j.s); return hyp(a.x - q.x, a.y - q.y) < 12 + v.S.len + j.S.len; })) continue; this.v.push(v); } }
   zetTijd(dag, uur) { this.tijdv = { dag, uur }; this.tf = tijdDrukte(dag, uur); this.buurt = null; }
+  // Reserveer hooguit één stadsbus binnen het al berekende aantal auto's.
+  // Alleen bij gewoon gesimuleerd OV en op voldoende lange hoofdwegen.
+  geledeNeer(begin,B,wd) {
+    if(!this.geledeBussen||this.live||!this.tf.bus||this.v.some(v=>v.soort==='geledebus'||v.soort==='lijnbus'))return false;
+    if(!begin&&this.t<(this.busProbe??0))return false;
+    this.busProbe=this.t+6;
+    const n=this.n,L=GELEED.lengte,minAf=(begin?35:85)*wd+L,maxAf=175*wd;
+    const C=B.E.map(i=>n.wegen[i]).filter(w=>busHoofdweg(w)&&w.L-w.stop[0]-w.stop[1]>40);
+    for(const w of C){const vol=w.L-w.stop[0]-w.stop[1];for(const ri of [0,1]){
+      if(!n.mag(w,ri,'geledebus'))continue;const k=n.knopen[ri?w.a:w.b],i=k.ar.findIndex(a=>a.e===w.i&&a.s===(ri?0:1));if(!n.keuzes(k,i,'geledebus').length)continue;
+      for(const front of [L+4,vol*.45,vol*.7,vol-5]){if(front<L+1||front>vol-3)continue;
+        const q=n.punt(w,ri?w.L-w.stop[1]-front:w.stop[0]+front),af=this.af(q);if(af<minAf||af>maxAf)continue;
+        if(this.v.some(o=>hyp(this.pos(o).x-q.x,this.pos(o).y-q.y)<L+o.S.len+6))continue;
+        const v=this.maak('geledebus',w.i,ri,front-L);v.s=L+.5;if(v.L.len<v.s+2||this.v.some(o=>this.botst(v,o)))continue;
+        let ok=true;for(let at=L;at<=v.L.len;at+=.5){if(!n.busPast(v.L,at)){ok=false;break;}}if(!ok)continue;
+        this.v.push(v);return true;
+      }
+    }}return false;
+  }
   vul(begin) { if (this.n.water) return this.vulWater(begin); // houdt straten gevuld, op afstand van de speler
     const R = this.R, n = this.n, tf = this.tf, f0 = this.druk.auto / 11, wd = this.wijd(); if (!(this.buurt && hyp(this.buurt.x - this.mid[0], this.buurt.y - this.mid[1]) < 40)) this.buurt = this.telBuurt(); const B = this.buurt, E = B.E; if (!E.length) return;
     const na = this.v.filter(v => v.soort !== 'fiets').length, nf = this.v.length - na, kies = (l, tot) => { let r = R() * tot, a = 0, b = l.length - 1; while (a < b) { const m = a + b >> 1; if (l[m] < r) a = m + 1; else b = m; } return n.wegen[E[a]]; };
-    for (const f of [0, 1]) { if (f ? nf >= this.druk.fiets * B.fiets : na >= B.auto * f0) continue; const w = f ? kies(B.gf, B.tf) : kies(B.ga, B.ta), ri = w.e && !f || R() < .5 ? 0 : 1; let soort = 'fiets';
+    for (const f of [0, 1]) { if (f ? nf >= this.druk.fiets * B.fiets : na >= B.auto * f0) continue; if(!f&&this.geledeNeer(begin,B,wd))continue; const w = f ? kies(B.gf, B.tf) : kies(B.ga, B.ta), ri = w.e && !f || R() < .5 ? 0 : 1; let soort = 'fiets';
       if (!f) { const r = R(), vr = (w.qv ? w.qv / 100 : w.f < 4 ? .08 : w.f < 6 ? .05 : .015) * tf.vracht, lb = !this.live?.bruikbaar && w.f < 6 && w.f > 2 && w.w > 5.5 ? .045 * tf.bus : 0; soort = r < vr ? (w.f < 6 ? 'truck' : 'bus') : r < vr + lb ? 'lijnbus' : r < vr + lb + .13 ? 'bus' : 'auto'; }
       if (w.t === 'NRB' || w.L - w.stop[0] - w.stop[1] < 16 || !n.mag(w, ri, soort)) continue;
       const vol = w.L - w.stop[0] - w.stop[1], ln = SOORT[soort].len, st = B.stuk.get(w.i), [a0, a1] = st ? (ri ? [w.L - st[1], w.L - st[0]] : st) : [0, vol], d = Math.max(0, Math.min(vol - (ln > 9 ? ln + 8 : 12), a0 + R() * (a1 - a0) - (ln > 9 ? ln : 0))); if (ln > 9 && vol < ln + 10) continue;
@@ -462,7 +498,8 @@ export class Wereld {
 
   /* ---------- beoordeling ---------- */
   hoeken(v) { const c = this.pos(v, v.S.len / 2), l = v.S.len / 2, b = v.S.br / 2, C = Math.cos(c.hoek), D = Math.sin(c.hoek); return [[l, b], [l, -b], [-l, -b], [-l, b]].map(([p, q]) => [c.x + p * C - q * D, c.y + p * D + q * C]); }
-  botst(a, b) { const p = this.pos(a), q = this.pos(b); const R = Math.max(9, a.S.len + b.S.len); if (Math.abs(p.x - q.x) > R || Math.abs(p.y - q.y) > R || Math.abs(p.z - q.z) > 2.2) return false; const A = this.hoeken(a), B = this.hoeken(b); for (const P of [A, B]) for (let i = 0; i < 2; i++) { const nx = P[i + 1][1] - P[i][1], ny = P[i][0] - P[i + 1][0], pr = Q => Q.map(q => q[0] * nx + q[1] * ny), x = pr(A), y = pr(B); if (Math.max(...x) < Math.min(...y) || Math.max(...y) < Math.min(...x)) return false; } return true; }
+  busHouding(v){return busHouding(this.pos(v),this.pos(v,GELEED.scharnier),this.pos(v,GELEED.lengte));}
+  botst(a, b) { const p = this.pos(a), q = this.pos(b); const R = Math.max(9, a.S.len + b.S.len); if (Math.abs(p.x - q.x) > R || Math.abs(p.y - q.y) > R || Math.abs(p.z - q.z) > 2.2) return false; if(a.soort==='geledebus'||b.soort==='geledebus'){const polys=v=>v.soort==='geledebus'?busVakken(this.busHouding(v)).map(q=>q.poly):[this.hoeken(v)];const raak=(A,B)=>{for(const P of [A,B])for(let i=0;i<2;i++){const nx=P[i+1][1]-P[i][1],ny=P[i][0]-P[i+1][0],pr=Q=>Q.map(q=>q[0]*nx+q[1]*ny),x=pr(A),y=pr(B);if(Math.max(...x)<Math.min(...y)||Math.max(...y)<Math.min(...x))return false;}return true;};return polys(a).some(A=>polys(b).some(B=>raak(A,B)));} const A = this.hoeken(a), B = this.hoeken(b); for (const P of [A, B]) for (let i = 0; i < 2; i++) { const nx = P[i + 1][1] - P[i][1], ny = P[i][0] - P[i + 1][0], pr = Q => Q.map(q => q[0] * nx + q[1] * ny), x = pr(A), y = pr(B); if (Math.max(...x) < Math.min(...y) || Math.max(...y) < Math.min(...x)) return false; } return true; }
   klaar(soort, extra = {}) { const u = { soort, v: Math.abs(this.speler?.v || 0), ...extra }; this.uitslagen.push(u); this.meld.push(u); if (soort === 'fout') this.voorval = u; }
   beoordeel(dt) {
     const p = this.speler; if (this.voorval) return; if (p.vrij) { this.rijgedrag(dt); if (this.voorval) return; } if (this.n.toeter && !p.toetKlaar) { const a = this.pos(p), d = hyp(a.x - this.n.toeter[0], a.y - this.n.toeter[1]); if (d < 60 && this.t - (p.toet ?? -99) < 1) { p.toetKlaar = true; this.klaar('goed', { reden: 'toeter', wie: 'a' }); } else if (d < 27) { p.toetKlaar = true; this.klaar('let', { reden: 'toeter' }); } } const q = this.pasNu(p), over = (s) => p.vorige < s && p.s >= s;

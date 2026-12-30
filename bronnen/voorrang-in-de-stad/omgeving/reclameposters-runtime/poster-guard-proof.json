@@ -1,0 +1,19 @@
+{
+  "status": "PASS_READ_ONLY_NO_RELEASE",
+  "profile": "oefenlab-toekomstig-posterprofiel-v1",
+  "compat": "scenery-poster-v1",
+  "sha256": "68cbf5188f1c7481cb5a274428aed370bfe2b00345d054eb5f7003b7e392c1ba",
+  "atlas_sha256": "eb938b48075e10e8886eee6b85edf2dc2df10c8d83336084fb5589000a0e717a",
+  "parent_sha256": "9477e9bd5208abbabefb5fa18c9836176e3b788db2b327fdc8624cefd186e900",
+  "parent_asset": {
+    "bytes": 3928584,
+    "release_id": "861c6ccf54ccabec7052a33e11bf0be8bdc8d966b8f5ff5104dbe4b655a7ea76",
+    "sha256": "0d87b318c5a9e8dbce5af6185ccdc343431bf721371fc4d0ad70187b295e4f41"
+  },
+  "objects_preserved": 37,
+  "added_neutral_column": 1,
+  "added_poster_group": 1,
+  "triangles": 144,
+  "schrijven": false,
+  "vrijgave": null
+}

@@ -1,0 +1,178 @@
+{
+  "all-new": {
+    "info": {
+      "status": "actief",
+      "compat": "scenery-poster-v1",
+      "column": true,
+      "poster": true,
+      "neutralKeys": [
+        "metaal",
+        "verf",
+        "posterfoto"
+      ],
+      "siteApp": "laden",
+      "shared_renderer": {
+        "initial": [
+          {
+            "refs": 2,
+            "meshes": 2,
+            "ready": true
+          }
+        ],
+        "one": [
+          {
+            "refs": 1,
+            "meshes": 1,
+            "ready": true
+          }
+        ],
+        "last": [],
+        "texDisposals": 1,
+        "matDisposals": 1,
+        "sharedMaterial": true,
+        "legacyNeutral": true,
+        "staleCallbackSafe": true
+      }
+    },
+    "errors": [],
+    "missing": [],
+    "poster_requests": 1,
+    "request_count": 33
+  },
+  "all-old": {
+    "info": {
+      "status": "basis",
+      "compat": null,
+      "column": true,
+      "poster": false,
+      "neutralKeys": [
+        "metaal",
+        "verf"
+      ],
+      "siteApp": "laden"
+    },
+    "errors": [],
+    "missing": [],
+    "poster_requests": 0,
+    "request_count": 31
+  },
+  "cached-old-app": {
+    "info": {
+      "status": "basis",
+      "compat": null,
+      "column": true,
+      "poster": false,
+      "neutralKeys": [
+        "metaal",
+        "verf"
+      ],
+      "siteApp": "laden"
+    },
+    "errors": [],
+    "missing": [],
+    "poster_requests": 0,
+    "request_count": 31
+  },
+  "cached-old-beeld": {
+    "info": {
+      "status": "basis",
+      "compat": null,
+      "column": true,
+      "poster": false,
+      "neutralKeys": [
+        "metaal",
+        "verf"
+      ],
+      "siteApp": "laden"
+    },
+    "errors": [],
+    "missing": [],
+    "poster_requests": 0,
+    "request_count": 31
+  },
+  "cached-old-gebouwen": {
+    "info": {
+      "status": "basis",
+      "compat": null,
+      "column": true,
+      "poster": false,
+      "neutralKeys": [
+        "metaal",
+        "verf"
+      ],
+      "siteApp": "laden"
+    },
+    "errors": [],
+    "missing": [],
+    "poster_requests": 0,
+    "request_count": 31
+  },
+  "cached-old-scenery": {
+    "info": {
+      "status": "basis",
+      "compat": null,
+      "column": true,
+      "poster": false,
+      "neutralKeys": [
+        "metaal",
+        "verf"
+      ],
+      "siteApp": "laden"
+    },
+    "errors": [],
+    "missing": [],
+    "poster_requests": 0,
+    "request_count": 31
+  },
+  "404": {
+    "info": {
+      "status": "basis",
+      "compat": null,
+      "column": true,
+      "poster": false,
+      "neutralKeys": [
+        "metaal",
+        "verf"
+      ],
+      "siteApp": "laden"
+    },
+    "errors": [],
+    "missing": [],
+    "poster_requests": 1,
+    "request_count": 34
+  },
+  "corrupt": {
+    "info": {
+      "status": "basis",
+      "compat": null,
+      "column": true,
+      "poster": false,
+      "neutralKeys": [
+        "metaal",
+        "verf"
+      ],
+      "siteApp": "laden"
+    },
+    "errors": [],
+    "missing": [],
+    "poster_requests": 1,
+    "request_count": 34
+  },
+  "short": {
+    "info": {
+      "status": "basis",
+      "compat": null,
+      "column": true,
+      "poster": false,
+      "neutralKeys": [
+        "metaal",
+        "verf"
+      ],
+      "siteApp": "laden"
+    },
+    "errors": [],
+    "missing": [],
+    "poster_requests": 1,
+    "request_count": 34
+  }
+}

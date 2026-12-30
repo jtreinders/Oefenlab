@@ -7,6 +7,7 @@ import { verdeel, bouwDelen, wisBorden, BORDMAP } from './wegdek.js';
 import { Gebouwen } from './gebouwen.js';
 import { uitpak } from './uitpak.js';
 import * as NA from './nacht.js';
+import { maakStadsbus } from './busmodel.js';
 
 
 const R = loting(7);
@@ -91,17 +92,7 @@ function truckDelen() {
     [blok(.05, 2.4, .04, -4.79, 2.3, 0), '#9a9da0'], [blok(7.2, .06, .02, -1.1, 1.05, 1.262), '#c9a21a'], [blok(7.2, .06, .02, -1.1, 1.05, -1.262), '#c9a21a'], [blok(3.6, .5, .05, .4, .72, 1.18), '#54585c'], [blok(3.6, .5, .05, .4, .72, -1.18), '#54585c'], [blok(.16, .6, .16, 4.55, 2.2, 1.4), z], [blok(.16, .6, .16, 4.55, 2.2, -1.4), z]];
   return VOERTUIG.truck = { lak, glas, det: samen(det), rem: [[-4.76, .84, 1.05]], knip: [4.74, 1.05, 1.1, -4.72, 1.02, 1.05] };
 }
-// Stadsbus met lage vloer, zonder vervoerdersnaam. Lengte 12 m.
-function lijnbusDelen() {
-  if (VOERTUIG.lijnbus) return VOERTUIG.lijnbus; const z = '#1c1d20';
-  const lak = profiel([[-5.92, .36], [5.8, .34], [5.94, .7], [5.92, 1.3], [5.72, 2.9], [5.5, 3.06], [-5.8, 3.08], [-5.94, 2.9]], 2.48, .07);
-  const zij = [-4.9, -3.35, -1.8, -.25, 1.3, 2.85].map(x => [blok(1.44, 1.02, 2.56, x + .1, 1.98, 0), '#fff']);
-  const glas = samen([...zij, [blok(.9, 2, 2.56, 4.75, 1.5, 0), '#fff'], [taps(profiel([[6.045, 1.2], [5.86, 2.5], [5.7, 2.5], [5.85, 1.15]], 2.3, .02), 9, 0), '#fff'], [blok(.04, .9, 2, -5.96, 2.1, 0), '#fff']]);
-  const det = [...wielen([3.25, -2.95], .48, 1.08), [blok(.14, .3, 1.8, 5.8, 2.76, 0), z], [blok(.14, .14, 1.2, 5.82, 2.76, 0), '#ff9a1c'], [blok(11.6, .16, 2.555, 0, .55, 0), '#2a4d73'], [blok(4.6, .24, 1.5, -1.4, 3.2, 0), '#c7ccd0'], [blok(.12, .18, .4, 5.98, .82, .92), '#eef4f8'], [blok(.12, .18, .4, 5.98, .82, -.92), '#eef4f8'], [blok(.12, .12, .52, 5.98, .52, 0), '#f2c417'], [blok(.05, .12, .52, -5.99, 1.1, 0), '#f2c417'],
-    [blok(.9, 2, .02, .62, 1.5, -1.285), z], [blok(.9, 2, .02, .62, 1.5, 1.285), z], [blok(.3, .5, .12, 6.05, 2.2, 1.36), z], [blok(.3, .5, .12, 6.05, 2.2, -1.36), z]];
-  return VOERTUIG.lijnbus = { lak, glas, det: samen(det), rem: [[-5.95, 1.15, 1.05]], knip: [5.9, 1.02, 1.1, -5.92, 1.4, 1.05] };
-}
-const DELEN = { bus: busDelen, truck: truckDelen, lijnbus: lijnbusDelen };
+const DELEN = { bus: busDelen, truck: truckDelen };
 const glasMat = mat({ color: '#1b2429', roughness: .08, metalness: .5 }), detMat = mat({ vertexColors: true, roughness: .5, metalness: .15 });
 const LAK = ['#b7bcc0', '#23262b', '#7d1f22', '#1f3f63', '#e6e6e2', '#4e5a5c', '#8b8f92', '#28503f'];
 const remAan = new THREE.MeshBasicMaterial({ color: '#ff2a1a' }), remUit = mat({ color: '#6d1210', roughness: .4 }), knipAan = new THREE.MeshBasicMaterial({ color: '#ffa216' }), knipUit = mat({ color: '#8a5a20' });
@@ -112,13 +103,13 @@ function lesbord(g) {
   const t = new THREE.CanvasTexture(c); t.colorSpace = THREE.SRGBColorSpace; t.anisotropy = 4; const L = mat({ map: t, roughness: .5 }), rand = mat({ color: '#0b4ea2', roughness: .5 }), dak = new THREE.Box3().setFromObject(g).max.y;
   const b = new THREE.Mesh(new THREE.BoxGeometry(.09, .4, .4), [L, L, rand, rand, rand, rand]); b.position.set(-.1, dak + .23, 0); b.castShadow = true; g.add(b); const v = new THREE.Mesh(new THREE.BoxGeometry(.24, .05, .5), mat({ color: '#1c1d20', roughness: .6 })); v.position.set(-.1, dak + .02, 0); g.add(v);
 }
-const KOPP = { auto: [2.05, .66, .58, 1], bus: [2.62, .84, .68, 1], truck: [4.83, .82, .85, 1.1], lijnbus: [6.03, .82, .92, 1.1], fiets: [.5, .86, 0, .35] }, koplampG = new THREE.BoxGeometry(.05, .13, .3); // plek en sterkte van de koplampen
+const KOPP = { auto: [2.05, .66, .58, 1], bus: [2.62, .84, .68, 1], truck: [4.83, .82, .85, 1.1], fiets: [.5, .86, 0, .35] }, koplampG = new THREE.BoxGeometry(.05, .13, .3); // plek en sterkte van de koplampen
 function gloedjes(g, k, r) { const f = (P, m) => { const ge = new THREE.BufferGeometry(); ge.setAttribute('position', new THREE.Float32BufferAttribute(P, 3)); const x = new THREE.Points(ge, m); x.visible = false; g.add(x); return x; }; g.userData.gl = [f([k[0] + .08, k[1], k[2], k[0] + .08, k[1], -k[2]], NA.kopPunten()), f([r[0] - .08, r[1], r[2], r[0] - .08, r[1], -r[2]], NA.achterPunten())]; }
 // Boten 's nachts: een wit licht rondom; grotere schepen ook rood (bakboord) en groen (stuurboord).
 function bootlicht(g, v) { const h = { sloep: 1.9, kano: 1.1, rondvaart: 2.6, vracht: 6, zeil: 1.2 }[v.zeilt ? 'zeil' : v.soort], ze = v.zeilt || v.soort === 'zeil', P = [v.S.len * (ze ? -.48 : .1), h, 0], K = [1, .95, .85]; if (ze) { P.push(2.7, 1.1, -.25, 2.7, 1.1, .25); K.push(1, .12, .08, .1, 1, .35); } /* zeilboot: boordlichten en heklicht, geen toplicht */ if (v.S.len > 7) { const x = v.S.len * .36, y = v.soort === 'vracht' ? 2.6 : 1.3, b = v.S.br / 2; P.push(x, y, -b, x, y, b); K.push(1, .12, .08, .1, 1, .35); }
   const ge = new THREE.BufferGeometry(); ge.setAttribute('position', new THREE.Float32BufferAttribute(P, 3)); ge.setAttribute('color', new THREE.Float32BufferAttribute(K, 3)); const x = new THREE.Points(ge, NA.bootPunten()); x.visible = false; g.add(x); g.userData.gl = [x]; }
 function maakAuto(v) {
-  const D = (DELEN[v.soort] || autoDelen)(), g = new THREE.Group(), kl = v.speler ? '#e8a200' : v.soort === 'bus' ? ['#eeeeea', '#d8dcdf', '#2d4f77'][v.id % 3] : v.soort === 'truck' ? ['#b3372c', '#2c5a86', '#e8e8e4', '#3b6b4a', '#d08a1e'][v.id % 5] : v.soort === 'lijnbus' ? '#e6eaed' : LAK[v.id * 5 % LAK.length];
+  const D = (DELEN[v.soort] || autoDelen)(), g = new THREE.Group(), kl = v.speler ? '#e8a200' : v.soort === 'bus' ? ['#eeeeea', '#d8dcdf', '#2d4f77'][v.id % 3] : v.soort === 'truck' ? ['#b3372c', '#2c5a86', '#e8e8e4', '#3b6b4a', '#d08a1e'][v.id % 5] : LAK[v.id * 5 % LAK.length];
   const doos = new THREE.BoxGeometry(.08, .17, .32), KP = KOPP[v.soort] || KOPP.auto, m = (ge, ma) => { const x = new THREE.Mesh(ge, ma); x.castShadow = true; g.add(x); return x; };
   m(D.lak, new THREE.MeshPhysicalMaterial({ color: kl, roughness: .35, metalness: .25, clearcoat: 1, clearcoatRoughness: .08 })); m(D.glas, glasMat); m(D.det, detMat);
   const rem = [1, -1].map(s => { const x = m(doos, remUit); x.position.set(D.rem[0][0], D.rem[0][1], s * D.rem[0][2]); return x; });
@@ -232,6 +223,8 @@ function golfTex() { const n = 256, c = document.createElement('canvas'); c.widt
 /* ---------- hoofdbeeld ---------- */
 const BLOK = 500, SUB = 250;
 export class Beeld {
+  static get posterCompat(){return Gebouwen.posterCompat==='scenery-poster-v1'?'scenery-poster-v1':null;}
+  get stadsbusVersie() { return 1; }
   static get sceneryCompat(){return Gebouwen.sceneryCompat==='scenery-v1'?'scenery-v1':null;} // old cached renderer deliberately selects legacy
   constructor(canvas, net, D, map) {
     const r = this.r = new THREE.WebGLRenderer({ canvas, antialias: true, powerPreference: 'high-performance' });
@@ -362,14 +355,14 @@ export class Beeld {
   // Geparkeerde auto's en bomen vlakbij, voor botsingen bij zelf sturen.
   vast(x, y) { const X0 = this.x0, Y0 = this.y0, s = this.sub.get(Math.floor((x - X0) / SUB) + '_' + Math.floor((y - Y0) / SUB)); return s?.g && s.vast ? s.vast.filter(q => Math.abs(q[0] - x) < 5 && Math.abs(q[1] - y) < 5) : []; }
   dichtbij(x, y) { const X0 = this.x0, Y0 = this.y0; for (let i = -1; i <= 1; i++) for (let j = -1; j <= 1; j++) { const a = Math.floor((x + i * 110 - X0) / SUB), b = Math.floor((y + j * 110 - Y0) / SUB); if (!this.er.has(Math.floor(a / 2) + '_' + Math.floor(b / 2))) continue; if (!this.sub.get(a + '_' + b)?.g) return false; } return true; }
-  wis() { for (const g of this.auto.values()) this.s.remove(g); this.auto.clear(); }
+  wis() { for (const g of this.auto.values()) { this.s.remove(g); g.userData.verwijder?.(); } this.auto.clear(); }
   werk(w, dt) {
     { const o = this.M.gracht.normalMap.offset; o.x = (o.x + dt * .012) % 1; o.y = (o.y + dt * .019) % 1; }
-    const nacht = (this.li?.nacht || 0) > .3, KL = []; const zie = new Set(), X = this.c.position; for (const W of w.decor ? [w, w.decor] : [w]) for (const v of W.z?.length ? [...W.v, ...W.z] : W.v) { const id = W === w ? v.id : 'd' + v.id; zie.add(id); let g = this.auto.get(id); if (!g) { g = (v.soort === 'fiets' ? maakFiets : v.soort in BOOTS ? maakBoot : maakAuto)(v); if (v.soort in BOOTS) bootlicht(g, v); this.auto.set(id, g); this.s.add(g); }
-      const a = W.pos(v), b = W.pos(v, v.S.len), h = Math.atan2(a.y - b.y, a.x - b.x); g.position.set((a.x + b.x) / 2, .02 + (a.z + b.z) / 2, -(a.y + b.y) / 2); g.rotation.set(0, h, Math.atan2(a.z - b.z, v.S.len), 'YZX'); if (v.soort === 'fiets') g.rotateX(v.vrij ? -v.sa * Math.min(1, v.v / 4) * .3 : Math.sin(a.hoek - h) * Math.min(1, v.v / 4) * -1.1); g.visible = !(v.speler && this.ogen); g.userData.werk(v, w.t, dt); if (g.userData.gl) { for (const q of g.userData.gl) q.visible = nacht; if (nacht && g.userData.kop) { const k = g.userData.kop, d = (a.x - X.x) ** 2 + (a.y + X.z) ** 2; if (d < 12000) KL.push([(a.x + b.x) / 2 + Math.cos(h) * k[0], g.position.y + k[1], (a.y + b.y) / 2 + Math.sin(h) * k[0], h, k[3], v.speler ? -1 : d]); } } } if (nacht) NA.zetKoplampen(KL);
+    const nacht = (this.li?.nacht || 0) > .3, KL = []; const zie = new Set(), X = this.c.position; for (const W of w.decor ? [w, w.decor] : [w]) for (const v of W.z?.length ? [...W.v, ...W.z] : W.v) { const id = W === w ? v.id : 'd' + v.id; zie.add(id); let g = this.auto.get(id); if (!g) { g = (v.soort === 'fiets' ? maakFiets : v.soort in BOOTS ? maakBoot : v.soort==='lijnbus'||v.soort==='geledebus' ? maakStadsbus : maakAuto)(v); if (v.soort in BOOTS) bootlicht(g, v); this.auto.set(id, g); this.s.add(g); }
+      const a = W.pos(v), b = W.pos(v, v.S.len); let h = Math.atan2(a.y - b.y, a.x - b.x); const knik=g.userData.geleed?g.userData.busKnik(W,v):null; if(knik) h=knik.voor; else { g.position.set((a.x + b.x) / 2, .02 + (a.z + b.z) / 2, -(a.y + b.y) / 2); g.rotation.set(0, h, Math.atan2(a.z - b.z, v.S.len), 'YZX'); } g.userData.busLOD?.(g.position.distanceTo(X)); if (v.soort === 'fiets') g.rotateX(v.vrij ? -v.sa * Math.min(1, v.v / 4) * .3 : Math.sin(a.hoek - h) * Math.min(1, v.v / 4) * -1.1); g.visible = !(v.speler && this.ogen); g.userData.werk(v, w.t, dt); if (g.userData.gl) { for (const q of g.userData.gl) q.visible = nacht; if (nacht && g.userData.kop) { const k = g.userData.kop, d = (a.x - X.x) ** 2 + (a.y + X.z) ** 2; if (d < 12000) KL.push([g.position.x + Math.cos(h) * k[0], g.position.y + k[1], -g.position.z + Math.sin(h) * k[0], h, k[3], v.speler ? -1 : d]); } } } if (nacht) NA.zetKoplampen(KL);
     for (const t of (w.decor || w).trams) { const id = 't' + t.id; zie.add(id); let g = this.auto.get(id); if (!g) { g = maakTram(); this.auto.set(id, g); this.s.add(g); } g.userData.deel.forEach((x, i) => { const s = t.s - 3.2 - i * 6.4, a = this.net.opSpoor(t.b, s + 2.4), b = this.net.opSpoor(t.b, s - 2.4); x.position.set((a.x + b.x) / 2, (a.z + b.z) / 2, -(a.y + b.y) / 2); x.rotation.set(0, Math.atan2(a.y - b.y, a.x - b.x), Math.atan2(a.z - b.z, 4.8), 'YZX'); if (!i) g.userData.m = x.position; }); }
     for (const m of (w.decor || w).p) { const id = 'v' + m.id; zie.add(id); let g = this.auto.get(id); if (!g) { g = maakVoet(m); this.auto.set(id, g); this.s.add(g); } g.position.x = m.x; g.position.z = -m.y; const d = Math.atan2(Math.sin(m.hoek - g.rotation.y), Math.cos(m.hoek - g.rotation.y)); g.rotation.y += d * Math.min(1, dt * 8 + (dt ? 0 : 1)); g.userData.werk(m, dt); g.position.y += .1 * (m.st === 'steekt' ? 0 : 1) + (m.h || 0); }
-    for (const [id, g] of this.auto) { if (!zie.has(id)) { this.s.remove(g); this.auto.delete(id); continue; } const na = (g.userData.m || g.position).distanceToSquared(X) < (g.userData.m ? 9000 : 2500); if (g.userData.na !== na) { g.userData.na = na; g.traverse(o => { if (o.isMesh) o.castShadow = na; }); } }
+    for (const [id, g] of this.auto) { if (!zie.has(id)) { this.s.remove(g); g.userData.verwijder?.(); this.auto.delete(id); continue; } const na = (g.userData.m || g.position).distanceToSquared(X) < (g.userData.m ? 9000 : 2500); if (g.userData.na !== na) { g.userData.na = na; g.traverse(o => { if (o.isMesh) o.castShadow = na; }); } }
     for (const k of this.net.knopen) { if (k.t !== 'licht') continue; const ver = Math.abs(k.x - w.mid[0]) + Math.abs(k.y - w.mid[1]) > 300; let L = this.lichten.get(k.id); if (ver) { if (L) { L.forEach(q => this.s.remove(q.g)); this.lichten.delete(k.id); } continue; }
       if (!L) { L = []; k.ar.forEach((a, i) => { const z = this.net.wegen[a.e]; if (z.e && !a.s) return; const q = this.net.punt(z, a.s ? z.L - a.stop : a.stop), m = a.s ? 1 : -1, b = z.w / 2 + .45, rb = z.e ? z.w : z.w / 2, g = maakLicht(z.t === 'FP', z.t !== 'FP' && z.w >= 7 && z.f <= 6 ? Math.min(5.5, rb * .5 + .5) : 0); g.position.set(q.x + q.ty * b * m, .05 + q.z, -(q.y - q.tx * b * m)); g.rotation.y = Math.atan2(-q.tx * m, q.ty * m); this.s.add(g); L.push({ g, i }); }); this.lichten.set(k.id, L); } for (const q of L) q.g.userData.zet(this.net.licht(k, q.i, w.t)); }
   }
