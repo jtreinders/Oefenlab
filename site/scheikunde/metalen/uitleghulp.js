@@ -67,6 +67,16 @@ export const BLIKJES = zet('mt-blikjes', maak({ naam: 'Met de energie voor één
   { tekst: 'Met dezelfde energie maak je ongeveer twintig blikjes uit oud aluminium.', items: { e: T(60, 26, 'uit erts', 15), a: ['blik', 60, 88, {}], o: T(230, 26, 'uit oude blikjes', 15), ...rij(20, i => ['b' + i, ['blik', 126 + 23.5 * (i % 10) , 66 + 48 * Math.floor(i / 10), {}]]) } }
 ] }));
 
+/* Koper in een oplossing met zilverionen: twee elektronen gaan van één koperatoom naar twee zilverionen. */
+const ion = (x, y, t, k) => ['bol', x, y, { r: 25, k, t, m: 15 }], elek = (x, y) => ['bol', x, y, { r: 10, k: '#fff3b8', t: 'e⁻', m: 14 }];
+const ZILVER = '#d8dde2', rest = { w: ['blok', 214, 88, { b: 276, h: 132, k: '#e3f0f7', rond: 4 }], p: ['blok', 58, 88, { b: 72, h: 132, k: K, rond: 2 }] };
+export const ELEKTRON = zet('mt-elektron', maak({ naam: 'Een koperatoom geeft twee elektronen aan twee zilverionen. Het koperatoom gaat als ion de oplossing in en het zilver komt op de plaat.', hoog: 190, scenes: [
+  { tekst: 'Links een plaatje koper, rechts de oplossing met zilverionen. Elk zilverion mist één elektron.', items: { ...rest, c: ion(58, 88, 'Cu', K), a0: ion(230, 54, 'Ag⁺', '#fff'), a1: ion(230, 122, 'Ag⁺', '#fff'), t: T(180, 178, 'koper staat lager in de tabel') } },
+  { tekst: 'De zilverionen komen bij de plaat. Het koperatoom staat twee elektronen af.', items: { ...rest, c: ion(58, 88, 'Cu', K), a0: ion(132, 54, 'Ag⁺', '#fff'), a1: ion(132, 122, 'Ag⁺', '#fff'), e0: elek(90, 66), e1: elek(90, 110), t: T(180, 178, 'Cu → Cu²⁺ + 2 e⁻') } },
+  { tekst: 'Elk zilverion neemt één elektron op en wordt een zilveratoom. Het zilver blijft op de plaat zitten.', items: { ...rest, c: ion(58, 88, 'Cu²⁺', '#9fd0ee'), a0: ion(120, 54, 'Ag', ZILVER), a1: ion(120, 122, 'Ag', ZILVER), t: T(180, 178, '2 Ag⁺ + 2 e⁻ → 2 Ag') } },
+  { tekst: 'Het koperion gaat de oplossing in. Eén koperatoom ruilt dus met twee zilverionen. De lading blijft gelijk: 2+.', items: { ...rest, c: ion(260, 88, 'Cu²⁺', '#9fd0ee'), a0: ion(120, 54, 'Ag', ZILVER), a1: ion(120, 122, 'Ag', ZILVER), t: T(180, 178, 'Cu + 2 Ag⁺ → Cu²⁺ + 2 Ag') } }
+] }));
+
 export const HULP = {
   'mt-eigenschappen': {
     meer: `<p>Een metalen tafelpoot voelt kouder dan het houten blad. Toch zijn ze <b>even warm</b>. Je huid voelt niet de temperatuur van het metaal, maar hoe snel je hand warmte verliest. En metaal geleidt warmte heel goed.</p><div data-uh-anim="mt-koud"></div>`
@@ -98,6 +108,20 @@ export const HULP = {
   },
   'mt-recycling': {
     meer: `<p>Oud aluminium hoef je alleen te smelten. De elektrolyse, die zoveel stroom kost, sla je over. Je hebt nog maar ongeveer <b>5%</b> van de energie nodig.</p><div data-uh-anim="mt-blikjes"></div>`
+  },
+  'mt-redoxtabel': { voorkennis: [{ naar: '../../rekenen/negatieve-getallen.html', tekst: 'Negatieve getallen', waarom: 'Daar oefen je welk negatief getal het kleinst is.' }],
+    snap: `<p>Denk aan een ladder. Bovenaan staan zilver en koper: die houden hun elektronen goed vast. Onderaan staan zink en magnesium: die raken hun elektronen makkelijk kwijt. Hoe <b>lager</b> op de ladder, hoe makkelijker een metaal elektronen afstaat.</p><p>Let op het minteken: −0,76 V is lager dan −0,45 V. Zink staat dus onder ijzer.</p>`,
+    meer: `<p>Waarom staat waterstof precies op <b>0 V</b>? Je kunt van één stof niet meten hoe sterk hij elektronen afstaat. Je kunt alleen twee stoffen vergelijken. Daarom is afgesproken: waterstof is nul. Alle andere waarden zijn daarmee vergeleken, bij 298 K en 1 mol per liter.</p>`
+  },
+  'mt-halfreactie': {
+    snap: `<p>Eén koperatoom raakt <b>twee</b> elektronen kwijt. Eén zilverion kan er maar <b>één</b> opnemen. Er zijn dus twee zilverionen nodig. Bekijk hoe de elektronen verhuizen.</p><div data-uh-anim="mt-elektron"></div>`
+  },
+  'mt-geen': {
+    snap: `<p>Vergelijk het met water dat van een helling stroomt. Dat gaat vanzelf naar beneden, niet naar boven. Een reactie van koper met zilverionen gaat vanzelf. De omgekeerde reactie, van zilver met koperionen, gaat <b>niet</b> vanzelf.</p>`,
+    meer: `<p>Koper reageert niet met zoutzuur, maar wel met <b>salpeterzuur</b>. In salpeterzuur zijn niet de H⁺-ionen, maar de <b>nitraationen</b> de sterkste oxidator. Er ontstaat dan geen waterstof, maar een giftig stikstofoxide. Kijk dus altijd welke deeltjes er allemaal in de oplossing zitten.</p>`
+  },
+  'mt-opoffering': {
+    meer: `<p>Bij lange stalen pijpleidingen in de grond gebruikt men vaak blokken <b>magnesium</b>. Dat is nog onedeler dan zink. Het kan ook zonder opofferingsmetaal: dan duwt een <b>stroombron</b> elektronen naar het ijzer. Het ijzer hoeft er dan zelf geen af te staan. Dat heet kathodische bescherming met stroom.</p>`
   },
   vervolg: [
     { naar: '../../natuurkunde/materialenlab.html', tekst: 'Materiaaleigenschappen', waarom: 'Daar kijk je naar eigenschappen van materialen. Voor havo en vwo ook naar rek en spanning.' },
