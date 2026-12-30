@@ -34,7 +34,7 @@ ROOT = os.path.normpath(ROOT)
 
 # Bestanden die bewust afwijken (zie AGENTS.md, "Bekende uitzonderingen").
 # De zelfstandige logboekpagina gebruikt het woordmerk als teruglink naar Oefenlab.
-GEEN_TERUG = re.compile(r'^(wiskunde/vergelijkingen/\d-|natuurkunde/straling/index\.html$|wat-is-er-nieuw/index\.html$|voorrang-in-de-stad/index\.html$)')
+GEEN_TERUG = re.compile(r'^(wiskunde/vergelijkingen/\d-|natuurkunde/straling/index\.html$|wat-is-er-nieuw/index\.html$|voorrang-in-de-stad/(index|proefstraat)\.html$)')
 # Vastgelegde bestaande afwijkingen; nieuwe pagina’s erven geen mapuitzondering.
 EIGEN_OPMAAK = {
     'aardrijkskunde/boerenlab-groningen.html',
@@ -56,6 +56,7 @@ EIGEN_OPMAAK = {
     'scheikunde/reactielab.html',
     'scheikunde/titreerlab.html',
     'voorrang-in-de-stad/index.html', # bestaande zelfstandige verkeerssimulatie met eigen 3D-bediening en teruglink
+    'voorrang-in-de-stad/proefstraat.html', # laadt voorrang-in-de-stad/index.html met een andere tekenstijl (proef)
 }
 # Speelhal (besluit JT 12-12-2026): verborgen spellen met een eigen arcadestijl.
 # Hele map: eigen opmaak, donker, eigen lettertype, geen terug.js, geen tegel. Wel noindex en niets van buiten.

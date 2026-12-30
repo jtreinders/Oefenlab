@@ -88,9 +88,13 @@ async def afbeeldingsfouten(pg):
     return fouten
 
 
+# De proefstraat laadt hetzelfde spel (index.html) met een andere tekenstijl.
+VERKEERSSPEL = ('voorrang-in-de-stad/index.html', 'voorrang-in-de-stad/proefstraat.html')
+
+
 def externe_kaart_afwezig(rel, root=ROOT):
     """Uitsluitend de bewust buiten git gehouden kaart van de 3D-verkeersles."""
-    return rel == 'voorrang-in-de-stad/index.html' and not os.path.isfile(os.path.join(root, 'voorrang-in-de-stad/net.bin'))
+    return rel in VERKEERSSPEL and not os.path.isfile(os.path.join(root, 'voorrang-in-de-stad/net.bin'))
 
 
 SCENERY_STEDEN = ('groningen', 'utrecht', 'amsterdam')
@@ -98,7 +102,7 @@ SCENERY_STEDEN = ('groningen', 'utrecht', 'amsterdam')
 
 def scenery_marker_paden(rel):
     """Uitsluitend de drie door de scenery-runtime ondersteunde markereindpunten."""
-    if rel != 'voorrang-in-de-stad/index.html':
+    if rel not in VERKEERSSPEL:
         return {}
     return {BASE + f'voorrang-in-de-stad/scenery/{slug}/actief.json': slug
             for slug in SCENERY_STEDEN}
@@ -209,7 +213,7 @@ async def main():
                 kaart_url = BASE + 'voorrang-in-de-stad/net.bin'
                 # Geplande kaarten missen hun publicatiemarkers lokaal. Alleen deze zeven
                 # exacte bekende paden zijn optioneel, en alléén als ze lokaal ontbreken.
-                markers = {BASE+f'voorrang-in-de-stad/{slug}/kaart-manifest.json': slug for slug in ['ameland','drachten','lauwersmeer','schiermonnikoog','sneekermeer','veluwe','zuidhorn'] if rel == 'voorrang-in-de-stad/index.html' and not os.path.isfile(os.path.join(ROOT,f'voorrang-in-de-stad/{slug}/kaart-manifest.json'))}
+                markers = {BASE+f'voorrang-in-de-stad/{slug}/kaart-manifest.json': slug for slug in ['ameland','drachten','lauwersmeer','schiermonnikoog','sneekermeer','veluwe','zuidhorn'] if rel in VERKEERSSPEL and not os.path.isfile(os.path.join(ROOT,f'voorrang-in-de-stad/{slug}/kaart-manifest.json'))}
                 scenery_paden = scenery_marker_paden(rel)
                 uitzonderingen = set(markers) | optionele_scenery_markers(rel)
                 if kaart_lokaal_afwezig:
