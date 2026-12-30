@@ -17456,7 +17456,7 @@
     "status": "concept",
     "publicatiebewijs": null,
     "bewijsbestanden": [
-      "site/scheikunde/metalen/hv.js"
+      "scheikunde/metalen/hv.js"
     ]
   },
   {
@@ -17475,7 +17475,7 @@
     "status": "concept",
     "publicatiebewijs": null,
     "bewijsbestanden": [
-      "site/scheikunde/verbranding/hv.js"
+      "scheikunde/verbranding/hv.js"
     ]
   },
   {
@@ -17494,7 +17494,7 @@
     "status": "concept",
     "publicatiebewijs": null,
     "bewijsbestanden": [
-      "site/scheikunde/koolstof/hv.js"
+      "scheikunde/koolstof/hv.js"
     ]
   },
   {
@@ -17513,7 +17513,7 @@
     "status": "concept",
     "publicatiebewijs": null,
     "bewijsbestanden": [
-      "site/scheikunde/broeikaseffect/hv.js"
+      "scheikunde/broeikaseffect/hv.js"
     ]
   },
   {
