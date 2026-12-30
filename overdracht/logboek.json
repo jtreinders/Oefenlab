@@ -17441,6 +17441,82 @@
     ]
   },
   {
+    "id": "metalen-havo-vwo",
+    "publicatiedatum": null,
+    "titel": "Metalen ook voor havo en vwo",
+    "omschrijving": "Voorspel met de redoxtabel of een metaal reageert. Stel halfreacties op en bescherm ijzer met een opofferingsmetaal.",
+    "vak": "scheikunde",
+    "lab": "scheikunde/metalen/",
+    "onderdeel": null,
+    "url": "scheikunde/metalen/",
+    "type": "verbeterd",
+    "prs": [
+      2901
+    ],
+    "status": "concept",
+    "publicatiebewijs": null,
+    "bewijsbestanden": [
+      "scheikunde/metalen/hv.js"
+    ]
+  },
+  {
+    "id": "verbranden-havo-vwo",
+    "publicatiedatum": null,
+    "titel": "Verbranden en blussen ook voor havo en vwo",
+    "omschrijving": "Reken uit hoeveel lucht een brandstof nodig heeft. Ontdek hoe zwavel en stikstofoxiden smog en zure depositie geven.",
+    "vak": "scheikunde",
+    "lab": "scheikunde/verbranding/",
+    "onderdeel": null,
+    "url": "scheikunde/verbranding/",
+    "type": "verbeterd",
+    "prs": [
+      2901
+    ],
+    "status": "concept",
+    "publicatiebewijs": null,
+    "bewijsbestanden": [
+      "scheikunde/verbranding/hv.js"
+    ]
+  },
+  {
+    "id": "aardolie-havo-vwo",
+    "publicatiedatum": null,
+    "titel": "Aardolie en kunststoffen ook voor havo en vwo",
+    "omschrijving": "Verklaar kookpunten met de vanderwaalsbinding. Kraak lange ketens en volg plastic van aardolie tot recycling.",
+    "vak": "scheikunde",
+    "lab": "scheikunde/koolstof/",
+    "onderdeel": null,
+    "url": "scheikunde/koolstof/",
+    "type": "verbeterd",
+    "prs": [
+      2901
+    ],
+    "status": "concept",
+    "publicatiebewijs": null,
+    "bewijsbestanden": [
+      "scheikunde/koolstof/hv.js"
+    ]
+  },
+  {
+    "id": "broeikaseffect-havo-vwo",
+    "publicatiedatum": null,
+    "titel": "Broeikaseffect ook voor havo en vwo",
+    "omschrijving": "Vergelijk hoeveel CO₂ brandstoffen geven bij dezelfde warmte. Volg koolstof door de korte en de lange kringloop.",
+    "vak": "scheikunde",
+    "lab": "scheikunde/broeikaseffect/",
+    "onderdeel": null,
+    "url": "scheikunde/broeikaseffect/",
+    "type": "verbeterd",
+    "prs": [
+      2901
+    ],
+    "status": "concept",
+    "publicatiebewijs": null,
+    "bewijsbestanden": [
+      "scheikunde/broeikaseffect/hv.js"
+    ]
+  },
+  {
     "id": "verkeersspel-ov-buffer",
     "titel": "Verkeersspel: bussen en trams blijven beter bewegen",
     "omschrijving": "Echte OV-posities worden met een passende vertraging afgespeeld. Je ziet de werkelijke geschatte achterstand; bij ontbrekende of verouderde gegevens valt het spel terug op gewone simulatie.",

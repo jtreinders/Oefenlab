@@ -49,6 +49,16 @@ export const ZWAAR = zet('bk-zwaar', maak({ naam: 'Een koolstofatoom van 12 krij
   { tekst: 'Samen is dat 44 u. Het CO₂ is dus bijna 4 keer zo zwaar als de koolstof uit de tank.', items: { c: Cc, a: O(130, 84), b: O(230, 84), t: T(180, 160, '44 u') } }
 ] }));
 
+/* Zes C-atomen in de lucht: de plant neemt er twee op en geeft ze terug; uit de bodem komen er twee bij. */
+const Ca = (x, y) => ['bol', x, y, { r: 11, k: '#4a4a4a', t: 'C', tk: '#fff', m: 14 }], LU = i => [64 + 46 * i, 34], vak = { l: ['blok', 180, 34, { b: 330, h: 44, k: '#e4eefb', rond: 10 }], pl: ['blok', 92, 126, { b: 150, h: 52, k: '#dff0d8', rond: 10 }], bo: ['blok', 268, 126, { b: 150, h: 52, k: '#e6dccd', rond: 10 }], n0: T(92, 176, 'planten', 16), n1: T(268, 176, 'fossiel', 16) };
+const cs = P => Object.fromEntries(P.map((p, i) => ['c' + i, Ca(...p)])), VAST4 = [LU(0), LU(1), LU(2), LU(3)], OLIE = [[238, 126], [298, 126]];
+export const KRING = zet('bk-kring', maak({ naam: 'Zes koolstofatomen in de lucht. Een plant neemt er twee op en geeft ze terug. Daarna komen er twee uit fossiele brandstof bij en zijn het er acht.', hoog: 212, scenes: [
+  { tekst: 'In de lucht zitten 6 C-atomen, in de vorm van CO₂. In de bodem zitten er 2 in fossiele brandstof.', items: { ...vak, ...cs([...VAST4, LU(4), LU(5), ...OLIE]), t: T(180, 204, 'lucht: 6', 16) } },
+  { tekst: 'Een plant groeit en neemt er 2 op. In de lucht zitten er nu 4.', items: { ...vak, ...cs([...VAST4, [70, 126], [114, 126], ...OLIE]), t: T(180, 204, 'lucht: 4', 16) } },
+  { tekst: 'Je verbrandt de plant als biobrandstof. De 2 gaan terug naar de lucht. Het zijn er weer 6: niets veranderd.', items: { ...vak, ...cs([...VAST4, LU(4), LU(5), ...OLIE]), t: T(180, 204, 'lucht: 6', 16) } },
+  { tekst: 'Nu verbrand je fossiele brandstof. Die 2 zaten miljoenen jaren in de bodem. In de lucht zitten er nu 8.', items: { ...vak, ...cs([...Array.from({ length: 6 }, (_, i) => [44 + 34 * i, 34]), [248, 34], [282, 34]]), t: T(180, 204, 'lucht: 8', 16) } }
+] }));
+
 export const HULP = {
   'bk-zon': { geen: 'één gebeurtenis, die het beeld laat zien' },
   'bk-aarde': {
@@ -73,6 +83,20 @@ export const HULP = {
   'bk-uitstoot': {
     snap: `<p>Uit 28 kg benzine komt ruim 86 kg CO₂. Hoe kan er méér uitkomen dan je erin stopt? Het extra gewicht komt uit de <b>lucht</b>. Elk koolstofatoom neemt twee zuurstofatomen mee.</p><div data-uh-anim="bk-zwaar"></div>`,
     voorkennis: [{ naar: '../massalab.html?tab=uitleg', tekst: 'Massa en massapercentage', waarom: 'Daar leer je stap voor stap rekenen met een massaverhouding.' }]
+  },
+  'bk-ch': {
+    snap: `<p>Zie een brandstof als een kachel met twee soorten blokken: C-blokken en H-blokken. Allebei geven ze <b>warmte</b>. Alleen de C-blokken geven <b>CO₂</b>. Hoe meer H-blokken erin zitten, hoe meer warmte je krijgt zonder extra CO₂.</p>`,
+    meer: `<p>Waterstof (H₂) heeft helemaal geen C-atomen. Bij het verbranden ontstaat dus geen CO₂. Toch is waterstof niet altijd schoon. Vaak wordt het gemaakt uit <b>aardgas</b> en stoom. Daarbij komt wel CO₂ vrij. Maak je waterstof met stroom van zon of wind, dan is dat niet zo.</p>`
+  },
+  'bk-joule': {
+    voorkennis: [{ naar: '../energie/index.html', tekst: 'Energie bij reacties', waarom: 'Daar leer je wat de verbrandingswarmte van een stof is.' }],
+    snap: `<p>Je kent dit van prijzen vergelijken: je deelt de prijs door het aantal kilo. Hier is de <b>CO₂ de prijs</b> en de <b>warmte wat je krijgt</b>. Deel dus het aantal gram CO₂ door het aantal MJ. Dan kun je elke brandstof eerlijk vergelijken.</p>`
+  },
+  'bk-kringloop': {
+    snap: `<p>Waarom maakt het uit wáár de koolstof vandaan komt? CO₂ is toch altijd CO₂? Tel de C-atomen in de lucht. Dan zie je het verschil tussen <b>rondgaan</b> en <b>erbij komen</b>.</p><div data-uh-anim="bk-kring"></div>`
+  },
+  'bk-bio': {
+    meer: `<p>Hout lijkt ideaal: er groeit een nieuwe boom. Maar een boom heeft <b>tientallen jaren</b> nodig om de CO₂ weer op te nemen. Al die tijd zit de CO₂ extra in de lucht. Bij gewassen zoals koolzaad duurt dat maar één jaar, maar daarvoor is weer landbouwgrond nodig waar ook voedsel kan groeien.</p>`
   },
   vervolg: [
     { naar: '../../aardrijkskunde/energietransitie/index.html', tekst: 'Energietransitie', waarom: 'Daar zie je hoe een land minder fossiele brandstoffen kan gebruiken.' },

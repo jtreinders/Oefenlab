@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Broeikaseffect – CO₂ en klimaat | Oefenlab</title>
 <link rel="canonical" href="https://jtreinders.nl/scheikunde/broeikaseffect/index.html">
-<meta name="description" content="Ontdek hoe broeikasgassen warmte vasthouden en wat meer CO₂, methaan en lachgas doen. Oefen met gevolgen en maatregelen.">
+<meta name="description" content="Ontdek hoe broeikasgassen warmte vasthouden, met gevolgen en maatregelen. Voor havo en vwo ook CO₂ per joule en de koolstofkringloop.">
 <link rel="stylesheet" href="../../gedeeld/oefenlab.css">
 <link rel="stylesheet" href="../../gedeeld/lab.css">
 <style>
@@ -49,7 +49,11 @@
 .mltabel button[data-w="op"]{font-weight:700;color:var(--vak)}
 .tabelwrap{overflow-x:auto}
 @media (max-width:880px){body.vraag-actief .stage{height:auto}body.vraag-actief .viewer-card{position:static}}
+.lvtxt [class*=niv],.wstep [class*=niv]{justify-self:start}
+.vseg button[hidden]{display:none}
+@media (min-width:881px) and (max-width:1420px){.logo small{display:none}header.top{column-gap:10px}.nivwrap>span:first-child{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}}
 </style>
+<script src="../../gedeeld/niveau.js"></script>
 <script src="../../gedeeld/onderwijsvisie.js" defer></script>
 <script src="../../gedeeld/animatie-bediening.js"></script>
 </head>
@@ -58,6 +62,7 @@
   <header class="top">
     <div style="min-width:0"><h1 class="logo">Broeikaseffect <small>broeikasgassen, gevolgen en maatregelen</small></h1><oefenlab-visie></oefenlab-visie></div>
     <span class="score" id="score" aria-live="polite"></span>
+    <div class="nivwrap"><span>niveau</span><div class="seg" id="niv" role="group" aria-label="Niveau"><button type="button" data-n="vmbo" aria-pressed="true">vmbo</button><button type="button" data-n="hv" aria-pressed="false">havo/vwo</button></div></div>
     <nav class="tabs" role="tablist" aria-label="Werkvorm">
       <button type="button" role="tab" data-tab="vrij" aria-selected="true">Vrij proberen</button>
       <button type="button" role="tab" data-tab="uitleg" aria-selected="false">Uitleg</button>
@@ -70,7 +75,7 @@
     <main class="left" id="left"></main>
     <aside class="viewer-card" aria-label="Beeld">
       <div class="vbar">
-        <span class="seg vseg" role="group" aria-label="Beeld"><button type="button" data-m="model" aria-pressed="true">Dampkring</button><button type="button" data-m="mol" aria-pressed="false">Moleculen</button><button type="button" data-m="ijs" aria-pressed="false">Zee-ijs</button><button type="button" data-m="reken" aria-pressed="false">Rekenen</button><button type="button" data-m="deeltjes" aria-pressed="false">Deeltjes</button></span>
+        <span class="seg vseg" role="group" aria-label="Beeld"><button type="button" data-m="model" aria-pressed="true">Dampkring</button><button type="button" data-m="mol" aria-pressed="false">Moleculen</button><button type="button" data-m="ijs" aria-pressed="false">Zee-ijs</button><button type="button" data-m="reken" aria-pressed="false">Rekenen</button><button type="button" data-m="deeltjes" aria-pressed="false">Deeltjes</button><button type="button" data-m="staaf" aria-pressed="false" hidden>Per joule</button><button type="button" data-m="kring" aria-pressed="false" hidden>Kringloop</button></span>
         <span class="grow"></span>
         <button type="button" class="chipbtn" id="pauze" aria-pressed="false">Pauzeren</button>
       </div>
@@ -82,6 +87,7 @@
   <details class="card docent uitklap">
     <summary>Voor de docent: aansluiting, model en bronnen</summary>
     <p><b>Aansluiting.</b> NaSk2 3 vmbo-TL, het versterkte broeikaseffect: drie broeikasgassen, hoe het versterkte broeikaseffect ontstaat, gevolgen en maatregelen, plus het rekenvoorbeeld met benzine. Het onderdeel <i>Moleculen en straling</i> (welke moleculen infrarood opnemen) is verdieping. De 6 leerdoelen staan bij Oefentoetsen (bank <i>Broeikaseffect</i>) en in <i>Zo leer je dit</i>. Zure regen, cfk’s en stikstofverbindingen (4 vmbo-TL) staan bij <a href="../verbranding/">Verbranden en blussen</a>.</p>
+    <p><b>Havo/vwo.</b> Er komen vier uitlegstappen en drie oefeningen bij: de C/H-verhouding en CO₂ per joule, de koolstofkringloop en het vergelijken van brandstoffen (CO₂, NOₓ, SO₂). Dat zijn begrippen uit de syllabus 2027, subsfeer T2 (havo) en T5 (vwo). De verbrandingswarmten komen uit Binas tabel 56, met water als vloeistof. Steenkool is hier zuivere koolstof en benzine is octaan; echte brandstoffen wijken iets af. De kringloop laat alleen de belangrijkste routes zien, zonder hoeveelheden.</p>
     <p><b>Model.</b> Het beeld laat zien of er <i>meer of minder</i> warmte wordt vastgehouden. Het is geen klimaatmodel en geen klimaatvoorspelling. CO₂-gehaltes: ongeveer 0,019 vol.% (ijstijd, 20 000 jaar geleden), 0,028 vol.% (rond 1750, vóór de industriële revolutie) en ruim 0,04 vol.% (nu).</p>
     <p><b>Straling.</b> Korte gele golfjes zijn zonlicht, lange rode golfjes infrarood (warmte). De dampkring is veel dikker getekend dan hij is, en het aantal moleculen is geen verhouding in de lucht: alleen <i>meer</i> CO₂ betekent meer moleculen in beeld. Een broeikasmolecuul neemt een golfje infrarood op, trilt even en zendt dan een nieuw golfje uit in een willekeurige richting; de teller laat zien dat ongeveer de helft terug naar de aarde gaat. In werkelijkheid botst zo’n molecuul in de onderste dampkring meestal eerst met stikstof of zuurstof: de energie wordt warmte van de lucht, en die warme lucht straalt weer infrarood uit, ook in alle richtingen. Het netto-effect is hetzelfde. Het aardoppervlak straalt meer uit naarmate het meer energie heeft; daardoor stelt zich vanzelf een nieuw evenwicht in (energiebalans: erin = eruit). Weerkaatsing van zonlicht door wolken en ijs zit hier niet in; zie het beeld Zee-ijs.</p>
     <p><b>Temperatuur.</b> De °C bij de thermometer is een schatting, geen voorspelling. Het lab gebruikt vier ijkpunten voor de gemiddelde temperatuur aan het aardoppervlak: zonder broeikasgassen −18 °C (KNMI, <i>Hoe warmen broeikasgassen de aarde op?</i>), nu ongeveer 15 °C (KNMI, <i>Broeikaseffect</i>), rond 1750 ongeveer 14 °C (nu is het 1,34 tot 1,41 °C warmer dan 1850–1900; WMO, <i>State of the Global Climate 2024</i>) en in de ijstijd ongeveer 8 °C (IPCC AR6 WG1, hoofdstuk 2: 5 tot 7 °C kouder dan 1850–1900; het lab neemt 6 °C). Tussen twee ijkpunten wordt lineair geïnterpoleerd in de modelwaarde <code>vasthouden()</code> uit <code>kern.js</code>; de uitkomst is afgerond op 0,5 °C. Grenzen: de streepjes staan niet op gelijke afstand per graad; boven ‘nu’ geeft het lab geen getal; de afkoeling in de ijstijd komt niet alleen door minder CO₂ maar ook door ijskappen en andere terugkoppelingen, die het model niet heeft; tussenstanden (bijvoorbeeld zonder methaan) zijn alleen een indicatie.</p>
@@ -95,8 +101,8 @@
 <!-- over-dit-onderdeel: gemaakt door tools/over_onderdeel.py -->
 <details class="over-onderdeel" style="max-width:68ch;margin:32px auto 16px;padding:0 16px;font-size:15px;line-height:1.5;color:#4a5568">
 <summary style="cursor:pointer;padding:12px 0">Over dit onderdeel</summary>
-<p>Zie hoe broeikasgassen warmte vasthouden en wat er gebeurt als er meer CO₂, methaan en lachgas in de lucht komen. Met gevolgen, maatregelen en CO₂-uitstoot berekenen.</p>
-<p>Scheikunde · Reacties · vmbo</p>
+<p>Zie hoe broeikasgassen warmte vasthouden en wat er gebeurt als er meer CO₂, methaan en lachgas in de lucht komen. Met gevolgen, maatregelen en CO₂-uitstoot berekenen. Voor havo en vwo ook CO₂ per joule, de koolstofkringloop en biobrandstof.</p>
+<p>Scheikunde · Reacties · beide</p>
 <p>Wat je hier leert:</p>
 <ul><li>Je kunt drie broeikasgassen noemen en waar ze vandaan komen.</li><li>Je kunt uitleggen hoe het (versterkte) broeikaseffect ontstaat.</li><li>Je kunt een aantal gevolgen van het versterkte broeikaseffect noemen.</li><li>Je kunt maatregelen noemen om het versterkte broeikaseffect te verkleinen.</li><li>Je kunt met een massaverhouding berekenen hoeveel CO₂ er ontstaat bij het verbranden van een brandstof.</li><li>Je kunt uitleggen welke moleculen infrarood opnemen en wat ze daarna met die energie doen.</li></ul>
 <p>Verwante onderdelen:</p>
@@ -107,6 +113,7 @@
 import '../../gedeeld/uitleghulp.js';
 import {HULP} from './uitleghulp.js';
 import * as K from './kern.js';
+import * as HV from './hv.js';
 import {maakScene,tekenScene,speelReactie} from '../../gedeeld/reactie-animatie.js';
 import {maakDampkring,maakMolecuulLab,samenstelling,MOLECULEN,STRALING,MOL_VOLGORDE,reactie,REACTIETEKST} from './straling.js';
 
@@ -118,6 +125,11 @@ const lees=(k,f)=>{try{return JSON.parse(localStorage.getItem(APP+'-'+k)||'null'
 const bewaar=(k,v)=>{try{localStorage.setItem(APP+'-'+k,JSON.stringify(v));}catch(e){}};
 const minder=()=>{try{return matchMedia('(prefers-reduced-motion: reduce)').matches;}catch(e){return false;}};
 const groot=s=>s[0].toUpperCase()+s.slice(1);
+/* Niveau: vmbo of havo/vwo (LABSTIJL.md §4a). De extra stof staat in hv.js. */
+const NIVEAUS=[{id:'vmbo',naam:'vmbo'},{id:'hv',naam:'havo/vwo',ook:['havo','vwo'],extra:'CO₂ per joule, de koolstofkringloop en brandstoffen vergelijken'}];
+let NIV=Niveau.start(NIVEAUS,lees('niveau',null));
+const hv=()=>NIV==='hv',HVLABEL=()=>Niveau.label(NIVEAUS,NIV,id=>id==='hv');
+const LV=()=>hv()?[...K.LEVELS,...HV.LEVELS]:K.LEVELS,vraagVan=(l,v)=>l>7?HV.maakVraag(l,v):K.maakVraag(l,v),sleutelVan=q=>q.level>7?HV.sleutel(q):K.vraagSleutel(q);
 
 /* =====================================================================
    BEELD
@@ -189,11 +201,11 @@ function tekenBeeld(){stopDeeltjes();if(B.modus!=='model'&&DK){DK.stop();DK=null
   if(B.modus==='mol'){tekenMol();document.querySelectorAll('.vseg button').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.m==='mol')));return;}
   if(B.modus==='model'){tekenModel();document.querySelectorAll('.vseg button').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.m==='model')));return;}
   if(B.modus==='deeltjes'){document.querySelectorAll('.vseg button').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.m==='deeltjes')));return tekenDeeltjes();}
-  const f={ijs:tekenIjs,reken:tekenReken}[B.modus];const [svg,aria]=f();$('#beeld').innerHTML=svg;$('#beeld').setAttribute('aria-label',aria);
+  const f={ijs:tekenIjs,reken:tekenReken,staaf:()=>HV.beeld(B),kring:()=>HV.beeld(B)}[B.modus];const [svg,aria]=f();$('#beeld').innerHTML=svg;$('#beeld').setAttribute('aria-label',aria);
   document.querySelectorAll('.vseg button').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.m===B.modus)));}
-function zetBeeld(b={}){Object.assign(B,{straling:'ir',mol:'co2',co2:1,ch4:true,n2o:true,stap:b.modus==='ijs'?0:5,toon:2,t:0},b);tekenBeeld();}
+function zetBeeld(b={}){Object.assign(B,{straling:'ir',mol:'co2',co2:1,ch4:true,n2o:true,stap:b.modus==='ijs'?0:5,toon:2,t:0,merk:[],waarde:true},b);tekenBeeld();}
 function naStap(na){if(!na)return;Object.assign(B,na);tekenBeeld();}
-document.querySelectorAll('.vseg button').forEach(b=>b.onclick=()=>{B.modus=b.dataset.m;B.t=0;if(B.modus==='ijs')B.stap=Math.min(B.stap,3);tekenBeeld();if(TAB==='vrij'){V.onderdeel=B.modus;if(B.modus==='deeltjes')V.reactie=B.reactie;bewaar('vrij',V);startVrij();renderVrij();}});
+document.querySelectorAll('.vseg button').forEach(b=>b.onclick=()=>{B.modus=b.dataset.m;B.t=0;if(B.modus==='ijs')B.stap=Math.min(B.stap,3);if(['staaf','kring'].includes(B.modus))Object.assign(B,B.modus==='staaf'?{merk:[V.hb],waarde:true}:{merk:V.pr});tekenBeeld();if(TAB==='vrij'){V.onderdeel=B.modus;if(B.modus==='deeltjes')V.reactie=B.reactie;bewaar('vrij',V);startVrij();renderVrij();}});
 function toonPauze(){$('#stage').classList.toggle('stil',B.gepauzeerd);$('#pauze').setAttribute('aria-pressed',String(B.gepauzeerd));$('#pauze').textContent=B.gepauzeerd?'Verder':'Pauzeren';}
 $('#pauze').onclick=()=>{B.gepauzeerd=!B.gepauzeerd;window.OefenlabAnimatie?.pause(B.gepauzeerd);toonPauze();DK?.speel(!B.gepauzeerd);if(ML){if(B.gepauzeerd)ML.stil();ML.speel(!B.gepauzeerd);}};
 /* minder beweging: de golfjes staan stil tot je zelf op Verder drukt */
@@ -220,25 +232,25 @@ let PROG=lees('voortgang',{}),R=null,Q=null;
 if(lees('voortgang-versie',1)<2){if(PROG[6]){PROG[7]=PROG[6];delete PROG[6];bewaar('voortgang',PROG);}bewaar('voortgang-versie',2);}
 function renderOefen(){
   if(R&&R.klaar)return renderResultaat();if(Q)return renderVraag();
-  const next=K.LEVELS.find(l=>!PROG[l.id]?.mastered)||K.LEVELS.at(-1);
+  const next=LV().find(l=>!PROG[l.id]?.mastered)||LV().at(-1);
   zetBeeld({modus:'model',co2:1});caption('Broeikaseffect','Kies een onderdeel. In het beeld zie je de aarde en de dampkring.');
   $('#left').innerHTML=`<section class="card"><h2>Leerpad</h2>
     <p class="hand">Werk van boven naar beneden. Je begint met veel hulp. Gaat het goed, dan wordt de hulp minder. Maak je een fout, dan krijg je weer meer hulp.</p>
-    <ol class="path">${K.LEVELS.map(l=>{const p=PROG[l.id]||{};return `<li class="${p.mastered?'mastered':''} ${l===next?'next':''}"><span class="lvnum">${p.mastered?'✓':l.id}</span>
-      <div class="lvtxt"><strong>${esc(l.title)}</strong><span class="small">${esc(l.desc)}</span><span class="ex">${esc(l.ex)}</span></div>
+    <ol class="path">${LV().map(l=>{const p=PROG[l.id]||{};return `<li class="${p.mastered?'mastered':''} ${l===next?'next':''}"><span class="lvnum">${p.mastered?'✓':l.id}</span>
+      <div class="lvtxt"><strong>${esc(l.title)}</strong>${l.id>7?HVLABEL():''}<span class="small">${esc(l.desc)}</span><span class="ex">${esc(l.ex)}</span></div>
       <div class="lvact"><button type="button" class="btn sec" data-start="${l.id}">Start</button><span class="small">${p.mastered?'beheerst':p.best?`beste: ${p.best} van ${ROUND_LEN}`:'nog niet gedaan'}</span></div></li>`;}).join('')}</ol>
     <p class="small">Je voortgang blijft bewaard in deze browser. Klaar? Maak de <a href="../../toetslab/toetslab.html?toets=broeikaseffect">oefentoets Broeikaseffect</a>.</p></section>`;
   $('#left').querySelectorAll('[data-start]').forEach(b=>b.onclick=()=>startRonde(+b.dataset.start));
 }
 function startRonde(id){R={level:id,i:0,goed:0,fout:0,hints:0,support:'full',streak:0,res:[]};nieuweVraag();}
-function nieuweVraag(){Q=K.maakVraag(R.level,R.vorige);R.vorige=K.vraagSleutel(Q);Q.stap=0;Q.fout=false;Q.st=K.stappenBijHulp(Q,R.support);Q.focus=false;zetBeeld(Q.beeld);caption(esc(Q.big),esc(Q.tag));render();}
+function nieuweVraag(){Q=vraagVan(R.level,R.vorige);R.vorige=sleutelVan(Q);Q.stap=0;Q.fout=false;Q.st=K.stappenBijHulp(Q,R.support);Q.focus=false;zetBeeld(Q.beeld);caption(esc(Q.big),esc(Q.tag));render();}
 function supportDots(){const i=SUPPORT.indexOf(R.support);return `<span class="sup" title="Hoeveel hulp je krijgt">${[0,1,2].map(k=>`<i class="${k<=2-i?'on':''}"></i>`).join('')} ${SUP_LABEL[R.support]}</span>`;}
 function hintHTML(t){if(!t||R.support==='none')return '';if(R.support==='medium')return `<div><button class="link hintbtn" type="button" data-hint>Hint</button><p class="hand" hidden>${esc(t)}</p></div>`;return `<p class="hand">${esc(t)}</p>`;}
 function stapHTML(s,k){const klaar=k<Q.stap,actief=k===Q.stap;
   return `<section class="card step ${klaar?'done':''}"><h3><span class="num">${k+1}</span>${esc(s.titel)}</h3>${actief?hintHTML(s.hint):''}
     <div class="choices">${s.opties.map((o,i)=>`<button type="button" class="choice ${klaar&&i===s.goed?'ok':''}" data-k="${k}" data-o="${i}" ${!actief?'disabled':''}>${esc(o)}</button>`).join('')}</div><div class="fb" id="fb${k}" aria-live="polite"></div></section>`;}
 function renderVraag(){
-  const L=K.LEVELS.find(l=>l.id===R.level);
+  const L=LV().find(l=>l.id===R.level);
   $('#left').innerHTML=`<div class="qhead"><span>${L.id}. ${esc(L.title)} · vraag ${R.i+1} van ${ROUND_LEN}</span><span class="tag">${esc(Q.tag)}</span>${supportDots()}<span class="grow"></span><button type="button" class="link" id="stop">Stoppen</button></div>
     <div class="prompt"><div class="ask">${esc(Q.ask)}</div><div class="big" style="font-size:clamp(1.2rem,3.2vw,1.6rem)">${esc(Q.big)}</div></div>
     ${Q.st.slice(0,Q.stap+1).map((s,k)=>stapHTML(s,k)).join('')}<div id="nextwrap"></div>`;
@@ -272,16 +284,19 @@ function renderResultaat(){$('#score').textContent='';
    VRIJ PROBEREN
    ===================================================================== */
 let V=lees('vrij',{onderdeel:'model',co2:1,ch4:true,n2o:true,stap:0,b:'octaan',kg:28});
-if(!['model','mol','ijs','reken','deeltjes'].includes(V.onderdeel))V.onderdeel='model';
+if(!['model','mol','ijs','reken','deeltjes','staaf','kring'].includes(V.onderdeel)||['staaf','kring'].includes(V.onderdeel)&&!hv())V.onderdeel='model';
+if(!HV.brandstof(V.hb))V.hb='methaan';if(!HV.proces(V.pr))V.pr='foto';if(!(V.mj>0))V.mj=100;
 if(!STRALING[V.straling])V.straling='ir';if(!MOLECULEN[V.mol])V.mol='co2';if(!V.tabel)V.tabel={};
 if(!K.reactie(V.reactie))V.reactie='brand-methaan';
-const ONDERDELEN=[['model','Dampkring: meer of minder broeikasgassen'],['mol','Moleculen en straling: wat neemt wat op?'],['ijs','Zee-ijs: een proces dat zichzelf versterkt'],['reken','CO₂-uitstoot berekenen'],['deeltjes','Verbranden met deeltjes']];
+const ONDERDELEN=[['model','Dampkring: meer of minder broeikasgassen'],['mol','Moleculen en straling: wat neemt wat op?'],['ijs','Zee-ijs: een proces dat zichzelf versterkt'],['reken','CO₂-uitstoot berekenen'],['deeltjes','Verbranden met deeltjes'],['staaf','Brandstoffen vergelijken: CO₂ per joule'],['kring','De koolstofkringloop']],ONDERDELEN_NU=()=>ONDERDELEN.filter(o=>hv()||!['staaf','kring'].includes(o[0]));
 function startVrij(){const o=V.onderdeel;
   if(o==='model')zetBeeld({modus:'model',co2:V.co2,ch4:V.ch4,n2o:V.n2o});
   if(o==='ijs')zetBeeld({modus:'ijs',stap:V.stap||0});
   if(o==='reken')zetBeeld({modus:'reken',b:V.b,kg:V.kg,toon:2});
   if(o==='deeltjes')zetBeeld({modus:'deeltjes',reactie:V.reactie});
   if(o==='mol')zetBeeld({modus:'mol',straling:V.straling,mol:V.mol});
+  if(o==='staaf')zetBeeld({modus:'staaf',merk:[V.hb]});
+  if(o==='kring')zetBeeld({modus:'kring',merk:V.pr});
   caption(esc(ONDERDELEN.find(x=>x[0]===o)[1]),'Hier zijn geen opgaven en geen score.');}
 function renderVrij(){
   const o=V.onderdeel;let extra='';
@@ -300,10 +315,13 @@ function renderVrij(){
     <p class="small" id="vliter"></p>`;
   if(o==='deeltjes')extra=`<label class="small" for="vr">Brandstof</label><select id="vr">${K.REACTIES.map(r=>`<option value="${r.id}" ${r.id===V.reactie?'selected':''}>${esc(r.naam)}</option>`).join('')}</select><p class="hand" id="vrvgl"></p>
     <p class="small">Druk op <b>▶ Speel af</b> onder het beeld. Kijk waar de koolstofatomen blijven: elk C-atoom uit de brandstof komt in een CO₂-molecuul terecht.</p>`;
+  if(o==='staaf')extra=`<label class="small" for="hb">Brandstof</label><select id="hb">${HV.BRANDSTOF.map(b=>`<option value="${b.id}" ${b.id===V.hb?'selected':''}>${esc(b.naam)} (${b.f})</option>`).join('')}</select>
+    <label class="small" for="hmj">Hoeveel warmte heb je nodig? (MJ)</label><input id="hmj" type="number" min="1" max="100000" step="1" value="${V.mj}" inputmode="numeric"><p class="small">100 MJ is ongeveer genoeg voor 15 keer douchen.</p>`;
+  if(o==='kring')extra=`<p class="small" id="lpr">Kies een proces. In het beeld zie je de pijl die erbij hoort.</p><div class="chiprij" role="group" aria-labelledby="lpr">${HV.PROCES.map(p=>`<button type="button" class="chipbtn" data-pr="${p.id}" aria-pressed="${p.id===V.pr}">${esc(p.naam)}</button>`).join('')}</div>`;
   $('#left').innerHTML=`<section class="card"><div class="kop"><h2>Vrij proberen</h2>
       <details class="info"><summary aria-label="Wat doe je hier?"><span aria-hidden="true">?</span></summary><div><p>Kies een tijd en zet broeikasgassen aan of uit. Kijk wat er met de warmte (rode golfjes) gebeurt. Een broeikasgas neemt de warmte op en zendt hem in een willekeurige richting weer uit. De thermometer geeft een schatting in °C bij de standen van het lab. Het is geen voorspelling.</p></div></details></div>
-    <p>Hier zijn geen opgaven en geen score. Kies een onderdeel (${ONDERDELEN.length} keuzes).</p>
-    <div class="pick"><label class="small" for="vond">Onderdeel</label><select id="vond">${ONDERDELEN.map(([v,t])=>`<option value="${v}" ${v===o?'selected':''}>${t}</option>`).join('')}</select></div>
+    <p>Hier zijn geen opgaven en geen score. Kies een onderdeel (${ONDERDELEN_NU().length} keuzes).</p>
+    <div class="pick"><label class="small" for="vond">Onderdeel</label><select id="vond">${ONDERDELEN_NU().map(([v,t])=>`<option value="${v}" ${v===o?'selected':''}>${t}</option>`).join('')}</select></div>
     ${extra}<div class="fb" id="vfb" aria-live="polite"></div></section>`;
   $('#vond').onchange=e=>{V.onderdeel=e.target.value;V.stap=0;bewaar('vrij',V);startVrij();renderVrij();};
   if(o==='model'){const zet=()=>{V.co2=+$('#vco2').value;V.ch4=$('#vch4').checked;V.n2o=$('#vn2o').checked;bewaar('vrij',V);startVrij();const v=K.vasthouden(V),tt=K.temperatuurTekst({co2:V.co2,ch4:V.ch4,n2o:V.n2o});$('#voordeel').textContent=`${groot(K.oordeel(v))}. Temperatuur: ${tt}${tt.startsWith('≈')?' (schatting)':''}. Kijk naar de teller: hoeveel warmte stralen de broeikasgassen terug naar de aarde?`;caption(esc(groot(K.oordeel(v))),'Hoe meer broeikasgassen, hoe vaker warmte terug naar de aarde gaat.');};
@@ -320,6 +338,12 @@ function renderVrij(){
       else if(fout.length){fb.className='fb bad';fb.innerHTML=`<b>✗ Niet goed.</b> ${fout.length} ${fout.length===1?'vakje klopt':'vakjes kloppen'} nog niet, bijvoorbeeld ${esc(molNaam(fout[0][0]))} met ${STRALING[fout[0][1]].naam}. Kies dat molecuul en die straling en kijk nog eens.`;}
       else{fb.className='fb info';fb.innerHTML=`<b>! Nog niet klaar.</b> Er ${leeg===1?'is nog 1 vakje':'zijn nog '+leeg+' vakjes'} leeg. Wat je al hebt ingevuld klopt.`;}};
     uitleg();}
+  if(o==='staaf'){const zet=()=>{V.hb=$('#hb').value;const mj=parseFloat($('#hmj').value);if(mj>0)V.mj=mj;bewaar('vrij',V);startVrij();const b=HV.brandstof(V.hb),g=HV.perMJ(b)*V.mj/1000;
+      $('#vfb').className='fb info';$('#vfb').innerHTML=`<b>${esc(groot(HV.kortNaam(b)))}: ${b.c?HV.sig(HV.perMJ(b)):'0'} g CO₂ per MJ.</b><br>Voor ${String(V.mj).replace('.',',')} MJ is dat ${b.c?HV.sig(g):'0'} kg CO₂.${b.bio?' Komt de ethanol van planten? Dan namen die planten de CO₂ eerst op.':''}${b.id==='h2'?' Let op: bij het maken van de waterstof kan wel CO₂ vrijkomen.':''}`;
+      caption(esc(`${HV.kortNaam(b)} · ${b.f}`),b.c&&b.h?`${String(Math.round(b.h/b.c*100)/100).replace('.',',')} H-atomen per C-atoom`:b.c?'geen H-atomen':'geen C-atomen');};
+    $('#hb').onchange=zet;$('#hmj').oninput=zet;zet();}
+  if(o==='kring'){const zet=()=>{startVrij();const p=HV.proces(V.pr);$('#vfb').className='fb info';$('#vfb').innerHTML=`<b>${esc(groot(p.naam))}.</b> ${esc(p.uitleg)}`;caption(esc(groot(p.naam)),p.kort?'duurt uren tot tientallen jaren':'duurt miljoenen jaren');};
+    $('#left').querySelectorAll('[data-pr]').forEach(b=>b.onclick=()=>{V.pr=b.dataset.pr;bewaar('vrij',V);$('#left').querySelectorAll('[data-pr]').forEach(x=>x.setAttribute('aria-pressed',String(x===b)));zet();});zet();}
   if(o==='ijs'){const ga=d=>{V.stap=(V.stap||0)+d;bewaar('vrij',V);startVrij();renderVrij();$(d>0?'#vvol':'#vvor')?.focus();};$('#vvor').onclick=()=>ga(-1);$('#vvol').onclick=()=>ga(1);}
   if(o==='deeltjes'){const tk=()=>{$('#vrvgl').textContent=K.reactie(V.reactie).vgl;};tk();$('#vr').onchange=()=>{V.reactie=$('#vr').value;bewaar('vrij',V);tk();toonDeeltjes(V.reactie,false);};}
   if(o==='reken'){const zet=()=>{V.b=$('#vb').value;const kg=parseFloat(String($('#vkg').value).replace(',','.'));if(Number.isFinite(kg)&&kg>=0)V.kg=kg;bewaar('vrij',V);startVrij();const b=K.BRANDSTOFREKEN.find(x=>x.id===V.b);
@@ -342,16 +366,21 @@ const WALK=[
   {id:'bk-gevolgen',t:'8. Andere gevolgen',p:'De <b>zeespiegel stijgt</b>: warm water zet uit en landijs smelt. In sommige gebieden neemt langdurige <b>droogte</b> toe.',b:{modus:'model',stap:5,co2:2},f:'zeespiegel · droogte'},
   {id:'bk-maatregelen',t:'9. Maatregelen',p:'Minder fossiele brandstoffen verbranden: isoleren, de thermostaat lager, minder elektriciteit, fietsen. Minder <b>rundvlees en kaas</b> geeft minder methaan.',b:{modus:'model',stap:5,co2:1},na:{co2:0},f:'minder uitstoot'},
   {id:'bk-uitstoot',t:'10. Uitstoot berekenen',reactie:'brand-octaan',p:'Met de kloppende vergelijking bepaal je de <b>massaverhouding</b>. 2 C₈H₁₈ : 16 CO₂ = 228 : 704. Dus 28 kg benzine (40 L) geeft 86,5 kg CO₂.',b:{modus:'reken',b:'octaan',kg:28,toon:2},f:'28 kg benzine → 86,5 kg CO₂'},
+  {id:'bk-ch',t:'11. De C/H-verhouding',hv:true,p:'Bij een verbranding wordt elk C-atoom CO₂ en elk H-atoom water. Beide reacties geven warmte. Alleen de C-atomen geven CO₂. Een brandstof met veel <b>H-atomen per C-atoom</b> geeft dus minder CO₂ voor dezelfde warmte. Methaan (CH₄) heeft er 4 per C-atoom. Steenkool bestaat vooral uit C.',b:{modus:'staaf',merk:['methaan','kool']},f:'CH₄ · veel H · minder CO₂ per joule'},
+  {id:'bk-joule',t:'12. CO₂ per joule berekenen',hv:true,p:'Deel de massa CO₂ door de warmte. Bij 1 mol methaan ontstaat 1 mol CO₂: <b>44,01 g</b>. Er komt <b>0,890 MJ</b> warmte vrij (Binas tabel 56). Dat is 44,01 : 0,890 = <b>49,4 g CO₂ per MJ</b>. Doe hetzelfde bij octaan: 8 × 44,01 : 5,47 = 64,4 g per MJ.',b:{modus:'staaf',merk:['methaan','octaan']},f:'44,01 g : 0,890 MJ = 49,4 g/MJ'},
+  {id:'bk-kringloop',t:'13. De koolstofkringloop',hv:true,p:'Koolstof gaat steeds rond. Planten halen CO₂ uit de lucht: <b>fotosynthese</b>. Bij ademhaling, rotting en verbranding komt de CO₂ weer vrij. Dat duurt dagen tot tientallen jaren: de <b>korte kringloop</b>. Fossiele brandstoffen ontstonden in <b>miljoenen jaren</b>. Wij brengen die koolstof in korte tijd terug in de lucht.',b:{modus:'kring',merk:'stook'},f:'bodem → lucht: extra CO₂'},
+  {id:'bk-bio',t:'14. Biobrandstof',hv:true,p:'Ook bij het verbranden van <b>biobrandstof</b> ontstaat CO₂. Maar de plant nam die CO₂ kort geleden op. Er komt dus bijna geen extra CO₂ in de lucht. Helemaal <b>CO₂-neutraal</b> is het meestal niet: kunstmest, transport en de fabriek gebruiken vaak fossiele energie. Ook is er landbouwgrond nodig.',b:{modus:'kring',merk:'bio'},f:'plant → lucht → plant'},
 ];
+const ST=()=>WALK.filter(s=>hv()||!s.hv);
 let W=0,speel=null,speelt=false;
-function gaWalk(i,stil){clearTimeout(speel);speelt=false;W=i;const w=WALK[W];zetBeeld(w.b);caption(esc(w.f),esc(w.t));
+function gaWalk(i,stil){i=Math.min(i,ST().length-1);clearTimeout(speel);speelt=false;W=i;const w=ST()[W];zetBeeld(w.b);caption(esc(w.f),esc(w.t));
   if(w.na)speel=setTimeout(()=>naStap(w.na),minder()?0:900);if(!stil)renderUitleg();}
-function renderUitleg(){const w=WALK[W];
+function renderUitleg(){const w=ST()[W];
   $('#left').innerHTML=`<section class="card walk"><h2>Stap voor stap</h2>
-    <div class="wprog">Stap ${W+1} van ${WALK.length}<span class="wdots">${WALK.map((_,i)=>`<button type="button" aria-label="Stap ${i+1}" class="${i<W?'done':''} ${i===W?'on':''}" data-w="${i}"></button>`).join('')}</span></div>
-    <div class="wstep"><h3>${esc(w.t)}</h3><p>${w.p}</p>${deeltjesKnop(w.reactie)}</div>
-    ${UitlegHulp.html(w.id,HULP,{titel:w.t,laatste:W===WALK.length-1})}
-    <div class="actions"><button type="button" class="btn sec" id="wvor" ${W===0?'disabled':''}>← Vorige</button><button type="button" class="btn" id="wvol" ${W===WALK.length-1?'disabled':''}>Volgende →</button><button type="button" class="btn sec" id="wspeel">▶ Speel alles af</button></div></section>
+    <div class="wprog">Stap ${W+1} van ${ST().length}<span class="wdots">${ST().map((_,i)=>`<button type="button" aria-label="Stap ${i+1}" class="${i<W?'done':''} ${i===W?'on':''}" data-w="${i}"></button>`).join('')}</span></div>
+    <div class="wstep"><h3>${esc(w.t)}</h3>${w.hv?HVLABEL():''}<p>${w.p}</p>${deeltjesKnop(w.reactie)}</div>
+    ${UitlegHulp.html(w.id,HULP,{titel:w.t,laatste:W===ST().length-1})}
+    <div class="actions"><button type="button" class="btn sec" id="wvor" ${W===0?'disabled':''}>← Vorige</button><button type="button" class="btn" id="wvol" ${W===ST().length-1?'disabled':''}>Volgende →</button><button type="button" class="btn sec" id="wspeel">▶ Speel alles af</button></div></section>
   <section class="card uitleg"><h2>Broeikasgassen</h2><table><thead><tr><th>gas</th><th>formule</th><th>belangrijkste bron</th></tr></thead><tbody>${[...K.BROEIKASGASSEN,K.WATERDAMP].map(g=>`<tr><td>${esc(g.naam)}</td><td>${esc(g.f)}</td><td>${esc(g.bron)}</td></tr>`).join('')}</tbody></table><p class="small">Waterdamp is een natuurlijk broeikasgas. De mens stoot vooral koolstofdioxide, methaan en lachgas uit. Stikstof en zuurstof zijn geen broeikasgassen.</p></section>
   <section class="card uitleg"><h2>Temperatuur op de thermometer</h2><p>Bij de thermometer staat een schatting van de gemiddelde temperatuur op aarde. Het is geen voorspelling.</p><table><thead><tr><th>stand</th><th>temperatuur</th></tr></thead><tbody>${K.IJKPUNTEN.map(p=>`<tr><td>${esc(p.naam)}</td><td>≈ ${K.graden(p.c)}</td></tr>`).join('')}<tr><td>meer uitstoot dan nu</td><td>warmer dan nu; het lab geeft geen getal</td></tr></tbody></table><p class="small">Bronnen: KNMI (−18 °C zonder broeikasgassen, nu ongeveer 15 °C), WMO (nu 1,3 à 1,4 °C warmer dan vóór de industrie) en IPCC (ijstijd 5 à 7 °C kouder). Het model is eenvoudig: de getallen tussen deze standen zijn een schatting.</p></section>
   <section class="card uitleg"><h2>Gevolgen</h2><ul>${K.GEVOLGEN.map(g=>`<li><b>${esc(g.t)}</b> ${esc(g.uitleg)}</li>`).join('')}</ul></section>
@@ -359,14 +388,20 @@ function renderUitleg(){const w=WALK[W];
   <section class="card uitleg"><h2>Stappenplan: CO₂-uitstoot berekenen</h2><ol><li>Schrijf de kloppende reactievergelijking op.</li><li>Bereken de massaverhouding: coëfficiënt × molecuulmassa (Binas).</li><li>Zet de verhouding in een verhoudingstabel.</li><li>Reken via 1 uit hoeveel kg CO₂ er ontstaat.</li></ol><p class="small">Meer oefenen: <a href="../chemisch-rekenlab/">Chemisch rekenen</a>.</p></section>`;
   const ga=i=>gaWalk(i);$('#wvor').onclick=()=>ga(W-1);$('#wvol').onclick=()=>ga(W+1);
   $('#left').querySelectorAll('[data-w]').forEach(b=>b.onclick=()=>ga(+b.dataset.w));
-  $('#wspeel').onclick=()=>{ga(0);const door=()=>{if(W<WALK.length-1)speelt=true,speel=setTimeout(()=>{ga(W+1);door();},minder()?2500:5500);};door();};
-  UitlegHulp.koppel({gaNaar:id=>{const i=WALK.findIndex(s=>s.id===id);if(i>=0)gaWalk(i);}});}
+  $('#wspeel').onclick=()=>{ga(0);const door=()=>{if(W<ST().length-1)speelt=true,speel=setTimeout(()=>{ga(W+1);door();},minder()?2500:5500);};door();};
+  UitlegHulp.koppel({gaNaar:id=>{const i=ST().findIndex(s=>s.id===id);if(i>=0)gaWalk(i);}});}
 document.addEventListener('click',e=>{if(speelt&&e.target.closest('.uh-knop')){clearTimeout(speel);speelt=false;}});   // wie hulp opent, krijgt niet vanzelf de volgende stap
 document.addEventListener('keydown',e=>{if(TAB!=='uitleg'||e.target.closest('input,select,textarea'))return;
-  if(e.key==='ArrowRight'&&W<WALK.length-1)$('#wvol')?.click();if(e.key==='ArrowLeft'&&W>0)$('#wvor')?.click();});
+  if(e.key==='ArrowRight'&&W<ST().length-1)$('#wvol')?.click();if(e.key==='ArrowLeft'&&W>0)$('#wvor')?.click();});
 
 /* ---------- start ---------- */
-{const id=UitlegHulp.hervat(),i=WALK.findIndex(s=>s.id===id);if(i>=0){W=i;TAB='uitleg';}}   // terug van een ander lab: verder bij dezelfde stap
+const NIVKNOPPEN=document.querySelectorAll('#niv button');
+function toonNiveau(){NIVKNOPPEN.forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.n===NIV)));document.querySelectorAll('.vseg [data-m=staaf],.vseg [data-m=kring]').forEach(b=>b.hidden=!hv());Niveau.regel(NIVEAUS,NIV);}
+NIVKNOPPEN.forEach(b=>b.onclick=()=>{if(b.dataset.n===NIV)return;NIV=b.dataset.n;Niveau.bewaar(NIVEAUS,NIV);bewaar('niveau',NIV);
+  if(!hv()&&['staaf','kring'].includes(V.onderdeel))V.onderdeel='model';if(!hv()&&R&&R.level>7){R=null;Q=null;}W=Math.min(W,ST().length-1);toonNiveau();kiesTab(TAB);});
+toonNiveau();
+
+{const id=UitlegHulp.hervat(),i=ST().findIndex(s=>s.id===id);if(i>=0){W=i;TAB='uitleg';}}   // terug van een ander lab: verder bij dezelfde stap
 document.querySelectorAll('nav.tabs button').forEach(x=>x.setAttribute('aria-selected',String(x.dataset.tab===TAB)));
 if(TAB==='vrij')startVrij();if(TAB==='uitleg')gaWalk(W,true);
 render();

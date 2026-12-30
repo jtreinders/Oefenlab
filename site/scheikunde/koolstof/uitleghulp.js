@@ -56,6 +56,16 @@ export const PLASTIC = zet('ks-plastic', maak({ naam: 'Een stuk plastic breekt i
 klapAnimatie('ks-openklappen', { naam: 'propeen', groep: 'CH₃', koolstof: 3 });
 spaghettiAnimatie('ks-spaghetti');
 
+/* Twee rechte ketens en twee bijna ronde moleculen: hoeveel plekken raken elkaar? */
+const recht = () => `<path d="M-100 0H100" stroke="${INKT}" stroke-width="4"/>${[-100, -50, 0, 50, 100].map(x => `<circle cx="${x}" r="20" fill="#4a4a4a" stroke="${INKT}" stroke-width="1.5"/>`).join('')}`, rond = () => `${[[-26, 0], [26, 0], [0, -26], [0, 26], [0, 0]].map(([x, y]) => `<circle cx="${x}" cy="${y}" r="20" fill="#4a4a4a" stroke="${INKT}" stroke-width="1.5"/>`).join('')}`;
+const tik = (x, y) => ['bol', x, y, { r: 7, k: '#f0a27c' }];
+export const RAAK = zet('ks-raak', maak({ naam: 'Twee rechte ketens liggen over vijf plekken tegen elkaar. Twee ronde moleculen raken elkaar op één plek.', hoog: 210, soorten: { recht, rond }, scenes: [
+  { tekst: 'Twee rechte moleculen pentaan. Elk bolletje is een C-atoom. De H-atomen zijn weggelaten.', items: { a: ['recht', 180, 40, {}], b: ['recht', 180, 136, {}], t: T(180, 200, 'pentaan') } },
+  { tekst: 'Ze passen goed tegen elkaar. Ze raken elkaar op vijf plekken. De vanderwaalsbinding is sterk.', items: { a: ['recht', 180, 62, {}], b: ['recht', 180, 114, {}], ...rij(5, i => ['r' + i, tik(80 + 50 * i, 88)]), t: T(180, 200, '5 plekken: 309 K') } },
+  { tekst: 'Nu dezelfde vijf C-atomen, maar vertakt. De moleculen zijn bijna rond.', items: { c: ['rond', 90, 88, {}], d: ['rond', 270, 88, {}], t: T(180, 200, '2,2-dimethylpropaan', 16) } },
+  { tekst: 'Ze raken elkaar maar op één plek. De vanderwaalsbinding is zwakker. Het kookpunt is lager.', items: { c: ['rond', 132, 88, {}], d: ['rond', 228, 88, {}], z: tik(180, 88), t: T(180, 200, '1 plek: 283 K') } }
+] }));
+
 export const HULP = {
   'ks-fossiel': { geen: 'noemt de drie brandstoffen en hoe ze ontstaan' },
   'ks-mengsel': { geen: 'hoe het scheiden werkt, staat bij de volgende stap' },
@@ -81,6 +91,19 @@ export const HULP = {
   },
   'ks-milieu': {
     snap: `<p>Plastic breekt in zee wel in stukjes. Waarom zeg je dan dat het niet wordt <b>afgebroken</b>? Een klein stukje plastic is nog steeds plastic. Afbreken betekent dat er andere stoffen ontstaan, zoals water en CO₂.</p><div data-uh-anim="ks-plastic"></div>`
+  },
+  'ks-kookpunt': { voorkennis: [{ naar: '../bindingen/index.html', tekst: 'Bindingen en roosters', waarom: 'Daar leer je de verschillende bindingen tussen deeltjes kennen.' }],
+    snap: `<p>Denk aan een zak vol losse kralenkettingen. Korte kettingen haal je zo uit elkaar. Lange kettingen raken elkaar op veel meer plekken en blijven hangen. De <b>ketting zelf</b> gaat daarbij niet kapot. Zo is het ook bij koken: de moleculen laten elkaar los, maar blijven zelf heel.</p>`
+  },
+  'ks-vertakt': {
+    snap: `<p>De twee stoffen hebben evenveel atomen en dezelfde massa. Toch is het kookpunt anders. Kijk op hoeveel <b>plekken</b> twee moleculen elkaar raken.</p><div data-uh-anim="ks-raak"></div>`
+  },
+  'ks-kraken-hv': {
+    snap: `<p>Maak een lijstje met twee kolommen: C en H. Zet links van de pijl alles bij elkaar. Trek daar elk molecuul van af dat je rechts al kent. Wat overblijft, is de <b>ontbrekende formule</b>. Bij C₁₀H₂₂ min C₅H₁₂ blijft C₅H₁₀ over. Haal je daar C₂H₄ af, dan houd je C₃H₆ over.</p>`,
+    meer: `<p>In Nederland en België staan grote <b>stoomkrakers</b>. Daarin gaat nafta met stoom door buizen van ongeveer 850 °C. Dat duurt minder dan een seconde. Daarna moet het gas heel snel afkoelen. Anders breken de alkenen verder af en ontstaat er roet.</p>`
+  },
+  'ks-terug': {
+    snap: `<p>Vergelijk plastic met een trui. Je kunt een oude trui <b>vermaken</b> tot een poetsdoek: snel, maar minder waard. Dat lijkt op mechanische recycling. Je kunt hem ook helemaal <b>uithalen</b> tot losse draad en een nieuwe trui breien. Dat kost meer werk, maar je krijgt weer goede kwaliteit. Dat lijkt op chemische recycling.</p>`
   },
   vervolg: [
     { naar: '../broeikaseffect/index.html', tekst: 'Broeikaseffect', waarom: 'Daar zie je wat het verbranden van aardolie met het klimaat doet.' },
