@@ -1,0 +1,129 @@
+<!DOCTYPE html>
+<html lang="nl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Interbellum en nazi-Duitsland – van crisis naar dictatuur | Oefenlab</title>
+<link rel="canonical" href="https://jtreinders.nl/geschiedenis/interbellum/index.html">
+<meta name="description" content="Hoe werd Duitsland een dictatuur? Van Versailles en de crisis van 1929 naar Hitler. Met Stalin, de NSB en de crisis in Nederland.">
+<link rel="stylesheet" href="../../gedeeld/oefenlab.css">
+<link rel="stylesheet" href="../../gedeeld/lab.css">
+<link rel="stylesheet" href="../../gedeeld/stappenlab.css">
+<link rel="icon" href="data:,">
+<script src="../../gedeeld/vraag-in-beeld.js"></script>
+<script src="../../gedeeld/onderwijsvisie.js" defer></script>
+</head>
+<body data-vak="geschiedenis">
+<div class="wrap">
+  <header class="top">
+    <div style="min-width:0"><h1 class="logo">Interbellum en nazi-Duitsland <small>1918–1939</small></h1><oefenlab-visie></oefenlab-visie></div>
+    <span class="score" id="score" aria-live="polite"></span>
+    <div class="nivwrap"><span>niveau</span><div class="seg" id="niv" role="group" aria-label="Niveau"></div></div>
+    <nav class="tabs" role="tablist" aria-label="Werkvorm">
+      <button type="button" role="tab" data-tab="vrij" aria-selected="true">Vrij proberen</button>
+      <button type="button" role="tab" data-tab="uitleg" aria-selected="false">Uitleg</button>
+      <button type="button" role="tab" data-tab="oefen" aria-selected="false">Oefenen</button>
+    </nav>
+  </header>
+
+  <div class="layout">
+    <main class="left" id="left"></main>
+    <aside class="viewer-card" aria-label="Beeld">
+      <div class="stage" id="stage"><svg id="beeld" viewBox="0 0 480 330" role="img" aria-label="Kaart van Europa in 1923"></svg></div>
+      <div class="vbar"><button type="button" class="chipbtn" id="pauze" aria-pressed="false">Pauzeren</button></div>
+      <div class="legend plegend" id="legenda"></div>
+      <div class="caption" id="caption" aria-live="polite"></div>
+    </aside>
+  </div>
+
+  <details class="card docent uitklap">
+    <summary>Voor de docent: niveaus, cijfers en bronnen</summary>
+    <p><b>Niveaus.</b> De indeling volgt de syllabus vmbo 2027 voor basis, kader en gl/tl. De Sovjet-Unie, Italië en de buitenlandse politiek van Hitler staan alleen bij gl/tl. De Holocaust en de oorlog zelf horen bij het onderwerp Tweede Wereldoorlog.</p>
+    <p><b>Beeld van de nazi’s.</b> Foto’s uit die tijd zijn vaak zelf propaganda. Ze staan er daarom met uitleg bij. De foto van kamp Oranienburg is door de nazi’s gemaakt om te laten zien dat tegenstanders waren opgepakt.</p>
+    <p><b>Kaarten.</b> De grenzen van 1914 en 1923 zijn vereenvoudigd. Het Rijnland en het Sudetenland zijn schetsen. Danzig, Memel en het Saargebied krijgen geen eigen naam. Ondergrond: <a href="https://www.naturalearthdata.com/">Natural Earth</a> (publiek domein).</p>
+    <p><b>Cijfers.</b> Verkiezingen: hele procenten, vanaf 1928. Bij de verkiezingen van maart 1933 waren er al geweld en verboden. Werklozen: gemiddelde per jaar (<a href="https://www.dhm.de/lemo/bestand/objekt/arbeitslose-in-deutschland-1921-1932">Deutsches Historisches Museum</a>). Broodprijzen: <a href="https://www.bundestag.de/">Duitse Bondsdag</a>. NSB: <a href="https://dnpp.nl/">Documentatiecentrum Nederlandse Politieke Partijen</a>. Werkloosheid in Nederland in 1935: 19,4% (<a href="https://www.cbs.nl/">CBS</a>).</p>
+    <p><b>Dure gulden.</b> De prijs van de kaas is een voorbeeld. Het lab rekent met ongeveer 12 gulden per pond in 1930, 8 in 1933 en 9 in 1937.</p>
+    <p><b>Pijlers.</b> Het gebouw is een beeld. In het echt vielen de stappen deels samen. Ook deelstaten, vakbonden en rechters verloren hun macht.</p>
+  </details>
+  <details class="card docent uitklap">
+    <summary>Bronnen van de foto’s</summary>
+    <!-- fotobronnen --><ul>
+      <li>Een grote menigte staat op straat voor de beurs in New York, oktober 1929. Onbekend (overheid Verenigde Staten), publiek domein (<a href="https://commons.wikimedia.org/wiki/File:Crowd_outside_nyse.jpg">bron</a>).</li>
+      <li>Een man plakt bankbiljetten als behang op de muur, 1923. Georg Pahl (Bundesarchiv, Bild 102-00104), <a href="https://creativecommons.org/licenses/by-sa/3.0/de/">CC BY-SA 3.0 de</a> (<a href="https://commons.wikimedia.org/wiki/File:Bundesarchiv_Bild_102-00104,_Inflation,_Tapezieren_mit_Geldscheinen.jpg">bron</a>).</li>
+      <li>Een jonge man in een net pak draagt een groot vel papier voor zijn borst. Daarop staat in het Duits: vlijtige jongeman zoekt werk. Onbekend (Bundesarchiv, Bild 183-R79053), <a href="https://creativecommons.org/licenses/by-sa/3.0/de/">CC BY-SA 3.0 de</a> (<a href="https://commons.wikimedia.org/wiki/File:Bundesarchiv_Bild_183-R79053,_Arbeitsloser_auf_Arbeitssuche.jpg">bron</a>).</li>
+      <li>Het gebouw van de Rijksdag in Berlijn staat in brand. Uit de ramen komt fel licht en er hangt rook boven het dak. Onbekend, publiek domein (<a href="https://commons.wikimedia.org/wiki/File:Reichstagsbrand.jpg">bron</a>).</li>
+      <li>Een nazi plakt een affiche op de ruit van een winkel met Joodse eigenaren. Georg Pahl (Bundesarchiv, Bild 102-14468), <a href="https://creativecommons.org/licenses/by-sa/3.0/de/">CC BY-SA 3.0 de</a> (<a href="https://commons.wikimedia.org/wiki/File:Bundesarchiv_Bild_102-14468,_Berlin,_NS-Boykott_gegen_j%C3%BCdische_Gesch%C3%A4fte.jpg">bron</a>).</li>
+      <li>Voorbijgangers langs een winkel met kapotgeslagen ruiten. Onbekend (Bundesarchiv, Bild 146-1970-083-42), <a href="https://creativecommons.org/licenses/by-sa/3.0/de/">CC BY-SA 3.0 de</a> (<a href="https://commons.wikimedia.org/wiki/File:Bundesarchiv_Bild_146-1970-083-42,_Magdeburg,_zerst%C3%B6rtes_j%C3%BCdisches_Gesch%C3%A4ft.jpg">bron</a>).</li>
+      <li>Een menigte bij een groot vuur waarin boeken verbranden. Georg Pahl (Bundesarchiv, Bild 102-14597), <a href="https://creativecommons.org/licenses/by-sa/3.0/de/">CC BY-SA 3.0 de</a> (<a href="https://commons.wikimedia.org/wiki/File:Bundesarchiv_Bild_102-14597,_Berlin,_Opernplatz,_B%C3%BCcherverbrennung.jpg">bron</a>).</li>
+      <li>Zes gevangenen in gewone kleren staan in een rij in kamp Oranienburg. Een bewaker in uniform kijkt toe. Onbekend (Bundesarchiv, Bild 183-R96360), <a href="https://creativecommons.org/licenses/by-sa/3.0/de/">CC BY-SA 3.0 de</a> (<a href="https://commons.wikimedia.org/wiki/File:Bundesarchiv_Bild_183-R96360,_KZ_Oranienburg,_H%C3%A4ftlinge.jpg">bron</a>).</li>
+      <li>Een bord op een winkeldeur. In het Duits staat er dat de verkoop een uur stopt, omdat iedereen samen naar de toespraak van Hitler luistert. Carl Weinrother (Bundesarchiv, B 145 Bild-P046302), <a href="https://creativecommons.org/licenses/by-sa/3.0/de/">CC BY-SA 3.0 de</a> (<a href="https://commons.wikimedia.org/wiki/File:Bundesarchiv_B_145_Bild-P046302,_Gemeinschaftsempfang_einer_Hitler-Rede.jpg">bron</a>).</li>
+      <li>Sovjet-affiche met de som 2 + 2 + het enthousiasme van de arbeiders = 5. Yakov Guminer, publiek domein (<a href="https://commons.wikimedia.org/wiki/File:Yakov_Guminer_-_Arithmetic_of_a_counter-plan_poster_(1931).jpg">bron</a>).</li>
+      <li>Gevangenen trekken een kar met stenen over planken. Onbekend, publiek domein (<a href="https://commons.wikimedia.org/wiki/File:Canal_Mer_Blanche.jpg">bron</a>).</li>
+      <li>Een zaal vol mannen die in de rij staan om te stempelen. Onbekend (Nationaal Archief, Spaarnestad), geen bekende beperkingen (<a href="https://commons.wikimedia.org/wiki/File:Stempellokaal_Amsterdam_1933.jpg">bron</a>).</li>
+      <li>Portret van Hendrik Colijn. Bain News Service (Library of Congress), publiek domein (<a href="https://commons.wikimedia.org/wiki/File:Hendrik_Colijn_(1925).jpg">bron</a>).</li>
+      <li>Werklozen graven bij Maastricht grond af. De grond gaat in wagons over een spoor. Onbekend (Nationaal Archief, Heidemaatschappij), CC0 (<a href="https://commons.wikimedia.org/wiki/File:Zandvervoer_voor_ophoging_bouwterrein,_Bestanddeelnr_193-1121.jpg">bron</a>).</li>
+      <li>Een kantoor van de bank vol stapels bankbiljetten, Berlijn 1923. Onbekend (Bundesarchiv, Bild 183-R1215-506), <a href="https://creativecommons.org/licenses/by-sa/3.0/de/">CC BY-SA 3.0 de</a> (<a href="https://commons.wikimedia.org/wiki/File:Bundesarchiv_Bild_183-R1215-506,_Berlin,_Reichsbank,_Geldauflieferungsstelle.jpg">bron</a>).</li>
+    </ul><!-- /fotobronnen -->
+  </details>
+</div>
+
+
+<!-- over-dit-onderdeel: gemaakt door tools/over_onderdeel.py -->
+<details class="over-onderdeel" style="max-width:68ch;margin:32px auto 16px;padding:0 16px;font-size:15px;line-height:1.5;color:#4a5568">
+<summary style="cursor:pointer;padding:12px 0">Over dit onderdeel</summary>
+<p>1918-1939: Verdrag van Versailles, herstelbetalingen, Volkenbond, Republiek van Weimar, inflatie, beurskrach 1929, crisis, Hitler, NSDAP, dictatuur, propaganda, censuur, antisemitisme, rassenwetten, Kristallnacht, Mussolini en fascisme, Lenin, Stalin en de Sovjet-Unie, Colijn, stempelen, werkverschaffing, Mussert en de NSB.</p>
+<p>Geschiedenis · Tijd, samenleving en handel · vmbo</p>
+<p>Wat je ziet:</p>
+<ul><li>Een gebouw op vijf pijlers van de democratie. Tussen januari 1933 en augustus 1934 vallen ze één voor één om.</li><li>Kaarten van Europa in 1914 en 1923, met de nieuwe staten.</li><li>Twee staafdiagrammen onder elkaar: het aantal werklozen en de stemmen op de NSDAP, van 1928 tot 1933.</li><li>Foto's en affiches met uitleg, zoals de beurs in New York in 1929, een stempellokaal in Amsterdam en een affiche over het vijfjarenplan.</li></ul>
+<p>Verwante onderdelen:</p>
+<ul><li><a href="../../geschiedenis/tijdreislab/index.html">Grenzen door de tijd</a></li><li><a href="../../geschiedenis/industriele-revolutie/index.html">Industriële revolutie</a></li><li><a href="../../geschiedenis/handelslab/index.html">Handelsroutes</a></li><li><a href="../../geschiedenis/stemrecht-en-grondwet/index.html">Stemrecht en grondwet</a></li><li><a href="../../geschiedenis/eerste-wereldoorlog/index.html">Eerste Wereldoorlog</a></li></ul>
+</details>
+<!-- /over-dit-onderdeel -->
+<script type="module">
+import * as K from './kern.js';
+import {startLab} from '../../gedeeld/stappenlab.js';
+import {teken} from './beeld.js';
+import {WALK, DEEL} from './uitleg.js';
+import {HULP} from './uitleghulp.js';
+const {STATEN, BROOD, STEMMEN, WERKLOOS, STAP33, PIJLERS, UITBREIDING, VERGELIJK, GULDEN, pondPrijs} = K;
+const kom = x => String(x).replace('.', ','), schuif = (k, label, L) => ({soort: 'schuif', k, label, min: 0, max: L.length - 1, step: 1, toon: x => L[x].d || L[x][0]});
+startLab({
+  app: 'geschiedenis-interbellum', kern: K, walk: WALK, delen: DEEL, hulp: HULP, teken,
+  vrij: {
+    woord: ['onderdeel', 'onderdelen'],
+    begin: {scene: 'pijlers', p: 0, jaar: 1914, land: 'dr', brood: 0, st: 0, uit: 0, k: 0, g: 1930},
+    scenes: [
+      {id: 'pijlers', n: 'Van democratie naar dictatuur', t: 'Schuif door 1933 en 1934. Welke pijler valt wanneer om?'},
+      {id: 'kaart', n: 'Europa voor en na de oorlog', t: 'Wissel tussen 1914 en 1923. Klik een land aan en lees wat er veranderde.'},
+      {id: 'stemmen', n: 'Werkloosheid en verkiezingen', t: 'Schuif van verkiezing naar verkiezing. Wat stijgt er samen?'},
+      {id: 'brood', n: 'Wat kost een brood?', t: 'Schuif door 1923 en kijk wat er met de prijs gebeurt.', min: 'kader'},
+      {id: 'gulden', n: 'De dure gulden', t: 'Een Britse winkel koopt Nederlandse kaas. Kijk wat die kost.', min: 'kader'},
+      {id: 'expansie', n: 'Duitsland wordt groter', t: 'Volg stap voor stap wat Hitler tussen 1935 en 1939 deed.', min: 'gt'},
+      {id: 'vergelijk', n: 'Hitler en Stalin vergelijken', t: 'Kies een kenmerk. Is het hetzelfde of verschillend?', min: 'gt'}
+    ],
+    bediening: (V, nv, s) => ({
+      pijlers: [schuif('p', 'Datum', STAP33)],
+      kaart: [{soort: 'knoppen', k: 'jaar', label: 'Jaar', opties: [[1914, '1914'], [1923, '1923']]}, {soort: 'lijst', k: 'land', label: 'Land', opties: Object.entries(STATEN).map(([c, l]) => [c, l.naam])}],
+      stemmen: [schuif('st', 'Verkiezing', STEMMEN)],
+      brood: [schuif('brood', 'Maand', BROOD)],
+      gulden: [{soort: 'knoppen', k: 'g', label: 'Jaar', opties: Object.keys(GULDEN).map(j => [+j, j])}],
+      expansie: [schuif('uit', 'Datum', UITBREIDING)],
+      vergelijk: [{soort: 'lijst', k: 'k', label: 'Kenmerk', opties: VERGELIJK.map((r, i) => [i, r[0]])}]
+    })[s.id],
+    klik: (naam, V) => { if (V.scene === 'kaart') V.land = naam === 'su' ? 'ru' : naam; },
+    toestand: (V, nv, s) => {
+      if (s.id === 'kaart') { const l = STATEN[V.land] || STATEN.dr; return {beeld: {scene: 'kaart', jaar: V.jaar, kies: V.land, klik: true}, rijen: [['gekozen', l.naam]], titel: `${l.naam} in ${V.jaar}`, tekst: V.jaar === 1914 ? l.n14 : l.n23, uit: V.jaar === 1914 ? 'Drie grote rijken verdelen het midden en oosten van Europa.' : 'De rijken zijn weg of kleiner. Ertussen liggen nieuwe staten.'}; }
+      if (s.id === 'stemmen') { const r = STEMMEN[V.st], w = WERKLOOS[Math.floor(r[1] + .6)]; return {beeld: {scene: 'stemmen', n: V.st}, rijen: [['werklozen dat jaar', `${kom(w)} miljoen`], ['NSDAP', `${r[2]}%`], ['KPD (communisten)', `${r[3]}%`]], titel: `Verkiezingen van ${r[0]}`, tekst: ['Het gaat vrij goed. De NSDAP is heel klein.', 'De crisis is begonnen. De NSDAP wordt opeens de tweede partij.', 'De NSDAP is nu de grootste partij, maar heeft geen meerderheid.', 'De NSDAP verliest stemmen. Toch wordt Hitler twee maanden later benoemd.', 'Hitler heeft de macht al. Er is geweld en tegenstanders zitten vast. Ook nu haalt hij geen 50%.'][V.st], uit: 'Als twee dingen samen stijgen, is het ene niet altijd de enige oorzaak van het andere. Ook Versailles, propaganda en ruzie tussen partijen speelden mee.'}; }
+      if (s.id === 'brood') { const r = BROOD[V.brood]; return {beeld: {scene: 'brood', n: V.brood}, rijen: [['een brood in Berlijn', r[2]]], titel: r[2], tekst: V.brood ? 'De regering drukt steeds meer geld. Alles wordt duurder.' : 'Voor de Eerste Wereldoorlog was het nog goedkoper.', uit: 'Op 15 november 1923 kwam er nieuw geld, de Rentenmark. Daarna bleven de prijzen gelijk. Maar spaargeld was weg.'}; }
+      if (s.id === 'gulden') { const g = GULDEN[V.g]; return {beeld: {scene: 'gulden', jaar: V.g}, rijen: [['1 pond is ongeveer', `${g.pond} gulden`], ['een kaas van 12 gulden', `${kom((+pondPrijs(V.g)).toFixed(1)).replace(',0', '')} pond`]], titel: `Export in ${V.g}`, tekst: g.t, uit: 'Reken het na: 12 gulden gedeeld door het aantal gulden per pond. De prijs in Nederland blijft gelijk, maar voor de Brit verandert hij.'}; }
+      if (s.id === 'expansie') { const u = UITBREIDING[V.uit]; return {beeld: {scene: 'expansie', n: V.uit}, rijen: [], titel: u.d, tekst: u.t, uit: 'Elke keer kwamen de andere landen niet of te laat in actie. Op 1 september 1939 viel Duitsland Polen aan. Toen begon de Tweede Wereldoorlog.'}; }
+      if (s.id === 'vergelijk') { const r = VERGELIJK[V.k]; return {beeld: {scene: 'vergelijk', k: V.k}, rijen: [['kenmerk', r[0]], ['oordeel', r[3] ? 'bijna hetzelfde' : 'verschillend']], titel: r[3] ? 'Een overeenkomst' : 'Een verschil', tekst: `Duitsland: ${r[1]} Sovjet-Unie: ${r[2]}`, uit: 'Vergelijken betekent: overeenkomsten én verschillen noemen. Het betekent niet dat alles even erg of gelijk was.'}; }
+      const p = STAP33[V.p]; return {beeld: {scene: 'pijlers', n: V.p}, rijen: [['pijlers die nog staan', `${PIJLERS.filter(x => x[1] > V.p).length} van 5`]], titel: p.d, tekst: p.t, uit: 'Elke stap maakte de volgende makkelijker. Zonder vrije pers en zonder tegenpartijen kon niemand Hitler nog tegenhouden.'};
+    }
+  },
+  start: () => ({beeld: {scene: 'pijlers', n: 0}, titel: 'Duitsland, begin 1933', tekst: 'Nog staan alle pijlers van de democratie.'})
+});
+</script>
+<script src="../../terug.js" defer></script>
+</body>
+</html>

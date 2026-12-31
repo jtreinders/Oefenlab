@@ -556,6 +556,10 @@ const LABS = [
   { naam: 'Stemrecht en grondwet', vak: 'geschiedenis', pagina: 'geschiedenis/stemrecht-en-grondwet/index.html',
     stappen: async () => (await laad('site/geschiedenis/stemrecht-en-grondwet/uitleg.js')).WALK.map(w => w.id),
     hulp: async () => (await laad('site/geschiedenis/stemrecht-en-grondwet/uitleghulp.js')).HULP },
+  ...[['Eerste Wereldoorlog', 'eerste-wereldoorlog'], ['Interbellum en nazi-Duitsland', 'interbellum']].map(([naam, map]) => ({
+    naam, vak: 'geschiedenis', pagina: `geschiedenis/${map}/index.html`,
+    stappen: async () => (await laad(`site/geschiedenis/${map}/uitleg.js`)).WALK.map(w => w.id),
+    hulp: async () => (await laad(`site/geschiedenis/${map}/uitleghulp.js`)).HULP })),
   { naam: 'Weer en klimaat', vak: 'aardrijkskunde', pagina: 'aardrijkskunde/weerlab/index.html',
     stappen: async () => (await laad('site/aardrijkskunde/weerlab/didactiek/basis.js')).UITLEG.map(u => u.id ?? `'${u.doel}' heeft geen ID`),
     hulp: async () => { await laad('site/gedeeld/scenebeeld.js'); return (await laad('site/aardrijkskunde/weerlab/uitleghulp.js')).HULP; } },

@@ -18188,5 +18188,45 @@
       "geschiedenis/stemrecht-en-grondwet/index.html",
       "geschiedenis/stemrecht-en-grondwet/kern.js"
     ]
+  },
+  {
+    "id": "eerste-wereldoorlog-nieuw",
+    "publicatiedatum": null,
+    "titel": "Nieuw lab: Eerste Wereldoorlog",
+    "omschrijving": "Schuif door de tijd en zie op de kaart hoe een moord in Sarajevo een grote oorlog werd. Bekijk een loopgraaf, foto’s en een affiche, en ontdek wat het neutrale Nederland merkte. Voor het vmbo.",
+    "vak": "geschiedenis",
+    "lab": "geschiedenis/eerste-wereldoorlog/index.html",
+    "onderdeel": null,
+    "url": "geschiedenis/eerste-wereldoorlog/index.html",
+    "type": "nieuw",
+    "prs": [
+      0
+    ],
+    "status": "concept",
+    "publicatiebewijs": null,
+    "bewijsbestanden": [
+      "geschiedenis/eerste-wereldoorlog/index.html",
+      "geschiedenis/eerste-wereldoorlog/kern.js"
+    ]
+  },
+  {
+    "id": "interbellum-nieuw",
+    "publicatiedatum": null,
+    "titel": "Nieuw lab: Interbellum en nazi-Duitsland",
+    "omschrijving": "Volg hoe Duitsland na 1918 van een democratie een dictatuur werd, met kaarten, verkiezingen en foto’s met uitleg. Ook de Sovjet-Unie onder Stalin en de crisis in Nederland komen aan bod. Voor het vmbo.",
+    "vak": "geschiedenis",
+    "lab": "geschiedenis/interbellum/index.html",
+    "onderdeel": null,
+    "url": "geschiedenis/interbellum/index.html",
+    "type": "nieuw",
+    "prs": [
+      0
+    ],
+    "status": "concept",
+    "publicatiebewijs": null,
+    "bewijsbestanden": [
+      "geschiedenis/interbellum/index.html",
+      "geschiedenis/interbellum/kern.js"
+    ]
   }
 ]
