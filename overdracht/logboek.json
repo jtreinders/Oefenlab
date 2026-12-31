@@ -18289,5 +18289,26 @@
       "geschiedenis/tweede-wereldoorlog/kern.js",
       "geschiedenis/tweede-wereldoorlog/uitleg.js"
     ]
+  },
+  {
+    "id": "erfelijkheid-lab",
+    "publicatiedatum": null,
+    "titel": "Nieuw lab over erfelijkheid",
+    "omschrijving": "Kruis labradors, fok een nest en onderzoek een stamboom. Je leert wat genen zijn, wat dominant en recessief betekent en hoe je een kans berekent. Met een oefentoets, voor vmbo en havo.",
+    "vak": "biologie",
+    "lab": "biologie/erfelijkheid/index.html",
+    "onderdeel": null,
+    "url": null,
+    "type": "nieuw",
+    "prs": [
+      2929
+    ],
+    "status": "concept",
+    "publicatiebewijs": null,
+    "bewijsbestanden": [
+      "biologie/erfelijkheid/index.html",
+      "biologie/erfelijkheid/inhoud.js",
+      "biologie/erfelijkheid/vragen.js"
+    ]
   }
 ]
