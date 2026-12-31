@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="nl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Erfelijkheid – kruisingen en stambomen | Oefenlab</title>
+<link rel="canonical" href="https://jtreinders.nl/biologie/erfelijkheid/index.html">
+<meta name="description" content="Kruis labradors, fok een nest en onderzoek een stamboom. Leer over genen, dominant en recessief, met oefenvragen (vmbo en havo).">
+<link rel="stylesheet" href="../../gedeeld/oefenlab.css">
+<link rel="stylesheet" href="../../gedeeld/lab.css">
+<link rel="stylesheet" href="../labschil.css">
+<link rel="icon" href="data:,">
+<script src="../../gedeeld/onderwijsvisie.js" defer></script>
+<script src="../../gedeeld/vraag-in-beeld.js"></script>
+<script src="../../gedeeld/niveau.js"></script>
+</head>
+<body data-vak="biologie">
+<div class="wrap">
+  <header class="top">
+    <div style="min-width:0"><h1 class="logo">Erfelijkheid <small>van ouder op kind</small></h1><oefenlab-visie></oefenlab-visie></div>
+    <span class="score" id="score" aria-live="polite" hidden></span>
+    <div class="nivwrap"><span>niveau</span><div class="seg" id="niv" role="group" aria-label="Niveau"><button type="button" data-niveau="vmbo" aria-pressed="true">vmbo</button><button type="button" data-niveau="havo" aria-pressed="false">havo</button></div></div>
+    <nav class="tabs" role="tablist" aria-label="Werkvorm">
+      <button type="button" role="tab" data-tab="vrij" aria-selected="true">Vrij proberen</button>
+      <button type="button" role="tab" data-tab="uitleg" aria-selected="false">Uitleg</button>
+      <button type="button" role="tab" data-tab="oefen" aria-selected="false">Oefenen</button>
+    </nav>
+    <a class="leren-link" href="../../leren/index.html?lab=erfelijkheid">Zo leer je dit</a>
+  </header>
+  <div class="layout">
+    <main class="left" id="left"></main>
+    <aside class="viewer-card beeld-klein" aria-label="Het beeld">
+      <div class="stage" id="stage"><canvas id="cv" role="img" aria-label="Beeld bij erfelijkheid"></canvas></div>
+      <div class="vbar"><span class="grow"></span><button type="button" class="chipbtn" id="opnieuw">↺ Opnieuw</button><button type="button" class="chipbtn pauzeknop" id="pauze" aria-pressed="false">⏸ Pauzeren</button></div>
+      <div class="legend" id="legenda"></div>
+      <div class="caption" id="caption" aria-live="polite"></div>
+    </aside>
+  </div>
+  <details class="card docent uitklap">
+    <summary>Voor de docent: leerdoelen, model en bronnen</summary>
+    <p><b>Leerdoelen (vmbo).</b> Chromosoom, gen, allel en DNA; mitose en meiose en hun gevolg voor het aantal chromosomen; X- en Y-chromosoom; dominant, recessief en intermediair; genotype en fenotype; homozygoot en heterozygoot; monohybride kruising met twee generaties; stamboom; mutatie; erfelijkheidsadvies en onderzoek in de zwangerschap.</p>
+    <p><b>Extra op havo.</b> Autosoom, X-chromosomale overerving, letale factor, multipele allelen, recombinatie, gekoppelde genen, en biologische en ethische argumenten.</p>
+    <p><b>Onderbouw.</b> De onderdelen <i>Genen en chromosomen</i>, <i>Dominant en recessief</i> en <i>Kruisingsschema</i> zijn ook in leerjaar 2 te gebruiken. In het vmbo-examen hoort erfelijkheid bij de gemengde en theoretische leerweg.</p>
+    <p><b>Vereenvoudigd.</b> Er zijn steeds twee of drie paren chromosomen getekend. Crossing-over is niet getekend. Bij labradors is alleen het gen voor zwart of bruin gebruikt; een ander gen bepaalt of een labrador geel is. Bij erwten en merels zijn er meer genen die de kleur kunnen veranderen. Een witte merel met donkere ogen is geen albino.</p>
+    <p><b>Notatie.</b> Bij intermediaire overerving gebruikt het lab R en W. In examens zie je ook Aʳ en Aʷ. Bij bloedgroepen gebruikt het lab A, B en 0; in Binas staat Iᴬ, Iᴮ en i.</p>
+    <p><b>Mensen als voorbeeld.</b> Tongrollen, losse oorlellen en oogkleur staan niet in het lab. Die erven niet over via één gen. De families in de stambomen zijn verzonnen.</p>
+    <p><b>Siamese kat.</b> De temperaturen in het model zijn gekozen om het verschil te laten zien. Het zijn geen meetwaarden.</p>
+    <p><b>Gevoelig onderwerp.</b> In de klas kan iemand zitten met een erfelijke ziekte in de familie, of een leerling die niet weet wie zijn biologische ouders zijn. Laat leerlingen hun eigen stamboom alleen vrijwillig gebruiken. Het lab geeft geen medisch advies.</p>
+    <p><b>Bronnen.</b> Dragers van taaislijmziekte: <a href="https://ncfs.nl/over-taaislijmziekte/cf-de-basis/erfelijkheid">NCFS</a>. Onderzoek in de zwangerschap: <a href="https://www.pns.nl/">RIVM, prenatale screening</a>. Vouwoorkatten: <a href="https://www.rvo.nl/onderwerpen/dieren-houden-verkopen-verzorgen/houdverbod-naaktkatten-vouwoorkatten">RVO</a>; houden is sinds 1 januari 2026 ook verboden, met een regeling voor katten van vóór die datum. Dwergkonijnen: <a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC5289862/">Carneiro e.a., 2017</a>.</p>
+    <p><b>Oefenen.</b> Een ronde telt zes vragen; vijf foutloos is beheerst. Er wordt niets verstuurd.</p>
+    <h3>Beelden</h3><ul id="beeldbronnen"></ul>
+  </details>
+</div>
+
+
+
+<!-- over-dit-onderdeel: gemaakt door tools/over_onderdeel.py -->
+<details class="over-onderdeel" style="max-width:68ch;margin:32px auto 16px;padding:0 16px;font-size:15px;line-height:1.5;color:#4a5568">
+<summary style="cursor:pointer;padding:12px 0">Over dit onderdeel</summary>
+<p>Erfelijkheid, erven, gen, genen, allel, chromosoom, chromosomen, DNA, celkern, genotype, fenotype, dominant, recessief, intermediair, homozygoot, heterozygoot, drager, kruising, kruisingsschema, vierkantenschema, monohybride, stamboom, albinisme, albino, taaislijmziekte, Huntington, hielprik, NIPT, erfelijkheidsadvies, prenataal onderzoek, mitose, meiose, reductiedeling, geslachtscel, eicel, zaadcel, bevruchting, geslachtschromosomen, X-chromosoom, Y-chromosoom, jongen of meisje, X-chromosomaal, kleurenblind, letale factor, multipele allelen, bloedgroep, recombinatie, gekoppelde genen, mutatie, labrador, erwt, Mendel. Vmbo en havo.</p>
+<p>Biologie · DNA en erfelijkheid · vmbo/havo</p>
+<p>Wat je hier leert:</p>
+<ul><li>Je kunt uitleggen wat cellen, chromosomen en genen met elkaar te maken hebben en wat mitose en meiose doen.</li><li>Je kunt uitleggen wat dominant, recessief, genotype en fenotype betekenen.</li><li>Je kunt met een kruisingsschema een kans berekenen.</li><li>Je kunt een stamboom lezen en genotypen afleiden.</li><li>Je kunt uitleggen hoe erfelijke ziekten overerven en welk onderzoek er is.</li><li>Je kunt uitleggen hoe X-chromosomale genen, letale factoren en meer dan twee allelen werken.</li></ul>
+<p>Wat je ziet:</p>
+<ul><li>Een kruisingsschema met vier vakjes waarin je ziet hoe labradors, erwten, merels of wonderbloemen eruit komen te zien.</li><li>Een nest met jongen en een balk die laat zien hoe ver de uitkomst van de verwachting ligt.</li><li>Een stamboom waarin je een persoon aantikt om het genotype te vinden.</li><li>Chromosomen die zich verdelen bij de mitose, de meiose en de bevruchting.</li><li>Foto's van een witte merel, paarse en witte erwtenbloemen, een overzicht van chromosomen en een hielprik.</li></ul>
+<p>Verwante onderdelen:</p>
+<ul><li><a href="../../biologie/dna-kopieren/index.html">DNA kopiëren en lezen</a></li><li><a href="../../biologie/dna-naar-eiwit/index.html">Van DNA naar eiwit</a></li><li><a href="../../biologie/genen-aan-uit/index.html">Genen aan en uit</a></li><li><a href="../../biologie/dna-veranderen/index.html">DNA veranderen en veredelen</a></li><li><a href="../../biologie/eiwitten-in-de-cel/index.html">Eiwitten in de cel</a></li></ul>
+</details>
+<!-- /over-dit-onderdeel -->
+<script src="../../terug.js" defer></script>
+<script type="module" src="lab.js"></script>
+</body>
+</html>
