@@ -9182,6 +9182,26 @@
     ]
   },
   {
+    "id": "stoffen-om-je-heen-nieuw",
+    "publicatiedatum": null,
+    "titel": "Nieuw lab: Stoffen om je heen",
+    "omschrijving": "Lees etiketten en E-nummers, bekijk wat haarverf, cement en carbid doen en zoek uit wat er met je afval gebeurt. Er is ook een oefentoets.",
+    "vak": "scheikunde",
+    "lab": "scheikunde/stoffen-om-je-heen/index.html",
+    "onderdeel": null,
+    "url": null,
+    "type": "nieuw",
+    "prs": [
+      2920
+    ],
+    "status": "concept",
+    "publicatiebewijs": null,
+    "bewijsbestanden": [
+      "scheikunde/stoffen-om-je-heen/index.html",
+      "scheikunde/stoffen-om-je-heen/kern.js"
+    ]
+  },
+  {
     "id": "warmtelab-radiatorfolie",
     "publicatiedatum": null,
     "titel": "Folie achter de radiator",
