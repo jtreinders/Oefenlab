@@ -2,7 +2,7 @@
    Blauw = Geallieerden, bruin = Centralen, in elk beeld. */
 import {tx, lijn, pijl, klem, INKT, ZACHT, stip} from '../../gedeeld/tekenbouw.js';
 import {kaart, opKaart, foto, regels, vak, pop, PLEK, BRUIN, BLAUW, LICHTBRUIN, LICHTBLAUW, GEEL, LAND} from '../labbouw.js';
-import {FOTO} from './fotos.js';
+import {FOTO, PUNT} from './fotos.js';
 import {TIJD, standVan, LANDEN, DODEN, DELEN, OORZAKEN} from './kern.js';
 
 const LEG = [[LICHTBLAUW, 'Geallieerden'], [LICHTBRUIN, 'Centralen'], [LAND, 'neutraal']];
@@ -10,16 +10,17 @@ const NAAMPLEK = {dr: [203, 152], oh: [246, 199], tr: [394, 268], fr: [124, 190]
 const veraf = (x, y, t, k) => vak(x, y, 92, 44, k) + tx(x + 46, y + 19, t[0], 'middle', 13) + tx(x + 46, y + 35, t[1], 'middle', 13);
 
 function kaartbeeld(B) {
-  const n = B.n ?? 0, S = standVan(n), T = TIJD[n], z = B.zoom || [240, 165, 1], kleur = {};
+  const n = B.n ?? 0, S = B.stand || standVan(n), T = B.stand ? {d: B.kop, t: '', pijl: B.pijl} : TIJD[n], z = B.zoom || [240, 165, 1], kleur = {};
   if (!B.geheim) for (const [c, k] of Object.entries(S)) kleur[c] = k === 'g' ? LICHTBLAUW : k === 'c' ? LICHTBRUIN : LAND;
   if (B.kies) kleur[B.kies] = B.geheim ? GEEL : kleur[B.kies] || LAND;
   const P = c => opKaart(NAAMPLEK[c], z), toon = B.namen || ['dr', 'oh', 'tr', 'fr', 'gb', 'ru'], nieuw = !B.geheim && T.nieuw || [];
   const namen = [...new Set([...toon, ...(B.namen ? [] : nieuw)])].filter(c => NAAMPLEK[c]).map(c => { const [x, y] = P(c), t = LANDEN[c].kaart || LANDEN[c].naam; return Array.isArray(t) ? t.map((q, i) => tx(x, y + i * 14, q, 'middle', 13)).join('') : tx(x, y, t, 'middle', 13); }).join('');
   const sar = B.sarajevo || T.id === 'moord' ? (([x, y]) => `<circle cx="${x}" cy="${y}" r="5" fill="${INKT}"/>` + tx(x - 8, y + 18, 'Sarajevo', 'middle', 13))(opKaart(PLEK.Sarajevo, z)) : '';
   const vs = S.vs && !B.geheim ? veraf(4, 180, ['Verenigde', 'Staten'], LICHTBLAUW) : '';
-  const los = !B.geheim && T.pijl ? t => { const u = klem((t % 4) / 1.6, 0, 1); return T.pijl.map(([a, b]) => { const [x, y] = Array.isArray(a) ? opKaart(a, z) : P(a), [p, q] = P(b); return pijl(x, y - 14, (p - x) * u, (q - y) * u, INKT, 5); }).join(''); } : null;
+  const los = !B.geheim && T.pijl?.length ? t => { const u = klem((t % 4) / 1.6, 0, 1); return T.pijl.map(([a, b]) => { const [x, y] = Array.isArray(a) ? opKaart(a, z) : P(a), [p, q] = P(b); return pijl(x, y - 14, (p - x) * u, (q - y) * u, INKT, 5); }).join(''); } : null;
+  const groter = B.klik && z[2] < 3 ? ['be', 'sr', 'nl'].map(c => { const [x, y] = P(c); return `<circle cx="${x.toFixed(1)}" cy="${(y - 5).toFixed(1)}" r="10" fill="transparent" data-klik="${c}" aria-hidden="true"/>`; }).join('') : '';   // kleine landen zijn lastig te raken
   return {
-    vast: kaart({kleur, zoom: z, naam: Object.fromEntries(Object.entries(LANDEN).map(([c, l]) => [c, l.naam])), klik: B.klik}) + (B.kies === 'vs' && B.geheim ? veraf(4, 180, ['Verenigde', 'Staten'], GEEL) : ''),
+    vast: kaart({kleur, zoom: z, naam: Object.fromEntries(Object.entries(LANDEN).map(([c, l]) => [c, l.naam])), klik: B.klik}) + (B.kies === 'vs' && B.geheim ? veraf(4, 180, ['Verenigde', 'Staten'], GEEL) : '') + groter,
     los, eind: 2, boven: `<g pointer-events="none">${vs}${B.zonderNaam ? '' : namen}${sar}${B.titel === false ? '' : vak(4, 4, 168, 28, '#fff') + tx(88, 23, B.kop || T.d, 'middle', 15)}</g>`,
     label: B.geheim ? `Kaart van Europa in 1914.${B.kies ? ` Eén land is geel: ${B.kies === 'vs' ? 'een land buiten Europa' : LANDEN[B.kies].waar}.` : ''}` : `Kaart van Europa, ${T.d}. ${T.t} Geallieerden: ${lijst(S, 'g')}. Centralen: ${lijst(S, 'c')}.`,
     legenda: B.geheim ? [[GEEL, 'het land van de vraag']] : LEG
@@ -85,10 +86,11 @@ function doden(B) {
 
 /* Nederland tussen twee partijen: een weegschaal. kant: -1 (Duitsland) tot 1 (Groot-Brittannië). */
 function schaal(B) {
+  const brood = (x, y, vol) => `<path d="M${x} ${y}q-2-15 13-16q15 1 13 16z" fill="${vol ? '#d9a35c' : '#fff'}" stroke="${INKT}" stroke-width="1.8" ${vol ? '' : 'stroke-dasharray="3 3"'}/>`;
   const a = (B.kant || 0) * 13, c = Math.cos(a * Math.PI / 180) * 150, s = Math.sin(a * Math.PI / 180) * 150;
   const bak = (x, y, t, k) => lijn([[x, y], [x - 46, y + 62]], INKT, 2) + lijn([[x, y], [x + 46, y + 62]], INKT, 2) + `<path d="M${(x - 56).toFixed(1)} ${(y + 62).toFixed(1)}h112q-10 26-56 26t-56-26z" fill="${k}" stroke="${INKT}" stroke-width="2"/>` + tx(x, y + 52, t[0], 'middle', 14) + tx(x, y + 112, t[1], 'middle', 14);
-  return {vast: lijn([[240, 94], [240, 268]], INKT, 6) + `<path d="M186 286h108l-18-20h-72z" fill="${GEEL}" stroke="${INKT}" stroke-width="2"/>` + lijn([[240 - c, 94 + -s], [240 + c, 94 + s]], INKT, 6) + bak(240 - c, 94 - s, ['handel', 'Duitsland'], LICHTBRUIN) + bak(240 + c, 94 + s, ['handel', 'Groot-Brittannië'], LICHTBLAUW) + `<circle cx="240" cy="94" r="9" fill="${GEEL}" stroke="${INKT}" stroke-width="2"/>` + tx(240, 312, 'Nederland is neutraal', 'middle', 16) + (B.gevolg ? tx(240, 34, B.gevolg, 'middle', 16, INKT) : ''),
-    label: `Een weegschaal met aan de ene kant handel met Duitsland en aan de andere kant handel met Groot-Brittannië. ${B.kant ? 'De weegschaal hangt scheef.' : 'De weegschaal is in evenwicht.'} ${B.gevolg || ''}`};
+  return {vast: lijn([[240, 94], [240, 268]], INKT, 6) + `<path d="M186 286h108l-18-20h-72z" fill="${GEEL}" stroke="${INKT}" stroke-width="2"/>` + lijn([[240 - c, 94 + -s], [240 + c, 94 + s]], INKT, 6) + bak(240 - c, 94 - s, ['handel', 'Duitsland'], LICHTBRUIN) + bak(240 + c, 94 + s, ['handel', 'Groot-Brittannië'], LICHTBLAUW) + `<circle cx="240" cy="94" r="9" fill="${GEEL}" stroke="${INKT}" stroke-width="2"/>` + tx(240, 312, B.eten !== undefined && B.kant ? 'Nederland kiest partij' : 'Nederland is neutraal', 'middle', 16) + (B.eten !== undefined ? tx(150, 34, 'eten in het land', 'end', 15) + Array.from({length: 5}, (_, i) => brood(166 + 34 * i, 36, i < B.eten)).join('') : B.gevolg ? tx(240, 34, B.gevolg, 'middle', 16, INKT) : ''),
+    label: `Een weegschaal met aan de ene kant handel met Duitsland en aan de andere kant handel met Groot-Brittannië. ${B.kant ? 'De weegschaal hangt scheef.' : 'De weegschaal is in evenwicht.'} ${B.gevolg || ''}${B.eten !== undefined ? ` Voorraad eten: ${B.eten} van de 5 broden.` : ''}`};
 }
 
 /* Wie mocht stemmen? Tien poppetjes staan voor alle volwassen Nederlanders; de verdeling voor 1917 is afgerond. */
@@ -99,6 +101,6 @@ function stem() {
 }
 
 export function teken(B, niv) {
-  if (B.scene === 'foto') return foto(FOTO[B.f]);
+  if (B.scene === 'foto') return foto(FOTO[B.f], PUNT[B.f], B);
   return ({kaart: kaartbeeld, kruitvat: b => kruitvat({basis: niv === 'basis', ...b}), wedloop, kolonien, loopgraaf, front, doden, schaal, stem})[B.scene](B);
 }

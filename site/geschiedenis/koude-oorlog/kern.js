@@ -96,6 +96,35 @@ export const DAGEN = [
 ];
 export const dagBij = dag => DAGEN.filter(([d]) => d <= dag).at(-1);
 
+/** Vrij proberen, 'Dertien dagen': vier besluiten van president Kennedy. dag = beeld bij de vraag, na = beeld bij de uitkomst.
+    Bron: Office of the Historian (Amerikaans ministerie van Buitenlandse Zaken), The Cuban Missile Crisis. */
+export const CRISIS = [
+  {dag: 16, na: 16, d: '16 oktober', vraag: 'Je ziet foto’s van raketten op Cuba. Niemand buiten het Witte Huis weet het nog. Wat doe je?', echt: 'Kennedy overlegde bijna een week in het geheim met een groep adviseurs.', opties: [
+    {t: 'Vandaag nog bombarderen', g: 'Je weet niet of je alle raketten raakt. Er vallen ook doden uit de Sovjet-Unie. Moskou slaat misschien terug.'},
+    {t: 'Eerst in het geheim overleggen', echt: true, g: 'Je wint tijd om na te denken. Ondertussen wordt er op Cuba wel doorgebouwd.'},
+    {t: 'Niets doen', g: 'Amerika heeft zelf ook raketten in Turkije. Maar veel Amerikanen zullen zeggen: de president beschermt ons niet.'}]},
+  {dag: 21, na: 24, d: '22 oktober', vraag: 'Je generaals willen een luchtaanval en daarna een inval. Anderen willen dat niet. Wat kies je?', echt: 'Kennedy koos de zeeblokkade en vertelde het op televisie. Hij noemde het een quarantaine, want een blokkade is officieel een oorlogsdaad.', opties: [
+    {t: 'Een zeeblokkade: geen wapens meer naar Cuba', echt: true, g: 'Je laat zien dat je het meent. De Sovjet-Unie krijgt tijd om terug te gaan zonder dat er is geschoten.'},
+    {t: 'Een luchtaanval en een inval', g: 'De kans op een grote oorlog is heel groot. Later bleek dat er al kernwapens op Cuba waren.'},
+    {t: 'Alleen een waarschuwing sturen', g: 'De schepen varen door. Binnenkort zijn de raketten klaar voor gebruik.'}]},
+  {dag: 27, na: 27, d: '27 oktober', vraag: 'Boven Cuba is een Amerikaans vliegtuig neergeschoten. De piloot is dood. Wat doe je?', echt: 'Kennedy sloeg niet terug. Hij wilde eerst weten of Moskou nog wilde praten.', opties: [
+    {t: 'Meteen terugslaan', g: 'De Sovjet-Unie moet nu ook reageren. Zo wordt het stap voor stap een oorlog die niemand wilde.'},
+    {t: 'De blokkade stoppen', g: 'Je schepen gaan weg, maar de raketten blijven staan.'},
+    {t: 'Niet schieten en blijven praten', echt: true, g: 'Je generaals zijn boos. Maar er is nog tijd voor een afspraak.'}]},
+  {dag: 27, na: 28, d: '27 oktober, ’s avonds', vraag: 'Er zijn twee brieven uit Moskou. De eerste vraagt: beloof dat je Cuba niet aanvalt. De tweede vraagt ook: haal je raketten weg uit Turkije. Wat antwoord je?', echt: 'Kennedy beloofde openlijk om Cuba niet aan te vallen. In het geheim liet hij zijn broer Robert zeggen dat de raketten uit Turkije zouden verdwijnen. Dat gebeurde in april 1963.', opties: [
+    {t: 'Ja op de eerste brief. Over Turkije praat je alleen in het geheim.', echt: true, g: 'Allebei de leiders kunnen thuis zeggen dat ze hebben gewonnen. Op 28 oktober haalt Chroesjtsjov de raketten weg.'},
+    {t: 'Nee op allebei', g: 'Dan is er geen afspraak. De inval in Cuba komt dichterbij.'},
+    {t: 'Openlijk ruilen: Cuba tegen Turkije', g: 'Ook dit kan een oorlog voorkomen. Maar Turkije voelt zich in de steek gelaten, en andere NAVO-landen misschien ook.'}]}
+];
+
+/* ---------- Zelf de kaart van 1955 kleuren ---------- */
+export const KLEURJAAR = 1955;
+export const KLEURLAND = ['gb', 'nl', 'fr', 'it', 'no', 'brd', 'tr', 'ddr', 'pl', 'cs', 'hu', 'ro', 'se', 'ch', 'at', 'yu'];
+export const PENNEN = {navo: 'NAVO', pact: 'Warschaupact', geen: 'geen van beide'};
+export const kleurGoed = land => { const b = blok(land, KLEURJAAR); return b === 'navo' || b === 'pact' ? b : 'geen'; };
+/** Uitleg bij landen die vaak fout gaan. */
+export const KLEURTIP = {tr: 'Turkije ging in 1952 bij de NAVO.', brd: 'De BRD werd in 1955 lid van de NAVO.', ddr: 'De DDR hoorde bij het Warschaupact.', yu: 'Joegoslavië was communistisch, maar volgde Moskou niet.', at: 'Oostenrijk werd in 1955 neutraal.', se: 'Zweden bleef neutraal.', ch: 'Zwitserland bleef neutraal.', no: 'Noorwegen was er vanaf 1949 bij, in de NAVO.', it: 'Italië was vanaf 1949 lid van de NAVO.', fr: 'Frankrijk was vanaf 1949 lid van de NAVO.', gb: 'Groot-Brittannië was vanaf 1949 lid van de NAVO.', nl: 'Nederland was vanaf 1949 lid van de NAVO.', pl: 'Polen hoorde bij het Warschaupact.', cs: 'Tsjechoslowakije hoorde bij het Warschaupact.', hu: 'Hongarije hoorde bij het Warschaupact.', ro: 'Roemenië hoorde bij het Warschaupact.'};
+
 /* ---------- Kernwapens (Federation of American Scientists via Our World in Data, afgerond op honderdtallen) ---------- */
 
 export const WAPENS = [[1945, 0, 0], [1950, 300, 0], [1955, 2400, 200], [1960, 18600, 1600], [1962, 25500, 3300], [1965, 31100, 6100], [1970, 26000, 11700], [1975, 27500, 19200], [1980, 24100, 30700], [1986, 23300, 40200], [1991, 19000, 29200]];
