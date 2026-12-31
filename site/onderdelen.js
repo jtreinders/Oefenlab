@@ -3739,6 +3739,13 @@ window.ONDERDELEN = [
   },
   {
     vak: "biologie", onderwerp: "dna",
+    titel: "Erfelijkheid", soort: "Lab", schooltype: "vmbo/havo", bouw: "beide", kwaliteitsstatus: "ontwikkeling",
+    tekst: "Kruis labradors, fok een nest en onderzoek een stamboom. Wat erf je van wie?", zoektekst: "Erfelijkheid, erven, gen, genen, allel, chromosoom, chromosomen, DNA, celkern, genotype, fenotype, dominant, recessief, intermediair, homozygoot, heterozygoot, drager, kruising, kruisingsschema, vierkantenschema, monohybride, stamboom, albinisme, albino, taaislijmziekte, Huntington, hielprik, NIPT, erfelijkheidsadvies, prenataal onderzoek, mitose, meiose, reductiedeling, geslachtscel, eicel, zaadcel, bevruchting, geslachtschromosomen, X-chromosoom, Y-chromosoom, jongen of meisje, X-chromosomaal, kleurenblind, letale factor, multipele allelen, bloedgroep, recombinatie, gekoppelde genen, mutatie, labrador, erwt, Mendel. Vmbo en havo.",
+    plaatje: "img/erfelijkheid.jpg",
+    bestand: "biologie/erfelijkheid/index.html"
+  },
+  {
+    vak: "biologie", onderwerp: "dna",
     titel: "DNA kopiëren en lezen", soort: "Lab", schooltype: "vwo", bouw: "bovenbouw", kwaliteitsstatus: "ontwikkeling",
     tekst: "Rits DNA open, kopieer het en lees het. Wat gaat er mis als één enzym ontbreekt?", zoektekst: "DNA, nucleotide, deoxyribose, base, adenine, thymine, cytosine, guanine, waterstofbrug, dubbele helix, histon, nucleosoom, chromatine, chromosoom, replicatie, helicase, primase, primer, DNA-polymerase, ligase, Okazaki-fragment, leidende streng, volgende streng, semi-conservatief, mtDNA, mitochondriaal DNA, PCR, Taq-polymerase, gelelektroforese, STR, DNA-profiel, vingerafdruk, verwantschap, forensisch, sequencen, ddNTP, NGS, next generation sequencing, adapter, cluster, eDNA, SNP.",
     plaatje: "img/dna-kopieren.jpg",

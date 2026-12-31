@@ -237,6 +237,8 @@ window.LEREN_LABS = [
     banken: [{ bank: 'zenuwstelsel-vmbo', ld: ['bouw', 'hersenen', 'cellen', 'reflex', 'schade'] }] },
   { id: 'hormonen-vmbo', titel: 'Hormonen (vmbo)', vak: 'biologie', bestand: '../biologie/hormonen/vmbo.html', oefen: 'tab',
     banken: [{ bank: 'hormonen-vmbo', ld: ['hormoon', 'klieren', 'suiker', 'diabetes', 'adrenaline'] }] },
+  { id: 'erfelijkheid', titel: 'Erfelijkheid', vak: 'biologie', bestand: '../biologie/erfelijkheid/index.html', oefen: 'tab',
+    banken: [{ bank: 'erfelijkheid', ld: ['cel', 'dominant', 'schema', 'stamboom', 'mens', 'havo'] }] },
   { id: 'dna-kopieren', titel: 'DNA kopiëren en lezen', vak: 'biologie', bestand: '../biologie/dna-kopieren/index.html', oefen: 'tab',
     banken: [{ bank: 'dna-kopieren', ld: ['bouw', 'replicatie', 'mtdna', 'pcr', 'profiel', 'sequencen'] }] },
   { id: 'dna-naar-eiwit', titel: 'Van DNA naar eiwit', vak: 'biologie', bestand: '../biologie/dna-naar-eiwit/index.html', oefen: 'tab',

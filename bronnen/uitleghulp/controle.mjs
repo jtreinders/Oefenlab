@@ -213,6 +213,7 @@ const LABS = [
   bio('Gaswisseling en hemoglobine', 'gaswisseling', 'biologie/ademhaling/ademhaling-vwo.html'),
   bio('Hormonen en regelkringen', 'hormonen'),
   bioVmbo('Hormonen en regelkringen', 'hormonen'),
+  bio('Erfelijkheid', 'erfelijkheid'),
   bio('Nieren', 'nieren'),
   bio('Afweer', 'afweer'),
   bio('Hart en bloeddruk', 'hart-en-bloeddruk'),

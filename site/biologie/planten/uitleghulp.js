@@ -78,6 +78,6 @@ export const HULP = {
   'h-variatie': { snap: '<p>Bij de meiose is het toeval welk chromosoom van elk paar in een eicel komt. Ook is het toeval welke stuifmeelkorrel de eicel bereikt.</p><p>Twee keer toeval geeft heel veel verschillende zaden.</p>' },
   'h-kloon': { snap: '<p>Mitose maakt twee cellen met hetzelfde DNA. Een stek groeit alleen door mitose. Er is geen tweede ouder en er wordt niets gemengd. Dus heeft de hele nieuwe plant het DNA van de ouder.</p>', meer: '<p>In Ierland aten veel mensen rond 1845 bijna alleen aardappels, vooral van één ras. Een schimmelachtige ziekte vernielde de oogst jaren achter elkaar. Er volgde een grote hongersnood.</p>' },
   'h-milieu': { snap: '<ul><li><b>Genotype</b>: het recept in het DNA.</li><li><b>Fenotype</b>: de taart die eruit komt.</li></ul><p>Met hetzelfde recept krijg je een andere taart als de oven te koud staat. Het recept verandert daar niet van.</p>' },
-  vervolg: [{ naar: '../ecosysteemlab.html', tekst: 'Ecosystemen', waarom: 'Daar zie je wie er van planten leeft.' }]
+  vervolg: [{ naar: '../erfelijkheid/index.html', tekst: 'Erfelijkheid', waarom: 'Daar zie je hoe nakomelingen een mengsel van hun ouders krijgen.' }, { naar: '../ecosysteemlab.html', tekst: 'Ecosystemen', waarom: 'Daar zie je wie er van planten leeft.' }]
 };
 void ZACHT; void GRIJS;
