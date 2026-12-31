@@ -92,6 +92,7 @@ window.VAKKEN = [
     { id: "afweer",         naam: "Afweer", icoon: "blad", groep: "De mens" },
     { id: "dna",            naam: "DNA en erfelijkheid", icoon: "blad", groep: "Cellen" },
     { id: "beweging",       naam: "Spieren en beweging", icoon: "blad", groep: "De mens" },
+    { id: "planten",        naam: "Planten",        icoon: "plant", groep: "Planten" },
     { id: "ecologie",       naam: "Ecologie",       icoon: "plant", groep: "Ecologie" }
   ]},
   { id: "aardrijkskunde", naam: "Aardrijkskunde", kleur: "#7a5a12", onderwerpen: [
@@ -3798,6 +3799,15 @@ window.ONDERDELEN = [
     tekst: "Volg water van wortel tot blad. Wat gebeurt er als je een ring bast weghaalt?", zoektekst: "plant, wortel, wortelhaar, water opnemen, voedingszouten, osmose, waterpotentiaal, apoplast, symplast, endodermis, bandje van Caspari, centrale cilinder, worteldruk, guttatie, houtvat, xyleem, bastvat, floëem, zeefvat, zeefplaat, begeleidende cel, cohesie, adhesie, verdamping, transpiratie, verdampingsstroom, huidmondje, stoma, sluitcel, turgor, kalium, blad, cuticula, epidermis, palissadeparenchym, sponsparenchym, nerf, vaatbundel, sacharose, source, sink, drukstroom, ringen, CAM-plant.",
     plaatje: "img/transport-in-planten.jpg",
     bestand: "biologie/transport-in-planten/index.html"
+  },
+  {
+    vak: "biologie", onderwerp: "planten",
+    titel: "Planten: bloei en groei", soort: "Lab",
+    schooltype: "vmbo/havo", bouw: "beide", kwaliteitsstatus: "ontwikkeling",
+    tekst: "Ontwerp een bloem, stuur zaden op reis en laat een plant naar het licht groeien.",
+    zoektekst: "Delen van de plant en de bloem, meeldraad, stamper, stuifmeel, bestuiving door insecten en wind, zelfbestuiving, kruisbestuiving, bevruchting, zaad en vrucht, zaadverspreiding, ontkieming, levenscyclus, groei, fototropie, zwaartekracht, auxine, knol, bol, uitloper, stek, geslachtelijke en ongeslachtelijke voortplanting, overwinteren, meiose, genotype en fenotype.",
+    plaatje: "img/planten.jpg",
+    bestand: "biologie/planten/index.html"
   },
   {
     vak: "biologie", onderwerp: "ecologie",

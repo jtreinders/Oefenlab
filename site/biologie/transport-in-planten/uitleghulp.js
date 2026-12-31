@@ -354,6 +354,7 @@ export const HULP = {
 
   vervolg: [
     { naar: '../dissimilatie/index.html', tekst: 'Dissimilatie', waarom: 'Daar zie je hoe cellen in de wortel energie halen uit de suiker die ze krijgen.' },
-    { naar: '../kringlopen/index.html', tekst: 'Kringlopen en omslagpunten', waarom: 'Daar zie je hoe stikstof in de bodem komt en weer in de plant.' }
+    { naar: '../kringlopen/index.html', tekst: 'Kringlopen en omslagpunten', waarom: 'Daar zie je hoe stikstof in de bodem komt en weer in de plant.' },
+    { naar: '../planten/index.html', tekst: 'Planten: bloei en groei', waarom: 'Daar zie je hoe een plant bloeit, zaden maakt en naar het licht groeit.' }
   ]
 };
