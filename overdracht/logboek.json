@@ -18048,5 +18048,25 @@
       "scheikunde/reactiesnelheid/uitleghulp.js",
       "scheikunde/zuren-basen/kern.js"
     ]
+  },
+  {
+    "id": "stemrecht-en-grondwet-nieuw",
+    "publicatiedatum": null,
+    "titel": "Nieuw lab: Stemrecht en grondwet",
+    "omschrijving": "Onderzoek wie er mocht stemmen in 1850, 1918 en nu. Je ziet wat Thorbecke in 1848 veranderde, leest prenten uit die tijd en oefent met grondrechten en de drie machten. Voor het vmbo.",
+    "vak": "geschiedenis",
+    "lab": "geschiedenis/stemrecht-en-grondwet/index.html",
+    "onderdeel": null,
+    "url": "geschiedenis/stemrecht-en-grondwet/index.html",
+    "type": "nieuw",
+    "prs": [
+      0
+    ],
+    "status": "concept",
+    "publicatiebewijs": null,
+    "bewijsbestanden": [
+      "geschiedenis/stemrecht-en-grondwet/index.html",
+      "geschiedenis/stemrecht-en-grondwet/kern.js"
+    ]
   }
 ]
