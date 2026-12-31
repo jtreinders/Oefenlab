@@ -11,7 +11,7 @@ export const FOTO = {
   hogenberg: f('hogenberg', 1000, 633, 'Een prent van een kerk van binnen. Mannen trekken met touwen beelden omlaag en slaan met bijlen', 'Frans Hogenberg, tussen 1566 en 1570. Rijksmuseum', [
     ['touw', .27, .73, 'Trekken aan een touw', 'Een hele rij mannen trekt samen een beeld omlaag. Dit was dus geen werk van één boze man.'],
     ['ladder', .73, .4, 'Man op een ladder', 'Hij hakt met een bijl op de muur en de ramen in.'],
-    ['zak', .9, .42, 'Man met een zak', 'Hij loopt weg met een volle zak. Er werd ook gestolen.'],
+    ['zak', .87, .43, 'Man met een zak', 'Hij loopt weg met een volle zak. Er werd ook gestolen.'],
     ['kijkers', .07, .78, 'Toeschouwers', 'Twee mensen kijken toe en wijzen. Lang niet iedereen deed mee.']]),
   delen: f('delen', 960, 708, 'Een schilderij van een hoge kerk. Een man op een ladder maakt een beeld los. Twee mannen trekken aan een touw', 'Dirck van Delen, 1630. Rijksmuseum', [
     ['ladder', .75, .4, 'Man op een ladder', 'Hij maakt het beeld van een heilige los van de zuil.'],
