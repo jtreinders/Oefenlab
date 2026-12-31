@@ -1,0 +1,108 @@
+<!DOCTYPE html>
+<html lang="nl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Tweede Wereldoorlog en Holocaust – vmbo | Oefenlab</title>
+<link rel="canonical" href="https://jtreinders.nl/geschiedenis/tweede-wereldoorlog/index.html">
+<meta name="description" content="Volg de oorlog op de kaart. Leer over de bezetting van Nederland, de Holocaust, verzet, Indonesië onder Japan en de bevrijding, en oefen met bronnen.">
+<link rel="stylesheet" href="../../gedeeld/oefenlab.css">
+<link rel="stylesheet" href="../../gedeeld/lab.css">
+<link rel="stylesheet" href="../../gedeeld/stappenlab.css">
+<link rel="icon" href="data:,">
+<script src="../../gedeeld/vraag-in-beeld.js"></script>
+<script src="../../gedeeld/onderwijsvisie.js" defer></script>
+</head>
+<body data-vak="geschiedenis">
+<div class="wrap">
+  <header class="top">
+    <div style="min-width:0"><h1 class="logo">Tweede Wereldoorlog <small>en de Holocaust</small></h1><oefenlab-visie></oefenlab-visie></div>
+    <span class="score" id="score" aria-live="polite"></span>
+    <div class="nivwrap"><span>niveau</span><div class="seg" id="niv" role="group" aria-label="Niveau"></div></div>
+    <nav class="tabs" role="tablist" aria-label="Werkvorm">
+      <button type="button" role="tab" data-tab="vrij" aria-selected="true">Vrij proberen</button>
+      <button type="button" role="tab" data-tab="uitleg" aria-selected="false">Uitleg</button>
+      <button type="button" role="tab" data-tab="oefen" aria-selected="false">Oefenen</button>
+    </nav>
+  </header>
+
+  <div class="layout">
+    <main class="left" id="left"></main>
+    <aside class="viewer-card" aria-label="Beeld">
+      <div class="stage" id="stage"><svg id="beeld" viewBox="0 0 480 330" role="img" aria-label="Kaart van Europa"></svg></div>
+      <div class="vbar"><button type="button" class="chipbtn" id="pauze" aria-pressed="false">Pauzeren</button></div>
+      <div class="legend plegend" id="legenda"></div>
+      <div class="caption" id="caption" aria-live="polite"></div>
+    </aside>
+  </div>
+
+  <details class="card docent uitklap" style="margin-top:16px">
+    <summary>Voor de docent: aanpak, beeld en bronnen</summary>
+    <p><b>Leerdoelen.</b> Het lab volgt de <a href="https://www.examenblad.nl/">syllabus geschiedenis vmbo 2027</a>. Op gl/tl komen de rechtsstaat, de gelijkschakeling en Indonesië onder Japan erbij. De slag om Engeland en Operatie Barbarossa staan er vanaf kader.</p>
+    <p><b>Aanpak bij de Holocaust.</b> Er is geen rollenspel, simulatie of spel over de vervolging, en er zijn geen schokkende foto’s. Leerlingen lezen over echte mensen. Er wordt geen leed vergeleken. Dit volgt de aanbevelingen van de <a href="https://thgaac.texas.gov/assets/uploads/docs/IHRA-Recommendations-Teaching-and-Learning-about-Holocaust.pdf">IHRA</a> en het <a href="https://www.ushmm.org/teach/fundamentals/guidelines-for-teaching-the-holocaust">United States Holocaust Memorial Museum</a>. Bespreek vooraf dat het onderwerp voor sommige leerlingen dichtbij komt.</p>
+    <p><b>Kaarten.</b> Landsgrenzen van nu zijn aangepast aan de grenzen van toen. Fronten zijn met de hand ingetekend en geven de ligging ongeveer aan. Kleine gebieden en eilanden kunnen ontbreken. Basiskaart: Natural Earth (publiek domein).</p>
+    <p><b>Getallen.</b> Jodenvervolging, Indië, verzet en onderduik: <a href="https://www.niod.nl/en/questions/the-loss-of-dutch-lives-in-numbers/">NIOD</a>. Vergelijking met België en Frankrijk: <a href="https://www.annefrank.org/en/anne-frank/go-in-depth/netherlands-greatest-number-jewish-victims-western-europe/">Anne Frank Stichting</a>. Doden wereldwijd: <a href="https://www.nationalww2museum.org/node/1125">National WWII Museum</a>; andere schattingen lopen op tot 80 miljoen. Razzia van februari 1941: <a href="https://nos.nl/nieuwsuur/artikel/2369029-deel-opgepakte-mannen-bij-amsterdamse-razzia-proefpersoon-voor-gaskamers">NOS</a>, 389 mannen; oudere boeken noemen 427. Rantsoenen in de Hongerwinter: <a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC10927613/">PMC10927613</a>, afgerond.</p>
+    <p><b>Wageningen.</b> De Duitse overgave werd op 4 mei bij Montgomery getekend. Op 5 mei spraken Foulkes en Blaskowitz in Wageningen, op 6 mei werd daar getekend (<a href="https://nos.nl/bevrijdingsjaar/bericht/2340154">NOS</a>).</p>
+    <p><b>Mensen.</b> <a href="https://nos.nl/artikel/2370203-staken-uit-protest-tegen-duitse-bezetter-kostte-willem-kraan-zijn-leven">Willem Kraan</a>, <a href="https://jck.nl/en/agenda/identity-cards-and-forgeries">Jacob Lentz en Alice Cohn</a>, <a href="https://en.wikipedia.org/wiki/Henri%C3%ABtte_Pimentel">Henriëtte Pimentel</a>, <a href="https://www.dutchjewry.org/drieluik/ernst_visser/lodewijk_ernst_visser.shtml">Lodewijk Visser</a>, <a href="https://en.wikipedia.org/wiki/Settela_Steinbach">Settela Steinbach</a>. De ambtenaar met drie momenten en de zin uit een NSB-krant zijn bedacht; dat staat erbij.</p>
+    <p><b>Uit het dagboek van Anne Frank</b> staan hier geen zinnen, vanwege het auteursrecht.</p>
+  </details>
+  <details class="card uitklap" style="margin-top:16px" id="fotobronnen">
+    <summary>Bronnen van de foto’s</summary>
+    <ul id="fotolijst"></ul>
+  </details>
+</div>
+
+
+<!-- over-dit-onderdeel: gemaakt door tools/over_onderdeel.py -->
+<details class="over-onderdeel" style="max-width:68ch;margin:32px auto 16px;padding:0 16px;font-size:15px;line-height:1.5;color:#4a5568">
+<summary style="cursor:pointer;padding:12px 0">Over dit onderdeel</summary>
+<p>Verloop en keerpunten van de Tweede Wereldoorlog, Blitzkrieg, Stalingrad, D-Day, de bezetting van Nederland, NSB, censuur, persoonsbewijs, Jodenvervolging, Februaristaking, Westerbork, Holocaust, Shoah, onderduiken, Anne Frank, collaboratie en verzet, Hongerwinter, Indonesië onder Japan, romusha, bevrijding en herdenken. Met bronvragen.</p>
+<p>Geschiedenis · Tijd, samenleving en handel · vmbo</p>
+<p>Verwante onderdelen:</p>
+<ul><li><a href="../../geschiedenis/tijdreislab/index.html">Grenzen door de tijd</a></li><li><a href="../../geschiedenis/industriele-revolutie/index.html">Industriële revolutie</a></li><li><a href="../../geschiedenis/handelslab/index.html">Handelsroutes</a></li><li><a href="../../geschiedenis/stemrecht-en-grondwet/index.html">Stemrecht en grondwet</a></li><li><a href="../../geschiedenis/eerste-wereldoorlog/index.html">Eerste Wereldoorlog</a></li><li><a href="../../geschiedenis/interbellum/index.html">Interbellum en nazi-Duitsland</a></li></ul>
+</details>
+<!-- /over-dit-onderdeel -->
+<script type="module">
+import * as K from './kern.js';
+import {startLab} from '../../gedeeld/stappenlab.js';
+import {teken} from './beeld.js';
+import {WALK, DELEN} from './uitleg.js';
+import {HULP} from './uitleghulp.js';
+import {FOTO} from './fotos.js';
+const tijd = (k, label, L) => ({soort: 'schuif', k, label, min: 0, max: L.length - 1, step: 1, toon: i => L[i][0]});
+const kaart = (scene, L, m, toon, uit) => ({beeld: {scene, m, toon}, rijen: [['wanneer', L[m][0]], ['wat gebeurt er', L[m][1]]], titel: L[m][1], tekst: L[m][2], uit});
+const NAMEN = Object.entries(K.MENSEN).map(([id, m]) => [id, m[0]]);
+startLab({
+  app: 'tweede-wereldoorlog', kern: K, walk: WALK, delen: DELEN, hulp: HULP, teken,
+  vrij: {
+    woord: ['onderwerp', 'onderwerpen'],
+    begin: {scene: 'europa', e: 0, z: 0, n: 0, j: 0, r: 0, wie: 'kraan'},
+    scenes: [
+      {id: 'europa', n: 'De oorlog in Europa', t: 'Schuif door de tijd. Welke landen zijn bezet, en wanneer keert het?'},
+      {id: 'azie', n: 'De oorlog in Azië', t: 'Schuif door de tijd. Zoek Nederlands-Indië op de kaart.', min: 'gt'},
+      {id: 'nederland', n: 'Nederland bevrijd', t: 'Schuif door de laatste maanden van de oorlog. Welk deel wordt het laatst bevrijd?'},
+      {id: 'rechten', n: 'Rechten afgenomen', t: 'Schuif door de maatregelen tegen Joden in Nederland. Lees bij elke stap wat iemand niet meer kan.'},
+      {id: 'honger', n: 'Eten in de Hongerwinter', t: 'Schuif door de maanden. Hoeveel eten was er op de bon?'},
+      {id: 'mensen', n: 'Mensen en hun keuzes', t: 'Lees over echte mensen. Wat deden zij, en wat konden zij toen weten?'}
+    ],
+    bediening: (V, nv, s) => ({
+      europa: [tijd('e', 'Tijd', K.EUROPA_TIJD)], azie: [tijd('z', 'Tijd', K.AZIE_TIJD)], nederland: [tijd('n', 'Tijd', K.NL_TIJD)],
+      rechten: [{soort: 'schuif', k: 'j', label: 'Maatregel', min: 0, max: K.MAATREGELEN.length - 1, step: 1, toon: i => `${i + 1}, ${K.MAATREGELEN[i][0]}`}],
+      honger: [tijd('r', 'Tijd', K.RANTSOEN)], mensen: [{soort: 'lijst', k: 'wie', label: 'Kies een persoon', opties: NAMEN}]
+    })[s.id],
+    toestand: (V, nv, s) => {
+      if (s.id === 'europa') return kaart('europa', K.EUROPA_TIJD, V.e, [['Berlijn', 'Warschau'], ['Berlijn', 'Warschau'], ['Parijs', 'Londen'], ['Berlijn', 'Londen'], ['Moskou', 'Leningrad'], ['Stalingrad'], ['Stalingrad', 'Rome'], ['Normandie', 'Parijs'], ['Auschwitz', 'Berlijn'], ['Berlijn']][V.e], 'Tot eind 1942 groeit het bezette gebied. Daarna wordt het steeds kleiner. Stalingrad (1943) en D-Day (1944) zijn keerpunten.');
+      if (s.id === 'azie') return kaart('azie', K.AZIE_TIJD, V.z, [['PearlHarbor', 'Tokio', 'Batavia'], ['Batavia', 'Singapore', 'Tokio'], ['Hiroshima', 'Batavia']][V.z], 'Nederlands-Indië bleef tot het einde van de oorlog bezet. Daarom eindigde de oorlog daar pas op 15 augustus 1945.');
+      if (s.id === 'nederland') return kaart('nederland', K.NL_TIJD, V.n, [['Eindhoven', 'Arnhem', 'Amsterdam'], ['Arnhem', 'Amsterdam', 'Maastricht'], ['Groningen', 'Westerbork', 'Amsterdam'], ['Wageningen', 'Amsterdam']][V.n], 'De grote rivieren waren moeilijk over te steken. Daarom bleef het front daar een hele winter staan.');
+      if (s.id === 'rechten') { const [d, t] = K.MAATREGELEN[V.j]; return {beeld: {scene: 'maatregelen', m: V.j}, rijen: [['wanneer', d], ['maatregel', t]], titel: `${V.j + 1} van ${K.MAATREGELEN.length} maatregelen`, tekst: t, uit: 'Dit zijn veertien van de vele maatregelen. Elke stap maakte Joden meer alleen en makkelijker te vinden. In juli 1942 begonnen de deportaties.'}; }
+      if (s.id === 'honger') { const [d, k] = K.RANTSOEN[V.r]; return {beeld: {scene: 'rantsoen', m: V.r}, rijen: [['wanneer', d], ['op de bon', `ongeveer ${k.toLocaleString('nl-NL')} kilocalorie per dag`], ['deel van 2.000', `${Math.round(k / 20)}%`]], titel: `${d[0].toUpperCase() + d.slice(1)}: ongeveer ${k.toLocaleString('nl-NL')} kcal per dag`, tekst: V.r === 4 ? 'Na de bevrijding kwam er snel weer eten.' : 'Dit gold voor de steden in het westen.', uit: 'Een kilocalorie (kcal) zegt hoeveel energie eten geeft. Mensen zochten zelf extra eten bij boeren. Wie dat niet kon of geen geld had, had het het zwaarst.'}; }
+      const m = K.MENSEN[V.wie]; return {beeld: {scene: 'mens', id: V.wie}, rijen: m[2], titel: m[0], tekst: m[1], uit: m[3]};
+    }
+  },
+  start: () => ({beeld: {scene: 'europa', m: 5, toon: ['Stalingrad', 'Berlijn', 'Amsterdam']}, titel: 'Europa in oktober 1942', tekst: 'Het gebied van Duitsland is op zijn grootst.'})
+});
+document.getElementById('fotolijst').innerHTML = Object.values(FOTO).map(f => `<li>${f.alt} <a href="${f.pagina}">${f.maker}</a>, ${f.licentie}${f.licentielink ? ` (<a href="${f.licentielink}">licentie</a>)` : ''}. ${f.bewerking}</li>`).join('');
+</script>
+<script src="../../terug.js" defer></script>
+</body>
+</html>

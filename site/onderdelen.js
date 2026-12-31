@@ -408,6 +408,15 @@ window.ONDERDELEN = [
   },
   {
     vak: "geschiedenis", onderwerp: "geschiedenis",
+    titel: "Tweede Wereldoorlog en Holocaust", soort: "Lab",
+    schooltype: "vmbo", bouw: "bovenbouw", kwaliteitsstatus: "ontwikkeling",
+    tekst: "Volg de oorlog op de kaart. Leer over bezetting, de Holocaust, verzet en bevrijding.",
+    zoektekst: "Verloop en keerpunten van de Tweede Wereldoorlog, Blitzkrieg, Stalingrad, D-Day, de bezetting van Nederland, NSB, censuur, persoonsbewijs, Jodenvervolging, Februaristaking, Westerbork, Holocaust, Shoah, onderduiken, Anne Frank, collaboratie en verzet, Hongerwinter, Indonesië onder Japan, romusha, bevrijding en herdenken. Met bronvragen.",
+    plaatje: "img/tweede-wereldoorlog.jpg",
+    bestand: "geschiedenis/tweede-wereldoorlog/index.html"
+  },
+  {
+    vak: "geschiedenis", onderwerp: "geschiedenis",
     titel: "Koude Oorlog", soort: "Lab",
     schooltype: "vmbo", bouw: "bovenbouw", kwaliteitsstatus: "ontwikkeling",
     tekst: "Bekijk hoe Europa verdeeld raakte: Berlijn, de Muur, de Cubacrisis en de val van de Muur.",

@@ -3,6 +3,7 @@ import './hulpbeelden.js';
 const beeld = n => `<div data-uh-anim="${n}"></div>`;
 export const HULP = {
   vervolg: [
+    {naar: '../tweede-wereldoorlog/index.html', tekst: 'Tweede Wereldoorlog en Holocaust', waarom: 'Daar zie je hoe de oorlog en de Jodenvervolging verder gingen.'},
     {naar: '../tijdreislab/index.html', tekst: 'Grenzen door de tijd', waarom: 'Daar zie je hoe de kaart van Europa later weer veranderde.'},
     {naar: '../koude-oorlog/index.html', tekst: 'Koude Oorlog', waarom: 'Daar zie je wat de Sovjet-Unie en de Verenigde Staten na 1945 deden.'}
   ],
