@@ -18188,5 +18188,25 @@
       "geschiedenis/stemrecht-en-grondwet/index.html",
       "geschiedenis/stemrecht-en-grondwet/kern.js"
     ]
+  },
+  {
+    "id": "koude-oorlog-nieuw",
+    "publicatiedatum": null,
+    "titel": "Nieuw lab: Koude Oorlog",
+    "omschrijving": "Bekijk op de kaart hoe Europa verdeeld raakte tussen 1945 en 1991. Organiseer de luchtbrug naar West-Berlijn, volg de dertien dagen van de Cubacrisis en stem in de Veiligheidsraad. Met uitleg, foto’s uit die tijd en oefenvragen voor basis, kader en gl/tl.",
+    "vak": "geschiedenis",
+    "lab": "geschiedenis/koude-oorlog/index.html",
+    "onderdeel": null,
+    "url": "geschiedenis/koude-oorlog/index.html",
+    "type": "nieuw",
+    "prs": [
+      2918
+    ],
+    "status": "concept",
+    "publicatiebewijs": null,
+    "bewijsbestanden": [
+      "geschiedenis/koude-oorlog/index.html",
+      "geschiedenis/koude-oorlog/oefenen.js"
+    ]
   }
 ]

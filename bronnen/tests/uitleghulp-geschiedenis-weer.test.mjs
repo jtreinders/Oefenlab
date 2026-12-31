@@ -6,7 +6,7 @@ import { keur } from './animatie-keuring.mjs';
 globalThis.window = globalThis;
 globalThis.document ??= { getElementById: () => ({}), addEventListener() {} };
 const MAP = new URL('../../site/', import.meta.url);
-const LABS = ['geschiedenis/tijdreislab', 'geschiedenis/handelslab', 'geschiedenis/industriele-revolutie', 'aardrijkskunde/weerlab'], HULP = {};
+const LABS = ['geschiedenis/tijdreislab', 'geschiedenis/handelslab', 'geschiedenis/industriele-revolutie', 'geschiedenis/koude-oorlog', 'aardrijkskunde/weerlab'], HULP = {};
 await import(new URL('gedeeld/uitleghulp.js', MAP)); await import(new URL('gedeeld/scenebeeld.js', MAP));
 for (const l of LABS) HULP[l] = (await import(new URL(`${l}/uitleghulp.js`, MAP))).HULP;
 const A = window.UitlegHulp.animaties;
