@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html lang="nl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Koude Oorlog – blokken, Berlijn en de Cubacrisis | Oefenlab</title>
+<link rel="canonical" href="https://jtreinders.nl/geschiedenis/koude-oorlog/index.html">
+<meta name="description" content="Onderzoek hoe Europa verdeeld raakte: Berlijn, de Muur, de Cubacrisis, opstanden in het Oostblok en het einde van de Sovjet-Unie.">
+<link rel="icon" href="data:,">
+<link rel="stylesheet" href="../../gedeeld/oefenlab.css">
+<link rel="stylesheet" href="../../gedeeld/lab.css">
+<link rel="stylesheet" href="../lab.css">
+<style>[data-voor]{display:grid;gap:12px;margin-top:14px}[data-voor] p{margin:0}</style>
+<script src="../../gedeeld/onderwijsvisie.js" defer></script>
+<script src="../../gedeeld/niveau.js"></script>
+</head>
+<body data-vak="geschiedenis" data-lab="koude-oorlog">
+<div class="wrap">
+  <header class="top">
+    <div><h1 class="logo">Koude Oorlog <small>Twee blokken, van 1945 tot 1991</small></h1><oefenlab-visie></oefenlab-visie></div>
+    <div class="nivwrap"><span>niveau</span><div class="seg" id="niv" role="group" aria-label="Niveau"><button type="button" data-n="basis" aria-pressed="true">basis</button><button type="button" data-n="kader" aria-pressed="false">kader</button><button type="button" data-n="gt" aria-pressed="false">gl/tl</button></div></div>
+    <nav class="tabs" role="tablist" aria-label="Werkvorm">
+      <button type="button" role="tab" id="tab-vrij" data-tab="vrij" aria-controls="vrij" aria-selected="true">Vrij proberen</button>
+      <button type="button" role="tab" id="tab-uitleg" data-tab="uitleg" aria-controls="uitleg" aria-selected="false" tabindex="-1">Uitleg</button>
+      <button type="button" role="tab" id="tab-oefen" data-tab="oefen" aria-controls="oefen" aria-selected="false" tabindex="-1">Oefenen</button>
+    </nav>
+  </header>
+  <p id="simulatie-startmelding" role="status">De simulatie wordt geladen. Laad de pagina opnieuw als dit bericht blijft staan.</p>
+  <main>
+    <div class="layout">
+      <div>
+        <div class="left" id="oefen" role="tabpanel" aria-labelledby="tab-oefen" hidden></div>
+        <div class="left" id="vrij" role="tabpanel" aria-labelledby="tab-vrij"></div>
+        <div class="left" id="uitleg" role="tabpanel" aria-labelledby="tab-uitleg" hidden></div>
+      </div>
+      <figure class="viewer-card" id="viewer" style="margin:0">
+        <div class="stage" id="stage"><canvas id="beeld" width="780" height="438" role="img" aria-label="Kaart van Europa in de Koude Oorlog"></canvas></div>
+        <div class="vbar" id="beeldknoppen"></div>
+        <div class="legend lab-legend" id="legenda"></div>
+        <figcaption class="caption" id="caption" aria-live="polite"></figcaption>
+      </figure>
+    </div>
+    <details class="card docent uitklap" id="docent">
+      <summary>Voor de docent</summary>
+      <div id="bronnen"></div>
+    </details>
+  </main>
+  <nav class="linkregel" aria-label="Andere geschiedenislabs">
+    <a href="../tijdreislab/">Grenzen door de tijd</a>
+    <a href="../handelslab/">Handelsroutes</a>
+    <a href="../industriele-revolutie/">Industriële revolutie</a>
+  </nav>
+</div>
+<noscript>Schakel JavaScript in om dit onderdeel te gebruiken.</noscript>
+
+
+<!-- over-dit-onderdeel: gemaakt door tools/over_onderdeel.py -->
+<details class="over-onderdeel" style="max-width:68ch;margin:32px auto 16px;padding:0 16px;font-size:15px;line-height:1.5;color:#4a5568">
+<summary style="cursor:pointer;padding:12px 0">Over dit onderdeel</summary>
+<p>Zie op de kaart van 1945 tot 1991 hoe de NAVO en het Warschaupact ontstonden. Organiseer de luchtbrug naar West-Berlijn, vergelijk de raketten op Cuba en in Turkije en stem in de Veiligheidsraad van de VN. Met IJzeren Gordijn, Marshallplan, BRD, DDR, Hongaarse opstand, Praagse Lente, Gorbatsjov, glasnost en perestrojka.</p>
+<p>Geschiedenis · Tijd, samenleving en handel · vmbo</p>
+<p>Verwante onderdelen:</p>
+<ul><li><a href="../../geschiedenis/tijdreislab/index.html">Grenzen door de tijd</a></li><li><a href="../../geschiedenis/industriele-revolutie/index.html">Industriële revolutie</a></li><li><a href="../../geschiedenis/handelslab/index.html">Handelsroutes</a></li><li><a href="../../geschiedenis/stemrecht-en-grondwet/index.html">Stemrecht en grondwet</a></li></ul>
+</details>
+<!-- /over-dit-onderdeel -->
+<script src="../../simulatie-start.js" data-module="./app.js" defer></script>
+<script src="../../terug.js" defer></script>
+</body>
+</html>

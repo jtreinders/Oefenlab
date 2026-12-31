@@ -117,6 +117,20 @@ function write(key, value) {
 const supportNames = ['Zelfstandig','Minder hulp','Met hulp'];
 const esc = text => String(text).replace(/[&<>"]/g,c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
 
+/** Alleen wat bij het niveau hoort. `min` is het laagste niveau waarop een stap, niveau of vraag voorkomt; zonder `min` geldt het altijd. */
+export function pastBij(item, level, niveaus) {
+  const rang = id => niveaus.findIndex(niveau => niveau.id === id);
+  return !item.min || rang(level) >= rang(item.min);
+}
+
+/** Het leerpad van een niveau: onderdelen en vragen die te hoog zijn, vallen weg. */
+export function levelsVoor(levels, level, niveaus) {
+  return levels.filter(item => pastBij(item,level,niveaus))
+    .map(item => ({...item,tasks:item.tasks.filter(task => pastBij(task,level,niveaus))}));
+}
+
+/* Extra mogelijkheden voor een lab (zie koude-oorlog/): app.niveaus met eigen niveaus en knoppen in #niv,
+   app.delen met onderdelen van de uitleg ([{id, naam, min?}], en deel: 'id' bij elke les), en `min` bij een les, niveau of vraag. */
 export function mount(app) {
   const tabs = [...document.querySelectorAll('[role=tab]')];
   const panels = Object.fromEntries(tabs.map(tab => [tab.dataset.tab,document.getElementById(tab.getAttribute('aria-controls'))]));
@@ -129,17 +143,25 @@ export function mount(app) {
   const progress = key+'-voortgang';
   const stored = read(progress,{});
   const best = stored && stored.v === 2 ? stored : {v:2};
-  best.basis ??= {};
-  best.verdieping ??= {};
   const free = app.restore(read(settings,{}));
-  const levels = app.levels;
   /* Eén niveaukeuze voor de hele site (gedeeld/niveau.js). De ids basis en verdieping blijven, zodat voortgang en instellingen blijven werken. */
-  const NIVEAUS = [{id: 'basis', naam: 'vmbo'}, {id: 'verdieping', naam: 'havo/vwo', extra: app.extra || 'een verdieping bij de uitleg en een extra stap bij de opdrachten'}];
+  const NIVEAUS = app.niveaus ?? [{id: 'basis', naam: 'vmbo'}, {id: 'verdieping', naam: 'havo/vwo', extra: app.extra || 'een verdieping bij de uitleg en een extra stap bij de opdrachten'}];
+  for (const {id} of NIVEAUS) best[id] ??= {};
   let level = free.level = window.Niveau.start(NIVEAUS,free.level);
+  let levels = levelsVoor(app.levels,level,NIVEAUS);
+  let deel = null;
+  const delen = () => (app.delen ?? []).filter(item => pastBij(item,level,NIVEAUS));
+  const alleLessen = () => app.lessons.filter(item => pastBij(item,level,NIVEAUS));
+  const lessen = () => {
+    if (!app.delen) return alleLessen();
+    if (!delen().some(({id}) => id === deel)) deel = delen()[0].id;
+    return alleLessen().filter(item => item.deel === deel);
+  };
+  const nivlabel = item => app.niveaus ? window.Niveau.label(NIVEAUS,level,id => pastBij(item,id,NIVEAUS)) : '';
   let mode = '';
   let step = 0;
   let round = null;
-  const rounds = {basis:null,verdieping:null};
+  const rounds = Object.fromEntries(NIVEAUS.map(({id}) => [id,null]));
   let timer = null;
   let activeAnimation = null;
   let frame = null;
@@ -224,7 +246,7 @@ export function mount(app) {
   const activeStep = () => currentSteps()[round?.stepIndex] ?? null;
 
   function displayState() {
-    if (mode === 'uitleg') return app.lessons[step].state;
+    if (mode === 'uitleg') return lessen()[step].state;
     if (mode === 'oefen') {
       const task = currentTask();
       if (!task) return null;
@@ -340,41 +362,56 @@ export function mount(app) {
   }
 
   const levelSelect = $('#niveau');
-  levelSelect.value = level;
-  window.Niveau.regel(NIVEAUS,level);
-  levelSelect.addEventListener('change',() => {
+  const levelButtons = [...document.querySelectorAll('#niv button')];
+  function kiesNiveau(id) {
+    stop();
+    const les = lessen()[step]?.id;
     rounds[level] = round;
-    free.level = level = levelSelect.value;
+    free.level = level = id;
+    levels = levelsVoor(app.levels,level,NIVEAUS);
     round = rounds[level];
+    step = Math.max(0,lessen().findIndex(item => les && item.id === les));
+    toonNiveau();
     window.Niveau.bewaar(NIVEAUS,level);
     window.Niveau.regel(NIVEAUS,level);
     write(settings,free);
     if (mode === 'oefen') renderPractice();
     if (mode === 'uitleg') renderLesson();
     api.refresh();
-  });
+  }
+  function toonNiveau() {
+    if (levelSelect) levelSelect.value = level;
+    for (const knop of levelButtons) knop.setAttribute('aria-pressed',String(knop.dataset.n === level));
+  }
+  toonNiveau();
+  window.Niveau.regel(NIVEAUS,level);
+  levelSelect?.addEventListener('change',() => kiesNiveau(levelSelect.value));
+  for (const knop of levelButtons) knop.addEventListener('click',() => kiesNiveau(knop.dataset.n));
 
   /* ---------- Uitleg ---------- */
 
   function renderLesson() {
-    const lesson = app.lessons[step];
+    const lessons = lessen();
+    const lesson = lessons[step];
     const panel = panels.uitleg;
     const term = lesson.term ? `<p class="perspectief"><strong>${lesson.term[0]}</strong>: ${lesson.term[1]}</p>` : '';
     panel.innerHTML = `<section class="card walk" aria-label="Stap voor stap">
       <h2>Stap voor stap</h2>
-      <div class="lab-controls" role="group" aria-label="Kies een stap">
-      ${app.lessons.map((item,index) => `<button class="chipbtn" type="button" data-step="${index}" aria-pressed="${index===step}">${index+1}. ${item.short}</button>`).join('')}
+      ${app.delen ? `<select data-onderdeel aria-label="Kies een onderdeel">${delen().map(({id,naam}) => `<option value="${id}" ${id===deel?'selected':''}>${naam}</option>`).join('')}</select>
+      <div class="wprog">Stap ${step+1} van ${lessons.length}<span class="wdots">${lessons.map((item,index) => `<button type="button" data-step="${index}" aria-label="Stap ${index+1}: ${item.short}" ${index===step?'aria-current="step" class="on"':index<step?'class="done"':''}></button>`).join('')}</span></div>`
+      : `<div class="lab-controls" role="group" aria-label="Kies een stap">
+      ${lessons.map((item,index) => `<button class="chipbtn" type="button" data-step="${index}" aria-pressed="${index===step}">${index+1}. ${item.short}</button>`).join('')}
       </div>
-      <p class="small">Stap ${step+1} van ${app.lessons.length}</p>
-      <div class="wstep"><h3>${lesson.title}</h3><p>${lesson.text}</p>${term}
+      <p class="small">Stap ${step+1} van ${lessons.length}</p>`}
+      <div class="wstep"><h3>${lesson.title}${nivlabel(lesson)}</h3><p>${typeof lesson.text === 'function' ? lesson.text(level) : lesson.text}</p>${term}
       ${lesson.look ? `<p class="hand"><strong>Kijk in het beeld:</strong> ${lesson.look}</p>` : ''}
       ${level === 'verdieping' && lesson.advanced ? `<p><strong>Verdieping.</strong> ${lesson.advanced}</p>` : ''}</div>
-      ${app.hulp ? window.UitlegHulp.html(lesson.id,app.hulp,{titel:lesson.title,laatste:step === app.lessons.length-1}) : ''}
+      ${app.hulp ? window.UitlegHulp.html(lesson.id,app.hulp,{titel:lesson.title,laatste:lesson.id === alleLessen().at(-1).id}) : ''}
       <div class="lab-controls">${button('lesson-prev','← Vorige')}${button('lesson-next','Volgende →',true)}
-      <button type="button" class="btn sec" data-action="lesson-play" data-play="lesson" data-label="Speel alles af">Speel alles af</button></div>
-      </section>${app.reference}`;
+      ${app.delen ? '' : '<button type="button" class="btn sec" data-action="lesson-play" data-play="lesson" data-label="Speel alles af">Speel alles af</button>'}</div>
+      </section>${typeof app.reference === 'function' ? app.reference(level) : app.reference}`;
     $('[data-action=lesson-prev]',panel).disabled = step === 0;
-    $('[data-action=lesson-next]',panel).disabled = step === app.lessons.length-1;
+    $('[data-action=lesson-next]',panel).disabled = step === lessons.length-1;
     updatePlayButtons();
   }
 
@@ -387,6 +424,22 @@ export function mount(app) {
     (target?.disabled ? $('.wstep h3',panels.uitleg) : target)?.focus();
   }
 
+  /** Naar een stap uit een ander onderdeel, bijvoorbeeld vanuit een hulptekst. */
+  function naarLes(id) {
+    const les = alleLessen().find(item => item.id === id);
+    if (!les) return false;
+    deel = les.deel ?? null;
+    step = lessen().indexOf(les);
+    return true;
+  }
+
+  panels.uitleg.addEventListener('change',event => {
+    if (!event.target.matches('[data-onderdeel]')) return;
+    stop();
+    deel = event.target.value;
+    go(0,'[data-onderdeel]');
+  });
+
   panels.uitleg.addEventListener('click',event => {
     const control = event.target.closest('button');
     if (!control) return;
@@ -398,11 +451,11 @@ export function mount(app) {
       stop();
       go(+control.dataset.step,`[data-step="${control.dataset.step}"]`);
     } else if (control.dataset.action === 'lesson-play') {
-      if (activeAnimation !== 'lesson' && step === app.lessons.length-1) go(0,'[data-play=lesson]');
+      if (activeAnimation !== 'lesson' && step === lessen().length-1) go(0,'[data-play=lesson]');
       api.sequence('lesson',6000,() => {
         const focus = document.activeElement?.dataset.play === 'lesson' ? '[data-play=lesson]' : null;
-        go(Math.min(app.lessons.length-1,step+1),focus);
-        if (step === app.lessons.length-1) stop();
+        go(Math.min(lessen().length-1,step+1),focus);
+        if (step === lessen().length-1) stop();
       });
     } else if (control.dataset.action) {
       stop();
@@ -413,7 +466,7 @@ export function mount(app) {
   panels.uitleg.addEventListener('keydown',event => {
     if (!['ArrowLeft','ArrowRight'].includes(event.key) || event.target.closest('select,input')) return;
     const next = step+(event.key==='ArrowRight'?1:-1);
-    if (next < 0 || next >= app.lessons.length) return;
+    if (next < 0 || next >= lessen().length) return;
     event.preventDefault();
     stop();
     go(next,'[data-action="lesson-next"]');
@@ -435,7 +488,7 @@ export function mount(app) {
         const size = index < levels.length ? Math.min(ROUND,item.tasks.length) : MIX_ROUND;
         return `<li class="${done.mastered?'mastered':''} ${position===next?'next':''}">
           <span class="lvnum" aria-hidden="true">${done.mastered?'✓':position+1}</span>
-          <span class="lvtxt"><strong>${item.title}</strong><span class="small">${item.text}</span></span>
+          <span class="lvtxt"><strong>${item.title}${item.tasks ? nivlabel(item) : ''}</strong><span class="small">${item.text}</span></span>
           <span class="lvact"><span class="small">${done.mastered?'Beheerst · ':''}Beste: ${done.best} van ${size}</span>
           <button class="btn sec" type="button" data-action="start" data-level="${index}" aria-label="Start ${esc(item.title)}">${done.best?'Opnieuw':'Start'}</button></span>
         </li>`;}).join('')}</ol></section>`;
@@ -762,13 +815,11 @@ export function mount(app) {
     $(`[data-form="${round.stepIndex}"] input[value="${index}"]`,practice)?.focus();
   });
 
-  if (app.hulp) window.UitlegHulp.koppel({gaNaar:id => { stop(); go(app.lessons.findIndex(lesson => lesson.id === id)); }});
+  if (app.hulp) window.UitlegHulp.koppel({gaNaar:id => { stop(); if (naarLes(id)) go(step); }});
   panels.vrij.innerHTML = app.explore;
   app.bind(panels.vrij,api);
   app.attach?.(api);
   const preferred = new URLSearchParams(location.search).get('werkvorm');
   const terug = app.hulp ? window.UitlegHulp.hervat() : null;
-  const vervolg = terug ? app.lessons.findIndex(lesson => lesson.id === terug) : -1;
-  if (vervolg >= 0) step = vervolg;
-  switchMode(vervolg >= 0 ? 'uitleg' : Object.hasOwn(panels,preferred) ? preferred : 'vrij');
+  switchMode(terug && naarLes(terug) ? 'uitleg' : Object.hasOwn(panels,preferred) ? preferred : 'vrij');
 }
