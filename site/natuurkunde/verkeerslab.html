@@ -73,9 +73,9 @@ body[data-alleen2d="ja"] .ol-ruimte-keuze{display:none}
         <section class="card"><div class="kop"><h2>Vrij proberen</h2>
           <details class="info"><summary aria-label="Wat doe je hier?"><span aria-hidden="true">?</span></summary><div><p>Kies een onderdeel. Bij <b>Reageren en remmen</b> rijd je zelf en druk je op <b>Remmen</b> (of de spatiebalk) zodra STOP verschijnt. Bij de andere onderdelen stel je iets in en kijk je wat er gebeurt.</p></div></details></div>
           <p>Hier zijn geen opgaven en geen score.</p>
-          <div class="pick"><div class="picklabel">Kies een onderdeel <span>(5 onderdelen)</span></div>
+          <div class="pick"><div class="picklabel">Kies een onderdeel <span>(6 onderdelen)</span></div>
             <div class="pickrow"><button type="button" class="btn sec" id="dvor" aria-label="Vorig onderdeel">←</button>
-              <select id="deel" aria-label="Onderdeel"><option value="remmen">Reageren en remmen</option><option value="twee">Afstand houden: de tweesecondenregel</option><option value="apk">Remtest (APK), banden en wegdek</option><option value="botsing">Botsing: kreukelzone, gordel en airbag</option><option value="veilig">Een veilige snelheid kiezen</option></select>
+              <select id="deel" aria-label="Onderdeel"><option value="remmen">Reageren en remmen</option><option value="twee">Afstand houden: de tweesecondenregel</option><option value="apk">Remtest (APK), banden en wegdek</option><option value="botsing">Botsing: kreukelzone, gordel en airbag</option><option value="hoofdsteun">Van achteren aangereden: de hoofdsteun</option><option value="veilig">Een veilige snelheid kiezen</option></select>
               <button type="button" class="btn sec" id="dvol" aria-label="Volgend onderdeel">→</button></div></div>
         </section>
 
@@ -128,6 +128,14 @@ body[data-alleen2d="ja"] .ol-ruimte-keuze{display:none}
           <div id="bres"></div>
         </section>
 
+        <section class="card vrijdeel" id="deel-hoofdsteun" hidden><h2>Van achteren aangereden</h2>
+          <p>Je staat stil. Een andere auto rijdt achterop. Jouw auto schiet naar voren. Wat doet je hoofd?</p>
+          <label for="hsteun">Hoofdsteun</label><select id="hsteun"><option value="goed">goed afgesteld</option><option value="laag" selected>te laag</option><option value="geen">geen hoofdsteun</option></select>
+          <div class="schuif"><span><label for="hv">Jouw auto krijgt een snelheid van</label><output id="ohv"></output></span><input type="range" id="hv" min="5" max="30" step="5" value="15"></div>
+          <div class="actions"><button type="button" class="btn" id="hgo">▶ Botsproef (slow motion)</button></div>
+          <div id="hres" aria-live="polite"></div>
+        </section>
+
         <section class="card vrijdeel" id="deel-veilig" hidden><h2>Kies een veilige snelheid</h2>
           <p>Een goede automobilist rijdt niet te snel. Let op het soort weg, het andere verkeer en de omstandigheden. Kun je stoppen binnen de afstand die je kunt overzien?</p>
           <label for="vweg">Soort weg</label><select id="vweg"><option value="30">woonwijk (max. 30 km/h)</option><option value="50" selected>in de bebouwde kom (max. 50 km/h)</option><option value="80">buitenweg (max. 80 km/h)</option><option value="100">snelweg (max. 100 km/h)</option></select>
@@ -170,6 +178,7 @@ body[data-alleen2d="ja"] .ol-ruimte-keuze{display:none}
     <p><b>Aansluiting.</b> NaSk1 leerjaar 4 vmbo-GT (TL): stopafstand (reactieafstand + remweg, eenparig vertraagd) en veiligheid in het verkeer (veilige snelheid, tweesecondenregel, APK-remvertraging ≥ 5,8 m/s², kooiconstructie, kreukelzone, gordel en airbag). Via massa en remkracht ook a = F / m.</p>
     <p><b>Model.</b> Reageren: constante snelheid. Remmen: constante vertraging tot stilstand. Remweg = v<sub>gem</sub> · t = v² / (2a). Vlakke weg, geen remopbouwtijd. De remvertraging per wegdek (droog 8, nat 5,5, sneeuw 2,5, ijzel 1 m/s²) en de factoren voor versleten remmen (× 0,6) en banden (× 0,7) zijn onderwijswaarden, geen meetgegevens. Botsing: de inzittende remt gelijkmatig af over kreukelzone (0,6 m; stijve auto 0,1 m) + rek van de gordel (0,2 m) + airbag (0,25 m); zonder gordel raakt hij het stuur pas als de auto al stilstaat. a = v² / (2s), F = m · a. Sterk vereenvoudigd.</p>
     <p><b>Beeld.</b> Voertuigen uit <code>gedeeld/voertuigen.js</code>. De afstandsschaal past bij de grootte van het voertuig (auto 30, fiets 50, hardloper 55, trein 12 beeldpunten per meter). Daardoor zie je echt verschil tussen langzaam en snel. Paaltjes langs de weg staan om de 10 m (trein: 50 m). Snel draaiende wielen worden onscherp getekend, anders lijken ze stil te staan of achteruit te draaien.</p>
+    <p><b>Hoofdsteun.</b> Een vereenvoudigd model. De auto krijgt zijn snelheid in 0,1 s, met een constante versnelling. De romp beweegt mee met de stoel. Het hoofd blijft door traagheid achter, tot de nek of de hoofdsteun het meeneemt. De hoeken van de nek zijn gekozen om het verschil te laten zien. Het zijn geen meetwaarden en ze voorspellen geen letsel.</p>
     <p><b>Leerpad.</b> Acht onderdelen, rondes van 6, 5 foutloos = beheerst. Daaronder de zeven oorspronkelijke onderzoeken met de rijsimulator (voortgang blijft bewaard onder <code>verkeerslab_completed</code>). Reactiemetingen blijven alleen tijdens de sessie.</p>
     <p><b>Niveau vwo 3.</b> Kies rechtsboven <i>vwo 3</i>. Het leerpad krijgt dan drie extra onderdelen over veiligheid in het verkeer: botsingstijd met F = m · Δv / Δt (paal, inzittende, kreukelzone, vangnet), helm en druk (p = F / A in Pa, cm² omrekenen; schuim én schaal) en de remweg in één stap met v² / (2a), ook terugrekenen vanuit een remspoor. <code>?niveau=vwo3</code> opent het lab op dat niveau; <code>#niveau11</code> tot en met <code>#niveau13</code> starten direct een vwo-ronde. Alle opgaven zijn zelf gemaakt.</p>
   </details>

@@ -76,6 +76,7 @@
     <p><b>Leerstof.</b> Syllabus NaSk1 vmbo (energie en elektriciteit) en de Binas van elk niveau. Vmbo-basis: tabel 9 en 10 (E = P × t, P = U × I, η = (E<sub>nuttig</sub> : E<sub>totaal</sub>) × 100%). Vmbo-kgt: tabel 10 nr. 5 (rendement) en tabel 12 nr. 2–3 (P = U · I, E = P · t). Havo/vwo: tabel 35A4 en 35D1. De schrijfwijze per niveau is dezelfde als in Rekenen met formules.</p>
     <p><b>Havo/vwo-extra.</b> Windvermogen P = ½ · ρ · A · v³ staat in tabel 35A4 in de kolom <i>overige</i> (geen examenformule). U = ΔE / Q staat in 35D1 (kolom vwo). De dichtheid van lucht wordt in de opgaven gegeven (1,2 kg/m³).</p>
     <p><b>Voorbeeldwaarden.</b> De vermogens van apparaten en de rendementen in de energiestroomdiagrammen zijn ronde voorbeeldwaarden om mee te rekenen, geen metingen of Binaswaarden. De stroomprijs is in Vrij proberen instelbaar en in opgaven altijd gegeven.</p>
+    <p><b>Lampen.</b> Bij ongeveer evenveel licht: 60, 13 en 8 W, afgeleid van de verhouding bij <a href="https://www.test-aankoop.be/woning-energie/ledlampen/dossier/voordelen-van-ledlampen-duurzaam-besparen">Test-Aankoop</a> (400 lumen: 40, 9 en 5 W). Branduren volgens de <a href="https://www.nsvv.nl/wp-content/uploads/2015/04/EG.04.15.LEDverlichting1.pdf">NSVV</a>: gloeilamp ongeveer 1000, spaarlamp 6000 tot 10 000 en led ongeveer 15 000 uur. De rendementen zijn rond en verschillen per lamp.</p>
     <p><b>Groep.</b> Model: één groep van 230 V met een zekering van 16 A (3680 W). Echte installaties verschillen.</p>
     <p><b>kWh-meter.</b> In het beeld loopt 1 seconde als 1 uur. Met <i>Pauzeren</i> of bij "minder beweging" staat de meter stil. Bij een vraag loopt de meter pas na je antwoord.</p>
   </details>
@@ -115,11 +116,11 @@ function tekst(x,y,t,k=INK,a='middle',s=13,extra=''){return `<text x="${f1(x)}" 
 /* =====================================================================
    HET BEELD
    ===================================================================== */
-const STD={scene:'huis',aan:[],meter:true,stroom:null,verberg:false,in:false,nut:false,verlies:false,U:230,I:1,naam:null,lading:false,onbekend:[],v:8,d:40,klaar:false,stil:false,uren:{}};
+const STD={scene:'huis',aan:[],meter:true,stroom:null,verberg:false,in:false,nut:false,verlies:false,U:230,I:1,naam:null,lading:false,onbekend:[],v:8,d:40,klaar:false,stil:false,uren:{},lampUren:4};
 let B={...STD};
 function zetBeeld(o){B={...STD,...o};tekenBeeld();}
 function tekenBeeld(){
-  ({huis:tekenHuis,stroom:tekenStroom,kring:tekenKring,wind:tekenWind})[B.scene]();
+  ({huis:tekenHuis,stroom:tekenStroom,kring:tekenKring,wind:tekenWind,lampen:tekenLampen})[B.scene]();
   svg.classList.toggle('gepauzeerd',PAUZE);
 }
 
@@ -231,6 +232,25 @@ function tekenKring(){
   svg.setAttribute('aria-label',`Stroomkring met een ${net?'stopcontact':'batterij'} van ${komma(U)} V${verb('I')?'':` en een stroom van ${komma(I)} A`}.`);
 }
 
+/* ---------- drie lampen met evenveel licht ---------- */
+function tekenLampen(){
+  let g=`<rect x="10" y="10" width="${W-20}" height="${H-20}" rx="12" fill="#f8fafc" stroke="#e2e8f0"/>`+tekst(W/2,H-46,'Ongeveer evenveel licht',INK,'middle',16,'font-weight="700"');
+  K.LAMPEN.forEach((l,i)=>{
+    const x=118+i*202,y=92,j=K.lampJaar(l,B.lampUren),s=`stroke="${INK}" stroke-width="2.2" stroke-linejoin="round" stroke-linecap="round"`,vol=150,b=vol*l.P/60,licht=b*l.eta/100;
+    g+=`<circle cx="${x}" cy="${y}" r="42" fill="${LICHT}" opacity=".5"/>`;
+    g+={gloei:`<circle cx="${x}" cy="${y-4}" r="21" fill="#fffbe6" ${s}/><path d="M${x-7} ${y+14}V${y-2}l3.5 -7l3.5 7l3.5 -7l3.5 7V${y+14}" fill="none" stroke="${VAK}" stroke-width="2"/>`,
+      spaar:`<path d="M${x-15} ${y+15}V${y-20}q5 -10 10 0V${y+15}M${x-3} ${y+15}V${y-24}q5 -10 10 0V${y+15}M${x+9} ${y+15}V${y-20}q4 -8 8 0V${y+15}" fill="#fffbe6" ${s}/>`,
+      led:`<path d="M${x-21} ${y-2}a21 21 0 0 1 42 0z" fill="#fffbe6" ${s}/><path d="M${x-21} ${y-2}h42l-9 18h-24z" fill="#e2e8f0" ${s}/><path d="M${x-9} ${y+2}l3 11M${x} ${y+2}v11M${x+9} ${y+2}l-3 11" stroke="${INK}" stroke-width="1.5"/>`}[l.id];
+    g+=`<path d="M${x-10} ${y+16}h20v12l-5 6h-10l-5 -6z" fill="#cbd5e1" ${s}/>`;
+    g+=[0,1,2].map(q=>`<path d="M${x-26+q*26} ${y-50}v-10" stroke="#c98500" stroke-width="3" stroke-linecap="round" class="stroomlijn"/>`).join('');
+    g+=tekst(x,152,l.naam,INK,'middle',16,'font-weight="700"')+tekst(x,174,`${l.P} W`,VAK,'middle',18,'font-weight="700"');
+    g+=`<rect x="${f1(x-b/2)}" y="186" width="${f1(licht)}" height="20" fill="${NUT}"/><rect x="${f1(x-b/2+licht)}" y="186" width="${f1(b-licht)}" height="20" fill="${VERLIES}"/><rect x="${f1(x-b/2)}" y="186" width="${f1(b)}" height="20" fill="none" stroke="${INK}" stroke-width="1.5"/>`;
+    g+=tekst(x,228,`${l.eta}% wordt licht`,INK,'middle',14)+tekst(x,250,`${komma(l.leven)} branduren`,INK,'middle',14)+(B.klaar||TAB==='vrij'?tekst(x,282,`${komma(j.kwh)} kWh per jaar`,VAK,'middle',15,'font-weight="700"'):'');
+  });
+  g+=tekst(W/2,H-24,`${komma(B.lampUren)} uur per dag aan`,GRIJS,'middle',14);
+  svg.innerHTML=g;svg.setAttribute('aria-label','Drie lampen met evenveel licht. '+K.LAMPEN.map(l=>`${l.naam}: ${l.P} watt, ${l.eta} procent wordt licht, ${l.leven} branduren`).join('. ')+'.');
+}
+
 /* ---------- windmolen ---------- */
 function tekenWind(){
   const v=B.v,d=B.d,A=Math.PI*(d/2)**2,P=K.windvermogen(K.RHO_LUCHT,A,v);
@@ -292,11 +312,12 @@ document.querySelectorAll('#niv button').forEach(b=>b.onclick=()=>{NIV=b.dataset
 const SCENES=[
   {id:'huis',n:'Apparaten in huis',t:'Zet apparaten aan en uit. Kijk hoe snel de kWh-meter loopt en wat het per jaar kost.'},
   {id:'stroom',n:'Energiestroom en rendement',t:'Kies een apparaat. Zie hoeveel energie nuttig is en hoeveel warmte wordt.'},
+  {id:'lampen',n:'Lampen vergelijken',t:'Vergelijk een gloeilamp, een spaarlamp en een ledlamp met evenveel licht.'},
   {id:'kring',n:'Spanning, stroom en vermogen',t:'Kies een spanning en verander de stroom. Het vermogen is P = U × I.'},
   {id:'wind',n:'Windmolen',t:'Verander de windsnelheid en de grootte van de wieken.',min:'hv'},
 ];
 let V=lees('vrij',null)||{};
-V={i:0,aan:['led','tv'],uren:{},keuze:'led',prijs:0.3,stroom:'gloei',Ein:1000,U:230,I:2,v:8,d:40,legUit:false,...V};
+V={i:0,aan:['led','tv'],uren:{},keuze:'led',prijs:0.3,stroom:'gloei',Ein:1000,U:230,I:2,v:8,d:40,lu:4,legUit:false,...V};
 {const i=SCENES.findIndex(s=>s.id===zoek.get('scene'));if(i>=0)V.i=i;}
 const uren=id=>V.uren[id]??K.apparaat(id).uren;
 function kiesScene(i){V.i=i;V.legUit=false;bewaar('vrij',V);renderVrij();}
@@ -318,6 +339,8 @@ function renderVrij(){
   if(s.id==='stroom')bed=`<div class="schuif"><label for="kiesstroom">Apparaat</label><select id="kiesstroom">${K.STROMEN.map(x=>`<option value="${x.id}" ${x.id===V.stroom?'selected':''}>${x.naam}</option>`).join('')}</select></div>
       <div class="schuif"><label for="sein">Energie erin: <span class="waarde" id="seinw"></span></label><input type="range" id="sein" min="100" max="5000" step="100"></div>
       <p class="formule">${K.formule('rendement',NIV)}</p>`;
+  if(s.id==='lampen')bed=`<div class="schuif"><label for="slu">Aan per dag: <span class="waarde" id="sluw"></span></label><input type="range" id="slu" min="1" max="12" step="1"></div>
+      <div class="schuif"><label for="sprijs">Stel: stroom kost <span class="waarde" id="sprijsw"></span> per kWh</label><input type="range" id="sprijs" min="0.1" max="0.6" step="0.01"></div>`;
   if(s.id==='kring')bed=`<div class="knoprij"><span class="seg" role="group" aria-label="Spanning">${[1.5,4.5,12,230].map(u=>`<button type="button" data-u="${u}" aria-pressed="${V.U===u}">${komma(u)} V</button>`).join('')}</span></div>
       <div class="schuif"><label for="si">Stroomsterkte I: <span class="waarde" id="siw"></span></label><input type="range" id="si" min="0.1" max="${V.U>=100?20:6}" step="0.1"></div>
       <p class="formule">${K.formule('elvermogen',NIV)}</p>`;
@@ -347,6 +370,7 @@ function renderVrij(){
   schuif('#sprijs','prijs',x=>V.prijs=x);
   schuif('#sein','Ein',x=>V.Ein=x);
   schuif('#si','I',x=>V.I=x);
+  schuif('#slu','lu',x=>V.lu=x);
   schuif('#swv','v',x=>V.v=x);
   schuif('#swd','d',x=>V.d=x);
   if($('#kiesstroom'))$('#kiesstroom').onchange=e=>{V.stroom=e.target.value;vrijBij();};
@@ -383,6 +407,14 @@ function vrijBij(){
     uit=`Het vermogen is spanning maal stroomsterkte: P = ${komma(V.U)}${K.maal(NIV)}${komma(V.I)} = <b>${komma(P)} W</b>.${isHV()?` Spanning is energie per lading: elke coulomb krijgt ${komma(V.U)} J. Er gaan ${komma(V.I)} C per seconde, dus ${komma(P)} J per seconde.`:''}${V.U>=100?' Een groep in de meterkast kan 16 A aan. Bij 230 V is dat 3680 W.':''}`;
     legenda([[VAK,'stroom']]);
   }
+  if(s.id==='lampen'){
+    zetBeeld({scene:'lampen',lampUren:V.lu,klaar:true});$('#sluw').textContent=V.lu+' uur';$('#sprijsw').textContent=K.euro(V.prijs);
+    const J=K.LAMPEN.map(l=>K.lampJaar(l,V.lu));
+    rijen=K.LAMPEN.map((l,i)=>[l.naam[0].toUpperCase()+l.naam.slice(1),`${K.euro(J[i].kwh*V.prijs)} per jaar, gaat ${(j=>j<1.95?komma(Math.round(j*12))+' maanden':komma(Math.round(j))+' jaar')(l.leven/365/V.lu)} mee`]);
+    cap=['Evenveel licht, minder energie',`De ledlamp bespaart ${komma(J[0].kwh-J[2].kwh)} kWh per jaar vergeleken met de gloeilamp.`];
+    uit='Een gloeilamp maakt licht met een gloeiend hete draad. Bijna alle energie wordt <b>warmte</b>. Een <b>spaarlamp</b> maakt licht met een gas en een lichtgevende laag. Een <b>ledlamp</b> gebruikt een halfgeleider. Die twee worden veel minder heet.';
+    legenda([[NUT,'licht'],[VERLIES,'warmte']]);
+  }
   if(s.id==='wind'){
     zetBeeld({scene:'wind',v:V.v,d:V.d,klaar:true});$('#swvw').textContent=komma(V.v)+' m/s';$('#swdw').textContent=komma(V.d)+' m';
     const A=Math.PI*(V.d/2)**2,P=K.windvermogen(K.RHO_LUCHT,A,V.v);
@@ -409,6 +441,7 @@ const WALK=[
   {id:'p-is-ui',t:'P = U × I',p:'Het vermogen hangt af van de <b>spanning</b> U (in volt) en de <b>stroomsterkte</b> I (in ampère): <b>P = U × I</b>. Een waterkoker van 2200 W op 230 V: I = 2200 : 230 = 9,6 A.',b:{scene:'kring',U:230,I:9.6,naam:'waterkoker'}},
   {id:'groepen',t:'Groepen en zekeringen',min:'kb',p:'In de meterkast zitten groepen. Een groep kan bijvoorbeeld <b>16 A</b> aan. Zet je te veel tegelijk aan, dan wordt de stroom te groot en slaat de zekering door.',b:{scene:'huis',aan:['waterkoker','wasmachine','stofzuiger']}},
   {id:'rendement',t:'Rendement',p:'Het <b>rendement</b> η zegt welk deel nuttig is. Een elektromotor maakt van 1000 J er 800 J beweging van: η = 800 : 1000 × 100% = 80%.',b:{scene:'stroom',stroom:{...K.STROMEN[2],Ein:1000}}},
+  {id:'lampen',t:'Zuinige lampen',p:'Een gloeilamp maakt vooral warmte. Een <b>spaarlamp</b> geeft evenveel licht met veel minder energie. Een <b>ledlamp</b> is nog zuiniger. Het <b>rendement</b> is dus hoger. Zuinige lampen gaan ook langer mee. Dat heet de <b>levensduur</b>.',b:{scene:'lampen'}},
   {id:'spanning',t:'Spanning is energie per lading',min:'hv',p:'Een spanning van 1 V betekent: elke coulomb lading krijgt 1 J. <b>U = ΔE / Q</b>. Met I coulomb per seconde geeft dat P = U · I joule per seconde.',b:{scene:'kring',U:12,I:2,naam:'lampje',lading:true}},
   {id:'wind',t:'Windvermogen',min:'hv',p:'De wind heeft vermogen <b>P = ½ · ρ · A · v³</b>. Omdat v tot de derde macht staat, geeft een twee keer zo hoge windsnelheid acht keer zoveel vermogen.',b:{scene:'wind',v:8,d:80}},
 ];
@@ -434,7 +467,7 @@ function renderUitleg(){
 }
 /* Hulp openen stopt het afspelen (gedeeld/uitleghulp.js). */
 document.addEventListener('click',e=>{if(e.target.closest('.uh-knop'))clearTimeout(SPEEL);});
-function toonStap(){const w=walk()[WS];zetBeeld({...w.b,klaar:true});legenda(w.b.scene==='stroom'?[[NUT,'nuttig'],[VERLIES,'verlies (warmte)']]:[]);caption(metNiv(w.t),metNiv(w.p).replace(/<[^>]+>/g,''));render2();}
+function toonStap(){const w=walk()[WS];zetBeeld({...w.b,klaar:true});legenda(w.b.scene==='lampen'?[[NUT,'licht'],[VERLIES,'warmte']]:w.b.scene==='stroom'?[[NUT,'nuttig'],[VERLIES,'verlies (warmte)']]:[]);caption(metNiv(w.t),metNiv(w.p).replace(/<[^>]+>/g,''));render2();}
 document.addEventListener('keydown',e=>{if(TAB!=='uitleg'||e.target.closest('input,select,textarea,[role=tab]'))return;
   if(e.key==='ArrowRight'&&$('#wvol')&&!$('#wvol').disabled)$('#wvol').click();if(e.key==='ArrowLeft'&&$('#wvor')&&!$('#wvor').disabled)$('#wvor').click();});
 

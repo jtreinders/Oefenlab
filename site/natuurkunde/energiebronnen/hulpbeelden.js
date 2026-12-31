@@ -25,7 +25,8 @@ const mens = r => { const d = r.zwaar ? 5 + 1.5 * Math.sin(klok.s * 12) : 0; ret
 const zak = r => `<path d="M${f(-r.b / 2)} 0Q${f(-r.b * .62)} ${f(-r.h * .6)} ${f(-r.b * .16)} ${f(-r.h)}H${f(r.b * .16)}Q${f(r.b * .62)} ${f(-r.h * .6)} ${f(r.b / 2)} 0z" fill="${r.veer ? '#fff' : GRIJS}" ${RAND}/>${r.veer ? rij(6, i => `<path d="M${f(-r.b * .28 + (i % 3) * r.b * .28)} ${f(-16 - Math.floor(i / 3) * 34)}q10 -14 2 -24q-10 10 -2 24" fill="${BLAUW}" fill-opacity=".5" ${RAND}/>`) : ''}`;
 const katrol = r => { const u = r.neer ? klem(mod(klok.s, 4) / 2.6) : 0, y = -96 + (r.neer ? 66 * u : 0) + (r.op ? 66 * (1 - klem(mod(klok.s, 4) / 2.6)) : 0); return `<path d="M-60 -128H60" stroke="${INKT}" stroke-width="7"/><circle cy="-114" r="11" fill="${GRIJS}" ${RAND}/><path d="M-11 -114V${f(y)}" stroke="${INKT}" stroke-width="2.5"/><path d="M-26 ${f(y)}L-22 ${f(y + 26)}H0L4 ${f(y)}z" fill="${BLAUW}" ${RAND}/>${r.neer ? `<path d="M11 -114V-20" stroke="${INKT}" stroke-width="2.5"/><g transform="translate(30 -20)"><circle r="17" fill="${u < 1 ? GEEL : '#fff'}" ${RAND}/><path d="M-12 -12L12 12M12 -12L-12 12" ${RAND}/></g>` : `<path d="M11 -114L36 -40" stroke="${INKT}" stroke-width="2.5"/>`}`; };
 const speler = r => `<path d="M0 -20L-6 0M0 -20L6 0" stroke="${INKT}" stroke-width="4" stroke-linecap="round"/><rect x="-9" y="-42" width="18" height="24" rx="6" fill="${r.k}" ${RAND}/><circle cy="-50" r="8" fill="#f3d3b3" ${RAND}/>`;
-const S = { soorten: { pot, kraan, ketel, molen, plaat, dynamo, schop, hout, pan, turbine, centrale, wolken, ton, regen, gieter, bak, plank, munten, koffer, mens, zak, katrol, speler } };
+const fles = r => `<path d="M-9 -112H9V-88Q26 -78 26 -56V0H-26V-56Q-26 -78 -9 -88z" fill="#fff" ${RAND}/><path d="M-24.5 -58H24.5V-1.5H-24.5z" fill="${r.warm ? '#ec9a78' : BLAUW}" fill-opacity=".6"/>${rij(Math.round(r.n), i => { const u = mod(klok.s * (r.warm ? .8 : .25) + i * .37, 1); return `<circle cx="${f(-18 + (i * 13) % 37)}" cy="${f(-6 - (r.warm ? 110 : 46) * u)}" r="3" fill="#fff" ${RAND}/>`; })}`;
+const S = { soorten: { fles, pot, kraan, ketel, molen, plaat, dynamo, schop, hout, pan, turbine, centrale, wolken, ton, regen, gieter, bak, plank, munten, koffer, mens, zak, katrol, speler } };
 film('eb-pot', 'Een pot met snoep raakt leeg. Uit een kraan komt steeds nieuw water.', 170, {},
   ['Een volle pot. Er komt niets meer bij.', { p: ['pot', 100, 140, { n: 20 }] }],
   ['Je pakt steeds een paar. De pot raakt leeg. Zo gaat het met aardgas en kolen.', { p: ['pot', 100, 140, { n: 3 }] }],
@@ -46,6 +47,9 @@ film('eb-hout', 'Eén blok hout maakt één pan warm, drie blokken maken drie pa
   ['Eén blok hout: genoeg voor één pan.', { h: ['hout', 70, 140, {}], p: ['pan', 70, 96, { warm: 1 }], q: ['pan', 170, 96, { warm: 0 }], r: ['pan', 270, 96, { warm: 0 }] }],
   ['Drie blokken: genoeg voor drie pannen. Drie keer zoveel energie.', { h: ['hout', 70, 140, {}], i: ['hout', 170, 140, {}], j: ['hout', 270, 140, {}], p: ['pan', 70, 96, { warm: 1 }], q: ['pan', 170, 96, { warm: 1 }], r: ['pan', 270, 96, { warm: 1 }] }], S);
 const vast = { t: ['turbine', 60, 160, {}], c: ['centrale', 230, 160, {}] };
+film('eb-prik', 'Uit een koude fles prik komen weinig belletjes. Uit een warme fles ontsnapt het gas snel.', 180, {},
+  ['Koud: het gas blijft in het water.', { a: ['fles', 100, 140, { n: 3 }], t: T(100, 166, 'koud') }],
+  ['Warm: het gas ontsnapt. Zo verdwijnt ook zuurstof uit warm rivierwater.', { a: ['fles', 100, 140, { n: 3 }], t: T(100, 166, 'koud'), z: ['zon', 316, 34, { r: 16 }], b: ['fles', 240, 140, { n: 12, warm: 1 }], u: T(240, 166, 'warm') }], S);
 film('eb-wolkjes', 'Een windturbine heeft één wolkje CO₂. Bij de centrale komen er steeds wolkjes bij.', 184, vast,
   ['Bouwen geeft bij allebei een wolkje.', { a: ['wolken', 92, 150, { n: 1 }], b: ['wolken', 200, 66, { n: 1 }] }],
   ['Na een tijd draaien: de turbine heeft nog steeds één wolkje.', { a: ['wolken', 92, 150, { n: 1 }], b: ['wolken', 200, 66, { n: 6 }] }],

@@ -12,6 +12,8 @@ export const WALK = [
     b: {scene: 'deler', s: 'ldr', x: 100, R: 1e4}, zie: 'De balk rechts laat zien hoe de 5 V verdeeld is.'},
   {id: 'deler', t: 'De spanning berekenen', min: 'hv', p: 'In serie tel je de weerstanden op. Bij 20 °C is de NTC 12,5 kΩ. Met een vaste weerstand van 10,0 kΩ is dat samen 22,5 kΩ. De stroom is I = U/R = 5,0/22,5 = <b>0,222 mA</b>. Over de vaste weerstand staat U = I · R = 0,222 · 10,0 = <b>2,22 V</b>.',
     b: {scene: 'deler', s: 'ntc', Rs: 12500, R: 1e4}, zie: 'De grootste weerstand krijgt de meeste spanning.'},
+  {id: 'dimmer', t: 'Een dimmer regelt de stroom', p: 'Met een <b>dimmer</b> maak je een lamp feller of zwakker. In een eenvoudige dimmer zit een <b>regelbare weerstand</b>. Die staat in serie met de lamp. Draai je de weerstand groter, dan wordt de stroom kleiner. De lamp geeft dan minder licht. De spanning van de bron verandert niet.',
+    b: {scene: 'dimmer', R: 24}, zie: 'Hoe verder de balk gevuld is, hoe langzamer de stroom loopt.'},
   {id: 'transistor', t: 'Een transistor als schakelaar', p: 'De stroom door een LDR is te klein voor een lamp. Daarom gebruik je een <b>transistor</b>. Een kleine stroom door de <b>basis</b> zet een grote stroom aan, van de <b>collector</b> naar de <b>emitter</b>. In het donker is de weerstand van de LDR groot. Dan gaat de stroom door de basis en brandt de lamp.',
     b: {scene: 'transistor', lux: .5}, zie: 'Een klein stroompje links schakelt de grote stroom rechts.'},
   {id: 'ijken', t: 'IJken: van volt naar graden', p: 'Een sensor geeft een spanning, geen graden. Bij <b>ijken</b> meet je de spanning bij temperaturen die je al kent. Zet die punten in een grafiek en trek een lijn. Met deze <b>ijklijn</b> vertaal je elke spanning naar een temperatuur.',

@@ -9122,6 +9122,126 @@
     "bewijsbestanden": []
   },
   {
+    "id": "energiebronnen-koelwater",
+    "publicatiedatum": null,
+    "titel": "Koelwater van een centrale",
+    "omschrijving": "Bekijk in Energiebronnen en opslag hoe een centrale een rivier opwarmt. Je ziet wanneer het water te warm wordt voor vissen.",
+    "vak": "natuurkunde",
+    "lab": "natuurkunde/energiebronnen/index.html",
+    "onderdeel": null,
+    "url": null,
+    "type": "verbeterd",
+    "prs": [
+      0
+    ],
+    "status": "concept",
+    "publicatiebewijs": null,
+    "bewijsbestanden": [
+      "natuurkunde/energiebronnen/kern.js",
+      "natuurkunde/energiebronnen/beeld.js"
+    ]
+  },
+  {
+    "id": "sensoren-dimmer-discolamp",
+    "publicatiedatum": null,
+    "titel": "Dimmer en discolamp",
+    "omschrijving": "Regel in Sensoren en automaten een lamp met een dimmer. Ook de discolamp die reageert op muziek is erbij gekomen.",
+    "vak": "natuurkunde",
+    "lab": "natuurkunde/sensoren-en-automaten/index.html",
+    "onderdeel": null,
+    "url": null,
+    "type": "verbeterd",
+    "prs": [
+      0
+    ],
+    "status": "concept",
+    "publicatiebewijs": null,
+    "bewijsbestanden": [
+      "natuurkunde/sensoren-en-automaten/kern.js",
+      "natuurkunde/sensoren-en-automaten/beeld.js"
+    ]
+  },
+  {
+    "id": "energielab-lampen-vergelijken",
+    "publicatiedatum": null,
+    "titel": "Gloeilamp, spaarlamp en ledlamp vergelijken",
+    "omschrijving": "Vergelijk in Energie en vermogen drie lampen met evenveel licht. Je ziet het energiegebruik, de kosten en de levensduur.",
+    "vak": "natuurkunde",
+    "lab": "natuurkunde/energielab/index.html",
+    "onderdeel": null,
+    "url": null,
+    "type": "verbeterd",
+    "prs": [
+      0
+    ],
+    "status": "concept",
+    "publicatiebewijs": null,
+    "bewijsbestanden": [
+      "natuurkunde/energielab/index.html",
+      "natuurkunde/energielab/kern.js"
+    ]
+  },
+  {
+    "id": "warmtelab-radiatorfolie",
+    "publicatiedatum": null,
+    "titel": "Folie achter de radiator",
+    "omschrijving": "Zet in Warmte folie achter de radiator. Je ziet hoe de folie straling terugkaatst en warmte bespaart.",
+    "vak": "natuurkunde",
+    "lab": "natuurkunde/warmtelab/index.html",
+    "onderdeel": null,
+    "url": null,
+    "type": "verbeterd",
+    "prs": [
+      0
+    ],
+    "status": "concept",
+    "publicatiebewijs": null,
+    "bewijsbestanden": [
+      "natuurkunde/warmtelab/index.html",
+      "natuurkunde/warmtelab/proces.js"
+    ]
+  },
+  {
+    "id": "verkeerslab-hoofdsteun",
+    "publicatiedatum": null,
+    "titel": "De hoofdsteun in een botsproef",
+    "omschrijving": "Bekijk in Remweg en veiligheid wat je hoofd doet als je van achteren wordt aangereden. Vergelijk een goede, een te lage en geen hoofdsteun.",
+    "vak": "natuurkunde",
+    "lab": "natuurkunde/verkeerslab.html",
+    "onderdeel": null,
+    "url": null,
+    "type": "verbeterd",
+    "prs": [
+      0
+    ],
+    "status": "concept",
+    "publicatiebewijs": null,
+    "bewijsbestanden": [
+      "natuurkunde/verkeerslab.html",
+      "natuurkunde/verkeerslab-app.js"
+    ]
+  },
+  {
+    "id": "veilig-werken-gifwijzer",
+    "publicatiedatum": null,
+    "titel": "De Gifwijzer in Veilig werken",
+    "omschrijving": "Je leert wat je doet als iemand iets giftigs heeft binnengekregen. Er zijn drie nieuwe situaties thuis.",
+    "vak": "natuurkunde",
+    "lab": "natuurkunde/veilig-werken/index.html",
+    "onderdeel": null,
+    "url": null,
+    "type": "verbeterd",
+    "prs": [
+      0
+    ],
+    "status": "concept",
+    "publicatiebewijs": null,
+    "bewijsbestanden": [
+      "natuurkunde/veilig-werken/kern.js",
+      "natuurkunde/veilig-werken/beeld.js"
+    ]
+  },
+  {
     "id": "stoomcentrale-koelkring",
     "publicatiedatum": "2026-12-22",
     "titel": "Kijk binnen in de onderdelen van een stoomcentrale",

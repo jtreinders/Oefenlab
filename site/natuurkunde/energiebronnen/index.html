@@ -65,6 +65,7 @@
     <p><b>Leerstof.</b> Elektriciteit opwekken en opslaan voor vmbo en havo. Rekenen met vermogen, kWh, kosten en rendement staat bij <a href="../energielab/index.html">Energie en vermogen</a>. De transformator en het net staan bij <a href="../elektriciteitsnetlab/index.html">Stroomnet en transformator</a>.</p>
     <p><b>Examen 2027.</b> Vmbo (NaSk 1, kader en gl/tl): energie-omzettingen, verbrandingswarmte, rendement, milieueffecten en de gebruikstijd van een accu met de capaciteit. Havo: opwekkingsvormen vergelijken op duurzaamheid en energiedichtheid, transport en opslag, elektrolyse, generator en capaciteit in Ah en Wh. De tabel, de dag met zonnepanelen en het stuwmeer gaan iets verder.</p>
     <p><b>Centrales.</b> De ketens zijn vereenvoudigd. Een moderne gascentrale gebruikt ook een gasturbine. Een kerncentrale heeft vaak een extra waterkring tussen reactor en turbine.</p>
+    <p><b>Koelwater.</b> Een centrale met 900 MW restwarmte, bij volledige menging in de rivier: ΔT = P / (afvoer · 1000 · 4180). De grenzen (3 °C opwarming, 28 °C maximum) komen uit de <a href="https://developer.omgevingswet.overheid.nl/publish/pages/130600/ciw42004-11beoordelingssystematiek_warmtelozingen.pdf">beoordelingssystematiek warmtelozingen</a> (CIW, 2004). In de praktijk telt ook de warme pluim en gelden per water andere eisen. Zuurstof: verzadiging in zoet water.</p>
     <p><b>CO₂.</b> Middenwaarden over de hele levensduur uit het IPCC-rapport van 2014 (werkgroep 3, bijlage III), in gram CO₂-equivalent per kWh. Voor zon is de waarde voor zonneparken gebruikt. Nieuwere studies geven voor zon vaak lagere waarden.</p>
     <p><b>Energiedichtheid.</b> Afgeronde waarden. Aardgas: 32 MJ/m³ (Gronings gas, zoals in Binas). Accu’s verschillen per type: lithium-ion ongeveer 0,5 tot 0,9 MJ/kg. Bij waterstof is alleen het gas geteld, niet de zware tank.</p>
     <p><b>Opslag.</b> Rendement van stroom tot stroom: accu en stuwmeer ongeveer 80 % (gemeten gemiddelden in de Verenigde Staten in 2019: 82 % en 79 %, EIA). Waterstof ongeveer 35 % (PNNL). Nieuwe thuisaccu’s halen vaak meer.</p>
@@ -82,7 +83,7 @@
 <p>Energiebronnen en opslag: kolencentrale, gascentrale, kerncentrale, waterkracht, windturbine, zonnepaneel, brandstofcel, generator, turbine, fossiel, hernieuwbaar, duurzaam, CO₂, verbrandingswarmte, capaciteit, ampère-uur, Ah, mAh, wattuur, Wh, accu, batterij, thuisaccu, waterstof, elektrolyse, energiedichtheid, stuwmeer. Vmbo, havo en vwo.</p>
 <p>Natuurkunde · Elektriciteit · beide</p>
 <p>Wat je hier leert:</p>
-<ul><li>Je kunt uitleggen welke energiebronnen fossiel of hernieuwbaar zijn en of ze opraken.</li><li>Je kunt de energie-omzettingen in een centrale, windturbine en zonnecel beschrijven.</li><li>Je kunt rekenen met de verbrandingswarmte van een brandstof.</li><li>Je kunt met de capaciteit uitrekenen hoelang een accu het doet.</li><li>Je kunt de energie in een accu uitrekenen met spanning en capaciteit.</li><li>Je kunt uitleggen wat energiedichtheid is en ermee rekenen.</li><li>Je kunt manieren van opslag vergelijken en het verlies berekenen.</li><li>Je kunt voordelen en nadelen van energiebronnen tegen elkaar afwegen.</li><li>Je kunt berekenen hoeveel energie je opslaat in een stuwmeer.</li></ul>
+<ul><li>Je kunt uitleggen welke energiebronnen fossiel of hernieuwbaar zijn en of ze opraken.</li><li>Je kunt de energie-omzettingen in een centrale, windturbine en zonnecel beschrijven.</li><li>Je kunt rekenen met de verbrandingswarmte van een brandstof.</li><li>Je kunt met de capaciteit uitrekenen hoelang een accu het doet.</li><li>Je kunt de energie in een accu uitrekenen met spanning en capaciteit.</li><li>Je kunt uitleggen wat energiedichtheid is en ermee rekenen.</li><li>Je kunt manieren van opslag vergelijken en het verlies berekenen.</li><li>Je kunt voordelen en nadelen van energiebronnen tegen elkaar afwegen.</li><li>Je kunt uitleggen wat koelwater van een centrale met een rivier doet.</li><li>Je kunt berekenen hoeveel energie je opslaat in een stuwmeer.</li></ul>
 <p>Wat je ziet:</p>
 <ul><li>Een centrale met vuur, ketel, turbine en generator die stroom naar een huis brengt</li><li>Een windturbine, zonnecel en brandstofcel met de energie die erin gaat</li><li>Een grafiek van een dag met zonnepanelen, het verbruik en een thuisaccu</li><li>Een accu die leegloopt naast een grafiek van de tijd</li><li>Tien blokjes energie die worden opgeslagen; een deel wordt warmte</li><li>Een hoog en een laag meer met een pomp en turbine</li><li>Staven met CO₂ per kilowattuur en energie per kilogram en per liter</li><li>Vier foto’s: een stoomturbine, windturbines in zee, een stuwmeer en een brandstofcel</li></ul>
 <p>Verwante onderdelen:</p>
@@ -99,7 +100,7 @@ const {komma: k, n0, BRON, VORM, BRANDSTOF, DRAGER, OPSLAG} = K, hoofd = t => t[
 startLab({
   app: 'energiebronnen', niveau: 'vmbo', kern: K, walk: WALK, hulp: HULP, teken,
   vrij: {
-    begin: {scene: 'dag', id: 'kolen', st: 'aardgas', n: 3, eta: 40, C: 12, I: 3, U: '36', piek: 3, cap: 5, op: 'waterstof', km: 400, per: 'kg', ton: 2000, h: 120, tb: 'wind'},
+    begin: {kq: 60, kt: 22, scene: 'dag', id: 'kolen', st: 'aardgas', n: 3, eta: 40, C: 12, I: 3, U: '36', piek: 3, cap: 5, op: 'waterstof', km: 400, per: 'kg', ton: 2000, h: 120, tb: 'wind'},
     scenes: [
       {id: 'dag', n: 'Een dag met zonnepanelen', t: 'Zorg dat het huis zo min mogelijk stroom van het net koopt.'},
       {id: 'keten', n: 'Van bron naar stroom', t: 'Vergelijk de centrales. Welke onderdelen komen steeds terug?'},
@@ -109,6 +110,7 @@ startLab({
       {id: 'auto', n: 'Een auto vol energie', t: 'Hoeveel kilogram moet een auto meenemen voor deze reis?'},
       {id: 'dicht', n: 'Energie per kilogram en per liter', t: 'Wissel van kilogram naar liter. Wat verandert er?'},
       {id: 'co2', n: 'CO₂ per kilowattuur', t: 'Vergelijk zes bronnen over hun hele levensduur.'},
+      {id: 'koelwater', n: 'Koelwater uit de rivier', t: 'Wanneer wordt de rivier te warm voor vissen?'},
       {id: 'meer', n: 'Het stuwmeer als accu', t: 'Hoeveel water heb je nodig voor één huis? Een huis gebruikt ongeveer 7 kWh per dag.'},
       {id: 'tabel', n: 'Bronnen naast elkaar', t: 'Kies een bron en zoek het grootste nadeel.'}
     ],
@@ -120,6 +122,7 @@ startLab({
       opslag: [knoppen('op', 'Opslag', [['accu', 'accu'], ['meer', 'stuwmeer'], ['waterstof', 'waterstof']])],
       auto: [schuif('km', 'Afstand', 50, 1000, 50, x => `${n0(x)} km`)],
       dicht: [knoppen('per', 'Vergelijk', [['kg', 'per kilogram'], ['l', 'per liter']])], co2: [],
+      koelwater: [schuif('kq', 'Water in de rivier', 40, 300, 10, x => `${x} m³/s`), schuif('kt', 'Rivier ervoor', 5, 27, 1, x => `${x} °C`)],
       meer: [schuif('ton', 'Water', 10, 10000, 10, x => `${n0(x)} ton`), schuif('h', 'Hoogte', 20, 300, 10, x => `${x} m`)],
       tabel: [lijst('tb', 'Bron', ['kolen', 'gas', 'kern', 'water', 'wind', 'zon'].map(i => [i, BRON[i].naam]))]
     })[s.id],
@@ -132,6 +135,7 @@ startLab({
       if (s.id === 'auto') { const m = i => K.meenemen(i, V.km); return {beeld: {scene: 'staven', wat: 'auto', km: V.km}, titel: `${n0(m('lithium'))} kg accu of ${n0(m('benzine'))} kg benzine`, tekst: 'De elektromotor is veel zuiniger. Toch is de accu zwaarder.', uit: 'De tank voor waterstof is niet meegeteld. Die weegt veel meer dan de waterstof zelf.'}; }
       if (s.id === 'dicht') return {beeld: {scene: 'staven', wat: V.per}, titel: V.per === 'kg' ? 'Per kilogram wint waterstof' : 'Per liter wint benzine', tekst: V.per === 'kg' ? 'Accu’s zijn zwaar voor de energie die erin zit.' : 'Waterstof neemt veel ruimte in, ook onder hoge druk.', uit: 'Voor een vliegtuig telt vooral de massa, voor een kleine auto ook het volume.'};
       if (s.id === 'co2') return {beeld: {scene: 'staven', wat: 'co2'}, titel: 'Kolen geven het meeste CO₂', tekst: 'Zon, wind, water en kernenergie blijven onder 50 g per kWh.', uit: 'De staven tellen ook het bouwen en opruimen mee.'};
+      if (s.id === 'koelwater') { const d = K.opwarming(V.kq), na = V.kt + d, mis = K.teWarm(V.kq, V.kt); return {beeld: {scene: 'koelwater', q: V.kq, T: V.kt}, rijen: [['de rivier wordt warmer', `${k(+d.toFixed(1))} °C`], ['zuurstof erna, hoogstens', `${k(+K.zuurstof(na).toFixed(1))} mg/L`]], titel: mis ? 'Te warm: dit mag niet' : `De rivier wordt ${k(+na.toFixed(1))} °C`, tekst: mis ? (d > 3 ? 'De rivier wordt meer dan 3 °C warmer.' : 'De rivier komt boven 28 °C.') : 'Dit blijft binnen de regels.', uit: 'In een droge, warme zomer stroomt er weinig water. Dan moet een centrale soms minder stroom maken.'}; }
       if (s.id === 'meer') { const E = K.meerKWh(V.ton, V.h); return {beeld: {scene: 'stuwmeer', ton: V.ton, h: V.h}, titel: `${E < 100 ? k(E) : n0(E)} kWh`, tekst: `Genoeg voor ongeveer ${E / 7 < 10 ? k(+(E / 7).toFixed(1)) : n0(E / 7)} huizen, één dag lang.`, uit: 'E = m · g · h. Twee keer zo hoog geeft twee keer zoveel energie.'}; }
       const b = BRON[V.tb]; return {beeld: {scene: 'tabel', wijs: V.tb}, titel: hoofd(b.naam), tekst: `${b.op ? 'De voorraad raakt op' : 'De bron raakt niet op'}. Over de hele levensduur: ${b.co2} g CO₂ per kWh.`, uit: {kolen: 'Kolen geven ook roet en stoffen die zure regen maken.', gas: 'Gas geeft minder CO₂ dan kolen, maar nog steeds veel.', kern: 'Het afval moet heel lang veilig worden bewaard.', water: 'Nederland is te vlak voor grote waterkrachtcentrales.', wind: 'Op zee waait het harder en vaker dan op land.', zon: 'In de zomer leveren panelen veel meer dan in de winter.'}[V.tb]};
     }
