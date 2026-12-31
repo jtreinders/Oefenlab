@@ -33,9 +33,9 @@ test('werkelijke gedeelde Uitleg-renderer toont de vergelijking alleen in stap Ã
   assert.ok(begin>=0&&end>begin);
   const el={innerHTML:''};
   const get=()=>({disabled:false});
-  const render = new Function('app','panels','step','level','button','$','updatePlayButtons',source.slice(begin,end)+'\nrenderLesson();');
+  const render = new Function('lessen','nivlabel','app','panels','step','level','button','$','updatePlayButtons',source.slice(begin,end)+'\nrenderLesson();');
   for(const level of ['basis','verdieping']) for(let i=0;i<lessons.length;i++) {
-    render({lessons,reference:'<section>Referentie</section>'},{uitleg:el},i,level,()=>'<button></button>',get,()=>{});
+    render(()=>lessons,()=>'',{lessons,reference:'<section>Referentie</section>'},{uitleg:el},i,level,()=>'<button></button>',get,()=>{});
     assert.ok(el.innerHTML.includes('Stap '+(i+1)+' van 8'));
     assert.equal(el.innerHTML.includes('bronvergelijking'),i===0);
     if(i===0) assert.match(el.innerHTML,/<p>Rond 1780[\s\S]*<span class="bronvergelijking">[\s\S]*Historische bron[\s\S]*<\/span><\/p>/);

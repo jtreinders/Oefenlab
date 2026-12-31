@@ -380,6 +380,15 @@ window.ONDERDELEN = [
     bestand: "geschiedenis/handelslab/index.html"
   },
   {
+    vak: "geschiedenis", onderwerp: "geschiedenis",
+    titel: "Koude Oorlog", soort: "Lab",
+    schooltype: "vmbo", bouw: "bovenbouw", kwaliteitsstatus: "ontwikkeling",
+    tekst: "Bekijk hoe Europa verdeeld raakte: Berlijn, de Muur, de Cubacrisis en de val van de Muur.",
+    zoektekst: "Zie op de kaart van 1945 tot 1991 hoe de NAVO en het Warschaupact ontstonden. Organiseer de luchtbrug naar West-Berlijn, vergelijk de raketten op Cuba en in Turkije en stem in de Veiligheidsraad van de VN. Met IJzeren Gordijn, Marshallplan, BRD, DDR, Hongaarse opstand, Praagse Lente, Gorbatsjov, glasnost en perestrojka.",
+    plaatje: "img/koude-oorlog.jpg",
+    bestand: "geschiedenis/koude-oorlog/index.html"
+  },
+  {
     vak: "biologie", onderwerp: "cellen",
     titel: "Osmose", soort: "Lab",
     schooltype: "beide", bouw: "beide", kwaliteitsstatus: "ontwikkeling",

@@ -549,7 +549,7 @@ const LABS = [
     naam, vak: 'maatschappijleer', pagina: `maatschappijleer/${map}/index.html`,
     stappen: () => alle(stuk(lees(`site/maatschappijleer/${map}/index.html`), map === 'wetgeving' ? 'const STAPPEN=[' : 'const WALK=[', '\n];'), /^\s*\{id:'([^']+)'/gm),
     hulp: async () => (await laad(`site/maatschappijleer/${map}/uitleghulp.js`)).HULP })),
-  ...[['Grenzen door de tijd', 'tijdreislab'], ['Handelsroutes', 'handelslab'], ['Industriële revolutie', 'industriele-revolutie']].map(([naam, map]) => ({
+  ...[['Grenzen door de tijd', 'tijdreislab'], ['Handelsroutes', 'handelslab'], ['Industriële revolutie', 'industriele-revolutie'], ['Koude Oorlog', 'koude-oorlog']].map(([naam, map]) => ({
     naam, vak: 'geschiedenis', pagina: `geschiedenis/${map}/index.html`,
     stappen: async () => (await laad(`site/geschiedenis/${map}/oefenen.js`)).lessons.map(l => l.id ?? `'${l.short}' heeft geen ID`),
     hulp: async () => (await laad(`site/geschiedenis/${map}/uitleghulp.js`)).HULP })),
