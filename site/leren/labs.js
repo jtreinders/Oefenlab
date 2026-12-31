@@ -779,6 +779,9 @@ window.LEREN_LABS = [
   /* ---------- geschiedenis ---------- */
   { id: 'tijdvakken', titel: 'De tien tijdvakken', vak: 'geschiedenis', bestand: '../geschiedenis/tijdvakken/index.html', oefen: 'tab',
     banken: [{ bank: 'tijdvakken', ld: ['volgorde', 'eeuw', 'kenmerk', 'bron', 'indeling'] }] },
+
+  { id: 'opstand-en-republiek', titel: 'Ontdekkers, Opstand en Republiek', vak: 'geschiedenis', bestand: '../geschiedenis/opstand-en-republiek/index.html', oefen: 'tab',
+    banken: [{ bank: 'opstand-en-republiek', ld: ['reizen', 'reformatie', 'opstand', 'republiek', 'bronnen'] }] },
   { id: 'slavernij-en-kolonisatie', titel: 'Slavernij en kolonisatie', vak: 'geschiedenis', bestand: '../geschiedenis/slavernij-en-kolonisatie/index.html', oefen: 'tab',
     banken: [{ bank: 'slavernij-en-kolonisatie', ld: ['kolonie', 'handel', 'plantage', 'afschaffing', 'bron'] }] },
   { id: 'verlichting-en-revolutie', titel: 'Verlichting en Franse Revolutie', vak: 'geschiedenis', bestand: '../geschiedenis/verlichting-en-revolutie/index.html', oefen: 'tab',

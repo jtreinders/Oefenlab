@@ -367,17 +367,25 @@
     "Een wereldkaart met wat er op hetzelfde moment ergens anders gebeurde.",
     "Foto's van echte voorwerpen, schilderijen en prenten, zoals een vuistbijl, een Griekse vaas en een oude televisie."
   ],
-  "geschiedenis/verlichting-en-revolutie/index.html": [
-    "Drie gekleurde vakken met de drie standen. Je kunt de mensen aanklikken.",
-    "Een zaal met stippen voor afgevaardigden. De stippen veranderen van kleur als iemand anders stemt.",
-    "Een koning, een parlement en een rechter met kaartjes voor de drie machten. Je legt de kaartjes zelf bij iemand.",
-    "Een kaart van de tocht naar Moskou. De lijn wordt dunner als er minder soldaten zijn.",
-    "Oude prenten en schilderijen, zoals de bestorming van de Bastille en het portret van Napoleon."
+  "geschiedenis/opstand-en-republiek/index.html": [
+    "Een wereldkaart met vijf ontdekkingsreizen. Een schip vaart van plek naar plek.",
+    "Een getekende kerk van binnen. Je klikt weg wat protestanten niet wilden, zoals beelden en een altaar.",
+    "Een ommuurde stad in 1572. Jij beslist of de poort opengaat en ziet wat er gebeurt.",
+    "Een doorsnede van het land bij Leiden met vier dijken. Steek ze door en laat de schepen erover varen.",
+    "Een kaart van de Nederlanden van 1566 tot 1648. Veertien steden wisselen van kant.",
+    "Schilderijen en prenten uit het Rijksmuseum, zoals de Beeldenstorm en de Vrede van Münster, met punten om aan te klikken."
   ],
   "geschiedenis/interbellum/index.html": [
     "Een gebouw op vijf pijlers van de democratie. Tussen januari 1933 en augustus 1934 vallen ze één voor één om.",
     "Kaarten van Europa in 1914 en 1923, met de nieuwe staten.",
     "Twee staafdiagrammen onder elkaar: het aantal werklozen en de stemmen op de NSDAP, van 1928 tot 1933.",
     "Foto's en affiches met uitleg, zoals de beurs in New York in 1929, een stempellokaal in Amsterdam en een affiche over het vijfjarenplan."
+  ],
+  "geschiedenis/verlichting-en-revolutie/index.html": [
+    "Drie gekleurde vakken met de drie standen. Je kunt de mensen aanklikken.",
+    "Een zaal met stippen voor afgevaardigden. De stippen veranderen van kleur als iemand anders stemt.",
+    "Een koning, een parlement en een rechter met kaartjes voor de drie machten. Je legt de kaartjes zelf bij iemand.",
+    "Een kaart van de tocht naar Moskou. De lijn wordt dunner als er minder soldaten zijn.",
+    "Oude prenten en schilderijen, zoals de bestorming van de Bastille en het portret van Napoleon."
   ]
 }
