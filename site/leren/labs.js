@@ -786,6 +786,8 @@ window.LEREN_LABS = [
     banken: [{ bank: 'opstand-en-republiek', ld: ['reizen', 'reformatie', 'opstand', 'republiek', 'bronnen'] }] },
   { id: 'slavernij-en-kolonisatie', titel: 'Slavernij en kolonisatie', vak: 'geschiedenis', bestand: '../geschiedenis/slavernij-en-kolonisatie/index.html', oefen: 'tab',
     banken: [{ bank: 'slavernij-en-kolonisatie', ld: ['kolonie', 'handel', 'plantage', 'afschaffing', 'bron'] }] },
+  { id: 'verlichting-en-revolutie', titel: 'Verlichting en Franse Revolutie', vak: 'geschiedenis', bestand: '../geschiedenis/verlichting-en-revolutie/index.html', oefen: 'tab',
+    banken: [{ bank: 'verlichting-en-revolutie', ld: ['standen', 'verlichting', 'oorzaak', 'verloop', 'gelijk', 'nederland'] }] },
 
   /* ---------- talen ---------- */
   { id: 'grammaticalab', titel: 'Grammatica: alles', vak: 'nederlands', bestand: '../nederlands/grammaticalab/index.html', oefen: 'tab',

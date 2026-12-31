@@ -18463,5 +18463,25 @@
       "geschiedenis/opstand-en-republiek/index.html",
       "geschiedenis/opstand-en-republiek/kern.js"
     ]
+  },
+  {
+    "id": "verlichting-en-revolutie-nieuw",
+    "publicatiedatum": null,
+    "titel": "Nieuw lab: Verlichting en Franse Revolutie",
+    "omschrijving": "Stem mee in 1789, verdeel de macht over koning, parlement en rechter, leg de tijdlijn en loop mee met Napoleon naar Moskou. Bij elk jaar zie je voor wie vrijheid en gelijkheid echt golden. Met oude prenten, uitleg in stappen en een oefentoets. Voor de onderbouw van vmbo, havo en vwo.",
+    "vak": "geschiedenis",
+    "lab": "geschiedenis/verlichting-en-revolutie/index.html",
+    "onderdeel": null,
+    "url": null,
+    "type": "nieuw",
+    "prs": [
+      2957
+    ],
+    "status": "concept",
+    "publicatiebewijs": null,
+    "bewijsbestanden": [
+      "geschiedenis/verlichting-en-revolutie/index.html",
+      "geschiedenis/verlichting-en-revolutie/kern.js"
+    ]
   }
 ]
