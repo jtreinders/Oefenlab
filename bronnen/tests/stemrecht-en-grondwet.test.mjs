@@ -2,6 +2,7 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import {existsSync, readFileSync} from 'node:fs';
+import {stapKlopt, puntenKloppen, klikNamen} from './geschiedenis-hulp.mjs';
 import {keur} from './animatie-keuring.mjs';
 globalThis.window = globalThis;
 globalThis.document ??= {getElementById: () => ({}), addEventListener() {}};
@@ -29,6 +30,7 @@ for (const nv of NV) for (const L of K.levelsVoor(nv)) test(`vragen ${nv} ${L.id
     assert.ok(!/NaN|undefined|Infinity/.test(t) && Q.samen && Q.tag, t);
     for (const s of Q.stappen) { assert.ok(s.hint, t);
       if (s.soort === 'keuze') { assert.ok(s.opties.includes(s.goed) && s.opties.length > 1, t); assert.equal(new Set(s.opties).size, s.opties.length, t); }
+      else if (s.soort === 'sorteer' || s.soort === 'klik') stapKlopt(teken, s, {...Q.beeld, open: true}, nv, t);
       else if (s.soort === 'volgorde') assert.ok(s.items.length > 3); else assert.ok(Number.isFinite(s.antwoord), t); }
     let b = {...Q.beeld, open: true}; for (const s of [...Q.stappen, {}]) { goed(b); b = {...b, ...s.toon}; } goed({...b, open: false});
   }
@@ -50,3 +52,12 @@ test('hulpanimaties: goedgekeurd en elk precies één keer gebruikt', () => {
   assert.deepEqual([...tekst.matchAll(/data-uh-anim="([^"]+)"/g)].map(m => m[1]).sort(), Object.keys(A).sort());
   for (const [k, a] of Object.entries(A)) try { keur({FASEN: a.fasen, teksten: () => a.teksten, beeld: a.teken}); } catch (e) { throw new Error(`${k}: ${e.message}`); }
 });
+test('bij de stembus: elk jaar komt er één persoon bij', () => {
+  assert.deepEqual(K.RIJJAREN.map(j => K.RIJ.filter(p => K.mag(p, j).stem).length), [2, 3, 4, 5, 6]);
+  for (const jaar of K.RIJJAREN) { for (const p of K.RIJ) assert.equal(Boolean(K.waaromNiet(p, jaar)), !K.mag(p, jaar).stem); goed({s: 'rij', jaar, mee: [0, 4], klaar: true, klik: true}); }
+});
+test('weegschaal en schema zijn te bedienen', () => {
+  for (const b of K.BOTSING) { assert.equal(K.ARGUMENT[b.id].a.length, 3); assert.equal(K.ARGUMENT[b.id].b.length, 3); for (const gewicht of [[0, 0], [3, 0], [1, 3]]) goed({s: 'bots', id: b.id, gewicht}); }
+  for (const na of [true, false]) assert.equal(klikNamen(teken({s: 'bestuur', na, klik: true})).length, 11);
+});
+puntenKloppen(teken, K.PUNT, 'gt', foto => ({s: 'foto', foto}));
