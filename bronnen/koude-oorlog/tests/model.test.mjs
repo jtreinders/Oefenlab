@@ -45,3 +45,10 @@ test('elke foto bestaat en heeft een bronregel', () => {
     assert.ok(existsSync(new URL(`beeld/${naam}.jpg`, MAP)), naam); assert.ok(csv.includes(`\n${naam}.jpg,`), naam); assert.ok(beelden.includes(naam), naam);
   }
 });
+
+test('kaart van 1955 en de besluiten van Kennedy', () => {
+  for (const land of K.KLEURLAND) { assert.ok(landen[land] && K.NAMEN[land] && K.KLEURTIP[land], land); assert.ok(K.PENNEN[K.kleurGoed(land)]); }
+  assert.deepEqual(['tr', 'brd', 'ddr', 'yu', 'at'].map(K.kleurGoed), ['navo', 'navo', 'pact', 'geen', 'geen']);
+  for (const b of K.CRISIS) { assert.equal(b.opties.filter(o => o.echt).length, 1); assert.ok(b.vraag && b.echt && b.opties.length === 3 && b.opties.every(o => o.t && o.g)); }
+  assert.ok(new Set(K.CRISIS.map(b => b.opties.findIndex(o => o.echt))).size > 1, 'het echte besluit staat niet steeds op dezelfde plek');
+});
