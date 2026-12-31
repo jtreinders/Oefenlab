@@ -1,6 +1,7 @@
 /* Stemrecht en grondwet – de beelden. Geen DOM. Elk beeld is 480 bij 330; bouwstenen uit gedeeld/scenebeeld.js. */
 import '../../gedeeld/scenebeeld.js';
-import {mag, regelVan, STAND, BEROEP, PLAATS, TELLING, kiezers, zetels, RECHTEN, BOTSING, MACHT, ZAKEN, FOTO, LIJN} from './kern.js';
+import {punten} from '../doebouw.js';
+import {mag, RIJ, kenmerk, PUNT, regelVan, STAND, BEROEP, PLAATS, TELLING, kiezers, zetels, RECHTEN, BOTSING, MACHT, ZAKEN, FOTO, LIJN} from './kern.js';
 const {T, P, L, R, C, G, pijl, vink, kruis, mens, kaartje, klem, glad, n1, INKT, GRIJS} = globalThis.SceneBeeld;
 const VAK = '#8a4826', ORANJE = '#f4b03c', ZACHT = '#f6ebe2', STIL = '#5b6779', M = 16;
 const t0 = (x, y, t, o = {}) => T(x, y, t, {m: M, halo: false, ...o});
@@ -61,6 +62,10 @@ function bestuur(B) {
   let vast = t0(B.na ? 254 : 300, 92, B.na ? 'vanaf 1848' : 'vóór 1848', {m: 22, k: VAK});
   for (const [id, , x1, y1, x2, y2, t, tx, ty, a] of rij) { const l = licht.includes(id); vast += pijl(x1, y1, x2, y2, {r: l ? VAK : '#6b7280', d: l ? 5 : 3}) + t0(tx, ty, t, {a, m: 15, k: l ? VAK : INKT}); }
   for (const [id, [x, y, b, t]] of Object.entries(VAKKEN)) { const vol = id === sterk && !B.open; vast += R(x - b / 2, y - 23, b, 46, {k: vol ? VAK : ZACHT, r: licht.includes(id) ? VAK : INKT, d: licht.includes(id) ? 5 : 2, rx: 8}) + t0(x, y + 6, t, {k: vol ? '#fff' : INKT}); }
+  if (B.klik) {
+    if (!B.open) for (const [id, , x1, y1, x2, y2, t, tx, ty, a] of rij) { const l = t.length * 8; vast += `<g data-klik="${id}" role="button" tabindex="0" aria-label="pijl: ${t}">${`<path d="M${x1} ${y1}L${x2} ${y2}" stroke="#fff" stroke-opacity="0" stroke-width="24" pointer-events="stroke"/>`}<rect x="${a === 'start' ? tx - 4 : a === 'end' ? tx - l - 4 : tx - l / 2 - 4}" y="${ty - 18}" width="${l + 8}" height="26" fill="transparent"/></g>`; }
+    for (const [id, [x, y, b, t]] of Object.entries(VAKKEN)) vast += `<rect x="${x - b / 2}" y="${y - 23}" width="${b}" height="46" rx="8" fill="transparent" data-klik="${id}" role="button" tabindex="0" aria-label="${t}"/>`;
+  }
   const los = t => rij.map(([id, , x1, y1, x2, y2]) => { if (B.kies && !licht.includes(id)) return ''; const u = (t * .55) % 1; return C(x1 + (x2 - x1) * u, y1 + (y2 - y1) * u, 6, {k: ORANJE, d: 1.5}); }).join('');
   const lbl = B.na ? 'Vanaf 1848. De koning benoemt de ministers. De ministers leggen uitleg af aan de Tweede Kamer. De kiezers kiezen de Tweede Kamer en de Provinciale Staten. De Provinciale Staten kiezen de Eerste Kamer.' : 'Vóór 1848. De koning benoemt de ministers en de Eerste Kamer. De ministers gehoorzamen de koning. De kiezers kiezen met een tussenstap de Provinciale Staten, en die kiezen de Tweede Kamer.';
   return {vast, los, eind: .9, label: lbl, legenda: B.open ? [] : [[VAK, 'hier ligt de meeste macht']]};
@@ -96,9 +101,10 @@ function recht(B) {
   return {vast, los, eind: 3, label: kl ? `${a.naam}: een schild beschermt de burger tegen de overheid.` : `${a.naam}: de overheid zorgt voor de burger.`, legenda: []};
 }
 function bots(B) {
-  const b = BOTSING.find(x => x.id === B.id), y = 262;
-  const vast = L(8, y, 472, y, {d: 3}) + mens({x: 78, y, m: 1.4, k: VAK}) + mens({x: 402, y, m: 1.4, k: '#3d4d68'}) + [[78, b.a], [402, b.b]].map(([x, t]) => R(x - 74, 58, 148, 70, {k: ZACHT, r: VAK, rx: 8}) + blok(x, regels(t, 16).length > 1 ? 88 : 98, t, 16)).join('') + T(240, 34, 'Twee grondrechten botsen', {m: 20, halo: false}) + t0(240, 288, 'De rechter weegt de rechten af.') + t0(240, 311, 'Hij kijkt naar de hele situatie.', {k: STIL});
-  return {vast, los: t => `<g transform="translate(240 190) scale(2.1)">${TEKEN.recht(0, 0, 7 * Math.sin(t * 1.3))}</g>`, eind: 0, label: `Aan de ene kant ${b.a}, aan de andere kant ${b.b}. Een weegschaal ertussen gaat op en neer.`, legenda: []};
+  const b = BOTSING.find(x => x.id === B.id), y = 262, [na, nb] = B.gewicht || [0, 0], zwaar = na + nb > 0, kant = klem(nb - na, -3, 3);
+  const blokjes = (x, n) => Array.from({length: n}, (_, i) => R(x - 13, 176 - i * 17, 26, 15, {k: VAK, rx: 3})).join('');
+  const vast = L(8, y, 472, y, {d: 3}) + mens({x: 78, y, m: 1.4, k: VAK}) + mens({x: 402, y, m: 1.4, k: '#3d4d68'}) + [[78, b.a], [402, b.b]].map(([x, t]) => R(x - 74, 58, 148, 70, {k: ZACHT, r: VAK, rx: 8}) + blok(x, regels(t, 16).length > 1 ? 88 : 98, t, 16)).join('') + T(240, 34, 'Twee grondrechten botsen', {m: 20, halo: false}) + (B.gewicht ? blokjes(160, na) + blokjes(320, nb) + t0(240, 288, zwaar ? (kant ? `Bij jou weegt ${kant < 0 ? 'links' : 'rechts'} zwaarder.` : 'Bij jou is het in evenwicht.') : 'Leg argumenten op de weegschaal.') : t0(240, 288, 'De rechter weegt de rechten af.')) + t0(240, 311, B.gewicht ? 'Een rechter kan anders beslissen.' : 'Hij kijkt naar de hele situatie.', {k: STIL});
+  return {vast, los: t => `<g transform="translate(240 190) scale(2.1)">${TEKEN.recht(0, 0, B.gewicht && zwaar ? -3.6 * kant * loopt(t, 0, .8) : 7 * Math.sin(t * 1.3))}</g>`, eind: B.gewicht && zwaar ? 1 : 0, label: `Aan de ene kant ${b.a}, aan de andere kant ${b.b}. ${B.gewicht ? `Op de weegschaal liggen ${na} argumenten links en ${nb} rechts.` : 'Een weegschaal ertussen gaat op en neer.'}`, legenda: []};
 }
 function artikel() {
   const r = ['Allen die zich in Nederland bevinden,', 'worden in gelijke gevallen gelijk behandeld.', 'Discriminatie wegens godsdienst,', 'levensovertuiging, politieke gezindheid,', 'ras, geslacht, handicap, seksuele', 'gerichtheid of op welke grond dan ook,', 'is niet toegestaan.'];
@@ -127,7 +133,17 @@ function lijn(B) {
 const foto = (src, x, y, b, h, e = '') => `<image href="beeld/${src}.webp" x="${x}" y="${y}" width="${b}" height="${h}" ${e}/>`;
 const HOOFDEN = [['troelstra', 'Troelstra', 'arbeiders'], ['kuyper', 'Kuyper', 'protestanten'], ['schaepman', 'Schaepman', 'katholieken'], ['aletta-jacobs', 'Aletta Jacobs', 'vrouwen']];
 const portretten = () => ({vast: HOOFDEN.map(([src, n, g], i) => { const x = 4 + i * 120; return R(x, 34, 112, 160, {k: ZACHT, rx: 4}) + foto(src, x + 1, 35, 110, 158, 'preserveAspectRatio="xMidYMin slice"') + t0(x + 56, 222, n) + kaartje(x + 56, 252, g, {b: 112, m: 16, k: VAK, tk: '#fff', r: VAK}); }).join('') + t0(240, 304, 'Elke groep wilde gelijke rechten.', {m: 18}), label: 'Vier portretten. Troelstra voor de arbeiders, Kuyper voor de protestanten, Schaepman voor de katholieken en Aletta Jacobs voor de vrouwen.', legenda: []});
-function fotobeeld(B) { const F = FOTO[B.foto]; return {vast: foto(F.src, 0, 0, 480, 330, 'preserveAspectRatio="xMidYMid meet"'), label: F.alt, legenda: []}; }
+function fotobeeld(B) { const F = FOTO[B.foto], s = Math.min(480 / F.b, 330 / F.h), b = F.b * s, h = F.h * s; return {vast: foto(F.src, 0, 0, 480, 330, 'preserveAspectRatio="xMidYMid meet"') + (B.punten && PUNT[B.foto] ? punten({x: (480 - b) / 2, y: (330 - h) / 2, b, h}, PUNT[B.foto], B.kies, B.zien) : ''), label: F.alt, legenda: []}; }
 
-const S = {persoon, telling, bestuur, trias, recht, bots, artikel, stelsel, lijn, foto: fotobeeld, portretten};
+/* Zes mensen in de rij voor de stembus. mee = nummers die van jou mogen stemmen; klaar = laat zien wat er klopt. */
+function rij(B) {
+  const y = 226, oud = B.jaar === 1850 || B.jaar === 1900 || B.jaar === 1918 || B.jaar === 1922;
+  return {vast: T(16, 40, B.jaar === 'nu' ? 'nu' : String(B.jaar), {m: 30, a: 'start', k: VAK, halo: false}) + t0(108, 38, 'Wie mag stemmen?', {a: 'start', m: 18}) + L(4, y, 476, y, {d: 3}) + RIJ.map((p, i) => {
+      const x = 40 + i * 80, aan = B.mee.includes(i), goed = mag(p, B.jaar).stem === aan, tekst = [p.naam, `${p.leeftijd} jaar`, ...kenmerk(p, B.jaar)];
+      const s = R(x - 38, 54, 76, 250, {k: aan ? ZACHT : '#fff', r: aan ? VAK : '#b8c2d0', d: aan ? 4 : 1.5, rx: 8}) + figuur(x, y, p, {oud, m: 1.15}) + (aan ? R(x + 8, y - 52, 22, 17, {k: '#fff', d: 2}) + L(x + 12, y - 46, x + 26, y - 46, {d: 2, r: VAK}) : '') + tekst.map((r, j) => r ? t0(x, 246 + j * 18, r, {m: 15}) : '').join('') + (B.klaar ? (goed ? vink : kruis)(x, 78, 1) : '');
+      return B.klik ? `<g data-klik="m${i}" role="button" tabindex="0" aria-pressed="${aan}" aria-label="${p.naam}, ${p.leeftijd} jaar">${s}</g>` : s; }).join('') + t0(240, 324, 'Met een stembriefje: mag stemmen', {k: STIL}),
+    label: `Zes mensen in ${B.jaar === 'nu' ? 'deze tijd' : B.jaar}: ${RIJ.map(p => `${p.naam} van ${p.leeftijd} jaar`).join(', ')}. ${B.mee.length} van hen hebben een stembriefje.`, legenda: []};
+}
+
+const S = {rij, persoon, telling, bestuur, trias, recht, bots, artikel, stelsel, lijn, foto: fotobeeld, portretten};
 export function teken(B) { return S[B.s](B); }

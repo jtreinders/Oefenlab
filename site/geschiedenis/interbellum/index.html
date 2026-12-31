@@ -43,7 +43,8 @@
     <p><b>Kaarten.</b> De grenzen van 1914 en 1923 zijn vereenvoudigd. Het Rijnland en het Sudetenland zijn schetsen. Danzig, Memel en het Saargebied krijgen geen eigen naam. Ondergrond: <a href="https://www.naturalearthdata.com/">Natural Earth</a> (publiek domein).</p>
     <p><b>Cijfers.</b> Verkiezingen: hele procenten, vanaf 1928. Bij de verkiezingen van maart 1933 waren er al geweld en verboden. Werklozen: gemiddelde per jaar (<a href="https://www.dhm.de/lemo/bestand/objekt/arbeitslose-in-deutschland-1921-1932">Deutsches Historisches Museum</a>). Broodprijzen: <a href="https://www.bundestag.de/">Duitse Bondsdag</a>. NSB: <a href="https://dnpp.nl/">Documentatiecentrum Nederlandse Politieke Partijen</a>. Werkloosheid in Nederland in 1935: 19,4% (<a href="https://www.cbs.nl/">CBS</a>).</p>
     <p><b>Dure gulden.</b> De prijs van de kaas is een voorbeeld. Het lab rekent met ongeveer 12 gulden per pond in 1930, 8 in 1933 en 9 in 1937.</p>
-    <p><b>Pijlers.</b> Het gebouw is een beeld. In het echt vielen de stappen deels samen. Ook deelstaten, vakbonden en rechters verloren hun macht.</p>
+    <p><b>Pijlers.</b> Het gebouw is een beeld. In het echt vielen de stappen deels samen. Ook deelstaten, vakbonden en rechters verloren hun macht. Bij <i>Welke pijler valt om?</i> hoort bij elke pijler één gebeurtenis. De krantenverboden begonnen in februari 1933 en zijn hier samengevat als ‘voorjaar 1933’.</p>
+    <p><b>Voorspellen en onderzoeken.</b> Bij <i>Voorspel de verkiezingen</i> vult de leerling eerst zelf iets in en ziet daarna de echte uitslag. Bespreek ook waarom een voorspelling ernaast zit. Bij de foto’s staat steeds uitleg, omdat veel beelden zelf propaganda zijn.</p>
   </details>
   <details class="card docent uitklap">
     <summary>Bronnen van de foto’s</summary>
@@ -82,27 +83,48 @@
 <script type="module">
 import * as K from './kern.js';
 import {startLab} from '../../gedeeld/stappenlab.js';
-import {teken} from './beeld.js';
+import {teken, VOORSPEL} from './beeld.js';
 import {WALK, DEEL} from './uitleg.js';
 import {HULP} from './uitleghulp.js';
-const {STATEN, BROOD, STEMMEN, WERKLOOS, STAP33, PIJLERS, UITBREIDING, VERGELIJK, GULDEN, pondPrijs} = K;
+import {PUNT} from './fotos.js';
+import {puntBeeld, puntKlik, puntVelden} from '../doebouw.js';
+const {STATEN, BROOD, STEMMEN, WERKLOOS, STAP33, PIJLERS, PIJLERTEKST, OMVAL, UITBREIDING, VERGELIJK, GULDEN, pondPrijs} = K;
 const kom = x => String(x).replace('.', ','), schuif = (k, label, L) => ({soort: 'schuif', k, label, min: 0, max: L.length - 1, step: 1, toon: x => L[x].d || L[x][0]});
+const FOTOS = {
+  boycot: ['Boycot van Joodse winkels, 1933', 'Berlijn, 1 april 1933. De nazi’s roepen op om niet bij Joden te kopen.'],
+  radio: ['Winkel dicht voor een toespraak', 'Een bord op de deur van een winkel, 1935.'],
+  stempel: ['Stempellokaal in Amsterdam, 1933', 'Werklozen halen hun stempel om steun te krijgen.'],
+  plan: ['Affiche uit de Sovjet-Unie, 1931', 'Een som die niet klopt: 2 + 2 = 5. Wat wil de maker zeggen?', 'gt']
+};
+const RAAD = [1, 2, 3, 4].map(i => 'v' + i), raad = V => RAAD.map(k => V[k]), fotoNu = (V, nv) => FOTOS[V.foto] && (!FOTOS[V.foto][2] || K.vanaf(nv, FOTOS[V.foto][2])) ? V.foto : 'boycot';
+function omvalVelden(V) {
+  const o = OMVAL[V.om], na = OMVAL[V.om - 1], opnieuw = {soort: 'doe', label: 'Opnieuw', doe: W => { W.om = 0; W.mis = null; }};
+  const goed = na ? `<div class="fb good"><b>Goed: ${PIJLERS[V.om - 1][0]}.</b> ${na.na}</div>` : '';
+  if (!o) return [{soort: 'html', html: `${goed}<p><b>Klaar.</b> In anderhalf jaar zijn alle vijf de pijlers weg.</p>`}, opnieuw];
+  return [{soort: 'html', html: `${goed}<p class="small">Gebeurtenis ${V.om + 1} van ${OMVAL.length} · ${o.d}</p><p><b>${o.v} Welke pijler valt om?</b></p>${V.mis != null ? `<div class="fb bad"><b>Niet de pijler ‘${PIJLERS[V.mis][0]}’.</b> ${o.hint} Probeer het nog een keer.</div>` : ''}`}, ...(V.om ? [opnieuw] : [])];
+}
 startLab({
   app: 'geschiedenis-interbellum', kern: K, walk: WALK, delen: DEEL, hulp: HULP, teken,
   vrij: {
     woord: ['onderdeel', 'onderdelen'],
-    begin: {scene: 'pijlers', p: 0, jaar: 1914, land: 'dr', brood: 0, st: 0, uit: 0, k: 0, g: 1930},
+    begin: {scene: 'pijlers', p: 0, pijler: null, om: 0, mis: null, v1: 10, v2: 10, v3: 10, v4: 10, echt: false, foto: 'boycot', punt: null, zien: {}, jaar: 1914, land: 'dr', brood: 0, st: 0, uit: 0, k: 0, g: 1930},
     scenes: [
-      {id: 'pijlers', n: 'Van democratie naar dictatuur', t: 'Schuif door 1933 en 1934. Welke pijler valt wanneer om?'},
+      {id: 'pijlers', n: 'Van democratie naar dictatuur', t: 'Schuif door 1933 en 1934. Klik een pijler aan om te lezen wat hij doet.'},
+      {id: 'omval', n: 'Welke pijler valt om?', t: 'Lees wat er gebeurt. Klik dan in het beeld de pijler aan die omvalt.'},
+      {id: 'voorspel', n: 'Voorspel de verkiezingen', t: 'In 1928 haalde de partij van Hitler 3%. Daarna kwam de crisis. Sleep de staven naar jouw voorspelling, of gebruik de schuiven.'},
       {id: 'kaart', n: 'Europa voor en na de oorlog', t: 'Wissel tussen 1914 en 1923. Klik een land aan en lees wat er veranderde.'},
       {id: 'stemmen', n: 'Werkloosheid en verkiezingen', t: 'Schuif van verkiezing naar verkiezing. Wat stijgt er samen?'},
+      {id: 'fotos', n: 'Foto’s en affiches onder de loep', t: 'Klik op de nummers. Wat zie je, en wat wil de maker?'},
       {id: 'brood', n: 'Wat kost een brood?', t: 'Schuif door 1923 en kijk wat er met de prijs gebeurt.', min: 'kader'},
       {id: 'gulden', n: 'De dure gulden', t: 'Een Britse winkel koopt Nederlandse kaas. Kijk wat die kost.', min: 'kader'},
       {id: 'expansie', n: 'Duitsland wordt groter', t: 'Volg stap voor stap wat Hitler tussen 1935 en 1939 deed.', min: 'gt'},
       {id: 'vergelijk', n: 'Hitler en Stalin vergelijken', t: 'Kies een kenmerk. Is het hetzelfde of verschillend?', min: 'gt'}
     ],
     bediening: (V, nv, s) => ({
-      pijlers: [schuif('p', 'Datum', STAP33)],
+      pijlers: [schuif('p', 'Datum', STAP33), {soort: 'html', html: V.pijler != null ? `<div class="fb info"><b>Pijler: ${PIJLERS[V.pijler][0]}.</b> ${PIJLERTEKST[V.pijler]}</div>` : ''}],
+      omval: omvalVelden(V),
+      voorspel: [...(V.echt ? [] : RAAD.map((k, i) => ({soort: 'schuif', k, label: STEMMEN[i + 1][0], min: 0, max: 60, step: 1, toon: x => `${x}%`}))), {soort: 'doe', label: V.echt ? 'Voorspel opnieuw' : 'Laat de echte uitslag zien', doe: W => { W.echt = !W.echt; }}],
+      fotos: (V.foto = fotoNu(V, nv)) && [{soort: 'lijst', k: 'foto', label: 'Beeld', opties: Object.entries(FOTOS).filter(([, f]) => !f[2] || K.vanaf(nv, f[2])).map(([c, f]) => [c, f[0]]), na: W => { W.punt = null; }}, ...puntVelden(V, fotoNu(V, nv), PUNT[fotoNu(V, nv)])],
       kaart: [{soort: 'knoppen', k: 'jaar', label: 'Jaar', opties: [[1914, '1914'], [1923, '1923']]}, {soort: 'lijst', k: 'land', label: 'Land', opties: Object.entries(STATEN).map(([c, l]) => [c, l.naam])}],
       stemmen: [schuif('st', 'Verkiezing', STEMMEN)],
       brood: [schuif('brood', 'Maand', BROOD)],
@@ -110,16 +132,30 @@ startLab({
       expansie: [schuif('uit', 'Datum', UITBREIDING)],
       vergelijk: [{soort: 'lijst', k: 'k', label: 'Kenmerk', opties: VERGELIJK.map((r, i) => [i, r[0]])}]
     })[s.id],
-    klik: (naam, V) => { if (V.scene === 'kaart') V.land = naam === 'su' ? 'ru' : naam; },
+    klik: (naam, V) => {
+      if (V.scene === 'kaart') V.land = naam === 'su' ? 'ru' : naam;
+      if (V.scene === 'fotos') puntKlik(naam, V, V.foto);
+      if (V.scene === 'pijlers') V.pijler = +naam.slice(1);
+      if (V.scene === 'omval' && V.om < OMVAL.length) { const i = +naam.slice(1); if (i === V.om) { V.om++; V.mis = null; } else V.mis = i; }
+    },
+    sleep: (naam, x, y, V) => { if (V.scene === 'voorspel' && RAAD.includes(naam)) V[naam] = Math.max(0, Math.min(60, Math.round((VOORSPEL.y0 - y) / VOORSPEL.sch))); },
     toestand: (V, nv, s) => {
+      if (s.id === 'fotos') { const f = fotoNu(V, nv); return {beeld: {scene: 'foto', f, ...puntBeeld(V, f)}, rijen: [], titel: FOTOS[f][0], tekst: FOTOS[f][1], uit: 'Vraag bij elke bron: wie maakte dit, wanneer, voor wie en waarom? Een affiche of foto laat altijd een keuze van de maker zien.'}; }
+      if (s.id === 'omval') return {beeld: {scene: 'pijlers', om: V.om, kop: OMVAL[V.om]?.d || 'augustus 1934', klik: V.om < OMVAL.length}, rijen: [['pijlers die nog staan', `${5 - V.om} van 5`]], titel: V.om === 5 ? 'Duitsland is een dictatuur' : 'Duitsland, 1933 en 1934', tekst: V.om === 5 ? 'Alle pijlers zijn om.' : 'Klik de pijler aan die omvalt.', uit: 'Hitler schafte de democratie stap voor stap af. Elke stap maakte de volgende makkelijker.'};
+      if (s.id === 'voorspel') { const af = Math.round(raad(V).reduce((a, x, i) => a + Math.abs(x - STEMMEN[i + 1][2]), 0) / 4); return {beeld: {scene: 'voorspel', raad: raad(V), echt: V.echt}, rijen: V.echt ? [['gemiddeld ernaast', `${af} procentpunt`], ['hoogste uitslag', '44%, nooit meer dan de helft']] : [], titel: V.echt ? 'Van 3% naar 37% in vier jaar' : 'Hoeveel procent stemt op de NSDAP?', tekst: V.echt ? 'In november 1932 ging het zelfs omlaag.' : 'Denk aan de crisis en de werkloosheid.', uit: V.echt ? 'De meeste Duitsers stemden nooit op Hitler. Toch werd hij in januari 1933 regeringsleider, omdat president Hindenburg hem benoemde. Bij de verkiezingen van maart 1933 waren er al geweld en arrestaties.' : 'Vul eerst zelf iets in. Daarna zie je de echte uitslag naast jouw staven.'}; }
       if (s.id === 'kaart') { const l = STATEN[V.land] || STATEN.dr; return {beeld: {scene: 'kaart', jaar: V.jaar, kies: V.land, klik: true}, rijen: [['gekozen', l.naam]], titel: `${l.naam} in ${V.jaar}`, tekst: V.jaar === 1914 ? l.n14 : l.n23, uit: V.jaar === 1914 ? 'Drie grote rijken verdelen het midden en oosten van Europa.' : 'De rijken zijn weg of kleiner. Ertussen liggen nieuwe staten.'}; }
       if (s.id === 'stemmen') { const r = STEMMEN[V.st], w = WERKLOOS[Math.floor(r[1] + .6)]; return {beeld: {scene: 'stemmen', n: V.st}, rijen: [['werklozen dat jaar', `${kom(w)} miljoen`], ['NSDAP', `${r[2]}%`], ['KPD (communisten)', `${r[3]}%`]], titel: `Verkiezingen van ${r[0]}`, tekst: ['Het gaat vrij goed. De NSDAP is heel klein.', 'De crisis is begonnen. De NSDAP wordt opeens de tweede partij.', 'De NSDAP is nu de grootste partij, maar heeft geen meerderheid.', 'De NSDAP verliest stemmen. Toch wordt Hitler twee maanden later benoemd.', 'Hitler heeft de macht al. Er is geweld en tegenstanders zitten vast. Ook nu haalt hij geen 50%.'][V.st], uit: 'Als twee dingen samen stijgen, is het ene niet altijd de enige oorzaak van het andere. Ook Versailles, propaganda en ruzie tussen partijen speelden mee.'}; }
       if (s.id === 'brood') { const r = BROOD[V.brood]; return {beeld: {scene: 'brood', n: V.brood}, rijen: [['een brood in Berlijn', r[2]]], titel: r[2], tekst: V.brood ? 'De regering drukt steeds meer geld. Alles wordt duurder.' : 'Voor de Eerste Wereldoorlog was het nog goedkoper.', uit: 'Op 15 november 1923 kwam er nieuw geld, de Rentenmark. Daarna bleven de prijzen gelijk. Maar spaargeld was weg.'}; }
       if (s.id === 'gulden') { const g = GULDEN[V.g]; return {beeld: {scene: 'gulden', jaar: V.g}, rijen: [['1 pond is ongeveer', `${g.pond} gulden`], ['een kaas van 12 gulden', `${kom((+pondPrijs(V.g)).toFixed(1)).replace(',0', '')} pond`]], titel: `Export in ${V.g}`, tekst: g.t, uit: 'Reken het na: 12 gulden gedeeld door het aantal gulden per pond. De prijs in Nederland blijft gelijk, maar voor de Brit verandert hij.'}; }
       if (s.id === 'expansie') { const u = UITBREIDING[V.uit]; return {beeld: {scene: 'expansie', n: V.uit}, rijen: [], titel: u.d, tekst: u.t, uit: 'Elke keer kwamen de andere landen niet of te laat in actie. Op 1 september 1939 viel Duitsland Polen aan. Toen begon de Tweede Wereldoorlog.'}; }
       if (s.id === 'vergelijk') { const r = VERGELIJK[V.k]; return {beeld: {scene: 'vergelijk', k: V.k}, rijen: [['kenmerk', r[0]], ['oordeel', r[3] ? 'bijna hetzelfde' : 'verschillend']], titel: r[3] ? 'Een overeenkomst' : 'Een verschil', tekst: `Duitsland: ${r[1]} Sovjet-Unie: ${r[2]}`, uit: 'Vergelijken betekent: overeenkomsten én verschillen noemen. Het betekent niet dat alles even erg of gelijk was.'}; }
-      const p = STAP33[V.p]; return {beeld: {scene: 'pijlers', n: V.p}, rijen: [['pijlers die nog staan', `${PIJLERS.filter(x => x[1] > V.p).length} van 5`]], titel: p.d, tekst: p.t, uit: 'Elke stap maakte de volgende makkelijker. Zonder vrije pers en zonder tegenpartijen kon niemand Hitler nog tegenhouden.'};
+      const p = STAP33[V.p]; return {beeld: {scene: 'pijlers', n: V.p, klik: true, ...(V.pijler != null ? {kies: V.pijler} : {})}, rijen: [['pijlers die nog staan', `${PIJLERS.filter(x => x[1] > V.p).length} van 5`]], titel: p.d, tekst: p.t, uit: 'Elke stap maakte de volgende makkelijker. Zonder vrije pers en zonder tegenpartijen kon niemand Hitler nog tegenhouden.'};
     }
+  },
+  uitlegKlik: (naam, B) => {
+    if (B.scene === 'foto') { const p = PUNT[B.f]?.punten[+naam.slice(1)]; return p && [p[2], p[3]]; }
+    if (B.scene === 'pijlers') return [`Pijler: ${PIJLERS[+naam.slice(1)][0]}`, PIJLERTEKST[+naam.slice(1)]];
+    const l = STATEN[naam === 'su' ? 'ru' : naam]; return l && [`${l.naam} in ${B.jaar}`, B.jaar === 1914 ? l.n14 : l.n23];
   },
   start: () => ({beeld: {scene: 'pijlers', n: 0}, titel: 'Duitsland, begin 1933', tekst: 'Nog staan alle pijlers van de democratie.'})
 });

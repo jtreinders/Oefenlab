@@ -2,7 +2,7 @@
    Bruin = Duitsland (of het ding waar het om gaat), blauw = de tweede partij in hetzelfde beeld. */
 import {tx, lijn, pijl, klem, INKT, ZACHT} from '../../gedeeld/tekenbouw.js';
 import {kaart, opKaart, foto, regels, vak, pop, PLEK, BRUIN, BLAUW, LICHTBRUIN, LICHTBLAUW, GEEL, LAND} from '../labbouw.js';
-import {FOTO} from './fotos.js';
+import {FOTO, PUNT} from './fotos.js';
 import {STATEN, NIEUW, BROOD, WERKLOOS, STEMMEN, PIJLERS, STAP33, UITBREIDING, VERGELIJK, NSB, GULDEN, pondPrijs} from './kern.js';
 
 const Z = [236, 160, 1.75];
@@ -57,15 +57,29 @@ function stemmen(B) {
     label: `Twee staafdiagrammen. Werklozen: ${Object.entries(WERKLOOS).filter(([j]) => +j <= eind).map(([j, m]) => `${j}: ${String(m).replace('.', ',')} miljoen`).join(', ')}. Stemmen op de NSDAP: ${STEMMEN.slice(0, n + 1).map(([d, , ns]) => `${d}: ${ns}%`).join(', ')}.`, legenda: [[LICHTBLAUW, 'werklozen'], [LICHTBRUIN, 'NSDAP']]};
 }
 
+/* Voorspel de verkiezingen: de staven zijn te verslepen. raad = [%, …] voor de vier verkiezingen na 1928; echt = laat de uitslag zien. */
+export const VOORSPEL = {y0: 268, sch: 3.4, x: i => 54 + 84 * i};
+function voorspel(B) {
+  const {y0, sch, x} = VOORSPEL, L = STEMMEN.map((r, i) => [r[0].split(' '), i ? B.raad[i - 1] : r[2], r[2]]);
+  const staaf = (X, b, p, k, e = '') => `<rect x="${X}" y="${(y0 - p * sch).toFixed(1)}" width="${b}" height="${(p * sch).toFixed(1)}" fill="${k}" stroke="${INKT}" stroke-width="1.8" ${e}/>`;
+  const vast = [0, 20, 40, 60].map(p => lijn([[44, y0 - p * sch], [470, y0 - p * sch]], p ? '#c9c2b6' : INKT, p ? 1 : 2.5) + tx(38, y0 - p * sch + 5, `${p}%`, 'end', 13, ZACHT)).join('') + lijn([[44, y0 - 50 * sch], [470, y0 - 50 * sch]], ZACHT, 2, 'stroke-dasharray="7 6"') + tx(468, y0 - 50 * sch - 6, 'de helft', 'end', 13, ZACHT) + tx(240, 24, 'Stemmen op de NSDAP', 'middle', 17)
+    + L.map(([[m, j], r, e], i) => tx(x(i) + 32, y0 + 20, m, 'middle', 14) + tx(x(i) + 32, y0 + 37, j, 'middle', 14) + (B.echt || !i ? (i ? staaf(x(i), 30, r, LICHTBLAUW) + tx(x(i) + 13, y0 - r * sch - 6, r, 'middle', 13) : '') + staaf(x(i) + (i ? 34 : 6), i ? 30 : 52, e, BRUIN) + tx(x(i) + (i ? 51 : 32), y0 - e * sch - 6, i ? e : `${e}%`, 'middle', 14) : '')).join('');
+  const los = B.echt ? '' : L.slice(1).map(([[m, j], r], k) => { const i = k + 1, y = y0 - r * sch; return `<g data-sleep="v${i}">${staaf(x(i) + 6, 52, r, LICHTBLAUW)}<rect x="${x(i)}" y="${(y - 22).toFixed(1)}" width="64" height="44" fill="transparent"/><rect x="${x(i) + 16}" y="${(y - 4).toFixed(1)}" width="32" height="8" rx="4" fill="${GEEL}" stroke="${INKT}" stroke-width="1.6"/></g>` + tx(x(i) + 32, y - 10, `${r}%`, 'middle', 15); }).join('');
+  return {vast: vast + los, label: B.echt ? `Staafdiagram met jouw voorspelling naast de uitslag. ${STEMMEN.map(([d, , e], i) => `${d}: ${i ? `jij ${B.raad[i - 1]}%, uitslag ` : ''}${e}%`).join('; ')}.` : `Staafdiagram. Mei 1928: 3%. Jouw voorspelling: ${STEMMEN.slice(1).map(([d], i) => `${d} ${B.raad[i]}%`).join(', ')}.`,
+    legenda: B.echt ? [[LICHTBLAUW, 'jouw voorspelling'], [BRUIN, 'de uitslag']] : [[BRUIN, 'uitslag'], [LICHTBLAUW, 'jouw voorspelling']]};
+}
+
 /* De pijlers van de democratie vallen één voor één om. */
 function pijlers(B) {
-  const n = B.n ?? 0, weg = PIJLERS.map(([, s]) => s <= n), over = weg.filter(x => !x).length, zak = [0, 0, 6, 12, 22, 116][n], hel = [0, 0, -2, -3, -5, 0][n];
+  const n = B.om ?? B.n ?? 0, weg = PIJLERS.map(([, s], i) => B.om === undefined ? s <= n : i < n), over = weg.filter(x => !x).length, zak = [0, 0, 6, 12, 22, 116][n], hel = [0, 0, -2, -3, -5, 0][n];
   const P = PIJLERS.map(([t, s], i) => { const x = 48 + 84 * i; return weg[i]
     ? `<g transform="translate(${x + 24} 262) rotate(${i % 2 ? -84 : 84})" opacity=".6"><rect x="-11" y="-74" width="22" height="74" fill="#d5d0c6" stroke="${INKT}" stroke-width="1.8"/></g>` + tx(x + 24, 288 + (i % 2) * 17, t, 'middle', 13, ZACHT)
     : `<rect x="${x + 8}" y="${120 + zak * .6}" width="32" height="${142 - zak * .6}" fill="${LICHTBRUIN}" stroke="${INKT}" stroke-width="2"/><rect x="${x + 2}" y="${112 + zak * .6}" width="44" height="10" fill="#fff" stroke="${INKT}" stroke-width="2"/>` + tx(x + 24, 288 + (i % 2) * 17, t, 'middle', 13); }).join('');
+  const knop = B.klik ? PIJLERS.map(([t], i) => weg[i] ? '' : `<rect x="${50 + 84 * i}" y="112" width="44" height="152" rx="4" fill="${B.kies === i ? GEEL : 'transparent'}" fill-opacity=".45" ${B.kies === i ? `stroke="${INKT}" stroke-width="4"` : ''} data-klik="z${i}" role="button" tabindex="0" aria-label="Pijler: ${t}"/><rect x="${36 + 84 * i}" y="${276 + (i % 2) * 17}" width="72" height="16" fill="transparent" data-klik="z${i}" aria-hidden="true"/>`).join('') : B.kies === undefined || weg[B.kies] ? '' : `<rect x="${50 + 84 * B.kies}" y="112" width="44" height="152" rx="4" fill="${GEEL}" fill-opacity=".45" stroke="${INKT}" stroke-width="4"/>`;
   const dak = `<g transform="translate(240 ${108 + zak}) rotate(${hel})"><path d="M-218 0L0-56L218 0Z" fill="${n === 5 ? '#d5d0c6' : LICHTBLAUW}" stroke="${INKT}" stroke-width="2.5"/>${tx(0, -14, n === 5 ? 'dictatuur' : 'democratie', 'middle', 18)}</g>`;
-  return {vast: tx(240, 26, STAP33[n].d, 'middle', 18) + P + dak + lijn([[16, 263], [464, 263]], INKT, 3),
-    label: `Een gebouw met het woord ${n === 5 ? 'dictatuur' : 'democratie'} op het dak. ${STAP33[n].d}. Er staan nog ${over} van de 5 pijlers. ${weg.some(Boolean) ? `Omgevallen: ${PIJLERS.filter((_, i) => weg[i]).map(p => p[0]).join(', ')}.` : ''}`};
+  const kop = B.kop || STAP33[n].d;
+  return {vast: tx(240, 26, kop, 'middle', 18) + P + dak + lijn([[16, 263], [464, 263]], INKT, 3) + knop,
+    label: `Een gebouw met het woord ${n === 5 ? 'dictatuur' : 'democratie'} op het dak. ${kop}. Er staan nog ${over} van de 5 pijlers. ${weg.some(Boolean) ? `Omgevallen: ${PIJLERS.filter((_, i) => weg[i]).map(p => p[0]).join(', ')}.` : ''}`};
 }
 
 /* Uitbreiding van Duitsland op de kaart van na 1919. */
@@ -110,6 +124,6 @@ function gulden(B) {
 }
 
 export function teken(B, niv) {
-  if (B.scene === 'foto') return foto(FOTO[B.f]);
-  return ({kaart: kaartbeeld, straf, bond, democratie, brood, stemmen, pijlers, expansie, vergelijk, legende, fascisme, nsb, gulden})[B.scene](B, niv);
+  if (B.scene === 'foto') return foto(FOTO[B.f], PUNT[B.f], B);
+  return ({kaart: kaartbeeld, straf, bond, democratie, brood, stemmen, pijlers, expansie, vergelijk, legende, fascisme, nsb, gulden, voorspel})[B.scene](B, niv);
 }

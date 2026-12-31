@@ -1,5 +1,5 @@
 /* Interbellum en nazi-Duitsland – feiten, cijfers en opgaven. Geen DOM; getest in bronnen/tests/geschiedenis-interbellum.test.mjs. */
-import {uitRijen, v, orde} from '../labbouw.js';
+import {uitRijen, v, orde, leg, wijs} from '../labbouw.js';
 export {leesGetal} from '../../gedeeld/nakijken.js';
 export {komma, kloptStap} from '../../gedeeld/vraagbouw.js';
 export const NIVEAUS = [
@@ -39,6 +39,16 @@ export const STAP33 = [
   {d: '14 juli 1933', t: 'Alle andere partijen zijn verboden. De NSDAP is de enige partij.'},
   {d: '2 augustus 1934', t: 'President Hindenburg sterft. Hitler neemt ook zijn taak over. Hij heet nu Führer: leider. Duitsland is een dictatuur.'}
 ];
+/** Wat elke pijler doet voor de burgers, in de volgorde van PIJLERS. */
+export const PIJLERTEKST = ['Grondrechten beschermen jou tegen de staat. De politie mag je bijvoorbeeld niet zomaar opsluiten.', 'Een vrije pers mag schrijven wat de regering fout doet. Zo komen burgers dat te weten.', 'Het parlement is gekozen door de burgers. Het stemt over wetten en controleert de regering.', 'Met meer partijen valt er iets te kiezen. Een andere partij kan de macht overnemen.', 'De president stond naast de regeringsleider. Hij kon hem ook ontslaan.'];
+/** Vrij proberen, 'Welke pijler valt om?': één gebeurtenis per pijler, in de volgorde van PIJLERS. */
+export const OMVAL = [
+  {d: '28 februari 1933', v: 'Na de brand in de Rijksdag mag de politie mensen opsluiten zonder rechter. Vergaderen mag bijna niet meer.', na: 'De grondrechten zijn weg. Duizenden communisten worden opgepakt.', hint: 'Het gaat om rechten van gewone burgers.'},
+  {d: 'voorjaar 1933', v: 'Kranten van tegenstanders worden verboden. De andere kranten moeten schrijven wat de regering wil.', na: 'De vrije pers is weg. Mensen lezen alleen nog propaganda.', hint: 'Het gaat om kranten.'},
+  {d: '23 maart 1933', v: 'Door de Machtigingswet maakt de regering voortaan zelf wetten. Er hoeft niet meer over gestemd te worden.', na: 'Het parlement heeft geen macht meer. SA-mannen stonden bij de stemming in de zaal.', hint: 'Wie stemt er in een democratie over wetten?'},
+  {d: '14 juli 1933', v: 'Er mag nog maar één partij bestaan: de NSDAP.', na: 'De andere partijen zijn weg. Er valt niets meer te kiezen.', hint: 'Lees de namen onder de pijlers.'},
+  {d: '2 augustus 1934', v: 'Hindenburg sterft. Hitler neemt zijn taak over en is nu ook de baas van het leger.', na: 'Er is geen president meer naast Hitler. Hij noemt zich Führer. Duitsland is een dictatuur.', hint: 'Welke taak had Hindenburg?'}
+];
 /** Uitbreiding van Duitsland, 1935-1939. */
 export const UITBREIDING = [
   {d: '1935', t: 'Duitsland maakt openlijk een groot leger. Dat mocht niet volgens het Verdrag van Versailles.', bij: []},
@@ -69,8 +79,12 @@ export const pondPrijs = jaar => 12 / GULDEN[jaar].pond;
 /* ---------- opgaven ---------- */
 const kaart = (jaar, x = {}) => ({scene: 'kaart', jaar, ...x}), foto = f => ({scene: 'foto', f}), pijl = (n, x = {}) => ({scene: 'pijlers', n, ...x}), st = (n, x = {}) => ({scene: 'stemmen', n, ...x}), verg = (k, x = {}) => ({scene: 'vergelijk', k, ...x});
 const K = {min: 'kader'}, T = {min: 'gt'}, straf = (n, x = {}) => ({scene: 'straf', n, ...x});
+const SN = {...Object.fromEntries(Object.entries(STATEN).filter(([c]) => c !== 'ru').map(([c, s]) => [c, s.naam])), su: 'Sovjet-Unie', ru: 'Rusland'}, ZN = Object.fromEntries(PIJLERS.map(([t], i) => ['z' + i, t]));
 export const RIJEN = {
   vrede: [
+    leg('Stond dit in het Verdrag van Versailles?', ['ja', 'nee'], [['Duitsland krijgt de schuld van de oorlog.', 0], ['Duitsland moet veel geld betalen.', 0], ['Duitsland verliest gebied.', 0], ['Het leger blijft klein: 100.000 man.', 0], ['Duitsland mag zelf over de straf meepraten.', 1], ['Duitsland krijgt er koloniën bij.', 1], ['Duitsland krijgt geld voor nieuwe fabrieken.', 1]], 'De winnaars wilden Duitsland straffen en zwak houden.', straf(0), 'Schuld, betalen, gebied afstaan en een klein leger: dat stond erin. Meepraten mocht Duitsland niet.', {toon: {n: 5}}),
+    wijs('Klik het land aan dat Elzas-Lotharingen terugkreeg.', 'fr', SN, 'Het ligt ten westen van Duitsland.', kaart(1923), 'Frankrijk kreeg Elzas-Lotharingen terug. Dat gebied was sinds 1871 Duits.', {toon: {kies: 'fr'}}),
+    wijs('Klik de nieuwe staat aan die tussen Duitsland en de Sovjet-Unie ligt.', 'pl', SN, 'De nieuwe staten zijn geel. Deze ligt precies ertussen.', kaart(1923), 'Dat is Polen. In 1914 bestond Polen niet.', {...K, toon: {kies: 'pl'}}),
     v('Welk verdrag kreeg Duitsland na de Eerste Wereldoorlog opgelegd?', 'het Verdrag van Versailles', ['het Verdrag van München', 'het Dawesplan'], 'Het werd getekend in een paleis bij Parijs.', straf(0), 'In 1919 werd het Verdrag van Versailles getekend. Duitsland mocht niet meepraten.'),
     v('Wat zijn herstelbetalingen?', 'geld dat Duitsland moest betalen voor de schade', ['geld dat Duitsland van Frankrijk kreeg', 'geld voor Duitse werklozen'], 'Wie moest de schade herstellen?', straf(1, {alleen: 1}), 'Duitsland kreeg de schuld van de oorlog en moest daarom heel veel geld betalen.'),
     v('Wat gebeurde er met het grondgebied van Duitsland?', 'Duitsland moest stukken land afstaan.', ['Duitsland kreeg er stukken land bij.', 'Er veranderde niets.'], 'Vergelijk de kaart van 1914 met die van 1923.', kaart(1914, {kies: 'dr'}), 'Duitsland verloor ongeveer 13% van zijn gebied, onder andere aan Frankrijk en Polen.', {toon: {jaar: 1923}}),
@@ -84,6 +98,7 @@ export const RIJEN = {
     v('Wat betekent het dat het Rijnland gedemilitariseerd was?', 'Er mochten geen Duitse soldaten zijn.', ['Er mochten geen Duitsers wonen.', 'Er mochten alleen Duitse soldaten zijn.'], 'Militair betekent: van het leger.', straf(4, {alleen: 4}), 'In het Rijnland, langs de grens met Frankrijk, mocht geen Duits leger zijn.', K)
   ],
   weimar: [
+    leg('Hoort dit bij een democratie of bij een dictatuur?', ['democratie', 'dictatuur'], [['Er zijn meer partijen om uit te kiezen.', 0], ['Kranten mogen kritiek geven.', 0], ['Het parlement controleert de regering.', 0], ['Een rechter is onafhankelijk.', 0], ['Eén leider beslist alles.', 1], ['Tegenstanders worden opgesloten.', 1], ['De regering bepaalt wat kranten schrijven.', 1]], 'In een democratie kunnen burgers kiezen en kritiek geven.', {scene: 'democratie'}, 'In een democratie is de macht verdeeld en mag je kritiek hebben. In een dictatuur heeft één persoon of groep alle macht.'),
     v('Wat was de Republiek van Weimar?', 'Duitsland als democratie, van 1919 tot 1933', ['het Duitsland van de keizer', 'een provincie van Oostenrijk'], 'In een republiek is er geen keizer of koning.', {scene: 'democratie'}, 'In 1918 vluchtte de keizer. Duitsland werd een republiek met een gekozen parlement.'),
     v('Wat is een parlementaire democratie?', 'Burgers kiezen een parlement dat de regering controleert.', ['Eén leider beslist alles.', 'Het leger kiest de regering.'], 'Volg de pijlen in het schema.', {scene: 'democratie'}, 'Burgers kiezen het parlement. De regering kan niet zonder de steun van dat parlement.'),
     v('Wat gebeurde er in oktober 1929 in New York?', 'De beurs stortte in.', ['Hitler kwam aan de macht.', 'De Volkenbond werd opgericht.'], 'Aandelen waren opeens bijna niets meer waard.', foto('beurs'), 'De beurskrach op Wall Street was het begin van een economische crisis in de hele wereld.'),
@@ -100,6 +115,9 @@ export const RIJEN = {
     orde('Zet deze gebeurtenissen in de goede volgorde.', ['mislukte staatsgreep van Hitler', 'Dawesplan', 'Duitsland in de Volkenbond', 'beurskrach'], 'De jaren zijn 1923, 1924, 1926 en 1929.', {scene: 'brood', n: 5}, '1923 staatsgreep, 1924 Dawesplan, 1926 Volkenbond, 1929 beurskrach.', T)
   ],
   macht: [
+    wijs('De regering mag voortaan zelf wetten maken. Klik de pijler aan die hierdoor omvalt.', 'z2', ZN, 'Wie stemt normaal over wetten?', pijl(2, {om: 2, kop: '23 maart 1933'}), 'Door de Machtigingswet had het parlement geen macht meer.', {toon: {om: 3}}),
+    wijs('De politie mag mensen opsluiten zonder rechter. Klik de pijler aan die hierdoor omvalt.', 'z0', ZN, 'Het gaat om rechten van gewone burgers.', pijl(1, {om: 0, kop: '28 februari 1933'}), 'Na de Rijksdagbrand verdwenen de grondrechten.', {toon: {om: 1}}),
+    wijs('Alleen de NSDAP mag nog bestaan. Klik de pijler aan die hierdoor omvalt.', 'z3', ZN, 'Wat waren de andere mogelijkheden bij verkiezingen?', pijl(3, {om: 3, kop: '14 juli 1933'}), 'In juli 1933 werden alle andere partijen verboden.', {toon: {om: 4}}),
     v('Wanneer kwam Hitler aan de macht?', 'in 1933', ['in 1919', 'in 1929'], 'Het was vier jaar na de beurskrach.', pijl(1), 'Op 30 januari 1933 werd Hitler regeringsleider.'),
     v('Hoe werd Hitler in januari 1933 regeringsleider?', 'De president benoemde hem.', ['Hij won een oorlog.', 'Alle Duitsers stemden op hem.'], 'Bij de verkiezingen had hij geen meerderheid.', st(3), 'President Hindenburg benoemde hem. De NSDAP was de grootste partij, met ongeveer 33% van de stemmen.'),
     v('Had de NSDAP ooit meer dan de helft van de stemmen bij vrije verkiezingen?', 'nee, hoogstens ongeveer 37%', ['ja, ongeveer 60%', 'ja, ongeveer 90%'], 'Bekijk de staaf van juli 1932.', st(2), 'In juli 1932 kreeg de NSDAP 37%. In maart 1933 was het 44%, maar toen waren er al geweld en verboden.'),
@@ -112,6 +130,8 @@ export const RIJEN = {
     v('Hoeveel procent stemde in november 1932 op de NSDAP, vergeleken met juli?', 'minder: van 37% naar 33%', ['meer: van 33% naar 37%', 'evenveel'], 'Vergelijk de staven.', st(3), 'De partij verloor stemmen. Toch werd Hitler twee maanden later benoemd. Dat was dus een keuze van politici.', T)
   ],
   nazi: [
+    leg('Propaganda of terreur? Propaganda stuurt wat je denkt. Terreur maakt je bang.', ['propaganda', 'terreur'], [['toespraken van Hitler op de radio', 0], ['affiches en films', 0], ['grote optochten met vlaggen', 0], ['de geheime politie pakt tegenstanders op', 1], ['gevangenen in een concentratiekamp', 1], ['de SA slaat mensen op straat', 1]], 'Vraag je af: moet je hierdoor iets geloven, of moet je bang worden?', foto('radio'), 'Met propaganda stuurden de nazi’s de mening van mensen. Met terreur maakten ze tegenstanders bang.'),
+    wijs('Klik het land aan dat Duitsland in maart 1938 inlijfde. Dat heet de Anschluss.', 'at', SN, 'Ze spreken er ook Duits. Wenen is de hoofdstad.', kaart(1923), 'Met de Anschluss werd Oostenrijk een deel van Duitsland.', {...T, toon: {kies: 'at'}}),
     v('Wat is antisemitisme?', 'haat tegen Joden', ['haat tegen communisten', 'liefde voor het eigen land'], 'De nazi’s gebruikten een haat die al eeuwen bestond.', foto('boycot'), 'Antisemitisme is haat tegen Joden. Die bestond al lang. De nazi’s maakten er beleid van.'),
     v('Wat wilden de nazi’s met deze actie op 1 april 1933 bereiken?', 'dat niemand meer kocht bij Joodse winkeliers', ['dat winkels goedkoper werden', 'dat iedereen meer ging kopen'], 'Er staat iemand bij de winkel om klanten weg te houden.', foto('boycot'), 'Het was een boycot. Vanaf 1933 werden Joden stap voor stap buitengesloten.'),
     v('Wat beweerde de rassenleer van de nazi’s?', 'dat het ene volk meer waard is dan het andere', ['dat alle mensen gelijk zijn', 'dat iedereen moet leren lezen'], 'Wetenschappers hebben laten zien dat dit niet klopt.', foto('boycot'), 'De rassenleer is onzin. Menselijke rassen met een hogere of lagere waarde bestaan niet.'),
@@ -131,6 +151,7 @@ export const RIJEN = {
     v('Een nazileider vertelt hoe je mensen overtuigt. Waarom is dit geen eerlijke voorlichting?', 'Hij wil mensen sturen door weinig en steeds hetzelfde te zeggen.', ['Hij laat alle kanten zien.', 'Hij vraagt mensen zelf na te denken.'], 'Let op de woorden “weinig punten” en “herhalen”.', foto('radio'), 'Propaganda houdt het simpel en herhaalt het steeds. Tegenargumenten horen er niet bij.', {...T, bron: {tekst: '“Goede propaganda moet zich beperken tot weinig punten en die als leuzen blijven herhalen, tot ook de laatste het begrijpt.”', van: 'Adolf Hitler, Mein Kampf, 1925 (vertaald en ingekort). Hij schrijft hier zelf op hoe hij mensen wil beïnvloeden.'}})
   ],
   su: [
+    leg('Hoort dit bij nazi-Duitsland, bij de Sovjet-Unie of bij allebei?', ['nazi-Duitsland', 'Sovjet-Unie', 'allebei'], [['rassenleer', 0], ['bedrijven blijven van eigenaren', 0], ['planeconomie', 1], ['boerderijen worden samengevoegd', 1], ['maar één partij', 2], ['geheime politie', 2], ['propaganda en censuur', 2]], 'Wat hoort bij elke dictatuur, en wat bij één ideologie?', verg(1), 'Eén partij, geheime politie en propaganda had je in allebei. De ideologie verschilde.'),
     v('Wat wilden de communisten in de Sovjet-Unie?', 'dat fabrieken en grond van iedereen samen waren', ['dat elke fabriek een rijke eigenaar had', 'dat de tsaar terugkwam'], 'Communistisch lijkt op het woord gemeenschappelijk.', verg(5), 'In het communisme zijn fabrieken en grond van de gemeenschap. In de praktijk besliste de staat alles.'),
     v('Wie leidde de communisten in de revolutie van 1917?', 'Lenin', ['Stalin', 'Mussolini'], 'Hij stierf in 1924. Daarna kwam Stalin.', verg(0), 'Lenin leidde de communisten. Na zijn dood in 1924 greep Stalin stap voor stap de macht.'),
     v('Wat is een planeconomie?', 'De staat bepaalt wat en hoeveel er wordt gemaakt.', ['Winkels bepalen zelf de prijs.', 'Bedrijven maken wat klanten vragen.'], 'Er was een plan voor vijf jaar.', foto('plan'), 'In een vijfjarenplan stond hoeveel staal, kolen en graan er moest komen.'),
@@ -144,6 +165,7 @@ export const RIJEN = {
     v('Hoe noem je de Sovjet-Unie en nazi-Duitsland, politiek gezien?', 'extreemlinks en extreemrechts', ['allebei democratisch', 'extreemrechts en extreemlinks'], 'De Sovjet-Unie staat in de vraag als eerste.', verg(4), 'De Sovjet-Unie was extreemlinks, nazi-Duitsland extreemrechts. Allebei waren ze totalitair.')
   ],
   nederland: [
+    leg('Is dit een gevolg van de crisis of een maatregel van de regering?', ['gevolg', 'maatregel'], [['veel mensen zonder werk', 0], ['bedrijven gaan failliet', 0], ['minder export', 0], ['lagere lonen voor ambtenaren', 1], ['werkverschaffing', 1], ['elke dag stempelen voor steun', 1]], 'Een maatregel is iets wat de regering besluit.', foto('stempel'), 'Werkloosheid en minder export waren gevolgen. Bezuinigen, stempelen en werkverschaffing waren maatregelen.'),
     v('Wat moest een werkloze doen om steun te krijgen?', 'elke dag een stempel halen', ['elke dag een brief schrijven', 'elke week verhuizen'], 'Kijk naar de rij mensen.', foto('stempel'), 'Wie steun kreeg, moest één of twee keer per dag stempelen. Zo kon hij niet stiekem ergens werken.'),
     v('Wat was werkverschaffing?', 'Werklozen deden zwaar werk voor een laag loon, zoals graven.', ['Werklozen kregen een baan in Engeland.', 'Werklozen mochten gratis studeren.'], 'Kijk wat de mannen op de foto doen.', foto('werk'), 'Bij de werkverschaffing groeven werklozen kanalen en legden ze parken aan. Wie weigerde, kreeg geen steun.'),
     v('Wat was de aanpassingspolitiek van Colijn?', 'De regering bezuinigde en verlaagde lonen en steun.', ['De regering gaf iedereen extra geld.', 'De regering sloot alle fabrieken.'], 'Nederland moest zich aanpassen aan de lagere prijzen.', foto('colijn'), 'Colijn wilde niet meer uitgeven dan er binnenkwam. Hij hield ook de gulden duur.'),

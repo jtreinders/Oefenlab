@@ -3,7 +3,7 @@
 import {projection, path, text, point, legendDot, sea} from '../kaart.js';
 import wereld from '../land.js';
 import {landen, gordijn} from './landen.js';
-import {blok, BLOKNAAM, JAREN, NAMEN, RAKETTEN, bereik, cirkel, dagBij, WAPENS, VLIEGTUIGEN, NODIG, luchtbrug, VAST, stemming} from './kern.js';
+import {blok, BLOKNAAM, JAREN, NAMEN, RAKETTEN, bereik, cirkel, dagBij, WAPENS, KLEURLAND, kleurGoed, VLIEGTUIGEN, NODIG, luchtbrug, VAST, stemming} from './kern.js';
 
 const B = 780, H = 438, INKT = '#203443', GRIJS = '#5b6b78';
 export const WEST = '#1f5fa8', OOST = '#b4500b';
@@ -15,7 +15,7 @@ const deel = (t, i, n) => klem(t * n - i);                      // hoe ver is st
 const tussen = (a, b, u) => [a[0] + (b[0] - a[0]) * u, a[1] + (b[1] - a[1]) * u];
 
 /** Van lengte- en breedtegraad naar een punt in het beeld. */
-export const kaartVan = (canvas, s) => projection(canvas, s.beeld === 'raketten' ? RAKETTEN[s.raket].bounds : s.beeld === 'dagen' ? CARIBEN : ['luchtbrug', 'zones'].includes(s.beeld) ? DUITSLAND : EUROPA);
+export const kaartVan = (canvas, s) => projection(canvas, s.beeld === 'raketten' ? RAKETTEN[s.raket].bounds : ['dagen', 'crisis'].includes(s.beeld) ? CARIBEN : ['luchtbrug', 'zones'].includes(s.beeld) ? DUITSLAND : EUROPA);
 
 function vlak(ctx, p, vlakken) {
   ctx.beginPath();
@@ -88,6 +88,14 @@ function kaart(ctx, s, t) {
   }
   if (s.amerika) kaartje(ctx, '← Amerika', 70, 215, {color: '#123f73', rand: WEST});
   if (s.toonJaar !== false) kaartje(ctx, String(s.jaar), 50, 32, {size: 28, fill: INKT, color: '#fff'});
+}
+/* De kaart van 1955 die de leerling zelf kleurt: N = NAVO, W = Warschaupact, – = geen van beide. */
+function kleur(ctx, s) {
+  const p = kaartVan(ctx.canvas, s), TEKENS = {navo: 'N', pact: 'W', geen: '–'}; zee(ctx, p, true);
+  for (const k of Object.keys(landen)) { const mee = KLEURLAND.includes(k), su = k.startsWith('su-'), w = su ? 'pact' : mee ? s.kleuring[k] : null; land(ctx, p, k, w ? (w === 'geen' ? '#d9cfae' : KLEUR[w]) : mee ? '#fff' : '#eeeae0', su ? KLEUR.pact : '#7f8b93'); if (w === 'pact') strepen(ctx, p, k); }
+  if (s.kleurland) land(ctx, p, s.kleurland, 'rgba(255,221,87,.35)', INKT, 3.5);
+  for (const k of KLEURLAND) { const [x, y] = p(PLEK[k]), w = s.kleuring[k]; text(ctx, w ? TEKENS[w] + (s.nagekeken ? (w === kleurGoed(k) ? ' ✓' : ' ✗') : '') : '?', x, y + 8, {size: 22, align: 'center', color: s.nagekeken && w && w !== kleurGoed(k) ? '#b3261e' : INKT}); }
+  kaartje(ctx, 'Sovjet-Unie: Warschaupact', 610, 110, {size: 19, color: '#7c3604', rand: OOST}); kaartje(ctx, '1955', 50, 32, {size: 28, fill: INKT, color: '#fff'});
 }
 function kaartLegenda(s) {
   if (s.kaal) return '';
@@ -268,7 +276,7 @@ function tijdbalk(ctx, s) {
   BALK.forEach(([j, wat], i) => { const y = [150, 330, 95, 385, 150, 330][i]; path(ctx, [[X(j), 220], [X(j), y]], {color: '#8a4826', width: 2.5}); point(ctx, [X(j), 220], 9, '#8a4826'); kaartje(ctx, `${j}: ${wat}`, X(j), y, {size: 19}); });
 }
 
-const TEKEN = {kaart, foto, ideeen, zones, luchtbrug: lucht, muur, wapens, raketten, dagen, raad, tijdbalk};
+const TEKEN = {kaart, foto, ideeen, zones, luchtbrug: lucht, muur, wapens, raketten, dagen, kleur, crisis: (ctx, s) => dagen(ctx, {beeld: 'dagen', dag: s.dag}, 1), raad, tijdbalk};
 /** Hoeveel seconden duurt het afspelen van dit beeld? 0 = een stilstaand beeld. */
 export const duur = s => ({ideeen: 6, muur: 9, dagen: 21, wapens: s.tot ? 0 : 9, kaart: s.gordijn && s.speel ? 4 : s.data ? 9 : s.pijlen ? 5 : 0, luchtbrug: 12})[s.beeld] ?? 0;
 export function paint(ctx, s, fase) {
@@ -289,6 +297,8 @@ export function caption(s) {
   if (s.beeld === 'wapens') return ['De wapenwedloop', 'Schattingen van het aantal kernwapens per land. Bron: Federation of American Scientists via Our World in Data.', legendDot(WEST, 'Amerika (doorgetrokken lijn)') + legendDot(OOST, 'Sovjet-Unie (streeplijn)')];
   if (s.beeld === 'raketten') { const r = RAKETTEN[s.raket]; return [`${r.naam}: ongeveer ${nl(r.km)} km ver`, `${r.tekst} De streeplijn laat zien hoe ver een raket van ${r.land} kon komen.`, s.verberg ? '' : legendDot(r.van === 'Cuba' ? OOST : WEST, 'stad binnen bereik (kruisje)') + legendDot('#fff;border:2px solid #203443', 'stad buiten bereik')]; }
   if (s.beeld === 'dagen') { const d = dagBij(s.dag ?? 28); return [`${s.dag ?? 28} oktober 1962: ${d[1].charAt(0).toLowerCase() + d[1].slice(1)}`, `${d[2]} De plekken van de schepen zijn een schema.`, legendDot(WEST, 'schepen van Amerika') + legendDot(OOST, 'schepen en raketten van de Sovjet-Unie')]; }
+  if (s.beeld === 'kleur') return ['Kleur de kaart van 1955', 'Kies een blok en klik de witte landen aan. Klik nog een keer voor een ander blok. De Sovjet-Unie staat er al op.', legendDot(KLEUR.navo, 'N: NAVO') + legendDot(KLEUR.pact, 'W: Warschaupact (strepen)') + legendDot('#d9cfae', '–: geen van beide')];
+  if (s.beeld === 'crisis') return [`${s.dag} oktober 1962`, 'Het beeld volgt wat er echt gebeurde. De plekken van de schepen zijn een schema.', legendDot(WEST, 'schepen van Amerika') + legendDot(OOST, 'schepen en raketten van de Sovjet-Unie')];
   if (s.beeld === 'raad') return ['De Veiligheidsraad van de VN', s.leeg ? 'Vijftien landen zitten aan tafel. Vijf zitten er altijd: dat zijn de vaste leden.' : 'Een plan heeft negen stemmen nodig. Een vast lid dat tegen stemt, houdt het plan tegen.', s.leeg ? '' : '<span>✓ voor</span><span>✗ tegen</span><span>– onthouding (stemt niet voor en niet tegen)</span>'];
   return ['Tijdbalk van de Koude Oorlog', 'Van het einde van de Tweede Wereldoorlog tot het einde van de Sovjet-Unie.', ''];
 }

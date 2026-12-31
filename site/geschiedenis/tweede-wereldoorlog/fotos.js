@@ -24,3 +24,26 @@ export const FOTO = {
   bevrijding: {bestand: "bevrijding.webp", b: 907, h: 900, alt: "Een vrachtwagen met een kruis erop rijdt langzaam door een grote menigte.", maker: "onbekend, Anefo", licentie: "CC0", licentielink: "https://creativecommons.org/publicdomain/zero/1.0/", pagina: "https://commons.wikimedia.org/wiki/File:Vreugde_in_Hilversum_De_Canadezen_hebben_moeite_door_de_feestende_massa_te_kom%E2%80%A6,_Bestanddeelnr_900-2870.jpg", bewerking: "Verkleind."},
   dokwerker: {bestand: "dokwerker.webp", b: 432, h: 900, alt: "Een bronzen standbeeld van een stevige man met opgestroopte mouwen.", maker: "S Sepp", licentie: "CC BY-SA 3.0", licentielink: "https://creativecommons.org/licenses/by-sa/3.0/", pagina: "https://commons.wikimedia.org/wiki/File:De_Dokwerker.jpg", bewerking: "Verkleind."}
 };
+/* Aan te klikken punten bij bronnen: [x, y, naam, tekst]; x en y zijn delen van de foto. */
+export const PUNT = {
+  persoonsbewijs: {samen: 'Met een persoonsbewijs kon de bezetter snel zien wie je was en waar je woonde. Daarom maakte het verzet valse bewijzen.', punten: [
+    [.13, .27, 'Naam en geboortedatum', 'Iedereen vanaf 15 jaar moest een persoonsbewijs bij zich hebben. Bij een controle liet je het zien.'],
+    [.48, .22, 'Adressen', 'Wie verhuisde, moest dat laten opschrijven. Zo wist de bezetter waar je woonde.'],
+    [.57, .77, 'Vingerafdruk', 'Een vingerafdruk is van één persoon. Zo kon je het bewijs van een ander niet gebruiken.'],
+    [.93, .46, 'Stempel van de gemeente', 'Ambtenaren van de gemeente gaven de bewijzen uit. In het bewijs van Joden kwam vanaf 1942 een letter J.']]},
+  bonnen: {samen: 'Deze bron laat zien wat er die week officieel te krijgen was. Of er genoeg in de winkel lag, staat er niet bij.', punten: [
+    [.06, .08, 'Distributiedienst', 'Dit was het kantoor dat het eten verdeelde. Dit vel komt uit Gouda, in het westen van het land.'],
+    [.06, .215, 'De datum', 'Het gaat om een week in maart 1945. De oorlog duurt dan nog ruim een maand.'],
+    [.06, .345, 'Brood', 'Je leest hier welke bon geldig is voor brood. Zonder bon kreeg je niets.'],
+    [.06, .47, 'Aardappelen en suikerbieten', 'Suikerbieten waren eigenlijk voor suiker en voor dieren. Mensen aten ze omdat er te weinig ander eten was.'],
+    [.06, .90, 'Centrale keuken', 'Hier haalde je een warme maaltijd, vaak een dunne soep. Veel mensen hadden thuis ook geen gas of kolen meer.']]},
+  pamflet: {samen: 'Wie dit pamflet maakte of doorgaf, liep groot gevaar. Toch legden tienduizenden mensen op 25 februari 1941 het werk neer.', punten: [
+    [.03, .08, 'De oproep', 'De schrijver vraagt mensen om te staken: samen stoppen met werken als protest.'],
+    [.03, .23, 'De eis', 'De opgepakte Joodse mannen moeten vrij. In februari 1941 waren in Amsterdam honderden mannen meegenomen.'],
+    [.05, .80, 'Staakt!!!', 'Drie keer hetzelfde woord, met uitroeptekens. De tekst wil dat je meteen iets doet.'],
+    [.96, .40, 'Wie schreef dit?', 'Op dit stuk staat geen naam. De maker was in gevaar: staken was verboden.']]},
+  verboden: {samen: 'De foto komt van de NSB zelf. Een foto laat ook zien wat de maker belangrijk vond.', punten: [
+    [.16, .30, 'Het houten bord', 'Dit bord was er voor alle bezoekers: blijf op het pad.'],
+    [.21, .62, 'Het witte bord', 'Er staat: ‘Voor Joden verboden’. Daarmee mochten Joodse mensen hier niet eens meer wandelen.'],
+    [.48, .88, 'De afzender', 'Onder de tekst staat een Nederlandse politiechef. Ook Nederlandse bestuurders voerden de maatregelen uit.']]}
+};

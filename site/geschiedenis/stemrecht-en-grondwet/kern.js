@@ -43,6 +43,13 @@ export function mag(p, jaar) {
   return {eisen, stem: eisen.every(e => e.ok), kiesbaar: p.leeftijd >= r.kiesbaar && (p.sexe === 'm' || r.vrouwKiesbaar)};
 }
 
+/** Vrij proberen, 'Jij zit bij de stembus': zes verzonnen mensen uit een dorp. */
+export const RIJ = [['koopman', 'm', 45, 3], ['winkelier', 'm', 30, 2], ['arbeider', 'm', 30, 1], ['dagloner', 'm', 28, 0], ['koopvrouw', 'v', 40, 3], ['arbeidster', 'v', 20, 1]].map(([naam, sexe, leeftijd, stand]) => ({naam, sexe, leeftijd, stand, plaats: 'dorp'}));
+/** Wat telt in dat jaar: belasting (1850) of een kenmerk (1900), in twee korte regels. */
+export const kenmerk = (p, jaar) => jaar === 1850 ? [String(STAND[p.stand].belasting), 'gulden'] : jaar === 1900 ? [['geen vast', 'loon'], ['heeft', 'vast loon'], ['huurt', 'een huis'], ['heeft', 'diploma']][p.stand] : [];
+export const RIJJAREN = [1850, 1900, 1918, 1922, 'nu'];
+export const waaromNiet = (p, jaar) => ({man: 'vrouwen mochten toen niet stemmen', leeftijd: `te jong, de grens was ${regelVan(jaar).leeftijd} jaar`, geld: jaar === 1850 ? 'betaalt te weinig belasting' : 'geen vast loon, huurhuis of diploma'})[mag(p, jaar).eisen.find(e => !e.ok)?.id] || '';
+
 /** Kiezers per 50 volwassen mannen en 50 volwassen vrouwen. pct = percentage van de volwassen mannen met stemrecht. */
 export const TELLING = [
   {jaar: 1850, pct: 10.8, v: 0, t: 'Alleen mannen die genoeg belasting betalen.'},
@@ -88,6 +95,14 @@ export const BOTSING = [
   {id: 'krant', a: 'vrijheid van drukpers', b: 'recht op privacy', vb: 'Een krant wil foto’s plaatsen van een bekende Nederlander in het ziekenhuis.', na: 'De krant mag nieuws brengen. Maar ook bekende mensen hebben een privéleven.'}
 ];
 
+/** Argumenten om zelf op de weegschaal te leggen: drie voor recht a en drie voor recht b. */
+export const ARGUMENT = {
+  grap: {a: ['Een komiek moet grenzen kunnen opzoeken.', 'Wie het niet leuk vindt, hoeft niet te kijken.', 'In een vrij land mag je grappen maken over alles.'], b: ['De grap raakt mensen om hun afkomst.', 'Iedereen heeft recht op gelijke behandeling.', 'Zo’n grap kan anderen aanzetten tot haat.']},
+  school: {a: ['Ouders mogen een school kiezen die past bij hun geloof.', 'De school legde haar regels vooraf uit.', 'De overheid mag niet bepalen wat een school gelooft.'], b: ['De leraar kan net zo goed lesgeven als anderen.', 'Met wie je trouwt, is privé.', 'De wet verbiedt om iemand hierom te weigeren.']},
+  betoging: {a: ['Demonstreren heeft alleen zin als mensen je horen.', 'De groep gebruikt geen geweld.', 'Ook een mening die anderen vervelend vinden, mag.'], b: ['De dienst is door het lawaai niet te volgen.', 'De groep kan ook een straat verder staan.', 'Mensen moeten zonder angst naar hun kerk kunnen.']},
+  krant: {a: ['Een krant moet vrij kunnen schrijven.', 'De bekende persoon zoekt zelf vaak de media op.', 'Veel lezers willen dit weten.'], b: ['Ziek zijn is privé.', 'Voor het nieuws is een foto niet nodig.', 'Ook de familie heeft er last van.']}
+};
+
 /* ---------- drie machten ---------- */
 export const MACHT = {wet: ['wetgevende macht', 'maakt de wetten', 'regering, Tweede Kamer en Eerste Kamer'], doe: ['uitvoerende macht', 'voert de wetten uit', 'regering, met ambtenaren en politie'], recht: ['rechterlijke macht', 'oordeelt of iemand de wet overtreedt', 'onafhankelijke rechters']};
 export const ZAKEN = [
@@ -108,6 +123,28 @@ export const FOTO = {
   optocht: {src: 'optocht-1910', b: 864, h: 578, alt: 'Foto uit 1910. Vrouwen in lange donkere jurken duwen karren met grote aanplakbiljetten door Amsterdam. Op de biljetten staat: openbare vergadering.', van: 'Foto De Veer, optocht van de Vereeniging voor Vrouwenkiesrecht, 1910, Rijksmuseum'},
   apen: {src: 'apen-1911', b: 1000, h: 584, alt: 'Prent uit 1911 met drie apen op een rij. De eerste houdt zijn oren dicht, de tweede zijn mond en de derde zijn ogen.', van: 'Johan Braakensiek, Regeering en volksbeweging voor algemeen kiesrecht, 1911, Rijksmuseum'},
   griet: {src: 'griet-en-jaap-1916', b: 760, h: 974, alt: 'Prent uit 1916. Een lachende vrouw met een witte kap, haar handen in haar zij, staat naast een man met klompen en een sigaar.', van: 'Willy Sluiter, Algemeen mannen-kiesrecht in aantocht, 1916, Rijksmuseum'}
+};
+/** Aan te klikken punten bij vier bronnen: [x, y, naam, tekst]; x en y zijn delen van het beeld. */
+export const PUNT = {
+  stembureau: {samen: 'De tekenaar laat zien wie er in 1852 mee mocht doen: alleen mannen met geld.', punten: [
+    [.27, .46, 'Hoge hoeden', 'Een hoge hoed en een nette jas waren duur. Je ziet dus vooral rijke mannen.'],
+    [.56, .72, 'De stembus', 'Hier gaan de stembriefjes in. In 1852 kozen de kiezers rechtstreeks de Tweede Kamer. Dat kon pas sinds 1848.'],
+    [.56, .38, 'Het bestuur', 'Achter de tafel zitten mannen die opletten of alles eerlijk gaat.'],
+    [.88, .45, 'Wie zie je niet?', 'Er zijn geen vrouwen en geen arbeiders in werkkleding. Zij mochten niet stemmen.']]},
+  werkman: {samen: 'De tekenaar kiest partij voor de arbeiders. Een prent laat zien wat de maker vindt, niet precies wat er gebeurde.', punten: [
+    [.21, .08, 'Het bord', 'Er staat: stembureau voor censuskiezers. Alleen wie genoeg belasting betaalt, mag naar binnen.'],
+    [.42, .14, 'De agent', 'Hij houdt de arbeiders tegen. Volgens de tekenaar helpt de overheid de rijken.'],
+    [.07, .23, 'Arbeiders met petten', 'Aan de pet en de kleren herken je de arbeider.'],
+    [.87, .17, 'Twee mannen', 'Zij kijken toe vanaf de kant. Vergelijk hun hoeden en jassen met de kleren van de arbeider.']]},
+  optocht: {samen: 'Deze vrouwen mochten niet stemmen. Ze gebruikten wel andere rechten: een vereniging oprichten, vergaderen en actievoeren.', punten: [
+    [.46, .46, 'Het aanplakbiljet', 'Er staat: openbare vergadering. Iedereen mag komen luisteren.'],
+    [.60, .78, 'Vrouwen in lange jurken', 'Zij horen bij de Vereeniging voor Vrouwenkiesrecht.'],
+    [.42, .83, 'De kar', 'Met karren trekken ze door Amsterdam. Zo ziet de hele stad de boodschap. Radio en televisie waren er nog niet.'],
+    [.82, .86, 'Een jongen loopt mee', 'Zo’n optocht trok veel bekijks op straat.']]},
+  apen: {samen: 'In 1911 demonstreerden duizenden mensen voor algemeen kiesrecht. Volgens de tekenaar deed de regering alsof er niets aan de hand was.', punten: [
+    [.17, .22, 'Oren dicht', 'De eerste aap hoort niets. De regering luistert niet naar het protest.'],
+    [.48, .10, 'Mond dicht', 'De tweede aap zegt niets. De regering geeft geen antwoord.'],
+    [.86, .18, 'Ogen dicht', 'De derde aap ziet niets. De regering kijkt niet naar de demonstraties op straat.']]}
 };
 /** Vragen bij een bron: [foto, bronzin, vraag, goed, fout, hint, waarom]. Per bron staan er twee vragen. */
 export const BRONNEN = [
@@ -184,9 +221,20 @@ export const noemPersoon = (p, jaar) => { const s = STAND[p.stand], oud = jaar =
 /** Pakt de eis die de persoon tegenhoudt. */
 const REDEN = {man: 'vrouwen mochten toen nog niet stemmen', leeftijd: 'deze persoon is te jong', geld: 'deze persoon voldoet niet aan de eis voor geld of bezit'};
 const losse = (a, r, tag, beeld) => { const [vraag, goed, fout, hint, waarom] = a; return {tag, prompt: vraag, beeld, samen: waarom, stappen: [keuze('Kies het goede antwoord.', goed, fout, r, {hint, goedtekst: waarom, foutbij: {}})]}; };
+const VN = {koning: 'de koning', ministers: 'de ministers', TK: 'de Tweede Kamer', EK: 'de Eerste Kamer', PS: 'de Provinciale Staten', kiezers: 'de kiezers'};
+const KLIK48 = [ // [vraag, goed, vanaf 1848?, hint, waarom, pijl na het antwoord]
+  ['Vóór 1848. Klik aan wie de ministers benoemt.', 'koning', false, 'Volg de pijl naar de ministers terug.', 'De koning benoemde de ministers. Zij deden wat hij wilde.', 'KM'],
+  ['Vanaf 1848. Klik aan wie de Tweede Kamer rechtstreeks kiest.', 'kiezers', true, 'Rechtstreeks betekent: zonder tussenstap.', 'Vanaf 1848 kiezen de kiezers de Tweede Kamer rechtstreeks.', 'kiezersTK'],
+  ['Vanaf 1848. Klik aan wie aan de Kamer moet uitleggen wat de regering doet.', 'ministers', true, 'Denk aan ministeriële verantwoordelijkheid.', 'De ministers zijn verantwoordelijk. Zij leggen uitleg af aan het parlement.', 'verantwoording'],
+  ['Vanaf 1848. Klik aan wie de Eerste Kamer kiest.', 'PS', true, 'De kiezers kiezen eerst een andere groep.', 'De Provinciale Staten kiezen de Eerste Kamer.', 'PSEK', 'kader']
+];
+const sorteer = (bakken, items, r, hint) => ({soort: 'sorteer', vraag: 'Leg elk kaartje in het goede vak.', bakken, items: hussel(items, r), hint});
 const G = {
-  g1848(nv, r) { const a = kies(V48.filter(x => !x[6] || vanaf(nv, x[6])), r), Q = losse(a, r, '1848', {s: 'bestuur', na: a[5] !== 'voor', scene: 'v48', kies: null}); Q.stappen[0].toon = {kies: ['voor', 'na'].includes(a[5]) ? null : a[5]}; return Q; },
+  g1848(nv, r) {
+    if (r() < .3) { const [v, goed, na, hint, waarom, pijl] = kies(KLIK48.filter(x => !x[6] || vanaf(nv, x[6])), r); return {tag: '1848', prompt: v, beeld: {s: 'bestuur', scene: 'k48', na}, samen: waarom, stappen: [{soort: 'klik', vraag: 'Klik het goede vak aan in het schema.', goed, namen: VN, hint, toon: {kies: pijl}}]}; } const a = kies(V48.filter(x => !x[6] || vanaf(nv, x[6])), r), Q = losse(a, r, '1848', {s: 'bestuur', na: a[5] !== 'voor', scene: 'v48', kies: null}); Q.stappen[0].toon = {kies: ['voor', 'na'].includes(a[5]) ? null : a[5]}; return Q; },
   stem(nv, r) {
+    if (r() < .25) { const jaar = kies([1850, 1900, 1918, 1922], r); return {tag: String(jaar), prompt: `Wie van deze zes mensen uit een dorp mocht in ${jaar} stemmen?`, beeld: {s: 'rij', scene: 'vrij6', jaar, mee: []}, samen: `De regel in ${jaar}: ${regelVan(jaar).regel}`,
+      stappen: [{...sorteer(['mocht stemmen', 'mocht niet stemmen'], RIJ.map(p => [`${p.naam}, ${p.sexe === 'm' ? 'man' : 'vrouw'}, ${p.leeftijd} jaar${jaar === 1850 ? `, betaalt ${STAND[p.stand].belasting} gulden` : jaar === 1900 ? `, ${kenmerk(p, jaar).join(' ')}` : ''}`, mag(p, jaar).stem ? 0 : 1]), r, regelVan(jaar).regel + (jaar === 1850 ? ' In dit dorp is dat 20 gulden.' : '')), toon: {mee: RIJ.map((p, i) => mag(p, jaar).stem ? i : -1).filter(i => i >= 0), klaar: true}}]}; }
     /* Kies eerst de uitkomst: ongeveer de helft mag stemmen, en hoogstens één eis klopt niet. Dan is er maar één goede reden. */
     const wil = r() < .45; let p, jaar, M;
     do { p = persoon(r); jaar = kies([1850, 1850, 1900, 1900, 1918, 1918, 1922, 'nu'], r); M = mag(p, jaar); } while (M.stem !== wil || M.eisen.filter(e => !e.ok).length > 1);
@@ -203,6 +251,7 @@ const G = {
   },
   bron(nv, r) { const [f, zin, vraag, goed, fout, hint, waarom] = kies(BRONNEN, r); return {tag: 'bron', prompt: vraag, ...(zin ? {bron: {tekst: zin, van: FOTO[f].van}} : {}), beeld: {s: 'foto', scene: 'vfoto-' + f, foto: f}, samen: waarom, stappen: [keuze('Bekijk de bron en kies.', goed, fout, r, {hint})]}; },
   recht(nv, r) {
+    if (r() < .3) { const L = hussel(rechtenVoor(nv), r), k = L.filter(x => x.soort === 'klassiek').slice(0, 3), s = L.filter(x => x.soort === 'sociaal').slice(0, 3); return {tag: 'grondrechten', prompt: 'Klassiek of sociaal? Verdeel de grondrechten.', beeld: {s: 'recht', scene: 'vrecht', id: k[0].id, open: true}, samen: `Klassiek: ${k.map(x => x.naam).join(', ')}. Sociaal: ${s.map(x => x.naam).join(', ')}.`, stappen: [{...sorteer(['klassiek: overheid op afstand', 'sociaal: overheid zorgt'], [...k.map(x => [x.naam, 0]), ...s.map(x => [x.naam, 1])], r, 'Een vrijheid is klassiek. Een recht op iets is sociaal.'), toon: {klaar: true}}]}; }
     const L = rechtenVoor(nv), a = kies(L, r), andere = hussel(L.filter(x => x.id !== a.id && !(['vereniging', 'vergadering'].includes(x.id) && ['vereniging', 'vergadering'].includes(a.id)) && !(['mening', 'drukpers'].includes(x.id) && ['mening', 'drukpers'].includes(a.id)) && !(['school', 'eigenschool'].includes(x.id) && ['school', 'eigenschool'].includes(a.id))), r).slice(0, 3), kl = a.soort === 'klassiek';
     return {tag: 'grondrecht', prompt: a.vb, beeld: {s: 'recht', scene: 'vrecht', id: a.id, open: true}, samen: `${hoofd(a.naam)} is een ${a.soort} grondrecht. ${a.uitleg}`, stappen: [
       keuze('Welk grondrecht hoort hierbij?', a.naam, andere.map(x => x.naam), r, {hint: 'Zoek het woord dat bij het voorbeeld past.'}),
@@ -210,6 +259,7 @@ const G = {
       keuze('Is dit een klassiek of een sociaal grondrecht?', a.soort === 'klassiek' ? 'klassiek' : 'sociaal', [kl ? 'sociaal' : 'klassiek'], r, {hint: 'Klassiek: de overheid blijft op afstand. Sociaal: de overheid zorgt.', toon: {klaar: true}})]};
   },
   macht(nv, r) {
+    if (r() < .25) return {tag: 'machten', prompt: 'Welke macht is aan het werk? Verdeel de kaartjes.', beeld: {s: 'trias', scene: 'vtrias', apart: true}, samen: 'De wetgevende macht maakt wetten, de uitvoerende macht voert ze uit en de rechterlijke macht oordeelt.', stappen: [sorteer(['wetgevend', 'uitvoerend', 'rechterlijk'], ['wet', 'doe', 'recht'].flatMap((m, i) => hussel(VRECHT.filter(x => x[1] === m), r).slice(0, 2).map(x => [x[0], i])), r, 'Gaat het om een wet maken, een wet uitvoeren of een oordeel geven?')]};
     if (r() < .35) return losse(kies(VMACHT, r), r, 'machten', {s: 'trias', scene: 'vtrias', apart: true});
     const [t, m] = kies(VRECHT, r), naam = k => `de ${MACHT[k][0]}`;
     return {tag: 'machten', prompt: t, beeld: {s: 'trias', scene: 'vtrias', apart: true}, samen: `Dit is ${naam(m)}. Die ${MACHT[m][1]}.`, stappen: [
