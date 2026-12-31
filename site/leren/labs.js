@@ -779,6 +779,8 @@ window.LEREN_LABS = [
   /* ---------- geschiedenis ---------- */
   { id: 'tijdvakken', titel: 'De tien tijdvakken', vak: 'geschiedenis', bestand: '../geschiedenis/tijdvakken/index.html', oefen: 'tab',
     banken: [{ bank: 'tijdvakken', ld: ['volgorde', 'eeuw', 'kenmerk', 'bron', 'indeling'] }] },
+  { id: 'slavernij-en-kolonisatie', titel: 'Slavernij en kolonisatie', vak: 'geschiedenis', bestand: '../geschiedenis/slavernij-en-kolonisatie/index.html', oefen: 'tab',
+    banken: [{ bank: 'slavernij-en-kolonisatie', ld: ['kolonie', 'handel', 'plantage', 'afschaffing', 'bron'] }] },
 
   /* ---------- talen ---------- */
   { id: 'grammaticalab', titel: 'Grammatica: alles', vak: 'nederlands', bestand: '../nederlands/grammaticalab/index.html', oefen: 'tab',
