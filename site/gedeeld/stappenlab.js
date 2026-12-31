@@ -110,7 +110,7 @@ export function startLab(o) {
     const veld = (b, k) => b.soort === 'schuif' ? `<div class="schuif"><label for="b${k}">${b.label}: <span class="waarde" id="w${k}">${b.toon(V[b.k])}</span></label><input type="range" id="b${k}" data-i="${k}" min="${b.min}" max="${b.max}" step="${b.step}" value="${V[b.k]}" aria-valuetext="${esc(b.toon(V[b.k]))}"></div>`
       : b.soort === 'knoppen' ? `<div class="knoprij"><span class="small" id="l${k}">${b.label}</span><span class="seg" role="group" aria-labelledby="l${k}">${b.opties.map(([w, t], j) => `<button type="button" data-i="${k}" data-j="${j}" aria-pressed="${V[b.k] === w}">${t}</button>`).join('')}</span></div>`
       : b.soort === 'lijst' ? `<div class="schuif"><label for="b${k}">${b.label}</label><select id="b${k}" data-i="${k}">${b.opties.map(([w, t], j) => `<option value="${j}" ${V[b.k] === w ? 'selected' : ''}>${t}</option>`).join('')}</select></div>`
-      : b.soort === 'doe' ? `<div class="knoprij"><button type="button" class="btn sec" data-i="${k}">${b.label}</button></div>` : b.html;
+      : b.soort === 'doe' ? `<div class="knoprij"><button type="button" class="btn sec" data-i="${k}">${b.label}</button></div>` : `<div data-html="${k}" style="display:contents">${b.html}</div>`;
     links.innerHTML = `<section class="card"><h2>Vrij proberen</h2><p>Hier zijn geen opgaven en geen score. ${s.t}</p>
       <div class="pick"><div class="picklabel">Kies een ${WOORD} <span>(${zicht.length} ${WOORDEN})</span></div><div class="pickrow"><button type="button" class="btn sec" id="vvor" aria-label="Vorige ${WOORD}">←</button>
         <select id="vkies" aria-label="${WOORD[0].toUpperCase() + WOORD.slice(1)}">${zicht.map((x, j) => `<option value="${j}" ${x === s ? 'selected' : ''}>${x.n}</option>`).join('')}</select><button type="button" class="btn sec" id="vvol" aria-label="Volgende ${WOORD}">→</button></div></div>
@@ -133,6 +133,7 @@ export function startLab(o) {
     zetBeeld({...T.beeld, vrij: true}); bijschrift(T.titel, T.tekst);
     $('#vstatus').innerHTML = (T.rijen || []).map(([a, b]) => `<tr><th scope="row">${a}</th><td>${b}</td></tr>`).join('');
     $('#vuitleg').innerHTML = T.uit || ''; $('#leguit').hidden = !T.uit;
+    const vakken = [...links.querySelectorAll('[data-html]')]; if (vakken.length) { const B = o.vrij.bediening(V, NIV, sceneNu()); vakken.forEach(el => { const b = B[+el.dataset.html]; if (b?.soort === 'html' && el.dataset.nu !== b.html) { if (el.dataset.nu !== undefined) el.innerHTML = b.html; el.dataset.nu = b.html; } }); }   // tekstblokken lopen mee met de schuif
   }
   let KLIKSTAP = null;   // de open stap 'klik' bij Oefenen
   const klik = el => { if (!el) return; const naam = el.dataset.klik;

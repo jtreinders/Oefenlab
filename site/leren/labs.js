@@ -779,6 +779,8 @@ window.LEREN_LABS = [
   /* ---------- geschiedenis ---------- */
   { id: 'tijdvakken', titel: 'De tien tijdvakken', vak: 'geschiedenis', bestand: '../geschiedenis/tijdvakken/index.html', oefen: 'tab',
     banken: [{ bank: 'tijdvakken', ld: ['volgorde', 'eeuw', 'kenmerk', 'bron', 'indeling'] }] },
+  { id: 'jagers-boeren-oudheid', titel: 'Jagers, boeren en oudheid', vak: 'geschiedenis', bestand: '../geschiedenis/jagers-boeren-oudheid/index.html', oefen: 'tab',
+    banken: [{ bank: 'jagers-boeren-oudheid', ld: ['landbouw', 'egypte', 'grieken', 'romeinen', 'geloof'] }] },
 
   /* ---------- talen ---------- */
   { id: 'grammaticalab', titel: 'Grammatica: alles', vak: 'nederlands', bestand: '../nederlands/grammaticalab/index.html', oefen: 'tab',

@@ -365,6 +365,15 @@ window.ONDERDELEN = [
   },
   {
     vak: "geschiedenis", onderwerp: "geschiedenis",
+    titel: "Jagers, boeren en oudheid", soort: "Lab",
+    schooltype: "beide", bouw: "onderbouw", kwaliteitsstatus: "ontwikkeling",
+    tekst: "Leid een groep jagers, verdeel de oogst, volg de Nijl en laat Rome groeien.",
+    zoektekst: "Prehistorie, oudheid, jagers en verzamelaars, landbouw, eerste boeren, hunebed, zaaigoed, Egypte, Nijl, slib, irrigatie, farao, piramide, mummie, hiërogliefen, Tweestromenland, Mesopotamië, schrift, spijkerschrift, Grieken, stadstaat, Athene, Sparta, democratie, volksvergadering, filosofen, Alexander de Grote, Romeinen, Rome, Karthago, republiek, consul, senaat, keizer Augustus, Caesar, limes, Bataven, romanisering, val van Rome, jodendom, christendom, islam, monotheïsme, diaspora, Constantijn, Mohammed. Vmbo, havo en vwo.",
+    plaatje: "img/jagers-boeren-oudheid.jpg",
+    bestand: "geschiedenis/jagers-boeren-oudheid/index.html"
+  },
+  {
+    vak: "geschiedenis", onderwerp: "geschiedenis",
     titel: "Grenzen door de tijd", soort: "Lab",
     schooltype: "beide", bouw: "beide",
     tekst: "Vergelijk historische kaarten en ontdek hoe grenzen en handelsroutes veranderden.",
