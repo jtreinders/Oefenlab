@@ -96,7 +96,7 @@ export const HULP = {
     snap: `<p>Denk aan een zak vol losse kralenkettingen. Korte kettingen haal je zo uit elkaar. Lange kettingen raken elkaar op veel meer plekken en blijven hangen. De <b>ketting zelf</b> gaat daarbij niet kapot. Zo is het ook bij koken: de moleculen laten elkaar los, maar blijven zelf heel.</p>`
   },
   'ks-vertakt': {
-    snap: `<p>De twee stoffen hebben evenveel atomen en dezelfde massa. Toch is het kookpunt anders. Kijk op hoeveel <b>plekken</b> twee moleculen elkaar raken.</p><div data-uh-anim="ks-raak"></div>`
+    snap: `<p>De twee stoffen hebben evenveel atomen en dezelfde massa. Toch is het kookpunt anders. Denk aan twee potloden naast elkaar en aan twee knikkers naast elkaar. Potloden raken elkaar over de hele lengte, knikkers maar op één punt. Kijk op hoeveel <b>plekken</b> twee moleculen elkaar raken.</p><div data-uh-anim="ks-raak"></div>`
   },
   'ks-kraken-hv': {
     snap: `<p>Maak een lijstje met twee kolommen: C en H. Zet links van de pijl alles bij elkaar. Trek daar elk molecuul van af dat je rechts al kent. Wat overblijft, is de <b>ontbrekende formule</b>. Bij C₁₀H₂₂ min C₅H₁₂ blijft C₅H₁₀ over. Haal je daar C₂H₄ af, dan houd je C₃H₆ over.</p>`,
