@@ -18330,5 +18330,47 @@
       "biologie/planten/index.html",
       "biologie/planten/inhoud.js"
     ]
+  },
+  {
+    "id": "ordening-lab",
+    "publicatiedatum": null,
+    "titel": "Nieuw lab: Leven en ordening",
+    "omschrijving": "Onderzoek of iets leeft, bouw een cel en zoek dieren op met een zoekkaart. Je leert de rijken, de groepen dieren en hoe een wetenschappelijke naam werkt. Met foto’s, oefenvragen en een oefentoets voor de onderbouw.",
+    "vak": "biologie",
+    "lab": "biologie/ordening/index.html",
+    "onderdeel": null,
+    "url": null,
+    "type": "nieuw",
+    "prs": [
+      2933
+    ],
+    "status": "concept",
+    "publicatiebewijs": null,
+    "bewijsbestanden": [
+      "biologie/ordening/index.html",
+      "biologie/ordening/inhoud.js",
+      "biologie/ordening/vragen.js"
+    ]
+  },
+  {
+    "id": "evolutie-lab",
+    "publicatiedatum": null,
+    "titel": "Nieuw lab over evolutie",
+    "omschrijving": "Speel de jager en zie een groep kevers van generatie op generatie veranderen. Dateer een aardlaag met fossielen, fok honden en lees een stamboom. Met uitleg en een oefentoets, voor vmbo en havo.",
+    "vak": "biologie",
+    "lab": "biologie/evolutie/index.html",
+    "onderdeel": null,
+    "url": null,
+    "type": "nieuw",
+    "prs": [
+      2933
+    ],
+    "status": "concept",
+    "publicatiebewijs": null,
+    "bewijsbestanden": [
+      "biologie/evolutie/index.html",
+      "biologie/evolutie/inhoud.js",
+      "biologie/evolutie/vragen.js"
+    ]
   }
 ]
