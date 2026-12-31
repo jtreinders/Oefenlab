@@ -3,7 +3,8 @@ import './hulpbeelden.js';
 const beeld = n => `<div data-uh-anim="${n}"></div>`;
 export const HULP = {
   vervolg: [
-    {naar: '../tijdreislab/index.html', tekst: 'Grenzen door de tijd', waarom: 'Daar zie je hoe de kaart van Europa later weer veranderde.'}
+    {naar: '../tijdreislab/index.html', tekst: 'Grenzen door de tijd', waarom: 'Daar zie je hoe de kaart van Europa later weer veranderde.'},
+    {naar: '../koude-oorlog/index.html', tekst: 'Koude Oorlog', waarom: 'Daar zie je wat de Sovjet-Unie en de Verenigde Staten na 1945 deden.'}
   ],
   versailles: {snap: `<p>Twee groepen hebben gevochten. De winnaars bepalen de straf. De verliezer moet alles betalen, krijgt overal de schuld van en mag niets zeggen. Is dat eerlijk? Ook als je de straf begrijpt, snap je dat de verliezer boos blijft.</p>${beeld('ib-straf')}`,
     voorkennis: [{naar: '../eerste-wereldoorlog/index.html', tekst: 'Eerste Wereldoorlog', waarom: 'Daar zie je wie er vochten en hoe de oorlog afliep.'}],
