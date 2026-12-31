@@ -2,6 +2,7 @@
    niveaukeuze.js – havo of vwo op dezelfde pagina, vmbo op een eigen pagina.
    Voor Zintuigen, Zenuwstelsel, Zenuwcellen en Hormonen (LABSTIJL.md §4a).
      const NIV = kiesNiveau('zintuigen', { extra: '…', vmbo: true });   → 'havo' of 'vwo'
+     kiesNiveau('evolutie', { lijst: [{ id: 'vmbo', … }, { id: 'havo', … }], vmbo: false })   andere niveaus op één pagina
      variant(PROCES.x, [[0, 'zin'], …], { 'oud label': 'nieuw label' })  → hetzelfde proces met andere woorden
      kiesStappen(REEKSEN, lijst, wat)                                     → stappen kiezen op hun vaste ID
    Vwo houdt zijn oude opslag (app_voortgang), havo krijgt een eigen (app_havo_voortgang).
@@ -9,10 +10,10 @@
 import '../gedeeld/niveau.js';
 
 const lees = k => { try { return localStorage.getItem(k); } catch (e) { return null; } };
-export function kiesNiveau(app, { extra, vmbo = true } = {}) {
-  const eigen = [{ id: 'havo', naam: 'havo' }, { id: 'vwo', naam: 'vwo', extra }], alle = vmbo ? [{ id: 'vmbo', naam: 'vmbo', pagina: 'vmbo.html' }, ...eigen] : eigen;
+export function kiesNiveau(app, { extra, vmbo = true, lijst } = {}) {
+  const eigen = lijst || [{ id: 'havo', naam: 'havo' }, { id: 'vwo', naam: 'vwo', extra }], alle = vmbo ? [{ id: 'vmbo', naam: 'vmbo', pagina: 'vmbo.html' }, ...eigen] : eigen;
   /* Wie hier al oefende, deed dat op vwo: dat was toen het enige niveau. */
-  const vorig = lees(`${app}_niveau`) || (lees(`${app}_voortgang`) ? 'vwo' : null), NIV = Niveau.start(eigen, vorig);
+  const vorig = lees(`${app}_niveau`) || (!lijst && lees(`${app}_voortgang`) ? 'vwo' : null), NIV = Niveau.start(eigen, vorig);
   Niveau.paginas(alle, NIV, vorig); Niveau.regel(eigen, NIV);
   document.querySelectorAll('[data-niveau]').forEach(b => {
     b.setAttribute('aria-pressed', String(b.dataset.niveau === NIV));
