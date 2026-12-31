@@ -381,6 +381,15 @@ window.ONDERDELEN = [
   },
   {
     vak: "geschiedenis", onderwerp: "geschiedenis",
+    titel: "Stemrecht en grondwet", soort: "Lab",
+    schooltype: "vmbo", bouw: "bovenbouw", kwaliteitsstatus: "ontwikkeling",
+    tekst: "Wie mocht er stemmen in 1850, 1918 en nu? Ontdek hoe de macht en je rechten zijn verdeeld.",
+    zoektekst: "Grondwet van 1848 en Thorbecke, censuskiesrecht, algemeen kiesrecht 1917 en 1919, Aletta Jacobs, pacificatie, evenredige vertegenwoordiging, klassieke en sociale grondrechten, scheiding der machten, trias politica en rechtsstaat.",
+    plaatje: "img/stemrecht-en-grondwet.jpg",
+    bestand: "geschiedenis/stemrecht-en-grondwet/index.html"
+  },
+  {
+    vak: "geschiedenis", onderwerp: "geschiedenis",
     titel: "Koude Oorlog", soort: "Lab",
     schooltype: "vmbo", bouw: "bovenbouw", kwaliteitsstatus: "ontwikkeling",
     tekst: "Bekijk hoe Europa verdeeld raakte: Berlijn, de Muur, de Cubacrisis en de val van de Muur.",
