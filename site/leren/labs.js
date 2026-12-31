@@ -231,6 +231,8 @@ window.LEREN_LABS = [
     banken: [{ bank: 'zintuigen', ld: ['prikkel', 'evenwicht', 'gehoor', 'oog', 'licht', 'zien', 'huid'] }] },
   { id: 'zintuigen-vmbo', titel: 'Zintuigen en huid (vmbo)', vak: 'biologie', bestand: '../biologie/zintuigen/vmbo.html', oefen: 'tab',
     banken: [{ bank: 'zintuigen-vmbo', ld: ['prikkel', 'huid', 'oog', 'zien', 'oor'] }] },
+  { id: 'planten', titel: 'Planten: bloei en groei', vak: 'biologie', bestand: '../biologie/planten/index.html', oefen: 'tab',
+    banken: [{ bank: 'planten', ld: ['bloem', 'bestuiving', 'zaad', 'reis', 'groei', 'zonder'] }] },
   { id: 'zenuwstelsel-vmbo', titel: 'Zenuwstelsel en reflexen (vmbo)', vak: 'biologie', bestand: '../biologie/zenuwstelsel/vmbo.html', oefen: 'tab',
     banken: [{ bank: 'zenuwstelsel-vmbo', ld: ['bouw', 'hersenen', 'cellen', 'reflex', 'schade'] }] },
   { id: 'hormonen-vmbo', titel: 'Hormonen (vmbo)', vak: 'biologie', bestand: '../biologie/hormonen/vmbo.html', oefen: 'tab',

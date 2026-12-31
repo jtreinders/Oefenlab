@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="nl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Planten: bloei en groei – van bloem tot zaad | Oefenlab</title>
+<link rel="canonical" href="https://jtreinders.nl/biologie/planten/index.html">
+<meta name="description" content="Ontwerp een bloem, stuur zaden op reis en laat een plant naar het licht groeien. Met uitleg en oefenvragen voor vmbo en havo.">
+<link rel="stylesheet" href="../../gedeeld/oefenlab.css">
+<link rel="stylesheet" href="../../gedeeld/lab.css">
+<link rel="stylesheet" href="../labschil.css">
+<link rel="icon" href="data:,">
+<script src="../../gedeeld/onderwijsvisie.js" defer></script>
+<script src="../../gedeeld/vraag-in-beeld.js"></script>
+<script src="../../gedeeld/niveau.js"></script>
+</head>
+<body data-vak="biologie">
+<div class="wrap">
+  <header class="top">
+    <div style="min-width:0"><h1 class="logo">Planten: bloei en groei</h1><oefenlab-visie></oefenlab-visie></div>
+    <span class="score" id="score" aria-live="polite" hidden></span>
+    <div class="nivwrap"><span>niveau</span><div class="seg" id="niv" role="group" aria-label="Niveau"><button type="button" data-niveau="vmbo" aria-pressed="true">vmbo</button><button type="button" data-niveau="havo" aria-pressed="false">havo</button></div></div>
+    <nav class="tabs" role="tablist" aria-label="Werkvorm">
+      <button type="button" role="tab" data-tab="vrij" aria-selected="true">Vrij proberen</button>
+      <button type="button" role="tab" data-tab="uitleg" aria-selected="false">Uitleg</button>
+      <button type="button" role="tab" data-tab="oefen" aria-selected="false">Oefenen</button>
+    </nav>
+    <a class="leren-link" href="../../leren/index.html?lab=planten">Zo leer je dit</a>
+  </header>
+  <div class="layout">
+    <main class="left" id="left"></main>
+    <aside class="viewer-card beeld-klein" aria-label="Het beeld">
+      <div class="stage" id="stage"><canvas id="cv" role="img" aria-label="Beeld bij planten"></canvas></div>
+      <div class="vbar"><span class="grow"></span><button type="button" class="chipbtn" id="opnieuw">↺ Opnieuw</button><button type="button" class="chipbtn pauzeknop" id="pauze" aria-pressed="false">⏸ Pauzeren</button></div>
+      <div class="legend" id="legenda"></div>
+      <div class="caption" id="caption" aria-live="polite"></div>
+    </aside>
+  </div>
+  <details class="card docent uitklap">
+    <summary>Voor de docent: leerdoelen, model en bronnen</summary>
+    <p><b>Leerdoelen.</b> Delen van een zaadplant en een bloem met hun taak; bestuiving door insecten en wind; bevruchting; zaad en vrucht; zaadverspreiding; ontkieming en levenscyclus; groei bij de top en reageren op licht en zwaartekracht; geslachtelijke en ongeslachtelijke voortplanting; overwinteren.</p>
+    <p><b>Niveau.</b> Vmbo en havo delen de uitleg. De eerste vijf onderwerpen passen ook in de onderbouw. Op havo komen auxine, meiose en chromosomen, genetische variatie en genotype en fenotype erbij.</p>
+    <p><b>Basis en kader.</b> Voor basisberoeps zijn helmknop, helmdraad, stempel, stijl en zaadbeginsel extra. Overwinteren hoort vanaf kader bij het examen.</p>
+    <p><b>Vereenvoudigd.</b> De tekeningen zijn niet op schaal. De afstanden bij zaadverspreiding, de groeisnelheid bij het kiemen en de lengte van de stekken zijn modelwaarden. In het echt schiet springzaad zijn zaden een paar meter weg. Het model van het kiemen gaat over een bruine boon. Sommige andere zaden kiemen juist beter met licht of na kou.</p>
+    <p><b>Let op.</b> Een stuifmeelkorrel is geen geslachtscel: hij vervoert de mannelijke geslachtscellen. Het pluisje van een paardenbloem is volgens een bioloog een vrucht met één zaad. Bij appel en aardbei groeit het eetbare deel vooral uit de bloembodem. Gebruik voor ‘vruchtbeginsel wordt vrucht’ liever tomaat, kers of erwt.</p>
+    <p><b>In de klas.</b> De proeven met het kapje zijn goed na te doen met kiemplanten van haver en een kapje van aluminiumfolie.</p>
+    <p><b>Oefenen.</b> Een ronde telt zes vragen; vijf foutloos is beheerst. Er wordt niets verstuurd.</p>
+    <h3>Beelden</h3><ul id="beeldbronnen"></ul>
+  </details>
+</div>
+
+
+
+
+<!-- over-dit-onderdeel: gemaakt door tools/over_onderdeel.py -->
+<details class="over-onderdeel" style="max-width:68ch;margin:32px auto 16px;padding:0 16px;font-size:15px;line-height:1.5;color:#4a5568">
+<summary style="cursor:pointer;padding:12px 0">Over dit onderdeel</summary>
+<p>Delen van de plant en de bloem, meeldraad, stamper, stuifmeel, bestuiving door insecten en wind, zelfbestuiving, kruisbestuiving, bevruchting, zaad en vrucht, zaadverspreiding, ontkieming, levenscyclus, groei, fototropie, zwaartekracht, auxine, knol, bol, uitloper, stek, geslachtelijke en ongeslachtelijke voortplanting, overwinteren, meiose, genotype en fenotype.</p>
+<p>Biologie · Planten · vmbo/havo</p>
+<p>Wat je hier leert:</p>
+<ul><li>Je kunt de delen van een plant en een bloem noemen met hun taak.</li><li>Je kunt bestuiving door insecten en door de wind vergelijken.</li><li>Je kunt uitleggen hoe na de bevruchting zaad en vrucht ontstaan.</li><li>Je kunt uitleggen hoe zaden worden verspreid en wat ze nodig hebben om te kiemen.</li><li>Je kunt voorspellen hoe een plant reageert op licht en zwaartekracht.</li><li>Je kunt voortplanting met en zonder zaad vergelijken en uitleggen hoe planten overwinteren.</li></ul>
+</details>
+<!-- /over-dit-onderdeel -->
+<script src="../../terug.js" defer></script>
+<script type="module" src="lab.js"></script>
+</body>
+</html>

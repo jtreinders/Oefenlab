@@ -18310,5 +18310,25 @@
       "biologie/erfelijkheid/inhoud.js",
       "biologie/erfelijkheid/vragen.js"
     ]
+  },
+  {
+    "id": "planten-nieuw",
+    "publicatiedatum": null,
+    "titel": "Nieuw lab: Planten, bloei en groei",
+    "omschrijving": "Ontwerp een bloem voor insecten of voor de wind, volg een stuifmeelkorrel, stuur zaden op reis en laat een kiemplant naar het licht buigen. Met uitleg, foto’s, oefenvragen en een oefentoets voor vmbo en havo.",
+    "vak": "biologie",
+    "lab": "biologie/planten/index.html",
+    "onderdeel": null,
+    "url": "biologie/planten/index.html",
+    "type": "nieuw",
+    "prs": [
+      2930
+    ],
+    "status": "concept",
+    "publicatiebewijs": null,
+    "bewijsbestanden": [
+      "biologie/planten/index.html",
+      "biologie/planten/inhoud.js"
+    ]
   }
 ]
