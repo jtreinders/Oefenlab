@@ -401,6 +401,15 @@ window.ONDERDELEN = [
   },
   {
     vak: "geschiedenis", onderwerp: "geschiedenis",
+    titel: "Verlichting en Franse Revolutie", soort: "Lab",
+    schooltype: "beide", bouw: "onderbouw", kwaliteitsstatus: "ontwikkeling",
+    tekst: "Stem mee in 1789, verdeel de macht en ontdek voor wie vrijheid echt gold.",
+    zoektekst: "Verlichting, Franse Revolutie, 1789, Bastille, drie standen, adel, geestelijkheid, derde stand, Staten-Generaal, absolute koning, Lodewijk XIV, Lodewijk XVI, Montesquieu, Voltaire, Rousseau, Diderot, scheiding van de machten, trias politica, rechten van de mens, grondwet, republiek, Schrikbewind, Robespierre, guillotine, Napoleon, Waterloo, Moskou, Bataafse Republiek, patriotten, Franse tijd, slavernij, Haïti, Toussaint Louverture, pruiken en revoluties, oorzaak, aanleiding, gevolg.",
+    plaatje: "img/verlichting-en-revolutie.jpg",
+    bestand: "geschiedenis/verlichting-en-revolutie/index.html"
+  },
+  {
+    vak: "geschiedenis", onderwerp: "geschiedenis",
     titel: "Industriële revolutie", soort: "Lab",
     schooltype: "beide", bouw: "beide",
     tekst: "Laat een textielstad groeien. Onderzoek banen, woningen, lonen en kinderarbeid.",

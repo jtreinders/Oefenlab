@@ -1,0 +1,161 @@
+<!DOCTYPE html>
+<html lang="nl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Verlichting en Franse Revolutie – van koning naar keizer | Oefenlab</title>
+<link rel="canonical" href="https://jtreinders.nl/geschiedenis/verlichting-en-revolutie/index.html">
+<meta name="description" content="Stem mee in 1789, verdeel de macht, leg de tijdlijn en onderzoek voor wie vrijheid en gelijkheid echt golden.">
+<link rel="stylesheet" href="../../gedeeld/oefenlab.css">
+<link rel="stylesheet" href="../../gedeeld/lab.css">
+<link rel="stylesheet" href="../../gedeeld/stappenlab.css">
+<link rel="icon" href="data:,">
+<script src="../../gedeeld/vraag-in-beeld.js"></script>
+<script src="../../gedeeld/onderwijsvisie.js" defer></script>
+</head>
+<body data-vak="geschiedenis">
+<div class="wrap">
+  <header class="top">
+    <div style="min-width:0"><h1 class="logo">Verlichting en Franse Revolutie <small>vrijheid, maar voor wie?</small></h1><oefenlab-visie></oefenlab-visie></div>
+    <span class="score" id="score" aria-live="polite"></span>
+    <div class="nivwrap"><span>niveau</span><div class="seg" id="niv" role="group" aria-label="Niveau"></div></div>
+    <nav class="tabs" role="tablist" aria-label="Werkvorm">
+      <button type="button" role="tab" data-tab="vrij" aria-selected="true">Vrij proberen</button>
+      <button type="button" role="tab" data-tab="uitleg" aria-selected="false">Uitleg</button>
+      <button type="button" role="tab" data-tab="oefen" aria-selected="false">Oefenen</button>
+    </nav>
+    <a class="leren-link" href="../../leren/index.html?lab=verlichting-en-revolutie">Zo leer je dit</a>
+  </header>
+
+  <div class="layout">
+    <main class="left" id="left"></main>
+    <aside class="viewer-card" aria-label="Beeld">
+      <div class="stage" id="stage"><svg id="beeld" viewBox="0 0 480 330" role="img" aria-label="Frankrijk rond 1789"></svg></div>
+      <div class="vbar"><button type="button" class="chipbtn" id="pauze" aria-pressed="false">Pauzeren</button></div>
+      <div class="legend plegend" id="legenda"></div>
+      <div class="caption" id="caption" aria-live="polite"></div>
+    </aside>
+  </div>
+
+  <details class="card docent uitklap">
+    <summary>Voor de docent: niveaus, keuzes en bronnen</summary>
+    <p><b>Inhoud.</b> De drie standen, de Verlichting, de Franse Revolutie, Napoleon en Nederland in de Franse tijd. Havo/vwo krijgt er directe en indirecte oorzaken, een stelling met feiten en het oordeel achteraf bij.</p>
+    <p><b>Uitspraken.</b> Wat denkers en andere mensen in het lab zeggen, is in eigen woorden geschreven. Het zijn geen citaten. De vijf denkers zaten nooit samen in één kamer. Montesquieu en Du Châtelet leefden in 1789 al lang niet meer.</p>
+    <p><b>Broodprijs.</b> Een brood van vier pond kostte in Parijs normaal ongeveer 9 sous en in juli 1789 ongeveer 14,5 sous. Het dagloon van 18 sous is een geschat gemiddelde, met dagen zonder werk erbij.</p>
+    <p><b>Stemmen.</b> Het lab rekent met 303 geestelijken, 282 edelen en 578 afgevaardigden van de derde stand. Andere bronnen geven iets andere aantallen. In het model stemt de hele adel tegen en de hele derde stand voor. In het echt sloot een deel van de geestelijkheid en de adel zich aan bij de derde stand.</p>
+    <p><b>Land.</b> De verdeling van het land (10, 25 en 65 van de 100) is een schatting. Het verschilde sterk per streek.</p>
+    <p><b>Macht verdelen.</b> Dit is een vereenvoudigd model om het idee van Montesquieu te proberen. Echte bestuurders gedragen zich minder voorspelbaar.</p>
+    <p><b>Gelijke rechten.</b> De tekens ✓, – en ✗ zijn een oordeel van Oefenlab om te vergelijken. Bespreek gerust of leerlingen het ermee eens zijn.</p>
+    <p><b>Moskou.</b> De aantallen komen van de kaart van Charles Minard (1869). Het zijn schattingen.</p>
+    <p><b>Woordkeuze.</b> Het lab spreekt van ‘tot slaaf gemaakte’ mensen. Dat maakt duidelijk dat anderen hen daartoe dwongen. Het Schrikbewind is zonder bloed of geweld in beeld gebracht.</p>
+  </details>
+  <details class="card docent uitklap">
+    <summary>Bronnen van de foto’s</summary>
+    <!-- fotobronnen --><ul>
+      <li>Spotprent. Een man op de grond maakt zich los van zijn kettingen. Een edelman met een degen en een geestelijke in het zwart deinzen terug. Onbekend (Library of Congress), geen bekende beperkingen (<a href="https://www.loc.gov/item/91482375/">bron</a>).</li>
+      <li>Prent van een kasteel met ronde torens. Ervoor vechten mensen met kanonnen in dichte rook. Isidore Stanislas Helman, naar Charles Monnet (Rijksmuseum), publiek domein (<a href="https://www.rijksmuseum.nl/nl/collectie/RP-P-OB-63.131">bron</a>).</li>
+      <li>Prent. Een man in een wit hemd staat tussen soldaten te paard, trommelaars en een geestelijke. Reinier Vinkeles en Daniël Vrijdag, naar Charles Benazech (Rijksmuseum), publiek domein (<a href="https://www.rijksmuseum.nl/nl/collectie/RP-P-1907-4924">bron</a>).</li>
+      <li>Portret in een ovale lijst. Een man met lang krullend haar, een kanten das en een harnas. Robert Nanteuil (Rijksmuseum), publiek domein (<a href="https://www.rijksmuseum.nl/nl/collectie/RP-P-OB-21.220">bron</a>).</li>
+      <li>Geschilderd portret van een man met een korte witte pruik, een blauw lint en een ster op zijn jas. Atelier van Joseph Duplessis (Rijksmuseum), publiek domein (<a href="https://www.rijksmuseum.nl/nl/collectie/SK-A-3278">bron</a>).</li>
+      <li>Schilderij van een man met een gouden krans, een lange staf en een rode mantel met wit bont. Atelier van François Gérard (Rijksmuseum), publiek domein (<a href="https://www.rijksmuseum.nl/nl/collectie/SK-C-1120">bron</a>).</li>
+      <li>Eenvoudige lijntekening van een man van opzij, met een pruik en een jas met knopen. Eronder staat Robespierre. Mogelijk Charles Paul Landon, naar François Bonneville (Rijksmuseum), publiek domein (<a href="https://www.rijksmuseum.nl/nl/collectie/RP-P-1910-5388">bron</a>).</li>
+      <li>Tekening van een plein met trapgevels. In het midden staat een heel hoge boom, met mensen eromheen. Mogelijk Jan Anthonie Langendijk (Rijksmuseum), publiek domein (<a href="https://www.rijksmuseum.nl/nl/collectie/RP-T-00-1828">bron</a>).</li>
+      <li>Prent van een kamer vol schilderijen. Tientallen deftige mannen en vrouwen luisteren naar een man die voorleest aan een tafel. Philibert-Louis Debucourt, naar Lemonnier (Rijksmuseum), publiek domein (<a href="https://www.rijksmuseum.nl/nl/collectie/RP-P-1961-767">bron</a>).</li>
+      <li>Prent van een zaal met hoge zuilen. Honderden mannen zitten in vakken. Achterin zit de koning op een verhoging. Isidore Stanislas Helman, naar Charles Monnet (Rijksmuseum), publiek domein (<a href="https://www.rijksmuseum.nl/nl/collectie/RP-P-OB-63.129">bron</a>).</li>
+      <li>Portret van een zwarte man in uniform met een grote hoed vol veren. Eronder staat Toussaint Louverture. Govert Kitsen, naar François Bonneville (Rijksmuseum), publiek domein (<a href="https://www.rijksmuseum.nl/nl/collectie/RP-P-1878-A-2156">bron</a>).</li>
+      <li>Gekleurde prent met twee grote tafels vol tekst. Erboven zweven vrouwen en een driehoek met een oog. Jacques Le Roy (Rijksmuseum), publiek domein (<a href="https://www.rijksmuseum.nl/nl/collectie/RP-P-2018-1216">bron</a>).</li>
+    </ul><!-- /fotobronnen -->
+  </details>
+</div>
+
+
+
+<!-- over-dit-onderdeel: gemaakt door tools/over_onderdeel.py -->
+<details class="over-onderdeel" style="max-width:68ch;margin:32px auto 16px;padding:0 16px;font-size:15px;line-height:1.5;color:#4a5568">
+<summary style="cursor:pointer;padding:12px 0">Over dit onderdeel</summary>
+<p>Verlichting, Franse Revolutie, 1789, Bastille, drie standen, adel, geestelijkheid, derde stand, Staten-Generaal, absolute koning, Lodewijk XIV, Lodewijk XVI, Montesquieu, Voltaire, Rousseau, Diderot, scheiding van de machten, trias politica, rechten van de mens, grondwet, republiek, Schrikbewind, Robespierre, guillotine, Napoleon, Waterloo, Moskou, Bataafse Republiek, patriotten, Franse tijd, slavernij, Haïti, Toussaint Louverture, pruiken en revoluties, oorzaak, aanleiding, gevolg.</p>
+<p>Geschiedenis · Tijd, samenleving en handel · beide</p>
+<p>Wat je hier leert:</p>
+<ul><li>Je kunt de drie standen beschrijven en uitleggen waarom mensen die verdeling oneerlijk vonden.</li><li>Je kunt ideeën van de Verlichting herkennen en uitleggen, ook in onze tijd.</li><li>Je kunt oorzaken, aanleiding en gevolgen van de Franse Revolutie uit elkaar houden.</li><li>Je kunt vertellen hoe Frankrijk van een koning naar een keizer ging.</li><li>Je kunt uitleggen voor wie vrijheid en gelijkheid wel en niet golden.</li><li>Je kunt vertellen wat de Franse tijd in Nederland veranderde.</li></ul>
+<p>Wat je ziet:</p>
+<ul><li>Drie gekleurde vakken met de drie standen. Je kunt de mensen aanklikken.</li><li>Een zaal met stippen voor afgevaardigden. De stippen veranderen van kleur als iemand anders stemt.</li><li>Een koning, een parlement en een rechter met kaartjes voor de drie machten. Je legt de kaartjes zelf bij iemand.</li><li>Een kaart van de tocht naar Moskou. De lijn wordt dunner als er minder soldaten zijn.</li><li>Oude prenten en schilderijen, zoals de bestorming van de Bastille en het portret van Napoleon.</li></ul>
+<p>Verwante onderdelen:</p>
+<ul><li><a href="../../geschiedenis/tijdvakken/index.html">De tien tijdvakken</a></li><li><a href="../../geschiedenis/middeleeuwen/index.html">Middeleeuwen</a></li><li><a href="../../geschiedenis/opstand-en-republiek/index.html">Ontdekkers, Opstand en Republiek</a></li><li><a href="../../geschiedenis/slavernij-en-kolonisatie/index.html">Slavernij en kolonisatie</a></li><li><a href="../../geschiedenis/tijdreislab/index.html">Grenzen door de tijd</a></li><li><a href="../../geschiedenis/industriele-revolutie/index.html">Industriële revolutie</a></li></ul>
+</details>
+<!-- /over-dit-onderdeel -->
+<script type="module">
+import * as K from './kern.js';
+import {startLab} from '../../gedeeld/stappenlab.js';
+import {teken, SLOT, XJ} from './beeld.js';
+import {WALK, DEEL} from './uitleg.js';
+import {HULP} from './uitleghulp.js';
+const {WIE, LOON, STEM, DENKER, MACHTEN, GEVAL, MOMENT, GROEP, RECHT, JAREN, TOCHT, NL} = K;
+const hoofd = t => t[0].toUpperCase() + t.slice(1), info = (kop, tekst) => ({soort: 'html', html: `<div class="fb info" aria-live="polite"><b>${kop}</b> ${tekst}</div>`});
+const hussel = a => { a = [...a]; for (let i = a.length - 1; i; i--) { const j = Math.floor(Math.random() * (i + 1)); [a[i], a[j]] = [a[j], a[i]]; } return a; };
+const BEGIN = 'Kies een kaartje. Kies daarna de plek waar het hoort. Slepen mag ook.', PERSOON = [['koning', 'koning'], ['parlement', 'parlement'], ['rechter', 'rechter']];
+const opnieuw = V => { V.leg = Array(10).fill(0); V.stapel = hussel(MOMENT.map(m => m.n)); V.kaart = 0; V.bm = BEGIN; V.sleep = null; };
+const leg = (V, n, plek) => { const m = MOMENT[n - 1]; V.kaart = 0; if (n === plek) { V.leg[plek - 1] = n; V.bm = `<b>✓ Goed.</b> ${hoofd(m.maand)} ${m.jaar}. ${m.tekst}`; } else V.bm = `<b>✗ Niet goed.</b> ${hoofd(m.naam)}: dat was ${n < plek ? 'eerder' : 'later'} dan plek ${plek}.`; };
+const denk = k => [DENKER[k].naam, `‘${DENKER[k].zegt}’ Nu: ${DENKER[k].nu}`], recht = (k, j) => [`${hoofd(GROEP[k])} in ${j}`, RECHT[k][JAREN.indexOf(j)][1]], land = k => { const n = NL.find(x => x.id === k); return [`${n.naam} (${n.van}–${n.tot})`, n.kern]; };
+startLab({
+  app: 'geschiedenis-verlichting', kern: K, walk: WALK, delen: DEEL, hulp: HULP, teken,
+  uitlegKlik: (naam, B) => {
+    if (B.scene === 'standen') return [hoofd(WIE[naam].naam), WIE[naam].tekst];
+    return B.scene === 'salon' ? denk(naam) : B.scene === 'gelijk' ? recht(naam, B.jaar) : B.scene === 'nederland' ? land(naam) : null;
+  },
+  vrij: {
+    woord: ['onderdeel', 'onderdelen'],
+    begin: {scene: 'stem', wie: null, toon: 'mensen', prijs: 9, mee: 0, wijze: 'stand', denker: null, wet: 'koning', uit: 'koning', recht: 'koning', geval: 'spot', leg: Array(10).fill(0), stapel: hussel(MOMENT.map(m => m.n)), kaart: 0, bm: BEGIN, jaar: 1774, rj: 1788, groep: null, stap: 0},
+    scenes: [
+      {id: 'stem', n: 'Stem mee in 1789', t: 'Moeten de adel en de kerk ook belasting betalen? Verander de manier van stemmen en kijk wie er wint.'},
+      {id: 'standen', n: 'De drie standen', t: 'Klik mensen aan. Bekijk hoe mensen, land en belasting verdeeld zijn.'},
+      {id: 'brood', n: 'Wat kost het brood?', t: 'Schuif met de prijs van brood. Hoeveel loon blijft er over?'},
+      {id: 'salon', n: 'Luister in de salon', t: 'Klik een denker aan en lees het idee.'},
+      {id: 'macht', n: 'Verdeel de macht', t: 'Klik de gekleurde kaartjes aan, of gebruik de knoppen. Zorg dat alle drie de gevallen eerlijk aflopen.'},
+      {id: 'bouw', n: 'Leg zelf de tijdlijn', t: 'Leg de tien kaartjes in de goede volgorde.'},
+      {id: 'jaar', n: 'Wie is de baas?', t: 'Sleep de aanwijzer door de jaren. Hoe vaak verandert het bestuur?'},
+      {id: 'gelijk', n: 'Vrijheid, maar voor wie?', t: 'Kies een jaar en klik iemand aan. Voorspel eerst: heeft deze persoon gelijke rechten?'},
+      {id: 'tocht', n: 'Naar Moskou en terug', t: 'Loop mee met het leger van Napoleon. Let op het aantal soldaten.'}
+    ],
+    bediening: (V, nv, s) => ({
+      stem: () => [{soort: 'knoppen', k: 'wijze', label: 'Stemmen', opties: [['stand', 'per stand'], ['hoofd', 'per hoofd']]}, {soort: 'schuif', k: 'mee', label: 'Geestelijken die met de derde stand meestemmen', min: 0, max: 300, step: 10, toon: x => `${x} van de 303`}],
+      standen: () => [{soort: 'knoppen', k: 'toon', label: 'Bekijk', opties: [['mensen', 'mensen'], ['land', 'land'], ['betalen', 'belasting']]}, V.wie ? info(`${hoofd(WIE[V.wie].naam)}.`, WIE[V.wie].tekst) : info('Kies iemand.', 'Klik een persoon aan in het beeld.')],
+      brood: () => [{soort: 'schuif', k: 'prijs', label: 'Prijs van een brood', min: 7, max: 16, step: 1, toon: x => `${x} sous`}, {soort: 'knoppen', k: 'prijs', label: 'Spring naar', opties: [[9, 'gewoon jaar'], [14, 'juli 1789']]}],
+      salon: () => [V.denker ? info(...denk(V.denker).map((t, i) => i ? t : t + '.')) : info('Kies een denker.', 'Klik iemand aan in het beeld.')],
+      macht: () => [...Object.entries(MACHTEN).map(([m, M]) => ({soort: 'knoppen', k: m, label: hoofd(M.naam), opties: PERSOON})), {soort: 'lijst', k: 'geval', label: 'Wat gebeurt er als …', opties: Object.entries(GEVAL).map(([k, g]) => [k, g.naam])}],
+      bouw: () => [{soort: 'html', html: `<div class="fb info" aria-live="polite">${V.leg.every(Boolean) ? '<b>✓ Alle tien liggen goed.</b> Vertel nu het verhaal in vijf zinnen.' : V.bm}</div>`}, {soort: 'doe', label: 'Opnieuw beginnen', doe: opnieuw}],
+      jaar: () => [{soort: 'schuif', k: 'jaar', label: 'Jaar', min: 1774, max: 1815, step: 1, toon: String}, {soort: 'knoppen', k: 'jaar', label: 'Spring naar', opties: [[1788, '1788'], [1791, '1791'], [1793, '1793'], [1800, '1800'], [1804, '1804'], [1815, '1815']]}],
+      gelijk: () => [{soort: 'knoppen', k: 'rj', label: 'Jaar', opties: JAREN.map(j => [j, String(j)])}, V.groep ? info(...recht(V.groep, V.rj).map((t, i) => i ? t : t + '.')) : info('Kies iemand.', 'Klik een persoon aan in het beeld.')],
+      tocht: () => [{soort: 'schuif', k: 'stap', label: 'Plek van het leger', min: 0, max: TOCHT.length - 1, step: 1, toon: x => `${TOCHT[x].plek}, ${TOCHT[x].maand}`}, info(`${TOCHT[V.stap].n}.000 soldaten.`, TOCHT[V.stap].tekst)]
+    })[s.id](),
+    klik: (naam, V) => {
+      if (V.scene === 'standen') V.wie = naam;
+      else if (V.scene === 'salon') V.denker = naam;
+      else if (V.scene === 'gelijk') V.groep = naam;
+      else if (V.scene === 'macht') { const L = PERSOON.map(p => p[0]); V[naam] = L[(L.indexOf(V[naam]) + 1) % 3]; }
+      else if (V.scene === 'bouw') { const i = +naam.replace(/\D/g, ''); if (naam[0] === 'k') V.kaart = V.kaart === i ? 0 : i; else if (V.kaart) leg(V, V.kaart, i); else V.bm = 'Kies eerst een kaartje.'; }
+    },
+    sleep: (naam, x, y, V) => { if (naam === 'jaar') V.jaar = XJ(x); else V.sleep = {n: +naam.slice(1), x, y}; },
+    laatLos: (naam, V, verschoven) => {
+      if (naam === 'jaar') return; const n = +naam.slice(1), S = V.sleep; V.sleep = null;
+      if (!verschoven || !S) { V.kaart = V.kaart === n ? 0 : n; return; }
+      const p = V.leg.findIndex((q, i) => { const [a, b] = SLOT(i); return !q && S.x > a - 4 && S.x < a + 95 && S.y > b - 4 && S.y < b + 72; });
+      if (p >= 0) leg(V, n, p + 1);
+    },
+    toestand: (V, nv, s) => ({
+      stem: () => { const U = STEM.tel(V.mee), h = V.wijze === 'hoofd', ja = h ? U.totaal > STEM.som / 2 : U.standen > 1; return {beeld: {scene: 'stem', mee: V.mee, wijze: V.wijze}, rijen: [['stemmen voor', h ? `${U.totaal} van ${STEM.som} mensen` : `${U.standen} van 3 standen`], ['uitslag', ja ? 'gaat door' : 'gaat niet door']], titel: ja ? 'Het voorstel gaat door' : 'Het voorstel gaat niet door', tekst: h ? 'Elke persoon telt.' : 'Elke stand heeft één stem.', uit: 'Eén stip is tien afgevaardigden. De derde stand is de grootste groep, maar per stand telt zij maar als één. Zoek uit hoeveel geestelijken er minimaal moeten overstappen: bij stemmen per hoofd en bij stemmen per stand. Op 19 juni 1789 koos een meerderheid van de geestelijken echt voor de derde stand.'}; },
+      standen: () => ({beeld: {scene: 'standen', toon: V.toon, kies: V.wie, klik: true}, titel: V.wie ? hoofd(WIE[V.wie].naam) : 'De drie standen', tekst: V.wie ? WIE[V.wie].tekst : 'Klik iemand aan.', uit: V.toon === 'mensen' ? 'Bijna iedereen hoort bij de derde stand. De twee andere standen zijn samen ongeveer 2 van elke 100 mensen.' : V.toon === 'land' ? 'De kerk en de adel hebben samen ongeveer een derde van het land. Hun groep is heel klein.' : 'De boer betaalt drie keer: belasting aan de koning, een deel van de oogst aan de kerk en geld aan zijn heer.'}),
+      brood: () => ({beeld: {scene: 'brood', prijs: V.prijs}, rijen: [['voor brood', `${V.prijs} sous`], ['blijft over', `${LOON - V.prijs} sous`], ['deel van het loon voor brood', `${Math.round(V.prijs / LOON * 100)}%`]], titel: `Brood: ${V.prijs} sous`, tekst: V.prijs >= 13 ? 'Bijna al het loon gaat op aan brood.' : V.prijs > 9 ? 'Er blijft steeds minder over.' : 'Ongeveer de helft gaat naar brood.', uit: 'Een sou is een Franse stuiver. Een gezin at ongeveer één groot brood per dag. In een gewoon jaar kostte dat 9 sous. In juli 1789 was het meer dan 14.'}),
+      salon: () => ({beeld: {scene: 'salon', kies: V.denker, klik: true}, rijen: V.denker ? [['idee', DENKER[V.denker].idee], ['nu', DENKER[V.denker].nu]] : [], titel: V.denker ? DENKER[V.denker].naam : 'In de salon', tekst: V.denker ? hoofd(DENKER[V.denker].idee) : 'Klik een denker aan.', uit: 'De zinnen zijn in gewone woorden van nu geschreven. Zo kwamen de vijf nooit echt bij elkaar. In een salon praatten schrijvers, geleerden en rijke mensen over nieuwe ideeën. Vaak was een vrouw de gastvrouw.'}),
+      macht: () => { const D = {wet: V.wet, uit: V.uit, recht: V.recht}, goed = Object.keys(GEVAL).filter(g => K.uitslag(D, g).ok).length; return {beeld: {scene: 'macht', ...D, geval: V.geval, kaarten: true}, rijen: [['gevallen die eerlijk aflopen', `${goed} van 3`], ['machten gescheiden', K.gescheiden(D) ? 'ja' : 'nee']], titel: K.gescheiden(D) ? 'De machten zijn gescheiden' : 'De machten zijn niet gescheiden', tekst: goed === 3 ? 'Alle drie de gevallen lopen eerlijk af.' : 'Verplaats een kaartje en kijk wat er verandert.', uit: 'Begin met de koning die alles mag. Geef dan één macht weg. Welk geval verandert? Let op: niet elke scheiding is even goed. Het maakt ook uit wíe de wetten maakt.'}; },
+      bouw: () => ({beeld: {scene: 'bouw', leg: V.leg, stapel: V.stapel, kies: V.kaart, sleep: V.sleep}, rijen: [['goed gelegd', `${V.leg.filter(Boolean).length} van 10`]], titel: 'Leg zelf de tijdlijn', tekst: 'Van 1789 tot 1815.', uit: 'Tip: denk aan oorzaak en gevolg. Een koning wordt eerst afgezet en daarna veroordeeld. Napoleon grijpt eerst de macht en wordt later keizer.'}),
+      jaar: () => { const R = K.regering(V.jaar); return {beeld: {scene: 'jaar', jaar: V.jaar, sleep: true}, rijen: [['wie beslist?', R.baas], ['wie mag kiezen?', R.kiezers]], titel: `${V.jaar}: ${R.naam}`, tekst: R.tekst, uit: 'Tussen 1789 en 1815 veranderde het bestuur steeds. Vergelijk 1788 met 1804: allebei één man aan de top. Vergelijk daarna 1788 met 1815: de koning is terug, maar nu met een grondwet.'}; },
+      gelijk: () => { const q = V.groep && recht(V.groep, V.rj); return {beeld: {scene: 'gelijk', jaar: V.rj, kies: V.groep, klik: true}, titel: q ? q[0] : `Frankrijk in ${V.rj}`, tekst: q ? q[1] : 'Klik iemand aan.', uit: 'Een vinkje betekent: voor de wet gelijk aan andere burgers. Een streepje betekent: voor een deel. Kies één persoon en loop alle vier de jaren langs. Gaat het steeds beter, of niet?'}; },
+      tocht: () => { const S = TOCHT[V.stap]; return {beeld: {scene: 'tocht', stap: V.stap}, rijen: [['soldaten', `${S.n}.000`], ['van elke 100 soldaten nog over', Math.round(S.n / TOCHT[0].n * 100)]], titel: `${S.plek}, ${S.maand}`, tekst: S.tekst, uit: 'De dikte van de lijn is de grootte van het leger. Op de heenweg raakte Napoleon al drie van de vier soldaten kwijt, nog vóór de winter. De getallen komen van een kaart uit 1869.'}; }
+    })[s.id]()
+  },
+  start: () => ({beeld: {scene: 'vuur', n: 3}, titel: 'Van koning naar keizer', tekst: 'Aan het eind kun je uitleggen hoe het vuur ontstond.'})
+});
+</script>
+<script src="../../terug.js" defer></script>
+</body>
+</html>
