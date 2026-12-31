@@ -49,6 +49,7 @@
     <p><b>Niet in dit lab.</b> Hoe een wet nu ontstaat, zetels verdelen en de verkiezingen van nu staan al bij maatschappijleer: <a href="../../maatschappijleer/wetgeving/index.html">Hoe een wet ontstaat</a>, <a href="../../maatschappijleer/zetels-verdelen/index.html">Zetels verdelen</a> en <a href="../../maatschappijleer/verkiezingen/index.html">Verkiezingen</a>.</p>
     <p><b>Wie mocht stemmen?</b> De personen zijn verzonnen. De census verschilde per gemeente, van 20 tot 160 gulden. Het lab rekent met twee voorbeelden: 20 gulden in een dorp en 100 gulden in een grote stad. De Kieswet van 1896 kende verschillende eisen (belasting, huur, loon, spaargeld of een examen). In het lab is dat één eis. Mensen die waren uitgesloten, bijvoorbeeld door armenzorg of een straf, en de eis van het Nederlanderschap zijn weggelaten.</p>
     <p><b>Van de 100 volwassenen.</b> De percentages kiezers onder volwassen mannen zijn afgerond op 50 mannen en 50 vrouwen. In 1918 en 1922 lag de grens op 25 jaar en waren er uitsluitingen. Het echte percentage lag dus iets lager dan het beeld laat zien.</p>
+    <p><b>Zelf doen.</b> Bij <i>Jij zit bij de stembus</i> deelt de leerling zelf stembriefjes uit en ziet hij per jaar wie erbij komt. Bij <i>Botsende grondrechten</i> legt hij argumenten op een weegschaal. Daar is geen goed antwoord. Laat leerlingen hun weegschaal met elkaar vergelijken.</p>
     <p><b>Districten of evenredig.</b> Dit is een rekenmodel met twee partijen, tien districten en vijf kiezers per district. Het echte districtenstelsel van vóór 1917 had vaak een tweede ronde.</p>
     <p><b>Artikel 1.</b> Het lab gebruikt de tekst sinds 2023, met handicap en seksuele gerichtheid (Stb. 2023, 62). In de syllabus kan nog de oudere tekst staan.</p>
     <p><b>Vóór 1848.</b> De getrapte verkiezing via steden, ridderschap en platteland is getekend als ‘kiezen, met tussenstap’.</p>
@@ -64,7 +65,7 @@
 <p>Wat je ziet:</p>
 <ul><li>Een persoon die naar de stembus loopt. Een hek gaat alleen open als de persoon in dat jaar mocht stemmen.</li><li>Honderd volwassenen, vijftig mannen en vijftig vrouwen. Per jaar zie je wie er mocht stemmen, van 1850 tot 1922.</li><li>Een schema van koning, ministers, Kamers en kiezers, vóór en vanaf 1848.</li><li>Prenten, foto's en portretten uit het Rijksmuseum, zoals een prent over arbeiders die niet mochten stemmen en een optocht voor vrouwenkiesrecht.</li></ul>
 <p>Verwante onderdelen:</p>
-<ul><li><a href="../../geschiedenis/tijdvakken/index.html">De tien tijdvakken</a></li><li><a href="../../geschiedenis/middeleeuwen/index.html">Middeleeuwen</a></li><li><a href="../../geschiedenis/tijdreislab/index.html">Grenzen door de tijd</a></li><li><a href="../../geschiedenis/industriele-revolutie/index.html">Industriële revolutie</a></li><li><a href="../../geschiedenis/handelslab/index.html">Handelsroutes</a></li><li><a href="../../geschiedenis/eerste-wereldoorlog/index.html">Eerste Wereldoorlog</a></li></ul>
+<ul><li><a href="../../geschiedenis/tijdvakken/index.html">De tien tijdvakken</a></li><li><a href="../../geschiedenis/middeleeuwen/index.html">Middeleeuwen</a></li><li><a href="../../geschiedenis/slavernij-en-kolonisatie/index.html">Slavernij en kolonisatie</a></li><li><a href="../../geschiedenis/tijdreislab/index.html">Grenzen door de tijd</a></li><li><a href="../../geschiedenis/industriele-revolutie/index.html">Industriële revolutie</a></li><li><a href="../../geschiedenis/handelslab/index.html">Handelsroutes</a></li></ul>
 </details>
 <!-- /over-dit-onderdeel -->
 <script type="module">
@@ -73,26 +74,47 @@ import {startLab} from '../../gedeeld/stappenlab.js';
 import {teken} from './beeld.js';
 import {WALK, DELEN} from './uitleg.js';
 import {HULP} from './uitleghulp.js';
+import {puntBeeld, puntKlik, puntVelden} from '../doebouw.js';
 const {STAND, PLAATS, JAREN, TELLING, RECHTEN, BOTSING, ZAKEN, MACHT} = K, hoofd = t => t[0].toUpperCase() + t.slice(1);
 const OUD = j => j === 1850 || j === 1900;
 const PIJL = {
   voor: [[null, 'alles'], ['KM', 'koning → ministers'], ['KEK', 'koning → Eerste Kamer'], ['kiezersPS', 'kiezers → Provinciale Staten'], ['PSTK', 'Provinciale Staten → Tweede Kamer']],
   na: [[null, 'alles'], ['verantwoording', 'ministers → Tweede Kamer'], ['kiezersTK', 'kiezers → Tweede Kamer'], ['kiezersPS', 'kiezers → Provinciale Staten'], ['PSEK', 'Provinciale Staten → Eerste Kamer']]
 };
-const PTEKST = {KM: 'De koning benoemt de ministers. Zij doen wat hij wil.', KEK: 'De koning kiest zelf wie er in de Eerste Kamer zit.', kiezersPS: 'De kiezers kiezen de Provinciale Staten.', PSTK: 'De Provinciale Staten kiezen de Tweede Kamer. De kiezers doen dat niet zelf.', verantwoording: 'De ministers moeten uitleggen wat de regering doet. Dat heet ministeriële verantwoordelijkheid.', kiezersTK: 'De kiezers kiezen de Tweede Kamer rechtstreeks. In 1848 zijn dat alleen mannen die genoeg belasting betalen.', PSEK: 'De Provinciale Staten kiezen de Eerste Kamer. De koning benoemt de leden niet meer.'};
+const PRENT = {stembureau: ['Stembureau, 1852', 'Wie mogen er stemmen, en wie zie je niet?'], werkman: ['De stembus gesloten, 1894', 'Wat vindt de tekenaar?'], optocht: ['Vrouwen voeren actie, 1910', 'Hoe trekken zij de aandacht?'], apen: ['Drie apen, 1911', 'Wat vindt de tekenaar van de regering?']};
+const VTEKST = {
+  voor: {koning: 'De koning heeft de meeste macht. Hij benoemt de ministers en de Eerste Kamer.', ministers: 'De ministers doen wat de koning wil. Aan het parlement hoeven zij geen uitleg te geven.', TK: 'De Tweede Kamer heeft weinig te zeggen. De leden worden gekozen door de Provinciale Staten.', EK: 'De leden van de Eerste Kamer zijn door de koning gekozen.', PS: 'De Provinciale Staten kiezen de Tweede Kamer.', kiezers: 'Kiezers zijn alleen mannen met geld. Zij kiezen de Tweede Kamer niet zelf.'},
+  na: {koning: 'De koning is onschendbaar: de ministers zijn verantwoordelijk. Hij heeft veel minder macht.', ministers: 'De ministers leggen aan het parlement uit wat de regering doet.', TK: 'De Tweede Kamer controleert de regering. Zij mag wetten veranderen en onderzoek doen.', EK: 'De Eerste Kamer wordt gekozen door de Provinciale Staten.', PS: 'De Provinciale Staten kiezen de Eerste Kamer.', kiezers: 'De kiezers kiezen de Tweede Kamer rechtstreeks. In 1848 zijn dat nog weinig mensen.'}
+};
+const VNAAM = {koning: 'De koning', ministers: 'De ministers', TK: 'De Tweede Kamer', EK: 'De Eerste Kamer', PS: 'De Provinciale Staten', kiezers: 'De kiezers'};
+const PTEKST = {MK: 'De ministers gehoorzamen de koning.', KM: 'De koning benoemt de ministers. Zij doen wat hij wil.', KEK: 'De koning kiest zelf wie er in de Eerste Kamer zit.', kiezersPS: 'De kiezers kiezen de Provinciale Staten.', PSTK: 'De Provinciale Staten kiezen de Tweede Kamer. De kiezers doen dat niet zelf.', verantwoording: 'De ministers moeten uitleggen wat de regering doet. Dat heet ministeriële verantwoordelijkheid.', kiezersTK: 'De kiezers kiezen de Tweede Kamer rechtstreeks. In 1848 zijn dat alleen mannen die genoeg belasting betalen.', PSEK: 'De Provinciale Staten kiezen de Eerste Kamer. De koning benoemt de leden niet meer.'};
 let vorig = '';
+/* Botsende grondrechten: V.arg[situatie] = lijst van gekozen argumenten, zoals 'a0' of 'b2'. */
+const argVan = V => V.arg?.[V.bots] || [], gewicht = V => ['a', 'b'].map(k => argVan(V).filter(x => x[0] === k).length);
+function argVelden(V) {
+  const b = BOTSING.find(x => x.id === V.bots), A = K.ARGUMENT[b.id], aan = argVan(V), [na, nb] = gewicht(V);
+  const knop = k => A[k].map((t, i) => { const id = k + i; return {soort: 'doe', label: `${aan.includes(id) ? '✓ ' : ''}${t}`, doe: v => { v.arg = {...v.arg, [b.id]: aan.includes(id) ? aan.filter(x => x !== id) : [...aan, id]}; }}; });
+  return [{soort: 'html', html: `<p>${b.vb}</p><p><b>Links: ${b.a}</b></p>`}, ...knop('a'), {soort: 'html', html: `<p><b>Rechts: ${b.b}</b></p>`}, ...knop('b'),
+    {soort: 'html', html: na + nb > 1 ? `<div class="fb info"><b>${na === nb ? 'Bij jou is het in evenwicht.' : `Bij jou weegt dit zwaarder: ${na > nb ? b.a : b.b}.`}</b> Vergelijk met een klasgenoot. Een rechter telt argumenten niet, maar kijkt hoe zwaar elk argument is.</div>` : ''}];
+}
+function rijUitslag(V) {
+  const mis = K.RIJ.map((p, i) => [p, K.mag(p, V.rj).stem, V.mee.includes(i)]).filter(([, a, b]) => a !== b);
+  return mis.length ? `<div class="fb bad"><b>${6 - mis.length} van de 6 goed.</b></div><ul>${mis.map(([p, a]) => `<li><b>${hoofd(p.naam)}:</b> ${a ? 'mag wel stemmen' : 'mag niet stemmen: ' + K.waaromNiet(p, V.rj)}.</li>`).join('')}</ul>` : `<div class="fb good"><b>Alles goed.</b> ${K.regelVan(V.rj).regel}${V.rj !== 'nu' ? ' Kies nu een later jaar. Wie komt erbij?' : ''}</div>`;
+}
 startLab({
   app: 'stemrecht', kern: K, walk: WALK, delen: DELEN, hulp: HULP, teken,
   vrij: {
     woord: ['onderwerp', 'onderwerpen'],
-    begin: {scene: 'stem', sexe: 'm', leeftijd: 36, stand: 2, plaats: 'dorp', jaar: 1850, tel: 0, na: false, pijl: null, zaak: 'vuurwerk', apart: true, recht: 'mening', bots: 'grap', n: 20, verdeeld: 'gelijk'},
+    begin: {scene: 'stem', sexe: 'm', leeftijd: 36, stand: 2, plaats: 'dorp', jaar: 1850, tel: 0, na: false, pijl: null, zaak: 'vuurwerk', apart: true, recht: 'mening', bots: 'grap', arg: {}, rj: 1850, mee: [], nagek: false, prent: 'stembureau', punt: null, zien: {}, n: 20, verdeeld: 'gelijk'},
     scenes: [
       {id: 'stem', n: 'Mag deze persoon stemmen?', t: 'Maak een persoon en kies een jaar. Mag die persoon stemmen?'},
+      {id: 'rij', n: 'Jij zit bij de stembus', t: 'Zes mensen uit een dorp willen stemmen. Klik aan wie er volgens de regels van dat jaar mag stemmen.'},
       {id: 'telling', n: 'Van de 100 volwassenen', t: 'Schuif door de tijd. Hoeveel volwassenen mogen er stemmen?'},
-      {id: 'bestuur', n: '1848: wie heeft de macht?', t: 'Vergelijk Nederland vóór en vanaf 1848.'},
+      {id: 'bestuur', n: '1848: wie heeft de macht?', t: 'Vergelijk Nederland vóór en vanaf 1848. Klik een vak of pijl aan in het schema.'},
       {id: 'machten', n: 'De drie machten', t: 'Bekijk een zaak met drie aparte machten. Geef daarna alle macht aan één leider.'},
       {id: 'rechten', n: 'Grondrechten', t: 'Kies een grondrecht. Moet de overheid op afstand blijven of juist helpen?'},
-      {id: 'botsing', n: 'Botsende grondrechten', t: 'Kies een situatie. Welk recht vind jij hier belangrijker, en waarom?'},
+      {id: 'botsing', n: 'Botsende grondrechten', t: 'Kies een situatie. Leg de argumenten op de weegschaal die jij goed vindt.'},
+      {id: 'prent', n: 'Prenten en foto’s onder de loep', t: 'Klik op de nummers. Wat wil de maker laten zien?'},
       {id: 'stelsel', n: 'Districten of evenredig?', t: 'Verander het aantal stemmen en waar de kiezers wonen. Let op de zetels.', min: 'kader'}
     ],
     bediening: (V, nv, s) => ({
@@ -101,26 +123,39 @@ startLab({
         ...(OUD(V.jaar) ? [{soort: 'lijst', k: 'stand', label: 'Werk en geld', opties: STAND.map(x => [x.id, `${K.BEROEP[V.sexe][x.id]}: ${x.uit}`])}] : []),
         ...(V.jaar === 1850 ? [{soort: 'knoppen', k: 'plaats', label: 'Woonplaats', opties: [['dorp', 'dorp: 20 gulden'], ['stad', 'grote stad: 100 gulden']]}] : [])],
       telling: [{soort: 'schuif', k: 'tel', label: 'Jaar', min: 0, max: TELLING.length - 1, step: 1, toon: i => String(TELLING[i].jaar)}],
-      bestuur: [{soort: 'knoppen', k: 'na', label: 'Tijd', opties: [[false, 'vóór 1848'], [true, 'vanaf 1848']], na: v => { v.pijl = null; }}, {soort: 'lijst', k: 'pijl', label: 'Bekijk een pijl', opties: PIJL[V.na ? 'na' : 'voor']}],
+      bestuur: [{soort: 'knoppen', k: 'na', label: 'Tijd', opties: [[false, 'vóór 1848'], [true, 'vanaf 1848']], na: v => { v.pijl = null; }}, {soort: 'lijst', k: 'pijl', label: 'Bekijk een pijl', opties: [...PIJL[V.na ? 'na' : 'voor'], ...Object.entries(VNAAM)]}],
+      rij: [{soort: 'lijst', k: 'rj', label: 'Jaar', opties: K.RIJJAREN.map(j => [j, String(j)]), na: v => { v.mee = []; v.nagek = false; }}, {soort: 'html', html: V.nagek ? rijUitslag(V) : ''}, {soort: 'doe', label: V.nagek ? 'Probeer het nog een keer' : 'Controleer', doe: v => { v.nagek = !v.nagek; }}],
+      prent: [{soort: 'lijst', k: 'prent', label: 'Bron', opties: Object.entries(PRENT).map(([c, p]) => [c, p[0]]), na: v => { v.punt = null; }}, ...puntVelden(V, V.prent, K.PUNT[V.prent])],
       machten: [{soort: 'knoppen', k: 'apart', label: 'De macht is', opties: [[true, 'verdeeld'], [false, 'bij één leider']]}, {soort: 'lijst', k: 'zaak', label: 'Zaak', opties: ZAKEN.map(z => [z.id, z.n])}],
       rechten: [{soort: 'lijst', k: 'recht', label: 'Grondrecht', opties: K.rechtenVoor(nv).map(r => [r.id, r.naam])}],
-      botsing: [{soort: 'lijst', k: 'bots', label: 'Situatie', opties: BOTSING.map(b => [b.id, {grap: 'Een harde grap', school: 'Een school en een leraar', betoging: 'Demonstreren bij een kerk', krant: 'Foto’s in de krant'}[b.id]])}],
+      botsing: [{soort: 'lijst', k: 'bots', label: 'Situatie', opties: BOTSING.map(b => [b.id, {grap: 'Een harde grap', school: 'Een school en een leraar', betoging: 'Demonstreren bij een kerk', krant: 'Foto’s in de krant'}[b.id]])}, ...argVelden(V)],
       stelsel: [{soort: 'schuif', k: 'n', label: 'Stemmen voor partij A', min: 0, max: 50, step: 1, toon: x => `${x} van de 50`}, {soort: 'knoppen', k: 'verdeeld', label: 'De kiezers van A wonen', opties: [['gelijk', 'overal'], ['bijelkaar', 'bij elkaar']]}]
     })[s.id],
+    klik: (naam, V) => {
+      if (V.scene === 'bestuur') V.pijl = V.pijl === naam ? null : naam;
+      if (V.scene === 'prent') puntKlik(naam, V, V.prent);
+      if (V.scene === 'rij') { const i = +naam.slice(1); V.mee = V.mee.includes(i) ? V.mee.filter(x => x !== i) : [...V.mee, i]; V.nagek = false; }
+    },
     toestand: (V, nv, s) => {
+      if (s.id === 'rij') return {beeld: {s: 'rij', scene: 'rij', jaar: V.rj, mee: V.mee, klaar: V.nagek, klik: true}, rijen: [['jouw stembriefjes', String(V.mee.length)]], titel: `Wie mag stemmen ${V.rj === 'nu' ? 'nu' : 'in ' + V.rj}?`, tekst: V.nagek ? K.regelVan(V.rj).regel : 'Klik iemand aan om een stembriefje te geven.', uit: `<b>De regel.</b> ${K.regelVan(V.rj).regel}${V.rj === 1850 ? ' In dit dorp is dat 20 gulden.' : ''}`};
+      if (s.id === 'prent') return {beeld: {s: 'foto', scene: 'prent-' + V.prent, foto: V.prent, ...puntBeeld(V, V.prent)}, rijen: [], titel: PRENT[V.prent][0], tekst: K.FOTO[V.prent].van, uit: `${PRENT[V.prent][1]} Vraag bij elke bron: wie maakte dit, wanneer en waarom?`};
       const nu = JSON.stringify([s.id, V, nv]), herstart = nu !== vorig; vorig = nu;
       if (s.id === 'stem') { const p = {sexe: V.sexe, leeftijd: V.leeftijd, stand: V.stand, plaats: V.plaats}, M = K.mag(p, V.jaar), R = K.regelVan(V.jaar), mis = M.eisen.filter(e => !e.ok);
         return {beeld: {s: 'persoon', scene: 'stem', p, jaar: V.jaar, herstart}, rijen: [['mag stemmen (actief kiesrecht)', M.stem ? 'ja' : 'nee'], ['mag gekozen worden (passief kiesrecht)', M.kiesbaar ? 'ja' : 'nee']],
           titel: M.stem ? 'Deze persoon mag stemmen' : 'Deze persoon mag niet stemmen', tekst: `De regel ${V.jaar === 'nu' ? 'nu' : 'in ' + V.jaar}: ${R.regel}`,
           uit: `<b>De regel${V.jaar === 'nu' ? ' nu' : ' in ' + V.jaar}.</b> ${R.regel} ${mis.length ? `Deze persoon voldoet niet aan: ${mis.map(e => e.t).join(' en ')}.` : 'Deze persoon voldoet aan alle eisen.'} Gekozen worden mocht ${R.vrouwKiesbaar ? '' : 'alleen een man, '}vanaf ${R.kiesbaar} jaar.`}; }
       if (s.id === 'telling') { const t = TELLING[V.tel], k = K.kiezers(t); return {beeld: {s: 'telling', scene: 'telling', jaar: t.jaar, herstart}, rijen: [['mannen', `${k.m} van de 50`], ['vrouwen', `${k.v} van de 50`]], titel: `${t.jaar}: ${k.m + k.v} van de 100`, tekst: t.t, uit: `${t.t} Van de volwassen mannen mocht toen ${t.pct === 100 ? 'iedereen vanaf 25 jaar' : `ongeveer ${Math.round(t.pct)} procent`} stemmen.`}; }
-      if (s.id === 'bestuur') { const t = V.pijl ? PTEKST[V.pijl] : V.na ? 'De kiezers kiezen het parlement. Het parlement controleert de ministers.' : 'De koning benoemt de ministers en de Eerste Kamer.'; return {beeld: {s: 'bestuur', scene: 'bestuur', na: V.na, kies: V.pijl, herstart}, rijen: [], titel: V.na ? 'Het parlement krijgt meer macht' : 'De koning heeft de meeste macht', tekst: t, uit: `${t} ${V.na ? 'Volg de pijlen vanaf de kiezers: zij hebben nu invloed op beide Kamers.' : 'Volg de pijlen vanaf de koning.'}`}; }
+      if (s.id === 'bestuur') { const t = V.pijl ? VTEKST[V.na ? 'na' : 'voor'][V.pijl] || PTEKST[V.pijl] : V.na ? 'De kiezers kiezen het parlement. Het parlement controleert de ministers.' : 'De koning benoemt de ministers en de Eerste Kamer.'; return {beeld: {s: 'bestuur', scene: 'bestuur', na: V.na, kies: V.pijl, klik: true, herstart}, rijen: V.pijl ? [[VNAAM[V.pijl] || 'pijl', t]] : [], titel: V.na ? 'Het parlement krijgt meer macht' : 'De koning heeft de meeste macht', tekst: t, uit: `${t} ${V.na ? 'Volg de pijlen vanaf de kiezers: zij hebben nu invloed op beide Kamers.' : 'Volg de pijlen vanaf de koning.'}`}; }
       if (s.id === 'machten') { const z = ZAKEN.find(x => x.id === V.zaak); return {beeld: {s: 'trias', scene: 'machten', apart: V.apart, zaak: V.zaak, herstart}, rijen: Object.values(MACHT).map(([a, , c]) => [a, V.apart ? c : 'de leider']), titel: z.n, tekst: V.apart ? 'Elke macht doet zijn eigen deel.' : 'Eén leider doet alles.', uit: `${(V.apart ? z.st : z.een).map((t, i) => `<b>${i + 1}.</b> ${t}`).join('<br>')}<br>${V.apart ? 'Geen van de drie kan alleen beslissen.' : 'In een dictatuur is er geen onafhankelijke rechter die de leider tegenhoudt.'}`}; }
       if (s.id === 'rechten') { const L = K.rechtenVoor(nv), a = L.find(r => r.id === V.recht) || L[0]; return {beeld: {s: 'recht', scene: 'rechten', id: a.id, herstart}, rijen: [['soort', `${a.soort} grondrecht`], ['staat in', `artikel ${a.art}`], ['voorbeeld', a.vb]], titel: hoofd(a.naam), tekst: a.uitleg, uit: `${a.uitleg}${a.sinds === 1848 ? ' Dit recht staat sinds 1848 in de grondwet.' : ''} ${a.soort === 'klassiek' ? 'Het is klassiek, want de overheid moet op afstand blijven.' : 'Het is sociaal, want de overheid moet ervoor zorgen.'}`}; }
-      if (s.id === 'botsing') { const b = BOTSING.find(x => x.id === V.bots); return {beeld: {s: 'bots', scene: 'botsing', id: b.id, herstart}, rijen: [['situatie', b.vb]], titel: `${hoofd(b.a)} of ${b.b}?`, tekst: b.na, uit: `${b.na} Er is geen vaste volgorde. Een rechter kijkt naar de hele situatie: wat is er gebeurd, waar, en hoe erg is het voor de ander? Bedenk bij elk recht één argument.`}; }
+      if (s.id === 'botsing') { const b = BOTSING.find(x => x.id === V.bots); return {beeld: {s: 'bots', scene: 'botsing', id: b.id, gewicht: gewicht(V), herstart}, rijen: [['situatie', b.vb]], titel: `${hoofd(b.a)} of ${b.b}?`, tekst: b.na, uit: `${b.na} Er is geen vaste volgorde. Een rechter kijkt naar de hele situatie: wat is er gebeurd, waar, en hoe erg is het voor de ander? Bedenk bij elk recht één argument.`}; }
       const Z = K.zetels(V.n, V.verdeeld); return {beeld: {s: 'stelsel', scene: 'stelsel', n: V.n, verdeeld: V.verdeeld}, rijen: [['stemmen voor A', `${V.n * 2}%`], ['zetels A met districten', `${Z.district} van de 10`], ['zetels A evenredig', `${Z.evenredig} van de 10`]], titel: Z.district === Z.evenredig ? 'Hier maakt het geen verschil' : `Het verschil is ${Math.abs(Z.district - Z.evenredig)} ${Math.abs(Z.district - Z.evenredig) === 1 ? 'zetel' : 'zetels'}`, tekst: 'In elk district wint de partij met 3 of meer van de 5 stemmen.',
         uit: `Met districten telt alleen wie in elk district wint. De stemmen voor de verliezer leveren niets op. Evenredig is elke 5 stemmen ongeveer 1 zetel. ${V.verdeeld === 'gelijk' ? 'Zet de kiezers van A eens bij elkaar en kijk wat er verandert.' : 'Verdeel de kiezers van A eens over het hele land en kijk wat er verandert.'}`};
     }
+  },
+  uitlegKlik: (naam, B) => {
+    if (B.s === 'foto') { const p = K.PUNT[B.foto]?.punten[+naam.slice(1)]; return p && [p[2], p[3]]; }
+    const t = VTEKST[B.na ? 'na' : 'voor'][naam]; return t ? [VNAAM[naam], t] : [hoofd((PIJL[B.na ? 'na' : 'voor'].find(x => x[0] === naam) || [0, 'ministers → koning'])[1]), PTEKST[naam]];
   },
   start: () => ({beeld: {s: 'foto', scene: 'begin', foto: 'optocht'}, titel: 'Strijd om stemrecht', tekst: 'Vrouwen voeren in 1910 actie in Amsterdam.'})
 });

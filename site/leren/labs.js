@@ -781,6 +781,8 @@ window.LEREN_LABS = [
     banken: [{ bank: 'tijdvakken', ld: ['volgorde', 'eeuw', 'kenmerk', 'bron', 'indeling'] }] },
   { id: 'middeleeuwen', titel: 'Middeleeuwen', vak: 'geschiedenis', bestand: '../geschiedenis/middeleeuwen/index.html', oefen: 'tab',
     banken: [{ bank: 'middeleeuwen', ld: ['heren', 'geloof', 'stad', 'onrust', 'bron'] }] },
+  { id: 'slavernij-en-kolonisatie', titel: 'Slavernij en kolonisatie', vak: 'geschiedenis', bestand: '../geschiedenis/slavernij-en-kolonisatie/index.html', oefen: 'tab',
+    banken: [{ bank: 'slavernij-en-kolonisatie', ld: ['kolonie', 'handel', 'plantage', 'afschaffing', 'bron'] }] },
 
   /* ---------- talen ---------- */
   { id: 'grammaticalab', titel: 'Grammatica: alles', vak: 'nederlands', bestand: '../nederlands/grammaticalab/index.html', oefen: 'tab',

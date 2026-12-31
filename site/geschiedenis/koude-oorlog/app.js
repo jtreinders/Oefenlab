@@ -1,12 +1,12 @@
 import {$, mount, field, option, range, head, controls, button, insidePolygon} from '../lab.js';
-import {NIVEAUS, JAREN, NAMEN, blok, BLOKNAAM, RAKETTEN, bereik, VAST, VLIEGTUIGEN, luchtbrug, stemming, NODIG} from './kern.js';
+import {NIVEAUS, JAREN, NAMEN, blok, BLOKNAAM, RAKETTEN, bereik, VAST, VLIEGTUIGEN, luchtbrug, stemming, NODIG, CRISIS, KLEURLAND, PENNEN, KLEURTIP, kleurGoed} from './kern.js';
 import {paint, caption, duur, kaartVan, alsFotoKlaar} from './beelden.js';
 import {landen} from './landen.js';
 import {lessons, levels, delen} from './oefenen.js';
 import {HULP} from './uitleghulp.js';
 
 const nl = new Intl.NumberFormat('nl-NL').format;
-const ONDERDELEN = [['kaart', 'Europa per jaar'], ['luchtbrug', 'De luchtbrug naar Berlijn'], ['raketten', 'Raketten bij Cuba en Turkije'], ['raad', 'Stemmen in de Veiligheidsraad']];
+const ONDERDELEN = [['kaart', 'Europa per jaar'], ['kleur', 'Kleur zelf de kaart'], ['luchtbrug', 'De luchtbrug naar Berlijn'], ['raketten', 'Raketten bij Cuba en Turkije'], ['crisis', 'Dertien dagen: wat doe jij?'], ['raad', 'Stemmen in de Veiligheidsraad']];
 const KIESBAAR = Object.entries(NAMEN).sort((a, b) => a[1].localeCompare(b[1], 'nl'));
 const STEM = {voor: 'voor', onthouding: 'stemt niet mee', tegen: 'tegen'};
 
@@ -20,6 +20,14 @@ const explore = `<section class="card">
     ${field('land', 'Kies een land', option('', 'Geen land') + KIESBAAR.map(([id, naam]) => option(id, naam)).join(''))}
     <p class="perspectief" data-uit="land" role="status"></p>
     <label class="choice fact-choice"><input type="checkbox" name="gordijn"> <span>Laat het IJzeren Gordijn zien</span></label>
+  </div>
+  <div data-voor="kleur" hidden>
+    ${head('Kleur de kaart van 1955', 'Uitleg over het kleuren', 'Alleen de landen met een vraagteken doen mee. Werk je met het toetsenbord? Kies dan een land in de lijst en druk op Kleur dit land.')}
+    <p>Bij welk blok hoorde elk land in 1955? Kies een blok en klik daarna de landen op de kaart aan.</p>
+    ${field('pen', 'Ik kleur nu', Object.entries(PENNEN).map(([id, naam]) => option(id, naam)).join(''))}
+    ${field('kleurland', 'Of kies een land', option('', 'Kies een land') + [...KLEURLAND].sort((a, b) => NAMEN[a].localeCompare(NAMEN[b], 'nl')).map(id => option(id, NAMEN[id])).join(''))}
+    ${controls(button('kleur', 'Kleur dit land') + button('nakijken', 'Controleer', true) + button('wis', 'Opnieuw'))}
+    <div class="perspectief" data-uit="kleur" role="status"></div>
   </div>
   <div data-voor="luchtbrug" hidden>
     ${head('De luchtbrug', 'Uitleg over de luchtbrug', 'Eén ton is 1.000 kilo. In de zomer van 1948 had West-Berlijn ongeveer 4.500 ton per dag nodig, vooral kolen en eten.')}
@@ -35,6 +43,10 @@ const explore = `<section class="card">
     ${field('raket', 'Kies een raket', Object.entries(RAKETTEN).map(([id, r]) => option(id, `${r.naam} (van ${r.land})`)).join(''))}
     <table class="gegevens"><thead><tr><th scope="col">Stad</th><th scope="col">Afstand</th><th scope="col">Bereikbaar?</th></tr></thead><tbody data-uit="steden"></tbody></table>
   </div>
+  <div data-voor="crisis" hidden>
+    ${head('Jij bent president Kennedy', 'Uitleg over de dertien dagen', 'Je neemt vier besluiten. Na elk besluit lees je een mogelijk gevolg en wat Kennedy echt deed. Hoe het met een andere keuze was gegaan, weet niemand zeker.')}
+    <div data-uit="crisis" role="status"></div>
+  </div>
   <div data-voor="raad" hidden>
     ${head('Jij bepaalt de stemmen', 'Uitleg over de Veiligheidsraad', 'De raad heeft sinds 1966 vijftien leden. Een plan heeft negen stemmen nodig. Een vast lid dat tegen stemt, spreekt een veto uit.')}
     <p>Zorg eerst dat een plan doorgaat. Houd het daarna tegen met één stem.</p>
@@ -49,7 +61,9 @@ function restore(oud) {
   const stap = Math.round(getal(oud.stap, 0, JAREN.length - 1, 0));
   return {level: oud.level, beeld: kies(oud.beeld, ONDERDELEN.map(o => o[0]), 'kaart'), stap, jaar: JAREN[stap].jaar, gordijn: Boolean(oud.gordijn), land: NAMEN[oud.land] ? oud.land : '',
     soort: kies(oud.soort, Object.keys(VLIEGTUIGEN), 'c47'), vluchten: getal(oud.vluchten, 50, 1400, 200), raket: kies(oud.raket, Object.keys(RAKETTEN), 'r12'),
-    vast: Object.fromEntries(VAST.map(([id]) => [id, kies(oud.vast?.[id], Object.keys(STEM), 'voor')])), andere: getal(oud.andere, 0, 10, 3)};
+    vast: Object.fromEntries(VAST.map(([id]) => [id, kies(oud.vast?.[id], Object.keys(STEM), 'voor')])), andere: getal(oud.andere, 0, 10, 3),
+    pen: kies(oud.pen, Object.keys(PENNEN), 'navo'), kleurland: '', kleuring: Object.fromEntries(Object.entries(oud.kleuring ?? {}).filter(([k, w]) => KLEURLAND.includes(k) && PENNEN[w])), nagekeken: false,
+    keuzes: (Array.isArray(oud.keuzes) ? oud.keuzes : []).slice(0, CRISIS.length).filter(j => [0, 1, 2].includes(j)), uitkomst: false};
 }
 
 function overLand(s) {
@@ -61,17 +75,34 @@ function overLand(s) {
   return `<strong>${naam}, ${s.jaar}:</strong> ${zin}.${bezet}`;
 }
 
+function overKleur(s) {
+  const n = KLEURLAND.filter(k => s.kleuring[k]).length;
+  if (!s.nagekeken) return `<p>${s.kleurland && s.kleuring[s.kleurland] ? `<strong>${NAMEN[s.kleurland]}:</strong> ${PENNEN[s.kleuring[s.kleurland]]}. ` : ''}Je hebt ${n} van de ${KLEURLAND.length} landen gekleurd.</p>`;
+  const fout = KLEURLAND.filter(k => s.kleuring[k] && s.kleuring[k] !== kleurGoed(k)), goed = n - fout.length;
+  return `<p><strong>${goed} van de ${KLEURLAND.length} goed.</strong> ${goed === KLEURLAND.length ? 'De hele kaart klopt. Zie je de lijn tussen oost en west?' : n < KLEURLAND.length ? `Er zijn nog ${KLEURLAND.length - n} landen zonder kleur.` : ''}</p>${fout.length ? `<ul>${fout.map(k => `<li>✗ ${KLEURTIP[k]}</li>`).join('')}</ul>` : ''}`;
+}
+function overCrisis(s) {
+  const n = s.keuzes.length, i = s.uitkomst ? n - 1 : n, b = CRISIS[i], opnieuw = '<button class="btn sec" type="button" data-action="crisis-opnieuw">Opnieuw</button>';
+  if (!b) return `<p><strong>De crisis is voorbij.</strong> Bij ${s.keuzes.filter((j, k) => CRISIS[k].opties[j].echt).length} van de ${CRISIS.length} besluiten koos je hetzelfde als Kennedy.</p><ul>${CRISIS.map((x, k) => `<li><strong>${x.d}:</strong> ${x.opties[s.keuzes[k]].t}</li>`).join('')}</ul><p>Na de crisis kwam er een directe verbinding tussen Moskou en Washington. Zo konden de leiders elkaar sneller bereiken.</p><div class="actions">${opnieuw}</div>`;
+  const kop = `<p class="small">Besluit ${i + 1} van ${CRISIS.length} · ${b.d} 1962</p>`;
+  if (!s.uitkomst) return `${kop}<p><strong>${b.vraag}</strong></p><div class="choices">${b.opties.map((o, j) => `<button class="choice" type="button" data-action="crisis-kies" data-j="${j}">${o.t}</button>`).join('')}</div>`;
+  const o = b.opties[s.keuzes[i]];
+  return `${kop}<p>Jij koos: <strong>${o.t}</strong></p><div class="fb info"><strong>Gevolg.</strong> ${o.g}</div><div class="fb ${o.echt ? 'good' : 'hint'}" style="margin-top:8px"><strong>In het echt.</strong> ${b.echt}</div><div class="actions" style="margin-top:12px"><button class="btn" type="button" data-action="crisis-verder">${n < CRISIS.length ? 'Volgende besluit' : 'Bekijk het overzicht'}</button>${opnieuw}</div>`;
+}
+
 function sync(panel, s, api) {
+  s.dag = s.uitkomst ? CRISIS[s.keuzes.length - 1].na : CRISIS[s.keuzes.length]?.dag ?? 28;
   s.jaar = JAREN[s.stap].jaar; s.licht = s.land && !(s.land === 'ddr' && s.jaar >= 1990) ? [s.land] : [];
   for (const blokje of panel.querySelectorAll('[data-voor]')) blokje.hidden = blokje.dataset.voor !== s.beeld;
-  for (const naam of ['beeld', 'stap', 'land', 'soort', 'vluchten', 'raket', 'andere']) panel.querySelector(`[name=${naam}]`).value = s[naam];
+  for (const naam of ['beeld', 'stap', 'land', 'soort', 'vluchten', 'raket', 'andere', 'pen', 'kleurland']) panel.querySelector(`[name=${naam}]`).value = s[naam];
   for (const [id] of VAST) panel.querySelector(`[name=${id}]`).value = s.vast[id];
   panel.querySelector('[name=gordijn]').checked = s.gordijn;
   const zet = (naam, html) => { const v = $(`[data-uit=${naam}]`, panel); if (v.innerHTML !== html) v.innerHTML = html; }, waarde = (naam, t) => { $(`[data-value=${naam}]`, panel).textContent = t; };
   waarde('stap', s.jaar); waarde('vluchten', nl(s.vluchten)); waarde('andere', s.andere);
   $('[name=stap]', panel).setAttribute('aria-valuetext', String(s.jaar));
   $('[data-action=jaar-terug]', panel).disabled = s.stap === 0; $('[data-action=jaar-verder]', panel).disabled = s.stap === JAREN.length - 1;
-  zet('land', overLand(s));
+  zet('land', overLand(s)); zet('kleur', overKleur(s)); zet('crisis', overCrisis(s));
+  $('[data-action=kleur]', panel).disabled = !s.kleurland;
   const u = luchtbrug(s.vluchten, s.soort), min = u.seconden / 60;
   zet('ton', `${nl(u.ton)} ton`); zet('tijd', min >= 1.95 ? `${nl(Math.round(min))} minuten` : `${u.seconden} seconden`);
   zet('brug', u.genoeg ? `<strong>Genoeg.</strong> De stad kan leven. Op de drukste dag, 16 april 1949, landden er bijna 1.400 vliegtuigen.` : `<strong>Te weinig.</strong> Er is nog ${nl(NODIG - u.ton)} ton nodig. Neem meer vluchten of een groter vliegtuig.`);
@@ -82,6 +113,8 @@ function sync(panel, s, api) {
 
 function bind(panel, api) {
   const s = api.free;
+  const kleurIn = (land, klik) => { const P = Object.keys(PENNEN), nu = s.kleuring[land];   // nog een keer klikken: volgend blok
+    s.kleuring[land] = klik && land === s.kleurland && nu ? P[(P.indexOf(nu) + 1) % P.length] : s.pen; s.kleurland = land; s.nagekeken = false; api.refresh(); };
   const naarStap = stap => { s.stap = Math.max(0, Math.min(JAREN.length - 1, stap)); api.refresh(); };
   const wijzig = ({target}) => {
     if (!target.name) return;
@@ -95,7 +128,16 @@ function bind(panel, api) {
   panel.addEventListener('change', e => { if (e.target.type !== 'range') wijzig(e); });
   panel.addEventListener('input', e => { if (e.target.type === 'range') wijzig(e); });
   panel.addEventListener('click', e => {
-    const actie = e.target.closest('button')?.dataset.action;
+    const knop = e.target.closest('button'), actie = knop?.dataset.action;
+    if (actie === 'kleur' && s.kleurland) kleurIn(s.kleurland);
+    if (actie === 'nakijken') { s.nagekeken = true; s.kleurland = ''; api.refresh(); }
+    if (actie === 'wis') { s.kleuring = {}; s.nagekeken = false; s.kleurland = ''; api.refresh(); }
+    if (actie?.startsWith('crisis-')) {
+      if (actie === 'crisis-kies') { s.keuzes = [...s.keuzes, +knop.dataset.j]; s.uitkomst = true; }
+      if (actie === 'crisis-verder') s.uitkomst = false;
+      if (actie === 'crisis-opnieuw') { s.keuzes = []; s.uitkomst = false; }
+      api.refresh(); panel.querySelector('[data-uit=crisis] button')?.focus();
+    }
     if (actie === 'jaar-terug' || actie === 'jaar-verder') { api.stop(); naarStap(s.stap + (actie === 'jaar-verder' ? 1 : -1)); }
     if (actie === 'jaren') {
       if (api.playing !== 'jaren' && s.stap === JAREN.length - 1) naarStap(0);
@@ -103,9 +145,10 @@ function bind(panel, api) {
     }
   });
   api.canvas.addEventListener('click', e => {
-    if (api.mode !== 'vrij' || s.beeld !== 'kaart') return;
+    if (api.mode !== 'vrij' || !['kaart', 'kleur'].includes(s.beeld)) return;
     const r = api.canvas.getBoundingClientRect(), m = Math.min(r.width / 780, r.height / 438), x = (e.clientX - r.left - (r.width - 780 * m) / 2) / m, y = (e.clientY - r.top - (r.height - 438 * m) / 2) / m;
     const p = kaartVan(api.canvas, s).invert([x, y]), land = Object.keys(landen).find(k => landen[k].some(v => insidePolygon(p, v[0])));
+    if (s.beeld === 'kleur') { if (KLEURLAND.includes(land)) kleurIn(land, true); return; }
     if (land && NAMEN[land]) { s.land = land; api.refresh(); }
   });
   $('#beeldknoppen').innerHTML = '<button class="chipbtn" type="button" id="speel" data-play="scene" data-label="Speel het beeld af">Speel het beeld af</button>';
@@ -122,6 +165,7 @@ function teken(ctx, state, fase, api) {
 
 $('#bronnen').innerHTML = `<p><strong>Leerdoelen</strong> (syllabus geschiedenis en staatsinrichting vmbo 2027). Basis: ontstaan en verloop van de Koude Oorlog, invloedssferen, Marshallplan, blokkade van Berlijn, BRD en DDR, NAVO en Warschaupact, kernwapens als afschrikking, de Muur, de Cubacrisis, de VN en het einde. Kader: ook containment, ideologie, de Hongaarse opstand, glasnost en perestrojka en de samenstelling van de Veiligheidsraad. Gl/tl: ook de Praagse Lente. Kies het niveau bovenaan.</p>
   <p><strong>Lesidee.</strong> Laat de klas in <em>Vrij proberen</em> eerst voorspellen welke steden binnen bereik van de raketten op Cuba liggen. Vergelijk daarna met de Amerikaanse raketten in Turkije.</p>
+  <p><strong>Zelf doen.</strong> Bij <em>Kleur zelf de kaart</em> zet de leerling zestien landen van 1955 in het goede blok. Bij <em>Dertien dagen</em> kiest hij zelf als president Kennedy en leest daarna wat er echt gebeurde (bron: <a class="bron" href="https://history.state.gov/milestones/1961-1968/cuban-missile-crisis">Office of the Historian</a>). De gevolgen van andere keuzes zijn een inschatting: bespreek dat met de klas.</p>
   <p><strong>De kaart.</strong> Elke kaart toont de toestand aan het eind van dat jaar. De grenzen zijn die van Natural Earth, met de grens tussen BRD en DDR uit de huidige deelstaten. Kleine grenswijzigingen (Triëst, Saarland) staan er niet op. Turkije en Griekenland staan vóór 1952 bij het Westen, omdat Amerika ze steunde. Albanië deed vanaf 1961 niet meer mee met het Warschaupact en stapte er in 1968 uit; op de kaart verandert het in 1968. Frankrijk verliet in 1966 de militaire leiding van de NAVO, maar bleef lid. Joegoslavië en Tsjechoslowakije zijn in 1991 nog als één land getekend.</p>
   <p><strong>De getallen.</strong> Luchtbrug: 4.500 ton per dag was het doel in de zomer van 1948; een C-47 nam ongeveer 2,5 ton mee en een C-54 ongeveer 10 ton. Er vlogen ook Britse toestellen; die zitten niet in het model. Raketten: ongeveer 2.000 km (R-12), 4.500 km (R-14, nooit aangekomen) en 2.400 km (Jupiter). Aantallen kernwapens zijn schattingen. Doden bij de Muur: ten minste 140 volgens de Stiftung Berliner Mauer. De regels van de Veiligheidsraad zijn die van na 1965; daarvoor waren er elf leden en zeven stemmen nodig. Tot 1971 zat de regering op Taiwan op de stoel van China.</p>
   <p><strong>Gevoelig onderwerp.</strong> Het lab toont geen slachtoffers in beeld. Er kunnen leerlingen in de klas zitten met familie uit landen die hier voorkomen, of met eigen ervaring met oorlog en vluchten.</p>

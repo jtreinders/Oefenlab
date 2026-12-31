@@ -18193,101 +18193,112 @@
     "id": "stemrecht-en-grondwet-nieuw",
     "publicatiedatum": null,
     "titel": "Nieuw lab: Stemrecht en grondwet",
-    "omschrijving": "Onderzoek wie er mocht stemmen in 1850, 1918 en nu. Je ziet wat Thorbecke in 1848 veranderde, leest prenten uit die tijd en oefent met grondrechten en de drie machten. Voor het vmbo.",
+    "omschrijving": "Onderzoek wie er mocht stemmen in 1850, 1918 en nu. Deel zelf stembriefjes uit, leg argumenten op de weegschaal als grondrechten botsen en ontleed prenten uit die tijd. Met uitleg over Thorbecke en de drie machten. Voor het vmbo.",
     "vak": "geschiedenis",
     "lab": "geschiedenis/stemrecht-en-grondwet/index.html",
     "onderdeel": null,
     "url": "geschiedenis/stemrecht-en-grondwet/index.html",
     "type": "nieuw",
     "prs": [
-      2915
+      2915,
+      2951
     ],
     "status": "concept",
     "publicatiebewijs": null,
     "bewijsbestanden": [
       "geschiedenis/stemrecht-en-grondwet/index.html",
-      "geschiedenis/stemrecht-en-grondwet/kern.js"
+      "geschiedenis/stemrecht-en-grondwet/kern.js",
+      "geschiedenis/doebouw.js"
     ]
   },
   {
     "id": "koude-oorlog-nieuw",
     "publicatiedatum": null,
     "titel": "Nieuw lab: Koude Oorlog",
-    "omschrijving": "Bekijk op de kaart hoe Europa verdeeld raakte tussen 1945 en 1991. Organiseer de luchtbrug naar West-Berlijn, volg de dertien dagen van de Cubacrisis en stem in de Veiligheidsraad. Met uitleg, foto’s uit die tijd en oefenvragen voor basis, kader en gl/tl.",
+    "omschrijving": "Kleur in hoe Europa verdeeld raakte tussen 1945 en 1991. Organiseer de luchtbrug naar West-Berlijn, neem besluiten tijdens de Cubacrisis en stem in de Veiligheidsraad. Met uitleg, foto’s uit die tijd en oefenvragen voor basis, kader en gl/tl.",
     "vak": "geschiedenis",
     "lab": "geschiedenis/koude-oorlog/index.html",
     "onderdeel": null,
     "url": "geschiedenis/koude-oorlog/index.html",
     "type": "nieuw",
     "prs": [
-      2918
+      2918,
+      2951
     ],
     "status": "concept",
     "publicatiebewijs": null,
     "bewijsbestanden": [
       "geschiedenis/koude-oorlog/index.html",
-      "geschiedenis/koude-oorlog/oefenen.js"
+      "geschiedenis/koude-oorlog/oefenen.js",
+      "geschiedenis/koude-oorlog/app.js",
+      "geschiedenis/koude-oorlog/beelden.js"
     ]
   },
   {
     "id": "eerste-wereldoorlog-nieuw",
     "publicatiedatum": null,
     "titel": "Nieuw lab: Eerste Wereldoorlog",
-    "omschrijving": "Schuif door de tijd en zie op de kaart hoe een moord in Sarajevo een grote oorlog werd. Bekijk een loopgraaf, foto’s en een affiche, en ontdek wat het neutrale Nederland merkte. Voor het vmbo.",
+    "omschrijving": "Zie op de kaart hoe een moord in Sarajevo een grote oorlog werd en voorspel wie er mee gaat doen. Onderzoek echte foto’s en houd als minister Nederland neutraal. Voor het vmbo.",
     "vak": "geschiedenis",
     "lab": "geschiedenis/eerste-wereldoorlog/index.html",
     "onderdeel": null,
     "url": "geschiedenis/eerste-wereldoorlog/index.html",
     "type": "nieuw",
     "prs": [
-      2921
+      2921,
+      2951
     ],
     "status": "concept",
     "publicatiebewijs": null,
     "bewijsbestanden": [
       "geschiedenis/eerste-wereldoorlog/index.html",
-      "geschiedenis/eerste-wereldoorlog/kern.js"
+      "geschiedenis/eerste-wereldoorlog/kern.js",
+      "geschiedenis/doebouw.js"
     ]
   },
   {
     "id": "interbellum-nieuw",
     "publicatiedatum": null,
     "titel": "Nieuw lab: Interbellum en nazi-Duitsland",
-    "omschrijving": "Volg hoe Duitsland na 1918 van een democratie een dictatuur werd, met kaarten, verkiezingen en foto’s met uitleg. Ook de Sovjet-Unie onder Stalin en de crisis in Nederland komen aan bod. Voor het vmbo.",
+    "omschrijving": "Volg hoe Duitsland na 1918 van een democratie een dictatuur werd. Voorspel de verkiezingen, laat de pijlers van de democratie omvallen en onderzoek foto’s met uitleg. Ook de Sovjet-Unie onder Stalin en de crisis in Nederland komen aan bod. Voor het vmbo.",
     "vak": "geschiedenis",
     "lab": "geschiedenis/interbellum/index.html",
     "onderdeel": null,
     "url": "geschiedenis/interbellum/index.html",
     "type": "nieuw",
     "prs": [
-      2921
+      2921,
+      2951
     ],
     "status": "concept",
     "publicatiebewijs": null,
     "bewijsbestanden": [
       "geschiedenis/interbellum/index.html",
-      "geschiedenis/interbellum/kern.js"
+      "geschiedenis/interbellum/kern.js",
+      "geschiedenis/doebouw.js"
     ]
   },
   {
     "id": "tweede-wereldoorlog-lab",
     "publicatiedatum": null,
     "titel": "Nieuw lab over de Tweede Wereldoorlog en de Holocaust",
-    "omschrijving": "Volg de oorlog op de kaart, van 1939 tot 1945. Je leest over de bezetting van Nederland, de Jodenvervolging, verzet en collaboratie, Indonesië onder Japan en de bevrijding. Daarna oefen je met vragen en echte bronnen. Voor vmbo.",
+    "omschrijving": "Volg de oorlog op de kaart, van 1939 tot 1945, en klik landen aan. Je leest over de bezetting van Nederland, de Jodenvervolging, verzet en collaboratie, Indonesië onder Japan en de bevrijding. Onderzoek echte bronnen, zoals een persoonsbewijs. Voor vmbo.",
     "vak": "geschiedenis",
     "lab": "geschiedenis/tweede-wereldoorlog/index.html",
     "onderdeel": null,
     "url": null,
     "type": "nieuw",
     "prs": [
-      2919
+      2919,
+      2951
     ],
     "status": "concept",
     "publicatiebewijs": null,
     "bewijsbestanden": [
       "geschiedenis/tweede-wereldoorlog/index.html",
       "geschiedenis/tweede-wereldoorlog/kern.js",
-      "geschiedenis/tweede-wereldoorlog/uitleg.js"
+      "geschiedenis/tweede-wereldoorlog/uitleg.js",
+      "geschiedenis/doebouw.js"
     ]
   },
   {
@@ -18391,6 +18402,26 @@
     "bewijsbestanden": [
       "geschiedenis/tijdvakken/index.html",
       "geschiedenis/tijdvakken/kern.js"
+    ]
+  },
+  {
+    "id": "slavernij-en-kolonisatie-nieuw",
+    "publicatiedatum": null,
+    "titel": "Nieuw lab: Slavernij en kolonisatie",
+    "omschrijving": "Schuif door de jaren op een wereldkaart, bekijk een plantage van dichtbij en onderzoek echte schilderijen. Je leert over de handel in mensen, verzet, de afschaffing en wat je er nu nog van merkt. Met oefentoets, voor de onderbouw van vmbo, havo en vwo.",
+    "vak": "geschiedenis",
+    "lab": "geschiedenis/slavernij-en-kolonisatie/index.html",
+    "onderdeel": null,
+    "url": null,
+    "type": "nieuw",
+    "prs": [
+      2954
+    ],
+    "status": "concept",
+    "publicatiebewijs": null,
+    "bewijsbestanden": [
+      "geschiedenis/slavernij-en-kolonisatie/index.html",
+      "geschiedenis/slavernij-en-kolonisatie/kern.js"
     ]
   },
   {
