@@ -18405,6 +18405,26 @@
     ]
   },
   {
+    "id": "jagers-boeren-oudheid-nieuw",
+    "publicatiedatum": null,
+    "titel": "Nieuw lab: Jagers, boeren en oudheid",
+    "omschrijving": "Leid een groep jagers, verdeel de oogst in een boerendorp, volg een jaar langs de Nijl en laat het Romeinse Rijk groeien. Ook ontdek je wie er in Athene mocht stemmen en vergelijk je drie godsdiensten. Met een oefentoets, voor de onderbouw van vmbo, havo en vwo.",
+    "vak": "geschiedenis",
+    "lab": "geschiedenis/jagers-boeren-oudheid/index.html",
+    "onderdeel": null,
+    "url": null,
+    "type": "nieuw",
+    "prs": [
+      2949
+    ],
+    "status": "concept",
+    "publicatiebewijs": null,
+    "bewijsbestanden": [
+      "geschiedenis/jagers-boeren-oudheid/index.html",
+      "geschiedenis/jagers-boeren-oudheid/kern.js"
+    ]
+  },
+  {
     "id": "slavernij-en-kolonisatie-nieuw",
     "publicatiedatum": null,
     "titel": "Nieuw lab: Slavernij en kolonisatie",

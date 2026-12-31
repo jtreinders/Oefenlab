@@ -3,7 +3,7 @@ import './hulpbeelden.js';
 const beeld = n => `<div data-uh-anim="${n}"></div>`;
 export const HULP = {
   vervolg: [
-    {naar: '../tijdreislab/index.html', tekst: 'Grenzen door de tijd', waarom: 'Daar zie je hoe de kaart van Europa steeds veranderde.'},
+    {naar: '../jagers-boeren-oudheid/index.html', tekst: 'Jagers, boeren en oudheid', waarom: 'Daar leer je meer over de eerste twee tijdvakken.'},
     {naar: '../handelslab/index.html', tekst: 'Handelsroutes', waarom: 'Daar volg je de handel van de Hanze, de VOC en de WIC.'},
     {naar: '../industriele-revolutie/index.html', tekst: 'Industriële revolutie', waarom: 'Daar laat je zelf een stad vol fabrieken groeien.'}
   ],
