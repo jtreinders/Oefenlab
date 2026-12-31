@@ -84,6 +84,10 @@ export const HULP = {
 <div data-uh-anim="wa-trui"></div>`,
     meer: `<p>Geef je een sneeuwpop een jas, smelt hij dan sneller? Nee, juist <b>langzamer</b>. Isolatie remt warmte in beide richtingen: ook de warmte die naar binnen wil. Zo houdt een koeltas je drinken koud.</p><div data-uh-anim="wa-pop"></div>`
   },
+  radiatorfolie: {
+    snap: `<p>Schijn met een zaklamp op een zwart vel papier. Het licht wordt opgenomen. Schijn op een spiegel en het licht komt terug. Warmtestraling doet hetzelfde. De folie is de <b>spiegel</b> voor de warmte.</p><div data-uh-anim="wa-spiegel"></div>`,
+    meer: `<p>De folie mag de radiator niet raken. Anders gaat er toch warmte doorheen, door <b>geleiding</b>. Een thermosfles gebruikt dezelfde truc: de binnenkant glimt, zodat je thee langer warm blijft.</p>`
+  },
   'soortelijke-warmte': {
     snap: `<p>Een grote c klinkt als: wordt snel warm. Het is <b>andersom</b>. Zie c als de prijs van één graad. Water is duur: elke graad kost veel energie.</p>
 <p>Daarom is de zee in de zomer nog koud als het zand al heet is. Ze krijgen evenveel zon.</p>

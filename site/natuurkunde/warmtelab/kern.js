@@ -122,6 +122,12 @@ export const TRANSPORT=[
   {s:'Een strijkijzer maakt je kleding warm.',g:'geleiding'},
   {s:'Een infraroodlamp houdt de biggetjes warm.',g:'straling'},
 ];
+const FOLIE=[
+  ['Welke soort warmtetransport houdt radiatorfolie vooral tegen?','straling',['geleiding','stroming'],'De folie glimt. Denk aan een spiegel.'],
+  ['Waarom is radiatorfolie glimmend?','Dan kaatst de straling terug.',['Dan geleidt de folie beter.','Dan stroomt de lucht sneller.'],'Een zwart oppervlak neemt straling op. Wat doet een glimmend oppervlak?'],
+  ['Waar helpt radiatorfolie het meest?','bij een buitenmuur zonder isolatie',['bij een muur tussen twee kamers','bij een goed geïsoleerde buitenmuur'],'Waar lekt de meeste warmte weg?'],
+  ['Wat gebeurt er zonder folie met de straling die op de muur valt?','De muur neemt de straling op en wordt warm.',['De straling verdwijnt.','De muur kaatst alle straling terug.'],'Energie gaat niet verloren. Waar blijft de warmte?'],
+];
 export const GELEIDERS=['koper','aluminium','ijzer','zilver'];
 export const ISOLATOREN=['hout','piepschuim','lucht','wol','plastic','glaswol'];
 
@@ -163,7 +169,8 @@ function genBegrip(r,nv){const b=kies(r,BEGRIP);return {tag:'begrip',prompt:b.v,
 
 /* 2. Warmtetransport en isoleren */
 function genTransport(r,nv){
-  const soort=kies(r,['situatie','situatie','geleider','isoleren']);
+  const soort=kies(r,['situatie','situatie','geleider','isoleren','folie']);
+  if(soort==='folie'){const [v,g,f,h]=kies(r,FOLIE);return {tag:'radiatorfolie',prompt:'Achter een radiator zit een koude buitenmuur.',groot:v,beeld:{scene:'transport',modus:'radiatorfolie'},stappen:[keuze(r,'Kies het goede antwoord.',g,f,{hint:h,toon:{folie:true}})],samen:g};}
   if(soort==='situatie'){const t=kies(r,TRANSPORT);
     return {tag:'warmtetransport',prompt:t.s,groot:'Hoe gaat de warmte hier?',beeld:{scene:'transport',modus:t.g,verberg:true},
       stappen:[keuze(r,'Welke soort warmtetransport is dit?',t.g,['geleiding','stroming','straling'],

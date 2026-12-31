@@ -11,7 +11,7 @@ const H = await laad('hefbomen-uitleghulp.js'), K = await laad('kracht-en-bewegi
 const A = window.UitlegHulp.animaties, bijna = (a, b, m = 1e-9) => assert.ok(Math.abs(a - b) <= m, `${a} is geen ${b}`);
 
 test('elke animatie: eigen zin per beeld, letters minstens 14 px, geen NaN', () => {
-  assert.equal(Object.keys(A).length, 43);   // 33 uit de hulpbestanden zelf en 10 uit de hulpbeelden-bestanden
+  assert.equal(Object.keys(A).length, 44);   // 34 uit de hulpbestanden zelf en 10 uit de hulpbeelden-bestanden
   for (const a of Object.values(A)) { const Z = Array.from({ length: a.fasen }, (_, i) => a.teken(i / (a.fasen - 1)).tekst); keur({ FASEN: a.fasen, teksten: () => Z, beeld: a.teken }); }
 });
 test('Veren: groei 12 en 3 cm, dubbele uitrekking, evenveel knikkers, bungee volgt uit de energie', () => {

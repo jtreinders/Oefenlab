@@ -65,6 +65,10 @@ export const HULP = {
     snap: `<p>Rendement is net als een score: hoeveel van de 100 zijn raak? Er gaat 50 J in een apparaat. Daarvan is 20 J nuttig.</p><p class="uh-som">20 : 50 × 100% = 40%</p><p>Van elke 100 J zijn er dus 40 nuttig. Deel altijd door wat <b>erin</b> gaat. Kom je boven de 100% uit? Dan heb je de getallen omgedraaid.</p>
 <div data-uh-anim="ev-raak"></div>`
   },
+  lampen: {
+    snap: `<p>Een gloeilamp is eigenlijk een <b>kacheltje</b> dat ook wat licht geeft. Van elke 20 munten die je betaalt, gaat er maar 1 naar licht. Bij een spaarlamp zijn het er 4, bij een ledlamp 6.</p><div data-uh-anim="ev-munten"></div>`,
+    meer: `<p>In een spaarlamp zit een heel klein beetje <b>kwik</b>. Dat is giftig. Breng een kapotte spaarlamp daarom naar een inzamelpunt. In een ledlamp zit geen kwik, maar wel elektronica. Ook die lever je in.</p>`
+  },
   spanning: {
     snap: `<p>Zie elke coulomb lading als een koerier met een rugzak vol energie. De <b>spanning</b> zegt hoeveel joule er in <b>elke</b> rugzak zit. De <b>stroomsterkte</b> zegt hoeveel koeriers er per seconde langskomen.</p><div data-uh-anim="en-rugzak"></div><p class="uh-som">ΔE = 6 × 3 = 18 J</p>`
   },

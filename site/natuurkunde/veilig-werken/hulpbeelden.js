@@ -16,6 +16,11 @@ const pan = r => `<path d="M-60 -44V-6q0 6 6 6H54q6 0 6 -6V-44" fill="${GRIJS}" 
 const S = { soorten: { hoofd, opzij, glas, damp, hand, brood, kaars, fornuis, pan } };
 const zuur = (id, n, x, y, b, h, k = BLAUW) => rij(n, i => [id + i, ['bol', x + ((i * 47) % 100) / 100 * b, y + ((i * 31 + 13) % 100) / 100 * h, { r: 4.5, k, tril: 3 }]]);
 
+const keel = r => `<path d="M-46 -70Q-46 -96 0 -96Q44 -96 44 -62L58 -44H42V-28Q42 -18 24 -18V70Q24 92 0 92Q-34 92 -34 62Q-34 44 -14 40V-18Q-46 -30 -46 -70z" fill="${HUID}" ${R}/><path d="M42 -34H12Q4 -34 4 -22V44Q-20 48 -20 64Q-20 80 0 80Q14 80 14 66V-22H42" fill="${WIT}" ${R}/>${r.schade ? `<path d="M5 -20V40M13 -20V${r.schade > 1 ? 60 : 40}" stroke="#c62828" stroke-width="${r.schade > 1 ? 7 : 3}" stroke-linecap="round"/>` : ''}`;
+film('vw-terugweg', 'Een bijtende stof gaat door de slokdarm naar de maag. Bij overgeven komt hij nog een keer langs.', 205, {},
+  ['De bijtende stof gaat door de slokdarm naar de maag. De slokdarm raakt beschadigd (rood).', { k: ['keel', 150, 104, { schade: 1 }], p: P(236, 60, 0, 70), s: ['bol', 159, 120, { r: 6, k: GEELVUUR }] }],
+  ['Bij overgeven komt de stof terug. De schade wordt groter. Laat iemand dus niet overgeven.', { k: ['keel', 150, 104, { schade: 2 }], p: P(236, 130, 0, -70), s: ['bol', 159, 70, { r: 6, k: GEELVUUR }], o: ['oordeel', 300, 96, { ja: 0 }] }],
+  ['Bel meteen. Laat de mond spoelen en het water uitspugen.', { h: ['hoofd', 110, 100, { mond: -1 }], g: ['glas', 230, 130, { b: 40, h: 54, v: 34 }], o: ['oordeel', 300, 96, { ja: 1 }] }], { soorten: { ...S.soorten, keel } });
 film('vw-bril', 'Je schrijft op. Je buurman spat. De druppel komt tegen je bril en niet in je oog.', 190, { t: ['lijn', 20, 160, { dx: 320, dy: 0, d: 3 }], g: ['glas', 270, 160, { b: 36, h: 46, v: 26 }], b: ['blok', 90, 153, { b: 56, h: 8, k: WIT }] },
   ['Jij schrijft op. Je buurman mengt iets. Je denkt: ik doe niets, dus mijn bril mag af.', { h: ['hoofd', 90, 86, { mond: 1 }] }],
   ['Dan spat het glas van je buurman. De druppel vliegt sneller dan jij kunt knipperen.', { h: ['hoofd', 90, 86, { mond: -1 }], d: ['bol', 190, 70, { r: 5, k: BLAUW }], d2: ['bol', 214, 84, { r: 4, k: BLAUW }], p: P(180, 72, -40, 8) }],

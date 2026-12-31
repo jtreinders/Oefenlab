@@ -38,6 +38,12 @@ export const SITUATIES=[
     doe:['Laten afkoelen en een reageerbuisknijper gebruiken','Even voelen hoe heet het is','Vasthouden met je mouw'],waarom:'Aan glas zie je niet of het heet is. Ga ervan uit dat het heet is.',hint:'Kun je zien hoe warm glas is?'},
   {id:'scherven',beeld:'scherven',tekst:'Er valt een bekerglas kapot op de grond.',gevaar:['Je snijdt je aan het glas en er kan een stof aan zitten','Het glas lost op','De scherven worden heet'],
     doe:['Afstand houden en de docent waarschuwen','De scherven met je handen oprapen','De scherven onder de tafel schuiven'],waarom:'De docent weet of er een gevaarlijke stof in zat en hoe je het veilig opruimt.',hint:'Wat kan er, behalve glas, nog op de grond liggen?'},
+  {id:'gifbijtend',beeld:'gifbijtend',tekst:'Thuis: een kind heeft een slok gootsteenontstopper gedronken. Die stof is bijtend.',gevaar:['De stof beschadigt de mond en de slokdarm','Het kind krijgt alleen een vieze smaak','De stof wordt in de maag vanzelf water'],
+    doe:['Meteen de huisarts bellen, of 112 bij ernstige klachten. Laat het kind de mond spoelen en uitspugen','Het kind laten overgeven','Een uur afwachten of het kind pijn krijgt'],waarom:'Laat iemand die iets bijtends dronk nooit overgeven. De stof komt dan nóg een keer langs de slokdarm.',hint:'Waar komt de stof langs als iemand overgeeft?'},
+  {id:'gifolie',beeld:'gifolie',tekst:'Thuis: een kind heeft lampolie gedronken.',gevaar:['De olie kan in de longen komen','De olie kan gaan branden in de maag','De olie kleurt de tanden'],
+    doe:['Meteen bellen en het kind niet laten overgeven','Het kind op zijn rug kloppen tot het overgeeft','Een glas melk geven en afwachten'],waarom:'Lampolie en terpentine zijn dun. Bij overgeven komen ze makkelijk in de longen. Dat is gevaarlijk.',hint:'De luchtpijp en de slokdarm liggen vlak naast elkaar.'},
+  {id:'gifwijzer',beeld:'gifwijzer',tekst:'Thuis: iemand heeft iets giftigs binnengekregen. Je belt om hulp.',gevaar:['Zonder informatie weet de arts niet welke hulp nodig is','De telefoon kan giftig worden','De arts mag je niet helpen'],
+    doe:['De verpakking erbij pakken en vertellen: wat, hoeveel en wanneer','De verpakking snel weggooien','Eerst zelf een middel tegen gif kopen'],waarom:'Op de verpakking staat welke stof het is. Op de Gifwijzer lees je per soort gif wat je moet doen.',hint:'Wat wil een arts als eerste weten?'},
 ];
 
 /* ---------- 2. Veiligheidsmiddelen ---------- */
@@ -201,6 +207,7 @@ export const UITLEG={
     {id:'veilig-proef-nooit',h:'Eet, drink en proef nooit',p:'Op je handen en op de tafel kunnen stoffen zitten. Eten en drinken horen dus niet in het lokaal. <b>Proef nooit een stof</b>, ook niet als je denkt dat je hem kent.',b:{k:'situatie',id:'poeder'}},
     {id:'veilig-ruiken',h:'Ruiken: alleen als het mag',p:'Ruik alleen als je docent zegt dat het mag. Houd afstand en <b>wuif</b> een beetje damp naar je neus. Wuiven maakt een gevaarlijke damp niet veilig.',b:{k:'lokaal',open:[],zoom:'ruiken'}},
     {id:'veilig-mis',h:'Gaat er iets mis?',p:'Gaat er iets stuk, knoei je of verbrand je je? <b>Waarschuw meteen de docent.</b> Ook als het klein lijkt. Ruim scherven nooit met je handen op.',b:{k:'situatie',id:'scherven'}},
+    {id:'veilig-gifwijzer',h:'De Gifwijzer',p:'Heeft iemand iets giftigs binnengekregen? <b>Bel meteen</b> de huisarts. Is iemand suf, benauwd of bewusteloos? Bel <b>112</b>. Op de <b>Gifwijzer</b> staat per soort gif wat je doet. Bij een <b>bijtende stof</b> of <b>lampolie</b> laat je iemand <b>nooit overgeven</b>. Houd de verpakking erbij.',b:{k:'situatie',id:'gifwijzer'}},
   ],
   middelen:[
     {id:'middelen-waar',h:'Weet waar alles hangt',p:'Zoek deze zes middelen op in je eigen lokaal. Bij een ongeluk heb je geen tijd om te zoeken. Waarschuw <b>altijd meteen je docent</b>.',b:{k:'lokaal',open:[]}},

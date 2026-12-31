@@ -160,6 +160,7 @@
     "Een schemerschakeling met een transistor die een lamp schakelt",
     "Een ijklijn van een temperatuursensor met het meetbereik",
     "Een glad signaal dat door een AD-omzetter een trap wordt",
+    "Een lamp in serie met een regelbare weerstand en een draaiknop",
     "Foto’s van een LDR, een NTC, een magneetcontact en een bewegingssensor"
   ],
   "natuurkunde/luchtdruk/index.html": [
@@ -180,6 +181,7 @@
     "Tien blokjes energie die worden opgeslagen; een deel wordt warmte",
     "Een hoog en een laag meer met een pomp en turbine",
     "Staven met CO₂ per kilowattuur en energie per kilogram en per liter",
+    "Een centrale die een rivier opwarmt met koelwater; de vissen blijven in het koude deel",
     "Vier foto’s: een stoomturbine, windturbines in zee, een stuwmeer en een brandstofcel"
   ],
   "wiskunde/tellen-en-kansregels.html": [

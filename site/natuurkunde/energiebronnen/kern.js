@@ -53,6 +53,15 @@ export const G = {vmbo: 10, hv: 9.81};
 /** Zwaarte-energie in kWh van m ton water op hoogte h. */
 export const meerKWh = (ton, h, g = 9.81) => ton * 1000 * g * h / 3.6e6;
 
+/* ---------- koelwater ---------- */
+/** Restwarmte van de centrale in MW, en de grenzen voor de rivier: 3 °C warmer, hoogstens 28 °C. */
+export const REST = 900, GRENS = {op: 3, max: 28};
+/** Hoeveel graden de rivier warmer wordt bij een afvoer van q m³/s. */
+export const opwarming = q => REST * 1e6 / (q * 1000 * 4180);
+/** Hoeveel zuurstof er hoogstens in zoet water kan oplossen (mg/L) bij T °C. */
+export const zuurstof = T => 14.652 - .41022 * T + .007991 * T ** 2 - .000077774 * T ** 3;
+export const teWarm = (q, T) => opwarming(q) > GRENS.op || T + opwarming(q) > GRENS.max;
+
 /* ---------- een dag met zonnepanelen ---------- */
 /** Vermogen van de panelen (kW) op tijd t (uur); piek = grootste vermogen. */
 export const zon = (t, piek) => t > 6 && t < 20 ? piek * Math.sin(Math.PI * (t - 6) / 14) ** 1.6 : 0;
@@ -77,6 +86,7 @@ export const LEVELS = [
   {id: 'dichtheid', titel: 'Energiedichtheid', ex: 'MJ per kg', desc: 'Hoe zwaar of groot is de voorraad?'},
   {id: 'opslag', titel: 'Verlies bij opslag', ex: '10 kWh erin, … eruit', desc: 'Vergelijk accu, stuwmeer en waterstof.'},
   {id: 'kiezen', titel: 'Een bron kiezen', ex: 'wat past waar?', desc: 'Weeg voordelen en nadelen af.'},
+  {id: 'milieu', titel: 'Warm water in de rivier', ex: 'koelwater en vissen', desc: 'Wat doet een centrale met het water?'},
   {id: 'meer', titel: 'Rekenen aan een stuwmeer', ex: 'E = m · g · h', desc: 'Energie opslaan met hoogte.', min: 'hv'}
 ];
 export const levelsVoor = nv => LEVELS.filter(l => vanaf(nv, l.min));
@@ -144,6 +154,18 @@ const MAKERS = {
       ['Je wilt zonnestroom van de zomer bewaren voor de winter. Wat past het best?', 'waterstof', ['een thuisaccu', 'een powerbank'], 'Je hebt heel veel opslag nodig, voor maanden.', {scene: 'opslag', id: 'waterstof'}],
       ['Wat gebeurt er bij elektrolyse van water?', 'Stroom splitst water in waterstof en zuurstof.', ['Waterstof en zuurstof worden samen water.', 'Water wordt verwarmd tot stoom.'], 'Lyse betekent losmaken.', {scene: 'opslag', id: 'waterstof'}]], r);
     return {tag: 'opslaan', prompt: v, beeld, samen: punt(goed), stappen: [keuze('Kies het beste antwoord.', goed, fout, r, {hint})]};
+  },
+  milieu(nv, r) {
+    if (r() < .5) { const [T, q] = kies([[12, 200], [18, 60], [20, 150], [24, 50], [26, 80], [27, 100], [22, 300], [15, 45]], r), na = +(T + opwarming(q)).toFixed(1), d = +(na - T).toFixed(1), mis = teWarm(q, T); return {tag: 'temperatuur', prompt: `Voor de centrale is de rivier ${k(T)} °C. Na de centrale is de rivier ${k(na)} °C. De regel is: hoogstens 3 °C warmer en nooit boven 28 °C.`, beeld: {scene: 'koelwater', q, T, geheim: true}, samen: `${k(na)} − ${k(T)} = ${k(d)} °C warmer. ${mis ? `Dat mag niet: ${d > 3 ? 'het is meer dan 3 °C' : 'de rivier komt boven 28 °C'}.` : 'Dat blijft binnen de regel.'}`, stappen: [
+      getal('Hoeveel graden wordt de rivier warmer?', d, '°C', 'Trek de twee temperaturen van elkaar af.', {}, [[na + T, 'Trek af, tel niet op.']]), keuze('Mag de centrale zo doorgaan?', mis ? 'nee, minder stroom maken of anders koelen' : 'ja, dit blijft binnen de regel', ['ja, dit blijft binnen de regel', 'nee, minder stroom maken of anders koelen'], r, {hint: 'Kijk naar allebei de grenzen: 3 °C erbij en 28 °C als hoogste temperatuur.', toon: {geheim: false}})]}; }
+    const [v, goed, fout, hint, samen] = kies([
+      ['Wat is thermische verontreiniging?', 'Water wordt te warm door koelwater dat terugkomt.', ['Er komt giftige stof in het water.', 'Er komt rook uit de schoorsteen.'], 'Thermisch heeft met temperatuur te maken.', 'Het water zelf is schoon, maar te warm. Ook dat is schadelijk voor de natuur.'],
+      ['Waarom is warm water slecht voor vissen?', 'In warm water zit minder zuurstof.', ['In warm water zit geen zout.', 'Warm water is zwaarder dan koud water.'], 'Vissen halen iets uit het water dat jij uit de lucht haalt.', 'Hoe warmer het water, hoe minder zuurstof erin kan oplossen.'],
+      ['Waarom heeft een gascentrale koelwater nodig?', 'De stoom moet weer water worden.', ['Het vuur moet worden geblust.', 'De generator werkt op rivierwater.'], 'Wat komt er uit de turbine en moet terug naar de ketel?', 'Na de turbine koelt de stoom af tot water. Dat gaat terug naar de ketel.'],
+      ['Wat helpt om de rivier minder op te warmen?', 'een koeltoren gebruiken', ['een hogere schoorsteen bouwen', 'meer steenkool verbranden'], 'De warmte moet dan ergens anders heen dan naar de rivier.', 'Een koeltoren geeft de warmte vooral aan de lucht.'],
+      ['In een warme, droge zomer moet een centrale soms minder stroom maken. Hoe komt dat?', 'De rivier is al warm en er stroomt weinig water.', ['De brandstof is dan te droog.', 'Er is dan te veel wind.'], 'Dezelfde warmte komt dan in minder water terecht.', 'Weinig water wordt sneller warm. Dan komt de rivier boven de grens.'],
+      ['Welke bron geeft géén warm koelwater?', 'wind', ['kernenergie', 'steenkool'], 'Zoek de bron zonder stoom.', 'Een windturbine heeft geen stoom en dus geen koelwater.']], r);
+    return {tag: 'koelwater', prompt: v, beeld: {scene: 'koelwater', q: 80, T: 22, geheim: true}, samen, stappen: [keuze('Kies het beste antwoord.', goed, fout, r, {hint, toon: {geheim: false}})]};
   },
   kiezen(nv, r) {
     if (r() < .4) { const [a, b] = hussel(ECHT, r).sort((p, q) => BRON[p].co2 - BRON[q].co2).filter((x, i) => i === 0 || i > 3).slice(0, 2), x = BRON[a], y = BRON[b], v = y.co2 / x.co2, B = {scene: 'staven', wat: 'co2'}; return {tag: 'CO₂ vergelijken', prompt: `Een huis gebruikt 2000 kWh per jaar. Vergelijk stroom uit een ${y.naam} (${y.co2} g CO₂ per kWh) met stroom uit een ${x.naam} (${x.co2} g per kWh).`, beeld: B, samen: `${n0(y.co2 * 2)} kg tegen ${n0(x.co2 * 2)} kg. De ${y.naam} geeft ${k(v)} keer zoveel CO₂.`, stappen: [
