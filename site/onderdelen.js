@@ -374,6 +374,15 @@ window.ONDERDELEN = [
   },
   {
     vak: "geschiedenis", onderwerp: "geschiedenis",
+    titel: "Middeleeuwen", soort: "Lab",
+    schooltype: "beide", bouw: "onderbouw", kwaliteitsstatus: "ontwikkeling",
+    tekst: "Bouw een stad, bestuur het land van een heer en volg de Hanze op de kaart.",
+    zoektekst: "Middeleeuwen, monniken en ridders, steden en staten, domein, hofstelsel, horige, horigheid, herendienst, tiende, leenstelsel, feodalisme, leenheer, leenman, vazal, ridder, kasteel, klooster, monnik, standen, geestelijkheid, adel, derde stand, Willibrord, Karel de Grote, Vikingen, islam, Mohammed, Bagdad, drieslagstelsel, stadsrechten, gilde, markt, Hanze, kruistochten, Jeruzalem, pest, investituurstrijd, Canossa, centralisatie, Magna Carta, bron. Vmbo, havo en vwo.",
+    plaatje: "img/middeleeuwen.jpg",
+    bestand: "geschiedenis/middeleeuwen/index.html"
+  },
+  {
+    vak: "geschiedenis", onderwerp: "geschiedenis",
     titel: "Ontdekkers, Opstand en Republiek", soort: "Lab",
     schooltype: "beide", bouw: "onderbouw", kwaliteitsstatus: "ontwikkeling",
     tekst: "Vaar mee met Columbus, bestuur een stad in 1572 en red Leiden met water.",

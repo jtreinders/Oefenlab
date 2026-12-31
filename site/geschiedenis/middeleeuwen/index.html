@@ -1,0 +1,167 @@
+<!DOCTYPE html>
+<html lang="nl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Middeleeuwen – heren, steden en kruistochten | Oefenlab</title>
+<link rel="canonical" href="https://jtreinders.nl/geschiedenis/middeleeuwen/index.html">
+<meta name="description" content="Bestuur het land van een heer, bouw een stad, verdeel de standen en volg de Hanze, de kruistochten en de pest op de kaart.">
+<link rel="stylesheet" href="../../gedeeld/oefenlab.css">
+<link rel="stylesheet" href="../../gedeeld/lab.css">
+<link rel="stylesheet" href="../../gedeeld/stappenlab.css">
+<link rel="icon" href="data:,">
+<script src="../../gedeeld/vraag-in-beeld.js"></script>
+<script src="../../gedeeld/onderwijsvisie.js" defer></script>
+</head>
+<body data-vak="geschiedenis">
+<div class="wrap">
+  <header class="top">
+    <div style="min-width:0"><h1 class="logo">Middeleeuwen <small>500 tot 1500</small></h1><oefenlab-visie></oefenlab-visie></div>
+    <span class="score" id="score" aria-live="polite"></span>
+    <div class="nivwrap"><span>niveau</span><div class="seg" id="niv" role="group" aria-label="Niveau"></div></div>
+    <nav class="tabs" role="tablist" aria-label="Werkvorm">
+      <button type="button" role="tab" data-tab="vrij" aria-selected="true">Vrij proberen</button>
+      <button type="button" role="tab" data-tab="uitleg" aria-selected="false">Uitleg</button>
+      <button type="button" role="tab" data-tab="oefen" aria-selected="false">Oefenen</button>
+    </nav>
+    <a class="leren-link" href="../../leren/index.html?lab=middeleeuwen">Zo leer je dit</a>
+  </header>
+
+  <div class="layout">
+    <main class="left" id="left"></main>
+    <aside class="viewer-card" aria-label="Beeld">
+      <div class="stage" id="stage"><svg id="beeld" viewBox="0 0 480 330" role="img" aria-label="Het land van een heer in de middeleeuwen"></svg></div>
+      <div class="vbar"><button type="button" class="chipbtn" id="pauze" aria-pressed="false">Pauzeren</button></div>
+      <div class="legend plegend" id="legenda"></div>
+      <div class="caption" id="caption" aria-live="polite"></div>
+    </aside>
+  </div>
+
+  <details class="card docent uitklap">
+    <summary>Voor de docent: niveaus, keuzes en bronnen</summary>
+    <p><b>Inhoud.</b> Het lab hoort bij de tijdvakken Monniken en ridders en Steden en staten (500–1500). Havo/vwo krijgt er achterleenmannen, de investituurstrijd en het begin van staatsvorming en centralisatie bij.</p>
+    <p><b>Verzonnen getallen.</b> De oogst, het leenstelsel, de groei van de stad en het loon na de pest zijn eenvoudige modellen. De getallen zijn bedacht. De richting klopt met wat historici beschrijven.</p>
+    <p><b>Het leenstelsel.</b> De vaste ‘piramide’ is een versimpeling. In het echt verschilden afspraken per streek en per eeuw, en kon iemand leenman zijn van meer heren.</p>
+    <p><b>De platen.</b> Het domein en de stad zijn verzonnen en niet op schaal. Niet elke stad kreeg alles in deze volgorde.</p>
+    <p><b>De kaarten.</b> De lijnen geven de richting aan, niet de precieze route. Hanzekooplieden brachten veel goederen ook over land van Lübeck naar Hamburg. Jaartallen van de pest zijn afgerond en verschillen soms per bron.</p>
+    <p><b>Gevoelige onderwerpen.</b> Bij de kruistochten en de pest komt geweld tegen moslims en joden aan de orde. De teksten noemen dat, zonder schokkende beelden. De vraag ‘Wie vertelt het?’ past goed bij een nagesprek.</p>
+    <p><b>Kaart.</b> Ondergrond: <a href="https://www.naturalearthdata.com/">Natural Earth</a> (publiek domein). De tekeningen zijn van Oefenlab.</p>
+  </details>
+  <details class="card docent uitklap">
+    <summary>Bronnen van de foto’s</summary>
+    <!-- fotobronnen --><ul>
+      <li>Een vrouw met een witte hoofddoek en een man met een strohoed snijden graan met een sikkel. Achter hen staat een kasteel. Master of the First Prayerbook of Maximilian (The Cleveland Museum of Art), CC0 (<a href="https://clevelandart.org/art/1963.256.8.a">bron</a>).</li>
+      <li>Een beeldje van een monnik die schrijft. Hij zit op een draak. Onbekend (The Metropolitan Museum of Art, New York), CC0 (<a href="https://www.metmuseum.org/art/collection/search/466102">bron</a>).</li>
+      <li>Twee ijzeren sporen met een scherpe punt. Onbekend (The Cleveland Museum of Art), CC0 (<a href="https://clevelandart.org/art/1916.1611">bron</a>).</li>
+      <li>Een deksel van ivoor. Twee ridders te paard rijden op elkaar af. Op een balkon kijken mensen toe. Onbekend (The Cleveland Museum of Art), CC0 (<a href="https://clevelandart.org/art/1978.39.a">bron</a>).</li>
+      <li>Een goudsmid in rode kleren weegt een ring in zijn winkel. Achter hem staat een rijk gekleed paar. Petrus Christus (The Metropolitan Museum of Art, New York), CC0 (<a href="https://www.metmuseum.org/art/collection/search/459052">bron</a>).</li>
+      <li>Een prent van een man die aan een tafel in zijn werkplaats werkt. Achter hem kijkt een jongere man toe. Master of the E-Series Tarocchi (The Cleveland Museum of Art), CC0 (<a href="https://clevelandart.org/art/1924.432.3">bron</a>).</li>
+      <li>Een rond instrument van messing met fijne lijnen en Arabische letters. 'Umar ibn Yusuf al-Muzaffari (The Metropolitan Museum of Art, New York), CC0 (<a href="https://www.metmuseum.org/art/collection/search/444408">bron</a>).</li>
+      <li>Kleine groene en bruine schaakstukken zonder gezichten. Onbekend (The Metropolitan Museum of Art, New York), CC0 (<a href="https://www.metmuseum.org/art/collection/search/452204">bron</a>).</li>
+      <li>Een klein loden flesje met twee oren en afbeeldingen erop. Onbekend (The Cleveland Museum of Art), CC0 (<a href="https://clevelandart.org/art/1999.234">bron</a>).</li>
+      <li>Een scherf van een groene kom. Erop staat een ruiter met een schild. Onbekend (The Metropolitan Museum of Art, New York), CC0 (<a href="https://www.metmuseum.org/art/collection/search/466112">bron</a>).</li>
+      <li>Een klein metalen speldje van een heilige met een staf en een ketting. Onbekend (The Metropolitan Museum of Art, New York), CC0 (<a href="https://www.metmuseum.org/art/collection/search/469900">bron</a>).</li>
+      <li>Een geschilderde letter met daarin een geraamte dat een steel vasthoudt. Bartolommeo Caporali (The Cleveland Museum of Art), CC0 (<a href="https://clevelandart.org/art/2006.154.387.b">bron</a>).</li>
+    </ul><!-- /fotobronnen -->
+  </details>
+</div>
+
+
+
+<!-- over-dit-onderdeel: gemaakt door tools/over_onderdeel.py -->
+<details class="over-onderdeel" style="max-width:68ch;margin:32px auto 16px;padding:0 16px;font-size:15px;line-height:1.5;color:#4a5568">
+<summary style="cursor:pointer;padding:12px 0">Over dit onderdeel</summary>
+<p>Middeleeuwen, monniken en ridders, steden en staten, domein, hofstelsel, horige, horigheid, herendienst, tiende, leenstelsel, feodalisme, leenheer, leenman, vazal, ridder, kasteel, klooster, monnik, standen, geestelijkheid, adel, derde stand, Willibrord, Karel de Grote, Vikingen, islam, Mohammed, Bagdad, drieslagstelsel, stadsrechten, gilde, markt, Hanze, kruistochten, Jeruzalem, pest, investituurstrijd, Canossa, centralisatie, Magna Carta, bron. Vmbo, havo en vwo.</p>
+<p>Geschiedenis · Tijd, samenleving en handel · beide</p>
+<p>Wat je hier leert:</p>
+<ul><li>Je kunt uitleggen hoe leenheren, leenmannen en horige boeren van elkaar afhankelijk waren.</li><li>Je kunt vertellen hoe het christendom en de islam zich verspreidden en wat kloosters en geleerden deden.</li><li>Je kunt uitleggen waardoor steden groeiden en wat stadsrechten, gilden en de Hanze waren.</li><li>Je kunt oorzaken en gevolgen van de kruistochten en de pest noemen.</li><li>Je kunt bepalen waarvoor een bron uit de middeleeuwen bruikbaar is.</li></ul>
+<p>Wat je ziet:</p>
+<ul><li>Een getekende plaat van het land van een heer, met een kasteel, akkers, een klooster en een ridder. Je kunt elk ding aanklikken.</li><li>Een dorp aan een rivier dat uitgroeit tot een stad. Je sleept zelf de haven, de markt en de stadsmuur erin.</li><li>Een koning met twaalf stukken land. Je leent ze uit en ziet hoeveel ridders er komen.</li><li>De oogst van een boer in zakken graan, verdeeld over zaaigoed, kerk, heer en gezin.</li><li>Kaarten van de islam, de kruistochten, de Hanze en de pest, met plaatsen om aan te klikken.</li><li>Foto's van echte voorwerpen en schilderingen, zoals sporen van een ridder, een astrolabium en een beeldje van een schrijvende monnik.</li></ul>
+<p>Verwante onderdelen:</p>
+<ul><li><a href="../../geschiedenis/tijdvakken/index.html">De tien tijdvakken</a></li><li><a href="../../geschiedenis/jagers-boeren-oudheid/index.html">Jagers, boeren en oudheid</a></li><li><a href="../../geschiedenis/opstand-en-republiek/index.html">Ontdekkers, Opstand en Republiek</a></li><li><a href="../../geschiedenis/slavernij-en-kolonisatie/index.html">Slavernij en kolonisatie</a></li><li><a href="../../geschiedenis/tijdreislab/index.html">Grenzen door de tijd</a></li><li><a href="../../geschiedenis/verlichting-en-revolutie/index.html">Verlichting en Franse Revolutie</a></li></ul>
+</details>
+<!-- /over-dit-onderdeel -->
+<script type="module">
+import * as K from './kern.js';
+import {startLab} from '../../gedeeld/stappenlab.js';
+import {teken, KOLOM, TRAPTEKST, GILDE} from './beeld.js';
+import {WALK, DEEL} from './uitleg.js';
+import {HULP} from './uitleghulp.js';
+import {DING} from './dingen.js';
+import {KAART} from './kaarten.js';
+const {BOUW, STAND, STANDNAAM, GEBEURD} = K;
+const hoofd = t => t[0].toUpperCase() + t.slice(1), blok = (soort, kop, tekst = '') => ({soort: 'html', html: `<div class="fb ${soort}" aria-live="polite"><b>${kop}</b> ${tekst}</div>`}), info = (a, b) => blok('info', a, b);
+const hussel = a => { a = [...a]; for (let i = a.length - 1; i; i--) { const j = Math.floor(Math.random() * (i + 1)); [a[i], a[j]] = [a[j], a[i]]; } return a; };
+const plaats = (k, id) => KAART[k].P.find(q => q[0] === id);
+const raak = (B, naam) => ({domein: () => [hoofd(DING[naam].naam), DING[naam].tekst], stad: () => [hoofd(DING[naam].naam), DING[naam].tekst], trap: () => TRAPTEKST[naam], gilde: () => GILDE[naam],
+  tijd: () => { const e = GEBEURD.find(q => q[0] === naam); return [`${e[1]}: ${e[2]}`, e[3]]; }, kaart: () => { const q = plaats(B.k, naam); return [`${q[1]}, ${q[5]}`, q[6]]; }})[B.scene]?.() || null;
+const UIT0 = () => Array(12).fill(0);
+const REDEN = {monnik: 'Hij bidt en leeft in een klooster.', non: 'Zij bidt en leeft in een klooster.', bisschop: 'Hij is een leider van de kerk.', koning: 'De vorst en zijn familie zijn van adel.', ridderman: 'Hij vecht te paard en heeft land.', edelvrouw: 'Zij is geboren in een adellijke familie.', boer: 'Hij werkt op het land.', smid: 'Hij werkt met zijn handen.', koopman: 'Hij is rijk, maar niet van adel geboren.'};
+const nieuwStand = V => { V.leg = {}; V.stapel = hussel(Object.keys(STAND)); V.wie = null; V.sm = ['info', 'Kies iemand.', 'Kies daarna het vak waar die persoon hoort. Slepen mag ook.']; V.sleep = null; };
+const legStand = (V, k, s) => { V.wie = null; const n = hoofd(DING[k].naam); if (STAND[k] === s) { V.leg = {...V.leg, [k]: s}; V.sm = ['good', `Goed. ${n}: ${STANDNAAM[s]}.`, REDEN[k]]; } else V.sm = ['bad', `Niet goed. ${n} hoort niet bij de ${STANDNAAM[s]}.`, 'Vraag je af: bidt, vecht of werkt deze persoon?']; };
+const nieuwStad = V => { V.klaar = []; V.bm = ['info', 'Bouw je stad.', 'Klik een kaartje aan of sleep het naar het land. Niet alles kan meteen.']; V.sleep = null; };
+const bouw = (V, k) => { if (V.klaar.includes(k)) return; if (BOUW[k].nodig.every(q => V.klaar.includes(q))) { V.klaar = [...V.klaar, k]; V.bm = ['good', `Gebouwd: ${BOUW[k].naam}.`, DING[k].tekst]; } else V.bm = ['bad', 'Dat kan nog niet.', BOUW[k].nee]; };
+const kn = V => V.k === 'hanze' ? 99 : Math.min(V.kn, KAART[V.k].P.length);
+const vv = {};
+nieuwStand(vv); nieuwStad(vv);
+startLab({
+  app: 'geschiedenis-middeleeuwen', kern: K, walk: WALK, delen: DEEL, hulp: HULP, teken,
+  uitlegKlik: (naam, B) => { const t = raak(B, naam); if (t) B.kies = naam; return t; },
+  vrij: {
+    woord: ['onderdeel', 'onderdelen'],
+    begin: {scene: 'domein', ding: null, uit: [0, 0, 1, 1, 0, 1, 1, 1, 1, 1, 1, 1], gen: 0, erf: 'ja', ambt: 'nee', dagen: 2, weer: 1, jaar: 1, k: 'kruis', kn: 1, kk: null, sd: null, doden: 0, ev: null, ...vv},
+    scenes: [
+      {id: 'domein', n: 'Het land van een heer', t: 'Klik alles aan. Wie woont en werkt hier?'},
+      {id: 'bouw', n: 'Bouw een stad', t: 'Maak van een dorp een stad. Wat heb je eerst nodig?'},
+      {id: 'leen', n: 'Bestuur als koning', t: 'Klik stukken land aan om ze uit te lenen. Wat gebeurt er na een paar generaties?'},
+      {id: 'oogst', n: 'Leef als horige boer', t: 'Verander de week en het weer. Heeft je gezin genoeg te eten?'},
+      {id: 'akker', n: 'Twee of drie akkers', t: 'Ga jaar na jaar verder en vergelijk de oogst.'},
+      {id: 'standen', n: 'Wie hoort bij welke stand?', t: 'Leg negen mensen in het goede vak.'},
+      {id: 'kaart', n: 'Op reis over de kaart', t: 'Volg de islam, de kruistochten, de Hanze of de pest.'},
+      {id: 'stad', n: 'Een stad rond 1400', t: 'Klik aan wat je ziet in de stad.'},
+      {id: 'loon', n: 'Het loon na de pest', t: 'Schuif en kijk wat er met het loon gebeurt.'},
+      {id: 'tijd', n: 'Duizend jaar op een lijn', t: 'Klik de gebeurtenissen aan.'}
+    ],
+    bediening: (V, nv, s) => ({
+      domein: () => [V.ding ? info(`${hoofd(DING[V.ding].naam)}.`, DING[V.ding].tekst) : info('Kies iets in de plaat.', 'Zoek eerst het land van de heer en de stroken van de boeren.')],
+      stad: () => [V.sd ? info(`${hoofd(DING[V.sd].naam)}.`, DING[V.sd].tekst) : info('Kies iets in de plaat.', 'Wat zou er in een dorp niet zijn?')],
+      bouw: () => [V.klaar.length === 8 ? blok('good', 'Je stad is klaar!', 'De handel bracht geld. Met geld kreeg de stad rechten. Met rechten kon ze bouwen en regels maken.') : blok(...V.bm), {soort: 'doe', label: 'Opnieuw beginnen', doe: nieuwStad}],
+      leen: () => [{soort: 'schuif', k: 'gen', label: 'Generaties verder', min: 0, max: 3, step: 1, toon: x => x ? `${x} (ongeveer ${25 * x} jaar)` : 'nu'}, {soort: 'knoppen', k: 'erf', label: 'Mag de zoon het leen erven?', opties: [['ja', 'ja'], ['nee', 'nee']]}, ...(nv === 'hv' ? [{soort: 'knoppen', k: 'ambt', label: 'Stuur je ambtenaren?', opties: [['ja', 'ja'], ['nee', 'nee']]}] : []), {soort: 'doe', label: 'Alles terug naar de koning', doe: W => { W.uit = UIT0(); }}],
+      oogst: () => [{soort: 'schuif', k: 'dagen', label: 'Dagen per week voor de heer', min: 0, max: 3, step: 1, toon: x => x === 1 ? '1 dag' : `${x} dagen`}, {soort: 'knoppen', k: 'weer', label: 'Het weer', opties: [[0, 'slecht'], [1, 'gewoon'], [2, 'goed']]}],
+      akker: () => [{soort: 'schuif', k: 'jaar', label: 'Jaar', min: 1, max: 6, step: 1, toon: x => `jaar ${x}`}],
+      standen: () => [Object.keys(V.leg).length === 9 ? blok('good', 'Iedereen ligt goed.', 'In elk vak drie mensen. Maar in het echt hoorden ongeveer 9 van de 10 mensen bij de derde stand.') : blok(...V.sm), {soort: 'doe', label: 'Opnieuw beginnen', doe: nieuwStand}],
+      kaart: () => { const P = KAART[V.k].P, q = V.kk && plaats(V.k, V.kk) || (V.k === 'hanze' ? null : P[kn(V) - 1]); return [{soort: 'knoppen', k: 'k', label: 'Kaart', opties: [['islam', 'islam'], ['kruis', 'kruistochten'], ['hanze', 'Hanze'], ['pest', 'pest']], na: W => { W.kn = 1; W.kk = null; }}, ...(V.k === 'hanze' ? [] : [{soort: 'schuif', k: 'kn', label: 'Stap', min: 1, max: P.length, step: 1, toon: x => P[Math.min(x, P.length) - 1][5], na: W => { W.kk = null; }}]), q ? info(`${q[1]}, ${q[5]}.`, q[6]) : info('Kies een stad op de kaart.', 'Er vaart dan een schip heen vanuit Lübeck.')]; },
+      loon: () => [{soort: 'schuif', k: 'doden', label: 'Arbeiders gestorven aan de pest', min: 0, max: 6, step: 1, toon: x => `${x} van de 12`}],
+      tijd: () => { const e = GEBEURD.find(q => q[0] === V.ev); return [e ? info(`${e[1]}: ${e[2]}.`, e[3]) : info('Kies een gebeurtenis.', 'Boven en onder de balk staan er elf.')]; }
+    })[s.id](),
+    klik: (naam, V) => {
+      const f = {domein: () => { V.ding = naam; }, stad: () => { V.sd = naam; }, tijd: () => { V.ev = naam; }, kaart: () => { V.kk = naam; }, bouw: () => bouw(V, naam),
+        leen: () => { const i = +naam.slice(1); V.uit = V.uit.map((u, j) => j === i ? 1 - u : u); },
+        standen: () => { if (naam in STAND) V.wie = V.wie === naam ? null : naam; else if (V.wie) legStand(V, V.wie, +naam.slice(1)); else V.sm = ['info', 'Kies eerst iemand.', 'Klik daarna op een vak.']; }}[V.scene]; f?.();
+    },
+    sleep: (naam, x, y, V) => { V.sleep = {k: naam, x, y}; },
+    laatLos: (naam, V, verschoven) => {
+      const S = V.sleep; V.sleep = null; const los = !verschoven || !S;
+      if (V.scene === 'bouw') { if (los || S.y < 228) bouw(V, naam); return; }
+      if (los) { V.wie = V.wie === naam ? null : naam; return; }
+      const s = [0, 1, 2].find(i => S.x > KOLOM(i) && S.x < KOLOM(i) + 152 && S.y < 198); if (s !== undefined) legStand(V, naam, s);
+    },
+    toestand: (V, nv, s) => ({
+      domein: () => ({beeld: {scene: 'domein', kies: V.ding, klik: true}, titel: V.ding ? hoofd(DING[V.ding].naam) : 'Het land van een heer', tekst: V.ding ? DING[V.ding].tekst : 'Klik iets aan in de plaat.', uit: 'Bijna alles wat mensen nodig hebben, maken ze hier zelf. Er is weinig handel en weinig geld.'}),
+      stad: () => ({beeld: {scene: 'stad', kies: V.sd, klik: true}, titel: V.sd ? hoofd(DING[V.sd].naam) : 'Een stad rond 1400', tekst: V.sd ? DING[V.sd].tekst : 'Klik iets aan in de plaat.', uit: 'In de stad leven mensen van handel en ambacht. Hun eten komt van boeren in de buurt.'}),
+      bouw: () => ({beeld: {scene: 'bouw', klaar: V.klaar, sleep: V.sleep}, rijen: [['gebouwd', `${V.klaar.length} van 8`], ['inwoners', K.inwoners(V.klaar).toLocaleString('nl-NL')]], titel: 'Bouw een stad', tekst: 'Een kaartje met een streepjesrand kan nog niet.', uit: 'Denk eraan: een stad heeft geld nodig voor rechten, en rechten voor een muur.'}),
+      leen: () => { const b = {uit: V.uit, tijd: V.gen, erf: V.erf === 'ja', ambt: nv === 'hv' && V.ambt === 'ja'}, L = K.leen(b), op = V.uit.some(Boolean); return {beeld: {scene: 'leen', ...b, klik: true}, rijen: [['land van de koning', `${L.telling.koning} van 12`], ['land met een trouwe leenman', L.telling.trouw], ['land waar de familie doet wat ze wil', L.telling.eigen], ...(L.telling.ambt ? [['land met een ambtenaar', L.telling.ambt]] : []), ['ridders die komen helpen', L.ridders]], titel: 'Bestuur als koning', tekst: !op ? 'Je hebt al het land zelf, maar geen leger.' : L.telling.eigen ? 'Een deel van je leenmannen luistert niet meer.' : `Er komen ${L.ridders} ridders als je roept.`, uit: 'Leen je niets uit, dan heb je geen ridders. Leen je alles uit, dan heb je zelf geen land meer. En wat gebeurt er als zonen erven?'}; },
+      oogst: () => { const O = K.oogst(V.dagen, V.weer); return {beeld: {scene: 'oogst', dagen: V.dagen, weer: V.weer}, rijen: [['oogst', `${O.totaal} zakken`], ['zaaigoed', O.zaad], ['tiende voor de kerk', O.tiende], ['voor de heer', O.pacht], ['blijft over', `${O.eten} zakken`]], titel: O.eten < 10 ? 'Te weinig eten' : O.eten === 10 ? 'Net genoeg' : 'Er blijft iets over', tekst: 'Het gezin heeft 10 zakken nodig.', uit: 'Bij slecht weer helpt het niet veel om harder te werken. Het zaaigoed kun je niet overslaan: dan is er volgend jaar niets.'}; },
+      akker: () => ({beeld: {scene: 'akker', jaar: V.jaar}, rijen: [['tweeslag: oogst tot nu toe', 6 * V.jaar], ['drieslag: oogst tot nu toe', 8 * V.jaar], ['verschil', 2 * V.jaar]], titel: `Jaar ${V.jaar}`, tekst: 'Kijk welk veld er rust.', uit: 'Bij drieslag rust elk veld één keer in de drie jaar. Er groeit dus elk jaar op meer land graan.'}),
+      standen: () => ({beeld: {scene: 'standen', leg: V.leg, stapel: V.stapel, kies: V.wie, sleep: V.sleep, klik: true}, rijen: [['goed gelegd', `${Object.keys(V.leg).length} van 9`]], titel: 'Drie standen', tekst: V.wie ? `Waar hoort ${DING[V.wie].naam}?` : 'Kies iemand en leg die in een vak.', uit: 'Rijk of arm maakt niet uit. Het gaat om je taak en om de familie waarin je geboren bent.'}),
+      kaart: () => { const q = V.kk && plaats(V.k, V.kk) || (V.k === 'hanze' ? null : KAART[V.k].P[kn(V) - 1]); return {beeld: {scene: 'kaart', k: V.k, n: kn(V), kies: V.kk || q?.[0], jaren: true, klik: true}, titel: q ? `${q[1]}, ${q[5]}` : KAART[V.k].naam, tekst: q ? q[6] : 'Klik een gele punt aan.', uit: {islam: 'Kijk naar de jaren. Hoe lang duurde het van Mekka tot Spanje?', kruis: 'Reken eens uit hoeveel jaar er tussen de eerste en de laatste plaats zit.', hanze: 'Vergelijk wat kooplieden in het noorden, westen en oosten kochten.', pest: 'De pest ging niet recht door Europa, maar met een grote bocht.'}[V.k]}; },
+      loon: () => { const L = K.loon(V.doden); return {beeld: {scene: 'loon', doden: V.doden}, rijen: [['akkers', 12], ['arbeiders', 12 - V.doden], ['akkers zonder arbeider', V.doden], ['loon per dag', `${L.munten} munten`]], titel: 'Het loon na de pest', tekst: L.tekst, uit: 'Het land wordt niet kleiner, het aantal mensen wel. Wie heeft daar voordeel van en wie nadeel?'}; },
+      tijd: () => { const e = GEBEURD.find(q => q[0] === V.ev); return {beeld: {scene: 'tijd', kies: V.ev, klik: true}, titel: e ? `${e[1]}: ${e[2]}` : 'Van 500 tot 1500', tekst: e ? e[3] : 'Klik een gebeurtenis aan.', uit: 'Na het jaar 1000 worden steden en vorsten belangrijker.'}; }
+    })[s.id]()
+  },
+  start: () => ({beeld: {scene: 'domein'}, titel: 'Middeleeuwen', tekst: 'Aan het eind kun je uitleggen wie de macht had, en waardoor dat veranderde.'})
+});
+</script>
+<script src="../../terug.js" defer></script>
+</body>
+</html>
