@@ -1,0 +1,44 @@
+/* Hulpteksten bij Uitleg van De tien tijdvakken (gedeeld/uitleghulp.js, regels: LABSTIJL.md §7a). */
+import './hulpbeelden.js';
+const beeld = n => `<div data-uh-anim="${n}"></div>`;
+export const HULP = {
+  vervolg: [
+    {naar: '../tijdreislab/index.html', tekst: 'Grenzen door de tijd', waarom: 'Daar zie je hoe de kaart van Europa steeds veranderde.'},
+    {naar: '../handelslab/index.html', tekst: 'Handelsroutes', waarom: 'Daar volg je de handel van de Hanze, de VOC en de WIC.'},
+    {naar: '../industriele-revolutie/index.html', tekst: 'Industriële revolutie', waarom: 'Daar laat je zelf een stad vol fabrieken groeien.'}
+  ],
+  tien: {snap: `<p>Denk aan een kast met laden. Op elke la staat een naam. Leer je iets nieuws, dan leg je het in de goede la. Zo raak je het niet kwijt.</p>${beeld('tv-lade')}`,
+    meer: '<p>Veel namen bestaan uit <strong>twee groepen mensen</strong>: jagers en boeren, monniken en ridders, regenten en vorsten. Handig om te onthouden: vanaf tijdvak 5 duurt elk vak precies één eeuw, tot 1900. Tijdvak 9 en 10 zijn elk ongeveer een halve eeuw of iets langer.</p>'},
+  periode: {snap: '<p>Vergelijk het met school. Een schooljaar heeft periodes, en in elke periode zitten weken. Hier zitten in elke periode één, twee of drie tijdvakken. Kijk naar de kleur: dezelfde kleur is dezelfde periode.</p>',
+    meer: '<p>De naam <strong>middeleeuwen</strong> bedachten geleerden pas later. Zij vonden de oudheid mooi en hun eigen tijd ook. Alles ertussen noemden ze de ‘midden-eeuwen’. Dat klinkt saai, maar het was duizend jaar vol veranderingen.</p>'},
+  eeuw: {snap: `<p>Het is net als met je leeftijd. Ben je 0, dan zit je in je <strong>eerste</strong> levensjaar. Word je 16, dan begint je zeventiende levensjaar.</p>${beeld('tv-verdieping')}`,
+    meer: '<p>Wat doe je met het jaar <strong>1700</strong>? De eerste eeuw liep tot en met 100. De 17e eeuw loopt dus tot en met 1700. De 18e eeuw begon pas in 1701. In het gewone leven zeggen mensen vaak ‘de jaren 1700’ en bedoelen ze de 18e eeuw.</p>'},
+  chr: {snap: `<p>Denk aan een gebouw met een kelder. Boven de grond tel je omhoog. In de kelder tel je ook 1, 2, 3, maar je gaat steeds dieper. Kelder 3 ligt lager dan kelder 1.</p>${beeld('tv-trap')}`,
+    meer: '<p>Niet iedereen telt zo. In de <strong>islamitische</strong> jaartelling is het jaar 1 bij ons het jaar 622. In de <strong>joodse</strong> jaartelling zijn we al voorbij het jaar 5780. Een jaartelling is dus een afspraak. Soms zie je ‘voor onze jaartelling’ in plaats van ‘v.Chr.’ staan. Dat betekent hetzelfde.</p>'},
+  schaal: {snap: `<p>Stel dat 300.000 jaar in één dag past. Dan zijn er bijna de hele dag alleen jagers. De Romeinen komen pas in de laatste minuten.</p>${beeld('tv-dag')}`,
+    meer: '<p>Waarom krijgt die lange tijd maar één vak? We hebben er <strong>weinig bronnen</strong> van. En het leven veranderde heel langzaam. Een jager leefde bijna hetzelfde als zijn verre voorouders. Jij leeft heel anders dan je overgrootouders.</p>'},
+  t1: {snap: '<p>Een jager loopt achter zijn eten aan. Een boer wacht tot zijn eten groeit. Daarom kan een jager geen zwaar huis gebruiken en een boer wel. Uit dat ene verschil volgt bijna alles: een huis, voorraad en later een dorp.</p>',
+    meer: '<p>Werd het leven beter door de landbouw? Niet altijd. Boeren werkten vaak <strong>harder</strong> en aten minder verschillende dingen. Aan botten zien onderzoekers dat ze vaker ziek waren. Wel konden er veel meer mensen leven van hetzelfde stuk land.</p>'},
+  t2: {meer: '<p>Het Romeinse Rijk viel in <strong>476</strong> niet helemaal weg. Alleen in het westen was er geen keizer meer. In het oosten ging het rijk nog bijna duizend jaar door, met Constantinopel als hoofdstad. Die stad heet nu Istanbul.</p>'},
+  t3: {snap: `<p>Een koning kan niet overal tegelijk zijn. Dus ruilt hij: jij krijgt land te leen, ik krijg jouw hulp in de oorlog. Zo houden ze elkaar nodig. Volg de pijlen.</p>${beeld('tv-leen')}`,
+    meer: '<p>In deze tijd waren steden als <strong>Bagdad</strong> en <strong>Córdoba</strong> veel groter dan steden bij ons. Geleerden vertaalden daar Griekse boeken in het Arabisch. Zonder hen waren veel van die boeken verloren gegaan.</p>'},
+  t4: {snap: `<p>Begin bij het eten. Oogst een boer precies genoeg, dan moet iedereen boer zijn. Blijft er graan over, dan kan een ander schoenen gaan maken. Die twee ruilen, en zo ontstaat een markt.</p>${beeld('tv-ruil')}`,
+    meer: '<p>Aan de <strong>pest</strong> stierf rond 1350 misschien wel een derde van alle mensen in Europa. Daarna waren er te weinig arbeiders. Wie nog leefde, kon meer loon vragen. Een ramp kan dus onverwachte gevolgen hebben.</p>'},
+  t5: {snap: `<p>Stel: iemand doet de deur van je kamer open en roept dat hij hem heeft ontdekt. Voor hem is het nieuw. Jij woonde er al.</p>${beeld('tv-ontdek')}`,
+    meer: '<p>Mensen dachten in 1492 <strong>niet</strong> dat de aarde plat was. Geleerden wisten al sinds de Grieken dat zij rond is. Columbus vergiste zich in iets anders: hij dacht dat de aarde veel kleiner was. Hij geloofde tot zijn dood dat hij in Azië was geweest.</p>'},
+  t6: {snap: `<p>Let op wie er beslist. Eén vorst, of een kleine groep rijke burgers? Een boer of een dienstmeid had in beide landen niets te zeggen.</p>${beeld('tv-macht')}`,
+    meer: '<p>Deze tijd heette lang de <strong>Gouden Eeuw</strong>. Sommige musea gebruiken die naam niet meer. Voor tot slaaf gemaakte mensen en voor arme mensen in de Republiek was er weinig goud. Andere mensen vinden de naam nog wel passend. Wat vind jij?</p>'},
+  t7: {snap: `<p>Eén vraag kan veel veranderen: waarom eigenlijk? Als genoeg mensen die vraag stellen, is de macht niet meer vanzelfsprekend. Dan moet een koning uitleggen waarom juist hij de baas is.</p>${beeld('tv-vraag')}`,
+    meer: '<p>De Franse Revolutie begon met mooie woorden: vrijheid, gelijkheid en broederschap. Een paar jaar later verloren duizenden mensen hun hoofd onder de <strong>guillotine</strong>. Vrouwen kregen geen stemrecht. En in 1799 greep generaal Napoleon de macht.</p>'},
+  t8: {snap: `<p>Vroeger werkte je thuis, in je eigen tempo. Eén stoommachine kan heel veel machines aandrijven. Dan moeten de arbeiders naar de machine toe. Zo ontstaan fabrieken en groeien steden.</p>${beeld('tv-stoom')}`,
+    meer: '<p>Nederland was laat. In Engeland draaiden stoommachines al rond 1780 in fabrieken. Bij ons begon het pas echt na <strong>1870</strong>. Nederland had goede waterwegen, veel wind voor molens en weinig steenkool. Daardoor was stoom hier minder snel nodig.</p>'},
+  t9: {meer: '<p>Over dit tijdvak vind je meer op deze site. Daar zie je hoe de oorlogen begonnen, hoe dictators aan de macht kwamen en wat er met mensen gebeurde: <a href="../eerste-wereldoorlog/index.html">Eerste Wereldoorlog</a>, <a href="../interbellum/index.html">Interbellum en nazi-Duitsland</a> en <a href="../tweede-wereldoorlog/index.html">Tweede Wereldoorlog en Holocaust</a>.</p>'},
+  t10: {meer: '<p>Dit tijdvak heeft nog geen einde. Misschien bedenken historici later een <strong>elfde tijdvak</strong>. Hoe zou jij de tijd van nu noemen? Wat vinden mensen over honderd jaar het belangrijkste van onze tijd? Dat kunnen wij nog niet weten.</p>'},
+  lagen: {snap: `<p>Denk aan een wasmand. Wat je het eerst in de mand gooide, ligt onderop. De sokken van vandaag liggen bovenop. In de grond werkt het net zo.</p>${beeld('tv-was')}`,
+    meer: '<p>Soms klopt de volgorde niet. Een konijn graaft een hol, of mensen maken een put. Dan valt er iets jongs in een oude laag. Archeologen letten daarom op de <strong>kleur</strong> van de grond. Een oud gat herken je aan donkere aarde.</p>'},
+  nieuwste: {snap: `<p>In een tas zit een oude knikker van opa én een bon van vorige week. Dan is de tas vorige week nog gebruikt. Het nieuwste ding telt.</p>${beeld('tv-koelkast')}`},
+  fout: {meer: '<p>Ook schilders deden dit. Op schilderijen uit de zeventiende eeuw dragen mensen uit de Bijbel soms <strong>Hollandse kleren</strong>. Dat was vaak geen vergissing. Zo herkenden kijkers het verhaal beter.</p>'},
+  wereld: {snap: `<p>Tijdens jullie geschiedenisles heeft een andere klas gym. Allebei gebeurt op hetzelfde moment. Wie alleen jullie lokaal beschrijft, vertelt niet het hele verhaal van de school.</p>${beeld('tv-kamers')}`},
+  keuze: {snap: '<p>Wanneer ben je volwassen? De wet zegt: op je achttiende verjaardag. Toch verander je die nacht niet opeens. De grens is een handige afspraak. Zo werkt het ook met tijdvakken.</p>',
+    meer: '<p>De commissie werd geleid door historicus <strong>Piet de Rooy</strong>. Er is ook kritiek. De namen gaan vooral over West-Europa en vaak over mannen met macht. Andere landen gebruiken andere indelingen. Een Chinese leerling leert de geschiedenis bijvoorbeeld in dynastieën: families van keizers.</p>'}
+};

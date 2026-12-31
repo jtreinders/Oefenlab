@@ -30,3 +30,12 @@ sub{line-height:0}
   body.vrij-actief .viewer-card{position:sticky;top:0;z-index:6;box-shadow:0 4px 10px rgba(0,0,0,.08)}
   body.vrij-actief .caption,body.vrij-actief .legend{display:none}
 }
+.stapel,.bak ul{list-style:none;margin:0;padding:0;display:flex;flex-wrap:wrap;gap:8px}
+.stapel{padding:10px;border:2px dashed var(--line);border-radius:10px;min-height:64px}
+.kaartje{min-height:44px;padding:.4em .8em;font:inherit;text-align:left;color:var(--ink);background:var(--card,#fff);border:2px solid var(--vak);border-radius:10px;cursor:grab;position:relative}
+.kaartje[aria-pressed=true]{background:var(--vak-soft);box-shadow:0 0 0 2px var(--vak)}
+.bakken{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px;margin:8px 0 12px}
+.bak{display:grid;gap:8px;align-content:start;padding:8px;border:2px solid var(--line);border-radius:10px;min-height:110px;min-width:0}
+.bak ul li{overflow-wrap:anywhere;min-width:0}
+.step.done .bak li{padding:4px 10px;border:1px solid var(--line);border-radius:8px}
+.klikhier{margin:6px 0}

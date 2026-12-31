@@ -1,0 +1,163 @@
+<!DOCTYPE html>
+<html lang="nl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>De tien tijdvakken – van jagers tot computers | Oefenlab</title>
+<link rel="canonical" href="https://jtreinders.nl/geschiedenis/tijdvakken/index.html">
+<meta name="description" content="Reis langs één plek door tien tijdvakken. Klik alles aan, leg de tijdbalk, graaf in de grond en zoek wat er niet kan.">
+<link rel="stylesheet" href="../../gedeeld/oefenlab.css">
+<link rel="stylesheet" href="../../gedeeld/lab.css">
+<link rel="stylesheet" href="../../gedeeld/stappenlab.css">
+<link rel="icon" href="data:,">
+<script src="../../gedeeld/vraag-in-beeld.js"></script>
+<script src="../../gedeeld/onderwijsvisie.js" defer></script>
+</head>
+<body data-vak="geschiedenis">
+<div class="wrap">
+  <header class="top">
+    <div style="min-width:0"><h1 class="logo">De tien tijdvakken <small>van jagers tot nu</small></h1><oefenlab-visie></oefenlab-visie></div>
+    <span class="score" id="score" aria-live="polite"></span>
+    <div class="nivwrap"><span>niveau</span><div class="seg" id="niv" role="group" aria-label="Niveau"></div></div>
+    <nav class="tabs" role="tablist" aria-label="Werkvorm">
+      <button type="button" role="tab" data-tab="vrij" aria-selected="true">Vrij proberen</button>
+      <button type="button" role="tab" data-tab="uitleg" aria-selected="false">Uitleg</button>
+      <button type="button" role="tab" data-tab="oefen" aria-selected="false">Oefenen</button>
+    </nav>
+    <a class="leren-link" href="../../leren/index.html?lab=tijdvakken">Zo leer je dit</a>
+  </header>
+
+  <div class="layout">
+    <main class="left" id="left"></main>
+    <aside class="viewer-card" aria-label="Beeld">
+      <div class="stage" id="stage"><svg id="beeld" viewBox="0 0 480 330" role="img" aria-label="Een plek bij een rivier, door de tijd heen"></svg></div>
+      <div class="vbar"><button type="button" class="chipbtn" id="pauze" aria-pressed="false">Pauzeren</button></div>
+      <div class="legend plegend" id="legenda"></div>
+      <div class="caption" id="caption" aria-live="polite"></div>
+    </aside>
+  </div>
+
+  <details class="card docent uitklap">
+    <summary>Voor de docent: niveaus, keuzes en bronnen</summary>
+    <p><b>Inhoud.</b> De namen en grenzen van de tien tijdvakken volgen de indeling van de commissie-De Rooy (2001), die ook in de kerndoelen staat. Havo/vwo krijgt er het rekenen met jaren vóór Christus, een keuze uit de kenmerkende aspecten en de vraag waarom een indeling een keuze is bij.</p>
+    <p><b>De plaat.</b> ‘Eén plek, tien tijden’ is een verzonnen plek aan een rivier in Nederland. De dingen zijn niet op schaal en stonden in het echt niet zo dicht bij elkaar. Jaartallen zijn het moment waarop iets ongeveer voor het eerst voorkwam.</p>
+    <p><b>Zoek de fout.</b> Er staat altijd iets uit een later tijdvak in de plaat. Andersom kan het wel: een hunebed staat er nu nog.</p>
+    <p><b>Eeuwen.</b> Het lab rekent 1700 bij de 17e eeuw, omdat er geen jaar 0 is. Een tijdvak begint op het grensjaar zelf. In de vragen komen geen ronde honderdtallen voor.</p>
+    <p><b>Slavernij en kolonisatie.</b> De teksten spreken van ‘tot slaaf gemaakte mensen’. Dat maakt duidelijk dat anderen hen daartoe dwongen.</p>
+    <p><b>Aardlagen.</b> In het echt zijn lagen niet overal even dik en vaak verstoord.</p>
+    <p><b>Kaart.</b> Ondergrond: <a href="https://www.naturalearthdata.com/">Natural Earth</a> (publiek domein). De tekeningen zijn van Oefenlab.</p>
+  </details>
+  <details class="card docent uitklap">
+    <summary>Bronnen van de foto’s</summary>
+    <!-- fotobronnen --><ul>
+      <li>Een bruine vuistbijl van steen, met scherpe randen. Onbekend (The Metropolitan Museum of Art, New York), CC0 (<a href="https://www.metmuseum.org/art/collection/search/573096">bron</a>).</li>
+      <li>Een donkere pijlpunt van steen met een holle onderkant. Onbekend (The Metropolitan Museum of Art, New York), CC0 (<a href="https://www.metmuseum.org/art/collection/search/548353">bron</a>).</li>
+      <li>Een klein blauw beeldje van een nijlpaard met getekende waterplanten op zijn lijf. Onbekend (The Metropolitan Museum of Art, New York), CC0 (<a href="https://www.metmuseum.org/art/collection/search/544227">bron</a>).</li>
+      <li>Een zwarte vaas met een oranje strook. Daarop staan strijders met helmen en speren. Onbekend, Groep E (The Metropolitan Museum of Art, New York), CC0 (<a href="https://www.metmuseum.org/art/collection/search/254315">bron</a>).</li>
+      <li>Een lang ijzeren zwaard met een versierd handvat. Onbekend (The Metropolitan Museum of Art, New York), CC0 (<a href="https://www.metmuseum.org/art/collection/search/24832">bron</a>).</li>
+      <li>Een plaatje van ivoor. Een vrouw met een lichtkrans zit op een stoel en houdt een kruis vast. Onbekend (The Metropolitan Museum of Art, New York), CC0 (<a href="https://www.metmuseum.org/art/collection/search/464454">bron</a>).</li>
+      <li>Een schenkkan van koper in de vorm van een ridder te paard met een gesloten helm. Onbekend (The Metropolitan Museum of Art, New York), CC0 (<a href="https://www.metmuseum.org/art/collection/search/468633">bron</a>).</li>
+      <li>Een bladzijde met een schildering van een engel en Maria. Eromheen staat een rand vol bloemen en figuren. Gebroeders Van Limburg (The Metropolitan Museum of Art, New York), CC0 (<a href="https://www.metmuseum.org/art/collection/search/470306">bron</a>).</li>
+      <li>Een gedrukt portret van een monnik met een kale kruin. Onderaan staat in Romeinse cijfers 1520. Lucas Cranach de Oude (Rijksmuseum), publiek domein (<a href="https://www.rijksmuseum.nl/nl/collectie/RP-P-1919-1988">bron</a>).</li>
+      <li>Zes mannen aan een tafel met een rood kleed. Ze dragen zwarte kleren, witte kragen en vijf van hen een grote zwarte hoed. Rembrandt van Rijn (Rijksmuseum), publiek domein (<a href="https://www.rijksmuseum.nl/nl/collectie/SK-C-6">bron</a>).</li>
+      <li>Een gestreepte luchtballon staat klaar in een park. Eromheen staan mensen te kijken. G. Carbentus (Rijksmuseum), publiek domein (<a href="https://www.rijksmuseum.nl/nl/collectie/RP-T-00-1512">bron</a>).</li>
+      <li>Een grote menigte op de Dam in Amsterdam, rond een hoge paal. Reinier Vinkeles en Daniël Vrijdag, naar Jacques Kuyper (Rijksmuseum), publiek domein (<a href="https://www.rijksmuseum.nl/nl/collectie/RP-P-1921-538">bron</a>).</li>
+      <li>Een machine met een groot vliegwiel op een stenen voet. Onbekend (Rijksmuseum), publiek domein (<a href="https://www.rijksmuseum.nl/nl/collectie/RP-F-2022-43-1-5-96">bron</a>).</li>
+      <li>Een trein met een wolk stoom rijdt langs de zee. Jean Gilletta (Rijksmuseum), publiek domein (<a href="https://www.rijksmuseum.nl/nl/collectie/RP-F-F01156-BY">bron</a>).</li>
+      <li>Een open auto vol soldaten staat voor een windmolen. Onbekend (Rijksmuseum), publiek domein (<a href="https://www.rijksmuseum.nl/nl/collectie/RP-F-F04399">bron</a>).</li>
+      <li>Een man en een vrouw kijken in hun huiskamer naar een grote televisie. Op het scherm zijn soldaten te zien. Warren K. Leffler (Library of Congress), geen bekende beperkingen (<a href="https://www.loc.gov/item/2011661230/">bron</a>).</li>
+    </ul><!-- /fotobronnen -->
+  </details>
+</div>
+
+
+<!-- over-dit-onderdeel: gemaakt door tools/over_onderdeel.py -->
+<details class="over-onderdeel" style="max-width:68ch;margin:32px auto 16px;padding:0 16px;font-size:15px;line-height:1.5;color:#4a5568">
+<summary style="cursor:pointer;padding:12px 0">Over dit onderdeel</summary>
+<p>Tijdvakken, tijdbalk, tijdlijn, eeuw, jaartal, voor Christus, jaartelling, chronologie, prehistorie, oudheid, middeleeuwen, vroegmoderne tijd, moderne tijd, jagers en boeren, Grieken en Romeinen, monniken en ridders, steden en staten, ontdekkers en hervormers, regenten en vorsten, pruiken en revoluties, burgers en stoommachines, wereldoorlogen, televisie en computer, kenmerkende aspecten, anachronisme, archeologie, bron, hunebed, limes, Karel de Grote, Beeldenstorm, VOC, WIC, slavernij, verlichting. Vmbo, havo en vwo.</p>
+<p>Geschiedenis · Tijd, samenleving en handel · beide</p>
+<p>Wat je hier leert:</p>
+<ul><li>Je kunt de tien tijdvakken en de vijf periodes in de goede volgorde zetten.</li><li>Je kunt bij een jaartal de eeuw en het tijdvak bepalen.</li><li>Je kunt gebeurtenissen en kenmerken bij het goede tijdvak zetten.</li><li>Je kunt met aanwijzingen in een bron bepalen uit welke tijd die komt.</li><li>Je kunt uitleggen dat een jaartelling en een indeling in tijdvakken afspraken zijn.</li></ul>
+<p>Wat je ziet:</p>
+<ul><li>Een tijdbalk met tien gekleurde vakken. Je legt de kaartjes zelf op hun plek.</li><li>Tien getekende platen, één per tijdvak, met onder meer een hunebed, een stadsmuur, een zeilschip en een stoomtrein. Je kunt elk ding aanklikken.</li><li>Een doorsnede van de bodem met lagen. Hoe dieper je graaft, hoe ouder de vondst.</li><li>Een wereldkaart met wat er op hetzelfde moment ergens anders gebeurde.</li><li>Foto's van echte voorwerpen, schilderijen en prenten, zoals een vuistbijl, een Griekse vaas en een oude televisie.</li></ul>
+<p>Verwante onderdelen:</p>
+<ul><li><a href="../../geschiedenis/tijdreislab/index.html">Grenzen door de tijd</a></li><li><a href="../../geschiedenis/industriele-revolutie/index.html">Industriële revolutie</a></li><li><a href="../../geschiedenis/handelslab/index.html">Handelsroutes</a></li><li><a href="../../geschiedenis/stemrecht-en-grondwet/index.html">Stemrecht en grondwet</a></li><li><a href="../../geschiedenis/eerste-wereldoorlog/index.html">Eerste Wereldoorlog</a></li><li><a href="../../geschiedenis/interbellum/index.html">Interbellum en nazi-Duitsland</a></li></ul>
+</details>
+<!-- /over-dit-onderdeel -->
+<script type="module">
+import * as K from './kern.js';
+import {startLab} from '../../gedeeld/stappenlab.js';
+import {teken, SLOT, SJ} from './beeld.js';
+import {WALK, DEEL} from './uitleg.js';
+import {HULP} from './uitleghulp.js';
+import {DING, PLAAT, LAGEN} from './dingen.js';
+const {TV, WERELD, spanne, jaarTekst, eeuwTekst, tijdvakVan, periodeVan} = K;
+const hoofd = t => t[0].toUpperCase() + t.slice(1), info = (kop, tekst) => ({soort: 'html', html: `<div class="fb info" aria-live="polite"><b>${kop}</b> ${tekst}</div>`});
+const hussel = a => { a = [...a]; for (let i = a.length - 1; i; i--) { const j = Math.floor(Math.random() * (i + 1)); [a[i], a[j]] = [a[j], a[i]]; } return a; };
+const tv = (k, na) => ({soort: 'schuif', k, label: 'Tijdvak', min: 1, max: 10, step: 1, toon: x => `${x}. ${TV[x - 1].naam}`, na});
+const nieuw = V => { V.fout = K.foutPlaat(1 + Math.floor(Math.random() * 8)); V.fk = null; };
+const opnieuw = V => { V.leg = Array(10).fill(0); V.stapel = hussel(TV.map(t => t.n)); V.kies = 0; V.bm = 'Kies een kaartje. Kies daarna de plek waar het hoort. Slepen mag ook.'; V.sleep = null; };
+const leg = (V, n, plek) => { V.kies = 0; if (n === plek) { V.leg[plek - 1] = n; V.bm = `<b>✓ Goed.</b> ${TV[n - 1].naam}: ${spanne(TV[n - 1])}.`; } else V.bm = `<b>✗ Niet goed.</b> ${TV[n - 1].naam} hoort ${n < plek ? 'eerder' : 'later'} dan plek ${plek}.`; };
+const dingTekst = k => [hoofd(DING[k].naam), DING[k].tekst];
+startLab({
+  app: 'geschiedenis-tijdvakken', kern: K, walk: WALK, delen: DEEL, hulp: HULP, teken,
+  uitlegKlik: (naam, B) => {
+    if (B.scene === 'plek') { B.kies = naam; return dingTekst(naam); }
+    if (B.scene === 'balk') { const t = TV[+naam.slice(1) - 1]; return [`${t.n}. ${t.naam} (${spanne(t)})`, t.kern]; }
+    if (B.scene === 'wereld') { const w = WERELD[+naam.slice(1)]; return [`${w[1]}, ${w[4]}`, w[5]]; }
+    if (B.scene === 'graaf') { const l = LAGEN[+naam.slice(4)]; return [`${hoofd(l[1])}: ${TV[l[0] - 1].naam}`, l[2]]; }
+    return null;
+  },
+  vrij: {
+    woord: ['onderdeel', 'onderdelen'],
+    begin: {scene: 'plek', n: 6, ding: null, fout: K.foutPlaat(4), fk: null, leg: Array(10).fill(0), stapel: hussel(TV.map(t => t.n)), kies: 0, bm: 'Kies een kaartje. Kies daarna de plek waar het hoort. Slepen mag ook.', jaar: 1648, ej: 1648, diep: 0, vondst: null, wn: 4, w: null},
+    scenes: [
+      {id: 'plek', n: 'Eén plek, tien tijden', t: 'Schuif door de tijd. Klik alles aan wat je ziet.'},
+      {id: 'fout', n: 'Wat kan hier niet?', t: 'In deze plaat staat één ding dat toen nog niet bestond. Klik het aan.'},
+      {id: 'bouw', n: 'Leg zelf de tijdbalk', t: 'Leg de tien kaartjes in de goede volgorde.'},
+      {id: 'graaf', n: 'Graaf in de grond', t: 'Graaf laag voor laag dieper. Voorspel eerst: wat ligt eronder?'},
+      {id: 'schaal', n: 'Tijdbalk op schaal', t: 'Sleep de aanwijzer over de onderste balk. Hoe lang duurde elk tijdvak echt?'},
+      {id: 'eeuw', n: 'In welke eeuw?', t: 'Schuif door de jaren en kijk hoe de blokken vollopen.'},
+      {id: 'wereld', n: 'En ergens anders?', t: 'Kies een tijdvak en klik een gele punt aan.'}
+    ],
+    bediening: (V, nv, s) => ({
+      plek: () => [tv('n', W => { W.ding = null; }), V.ding && PLAAT[V.n - 1].some(q => q[0] === V.ding) ? info(...(([a, b]) => [`${a}.`, b])(dingTekst(V.ding))) : info(`${TV[V.n - 1].naam}.`, TV[V.n - 1].kern)],
+      fout: () => { const F = V.fout, goed = V.fk === F.fout; return [!V.fk ? info(`${TV[F.n - 1].naam}, ${spanne(TV[F.n - 1])}.`, 'Wat was er toen nog niet?')
+        : {soort: 'html', html: `<div class="fb ${goed ? 'good' : 'bad'}" aria-live="polite">${goed ? `<b>Gevonden!</b> ${hoofd(DING[V.fk].naam)}: ${DING[V.fk].tekst} Dit hoort bij ${TV[F.hoort - 1].naam}.` : `<b>Dat kon toen al:</b> ${DING[V.fk].naam}. Zoek verder.`}</div>`}, {soort: 'doe', label: 'Nieuwe plaat', doe: nieuw}]; },
+      bouw: () => [{soort: 'html', html: `<div class="fb info" aria-live="polite">${V.leg.every(Boolean) ? '<b>✓ Alle tien liggen goed.</b> Kun je ze nu ook uit je hoofd opzeggen?' : V.bm}</div>`}, {soort: 'doe', label: 'Opnieuw beginnen', doe: opnieuw}],
+      graaf: () => [{soort: 'schuif', k: 'diep', label: 'Zo diep heb je gegraven', min: 0, max: 6, step: 1, toon: x => x === 1 ? '1 laag' : `${x} lagen`, na: W => { W.vondst = W.diep ? W.diep - 1 : null; }}],
+      schaal: () => [{soort: 'schuif', k: 'jaar', label: 'Jaar', min: -3500, max: 2025, step: 25, toon: x => jaarTekst(x || 1)}, {soort: 'knoppen', k: 'jaar', label: 'Spring naar', opties: [[-2560, 'piramide'], [100, 'Romeinen'], [1250, 'ridders'], [1648, 'Republiek'], [1969, 'maanlanding']]}],
+      eeuw: () => [{soort: 'schuif', k: 'ej', label: 'Jaar', min: nv === 'hv' ? -800 : 1, max: 2027, step: 1, toon: x => jaarTekst(x || 1)}],
+      wereld: () => [tv('wn', W => { W.w = null; }), V.w !== null && WERELD[V.w]?.[0] === V.wn ? info(`${WERELD[V.w][1]}, ${WERELD[V.w][4]}.`, WERELD[V.w][5]) : info('Kies een punt.', 'Wat gebeurde daar in dezelfde tijd?')]
+    })[s.id](),
+    klik: (naam, V) => {
+      const i = +naam.replace(/\D/g, '');
+      if (V.scene === 'plek') V.ding = naam;
+      else if (V.scene === 'fout') V.fk = naam;
+      else if (V.scene === 'wereld') V.w = i;
+      else if (V.scene === 'graaf') { if (i < V.diep) V.vondst = i; else { V.diep = Math.min(6, V.diep + 1); V.vondst = V.diep - 1; } }
+      else if (V.scene === 'bouw') { if (naam[0] === 'k') V.kies = V.kies === i ? 0 : i; else if (V.kies) leg(V, V.kies, i); else V.bm = 'Kies eerst een kaartje.'; }
+    },
+    sleep: (naam, x, y, V) => { if (naam === 'jaar') V.jaar = SJ(x); else V.sleep = {n: +naam.slice(1), x, y}; },
+    laatLos: (naam, V, verschoven) => {
+      if (naam === 'jaar') return; const n = +naam.slice(1), S = V.sleep; V.sleep = null;
+      if (!verschoven || !S) { V.kies = V.kies === n ? 0 : n; return; }
+      const p = V.leg.findIndex((q, i) => { const [a, b] = SLOT(i); return !q && S.x > a - 4 && S.x < a + 95 && S.y > b - 4 && S.y < b + 70; });
+      if (p >= 0) leg(V, n, p + 1);
+    },
+    toestand: (V, nv, s) => {
+      if (s.id === 'plek') { const t = TV[V.n - 1], k = PLAAT[V.n - 1].some(q => q[0] === V.ding) ? V.ding : null; return {beeld: {scene: 'plek', n: V.n, kies: k, klik: true}, titel: k ? hoofd(DING[k].naam) : t.naam, tekst: k ? DING[k].tekst : 'Klik iets aan in de plaat.', uit: `Dit is steeds dezelfde plek aan een rivier. ${t.n > 1 ? `Vergelijk met tijdvak ${t.n - 1}: wat is er weg en wat is er nieuw?` : 'Schuif verder en kijk wat er verandert.'}`}; }
+      if (s.id === 'fout') { const F = V.fout; return {beeld: {scene: 'plek', n: F.n, ruil: [F.plaats, F.fout], kies: V.fk, klik: true}, titel: 'Wat kan hier niet?', tekst: V.fk === F.fout ? 'Gevonden!' : 'Klik het ding aan dat nog niet bestond.'}; }
+      if (s.id === 'bouw') return {beeld: {scene: 'bouw', leg: V.leg, stapel: V.stapel, kies: V.kies, sleep: V.sleep}, rijen: [['goed gelegd', `${V.leg.filter(Boolean).length} van 10`]], titel: 'Leg zelf de tijdbalk', tekst: 'Van vroeger naar nu.', uit: 'Tip: zoek eerst het begin en het eind. Zoek daarna de middeleeuwen: tijdvak 3 en 4.'};
+      if (s.id === 'graaf') { const l = V.vondst === null || V.vondst >= V.diep ? null : LAGEN[V.vondst]; return {beeld: {scene: 'graaf', n: V.diep, kies: l ? V.vondst : null, klik: true}, rijen: l ? [['gevonden', l[1]], ['tijdvak', TV[l[0] - 1].naam], ['wat is het?', l[2]]] : [['gevonden', 'nog niets']], titel: l ? hoofd(l[1]) : 'Begin met graven', tekst: l ? l[2] : 'Klik op de bovenste laag of gebruik de schuif.', uit: 'Nieuwe grond komt boven op oude grond. Hoe dieper je graaft, hoe verder je teruggaat in de tijd. Tijdvakken kunnen ontbreken: niet op elke plek woonden altijd mensen.'}; }
+      if (s.id === 'schaal') { const j = V.jaar || 1, t = tijdvakVan(j), d = t.van === null ? 'honderdduizenden jaren' : t.tot === null ? 'nog bezig' : `${(t.tot - t.van).toLocaleString('nl-NL')} jaar`; return {beeld: {scene: 'schaal', jaar: j, sleep: true}, rijen: [['jaar', jaarTekst(j)], ['eeuw', eeuwTekst(j)], ['tijdvak', `${t.n}. ${t.naam}`], ['periode', periodeVan(j).naam], ['duur van dit tijdvak', d]], titel: `${jaarTekst(j)}: ${t.naam}`, tekst: `Dit tijdvak duurde: ${d}.`, uit: 'De bovenste vakken zijn even breed. Zo staan ze vaak in een boek. De onderste balk laat de echte lengte zien. Tijdvak 1 past er niet eens helemaal op.'}; }
+      if (s.id === 'eeuw') { const j = V.ej || 1, e = Math.abs(K.eeuwVan(j)); return {beeld: {scene: 'eeuw', jaar: j}, rijen: [['hele eeuwen voorbij', e - 1], ['je zit in de', eeuwTekst(j)], ['tijdvak', tijdvakVan(j).naam]], titel: `${jaarTekst(j)}: ${eeuwTekst(j)}`, tekst: 'Tel de volle blokken en doe er één bij.', uit: j < 0 ? 'Vóór Christus tel je terug. De 1e eeuw v.Chr. ligt het dichtst bij het begin van de jaartelling.' : 'De eerste eeuw begon met het jaar 1. In 1648 zijn er 16 eeuwen voorbij, dus je zit in de zeventiende.'}; }
+      const w = V.w !== null && WERELD[V.w]?.[0] === V.wn ? WERELD[V.w] : null; return {beeld: {scene: 'wereld', n: V.wn, kies: w ? V.w : null, klik: true}, titel: w ? `${w[1]}, ${w[4]}` : TV[V.wn - 1].naam, tekst: w ? w[5] : 'Klik een gele punt aan.', uit: 'De namen van de tijdvakken passen vooral bij Europa. Op andere plekken waren andere dingen belangrijk.'};
+    }
+  },
+  start: () => ({beeld: {scene: 'balk'}, titel: 'Tien tijdvakken', tekst: 'Aan het eind ken je ze in de goede volgorde.'})
+});
+</script>
+<script src="../../terug.js" defer></script>
+</body>
+</html>

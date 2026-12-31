@@ -18372,5 +18372,23 @@
       "biologie/evolutie/inhoud.js",
       "biologie/evolutie/vragen.js"
     ]
+  },
+  {
+    "id": "tijdvakken-nieuw",
+    "publicatiedatum": null,
+    "titel": "Nieuw lab: De tien tijdvakken",
+    "omschrijving": "Bouw zelf de tijdbalk, graaf in de bodem en zoek wat er in een tijd nog niet bestond. Met tien aanklikbare platen, een wereldkaart, echte voorwerpen uit musea en een oefentoets. Voor de onderbouw van vmbo, havo en vwo.",
+    "vak": "geschiedenis",
+    "lab": "geschiedenis/tijdvakken/index.html",
+    "onderdeel": null,
+    "url": null,
+    "type": "nieuw",
+    "prs": [],
+    "status": "concept",
+    "publicatiebewijs": null,
+    "bewijsbestanden": [
+      "geschiedenis/tijdvakken/index.html",
+      "geschiedenis/tijdvakken/kern.js"
+    ]
   }
 ]

@@ -24,11 +24,14 @@
                     {soort: 'knoppen'|'lijst', k, label, opties: [[waarde, tekst], …]} | {soort: 'doe', label, doe: V => …} | {soort: 'html', html}]
    vrij.toestand    (V, niv, scene) => ({beeld, rijen: [[naam, waarde]], titel, tekst, uit})
    vrij.klik        (naam, V) => …     bij een element met data-klik="naam" in het beeld (ook met Enter en spatie)
-   vrij.sleep       (naam, x, y, V)    bij een element met data-sleep="naam"; geef altijd ook een schuif voor het toetsenbord
+   vrij.sleep       (naam, x, y, V)    bij een element met data-sleep="naam"; geef altijd ook een schuif of data-klik voor het toetsenbord
+   vrij.laatLos     (naam, V, verschoven)   optioneel: na het slepen; verschoven is false na een gewone klik
+   uitlegKlik       (naam, beeld, niv) => [titel, tekst]    optioneel: maakt data-klik in het beeld van een uitlegstap aanklikbaar
 
    Een vraag uit maakVraag: {tag, prompt, groot, beeld, stappen, samen}. Een stap is soort 'keuze' (vraag, opties, goed) of
    'getal' (vraag, antwoord, eenheid, rel, fouten: [[waarde, tekst]]) of 'volgorde' (vraag, items in de goede volgorde, boven: 'Bovenaan staat …'),
-   met hint en toon (wat het beeld na deze stap laat zien). Met bron: {tekst, van} staat er een bronfragment onder de vraag.
+   of 'sorteer' (vraag, bakken: [naam, …], items: [[tekst, nummer van de bak], …]) of 'klik' (vraag, goed: naam van data-klik, namen: {naam: tekst}):
+   de leerling klikt dan het antwoord aan in het beeld, dat tijdens die stap klik: true krijgt; allemaal met hint en toon (wat het beeld na deze stap laat zien). Met bron: {tekst, van} staat er een bronfragment onder de vraag.
    Het beeld krijgt open: true zolang de vraag loopt; teken() laat dan niet zien wat de leerling nog moet vinden. */
 import './uitleghulp.js';
 import './niveau.js';
@@ -131,14 +134,18 @@ export function startLab(o) {
     $('#vstatus').innerHTML = (T.rijen || []).map(([a, b]) => `<tr><th scope="row">${a}</th><td>${b}</td></tr>`).join('');
     $('#vuitleg').innerHTML = T.uit || ''; $('#leguit').hidden = !T.uit;
   }
-  const klik = el => { if (TAB === 'vrij' && el && o.vrij.klik) { o.vrij.klik(el.dataset.klik, V); renderVrij(); } };
+  let KLIKSTAP = null;   // de open stap 'klik' bij Oefenen
+  const klik = el => { if (!el) return; const naam = el.dataset.klik;
+    if (TAB === 'vrij' && o.vrij.klik) { o.vrij.klik(naam, V); renderVrij(); }
+    else if (TAB === 'oefen' && KLIKSTAP) KLIKSTAP(naam);
+    else if (TAB === 'uitleg' && o.uitlegKlik) { clearTimeout(SPEEL); const w = walk()[WS], uit = o.uitlegKlik(naam, typeof w.b === 'function' ? w.b(NIV) : w.b, NIV); if (uit) bijschrift(schrijf(uit[0]), schrijf(uit[1])); } };
   svg.addEventListener('click', e => klik(e.target.closest('[data-klik]')));
   svg.addEventListener('keydown', e => { const el = e.target.closest('[data-klik]'); if (el && (e.key === 'Enter' || e.key === ' ')) { e.preventDefault(); klik(el); } });
-  let SLEEP = null;
+  let SLEEP = null, BEGIN = null, VER = false;
   const punt = e => { const p = new DOMPoint(e.clientX, e.clientY).matrixTransform(svg.getScreenCTM().inverse()); return [p.x, p.y]; };
-  svg.addEventListener('pointerdown', e => { const el = e.target.closest('[data-sleep]'); if (!el || TAB !== 'vrij' || !o.vrij.sleep) return; SLEEP = el.dataset.sleep; svg.setPointerCapture(e.pointerId); e.preventDefault(); });
-  svg.addEventListener('pointermove', e => { if (!SLEEP) return; o.vrij.sleep(SLEEP, ...punt(e), V); vrijBij(); });
-  for (const n of ['pointerup', 'pointercancel']) svg.addEventListener(n, () => { if (SLEEP) { SLEEP = null; renderVrij(); } });
+  svg.addEventListener('pointerdown', e => { const el = e.target.closest('[data-sleep]'); if (!el || TAB !== 'vrij' || !o.vrij.sleep) return; SLEEP = el.dataset.sleep; BEGIN = [e.clientX, e.clientY]; VER = false; svg.setPointerCapture(e.pointerId); e.preventDefault(); });
+  svg.addEventListener('pointermove', e => { if (!SLEEP || !(VER ||= Math.hypot(e.clientX - BEGIN[0], e.clientY - BEGIN[1]) > 5)) return; o.vrij.sleep(SLEEP, ...punt(e), V); vrijBij(); });
+  for (const n of ['pointerup', 'pointercancel']) svg.addEventListener(n, () => { if (SLEEP) { const naam = SLEEP; SLEEP = null; o.vrij.laatLos?.(naam, V, VER); renderVrij(); } });
 
   /* ---------- Uitleg ---------- */
   let WS = Math.max(0, (+zoek.get('stap') || 1) - 1), SPEEL = null;
@@ -191,15 +198,38 @@ export function startLab(o) {
   }
   function nieuweVraag() { for (let i = 0; i < 25; i++) { Q = K.maakVraag(R.level, NIV); if (!R.gezien.has(Q.prompt)) break; } R.gezien.add(Q.prompt);   // liefst geen vraag twee keer in een ronde
      Q.stap = 0; Q.fout = false; Q.mis = 0; Q.beeld = {...Q.beeld, herstart: true}; render(); Q.beeld.herstart = false; window.vraagInBeeld?.(); }
-  function vraagBeeld() { const b = {...Q.beeld, open: Q.stap < Q.stappen.length}; for (let i = 0; i < Q.stap; i++) Object.assign(b, Q.stappen[i].toon || {}); return b; }
+  function vraagBeeld() { const b = {...Q.beeld, open: Q.stap < Q.stappen.length}; for (let i = 0; i < Q.stap; i++) Object.assign(b, Q.stappen[i].toon || {}); if (Q.stappen[Q.stap]?.soort === 'klik') b.klik = true; return b; }
   const stipjes = () => { const i = HULPSTAND.indexOf(R.stand); return `<span class="sup" title="Hoeveel hulp je krijgt">${[0, 1, 2].map(k => `<i class="${k <= 2 - i ? 'on' : ''}"></i>`).join('')} ${HULPNAAM[R.stand]}</span>`; };
   const hint = t => !t || R.stand === 'none' ? '' : R.stand === 'medium' ? `<div><button class="link hintbtn" type="button" data-hint>Hint</button><p class="hand" hidden>${T(t)}</p></div>` : `<p class="hand">${T(t)}</p>`;
-  const antw = st => st.soort === 'volgorde' ? st.items.join(' → ') : st.soort === 'keuze' ? st.goed : `${K.komma(st.antwoord)}${st.eenheid ? (st.eenheid === '°' ? '' : ' ') + st.eenheid : ''}`;
+  const antw = st => st.soort === 'klik' ? st.namen[st.goed] : st.soort === 'sorteer' ? st.bakken.map((n, j) => `${n}: ${st.items.filter(x => x[1] === j).map(x => x[0]).join(', ')}`).join('; ') : st.soort === 'volgorde' ? st.items.join(' → ') : st.soort === 'keuze' ? st.goed : `${K.komma(st.antwoord)}${st.eenheid ? (st.eenheid === '°' ? '' : ' ') + st.eenheid : ''}`;
   /* Volgorde: st.rij houdt bij waar elk item staat. Aan het begin staat er altijd minstens één verkeerd. */
   function husselRij(n) { const r = [...Array(n).keys()]; do for (let i = n - 1; i; i--) { const j = Math.floor(Math.random() * (i + 1)); [r[i], r[j]] = [r[j], r[i]]; } while (n > 1 && r.every((x, i) => x === i)); return r; }
   const volgorde = (st, i, klaar) => { st.rij ??= husselRij(st.items.length); const rij = klaar ? st.items.map((_, k) => k) : st.rij;
     return `<ol class="volgorde">${rij.map((x, k) => `<li><span>${T(st.items[x])}</span>${klaar ? '' : `<span class="volgknop"><button type="button" class="btn sec" data-op="${k}" aria-label="${esc(st.items[x])} omhoog" ${k ? '' : 'disabled'}>↑</button><button type="button" class="btn sec" data-neer="${k}" aria-label="${esc(st.items[x])} omlaag" ${k < rij.length - 1 ? '' : 'disabled'}>↓</button></span>`}</li>`).join('')}</ol>${klaar ? '' : `<p class="small">${T(st.boven || 'Bovenaan staat wat het eerst gebeurde.')}</p><button type="button" class="btn" data-nakijk>Controleer</button>`}`; };
+  /* Sorteren: st.plek houdt per kaartje de bak bij (null = nog niet gelegd). Eerst een kaartje kiezen, dan een bak; met de muis kan ook slepen. */
+  const sorteer = (st, klaar) => { st.plek ??= st.items.map(() => null); st.rij ??= husselRij(st.items.length); st.kies ??= null;
+    const kaart = x => klaar ? `<li>${T(st.items[x][0])}</li>` : `<li><button type="button" class="kaartje" data-kaart="${x}" aria-pressed="${st.kies === x}">${T(st.items[x][0])}</button></li>`;
+    const los = st.rij.filter(x => !klaar && st.plek[x] === null);
+    return `<div class="sorteer">${klaar ? '' : `<ul class="stapel" data-bak="" aria-label="Kaartjes">${los.map(kaart).join('')}${los.length ? '' : '<li class="small">Alle kaartjes liggen in een vak.</li>'}</ul><p class="small">Kies een kaartje en daarna een vak. Met een muis kun je ook slepen.</p>`}
+      <div class="bakken">${st.bakken.map((n, j) => `<div class="bak" data-bak="${j}">${klaar ? `<b>${T(n)}</b>` : `<button type="button" class="btn sec" data-in="${j}">${T(n)}</button>`}<ul aria-label="${esc(n)}">${st.rij.filter(x => klaar ? st.items[x][1] === j : st.plek[x] === j).map(kaart).join('')}</ul></div>`).join('')}</div>
+      ${klaar ? '' : '<button type="button" class="btn" data-nakijk>Controleer</button>'}</div>`; };
+  function koppelSorteer(st, vak, mis) {
+    const teken2 = focus => { vak.outerHTML = sorteer(st, false); vak = links.querySelector('.sorteer:has([data-nakijk])'); koppelSorteer(st, vak, mis); vak.querySelector(focus)?.focus(); };
+    const leg = (x, bak) => { st.plek[x] = bak; st.kies = null; const fb = $('#fb' + Q.stap); fb.className = 'fb'; fb.textContent = ''; const v = st.rij.find(y => st.plek[y] === null); teken2(v === undefined ? '[data-nakijk]' : `[data-kaart="${v}"]`); };
+    vak.querySelectorAll('[data-kaart]').forEach(k => { const x = +k.dataset.kaart; let van = null;
+      k.onclick = () => { if (k.dataset.versleept) return; st.kies = st.kies === x ? null : x; teken2(`[data-kaart="${x}"]`); };
+      k.onpointerdown = e => { if (e.pointerType !== 'touch' && !e.button) { van = [e.clientX, e.clientY]; k.setPointerCapture(e.pointerId); } };
+      k.onpointermove = e => { if (!van) return; const d = [e.clientX - van[0], e.clientY - van[1]]; if (Math.hypot(...d) > 5) k.dataset.versleept = 1; if (k.dataset.versleept) k.style.transform = `translate(${d[0]}px,${d[1]}px)`; };
+      k.onpointerup = e => { if (!van) return; van = null; if (!k.dataset.versleept) return; k.style.visibility = 'hidden'; const b = document.elementFromPoint(e.clientX, e.clientY)?.closest('[data-bak]'); k.style.visibility = k.style.transform = '';
+        setTimeout(() => { if (b && vak.contains(b)) leg(x, b.dataset.bak === '' ? null : +b.dataset.bak); else delete k.dataset.versleept; }); };
+      k.onpointercancel = () => { van = null; k.style.transform = ''; delete k.dataset.versleept; }; });
+    vak.querySelectorAll('[data-in]').forEach(b => b.onclick = () => { if (st.kies !== null) leg(st.kies, +b.dataset.in); });
+    vak.querySelector('[data-nakijk]').onclick = () => { const over = st.plek.filter(p => p === null).length; if (over) { const fb = $('#fb' + Q.stap); fb.className = 'fb hint'; fb.textContent = `Leg eerst alle kaartjes in een vak. Je hebt er nog ${over}.`; return; }
+      const fout = st.items.map((_, x) => x).filter(x => st.plek[x] !== st.items[x][1]); if (!fout.length) return stapGoed();
+      fout.forEach(x => { st.plek[x] = null; }); teken2(`[data-kaart="${fout[0]}"]`); mis(`${fout.length} van de ${st.items.length} ${fout.length === 1 ? 'lag' : 'lagen'} verkeerd. ${fout.length === 1 ? 'Dat kaartje ligt' : 'Die kaartjes liggen'} weer op de stapel.`); };
+  }
   function renderVraag() {
+    KLIKSTAP = null;
     const L = K.levelsVoor(NIV).find(l => l.id === R.level);
     links.innerHTML = `<div class="qhead"><span>${L.titel} · vraag ${R.i + 1} van ${RONDE}</span><span class="tag">${T(Q.tag)}</span>${stipjes()}<span class="grow"></span><button type="button" class="link" id="stop">Stoppen</button></div>
       <div class="prompt"><div class="ask">${T(Q.prompt)}</div>${Q.groot ? `<div class="big" style="font-size:clamp(1.2rem,3vw,1.7rem)">${T(Q.groot)}</div>` : ''}</div>`
@@ -208,6 +238,8 @@ export function startLab(o) {
         return `<section class="card step ${klaar ? 'done' : ''}"><h3><span class="num">${i + 1}</span><span>${T(st.vraag)}</span></h3>${klaar ? '' : hint(st.hint)}`
           + (st.soort === 'keuze' ? `<div class="choices">${st.opties.map((t, k) => `<button type="button" class="choice ${klaar && t === st.goed ? 'ok' : ''}" data-k="${k}" ${klaar ? 'disabled' : ''}>${T(t)}</button>`).join('')}</div>`
             : st.soort === 'volgorde' ? volgorde(st, i, klaar)
+            : st.soort === 'sorteer' ? sorteer(st, klaar)
+            : st.soort === 'klik' && !klaar ? '<p class="klikhier"><b>Klik het antwoord aan in het beeld.</b> Met het toetsenbord: Tab en Enter.</p>'
             : klaar ? `<p><b>${T(antw(st))}</b> ✓</p>` : `<form class="inrow" data-f="${i}"><label class="small" for="in${i}" style="width:100%">Jouw antwoord${st.eenheid ? ` (in ${st.eenheid})` : ''}:</label><input id="in${i}" inputmode="decimal" autocomplete="off"><button class="btn">Controleer</button></form>`)
           + `<div class="fb" id="fb${i}" aria-live="polite"></div></section>`; }).join('')
       + `<div id="nextwrap">${Q.stap < Q.stappen.length ? '<button type="button" class="link" id="voor">Doe alles voor</button>' : ''}</div>`;
@@ -216,7 +248,7 @@ export function startLab(o) {
     const st = Q.stappen[Q.stap]; if (!st) return;
     $('#voor').onclick = () => { Q.fout = true; Q.voor = true; while (Q.stap < Q.stappen.length - 1) Q.stap++; stapGoed(); };
     const mis = tekst => { Q.fout = true; Q.mis++; const fb = $('#fb' + Q.stap); fb.className = 'fb bad';
-      fb.innerHTML = Q.mis > 1 ? `<b>Niet goed.</b> ${T(st.hint || '')} Het antwoord is <b>${T(antw(st))}</b>. ${{keuze: 'Kies dat antwoord om verder te gaan.', volgorde: 'Zet ze zo neer om verder te gaan.'}[st.soort] || 'Vul dat in om verder te gaan.'}` : `<b>Niet goed.</b> ${tekst} ${T(st.hint || '')} Probeer het nog een keer.`; };
+      fb.innerHTML = Q.mis > 1 ? `<b>Niet goed.</b> ${T(st.hint || '')} Het antwoord is <b>${T(antw(st))}</b>. ${{keuze: 'Kies dat antwoord om verder te gaan.', volgorde: 'Zet ze zo neer om verder te gaan.', sorteer: 'Leg ze zo neer om verder te gaan.', klik: 'Klik dat aan om verder te gaan.'}[st.soort] || 'Vul dat in om verder te gaan.'}` : `<b>Niet goed.</b> ${tekst} ${T(st.hint || '')} Probeer het nog een keer.`; };
     if (st.soort === 'keuze') links.querySelectorAll('.choice:not(:disabled)').forEach(b => b.onclick = () => {
       const t = st.opties[+b.dataset.k]; if (t === st.goed) return stapGoed(); b.classList.add('no'); b.disabled = true; mis(T(st.foutbij?.[t] || '')); });
     else if (st.soort === 'volgorde') {
@@ -227,6 +259,8 @@ export function startLab(o) {
         (b.disabled ? b.parentElement.querySelector('button:not(:disabled)') : b).focus(); };
       links.querySelector('[data-nakijk]').onclick = () => { const mis2 = st.rij.filter((x, k) => x !== k).length; mis2 ? mis(`${mis2} van de ${st.rij.length} staan nog niet goed.`) : stapGoed(); };
     }
+    else if (st.soort === 'sorteer') koppelSorteer(st, links.querySelector('.sorteer:has([data-nakijk])'), mis);
+    else if (st.soort === 'klik') KLIKSTAP = naam => { if (naam === st.goed) return stapGoed(); if (st.namen[naam]) mis(T(st.foutbij?.[naam] || `Je koos: ${st.namen[naam]}.`)); };
     else $(`[data-f="${Q.stap}"]`).onsubmit = e => { e.preventDefault();
       const tekst = $('#in' + Q.stap).value, x = K.leesGetal(tekst), fb = $('#fb' + Q.stap);
       if (!Number.isFinite(x)) { fb.className = 'fb hint'; fb.textContent = 'Vul een getal in. Gebruik een komma voor decimalen.'; return; }
