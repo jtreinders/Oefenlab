@@ -18405,6 +18405,26 @@
     ]
   },
   {
+    "id": "slavernij-en-kolonisatie-nieuw",
+    "publicatiedatum": null,
+    "titel": "Nieuw lab: Slavernij en kolonisatie",
+    "omschrijving": "Schuif door de jaren op een wereldkaart, bekijk een plantage van dichtbij en onderzoek echte schilderijen. Je leert over de handel in mensen, verzet, de afschaffing en wat je er nu nog van merkt. Met oefentoets, voor de onderbouw van vmbo, havo en vwo.",
+    "vak": "geschiedenis",
+    "lab": "geschiedenis/slavernij-en-kolonisatie/index.html",
+    "onderdeel": null,
+    "url": null,
+    "type": "nieuw",
+    "prs": [
+      2954
+    ],
+    "status": "concept",
+    "publicatiebewijs": null,
+    "bewijsbestanden": [
+      "geschiedenis/slavernij-en-kolonisatie/index.html",
+      "geschiedenis/slavernij-en-kolonisatie/kern.js"
+    ]
+  },
+  {
     "id": "verlichting-en-revolutie-nieuw",
     "publicatiedatum": null,
     "titel": "Nieuw lab: Verlichting en Franse Revolutie",
