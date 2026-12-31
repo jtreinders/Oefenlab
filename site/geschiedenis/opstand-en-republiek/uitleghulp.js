@@ -3,6 +3,7 @@ import './hulpbeelden.js';
 const beeld = n => `<div data-uh-anim="${n}"></div>`;
 export const HULP = {
   vervolg: [
+    {naar: '../slavernij-en-kolonisatie/index.html', tekst: 'Slavernij en kolonisatie', waarom: 'Daar leer je meer over de handel in mensen en het geweld in de koloniën.'},
     {naar: '../handelslab/index.html', tekst: 'Handelsroutes', waarom: 'Daar volg je de handel van de VOC en de WIC.'},
     {naar: '../stemrecht-en-grondwet/index.html', tekst: 'Stemrecht en grondwet', waarom: 'Daar zie je hoe gewone mensen later wel mochten kiezen.'}
   ],

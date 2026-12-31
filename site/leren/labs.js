@@ -782,6 +782,8 @@ window.LEREN_LABS = [
 
   { id: 'opstand-en-republiek', titel: 'Ontdekkers, Opstand en Republiek', vak: 'geschiedenis', bestand: '../geschiedenis/opstand-en-republiek/index.html', oefen: 'tab',
     banken: [{ bank: 'opstand-en-republiek', ld: ['reizen', 'reformatie', 'opstand', 'republiek', 'bronnen'] }] },
+  { id: 'slavernij-en-kolonisatie', titel: 'Slavernij en kolonisatie', vak: 'geschiedenis', bestand: '../geschiedenis/slavernij-en-kolonisatie/index.html', oefen: 'tab',
+    banken: [{ bank: 'slavernij-en-kolonisatie', ld: ['kolonie', 'handel', 'plantage', 'afschaffing', 'bron'] }] },
 
   /* ---------- talen ---------- */
   { id: 'grammaticalab', titel: 'Grammatica: alles', vak: 'nederlands', bestand: '../nederlands/grammaticalab/index.html', oefen: 'tab',

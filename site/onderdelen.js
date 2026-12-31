@@ -374,6 +374,15 @@ window.ONDERDELEN = [
   },
   {
     vak: "geschiedenis", onderwerp: "geschiedenis",
+    titel: "Slavernij en kolonisatie", soort: "Lab",
+    schooltype: "beide", bouw: "onderbouw", kwaliteitsstatus: "ontwikkeling",
+    tekst: "Schuif door de tijd op de kaart en onderzoek plantages, verzet en afschaffing.",
+    zoektekst: "Slavernij, tot slaaf gemaakt, slavenhandel, trans-Atlantische slavenhandel, driehoekshandel, kolonie, kolonisatie, kolonialisme, VOC, WIC, plantage, Suriname, Curaçao, Caribische eilanden, Banda, Batavia, Indonesië, Nederlands-Indië, Elmina, Ghana, marrons, Tula, Boni, Anton de Kom, Haïti, verzet, opstand, afschaffing, 1863, staatstoezicht, contractarbeid, cultuurstelsel, Keti Koti, excuses, onafhankelijkheid, racisme, bronnen. Vmbo, havo en vwo.",
+    plaatje: "img/slavernij-en-kolonisatie.jpg",
+    bestand: "geschiedenis/slavernij-en-kolonisatie/index.html"
+  },
+  {
+    vak: "geschiedenis", onderwerp: "geschiedenis",
     titel: "Grenzen door de tijd", soort: "Lab",
     schooltype: "beide", bouw: "beide",
     tekst: "Vergelijk historische kaarten en ontdek hoe grenzen en handelsroutes veranderden.",
