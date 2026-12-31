@@ -114,7 +114,7 @@ export const HULP = {
     meer: `<p>Waarom staat waterstof precies op <b>0 V</b>? Je kunt van één stof niet meten hoe sterk hij elektronen afstaat. Je kunt alleen twee stoffen vergelijken. Daarom is afgesproken: waterstof is nul. Alle andere waarden zijn daarmee vergeleken, bij 298 K en 1 mol per liter.</p>`
   },
   'mt-halfreactie': {
-    snap: `<p>Eén koperatoom raakt <b>twee</b> elektronen kwijt. Eén zilverion kan er maar <b>één</b> opnemen. Er zijn dus twee zilverionen nodig. Bekijk hoe de elektronen verhuizen.</p><div data-uh-anim="mt-elektron"></div>`
+    snap: `<p>Eén koperatoom raakt <b>twee</b> elektronen kwijt. Eén zilverion kan er maar <b>één</b> opnemen. Er zijn dus twee zilverionen nodig voor één koperatoom. Zo blijven er geen elektronen over en komt er ook geen tekort. Bekijk hoe de elektronen verhuizen.</p><div data-uh-anim="mt-elektron"></div>`
   },
   'mt-geen': {
     snap: `<p>Vergelijk het met water dat van een helling stroomt. Dat gaat vanzelf naar beneden, niet naar boven. Een reactie van koper met zilverionen gaat vanzelf. De omgekeerde reactie, van zilver met koperionen, gaat <b>niet</b> vanzelf.</p>`,
