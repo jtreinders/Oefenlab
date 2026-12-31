@@ -153,6 +153,17 @@
     "Twee fotonen die bij een PET-scan in tegengestelde richting wegvliegen",
     "Een vergelijking van de dosis van verschillende onderzoeken"
   ],
+  "scheikunde/stoffen-om-je-heen/index.html": [
+    "Een etiket met ingrediënten en een aangewezen E-nummer",
+    "Een haar van dichtbij waarin kleine deeltjes samen grote gekleurde deeltjes worden",
+    "Twee ketens in een haar met bruggen die verbreken en opnieuw ontstaan",
+    "Cementkorrels waaruit kristallen groeien, naast een grafiek over 28 dagen",
+    "Een carbidlamp waarin water op carbid druppelt en ethyn verbrandt",
+    "Afval dat in een bak gaat, met wat ervan gemaakt wordt",
+    "Vijf manieren om afval te verwerken, met wat erin gaat en eruit komt",
+    "Een mijn, spullen in gebruik en een kringloop van recyclen",
+    "Foto van een machine die een dampende composthoop omschept"
+  ],
   "natuurkunde/sensoren-en-automaten/index.html": [
     "Een sensor, een verwerker en een actuator op een rij, met een pijl terug naar de sensor",
     "Een lantaarn, kamer, kas of huis met alarm dat een dag lang wordt getest",
@@ -321,5 +332,23 @@
     "een gekleurd gebied tussen twee lijnen en de assen. Een stippellijn schuift evenwijdig op tot hij nog net één hoekpunt raakt.",
     "een halve cirkel waarin de straal en de hoogte twee gemiddelden laten zien. Verschuif het punt en de hoogte verandert.",
     "de grafiek van x³ + px + q boven een kaart met p en q. Binnen de kromme zijn er drie oplossingen, erbuiten één."
+  ],
+  "geschiedenis/stemrecht-en-grondwet/index.html": [
+    "Een persoon die naar de stembus loopt. Een hek gaat alleen open als de persoon in dat jaar mocht stemmen.",
+    "Honderd volwassenen, vijftig mannen en vijftig vrouwen. Per jaar zie je wie er mocht stemmen, van 1850 tot 1922.",
+    "Een schema van koning, ministers, Kamers en kiezers, vóór en vanaf 1848.",
+    "Prenten, foto's en portretten uit het Rijksmuseum, zoals een prent over arbeiders die niet mochten stemmen en een optocht voor vrouwenkiesrecht."
+  ],
+  "geschiedenis/eerste-wereldoorlog/index.html": [
+    "Een kaart van Europa. Per datum krijgen landen de kleur van de Geallieerden of de Centralen, van juni 1914 tot november 1918.",
+    "Een doorsnede van het front met loopgraven, schuilplaatsen, prikkeldraad en niemandsland.",
+    "Een stippendiagram van gesneuvelde soldaten. Eén stip staat voor ongeveer 100.000 mensen.",
+    "Foto's uit de oorlog, zoals soldaten in een loopgraaf, een munitiefabriek en Belgische vluchtelingen."
+  ],
+  "geschiedenis/interbellum/index.html": [
+    "Een gebouw op vijf pijlers van de democratie. Tussen januari 1933 en augustus 1934 vallen ze één voor één om.",
+    "Kaarten van Europa in 1914 en 1923, met de nieuwe staten.",
+    "Twee staafdiagrammen onder elkaar: het aantal werklozen en de stemmen op de NSDAP, van 1928 tot 1933.",
+    "Foto's en affiches met uitleg, zoals de beurs in New York in 1929, een stempellokaal in Amsterdam en een affiche over het vijfjarenplan."
   ]
 }

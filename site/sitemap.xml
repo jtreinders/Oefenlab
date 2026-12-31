@@ -691,6 +691,9 @@
     <loc>https://jtreinders.nl/scheikunde/schoonmaak/index.html</loc>
   </url>
   <url>
+    <loc>https://jtreinders.nl/scheikunde/stoffen-om-je-heen/index.html</loc>
+  </url>
+  <url>
     <loc>https://jtreinders.nl/scheikunde/zuren-basen/index.html</loc>
   </url>
   <url>
@@ -1004,6 +1007,15 @@
   </url>
   <url>
     <loc>https://jtreinders.nl/geschiedenis/handelslab/index.html</loc>
+  </url>
+  <url>
+    <loc>https://jtreinders.nl/geschiedenis/stemrecht-en-grondwet/index.html</loc>
+  </url>
+  <url>
+    <loc>https://jtreinders.nl/geschiedenis/eerste-wereldoorlog/index.html</loc>
+  </url>
+  <url>
+    <loc>https://jtreinders.nl/geschiedenis/interbellum/index.html</loc>
   </url>
   <url>
     <loc>https://jtreinders.nl/geschiedenis/tweede-wereldoorlog/index.html</loc>
@@ -1730,5 +1742,8 @@
   </url>
   <url>
     <loc>https://jtreinders.nl/scheikunde/leerlijnen/index.html</loc>
+  </url>
+  <url>
+    <loc>https://jtreinders.nl/geschiedenis/koude-oorlog/index.html</loc>
   </url>
 </urlset>

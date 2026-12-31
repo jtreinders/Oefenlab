@@ -381,12 +381,48 @@ window.ONDERDELEN = [
   },
   {
     vak: "geschiedenis", onderwerp: "geschiedenis",
+    titel: "Stemrecht en grondwet", soort: "Lab",
+    schooltype: "vmbo", bouw: "bovenbouw", kwaliteitsstatus: "ontwikkeling",
+    tekst: "Wie mocht er stemmen in 1850, 1918 en nu? Ontdek hoe de macht en je rechten zijn verdeeld.",
+    zoektekst: "Grondwet van 1848 en Thorbecke, censuskiesrecht, algemeen kiesrecht 1917 en 1919, Aletta Jacobs, pacificatie, evenredige vertegenwoordiging, klassieke en sociale grondrechten, scheiding der machten, trias politica en rechtsstaat.",
+    plaatje: "img/stemrecht-en-grondwet.jpg",
+    bestand: "geschiedenis/stemrecht-en-grondwet/index.html"
+  },
+  {
+    vak: "geschiedenis", onderwerp: "geschiedenis",
+    titel: "Eerste Wereldoorlog", soort: "Lab",
+    schooltype: "vmbo", bouw: "bovenbouw", kwaliteitsstatus: "ontwikkeling",
+    tekst: "Volg op de kaart hoe de oorlog begon. Bekijk een loopgraaf en wat Nederland ervan merkte.",
+    zoektekst: "WO I, 1914-1918: militarisme, nationalisme, imperialisme, bondgenootschappen, moord in Sarajevo, Frans Ferdinand, Von Schlieffenplan, loopgraven, gifgas, tank, propaganda, censuur, totale oorlog, Centralen en Geallieerden, neutraal Nederland, mobilisatie, dodendraad, Belgische vluchtelingen, distributie en bonkaart.",
+    plaatje: "img/eerste-wereldoorlog.jpg",
+    bestand: "geschiedenis/eerste-wereldoorlog/index.html"
+  },
+  {
+    vak: "geschiedenis", onderwerp: "geschiedenis",
+    titel: "Interbellum en nazi-Duitsland", soort: "Lab",
+    schooltype: "vmbo", bouw: "bovenbouw", kwaliteitsstatus: "ontwikkeling",
+    tekst: "Hoe werd Duitsland een dictatuur? Volg de crisis, de verkiezingen en de val van de democratie.",
+    zoektekst: "1918-1939: Verdrag van Versailles, herstelbetalingen, Volkenbond, Republiek van Weimar, inflatie, beurskrach 1929, crisis, Hitler, NSDAP, dictatuur, propaganda, censuur, antisemitisme, rassenwetten, Kristallnacht, Mussolini en fascisme, Lenin, Stalin en de Sovjet-Unie, Colijn, stempelen, werkverschaffing, Mussert en de NSB.",
+    plaatje: "img/interbellum.jpg",
+    bestand: "geschiedenis/interbellum/index.html"
+  },
+  {
+    vak: "geschiedenis", onderwerp: "geschiedenis",
     titel: "Tweede Wereldoorlog en Holocaust", soort: "Lab",
     schooltype: "vmbo", bouw: "bovenbouw", kwaliteitsstatus: "ontwikkeling",
     tekst: "Volg de oorlog op de kaart. Leer over bezetting, de Holocaust, verzet en bevrijding.",
     zoektekst: "Verloop en keerpunten van de Tweede Wereldoorlog, Blitzkrieg, Stalingrad, D-Day, de bezetting van Nederland, NSB, censuur, persoonsbewijs, Jodenvervolging, Februaristaking, Westerbork, Holocaust, Shoah, onderduiken, Anne Frank, collaboratie en verzet, Hongerwinter, Indonesië onder Japan, romusha, bevrijding en herdenken. Met bronvragen.",
     plaatje: "img/tweede-wereldoorlog.jpg",
     bestand: "geschiedenis/tweede-wereldoorlog/index.html"
+  },
+  {
+    vak: "geschiedenis", onderwerp: "geschiedenis",
+    titel: "Koude Oorlog", soort: "Lab",
+    schooltype: "vmbo", bouw: "bovenbouw", kwaliteitsstatus: "ontwikkeling",
+    tekst: "Bekijk hoe Europa verdeeld raakte: Berlijn, de Muur, de Cubacrisis en de val van de Muur.",
+    zoektekst: "Zie op de kaart van 1945 tot 1991 hoe de NAVO en het Warschaupact ontstonden. Organiseer de luchtbrug naar West-Berlijn, vergelijk de raketten op Cuba en in Turkije en stem in de Veiligheidsraad van de VN. Met IJzeren Gordijn, Marshallplan, BRD, DDR, Hongaarse opstand, Praagse Lente, Gorbatsjov, glasnost en perestrojka.",
+    plaatje: "img/koude-oorlog.jpg",
+    bestand: "geschiedenis/koude-oorlog/index.html"
   },
   {
     vak: "biologie", onderwerp: "cellen",
@@ -2869,6 +2905,15 @@ window.ONDERDELEN = [
     tekst: "Water als oplosmiddel, zeep en vet, ontsmetten en hard water.", zoektekst: "Water als oplosmiddel en spoelmiddel, soorten water indampen, zeep en vet, ontsmetten, hard water en kalkzeep, en crème, shampoo en tandpasta. Maak zelf tandpasta en haargel en zie wat de moleculen doen.",
     plaatje: "img/schoonmaaklab.jpg",
     bestand: "scheikunde/schoonmaak/"
+  },
+  {
+    vak: "scheikunde", onderwerp: "stoffen",
+    titel: "Stoffen om je heen",
+    schooltype: "vmbo", bouw: "bovenbouw", kwaliteitsstatus: "ontwikkeling",
+    soort: "Lab",
+    tekst: "Lees etiketten, verf haar, maak cement hard en zoek uit wat er met je afval gebeurt.", zoektekst: "Stoffen om je heen: etiket, ingrediënten, allergenen, E-nummers, kleurstof, conserveermiddel, haar verven, permanenten, permanent, cement, beton, carbid, ethyn, acetyleen, carbidlamp, afval scheiden, gft, pmd, restafval, klein chemisch afval, composteren, vergisten, biogas, verbranden, storten, recyclen, grondstoffen die opraken.",
+    plaatje: "img/stoffen-om-je-heen.jpg",
+    bestand: "scheikunde/stoffen-om-je-heen/index.html"
   },
   {
     vak: "scheikunde", onderwerp: "zuren-basen",

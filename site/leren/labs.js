@@ -187,6 +187,8 @@ window.LEREN_LABS = [
     banken: [{ bank: 'koolstofchemie', ld: ['fossiel', 'aardolie', 'aardgas', 'producten', 'alkaanalkeen', 'algformule', 'structuur', 'kraken', 'kelvin', 'polymerisatie', 'polyverg', 'kunststoffen', 'voordelen', 'thermo', 'milieufossiel', 'milieuplastic', 'afbreekbaar'] }] },
   { id: 'schoonmaaklab', titel: 'Zeep en schoonmaken', vak: 'scheikunde', bestand: '../scheikunde/schoonmaak/index.html', oefen: 'tab',
     banken: [{ bank: 'water-3tl', ld: ['wfunctie', 'wsoorten', 'wschoon', 'zeep', 'ontsmet', 'hard', 'kalkzeep', 'cosmbest', 'cosmnoem', 'cosmwerk'] }] },
+  { id: 'stoffen-om-je-heen', titel: 'Stoffen om je heen', vak: 'scheikunde', bestand: '../scheikunde/stoffen-om-je-heen/index.html', oefen: 'tab',
+    banken: [{ bank: 'stoffen-om-je-heen', ld: ['etiket', 'enummer', 'haar', 'cement', 'carbid', 'scheiden', 'verwerken', 'voorraad'] }] },
   { id: 'titreerlab', titel: 'Titreren', vak: 'scheikunde', bestand: '../scheikunde/titreerlab.html', oefen: 'tab',
     banken: [{ bank: 'titreren', ld: ['omslag', 'kiezen', 'uitvoeren', 'berekenen', 'verdunnen'] }] },
 

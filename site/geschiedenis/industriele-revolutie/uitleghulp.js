@@ -50,6 +50,7 @@ export const HULP = {
   'ir-twente': {geen: 'Herhaalt de eerdere stappen voor Nederland; de grafiek vergelijkt beide steden.'},
   vervolg: [
     { naar: '../../techniek/stoomlab/index.html', tekst: 'Stoom en warmte', waarom: 'Daar zie je hoe een stoommachine van binnen werkt.' },
-    { naar: '../../aardrijkskunde/de-stad/index.html', tekst: 'De stad', waarom: 'Daar zie je hoe een stad daarna verder groeide.' }
+    { naar: '../../aardrijkskunde/de-stad/index.html', tekst: 'De stad', waarom: 'Daar zie je hoe een stad daarna verder groeide.' },
+    { naar: '../eerste-wereldoorlog/index.html', tekst: 'Eerste Wereldoorlog', waarom: 'Daar zie je hoe fabrieken ook wapens gingen maken.' }
   ]
 };

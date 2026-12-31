@@ -58,10 +58,11 @@ maak('wo-einde', {naam: 'Een tijdlijn van 1945 met drie data: 5 mei, 8 mei en 15
 
 export const HULP = {
   vervolg: [
+    {naar: '../koude-oorlog/index.html', tekst: 'Koude Oorlog', waarom: 'Daar zie je hoe de Geallieerden na 1945 tegenover elkaar kwamen te staan.'},
     {naar: '../../maatschappijleer/nieuws/index.html', tekst: 'Nieuws en desinformatie', waarom: 'Daar oefen je met betrouwbare en onbetrouwbare bronnen van nu.'}
   ],
   oorzaken: {snap: '<p>Er was niet één oorzaak. Zet ze onder elkaar: boosheid over Versailles, geen werk, armoede en een leider die alles beloofde. Samen gaven die Hitler veel steun. Daarna pakte hij land af. Omdat andere landen eerst niets deden, ging hij steeds verder.</p>',
-    voorkennis: [{naar: '../tijdreislab/index.html', tekst: 'Grenzen door de tijd', waarom: 'Daar zie je hoe de grenzen van Europa vóór en na de Eerste Wereldoorlog veranderden.'}],
+    voorkennis: [{naar: '../interbellum/index.html', tekst: 'Interbellum en nazi-Duitsland', waarom: 'Daar zie je hoe Hitler aan de macht kwam en wat de crisis daarmee te maken had.'}],
     meer: '<p>Frankrijk en Groot-Brittannië wilden geen nieuwe oorlog. In september 1938 spraken zij met Hitler af dat hij een deel van Tsjechoslowakije kreeg, als hij daarna zou stoppen. Dat heette <strong>appeasement</strong>: toegeven om vrede te houden. Een half jaar later bezette hij toch de rest van Tsjechië.</p>'},
   polen: {snap: '<p>Let op de volgorde. Eerst maakten Duitsland en de Sovjet-Unie een afspraak. Daarna viel Duitsland Polen aan. Pas toen verklaarden Frankrijk en Groot-Brittannië de oorlog, omdat ze Polen dat hadden beloofd. Twee weken later viel ook de Sovjet-Unie Polen binnen.</p>',
     meer: '<p>De afspraak heet het <strong>Molotov-Ribbentroppact</strong>, naar de twee ministers die tekenden. Een deel was geheim: daarin verdeelden ze Polen en andere landen. Hitler en Stalin vertrouwden elkaar niet. Voor allebei was het vooral een manier om tijd te winnen.</p>'},

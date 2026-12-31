@@ -365,6 +365,7 @@ const LABS = [
   skLos('Titreren', 'titreerlab', /uid:'(ti-[^']+)'/g),
   skIndex('Metalen', 'metalen'),
   skIndex('Zeep en schoonmaken', 'schoonmaak'),
+  { ...walk('Stoffen om je heen', '../scheikunde/stoffen-om-je-heen/index.html', '../scheikunde/stoffen-om-je-heen/uitleghulp.js', '../scheikunde/stoffen-om-je-heen/uitleg.js'), vak: 'scheikunde', pagina: 'scheikunde/stoffen-om-je-heen/index.html' },
   skIndex('Aardolie en kunststoffen', 'koolstof'),
   skIndex('Broeikaseffect', 'broeikaseffect'),
   { naam: 'Cellen', vak: 'biologie', pagina: 'biologie/cellen/cellenlab.html',
@@ -549,9 +550,16 @@ const LABS = [
     naam, vak: 'maatschappijleer', pagina: `maatschappijleer/${map}/index.html`,
     stappen: () => alle(stuk(lees(`site/maatschappijleer/${map}/index.html`), map === 'wetgeving' ? 'const STAPPEN=[' : 'const WALK=[', '\n];'), /^\s*\{id:'([^']+)'/gm),
     hulp: async () => (await laad(`site/maatschappijleer/${map}/uitleghulp.js`)).HULP })),
-  ...[['Grenzen door de tijd', 'tijdreislab'], ['Handelsroutes', 'handelslab'], ['Industriële revolutie', 'industriele-revolutie']].map(([naam, map]) => ({
+  ...[['Grenzen door de tijd', 'tijdreislab'], ['Handelsroutes', 'handelslab'], ['Industriële revolutie', 'industriele-revolutie'], ['Koude Oorlog', 'koude-oorlog']].map(([naam, map]) => ({
     naam, vak: 'geschiedenis', pagina: `geschiedenis/${map}/index.html`,
     stappen: async () => (await laad(`site/geschiedenis/${map}/oefenen.js`)).lessons.map(l => l.id ?? `'${l.short}' heeft geen ID`),
+    hulp: async () => (await laad(`site/geschiedenis/${map}/uitleghulp.js`)).HULP })),
+  { naam: 'Stemrecht en grondwet', vak: 'geschiedenis', pagina: 'geschiedenis/stemrecht-en-grondwet/index.html',
+    stappen: async () => (await laad('site/geschiedenis/stemrecht-en-grondwet/uitleg.js')).WALK.map(w => w.id),
+    hulp: async () => (await laad('site/geschiedenis/stemrecht-en-grondwet/uitleghulp.js')).HULP },
+  ...[['Eerste Wereldoorlog', 'eerste-wereldoorlog'], ['Interbellum en nazi-Duitsland', 'interbellum']].map(([naam, map]) => ({
+    naam, vak: 'geschiedenis', pagina: `geschiedenis/${map}/index.html`,
+    stappen: async () => (await laad(`site/geschiedenis/${map}/uitleg.js`)).WALK.map(w => w.id),
     hulp: async () => (await laad(`site/geschiedenis/${map}/uitleghulp.js`)).HULP })),
   { naam: 'Tweede Wereldoorlog en Holocaust', vak: 'geschiedenis', pagina: 'geschiedenis/tweede-wereldoorlog/index.html',
     stappen: async () => (await laad('site/geschiedenis/tweede-wereldoorlog/uitleg.js')).WALK.map(w => w.id),
