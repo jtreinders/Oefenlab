@@ -374,6 +374,15 @@ window.ONDERDELEN = [
   },
   {
     vak: "geschiedenis", onderwerp: "geschiedenis",
+    titel: "Ontdekkers, Opstand en Republiek", soort: "Lab",
+    schooltype: "beide", bouw: "onderbouw", kwaliteitsstatus: "ontwikkeling",
+    tekst: "Vaar mee met Columbus, bestuur een stad in 1572 en red Leiden met water.",
+    zoektekst: "Ontdekkingsreizen, Columbus, Vasco da Gama, Magellaan, Willem Barentsz, Nova Zembla, Cornelis de Houtman, Azteken, Reformatie, Luther, aflaat, Calvijn, protestant, katholiek, drukpers, hagenpreek, Beeldenstorm, Filips II, Alva, Willem van Oranje, Geuzen, Den Briel, Leidens ontzet, Unie van Utrecht, Plakkaat van Verlatinghe, Tachtigjarige Oorlog, Vrede van Münster, Republiek, Staten-Generaal, stadhouder, regenten, Gouden Eeuw, zeventiende eeuw, VOC, Batavia, Banda, schuilkerk, renaissance, humanisme, Erasmus, absolutisme, Lodewijk XIV. Vmbo, havo en vwo.",
+    plaatje: "img/opstand-en-republiek.jpg",
+    bestand: "geschiedenis/opstand-en-republiek/index.html"
+  },
+  {
+    vak: "geschiedenis", onderwerp: "geschiedenis",
     titel: "Slavernij en kolonisatie", soort: "Lab",
     schooltype: "beide", bouw: "onderbouw", kwaliteitsstatus: "ontwikkeling",
     tekst: "Schuif door de tijd op de kaart en onderzoek plantages, verzet en afschaffing.",
