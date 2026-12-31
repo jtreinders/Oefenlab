@@ -779,6 +779,8 @@ window.LEREN_LABS = [
   /* ---------- geschiedenis ---------- */
   { id: 'tijdvakken', titel: 'De tien tijdvakken', vak: 'geschiedenis', bestand: '../geschiedenis/tijdvakken/index.html', oefen: 'tab',
     banken: [{ bank: 'tijdvakken', ld: ['volgorde', 'eeuw', 'kenmerk', 'bron', 'indeling'] }] },
+  { id: 'middeleeuwen', titel: 'Middeleeuwen', vak: 'geschiedenis', bestand: '../geschiedenis/middeleeuwen/index.html', oefen: 'tab',
+    banken: [{ bank: 'middeleeuwen', ld: ['heren', 'geloof', 'stad', 'onrust', 'bron'] }] },
 
   { id: 'opstand-en-republiek', titel: 'Ontdekkers, Opstand en Republiek', vak: 'geschiedenis', bestand: '../geschiedenis/opstand-en-republiek/index.html', oefen: 'tab',
     banken: [{ bank: 'opstand-en-republiek', ld: ['reizen', 'reformatie', 'opstand', 'republiek', 'bronnen'] }] },
