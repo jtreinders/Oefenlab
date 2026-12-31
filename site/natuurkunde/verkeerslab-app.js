@@ -169,7 +169,7 @@ function meter(kmh, max) {
    ===================================================================== */
 function reset() { cancel(); deel = deel === 'remmen' || deel === 'veilig' ? deel : 'remmen'; lastResult = null; $('results').hidden = true; $('scrubbox').hidden = true; $('signal').className = 'signal'; $('signal').textContent = 'Wacht op het STOP-signaal'; $('phase').textContent = 'Klaar voor vertrek'; draw(0, (Number($('speed').value) || 36) / 3.6, null, {vehicle: $('vehicle').value, mist: extra.mist}); feedback('Klik op Start rit. Wacht daarna op STOP.'); }
 function start() {
-  if (deel === 'twee') return tweeStart(); if (deel === 'apk') return apkStart(); if (deel === 'botsing') return botsStart();
+  if (deel === 'twee') return tweeStart(); if (deel === 'apk') return apkStart(); if (deel === 'botsing') return botsStart(); if (deel === 'hoofdsteun') return steunStart();
   const c = config(); if (!c) return; cancel(); lastResult = null; $('results').hidden = true; $('scrubbox').hidden = true;
   const sig = JSON.stringify({...c, r: c.human ? 0 : c.r}); if (c.human && sig !== signature) { attempts = []; signature = sig; renderAttempts(); }
   if (c.human && attempts.length >= 5) { feedback('<strong>Je reeks is compleet.</strong> Bekijk de mediaan of kies Nieuwe reeks.', 'hint'); return; }
@@ -388,6 +388,42 @@ function botsUitslag(B) {
     `<p class="small">F = m · a met a = v² / (2s). Een langere afremafstand geeft een kleinere vertraging en dus een kleinere kracht. Ter vergelijking: met kreukelzone, gordel en airbag bij 50 km/h is het ongeveer ${fmt(ref / 1000, 0)} kN.</p>`;
 }
 
+/* --- hoofdsteun: van achteren aangereden --- */
+const STEUN = {
+  goed: {hoek: 9, naam: 'goed afgesteld', oordeel: 'Je nek buigt bijna niet.', uitleg: 'De hoofdsteun zit vlak achter je hoofd. Hij neemt je hoofd meteen mee naar voren.'},
+  laag: {hoek: 48, naam: 'te laag', oordeel: 'Je nek buigt ver naar achteren.', uitleg: 'De hoofdsteun duwt tegen je nek en niet tegen je hoofd. Je hoofd kantelt eroverheen.'},
+  geen: {hoek: 78, naam: 'geen hoofdsteun', oordeel: 'Je nek buigt heel ver naar achteren.', uitleg: 'Niets neemt je hoofd mee. Alleen je nek trekt het hoofd naar voren.'}
+};
+const NEK = .2, TBOTS = .1;                                   // lengte van de nek (m) en duur van de botsing (s)
+function steunStand(t, dv, soort) {                           // t = tijd na de klap in s
+  const a = dv / TBOTS, u = Math.max(0, t), auto = u < TBOTS ? .5 * a * u * u : .5 * a * TBOTS * TBOTS + dv * (u - TBOTS), v = Math.min(dv, a * u), max = STEUN[soort].hoek * Math.PI / 180;
+  const achter = Math.min(auto, NEK * Math.sin(max)), tMax = u < TBOTS ? Infinity : TBOTS + .12;
+  return {auto, v, a, hoek: Math.asin(achter / NEK) * (u > tMax ? Math.max(0, 1 - (u - tMax) / .12) : 1)};
+}
+function steunTeken(t) {
+  zet3D(false); laatsteBeeld = () => steunTeken(t);
+  const soort = $('hsteun').value, dv = Number($('hv').value) / 3.6, S = steunStand(t - .06, dv, soort), px = 230, x0 = 262, x = x0 + S.auto * px, ink = '#1d2433', grond = 262;
+  const voorraak = Math.min(0, (t - .06) * (dv * 2)) * px, geel = '#ed912b', lijn = `stroke="${ink}" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round"`;
+  let s = `<rect width="800" height="300" fill="#eef3f8"/><rect y="${grond}" width="800" height="38" fill="#9aa3ad"/>`;
+  // auto erachter: raakt de bumper en duwt mee
+  const bx = x - 196 + voorraak;
+  s += `<g transform="translate(${bx} 0)"><path d="M-230 ${grond - 22} V150 Q-150 146 -96 152 Q-20 160 -6 182 V${grond - 22} Z" fill="#1d4fd8" ${lijn}/><circle cx="-62" cy="${grond - 20}" r="27" fill="${ink}"/><circle cx="-62" cy="${grond - 20}" r="13" fill="#cbd5e1"/><rect x="-16" y="184" width="10" height="16" rx="3" fill="#fde68a" ${lijn}/></g>`;
+  // jouw auto: achterkant, vloer en dak
+  s += `<g transform="translate(${x} 0)"><path d="M-192 ${grond - 22} V176 Q-186 160 -160 156 L-110 152 L-58 62 Q-50 50 -34 50 H150 Q172 50 186 66 L236 152 L330 172 Q344 176 344 192 V${grond - 22} Z" fill="#fff" ${lijn}/><path d="M-96 150 L-50 68 H146 L214 150 Z" fill="#e0edf8" ${lijn}/><path d="M-192 ${grond - 34} H344 V${grond - 22} H-192 Z" fill="#c2410c" ${lijn}/><circle cx="-118" cy="${grond - 20}" r="27" fill="${ink}"/><circle cx="-118" cy="${grond - 20}" r="13" fill="#cbd5e1"/><circle cx="268" cy="${grond - 20}" r="27" fill="${ink}"/><circle cx="268" cy="${grond - 20}" r="13" fill="#cbd5e1"/>
+    <path d="M-4 216 H66 V200 H18 L-14 118 H-34 L-8 208 Z" fill="#5a626b" ${lijn}/>`;
+  if (soort !== 'geen') { const hy = soort === 'goed' ? 74 : 104; s += `<path d="M-26 122 L-29 ${hy + 24}" stroke="${ink}" stroke-width="5"/><rect x="-42" y="${hy}" width="20" height="34" rx="8" fill="#5a626b" ${lijn}/>`; }
+  // pop: romp vast aan de stoel, hoofd draait om de nek
+  s += `<path d="M14 196 H62 L88 226" fill="none" stroke="${ink}" stroke-width="24" stroke-linecap="round" stroke-linejoin="round"/><path d="M14 196 H62 L88 226" fill="none" stroke="${geel}" stroke-width="19" stroke-linecap="round" stroke-linejoin="round"/><path d="M-14 128 Q4 118 16 130 L30 196 Q12 208 4 200 Z" fill="${geel}" ${lijn}/><path d="M8 140 L30 166 L58 160" fill="none" stroke="${ink}" stroke-width="13" stroke-linecap="round" stroke-linejoin="round"/><path d="M8 140 L30 166 L58 160" fill="none" stroke="${geel}" stroke-width="9" stroke-linecap="round" stroke-linejoin="round"/>
+    <g transform="rotate(${(-S.hoek * 180 / Math.PI).toFixed(1)} 2 124)" data-hoek="${Math.round(S.hoek * 180 / Math.PI)}"><path d="M2 126 V104" stroke="${ink}" stroke-width="11" stroke-linecap="round"/><path d="M2 126 V104" stroke="${geel}" stroke-width="7" stroke-linecap="round"/><ellipse cx="3" cy="88" rx="17" ry="20" fill="${geel}" ${lijn}/><path d="M19 84 l7 6 l-6 3" fill="${geel}" ${lijn}/><circle cx="11" cy="83" r="2.6" fill="${ink}"/></g></g>`;
+  if (t >= .06) s += `<path d="M${Math.min(700, x + 90)} 36 h52" stroke="#b3261e" stroke-width="6"/><path d="M${Math.min(752, x + 142)} 25 l18 11 l-18 11z" fill="#b3261e"/>`;
+  $('scene').innerHTML = s; $('liveSpeed').textContent = fmt(S.v * 3.6, 0);
+}
+function steunStart() {
+  $('phase').textContent = 'Botsproef'; $('signal').className = 'signal'; $('signal').textContent = 'Slow motion: 1 seconde duurt hier 20 seconden'; $('hres').innerHTML = '';
+  const dv = Number($('hv').value) / 3.6, T = .06 + Math.min(.34, TBOTS + 1.15 / dv);
+  animStart({soort: 'steun', T, tempo: 1 / 20, teken: steunTeken, klaar: () => { const q = STEUN[$('hsteun').value]; $('hres').innerHTML = `<div class="fb ${$('hsteun').value === 'goed' ? 'good' : 'bad'}"><b>${q.oordeel}</b> ${q.uitleg}</div><p class="small">De auto kreeg in 0,1 s een snelheid van ${$('hv').value} km/h. Dat is een versnelling van ${fmt(dv / TBOTS, 0)} m/s². Je hoofd wil op zijn plaats blijven. Dat heet <b>traagheid</b>.</p>`; }});
+}
+
 /* --- veilige snelheid --- */
 const WEER = {helder: {a: 7, zicht: 120, mist: 0, tekst: 'droog en helder'}, regen: {a: 5, zicht: 80, mist: .18, tekst: 'regen'}, mist: {a: 6, zicht: 40, mist: .55, tekst: 'mist'}, ijzel: {a: 1.5, zicht: 100, mist: .05, tekst: 'ijzel'}};
 function veiligDecor() {
@@ -413,12 +449,12 @@ function veiligStart() {
    TABBLADEN EN ONDERDELEN
    ===================================================================== */
 let TAB = 'vrij', deel = 'remmen';
-const DELEN = ['remmen', 'twee', 'apk', 'botsing', 'veilig'];
+const DELEN = ['remmen', 'twee', 'apk', 'botsing', 'hoofdsteun', 'veilig'];
 function zetDeel(d, stil) {
   deel = d; $('deel').value = d; animStop();
   document.querySelectorAll('.vrijdeel').forEach(el => el.hidden = !el.id.startsWith('deel-' + d));
   const rit = d === 'remmen' || d === 'veilig';
-  $('brake').hidden = !(d === 'remmen'); $('start').textContent = {remmen: '▶ Start rit', twee: '▶ Rijd en meet', apk: '▶ Remtest', botsing: '▶ Botsproef', veilig: '▶ Rijd'}[d];
+  $('brake').hidden = !(d === 'remmen'); $('start').textContent = {remmen: '▶ Start rit', twee: '▶ Rijd en meet', apk: '▶ Remtest', botsing: '▶ Botsproef', hoofdsteun: '▶ Botsproef', veilig: '▶ Rijd'}[d];
   if (!rit) { cancel(); $('results').hidden = true; }
   if (stil) return;
   extra = {};
@@ -426,8 +462,9 @@ function zetDeel(d, stil) {
   if (d === 'twee') { tweeLabels(); $('phase').textContent = 'Afstand houden'; $('signal').className = 'signal'; $('signal').textContent = 'Stel snelheid en afstand in en kies Rijd en meet'; caption('De tweesecondenregel', 'De klok loopt van de blauwe auto bij de paal tot jouw auto bij de paal.'); }
   if (d === 'apk') { apkVoorbeeld(); $('phase').textContent = 'Remtest'; $('signal').className = 'signal'; $('signal').textContent = 'Kies de toestand en het wegdek'; caption('Remtest en wegdek', 'APK-eis: remvertraging minstens 5,8 m/s².'); }
   if (d === 'botsing') { botsTeken(0, botsWaarden()); $('phase').textContent = 'Botsproef'; $('signal').className = 'signal'; $('signal').textContent = 'Kies de veiligheidsmiddelen en start'; caption('Kreukelzone, gordel en airbag', 'Hoe langer de afremafstand, hoe kleiner de kracht.'); }
+  if (d === 'hoofdsteun') { steunTeken(0); $('hres').innerHTML = ''; $('phase').textContent = 'Van achteren aangereden'; $('signal').className = 'signal'; $('signal').textContent = 'Kies een hoofdsteun en start'; caption('De hoofdsteun', 'De stoel duwt je lijf naar voren. Wie duwt je hoofd?'); }
   if (d === 'veilig') { $('ovv').textContent = $('vv').value + ' km/h'; extra = veiligDecor(); draw(0, $('vv').value / 3.6, null, {vehicle: 'car', mist: extra.mist}); $('phase').textContent = 'Veilige snelheid'; $('signal').className = 'signal'; $('signal').textContent = 'Kies je snelheid en rijd'; caption('Een veilige snelheid', 'Kun je stoppen binnen de afstand die je kunt overzien?'); }
-  const uitleg = {twee: 'Stel je snelheid en de afstand tot je voorligger in. Kies daarna Rijd en meet.', apk: 'Kies de remmen, de banden en het wegdek. Kies daarna Remtest.', botsing: 'Kies of de auto een kreukelzone heeft en of de inzittende een gordel en een airbag heeft. Kies daarna Botsproef.', veilig: 'Kies de weg, de omstandigheden, het verkeer en je snelheid. Kies daarna Rijd.'};
+  const uitleg = {twee: 'Stel je snelheid en de afstand tot je voorligger in. Kies daarna Rijd en meet.', apk: 'Kies de remmen, de banden en het wegdek. Kies daarna Remtest.', botsing: 'Kies of de auto een kreukelzone heeft en of de inzittende een gordel en een airbag heeft. Kies daarna Botsproef.', hoofdsteun: 'Kies hoe de hoofdsteun staat. Kies daarna Botsproef en let op de nek.', veilig: 'Kies de weg, de omstandigheden, het verkeer en je snelheid. Kies daarna Rijd.'};
   if (uitleg[d]) feedback(uitleg[d]);
 }
 function caption(f, t) { $('caption').innerHTML = `<div class="f">${f}</div><div class="hand">${t}</div>`; }
@@ -443,12 +480,13 @@ function render() {
   if (TAB === 'oefen') renderOefen(); else renderUitleg();
 }
 $('deel').onchange = e => zetDeel(e.target.value);
-$('dvor').onclick = () => zetDeel(DELEN[(DELEN.indexOf(deel) + 4) % 5]); $('dvol').onclick = () => zetDeel(DELEN[(DELEN.indexOf(deel) + 1) % 5]);
+$('dvor').onclick = () => zetDeel(DELEN[(DELEN.indexOf(deel) + DELEN.length - 1) % DELEN.length]); $('dvol').onclick = () => zetDeel(DELEN[(DELEN.indexOf(deel) + 1) % DELEN.length]);
 ['tv', 'td'].forEach(id => $(id).oninput = tweeLabels);
 ['bv', 'bkreukel', 'bgordel', 'bairbag'].forEach(id => $(id).oninput = $(id).onchange = () => { $('obv').textContent = $('bv').value + ' km/h'; if (!anim) botsTeken(0, botsWaarden()); $('bres').innerHTML = ''; });
 ['aremmen', 'abanden', 'aweg'].forEach(id => $(id).onchange = () => { $('afb').className = 'fb'; $('afb').textContent = ''; if (!run && deel === 'apk') apkVoorbeeld(); });
 ['vweg', 'vweer', 'vverkeer', 'vv'].forEach(id => $(id).oninput = $(id).onchange = () => { $('ovv').textContent = $('vv').value + ' km/h'; $('vfb').className = 'fb'; $('vfb').textContent = ''; if (!run) { extra = veiligDecor(); draw(0, $('vv').value / 3.6, null, {vehicle: 'car', mist: extra.mist}); } });
-$('vgo').onclick = veiligStart; $('tgo').onclick = tweeStart; $('ago').onclick = apkStart; $('bgo').onclick = botsStart;
+$('vgo').onclick = veiligStart; $('tgo').onclick = tweeStart; $('ago').onclick = apkStart; $('bgo').onclick = botsStart; $('hgo').onclick = steunStart;
+['hsteun', 'hv'].forEach(id => $(id).oninput = $(id).onchange = () => { $('ohv').textContent = $('hv').value + ' km/h'; $('hres').innerHTML = ''; if (deel === 'hoofdsteun') { animStop(); steunTeken(0); } });
 
 /* =====================================================================
    OEFENEN – leerpad + de zeven onderzoeken
@@ -517,6 +555,9 @@ const MAAK = {
       ['Waarvoor dient de kreukelzone van een auto?', ['De voorkant vervormt en maakt de remweg bij de botsing langer, zodat de krachten kleiner worden.', 'De auto wordt lichter.', 'De kreukelzone beschermt de motor.'], 0, 'Wat gebeurt er met de afremafstand?', 'De kreukelzone vervormt. Daardoor duurt het afremmen langer en over een grotere afstand: de vertraging en de kracht worden kleiner.'],
       ['Waarom mag de kooiconstructie juist níet vervormen?', ['Hij vormt een beschermende schil om de inzittenden heen.', 'Dan wordt de auto sneller.', 'Dan is de auto goedkoper.'], 0, 'Waar zitten de inzittenden?', 'De kooi is het stevige deel rond de inzittenden. Hij moet heel blijven, zodat er ruimte overblijft.'],
       ['Wat doet een veiligheidsgordel bij een botsing?', ['Hij houdt je tegen, zodat je samen met de auto zo geleidelijk mogelijk afremt.', 'Hij laat je sneller uitstappen.', 'Hij maakt de kreukelzone groter.'], 0, 'Wat gebeurt er zonder gordel?', 'Zonder gordel schiet je naar voren en klap je tegen het stuur. Met gordel rem je samen met de auto af en worden de krachten over je lichaam verdeeld.'],
+      ['Wat doet een hoofdsteun?', ['Hij neemt je hoofd mee als je van achteren wordt aangereden.', 'Hij houdt je tegen als je van voren botst.', 'Hij maakt de kreukelzone groter.'], 0, 'Welke kant beweegt je lijf op als er een auto achterop rijdt?', 'De stoel duwt je lijf naar voren. De hoofdsteun duwt je hoofd mee. Daardoor buigt je nek niet ver naar achteren.'],
+      ['Je wordt van achteren aangereden. Waarom blijft je hoofd eerst achter?', ['Je hoofd wil op zijn plaats blijven: dat is traagheid.', 'De klap duwt je hoofd naar achteren.', 'De gordel trekt je hoofd naar achteren.'], 0, 'Is er meteen iets dat je hoofd naar voren duwt?', 'De stoel duwt alleen je lijf naar voren. Je hoofd heeft massa en is traag. Het komt pas mee als de nek of de hoofdsteun het meeneemt.'],
+      ['Hoe stel je een hoofdsteun goed af?', ['Op de hoogte van je hoofd, zo dicht mogelijk erachter.', 'Op de hoogte van je nek, zo laag mogelijk.', 'Zo ver mogelijk van je hoofd.'], 0, 'De steun moet je hoofd meenemen en niet je nek.', 'De hoofdsteun moet achter je hoofd zitten en er dichtbij. Zit hij te laag, dan kantelt je hoofd eroverheen.'],
       ['Waarom is een airbag zacht?', ['Je hoofd remt dan af over een grotere afstand: de kracht wordt kleiner.', 'Zodat hij sneller opblaast.', 'Zodat hij niet kapot gaat.'], 0, 'Vergelijk met tegen het harde stuur klappen.', 'In de airbag rem je af over een paar decimeter in plaats van een paar centimeter. De vertraging en de kracht worden veel kleiner.']]);
     return {ask: q[0], big: 'Kies het goede antwoord.', t: q[4].split('.')[0], beeld: {speed: 50}, stappen: [mc('Kies.', q[1], q[1][q[2]], q[3], q[4])]}; },
 };
@@ -667,6 +708,7 @@ const WALK = [
   {id: 'veilige-snelheid', t: '6. Veilige snelheid en APK', p: 'Een veilige snelheid hangt af van het <b>soort weg</b>, het <b>andere verkeer</b> en de <b>omstandigheden</b>. Bij de APK controleert de garage de banden (grip) en de remmen: de remvertraging moet minstens <b>5,8 m/s²</b> zijn. Op ijzel remt de auto veel slechter.', doe: () => { zetDeel('apk', true); $('aweg').value = '1'; apkStart(); }},
   {id: 'kreukelzone', t: '7. Kreukelzone en kooi', p: 'De voor- en achterkant van een auto vervormen bij een botsing: de <b>kreukelzone</b>. Zo wordt de ‘remweg’ bij de botsing langer en de kracht kleiner. De <b>kooiconstructie</b> om de inzittenden vervormt juist niet.', doe: botsUitleg},
   {id: 'gordel', t: '8. Gordel en airbag', p: 'Zonder gordel schiet je naar voren en klap je tegen het stuur: je remt af over een paar centimeter. De <b>gordel</b> en de <b>airbag</b> laten je zo geleidelijk mogelijk afremmen en verdelen de kracht over je lichaam. <span class="formule">F = m · a</span>', doe: () => { zetDeel('botsing', true); $('bgordel').checked = false; $('bairbag').checked = false; botsStart(); }},
+  {id: 'hoofdsteun', t: '9. De hoofdsteun', p: 'Rijdt er een auto achterop, dan duwt de stoel je lijf naar voren. Je hoofd blijft door <b>traagheid</b> achter. Je nek kan dan ver naar achteren buigen. Dat geeft vaak klachten: een <b>whiplash</b>. De <b>hoofdsteun</b> neemt je hoofd meteen mee. Zet hem achter je hoofd, niet achter je nek.', doe: () => { zetDeel('hoofdsteun', true); $('hsteun').value = 'laag'; $('hv').value = 15; $('ohv').textContent = '15 km/h'; steunStart(); }},
   {id: 'botsingstijd', vwo: true, t: 'Vwo 3: botsingstijd', p: 'Bij een botsing verandert de snelheid in heel korte tijd. De gemiddelde kracht is <span class="formule">F = m · Δv / Δt</span>. De massa en de snelheidsverandering liggen vast. Een kreukelzone, gordel, airbag of vangnet maakt <b>Δt</b> groter, dus de kracht kleiner. Een helm doet twee dingen: het schuim maakt Δt groter en de schaal verdeelt de kracht over een groter oppervlak, zodat de druk <span class="formule">p = F / A</span> kleiner wordt.', doe: botsUitleg},
   {id: 'remweg-v2', vwo: true, t: 'Vwo 3: remweg met v²', p: 'Combineer de stappen van de remweg: remweg = v<sub>gem</sub> · t = (v / 2) · (v / a). Dat geeft <span class="formule">remweg = v² / (2a)</span>. Twee keer zo snel: vier keer zo’n lange remweg. Drie keer zo snel: negen keer.', doe: () => uitlegRit(100, 1, 5)},
 ];
@@ -703,7 +745,7 @@ function interrupted() { if (run) { if (run.c.human && run.r === null) { cancel(
 document.addEventListener('visibilitychange', () => { if (document.hidden) interrupted(); }); window.addEventListener('blur', interrupted);
 
 /* ---------- start ---------- */
-applyVehicle('car'); syncSettings(); renderAttempts(); $('obv').textContent = $('bv').value + ' km/h'; $('ovv').textContent = $('vv').value + ' km/h';
+applyVehicle('car'); syncSettings(); renderAttempts(); $('obv').textContent = $('bv').value + ' km/h'; $('ohv').textContent = $('hv').value + ' km/h'; $('ovv').textContent = $('vv').value + ' km/h';
 const NIVEAUS = [{id: 'tl', naam: 'vmbo-TL', ook: ['vmbo']}, {id: 'vwo', naam: 'vwo 3', ook: ['vwo3'], extra: 'botsingstijd, helm en druk, en de remweg met v²'}];
 function zetNiv(n, opslaan) {
   VWO = n === 'vwo'; document.body.classList.toggle('niv-vwo', VWO);

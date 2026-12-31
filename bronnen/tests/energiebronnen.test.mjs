@@ -39,3 +39,9 @@ test('elke uitlegstap heeft een beeld', () => {
   for (const w of WALK) for (const t of [0, .4, 3, 6, 8.8]) { const T = teken(w.b); assert.doesNotMatch(T.vast + (T.los ? T.los(t) : ''), /NaN|undefined/); assert.ok(T.label.length > 20); }
   assert.ok(!K.levelsVoor('vmbo').some(l => l.id === 'meer') && K.levelsVoor('hv').some(l => l.id === 'meer'));
 });
+test('koelwater: opwarming, zuurstof en grenzen', () => {
+  assert.ok(K.opwarming(60) > 3.5 && K.opwarming(60) < 3.7); assert.ok(K.opwarming(120) < K.opwarming(60));
+  assert.ok(Math.abs(K.zuurstof(20) - 9.1) < .1); assert.ok(K.zuurstof(28) < K.zuurstof(20));
+  assert.equal(K.teWarm(60, 15), true); assert.equal(K.teWarm(400, 15), false); assert.equal(K.teWarm(400, 27.9), true);
+  for (const q of [40, 400]) assert.doesNotMatch(teken({scene: 'koelwater', q, T: 22}).vast, /NaN|undefined/);
+});

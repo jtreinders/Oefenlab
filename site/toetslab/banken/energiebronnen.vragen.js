@@ -15,6 +15,7 @@ TOETSLAB.add({
   {id:'dichtheid',t:'Je kunt uitleggen wat energiedichtheid is en ermee rekenen.',lab:L},
   {id:'opslag',t:'Je kunt manieren van opslag vergelijken en het verlies berekenen.',lab:L},
   {id:'kiezen',t:'Je kunt voordelen en nadelen van energiebronnen tegen elkaar afwegen.',lab:L},
+  {id:'milieu',t:'Je kunt uitleggen wat koelwater van een centrale met een rivier doet.',lab:L},
   {id:'meer',t:'Je kunt berekenen hoeveel energie je opslaat in een stuwmeer.',lab:L},
  ],
  vragen:[
@@ -42,6 +43,9 @@ TOETSLAB.add({
  {id:'eb22',rtti:'R',ld:'kiezen',type:'mc',q:'Welk nadeel hoort bij een kerncentrale?',opts:['Er ontstaat radioactief afval.','Er komt veel CO₂ vrij bij het splijten.','Hij werkt alleen als het waait.','Hij heeft elke dag heel veel brandstof nodig.'],a:0,uitleg:'Een kerncentrale geeft weinig CO₂ en gebruikt weinig brandstof.'},
  {id:'eb23',rtti:'T1',ld:'kiezen',type:'getal',q:'Een kolencentrale geeft 820 g CO₂ per kWh, een windturbine 11 g per kWh. Een gezin gebruikt 3000 kWh per jaar. Hoeveel kilogram CO₂ scheelt het als alle stroom van wind komt?',a:2427,tol:25,eenheid:'kg',uitleg:'820 − 11 = 809 g per kWh. 809 · 3000 = 2 427 000 g = 2427 kg.'},
  {id:'eb24',rtti:'T2',ld:'kiezen',type:'mc',q:'Een eiland wil alle stroom uit zon en wind halen. Wat heeft het eiland daarnaast in elk geval nodig?',opts:['opslag, voor donkere en windstille uren','een ketel om stoom te maken','een kolenmijn','een extra generator in elk zonnepaneel'],a:0,uitleg:'Zon en wind leveren niet op elk moment. Met opslag overbrug je die uren.'},
+ {id:'eb28',rtti:'R',ld:'milieu',type:'mc',q:'Een centrale loost warm koelwater in een rivier. Hoe heet dat?',opts:['thermische verontreiniging','chemische verontreiniging','luchtverontreiniging','geluidsoverlast'],a:0,uitleg:'Het water is niet vies, maar wel warmer. Dat heet thermische verontreiniging.'},
+ {id:'eb29',rtti:'T1',ld:'milieu',type:'mc',q:'Waarom is warm rivierwater slecht voor vissen?',opts:['Er kan minder zuurstof in oplossen.','Er zit meer zuurstof in.','Het water wordt zout.','Het water stroomt niet meer.'],a:0,uitleg:'In warm water lost minder zuurstof op. Vissen krijgen het dan benauwd.'},
+ {id:'eb30',rtti:'T2',ld:'milieu',type:'mc',q:'In een droge, warme zomer moet een centrale aan de rivier minder stroom maken. Wat is de reden?',opts:['Er stroomt weinig water, dus het koelwater maakt de rivier te warm.','De brandstof brandt slechter als het warm is.','De generator werkt alleen in de winter.','Er is geen water nodig om te koelen.'],a:0,uitleg:'Met weinig water stijgt de temperatuur sneller. De rivier mag niet te warm worden.'},
  {id:'eb25',rtti:'R',niv:H,ld:'meer',type:'mc',q:'Je pompt twee keer zoveel water naar een twee keer zo hoog meer. Hoeveel keer zo groot wordt de opgeslagen energie?',opts:['4 keer','2 keer','8 keer','Die blijft gelijk.'],a:0,uitleg:'E = m · g · h. Twee keer m en twee keer h geeft 2 · 2 = 4 keer.'},
  {id:'eb26',rtti:'T1',niv:H,ld:'meer',type:'getal',q:'In een stuwmeer ligt 1000 ton water op 200 m hoogte. Neem g = 9,81 m/s². Bereken de zwaarte-energie in kWh.',a:545,tol:8,eenheid:'kWh',uitleg:'E = 1,000·10⁶ · 9,81 · 200 = 1,96·10⁹ J. Delen door 3,6·10⁶ geeft 545 kWh.'},
  {id:'eb27',rtti:'T2',niv:H,ld:'meer',type:'getal',q:'Een huis heeft ’s nachts 5,0 kWh nodig. Hoeveel ton water moet daarvoor 100 m omlaag? Reken zonder verlies, met g = 9,81 m/s².',a:18.35,tol:0.4,eenheid:'ton',uitleg:'E = 5,0 · 3,6·10⁶ = 1,8·10⁷ J. m = E/(g · h) = 1,8·10⁷/981 = 1,83·10⁴ kg. Dat is 18 ton.'}

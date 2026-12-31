@@ -1,5 +1,5 @@
 /* Sensoren en automaten – het beeld. Geen DOM. Elke meetwaarde en elke spanning komt uit kern.js. */
-import {SYS, SOORTEN, OPDRACHT, SENSOR, VERWERKER, BAND, BANDL, U0, dag, licht, ldr, ntc, deler, ohm, basis, RB, ijk, adc, trede, bin, komma as k} from './kern.js';
+import {SYS, SOORTEN, OPDRACHT, SENSOR, SNAAM, UD, RL, dimmer, VERWERKER, BAND, BANDL, U0, dag, licht, ldr, ntc, deler, ohm, basis, RB, ijk, adc, trede, bin, komma as k} from './kern.js';
 import {INKT, VAK, BLAUW, GRIJS, GROEN, LICHT, LUCHT, ZACHT, TAU, f, tx, lijn, stip, bol, pijl, stap} from '../../gedeeld/tekenbouw.js';
 const reeks = (n, g) => Array.from({length: n}, (_, i) => g(i)), GEEL = '#fde68a', RAND = `stroke="${INKT}" stroke-width="2.2" stroke-linejoin="round" stroke-linecap="round"`, klem = (x, a = 0, b = 1) => Math.max(a, Math.min(b, x)), mod = (x, m) => (x % m + m) % m;
 const g = (x, y, h, s = 1) => `<g transform="translate(${f(x)} ${f(y)}) scale(${s})">${h}</g>`, rh = (x, y, b, h, v = '#fff', r = 5) => `<rect x="${f(x)}" y="${f(y)}" width="${f(b)}" height="${f(h)}" rx="${r}" fill="${v}" ${RAND}/>`;
@@ -21,6 +21,8 @@ export const PLAAT = {
   sirene: (aan, t = 0) => `<path d="M-15 16v-16a15 15 0 0 1 30 0v16z" fill="${aan && mod(t, .8) < .5 ? '#e5484d' : aan ? LICHT : '#fff'}" ${RAND}/><rect x="-22" y="16" width="44" height="10" rx="2" fill="${GRIJS}" ${RAND}/>${aan ? `<path d="M-23 -14q-8 9 0 20M23 -14q8 9 0 20M-31 -20q-12 15 0 31M31 -20q12 15 0 31" fill="none" stroke="${VAK}" stroke-width="3" stroke-linecap="round"/>` : ''}`,
   motor: (aan, t = 0) => `<rect x="-28" y="-18" width="42" height="36" rx="6" fill="${GRIJS}" ${RAND}/><rect x="14" y="-4" width="12" height="8" fill="#fff" ${RAND}/><g transform="translate(28 0) scale(1 ${f(aan ? Math.cos(t * 9) : 1)})"><rect x="-3" y="-15" width="6" height="30" rx="3" fill="${VAK}" ${RAND}/></g>${tx(-7, 7, 'M', 'middle', 20)}`,
   pomp: (aan, t = 0) => `<circle r="22" fill="#fff" ${RAND}/><path d="M-10 -13L15 0L-10 13z" fill="${aan ? BLAUW : GRIJS}" ${RAND}/><path d="M22 0H33V9" fill="none" ${RAND}/>${aan ? reeks(3, i => { const u = mod(t * 1.4 + i / 3, 1); return `<circle cx="33" cy="${f(12 + 22 * u)}" r="3.4" fill="${BLAUW}"/>`; }).join('') : ''}`,
+  micro: () => `<path d="M-14 -8a14 14 0 0 1 28 0v12a14 14 0 0 1 -28 0z" transform="translate(0 -8)" fill="#cdd5df" ${RAND}/><path d="M-13 -18H13M-14 -10H14M-14 -2H14" stroke="${INKT}" stroke-width="1.6"/><path d="M-21 -8v4a21 21 0 0 0 42 0v-4M0 17V31M-13 31H13" fill="none" ${RAND}/>`,
+  disco: (aan, t = 0) => { const u = mod(t, 1.4) < .8; return `${aan && u ? `<path d="M-14 6L-34 40H-8zM14 6L34 40H8zM0 8L-9 42H9z" fill="#ffe28a" ${RAND}/>` : ''}<path d="M-22 -26H22" ${RAND} stroke-width="4"/><path d="M-10 -26V-14M10 -26V-14" ${RAND}/><path d="M-14 -14H14L20 8H-20z" fill="${aan && u ? VAK : GRIJS}" ${RAND}/>`; },
   scherm: (aan, t, w) => `<rect x="-33" y="-20" width="66" height="40" rx="5" fill="#d7e6d0" ${RAND}/>${tx(0, 7, w || '', 'middle', 18)}`
 };
 const KLEIN = {'magneetcontact': 'magneetcontact', 'temperatuursensor': 'temperatuur-|sensor', 'bewegingssensor': 'bewegings-|sensor'}, regels = (x, y, t, m = 14, c = INKT) => t.split('|').map((q, i) => tx(x, y + i * m * 1.2, q, 'middle', m, c)).join('');
@@ -55,7 +57,7 @@ const S = {
   /* Eén sensor groot. geheim: alleen een vraagteken. */
   sensor(B) {
     if (B.geheim) return {vast: rh(130, 60, 220, 180, '#eef4fc', 12) + tx(240, 172, '?', 'middle', 70), label: 'Een leeg vak met een vraagteken.', legenda: []};
-    return {vast: rh(130, 60, 220, 180, '#eef4fc', 12) + g(240, 144, PLAAT[B.id](), 1.9) + tx(240, 274, ({...SENSOR, vocht: 'vochtsensor', kracht: 'krachtsensor'})[B.id], 'middle', 19), label: `Een ${({...SENSOR, vocht: 'vochtsensor', kracht: 'krachtsensor'})[B.id]}.`, legenda: []};
+    return {vast: rh(130, 60, 220, 180, '#eef4fc', 12) + g(240, 144, PLAAT[B.id](), 1.9) + tx(240, 274, SNAAM[B.id], 'middle', 19), label: `Een ${SNAAM[B.id]}.`, legenda: []};
   },
   /* Schaal met één of twee grenzen en de meetwaarde. */
   grens(B) {
@@ -73,6 +75,16 @@ const S = {
       + `<rect x="178" y="194" width="24" height="64" fill="#fff" ${RAND}/>` + tx(214, 222, 'R', 'start', 17) + tx(214, 242, ohm(B.R), 'start', 15, ZACHT) + tx(118, 124, w, 'middle', 15)
       + `<rect x="360" y="${y1 - h}" width="52" height="${h}" fill="#dbe7fb" ${RAND}/>` + (geh ? `<rect x="360" y="${y1 - h}" width="52" height="${h}" fill="#fff" ${RAND}/>` + tx(386, 188, '?', 'middle', 34) : `<rect x="360" y="${f(y1 - hu)}" width="52" height="${f(hu)}" fill="${LICHT}" ${RAND}/>` + (hu < h - 22 ? tx(420, (y1 - h + y1 - hu) / 2 + 6, `${k(U0 - U)} V`, 'start', 15) : '') + (hu > 20 ? tx(420, y1 - hu / 2 + 6, `${k(U)} V`, 'start', 15) : '')) + tx(386, y1 - h - 12, 'samen 5 V', 'middle', 15) + (geh ? '' : tx(352, y1 - 4, 'over R', 'end', 14, VAK) + tx(352, y1 - h + 14, l ? 'over de LDR' : 'over de NTC', 'end', 14, BLAUW));
     return {vast, los: t => langs(Q, t, 14, klem(I * 1e3 / .45, .03, 1.4) * 60), eind: 0, label: `Een ${l ? 'LDR' : 'NTC'} en een vaste weerstand van ${ohm(B.R)} in serie op 5 volt.${w ? ` Het is ${w}.` : ''}${geh ? ' De verdeling van de spanning is verborgen.' : ` De sensor heeft ${ohm(Rs)}. Over de vaste weerstand staat ${k(U)} volt.`}`, legenda: [[BLAUW, 'stroom']]};
+  },
+  /* Dimmer: lamp in serie met een regelbare weerstand. Hoe meer weerstand, hoe minder stroom en licht. */
+  dimmer(B) {
+    const {I, P} = dimmer(B.R), geh = B.geheim, hel = geh ? 0 : klem(P / (UD * UD / RL)), yT = 60, yB = 270, xL = 70, xR = 400, u = klem(B.R / 100), xw = 176 + 112 * u;
+    const vast = lijn([[xL, 158], [xL, yT], [176, yT]], INKT, 2.6) + lijn([[288, yT], [xR, yT], [xR, 138]], INKT, 2.6) + lijn([[xR, 192], [xR, yB], [xL, yB], [xL, 172]], INKT, 2.6) + lijn([[xL - 18, 158], [xL + 18, 158]], INKT, 3) + lijn([[xL - 9, 172], [xL + 9, 172]], INKT, 6) + tx(xL + 28, 170, `${UD} V`, 'start', 16)
+      + `<rect x="176" y="${yT - 13}" width="112" height="26" fill="#fff" ${RAND}/><rect x="176" y="${yT - 13}" width="${f(112 * u)}" height="26" fill="${LICHT}"/><rect x="176" y="${yT - 13}" width="112" height="26" fill="none" ${RAND}/>` + pijl(196, yT + 34, 74, -66, INKT, 3) + tx(232, yT + 62, `dimmer: ${k(B.R)} Ω`, 'middle', 17, VAK)
+      + g(232, 192, `<circle r="32" fill="#e8ecf3" ${RAND}/><g transform="rotate(${f(135 - 270 * u)})"><path d="M0 -8V-26" stroke="${VAK}" stroke-width="6" stroke-linecap="round"/></g>`) + tx(190, 236, 'zwak', 'end', 14, ZACHT) + tx(274, 236, 'fel', 'start', 14, ZACHT)
+      + tx(xR - 42, 172, `${RL} Ω`, 'end', 16) + tx(xR - 42, 152, 'lamp', 'end', 16) + tx(232, 306, geh ? 'I = ? A' : `I = ${k(+I.toFixed(2))} A`, 'middle', 19, BLAUW)
+      + (hel > .02 ? `<circle cx="${xR}" cy="165" r="${f(32 + 26 * hel)}" fill="#ffd34d" opacity="${f(.15 + .55 * hel)}"/>` : '') + g(xR, 165, `<circle r="27" fill="${geh ? '#fff' : `rgb(255,${Math.round(255 - 29 * hel)},${Math.round(255 - 160 * hel)})`}" ${RAND}/><path d="M-19 -19L19 19M19 -19L-19 19" ${RAND}/>`) + (geh ? tx(xR + 44, 172, '?', 'start', 24) : '');
+    return {vast, los: t => geh ? '' : langs([[xL, 158], [xL, yT], [xR, yT], [xR, yB], [xL, yB], [xL, 158]], t, 18, 170 * I + 6, 4.4), eind: 1, label: `Een lamp van ${RL} ohm in serie met een regelbare weerstand van ${k(B.R)} ohm op ${UD} volt.${geh ? '' : ` De stroom is ${k(+I.toFixed(2))} ampère. De lamp brandt ${hel > .7 ? 'fel' : hel > .2 ? 'half' : 'zwak'}.`}`, legenda: geh ? [] : [[BLAUW, 'stroom']]};
   },
   /* Schemerschakeling met een transistor als schakelaar. */
   transistor(B) {

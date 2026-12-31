@@ -26,3 +26,8 @@ for (const n of K.NIVEAUS) test(`vragen ${n.id}: antwoorden kloppen, opties unie
 test('elke uitlegstap, elk systeem en elk ontwerp is te tekenen', () => {
   for (const w of WALK) goed(w.b); for (const id in K.SYS) for (const aan of [0, 1]) goed({scene: 'keten', id, aan}); for (const s in K.SENSOR) for (const a in K.ACTUATOR) for (const op in K.OPDRACHT) goed({scene: 'dag', o: K.ontwerp(op, {s, a, v: 'gewoon', r: 'boven'})}); for (const n of [2, 3, 4, 6]) goed({scene: 'adc', n});
 });
+test('dimmer: meer weerstand geeft minder stroom en vermogen', () => {
+  assert.equal(K.dimmer(24).I, .25); assert.equal(K.dimmer(24).P, 1.5); assert.equal(K.dimmer(0).P, 6);
+  for (let R = 1; R <= 100; R++) assert.ok(K.dimmer(R).P < K.dimmer(R - 1).P);
+  assert.doesNotMatch(teken({scene: 'dimmer', R: 24}).vast, /NaN|undefined/);
+});

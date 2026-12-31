@@ -12,6 +12,8 @@ export const WALK = [
     b: {scene: 'keten', id: 'zon'}, zie: 'Geen zon betekent meteen geen stroom.'},
   {id: 'brandstof', t: 'Hoeveel energie zit er in een brandstof?', p: 'De <b>verbrandingswarmte</b> zegt hoeveel energie vrijkomt als je 1 kg, 1 liter of 1 m³ verbrandt. Bij aardgas is dat 32 MJ per m³. Uit 3 m³ komt dus 32 · 3 = <b>96 MJ</b>. Eén megajoule (MJ) is een miljoen joule.',
     b: {scene: 'brandstof', id: 'aardgas', n: 3}, zie: 'Drie blokken gas, drie keer 32 MJ.'},
+  {id: 'koelwater', t: 'Een centrale maakt de rivier warm', p: 'Na de turbine moet de stoom weer water worden. Daarvoor is <b>koelwater</b> nodig, vaak uit een rivier. Dat water komt warmer terug. In warm water zit minder <b>zuurstof</b>. Dat is slecht voor vissen. Zo’n opwarming heet <b>thermische verontreiniging</b>. Daarom zijn er grenzen: hoogstens 3 °C erbij en nooit boven 28 °C.',
+    b: {scene: 'koelwater', q: 60, T: 22}, zie: 'Kijk waar de vissen zwemmen: voor of na de centrale.'},
   {id: 'co2', t: 'CO₂ eerlijk vergelijken', p: 'Bij verbranden van fossiele brandstof komt <b>CO₂</b> vrij. Dat versterkt het broeikaseffect. Een windturbine stoot tijdens het draaien niets uit. Bij het bouwen wel. Daarom tel je de <b>hele levensduur</b> mee en deel je door alle stroom die hij maakt.',
     b: {scene: 'staven', wat: 'co2'}, zie: 'Per kilowattuur geeft kolen het meeste CO₂.'},
   {id: 'dag', t: 'De zon schijnt niet als jij kookt', p: 'Zonnepanelen leveren het meest rond het middaguur. Een huis gebruikt juist ’s avonds veel. Zonder opslag koop je ’s avonds stroom van het net, terwijl je overdag over had. Met een <b>accu</b> bewaar je een deel.',
