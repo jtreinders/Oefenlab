@@ -1,0 +1,171 @@
+<!DOCTYPE html>
+<html lang="nl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Slavernij en kolonisatie – plantages, verzet en afschaffing | Oefenlab</title>
+<link rel="canonical" href="https://jtreinders.nl/geschiedenis/slavernij-en-kolonisatie/index.html">
+<meta name="description" content="Schuif door de tijd op de kaart, bekijk een plantage van dichtbij en onderzoek echte schilderijen over slavernij, verzet en afschaffing.">
+<link rel="stylesheet" href="../../gedeeld/oefenlab.css">
+<link rel="stylesheet" href="../../gedeeld/lab.css">
+<link rel="stylesheet" href="../../gedeeld/stappenlab.css">
+<link rel="icon" href="data:,">
+<script src="../../gedeeld/vraag-in-beeld.js"></script>
+<script src="../../gedeeld/onderwijsvisie.js" defer></script>
+</head>
+<body data-vak="geschiedenis">
+<div class="wrap">
+  <header class="top">
+    <div style="min-width:0"><h1 class="logo">Slavernij en kolonisatie <small>van 1600 tot nu</small></h1><oefenlab-visie></oefenlab-visie></div>
+    <span class="score" id="score" aria-live="polite"></span>
+    <div class="nivwrap"><span>niveau</span><div class="seg" id="niv" role="group" aria-label="Niveau"></div></div>
+    <nav class="tabs" role="tablist" aria-label="Werkvorm">
+      <button type="button" role="tab" data-tab="vrij" aria-selected="true">Vrij proberen</button>
+      <button type="button" role="tab" data-tab="uitleg" aria-selected="false">Uitleg</button>
+      <button type="button" role="tab" data-tab="oefen" aria-selected="false">Oefenen</button>
+    </nav>
+    <a class="leren-link" href="../../leren/index.html?lab=slavernij-en-kolonisatie">Zo leer je dit</a>
+  </header>
+
+  <div class="layout">
+    <main class="left" id="left"></main>
+    <aside class="viewer-card" aria-label="Beeld">
+      <div class="stage" id="stage"><svg id="beeld" viewBox="0 0 480 330" role="img" aria-label="Wereldkaart met Nederlandse koloniën"></svg></div>
+      <div class="vbar"><button type="button" class="chipbtn" id="pauze" aria-pressed="false">Pauzeren</button></div>
+      <div class="legend plegend" id="legenda"></div>
+      <div class="caption" id="caption" aria-live="polite"></div>
+    </aside>
+  </div>
+
+  <details class="card docent uitklap">
+    <summary>Voor de docent: niveaus, keuzes en bronnen</summary>
+    <p><b>Vooraf.</b> Dit onderwerp kan leerlingen persoonlijk raken. Zeg vooraf dat er geweld en racisme in voorkomen. Vraag een leerling niet om namens een groep te spreken.</p>
+    <p><b>Toon.</b> Het lab heeft geen rollenspel, geen schokkende beelden en geen sommen met mensen als lading. Geweld staat er kort en feitelijk in. Bij Banda en bij de straffen op de plantage geeft de hulpknop bewust geen vergelijking.</p>
+    <p><b>Woorden.</b> De teksten spreken van ‘tot slaaf gemaakte mensen’ en leggen die keuze één keer uit. ‘Driehoekshandel’ staat erin als begrip, met uitleg waarom het woord misleidt.</p>
+    <p><b>Niveaus.</b> Havo/vwo krijgt er standplaatsgebondenheid, het cultuurstelsel en vragen over tegenstrijdige bronnen bij.</p>
+    <p><b>Kaart.</b> De punten laten de belangrijkste gebieden zien, niet alle. De jaren zijn die van het Nederlandse bestuur of fort. Bij Banda en Java loopt de lijn door van de VOC tot de erkenning van Indonesië in 1949; de Britten waren er tussendoor kort de baas, en Japan van 1942 tot 1945.</p>
+    <p><b>Aantallen.</b> <a href="https://legacy.slavevoyages.org/assessment/estimates">SlaveVoyages, schattingen</a>: mensen die in Afrika aan boord werden gedwongen, per vlag. Voor Azië is de schatting 660.000 tot 1.135.000, van historicus Matthias van Rossum.</p>
+    <p><b>Plantage.</b> De tekening is een voorbeeld en niet op schaal. De gegevens over Palmeneribo, Mingo en Wally komen uit Frank Dragtenstein, <a href="https://www.dbnl.org/tekst/_oso001200401_01/_oso001200401_01_0021.php">OSO, jaargang 23 (2004)</a>. In het echt stonden de gebouwen verder uit elkaar.</p>
+    <p><b>Mensen.</b> Van de meeste mensen bestaat geen portret. Daarom staat er een teken bij hun verhaal. Dat Surapati op het schilderij van Jacob Coeman staat, is waarschijnlijk maar niet zeker.</p>
+    <p><b>Afschaffing.</b> De cijfers over vrijgemaakte mensen en de betalingen komen van het <a href="https://www.cbs.nl/">CBS</a> en het <a href="https://www.nationaalarchief.nl/">Nationaal Archief</a>. Bronnen noemen 45.000 tot 47.000 mensen. In Nederlands-Indië duurde de afschaffing buiten het directe bestuur nog tot in de twintigste eeuw.</p>
+    <p><b>Verder lezen.</b> <a href="https://www.canonvannederland.nl/nl/slavernij">Canon van Nederland, Slavernij</a> en de <a href="https://www.rijksoverheid.nl/">toespraak over Tula van 3 oktober 2023</a> (woorden van Tula, opgeschreven door pater Schinck).</p>
+    <p><b>Kaartondergrond:</b> <a href="https://www.naturalearthdata.com/">Natural Earth</a> (publiek domein). De tekeningen zijn van Oefenlab. De straat bij ‘Sporen van nu’ is verzonnen.</p>
+  </details>
+  <details class="card docent uitklap">
+    <summary>Bronnen van de foto’s</summary>
+    <!-- fotobronnen --><ul>
+      <li>Een landschap met palmen en een hut. Enkele mensen zitten op de grond. In de verte staat klein een groot huis. Dirk Valkenburg (Rijksmuseum), publiek domein, bijgesneden (<a href="https://www.rijksmuseum.nl/nl/collectie/SK-A-4075">bron</a>).</li>
+      <li>Een tekening van een groot bakstenen huis met twee verdiepingen, een schuur en rijen fruitbomen. Dirk Valkenburg (Rijksmuseum), publiek domein (<a href="https://www.rijksmuseum.nl/nl/collectie/RP-T-1905-107">bron</a>).</li>
+      <li>Een rijke man, zijn vrouw en twee dochters in dure kleren. Rechts achter hen staan een man en een vrouw in de schaduw met een mand fruit. Jacob Coeman (Rijksmuseum), publiek domein (<a href="https://www.rijksmuseum.nl/nl/collectie/SK-A-4062">bron</a>).</li>
+      <li>Een oude kaart van Suriname. Langs de rivieren liggen honderden witte vakjes: de plantages. Alexander de Lavaux en Hendrik de Leth (Rijksmuseum), publiek domein (<a href="https://www.rijksmuseum.nl/nl/collectie/NG-478">bron</a>).</li>
+      <li>Een kijkkast met poppetjes van zwarte mannen en vrouwen. Zij dansen en maken muziek onder een groot afdak van palmbladeren. Gerrit Schouten (Rijksmuseum), publiek domein (<a href="https://www.rijksmuseum.nl/nl/collectie/NG-2005-24">bron</a>).</li>
+      <li>Een kijkkast met een rij houten huizen langs het water in Paramaribo. Er varen boten en er lopen mensen op de kade. Gerrit Schouten (Rijksmuseum), publiek domein (<a href="https://www.rijksmuseum.nl/nl/collectie/NG-2007-50">bron</a>).</li>
+      <li>Een oud betaalpapier met het woord Suriname, een bedrag van 1366 gulden en 66 cent en het stempel Betaald. Ministerie van Koloniën (Rijksmuseum), publiek domein (<a href="https://www.rijksmuseum.nl/nl/collectie/NG-2021-84">bron</a>).</li>
+      <li>De titelbladzijde van een boek over slavernij. Eronder staat een prent van een fort, een schip en mannen met lading. B.F. Immink (Rijksmuseum), publiek domein (<a href="https://www.rijksmuseum.nl/nl/collectie/RP-P-1935-819">bron</a>).</li>
+      <li>Een portret van een zwarte generaal in uniform, met een grote hoed vol veren. Govert Kitsen, naar François Bonneville (Rijksmuseum), publiek domein (<a href="https://www.rijksmuseum.nl/nl/collectie/RP-P-1878-A-2156">bron</a>).</li>
+      <li>Een groot wit fort op een landpunt aan zee, met struiken en hutten op de voorgrond. Willem Troost (Rijksmuseum), publiek domein (<a href="https://www.rijksmuseum.nl/nl/collectie/SK-A-5057">bron</a>).</li>
+      <li>Een fabriek met witte muren op Java. Een man draagt een zware last. Rechts wappert de Nederlandse vlag. H.Th. Hesselaar (Rijksmuseum), publiek domein (<a href="https://www.rijksmuseum.nl/nl/collectie/SK-C-1519">bron</a>).</li>
+      <li>Een drukke markt onder hoge palmen, met mensen uit allerlei landen. Op de achtergrond ligt een fort. Andries Beeckman (Rijksmuseum), publiek domein (<a href="https://www.rijksmuseum.nl/nl/collectie/SK-A-19">bron</a>).</li>
+    </ul><!-- /fotobronnen -->
+  </details>
+</div>
+
+
+<!-- over-dit-onderdeel: gemaakt door tools/over_onderdeel.py -->
+<details class="over-onderdeel" style="max-width:68ch;margin:32px auto 16px;padding:0 16px;font-size:15px;line-height:1.5;color:#4a5568">
+<summary style="cursor:pointer;padding:12px 0">Over dit onderdeel</summary>
+<p>Slavernij, tot slaaf gemaakt, slavenhandel, trans-Atlantische slavenhandel, driehoekshandel, kolonie, kolonisatie, kolonialisme, VOC, WIC, plantage, Suriname, Curaçao, Caribische eilanden, Banda, Batavia, Indonesië, Nederlands-Indië, Elmina, Ghana, marrons, Tula, Boni, Anton de Kom, Haïti, verzet, opstand, afschaffing, 1863, staatstoezicht, contractarbeid, cultuurstelsel, Keti Koti, excuses, onafhankelijkheid, racisme, bronnen. Vmbo, havo en vwo.</p>
+<p>Geschiedenis · Tijd, samenleving en handel · beide</p>
+<p>Wat je hier leert:</p>
+<ul><li>Je kunt uitleggen wat een kolonie is en Nederlandse kolonies noemen.</li><li>Je kunt beschrijven hoe de slavenhandel over de Atlantische Oceaan en in Azië werkte.</li><li>Je kunt het leven en werken op een plantage beschrijven en vormen van verzet noemen.</li><li>Je kunt uitleggen hoe de slavernij werd afgeschaft en wat er daarna gebeurde.</li><li>Je kunt kritisch kijken naar bronnen over slavernij en gevolgen tot nu herkennen.</li></ul>
+<p>Wat je ziet:</p>
+<ul><li>Een wereldkaart met Nederlandse kolonies en handelsposten. Je schuift door de jaren en ziet punten verschijnen en verdwijnen.</li><li>Een tekening van een suikerplantage in Suriname met velden, een molen, een kookhuis, huizen, een rivier en het bos. Je kunt elke plek aanklikken.</li><li>Schilderijen, een kijkkast en een oud betaalpapier uit het Rijksmuseum, met plekken om aan te klikken.</li><li>Acht kaarten met mensen die zich verzetten, zoals Tula, Boni en Anton de Kom.</li><li>Balken die laten zien wanneer elk land de slavernij afschafte.</li><li>Een straat van nu met sporen van het slavernijverleden, zoals een straatnaam, een monument en Keti Koti.</li></ul>
+<p>Verwante onderdelen:</p>
+<ul><li><a href="../../geschiedenis/tijdvakken/index.html">De tien tijdvakken</a></li><li><a href="../../geschiedenis/jagers-boeren-oudheid/index.html">Jagers, boeren en oudheid</a></li><li><a href="../../geschiedenis/opstand-en-republiek/index.html">Ontdekkers, Opstand en Republiek</a></li><li><a href="../../geschiedenis/tijdreislab/index.html">Grenzen door de tijd</a></li><li><a href="../../geschiedenis/industriele-revolutie/index.html">Industriële revolutie</a></li><li><a href="../../geschiedenis/handelslab/index.html">Handelsroutes</a></li></ul>
+</details>
+<!-- /over-dit-onderdeel -->
+<script type="module">
+import * as K from './kern.js';
+import {startLab} from '../../gedeeld/stappenlab.js';
+import {teken, SLOT} from './beeld.js';
+import {WALK, DEEL} from './uitleg.js';
+import {HULP} from './uitleghulp.js';
+const {KOL, ROUTE, AANTAL, PLANT, BRON, MENS, VORM, KAART, AFSCHAF, SPOOR, WOORD, rond, duizend} = K;
+const info = (kop, tekst) => ({soort: 'html', html: `<div class="fb info" aria-live="polite"><b>${kop}</b> ${tekst}</div>`});
+const hussel = a => { a = [...a]; for (let i = a.length - 1; i; i--) { const j = Math.floor(Math.random() * (i + 1)); [a[i], a[j]] = [a[j], a[i]]; } return a; };
+const jaren = k => `${k.van} – ${k.tot ?? 'nu'}`;
+/* titel en tekst bij wat je in een beeld aanklikt */
+const UITLEG = {
+  kolonie: n => { const k = KOL.find(q => q.id === n); return k && [`${k.naam}, ${jaren(k)}`, k.tekst]; },
+  route: n => { const i = ROUTE.findIndex(q => q.id === n); return i >= 0 && [`${i + 1}. ${ROUTE[i].naam}`, ROUTE[i].tekst]; },
+  aantal: n => { const s = AANTAL[+n.slice(1)]; return s && [`${s[0]} – ${s[0] + 24}`, `In deze 25 jaar werden ongeveer ${rond(s[1])} mensen aan boord gedwongen. ${s[2] ? `Op Nederlandse schepen waren dat er ongeveer ${duizend(Math.round(s[2] / 100) * 100)}.` : 'Van Nederlandse schepen zijn dan geen reizen bekend.'}`]; },
+  plantage: (n, B) => PLANT[n] && [PLANT[n][0], PLANT[n][B.lens === 'verzet' ? 2 : 1]],
+  bron: (n, B) => { const p = BRON[B.f]?.punten[+n.slice(1)]; return p && [p[2], p[3]]; },
+  mensen: n => { const m = MENS.find(q => q.id === n); return m && [`${m.naam} (${m.waar}, ${m.wanneer})`, m.tekst]; },
+  afschaf: n => { const q = AFSCHAF[+n.slice(1)]; return q && [`${q.naam}: ${q.jaar}`, q.tekst]; },
+  woord: n => { const w = WOORD[+n.slice(1)]; return w && [w[0][0].toUpperCase() + w[0].slice(1), w[1]]; },
+  sporen: n => SPOOR[n]
+};
+const zeg = (B, leeg) => B.kies && UITLEG[B.scene](B.kies, B) || leeg;
+const START = 'Kies een kaartje. Kies daarna de plek waar het hoort. Slepen mag ook.';
+const opnieuw = V => { V.leg = Array(10).fill(0); V.stapel = hussel(KAART.map(t => t.n)); V.kaart = 0; V.bm = START; V.sleep = null; };
+const leg = (V, n, plek) => { const k = KAART[n - 1]; V.kaart = 0; if (n === plek) { V.leg[plek - 1] = n; V.bm = `<b>✓ Goed, ${k.jaar}.</b> ${k.tekst}`; } else V.bm = `<b>✗ Niet goed.</b> ‘${k.naam}’ hoort ${n < plek ? 'eerder' : 'later'} dan plek ${plek}.`; };
+const weg = V => { V.kies = null; };
+startLab({
+  app: 'geschiedenis-slavernij', kern: K, walk: WALK, delen: DEEL, hulp: HULP, teken,
+  uitlegKlik: (naam, B) => { if (!UITLEG[B.scene]) return null; return UITLEG[B.scene](naam, B) || null; },
+  vrij: {
+    woord: ['onderdeel', 'onderdelen'],
+    begin: {scene: 'kolonie', jaar: 1650, kies: null, i: 10, nl: 'alle', lens: 'werk', f: 'valkenburg', gezien: {}, vorm: 'alle', aj: 1830, leg: Array(10).fill(0), stapel: hussel(KAART.map(t => t.n)), kaart: 0, bm: START, sleep: null},
+    scenes: [
+      {id: 'kolonie', n: 'Kolonies door de tijd', t: 'Schuif door de jaren. Klik een punt aan.'},
+      {id: 'plantage', n: 'Een plantage van dichtbij', t: 'Klik de plekken aan. Wissel daarna van bril: werk of verzet.'},
+      {id: 'bron', n: 'Onderzoek een echte bron', t: 'Klik de cijfers aan. Wat laat de maker zien, en wat niet?'},
+      {id: 'mensen', n: 'Mensen in verzet', t: 'Klik een kaart aan. Kies ook een vorm van verzet.'},
+      {id: 'aantal', n: 'Hoeveel mensen?', t: 'Schuif door de tijd en vergelijk.'},
+      {id: 'bouw', n: 'Leg zelf de tijdbalk', t: 'Leg de tien kaartjes in de goede volgorde.'},
+      {id: 'afschaf', n: 'Wie schafte wanneer af?', t: 'Voorspel eerst: was Nederland vroeg of laat? Schuif dan door de jaren.'},
+      {id: 'sporen', n: 'Sporen van nu', t: 'Klik in de straat aan wat met dit verleden te maken heeft.'}
+    ],
+    bediening: (V, nv, s) => ({
+      kolonie: () => [{soort: 'schuif', k: 'jaar', label: 'Jaar', min: 1615, max: 2025, step: 1, toon: x => String(x)}, {soort: 'knoppen', k: 'jaar', label: 'Spring naar', opties: [[1621, '1621'], [1650, '1650'], [1750, '1750'], [1900, '1900'], [2025, 'nu']]}, info(...zeg({scene: 'kolonie', kies: V.kies}, ['Kies een punt.', 'Wat gebeurde daar?']))],
+      plantage: () => [{soort: 'knoppen', k: 'lens', label: 'Waar let je op?', opties: [['werk', 'Wat gebeurde hier?'], ['verzet', 'Verzet']]}, info(...zeg({scene: 'plantage', kies: V.kies, lens: V.lens}, ['Kies een plek.', 'Begin bijvoorbeeld bij het veld.']))],
+      bron: () => [{soort: 'knoppen', k: 'f', label: 'Bron', opties: [['valkenburg', 'plantage'], ['cnoll', 'familie'], ['dansfeest', 'feest'], ['wissel', 'betaling']], na: weg}, info(...zeg({scene: 'bron', f: V.f, kies: V.kies}, [BRON[V.f].vraag, 'Kijk eerst zelf. Klik dan de cijfers aan.']))],
+      mensen: () => [{soort: 'knoppen', k: 'vorm', label: 'Vorm van verzet', opties: [['alle', 'alle'], ...Object.entries(VORM)]}, info(...zeg({scene: 'mensen', kies: V.kies}, ['Kies een kaart.', 'Wie was dit?']))],
+      aantal: () => [{soort: 'schuif', k: 'i', label: 'Periode', min: 0, max: AANTAL.length - 1, step: 1, toon: x => `${AANTAL[x][0]} – ${AANTAL[x][0] + 24}`}, {soort: 'knoppen', k: 'nl', label: 'Schepen', opties: [['alle', 'alle landen'], ['nl', 'alleen Nederlandse']]}],
+      bouw: () => [{soort: 'html', html: `<div class="fb info" aria-live="polite">${V.leg.every(Boolean) ? '<b>✓ Alle tien liggen goed.</b> Welke gebeurtenis vind jij de belangrijkste, en waarom?' : V.bm}</div>`}, {soort: 'doe', label: 'Opnieuw beginnen', doe: opnieuw}],
+      afschaf: () => [{soort: 'schuif', k: 'aj', label: 'Jaar', min: 1790, max: 1890, step: 1, toon: x => String(x)}, info(...zeg({scene: 'afschaf', kies: V.kies}, ['Kies een land.', 'Klik op een balk.']))],
+      sporen: () => [info(...zeg({scene: 'sporen', kies: V.kies}, ['Kies iets in de straat.', 'Er zijn zeven dingen te vinden.']))]
+    })[s.id](),
+    klik: (naam, V) => {
+      const n = +naam.replace(/\D/g, '');
+      if (V.scene === 'bouw') { if (naam[0] === 'k') V.kaart = V.kaart === n ? 0 : n; else if (V.kaart) leg(V, V.kaart, n); else V.bm = 'Kies eerst een kaartje.'; }
+      else if (V.scene === 'aantal') V.i = n;
+      else { V.kies = naam; if (V.scene === 'sporen') V.gezien = {...V.gezien, [naam]: 1}; }
+    },
+    sleep: (naam, x, y, V) => { V.sleep = {n: +naam.slice(1), x, y}; },
+    laatLos: (naam, V, verschoven) => {
+      const n = +naam.slice(1), S = V.sleep; V.sleep = null;
+      if (!verschoven || !S) { V.kaart = V.kaart === n ? 0 : n; return; }
+      const p = V.leg.findIndex((q, i) => { const [a, b] = SLOT(i); return !q && S.x > a - 4 && S.x < a + 95 && S.y > b - 4 && S.y < b + 70; });
+      if (p >= 0) leg(V, n, p + 1);
+    },
+    toestand: (V, nv, s) => {
+      const heeft = V.kies && UITLEG[s.id]?.(V.kies, {f: V.f, lens: V.lens}) ? V.kies : null;
+      if (heeft !== V.kies) V.kies = null;
+      if (s.id === 'kolonie') { const nu = KOL.filter(k => K.actief(k, V.jaar)), k = KOL.find(q => q.id === heeft && q.van <= V.jaar); if (!k) V.kies = null; return {beeld: {scene: 'kolonie', jaar: V.jaar, kies: k?.id, klik: true}, rijen: [['jaar', V.jaar], ['Nederlandse gebieden op deze kaart', nu.length], ...(k ? [[k.naam, jaren(k)]] : [])], titel: k ? k.naam : `Het jaar ${V.jaar}`, tekst: k ? jaren(k) : 'Klik een punt aan.', uit: 'Op al deze plekken woonden al mensen. Hun werd niets gevraagd. Dit lab gaat ook over geweld. De teksten beschrijven dat kort.'}; }
+      if (s.id === 'plantage') return {beeld: {scene: 'plantage', kies: heeft, lens: V.lens, klik: true}, titel: heeft ? PLANT[heeft][0] : 'Een suikerplantage in Suriname', tekst: heeft ? 'Bekijk deze plek ook met de andere bril.' : 'Klik een plek aan.', uit: 'Deze tekening is een voorbeeld. De verhalen komen van plantage Palmeneribo, rond 1707. Je ziet geen mensen in de tekening. Hun verhaal lees je in de tekst.'};
+      if (s.id === 'bron') { const b = BRON[V.f]; return {beeld: {scene: 'bron', f: V.f, kies: heeft, klik: true}, titel: b.naam, tekst: b.vraag, uit: 'Stel bij elke bron drie vragen. Wie maakte dit? Voor wie? Wat ontbreekt er?'}; }
+      if (s.id === 'mensen') return {beeld: {scene: 'mensen', kies: heeft, vorm: V.vorm, klik: true}, titel: heeft ? MENS.find(m => m.id === heeft).naam : 'Acht mensen', tekst: heeft ? `Vorm van verzet: ${VORM[MENS.find(m => m.id === heeft).vorm]}.` : 'Klik een kaart aan.', uit: 'Van de meeste mensen bestaat geen portret. Je ziet daarom een teken dat bij hun verhaal past. Duizenden anderen verzetten zich ook. Hun namen kennen we vaak niet.'};
+      if (s.id === 'aantal') { const q = AANTAL[V.i]; return {beeld: {scene: 'aantal', i: V.i, nl: V.nl === 'nl', klik: true}, rijen: [['alle landen', `ongeveer ${rond(q[1])}`], ['Nederlandse schepen', q[2] ? `ongeveer ${duizend(Math.round(q[2] / 100) * 100)}` : 'geen reizen bekend'], ['van 1501 tot 1875 samen', '12,5 miljoen'], ['waarvan Nederlands', '554.000']], titel: `${q[0]} – ${q[0] + 24}`, tekst: 'Mensen die in Afrika aan boord werden gedwongen.', uit: 'Dit zijn schattingen van onderzoekers. Zij gebruikten de gegevens van duizenden scheepsreizen. De slavenhandel in Azië zit hier niet bij.'}; }
+      if (s.id === 'bouw') return {beeld: {scene: 'bouw', leg: V.leg, stapel: V.stapel, kies: V.kaart, sleep: V.sleep}, rijen: [['goed gelegd', `${V.leg.filter(Boolean).length} van 10`]], titel: 'Leg zelf de tijdbalk', tekst: 'Van vroeger naar nu.', uit: 'Tip: denk in drie groepen. Eerst veroveren, dan verzet en afschaffing, dan onafhankelijkheid en excuses.'};
+      if (s.id === 'afschaf') return {beeld: {scene: 'afschaf', jaar: V.aj, kies: heeft, klik: true}, rijen: [['jaar', V.aj], ['afgeschaft', `${AFSCHAF.filter(q => q.jaar <= V.aj).length} van ${AFSCHAF.length}`]], titel: `Het jaar ${V.aj}`, tekst: V.aj < 1863 ? 'In Suriname bestaat de slavernij nog.' : 'In Suriname is de slavernij afgeschaft.', uit: 'Een balk loopt tot het jaar van de afschaffing. Vaak moesten mensen daarna nog jaren verplicht blijven werken.'};
+      const g = Object.keys(V.gezien || {}).length; return {beeld: {scene: 'sporen', kies: heeft, klik: true}, rijen: [['gevonden', `${g} van ${Object.keys(SPOOR).length}`]], titel: heeft ? SPOOR[heeft][0] : 'Een straat van nu', tekst: heeft ? 'Zoek ook de andere sporen.' : 'Klik iets aan.', uit: 'Deze straat is verzonnen, maar de sporen zijn echt. Welke kun jij in je eigen buurt vinden?'};
+    }
+  },
+  start: () => ({beeld: {scene: 'lijn', toon: [2, 4, 6, 9]}, titel: 'Vier eeuwen', tekst: 'Aan het eind kun je dit verhaal zelf vertellen.'})
+});
+</script>
+<script src="../../terug.js" defer></script>
+</body>
+</html>

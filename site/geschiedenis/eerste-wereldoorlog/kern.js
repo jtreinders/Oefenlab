@@ -1,5 +1,5 @@
 /* Eerste Wereldoorlog – feiten, tijdlijn en opgaven. Geen DOM; getest in bronnen/tests/geschiedenis-wo1.test.mjs. */
-import {uitRijen, v, orde} from '../labbouw.js';
+import {uitRijen, v, orde, leg, wijs} from '../labbouw.js';
 export {leesGetal} from '../../gedeeld/nakijken.js';
 export {komma, kloptStap} from '../../gedeeld/vraagbouw.js';
 export const NIVEAUS = [{id: 'basis', naam: 'basis'}, {id: 'kgt', naam: 'kader/gl/tl', extra: 'modern imperialisme, het Von Schlieffenplan, totale oorlog, censuur en de gevolgen voor de Nederlandse politiek'}];
@@ -46,11 +46,49 @@ export const DELEN = {
 /** Gesneuvelde soldaten in miljoenen, afgerond. De schattingen lopen uiteen. */
 export const DODEN = [['Duitsland', 'dr', 2], ['Rusland', 'ru', 1.8], ['Frankrijk', 'fr', 1.4], ['Oostenrijk-Hongarije', 'oh', 1.3], ['Britse Rijk', 'gb', 1], ['Italië', 'it', .6], ['Turkse Rijk', 'tr', .5], ['Verenigde Staten', 'vs', .1]];
 
+/** Vrij proberen, 'Wie doet er nu mee?': welk land komt er na elkaar bij in de zomer van 1914. */
+export const MEEDOEN = [
+  {land: 'sr', kant: 'g', d: '28 juli 1914', v: 'Oostenrijk-Hongarije geeft een klein land op de Balkan de schuld van de moord. Het verklaart dat land de oorlog. Welk land?', hint: 'De dader was een nationalist uit dit volk.', na: 'Oostenrijk-Hongarije verklaart Servië de oorlog.', pijl: [['oh', 'sr']]},
+  {land: 'ru', kant: 'g', d: '30 juli 1914', v: 'Een groot land steunt Servië en maakt zijn leger klaar. Welk land?', hint: 'Het ligt in het oosten.', na: 'Rusland steunt Servië en roept zijn soldaten op.', pijl: [['ru', 'oh']]},
+  {land: 'dr', kant: 'c', d: '1 augustus 1914', v: 'De bondgenoot van Oostenrijk-Hongarije verklaart Rusland de oorlog. Welk land?', hint: 'Het ligt in het midden van Europa.', na: 'Duitsland helpt zijn bondgenoot en verklaart Rusland de oorlog.', pijl: [['dr', 'ru']]},
+  {land: 'fr', kant: 'g', d: '3 augustus 1914', v: 'Rusland heeft ook een bondgenoot, aan de andere kant van Duitsland. Welk land?', hint: 'Het ligt ten westen van Duitsland.', na: 'Duitsland verklaart ook Frankrijk de oorlog. Nu heeft het vijanden aan twee kanten.', pijl: [['dr', 'fr']]},
+  {land: 'be', kant: 'g', d: '4 augustus 1914', v: 'Duitsland wil snel naar Parijs. Het leger gaat door een klein, neutraal land. Welk land?', hint: 'Het ligt tussen Nederland en Frankrijk.', na: 'Duitsland valt het neutrale België binnen.', pijl: [['dr', 'be']]},
+  {land: 'gb', kant: 'g', d: '4 augustus 1914', v: 'Een land had beloofd dat België neutraal mocht blijven. Het verklaart Duitsland nog dezelfde dag de oorlog. Welk land?', hint: 'Het is een eiland.', na: 'Groot-Brittannië verklaart Duitsland de oorlog. Binnen een week is half Europa in oorlog.', pijl: [['gb', 'dr']]}
+];
+export const meedoenStand = n => Object.assign({oh: 'c'}, ...MEEDOEN.slice(0, n).map(x => ({[x.land]: x.kant})));
+/** Vrij proberen, 'Jij bent minister': vijf besluiten. kant: -1 is richting Duitsland, 1 richting Groot-Brittannië; eten: verandering van de voorraad. */
+export const MINISTER = [
+  {d: 'augustus 1914', vraag: 'De oorlog begint. Wat doe je met het leger?', echt: 'Nederland riep ongeveer 200.000 soldaten op. Zij bleven vier jaar lang in dienst.', opties: [
+    {t: 'Niets. We zijn toch neutraal.', kant: 0, eten: 0, g: 'De grens is onbewaakt. Beide landen denken: de vijand kan daar zo doorheen lopen. Dat maakt een aanval juist aantrekkelijk.'},
+    {t: 'Alle soldaten oproepen om de grens te bewaken', echt: true, kant: 0, eten: 0, g: 'Beide landen zien dat Nederland zich verdedigt. Het kost wel veel geld. Boeren en arbeiders zijn van huis.'},
+    {t: 'Meevechten met Duitsland', kant: -1, eten: -2, g: 'Nu ben je niet neutraal meer. Groot-Brittannië houdt je schepen tegen en kan je koloniën aanvallen.'}]},
+  {d: 'oktober 1914', vraag: 'Duitsland verovert Antwerpen. Honderdduizenden Belgen staan aan de grens. Wat doe je?', echt: 'Nederland liet ongeveer een miljoen Belgen binnen. De meesten gingen na een paar weken terug.', opties: [
+    {t: 'Iedereen binnenlaten', echt: true, kant: 0, eten: -1, g: 'Mensen slapen in schuren, kerken en tenten. Er moet veel eten bij komen.'},
+    {t: 'De grens dichtdoen', kant: 0, eten: 0, g: 'Gezinnen staan zonder eten en zonder dak tussen de grens en het leger. Veel Nederlanders vinden dit onmenselijk.'},
+    {t: 'Alleen mensen met geld binnenlaten', kant: 0, eten: 0, g: 'Rijke Belgen zijn veilig. Gewone gezinnen moeten terug naar het oorlogsgebied.'}]},
+  {d: 'eind 1914', vraag: 'De Britten zijn bang dat jouw goederen naar Duitsland gaan. Wat doe je?', echt: 'Kooplieden richtten zelf een bedrijf op: de Nederlandsche Overzee Trustmaatschappij. Zo hoefde de regering geen partij te kiezen.', opties: [
+    {t: 'De regering belooft de Britten dat er niets naar Duitsland gaat', kant: 1, eten: 0, g: 'De Britten laten je schepen door. Maar Duitsland zegt: jullie regering kiest partij.'},
+    {t: 'Alles gewoon doorverkopen aan Duitsland', kant: -1, eten: -2, g: 'De Britten houden je schepen tegen. Er komt bijna geen graan meer binnen.'},
+    {t: 'Kooplieden doen de belofte, niet de regering', echt: true, kant: 0, eten: 1, g: 'De Britten laten schepen door. De regering kan tegen Duitsland zeggen: wij hebben niets beloofd.'}]},
+  {d: '1917', vraag: 'Er is te weinig brood. Ook aardappels zijn schaars. Wat doe je?', echt: 'De regering deelde bonkaarten uit. Toch was er niet genoeg. In Amsterdam braken rellen uit om aardappels. Daarbij vielen doden.', opties: [
+    {t: 'Niets. Wie geld heeft, kan genoeg kopen.', kant: 0, eten: 0, g: 'De prijzen stijgen. Rijke mensen eten goed, arme gezinnen hebben honger.'},
+    {t: 'Alles verdelen met bonkaarten', echt: true, kant: 0, eten: 0, g: 'Iedereen krijgt een deel. Dat deel is klein en in de rij staan duurt lang.'},
+    {t: 'Meer eten verkopen aan het buitenland', kant: 0, eten: -1, g: 'De boeren verdienen goed. In de steden is nog minder te eten.'}]},
+  {d: 'maart 1918', vraag: 'De Verenigde Staten en Groot-Brittannië nemen Nederlandse schepen in hun havens in beslag. Wat doe je?', echt: 'Nederland protesteerde, maar bleef neutraal. Zo kwam het tot het einde van de oorlog niet in gevecht.', opties: [
+    {t: 'De Verenigde Staten de oorlog verklaren', kant: -1, eten: -2, g: 'Na bijna vier jaar neutraal zijn zit je alsnog in de oorlog, tegen sterke landen.'},
+    {t: 'Protesteren, maar neutraal blijven', echt: true, kant: 0, eten: -1, g: 'Je bent veel schepen kwijt. Maar er wordt in Nederland niet gevochten.'},
+    {t: 'Duitsland om hulp vragen', kant: -1, eten: -1, g: 'Duitsland wil daar iets voor terug, bijvoorbeeld dat zijn leger door Nederland mag rijden.'}]}
+];
+/** Stand van de weegschaal en de voorraad eten na een rij gekozen opties. */
+export const ministerStand = L => ({kant: Math.max(-1, Math.min(1, L.reduce((a, o) => a + o.kant, 0))), eten: Math.max(0, Math.min(5, L.reduce((a, o) => a + o.eten, 4)))});
+
 /* ---------- opgaven ---------- */
 const kaart = (id, x = {}) => ({scene: 'kaart', n: NR[id], ...x}), geel = kies => ({scene: 'kaart', n: 4, geheim: true, kies, zonderNaam: true, titel: false}), vat = (x = {}) => ({scene: 'kruitvat', ...x}), foto = f => ({scene: 'foto', f}), graaf = (kies, x = {}) => ({scene: 'loopgraaf', ...(kies ? {kies, geheim: true} : {}), ...x}), K = {min: 'kgt'};
+const LN = Object.fromEntries(Object.entries(LANDEN).map(([c, l]) => [c, l.naam])), DN = Object.fromEntries(Object.entries(DELEN).map(([c, l]) => [c, l.naam.toLowerCase()])), leeg = (x = {}) => ({scene: 'kaart', n: 5, geheim: true, zonderNaam: true, titel: false, ...x}), toon = kies => ({toon: {geheim: false, zonderNaam: false, kies}});
 const G = 'Geallieerden', C = 'Centralen';
 export const RIJEN = {
   oorzaken: [
+    leg('Oorzaak of aanleiding? Een oorzaak bestaat al langer. De aanleiding is de laatste gebeurtenis.', ['oorzaak', 'aanleiding', 'gevolg'], [['de wapenwedloop', 0], ['nationalisme', 0], ['de bondgenootschappen', 0], ['de moord op Frans Ferdinand', 1], ['loopgraven in Frankrijk', 2], ['miljoenen gesneuvelde soldaten', 2]], 'Een oorzaak was er al vóór 1914. Een gevolg komt pas na het begin van de oorlog.', vat({vonk: true}), 'Wapens, nationalisme en bondgenootschappen waren er al jaren. De moord was de vonk. Daarna kwamen de gevolgen.'),
     v('Wat was de aanleiding van de Eerste Wereldoorlog?', 'de moord op Frans Ferdinand', ['de wapenwedloop', 'de bondgenootschappen'], 'De aanleiding is de laatste gebeurtenis vlak voor de oorlog. Dat is de vonk.', vat({vonk: true}), 'De moord op Frans Ferdinand op 28 juni 1914 was de aanleiding. De andere twee zijn oorzaken.'),
     v('Wat is een oorzaak van de Eerste Wereldoorlog?', 'Landen maakten steeds meer wapens.', ['Frans Ferdinand werd vermoord.', 'Het vechten stopte in 1918.'], 'Een oorzaak bestaat al langer. Dat is het kruit in het vat.', vat({n: 0}), 'De wapenwedloop duurde al jaren. Zo’n probleem dat al langer bestaat, is een oorzaak.'),
     v('Hoe heet het als mensen hun eigen volk en land het belangrijkst vinden?', 'nationalisme', ['neutraliteit', 'mobilisatie'], 'In het woord zit het woord natie. Dat betekent volk of land.', vat({n: 0}), 'Bij nationalisme vinden mensen hun eigen volk en land beter of belangrijker dan andere.'),
@@ -65,6 +103,11 @@ export const RIJEN = {
     v('Een krant schrijft in 1912: “Onze buren zijn gemeen en loeren op ons land.” Welk begrip past erbij?', 'vijandbeeld', ['neutraliteit', 'wapenstilstand'], 'Hoe wordt het andere volk hier neergezet?', vat({n: 0}), 'Een vijandbeeld is een eenzijdig, slecht beeld van een ander volk. Het maakt een oorlog makkelijker.', K)
   ],
   kanten: [
+    wijs('Klik Duitsland aan op de kaart.', 'dr', LN, 'Het ligt in het midden van Europa.', leeg(), 'Duitsland ligt in het midden van Europa. Het hoorde bij de Centralen.', toon('dr')),
+    wijs('Klik Frankrijk aan op de kaart.', 'fr', LN, 'Het ligt ten westen van Duitsland.', leeg(), 'Frankrijk ligt in het westen. Het hoorde bij de Geallieerden.', toon('fr')),
+    wijs('Klik het land aan dat bij de Centralen hoorde en nu niet meer bestaat.', 'oh', LN, 'Het ligt ten zuidoosten van Duitsland. Wenen was de hoofdstad.', leeg(), 'Dat is Oostenrijk-Hongarije. Het viel in 1918 uit elkaar.', toon('oh')),
+    wijs('Klik het neutrale land aan waar Duitsland op 4 augustus 1914 binnenviel.', 'be', LN, 'Het ligt tussen Nederland en Frankrijk.', leeg({zoom: [160, 160, 3]}), 'Dat is België. Daarna deed ook Groot-Brittannië mee.', toon('be')),
+    leg('Bij welke groep hoorde elk land?', [G, C, 'neutraal'], [['Frankrijk', 0], ['Groot-Brittannië', 0], ['Rusland', 0], ['Duitsland', 1], ['Oostenrijk-Hongarije', 1], ['het Turkse Rijk', 1], ['Nederland', 2]], 'De Centralen liggen bij elkaar in het midden en het zuidoosten.', {scene: 'kaart', n: 5, geheim: true, titel: false}, 'Geallieerden: Frankrijk, Groot-Brittannië en Rusland. Centralen: Duitsland, Oostenrijk-Hongarije en het Turkse Rijk. Nederland bleef neutraal.', {toon: {geheim: false}}),
     v('Hoe heet het gele land in het midden van Europa?', 'Duitsland', ['Rusland', 'Frankrijk'], 'Het ligt in het midden van Europa.', geel('dr'), 'Dit is Duitsland. Het hoorde bij de Centralen.', {toon: {geheim: false, zonderNaam: false}}),
     v('Welk land is geel? Wenen was de hoofdstad.', 'Oostenrijk-Hongarije', ['het Turkse Rijk', 'Italië'], 'Dit land bestaat nu niet meer. Het viel in 1918 uit elkaar.', geel('oh'), 'Dit is Oostenrijk-Hongarije. Het hoorde bij de Centralen.', {toon: {geheim: false, zonderNaam: false}}),
     v('Welk land is geel? Constantinopel was de hoofdstad.', 'het Turkse Rijk', ['Rusland', 'Oostenrijk-Hongarije'], 'Constantinopel heet nu Istanbul.', geel('tr'), 'Dit is het Turkse Rijk. Het vocht vanaf eind 1914 mee met de Centralen.', {toon: {geheim: false, zonderNaam: false, n: NR.turks}}),
@@ -89,6 +132,10 @@ export const RIJEN = {
     orde('Hoe kwamen de Verenigde Staten in de oorlog?', ['Britse schepen houden goederen voor Duitsland tegen', 'Duitse duikboten vallen ook neutrale schepen aan', 'Amerikaanse schepen worden getroffen', 'de Verenigde Staten verklaren Duitsland de oorlog'], 'Duitsland reageerde op de Britse blokkade.', foto('duikboot'), 'De onbeperkte duikbotenoorlog trof ook Amerikaanse schepen. In april 1917 gingen de Verenigde Staten meedoen.', K)
   ],
   front: [
+    wijs('Klik het niemandsland aan.', 'niemandsland', DN, 'Het ligt tussen de twee loopgraven.', graaf(null, {namen: false}), 'Niemandsland is de strook tussen de loopgraven. Daar had je geen dekking.', {toon: {kies: 'niemandsland'}}),
+    wijs('Klik de plek aan waar soldaten schuilden voor granaten en sliepen.', 'schuilplaats', DN, 'Zoek onder de grond.', graaf(null, {namen: false}), 'In een schuilplaats onder de grond sliepen soldaten. Ze schuilden er voor granaten.', {toon: {kies: 'schuilplaats'}}),
+    wijs('Klik het wapen aan dat de meeste slachtoffers maakte.', 'artillerie', DN, 'Het staat achter de loopgraaf en schiet granaten.', graaf(null, {namen: false}), 'Artillerie zijn grote kanonnen. Hun granaten maakten de meeste slachtoffers.', {toon: {kies: 'artillerie'}}),
+    leg('Wat hielp de verdediger en wat was bedoeld om door het front te breken?', ['helpt verdedigen', 'om door te breken'], [['prikkeldraad', 0], ['een loopgraaf', 0], ['een schuilplaats onder de grond', 0], ['een tank', 1], ['een bestorming door niemandsland', 1]], 'Wie verdedigt, blijft op zijn plek.', graaf(null), 'Prikkeldraad, loopgraven en schuilplaatsen hielpen de verdediger. Met tanks en bestormingen probeerden legers door te breken.'),
     v('Hoe heet de strook grond tussen twee loopgraven?', 'niemandsland', ['bondgenootschap', 'schuilplaats'], 'De grond is van geen van beide kanten.', graaf('niemandsland'), 'Tussen de loopgraven lag niemandsland. Wie daar liep, had geen dekking.', {toon: {geheim: false}}),
     v('Waarom kwamen de legers in de loopgravenoorlog bijna niet vooruit?', 'Verdedigen was makkelijker dan aanvallen.', ['De soldaten wilden niet meer schieten.', 'Er waren te weinig wapens.'], 'Denk aan de mitrailleur en het prikkeldraad.', graaf(null), 'Aanvallers moesten door prikkeldraad en mitrailleurvuur. Daarom veranderde het front jarenlang bijna niet.'),
     v('Welk wapen schoot honderden kogels per minuut?', 'de mitrailleur', ['de tank', 'gifgas'], 'Het is een machinegeweer.', graaf('mitrailleur'), 'Een mitrailleur schoot honderden kogels per minuut en kon zo een hele aanval stoppen.', {toon: {geheim: false}}),
@@ -101,6 +148,7 @@ export const RIJEN = {
     v('Waardoor mislukte het Von Schlieffenplan?', 'Het Duitse leger werd vlak voor Parijs tegengehouden.', ['Duitsland verklaarde geen oorlog aan Frankrijk.', 'Rusland gaf zich meteen over.'], 'Hoe ver kwamen de Duitsers?', {scene: 'front', linie: true}, 'Franse en Britse troepen hielden de Duitsers tegen bij de rivier de Marne. Daarna groeven beide kanten zich in.', K)
   ],
   thuis: [
+    leg('Wat las je wel op een affiche van de regering, en wat niet?', ['staat op het affiche', 'lees je er niet'], [['Jouw land heeft jou nodig.', 0], ['Ga bij het leger.', 0], ['Dappere soldaten verdedigen ons.', 0], ['Veel soldaten komen niet terug.', 1], ['In de loopgraaf is het nat en er zijn ratten.', 1], ['Aan het front is er gifgas.', 1]], 'Propaganda laat maar één kant zien.', foto('affiche'), 'Een affiche vertelt wat de regering wil dat je denkt. Slecht nieuws laat het weg.'),
     v('Wat is propaganda?', 'informatie die jouw mening moet sturen', ['een bericht dat alle kanten laat zien', 'een kaart met loopgraven'], 'Denk aan een affiche dat jou iets wil laten doen.', foto('affiche'), 'Propaganda laat één kant zien. Zo probeert een regering mensen te laten denken wat zij wil.'),
     v('Wat wilde de Britse regering met dit affiche bereiken?', 'dat mannen vrijwillig soldaat werden', ['dat mensen minder brood aten', 'dat vrouwen thuisbleven'], 'De man wijst jou aan. Wat moet jij doen?', foto('affiche'), 'Het affiche riep mannen op om vrijwillig bij het leger te gaan.'),
     v('Waarom werkten er in de oorlog zo veel vrouwen in fabrieken?', 'Veel mannen waren soldaat.', ['Machines waren verboden.', 'De fabrieken maakten alleen kleding.'], 'Waar waren de mannen?', foto('fabriek'), 'Mannen vochten aan het front. Vrouwen namen hun werk over, ook in wapenfabrieken.'),
@@ -113,6 +161,7 @@ export const RIJEN = {
     v('Een Britse dichter en soldaat schrijft over een aanval. Welk wapen beschrijft hij?', 'gifgas', ['de tank', 'de duikboot'], 'Waarom heeft hij haast met zijn masker?', foto('loopgraaf'), 'Wilfred Owen beschrijft een aanval met gifgas. Hij was zelf soldaat en sneuvelde een week voor het einde.', {...K, bron: {tekst: '“Gas! Gas! Snel, jongens! Haastig en onhandig zetten we net op tijd de helmen op.”', van: 'Wilfred Owen, uit een gedicht van 1917 (vertaald). Met de helm bedoelt hij het gasmasker.'}})
   ],
   nederland: [
+    leg('Gold dit in de oorlog voor Nederland, voor België of voor allebei?', ['Nederland', 'België', 'allebei'], [['bleef de hele oorlog neutraal', 0], ['ving een miljoen vluchtelingen op', 0], ['verdeelde eten met bonkaarten', 0], ['werd bezet door Duitsland', 1], ['had loopgraven in het westen', 1], ['had soldaten opgeroepen', 2], ['lag naast de dodendraad', 2]], 'Duitsland viel België binnen, maar Nederland niet.', {scene: 'kaart', n: 5, zoom: [160, 160, 3], namen: ['nl', 'be', 'dr']}, 'België was oorlogsgebied. Nederland bleef neutraal, maar merkte er veel van.'),
     v('Wat betekent het dat Nederland neutraal was?', 'Nederland koos geen partij en vocht niet mee.', ['Nederland hielp alleen de Geallieerden.', 'Nederland had geen leger.'], 'Neutraal is ertussenin.', {scene: 'schaal', kant: 0}, 'Nederland koos geen partij. Het leger stond wel klaar om de grens te verdedigen.'),
     v('Wat is mobilisatie?', 'Het leger wordt opgeroepen en klaargemaakt.', ['Het leger geeft zich over.', 'Burgers vluchten het land uit.'], 'Soldaten worden in beweging gebracht.', foto('grens'), 'Nederland mobiliseerde in 1914 ongeveer 200.000 soldaten om de grenzen te bewaken.'),
     v('Waarom vluchtten er in 1914 zo veel mensen naar Nederland?', 'Duitsland was België binnengevallen.', ['In België was geen werk meer.', 'Nederland had de oorlog gewonnen.'], 'Uit welk buurland kwamen deze mensen?', foto('vlucht'), 'Ongeveer een miljoen Belgen vluchtten in 1914 naar Nederland. De meesten gingen al snel weer terug.'),

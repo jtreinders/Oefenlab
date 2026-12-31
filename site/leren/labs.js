@@ -782,6 +782,11 @@ window.LEREN_LABS = [
   { id: 'jagers-boeren-oudheid', titel: 'Jagers, boeren en oudheid', vak: 'geschiedenis', bestand: '../geschiedenis/jagers-boeren-oudheid/index.html', oefen: 'tab',
     banken: [{ bank: 'jagers-boeren-oudheid', ld: ['landbouw', 'egypte', 'grieken', 'romeinen', 'geloof'] }] },
 
+  { id: 'opstand-en-republiek', titel: 'Ontdekkers, Opstand en Republiek', vak: 'geschiedenis', bestand: '../geschiedenis/opstand-en-republiek/index.html', oefen: 'tab',
+    banken: [{ bank: 'opstand-en-republiek', ld: ['reizen', 'reformatie', 'opstand', 'republiek', 'bronnen'] }] },
+  { id: 'slavernij-en-kolonisatie', titel: 'Slavernij en kolonisatie', vak: 'geschiedenis', bestand: '../geschiedenis/slavernij-en-kolonisatie/index.html', oefen: 'tab',
+    banken: [{ bank: 'slavernij-en-kolonisatie', ld: ['kolonie', 'handel', 'plantage', 'afschaffing', 'bron'] }] },
+
   /* ---------- talen ---------- */
   { id: 'grammaticalab', titel: 'Grammatica: alles', vak: 'nederlands', bestand: '../nederlands/grammaticalab/index.html', oefen: 'tab',
     banken: [{ bank: 'nederlands-grammatica', ld: ['zn', 'lw', 'bn', 'vn', 'ww', 'vz', 'tw', 'vg', 'pv', 'wg', 'og', 'lv', 'mv'] }] },

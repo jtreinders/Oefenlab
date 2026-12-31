@@ -43,6 +43,7 @@
     <p><b>Slachtoffers.</b> Het zijn afgeronde schattingen van gesneuvelde soldaten. Bronnen verschillen per land soms honderdduizenden (<a href="https://en.wikipedia.org/wiki/World_War_I_casualties">overzicht met bronnen</a>). Burgers staan er niet in.</p>
     <p><b>Nederland.</b> Mobilisatie: <a href="https://encyclopedia.1914-1918-online.net/article/wartime_and_post-war_societies_the_netherlands">1914-1918-online</a>. Vluchtelingen, schaarste en de dodendraad: <a href="https://canonvannederland.nl/en/eerstewereldoorlog">Canon van Nederland</a>. Voor het aantal doden bij de draad bestaan alleen schattingen.</p>
     <p><b>Tekeningen.</b> De loopgraaf, de weegschaal en de schepen zijn schema’s. De aantallen schepen zijn een voorbeeld. De grootte van de koloniën is afgerond.</p>
+    <p><b>Doen in Vrij proberen.</b> Bij <i>Wie doet er nu mee?</i> klikt de leerling zelf de ketting van 1914 bij elkaar. Bij <i>Jij bent minister</i> ziet hij na elk besluit het gevolg en wat Nederland in het echt deed. De broden en de weegschaal zijn een spelmodel. De gevolgen van besluiten die niet genomen zijn, zijn een redelijke inschatting. Bron voor de echte besluiten: <a href="https://encyclopedia.1914-1918-online.net/article/wartime_and_post-war_societies_the_netherlands">1914-1918-online</a>.</p>
   </details>
   <details class="card docent uitklap">
     <summary>Bronnen van de foto’s</summary>
@@ -73,7 +74,7 @@
 <p>Wat je ziet:</p>
 <ul><li>Een kaart van Europa. Per datum krijgen landen de kleur van de Geallieerden of de Centralen, van juni 1914 tot november 1918.</li><li>Een doorsnede van het front met loopgraven, schuilplaatsen, prikkeldraad en niemandsland.</li><li>Een stippendiagram van gesneuvelde soldaten. Eén stip staat voor ongeveer 100.000 mensen.</li><li>Foto's uit de oorlog, zoals soldaten in een loopgraaf, een munitiefabriek en Belgische vluchtelingen.</li></ul>
 <p>Verwante onderdelen:</p>
-<ul><li><a href="../../geschiedenis/tijdvakken/index.html">De tien tijdvakken</a></li><li><a href="../../geschiedenis/jagers-boeren-oudheid/index.html">Jagers, boeren en oudheid</a></li><li><a href="../../geschiedenis/tijdreislab/index.html">Grenzen door de tijd</a></li><li><a href="../../geschiedenis/industriele-revolutie/index.html">Industriële revolutie</a></li><li><a href="../../geschiedenis/handelslab/index.html">Handelsroutes</a></li><li><a href="../../geschiedenis/stemrecht-en-grondwet/index.html">Stemrecht en grondwet</a></li></ul>
+<ul><li><a href="../../geschiedenis/tijdvakken/index.html">De tien tijdvakken</a></li><li><a href="../../geschiedenis/jagers-boeren-oudheid/index.html">Jagers, boeren en oudheid</a></li><li><a href="../../geschiedenis/opstand-en-republiek/index.html">Ontdekkers, Opstand en Republiek</a></li><li><a href="../../geschiedenis/slavernij-en-kolonisatie/index.html">Slavernij en kolonisatie</a></li><li><a href="../../geschiedenis/tijdreislab/index.html">Grenzen door de tijd</a></li><li><a href="../../geschiedenis/industriele-revolutie/index.html">Industriële revolutie</a></li></ul>
 </details>
 <!-- /over-dit-onderdeel -->
 <script type="module">
@@ -82,47 +83,61 @@ import {startLab} from '../../gedeeld/stappenlab.js';
 import {teken} from './beeld.js';
 import {WALK, DEEL} from './uitleg.js';
 import {HULP} from './uitleghulp.js';
-const {TIJD, LANDEN, DELEN, DODEN, standVan, kantNaam} = K;
-const WAPENS = {
+import {PUNT} from './fotos.js';
+import {puntBeeld, puntKlik, puntVelden, besluitVelden, gekozen} from '../doebouw.js';
+const {TIJD, LANDEN, DELEN, DODEN, MEEDOEN, MINISTER, standVan, kantNaam} = K;
+const FOTOS = {
   gas: ['Mitrailleur en gasmasker', 'Een mitrailleur schoot honderden kogels per minuut. De maskers beschermden tegen gifgas.', 'Vanaf 1915 gebruikten beide kanten gifgas. Een aanval te voet werd bijna onmogelijk.'],
   tank: ['Tank', 'Een tank van staal reed over loopgraven en door prikkeldraad.', 'De eerste tanks van 1916 gingen vaak stuk. In 1918 waren er honderden en hielpen ze om door het front te breken.'],
   duikboot: ['Duikboot', 'Een duikboot kon ongezien schepen laten zinken.', 'Duitsland viel in 1917 ook neutrale schepen aan. Daarom gingen de Verenigde Staten meedoen.'],
-  loopgraaf: ['Loopgraaf', 'Soldaten zaten soms dagen in dezelfde gang. Eén houdt de wacht, de rest slaapt.', 'Deze loopgraaf was van de Duitsers. Britse soldaten hadden hem net veroverd.']
+  loopgraaf: ['Loopgraaf', 'Soldaten zaten soms dagen in dezelfde gang. Eén houdt de wacht, de rest slaapt.', 'Deze loopgraaf was van de Duitsers. Britse soldaten hadden hem net veroverd.'],
+  affiche: ['Affiche voor het leger', 'Een Brits affiche uit 1914. Wat wil de maker dat jij doet?', 'Zo’n affiche heet propaganda. Hoeveel mannen er door dit ene affiche in het leger gingen, weet niemand.'],
+  fabriek: ['Munitiefabriek', 'Vrouwen werken in Engeland tussen de granaten.', 'Het werk was gevaarlijk. In deze fabriek was in 1918 een grote ontploffing. Meer dan 130 mensen kwamen om.'],
+  draad: ['Dodendraad', 'Het hek onder stroom op de grens van België en Nederland.', 'De Duitsers bouwden het hek in 1915. Het was ruim 300 kilometer lang.']
 };
-const HANDEL = {
-  beide: [0, 'Beide landen laten Nederland met rust', 'Je verkoopt aan allebei ongeveer evenveel. Zo deed Nederland het in het echt ook. Toch was het moeilijk: beide landen klaagden vaak.'],
-  duits: [-1, 'Groot-Brittannië houdt je schepen tegen', 'De Britten zijn bang dat jouw eten naar het Duitse leger gaat. Er komt geen graan meer binnen en brood wordt schaars.'],
-  brits: [1, 'Duitsland dreigt met een aanval', 'Duitsland vindt dat je de vijand helpt. Duitse duikboten vallen ook je schepen aan.'],
-  geen: [0, 'Er komt niets meer binnen', 'Je blijft neutraal, maar Nederland had buitenlands graan en steenkool nodig. Mensen krijgen honger en kou.']
-};
+function meedoenVelden(V) {
+  const m = MEEDOEN[V.mee], opnieuw = {soort: 'doe', label: 'Opnieuw', doe: W => { W.mee = 0; W.fout = ''; }}, na = MEEDOEN[V.mee - 1];
+  const goed = na ? `<div class="fb good"><b>${LANDEN[na.land].naam}.</b> ${na.na}</div>` : '';
+  if (!m) return [{soort: 'html', html: `${goed}<p><b>Klaar.</b> Zeven landen zijn in oorlog, en het begon met twee.</p>`}, opnieuw];
+  return [{soort: 'html', html: `${goed}<p><b>${m.v}</b></p>${V.fout ? `<div class="fb bad"><b>${LANDEN[V.fout]?.naam || 'Dit land'} is het niet.</b> ${m.hint} Probeer het nog een keer.</div>` : ''}`}, ...(V.mee ? [opnieuw] : [])];
+}
 startLab({
   app: 'geschiedenis-wo1', kern: K, walk: WALK, delen: DEEL, hulp: HULP, teken,
   vrij: {
     woord: ['onderdeel', 'onderdelen'],
-    begin: {scene: 'kaart', n: 0, land: 'dr', deel: 'loopgraaf', wapen: 'gas', handel: 'beide', doden: 'dr'},
+    begin: {scene: 'kaart', n: 0, land: 'dr', deel: 'loopgraaf', wapen: 'gas', mee: 0, fout: '', besluit: [], punt: null, zien: {}, doden: 'dr'},
     scenes: [
       {id: 'kaart', n: 'Wie vecht met wie?', t: 'Schuif door de tijd. Klik een land aan en kijk bij welke kant het hoort.'},
+      {id: 'meedoen', n: 'Wie doet er nu mee?', t: 'Zomer 1914. Klik op de kaart steeds het land aan dat in de oorlog komt.'},
       {id: 'graaf', n: 'In de loopgraaf', t: 'Klik een onderdeel aan in de tekening, of kies het hieronder.'},
-      {id: 'wapens', n: 'Wapens en front op foto’s', t: 'Bekijk echte foto’s uit de oorlog.'},
-      {id: 'minister', n: 'Jij bent minister', t: 'Nederland is neutraal. Met wie mag je land handel drijven?'},
+      {id: 'wapens', n: 'Foto’s onder de loep', t: 'Bekijk echte foto’s uit de oorlog. Klik op de nummers.'},
+      {id: 'minister', n: 'Jij bent minister', t: 'Houd Nederland neutraal en zorg voor genoeg eten. Je neemt vijf besluiten.'},
       {id: 'doden', n: 'Gesneuvelde soldaten', t: 'Vergelijk de landen. Elke stip staat voor ongeveer 100.000 mensen.'}
     ],
     bediening: (V, nv, s) => ({
       kaart: [{soort: 'schuif', k: 'n', label: 'Datum', min: 0, max: TIJD.length - 1, step: 1, toon: x => TIJD[x].d}, {soort: 'lijst', k: 'land', label: 'Land', opties: Object.entries(LANDEN).filter(([c]) => !['me', 'gr', 'pt', 'ro'].includes(c)).map(([c, l]) => [c, l.naam])}],
       graaf: [{soort: 'lijst', k: 'deel', label: 'Onderdeel', opties: Object.entries(DELEN).map(([c, l]) => [c, l.naam])}],
-      wapens: [{soort: 'lijst', k: 'wapen', label: 'Foto', opties: Object.entries(WAPENS).map(([c, l]) => [c, l[0]])}],
-      minister: [{soort: 'knoppen', k: 'handel', label: 'Handel met', opties: [['beide', 'allebei evenveel'], ['duits', 'vooral Duitsland'], ['brits', 'vooral Groot-Brittannië'], ['geen', 'niemand']]}],
+      wapens: [{soort: 'lijst', k: 'wapen', label: 'Foto', opties: Object.entries(FOTOS).map(([c, l]) => [c, l[0]]), na: W => { W.punt = null; }}, ...(PUNT[V.wapen] ? puntVelden(V, V.wapen, PUNT[V.wapen]) : [])],
+      meedoen: meedoenVelden(V),
+      minister: besluitVelden(V, 'besluit', MINISTER, {slot: 'Er is geen perfecte keuze: elk besluit had een nadeel.'}),
       doden: [{soort: 'lijst', k: 'doden', label: 'Land', opties: DODEN.map(([n, c]) => [c, n])}]
     })[s.id],
-    klik: (naam, V) => { if (V.scene === 'kaart' && !['me', 'gr', 'pt', 'ro'].includes(naam)) V.land = naam; if (V.scene === 'graaf') V.deel = naam; },
+    klik: (naam, V) => { if (V.scene === 'kaart' && !['me', 'gr', 'pt', 'ro'].includes(naam)) V.land = naam; if (V.scene === 'graaf') V.deel = naam; if (V.scene === 'wapens') puntKlik(naam, V, V.wapen);
+      if (V.scene === 'meedoen' && MEEDOEN[V.mee]) { if (naam === MEEDOEN[V.mee].land) { V.mee++; V.fout = ''; } else V.fout = naam; } },
     toestand: (V, nv, s) => {
       if (s.id === 'graaf') { const d = DELEN[V.deel]; return {beeld: {scene: 'loopgraaf', kies: V.deel, klik: true}, rijen: [], titel: d.naam, tekst: d.t, uit: 'De tekening is een schema. In het echt liepen loopgraven in een zigzag. Er lagen er vaak drie achter elkaar.'}; }
-      if (s.id === 'wapens') { const w = WAPENS[V.wapen]; return {beeld: {scene: 'foto', f: V.wapen}, rijen: [], titel: w[0], tekst: w[1], uit: w[2]}; }
-      if (s.id === 'minister') { const h = HANDEL[V.handel]; return {beeld: {scene: 'schaal', kant: h[0], gevolg: h[1]}, rijen: [['gevolg', h[1]]], titel: h[1], tekst: h[2], uit: 'Neutraal zijn betekent dat je geen partij kiest. Dat lukt alleen als beide kanten je ook geloven.'}; }
+      if (s.id === 'wapens') { const w = FOTOS[V.wapen]; return {beeld: {scene: 'foto', f: V.wapen, ...puntBeeld(V, V.wapen)}, rijen: [], titel: w[0], tekst: w[1], uit: w[2]}; }
+      if (s.id === 'meedoen') { const m = MEEDOEN[V.mee - 1]; return {beeld: {scene: 'kaart', stand: K.meedoenStand(V.mee), kop: m?.d || 'juli 1914', pijl: m?.pijl || [], zoom: [215, 170, 1.45], namen: ['dr', 'oh', 'fr', 'gb', 'ru', 'it', 'be', 'nl', 'sr'], sarajevo: true, klik: V.mee < MEEDOEN.length}, rijen: [['landen in oorlog', String(V.mee ? V.mee + 1 : 0)]], titel: m ? m.d : 'Na de moord in Sarajevo', tekst: m ? m.na : 'Oostenrijk-Hongarije is woedend.', uit: 'Landen hadden afgesproken elkaar te helpen. Zo trok het ene land het andere mee.'}; }
+      if (s.id === 'minister') { const L = gekozen(V, 'besluit', MINISTER), S = K.ministerStand(L); return {beeld: {scene: 'schaal', ...S}, rijen: [['neutraal?', S.kant ? `nee, te veel naar ${S.kant < 0 ? 'Duitsland' : 'Groot-Brittannië'}` : 'ja, in evenwicht'], ['eten in het land', `${S.eten} van de 5`]], titel: S.kant ? 'Je kiest te veel partij' : 'Nederland is in evenwicht', tekst: 'De weegschaal laat zien hoe de twee landen naar jou kijken.', uit: 'Neutraal zijn betekent dat je geen partij kiest. Dat lukt alleen als beide kanten je ook geloven. De broden en de weegschaal zijn een spelmodel, geen echte cijfers.'}; }
       if (s.id === 'doden') { const d = DODEN.find(x => x[1] === V.doden), t = DODEN.reduce((a, x) => a + x[2], 0); return {beeld: {scene: 'doden', kies: V.doden}, rijen: [['gesneuveld, ongeveer', `${String(d[2]).replace('.', ',')} miljoen soldaten`], ['deel van deze acht landen', `ongeveer ${Math.round(100 * d[2] / t)}%`]], titel: d[0], tekst: 'Achter elke stip staan 100.000 mensen met een familie.', uit: 'De oorlog duurde ruim 1500 dagen. Samen waren er ongeveer 9 miljoen gesneuvelde soldaten. Dat zijn er gemiddeld zo’n 6000 per dag.'}; }
       const T = TIJD[V.n], S = standVan(V.n), l = LANDEN[V.land] || LANDEN.dr;
       return {beeld: {scene: 'kaart', n: V.n, klik: true}, rijen: [['gekozen land', l.naam], ['hoort nu bij', S[V.land] === 'n' ? 'niemand meer: gestopt' : S[V.land] ? kantNaam(S[V.land]) : V.land === 'nl' ? 'niemand: neutraal' : 'niemand']], titel: T.d, tekst: T.t, uit: V.n < 5 ? 'De bondgenootschappen trekken steeds meer landen mee. Binnen een week doen ook Rusland, Duitsland, Frankrijk, België en Groot-Brittannië mee.' : 'De oorlog duurt nu langer dan iedereen dacht. Beide kanten zoeken nieuwe bondgenoten.'};
     }
+  },
+  uitlegKlik: (naam, B) => {
+    if (B.scene === 'foto') { const p = PUNT[B.f]?.punten[+naam.slice(1)]; return p && [p[2], p[3]]; }
+    if (B.scene === 'loopgraaf') return [DELEN[naam].naam, DELEN[naam].t];
+    const k = standVan(B.n)[naam], T = TIJD.find(x => x.erbij[naam]); return [LANDEN[naam].naam, k ? `Hoort bij de ${kantNaam(k)}, sinds ${T.d}.` : naam === 'nl' ? 'Bleef de hele oorlog neutraal.' : T ? `Doet nog niet mee. Dat komt later: ${T.d}.` : 'Deed niet mee.'];
   },
   start: () => ({beeld: {scene: 'kaart', n: 5}, titel: 'Europa in de Eerste Wereldoorlog', tekst: 'Blauw zijn de Geallieerden, bruin zijn de Centralen.'})
 });

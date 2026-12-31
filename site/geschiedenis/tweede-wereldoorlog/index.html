@@ -44,6 +44,7 @@
     <p><b>Getallen.</b> Jodenvervolging, Indië, verzet en onderduik: <a href="https://www.niod.nl/en/questions/the-loss-of-dutch-lives-in-numbers/">NIOD</a>. Vergelijking met België en Frankrijk: <a href="https://www.annefrank.org/en/anne-frank/go-in-depth/netherlands-greatest-number-jewish-victims-western-europe/">Anne Frank Stichting</a>. Doden wereldwijd: <a href="https://www.nationalww2museum.org/node/1125">National WWII Museum</a>; andere schattingen lopen op tot 80 miljoen. Razzia van februari 1941: <a href="https://nos.nl/nieuwsuur/artikel/2369029-deel-opgepakte-mannen-bij-amsterdamse-razzia-proefpersoon-voor-gaskamers">NOS</a>, 389 mannen; oudere boeken noemen 427. Rantsoenen in de Hongerwinter: <a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC10927613/">PMC10927613</a>, afgerond.</p>
     <p><b>Wageningen.</b> De Duitse overgave werd op 4 mei bij Montgomery getekend. Op 5 mei spraken Foulkes en Blaskowitz in Wageningen, op 6 mei werd daar getekend (<a href="https://nos.nl/bevrijdingsjaar/bericht/2340154">NOS</a>).</p>
     <p><b>Mensen.</b> <a href="https://nos.nl/artikel/2370203-staken-uit-protest-tegen-duitse-bezetter-kostte-willem-kraan-zijn-leven">Willem Kraan</a>, <a href="https://jck.nl/en/agenda/identity-cards-and-forgeries">Jacob Lentz en Alice Cohn</a>, <a href="https://en.wikipedia.org/wiki/Henri%C3%ABtte_Pimentel">Henriëtte Pimentel</a>, <a href="https://www.dutchjewry.org/drieluik/ernst_visser/lodewijk_ernst_visser.shtml">Lodewijk Visser</a>, <a href="https://en.wikipedia.org/wiki/Settela_Steinbach">Settela Steinbach</a>. De ambtenaar met drie momenten en de zin uit een NSB-krant zijn bedacht; dat staat erbij.</p>
+    <p><b>Zelf onderzoeken.</b> Leerlingen klikken landen aan op de kaart en lezen vier bronnen punt voor punt. In het niveau over de Jodenvervolging staan bewust geen sorteer- of klikvragen. De sneetjes brood zijn een omrekening: ongeveer 80 kcal per sneetje van nu. Oorlogsbrood was slechter.</p>
     <p><b>Uit het dagboek van Anne Frank</b> staan hier geen zinnen, vanwege het auteursrecht.</p>
   </details>
   <details class="card uitklap" style="margin-top:16px" id="fotobronnen">
@@ -59,7 +60,7 @@
 <p>Verloop en keerpunten van de Tweede Wereldoorlog, Blitzkrieg, Stalingrad, D-Day, de bezetting van Nederland, NSB, censuur, persoonsbewijs, Jodenvervolging, Februaristaking, Westerbork, Holocaust, Shoah, onderduiken, Anne Frank, collaboratie en verzet, Hongerwinter, Indonesië onder Japan, romusha, bevrijding en herdenken. Met bronvragen.</p>
 <p>Geschiedenis · Tijd, samenleving en handel · vmbo</p>
 <p>Verwante onderdelen:</p>
-<ul><li><a href="../../geschiedenis/tijdvakken/index.html">De tien tijdvakken</a></li><li><a href="../../geschiedenis/jagers-boeren-oudheid/index.html">Jagers, boeren en oudheid</a></li><li><a href="../../geschiedenis/tijdreislab/index.html">Grenzen door de tijd</a></li><li><a href="../../geschiedenis/industriele-revolutie/index.html">Industriële revolutie</a></li><li><a href="../../geschiedenis/handelslab/index.html">Handelsroutes</a></li><li><a href="../../geschiedenis/stemrecht-en-grondwet/index.html">Stemrecht en grondwet</a></li></ul>
+<ul><li><a href="../../geschiedenis/tijdvakken/index.html">De tien tijdvakken</a></li><li><a href="../../geschiedenis/jagers-boeren-oudheid/index.html">Jagers, boeren en oudheid</a></li><li><a href="../../geschiedenis/opstand-en-republiek/index.html">Ontdekkers, Opstand en Republiek</a></li><li><a href="../../geschiedenis/slavernij-en-kolonisatie/index.html">Slavernij en kolonisatie</a></li><li><a href="../../geschiedenis/tijdreislab/index.html">Grenzen door de tijd</a></li><li><a href="../../geschiedenis/industriele-revolutie/index.html">Industriële revolutie</a></li></ul>
 </details>
 <!-- /over-dit-onderdeel -->
 <script type="module">
@@ -68,7 +69,12 @@ import {startLab} from '../../gedeeld/stappenlab.js';
 import {teken} from './beeld.js';
 import {WALK, DELEN} from './uitleg.js';
 import {HULP} from './uitleghulp.js';
-import {FOTO} from './fotos.js';
+import {FOTO, PUNT} from './fotos.js';
+import {EUROPA} from './kaarten.js';
+import {puntBeeld, puntKlik, puntVelden} from '../doebouw.js';
+const BRON = {persoonsbewijs: ['Een persoonsbewijs, 1941', 'Welke gegevens had de bezetter van jou?'], bonnen: ['Bonnen in Gouda, maart 1945', 'Wat was er die week te eten?'], pamflet: ['Een verboden pamflet, 1941', 'Wat vraagt de maker aan de lezer?'], verboden: ['Een verbodsbord', 'Wie maakte dit bord, en voor wie?']};
+/* Hoe het een land verging: alleen de momenten waarop er iets veranderde. */
+const verloop = naam => K.EUROPA_TIJD.map((t, m) => [t[0], K.landStand(EUROPA, naam, m)]).filter((r, i, L) => !i || r[1] !== L[i - 1][1]);
 const tijd = (k, label, L) => ({soort: 'schuif', k, label, min: 0, max: L.length - 1, step: 1, toon: i => L[i][0]});
 const kaart = (scene, L, m, toon, uit) => ({beeld: {scene, m, toon}, rijen: [['wanneer', L[m][0]], ['wat gebeurt er', L[m][1]]], titel: L[m][1], tekst: L[m][2], uit});
 const NAMEN = Object.entries(K.MENSEN).map(([id, m]) => [id, m[0]]);
@@ -76,29 +82,34 @@ startLab({
   app: 'tweede-wereldoorlog', kern: K, walk: WALK, delen: DELEN, hulp: HULP, teken,
   vrij: {
     woord: ['onderwerp', 'onderwerpen'],
-    begin: {scene: 'europa', e: 0, z: 0, n: 0, j: 0, r: 0, wie: 'kraan'},
+    begin: {scene: 'europa', e: 0, z: 0, n: 0, j: 0, r: 0, wie: 'kraan', land: 'Nederland', vorm: 'grafiek', foto: 'persoonsbewijs', punt: null, zien: {}},
     scenes: [
-      {id: 'europa', n: 'De oorlog in Europa', t: 'Schuif door de tijd. Welke landen zijn bezet, en wanneer keert het?'},
+      {id: 'europa', n: 'De oorlog in Europa', t: 'Schuif door de tijd en klik een land aan. Hoe verging het dat land?'},
       {id: 'azie', n: 'De oorlog in Azië', t: 'Schuif door de tijd. Zoek Nederlands-Indië op de kaart.', min: 'gt'},
       {id: 'nederland', n: 'Nederland bevrijd', t: 'Schuif door de laatste maanden van de oorlog. Welk deel wordt het laatst bevrijd?'},
       {id: 'rechten', n: 'Rechten afgenomen', t: 'Schuif door de maatregelen tegen Joden in Nederland. Lees bij elke stap wat iemand niet meer kan.'},
-      {id: 'honger', n: 'Eten in de Hongerwinter', t: 'Schuif door de maanden. Hoeveel eten was er op de bon?'},
+      {id: 'honger', n: 'Eten in de Hongerwinter', t: 'Schuif door de maanden. Hoeveel eten was er op de bon? Bekijk het ook als sneetjes brood.'},
+      {id: 'bronnen', n: 'Bronnen onder de loep', t: 'Bekijk echte papieren en borden uit de oorlog. Klik op de nummers.'},
       {id: 'mensen', n: 'Mensen en hun keuzes', t: 'Lees over echte mensen. Wat deden zij, en wat konden zij toen weten?'}
     ],
     bediening: (V, nv, s) => ({
-      europa: [tijd('e', 'Tijd', K.EUROPA_TIJD)], azie: [tijd('z', 'Tijd', K.AZIE_TIJD)], nederland: [tijd('n', 'Tijd', K.NL_TIJD)],
+      europa: [tijd('e', 'Tijd', K.EUROPA_TIJD), {soort: 'lijst', k: 'land', label: 'Land', opties: [...new Set(EUROPA.map(x => x[0]))].filter(x => x !== 'grens').sort((a, b) => a.localeCompare(b, 'nl')).map(x => [x, x])}, {soort: 'html', html: `<p><b>${V.land} in de oorlog</b></p><ul>${verloop(V.land).map(([d, t]) => `<li>${d}: ${t}</li>`).join('')}</ul>`}], azie: [tijd('z', 'Tijd', K.AZIE_TIJD)], nederland: [tijd('n', 'Tijd', K.NL_TIJD)],
       rechten: [{soort: 'schuif', k: 'j', label: 'Maatregel', min: 0, max: K.MAATREGELEN.length - 1, step: 1, toon: i => `${i + 1}, ${K.MAATREGELEN[i][0]}`}],
-      honger: [tijd('r', 'Tijd', K.RANTSOEN)], mensen: [{soort: 'lijst', k: 'wie', label: 'Kies een persoon', opties: NAMEN}]
+      honger: [tijd('r', 'Tijd', K.RANTSOEN), {soort: 'knoppen', k: 'vorm', label: 'Bekijk als', opties: [['grafiek', 'grafiek'], ['brood', 'sneetjes brood']]}],
+      bronnen: [{soort: 'lijst', k: 'foto', label: 'Bron', opties: Object.entries(BRON).map(([c, b]) => [c, b[0]]), na: W => { W.punt = null; }}, ...puntVelden(V, V.foto, PUNT[V.foto])], mensen: [{soort: 'lijst', k: 'wie', label: 'Kies een persoon', opties: NAMEN}]
     })[s.id],
+    klik: (naam, V) => { if (V.scene === 'europa') V.land = naam; if (V.scene === 'bronnen') puntKlik(naam, V, V.foto); },
     toestand: (V, nv, s) => {
-      if (s.id === 'europa') return kaart('europa', K.EUROPA_TIJD, V.e, [['Berlijn', 'Warschau'], ['Berlijn', 'Warschau'], ['Parijs', 'Londen'], ['Berlijn', 'Londen'], ['Moskou', 'Leningrad'], ['Stalingrad'], ['Stalingrad', 'Rome'], ['Normandie', 'Parijs'], ['Auschwitz', 'Berlijn'], ['Berlijn']][V.e], 'Tot eind 1942 groeit het bezette gebied. Daarna wordt het steeds kleiner. Stalingrad (1943) en D-Day (1944) zijn keerpunten.');
+      if (s.id === 'bronnen') return {beeld: {scene: 'foto', id: V.foto, ...puntBeeld(V, V.foto)}, rijen: [], titel: BRON[V.foto][0], tekst: BRON[V.foto][1], uit: 'Vraag bij elke bron: wie maakte dit, wanneer, voor wie en waarom? En wat vertelt de bron niet?'};
+      if (s.id === 'europa') { const uit = kaart('europa', K.EUROPA_TIJD, V.e, [['Berlijn', 'Warschau'], ['Berlijn', 'Warschau'], ['Parijs', 'Londen'], ['Berlijn', 'Londen'], ['Moskou', 'Leningrad'], ['Stalingrad'], ['Stalingrad', 'Rome'], ['Normandie', 'Parijs'], ['Auschwitz', 'Berlijn'], ['Berlijn']][V.e], 'Tot eind 1942 groeit het bezette gebied. Daarna wordt het steeds kleiner. Stalingrad (1943) en D-Day (1944) zijn keerpunten.'); Object.assign(uit.beeld, {klik: true, kies: V.land}); return uit; }
       if (s.id === 'azie') return kaart('azie', K.AZIE_TIJD, V.z, [['PearlHarbor', 'Tokio', 'Batavia'], ['Batavia', 'Singapore', 'Tokio'], ['Hiroshima', 'Batavia']][V.z], 'Nederlands-Indië bleef tot het einde van de oorlog bezet. Daarom eindigde de oorlog daar pas op 15 augustus 1945.');
       if (s.id === 'nederland') return kaart('nederland', K.NL_TIJD, V.n, [['Eindhoven', 'Arnhem', 'Amsterdam'], ['Arnhem', 'Amsterdam', 'Maastricht'], ['Groningen', 'Westerbork', 'Amsterdam'], ['Wageningen', 'Amsterdam']][V.n], 'De grote rivieren waren moeilijk over te steken. Daarom bleef het front daar een hele winter staan.');
       if (s.id === 'rechten') { const [d, t] = K.MAATREGELEN[V.j]; return {beeld: {scene: 'maatregelen', m: V.j}, rijen: [['wanneer', d], ['maatregel', t]], titel: `${V.j + 1} van ${K.MAATREGELEN.length} maatregelen`, tekst: t, uit: 'Dit zijn veertien van de vele maatregelen. Elke stap maakte Joden meer alleen en makkelijker te vinden. In juli 1942 begonnen de deportaties.'}; }
-      if (s.id === 'honger') { const [d, k] = K.RANTSOEN[V.r]; return {beeld: {scene: 'rantsoen', m: V.r}, rijen: [['wanneer', d], ['op de bon', `ongeveer ${k.toLocaleString('nl-NL')} kilocalorie per dag`], ['deel van 2.000', `${Math.round(k / 20)}%`]], titel: `${d[0].toUpperCase() + d.slice(1)}: ongeveer ${k.toLocaleString('nl-NL')} kcal per dag`, tekst: V.r === 4 ? 'Na de bevrijding kwam er snel weer eten.' : 'Dit gold voor de steden in het westen.', uit: 'Een kilocalorie (kcal) zegt hoeveel energie eten geeft. Mensen zochten zelf extra eten bij boeren. Wie dat niet kon of geen geld had, had het het zwaarst.'}; }
+      if (s.id === 'honger') { const [d, k] = K.RANTSOEN[V.r]; return {beeld: {scene: V.vorm === 'brood' ? 'sneetjes' : 'rantsoen', m: V.r}, rijen: [['wanneer', d], ['op de bon', `ongeveer ${k.toLocaleString('nl-NL')} kilocalorie per dag`], ['deel van 2.000', `${Math.round(k / 20)}%`]], titel: `${d[0].toUpperCase() + d.slice(1)}: ongeveer ${k.toLocaleString('nl-NL')} kcal per dag`, tekst: V.r === 4 ? 'Na de bevrijding kwam er snel weer eten.' : 'Dit gold voor de steden in het westen.', uit: 'Een kilocalorie (kcal) zegt hoeveel energie eten geeft. Mensen zochten zelf extra eten bij boeren. Wie dat niet kon of geen geld had, had het het zwaarst.'}; }
       const m = K.MENSEN[V.wie]; return {beeld: {scene: 'mens', id: V.wie}, rijen: m[2], titel: m[0], tekst: m[1], uit: m[3]};
     }
   },
+  uitlegKlik: (naam, B) => { if (B.scene === 'kampen') return K.KAMPEN[naam]; const p = PUNT[B.id]?.punten[+naam.slice(1)]; return p && [p[2], p[3]]; },
   start: () => ({beeld: {scene: 'europa', m: 5, toon: ['Stalingrad', 'Berlijn', 'Amsterdam']}, titel: 'Europa in oktober 1942', tekst: 'Het gebied van Duitsland is op zijn grootst.'})
 });
 document.getElementById('fotolijst').innerHTML = Object.values(FOTO).map(f => `<li>${f.alt} <a href="${f.pagina}">${f.maker}</a>, ${f.licentie}${f.licentielink ? ` (<a href="${f.licentielink}">licentie</a>)` : ''}. ${f.bewerking}</li>`).join('');
