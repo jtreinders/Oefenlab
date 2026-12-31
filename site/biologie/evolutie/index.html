@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="nl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Evolutie – fossielen, mutatie en natuurlijke selectie | Oefenlab</title>
+<link rel="canonical" href="https://jtreinders.nl/biologie/evolutie/index.html">
+<meta name="description" content="Speel de jager en zie een groep kevers veranderen. Dateer een laag met fossielen en lees een stamboom. Met uitleg en oefenvragen voor vmbo en havo.">
+<link rel="stylesheet" href="../../gedeeld/oefenlab.css">
+<link rel="stylesheet" href="../../gedeeld/lab.css">
+<link rel="stylesheet" href="../labschil.css">
+<link rel="icon" href="data:,">
+<script src="../../gedeeld/onderwijsvisie.js" defer></script>
+<script src="../../gedeeld/vraag-in-beeld.js"></script>
+</head>
+<body data-vak="biologie">
+<div class="wrap">
+  <header class="top">
+    <div style="min-width:0"><h1 class="logo">Evolutie</h1><oefenlab-visie></oefenlab-visie></div>
+    <span class="score" id="score" aria-live="polite" hidden></span>
+    <div class="nivwrap"><span>niveau</span><div class="seg" role="group" aria-label="Niveau"><button type="button" data-niveau="vmbo" aria-pressed="true">vmbo</button><button type="button" data-niveau="havo" aria-pressed="false">havo</button></div></div>
+    <nav class="tabs" role="tablist" aria-label="Werkvorm">
+      <button type="button" role="tab" data-tab="vrij" aria-selected="true">Vrij proberen</button>
+      <button type="button" role="tab" data-tab="uitleg" aria-selected="false">Uitleg</button>
+      <button type="button" role="tab" data-tab="oefen" aria-selected="false">Oefenen</button>
+    </nav>
+    <a class="leren-link" href="../../leren/index.html?lab=evolutie">Zo leer je dit</a>
+  </header>
+  <div class="layout">
+    <main class="left" id="left"></main>
+    <aside class="viewer-card beeld-klein" aria-label="Het beeld">
+      <div class="stage" id="stage"><canvas id="cv" role="img" aria-label="Beeld bij evolutie"></canvas></div>
+      <div class="vbar"><span class="grow"></span><button type="button" class="chipbtn" id="opnieuw">↺ Opnieuw</button><button type="button" class="chipbtn pauzeknop" id="pauze" aria-pressed="false">⏸ Pauzeren</button></div>
+      <div class="legend" id="legenda"></div>
+      <div class="caption" id="caption" aria-live="polite"></div>
+    </aside>
+  </div>
+  <details class="card docent uitklap">
+    <summary>Voor de docent: leerdoelen, model en bronnen</summary>
+    <p><b>Leerdoelen vmbo.</b> Uitleggen wat een fossiel is en hoe het ontstaat; een mutatie en de oorzaken ervan; evolutie uitleggen met variatie, natuurlijke selectie en overerving; kunstmatige selectie; het ontstaan van nieuwe soorten; een stamboom lezen.</p>
+    <p><b>Extra op havo.</b> Puntmutatie en genoommutatie, recombinatie, genenpool en allelfrequentie, fitness, selectiedruk, adaptatie, reproductieve isolatie, homologie en analogie, DNA vergelijken.</p>
+    <p><b>Basis en kader.</b> Evolutie hoort in het examenprogramma bij de gemengde en theoretische leerweg. Voor basis en kader is het verdieping.</p>
+    <p><b>Denkfouten.</b> Een dier past zich niet zelf aan omdat dat nodig is. De groep verandert, doordat het ene dier meer nakomelingen krijgt dan het andere. Let ook op ‘de sterkste wint’ en ‘de mens stamt af van de aap die nu leeft’.</p>
+    <p><b>Model.</b> 24 kevers, waarvan er elke generatie 12 afvallen. Elke overlever krijgt twee jongen die op hem lijken; er is geen paring. Bij honden kiest de fokker vier van de twaalf ouders. Bij de bacteriën overleeft per kuur 5% van de gewone bacteriën. Alle getallen zijn verzonnen, de uitkomst is elke keer gelijk bij dezelfde keuzes. Het havomodel voor de allelfrequentie gaat uit van een grote populatie met willekeurige paring en selectie op genotype aa.</p>
+    <p><b>Tijden.</b> De ouderdommen en splitspunten zijn afgeronde schattingen; bronnen verschillen onderling. Het vergeleken stukje DNA is verzonnen. De aantallen vinken zijn schematisch.</p>
+    <p><b>Oefenen.</b> Een ronde telt zes vragen; vijf foutloos is beheerst. Er wordt niets verstuurd.</p>
+    <h3>Beelden</h3><ul id="beeldbronnen"></ul>
+  </details>
+</div>
+
+
+
+<!-- over-dit-onderdeel: gemaakt door tools/over_onderdeel.py -->
+<details class="over-onderdeel" style="max-width:68ch;margin:32px auto 16px;padding:0 16px;font-size:15px;line-height:1.5;color:#4a5568">
+<summary style="cursor:pointer;padding:12px 0">Over dit onderdeel</summary>
+<p>Evolutie, fossiel, gidsfossiel, aardlaag, uitsterven, dinosaurus, variatie, mutatie, puntmutatie, genoommutatie, recombinatie, natuurlijke selectie, kunstmatige selectie, fokken, Darwin, vinken, Galapagos, berkenspanner, antibioticum, resistentie, resistente bacteriën, fitness, selectiedruk, genenpool, allelfrequentie, soortvorming, isolatie, reproductieve isolatie, populatie, stamboom, verwantschap, gemeenschappelijke voorouder, mens en chimpansee, homoloog, analoog, rudimentair, DNA vergelijken. Vmbo en havo.</p>
+<p>Biologie · Ordening en evolutie · vmbo/havo</p>
+<p>Wat je hier leert:</p>
+<ul><li>Je kunt uitleggen hoe een fossiel ontstaat en wat aardlagen over de ouderdom zeggen.</li><li>Je kunt uitleggen hoe variatie ontstaat en welke mutaties worden doorgegeven.</li><li>Je kunt natuurlijke en kunstmatige selectie uitleggen.</li><li>Je kunt uitleggen hoe een nieuwe soort ontstaat.</li><li>Je kunt een stamboom lezen en verwantschap onderbouwen.</li><li>Havo: je kunt redeneren met fitness, allelfrequentie, isolatie en DNA.</li></ul>
+<p>Verwante onderdelen:</p>
+<ul><li><a href="../../biologie/ordening/index.html">Leven en ordening</a></li></ul>
+</details>
+<!-- /over-dit-onderdeel -->
+<script src="../../terug.js" defer></script>
+<script type="module" src="lab.js"></script>
+</body>
+</html>

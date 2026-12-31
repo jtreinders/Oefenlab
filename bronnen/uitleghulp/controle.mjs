@@ -235,6 +235,8 @@ const LABS = [
   bio('Fotosynthese van dichtbij', 'fotosynthese-vwo'),
   bio('Transport in planten', 'transport-in-planten'),
   bio('Planten: bloei en groei', 'planten'),
+  bio('Leven en ordening', 'ordening'),
+  bio('Evolutie', 'evolutie'),
   nat('Energiebanden en halfgeleiders', 'energiebanden'),
   { naam: 'Spectrum van waterstof', vak: 'natuurkunde', pagina: 'natuurkunde/spectrumlab/index.html',
     stappen: () => alle(stuk(lees('site/natuurkunde/spectrumlab/app.js'), 'const WALK = [', 'let W = 0'), /\{id: '([^']+)', t:/g),

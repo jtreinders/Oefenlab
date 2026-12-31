@@ -93,6 +93,7 @@ window.VAKKEN = [
     { id: "dna",            naam: "DNA en erfelijkheid", icoon: "blad", groep: "Cellen" },
     { id: "beweging",       naam: "Spieren en beweging", icoon: "blad", groep: "De mens" },
     { id: "planten",        naam: "Planten",        icoon: "plant", groep: "Planten" },
+    { id: "ordening-evolutie", naam: "Ordening en evolutie", icoon: "blad", groep: "Ordening en evolutie" },
     { id: "ecologie",       naam: "Ecologie",       icoon: "plant", groep: "Ecologie" }
   ]},
   { id: "aardrijkskunde", naam: "Aardrijkskunde", kleur: "#7a5a12", onderwerpen: [
@@ -3815,6 +3816,22 @@ window.ONDERDELEN = [
     zoektekst: "Delen van de plant en de bloem, meeldraad, stamper, stuifmeel, bestuiving door insecten en wind, zelfbestuiving, kruisbestuiving, bevruchting, zaad en vrucht, zaadverspreiding, ontkieming, levenscyclus, groei, fototropie, zwaartekracht, auxine, knol, bol, uitloper, stek, geslachtelijke en ongeslachtelijke voortplanting, overwinteren, meiose, genotype en fenotype.",
     plaatje: "img/planten.jpg",
     bestand: "biologie/planten/index.html"
+  },
+  {
+    vak: "biologie", onderwerp: "ordening-evolutie",
+    titel: "Leven en ordening", soort: "Lab", schooltype: "beide", bouw: "onderbouw", kwaliteitsstatus: "ontwikkeling",
+    tekst: "Wat leeft er? Bouw een cel, zoek dieren op met een zoekkaart en verdeel ze in groepen.",
+    zoektekst: "Levenskenmerken, organisme, levend, dood, levenloos, stofwisseling, prikkel, ordenen, ordening, rijk, rijken, bacteriën, schimmels, planten, dieren, celkern, celwand, bladgroenkorrels, gewerveld, ongewerveld, wervelkolom, zoogdieren, vogels, reptielen, amfibieën, vissen, geleedpotigen, insecten, spinachtigen, kreeftachtigen, weekdieren, ringwormen, stekelhuidigen, neteldieren, soort, geslacht, familie, wetenschappelijke naam, Latijnse naam, determineren, determineertabel, zoekkaart, verwant.",
+    plaatje: "img/ordening.jpg",
+    bestand: "biologie/ordening/index.html"
+  },
+  {
+    vak: "biologie", onderwerp: "ordening-evolutie",
+    titel: "Evolutie", soort: "Lab", schooltype: "vmbo/havo", bouw: "bovenbouw", kwaliteitsstatus: "ontwikkeling",
+    tekst: "Speel de jager en zie een groep kevers veranderen. Dateer een laag en lees een stamboom.",
+    zoektekst: "Evolutie, fossiel, gidsfossiel, aardlaag, uitsterven, dinosaurus, variatie, mutatie, puntmutatie, genoommutatie, recombinatie, natuurlijke selectie, kunstmatige selectie, fokken, Darwin, vinken, Galapagos, berkenspanner, antibioticum, resistentie, resistente bacteriën, fitness, selectiedruk, genenpool, allelfrequentie, soortvorming, isolatie, reproductieve isolatie, populatie, stamboom, verwantschap, gemeenschappelijke voorouder, mens en chimpansee, homoloog, analoog, rudimentair, DNA vergelijken. Vmbo en havo.",
+    plaatje: "img/evolutie.jpg",
+    bestand: "biologie/evolutie/index.html"
   },
   {
     vak: "biologie", onderwerp: "ecologie",

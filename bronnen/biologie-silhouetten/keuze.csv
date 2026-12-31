@@ -1,0 +1,48 @@
+naam,soort,maker,licentie,uuid
+hond,Canis familiaris familiaris,Margot Michaud,CC0,6f3ebbc6-be53-4216-b45b-946f7984669b
+hond2,Canis familiaris familiaris,Margot Michaud,CC0,04d035a5-e667-434e-95d1-1df6747b8e91
+wolf,Canis (lupus),Margot Michaud,CC0,11658f8c-e0c2-4612-85ef-bdc44acdae0b
+kat,Felis lybica catus,Margot Michaud,CC0,43290123-0eb4-45dd-87d8-ddb6f3899abb
+kat2,Felis lybica catus,David Orr,publiek domein,23cd6aa4-9587-4a2e-8e26-de42885004c9
+leeuw,Panthera leo,Margot Michaud,CC0,76a5e7ce-53fa-46ae-af9e-fabd8b863dcf
+paard,Equus ferus caballus,David Orr,CC0,071ee517-a0f1-4d19-aa29-812b9f86cb53
+ezel,Equus africanus asinus,Ando,publiek domein,ab0c5152-01eb-4d29-8d2f-74dd155bd06a
+mens,Homo sapiens sapiens,Jiro Wada,CC0,30d16233-028d-4a70-9002-db349d73c0bc
+chimp,Pan troglodytes,Jonathan Lawley,CC0,7133ab33-cc79-4d7c-9656-48717359abb4
+vleermuis,Asellia tridens,Guillaume Dera,CC0,78213f34-703a-4730-87c9-fdc933a3e00b
+dolfijn,Tursiops truncatus,Olesja Bogomaz,CC0,6260355c-1f7b-491c-baa5-4268710276d6
+muis,Mus musculus,Cagri CEVRIM,CC0,36dc0476-ae7d-49ed-85c4-220139930bfc
+konijn,Oryctolagus cuniculus,Ferran Sayol,CC0,ad7d2a9d-ef0d-46f2-895d-7c67bb8e6355
+merel,Turdus merula,Anthony Caravaggi,CC0,ec11f62e-ed3e-49bb-bcff-4e47b281d378
+haan,Gallus gallus domesticus,Steven Traver,CC0,2de1c95c-7e1f-429b-9c08-17f0a27d176f
+kip,Gallus gallus domesticus,Arcadia Science,CC0,f16a316c-6580-4cc0-b6b5-fd2e895ba225
+pinguin,Aptenodytes patagonicus,Steven Traver,CC0,21c50828-58d8-42df-9219-2c1b0fb57c99
+hagedis,Zootoca vivipara,Audrey Ely,CC0,b471c37e-8e9e-4ef2-a486-1fdee807b85a
+slang,Vipera berus,Beth Reinke,CC0,a1cd1814-e0b4-409c-af18-8cb2f841569c
+schildpad,Testudo kleinmanni,Matthew Speight,CC0,3a5f5f5c-ebf6-4904-b026-4e06af4b6b2e
+krokodil,Crocodylus niloticus,Guillaume Dera,CC0,2fa0c118-f96c-407e-91eb-522065829f14
+kikker,Rana temporaria,Beth Reinke,CC0,e73c5c1c-7727-4687-bf0b-3957343edfc3
+salamander,Salamandrina perspicillata,Francesco Cerini,CC0,f8556ac8-b536-418a-8a68-0ce22d33f4d6
+haai,Carcharodon carcharias,Steven Traver,CC0,545d45f0-0dd1-4cfd-aad6-2b835223ea0d
+baars,Perca fluviatilis,Ando,publiek domein,bbc78f09-18e1-4e4d-9e77-c6f9daee33c1
+bij,Apis mellifera,Mattia Menchetti,CC0,b199a5f5-20c4-4cc9-9c54-1b51578c2487
+vlinder,Vanessa atalanta,Wouter Koch,CC0,c808be57-42d4-421b-aeb9-d1b93571416d
+kever,Lucanus cervus,Andy Wilson,CC0,db05bb59-7f1f-4a97-b259-7705f27386ad
+spin,Argiope bruennichi,Birgit Lang,CC0,593cd880-1440-4562-b589-264cc6f9e5f2
+krab,Carcinus maenas,Alexandra Hahn,CC0,96523a56-068b-436f-a44f-ebf05605e700
+duizendpoot,Scutigeridae,Andy Wilson,CC0,8239930a-8d3f-4f4b-be78-9d7fe64108af
+slak,Helix pomatia,"Martin R. Smith, from photo by Jürgen Schoner",CC0,d8f236a7-e36b-4313-9162-8f2dead31a8a
+inktvis,Octopus vulgaris,Margot Michaud,CC0,f400b519-3564-4183-b4bd-c3b922cc7c5e
+regenworm,Lumbricus terrestris,Carlo De Rito,CC0,f0d839a1-5a3e-42b2-828a-c5e536f0f7b7
+zeester,Odontaster validus,Guillaume Dera,CC0,37d1d45b-66c7-4240-a81c-bad76f27443d
+zeeegel,Prionocidaris baculosa,Guillaume Dera,CC0,e5da6b25-f72b-43b5-ba79-3b8b9933116f
+kwal,Chrysaora quinquecirrha,Guillaume Dera,CC0,6f25228d-34f6-4a84-b52d-ce03d3fcd152
+trilobiet,Holmia kjerulfi,Jagged Fang Designs,CC0,02020aea-5c46-4f8f-8405-eb0cabe86596
+ammoniet,Ammonitina,Amy Beauvois,CC0,ded95120-5357-4349-81ba-3b43b4298217
+trex,Tyrannosaurus rex,Richard Rich,CC0,ccb9b896-20b5-4e0b-8979-001742a884c5
+mammoet,Mammuthus primigenius,Kamil S. Jaron,CC0,f39f0aa9-97f1-4982-976c-07ffb78a4682
+boom,Quercus robur,Carlo De Rito,CC0,43afe2df-ab6c-47e6-a105-c0a82b8af1c5
+varen,Polypodium glycyrrhiza,Mason McNair,CC0,aea1dbe9-4d59-4d3f-992e-994fc4c10365
+zwam,Agaricomycetes,Levi Simons,CC0,e89bea57-8ab6-4912-9e43-5ed29b4c6b00
+bacterie,Escherichia coli,Arcadia Science,CC0,27d35deb-98bb-4833-8121-8750f35cd09b
+zonnebloem,Helianthus annuus,Mason McNair,CC0,40b91c6c-4ef8-4a5a-9b90-85fb50d74c5b
