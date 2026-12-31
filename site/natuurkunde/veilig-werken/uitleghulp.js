@@ -24,6 +24,11 @@ export const HULP = {
 <p>Zeg kort drie dingen: <b>wat</b> er gebeurde, <b>waar</b>, en met <b>welke stof</b>.</p>
 <div data-uh-anim="vw-melden"></div>`
   },
+  'veilig-gifwijzer': {
+    snap: `<p>Overgeven lijkt slim: dan is het gif eruit. Maar een bijtende stof brandt ook op de <b>terugweg</b>. De mond en de slokdarm krijgen dan twee keer schade.</p>
+<div data-uh-anim="vw-terugweg"></div>`,
+    meer: `<p>Zorg dat het niet zover komt. Zet schoonmaakmiddelen en medicijnen hoog en achter slot. Bewaar ze altijd in hun <b>eigen verpakking</b>. Doe ze nooit in een limonadefles: een kind ziet het verschil niet.</p>`
+  },
   'middelen-waar': { geen: 'een zoekopdracht voor je eigen lokaal' },
   'middelen-oogdouche': { geen: NOEMT },
   'middelen-nooddouche': { geen: NOEMT },

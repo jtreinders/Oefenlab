@@ -90,11 +90,19 @@ export const apparaat=id=>APPARATEN.find(a=>a.id===id);
 export const STROMEN=[
   {id:'gloei',naam:'Gloeilamp',in:'elektrische energie',nut:'licht',verlies:'warmte',eta:5},
   {id:'led',naam:'Ledlamp',in:'elektrische energie',nut:'licht',verlies:'warmte',eta:30},
+  {id:'spaar',naam:'Spaarlamp',in:'elektrische energie',nut:'licht',verlies:'warmte',eta:20},
   {id:'motor',naam:'Elektromotor',in:'elektrische energie',nut:'bewegingsenergie',verlies:'warmte',eta:80},
   {id:'auto',naam:'Benzinemotor',in:'chemische energie',nut:'bewegingsenergie',verlies:'warmte',eta:25},
   {id:'centrale',naam:'Gascentrale',in:'chemische energie',nut:'elektrische energie',verlies:'warmte',eta:50},
   {id:'zonnepaneel',naam:'Zonnepaneel',in:'stralingsenergie',nut:'elektrische energie',verlies:'warmte',eta:20},
 ];
+// Drie lampen die ongeveer evenveel licht geven. leven = branduren; eta = deel dat licht wordt (ongeveer).
+export const LAMPEN=[
+  {id:'gloei',naam:'gloeilamp',P:60,leven:1000,eta:5},
+  {id:'spaar',naam:'spaarlamp',P:13,leven:8000,eta:20},
+  {id:'led',naam:'ledlamp',P:8,leven:15000,eta:30},
+];
+export const lampJaar=(l,uren)=>({kwh:kwh(l.P,uren*365),lampen:uren*365/l.leven});
 // Totaal van een rij aan/uit-apparaten.
 export function huishouden(lijst){
   const aan=lijst.filter(a=>a.aan);
@@ -111,6 +119,7 @@ export const LEVELS=[
   {id:'kosten',titel:'Energiekosten',ex:'kWh × prijs',desc:'Wat kost het gebruik van een apparaat?',min:'bb'},
   {id:'elvermogen',titel:'Spanning, stroom en vermogen',ex:'P = U × I',desc:'Reken met het vermogen en de stroomsterkte. Past het op één groep?',min:'bb'},
   {id:'rendement',titel:'Rendement',ex:'η = nuttig : totaal × 100%',desc:'Welk deel van de energie is nuttig?',min:'bb'},
+  {id:'lampen',titel:'Lampen vergelijken',ex:'gloeilamp · spaarlamp · ledlamp',desc:'Welke lamp is zuinig en gaat lang mee?',min:'bb'},
   {id:'extra',titel:'Windvermogen en spanning',ex:'P = ½ · ρ · A · v³',desc:'Windmolens en de spanning als energie per lading.',min:'hv'},
   {id:'mix',titel:'Alles door elkaar',ex:'alle onderdelen',desc:'Vragen uit alle onderdelen van jouw niveau.',min:'bb'},
 ];
@@ -269,7 +278,26 @@ function genRendement(r,nv){
     samen:`η = ${komma(Enut)} : ${komma(Ein)} × 100% = ${s.eta}%`};
 }
 
-/* 8. Windvermogen en spanning (havo/vwo) */
+/* 8. Lampen vergelijken */
+const LAMPVRAAG=[
+  ['Welke lamp gaat het langst mee?','de ledlamp',['de gloeilamp','de spaarlamp'],'Vergelijk de branduren in het beeld.'],
+  ['Waarom is een gloeilamp niet zuinig?','Bijna alle energie wordt warmte.',['Hij geeft te veel licht.','Hij werkt niet op 230 V.'],'Voel je wel eens dat een lamp heet is?'],
+  ['Een gloeilamp en een spaarlamp geven evenveel licht. Wat is het verschil?','De spaarlamp gebruikt minder energie.',['De spaarlamp wordt heter.','De spaarlamp heeft een groter vermogen.'],'Vergelijk het vermogen van de twee lampen.'],
+  ['Waar breng je een kapotte spaarlamp heen?','naar een inzamelpunt, want er zit wat kwik in',['bij het glas in de glasbak','bij het restafval'],'In een spaarlamp zit een klein beetje van een giftig metaal.'],
+];
+function genLampen(r,nv){
+  const d=deel(nv),m=maal(nv);
+  if(r()<.4){const [v,g,f,h]=kies(r,LAMPVRAAG);return {tag:'lampen',prompt:'Drie lampen geven ongeveer evenveel licht.',groot:v,beeld:{scene:'lampen',lampUren:4},stappen:[keuze(r,'Kies het goede antwoord.',g,f,{hint:h})],samen:g};}
+  const [a,b]=kies(r,[[0,1],[0,2],[1,2]]).map(i=>LAMPEN[i]),u=kies(r,[500,1000,2000]),Ea=kwh(a.P,u),Eb=kwh(b.P,u);
+  return {tag:'zuinig',prompt:`Een ${a.naam} (${a.P} W) en een ${b.naam} (${b.P} W) geven evenveel licht. Allebei branden ze ${komma(u)} uur.`,groot:'Hoeveel energie bespaar je met de zuinige lamp?',beeld:{scene:'lampen',lampUren:4},
+    stappen:[keuze(r,'Welke lamp is het zuinigst?',`de ${b.naam}`,[`de ${a.naam}`],{hint:'Zuinig betekent: weinig energie voor evenveel licht. Kijk naar het vermogen.'}),
+      getal(`Hoeveel kWh gebruikt de ${a.naam}?`,Ea,'kWh',{hint:`E = ${komma(a.P/1000)} kW${m}${komma(u)} h`}),
+      getal(`Hoeveel kWh gebruikt de ${b.naam}?`,Eb,'kWh',{hint:`E = ${komma(b.P/1000)} kW${m}${komma(u)} h`}),
+      getal('Hoeveel kWh bespaar je?',Ea-Eb,'kWh',{hint:'Trek de twee antwoorden van elkaar af.'})],
+    samen:`${komma(Ea)} − ${komma(Eb)} = ${komma(Ea-Eb)} kWh minder`};
+}
+
+/* 9. Windvermogen en spanning (havo/vwo) */
 function genExtra(r,nv){
   if(r()<.55){
     const d=kies(r,[2,20,40,80]),v=kies(r,[4,6,8,10,12]),A=Math.PI*(d/2)**2,P=windvermogen(RHO_LUCHT,A,v);
@@ -287,7 +315,7 @@ function genExtra(r,nv){
       stappen:[getal('Bereken U in V.',U,'V',{hint:`U = ΔE / Q = ${komma(E)} / ${komma(Q)} (Binas tabel 35D1)`})],samen:`U = ${komma(E)} J / ${komma(Q)} C = ${komma(U)} V`};
 }
 
-const GEN={omzetting:genOmzetting,vermogen:genVermogen,energie:genEnergie,omrekenen:genOmrekenen,kosten:genKosten,elvermogen:genElvermogen,rendement:genRendement,extra:genExtra};
+const GEN={omzetting:genOmzetting,vermogen:genVermogen,energie:genEnergie,omrekenen:genOmrekenen,kosten:genKosten,elvermogen:genElvermogen,rendement:genRendement,lampen:genLampen,extra:genExtra};
 export function maakVraag(level,nv,r=Math.random){
   let id=level;
   if(level==='mix')id=kies(r,levelsVoor(nv).filter(l=>l.id!=='mix').map(l=>l.id));

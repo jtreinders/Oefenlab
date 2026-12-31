@@ -68,6 +68,22 @@ export function doorsnede(soort,x,y,t,iso){
   return g+T(x+124,y-7,soort==='muur'?(iso?'spouwmuur met isolatie':'spouwmuur zonder isolatie'):(iso?'dubbel glas':'enkel glas'),14,'font-weight="700"')+T(x+124,y+h+16,soort==='muur'?(iso?'lucht zit vast in de wol':'lucht stroomt rond en neemt warmte mee'):(iso?'stilstaande lucht remt de warmte':'alleen een dunne ruit'))+T(x+35,y+16,'binnen')+T(x+213,y+16,'buiten');
 }
 
+/* ---------- radiatorfolie: straling van de radiator kaatst terug ---------- */
+/** Doorsnede van opzij, links buiten, rechts de kamer. aan = folie op de muur. */
+export function folie(x,y,w,h,t,aan){
+  const m=x+w*.24,mb=w*.15,r=x+w*.5,rb=w*.055,b=y+h-34,T=(tx,ty,s,a='middle',v='')=>`<text x="${f1(tx)}" y="${f1(ty)}" font-size="15" fill="${INK}" text-anchor="${a}" font-family="Atkinson Hyperlegible, sans-serif" ${v}>${s}</text>`;
+  const golf=(x1,x2,yy,s,op=1)=>{const L=Math.abs(x2-x1),ri=Math.sign(x2-x1);let d='';for(let q=0;q<=L;q+=2)d+=`${q?'L':'M'}${f1(x1+ri*q)} ${f1(yy+4.5*Math.sin((q-t*60)/7))}`;return `<path d="${d}" fill="none" stroke="${WARM}" stroke-width="${s}" opacity="${op}"/><path d="M${f1(x2)} ${f1(yy)}l${-ri*10} -7v14z" fill="${WARM}" opacity="${op}"/>`;};
+  let g=`<rect x="${f1(x+14)}" y="${f1(y+34)}" width="${f1(w-28)}" height="${f1(h-68)}" fill="#fdf8f0"/><rect x="${f1(x+14)}" y="${f1(y+34)}" width="${f1(m-x-14)}" height="${f1(h-68)}" fill="#dbeafe"/>`;
+  g+=`<rect x="${f1(m)}" y="${f1(y+34)}" width="${f1(mb)}" height="${f1(h-68)}" fill="#d98b6a" stroke="${INK}" stroke-width="2"/>`+(aan?'':`<rect x="${f1(m+mb*.55)}" y="${f1(y+84)}" width="${f1(mb*.45)}" height="${f1(h-134)}" fill="${WARM}" opacity="${f1(.35+.1*Math.sin(t*2))}"/>`);
+  g+=[1,2,3,4,5].map(i=>`<path d="M${f1(m)} ${f1(y+34+i*(h-68)/6)}h${f1(mb)}" stroke="${INK}" stroke-width=".8"/>`).join('');
+  if(aan)g+=`<rect x="${f1(m+mb)}" y="${f1(y+74)}" width="6" height="${f1(h-116)}" fill="#e5e9ef" stroke="${INK}" stroke-width="1.2"/>`;
+  g+=`<rect x="${f1(r)}" y="${f1(y+88)}" width="${f1(rb)}" height="${f1(h-150)}" rx="6" fill="#f87171" stroke="${INK}" stroke-width="2"/>`;
+  const wand=m+mb+(aan?8:2);
+  for(const i of [0,1,2]){const yy=y+112+i*46;g+=golf(r-4,wand,yy,3);if(aan)g+=golf(wand+2,r-6,yy+19,2.6,.8);g+=golf(r+rb+4,x+w*.8,yy,3);}
+  const d=aan?4:12;g+=[0,1].map(i=>pijl(m-12,y+136+i*52,-54,d).replace(/<path d="M[^"]*z"[^>]*>/,'')).join('')+[0,1].map(i=>`<path d="M${f1(m-66-d)} ${f1(y+136+i*52)}l${f1(d+6)} ${f1(-d-3)}v${f1(2*d+6)}z" fill="${WARM}" opacity=".9"/>`).join('');
+  return g+T(x+22+(m-x-14)/2-4,y+58,'buiten')+T(m+mb/2,y+28,'buitenmuur')+T(r+rb/2,y+76,'radiator')+T(x+w*.86,y+58,'kamer')+(aan?T(m+mb+12,y+62,'folie','start','font-weight="700"'):'')+T(x+w/2,b+22,aan?'De straling kaatst terug. Er lekt minder warmte weg.':'De muur neemt de straling op. Er lekt veel warmte weg.');
+}
+
 /* ---------- opwarmen: bellen en damp zodra het kookpunt is bereikt ---------- */
 /** Bellen in een beker met middelpunt x en vloeistof van y = 190 tot 284. Ze ontstaan onderin en worden groter. */
 export function bellen(x,t){return Array.from({length:14},(_,i)=>{const u=mod(t*.9+i*.618,1);return {x:x-40+80*mod(i*.7549+.1,1)+3*Math.sin(u*9+i),y:279-u*84,r:2+u*4.5};});}

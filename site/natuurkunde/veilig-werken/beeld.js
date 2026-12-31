@@ -94,7 +94,16 @@ const rennen=()=>shadow(120,246,90,10)+`<g fill="none" stroke="#16233b" stroke-l
   <path d="M120 90L158 118L182 98" stroke="#dce4ec" stroke-width="14"/><path d="M110 92L74 112L56 92" stroke="#dce4ec" stroke-width="14"/>
   <path d="M136 226h20M34 188l-6 16" stroke-width="9"/><path d="M10 96h26M4 126h34M14 156h22" stroke="#8397ab" stroke-width="4"/></g>`
   +el(134,54,20,23,'#deb497','#876956')+p('M114 54q0-26 22-25 18 1 20 18-12-8-22-6-10 2-20 13Z','#4a3324','none')+el(183,96,7,7,'#deb497','#876956')+el(55,90,7,7,'#deb497','#876956');
-export function situatieTekening(id){return ({fles:()=>fles(),etiket:()=>fles('zout?'),poeder,scherven,heet,rennen}[id]||(()=>''))();}
+const letters=(x,y,t,m=13,k='#16233b')=>`<text x="${x}" y="${y}" text-anchor="middle" font-size="${m}" font-weight="700" fill="${k}">${t}</text>`;
+/* gevarenruit met een teken erin: bijtend, vlam of schadelijk */
+const ruit=(x,y,k,teken)=>`<g transform="translate(${x} ${y}) scale(${k})"><path d="M0-30L30 0L0 30L-30 0Z" fill="#fff" stroke="#c62828" stroke-width="5"/>${({bijtend:'<path d="M-15-9l8-7 4 4-8 7zM4-14l8-5 3 4-8 6zM-17 10h13l-2 4h-9zM2 12q4-8 12-6l5 4q-6 4-17 2z" fill="#16233b"/><path d="M-8-4v8M8-5v7" stroke="#16233b" stroke-width="2"/>',longen:'<circle cy="-14" r="5" fill="#16233b"/><path d="M-10 16V-2q0-6 10-6t10 6v18z" fill="#16233b"/><path d="M0-4l3 6 6-1-4 5 3 6-7-3-5 5v-7l-6-3 7-2z" fill="#fff"/>'})[teken]}</g>`;
+const gifbijtend=()=>shadow(120,238,60,10)+p('M80 236V112Q80 92 104 84V62H138V84Q160 92 160 112V236Z','#e9a23b','#7a4d10',2.4)+rect(100,42,42,22,5,'#c62828','#7d231c',2)+rect(86,122,68,96,4,'#fff','#7a4d10',1.6)+letters(120,140,'ontstopper',12)+ruit(120,180,.95,'bijtend')+p('M186 90q-8 14 0 22q10-6 0-22M202 124q-7 12 0 19q9-5 0-19','#e9a23b','#7a4d10',1.6);
+const gifolie=()=>shadow(120,238,72,10)+p('M70 236V120Q70 98 100 90V58H132V90Q162 98 162 120V236Z','#b9d3f2','#3f5f86',2.4)+p('M73 233V150H159V233Z','#7fb0ea','none')+rect(97,38,38,22,5,'#fff','#3f5f86',2)+rect(80,128,72,92,4,'#fff','#3f5f86',1.6)+letters(116,146,'lampolie',13)+ruit(116,184,.95,'longen')+p('M196 236V204H220V236ZM190 204h36M208 204q-14-20 0-42q14 22 0 42','#f4b03c','#7a4d10',2);
+const gifwijzer=()=>rect(30,14,180,236,8,'#fff','#16233b',3)+rect(30,14,180,40,8,'#c2410c','#16233b',3)+letters(120,41,'GIFWIJZER',19,'#fff')
+  +ruit(66,92,.72,'bijtend')+letters(148,84,'bijtend',14)+letters(148,102,'niet overgeven',13,'#b3261e')+p('M42 122H198','none','#9aa6b6',1.4)
+  +ruit(66,152,.72,'longen')+letters(148,144,'lampolie',14)+letters(148,162,'niet overgeven',13,'#b3261e')+p('M42 182H198','none','#9aa6b6',1.4)
+  +p('M50 200q-4 12 8 24t26 10l6-9-11-8-7 4q-9-5-11-12l5-6-6-11z','#17703f','#16233b',2)+letters(148,212,'bel meteen',15)+letters(148,232,'huisarts of 112',14);
+export function situatieTekening(id){return ({gifbijtend,gifolie,gifwijzer,fles:()=>fles(),etiket:()=>fles('zout?'),poeder,scherven,heet,rennen}[id]||(()=>''))();}
 
 /* ---------- het practicumlokaal (1000 x 680) ---------- */
 export const PLEKKEN={   // uitsnede [x,y,breedte,hoogte] en het klikvlak

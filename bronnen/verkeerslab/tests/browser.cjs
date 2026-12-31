@@ -15,7 +15,7 @@ const {chromium} = require('playwright');
       await p.waitForFunction(() => Verkeerslab.getResult(), null, {timeout: 90000}).catch(() => fouten.push(W + ': geen resultaat bij ' + v)); await nan('remmen ' + v);
       await p.click('#reset');
     }
-    for (const [d, go] of [['twee', '#tgo'], ['apk', '#ago'], ['botsing', '#bgo'], ['veilig', '#vgo']]) {
+    for (const [d, go] of [['twee', '#tgo'], ['apk', '#ago'], ['botsing', '#bgo'], ['hoofdsteun', '#hgo'], ['veilig', '#vgo']]) {
       await p.selectOption('#deel', d); await p.click(go); await p.waitForTimeout(2500); await nan(d);
     }
     for (const g of [[1, 1, 1], [0, 0, 0], [1, 0, 1], [0, 1, 1]]) { const w = await p.evaluate(g => Verkeerslab.botsWaarden(30, ...g), g); if (!(w.F > 0 && isFinite(w.F))) fouten.push('botsWaarden ' + g); }

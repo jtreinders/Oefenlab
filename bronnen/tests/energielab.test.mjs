@@ -54,3 +54,8 @@ test('alle opgaven zijn oplosbaar',()=>{
     if(nv==='bb')assert.ok(!q.stappen.some(s=>/·/.test(s.vraag+(s.opties||[]).join(''))),'basis schrijft × en :');
   }
 });
+test('lampen: zelfde licht, steeds minder energie en langere levensduur',()=>{
+  const [g,s,l]=K.LAMPEN;assert(g.P>s.P&&s.P>l.P);assert(g.eta<s.eta&&s.eta<l.eta);assert(g.leven<s.leven&&s.leven<l.leven);
+  assert(Math.abs(K.lampJaar(g,4).kwh-87.6)<1e-9);
+  for(const x of K.LAMPEN)assert(Math.abs(x.P*x.eta/100-g.P*g.eta/100)<.8,x.naam);
+});

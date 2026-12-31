@@ -20,6 +20,10 @@ export const ohm = R => R >= 999.5e3 ? `${k(R / 1e6)} MΩ` : R >= 999.5 ? `${k(R
 /** Schemerschakeling: LDR tussen basis en min, 100 kΩ naar de plus. De transistor geleidt als de basis 0,7 V haalt. */
 export const RB = 1e5, basis = lux => { const u = deler(RB, ldr(lux)); return {u: Math.min(.7, u), aan: u >= .7}; };
 
+/* ---------- dimmer ---------- */
+/** Lamp van 24 Ω in serie met een regelbare weerstand R op 12 V. P = vermogen van de lamp in W. De lamp heeft hier een vaste weerstand. */
+export const UD = 12, RL = 24, dimmer = R => { const I = UD / (RL + R); return {I, P: I * I * RL, U: I * RL}; };
+
 /* ---------- systemen ---------- */
 export const SOORTEN = {meten: 'meetsysteem', sturen: 'stuursysteem', regelen: 'regelsysteem'};
 /** Elk systeem: sensor, wat de verwerker vraagt, actuator, soort en de twee standen [knop, wat er gebeurt]. */
@@ -31,7 +35,8 @@ export const SYS = {
   deur: {naam: 'schuifdeur', De: 'Een schuifdeur in de winkel', wat: 'gaat open als er iemand aankomt', s: ['pir', 'bewegingssensor'], v: 'Komt er iemand aan?', a: ['motor', 'motor'], soort: 'sturen', stand: [['niemand', 'De motor staat stil. De deur is dicht.'], ['er komt iemand', 'De motor draait. De deur gaat open.']]},
   kas: {naam: 'kasventilator', De: 'Een ventilator in een kas', wat: 'houdt de temperatuur onder 27 °C', s: ['ntc', 'temperatuursensor'], v: 'Is het te warm?', a: ['fan', 'ventilator'], soort: 'regelen', stand: [['het is 22 °C', 'De ventilator staat stil.'], ['het is 29 °C', 'De ventilator draait. De kas koelt af.']]},
   plant: {naam: 'plantenbak', De: 'Een plantenbak', wat: 'geeft water als de aarde droog is', s: ['vocht', 'vochtsensor'], v: 'Is de aarde droog?', a: ['pomp', 'pomp'], soort: 'regelen', stand: [['aarde nat', 'De pomp staat stil.'], ['aarde droog', 'De pomp geeft water. De aarde wordt natter.']]},
-  weeg: {naam: 'weegschaal', De: 'Een keukenweegschaal', wat: 'laat de massa zien', s: ['kracht', 'krachtsensor'], v: 'Hoeveel gram is dit?', a: ['scherm', 'scherm'], soort: 'meten', stand: [['leeg', 'Het scherm toont 0 g.', '0 g'], ['appel erop', 'Het scherm toont 150 g.', '150 g']]}
+  weeg: {naam: 'weegschaal', De: 'Een keukenweegschaal', wat: 'laat de massa zien', s: ['kracht', 'krachtsensor'], v: 'Hoeveel gram is dit?', a: ['scherm', 'scherm'], soort: 'meten', stand: [['leeg', 'Het scherm toont 0 g.', '0 g'], ['appel erop', 'Het scherm toont 150 g.', '150 g']]},
+  disco: {naam: 'discolamp', De: 'Een discolamp', wat: 'knippert mee met de muziek', s: ['micro', 'microfoon'], v: 'Is het geluid hard?', a: ['disco', 'lamp'], soort: 'sturen', stand: [['het is stil', 'De lamp blijft uit.'], ['er is muziek', 'De lamp flitst bij elke harde dreun.']]}
 };
 
 /* ---------- een dag draaien met je ontwerp ---------- */
@@ -94,14 +99,16 @@ export const LEVELS = [
   {id: 'soorten', titel: 'Meten, sturen of regelen', ex: 'is er terugkoppeling?', desc: 'Herken de drie soorten systemen.'},
   {id: 'grens', titel: 'Aan of uit?', ex: 'één of twee grenzen', desc: 'Voorspel wat de automaat doet.'},
   {id: 'signaal', titel: 'Van weerstand naar spanning', ex: 'LDR en NTC', desc: 'Wat doet de spanning als het lichter of warmer wordt?'},
+  {id: 'dimmen', titel: 'Een lamp dimmen', ex: 'regelbare weerstand', desc: 'Wat doet de draaiknop met de stroom?'},
   {id: 'transistor', titel: 'De transistor als schakelaar', ex: 'schemerschakeling', desc: 'Een kleine stroom schakelt een grote.'},
   {id: 'ijken', titel: 'Een sensor ijken', ex: 'van volt naar graden', desc: 'Lees de ijklijn af en let op het meetbereik.'},
   {id: 'testen', titel: 'Testen en verbeteren', ex: 'voldoet het aan de eisen?', desc: 'Zoek de fout in een ontwerp.'},
   {id: 'digitaal', titel: 'Van spanning naar getal', ex: '3 bits = 8 stappen', desc: 'Reken met bits en stapgrootte.', min: 'hv'}
 ];
 export const levelsVoor = nv => LEVELS.filter(l => vanaf(nv, l.min));
-const ids = Object.keys(SYS), ONTB = {ldr: 'meet hoeveel licht er is', ntc: 'meet de temperatuur', reed: 'merkt of een magneet dichtbij is', pir: 'merkt of er een warm mens of dier beweegt', vocht: 'meet hoe nat de aarde is', kracht: 'meet hoe hard je drukt of trekt'}, SNAAM = {...SENSOR, vocht: 'vochtsensor', kracht: 'krachtsensor'};
-const KLUS = [['Een buitenlamp moet aangaan als het donker wordt.', 'ldr'], ['Een koelkast moet op 5 °C blijven.', 'ntc'], ['Een lampje in een kast moet aangaan als de deur opengaat.', 'reed'], ['De lamp op de wc moet aangaan als je binnenkomt.', 'pir'], ['Een plant moet water krijgen als de aarde droog is.', 'vocht'], ['Een lift moet blijven staan als er te veel mensen in staan.', 'kracht'], ['Een zonnescherm moet uitrollen bij fel zonlicht.', 'ldr'], ['Een aquarium moet op 25 °C blijven.', 'ntc'], ['Een fietscomputer moet tellen hoe vaak het wiel ronddraait. Op een spaak zit een magneetje.', 'reed'], ['Een handdroger moet blazen als je je handen eronder houdt.', 'pir']];
+const ids = Object.keys(SYS), ONTB = {ldr: 'meet hoeveel licht er is', ntc: 'meet de temperatuur', reed: 'merkt of een magneet dichtbij is', pir: 'merkt of er een warm mens of dier beweegt', vocht: 'meet hoe nat de aarde is', kracht: 'meet hoe hard je drukt of trekt', micro: 'merkt geluid op'};
+export const SNAAM = {...SENSOR, vocht: 'vochtsensor', kracht: 'krachtsensor', micro: 'microfoon'};
+const KLUS = [['Een buitenlamp moet aangaan als het donker wordt.', 'ldr'], ['Een koelkast moet op 5 °C blijven.', 'ntc'], ['Een lampje in een kast moet aangaan als de deur opengaat.', 'reed'], ['De lamp op de wc moet aangaan als je binnenkomt.', 'pir'], ['Een plant moet water krijgen als de aarde droog is.', 'vocht'], ['Een lift moet blijven staan als er te veel mensen in staan.', 'kracht'], ['Een zonnescherm moet uitrollen bij fel zonlicht.', 'ldr'], ['Een aquarium moet op 25 °C blijven.', 'ntc'], ['Een fietscomputer moet tellen hoe vaak het wiel ronddraait. Op een spaak zit een magneetje.', 'reed'], ['Een handdroger moet blazen als je je handen eronder houdt.', 'pir'], ['Een lamp moet aangaan als je in je handen klapt.', 'micro']];
 /** Ontwerpen met één fout: [opdracht, wat er anders is, goede verbetering, foute verbeteringen, hint]. */
 export const FOUT = [
   ['lantaarn', {v: 'gewoon'}, 'Gebruik twee grenzen.', ['Kies een temperatuursensor.', 'Kies een grens van 1000 lux.'], 'Rond de grens gaat het licht een beetje op en neer. Eén grens is dan te weinig.'],
@@ -156,6 +163,22 @@ const MAKERS = {
       getal('Bereken de totale weerstand.', Rt, 'kΩ', 'In serie tel je de weerstanden op.', {}, [[Rs * R / Rt, 'Dat is de regel voor parallel. Dit is een serieschakeling.']]),
       getal('Bereken de stroom.', I, 'mA', 'I = U/R. Volt gedeeld door kilo-ohm geeft milliampère.', {}, [[Rt / 5, 'Je hebt omgekeerd gedeeld.']]),
       getal('Bereken de spanning over de vaste weerstand.', I * R, 'V', 'U = I · R, met alleen de vaste weerstand.', {geheim: false}, [[I * Rs, `Dat is de spanning over de ${S}.`]])]};
+  },
+  dimmen(nv, r) {
+    const t = r(), feller = r() < .5;
+    if (t < .4) return {tag: 'dimmer', prompt: `Je draait aan de dimmer. De regelbare weerstand wordt ${feller ? 'kleiner' : 'groter'}. Wat gebeurt er met de lamp?`, beeld: {scene: 'dimmer', R: feller ? 60 : 12, geheim: true}, samen: `Een ${feller ? 'kleinere' : 'grotere'} weerstand geeft ${feller ? 'meer' : 'minder'} stroom. De lamp brandt ${feller ? 'feller' : 'zwakker'}.`, stappen: [
+      keuze('Wat doet de totale weerstand?', feller ? 'die wordt kleiner' : 'die wordt groter', ['die wordt kleiner', 'die wordt groter', 'die blijft gelijk'], r, {hint: 'De lamp en de regelbare weerstand staan in serie. Tel ze op.'}),
+      keuze('Wat doet de stroom?', feller ? 'die wordt groter' : 'die wordt kleiner', ['die wordt groter', 'die wordt kleiner', 'die blijft gelijk'], r, {hint: 'De spanning blijft 12 V. Een grotere weerstand laat minder stroom door.'}),
+      keuze('Wat zie je aan de lamp?', feller ? 'hij brandt feller' : 'hij brandt zwakker', ['hij brandt feller', 'hij brandt zwakker', 'je ziet geen verschil'], r, {hint: 'Minder stroom geeft minder licht.', toon: {geheim: false, R: feller ? 12 : 60}})]};
+    if (t < .75) { const R = kies([6, 16, 24, 36, 56, 96], r), {I} = dimmer(R); return {tag: 'stroom berekenen', prompt: `Een lamp van ${RL} Ω staat in serie met een regelbare weerstand. Die staat op ${R} Ω. De spanning is ${UD} V. Bereken de stroom.`, beeld: {scene: 'dimmer', R, geheim: true}, samen: `De totale weerstand is ${RL} + ${R} = ${RL + R} Ω. I = ${UD}/${RL + R} = ${k(I)} A.`, stappen: [
+      getal('Bereken de totale weerstand.', RL + R, 'Ω', 'In serie tel je de weerstanden op.', {}, [[RL * R / (RL + R), 'Dat is de regel voor parallel. Dit is een serieschakeling.']]),
+      getal('Bereken de stroom.', I, 'A', 'I = U/R. Gebruik de totale weerstand.', {geheim: false}, [[(RL + R) / UD, 'Je hebt omgekeerd gedeeld.'], ...(R === RL ? [] : [[UD / R, 'Gebruik de totale weerstand.']]), [UD / RL, 'Gebruik de totale weerstand.']])]}; }
+    const [v, goed, fout, hint, samen] = kies([
+      ['Hoe moet je de regelbare weerstand van een dimmer aansluiten?', 'in serie met de lamp', ['parallel aan de lamp', 'los van de lamp'], 'De stroom door de lamp moet ook door de dimmer gaan.', 'In serie loopt dezelfde stroom door de dimmer en de lamp.'],
+      ['Je wilt meer licht. Wat doe je met de regelbare weerstand?', 'kleiner maken', ['groter maken', 'gelijk houden'], 'Meer licht vraagt meer stroom.', 'Een kleinere weerstand laat meer stroom door.'],
+      ['De regelbare weerstand staat op 0 Ω. Wat zie je?', 'De lamp brandt op zijn felst.', ['De lamp is uit.', 'De lamp brandt half.'], 'Welke weerstand blijft er dan nog over in de kring?', 'Alleen de lamp heeft dan nog weerstand. De stroom is zo groot mogelijk.'],
+      ['Een regelbare weerstand in een dimmer wordt warm. Hoe komt dat?', 'Hij zet elektrische energie om in warmte.', ['De lamp schijnt op de dimmer.', 'Er loopt geen stroom door.'], 'Er loopt stroom door een weerstand. Welke energie ontstaat er dan?', 'Een deel van de energie wordt warmte in de weerstand en geen licht.']], r);
+    return {tag: 'dimmer', prompt: v, beeld: {scene: 'dimmer', R: 40, geheim: true}, samen, stappen: [keuze('Kies het goede antwoord.', goed, fout, r, {hint})]};
   },
   transistor(nv, r) {
     const donker = r() < .5, t = r();

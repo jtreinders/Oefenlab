@@ -71,6 +71,8 @@ export const HULP = {
   'veilige-snelheid': { geen: 'een korte opsomming van regels' },
   kreukelzone: { snap: `<p>Waarom is kapotgaan goed? Omdat de auto dan <b>langer</b> doet over het stoppen. Dat ken je van springen.</p><div data-uh-anim="rv-springen"></div><p>De kreukelzone is dus eigenlijk de knieën van de auto.</p>` },
   gordel: { snap: `<p>Wat duwt je naar voren bij een botsing? <b>Niets!</b> Het lijkt alleen zo. In een bus merk je hetzelfde.</p><div data-uh-anim="rv-bus"></div><p>De gordel trekt je wél: naar achteren, zodat je samen met de auto stopt.</p>` },
+  hoofdsteun: { snap: `<p>Leg een munt op een kaartje op een glas. Trek het kaartje snel weg. De munt gaat niet mee en valt in het glas. Je hoofd is de munt: het gaat pas mee als iets het meeneemt.</p><div data-uh-anim="rv-munt"></div>`,
+    meer: `<p>Een <b>whiplash</b> kan ook bij een lage snelheid. In de file sta je stil en verwacht je geen klap. Zet je hoofdsteun daarom goed vóór je gaat rijden, ook op de achterbank. Zit rechtop, met je hoofd dicht bij de steun.</p>` },
   botsingstijd: { snap: `<p>Δt staat <b>onder</b> de deelstreep. Deel je door een groter getal, dan komt er minder uit. Stel: 50 kg gaat van 8 m/s naar 0. Dan is m · Δv = 400.</p><div class="tabelvak"><table><thead><tr><th>Δt</th><th>kracht</th></tr></thead><tbody><tr><td>0,02 s</td><td>400 : 0,02 = 20 000 N</td></tr><tr><td>0,08 s</td><td>400 : 0,08 = 5000 N</td></tr></tbody></table></div><p>Vier keer zo lang remmen geeft een vier keer zo kleine kracht.</p>
 <div data-uh-anim="rv-uitsmeren"></div>` },
   'remweg-v2': { geen: 'de formule volgt uit stap 3 en 4, waar de hulp al staat' },
