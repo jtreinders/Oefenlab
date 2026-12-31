@@ -356,6 +356,15 @@ window.ONDERDELEN = [
   },
   {
     vak: "geschiedenis", onderwerp: "geschiedenis",
+    titel: "De tien tijdvakken", soort: "Lab",
+    schooltype: "beide", bouw: "onderbouw", kwaliteitsstatus: "ontwikkeling",
+    tekst: "Bouw de tijdbalk, graaf in de bodem en zoek wat er nog niet bestond.",
+    zoektekst: "Tijdvakken, tijdbalk, tijdlijn, eeuw, jaartal, voor Christus, jaartelling, chronologie, prehistorie, oudheid, middeleeuwen, vroegmoderne tijd, moderne tijd, jagers en boeren, Grieken en Romeinen, monniken en ridders, steden en staten, ontdekkers en hervormers, regenten en vorsten, pruiken en revoluties, burgers en stoommachines, wereldoorlogen, televisie en computer, kenmerkende aspecten, anachronisme, archeologie, bron, hunebed, limes, Karel de Grote, Beeldenstorm, VOC, WIC, slavernij, verlichting. Vmbo, havo en vwo.",
+    plaatje: "img/tijdvakken.jpg",
+    bestand: "geschiedenis/tijdvakken/index.html"
+  },
+  {
+    vak: "geschiedenis", onderwerp: "geschiedenis",
     titel: "Grenzen door de tijd", soort: "Lab",
     schooltype: "beide", bouw: "beide",
     tekst: "Vergelijk historische kaarten en ontdek hoe grenzen en handelsroutes veranderden.",

@@ -8,7 +8,7 @@
    Per lab:
      id        korte naam, komt in de link: leren/index.html?lab=stoffenlab
      titel     naam van het lab
-     vak       wiskunde | natuurkunde | scheikunde | biologie | aardrijkskunde | nederlands | engels | frans | duits | maatschappijleer
+     vak       wiskunde | natuurkunde | scheikunde | biologie | aardrijkskunde | nederlands | engels | frans | duits | maatschappijleer | geschiedenis
      bestand   het lab, gezien vanuit deze map
      oefen     (mag weg) hoe je in dat lab naar Oefenen gaat:
                'tab'  = de link naar Uitleg eindigt op tab=uitleg; vervang door tab=oefen
@@ -775,6 +775,10 @@ window.LEREN_LABS = [
 
   { id: 'nieuws', titel: 'Nieuws en nepnieuws', vak: 'maatschappijleer', bestand: '../maatschappijleer/nieuws/index.html', oefen: 'tab',
     banken: [{ bank: 'nieuws-en-media', ld: ['bron', 'signalen', 'verspreiding', 'maatregelen'] }] },
+
+  /* ---------- geschiedenis ---------- */
+  { id: 'tijdvakken', titel: 'De tien tijdvakken', vak: 'geschiedenis', bestand: '../geschiedenis/tijdvakken/index.html', oefen: 'tab',
+    banken: [{ bank: 'tijdvakken', ld: ['volgorde', 'eeuw', 'kenmerk', 'bron', 'indeling'] }] },
 
   /* ---------- talen ---------- */
   { id: 'grammaticalab', titel: 'Grammatica: alles', vak: 'nederlands', bestand: '../nederlands/grammaticalab/index.html', oefen: 'tab',
