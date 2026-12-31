@@ -18392,5 +18392,25 @@
       "geschiedenis/tijdvakken/index.html",
       "geschiedenis/tijdvakken/kern.js"
     ]
+  },
+  {
+    "id": "middeleeuwen-nieuw",
+    "publicatiedatum": null,
+    "titel": "Nieuw lab: Middeleeuwen",
+    "omschrijving": "Bouw een stad, bestuur als koning je land en kijk of een boerengezin genoeg te eten heeft. Volg op de kaart de islam, de kruistochten, de Hanze en de pest. Met echte voorwerpen uit musea en een oefentoets. Voor de onderbouw van vmbo, havo en vwo.",
+    "vak": "geschiedenis",
+    "lab": "geschiedenis/middeleeuwen/index.html",
+    "onderdeel": null,
+    "url": null,
+    "type": "nieuw",
+    "prs": [
+      0
+    ],
+    "status": "concept",
+    "publicatiebewijs": null,
+    "bewijsbestanden": [
+      "geschiedenis/middeleeuwen/index.html",
+      "geschiedenis/middeleeuwen/kern.js"
+    ]
   }
 ]

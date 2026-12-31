@@ -561,7 +561,7 @@ const LABS = [
   { naam: 'Stemrecht en grondwet', vak: 'geschiedenis', pagina: 'geschiedenis/stemrecht-en-grondwet/index.html',
     stappen: async () => (await laad('site/geschiedenis/stemrecht-en-grondwet/uitleg.js')).WALK.map(w => w.id),
     hulp: async () => (await laad('site/geschiedenis/stemrecht-en-grondwet/uitleghulp.js')).HULP },
-  ...[['De tien tijdvakken', 'tijdvakken'], ['Eerste Wereldoorlog', 'eerste-wereldoorlog'], ['Interbellum en nazi-Duitsland', 'interbellum']].map(([naam, map]) => ({
+  ...[['De tien tijdvakken', 'tijdvakken'], ['Middeleeuwen', 'middeleeuwen'], ['Eerste Wereldoorlog', 'eerste-wereldoorlog'], ['Interbellum en nazi-Duitsland', 'interbellum']].map(([naam, map]) => ({
     naam, vak: 'geschiedenis', pagina: `geschiedenis/${map}/index.html`,
     stappen: async () => (await laad(`site/geschiedenis/${map}/uitleg.js`)).WALK.map(w => w.id),
     hulp: async () => (await laad(`site/geschiedenis/${map}/uitleghulp.js`)).HULP })),
