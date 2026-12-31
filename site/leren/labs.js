@@ -779,6 +779,8 @@ window.LEREN_LABS = [
   /* ---------- geschiedenis ---------- */
   { id: 'tijdvakken', titel: 'De tien tijdvakken', vak: 'geschiedenis', bestand: '../geschiedenis/tijdvakken/index.html', oefen: 'tab',
     banken: [{ bank: 'tijdvakken', ld: ['volgorde', 'eeuw', 'kenmerk', 'bron', 'indeling'] }] },
+  { id: 'verlichting-en-revolutie', titel: 'Verlichting en Franse Revolutie', vak: 'geschiedenis', bestand: '../geschiedenis/verlichting-en-revolutie/index.html', oefen: 'tab',
+    banken: [{ bank: 'verlichting-en-revolutie', ld: ['standen', 'verlichting', 'oorzaak', 'verloop', 'gelijk', 'nederland'] }] },
 
   /* ---------- talen ---------- */
   { id: 'grammaticalab', titel: 'Grammatica: alles', vak: 'nederlands', bestand: '../nederlands/grammaticalab/index.html', oefen: 'tab',
