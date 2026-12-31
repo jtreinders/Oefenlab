@@ -390,6 +390,24 @@ window.ONDERDELEN = [
   },
   {
     vak: "geschiedenis", onderwerp: "geschiedenis",
+    titel: "Eerste Wereldoorlog", soort: "Lab",
+    schooltype: "vmbo", bouw: "bovenbouw", kwaliteitsstatus: "ontwikkeling",
+    tekst: "Volg op de kaart hoe de oorlog begon. Bekijk een loopgraaf en wat Nederland ervan merkte.",
+    zoektekst: "WO I, 1914-1918: militarisme, nationalisme, imperialisme, bondgenootschappen, moord in Sarajevo, Frans Ferdinand, Von Schlieffenplan, loopgraven, gifgas, tank, propaganda, censuur, totale oorlog, Centralen en Geallieerden, neutraal Nederland, mobilisatie, dodendraad, Belgische vluchtelingen, distributie en bonkaart.",
+    plaatje: "img/eerste-wereldoorlog.jpg",
+    bestand: "geschiedenis/eerste-wereldoorlog/index.html"
+  },
+  {
+    vak: "geschiedenis", onderwerp: "geschiedenis",
+    titel: "Interbellum en nazi-Duitsland", soort: "Lab",
+    schooltype: "vmbo", bouw: "bovenbouw", kwaliteitsstatus: "ontwikkeling",
+    tekst: "Hoe werd Duitsland een dictatuur? Volg de crisis, de verkiezingen en de val van de democratie.",
+    zoektekst: "1918-1939: Verdrag van Versailles, herstelbetalingen, Volkenbond, Republiek van Weimar, inflatie, beurskrach 1929, crisis, Hitler, NSDAP, dictatuur, propaganda, censuur, antisemitisme, rassenwetten, Kristallnacht, Mussolini en fascisme, Lenin, Stalin en de Sovjet-Unie, Colijn, stempelen, werkverschaffing, Mussert en de NSB.",
+    plaatje: "img/interbellum.jpg",
+    bestand: "geschiedenis/interbellum/index.html"
+  },
+  {
+    vak: "geschiedenis", onderwerp: "geschiedenis",
     titel: "Koude Oorlog", soort: "Lab",
     schooltype: "vmbo", bouw: "bovenbouw", kwaliteitsstatus: "ontwikkeling",
     tekst: "Bekijk hoe Europa verdeeld raakte: Berlijn, de Muur, de Cubacrisis en de val van de Muur.",

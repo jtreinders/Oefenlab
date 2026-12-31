@@ -1,0 +1,132 @@
+<!DOCTYPE html>
+<html lang="nl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Eerste Wereldoorlog – oorzaken, loopgraven en Nederland | Oefenlab</title>
+<link rel="canonical" href="https://jtreinders.nl/geschiedenis/eerste-wereldoorlog/index.html">
+<meta name="description" content="Volg op de kaart hoe de Eerste Wereldoorlog begon. Bekijk een loopgraaf en ontdek wat Nederland merkte, al was het neutraal.">
+<link rel="stylesheet" href="../../gedeeld/oefenlab.css">
+<link rel="stylesheet" href="../../gedeeld/lab.css">
+<link rel="stylesheet" href="../../gedeeld/stappenlab.css">
+<link rel="icon" href="data:,">
+<script src="../../gedeeld/vraag-in-beeld.js"></script>
+<script src="../../gedeeld/onderwijsvisie.js" defer></script>
+</head>
+<body data-vak="geschiedenis">
+<div class="wrap">
+  <header class="top">
+    <div style="min-width:0"><h1 class="logo">Eerste Wereldoorlog <small>1914–1918</small></h1><oefenlab-visie></oefenlab-visie></div>
+    <span class="score" id="score" aria-live="polite"></span>
+    <div class="nivwrap"><span>niveau</span><div class="seg" id="niv" role="group" aria-label="Niveau"></div></div>
+    <nav class="tabs" role="tablist" aria-label="Werkvorm">
+      <button type="button" role="tab" data-tab="vrij" aria-selected="true">Vrij proberen</button>
+      <button type="button" role="tab" data-tab="uitleg" aria-selected="false">Uitleg</button>
+      <button type="button" role="tab" data-tab="oefen" aria-selected="false">Oefenen</button>
+    </nav>
+  </header>
+
+  <div class="layout">
+    <main class="left" id="left"></main>
+    <aside class="viewer-card" aria-label="Beeld">
+      <div class="stage" id="stage"><svg id="beeld" viewBox="0 0 480 330" role="img" aria-label="Kaart van Europa in 1914"></svg></div>
+      <div class="vbar"><button type="button" class="chipbtn" id="pauze" aria-pressed="false">Pauzeren</button></div>
+      <div class="legend plegend" id="legenda"></div>
+      <div class="caption" id="caption" aria-live="polite"></div>
+    </aside>
+  </div>
+
+  <details class="card docent uitklap">
+    <summary>Voor de docent: niveaus, model en bronnen</summary>
+    <p><b>Niveaus.</b> De indeling volgt de syllabus vmbo 2027. Bij kader/gl/tl horen ook modern imperialisme, het Von Schlieffenplan, censuur, totale oorlog, het kiesrecht van 1917 en Troelstra.</p>
+    <p><b>Kaart.</b> De grenzen zijn van 1914 en vereenvoudigd. Ze blijven tijdens de oorlog gelijk. Koloniën staan er niet op. Roemenië, Portugal en Griekenland krijgen hun kleur in 1917, al deden twee daarvan in 1916 al mee. Italië hoorde voor de oorlog bij Duitsland en Oostenrijk-Hongarije. Ondergrond: <a href="https://www.naturalearthdata.com/">Natural Earth</a> (publiek domein).</p>
+    <p><b>Slachtoffers.</b> Het zijn afgeronde schattingen van gesneuvelde soldaten. Bronnen verschillen per land soms honderdduizenden (<a href="https://en.wikipedia.org/wiki/World_War_I_casualties">overzicht met bronnen</a>). Burgers staan er niet in.</p>
+    <p><b>Nederland.</b> Mobilisatie: <a href="https://encyclopedia.1914-1918-online.net/article/wartime_and_post-war_societies_the_netherlands">1914-1918-online</a>. Vluchtelingen, schaarste en de dodendraad: <a href="https://canonvannederland.nl/en/eerstewereldoorlog">Canon van Nederland</a>. Voor het aantal doden bij de draad bestaan alleen schattingen.</p>
+    <p><b>Tekeningen.</b> De loopgraaf, de weegschaal en de schepen zijn schema’s. De aantallen schepen zijn een voorbeeld. De grootte van de koloniën is afgerond.</p>
+  </details>
+  <details class="card docent uitklap">
+    <summary>Bronnen van de foto’s</summary>
+    <!-- fotobronnen --><ul>
+      <li>Frans Ferdinand en Sophie lopen naar een open auto in Sarajevo, 28 juni 1914. Onbekend, CC0 (<a href="https://commons.wikimedia.org/wiki/File:Franz_Ferdinand_%26_Sophie_Leave_Sarajevo_Guildhall.jpg">bron</a>), onderkant met beeldmerk afgesneden.</li>
+      <li>Duitse soldaten hangen lachend uit een trein met opschriften, augustus 1914. Oscar Tellgmann, publiek domein (<a href="https://commons.wikimedia.org/wiki/File:Bundesarchiv_Bild_146-1994-022-19A,_Mobilmachung,_Truppentransport_mit_der_Bahn.jpg">bron</a>).</li>
+      <li>Brits affiche: een man met een snor wijst naar de kijker. Er staat: Britten, hij heeft jou nodig, ga bij het leger. Alfred Leete, publiek domein (<a href="https://commons.wikimedia.org/wiki/File:Kitchener-Britons.jpg">bron</a>).</li>
+      <li>Britse soldaten rusten in een smalle loopgraaf, één soldaat houdt de wacht. John Warwick Brooke, publiek domein (<a href="https://commons.wikimedia.org/wiki/File:Cheshire_Regiment_trench_Somme_1916.jpg">bron</a>).</li>
+      <li>Twee soldaten met gasmaskers achter een mitrailleur. John Warwick Brooke, publiek domein (<a href="https://commons.wikimedia.org/wiki/File:Vickers_machine_gun_crew_with_gas_masks.jpg">bron</a>).</li>
+      <li>Een Britse tank van staal met rupsbanden, met soldaten erbij. Ernest Brooks, publiek domein (<a href="https://commons.wikimedia.org/wiki/File:British_Mark_I_male_tank_Somme_25_September_1916.jpg">bron</a>).</li>
+      <li>Duitse duikboten liggen naast elkaar in de haven. Onbekend, publiek domein (<a href="https://commons.wikimedia.org/wiki/File:U-Boote_Kiel_1914.jpg">bron</a>), rand met opschrift afgesneden.</li>
+      <li>Vrouwen in een fabriek tussen duizenden granaten. Horace Nicholls, publiek domein (<a href="https://commons.wikimedia.org/wiki/File:Women_workers_with_shells_in_Chilwell_filling_factory_1917_IWM_Q_30040.jpg">bron</a>).</li>
+      <li>Een vrouw, een kind en een oude man zitten op een wagen vol spullen, 1914. Onbekend, publiek domein (<a href="https://commons.wikimedia.org/wiki/File:Eerste_Wereldoorlog,_Vluchtelingen,_SFA002026215.jpg">bron</a>).</li>
+      <li>Belgische vluchtelingen doen de was in een tentenkamp in Nederland. Onbekend (Nationaal Archief), CC0 (<a href="https://commons.wikimedia.org/wiki/File:Belgische_vluchtelingen,_ondergebracht_in_een_tentenkamp,_doen_de_was.,_Bestanddeelnr_158-2074.jpg">bron</a>), rand afgesneden.</li>
+      <li>Een Duitse soldaat achter gaas en een bord. Daarop staat in het Duits en Nederlands: hoogspanning, doodsgevaar. Onbekend, publiek domein (<a href="https://commons.wikimedia.org/wiki/File:De_Draden_des_Doods,_SFA001009997.jpg">bron</a>).</li>
+      <li>Mensen van de distributiedienst voor hun kantoortje, 1918. Onbekend (Noord-Hollands Archief), CC0 (<a href="https://commons.wikimedia.org/wiki/File:De_Distributiedienst_tijdens_de_1e_wereldoorlog_voor_het_distributiegebouwtje_op_de_hoek_Bloemendaalseweg_-_Zijlweg,_ca,_Inventarisnummer_NL-HlmNHA_1100_KNA006017940.JPG">bron</a>).</li>
+      <li>Nederlandse soldaten bij een versperring op de grens met België, 1914. Bain News Service (Library of Congress), publiek domein (<a href="https://commons.wikimedia.org/wiki/File:Dutch_soldiers_on_Belgian_Frontier_LCCN2014698337.jpg">bron</a>).</li>
+    </ul><!-- /fotobronnen -->
+  </details>
+</div>
+
+
+<!-- over-dit-onderdeel: gemaakt door tools/over_onderdeel.py -->
+<details class="over-onderdeel" style="max-width:68ch;margin:32px auto 16px;padding:0 16px;font-size:15px;line-height:1.5;color:#4a5568">
+<summary style="cursor:pointer;padding:12px 0">Over dit onderdeel</summary>
+<p>WO I, 1914-1918: militarisme, nationalisme, imperialisme, bondgenootschappen, moord in Sarajevo, Frans Ferdinand, Von Schlieffenplan, loopgraven, gifgas, tank, propaganda, censuur, totale oorlog, Centralen en Geallieerden, neutraal Nederland, mobilisatie, dodendraad, Belgische vluchtelingen, distributie en bonkaart.</p>
+<p>Geschiedenis · Tijd, samenleving en handel · vmbo</p>
+<p>Wat je ziet:</p>
+<ul><li>Een kaart van Europa. Per datum krijgen landen de kleur van de Geallieerden of de Centralen, van juni 1914 tot november 1918.</li><li>Een doorsnede van het front met loopgraven, schuilplaatsen, prikkeldraad en niemandsland.</li><li>Een stippendiagram van gesneuvelde soldaten. Eén stip staat voor ongeveer 100.000 mensen.</li><li>Foto's uit de oorlog, zoals soldaten in een loopgraaf, een munitiefabriek en Belgische vluchtelingen.</li></ul>
+<p>Verwante onderdelen:</p>
+<ul><li><a href="../../geschiedenis/tijdreislab/index.html">Grenzen door de tijd</a></li><li><a href="../../geschiedenis/industriele-revolutie/index.html">Industriële revolutie</a></li><li><a href="../../geschiedenis/handelslab/index.html">Handelsroutes</a></li><li><a href="../../geschiedenis/stemrecht-en-grondwet/index.html">Stemrecht en grondwet</a></li><li><a href="../../geschiedenis/interbellum/index.html">Interbellum en nazi-Duitsland</a></li><li><a href="../../geschiedenis/koude-oorlog/index.html">Koude Oorlog</a></li></ul>
+</details>
+<!-- /over-dit-onderdeel -->
+<script type="module">
+import * as K from './kern.js';
+import {startLab} from '../../gedeeld/stappenlab.js';
+import {teken} from './beeld.js';
+import {WALK, DEEL} from './uitleg.js';
+import {HULP} from './uitleghulp.js';
+const {TIJD, LANDEN, DELEN, DODEN, standVan, kantNaam} = K;
+const WAPENS = {
+  gas: ['Mitrailleur en gasmasker', 'Een mitrailleur schoot honderden kogels per minuut. De maskers beschermden tegen gifgas.', 'Vanaf 1915 gebruikten beide kanten gifgas. Een aanval te voet werd bijna onmogelijk.'],
+  tank: ['Tank', 'Een tank van staal reed over loopgraven en door prikkeldraad.', 'De eerste tanks van 1916 gingen vaak stuk. In 1918 waren er honderden en hielpen ze om door het front te breken.'],
+  duikboot: ['Duikboot', 'Een duikboot kon ongezien schepen laten zinken.', 'Duitsland viel in 1917 ook neutrale schepen aan. Daarom gingen de Verenigde Staten meedoen.'],
+  loopgraaf: ['Loopgraaf', 'Soldaten zaten soms dagen in dezelfde gang. Eén houdt de wacht, de rest slaapt.', 'Deze loopgraaf was van de Duitsers. Britse soldaten hadden hem net veroverd.']
+};
+const HANDEL = {
+  beide: [0, 'Beide landen laten Nederland met rust', 'Je verkoopt aan allebei ongeveer evenveel. Zo deed Nederland het in het echt ook. Toch was het moeilijk: beide landen klaagden vaak.'],
+  duits: [-1, 'Groot-Brittannië houdt je schepen tegen', 'De Britten zijn bang dat jouw eten naar het Duitse leger gaat. Er komt geen graan meer binnen en brood wordt schaars.'],
+  brits: [1, 'Duitsland dreigt met een aanval', 'Duitsland vindt dat je de vijand helpt. Duitse duikboten vallen ook je schepen aan.'],
+  geen: [0, 'Er komt niets meer binnen', 'Je blijft neutraal, maar Nederland had buitenlands graan en steenkool nodig. Mensen krijgen honger en kou.']
+};
+startLab({
+  app: 'geschiedenis-wo1', kern: K, walk: WALK, delen: DEEL, hulp: HULP, teken,
+  vrij: {
+    woord: ['onderdeel', 'onderdelen'],
+    begin: {scene: 'kaart', n: 0, land: 'dr', deel: 'loopgraaf', wapen: 'gas', handel: 'beide', doden: 'dr'},
+    scenes: [
+      {id: 'kaart', n: 'Wie vecht met wie?', t: 'Schuif door de tijd. Klik een land aan en kijk bij welke kant het hoort.'},
+      {id: 'graaf', n: 'In de loopgraaf', t: 'Klik een onderdeel aan in de tekening, of kies het hieronder.'},
+      {id: 'wapens', n: 'Wapens en front op foto’s', t: 'Bekijk echte foto’s uit de oorlog.'},
+      {id: 'minister', n: 'Jij bent minister', t: 'Nederland is neutraal. Met wie mag je land handel drijven?'},
+      {id: 'doden', n: 'Gesneuvelde soldaten', t: 'Vergelijk de landen. Elke stip staat voor ongeveer 100.000 mensen.'}
+    ],
+    bediening: (V, nv, s) => ({
+      kaart: [{soort: 'schuif', k: 'n', label: 'Datum', min: 0, max: TIJD.length - 1, step: 1, toon: x => TIJD[x].d}, {soort: 'lijst', k: 'land', label: 'Land', opties: Object.entries(LANDEN).filter(([c]) => !['me', 'gr', 'pt', 'ro'].includes(c)).map(([c, l]) => [c, l.naam])}],
+      graaf: [{soort: 'lijst', k: 'deel', label: 'Onderdeel', opties: Object.entries(DELEN).map(([c, l]) => [c, l.naam])}],
+      wapens: [{soort: 'lijst', k: 'wapen', label: 'Foto', opties: Object.entries(WAPENS).map(([c, l]) => [c, l[0]])}],
+      minister: [{soort: 'knoppen', k: 'handel', label: 'Handel met', opties: [['beide', 'allebei evenveel'], ['duits', 'vooral Duitsland'], ['brits', 'vooral Groot-Brittannië'], ['geen', 'niemand']]}],
+      doden: [{soort: 'lijst', k: 'doden', label: 'Land', opties: DODEN.map(([n, c]) => [c, n])}]
+    })[s.id],
+    klik: (naam, V) => { if (V.scene === 'kaart' && !['me', 'gr', 'pt', 'ro'].includes(naam)) V.land = naam; if (V.scene === 'graaf') V.deel = naam; },
+    toestand: (V, nv, s) => {
+      if (s.id === 'graaf') { const d = DELEN[V.deel]; return {beeld: {scene: 'loopgraaf', kies: V.deel, klik: true}, rijen: [], titel: d.naam, tekst: d.t, uit: 'De tekening is een schema. In het echt liepen loopgraven in een zigzag. Er lagen er vaak drie achter elkaar.'}; }
+      if (s.id === 'wapens') { const w = WAPENS[V.wapen]; return {beeld: {scene: 'foto', f: V.wapen}, rijen: [], titel: w[0], tekst: w[1], uit: w[2]}; }
+      if (s.id === 'minister') { const h = HANDEL[V.handel]; return {beeld: {scene: 'schaal', kant: h[0], gevolg: h[1]}, rijen: [['gevolg', h[1]]], titel: h[1], tekst: h[2], uit: 'Neutraal zijn betekent dat je geen partij kiest. Dat lukt alleen als beide kanten je ook geloven.'}; }
+      if (s.id === 'doden') { const d = DODEN.find(x => x[1] === V.doden), t = DODEN.reduce((a, x) => a + x[2], 0); return {beeld: {scene: 'doden', kies: V.doden}, rijen: [['gesneuveld, ongeveer', `${String(d[2]).replace('.', ',')} miljoen soldaten`], ['deel van deze acht landen', `ongeveer ${Math.round(100 * d[2] / t)}%`]], titel: d[0], tekst: 'Achter elke stip staan 100.000 mensen met een familie.', uit: 'De oorlog duurde ruim 1500 dagen. Samen waren er ongeveer 9 miljoen gesneuvelde soldaten. Dat zijn er gemiddeld zo’n 6000 per dag.'}; }
+      const T = TIJD[V.n], S = standVan(V.n), l = LANDEN[V.land] || LANDEN.dr;
+      return {beeld: {scene: 'kaart', n: V.n, klik: true}, rijen: [['gekozen land', l.naam], ['hoort nu bij', S[V.land] === 'n' ? 'niemand meer: gestopt' : S[V.land] ? kantNaam(S[V.land]) : V.land === 'nl' ? 'niemand: neutraal' : 'niemand']], titel: T.d, tekst: T.t, uit: V.n < 5 ? 'De bondgenootschappen trekken steeds meer landen mee. Binnen een week doen ook Rusland, Duitsland, Frankrijk, België en Groot-Brittannië mee.' : 'De oorlog duurt nu langer dan iedereen dacht. Beide kanten zoeken nieuwe bondgenoten.'};
+    }
+  },
+  start: () => ({beeld: {scene: 'kaart', n: 5}, titel: 'Europa in de Eerste Wereldoorlog', tekst: 'Blauw zijn de Geallieerden, bruin zijn de Centralen.'})
+});
+</script>
+<script src="../../terug.js" defer></script>
+</body>
+</html>
