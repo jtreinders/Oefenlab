@@ -18168,5 +18168,26 @@
       "scheikunde/reactiesnelheid/uitleghulp.js",
       "scheikunde/zuren-basen/kern.js"
     ]
+  },
+  {
+    "id": "tweede-wereldoorlog-lab",
+    "publicatiedatum": null,
+    "titel": "Nieuw lab over de Tweede Wereldoorlog en de Holocaust",
+    "omschrijving": "Volg de oorlog op de kaart, van 1939 tot 1945. Je leest over de bezetting van Nederland, de Jodenvervolging, verzet en collaboratie, Indonesië onder Japan en de bevrijding. Daarna oefen je met vragen en echte bronnen. Voor vmbo.",
+    "vak": "geschiedenis",
+    "lab": "geschiedenis/tweede-wereldoorlog/index.html",
+    "onderdeel": null,
+    "url": null,
+    "type": "nieuw",
+    "prs": [
+      0
+    ],
+    "status": "concept",
+    "publicatiebewijs": null,
+    "bewijsbestanden": [
+      "geschiedenis/tweede-wereldoorlog/index.html",
+      "geschiedenis/tweede-wereldoorlog/kern.js",
+      "geschiedenis/tweede-wereldoorlog/uitleg.js"
+    ]
   }
 ]

@@ -380,6 +380,15 @@ window.ONDERDELEN = [
     bestand: "geschiedenis/handelslab/index.html"
   },
   {
+    vak: "geschiedenis", onderwerp: "geschiedenis",
+    titel: "Tweede Wereldoorlog en Holocaust", soort: "Lab",
+    schooltype: "vmbo", bouw: "bovenbouw", kwaliteitsstatus: "ontwikkeling",
+    tekst: "Volg de oorlog op de kaart. Leer over bezetting, de Holocaust, verzet en bevrijding.",
+    zoektekst: "Verloop en keerpunten van de Tweede Wereldoorlog, Blitzkrieg, Stalingrad, D-Day, de bezetting van Nederland, NSB, censuur, persoonsbewijs, Jodenvervolging, Februaristaking, Westerbork, Holocaust, Shoah, onderduiken, Anne Frank, collaboratie en verzet, Hongerwinter, Indonesië onder Japan, romusha, bevrijding en herdenken. Met bronvragen.",
+    plaatje: "img/tweede-wereldoorlog.jpg",
+    bestand: "geschiedenis/tweede-wereldoorlog/index.html"
+  },
+  {
     vak: "biologie", onderwerp: "cellen",
     titel: "Osmose", soort: "Lab",
     schooltype: "beide", bouw: "beide", kwaliteitsstatus: "ontwikkeling",
