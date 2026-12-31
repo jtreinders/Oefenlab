@@ -24,6 +24,13 @@ export const EUROPA_TIJD = [
   ['Februari 1945', 'Duitsland zit klem.', 'De Geallieerden komen van twee kanten. Het Sovjetleger heeft in januari Auschwitz bevrijd.'],
   ['8 mei 1945', 'De oorlog in Europa is voorbij.', 'Duitsland heeft zich overgegeven. In Azië duurt de oorlog nog tot augustus.']
 ];
+/** Status van een land als tekst; delen van een land kunnen verschillen. De letters staan in kaarten.js. */
+function standTekst(naam, k, was) {
+  const duits = naam === 'Duitsland' || naam === 'Danzig';
+  return {d: duits ? 'Duits gebied' : 'aan de kant van Duitsland', b: 'bezet', n: 'neutraal of niet bezet', s: naam === 'Sovjet-Unie' ? 'nog niet in oorlog met Duitsland' : 'bezet door de Sovjet-Unie',
+    g: duits ? 'veroverd door de Geallieerden' : was ? 'niet meer aan de kant van Duitsland' : 'Geallieerd of bevrijd'}[k];
+}
+export const landStand = (kaart, naam, m) => { const D = kaart.filter(x => x[0] === naam), was = D.some(x => x[1].includes('d')), L = [...new Set(D.map(x => standTekst(naam, x[1][m], was)))].sort(); return L.length > 1 ? 'deels ' + L.join(', deels ') : L[0]; };
 export const AZIE_TIJD = [
   ['Begin december 1941', 'Japan heeft al delen van China en Indochina bezet.', 'Op 7 december valt Japan Pearl Harbor aan. Daarna valt het snel andere landen binnen.'],
   ['Augustus 1942', 'Japan bezet een groot deel van Zuidoost-Azië.', 'Ook Nederlands-Indië is bezet. Japan wilde vooral de olie en het rubber.'],
@@ -66,7 +73,17 @@ export const MENSEN = {
   settela: ['Settela Steinbach', 'Sinti-meisje, 1934–1944', [['december 1934', 'Ze wordt geboren in Limburg. Haar vader is handelaar en speelt viool.'], ['mei 1944', 'Haar familie wordt opgepakt en gaat via Westerbork naar Auschwitz.'], ['zomer 1944', 'Ze wordt daar vermoord. Ze is 9 jaar.']], 'Settela staat een paar tellen in een film uit Westerbork. Lang dachten mensen dat zij Joods was. In 1994 ontdekte een journalist haar naam.']
 };
 
+/** Plaatsen op de kaart met kampen, bij Uitleg aan te klikken. */
+export const KAMPEN = {
+  Westerbork: ['Kamp Westerbork', 'Doorgangskamp in Drenthe. Van hieruit zijn ongeveer 100.000 Joden en 245 Sinti en Roma weggevoerd.'],
+  Auschwitz: ['Auschwitz', 'Concentratie- en vernietigingskamp in bezet Polen. De nazi’s vermoordden hier ongeveer 1,1 miljoen mensen. De meesten waren Joods.'],
+  Sobibor: ['Sobibor', 'Vernietigingskamp in bezet Polen. Bijna iedereen werd meteen na aankomst vermoord. Uit Nederland kwamen ruim 34.000 mensen. Achttien van hen overleefden.'],
+  Theresienstadt: ['Theresienstadt', 'Getto en kamp bij Praag. Veel mensen werden vanaf hier alsnog naar Auschwitz gebracht.'],
+  Bergen: ['Bergen-Belsen', 'Concentratiekamp in Duitsland. Heel veel mensen stierven er door honger en ziekte. Ook Anne en Margot Frank stierven hier, begin 1945.']
+};
+
 /* ---------- opgaven ---------- */
+const LANDNAMEN = Object.fromEntries(['Polen', 'Duitsland', 'Frankrijk', 'Nederland', 'België', 'Spanje', 'Groot-Brittannië', 'Sovjet-Unie', 'Italië', 'Noorwegen', 'Zweden', 'Finland', 'Turkije', 'Roemenië', 'Hongarije', 'Joegoslavië', 'Griekenland', 'Denemarken', 'Bulgarije', 'Zwitserland', 'Portugal', 'Ierland'].map(x => [x, x]));
 const foto = id => ({scene: 'foto', id}), eu = (m, toon = []) => ({scene: 'europa', m, toon}), nl = (m, toon = []) => ({scene: 'nederland', m, toon}), az = (m, toon = []) => ({scene: 'azie', m, toon});
 export const LEVELS = [
   {id: 'verloop', titel: 'Oorlog en keerpunten', ex: 'waarom was Stalingrad een keerpunt?', desc: 'Zet het verloop van de oorlog op een rij.'},
@@ -82,6 +99,10 @@ export const levelsVoor = niv => LEVELS.filter(l => !l.min || vanaf(niv, l.min))
 /* v: vraag, g: goed, f: fout, h: hint, b: beeld, s: samenvatting, w: tweede stap [vraag, goed, fout, hint], bron, min */
 export const VRAGEN = {
   verloop: [
+    {v: 'Klik het land aan dat Duitsland op 1 september 1939 aanviel.', klik: 'Polen', namen: LANDNAMEN, h: 'Het ligt ten oosten van Duitsland.', b: eu(0), s: 'Duitsland viel op 1 september 1939 Polen binnen. Zo begon de oorlog in Europa.'},
+    {v: 'Klik het land aan dat Duitsland in 1940 niet kon veroveren en dat bleef doorvechten.', klik: 'Groot-Brittannië', namen: LANDNAMEN, h: 'Het is een eiland in het westen.', b: eu(2), s: 'Groot-Brittannië vocht in 1940 door, met Churchill als leider.'},
+    {v: 'Klik het land aan waar Stalingrad lag.', klik: 'Sovjet-Unie', namen: LANDNAMEN, h: 'Stalin was er de leider. Het land ligt in het oosten.', b: eu(5), s: 'Stalingrad lag in de Sovjet-Unie. Na die slag trok het Duitse leger zich terug.'},
+    {v: 'Bij welke groep hoorden deze landen eind 1941?', bakken: ['As-mogendheden', 'Geallieerden'], items: [['Duitsland', 0], ['Italië', 0], ['Japan', 0], ['Groot-Brittannië', 1], ['Verenigde Staten', 1], ['Sovjet-Unie', 1]], h: 'De As-mogendheden waren met z’n drieën.', b: eu(4), s: 'As-mogendheden: Duitsland, Italië en Japan. Geallieerden: onder andere Groot-Brittannië, de Verenigde Staten en de Sovjet-Unie.'},
     {v: 'Met welke gebeurtenis begon de Tweede Wereldoorlog in Europa?', g: 'de Duitse inval in Polen', f: ['de Duitse inval in Nederland', 'de aanval op Pearl Harbor'], h: 'Het was op 1 september 1939.', b: foto('westerplatte'), s: 'Op 1 september 1939 viel Duitsland Polen binnen. Twee dagen later verklaarden Frankrijk en Groot-Brittannië de oorlog.'},
     {v: 'Veel Duitsers waren in de jaren twintig en dertig boos over een verdrag. Welk verdrag was dat?', g: 'het Verdrag van Versailles', f: ['het Verdrag van Londen', 'het Verdrag van Moskou'], h: 'Het verdrag kwam na de Eerste Wereldoorlog.', b: eu(0, ['Berlijn']), s: 'Het Verdrag van Versailles strafte Duitsland zwaar. Hitler gebruikte de boosheid daarover.', w: ['Waardoor kreeg Hitler in de jaren dertig nog meer aanhang?', 'door werkloosheid en armoede', ['door een nieuwe koning', 'door een tekort aan arbeiders'], 'Denk aan de economische crisis.']},
     {v: 'Wat betekent Blitzkrieg?', g: 'een snelle aanval met vliegtuigen, tanks en soldaten tegelijk', f: ['een lange oorlog vanuit loopgraven', 'een oorlog waarin alleen vliegtuigen bommen gooien op steden'], h: 'Het woord betekent bliksemoorlog.', b: eu(2), s: 'Met een Blitzkrieg veroverde Duitsland in 1940 in korte tijd een groot deel van West-Europa.'},
@@ -98,6 +119,7 @@ export const VRAGEN = {
     {v: 'Wat was Operatie Barbarossa?', g: 'de Duitse aanval op de Sovjet-Unie', f: ['de landing in Normandië', 'de Duitse aanval op Noorwegen'], h: 'Hij begon op 22 juni 1941.', b: eu(3), s: 'Op 22 juni 1941 viel Duitsland de Sovjet-Unie aan.', w: ['Welke afspraak brak Hitler daarmee?', 'dat Duitsland en de Sovjet-Unie elkaar niet zouden aanvallen', ['dat Duitsland geen groot leger en geen vliegtuigen mocht hebben', 'dat de Sovjet-Unie en Japan samen zouden vechten'], 'Hij maakte die afspraak in 1939 met Stalin.'], min: 'kader'}
   ],
   bezet: [
+    {v: 'Propaganda of censuur? Propaganda stuurt je mening. Bij censuur wordt iets verboden of weggelaten.', bakken: ['propaganda', 'censuur'], items: [['een affiche: word lid van de NSB', 0], ['een film die het Duitse leger prijst', 0], ['een optocht met vlaggen en muziek', 0], ['een krant mag niet over honger schrijven', 1], ['een boek wordt uit de winkel gehaald', 1], ['radio’s moeten worden ingeleverd', 1]], h: 'Krijg je iets te zien, of wordt er iets voor je verborgen?', b: foto('mussert'), s: 'Met propaganda gaf de bezetter zijn eigen verhaal. Met censuur hield hij ander nieuws tegen.'},
     {v: 'Wat betekent neutraal in een oorlog?', g: 'Je kiest geen kant.', f: ['Je helpt beide kanten met wapens.', 'Je geeft je meteen over.'], h: 'Nederland was dat in de Eerste Wereldoorlog.', b: nl(0), s: 'Nederland wilde neutraal blijven. Toch viel Duitsland op 10 mei 1940 binnen.'},
     {v: 'Waarom gaf het Nederlandse leger zich in mei 1940 over?', g: 'Duitsland dreigde nog meer steden te bombarderen.', f: ['Koningin Wilhelmina was door de Duitsers gevangengenomen.', 'De soldaten wilden bij Duitsland horen.'], h: 'Rotterdam was net gebombardeerd.', b: foto('rotterdam'), s: 'Na het bombardement op Rotterdam dreigde Duitsland ook Utrecht te bombarderen.', w: ['Hoe heet zo’n overgave?', 'een capitulatie', ['een mobilisatie', 'een deportatie'], 'Mobilisatie is het oproepen van soldaten.']},
     {v: 'Wat deed koningin Wilhelmina tijdens de bezetting?', g: 'Ze sprak vanuit Londen via Radio Oranje.', f: ['Ze bleef in Den Haag en werkte voor de bezetter.', 'Ze zat ondergedoken in Drenthe.'], h: 'Ze was in ballingschap.', b: foto('wilhelmina'), s: 'Wilhelmina en de regering zaten in Londen. Via Radio Oranje sprak ze Nederland toe.'},
@@ -129,6 +151,7 @@ export const VRAGEN = {
     {v: 'Wat vertelden de nazi’s over de treinen naar het oosten?', g: 'dat de mensen daar moesten werken', f: ['dat de mensen daar vermoord werden', 'dat de mensen snel terug mochten naar huis'], h: 'Het was een leugen.', b: {scene: 'kampen', dicht: true}, s: 'De nazi’s zeiden dat de mensen moesten gaan werken. Zo hielden ze geheim wat er echt gebeurde.'}
   ],
   keuzes: [
+    {v: 'Wat past het best bij elk voorbeeld?', bakken: ['collaboratie', 'aanpassing', 'verzet'], items: [['lid worden van de NSB', 0], ['onderduikers verraden voor geld', 0], ['naar je werk blijven gaan', 1], ['een formulier van de bezetter invullen', 1], ['een verboden krant rondbrengen', 2], ['een onderduiker helpen', 2]], h: 'Collaboratie is uit jezelf meewerken. Verzet is de bezetter tegenwerken.', b: {scene: 'keuzes'}, s: 'De meeste mensen pasten zich aan. Een klein deel werkte mee of ging in verzet. Eén persoon kon ook van alles een beetje doen.'},
     {v: 'Iemand drukt ’s nachts een verboden krant. Wat is dit?', g: 'verzet', f: ['aanpassing', 'collaboratie'], h: 'Doet deze persoon iets vóór of tegen de bezetter?', b: {scene: 'keuzes'}, s: 'Een verboden krant maken was verzet. Je kon er de doodstraf voor krijgen.'},
     {v: 'Een bakker blijft gewoon brood bakken voor zijn klanten. Wat is dit?', g: 'aanpassing', f: ['verzet', 'collaboratie'], h: 'Hij probeert zijn gewone leven door te zetten.', b: {scene: 'keuzes'}, s: 'De meeste mensen pasten zich aan. Ze gingen door met hun werk en gezin.'},
     {v: 'Iemand verraadt een onderduikadres en krijgt daar geld voor. Wat is dit?', g: 'collaboratie', f: ['aanpassing', 'verzet'], h: 'Deze persoon helpt de bezetter uit zichzelf.', b: {scene: 'keuzes'}, s: 'Wie uit zichzelf de bezetter hielp, pleegde collaboratie.', w: ['Waarom is dit geen aanpassing?', 'De persoon doet uit zichzelf iets voor de bezetter.', ['De persoon werkt niet in een fabriek of op een kantoor.', 'De persoon is geen soldaat.'], 'Was het nodig om gewoon door te leven?']},
@@ -158,6 +181,7 @@ export const VRAGEN = {
     {v: 'Welke groep stierf in Nederlands-Indië in de grootste aantallen?', g: 'de Indonesische bevolking', f: ['Nederlandse burgers', 'Japanse soldaten'], h: 'Denk aan de romusha en de hongersnood op Java.', b: az(1, ['Batavia']), s: 'Naar schatting stierven miljoenen Indonesiërs door honger en dwangarbeid.'}
   ],
   vrij: [
+    {v: 'Hoort dit bij 4 mei of bij 5 mei?', bakken: ['4 mei: herdenken', '5 mei: vieren'], items: [['twee minuten stilte', 0], ['kransen leggen', 0], ['de vlag halfstok', 0], ['feesten met muziek', 1], ['het bevrijdingsvuur', 1], ['vieren dat we in vrijheid leven', 1]], h: 'Bij herdenken denk je aan mensen die zijn gestorven.', b: nl(3), s: 'Op 4 mei herdenken we de doden. Op 5 mei vieren we de vrijheid.'},
     {v: 'Welk deel van Nederland was eind 1944 al grotendeels bevrijd?', g: 'het zuiden', f: ['het westen', 'het noorden'], h: 'De Geallieerden kwamen vanuit België.', b: nl(1), s: 'In het najaar van 1944 werd het zuiden grotendeels bevrijd. Bij de grote rivieren liep het front vast.'},
     {v: 'Wat was het doel van Operatie Market Garden?', g: 'snel over de grote rivieren komen', f: ['eten brengen naar het westen', 'Amsterdam vanaf zee aanvallen'], h: 'Parachutisten moesten bruggen veroveren.', b: nl(0, ['Eindhoven', 'Nijmegen', 'Arnhem']), s: 'De Geallieerden wilden in september 1944 de bruggen veroveren en snel verder naar Duitsland.', w: ['Waar liep het plan vast?', 'bij Arnhem', ['bij Eindhoven', 'bij Maastricht'], 'Het was de brug die het verst weg lag.']},
     {v: 'Waarom staakten de spoorwegmensen in september 1944?', g: 'om de Geallieerden te helpen', f: ['om meer loon te krijgen', 'om de bezetter te helpen'], h: 'De regering in Londen vroeg erom.', b: nl(0), s: 'De Spoorwegstaking moest het Duitse leger hinderen, zodat de Geallieerden sneller konden winnen.'},
@@ -172,6 +196,7 @@ export const VRAGEN = {
     {v: 'Waarom was 5 mei niet voor iedereen een blije dag?', g: 'Veel mensen misten familie die nooit terugkwam.', f: ['Nederland was toen nog bezet.', 'Het was die dag verboden om te vieren.'], h: 'Denk aan de mensen die waren weggevoerd.', b: foto('bevrijding'), s: 'Er was feest, maar ook verdriet. En in Azië was het nog oorlog.'}
   ],
   bronnen: [
+    {v: 'Komt deze bron uit de oorlog zelf of is hij later gemaakt?', bakken: ['uit de oorlog', 'later gemaakt'], items: [['een persoonsbewijs uit 1941', 0], ['een pamflet uit februari 1941', 0], ['een vel met bonnen uit maart 1945', 0], ['een monument met namen', 1], ['een schoolboek van nu', 1], ['een speelfilm over een onderduiker', 1]], h: 'Let op het jaartal, of vraag je af waarom iemand het maakte.', b: foto('persoonsbewijs'), s: 'Een bron uit de tijd zelf laat zien wat er toen was. Een latere bron vertelt hoe mensen erop terugkijken.'},
     {v: 'Lees de bron. Wie maakte deze tekst?', g: 'de Duitse bezetter', f: ['het Nederlandse verzet', 'de regering in Londen'], h: 'Lees de eerste vijf woorden nog eens.', b: foto('bevel'), bron: {tekst: 'Op bevel van de Duitsche Weermacht worden (…) alle mannen in den leeftijd van 17 tot 40 jaar (…) voor den arbeidsinzet opgeroepen. Hiervoor moeten alle mannen van dezen leeftijd onmiddellijk (…) op straat gaan staan.', van: 'Bevel van de bezetter, 1944'}, s: 'De Weermacht was het Duitse leger. Dit is dus een bron van de bezetter.', w: ['Waarvoor is deze bron bruikbaar?', 'om te zien hoe de bezetter mannen dwong te werken', ['om te weten hoeveel mannen zich echt meldden', 'om te weten wat de mannen ervan vonden'], 'Wat staat er wel in de tekst, en wat niet?']},
     {v: 'De NSB maakte zelf deze foto. Wat zegt dat over de foto?', g: 'Hij laat zien wat de NSB wilde laten zien.', f: ['Hij is nep, dus je hebt er bij geschiedenis niets aan.', 'Hij laat precies zien wat alle Nederlanders dachten.'], h: 'Elke maker kiest wat er op een foto komt.', b: foto('verboden'), s: 'Een foto is altijd een keuze van de maker. Toch is deze foto bruikbaar: hij bewijst dat zulke borden er waren.'},
     {v: 'Emmy Andriesse was Joods. Ze maakte deze foto in de oorlog. Wat voor bron is dit?', g: 'een bron van iemand die het zelf meemaakte', f: ['een bron van de bezetter', 'een bron van lang na de oorlog'], h: 'Wanneer is de foto gemaakt, en door wie?', b: foto('ster'), s: 'Een bron uit de tijd zelf, van een ooggetuige, vertelt veel over hoe het was.'},
@@ -204,5 +229,6 @@ export function maakVraag(level, niv, r = Math.random) {
       stappen: [{soort: 'volgorde', vraag: 'Gebruik de pijlen om te schuiven.', boven: 'Bovenaan staat wat het eerst gebeurde.', items: wie.map(x => x[1]), hint: `Eerst was: ${wie[0][1]}`}]};
   }
   const q = kies(poule(level, niv), r), {titel} = LEVELS.find(l => l.id === level);
+  if (q.bakken || q.klik) return {tag: titel, prompt: q.v, beeld: q.b, samen: q.s, stappen: [q.bakken ? {soort: 'sorteer', vraag: 'Leg elk kaartje in het goede vak.', bakken: q.bakken, items: hussel(q.items, r), hint: q.h} : {soort: 'klik', vraag: 'Klik het goede land aan.', goed: q.klik, namen: q.namen, hint: q.h, toon: {kies: q.klik}}]};
   return {tag: titel, prompt: q.v, bron: q.bron, beeld: q.b, samen: q.s, stappen: [keuze(q.bron ? 'Wat klopt?' : 'Kies het beste antwoord.', q.g, q.f, r, {hint: q.h}), ...(q.w ? [keuze(q.w[0], q.w[1], q.w[2], r, {hint: q.w[3]})] : [])]};
 }
