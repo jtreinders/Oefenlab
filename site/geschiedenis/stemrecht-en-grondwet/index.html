@@ -1,0 +1,130 @@
+<!DOCTYPE html>
+<html lang="nl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Stemrecht en grondwet – van 1848 tot nu | Oefenlab</title>
+<link rel="canonical" href="https://jtreinders.nl/geschiedenis/stemrecht-en-grondwet/index.html">
+<meta name="description" content="Wie mocht er stemmen in 1850, 1918 en nu? Ontdek wat Thorbecke veranderde, welke grondrechten je hebt en waarom de macht is verdeeld.">
+<link rel="stylesheet" href="../../gedeeld/oefenlab.css">
+<link rel="stylesheet" href="../../gedeeld/lab.css">
+<link rel="stylesheet" href="../../gedeeld/stappenlab.css">
+<style>#beeld text{font-weight:700}</style>
+<link rel="icon" href="data:,">
+<script src="../../gedeeld/vraag-in-beeld.js"></script>
+<script src="../../gedeeld/onderwijsvisie.js" defer></script>
+</head>
+<body data-vak="geschiedenis">
+<div class="wrap">
+  <header class="top">
+    <div style="min-width:0"><h1 class="logo">Stemrecht en grondwet <small>van 1848 tot nu</small></h1><oefenlab-visie></oefenlab-visie></div>
+    <span class="score" id="score" aria-live="polite"></span>
+    <div class="nivwrap"><span>niveau</span><div class="seg" id="niv" role="group" aria-label="Niveau"></div></div>
+    <nav class="tabs" role="tablist" aria-label="Werkvorm">
+      <button type="button" role="tab" data-tab="vrij" aria-selected="true">Vrij proberen</button>
+      <button type="button" role="tab" data-tab="uitleg" aria-selected="false">Uitleg</button>
+      <button type="button" role="tab" data-tab="oefen" aria-selected="false">Oefenen</button>
+    </nav>
+  </header>
+
+  <div class="layout">
+    <main class="left" id="left"></main>
+    <aside class="viewer-card" aria-label="Beeld">
+      <div class="stage" id="stage"><svg id="beeld" viewBox="0 0 480 330" role="img" aria-label="Iemand loopt naar de stembus"></svg></div>
+      <div class="vbar"><button type="button" class="chipbtn" id="pauze" aria-pressed="false">Pauzeren</button></div>
+      <div class="legend plegend" id="legenda"></div>
+      <div class="caption" id="caption" aria-live="polite"></div>
+    </aside>
+  </div>
+
+  <details class="card uitklap">
+    <summary>Waar komen de prenten en foto’s vandaan?</summary>
+    <p>Alle beelden komen uit het Rijksmuseum en zijn publiek domein. Ze zijn bijgesneden en als WebP opgeslagen.</p>
+    <ul class="small"><li><a href="https://id.rijksmuseum.nl/200110498">Johan Rudolf Thorbecke (SK-A-4120)</a>, Johan Heinrich Neuman, 1852</li><li><a href="https://id.rijksmuseum.nl/200110734">Portret van koning Willem II (SK-C-170)</a>, Jan Adam Kruseman, 1839</li><li><a href="https://id.rijksmuseum.nl/200502653">Uitslag van de verkiezingen van juni 1852 met een stembureau (RP-P-OB-82.044)</a>, Elias Spanier, 1852</li><li><a href="https://id.rijksmuseum.nl/200883289">De Stembus voor den werkman gesloten (KOG-AA-1-20-26)</a>, Johan Braakensiek, 1894</li><li><a href="https://id.rijksmuseum.nl/200882787">Optocht van de Vereeniging voor Vrouwenkiesrecht te Amsterdam (KOG-AA-1-20-15)</a>, Anoniem (foto De Veer), 1910</li><li><a href="https://id.rijksmuseum.nl/200782350">Regeering en Volksbeweging voor Algemeen Kiesrecht (NG-1973-9B-373)</a>, Johan Braakensiek, 1911</li><li><a href="https://id.rijksmuseum.nl/200801924">Algemeen mannen-kiesrecht in aantocht (NG-1979-159-C-11)</a>, Willy Sluiter, 1916</li><li><a href="https://id.rijksmuseum.nl/200922637">Portret van Aletta Henriëtte Jacobs (KOG-AA-4-6-121)</a>, H.C. de Graaff, 1904</li><li><a href="https://id.rijksmuseum.nl/200297916">Portret van Abraham Kuyper (RP-P-1926-984)</a>, Jan Veth, 1900</li><li><a href="https://id.rijksmuseum.nl/200104256">Portret van Herman Schaepman (RP-P-1897-A-19490)</a>, Jan Veth, 1892</li><li><a href="https://id.rijksmuseum.nl/200293199">Portret van Pieter Jelles Troelstra (RP-P-1940-1774)</a>, Jacques Jeichienus Ottens, 1926</li></ul>
+  </details>
+
+  <details class="card docent uitklap">
+    <summary>Voor de docent: leerstof, keuzes en bronnen</summary>
+    <p><b>Leerstof.</b> Syllabus geschiedenis vmbo 2027, staatsinrichting van Nederland: de grondwet van 1848, censuskiesrecht, 1917 en 1919, klassieke en sociale grondrechten, scheiding der machten. Basis krijgt de kern. Kader krijgt ook de getrapte verkiezing van de Eerste Kamer, de voor- en nadelen van districten en de term eerste feministische golf. GL/TL krijgt daarbij de onschendbare koning, het caoutchouc-artikel, Drucker en de bewoonbaarheid van het land.</p>
+    <p><b>Niet in dit lab.</b> Hoe een wet nu ontstaat, zetels verdelen en de verkiezingen van nu staan al bij maatschappijleer: <a href="../../maatschappijleer/wetgeving/index.html">Hoe een wet ontstaat</a>, <a href="../../maatschappijleer/zetels-verdelen/index.html">Zetels verdelen</a> en <a href="../../maatschappijleer/verkiezingen/index.html">Verkiezingen</a>.</p>
+    <p><b>Wie mocht stemmen?</b> De personen zijn verzonnen. De census verschilde per gemeente, van 20 tot 160 gulden. Het lab rekent met twee voorbeelden: 20 gulden in een dorp en 100 gulden in een grote stad. De Kieswet van 1896 kende verschillende eisen (belasting, huur, loon, spaargeld of een examen). In het lab is dat één eis. Mensen die waren uitgesloten, bijvoorbeeld door armenzorg of een straf, en de eis van het Nederlanderschap zijn weggelaten.</p>
+    <p><b>Van de 100 volwassenen.</b> De percentages kiezers onder volwassen mannen zijn afgerond op 50 mannen en 50 vrouwen. In 1918 en 1922 lag de grens op 25 jaar en waren er uitsluitingen. Het echte percentage lag dus iets lager dan het beeld laat zien.</p>
+    <p><b>Districten of evenredig.</b> Dit is een rekenmodel met twee partijen, tien districten en vijf kiezers per district. Het echte districtenstelsel van vóór 1917 had vaak een tweede ronde.</p>
+    <p><b>Artikel 1.</b> Het lab gebruikt de tekst sinds 2023, met handicap en seksuele gerichtheid (Stb. 2023, 62). In de syllabus kan nog de oudere tekst staan.</p>
+    <p><b>Vóór 1848.</b> De getrapte verkiezing via steden, ridderschap en platteland is getekend als ‘kiezen, met tussenstap’.</p>
+    <p><b>Bronnen.</b> <a href="https://www.parlement.com/">Parlement.com</a> (kiesrecht, grondwet van 1848, Thorbecke, vrouwenkiesrecht) en de syllabus geschiedenis vmbo 2027 van het College voor Toetsen en Examens. Nagekeken op 31 december 2026.</p>
+  </details>
+</div>
+
+<!-- over-dit-onderdeel: gemaakt door tools/over_onderdeel.py -->
+<details class="over-onderdeel" style="max-width:68ch;margin:32px auto 16px;padding:0 16px;font-size:15px;line-height:1.5;color:#4a5568">
+<summary style="cursor:pointer;padding:12px 0">Over dit onderdeel</summary>
+<p>Grondwet van 1848 en Thorbecke, censuskiesrecht, algemeen kiesrecht 1917 en 1919, Aletta Jacobs, pacificatie, evenredige vertegenwoordiging, klassieke en sociale grondrechten, scheiding der machten, trias politica en rechtsstaat.</p>
+<p>Geschiedenis · Tijd, samenleving en handel · vmbo</p>
+<p>Wat je ziet:</p>
+<ul><li>Een persoon die naar de stembus loopt. Een hek gaat alleen open als de persoon in dat jaar mocht stemmen.</li><li>Honderd volwassenen, vijftig mannen en vijftig vrouwen. Per jaar zie je wie er mocht stemmen, van 1850 tot 1922.</li><li>Een schema van koning, ministers, Kamers en kiezers, vóór en vanaf 1848.</li><li>Prenten, foto's en portretten uit het Rijksmuseum, zoals een prent over arbeiders die niet mochten stemmen en een optocht voor vrouwenkiesrecht.</li></ul>
+<p>Verwante onderdelen:</p>
+<ul><li><a href="../../geschiedenis/tijdreislab/index.html">Grenzen door de tijd</a></li><li><a href="../../geschiedenis/industriele-revolutie/index.html">Industriële revolutie</a></li><li><a href="../../geschiedenis/handelslab/index.html">Handelsroutes</a></li></ul>
+</details>
+<!-- /over-dit-onderdeel -->
+<script type="module">
+import * as K from './kern.js';
+import {startLab} from '../../gedeeld/stappenlab.js';
+import {teken} from './beeld.js';
+import {WALK, DELEN} from './uitleg.js';
+import {HULP} from './uitleghulp.js';
+const {STAND, PLAATS, JAREN, TELLING, RECHTEN, BOTSING, ZAKEN, MACHT} = K, hoofd = t => t[0].toUpperCase() + t.slice(1);
+const OUD = j => j === 1850 || j === 1900;
+const PIJL = {
+  voor: [[null, 'alles'], ['KM', 'koning → ministers'], ['KEK', 'koning → Eerste Kamer'], ['kiezersPS', 'kiezers → Provinciale Staten'], ['PSTK', 'Provinciale Staten → Tweede Kamer']],
+  na: [[null, 'alles'], ['verantwoording', 'ministers → Tweede Kamer'], ['kiezersTK', 'kiezers → Tweede Kamer'], ['kiezersPS', 'kiezers → Provinciale Staten'], ['PSEK', 'Provinciale Staten → Eerste Kamer']]
+};
+const PTEKST = {KM: 'De koning benoemt de ministers. Zij doen wat hij wil.', KEK: 'De koning kiest zelf wie er in de Eerste Kamer zit.', kiezersPS: 'De kiezers kiezen de Provinciale Staten.', PSTK: 'De Provinciale Staten kiezen de Tweede Kamer. De kiezers doen dat niet zelf.', verantwoording: 'De ministers moeten uitleggen wat de regering doet. Dat heet ministeriële verantwoordelijkheid.', kiezersTK: 'De kiezers kiezen de Tweede Kamer rechtstreeks. In 1848 zijn dat alleen mannen die genoeg belasting betalen.', PSEK: 'De Provinciale Staten kiezen de Eerste Kamer. De koning benoemt de leden niet meer.'};
+let vorig = '';
+startLab({
+  app: 'stemrecht', kern: K, walk: WALK, delen: DELEN, hulp: HULP, teken,
+  vrij: {
+    woord: ['onderwerp', 'onderwerpen'],
+    begin: {scene: 'stem', sexe: 'm', leeftijd: 36, stand: 2, plaats: 'dorp', jaar: 1850, tel: 0, na: false, pijl: null, zaak: 'vuurwerk', apart: true, recht: 'mening', bots: 'grap', n: 20, verdeeld: 'gelijk'},
+    scenes: [
+      {id: 'stem', n: 'Mag deze persoon stemmen?', t: 'Maak een persoon en kies een jaar. Mag die persoon stemmen?'},
+      {id: 'telling', n: 'Van de 100 volwassenen', t: 'Schuif door de tijd. Hoeveel volwassenen mogen er stemmen?'},
+      {id: 'bestuur', n: '1848: wie heeft de macht?', t: 'Vergelijk Nederland vóór en vanaf 1848.'},
+      {id: 'machten', n: 'De drie machten', t: 'Bekijk een zaak met drie aparte machten. Geef daarna alle macht aan één leider.'},
+      {id: 'rechten', n: 'Grondrechten', t: 'Kies een grondrecht. Moet de overheid op afstand blijven of juist helpen?'},
+      {id: 'botsing', n: 'Botsende grondrechten', t: 'Kies een situatie. Welk recht vind jij hier belangrijker, en waarom?'},
+      {id: 'stelsel', n: 'Districten of evenredig?', t: 'Verander het aantal stemmen en waar de kiezers wonen. Let op de zetels.', min: 'kader'}
+    ],
+    bediening: (V, nv, s) => ({
+      stem: [{soort: 'lijst', k: 'jaar', label: 'Jaar', opties: JAREN.map(j => [j.jaar, String(j.jaar)])}, {soort: 'knoppen', k: 'sexe', label: 'Persoon', opties: [['m', 'man'], ['v', 'vrouw']]},
+        {soort: 'schuif', k: 'leeftijd', label: 'Leeftijd', min: 16, max: 60, step: 1, toon: x => `${x} jaar`},
+        ...(OUD(V.jaar) ? [{soort: 'lijst', k: 'stand', label: 'Werk en geld', opties: STAND.map(x => [x.id, `${K.BEROEP[V.sexe][x.id]}: ${x.uit}`])}] : []),
+        ...(V.jaar === 1850 ? [{soort: 'knoppen', k: 'plaats', label: 'Woonplaats', opties: [['dorp', 'dorp: 20 gulden'], ['stad', 'grote stad: 100 gulden']]}] : [])],
+      telling: [{soort: 'schuif', k: 'tel', label: 'Jaar', min: 0, max: TELLING.length - 1, step: 1, toon: i => String(TELLING[i].jaar)}],
+      bestuur: [{soort: 'knoppen', k: 'na', label: 'Tijd', opties: [[false, 'vóór 1848'], [true, 'vanaf 1848']], na: v => { v.pijl = null; }}, {soort: 'lijst', k: 'pijl', label: 'Bekijk een pijl', opties: PIJL[V.na ? 'na' : 'voor']}],
+      machten: [{soort: 'knoppen', k: 'apart', label: 'De macht is', opties: [[true, 'verdeeld'], [false, 'bij één leider']]}, {soort: 'lijst', k: 'zaak', label: 'Zaak', opties: ZAKEN.map(z => [z.id, z.n])}],
+      rechten: [{soort: 'lijst', k: 'recht', label: 'Grondrecht', opties: K.rechtenVoor(nv).map(r => [r.id, r.naam])}],
+      botsing: [{soort: 'lijst', k: 'bots', label: 'Situatie', opties: BOTSING.map(b => [b.id, {grap: 'Een harde grap', school: 'Een school en een leraar', betoging: 'Demonstreren bij een kerk', krant: 'Foto’s in de krant'}[b.id]])}],
+      stelsel: [{soort: 'schuif', k: 'n', label: 'Stemmen voor partij A', min: 0, max: 50, step: 1, toon: x => `${x} van de 50`}, {soort: 'knoppen', k: 'verdeeld', label: 'De kiezers van A wonen', opties: [['gelijk', 'overal'], ['bijelkaar', 'bij elkaar']]}]
+    })[s.id],
+    toestand: (V, nv, s) => {
+      const nu = JSON.stringify([s.id, V, nv]), herstart = nu !== vorig; vorig = nu;
+      if (s.id === 'stem') { const p = {sexe: V.sexe, leeftijd: V.leeftijd, stand: V.stand, plaats: V.plaats}, M = K.mag(p, V.jaar), R = K.regelVan(V.jaar), mis = M.eisen.filter(e => !e.ok);
+        return {beeld: {s: 'persoon', scene: 'stem', p, jaar: V.jaar, herstart}, rijen: [['mag stemmen (actief kiesrecht)', M.stem ? 'ja' : 'nee'], ['mag gekozen worden (passief kiesrecht)', M.kiesbaar ? 'ja' : 'nee']],
+          titel: M.stem ? 'Deze persoon mag stemmen' : 'Deze persoon mag niet stemmen', tekst: `De regel ${V.jaar === 'nu' ? 'nu' : 'in ' + V.jaar}: ${R.regel}`,
+          uit: `<b>De regel${V.jaar === 'nu' ? ' nu' : ' in ' + V.jaar}.</b> ${R.regel} ${mis.length ? `Deze persoon voldoet niet aan: ${mis.map(e => e.t).join(' en ')}.` : 'Deze persoon voldoet aan alle eisen.'} Gekozen worden mocht ${R.vrouwKiesbaar ? '' : 'alleen een man, '}vanaf ${R.kiesbaar} jaar.`}; }
+      if (s.id === 'telling') { const t = TELLING[V.tel], k = K.kiezers(t); return {beeld: {s: 'telling', scene: 'telling', jaar: t.jaar, herstart}, rijen: [['mannen', `${k.m} van de 50`], ['vrouwen', `${k.v} van de 50`]], titel: `${t.jaar}: ${k.m + k.v} van de 100`, tekst: t.t, uit: `${t.t} Van de volwassen mannen mocht toen ${t.pct === 100 ? 'iedereen vanaf 25 jaar' : `ongeveer ${Math.round(t.pct)} procent`} stemmen.`}; }
+      if (s.id === 'bestuur') { const t = V.pijl ? PTEKST[V.pijl] : V.na ? 'De kiezers kiezen het parlement. Het parlement controleert de ministers.' : 'De koning benoemt de ministers en de Eerste Kamer.'; return {beeld: {s: 'bestuur', scene: 'bestuur', na: V.na, kies: V.pijl, herstart}, rijen: [], titel: V.na ? 'Het parlement krijgt meer macht' : 'De koning heeft de meeste macht', tekst: t, uit: `${t} ${V.na ? 'Volg de pijlen vanaf de kiezers: zij hebben nu invloed op beide Kamers.' : 'Volg de pijlen vanaf de koning.'}`}; }
+      if (s.id === 'machten') { const z = ZAKEN.find(x => x.id === V.zaak); return {beeld: {s: 'trias', scene: 'machten', apart: V.apart, zaak: V.zaak, herstart}, rijen: Object.values(MACHT).map(([a, , c]) => [a, V.apart ? c : 'de leider']), titel: z.n, tekst: V.apart ? 'Elke macht doet zijn eigen deel.' : 'Eén leider doet alles.', uit: `${(V.apart ? z.st : z.een).map((t, i) => `<b>${i + 1}.</b> ${t}`).join('<br>')}<br>${V.apart ? 'Geen van de drie kan alleen beslissen.' : 'In een dictatuur is er geen onafhankelijke rechter die de leider tegenhoudt.'}`}; }
+      if (s.id === 'rechten') { const L = K.rechtenVoor(nv), a = L.find(r => r.id === V.recht) || L[0]; return {beeld: {s: 'recht', scene: 'rechten', id: a.id, herstart}, rijen: [['soort', `${a.soort} grondrecht`], ['staat in', `artikel ${a.art}`], ['voorbeeld', a.vb]], titel: hoofd(a.naam), tekst: a.uitleg, uit: `${a.uitleg}${a.sinds === 1848 ? ' Dit recht staat sinds 1848 in de grondwet.' : ''} ${a.soort === 'klassiek' ? 'Het is klassiek, want de overheid moet op afstand blijven.' : 'Het is sociaal, want de overheid moet ervoor zorgen.'}`}; }
+      if (s.id === 'botsing') { const b = BOTSING.find(x => x.id === V.bots); return {beeld: {s: 'bots', scene: 'botsing', id: b.id, herstart}, rijen: [['situatie', b.vb]], titel: `${hoofd(b.a)} of ${b.b}?`, tekst: b.na, uit: `${b.na} Er is geen vaste volgorde. Een rechter kijkt naar de hele situatie: wat is er gebeurd, waar, en hoe erg is het voor de ander? Bedenk bij elk recht één argument.`}; }
+      const Z = K.zetels(V.n, V.verdeeld); return {beeld: {s: 'stelsel', scene: 'stelsel', n: V.n, verdeeld: V.verdeeld}, rijen: [['stemmen voor A', `${V.n * 2}%`], ['zetels A met districten', `${Z.district} van de 10`], ['zetels A evenredig', `${Z.evenredig} van de 10`]], titel: Z.district === Z.evenredig ? 'Hier maakt het geen verschil' : `Het verschil is ${Math.abs(Z.district - Z.evenredig)} ${Math.abs(Z.district - Z.evenredig) === 1 ? 'zetel' : 'zetels'}`, tekst: 'In elk district wint de partij met 3 of meer van de 5 stemmen.',
+        uit: `Met districten telt alleen wie in elk district wint. De stemmen voor de verliezer leveren niets op. Evenredig is elke 5 stemmen ongeveer 1 zetel. ${V.verdeeld === 'gelijk' ? 'Zet de kiezers van A eens bij elkaar en kijk wat er verandert.' : 'Verdeel de kiezers van A eens over het hele land en kijk wat er verandert.'}`};
+    }
+  },
+  start: () => ({beeld: {s: 'foto', scene: 'begin', foto: 'optocht'}, titel: 'Strijd om stemrecht', tekst: 'Vrouwen voeren in 1910 actie in Amsterdam.'})
+});
+</script>
+<script src="../../terug.js" defer></script>
+</body>
+</html>
