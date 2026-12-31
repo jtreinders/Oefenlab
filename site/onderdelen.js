@@ -2871,6 +2871,15 @@ window.ONDERDELEN = [
     bestand: "scheikunde/schoonmaak/"
   },
   {
+    vak: "scheikunde", onderwerp: "stoffen",
+    titel: "Stoffen om je heen",
+    schooltype: "vmbo", bouw: "bovenbouw", kwaliteitsstatus: "ontwikkeling",
+    soort: "Lab",
+    tekst: "Lees etiketten, verf haar, maak cement hard en zoek uit wat er met je afval gebeurt.", zoektekst: "Stoffen om je heen: etiket, ingrediënten, allergenen, E-nummers, kleurstof, conserveermiddel, haar verven, permanenten, permanent, cement, beton, carbid, ethyn, acetyleen, carbidlamp, afval scheiden, gft, pmd, restafval, klein chemisch afval, composteren, vergisten, biogas, verbranden, storten, recyclen, grondstoffen die opraken.",
+    plaatje: "img/stoffen-om-je-heen.jpg",
+    bestand: "scheikunde/stoffen-om-je-heen/index.html"
+  },
+  {
     vak: "scheikunde", onderwerp: "zuren-basen",
     titel: "Zuren en basen",
     schooltype: "beide", bouw: "bovenbouw",

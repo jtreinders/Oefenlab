@@ -1,0 +1,118 @@
+<!DOCTYPE html>
+<html lang="nl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Stoffen om je heen – etiketten, reacties in huis en afval | Oefenlab</title>
+<link rel="canonical" href="https://jtreinders.nl/scheikunde/stoffen-om-je-heen/index.html">
+<meta name="description" content="Lees een etiket, ontdek wat E-nummers zijn, verf haar, maak cement hard en zoek uit wat er met je afval gebeurt. Met oefenvragen voor vmbo.">
+<link rel="stylesheet" href="../../gedeeld/oefenlab.css">
+<link rel="stylesheet" href="../../gedeeld/lab.css">
+<link rel="stylesheet" href="../../gedeeld/stappenlab.css">
+<link rel="icon" href="data:,">
+<script src="../../gedeeld/vraag-in-beeld.js"></script>
+<script src="../../gedeeld/onderwijsvisie.js" defer></script>
+</head>
+<body data-vak="scheikunde">
+<div class="wrap">
+  <header class="top">
+    <div style="min-width:0"><h1 class="logo">Stoffen om je heen <small>etiketten, reacties en afval</small></h1><oefenlab-visie></oefenlab-visie></div>
+    <span class="score" id="score" aria-live="polite"></span>
+    <div class="nivwrap"><span>niveau</span><div class="seg" id="niv" role="group" aria-label="Niveau"></div></div>
+    <nav class="tabs" role="tablist" aria-label="Werkvorm">
+      <button type="button" role="tab" data-tab="vrij" aria-selected="true">Vrij proberen</button>
+      <button type="button" role="tab" data-tab="uitleg" aria-selected="false">Uitleg</button>
+      <button type="button" role="tab" data-tab="oefen" aria-selected="false">Oefenen</button>
+    </nav>
+    <a class="leren-link" href="../../leren/index.html?lab=stoffen-om-je-heen">Zo leer je dit</a>
+  </header>
+
+  <div class="layout">
+    <main class="left" id="left"></main>
+    <aside class="viewer-card" aria-label="Beeld">
+      <div class="stage" id="stage"><svg id="beeld" viewBox="0 0 480 330" role="img" aria-label="Een etiket met ingrediënten"></svg></div>
+      <div class="vbar"><button type="button" class="chipbtn" id="pauze" aria-pressed="false">Pauzeren</button></div>
+      <div class="legend plegend" id="legenda"></div>
+      <div class="caption" id="caption" aria-live="polite"></div>
+    </aside>
+  </div>
+
+  <details class="card uitklap">
+    <summary>Bekijk een echte composthoop</summary>
+    <figure style="margin:0">
+      <img src="foto/compost.webp" width="960" height="645" loading="lazy" alt="Een man rijdt op een brede machine over een lange, donkere hoop compost. Er komt damp uit de hoop." style="display:block;width:100%;max-width:720px;height:auto;border:1px solid var(--ol-line);border-radius:8px">
+      <figcaption class="small">Deze machine schept een composthoop om. Zo komt er weer zuurstof bij. De damp laat zien dat de hoop van binnen warm is. Foto: Ken Hammond, <a href="https://www.ars.usda.gov/oc/images/photos/may98/k7883-6/">USDA Agricultural Research Service</a>, publiek domein. Verkleind.</figcaption>
+    </figure>
+  </details>
+
+  <details class="card docent uitklap">
+    <summary>Voor de docent: aansluiting, model en bronnen</summary>
+    <p><b>Aansluiting.</b> NaSk 1 en NaSk 2, vmbo bovenbouw: informatie op etiketten, chemische reacties in het dagelijks leven, afval verwerken en grondstoffen die opraken. Cosmetica en zeep staan bij <a href="../schoonmaak/index.html">Zeep en schoonmaken</a>, gevaarsymbolen en de Gifwijzer bij <a href="../../natuurkunde/veilig-werken/index.html">Veilig werken</a>.</p>
+    <p><b>Etiketten.</b> De producten zijn verzonnen. De E-nummers bestaan echt. De grenzen tussen de groepen zijn een vuistregel: niet elk nummer past precies. Bronnen: <a href="https://www.voedingscentrum.nl/encyclopedie/e-nummers.aspx">Voedingscentrum over E-nummers</a>, <a href="https://webshop.voedingscentrum.nl/wp-content/uploads/2018/09/Het-etiket_2026.pdf">Voedingscentrum, Het etiket</a> en <a href="https://www.test-aankoop.be/gezond/voeding/voedselveiligheid-en-additieven/dossier/dossier-additieven/soorten-additieven">Testaankoop over soorten additieven</a>.</p>
+    <p><b>Haar.</b> De tekening is schematisch: aantallen en groottes kloppen niet. De eerste vloeistof van een permanent bevat meestal een zout van thioglycolzuur, de tweede waterstofperoxide. Zie <a href="https://pubmed.ncbi.nlm.nih.gov/3608576/">Permanent waving and straightening of hair</a>.</p>
+    <p><b>Cement.</b> De grafiek toont hoeveel cement heeft gereageerd, vergeleken met dag 28. De getallen komen uit <a href="https://nvlpubs.nist.gov/nistpubs/Legacy/IR/nistir6505.pdf">NIST IR 6505</a> (water-cementfactor 0,45 bij 25 °C). Het is dus geen grafiek van de sterkte. Bij uitdrogen stopt de reactie in het model na één dag. In het echt gaat dat geleidelijk en vooral aan de buitenkant.</p>
+    <p><b>Carbid.</b> Het model rekent met druppels van 0,05 mL en 24 L gas per mol, en neemt aan dat al het water reageert. Het lab geeft met opzet geen aanwijzingen voor een proef of voor carbidschieten. Ethyn met lucht is explosief.</p>
+    <p><b>Afval.</b> Regels verschillen per gemeente; zie de <a href="https://www.afvalscheidingswijzer.nl/">Afvalscheidingswijzer</a>. Cijfers over 2025: <a href="https://www.cbs.nl/nl-nl/nieuws/2026/29/6-kilo-minder-afval-per-inwoner-in-2025">CBS</a>. Verbranden en storten: <a href="https://www.milieucentraal.nl/minder-afval/afval-scheiden/restafval/">Milieu Centraal</a>. De voorraad van 100 jaar is een rekenvoorbeeld en geen schatting voor een echte grondstof.</p>
+  </details>
+</div>
+
+
+<!-- over-dit-onderdeel: gemaakt door tools/over_onderdeel.py -->
+<details class="over-onderdeel" style="max-width:68ch;margin:32px auto 16px;padding:0 16px;font-size:15px;line-height:1.5;color:#4a5568">
+<summary style="cursor:pointer;padding:12px 0">Over dit onderdeel</summary>
+<p>Stoffen om je heen: etiket, ingrediënten, allergenen, E-nummers, kleurstof, conserveermiddel, haar verven, permanenten, permanent, cement, beton, carbid, ethyn, acetyleen, carbidlamp, afval scheiden, gft, pmd, restafval, klein chemisch afval, composteren, vergisten, biogas, verbranden, storten, recyclen, grondstoffen die opraken.</p>
+<p>Scheikunde · Stoffen en mengsels · vmbo</p>
+<p>Wat je hier leert:</p>
+<ul><li>Je kunt de informatie op een etiket lezen.</li><li>Je kunt uitleggen wat een E-nummer is en bij welke groep het hoort.</li><li>Je kunt uitleggen wat er gebeurt bij haar verven en permanenten.</li><li>Je kunt uitleggen waarom cement met water hard wordt.</li><li>Je kunt beschrijven wat er ontstaat als carbid met water reageert.</li><li>Je kunt afval scheiden en rekenen met het deel dat gescheiden is.</li><li>Je kunt manieren om afval te verwerken met elkaar vergelijken.</li><li>Je kunt uitleggen waarom grondstoffen opraken en wat recyclen oplevert.</li></ul>
+<p>Wat je ziet:</p>
+<ul><li>Een etiket met ingrediënten en een aangewezen E-nummer</li><li>Een haar van dichtbij waarin kleine deeltjes samen grote gekleurde deeltjes worden</li><li>Twee ketens in een haar met bruggen die verbreken en opnieuw ontstaan</li><li>Cementkorrels waaruit kristallen groeien, naast een grafiek over 28 dagen</li><li>Een carbidlamp waarin water op carbid druppelt en ethyn verbrandt</li><li>Afval dat in een bak gaat, met wat ervan gemaakt wordt</li><li>Vijf manieren om afval te verwerken, met wat erin gaat en eruit komt</li><li>Een mijn, spullen in gebruik en een kringloop van recyclen</li><li>Foto van een machine die een dampende composthoop omschept</li></ul>
+<p>Verwante onderdelen:</p>
+<ul><li><a href="../../scheikunde/leerlijnen/index.html">Leerlijnen scheikunde</a></li><li><a href="../../scheikunde/stoffenlab.html">Stoffen (onderbouw)</a></li><li><a href="../../natuurkunde/dichtheid/index.html">Dichtheid</a></li><li><a href="../../scheikunde/scheidingslab.html">Scheidingsmethoden</a></li><li><a href="../../scheikunde/analyse/index.html">Analysetechnieken</a></li><li><a href="../../scheikunde/materialen/index.html">Materialen</a></li></ul>
+</details>
+<!-- /over-dit-onderdeel -->
+<script type="module">
+import * as K from './kern.js';
+import {startLab} from '../../gedeeld/stappenlab.js';
+import {teken} from './beeld.js';
+import {WALK} from './uitleg.js';
+import {HULP} from './uitleghulp.js';
+const {komma: k, PROD, HAAR, HAARTEKST, ITEM, BAK, WEG} = K, schuif = (k, label, min, max, step, toon) => ({soort: 'schuif', k, label, min, max, step, toon}), knoppen = (k, label, opties) => ({soort: 'knoppen', k, label, opties}), lijst = (k, label, opties) => ({soort: 'lijst', k, label, opties}), namen = o => Object.entries(o).map(([i, q]) => [i, q.naam]);
+const eKeuze = p => [['geen', 'geen'], ...K.enummers(p).map(q => [q[0], q[0]])], eVan = V => K.enummers(V.p).some(q => q[0] === V.e) ? V.e : 'geen';
+startLab({
+  app: 'stoffen-om-je-heen', niveau: 'vmbo', kern: K, walk: WALK, hulp: HULP, teken,
+  vrij: {
+    begin: {scene: 'etiket', p: 'fris', e: 'E211', hs: 'verf', s: '0', d: 3, w: 'nat', v: 6, id: 'banaan', weg: 'composteren', r: 50},
+    scenes: [
+      {id: 'etiket', n: 'Een etiket lezen', t: 'Kies een product en een E-nummer. Wat doet die stof?'},
+      {id: 'haar', n: 'Haar verven of krullen', t: 'Doe de stappen één voor één. Wat verandert er in het haar?'},
+      {id: 'cement', n: 'Cement laten uitharden', t: 'Laat de dagen voorbijgaan. Wat gebeurt er als het water verdampt?'},
+      {id: 'carbid', n: 'De carbidlamp', t: 'Draai de waterkraan verder open. Wat doet de vlam?'},
+      {id: 'afval', n: 'In welke bak?', t: 'Voorspel eerst de bak. Kies dan het afval.'},
+      {id: 'weg', n: 'Wat gebeurt er met afval?', t: 'Vergelijk vijf manieren. Wat gaat erin en wat komt eruit?'},
+      {id: 'voorraad', n: 'Raakt de voorraad op?', t: 'Recycle steeds meer. Hoelang gaat de voorraad mee?'}
+    ],
+    bediening: (V, nv, s) => ({
+      etiket: [lijst('p', 'Product', namen(PROD)), knoppen('e', 'E-nummer', eKeuze(V.p))],
+      haar: [knoppen('hs', 'Behandeling', [['verf', 'verven'], ['perm', 'permanenten']]), knoppen('s', 'Stap', HAAR[V.hs].map((q, i) => [String(i), q]))],
+      cement: [schuif('d', 'Tijd', 0, 28, 1, x => x === 1 ? '1 dag' : `${x} dagen`), knoppen('w', 'Beton', [['nat', 'blijft nat'], ['droog', 'droogt na 1 dag uit']])],
+      carbid: [schuif('v', 'Water', 0, 10, 1, x => x === 1 ? '1 druppel per minuut' : `${x} druppels per minuut`)],
+      afval: [lijst('id', 'Afval', namen(ITEM))],
+      weg: [lijst('weg', 'Manier', namen(WEG))],
+      voorraad: [schuif('r', 'Recyclen', 0, 80, 5, x => `${x} %`)]
+    })[s.id],
+    toestand: (V, nv, s) => {
+      if (s.id === 'etiket') { const e = eVan(V), P = PROD[V.p]; if (e === 'geen') return {beeld: {scene: 'etiket', p: V.p}, titel: `Etiket van ${P.naam}`, tekst: `Er zit het meest ${K.ingNaam(P.ing[0]).toLowerCase()} in.`, uit: 'De lijst loopt van veel naar weinig. Kies een E-nummer om te zien wat de stof doet.'}; const q = K.enummers(V.p).find(x => x[0] === e), G = K.groep(e); return {beeld: {scene: 'etiket', p: V.p, e}, rijen: [['naam', q[2]], ['functie', q[1]], ['groep', `E${G[0]} tot E${G[1]}`]], titel: `${e} is ${q[2]}`, tekst: `Een ${G[2]} ${G[3]}.`, uit: 'Een E-nummer betekent dat de stof is onderzocht en in Europa is toegelaten.'}; }
+      if (s.id === 'haar') return {beeld: {scene: 'haar', soort: V.hs, s: +V.s}, titel: HAAR[V.hs][+V.s], tekst: HAARTEKST[V.hs][+V.s], uit: V.hs === 'verf' ? 'De kleur ontstaat pas in het haar. Dat is een chemische reactie.' : 'Bruggen verbreken en maken zijn allebei chemische reacties.'};
+      if (s.id === 'cement') { const droog = V.w === 'droog', p = Math.round(100 * K.cement(V.d, droog)); return {beeld: {scene: 'cement', d: V.d, droog}, rijen: [['gereageerd', `${p} %`]], titel: `Dag ${V.d}: ${p} % heeft gereageerd`, tekst: droog && V.d > 1 ? 'Het water is weg. De reactie staat stil.' : V.d ? 'De kristallen groeien en haken in elkaar.' : 'Cement en water zijn net gemengd.', uit: droog ? 'Zonder water kan cement niet reageren. Het beton blijft zwak. Daarom houden bouwers nieuw beton nat.' : 'Hard worden is hier een reactie met water. Het is geen drogen.'}; }
+      if (s.id === 'carbid') return {beeld: {scene: 'carbid', v: V.v}, rijen: [['ethyn per minuut', `${k(Math.round(K.ethyn(V.v)))} mL`]], titel: V.v ? 'Water en carbid maken ethyn' : 'De kraan is dicht', tekst: V.v ? 'Meer water geeft meer gas en een grotere vlam.' : 'Zonder water is er geen reactie.', uit: 'Carbid en water zijn de beginstoffen. Ethyn en calciumhydroxide zijn de reactieproducten.'};
+      if (s.id === 'afval') { const I = ITEM[V.id], b = BAK[I.bak]; return {beeld: {scene: 'afval', id: V.id}, rijen: [['bak', b.naam], ['wordt', b.wordt]], titel: `${I.de} hoort bij ${b.naam}`, tekst: I.w, uit: 'De regels verschillen soms per gemeente.'}; }
+      if (s.id === 'weg') { const W = WEG[V.weg]; return {beeld: {scene: 'weg', id: V.weg}, rijen: [['voordeel', W.plus], ['nadeel', W.min]], titel: W.naam.replace(/^./, q => q.toUpperCase()), tekst: W.tekst, uit: 'Minder afval maken is nog beter. Dan hoef je ook niets te verwerken.'}; }
+      const j = K.jaren(V.r / 100); return {beeld: {scene: 'voorraad', r: V.r / 100}, rijen: [['nieuw uit de grond', `${100 - V.r} %`], ['voorraad gaat mee', `${k(j)} jaar`]], titel: `De voorraad gaat ${k(j)} jaar mee`, tekst: V.r ? 'Wat je recyclet, hoeft niet uit de grond te komen.' : 'Alles komt nieuw uit de grond.', uit: `Zonder recyclen is er genoeg voor 100 jaar. Nu heb je maar ${100 - V.r} % nieuw nodig: 100 : ${k(1 - V.r / 100)} = ${k(j)} jaar.`};
+    }
+  },
+  start: () => ({beeld: {scene: 'afval', id: 'jampot'}, titel: 'Stoffen om je heen', tekst: 'Eten, haarverf, beton en afval: overal zit scheikunde in.'})
+});
+</script>
+<script src="../../terug.js" defer></script>
+</body>
+</html>

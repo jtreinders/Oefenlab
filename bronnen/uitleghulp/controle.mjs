@@ -365,6 +365,7 @@ const LABS = [
   skLos('Titreren', 'titreerlab', /uid:'(ti-[^']+)'/g),
   skIndex('Metalen', 'metalen'),
   skIndex('Zeep en schoonmaken', 'schoonmaak'),
+  { ...walk('Stoffen om je heen', '../scheikunde/stoffen-om-je-heen/index.html', '../scheikunde/stoffen-om-je-heen/uitleghulp.js', '../scheikunde/stoffen-om-je-heen/uitleg.js'), vak: 'scheikunde', pagina: 'scheikunde/stoffen-om-je-heen/index.html' },
   skIndex('Aardolie en kunststoffen', 'koolstof'),
   skIndex('Broeikaseffect', 'broeikaseffect'),
   { naam: 'Cellen', vak: 'biologie', pagina: 'biologie/cellen/cellenlab.html',
