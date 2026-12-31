@@ -1,0 +1,190 @@
+<!DOCTYPE html>
+<html lang="nl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Ontdekkers, Opstand en Republiek – 1492 tot 1700 | Oefenlab</title>
+<link rel="canonical" href="https://jtreinders.nl/geschiedenis/opstand-en-republiek/index.html">
+<meta name="description" content="Vaar mee met Columbus, bestuur een stad in 1572, steek dijken door bij Leiden en stem mee in de Republiek. Met uitleg en oefenvragen.">
+<link rel="stylesheet" href="../../gedeeld/oefenlab.css">
+<link rel="stylesheet" href="../../gedeeld/lab.css">
+<link rel="stylesheet" href="../../gedeeld/stappenlab.css">
+<link rel="icon" href="data:,">
+<script src="../../gedeeld/vraag-in-beeld.js"></script>
+<script src="../../gedeeld/onderwijsvisie.js" defer></script>
+</head>
+<body data-vak="geschiedenis">
+<div class="wrap">
+  <header class="top">
+    <div style="min-width:0"><h1 class="logo">Ontdekkers, Opstand en Republiek <small>van 1492 tot 1700</small></h1><oefenlab-visie></oefenlab-visie></div>
+    <span class="score" id="score" aria-live="polite"></span>
+    <div class="nivwrap"><span>niveau</span><div class="seg" id="niv" role="group" aria-label="Niveau"></div></div>
+    <nav class="tabs" role="tablist" aria-label="Werkvorm">
+      <button type="button" role="tab" data-tab="vrij" aria-selected="true">Vrij proberen</button>
+      <button type="button" role="tab" data-tab="uitleg" aria-selected="false">Uitleg</button>
+      <button type="button" role="tab" data-tab="oefen" aria-selected="false">Oefenen</button>
+    </nav>
+    <a class="leren-link" href="../../leren/index.html?lab=opstand-en-republiek">Zo leer je dit</a>
+  </header>
+
+  <div class="layout">
+    <main class="left" id="left"></main>
+    <aside class="viewer-card" aria-label="Beeld">
+      <div class="stage" id="stage"><svg id="beeld" viewBox="0 0 480 330" role="img" aria-label="Een wereldkaart met de reis van Columbus"></svg></div>
+      <div class="vbar"><button type="button" class="chipbtn" id="pauze" aria-pressed="false">Pauzeren</button></div>
+      <div class="legend plegend" id="legenda"></div>
+      <div class="caption" id="caption" aria-live="polite"></div>
+    </aside>
+  </div>
+
+  <details class="card docent uitklap">
+    <summary>Voor de docent: niveaus, keuzes en bronnen</summary>
+    <p><b>Inhoud.</b> Drie onderwerpen uit tijdvak 5 en 6: de ontdekkingsreizen, de Reformatie, en de Opstand met de Republiek. Havo/vwo krijgt er renaissance en humanisme, absolutisme en het wegen van een stelling bij.</p>
+    <p><b>Echte gegevens.</b> Jaartallen, plaatsen en gebeurtenissen zijn echt. Ook de data waarop de dijken bij Leiden werden doorgestoken en de vijf eindes bij ‘Jouw stad in 1572’. De kosten per gewest gelden ongeveer voor 1616.</p>
+    <p><b>Vereenvoudigd.</b> De kaart van de Opstand volgt veertien steden. Het jaar waarin een stad van kant wisselde, is afgerond op een heel jaar. In 1576 en 1577 sloten bijna alle gewesten vrede met elkaar, ook gewesten die trouw bleven aan de koning. De grens in 1648 is bij benadering getekend. De routes zijn globaal.</p>
+    <p><b>Zelf gekozen spelregels.</b> Het aantal boekjes per dag, de kans dat een schip vergaat, de winst per schip en de waterstanden bij Leiden zijn gekozen om het verschil te laten zien. Het zijn geen historische cijfers. Een schip van Columbus legt in het lab 160 km per dag af.</p>
+    <p><b>Uitspraken.</b> De citaten bij ‘Wie zou dit zeggen?’ zijn verzonnen. Alleen de gedachte past bij de persoon.</p>
+    <p><b>Slavernij en kolonisatie.</b> Dit lab noemt het geweld van de VOC en de handel in mensen kort. De teksten spreken van ‘tot slaaf gemaakte mensen’. Dat maakt duidelijk dat anderen hen daartoe dwongen.</p>
+    <p><b>Gebruikt.</b> <a href="https://www.parlement.com/">Parlement.com</a> voor de Staten-Generaal, de 3 October Vereeniging voor Leidens ontzet en het Rijksmuseum voor de beschrijving van de schilderijen.</p>
+    <p><b>Kaart.</b> Ondergrond: <a href="https://www.naturalearthdata.com/">Natural Earth</a> (publiek domein). De grenzen en tekeningen zijn van Oefenlab.</p>
+  </details>
+  <details class="card docent uitklap">
+    <summary>Bronnen van de schilderijen en prenten</summary>
+    <!-- fotobronnen --><ul>
+      <li>Een prent. Links staan mannen met helmen en speren aan land. Rechts bieden bijna blote mensen sieraden en vazen aan. Op zee liggen drie schepen. Johann Theodor de Bry, naar Theodor de Bry (Rijksmuseum), publiek domein (<a href="https://www.rijksmuseum.nl/nl/collectie/RP-P-BI-5278">bron</a>).</li>
+      <li>Een prent van een kerk van binnen. Mannen trekken met touwen beelden omlaag en slaan met bijlen. Frans Hogenberg (Rijksmuseum), publiek domein (<a href="https://www.rijksmuseum.nl/nl/collectie/RP-P-OB-77.720">bron</a>).</li>
+      <li>Een schilderij van een hoge kerk. Een man op een ladder maakt een beeld los. Twee mannen trekken aan een touw. Dirck van Delen (Rijksmuseum), publiek domein (<a href="https://www.rijksmuseum.nl/nl/collectie/SK-A-4992">bron</a>).</li>
+      <li>Een schilderij van een brede rivier. Links en rechts staan honderden mensen. In boten vissen mannen mensen uit het water. Adriaen Pietersz. van de Venne (Rijksmuseum), publiek domein (<a href="https://www.rijksmuseum.nl/nl/collectie/SK-A-447">bron</a>).</li>
+      <li>Een schilderij van een volle zaal. Mannen in het zwart staan rond een tafel. Sommigen steken twee vingers op. Gerard ter Borch (Rijksmuseum), publiek domein (<a href="https://www.rijksmuseum.nl/nl/collectie/SK-C-1683">bron</a>).</li>
+      <li>Een schilderij van een hoge zaal vol vlaggen. Achterin zitten mannen met zwarte hoeden op banken. Bartholomeus van Bassen en Anthonie Palamedesz. (Rijksmuseum), publiek domein (<a href="https://www.rijksmuseum.nl/nl/collectie/SK-C-1350">bron</a>).</li>
+      <li>Een schilderij. Een rijke man zit voor zijn huis aan de gracht. Naast hem staat zijn dochter. Een arme vrouw met een kind vraagt om geld. Jan Steen (Rijksmuseum), publiek domein (<a href="https://www.rijksmuseum.nl/nl/collectie/SK-A-4981">bron</a>).</li>
+      <li>Een schilderij van een drukke markt onder palmbomen. Op de achtergrond ligt een lang, laag fort. Andries Beeckman (Rijksmuseum), publiek domein (<a href="https://www.rijksmuseum.nl/nl/collectie/SK-A-19">bron</a>).</li>
+      <li>Een portret van een man met een kort baardje, een zwart kapje en een witte geplooide kraag. Adriaen Thomasz. Key (Rijksmuseum), publiek domein (<a href="https://www.rijksmuseum.nl/nl/collectie/SK-A-3148">bron</a>).</li>
+    </ul><!-- /fotobronnen -->
+  </details>
+</div>
+
+
+
+<!-- over-dit-onderdeel: gemaakt door tools/over_onderdeel.py -->
+<details class="over-onderdeel" style="max-width:68ch;margin:32px auto 16px;padding:0 16px;font-size:15px;line-height:1.5;color:#4a5568">
+<summary style="cursor:pointer;padding:12px 0">Over dit onderdeel</summary>
+<p>Ontdekkingsreizen, Columbus, Vasco da Gama, Magellaan, Willem Barentsz, Nova Zembla, Cornelis de Houtman, Azteken, Reformatie, Luther, aflaat, Calvijn, protestant, katholiek, drukpers, hagenpreek, Beeldenstorm, Filips II, Alva, Willem van Oranje, Geuzen, Den Briel, Leidens ontzet, Unie van Utrecht, Plakkaat van Verlatinghe, Tachtigjarige Oorlog, Vrede van Münster, Republiek, Staten-Generaal, stadhouder, regenten, Gouden Eeuw, zeventiende eeuw, VOC, Batavia, Banda, schuilkerk, renaissance, humanisme, Erasmus, absolutisme, Lodewijk XIV. Vmbo, havo en vwo.</p>
+<p>Geschiedenis · Tijd, samenleving en handel · beide</p>
+<p>Wat je hier leert:</p>
+<ul><li>Je kunt uitleggen waarom Europeanen over zee gingen en wat dat voor anderen betekende.</li><li>Je kunt uitleggen hoe de kerk verdeeld raakte en wat er veranderde.</li><li>Je kunt oorzaken, gebeurtenissen en gevolgen van de Opstand noemen en ordenen.</li><li>Je kunt uitleggen hoe de Republiek werd bestuurd en waardoor zij rijk werd.</li><li>Je kunt nagaan wie een bron maakte, wanneer, en wat je eraan hebt.</li></ul>
+<p>Wat je ziet:</p>
+<ul><li>Een wereldkaart met vijf ontdekkingsreizen. Een schip vaart van plek naar plek.</li><li>Een getekende kerk van binnen. Je klikt weg wat protestanten niet wilden, zoals beelden en een altaar.</li><li>Een ommuurde stad in 1572. Jij beslist of de poort opengaat en ziet wat er gebeurt.</li><li>Een doorsnede van het land bij Leiden met vier dijken. Steek ze door en laat de schepen erover varen.</li><li>Een kaart van de Nederlanden van 1566 tot 1648. Veertien steden wisselen van kant.</li><li>Schilderijen en prenten uit het Rijksmuseum, zoals de Beeldenstorm en de Vrede van Münster, met punten om aan te klikken.</li></ul>
+<p>Verwante onderdelen:</p>
+<ul><li><a href="../../geschiedenis/tijdvakken/index.html">De tien tijdvakken</a></li><li><a href="../../geschiedenis/slavernij-en-kolonisatie/index.html">Slavernij en kolonisatie</a></li><li><a href="../../geschiedenis/tijdreislab/index.html">Grenzen door de tijd</a></li><li><a href="../../geschiedenis/industriele-revolutie/index.html">Industriële revolutie</a></li><li><a href="../../geschiedenis/handelslab/index.html">Handelsroutes</a></li><li><a href="../../geschiedenis/stemrecht-en-grondwet/index.html">Stemrecht en grondwet</a></li></ul>
+</details>
+<!-- /over-dit-onderdeel -->
+<script type="module">
+import * as K from './kern.js';
+import {startLab} from '../../gedeeld/stappenlab.js';
+import {teken, SLOT, RUILVAK} from './beeld.js';
+import {WALK, DEEL} from './uitleg.js';
+import {HULP} from './uitleghulp.js';
+import {FOTO} from './fotos.js';
+const {REIS, stops, VER, haalt, RUIL, kopie, KERK, KERKWEG, STAD, DIJK, NODIG, ontzet, STEDEN, metOranje, bijJaar, GEWEST, ZAAK, besluit, INLEG, vaart, opbrengst, TIJD} = K;
+const hoofd = t => t[0].toUpperCase() + t.slice(1), geld = x => `${x.toLocaleString('nl-NL')} gulden`, tijdNaam = n => TIJD[n][1].replace('Beelden-storm', 'Beeldenstorm');
+const blok = (soort, kop, tekst) => ({soort: 'html', html: `<div class="fb ${soort}" aria-live="polite"><b>${kop}</b> ${tekst}</div>`}), info = (kop, tekst) => blok('info', kop, tekst);
+const hussel = a => { a = [...a]; for (let i = a.length - 1; i; i--) { const j = Math.floor(Math.random() * (i + 1)); [a[i], a[j]] = [a[j], a[i]]; } return a; };
+const stopBij = (id, d) => stops(id).findLast(s => s.bij <= d + .5);
+/* uitruil */
+const ruilNieuw = V => { V.rl = {}; V.rk = null; V.rs = null; V.rm = ['info', 'Kies een kaartje.', 'Klik daarna op Amerika of op Europa, Azië en Afrika. Slepen mag ook.']; };
+const ruilLeg = (V, id, vak) => { const q = RUIL.find(x => x.id === id); V.rk = null; if (q.van === vak) { V.rl[id] = vak; V.rm = ['good', 'Goed.', q.tekst]; } else V.rm = ['bad', 'Niet goed.', `${hoofd(q.naam)} kwam er juist van de andere kant.`]; };
+/* tijdlijn */
+const lijnNieuw = V => { V.leg = Array(8).fill(null); V.stapel = hussel([0, 1, 2, 3, 4, 5, 6, 7]); V.lk = null; V.ls = null; V.lm = ['info', 'Kies een kaartje.', 'Kies daarna de plek waar het hoort. Slepen mag ook.']; };
+const lijnLeg = (V, n, plek) => { V.lk = null; if (n === plek) { V.leg[plek] = n; V.lm = ['good', 'Goed.', `${hoofd(tijdNaam(n))}: ${TIJD[n][0]}.`]; } else V.lm = ['bad', 'Niet goed.', `${hoofd(tijdNaam(n))} hoort ${n < plek ? 'eerder' : 'later'}.`]; };
+const in_ = (S, [x, y, b, h]) => S.x > x - 4 && S.x < x + b + 4 && S.y > y - 4 && S.y < y + h + 4;
+const plekTekst = (f, k) => { const p = FOTO[f].plek.find(q => q[0] === k); return p ? [p[3], p[4]] : null; };
+const stadTekst = (k, j) => [`${STEDEN[k][0]} (in ${j} ${metOranje(k, j) ? 'bij de Opstand' : 'bij de koning'})`, STEDEN[k][4]];
+const BRON = [['columbus', 'Columbus komt aan (1594)'], ['hogenberg', 'De Beeldenstorm (rond 1567)'], ['delen', 'De Beeldenstorm (1630)'], ['zielen', 'De zielenvisserij (1614)'], ['munster', 'De Vrede van Münster (1648)'], ['vergadering', 'De Grote Vergadering (rond 1651)'], ['burgemeester', 'Een rijke man in Delft (1655)'], ['batavia', 'Het kasteel van Batavia (rond 1662)']];
+const begin = {scene: 'reis', id: 'columbus', d: 0, dagen: 30, kaart: 'columbus', amerika: true, hoe: 'hand', dd: 12, weg: [], kk: null, punt: 'start', pad: [], open: [0, 0, 0, 0], storm: false, jaar: 1572, st: null, land: 'republiek', zaak: 'oorlog', voor: [1, 1, 1, 1, 0, 1, 1], ja: true, n: 1, uit: null, log: [], f: 'hogenberg', fk: null};
+ruilNieuw(begin); lijnNieuw(begin);
+const SC = {
+  reis: {
+    bed: V => [{soort: 'lijst', k: 'id', label: 'Reis', opties: Object.entries(REIS).map(([k, r]) => [k, r.naam]), na: W => { W.d = 0; }}, {soort: 'schuif', k: 'd', label: 'Zo ver is het schip', min: 0, max: 100, step: 1, toon: x => `${x}%`},
+      {soort: 'doe', label: V.d >= 99.5 ? 'Opnieuw vertrekken' : 'Vaar naar de volgende plek', doe: W => { const s = stops(W.id).find(q => q.bij > W.d + .5); W.d = s ? Math.ceil(s.bij) : 0; }}, (s => info(`${s.plaats}, ${s.jaar}.`, s.tekst))(stopBij(V.id, V.d))],
+    toon: V => { const s = stopBij(V.id, V.d); return {beeld: {scene: 'reis', id: V.id, d: V.d, klik: true}, rijen: [['kapitein', REIS[V.id].wie], ['plan', REIS[V.id].doel], ['laatste plek', `${s.plaats}, ${s.jaar}`]], titel: `${s.plaats}, ${s.jaar}`, tekst: s.tekst, uit: 'Elke reis had hetzelfde doel: zelf naar Azië varen. Let op hoeveel verschillende wegen zij probeerden. En vergeet niet: waar zij aankwamen, woonden al mensen.'}; },
+    klik: (naam, V) => { V.d = Math.ceil(stops(V.id)[+naam.slice(1)].bij); }},
+  ver: {
+    bed: V => [{soort: 'schuif', k: 'dagen', label: 'Eten en water voor', min: 10, max: 130, step: 5, toon: x => `${x} dagen`}, {soort: 'knoppen', k: 'kaart', label: 'Welke kaart?', opties: [['columbus', 'zoals Columbus dacht'], ['echt', 'zoals het echt is']]}, ...(V.kaart === 'echt' ? [{soort: 'knoppen', k: 'amerika', label: 'Ligt Amerika ertussen?', opties: [[true, 'ja'], [false, 'stel van niet']]}] : [])],
+    toon: V => { const H = haalt(V.dagen, V.kaart, V.amerika); return {beeld: {scene: 'ver', dagen: V.dagen, kaart: V.kaart, amerika: V.amerika}, rijen: [['afstand tot land', `${H.doel.toLocaleString('nl-NL')} km`], ['zo ver kom je', `${H.km.toLocaleString('nl-NL')} km`], ['nodig', `${H.nodig} dagen`]], titel: H.lukt ? 'Land in zicht' : 'Dit loopt slecht af', tekst: H.lukt ? `Na ${H.nodig} dagen is er land.` : 'Het eten is op en er is nog geen land.', uit: 'Columbus rekende met een aarde die veel te klein was. Zonder Amerika was hij van honger en dorst gestorven. Niemand in Europa wist dat daar land lag.'}; }},
+  ruil: {
+    bed: V => [blok(...V.rm), {soort: 'doe', label: 'Opnieuw beginnen', doe: ruilNieuw}],
+    toon: V => ({beeld: {scene: 'ruil', leg: V.rl, speel: true, kies: V.rk, sleep: V.rs}, rijen: [['goed gelegd', `${Object.keys(V.rl).length} van ${RUIL.length}`]], titel: 'Wat ging de oceaan over?', tekst: 'Leg alles op de plek waar het oorspronkelijk vandaan kwam.', uit: 'Denk aan je eigen bord. Patat, pizza met tomatensaus en chocola: zonder Amerika bestonden ze niet. De ziekten die de andere kant op gingen, waren een ramp.'}),
+    klik: (naam, V) => { const [s, id] = naam.split('-'); if (s === 'r') V.rk = V.rk === id ? null : id; else if (V.rk) ruilLeg(V, V.rk, id); else V.rm = ['info', 'Kies eerst een kaartje.', '']; },
+    sleep: (naam, x, y, V) => { V.rs = {id: naam.slice(2), x, y}; },
+    los: (naam, V, ver) => { const id = naam.slice(2), S = V.rs; V.rs = null; if (!ver || !S) { V.rk = V.rk === id ? null : id; return; } const vak = Object.keys(RUILVAK).find(k => in_(S, RUILVAK[k])); if (vak) ruilLeg(V, id, vak); }},
+  druk: {
+    bed: () => [{soort: 'knoppen', k: 'hoe', label: 'Hoe maak je de boekjes?', opties: [['hand', 'overschrijven'], ['pers', 'drukpers']]}, {soort: 'schuif', k: 'dd', label: 'Zo lang werk je', min: 1, max: 38, step: 1, toon: x => x === 1 ? '1 dag' : `${x} dagen`}],
+    toon: V => ({beeld: {scene: 'druk', hoe: V.hoe, dagen: V.dd}, rijen: [['met de hand', kopie('hand', V.dd).toLocaleString('nl-NL')], ['met de drukpers', kopie('pers', V.dd).toLocaleString('nl-NL')]], titel: V.hoe === 'pers' ? 'De drukpers' : 'Overschrijven', tekst: V.hoe === 'pers' && V.dd <= 3 ? 'De drukker zet nog letters. Er is nog niets klaar.' : `Er ${kopie(V.hoe, V.dd) === 1 ? 'is 1 boekje' : `zijn ${kopie(V.hoe, V.dd).toLocaleString('nl-NL')} boekjes`} klaar.`, uit: 'Het begin met de drukpers is langzaam: eerst alle letters zetten. Daarna gaat het snel. Zoek uit na hoeveel dagen de pers wint. Een idee dat duizend keer gedrukt is, kun je niet meer verbieden.'})},
+  kerk: {
+    bed: V => { const k = V.kk, klaar = KERKWEG.every(x => V.weg.includes(x)); return [klaar ? blok('good', 'De kerk is protestants.', 'Wat overbleef, draait om de Bijbel en de preek.') : k ? blok(KERK[k][1] ? 'good' : 'info', KERK[k][1] ? `Weg: ${KERK[k][0]}.` : `Blijft: ${KERK[k][0]}.`, KERK[k][2]) : info('Klik iets aan.', 'Moet het weg of mag het blijven?'), {soort: 'doe', label: 'Terug naar de katholieke kerk', doe: W => { W.weg = []; W.kk = null; }}]; },
+    toon: V => ({beeld: {scene: 'kerk', weg: V.weg, klik: true}, rijen: [['weggehaald', `${V.weg.length} van ${KERKWEG.length}`]], titel: V.kk ? hoofd(KERK[V.kk][0]) : 'Een katholieke kerk', tekst: V.kk ? KERK[V.kk][2] : 'Klik aan wat er weg moet.', uit: 'Veel oude kerken in Nederland werden zo veranderd: eerst katholiek, later protestants. Kijk eens in een oude kerk bij jou in de buurt. Zie je witte muren of een lege plek waar een beeld stond?'}),
+    klik: (naam, V) => { V.kk = naam; if (KERK[naam][1] && !V.weg.includes(naam)) V.weg = [...V.weg, naam]; }},
+  stad: {
+    bed: V => { const P = STAD[V.punt]; return [info(`${P.t}.`, P.p), ...(P.k || []).map(([t, naar]) => ({soort: 'doe', label: t, doe: W => { W.punt = naar; W.pad = [...W.pad, t]; }})), ...(P.echt ? [blok('info', 'In het echt.', P.echt)] : []), ...(V.pad.length ? [{soort: 'doe', label: 'Opnieuw beginnen', doe: W => { W.punt = 'start'; W.pad = []; }}] : [])]; },
+    toon: V => { const P = STAD[V.punt]; return {beeld: {scene: 'stad', ...P.b}, rijen: V.pad.map((t, i) => [`keuze ${i + 1}`, t]), titel: P.t, tekst: P.p, uit: 'Er was geen veilige keuze. Een stadsbestuur wist niet hoe het zou aflopen. Probeer ook de andere wegen. Alle vijf de eindes zijn echt gebeurd.'}; }},
+  leiden: {
+    bed: V => [{soort: 'knoppen', k: 'storm', label: 'Weer', opties: [[false, 'rustig'], [true, 'storm uit het zuidwesten']]}, (O => blok(O.gelukt ? 'good' : 'info', O.gelukt ? 'De schepen zijn bij Leiden.' : O.dicht < 4 ? `Dijk ${O.dicht + 1} houdt het water tegen.` : 'Het water is te laag.', O.gelukt ? 'Het leger van de koning vluchtte in de nacht van 2 op 3 oktober 1574.' : O.dicht < 4 ? 'Klik op de dijk om hem door te steken.' : 'Vlak bij Leiden ligt het land hoger. Wat kan nog helpen?'))(ontzet(V.open, V.storm)), {soort: 'doe', label: 'Alle dijken weer dicht', doe: W => { W.open = [0, 0, 0, 0]; W.storm = false; }}],
+    toon: V => { const O = ontzet(V.open, V.storm); return {beeld: {scene: 'leiden', dijken: V.open, storm: V.storm, klik: true}, rijen: DIJK.map(([n, dag], i) => [`${i + 1}. ${n}`, V.open[i] ? `open (in het echt: ${dag})` : 'dicht']).concat([['water nodig', `${NODIG} cm`], ['water bij Leiden', `${O.water[4]} cm`]]), titel: O.gelukt ? 'Leiden is vrij' : 'Op weg naar Leiden', tekst: O.gelukt ? 'Er staat genoeg water voor de schepen.' : 'De schepen komen nog niet bij de stad.', uit: 'De boeren betaalden een hoge prijs. Hun land en huizen stonden onder water. De dijken doorsteken was dus geen makkelijke keuze.'}; },
+    klik: (naam, V) => { const i = +naam.slice(1); V.open = V.open.map((x, j) => j === i ? 1 - x : x); }},
+  kaart: {
+    bed: V => [{soort: 'schuif', k: 'jaar', label: 'Jaar', min: 1566, max: 1648, step: 1, toon: x => x}, {soort: 'knoppen', k: 'jaar', label: 'Spring naar', opties: [[1566, '1566'], [1572, '1572'], [1579, '1579'], [1585, '1585'], [1591, '1591'], [1648, '1648']]}, info(...(V.st ? stadTekst(V.st, V.jaar).map((x, i) => i ? x : x + '.') : [`${bijJaar(V.jaar)[1]} (${bijJaar(V.jaar)[0]}).`, bijJaar(V.jaar)[2]]))],
+    toon: V => { const J = bijJaar(V.jaar), n = Object.keys(STEDEN).filter(k => metOranje(k, V.jaar)).length; return {beeld: {scene: 'kaart', jaar: V.jaar, kies: V.st, klik: true}, rijen: [['steden bij de Opstand', `${n} van ${Object.keys(STEDEN).length}`], ['gebeurtenis', `${J[0]}: ${J[1]}`]], titel: `${V.jaar}: ${J[1]}`, tekst: J[2], uit: 'Kijk vooral wanneer steden van kant wisselen. In 1577 doet bijna het hele land mee. Daarna wint Spanje het zuiden terug. Zo ontstond een grens die lijkt op die tussen Nederland en België.'}; },
+    klik: (naam, V) => { V.st = V.st === naam ? null : naam; }},
+  stem: {
+    bed: V => [{soort: 'knoppen', k: 'land', label: 'Land', opties: [['republiek', 'de Republiek'], ['vorst', 'Frankrijk']]}, {soort: 'lijst', k: 'zaak', label: 'Waarover?', opties: Object.entries(ZAAK).map(([k, z]) => [k, z[0]])}, info(V.land === 'vorst' ? 'Lodewijk XIV beslist.' : V.zaak === 'gewoon' ? 'Een meerderheid is genoeg.' : 'Alle zeven moeten het eens zijn.', V.land === 'vorst' ? 'Klik op de koning. Hij verandert van mening.' : 'Klik een gewest aan. Het verandert van mening.')],
+    toon: V => { const n = V.voor.filter(Boolean).length, vorst = V.land === 'vorst', ja = vorst ? V.ja : besluit(V.zaak, V.voor); return {beeld: {scene: 'stem', zaak: V.zaak, voor: V.voor, land: V.land, ja: V.ja, klik: true}, rijen: vorst ? [['wie beslist?', 'de koning'], ['uitkomst', ja ? 'gaat door' : 'gaat niet door']] : [['voor', `${n} van 7`], ['nodig', `${ZAAK[V.zaak][1]} van 7`], ['voorstanders betalen samen', `${GEWEST.reduce((s, g, i) => s + (V.voor[i] ? g[1] : 0), 0)}%`], ['uitkomst', ja ? 'gaat door' : 'gaat niet door']], titel: vorst ? 'Eén man beslist' : ja ? 'Het gaat door' : 'Het gaat niet door', tekst: vorst ? 'De koning hoeft niemand te vragen.' : `${n} van de 7 gewesten zijn voor.`, uit: 'Zet alleen Holland op tegen. Het telt maar als één stem. Toch gaat er zonder Holland bijna geen geld naar het leger. Wie was er dus eigenlijk de baas?'}; },
+    klik: (naam, V) => { if (naam === 'vorst') V.ja = !V.ja; else V.voor = V.voor.map((x, j) => j === +naam.slice(1) ? 1 - x : x); }},
+  voc: {
+    bed: V => [{soort: 'knoppen', k: 'n', label: `Verdeel ${geld(INLEG)} over`, opties: [[1, '1 schip'], [2, '2 schepen'], [5, '5 schepen'], [10, '10 schepen']], na: W => { W.uit = null; }}, {soort: 'doe', label: 'Laat de schepen uitvaren', doe: W => { W.uit = vaart(W.n); W.log = [...W.log, [W.n, opbrengst(W.uit)]].slice(-6); }}, V.uit ? info(opbrengst(V.uit) > INLEG ? 'Winst.' : opbrengst(V.uit) === INLEG ? 'Gelijk.' : 'Verlies.', `Je legde ${geld(INLEG)} in en krijgt ${geld(opbrengst(V.uit))} terug. Probeer het nog een paar keer.`) : info('Voorspel eerst.', 'Bij welke keuze kun je alles kwijtraken?')],
+    toon: V => ({beeld: {scene: 'voc', n: V.n, uit: V.uit}, rijen: V.log.map(([n, x], i) => [`keer ${i + 1}: ${n} ${n === 1 ? 'schip' : 'schepen'}`, geld(x)]), titel: V.uit ? `Terug: ${geld(opbrengst(V.uit))}` : 'De schepen liggen klaar', tekst: V.uit ? `${V.uit.filter(x => x === false).length} van jouw schepen ${V.uit.filter(x => x === false).length === 1 ? 'is' : 'zijn'} vergaan.` : `Je hebt geld in ${V.n} ${V.n === 1 ? 'schip' : 'schepen'}.`, uit: 'Met één schip win je veel of verlies je alles. Met tien schepen is de uitkomst elke keer bijna gelijk. Dat heet je risico spreiden. De winst ging naar de kooplieden. De zeelui en de mensen in Azië betaalden vaak de prijs.'})},
+  foto: {
+    bed: V => [{soort: 'lijst', k: 'f', label: 'Bron', opties: BRON, na: W => { W.fk = null; }}, V.fk ? info(...plekTekst(V.f, V.fk).map((x, i) => i ? x : x + '.')) : info('Klik een punt aan.', 'Kijk eerst zelf: wat gebeurt hier?')],
+    toon: V => { const t = V.fk ? plekTekst(V.f, V.fk) : null; return {beeld: {scene: 'foto', f: V.f, kies: V.fk, klik: true, vrij: true}, rijen: [['maker en jaar', FOTO[V.f].bron.replace('. Rijksmuseum', '')]], titel: t ? t[0] : BRON.find(b => b[0] === V.f)[1], tekst: t ? t[1] : 'Klik een geel punt aan.', uit: 'Vraag bij elke bron: wie maakte dit, wanneer en voor wie? Vergelijk de twee beelden van de Beeldenstorm. Welke maker leefde al in 1566?'}; },
+    klik: (naam, V) => { V.fk = V.fk === naam ? null : naam; }},
+  lijn: {
+    bed: V => [blok(...V.lm), {soort: 'doe', label: 'Opnieuw beginnen', doe: lijnNieuw}],
+    toon: V => ({beeld: {scene: 'lijn', leg: V.leg, stapel: V.stapel, kies: V.lk, sleep: V.ls}, rijen: [['goed gelegd', `${V.leg.filter(n => n !== null).length} van 8`]], titel: 'Leg zelf de tijdlijn', tekst: 'Van vroeger naar later.', uit: 'Bedenk steeds: wat moest er eerst gebeuren? Zonder Luther geen Beeldenstorm. Zonder Beeldenstorm geen Alva en geen Geuzen.'}),
+    klik: (naam, V) => { const i = +naam.replace(/\D/g, ''); if (naam[0] === 'k') V.lk = V.lk === i ? null : i; else if (V.lk !== null) lijnLeg(V, V.lk, i); else V.lm = ['info', 'Kies eerst een kaartje.', '']; },
+    sleep: (naam, x, y, V) => { V.ls = {n: +naam.slice(1), x, y}; },
+    los: (naam, V, ver) => { const n = +naam.slice(1), S = V.ls; V.ls = null; if (!ver || !S) { V.lk = V.lk === n ? null : n; return; } const p = V.leg.findIndex((q, i) => q === null && in_(S, [...SLOT(i), 115, 60])); if (p >= 0) lijnLeg(V, n, p); }}
+};
+startLab({
+  app: 'geschiedenis-opstand', kern: K, walk: WALK, delen: DEEL, hulp: HULP, teken,
+  uitlegKlik: (naam, B) => {
+    if (B.scene === 'foto') { B.kies = naam; return plekTekst(B.f, naam); }
+    if (B.scene === 'kaart') { B.kies = naam; return stadTekst(naam, B.jaar); }
+    if (B.scene === 'kerk') { B.kies = naam; return [hoofd(KERK[naam][0]), KERK[naam][2]]; }
+    if (B.scene === 'reis') { const s = stops(B.id)[+naam.slice(1)]; B.d = Math.ceil(s.bij); return [`${s.plaats}, ${s.jaar}`, s.tekst]; }
+    return null;
+  },
+  vrij: {
+    woord: ['onderdeel', 'onderdelen'], begin,
+    scenes: [
+      {id: 'reis', n: 'Vaar mee', t: 'Kies een reis en vaar van plek naar plek. Wat vinden de zeelui daar?'},
+      {id: 'ver', n: 'Hoe ver is Azië?', t: 'Hoeveel eten neem je mee? Vergelijk wat Columbus dacht met hoe het echt is.'},
+      {id: 'ruil', n: 'Wat ging de oceaan over?', t: 'Leg elk kaartje op de plek waar het oorspronkelijk vandaan kwam.'},
+      {id: 'druk', n: 'Een idee drukken', t: 'Voorspel: wie heeft na 12 dagen de meeste boekjes?'},
+      {id: 'kerk', n: 'Maak de kerk protestants', t: 'Klik aan wat er weg moet. Pas op: niet alles gaat weg.'},
+      {id: 'stad', n: 'Jouw stad in 1572', t: 'Jij zit in het stadsbestuur. Kies, en zie wat er in het echt gebeurde.'},
+      {id: 'leiden', n: 'Red Leiden', t: 'Steek de dijken door en breng de schepen met eten naar de stad.'},
+      {id: 'kaart', n: 'Kaart van de Opstand', t: 'Schuif door de jaren. Klik een stad aan en lees wat daar gebeurde.'},
+      {id: 'stem', n: 'Stem mee', t: 'Verander de stem van een gewest. Vergelijk daarna met Frankrijk.'},
+      {id: 'voc', n: 'Deel in een schip', t: 'Zet je geld in één schip of in tien. Wat is slimmer?'},
+      {id: 'foto', n: 'Kijk in de bron', t: 'Klik punten aan in oude prenten en schilderijen.'},
+      {id: 'lijn', n: 'Leg de tijdlijn', t: 'Leg acht gebeurtenissen op volgorde.'}
+    ],
+    bediening: (V, nv, s) => SC[s.id].bed(V), toestand: (V, nv, s) => SC[s.id].toon(V),
+    klik: (naam, V) => SC[V.scene].klik?.(naam, V), sleep: (naam, x, y, V) => SC[V.scene].sleep?.(naam, x, y, V), laatLos: (naam, V, verschoven) => SC[V.scene].los?.(naam, V, verschoven)
+  },
+  start: () => ({beeld: {scene: 'reis', id: 'columbus', d: 100}, titel: 'Van 1492 tot 1648', tekst: 'Eerst de wereld over, dan de Opstand en de Republiek.'})
+});
+</script>
+<script src="../../terug.js" defer></script>
+</body>
+</html>

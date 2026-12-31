@@ -18423,5 +18423,25 @@
       "geschiedenis/slavernij-en-kolonisatie/index.html",
       "geschiedenis/slavernij-en-kolonisatie/kern.js"
     ]
+  },
+  {
+    "id": "opstand-en-republiek-nieuw",
+    "publicatiedatum": null,
+    "titel": "Nieuw lab: Ontdekkers, Opstand en Republiek",
+    "omschrijving": "Vaar mee op vijf ontdekkingsreizen, maak een kerk protestants, bestuur een stad in 1572, steek de dijken door bij Leiden en stem mee in de Republiek. Met schilderijen en prenten om aan te klikken en een oefentoets. Voor de onderbouw van vmbo, havo en vwo.",
+    "vak": "geschiedenis",
+    "lab": "geschiedenis/opstand-en-republiek/index.html",
+    "onderdeel": null,
+    "url": null,
+    "type": "nieuw",
+    "prs": [
+      2955
+    ],
+    "status": "concept",
+    "publicatiebewijs": null,
+    "bewijsbestanden": [
+      "geschiedenis/opstand-en-republiek/index.html",
+      "geschiedenis/opstand-en-republiek/kern.js"
+    ]
   }
 ]
