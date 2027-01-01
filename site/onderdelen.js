@@ -127,6 +127,7 @@ window.VAKKEN = [
     { id: "organische-chemie", naam: "Organische chemie", icoon: "kolf", groep: "Hoger onderwijs" },
     { id: "atoombouw", naam: "Atoombouw", icoon: "deeltjes", groep: "Hoger onderwijs" },
     { id: "digitale-techniek", naam: "Digitale techniek", icoon: "rekenmachine", groep: "Hoger onderwijs" },
+    { id: "mechanica", naam: "Mechanica", icoon: "balans", groep: "Hoger onderwijs" },
     { id: "thermodynamica", naam: "Thermodynamica", icoon: "druppel", groep: "Hoger onderwijs" }
   ]},
   { id: "toetslab", naam: "Oefentoetsen", kleur: "#16233b", onderwerpen: [
@@ -3368,6 +3369,66 @@ window.ONDERDELEN = [
     tekst: "Bromeren, nitreren en Friedel-Crafts aan benzeen. Waarom ortho/para of meta?", zoektekst: "Bromeren, nitreren en Friedel-Crafts aan benzeen. Bekijk het σ-complex als animatie en ontdek waarom een groep naar ortho/para of naar meta stuurt. Voor het eerste jaar hbo/wo.",
     plaatje: "img/aromatische-substitutie.jpg",
     bestand: "hoger-onderwijs/aromatische-substitutie/"
+  },
+  {
+    vak: "hoger-onderwijs", onderwerp: "mechanica",
+    titel: "Bewegingsvergelijkingen",
+    schooltype: "hoger", bouw: "geen",
+    soort: "Lab", kwaliteitsstatus: "ontwikkeling",
+    tekst: "Stel de wet van Newton op voor looping, bocht, raket en luchtweerstand en los hem op.",
+    zoektekst: "Tweede wet van Newton als differentiaalvergelijking, plaatsvector, tangentiële en normale versnelling, vrijlichaamsschema, statische en kinetische wrijving, katrol, eindsnelheid, tijdconstante, looping, verhoogde bocht, raketvergelijking van Tsiolkovski, coriolis en schijnkrachten. Mechanica en natuurkunde voor hbo en wo.",
+    plaatje: "img/bewegingsvergelijkingen.jpg",
+    bestand: "hoger-onderwijs/bewegingsvergelijkingen/index.html"
+  },
+  {
+    vak: "hoger-onderwijs", onderwerp: "mechanica",
+    titel: "Potentiële energie en stabiliteit",
+    schooltype: "hoger", bouw: "geen",
+    soort: "Lab", kwaliteitsstatus: "ontwikkeling",
+    tekst: "Lees uit een energiediagram waar een deeltje kan komen, hoe snel en of het stabiel is.",
+    zoektekst: "Arbeid als integraal, lijnintegraal, conservatieve kracht, potentiaal, gradiënt, keerpunt, stabiel en labiel evenwicht, kleine trillingen, effectieve potentiaal, centrale kracht, massamiddelpunt. Mechanica en natuurkunde voor hbo en wo.",
+    plaatje: "img/potentiele-energie.jpg",
+    bestand: "hoger-onderwijs/potentiele-energie/index.html"
+  },
+  {
+    vak: "hoger-onderwijs", onderwerp: "mechanica",
+    titel: "Draaien van starre lichamen",
+    schooltype: "hoger", bouw: "geen",
+    soort: "Lab", kwaliteitsstatus: "ontwikkeling",
+    tekst: "Laat vormen rollen, trek gewichten naar binnen en ontdek waarom een gyroscoop niet omvalt.",
+    zoektekst: "Starre lichamen, rotatie, traagheidsmoment, stelling van Steiner, moment, koppel, hoekversnelling, katrol met massa, rollen zonder slippen, rotatie-energie, impulsmoment, gyroscoop, precessie. Mechanica en natuurkunde voor hbo en wo.",
+    plaatje: "img/rotatie.jpg",
+    bestand: "hoger-onderwijs/rotatie/index.html"
+  },
+  {
+    vak: "hoger-onderwijs", onderwerp: "mechanica",
+    titel: "Statica",
+    schooltype: "hoger", bouw: "geen",
+    soort: "Lab", kwaliteitsstatus: "ontwikkeling",
+    tekst: "Bereken steunkrachten, V-lijn en M-lijn, vakwerken, een ladder en een touw om een paal.",
+    zoektekst: "Evenwicht, moment, koppel, steunpunt, reactiekrachten, verdeelde belasting, dwarskracht, buigend moment, ligger, inklemming, vakwerk, knooppuntmethode, snedemethode, Ritter, droge wrijving, capstan, Euler-Eytelwein. Werktuigbouwkunde, bouwkunde en civiele techniek. Mechanica en natuurkunde voor hbo en wo.",
+    plaatje: "img/statica.jpg",
+    bestand: "hoger-onderwijs/statica/index.html"
+  },
+  {
+    vak: "hoger-onderwijs", onderwerp: "mechanica",
+    titel: "Sterkteleer",
+    schooltype: "hoger", bouw: "geen",
+    soort: "Lab", kwaliteitsstatus: "ontwikkeling",
+    tekst: "Houdt het of breekt het? Reken aan trek, buiging, torsie, knik en de cirkel van Mohr.",
+    zoektekst: "Mechanica van materialen, spanning, rek, elasticiteitsmodulus, Hooke, vloeigrens, thermische spanning, buigspanning, oppervlaktetraagheidsmoment, I-profiel, doorbuiging, afschuiving, bout, torsie, wringing, knik, Euler, hoofdspanning. Werktuigbouwkunde, bouwkunde en civiele techniek. Mechanica en natuurkunde voor hbo en wo.",
+    plaatje: "img/sterkteleer.jpg",
+    bestand: "hoger-onderwijs/sterkteleer/index.html"
+  },
+  {
+    vak: "hoger-onderwijs", onderwerp: "mechanica",
+    titel: "Demping, koppeling en Lagrange",
+    schooltype: "hoger", bouw: "geen",
+    soort: "Lab", kwaliteitsstatus: "ontwikkeling",
+    tekst: "Van uitdempen en resonantie tot L = T − U, met een dubbele slinger die chaotisch wordt.",
+    zoektekst: "Gedempte trilling, kritische demping, decrement, resonantie, gekoppelde trillingen, eigenmodes, zweving, lagrangiaan, Euler-Lagrange, kleinste actie, analytische mechanica, Noether, behoudswet, dubbele slinger, chaos. Mechanica en natuurkunde voor hbo en wo.",
+    plaatje: "img/trillingen-en-lagrange.jpg",
+    bestand: "hoger-onderwijs/trillingen-en-lagrange/index.html"
   },
   {
     vak: "hoger-onderwijs", onderwerp: "atoombouw",

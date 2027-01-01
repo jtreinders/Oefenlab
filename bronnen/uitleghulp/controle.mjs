@@ -322,6 +322,10 @@ const LABS = [
   wisLos('Oppervlakte', 'oppervlaktelab.html', 'oppervlaktelab-uitleghulp.js', 'HULP_OPPERVLAKTE', uitWalks('oppervlaktelab.html')),
   wisLos('Statistiek', 'statistieklab.html', 'statistieklab-uitleghulp.js', 'HULP_STATISTIEK', uitWalks('statistieklab.html')),
   wisLos('Kans', 'kanslab/index.html', 'kanslab/uitleghulp.js', 'HULP_KANS', () => alle(stuk(lees('site/wiskunde/kanslab/app.js'), 'const lessons = [', 'function stopLesson'), /\{id: '([^']+)', title:/g)),
+  ...[['Bewegingsvergelijkingen', 'bewegingsvergelijkingen'], ['Potentiële energie en stabiliteit', 'potentiele-energie'], ['Draaien van starre lichamen', 'rotatie'], ['Statica', 'statica'], ['Sterkteleer', 'sterkteleer'], ['Demping, koppeling en Lagrange', 'trillingen-en-lagrange']].map(([naam, map]) => ({
+    naam, vak: 'hoger onderwijs', pagina: `hoger-onderwijs/${map}/index.html`,
+    stappen: async () => (await laad(`site/hoger-onderwijs/${map}/uitleg.js`)).WALK.map(w => w.id),
+    hulp: async () => (await laad(`site/hoger-onderwijs/${map}/uitleghulp.js`)).HULP })),
   hoger('Stereochemie', 'stereolab'),
   hoger('Conformaties', 'conformaties'),
   hoger('Substitutie en eliminatie', 'reactiemechanismen'),

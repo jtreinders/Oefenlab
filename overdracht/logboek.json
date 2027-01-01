@@ -16042,6 +16042,28 @@
     ]
   },
   {
+    "id": "mechanica-hoger-onderwijs-nieuw",
+    "publicatiedatum": null,
+    "titel": "Zes nieuwe labs: mechanica voor hbo en wo",
+    "omschrijving": "Reken aan loopings en raketten, lees energiediagrammen, laat vormen rollen, teken de M-lijn van een balk en ontdek waarom een dubbele slinger chaotisch is. De zes labs gaan over bewegingsvergelijkingen, potentiële energie, draaien, statica, sterkteleer en Lagrange. Elk lab heeft een oefentoets.",
+    "vak": "hoger-onderwijs",
+    "lab": "hoger-onderwijs/bewegingsvergelijkingen/index.html",
+    "onderdeel": null,
+    "url": null,
+    "type": "nieuw",
+    "prs": [],
+    "status": "concept",
+    "publicatiebewijs": null,
+    "bewijsbestanden": [
+      "hoger-onderwijs/bewegingsvergelijkingen/index.html",
+      "hoger-onderwijs/potentiele-energie/index.html",
+      "hoger-onderwijs/rotatie/index.html",
+      "hoger-onderwijs/statica/index.html",
+      "hoger-onderwijs/sterkteleer/index.html",
+      "hoger-onderwijs/trillingen-en-lagrange/index.html"
+    ]
+  },
+  {
     "id": "tactiek-volleybal-opstellingsfout",
     "publicatiedatum": null,
     "titel": "Volleybal: de nieuwe regel voor de opstelling",

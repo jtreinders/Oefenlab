@@ -69,6 +69,7 @@ export const HULP = {
   'br-ontwerp': { meer: h('Een ontwerper rekent nooit tot de laatste kilo. Materiaal kan een foutje hebben, en mensen doen soms iets onverwachts. Daarom blijft er altijd ruimte over. Kijk naar een lift.', 'br-marge') },
   vervolg: [
     { naar: '../../techniek/bouwtechnieklab/index.html', tekst: 'Beton, balken en bruggen', waarom: 'Daar zie je hoe beton, balken en bruggen echt gebouwd worden.' },
-    { naar: '../materialenlab.html', tekst: 'Materiaaleigenschappen', waarom: 'Daar kijk je naar eigenschappen van materialen. Voor havo en vwo ook naar rek en spanning.' }
+    { naar: '../materialenlab.html', tekst: 'Materiaaleigenschappen', waarom: 'Daar kijk je naar eigenschappen van materialen. Voor havo en vwo ook naar rek en spanning.' },
+    { naar: '../../hoger-onderwijs/statica/index.html', tekst: 'Statica', waarom: 'Hoger onderwijs: daar bereken je de krachten in balken en vakwerken.' }
   ]
 };

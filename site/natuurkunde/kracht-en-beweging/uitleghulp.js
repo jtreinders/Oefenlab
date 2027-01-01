@@ -93,6 +93,7 @@ export const HULP = {
   vervolg: [
     { naar: '../verkeerslab.html', tekst: 'Remweg en veiligheid', waarom: 'Daar gebruik je kracht en energie bij remmen en botsen.' },
     { naar: '../energielab/index.html', tekst: 'Energie en vermogen', waarom: 'Daar reken je met energie en vermogen van apparaten.' },
-    { naar: '../arbeid-en-energie/index.html', tekst: 'Arbeid en energie', waarom: 'Voor havo en vwo: daar reken je met schuine krachten, veren en wrijving.' }
+    { naar: '../arbeid-en-energie/index.html', tekst: 'Arbeid en energie', waarom: 'Voor havo en vwo: daar reken je met schuine krachten, veren en wrijving.' },
+    { naar: '../../hoger-onderwijs/bewegingsvergelijkingen/index.html', tekst: 'Bewegingsvergelijkingen', waarom: 'Hoger onderwijs: krachten die tijdens de beweging veranderen.' }
   ]
 };

@@ -352,7 +352,8 @@ export const HULP = {
   vervolg: [
     { naar: '../gravitatielab/index.html', tekst: 'Gravitatie', waarom: 'Bij de zwaartekrachtslinger wisselen een sonde en een planeet impuls uit, zonder elkaar te raken.' },
     { naar: '../kern-deeltjesprocessen/index.html', tekst: 'Kern- en deeltjesprocessen', waarom: 'Daar gebruik je behoudswetten om te bepalen welke processen tussen deeltjes mogelijk zijn.' },
-    { naar: '../gaslab.html', tekst: 'Gassen en druk', waarom: 'De druk van een gas komt door moleculen die tegen de wand botsen.' }
+    { naar: '../gaslab.html', tekst: 'Gassen en druk', waarom: 'De druk van een gas komt door moleculen die tegen de wand botsen.' },
+    { naar: '../../hoger-onderwijs/rotatie/index.html', tekst: 'Draaien van starre lichamen', waarom: 'Hoger onderwijs: ook bij draaien blijft er een soort impuls behouden.' }
   ]
 };
 
