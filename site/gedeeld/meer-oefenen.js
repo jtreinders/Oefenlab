@@ -174,11 +174,13 @@
   }
 
   /* ---------- plaatsen: alleen te zien bij het tabblad Oefenen ---------- */
-  const tab = [...document.querySelectorAll('[role="tab"]')].find(t => t.textContent.trim() === 'Oefenen');
-  function zichtbaar() { kaart.hidden = !kaart.dataset.klaar || !tab || tab.getAttribute('aria-selected') !== 'true'; }
+  /* Ecosystemen heeft gewone knoppen (aria-pressed) in plaats van tabbladen */
+  const tab = ['[role="tab"]', 'nav button[aria-pressed]'].map(k => [...document.querySelectorAll(k)].find(t => t.textContent.trim() === 'Oefenen')).find(Boolean);
+  const gekozen = () => (tab.getAttribute('aria-selected') || tab.getAttribute('aria-pressed')) === 'true';
+  function zichtbaar() { kaart.hidden = !kaart.dataset.klaar || !tab || !gekozen(); }
   let bezig = false;
   function kijk() {
-    if (tab.getAttribute('aria-selected') === 'true' && !window.LEREN_LABS && !bezig) {
+    if (gekozen() && !window.LEREN_LABS && !bezig) {
       bezig = true;
       laadScript(START + 'leren/labs.js').then(toon).catch(e => { bezig = false; console.warn('Meer oefenen:', e); });
     }
@@ -190,7 +192,7 @@
   if (!tab || !(na || paneel)) { console.warn('Meer oefenen: geen tabblad Oefenen gevonden'); return; }
   document.head.append(maakEl('style', {}, CSS));
   if (na) na.after(kaart); else paneel.append(kaart);
-  new MutationObserver(kijk).observe(tab, { attributes: true, attributeFilter: ['aria-selected'] });
+  new MutationObserver(kijk).observe(tab, { attributes: true, attributeFilter: ['aria-selected', 'aria-pressed'] });
   for (const a of lerenLinks) new MutationObserver(kijk).observe(a, { attributes: true, attributeFilter: ['href', 'hidden'] });
   /* kiest de leerling bovenin het lab een ander niveau, dan gaat het oefenblad mee */
   document.addEventListener('click', e => { if (volgNiveau && e.target.closest?.('#niv button, #niveau button')) setTimeout(volgNiveau); });
