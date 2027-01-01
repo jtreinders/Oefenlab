@@ -32,7 +32,7 @@ node bronnen/toetslab/nakijken/tolerantie.cjs bronnen/toetslab/src/banken/*.vrag
 | Engels (1 vaste bank) | nagekeken 28-12-2026, geen fouten | #2692 |
 | natuurkunde, 3 banken van na #2272 (Drijven en vloeistofdruk, Energie en vermogen, Warmte) | nagekeken 28-12-2026, geen fouten | #2692 |
 | de 30 techniekbanken uit #2671 | nagekeken 29-12-2026 | zie *Wat bij de 30 nieuwe techniekbanken is hersteld* |
-| de 47 banken voor labs zonder oefentoets (geschiedenis, aardrijkskunde, biologie, natuurkunde, techniek, rekenen, talen, sport, koken, vaarbewijs) | bij het maken gelezen en nagerekend 1-1-2027; niet per vraag met een bron vergeleken | PR bij deze regel |
+| de 47 banken voor labs zonder oefentoets (geschiedenis, aardrijkskunde, biologie, natuurkunde, techniek, rekenen, talen, sport, koken, vaarbewijs) | bij het maken gelezen en nagerekend 1-1-2027; niet per vraag met een bron vergeleken | #2984 |
 
 De banken met een generator (Krachten, Vergelijkingen, Vlakke figuren, Stoffenlab, Scheidingslab) hebben
 eigen modeltests in `bronnen/toetslab/tests/`. Die zijn niet vraag voor vraag gelezen.
