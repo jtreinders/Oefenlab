@@ -12,6 +12,7 @@ const lees=bestand=>fs.readFileSync(path.join(site,bestand),'utf8');
 const html=lees('toetslab/toetslab.html');
 const BANKEN={
   'aandrijftechniek':'techniek',
+  'kinetische-gastheorie':'hoger-onderwijs','kringprocessen':'hoger-onderwijs','entropie':'hoger-onderwijs','fasediagrammen':'hoger-onderwijs',
   'autotechniek':'techniek',
   'besturingstechniek':'techniek',
   'bouwtechniek':'techniek',

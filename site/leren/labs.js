@@ -450,6 +450,14 @@ window.LEREN_LABS = [
     banken: [{ bank: 'additie', ld: ['kation', 'product', 'regel', 'stereo', 'reagens'] }] },
   { id: 'aromatische-substitutie', titel: 'Aromatische substitutie', vak: 'hoger-onderwijs', bestand: '../hoger-onderwijs/aromatische-substitutie/', oefen: 'hash',
     banken: [{ bank: 'aromatische-substitutie', ld: ['elektrofiel', 'klasse', 'plaats', 'snelheid', 'fc'] }] },
+  { id: 'kinetische-gastheorie', titel: 'Kinetische gastheorie', vak: 'hoger-onderwijs', bestand: '../hoger-onderwijs/kinetische-gastheorie/index.html', oefen: 'tab',
+    banken: [{ bank: 'kinetische-gastheorie', ld: ['druk', 'snelheid', 'verdeling', 'vrijheid', 'weg'] }] },
+  { id: 'kringprocessen', titel: 'Kringprocessen', vak: 'hoger-onderwijs', bestand: '../hoger-onderwijs/kringprocessen/index.html', oefen: 'tab',
+    banken: [{ bank: 'kringprocessen', ld: ['arbeid', 'wet', 'adiabaat', 'kring', 'motor', 'koel'] }] },
+  { id: 'entropie', titel: 'Entropie', vak: 'hoger-onderwijs', bestand: '../hoger-onderwijs/entropie/index.html', oefen: 'tab',
+    banken: [{ bank: 'entropie', ld: ['tellen', 'bronnen', 'warm', 'gas', 'grens', 'verlies'] }] },
+  { id: 'fasediagrammen', titel: 'Fasediagrammen', vak: 'hoger-onderwijs', bestand: '../hoger-onderwijs/fasediagrammen/index.html', oefen: 'tab',
+    banken: [{ bank: 'fasediagrammen', ld: ['lezen', 'dampdruk', 'gibbs', 'waals', 'vrijheid', 'mengsel'] }] },
 
   /* ---------- rekenen (de labs "Rekenen, …"; data-vak wiskunde) ---------- */
   { id: 'rekenen-hele-getallen', titel: 'Rekenen, Hele getallen', vak: 'wiskunde', bestand: '../rekenen/hele-getallen.html',
