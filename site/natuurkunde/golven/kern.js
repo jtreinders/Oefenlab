@@ -31,6 +31,8 @@ export const tralieHoek = (N, nm, n) => Math.asin(n * nm * N * 1e-6) * 180 / Mat
 export const lamDoppler = (lam, rel) => lam * (1 + rel);
 
 /* ---------- leerpad ---------- */
+/* Tussenstappen die bij Zelfstandig vervallen; zie gedeeld/oefensteun.js. */
+export const TUSSEN = [/\|Welke formule/, /\|Hoe groot is de golflengte/, /\|Hoeveel buiken/, /\|Hoeveel halve golflengtes/, /\|Wat zit er bij/, /\|Hoeveel golflengte past/, /\|Bereken de tralieconstante/, /\|Bereken sin/, /\|Hoe groot is Δλ/];
 export const LEVELS = [
   {id: 'lopend', titel: 'Golflengte en golfsnelheid', ex: 'v = f · λ', desc: 'Lees de golflengte af. Bereken de golfsnelheid of de frequentie.'},
   {id: 'deeltjes', titel: 'Wat doen de deeltjes?', ex: 'omhoog of omlaag', desc: 'Transversaal of longitudinaal? En welke kant beweegt een deeltje op?'},
@@ -73,7 +75,7 @@ const MAKERS = {
   buis(nv, r) {
     const soort = kies(['dicht', 'dicht', 'open'], r), L = kies([.2, .25, .3, .4, .5, .6, .85, 1.2], r), n = kies(soort === 'dicht' ? [1, 1, 2, 3] : [1, 2, 3], r), lam = lamToon(soort, n, L), deel = soort === 'dicht' ? {1: '¼', 2: '¾', 3: '1¼'}[n] : {1: '½', 2: '1', 3: '1½'}[n], naam = n === 1 ? 'grondtoon' : `${n === 2 ? 'eerste' : 'tweede'} boventoon`;
     return {tag: soort === 'dicht' ? 'één kant gesloten' : 'twee kanten open', prompt: `Een buis van ${k(L)} m is ${soort === 'dicht' ? 'aan één kant gesloten' : 'aan twee kanten open'}. De geluidssnelheid is 343 m/s. Bereken de frequentie van de ${naam}.`, beeld: {scene: 'buis', soort, n, L, dicht: true}, samen: `Er past ${deel}·λ in de buis. λ = ${k(lam)} m en f = 343/${k(lam)} = ${k(VG / lam)} Hz.`, stappen: [
-      keuze(soort === 'dicht' ? 'Wat zit er bij het gesloten uiteinde?' : 'Wat zit er bij een open uiteinde?', soort === 'dicht' ? 'een knoop' : 'een buik', ['een knoop', 'een buik'], r, {hint: 'Kan de lucht daar heen en weer bewegen?'}),
+      keuze(soort === 'dicht' ? 'Wat zit er bij het gesloten uiteinde?' : 'Wat zit er bij open uiteinde?', soort === 'dicht' ? 'een knoop' : 'een buik', ['een knoop', 'een buik'], r, {hint: 'Kan de lucht daar heen en weer bewegen?'}),
       keuze('Hoeveel golflengte past er in de buis?', deel + '·λ', (soort === 'dicht' ? ['¼·λ', '½·λ', '¾·λ', '1¼·λ'] : ['¼·λ', '½·λ', '1·λ', '1½·λ']), r, {hint: `Van knoop tot buik is ¼·λ. ${n === 1 ? 'De grondtoon heeft zo weinig mogelijk knopen.' : 'Bij elke volgende toon komt er een halve golflengte bij.'}`, toon: {dicht: false}}),
       getal('Hoe groot is de golflengte?', lam, 'm', `${deel}·λ = ${k(L)} m`, {maat: true}, [[L, 'Dat is de lengte van de buis.'], [L * L / lam, `Deel de lengte door ${deel}.`]]), getal('Bereken de frequentie.', VG / lam, 'Hz', 'f = v/λ', {klaar: true}, [[VG * lam, 'Deel door de golflengte.'], [VG / L, 'Gebruik de golflengte, niet de lengte van de buis.']])]};
   },

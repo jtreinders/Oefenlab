@@ -111,6 +111,8 @@ export function huishouden(lijst){
 }
 
 /* ---------- Oefenen ---------- */
+/* Tussenstappen die bij Zelfstandig vervallen; zie gedeeld/oefensteun.js. */
+export const TUSSEN = [/\|Welke formule/, /\|In welke eenheden/, /\|Hoeveel seconden is dat/, /\|Hoe schrijf je/, /^kosten\|Hoeveel kWh/, /^mix\|Hoeveel kWh gebruikt .* (in die tijd|per dag)/, /\|Hoeveel kWh is dat per jaar/, /\|Hoeveel kWh gebruikt de \S*lamp\?/, /\|Welke lamp is het zuinigst/, /\|Hoeveel J .* komt eruit/];
 export const LEVELS=[
   {id:'omzetting',titel:'Energie omzetten',ex:'elektrisch → licht + warmte',desc:'Welke energie gaat erin, welke is nuttig?',min:'bb'},
   {id:'vermogen',titel:'Vermogen',ex:'W en kW',desc:'Lees het vermogen af en reken watt om naar kilowatt.',min:'bb'},

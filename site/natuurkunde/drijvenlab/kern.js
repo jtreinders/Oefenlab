@@ -82,6 +82,8 @@ export const opwaarts=(rho,g,V)=>rho*g*V;            // V in m³ → N
 export const LUCHTDRUK=1.013e5;                      // Pa (Binas havo/vwo tabel 7A; vmbo ongeveer 1 bar)
 
 /* ---------- Oefenen ---------- */
+/* Tussenstappen die bij Zelfstandig vervallen; zie gedeeld/oefensteun.js. */
+export const TUSSEN = [/\|Zoek de dichtheid/, /\|Reken de dichtheid om/, /\|Welke formule/, /\|Bereken eerst de vloeistofdruk/, /\|Hoe bereken je de kracht/, /\|Wat geldt voor een drijvend/, /\|Bereken de opwaartse kracht/, /\|Hoeveel m³ is dat/];
 export const LEVELS=[
   {id:'drijven',titel:'Drijven, zweven of zinken',ex:'ρ voorwerp ↔ ρ vloeistof',desc:'Vergelijk de dichtheid van het voorwerp met die van de vloeistof.',min:'bb'},
   {id:'dichtheid',titel:'Dichtheid berekenen',ex:'ρ = m : V',desc:'Bereken de dichtheid. Drijft het voorwerp?',min:'bb'},

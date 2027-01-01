@@ -37,6 +37,8 @@ export const weer = p => p >= 1020 ? 'zon' : p >= 1009 ? 'wissel' : 'regen';
 export const WEERNAAM = {zon: 'vaak droog en rustig weer', wissel: 'wisselend weer', regen: 'vaak wolken, regen en wind'};
 
 /* ---------- leerpad ---------- */
+/* Tussenstappen die bij Zelfstandig vervallen; zie gedeeld/oefensteun.js. */
+export const TUSSEN = [/^kracht\|(Bereken|Reken) het drukverschil/, /\|Reken de druk om/, /\|Welke formule/];
 export const LEVELS = [
   {id: 'overal', titel: 'Druk van alle kanten', ex: 'waarom voel je niets?', desc: 'Wat doet de lucht om je heen?'},
   {id: 'hoogte', titel: 'Hoger in de lucht', ex: 'op een berg', desc: 'Lees de luchtdruk af bij een hoogte.'},

@@ -32,10 +32,12 @@
    'getal' (vraag, antwoord, eenheid, rel, fouten: [[waarde, tekst]]) of 'volgorde' (vraag, items in de goede volgorde, boven: 'Bovenaan staat …'),
    of 'sorteer' (vraag, bakken: [naam, …], items: [[tekst, nummer van de bak], …]) of 'klik' (vraag, goed: naam van data-klik, namen: {naam: tekst}):
    de leerling klikt dan het antwoord aan in het beeld, dat tijdens die stap klik: true krijgt; allemaal met hint en toon (wat het beeld na deze stap laat zien). Met bron: {tekst, van} staat er een bronfragment onder de vraag.
-   Het beeld krijgt open: true zolang de vraag loopt; teken() laat dan niet zien wat de leerling nog moet vinden. */
+   Het beeld krijgt open: true zolang de vraag loopt; teken() laat dan niet zien wat de leerling nog moet vinden.
+   Staat er in kern.js een lijst TUSSEN, dan krijgt de leerling een voorbeeld vooraf en vervallen de tussenstappen bij Zelfstandig: zie oefensteun.js. */
 import './uitleghulp.js';
 import './niveau.js';
 import {metIndex} from './letterindex.js';
+import {klap, klapOpen, zoekVoorbeeld, steunKnop, toonVoorbeeld} from './oefensteun.js';
 
 const RONDE = 6, BEHEERST = 5, HULPSTAND = ['full', 'medium', 'none'], HULPNAAM = {full: 'Met hulp', medium: 'Minder hulp', none: 'Zelfstandig'};
 const $ = s => document.querySelector(s);
@@ -198,10 +200,11 @@ export function startLab(o) {
     links.querySelectorAll('[data-start]').forEach(b => b.onclick = () => { R = {level: b.dataset.start, i: 0, goed: 0, fout: 0, hints: 0, stand: 'full', reeks: 0, res: [], gezien: new Set()}; $('#score').textContent = ''; nieuweVraag(); });
   }
   function nieuweVraag() { for (let i = 0; i < 25; i++) { Q = K.maakVraag(R.level, NIV); if (!R.gezien.has(Q.prompt)) break; } R.gezien.add(Q.prompt);   // liefst geen vraag twee keer in een ronde
+     if (K.TUSSEN) { if (R.stand === 'none') klap(Q, R.level, K.TUSSEN); else Q.voorbeeld = zoekVoorbeeld(Q, () => K.maakVraag(R.level, NIV)); }
      Q.stap = 0; Q.fout = false; Q.mis = 0; Q.beeld = {...Q.beeld, herstart: true}; render(); Q.beeld.herstart = false; window.vraagInBeeld?.(); }
-  function vraagBeeld() { const b = {...Q.beeld, open: Q.stap < Q.stappen.length}; for (let i = 0; i < Q.stap; i++) Object.assign(b, Q.stappen[i].toon || {}); if (Q.stappen[Q.stap]?.soort === 'klik') b.klik = true; return b; }
+  function vraagBeeld(Q_ = Q) { const Q = Q_; const b = {...Q.beeld, open: Q.stap < Q.stappen.length}; for (let i = 0; i < Q.stap; i++) Object.assign(b, Q.stappen[i].toon || {}); if (Q.stappen[Q.stap]?.soort === 'klik') b.klik = true; return b; }
   const stipjes = () => { const i = HULPSTAND.indexOf(R.stand); return `<span class="sup" title="Hoeveel hulp je krijgt">${[0, 1, 2].map(k => `<i class="${k <= 2 - i ? 'on' : ''}"></i>`).join('')} ${HULPNAAM[R.stand]}</span>`; };
-  const hint = t => !t || R.stand === 'none' ? '' : R.stand === 'medium' ? `<div><button class="link hintbtn" type="button" data-hint>Hint</button><p class="hand" hidden>${T(t)}</p></div>` : `<p class="hand">${T(t)}</p>`;
+  const hint = t => !t || R.stand === 'none' && !Q.opgedeeld ? '' : R.stand !== 'full' ? `<div><button class="link hintbtn" type="button" data-hint>Hint</button><p class="hand" hidden>${T(t)}</p></div>` : `<p class="hand">${T(t)}</p>`;
   const antw = st => st.soort === 'klik' ? st.namen[st.goed] : st.soort === 'sorteer' ? st.bakken.map((n, j) => `${n}: ${st.items.filter(x => x[1] === j).map(x => x[0]).join(', ')}`).join('; ') : st.soort === 'volgorde' ? st.items.join(' → ') : st.soort === 'keuze' ? st.goed : `${K.komma(st.antwoord)}${st.eenheid ? (st.eenheid === '°' ? '' : ' ') + st.eenheid : ''}`;
   /* Volgorde: st.rij houdt bij waar elk item staat. Aan het begin staat er altijd minstens één verkeerd. */
   function husselRij(n) { const r = [...Array(n).keys()]; do for (let i = n - 1; i; i--) { const j = Math.floor(Math.random() * (i + 1)); [r[i], r[j]] = [r[j], r[i]]; } while (n > 1 && r.every((x, i) => x === i)); return r; }
@@ -234,7 +237,7 @@ export function startLab(o) {
     const L = K.levelsVoor(NIV).find(l => l.id === R.level);
     links.innerHTML = `<div class="qhead"><span>${L.titel} · vraag ${R.i + 1} van ${RONDE}</span><span class="tag">${T(Q.tag)}</span>${stipjes()}<span class="grow"></span><button type="button" class="link" id="stop">Stoppen</button></div>
       <div class="prompt"><div class="ask">${T(Q.prompt)}</div>${Q.groot ? `<div class="big" style="font-size:clamp(1.2rem,3vw,1.7rem)">${T(Q.groot)}</div>` : ''}</div>`
-      + (Q.bron ? `<blockquote class="bronfragment"><p>${T(Q.bron.tekst)}</p><footer class="small">${T(Q.bron.van)}</footer></blockquote>` : '')
+      + (Q.bron ? `<blockquote class="bronfragment"><p>${T(Q.bron.tekst)}</p><footer class="small">${T(Q.bron.van)}</footer></blockquote>` : '') + steunKnop(Q, R.stand === 'none')
       + Q.stappen.map((st, i) => { if (i > Q.stap) return ''; const klaar = i < Q.stap;
         return `<section class="card step ${klaar ? 'done' : ''}"><h3><span class="num">${i + 1}</span><span>${T(st.vraag)}</span></h3>${klaar ? '' : hint(st.hint)}`
           + (st.soort === 'keuze' ? `<div class="choices">${st.opties.map((t, k) => `<button type="button" class="choice ${klaar && t === st.goed ? 'ok' : ''}" data-k="${k}" ${klaar ? 'disabled' : ''}>${T(t)}</button>`).join('')}</div>`
@@ -247,8 +250,14 @@ export function startLab(o) {
     $('#stop').onclick = () => { R = Q = null; render(); };
     links.querySelectorAll('[data-hint]').forEach(b => b.onclick = () => { b.nextElementSibling.hidden = false; b.remove(); R.hints++; });
     const st = Q.stappen[Q.stap]; if (!st) return;
-    $('#voor').onclick = () => { Q.fout = true; Q.voor = true; while (Q.stap < Q.stappen.length - 1) Q.stap++; stapGoed(); };
-    const mis = tekst => { Q.fout = true; Q.mis++; const fb = $('#fb' + Q.stap); fb.className = 'fb bad';
+    if ($('#opdelen')) $('#opdelen').onclick = () => { R.hints++; deelOp(); };
+    if ($('#voorbeeld')) $('#voorbeeld').onclick = () => { if (!Q.bekeken) R.hints++; Q.bekeken = true;
+      toonVoorbeeld(Q.voorbeeld, {links, tekst: T, antwoord: antw, beeld: V => { zetBeeld({...vraagBeeld(V), herstart: V.stap === 1}); bijschrift('Voorbeeld', T(V.prompt)); },
+        terug: () => { zetBeeld({...vraagBeeld(), herstart: true}); bijschrift(T(Q.groot || Q.tag), T(Q.prompt)); renderVraag(); $('#voorbeeld').focus(); }}); };
+    $('#voor').onclick = () => { klapOpen(Q); Q.fout = true; Q.voor = true; while (Q.stap < Q.stappen.length - 1) Q.stap++; stapGoed(); };
+    const mis = tekst => { Q.fout = true; Q.mis++;
+      if (Q.vol && Q.mis > 1) return deelOp('<b>Nog niet goed.</b> Doe de vraag nu in stappen.');
+      const fb = $('#fb' + Q.stap); fb.className = 'fb bad';
       fb.innerHTML = Q.mis > 1 ? `<b>Niet goed.</b> ${T(st.hint || '')} Het antwoord is <b>${T(antw(st))}</b>. ${{keuze: 'Kies dat antwoord om verder te gaan.', volgorde: 'Zet ze zo neer om verder te gaan.', sorteer: 'Leg ze zo neer om verder te gaan.', klik: 'Klik dat aan om verder te gaan.'}[st.soort] || 'Vul dat in om verder te gaan.'}` : `<b>Niet goed.</b> ${tekst} ${T(st.hint || '')} Probeer het nog een keer.`; };
     if (st.soort === 'keuze') links.querySelectorAll('.choice:not(:disabled)').forEach(b => b.onclick = () => {
       const t = st.opties[+b.dataset.k]; if (t === st.goed) return stapGoed(); b.classList.add('no'); b.disabled = true; mis(T(st.foutbij?.[t] || '')); });
@@ -268,6 +277,11 @@ export function startLab(o) {
       if (K.kloptStap(st, x, NIV)) return stapGoed();
       const f = (st.fouten || []).find(([w]) => Math.abs(x - w) <= .02 * Math.abs(w));
       mis(T(K.puntAanwijzing?.(tekst, st.antwoord) || f?.[1] || '')); };
+  }
+  function deelOp(melding) {
+    klapOpen(Q); zetBeeld(vraagBeeld()); renderVraag();
+    if (melding) { const fb = $('#fb' + Q.stap); fb.className = 'fb info'; fb.innerHTML = melding; }
+    links.querySelector('.step:not(.done) :is(input, button)')?.focus();
   }
   function stapGoed() {
     Q.stap++; Q.mis = 0; zetBeeld(vraagBeeld());

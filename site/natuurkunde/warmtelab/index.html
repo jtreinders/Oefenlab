@@ -102,6 +102,7 @@
 import * as K from './kern.js';
 import * as PR from './proces.js';
 import '../../gedeeld/uitleghulp.js';
+import {klap,klapOpen,zoekVoorbeeld,steunKnop,toonVoorbeeld} from '../../gedeeld/oefensteun.js';
 import '../../gedeeld/niveau.js';
 import {HULP} from './uitleghulp.js';
 const $=s=>document.querySelector(s);
@@ -775,7 +776,9 @@ function renderOefen(){
   $('#left').querySelectorAll('[data-start]').forEach(b=>b.onclick=()=>startRonde(b.dataset.start));
 }
 function startRonde(id){R={level:id,i:0,goed:0,fout:0,hints:0,support:'full',streak:0,res:[]};$('#score').textContent='';nieuweVraag();}
-function nieuweVraag(){Q=K.maakVraag(R.level,NIV);Q.stap=0;Q.fout=false;zetBeeld(vraagBeeld());legenda([]);caption(Q.groot||Q.tag,Q.prompt);render();vraagInBeeld();}
+function nieuweVraag(){Q=K.maakVraag(R.level,NIV);Q.stap=0;Q.fout=false;Q.mis=0;
+  if(R.support==='none')klap(Q,R.level,K.TUSSEN);else Q.voorbeeld=zoekVoorbeeld(Q,()=>K.maakVraag(R.level,NIV));
+  zetBeeld(vraagBeeld());legenda([]);caption(Q.groot||Q.tag,Q.prompt);render();vraagInBeeld();}
 function vraagBeeld(){
   const b={...Q.beeld};
   // het beeld laat de situatie zien, niet het antwoord
@@ -788,13 +791,13 @@ function vraagBeeld(){
   return o;
 }
 function supportDots(){const i=SUPPORT.indexOf(R.support);return `<span class="sup" title="Hoeveel hulp je krijgt">${[0,1,2].map(k=>`<i class="${k<=2-i?'on':''}"></i>`).join('')} ${SUP_LABEL[R.support]}</span>`;}
-function hint(t){if(!t||R.support==='none')return '';
-  if(R.support==='medium')return `<div><button class="link hintbtn" type="button" data-hint>Hint</button><p class="hand" hidden>${esc(t)}</p></div>`;
+function hint(t){if(!t||R.support==='none'&&!Q.opgedeeld)return '';
+  if(R.support!=='full')return `<div><button class="link hintbtn" type="button" data-hint>Hint</button><p class="hand" hidden>${esc(t)}</p></div>`;
   return `<p class="hand">${esc(t)}</p>`;}
 function renderVraag(){
   const L=K.levelsVoor(NIV).find(l=>l.id===R.level);
   let html=`<div class="qhead"><span>${L.titel} · vraag ${R.i+1} van ${ROUND_LEN}</span><span class="tag">${esc(Q.tag)}</span>${K.LEVELS.find(l=>l.id===Q.level)?.verdieping?verdiepingTag():''}${supportDots()}<span class="grow"></span><button type="button" class="link" id="stop">Stoppen</button></div>
-    <div class="prompt"><div class="ask">${esc(Q.prompt)}</div>${Q.groot?`<div class="big" style="font-size:clamp(1.3rem,3.4vw,1.9rem)">${esc(Q.groot)}</div>`:''}</div>`;
+    <div class="prompt"><div class="ask">${esc(Q.prompt)}</div>${Q.groot?`<div class="big" style="font-size:clamp(1.3rem,3.4vw,1.9rem)">${esc(Q.groot)}</div>`:''}</div>`+steunKnop(Q,R.support==='none');
   Q.stappen.forEach((st,i)=>{if(i>Q.stap)return;const klaar=i<Q.stap;
     html+=`<section class="card step ${klaar?'done':''}"><h3><span class="num">${i+1}</span>${esc(st.vraag)}</h3>${!klaar?hint(st.hint):''}`;
     if(st.soort==='keuze')html+=`<div class="choices">${st.opties.map((t,k)=>`<button type="button" class="choice ${klaar&&t===st.goed?'ok':''}" data-k="${k}" ${klaar?'disabled':''}>${esc(t)}</button>`).join('')}</div>`;
@@ -805,6 +808,11 @@ function renderVraag(){
   $('#stop').onclick=()=>{R=null;Q=null;render();};
   $('#left').querySelectorAll('[data-hint]').forEach(b=>b.onclick=()=>{b.nextElementSibling.hidden=false;b.remove();R.hints++;});
   const st=Q.stappen[Q.stap];if(!st)return;
+  if($('#opdelen'))$('#opdelen').onclick=()=>{R.hints++;deelOp();};
+  if($('#voorbeeld'))$('#voorbeeld').onclick=()=>{if(!Q.bekeken)R.hints++;Q.bekeken=true;
+    toonVoorbeeld(Q.voorbeeld,{links:$('#left'),tekst:esc,antwoord:st=>st.soort==='keuze'?st.goed:`${komma(st.antwoord)}${st.eenheid?' '+st.eenheid:''}`,
+      beeld:V=>{const eigen=Q;Q=V;zetBeeld(vraagBeeld());Q=eigen;caption('Voorbeeld',V.prompt);},
+      terug:()=>{zetBeeld(vraagBeeld());caption(Q.groot||Q.tag,Q.prompt);renderVraag();$('#voorbeeld').focus();}});};
   if(st.soort==='keuze')$('#left').querySelectorAll('.choice[data-k]').forEach(b=>b.onclick=()=>{
     const t=st.opties[+b.dataset.k];
     if(t===st.goed)stapGoed();else{b.classList.add('no');b.disabled=true;Q.fout=true;const fb=$('#fb'+Q.stap);fb.className='fb bad';fb.innerHTML=`<b>Niet goed.</b> ${esc(st.hint||'')} Kies opnieuw.`;}
@@ -813,11 +821,17 @@ function renderVraag(){
     const x=K.leesGetal($('#in'+Q.stap).value),fb=$('#fb'+Q.stap);
     if(!Number.isFinite(x)){fb.className='fb hint';fb.textContent='Vul een getal in. Gebruik een komma voor decimalen.';return;}
     if(K.kloptStap(st,x,NIV)){stapGoed();return;}
-    Q.fout=true;fb.className='fb bad';const a=st.antwoord;
+    Q.fout=true;Q.mis++;if(Q.vol&&Q.mis>1){deelOp('<b>Nog niet goed.</b> Doe de vraag nu in stappen.');return;}
+    fb.className='fb bad';const a=st.antwoord;
     const tip=[[1000,'Let op de eenheden: g of kg, J/(g·K) of J/(kg·K)?'],[0.001,'Let op de eenheden: g of kg, J/(g·K) of J/(kg·K)?'],[1e-6,'Let op: 10⁶ is een miljoen.'],[1e6,'Let op: 10⁶ is een miljoen.']].find(([f])=>K.klopt(x,a*f,0.03));
     const punt=K.puntAanwijzing($('#in'+Q.stap).value,a);
-    fb.innerHTML=`<b>Niet goed.</b> ${punt?esc(punt):tip?tip[1]:''} ${R.support==='none'?'':esc(st.hint)}`;
+    fb.innerHTML=`<b>Niet goed.</b> ${punt?esc(punt):tip?tip[1]:''} ${R.support==='none'&&!Q.opgedeeld?'':esc(st.hint)}`;
   };
+}
+function deelOp(melding){
+  klapOpen(Q);zetBeeld(vraagBeeld());renderVraag();
+  if(melding){const fb=$('#fb'+Q.stap);fb.className='fb info';fb.innerHTML=melding;}
+  $('#left').querySelector('.step:not(.done) :is(input,button)')?.focus();
 }
 function stapGoed(){
   Q.stap++;zetBeeld(vraagBeeld());

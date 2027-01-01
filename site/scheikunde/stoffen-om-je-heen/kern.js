@@ -63,6 +63,8 @@ export const WEG = {
 export const jaren = r => 100 / (1 - r);
 
 /* ---------- leerpad ---------- */
+/* Tussenstappen die bij Zelfstandig vervallen; zie gedeeld/oefensteun.js. */
+export const TUSSEN = [/\|Hoeveel kg is gescheiden/, /\|Hoeveel ton moet er/];
 export const LEVELS = [
   {id: 'etiket', titel: 'Een etiket lezen', ex: 'wat staat vooraan?', desc: 'Volgorde, stoffen en allergenen.'},
   {id: 'enummer', titel: 'E-nummers', ex: 'E200 tot E299', desc: 'Welke groep hoort bij het nummer?'},

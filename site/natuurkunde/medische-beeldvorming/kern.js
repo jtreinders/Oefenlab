@@ -53,6 +53,8 @@ export const TECHNIEK = {
 const NAMEN = Object.values(TECHNIEK).map(q => q.naam);
 
 /* ---------- leerpad ---------- */
+/* Tussenstappen die bij Zelfstandig vervallen; zie gedeeld/oefensteun.js. */
+export const TUSSEN = [/\|Hoe vaak is de straling gehalveerd/, /\|Hoeveel halveringsdiktes/, /\|Bereken n\b/, /\|Welke afstand legt het geluid/, /\|Hoeveel meter legt het geluid/, /\|Hoeveel halveringstijden/, /\|Bereken de dosis D/];
 export const LEVELS = [
   {id: 'techniek', titel: 'Welke techniek?', ex: 'foto, scan of echo', desc: 'Kies de techniek die past bij de vraag van de arts.'},
   {id: 'rontgen', titel: 'Röntgenfoto en CT-scan', ex: 'waarom is bot wit?', desc: 'Verklaar wat je op het beeld ziet.'},

@@ -132,6 +132,8 @@ export const GELEIDERS=['koper','aluminium','ijzer','zilver'];
 export const ISOLATOREN=['hout','piepschuim','lucht','wol','plastic','glaswol'];
 
 /* ---------- Oefenen ---------- */
+/* Tussenstappen die bij Zelfstandig vervallen; zie gedeeld/oefensteun.js. */
+export const TUSSEN = [/\|Zoek de/, /\|Hoeveel (graden|kelvin) wordt/, /\|Welke formule/, /\|Bereken de warmte die/, /\|Hoeveel warmte neemt het water op/, /\|Soortelijke warmte van/, /\|Bereken de temperatuurstijging/, /\|Bereken de chemische energie/, /\|Hoe dik is de wand/, /\|Wat weet je van de energie/, /\|Bereken eerst/, /\|Welke energieën/, /\|Bereken de elektrische energie/, /\|Hoeveel (elektrische energie )?gebruikt de (kachel|warmtepomp)/, /\|Bereken de doorsnede/, /\|Reken het debiet om/];
 export const LEVELS=[
   {id:'begrip',titel:'Temperatuur en warmte',ex:'deeltjes bewegen sneller',desc:'Wat is het verschil tussen temperatuur en warmte?',min:'bb'},
   {id:'transport',titel:'Warmtetransport',ex:'geleiding · stroming · straling',desc:'Hoe gaat warmte van de ene plek naar de andere? En hoe isoleer je?',min:'bb'},
