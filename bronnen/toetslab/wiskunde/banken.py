@@ -187,6 +187,9 @@ def schrijf(B,varianten=None,kop='',check=False,meta=None):
             " id:'"+bid+"', vak:'wiskunde', titel:"+json.dumps(titel,ensure_ascii=False)+", jaren:"+js_(m.get('jaren',[3]))+", niveaus:"+js_(m.get('niveaus',['havo']))+",\n"
             " omschrijving:"+json.dumps(oms,ensure_ascii=False)+",\n leerdoelen:[\n"+ld+"\n ],\n vragen:[\n"+',\n'.join(vs)+"\n ]\n});\n})();\n")
         doel=ROOT/'bronnen/toetslab/src/banken'/f'{bid}.vragen.js'
+        # Losse vragen (id bij1, bij2, ...) staan alleen in het bankbestand zelf: voeg_vragen_toe.py zet ze erin. Neem ze over.
+        los=[r.rstrip(',') for r in doel.read_text(encoding='utf-8').split('\n') if r.startswith(" {id:'bij")] if doel.exists() else []
+        if los: js=js.replace("\n ]\n});\n})();\n",',\n'+',\n'.join(los)+"\n ]\n});\n})();\n")
         if check:
             if not doel.exists() or doel.read_text(encoding='utf-8')!=js: out.append(('AFWIJKEND',str(doel)))
             continue

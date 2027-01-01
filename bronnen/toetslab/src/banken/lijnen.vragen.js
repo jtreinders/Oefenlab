@@ -81,7 +81,11 @@ TOETSLAB.add({
   {ld:'stelsel',type:'getal',q:'Los op met vrijmaken en invullen: x + 3y = 14 en 3x + 2y = 7. Wat is y?',a:5,tol:0.05,uitleg:'Maak x vrij: x = 14 − 3y. Vul in en los op: y = 5, en dan x = −1.',rtti:'T1',fouten:[[-1,'Dat is x.']],id:'lij13-2',familie:'lij13'},
   {ld:'stelsel',type:'getal',q:'Los op met vrijmaken en invullen: x − 3y = −7 en 3x + 4y = 18. Wat is y?',a:3,tol:0.05,uitleg:'Maak x vrij: x = −7 + 3y. Vul in en los op: y = 3, en dan x = 2.',rtti:'T1',fouten:[[2,'Dat is x.']],id:'lij13-3',familie:'lij13'},
   {ld:'stelsel',type:'getal',q:'Los op met vrijmaken en invullen: x − 2y = 7 en 2x + 4y = −18. Wat is y?',a:-4,tol:0.05,uitleg:'Maak x vrij: x = 7 + 2y. Vul in en los op: y = −4, en dan x = −1.',rtti:'T1',fouten:[[-1,'Dat is x.']],id:'lij13-4',familie:'lij13'},
-  {ld:'stelsel',type:'getal',q:'Los op met vrijmaken en invullen: x + 2y = 5 en 3x + 4y = 11. Wat is y?',a:2,tol:0.05,uitleg:'Maak x vrij: x = 5 − 2y. Vul in en los op: y = 2, en dan x = 1.',rtti:'T1',fouten:[[1,'Dat is x.']],id:'lij13-5',familie:'lij13'}
+  {ld:'stelsel',type:'getal',q:'Los op met vrijmaken en invullen: x + 2y = 5 en 3x + 4y = 11. Wat is y?',a:2,tol:0.05,uitleg:'Maak x vrij: x = 5 − 2y. Vul in en los op: y = 2, en dan x = 1.',rtti:'T1',fouten:[[1,'Dat is x.']],id:'lij13-5',familie:'lij13'},
+ {id:'bij1',rtti:"T1",ld:"assen",type:"mc",q:"Waar snijdt de grafiek van f(x) = 4x − 7 de y-as?",opts:["in (0, −7)", "in (−7, 0)", "in (0, 4)", "in (1,75; 0)"],a:0,uitleg:"Vul x = 0 in: f(0) = −7."},
+ {id:'bij2',rtti:"T2",ld:"assen",type:"getal",q:"De lijn y = −2x + 8 vormt met de assen een driehoek. Bereken de oppervlakte.",reken:true,a:16,tol:0.16,eenheid:"",uitleg:"De snijpunten zijn (4, 0) en (0, 8). De oppervlakte is ½ · 4 · 8 = 16."},
+ {id:'bij3',rtti:"T1",ld:"snij",type:"mc",q:"Wat weet je van de lijnen y = 3x + 2 en y = 3x − 5?",opts:["Ze zijn evenwijdig en hebben geen snijpunt.", "Ze snijden elkaar op de y-as.", "Ze snijden elkaar in (3, 0).", "Ze vallen samen."],a:0,uitleg:"De hellingsgetallen zijn gelijk en de startgetallen niet."},
+ {id:'bij4',rtti:"T2",ld:"snij",type:"getal",q:"Taxi A kost € 4 plus € 2 per km. Taxi B kost € 7 plus € 1,50 per km. Bij hoeveel km kosten ze evenveel?",reken:true,a:6,tol:0.06,eenheid:"km",uitleg:"4 + 2x = 7 + 1,5x geeft 0,5x = 3, dus x = 6 km."}
  ]
 });
 })();

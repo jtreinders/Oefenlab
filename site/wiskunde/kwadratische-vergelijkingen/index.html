@@ -235,4 +235,4 @@ $('methode-volgende').addEventListener('click',methodeNieuw);
 methodeNieuw();methodeScore();renderScore();selectTopic('factoren');
 // Begin op Vrij proberen (besluit JT 31-10-2026). Kiest de link zelf iets (#oefenen, #uitleg of een onderwerp), dan gaat dat voor.
 (function(){const terug=UitlegHulp.hervat(),t=terug&&Object.keys(HULP_KWADRATISCH_STAPPEN).find(k=>HULP_KWADRATISCH_STAPPEN[k].includes(terug));if(t){selectTopic(t);return;}const h=location.hash.slice(1);if(topicNames[h])selectTopic(h);else if(['oefenen','uitleg'].includes(h))show(h);else show('vrij');})();
-</script><script src="../../terug.js" defer></script></body></html>
+</script><script src="../../gedeeld/meer-oefenen.js" data-na="#context-oefenen" defer></script><script src="../../terug.js" defer></script></body></html>

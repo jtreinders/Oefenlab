@@ -79,7 +79,9 @@ TOETSLAB.add({
   {ld:'sincos',type:'getal',q:'Driehoek ABC is gelijkbenig met AC = BC = 13 en ∠A = ∠B = 30°. Bereken AB op één decimaal.',a:22.5,tol:0.051,uitleg:'Teken de hoogtelijn CD. AD = cos 30° × 13 ≈ 11,26. AB = 2 × AD ≈ 22,5.',rtti:'T1',fouten:[[11.3,'Dat is AD, de helft van AB.']],id:'gon13-2',familie:'gon13'},
   {ld:'sincos',type:'getal',q:'Driehoek ABC is gelijkbenig met AC = BC = 8 en ∠A = ∠B = 50°. Bereken AB op één decimaal.',a:10.3,tol:0.051,uitleg:'Teken de hoogtelijn CD. AD = cos 50° × 8 ≈ 5,14. AB = 2 × AD ≈ 10,3.',rtti:'T1',fouten:[[5.1,'Dat is AD, de helft van AB.']],id:'gon13-3',familie:'gon13'},
   {ld:'sincos',type:'getal',q:'Driehoek ABC is gelijkbenig met AC = BC = 8 en ∠A = ∠B = 65°. Bereken AB op één decimaal.',a:6.8,tol:0.051,uitleg:'Teken de hoogtelijn CD. AD = cos 65° × 8 ≈ 3,38. AB = 2 × AD ≈ 6,8.',rtti:'T1',fouten:[[3.4,'Dat is AD, de helft van AB.']],id:'gon13-4',familie:'gon13'},
-  {ld:'sincos',type:'getal',q:'Driehoek ABC is gelijkbenig met AC = BC = 8 en ∠A = ∠B = 35°. Bereken AB op één decimaal.',a:13.1,tol:0.051,uitleg:'Teken de hoogtelijn CD. AD = cos 35° × 8 ≈ 6,55. AB = 2 × AD ≈ 13,1.',rtti:'T1',fouten:[[6.6,'Dat is AD, de helft van AB.']],id:'gon13-5',familie:'gon13'}
+  {ld:'sincos',type:'getal',q:'Driehoek ABC is gelijkbenig met AC = BC = 8 en ∠A = ∠B = 35°. Bereken AB op één decimaal.',a:13.1,tol:0.051,uitleg:'Teken de hoogtelijn CD. AD = cos 35° × 8 ≈ 6,55. AB = 2 × AD ≈ 13,1.',rtti:'T1',fouten:[[6.6,'Dat is AD, de helft van AB.']],id:'gon13-5',familie:'gon13'},
+ {id:'bij1',rtti:"T1",ld:"ruimte",type:"mc",q:"Balk ABCD.EFGH heeft grondvlak ABCD. Je wilt ∠GAC berekenen. Welke driehoek gebruik je?",opts:["driehoek ACG met een rechte hoek bij C", "driehoek ABG met een rechte hoek bij A", "driehoek ABC met een rechte hoek bij C", "driehoek AGE met een rechte hoek bij G"],a:0,uitleg:"CG staat loodrecht op het grondvlak, dus ook op AC."},
+ {id:'bij2',rtti:"T2",ld:"ruimte",type:"getal",q:"In balk ABCD.EFGH is AB = 6 en BF = 6. Bereken ∠FAB.",reken:true,a:45,tol:0.45,eenheid:"°",uitleg:"In driehoek ABF is ∠B = 90°. tan ∠FAB = 6 : 6 = 1, dus de hoek is 45°."}
  ]
 });
 })();

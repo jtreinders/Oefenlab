@@ -91,7 +91,9 @@ TOETSLAB.add({
   {ld:'wortel',type:'getal',q:'v = 2,5√h. Bij welke h is v = 7,5?',a:9,tol:0.05,uitleg:'√h = 7,5 : 2,5 = 3. Dan h = 3² = 9.',rtti:'T2',fouten:[[3,'Dat is √h. Kwadrateer nog.']],id:'ver15-2',familie:'ver15'},
   {ld:'wortel',type:'getal',q:'v = 1,5√h. Bij welke h is v = 3?',a:4,tol:0.05,uitleg:'√h = 3 : 1,5 = 2. Dan h = 2² = 4.',rtti:'T2',fouten:[[2,'Dat is √h. Kwadrateer nog.']],id:'ver15-3',familie:'ver15'},
   {ld:'wortel',type:'getal',q:'v = 3√h. Bij welke h is v = 15?',a:25,tol:0.05,uitleg:'√h = 15 : 3 = 5. Dan h = 5² = 25.',rtti:'T2',fouten:[[5,'Dat is √h. Kwadrateer nog.']],id:'ver15-4',familie:'ver15'},
-  {ld:'wortel',type:'getal',q:'v = 4√h. Bij welke h is v = 28?',a:49,tol:0.05,uitleg:'√h = 28 : 4 = 7. Dan h = 7² = 49.',rtti:'T2',fouten:[[7,'Dat is √h. Kwadrateer nog.']],id:'ver15-5',familie:'ver15'}
+  {ld:'wortel',type:'getal',q:'v = 4√h. Bij welke h is v = 28?',a:49,tol:0.05,uitleg:'√h = 28 : 4 = 7. Dan h = 7² = 49.',rtti:'T2',fouten:[[7,'Dat is √h. Kwadrateer nog.']],id:'ver15-5',familie:'ver15'},
+ {id:'bij1',rtti:"T1",ld:"vooruit",type:"getal",q:"Een verschijnsel herhaalt zich elke 12 uur. Het is nu hoogwater. Hoeveel uur duurt het tot het vierde hoogwater hierna?",reken:true,a:48,tol:0.48,eenheid:"uur",uitleg:"4 · 12 = 48 uur."},
+ {id:'bij2',rtti:"T2",ld:"vooruit",type:"getal",q:"Een verkeerslicht heeft een periode van 90 s. Op t = 10 s springt het op groen. Wanneer springt het voor het eerst na t = 400 s op groen?",reken:true,a:460,tol:4.6,eenheid:"s",uitleg:"Groen begint op 10, 100, 190, 280, 370, 460. Na 400 s is dat op t = 460 s."}
  ]
 });
 })();

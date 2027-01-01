@@ -26,10 +26,11 @@ function laad(){
 const O=()=>{const c=laad();return {c,blad:c.Oefenblad||c.window.Oefenblad};};
 
 // Labs waarvan de pagina de kaart "Meer oefenen" heeft.
-const paginas=[];
+// De rekenpagina's krijgen hem uit rekenen/lab.js, omdat de tabbladen daar pas later komen.
+const paginas=[],rekenKaart=/gedeeld\/meer-oefenen\.js/.test(lees('rekenen/lab.js'));
 (function zoek(map){for(const e of fs.readdirSync(path.join(site,map),{withFileTypes:true})){
   const p=map+'/'+e.name;if(e.isDirectory())zoek(p);
-  else if(e.name.endsWith('.html')&&/<script src="[^"]*gedeeld\/meer-oefenen\.js"/.test(lees(p)))paginas.push(p);
+  else if(e.name.endsWith('.html')&&(/<script src="[^"]*gedeeld\/meer-oefenen\.js"/.test(lees(p))||rekenKaart&&/<script src="start-lab\.js"/.test(lees(p))))paginas.push(p);
 }})('.');
 const labsVan=p=>{const h=lees(p),m=h.match(/meer-oefenen\.js"[^>]*data-lab="([^"]+)"/);
   return m?[m[1]]:[...new Set([...h.matchAll(/leren\/index\.html\?lab=([a-z0-9-]+)/g)].map(m=>m[1]))];};
@@ -53,8 +54,20 @@ for(const p of paginas)test(p+': genoeg verschillende vragen per leerdoel',async
         assert(d.oneindig||d.aantal[niv]>=10||qs.length===d.aantal[niv],`${d.id} ${niv}`);
         assert(qs.length>=MINIMUM,`${lab.id}: ${d.id} ${niv} heeft maar ${qs.length} vragen`);
         assert(qs.every(q=>q.ld===ld));
+        assert(qs.every(q=>(!['mc','mm','volgorde'].includes(q.type)||q._ord)&&(q.type!=='koppel'||q._right)),d.id+': vraag niet klaargezet voor Word');
         assert.equal(new Set(qs.map(q=>JSON.stringify([q.id,q.q,q.ctx,q.fig,q.a]))).size,qs.length,'dubbele vraag bij '+d.id);
       }
     }
   }
+});
+
+test('te weinig soorten? Dan komen er sommen met andere getallen bij, en geen dubbele',async()=>{
+  const {c,blad}=O(), info=await blad.info([{bank:'goniometrie',ld:['ruimte']}]);
+  const bank=vm.runInContext('TOETSLAB.banken',c).find(b=>b.id==='goniometrie'), niv=bank.niveaus[0];
+  const soorten=new Set(bank.vragen.filter(q=>q.ld==='ruimte').map(q=>q.familie||q.id));
+  const qs=blad.kies(bank,niv,'ruimte',soorten.size+2);
+  assert.equal(qs.length,soorten.size+2);
+  assert.equal(new Set(qs.slice(0,soorten.size).map(q=>q.familie||q.id)).size,soorten.size,'eerst van elke soort één');
+  assert.equal(new Set(qs.map(q=>q.q)).size,qs.length);
+  assert(info.doelen[0].aantal[niv]>soorten.size);
 });

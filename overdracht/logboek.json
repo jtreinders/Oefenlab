@@ -18703,6 +18703,25 @@
     ]
   },
   {
+    "id": "oefenblad-word-wiskunde",
+    "publicatiedatum": null,
+    "titel": "Extra vragen en oefenbladen bij wiskunde en rekenen",
+    "omschrijving": "Onder Oefenen vind je nu bij alle wiskundelabs en bij Rekenen een oefenblad in Word. Je vinkt de leerdoelen aan die je wilt oefenen. Je krijgt sommen van verschillende soorten, ook met andere getallen. Er zijn 139 nieuwe vragen.",
+    "vak": "wiskunde",
+    "lab": "wiskunde/statistieklab.html",
+    "onderdeel": null,
+    "url": null,
+    "type": "nieuw",
+    "prs": [
+      2993
+    ],
+    "status": "concept",
+    "publicatiebewijs": null,
+    "bewijsbestanden": [
+      "gedeeld/meer-oefenen.js"
+    ]
+  },
+  {
     "id": "oefenblad-word-techniek",
     "publicatiedatum": null,
     "titel": "Extra vragen en oefenbladen bij techniek",

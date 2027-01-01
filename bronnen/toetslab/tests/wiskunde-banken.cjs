@@ -30,8 +30,9 @@ for (const id of ids) {
       assert.equal(new Set(vs.map(v=>v.q + JSON.stringify(v.opts || v.rij || ''))).size, vs.length, f + ': gelijke versies');
     }
   }
-  const metVersies = Object.values(per).filter(v=>v.length >= 3).length;
-  assert(metVersies >= Object.keys(per).length - 1, id + ': te weinig families met versies');
+  // Losse vragen (bij1, bij2, ...) zijn bewust één keer geschreven; de gemaakte families hebben versies.
+  const gemaakt = Object.values(per).filter(v=>!/^bij\d/.test(v[0].id));
+  assert(gemaakt.filter(v=>v.length >= 3).length >= gemaakt.length - 1, id + ': te weinig families met versies');
   totaal += b.vragen.length; fams += Object.keys(per).length;
 }
 console.log(`PASS: ${ids.length} wiskundebanken, ${fams} families, ${totaal} vragen.`);
