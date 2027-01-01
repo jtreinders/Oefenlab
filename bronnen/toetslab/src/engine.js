@@ -159,7 +159,7 @@ function renderHome(){ if(TOETSLAB.ruimInvoerOp)TOETSLAB.ruimInvoerOp(); CUR=nul
 }
 
 /* ============================================================ TOETSPAGINA (instellen) */
-function renderToets(id,filter){ if(TOETSLAB.ruimInvoerOp)TOETSLAB.ruimInvoerOp(); const b=TOETSLAB.banken.find(x=>x.id===id); if(!b) return renderHome(); setVak(b.vak);
+function renderToets(id,filter,doelen){ if(TOETSLAB.ruimInvoerOp)TOETSLAB.ruimInvoerOp(); const b=TOETSLAB.banken.find(x=>x.id===id); if(!b) return renderHome(); setVak(b.vak);
   const pref=loadJ('toetslab-pref-'+id,{}); const gekozen=filterNiveau(b,filter);
   const niv=gekozen|| (b.niveaus.includes(pref.niv)?pref.niv:b.niveaus[0]);
   if(gekozen && gekozen!==pref.niv) delete pref.lds;
@@ -168,6 +168,8 @@ function renderToets(id,filter){ if(TOETSLAB.ruimInvoerOp)TOETSLAB.ruimInvoerOp(
     st.jaar=b.jaren.includes(SEL.jaar)?SEL.jaar:(b.jaren.includes(pref.jaar)?pref.jaar:0);
     if(b.generatief) st.moeilijkheid=[1,2,3].includes(pref.moeilijkheid)?pref.moeilijkheid:0;
   }
+  /* link vanuit een lab: alleen de leerdoelen van dat lab staan aan */
+  const vooraf=(doelen||[]).filter(x=>b.leerdoelen.some(l=>l.id===x)); if(vooraf.length) st.lds=vooraf;
   const H=loadJ('toetslab-hist-'+id,[]);
   const draw=()=>{ const lds=b.leerdoelen.filter(l=>b.vragen.some(q=>q.ld===l.id&&pastBijInstelling(q,st)));
     const avail=aantalFamilies(beschikbareVragen(b,st));
@@ -215,11 +217,13 @@ const maakInstanties=qs=>qs.map(q=>prepare(q.genereer?genereerVraag(q,Math.floor
 /* Dezelfde keuze als Word-bestand. word.js wordt pas geladen als iemand erop klikt. */
 let wordLaden=null;
 const laadWord=()=>window.ToetslabWord?Promise.resolve():(wordLaden??=new Promise((ok,fout)=>{ const s=document.createElement('script'); s.src='word.js'; s.onload=ok; s.onerror=()=>{ wordLaden=null; s.remove(); fout(Error('word.js niet geladen')); }; document.head.append(s); }));
-async function maakWord(b,st,antwoorden){
-  const vragen=maakInstanties(pickQuestions(b,st));
+function maakWord(b,st,antwoorden){
+  return wordVan({bank:b,vak:VAKKEN[b.vak]||b.vak,niveau:niveauNaam(b,st.niv),vragen:maakInstanties(pickQuestions(b,st)),antwoorden});
+}
+async function wordVan(gegevens){
   await laadWord();
   const A=window.ToetslabAlgebra, K=window.ToetslabKrachten;
-  return window.ToetslabWord.maak({bank:b,vak:VAKKEN[b.vak]||b.vak,niveau:niveauNaam(b,st.niv),vragen,antwoorden,maxP,isReken,figHTML,goodAnswer,
+  return window.ToetslabWord.maak({...gegevens,maxP,isReken,figHTML,goodAnswer,
     breuk:x=>A.fmt(A.number(String(x))),
     leegWerkvlak:q=>(q.type==='grafiek'?A.plot(q.grenzen,{labelX:q.variabele,labelY:q.labelY||'y'}):K.plot(q)).slice(4)});
 }
@@ -557,4 +561,6 @@ function updateTotal(){ const C=CUR,b=C.b, T=totals(), pct=T.mx?T.pt/T.mx*100:0,
   renderAnalyse(); }
 
 /* ============================================================ OPSTARTEN */
-window.addEventListener('DOMContentLoaded',()=>{ const id=new URLSearchParams(location.search).get('toets'); if(id&&TOETSLAB.banken.some(b=>b.id===id)) renderToets(id); else renderHome(); });
+/* ?toets=krachten opent een toets; &ld=pijlen,schalen en &niveau=vmbo-gt zetten leerdoelen en niveau vooraf goed. */
+window.addEventListener('DOMContentLoaded',()=>{ if(window.OEFENBLAD) return; const z=new URLSearchParams(location.search), id=z.get('toets');
+  if(id&&TOETSLAB.banken.some(b=>b.id===id)) renderToets(id,z.get('niveau')||'',(z.get('ld')||'').split(',')); else renderHome(); });

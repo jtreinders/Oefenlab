@@ -1,0 +1,58 @@
+'use strict';
+// Controle van het oefenblad in Word bij een lab (gedeeld/meer-oefenen.js en toetslab/oefenblad.html), zonder browser.
+// Draai: node --test bronnen/toetslab/tests/oefenblad.cjs
+const assert=require('node:assert/strict');
+const fs=require('node:fs');
+const path=require('node:path');
+const test=require('node:test');
+const vm=require('node:vm');
+
+const site=path.resolve(__dirname,'../../../site');
+const lees=bestand=>fs.readFileSync(path.join(site,bestand),'utf8');
+
+const win={};vm.runInNewContext(lees('leren/labs.js'),{window:win});
+const LABS=win.LEREN_LABS, lijst=Array.isArray(LABS)?LABS:Object.entries(LABS).map(([id,l])=>({id,...l}));
+
+function laad(){
+  const element=()=>({value:'',querySelectorAll:()=>[],querySelector:element,remove(){},setAttribute(k,v){this[k]=v;}});
+  const context=vm.createContext({console,URLSearchParams,setTimeout(){},location:{search:''},
+    window:{addEventListener(){},scrollTo(){}},localStorage:{getItem:()=>null,setItem(){}},
+    document:{body:{dataset:{}},querySelector:element,createElement:element,
+      head:{append(s){vm.runInContext(lees('toetslab/'+s.src),context);s.onload();}}}});
+  for(const [,bestand,script] of lees('toetslab/oefenblad.html').matchAll(/<script(?: src="([^"]+)")?>([\s\S]*?)<\/script>/g))
+    vm.runInContext(bestand?lees('toetslab/'+bestand):script,context);
+  return context;
+}
+const O=()=>{const c=laad();return {c,blad:c.Oefenblad||c.window.Oefenblad};};
+
+// Labs waarvan de pagina de kaart "Meer oefenen" heeft.
+const paginas=[];
+(function zoek(map){for(const e of fs.readdirSync(path.join(site,map),{withFileTypes:true})){
+  const p=map+'/'+e.name;if(e.isDirectory())zoek(p);
+  else if(e.name.endsWith('.html')&&/<script src="[^"]*gedeeld\/meer-oefenen\.js"/.test(lees(p)))paginas.push(p);
+}})('.');
+const labVan=p=>{const h=lees(p),m=h.match(/meer-oefenen\.js"[^>]*data-lab="([^"]+)"/)||h.match(/leren\/index\.html\?lab=([a-z0-9-]+)/);return m&&m[1];};
+
+test('elke pagina met de kaart hoort bij een lab met een vragenbank',()=>{
+  assert(paginas.length>0);
+  for(const p of paginas){const id=labVan(p);assert(id,p+': geen lab gevonden');
+    assert(lijst.some(l=>l.id===id&&l.banken?.length),`${p}: lab ${id} heeft geen bank in leren/labs.js`);}
+});
+
+for(const p of paginas)test(p+': genoeg verschillende vragen per leerdoel',async()=>{
+  const id=labVan(p);
+  for(const lab of lijst.filter(l=>l.id===id||l.id.startsWith(id+'-')&&['-havo','-vwo3'].includes(l.id.slice(id.length)))){
+    const {c,blad}=O(), info=await blad.info(lab.banken);
+    assert(info.doelen.length>0);
+    for(const d of info.doelen){
+      const [bankId,ld]=d.id.split('|'),bank=vm.runInContext('TOETSLAB.banken',c).find(b=>b.id===bankId);
+      for(const niv of bank.niveaus){
+        const qs=blad.kies(bank,niv,ld,10);
+        assert(d.oneindig||d.aantal[niv]>=10||qs.length===d.aantal[niv],`${d.id} ${niv}`);
+        assert(qs.length>=9,`${lab.id}: ${d.id} ${niv} heeft maar ${qs.length} vragen`);
+        assert(qs.every(q=>q.ld===ld));
+        assert.equal(new Set(qs.map(q=>JSON.stringify([q.id,q.q,q.ctx,q.fig,q.a]))).size,qs.length,'dubbele vraag bij '+d.id);
+      }
+    }
+  }
+});

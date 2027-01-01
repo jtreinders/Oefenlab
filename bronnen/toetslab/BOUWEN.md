@@ -213,6 +213,7 @@ Per afwijking staat de naam relatief aan `site/toetslab/` in de melding:
 
 De gegenereerde set is:
 - `toetslab.html`;
+- `oefenblad.html` (motor zonder scherm voor het oefenblad in de labs);
 - alles in `banken/`: `_beelden.js`, elke `src/banken/*.vragen.js` en `LEESMIJ.txt`.
 
 Handmatig beheerd en dus uitgesloten: `index.html`. Andere bestanden direct in
@@ -247,3 +248,10 @@ NODE_PATH=$(npm root -g) node tests/tl8.js   # exact nakijken en figuurvragen
 De module zet de HTML van elke vraag om naar Word en maakt van figuren een PNG. Ze gebruikt de docx-bibliotheek van de Examentrainer.
 Een nieuw vraagtype krijgt daar schrijfruimte in `schrijfruimte()`; zonder regel komen er schrijflijnen.
 Controle van alle banken in een browser, ongeveer een halve minuut: `python3 bronnen/toetslab/tests/word-browser.py`.
+
+## Oefenblad in Word bij een lab (1 januari 2027)
+
+`site/gedeeld/meer-oefenen.js` laadt `toetslab/oefenblad.html` onzichtbaar in het lab. Die pagina wordt gebouwd uit
+`src/oefenblad.html`, `src/oefenblad.js` en dezelfde motor als `toetslab.html`, en laadt alleen de banken van dat lab.
+Een link naar de toets met gekozen leerdoelen: `toetslab.html?toets=<bank>&ld=<leerdoel>,<leerdoel>&niveau=<niveau>`.
+Controle: `node --test bronnen/toetslab/tests/oefenblad.cjs`. Zie ook `LABSTIJL.md` §5a.

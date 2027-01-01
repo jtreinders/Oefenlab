@@ -59,6 +59,14 @@ const reken={
   kv54:[0.80/0.010,'keer'],
   kv55:[900/0.030,'Pa'],
   kv56:[900/(3.0/10000),'Pa'],
+  // extra vragen van januari 2027
+  kv111:[18*g,'N'], kv112:[0.180*g,'N'], kv113:[245/g,'kg'], kv114:[14.8/4.0,'N/kg'], kv116:[(0.2+3*1.0+1.8)*g,'N'],
+  kv122:[140/25,'cm'], kv123:[360/4.5,'N'], kv134:[2.40/2,'m'], kv141:[5/25,'N'], kv142:[2+4*0.1,'N'],
+  kv151:[80*(15/100),'N'], kv152:[10/125,'m'], kv153:[3.0/((18.0-12.0)/100),'N/m'], kv154:[2.5*100,'N/m'], kv156:[2.0/4.0*9.0,'N'],
+  kv161:[1450-1380,'N'], kv163:[3.0*g/2,'N'], kv164:[5500-500*g,'N'], kv172:[4.5*g,'N'],
+  kv191:[40/25,'m/s²'], kv192:[90/200,'kg'], kv193:[1100*(25-5)/4.0,'N'], kv194:[80*(18/3.6)/4.0,'N'],
+  kv201:[100*(100/50)**2,'N'], kv202:[8*(30/20)**2,'N'], kv205:[720+200,'N'],
+  kv211:[19.6/g,'s'], kv212:[g*0.50,'m/s'], kv215:[90*g,'N'], kv216:[(0.50*g-1.9)/0.50,'m/s²'], kv224:[90/45,'m/s²'],
 };
 const getal=n=>String(Math.round(n*1e6)/1e6).replace('.',',');
 const invulReken=(q,a,e)=>({f:q.formule[0],in:Object.fromEntries(Object.entries(q.vars).map(([k,n])=>[k,getal(n)])),a:getal(a),e});
@@ -70,6 +78,7 @@ function goed(q){
     case 'volgorde': return Array.from(q.items,(_,i)=>i);
     case 'getal': return getal(reken[q.id][0]);
     case 'bereken': return invulReken(q,...reken[q.id]);
+    case 'woord': return q.a[0];
     case 'open': return q.model;
     default: throw new Error(q.type);
   }

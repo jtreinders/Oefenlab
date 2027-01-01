@@ -227,7 +227,8 @@
     .replace('mag je als 7/3 typen', 'mag je als 7/3 schrijven').replace(' proefwaarden met de knop', ' proefwaarden')
     .replace(' Je mag ook coördinaten invullen.', '');
 
-  /* M: { bank, vak, niveau, vragen, antwoorden, maxP, isReken, figHTML, goodAnswer, breuk, leegWerkvlak } */
+  /* soort (mag weg): woord in de titel, standaard Oefentoets. koppen (mag weg): zet boven elke groep vragen het leerdoel.
+     M: { bank, vak, niveau, vragen, antwoorden, maxP, isReken, figHTML, goodAnswer, breuk, leegWerkvlak } */
   async function maak(M) {
     D = await laadDocx();
     if (document.fonts?.ready) await document.fonts.ready;
@@ -237,10 +238,10 @@
     gastheer.style.cssText = 'position:absolute;left:-10000px;top:0;width:' + BREED + 'px';
     document.body.appendChild(gastheer);
     try {
-      const { bank, vragen } = M, totaal = vragen.reduce((s, q) => s + M.maxP(q), 0);
+      const { bank, vragen } = M, naam = (M.soort || 'Oefentoets') + ' ' + bank.titel, totaal = vragen.reduce((s, q) => s + M.maxP(q), 0);
       const kop = (t, x) => new D.Paragraph(Object.assign({ heading: D.HeadingLevel.HEADING_1, children: [tekst(t, { bold: true, size: 32, color: '16233B' })], spacing: { after: 100 } }, x));
-      const deel1 = [kop('Oefentoets ' + bank.titel),
-        alinea([tekst(M.vak + ' · ' + M.niveau + ' · ' + vragen.length + (vragen.length === 1 ? ' vraag' : ' vragen') + ' · ' + totaal + (totaal === 1 ? ' punt' : ' punten'), { color: GRIJS })]),
+      const deel1 = [kop(naam),
+        alinea([tekst([M.vak, M.niveau, ''].filter((t, i) => t || i === 2).join(' · ') + vragen.length + (vragen.length === 1 ? ' vraag' : ' vragen') + ' · ' + totaal + (totaal === 1 ? ' punt' : ' punten'), { color: GRIJS })]),
         alinea([tekst('Naam: ……………………………………………     Klas: ……………     Datum: ………………')], { spacing: { before: 160, after: 200 } })];
       const deel2 = [kop('Antwoorden: ' + bank.titel)];
       const eerder = new Map();   // lange bron of figuur → nummer van de vraag waar die al staat
@@ -251,6 +252,10 @@
           return nr != null && (soort === 'fig' || bron.length > 200) ? nr : 0;
         };
         const ctxNr = q.ctx ? al('ctx', q.ctx) : 0, figNr = q.fig ? al('fig', String(q.fig)) : 0;
+        if (M.koppen && q.ld !== vragen[i - 1]?.ld) {
+          const doel = bank.leerdoelen.find(l => l.id === q.ld);
+          if (doel) deel1.push(...await blokken(doel.t, { opmaak: { bold: true, size: 24, color: '16233B' }, alineaOpties: { heading: D.HeadingLevel.HEADING_2, keepNext: true, spacing: { before: 360, after: 60 } } }));
+        }
         if (q.ctx) deel1.push(...await blokken(ctxNr ? 'Gebruik weer de gegevens boven vraag ' + ctxNr + '.' : papier(q.ctx), { alineaOpties: { keepNext: true, spacing: { before: 240, after: 60 } } }));
         const p = M.maxP(q);
         deel1.push(...await blokken(papier(q.q), { inspring: IN, voor: [tekst((i + 1) + '\t', { bold: true }), tekst('(' + p + 'p)  ', { size: 18, color: GRIJS })],
@@ -266,10 +271,10 @@
       const voet = new D.Footer({ children: [new D.Paragraph({ alignment: D.AlignmentType.CENTER, children: [
         new D.TextRun({ children: ['Oefenlab · jtreinders.nl · bladzijde ', D.PageNumber.CURRENT], font: FONT, size: 16, color: GRIJS })] })] });
       const deel = children => ({ properties: { page: { size: { width: 11906, height: 16838 }, margin: { top: 1000, bottom: 1000, left: 1130, right: 1130 } } }, footers: { default: voet }, children });
-      const doc = new D.Document({ creator: 'Oefenlab – jtreinders.nl', title: 'Oefentoets ' + bank.titel,
+      const doc = new D.Document({ creator: 'Oefenlab – jtreinders.nl', title: naam,
         styles: { default: { document: { run: { font: FONT, size: 22, language: { value: 'nl-NL' } } } } },
         sections: M.antwoorden ? [deel(deel1), deel(deel2)] : [deel(deel1)] });
-      return { blob: await D.Packer.toBlob(doc), naam: ('Oefentoets ' + bank.titel + ' ' + M.niveau).replace(/[^\p{L}\p{N} ._-]+/gu, ' ').replace(/ +/g, ' ').trim() + '.docx', beeldfouten: BEELDFOUTEN.n };
+      return { blob: await D.Packer.toBlob(doc), naam: (naam + ' ' + M.niveau).replace(/[^\p{L}\p{N} ._-]+/gu, ' ').replace(/ +/g, ' ').trim() + '.docx', beeldfouten: BEELDFOUTEN.n };
     } finally { gastheer.remove(); gastheer = null; }
   }
   function download({ blob, naam }) {

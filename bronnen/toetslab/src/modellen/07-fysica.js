@@ -56,10 +56,15 @@ K.meterFig=(bereik,tikken,aanwijzer)=>{
   const x=45+350*aanwijzer/tikken;return 'svg:'+s+`<path d="M${x-9} 140L${x} 114L${x+9} 140Z" class="fy-ink"/><text x="220" y="190" text-anchor="middle">kracht in N</text></svg>`;
 };
 const X=x=>48+x*32,Y=y=>360-y*32;K.project={X,Y,x:x=>(x-48)/32,y:y=>(360-y)/32};
+// Naam bij de pijlpunt, aan de buitenkant: zo staan de namen van twee pijlen niet over elkaar.
+function naam(u,v,dx,dy,label){
+  const links=dx<-.3,x=links?Math.max(60+label.length*8,u-8):Math.min(470-label.length*8,u+10),y=Math.max(25,v+(dy>.3?20:-10));
+  return `<text x="${x}" y="${y}"${links?' text-anchor="end"':''}>${E(label)}</text>`;
+}
 function arrow(a,b,cls='fy-kracht',label=''){
   const x=X(a[0]),y=Y(a[1]),u=X(b[0]),v=Y(b[1]),d=Math.hypot(u-x,v-y);if(d<1e-8)return '';
   const dx=(u-x)/d,dy=(v-y)/d,size=Math.min(12,d*.4),bx=u-dx*size,by=v-dy*size;
-  return `<g class="${cls}"><path d="M${x} ${y}L${u} ${v}"/><polygon points="${u},${v} ${bx-dy*size*.45},${by+dx*size*.45} ${bx+dy*size*.45},${by-dx*size*.45}"/></g>${label?`<text x="${Math.min(402,Math.max(60,(x+u)/2+12))}" y="${Math.max(25,(y+v)/2-10)}">${E(label)}</text>`:''}`;
+  return `<g class="${cls}"><path d="M${x} ${y}L${u} ${v}"/><polygon points="${u},${v} ${bx-dy*size*.45},${by+dx*size*.45} ${bx+dy*size*.45},${by-dx*size*.45}"/></g>${label?naam(u,v,dx,dy,label):''}`;
 }
 K.pijlSVG=arrow;
 K.plot=(q,{antwoord=null,model=false,rooster=true}={})=>{
