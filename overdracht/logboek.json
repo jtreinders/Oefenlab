@@ -18583,5 +18583,25 @@
       "geschiedenis/middeleeuwen/index.html",
       "geschiedenis/middeleeuwen/kern.js"
     ]
+  },
+  {
+    "id": "oefenblad-word-per-leerdoel",
+    "publicatiedatum": null,
+    "titel": "Maak je eigen oefenblad in Word",
+    "omschrijving": "Bij zes labs over krachten, bij Voortplanting en bij Hart en bloedsomloop vind je onder Oefenen een link naar de oefentoets. Je kunt er ook leerdoelen aanvinken en extra vragen downloaden in Word, met of zonder antwoorden. Er zijn 150 nieuwe vragen bij.",
+    "vak": "natuurkunde",
+    "lab": "natuurkunde/krachten/krachten-samenstellen.html",
+    "onderdeel": null,
+    "url": null,
+    "type": "nieuw",
+    "prs": [
+      2982
+    ],
+    "status": "concept",
+    "publicatiebewijs": null,
+    "bewijsbestanden": [
+      "gedeeld/meer-oefenen.js",
+      "toetslab/oefenblad.html"
+    ]
   }
 ]
