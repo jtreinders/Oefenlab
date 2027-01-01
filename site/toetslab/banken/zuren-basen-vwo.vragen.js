@@ -67,6 +67,12 @@ TOETSLAB.add({
  {id:'zbv27',rtti:'T2',ld:'zwak',type:'getal',q:'Bereken de pH van 0,10 M ammonia (298 K). Kb(NH₃) = 1,8·10⁻⁵.',a:11.13,tol:.01,fouten:[[2.87,'Dat is de pOH. pH = 14,00 − pOH.'],[13.00,'Ammoniak is een zwakke base: gebruik Kb.']],ftag:'pohph',uitleg:'[OH⁻] = √(1,8·10⁻⁵ × 0,10) = 1,3·10⁻³ M; pOH = 2,87; pH = 11,13.'},
  {id:'zbv28',rtti:'T1',ld:'zwak',type:'getal',q:'Bereken Kb van F⁻ als Kz(HF) = 6,3·10⁻⁴ (298 K).',a:1.6e-11,tol:.1e-11,fouten:[[6.3e-4,'Kz × Kb = Kw; Kb = Kw : Kz.']],uitleg:'Kb = 1,0·10⁻¹⁴ : 6,3·10⁻⁴ = 1,6·10⁻¹¹.'},
  {id:'zbv29',rtti:'I',ld:'zwak',type:'mc',q:'Bij een titratie van een zwak zuur met natronloog meet je op het halve-equivalentiepunt pH = 4,74. Wat is Kz van het zuur?',opts:['1,8·10⁻⁵','4,74','1,8·10⁻¹⁰','5,5·10⁴'],a:0,uitleg:'Op het halve-equivalentiepunt is [HZ] = [Z⁻], dus pH = pKz: Kz = 10⁻⁴·⁷⁴ = 1,8·10⁻⁵.'},
+ {id:'bij1',rtti:"T2",ld:"bronsted",type:"mc",q:"Wat is de geconjugeerde base van HSO₄⁻?",opts:["SO₄²⁻", "H₂SO₄", "HSO₃⁻", "OH⁻"],a:0,uitleg:"Een geconjugeerde base heeft één H⁺ minder."},
+ {id:'bij2',rtti:"T2",ld:"sterkzwak",type:"getal",q:"In 0,10 M van een zwak zuur HZ is 2,0 % geïoniseerd. Bereken [H₃O⁺] in mol/L.",a:0.002,tol:2e-05,eenheid:"mol/L",fouten:[[0.1, "Dat zou gelden voor een sterk zuur."]],uitleg:"0,10 × 0,020 = 0,0020 mol/L."},
+ {id:'bij3',rtti:"T2",ld:"zouten",type:"mc",q:"Welke zoutoplossing heeft een pH van ongeveer 7?",opts:["KNO₃", "Na₂CO₃", "NH₄Cl", "NaF"],a:0,uitleg:"K⁺ en NO₃⁻ reageren niet met water. CO₃²⁻ en F⁻ zijn zwakke basen, NH₄⁺ is een zwak zuur."},
+ {id:'bij4',rtti:"T2",ld:"reactie",type:"mc",q:"Je voegt een overmaat zoutzuur toe aan een oplossing van Na₃PO₄. Welk fosfaatdeeltje overheerst aan het eind?",opts:["H₃PO₄", "HPO₄²⁻", "PO₄³⁻", "H₂PO₄⁻"],a:0,uitleg:"Bij een overmaat sterk zuur neemt PO₄³⁻ drie H⁺-ionen op."},
+ {id:'bij5',rtti:"T2",ld:"rekenen",type:"getal",q:"Je verdunt 10 mL 0,10 M zoutzuur tot 1,0 L. Bereken de pH.",a:3,tol:0.02,eenheid:"",fouten:[[1, "Dat is de pH vóór het verdunnen."]],uitleg:"[H₃O⁺] = 0,0010 / 1,0 = 1,0·10⁻³ M, dus de pH is 3,00."},
+ {id:'bij6',rtti:"T2",ld:"zwak",type:"getal",q:"Een oplossing van 0,20 M van een zwak zuur heeft pH 3,00. Bereken Kz. Geef het getal vóór × 10⁻⁶.",a:5.02513,tol:0.06,eenheid:"× 10⁻⁶",uitleg:"[H₃O⁺] = [Z⁻] = 1,0·10⁻³. Kz = (1,0·10⁻³)² / (0,20 − 0,001) = 5,0·10⁻⁶. Je vult dus 5,0 in."}
  ]
 });
 })();

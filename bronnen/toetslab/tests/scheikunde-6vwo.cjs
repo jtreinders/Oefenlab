@@ -30,6 +30,10 @@ const BANKEN={
     ez12:[12/4.0,'mmol/min'], ez13:[2**((35-15)/10),'keer'],
   },
 };
+/* Vragen die met voeg_vragen_toe.py zijn toegevoegd: de sommen staan per bank in nagerekend.json. */
+const SOMMEN=JSON.parse(fs.readFileSync(path.join(__dirname,'nagerekend.json'),'utf8'));
+const bereken=som=>new Function('log10','return '+som)(Math.log10);
+
 function laad(ID){
   const opslag=new Map(), elementen=new Map();
   function element(id){
@@ -68,6 +72,7 @@ function goed(q,reken){
 }
 
 for(const [ID,reken] of Object.entries(BANKEN)){
+for(const q of laad(ID).bank.vragen){const som=(SOMMEN[ID]||{})[q.id];if(som)reken[q.id]=[bereken(som),q.eenheid];}
 test(ID+': de bank laadt met geldige vragen, leerdoelen en lablinks',()=>{
   const {bank,run}=laad(ID);
   assert.ok(bank,'bank geladen');

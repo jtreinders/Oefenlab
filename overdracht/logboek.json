@@ -18663,5 +18663,24 @@
     "bewijsbestanden": [
       "gedeeld/meer-oefenen.js"
     ]
+  },
+  {
+    "id": "oefenblad-word-scheikunde",
+    "publicatiedatum": null,
+    "titel": "Extra vragen en oefenbladen bij scheikunde",
+    "omschrijving": "Onder Oefenen vind je nu bij alle scheikundelabs een oefenblad in Word. Je vinkt de leerdoelen aan die je wilt oefenen. Er zijn bijna 400 nieuwe vragen, ook in de oefentoetsen.",
+    "vak": "scheikunde",
+    "lab": "scheikunde/redox/",
+    "onderdeel": null,
+    "url": null,
+    "type": "nieuw",
+    "prs": [
+      2989
+    ],
+    "status": "concept",
+    "publicatiebewijs": null,
+    "bewijsbestanden": [
+      "gedeeld/meer-oefenen.js"
+    ]
   }
 ]

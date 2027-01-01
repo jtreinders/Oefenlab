@@ -34,6 +34,11 @@ TOETSLAB.add({
  {id:'or13',rtti:'T1',ld:'ox',type:'mc',q:'Wat ontstaat bij de oxidatie van propaan-2-ol?',opts:['propanon','propanal','propaanzuur','er gebeurt niets'],a:0,uitleg:'Een secundair alkanol wordt een keton.'},
  {id:'or14',rtti:'T2',ld:'ox',type:'mc',q:'Welk alkanol wordt niet geoxideerd door aangezuurd kaliumdichromaat?',opts:['2-methylpropaan-2-ol','propaan-1-ol','butaan-2-ol','ethanol'],a:0,uitleg:'Een tertiair alkanol heeft geen H aan het C-atoom met de OH.'},
  {id:'or15',rtti:'T1',ld:'ox',type:'mc',q:'Ethanol wordt volledig geoxideerd. Wat ontstaat er uiteindelijk?',opts:['ethaanzuur','ethanal','ethaan','etheen'],a:0,uitleg:'Primair alkanol → aldehyde (ethanal) → alkaanzuur (ethaanzuur, azijnzuur).'},
+ {id:'bij1',rtti:"T2",ld:"type",type:"mc",q:"Wat voor reactie is de omzetting van een ester en water in een zuur en een alkanol?",opts:["hydrolyse", "additie", "condensatie", "kraken"],a:0,uitleg:"Water splitst de ester. De omgekeerde reactie is een condensatie."},
+ {id:'bij2',rtti:"T2",ld:"add",type:"mc",q:"Propeen reageert met Cl₂. Welk product ontstaat door additie?",opts:["1,2-dichloorpropaan", "1,3-dichloorpropaan", "1-chloorpropaan", "2,2-dichloorpropaan"],a:0,uitleg:"De Cl-atomen komen aan de twee C-atomen van de dubbele binding."},
+ {id:'bij3',rtti:"T2",ld:"krak",type:"mc",q:"Waarom ontstaat er bij het kraken van een alkaan altijd ook een alkeen?",opts:["Er zijn te weinig H-atomen om alle brokstukken te verzadigen.", "Er komt zuurstof bij.", "De temperatuur is te laag.", "Alkenen hebben een hoger kookpunt."],a:0,uitleg:"Een binding C–C breekt zonder dat er H-atomen bij komen."},
+ {id:'bij4',rtti:"T1",ld:"ox",type:"mc",q:"Welke stof ontstaat als eerste bij de oxidatie van propaan-1-ol?",opts:["propanal", "propanon", "propaanzuur", "propeen"],a:0,uitleg:"Een primair alkanol wordt eerst een alkanal. Daarna kan het verder oxideren tot een zuur."},
+ {id:'bij5',rtti:"T2",ld:"ox",type:"mc",q:"Je wilt propanal maken uit propaan-1-ol en voorkomen dat het verder oxideert. Wat doe je?",opts:["het propanal meteen afdestilleren", "extra oxidator toevoegen", "lang koken met terugvloeikoeling", "water toevoegen"],a:0,uitleg:"Propanal heeft een lager kookpunt dan het alkanol, want het vormt onderling geen waterstofbruggen."}
  ]
 });
 })();

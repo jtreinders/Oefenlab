@@ -47,7 +47,7 @@ def getal(ld, rtti, q, a, eenheid, uitleg, tol=None, fout=None, **k):
     for f, t in fout or []:
         if abs(f - a) <= tol: fouten.append(f'{huidig}: foutantwoord {f} valt binnen de marge bij: {q}')
     schoon = lambda x: int(x) if float(x).is_integer() and abs(x) < 1e15 else float(f'{x:.6g}')
-    voeg(ld, rtti, 'getal', q, dict(a=schoon(a), tol=schoon(max(tol, abs(a) * 1e-6)), eenheid=eenheid,
+    voeg(ld, rtti, 'getal', q, dict(reken=True, a=schoon(a), tol=schoon(max(tol, abs(a) * 1e-6)), eenheid=eenheid,
          **(dict(fouten=[[schoon(f), t] for f, t in fout]) if fout else {})), uitleg, **k)
 
 def main():
@@ -59,7 +59,7 @@ def main():
     nieuw, reken = {}, json.loads(REKEN.read_text(encoding='utf-8')) if REKEN.exists() else {}
     for naam, rij in regels.items():
         pad = BANKEN / f'{naam}.vragen.js'; t = pad.read_text(encoding='utf-8')
-        einden = list(re.finditer(r',?\s*\n\s*\]\s*,?\s*\n\s*\}\);', t))
+        einden = list(re.finditer(r',?\s*\n\s*\]\)?\s*,?\s*\n\s*\}\);', t))
         if len(einden) != 1: fouten.append(f'{naam}: einde van de vragenlijst niet gevonden'); continue
         n = max([int(x) for x in re.findall(r"id: ?['\"]bij(\d+)['\"]", t)] + [0]); uit = []
         zwaar = 'moeilijkheid:' in t
@@ -71,7 +71,7 @@ def main():
             if d['type'] == 'getal' and re.search(r'[a-z*/+-]', sommen[d['q']].lstrip('-').replace('e', '')): reken.setdefault(naam, {})[f'bij{n}'] = sommen[d['q']]
             uit.append(f" {{id:'bij{n}'," + ','.join(f'{k}:{js(v)}' for k, v in d.items()) + '}')
         i = einden[0]; kern = re.sub(r'^,?', '', i[0], count=1)
-        nieuw[pad] = t[:i.start()] + ',\n' + ',\n'.join(uit) + kern + t[i.end():]
+        nieuw[pad] = t[:i.start()] + ('\n' if t[:i.start()].endswith('[') else ',\n') + ',\n'.join(uit) + kern + t[i.end():]
     if fouten: print('\n'.join(fouten)); sys.exit(1)
     if '--proef' not in sys.argv:
         for pad, t in nieuw.items(): pad.write_text(t, encoding='utf-8')
