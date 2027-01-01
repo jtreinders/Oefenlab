@@ -1,0 +1,118 @@
+{
+  "base_sha": "b4b7c410a7edda60c34ea40cb029f2504c733919a4f65dbea3ba043c200b709e",
+  "candidate_sha": "25ef98283bf216b3d90ccc0ffbec32dfe7db76eabb6574c1b9dc8779c592b22c",
+  "before_bytes": 1217614,
+  "after_bytes": 1224279,
+  "objects_before": 33,
+  "objects_after": 35,
+  "source_hashes": {
+    "NDW-H1-H2-Groningen.json": "77ccc216717f84cd4524852304fccf7a38c9297e510bfd1645081780eb86326e",
+    "Middelberterweg-reg-NDW.json": "943a335239f69ed6f70950de7447b862cd95501ac6a4e5ebf282f7e077822502",
+    "grond.json": "1ce1527a738a52d621c514cd52adbc1936d99419cb3f0834d6b2c2b7239e4e0c",
+    "Middelberterweg-reg-wegdeel.json": "9a21d2d09f4c728a34f6e0452f5b53f73339a8334e691449f928366ae395f221",
+    "Middelberterweg-reg-waterdeel.json": "ff033b8d724efe2cd579f4ed1d6b7fc967bf8cf6bd937dc3806e2aa35dbd0318",
+    "net.bin": "1aefe01473596b0052260e4427ab35d674fe445bd43f9dbe11ed0dabae99de1c"
+  },
+  "source_record_ids": [
+    [
+      "07e3eccf-04c8-4b8d-aee1-6c46bd34de47",
+      "H2",
+      0,
+      [
+        238177.465,
+        583129.071
+      ]
+    ],
+    [
+      "adaa2275-6fd7-439e-9d7e-bd3e4ee70dd8",
+      "H1",
+      180,
+      [
+        238177.509,
+        583129.177
+      ]
+    ],
+    [
+      "d0b9eb78-9071-4923-aea5-85c64dc94c6a",
+      "H1",
+      180,
+      [
+        238185.386,
+        583131.053
+      ]
+    ]
+  ],
+  "clusters": [
+    {
+      "cluster": "West",
+      "rd": [
+        238177.487,
+        583129.124
+      ],
+      "faces": [
+        [
+          "H2",
+          0,
+          false
+        ],
+        [
+          "H1",
+          180,
+          false
+        ]
+      ],
+      "rectangles": [
+        185,
+        145
+      ],
+      "triangle_counts": {
+        "metaal": 12,
+        "verf": 660
+      },
+      "road_distance_panel_BGT": 1.0882867182417963,
+      "water_distance_panel_BGT": 0.89784906114239,
+      "road_distance_panel_game": 1.0281409264507462,
+      "water_distance_panel_game": 0.8994996759523086,
+      "raw_mesh_ground_z": 0,
+      "native_rendered_ground_z": -0.09,
+      "panel_over_green_plan_m2": 0.01328558559544439,
+      "pole_over_green_m2": 0.0
+    },
+    {
+      "cluster": "Oost",
+      "rd": [
+        238185.386,
+        583131.053
+      ],
+      "faces": [
+        [
+          "H1",
+          180,
+          false
+        ],
+        [
+          "H1",
+          0,
+          true
+        ]
+      ],
+      "rectangles": [
+        145,
+        5
+      ],
+      "triangle_counts": {
+        "metaal": 12,
+        "verf": 300
+      },
+      "road_distance_panel_BGT": 0.6291372087391471,
+      "water_distance_panel_BGT": 0.06489088501380577,
+      "road_distance_panel_game": 0.6247810556973205,
+      "water_distance_panel_game": 0.059780811588283876,
+      "raw_mesh_ground_z": 0,
+      "native_rendered_ground_z": -0.09,
+      "panel_over_green_plan_m2": 0.0,
+      "pole_over_green_m2": 0.0
+    }
+  ],
+  "limitations": "Visual only from exact existing H1/H2 artwork, raster adapted into cm geometry; two poles, three sign faces, east grey back, no fabricated H2/A1/A2, no changes to net/legal/physics. Source type/name/direction verified, size and layout illustrative, full legal context missing: hold publication pending traffic review."
+}

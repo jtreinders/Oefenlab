@@ -1,0 +1,619 @@
+{
+  "original_rd": [
+    {
+      "type": "Feature",
+      "id": "07e3eccf-04c8-4b8d-aee1-6c46bd34de47",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          238177.465,
+          583129.071
+        ]
+      },
+      "properties": {
+        "rvvCode": "H2",
+        "supplementarySigns": [],
+        "externalReferences": [],
+        "privateProperty": false,
+        "missingRoadSection": false,
+        "conditions": {
+          "restrictions": {},
+          "exemptions": []
+        },
+        "bearing": 0,
+        "blackCode": "Groningen",
+        "countyCode": "GM0014",
+        "countyName": "Groningen",
+        "drivingDirection": "BACK",
+        "fraction": 0.3383003,
+        "lastModifiedOn": "2022-09-07",
+        "nwbVersion": "2026-09-01",
+        "placement": "ALONG",
+        "registeredOn": "2016-10-25",
+        "roadSectionId": 601717297
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "adaa2275-6fd7-439e-9d7e-bd3e4ee70dd8",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          238177.509,
+          583129.177
+        ]
+      },
+      "properties": {
+        "rvvCode": "H1",
+        "supplementarySigns": [],
+        "externalReferences": [],
+        "privateProperty": false,
+        "missingRoadSection": false,
+        "conditions": {
+          "restrictions": {},
+          "exemptions": []
+        },
+        "bearing": 180,
+        "blackCode": "Groningen",
+        "countyCode": "GM0014",
+        "countyName": "Groningen",
+        "drivingDirection": "FORTH",
+        "fraction": 0.3380652,
+        "lastModifiedOn": "2022-09-07",
+        "nwbVersion": "2026-09-01",
+        "placement": "ALONG",
+        "registeredOn": "2016-10-25",
+        "roadSectionId": 601717297
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "d0b9eb78-9071-4923-aea5-85c64dc94c6a",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          238185.386,
+          583131.053
+        ]
+      },
+      "properties": {
+        "rvvCode": "H1",
+        "supplementarySigns": [],
+        "externalReferences": [],
+        "privateProperty": false,
+        "missingRoadSection": false,
+        "conditions": {
+          "restrictions": {},
+          "exemptions": []
+        },
+        "bearing": 180,
+        "blackCode": "Groningen",
+        "countyCode": "GM0014",
+        "countyName": "Groningen",
+        "drivingDirection": "FORTH",
+        "fraction": 0.3374108,
+        "lastModifiedOn": "2022-09-07",
+        "nwbVersion": "2026-09-01",
+        "placement": "ALONG",
+        "registeredOn": "2016-10-25",
+        "roadSectionId": 601717297
+      }
+    }
+  ],
+  "current_records": [
+    {
+      "type": "Feature",
+      "id": "07e3eccf-04c8-4b8d-aee1-6c46bd34de47",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          6.6327538091698,
+          53.228290701822
+        ]
+      },
+      "properties": {
+        "rvvCode": "H2",
+        "supplementarySigns": [],
+        "externalReferences": [],
+        "privateProperty": false,
+        "missingRoadSection": false,
+        "conditions": {
+          "restrictions": {},
+          "exemptions": []
+        },
+        "bearing": 0,
+        "blackCode": "Groningen",
+        "countyCode": "GM0014",
+        "countyName": "Groningen",
+        "drivingDirection": "BACK",
+        "fraction": 0.3383003,
+        "lastModifiedOn": "2022-09-07",
+        "nwbVersion": "2026-09-01",
+        "placement": "ALONG",
+        "registeredOn": "2016-10-25",
+        "roadSectionId": 601717297
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "2d7313ca-189a-411d-8abb-4075fcc316e0",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          6.6327584121973,
+          53.228289854254
+        ]
+      },
+      "properties": {
+        "rvvCode": "A1",
+        "supplementarySigns": [],
+        "externalReferences": [],
+        "privateProperty": false,
+        "missingRoadSection": false,
+        "conditions": {
+          "restrictions": {},
+          "exemptions": []
+        },
+        "bearing": 0,
+        "blackCode": "60",
+        "countyCode": "GM0014",
+        "countyName": "Groningen",
+        "drivingDirection": "BACK",
+        "fraction": 0.3386689,
+        "lastModifiedOn": "2024-11-04",
+        "nwbVersion": "2026-09-01",
+        "placement": "ALONG",
+        "registeredOn": "2016-10-25",
+        "roadSectionId": 601717297,
+        "zoneCode": "BEGIN"
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "9928821b-0b87-4bfc-ba89-297f7b767c64",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          6.6328693918023,
+          53.228305803563
+        ]
+      },
+      "properties": {
+        "rvvCode": "A1",
+        "supplementarySigns": [],
+        "externalReferences": [],
+        "privateProperty": false,
+        "missingRoadSection": false,
+        "conditions": {
+          "restrictions": {},
+          "exemptions": []
+        },
+        "bearing": 0,
+        "blackCode": "60",
+        "countyCode": "GM0014",
+        "countyName": "Groningen",
+        "drivingDirection": "BACK",
+        "fraction": 0.3377033,
+        "lastModifiedOn": "2024-11-04",
+        "nwbVersion": "2026-09-01",
+        "placement": "ALONG",
+        "registeredOn": "2016-10-25",
+        "roadSectionId": 601717297,
+        "zoneCode": "BEGIN"
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "adaa2275-6fd7-439e-9d7e-bd3e4ee70dd8",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          6.6327544953464,
+          53.228291647264
+        ]
+      },
+      "properties": {
+        "rvvCode": "H1",
+        "supplementarySigns": [],
+        "externalReferences": [],
+        "privateProperty": false,
+        "missingRoadSection": false,
+        "conditions": {
+          "restrictions": {},
+          "exemptions": []
+        },
+        "bearing": 180,
+        "blackCode": "Groningen",
+        "countyCode": "GM0014",
+        "countyName": "Groningen",
+        "drivingDirection": "FORTH",
+        "fraction": 0.3380652,
+        "lastModifiedOn": "2022-09-07",
+        "nwbVersion": "2026-09-01",
+        "placement": "ALONG",
+        "registeredOn": "2016-10-25",
+        "roadSectionId": 601717297
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "b8fb0b14-08ab-4351-85b3-06f8f5a167fe",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          6.6327585160069,
+          53.228290338445
+        ]
+      },
+      "properties": {
+        "rvvCode": "A2",
+        "supplementarySigns": [],
+        "externalReferences": [],
+        "privateProperty": false,
+        "missingRoadSection": false,
+        "conditions": {
+          "restrictions": {},
+          "exemptions": []
+        },
+        "bearing": 180,
+        "blackCode": "60",
+        "countyCode": "GM0014",
+        "countyName": "Groningen",
+        "drivingDirection": "FORTH",
+        "fraction": 0.338541,
+        "lastModifiedOn": "2022-09-07",
+        "nwbVersion": "2026-09-01",
+        "placement": "ALONG",
+        "registeredOn": "2016-10-25",
+        "roadSectionId": 601717297,
+        "zoneCode": "END"
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "ccd7d6e4-c82b-4f27-b96a-856872947be3",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          6.6326558555228,
+          53.228579662195
+        ]
+      },
+      "properties": {
+        "rvvCode": "J3",
+        "supplementarySigns": [],
+        "externalReferences": [],
+        "privateProperty": false,
+        "missingRoadSection": false,
+        "conditions": {
+          "restrictions": {},
+          "exemptions": []
+        },
+        "bearing": 180,
+        "countyCode": "GM0014",
+        "countyName": "Groningen",
+        "drivingDirection": "FORTH",
+        "fraction": 0.2567039,
+        "lastModifiedOn": "2022-09-07",
+        "nwbVersion": "2026-09-01",
+        "placement": "ALONG",
+        "registeredOn": "2021-08-27",
+        "roadSectionId": 601717297
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "d0b9eb78-9071-4923-aea5-85c64dc94c6a",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          6.6328729086074,
+          53.228307276782
+        ]
+      },
+      "properties": {
+        "rvvCode": "H1",
+        "supplementarySigns": [],
+        "externalReferences": [],
+        "privateProperty": false,
+        "missingRoadSection": false,
+        "conditions": {
+          "restrictions": {},
+          "exemptions": []
+        },
+        "bearing": 180,
+        "blackCode": "Groningen",
+        "countyCode": "GM0014",
+        "countyName": "Groningen",
+        "drivingDirection": "FORTH",
+        "fraction": 0.3374108,
+        "lastModifiedOn": "2022-09-07",
+        "nwbVersion": "2026-09-01",
+        "placement": "ALONG",
+        "registeredOn": "2016-10-25",
+        "roadSectionId": 601717297
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "d92ba452-8ee1-4aaa-bac9-830cfbe05341",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          6.6328693201032,
+          53.228306433359
+        ]
+      },
+      "properties": {
+        "rvvCode": "A2",
+        "supplementarySigns": [],
+        "externalReferences": [],
+        "privateProperty": false,
+        "missingRoadSection": false,
+        "conditions": {
+          "restrictions": {},
+          "exemptions": []
+        },
+        "bearing": 180,
+        "countyCode": "GM0014",
+        "countyName": "Groningen",
+        "drivingDirection": "FORTH",
+        "fraction": 0.3375309,
+        "lastModifiedOn": "2022-09-07",
+        "nwbVersion": "2026-09-01",
+        "placement": "ALONG",
+        "registeredOn": "2016-10-25",
+        "roadSectionId": 601717297,
+        "zoneCode": "END"
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "e37f39f9-db66-4b53-b358-63732739f684",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          6.6326565051938,
+          53.228579340927
+        ]
+      },
+      "properties": {
+        "rvvCode": "B5",
+        "supplementarySigns": [
+          {
+            "signCode": "OB401",
+            "index": 0,
+            "externalReferences": [],
+            "text": "50m"
+          }
+        ],
+        "externalReferences": [],
+        "privateProperty": false,
+        "missingRoadSection": false,
+        "conditions": {
+          "restrictions": {},
+          "exemptions": []
+        },
+        "bearing": 180,
+        "countyCode": "GM0014",
+        "countyName": "Groningen",
+        "drivingDirection": "FORTH",
+        "fraction": 0.2568145,
+        "lastModifiedOn": "2023-12-03",
+        "nwbVersion": "2026-09-01",
+        "placement": "ALONG",
+        "registeredOn": "2021-08-27",
+        "roadSectionId": 601717297
+      }
+    }
+  ],
+  "current_query": {
+    "area": "Middelberterweg-reg",
+    "rd_center": [
+      238181,
+      583130
+    ],
+    "bbox_rd": [
+      238126,
+      583075,
+      238236,
+      583185
+    ],
+    "source": "NDW",
+    "retrieval": "2026-12-29",
+    "file": "Middelberterweg-reg-NDW.json",
+    "license": "CC0 tenzij anders vermeld",
+    "count": 9,
+    "content_crs": "http://www.opengis.net/def/crs/OGC/1.3/CRS84",
+    "url": "https://data.ndw.nu/api/rest/static-road-data/traffic-signs/v5/current-state?bbox=6.631966534850937%2C53.22781131285097%2C6.633641841941134%2C53.22878243493185&status=PLACED",
+    "http_status": 200
+  },
+  "measurements": [
+    {
+      "name": "Middelberterweg-reg",
+      "model_id": 13704,
+      "road_length": 404.34336928374745,
+      "center_s": 136.67107325726326,
+      "center_rd": [
+        238181.99201824403,
+        583130.205245154
+      ],
+      "model_speed": 30,
+      "camera_proposals": [
+        {
+          "rd": [
+            238175.55794655444,
+            583159.502792846
+          ],
+          "s_m": 106.67107325726326,
+          "model_q": 27408,
+          "camera_bearing_deg": 166.42956561526947
+        },
+        {
+          "rd": [
+            238187.9974721681,
+            583100.8126391596
+          ],
+          "s_m": 237.6722960264842,
+          "model_q": 27409,
+          "camera_bearing_deg": 348.6900675258729
+        }
+      ],
+      "nearest_bgt": {
+        "wegdeel": [
+          {
+            "id": "G0014.abb0a1d9d638dd5ae053660013ac4ee7",
+            "afstand_m": 0.0,
+            "functie": "rijbaan lokale weg",
+            "type": null,
+            "plus_type": null,
+            "fysiek_voorkomen": "gesloten verharding",
+            "plus_fysiek_voorkomen": "asfalt",
+            "relative_height": 0,
+            "area_m2": 46.26560557249286,
+            "publication": "2025-12-02T13:04:36Z"
+          },
+          {
+            "id": "G0014.abb0a1d9d643dd5ae053660013ac4ee7",
+            "afstand_m": 0.7812349447893903,
+            "functie": "rijbaan lokale weg",
+            "type": null,
+            "plus_type": null,
+            "fysiek_voorkomen": "gesloten verharding",
+            "plus_fysiek_voorkomen": "asfalt",
+            "relative_height": 0,
+            "area_m2": 246.55498599857674,
+            "publication": "2025-12-02T13:04:36Z"
+          },
+          {
+            "id": "G0014.404f925c8dc30015e053660013ac6945",
+            "afstand_m": 9.82667526069421,
+            "functie": "rijbaan lokale weg",
+            "type": null,
+            "plus_type": null,
+            "fysiek_voorkomen": "gesloten verharding",
+            "plus_fysiek_voorkomen": "asfalt",
+            "relative_height": 0,
+            "area_m2": 169.93614299991168,
+            "publication": "2025-12-02T13:04:36Z"
+          }
+        ],
+        "ondersteunendwegdeel": [
+          {
+            "id": "G0014.44f8b25fe13e5d17e0646805ca8c8e88",
+            "afstand_m": 1.9040407268310544,
+            "functie": "berm",
+            "type": null,
+            "plus_type": null,
+            "fysiek_voorkomen": "groenvoorziening",
+            "plus_fysiek_voorkomen": "struikrozen",
+            "relative_height": 0,
+            "area_m2": 17.95631601921923,
+            "publication": "2025-12-02T13:04:36Z"
+          },
+          {
+            "id": "G0014.44f8b25fe1405d17e0646805ca8c8e88",
+            "afstand_m": 2.5283742191640473,
+            "functie": "berm",
+            "type": null,
+            "plus_type": null,
+            "fysiek_voorkomen": "groenvoorziening",
+            "plus_fysiek_voorkomen": "gras- en kruidachtigen",
+            "relative_height": 0,
+            "area_m2": 89.20936500199605,
+            "publication": "2025-12-02T13:04:36Z"
+          },
+          {
+            "id": "G0014.44f8b25fe13f5d17e0646805ca8c8e88",
+            "afstand_m": 3.0736022814584647,
+            "functie": "berm",
+            "type": null,
+            "plus_type": null,
+            "fysiek_voorkomen": "groenvoorziening",
+            "plus_fysiek_voorkomen": "struikrozen",
+            "relative_height": 0,
+            "area_m2": 13.125760558468755,
+            "publication": "2025-12-02T13:04:36Z"
+          }
+        ],
+        "begroeidterreindeel": [
+          {
+            "id": "G0014.d552a40373523118e0546805ca8c8e88",
+            "afstand_m": 7.019146068363791,
+            "functie": null,
+            "type": null,
+            "plus_type": null,
+            "fysiek_voorkomen": "bouwland",
+            "plus_fysiek_voorkomen": "braakliggend",
+            "relative_height": 0,
+            "area_m2": 64493.08394099935,
+            "publication": "2025-03-13T14:01:56Z"
+          },
+          {
+            "id": "L0001.4d69cc0860ad4b7aa1c3d54815f9f927",
+            "afstand_m": 7.508162225182869,
+            "functie": null,
+            "type": null,
+            "plus_type": null,
+            "fysiek_voorkomen": "bouwland",
+            "plus_fysiek_voorkomen": "braakliggend",
+            "relative_height": 0,
+            "area_m2": 21655.475495559047,
+            "publication": "2026-08-14T09:09:39Z"
+          },
+          {
+            "id": "L0001.c0a14cd7fa1d4dc2aa240554cff5ce3d",
+            "afstand_m": 7.670102541697752,
+            "functie": null,
+            "type": null,
+            "plus_type": null,
+            "fysiek_voorkomen": "bouwland",
+            "plus_fysiek_voorkomen": null,
+            "relative_height": 0,
+            "area_m2": 15020.588932338213,
+            "publication": "2016-11-22T13:48:23Z"
+          }
+        ],
+        "waterdeel": [
+          {
+            "id": "G0014.404f925ac3150015e053660013ac6945",
+            "afstand_m": 5.014752500584578,
+            "functie": null,
+            "type": "waterloop",
+            "plus_type": "sloot",
+            "fysiek_voorkomen": null,
+            "plus_fysiek_voorkomen": null,
+            "relative_height": 0,
+            "area_m2": 66.80570731252737,
+            "publication": "2020-01-17T15:57:07Z"
+          },
+          {
+            "id": "G0014.090635717fa2378ae0646805ca8c8e88",
+            "afstand_m": 5.073207513723042,
+            "functie": null,
+            "type": "waterloop",
+            "plus_type": "sloot",
+            "fysiek_voorkomen": null,
+            "plus_fysiek_voorkomen": null,
+            "relative_height": 0,
+            "area_m2": 26.86077312689099,
+            "publication": "2025-03-13T14:01:56Z"
+          },
+          {
+            "id": "G0014.404f925c3b530015e053660013ac6945",
+            "afstand_m": 7.18998484004406,
+            "functie": null,
+            "type": "waterloop",
+            "plus_type": "sloot",
+            "fysiek_voorkomen": null,
+            "plus_fysiek_voorkomen": null,
+            "relative_height": 0,
+            "area_m2": 582.4743289737551,
+            "publication": "2019-12-13T17:02:16Z"
+          }
+        ],
+        "overbruggingsdeel": []
+      }
+    }
+  ]
+}

@@ -1,0 +1,134 @@
+{
+  "N-390": {
+    "direction": "N",
+    "viewport": 390,
+    "distance_m": 160.125,
+    "seconds": 20.099999999999998,
+    "frames": 10,
+    "request_count": 29,
+    "only_changed_request": "gebouwen.bin",
+    "trajectory_exact": true,
+    "native_ground": [
+      {
+        "z": -0.09000000357627869,
+        "soort": "grond"
+      },
+      {
+        "z": -0.09000000357627869,
+        "soort": "grond"
+      }
+    ],
+    "fixed_obstacles": [
+      [],
+      []
+    ],
+    "target_call_delta": 3,
+    "target_triangle_delta": 324,
+    "target_texture_count": [
+      21,
+      21
+    ],
+    "errors": [],
+    "candidate": "25ef98283bf216b3d90ccc0ffbec32dfe7db76eabb6574c1b9dc8779c592b22c",
+    "after_directory": "N-after-390"
+  },
+  "N-1280": {
+    "direction": "N",
+    "viewport": 1280,
+    "distance_m": 160.125,
+    "seconds": 20.099999999999998,
+    "frames": 10,
+    "request_count": 29,
+    "only_changed_request": "gebouwen.bin",
+    "trajectory_exact": true,
+    "native_ground": [
+      {
+        "z": -0.09000000357627869,
+        "soort": "grond"
+      },
+      {
+        "z": -0.09000000357627869,
+        "soort": "grond"
+      }
+    ],
+    "fixed_obstacles": [
+      [],
+      []
+    ],
+    "target_call_delta": 4,
+    "target_triangle_delta": 984,
+    "target_texture_count": [
+      31,
+      30
+    ],
+    "errors": [],
+    "candidate": "25ef98283bf216b3d90ccc0ffbec32dfe7db76eabb6574c1b9dc8779c592b22c",
+    "after_directory": "N-final-1280"
+  },
+  "S-390": {
+    "direction": "S",
+    "viewport": 390,
+    "distance_m": 148.143,
+    "seconds": 20.16666666666666,
+    "frames": 10,
+    "request_count": 29,
+    "only_changed_request": "gebouwen.bin",
+    "trajectory_exact": true,
+    "native_ground": [
+      {
+        "z": -0.09000000357627869,
+        "soort": "grond"
+      },
+      {
+        "z": -0.09000000357627869,
+        "soort": "grond"
+      }
+    ],
+    "fixed_obstacles": [
+      [],
+      []
+    ],
+    "target_call_delta": 3,
+    "target_triangle_delta": 684,
+    "target_texture_count": [
+      20,
+      20
+    ],
+    "errors": [],
+    "candidate": "25ef98283bf216b3d90ccc0ffbec32dfe7db76eabb6574c1b9dc8779c592b22c",
+    "after_directory": "S-final-390"
+  },
+  "S-1280": {
+    "direction": "S",
+    "viewport": 1280,
+    "distance_m": 148.143,
+    "seconds": 20.16666666666666,
+    "frames": 10,
+    "request_count": 29,
+    "only_changed_request": "gebouwen.bin",
+    "trajectory_exact": true,
+    "native_ground": [
+      {
+        "z": -0.09000000357627869,
+        "soort": "grond"
+      },
+      {
+        "z": -0.09000000357627869,
+        "soort": "grond"
+      }
+    ],
+    "fixed_obstacles": [
+      [],
+      []
+    ],
+    "target_call_delta": 4,
+    "target_triangle_delta": 984,
+    "target_texture_count": [
+      25,
+      25
+    ],
+    "errors": [],
+    "candidate": "25ef98283bf216b3d90ccc0ffbec32dfe7db76eabb6574c1b9dc8779c592b22c",
+    "after_directory": "S-final-1280"
+  }
+}
