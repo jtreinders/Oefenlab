@@ -1,0 +1,51 @@
+{
+  "before": {
+    "status": "PASS",
+    "actual_distance_m": 598.533,
+    "simulated_seconds": 104.41666666666188,
+    "js_errors": [],
+    "missing_requests": []
+  },
+  "after": {
+    "status": "PASS",
+    "actual_distance_m": 598.533,
+    "simulated_seconds": 104.41666666666188,
+    "js_errors": [],
+    "missing_requests": []
+  },
+  "exact_trajectory": true,
+  "matching_frames": 14,
+  "requested_file_count": 38,
+  "changed_hashes": {
+    "amsterdam/kaart/2_3.bin": [
+      "3cf8a4d8f107b2254b8142b091154637645952a9d24b8a973c8461d142e21edc",
+      "0d87b318c5a9e8dbce5af6185ccdc343431bf721371fc4d0ad70187b295e4f41"
+    ]
+  },
+  "mesh_tests": {
+    "before": {
+      "checks": 180,
+      "intersections": 18,
+      "rays": [
+        2.5782948822427296,
+        2.581521111416898,
+        2.5912402904587823,
+        2.5815211114168974
+      ],
+      "ceiling_samples": 5,
+      "minimum_clearance": 48.06426661994536
+    },
+    "after": {
+      "checks": 180,
+      "intersections": 0,
+      "rays": [
+        18.631638354586872,
+        18.654952187165183,
+        null,
+        18.654952187165183
+      ],
+      "ceiling_samples": 5,
+      "minimum_clearance": 7.099999999999999
+    }
+  }
+}
