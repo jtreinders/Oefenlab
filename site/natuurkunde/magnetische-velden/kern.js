@@ -30,6 +30,8 @@ export const magneet = (t, {f = .4, N = 200} = {}) => {
 export const dynamo = (t, {f, N, B, A}) => ({hoek: 360 * f * t, F: flux(B, A, 360 * f * t), U: N * B * A * TAU * f * Math.sin(TAU * f * t)});
 
 /* ---------- leerpad ---------- */
+/* Tussenstappen die bij Zelfstandig vervallen; zie gedeeld/oefensteun.js. */
+export const TUSSEN = [/\|Bereken de oppervlakte/, /\|Hoe groot is de verandering van de flux/];
 export const LEVELS = [
   {id: 'draad', titel: 'Het veld van een draad', ex: 'rechterhand: duim = stroom', desc: 'Welke kant wijst het magnetische veld op?'},
   {id: 'spoel', titel: 'Het veld van een spoel', ex: 'vingers = stroom, duim = noord', desc: 'Zoek de noordpool en bepaal hoe sterk het veld is.'},

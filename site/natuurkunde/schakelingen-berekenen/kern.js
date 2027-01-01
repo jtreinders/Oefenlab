@@ -55,6 +55,8 @@ export const Rdraad = (rho, l, A) => rho * l / A;
 export const rhoTekst = (stof, nv) => nv === 'hv' ? `${Math.round(STOFFEN[stof] * 1000)}·10⁻⁹ Ω·m` : `${komma(STOFFEN[stof])} Ω·mm²/m`;
 
 /* ---------- leerpad ---------- */
+/* Tussenstappen die bij Zelfstandig vervallen; zie gedeeld/oefensteun.js. */
+export const TUSSEN = [/\|Welke (vorm van de )?formule/, /\|Wat is in een (serie|parallel)schakeling/, /^serie\|Hoe groot is de vervangingsweerstand/, /^parallel\|Hoe groot is de stroomsterkte door R_/, /^gemengd\|/, /\|Hoe groot is de weerstand van de hele/, /\|Wat weet je al/, /\|Wat gebeurt er met de weerstand/, /\|Hoe groot is de doorsnede/, /\|Hoeveel (mA|seconden) is dat/, /^condensator\|Hoe groot is de capaciteit in F/];
 export const LEVELS = [
   {id: 'ohm', titel: 'Eén weerstand', ex: 'U = I · R', desc: 'Reken met spanning, stroomsterkte en weerstand.', min: 'bb'},
   {id: 'serie', titel: 'Serieschakeling', ex: 'R = R_1 + R_2', desc: 'Alle weerstanden zitten achter elkaar.', min: 'bb'},

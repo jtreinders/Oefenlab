@@ -35,6 +35,8 @@ export function worp(v, hoek, h) {
 }
 
 /* ---------- opgaven ---------- */
+/* Tussenstappen die bij Zelfstandig vervallen; zie gedeeld/oefensteun.js. */
+export const TUSSEN = [/\|Hoe groot is het deel van de kracht/, /\|Bereken de bewegingsenergie/, /\|Hoe groot is de zwaarte-energie/, /^veer\|Bereken de veer(constante|energie)/, /\|Hoe groot is de motorkracht/, /^vermogen\|Bereken de snelheid/, /\|Hoeveel arbeid is er minstens/, /\|Bereken de verticale beginsnelheid/, /\|Hoeveel seconden duurt de val/];
 export const LEVELS = [
   {id: 'arbeid', titel: 'Arbeid onder een hoek', ex: 'W = F · s · cos α', desc: 'Trek een slee voort en bereken de arbeid.'},
   {id: 'remmen', titel: 'Arbeid en snelheid', ex: 'F · s = ½ · m · v²', desc: 'Van remkracht naar remweg.'},

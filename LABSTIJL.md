@@ -234,6 +234,23 @@ leerdoelen van het lab, en een oefenblad in Word waarvoor je zelf leerdoelen aan
   `node --test bronnen/toetslab/tests/oefenblad.cjs` controleert elke pagina met de kaart.
   `bronnen/toetslab/voeg_vragen_toe.py <bestand>` voegt vragen toe aan bestaande banken en rekent de rekenvragen na.
 
+### 5b. Hulp die verdwijnt: voorbeeld, stappen, eindvraag (1 januari 2027)
+
+Bij rekenvragen verdwijnt de hulp in drie stappen. De bouwstenen staan in `gedeeld/oefensteun.js`.
+
+1. **Voorbeeld vooraf.** Bij *Met hulp* en *Minder hulp* staat onder de vraag de knop **Bekijk eerst een voorbeeld**. Dat is een andere
+   opgave van dezelfde soort, stap voor stap voorgedaan. De knop is vrijwillig en telt niet als fout.
+2. **Vraag in stappen.** Bij *Minder hulp* zit de hint achter een knop.
+3. **Alleen de eindvraag.** Bij *Zelfstandig* vallen de tussenstappen weg. Met **Deel de vraag op in stappen** komen ze terug.
+   Na twee foute antwoorden gebeurt dat vanzelf; het antwoord wordt dan nog niet gegeven.
+
+- Een lab met `gedeeld/stappenlab.js` doet mee met `export const TUSSEN = [...]` in `kern.js`: patronen voor de tussenstappen, vergeleken
+  met `level|vraag`. Een lege lijst geeft alleen de voorbeelden. Zonder `TUSSEN` verandert er niets.
+- Stappen vallen alleen weg als de laatste stap een getal vraagt. Bij een keuzevraag kan de leerling anders gokken zonder te rekenen.
+- Laat een stap staan als de eindvraag zonder die stap onduidelijk is, of als die stap zelf het leerdoel is.
+- Verwijst de eindvraag naar een vervallen stap ("Reken om naar kWh."), geef hem dan `kort`: een vraag die op zichzelf staat.
+- `node --test bronnen/tests/oefensteun.test.mjs` controleert of elk patroon bij een echte stap past.
+
 ## 6. Vrij proberen
 
 - Begint met de zin: *"Hier zijn geen opgaven en geen score."* + wat je hier kunt doen.

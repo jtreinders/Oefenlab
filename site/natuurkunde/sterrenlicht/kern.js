@@ -65,6 +65,8 @@ export const duizend = x => { const s = String(Math.round(x)); return s.length <
 export const keer = x => x >= 1e6 ? macht(x) : x >= 1000 ? duizend(+x.toPrecision(2)) : k(+x.toPrecision(2));
 
 /* ---------- leerpad ---------- */
+/* Tussenstappen die bij Zelfstandig vervallen; zie gedeeld/oefensteun.js. */
+export const TUSSEN = [/\|Hoeveel meter is de golflengte/, /\|Welke formule/, /\|Hoe groot is het boloppervlak/, /\|Bereken de oppervlakte/, /\|Hoe groot is de verschuiving/];
 export const LEVELS = [
   {id: 'kleur', titel: 'Kleur en temperatuur', ex: 'blauw is heter dan rood', desc: 'Lees de temperatuur af aan het licht.'},
   {id: 'wien', titel: 'De wet van Wien', ex: 'λmax · T = kW', desc: 'Bereken temperatuur of golflengte.'},

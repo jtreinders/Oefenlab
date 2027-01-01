@@ -28,6 +28,8 @@ export function hangend(q1, q2, {m = .002, L = .5, a = .3, dik = .12} = {}) {
 export const afbuiging = (x, U, Ua, d) => Ua * x * x / (4 * d * U);
 
 /* ---------- leerpad ---------- */
+/* Tussenstappen die bij Zelfstandig vervallen; zie gedeeld/oefensteun.js. */
+export const TUSSEN = [/^platen\|Bereken de veldsterkte/, /\|Hoe groot is de kinetische energie/, /^versnellen\|Hoeveel is dat in joule/];
 export const LEVELS = [
   {id: 'lading', titel: 'Statische elektriciteit', ex: 'elektronen verhuizen', desc: 'Wie krijgt elektronen en wie raakt ze kwijt?'},
   {id: 'influentie', titel: 'Neutrale voorwerpen en aarden', ex: 'aantrekken zonder lading', desc: 'Waarom blijft een ballon aan de muur plakken?'},

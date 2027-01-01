@@ -9,7 +9,7 @@ const html=readFileSync(new URL('../../site/natuurkunde/drijvenlab/index.html',i
 const code=html.match(/<script type="module">([\s\S]+?)<\/script>/)[1]
   .replace("import * as K from './kern.js';",'')
   .replace(/import [^\n]*niveau\.js';\n/g,'')
-  .replace(/import [^\n]*uitleghulp\.js';\n/g,'')   // hulpknoppen: hieronder een lege vervanger
+  .replace(/import [^\n]*(?:uitleghulp|oefensteun)\.js';\n/g,'')   // hulpknoppen: hieronder een lege vervanger
   .replace(/\/\* ---------- start ---------- \*\/[\s\S]+$/,'return { zetBeeld, renderUitleg, svg, setNiveau:n=>{NIV=n;WS=1;}, setStap:n=>{WS=n;} };');
 function app(niveau){
   const nodes=new Map();

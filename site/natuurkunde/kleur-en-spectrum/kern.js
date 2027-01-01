@@ -57,6 +57,8 @@ export const LAMP = {
 };
 
 /* ---------- leerpad ---------- */
+/* Tussenstappen die bij Zelfstandig vervallen; zie gedeeld/oefensteun.js. */
+export const TUSSEN = [/\|Hoeveel meter is de golflengte/];
 export const LEVELS = [
   {id: 'mengen', titel: 'Kleuren licht mengen', ex: 'rood + groen = geel', desc: 'Voorspel de kleur van twee of drie lampen samen.'},
   {id: 'voorwerp', titel: 'Welke kleur heeft een voorwerp?', ex: 'wat kaatst het terug?', desc: 'Kijk ook wat er in gekleurd licht gebeurt.'},

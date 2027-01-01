@@ -30,6 +30,8 @@ export function aardlek({lek, aarde, raakt}) {
 }
 
 /* ---------- leerpad ---------- */
+/* Geen stappen die vervallen: de eindvragen zijn keuzevragen. Wel een voorbeeld vooraf; zie gedeeld/oefensteun.js. */
+export const TUSSEN = [];
 export const LEVELS = [
   {id: 'oorzaak', titel: 'Wat gaat er mis?', ex: 'overbelasting, kortsluiting of lekstroom', desc: 'Herken de oorzaak en de beveiliging.', min: 'ob'},
   {id: 'optellen', titel: 'Past het op één groep?', ex: 'hoogstens 3680 W', desc: 'Tel de vermogens van de apparaten op.', min: 'ob'},

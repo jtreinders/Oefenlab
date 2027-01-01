@@ -34,6 +34,8 @@ export function raakpunt(p, oog, s, stand = 'v') { const b = spiegelbeeld(p, s, 
 export const zietVia = (oog, p, s, a, b) => { const r = raakpunt(p, oog, s, 'h')[0]; return r >= a && r <= b; };
 
 /* ---------- leerpad ---------- */
+/* Tussenstappen die bij Zelfstandig vervallen; zie gedeeld/oefensteun.js. */
+export const TUSSEN = [/\|Hoe groot is de hoek van inval/, /\|Hoe ver achter de spiegel/, /\|Hoe ver staat .* nu/, /\|Hoe ver is de \S+ van de spiegel/, /\|Hoeveel keer zo ver/];
 export const LEVELS = [
   {id: 'bron', titel: 'Hoe zie je iets?', ex: 'lichtbron of weerkaatst licht', desc: 'Is het een lichtbron? En hoe komt het licht in je oog?', min: 'ob'},
   {id: 'schaduw', titel: 'De schaduw verandert', ex: 'lamp dichterbij: schaduw groter', desc: 'Voorspel wat er met de schaduw gebeurt.', min: 'ob'},
