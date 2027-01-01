@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="nl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Statica – steunkrachten, momentenlijn en vakwerken | Oefenlab</title>
+<link rel="canonical" href="https://jtreinders.nl/hoger-onderwijs/statica/index.html">
+<meta name="description" content="Bereken steunkrachten, teken dwarskracht- en momentenlijnen en vind staafkrachten in een vakwerk. Met ladder en bolder. Voor hbo en wo.">
+<link rel="stylesheet" href="../../gedeeld/oefenlab.css">
+<link rel="stylesheet" href="../../gedeeld/lab.css">
+<link rel="stylesheet" href="../../gedeeld/stappenlab.css">
+<link rel="icon" href="data:,">
+<script src="../../gedeeld/vraag-in-beeld.js"></script>
+<script src="../../gedeeld/onderwijsvisie.js" defer></script>
+</head>
+<body data-vak="natuurkunde">
+<div class="wrap">
+  <header class="top">
+    <div style="min-width:0"><h1 class="logo">Statica <small>steunkrachten, momentenlijn en vakwerken</small></h1><oefenlab-visie></oefenlab-visie></div>
+    <span class="score" id="score" aria-live="polite"></span>
+    <div class="nivwrap"><span>niveau</span><div class="seg" id="niv" role="group" aria-label="Niveau"></div></div>
+    <nav class="tabs" role="tablist" aria-label="Werkvorm">
+      <button type="button" role="tab" data-tab="vrij" aria-selected="true">Vrij proberen</button>
+      <button type="button" role="tab" data-tab="uitleg" aria-selected="false">Uitleg</button>
+      <button type="button" role="tab" data-tab="oefen" aria-selected="false">Oefenen</button>
+    </nav>
+    <a class="leren-link" href="../../leren/index.html?lab=statica">Zo leer je dit</a>
+  </header>
+
+  <div class="layout">
+    <main class="left" id="left"></main>
+    <aside class="viewer-card" aria-label="Beeld">
+      <div class="stage" id="stage"><svg id="beeld" viewBox="0 0 480 330" role="img" aria-label="Een balk op twee steunpunten met de dwarskracht en het buigend moment"></svg></div>
+      <div class="vbar"><button type="button" class="chipbtn" id="pauze" aria-pressed="false">Pauzeren</button></div>
+      <div class="legend plegend" id="legenda"></div>
+      <div class="caption" id="caption" aria-live="polite"></div>
+    </aside>
+  </div>
+
+  <details class="card docent uitklap">
+    <summary>Voor de docent: model en bronnen</summary>
+    <p><b>Leerstof.</b> Statica voor het eerste jaar hbo en wo: moment van een kracht, soorten steunpunten, reactiekrachten, verdeelde belasting, dwarskracht- en momentenlijn, inklemming, vakwerken met de knooppunt- en de snedemethode, evenwicht met wrijving en de formule van Euler-Eytelwein.</p>
+    <p><b>Voorkennis.</b> Krachten ontbinden, de momentenwet en eenvoudige integralen.</p>
+    <p><b>Model.</b> Alles in het platte vlak, met starre onderdelen. Balken hebben geen eigen gewicht, tenzij je dat als verdeelde last invult. Staven van een vakwerk zijn scharnierend verbonden en krijgen alleen lasten in de knopen. Het lab lost elk vakwerk op met twee evenwichtsvergelijkingen per knoop.</p>
+    <p><b>Tekenafspraak.</b> V is positief als de som van de krachten links van de snede omhoog wijst. M is positief als de onderkant op trek staat. De M-lijn staat aan de kant van de trekzone. Veel Engelstalige boeken tekenen hem andersom.</p>
+    <p><b>Nakijken.</b> Antwoorden mogen 2 % afwijken. Afgeronde antwoorden vanaf twee cijfers zijn ook goed. In de opgaven is g = 9,81 m/s².</p>
+  </details>
+</div>
+
+<!-- over-dit-onderdeel: gemaakt door tools/over_onderdeel.py -->
+<details class="over-onderdeel" style="max-width:68ch;margin:32px auto 16px;padding:0 16px;font-size:15px;line-height:1.5;color:#4a5568">
+<summary style="cursor:pointer;padding:12px 0">Over dit onderdeel</summary>
+<p>Evenwicht, moment, koppel, steunpunt, reactiekrachten, verdeelde belasting, dwarskracht, buigend moment, ligger, inklemming, vakwerk, knooppuntmethode, snedemethode, Ritter, droge wrijving, capstan, Euler-Eytelwein. Werktuigbouwkunde, bouwkunde en civiele techniek. Mechanica en natuurkunde voor hbo en wo.</p>
+<p>Hoger onderwijs · Mechanica</p>
+<p>Wat je hier leert:</p>
+<ul><li>Je kunt het moment van een schuine kracht berekenen.</li><li>Je kunt steunkrachten berekenen, ook bij een verdeelde belasting.</li><li>Je kunt dwarskracht en buigend moment in een balk bepalen.</li><li>Je kunt staafkrachten in een vakwerk berekenen.</li><li>Je kunt evenwicht met droge wrijving beoordelen.</li></ul>
+<p>Wat je ziet:</p>
+<ul><li>Een balk op twee steunpunten met lasten en steunkrachten.</li><li>De V-lijn en de M-lijn onder een balk.</li><li>Een vakwerk met rode staven voor trek en blauwe voor druk.</li><li>Een ladder tegen een muur met alle krachten.</li><li>Een touw om een paal, van boven gezien.</li></ul>
+<p>Verwante onderdelen:</p>
+<ul><li><a href="../../hoger-onderwijs/bewegingsvergelijkingen/index.html">Bewegingsvergelijkingen</a></li><li><a href="../../hoger-onderwijs/potentiele-energie/index.html">Potentiële energie en stabiliteit</a></li><li><a href="../../hoger-onderwijs/rotatie/index.html">Draaien van starre lichamen</a></li><li><a href="../../hoger-onderwijs/sterkteleer/index.html">Sterkteleer</a></li><li><a href="../../hoger-onderwijs/trillingen-en-lagrange/index.html">Demping, koppeling en Lagrange</a></li></ul>
+</details>
+<!-- /over-dit-onderdeel -->
+<script type="module">
+import * as K from './kern.js';
+import {startLab} from '../../gedeeld/stappenlab.js';
+import {teken} from './beeld.js';
+import {WALK, DEEL} from './uitleg.js';
+import {HULP} from './uitleghulp.js';
+import {vrij, start} from './vrij.js';
+startLab({app: 'statica', kern: K, walk: WALK, delen: DEEL, hulp: HULP, teken, vrij, start});
+</script>
+<script src="../../terug.js" defer></script>
+</body>
+</html>

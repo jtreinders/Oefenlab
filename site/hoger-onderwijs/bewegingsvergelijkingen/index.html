@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="nl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Bewegingsvergelijkingen – van kracht naar beweging | Oefenlab</title>
+<link rel="canonical" href="https://jtreinders.nl/hoger-onderwijs/bewegingsvergelijkingen/index.html">
+<meta name="description" content="Stel de wet van Newton op en los hem op: wrijving, luchtweerstand, looping, verhoogde bocht, raket en coriolis. Voor het eerste jaar hbo en wo.">
+<link rel="stylesheet" href="../../gedeeld/oefenlab.css">
+<link rel="stylesheet" href="../../gedeeld/lab.css">
+<link rel="stylesheet" href="../../gedeeld/stappenlab.css">
+<link rel="icon" href="data:,">
+<script src="../../gedeeld/vraag-in-beeld.js"></script>
+<script src="../../gedeeld/onderwijsvisie.js" defer></script>
+</head>
+<body data-vak="natuurkunde">
+<div class="wrap">
+  <header class="top">
+    <div style="min-width:0"><h1 class="logo">Bewegingsvergelijkingen <small>van kracht naar beweging</small></h1><oefenlab-visie></oefenlab-visie></div>
+    <span class="score" id="score" aria-live="polite"></span>
+    <div class="nivwrap"><span>niveau</span><div class="seg" id="niv" role="group" aria-label="Niveau"></div></div>
+    <nav class="tabs" role="tablist" aria-label="Werkvorm">
+      <button type="button" role="tab" data-tab="vrij" aria-selected="true">Vrij proberen</button>
+      <button type="button" role="tab" data-tab="uitleg" aria-selected="false">Uitleg</button>
+      <button type="button" role="tab" data-tab="oefen" aria-selected="false">Oefenen</button>
+    </nav>
+    <a class="leren-link" href="../../leren/index.html?lab=bewegingsvergelijkingen">Zo leer je dit</a>
+  </header>
+
+  <div class="layout">
+    <main class="left" id="left"></main>
+    <aside class="viewer-card" aria-label="Beeld">
+      <div class="stage" id="stage"><svg id="beeld" viewBox="0 0 480 330" role="img" aria-label="Een blok op een helling met de krachten erop"></svg></div>
+      <div class="vbar"><button type="button" class="chipbtn" id="pauze" aria-pressed="false">Pauzeren</button></div>
+      <div class="legend plegend" id="legenda"></div>
+      <div class="caption" id="caption" aria-live="polite"></div>
+    </aside>
+  </div>
+
+  <details class="card docent uitklap">
+    <summary>Voor de docent: model en bronnen</summary>
+    <p><b>Leerstof.</b> Mechanica voor het eerste jaar hbo en wo: plaats, snelheid en versnelling als vector, tangentiële en normale versnelling, vrijlichaamsschema, statische en kinetische wrijving, verbonden voorwerpen, lineaire en kwadratische weerstand, cirkelbeweging, de raketvergelijking en schijnkrachten in een draaiend stelsel.</p>
+    <p><b>Voorkennis.</b> Differentiëren en integreren, vectoren en de wetten van Newton op het niveau van natuurkunde vwo.</p>
+    <p><b>Model.</b> Puntmassa’s, touwen en katrollen zonder massa. Bij de blokken aan een touw zijn de statische en de kinetische wrijving gelijk. In de looping rijdt het karretje zonder wrijving. De baan is numeriek berekend (Runge-Kutta). Laat het karretje los, dan volgt een vrije worp. De raket heeft een vaste uitstroomsnelheid en geen luchtweerstand.</p>
+    <p><b>Beeld.</b> De lengte van de pijlen past binnen één beeld bij elkaar, maar niet tussen verschillende beelden. Vallen en de raket lopen versneld of vertraagd: de tijdas geeft de echte tijd.</p>
+    <p><b>Foto.</b> Lagedrukgebied: <a href="https://commons.wikimedia.org/wiki/File:Low_pressure_system_over_Iceland.jpg">NASA, Aqua/MODIS</a>, publiek domein, verkleind.</p>
+    <p><b>Nakijken.</b> Antwoorden mogen 2 % afwijken. Afgeronde antwoorden vanaf twee cijfers zijn ook goed. In de opgaven is g = 9,81 m/s².</p>
+  </details>
+</div>
+
+<!-- over-dit-onderdeel: gemaakt door tools/over_onderdeel.py -->
+<details class="over-onderdeel" style="max-width:68ch;margin:32px auto 16px;padding:0 16px;font-size:15px;line-height:1.5;color:#4a5568">
+<summary style="cursor:pointer;padding:12px 0">Over dit onderdeel</summary>
+<p>Tweede wet van Newton als differentiaalvergelijking, plaatsvector, tangentiële en normale versnelling, vrijlichaamsschema, statische en kinetische wrijving, katrol, eindsnelheid, tijdconstante, looping, verhoogde bocht, raketvergelijking van Tsiolkovski, coriolis en schijnkrachten. Mechanica en natuurkunde voor hbo en wo.</p>
+<p>Hoger onderwijs · Mechanica</p>
+<p>Wat je hier leert:</p>
+<ul><li>Je kunt snelheid en versnelling afleiden uit een plaatsvector en splitsen langs en dwars op de baan.</li><li>Je kunt per voorwerp de bewegingsvergelijking opstellen, ook met wrijving en een touw.</li><li>Je kunt rekenen met eindsnelheid en tijdconstante bij weerstand.</li><li>Je kunt de bewegingsvergelijking opstellen in een looping en een verhoogde bocht.</li><li>Je kunt rekenen met de raketvergelijking en met de corioliskracht.</li></ul>
+<p>Wat je ziet:</p>
+<ul><li>Een blok op een helling met pijlen voor zwaartekracht, normaalkracht en wrijving.</li><li>Twee blokken aan een touw over een katrol.</li><li>Een karretje in een looping en een auto in een schuine bocht, met de krachten erbij.</li><li>Een raket die brandstof verliest, met een grafiek van de snelheid.</li><li>Een draaiende schijf van bovenaf. De bal rolt recht, maar op de schijf is de baan krom.</li></ul>
+<p>Verwante onderdelen:</p>
+<ul><li><a href="../../hoger-onderwijs/potentiele-energie/index.html">Potentiële energie en stabiliteit</a></li><li><a href="../../hoger-onderwijs/rotatie/index.html">Draaien van starre lichamen</a></li><li><a href="../../hoger-onderwijs/statica/index.html">Statica</a></li><li><a href="../../hoger-onderwijs/sterkteleer/index.html">Sterkteleer</a></li><li><a href="../../hoger-onderwijs/trillingen-en-lagrange/index.html">Demping, koppeling en Lagrange</a></li></ul>
+</details>
+<!-- /over-dit-onderdeel -->
+<script type="module">
+import * as K from './kern.js';
+import {startLab} from '../../gedeeld/stappenlab.js';
+import {teken} from './beeld.js';
+import {WALK, DEEL} from './uitleg.js';
+import {HULP} from './uitleghulp.js';
+import {vrij, start} from './vrij.js';
+startLab({app: 'bewegingsvergelijkingen', kern: K, walk: WALK, delen: DEEL, hulp: HULP, teken, vrij, start});
+</script>
+<script src="../../terug.js" defer></script>
+</body>
+</html>

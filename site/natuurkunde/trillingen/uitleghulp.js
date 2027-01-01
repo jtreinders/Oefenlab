@@ -3,7 +3,8 @@ import './hulpbeelden.js';
 const beeld = n => `<div data-uh-anim="${n}"></div>`;
 export const HULP = {
   vervolg: [
-    { naar: '../golven/index.html', tekst: 'Golven', waarom: 'Daar zie je wat er gebeurt als een trilling zich verplaatst.' }
+    { naar: '../golven/index.html', tekst: 'Golven', waarom: 'Daar zie je wat er gebeurt als een trilling zich verplaatst.' },
+    { naar: '../../hoger-onderwijs/trillingen-en-lagrange/index.html', tekst: 'Demping, koppeling en Lagrange', waarom: 'Hoger onderwijs: trillingen die uitdoven of elkaar beïnvloeden.' }
   ],
   'trilling': { voorkennis: [{ naar: '../geluidlab.html', tekst: 'Geluid', waarom: 'Daar zie je trillingen die je kunt horen.' }], snap: `<p>Denk aan een schommel. In rust hangt hij recht naar beneden: dat is de evenwichtsstand. Hoe ver je er vanaf bent, is de uitwijking. Het verste punt is de amplitude.</p><p>De amplitude meet je dus vanaf het <b>midden</b>, niet van achter naar voor.</p>${beeld('tr-schommel')}`,
     meer: '<p>Bijna alles kan trillen: een snaar, een brug, een kwartskristal in een horloge en zelfs de atomen in een stof. De natuurkunde is steeds dezelfde. Er is een evenwichtsstand, een kracht terug en massa die doorschiet.</p>' },
