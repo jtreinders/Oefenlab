@@ -18701,5 +18701,24 @@
     "bewijsbestanden": [
       "gedeeld/meer-oefenen.js"
     ]
+  },
+  {
+    "id": "oefenblad-word-techniek",
+    "publicatiedatum": null,
+    "titel": "Extra vragen en oefenbladen bij techniek",
+    "omschrijving": "Onder Oefenen vind je nu bij 34 extra technieklabs een oefenblad in Word. Je vinkt de leerdoelen aan die je wilt oefenen. Er zijn 671 nieuwe vragen, ook in de oefentoetsen.",
+    "vak": "techniek",
+    "lab": "techniek/pompenlab/",
+    "onderdeel": null,
+    "url": null,
+    "type": "nieuw",
+    "prs": [
+      2992
+    ],
+    "status": "concept",
+    "publicatiebewijs": null,
+    "bewijsbestanden": [
+      "gedeeld/meer-oefenen.js"
+    ]
   }
 ]

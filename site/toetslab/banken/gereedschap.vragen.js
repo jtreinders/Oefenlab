@@ -51,6 +51,7 @@ TOETSLAB.add({
  {id:'gr23',rtti:'T1',ld:'veilig',type:'mc',q:'De soldeerbout ligt naast de houder op tafel. Wat doe je?',opts:['De bout terugleggen in de houder','Er een papiertje onder leggen','De bout aan de rand van de tafel leggen','Niets, hij koelt vanzelf af'],a:0,uitleg:'De punt is ongeveer 350 °C. In de houder raakt niemand hem per ongeluk.'},
  {id:'gr24',rtti:'T1',ld:'veilig',type:'mc',q:'Een machine doet iets onverwachts en iemand roept om hulp. Wat doe je meteen?',opts:['Op de rode noodstop drukken','De docent gaan zoeken in een ander lokaal','De stekker uit het stopcontact trekken','Wachten tot de machine vanzelf stopt'],a:0,uitleg:'De noodstop zet de machines in één keer stil. Waarschuw daarna de docent.'},
  {id:'gr25',rtti:'T2',ld:'veilig',type:'mc',q:'Een leerling veegt zaagsel weg bij de lintzaag. Het blad loopt nog. Wat is het beste advies?',opts:['Wacht tot het blad stilstaat en gebruik een kwastje','Veeg sneller','Blaas het zaagsel weg','Gebruik handschoenen'],a:0,uitleg:'Ruim pas op als de machine stilstaat. Een lopend blad zie je slecht.'},
+ {id:'bij1',rtti:"T1",ld:"veilig",type:"mc",q:"Je hebt lang haar en gaat boren met de kolomboor. Wat doe je?",opts:["je haar vastmaken voordat je begint", "je haar los laten hangen", "je hoofd dicht bij de boor houden", "handschoenen aantrekken"],a:0,uitleg:"Haar, koordjes en losse mouwen kunnen door de boor worden gegrepen."}
  ],
 });
 })();
