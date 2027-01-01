@@ -1,0 +1,46 @@
+/* Vragenbank: Oefenen in Binas
+   Eigen vragen bij het lab. Velden: zie banken/LEESMIJ.txt.
+   Geen hoofdstuknummers en geen tekst uit een methode. */
+TOETSLAB.add({
+ id:'oefenen-in-binas', vak:'natuurkunde', titel:"Oefenen in Binas", jaren:[3,4], niveaus:["vmbo-bk", "vmbo-kgt", "havo"],
+ omschrijving:"Gegevens opzoeken: eenheden, voorvoegsels, constanten, stoffen en formules. Houd je eigen Binas erbij.",
+ leerdoelen:[
+  {id:'eenheden',t:"Je kunt grootheden, symbolen en eenheden opzoeken.",lab:["../natuurkunde/oefenen-in-binas/index.html", "Oefen dit in Oefenen in Binas"]},
+  {id:'voorvoegsels',t:"Je kunt werken met voorvoegsels zoals kilo, milli en mega.",lab:["../natuurkunde/oefenen-in-binas/index.html", "Oefen dit in Oefenen in Binas"]},
+  {id:'stoffen',t:"Je kunt gegevens van stoffen opzoeken en gebruiken.",lab:["../natuurkunde/oefenen-in-binas/index.html", "Oefen dit in Oefenen in Binas"]},
+  {id:'constanten',t:"Je kunt constanten zoals g en de geluidssnelheid opzoeken.",lab:["../natuurkunde/oefenen-in-binas/index.html", "Oefen dit in Oefenen in Binas"]},
+  {id:'formules',t:"Je kunt een formule opzoeken en zien wat de letters betekenen.",lab:["../natuurkunde/oefenen-in-binas/index.html", "Oefen dit in Oefenen in Binas"]},
+ ],
+ vragen:[
+ {id:'bi01',rtti:'R',ld:'eenheden',type:'koppel',q:"Koppel de grootheid aan het symbool.",paren:[["stroomsterkte", "I"], ["spanning", "U"], ["weerstand", "R"], ["vermogen", "P"]],p:4,ftag:'verwisseling',uitleg:"Deze symbolen staan in Binas in de tabel met grootheden en eenheden."},
+ {id:'bi02',rtti:'R',ld:'eenheden',type:'koppel',q:"Koppel de eenheid aan de grootheid.",paren:[["ampère", "stroomsterkte"], ["ohm", "weerstand"], ["pascal", "druk"], ["hertz", "frequentie"]],p:4,ftag:'verwisseling',uitleg:"De afkortingen zijn A, Ω, Pa en Hz."},
+ {id:'bi03',rtti:'R',ld:'eenheden',type:'mc',q:"Je weet niet welke eenheid bij kracht hoort. Waar kijk je in Binas?",opts:["in de tabel met grootheden en eenheden", "in de tabel met eigenschappen van stoffen", "in het periodiek systeem van de elementen", "in de tabel met schakelsymbolen"],a:0,p:1,ftag:'begrip',uitleg:"Daar staat: kracht, F, newton (N)."},
+ {id:'bi04',rtti:'T1',ld:'eenheden',type:'mc',q:"In een opgave staat: E = 50 kJ. Welke grootheid is dat?",opts:["energie", "elektrische stroom", "lading van een elektron", "afstand"],a:0,p:1,ftag:'begrip',uitleg:"E is het symbool voor energie. J staat voor joule en k voor kilo."},
+ {id:'bi05',rtti:'T1',ld:'eenheden',type:'mc',q:"Welke eenheid past bij de uitkomst van s : t als s in meter en t in seconde is?",opts:["m/s", "m × s", "s/m", "km/h"],a:0,p:1,ftag:'begrip',uitleg:"Deel je meter door seconde, dan krijg je meter per seconde."},
+
+ {id:'bi06',rtti:'R',ld:'voorvoegsels',type:'koppel',q:"Koppel het voorvoegsel aan de factor.",paren:[["kilo", "1000"], ["mega", "1 000 000"], ["milli", "0,001"], ["centi", "0,01"]],p:4,ftag:'verwisseling',uitleg:"De voorvoegsels staan in Binas in een eigen tabel."},
+ {id:'bi07',rtti:'T1',ld:'voorvoegsels',type:'getal',q:"Hoeveel ampère is 250 mA?",a:0.25,tol:0.0001,eenheid:"A",fouten:[[2.5, "Milli betekent duizendste. Deel door 1000."]],p:2,uitleg:"250 : 1000 = 0,25 A."},
+ {id:'bi08',rtti:'T1',ld:'voorvoegsels',type:'getal',q:"Hoeveel watt is 3,2 MW?",a:3200000,tol:0,eenheid:"W",fouten:[[3200, "Dit is kW. Mega is een miljoen."]],p:2,uitleg:"3,2 × 1 000 000 = 3 200 000 W."},
+ {id:'bi09',rtti:'T1',ld:'voorvoegsels',type:'getal',q:"Hoeveel meter is 45 mm?",a:0.045,tol:1e-05,eenheid:"m",fouten:[[0.45, "Deel door 1000, niet door 100."]],p:2,uitleg:"45 : 1000 = 0,045 m."},
+ {id:'bi10',rtti:'T1',ld:'voorvoegsels',type:'mc',q:"Welke afstand is het grootst?",opts:["2 km", "200 000 mm", "20 000 cm", "1500 m"],a:0,p:1,ftag:'begrip',uitleg:"In meter: 2000, 200, 200 en 1500."},
+
+ {id:'bi11',rtti:'R',ld:'stoffen',type:'getal',q:"Zoek in je Binas de dichtheid van koper op. Geef het antwoord in g/cm³.",a:8.96,tol:0.05,eenheid:"g/cm³",fouten:[[8960, "Dit is in kg/m³. Deel door 1000."]],p:1,uitleg:"In Binas staat 8,96 g/cm³ of 8,96 · 10³ kg/m³."},
+ {id:'bi12',rtti:'R',ld:'stoffen',type:'getal',q:"Zoek in je Binas de dichtheid van aluminium op. Geef het antwoord in g/cm³.",a:2.7,tol:0.05,eenheid:"g/cm³",fouten:[[2700, "Dit is in kg/m³. Deel door 1000."]],p:1,uitleg:"Aluminium is licht voor een metaal: 2,7 g/cm³."},
+ {id:'bi13',rtti:'R',ld:'stoffen',type:'getal',q:"Bij welke temperatuur kookt water bij normale luchtdruk? Geef het antwoord in °C.",a:100,tol:0.5,eenheid:"°C",fouten:[[373, "Dit is in kelvin. Trek er 273 af."]],p:1,uitleg:"In Binas kan ook 373 K staan. Dat is dezelfde temperatuur."},
+ {id:'bi14',rtti:'T1',ld:'stoffen',type:'mc',q:"In een kolomkop staat: dichtheid (10³ kg/m³). Bij ijzer staat 7,87. Hoe groot is de dichtheid?",opts:["7870 kg/m³", "7,87 kg/m³", "787 kg/m³", "0,00787 kg/m³"],a:0,p:1,ftag:'begrip',uitleg:"De factor 10³ in de kolomkop hoort bij het getal: 7,87 × 1000."},
+ {id:'bi15',rtti:'T1',ld:'stoffen',type:'mc',q:"Een metaal smelt bij 327 °C en heeft een dichtheid van 11,3 g/cm³. Hoe vind je welk metaal dit is?",opts:["Je zoekt in de tabel met metalen of beide waarden bij één stof staan.", "Je zoekt de stof waarvan de naam het meest op een metaal lijkt.", "Je kijkt alleen naar het smeltpunt van water.", "Je telt de twee waarden bij elkaar op."],a:0,p:1,ftag:'begrip',uitleg:"Het is lood. Met twee stofeigenschappen weet je het zekerder."},
+ {id:'bi16',rtti:'T2',ld:'stoffen',type:'open',q:"Een ring heeft een dichtheid van 15,5 g/cm³. In Binas staat bij goud 19,3 g/cm³. Welke conclusie trek je? Leg uit.",model:"De ring is niet van zuiver goud. De dichtheid is een stofeigenschap en zou dan 19,3 g/cm³ moeten zijn. Waarschijnlijk is er een ander metaal doorheen gemengd.",punten:[["De ring is geen zuiver goud.", 1], ["De dichtheid klopt niet met de waarde voor goud.", 1]],p:2,ftag:'redenering',uitleg:"Sieraden zijn vaak een mengsel (legering) van goud met koper of zilver."},
+
+ {id:'bi17',rtti:'R',ld:'constanten',type:'getal',q:"Hoe groot is de geluidssnelheid in lucht bij 20 °C? Zoek het op. Geef het antwoord in m/s.",a:343,tol:3,eenheid:"m/s",fouten:[[0.343, "Let op de factor 10³ in de kolomkop."]],p:1,uitleg:"In Binas staat 343 m/s, of 0,343 · 10³ m/s."},
+ {id:'bi18',rtti:'R',ld:'constanten',type:'mc',q:"Hoe groot is de lichtsnelheid in vacuüm ongeveer?",opts:["300 000 000 m/s", "300 000 m/s", "343 m/s", "3 000 000 000 km/h"],a:0,p:1,ftag:'begrip',uitleg:"Dat is 3,0 · 10⁸ m/s. Dat is 300 000 km per seconde."},
+ {id:'bi19',rtti:'R',ld:'constanten',type:'mc',q:"Wat betekent g = 9,81 m/s² in Nederland?",opts:["de valversnelling door de zwaartekracht van de aarde", "de massa van een voorwerp van één kilogram", "de snelheid van een vallend voorwerp op de grond", "de dichtheid van lucht bij de grond"],a:0,p:1,ftag:'begrip',uitleg:"Je mag ook zeggen: op elke kilogram werkt 9,81 N zwaartekracht."},
+ {id:'bi20',rtti:'T1',ld:'constanten',type:'getal',q:"Je ziet een bliksemflits. De donder hoor je 4,0 s later. Hoe ver weg was de inslag ongeveer? Gebruik 343 m/s.",a:1372,tol:20,eenheid:"m",fouten:[[85.75, "Je deelde. Vermenigvuldig snelheid en tijd."]],p:2,uitleg:"s = v × t = 343 × 4,0 = 1372 m. Dat is ongeveer 1,4 km."},
+ {id:'bi21',rtti:'T1',ld:'constanten',type:'getal',q:"De valversnelling op aarde is ongeveer 9,81 m/s². Een tas heeft een massa van 5,0 kg. Hoe groot is de zwaartekracht?",a:49,tol:0.2,eenheid:"N",fouten:[[0.51, "Je deelde. Vermenigvuldig massa en valversnelling."]],p:2,uitleg:"F = m · g = 5,0 · 9,81 = 49 N."},
+
+ {id:'bi22',rtti:'R',ld:'formules',type:'mc',q:"Je zoekt een formule met druk, kracht en oppervlakte. Waar kijk je?",opts:["in de tabel met formules, bij krachten of druk", "in de tabel met smeltpunten en kookpunten", "in de tabel met namen van planeten", "in de lijst met voorvoegsels"],a:0,p:1,ftag:'begrip',uitleg:"Zoek op onderwerp. Kijk daarna of alle letters passen bij je opgave."},
+ {id:'bi23',rtti:'T1',ld:'formules',type:'mc',q:"In een formule staat Q = m · c · ΔT. Wat betekent ΔT?",opts:["de verandering van de temperatuur", "de temperatuur aan het begin van de proef", "de tijd die het opwarmen duurt", "de totale warmte"],a:0,p:1,ftag:'begrip',uitleg:"Het teken Δ (delta) betekent verandering of verschil."},
+ {id:'bi24',rtti:'T1',ld:'formules',type:'mc',q:"In dezelfde formule staat c. Wat betekent c daar?",opts:["de soortelijke warmte van de stof", "de lichtsnelheid in vacuüm", "de concentratie van een oplossing", "de temperatuur in graden Celsius"],a:0,p:1,ftag:'begrip',uitleg:"Eén letter kan verschillende dingen betekenen. Kijk dus altijd bij welk onderwerp de formule hoort."},
+ {id:'bi25',rtti:'T2',ld:'formules',type:'getal',q:"De soortelijke warmte van water is 4,2 J per gram per °C. Hoeveel warmte is nodig om 200 g water 10 °C warmer te maken?",a:8400,tol:20,eenheid:"J",fouten:[[840, "Je vergat één van de factoren goed mee te nemen."]],p:2,uitleg:"Q = m · c · ΔT = 200 · 4,2 · 10 = 8400 J."},
+ {id:'bi26',rtti:'T1',ld:'formules',type:'mc',q:"Je zoekt de formule voor elektrisch vermogen. Je kent de spanning en de stroomsterkte. Welke formule past?",opts:["P = U · I", "U = I · R", "E = P · t", "Q = I · t"],a:0,p:1,ftag:'begrip',uitleg:"Kijk steeds welke grootheden je kent en welke je zoekt."}
+ ]
+});

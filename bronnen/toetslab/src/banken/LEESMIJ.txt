@@ -47,7 +47,7 @@ Elke bank is één .js-bestand in deze map, en staat in de lijst in toetslab.htm
 (<script src="banken/....js"></script>, ná de motor).
 
 TOETSLAB.add({
-  id:'kort-id', vak:'scheikunde|natuurkunde|biologie|wiskunde|aardrijkskunde',
+  id:'kort-id', vak:'scheikunde|natuurkunde|biologie|wiskunde|aardrijkskunde|…'  (alle vakken: VAKKEN in src/engine.js),
   titel:'Onderwerp (geen hoofdstuknummer)', jaren:[2,3],
   niveaus:['vmbo-bk','vmbo-kgt','vmbo-gt','havo'],
   omschrijving:'Eén zin.',

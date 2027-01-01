@@ -37,7 +37,7 @@ body{font-size:17px}
 .keuze.ok::after{content:"✓";margin-left:auto;color:var(--ol-good);font-weight:700}.keuze.no::after{content:"✗";margin-left:auto;color:var(--ol-bad);font-weight:700}
 .keuze:disabled{cursor:default;opacity:1;color:var(--ol-ink)}
 .keuze img{max-height:70px}
-.rijen{display:grid;gap:8px}
+.rijen{display:grid;grid-template-columns:minmax(0,1fr);gap:8px}
 .rij{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:6px 14px;padding:6px 0;border-bottom:1px solid var(--ol-line)}
 .rij>span{flex:1 1 260px;max-width:60ch}
 .rij select{min-height:44px;font:inherit;padding:4px 8px;border:2px solid var(--ol-line);border-radius:8px;background:#fff;color:var(--ol-ink);max-width:100%}
@@ -124,7 +124,7 @@ textarea.open{width:100%;font:inherit;font-weight:400;font-size:1rem;line-height
 .fy-grip{fill:#fff;fill-opacity:.85;stroke:var(--vak);stroke-width:2;vector-effect:non-scaling-stroke;touch-action:none;cursor:grab}.fy-grip:focus{outline:3px solid var(--ol-ink);outline-offset:3px}.fy-leider{stroke:var(--ol-soft);stroke-dasharray:4 3;fill:none;pointer-events:none}
 
 /* Taalbanken blijven binnen de bestaande taalvakkleuren; geen gedeelde stijlwijziging. */
-:root{--vak-nederlands:#9f1239;--vak-engels:#be185d;--vak-duits:#4d7c0f;--vak-frans:#3730a3;--vak-techniek:#475569;--vak-maatschappijleer:#86198f;--vak-geschiedenis:#8a4826;--vak-hoger-onderwijs:#16233b}
+:root{--vak-nederlands:#9f1239;--vak-engels:#be185d;--vak-duits:#4d7c0f;--vak-frans:#3730a3;--vak-techniek:#475569;--vak-maatschappijleer:#86198f;--vak-geschiedenis:#8a4826;--vak-hoger-onderwijs:#16233b;--vak-lichamelijke-opvoeding:#0f6b54;--vak-koken:#74305a;--vak-overig:#475569}
 body[data-vak="duits"],body[data-vak="frans"]{--vak:#be185d;--vak-soft:#fbe7f0}
 .taal-tekens{display:flex;flex-wrap:wrap;gap:6px;margin-block:8px}
 .taal-tekens button{min-width:44px}

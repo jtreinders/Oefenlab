@@ -1,0 +1,45 @@
+/* Vragenbank: Handbal: spelregels en samenspel
+   Eigen vragen bij het lab. Velden: zie banken/LEESMIJ.txt.
+   Geen hoofdstuknummers en geen tekst uit een methode. */
+TOETSLAB.add({
+ id:'handbal-spelregels', vak:'lichamelijke-opvoeding', titel:"Handbal: spelregels en samenspel", jaren:[1,2,3,4], niveaus:["vmbo-bk", "vmbo-gt", "havo"],
+ omschrijving:"Doelgebied, drie passen en drie seconden, worpen, straffen en samenspel.",
+ leerdoelen:[
+  {id:'veld',t:"Je kent het veld en de spelers.",lab:["../lo/handbal/index.html", "Oefen dit in Handbal"]},
+  {id:'bal',t:"Je kent de regels voor lopen, vasthouden en stuiten.",lab:["../lo/handbal/index.html", "Oefen dit in Handbal"]},
+  {id:'hervat',t:"Je weet hoe het spel verdergaat.",lab:["../lo/handbal/index.html", "Oefen dit in Handbal"]},
+  {id:'straf',t:"Je kunt overtredingen en straffen herkennen.",lab:["../lo/handbal/index.html", "Oefen dit in Handbal"]},
+  {id:'samen',t:"Je kunt samenspelen in aanval en verdediging.",lab:["../lo/handbal/index.html", "Oefen dit in Handbal"]},
+ ],
+ vragen:[
+ {id:'hb01',rtti:'R',ld:'veld',type:'getal',q:"Met hoeveel spelers staat een handbalteam in het veld, samen met de keeper?",a:7,tol:0,eenheid:"spelers",fouten:[[6, "Tel de keeper ook mee."]],p:1,uitleg:"Zes veldspelers en een keeper."},
+ {id:'hb02',rtti:'R',ld:'veld',type:'koppel',q:"Koppel de lijn aan de afstand.",paren:[["lijn van het doelgebied", "6 meter"], ["streep voor de strafworp", "7 meter"], ["stippellijn voor vrije worpen", "9 meter"]],p:3,ftag:'verwisseling',uitleg:"De afstanden meet je vanaf het doel."},
+ {id:'hb03',rtti:'R',ld:'veld',type:'mc',q:"Wie mag er in het doelgebied staan?",opts:["alleen de keeper", "alle verdedigers", "de keeper en één verdediger", "iedereen zonder bal"],a:0,p:1,ftag:'begrip',uitleg:"Ook de lijn hoort bij het doelgebied."},
+ {id:'hb04',rtti:'T1',ld:'veld',type:'mc',q:"Een hoekspeler springt van buiten het doelgebied naar het doel. Hij laat de bal los en landt in het doelgebied. Mag dat?",opts:["Ja, want de bal is los voordat hij landt.", "Nee, want hij komt boven het doelgebied.", "Nee, want alleen de cirkelspeler mag dat.", "Ja, want een hoekspeler mag in het doelgebied staan."],a:0,p:1,ftag:'begrip',uitleg:"Hij moet afzetten buiten de lijn en mag niemand hinderen."},
+ {id:'hb05',rtti:'R',ld:'veld',type:'mc',q:"Hoe lang duurt een wedstrijd bij de senioren?",opts:["2 × 30 minuten", "2 × 45 minuten", "4 × 10 minuten", "3 × 20 minuten"],a:0,p:1,ftag:'begrip',uitleg:"Op school speel je meestal korter."},
+
+ {id:'hb06',rtti:'R',ld:'bal',type:'getal',q:"Hoeveel passen mag je hoogstens zetten met de bal in je hand?",a:3,tol:0,eenheid:"passen",p:1,uitleg:"Daarna moet je gooien, schieten of stuiten."},
+ {id:'hb07',rtti:'R',ld:'bal',type:'getal',q:"Hoeveel seconden mag je de bal hoogstens vasthouden?",a:3,tol:0,eenheid:"seconden",p:1,uitleg:"Onthoud: drie passen en drie seconden."},
+ {id:'hb08',rtti:'T1',ld:'bal',type:'mc',q:"Je stuit de bal en vangt hem weer. Wat mag je nu niet?",opts:["opnieuw stuiten", "drie passen zetten", "de bal gooien", "op doel schieten"],a:0,p:1,ftag:'begrip',uitleg:"Dat is dubbel dribbelen."},
+ {id:'hb09',rtti:'T1',ld:'bal',type:'jo',q:"Is dit een overtreding?",rij:[["Je speelt de bal expres met je voet.", true], ["Een tegenstander gooit de bal van dichtbij tegen je been.", false], ["Je zet vijf passen met de bal.", true], ["De keeper houdt een schot tegen met zijn been.", false]],p:4,ftag:'verwisseling',uitleg:"De keeper mag in zijn doelgebied zijn hele lichaam gebruiken."},
+ {id:'hb10',rtti:'T1',ld:'bal',type:'mc',q:"Je hebt drie passen gezet en de bal nog niet gestuit. Wat mag je nu?",opts:["stuiten, gooien of schieten", "nog drie passen zetten", "de bal naar je eigen voet rollen", "tien seconden wachten"],a:0,p:1,ftag:'begrip',uitleg:"Na het stuiten en vangen mag je nog een keer drie passen zetten."},
+
+ {id:'hb11',rtti:'R',ld:'hervat',type:'koppel',q:"Koppel de situatie aan de worp.",paren:[["bal over de zijlijn", "inworp"], ["aanvaller gooit naast het doel", "uitworp van de keeper"], ["na een doelpunt", "beginworp"], ["vrije doelkans wordt fout gestopt", "7-meterworp"]],p:4,ftag:'verwisseling',uitleg:"De beginworp is voor het team dat het doelpunt tegen kreeg."},
+ {id:'hb12',rtti:'T1',ld:'hervat',type:'mc',q:"De keeper tikt een schot over de achterlijn. Hoe gaat het spel verder?",opts:["met een uitworp van de keeper", "met een worp uit de hoek voor de aanval", "met een 7-meterworp", "met een nieuwe beginworp"],a:0,p:1,ftag:'begrip',uitleg:"Bij voetbal zou dit een hoekschop zijn."},
+ {id:'hb13',rtti:'T1',ld:'hervat',type:'mc',q:"Een veldspeler van de verdediging raakt de bal als laatste en de bal gaat over de eigen achterlijn. Wat volgt er?",opts:["een inworp uit de hoek voor de aanval", "een uitworp van de keeper", "een beginworp vanaf het midden", "een vrije worp voor de verdediging"],a:0,p:1,ftag:'begrip',uitleg:"Alleen bij de keeper is de regel anders."},
+ {id:'hb14',rtti:'T1',ld:'hervat',type:'mc',q:"Hoe ver moeten tegenstanders bij een vrije worp van de bal blijven?",opts:["3 meter", "1 meter", "6 meter", "9 meter"],a:0,p:1,ftag:'begrip',uitleg:"Dat geldt ook bij een inworp."},
+ {id:'hb15',rtti:'T1',ld:'hervat',type:'mc',q:"Wie neemt de beginworp na een doelpunt?",opts:["het team dat het doelpunt tegen kreeg", "het team dat het doelpunt maakte", "het team dat de wedstrijd begon", "het team dat achterstaat"],a:0,p:1,ftag:'begrip',uitleg:"De beginworp neem je vanaf het midden van het veld."},
+
+ {id:'hb16',rtti:'R',ld:'straf',type:'mc',q:"Wat mag een verdediger wel doen?",opts:["een aanvaller van voren met zijn romp afblokken", "een aanvaller aan zijn shirt vasthouden", "een aanvaller van achteren duwen", "op de werparm van een aanvaller slaan"],a:0,p:1,ftag:'begrip',uitleg:"De bal wegspelen met een open hand mag ook."},
+ {id:'hb17',rtti:'T1',ld:'straf',type:'mc',q:"Een speler krijgt een straf van 2 minuten. Wat gebeurt er met zijn team?",opts:["Het speelt 2 minuten met één speler minder.", "Het mag 2 minuten niet op doel schieten.", "Het speelt 2 minuten zonder keeper.", "Het mag meteen een wissel inzetten."],a:0,p:1,ftag:'begrip',uitleg:"Bij de derde keer 2 minuten krijgt een speler rood."},
+ {id:'hb18',rtti:'T2',ld:'straf',type:'mc',q:"Een team speelt de bal lang rond zonder te proberen te scoren. De scheidsrechter steekt zijn arm op. Wat betekent dat?",opts:["Passief spel: het team moet snel op doel schieten.", "Time-out: het team mag even rusten.", "Strafworp: het team krijgt een vrije kans.", "Wissel: het team moet een andere speler brengen."],a:0,p:1,ftag:'begrip',uitleg:"Na de waarschuwing heeft het team nog hoogstens vier passes."},
+ {id:'hb19',rtti:'T1',ld:'straf',type:'mc',q:"Een verdediger trekt een speler omver die vrij voor het doel schiet. Wat volgt er voor de aanval?",opts:["een 7-meterworp", "een uitworp", "een inworp", "een beginworp"],a:0,p:1,ftag:'begrip',uitleg:"Een vrije doelkans is op een verkeerde manier gestopt."},
+ {id:'hb20',rtti:'R',ld:'straf',type:'mc',q:"Wat betekent een rode kaart?",opts:["De speler mag niet meer meedoen.", "De speler mag 2 minuten niet meedoen.", "De speler krijgt alleen een waarschuwing.", "De speler moet van plaats wisselen met de keeper."],a:0,p:1,ftag:'begrip',uitleg:"Na 2 minuten mag een andere speler het veld in."},
+
+ {id:'hb21',rtti:'R',ld:'samen',type:'koppel',q:"Koppel de speler aan de plek in de aanval.",paren:[["hoekspeler", "langs de zijlijn bij de achterlijn"], ["opbouwer", "op ongeveer 9 meter van het doel"], ["cirkelspeler", "tussen de verdedigers bij het doelgebied"]],p:3,ftag:'verwisseling',uitleg:"Er zijn meestal twee hoekspelers, drie opbouwers en één cirkelspeler."},
+ {id:'hb22',rtti:'T1',ld:'samen',type:'mc',q:"Waarom spelen opbouwers de bal snel van de ene naar de andere kant?",opts:["De verdediging moet schuiven en er ontstaan gaten.", "De scheidsrechter kan het dan minder goed zien.", "De bal wordt warmer en is beter te vangen.", "De keeper mag dan zijn doel niet verlaten."],a:0,p:1,ftag:'begrip',uitleg:"De aanval gebruikt zo de hele breedte."},
+ {id:'hb23',rtti:'T1',ld:'samen',type:'mc',q:"Jouw team verliest de bal. Wat doe je het eerst?",opts:["meteen terugrennen naar je eigen doelgebied", "op de helft van de tegenstander blijven wachten", "naar de kant lopen voor een wissel", "bij de keeper van de tegenstander gaan staan"],a:0,p:1,ftag:'begrip',uitleg:"Een snelle tegenaanval is bij handbal erg gevaarlijk."},
+ {id:'hb24',rtti:'R',ld:'samen',type:'mc',q:"Hoe staat de verdediging vaak opgesteld?",opts:["rond het doelgebied, op ongeveer 6 meter", "verspreid over de helft van de tegenstander", "in een rij op de middenlijn", "met z’n allen in het doelgebied"],a:0,p:1,ftag:'begrip',uitleg:"Zo is er weinig ruimte om van dichtbij te schieten."},
+ {id:'hb25',rtti:'T1',ld:'samen',type:'mc',q:"Wat is de taak van de cirkelspeler?",opts:["tussen de verdedigers ruimte maken en vrijkomen", "de bal uit het doelgebied halen", "achter de middenlijn blijven verdedigen", "de keeper van de tegenstander wegduwen"],a:0,p:1,ftag:'begrip',uitleg:"Hij krijgt de bal vlak bij het doelgebied. Dat geeft een grote kans."}
+ ]
+});

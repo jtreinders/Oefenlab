@@ -11,6 +11,17 @@ const site=path.resolve(__dirname,'../../../site');
 const lees=bestand=>fs.readFileSync(path.join(site,bestand),'utf8');
 const html=lees('toetslab/toetslab.html');
 const BANKEN={
+  // Labs zonder oefentoets (1-1-2027)
+  'basketbal-spelregels':'lichamelijke-opvoeding','bewegingsanalyse-sport':'lichamelijke-opvoeding','oefenen-in-binas':'natuurkunde','papieren-brug':'techniek','koken-bruin-bakken':'koken',
+  'massa-per-kubieke-centimeter':'natuurkunde','koken-het-ei':'koken','koken-emulsies-en-schuim':'koken','engels-literatuurgeschiedenis':'engels','rekenen-met-formules':'natuurkunde',
+  'fotosynthese':'biologie','frans-literaire-begrippen':'frans','frans-literatuurgeschiedenis':'frans','fronten-en-klimaatverandering':'aardrijkskunde','frans-teksten-door-de-eeuwen':'frans',
+  'grenzen-door-de-tijd':'geschiedenis','handbal-spelregels':'lichamelijke-opvoeding','grondstoffen-en-wereldhandel':'aardrijkskunde','hockey-spelregels':'lichamelijke-opvoeding','elektriciteit-in-huis':'natuurkunde',
+  'industriele-revolutie':'geschiedenis','interbellum':'geschiedenis','klassiek-rekenen':'wiskunde','korfbal-spelregels':'lichamelijke-opvoeding','koude-oorlog':'geschiedenis',
+  'eerste-stroomkringen':'techniek','landschappen':'aardrijkskunde','machten-van-tien':'wiskunde','materialen-verbinden':'techniek','osmose':'biologie',
+  'platentektoniek':'aardrijkskunde','nederlands-rijm-en-vorm':'nederlands','koken-rijzen':'koken','schaal-van-het-heelal':'natuurkunde','schakelingen-berekenen':'natuurkunde',
+  'nederlands-schematisch-samenvatten':'nederlands','stemrecht-en-grondwet':'geschiedenis','tactiek-teamsporten':'lichamelijke-opvoeding','technisch-tekenen':'techniek','temperatuurregeling':'biologie',
+  'trainen-en-conditie':'lichamelijke-opvoeding','vaarbewijs':'overig','demografische-transitie-en-verstedelijking':'aardrijkskunde','voetbal-spelregels':'lichamelijke-opvoeding','volleybal-spelregels':'lichamelijke-opvoeding',
+  'waterbeheer':'aardrijkskunde','eerste-wereldoorlog':'geschiedenis','tweede-wereldoorlog':'geschiedenis',
   'aandrijftechniek':'techniek',
   'kinetische-gastheorie':'hoger-onderwijs','kringprocessen':'hoger-onderwijs','entropie':'hoger-onderwijs','fasediagrammen':'hoger-onderwijs',
   'wet-van-gauss':'hoger-onderwijs','potentiaal-en-condensator':'hoger-onderwijs','magnetisch-veld-van-stromen':'hoger-onderwijs','inductie-en-zelfinductie':'hoger-onderwijs','wisselstroom-complex':'hoger-onderwijs','maxwell-en-golven':'hoger-onderwijs',

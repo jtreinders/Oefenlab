@@ -18603,5 +18603,27 @@
       "gedeeld/meer-oefenen.js",
       "toetslab/oefenblad.html"
     ]
+  },
+  {
+    "id": "oefentoetsen-47-labs",
+    "publicatiedatum": null,
+    "titel": "47 nieuwe oefentoetsen",
+    "omschrijving": "Bij Oefentoetsen vind je nu ook toetsen over onder meer de wereldoorlogen, platentektoniek, osmose, schakelingen, technisch tekenen, sportregels en koken. In de labs brengt de knop Zo leer je dit je bij de leerdoelen en de vragen.",
+    "vak": null,
+    "lab": null,
+    "onderdeel": "Oefentoetsen",
+    "url": "toetslab/toetslab.html",
+    "type": "nieuw",
+    "prs": [
+      2984
+    ],
+    "status": "concept",
+    "publicatiebewijs": null,
+    "bewijsbestanden": [
+      "toetslab/toetslab.html",
+      "leren/labs.js",
+      "toetslab/banken/tweede-wereldoorlog.vragen.js",
+      "toetslab/banken/voetbal-spelregels.vragen.js"
+    ]
   }
 ]

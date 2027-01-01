@@ -47,7 +47,7 @@ body{font-size:17px}
 .keuze.ok::after{content:"✓";margin-left:auto;color:var(--ol-good);font-weight:700}.keuze.no::after{content:"✗";margin-left:auto;color:var(--ol-bad);font-weight:700}
 .keuze:disabled{cursor:default;opacity:1;color:var(--ol-ink)}
 .keuze img{max-height:70px}
-.rijen{display:grid;gap:8px}
+.rijen{display:grid;grid-template-columns:minmax(0,1fr);gap:8px}
 .rij{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:6px 14px;padding:6px 0;border-bottom:1px solid var(--ol-line)}
 .rij>span{flex:1 1 260px;max-width:60ch}
 .rij select{min-height:44px;font:inherit;padding:4px 8px;border:2px solid var(--ol-line);border-radius:8px;background:#fff;color:var(--ol-ink);max-width:100%}
@@ -134,7 +134,7 @@ textarea.open{width:100%;font:inherit;font-weight:400;font-size:1rem;line-height
 .fy-grip{fill:#fff;fill-opacity:.85;stroke:var(--vak);stroke-width:2;vector-effect:non-scaling-stroke;touch-action:none;cursor:grab}.fy-grip:focus{outline:3px solid var(--ol-ink);outline-offset:3px}.fy-leider{stroke:var(--ol-soft);stroke-dasharray:4 3;fill:none;pointer-events:none}
 
 /* Taalbanken blijven binnen de bestaande taalvakkleuren; geen gedeelde stijlwijziging. */
-:root{--vak-nederlands:#9f1239;--vak-engels:#be185d;--vak-duits:#4d7c0f;--vak-frans:#3730a3;--vak-techniek:#475569;--vak-maatschappijleer:#86198f;--vak-geschiedenis:#8a4826;--vak-hoger-onderwijs:#16233b}
+:root{--vak-nederlands:#9f1239;--vak-engels:#be185d;--vak-duits:#4d7c0f;--vak-frans:#3730a3;--vak-techniek:#475569;--vak-maatschappijleer:#86198f;--vak-geschiedenis:#8a4826;--vak-hoger-onderwijs:#16233b;--vak-lichamelijke-opvoeding:#0f6b54;--vak-koken:#74305a;--vak-overig:#475569}
 body[data-vak="duits"],body[data-vak="frans"]{--vak:#be185d;--vak-soft:#fbe7f0}
 .taal-tekens{display:flex;flex-wrap:wrap;gap:6px;margin-block:8px}
 .taal-tekens button{min-width:44px}
@@ -174,7 +174,7 @@ const num=s=>{ if(s==null) return NaN; let t=String(s).trim().replace(/\s+/g,'')
 const norm=s=>String(s||'').toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g,'').replace(/[^a-z0-9 ]/g,' ').replace(/\s+/g,' ').trim();
 function lev(a,b){ const m=a.length,n=b.length; if(!m) return n; if(!n) return m; let p=[...Array(n+1).keys()]; for(let i=1;i<=m;i++){ const c=[i]; for(let j=1;j<=n;j++) c[j]=Math.min(p[j]+1,c[j-1]+1,p[j-1]+(a[i-1]===b[j-1]?0:1)); p=c; } return p[n]; }
 
-const VAKKEN={scheikunde:'Scheikunde',natuurkunde:'Natuurkunde',biologie:'Biologie',wiskunde:'Wiskunde',aardrijkskunde:'Aardrijkskunde',nederlands:'Nederlands',engels:'Engels',duits:'Duits',frans:'Frans',techniek:'Techniek',maatschappijleer:'Maatschappijleer',geschiedenis:'Geschiedenis','hoger-onderwijs':'Hoger onderwijs'};
+const VAKKEN={scheikunde:'Scheikunde',natuurkunde:'Natuurkunde',biologie:'Biologie',wiskunde:'Wiskunde',aardrijkskunde:'Aardrijkskunde',nederlands:'Nederlands',engels:'Engels',duits:'Duits',frans:'Frans',techniek:'Techniek',maatschappijleer:'Maatschappijleer',geschiedenis:'Geschiedenis','hoger-onderwijs':'Hoger onderwijs','lichamelijke-opvoeding':'Lichamelijke opvoeding',koken:'Koken',overig:'Overig'};
 const NIVEAUS=[['vmbo-bk','vmbo basis'],['vmbo-kgt','vmbo kader/TL'],['vmbo-gt','TL'],['havo','havo/vwo'],['mbo-23','mbo 2/3'],['mbo-4','mbo 4'],['hbo','hbo/wo']];
 const NIVNAAM=Object.fromEntries(NIVEAUS);
 const niveauNaam=(bank,niveau)=>bank.niveauNamen?.[niveau]||NIVNAAM[niveau]||niveau;
@@ -310,7 +310,7 @@ function renderHome(){ if(TOETSLAB.ruimInvoerOp)TOETSLAB.ruimInvoerOp(); CUR=nul
     <div><span class="ol-label">Leerjaar</span>${seg('fjaar',[[0,'alle'],...jaren.map(j=>[j,j])],SEL.jaar)}</div>
     <div><span class="ol-label">Niveau</span>${seg('fniv',[['','alle'],...nivs],SEL.niv)}</div></div></section>
    <div class="toetsgrid">${match.length?match.map(b=>{ const H=loadJ('toetslab-hist-'+b.id,[]), last=H[H.length-1];
-     return `<article class="ol-card toetskaart" style="--kv:var(--vak-${b.vak})"><div class="tk-vak">${VAKKEN[b.vak]||b.vak} · leerjaar ${(b.jaren||[]).join(' en ')}</div><h3 class="ol-h2">${esc(b.titel)}</h3>
+     return `<article class="ol-card toetskaart" style="--kv:var(--vak-${b.vak})"><div class="tk-vak">${VAKKEN[b.vak]||b.vak}${(b.jaren||[]).length?' · leerjaar '+b.jaren.join(' en '):''}</div><h3 class="ol-h2">${esc(b.titel)}</h3>
        <p class="ol-muted" style="margin:0">${esc(b.omschrijving||'')}</p><div class="tk-niv">${(b.niveaus||[]).map(n=>`<span>${esc(niveauNaam(b,n))}</span>`).join('')}</div>
        ${last?`<p class="small" style="margin:0">Laatst: <b>${nl(last.cijfer)}</b> (${Math.round(last.pct)}%) · ${H.length}× gemaakt</p>`:''}
        <div class="ol-row"><button class="ol-btn" type="button" data-open="${b.id}">Open</button></div></article>`; }).join(''):'<p class="ol-muted">Geen toetsen voor deze keuze. Kies “alle” bij een van de filters.</p>'}</div>
@@ -339,7 +339,7 @@ function renderToets(id,filter,doelen){ if(TOETSLAB.ruimInvoerOp)TOETSLAB.ruimIn
       ? (avail<st.n?`Je toets krijgt ${avail} van de ${st.n} gevraagde vragen.`:`${avail} ${avail===1?'vraag':'verschillende vragen'} beschikbaar.`)
       : (st.lds.length?'Geen vragen voor deze keuze. Pas je keuze aan.':'Kies een leerdoel om te starten.');
     view.innerHTML=`<nav class="crumbs"><button class="linkbtn" type="button" id="home">← Alle toetsen</button></nav>
-    <section class="ol-card"><div class="tk-vak">${VAKKEN[b.vak]||b.vak} · leerjaar ${(b.jaren||[]).join(' en ')}</div><h2 class="ol-title" style="font-size:1.6rem">${esc(b.titel)}</h2>
+    <section class="ol-card"><div class="tk-vak">${VAKKEN[b.vak]||b.vak}${(b.jaren||[]).length?' · leerjaar '+b.jaren.join(' en '):''}</div><h2 class="ol-title" style="font-size:1.6rem">${esc(b.titel)}</h2>
       <div><span class="ol-label">Niveau</span><div class="ol-seg" id="tniv">${b.niveaus.map(n=>`<button type="button" data-v="${n}" aria-pressed="${n===st.niv}">${esc(niveauNaam(b,n))}</button>`).join('')}</div></div>
       ${b.generatief||b.jaarKeuze?`<div><span class="ol-label">Leerjaar</span><div class="ol-seg" id="tjaar">${[[0,'alle'],...b.jaren.map(j=>[j,j])].map(([j,t])=>`<button type="button" data-v="${j}" aria-pressed="${j===st.jaar}">${t}</button>`).join('')}</div></div>`:''}
       ${b.generatief?`<div><span class="ol-label">Moeilijkheid</span><div class="ol-seg" id="tmoeilijk">${[[0,'gemengd'],[1,'1 · basis'],[2,'2 · oefenen'],[3,'3 · uitdaging']].map(([m,t])=>`<button type="button" data-v="${m}" aria-pressed="${m===st.moeilijkheid}">${t}</button>`).join('')}</div></div>`:''}
@@ -1722,9 +1722,11 @@ setup('kracht-pijl',interactive(true),K.scorePijl,q=>E(q.model)+K.plot(q,{antwoo
 <script src="banken/aromatische-substitutie.vragen.js"></script>
 <script src="banken/atoombouw.vragen.js"></script>
 <script src="banken/autotechniek.vragen.js"></script>
+<script src="banken/basketbal-spelregels.vragen.js"></script>
 <script src="banken/besturingstechniek.vragen.js"></script>
 <script src="banken/bevolking.vragen.js"></script>
 <script src="banken/bewegingen.vragen.js"></script>
+<script src="banken/bewegingsanalyse-sport.vragen.js"></script>
 <script src="banken/bewegingsvergelijkingen.vragen.js"></script>
 <script src="banken/bindingen.vragen.js"></script>
 <script src="banken/biochemie.vragen.js"></script>
@@ -1744,6 +1746,7 @@ setup('kracht-pijl',interactive(true),K.scorePijl,q=>E(q.model)+K.plot(q,{antwoo
 <script src="banken/construeren.vragen.js"></script>
 <script src="banken/continenten-op-drift.vragen.js"></script>
 <script src="banken/de-stad.vragen.js"></script>
+<script src="banken/demografische-transitie-en-verstedelijking.vragen.js"></script>
 <script src="banken/differentiaalvergelijkingen.vragen.js"></script>
 <script src="banken/differentieren.vragen.js"></script>
 <script src="banken/dissimilatie.vragen.js"></script>
@@ -1758,7 +1761,10 @@ setup('kracht-pijl',interactive(true),K.scorePijl,q=>E(q.model)+K.plot(q,{antwoo
 <script src="banken/duurzame-energie.vragen.js"></script>
 <script src="banken/ecosystemen.vragen.js"></script>
 <script src="banken/eenheden.vragen.js"></script>
+<script src="banken/eerste-stroomkringen.vragen.js"></script>
+<script src="banken/eerste-wereldoorlog.vragen.js"></script>
 <script src="banken/eiwitten-in-de-cel.vragen.js"></script>
+<script src="banken/elektriciteit-in-huis.vragen.js"></script>
 <script src="banken/elektrische-auto.vragen.js"></script>
 <script src="banken/elektrische-velden.vragen.js"></script>
 <script src="banken/elektrochemie.vragen.js"></script>
@@ -1770,6 +1776,7 @@ setup('kracht-pijl',interactive(true),K.scorePijl,q=>E(q.model)+K.plot(q,{antwoo
 <script src="banken/energiebronnen.vragen.js"></script>
 <script src="banken/energietransitie.vragen.js"></script>
 <script src="banken/engels-grammatica.vragen.js"></script>
+<script src="banken/engels-literatuurgeschiedenis.vragen.js"></script>
 <script src="banken/entropie.vragen.js"></script>
 <script src="banken/enzymen.vragen.js"></script>
 <script src="banken/erfelijkheid.vragen.js"></script>
@@ -1779,9 +1786,14 @@ setup('kracht-pijl',interactive(true),K.scorePijl,q=>E(q.model)+K.plot(q,{antwoo
 <script src="banken/fasediagrammen.vragen.js"></script>
 <script src="banken/fiets.vragen.js"></script>
 <script src="banken/fotosynthese-vwo.vragen.js"></script>
+<script src="banken/fotosynthese.vragen.js"></script>
 <script src="banken/frans-bovenbouw.vragen.js"></script>
 <script src="banken/frans-grammatica.vragen.js"></script>
+<script src="banken/frans-literaire-begrippen.vragen.js"></script>
+<script src="banken/frans-literatuurgeschiedenis.vragen.js"></script>
 <script src="banken/frans-onderbouw.vragen.js"></script>
+<script src="banken/frans-teksten-door-de-eeuwen.vragen.js"></script>
+<script src="banken/fronten-en-klimaatverandering.vragen.js"></script>
 <script src="banken/functies-en-transformaties.vragen.js"></script>
 <script src="banken/gassen.vragen.js"></script>
 <script src="banken/gaswisseling.vragen.js"></script>
@@ -1798,15 +1810,20 @@ setup('kracht-pijl',interactive(true),K.scorePijl,q=>E(q.model)+K.plot(q,{antwoo
 <script src="banken/goniometrische-functies.vragen.js"></script>
 <script src="banken/grafen-netwerken.vragen.js"></script>
 <script src="banken/gravitatie.vragen.js"></script>
+<script src="banken/grenzen-door-de-tijd.vragen.js"></script>
 <script src="banken/groei.vragen.js"></script>
 <script src="banken/groepen.vragen.js"></script>
 <script src="banken/grondstof-tot-product.vragen.js"></script>
+<script src="banken/grondstoffen-en-wereldhandel.vragen.js"></script>
 <script src="banken/haarvaten.vragen.js"></script>
+<script src="banken/handbal-spelregels.vragen.js"></script>
+<script src="banken/handelsroutes.vragen.js"></script>
 <script src="banken/hart-en-bloeddruk.vragen.js"></script>
 <script src="banken/hart-en-bloedvaten.vragen.js"></script>
 <script src="banken/heelal.vragen.js"></script>
 <script src="banken/herleiden.vragen.js"></script>
 <script src="banken/hijstechniek.vragen.js"></script>
+<script src="banken/hockey-spelregels.vragen.js"></script>
 <script src="banken/hoe-nederland-ontstond.vragen.js"></script>
 <script src="banken/hoeken-bij-lijnen.vragen.js"></script>
 <script src="banken/hoeken-meten.vragen.js"></script>
@@ -1818,8 +1835,10 @@ setup('kracht-pijl',interactive(true),K.scorePijl,q=>E(q.model)+K.plot(q,{antwoo
 <script src="banken/impuls-botsingen.vragen.js"></script>
 <script src="banken/inductie-en-zelfinductie.vragen.js"></script>
 <script src="banken/industriele-chemie.vragen.js"></script>
+<script src="banken/industriele-revolutie.vragen.js"></script>
 <script src="banken/installaties-in-huis.vragen.js"></script>
 <script src="banken/integreren.vragen.js"></script>
+<script src="banken/interbellum.vragen.js"></script>
 <script src="banken/isotopen.vragen.js"></script>
 <script src="banken/jagers-boeren-oudheid.vragen.js"></script>
 <script src="banken/kaarten-lezen.vragen.js"></script>
@@ -1829,14 +1848,22 @@ setup('kracht-pijl',interactive(true),K.scorePijl,q=>E(q.model)+K.plot(q,{antwoo
 <script src="banken/kern-deeltjesprocessen.vragen.js"></script>
 <script src="banken/kernsplijting.vragen.js"></script>
 <script src="banken/kinetische-gastheorie.vragen.js"></script>
+<script src="banken/klassiek-rekenen.vragen.js"></script>
 <script src="banken/kleur-en-spectrum.vragen.js"></script>
+<script src="banken/koken-bruin-bakken.vragen.js"></script>
+<script src="banken/koken-emulsies-en-schuim.vragen.js"></script>
+<script src="banken/koken-het-ei.vragen.js"></script>
+<script src="banken/koken-rijzen.vragen.js"></script>
 <script src="banken/koolstofchemie.vragen.js"></script>
+<script src="banken/korfbal-spelregels.vragen.js"></script>
+<script src="banken/koude-oorlog.vragen.js"></script>
 <script src="banken/kracht-en-beweging.vragen.js"></script>
 <script src="banken/krachten-vwo3.vragen.js"></script>
 <script src="banken/krachten.vragen.js"></script>
 <script src="banken/kringlopen.vragen.js"></script>
 <script src="banken/kringprocessen.vragen.js"></script>
 <script src="banken/kwadratische-vergelijkingen.vragen.js"></script>
+<script src="banken/landschappen.vragen.js"></script>
 <script src="banken/landschapszones.vragen.js"></script>
 <script src="banken/lassen.vragen.js"></script>
 <script src="banken/lastechniek.vragen.js"></script>
@@ -1849,11 +1876,14 @@ setup('kracht-pijl',interactive(true),K.scorePijl,q=>E(q.model)+K.plot(q,{antwoo
 <script src="banken/logica-bewijzen.vragen.js"></script>
 <script src="banken/logische-schakelingen.vragen.js"></script>
 <script src="banken/luchtdruk.vragen.js"></script>
+<script src="banken/machten-van-tien.vragen.js"></script>
 <script src="banken/magnetisch-veld-van-stromen.vragen.js"></script>
 <script src="banken/magnetische-velden.vragen.js"></script>
 <script src="banken/magnetisme.vragen.js"></script>
+<script src="banken/massa-per-kubieke-centimeter.vragen.js"></script>
 <script src="banken/massalab.vragen.js"></script>
 <script src="banken/materiaaleigenschappen.vragen.js"></script>
+<script src="banken/materialen-verbinden.vragen.js"></script>
 <script src="banken/materialen.vragen.js"></script>
 <script src="banken/matrices.vragen.js"></script>
 <script src="banken/maxwell-en-golven.vragen.js"></script>
@@ -1871,12 +1901,15 @@ setup('kracht-pijl',interactive(true),K.scorePijl,q=>E(q.model)+K.plot(q,{antwoo
 <script src="banken/nederlands-grammatica.vragen.js"></script>
 <script src="banken/nederlands-lezen.vragen.js"></script>
 <script src="banken/nederlands-onderbouw.vragen.js"></script>
+<script src="banken/nederlands-rijm-en-vorm.vragen.js"></script>
+<script src="banken/nederlands-schematisch-samenvatten.vragen.js"></script>
 <script src="banken/nederlands-spelling-2.vragen.js"></script>
 <script src="banken/nederlands-spelling.vragen.js"></script>
 <script src="banken/nederlands-stijl.vragen.js"></script>
 <script src="banken/nederlands-woordenschat.vragen.js"></script>
 <script src="banken/nieren.vragen.js"></script>
 <script src="banken/nieuws-en-media.vragen.js"></script>
+<script src="banken/oefenen-in-binas.vragen.js"></script>
 <script src="banken/ongelijkheden.vragen.js"></script>
 <script src="banken/ontleden.vragen.js"></script>
 <script src="banken/oppervlakte.vragen.js"></script>
@@ -1884,10 +1917,13 @@ setup('kracht-pijl',interactive(true),K.scorePijl,q=>E(q.model)+K.plot(q,{antwoo
 <script src="banken/optimaliseren-voorwaarden.vragen.js"></script>
 <script src="banken/ordening.vragen.js"></script>
 <script src="banken/organische-reacties.vragen.js"></script>
+<script src="banken/osmose.vragen.js"></script>
 <script src="banken/overbrengingen.vragen.js"></script>
+<script src="banken/papieren-brug.vragen.js"></script>
 <script src="banken/parabolen.vragen.js"></script>
 <script src="banken/periodiek-systeem.vragen.js"></script>
 <script src="banken/planten.vragen.js"></script>
+<script src="banken/platentektoniek.vragen.js"></script>
 <script src="banken/plc.vragen.js"></script>
 <script src="banken/pneumatiek.vragen.js"></script>
 <script src="banken/politiek-en-democratie.vragen.js"></script>
@@ -1911,6 +1947,7 @@ setup('kracht-pijl',interactive(true),K.scorePijl,q=>E(q.model)+K.plot(q,{antwoo
 <script src="banken/redox.vragen.js"></script>
 <script src="banken/regeltechniek.vragen.js"></script>
 <script src="banken/rekenen-getallen.vragen.js"></script>
+<script src="banken/rekenen-met-formules.vragen.js"></script>
 <script src="banken/rekenen-met-letters.vragen.js"></script>
 <script src="banken/rekenen-toepassen.vragen.js"></script>
 <script src="banken/relativiteit.vragen.js"></script>
@@ -1919,6 +1956,8 @@ setup('kracht-pijl',interactive(true),K.scorePijl,q=>E(q.model)+K.plot(q,{antwoo
 <script src="banken/robotica.vragen.js"></script>
 <script src="banken/rotatie.vragen.js"></script>
 <script src="banken/ruimtemeetkunde.vragen.js"></script>
+<script src="banken/schaal-van-het-heelal.vragen.js"></script>
+<script src="banken/schakelingen-berekenen.vragen.js"></script>
 <script src="banken/schakelingen.vragen.js"></script>
 <script src="banken/schepen.vragen.js"></script>
 <script src="banken/sensoren-en-automaten.vragen.js"></script>
@@ -1930,6 +1969,7 @@ setup('kracht-pijl',interactive(true),K.scorePijl,q=>E(q.model)+K.plot(q,{antwoo
 <script src="banken/statica.vragen.js"></script>
 <script src="banken/statistiek.vragen.js"></script>
 <script src="banken/steekproef-en-toetsen.vragen.js"></script>
+<script src="banken/stemrecht-en-grondwet.vragen.js"></script>
 <script src="banken/stereochemie.vragen.js"></script>
 <script src="banken/sterkteleer.vragen.js"></script>
 <script src="banken/sterrenlicht.vragen.js"></script>
@@ -1942,15 +1982,21 @@ setup('kracht-pijl',interactive(true),K.scorePijl,q=>E(q.model)+K.plot(q,{antwoo
 <script src="banken/storingzoeken.vragen.js"></script>
 <script src="banken/stroomnet.vragen.js"></script>
 <script src="banken/symmetrie-en-verplaatsen.vragen.js"></script>
+<script src="banken/tactiek-teamsporten.vragen.js"></script>
+<script src="banken/technisch-tekenen.vragen.js"></script>
 <script src="banken/tellen-en-kansregels.vragen.js"></script>
+<script src="banken/temperatuurregeling.vragen.js"></script>
 <script src="banken/thermische-machines.vragen.js"></script>
 <script src="banken/tijdvakken.vragen.js"></script>
 <script src="banken/titreren.vragen.js"></script>
+<script src="banken/trainen-en-conditie.vragen.js"></script>
 <script src="banken/transport-in-planten.vragen.js"></script>
 <script src="banken/trein-en-spoor.vragen.js"></script>
 <script src="banken/trillingen-en-lagrange.vragen.js"></script>
 <script src="banken/trillingen.vragen.js"></script>
 <script src="banken/turbines.vragen.js"></script>
+<script src="banken/tweede-wereldoorlog.vragen.js"></script>
+<script src="banken/vaarbewijs.vragen.js"></script>
 <script src="banken/van-berg-tot-zandkorrel.vragen.js"></script>
 <script src="banken/vectoren.vragen.js"></script>
 <script src="banken/verbanden.vragen.js"></script>
@@ -1965,6 +2011,8 @@ setup('kracht-pijl',interactive(true),K.scorePijl,q=>E(q.model)+K.plot(q,{antwoo
 <script src="banken/vmbo-scheidingslab.vragen.js"></script>
 <script src="banken/voeding-en-vertering.vragen.js"></script>
 <script src="banken/voetafdruk.vragen.js"></script>
+<script src="banken/voetbal-spelregels.vragen.js"></script>
+<script src="banken/volleybal-spelregels.vragen.js"></script>
 <script src="banken/voortplanting.vragen.js"></script>
 <script src="banken/vulkanen.vragen.js"></script>
 <script src="banken/warmte.vragen.js"></script>
@@ -1972,6 +2020,7 @@ setup('kracht-pijl',interactive(true),K.scorePijl,q=>E(q.model)+K.plot(q,{antwoo
 <script src="banken/water-3tl.vragen.js"></script>
 <script src="banken/water.vragen.js"></script>
 <script src="banken/waterbalans.vragen.js"></script>
+<script src="banken/waterbeheer.vragen.js"></script>
 <script src="banken/weer-en-klimaat.vragen.js"></script>
 <script src="banken/wereldsteden-vs.vragen.js"></script>
 <script src="banken/wet-van-gauss.vragen.js"></script>
