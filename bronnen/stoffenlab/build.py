@@ -13,7 +13,7 @@ LEREN={'stoffenlab','deeltjeslab','scheidingslab','meetlab','gaslab','materialen
 AFB_CSS={'stoffenlab','scheidingslab','deeltjeslab'}
 AFB_JS={'stoffenlab','scheidingslab'}
 # Labs met hulpknoppen onder de uitlegstappen (src/uitleghulp.js).
-MEER_OEFENEN={a:f'<script src="../gedeeld/meer-oefenen.js"{x} data-na=".layout" defer></script>\n' for a,x in {'stoffenlab':'','deeltjeslab':'','scheidingslab':' data-lab="scheidingslab"'}.items()}   # kaart onder Oefenen, LABSTIJL.md §5a
+MEER_OEFENEN={a:f'<script src="../gedeeld/meer-oefenen.js"{x} data-na=".layout" defer></script>\n' for a,x in {'stoffenlab':'','deeltjeslab':'','gaslab':'','materialenlab':'','scheidingslab':' data-lab="scheidingslab"'}.items()}   # kaart onder Oefenen, LABSTIJL.md §5a
 HULP={'stoffenlab','scheidingslab','meetlab','deeltjeslab','materialenlab','gaslab'}
 # Teksten van een lab dat niet uit src/uitleghulp.js leest.
 HULP_TEKST={'gaslab':'uitleghulp-gas.js'}
