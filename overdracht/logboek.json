@@ -18741,6 +18741,23 @@
     ]
   },
   {
+    "id": "oefenblad-word-aardrijkskunde",
+    "publicatiedatum": null,
+    "titel": "Zelf een oefenblad in Word maken bij aardrijkskunde",
+    "omschrijving": "Bij de labs van aardrijkskunde vind je onder Oefenen een link naar de oefentoets en een knop voor een oefenblad in Word. Vink aan welke leerdoelen je wilt oefenen. Er zijn 135 vragen bij gekomen.",
+    "vak": "aardrijkskunde",
+    "lab": "aardrijkskunde/weerlab/index.html",
+    "onderdeel": null,
+    "url": null,
+    "type": "nieuw",
+    "prs": [],
+    "status": "concept",
+    "publicatiebewijs": null,
+    "bewijsbestanden": [
+      "gedeeld/meer-oefenen.js"
+    ]
+  },
+  {
     "id": "oefenblad-word-techniek",
     "publicatiedatum": null,
     "titel": "Extra vragen en oefenbladen bij techniek",
