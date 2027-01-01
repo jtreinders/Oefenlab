@@ -1,0 +1,23 @@
+{
+  "candidate": "80759a14789c323c4b8b946092fc1f5499f47223fb82b166fd59acc2fb45226f",
+  "BGT_SHA": "169d70a8e2087874d16d017efabbbaf180dc014fca906b1bd97ec7b765b51550",
+  "projected_all_triangle_edges": 1729,
+  "minimum_road_cycle_OV_distance_m": 1.7382847330459954,
+  "triangle_edge_intersections_road_cycle_OV": 0,
+  "vertex_function_counts": {
+    "voetpad": 5187
+  },
+  "projected_neighbor_32934_intersection_m": 0.0,
+  "bounds_rd": [
+    137439.61,
+    456350.71,
+    137459.58,
+    456360.33
+  ],
+  "z_minmax": [
+    0.01,
+    10.36
+  ],
+  "no_physics_or_collider_change": true,
+  "note": "Source-based planimetric line projection; no accessibility/absolute NAP claim, no actual traveled distance. Existing 35 records unchanged."
+}

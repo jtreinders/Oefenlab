@@ -1,0 +1,168 @@
+{
+  "status": "TECHNISCH_GROEN_VISUELE_GATE_NOG_OPEN",
+  "candidate": "80759a14789c323c4b8b946092fc1f5499f47223fb82b166fd59acc2fb45226f",
+  "before": "6d4aafffdc2751cbbb7caa7d4d1ec6497d8d392d769de8d7e5bee214a9762c26",
+  "native": [
+    {
+      "viewport": [
+        1280,
+        800
+      ],
+      "exact_camera_count": 4,
+      "request_count": 30,
+      "different_requests": {
+        "utrecht/gebouwen.bin": [
+          {
+            "sha256": "6d4aafffdc2751cbbb7caa7d4d1ec6497d8d392d769de8d7e5bee214a9762c26",
+            "bytes": 1738734
+          },
+          {
+            "sha256": "80759a14789c323c4b8b946092fc1f5499f47223fb82b166fd59acc2fb45226f",
+            "bytes": 1750677
+          }
+        ]
+      },
+      "triangles_delta": [
+        1729,
+        1729,
+        1729,
+        1729
+      ],
+      "drawcalls_delta": [
+        1,
+        1,
+        1,
+        1
+      ],
+      "native_LOD": [
+        true,
+        true,
+        true,
+        1
+      ],
+      "default_shadows_pose2": true,
+      "errors": [],
+      "missing": []
+    },
+    {
+      "viewport": [
+        390,
+        844
+      ],
+      "exact_camera_count": 4,
+      "request_count": 30,
+      "different_requests": {
+        "utrecht/gebouwen.bin": [
+          {
+            "sha256": "6d4aafffdc2751cbbb7caa7d4d1ec6497d8d392d769de8d7e5bee214a9762c26",
+            "bytes": 1738734
+          },
+          {
+            "sha256": "80759a14789c323c4b8b946092fc1f5499f47223fb82b166fd59acc2fb45226f",
+            "bytes": 1750677
+          }
+        ]
+      },
+      "triangles_delta": [
+        1729,
+        1729,
+        1729,
+        1729
+      ],
+      "drawcalls_delta": [
+        1,
+        1,
+        1,
+        1
+      ],
+      "native_LOD": [
+        true,
+        true,
+        true,
+        1
+      ],
+      "default_shadows_pose2": true,
+      "errors": [],
+      "missing": []
+    }
+  ],
+  "geometry": {
+    "candidate": "80759a14789c323c4b8b946092fc1f5499f47223fb82b166fd59acc2fb45226f",
+    "BGT_SHA": "169d70a8e2087874d16d017efabbbaf180dc014fca906b1bd97ec7b765b51550",
+    "projected_all_triangle_edges": 1729,
+    "minimum_road_cycle_OV_distance_m": 1.7382847330459954,
+    "triangle_edge_intersections_road_cycle_OV": 0,
+    "vertex_function_counts": {
+      "voetpad": 5187
+    },
+    "projected_neighbor_32934_intersection_m": 0.0,
+    "bounds_rd": [
+      137439.61,
+      456350.71,
+      137459.58,
+      456360.33
+    ],
+    "z_minmax": [
+      0.01,
+      10.36
+    ],
+    "no_physics_or_collider_change": true,
+    "note": "Source-based planimetric line projection; no accessibility/absolute NAP claim, no actual traveled distance. Existing 35 records unchanged."
+  },
+  "regressions": [
+    {
+      "route": "westplein",
+      "distance_m": 725.014,
+      "roads": 8,
+      "simulated_seconds": 160.00000000002154,
+      "trajectory_sha256": "4233acc0a52e7b58bdb0343581c986a2ad89bdb062b91b81998e84b3af23bfd1",
+      "trajectory_byte_exact_reference": true,
+      "samples": 327,
+      "q": [
+        17644,
+        15432,
+        15246,
+        17654,
+        11899,
+        11784,
+        11794,
+        11689
+      ],
+      "request_deltas": [
+        "utrecht/gebouwen.bin"
+      ],
+      "JS": [],
+      "missing": [],
+      "incident": null,
+      "status": "PASS"
+    },
+    {
+      "route": "biltstraat",
+      "distance_m": 706.556,
+      "roads": 10,
+      "simulated_seconds": 159.90000000002146,
+      "trajectory_sha256": "f614ed6e7f090dac7bfe84f3e7a401efe1eff1b1db86c8ad8269900fe205ef3f",
+      "trajectory_byte_exact_reference": true,
+      "samples": 328,
+      "q": [
+        15848,
+        15668,
+        15648,
+        15678,
+        15782,
+        15922,
+        15852,
+        15924,
+        15810,
+        15784
+      ],
+      "request_deltas": [
+        "utrecht/gebouwen.bin"
+      ],
+      "JS": [],
+      "missing": [],
+      "incident": null,
+      "status": "PASS"
+    }
+  ]
+}
