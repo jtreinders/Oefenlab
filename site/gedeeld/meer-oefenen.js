@@ -18,25 +18,26 @@
   /* schooltype (gedeeld/niveau.js) → niveaucodes van de vragenbanken, beste eerst */
   const CODES = { klas12: [], basis: ['vmbo-bk'], kader: ['vmbo-kgt', 'vmbo-bk'], gt: ['vmbo-gt', 'vmbo-kgt'], havo: ['havo'], vwo: ['vwo', 'havo'], mbo: ['mbo-23', 'mbo-4'], hbo: ['hbo'] };
   const CSS = `
-.mo{box-sizing:border-box;margin:16px 0 0;padding:16px;background:var(--ol-surface,#fff);border:1px solid var(--ol-line,#c9d4e5);border-radius:10px;color:var(--ol-ink,#16233b);font:400 17px/1.5 var(--ol-font,sans-serif);min-width:0}
+/* een lab zonder oefenlab.css (Spijsvertering) heeft geen --vak */
+.mo{--mo-vak:var(--vak,var(--accent,#15803d));box-sizing:border-box;margin:16px 0 0;padding:16px;background:var(--ol-surface,#fff);border:1px solid var(--ol-line,#c9d4e5);border-radius:10px;color:var(--ol-ink,#16233b);font:400 17px/1.5 var(--ol-font,sans-serif);min-width:0}
 .mo h2{margin:0 0 4px;font-size:1.15rem;line-height:1.3}
 .mo p{margin:0 0 10px;max-width:68ch}
-.mo a{color:var(--vak)}
-.mo summary{min-height:44px;display:flex;align-items:center;gap:8px;cursor:pointer;font-weight:700;color:var(--vak)}
+.mo a{color:var(--mo-vak)}
+.mo summary{min-height:44px;display:flex;align-items:center;gap:8px;cursor:pointer;font-weight:700;color:var(--mo-vak)}
 .mo summary::before{content:"▸"}
 .mo details[open]>summary::before{content:"▾"}
 .mo summary::-webkit-details-marker{display:none}
 .mo fieldset{border:0;margin:0 0 12px;padding:0;min-width:0}
 .mo legend{padding:0;font-weight:700}
 .mo label{display:flex;align-items:flex-start;gap:10px;min-height:44px;padding:8px 0;cursor:pointer;max-width:72ch}
-.mo input[type=checkbox]{flex:none;width:22px;height:22px;margin:2px 0 0;accent-color:var(--vak)}
+.mo input[type=checkbox]{flex:none;width:22px;height:22px;margin:2px 0 0;accent-color:var(--mo-vak)}
 .mo .mo-rij{display:flex;flex-wrap:wrap;align-items:center;gap:8px 12px}
 .mo .mo-keus{margin-bottom:12px}
 .mo .mo-keus label{padding:0;align-items:center;font-weight:700;white-space:nowrap;flex:none;width:auto}
 .mo .mo-keus select{width:auto}
 .mo select{min-height:44px;max-width:100%;padding:6px 10px;border:2px solid var(--ol-veldrand,#7d8ca6);border-radius:8px;background:#fff;color:inherit;font:inherit}
 .mo button{min-height:44px;padding:8px 16px;border-radius:8px;border:2px solid var(--ol-line,#c9d4e5);background:#fff;color:inherit;font:700 1em/1.2 var(--ol-font,sans-serif);cursor:pointer}
-.mo button.mo-hoofd{background:var(--vak);border-color:var(--vak);color:#fff}
+.mo button.mo-hoofd{background:var(--mo-vak);border-color:var(--mo-vak);color:#fff}
 .mo button:disabled{opacity:.55;cursor:default}
 .mo :focus-visible{outline:3px solid var(--ol-ink,#16233b);outline-offset:2px}
 .mo .mo-zacht{color:var(--ol-soft,#55647e);font-size:.94em}
@@ -65,18 +66,21 @@
     document.body.append(f);
   });
 
-  function nivCode(niveaus) {
+  /* geen niveau gekozen: het eerste niveau waarop de meeste leerdoelen van dit lab vragen hebben */
+  function nivCode(niveaus, doelen) {
     const N = window.Niveau, codes = niveaus.map(n => n.id);
     const knop = document.querySelector('#niv [aria-pressed="true"], #niveau [aria-pressed="true"]');
     for (const soorten of [knop && N ? N.soorten({ naam: knop.textContent }) : [], N ? N.gekozen() : []])
       for (const s of soorten) for (const c of CODES[s] || []) if (codes.includes(c)) return c;
-    return codes[0] || '';
+    const dekking = c => doelen.filter(d => d.aantal[c]).length;
+    return codes.reduce((a, c) => a && dekking(a) >= dekking(c) ? a : c, '');
   }
 
   /* ---------- de kaart ---------- */
   const kaart = maakEl('section', { class: 'mo', 'aria-labelledby': 'mo-kop', hidden: true });
-  const lerenLink = document.querySelector('.leren-link');
-  const labId = () => script.dataset.lab || (lerenLink ? new URL(lerenLink.href).searchParams.get('lab') : '');
+  /* een pagina met meer labs heeft per lab een link; alleen die van het gekozen lab is zichtbaar */
+  const lerenLinks = [...document.querySelectorAll('.leren-link')], lerenLink = () => lerenLinks.find(a => !a.hidden) || lerenLinks[0];
+  const labId = () => script.dataset.lab || (lerenLink() ? new URL(lerenLink().href).searchParams.get('lab') : '');
   let huidig = null, volgNiveau = null;
 
   function toon() {
@@ -111,9 +115,9 @@
       meld.textContent = 'De leerdoelen konden niet worden geladen.'; binnen.append(weer); return;
     }
     if (lab !== huidig) return;
-    const pref = lees(), toegestaan = lab.niveaus ? I.niveaus.filter(n => lab.niveaus.includes(n.id)) : I.niveaus;
+    const pref = lees(), toegestaan = I.niveaus.filter(n => (!lab.niveaus || lab.niveaus.includes(n.id)) && I.doelen.some(d => d.aantal[n.id]));
     const niv = maakEl('select', { id: 'mo-niv' }, ...toegestaan.map(n => maakEl('option', { value: n.id }, n.naam)));
-    if (toegestaan.length) niv.value = nivCode(toegestaan);
+    if (toegestaan.length) niv.value = nivCode(toegestaan, I.doelen);
     const doelen = I.doelen.map(d => {
       const c = maakEl('input', { type: 'checkbox', checked: true }), t = maakEl('span', { class: 'mo-zacht' });
       c.checked = true;
@@ -166,7 +170,7 @@
     binnen.replaceChildren(veld, keus, maakEl('label', {}, antw, maakEl('span', {}, 'Antwoorden en uitleg achteraan')),
       maakEl('div', { class: 'mo-rij' }, knop, telling), meld);
     tel();
-    volgNiveau = () => { if (toegestaan.length > 1) { niv.value = nivCode(toegestaan); tel(); } };
+    volgNiveau = () => { if (toegestaan.length > 1) { niv.value = nivCode(toegestaan, I.doelen); tel(); } };
   }
 
   /* ---------- plaatsen: alleen te zien bij het tabblad Oefenen ---------- */
@@ -187,7 +191,7 @@
   document.head.append(maakEl('style', {}, CSS));
   if (na) na.after(kaart); else paneel.append(kaart);
   new MutationObserver(kijk).observe(tab, { attributes: true, attributeFilter: ['aria-selected'] });
-  if (lerenLink) new MutationObserver(kijk).observe(lerenLink, { attributes: true, attributeFilter: ['href'] });
+  for (const a of lerenLinks) new MutationObserver(kijk).observe(a, { attributes: true, attributeFilter: ['href', 'hidden'] });
   /* kiest de leerling bovenin het lab een ander niveau, dan gaat het oefenblad mee */
   document.addEventListener('click', e => { if (volgNiveau && e.target.closest?.('#niv button, #niveau button')) setTimeout(volgNiveau); });
   kijk();

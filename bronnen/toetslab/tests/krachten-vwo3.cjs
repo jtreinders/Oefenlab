@@ -67,6 +67,7 @@ const reken={
   kv191:[40/25,'m/s²'], kv192:[90/200,'kg'], kv193:[1100*(25-5)/4.0,'N'], kv194:[80*(18/3.6)/4.0,'N'],
   kv201:[100*(100/50)**2,'N'], kv202:[8*(30/20)**2,'N'], kv205:[720+200,'N'],
   kv211:[19.6/g,'s'], kv212:[g*0.50,'m/s'], kv215:[90*g,'N'], kv216:[(0.50*g-1.9)/0.50,'m/s²'], kv224:[90/45,'m/s²'],
+  kv231:[(45/3.6)*0.80,'m'], kv234:[1200/(60/10000),'Pa'],
 };
 const getal=n=>String(Math.round(n*1e6)/1e6).replace('.',',');
 const invulReken=(q,a,e)=>({f:q.formule[0],in:Object.fromEntries(Object.entries(q.vars).map(([k,n])=>[k,getal(n)])),a:getal(a),e});

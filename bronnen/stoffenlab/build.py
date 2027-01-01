@@ -13,6 +13,7 @@ LEREN={'stoffenlab','deeltjeslab','scheidingslab','meetlab','gaslab','materialen
 AFB_CSS={'stoffenlab','scheidingslab','deeltjeslab'}
 AFB_JS={'stoffenlab','scheidingslab'}
 # Labs met hulpknoppen onder de uitlegstappen (src/uitleghulp.js).
+MEER_OEFENEN={a:f'<script src="../gedeeld/meer-oefenen.js"{x} data-na=".layout" defer></script>\n' for a,x in {'stoffenlab':'','deeltjeslab':'','scheidingslab':' data-lab="scheidingslab"'}.items()}   # kaart onder Oefenen, LABSTIJL.md §5a
 HULP={'stoffenlab','scheidingslab','meetlab','deeltjeslab','materialenlab','gaslab'}
 # Teksten van een lab dat niet uit src/uitleghulp.js leest.
 HULP_TEKST={'gaslab':'uitleghulp-gas.js'}
@@ -132,7 +133,7 @@ for aid,(vak,t,sub,desc,nxt) in APPS.items():
   if aid!='meetlab': site=site.replace('</body>','<script type="module" src="../gedeeld/ruimte-apps.js" data-ruimte-app="stoffen"></script>\n</body>')
   AFB_EXTRA=('<script type="module" src="../afbeeldingen/koppelingen.js"></script>\n' if aid in AFB_JS else '')+(ATOOMVOORBEELDEN if aid=='deeltjeslab' else '')
   if aid in DOCENT: site=site.replace('  </div>\n</div>\n<script>','  </div>\n'+DOCENT[aid]+'</div>\n<script>',1)
-  site=site.replace('</body>','<script src="../gedeeld/uitleg-animatie.js"></script>\n'+AFB_EXTRA+'<script src="../terug.js" defer></script>\n</body>')
+  site=site.replace('</body>','<script src="../gedeeld/uitleg-animatie.js"></script>\n'+AFB_EXTRA+MEER_OEFENEN.get(aid,'')+'<script src="../terug.js" defer></script>\n</body>')
   (out/'site'/vak).mkdir(parents=True,exist_ok=True); (out/'site'/vak/f'{aid}.html').write_text(over_onderdeel(f'{vak}/{aid}.html',site))
   print(aid,len(solo),len(site),site.count('googleapis'),site.count('oefenlab.css'))
 if CHECK:

@@ -117,6 +117,7 @@ startLab({
 });
 document.getElementById('fotolijst').innerHTML = Object.values(FOTO).map(f => `<li>${f.alt} <a href="${f.pagina}">${f.maker}</a>, ${f.licentie}${f.licentielink ? ` (<a href="${f.licentielink}">licentie</a>)` : ''}. ${f.bewerking}</li>`).join('');
 </script>
+<script src="../../gedeeld/meer-oefenen.js" data-na=".layout" defer></script>
 <script src="../../terug.js" defer></script>
 </body>
 </html>
