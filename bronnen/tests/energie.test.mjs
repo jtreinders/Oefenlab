@@ -83,6 +83,9 @@ test('Toetslab-bank energie-bij-reacties: rekenantwoorden onafhankelijk nagereke
     en11: (2 * M.STOFFEN.co2.Ef + 3 * M.STOFFEN.h2o_l.Ef + 13.67e5) / 1e5, en14: 44.01 / 0.890, en15: 3 * 44.01 / 2.22,
     en17: 4.18e3 * 0.1 * 6.0, en18: -4.18e3 * 0.1 * 10.6 / 0.100 / 1e4, en20: 95 / 250 * 100, en21: 80e6 / 0.38 / 8.90e5,
   };
+  // sommen van vragen die met voeg_vragen_toe.py zijn toegevoegd
+  const sommen = JSON.parse(fs.readFileSync(new URL('../toetslab/tests/nagerekend.json', import.meta.url), 'utf8'))['energie-bij-reacties'] || {};
+  for (const [id, som] of Object.entries(sommen)) na[id] = new Function('return ' + som)();
   const getallen = bank.vragen.filter(q => q.type === 'getal');
   assert.equal(JSON.stringify(getallen.map(q => q.id).sort()), JSON.stringify(Object.keys(na).sort()));
   for (const q of getallen) assert.ok(Math.abs(q.a - na[q.id]) <= Math.abs(na[q.id]) * 0.005, `${q.id}: ${q.a} ≠ ${na[q.id]}`);
