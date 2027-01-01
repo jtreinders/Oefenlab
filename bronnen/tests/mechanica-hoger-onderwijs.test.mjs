@@ -6,7 +6,7 @@ import {keur} from './animatie-keuring.mjs';
 import {rk4} from '../../site/hoger-onderwijs/mechanica/tekenen.js';
 globalThis.window = globalThis; window.UitlegHulp = {animaties: {}};
 const toeval = s => () => (s = (s * 16807) % 2147483647) / 2147483647, bijna = (a, b, p = 1e-3) => assert.ok(Math.abs(a - b) <= Math.abs(b) * p + 1e-9, `${a} ≠ ${b}`);
-const MAP = '../../site/hoger-onderwijs/', LABS = ['bewegingsvergelijkingen', 'potentiele-energie', 'rotatie', 'statica', 'sterkteleer'], fout = /NaN|undefined|Infinity|null|\[object/;
+const MAP = '../../site/hoger-onderwijs/', LABS = ['bewegingsvergelijkingen', 'potentiele-energie', 'rotatie', 'statica', 'sterkteleer', 'trillingen-en-lagrange'], fout = /NaN|undefined|Infinity|null|\[object/;
 const goed = (teken, b) => { const T = teken(b, 'hbo'); for (const t of T.los ? [0, .7, T.eind || 0, 3.1, 23.7] : [0]) { const s = T.vast + (T.los ? T.los(t) : '') + T.label + JSON.stringify(T.legenda); assert.ok(!fout.test(s), `${b.scene} t=${t}: ${s.match(new RegExp(`.{60}(${fout.source}).{20}`))?.[0]}`); } assert.ok(T.label.length > 10); };
 
 for (const id of LABS) {
@@ -87,4 +87,13 @@ test('sterkteleer: traagheidsmomenten, doorbuiging, knikvormen en Mohr kloppen',
     const corr = id === 'vrij' ? 0 : w / N, L = W.map((q, i) => q - corr * i), C = K.LIGGER[id], mx = C.w(10000, 4000, E, It); bijna(L[id === 'vrij' ? N : N / 2], mx, 2e-3); bijna(L[N / 4] + 1, mx * C.vorm(.25) + 1, 2e-3); bijna(Math.max(Math.abs(B.Mmax[1]), Math.abs(B.Mmin[1])), C.M(10, 4)); }
   bijna(K.EIND.half.vorm(1) + 1, 1, 1e-6); bijna(Math.PI / 4.4934, .7, .01); const M = K.mohr(80, 20, 40), D = K.draaiSpanning(80, 20, 40, M.hoek); bijna(D.sx, M.s1); bijna(D.sy, M.s2); bijna(D.t + 1, 1); bijna(M.s1 * M.s2, 80 * 20 - 1600 + 1e-9, 1e-3);
   const U = await import(`${MAP}sterkteleer/uitleg.js`); for (const [naam, Q] of U.WALK.find(w => w.id === 'profiel').b.lijst) bijna(Q.A, 4800, .01);
+});
+
+test('trillingen en Lagrange: demping, aandrijving, koppeling, actie en slingers kloppen', async () => {
+  const K = await import(`${MAP}trillingen-en-lagrange/kern.js`), dt = .002;
+  for (const c of [.8, 8, 20]) { const D = K.demp(1, c, 16), L = rk4(([x, v]) => [v, -16 * x - c * v], [1, 0], dt, 1000); for (const i of [200, 700, 1000]) bijna(L[i][0] + 2, D.x(i * dt) + 2, 1e-5); }
+  const R = K.drijf(1, 2, 25, 3, 6), P = rk4(([x, v], t) => [v, 3 * Math.cos(6 * t) - 25 * x - 2 * v], [0, 0], dt, 10000); for (const i of [9000, 9800]) bijna(P[i][0] + 1, R.A * Math.cos(6 * i * dt - R.fase) + 1, 1e-4);
+  const Z = K.koppel(1, 16, 2), C = rk4(([a, b, p, q]) => [p, q, -16 * a + 2 * (b - a), -16 * b - 2 * (b - a)], [1, 0, 0, 0], dt, 3000); bijna(C[3000][0] + 2, (Math.cos(Z.w1 * 6) + Math.cos(Z.w2 * 6)) / 2 + 2, 1e-5);
+  bijna(K.actie(1.6, .7) - K.actie(1.6, 0), .49 * Math.PI ** 2 / 4 / 1.6); const H = K.kraal(.2, 10); bijna(H.acc(H.hoek) + 1, 1); for (const h of [.4, 1.1]) bijna(-(H.U(h + 1e-5) - H.U(h - 1e-5)) / 2e-5 * K.G / .2, H.acc(h), 1e-4);
+  const Y = rk4(K.dubbel, [2, 0, 2, 0], .004, 2500); bijna(K.dubbelE(Y[2500]), K.dubbelE(Y[0]), 1e-3); const e = .01, W = rk4(K.dubbel, [e, 0, e * Math.SQRT2, 0], .002, 1000); bijna(W[1000][0] + 1, e * Math.cos(2 * Math.sqrt(K.G * (2 - Math.SQRT2))) + 1, 1e-4);
 });
