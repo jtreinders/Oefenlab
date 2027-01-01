@@ -1,0 +1,38 @@
+/* Vragenbank: Magnetisch veld van stromen (hoger onderwijs, eerste jaar hbo/wo)
+   Eigen vragen bij het lab Magnetisch veld van stromen (hoger-onderwijs/magnetisch-veld-van-stromen/).
+   Velden: zie banken/LEESMIJ.txt. */
+(function(){
+const L=['../hoger-onderwijs/magnetisch-veld-van-stromen/index.html?tab=uitleg','Oefen dit bij Magnetisch veld van stromen'];
+TOETSLAB.add({
+ id:'magnetisch-veld-van-stromen', vak:'hoger-onderwijs', titel:'Magnetisch veld van stromen', jaren:[6], niveaus:['vwo'],
+ omschrijving:'Velden van draden optellen, Biot-Savart, de wet van Ampère, spoelen, krachten tussen draden en het moment op een winding.',
+ leerdoelen:[
+  {id:'draad',t:'Je kunt magnetische velden van rechte draden berekenen en optellen.',lab:L},
+  {id:'biot',t:'Je kunt met Biot-Savart het veld van een winding of boog bepalen.',lab:L},
+  {id:'ampere',t:'Je kunt de wet van Ampère toepassen op een gesloten kring.',lab:L},
+  {id:'dik',t:'Je kunt het veld in en buiten een dikke draad en coaxkabel berekenen.',lab:L},
+  {id:'spoel',t:'Je kunt het veld in een lange spoel en een ringspoel berekenen.',lab:L},
+  {id:'kracht',t:'Je kunt krachten tussen draden en het moment op een winding berekenen.',lab:L},
+ ],
+ vragen:[
+ {id:'ms01',rtti:'T1',ld:'draad',type:'getal',q:'Door een lange rechte draad loopt 15 A. Hoe sterk is het veld op 6,0 cm, in µT? Gebruik μ₀ = 4π × 10⁻⁷ T·m/A.',a:50,tol:1,eenheid:'µT',fouten:[[0.5,'Reken cm om naar m.','omrekenen'],[833,'Bij een draad staat er r, niet r².','formule']],uitleg:'B = μ₀·I/(2π·r) = 2 × 10⁻⁷ × 15/0,060 = 5,0 × 10⁻⁵ T = 50 µT.'},
+ {id:'ms02',rtti:'T2',ld:'draad',type:'mc',q:'Twee evenwijdige draden voeren even grote stromen in dezelfde richting. Hoe groot is het veld precies in het midden ertussen?',opts:['nul','twee keer het veld van één draad','gelijk aan het veld van één draad','half zo groot als het veld van één draad'],a:0,uitleg:'De velden zijn even groot en tegengesteld gericht.'},
+ {id:'ms03',rtti:'I',ld:'draad',type:'mc',q:'Waarom liggen de heen- en de teruggaande ader van een snoer vlak naast elkaar?',opts:['Hun magnetische velden heffen elkaar buiten het snoer bijna op.','De weerstand wordt dan kleiner.','De aders trekken elkaar dan aan.','De stroom wordt dan groter.'],a:0,uitleg:'De stromen zijn tegengesteld. Ver weg zijn de velden bijna even groot en tegengesteld.'},
+ {id:'ms04',rtti:'T1',ld:'biot',type:'getal',q:'Een platte spoel heeft 50 windingen met een straal van 10 cm. De stroom is 2,0 A. Hoe sterk is het veld in het midden, in mT? Gebruik μ₀ = 4π × 10⁻⁷ T·m/A.',a:0.628,tol:0.0126,eenheid:'mT',fouten:[[0.2,'Dit is een winding, geen rechte draad.','formule'],[0.0126,'Vergeet het aantal windingen niet.','formule']],uitleg:'B = μ₀·N·I/(2·R) = 4π × 10⁻⁷ × 50 × 2,0/0,20 = 6,3 × 10⁻⁴ T = 0,63 mT.'},
+ {id:'ms05',rtti:'R',ld:'biot',type:'mc',q:'Een recht stukje draad wijst precies naar punt P. Hoe groot is zijn bijdrage aan het magnetische veld in P?',opts:['nul','maximaal','evenredig met 1/r','dat hangt af van de stroom'],a:0,uitleg:'De hoek tussen dℓ en de richting naar P is nul. Het uitproduct is dan nul.'},
+ {id:'ms06',rtti:'T2',ld:'biot',type:'mc',q:'Een draad volgt een halve cirkel. De rechte aanvoerdraden wijzen naar het middelpunt. Hoe groot is het veld in het middelpunt?',opts:['μ₀·I/(4·R)','μ₀·I/(2·R)','μ₀·I/(2π·R)','nul'],a:0,uitleg:'Een halve cirkel geeft de helft van een hele winding: ½ × μ₀·I/(2·R).'},
+ {id:'ms07',rtti:'T1',ld:'ampere',type:'getal',q:'Door een gesloten kring gaan drie draden: 5 A en 3 A naar je toe en 2 A van je af. Buiten de kring loopt 10 A. Hoe groot is ∮ B · dℓ, in µT·m? Gebruik μ₀ = 1,257 µT·m/A en neem de kring tegen de klok in.',a:7.54,tol:0.151,eenheid:'µT·m',fouten:[[12.6,'Stroom van je af telt negatief.','formule'],[20.1,'De stroom buiten de kring telt niet mee.','formule']],uitleg:'De netto stroom is 5 + 3 − 2 = 6 A. μ₀ × 6 = 7,5 µT·m.'},
+ {id:'ms08',rtti:'T2',ld:'ampere',type:'mc',q:'De som ∮ B · dℓ langs een kring is nul. Wat weet je zeker?',opts:['Er gaat netto geen stroom door de kring.','Het veld is overal op de kring nul.','Er is nergens een stroom in de buurt.','Het veld staat overal loodrecht op de kring.'],a:0,uitleg:'De som kan nul zijn terwijl het veld zelf niet nul is, bijvoorbeeld bij een draad naast de kring.'},
+ {id:'ms09',rtti:'R',ld:'ampere',type:'mc',q:'Wanneer kun je met de wet van Ampère makkelijk B uitrekenen?',opts:['als B door symmetrie overal op de kring even groot is en langs de kring wijst','altijd','alleen als er geen stroom door de kring gaat','alleen bij een vierkante kring'],a:0,uitleg:'Alleen dan mag je ∮ B · dℓ schrijven als B keer de lengte.'},
+ {id:'ms10',rtti:'T1',ld:'dik',type:'getal',q:'Een draad met straal 4,0 mm voert 32 A, gelijk verdeeld. Hoeveel stroom loopt er binnen een straal van 1,0 mm, in A?',a:2,tol:0.04,eenheid:'A',fouten:[[8,'Het oppervlak gaat met het kwadraat van de straal.','formule']],uitleg:'I = 32 × (1,0/4,0)² = 2,0 A.'},
+ {id:'ms11',rtti:'R',ld:'dik',type:'mc',q:'Waar is het magnetische veld van een dikke, rechte stroomdraad het sterkst?',opts:['aan het oppervlak van de draad','in het midden van de draad','overal in de draad even sterk','ver buiten de draad'],a:0,uitleg:'Binnen groeit B met r, buiten daalt B met 1/r.'},
+ {id:'ms12',rtti:'T2',ld:'dik',type:'mc',q:'Een coaxkabel voert 5 A heen door de kern en 5 A terug door de mantel. Hoe groot is het veld buiten de kabel?',opts:['nul','gelijk aan dat van een draad met 5 A','gelijk aan dat van een draad met 10 A','gelijk aan het veld tussen kern en mantel'],a:0,uitleg:'Een kring om de hele kabel omsluit netto geen stroom.'},
+ {id:'ms13',rtti:'T1',ld:'spoel',type:'getal',q:'Een lange spoel van 40 cm heeft 800 windingen. De stroom is 3,0 A. Hoe sterk is het veld binnenin, in mT? Gebruik μ₀ = 4π × 10⁻⁷ T·m/A.',a:7.54,tol:0.151,eenheid:'mT',fouten:[[0.0754,'Reken cm om naar m.','omrekenen'],[3.02,'Deel nog door de lengte.','formule']],uitleg:'B = μ₀·N·I/ℓ = 4π × 10⁻⁷ × 800 × 3,0/0,40 = 7,5 mT.'},
+ {id:'ms14',rtti:'T2',ld:'spoel',type:'mc',q:'Je maakt de straal van een lange spoel twee keer zo groot. Het aantal windingen per meter en de stroom blijven gelijk. Wat gebeurt er met het veld binnenin?',opts:['Het blijft gelijk.','Het verdubbelt.','Het halveert.','Het wordt vier keer zo zwak.'],a:0,uitleg:'B = μ₀·n·I. De straal staat er niet in.'},
+ {id:'ms15',rtti:'R',ld:'spoel',type:'mc',q:'Waar is het veld van een ringspoel?',opts:['alleen binnen de windingen','vooral in het gat in het midden','overal even sterk','vooral buiten de ring'],a:0,uitleg:'Een kring in het gat omsluit geen stroom. Een kring buitenom omsluit netto nul.'},
+ {id:'ms16',rtti:'T1',ld:'kracht',type:'getal',q:'Twee evenwijdige draden op 5,0 cm voeren elk 50 A. Hoe groot is de kracht per meter, in mN?',a:10,tol:0.2,eenheid:'mN',fouten:[[0.1,'Reken cm om naar m.','omrekenen'],[0.01,'Dat is in N.','omrekenen']],uitleg:'F/ℓ = μ₀·I₁·I₂/(2π·d) = 2 × 10⁻⁷ × 50 × 50/0,050 = 0,010 N = 10 mN.'},
+ {id:'ms17',rtti:'R',ld:'kracht',type:'mc',q:'Wat doen twee evenwijdige draden met stromen in tegengestelde richting?',opts:['Ze stoten elkaar af.','Ze trekken elkaar aan.','Ze oefenen geen kracht uit.','Ze draaien naar elkaar toe.'],a:0,uitleg:'Gelijke richting trekt aan, tegengestelde richting stoot af.'},
+ {id:'ms18',rtti:'T2',ld:'kracht',type:'getal',q:'Een spoel met 100 windingen van 20 cm² voert 1,5 A. De normaal staat loodrecht op een veld van 0,40 T. Hoe groot is het draaimoment, in N·m?',a:0.12,tol:0.0024,eenheid:'N·m',fouten:[[12,'1 cm² is 10⁻⁴ m².','omrekenen'],[0.0012,'Vergeet het aantal windingen niet.','formule']],uitleg:'τ = N·I·A·B·sin 90° = 100 × 1,5 × 2,0 × 10⁻³ × 0,40 = 0,12 N·m.'},
+ ]
+});
+})();
