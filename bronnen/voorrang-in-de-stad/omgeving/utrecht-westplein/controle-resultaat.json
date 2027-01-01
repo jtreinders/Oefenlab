@@ -1,0 +1,16 @@
+{
+  "unchanged_compressed_geometry_sha": "2dad38611136759777b504d1918ba2383d529b1b55cdb580a4b3064cd41e5c64",
+  "unchanged_members": 3,
+  "texture_dimensions": [
+    1024,
+    1024,
+    3
+  ],
+  "intentional_mask_pixels": 319,
+  "lossless_exact_outside": true,
+  "compact_outside_MAE": 0.954141016945272,
+  "compact_outside_PSNR": 45.196079029504844,
+  "compact_outside_p99": 4.0,
+  "compact_outside_max": 13.0,
+  "compact_delta": 115960
+}

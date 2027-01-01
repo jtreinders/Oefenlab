@@ -1,0 +1,503 @@
+{
+  "390": {
+    "status": "PASS",
+    "distance_m": 725.014,
+    "sim_s": 160.00000000002154,
+    "roads": 8,
+    "identical_trajectory": true,
+    "exact_camera_pairs": 13,
+    "request_count": 33,
+    "changed_files": {
+      "utrecht/kaart/1_2.bin": [
+        "bc151748fe26192cdbb4c6cd1e26cb202553378f7523dab54b9a9f7d746708ae",
+        "0d5c5e7a708c59669edaccfe12b5bac2ce726289973569962578068b3c4e06bf"
+      ]
+    },
+    "before_errors": [],
+    "after_errors": [],
+    "before_missing": [],
+    "after_missing": [],
+    "frames": [
+      {
+        "file": "00-start-8822-Croeselaan-RD135681_455701-cam1.jpg",
+        "same_camera_and_time": true,
+        "before": {
+          "calls": 137,
+          "triangles": 745737,
+          "textures": 52,
+          "geometries": 118
+        },
+        "after": {
+          "calls": 137,
+          "triangles": 745737,
+          "textures": 52,
+          "geometries": 118
+        }
+      },
+      {
+        "file": "01-weg-7716-Jaarbeursplein-RD135688_455641-cam1.jpg",
+        "same_camera_and_time": true,
+        "before": {
+          "calls": 129,
+          "triangles": 684449,
+          "textures": 54,
+          "geometries": 184
+        },
+        "after": {
+          "calls": 129,
+          "triangles": 684449,
+          "textures": 54,
+          "geometries": 184
+        }
+      },
+      {
+        "file": "02-weg-7623-Jaarbeursplein-RD135738_455776-cam1.jpg",
+        "same_camera_and_time": true,
+        "before": {
+          "calls": 311,
+          "triangles": 1479564,
+          "textures": 95,
+          "geometries": 273
+        },
+        "after": {
+          "calls": 311,
+          "triangles": 1479564,
+          "textures": 95,
+          "geometries": 273
+        }
+      },
+      {
+        "file": "03-weg-8827-Croeselaan-RD135655_455730-cam0.jpg",
+        "same_camera_and_time": true,
+        "before": {
+          "calls": 215,
+          "triangles": 460080,
+          "textures": 95,
+          "geometries": 278
+        },
+        "after": {
+          "calls": 215,
+          "triangles": 460080,
+          "textures": 95,
+          "geometries": 278
+        }
+      },
+      {
+        "file": "04-weg-5949-Westplein-RD135619_455732-cam1.jpg",
+        "same_camera_and_time": true,
+        "before": {
+          "calls": 197,
+          "triangles": 639670,
+          "textures": 102,
+          "geometries": 302
+        },
+        "after": {
+          "calls": 197,
+          "triangles": 639670,
+          "textures": 102,
+          "geometries": 302
+        }
+      },
+      {
+        "file": "05-weg-5892-Westplein-RD135713_455845-cam1.jpg",
+        "same_camera_and_time": true,
+        "before": {
+          "calls": 194,
+          "triangles": 647637,
+          "textures": 120,
+          "geometries": 329
+        },
+        "after": {
+          "calls": 194,
+          "triangles": 647637,
+          "textures": 120,
+          "geometries": 331
+        }
+      },
+      {
+        "file": "06-checkpoint-129.0-5892-Westplein-RD135713_455846-cam1.jpg",
+        "same_camera_and_time": true,
+        "before": {
+          "calls": 207,
+          "triangles": 649612,
+          "textures": 122,
+          "geometries": 353
+        },
+        "after": {
+          "calls": 207,
+          "triangles": 649612,
+          "textures": 122,
+          "geometries": 353
+        }
+      },
+      {
+        "file": "07-checkpoint-133.0-5892-Westplein-RD135717_455864-cam0.jpg",
+        "same_camera_and_time": true,
+        "before": {
+          "calls": 234,
+          "triangles": 751742,
+          "textures": 130,
+          "geometries": 362
+        },
+        "after": {
+          "calls": 234,
+          "triangles": 751742,
+          "textures": 130,
+          "geometries": 362
+        }
+      },
+      {
+        "file": "08-checkpoint-136.0-8822-Croeselaan-RD135722_455874-cam0.jpg",
+        "same_camera_and_time": true,
+        "before": {
+          "calls": 216,
+          "triangles": 851327,
+          "textures": 133,
+          "geometries": 408
+        },
+        "after": {
+          "calls": 216,
+          "triangles": 851327,
+          "textures": 133,
+          "geometries": 408
+        }
+      },
+      {
+        "file": "09-weg-5897-Westplein-RD135726_455869-cam0.jpg",
+        "same_camera_and_time": true,
+        "before": {
+          "calls": 293,
+          "triangles": 1198258,
+          "textures": 133,
+          "geometries": 439
+        },
+        "after": {
+          "calls": 293,
+          "triangles": 1198258,
+          "textures": 133,
+          "geometries": 439
+        }
+      },
+      {
+        "file": "10-checkpoint-140.0-5897-Westplein-RD135728_455861-cam1.jpg",
+        "same_camera_and_time": true,
+        "before": {
+          "calls": 268,
+          "triangles": 1193090,
+          "textures": 133,
+          "geometries": 439
+        },
+        "after": {
+          "calls": 268,
+          "triangles": 1193090,
+          "textures": 133,
+          "geometries": 439
+        }
+      },
+      {
+        "file": "11-weg-5844-Mineurslaan-RD135739_455855-cam1.jpg",
+        "same_camera_and_time": true,
+        "before": {
+          "calls": 214,
+          "triangles": 739824,
+          "textures": 133,
+          "geometries": 439
+        },
+        "after": {
+          "calls": 214,
+          "triangles": 739824,
+          "textures": 133,
+          "geometries": 439
+        }
+      },
+      {
+        "file": "12-einde-5844-Mineurslaan-RD135782_455811-cam1.jpg",
+        "same_camera_and_time": true,
+        "before": {
+          "calls": 217,
+          "triangles": 1155328,
+          "textures": 135,
+          "geometries": 457
+        },
+        "after": {
+          "calls": 217,
+          "triangles": 1155328,
+          "textures": 135,
+          "geometries": 457
+        }
+      }
+    ],
+    "target_frame_crop_RGB_before": [
+      4.0,
+      10.0,
+      24.0
+    ],
+    "target_frame_crop_RGB_after": [
+      57.0,
+      66.0,
+      77.0
+    ],
+    "upper_scene_roi_channel_MAE": 0.0,
+    "upper_scene_roi_channel_p99": 0.0
+  },
+  "1280": {
+    "status": "PASS",
+    "distance_m": 725.014,
+    "sim_s": 160.00000000002154,
+    "roads": 8,
+    "identical_trajectory": true,
+    "exact_camera_pairs": 13,
+    "request_count": 33,
+    "changed_files": {
+      "utrecht/kaart/1_2.bin": [
+        "bc151748fe26192cdbb4c6cd1e26cb202553378f7523dab54b9a9f7d746708ae",
+        "0d5c5e7a708c59669edaccfe12b5bac2ce726289973569962578068b3c4e06bf"
+      ]
+    },
+    "before_errors": [],
+    "after_errors": [],
+    "before_missing": [],
+    "after_missing": [],
+    "frames": [
+      {
+        "file": "00-start-8822-Croeselaan-RD135681_455701-cam1.jpg",
+        "same_camera_and_time": true,
+        "before": {
+          "calls": 174,
+          "triangles": 804906,
+          "textures": 65,
+          "geometries": 136
+        },
+        "after": {
+          "calls": 171,
+          "triangles": 790553,
+          "textures": 65,
+          "geometries": 133
+        }
+      },
+      {
+        "file": "01-weg-7716-Jaarbeursplein-RD135688_455641-cam1.jpg",
+        "same_camera_and_time": true,
+        "before": {
+          "calls": 228,
+          "triangles": 968353,
+          "textures": 71,
+          "geometries": 240
+        },
+        "after": {
+          "calls": 220,
+          "triangles": 945004,
+          "textures": 71,
+          "geometries": 232
+        }
+      },
+      {
+        "file": "02-weg-7623-Jaarbeursplein-RD135738_455776-cam1.jpg",
+        "same_camera_and_time": true,
+        "before": {
+          "calls": 380,
+          "triangles": 1489396,
+          "textures": 113,
+          "geometries": 323
+        },
+        "after": {
+          "calls": 380,
+          "triangles": 1489396,
+          "textures": 113,
+          "geometries": 312
+        }
+      },
+      {
+        "file": "03-weg-8827-Croeselaan-RD135655_455730-cam0.jpg",
+        "same_camera_and_time": true,
+        "before": {
+          "calls": 260,
+          "triangles": 739165,
+          "textures": 113,
+          "geometries": 328
+        },
+        "after": {
+          "calls": 260,
+          "triangles": 739165,
+          "textures": 113,
+          "geometries": 317
+        }
+      },
+      {
+        "file": "04-weg-5949-Westplein-RD135619_455732-cam1.jpg",
+        "same_camera_and_time": true,
+        "before": {
+          "calls": 378,
+          "triangles": 915385,
+          "textures": 126,
+          "geometries": 410
+        },
+        "after": {
+          "calls": 378,
+          "triangles": 915385,
+          "textures": 126,
+          "geometries": 399
+        }
+      },
+      {
+        "file": "05-weg-5892-Westplein-RD135713_455845-cam1.jpg",
+        "same_camera_and_time": true,
+        "before": {
+          "calls": 313,
+          "triangles": 783001,
+          "textures": 138,
+          "geometries": 415
+        },
+        "after": {
+          "calls": 313,
+          "triangles": 783001,
+          "textures": 138,
+          "geometries": 407
+        }
+      },
+      {
+        "file": "06-checkpoint-129.0-5892-Westplein-RD135713_455846-cam1.jpg",
+        "same_camera_and_time": true,
+        "before": {
+          "calls": 359,
+          "triangles": 914428,
+          "textures": 139,
+          "geometries": 455
+        },
+        "after": {
+          "calls": 355,
+          "triangles": 913365,
+          "textures": 139,
+          "geometries": 445
+        }
+      },
+      {
+        "file": "07-checkpoint-133.0-5892-Westplein-RD135717_455864-cam0.jpg",
+        "same_camera_and_time": true,
+        "before": {
+          "calls": 347,
+          "triangles": 1056776,
+          "textures": 141,
+          "geometries": 480
+        },
+        "after": {
+          "calls": 343,
+          "triangles": 1056350,
+          "textures": 140,
+          "geometries": 466
+        }
+      },
+      {
+        "file": "08-checkpoint-136.0-8822-Croeselaan-RD135722_455874-cam0.jpg",
+        "same_camera_and_time": true,
+        "before": {
+          "calls": 310,
+          "triangles": 1231492,
+          "textures": 141,
+          "geometries": 497
+        },
+        "after": {
+          "calls": 306,
+          "triangles": 1227179,
+          "textures": 140,
+          "geometries": 482
+        }
+      },
+      {
+        "file": "09-weg-5897-Westplein-RD135726_455869-cam0.jpg",
+        "same_camera_and_time": true,
+        "before": {
+          "calls": 342,
+          "triangles": 1230214,
+          "textures": 141,
+          "geometries": 520
+        },
+        "after": {
+          "calls": 342,
+          "triangles": 1230214,
+          "textures": 140,
+          "geometries": 508
+        }
+      },
+      {
+        "file": "10-checkpoint-140.0-5897-Westplein-RD135728_455861-cam1.jpg",
+        "same_camera_and_time": true,
+        "before": {
+          "calls": 342,
+          "triangles": 1227614,
+          "textures": 141,
+          "geometries": 525
+        },
+        "after": {
+          "calls": 342,
+          "triangles": 1227614,
+          "textures": 140,
+          "geometries": 513
+        }
+      },
+      {
+        "file": "11-weg-5844-Mineurslaan-RD135739_455855-cam1.jpg",
+        "same_camera_and_time": true,
+        "before": {
+          "calls": 351,
+          "triangles": 1157001,
+          "textures": 143,
+          "geometries": 557
+        },
+        "after": {
+          "calls": 337,
+          "triangles": 1149109,
+          "textures": 143,
+          "geometries": 539
+        }
+      },
+      {
+        "file": "12-einde-5844-Mineurslaan-RD135782_455811-cam1.jpg",
+        "same_camera_and_time": true,
+        "before": {
+          "calls": 299,
+          "triangles": 1281046,
+          "textures": 143,
+          "geometries": 564
+        },
+        "after": {
+          "calls": 292,
+          "triangles": 1269483,
+          "textures": 143,
+          "geometries": 543
+        }
+      }
+    ],
+    "target_frame_crop_RGB_before": [
+      5.0,
+      9.0,
+      21.0
+    ],
+    "target_frame_crop_RGB_after": [
+      57.0,
+      65.0,
+      75.0
+    ],
+    "upper_scene_roi_channel_MAE": 0.015018717447916666,
+    "upper_scene_roi_channel_p99": 0.0
+  },
+  "fallback": {
+    "firstFallback": 7,
+    "disposed": 1,
+    "evicted": true,
+    "reloaded": true,
+    "dimensions": [
+      1024,
+      1024
+    ],
+    "fallbackCalls": 11,
+    "oldDisposed": 1,
+    "subCount": 4,
+    "native_ride_distance": 56.639,
+    "native_sim_s": 12.000000000000307,
+    "diagnostic_partial": true,
+    "fatal": null,
+    "js_errors": [],
+    "missing_requests": []
+  }
+}

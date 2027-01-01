@@ -1,0 +1,88 @@
+{
+  "object": "G0344.e54fd81a0d404cf3807f204706491f01",
+  "bbox": [
+    135717.935,
+    455850.667,
+    135727.507,
+    455872.203
+  ],
+  "area": 75.64521299981102,
+  "base_sha": "bc151748fe26192cdbb4c6cd1e26cb202553378f7523dab54b9a9f7d746708ae",
+  "candidate_sha": "0d5c5e7a708c59669edaccfe12b5bac2ce726289973569962578068b3c4e06bf",
+  "source_BGT_sha": "7a3164cf282d0f47ba60cd626823f204690ae5f6b5e82a3c686875f5b025b6a7",
+  "source_2025_SHA": "087046e3c8f72d39fece15a12d5a5161e936fa0b0e57191798c8c7a1e8cf99f6",
+  "source_2025_colour": [
+    159.0,
+    147.0,
+    143.0
+  ],
+  "original_median_rgb": [
+    39.0,
+    46.0,
+    65.0
+  ],
+  "new_median_rgb": [
+    156.0,
+    146.0,
+    143.0
+  ],
+  "encoding": "compact",
+  "outside_mask_codec_MAE": 0.954141016945272,
+  "outside_mask_codec_PSNR_db": 45.196079029504844,
+  "outside_mask_codec_p99": 4.0,
+  "outside_mask_codec_max": 13.0,
+  "actual_decoded_outside_texels_changed": 733180,
+  "changed_pixels_before_encoding": 319,
+  "intentionally_untouched_pixels_before_encoding": 1048257,
+  "all_geometry_compressed_sha_unchanged": "2dad38611136759777b504d1918ba2383d529b1b55cdb580a4b3064cd41e5c64",
+  "roof_overlap_m2": 0.0,
+  "texture_original_bytes": 76806,
+  "texture_candidate_bytes": 192764,
+  "bundle_before_bytes": 1888612,
+  "bundle_after_bytes": 2004572,
+  "before_members": [
+    [
+      2,
+      4,
+      "76e813b1b8a9b6b3bfbd62f5b98b9836405596fbb86ee22d07f4711d7e9c1b2e"
+    ],
+    [
+      2,
+      5,
+      "f7bd2d90650c654c56dded7dee292d387c55852bf13e52ce88b179a3a5ef9f2a"
+    ],
+    [
+      3,
+      4,
+      "42c1aaafce561a7f5235da0d9bee0fe72eca1eab18ebcc649d58306c161b8eeb"
+    ],
+    [
+      3,
+      5,
+      "38418a9563526493231cfe3fa2b9fbbb20924976bd94427f05de970f45d9ff16"
+    ]
+  ],
+  "after_members": [
+    [
+      2,
+      4,
+      "76e813b1b8a9b6b3bfbd62f5b98b9836405596fbb86ee22d07f4711d7e9c1b2e"
+    ],
+    [
+      2,
+      5,
+      "f7bd2d90650c654c56dded7dee292d387c55852bf13e52ce88b179a3a5ef9f2a"
+    ],
+    [
+      3,
+      4,
+      "42c1aaafce561a7f5235da0d9bee0fe72eca1eab18ebcc649d58306c161b8eeb"
+    ],
+    [
+      3,
+      5,
+      "cba4e95a9445335e586cd9f9b3a3138e2704c93a5280603fda3a8d598b8f535b"
+    ]
+  ],
+  "scope": "Texture only. No added triangle, material, route, collision, elevation or road classification."
+}
