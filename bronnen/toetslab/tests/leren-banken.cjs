@@ -19,7 +19,7 @@ const BANKEN={
   'industriele-revolutie':'geschiedenis','interbellum':'geschiedenis','klassiek-rekenen':'wiskunde','korfbal-spelregels':'lichamelijke-opvoeding','koude-oorlog':'geschiedenis',
   'eerste-stroomkringen':'techniek','landschappen':'aardrijkskunde','machten-van-tien':'wiskunde','materialen-verbinden':'techniek','osmose':'biologie',
   'platentektoniek':'aardrijkskunde','nederlands-rijm-en-vorm':'nederlands','koken-rijzen':'koken','schaal-van-het-heelal':'natuurkunde','schakelingen-berekenen':'natuurkunde',
-  'nederlands-schematisch-samenvatten':'nederlands','stemrecht-en-grondwet':'geschiedenis','tactiek-teamsporten':'lichamelijke-opvoeding','technisch-tekenen':'techniek','temperatuurregeling':'biologie',
+  'nederlands-schematisch-samenvatten':'nederlands','stemrecht-en-grondwet':'geschiedenis','argumenteren':'nederlands','tactiek-teamsporten':'lichamelijke-opvoeding','technisch-tekenen':'techniek','temperatuurregeling':'biologie',
   'trainen-en-conditie':'lichamelijke-opvoeding','vaarbewijs':'overig','demografische-transitie-en-verstedelijking':'aardrijkskunde','voetbal-spelregels':'lichamelijke-opvoeding','volleybal-spelregels':'lichamelijke-opvoeding',
   'waterbeheer':'aardrijkskunde','eerste-wereldoorlog':'geschiedenis','tweede-wereldoorlog':'geschiedenis',
   'aandrijftechniek':'techniek',

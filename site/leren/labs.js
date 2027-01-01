@@ -837,6 +837,9 @@ window.LEREN_LABS = [
   { id: 'nederlands-lezen', titel: 'Teksten lezen', vak: 'nederlands', bestand: '../nederlands/lezen/index.html', oefen: 'tab',
     banken: [{ bank: 'nederlands-lezen', ld: ['woordraden', 'tekstdoel', 'stappenplan', 'kernzin'] }] },
 
+  { id: 'argumenteren', titel: 'Argumenteren', vak: 'nederlands', bestand: '../nederlands/argumenteren/index.html', oefen: 'tab',
+    banken: [{ bank: 'argumenteren', ld: ['herkennen', 'bouwen', 'tegen', 'bron', 'drogreden', 'structuur', 'schema', 'oordeel'] }] },
+
   { id: 'nederlands-taal-herkennen', titel: 'Taal herkennen', vak: 'nederlands', bestand: '../nederlands/taal-herkennen/index.html', oefen: 'tab',
     banken: [{ bank: 'nederlands-lezen', ld: ['figuurlijk', 'register', 'feitmening'] }] },
 
