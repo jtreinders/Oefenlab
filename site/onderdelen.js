@@ -915,6 +915,15 @@ window.ONDERDELEN = [
 
   {
     vak: "nederlands", onderwerp: "lezen",
+    titel: "Argumenteren", soort: "Lab", schooltype: "beide", kwaliteitsstatus: "ontwikkeling",
+    tekst: "Bouw een standpunt met argumenten. Haal er een weg en kijk of het blijft staan.",
+    zoektekst: "Argumentatie: standpunt, argument, voorbeeld, tegenargument en weerlegging, betoog. Feit en mening, geloofwaardigheid en framing. Ook argumentatiestructuur, argumentatieschema's en drogredenen zoals persoonlijke aanval, cirkelredenering en vals dilemma.",
+    plaatje: "img/argumenteren.jpg",
+    bestand: "nederlands/argumenteren/index.html"
+  },
+
+  {
+    vak: "nederlands", onderwerp: "lezen",
     titel: "Tekstverbanden", soort: "Lab", schooltype: "beide", bouw: "onderbouw",
     tekst: "Daardoor of want, maar of dus? Herken tekstverbanden aan signaalwoorden.", zoektekst: "Daardoor of want, maar of dus? Herken tekstverbanden aan signaalwoorden en zoek de hoofd- en bijzaken in een tekst.",
     plaatje: "img/tekstverbanden.jpg",

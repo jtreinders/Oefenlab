@@ -9457,6 +9457,27 @@
     "bewijsbestanden": []
   },
   {
+    "id": "argumenteren-lab",
+    "publicatiedatum": null,
+    "titel": "Nieuw lab: Argumenteren",
+    "omschrijving": "Bouw een standpunt met argumenten, haal er een weg en kijk of het blijft staan. Ontdek wie geloofwaardig is en herken drogredenen. Havo/vwo oefent ook met structuren en schema’s. Er hoort een oefentoets bij.",
+    "vak": "nederlands",
+    "lab": "nederlands/argumenteren/index.html",
+    "onderdeel": null,
+    "url": null,
+    "type": "nieuw",
+    "prs": [
+      2999
+    ],
+    "status": "concept",
+    "publicatiebewijs": null,
+    "bewijsbestanden": [
+      "nederlands/argumenteren/index.html",
+      "nederlands/argumenteren/kern.js",
+      "toetslab/banken/argumenteren.vragen.js"
+    ]
+  },
+  {
     "id": "hoogwater",
     "publicatiedatum": "2026-12-23",
     "titel": "Nieuw lab: Hoogwater",

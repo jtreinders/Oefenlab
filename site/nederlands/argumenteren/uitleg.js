@@ -1,0 +1,97 @@
+/* Uitleg van Argumenteren: zes onderdelen (delen in stappenlab.js). Structuur, schema's en beoordelen staan alleen bij havo/vwo. */
+import {BOUW, TEKST, TEGEN, SPREKER, FRAME, STRUCTVB, SCHEMA, SCHEMAVB, DROG} from './kern.js';
+export const DELEN = [{id: 'basis', naam: 'Standpunt en argument'}, {id: 'reageer', naam: 'Reageren op een ander'}, {id: 'geloof', naam: 'Is het geloofwaardig?'}, {id: 'structuur', naam: 'Argumentatiestructuur', min: 'hv'}, {id: 'schema', naam: 'Argumentatieschema’s', min: 'hv'}, {id: 'drog', naam: 'Drogredenen'}, {id: 'oordeel', naam: 'Een betoog beoordelen', min: 'hv'}];
+const [st, goed, her, los] = BOUW[0], tekst = (i, rollen, scene) => ({s: 'tekst', scene, z: TEKST[i].z, rollen});
+const bouw = (scene, o) => ({s: 'bouw', scene, st, ...o}), struct = (i, scene, o) => ({s: 'bouw', scene, st: STRUCTVB[i].st, args: STRUCTVB[i].a.map(t => ({t})), vorm: STRUCTVB[i].s, ...o});
+const schema = (i, scene) => { const {s, arg, st} = SCHEMAVB[i]; return {s: 'schema', scene, arg, st, n: SCHEMA[s].n, vraag: SCHEMA[s].vraag}; };
+/** Een brug die breekt: het schema is verkeerd gebruikt. */
+export const breuk = (k, scene, naam) => ({s: 'schema', scene, arg: SCHEMA[k].stuk[0], st: SCHEMA[k].stuk[1], n: SCHEMA[k].n, vraag: SCHEMA[k].vraag, mis: naam || DROG[SCHEMA[k].fout].n});
+const doel = k => ({s: 'doel', scene: 'd' + k, d: DROG[k].doel});
+export const WALK = [
+  {id: 'nagaan', deel: 'basis', t: 'Feit of mening?', b: {s: 'feit', scene: 'f0', t: 'Groningen ligt noordelijker dan Maastricht.', soort: 'waar'}, zie: 'Volg de gekleurde weg. Dit kun je op een kaart nagaan.',
+    p: 'Stel bij elke uitspraak eerst deze vraag: <b>kun je nagaan of het klopt?</b> Je kunt bijvoorbeeld meten, tellen of iets opzoeken. Kan dat, en klopt het? Dan is het een <b>feit</b>. Kun je het niet nagaan, omdat het is wat iemand vindt? Dan is het een <b>mening</b>.'},
+  {id: 'onjuist', deel: 'basis', t: 'Een bewering die niet klopt', b: {s: 'feit', scene: 'f1', t: 'Nederland heeft tien provincies.', soort: 'onwaar'}, zie: 'Je kunt het nagaan, maar het klopt niet: het zijn er twaalf.',
+    p: 'Sommige zinnen klinken als een feit, maar kloppen niet. ‘Nederland heeft tien provincies’ is geen mening, want je kunt het tellen. Het is ook geen feit, want het klopt niet. Controleer een bewering dus altijd voordat je haar gebruikt.'},
+  {id: 'standpunt', deel: 'basis', t: 'Het standpunt', b: bouw('b0', {args: []}), zie: 'Een standpunt zonder steun. Waarom zou je dit geloven?',
+    p: 'Een <b>standpunt</b> is wat iemand vindt of wil. Je kunt het ermee eens of oneens zijn. Je herkent het vaak aan woorden als ‘moet’, ‘volgens mij’ of ‘beter’. Alleen een standpunt overtuigt nog niemand.'},
+  {id: 'argument', deel: 'basis', t: 'Het argument', b: bouw('b1', {args: [{t: goed}]}), zie: 'Het argument draagt het standpunt.',
+    p: 'Een <b>argument</b> is een reden voor het standpunt. Het geeft antwoord op de vraag: <b>waarom vind je dat?</b> Een goed argument past bij het standpunt en klopt. Een standpunt met argumenten heet een <b>betoog</b>.'},
+  {id: 'geen', deel: 'basis', t: 'Zo werkt het niet', b: bouw('b2', {args: [{t: her, zwak: true, kop: 'herhaling'}, {t: los, zwak: true, kop: 'past niet'}], weg: [0, 1]}), zie: 'Deze twee zinnen dragen niets. Het standpunt valt.',
+    p: 'Let op twee fouten. Zeg je het standpunt nog een keer in andere woorden? Dan geef je geen reden. Noem je iets dat klopt, maar niets met het standpunt te maken heeft? Dan is dat ook geen argument.'},
+  {id: 'voorbeeld', deel: 'basis', t: 'Een voorbeeld erbij', b: tekst(0, [1, 2, 3], 't0'), zie: 'Elke zin heeft een eigen taak in de tekst.',
+    p: 'Met een <b>voorbeeld</b> maak je een argument duidelijk. Een voorbeeld gaat over één persoon of gebeurtenis. Het argument geldt voor meer mensen of situaties. In een alinea is dit een handige volgorde: standpunt, argument, voorbeeld.'},
+  {id: 'signaal', deel: 'basis', t: 'Woorden die helpen', b: {s: 'zin', scene: 'z0', z: 'Ik neem de bus, … mijn fiets is kapot.', w: 'want'}, zie: 'Na ‘want’ komt het argument.',
+    p: 'Signaalwoorden laten zien wat een zin doet. Na <b>want</b>, <b>omdat</b> en <b>namelijk</b> staat een argument. Na <b>dus</b> en <b>daarom</b> staat het standpunt. Met <b>bovendien</b> voeg je een argument toe. Met <b>bijvoorbeeld</b> geef je een voorbeeld.'},
+
+  {id: 'tegen', deel: 'reageer', t: 'Het tegenargument', b: {s: 'tegen', scene: 'g0', x: TEGEN[1], stand: 'raak'}, zie: 'Het tegenargument raakt het argument. Dat begint te wankelen.',
+    p: 'Ben je het niet eens met iemand? Geef dan een <b>tegenargument</b>. Dat is een reden tegen het standpunt of tegen een argument. Alleen ‘nee’ of ‘onzin’ zeggen is geen tegenargument.'},
+  {id: 'weerleg', deel: 'reageer', t: 'De weerlegging', b: {s: 'tegen', scene: 'g1', x: TEGEN[1], stand: 'weer'}, zie: 'De weerlegging houdt het tegenargument tegen.',
+    p: 'Daarna is de ander weer aan de beurt. In een <b>weerlegging</b> laat je zien waarom het tegenargument niet klopt of niet zwaar telt. Veel schrijvers noemen zelf al een tegenargument en weerleggen het meteen. Let op ‘wel’, ‘maar’ en ‘toch’.'},
+  {id: 'inhoud', deel: 'reageer', t: 'Praat over de zaak', b: {s: 'doel', scene: 'd0', d: 'argument'}, zie: 'B reageert op het argument van A.',
+    p: 'Een goede reactie gaat over wat de ander <b>zegt</b>, niet over wie de ander <b>is</b>. Zeg eerst in eigen woorden wat je hebt gehoord. Geef dan je reden. Zo kun je het oneens zijn zonder ruzie te krijgen.'},
+
+  {id: 'bron', deel: 'geloof', t: 'Wie zegt het?', b: {s: 'bron', scene: 'w0', S: SPREKER[0], klaar: true}, zie: 'De directeur verdient geld als jij snoep koopt.',
+    p: 'Je kunt niet alles zelf nagaan. Kijk daarom ook naar de spreker of schrijver. Stel drie vragen. Weet deze persoon er veel van? Heeft hij er zelf <b>voordeel</b> van? Spreekt hij zichzelf tegen? Zo bepaal je hoe <b>geloofwaardig</b> iemand is.'},
+  {id: 'woorden', deel: 'geloof', t: 'Dezelfde gebeurtenis, andere woorden', b: {s: 'kop', scene: 'k0', f: FRAME[0], k: 'boos', alle: true}, zie: 'Drie koppen over hetzelfde nieuws.',
+    p: 'Woorden sturen wat je denkt. ‘Gemeente kapt twaalf bomen’ klinkt anders dan ‘Gemeente slacht onze prachtige bomen af’. Iemand kiest welke kant je ziet en welk gevoel je krijgt. Dat heet <b>framing</b>.'},
+  {id: 'prent', deel: 'geloof', t: 'Een beeld dat op je gevoel werkt', b: {s: 'foto', scene: 'p0', punten: true}, zie: 'Klik op de nummers. Een prent tegen drankmisbruik, rond 1900.',
+    p: 'Ook een beeld kan je overhalen. Deze prent is gemaakt voor een bond die tegen drankmisbruik was. Je ziet geen cijfers en geen redenen. Je ziet wel een smekend kind. Gevoel gebruiken mag, maar vraag je af: <b>welk argument krijg ik hier?</b>'},
+
+  {id: 'enkel', deel: 'structuur', min: 'hv', t: 'Enkelvoudig', b: struct(0, 's0'), zie: 'Eén argument draagt het standpunt.',
+    p: 'De <b>argumentatiestructuur</b> laat zien hoe argumenten samenhangen. Is er maar één argument? Dan is de argumentatie <b>enkelvoudig</b>. Blijkt dat argument niet te kloppen, dan houdt het standpunt niets over.'},
+  {id: 'losse', deel: 'structuur', min: 'hv', t: 'Nevenschikkend en onafhankelijk', b: struct(3, 's1', {weg: [0]}), zie: 'Eén argument valt weg. Het andere draagt nog.',
+    p: 'Bij <b>nevenschikkende</b> argumentatie zijn er twee of meer argumenten naast elkaar. Steunt elk argument het standpunt apart? Dan zijn ze <b>onafhankelijk</b>. Valt er één weg, dan blijft er steun over. Let op ‘bovendien’, ‘daarnaast’ en ‘ook’.'},
+  {id: 'samen', deel: 'structuur', min: 'hv', t: 'Nevenschikkend en afhankelijk', b: struct(6, 's2', {weg: [1]}), zie: 'De argumenten werken alleen samen. Valt er één, dan valt alles.',
+    p: 'Soms hebben argumenten elkaar nodig. ‘Stemmen mag vanaf 18’ zegt los nog niets over Mila. ‘Mila is 17’ ook niet. Samen leiden ze wel tot de conclusie. Dan is de argumentatie nevenschikkend en <b>afhankelijk</b>.'},
+  {id: 'onder', deel: 'structuur', min: 'hv', t: 'Onderschikkend', b: struct(9, 's3', {weg: [1]}), zie: 'Valt het subargument onderaan weg, dan valt alles erboven.',
+    p: 'Een argument kan zelf ook steun krijgen. Het argument dat een ander argument steunt, heet een <b>subargument</b>. Deze structuur heet <b>onderschikkend</b>. Vraag twee keer waarom. Waarom uitstellen? Gevaarlijk in het bos. Waarom gevaarlijk? Er komt storm.'},
+
+  {id: 'oorzaak', deel: 'schema', min: 'hv', t: 'Oorzaak en gevolg', b: schema(0, 'h0'), zie: 'Het verband is de brug tussen argument en standpunt.',
+    p: 'Een argument past alleen bij een standpunt als er een <b>verband</b> tussen zit. Zo’n vast verband heet een <b>argumentatieschema</b>. Het eerste is <b>oorzaak en gevolg</b>: het ene gebeurt dóór het andere. Bij elk schema hoort een controlevraag.'},
+  {id: 'kenmerk', deel: 'schema', min: 'hv', t: 'Kenmerk of eigenschap', b: schema(3, 'h1'), zie: 'Drie eigenschappen leiden tot een oordeel.',
+    p: 'Bij dit schema noem je <b>kenmerken of eigenschappen</b>. Daaruit trek je een conclusie over de persoon of het ding. Vraag je af of de kenmerken belangrijk zijn. Rustig uitleggen past bij een goede mentor. Een mooie jas niet.'},
+  {id: 'voordelen', deel: 'schema', min: 'hv', t: 'Voor- en nadelen', b: schema(6, 'h2'), zie: 'Het argument zegt wat de keuze oplevert.',
+    p: 'Gaat het over de vraag wat je moet <b>doen</b>? Dan gebruiken mensen vaak <b>voor- en nadelen</b>. Controleer of die echt kloppen en of er geen belangrijk nadeel is vergeten. Fietsen is gezond, maar misschien is de weg te lang.'},
+  {id: 'voorbeelden', deel: 'schema', min: 'hv', t: 'Voorbeelden', b: schema(10, 'h3'), zie: 'Drie gevallen leiden tot een algemene uitspraak.',
+    p: 'Je noemt een paar gevallen en maakt daarna een <b>algemene uitspraak</b>. Dat mag als je genoeg voorbeelden hebt en als ze niet bijzonder zijn. Hoe groter de uitspraak, hoe meer voorbeelden je nodig hebt.'},
+  {id: 'vergelijking', deel: 'schema', min: 'hv', t: 'Vergelijking', b: schema(13, 'h4'), zie: 'Wat bij boeken werkt, kan ook bij gereedschap werken.',
+    p: 'Je zegt: wat in de ene situatie geldt, geldt ook in de andere. Een <b>vergelijking</b> overtuigt alleen als de twee situaties op de belangrijke punten op elkaar lijken. Zoek dus altijd naar het grootste verschil.'},
+  {id: 'autoriteit', deel: 'schema', min: 'hv', t: 'Autoriteit', b: schema(15, 'h5'), zie: 'Iemand met kennis van zaken zegt het.',
+    p: 'Een <b>autoriteit</b> is een persoon of organisatie die veel van het onderwerp weet. Je gebruikt wat zij zegt als argument. Controleer twee dingen: is de bron deskundig op dít onderwerp, en heeft zij er zelf geen voordeel van?'},
+
+  {id: 'drogreden', deel: 'drog', t: 'Wat is een drogreden?', b: {s: 'gesprek', scene: 'q0', r: [[0, 'Volgens mij klopt deze rekening niet.'], [1, 'Iemand met zulke lage cijfers moet niet zeuren.']], mis: 1, naam: 'drogreden'}, zie: 'B klinkt zeker, maar zegt niets over de rekening.',
+    p: 'Een <b>drogreden</b> lijkt op een argument, maar er klopt iets niet. De redenering zit fout, of iemand speelt niet eerlijk. Vraag je steeds af: krijg ik hier echt een reden? Je mag een drogreden gewoon benoemen en doorvragen.'},
+  {id: 'persoon', deel: 'drog', t: 'Persoonlijke aanval', b: doel('persoon'), zie: 'B mikt op A, niet op het argument.',
+    p: 'A zegt: ‘We kunnen beter morgen vertrekken. Dan is het droog.’ B zegt: ‘Jij snapt ook nooit iets van plannen.’ B valt de <b>persoon</b> aan. Of het morgen droog is, weten we nog steeds niet.'},
+  {id: 'generalisatie', deel: 'drog', t: 'Overhaaste generalisatie', b: breuk('voorbeelden', 'x0'), zie: 'Eén regendag is te weinig voor ‘altijd’. De brug breekt.',
+    p: '‘In Maastricht regent het altijd. Ik was er één keer en het goot.’ Uit <b>te weinig voorbeelden</b> trekt iemand een veel te grote conclusie. Let op woorden als ‘altijd’, ‘nooit’, ‘iedereen’ en ‘niemand’.'},
+  {id: 'vertekenen', deel: 'drog', t: 'Vertekenen van een standpunt', b: doel('vertekenen'), zie: 'B mikt op iets wat A nooit heeft gezegd.',
+    p: 'A wil iets minder huiswerk in het weekend. B zegt: ‘Dus jij wilt dat niemand nog iets leert.’ B <b>verdraait</b> het standpunt en valt daarna die verdraaide versie aan. Een goed antwoord is: ‘Dat heb ik niet gezegd. Ik zei …’'},
+  {id: 'publiek', deel: 'drog', t: 'Bespelen van publiek', b: doel('publiek'), zie: 'B richt zich op het gevoel van het publiek.',
+    p: '‘Iedereen met een hart voor deze club stemt vóór!’ De spreker geeft geen reden, maar gebruikt het <b>gevoel</b> van het publiek. Dat kan met complimentjes, medelijden, angst of boosheid.'},
+  {id: 'cirkel', deel: 'drog', min: 'hv', t: 'Cirkelredenering', b: doel('cirkel'), zie: 'De redenering loopt rond en komt nergens uit.',
+    p: '‘Die regel is oneerlijk, omdat het geen eerlijke regel is.’ Na ‘omdat’ staat hetzelfde als ervoor. Vervang je het argument door ‘daarom’, dan verlies je niets. Het standpunt steunt hier op zichzelf.'},
+  {id: 'bewijslast', deel: 'drog', min: 'hv', t: 'Ontduiken van de bewijslast', b: doel('bewijslast'), zie: 'B schuift de vraag terug.',
+    p: 'Wie iets beweert, moet het ook onderbouwen. Dat heet de <b>bewijslast</b>. Zeg je ‘dat weet toch iedereen’ of ‘bewijs jij maar dat het niet zo is’, dan probeer je daaraan te ontsnappen.'},
+  {id: 'foutoorzaak', deel: 'drog', min: 'hv', t: 'Onjuist beroep op oorzaak en gevolg', b: breuk('oorzaak', 'x1', 'na elkaar is niet: door elkaar'), zie: 'Eerst schoenen, dan een goed cijfer. Maar komt het dóór de schoenen?',
+    p: 'Twee dingen gebeuren na elkaar of tegelijk. Dan hoeft het ene nog niet de <b>oorzaak</b> van het andere te zijn. Misschien is er een andere oorzaak, zoals meer leren. Misschien is het toeval.'},
+  {id: 'foutkenmerk', deel: 'drog', min: 'hv', t: 'Onjuist beroep op een kenmerk', b: breuk('kenmerk', 'x2', 'dit kenmerk zegt te weinig'), zie: 'Een bril zegt niets over hoe slim iemand is.',
+    p: '‘Tom draagt een bril, dus hij is slim.’ Eén kenmerk krijgt hier te veel gewicht. Belangrijke kenmerken ontbreken. Vooroordelen over mensen werken vaak op deze manier.'},
+  {id: 'overdrijven', deel: 'drog', min: 'hv', t: 'Overdrijven van voor- of nadelen', b: breuk('voordelen', 'x3', 'zo groot is het voordeel niet'), zie: 'Een leer-app kan helpen, maar niet zo veel.',
+    p: '‘De gemeente kapt een boom. Dan is er straks geen vogel meer in de stad!’ Er kan best een nadeel zijn. Het wordt alleen veel te groot gemaakt. Reclames doen hetzelfde met voordelen.'},
+  {id: 'dilemma', deel: 'drog', min: 'hv', t: 'Vals dilemma', b: {s: 'gesprek', scene: 'q1', r: [[0, 'Die laptop vind ik te duur.'], [1, 'Je koopt deze laptop, of je haalt je diploma niet.'], [0, 'Er is ook een goedkoper model dat snel genoeg is.']], mis: 1, goed: 2}, zie: 'A noemt een derde mogelijkheid.',
+    p: 'Een <b>dilemma</b> is een keuze tussen twee dingen. Bij een <b>vals</b> dilemma doet iemand alsof er maar twee keuzes zijn. Een van de twee is dan heel slecht. Ontmasker het door een derde mogelijkheid te noemen.'},
+  {id: 'foutvergelijking', deel: 'drog', min: 'hv', t: 'Verkeerde vergelijking', b: breuk('vergelijking', 'x4', 'vissen en kinderen verschillen te veel'), zie: 'Vissen leven in het water. Kinderen niet.',
+    p: 'De twee dingen lijken op een belangrijk punt <b>niet</b> op elkaar. Vissen ademen onder water, kinderen kunnen dat niet. Noem dat verschil en de vergelijking valt om.'},
+  {id: 'foutautoriteit', deel: 'drog', min: 'hv', t: 'Onjuist beroep op autoriteit', b: breuk('autoriteit', 'x5', 'de bron is hier niet deskundig'), zie: 'Een acteur weet veel van toneel, niet van je huid.',
+    p: 'De bron weet te weinig van dit onderwerp, of heeft er zelf voordeel van. Bekend zijn is niet hetzelfde als deskundig zijn. De bewering kan toevallig waar zijn, maar deze bron bewijst dat niet.'},
+
+  {id: 'soorten', deel: 'oordeel', min: 'hv', t: 'Feitelijk en waarderend', b: {s: 'gesprek', scene: 'q2', stil: true, r: [[0, 'Bouw een nieuw dak: het oude lekt.'], [1, 'Laat het oude dak staan: oude gebouwen zijn mooi.']]}, zie: 'A geeft een feitelijk argument, B een waarderend argument.',
+    p: 'Een <b>feitelijk argument</b> kun je nagaan: het dak lekt of het lekt niet. Een <b>waarderend argument</b> geeft een oordeel: mooi, belangrijk, eerlijk. Dat kun je niet meten. Je vraagt dan of anderen het oordeel delen en of het goed is uitgelegd.'},
+  {id: 'eisen', deel: 'oordeel', min: 'hv', t: 'Vier vragen aan een betoog', b: {s: 'eisen', scene: 'e0', kies: 'relevant'}, zie: 'Loop de vragen van boven naar beneden na.',
+    p: 'Wil je weten of een betoog <b>aanvaardbaar</b> is? Kijk eerst of elk argument klopt. Is het ook <b>relevant</b>: past het bij het standpunt? Is het geheel <b>consistent</b>: spreekt niets elkaar tegen? En is het <b>toereikend</b>: is het samen genoeg?'},
+  {id: 'botsen', deel: 'oordeel', min: 'hv', t: 'Argumenten die botsen', b: {s: 'bouw', scene: 'b9', st: 'Koop deze telefoon.', args: [{t: 'Hij is heel goedkoop.'}, {t: 'Aan de hoge prijs zie je de kwaliteit.'}], weg: [0, 1]}, zie: 'De twee argumenten spreken elkaar tegen. Samen dragen ze niets.',
+    p: 'Elk argument apart klinkt goed. Leg je ze naast elkaar, dan kan het niet allebei waar zijn. Het betoog is <b>inconsistent</b>. Je weet niet meer welk argument je moet geloven, dus het standpunt verliest zijn steun.'},
+  {id: 'verborgen', deel: 'oordeel', min: 'hv', t: 'Een verborgen standpunt', b: {s: 'bouw', scene: 'b10', st: '(Er moet een stoplicht komen.)', args: [{t: 'Hier gebeurden dit jaar zes ongelukken.'}, {t: 'Een stoplicht kost minder dan één ongeluk.'}]}, zie: 'Het standpunt staat niet in de tekst, maar je kunt het afleiden.',
+    p: 'Soms noemt een schrijver alleen argumenten. Het standpunt staat er niet: het is <b>impliciet</b>, ofwel verzwegen. Maak de tekst dan zelf af met ‘dus …’. Ook een argument kan verzwegen zijn. Vraag dan: wat moet de schrijver hier vinden?'}
+];
