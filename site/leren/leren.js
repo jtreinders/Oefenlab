@@ -7,7 +7,7 @@
   'use strict';
   var $ = function (s, el) { return (el || document).querySelector(s); };
   var $$ = function (s, el) { return Array.prototype.slice.call((el || document).querySelectorAll(s)); };
-  var VAKNAAM = { wiskunde: 'wiskunde', natuurkunde: 'natuurkunde', scheikunde: 'scheikunde', biologie: 'biologie', aardrijkskunde: 'aardrijkskunde', nederlands: 'Nederlands', engels: 'Engels', frans: 'Frans', duits: 'Duits', techniek: 'techniek', maatschappijleer: 'maatschappijleer', geschiedenis: 'geschiedenis', 'hoger-onderwijs': 'hoger onderwijs' };
+  var VAKNAAM = { wiskunde: 'wiskunde', natuurkunde: 'natuurkunde', scheikunde: 'scheikunde', biologie: 'biologie', aardrijkskunde: 'aardrijkskunde', nederlands: 'Nederlands', engels: 'Engels', frans: 'Frans', duits: 'Duits', techniek: 'techniek', maatschappijleer: 'maatschappijleer', geschiedenis: 'geschiedenis', 'hoger-onderwijs': 'hoger onderwijs', 'lichamelijke-opvoeding': 'lichamelijke opvoeding', koken: 'koken', overig: 'overig' };
 
   /* ---------- opslag (werkt ook als localStorage geblokkeerd is) ---------- */
   var geheugen = {};
@@ -859,7 +859,7 @@
     var groepen = {};
     (window.LEREN_LABS || []).forEach(function (l) { (groepen[l.vak] = groepen[l.vak] || []).push(l); });
     $('#z-labs').innerHTML = Object.keys(groepen).map(function (v) {
-      return '<h3 class="ol-h2" style="margin:12px 0 8px;text-transform:capitalize">' + esc(v) + '</h3><div class="z-labs" data-vak="' + v + '">' +
+      return '<h3 class="ol-h2" style="margin:12px 0 8px;text-transform:capitalize">' + esc(VAKNAAM[v] || v) + '</h3><div class="z-labs" data-vak="' + v + '">' +
         groepen[v].map(function (l) { return '<a href="?lab=' + encodeURIComponent(l.id) + '" style="--vak:var(--vak)">' + esc(l.titel) + '<span>Leerdoelen, leerstrategieën en een planning</span></a>'; }).join('') + '</div>';
     }).join('');
   }

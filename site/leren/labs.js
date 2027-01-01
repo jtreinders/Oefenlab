@@ -8,7 +8,8 @@
    Per lab:
      id        korte naam, komt in de link: leren/index.html?lab=stoffenlab
      titel     naam van het lab
-     vak       wiskunde | natuurkunde | scheikunde | biologie | aardrijkskunde | nederlands | engels | frans | duits | maatschappijleer | geschiedenis
+     vak       wiskunde | natuurkunde | scheikunde | biologie | aardrijkskunde | nederlands | engels | frans | duits | techniek |
+               maatschappijleer | geschiedenis | lichamelijke-opvoeding | koken | overig | hoger-onderwijs
      bestand   het lab, gezien vanuit deze map
      oefen     (mag weg) hoe je in dat lab naar Oefenen gaat:
                'tab'  = de link naar Uitleg eindigt op tab=uitleg; vervang door tab=oefen
@@ -862,4 +863,61 @@ window.LEREN_LABS = [
       { bank: 'duits-grammatica-2', ld: ['werden', 'geslacht-regels', 'vraagwoorden', 'hoofdletters-umlaut', 'getallen-en-data', 'kloktijden'] }] },
   { id: 'duits-bovenbouw', titel: 'Grammatica bovenbouw: alles (Duits)', vak: 'duits', bestand: '../duits/grammatica/bovenbouw.html', oefen: 'tab',
     banken: [{ bank: 'duits-bovenbouw', ld: ['praeteritum-regelmatig', 'praeteritum-modaal', 'sterke-werkwoorden-vormen', 'wuerde-haette', 'naamval-kiezen', 'dieser-jeder-welcher', 'mein-kein-naamvallen', 'genitiv', 'bijvoeglijk-na-der', 'bijvoeglijk-na-ein', 'vergelijken', 'welk-voorzetsel'] }] },
+
+  // Oefentoetsen voor labs die er nog geen hadden (1-1-2027)
+  { id: 'basketbal', titel: 'Basketbal', vak: 'lichamelijke-opvoeding', bestand: '../lo/basketbal/index.html', banken: [{ bank: 'basketbal-spelregels', ld: ['punten', 'bal', 'tijd', 'fouten', 'samen'] }] },
+  { id: 'bewegingsanalyselab', titel: 'Sportbewegingen', vak: 'lichamelijke-opvoeding', bestand: '../natuurkunde/bewegingsanalyselab/index.html', banken: [{ bank: 'bewegingsanalyse-sport', ld: ['lopen', 'spier', 'keten', 'landen', 'grafiek'] }] },
+  { id: 'oefenen-in-binas', titel: 'Oefenen in Binas', vak: 'natuurkunde', bestand: '../natuurkunde/oefenen-in-binas/index.html', banken: [{ bank: 'oefenen-in-binas', ld: ['eenheden', 'voorvoegsels', 'stoffen', 'constanten', 'formules'] }] },
+  { id: 'papieren-brug', titel: 'Papieren brug', vak: 'techniek', bestand: '../techniek/papieren-brug/index.html', oefen: 'tab', banken: [{ bank: 'papieren-brug', ld: ['ontwerp', 'krachten', 'vorm', 'testen'] }] },
+  { id: 'koken-bruin-bakken', titel: 'Bruin bakken', vak: 'koken', bestand: '../koken/bruin-bakken/index.html', oefen: 'tab', banken: [{ bank: 'koken-bruin-bakken', ld: ['reactie', 'water', 'snel', 'veilig'] }] },
+  { id: 'dichtheid', titel: 'Dichtheid', vak: 'natuurkunde', bestand: '../natuurkunde/dichtheid/index.html', oefen: 'tab', banken: [{ bank: 'dichtheid', ld: ['vergelijken', 'kubusje', 'drijven', 'formule'] }] },
+  { id: 'koken-ei', titel: 'Het ei', vak: 'koken', bestand: '../koken/ei/index.html', oefen: 'tab', banken: [{ bank: 'koken-het-ei', ld: ['stollen', 'tijd', 'schuim'] }] },
+  { id: 'koken-emulsies', titel: 'Mayonaise, room en schuim', vak: 'koken', bestand: '../koken/emulsies/index.html', oefen: 'tab', banken: [{ bank: 'koken-emulsies-en-schuim', ld: ['mengen', 'emulgator', 'mayo', 'room'] }] },
+  { id: 'engelse-literatuur', titel: 'Engelse literatuur', vak: 'engels', bestand: '../engels/engelse-literatuur.html', banken: [{ bank: 'engels-literatuurgeschiedenis', ld: ['oud', 'midden', 'modern', 'werken', 'post'] }] },
+  { id: 'rekenen-met-formules', titel: 'Rekenen met formules', vak: 'natuurkunde', bestand: '../natuurkunde/rekenen-met-formules/index.html', banken: [{ bank: 'rekenen-met-formules', ld: ['gegevens', 'kiezen', 'omschrijven', 'omrekenen', 'uitrekenen', 'controle'] }] },
+  { id: 'fotosyntheselab', titel: 'Fotosynthese', vak: 'biologie', bestand: '../biologie/fotosynthese/fotosyntheselab.html', oefen: 'tab', banken: [{ bank: 'fotosynthese', ld: ['reactie', 'blad', 'verbranding', 'factor'] }] },
+  { id: 'frans-literaire-begrippen', titel: 'Literaire begrippen', vak: 'frans', bestand: '../frans/literaire-begrippen/index.html', oefen: 'tab', banken: [{ bank: 'frans-literaire-begrippen', ld: ['vorm', 'klank', 'stijl', 'verteller', 'toneel'] }] },
+  { id: 'frans-literatuur', titel: 'Franse literatuur: tijdlijn en stromingen', vak: 'frans', bestand: '../frans/literatuur/index.html', oefen: 'tab', banken: [{ bank: 'frans-literatuurgeschiedenis', ld: ['tijd', 'vroeg', 'laat', 'werk'] }] },
+  { id: 'fronten-en-klimaat', titel: 'Weer en klimaatverandering', vak: 'aardrijkskunde', bestand: '../aardrijkskunde/verdieping/index.html?thema=weer&werkvorm=vrij', banken: [{ bank: 'fronten-en-klimaatverandering', ld: ['druk', 'front', 'broeikas', 'zee'] }] },
+  { id: 'frans-teksten-door-de-eeuwen', titel: 'Franse teksten door de eeuwen', vak: 'frans', bestand: '../frans/teksten-door-de-eeuwen/index.html', oefen: 'tab', banken: [{ bank: 'frans-teksten-door-de-eeuwen', ld: ['oud', 'klassiek', 'licht', 'nieuw'] }] },
+  { id: 'tijdreislab', titel: 'Grenzen door de tijd', vak: 'geschiedenis', bestand: '../geschiedenis/tijdreislab/index.html', banken: [{ bank: 'grenzen-door-de-tijd', ld: ['volgorde', 'nederland', 'europa', 'kaart'] }] },
+  { id: 'handbal', titel: 'Handbal', vak: 'lichamelijke-opvoeding', bestand: '../lo/handbal/index.html', banken: [{ bank: 'handbal-spelregels', ld: ['veld', 'bal', 'hervat', 'straf', 'samen'] }] },
+  { id: 'grondstoffen-en-wereldhandel', titel: 'Grondstoffen en wereldhandel', vak: 'aardrijkskunde', bestand: '../aardrijkskunde/verdieping/index.html?thema=handel&werkvorm=vrij', banken: [{ bank: 'grondstoffen-en-wereldhandel', ld: ['keten', 'afhankelijk', 'kringloop', 'route'] }] },
+  { id: 'hockey', titel: 'Hockey', vak: 'lichamelijke-opvoeding', bestand: '../lo/hockey/index.html', banken: [{ bank: 'hockey-spelregels', ld: ['veld', 'stick', 'uit', 'straf', 'samen'] }] },
+  { id: 'elektriciteit-in-huis', titel: 'Elektriciteit in huis', vak: 'natuurkunde', bestand: '../natuurkunde/elektriciteit-in-huis/index.html', oefen: 'tab', banken: [{ bank: 'elektriciteit-in-huis', ld: ['groepen', 'overbelasting', 'kortsluiting', 'aardlek', 'veilig'] }] },
+  { id: 'industriele-revolutie', titel: 'Industriële revolutie', vak: 'geschiedenis', bestand: '../geschiedenis/industriele-revolutie/index.html', banken: [{ bank: 'industriele-revolutie', ld: ['machines', 'stad', 'arbeid', 'vervoer', 'bron'] }] },
+  { id: 'interbellum', titel: 'Interbellum en nazi-Duitsland', vak: 'geschiedenis', bestand: '../geschiedenis/interbellum/index.html', oefen: 'tab', banken: [{ bank: 'interbellum', ld: ['crisis', 'macht', 'leven', 'vervolging', 'buitenland', 'sovjet', 'nederland'] }] },
+  { id: 'klassiek-cijferen', titel: 'Cijferen', vak: 'wiskunde', bestand: '../rekenen/klassiek-cijferen.html', banken: [{ bank: 'klassiek-rekenen', ld: ['cijfer'] }] },
+  { id: 'staartdelen', titel: 'Staartdelen', vak: 'wiskunde', bestand: '../rekenen/staartdelen.html', oefen: 'tab', banken: [{ bank: 'klassiek-rekenen', ld: ['staart'] }] },
+  { id: 'klassieke-breuken', titel: 'Klassiek rekenen met breuken', vak: 'wiskunde', bestand: '../rekenen/klassieke-breuken.html', banken: [{ bank: 'klassiek-rekenen', ld: ['breuk'] }] },
+  { id: 'priemgetallen', titel: 'Priemgetallen en ontbinden', vak: 'wiskunde', bestand: '../rekenen/priemgetallen.html', oefen: 'tab', banken: [{ bank: 'klassiek-rekenen', ld: ['priem'] }] },
+  { id: 'getalproeven', titel: 'Negenproef en elfproef', vak: 'wiskunde', bestand: '../rekenen/getalproeven.html', banken: [{ bank: 'klassiek-rekenen', ld: ['proef'] }] },
+  { id: 'worteltrekken', titel: 'Worteltrekken op papier', vak: 'wiskunde', bestand: '../rekenen/worteltrekken.html', banken: [{ bank: 'klassiek-rekenen', ld: ['wortel'] }] },
+  { id: 'korfbal', titel: 'Korfbal', vak: 'lichamelijke-opvoeding', bestand: '../lo/korfbal/index.html', banken: [{ bank: 'korfbal-spelregels', ld: ['veld', 'bal', 'verdedigd', 'straf', 'samen'] }] },
+  { id: 'koude-oorlog', titel: 'Koude Oorlog', vak: 'geschiedenis', bestand: '../geschiedenis/koude-oorlog/index.html', banken: [{ bank: 'koude-oorlog', ld: ['ontstaan', 'blokken', 'berlijn', 'cuba', 'einde'] }] },
+  { id: 'instap-elektriciteit', titel: 'Eerste stroomkringen', vak: 'techniek', bestand: '../techniek/instap-elektriciteit/index.html', oefen: 'tab', banken: [{ bank: 'eerste-stroomkringen', ld: ['kring', 'geleider', 'batterij', 'parallel', 'meten'] }] },
+  { id: 'landschappen', titel: 'Rivier, kust, gletsjer en bodem', vak: 'aardrijkskunde', bestand: '../aardrijkskunde/verdieping/index.html?thema=landschappen&werkvorm=vrij', banken: [{ bank: 'landschappen', ld: ['rivier', 'kust', 'gletsjer', 'bodem'] }] },
+  { id: 'schaallab', titel: 'Machten van 10', vak: 'wiskunde', bestand: '../natuurkunde/schaallab/index.html', banken: [{ bank: 'machten-van-tien', ld: ['betekenis', 'voorvoegsel', 'notatie', 'vergelijken'] }] },
+  { id: 'materialen-verbinden', titel: 'Materialen kiezen en verbinden', vak: 'techniek', bestand: '../techniek/materialen-verbinden/index.html', oefen: 'tab', banken: [{ bank: 'materialen-verbinden', ld: ['soorten', 'eigenschap', 'kiezen', 'verbinden'] }] },
+  { id: 'osmoselab', titel: 'Osmose', vak: 'biologie', bestand: '../biologie/osmose/osmoselab.html', oefen: 'tab', banken: [{ bank: 'osmose', ld: ['membraan', 'dier', 'plant'] }] },
+  { id: 'osmose-havo-vwo', titel: 'Osmose voor havo en vwo', vak: 'biologie', bestand: '../biologie/osmose/havo-vwo.html', oefen: 'tab', banken: [{ bank: 'osmose', ld: ['membraan', 'dier', 'plant', 'osmotisch'] }],
+    uitleg: { membraan: '../biologie/osmose/havo-vwo.html?tab=uitleg', dier: '../biologie/osmose/havo-vwo.html?tab=uitleg', plant: '../biologie/osmose/havo-vwo.html?tab=uitleg' } },
+  { id: 'platentektonieklab', titel: 'Platentektoniek en aardbevingen', vak: 'aardrijkskunde', bestand: '../aardrijkskunde/platentektonieklab/index.html', oefen: 'hash', banken: [{ bank: 'platentektoniek', ld: ['platen', 'grenzen', 'subductie', 'beving'] }] },
+  { id: 'rijm-en-vorm', titel: 'Rijm en vorm in gedichten', vak: 'nederlands', bestand: '../nederlands/rijm-en-vorm/index.html', oefen: 'tab', banken: [{ bank: 'nederlands-rijm-en-vorm', ld: ['vorm', 'rijm', 'schema', 'begin'] }] },
+  { id: 'koken-rijzen', titel: 'Rijzen', vak: 'koken', bestand: '../koken/rijzen/index.html', oefen: 'tab', banken: [{ bank: 'koken-rijzen', ld: ['gist', 'temperatuur', 'poeder', 'gluten'] }] },
+  { id: 'schaal-universum', titel: 'Schaal van het universum', vak: 'natuurkunde', bestand: '../natuurkunde/schaal-universum/index.html', banken: [{ bank: 'schaal-van-het-heelal', ld: ['volgorde', 'licht', 'schaal'] }] },
+  { id: 'schakelingen-berekenen', titel: 'Schakelingen berekenen', vak: 'natuurkunde', bestand: '../natuurkunde/schakelingen-berekenen/index.html', oefen: 'tab', banken: [{ bank: 'schakelingen-berekenen', ld: ['ohm', 'serie', 'parallel', 'gemengd', 'draad', 'batterij'] }] },
+  { id: 'schematisch-samenvatten', titel: 'Schematisch samenvatten', vak: 'nederlands', bestand: '../nederlands/schematisch-samenvatten/index.html', oefen: 'tab', banken: [{ bank: 'nederlands-schematisch-samenvatten', ld: ['onderwerp', 'deel', 'steek', 'schema'] }] },
+  { id: 'stemrecht-en-grondwet', titel: 'Stemrecht en grondwet', vak: 'geschiedenis', bestand: '../geschiedenis/stemrecht-en-grondwet/index.html', oefen: 'tab', banken: [{ bank: 'stemrecht-en-grondwet', ld: ['grondwet', 'kiesrecht', 'groepen', 'rechten', 'machten'] }] },
+  { id: 'tactieklab', titel: 'Tactiek bij teamsporten', vak: 'lichamelijke-opvoeding', bestand: '../natuurkunde/tactieklab/index.html', banken: [{ bank: 'tactiek-teamsporten', ld: ['functie', 'formatie', 'overtal', 'sport'] }] },
+  { id: 'technisch-tekenen', titel: 'Technisch tekenen', vak: 'techniek', bestand: '../techniek/technisch-tekenen/index.html', oefen: 'tab', banken: [{ bank: 'technisch-tekenen', ld: ['aanzicht', 'model', 'maat', 'binnen'] }] },
+  { id: 'temperatuurregeling', titel: 'Temperatuurregeling', vak: 'biologie', bestand: '../biologie/ademhaling/temperatuurregeling.html', oefen: 'tab', banken: [{ bank: 'temperatuurregeling', ld: ['warm', 'koud', 'kring', 'dieren'] }] },
+  { id: 'trainingslab', titel: 'Trainen en conditie', vak: 'lichamelijke-opvoeding', bestand: '../biologie/trainingslab/index.html', oefen: 'hash', banken: [{ bank: 'trainen-en-conditie', ld: ['principe', 'fitt', 'hart', 'energie', 'schema'] }] },
+  { id: 'vaarbewijs', titel: 'Vaarbewijs', vak: 'overig', bestand: '../overig/vaarbewijs/index.html', oefen: 'tab', banken: [{ bank: 'vaarbewijs', ld: ['bewijs', 'licht', 'voorrang', 'veilig', 'rekenen'] }] },
+  { id: 'bevolking-en-verhuizen', titel: 'Bevolking en verhuizen', vak: 'aardrijkskunde', bestand: '../aardrijkskunde/verdieping/index.html?thema=bevolking&werkvorm=vrij', banken: [{ bank: 'demografische-transitie-en-verstedelijking', ld: ['transitie', 'cijfers', 'stad'] }] },
+  { id: 'voetbal', titel: 'Voetbal', vak: 'lichamelijke-opvoeding', bestand: '../lo/voetbal/index.html', banken: [{ bank: 'voetbal-spelregels', ld: ['veld', 'hervat', 'fout', 'buiten', 'samen'] }] },
+  { id: 'volleybal', titel: 'Volleybal', vak: 'lichamelijke-opvoeding', bestand: '../lo/volleybal/index.html', banken: [{ bank: 'volleybal-spelregels', ld: ['veld', 'punt', 'spelen', 'net', 'opbouw'] }] },
+  { id: 'waterbouwlab', titel: 'Sluizen, dijken en polders', vak: 'aardrijkskunde', bestand: '../aardrijkskunde/waterbouwlab/index.html', oefen: 'hash', banken: [{ bank: 'waterbeheer', ld: ['laag', 'polder', 'werktuig', 'sluis', 'schoon'] }] },
+  { id: 'eerste-wereldoorlog', titel: 'Eerste Wereldoorlog', vak: 'geschiedenis', bestand: '../geschiedenis/eerste-wereldoorlog/index.html', oefen: 'tab', banken: [{ bank: 'eerste-wereldoorlog', ld: ['oorzaken', 'begin', 'front', 'totaal', 'nederland', 'versailles'] }] },
+  { id: 'tweede-wereldoorlog', titel: 'Tweede Wereldoorlog en Holocaust', vak: 'geschiedenis', bestand: '../geschiedenis/tweede-wereldoorlog/index.html', oefen: 'tab', banken: [{ bank: 'tweede-wereldoorlog', ld: ['verloop', 'bezetting', 'holocaust', 'keuzes', 'indie', 'bevrijding'] }] },
 ];

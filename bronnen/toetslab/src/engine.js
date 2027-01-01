@@ -12,7 +12,7 @@ const num=s=>{ if(s==null) return NaN; let t=String(s).trim().replace(/\s+/g,'')
 const norm=s=>String(s||'').toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g,'').replace(/[^a-z0-9 ]/g,' ').replace(/\s+/g,' ').trim();
 function lev(a,b){ const m=a.length,n=b.length; if(!m) return n; if(!n) return m; let p=[...Array(n+1).keys()]; for(let i=1;i<=m;i++){ const c=[i]; for(let j=1;j<=n;j++) c[j]=Math.min(p[j]+1,c[j-1]+1,p[j-1]+(a[i-1]===b[j-1]?0:1)); p=c; } return p[n]; }
 
-const VAKKEN={scheikunde:'Scheikunde',natuurkunde:'Natuurkunde',biologie:'Biologie',wiskunde:'Wiskunde',aardrijkskunde:'Aardrijkskunde',nederlands:'Nederlands',engels:'Engels',duits:'Duits',frans:'Frans',techniek:'Techniek',maatschappijleer:'Maatschappijleer',geschiedenis:'Geschiedenis','hoger-onderwijs':'Hoger onderwijs'};
+const VAKKEN={scheikunde:'Scheikunde',natuurkunde:'Natuurkunde',biologie:'Biologie',wiskunde:'Wiskunde',aardrijkskunde:'Aardrijkskunde',nederlands:'Nederlands',engels:'Engels',duits:'Duits',frans:'Frans',techniek:'Techniek',maatschappijleer:'Maatschappijleer',geschiedenis:'Geschiedenis','hoger-onderwijs':'Hoger onderwijs','lichamelijke-opvoeding':'Lichamelijke opvoeding',koken:'Koken',overig:'Overig'};
 const NIVEAUS=[['vmbo-bk','vmbo basis'],['vmbo-kgt','vmbo kader/TL'],['vmbo-gt','TL'],['havo','havo/vwo'],['mbo-23','mbo 2/3'],['mbo-4','mbo 4'],['hbo','hbo/wo']];
 const NIVNAAM=Object.fromEntries(NIVEAUS);
 const niveauNaam=(bank,niveau)=>bank.niveauNamen?.[niveau]||NIVNAAM[niveau]||niveau;
@@ -148,7 +148,7 @@ function renderHome(){ if(TOETSLAB.ruimInvoerOp)TOETSLAB.ruimInvoerOp(); CUR=nul
     <div><span class="ol-label">Leerjaar</span>${seg('fjaar',[[0,'alle'],...jaren.map(j=>[j,j])],SEL.jaar)}</div>
     <div><span class="ol-label">Niveau</span>${seg('fniv',[['','alle'],...nivs],SEL.niv)}</div></div></section>
    <div class="toetsgrid">${match.length?match.map(b=>{ const H=loadJ('toetslab-hist-'+b.id,[]), last=H[H.length-1];
-     return `<article class="ol-card toetskaart" style="--kv:var(--vak-${b.vak})"><div class="tk-vak">${VAKKEN[b.vak]||b.vak} · leerjaar ${(b.jaren||[]).join(' en ')}</div><h3 class="ol-h2">${esc(b.titel)}</h3>
+     return `<article class="ol-card toetskaart" style="--kv:var(--vak-${b.vak})"><div class="tk-vak">${VAKKEN[b.vak]||b.vak}${(b.jaren||[]).length?' · leerjaar '+b.jaren.join(' en '):''}</div><h3 class="ol-h2">${esc(b.titel)}</h3>
        <p class="ol-muted" style="margin:0">${esc(b.omschrijving||'')}</p><div class="tk-niv">${(b.niveaus||[]).map(n=>`<span>${esc(niveauNaam(b,n))}</span>`).join('')}</div>
        ${last?`<p class="small" style="margin:0">Laatst: <b>${nl(last.cijfer)}</b> (${Math.round(last.pct)}%) · ${H.length}× gemaakt</p>`:''}
        <div class="ol-row"><button class="ol-btn" type="button" data-open="${b.id}">Open</button></div></article>`; }).join(''):'<p class="ol-muted">Geen toetsen voor deze keuze. Kies “alle” bij een van de filters.</p>'}</div>
@@ -177,7 +177,7 @@ function renderToets(id,filter,doelen){ if(TOETSLAB.ruimInvoerOp)TOETSLAB.ruimIn
       ? (avail<st.n?`Je toets krijgt ${avail} van de ${st.n} gevraagde vragen.`:`${avail} ${avail===1?'vraag':'verschillende vragen'} beschikbaar.`)
       : (st.lds.length?'Geen vragen voor deze keuze. Pas je keuze aan.':'Kies een leerdoel om te starten.');
     view.innerHTML=`<nav class="crumbs"><button class="linkbtn" type="button" id="home">← Alle toetsen</button></nav>
-    <section class="ol-card"><div class="tk-vak">${VAKKEN[b.vak]||b.vak} · leerjaar ${(b.jaren||[]).join(' en ')}</div><h2 class="ol-title" style="font-size:1.6rem">${esc(b.titel)}</h2>
+    <section class="ol-card"><div class="tk-vak">${VAKKEN[b.vak]||b.vak}${(b.jaren||[]).length?' · leerjaar '+b.jaren.join(' en '):''}</div><h2 class="ol-title" style="font-size:1.6rem">${esc(b.titel)}</h2>
       <div><span class="ol-label">Niveau</span><div class="ol-seg" id="tniv">${b.niveaus.map(n=>`<button type="button" data-v="${n}" aria-pressed="${n===st.niv}">${esc(niveauNaam(b,n))}</button>`).join('')}</div></div>
       ${b.generatief||b.jaarKeuze?`<div><span class="ol-label">Leerjaar</span><div class="ol-seg" id="tjaar">${[[0,'alle'],...b.jaren.map(j=>[j,j])].map(([j,t])=>`<button type="button" data-v="${j}" aria-pressed="${j===st.jaar}">${t}</button>`).join('')}</div></div>`:''}
       ${b.generatief?`<div><span class="ol-label">Moeilijkheid</span><div class="ol-seg" id="tmoeilijk">${[[0,'gemengd'],[1,'1 · basis'],[2,'2 · oefenen'],[3,'3 · uitdaging']].map(([m,t])=>`<button type="button" data-v="${m}" aria-pressed="${m===st.moeilijkheid}">${t}</button>`).join('')}</div></div>`:''}

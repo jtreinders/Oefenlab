@@ -22,6 +22,10 @@ const themas = {
 const gevraagd = Object.hasOwn(proeven, query.get('proef')) ? query.get('proef') : null;
 const thema = gevraagd ? Object.keys(themas).find(id => themas[id][0] === proeven[gevraagd].group)
   : Object.hasOwn(themas, query.get('thema')) ? query.get('thema') : 'landschappen';
+// Zo leer je dit: alleen de link van het gekozen thema blijft staan.
+for (const link of document.querySelectorAll('.leren-link')) {
+  if (link.dataset.thema === thema) link.hidden = false; else link.remove();
+}
 const keys = Object.keys(proeven).filter(id => proeven[id].group === themas[thema][0]);
 const modes = ['free', 'explain', 'practice'];
 const has = (object, key) => Object.hasOwn(object, key);
