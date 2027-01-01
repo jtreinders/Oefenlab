@@ -18828,7 +18828,9 @@
     "onderdeel": "Startpagina",
     "url": "index.html",
     "type": "nieuw",
-    "prs": [],
+    "prs": [
+      3000
+    ],
     "status": "concept",
     "publicatiebewijs": null,
     "bewijsbestanden": [
