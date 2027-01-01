@@ -590,6 +590,7 @@ try{const q=new URLSearchParams(location.search),tb=q.get('tab'),st=+q.get('stap
 {const h=UitlegHulp.hervat(),i=WALK.findIndex(x=>x.id===h);if(i>=0){W=i;TAB='uitleg';tabs.forEach(x=>x.setAttribute('aria-selected',String(x.dataset.tab===TAB)));zetWalk();}}   // terug van een ander lab
 zetSpelen(speelt);render();requestAnimationFrame(stap);
 </script>
+<script src="../../gedeeld/meer-oefenen.js" data-na=".layout" defer></script>
 <script src="../../terug.js" defer></script>
 </body>
 </html>
