@@ -92,6 +92,19 @@ TOETSLAB.add({
  K('db45','T1','welk-voorzetsel','Vul in: “Im Winter fahren wir … Schweiz.”',['in die','nach','nach der','zu der'],'Die Schweiz heeft een lidwoord. Dan is het in die.'),
  P('db46','T2','welk-voorzetsel','Maak goede zinnen: Ich gehe …',[['zum','Zahnarzt'],['ins','Kino'],['auf die','Hochzeit von Tina'],['nach','Hause']],'Persoon: zu. Naar binnen: in. Een feest: auf. Vast: nach Hause.'),
  W('db47','T1','welk-voorzetsel','Vul in: “Im Sommer fahren wir oft … das Meer.”','an','Naar het water, tot de rand: an das Meer, of ans Meer.'),
+ {id:'bij1',rtti:"T2",ld:"praeteritum-regelmatig",type:"mc",q:"Vul in het Präteritum in: “Du … das Fenster.” (öffnen)",opts:["öffnetest", "öffntest", "öffnest", "öffneten"],a:0,uitleg:"De stam eindigt op -ffn. Dan komt er een extra e: öffn-e-test."},
+ {id:'bij2',rtti:"T2",ld:"praeteritum-modaal",type:"mc",q:"Hoe zeg je: “Zij wilden niet wachten.”?",opts:["Sie wollten nicht warten.", "Sie wöllten nicht warten.", "Sie wollen nicht warten.", "Sie würden nicht warten."],a:0,uitleg:"Wollen krijgt in het Präteritum geen umlaut en wel een t: wollten."},
+ {id:'bij3',rtti:"T2",ld:"sterke-werkwoorden-vormen",type:"mc",q:"Welke rij is goed?",opts:["sprechen – sprach – gesprochen", "sprechen – sprechte – gesprecht", "sprechen – sproch – gesprochen", "sprechen – sprach – gesprachen"],a:0,uitleg:"Sprechen is sterk, met de klinkers e – a – o."},
+ {id:'bij4',rtti:"T2",ld:"wuerde-haette",type:"mc",q:"Welke zin betekent: “Als ik geld had, zou ik een auto kopen.”?",opts:["Wenn ich Geld hätte, würde ich ein Auto kaufen.", "Wenn ich Geld hatte, wurde ich ein Auto kaufen.", "Wenn ich Geld habe, werde ich ein Auto kaufen.", "Wenn ich hätte Geld, ich würde ein Auto kaufen."],a:0,uitleg:"Voor iets dat niet echt zo is, gebruik je hätte en würde, met umlaut."},
+ {id:'bij5',rtti:"T2",ld:"naamval-kiezen",type:"mc",q:"Vul in: “Ich danke … Freundin für das Geschenk.” (mein)",opts:["meiner", "meine", "meinen", "meinem"],a:0,uitleg:"Danken heeft altijd de Dativ. Freundin is vrouwelijk: meiner."},
+ {id:'bij6',rtti:"T1",ld:"dieser-jeder-welcher",type:"mc",q:"Vul in: “… Buch gehört mir.” (dit, das Buch)",opts:["Dieses", "Dieser", "Diese", "Diesen"],a:0,uitleg:"Dieser krijgt dezelfde uitgang als der, die, das. Das wordt dieses."},
+ {id:'bij7',rtti:"T2",ld:"dieser-jeder-welcher",type:"mc",q:"Vul in: “Ich habe … Schüler ein Blatt gegeben.” (elke, der Schüler)",opts:["jedem", "jeden", "jeder", "jedes"],a:0,uitleg:"De leerling krijgt iets: Dativ. Dem wordt jedem."},
+ {id:'bij8',rtti:"T2",ld:"mein-kein-naamvallen",type:"mc",q:"Vul in: “Er hilft … Bruder.” (zijn)",opts:["seinem", "seinen", "sein", "seiner"],a:0,uitleg:"Helfen heeft altijd de Dativ. Bruder is mannelijk: seinem."},
+ {id:'bij9',rtti:"T2",ld:"genitiv",type:"mc",q:"Vul in: “Trotz … Wetters gingen wir spazieren.” (das Wetter)",opts:["des", "dem", "das", "der"],a:0,uitleg:"Na trotz komt de Genitiv: des Wetters."},
+ {id:'bij10',rtti:"T2",ld:"bijvoeglijk-na-der",type:"mc",q:"Vul in: “Wir helfen dem … Mann.”",opts:["alten", "alter", "altem", "alte"],a:0,uitleg:"Na dem krijgt het bijvoeglijk naamwoord altijd -en."},
+ {id:'bij11',rtti:"T2",ld:"bijvoeglijk-na-ein",type:"mc",q:"Vul in: “Das ist ein … Kind.”",opts:["kleines", "kleine", "kleiner", "kleinen"],a:0,uitleg:"Aan ein zie je het geslacht niet. Het bijvoeglijk naamwoord laat het zien: das Kind, dus kleines."},
+ {id:'bij12',rtti:"T2",ld:"vergelijken",type:"mc",q:"Vul in: “Heute ist es … als gestern.” (koud)",opts:["kälter", "kalter", "mehr kalt", "am kältesten"],a:0,uitleg:"Kalt krijgt een umlaut en -er. Daarna volgt als."},
+ {id:'bij13',rtti:"T2",ld:"welk-voorzetsel",type:"mc",q:"Vul in: “Ich muss heute … Arzt.”",opts:["zum", "nach", "in den", "auf den"],a:0,uitleg:"Bij personen gebruik je zu. Zu + dem wordt zum."}
  ]
 });
 })();

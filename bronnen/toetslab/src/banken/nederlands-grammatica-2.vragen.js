@@ -41,6 +41,10 @@ TOETSLAB.add({
  {id:'gt14',rtti:'T1',ld:'bijvbijzin',type:'mc',q:'Bij welk woord hoort de bijvoeglijke bijzin in: “Ik zoen degene die jarig is.”?',opts:['degene','ik','zoen'],a:0,uitleg:'Die jarig is zegt iets over degene: een voornaamwoord als kern.'},
  {id:'gt15',rtti:'T2',ld:'bijvbijzin',type:'mc',q:'Welk onderdeel is een <b>bijvoeglijke bijzin</b>?',opts:['het huis dat op de hoek staat','het huis op de hoek','het oude huis'],a:0,ftag:{1:'pv',2:'pv'},uitleg:'Alleen dat op de hoek staat heeft een persoonsvorm (staat).'},
  {id:'gt16',rtti:'I',ld:'bijvbijzin',type:'mc',q:'Lisa zegt: “In <i>Ik weet dat hij komt</i> is <i>dat hij komt</i> een bijvoeglijke bijzin.” Klopt dat?',opts:['Nee, het is een lv-zin: de bijzin hoort niet bij een zelfstandig naamwoord.','Ja, want er staat dat.','Ja, want er staat een persoonsvorm in.'],a:0,uitleg:'Een bijvoeglijke bijzin hoort bij een zelfstandig naamwoord of voornaamwoord. Hier is de bijzin het lijdend voorwerp.'},
+ {id:'bij1',rtti:"T2",ld:"aanwvr",type:"mc",q:"Welk woord is een aanwijzend voornaamwoord in: “Zulke schoenen wil ik ook, maar wat kosten ze?”?",opts:["zulke", "wat", "ik", "ze"],a:0,uitleg:"Zulke wijst schoenen aan. Wat is een vragend voornaamwoord."},
+ {id:'bij2',rtti:"T2",ld:"bijvbep",type:"mc",q:"Wat is de kern waar met de rode sjaal bij hoort in: “De vrouw met de rode sjaal wacht op de bus.”?",opts:["vrouw", "sjaal", "wacht", "bus"],a:0,uitleg:"Met de rode sjaal zegt welke vrouw het is. Het is een bijvoeglijke bepaling bij vrouw."},
+ {id:'bij3',rtti:"T2",ld:"zdzin",type:"mc",q:"Welk zinsdeel is de bijzin in: “Omdat de trein te laat was, miste ik mijn les.”?",opts:["bijwoordelijke bepaling", "onderwerp", "lijdend voorwerp", "meewerkend voorwerp"],a:0,uitleg:"De bijzin zegt waarom. Je kunt hem vervangen door daardoor: een bijwoordelijke bijzin."},
+ {id:'bij4',rtti:"T2",ld:"bijvbijzin",type:"mc",q:"In welke zin staat een bijvoeglijke bijzin?",opts:["De film die we zagen, duurde drie uur.", "Ik hoop dat de film begint.", "We gaan weg als de film klaar is.", "Wie te laat is, mist de film."],a:0,uitleg:"Die we zagen zegt iets over het zelfstandig naamwoord film."}
  ]
 });
 })();

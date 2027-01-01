@@ -217,6 +217,25 @@ BOVENBOUW = {('frans', lab) for lab in (
 GROEPEN = ['Werkwoorden', 'Werkwoordspelling', 'Spelling', 'Spelling en getallen', 'Formuleren', 'Woordsoorten', 'Zinsbouw', 'Woorden en stijl', 'Lezen en media']
 
 
+# Leerdoelen (id's in de vragenbanken, zie leren/labs.js) van de kleine labs bij Nederlands, voor de kaart Meer oefenen.
+# Bij Engels, Frans en Duits is het id gelijk aan de naam van het lab.
+LEERDOEL = {
+    'pv-tegenwoordige-tijd': 'pv-tt', 'verleden-tijd-zwak': 'vt-zwak', 'verleden-tijd-sterk': 'vt-sterk', 'onregelmatige-werkwoorden': 'onregelmatig',
+    'voltooid-deelwoord': 'vd', 'pv-samengestelde-zin': 'pv-bijzin', 'gebiedende-wijs': 'gw', 'engelse-werkwoorden': 'engels', 'werkwoordstijden': 'tijden',
+    'homofone-werkwoordsvormen': 'homofoon', 'd-of-t': 'd-t', 'meervouden': 'meervoud', 'verkleinwoorden': 'verkleinwoord', 'bijvoeglijk-naamwoord': 'bn',
+    'hoofdletters-leestekens': 'hoofdletters', 'aan-elkaar-of-los': 'aaneen', 'soorten-werkwoorden': 'soortww', 'aanwijzend-vragend': 'aanwvr',
+    'betrekkelijk-voornaamwoord': 'betr', 'naamwoordelijk-gezegde': 'ng', 'bijvoeglijke-bepaling': 'bijvbep', 'samengestelde-zin': 'bijzin',
+    'bijvoeglijke-bijzin': 'bijvbijzin', 'zinsdeelzinnen': 'zdzin', 'schooltaalwoorden': 'schooltaal', 'nieuwe-taal': 'taalvarianten',
+    'verwijswoorden': 'verwijs', 'trappen-van-vergelijking': 'vergelijking', 'volledige-zinnen': 'volledig', 'beter-formuleren': 'formuleren',
+    'zakelijke-email': 'email',
+}
+
+
+def toetsdoelen(vak, lab):
+    groot = f"{vak}-{'bovenbouw' if (vak, lab) in BOVENBOUW else TALEN[vak]['map']}"
+    return groot, LEERDOEL.get(lab, lab) if vak == 'nederlands' else lab
+
+
 def heeft_tatoeba(vak, lab):
     # Staat er <lab>.tatoeba.js naast het lab (zie bronnen/taallab/tatoeba/)? Dan laadt de motor die zinnen erbij.
     return (SITE / vak / TALEN[vak]['map'] / f'{lab}.tatoeba.js').exists()
@@ -285,7 +304,9 @@ def pagina(vak, lab, kop, onder, beschrijving):
                      '<div class="actions"><button type="button" class="btn sec" id="wis-voortgang">Wis mijn voortgang</button></div>'
                      '\n    <p class="small" id="docent-status" role="status"></p>')
     # kaart Meer oefenen onder Oefenen (LABSTIJL.md §5a): alleen bij labs met een bank in leren/labs.js
-    meer = '<script src="../../gedeeld/meer-oefenen.js" data-na=".layout" defer></script>\n' if bronkaarten else ''
+    # een klein lab krijgt alleen zijn eigen leerdoelen uit het grote lab (data-ld)
+    groot, ld = (None, None) if bronkaarten else toetsdoelen(vak, lab)
+    meer = f'<script src="../../gedeeld/meer-oefenen.js" data-na=".layout"{f" data-lab=\"{groot}\" data-ld=\"{ld}\"" if groot else ""} defer></script>\n'
     leren = ('<a class="leren-link" href="../../leren/index.html?lab=bronnen-en-reclame">Zo leer je dit</a>'
              if bronkaarten else '')
     privacy = ('Er wordt niets verstuurd of opgeslagen.' if bronkaarten else
@@ -451,6 +472,7 @@ def pagina_alles(vak, boven=False):
     <p class="small" id="docent-status" role="status"></p>
   </details>
 </div>
+<script src="../../gedeeld/meer-oefenen.js" data-na=".layout" defer></script>
 <script src="../../terug.js" defer></script>
 <script type="module" src="../../gedeeld/taallab.js"></script>
 </body>

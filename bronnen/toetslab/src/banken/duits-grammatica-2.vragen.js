@@ -57,6 +57,11 @@ TOETSLAB.add({
  K('dz23','T1','hoofdletters-umlaut','Je zegt u. Welke zin is goed?',['Kommen Sie aus Wien?','Kommen sie aus Wien?','Kommen Sie aus wien?'],'De beleefde vorm Sie krijgt een hoofdletter. Wien ook: het is een naam.'),
  K('dz24','T2','hoofdletters-umlaut','Welke rij is helemaal goed?',['Fuß, Schloss, essen','Fuss, Schloss, eßen','Fuß, Schloß, essen','Fuss, Schloß, essen'],'Lange klank: ß (Fuß). Korte klank: ss (Schloss, essen).'),
  K('dz25','T2','hoofdletters-umlaut','Je wilt <i lang="de">Bäume</i> opzoeken. Waar kijk je in het woordenboek?',['bij Baum','bij Beume','achter de z','bij Bäumen'],'Je zoekt een zelfstandig naamwoord op bij het enkelvoud: Baum.'),
+ {id:'bij1',rtti:"T2",ld:"kloktijden",type:"mc",q:"Het is 9.45 uur. Wat zeg je?",opts:["Es ist Viertel vor zehn.", "Es ist Viertel nach zehn.", "Es ist halb zehn.", "Es ist Viertel vor neun."],a:0,uitleg:"Kwart voor tien is Viertel vor zehn. Halb zehn is 9.30."},
+ {id:'bij2',rtti:"T2",ld:"vraagwoorden",type:"mc",q:"Vul in: “… kommst du? – Aus Österreich.”",opts:["Woher", "Wohin", "Wo", "Wer"],a:0,uitleg:"Woher vraagt waarvandaan. Wohin vraagt waarheen."},
+ {id:'bij3',rtti:"T2",ld:"werden",type:"mc",q:"Vul in: “Im Herbst … die Blätter braun.”",opts:["werden", "wird", "werdet", "wirst"],a:0,uitleg:"Die Blätter is meervoud (sie): werden."},
+ {id:'bij4',rtti:"T2",ld:"geslacht-regels",type:"mc",q:"Welke rij is helemaal goed? Let op der, die of das.",opts:["die Freiheit, das Mädchen, der Montag", "der Freiheit, die Mädchen (enkelvoud), der Montag", "die Freiheit, die Mädchen (enkelvoud), das Montag", "das Freiheit, das Mädchen, der Montag"],a:0,uitleg:"-heit is die, -chen is das, en de dagen zijn der."},
+ {id:'bij5',rtti:"T2",ld:"hoofdletters-umlaut",type:"mc",q:"Welke zin is goed geschreven? Let op de hoofdletters en de ß.",opts:["Die Straße ist lang.", "Die straße ist lang.", "Die Strasse ist Lang.", "die Straße ist lang."],a:0,uitleg:"Een zelfstandig naamwoord krijgt een hoofdletter. Na een lange klinker schrijf je ß."}
  ]
 });
 })();
