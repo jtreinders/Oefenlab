@@ -121,6 +121,30 @@
     "Een bal rolt van een tafel; in elk beeldje is de plaats aangeklikt",
     "Een (v,t)-diagram van de gemeten punten met een rechte lijn"
   ],
+  "hoger-onderwijs/kinetische-gastheorie/index.html": [
+    "Moleculen die in een vat botsen, met een staafdiagram van hun snelheden",
+    "De kromme van Maxwell en Boltzmann met drie soorten gemiddelde snelheid",
+    "Een draaiend molecuul van twee atomen met de energie per vrijheidsgraad",
+    "Het zigzagpad van één molecuul tussen botsingen"
+  ],
+  "hoger-onderwijs/kringprocessen/index.html": [
+    "Een cilinder met een bewegende zuiger naast een (p,V)-diagram",
+    "De kringprocessen van Carnot, Stirling, Otto en Diesel met de warmte per stap",
+    "Twee wegen tussen dezelfde toestanden met verschillende arbeid",
+    "De energiestromen van een motor en een warmtepomp"
+  ],
+  "hoger-onderwijs/entropie/index.html": [
+    "Moleculen die zich over twee helften verdelen, met het aantal manieren",
+    "Warm en koud water dat op dezelfde temperatuur komt, met de totale entropie",
+    "Een gas dat vrij of met een zuiger uitzet",
+    "De carnotkring in het (T,S)-diagram"
+  ],
+  "hoger-onderwijs/fasediagrammen/index.html": [
+    "Het fasediagram van water en van CO₂ met een vat vol moleculen",
+    "De Gibbsenergie van ijs, water en damp tegen de temperatuur",
+    "Isothermen van Van der Waals met het gebied van vloeistof en gas",
+    "Het kookdiagram van benzeen en tolueen met de hefboomregel"
+  ],
   "natuurkunde/arbeid-en-energie/index.html": [
     "Een slee die aan een schuin touw wordt voortgetrokken, met de kracht en het deel langs de grond",
     "Een karretje op een heuvel, met staven voor zwaarte-energie, bewegingsenergie en warmte",

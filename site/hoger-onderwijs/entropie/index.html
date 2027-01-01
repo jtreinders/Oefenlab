@@ -1,0 +1,114 @@
+<!DOCTYPE html>
+<html lang="nl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Entropie: tellen en rekenen met de tweede hoofdwet | Oefenlab</title>
+<link rel="canonical" href="https://jtreinders.nl/hoger-onderwijs/entropie/index.html">
+<meta name="description" content="Tel op hoeveel manieren moleculen kunnen liggen. Ontdek waarom warmte vanzelf van heet naar koud gaat en reken met ΔS, Carnot en verloren arbeid.">
+<link rel="stylesheet" href="../../gedeeld/oefenlab.css">
+<link rel="stylesheet" href="../../gedeeld/lab.css">
+<link rel="stylesheet" href="../../gedeeld/stappenlab.css">
+<link rel="icon" href="data:,">
+<script src="../../gedeeld/vraag-in-beeld.js"></script>
+<script src="../../gedeeld/onderwijsvisie.js" defer></script>
+</head>
+<body data-vak="natuurkunde">
+<div class="wrap">
+  <header class="top">
+    <div style="min-width:0"><h1 class="logo">Entropie <small>de tweede hoofdwet</small></h1><oefenlab-visie></oefenlab-visie></div>
+    <span class="score" id="score" aria-live="polite"></span>
+    <div class="nivwrap"><span>niveau</span><div class="seg" id="niv" role="group" aria-label="Niveau"></div></div>
+    <nav class="tabs" role="tablist" aria-label="Werkvorm">
+      <button type="button" role="tab" data-tab="vrij" aria-selected="true">Vrij proberen</button>
+      <button type="button" role="tab" data-tab="uitleg" aria-selected="false">Uitleg</button>
+      <button type="button" role="tab" data-tab="oefen" aria-selected="false">Oefenen</button>
+    </nav>
+    <a class="leren-link" href="../../leren/index.html?lab=entropie">Zo leer je dit</a>
+  </header>
+
+  <div class="layout">
+    <main class="left" id="left"></main>
+    <aside class="viewer-card" aria-label="Beeld">
+      <div class="stage" id="stage"><svg id="beeld" viewBox="0 0 480 330" role="img" aria-label="Moleculen in een vat met twee helften en een staafdiagram van het aantal manieren"></svg></div>
+      <div class="vbar"><button type="button" class="chipbtn" id="pauze" aria-pressed="false">Pauzeren</button></div>
+      <div class="legend plegend" id="legenda"></div>
+      <div class="caption" id="caption" aria-live="polite"></div>
+    </aside>
+  </div>
+
+  <details class="card uitklap" id="foto-boltzmann">
+    <summary>Bekijk de formule op het graf van Boltzmann</summary>
+    <p>Ludwig Boltzmann (1844–1906) verbond entropie met het tellen van mogelijkheden. De formule staat op het grafmonument in Wenen. <b>log</b> is hier de natuurlijke logaritme, dus ln. <b>W</b> is het aantal mogelijkheden. In dit lab heet dat Ω.</p>
+    <figure style="margin:12px 0">
+      <img src="foto/boltzmann-formule.webp" width="467" height="154" loading="lazy" alt="De formule S = k. log W in gouden letters op licht marmer." style="display:block;width:min(100%,467px);height:auto">
+      <figcaption class="small">Foto: Daderot, <a href="https://commons.wikimedia.org/wiki/File:Boltzmann_equation.JPG">Wikimedia Commons</a>, <a href="https://creativecommons.org/licenses/by-sa/3.0/deed.nl">CC BY-SA 3.0</a>. Als WebP opgeslagen.</figcaption>
+    </figure>
+  </details>
+
+  <details class="card docent uitklap">
+    <summary>Voor de docent: model en bronnen</summary>
+    <p><b>Leerstof.</b> Eerste jaar hbo en wo, tweede hoofdwet: microtoestanden, S = k·ln Ω, dS = δQ<sub>omk</sub>/T, entropie bij verwarmen, faseovergang en uitzetten, onomkeerbaarheid, het (T,S)-diagram en verloren arbeid. Entropie bij reacties en ΔG staan bij <a href="../../scheikunde/energie/index.html">Energie bij reacties</a>.</p>
+    <p><b>Entropie is geen wanorde.</b> Dat woord brengt studenten vaak op het verkeerde spoor. Het lab telt daarom microtoestanden en spreekt over het spreiden van energie en deeltjes.</p>
+    <p><b>Model.</b> Bij de vakken telt alleen in welke helft een molecuul zit, niet de plek of de snelheid. Water heeft een vaste soortelijke warmte van 4180 J/(kg·K). Smeltwarmte 334 kJ/kg en verdampingswarmte 2257 kJ/kg. Het gas is ideaal. De warmtebronnen houden hun temperatuur.</p>
+    <p><b>Beeld.</b> De moleculen zijn te groot en vertraagd getekend. Hoe snel de bakken water op dezelfde temperatuur komen, is gekozen. Het begin en het eind zijn berekend.</p>
+    <p><b>Nakijken.</b> Antwoorden mogen een paar procent afwijken. Temperaturen moeten in kelvin.</p>
+  </details>
+</div>
+
+<!-- over-dit-onderdeel: gemaakt door tools/over_onderdeel.py -->
+<details class="over-onderdeel" style="max-width:68ch;margin:32px auto 16px;padding:0 16px;font-size:15px;line-height:1.5;color:#4a5568">
+<summary style="cursor:pointer;padding:12px 0">Over dit onderdeel</summary>
+<p>Tweede hoofdwet, entropie, microtoestanden, Boltzmann, Clausius, omkeerbaar en onomkeerbaar, mengen, smelten, uitzetten, Carnot, TS-diagram, verloren arbeid en exergie. Thermodynamica voor het eerste jaar hbo/wo.</p>
+<p>Hoger onderwijs · Thermodynamica</p>
+<p>Wat je hier leert:</p>
+<ul><li>Je kunt microtoestanden tellen en het verband met entropie uitleggen.</li><li>Je kunt de verandering van de entropie berekenen als warmte van heet naar koud gaat.</li><li>Je kunt ΔS berekenen bij opwarmen, mengen en een faseovergang.</li><li>Je kunt ΔS berekenen voor een gas dat uitzet.</li><li>Je kunt met de tweede hoofdwet beoordelen of een machine kan bestaan.</li><li>Je kunt berekenen hoeveel arbeid verloren gaat door een onomkeerbaar proces.</li></ul>
+<p>Wat je ziet:</p>
+<ul><li>Moleculen die zich over twee helften verdelen, met het aantal manieren</li><li>Warm en koud water dat op dezelfde temperatuur komt, met de totale entropie</li><li>Een gas dat vrij of met een zuiger uitzet</li><li>De carnotkring in het (T,S)-diagram</li></ul>
+<p>Verwante onderdelen:</p>
+<ul><li><a href="../../hoger-onderwijs/kinetische-gastheorie/index.html">Kinetische gastheorie</a></li><li><a href="../../hoger-onderwijs/kringprocessen/index.html">Kringprocessen</a></li><li><a href="../../hoger-onderwijs/fasediagrammen/index.html">Fasediagrammen</a></li></ul>
+</details>
+<!-- /over-dit-onderdeel -->
+<script type="module">
+import * as K from './kern.js';
+import {startLab} from '../../gedeeld/stappenlab.js';
+import {teken} from './beeld.js';
+import {WALK} from './uitleg.js';
+import {HULP} from './uitleghulp.js';
+const {komma} = K, k = x => komma(x).replace('-', '−'), eh = e => x => `${k(x)} ${e}`, r0 = x => k(Math.round(x));
+const schuif = (k, label, min, max, step, toon) => ({soort: 'schuif', k, label, min, max, step, toon}), knop = (k, label, opties) => ({soort: 'knoppen', k, label, opties}), lijst = (k, label, opties) => ({soort: 'lijst', k, label, opties});
+startLab({
+  app: 'entropie', niveau: 'hbo', kern: K, walk: WALK, hulp: HULP, teken,
+  vrij: {
+    begin: {scene: 'vakken', N: 10, n: 5, lp: 1, Th: 600, Tk: 300, Q: 1200, m1: 1, T1: 353, m2: 1, T2: 293, q: 2, mol: 1, zu: 0, mh: 600, mk: 300, W: 350, ds: 20},
+    scenes: [
+      {id: 'vakken', n: 'Manieren tellen', t: 'Neem steeds meer moleculen. Hoe groot is de kans dat ze allemaal links zitten?'},
+      {id: 'bronnen', n: 'Warmte van heet naar koud', t: 'Maak de temperaturen bijna gelijk. Wat gebeurt er met de totale entropie?'},
+      {id: 'mengen', n: 'Warm en koud water', t: 'Volg de entropie terwijl het water dezelfde temperatuur krijgt.'},
+      {id: 'vrij', n: 'Een gas zet uit', t: 'Vergelijk de tussenwand weghalen met langzaam uitzetten.'},
+      {id: 'machine', n: 'Mag deze machine bestaan?', t: 'Ontwerp een motor. Wanneer verbiedt de tweede hoofdwet hem?'},
+      {id: 'ts', n: 'Het (T,S)-diagram', t: 'In dit diagram is een oppervlakte warmte.'}
+    ],
+    bediening: (V, nv, s) => ({
+      vakken: [Object.assign(schuif('N', 'Aantal moleculen', 2, 40, 2, k), {na: V => { V.n = Math.min(V.n, V.N); }}), knop('lp', 'Kijken naar', [[0, 'één verdeling'], [1, 'bewegende moleculen']]), ...(V.lp ? [] : [Object.assign(schuif('n', 'Aantal links', 0, 40, 1, x => k(Math.min(x, V.N))), {na: V => { V.n = Math.min(V.n, V.N); }})])],
+      bronnen: [schuif('Th', 'Heet blok', 310, 900, 10, eh('K')), schuif('Tk', 'Koud blok', 200, 310, 10, eh('K')), schuif('Q', 'Warmte', 200, 3000, 100, eh('J'))],
+      mengen: [schuif('m1', 'Eerste bak: massa', .2, 2, .1, eh('kg')), schuif('T1', 'Eerste bak: temperatuur', 275, 370, 1, eh('K')), schuif('m2', 'Tweede bak: massa', .2, 2, .1, eh('kg')), schuif('T2', 'Tweede bak: temperatuur', 275, 370, 1, eh('K'))],
+      vrij: [knop('zu', 'Manier', [[0, 'tussenwand weg'], [1, 'langzaam met een zuiger']]), schuif('q', 'Volume wordt … keer zo groot', 1.5, 5, .5, k), schuif('mol', 'Hoeveelheid gas', .5, 3, .5, eh('mol'))],
+      machine: [schuif('mh', 'Warme kant', 400, 1000, 20, eh('K')), schuif('mk', 'Koude kant', 250, 380, 10, eh('K')), schuif('W', 'Arbeid uit 1000 J warmte', 0, 900, 10, eh('J'))],
+      ts: [schuif('mh', 'Warme kant', 400, 1000, 20, eh('K')), schuif('mk', 'Koude kant', 250, 380, 10, eh('K')), schuif('ds', 'Verschil in entropie', 10, 30, 1, eh('J/K'))]
+    })[s.id],
+    toestand: (V, nv, s) => {
+      if (s.id === 'vakken') { const n = Math.min(V.n, V.N), w = K.manieren(V.N, n), al = 2 ** V.N, half = K.manieren(V.N, V.N / 2); return {beeld: {scene: 'vakken', N: V.N, n, ...(V.lp ? {loop: true, start: 'links'} : {})}, rijen: [['alle manieren samen', k(al)], ['manieren met de helft links', k(half)], ...(V.lp ? [] : [[`manieren met ${n} links`, k(w)]]), ['kans: allemaal links', `1 op ${k(al)}`]], titel: V.lp ? 'De telling schommelt rond de helft' : `Ω = ${k(w)}`, tekst: 'Elke losse verdeling is even waarschijnlijk.', uit: `Elk molecuul kan links of rechts zitten. Er zijn dus 2<sup>${V.N}</sup> = ${k(al)} manieren. Verreweg de meeste daarvan hebben ongeveer evenveel links als rechts. Bij 10<sup>23</sup> moleculen is een merkbaar verschil zo zeldzaam dat je het nooit ziet.`}; }
+      if (s.id === 'bronnen') { const S = K.dSbronnen(V.Q, V.Th, V.Tk); return {beeld: {scene: 'bronnen', Th: V.Th, Tk: V.Tk, Q: V.Q}, rijen: [['ΔS heet blok', `${k(-V.Q / V.Th)} J/K`], ['ΔS koud blok', `+${k(V.Q / V.Tk)} J/K`], ['ΔS samen', `${S < 1e-9 ? '0' : '+' + k(S)} J/K`]], titel: S < 1e-9 ? 'Geen verschil, geen stroom' : `ΔS samen = +${k(S)} J/K`, tekst: 'ΔS = Q/T voor elk blok', uit: S < 1e-9 ? 'De temperaturen zijn gelijk. De warmte heeft dan geen richting. ΔS is nul.' : `Dezelfde ${k(V.Q)} J telt bij een lage temperatuur zwaarder. Het koude blok wint dus meer entropie dan het hete blok verliest. Andersom zou de totale entropie dalen. Dat gebeurt nooit vanzelf.`}; }
+      if (s.id === 'mengen') { const E = K.eind(V.m1, V.T1, V.m2, V.T2), a = K.dSwarm(V.m1, K.C_WATER, V.T1, E), b = K.dSwarm(V.m2, K.C_WATER, V.T2, E); return {beeld: {scene: 'mengen', m1: V.m1, T1: V.T1, m2: V.m2, T2: V.T2}, rijen: [['eindtemperatuur', `${k(E)} K`], ['ΔS eerste bak', `${k(a)} J/K`], ['ΔS tweede bak', `${k(b)} J/K`], ['ΔS samen', `${k(a + b < 1e-6 ? 0 : a + b)} J/K`]], titel: `Samen ${k(a + b < 1e-6 ? 0 : a + b)} J/K`, tekst: 'ΔS = m·c·ln(T₂/T₁) per bak', uit: 'De warme bak verliest evenveel warmte als de koude bak krijgt. Maar de entropie is niet gelijk: de koude bak wint meer dan de warme bak verliest. Bij het eindpunt is de totale entropie het grootst.'}; }
+      if (s.id === 'vrij') { const S = V.mol * K.R * Math.log(V.q); return {beeld: {scene: 'vrij', q: V.q, n: V.mol, zuiger: !!V.zu}, rijen: [['ΔS van het gas', `+${k(S)} J/K`], ['ΔS van de omgeving', V.zu ? `−${k(S)} J/K` : '0 J/K'], ['ΔS samen', V.zu ? '0 J/K' : `+${k(S)} J/K`], ['arbeid door het gas', V.zu ? `${k(300 * S)} J` : '0 J']], titel: `ΔS gas = +${k(S)} J/K`, tekst: 'ΔS = n·R·ln(V₂/V₁)', uit: V.zu ? 'Het gas krijgt langzaam warmte en verricht arbeid. De warmtebron verliest evenveel entropie als het gas wint. Dit kun je ook terug laten lopen: het is omkeerbaar.' : 'Het gas verricht geen arbeid en krijgt geen warmte. Toch stijgt de entropie net zo veel als bij langzaam uitzetten, want begin en eind zijn gelijk. De arbeid die je had kunnen winnen, ben je kwijt.'}; }
+      if (s.id === 'machine') { const S = K.dSbronnen(1000, V.mh, V.mk, V.W), mx = 1 - V.mk / V.mh, mag = S > -1e-9; return {beeld: {scene: 'machine', Th: V.mh, Tk: V.mk, Q: 1000, W: V.W}, rijen: [['rendement', `${k(V.W / 10)} %`], ['maximum', `${k(100 * mx)} %`], ['ΔS samen', `${k(Math.abs(S) < 1e-9 ? 0 : S)} J/K`]], titel: mag ? 'Deze machine mag bestaan' : 'Deze machine kan niet bestaan', tekst: mag ? 'De totale entropie daalt niet.' : 'De totale entropie zou dalen.', uit: `ΔS samen = −Q<sub>h</sub>/T<sub>h</sub> + Q<sub>k</sub>/T<sub>k</sub> = −1000/${V.mh} + ${1000 - V.W}/${V.mk}. Zonder restwarmte zou de tweede term nul zijn. Daarom heeft elke motor een koude kant nodig.`}; }
+      const Qh = V.mh * V.ds, Qk = V.mk * V.ds; return {beeld: {scene: 'ts', Th: V.mh, Tk: V.mk, ds: V.ds}, rijen: [['warmte erin', `${k(Qh / 1000)} kJ`], ['warmte eruit', `${k(Qk / 1000)} kJ`], ['arbeid', `${k((Qh - Qk) / 1000)} kJ`], ['rendement', `${k(100 * (1 - V.mk / V.mh))} %`]], titel: `W = ${k((Qh - Qk) / 1000)} kJ`, tekst: 'De carnotkring is hier een rechthoek.', uit: 'Horizontaal is de temperatuur constant, verticaal de entropie. Warmte is T·ΔS: de oppervlakte onder de lijn. Het verschil tussen de twee oppervlaktes is de arbeid.'};
+    }
+  },
+  start: () => ({beeld: {scene: 'vakken', N: 20, n: 10, loop: true, start: 'links'}, titel: 'Waarom gaat het nooit vanzelf terug?', tekst: 'Van tellen naar de tweede hoofdwet.'})
+});
+</script>
+<script src="../../terug.js" defer></script>
+</body>
+</html>

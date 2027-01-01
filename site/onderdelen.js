@@ -126,7 +126,8 @@ window.VAKKEN = [
   { id: "hoger-onderwijs", naam: "Hoger onderwijs", kleur: "#16233b", onderwerpen: [
     { id: "organische-chemie", naam: "Organische chemie", icoon: "kolf", groep: "Hoger onderwijs" },
     { id: "atoombouw", naam: "Atoombouw", icoon: "deeltjes", groep: "Hoger onderwijs" },
-    { id: "digitale-techniek", naam: "Digitale techniek", icoon: "rekenmachine", groep: "Hoger onderwijs" }
+    { id: "digitale-techniek", naam: "Digitale techniek", icoon: "rekenmachine", groep: "Hoger onderwijs" },
+    { id: "thermodynamica", naam: "Thermodynamica", icoon: "druppel", groep: "Hoger onderwijs" }
   ]},
   { id: "toetslab", naam: "Oefentoetsen", kleur: "#16233b", onderwerpen: [
     { id: "toetsen", naam: "Alle vakken", icoon: "ster" }
@@ -3385,6 +3386,42 @@ window.ONDERDELEN = [
     tekst: "Talstelsels, Karnaugh-diagrammen, flipflops, tellers en toestandsdiagrammen.", zoektekst: "Talstelsels, Karnaugh-diagrammen, flipflops, tellers en toestandsdiagrammen. Vereenvoudig zelf en zie de groepen. Voor het eerste jaar hbo/wo.",
     plaatje: "img/digitale-techniek.jpg",
     bestand: "techniek/logische-schakelingen/index.html?niveau=3"
+  },
+  {
+    vak: "hoger-onderwijs", onderwerp: "thermodynamica",
+    titel: "Kinetische gastheorie",
+    schooltype: "hoger", bouw: "geen",
+    soort: "Lab", kwaliteitsstatus: "ontwikkeling",
+    tekst: "Van botsende moleculen naar druk, temperatuur en snelheid, met Maxwell-Boltzmann.", zoektekst: "Druk uit botsingen, rms-snelheid, snelheidsverdeling van Maxwell-Boltzmann, equipartitie, vrijheidsgraden, warmtecapaciteit Cv en Cp, gamma en gemiddelde vrije weglengte. Thermodynamica voor het eerste jaar hbo/wo.",
+    plaatje: "img/kinetische-gastheorie.jpg",
+    bestand: "hoger-onderwijs/kinetische-gastheorie/index.html"
+  },
+  {
+    vak: "hoger-onderwijs", onderwerp: "thermodynamica",
+    titel: "Kringprocessen",
+    schooltype: "hoger", bouw: "geen",
+    soort: "Lab", kwaliteitsstatus: "ontwikkeling",
+    tekst: "Volg warmte en arbeid in het (p,V)-diagram en reken aan Carnot, Otto en Diesel.", zoektekst: "Eerste hoofdwet, arbeid als oppervlakte, isobaar, isochoor, isotherm, adiabaat, kringproces, rendement, Carnot, Stirling, Otto, Diesel, warmtepomp, koelkast en COP. Thermodynamica voor het eerste jaar hbo/wo.",
+    plaatje: "img/kringprocessen.jpg",
+    bestand: "hoger-onderwijs/kringprocessen/index.html"
+  },
+  {
+    vak: "hoger-onderwijs", onderwerp: "thermodynamica",
+    titel: "Entropie",
+    schooltype: "hoger", bouw: "geen",
+    soort: "Lab", kwaliteitsstatus: "ontwikkeling",
+    tekst: "Tel mogelijkheden en reken met de tweede hoofdwet: waarom gaat het nooit vanzelf terug?", zoektekst: "Tweede hoofdwet, entropie, microtoestanden, Boltzmann, Clausius, omkeerbaar en onomkeerbaar, mengen, smelten, uitzetten, Carnot, TS-diagram, verloren arbeid en exergie. Thermodynamica voor het eerste jaar hbo/wo.",
+    plaatje: "img/entropie.jpg",
+    bestand: "hoger-onderwijs/entropie/index.html"
+  },
+  {
+    vak: "hoger-onderwijs", onderwerp: "thermodynamica",
+    titel: "Fasediagrammen",
+    schooltype: "hoger", bouw: "geen",
+    soort: "Lab", kwaliteitsstatus: "ontwikkeling",
+    tekst: "Sleep door het diagram van water en CO₂, van tripelpunt tot kritiek punt en destillatie.", zoektekst: "Fasediagram, tripelpunt, kritiek punt, superkritisch, dampdruk, Clausius-Clapeyron, Gibbsenergie, Van der Waals, faseregel, Raoult, hefboomregel en destillatie. Thermodynamica voor het eerste jaar hbo/wo.",
+    plaatje: "img/fasediagrammen.jpg",
+    bestand: "hoger-onderwijs/fasediagrammen/index.html"
   },
   {
     vak: "scheikunde", onderwerp: "zuren-basen",
