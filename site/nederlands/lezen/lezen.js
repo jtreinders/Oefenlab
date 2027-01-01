@@ -324,4 +324,4 @@ try {
   render();
 } catch {
   $('#left').innerHTML = '<section class="card"><div class="fb bad"><b>De teksten konden niet worden geladen.</b> Open deze pagina via de website (niet als los bestand) en probeer het opnieuw.</div></section>';
-}
+} finally { $('#left').removeAttribute?.('aria-busy'); } // gedeeld/startkeuze.js wacht hierop

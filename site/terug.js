@@ -25,6 +25,14 @@
     document.head.appendChild(s);
   });
   if (window.top !== window.self) return;            // niet als de pagina in een andere pagina is ingebed
+  // Startkeuze van de startpagina, en ?tab=uitleg in een link; zie gedeeld/startkeuze.js
+  var startkeuze = /[?&]tab=/.test(location.search);
+  try { startkeuze = startkeuze || !!localStorage.getItem('oefenlab_start'); } catch (e) { /* geen opslag */ }
+  if (startkeuze) {
+    var sk = document.createElement('script');
+    sk.src = start + 'gedeeld/startkeuze.js'; sk.async = false;
+    document.head.appendChild(sk);
+  }
   var rest = location.href.indexOf(start) === 0 ? location.href.slice(start.length) : '';
   var map = rest.indexOf('/') > 0 ? rest.split('/')[0] : '';
   // Rekenen staat als zelfstandig vak in de catalogus; bestaande app-URL’s blijven onder wiskunde/.

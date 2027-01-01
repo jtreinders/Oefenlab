@@ -18817,5 +18817,26 @@
     "bewijsbestanden": [
       "gedeeld/meer-oefenen.js"
     ]
+  },
+  {
+    "id": "startkeuze-homepagina",
+    "publicatiedatum": null,
+    "titel": "Kies zelf hoe je begint",
+    "omschrijving": "Op de startpagina kies je of labs openen met zelf proberen, uitleg of oefenen. Kiezen hoeft niet en in elk lab kun je altijd wisselen.",
+    "vak": null,
+    "lab": null,
+    "onderdeel": "Startpagina",
+    "url": "index.html",
+    "type": "nieuw",
+    "prs": [
+      3000
+    ],
+    "status": "concept",
+    "publicatiebewijs": null,
+    "bewijsbestanden": [
+      "index.html",
+      "gedeeld/startkeuze.js",
+      "terug.js"
+    ]
   }
 ]

@@ -95,6 +95,12 @@ button { padding: 7px 15px; cursor: pointer; font-weight: 700; }
 .uitgebreid #filters-aan { display: inline-block; margin-inline-start: 4px; font-weight: 400; text-decoration: none; }
 .filter-uitleg { margin-top: 8px; font-size: .91rem; }
 .secondary:hover { background-color: var(--tool-card); }
+/* Startkeuze (besluit JT 1-1-2027): waarmee labs openen. */
+.startkeuze h2 { font-size: clamp(1.15rem, 1.5vw, 1.4rem); margin-bottom: 8px; }
+.startkeuze-knoppen { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 6px; }
+.startkeuze button:hover { background-color: var(--tool-card); }
+.startkeuze button[aria-pressed="true"] { background: var(--action); border-color: var(--action); color: #fff; }
+.startkeuze button[aria-pressed="true"]::before { content: "✓ "; }
 
 .subject-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 90px), 1fr)); gap: 7px; }
 .vak-tegel {
