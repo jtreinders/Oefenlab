@@ -61,6 +61,10 @@ export async function startRekenLab(labId){
   // "Zo leer je dit" staat in de html (ook zonder JavaScript); zet hem naast de tabbladen.
   const zoleer = document.querySelector('.rk-zoleer .leren-link'), tabs = root.querySelector('.ol-tabs');
   if(zoleer && tabs){ const houder = document.createElement('div'); houder.className = 'rk-tabrij'; tabs.before(houder); houder.append(tabs, zoleer); document.querySelector('.rk-zoleer')?.remove(); }
+  // Meer oefenen: oefentoets en oefenblad in Word, onder Oefenen. Pas nu, want de tabbladen bestaan net.
+  const meer = document.createElement('script');
+  meer.src = '../gedeeld/meer-oefenen.js'; meer.dataset.na = '#rekenen > :last-child';
+  document.body.append(meer);
  } catch(fout) {
   // Eerst één keer alle bestanden vers ophalen: vaak staat er nog een oude versie in de cache.
   try {

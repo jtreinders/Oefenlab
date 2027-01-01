@@ -65,7 +65,9 @@ TOETSLAB.add({
   {ld:'wortel',type:'getal',q:'De oplossingen van z⁵ = i liggen op een cirkel. Hoeveel graden liggen twee buren uit elkaar?',a:72.0,tol:0.06,uitleg:'Er zijn 5 oplossingen, gelijk verdeeld over 360°: 360° : 5 = 72°.',rtti:'T1',eenheid:'°',fouten:[[5,'Deel 360° door 5.']],id:'poo10-2',familie:'poo10'},
   {ld:'wortel',type:'getal',q:'De oplossingen van z⁴ = i liggen op een cirkel. Hoeveel graden liggen twee buren uit elkaar?',a:90.0,tol:0.06,uitleg:'Er zijn 4 oplossingen, gelijk verdeeld over 360°: 360° : 4 = 90°.',rtti:'T1',eenheid:'°',fouten:[[4,'Deel 360° door 4.']],id:'poo10-3',familie:'poo10'},
   {ld:'wortel',type:'getal',q:'De oplossingen van z⁴ = 1 liggen op een cirkel. Hoeveel graden liggen twee buren uit elkaar?',a:90.0,tol:0.06,uitleg:'Er zijn 4 oplossingen, gelijk verdeeld over 360°: 360° : 4 = 90°.',rtti:'T1',eenheid:'°',fouten:[[4,'Deel 360° door 4.']],id:'poo10-4',familie:'poo10'},
-  {ld:'wortel',type:'getal',q:'De oplossingen van z⁶ = −1 liggen op een cirkel. Hoeveel graden liggen twee buren uit elkaar?',a:60.0,tol:0.06,uitleg:'Er zijn 6 oplossingen, gelijk verdeeld over 360°: 360° : 6 = 60°.',rtti:'T1',eenheid:'°',fouten:[[6,'Deel 360° door 6.']],id:'poo10-5',familie:'poo10'}
+  {ld:'wortel',type:'getal',q:'De oplossingen van z⁶ = −1 liggen op een cirkel. Hoeveel graden liggen twee buren uit elkaar?',a:60.0,tol:0.06,uitleg:'Er zijn 6 oplossingen, gelijk verdeeld over 360°: 360° : 6 = 60°.',rtti:'T1',eenheid:'°',fouten:[[6,'Deel 360° door 6.']],id:'poo10-5',familie:'poo10'},
+ {id:'bij1',rtti:"T1",ld:"maal",type:"mc",q:"Bereken 2e^(i·π/4) · 5e^(i·π/2).",opts:["10e^(i·3π/4)", "7e^(i·3π/4)", "10e^(i·π²/8)", "10e^(i·π/4)"],a:0,uitleg:"Vermenigvuldig de moduli: 2 · 5 = 10. Tel de argumenten op: π/4 + π/2 = 3π/4."},
+ {id:'bij2',rtti:"T2",ld:"maal",type:"mc",q:"Wat gebeurt er met een punt z als je het deelt door e^(i·π/3)?",opts:["Het draait 60° rechtsom en de afstand tot 0 blijft gelijk.", "Het draait 60° linksom.", "De afstand tot 0 wordt 3 keer zo klein.", "Het wordt gespiegeld in de x-as."],a:0,uitleg:"De modulus van e^(i·π/3) is 1. Bij delen trek je het argument af."}
  ]
 });
 })();

@@ -62,7 +62,17 @@ TOETSLAB.add({
   {ld:'pool',type:'getal',q:'|z| = 1,5 en arg(z) = 45°. |w| = 3 en arg(w) = 70°. Bereken arg(z · w).',a:115,tol:0.05,uitleg:'Argumenten optellen: 45° + 70° = 115°.',rtti:'T1',eenheid:'°',fouten:[[3150,'De argumenten tel je op.']],id:'com9-2',familie:'com9'},
   {ld:'pool',type:'getal',q:'|z| = 4 en arg(z) = 20°. |w| = 2,5 en arg(w) = 15°. Bereken |z · w|.',a:10.0,tol:0.005,uitleg:'Moduli vermenigvuldigen: 4 × 2,5 = 10.',rtti:'T1',fouten:[[6.5,'De moduli vermenigvuldig je, niet optellen.']],id:'com9-3',familie:'com9'},
   {ld:'pool',type:'getal',q:'|z| = 1,5 en arg(z) = 60°. |w| = 3 en arg(w) = 30°. Bereken arg(z · w).',a:90,tol:0.05,uitleg:'Argumenten optellen: 60° + 30° = 90°.',rtti:'T1',eenheid:'°',fouten:[[1800,'De argumenten tel je op.']],id:'com9-4',familie:'com9'},
-  {ld:'pool',type:'getal',q:'|z| = 1,5 en arg(z) = 100°. |w| = 3 en arg(w) = 15°. Bereken arg(z · w).',a:115,tol:0.05,uitleg:'Argumenten optellen: 100° + 15° = 115°.',rtti:'T1',eenheid:'°',fouten:[[1500,'De argumenten tel je op.']],id:'com9-5',familie:'com9'}
+  {ld:'pool',type:'getal',q:'|z| = 1,5 en arg(z) = 100°. |w| = 3 en arg(w) = 15°. Bereken arg(z · w).',a:115,tol:0.05,uitleg:'Argumenten optellen: 100° + 15° = 115°.',rtti:'T1',eenheid:'°',fouten:[[1500,'De argumenten tel je op.']],id:'com9-5',familie:'com9'},
+ {id:'bij1',rtti:"T2",ld:"optel",type:"mc",q:"Je telt bij elk punt in het complexe vlak 3 − 2i op. Wat gebeurt er met een figuur?",opts:["Die schuift 3 naar rechts en 2 naar beneden.", "Die schuift 3 naar links en 2 naar boven.", "Die draait om de oorsprong.", "Die wordt 3 keer zo groot."],a:0,uitleg:"Optellen is verschuiven: het reële deel gaat langs de x-as, het imaginaire deel langs de i-as."},
+ {id:'bij2',rtti:"T2",ld:"optel",type:"mc",q:"z + (2 − 5i) = −1 + i. Wat is z?",opts:["−3 + 6i", "1 − 4i", "3 − 6i", "−3 − 4i"],a:0,uitleg:"z = −1 + i − 2 + 5i = −3 + 6i."},
+ {id:'bij3',rtti:"T1",ld:"mod",type:"mc",q:"Welk getal ligt het verst van de oorsprong?",opts:["−4 + 4i", "5", "−5i", "3 + 4i"],a:0,uitleg:"|−4 + 4i| = √32 ≈ 5,66. De andere drie hebben modulus 5."},
+ {id:'bij4',rtti:"T2",ld:"mod",type:"getal",q:"z = a + 12i met a > 0 en |z| = 13. Bereken a.",reken:true,a:5,tol:0.05,eenheid:"",uitleg:"a² + 144 = 169, dus a² = 25 en a = 5."},
+ {id:'bij5',rtti:"T1",ld:"arg",type:"mc",q:"Wat is arg(−3i), tussen −180° en 180°?",opts:["−90°", "90°", "180°", "0°"],a:0,uitleg:"−3i ligt recht onder de oorsprong, dus een kwartslag rechtsom: −90°."},
+ {id:'bij6',rtti:"T2",ld:"arg",type:"mc",q:"Voor z = −2 − 2i geeft de rekenmachine tan⁻¹(−2 / −2) = 45°. Wat is arg(z), tussen −180° en 180°?",opts:["−135°", "45°", "135°", "−45°"],a:0,uitleg:"z ligt linksonder. De rekenmachine geeft de tegenoverliggende richting: 45° − 180° = −135°."},
+ {id:'bij7',rtti:"T1",ld:"deel",type:"mc",q:"Waarmee vermenigvuldig je teller en noemer om (2 + i) : (3 − 4i) te berekenen?",opts:["3 + 4i", "3 − 4i", "2 − i", "−3 − 4i"],a:0,uitleg:"Met de geconjugeerde van de noemer wordt de noemer reëel: 9 + 16 = 25."},
+ {id:'bij8',rtti:"T1",ld:"deel",type:"mc",q:"Bereken 1 : i.",opts:["−i", "i", "1", "−1"],a:0,uitleg:"1 : i = (1 · −i) : (i · −i) = −i : 1 = −i."},
+ {id:'bij9',rtti:"T2",ld:"pool",type:"getal",q:"|z| = 2 en arg(z) = 40°. Bereken arg(z³).",reken:true,a:120,tol:1.2,eenheid:"°",uitleg:"Bij vermenigvuldigen tel je de argumenten op: 40° + 40° + 40° = 120°."},
+ {id:'bij10',rtti:"T2",ld:"pool",type:"mc",q:"Met welk getal vermenigvuldig je om een punt 90° linksom te draaien en de afstand tot 0 te verdubbelen?",opts:["2i", "−2i", "2 + i", "2"],a:0,uitleg:"Het getal heeft modulus 2 en argument 90°: dat is 2i."}
  ]
 });
 })();

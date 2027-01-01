@@ -388,6 +388,7 @@ if(klok)klok.restart=()=>{if(TAB==='uitleg')$('#wspeel')?.click();};
 {const terug=UitlegHulp.hervat();kiesTab(terug?'uitleg':TAB);
   if(terug){gaNaarStap(terug);if(terug.startsWith('kaart-'))document.querySelector(`[data-uh="${terug}"]`)?.scrollIntoView({block:'center'});}}
 </script>
+<script src="../../gedeeld/meer-oefenen.js" data-na=".layout" defer></script>
 <script src="../../terug.js" defer></script>
 </body>
 </html>

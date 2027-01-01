@@ -139,6 +139,7 @@ teken();
   toonTab(['oefen','vrij','uitleg'].indexOf(h)>=0?h:(begonnen?'oefen':'vrij'),true);
 })();
 </script>
+<script src="../../gedeeld/meer-oefenen.js" data-na=".layout" defer></script>
 <script src="../../terug.js" defer></script>
 </body>
 </html>

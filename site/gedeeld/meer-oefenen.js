@@ -29,7 +29,7 @@
 .mo summary::-webkit-details-marker{display:none}
 .mo fieldset{border:0;margin:0 0 12px;padding:0;min-width:0}
 .mo legend{padding:0;font-weight:700}
-.mo label{display:flex;align-items:flex-start;gap:10px;min-height:44px;padding:8px 0;cursor:pointer;max-width:72ch}
+.mo label{display:flex;flex-flow:row nowrap;align-items:flex-start;gap:10px;min-height:44px;padding:8px 0;cursor:pointer;max-width:72ch}
 .mo input[type=checkbox]{flex:none;width:22px;height:22px;margin:2px 0 0;accent-color:var(--mo-vak)}
 .mo .mo-rij{display:flex;flex-wrap:wrap;align-items:center;gap:8px 12px}
 .mo .mo-keus{margin-bottom:12px}
@@ -174,8 +174,8 @@
   }
 
   /* ---------- plaatsen: alleen te zien bij het tabblad Oefenen ---------- */
-  /* Ecosystemen heeft gewone knoppen (aria-pressed) in plaats van tabbladen */
-  const tab = ['[role="tab"]', 'nav button[aria-pressed]'].map(k => [...document.querySelectorAll(k)].find(t => t.textContent.trim() === 'Oefenen')).find(Boolean);
+  /* Ecosystemen heeft gewone knoppen (aria-pressed) in plaats van tabbladen, de rekenpagina's knoppen met aria-selected */
+  const tab = ['[role="tab"]', 'nav button[aria-pressed], nav button[aria-selected]'].map(k => [...document.querySelectorAll(k)].find(t => t.textContent.trim() === 'Oefenen')).find(Boolean);
   const gekozen = () => (tab.getAttribute('aria-selected') || tab.getAttribute('aria-pressed')) === 'true';
   function zichtbaar() { kaart.hidden = !kaart.dataset.klaar || !tab || !gekozen(); }
   let bezig = false;

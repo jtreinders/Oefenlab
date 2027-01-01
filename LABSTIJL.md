@@ -227,6 +227,8 @@ leerdoelen van het lab, en een oefenblad in Word waarvoor je zelf leerdoelen aan
 - `bronnen/toetslab/zet_meer_oefenen.py <pagina>` zet die regel erin. Pas bij een gebouwde pagina ook de bron aan.
 - Het lab moet in `leren/labs.js` staan met `banken`. Het lab-id komt uit de link *Zo leer je dit*, of uit `data-lab`.
 - Zorg voor minstens vijf verschillende vragen per leerdoel en niveau (besluit JT, 1 januari 2027).
+  Dezelfde som met andere getallen (zelfde `familie`) telt mee: het oefenblad neemt eerst van elke soort één vraag en
+  vult daarna aan met andere getallen. Streef naar minstens twee soorten vragen per leerdoel.
   `node --test bronnen/toetslab/tests/oefenblad.cjs` controleert elke pagina met de kaart.
   `bronnen/toetslab/voeg_vragen_toe.py <bestand>` voegt vragen toe aan bestaande banken en rekent de rekenvragen na.
 

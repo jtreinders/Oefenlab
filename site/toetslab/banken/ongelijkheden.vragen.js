@@ -60,7 +60,11 @@ TOETSLAB.add({
   {ld:'bijz',type:'mc',q:'Los exact op: x² < 20.',opts:['x < 2√5','−2√5 < x < 2√5','x < −2√5 ∨ x > 2√5'],a:1,uitleg:'√20 = 2√5; tussen −2√5 en 2√5.',rtti:'T1',id:'ong9-2',familie:'ong9'},
   {ld:'bijz',type:'mc',q:'Los exact op: x² < 8.',opts:['x < 2√2','−2√2 < x < 2√2','x < −2√2 ∨ x > 2√2'],a:1,uitleg:'√8 = 2√2; tussen −2√2 en 2√2.',rtti:'T1',id:'ong9-3',familie:'ong9'},
   {ld:'bijz',type:'mc',q:'Los exact op: x² < 27.',opts:['x < 3√3','−3√3 < x < 3√3','x < −3√3 ∨ x > 3√3'],a:1,uitleg:'√27 = 3√3; tussen −3√3 en 3√3.',rtti:'T1',id:'ong9-4',familie:'ong9'},
-  {ld:'bijz',type:'mc',q:'Los exact op: x² < 18.',opts:['x < 3√2','−3√2 < x < 3√2','x < −3√2 ∨ x > 3√2'],a:1,uitleg:'√18 = 3√2; tussen −3√2 en 3√2.',rtti:'T1',id:'ong9-5',familie:'ong9'}
+  {ld:'bijz',type:'mc',q:'Los exact op: x² < 18.',opts:['x < 3√2','−3√2 < x < 3√2','x < −3√2 ∨ x > 3√2'],a:1,uitleg:'√18 = 3√2; tussen −3√2 en 3√2.',rtti:'T1',id:'ong9-5',familie:'ong9'},
+ {id:'bij1',rtti:"T1",ld:"int",type:"mc",q:"Welk interval hoort bij x > 4?",opts:["⟨4, →⟩", "[4, →⟩", "⟨←, 4⟩", "⟨4, 4]"],a:0,uitleg:"4 doet niet mee, dus je gebruikt een open haak. Naar rechts loopt het door."},
+ {id:'bij2',rtti:"T2",ld:"int",type:"mc",q:"Welke gehele getallen liggen in het interval ⟨−1, 3]?",opts:["0, 1, 2 en 3", "−1, 0, 1, 2 en 3", "0, 1 en 2", "−1, 0, 1 en 2"],a:0,uitleg:"−1 doet niet mee en 3 wel."},
+ {id:'bij3',rtti:"T1",ld:"graf",type:"mc",q:"Waar lees je in de grafiek de oplossing van f(x) > 0 af?",opts:["waar de grafiek van f boven de x-as ligt", "waar de grafiek van f rechts van de y-as ligt", "waar de grafiek van f stijgt", "bij de top van f"],a:0,uitleg:"f(x) is de hoogte van de grafiek."},
+ {id:'bij4',rtti:"T2",ld:"graf",type:"mc",q:"Een bergparabool f heeft nulpunten x = 1 en x = 5. Los op: f(x) < 0.",opts:["x < 1 of x > 5", "1 < x < 5", "x < 5", "x > 1"],a:0,uitleg:"Tussen de nulpunten ligt een bergparabool boven de x-as, erbuiten eronder."}
  ]
 });
 })();

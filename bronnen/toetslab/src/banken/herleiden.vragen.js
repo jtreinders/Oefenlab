@@ -88,7 +88,13 @@ TOETSLAB.add({
   {ld:'wortel',type:'mc',q:'In driehoek ABC is ∠B = 90°, AB = √7 en BC = 5. Wat is AC exact?',opts:['4√2','√32 ≈ 5,7','2√4','√7 + 5'],a:0,uitleg:'AC² = 7 + 25 = 32, dus AC = √32 = 4√2.',rtti:'T1',id:'her14-2',familie:'her14'},
   {ld:'wortel',type:'mc',q:'In driehoek ABC is ∠B = 90°, AB = √2 en BC = 5. Wat is AC exact?',opts:['3√3','√27 ≈ 5,2','4√3','√2 + 5'],a:0,uitleg:'AC² = 2 + 25 = 27, dus AC = √27 = 3√3.',rtti:'T1',id:'her14-3',familie:'her14'},
   {ld:'wortel',type:'mc',q:'In driehoek ABC is ∠B = 90°, AB = √15 en BC = 5. Wat is AC exact?',opts:['2√10','√40 ≈ 6,3','10√2','√15 + 5'],a:0,uitleg:'AC² = 15 + 25 = 40, dus AC = √40 = 2√10.',rtti:'T1',id:'her14-4',familie:'her14'},
-  {ld:'wortel',type:'mc',q:'In driehoek ABC is ∠B = 90°, AB = √3 en BC = 3. Wat is AC exact?',opts:['2√3','√12 ≈ 3,5','3√2','√3 + 3'],a:0,uitleg:'AC² = 3 + 9 = 12, dus AC = √12 = 2√3.',rtti:'T1',id:'her14-5',familie:'her14'}
+  {ld:'wortel',type:'mc',q:'In driehoek ABC is ∠B = 90°, AB = √3 en BC = 3. Wat is AC exact?',opts:['2√3','√12 ≈ 3,5','3√2','√3 + 3'],a:0,uitleg:'AC² = 3 + 9 = 12, dus AC = √12 = 2√3.',rtti:'T1',id:'her14-5',familie:'her14'},
+ {id:'bij1',rtti:"T1",ld:"haak",type:"mc",q:"4x(2x − 3) = …",opts:["8x² − 12x", "8x − 12", "8x² − 3", "6x² − 7x"],a:0,uitleg:"4x · 2x = 8x² en 4x · −3 = −12x."},
+ {id:'bij2',rtti:"T2",ld:"haak",type:"mc",q:"5 − 2(x − 4) = …",opts:["13 − 2x", "−3 − 2x", "3x − 12", "1 − 2x"],a:0,uitleg:"5 − 2x + 8 = 13 − 2x. Let op: −2 · −4 = +8."},
+ {id:'bij3',rtti:"T1",ld:"twee",type:"mc",q:"(2x + 1)(x − 3) = …",opts:["2x² − 5x − 3", "2x² + 5x − 3", "2x² − 7x − 3", "2x² − 3"],a:0,uitleg:"2x² − 6x + x − 3 = 2x² − 5x − 3."},
+ {id:'bij4',rtti:"T2",ld:"twee",type:"mc",q:"(x + a)(x + 4) = x² + 7x + 12. Wat is a?",opts:["3", "4", "7", "8"],a:0,uitleg:"a + 4 = 7 en 4a = 12, dus a = 3."},
+ {id:'bij5',rtti:"T1",ld:"afspl",type:"mc",q:"Welk getal hoort op de puntjes? x² + 12x + … = (x + 6)²",opts:["36", "12", "144", "6"],a:0,uitleg:"De helft van 12 is 6, en 6² = 36."},
+ {id:'bij6',rtti:"T2",ld:"afspl",type:"mc",q:"Schrijf x² − 10x + 30 als (x + p)² + q.",opts:["(x − 5)² + 5", "(x − 5)² + 30", "(x + 5)² + 5", "(x − 10)² − 70"],a:0,uitleg:"(x − 5)² = x² − 10x + 25. Er blijft 5 over."}
  ]
 });
 })();

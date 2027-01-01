@@ -74,7 +74,16 @@ TOETSLAB.add({
   {id:'rml26-2',familie:'rml26',ld:'omschrijf',type:'mc',q:'Schrijf 6x + 3y = 18 in de vorm y = …',opts:['y = −2x + 6','y = −2x + 18','y = 2x + 6'],a:0,uitleg:'Eerst 6x naar de andere kant: 3y = −6x + 18. Deel elke term door 3.',rtti:'T1'},
   {id:'rml26-3',familie:'rml26',ld:'omschrijf',type:'mc',q:'Schrijf 2x + 2y = 6 in de vorm y = …',opts:['y = −x + 3','y = −x + 6','y = x + 3'],a:0,uitleg:'Eerst 2x naar de andere kant: 2y = −2x + 6. Deel elke term door 2.',rtti:'T1'},
   {id:'rml26-4',familie:'rml26',ld:'omschrijf',type:'mc',q:'Schrijf 4x + 4y = 12 in de vorm y = …',opts:['y = −x + 3','y = −x + 12','y = x + 3'],a:0,uitleg:'Eerst 4x naar de andere kant: 4y = −4x + 12. Deel elke term door 4.',rtti:'T1'},
-  {id:'rml26-5',familie:'rml26',ld:'omschrijf',type:'mc',q:'Schrijf 6x + 2y = 2 in de vorm y = …',opts:['y = −3x + 1','y = −3x + 2','y = 3x + 1'],a:0,uitleg:'Eerst 6x naar de andere kant: 2y = −6x + 2. Deel elke term door 2.',rtti:'T1'}
+  {id:'rml26-5',familie:'rml26',ld:'omschrijf',type:'mc',q:'Schrijf 6x + 2y = 2 in de vorm y = …',opts:['y = −3x + 1','y = −3x + 2','y = 3x + 1'],a:0,uitleg:'Eerst 6x naar de andere kant: 2y = −6x + 2. Deel elke term door 2.',rtti:'T1'},
+ {id:'bij1',rtti:"T2",ld:"termen",type:"mc",q:"De omtrek van een rechthoek met zijden 3a en a + 2 is …",opts:["8a + 4", "4a + 2", "3a² + 6a", "8a + 2"],a:0,uitleg:"2 · 3a + 2 · (a + 2) = 6a + 2a + 4 = 8a + 4."},
+ {id:'bij2',rtti:"T1",ld:"product",type:"mc",q:"6p · −2q = …",opts:["−12pq", "4pq", "−12p²", "12pq"],a:0,uitleg:"6 · −2 = −12 en p · q = pq."},
+ {id:'bij3',rtti:"T2",ld:"product",type:"mc",q:"Een rechthoek is 2x lang en 5xy breed. Wat is de oppervlakte?",opts:["10x²y", "7x²y", "10xy", "10x²y²"],a:0,uitleg:"2 · 5 = 10, x · x = x² en de y blijft staan."},
+ {id:'bij4',rtti:"T2",ld:"haakjes",type:"mc",q:"(x − 3) − (2x − 5) = …",opts:["−x + 2", "−x − 8", "3x − 8", "x + 2"],a:0,uitleg:"x − 3 − 2x + 5 = −x + 2. Let op het minteken voor de haakjes."},
+ {id:'bij5',rtti:"T1",ld:"machten",type:"mc",q:"(2x³)² = …",opts:["4x⁶", "2x⁶", "4x⁵", "2x⁵"],a:0,uitleg:"2² = 4 en (x³)² = x⁶."},
+ {id:'bij6',rtti:"T1",ld:"breuken",type:"mc",q:"Vereenvoudig 6ab/2a (a ≠ 0).",opts:["3b", "3ab", "4b", "3a"],a:0,uitleg:"6 : 2 = 3 en de a valt weg."},
+ {id:'bij7',rtti:"T2",ld:"breuken",type:"mc",q:"2/x + 3/(2x) = …",opts:["7/(2x)", "5/(3x)", "5/(2x)", "6/(2x²)"],a:0,uitleg:"2/x = 4/(2x). 4/(2x) + 3/(2x) = 7/(2x)."},
+ {id:'bij8',rtti:"T1",ld:"wetnot",type:"mc",q:"Welk getal is het grootst?",opts:["2 · 10⁷", "9 · 10⁶", "8,5 · 10⁶", "99 · 10⁵"],a:0,uitleg:"2 · 10⁷ = 20 miljoen. De andere zijn kleiner dan 10 miljoen."},
+ {id:'bij9',rtti:"T2",ld:"wetnot",type:"mc",q:"(6 · 10⁸) : (2 · 10⁻³) = …",opts:["3 · 10¹¹", "3 · 10⁵", "4 · 10¹¹", "3 · 10⁻²⁴"],a:0,uitleg:"6 : 2 = 3 en 8 − −3 = 11."}
  ]
 });
 })();

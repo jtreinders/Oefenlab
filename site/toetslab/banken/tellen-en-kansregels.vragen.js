@@ -116,7 +116,13 @@ TOETSLAB.add({
   {ld:'voortbrengend',type:'getal',q:'Werk (1 + x + x² + x³ + x⁴)(1 + x + x² + x³) uit. Welk getal staat er voor x³?',a:4,tol:0.05,uitleg:'Tel de paren met samen exponent 3: dat zijn er 4.',rtti:'T2',id:'tel19-2',familie:'tel19'},
   {ld:'voortbrengend',type:'getal',q:'Werk (1 + x + x² + x³ + x⁴)(1 + x + x² + x³ + x⁴) uit. Welk getal staat er voor x²?',a:3,tol:0.05,uitleg:'Tel de paren met samen exponent 2: dat zijn er 3.',rtti:'T2',id:'tel19-3',familie:'tel19'},
   {ld:'voortbrengend',type:'getal',q:'Werk (1 + x + x² + x³)(1 + x + x²) uit. Welk getal staat er voor x²?',a:3,tol:0.05,uitleg:'Tel de paren met samen exponent 2: dat zijn er 3.',rtti:'T2',id:'tel19-4',familie:'tel19'},
-  {ld:'voortbrengend',type:'getal',q:'Werk (1 + x + x² + x³)(1 + x + x² + x³) uit. Welk getal staat er voor x⁴?',a:3,tol:0.05,uitleg:'Tel de paren met samen exponent 4: dat zijn er 3.',rtti:'T2',id:'tel19-5',familie:'tel19'}
+  {ld:'voortbrengend',type:'getal',q:'Werk (1 + x + x² + x³)(1 + x + x² + x³) uit. Welk getal staat er voor x⁴?',a:3,tol:0.05,uitleg:'Tel de paren met samen exponent 4: dat zijn er 3.',rtti:'T2',id:'tel19-5',familie:'tel19'},
+ {id:'bij1',rtti:"T1",ld:"binomium",type:"mc",q:"Hoeveel termen heeft (a + b)⁷ na uitwerken en samennemen?",opts:["8", "7", "14", "128"],a:0,uitleg:"De exponent van b loopt van 0 tot en met 7. Dat zijn 8 termen."},
+ {id:'bij2',rtti:"T2",ld:"binomium",type:"getal",q:"Bereken de som van alle getallen voor de letters in de uitwerking van (x + 1)⁶.",reken:true,a:64,tol:0.64,eenheid:"",uitleg:"Vul x = 1 in: (1 + 1)⁶ = 64."},
+ {id:'bij3',rtti:"T1",ld:"omkeren",type:"getal",q:"In een school fietst 60% naar school. Van de fietsers heeft 50% een helm, van de anderen niemand. Je ziet iemand met een fietshelm. Hoe groot is de kans dat die fietst?",reken:true,a:1,tol:0.01,eenheid:"",uitleg:"Alleen fietsers hebben een helm, dus de kans is 0,30 : 0,30 = 1."},
+ {id:'bij4',rtti:"T2",ld:"omkeren",type:"getal",q:"Machine A maakt 70% van de producten en 2% daarvan is fout. Machine B maakt 30% en 4% daarvan is fout. Een product is fout. Hoe groot is de kans dat het van B komt? Rond af op twee decimalen.",reken:true,a:0.461538,tol:0.00461538,eenheid:"",uitleg:"Fout van A: 0,7 · 0,02 = 0,014. Fout van B: 0,3 · 0,04 = 0,012. De kans is 0,012 : 0,026 ≈ 0,46."},
+ {id:'bij5',rtti:"T1",ld:"voortbrengend",type:"mc",q:"Je kiest 0, 1 of 2 appels. Welke voortbrengende functie hoort daarbij?",opts:["1 + x + x²", "x + 2x²", "1 + 2x", "(1 + x)²"],a:0,uitleg:"De exponent is het aantal appels. Elk aantal kan op één manier."},
+ {id:'bij6',rtti:"T2",ld:"voortbrengend",type:"getal",q:"Je gooit met twee dobbelstenen. De voortbrengende functie is (x + x² + … + x⁶)². Welk getal staat er voor x⁷?",reken:true,a:6,tol:0.06,eenheid:"",uitleg:"Je kunt op 6 manieren samen 7 gooien: 1 + 6, 2 + 5, 3 + 4, 4 + 3, 5 + 2 en 6 + 1."}
  ]
 });
 })();

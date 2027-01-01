@@ -52,6 +52,7 @@ def maak_site(html):
     if titel == 'Vergelijkingen · Formules en lijnen':
         html = re.sub(r'</title>\n?', lambda m: m.group(0) + '<link rel="canonical" href="https://jtreinders.nl/wiskunde/vergelijkingen/lijnen.html">\n', html, count=1)
     if titel == 'Vergelijkingen oplossen':
+        html = html.replace('<script src="../../terug.js"', '<script src="../../gedeeld/meer-oefenen.js" data-na=".layout" defer></script>\n<script src="../../terug.js"')
         html = html.replace('</head>', '  <link rel="canonical" href="https://jtreinders.nl/wiskunde/vergelijkingen/index.html">\n</head>')
     # Titel voor tabblad en zoekmachines: met de naam van de site.
     html = re.sub(r'<title>(.*?)</title>', lambda m: m.group(0) if 'Oefenlab' in m.group(1) else '<title>' + m.group(1) + ' | Oefenlab</title>', html, count=1)
