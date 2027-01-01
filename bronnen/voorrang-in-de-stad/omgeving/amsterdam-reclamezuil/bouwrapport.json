@@ -1,0 +1,28 @@
+{
+  "base_sha": "b0816f75c2057d8afc5955a9e1af25f56c8face06906877efcec284a1f59154d",
+  "candidate_sha": "253aeaccb84bcfbdd029320deab4063d439fb46dd747ad58d38b380770155a44",
+  "objects_before": 37,
+  "objects_after": 38,
+  "object_id": "G0363.1ac4385eb5864315a35d106b4bcef398",
+  "anchor_rd": [
+    121435.995,
+    487762.802
+  ],
+  "radius_m_C": 0.98,
+  "height_m_C": 2.47,
+  "game_surface_z": 0.1,
+  "triangles": {
+    "metaal": 198,
+    "verf": 216
+  },
+  "before_bytes": 2217826,
+  "after_bytes": 2221988,
+  "exact_prior_objects_preserved": true,
+  "entire_footpath_BGT_and_model": true,
+  "road_intersection_m2": 0,
+  "min_road_distance_BGT": 1.0205257944785704,
+  "source_sha": "88ab57a55f4eb7a6daa2012eb2405c02d27f41e2081e561fb3ca40e264873246",
+  "roads_sha": "2652da9c3fd99de031711e6351fe951f6de1b2649338a067f45601f69c31494c",
+  "terrain_sha": "3d1800ac27d298ab0bdec21ed56b547447d1b1fb8a17dcb57fd991fd8b0fa78c",
+  "limitations": "Actual BGT point and round white cap in both ortho years; radius and height estimate only; body neutral typology, no protected ad text, no road/physics/runtime edits."
+}
