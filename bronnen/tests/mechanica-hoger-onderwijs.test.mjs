@@ -6,7 +6,7 @@ import {keur} from './animatie-keuring.mjs';
 import {rk4} from '../../site/hoger-onderwijs/mechanica/tekenen.js';
 globalThis.window = globalThis; window.UitlegHulp = {animaties: {}};
 const toeval = s => () => (s = (s * 16807) % 2147483647) / 2147483647, bijna = (a, b, p = 1e-3) => assert.ok(Math.abs(a - b) <= Math.abs(b) * p + 1e-9, `${a} ≠ ${b}`);
-const MAP = '../../site/hoger-onderwijs/', LABS = ['bewegingsvergelijkingen', 'potentiele-energie', 'rotatie'], fout = /NaN|undefined|Infinity|null|\[object/;
+const MAP = '../../site/hoger-onderwijs/', LABS = ['bewegingsvergelijkingen', 'potentiele-energie', 'rotatie', 'statica', 'sterkteleer'], fout = /NaN|undefined|Infinity|null|\[object/;
 const goed = (teken, b) => { const T = teken(b, 'hbo'); for (const t of T.los ? [0, .7, T.eind || 0, 3.1, 23.7] : [0]) { const s = T.vast + (T.los ? T.los(t) : '') + T.label + JSON.stringify(T.legenda); assert.ok(!fout.test(s), `${b.scene} t=${t}: ${s.match(new RegExp(`.{60}(${fout.source}).{20}`))?.[0]}`); } assert.ok(T.label.length > 10); };
 
 for (const id of LABS) {
@@ -66,4 +66,25 @@ test('rotatie: traagheidsmomenten, katrol, rollen en precessie kloppen', async (
   bijna(som(-1, 1, z => .75 * (1 - z * z) * (1 - z * z) / 2), K.VORM.bol.c); bijna(som(-1, 1, z => .5 * (1 - z * z)), K.VORM.holbol.c);
   bijna(K.steiner('staaf', 2, 1, .5).I, 2 / 3); const Z = K.katrol(5, 2, 4); bijna(Z.F1 - Z.F2, .5 * 4 * Z.a); bijna(5 * K.G - Z.F1, 5 * Z.a); bijna(Z.F2 - 2 * K.G, 2 * Z.a);
   const c = .4, R = K.rol(c, 20), h = 1.5, s = h / Math.sin(20 * Math.PI / 180); bijna(Math.sqrt(2 * R.a * s), K.rolV(c, h)); bijna(K.precessie(1, .15, .04, 60), K.G * .15 / 2.4);
+});
+
+test('statica: balken, vakwerken, ladder en touw kloppen', async () => {
+  const K = await import(`${MAP}statica/kern.js`), B = K.balk({L: 8, q: [[0, 8, 3]]}); bijna(B.Mmax[1], 24); bijna(B.Mmax[0], 4); const P = K.balk({L: 6, F: [[2, 9]]}); bijna(P.Mmax[1], 12); bijna(P.RA, 6);
+  const C = K.balk({L: 3, vast: true, F: [[3, 4]], q: [[0, 3, 2]]}); bijna(-C.MA, 21); bijna(C.M(3) + 1, 1); bijna(K.balk({L: 6, q: [[0, 6, 0, 4]]}).RB, 8); const O = K.balk({L: 6, b: 4.5, F: [[6, 9]], q: [[0, 6, 2]]}); bijna(O.M(6) + 1, 1); bijna(O.V(6, -1), 9);
+  for (const Z of [B, P, C, O]) for (const x of [.7, 2.9]) { const h = 1e-5; bijna((Z.M(x + h) - Z.M(x - h)) / 2 / h + 20, Z.V(x) + 20); }
+  for (const s of ['warren', 'pratt']) { const T = K.VAKWERK[s].maak(4, 3, 2); assert.equal(T.staven.length + 3, 2 * T.knopen.length); const R = K.vakwerk(T, {1: 8, 2: 4}); bijna(R.Ay + R.By, 12); bijna(R.By * 12, 8 * 3 + 4 * 6);
+    T.knopen.forEach((p, i) => { let x = i === T.A ? R.Ax : 0, y = (i === T.A ? R.Ay : i === T.B ? R.By : 0) - ({1: 8, 2: 4}[i] || 0); T.staven.forEach(([a, b], j) => { if (a !== i && b !== i) return; const q = T.knopen[a === i ? b : a], l = Math.hypot(q[0] - p[0], q[1] - p[1]); x += R.N[j] * (q[0] - p[0]) / l; y += R.N[j] * (q[1] - p[1]) / l; }); bijna(x + 1, 1); bijna(y + 1, 1); }); }
+  const d = 1e-4; let F = 1; for (let i = 0; i < 2 / d; i++) F += .3 * F * d; bijna(F, K.paal(.3, 2));
+});
+
+test('alle links in de hulpteksten bestaan', async () => {
+  for (const id of LABS) { const {HULP} = await import(`${MAP}${id}/uitleghulp.js`), L = [...JSON.stringify(HULP).matchAll(/"naar":"([^"]+)"/g)].map(m => m[1]); for (const l of L) assert.ok(existsSync(new URL(`${MAP}${id}/${l}`, import.meta.url)), `${id}: ${l}`); }
+});
+
+test('sterkteleer: traagheidsmomenten, doorbuiging, knikvormen en Mohr kloppen', async () => {
+  const K = await import(`${MAP}sterkteleer/kern.js`), S = await import(`${MAP}statica/kern.js`), P = K.PROFIEL.iprofiel.maak(100, 150, 18, 10), n = 20000; let I = 0; for (let i = 0; i < n; i++) { const y = -75 + 150 * (i + .5) / n; I += y * y * (Math.abs(y) > 57 ? 100 : 10) * 150 / n; } bijna(I, P.I);
+  for (const [id, b] of [['midden', {F: [[2, 10]]}], ['q', {q: [[0, 4, 2.5]]}], ['vrij', {vast: true, F: [[4, 10]]}]]) { const B = S.balk({L: 4, ...b}), E = 210000, It = 8e6, N = 4000, h = 4000 / N; let w = 0, v = 0; const W = [0]; for (let i = 0; i < N; i++) { const kap = -B.M((i + .5) * h / 1000) * 1e6 / E / It; w += v * h + kap * h * h / 2; v += kap * h; W.push(w); }
+    const corr = id === 'vrij' ? 0 : w / N, L = W.map((q, i) => q - corr * i), C = K.LIGGER[id], mx = C.w(10000, 4000, E, It); bijna(L[id === 'vrij' ? N : N / 2], mx, 2e-3); bijna(L[N / 4] + 1, mx * C.vorm(.25) + 1, 2e-3); bijna(Math.max(Math.abs(B.Mmax[1]), Math.abs(B.Mmin[1])), C.M(10, 4)); }
+  bijna(K.EIND.half.vorm(1) + 1, 1, 1e-6); bijna(Math.PI / 4.4934, .7, .01); const M = K.mohr(80, 20, 40), D = K.draaiSpanning(80, 20, 40, M.hoek); bijna(D.sx, M.s1); bijna(D.sy, M.s2); bijna(D.t + 1, 1); bijna(M.s1 * M.s2, 80 * 20 - 1600 + 1e-9, 1e-3);
+  const U = await import(`${MAP}sterkteleer/uitleg.js`); for (const [naam, Q] of U.WALK.find(w => w.id === 'profiel').b.lijst) bijna(Q.A, 4800, .01);
 });
