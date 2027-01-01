@@ -369,7 +369,7 @@ function render() {
   $('#score').textContent = S.tab === 'oefen' && r && !r.klaar && r.res?.length ? `${r.res.filter(x => x.schoon).length} van ${r.res.length} foutloos` : '';
   bewaar();
 }
-function kiesTab(t) { stopZin(); S.tab = t; render(); }
+function kiesTab(t) { if (!S) return; /* het lab laadt nog */ stopZin(); S.tab = t; render(); }
 document.querySelectorAll('nav.tabs button').forEach((b, i, alle) => {
   b.onclick = () => kiesTab(b.dataset.tab);
   b.onkeydown = e => { const n = { ArrowRight: 1, ArrowLeft: -1 }[e.key]; if (!n) return; e.preventDefault(); const nb = alle[(i + n + alle.length) % alle.length]; nb.focus(); kiesTab(nb.dataset.tab); };

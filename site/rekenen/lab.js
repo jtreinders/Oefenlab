@@ -29,6 +29,7 @@ function rij(kop, items, leeg = 'Je kunt hier meteen beginnen.'){
 
 export async function startRekenLab(labId){
  const root = document.getElementById('rekenen');
+ root.setAttribute('aria-busy', 'true'); // gedeeld/startkeuze.js wacht hierop: de motor zet het tabblad pas aan het eind
  try {
   const lab = labPerId.get(labId);
   if(!lab) throw new Error('Onbekend lab');
@@ -72,5 +73,7 @@ export async function startRekenLab(labId){
    if(await laadVersOpnieuw(fout, ['../../../rekenen/lab.js', '../../../rekenen/labs.js'])) return;
   } catch {}
   throw fout;
+ } finally {
+  root.removeAttribute('aria-busy');
  }
 }

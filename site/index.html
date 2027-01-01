@@ -77,6 +77,15 @@
       </details>
     </div>
   </form>
+  <section class="startkeuze" id="startkeuze" aria-labelledby="startkeuzekop" hidden>
+    <h2 id="startkeuzekop">Hoe wil je beginnen?</h2>
+    <div class="startkeuze-knoppen">
+      <button type="button" data-start="vrij" aria-pressed="false">Zelf proberen</button>
+      <button type="button" data-start="uitleg" aria-pressed="false">Eerst uitleg</button>
+      <button type="button" data-start="oefen" aria-pressed="false">Meteen oefenen</button>
+    </div>
+    <p class="muted" role="status"></p>
+  </section>
   <noscript><p class="card">Kies hieronder een vak. Zet JavaScript aan om te zoeken en te filteren.</p></noscript>
   <section class="home-section" aria-labelledby="vakkenkop">
     <h2 id="vakkenkop">Kies een vak</h2>
@@ -142,6 +151,7 @@
   <p id="voettekst">Reflections is oorspronkelijk gemaakt door www.input-entertainment.de en bewerkt door Jan Tiemen Reinders. Boer in de Sahel is geïnspireerd op 3rd World Farmer (3rd World Farmer Team).</p>
 </footer>
 <script src="gedeeld/plek.js" defer></script>
+<script src="gedeeld/startkeuze.js" defer></script>
 <script src="onderdelen.js" defer></script>
 <script src="homepage-niveaus.js" defer></script>
 <script src="homepage.js" defer></script>
