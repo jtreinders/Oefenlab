@@ -505,6 +505,7 @@ function contrast(foreground, background) {
           assert.ok((await titles()).includes('Bouw je rekenhuis'));
           await page.locator('#level').press('Tab');
           assert.equal(await page.evaluate(()=>document.activeElement.id),'bouw');
+          for(const keuze of ['vrij','uitleg','oefen']){await page.keyboard.press('Tab');assert.equal(await page.evaluate(()=>document.activeElement.dataset.start),keuze);} // startkeuze
           await page.keyboard.press('Tab');
           assert.equal(await page.evaluate(()=>document.activeElement.dataset.filterVak),'all');
           await checkOverflow(label+' / zoeken, niveau en uitgebreid zoeken');
@@ -552,6 +553,7 @@ function contrast(foreground, background) {
       for(const id of ['subject','kind','level']){await page.keyboard.press('Tab');assert.equal(await page.evaluate(()=>document.activeElement.id),id);}
       await page.keyboard.press('Tab');
       assert.equal(await page.evaluate(()=>document.activeElement.id),'bouw');
+      for(const keuze of ['vrij','uitleg','oefen']){await page.keyboard.press('Tab');assert.equal(await page.evaluate(()=>document.activeElement.dataset.start),keuze);} // startkeuze
       await page.keyboard.press('Tab');
       assert.equal(await page.evaluate(()=>document.activeElement.dataset.filterVak),'all');
     }else{
