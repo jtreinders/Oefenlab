@@ -1,0 +1,49 @@
+{
+  "status": "PROTOTYPE_UNSUPPORTED_DO_NOT_PUBLISH",
+  "runtime_compat_required": "posteratlas-v1",
+  "atlas": "gebouwen/oefenlab-posters.webp",
+  "atlas_shape_px": [
+    608,
+    752
+  ],
+  "atlas_bytes": 87252,
+  "atlas_sha256": "eb938b48075e10e8886eee6b85edf2dc2df10c8d83336084fb5589000a0e717a",
+  "regions": {
+    "oefen-licht": [
+      0.013980263157894737,
+      0.5113031914893618,
+      0.48601973684210525,
+      0.9886968085106383
+    ],
+    "oefen-donker": [
+      0.5139802631578947,
+      0.5113031914893618,
+      0.9860197368421053,
+      0.9886968085106383
+    ],
+    "oefen-ontdek": [
+      0.013980263157894737,
+      0.011303191489361653,
+      0.48601973684210525,
+      0.48869680851063835
+    ],
+    "speelhal": [
+      0.5139802631578947,
+      0.011303191489361653,
+      0.9860197368421053,
+      0.48869680851063835
+    ]
+  },
+  "edge_bleed_px": 8,
+  "base_sha256": "253aeaccb84bcfbdd029320deab4063d439fb46dd747ad58d38b380770155a44",
+  "candidate_sha256": "68cbf5188f1c7481cb5a274428aed370bfe2b00345d054eb5f7003b7e392c1ba",
+  "before_bytes": 2221988,
+  "after_bytes": 2224519,
+  "bytes_per_column": 2531,
+  "triangles_added": 144,
+  "materials_added": 1,
+  "design_variants": 4,
+  "texture_count_per_release": 1,
+  "all_original_records_unchanged": true,
+  "scenery_guard": "Future explicit fixed immutable atlas+buildings keys, verified marker bytes/basis, no legacy fallback request, shared cache+LOD; current writer/reader must reject until reviewed successor."
+}

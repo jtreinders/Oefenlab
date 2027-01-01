@@ -1,0 +1,29 @@
+<!doctype html><meta charset="utf-8"><title>Isolated WebGL proof — not the live game</title><style>body{margin:0;overflow:hidden;background:#d6e0e0}canvas{display:block}</style><script type="importmap">{"imports":{"three":"./three.module.min.js"}}</script><script type="module">
+import * as THREE from 'three';import {Gebouwen} from './gebouwen.js';
+const expected='eb938b48075e10e8886eee6b85edf2dc2df10c8d83336084fb5589000a0e717a';
+const obj=await (await fetch('./atlas-proof/zuil-mesh-demo.json')).json();
+const scene=new THREE.Scene();scene.background=new THREE.Color('#d6e0e0');const renderer=new THREE.WebGLRenderer({antialias:true,preserveDrawingBuffer:true});renderer.setSize(innerWidth,innerHeight);renderer.setPixelRatio(1);renderer.outputColorSpace=THREE.SRGBColorSpace;document.body.appendChild(renderer.domElement);
+const camera=new THREE.PerspectiveCamera(48,innerWidth/innerHeight,.1,80);scene.add(new THREE.HemisphereLight('#f0f8ff','#8d8a80',1.8));const sun=new THREE.DirectionalLight('#fff8e4',2.2);sun.position.set(-5,9,4);scene.add(sun);const ground=new THREE.Mesh(new THREE.PlaneGeometry(90,90),new THREE.MeshStandardMaterial({color:'#989e9b',roughness:1}));ground.rotation.x=-Math.PI/2;scene.add(ground);
+const neutral=structuredClone(obj);delete neutral.posterFoto;delete neutral.d.posterfoto;neutral.x=0;neutral.y=0;const actual=new Gebouwen(scene);actual.stad([neutral]);actual.rond(0,0,()=>{});const body=actual.l[0].g;
+// Isolated prospective adapter: actual neutral renderer remains unchanged. One
+// exact-byte verified texture/material shared, only mounted once proof passes.
+const stats={fetches:0,textureCreates:0,textureDisposes:0,materialDisposes:0};let shared=null;const hex=b=>Array.from(new Uint8Array(b),v=>v.toString(16).padStart(2,'0')).join('');
+async function acquire(meta){
+ if(meta.pad!=='gebouwen/oefenlab-posters.webp'||meta.uv!=='explicit-v1'||meta.sha256!==expected)return null;
+ if(shared){shared.refs++;return shared;}
+ stats.fetches++;const response=await fetch('./atlas-proof/oefenlab-posters.webp');if(!response.ok)return null;const bytes=await response.arrayBuffer();if(bytes.byteLength!==87252||hex(await crypto.subtle.digest('SHA-256',bytes))!==expected)return null;
+ const url=URL.createObjectURL(new Blob([bytes],{type:'image/webp'}));try{
+ const t=await new THREE.TextureLoader().loadAsync(url);t.colorSpace=THREE.SRGBColorSpace;t.anisotropy=4;t.wrapS=t.wrapT=THREE.ClampToEdgeWrapping;const m=new THREE.MeshStandardMaterial({map:t,side:THREE.DoubleSide,roughness:.8,metalness:0});shared={t,m,refs:1};stats.textureCreates++;return shared;
+ }finally{URL.revokeObjectURL(url);}
+}
+function release(a){if(a&&--a.refs===0){a.t.dispose();a.m.dispose();stats.textureDisposes++;stats.materialDisposes++;shared=null;}}
+function makePoster(data,atlas){if(!atlas)return null;let p=new Float32Array(data.p.length);for(let i=0;i<p.length;i+=3){p[i]=data.p[i]/100;p[i+1]=data.p[i+2]/100;p[i+2]=-data.p[i+1]/100;}const g=new THREE.BufferGeometry();g.setAttribute('position',new THREE.BufferAttribute(p,3));g.setAttribute('uv',new THREE.BufferAttribute(Float32Array.from(data.u,v=>v/100),2));g.computeVertexNormals();return new THREE.Mesh(g,atlas.m);}
+const bad=await acquire({...obj.posterFoto,sha256:'0'.repeat(64)});if(bad!==null||stats.fetches!==0)throw Error('wrong hash admitted');const wrong=await acquire({...obj.posterFoto,pad:'https://example.invalid/ad.png'});if(wrong!==null||stats.fetches!==0)throw Error('external path admitted');
+const testCase=new URL(location.href).searchParams.get('fallback');
+if(testCase){const fail=await acquire(obj.posterFoto);if(fail!==null||stats.fetches!==1||stats.textureCreates!==0||body.children.length!==2)throw Error('Neutral fallback failed');camera.position.set(0,1.45,4.2);camera.lookAt(0,1.3,0);renderer.render(scene,camera);window.fallbackProof={case:testCase,...stats,bodyChildren:body.children.length,textureMemory:renderer.info.memory.textures};window.ready=true;}
+else {
+const a=await acquire(obj.posterFoto),b=await acquire(obj.posterFoto);if(!a||a!==b||a.refs!==2||stats.fetches!==1||stats.textureCreates!==1)throw Error('texture sharing broken');const poster=makePoster(obj.d.posterfoto,a),poster2=makePoster(obj.d.posterfoto,b);if(!poster||poster.material!==poster2.material||poster.geometry.getAttribute('position').count!==432)throw Error('geometry or material wrong');body.add(poster);poster2.geometry.dispose();release(b);if(stats.textureDisposes!==0)throw Error('premature disposal');
+function pose(angle,dist,show){const rad=angle*Math.PI/180;camera.position.set(dist*Math.cos(rad),1.45,-dist*Math.sin(rad));camera.lookAt(0,1.3,0);poster.visible=show;renderer.render(scene,camera);return {angle,dist,show,drawcalls:renderer.info.render.calls,triangles:renderer.info.render.triangles,textures:renderer.info.memory.textures};}
+window.proof={pose,stats,drop:()=>{body.remove(poster);poster.geometry.dispose();release(a);renderer.render(scene,camera);return {...stats,bodyChildren:body.children.length};},baseChildren:body.children.length-1};window.ready=true;
+}
+</script>
