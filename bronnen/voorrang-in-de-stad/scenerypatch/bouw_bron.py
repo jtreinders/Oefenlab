@@ -40,13 +40,13 @@ def v3_output(out,report,expected):
     return result
 def bouw(naam,doel,commit):
     p=profiel(naam)
-    bronmap={"buildings":"magnusstraat-v2","mesh":"amsterdam-stationsplein","texture":"utrecht-westplein"}[p["kind"]]
+    bronmap={"buildings":"magnusstraat-v2","mesh":"amsterdam-stationsplein","texture":"utrecht-westplein","dam-fallback":"dam-bijenkorf-fallback"}[p["kind"]]
     src=HERE.parent/"omgeving"/bronmap
     builder=src/("bronbouw-v3.py" if p["kind"]=="buildings" else "bouw.py")
     # Geen V3 artifact zolang de exact gereviewde reproduceerbare wrapper
     # ontbreekt. Die mag uitsluitend openbare, hashgebonden brondata verwerken.
     eis(builder.is_file() and not builder.is_symlink(),"Goedgekeurde bronbouwer staat nog niet op main")
-    install=dependencies(src,p["kind"])
+    install=None if p["kind"]=="dam-fallback" else dependencies(src,p["kind"])
     rt,decoder=vingerafdruk();prefix=p["base_prefix"]
     net=beide(prefix+"net.bin",MAX_BASE);wegdek=beide(prefix+"wegdek.bin",MAX_BASE)
     parent=beide(markerpad(p["slug"]),MAX_JSON,missing=True)
@@ -60,7 +60,7 @@ def bouw(naam,doel,commit):
         old=doel/"voor"/key;new=doel/"na"/key;old.parent.mkdir(parents=True);new.parent.mkdir(parents=True)
         old.write_bytes(beide(prefix+key,LIMITS[key]));eis(sha(old.read_bytes())==p["before"][key],"Live basispack gewijzigd")
         # Dependency versions are pinned by reviewed builder source, not a workflow input.
-        run(*install)
+        if install is not None:run(*install)
         if p["kind"]=="buildings":
             kaartmap=temp/"kaart";kaartmap.mkdir()
             for pad,h in p["supporting"].items():
@@ -68,6 +68,8 @@ def bouw(naam,doel,commit):
             out=temp/"out";run(sys.executable,builder,"--basis-gebouwen",old,"--kaartmap",kaartmap,"--out",out,"--report",temp/"verification.json")
             for asset,data in v3_output(out,temp/"verification.json",p["after"]).items():
                 dest=doel/"na"/asset;dest.parent.mkdir(parents=True,exist_ok=True);dest.write_bytes(data)
+        elif p["kind"]=="dam-fallback":
+            run(sys.executable,builder,old,new)
         elif p["kind"]=="mesh":
             ar=bron("ams_archief",temp/"3dbag-archief.json");cu=bron("ams_actueel",temp/"3dbag-actueel.json")
             run(sys.executable,src/"bouw.py","--base",old,"--archive",ar,"--current",cu,"--out",new,"--report",temp/"bouwrapport.json")

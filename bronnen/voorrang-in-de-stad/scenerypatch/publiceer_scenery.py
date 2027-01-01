@@ -5,7 +5,7 @@ from html.parser import HTMLParser
 from pathlib import Path
 import urllib.error, urllib.request, urllib.parse
 from scenerypakket import (HERE, PROFIELEN, LIMITS, CITY_KEYS, MAX_JSON, sha, canonical, lees,
-                            lees_marker, profiel, hex_, eis, keys, gewone, verifieer)
+                            lees_marker, profiel, hex_, eis, keys, gewone, verifieer, asset_keys)
 sys.path.append(str(HERE.parent/"publicatie"))
 from publiceer import DOEL, bestand_info, map_check, remote_bytes, remote_hash, schrijf_veilig, sftp_connect
 
@@ -125,7 +125,7 @@ def markerpad(slug):
     eis(slug in CITY_KEYS,"Onbekende stad")
     return f"scenery/{slug}/actief.json"
 def assetpad(slug,key,info):
-    eis(slug in CITY_KEYS and key in CITY_KEYS[slug] and hex_(info["release_id"]),"Onveilig assetpad")
+    eis(slug in CITY_KEYS and key in asset_keys(slug) and hex_(info["release_id"]),"Onveilig assetpad")
     return f"scenery/{slug}/releases/{info['release_id']}/{key}"
 def ouders(pad):
     parts=pad.split("/")

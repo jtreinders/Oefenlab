@@ -9,6 +9,10 @@ COMMIT=re.compile(r"[0-9a-f]{40}")
 SCHEMA="oefenlab-scenery-pakket-v1"
 MARKER_SCHEMA="oefenlab-scenery-actief-v1"
 COMPAT="scenery-v1"
+DAM_COMPAT="scenery-dam-v1"
+DAM_PROFILE="dam-bijenkorf-fallback-amsterdam"
+DAM_BASIS=("acfd9fbb88d4581eabb4809bd007f4aa36dd5fbe50e50a9cc6579d9eddb44590","4846a9055a9f99f0420b7e19a776631dac9d8664944cbc602e1dfb8a1c6d60f7")
+DAM_ASSETS={"gebouwen.bin":("28b2df2840a86b95913a30064d8db3abb165152533d940facd66fec9b576cf1b",2127103),"kaart/2_3.bin":("0d87b318c5a9e8dbce5af6185ccdc343431bf721371fc4d0ad70187b295e4f41",3928584)}
 MANIFEST="manifest.json"
 CONTEXT="context.json"
 PARENT="ouder-marker.json"
@@ -20,6 +24,8 @@ LIMITS={"gebouwen.bin":8*1024**2,"gebouwen/magnusstraat-dakatlas.webp":2*1024**2
         "kaart/2_3.bin":32*1024**2,"kaart/1_2.bin":32*1024**2}
 CITY_KEYS={"groningen":{"gebouwen.bin","gebouwen/magnusstraat-dakatlas.webp"},
            "amsterdam":{"kaart/2_3.bin"},"utrecht":{"kaart/1_2.bin"}}
+def asset_keys(slug):
+    return CITY_KEYS[slug]|({"gebouwen.bin"} if slug=="amsterdam" else set())
 def eis(c,m):
     if not c: raise ValueError(m)
 def sha(b):return hashlib.sha256(b).hexdigest()
@@ -41,7 +47,7 @@ PROFIELEN=lees((HERE/"profielen.json").read_bytes())
 def profiel(naam):
     eis(naam in PROFIELEN,"Onbekend sceneryprofiel")
     p=PROFIELEN[naam]
-    eis(p["slug"] in CITY_KEYS and set(p["after"])<=CITY_KEYS[p["slug"]] and set(p["before"])<=set(p["after"]),"Onveilig profiel")
+    eis(p["slug"] in CITY_KEYS and set(p["after"])<=(asset_keys(p["slug"]) if naam==DAM_PROFILE else CITY_KEYS[p["slug"]]) and set(p["before"])<=set(p["after"]),"Onveilig profiel")
     eis(p["base_prefix"]==("" if p["slug"]=="groningen" else p["slug"]+"/"),"Onveilig basispad")
     eis(all(hex_(h) for h in list(p["before"].values())+list(p["after"].values())),"Onbekend bron-/kandidaathash")
     return p
@@ -123,11 +129,26 @@ def controleer_gebouwen(p,voor,na,atlas):
             tri+=n
     eis(tri==p["triangles"] and atlassen==4,"Verkeerd aantal triangles/atlasgroepen")
 def asset_info(d):return {"sha256":sha(d),"bytes":len(d)}
+def controleer_dam(p,voor,na):
+    eis(len(voor)==p["before_bytes"] and len(na)==p["after_bytes"],"Onjuiste Dam-bestandsgrootte")
+    old=lees(gunzip(voor));new=lees(gunzip(na))
+    eis(type(old) is list and type(new) is list and len(old)==37 and len(new)==36,"Onverwacht Dam-objectregister")
+    ids=[i for i,b in enumerate(old) if b.get("naam")=="Koninklijk Paleis"]
+    eis(len(ids)==1,"Onverwacht Paleis-object")
+    i=ids[0];o=old[i]
+    eis((o["x"],o["y"],len(o["weg"]))==(-63,419,1) and identiek(old[:i]+old[i+1:],new),"Dam-herstel wijzigt meer dan het verkeerde object")
 def validate_marker(m,slug):
     keys(m,["schema","compat","status","slug","release_id","parent_marker_sha256","basis_net_sha256","basis_wegdek_sha256","assets"])
-    eis(m["schema"]==MARKER_SCHEMA and m["compat"]==COMPAT and m["slug"]==slug and slug in CITY_KEYS and digest_ok(m["parent_marker_sha256"]),"Ongeldige marker")
+    eis(m["schema"]==MARKER_SCHEMA and m["compat"] in (COMPAT,DAM_COMPAT) and m["slug"]==slug and slug in CITY_KEYS and digest_ok(m["parent_marker_sha256"]),"Ongeldige marker")
     if m["status"]=="basis":
+        eis(m["compat"]==COMPAT,"Onbekende basismarkercompat")
         eis(m["release_id"] is None and m["basis_net_sha256"] is None and m["basis_wegdek_sha256"] is None and m["assets"]=={},"Ongeldige basismarker")
+        return m
+    if m["compat"]==DAM_COMPAT:
+        eis(slug=="amsterdam" and m["status"]=="actief" and (m["basis_net_sha256"],m["basis_wegdek_sha256"])==DAM_BASIS and type(m["assets"]) is dict and set(m["assets"]) in ({"gebouwen.bin"},set(DAM_ASSETS)),"Onvolledige Dam-marker")
+        for k,i in m["assets"].items():
+            keys(i,["release_id","sha256","bytes"]);eis(hex_(i["release_id"]) and (i["sha256"],i["bytes"])==DAM_ASSETS[k],"Onbekende Dam-markerasset")
+        eis(hex_(m["release_id"]) and sum(i["release_id"]==m["release_id"] for i in m["assets"].values())==1,"Onjuiste Dam-release-ID")
         return m
     eis(m["status"]=="actief" and hex_(m["release_id"]) and hex_(m["basis_net_sha256"]) and hex_(m["basis_wegdek_sha256"]) and type(m["assets"]) is dict and set(m["assets"])==CITY_KEYS[slug],"Onvolledige actieve marker")
     totaal=0
@@ -167,6 +188,7 @@ def maak_manifest(map_,naam,commit,uitpak=None):
     eis(all(sha(voor[x])==h for x,h in p["before"].items()) and all(sha(na[x])==h for x,h in p["after"].items()),"Exact voor/na SHA wijkt af")
     eis(sum(len(b) for b in na.values())<=MAX_OVERLAY,"Overlay te groot")
     if p["kind"]=="buildings":controleer_gebouwen(p,voor["gebouwen.bin"],na["gebouwen.bin"],na["gebouwen/magnusstraat-dakatlas.webp"])
+    elif naam==DAM_PROFILE:controleer_dam(p,voor["gebouwen.bin"],na["gebouwen.bin"])
     else:
         key=next(iter(voor));controleer_pack(p,voor[key],na[key],uitpak)
     parentraw=gewone(map_/PARENT,MAX_JSON) if heeft_ouder else None
@@ -178,7 +200,8 @@ def maak_manifest(map_,naam,commit,uitpak=None):
     release_id=sha(canonical(dict(profiel=naam,slug=p["slug"],broncommit=commit,parent_marker_sha256=parent_sha,context=c,bestanden=nakant)))
     assets=parent["assets"].copy() if parent and parent["status"]=="actief" else {}
     assets.update({x:{"release_id":release_id,**v} for x,v in nakant.items()})
-    marker=validate_marker(dict(schema=MARKER_SCHEMA,compat=COMPAT,status="actief",slug=p["slug"],release_id=release_id,parent_marker_sha256=parent_sha,basis_net_sha256=c["basis_net_sha256"],basis_wegdek_sha256=c["basis_wegdek_sha256"],assets=assets),p["slug"])
+    compat=DAM_COMPAT if p["slug"]=="amsterdam" and "gebouwen.bin" in assets else COMPAT
+    marker=validate_marker(dict(schema=MARKER_SCHEMA,compat=compat,status="actief",slug=p["slug"],release_id=release_id,parent_marker_sha256=parent_sha,basis_net_sha256=c["basis_net_sha256"],basis_wegdek_sha256=c["basis_wegdek_sha256"],assets=assets),p["slug"])
     rollback=parent if parent is not None else basismarker(p["slug"],sha(canonical(marker)))
     return dict(schema=SCHEMA,compat=COMPAT,profiel=naam,slug=p["slug"],broncommit=commit,context=c,rd_bounds=p["bounds"],broncredit=p["source"],ondersteunend=p.get("supporting",{}),voor=voorkant,na=nakant,parent_marker_sha256=parent_sha,marker=marker,rollback=rollback,verwijderen=False)
 def verifieer(map_,naam,manifest_sha,commit,uitpak=None):

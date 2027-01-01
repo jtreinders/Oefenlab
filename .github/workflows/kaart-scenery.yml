@@ -14,7 +14,7 @@ on:
       profiel:
         description: 'Alleen vaste, brongebonden profielen'
         type: choice
-        options: [magnusstraat-v3-groningen, amsterdam-stationsplein-tile-5-7, utrecht-westplein-tile-3-5]
+        options: [magnusstraat-v3-groningen, amsterdam-stationsplein-tile-5-7, utrecht-westplein-tile-3-5, dam-bijenkorf-fallback-amsterdam]
         default: magnusstraat-v3-groningen
       bouwrun:
         description: 'Eerdere geslaagde read-only bouwrun'

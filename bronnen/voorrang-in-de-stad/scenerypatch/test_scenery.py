@@ -65,6 +65,38 @@ def runtime_fixture():
 def wijzig_module(data,naam,nieuw):
     return {url:nieuw if url.split("?",1)[0]==naam else b for url,b in data.items()}
 
+class DamTest(unittest.TestCase):
+    def marker(self,mesh=False):
+        a,b=k.DAM_BASIS
+        assets={name:dict(release_id=("a" if name=="gebouwen.bin" else "b")*64,sha256=h,bytes=n) for name,(h,n) in k.DAM_ASSETS.items() if mesh or name=="gebouwen.bin"}
+        return dict(schema=k.MARKER_SCHEMA,compat=k.DAM_COMPAT,status="actief",slug="amsterdam",release_id="a"*64,parent_marker_sha256="b"*64 if mesh else None,basis_net_sha256=a,basis_wegdek_sha256=b,assets=assets)
+    def test_exact_dam_combinations_and_bad_parent(self):
+        for mesh in (False,True):
+            m=self.marker(mesh);self.assertEqual(k.lees_marker(k.canonical(m),"amsterdam"),m)
+            self.assertIn("/gebouwen.bin",p.assetpad("amsterdam","gebouwen.bin",m["assets"]["gebouwen.bin"]))
+            for bad in (dict(m,compat=k.COMPAT),dict(m,basis_net_sha256="f"*64),dict(m,release_id="f"*64),dict(m,assets={**m["assets"],"net.bin":m["assets"]["gebouwen.bin"]})):
+                with self.assertRaises(ValueError):k.validate_marker(bad,"amsterdam")
+            bad=copy.deepcopy(m);bad["assets"]["gebouwen.bin"]["sha256"]="f"*64
+            with self.assertRaises(ValueError):k.validate_marker(bad,"amsterdam")
+            bad=copy.deepcopy(m);bad["compat"]="scenery-poster-v1"
+            with self.assertRaises(ValueError):k.validate_marker(bad,"amsterdam")
+        self.assertIsNone(k.PROFIELEN[k.DAM_PROFILE]["vrijgave"])
+        with self.assertRaises(ValueError):p.vrijgave(k.DAM_PROFILE,None,None,None,None,None,None)
+    def test_removal_only(self):
+        old=[{"naam":f"gebouw{i}"} for i in range(36)]+[dict(naam="Koninklijk Paleis",x=-63,y=419,weg=[[]])]
+        before=gzip.compress(k.canonical(old),mtime=0);after=gzip.compress(k.canonical(old[:-1]),mtime=0)
+        k.controleer_dam(dict(before_bytes=len(before),after_bytes=len(after)),before,after)
+        changed=old[:-1];changed[0]={"naam":"ander"};bad=gzip.compress(k.canonical(changed),mtime=0)
+        with self.assertRaises(ValueError):k.controleer_dam(dict(before_bytes=len(before),after_bytes=len(bad)),before,bad)
+    def test_reader_exact_marker_parity(self):
+        root=k.HERE.parents[2]/"site/voorrang-in-de-stad"
+        source=(root/"scenery.js").read_text()
+        with tempfile.TemporaryDirectory() as tmp:
+            module=Path(tmp)/"scenery.mjs";module.write_text(source)
+            for mesh in (False,True):
+                m=self.marker(mesh);bad=copy.deepcopy(m);bad["assets"]["gebouwen.bin"]["sha256"]="f"*64
+                cmd="import {leesSceneryMarker,sceneryAssetURL,DAM_COMPAT} from "+json.dumps(module.as_uri())+"; const [m,b]=JSON.parse(process.argv[1]); if(!leesSceneryMarker('amsterdam',m)||leesSceneryMarker('amsterdam',b)||leesSceneryMarker('utrecht',m)) process.exit(1); if(!sceneryAssetURL('https://example.invalid/','amsterdam','gebouwen.bin',m.release_id,DAM_COMPAT).endsWith('/gebouwen.bin'))process.exit(2);"
+                subprocess.run(["node","--input-type=module","-e",cmd,json.dumps([m,bad])],check=True)
 class RuntimeTest(unittest.TestCase):
     @classmethod
     def setUpClass(cls):
@@ -394,6 +426,44 @@ class Test(unittest.TestCase):
             self.assertEqual(len(self.disk.writes),3);self.assertEqual(self.disk.writes[-1],p.DOEL+"/"+p.markerpad("groningen"))
             self.assertEqual((base/"gebouwen.bin").read_bytes(),before)
             for key,info in m["marker"]["assets"].items():self.assertEqual(k.sha(self.disk.path(p.DOEL+"/"+p.assetpad("groningen",key,info)).read_bytes()),info["sha256"])
+    def test_dam_and_zilveren_two_orders_and_exact_rollback(self):
+        old=[{"naam":f"gebouw{i}"} for i in range(36)]+[dict(naam="Koninklijk Paleis",x=-63,y=419,weg=[[]])]
+        b0=gzip.compress(k.canonical(old),mtime=0);b1=gzip.compress(k.canonical(old[:-1]),mtime=0)
+        dam=copy.deepcopy(k.PROFIELEN[k.DAM_PROFILE]);dam.update(before={"gebouwen.bin":k.sha(b0)},after={"gebouwen.bin":k.sha(b1)},before_bytes=len(b0),after_bytes=len(b1),supporting={})
+        mp,mkey,m0,m1=fixture(MESH,"mesh")
+        with patch.dict(k.PROFIELEN,{k.DAM_PROFILE:dam,MESH:mp}),patch.object(k,"DAM_BASIS",(k.sha(self.net),k.sha(self.weg))),patch.dict(k.DAM_ASSETS,{"gebouwen.bin":(k.sha(b1),len(b1)),mkey:(k.sha(m1),len(m1))}):
+            for order in ((MESH,k.DAM_PROFILE),(k.DAM_PROFILE,MESH)):
+                disk=Disk(self.root/("remote-"+order[0]));base=disk.path(p.DOEL);(base/"amsterdam/kaart").mkdir(parents=True)
+                def fetch(host,pad,max_,missing=False):
+                    f=disk.path(p.DOEL+"/"+pad)
+                    if missing and not f.exists():return None
+                    b=f.read_bytes();self.assertLessEqual(len(b),max_);return b
+                marker=base/p.markerpad("amsterdam")
+                for key,data in {"net.bin":self.net,"wegdek.bin":self.weg,"gebouwen.bin":b0,mkey:m0}.items():(base/"amsterdam"/key).write_bytes(data)
+                parent=None
+                for j,name in enumerate(order):
+                    d=self.root/(order[0]+"-"+str(j));key,voor,na=(mkey,m0,m1) if name==MESH else ("gebouwen.bin",b0,b1)
+                    for sub,data in (("voor",voor),("na",na)):
+                        f=d/sub/key;f.parent.mkdir(parents=True);f.write_bytes(data)
+                    decoder=k.HERE.parents[2]/"site/voorrang-in-de-stad/uitpak.js"
+                    context=dict(self.context,uitpak_sha256=k.sha(decoder.read_bytes()))
+                    (d/k.CONTEXT).write_bytes(k.canonical(context))
+                    if parent:(d/k.PARENT).write_bytes(parent)
+                    m=k.maak_manifest(d,name,COMMIT,decoder)
+                    if j:
+                        oldm=k.lees_marker(parent,"amsterdam");oldkey=next(iter(oldm["assets"]))
+                        self.assertEqual(m["marker"]["assets"][oldkey],oldm["assets"][oldkey])
+                        self.assertEqual(m["marker"]["compat"],k.DAM_COMPAT)
+                        self.assertEqual(len(m["marker"]["assets"]),2)
+                    disk.writes.clear();p.uitvoeren(disk,d,m,runtime_guard=lambda:None,fetch=fetch,schrijven=True)
+                    self.assertEqual(len(disk.writes),2);self.assertEqual(disk.writes[-1],p.DOEL+"/"+p.markerpad("amsterdam"))
+                    self.assertEqual((base/"amsterdam/gebouwen.bin").read_bytes(),b0)
+                    self.assertEqual((base/"amsterdam"/mkey).read_bytes(),m0)
+                    if j:
+                        p.uitvoeren(disk,d,m,runtime_guard=lambda:None,fetch=fetch,schrijven=True,rollback=True)
+                        self.assertEqual(marker.read_bytes(),parent)
+                        self.assertEqual(len(disk.writes),3)
+                    parent=marker.read_bytes()
     def test_artifact_origin(self):
         run=dict(id=14,event="workflow_dispatch",head_branch="main",path=a.WORKFLOW,status="completed",conclusion="success",head_repository={"full_name":a.REPO},head_sha=COMMIT)
         jobs={"jobs":[dict(name="bouwen",conclusion="success"),dict(name="publiceren",conclusion="skipped")]}
