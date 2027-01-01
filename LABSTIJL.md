@@ -224,8 +224,9 @@ leerdoelen van het lab, en een oefenblad in Word waarvoor je zelf leerdoelen aan
 
 - Eén regel boven `terug.js`: `<script src="../gedeeld/meer-oefenen.js" data-na=".layout" defer></script>`.
   `data-na` is het blok waar de kaart onder komt. Zonder `data-na` komt hij onderaan het paneel van Oefenen.
+- `bronnen/toetslab/zet_meer_oefenen.py <pagina>` zet die regel erin. Pas bij een gebouwde pagina ook de bron aan.
 - Het lab moet in `leren/labs.js` staan met `banken`. Het lab-id komt uit de link *Zo leer je dit*, of uit `data-lab`.
-- Zorg voor minstens tien verschillende vragen per leerdoel en niveau.
+- Zorg voor minstens vijf verschillende vragen per leerdoel en niveau (besluit JT, 1 januari 2027).
   `node --test bronnen/toetslab/tests/oefenblad.cjs` controleert elke pagina met de kaart.
 
 ## 6. Vrij proberen

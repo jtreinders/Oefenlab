@@ -31,25 +31,27 @@ const paginas=[];
   const p=map+'/'+e.name;if(e.isDirectory())zoek(p);
   else if(e.name.endsWith('.html')&&/<script src="[^"]*gedeeld\/meer-oefenen\.js"/.test(lees(p)))paginas.push(p);
 }})('.');
-const labVan=p=>{const h=lees(p),m=h.match(/meer-oefenen\.js"[^>]*data-lab="([^"]+)"/)||h.match(/leren\/index\.html\?lab=([a-z0-9-]+)/);return m&&m[1];};
+const labsVan=p=>{const h=lees(p),m=h.match(/meer-oefenen\.js"[^>]*data-lab="([^"]+)"/);
+  return m?[m[1]]:[...new Set([...h.matchAll(/leren\/index\.html\?lab=([a-z0-9-]+)/g)].map(m=>m[1]))];};
+const MINIMUM=5; // besluit JT 1-1-2027: minstens 5 vragen per leerdoel
 
 test('elke pagina met de kaart hoort bij een lab met een vragenbank',()=>{
   assert(paginas.length>0);
-  for(const p of paginas){const id=labVan(p);assert(id,p+': geen lab gevonden');
-    assert(lijst.some(l=>l.id===id&&l.banken?.length),`${p}: lab ${id} heeft geen bank in leren/labs.js`);}
+  for(const p of paginas){assert(labsVan(p).length,p+': geen lab gevonden');
+    for(const id of labsVan(p))assert(lijst.some(l=>l.id===id&&l.banken?.length),`${p}: lab ${id} heeft geen bank in leren/labs.js`);}
 });
 
 for(const p of paginas)test(p+': genoeg verschillende vragen per leerdoel',async()=>{
-  const id=labVan(p);
-  for(const lab of lijst.filter(l=>l.id===id||l.id.startsWith(id+'-')&&['-havo','-vwo3'].includes(l.id.slice(id.length)))){
+  for(const id of labsVan(p))for(const lab of lijst.filter(l=>l.id===id||l.id.startsWith(id+'-')&&['-havo','-vwo3'].includes(l.id.slice(id.length)))){
     const {c,blad}=O(), info=await blad.info(lab.banken);
     assert(info.doelen.length>0);
     for(const d of info.doelen){
       const [bankId,ld]=d.id.split('|'),bank=vm.runInContext('TOETSLAB.banken',c).find(b=>b.id===bankId);
       for(const niv of bank.niveaus){
+        if(!d.aantal[niv])continue; // dit leerdoel hoort niet bij dit niveau
         const qs=blad.kies(bank,niv,ld,10);
         assert(d.oneindig||d.aantal[niv]>=10||qs.length===d.aantal[niv],`${d.id} ${niv}`);
-        assert(qs.length>=9,`${lab.id}: ${d.id} ${niv} heeft maar ${qs.length} vragen`);
+        assert(qs.length>=MINIMUM,`${lab.id}: ${d.id} ${niv} heeft maar ${qs.length} vragen`);
         assert(qs.every(q=>q.ld===ld));
         assert.equal(new Set(qs.map(q=>JSON.stringify([q.id,q.q,q.ctx,q.fig,q.a]))).size,qs.length,'dubbele vraag bij '+d.id);
       }

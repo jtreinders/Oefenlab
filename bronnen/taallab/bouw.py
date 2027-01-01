@@ -284,6 +284,8 @@ def pagina(vak, lab, kop, onder, beschrijving):
     docentknoppen = ('' if bronkaarten else
                      '<div class="actions"><button type="button" class="btn sec" id="wis-voortgang">Wis mijn voortgang</button></div>'
                      '\n    <p class="small" id="docent-status" role="status"></p>')
+    # kaart Meer oefenen onder Oefenen (LABSTIJL.md §5a): alleen bij labs met een bank in leren/labs.js
+    meer = '<script src="../../gedeeld/meer-oefenen.js" data-na=".layout" defer></script>\n' if bronkaarten else ''
     leren = ('<a class="leren-link" href="../../leren/index.html?lab=bronnen-en-reclame">Zo leer je dit</a>'
              if bronkaarten else '')
     privacy = ('Er wordt niets verstuurd of opgeslagen.' if bronkaarten else
@@ -344,7 +346,7 @@ def pagina(vak, lab, kop, onder, beschrijving):
     <p><b>Privacy.</b> {privacy}</p>
 {"    " + docentknoppen + chr(10) if docentknoppen else ""}  </details>
 </div>
-<script src="../../terug.js" defer></script>
+{meer}<script src="../../terug.js" defer></script>
 <script type="module" src="{motor}"></script>
 </body>
 </html>
