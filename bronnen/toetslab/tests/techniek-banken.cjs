@@ -49,6 +49,11 @@ const NAGEREKEND={
   vl04:.5*1.2*50**2*20*.5/1e3,vl05:60*sqrt(1/cos(rad(60))),vl09:60000*10/1e3,vl10:3*16,vl20:70*sqrt(1.5/2.4),vl25:400*(330-230)/1e3,vl29:(75-25)*1e3*.1,
 };
 
+/* Vragen die met voeg_vragen_toe.py zijn toegevoegd: de sommen staan per bank in nagerekend.json. */
+const SOMMEN=JSON.parse(fs.readFileSync(path.join(__dirname,'nagerekend.json'),'utf8'));
+const reken=som=>new Function('pi','sqrt','exp','log','sin','cos','tan','hypot','floor','radians','abs','omega','cirkel','return '+som)(pi,sqrt,exp,log,sin,cos,Math.tan,hypot,floor,rad,Math.abs,omega,cirkel);
+for(const [bank,rij] of Object.entries(SOMMEN))for(const [id,som] of Object.entries(rij))NAGEREKEND[bank+'/'+id]=reken(som);
+
 function laad(){
   const element=()=>({value:'',querySelectorAll:()=>[],querySelector:element,remove(){},setAttribute(){}});
   const el=element();let start;
@@ -113,8 +118,9 @@ for(const id of BANKEN){
   });
   test(id+': berekeningen kloppen',()=>{
     for(const q of bank.vragen.filter(q=>q.type==='getal')){
-      assert.ok(q.id in NAGEREKEND,q.id+': zet de berekening in NAGEREKEND');
-      assert.ok(Math.abs(NAGEREKEND[q.id]-q.a)<=Math.max(q.tol||0,1e-9),`${q.id}: ${q.a}, nagerekend ${NAGEREKEND[q.id]}`);
+      const som=q.id.startsWith('bij')?id+'/'+q.id:q.id;
+      assert.ok(som in NAGEREKEND,som+': zet de berekening in NAGEREKEND of in nagerekend.json');
+      assert.ok(Math.abs(NAGEREKEND[som]-q.a)<=Math.max(q.tol||0,1e-9),`${som}: ${q.a}, nagerekend ${NAGEREKEND[som]}`);
       for(const [fout,uitleg] of q.fouten||[]){
         assert.ok(uitleg,q.id);
         assert.equal(score(q,String(fout)).pt,0,`${q.id}: fout antwoord ${fout} wordt goedgekeurd`);

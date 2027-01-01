@@ -18644,5 +18644,22 @@
     "bewijsbestanden": [
       "gedeeld/meer-oefenen.js"
     ]
+  },
+  {
+    "id": "oefenblad-word-natuurkunde",
+    "publicatiedatum": null,
+    "titel": "Extra vragen en oefenbladen bij natuurkunde",
+    "omschrijving": "Onder Oefenen vind je nu bij bijna alle natuurkundelabs een oefenblad in Word. Je vinkt de leerdoelen aan die je wilt oefenen. Er zijn ruim 500 nieuwe vragen, ook in de oefentoetsen.",
+    "vak": "natuurkunde",
+    "lab": "natuurkunde/warmtelab/index.html",
+    "onderdeel": null,
+    "url": null,
+    "type": "nieuw",
+    "prs": [],
+    "status": "concept",
+    "publicatiebewijs": null,
+    "bewijsbestanden": [
+      "gedeeld/meer-oefenen.js"
+    ]
   }
 ]

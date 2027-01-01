@@ -36,6 +36,8 @@ function laad(){
 
 // Onafhankelijk uitgerekende antwoorden (niet uit de bank overgenomen), met g = 9,8 N/kg.
 const reken={
+  bij2:[3.7*2.44e6**2/G/1e23,'× 10²³ kg'],
+  bij6:[.2*6**2/.9,'N'],
   gr01:[G*7.35e22*ME/3.84e8**2/1e20,'× 10²⁰ N'],
   gr03:[G*70*60/1e-7,'× 10⁻⁷ N'],
   gr05:[G*6.42e23/3.39e6**2,'m/s²'],

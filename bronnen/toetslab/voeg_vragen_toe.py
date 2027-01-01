@@ -5,11 +5,13 @@ vragen.py is een kort Python-bestand met regels als:
   mc('fasen','T1','Vraag?',['goed','fout','fout'],'Uitleg.')
   getal('kelvin','T1','Vraag?', 22+273, 'K', 'K = °C + 273 = 22 + 273 = 295 K.', fout=[(-251,'Je trok 273 af.')])
 Het antwoord van getal is een berekening: het script rekent die uit en controleert of de uitkomst in de uitleg staat.
+De berekening zelf komt in tests/nagerekend.json, zodat de tests het antwoord opnieuw uitrekenen. Schrijf bij de technieklabs dus een som, geen los getal.
 Elke vraag krijgt een vrij id (bij1, bij2, ...). niv=['havo'] beperkt een vraag tot die niveaus."""
-import json, re, sys
+import ast, json, re, sys
 from pathlib import Path
 BANKEN = Path(__file__).resolve().parent / 'src/banken'
-regels, huidig = {}, None
+REKEN = Path(__file__).resolve().parent / 'tests/nagerekend.json'
+regels, huidig, sommen = {}, None, {}
 fouten = []
 def bank(naam):
     global huidig; huidig = naam; regels.setdefault(naam, [])
@@ -35,9 +37,6 @@ def koppel(ld, rtti, q, paren, uitleg, extra=None, **k):
 def woord(ld, rtti, q, goed, uitleg, **k): voeg(ld, rtti, 'woord', q, dict(a=goed), uitleg, **k)
 def open_(ld, rtti, q, model, punten, uitleg, **k):
     voeg(ld, rtti, 'open', q, dict(model=model, punten=[[t, 1] for t in punten], p=len(punten)), uitleg, **k)
-def tekstgetal(x):
-    """Alle schrijfwijzen van x die in een uitleg mogen staan."""
-    return float(x)
 def getal(ld, rtti, q, a, eenheid, uitleg, tol=None, fout=None, **k):
     a = float(a); tol = abs(a) * .01 if tol is None else tol
     kaal = re.sub(r'(?<=\d)[ \u00a0](?=\d{3}(?!\d))', '', uitleg.replace('−', '-'))
@@ -52,21 +51,30 @@ def getal(ld, rtti, q, a, eenheid, uitleg, tol=None, fout=None, **k):
          **(dict(fouten=[[schoon(f), t] for f, t in fout]) if fout else {})), uitleg, **k)
 
 def main():
-    bron = Path(sys.argv[1]); exec(compile(bron.read_text(encoding='utf-8'), str(bron), 'exec'), globals())
-    nieuw = {}
+    bron = Path(sys.argv[1]); tekst = bron.read_text(encoding='utf-8')
+    for knoop in ast.walk(ast.parse(tekst)):
+        if isinstance(knoop, ast.Call) and getattr(knoop.func, 'id', '') == 'getal':
+            sommen[ast.literal_eval(knoop.args[2])] = ast.unparse(knoop.args[3])
+    exec(compile(tekst, str(bron), 'exec'), globals())
+    nieuw, reken = {}, json.loads(REKEN.read_text(encoding='utf-8')) if REKEN.exists() else {}
     for naam, rij in regels.items():
         pad = BANKEN / f'{naam}.vragen.js'; t = pad.read_text(encoding='utf-8')
         einden = list(re.finditer(r',?\s*\n\s*\]\s*,?\s*\n\s*\}\);', t))
         if len(einden) != 1: fouten.append(f'{naam}: einde van de vragenlijst niet gevonden'); continue
         n = max([int(x) for x in re.findall(r"id: ?['\"]bij(\d+)['\"]", t)] + [0]); uit = []
+        zwaar = 'moeilijkheid:' in t
         for d in rij:
             if js(d['q'])[1:-1] in t and d['type'] != 'jo' and not d.get('ctx'): fouten.append(f"{naam}: vraag bestaat al: {d['q']}")
             if not re.search(r"id: ?['\"]" + re.escape(d['ld']) + r"['\"]", t): fouten.append(f"{naam}: onbekend leerdoel {d['ld']}")
-            n += 1; uit.append(f" {{id:'bij{n}'," + ','.join(f'{k}:{js(v)}' for k, v in d.items()) + '}')
+            n += 1
+            if zwaar: d = {'moeilijkheid': dict(R=1, T1=1, T2=2, I=3)[d['rtti']], **d}
+            if d['type'] == 'getal' and re.search(r'[a-z*/+-]', sommen[d['q']].lstrip('-').replace('e', '')): reken.setdefault(naam, {})[f'bij{n}'] = sommen[d['q']]
+            uit.append(f" {{id:'bij{n}'," + ','.join(f'{k}:{js(v)}' for k, v in d.items()) + '}')
         i = einden[0]; kern = re.sub(r'^,?', '', i[0], count=1)
         nieuw[pad] = t[:i.start()] + ',\n' + ',\n'.join(uit) + kern + t[i.end():]
     if fouten: print('\n'.join(fouten)); sys.exit(1)
     if '--proef' not in sys.argv:
         for pad, t in nieuw.items(): pad.write_text(t, encoding='utf-8')
+        REKEN.write_text(json.dumps(reken, ensure_ascii=False, indent=1) + '\n', encoding='utf-8')
     print(sum(map(len, regels.values())), 'vragen in', len(regels), 'banken', '(proef)' if '--proef' in sys.argv else 'toegevoegd')
 if __name__ == '__main__': main()
