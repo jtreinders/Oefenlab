@@ -1,0 +1,72 @@
+#!/usr/bin/env python3
+"""Voegt vragen toe aan bestaande banken in src/banken/. Gebruik: python3 bronnen/toetslab/voeg_vragen_toe.py vragen.py [--proef]
+vragen.py is een kort Python-bestand met regels als:
+  bank('warmte')
+  mc('fasen','T1','Vraag?',['goed','fout','fout'],'Uitleg.')
+  getal('kelvin','T1','Vraag?', 22+273, 'K', 'K = °C + 273 = 22 + 273 = 295 K.', fout=[(-251,'Je trok 273 af.')])
+Het antwoord van getal is een berekening: het script rekent die uit en controleert of de uitkomst in de uitleg staat.
+Elke vraag krijgt een vrij id (bij1, bij2, ...). niv=['havo'] beperkt een vraag tot die niveaus."""
+import json, re, sys
+from pathlib import Path
+BANKEN = Path(__file__).resolve().parent / 'src/banken'
+regels, huidig = {}, None
+fouten = []
+def bank(naam):
+    global huidig; huidig = naam; regels.setdefault(naam, [])
+js = lambda x: json.dumps(x, ensure_ascii=False)
+def voeg(ld, rtti, type, q, rest, uitleg, niv=None, ctx=None):
+    if rtti not in ('R', 'T1', 'T2', 'I'): fouten.append(f'{huidig}: rtti {rtti}')
+    d = dict(rtti=rtti, ld=ld, type=type, q=q, **rest)
+    if niv: d['niv'] = niv
+    if ctx: d['ctx'] = ctx
+    d['uitleg'] = uitleg
+    regels[huidig].append(d)
+def mc(ld, rtti, q, opts, uitleg, vast=None, **k):
+    """De eerste optie is goed; vast=i zet de volgorde vast met antwoord i."""
+    if len(set(opts)) != len(opts): fouten.append(f'{huidig}: dubbele optie bij {q}')
+    voeg(ld, rtti, 'mc', q, dict(opts=opts, a=0) if vast is None else dict(opts=opts, a=vast, vast=1), uitleg, **k)
+def mm(ld, rtti, q, goed, fout, uitleg, **k):
+    voeg(ld, rtti, 'mm', q + ' Kies alle goede antwoorden.', dict(opts=goed + fout, a=list(range(len(goed))), p=2), uitleg, **k)
+def jo(ld, rtti, q, rij, uitleg, **k): voeg(ld, rtti, 'jo', q, dict(rij=[list(r) for r in rij], p=2), uitleg, **k)
+def volgorde(ld, rtti, q, items, uitleg, **k): voeg(ld, rtti, 'volgorde', q, dict(items=items, p=2), uitleg, **k)
+def koppel(ld, rtti, q, paren, uitleg, extra=None, **k):
+    if len({b for _, b in paren}) != len(paren): fouten.append(f'{huidig}: dubbele rechterkant bij {q}')
+    voeg(ld, rtti, 'koppel', q, dict(paren=[list(p) for p in paren], p=2, **(dict(extra=extra) if extra else {})), uitleg, **k)
+def woord(ld, rtti, q, goed, uitleg, **k): voeg(ld, rtti, 'woord', q, dict(a=goed), uitleg, **k)
+def open_(ld, rtti, q, model, punten, uitleg, **k):
+    voeg(ld, rtti, 'open', q, dict(model=model, punten=[[t, 1] for t in punten], p=len(punten)), uitleg, **k)
+def tekstgetal(x):
+    """Alle schrijfwijzen van x die in een uitleg mogen staan."""
+    return float(x)
+def getal(ld, rtti, q, a, eenheid, uitleg, tol=None, fout=None, **k):
+    a = float(a); tol = abs(a) * .01 if tol is None else tol
+    kaal = re.sub(r'(?<=\d)[ \u00a0](?=\d{3}(?!\d))', '', uitleg.replace('−', '-'))
+    sup = str.maketrans('⁰¹²³⁴⁵⁶⁷⁸⁹⁻', '0123456789-')
+    waarden = [float(m[1].replace(',', '.')) * (10.0 ** int(m[2].translate(sup)) if m[2] else 1)
+               for m in re.finditer(r'(-?\d+(?:,\d+)?)(?: ?[·×] ?10([⁻⁰¹²³⁴⁵⁶⁷⁸⁹]+))?', kaal)]
+    if not any(abs(w - a) <= max(tol, abs(a) * .006) for w in waarden + [-w for w in waarden]): fouten.append(f'{huidig}: {a:g} staat niet in de uitleg bij: {q}')
+    for f, t in fout or []:
+        if abs(f - a) <= tol: fouten.append(f'{huidig}: foutantwoord {f} valt binnen de marge bij: {q}')
+    schoon = lambda x: int(x) if float(x).is_integer() and abs(x) < 1e15 else float(f'{x:.6g}')
+    voeg(ld, rtti, 'getal', q, dict(a=schoon(a), tol=schoon(max(tol, abs(a) * 1e-6)), eenheid=eenheid,
+         **(dict(fouten=[[schoon(f), t] for f, t in fout]) if fout else {})), uitleg, **k)
+
+def main():
+    bron = Path(sys.argv[1]); exec(compile(bron.read_text(encoding='utf-8'), str(bron), 'exec'), globals())
+    nieuw = {}
+    for naam, rij in regels.items():
+        pad = BANKEN / f'{naam}.vragen.js'; t = pad.read_text(encoding='utf-8')
+        einden = list(re.finditer(r',?\s*\n\s*\]\s*,?\s*\n\s*\}\);', t))
+        if len(einden) != 1: fouten.append(f'{naam}: einde van de vragenlijst niet gevonden'); continue
+        n = max([int(x) for x in re.findall(r"id: ?['\"]bij(\d+)['\"]", t)] + [0]); uit = []
+        for d in rij:
+            if js(d['q'])[1:-1] in t and d['type'] != 'jo' and not d.get('ctx'): fouten.append(f"{naam}: vraag bestaat al: {d['q']}")
+            if not re.search(r"id: ?['\"]" + re.escape(d['ld']) + r"['\"]", t): fouten.append(f"{naam}: onbekend leerdoel {d['ld']}")
+            n += 1; uit.append(f" {{id:'bij{n}'," + ','.join(f'{k}:{js(v)}' for k, v in d.items()) + '}')
+        i = einden[0]; kern = re.sub(r'^,?', '', i[0], count=1)
+        nieuw[pad] = t[:i.start()] + ',\n' + ',\n'.join(uit) + kern + t[i.end():]
+    if fouten: print('\n'.join(fouten)); sys.exit(1)
+    if '--proef' not in sys.argv:
+        for pad, t in nieuw.items(): pad.write_text(t, encoding='utf-8')
+    print(sum(map(len, regels.values())), 'vragen in', len(regels), 'banken', '(proef)' if '--proef' in sys.argv else 'toegevoegd')
+if __name__ == '__main__': main()

@@ -39,6 +39,8 @@ const rekenAntwoorden={
   k2:[60*230/12,'windingen'],
   k3:[Math.round(12*2/230*100)/100,'A'],
   k4:[6*1000/200,'V'],
+  bij9:[30/0.5,'Hz'],
+  bij15:[230*24/460,'V'],
 };
 const getal=n=>String(n).replace('.',',');
 const invulReken=(q,a,e)=>({f:q.formule[0],in:Object.fromEntries(Object.entries(q.vars).map(([k,n])=>[k,getal(n)])),a:getal(a),e});
