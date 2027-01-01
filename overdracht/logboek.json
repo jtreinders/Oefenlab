@@ -18760,6 +18760,23 @@
     ]
   },
   {
+    "id": "oefenblad-word-talen-geschiedenis",
+    "publicatiedatum": null,
+    "titel": "Zelf een oefenblad in Word maken bij talen, geschiedenis en maatschappijleer",
+    "omschrijving": "Bij de grammatica- en spellingpagina’s en bij de labs van geschiedenis en maatschappijleer vind je onder Oefenen een link naar de oefentoets en een knop voor een oefenblad in Word. Er zijn 165 vragen bij gekomen.",
+    "vak": "nederlands",
+    "lab": "nederlands/spelling/index.html",
+    "onderdeel": null,
+    "url": null,
+    "type": "nieuw",
+    "prs": [],
+    "status": "concept",
+    "publicatiebewijs": null,
+    "bewijsbestanden": [
+      "gedeeld/meer-oefenen.js"
+    ]
+  },
+  {
     "id": "oefenblad-word-techniek",
     "publicatiedatum": null,
     "titel": "Extra vragen en oefenbladen bij techniek",
