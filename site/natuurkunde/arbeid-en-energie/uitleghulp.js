@@ -5,8 +5,7 @@ export const HULP = {
   vervolg: [
     { naar: '../impuls-botsingen/index.html', tekst: 'Impuls en botsingen', waarom: 'Daar onderzoek je wat er bij een botsing gelijk blijft.' },
     { naar: '../trillingen/index.html', tekst: 'Trillingen', waarom: 'Daar zie je hoe energie bij een trilling heen en weer gaat.' },
-    { naar: '../gravitatielab/index.html', tekst: 'Gravitatie', waarom: 'Daar reken je met energie ver van de aarde.' },
-    { naar: '../../hoger-onderwijs/potentiele-energie/index.html', tekst: 'Potentiële energie en stabiliteit', waarom: 'Hoger onderwijs: arbeid als integraal en het energiediagram.' }
+    { naar: '../gravitatielab/index.html', tekst: 'Gravitatie', waarom: 'Daar reken je met energie ver van de aarde.' }
   ],
   'arbeid': { voorkennis: [{ naar: '../krachten/krachten-samenstellen.html', tekst: 'Krachten samenstellen', waarom: 'Daar leer je een schuine kracht ontbinden.' }], snap: `<p>Denk aan een koffer op wieltjes. Trek je schuin, dan helpt alleen een deel van je kracht vooruit. Trek je recht omhoog, dan komt de koffer niet vooruit. Hoe platter je trekt, hoe meer je kracht helpt.</p>${beeld('ae-koffer')}`,
     meer: '<p>Verandert de kracht onderweg, dan mag je niet zomaar F·s gebruiken. Maak dan een (F,s)-diagram. De oppervlakte onder de lijn is de arbeid. Loopt de kracht in de bewegingsrichting gelijkmatig op van nul tot 10 N over 2 m, dan geeft de driehoek 10 J.</p>' },
