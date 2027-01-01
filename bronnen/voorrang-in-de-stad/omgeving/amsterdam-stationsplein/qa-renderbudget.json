@@ -1,0 +1,262 @@
+{
+  "390": {
+    "intent": "deliberate partial checkpoint ride > target 59.2s, not entire route",
+    "distance": [
+      365.315,
+      365.315
+    ],
+    "time": [
+      61.99999999999763,
+      61.99999999999763
+    ],
+    "fatal": [
+      null,
+      null
+    ],
+    "js_errors": [
+      [],
+      []
+    ],
+    "requests_missing": [
+      [],
+      []
+    ],
+    "same_trajectory": true,
+    "same_cameras": 10,
+    "total_frames": 10,
+    "request_differences": {
+      "amsterdam/kaart/2_3.bin": [
+        "3cf8a4d8f107b2254b8142b091154637645952a9d24b8a973c8461d142e21edc",
+        "0d87b318c5a9e8dbce5af6185ccdc343431bf721371fc4d0ad70187b295e4f41"
+      ]
+    },
+    "frames": [
+      {
+        "frame": "04-checkpoint-54.5-2750-De-Ruijterkade-RD121566_488108-cam1.jpg",
+        "same_camera": true,
+        "before": {
+          "calls": 240,
+          "triangles": 351101,
+          "textures": 121,
+          "geometries": 446
+        },
+        "after": {
+          "calls": 240,
+          "triangles": 352149,
+          "textures": 121,
+          "geometries": 446
+        }
+      },
+      {
+        "frame": "05-weg-2774-Stationsplein-RD121569_488105-cam1.jpg",
+        "same_camera": true,
+        "before": {
+          "calls": 268,
+          "triangles": 1084988,
+          "textures": 123,
+          "geometries": 488
+        },
+        "after": {
+          "calls": 268,
+          "triangles": 1086036,
+          "textures": 123,
+          "geometries": 488
+        }
+      },
+      {
+        "frame": "06-checkpoint-55.5-2774-Stationsplein-RD121570_488104-cam1.jpg",
+        "same_camera": true,
+        "before": {
+          "calls": 239,
+          "triangles": 1116953,
+          "textures": 123,
+          "geometries": 493
+        },
+        "after": {
+          "calls": 239,
+          "triangles": 1118001,
+          "textures": 123,
+          "geometries": 493
+        }
+      },
+      {
+        "frame": "07-checkpoint-57.5-2774-Stationsplein-RD121582_488095-cam1.jpg",
+        "same_camera": true,
+        "before": {
+          "calls": 206,
+          "triangles": 1081008,
+          "textures": 123,
+          "geometries": 494
+        },
+        "after": {
+          "calls": 206,
+          "triangles": 1082056,
+          "textures": 123,
+          "geometries": 494
+        }
+      },
+      {
+        "frame": "08-checkpoint-59.0-2774-Stationsplein-RD121591_488088-cam1.jpg",
+        "same_camera": true,
+        "before": {
+          "calls": 204,
+          "triangles": 1080828,
+          "textures": 123,
+          "geometries": 494
+        },
+        "after": {
+          "calls": 204,
+          "triangles": 1081876,
+          "textures": 123,
+          "geometries": 494
+        }
+      },
+      {
+        "frame": "09-einde-2774-Stationsplein-RD121610_488073-cam1.jpg",
+        "same_camera": true,
+        "before": {
+          "calls": 202,
+          "triangles": 1080672,
+          "textures": 123,
+          "geometries": 494
+        },
+        "after": {
+          "calls": 202,
+          "triangles": 1081720,
+          "textures": 123,
+          "geometries": 494
+        }
+      }
+    ]
+  },
+  "1280": {
+    "intent": "deliberate partial checkpoint ride > target 59.2s, not entire route",
+    "distance": [
+      365.315,
+      365.315
+    ],
+    "time": [
+      61.99999999999763,
+      61.99999999999763
+    ],
+    "fatal": [
+      null,
+      null
+    ],
+    "js_errors": [
+      [],
+      []
+    ],
+    "requests_missing": [
+      [],
+      []
+    ],
+    "same_trajectory": true,
+    "same_cameras": 10,
+    "total_frames": 10,
+    "request_differences": {
+      "amsterdam/kaart/2_3.bin": [
+        "3cf8a4d8f107b2254b8142b091154637645952a9d24b8a973c8461d142e21edc",
+        "0d87b318c5a9e8dbce5af6185ccdc343431bf721371fc4d0ad70187b295e4f41"
+      ]
+    },
+    "frames": [
+      {
+        "frame": "04-checkpoint-54.5-2750-De-Ruijterkade-RD121566_488108-cam1.jpg",
+        "same_camera": true,
+        "before": {
+          "calls": 361,
+          "triangles": 1230381,
+          "textures": 146,
+          "geometries": 495
+        },
+        "after": {
+          "calls": 361,
+          "triangles": 1231429,
+          "textures": 146,
+          "geometries": 495
+        }
+      },
+      {
+        "frame": "05-weg-2774-Stationsplein-RD121569_488105-cam1.jpg",
+        "same_camera": true,
+        "before": {
+          "calls": 369,
+          "triangles": 1168483,
+          "textures": 148,
+          "geometries": 540
+        },
+        "after": {
+          "calls": 369,
+          "triangles": 1169531,
+          "textures": 148,
+          "geometries": 540
+        }
+      },
+      {
+        "frame": "06-checkpoint-55.5-2774-Stationsplein-RD121570_488104-cam1.jpg",
+        "same_camera": true,
+        "before": {
+          "calls": 358,
+          "triangles": 1122193,
+          "textures": 148,
+          "geometries": 545
+        },
+        "after": {
+          "calls": 358,
+          "triangles": 1123241,
+          "textures": 148,
+          "geometries": 545
+        }
+      },
+      {
+        "frame": "07-checkpoint-57.5-2774-Stationsplein-RD121582_488095-cam1.jpg",
+        "same_camera": true,
+        "before": {
+          "calls": 335,
+          "triangles": 1099273,
+          "textures": 148,
+          "geometries": 545
+        },
+        "after": {
+          "calls": 335,
+          "triangles": 1100321,
+          "textures": 148,
+          "geometries": 545
+        }
+      },
+      {
+        "frame": "08-checkpoint-59.0-2774-Stationsplein-RD121591_488088-cam1.jpg",
+        "same_camera": true,
+        "before": {
+          "calls": 331,
+          "triangles": 1090985,
+          "textures": 148,
+          "geometries": 545
+        },
+        "after": {
+          "calls": 331,
+          "triangles": 1092033,
+          "textures": 148,
+          "geometries": 545
+        }
+      },
+      {
+        "frame": "09-einde-2774-Stationsplein-RD121610_488073-cam1.jpg",
+        "same_camera": true,
+        "before": {
+          "calls": 297,
+          "triangles": 1089440,
+          "textures": 148,
+          "geometries": 545
+        },
+        "after": {
+          "calls": 297,
+          "triangles": 1090488,
+          "textures": 148,
+          "geometries": 545
+        }
+      }
+    ]
+  }
+}
