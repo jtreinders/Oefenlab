@@ -21,6 +21,10 @@ const antwoorden={
   'cr-o-mgo':[80.6/32*6,'g'],'cr-o-rest':[40-32,'g'],
 };
 
+/* Vragen die met voeg_vragen_toe.py zijn toegevoegd: de sommen staan per bank in nagerekend.json. */
+const SOMMEN=JSON.parse(fs.readFileSync(path.join(__dirname,'nagerekend.json'),'utf8'));
+const reken=som=>new Function('log10','return '+som)(Math.log10);
+
 function laad(){
   const el=new Map(),opslag=new Map();
   const element=id=>{if(!el.has(id))el.set(id,{innerHTML:'',querySelectorAll:()=>[],querySelector:element,remove(){}});return el.get(id);};
@@ -49,6 +53,7 @@ test('bank: leerdoelen met link naar het onderdeel Chemisch rekenen, velden comp
 test('getalvragen: goed met en zonder eenheid, fout bij een ander getal',()=>{
   const {b,score}=laad();
   const getal=b.vragen.filter(q=>q.type==='getal');
+  for(const q of getal)if(SOMMEN[b.id][q.id])antwoorden[q.id]=[reken(SOMMEN[b.id][q.id]),q.eenheid];
   assert.equal(getal.length,Object.keys(antwoorden).length);
   for(const q of getal){
     const [precies,eh]=antwoorden[q.id];

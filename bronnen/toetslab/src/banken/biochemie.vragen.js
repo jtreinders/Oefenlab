@@ -34,6 +34,10 @@ TOETSLAB.add({
  {id:'bc14',rtti:'T1',ld:'dna',type:'mc',q:'Wat is de complementaire streng van ATTGCA?',opts:['TAACGT','ATTGCA','UAACGU','TAAGCT'],a:0,ftag:{1:'paar',3:'paar'},uitleg:'A–T, T–A, T–A, G–C, C–G, A–T.'},
  {id:'bc15',rtti:'T2',ld:'dna',type:'getal',q:'Hoeveel waterstofbruggen zijn er tussen de strengen van een stuk DNA met de streng AGGCT?',a:13,tol:0,ftag:'paar',uitleg:'A 2 + G 3 + G 3 + C 3 + T 2 = 13.'},
  {id:'bc16',rtti:'T2',ld:'dna',type:'getal',q:'In dubbelstrengs DNA is 30% van de basen thymine. Hoeveel procent is guanine?',a:20,tol:0,uitleg:'T = A = 30%, dus G + C = 40% en G = 20%.'},
+ {id:'bij1',rtti:"T2",ld:"suiker",type:"mc",q:"Waarom lost glucose goed op in water?",opts:["De vele OH-groepen vormen waterstofbruggen met water.", "Glucose bestaat uit ionen.", "Glucose reageert met water tot een zuur.", "Glucose heeft alleen apolaire bindingen."],a:0,uitleg:"Zetmeel heeft ook OH-groepen, maar de moleculen zijn heel groot."},
+ {id:'bij2',rtti:"T1",ld:"eiwit",type:"mc",q:"Wat bepaalt de tertiaire structuur van een eiwit?",opts:["de bindingen tussen de restgroepen", "alleen het aantal aminozuren", "de peptidebindingen", "het water dat vrijkomt bij de vorming"],a:0,uitleg:"Denk aan zwavelbruggen, ionbindingen, waterstofbruggen en vanderwaalsbindingen tussen de restgroepen."},
+ {id:'bij3',rtti:"T2",ld:"eiwit",type:"getal",q:"Een tripeptide wordt volledig gehydrolyseerd. Hoeveel watermoleculen zijn daarvoor nodig?",a:2,tol:2e-06,eenheid:"",fouten:[[3, "Tel de bindingen, niet de aminozuren."]],uitleg:"Drie aminozuren zijn verbonden door 2 peptidebindingen. Per binding is 1 watermolecuul nodig: 2."},
+ {id:'bij4',rtti:"T2",ld:"dna",type:"mc",q:"Een stuk DNA heeft veel G–C-paren. Waarom is er meer warmte nodig om de strengen te scheiden?",opts:["Een G–C-paar heeft drie waterstofbruggen en een A–T-paar twee.", "G en C zijn zwaarder.", "G–C-paren hebben atoombindingen tussen de strengen.", "G en C zitten alleen aan het begin."],a:0,uitleg:"Meer waterstofbruggen houden de strengen steviger bij elkaar."}
  ]
 });
 })();

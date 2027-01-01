@@ -64,6 +64,9 @@ test('Toetslab-bank reactiesnelheid-vwo: rekenantwoorden onafhankelijk nagereken
   let bank; const ctx = {TOETSLAB: {add: b => { bank = b; }}};
   vm.createContext(ctx); vm.runInContext(fs.readFileSync(new URL('../../site/toetslab/banken/reactiesnelheid-vwo.vragen.js', import.meta.url), 'utf8'), ctx);
   const na = {rs01: (0.80 - 0.62) / 40, rs02: 0.0040 / 0.100 / 50, rs03: (0.050 - 0.036) / (40 - 20)};
+  // sommen van vragen die met voeg_vragen_toe.py zijn toegevoegd
+  const sommen = JSON.parse(fs.readFileSync(new URL('../toetslab/tests/nagerekend.json', import.meta.url), 'utf8'))['reactiesnelheid-vwo'] || {};
+  for (const [id, som] of Object.entries(sommen)) na[id] = new Function('return ' + som)();
   const getallen = bank.vragen.filter(q => q.type === 'getal');
   assert.equal(JSON.stringify(getallen.map(q => q.id).sort()), JSON.stringify(Object.keys(na).sort()));
   for (const q of getallen) assert.ok(Math.abs(q.a - na[q.id]) <= na[q.id] * 0.005, q.id);

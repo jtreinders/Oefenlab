@@ -143,6 +143,14 @@ TOETSLAB.add({
   vragen:[molmassa,massaprocent,volprocent,verhouding,tabel,overmaat,aanpak].flatMap((groep,i)=>groep.map(q=>({
     niv:tl,jaren,ld:leerdoelen[i].id,familie:q.id,...q,
     ...(q.type==='getal'?{maatinvoer:true,reken:true,ftag:'rekenen'}:{}),
-  }))),
+  }))).concat([
+ {id:'bij1',rtti:"T1",ld:"molmassa",type:"getal",reken:true,q:"Bereken de formulemassa van CaCO₃. Gebruik Ca = 40,1 u, C = 12,0 u en O = 16,0 u.",a:100.1,tol:0.05,...u,maatinvoer:true,fouten:[[68.1, "Er zijn 3 O-atomen, dus 3 × 16,0."]],uitleg:"40,1 + 12,0 + 3 × 16,0 = 100,1 u."},
+ {id:'bij2',rtti:"T2",ld:"massaprocent",type:"getal",reken:true,q:"Een ring van 6,0 g bevat 75 massa% goud. Hoeveel gram van de ring is geen goud?",a:1.5,tol:0.02,...g,maatinvoer:true,fouten:[[4.5, "Dat is de massa van het goud."]],uitleg:"25 % is geen goud: 6,0 × 0,25 = 1,5 g."},
+ {id:'bij3',rtti:"T1",ld:"verhouding",type:"getal",reken:true,q:"CH₄ + 2 O₂ → CO₂ + 2 H₂O. Gebruik O = 16,0 u. Wat zet je bij O₂ in de eerste kolom van de verhoudingstabel?",a:64,tol:0.05,...u,maatinvoer:true,fouten:[[32, "Vergeet de coëfficiënt 2 niet."]],uitleg:"Coëfficiënt × molecuulmassa = 2 × 32,0 = 64,0 u."},
+ {id:'bij4',rtti:"T2",ld:"verhouding",type:"mc",q:"C + O₂ → CO₂. De verhouding C : O₂ is 12,0 : 32,0. Wat is de verhouding C : CO₂?",opts:["12,0 : 44,0", "12,0 : 32,0", "12,0 : 28,0", "1 : 1"],a:0,uitleg:"De massa blijft behouden: 12,0 + 32,0 = 44,0."},
+ {id:'bij5',rtti:"T1",ld:"tabel",type:"getal",reken:true,q:"N₂ + 3 H₂ → 2 NH₃. De verhouding H₂ : NH₃ is 6,0 : 34,0. Hoeveel gram NH₃ ontstaat uit 15 g waterstof?",a:85,tol:0.5,...g,maatinvoer:true,fouten:[[2.65, "Je draaide de rijen om. Deel door het getal van H₂."]],uitleg:"15 : 6,0 = 2,5. 2,5 × 34,0 = 85 g."},
+ {id:'bij6',rtti:"T2",ld:"overmaat",type:"mc",q:"4 Fe + 3 O₂ → 2 Fe₂O₃. De verhouding Fe : O₂ is 223,2 : 96,0. Je laat 20 g ijzer met 20 g zuurstof reageren. Welke stof raakt op?",opts:["ijzer", "zuurstof", "allebei tegelijk", "geen van beide"],a:0,uitleg:"Voor 20 g ijzer is 20 : 223,2 × 96,0 = 8,6 g zuurstof nodig. Er is 20 g, dus zuurstof is in overmaat."},
+ {id:'bij7',rtti:"T1",ld:"aanpak",type:"mc",q:"“Hoeveel gram water ontstaat er bij de verbranding van 8 g methaan?” Welke aanpak past?",opts:["verhoudingstabel met één bekende massa", "massapercentage", "overmaat en ondermaat", "volumepercentage"],a:0,uitleg:"Er is één massa bekend en één gevraagd. Zuurstof is er bij een verbranding in de lucht genoeg."}
+ ]),
 });
 })();

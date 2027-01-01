@@ -51,7 +51,7 @@ const NAGEREKEND={
 
 /* Vragen die met voeg_vragen_toe.py zijn toegevoegd: de sommen staan per bank in nagerekend.json. */
 const SOMMEN=JSON.parse(fs.readFileSync(path.join(__dirname,'nagerekend.json'),'utf8'));
-const reken=som=>new Function('pi','sqrt','exp','log','sin','cos','tan','hypot','floor','radians','abs','omega','cirkel','return '+som)(pi,sqrt,exp,log,sin,cos,Math.tan,hypot,floor,rad,Math.abs,omega,cirkel);
+const reken=som=>new Function('log10','pi','sqrt','exp','log','sin','cos','tan','hypot','floor','radians','abs','omega','cirkel','return '+som)(Math.log10,pi,sqrt,exp,log,sin,cos,Math.tan,hypot,floor,rad,Math.abs,omega,cirkel);
 for(const [bank,rij] of Object.entries(SOMMEN))for(const [id,som] of Object.entries(rij))NAGEREKEND[bank+'/'+id]=reken(som);
 
 function laad(){

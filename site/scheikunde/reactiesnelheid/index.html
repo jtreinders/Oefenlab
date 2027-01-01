@@ -398,6 +398,7 @@ renderVrij.nieuw=true;
 {const id=UitlegHulp.hervat(),terug=WALK.findIndex(s=>s.id===id);if(terug>=0)WI=terug;   // terug van een ander lab: verder bij dezelfde stap
  const h=location.hash.slice(1).replace('oefenen','oefen'),start=terug>=0?'uitleg':['oefen','vrij','uitleg'].includes(h)?h:(Object.keys(PROG||{}).length?'oefen':'vrij');if(start==='oefen')render();else document.querySelector('nav.tabs [data-tab="'+start+'"]').click();}
 </script>
+<script src="../../gedeeld/meer-oefenen.js" data-na=".layout" defer></script>
 <script src="../../terug.js" defer></script>
 </body>
 </html>
