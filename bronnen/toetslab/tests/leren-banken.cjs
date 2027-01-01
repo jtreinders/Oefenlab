@@ -13,6 +13,7 @@ const html=lees('toetslab/toetslab.html');
 const BANKEN={
   'aandrijftechniek':'techniek',
   'kinetische-gastheorie':'hoger-onderwijs','kringprocessen':'hoger-onderwijs','entropie':'hoger-onderwijs','fasediagrammen':'hoger-onderwijs',
+  'wet-van-gauss':'hoger-onderwijs','potentiaal-en-condensator':'hoger-onderwijs','magnetisch-veld-van-stromen':'hoger-onderwijs','inductie-en-zelfinductie':'hoger-onderwijs','wisselstroom-complex':'hoger-onderwijs','maxwell-en-golven':'hoger-onderwijs',
   'autotechniek':'techniek',
   'besturingstechniek':'techniek',
   'bouwtechniek':'techniek',

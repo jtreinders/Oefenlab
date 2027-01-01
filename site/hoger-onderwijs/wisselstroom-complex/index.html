@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="nl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Wisselstroom met complexe getallen – fasoren en impedantie | Oefenlab</title>
+<link rel="canonical" href="https://jtreinders.nl/hoger-onderwijs/wisselstroom-complex/index.html">
+<meta name="description" content="Teken wisselspanning als draaiende pijl en reken met complexe getallen. Met impedantie, RLC, resonantie, filters en arbeidsfactor. Voor hbo en wo.">
+<link rel="stylesheet" href="../../gedeeld/oefenlab.css">
+<link rel="stylesheet" href="../../gedeeld/lab.css">
+<link rel="stylesheet" href="../../gedeeld/stappenlab.css">
+<link rel="icon" href="data:,">
+<script src="../../gedeeld/vraag-in-beeld.js"></script>
+<script src="../../gedeeld/onderwijsvisie.js" defer></script>
+</head>
+<body data-vak="natuurkunde">
+<div class="wrap">
+  <header class="top">
+    <div style="min-width:0"><h1 class="logo">Wisselstroom met complexe getallen <small>fasoren en impedantie</small></h1><oefenlab-visie></oefenlab-visie></div>
+    <span class="score" id="score" aria-live="polite"></span>
+    <div class="nivwrap"><span>niveau</span><div class="seg" id="niv" role="group" aria-label="Niveau"></div></div>
+    <nav class="tabs" role="tablist" aria-label="Werkvorm">
+      <button type="button" role="tab" data-tab="vrij" aria-selected="true">Vrij proberen</button>
+      <button type="button" role="tab" data-tab="uitleg" aria-selected="false">Uitleg</button>
+      <button type="button" role="tab" data-tab="oefen" aria-selected="false">Oefenen</button>
+    </nav>
+    <a class="leren-link" href="../../leren/index.html?lab=wisselstroom-complex">Zo leer je dit</a>
+  </header>
+
+  <div class="layout">
+    <main class="left" id="left"></main>
+    <aside class="viewer-card" aria-label="Beeld">
+      <div class="stage" id="stage"><svg id="beeld" viewBox="0 0 480 330" role="img" aria-label="Draaiende pijlen voor spanning en stroom"></svg></div>
+      <div class="vbar"><button type="button" class="chipbtn" id="pauze" aria-pressed="false">Pauzeren</button></div>
+      <div class="legend plegend" id="legenda"></div>
+      <div class="caption" id="caption" aria-live="polite"></div>
+    </aside>
+  </div>
+
+  <details class="card docent uitklap">
+    <summary>Voor de docent: model en bronnen</summary>
+    <p><b>Leerstof.</b> Eerste jaar hbo en wo: fasoren, effectieve waarde, impedantie van R, L en C, serieschakeling, resonantie en kwaliteitsfactor, RC-filters met bodediagram, en werkelijk, schijnbaar en blindvermogen. Nodig vooraf: rekenen met complexe getallen. Opamps en RC in de tijd staan bij <a href="../../natuurkunde/schakelingenlab/elektronica.html">Elektronica en netwerken</a>.</p>
+    <p><b>Model.</b> Lineaire schakelingen in de eindtoestand, met één frequentie en ideale onderdelen. Het inschakelen zelf doet niet mee. De fasor hoort bij een sinus: de hoogte van de pijl is de momentele waarde. In dit lab staat j voor de imaginaire eenheid.</p>
+    <p><b>Beeld.</b> De pijlen draaien in het beeld ongeveer één keer per vier seconden, bij elke frequentie. De lengte van de stroompijl bij één onderdeel is logaritmisch. In het complexe vlak wordt de schaal steeds aangepast, zodat alles past. De resonantiekromme is geschaald op de hoogste stroom.</p>
+    <p><b>Nakijken.</b> Antwoorden mogen 2 % afwijken. Afgeronde antwoorden vanaf twee cijfers zijn ook goed.</p>
+    <p><b>Bronnen.</b> Achtergrond en extra opgaven (Engels): <a href="https://openstax.org/details/books/university-physics-volume-2">OpenStax University Physics, deel 2</a>. De teksten en opgaven in dit lab zijn zelf geschreven. </p>
+  </details>
+</div>
+
+<!-- over-dit-onderdeel: gemaakt door tools/over_onderdeel.py -->
+<details class="over-onderdeel" style="max-width:68ch;margin:32px auto 16px;padding:0 16px;font-size:15px;line-height:1.5;color:#4a5568">
+<summary style="cursor:pointer;padding:12px 0">Over dit onderdeel</summary>
+<p>Fasor, complexe getallen, impedantie, reactantie, RLC-kring, resonantie, kwaliteitsfactor, RC-filter, kantelfrequentie, decibel, blindvermogen, cos phi. Elektromagnetisme voor het eerste jaar hbo/wo.</p>
+<p>Hoger onderwijs · Elektromagnetisme</p>
+<p>Wat je hier leert:</p>
+<ul><li>Je kunt een wisselspanning als fasor en als complex getal schrijven.</li><li>Je kunt de impedantie van een weerstand, spoel en condensator bepalen.</li><li>Je kunt stroom en fasehoek in een serieschakeling berekenen.</li><li>Je kunt de resonantiefrequentie berekenen en uitleggen wat er dan gebeurt.</li><li>Je kunt rekenen aan een RC-filter.</li><li>Je kunt werkelijk, schijnbaar en blindvermogen berekenen.</li></ul>
+<p>Wat je ziet:</p>
+<ul><li>Draaiende fasoren met de bijbehorende sinusgrafieken</li><li>Een RLC-schakeling met de impedantie in het complexe vlak</li><li>De resonantiekromme van een serieschakeling</li><li>Een RC-filter met de overdracht in decibel</li></ul>
+<p>Verwante onderdelen:</p>
+<ul><li><a href="../../hoger-onderwijs/wet-van-gauss/index.html">Wet van Gauss</a></li><li><a href="../../hoger-onderwijs/potentiaal-en-condensator/index.html">Potentiaal en condensatoren</a></li><li><a href="../../hoger-onderwijs/magnetisch-veld-van-stromen/index.html">Magnetisch veld van stromen</a></li><li><a href="../../hoger-onderwijs/inductie-en-zelfinductie/index.html">Inductie en zelfinductie</a></li><li><a href="../../hoger-onderwijs/maxwell-en-golven/index.html">Maxwell en elektromagnetische golven</a></li></ul>
+</details>
+<!-- /over-dit-onderdeel -->
+<script type="module" src="lab.js"></script>
+<script src="../../terug.js" defer></script>
+</body>
+</html>

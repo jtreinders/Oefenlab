@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html lang="nl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Magnetisch veld van stromen – Biot-Savart en Ampère | Oefenlab</title>
+<link rel="canonical" href="https://jtreinders.nl/hoger-onderwijs/magnetisch-veld-van-stromen/index.html">
+<meta name="description" content="Bereken het magnetische veld van draden, windingen en spoelen met Biot-Savart en Ampère. Met krachten tussen draden en het moment op een spoel. Hbo en wo.">
+<link rel="stylesheet" href="../../gedeeld/oefenlab.css">
+<link rel="stylesheet" href="../../gedeeld/lab.css">
+<link rel="stylesheet" href="../../gedeeld/stappenlab.css">
+<link rel="icon" href="data:,">
+<script src="../../gedeeld/vraag-in-beeld.js"></script>
+<script src="../../gedeeld/onderwijsvisie.js" defer></script>
+</head>
+<body data-vak="natuurkunde">
+<div class="wrap">
+  <header class="top">
+    <div style="min-width:0"><h1 class="logo">Magnetisch veld van stromen <small>Biot-Savart en Ampère</small></h1><oefenlab-visie></oefenlab-visie></div>
+    <span class="score" id="score" aria-live="polite"></span>
+    <div class="nivwrap"><span>niveau</span><div class="seg" id="niv" role="group" aria-label="Niveau"></div></div>
+    <nav class="tabs" role="tablist" aria-label="Werkvorm">
+      <button type="button" role="tab" data-tab="vrij" aria-selected="true">Vrij proberen</button>
+      <button type="button" role="tab" data-tab="uitleg" aria-selected="false">Uitleg</button>
+      <button type="button" role="tab" data-tab="oefen" aria-selected="false">Oefenen</button>
+    </nav>
+    <a class="leren-link" href="../../leren/index.html?lab=magnetisch-veld-van-stromen">Zo leer je dit</a>
+  </header>
+
+  <div class="layout">
+    <main class="left" id="left"></main>
+    <aside class="viewer-card" aria-label="Beeld">
+      <div class="stage" id="stage"><svg id="beeld" viewBox="0 0 480 330" role="img" aria-label="Magnetische veldlijnen rond twee draden"></svg></div>
+      <div class="vbar"><button type="button" class="chipbtn" id="pauze" aria-pressed="false">Pauzeren</button></div>
+      <div class="legend plegend" id="legenda"></div>
+      <div class="caption" id="caption" aria-live="polite"></div>
+    </aside>
+  </div>
+
+  <template id="foto"><section class="card"><h2>In het echt: een ringspoel in een fusiereactor</h2>
+    <figure style="margin:0"><img src="foto/tokamak.webp" width="960" height="710" loading="lazy" alt="De ringvormige binnenkant van een fusiereactor, bekleed met metalen tegels" style="display:block;width:100%;height:auto;border-radius:8px">
+    <figcaption><p style="max-width:68ch">Dit is de binnenkant van de Alcator C-Mod, een tokamak in de Verenigde Staten. Grote spoelen om deze ring maken een sterk magnetisch veld dat met de ring meeloopt. Het hete gas raakt daardoor de wand zo min mogelijk.</p><p class="small">Foto: Mike Garrett, CC BY 3.0, via Wikimedia Commons. Verkleind.</p></figcaption></figure></section></template>
+  <details class="card docent uitklap">
+    <summary>Voor de docent: model en bronnen</summary>
+    <p><b>Leerstof.</b> Eerste jaar hbo en wo: superpositie, de wet van Biot-Savart, de winding op de as, magnetisch moment, de wet van Ampère in integraalvorm, dikke draad, coaxkabel, lange spoel en ringspoel, kracht tussen draden en moment op een winding. Nodig vooraf: de lorentzkracht, vectoren en een eenvoudige integraal.</p>
+    <p><b>Model.</b> Constante stromen in vacuüm. Draden en spoelen zijn oneindig lang, tenzij er iets anders staat. In de dikke draad en de mantel is de stroom gelijk verdeeld. Magnetische materialen doen niet mee.</p>
+    <p><b>Beeld.</b> De veldlijnen van de twee draden zijn lijnen van gelijke vectorpotentiaal, met gelijke stappen. Hun dichtheid hoort dus bij de sterkte van het veld. De veldlijnen van de winding zijn berekend met Biot-Savart in een vlak door de as. De pijl in het meetpunt en de pijlen langs de kring hebben een logaritmische lengte. De winding is schuin van opzij getekend.</p>
+    <p><b>Nakijken.</b> Antwoorden mogen 2 % afwijken. Afgeronde antwoorden vanaf twee cijfers zijn ook goed.</p>
+    <p><b>Bronnen.</b> Achtergrond en extra opgaven (Engels): <a href="https://openstax.org/details/books/university-physics-volume-2">OpenStax University Physics, deel 2</a>. De teksten en opgaven in dit lab zijn zelf geschreven. Natuurconstanten: <a href="https://physics.nist.gov/cuu/Constants/">NIST CODATA</a>.</p>
+  </details>
+</div>
+
+<!-- over-dit-onderdeel: gemaakt door tools/over_onderdeel.py -->
+<details class="over-onderdeel" style="max-width:68ch;margin:32px auto 16px;padding:0 16px;font-size:15px;line-height:1.5;color:#4a5568">
+<summary style="cursor:pointer;padding:12px 0">Over dit onderdeel</summary>
+<p>Biot-Savart, wet van Ampère, rechte draad, winding, solenoïde, toroïde, coaxkabel, kracht tussen draden, magnetisch moment, draaimoment. Elektromagnetisme voor het eerste jaar hbo/wo.</p>
+<p>Hoger onderwijs · Elektromagnetisme</p>
+<p>Wat je hier leert:</p>
+<ul><li>Je kunt magnetische velden van rechte draden berekenen en optellen.</li><li>Je kunt met Biot-Savart het veld van een winding of boog bepalen.</li><li>Je kunt de wet van Ampère toepassen op een gesloten kring.</li><li>Je kunt het veld in en buiten een dikke draad en coaxkabel berekenen.</li><li>Je kunt het veld in een lange spoel en een ringspoel berekenen.</li><li>Je kunt krachten tussen draden en het moment op een winding berekenen.</li></ul>
+<p>Wat je ziet:</p>
+<ul><li>Magnetische veldlijnen rond twee stroomdraden</li><li>Een winding waarvan de stukjes draad elk een bijdrage aan het veld geven</li><li>Een gesloten kring om stroomdraden met het veld langs de kring</li><li>Een lange spoel in doorsnede met een rechthoekige kring</li></ul>
+<p>Verwante onderdelen:</p>
+<ul><li><a href="../../hoger-onderwijs/wet-van-gauss/index.html">Wet van Gauss</a></li><li><a href="../../hoger-onderwijs/potentiaal-en-condensator/index.html">Potentiaal en condensatoren</a></li><li><a href="../../hoger-onderwijs/inductie-en-zelfinductie/index.html">Inductie en zelfinductie</a></li><li><a href="../../hoger-onderwijs/wisselstroom-complex/index.html">Wisselstroom met complexe getallen</a></li><li><a href="../../hoger-onderwijs/maxwell-en-golven/index.html">Maxwell en elektromagnetische golven</a></li></ul>
+</details>
+<!-- /over-dit-onderdeel -->
+<script type="module" src="lab.js"></script>
+<script src="../../terug.js" defer></script>
+</body>
+</html>

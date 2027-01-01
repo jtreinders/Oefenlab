@@ -145,6 +145,42 @@
     "Isothermen van Van der Waals met het gebied van vloeistof en gas",
     "Het kookdiagram van benzeen en tolueen met de hefboomregel"
   ],
+  "hoger-onderwijs/wet-van-gauss/index.html": [
+    "Veldlijnen van twee ladingen met een gesloten vlak eromheen",
+    "Een geladen staaf waarvan de bijdragen stuk voor stuk worden opgeteld",
+    "Een geladen bol en een lange draad met het veld tegen de afstand",
+    "Een metalen kooi in een elektrisch veld: binnenin is het veld nul"
+  ],
+  "hoger-onderwijs/potentiaal-en-condensator/index.html": [
+    "Lijnen van gelijke potentiaal rond twee ladingen",
+    "De potentiaal en het veld langs een lijn, met de raaklijn",
+    "Een plaatcondensator met een diëlektricum tussen de platen",
+    "Drie condensatoren in serie en parallel met spanning en lading"
+  ],
+  "hoger-onderwijs/magnetisch-veld-van-stromen/index.html": [
+    "Magnetische veldlijnen rond twee stroomdraden",
+    "Een winding waarvan de stukjes draad elk een bijdrage aan het veld geven",
+    "Een gesloten kring om stroomdraden met het veld langs de kring",
+    "Een lange spoel in doorsnede met een rechthoekige kring"
+  ],
+  "hoger-onderwijs/inductie-en-zelfinductie/index.html": [
+    "Een staaf die over rails door een magnetisch veld beweegt",
+    "Een ring met een veranderend veld en de grafieken van veld en spanning",
+    "Een RL-kring met de stroom tegen de tijd",
+    "Een LC-kring waarin de energie heen en weer gaat"
+  ],
+  "hoger-onderwijs/wisselstroom-complex/index.html": [
+    "Draaiende fasoren met de bijbehorende sinusgrafieken",
+    "Een RLC-schakeling met de impedantie in het complexe vlak",
+    "De resonantiekromme van een serieschakeling",
+    "Een RC-filter met de overdracht in decibel"
+  ],
+  "hoger-onderwijs/maxwell-en-golven/index.html": [
+    "Een elektromagnetische golf met het elektrische en het magnetische veld",
+    "Een condensator die oplaadt met een magnetisch veld tussen de platen",
+    "De vier wetten van Maxwell, elk met een klein beeld",
+    "Licht dat tegen een zonnezeil duwt"
+  ],
   "natuurkunde/arbeid-en-energie/index.html": [
     "Een slee die aan een schuin touw wordt voortgetrokken, met de kracht en het deel langs de grond",
     "Een karretje op een heuvel, met staven voor zwaarte-energie, bewegingsenergie en warmte",
