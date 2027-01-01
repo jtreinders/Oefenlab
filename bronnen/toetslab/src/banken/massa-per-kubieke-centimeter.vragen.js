@@ -2,7 +2,7 @@
    Eigen vragen bij het lab. Velden: zie banken/LEESMIJ.txt.
    Geen hoofdstuknummers en geen tekst uit een methode. */
 TOETSLAB.add({
- id:'dichtheid', vak:'natuurkunde', titel:"Dichtheid", jaren:[1,2], niveaus:["vmbo-bk", "vmbo-kgt", "havo"],
+ id:'massa-per-kubieke-centimeter', vak:'natuurkunde', titel:"Dichtheid", jaren:[1,2], niveaus:["vmbo-bk", "vmbo-kgt", "havo"],
  omschrijving:"Groot of zwaar, gram per kubusje, drijven en zinken en rekenen met ρ = m : V.",
  leerdoelen:[
   {id:'vergelijken',t:"Je kunt uitleggen dat groot niet hetzelfde is als zwaar en stoffen eerlijk vergelijken.",lab:["../natuurkunde/dichtheid/index.html?tab=uitleg", "Oefen dit bij Dichtheid"]},

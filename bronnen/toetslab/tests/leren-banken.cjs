@@ -13,7 +13,7 @@ const html=lees('toetslab/toetslab.html');
 const BANKEN={
   // Labs zonder oefentoets (1-1-2027)
   'basketbal-spelregels':'lichamelijke-opvoeding','bewegingsanalyse-sport':'lichamelijke-opvoeding','oefenen-in-binas':'natuurkunde','papieren-brug':'techniek','koken-bruin-bakken':'koken',
-  'dichtheid':'natuurkunde','koken-het-ei':'koken','koken-emulsies-en-schuim':'koken','engels-literatuurgeschiedenis':'engels','rekenen-met-formules':'natuurkunde',
+  'massa-per-kubieke-centimeter':'natuurkunde','koken-het-ei':'koken','koken-emulsies-en-schuim':'koken','engels-literatuurgeschiedenis':'engels','rekenen-met-formules':'natuurkunde',
   'fotosynthese':'biologie','frans-literaire-begrippen':'frans','frans-literatuurgeschiedenis':'frans','fronten-en-klimaatverandering':'aardrijkskunde','frans-teksten-door-de-eeuwen':'frans',
   'grenzen-door-de-tijd':'geschiedenis','handbal-spelregels':'lichamelijke-opvoeding','grondstoffen-en-wereldhandel':'aardrijkskunde','hockey-spelregels':'lichamelijke-opvoeding','elektriciteit-in-huis':'natuurkunde',
   'industriele-revolutie':'geschiedenis','interbellum':'geschiedenis','klassiek-rekenen':'wiskunde','korfbal-spelregels':'lichamelijke-opvoeding','koude-oorlog':'geschiedenis',

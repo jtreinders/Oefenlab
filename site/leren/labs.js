@@ -870,7 +870,7 @@ window.LEREN_LABS = [
   { id: 'oefenen-in-binas', titel: 'Oefenen in Binas', vak: 'natuurkunde', bestand: '../natuurkunde/oefenen-in-binas/index.html', banken: [{ bank: 'oefenen-in-binas', ld: ['eenheden', 'voorvoegsels', 'stoffen', 'constanten', 'formules'] }] },
   { id: 'papieren-brug', titel: 'Papieren brug', vak: 'techniek', bestand: '../techniek/papieren-brug/index.html', oefen: 'tab', banken: [{ bank: 'papieren-brug', ld: ['ontwerp', 'krachten', 'vorm', 'testen'] }] },
   { id: 'koken-bruin-bakken', titel: 'Bruin bakken', vak: 'koken', bestand: '../koken/bruin-bakken/index.html', oefen: 'tab', banken: [{ bank: 'koken-bruin-bakken', ld: ['reactie', 'water', 'snel', 'veilig'] }] },
-  { id: 'dichtheid', titel: 'Dichtheid', vak: 'natuurkunde', bestand: '../natuurkunde/dichtheid/index.html', oefen: 'tab', banken: [{ bank: 'dichtheid', ld: ['vergelijken', 'kubusje', 'drijven', 'formule'] }] },
+  { id: 'dichtheid', titel: 'Dichtheid', vak: 'natuurkunde', bestand: '../natuurkunde/dichtheid/index.html', oefen: 'tab', banken: [{ bank: 'massa-per-kubieke-centimeter', ld: ['vergelijken', 'kubusje', 'drijven', 'formule'] }] },
   { id: 'koken-ei', titel: 'Het ei', vak: 'koken', bestand: '../koken/ei/index.html', oefen: 'tab', banken: [{ bank: 'koken-het-ei', ld: ['stollen', 'tijd', 'schuim'] }] },
   { id: 'koken-emulsies', titel: 'Mayonaise, room en schuim', vak: 'koken', bestand: '../koken/emulsies/index.html', oefen: 'tab', banken: [{ bank: 'koken-emulsies-en-schuim', ld: ['mengen', 'emulgator', 'mayo', 'room'] }] },
   { id: 'engelse-literatuur', titel: 'Engelse literatuur', vak: 'engels', bestand: '../engels/engelse-literatuur.html', banken: [{ bank: 'engels-literatuurgeschiedenis', ld: ['oud', 'midden', 'modern', 'werken', 'post'] }] },
