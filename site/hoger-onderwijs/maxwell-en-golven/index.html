@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html lang="nl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Maxwell en elektromagnetische golven – licht als golf | Oefenlab</title>
+<link rel="canonical" href="https://jtreinders.nl/hoger-onderwijs/maxwell-en-golven/index.html">
+<meta name="description" content="Ontdek de verplaatsingsstroom en zie hoe uit vier wetten een golf ontstaat. Met intensiteit, stralingsdruk, polarisatie en brekingsindex. Hbo en wo.">
+<link rel="stylesheet" href="../../gedeeld/oefenlab.css">
+<link rel="stylesheet" href="../../gedeeld/lab.css">
+<link rel="stylesheet" href="../../gedeeld/stappenlab.css">
+<link rel="icon" href="data:,">
+<script src="../../gedeeld/vraag-in-beeld.js"></script>
+<script src="../../gedeeld/onderwijsvisie.js" defer></script>
+</head>
+<body data-vak="natuurkunde">
+<div class="wrap">
+  <header class="top">
+    <div style="min-width:0"><h1 class="logo">Maxwell en elektromagnetische golven <small>van vier wetten naar licht</small></h1><oefenlab-visie></oefenlab-visie></div>
+    <span class="score" id="score" aria-live="polite"></span>
+    <div class="nivwrap"><span>niveau</span><div class="seg" id="niv" role="group" aria-label="Niveau"></div></div>
+    <nav class="tabs" role="tablist" aria-label="Werkvorm">
+      <button type="button" role="tab" data-tab="vrij" aria-selected="true">Vrij proberen</button>
+      <button type="button" role="tab" data-tab="uitleg" aria-selected="false">Uitleg</button>
+      <button type="button" role="tab" data-tab="oefen" aria-selected="false">Oefenen</button>
+    </nav>
+    <a class="leren-link" href="../../leren/index.html?lab=maxwell-en-golven">Zo leer je dit</a>
+  </header>
+
+  <div class="layout">
+    <main class="left" id="left"></main>
+    <aside class="viewer-card" aria-label="Beeld">
+      <div class="stage" id="stage"><svg id="beeld" viewBox="0 0 480 330" role="img" aria-label="Een elektromagnetische golf met elektrisch en magnetisch veld"></svg></div>
+      <div class="vbar"><button type="button" class="chipbtn" id="pauze" aria-pressed="false">Pauzeren</button></div>
+      <div class="legend plegend" id="legenda"></div>
+      <div class="caption" id="caption" aria-live="polite"></div>
+    </aside>
+  </div>
+
+  <template id="foto"><section class="card"><h2>In het echt: een zonnezeil</h2>
+    <figure style="margin:0"><img src="foto/zonnezeil.webp" width="1000" height="667" loading="lazy" alt="In een donkere hal ligt een groot, glimmend zeil uitgespreid op de vloer" style="display:block;width:100%;height:auto;border-radius:8px">
+    <figcaption><p style="max-width:68ch">Dit is de eerste test van het zeil voor NEA Scout, een klein ruimteschip van NASA dat op zonlicht moest varen. Het zeil van 86 m² is van heel dun, glimmend kunststof. Na de lancering in 2022 is er geen contact met het ruimteschip gekomen.</p><p class="small">Foto: NASA/MSFC/Emmett Given, publiek domein. Verkleind.</p></figcaption></figure></section></template>
+  <details class="card docent uitklap">
+    <summary>Voor de docent: model en bronnen</summary>
+    <p><b>Leerstof.</b> Eerste jaar hbo en wo: verplaatsingsstroom, de vier wetten van Maxwell in integraalvorm, de golfvergelijking en c = 1/√(μ₀·ε₀), de vlakke golf, intensiteit, stralingsdruk, polarisatie en de wet van Malus, en de golf in een niet-magnetische stof. De differentiaalvorm staat alleen bij <i>Leg me meer uit</i>.</p>
+    <p><b>Model.</b> Vlakke golven in vacuüm of in een doorzichtige stof zonder verlies. De bron straalt gelijk naar alle kanten. Bij de condensator is het veld tussen de platen homogeen. Bij het zonnezeil valt het licht loodrecht in en telt de zwaartekracht niet mee.</p>
+    <p><b>Beeld.</b> De golf is enorm vertraagd en de golflengte is niet op schaal. De lengte van de pijlen voor E en B is gelijk getekend, want de twee velden hebben een andere eenheid. Het veld van de antenne is berekend voor een trillende puntdipool. Aan de grens van de stof is de teruggekaatste golf weggelaten. Wel wordt de doorgaande golf lager, volgens 2/(1 + n).</p>
+    <p><b>Nakijken.</b> Antwoorden mogen 2 % afwijken. Afgeronde antwoorden vanaf twee cijfers zijn ook goed.</p>
+    <p><b>Bronnen.</b> Achtergrond en extra opgaven (Engels): <a href="https://openstax.org/details/books/university-physics-volume-2">OpenStax University Physics, deel 2</a>. De teksten en opgaven in dit lab zijn zelf geschreven. Natuurconstanten: <a href="https://physics.nist.gov/cuu/Constants/">NIST CODATA</a>. De intensiteit van zonlicht bij de aarde (1361 W/m²) komt uit de <a href="https://nssdc.gsfc.nasa.gov/planetary/factsheet/sunfact.html">NASA Sun Fact Sheet</a>.</p>
+  </details>
+</div>
+
+<!-- over-dit-onderdeel: gemaakt door tools/over_onderdeel.py -->
+<details class="over-onderdeel" style="max-width:68ch;margin:32px auto 16px;padding:0 16px;font-size:15px;line-height:1.5;color:#4a5568">
+<summary style="cursor:pointer;padding:12px 0">Over dit onderdeel</summary>
+<p>Wetten van Maxwell, verplaatsingsstroom, vlakke golf, dipoolstraling, Poynting, intensiteit, stralingsdruk, zonnezeil, brekingsindex, wet van Malus, polarisatie. Elektromagnetisme voor het eerste jaar hbo/wo.</p>
+<p>Hoger onderwijs · Elektromagnetisme</p>
+<p>Wat je hier leert:</p>
+<ul><li>Je kunt uitleggen wat de verplaatsingsstroom is en ermee rekenen.</li><li>Je kunt situaties koppelen aan de vier wetten van Maxwell.</li><li>Je kunt rekenen aan golflengte en velden van een elektromagnetische golf.</li><li>Je kunt intensiteit en veldsterkte van een golf berekenen.</li><li>Je kunt de stralingsdruk en de kracht van licht berekenen.</li><li>Je kunt uitleggen wat er met een golf gebeurt in een stof of een polarisatiefilter.</li></ul>
+<p>Wat je ziet:</p>
+<ul><li>Een elektromagnetische golf met het elektrische en het magnetische veld</li><li>Een condensator die oplaadt met een magnetisch veld tussen de platen</li><li>De vier wetten van Maxwell, elk met een klein beeld</li><li>Licht dat tegen een zonnezeil duwt</li></ul>
+<p>Verwante onderdelen:</p>
+<ul><li><a href="../../hoger-onderwijs/wet-van-gauss/index.html">Wet van Gauss</a></li><li><a href="../../hoger-onderwijs/potentiaal-en-condensator/index.html">Potentiaal en condensatoren</a></li><li><a href="../../hoger-onderwijs/magnetisch-veld-van-stromen/index.html">Magnetisch veld van stromen</a></li><li><a href="../../hoger-onderwijs/inductie-en-zelfinductie/index.html">Inductie en zelfinductie</a></li><li><a href="../../hoger-onderwijs/wisselstroom-complex/index.html">Wisselstroom met complexe getallen</a></li></ul>
+</details>
+<!-- /over-dit-onderdeel -->
+<script type="module" src="lab.js"></script>
+<script src="../../terug.js" defer></script>
+</body>
+</html>

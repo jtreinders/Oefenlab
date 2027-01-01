@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html lang="nl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Wet van Gauss – flux en symmetrie | Oefenlab</title>
+<link rel="canonical" href="https://jtreinders.nl/hoger-onderwijs/wet-van-gauss/index.html">
+<meta name="description" content="Tel elektrische velden op, schuif een gesloten oppervlak over ladingen en bereken het veld van een bol, een draad en een plaat. Voor hbo en wo.">
+<link rel="stylesheet" href="../../gedeeld/oefenlab.css">
+<link rel="stylesheet" href="../../gedeeld/lab.css">
+<link rel="stylesheet" href="../../gedeeld/stappenlab.css">
+<link rel="icon" href="data:,">
+<script src="../../gedeeld/vraag-in-beeld.js"></script>
+<script src="../../gedeeld/onderwijsvisie.js" defer></script>
+</head>
+<body data-vak="natuurkunde">
+<div class="wrap">
+  <header class="top">
+    <div style="min-width:0"><h1 class="logo">Wet van Gauss <small>veld, flux en symmetrie</small></h1><oefenlab-visie></oefenlab-visie></div>
+    <span class="score" id="score" aria-live="polite"></span>
+    <div class="nivwrap"><span>niveau</span><div class="seg" id="niv" role="group" aria-label="Niveau"></div></div>
+    <nav class="tabs" role="tablist" aria-label="Werkvorm">
+      <button type="button" role="tab" data-tab="vrij" aria-selected="true">Vrij proberen</button>
+      <button type="button" role="tab" data-tab="uitleg" aria-selected="false">Uitleg</button>
+      <button type="button" role="tab" data-tab="oefen" aria-selected="false">Oefenen</button>
+    </nav>
+    <a class="leren-link" href="../../leren/index.html?lab=wet-van-gauss">Zo leer je dit</a>
+  </header>
+
+  <div class="layout">
+    <main class="left" id="left"></main>
+    <aside class="viewer-card" aria-label="Beeld">
+      <div class="stage" id="stage"><svg id="beeld" viewBox="0 0 480 330" role="img" aria-label="Een gesloten oppervlak om een elektrische lading"></svg></div>
+      <div class="vbar"><button type="button" class="chipbtn" id="pauze" aria-pressed="false">Pauzeren</button></div>
+      <div class="legend plegend" id="legenda"></div>
+      <div class="caption" id="caption" aria-live="polite"></div>
+    </aside>
+  </div>
+
+  <template id="foto"><section class="card"><h2>In het echt: een kooi van metaal</h2>
+    <figure style="margin:0"><img src="foto/kooi.webp" width="920" height="610" loading="lazy" alt="Mensen staan in een kooi van gaas, terwijl grote vonken op de kooi inslaan" style="display:block;width:100%;height:auto;border-radius:8px">
+    <figcaption><p style="max-width:68ch">De vonken van een teslaspoel slaan in op een kooi van metaalgaas. De lading blijft aan de buitenkant van de kooi. Binnenin is het veld bijna nul, dus de mensen merken er niets van. Zo’n kooi heet een kooi van Faraday.</p><p class="small">Foto: Raymond “Peaceray” Leonard, CC BY 3.0, via Wikimedia Commons. Verkleind en bijgesneden. Gezichten zijn onherkenbaar gemaakt.</p></figcaption></figure></section></template>
+  <details class="card docent uitklap">
+    <summary>Voor de docent: model en bronnen</summary>
+    <p><b>Leerstof.</b> Eerste jaar hbo en wo: superpositie, ladingsverdelingen, flux, de wet van Gauss in integraalvorm, en geleiders in rust. Nodig vooraf: de wet van Coulomb, vectoren en een eenvoudige integraal. De differentiaalvorm staat alleen bij <i>Leg me meer uit</i>.</p>
+    <p><b>Model.</b> Statische ladingen in vacuüm. Draad en platen zijn oneindig lang of groot, de bol is precies rond en gelijkmatig geladen. Geleiders zijn volledig in rust.</p>
+    <p><b>Beeld.</b> Alle beelden zijn doorsneden. De veldlijnen zijn berekend met het veld van puntladingen in de ruimte. Omdat je een plat vlak ziet, mag je de lijnen niet tellen om de flux te vinden. De lengte van de pijlen langs het oppervlak loopt met de wortel van de veldsterkte, zodat ook zwakke velden zichtbaar blijven. De tijd waarin lading zich verdeelt, is enorm vertraagd.</p>
+    <p><b>Nakijken.</b> Antwoorden mogen 2 % afwijken. Afgeronde antwoorden vanaf twee cijfers zijn ook goed.</p>
+    <p><b>Bronnen.</b> Achtergrond en extra opgaven (Engels): <a href="https://openstax.org/details/books/university-physics-volume-2">OpenStax University Physics, deel 2</a>. De teksten en opgaven in dit lab zijn zelf geschreven. Natuurconstanten: <a href="https://physics.nist.gov/cuu/Constants/">NIST CODATA</a>.</p>
+  </details>
+</div>
+
+<!-- over-dit-onderdeel: gemaakt door tools/over_onderdeel.py -->
+<details class="over-onderdeel" style="max-width:68ch;margin:32px auto 16px;padding:0 16px;font-size:15px;line-height:1.5;color:#4a5568">
+<summary style="cursor:pointer;padding:12px 0">Over dit onderdeel</summary>
+<p>Elektrisch veld, superpositie, flux, wet van Gauss, geladen bol, lijnlading, vlaklading, geleider, kooi van Faraday. Elektromagnetisme voor het eerste jaar hbo/wo.</p>
+<p>Hoger onderwijs · Elektromagnetisme</p>
+<p>Wat je hier leert:</p>
+<ul><li>Je kunt elektrische velden van ladingen als vectoren optellen.</li><li>Je kunt de elektrische flux door een vlak berekenen.</li><li>Je kunt de wet van Gauss gebruiken om flux en omsloten lading te bepalen.</li><li>Je kunt het veld in en buiten een geladen bol berekenen.</li><li>Je kunt het veld van een lange draad en een groot vlak berekenen.</li><li>Je kunt uitleggen waar lading en veld zitten bij een geleider in rust.</li></ul>
+<p>Wat je ziet:</p>
+<ul><li>Veldlijnen van twee ladingen met een gesloten vlak eromheen</li><li>Een geladen staaf waarvan de bijdragen stuk voor stuk worden opgeteld</li><li>Een geladen bol en een lange draad met het veld tegen de afstand</li><li>Een metalen kooi in een elektrisch veld: binnenin is het veld nul</li></ul>
+<p>Verwante onderdelen:</p>
+<ul><li><a href="../../hoger-onderwijs/potentiaal-en-condensator/index.html">Potentiaal en condensatoren</a></li><li><a href="../../hoger-onderwijs/magnetisch-veld-van-stromen/index.html">Magnetisch veld van stromen</a></li><li><a href="../../hoger-onderwijs/inductie-en-zelfinductie/index.html">Inductie en zelfinductie</a></li><li><a href="../../hoger-onderwijs/wisselstroom-complex/index.html">Wisselstroom met complexe getallen</a></li><li><a href="../../hoger-onderwijs/maxwell-en-golven/index.html">Maxwell en elektromagnetische golven</a></li></ul>
+</details>
+<!-- /over-dit-onderdeel -->
+<script type="module" src="lab.js"></script>
+<script src="../../terug.js" defer></script>
+</body>
+</html>

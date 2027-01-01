@@ -333,7 +333,8 @@ const LABS = [
   hoger('Additie aan alkenen', 'additie'),
   hoger('Aromatische substitutie', 'aromatische-substitutie'),
   hoger('Orbitalen en elektronenconfiguratie', 'orbitallab'),
-  ...[['Kinetische gastheorie', 'kinetische-gastheorie'], ['Kringprocessen', 'kringprocessen'], ['Entropie', 'entropie'], ['Fasediagrammen', 'fasediagrammen']].map(([naam, map]) => ({
+  ...[['Kinetische gastheorie', 'kinetische-gastheorie'], ['Kringprocessen', 'kringprocessen'], ['Entropie', 'entropie'], ['Fasediagrammen', 'fasediagrammen'],
+    ['Wet van Gauss', 'wet-van-gauss'], ['Potentiaal en condensatoren', 'potentiaal-en-condensator'], ['Magnetisch veld van stromen', 'magnetisch-veld-van-stromen'], ['Inductie en zelfinductie', 'inductie-en-zelfinductie'], ['Wisselstroom met complexe getallen', 'wisselstroom-complex'], ['Maxwell en elektromagnetische golven', 'maxwell-en-golven']].map(([naam, map]) => ({
     naam, vak: 'hoger onderwijs', pagina: `hoger-onderwijs/${map}/index.html`,
     stappen: async () => (await laad(`site/hoger-onderwijs/${map}/uitleg.js`)).WALK.map(w => w.id),
     hulp: async () => (await laad(`site/hoger-onderwijs/${map}/uitleghulp.js`)).HULP })),

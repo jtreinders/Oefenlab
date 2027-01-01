@@ -470,6 +470,18 @@ window.LEREN_LABS = [
     banken: [{ bank: 'entropie', ld: ['tellen', 'bronnen', 'warm', 'gas', 'grens', 'verlies'] }] },
   { id: 'fasediagrammen', titel: 'Fasediagrammen', vak: 'hoger-onderwijs', bestand: '../hoger-onderwijs/fasediagrammen/index.html', oefen: 'tab',
     banken: [{ bank: 'fasediagrammen', ld: ['lezen', 'dampdruk', 'gibbs', 'waals', 'vrijheid', 'mengsel'] }] },
+  { id: 'wet-van-gauss', titel: 'Wet van Gauss', vak: 'hoger-onderwijs', bestand: '../hoger-onderwijs/wet-van-gauss/index.html', oefen: 'tab',
+    banken: [{ bank: 'wet-van-gauss', ld: ['veld', 'flux', 'gauss', 'bol', 'lijn', 'geleider'] }] },
+  { id: 'potentiaal-en-condensator', titel: 'Potentiaal en condensatoren', vak: 'hoger-onderwijs', bestand: '../hoger-onderwijs/potentiaal-en-condensator/index.html', oefen: 'tab',
+    banken: [{ bank: 'potentiaal-en-condensator', ld: ['potentiaal', 'arbeid', 'helling', 'capaciteit', 'schakelen', 'energie'] }] },
+  { id: 'magnetisch-veld-van-stromen', titel: 'Magnetisch veld van stromen', vak: 'hoger-onderwijs', bestand: '../hoger-onderwijs/magnetisch-veld-van-stromen/index.html', oefen: 'tab',
+    banken: [{ bank: 'magnetisch-veld-van-stromen', ld: ['draad', 'biot', 'ampere', 'dik', 'spoel', 'kracht'] }] },
+  { id: 'inductie-en-zelfinductie', titel: 'Inductie en zelfinductie', vak: 'hoger-onderwijs', bestand: '../hoger-onderwijs/inductie-en-zelfinductie/index.html', oefen: 'tab',
+    banken: [{ bank: 'inductie-en-zelfinductie', ld: ['faraday', 'lenz', 'bewegen', 'zelfinductie', 'rl', 'energie'] }] },
+  { id: 'wisselstroom-complex', titel: 'Wisselstroom met complexe getallen', vak: 'hoger-onderwijs', bestand: '../hoger-onderwijs/wisselstroom-complex/index.html', oefen: 'tab',
+    banken: [{ bank: 'wisselstroom-complex', ld: ['fasor', 'impedantie', 'serie', 'resonantie', 'filter', 'vermogen'] }] },
+  { id: 'maxwell-en-golven', titel: 'Maxwell en elektromagnetische golven', vak: 'hoger-onderwijs', bestand: '../hoger-onderwijs/maxwell-en-golven/index.html', oefen: 'tab',
+    banken: [{ bank: 'maxwell-en-golven', ld: ['verplaatsing', 'wetten', 'golf', 'energie', 'druk', 'medium'] }] },
 
   /* ---------- rekenen (de labs "Rekenen, …"; data-vak wiskunde) ---------- */
   { id: 'rekenen-hele-getallen', titel: 'Rekenen, Hele getallen', vak: 'wiskunde', bestand: '../rekenen/hele-getallen.html',

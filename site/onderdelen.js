@@ -128,7 +128,8 @@ window.VAKKEN = [
     { id: "atoombouw", naam: "Atoombouw", icoon: "deeltjes", groep: "Hoger onderwijs" },
     { id: "digitale-techniek", naam: "Digitale techniek", icoon: "rekenmachine", groep: "Hoger onderwijs" },
     { id: "mechanica", naam: "Mechanica", icoon: "balans", groep: "Hoger onderwijs" },
-    { id: "thermodynamica", naam: "Thermodynamica", icoon: "druppel", groep: "Hoger onderwijs" }
+    { id: "thermodynamica", naam: "Thermodynamica", icoon: "druppel", groep: "Hoger onderwijs" },
+    { id: "elektromagnetisme", naam: "Elektromagnetisme", icoon: "bliksem", groep: "Hoger onderwijs" }
   ]},
   { id: "toetslab", naam: "Oefentoetsen", kleur: "#16233b", onderwerpen: [
     { id: "toetsen", naam: "Alle vakken", icoon: "ster" }
@@ -3483,6 +3484,60 @@ window.ONDERDELEN = [
     tekst: "Sleep door het diagram van water en CO₂, van tripelpunt tot kritiek punt en destillatie.", zoektekst: "Fasediagram, tripelpunt, kritiek punt, superkritisch, dampdruk, Clausius-Clapeyron, Gibbsenergie, Van der Waals, faseregel, Raoult, hefboomregel en destillatie. Thermodynamica voor het eerste jaar hbo/wo.",
     plaatje: "img/fasediagrammen.jpg",
     bestand: "hoger-onderwijs/fasediagrammen/index.html"
+  },
+  {
+    vak: "hoger-onderwijs", onderwerp: "elektromagnetisme",
+    titel: "Wet van Gauss",
+    schooltype: "hoger", bouw: "geen",
+    soort: "Lab", kwaliteitsstatus: "ontwikkeling",
+    tekst: "Tel velden op, sleep een gesloten vlak om ladingen en bereken het veld van bol, draad en plaat.", zoektekst: "Elektrisch veld, superpositie, flux, wet van Gauss, geladen bol, lijnlading, vlaklading, geleider, kooi van Faraday. Elektromagnetisme voor het eerste jaar hbo/wo.",
+    plaatje: "img/wet-van-gauss.jpg",
+    bestand: "hoger-onderwijs/wet-van-gauss/index.html"
+  },
+  {
+    vak: "hoger-onderwijs", onderwerp: "elektromagnetisme",
+    titel: "Potentiaal en condensatoren",
+    schooltype: "hoger", bouw: "geen",
+    soort: "Lab", kwaliteitsstatus: "ontwikkeling",
+    tekst: "Van hoogtelijnen van spanning naar platen, diëlektricum, serie en parallel, en energie.", zoektekst: "Elektrische potentiaal, arbeid, equipotentiaallijnen, gradiënt, capaciteit, plaatcondensator, diëlektricum, serie, parallel, energie, coaxkabel. Elektromagnetisme voor het eerste jaar hbo/wo.",
+    plaatje: "img/potentiaal-en-condensator.jpg",
+    bestand: "hoger-onderwijs/potentiaal-en-condensator/index.html"
+  },
+  {
+    vak: "hoger-onderwijs", onderwerp: "elektromagnetisme",
+    titel: "Magnetisch veld van stromen",
+    schooltype: "hoger", bouw: "geen",
+    soort: "Lab", kwaliteitsstatus: "ontwikkeling",
+    tekst: "Verschuif stroomdraden, loop een kring met Ampère en bouw een spoel. Hoe sterk is het veld?", zoektekst: "Biot-Savart, wet van Ampère, rechte draad, winding, solenoïde, toroïde, coaxkabel, kracht tussen draden, magnetisch moment, draaimoment. Elektromagnetisme voor het eerste jaar hbo/wo.",
+    plaatje: "img/magnetisch-veld-van-stromen.jpg",
+    bestand: "hoger-onderwijs/magnetisch-veld-van-stromen/index.html"
+  },
+  {
+    vak: "hoger-onderwijs", onderwerp: "elektromagnetisme",
+    titel: "Inductie en zelfinductie",
+    schooltype: "hoger", bouw: "geen",
+    soort: "Lab", kwaliteitsstatus: "ontwikkeling",
+    tekst: "Laat de flux veranderen en volg spanning, stroom, kracht en energie, tot en met de LC-kring.", zoektekst: "Wet van Faraday, wet van Lenz, inductiespanning, staaf op rails, generator, zelfinductie, RL-kring, tijdconstante, transformator, LC-kring, energiedichtheid. Elektromagnetisme voor het eerste jaar hbo/wo.",
+    plaatje: "img/inductie-en-zelfinductie.jpg",
+    bestand: "hoger-onderwijs/inductie-en-zelfinductie/index.html"
+  },
+  {
+    vak: "hoger-onderwijs", onderwerp: "elektromagnetisme",
+    titel: "Wisselstroom met complexe getallen",
+    schooltype: "hoger", bouw: "geen",
+    soort: "Lab", kwaliteitsstatus: "ontwikkeling",
+    tekst: "Draai aan fasoren en impedanties: van spoel en condensator tot resonantie, filter en vermogen.", zoektekst: "Fasor, complexe getallen, impedantie, reactantie, RLC-kring, resonantie, kwaliteitsfactor, RC-filter, kantelfrequentie, decibel, blindvermogen, cos phi. Elektromagnetisme voor het eerste jaar hbo/wo.",
+    plaatje: "img/wisselstroom-complex.jpg",
+    bestand: "hoger-onderwijs/wisselstroom-complex/index.html"
+  },
+  {
+    vak: "hoger-onderwijs", onderwerp: "elektromagnetisme",
+    titel: "Maxwell en elektromagnetische golven",
+    schooltype: "hoger", bouw: "geen",
+    soort: "Lab", kwaliteitsstatus: "ontwikkeling",
+    tekst: "Van een opladende condensator naar licht: vier wetten, golven, stralingsdruk en polarisatie.", zoektekst: "Wetten van Maxwell, verplaatsingsstroom, vlakke golf, dipoolstraling, Poynting, intensiteit, stralingsdruk, zonnezeil, brekingsindex, wet van Malus, polarisatie. Elektromagnetisme voor het eerste jaar hbo/wo.",
+    plaatje: "img/maxwell-en-golven.jpg",
+    bestand: "hoger-onderwijs/maxwell-en-golven/index.html"
   },
   {
     vak: "scheikunde", onderwerp: "zuren-basen",

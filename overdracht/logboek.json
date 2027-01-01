@@ -16042,30 +16042,6 @@
     ]
   },
   {
-    "id": "mechanica-hoger-onderwijs-nieuw",
-    "publicatiedatum": null,
-    "titel": "Zes nieuwe labs: mechanica voor hbo en wo",
-    "omschrijving": "Reken aan loopings en raketten, lees energiediagrammen, laat vormen rollen, teken de M-lijn van een balk en ontdek waarom een dubbele slinger chaotisch is. De zes labs gaan over bewegingsvergelijkingen, potentiële energie, draaien, statica, sterkteleer en Lagrange. Elk lab heeft een oefentoets.",
-    "vak": "hoger-onderwijs",
-    "lab": "hoger-onderwijs/bewegingsvergelijkingen/index.html",
-    "onderdeel": null,
-    "url": null,
-    "type": "nieuw",
-    "prs": [
-      2967
-    ],
-    "status": "concept",
-    "publicatiebewijs": null,
-    "bewijsbestanden": [
-      "hoger-onderwijs/bewegingsvergelijkingen/index.html",
-      "hoger-onderwijs/potentiele-energie/index.html",
-      "hoger-onderwijs/rotatie/index.html",
-      "hoger-onderwijs/statica/index.html",
-      "hoger-onderwijs/sterkteleer/index.html",
-      "hoger-onderwijs/trillingen-en-lagrange/index.html"
-    ]
-  },
-  {
     "id": "tactiek-volleybal-opstellingsfout",
     "publicatiedatum": null,
     "titel": "Volleybal: de nieuwe regel voor de opstelling",
@@ -16104,6 +16080,30 @@
       "toetslab/banken/kans.vragen.js",
       "toetslab/banken/procenten.vragen.js",
       "toetslab/banken/gelijkvormigheid.vragen.js"
+    ]
+  },
+  {
+    "id": "mechanica-hoger-onderwijs-nieuw",
+    "publicatiedatum": null,
+    "titel": "Zes nieuwe labs: mechanica voor hbo en wo",
+    "omschrijving": "Reken aan loopings en raketten, lees energiediagrammen, laat vormen rollen, teken de M-lijn van een balk en ontdek waarom een dubbele slinger chaotisch is. De zes labs gaan over bewegingsvergelijkingen, potentiële energie, draaien, statica, sterkteleer en Lagrange. Elk lab heeft een oefentoets.",
+    "vak": "hoger-onderwijs",
+    "lab": "hoger-onderwijs/bewegingsvergelijkingen/index.html",
+    "onderdeel": null,
+    "url": null,
+    "type": "nieuw",
+    "prs": [
+      2967
+    ],
+    "status": "concept",
+    "publicatiebewijs": null,
+    "bewijsbestanden": [
+      "hoger-onderwijs/bewegingsvergelijkingen/index.html",
+      "hoger-onderwijs/potentiele-energie/index.html",
+      "hoger-onderwijs/rotatie/index.html",
+      "hoger-onderwijs/statica/index.html",
+      "hoger-onderwijs/sterkteleer/index.html",
+      "hoger-onderwijs/trillingen-en-lagrange/index.html"
     ]
   },
   {
@@ -18486,6 +18486,36 @@
     "bewijsbestanden": [
       "geschiedenis/opstand-en-republiek/index.html",
       "geschiedenis/opstand-en-republiek/kern.js"
+    ]
+  },
+  {
+    "id": "elektromagnetisme-hoger-onderwijs-nieuw",
+    "publicatiedatum": null,
+    "titel": "Nieuw: elektromagnetisme voor hbo en wo",
+    "omschrijving": "Zes nieuwe labs bij Hoger onderwijs: Wet van Gauss, Potentiaal en condensatoren, Magnetisch veld van stromen, Inductie en zelfinductie, Wisselstroom met complexe getallen, en Maxwell en elektromagnetische golven. Verschuif ladingen en stroomdraden, draai aan fasoren en volg een golf. Met uitleg in stappen, rekenopgaven en oefentoetsen voor het eerste jaar.",
+    "vak": "hoger-onderwijs",
+    "lab": "hoger-onderwijs/maxwell-en-golven/index.html",
+    "onderdeel": null,
+    "url": null,
+    "type": "nieuw",
+    "prs": [
+      2966
+    ],
+    "status": "concept",
+    "publicatiebewijs": null,
+    "bewijsbestanden": [
+      "hoger-onderwijs/wet-van-gauss/index.html",
+      "hoger-onderwijs/wet-van-gauss/kern.js",
+      "hoger-onderwijs/potentiaal-en-condensator/index.html",
+      "hoger-onderwijs/potentiaal-en-condensator/kern.js",
+      "hoger-onderwijs/magnetisch-veld-van-stromen/index.html",
+      "hoger-onderwijs/magnetisch-veld-van-stromen/kern.js",
+      "hoger-onderwijs/inductie-en-zelfinductie/index.html",
+      "hoger-onderwijs/inductie-en-zelfinductie/kern.js",
+      "hoger-onderwijs/wisselstroom-complex/index.html",
+      "hoger-onderwijs/wisselstroom-complex/kern.js",
+      "hoger-onderwijs/maxwell-en-golven/index.html",
+      "hoger-onderwijs/maxwell-en-golven/kern.js"
     ]
   },
   {
