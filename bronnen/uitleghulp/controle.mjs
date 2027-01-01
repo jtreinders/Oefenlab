@@ -329,6 +329,10 @@ const LABS = [
   hoger('Additie aan alkenen', 'additie'),
   hoger('Aromatische substitutie', 'aromatische-substitutie'),
   hoger('Orbitalen en elektronenconfiguratie', 'orbitallab'),
+  ...[['Kinetische gastheorie', 'kinetische-gastheorie'], ['Kringprocessen', 'kringprocessen'], ['Entropie', 'entropie'], ['Fasediagrammen', 'fasediagrammen']].map(([naam, map]) => ({
+    naam, vak: 'hoger onderwijs', pagina: `hoger-onderwijs/${map}/index.html`,
+    stappen: async () => (await laad(`site/hoger-onderwijs/${map}/uitleg.js`)).WALK.map(w => w.id),
+    hulp: async () => (await laad(`site/hoger-onderwijs/${map}/uitleghulp.js`)).HULP })),
   /* Logische schakelingen: per niveau eigen stappen in WALK en eigen teksten. Digitale techniek = niveau 3. */
   ...[['Logische schakelingen, Systeembord', 'sb', 'HULP1'], ['Logische schakelingen, Booleaanse algebra', 'ba', 'HULP2']].map(([naam, voor, sleutel]) => ({ naam, vak: 'techniek', pagina: 'techniek/logische-schakelingen/index.html',
     stappen: () => alle(stuk(lees('site/techniek/logische-schakelingen/index.html'), 'const WALK = {', 'const NASLAG'), new RegExp(`\\{id: '(${voor}-[^']+)', t:`, 'g')),

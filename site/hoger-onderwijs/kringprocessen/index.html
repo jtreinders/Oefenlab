@@ -1,0 +1,100 @@
+<!DOCTYPE html>
+<html lang="nl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Kringprocessen: eerste hoofdwet en rendement | Oefenlab</title>
+<link rel="canonical" href="https://jtreinders.nl/hoger-onderwijs/kringprocessen/index.html">
+<meta name="description" content="Druk een gas samen en volg warmte en arbeid in het (p,V)-diagram. Reken aan de eerste hoofdwet en de kringprocessen van Carnot, Stirling, Otto en Diesel.">
+<link rel="stylesheet" href="../../gedeeld/oefenlab.css">
+<link rel="stylesheet" href="../../gedeeld/lab.css">
+<link rel="stylesheet" href="../../gedeeld/stappenlab.css">
+<link rel="icon" href="data:,">
+<script src="../../gedeeld/vraag-in-beeld.js"></script>
+<script src="../../gedeeld/onderwijsvisie.js" defer></script>
+</head>
+<body data-vak="natuurkunde">
+<div class="wrap">
+  <header class="top">
+    <div style="min-width:0"><h1 class="logo">Kringprocessen <small>arbeid, warmte en rendement</small></h1><oefenlab-visie></oefenlab-visie></div>
+    <span class="score" id="score" aria-live="polite"></span>
+    <div class="nivwrap"><span>niveau</span><div class="seg" id="niv" role="group" aria-label="Niveau"></div></div>
+    <nav class="tabs" role="tablist" aria-label="Werkvorm">
+      <button type="button" role="tab" data-tab="vrij" aria-selected="true">Vrij proberen</button>
+      <button type="button" role="tab" data-tab="uitleg" aria-selected="false">Uitleg</button>
+      <button type="button" role="tab" data-tab="oefen" aria-selected="false">Oefenen</button>
+    </nav>
+    <a class="leren-link" href="../../leren/index.html?lab=kringprocessen">Zo leer je dit</a>
+  </header>
+
+  <div class="layout">
+    <main class="left" id="left"></main>
+    <aside class="viewer-card" aria-label="Beeld">
+      <div class="stage" id="stage"><svg id="beeld" viewBox="0 0 480 330" role="img" aria-label="Een cilinder met gas naast een diagram van druk en volume"></svg></div>
+      <div class="vbar"><button type="button" class="chipbtn" id="pauze" aria-pressed="false">Pauzeren</button></div>
+      <div class="legend plegend" id="legenda"></div>
+      <div class="caption" id="caption" aria-live="polite"></div>
+    </aside>
+  </div>
+
+  <details class="card docent uitklap">
+    <summary>Voor de docent: model en bronnen</summary>
+    <p><b>Leerstof.</b> Eerste jaar hbo en wo, thermodynamica: arbeid als oppervlakte, eerste hoofdwet, toestandsfunctie en weg, isobaar, isochoor, isotherm en adiabaat, kringprocessen, rendement en COP. De bouw van echte motoren staat bij <a href="../../techniek/motorenlab/index.html">Verbrandingsmotor</a>.</p>
+    <p><b>Afspraak over het teken.</b> W is de arbeid die het gas verricht: ΔU = Q − W. In veel scheikundeboeken is W de arbeid op het gas. Dan staat er ΔU = Q + W. Spreek met je studenten af welke afspraak geldt.</p>
+    <p><b>Model.</b> Ideaal gas met een vaste warmtecapaciteit. Alle stappen verlopen quasistatisch en zonder wrijving. Bij Otto en Diesel is het gas lucht (f = 5) en wordt de verbranding vervangen door warmte van buiten. Echte motoren halen daardoor een veel lager rendement. De stirlingmotor heeft hier geen regenerator. Met een ideale regenerator is het rendement gelijk aan dat van Carnot.</p>
+    <p><b>Beeld.</b> De bewegingen zijn sterk vertraagd. Elke stap duurt even lang. De moleculen in de cilinder zijn schematisch.</p>
+    <p><b>Nakijken.</b> Antwoorden mogen een paar procent afwijken. 1 kPa·L is precies 1 J.</p>
+  </details>
+</div>
+
+<!-- over-dit-onderdeel: gemaakt door tools/over_onderdeel.py -->
+<details class="over-onderdeel" style="max-width:68ch;margin:32px auto 16px;padding:0 16px;font-size:15px;line-height:1.5;color:#4a5568">
+<summary style="cursor:pointer;padding:12px 0">Over dit onderdeel</summary>
+<p>Eerste hoofdwet, arbeid als oppervlakte, isobaar, isochoor, isotherm, adiabaat, kringproces, rendement, Carnot, Stirling, Otto, Diesel, warmtepomp, koelkast en COP. Thermodynamica voor het eerste jaar hbo/wo.</p>
+<p>Hoger onderwijs · Thermodynamica</p>
+<p>Wat je hier leert:</p>
+<ul><li>Je kunt de arbeid door een gas bepalen uit een (p,V)-diagram.</li><li>Je kunt rekenen met de eerste hoofdwet: ΔU = Q − W.</li><li>Je kunt rekenen aan een isotherme en een adiabatische verandering.</li><li>Je kunt warmte, arbeid en rendement van een kringproces berekenen.</li><li>Je kunt het rendement van een motor vergelijken met het maximum van Carnot.</li><li>Je kunt de COP van een koelkast en een warmtepomp berekenen.</li></ul>
+<p>Wat je ziet:</p>
+<ul><li>Een cilinder met een bewegende zuiger naast een (p,V)-diagram</li><li>De kringprocessen van Carnot, Stirling, Otto en Diesel met de warmte per stap</li><li>Twee wegen tussen dezelfde toestanden met verschillende arbeid</li><li>De energiestromen van een motor en een warmtepomp</li></ul>
+<p>Verwante onderdelen:</p>
+<ul><li><a href="../../hoger-onderwijs/kinetische-gastheorie/index.html">Kinetische gastheorie</a></li><li><a href="../../hoger-onderwijs/entropie/index.html">Entropie</a></li><li><a href="../../hoger-onderwijs/fasediagrammen/index.html">Fasediagrammen</a></li></ul>
+</details>
+<!-- /over-dit-onderdeel -->
+<script type="module">
+import * as K from './kern.js';
+import {startLab} from '../../gedeeld/stappenlab.js';
+import {teken} from './beeld.js';
+import {WALK} from './uitleg.js';
+import {HULP} from './uitleghulp.js';
+const {komma} = K, k = x => komma(x).replace('-', '−'), eh = e => x => `${k(x)} ${e}`, r0 = x => k(Math.round(x));
+const schuif = (k, label, min, max, step, toon) => ({soort: 'schuif', k, label, min, max, step, toon}), knop = (k, label, opties) => ({soort: 'knoppen', k, label, opties}), lijst = (k, label, opties) => ({soort: 'lijst', k, label, opties});
+startLab({
+  app: 'kringprocessen', niveau: 'hbo', kern: K, walk: WALK, hulp: HULP, teken,
+  vrij: {
+    begin: {scene: 'proces', soort: 'isotherm', f: 5, T1: 300, V1: 10, V2: 25, dT: 200, type: 'carnot', Th: 600, Tk: 300, rr: 2, rO: 9, T3: 2200, rD: 18, rc: 2, p1: 100, p2: 300, Va: 10, Vb: 30, eh: 308, ek: 280, deel: 50, es: 'koel'},
+    scenes: [
+      {id: 'proces', n: 'Eén stap met een gas', t: 'Kies hoe het gas verandert. Waar blijft de warmte?'},
+      {id: 'kring', n: 'Een kringproces', t: 'Vergelijk de kringprocessen. Welke heeft het hoogste rendement?'},
+      {id: 'energie', n: 'Motor en warmtepomp', t: 'Maak het verschil in temperatuur groter. Wat doet het rendement?'}
+    ],
+    bediening: (V, nv, s) => ({
+      proces: [lijst('soort', 'Soort stap', [['isobaar', 'isobaar: constante druk'], ['isochoor', 'isochoor: constant volume'], ['isotherm', 'isotherm: constante temperatuur'], ['adiabaat', 'adiabaat: geen warmte']]), knop('f', 'Gas', [[3, 'edelgas'], [5, 'lucht']]), schuif('T1', 'Begintemperatuur', 250, 500, 10, eh('K')), schuif('V1', 'Beginvolume', 5, 30, 1, eh('L')), V.soort === 'isochoor' ? schuif('dT', 'Temperatuurverandering', -200, 300, 20, eh('K')) : schuif('V2', 'Eindvolume', 5, 30, 1, eh('L'))],
+      kring: [lijst('type', 'Kringproces', [['recht', 'rechthoek'], ['carnot', 'Carnot'], ['stirling', 'Stirling'], ['otto', 'Otto (benzinemotor)'], ['diesel', 'Diesel']]), ...({
+        recht: [schuif('p1', 'Lage druk', 50, 200, 10, eh('kPa')), schuif('p2', 'Hoge druk', 250, 500, 10, eh('kPa')), schuif('Va', 'Klein volume', 5, 20, 1, eh('L')), schuif('Vb', 'Groot volume', 25, 50, 1, eh('L'))],
+        otto: [schuif('rO', 'Compressieverhouding', 6, 14, .5, k), schuif('T3', 'Hoogste temperatuur', 1400, 2800, 100, eh('K'))],
+        diesel: [schuif('rD', 'Compressieverhouding', 12, 24, 1, k), schuif('rc', 'Inspuitverhouding V₃/V₂', 1.4, 3, .1, k)]
+      }[V.type] || [schuif('Th', 'Warme kant', 400, 1000, 20, eh('K')), schuif('Tk', 'Koude kant', 250, 380, 10, eh('K')), schuif('rr', 'Volumeverhouding', 1.5, 4, .1, k)])],
+      energie: [knop('es', 'Machine', [['motor', 'motor'], ['koel', 'warmtepomp of koelkast']]), ...(V.es === 'motor' ? [schuif('Th', 'Warme kant', 400, 1000, 20, eh('K')), schuif('Tk', 'Koude kant', 250, 380, 10, eh('K'))] : [schuif('eh', 'Warme kant', 295, 340, 1, eh('K')), schuif('ek', 'Koude kant', 250, 290, 1, eh('K'))]), schuif('deel', 'Deel van het maximum', 20, 100, 5, eh('%'))]
+    })[s.id],
+    toestand: (V, nv, s) => {
+      if (s.id === 'proces') { const A = K.toestand(1, {T: V.T1, V: V.V1}), iso = V.soort === 'isochoor', V2 = !iso && V.V2 === V.V1 ? V.V1 + .001 : V.V2, P = K.proces(V.soort, A, iso ? {T: Math.max(50, V.T1 + V.dT)} : {V: V2}, V.f), J = x => Math.abs(x) < 1 ? '0 J' : `${k(x)} J`; return {beeld: {scene: 'proces', soort: V.soort, n: 1, f: V.f, T1: V.T1, V1: V.V1, ...(iso ? {T2: P.B.T} : {V2}), isotherm: V.soort === 'adiabaat'}, rijen: [['warmte Q', J(P.Q)], ['arbeid door het gas W', J(P.W)], ['ΔU = Q − W', J(P.dU)], ['eindtemperatuur', `${r0(P.B.T)} K`], ['einddruk', `${k(P.B.p)} kPa`]], titel: `Q = ${J(P.Q)}, W = ${J(P.W)}`, tekst: 'ΔU = Q − W', uit: ({isobaar: 'De druk blijft gelijk. W = p·ΔV is een rechthoek in het diagram. Er is meer warmte nodig dan bij constant volume, want een deel wordt arbeid: C<sub>p</sub> = C<sub>V</sub> + R.', isochoor: 'Het volume verandert niet, dus W = 0. Alle warmte gaat naar de inwendige energie: Q = n·C<sub>V</sub>·ΔT.', isotherm: 'De temperatuur blijft gelijk, dus ΔU = 0 bij een ideaal gas. Alle warmte wordt arbeid: Q = W = n·R·T·ln(V₂/V₁).', adiabaat: 'Er gaat geen warmte in of uit. Bij samenpersen wordt alle arbeid inwendige energie en stijgt de temperatuur. De adiabaat is steiler dan de isotherm: p·V<sup>γ</sup> is constant.'})[V.soort]}; }
+      if (s.id === 'kring') { const o = ({recht: {p1: V.p1, p2: V.p2, V1: V.Va, V2: V.Vb}, carnot: {Th: V.Th, Tk: V.Tk, r: V.rr}, stirling: {Th: V.Th, Tk: V.Tk, r: V.rr}, otto: {r: V.rO, T3: V.T3}, diesel: {r: V.rD, rc: V.rc}})[V.type], C = K.kring(V.type, o), e = C.W / C.Qin, m = K.carnot(C.Tmax, C.Tmin); return {beeld: {scene: 'kring', type: V.type, ...o}, rijen: [['rendement', `${k(100 * e)} %`], ['maximum volgens Carnot', `${k(100 * m)} %`], ['hoogste temperatuur', `${r0(C.Tmax)} K`], ['laagste temperatuur', `${r0(C.Tmin)} K`]], titel: `Rendement ${k(100 * e)} %`, tekst: 'Netto-arbeid gedeeld door de warmte die erin gaat.', uit: ({recht: 'De netto-arbeid is de oppervlakte van de rechthoek. Het rendement is laag, want de meeste warmte gaat erin terwijl het gas nog niet op de hoogste temperatuur is.', carnot: 'Alle warmte gaat erin bij de hoogste temperatuur en eruit bij de laagste. Daarom is dit het hoogst mogelijke rendement: 1 − T<sub>k</sub>/T<sub>h</sub>. De volumeverhouding maakt niet uit.', stirling: 'Zonder regenerator moet je het gas elke ronde opnieuw opwarmen. Dat kost extra warmte. Sla je die warmte tussendoor op, dan haal je het rendement van Carnot.', otto: 'η = 1 − 1/r<sup>γ−1</sup>. Alleen de compressieverhouding telt. Meer brandstof geeft meer arbeid, maar geen beter rendement.', diesel: 'Een dieselmotor kan een hogere compressieverhouding aan, want er zit alleen lucht in de cilinder. Hoe langer de inspuiting, hoe lager het rendement.'})[V.type]}; }
+      const mo = V.es === 'motor', Th = mo ? V.Th : V.eh, Tk = mo ? V.Tk : V.ek, mx = mo ? K.carnot(Th, Tk) : K.copWarm(Th, Tk), nu = mo ? mx * V.deel / 100 : Math.max(1.05, mx * V.deel / 100), Q = 10, W = mo ? Q * nu : Q / nu; return {beeld: {scene: 'energie', soort: V.es, Th, Tk, Q, W}, rijen: mo ? [['rendement', `${k(100 * nu)} %`], ['maximum', `${k(100 * mx)} %`]] : [['COP als verwarming', k(nu)], ['COP als koelkast', k(nu - 1)], ['maximum als verwarming', k(mx)]], titel: mo ? `η = ${k(100 * nu)} %` : `COP = ${k(nu)}`, tekst: mo ? 'De rest gaat als warmte naar de koude kant.' : 'Hoe kleiner het verschil in temperatuur, hoe beter.', uit: mo ? 'Het maximum hangt alleen af van de twee temperaturen in kelvin: 1 − T<sub>k</sub>/T<sub>h</sub>. Warmte volledig omzetten in arbeid kan niet in een kringproces.' : `Met 1 kJ arbeid krijgt de warme kant ${k(nu)} kJ. Het maximum is T<sub>h</sub>/(T<sub>h</sub> − T<sub>k</sub>) = ${k(mx)}. Daarom werkt een warmtepomp het best met vloerverwarming: die heeft een lage temperatuur nodig.`};
+    }
+  },
+  start: () => ({beeld: {scene: 'kring', type: 'carnot', Th: 600, Tk: 300, r: 2}, titel: 'Van warmte naar arbeid', tekst: 'Reken aan de eerste hoofdwet en aan kringprocessen.'})
+});
+</script>
+<script src="../../terug.js" defer></script>
+</body>
+</html>

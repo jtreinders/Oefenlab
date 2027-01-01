@@ -1,0 +1,113 @@
+<!DOCTYPE html>
+<html lang="nl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Fasediagrammen: dampdruk, Gibbs en Van der Waals | Oefenlab</title>
+<link rel="canonical" href="https://jtreinders.nl/hoger-onderwijs/fasediagrammen/index.html">
+<meta name="description" content="Sleep een punt door het fasediagram van water en CO₂. Reken met Clausius-Clapeyron, de Gibbsenergie, Van der Waals en de faseregel.">
+<link rel="stylesheet" href="../../gedeeld/oefenlab.css">
+<link rel="stylesheet" href="../../gedeeld/lab.css">
+<link rel="stylesheet" href="../../gedeeld/stappenlab.css">
+<link rel="icon" href="data:,">
+<script src="../../gedeeld/vraag-in-beeld.js"></script>
+<script src="../../gedeeld/onderwijsvisie.js" defer></script>
+</head>
+<body data-vak="natuurkunde">
+<div class="wrap">
+  <header class="top">
+    <div style="min-width:0"><h1 class="logo">Fasediagrammen <small>van tripelpunt tot destillatie</small></h1><oefenlab-visie></oefenlab-visie></div>
+    <span class="score" id="score" aria-live="polite"></span>
+    <div class="nivwrap"><span>niveau</span><div class="seg" id="niv" role="group" aria-label="Niveau"></div></div>
+    <nav class="tabs" role="tablist" aria-label="Werkvorm">
+      <button type="button" role="tab" data-tab="vrij" aria-selected="true">Vrij proberen</button>
+      <button type="button" role="tab" data-tab="uitleg" aria-selected="false">Uitleg</button>
+      <button type="button" role="tab" data-tab="oefen" aria-selected="false">Oefenen</button>
+    </nav>
+    <a class="leren-link" href="../../leren/index.html?lab=fasediagrammen">Zo leer je dit</a>
+  </header>
+
+  <div class="layout">
+    <main class="left" id="left"></main>
+    <aside class="viewer-card" aria-label="Beeld">
+      <div class="stage" id="stage"><svg id="beeld" viewBox="0 0 480 330" role="img" aria-label="Het fasediagram van water met een vat vol moleculen"></svg></div>
+      <div class="vbar"><button type="button" class="chipbtn" id="pauze" aria-pressed="false">Pauzeren</button></div>
+      <div class="legend plegend" id="legenda"></div>
+      <div class="caption" id="caption" aria-live="polite"></div>
+    </aside>
+  </div>
+
+  <details class="card uitklap" id="foto-droogijs">
+    <summary>Bekijk droogijs dat sublimeert</summary>
+    <p>Deze staafjes vast CO₂ liggen in gewone lucht. Ze worden kleiner, maar er komt geen plas. Bij 1 atm ligt de druk onder die van het tripelpunt. De witte slierten zijn druppeltjes water uit de lucht, want CO₂-gas is onzichtbaar. Raak droogijs nooit met blote handen aan: het is −78 °C.</p>
+    <figure style="margin:12px 0">
+      <img src="foto/droogijs.webp" width="609" height="523" loading="lazy" alt="Een hoopje witte staafjes droogijs op een zwarte ondergrond, met dunne witte slierten nevel eromheen." style="display:block;width:min(100%,440px);height:auto">
+      <figcaption class="small">Foto: Richard Wheeler (Zephyris), <a href="https://commons.wikimedia.org/wiki/File:Dry_Ice_Pellets_Subliming.jpg">Wikimedia Commons</a>, <a href="https://creativecommons.org/licenses/by-sa/3.0/deed.nl">CC BY-SA 3.0</a>. Als WebP opgeslagen.</figcaption>
+    </figure>
+  </details>
+
+  <details class="card docent uitklap">
+    <summary>Voor de docent: model en bronnen</summary>
+    <p><b>Leerstof.</b> Eerste jaar hbo en wo: fasediagram van een zuivere stof, tripelpunt en kritiek punt, Clapeyron en Clausius-Clapeyron, G = H − T·S per fase, Van der Waals met de maxwellconstructie, de faseregel, Raoult en de hefboomregel.</p>
+    <p><b>Model.</b> De dampdruk, de sublimatiedruk en de smeltdruk van water komen uit de formules van IAPWS. Die van CO₂ komen uit de vergelijkingen van Span en Wagner. Andere ijssoorten dan gewoon ijs staan er niet in. In het beeld van de Gibbsenergie zijn ΔH en ΔS constant en is de damp ideaal. De lijnen zijn daarom recht. Benzeen en tolueen vormen een ideaal mengsel, met dampdrukken volgens Antoine.</p>
+    <p><b>Beeld.</b> De moleculen zijn schematisch. Het aantal getekende moleculen en het volume zeggen niets over de echte dichtheid. Het gebied boven het kritieke punt is met stippellijnen afgezet, maar dat zijn geen faseovergangen.</p>
+    <p><b>Bronnen.</b> <a href="https://iapws.org/documents/release">IAPWS</a>, releases over de verzadigingsdruk en over de smelt- en sublimatielijn van water. <a href="https://webbook.nist.gov/chemistry/fluid/">NIST Chemistry WebBook</a> voor controlewaarden.</p>
+    <p><b>Nakijken.</b> Antwoorden mogen een paar procent afwijken. Bij Clausius-Clapeyron geeft te vroeg afronden snel een grote fout.</p>
+  </details>
+</div>
+
+<!-- over-dit-onderdeel: gemaakt door tools/over_onderdeel.py -->
+<details class="over-onderdeel" style="max-width:68ch;margin:32px auto 16px;padding:0 16px;font-size:15px;line-height:1.5;color:#4a5568">
+<summary style="cursor:pointer;padding:12px 0">Over dit onderdeel</summary>
+<p>Fasediagram, tripelpunt, kritiek punt, superkritisch, dampdruk, Clausius-Clapeyron, Gibbsenergie, Van der Waals, faseregel, Raoult, hefboomregel en destillatie. Thermodynamica voor het eerste jaar hbo/wo.</p>
+<p>Hoger onderwijs · Thermodynamica</p>
+<p>Wat je hier leert:</p>
+<ul><li>Je kunt een fasediagram lezen: fasen, tripelpunt en kritiek punt.</li><li>Je kunt met Clausius-Clapeyron een dampdruk of kookpunt berekenen.</li><li>Je kunt met de Gibbsenergie bepalen welke fase stabiel is.</li><li>Je kunt rekenen met Van der Waals en het kritieke punt uitleggen.</li><li>Je kunt de faseregel van Gibbs gebruiken.</li><li>Je kunt rekenen aan een mengsel dat kookt: Raoult en de hefboomregel.</li></ul>
+<p>Wat je ziet:</p>
+<ul><li>Het fasediagram van water en van CO₂ met een vat vol moleculen</li><li>De Gibbsenergie van ijs, water en damp tegen de temperatuur</li><li>Isothermen van Van der Waals met het gebied van vloeistof en gas</li><li>Het kookdiagram van benzeen en tolueen met de hefboomregel</li></ul>
+<p>Verwante onderdelen:</p>
+<ul><li><a href="../../hoger-onderwijs/kinetische-gastheorie/index.html">Kinetische gastheorie</a></li><li><a href="../../hoger-onderwijs/kringprocessen/index.html">Kringprocessen</a></li><li><a href="../../hoger-onderwijs/entropie/index.html">Entropie</a></li></ul>
+</details>
+<!-- /over-dit-onderdeel -->
+<script type="module">
+import * as K from './kern.js';
+import {startLab} from '../../gedeeld/stappenlab.js';
+import {teken, uitPunt} from './beeld.js';
+import {WALK} from './uitleg.js';
+import {HULP} from './uitleghulp.js';
+const {komma} = K, k = x => komma(x).replace('-', '−'), eh = e => x => `${k(x)} ${e}`, r0 = x => k(Math.round(x));
+const druk = p => p >= 1e6 ? `${k(p / 1e6)} MPa` : p >= 1e3 ? `${k(p / 1e3)} kPa` : `${k(p)} Pa`;
+const schuif = (k, label, min, max, step, toon) => ({soort: 'schuif', k, label, min, max, step, toon}), knop = (k, label, opties) => ({soort: 'knoppen', k, label, opties}), lijst = (k, label, opties) => ({soort: 'lijst', k, label, opties});
+startLab({
+  app: 'fasediagrammen', niveau: 'hbo', kern: K, walk: WALK, hulp: HULP, teken,
+  vrij: {
+    begin: {scene: 'fase', stof: 'water', T: 300, lp: 5, p: 101, gT: 320, gp: 0, t: .9, v: 1.5, x: 50, mT: 95},
+    scenes: [
+      {id: 'fase', n: 'Het fasediagram', t: 'Sleep het punt of gebruik de schuiven. Kun je van gas naar vloeistof zonder een lijn over te steken?'},
+      {id: 'damp', n: 'Koken bij een andere druk', t: 'Ga van een snelkookpan naar een bergtop.'},
+      {id: 'gibbs', n: 'De Gibbsenergie', t: 'Zoek de temperatuur waar water en damp even laag liggen.'},
+      {id: 'waals', n: 'Een gas samenpersen', t: 'Maak het volume kleiner, onder en boven de kritieke temperatuur.'},
+      {id: 'mengsel', n: 'Een mengsel laten koken', t: 'Verwarm een mengsel van benzeen en tolueen.'}
+    ],
+    bediening: (V, nv, s) => ({
+      fase: [Object.assign(knop('stof', 'Stof', [['water', 'water'], ['co2', 'CO₂']]), {na: V => { V.T = V.stof === 'water' ? 300 : 240; V.lp = 5; }}), schuif('T', 'Temperatuur', V.stof === 'water' ? 200 : 140, V.stof === 'water' ? 700 : 340, 1, eh('K')), schuif('lp', 'Druk', V.stof === 'water' ? 1 : 2, 8, .05, x => druk(10 ** x))],
+      damp: [schuif('p', 'Druk', 5, 200, 1, eh('kPa')), {soort: 'doe', label: 'Mount Everest', doe: V => { V.p = 34; }}, {soort: 'doe', label: 'Zeeniveau', doe: V => { V.p = 101; }}, {soort: 'doe', label: 'Snelkookpan', doe: V => { V.p = 180; }}],
+      gibbs: [schuif('gT', 'Temperatuur', 200, 450, 1, eh('K')), schuif('gp', 'Druk', -3, 1, .1, x => `${k(10 ** x)} atm`)],
+      waals: [schuif('t', 'Temperatuur T/T<sub>c</sub>', .85, 1.2, .01, k), schuif('v', 'Volume V/V<sub>c</sub>', .5, 5, .05, k)],
+      mengsel: [schuif('x', 'Benzeen in het hele mengsel', 5, 95, 5, eh('%')), schuif('mT', 'Temperatuur', 80, 111, .5, eh('°C'))]
+    })[s.id],
+    sleep: (n, x, y, V) => { Object.assign(V, uitPunt(V.stof, x, y)); },
+    toestand: (V, nv, s) => {
+      if (s.id === 'fase') { const S = K.STOF[V.stof], p = 10 ** V.lp, F = K.fase(V.stof, V.T, p), ov = p < S.pc ? K.overgang(V.stof, p) : null; return {beeld: {scene: 'fase', stof: V.stof, T: V.T, p, vrij: true}, rijen: [['fase', F], ['temperatuur', `${k(V.T)} K (${r0(V.T - 273.15)} °C)`], ['druk', druk(p)], ...(ov ? [[p < S.pt ? 'sublimeert bij' : 'kookt bij', `${k(ov)} K`]] : [])], titel: `Hier is ${S.n} ${F}`, tekst: F === 'superkritisch' ? 'Er is geen grens meer tussen vloeistof en gas.' : 'Op een lijn bestaan twee fasen naast elkaar.', uit: p < S.pt ? 'De druk is lager dan die van het tripelpunt. Bij verwarmen gaat de vaste stof direct over in gas.' : p > S.pc ? 'De druk is hoger dan die van het kritieke punt. Bij verwarmen wordt de vloeistof geleidelijk een superkritische stof. Je ziet nooit koken.' : 'Bij deze druk smelt de stof eerst en kookt hij daarna. Ga je om het kritieke punt heen, dan kom je van gas bij vloeistof zonder een lijn over te steken.'}; }
+      if (s.id === 'damp') { const T = K.overgang('water', V.p * 1000); return {beeld: {scene: 'damp', p: V.p}, rijen: [['kookpunt', `${k(T - 273.15)} °C`], ['kookpunt', `${k(T)} K`]], titel: `Water kookt bij ${k(T - 273.15)} °C`, tekst: 'Daar is de dampdruk gelijk aan de druk van de omgeving.', uit: V.p < 90 ? 'Bij een lage druk kookt water eerder. Het wordt dus ook niet heter. Aardappels hebben op een hoge berg daarom meer tijd nodig.' : V.p > 110 ? 'Bij een hoge druk kookt water later. In een snelkookpan is het water heter en is het eten sneller gaar.' : 'Dit is ongeveer de normale luchtdruk.'}; }
+      if (s.id === 'gibbs') { const p = K.ATM * 10 ** V.gp, n = {vast: 'ijs', vloeibaar: 'water', gas: 'damp'}, L = Object.keys(n).map(f => [f, K.G[f](V.gT, p)]).sort((a, b) => a[1] - b[1]), Tk = K.kookCC(K.L_DAMP, 373.15, 1, 10 ** V.gp); return {beeld: {scene: 'gibbs', T: V.gT, p}, rijen: [...L.map(([f, G]) => [`G van ${n[f]}`, `${k(G / 1000)} kJ/mol`]), ['water en damp gelijk bij', `${k(Tk)} K`]], titel: `${n[L[0][0]][0].toUpperCase() + n[L[0][0]].slice(1)} is stabiel`, tekst: 'De fase met de laagste G wint.', uit: Tk < 273.15 ? 'Bij deze druk ligt de lijn van water nergens onderaan. IJs gaat direct over in damp. Je zit onder het tripelpunt.' : 'Verander de druk: alleen de lijn van damp schuift merkbaar. De helling van elke lijn is −S. Damp heeft de grootste entropie en daalt dus het steilst.'}; }
+      if (s.id === 'waals') { const M = V.t < .999 ? K.maxwell(V.t) : null, tw = M && V.v > M.vl && V.v < M.vg, p = tw ? M.p : K.pred(V.v, V.t); return {beeld: {scene: 'waals', t: V.t, v: V.v}, rijen: [['druk p/p<sub>c</sub>', k(p)], ...(M ? [['dampdruk p/p<sub>c</sub>', k(M.p)], ['volume vloeistof', k(M.vl)], ['volume gas', k(M.vg)]] : [])], titel: tw ? 'Vloeistof en gas naast elkaar' : V.t >= .999 ? 'Eén fase, bij elk volume' : V.v < 1 ? 'Alleen vloeistof' : 'Alleen gas', tekst: 'Alles is gedeeld door de waarde in het kritieke punt.', uit: M ? 'In het vlakke stuk blijft de druk gelijk. Pers je verder samen, dan wordt gas vloeistof. Is alles vloeibaar, dan stijgt de druk heel snel.' : 'Boven de kritieke temperatuur is er geen vlak stuk. Het gas wordt steeds dichter, maar er ontstaan nooit druppels.'}; }
+      const z = V.x / 100, x = K.vloei(V.mT), y = K.damp(V.mT), a = K.kookmengsel(z), b = K.dauwpunt(z), tw = V.mT > a && V.mT < b, d = tw ? (z - x) / (y - x) : V.mT >= b ? 1 : 0; return {beeld: {scene: 'mengsel', x: z, T: V.mT}, rijen: [['begint te koken bij', `${k(a)} °C`], ['alles is damp bij', `${k(b)} °C`], ...(tw ? [['benzeen in de vloeistof', `${r0(100 * x)} %`], ['benzeen in de damp', `${r0(100 * y)} %`], ['deel dat damp is', `${r0(100 * d)} %`]] : [])], titel: tw ? 'Vloeistof en damp naast elkaar' : d ? 'Alles is damp' : 'Alles is nog vloeibaar', tekst: 'De damp bevat meer benzeen dan de vloeistof.', uit: 'Een mengsel kookt niet bij één temperatuur, maar over een traject. Vang je de eerste damp op en laat je die condenseren, dan heb je een mengsel met meer benzeen. Dat is destillatie.'};
+    }
+  },
+  start: () => ({beeld: {scene: 'fase', stof: 'water', T: 330, p: 1e5}, titel: 'Welke fase is stabiel?', tekst: 'Lees het diagram, reken aan de lijnen en ontdek waarom ze daar liggen.'})
+});
+</script>
+<script src="../../terug.js" defer></script>
+</body>
+</html>

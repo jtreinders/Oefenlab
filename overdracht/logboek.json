@@ -18465,6 +18465,32 @@
     ]
   },
   {
+    "id": "thermodynamica-hoger-onderwijs-nieuw",
+    "publicatiedatum": null,
+    "titel": "Nieuw: thermodynamica voor hbo en wo",
+    "omschrijving": "Vier nieuwe labs bij Hoger onderwijs: Kinetische gastheorie, Kringprocessen, Entropie en Fasediagrammen. Laat moleculen botsen, volg een motor in het (p,V)-diagram, tel mogelijkheden en sleep door het fasediagram van water. Met uitleg in stappen, rekenopgaven en oefentoetsen voor het eerste jaar.",
+    "vak": "hoger-onderwijs",
+    "lab": "hoger-onderwijs/kringprocessen/index.html",
+    "onderdeel": null,
+    "url": null,
+    "type": "nieuw",
+    "prs": [
+      2964
+    ],
+    "status": "concept",
+    "publicatiebewijs": null,
+    "bewijsbestanden": [
+      "hoger-onderwijs/kinetische-gastheorie/index.html",
+      "hoger-onderwijs/kinetische-gastheorie/kern.js",
+      "hoger-onderwijs/kringprocessen/index.html",
+      "hoger-onderwijs/kringprocessen/kern.js",
+      "hoger-onderwijs/entropie/index.html",
+      "hoger-onderwijs/entropie/kern.js",
+      "hoger-onderwijs/fasediagrammen/index.html",
+      "hoger-onderwijs/fasediagrammen/kern.js"
+    ]
+  },
+  {
     "id": "verlichting-en-revolutie-nieuw",
     "publicatiedatum": null,
     "titel": "Nieuw lab: Verlichting en Franse Revolutie",

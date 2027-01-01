@@ -1,0 +1,103 @@
+<!DOCTYPE html>
+<html lang="nl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Kinetische gastheorie: druk, temperatuur en snelheid | Oefenlab</title>
+<link rel="canonical" href="https://jtreinders.nl/hoger-onderwijs/kinetische-gastheorie/index.html">
+<meta name="description" content="Zie hoe botsende moleculen druk maken. Reken met de rms-snelheid, de verdeling van Maxwell-Boltzmann, vrijheidsgraden en de vrije weglengte.">
+<link rel="stylesheet" href="../../gedeeld/oefenlab.css">
+<link rel="stylesheet" href="../../gedeeld/lab.css">
+<link rel="stylesheet" href="../../gedeeld/stappenlab.css">
+<link rel="icon" href="data:,">
+<script src="../../gedeeld/vraag-in-beeld.js"></script>
+<script src="../../gedeeld/onderwijsvisie.js" defer></script>
+</head>
+<body data-vak="natuurkunde">
+<div class="wrap">
+  <header class="top">
+    <div style="min-width:0"><h1 class="logo">Kinetische gastheorie <small>van botsingen naar druk</small></h1><oefenlab-visie></oefenlab-visie></div>
+    <span class="score" id="score" aria-live="polite"></span>
+    <div class="nivwrap"><span>niveau</span><div class="seg" id="niv" role="group" aria-label="Niveau"></div></div>
+    <nav class="tabs" role="tablist" aria-label="Werkvorm">
+      <button type="button" role="tab" data-tab="vrij" aria-selected="true">Vrij proberen</button>
+      <button type="button" role="tab" data-tab="uitleg" aria-selected="false">Uitleg</button>
+      <button type="button" role="tab" data-tab="oefen" aria-selected="false">Oefenen</button>
+    </nav>
+    <a class="leren-link" href="../../leren/index.html?lab=kinetische-gastheorie">Zo leer je dit</a>
+  </header>
+
+  <div class="layout">
+    <main class="left" id="left"></main>
+    <aside class="viewer-card" aria-label="Beeld">
+      <div class="stage" id="stage"><svg id="beeld" viewBox="0 0 480 330" role="img" aria-label="Moleculen die botsen in een vat, met de verdeling van hun snelheden"></svg></div>
+      <div class="vbar"><button type="button" class="chipbtn" id="pauze" aria-pressed="false">Pauzeren</button></div>
+      <div class="legend plegend" id="legenda"></div>
+      <div class="caption" id="caption" aria-live="polite"></div>
+    </aside>
+  </div>
+
+  <details class="card docent uitklap">
+    <summary>Voor de docent: model en bronnen</summary>
+    <p><b>Leerstof.</b> Eerste jaar hbo en wo, thermische fysica: afleiding van p·V = ⅓·N·m·⟨v²⟩, gemiddelde energie 3/2·k·T, v<sub>rms</sub>, v<sub>gem</sub> en v<sub>top</sub>, de verdeling van Maxwell-Boltzmann, equipartitie, C<sub>V</sub> en C<sub>p</sub>, en de gemiddelde vrije weglengte.</p>
+    <p><b>Model.</b> Ideaal gas in evenwicht, zonder quantumeffecten behalve dat trillingen bij kamertemperatuur niet meetellen. De snelheden in het vat zijn vast gekozen uit de verdeling. Ze veranderen niet door onderlinge botsingen, zodat het staafdiagram stil blijft staan.</p>
+    <p><b>Beeld.</b> De moleculen zijn veel te groot en sterk vertraagd getekend. Hun onderlinge snelheid klopt wel. Bij de vrije weg staan de andere moleculen stil en is het pad schematisch: de stukken hebben een exponentiële verdeling.</p>
+    <p><b>Bronnen.</b> Constanten: <a href="https://physics.nist.gov/cuu/Constants/">CODATA (NIST)</a>. Voor de vrije weglengte zijn kinetische diameters gebruikt: stikstof 0,364 nm, zuurstof 0,346 nm, helium 0,26 nm en argon 0,34 nm.</p>
+    <p><b>Nakijken.</b> Antwoorden mogen een paar procent afwijken, zodat rekenen met afgeronde tussenstappen ook goed is.</p>
+  </details>
+</div>
+
+<!-- over-dit-onderdeel: gemaakt door tools/over_onderdeel.py -->
+<details class="over-onderdeel" style="max-width:68ch;margin:32px auto 16px;padding:0 16px;font-size:15px;line-height:1.5;color:#4a5568">
+<summary style="cursor:pointer;padding:12px 0">Over dit onderdeel</summary>
+<p>Druk uit botsingen, rms-snelheid, snelheidsverdeling van Maxwell-Boltzmann, equipartitie, vrijheidsgraden, warmtecapaciteit Cv en Cp, gamma en gemiddelde vrije weglengte. Thermodynamica voor het eerste jaar hbo/wo.</p>
+<p>Hoger onderwijs · Thermodynamica</p>
+<p>Wat je hier leert:</p>
+<ul><li>Je kunt de druk van een gas berekenen uit het aantal moleculen en hun snelheid.</li><li>Je kunt de rms-snelheid en de gemiddelde energie van moleculen berekenen.</li><li>Je kunt de snelheidsverdeling van Maxwell en Boltzmann aflezen en uitleggen.</li><li>Je kunt uit de vrijheidsgraden de molaire warmtecapaciteit van een gas berekenen.</li><li>Je kunt de gemiddelde vrije weglengte berekenen en uitleggen hoe die van de druk afhangt.</li></ul>
+<p>Wat je ziet:</p>
+<ul><li>Moleculen die in een vat botsen, met een staafdiagram van hun snelheden</li><li>De kromme van Maxwell en Boltzmann met drie soorten gemiddelde snelheid</li><li>Een draaiend molecuul van twee atomen met de energie per vrijheidsgraad</li><li>Het zigzagpad van één molecuul tussen botsingen</li></ul>
+<p>Verwante onderdelen:</p>
+<ul><li><a href="../../hoger-onderwijs/kringprocessen/index.html">Kringprocessen</a></li><li><a href="../../hoger-onderwijs/entropie/index.html">Entropie</a></li><li><a href="../../hoger-onderwijs/fasediagrammen/index.html">Fasediagrammen</a></li></ul>
+</details>
+<!-- /over-dit-onderdeel -->
+<script type="module">
+import * as K from './kern.js';
+import {startLab} from '../../gedeeld/stappenlab.js';
+import {teken} from './beeld.js';
+import {WALK} from './uitleg.js';
+import {HULP} from './uitleghulp.js';
+const {komma} = K, k = x => komma(x).replace('-', '−'), eh = e => x => `${k(x)} ${e}`, r0 = x => k(Math.round(x));
+const schuif = (k, label, min, max, step, toon) => ({soort: 'schuif', k, label, min, max, step, toon}), knop = (k, label, opties) => ({soort: 'knoppen', k, label, opties}), lijst = (k, label, opties) => ({soort: 'lijst', k, label, opties});
+startLab({
+  app: 'kinetische-gastheorie', niveau: 'hbo', kern: K, walk: WALK, hulp: HULP, teken,
+  vrij: {
+    begin: {scene: 'vat', gas: 'N2', tw: '', T: 300, V: 20, g2: 'N2', T2: 600, grens: 800, soort: 2, p: 1},
+    scenes: [
+      {id: 'vat', n: 'Een vat met gas', t: 'Verander de temperatuur en het volume. Wat doet de druk?'},
+      {id: 'verdeling', n: 'De snelheidsverdeling', t: 'Hoeveel moleculen zijn sneller dan een grens?'},
+      {id: 'twee', n: 'Twee verdelingen vergelijken', t: 'Vergelijk twee gassen of twee temperaturen.'},
+      {id: 'vrij', n: 'Vrijheidsgraden', t: 'Vergelijk één atoom met een molecuul van twee atomen.'},
+      {id: 'weg', n: 'De vrije weglengte', t: 'Maak de druk lager. Hoe ver komt een molecuul zonder te botsen?'}
+    ],
+    bediening: (V, nv, s) => { const G = Object.entries(K.GAS).map(([i, g]) => [i, g.n]), T = schuif('T', 'Temperatuur', 100, 1000, 20, eh('K')); return ({
+      vat: [lijst('gas', 'Gas', G), T, schuif('V', 'Volume', 6, 30, 1, eh('L'))],
+      verdeling: [lijst('gas', 'Gas', G), T, schuif('grens', 'Tel moleculen sneller dan', 0, 3000, 50, eh('m/s'))],
+      twee: [lijst('gas', 'Eerste gas', G), T, lijst('g2', 'Tweede gas', G), schuif('T2', 'Temperatuur tweede gas', 100, 1000, 20, eh('K'))],
+      vrij: [knop('soort', 'Molecuul', [[1, 'één atoom'], [2, 'twee atomen']]), schuif('T', 'Temperatuur', 100, 600, 20, eh('K'))],
+      weg: [lijst('gas', 'Gas', G), schuif('T', 'Temperatuur', 100, 600, 20, eh('K')), schuif('p', 'Druk', .2, 3, .1, eh('bar'))]
+    })[s.id]; },
+    toestand: (V, nv, s) => {
+      const g = V.gas, T = Math.min(V.T, ['vrij', 'weg'].includes(s.id) ? 600 : 1000), vr = K.vrms(g, T);
+      if (s.id === 'vat') return {beeld: {scene: 'vat', gas: g, T, V: V.V}, rijen: [['druk bij 1 mol', `${k(K.R * T / V.V)} kPa`], ['v<sub>rms</sub>', `${r0(vr)} m/s`], ['gemiddelde energie per molecuul', `${k(1.5 * K.KB * T * 1e21)}·10⁻²¹ J`]], titel: `p = ${k(K.R * T / V.V)} kPa`, tekst: 'Bij 1 mol gas in dit vat.', uit: `p = n·R·T/V = 8,314·${T}/${V.V} = ${k(K.R * T / V.V)} kPa. De druk hangt niet af van het soort gas. Een licht molecuul geeft een kleinere stoot, maar botst vaker. De energie per molecuul hangt alleen af van T.`};
+      if (s.id === 'verdeling') { const fr = V.grens ? 1 - K.onder(g, T, V.grens) : 1, P = fr * 100; return {beeld: {scene: 'verdeling', gas: g, T, grens: V.grens || undefined}, rijen: [['v<sub>top</sub>', `${r0(K.vtop(g, T))} m/s`], ['v<sub>gem</sub>', `${r0(K.vgem(g, T))} m/s`], ['v<sub>rms</sub>', `${r0(vr)} m/s`], [`sneller dan ${k(V.grens)} m/s`, P < .001 ? 'minder dan 0,001 %' : `${k(P)} %`]], titel: `${P < .001 ? 'Bijna geen molecuul' : k(P) + ' %'} is sneller dan ${k(V.grens)} m/s`, tekst: 'De gekleurde oppervlakte is dat deel.', uit: 'De hele oppervlakte onder de kromme is altijd 1. Wordt het gas warmer, dan wordt de kromme lager en breder. De top schuift naar rechts met √T. Het deel in de verre staart groeit veel sneller dan T.'}; }
+      if (s.id === 'twee') { const a = vr, b = K.vrms(V.g2, V.T2); return {beeld: {scene: 'verdeling', gas: g, T, tweede: {gas: V.g2, T: V.T2}}, rijen: [[`v<sub>rms</sub> ${K.GAS[g].n}`, `${r0(a)} m/s`], [`v<sub>rms</sub> ${K.GAS[V.g2].n}`, `${r0(b)} m/s`]], titel: Math.abs(a / b - 1) < .005 ? 'Even snel' : `${a > b ? 'Het eerste' : 'Het tweede'} gas is ${k(Math.max(a / b, b / a))} keer zo snel`, tekst: 'v_rms = √(3·R·T/M)'.replace('v_rms', 'v<sub>rms</sub>'), uit: `De verhouding van de snelheden is √(T₁·M₂/(T₂·M₁)). Een vier keer zo zware molecuulmassa geeft bij dezelfde temperatuur de helft van de snelheid.`}; }
+      if (s.id === 'vrij') { const q = V.soort === 1 ? 3 : 5; return {beeld: {scene: 'vrij', soort: V.soort, T}, rijen: [['vrijheidsgraden f', q], ['inwendige energie van 1 mol', `${k(q / 2 * K.R * T / 1000)} kJ`], ['C<sub>V</sub>', `${k(K.Cv(q))} J/(mol·K)`], ['C<sub>p</sub>', `${k(K.Cp(q))} J/(mol·K)`], ['γ = C<sub>p</sub>/C<sub>V</sub>', k(K.gamma(q))]], titel: `f = ${q}, C<sub>V</sub> = ${q}/2·R`, tekst: 'Elke vrijheidsgraad krijgt gemiddeld ½·k·T.', uit: V.soort === 1 ? 'Eén atoom kan alleen bewegen: in de x-, y- en z-richting. Draaien telt niet mee, want daarvoor is bij deze temperaturen te veel energie nodig.' : 'Een molecuul van twee atomen kan ook om twee assen draaien. Draaien om de as door beide atomen telt niet mee. Trillen begint bij stikstof pas ver boven 600 K. Warmte verdeelt zich over meer vormen, dus er is meer warmte nodig per graad.'}; }
+      const l = K.weglengte(K.GAS[g].d, T, V.p * 1e5); return {beeld: {scene: 'weg', gas: g, T, p: V.p}, rijen: [['vrije weglengte λ', `${k(l * 1e9)} nm`], ['botsingen per seconde', `${k(K.vgem(g, T) / l / 1e9)} miljard`], ['λ / diameter', r0(l / K.GAS[g].d * 1e9)]], titel: `λ = ${k(l * 1e9)} nm`, tekst: 'λ = k·T/(√2·π·d²·p)', uit: 'Halveer de druk en het molecuul komt gemiddeld twee keer zo ver. In het vacuüm van een versneller kan dat kilometers zijn. Het molecuul botst dan vooral tegen de wanden.'};
+    }
+  },
+  start: () => ({beeld: {scene: 'vat', gas: 'N2', T: 300, V: 20}, titel: 'Druk is een regen van botsingen', tekst: 'Reken van de beweging van moleculen naar druk en temperatuur.'})
+});
+</script>
+<script src="../../terug.js" defer></script>
+</body>
+</html>
