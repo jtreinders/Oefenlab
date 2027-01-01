@@ -1,0 +1,33 @@
+{
+  "baseline_sha": "59bf37260b5f8d5a6b72e83a5c809a304fd3c80f881cba02e8cc24355c19efe4",
+  "candidate_sha": "b4b7c410a7edda60c34ea40cb029f2504c733919a4f65dbea3ba043c200b709e",
+  "objects_before": 32,
+  "objects_after": 33,
+  "object_id": "P0020.646e5477633c40a38d7315c35229799b",
+  "roof_id": "P0020.5188bcdc386443d68ddf8f07dd60d26b",
+  "roof_A_m2": 6.35098100000544,
+  "anchor_rd": [
+    234220.593,
+    584738.73
+  ],
+  "orientation_deg": 39.99015,
+  "roof_height_m_C": 2.36,
+  "game_surface_z": 0.1,
+  "triangle_counts": {
+    "glas": 12,
+    "metaal": 276,
+    "verf": 36
+  },
+  "before_bytes": 1214158,
+  "after_bytes": 1217614,
+  "unchanged_existing_objects": true,
+  "roof_intersection_road_m2": 0.0,
+  "roof_inside_BGT_footpath": true,
+  "all_underlying_model_stoep": true,
+  "min_actual_road_distance_m": 1.122949813938109,
+  "source_abri_sha": "18d8bfa58e9015eeb964dca37b4f9a9eb4ac3456f9528a0ee1aa1db7afe20a3a",
+  "source_roof_sha": "4f97f6bce4616a6bcef0183c40751c86f5bfc57d9a70e6007729f3496a276967",
+  "source_road_sha": "a74014807a473e928b1732dbe8b89c183fdb52e42842ef2fd7f101f325cec13b",
+  "terrain_sha": "47f06d34adc7d96acfa3841d8af6a992a4eb966525d1a458dea82e0dd650b840",
+  "scope": "One scenery object only; glass side planes omitted because existing glas material opaque. Roof and opaque side panel physical existence supported, exact finish/height/type of ad not verified, no text/logos."
+}
