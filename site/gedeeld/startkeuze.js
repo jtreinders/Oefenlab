@@ -76,13 +76,15 @@
     }
     /* Oudere labs klikken na het laden zelf op Vrij proberen (PR #316). Dat script stopt na een toets. */
     const oudScript = [...document.scripts].some(s => s.text.includes('Begin op Vrij proberen (afspraak JT'));
+    /* Deze twee openen zelf altijd op Oefenen of Uitleg. Dat is geen onthouden plek. */
+    const eigenStart = /\/wiskunde\/(rekenlab\/|rekenmachine\.html)$/.test(pad);
     const einde = Date.now() + 15000;
     let rust = 0;   // sinds wanneer staat het goed? Labs die nog laden, kunnen het tabblad nog terugzetten.
     (function probeer() {
       if (klaar) return;
       const t = document.querySelector('main[aria-busy=true]') ? null : tabs();   // aria-busy: het lab laadt nog
       if (t) {
-        const hervat = !link && eerder && !oudScript && !aan(t.vrij);
+        const hervat = !link && eerder && !oudScript && !eigenStart && !aan(t.vrij);
         if (aan(t[doel]) || hervat) {
           rust = rust || Date.now();
           if (Date.now() - rust > 800) return;

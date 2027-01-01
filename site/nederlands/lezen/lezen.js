@@ -317,6 +317,7 @@ $('#wis-voortgang').onclick = () => {
   render.wis = 0; S = { tab: S.tab, voortgang: {}, vrijTekst: 0 }; R = { oefen: null, vrij: null }; render(); st.textContent = 'Voortgang gewist.';
 };
 
+$('#left').setAttribute('aria-busy', 'true'); // de teksten laden nog; gedeeld/startkeuze.js wacht hierop
 try {
   await laad();
   if (!TEKSTEN.length) throw new Error('geen teksten');
@@ -324,4 +325,4 @@ try {
   render();
 } catch {
   $('#left').innerHTML = '<section class="card"><div class="fb bad"><b>De teksten konden niet worden geladen.</b> Open deze pagina via de website (niet als los bestand) en probeer het opnieuw.</div></section>';
-}
+} finally { $('#left').removeAttribute('aria-busy'); }
