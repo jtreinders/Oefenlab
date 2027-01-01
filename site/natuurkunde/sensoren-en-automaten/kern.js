@@ -93,6 +93,8 @@ export const SPUL = [
 export const adc = (U, n) => Math.max(0, Math.min(2 ** n - 1, Math.floor(U / U0 * 2 ** n + 1e-9))), trede = n => U0 / 2 ** n, bin = (x, n) => x.toString(2).padStart(n, '0');
 
 /* ---------- leerpad ---------- */
+/* Tussenstappen die bij Zelfstandig vervallen; zie gedeeld/oefensteun.js. */
+export const TUSSEN = [/\|Bereken de totale weerstand/, /\|Bereken de stroom/, /\|Op welke as/, /\|Hoeveel stappen zijn er/];
 export const LEVELS = [
   {id: 'onderdelen', titel: 'Sensor, verwerker, actuator', ex: 'meten → beslissen → doen', desc: 'Welk onderdeel doet wat?'},
   {id: 'kiezen', titel: 'Kies de goede sensor', ex: 'licht, warmte of beweging?', desc: 'Welke sensor past bij de opdracht?'},

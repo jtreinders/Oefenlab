@@ -22,6 +22,8 @@ export const vgem = (m, t1, t2) => (S(m, t2) - S(m, t1)) / (t2 - t1);
 export const eind = m => m.ve ? 4 * m.tau : m.k.at(-1)[0];
 
 /* ---------- opgaven ---------- */
+/* Tussenstappen die bij Zelfstandig vervallen; zie gedeeld/oefensteun.js. */
+export const TUSSEN = [/\|Hoeveel meter rijdt de auto in die tijd/, /\|Hoe vind je de snelheid/, /\|Hoeveel meter rijdt de auto tijdens het optrekken/, /\|Wat geeft de steilheid/, /\|Hoeveel seconden duurt/, /\|Bereken de eindsnelheid/, /\|Hoeveel meter is de bal/];
 export const LEVELS = [
   {id: 'gemiddeld', titel: 'Gemiddelde snelheid uit een diagram', ex: 'v_gem = Δs / Δt', desc: 'Lees twee punten af en bereken de snelheid ertussen.'},
   {id: 'raaklijn', titel: 'Snelheid op één moment', ex: 'raaklijn in het (s,t)-diagram', desc: 'Bepaal de snelheid met een raaklijn.'},

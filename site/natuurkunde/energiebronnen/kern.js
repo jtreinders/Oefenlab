@@ -77,6 +77,8 @@ export function dag(piek, cap) {
 }
 
 /* ---------- leerpad ---------- */
+/* Tussenstappen die bij Zelfstandig vervallen; zie gedeeld/oefensteun.js. */
+export const TUSSEN = [/\|Bereken de chemische energie/, /\|Reken de capaciteit om/, /\|Welke formule/, /\|Bereken de energie in/, /\|Hoeveel energie zit er in de waterstof/, /\|Bereken de zwaarte-energie/];
 export const LEVELS = [
   {id: 'soort', titel: 'Bronnen sorteren', ex: 'raakt het op?', desc: 'Fossiel, hernieuwbaar of kernenergie?'},
   {id: 'keten', titel: 'Van bron naar stroom', ex: 'warmte → beweging → stroom', desc: 'Welke energie gaat waarheen?'},
@@ -132,7 +134,7 @@ const MAKERS = {
     const [wat, U, C, P, ding] = kies([['een fietsaccu', 36, 14, 126, 'de motor'], ['een fietsaccu', 48, 10, 120, 'de motor'], ['een laptopaccu', 12, 5, 20, 'de laptop'], ['een autoaccu', 12, 60, 90, 'de koelbox'], ['een accu van een camper', 12, 100, 60, 'de koelkast']], r), E = accuWh(U, C);
     const st = [getal('Bereken de energie in de accu.', E, 'Wh', 'E = U · C', {geheim: ''}, [[C / U, 'Vermenigvuldig spanning en capaciteit.'], [U / C, 'Vermenigvuldig spanning en capaciteit.'], [E / 1000, 'Dat is in kWh.']])];
     if (r() < .5) return {tag: 'hoelang?', prompt: `Op ${wat} staat ${U} V en ${C} Ah. Een apparaat gebruikt ${P} W: ${ding}. Hoelang werkt het op een volle accu?`, beeld: {scene: 'accu', C, I: P / U, U, geheim: 'E'}, samen: `E = ${U} · ${C} = ${n0(E)} Wh. t = ${n0(E)}/${P} = ${k(E / P)} uur.`, stappen: [...st, getal('Bereken de tijd.', E / P, 'uur', 'E = P · t, dus t = E/P. Wh gedeeld door W geeft uur.', {}, [[P / E, 'Je hebt omgekeerd gedeeld.'], [E * P, 'Deel de energie door het vermogen.']])]};
-    return {tag: 'naar kWh', prompt: `Op ${wat} staat ${U} V en ${C} Ah. Hoeveel kilowattuur zit er in een volle accu?`, beeld: {scene: 'accu', C, I: P / U, U, geheim: 'E'}, samen: `E = ${U} · ${C} = ${n0(E)} Wh = ${k(E / 1000)} kWh.`, stappen: [...st, getal('Reken om naar kWh.', E / 1000, 'kWh', '1000 Wh = 1 kWh.', {}, [[E * 1000, 'Deel door 1000.']])]};
+    return {tag: 'naar kWh', prompt: `Op ${wat} staat ${U} V en ${C} Ah. Hoeveel kilowattuur zit er in een volle accu?`, beeld: {scene: 'accu', C, I: P / U, U, geheim: 'E'}, samen: `E = ${U} · ${C} = ${n0(E)} Wh = ${k(E / 1000)} kWh.`, stappen: [...st, {...getal('Reken om naar kWh.', E / 1000, 'kWh', '1000 Wh = 1 kWh.', {}, [[E * 1000, 'Deel door 1000.']]), kort: 'Hoeveel kilowattuur zit er in de volle accu?'}]};
   },
   dichtheid(nv, r) {
     const t = r(); if (t < .4) { const id = kies(['lithium', 'hout', 'benzine', 'waterstof'], r), D = DRAGER[id], E = kies([210, 420, 840], r), m = E / D.kg, naam = D.naam.replace(' (700 bar)', ''); return {tag: naam, prompt: `Je hebt ${E} MJ energie nodig. De energiedichtheid van ${id === 'lithium' ? 'een lithium-ion-accu' : naam} is ${k(D.kg)} MJ/kg. Hoeveel kilogram heb je nodig?`, beeld: {scene: 'staven', wat: 'kg', wijs: id}, samen: `m = ${E}/${k(D.kg)} = ${k(m)} kg.`, stappen: [getal('Bereken de massa.', m, 'kg', `In elke kilogram zit ${k(D.kg)} MJ. Hoe vaak past dat in ${E} MJ?`, {}, [[E * D.kg, 'Je hebt vermenigvuldigd. Deel de energie door de energiedichtheid.'], [D.kg / E, 'Je hebt omgekeerd gedeeld.']])]}; }
@@ -181,7 +183,7 @@ const MAKERS = {
   meer(nv, r) {
     const ton = kies([500, 2000, 5000, 20000], r), h = kies([50, 120, 300], r), E = meerKWh(ton, h), eta = kies([75, 80, 85], r);
     if (r() < .5) return {tag: 'energie in het meer', prompt: `In een hoog meer ligt ${n0(ton)} ton water. Het ligt ${h} m boven de turbine. Bereken de zwaarte-energie in kWh.`, beeld: {scene: 'stuwmeer', ton, h, geheim: true}, samen: `E = m·g·h = ${k(E * 3.6 / 1000)}·10⁹ J = ${n0(E)} kWh.`, stappen: [
-      getal('Bereken de energie in megajoule.', E * 3.6, 'MJ', 'E = m · g · h met m in kg. 1 ton = 1000 kg. Deel de joules door een miljoen.', {}, [[E * 3.6 / 1000, 'Reken ton om naar kg.'], [E * 3.6e6, 'Dat is in joule.'], [E * 3.6 / 9.81, 'Vermenigvuldig ook met g.']]), getal('Reken om naar kWh.', E, 'kWh', '1 kWh = 3,6 MJ.', {geheim: false}, [[E * 3.6 * 3.6, 'Deel door 3,6.']])]};
+      getal('Bereken de energie in megajoule.', E * 3.6, 'MJ', 'E = m · g · h met m in kg. 1 ton = 1000 kg. Deel de joules door een miljoen.', {}, [[E * 3.6 / 1000, 'Reken ton om naar kg.'], [E * 3.6e6, 'Dat is in joule.'], [E * 3.6 / 9.81, 'Vermenigvuldig ook met g.']]), {...getal('Reken om naar kWh.', E, 'kWh', '1 kWh = 3,6 MJ.', {geheim: false}, [[E * 3.6 * 3.6, 'Deel door 3,6.']]), kort: 'Bereken de zwaarte-energie in kWh.'}]};
     return {tag: 'stroom terug', prompt: `Een stuwmeer geeft ${n0(ton)} ton water dat ${h} m omlaag valt. De turbine en generator hebben samen een rendement van ${eta} %. Hoeveel elektrische energie levert dat?`, beeld: {scene: 'stuwmeer', ton, h, geheim: true}, samen: `${k(eta / 100)} · ${n0(E)} = ${n0(E * eta / 100)} kWh.`, stappen: [
       getal('Bereken de zwaarte-energie in kWh.', E, 'kWh', 'E = m · g · h in joule. Deel door 3,6 miljoen.', {geheim: false}, [[E * 3.6, 'Dat is in megajoule.'], [E / 1000, 'Reken ton om naar kg.']]), getal('Bereken de elektrische energie.', E * eta / 100, 'kWh', `Neem ${eta} %.`, {}, [[E * 100 / eta, 'Er komt nooit meer uit dan erin gaat.']])]};
   }

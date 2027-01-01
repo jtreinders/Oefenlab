@@ -29,6 +29,8 @@ export function prisma(i1, n, A = 60) { const r1 = breek(i1, 1, n), i2 = A - r1,
 export function breekpunt(x, h, d, n) { let a = 0, b = x; for (let j = 0; j < 60; j++) { const m = (a + b) / 2; Math.sin(Math.atan(m / h)) > n * Math.sin(Math.atan((x - m) / d)) ? b = m : a = m; } return (a + b) / 2; }
 
 /* ---------- leerpad ---------- */
+/* Tussenstappen die bij Zelfstandig vervallen; zie gedeeld/oefensteun.js. */
+export const TUSSEN = [/\|Waar meet je/, /\|Wat verwacht je/, /\|Bereken sin r/];
 export const LEVELS = [
   {id: 'hoeken', titel: 'De hoek van inval', ex: 'meet vanaf de normaal', desc: 'Vind de hoek van inval en de hoek van breking.'},
   {id: 'richting', titel: 'Welke kant breekt het licht op?', ex: 'naar de normaal toe of ervan af', desc: 'Kies de goede straal na het grensvlak.'},

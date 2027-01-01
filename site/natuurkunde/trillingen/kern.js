@@ -29,6 +29,8 @@ export function gedwongen(t, f, f0, d, a) {
 export const hart = (t, T) => { const p = (t % T + T) % T, w = Math.sqrt(T), g = (m, b, h) => h * Math.exp(-(((p - .3 * T - m * w) / (b * w)) ** 2)); return g(-.16, .035, .14) + g(-.032, .011, -.12) + g(0, .013, 1.1) + g(.034, .012, -.28) + g(.26, .055, .28); };
 
 /* ---------- leerpad ---------- */
+/* Tussenstappen die bij Zelfstandig vervallen; zie gedeeld/oefensteun.js. */
+export const TUSSEN = [/\|Hoe lang duurt één hartslag/, /\|Hoe groot is de massa in kg/, /\|Bereken T²/, /\|Hoeveel tijd moet er/, /\|Hoe groot is de trillingstijd/];
 export const LEVELS = [
   {id: 'aflezen', titel: 'Een (u,t)-diagram aflezen', ex: 'f = 1/T', desc: 'Lees de amplitude en de trillingstijd af. Bereken de frequentie.'},
   {id: 'kracht', titel: 'Kracht en snelheid', ex: 'de kracht wijst naar het midden', desc: 'Waar is de kracht het grootst? En waar de snelheid?'},

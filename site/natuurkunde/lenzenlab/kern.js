@@ -143,6 +143,8 @@ export const inCm=([x,e])=>x*NAAR_CM[e];
 export const vergrotingVan=c=>inCm(c.B)/inCm(c.V);
 
 /* ---------- Oefenen ---------- */
+/* Tussenstappen die bij Zelfstandig vervallen; zie gedeeld/oefensteun.js. */
+export const TUSSEN = [/\|Welke formule/, /\|Hoe schrijf je/, /\|In welke eenheid zet je f/, /\|Hoeveel keer vergroot het/];
 export const LEVELS=[
   {id:'begrip',titel:'Begrippen',ex:'F · f · hoofdas',desc:'Wijs het brandpunt, de hoofdas en het optisch midden aan.',min:'bb'},
   {id:'bolhol',titel:'Bolle en holle lens',ex:'samenkomen of uitwaaieren',desc:'Wat doet een lens met een evenwijdige bundel?',min:'bb'},
