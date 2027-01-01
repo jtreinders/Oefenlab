@@ -248,6 +248,7 @@ render();
 // Een link met #oefen of #uitleg (bijvoorbeeld vanuit Zo leer je dit of het Toetslab) opent dat tabblad.
 {const terug=UitlegHulp.hervat(),h=location.hash.slice(1);if(terug)gaNaarStap(terug);else if(h==='oefen'||h==='uitleg')document.querySelector('nav.tabs [data-tab="'+h+'"]').click();}
 </script>
+<script src="../../gedeeld/meer-oefenen.js" data-na=".layout" defer></script>
 <script src="../../terug.js" defer></script>
 </body>
 </html>

@@ -64,6 +64,13 @@ TOETSLAB.add({
  {id:'ab26',rtti:'T2',ld:'ionen',type:'mc',q:'Welke configuratie heeft Fe²⁺?',opts:['[Ar] 3d⁶','[Ar] 4s² 3d⁴','[Ar] 4s¹ 3d⁵','[Ar] 4s² 3d⁶'],a:0,ftag:{1:'ion',2:'ion'},uitleg:'Bij een positief ion gaan eerst de 4s-elektronen eruit: [Ar] 4s² 3d⁶ → [Ar] 3d⁶.'},
  {id:'ab27',rtti:'T1',ld:'ionen',type:'mc',q:'Welk edelgas heeft dezelfde configuratie als Cl⁻?',opts:['argon','neon','krypton','geen'],a:0,uitleg:'Chloor (17) krijgt er één elektron bij: 18 elektronen, net als argon.'},
  {id:'ab28',rtti:'T2',ld:'ionen',type:'mc',q:'Welke configuratie heeft Fe³⁺?',opts:['[Ar] 3d⁵','[Ar] 4s² 3d³','[Ar] 4s¹ 3d⁴','[Ar] 3d⁶'],a:0,ftag:{1:'ion',2:'ion'},uitleg:'Eerst gaan 4s² eruit, daarna één 3d-elektron: [Ar] 3d⁵.'},
+ {id:'bij1',rtti:"T1",ld:"kwantumgetallen",type:"mc",q:"Welke combinatie van n, l en mₗ kan niet bestaan?",opts:["n = 2, l = 2, mₗ = 0", "n = 3, l = 1, mₗ = −1", "n = 4, l = 0, mₗ = 0", "n = 3, l = 2, mₗ = 2"],a:0,uitleg:"l is hoogstens n − 1. Bij n = 2 is l dus 0 of 1."},
+ {id:'bij2',rtti:"T1",ld:"vormen",type:"mc",q:"Hoeveel knoopvlakken door de kern heeft een d-orbitaal?",opts:["2", "0", "1", "3"],a:0,uitleg:"Het aantal knoopvlakken door de kern is gelijk aan l. Voor een d-orbitaal is l = 2. (Bij de dz² zijn het twee kegelvlakken.)"},
+ {id:'bij3',rtti:"T2",ld:"vulvolgorde",type:"mc",q:"Welk subniveau wordt na 6s gevuld volgens de (n + l)-regel?",opts:["4f", "5d", "6p", "5f"],a:0,uitleg:"Na 6s (som 6) komen de subniveaus met som 7. De laagste n gaat voor: 4f (4 + 3)."},
+ {id:'bij4',rtti:"T1",ld:"configuratie",type:"mc",q:"Welk element heeft de configuratie 1s² 2s² 2p⁶ 3s² 3p³?",opts:["fosfor (Z = 15)", "stikstof (Z = 7)", "silicium (Z = 14)", "arseen (Z = 33)"],a:0,uitleg:"Tel de elektronen: 2 + 2 + 6 + 2 + 3 = 15. Dat is fosfor."},
+ {id:'bij5',rtti:"T2",ld:"edelgas",type:"mc",q:"Wat is de edelgasnotatie van koper (Z = 29)?",opts:["[Ar] 4s¹ 3d¹⁰", "[Ar] 4s² 3d⁹", "[Ar] 3d¹¹", "[Kr] 4s¹ 3d¹⁰"],a:0,uitleg:"Koper is een uitzondering: een volle 3d-schil is gunstig, dus één 4s-elektron schuift door."},
+ {id:'bij6',rtti:"T1",ld:"hund",type:"getal",q:"Hoeveel ongepaarde elektronen heeft stikstof (1s² 2s² 2p³)?",reken:true,a:3,tol:0.03,eenheid:"",uitleg:"De drie 2p-elektronen gaan elk in een eigen orbitaal met dezelfde spin: 3 ongepaarde elektronen."},
+ {id:'bij7',rtti:"T1",ld:"ionen",type:"mc",q:"Welke configuratie heeft O²⁻?",opts:["1s² 2s² 2p⁶", "1s² 2s² 2p⁴", "1s² 2s² 2p²", "1s² 2s² 2p⁶ 3s²"],a:0,uitleg:"Zuurstof heeft 8 elektronen. Met 2 erbij zijn het er 10, zoals bij neon."}
  ]
 });
 })();

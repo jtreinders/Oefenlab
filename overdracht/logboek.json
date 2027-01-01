@@ -18722,6 +18722,23 @@
     ]
   },
   {
+    "id": "oefenblad-word-hoger-onderwijs",
+    "publicatiedatum": null,
+    "titel": "Extra vragen en oefenbladen bij Hoger onderwijs",
+    "omschrijving": "Onder Oefenen vind je nu bij alle 23 labs van Hoger onderwijs een oefenblad in Word. Je vinkt de leerdoelen aan die je wilt oefenen. Er zijn 211 nieuwe vragen, ook in de oefentoetsen.",
+    "vak": "hoger-onderwijs",
+    "lab": "hoger-onderwijs/statica/",
+    "onderdeel": null,
+    "url": null,
+    "type": "nieuw",
+    "prs": [],
+    "status": "concept",
+    "publicatiebewijs": null,
+    "bewijsbestanden": [
+      "gedeeld/meer-oefenen.js"
+    ]
+  },
+  {
     "id": "oefenblad-word-techniek",
     "publicatiedatum": null,
     "titel": "Extra vragen en oefenbladen bij techniek",
