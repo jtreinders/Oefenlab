@@ -223,6 +223,7 @@ Een lab met een vragenbank kan onder Oefenen de kaart *Meer oefenen* krijgen: ee
 leerdoelen van het lab, en een oefenblad in Word waarvoor je zelf leerdoelen aanvinkt.
 
 - Eén regel boven `terug.js`: `<script src="../gedeeld/meer-oefenen.js" data-na=".layout" defer></script>`.
+  Een kleine pagina over één onderdeel van een groter lab geeft `data-lab` (het grote lab) en `data-ld` (de leerdoelen) mee.
   `data-na` is het blok waar de kaart onder komt. Zonder `data-na` komt hij onderaan het paneel van Oefenen.
 - `bronnen/toetslab/zet_meer_oefenen.py <pagina>` zet die regel erin. Pas bij een gebouwde pagina ook de bron aan.
 - Het lab moet in `leren/labs.js` staan met `banken`. Het lab-id komt uit de link *Zo leer je dit*, of uit `data-lab`.

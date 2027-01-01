@@ -6,6 +6,8 @@
    data-na    (mag weg) de kaart komt ná dit element. Zonder data-na komt hij onderaan het paneel van het tabblad Oefenen.
    data-lab   (mag weg) id uit leren/labs.js. Zonder data-lab volgt de kaart de link "Zo leer je dit" (.leren-link),
               ook als die verandert omdat de leerling een ander niveau kiest.
+   data-ld    (mag weg, alleen met data-lab) id's van leerdoelen, met een komma ertussen. De kaart gaat dan alleen over die leerdoelen;
+              voor een kleine pagina over één onderdeel van een groter lab. Het Word-blad krijgt de titel van de pagina.
 
    De leerdoelen en vragen komen uit de vragenbanken; welke bij het lab horen staat in leren/labs.js. Hier staat dus geen leerstof.
    Het Word-bestand wordt in de browser gemaakt door toetslab/oefenblad.html, in een onzichtbaar venster. Dat venster en de
@@ -81,12 +83,16 @@
   /* een pagina met meer labs heeft per lab een link; alleen die van het gekozen lab is zichtbaar */
   const lerenLinks = [...document.querySelectorAll('.leren-link')], lerenLink = () => lerenLinks.find(a => !a.hidden) || lerenLinks[0];
   const labId = () => script.dataset.lab || (lerenLink() ? new URL(lerenLink().href).searchParams.get('lab') : '');
-  let huidig = null, volgNiveau = null;
+  let bron = null, huidig = null, volgNiveau = null;
+  /* alleen de leerdoelen uit data-ld, met de kop van de pagina als titel */
+  const deel = (lab, ld) => Object.assign({}, lab, { titel: (document.querySelector('h1')?.firstChild?.textContent || '').trim() || lab.titel,
+    banken: lab.banken.map(b => Object.assign({}, b, { ld: b.ld.filter(x => ld.includes(x)) })).filter(b => b.ld.length) });
 
   function toon() {
-    const lab = (window.LEREN_LABS || []).find(l => l.id === labId());
-    if (!lab || lab === huidig) return;
-    huidig = lab; volgNiveau = null;
+    const gevonden = (window.LEREN_LABS || []).find(l => l.id === labId());
+    if (!gevonden || gevonden === bron) return;
+    bron = gevonden; volgNiveau = null;
+    const lab = huidig = script.dataset.ld ? deel(gevonden, script.dataset.ld.split(',')) : gevonden;
     const open = !!kaart.querySelector('details[open]');
     const toetsen = maakEl('p', {});
     lab.banken.forEach((b, i) => toetsen.append(i ? ' · ' : '', maakEl('a', { href: START + 'toetslab/toetslab.html?toets=' + encodeURIComponent(b.bank) + '&ld=' + b.ld.map(encodeURIComponent).join(',') },

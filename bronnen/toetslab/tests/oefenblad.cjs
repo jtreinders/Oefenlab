@@ -42,7 +42,16 @@ test('elke pagina met de kaart hoort bij een lab met een vragenbank',()=>{
     for(const id of labsVan(p))assert(lijst.some(l=>l.id===id&&l.banken?.length),`${p}: lab ${id} heeft geen bank in leren/labs.js`);}
 });
 
-for(const p of paginas)test(p+': genoeg verschillende vragen per leerdoel',async()=>{
+// Kleine pagina over één onderdeel (data-ld): de leerdoelen staan bij het grote lab, en dat heeft zelf ook de kaart.
+const ldVan=p=>(lees(p).match(/meer-oefenen\.js"[^>]*data-ld="([^"]+)"/)||[])[1]?.split(',');
+const klein=paginas.filter(ldVan), groot=paginas.filter(p=>!klein.includes(p));
+test('een kleine pagina noemt alleen leerdoelen van het grote lab',()=>{
+  for(const p of klein){const [id]=labsVan(p),ld=lijst.find(l=>l.id===id).banken.flatMap(b=>b.ld);
+    for(const d of ldVan(p))assert(ld.includes(d),`${p}: leerdoel ${d} hoort niet bij ${id}`);
+    assert(groot.some(g=>labsVan(g).includes(id)),`${p}: geen pagina met de kaart voor heel ${id}`);}
+});
+
+for(const p of groot)test(p+': genoeg verschillende vragen per leerdoel',async()=>{
   for(const id of labsVan(p))for(const lab of lijst.filter(l=>l.id===id||l.id.startsWith(id+'-')&&['-havo','-vwo3'].includes(l.id.slice(id.length)))){
     const {c,blad}=O(), info=await blad.info(lab.banken);
     assert(info.doelen.length>0);

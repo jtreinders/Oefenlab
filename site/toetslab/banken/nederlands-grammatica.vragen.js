@@ -156,6 +156,10 @@ TOETSLAB.add({
  {id:'gn92',rtti:'T2',ld:'betr',type:'mc',q:'In welke zin is <b>dat</b> een betrekkelijk voornaamwoord?',opts:['Het huis dat we kochten, is oud.','Ik weet dat je komt.','Ik hoop dat het lukt.'],a:0,vast:1,uitleg:'Alleen in de eerste zin verwijst dat naar een woord ervoor (het huis). In de andere zinnen is dat een voegwoord.'},
  {id:'gn93',rtti:'T1',ld:'betr',type:'mc',q:'Welk woord past: “Het meisje … naast mij zit, heet Lina.”?',opts:['dat','die','wat'],a:0,uitleg:'Meisje is een het-woord (het meisje). Bij een het-woord hoort dat.'},
  {id:'gn94',rtti:'I',ld:'betr',type:'mc',q:'Welk betrekkelijk voornaamwoord past: “De pen … ik schrijf, is leeg.”?',opts:['waarmee','die','wat'],a:0,uitleg:'Je schrijft met de pen. Met + betrekkelijk voornaamwoord wordt waarmee.'},
+ {id:'bij1',rtti:"T1",ld:"tw",type:"mc",q:"Wat voor telwoord is derde in: “Zij werd derde bij de wedstrijd.”?",opts:["een bepaald rangtelwoord", "een bepaald hoofdtelwoord", "een onbepaald hoofdtelwoord", "geen telwoord"],a:0,uitleg:"Derde geeft een plaats in een rij aan. Je weet precies welke plaats, dus het is bepaald."},
+ {id:'bij2',rtti:"T2",ld:"tw",type:"mc",q:"Welke zin heeft een onbepaald telwoord?",opts:["Er stonden enkele fietsen buiten.", "Er stonden zes fietsen buiten.", "Zijn fiets stond als tweede in de rij.", "Er stond een rode fiets buiten."],a:0,uitleg:"Bij enkele weet je niet precies hoeveel het er zijn. Zes en tweede zijn bepaald."},
+ {id:'bij3',rtti:"T1",ld:"vg",type:"mc",q:"Welk woord is een voegwoord in: “Ik blijf thuis omdat ik ziek ben.”?",opts:["omdat", "blijf", "thuis", "ziek"],a:0,uitleg:"Omdat verbindt twee zinnen: ik blijf thuis, en ik ben ziek."},
+ {id:'bij4',rtti:"T2",ld:"vg",type:"mc",q:"In welke zin is of een voegwoord dat twee woorden verbindt?",opts:["Wil je thee of koffie?", "Ik weet niet of hij komt.", "Hij vroeg of het regende.", "Ze kijkt of de deur dicht is."],a:0,uitleg:"Of staat hier tussen thee en koffie. In de andere zinnen begint of een bijzin."}
  ]
 });
 })();
