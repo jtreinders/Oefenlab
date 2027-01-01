@@ -40,6 +40,7 @@ document.addEventListener('click',e=>{const b=document.getElementById('playExpla
 const terug=STAPPEN.indexOf(UitlegHulp.hervat());
 if(terug>=0){dispatchEvent(new Event('keydown'));if(terug>=Hefbomen.aantal())Hefbomen.niv('havo');Hefbomen.mode('explain');Hefbomen.select(terug);}else Hefbomen.hulp(Hefbomen.getState().topic);
 </script>
+<script src="../gedeeld/meer-oefenen.js" data-na=".workspace" defer></script>
 <script src="../terug.js" defer></script><script src="../gedeeld/uitleg-animatie.js"></script>
 <script type="module" src="../gedeeld/ruimte-apps.js" data-ruimte-app="hefbomen"></script>
 </body></html>

@@ -217,6 +217,17 @@ Eén lab per onderwerp. Splits alleen als minder dan de helft van de uitleg gede
 - Afleiders zijn echte denkfouten (bijv. getal vergeten, verkeerde voorvoegsel), geen onzin.
 - Nakijken is vergevingsgezind voor vorm (hoofdletters, spaties, komma/punt) en streng voor inhoud.
 
+### 5a. Meer oefenen: oefentoets en oefenblad in Word (1 januari 2027)
+
+Een lab met een vragenbank kan onder Oefenen de kaart *Meer oefenen* krijgen: een link naar de oefentoets met de
+leerdoelen van het lab, en een oefenblad in Word waarvoor je zelf leerdoelen aanvinkt.
+
+- Eén regel boven `terug.js`: `<script src="../gedeeld/meer-oefenen.js" data-na=".layout" defer></script>`.
+  `data-na` is het blok waar de kaart onder komt. Zonder `data-na` komt hij onderaan het paneel van Oefenen.
+- Het lab moet in `leren/labs.js` staan met `banken`. Het lab-id komt uit de link *Zo leer je dit*, of uit `data-lab`.
+- Zorg voor minstens tien verschillende vragen per leerdoel en niveau.
+  `node --test bronnen/toetslab/tests/oefenblad.cjs` controleert elke pagina met de kaart.
+
 ## 6. Vrij proberen
 
 - Begint met de zin: *"Hier zijn geen opgaven en geen score."* + wat je hier kunt doen.

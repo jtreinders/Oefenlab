@@ -34,6 +34,9 @@ def bouw(out,stil=False):
     site=site.replace('</head>','  <link rel="canonical" href="https://jtreinders.nl/toetslab/toetslab.html">\n</head>',1)  # onafhankelijk van overige head-componenten
     site=site.replace('<!--BANKS-->','\n'.join(f'<script src="banken/{b}"></script>' for b in banks)).replace('<!--TERUG-->','<script src="../terug.js" defer></script>')
     schrijf(out/'site/toetslab/toetslab.html',over_onderdeel('toetslab/toetslab.html',site))
+    # oefenblad: de motor zonder scherm en zonder vragenbanken, voor gedeeld/meer-oefenen.js
+    blad=lees(d/'oefenblad.html').replace('/*CSS*/',lees(d/'style.css')).replace('/*JS*/',eng).replace('/*OEFENBLAD*/',lees(d/'oefenblad.js'))
+    schrijf(out/'site/toetslab/oefenblad.html',blad)
     for b in banks: schrijf(out/'site/toetslab/banken'/b,lees(d/'banken'/b))
     schrijf(out/'site/toetslab/banken/LEESMIJ.txt',lees(d/'banken/LEESMIJ.txt'))
     if stil: return banks
@@ -49,9 +52,10 @@ def bouw(out,stil=False):
     return banks
 
 def bestanden(map_):
-    """Gegenereerde set onder een toetslab-map: toetslab.html en alles in banken/."""
+    """Gegenereerde set onder een toetslab-map: toetslab.html, oefenblad.html en alles in banken/."""
     map_=pathlib.Path(map_); res={}
-    if (map_/'toetslab.html').is_file(): res['toetslab.html']=map_/'toetslab.html'
+    for n in ('toetslab.html','oefenblad.html'):
+        if (map_/n).is_file(): res[n]=map_/n
     if (map_/'banken').is_dir():
         for p in sorted((map_/'banken').rglob('*')):
             if p.is_file(): res[p.relative_to(map_).as_posix()]=p

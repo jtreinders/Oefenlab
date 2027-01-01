@@ -1600,6 +1600,7 @@ document.addEventListener('click',e=>{if(e.target.closest('.uh-knop')&&KT.S.demo
 const terug=UitlegHulp.hervat(),el=vakken.find(x=>x.dataset.hulp===terug);
 if(el){dispatchEvent(new Event('keydown'));KT.modus('uitleg');document.getElementById('samenvatting').open=true;el.scrollIntoView({block:'center'});}
 </script>
+<script src="../../gedeeld/meer-oefenen.js" data-na="main.werk" defer></script>
 <script src="../../terug.js" defer></script>
 <script type="module" src="../../gedeeld/ruimte-apps.js" data-ruimte-app="kracht"></script>
 </body>

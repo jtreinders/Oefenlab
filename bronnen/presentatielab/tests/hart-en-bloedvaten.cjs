@@ -6,7 +6,9 @@ function bank(code) { let b; vm.runInNewContext(code, {TOETSLAB:{add:x=>b=x}}); 
 const source = 'bronnen/toetslab/src/banken/hart-en-bloedvaten.vragen.js';
 const b = bank(fs.readFileSync(path.join(root, source), 'utf8'));
 const old = bank(cp.execFileSync('git', ['show', 'origin/main:'+source], {cwd:root, encoding:'utf8'}));
-assert.deepEqual(b.vragen, old.vragen, 'Alle bestaande vragen blijven exact behouden');
+// Nieuwe vragen mogen erbij; elke bestaande vraag blijft exact gelijk en op volgorde.
+const bestaand = new Set(old.vragen.map(q=>q.id));
+assert.deepEqual(b.vragen.filter(q=>bestaand.has(q.id)), old.vragen, 'Alle bestaande vragen blijven exact behouden');
 assert.deepEqual(b.niveaus, old.niveaus);
 assert.equal(new Set(b.vragen.map(q=>q.id)).size,b.vragen.length);
 for (const q of b.vragen) {
