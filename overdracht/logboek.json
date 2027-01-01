@@ -18838,5 +18838,26 @@
       "gedeeld/startkeuze.js",
       "terug.js"
     ]
+  },
+  {
+    "id": "oefenen-voorbeeld-en-eindvraag",
+    "publicatiedatum": null,
+    "titel": "Eerst een voorbeeld, later zelf de stappen bedenken",
+    "omschrijving": "In 21 labs van natuurkunde en scheikunde kun je bij een rekenvraag eerst een voorbeeld bekijken. Gaat het goed, dan krijg je later alleen de eindvraag. Lukt dat niet, dan deel je de vraag weer op in stappen.",
+    "vak": "natuurkunde",
+    "lab": null,
+    "onderdeel": "Oefenen in de labs",
+    "url": "index.html#vak-natuurkunde",
+    "type": "verbeterd",
+    "prs": [
+      3003
+    ],
+    "status": "concept",
+    "publicatiebewijs": null,
+    "bewijsbestanden": [
+      "gedeeld/oefensteun.js",
+      "gedeeld/stappenlab.js",
+      "natuurkunde/warmtelab/index.html"
+    ]
   }
 ]
