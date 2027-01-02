@@ -84,7 +84,7 @@ with sync_playwright() as pw:
     except Exception: browser = pw.chromium.launch(executable_path=shutil.which('google-chrome') or shutil.which('chromium'), args=['--no-sandbox'])
     pagina = browser.new_page(viewport={'width': 1280, 'height': 800})
     pagina.on('pageerror', lambda e: fouten.append('paginafout: ' + str(e)))
-    pagina.on('console', lambda m: fouten.append(m.type + ': ' + m.text) if m.type in ('error', 'warning') else None)
+    pagina.on('console', lambda m: fouten.append(m.type + ': ' + m.text) if m.type in ('error', 'warning') and 'GL Driver Message' not in m.text else None)  # snelheidsmelding van de testbrowser bij 3D
     pagina.on('response', lambda r: fouten.append(f'{r.status}: {r.url}') if r.status >= 400 else None)
     pagina.on('request', lambda r: fouten.append('extern: ' + r.url) if not r.url.startswith((BASE + '/', 'data:', 'blob:')) else None)
     pagina.goto(BASE + '/presentatielab/index.html')

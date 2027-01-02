@@ -13,7 +13,7 @@ TOETSLAB.add({
   verdund:{t:'Je vergeet de verdunning terug te rekenen',tip:'Je titreert de verdunde oplossing. Vermenigvuldig met de verdunningsfactor om de concentratie in de fles te krijgen.'},
  },
  leerdoelen:[
-  {id:'omslag',t:'Je kunt in Binas tabel 36 het omslagtraject en de kleur van een indicator bij een pH aflezen.',lab:LAB},
+  {id:'omslag',t:'Je kunt in Binas het omslagtraject en de kleur van een indicator bij een pH aflezen.',lab:LAB},
   {id:'kiezen',t:'Je kunt een indicator kiezen waarvan het omslagtraject in de pH-sprong rond het equivalentiepunt ligt.',lab:LAB},
   {id:'uitvoeren',t:'Je kunt een titratie nauwkeurig uitvoeren: pipet, buret aflezen en het eindpunt herkennen.',lab:LAB},
   {id:'berekenen',t:'Je kunt uit het verbruik de concentratie van het zuur berekenen.',lab:LAB},

@@ -17,6 +17,8 @@
       [...e.children].forEach(x => {
         if (els.includes(x)) plat(x, {});
         else if (els.some(k => x.contains(k))) snoei(x);
+        /* een bewegend vat uit beeld zetten, niet weghalen: anders staat de grafiek die erbij hoort stil */
+        else if (x.matches('canvas') || x.querySelector('canvas')) [['position', 'absolute'], ['left', '-9999px'], ['visibility', 'hidden']].forEach(([k, w]) => x.style.setProperty(k, w, 'important'));
         else x.style.setProperty('display', 'none', 'important');
       });
     })(kaart);
@@ -33,6 +35,7 @@
     st.textContent = `html,body{background:none!important;min-height:0!important;overflow:hidden!important}body{margin:0!important;height:auto!important;padding:8px!important;display:block!important;box-sizing:border-box!important;width:${BREED}px!important}`;
     d.head.appendChild(st);
     const maat = () => {
+      f.contentWindow.scrollTo(0, 0);   /* het lab kan op een smal scherm naar de uitleg gescrold zijn */
       const h = d.body.offsetHeight, vrij = hoogte ? hoogte() : 0;
       let k = f.clientWidth / BREED;
       if (vrij > 120) k = Math.min(k, vrij / h);
@@ -42,6 +45,7 @@
     };
     maat();
     new ResizeObserver(maat).observe(d.body);
+    d.addEventListener('scroll', () => f.contentWindow.scrollTo(0, 0));
     return { kaart, vak: d.body, maat };
   }
 
@@ -55,6 +59,7 @@
       const s = w.getComputedStyle(e), q = e.getBoundingClientRect();
       if (s.display === 'none' || s.visibility === 'hidden' || +s.opacity < 0.1) return;
       if (e.tagName.toLowerCase() === 'svg') { if (q.width) beeld(await M.svgPng(e, q.width, q.height, 'Arial,sans-serif'), q); return; }
+      if (e.tagName === 'CANVAS') { if (q.width) beeld(e.toDataURL('image/png'), q); return; }
       if (e.tagName === 'IMG') {
         const c = document.createElement('canvas'); c.width = e.naturalWidth; c.height = e.naturalHeight;
         c.getContext('2d').drawImage(e, 0, 0); beeld(c.toDataURL('image/png'), q); return;

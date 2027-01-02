@@ -1,0 +1,51 @@
+/* Presentatie Buffers (scheikunde). Leerdoelen en vragen komen uit de vragenbank, de bewegende beelden uit het lab.
+   Hier staat alleen de korte tekst voor op het bord. Uitleg over de opbouw: LEESMIJ.txt, onder "Uit het lab en de vragenbank". */
+(function () {
+var b = function (stap, alt, hulp) { return { lab: '../scheikunde/buffers/index.html', stap: stap, alt: alt, hulp: hulp }; };
+PRESENTATIELAB.add({
+  id: 'buffers', vak: 'scheikunde', titel: 'Buffers', jaren: [5, 6], bank: 'buffers', toets: 'buffers',
+  lab: ['../scheikunde/buffers/index.html?tab=oefen', 'Oefen bij Buffers'],
+  omschrijving: 'Hoe een buffer de pH bijna gelijk houdt, rekenen met pKz en een buffer maken. Met de bewegende deeltjes uit het lab.',
+  niveaus: [['vwo','vwo','havo']],
+  leerdoelen: [{ id: 'ph' }, { id: 'werking' }, { id: 'phbuffer' }, { id: 'toevoegen' }, { id: 'bereiden' }, { id: 'verdunnen' }, { id: 'context' }],
+  dias: [
+    { ld: 'ph', titel: 'Rekenen met p', stap: true, punten: ['pH = −log[H₃O⁺]', 'pK<sub>z</sub> = −log K<sub>z</sub>', 'Terug: [H₃O⁺] = 10<sup>−pH</sup>', 'pH 1 lager: <b>tien keer</b> zoveel H₃O⁺'] },
+    { ld: 'ph', titel: 'Zuur vergelijken', stap: true, punten: ['<b>Kleine</b> pK<sub>z</sub>: sterker zuur', 'Methaanzuur: 3,75', 'Ethaanzuur (azijnzuur): 4,76', 'Methaanzuur is dus sterker.'] },
+    { ld: 'ph', bankvraag: 'bij1' },
+    { ld: 'werking', titel: 'Een zuur en zijn base', stap: true, punten: ['Buffer: <b>zwak zuur</b> en zijn <b>geconjugeerde base</b>', 'Ze verschillen één H⁺.', 'CH₃COOH en CH₃COO⁻', 'Van allebei is er <b>veel</b>.'],
+      beeld: b('bu-paar', 'Een bak met watermoleculen, azijnzuurmoleculen en acetaationen. De pH is 4,76.') },
+    { ld: 'werking', titel: 'Er komt zuur bij', stap: true, punten: ['De <b>base</b> neemt de H⁺ op.', 'CH₃COO⁻ + H₃O⁺ → CH₃COOH + H₂O', 'De pH daalt maar een beetje.'],
+      beeld: b('bu-zuur', 'Er komt zoutzuur bij de buffer. Acetaationen nemen een H⁺ op.') },
+    { ld: 'werking', titel: 'Er komt base bij', stap: true, punten: ['Nu werkt het <b>zuur</b>.', 'CH₃COOH + OH⁻ → CH₃COO⁻ + H₂O', 'De pH stijgt maar een beetje.'],
+      beeld: b('bu-base', 'Er komt natronloog bij de buffer. Azijnzuurmoleculen staan een H⁺ af.') },
+    { ld: 'werking', titel: 'Een spons voor H⁺', stap: true, punten: ['Leeg gaatje: base', 'Vol gaatje: zuur', 'De spons neemt H⁺ op én staat H⁺ af.'],
+      beeld: b('bu-zuur', 'Een spons met lege en volle gaatjes. Er komt H₃O⁺ bij en de spons neemt H⁺ op.', 'spons-zuur') },
+    { ld: 'werking', titel: 'Zonder buffer', stap: true, punten: ['Hetzelfde zuur in gewoon water', 'Niets neemt de H⁺ op.', 'De pH daalt van 7 naar <b>1,8</b>.'],
+      beeld: b('bu-zonder', 'Een bak met alleen water. Er komt zoutzuur bij en de pH daalt sterk.') },
+    { ld: 'werking', bankvraag: 'bf06' },
+    { ld: 'phbuffer', titel: 'De verhouding bepaalt de pH', stap: true, punten: ['K<sub>z</sub> = [H₃O⁺][Z⁻] : [HZ]', '[H₃O⁺] = K<sub>z</sub> × <b>[HZ] : [Z⁻]</b>', 'Evenveel van allebei: <b>pH = pK<sub>z</sub></b>'],
+      beeld: b('bu-verhouding', 'Een buffer met evenveel azijnzuur als acetaat. De pH is gelijk aan de pKz.') },
+    { ld: 'phbuffer', titel: 'Zo reken je', stap: true, tekst: 'Een buffer met 0,10 M ethaanzuur en 0,20 M ethanoaat. Kz = 1,7·10⁻⁵.', som: [['[H₃O⁺] = Kz × [HZ] : [Z⁻]', '', 'Schrijf de formule op.'], ['= 1,7·10⁻⁵ × 0,10 : 0,20 = 8,5·10⁻⁶ M', '', ''], ['pH = −log(8,5·10⁻⁶) = 5,07', '', '']] },
+    { ld: 'phbuffer', bankvraag: 'bij4' },
+    { ld: 'toevoegen', titel: 'Eerst tellen, dan rekenen', stap: true, punten: ['Begin: 10 mmol zuur en 10 mmol base', 'Erbij: 3 mmol H₃O⁺', 'Zuur: 10 + 3 = <b>13 mmol</b>', 'Base: 10 − 3 = <b>7 mmol</b>'],
+      beeld: b('bu-reken', 'De buffer na 3 mmol zoutzuur: 13 deeltjes zuur en 7 deeltjes base. De pH is 4,49.') },
+    { ld: 'toevoegen', titel: 'Dan de pH', stap: true, punten: ['pH = pK<sub>z</sub> + log(base : zuur)', 'pH = 4,76 + log(7 : 13) = <b>4,49</b>', 'Het volume is voor allebei gelijk en valt weg.'] },
+    { ld: 'toevoegen', titel: 'Op is op', stap: true, punten: ['Te veel zuur: de <b>base raakt op</b>.', 'De rest blijft over als H₃O⁺.', 'De pH daalt <b>snel</b>.', 'De bufferformule geldt niet meer.'],
+      beeld: b('bu-op', 'Een spons neemt H⁺ op tot alle gaatjes vol zijn. Daarna blijft er los H₃O⁺ over.', 'spons-op') },
+    { ld: 'toevoegen', bankvraag: 'bf14' },
+    { ld: 'bereiden', titel: 'Kies het goede paar', stap: true, punten: ['Neem een zuur met <b>pK<sub>z</sub> dicht bij de pH</b>.', 'Vuistregel: hoogstens 1 verschil'], tabel: { kop: ['Bufferpaar', 'pKz'], rijen: [['CH₃COOH / CH₃COO⁻', '4,76'], ['H₂PO₄⁻ / HPO₄²⁻', '7,21'], ['NH₄⁺ / NH₃', '9,25']] } },
+    { ld: 'bereiden', titel: 'Zo reken je de verhouding uit', stap: true, tekst: 'Maak een ethanoaatbuffer met pH 5,00. pKz = 4,76.', som: [['log([Z⁻] : [HZ]) = 5,00 − 4,76 = 0,24', '', 'pH − pKz.'], ['[Z⁻] : [HZ] = 10<sup>0,24</sup> = 1,7', '', 'Dus 1,7 keer zoveel base als zuur.']] },
+    { ld: 'bereiden', titel: 'Maken met natronloog', stap: true, punten: ['Begin met een <b>overmaat zwak zuur</b>.', 'Elke OH⁻ maakt van één HZ één Z⁻.', 'Stop halverwege: evenveel van allebei.'] },
+    { ld: 'bereiden', bankvraag: 'bf16' },
+    { ld: 'verdunnen', titel: 'Verdunnen', stap: true, punten: ['Zuur en base worden <b>allebei</b> verdund.', 'De verhouding blijft gelijk: pH blijft <b>bijna gelijk</b>.', 'Er zit wel minder in per liter.', 'De <b>capaciteit</b> wordt kleiner.'],
+      beeld: b('bu-verhouding', 'Een buffer met evenveel azijnzuur als acetaat.') },
+    { ld: 'verdunnen', titel: 'Kleine en grote spons', stap: true, punten: ['Grote spons: veel H⁺ erbij kan.', 'Kleine spons: snel vol.', 'De pH aan het begin kan gelijk zijn.'],
+      beeld: b('bu-op', 'Een spons met lege en volle gaatjes die H⁺ opneemt tot hij vol is.', 'spons-op') },
+    { ld: 'verdunnen', bankvraag: 'bij10' },
+    { ld: 'context', titel: 'Bloed', stap: true, punten: ['Bufferpaar: H₂CO₃ / HCO₃⁻', 'De pH blijft rond <b>7,4</b>.', 'H₂CO₃ ⇄ CO₂ + H₂O', 'Je longen blazen CO₂ uit en helpen zo mee.'],
+      foto: { src: '../biologie/bloedgroepen/foto/cellen.webp', w: 1000, h: 688, alt: 'Rode bloedcellen onder een elektronenmicroscoop, ingekleurd.', bron: 'Foto: David Gregory & Debbie Marshall, Wellcome Collection, CC BY 4.0' } },
+    { ld: 'context', titel: 'Zo schrijf je het op', stap: true, punten: ['1. Welk deeltje van het paar reageert?', '2. Geef de <b>reactievergelijking</b>.', '3. Zeg wat er met de <b>verhouding</b> gebeurt.', '4. Trek een conclusie over de pH.'] },
+    { ld: 'context', bankvraag: 'bij12' },
+  ]
+});
+})();

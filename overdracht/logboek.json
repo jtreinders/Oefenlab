@@ -19050,6 +19050,47 @@
     ]
   },
   {
+    "id": "presentaties-scheikunde-havo-vwo",
+    "publicatiedatum": null,
+    "titel": "Presentaties voor scheikunde havo en vwo",
+    "omschrijving": "Er zijn 23 presentaties voor scheikunde havo en vwo bij gekomen, van Bindingen, Evenwicht en Redox tot Organische naamgeving, Enzymen en Titreren. Je ziet bewegende beelden, grafieken en structuurformules uit de labs. Je kunt elke presentatie downloaden als PowerPoint.",
+    "vak": "presentatielab",
+    "lab": "presentatielab/index.html",
+    "onderdeel": null,
+    "url": null,
+    "type": "nieuw",
+    "prs": [
+      9999
+    ],
+    "status": "concept",
+    "publicatiebewijs": null,
+    "bewijsbestanden": [
+      "presentatielab/dias/amfolyten.dias.js",
+      "presentatielab/dias/analyse.dias.js",
+      "presentatielab/dias/bindingen.dias.js",
+      "presentatielab/dias/biochemie.dias.js",
+      "presentatielab/dias/buffers.dias.js",
+      "presentatielab/dias/chemisch-rekenen-vwo.dias.js",
+      "presentatielab/dias/elektrochemie.dias.js",
+      "presentatielab/dias/energie-bij-reacties.dias.js",
+      "presentatielab/dias/enzymen.dias.js",
+      "presentatielab/dias/evenwicht.dias.js",
+      "presentatielab/dias/industriele-chemie.dias.js",
+      "presentatielab/dias/isotopen.dias.js",
+      "presentatielab/dias/materialen.dias.js",
+      "presentatielab/dias/naamgeving.dias.js",
+      "presentatielab/dias/organische-reacties.dias.js",
+      "presentatielab/dias/periodiek-systeem.dias.js",
+      "presentatielab/dias/polymeren.dias.js",
+      "presentatielab/dias/reactiemechanismen-vwo.dias.js",
+      "presentatielab/dias/reactiesnelheid-vwo.dias.js",
+      "presentatielab/dias/redox.dias.js",
+      "presentatielab/dias/titreren.dias.js",
+      "presentatielab/dias/zouten-vwo.dias.js",
+      "presentatielab/dias/zuren-basen-vwo.dias.js"
+    ]
+  },
+  {
     "id": "presentaties-scheikunde-vmbo",
     "publicatiedatum": null,
     "titel": "Presentaties voor scheikunde vmbo",

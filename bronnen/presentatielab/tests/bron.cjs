@@ -22,7 +22,7 @@ for (const naam of fs.readdirSync(path.join(map, 'dias')).filter(f => f.endsWith
     assert(bank, r.id + ': vragenbank ' + r.bank + ' niet gevonden');
     for (const l of r.leerdoelen) {
       assert(bank.leerdoelen.some(x => x.id === l.id), `${r.id}: leerdoel ${l.id} staat niet in de bank`);
-      for (const [niv, , bn] of r.niveaus || [['']]) if (bank.vragen.some(v => v.ld === l.id && (!v.niv || v.niv.includes(bn)))) assert(r.dias.some(d => d.ld === l.id && (!d.lv || d.lv.indexOf(niv) >= 0)), `${r.id}: geen dia bij ${l.id} op niveau ${niv}`);
+      for (const [niv, , bn] of r.niveaus || [['']]) if (!(l.alleen && !l.alleen.includes(niv)) && bank.vragen.some(v => v.ld === l.id && (!v.niv || v.niv.includes(bn)))) assert(r.dias.some(d => d.ld === l.id && (!d.lv || d.lv.indexOf(niv) >= 0)), `${r.id}: geen dia bij ${l.id} op niveau ${niv}`);
     }
     for (const d of r.dias) {
       const waar = `${r.id}, dia "${d.titel || d.bankvraag}"`;

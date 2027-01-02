@@ -1,0 +1,50 @@
+/* Presentatie Chemie van het leven (scheikunde). Leerdoelen en vragen komen uit de vragenbank, de bewegende beelden uit het lab.
+   Hier staat alleen de korte tekst voor op het bord. Uitleg over de opbouw: LEESMIJ.txt, onder "Uit het lab en de vragenbank". */
+(function () {
+var b = function (stap, alt, hulp) { return { lab: '../scheikunde/biochemie/index.html', stap: stap, alt: alt, hulp: hulp }; };
+PRESENTATIELAB.add({
+  id: 'biochemie', vak: 'scheikunde', titel: 'Chemie van het leven', jaren: [4, 5, 6], bank: 'biochemie', toets: 'biochemie',
+  lab: ['../scheikunde/biochemie/index.html?tab=oefen', 'Oefen bij Chemie van het leven'],
+  omschrijving: 'Vetten, koolhydraten, eiwitten en DNA: de bouw van de moleculen en hoe ze ontstaan en splitsen. Met de structuren uit het lab.',
+  niveaus: [['havo','havo/vwo','havo']],
+  leerdoelen: [{ id: 'vet' }, { id: 'suiker' }, { id: 'eiwit' }, { id: 'dna' }],
+  dias: [
+    { ld: 'vet', titel: 'Een vet is een ester', stap: true, punten: ['<b>Glycerol</b> + 3 <b>vetzuren</b>', '3 esterbindingen', 'Er komen 3 H₂O vrij.'],
+      beeld: b('b-vet', 'De structuur van een vet: glycerol met drie lange vetzuurstaarten.') },
+    { ld: 'vet', titel: 'Verzadigd of onverzadigd', stap: true, punten: ['<b>Verzadigd</b>: geen C=C, rechte staart', '<b>Onverzadigd</b>: wel C=C, staart met een knik', 'Een knik past slechter: <b>lager smeltpunt</b>'],
+      beeld: b('b-verzadigd', 'Rechte staarten liggen als potloden op elkaar. Staarten met een knik laten gaten over.', 'potloden') },
+    { ld: 'vet', titel: 'Olie is vloeibaar', stap: true, punten: ['Plantaardige olie: veel <b>onverzadigde</b> vetzuren', 'Roomboter: veel <b>verzadigde</b> vetzuren'],
+      foto: { src: '../img/stoffen/vergelijkingen/olijfolie-vergelijking.webp', w: 1280, h: 640, alt: 'Olijfolie in een bekerglas en in een fles.', bron: 'Beeld: afbeeldingenbank van Oefenlab' } },
+    { ld: 'vet', titel: 'Harden en verzepen', stap: true, punten: ['<b>Harden</b>: H₂ adderen aan C=C', 'Per C=C is 1 H₂ nodig.', '<b>Verzepen</b>: splitsen met natronloog', 'Dat geeft glycerol en 3 zeepionen.'],
+      beeld: b('b-harden', 'De reactie waarbij een vet wordt gehard of verzeept.') },
+    { ld: 'vet', bankvraag: 'bc04' },
+    { ld: 'suiker', titel: 'Monosachariden', stap: true, punten: ['Glucose, fructose, galactose', 'Alle drie <b>C₆H₁₂O₆</b>: isomeren', 'Veel OH-groepen: lost goed op in water'],
+      beeld: b('b-mono', 'De ringstructuur van glucose.') },
+    { ld: 'suiker', titel: 'Disachariden', stap: true, punten: ['2 monosachariden − 1 H₂O', '<b>C₁₂H₂₂O₁₁</b>', 'Glucose + fructose → <b>sacharose</b>', 'Glucose + galactose → <b>lactose</b>', '2 × glucose → <b>maltose</b>'],
+      beeld: b('b-di', 'Twee ringen zijn via een zuurstofatoom gekoppeld tot een disacharide.') },
+    { ld: 'suiker', titel: 'Suiker in de keuken', stap: true, punten: ['Kristalsuiker is <b>sacharose</b>.', 'Je darmen splitsen het in glucose en fructose.', 'Dat is <b>hydrolyse</b>: er is water bij nodig.'],
+      foto: { src: '../img/stoffen/vergelijkingen/suiker-vergelijking.webp', w: 1280, h: 640, alt: 'Suiker als hoopje kristallen, als klontjes en in een strooier.', bron: 'Beeld: afbeeldingenbank van Oefenlab' } },
+    { ld: 'suiker', titel: 'Polysachariden', stap: true, punten: ['<b>Zetmeel</b>: opslag in planten', '<b>Glycogeen</b>: opslag in lever en spieren', '<b>Cellulose</b>: celwanden', 'n glucose → keten + (n − 1) H₂O'],
+      beeld: b('b-poly', 'Een lange keten van glucose-eenheden.') },
+    { ld: 'suiker', bankvraag: 'bij6' },
+    { ld: 'eiwit', titel: 'De volgorde', stap: true, punten: ['Keten van <b>aminozuren</b>', 'Gekoppeld met <b>peptidebindingen</b>', 'De volgorde: <b>primaire structuur</b>'],
+      beeld: b('b-primair', 'Een keten van aminozuren met peptidebindingen ertussen.') },
+    { ld: 'eiwit', titel: 'Vouwen', stap: true, punten: ['<b>Secundair</b>: α-helix en β-plaat, door waterstofbruggen', '<b>Tertiair</b>: de hele vorm, door de zijgroepen'],
+      beeld: b('b-vouwen', 'Een losse draad krult als een telefoonsnoer en vouwt zich op tot een knoedel.', 'snoer-vouwen') },
+    { ld: 'eiwit', titel: 'Een echt eiwit', stap: true, punten: ['Hemoglobine in je bloed', 'Vier ketens, opgevouwen tot één vorm', 'De rode groepen binden <b>zuurstof</b>.'],
+      foto: { src: '../biologie/dna-naar-eiwit/foto/hemo.webp', w: 800, h: 772, alt: 'Een model van hemoglobine: vier opgevouwen ketens met rode heemgroepen.', bron: 'Beeld: Goodsell en RCSB PDB, Wellcome Collection (CC BY 4.0), verkleind' } },
+    { ld: 'eiwit', titel: 'Haar is ook eiwit', stap: true, punten: ['Haar bestaat vooral uit <b>keratine</b>.', 'Daarin zitten veel <b>zwavelbruggen</b>.', 'Die maken haar stevig.'],
+      foto: { src: '../biologie/eiwitten-in-de-cel/foto/haar.webp', w: 900, h: 600, alt: 'Een mensenhaar onder de elektronenmicroscoop, ingekleurd.', bron: 'Foto: Liz Hirst, MRC, Wellcome Collection (CC BY 4.0), verkleind' } },
+    { ld: 'eiwit', titel: 'Denatureren', stap: true, punten: ['Door hitte, zuur of alcohol', 'De <b>vouwing</b> gaat verloren.', 'De peptidebindingen blijven heel.', 'Een enzym werkt dan niet meer.'],
+      beeld: b('b-denatureren', 'Een gevouwen eiwit gaat bij verwarmen open tot een losse draad. De draad breekt niet.', 'snoer-los') },
+    { ld: 'eiwit', bankvraag: 'bc12' },
+    { ld: 'dna', titel: 'Twee strengen', stap: true, punten: ['Nucleotide: fosfaat + deoxyribose + <b>base</b>', '<b>A–T</b>: 2 waterstofbruggen', '<b>G–C</b>: 3 waterstofbruggen', 'De strengen zijn <b>complementair</b>.'],
+      beeld: b('b-dna', 'Twee DNA-strengen met de basenparen A-T en G-C ertussen.') },
+    { ld: 'dna', titel: 'De dubbele helix', stap: true, punten: ['De strengen draaien om elkaar heen.', 'De basen zitten <b>binnenin</b>.', 'Het fosfaat zit aan de <b>buitenkant</b>.'],
+      foto: { src: '../biologie/dna-kopieren/foto/helix.webp', w: 900, h: 697, alt: 'Een model van DNA, atoom voor atoom. Het fosfor in paars zit aan de buitenkant.', bron: 'Beeld: Peter Artymiuk, Wellcome Collection (CC BY 4.0), verkleind' } },
+    { ld: 'dna', titel: 'Van DNA naar RNA', stap: true, punten: ['RNA is een kopie van een stuk DNA.', '<b>Ribose</b> in plaats van deoxyribose', '<b>U</b> in plaats van <b>T</b>', 'RNA bepaalt de volgorde van de aminozuren.'],
+      beeld: b('b-rna', 'Een DNA-streng met de RNA-kopie ernaast.') },
+    { ld: 'dna', bankvraag: 'bij4' },
+  ]
+});
+})();
