@@ -31,7 +31,7 @@ const molmassa=[
   {id:'cr-m-ethanol',type:'getal',rtti:'T1',...u,...tiende,a:46.0,
     q:'Bereken de molecuulmassa van ethanol, C₂H₆O. Gebruik C = 12,0 u, H = 1,0 u en O = 16,0 u.',
     fouten:[[29,'Let op de aantallen: 2 C, 6 H en 1 O.']],uitleg:'2 × 12,0 + 6 × 1,0 + 16,0 = 46,0 u.'},
-  {id:'cr-m-mgo',type:'getal',rtti:'T1',...u,...tiende,a:40.3,
+  {id:'cr-m-mgo',type:'getal',rtti:'R',...u,...tiende,a:40.3,
     q:'MgO is een zout. Bereken de formulemassa van MgO. Gebruik Mg = 24,3 u en O = 16,0 u.',
     fouten:[[80.6,'Bereken de massa van één formule-eenheid.']],uitleg:'De formule MgO staat voor één Mg en één O. 24,3 + 16,0 = 40,3 u.'},
   {id:'cr-m-binas',type:'mc',rtti:'R',ftag:'begrip',
@@ -73,7 +73,7 @@ const volprocent=[
     uitleg:'Een volumepercentage gaat over volumes, bijvoorbeeld alcohol in bier of zuurstof in lucht.'},
 ];
 const verhouding=[
-  {id:'cr-v-mgo',type:'getal',rtti:'T1',...u,...tiende,a:80.6,
+  {id:'cr-v-mgo',type:'getal',rtti:'R',...u,...tiende,a:80.6,
     q:'2 Mg + O₂ → 2 MgO. Gebruik Mg = 24,3 u en O = 16,0 u. Wat zet je bij MgO in de eerste kolom van de verhoudingstabel?',
     fouten:[[40.3,'Vermenigvuldig met het getal vóór de formule: 2 × 40,3.']],uitleg:'2 × (24,3 + 16,0) = 80,6.'},
   {id:'cr-v-h2o2',type:'mc',rtti:'T1',ftag:'rekenen',
@@ -86,13 +86,13 @@ const verhouding=[
     uitleg:'De eerste kolom is de verhouding waarin de stoffen reageren. De echte massa komt in de laatste kolom.'},
 ];
 const tabel=[
-  {id:'cr-t-mgo',type:'getal',rtti:'T1',...g,...tiende,a:19.9,
+  {id:'cr-t-mgo',type:'getal',rtti:'R',...g,...tiende,a:19.9,
     q:'2 Mg + O₂ → 2 MgO. De verhouding Mg : MgO is 48,6 : 80,6. Hoeveel gram MgO ontstaat uit 12,0 g Mg?',
     fouten:[[7.2,'Controleer of de gegeven massa in de juiste rij staat. 12,0 g hoort in de rij van Mg.']],uitleg:'Via 1: 80,6 : 48,6 × 12,0 = 19,9 g.'},
   {id:'cr-t-co2',type:'getal',rtti:'T1',...g,...tiende,a:16,
     q:'C + O₂ → CO₂. De verhouding C : O₂ is 12,0 : 32,0. Hoeveel gram zuurstof is er nodig voor de verbranding van 6,0 g koolstof?',
     fouten:[[2.25,'Controleer of de gegeven massa in de juiste rij staat.']],uitleg:'32,0 : 12,0 × 6,0 = 16 g.'},
-  {id:'cr-t-pijlen',type:'mc',rtti:'T1',ftag:'begrip',
+  {id:'cr-t-pijlen',type:'mc',rtti:'R',ftag:'begrip',
     q:'In de rij van Mg staat 48,6 → 1 → 12,0. Welke pijlen zet je in de rij van MgO?',
     opts:[': 48,6 en × 12,0',': 80,6 en × 12,0',': 48,6 en × 80,6',': 12,0 en × 48,6'],a:0,
     uitleg:'In elke rij gebruik je dezelfde pijlen: : 48,6 en × 12,0.'},
@@ -136,7 +136,7 @@ const aanpak=[
 ];
 
 TOETSLAB.add({
-  id:'chemisch-rekenen',vak:'scheikunde',titel:'Chemisch rekenen',
+  id:'chemisch-rekenen', soorten:true,vak:'scheikunde',titel:'Chemisch rekenen',
   jaren,niveaus:tl,jaarKeuze:true,rekenminimum:true,
   omschrijving:'Molecuulmassa met Binas, massa- en volumepercentage, massaverhouding, rekenen met de verhoudingstabel via 1, overmaat en ondermaat, en de goede aanpak kiezen.',
   leerdoelen,
@@ -150,7 +150,12 @@ TOETSLAB.add({
  {id:'bij4',rtti:"T2",ld:"verhouding",type:"mc",q:"C + O₂ → CO₂. De verhouding C : O₂ is 12,0 : 32,0. Wat is de verhouding C : CO₂?",opts:["12,0 : 44,0", "12,0 : 32,0", "12,0 : 28,0", "1 : 1"],a:0,uitleg:"De massa blijft behouden: 12,0 + 32,0 = 44,0."},
  {id:'bij5',rtti:"T1",ld:"tabel",type:"getal",reken:true,q:"N₂ + 3 H₂ → 2 NH₃. De verhouding H₂ : NH₃ is 6,0 : 34,0. Hoeveel gram NH₃ ontstaat uit 15 g waterstof?",a:85,tol:0.5,...g,maatinvoer:true,fouten:[[2.65, "Je draaide de rijen om. Deel door het getal van H₂."]],uitleg:"15 : 6,0 = 2,5. 2,5 × 34,0 = 85 g."},
  {id:'bij6',rtti:"T2",ld:"overmaat",type:"mc",q:"4 Fe + 3 O₂ → 2 Fe₂O₃. De verhouding Fe : O₂ is 223,2 : 96,0. Je laat 20 g ijzer met 20 g zuurstof reageren. Welke stof raakt op?",opts:["ijzer", "zuurstof", "allebei tegelijk", "geen van beide"],a:0,uitleg:"Voor 20 g ijzer is 20 : 223,2 × 96,0 = 8,6 g zuurstof nodig. Er is 20 g, dus zuurstof is in overmaat."},
- {id:'bij7',rtti:"T1",ld:"aanpak",type:"mc",q:"“Hoeveel gram water ontstaat er bij de verbranding van 8 g methaan?” Welke aanpak past?",opts:["verhoudingstabel met één bekende massa", "massapercentage", "overmaat en ondermaat", "volumepercentage"],a:0,uitleg:"Er is één massa bekend en één gevraagd. Zuurstof is er bij een verbranding in de lucht genoeg."}
+ {id:'bij7',rtti:"T1",ld:"aanpak",type:"mc",q:"“Hoeveel gram water ontstaat er bij de verbranding van 8 g methaan?” Welke aanpak past?",opts:["verhoudingstabel met één bekende massa", "massapercentage", "overmaat en ondermaat", "volumepercentage"],a:0,uitleg:"Er is één massa bekend en één gevraagd. Zuurstof is er bij een verbranding in de lucht genoeg."},
+ {id:'bij8',rtti:"I",ld:"massaprocent",type:"mc",q:"In een fles limonade zit 8 massa% suiker. Je schenkt een glas in. Hoeveel massa% suiker zit er in het glas?",opts:["8%", "minder dan 8%, want er zit minder suiker in", "meer dan 8%, want suiker zakt naar beneden", "dat hangt af van de grootte van het glas"],a:0,uitleg:"In het glas zit minder suiker, maar ook minder water. Het deel blijft gelijk: 8 van elke 100 gram."},
+ {id:'bij9',rtti:"I",ld:"molmassa",type:"mc",q:"Een zout heeft de formule X₂O. De formulemassa is 62,0 u en O = 16,0 u. Welk metaal is X? Li = 6,9 u, Na = 23,0 u, Mg = 24,3 u, K = 39,1 u.",opts:["natrium", "lithium", "magnesium", "kalium"],a:0,uitleg:"Twee atomen X wegen samen 62,0 − 16,0 = 46,0 u. Eén atoom weegt dus 23,0 u: natrium."},
+ {id:'bij10',rtti:"I",ld:"tabel",type:"open",q:"Een leerling rekent uit: uit 10 g magnesium ontstaat 6 g magnesiumoxide. Leg uit hoe je zonder rekenen ziet dat dit niet kan.",model:"Magnesium reageert met zuurstof. In het magnesiumoxide zit al het magnesium én de zuurstof. Er moet dus meer dan 10 g ontstaan.",punten:[["In magnesiumoxide zit ook zuurstof.", 1], ["De massa van het product is dus groter dan 10 g.", 1]],p:2,uitleg:"Kijk altijd even of je antwoord kan kloppen."},
+ {id:'bij11',rtti:"I",ld:"overmaat",type:"mc",q:"Je laat steeds 6 g magnesium reageren met zuurstof. Je neemt elke keer meer zuurstof. De massa magnesiumoxide wordt eerst steeds groter, maar blijft vanaf 4 g zuurstof gelijk. Waardoor komt dat?",opts:["Vanaf daar is al het magnesium op.", "Vanaf daar is alle zuurstof op.", "Vanaf daar wordt het magnesiumoxide weer magnesium.", "Vanaf daar past er niets meer in het vat."],a:0,uitleg:"Zonder magnesium kan er niets meer ontstaan. De extra zuurstof blijft over: die is in overmaat."},
+ {id:'bij12',rtti:"I",ld:"volprocent",type:"mc",q:"Bier bevat 5 vol% alcohol. Alcohol heeft een kleinere dichtheid dan water. Hoe groot is het massa% alcohol in dit bier?",opts:["kleiner dan 5%", "precies 5%", "groter dan 5%", "dat kan niet, want een mengsel heeft geen massa%"],a:0,uitleg:"5 mL alcohol weegt minder dan 5 mL water. De alcohol levert dus een kleiner deel van de massa: ongeveer 4%."}
  ]),
 });
 })();
