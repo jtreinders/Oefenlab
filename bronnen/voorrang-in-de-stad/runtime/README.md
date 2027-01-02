@@ -35,3 +35,9 @@ python3 bronnen/voorrang-in-de-stad/runtime/proef-flyover-kijkhoek.py \
 ```
 
 Deze proef gebruikt echte Chromium/WebGL en 1280×720 desktop, 390×844 en 844×390 coarse-pointer touch via CDP. De echte kaartkeuze moet beschikbaar zijn. Onvolledige overige kaartmarkers worden expliciet geregistreerd zonder kaarten af te dwingen. Bewijs: werkelijk gemeten camerahoek, positie, bediening, joystick-release, hoogte, auto-vlucht bij compact paneel, terug naar bediening en expliciete reset. Geen fysieke-telefoon/FPS-claim. Gebruik uitsluitend dezelfde betrouwbare lokale gegevens; ontbrekende bestanden zijn een blocker, geen downloadfallback in CI.
+
+## Startmenu in stappen en cruisecontrol (2 januari 2027)
+
+Het menu begint met de keuze *Vaste route* of *Vrij rijden* (`S.keus` in `app.js`). Elk blok in `#menu` heeft `data-stap` met de stappen waarin het zichtbaar is: `kies`, `route`, `vrij` of `proef` (kaartproeven, die geen routes hebben). Zet nieuwe menuonderdelen dus in zo'n blok.
+
+Cruisecontrol werkt bij zelf sturen met fiets, e-bike, fatbike en auto: twee keer kort op Gas, twee keer pijl omhoog, toets V of de knop *Houd vast* naast de snelheid. Remmen, achteruit, een fout of een nieuwe rit zet het uit. Het spel remt dan niet zelf voor ander verkeer.

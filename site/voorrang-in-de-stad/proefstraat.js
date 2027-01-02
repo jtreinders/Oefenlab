@@ -259,7 +259,7 @@ async function begin() {
   const t = await wacht(() => window.__test?.beeld && window.__test.S.fase === 'menu' && window.__test), { net, beeld, S } = t, W = net.wegen.filter(w => w.n === HIER.naam);
   const STRAAT = { bij: (x, y) => W.some(w => w.x.some((a, i) => Math.hypot(a - x, w.y[i] - y) < 70)) };
   let zuinig = null; if (!OUD) { const autos = await laadAutos().catch(e => { console.warn('De nieuwe auto\'s laden niet; de gewone auto\'s blijven staan.', e); return null; }); zuinig = maakMooi(beeld, STRAAT, autos).zuinig; }
-  S.soort = 'fiets'; const punt = (x, y) => W.map(w => [w, Math.min(...w.x.map((a, i) => Math.hypot(a - x, w.y[i] - y)))]).sort((a, b) => a[1] - b[1])[0][0];
+  S.soort = 'fiets'; S.keus = 'route'; const punt = (x, y) => W.map(w => [w, Math.min(...w.x.map((a, i) => Math.hypot(a - x, w.y[i] - y)))]).sort((a, b) => a[1] - b[1])[0][0];
   const start = punt(...HIER.van), eind = punt(...HIER.naar); let beste = null; for (const a of [0, 1]) for (const b of [0, 1]) { let q = null; try { q = net.route('fiets', start.i * 2 + a, eind.i * 2 + b, w => w.fi !== 0, false, 1500); } catch { } if (q && q.length > 2 && (!beste || q.length < beste.length)) beste = q; }
   if (beste) { S.route = { q: beste, m: beste.reduce((a, x) => a + net.wegen[x >> 1].L, 0), st: net.stappen(beste) }; S.eigen = true; } t.zet(...HIER.kijk, 0); t.scherm();
   document.getElementById('titel').textContent = 'Proefstraat ' + HIER.naam; document.title = `Proefstraat ${HIER.naam} | Oefenlab`; document.getElementById('intro').textContent = `Fiets door de ${HIER.naam}. Wissel met de knoppen hieronder van straat en van tekenstijl. Huizen, tuinen en auto's zijn een benadering, geen kopie van de echte straat.`;
