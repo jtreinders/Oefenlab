@@ -41,3 +41,5 @@ Deze proef gebruikt echte Chromium/WebGL en 1280×720 desktop, 390×844 en 844×
 Het menu begint met de keuze *Vaste route* of *Vrij rijden* (`S.keus` in `app.js`). Elk blok in `#menu` heeft `data-stap` met de stappen waarin het zichtbaar is: `kies`, `route`, `vrij` of `proef` (kaartproeven, die geen routes hebben). Zet nieuwe menuonderdelen dus in zo'n blok.
 
 Cruisecontrol werkt bij zelf sturen met fiets, e-bike, fatbike en auto: twee keer kort op Gas, twee keer pijl omhoog, toets V of de knop *Houd vast* naast de snelheid. Remmen, achteruit, een fout of een nieuwe rit zet het uit. Het spel remt dan niet zelf voor ander verkeer.
+
+**Vaste snelheid** is een keuze vooraf bij zelf sturen, per voertuig (`VAST` en `S.vast` in `app.js`). Het voertuig rijdt of vaart dan vanzelf; na het remmen gaat het weer door. Auto en sloep gaan niet harder dan de bekende limiet. Niet bij rijles, examen en zeilen.
