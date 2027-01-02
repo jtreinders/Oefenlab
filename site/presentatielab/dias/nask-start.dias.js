@@ -1,0 +1,95 @@
+/* Presentatie Starten met NaSk (natuurkunde, vmbo). Leerdoelen en vragen komen uit de vragenbank, de bewegende beelden uit het lab.
+   Hier staat alleen de korte tekst voor op het bord. Uitleg over de opbouw: LEESMIJ.txt, onder "Uit het lab en de vragenbank". */
+(function () {
+var b = function (stap, alt, hulp, lab) { return { lab: '../natuurkunde/' + (lab || 'nask-startlab') + '/index.html', stap: stap, alt: alt, hulp: hulp }; };
+PRESENTATIELAB.add({
+  id: 'nask-start', vak: 'natuurkunde', titel: 'Starten met NaSk', jaren: [1], bank: 'nask-start', toets: 'nask-start',
+  lab: ['../natuurkunde/nask-startlab/index.html?tab=oefen', 'Oefen bij Starten met NaSk'],
+  omschrijving: 'Wat is NaSk, stoffen en materialen, veilig werken, het practicummateriaal, de gasbrander, meten en eerlijk onderzoeken. Met beelden uit vier labs.',
+  niveaus: [['vmbo', 'vmbo', 'vmbo-kgt']],
+  leerdoelen: [{ id: 'vak' }, { id: 'stof' }, { id: 'nieuw' }, { id: 'veilig' }, { id: 'glas' }, { id: 'brander' }, { id: 'instrument' }, { id: 'aflezen' }, { id: 'onderzoek' }, { id: 'ontwerpen' }],
+  dias: [
+    { ld: 'vak', titel: 'Natuurkunde', stap: true, punten: ['Licht, geluid, kracht, warmte en <b>stroom</b>.', 'Hoe loopt de stroom door dit lampje?'],
+      foto: { src: '../img/verschijnselen/brandende-lamp-stroomkring.webp', w: 1536, h: 1024, alt: 'Een lampje brandt op een batterij.', bron: 'Beeld: <a href="../afbeeldingenbibliotheek.html">afbeeldingenbank van Oefenlab</a>' } },
+    { ld: 'vak', titel: 'Scheikunde', stap: true, punten: ['Gaat over <b>stoffen</b>.', 'Vooral over nieuwe stoffen die ontstaan.', 'Hoe komt er roest op deze ketting?'],
+      foto: { src: '../img/verschijnselen/roestende-fietsketting.webp', w: 1536, h: 1024, alt: 'Een roestige fietsketting.', bron: 'Beeld: <a href="../afbeeldingenbibliotheek.html">afbeeldingenbank van Oefenlab</a>' } },
+    { ld: 'vak', titel: 'Biologie', stap: true, punten: ['Gaat over alles wat <b>leeft</b>.', 'Waarom groeit deze plant naar het raam?'],
+      foto: { src: '../img/verschijnselen/plant-groeit-naar-licht.webp', w: 1448, h: 1086, alt: 'Een plant groeit naar het licht van het raam.', bron: 'Beeld: <a href="../afbeeldingenbibliotheek.html">afbeeldingenbank van Oefenlab</a>' } },
+    { ld: 'vak', titel: 'De vraag kiest het vak', stap: true, punten: ['Bij één foto passen vragen van <b>drie vakken</b>.', 'Kijk dus naar de vraag, niet naar de foto.'],
+      beeld: b('vak-drie-vakken', 'Dezelfde foto van een zwembad met drie vragen. De vraag bepaalt het vak.', 'ns-zwembad') },
+    { ld: 'vak', bankvraag: 'v3' },
+
+    { ld: 'stof', titel: 'Voorwerp en materiaal', stap: true, punten: ['Een <b>voorwerp</b> is een ding: een beker.', 'Het <b>materiaal</b> is waar het van gemaakt is: karton.', 'Een doos van karton: ander voorwerp, zelfde materiaal.'],
+      beeld: b('materiaal-voorwerp', 'Een beker van karton wordt een doos van karton. Het voorwerp verandert, het materiaal niet.', 'ns-beker') },
+    { ld: 'stof', titel: 'Welke materialen zie je?', stap: true, punten: ['Hout', 'Glas', 'Metaal', 'Kunststof'],
+      foto: { src: '../img/materialen/fotos/materialen-overzicht.webp', w: 1536, h: 1024, alt: 'Voorwerpen van hout, glas, metaal en kunststof.', bron: 'Beeld: <a href="../afbeeldingenbibliotheek.html">afbeeldingenbank van Oefenlab</a>' } },
+    { ld: 'stof', titel: 'Waarom dit materiaal?', stap: true, punten: ['Metaal <b>geleidt</b> warmte goed: goed voor de bodem van een pan.', 'Hout en kunststof geleiden warmte slecht: goed voor het <b>handvat</b>.'],
+      beeld: b('materiaal-kies', 'Een metalen en een houten lepel in hete thee. In het metaal klimt de warmte omhoog, in het hout bijna niet.', 'ns-lepel') },
+    { ld: 'stof', bankvraag: 's3' },
+
+    { ld: 'nieuw', titel: 'Het blijft dezelfde stof', stap: true, punten: ['IJs smelt: het blijft <b>water</b>.', 'Papier knippen: het blijft <b>papier</b>.', 'Dat is een <b>natuurkundige</b> verandering.'],
+      beeld: b('verandering-zelfde-stof', 'Chocola smelt in je hand en wordt in de koelkast weer hard. Het blijft chocola.', 'ns-chocola') },
+    { ld: 'nieuw', titel: 'Er ontstaat een nieuwe stof', stap: true, punten: ['IJzer roest: <b>roest</b> is een andere stof.', 'Papier verbrandt: er komt <b>as</b> en rook.', 'Dat is een <b>scheikundige</b> verandering.'],
+      beeld: b('verandering-beslis', 'Papier knippen geeft snippers papier. Papier verbranden geeft as en rook.', 'ns-papier') },
+    { ld: 'nieuw', titel: 'Verdwenen?', stap: true, punten: ['Water verdampt. Je ziet het niet meer.', 'Het is <b>niet weg</b>: het zit als waterdamp in de lucht.', 'Op een koude fles komt het terug.'],
+      beeld: b('verandering-verdwenen', 'Water gaat uit een nat shirt de lucht in. Op een koude fles komt water uit de lucht terug.', 'ns-shirt') },
+    { ld: 'nieuw', bankvraag: 'bij3' },
+
+    { ld: 'veilig', titel: 'Kijk eerst', stap: true, punten: ['Welke <b>gevaren</b> zie je in dit lokaal?', 'Waar hangen de brandblusser, de branddeken en de oogdouche?', 'Waar is de nooduitgang?'],
+      beeld: b('veilig-kijk', 'Een practicumlokaal met drie leerlingen, glaswerk, branders en een tas in het gangpad.', '', 'veilig-werken') },
+    { ld: 'veilig', titel: 'Bescherm jezelf', stap: true, punten: ['Veiligheidsbril <b>op</b>.', 'Labjas <b>dicht</b>.', 'Lang haar <b>vast</b>.'],
+      beeld: b('veilig-bescherm', 'Je schrijft op. Je buurman spat. De druppel komt tegen je bril en niet in je oog.', 'vw-bril', 'veilig-werken') },
+    { ld: 'veilig', titel: 'Ruiken: alleen als het mag', stap: true, punten: ['Houd afstand.', '<b>Wuif</b> een beetje damp naar je neus.', 'Proef nooit een stof.'],
+      beeld: b('veilig-ruiken', 'Met je neus boven het glas adem je veel damp in. Wapper met je hand, dan komt er maar een klein beetje.', 'vw-ruiken', 'veilig-werken') },
+    { ld: 'veilig', titel: 'Gaat er iets mis?', stap: true, punten: ['Waarschuw <b>meteen</b> je docent.', 'Ook als het klein lijkt.', 'Raap scherven nooit op met je handen.'],
+      beeld: b('veilig-mis', 'Een glas valt kapot. Wie niets zegt, laat een ander erin trappen. Wie het meldt, krijgt hulp.', 'vw-melden', 'veilig-werken') },
+    { ld: 'veilig', titel: 'De Gifwijzer', stap: true, punten: ['Iets giftigs binnengekregen? Bel <b>meteen</b> de huisarts.', 'Suf, benauwd of bewusteloos? Bel <b>112</b>.', 'Houd de <b>verpakking</b> bij de hand.'],
+      beeld: b('veilig-gifwijzer', 'Een Gifwijzer: bij een bijtende stof en bij lampolie niet laten overgeven. Bel meteen de huisarts of 112.', '', 'veilig-werken') },
+    { ld: 'veilig', bankvraag: 'w1' },
+
+    { ld: 'glas', titel: 'Glaswerk', stap: true, punten: ['<b>Maatcilinder</b>: precies meten.', '<b>Bekerglas</b>: mengen en schenken.', '<b>Erlenmeyer</b>: mengen door te zwenken.', '<b>Kookkolf</b>: een vloeistof koken.'],
+      beeld: b('materiaal-vorm', 'Een maatcilinder, een bekerglas, een erlenmeyer en een kookkolf.', '', 'veilig-werken') },
+    { ld: 'glas', titel: 'Waarom een smalle buis?', stap: true, punten: ['Hetzelfde scheutje water.', 'In een smalle buis stijgt het <b>veel</b>.', 'Daarom meet je precies met een maatcilinder.'],
+      beeld: b('materiaal-vorm', 'Hetzelfde scheutje water in een brede kom en in een smalle buis. In de buis stijgt het veel meer.', 'vw-smal', 'veilig-werken') },
+    { ld: 'glas', titel: 'Neerzetten en vastzetten', stap: true, punten: ['Op een <b>driepoot</b> met gaasje verwarm je een bekerglas.', 'Met een <b>statief</b> en een klem zet je iets vast.'],
+      beeld: b('materiaal-neerzetten', 'Een driepoot met gaasje, een statief, een statiefklem en een statiefvoet.', '', 'veilig-werken') },
+    { ld: 'glas', titel: 'Een reageerbuis verwarmen', stap: true, punten: ['Houd hem <b>schuin</b> met een knijper.', 'Beweeg hem heen en weer.', 'Richt de opening <b>nooit</b> op iemand.'],
+      beeld: b('kiezen-reageerbuis', 'Een reageerbuis stil boven de vlam: een grote bel duwt alles eruit. Schuin en bewegend gaat het rustig.', 'vw-buis', 'veilig-werken') },
+    { ld: 'glas', bankvraag: 'g1' },
+
+    { ld: 'brander', titel: 'De gasbrander', stap: true, punten: ['1: schoorsteen', '2: luchtschijf', '3: gasregelknop', '4: gasslang', '5: voet'],
+      beeld: b('brander-onderdelen', 'Een gasbrander met vijf nummers bij de onderdelen.', '', 'veilig-werken') },
+    { ld: 'brander', titel: 'Drie vlammen', stap: true, punten: ['<b>Geel</b>: pauze. Je ziet hem goed.', '<b>Blauw</b>: rustig verwarmen.', '<b>Ruisend</b>: sterk verwarmen, het heetst.'],
+      beeld: b('brander-geel', 'Een gasbrander met een gele vlam.', '', 'veilig-werken') },
+    { ld: 'brander', titel: 'Gas en lucht', stap: true, punten: ['Meer <b>gas</b>: een grotere vlam.', 'Meer <b>lucht</b>: een blauwere en hetere vlam.'],
+      beeld: b('brander-gas-lucht', 'Een kampvuur. Meer hout geeft een groter vuur, blazen geeft een feller vuur.', 'vw-kampvuur', 'veilig-werken') },
+    { ld: 'brander', bankvraag: 'b4' },
+
+    { ld: 'instrument', titel: 'Grootheid, getal, eenheid', stap: true, punten: ['lengte = 24 cm', '<b>lengte</b> is de grootheid: wat je meet.', '<b>24</b> is de meetwaarde.', '<b>cm</b> is de eenheid.'],
+      beeld: b('kiezen-grootheid', 'Het duurt nog 12. Twaalf wat? Met grootheid, meetwaarde en eenheid is het duidelijk.', 'mi-twaalf', 'meetinstrumenten') },
+    { ld: 'instrument', titel: 'De stopwatch', stap: true, punten: ['<b>01:20,0</b> is 1 minuut en 20 seconden.', 'Eén minuut is <b>60</b> seconden.', '60 + 20 = <b>80 s</b>'],
+      beeld: b('analoog-stopwatch', 'Rondes van 60 seconden en nog een paar losse seconden.', 'mi-rondes', 'meetinstrumenten') },
+    { ld: 'instrument', bankvraag: 'bij6' },
+
+    { ld: 'aflezen', titel: 'Wat is één streepje?', stap: true, genummerd: true, punten: ['Zoek twee <b>getallen</b> op de schaal.', 'Tel de <b>stukjes</b> ertussen.', '<b>Deel</b>: dan weet je één streepje.', '<b>Tel door</b> vanaf het getal eronder.'],
+      beeld: b('schaal-streepje', 'Een maatcilinder met een vergrote schaal. Tussen 20 en 30 zitten vijf stukjes.', '', 'meetinstrumenten') },
+    { ld: 'aflezen', titel: 'Water is hol', stap: true, punten: ['Langs het glas staat het water iets hoger.', 'Lees af bij de <b>onderkant</b>.', 'Kijk op <b>ooghoogte</b>.'],
+      beeld: b('precies-hol', 'Het water in een buis is hol. Het randje langs het glas staat hoog, het midden laag.', 'mi-rand', 'meetinstrumenten') },
+    { ld: 'aflezen', titel: 'Begint het niet bij nul?', stap: true, punten: ['<b>Eind min begin.</b>', 'Van 1,0 tot 6,4 cm', '6,4 − 1,0 = <b>5,4 cm</b>'],
+      beeld: b('precies-begin', 'Een potlood naast een liniaal. Het loopt van 1,0 tot 6,4 centimeter.', '', 'meetinstrumenten') },
+    { ld: 'aflezen', bankvraag: 'a2' },
+
+    { ld: 'onderzoek', titel: 'Eerlijk onderzoeken', stap: true, punten: ['Verander <b>één ding</b>.', 'Houd de rest <b>gelijk</b>.', 'Dan weet je waar het verschil door komt.'],
+      beeld: b('eerlijk-gelijk', 'Twee dezelfde planten, potten en plekken. Alleen het water is anders.', 'oz-potten', 'onderzoeken') },
+    { ld: 'onderzoek', titel: 'Meet vaker', stap: true, punten: ['Eén meting kan toeval zijn.', 'Meet drie keer of vaker.', 'Trek daarna een <b>conclusie</b>: het antwoord op je vraag.'],
+      beeld: b('meten-vaker', 'Pijltjes gooien. Met één pijltje weet je weinig, met acht zie je goed waar het midden zit.', 'oz-pijltjes', 'onderzoeken') },
+    { ld: 'onderzoek', bankvraag: 'bij9' },
+
+    { ld: 'ontwerpen', titel: 'Een eis die je kunt testen', stap: true, punten: ['“Stevig” is een mening.', '“Hij buigt hoogstens 1 cm door” kun je <b>meten</b>.', 'Zet dus een getal of een proef in je eis.'],
+      beeld: b('ontwerpen-toetsbaar', 'Stevig is een mening. Hoogstens 1 centimeter doorbuigen kun je meten.', 'oz-ruzie', 'onderzoeken') },
+    { ld: 'ontwerpen', titel: 'Testen en verbeteren', stap: true, punten: ['Maak een eerste versie: een <b>prototype</b>.', '<b>Test</b> elke eis.', 'Verander <b>één ding</b> en test opnieuw.'],
+      beeld: b('ontwerpen-verbeteren', 'Een plat vel buigt door. Hetzelfde vel gevouwen buigt bijna niet.', 'oz-vouwen', 'onderzoeken') },
+    { ld: 'ontwerpen', bankvraag: 'ow2' },
+  ]
+});
+})();
