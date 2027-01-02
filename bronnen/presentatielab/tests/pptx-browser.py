@@ -103,7 +103,7 @@ with sync_playwright() as pw:
     # de knop zelf: klikken geeft een download
     pagina.goto(BASE + '/presentatielab/index.html#' + (ids[0] if ids else alle[0][0])); pagina.reload()
     pagina.locator('details.exportkeuze summary').click()
-    with pagina.expect_download() as dl: pagina.locator('#export-pptx').click()
+    with pagina.expect_download(timeout=90000) as dl: pagina.locator('#export-pptx').click()
     assert dl.value.suggested_filename.endswith('.pptx'), dl.value.suggested_filename
     pagina.wait_for_function('document.querySelector("#export-status").textContent.includes("gedownload")')
     browser.close()

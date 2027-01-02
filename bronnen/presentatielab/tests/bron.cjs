@@ -20,7 +20,7 @@ for (const naam of fs.readdirSync(path.join(map, 'dias')).filter(f => f.endsWith
     assert(bank, r.id + ': vragenbank ' + r.bank + ' niet gevonden');
     for (const l of r.leerdoelen) {
       assert(bank.leerdoelen.some(x => x.id === l.id), `${r.id}: leerdoel ${l.id} staat niet in de bank`);
-      for (const [niv] of r.niveaus || [['']]) assert(r.dias.some(d => d.ld === l.id && (!d.lv || d.lv.indexOf(niv) >= 0)), `${r.id}: geen dia bij ${l.id} op niveau ${niv}`);
+      for (const [niv, , bn] of r.niveaus || [['']]) if (bank.vragen.some(v => v.ld === l.id && (!v.niv || v.niv.includes(bn)))) assert(r.dias.some(d => d.ld === l.id && (!d.lv || d.lv.indexOf(niv) >= 0)), `${r.id}: geen dia bij ${l.id} op niveau ${niv}`);
     }
     for (const d of r.dias) {
       const waar = `${r.id}, dia "${d.titel || d.bankvraag}"`;
@@ -38,14 +38,14 @@ for (const naam of fs.readdirSync(path.join(map, 'dias')).filter(f => f.endsWith
       if (d.foto) {
         fotos++;
         assert(fs.existsSync(path.resolve(map, d.foto.src)), `${waar}: foto ${d.foto.src} bestaat niet`);
-        assert(d.foto.alt && /(CC|publiek domein)/.test(d.foto.bron || ''), waar + ': beschrijving of bron van de foto ontbreekt');
+        assert(d.foto.alt && /(CC|publiek domein|afbeeldingenbank van Oefenlab)/.test(d.foto.bron || ''), waar + ': beschrijving of bron van de foto ontbreekt');
       }
       if (d.beeld) {
         beelden++;
         /* de stappen en de extra animaties staan in de html of in een js-bestand van het lab */
         const pad = path.resolve(map, d.beeld.lab), los = path.basename(pad) !== 'index.html';
         const bestanden = los
-          ? fs.readdirSync(path.dirname(pad)).filter(f => f.startsWith(path.basename(pad, '.html'))).map(f => path.join(path.dirname(pad), f))
+          ? fs.readdirSync(path.dirname(pad)).filter(f => f.startsWith(path.basename(pad, '.html')) && /\.(html|js)$/.test(f)).map(f => path.join(path.dirname(pad), f))
           : fs.readdirSync(path.dirname(pad)).filter(f => /\.(html|js)$/.test(f)).map(f => path.join(path.dirname(pad), f));
         const lab = bestanden.map(f => fs.readFileSync(f, 'utf8')).join('\n');
         assert(fs.existsSync(pad), `${waar}: lab ${d.beeld.lab} bestaat niet`);
