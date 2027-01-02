@@ -19337,5 +19337,37 @@
       "voorrang-in-de-stad/index.html",
       "voorrang-in-de-stad/app.js"
     ]
+  },
+  {
+    "id": "presentaties-techniek-1",
+    "publicatiedatum": null,
+    "titel": "14 presentaties voor techniek",
+    "omschrijving": "Voor techniek zijn er nu 14 presentaties, van eerste stroomkringen en gereedschap tot motoren, lassen en de warmtepomp. Je ziet bewegende beelden uit de labs. Je kunt elke presentatie downloaden als PowerPoint.",
+    "vak": "presentatielab",
+    "lab": "presentatielab/index.html",
+    "onderdeel": null,
+    "url": null,
+    "type": "nieuw",
+    "prs": [
+      3041
+    ],
+    "status": "concept",
+    "publicatiebewijs": null,
+    "bewijsbestanden": [
+      "presentatielab/dias/eerste-stroomkringen.dias.js",
+      "presentatielab/dias/elektromotoren.dias.js",
+      "presentatielab/dias/gereedschap.dias.js",
+      "presentatielab/dias/hydrauliek.dias.js",
+      "presentatielab/dias/lassen.dias.js",
+      "presentatielab/dias/logische-schakelingen.dias.js",
+      "presentatielab/dias/materialen-verbinden.dias.js",
+      "presentatielab/dias/motoren.dias.js",
+      "presentatielab/dias/overbrengingen.dias.js",
+      "presentatielab/dias/papieren-brug.dias.js",
+      "presentatielab/dias/plc.dias.js",
+      "presentatielab/dias/stoom-en-warmte.dias.js",
+      "presentatielab/dias/technisch-tekenen.dias.js",
+      "presentatielab/dias/warmtepomp.dias.js"
+    ]
   }
 ]

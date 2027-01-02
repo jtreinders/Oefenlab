@@ -1,0 +1,53 @@
+/* Presentatie Warmtepomp en koelkast (techniek). Leerdoelen en vragen komen uit de vragenbank, de bewegende beelden uit het lab.
+   Hier staat alleen de korte tekst voor op het bord. Uitleg over de opbouw: LEESMIJ.txt, onder "Uit het lab en de vragenbank". */
+(function () {
+var b = function (stap, alt, hulp, deel) { return { lab: '../techniek/warmtepomplab/index.html', stap: stap, alt: alt, hulp: hulp, deel: deel || (hulp ? undefined : '#beeld') }; };
+PRESENTATIELAB.add({
+  id: 'warmtepomp', vak: 'techniek', titel: 'Warmtepomp en koelkast', jaren: [3, 4], bank: 'warmtepomp', toets: 'warmtepomp',
+  lab: ['../techniek/warmtepomplab/index.html?tab=oefen', 'Oefen bij Warmtepomp en koelkast'],
+  omschrijving: 'Warmte uit koude lucht halen: de kringloop, de energiebalans en de COP.',
+  niveaus: [['gt','vmbo gl/tl','vmbo-gt'], ['hv','havo/vwo','havo']],
+  leerdoelen: [{ id: 'onderdelen' }, { id: 'kringloop' }, { id: 'balans' }, { id: 'cop' }, { id: 'kelvin' }, { id: 'kosten' }, { id: 'begrip' }],
+  dias: [
+    { ld: 'onderdelen', titel: 'Warmte omhoog pompen', stap: true, punten: ['Van <b>koud</b> naar <b>warm</b> gaat niet vanzelf.'],
+      beeld: b('omhoog-pompen', 'De kringloop van een warmtepomp.') },
+    { ld: 'onderdelen', titel: 'Vier onderdelen', stap: true, punten: ['Verdamper, compressor, condensor en <b>expansieventiel</b>'],
+      beeld: b('koudemiddel', 'De kringloop met de namen van de onderdelen.') },
+    { ld: 'onderdelen', titel: 'In het echt: de verdamper', stap: true, punten: ['Hier neemt het koudemiddel <b>warmte op</b>.'],
+      foto: { src: '../techniek/warmtepomplab/beelden/verdamper-echoray.jpg', w: 800, h: 600, alt: 'Een verdamper met buizen en metalen plaatjes.', bron: 'Beeld: Echoray (CC BY-SA 3.0)' } },
+    { ld: 'onderdelen', titel: 'In het echt: het expansieventiel', stap: true,
+      foto: { src: '../techniek/warmtepomplab/beelden/expansieventiel-neurotronix.jpg', w: 1024, h: 768, alt: 'Een expansieventiel van metaal.', bron: 'Beeld: Neurotronix (CC BY-SA 4.0)' } },
+    { ld: 'onderdelen', bankvraag: 'bij2' },
+    { ld: 'kringloop', titel: 'Kouder dan de kou', stap: true, punten: ['Warmte stroomt naar het <b>koudste</b>.'],
+      beeld: b('verdamper', 'Een blikje van −10 °C staat in lucht van 0 °C. Er stroomt warmte naar het blikje.', 'wp-blikje') },
+    { ld: 'kringloop', titel: 'Samenpersen maakt heet', stap: true, punten: ['Dat doet de <b>compressor</b>.'],
+      beeld: b('compressor', 'Een zuiger perst koude damp samen. De damp wordt heter dan het water van de verwarming.', 'wp-damppomp') },
+    { ld: 'kringloop', titel: 'Sproeien maakt koud', stap: true, punten: ['Zo werkt het <b>expansieventiel</b>.'],
+      beeld: b('expansieventiel', 'Een spuitbus met vloeibaar drijfgas. Bij het spuiten verdampt een deel van de vloeistof en wordt de rest koud.', 'wp-spuitbus') },
+    { ld: 'kringloop', titel: 'De hele kringloop', stap: true, tabel: { kop: ['Onderdeel', 'Druk', 'Wat gebeurt er?'], rijen: [['verdamper', 'laag', 'verdampt, neemt warmte op'], ['compressor', 'stijgt', 'damp wordt heet'], ['condensor', 'hoog', 'condenseert, geeft warmte af'], ['expansieventiel', 'daalt', 'wordt heel koud']] } },
+    { ld: 'kringloop', titel: 'Druk bepaalt het kookpunt', stap: true,
+      beeld: b('druk-kookpunt', 'Propaan bij lage druk kookt al bij min 10 graden, dus in de kou van buiten. Bij hoge druk condenseert het bij 40 graden, dus bij water van 35 graden.', 'wp-kookpunt') },
+    { ld: 'kringloop', bankvraag: 'wp06' },
+    { ld: 'balans', titel: 'Blokjes energie', stap: true, punten: ['Kachel: 3 erin, 3 eruit', 'Warmtepomp: 3 stroom en 6 van buiten, <b>9 eruit</b>'],
+      beeld: b('energiebalans', 'Een kachel maakt van 3 blokjes stroom 3 blokjes warmte. Een warmtepomp haalt er 6 blokjes van buiten bij en levert er 9.', 'wp-blokjes') },
+    { ld: 'balans', titel: 'De energiebalans', stap: true, tekst: 'Formule', som: [['Q<sub>warm</sub> = W + Q<sub>koud</sub>', '', '']], tekst: '2 kJ stroom en 6 kJ van buiten', som: [['Q<sub>warm</sub> = 2 + 6 = <b>8 kJ</b>', '', '']] },
+    { ld: 'balans', bankvraag: 'bij6' },
+    { ld: 'cop', titel: 'Wat is de COP?', stap: true, punten: ['Hoeveel <b>nuttige</b> warmte krijg je per joule stroom?'],
+      beeld: b('cop', 'De energiestromen van een warmtepomp. Weinig stroom, veel warmte.', '', '#paneelEnergie') },
+    { ld: 'cop', titel: 'COP berekenen', stap: true, tekst: 'Verwarmen: 2 kJ stroom, 8 kJ warmte', som: [['COP = Q<sub>warm</sub> : W = 8 : 2 = <b>4</b>', '', '']], tekst: 'Koelen: 2 kJ stroom, 6 kJ uit de koelkast', som: [['COP = Q<sub>koud</sub> : W = 6 : 2 = <b>3</b>', '', '']] },
+    { ld: 'cop', titel: 'De koelkast', stap: true, punten: ['Verdamper <b>binnen</b>, condensor achterop'],
+      beeld: b('koelkast-airco', 'De kringloop van een koelkast.') },
+    { ld: 'cop', bankvraag: 'bij8' },
+    { ld: 'kelvin', titel: 'Drie trappen hoger', stap: true, punten: ['Groter verschil kost <b>meer energie</b>.'],
+      beeld: b('temperatuurverschil', 'Iemand draagt een emmer water één verdieping omhoog en daarna drie verdiepingen. De tweede keer kost het drie keer zo veel energie.', 'wp-emmer') },
+    { ld: 'kelvin', titel: 'De hoogst haalbare COP', stap: true, tekst: 'Formule, in kelvin', som: [['COP<sub>max</sub> = T<sub>w</sub> : (T<sub>w</sub> − T<sub>k</sub>)', '', '']], tekst: 'Buiten 5 °C, water 35 °C', som: [['T<sub>k</sub> = 278 K en T<sub>w</sub> = 308 K', '', '']], tekst: 'Invullen', som: [['COP<sub>max</sub> = 308 : 30 = <b>10,3</b>', '', '']], tekst: 'In het echt', som: [['veel lager, vaak <b>3 tot 5</b>', '', '']] },
+    { ld: 'kelvin', bankvraag: 'wp15' },
+    { ld: 'kosten', titel: 'Wat kost het?', stap: true, tekst: 'Nodig: 8000 kWh warmte per jaar, COP 4', som: [['8000 : 4 = <b>2000 kWh</b> stroom', '', '']], tekst: 'Stroom kost € 0,30 per kWh', som: [['2000 · 0,30 = <b>€ 600</b>', '', '']], tekst: 'Elektrische kachel (COP 1)', som: [['8000 · 0,30 = <b>€ 2400</b>', '', '']] },
+    { ld: 'begrip', titel: 'Geen gratis energie', stap: true, punten: ['De rest komt uit de <b>buitenlucht</b>.'],
+      beeld: b('energiebalans', 'De energie van buiten en de stroom komen samen uit als warmte.', '', '#paneelEnergie') },
+    { ld: 'begrip', titel: 'Ook andersom', stap: true, punten: ['Airco: koelen in de zomer, <b>verwarmen</b> in de winter'],
+      beeld: b('omdraaien', 'Een airco die de kamer koelt en warmte naar buiten brengt.') },
+    { ld: 'begrip', bankvraag: 'wp20' },
+  ]
+});
+})();

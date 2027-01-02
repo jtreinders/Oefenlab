@@ -1,0 +1,50 @@
+/* Presentatie Materialen kiezen en verbinden (techniek). Leerdoelen en vragen komen uit de vragenbank, de bewegende beelden uit het lab.
+   Hier staat alleen de korte tekst voor op het bord. Uitleg over de opbouw: LEESMIJ.txt, onder "Uit het lab en de vragenbank". */
+(function () {
+var b = function (stap, alt, hulp) { return { lab: '../techniek/materialen-verbinden/index.html', stap: stap, alt: alt, hulp: hulp }; };
+PRESENTATIELAB.add({
+  id: 'materialen-verbinden', vak: 'techniek', titel: 'Materialen kiezen en verbinden', jaren: [1, 2], bank: 'materialen-verbinden', toets: 'materialen-verbinden',
+  lab: ['../techniek/materialen-verbinden/index.html?tab=oefen', 'Oefen bij Materialen kiezen en verbinden'],
+  omschrijving: 'Welk materiaal kies je, en hoe maak je het vast? Van schroef tot las.',
+  niveaus: [['bb','vmbo bb/kb','vmbo-bk'], ['gt','vmbo gl/tl','vmbo-kgt'], ['hv','havo/vwo','havo']],
+  leerdoelen: [{ id: 'soorten' }, { id: 'eigenschap' }, { id: 'kiezen' }, { id: 'verbinden' }],
+  dias: [
+    { ld: 'soorten', titel: 'Vijf groepen', stap: true, punten: ['Hout, metaal, kunststof, glas en <b>composiet</b>'],
+      beeld: b('groepen', 'Vijf plaatjes: hout, metaal, kunststof, glas en composiet.') },
+    { ld: 'soorten', titel: 'Samen sterker', stap: true, punten: ['Verband is slap, gips breekt.', 'Samen vormen ze een <b>composiet</b>.'],
+      beeld: b('groepen', 'Een los verband is slap. Gips alleen breekt. Samen vormen ze een stevig gipsverband.', 'mv-gips') },
+    { ld: 'soorten', titel: 'Hout in laagjes', stap: true, punten: ['Multiplex: dunne lagen op elkaar <b>gelijmd</b>'],
+      foto: { src: '../techniek/materialen-verbinden/foto/multiplex.webp', w: 960, h: 720, alt: 'De rand van een plaat multiplex met veel dunne lagen hout.', bron: 'Beeld: Lutzeputz (CC BY-SA 3.0)' } },
+    { ld: 'soorten', bankvraag: 'mv02' },
+    { ld: 'eigenschap', titel: 'Even groot, niet even zwaar', stap: true, punten: ['In steen zit <b>meer materiaal</b> in dezelfde ruimte.'],
+      beeld: b('eigenschap', 'Twee even grote blokken: spons en steen. De steen is veel zwaarder.', 'mv-spons') },
+    { ld: 'eigenschap', titel: 'Meet het eerlijk', stap: true, punten: ['Zelfde maten en zelfde last', 'Alleen het <b>materiaal</b> is anders.'],
+      beeld: b('eigenschap', 'Twee even grote latten van verschillend materiaal buigen door onder dezelfde last.') },
+    { ld: 'eigenschap', titel: 'Emmers doorgeven', stap: true, punten: ['Metaal geeft warmte <b>snel</b> door.', 'Hout geeft warmte <b>langzaam</b> door.'],
+      beeld: b('warmte', 'Mensen in een rij geven emmers door. In metaal gaat dat snel, in hout heel langzaam.', 'mv-emmers') },
+    { ld: 'eigenschap', titel: 'Lepel in heet water', stap: true, punten: ['Welke lepel wordt bovenaan <b>heet</b>?'],
+      beeld: b('warmte', 'Een lepel van aluminium en een van hout in heet water.') },
+    { ld: 'eigenschap', bankvraag: 'mv08' },
+    { ld: 'kiezen', titel: 'Welke schoen in de sneeuw?', stap: true, punten: ['Streep weg wat <b>niet</b> past.'],
+      beeld: b('kiezen', 'Je zoekt schoenen voor de sneeuw. Je streept weg wat niet past bij de eisen.', 'mv-schoen') },
+    { ld: 'kiezen', titel: 'Kiezen doe je met eisen', stap: true, punten: ['Loop <b>alle</b> eisen langs.', 'Eén eis niet gehaald? Dan valt het af.'],
+      beeld: b('kiezen', 'De steel van een pan met een lijst van eisen. Eén eis is niet gehaald.') },
+    { ld: 'kiezen', titel: 'Een tuinbank kiezen', stap: true, tabel: { kop: ['Materiaal', 'Makkelijk te zagen', 'Kan tegen regen'], rijen: [['hout', 'ja', 'ja, met een beschermende laag'], ['glas', 'nee', 'ja'], ['papier', 'ja', 'nee']] } },
+    { ld: 'kiezen', bankvraag: 'mv13' },
+    { ld: 'verbinden', titel: 'Een wenteltrap om een pen', stap: true, punten: ['Een schroefdraad is een <b>helling</b>.'],
+      beeld: b('los', 'Een schroefdraad is een helling die om een pen heen loopt, net als een wenteltrap.', 'mv-trap') },
+    { ld: 'verbinden', titel: 'Moet het nog los?', stap: true, tabel: { kop: ['Verbinding', 'Kan het weer los?'], rijen: [['schroef', 'ja'], ['spijker', 'alleen met schade'], ['lijm', 'nee'], ['las', 'nee']] } },
+    { ld: 'verbinden', titel: 'Blindklinknagel', stap: true, punten: ['De huls wordt aan de achterkant <b>opengebogen</b>.'],
+      foto: { src: '../techniek/materialen-verbinden/foto/blindklinknagels.webp', w: 960, h: 671, alt: 'Twee blindklinknagels, één nieuw en één aangetrokken.', bron: 'Beeld: Cjp24 (CC BY-SA 4.0)' } },
+    { ld: 'verbinden', titel: 'Kaarsvet of smelten?', stap: true, punten: ['Solderen: iets <b>ertussen</b> smelt', 'Lassen: de randen <b>zelf</b> smelten'],
+      beeld: b('warm', 'Kaarsvet als lijm tussen twee ijsblokjes, of twee ijsblokjes die zelf aan elkaar smelten.', 'mv-kaars') },
+    { ld: 'verbinden', titel: 'Een doorgezaagde las', stap: true, punten: ['De platen zijn <b>één stuk</b> geworden.'],
+      foto: { src: '../techniek/laslab/beelden/macro-v-las.webp', w: 960, h: 720, alt: 'Een doorgezaagde las tussen twee metalen platen.', bron: 'Beeld: Alu.cz (publiek domein)' } },
+    { ld: 'verbinden', titel: 'Trek je eruit of duw je opzij?', stap: true, punten: ['Een paal houdt goed tegen een kracht van <b>opzij</b>.'],
+      beeld: b('kracht', 'Een paal in de grond trek je er zo uit. Duw je tegen de zijkant, dan houdt hij goed.', 'mv-paal') },
+    { ld: 'verbinden', titel: 'Let op de richting', stap: true, punten: ['Trek je in de richting van de spijker? Dan <b>glijdt</b> hij eruit.'],
+      beeld: b('kracht', 'Twee planken met een spijker en pijlen voor de trekkracht.') },
+    { ld: 'verbinden', bankvraag: 'mv17' },
+  ]
+});
+})();

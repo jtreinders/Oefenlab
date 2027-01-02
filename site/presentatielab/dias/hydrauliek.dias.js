@@ -1,0 +1,53 @@
+/* Presentatie Hydrauliek (techniek). Leerdoelen en vragen komen uit de vragenbank, de bewegende beelden uit het lab.
+   Hier staat alleen de korte tekst voor op het bord. Uitleg over de opbouw: LEESMIJ.txt, onder "Uit het lab en de vragenbank". */
+(function () {
+var b = function (stap, alt, hulp, deel) { return { lab: '../techniek/hydraulieklab/index.html', stap: stap, alt: alt, hulp: hulp, deel: deel || (hulp ? undefined : '#beeld') }; };
+PRESENTATIELAB.add({
+  id: 'hydrauliek', vak: 'techniek', titel: 'Hydrauliek', jaren: [3, 4], bank: 'hydrauliek', toets: 'hydrauliek',
+  lab: ['../techniek/hydraulieklab/index.html?tab=oefen', 'Oefen bij Hydrauliek'],
+  omschrijving: 'Met olie een auto optillen: druk, de wet van Pascal, ventielen en storingen.',
+  niveaus: [['gt','vmbo gl/tl','vmbo-gt'], ['hv','havo/vwo','havo']],
+  leerdoelen: [{ id: 'onderdelen' }, { id: 'ventiel' }, { id: 'druk' }, { id: 'pascal' }, { id: 'debiet' }, { id: 'vermogen' }, { id: 'storingen' }],
+  dias: [
+    { ld: 'onderdelen', titel: 'De krik', stap: true, punten: ['Twee <b>terugslagkleppen</b>: olie kan maar één kant op'],
+      beeld: b('kracht-maal-weg', 'Een hydraulische krik in doorsnede met de namen van de onderdelen.') },
+    { ld: 'onderdelen', titel: 'Een systeem met een pomp', stap: true, punten: ['Pomp, stuurventiel, cilinder en <b>tank</b>'],
+      beeld: b('systeem', 'Een hefplatform met pomp, stuurventiel, cilinder en tank. De namen staan erbij.') },
+    { ld: 'onderdelen', titel: 'Hetzelfde als schema', stap: true, punten: ['Cirkel met driehoekje: <b>pomp</b>', 'Ruit: <b>filter</b>'],
+      beeld: b('schema-lezen', 'Hetzelfde systeem getekend met symbolen.') },
+    { ld: 'onderdelen', titel: 'De pomp maakt geen druk', stap: true, punten: ['Opening vrij: geen druk', 'Vinger erop: de druk <b>loopt op</b>'],
+      beeld: b('last-bepaalt-druk', 'Een spuit met water. Met een open opening schuift de zuiger zonder druk. Met een vinger op de opening loopt de druk op.', 'hydr-spuit') },
+    { ld: 'onderdelen', bankvraag: 'hy03' },
+    { ld: 'ventiel', titel: 'Het stuurventiel', stap: true, punten: ['P: pomp', 'T: tank', 'A en B: naar de <b>cilinder</b>'],
+      beeld: b('stuurventiel', 'Het stuurventiel stuurt olie onder de zuiger. Het platform gaat omhoog.') },
+    { ld: 'ventiel', titel: 'Drie standen', stap: true, tabel: { kop: ['Stand', 'Olie', 'Cilinder'], rijen: [['heffen', 'P naar A, B naar T', 'gaat uit'], ['midden', 'A en B dicht', 'staat stil'], ['zakken', 'P naar B, A naar T', 'gaat in']] } },
+    { ld: 'ventiel', bankvraag: 'hy06' },
+    { ld: 'druk', titel: 'Hoeveel vakjes?', stap: true, punten: ['Druk = kracht op <b>elke</b> cm²'],
+      beeld: b('druk', 'De onderkant van een ronde zuiger met een straal van 1 centimeter. De oppervlakte is pi keer een vierkantje van 1 bij 1.', 'hydr-cirkel') },
+    { ld: 'druk', titel: 'Druk berekenen', stap: true, tekst: 'Formule', som: [['p = F : A', '', '']], tekst: '200 N op 1,13 cm²', som: [['p = 200 : 1,13 = <b>177 N/cm²</b>', '', '']], tekst: '1 bar = 10 N/cm²', som: [['177 : 10 = <b>17,7 bar</b>', '', '']] },
+    { ld: 'druk', titel: 'En terug: kracht berekenen', stap: true, tekst: '64 bar op 31,4 cm²', som: [['p = 64 · 10 = 640 N/cm²', '', '']], tekst: 'F = p · A', som: [['F = 640 · 31,4 = <b>20 096 N</b>, dus ongeveer 20 kN', '', '']] },
+    { ld: 'druk', bankvraag: 'bij13' },
+    { ld: 'pascal', titel: 'Overal even veel druk', stap: true, punten: ['Meer vakjes, <b>meer kracht</b>'],
+      beeld: b('pascal', 'Twee zuigers van 2 en 20 vakjes. Op elk vakje van 1 cm² duwt de olie met 50 N.', 'hydr-vakjes') },
+    { ld: 'pascal', titel: 'Zo werkt een krik', stap: true, punten: ['Kleine zuiger: kleine kracht', 'Grote zuiger: <b>grote</b> kracht'],
+      beeld: b('pascal', 'Een krik tilt een gewicht van 800 kilogram op.') },
+    { ld: 'pascal', titel: 'Kracht berekenen', stap: true, tekst: 'A₁ = 2 cm² en A₂ = 20 cm²', som: [['F₂ = F₁ · A₂ : A₁', '', '']], tekst: 'F₁ = 100 N', som: [['F₂ = 100 · 20 : 2 = <b>1000 N</b>', '', '']] },
+    { ld: 'pascal', titel: 'Niets is gratis', stap: true, punten: ['Veel kracht, maar een <b>klein stukje</b> omhoog'],
+      beeld: b('kracht-maal-weg', 'Olie gaat van een smalle naar een brede cilinder. Het volume blijft gelijk, het laagje wordt dun.', 'hydr-olieblok') },
+    { ld: 'pascal', bankvraag: 'hy15' },
+    { ld: 'debiet', titel: 'Hoe snel stijgt de zuiger?', stap: true, punten: ['Debiet: hoeveel olie er <b>per seconde</b> komt'],
+      beeld: b('debiet-snelheid', 'Elke seconde stroomt 200 kubieke centimeter olie onder een zuiger van 40 vierkante centimeter. De zuiger stijgt 5 centimeter per seconde.', 'hydr-laag') },
+    { ld: 'debiet', titel: 'Snelheid berekenen', stap: true, tekst: 'Formule', som: [['v = Q : A', '', '']], tekst: '200 cm³/s op 40 cm²', som: [['v = 200 : 40 = <b>5 cm/s</b>', '', '']] },
+    { ld: 'debiet', bankvraag: 'hy18' },
+    { ld: 'vermogen', titel: 'Vermogen van de olie', stap: true, tekst: 'Formule', som: [['P = p · Q', '', '']], tekst: 'Handig', som: [['P (kW) = p (bar) · Q (L/min) : 600', '', '']], tekst: '120 bar en 20 L/min', som: [['P = 120 · 20 : 600 = <b>4 kW</b>', '', '']] },
+    { ld: 'vermogen', titel: 'Sneller in dan uit', stap: true, punten: ['Bij de <b>stang</b> is minder ruimte.', 'Dus sneller vol, maar minder kracht'],
+      beeld: b('debiet-snelheid', 'Een cilinder met een stang tilt een last van 20 kilonewton op.') },
+    { ld: 'vermogen', bankvraag: 'hy20' },
+    { ld: 'storingen', titel: 'Te zwaar?', stap: true, punten: ['Het <b>overdrukventiel</b> gaat open.', 'De olie gaat terug naar de tank.'],
+      beeld: b('overdrukventiel', 'De last is te zwaar. De olie gaat via het overdrukventiel terug naar de tank.') },
+    { ld: 'storingen', titel: 'Wat merk je?', stap: true, tabel: { kop: ['Je merkt', 'Mogelijke oorzaak'], rijen: [['platform komt niet omhoog, druk blijft laag', 'overdrukventiel te laag afgesteld'], ['platform zakt langzaam', 'olie lekt langs de zuiger of het ventiel'], ['veel lawaai, olie schuimt', 'te weinig olie in de tank']] } },
+    { ld: 'storingen', titel: 'Lekkage?', stap: true, punten: ['Machine <b>stoppen</b>', 'Druk eraf halen', 'Nooit met je hand voelen: olie onder druk kan door je huid gaan.'] },
+    { ld: 'storingen', bankvraag: 'hy24' },
+  ]
+});
+})();
