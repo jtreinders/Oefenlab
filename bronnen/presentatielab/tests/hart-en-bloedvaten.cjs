@@ -7,8 +7,10 @@ const source = 'bronnen/toetslab/src/banken/hart-en-bloedvaten.vragen.js';
 const b = bank(fs.readFileSync(path.join(root, source), 'utf8'));
 const old = bank(cp.execFileSync('git', ['show', 'origin/main:'+source], {cwd:root, encoding:'utf8'}));
 // Nieuwe vragen mogen erbij; elke bestaande vraag blijft exact gelijk en op volgorde.
+// Alleen de soort (rtti: Weten, Toepassen of Inzicht) mag worden verbeterd, zie #3010.
+const zonderSoort = ({rtti, ...rest}) => rest;
 const bestaand = new Set(old.vragen.map(q=>q.id));
-assert.deepEqual(b.vragen.filter(q=>bestaand.has(q.id)), old.vragen, 'Alle bestaande vragen blijven exact behouden');
+assert.deepEqual(b.vragen.filter(q=>bestaand.has(q.id)).map(zonderSoort), old.vragen.map(zonderSoort), 'Alle bestaande vragen blijven exact behouden');
 assert.deepEqual(b.niveaus, old.niveaus);
 assert.equal(new Set(b.vragen.map(q=>q.id)).size,b.vragen.length);
 for (const q of b.vragen) {
