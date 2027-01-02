@@ -18861,6 +18861,26 @@
     ]
   },
   {
+    "id": "constructielab-kruisgetallen",
+    "publicatiedatum": null,
+    "titel": "Alle krachten in de brug zichtbaar",
+    "omschrijving": "Bij een vakwerkbrug met kruisen zie je nu bij elke schuine staaf de kracht. Op je telefoon past de hele brug in beeld.",
+    "vak": "natuurkunde",
+    "lab": "natuurkunde/constructielab/",
+    "onderdeel": null,
+    "url": null,
+    "type": "opgelost",
+    "prs": [
+      3006
+    ],
+    "status": "concept",
+    "publicatiebewijs": null,
+    "bewijsbestanden": [
+      "natuurkunde/constructielab/app.js",
+      "natuurkunde/constructielab/index.html"
+    ]
+  },
+  {
     "id": "oefentoets-weten-toepassen-inzicht",
     "publicatiedatum": null,
     "titel": "Kies zelf: weten, toepassen of inzicht",
