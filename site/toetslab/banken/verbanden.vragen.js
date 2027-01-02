@@ -6,7 +6,7 @@
 (function(){
 const L=['../wiskunde/verbandenlab.html?tab=oefen','Oefen dit bij Periodieke functies en machten'];
 TOETSLAB.add({
- id:'verbanden', vak:'wiskunde', titel:"Allerlei verbanden", jaren:[3], niveaus:['havo'],
+ id:'verbanden', soorten:true, vak:'wiskunde', titel:"Allerlei verbanden", jaren:[3], niveaus:['havo'],
  omschrijving:"Periodieke verbanden, machtsfuncties en hogeremachtsvergelijkingen.",
  leerdoelen:[
   {id:'per',t:'Je kunt periode, evenwichtsstand en amplitude bepalen.',lab:L},
@@ -37,16 +37,16 @@ TOETSLAB.add({
   {ld:'vorm',type:'mc',q:'Welke grafiek heeft een S-vorm?',opts:['y = 3x³','y = −3x⁴','y = 3x²'],a:0,uitleg:'Oneven macht: S-vorm.',rtti:'R',id:'ver4-3',familie:'ver4'},
   {ld:'vorm',type:'mc',q:'Welke grafiek heeft een S-vorm?',opts:['y = x³','y = −x⁴','y = x²'],a:0,uitleg:'Oneven macht: S-vorm.',rtti:'R',id:'ver4-4',familie:'ver4'},
   {ld:'vorm',type:'mc',q:'Welke grafiek heeft een S-vorm?',opts:['y = x⁵','y = −x⁴','y = x²'],a:0,uitleg:'Oneven macht: S-vorm.',rtti:'R',id:'ver4-5',familie:'ver4'},
-  {ld:'top',type:'mc',q:'Wat is het symmetriepunt van y = 2(x − 1)³ + 4?',opts:['(1, 4)','(−1, 4)','(4, 1)'],a:0,uitleg:'(p, q) = (1, 4).',rtti:'R',id:'ver5',familie:'ver5'},
-  {ld:'top',type:'mc',q:'Wat is het symmetriepunt van y = −(x + 4)³ + 1?',opts:['(−4, 1)','(4, 1)','(1, −4)'],a:0,uitleg:'(p, q) = (−4, 1).',rtti:'R',id:'ver5-2',familie:'ver5'},
-  {ld:'top',type:'mc',q:'Wat is het symmetriepunt van y = 2(x − 3)³ + 4?',opts:['(3, 4)','(−3, 4)','(4, 3)'],a:0,uitleg:'(p, q) = (3, 4).',rtti:'R',id:'ver5-3',familie:'ver5'},
-  {ld:'top',type:'mc',q:'Wat is het symmetriepunt van y = −(x + 3)³ − 2?',opts:['(−3, −2)','(3, −2)','(−2, −3)'],a:0,uitleg:'(p, q) = (−3, −2).',rtti:'R',id:'ver5-4',familie:'ver5'},
-  {ld:'top',type:'mc',q:'Wat is het symmetriepunt van y = 0,5(x + 2)³ − 5?',opts:['(−2, −5)','(2, −5)','(−5, −2)'],a:0,uitleg:'(p, q) = (−2, −5).',rtti:'R',id:'ver5-5',familie:'ver5'},
-  {ld:'top',type:'mc',q:'Heeft y = −(x + 2)⁴ − 3 een top of een symmetriepunt?',opts:['een top (−2, −3)','een symmetriepunt (−2, −3)','een top (2, −3)'],a:0,uitleg:'Even macht: top (p, q) = (−2, −3).',rtti:'R',id:'ver6',familie:'ver6'},
-  {ld:'top',type:'mc',q:'Heeft y = −(x + 3)⁴ − 1 een top of een symmetriepunt?',opts:['een top (−3, −1)','een symmetriepunt (−3, −1)','een top (3, −1)'],a:0,uitleg:'Even macht: top (p, q) = (−3, −1).',rtti:'R',id:'ver6-2',familie:'ver6'},
-  {ld:'top',type:'mc',q:'Heeft y = 2(x − 2)⁴ − 2 een top of een symmetriepunt?',opts:['een top (2, −2)','een symmetriepunt (2, −2)','een top (−2, −2)'],a:0,uitleg:'Even macht: top (p, q) = (2, −2).',rtti:'R',id:'ver6-3',familie:'ver6'},
-  {ld:'top',type:'mc',q:'Heeft y = −(x − 3)⁴ + 1 een top of een symmetriepunt?',opts:['een top (3, 1)','een symmetriepunt (3, 1)','een top (−3, 1)'],a:0,uitleg:'Even macht: top (p, q) = (3, 1).',rtti:'R',id:'ver6-4',familie:'ver6'},
-  {ld:'top',type:'mc',q:'Heeft y = 2(x + 2)⁴ + 3 een top of een symmetriepunt?',opts:['een top (−2, 3)','een symmetriepunt (−2, 3)','een top (2, 3)'],a:0,uitleg:'Even macht: top (p, q) = (−2, 3).',rtti:'R',id:'ver6-5',familie:'ver6'},
+  {ld:'top',type:'mc',q:'Wat is het symmetriepunt van y = 2(x − 1)³ + 4?',opts:['(1, 4)','(−1, 4)','(4, 1)'],a:0,uitleg:'(p, q) = (1, 4).',rtti:'T1',id:'ver5',familie:'ver5'},
+  {ld:'top',type:'mc',q:'Wat is het symmetriepunt van y = −(x + 4)³ + 1?',opts:['(−4, 1)','(4, 1)','(1, −4)'],a:0,uitleg:'(p, q) = (−4, 1).',rtti:'T1',id:'ver5-2',familie:'ver5'},
+  {ld:'top',type:'mc',q:'Wat is het symmetriepunt van y = 2(x − 3)³ + 4?',opts:['(3, 4)','(−3, 4)','(4, 3)'],a:0,uitleg:'(p, q) = (3, 4).',rtti:'T1',id:'ver5-3',familie:'ver5'},
+  {ld:'top',type:'mc',q:'Wat is het symmetriepunt van y = −(x + 3)³ − 2?',opts:['(−3, −2)','(3, −2)','(−2, −3)'],a:0,uitleg:'(p, q) = (−3, −2).',rtti:'T1',id:'ver5-4',familie:'ver5'},
+  {ld:'top',type:'mc',q:'Wat is het symmetriepunt van y = 0,5(x + 2)³ − 5?',opts:['(−2, −5)','(2, −5)','(−5, −2)'],a:0,uitleg:'(p, q) = (−2, −5).',rtti:'T1',id:'ver5-5',familie:'ver5'},
+  {ld:'top',type:'mc',q:'Heeft y = −(x + 2)⁴ − 3 een top of een symmetriepunt?',opts:['een top (−2, −3)','een symmetriepunt (−2, −3)','een top (2, −3)'],a:0,uitleg:'Even macht: top (p, q) = (−2, −3).',rtti:'T1',id:'ver6',familie:'ver6'},
+  {ld:'top',type:'mc',q:'Heeft y = −(x + 3)⁴ − 1 een top of een symmetriepunt?',opts:['een top (−3, −1)','een symmetriepunt (−3, −1)','een top (3, −1)'],a:0,uitleg:'Even macht: top (p, q) = (−3, −1).',rtti:'T1',id:'ver6-2',familie:'ver6'},
+  {ld:'top',type:'mc',q:'Heeft y = 2(x − 2)⁴ − 2 een top of een symmetriepunt?',opts:['een top (2, −2)','een symmetriepunt (2, −2)','een top (−2, −2)'],a:0,uitleg:'Even macht: top (p, q) = (2, −2).',rtti:'T1',id:'ver6-3',familie:'ver6'},
+  {ld:'top',type:'mc',q:'Heeft y = −(x − 3)⁴ + 1 een top of een symmetriepunt?',opts:['een top (3, 1)','een symmetriepunt (3, 1)','een top (−3, 1)'],a:0,uitleg:'Even macht: top (p, q) = (3, 1).',rtti:'T1',id:'ver6-4',familie:'ver6'},
+  {ld:'top',type:'mc',q:'Heeft y = 2(x + 2)⁴ + 3 een top of een symmetriepunt?',opts:['een top (−2, 3)','een symmetriepunt (−2, 3)','een top (2, 3)'],a:0,uitleg:'Even macht: top (p, q) = (−2, 3).',rtti:'T1',id:'ver6-5',familie:'ver6'},
   {ld:'vgl',type:'mc',q:'Los op: x⁴ = 81.',opts:['x = 3','x = 3 of x = −3','geen oplossing'],a:1,uitleg:'Even macht: twee oplossingen.',rtti:'T1',id:'ver7',familie:'ver7'},
   {ld:'vgl',type:'mc',q:'Los op: x⁶ = 729.',opts:['x = 3','x = 3 of x = −3','geen oplossing'],a:1,uitleg:'Even macht: twee oplossingen.',rtti:'T1',id:'ver7-2',familie:'ver7'},
   {ld:'vgl',type:'mc',q:'Los op: x² = 9.',opts:['x = 3','x = 3 of x = −3','geen oplossing'],a:1,uitleg:'Even macht: twee oplossingen.',rtti:'T1',id:'ver7-3',familie:'ver7'},
@@ -57,11 +57,11 @@ TOETSLAB.add({
   {ld:'vgl',type:'getal',q:'Los op: x⁵ = −243.',a:-3,tol:0.05,uitleg:'(−3)⁵ = −243.',rtti:'T1',id:'ver8-3',familie:'ver8'},
   {ld:'vgl',type:'getal',q:'Los op: x⁵ = −32.',a:-2,tol:0.05,uitleg:'(−2)⁵ = −32.',rtti:'T1',id:'ver8-4',familie:'ver8'},
   {ld:'vgl',type:'getal',q:'Los op: x⁵ = −1024.',a:-4,tol:0.05,uitleg:'(−4)⁵ = −1024.',rtti:'T1',id:'ver8-5',familie:'ver8'},
-  {ld:'vgl',type:'mc',q:'Los op: x⁶ = −5.',opts:['x ≈ −1,31','x ≈ ±1,31','geen oplossing'],a:2,uitleg:'Een even macht is nooit negatief.',rtti:'I',id:'ver9',familie:'ver9'},
-  {ld:'vgl',type:'mc',q:'Los op: x² = −23.',opts:['x ≈ −4,8','x ≈ ±4,8','geen oplossing'],a:2,uitleg:'Een even macht is nooit negatief.',rtti:'I',id:'ver9-2',familie:'ver9'},
-  {ld:'vgl',type:'mc',q:'Los op: x⁶ = −17.',opts:['x ≈ −1,6','x ≈ ±1,6','geen oplossing'],a:2,uitleg:'Een even macht is nooit negatief.',rtti:'I',id:'ver9-3',familie:'ver9'},
-  {ld:'vgl',type:'mc',q:'Los op: x² = −20.',opts:['x ≈ −4,47','x ≈ ±4,47','geen oplossing'],a:2,uitleg:'Een even macht is nooit negatief.',rtti:'I',id:'ver9-4',familie:'ver9'},
-  {ld:'vgl',type:'mc',q:'Los op: x⁴ = −4.',opts:['x ≈ −1,41','x ≈ ±1,41','geen oplossing'],a:2,uitleg:'Een even macht is nooit negatief.',rtti:'I',id:'ver9-5',familie:'ver9'},
+  {ld:'vgl',type:'mc',q:'Los op: x⁶ = −5.',opts:['x ≈ −1,31','x ≈ ±1,31','geen oplossing'],a:2,uitleg:'Een even macht is nooit negatief.',rtti:'R',id:'ver9',familie:'ver9'},
+  {ld:'vgl',type:'mc',q:'Los op: x² = −23.',opts:['x ≈ −4,8','x ≈ ±4,8','geen oplossing'],a:2,uitleg:'Een even macht is nooit negatief.',rtti:'R',id:'ver9-2',familie:'ver9'},
+  {ld:'vgl',type:'mc',q:'Los op: x⁶ = −17.',opts:['x ≈ −1,6','x ≈ ±1,6','geen oplossing'],a:2,uitleg:'Een even macht is nooit negatief.',rtti:'R',id:'ver9-3',familie:'ver9'},
+  {ld:'vgl',type:'mc',q:'Los op: x² = −20.',opts:['x ≈ −4,47','x ≈ ±4,47','geen oplossing'],a:2,uitleg:'Een even macht is nooit negatief.',rtti:'R',id:'ver9-4',familie:'ver9'},
+  {ld:'vgl',type:'mc',q:'Los op: x⁴ = −4.',opts:['x ≈ −1,41','x ≈ ±1,41','geen oplossing'],a:2,uitleg:'Een even macht is nooit negatief.',rtti:'R',id:'ver9-5',familie:'ver9'},
   {ld:'vorm',type:'mc',q:'Bij een omgekeerd evenredig verband is x · y steeds even groot. Welke formule hoort erbij?',opts:['y = 12 : x','y = 12x','y = x + 12'],a:0,uitleg:'x · y = 12, dus y = 12 : x.',rtti:'R',id:'ver10',familie:'ver10'},
   {ld:'vorm',type:'mc',q:'Bij een omgekeerd evenredig verband is x · y steeds even groot. Welke formule hoort erbij?',opts:['y = 30 : x','y = 30x','y = x + 30'],a:0,uitleg:'x · y = 30, dus y = 30 : x.',rtti:'R',id:'ver10-2',familie:'ver10'},
   {ld:'vorm',type:'mc',q:'Bij een omgekeerd evenredig verband is x · y steeds even groot. Welke formule hoort erbij?',opts:['y = 24 : x','y = 24x','y = x + 24'],a:0,uitleg:'x · y = 24, dus y = 24 : x.',rtti:'R',id:'ver10-3',familie:'ver10'},
@@ -93,7 +93,13 @@ TOETSLAB.add({
   {ld:'wortel',type:'getal',q:'v = 3√h. Bij welke h is v = 15?',a:25,tol:0.05,uitleg:'√h = 15 : 3 = 5. Dan h = 5² = 25.',rtti:'T2',fouten:[[5,'Dat is √h. Kwadrateer nog.']],id:'ver15-4',familie:'ver15'},
   {ld:'wortel',type:'getal',q:'v = 4√h. Bij welke h is v = 28?',a:49,tol:0.05,uitleg:'√h = 28 : 4 = 7. Dan h = 7² = 49.',rtti:'T2',fouten:[[7,'Dat is √h. Kwadrateer nog.']],id:'ver15-5',familie:'ver15'},
  {id:'bij1',rtti:"T1",ld:"vooruit",type:"getal",q:"Een verschijnsel herhaalt zich elke 12 uur. Het is nu hoogwater. Hoeveel uur duurt het tot het vierde hoogwater hierna?",reken:true,a:48,tol:0.48,eenheid:"uur",uitleg:"4 · 12 = 48 uur."},
- {id:'bij2',rtti:"T2",ld:"vooruit",type:"getal",q:"Een verkeerslicht heeft een periode van 90 s. Op t = 10 s springt het op groen. Wanneer springt het voor het eerst na t = 400 s op groen?",reken:true,a:460,tol:4.6,eenheid:"s",uitleg:"Groen begint op 10, 100, 190, 280, 370, 460. Na 400 s is dat op t = 460 s."}
+ {id:'bij2',rtti:"T2",ld:"vooruit",type:"getal",q:"Een verkeerslicht heeft een periode van 90 s. Op t = 10 s springt het op groen. Wanneer springt het voor het eerst na t = 400 s op groen?",reken:true,a:460,tol:4.6,eenheid:"s",uitleg:"Groen begint op 10, 100, 190, 280, 370, 460. Na 400 s is dat op t = 460 s."},
+ {id:'bij3',rtti:"I",ld:"per",type:"mc",q:"Een periodieke grafiek heeft evenwichtsstand 5 en amplitude 2. Je telt bij alle y-waarden 3 op. Wat verandert er?",opts:["alleen de evenwichtsstand", "alleen de amplitude", "de evenwichtsstand en de amplitude", "de periode"],a:0,uitleg:"De hele grafiek schuift 3 omhoog. De evenwichtsstand wordt 8. De hoogte van de golf en de periode blijven gelijk."},
+ {id:'bij4',rtti:"T2",ld:"vooruit",type:"mc",q:"Het is nu woensdag. Welke dag is het over 100 dagen?",opts:["vrijdag", "donderdag", "woensdag", "zaterdag"],a:0,uitleg:"De periode is 7 dagen. 100 = 14 × 7 + 2, dus je telt 2 dagen verder: vrijdag."},
+ {id:'bij5',rtti:"I",ld:"vgl",type:"mc",q:"Voor welke waarden van c heeft xⁿ = c precies één oplossing, als n even is?",opts:["alleen voor c = 0", "voor elke c > 0", "voor elke c < 0", "voor elke c"],a:0,uitleg:"Bij een even macht geeft c > 0 twee oplossingen en c < 0 geen. Alleen x = 0 hoort bij c = 0."},
+ {id:'bij6',rtti:"I",ld:"vorm",type:"mc",q:"Je weet van een machtsfunctie y = axⁿ dat de grafiek door (2, 12) en (−2, −12) gaat. Wat weet je over n?",opts:["n is oneven", "n is even", "n is negatief", "Daar kun je niets over zeggen."],a:0,uitleg:"Bij tegengestelde x hoort een tegengestelde y. De grafiek is puntsymmetrisch, dus de macht is oneven."},
+ {id:'bij7',rtti:"I",ld:"wortel",type:"mc",q:"De afstand tot de horizon is k = 3,6√h, met h je ooghoogte in meter. Je wilt twee keer zo ver kijken. Hoe hoog moet je dan staan?",opts:["4 keer zo hoog", "2 keer zo hoog", "√2 keer zo hoog", "3,6 keer zo hoog"],a:0,uitleg:"√(4h) = 2√h. Om de wortel te verdubbelen, moet h 4 keer zo groot worden."},
+ {id:'bij8',rtti:"I",ld:"top",type:"mc",q:"Hoeveel nulpunten heeft y = 2(x − 3)⁴ + 1?",opts:["0", "1", "2", "4"],a:0,uitleg:"De top (3, 1) is het laagste punt, want het is een dalvorm. De grafiek komt dus niet bij de x-as."}
  ]
 });
 })();

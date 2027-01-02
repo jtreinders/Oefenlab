@@ -56,7 +56,7 @@
       ['Verbetert de eerste stap: 4 × 3 + 4 × 2.', 'Verklaart dat factor 4 voor beide termen geldt.']]
   ];
   TOETSLAB.add({
-    id: 'leerstrategieen', vak: 'wiskunde', titel: 'Leerstrategieën',
+    id: 'leerstrategieen', soorten:true, vak: 'wiskunde', titel: 'Leerstrategieën',
     omschrijving: 'Herkennen, ophalen, gespreid en gemengd oefenen, zelfuitleg, conceptmaps en fouten verbeteren.',
     jaren: [1, 2, 3], niveaus: ['vmbo-bk', 'vmbo-gt', 'havo'],
     leerdoelen: leerdoelen.map(([id, t]) => ({ id, t, lab: ['../leren/strategie/', 'Probeer de leerstrategie'] })),

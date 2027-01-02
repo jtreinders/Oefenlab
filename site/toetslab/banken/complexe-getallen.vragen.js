@@ -6,7 +6,7 @@
 (function(){
 const L=['../wiskunde/complexe-getallen.html?tab=oefen','Oefen dit bij Rekenen met complexe getallen'];
 TOETSLAB.add({
- id:'complexe-getallen', vak:'wiskunde', titel:"Rekenen met complexe getallen", jaren:[4,5,6], niveaus:['vwo'],
+ id:'complexe-getallen', soorten:true, vak:'wiskunde', titel:"Rekenen met complexe getallen", jaren:[4,5,6], niveaus:['vwo'],
  omschrijving:"Optellen, vermenigvuldigen en delen van complexe getallen, geconjugeerde, modulus en argument, en vermenigvuldigen in het vlak.",
  leerdoelen:[
   {id:'optel',t:'Je kunt complexe getallen optellen en aftrekken, en dat in het vlak zien als verschuiven.',lab:L},
@@ -72,7 +72,13 @@ TOETSLAB.add({
  {id:'bij7',rtti:"T1",ld:"deel",type:"mc",q:"Waarmee vermenigvuldig je teller en noemer om (2 + i) : (3 − 4i) te berekenen?",opts:["3 + 4i", "3 − 4i", "2 − i", "−3 − 4i"],a:0,uitleg:"Met de geconjugeerde van de noemer wordt de noemer reëel: 9 + 16 = 25."},
  {id:'bij8',rtti:"T1",ld:"deel",type:"mc",q:"Bereken 1 : i.",opts:["−i", "i", "1", "−1"],a:0,uitleg:"1 : i = (1 · −i) : (i · −i) = −i : 1 = −i."},
  {id:'bij9',rtti:"T2",ld:"pool",type:"getal",q:"|z| = 2 en arg(z) = 40°. Bereken arg(z³).",reken:true,a:120,tol:1.2,eenheid:"°",uitleg:"Bij vermenigvuldigen tel je de argumenten op: 40° + 40° + 40° = 120°."},
- {id:'bij10',rtti:"T2",ld:"pool",type:"mc",q:"Met welk getal vermenigvuldig je om een punt 90° linksom te draaien en de afstand tot 0 te verdubbelen?",opts:["2i", "−2i", "2 + i", "2"],a:0,uitleg:"Het getal heeft modulus 2 en argument 90°: dat is 2i."}
+ {id:'bij10',rtti:"T2",ld:"pool",type:"mc",q:"Met welk getal vermenigvuldig je om een punt 90° linksom te draaien en de afstand tot 0 te verdubbelen?",opts:["2i", "−2i", "2 + i", "2"],a:0,uitleg:"Het getal heeft modulus 2 en argument 90°: dat is 2i."},
+ {id:'bij11',rtti:"I",ld:"pool",type:"mc",q:"Je vermenigvuldigt 1 steeds weer met z. De punten komen in een spiraal steeds dichter bij 0. Wat weet je zeker van z?",opts:["|z| is kleiner dan 1.", "arg(z) is negatief.", "z is een reëel getal.", "Het reële deel van z is negatief."],a:0,uitleg:"Elke stap vermenigvuldigt de afstand tot 0 met |z|. De punten komen alleen dichterbij als |z| kleiner is dan 1."},
+ {id:'bij12',rtti:"I",ld:"conj",type:"mc",q:"Wanneer is z + z̄ gelijk aan 0?",opts:["als z op de imaginaire as ligt", "als z op de reële as ligt", "alleen als z = 0", "als |z| = 1"],a:0,uitleg:"(a + bi) + (a − bi) = 2a. Dat is 0 als het reële deel 0 is. Dan ligt z op de imaginaire as."},
+ {id:'bij13',rtti:"I",ld:"mod",type:"mc",q:"Welke figuur vormen alle getallen z met |z − 3| = 2?",opts:["een cirkel met middelpunt 3 en straal 2", "een cirkel met middelpunt 0 en straal 5", "alleen de punten 1 en 5", "een verticale lijn door 3"],a:0,uitleg:"z − w is de pijl van w naar z. Dus |z − 3| is de afstand van z tot 3. Alle punten op afstand 2 vormen een cirkel."},
+ {id:'bij14',rtti:"I",ld:"optel",type:"mc",q:"Kan |z + w| groter zijn dan |z| + |w|?",opts:["Nee, de rechte weg is nooit langer dan de omweg.", "Ja, als z en w allebei een positief reëel deel hebben.", "Ja, als z en w loodrecht op elkaar staan.", "Nee, ze zijn altijd precies gelijk."],a:0,uitleg:"Je legt de pijlen achter elkaar. De pijl van 0 naar z + w is de rechte weg. Hij is hoogstens even lang als de twee stukken samen."},
+ {id:'bij15',rtti:"I",ld:"arg",type:"mc",q:"z is niet 0. Wat is het verschil tussen de richting van z en die van −z?",opts:["180°", "90°", "ze zijn gelijk", "dat hangt af van het kwadrant"],a:0,uitleg:"−z = −1 · z. Keer −1 is een halve slag draaien. De pijlen wijzen precies tegenover elkaar."},
+ {id:'bij16',rtti:"I",ld:"deel",type:"mc",q:"Voor welke z is 1 : z gelijk aan z̄?",opts:["voor elke z op de cirkel met straal 1 om 0", "voor elke z behalve 0", "alleen voor z = 1", "voor elke z op de imaginaire as, behalve 0"],a:0,uitleg:"1 : z = z̄ : (z · z̄) = z̄ : |z|². Dat is gelijk aan z̄ als |z|² = 1."}
  ]
 });
 })();

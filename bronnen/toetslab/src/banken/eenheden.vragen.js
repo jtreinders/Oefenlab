@@ -6,7 +6,7 @@
 (function(){
 const L=['../wiskunde/eenhedenlab.html?tab=oefen','Oefen dit bij Afronden en omrekenen'];
 TOETSLAB.add({
- id:'eenheden', vak:'wiskunde', titel:"Eenheden en afronden", jaren:[1,2,3,4], niveaus:['vmbo-gt','havo'],
+ id:'eenheden', soorten:true, vak:'wiskunde', titel:"Eenheden en afronden", jaren:[1,2,3,4], niveaus:['vmbo-gt','havo'],
  omschrijving:"Afronden, grote getallen, wetenschappelijke notatie, eenheden van lengte, gewicht, oppervlakte en inhoud, tijd, snelheid en vuistregels.",
  leerdoelen:[
   {id:'afronden',t:'Je kunt afronden op decimalen en ronde getallen.',lab:L},
@@ -20,21 +20,21 @@ TOETSLAB.add({
   {id:'opslag',t:'Je kunt eenheden van digitale opslag en downloadsnelheid omrekenen.',lab:L}
  ],
  vragen:[
-  {ld:'afronden',type:'getal',q:'Rond 951,4592 af op één decimaal.',a:951.5,tol:0.025,uitleg:'Kijk naar het eerste cijfer dat wegvalt: 951,4592 ≈ 951,5.',rtti:'R',id:'een1',familie:'een1'},
-  {ld:'afronden',type:'getal',q:'Rond 784,9885 af op een geheel getal.',a:785.0,tol:0.25,uitleg:'Kijk naar het eerste cijfer dat wegvalt: 784,9885 ≈ 785.',rtti:'R',id:'een1-2',familie:'een1'},
-  {ld:'afronden',type:'getal',q:'Rond 14,3517 af op twee decimalen.',a:14.35,tol:0.0025,uitleg:'Kijk naar het eerste cijfer dat wegvalt: 14,3517 ≈ 14,35.',rtti:'R',id:'een1-3',familie:'een1'},
-  {ld:'afronden',type:'getal',q:'Rond 627,3704 af op één decimaal.',a:627.4,tol:0.025,uitleg:'Kijk naar het eerste cijfer dat wegvalt: 627,3704 ≈ 627,4.',rtti:'R',id:'een1-4',familie:'een1'},
-  {ld:'afronden',type:'getal',q:'Rond 813,7434 af op één decimaal.',a:813.7,tol:0.025,uitleg:'Kijk naar het eerste cijfer dat wegvalt: 813,7434 ≈ 813,7.',rtti:'R',id:'een1-5',familie:'een1'},
-  {ld:'afronden',type:'getal',q:'Een festival had 341 391 bezoekers. Rond af op honderdtallen.',a:341400,tol:0.5,uitleg:'341 391 ≈ 341 400.',rtti:'R',id:'een2',familie:'een2'},
-  {ld:'afronden',type:'getal',q:'Een festival had 868 811 bezoekers. Rond af op duizendtallen.',a:869000,tol:0.5,uitleg:'868 811 ≈ 869 000.',rtti:'R',id:'een2-2',familie:'een2'},
-  {ld:'afronden',type:'getal',q:'Een festival had 879 389 bezoekers. Rond af op duizendtallen.',a:879000,tol:0.5,uitleg:'879 389 ≈ 879 000.',rtti:'R',id:'een2-3',familie:'een2'},
-  {ld:'afronden',type:'getal',q:'Een festival had 78 565 bezoekers. Rond af op honderdtallen.',a:78600,tol:0.5,uitleg:'78 565 ≈ 78 600.',rtti:'R',id:'een2-4',familie:'een2'},
-  {ld:'afronden',type:'getal',q:'Een festival had 96 913 bezoekers. Rond af op honderdtallen.',a:96900,tol:0.5,uitleg:'96 913 ≈ 96 900.',rtti:'R',id:'een2-5',familie:'een2'},
-  {ld:'groot',type:'getal',q:'Schrijf 1,2 miljard als gewoon getal.',a:1200000000,tol:0.5,uitleg:'1 miljard heeft 9 nullen: 1,2 × 1 000 000 000 = 1 200 000 000.',rtti:'R',fouten:[[1200000,'Tel de nullen: miljoen 6, miljard 9.']],id:'een3',familie:'een3'},
-  {ld:'groot',type:'getal',q:'Schrijf 12,5 miljard als gewoon getal.',a:12500000000,tol:0.5,uitleg:'1 miljard heeft 9 nullen: 12,5 × 1 000 000 000 = 12 500 000 000.',rtti:'R',fouten:[[12500000,'Tel de nullen: miljoen 6, miljard 9.']],id:'een3-2',familie:'een3'},
-  {ld:'groot',type:'getal',q:'Schrijf 2,4 miljard als gewoon getal.',a:2400000000,tol:0.5,uitleg:'1 miljard heeft 9 nullen: 2,4 × 1 000 000 000 = 2 400 000 000.',rtti:'R',fouten:[[2400000,'Tel de nullen: miljoen 6, miljard 9.']],id:'een3-3',familie:'een3'},
-  {ld:'groot',type:'getal',q:'Schrijf 2,4 miljoen als gewoon getal.',a:2400000,tol:0.5,uitleg:'1 miljoen heeft 6 nullen: 2,4 × 1 000 000 = 2 400 000.',rtti:'R',fouten:[[2400,'Tel de nullen: miljoen 6, miljard 9.']],id:'een3-4',familie:'een3'},
-  {ld:'groot',type:'getal',q:'Schrijf 0,8 miljard als gewoon getal.',a:800000000,tol:0.5,uitleg:'1 miljard heeft 9 nullen: 0,8 × 1 000 000 000 = 800 000 000.',rtti:'R',fouten:[[800000,'Tel de nullen: miljoen 6, miljard 9.']],id:'een3-5',familie:'een3'},
+  {ld:'afronden',type:'getal',q:'Rond 951,4592 af op één decimaal.',a:951.5,tol:0.025,uitleg:'Kijk naar het eerste cijfer dat wegvalt: 951,4592 ≈ 951,5.',rtti:'T1',id:'een1',familie:'een1'},
+  {ld:'afronden',type:'getal',q:'Rond 784,9885 af op een geheel getal.',a:785.0,tol:0.25,uitleg:'Kijk naar het eerste cijfer dat wegvalt: 784,9885 ≈ 785.',rtti:'T1',id:'een1-2',familie:'een1'},
+  {ld:'afronden',type:'getal',q:'Rond 14,3517 af op twee decimalen.',a:14.35,tol:0.0025,uitleg:'Kijk naar het eerste cijfer dat wegvalt: 14,3517 ≈ 14,35.',rtti:'T1',id:'een1-3',familie:'een1'},
+  {ld:'afronden',type:'getal',q:'Rond 627,3704 af op één decimaal.',a:627.4,tol:0.025,uitleg:'Kijk naar het eerste cijfer dat wegvalt: 627,3704 ≈ 627,4.',rtti:'T1',id:'een1-4',familie:'een1'},
+  {ld:'afronden',type:'getal',q:'Rond 813,7434 af op één decimaal.',a:813.7,tol:0.025,uitleg:'Kijk naar het eerste cijfer dat wegvalt: 813,7434 ≈ 813,7.',rtti:'T1',id:'een1-5',familie:'een1'},
+  {ld:'afronden',type:'getal',q:'Een festival had 341 391 bezoekers. Rond af op honderdtallen.',a:341400,tol:0.5,uitleg:'341 391 ≈ 341 400.',rtti:'T1',id:'een2',familie:'een2'},
+  {ld:'afronden',type:'getal',q:'Een festival had 868 811 bezoekers. Rond af op duizendtallen.',a:869000,tol:0.5,uitleg:'868 811 ≈ 869 000.',rtti:'T1',id:'een2-2',familie:'een2'},
+  {ld:'afronden',type:'getal',q:'Een festival had 879 389 bezoekers. Rond af op duizendtallen.',a:879000,tol:0.5,uitleg:'879 389 ≈ 879 000.',rtti:'T1',id:'een2-3',familie:'een2'},
+  {ld:'afronden',type:'getal',q:'Een festival had 78 565 bezoekers. Rond af op honderdtallen.',a:78600,tol:0.5,uitleg:'78 565 ≈ 78 600.',rtti:'T1',id:'een2-4',familie:'een2'},
+  {ld:'afronden',type:'getal',q:'Een festival had 96 913 bezoekers. Rond af op honderdtallen.',a:96900,tol:0.5,uitleg:'96 913 ≈ 96 900.',rtti:'T1',id:'een2-5',familie:'een2'},
+  {ld:'groot',type:'getal',q:'Schrijf 1,2 miljard als gewoon getal.',a:1200000000,tol:0.5,uitleg:'1 miljard heeft 9 nullen: 1,2 × 1 000 000 000 = 1 200 000 000.',rtti:'T1',fouten:[[1200000,'Tel de nullen: miljoen 6, miljard 9.']],id:'een3',familie:'een3'},
+  {ld:'groot',type:'getal',q:'Schrijf 12,5 miljard als gewoon getal.',a:12500000000,tol:0.5,uitleg:'1 miljard heeft 9 nullen: 12,5 × 1 000 000 000 = 12 500 000 000.',rtti:'T1',fouten:[[12500000,'Tel de nullen: miljoen 6, miljard 9.']],id:'een3-2',familie:'een3'},
+  {ld:'groot',type:'getal',q:'Schrijf 2,4 miljard als gewoon getal.',a:2400000000,tol:0.5,uitleg:'1 miljard heeft 9 nullen: 2,4 × 1 000 000 000 = 2 400 000 000.',rtti:'T1',fouten:[[2400000,'Tel de nullen: miljoen 6, miljard 9.']],id:'een3-3',familie:'een3'},
+  {ld:'groot',type:'getal',q:'Schrijf 2,4 miljoen als gewoon getal.',a:2400000,tol:0.5,uitleg:'1 miljoen heeft 6 nullen: 2,4 × 1 000 000 = 2 400 000.',rtti:'T1',fouten:[[2400,'Tel de nullen: miljoen 6, miljard 9.']],id:'een3-4',familie:'een3'},
+  {ld:'groot',type:'getal',q:'Schrijf 0,8 miljard als gewoon getal.',a:800000000,tol:0.5,uitleg:'1 miljard heeft 9 nullen: 0,8 × 1 000 000 000 = 800 000 000.',rtti:'T1',fouten:[[800000,'Tel de nullen: miljoen 6, miljard 9.']],id:'een3-5',familie:'een3'},
   {ld:'notatie',type:'getal',q:'Schrijf 2 300 000 000 als 2,3 × 10^n. Wat is n?',a:9,tol:0,uitleg:'De komma schuift 9 plaatsen naar links: 2,3 × 10^9.',rtti:'T1',id:'een4',familie:'een4'},
   {ld:'notatie',type:'getal',q:'Schrijf 91 000 als 9,1 × 10^n. Wat is n?',a:4,tol:0,uitleg:'De komma schuift 4 plaatsen naar links: 9,1 × 10^4.',rtti:'T1',id:'een4-2',familie:'een4'},
   {ld:'notatie',type:'getal',q:'Schrijf 9 100 000 000 als 9,1 × 10^n. Wat is n?',a:9,tol:0,uitleg:'De komma schuift 9 plaatsen naar links: 9,1 × 10^9.',rtti:'T1',id:'een4-3',familie:'een4'},
@@ -113,7 +113,13 @@ TOETSLAB.add({
  {id:'bij1',rtti:"T1",ld:"groot",type:"mc",q:"Hoeveel miljoen is 1 miljard?",opts:["1000 miljoen", "100 miljoen", "10 miljoen", "1 miljoen keer een miljoen"],a:0,uitleg:"1 miljard = 1 000 000 000 = 1000 × 1 000 000."},
  {id:'bij2',rtti:"T2",ld:"groot",type:"getal",q:"Een land heeft 20 miljoen inwoners. De overheid geeft 3 miljard euro uit. Hoeveel euro is dat per inwoner?",reken:true,a:150,tol:1.5,eenheid:"euro",uitleg:"3 miljard is 3000 miljoen. 3000 / 20 = 150 euro per inwoner."},
  {id:'bij3',rtti:"T1",ld:"vuistregel",type:"getal",q:"Een vuistregel voor 20 °C: geluid gaat 1 km in 3 seconden. Het onweer is 4 km ver. Hoeveel seconden zit er tussen bliksem en donder?",reken:true,a:12,tol:0.12,eenheid:"s",uitleg:"4 × 3 = 12 seconden."},
- {id:'bij4',rtti:"T2",ld:"vuistregel",type:"getal",q:"Vuistregel: een stap is ongeveer 0,7 m. Je telt 200 stappen langs een sportveld. Hoe lang is het veld ongeveer?",reken:true,a:140,tol:1.4,eenheid:"m",uitleg:"200 × 0,7 = 140 m."}
+ {id:'bij4',rtti:"T2",ld:"vuistregel",type:"getal",q:"Vuistregel: een stap is ongeveer 0,7 m. Je telt 200 stappen langs een sportveld. Hoe lang is het veld ongeveer?",reken:true,a:140,tol:1.4,eenheid:"m",uitleg:"200 × 0,7 = 140 m."},
+ {id:'bij5',rtti:"I",ld:"afronden",type:"mc",q:"Je rondt 3,447 in één keer af op één decimaal. Lisa rondt eerst af op twee decimalen en daarna op één. Wat gebeurt er?",opts:["Jij krijgt 3,4 en Lisa 3,5.", "Jullie krijgen allebei 3,4.", "Jullie krijgen allebei 3,5.", "Jij krijgt 3,5 en Lisa 3,4."],a:0,uitleg:"In één keer: het eerste cijfer dat wegvalt is 4, dus 3,4. Lisa krijgt eerst 3,45 en dan 3,5. Rond dus nooit tussendoor af."},
+ {id:'bij6',rtti:"I",ld:"oppinh",type:"mc",q:"Waarom is de stap van m² naar dm² × 100 en niet × 10?",opts:["Zowel de lengte als de breedte wordt in dm 10 keer zo groot.", "Een m² is rond en een dm² is vierkant.", "Omdat 100 een rond getal is.", "Een m² heeft 100 hoekpunten."],a:0,uitleg:"Een vierkant van 1 m bij 1 m is 10 dm bij 10 dm. Dat zijn 10 × 10 = 100 vierkantjes van 1 dm²."},
+ {id:'bij7',rtti:"I",ld:"snelheid",type:"mc",q:"Je fietst de heenweg met 10 km/u en dezelfde weg terug met 30 km/u. Wat is je gemiddelde snelheid?",opts:["15 km/u", "20 km/u", "25 km/u", "40 km/u"],a:0,uitleg:"Stel de weg is 30 km. Heen duurt 3 uur, terug 1 uur. Samen 60 km in 4 uur: 15 km/u. Je rijdt veel langer langzaam."},
+ {id:'bij8',rtti:"I",ld:"opslag",type:"mc",q:"Je koopt een schijf van 1 TB. De computer laat ongeveer 931 zien. Er staat niets op. Wat is de beste verklaring?",opts:["De computer rekent met 1024 in plaats van 1000.", "De schijf is kapot.", "De winkel heeft in bits gerekend.", "Er zijn 69 GB gewist."],a:0,uitleg:"De fabriek rekent met stappen van 1000, de computer met stappen van 1024. 1 000 000 000 000 B is ongeveer 931 GiB. Er is niets weg, alleen de eenheid is anders."},
+ {id:'bij9',rtti:"I",ld:"notatie",type:"mc",q:"Hoe zie je zonder uitrekenen dat 8 × 10⁶ groter is dan 9,9 × 10⁵?",opts:["De macht van 10 is hoger, en het getal ervoor is altijd kleiner dan 10.", "8 is groter dan 5.", "Je moet het altijd eerst helemaal uitschrijven.", "Het getal met de meeste decimalen is altijd kleiner."],a:0,uitleg:"9,9 × 10⁵ is nog geen 10 × 10⁵ = 10⁶. En 8 × 10⁶ is acht keer 10⁶."},
+ {id:'bij10',rtti:"I",ld:"tijd",type:"mc",q:"Jan rijdt 45 km in 1 uur en 15 minuten. Hij rekent 45 : 1,15 en vindt ongeveer 39 km/u. Wat is er mis?",opts:["15 minuten is 0,25 uur, dus hij moet delen door 1,25.", "Hij moet vermenigvuldigen in plaats van delen.", "Hij moet delen door 115.", "Er is niets mis."],a:0,uitleg:"15 minuten is een kwart van een uur. 45 : 1,25 = 36 km/u."}
  ]
 });
 })();

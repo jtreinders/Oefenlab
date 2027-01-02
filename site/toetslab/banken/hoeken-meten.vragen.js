@@ -7,7 +7,7 @@ const GEO=['../wiskunde/geodriehoek.html?tab=uitleg','Oefen dit met de Geodrieho
 const KOERS=['../wiskunde/koershoekmeter.html?tab=uitleg','Oefen dit met de Koershoekmeter'];
 
 TOETSLAB.add({
- id:'hoeken-meten', vak:'wiskunde', titel:'Hoeken meten', jaren:[1,2], niveaus:['vmbo-bk','vmbo-gt','havo','vwo'],
+ id:'hoeken-meten', soorten:true, vak:'wiskunde', titel:'Hoeken meten', jaren:[1,2], niveaus:['vmbo-bk','vmbo-gt','havo','vwo'],
  omschrijving:'Hoeken meten en tekenen met de geodriehoek en de koershoekmeter: soorten hoeken, getallenboog, koershoeken en windrichtingen.',
  foutsoorten:{
   boog:{t:'Je leest de verkeerde getallenboog af',tip:'Gebruik de rij die bij 0 begint op het been waar je de geodriehoek langs legt. Controleer: is de hoek scherp of stomp?'},
@@ -78,7 +78,13 @@ TOETSLAB.add({
  {id:'bij5',rtti:"T2",ld:"groot",type:"getal",q:"Twee lijnstukken maken een hoek. De kleinste kant meet je met de geodriehoek: 155°. Hoe groot is de inspringende hoek?",reken:true,a:205,tol:2.05,eenheid:"°",uitleg:"Samen zijn ze een hele cirkel: 360 − 155 = 205°."},
  {id:'bij6',rtti:"T2",ld:"koershoek",type:"getal",q:"Een vliegtuig heeft koershoek 20° en draait 50° tegen de klok in. Wat is de nieuwe koershoek?",reken:true,a:330,tol:3.3,eenheid:"°",uitleg:"20 − 50 = −30. Een koershoek ligt tussen 0° en 360°, dus 360 − 30 = 330°."},
  {id:'bij7',rtti:"T2",ld:"windrichting",type:"mc",q:"Je vaart naar het zuidoosten en keert precies om. Welke koershoek heb je dan?",opts:["315°", "135°", "225°", "45°"],a:0,uitleg:"Zuidoost is 135°. Omkeren is 180° erbij: 315°, noordwest."},
- {id:'bij8',rtti:"T2",ld:"koersmeten",type:"mc",q:"De koershoek van A naar B is 70°. Welke koershoek meet je van B naar A?",opts:["250°", "70°", "110°", "290°"],a:0,uitleg:"De terugweg is precies de andere kant op: 70 + 180 = 250°."}
+ {id:'bij8',rtti:"T2",ld:"koersmeten",type:"mc",q:"De koershoek van A naar B is 70°. Welke koershoek meet je van B naar A?",opts:["250°", "70°", "110°", "290°"],a:0,uitleg:"De terugweg is precies de andere kant op: 70 + 180 = 250°."},
+ {id:'bij9',rtti:"I",ld:"hoeksoort",type:"mc",q:"Je kijkt door een vergrootglas naar een hoek van 30°. Alles lijkt drie keer zo groot. Hoe groot is de hoek door het glas?",opts:["30°", "90°", "10°", "33°"],a:0,uitleg:"De benen lijken langer, maar de richting van de benen verandert niet. De hoek blijft 30°."},
+ {id:'bij10',rtti:"I",ld:"getallenboog",type:"mc",q:"Bij welke hoek maakt het niet uit welke van de twee getallenbogen je afleest?",opts:["bij 90°", "bij 45°", "bij 180°", "bij geen enkele hoek"],a:0,uitleg:"De twee getallen zijn samen 180°. Ze zijn alleen gelijk als ze allebei 90° zijn."},
+ {id:'bij11',rtti:"I",ld:"neerleggen",type:"mc",q:"Van een driehoek meet je de drie hoeken: 50°, 60° en 110°. Wat weet je?",opts:["Je hebt minstens één hoek fout gemeten.", "De driehoek heeft een stompe hoek.", "De driehoek is heel groot.", "Alle drie de hoeken zijn goed gemeten."],a:0,uitleg:"De hoeken van een driehoek zijn samen 180°. Hier is het 220°. Waarschijnlijk las je bij 110° de verkeerde rij af: het moet 70° zijn."},
+ {id:'bij12',rtti:"I",ld:"tekenen",type:"mc",q:"Je geodriehoek is gebroken. Je kunt alleen nog hoeken tot 90° aflezen. Hoe teken je toch een hoek van 130°?",opts:["Maak een been langer en teken aan de andere kant 50°.", "Teken 130 − 90 = 40° en stop dan.", "Teken een hoek van 65° met twee keer zo lange benen.", "Dat kan niet meer."],a:0,uitleg:"Op een rechte lijn zijn de twee hoeken samen 180°. 180 − 130 = 50, dus aan de andere kant van het been teken je 50°."},
+ {id:'bij13',rtti:"I",ld:"koershoek",type:"mc",q:"Een schip vaart eerst met koers 350° en draait daarna naar koers 10°. Hoeveel graden draait het minstens?",opts:["20°", "340°", "360°", "10°"],a:0,uitleg:"Van 350° naar 360° is 10°, en daarna nog 10°. De kortste draai is dus 20°, langs het noorden."},
+ {id:'bij14',rtti:"I",ld:"groot",type:"mc",q:"Je snijdt een hoek van 80° uit een ronde taart. Hoe groot is de hoek van de taart die overblijft, en waarom kun je die niet in één keer met een geodriehoek meten?",opts:["280°, want een geodriehoek gaat maar tot 180°", "100°, want een geodriehoek gaat maar tot 90°", "280°, want een geodriehoek meet alleen scherpe hoeken", "100°, want de taart is rond"],a:0,uitleg:"De hele cirkel is 360°, dus er blijft 360 − 80 = 280° over. Dat is meer dan een gestrekte hoek."}
  ]
 });
 })();
