@@ -1,4 +1,4 @@
-/* Snelle inhoud-/nakijkcontrole van de 120 vaste taalvragen. Geen npm. */
+/* Snelle inhoud-/nakijkcontrole van de 120 vaste taalvragen (zonder de later toegevoegde bij-vragen). Geen npm. */
 'use strict';
 const fs=require('node:fs'),path=require('node:path'),vm=require('node:vm'),assert=require('node:assert/strict');
 const src=path.resolve(__dirname,'../src'),reference=require('./talen-antwoorden.cjs');
@@ -13,9 +13,11 @@ function full(q,ref){if(q.type==='mc'){assert(q.opts.includes(ref),q.id+' refere
  if(q.type==='koppel'){assert.deepEqual(Object.fromEntries(copy(q.paren)),ref,q.id+' koppels');return Object.fromEntries(q.paren.map(([left],i)=>[i,ref[left]]));}
  if(q.type==='volgorde'){assert.deepEqual(copy(q.items),ref,q.id+' volgorde');return ref.map((_,i)=>i);}
  assert.equal(q.exact,'taal');assert(q.a.includes(ref),q.id+' referentie');return ref;}
-for(const [id,refs] of Object.entries(reference)){const b=banks.find(b=>b.id===id);assert(b&&b.jaarKeuze&&!b.generatief);assert.equal(b.vragen.length,40);assert.equal(refs.length,40);
- assert.equal(new Set(b.vragen.map(q=>q.id)).size,40);assert.equal(b.niveaus[0],'vmbo-gt');assert.equal(b.vragen.filter(q=>q.jaren[0]===1).length,20);assert.equal(b.vragen.filter(q=>q.jaren[0]===2).length,20);
- for(const [i,q] of b.vragen.entries()){questions++;types.add(q.type);assert.equal(q.p,q.type==='koppel'?q.paren.length:1);assert(b.leerdoelen.some(l=>l.id===q.ld));assert(b.foutsoorten[q.ftag]?.tip);assert(q.uitleg.length>15);assert(['R','T1','T2','I'].includes(q.rtti));assert.equal(q.vaard,'kennen');const v=full(q,refs[i]);
+for(const [id,refs] of Object.entries(reference)){const b=banks.find(b=>b.id===id),vast=b.vragen.filter(q=>!q.id.startsWith('bij'));assert(b&&b.jaarKeuze&&!b.generatief);assert.equal(vast.length,40);assert.equal(refs.length,40);
+ assert.equal(new Set(b.vragen.map(q=>q.id)).size,b.vragen.length);assert.equal(b.niveaus[0],'vmbo-gt');assert.equal(vast.filter(q=>q.jaren[0]===1).length,20);assert.equal(vast.filter(q=>q.jaren[0]===2).length,20);
+ // Later toegevoegde vragen (bij1, bij2, ...) hebben geen vaste referentie, wel een leerjaar en een tip.
+ for(const q of b.vragen)assert(q.jaren.length===1&&b.foutsoorten[q.ftag]?.tip,q.id);
+ for(const [i,q] of vast.entries()){questions++;types.add(q.type);assert.equal(q.p,q.type==='koppel'?q.paren.length:1);assert(b.leerdoelen.some(l=>l.id===q.ld));assert(b.foutsoorten[q.ftag]?.tip);assert(q.uitleg.length>15);assert(['R','T1','T2','I'].includes(q.rtti));assert.equal(q.vaard,'kennen');const v=full(q,refs[i]);
   check(q,v,q.p,'referentie');check(q,null,0,'leeg');
   if(q.type==='woord'){
    for(const a of q.a){check(q,a,q.p,'expliciet alternatief');check(q,'  '+a+'  ',q.p,'randspaties');check(q,a.normalize('NFD'),q.p,'Unicode');}

@@ -10,7 +10,7 @@ const K=(id,rtti,ld,q,opts,uitleg,extra)=>Object.assign({id,rtti,ld,type:'mc',q,
 const P=(id,rtti,ld,q,paren,uitleg)=>({id,rtti,ld,type:'koppel',q,paren,p:3,uitleg});
 
 TOETSLAB.add({
- id:'duits-grammatica-2', vak:'duits', titel:'Duits: getallen, tijd en spelling', jaren:[1,2], niveaus:['vmbo-gt','havo'],
+ id:'duits-grammatica-2', soorten:true, vak:'duits', titel:'Duits: getallen, tijd en spelling', jaren:[1,2], niveaus:['vmbo-gt','havo'],
  omschrijving:'Getallen, data, kloktijden, vraagwoorden, werden, der-die-das-regels, hoofdletters, umlaut en ß.',
  foutsoorten:{
   volgorde:{t:'Je draait het getal om',tip:'Zeg eerst de eenheden, dan und, dan het tiental: 34 is vierunddreißig.'},
@@ -61,7 +61,13 @@ TOETSLAB.add({
  {id:'bij2',rtti:"T2",ld:"vraagwoorden",type:"mc",q:"Vul in: “… kommst du? – Aus Österreich.”",opts:["Woher", "Wohin", "Wo", "Wer"],a:0,uitleg:"Woher vraagt waarvandaan. Wohin vraagt waarheen."},
  {id:'bij3',rtti:"T2",ld:"werden",type:"mc",q:"Vul in: “Im Herbst … die Blätter braun.”",opts:["werden", "wird", "werdet", "wirst"],a:0,uitleg:"Die Blätter is meervoud (sie): werden."},
  {id:'bij4',rtti:"T2",ld:"geslacht-regels",type:"mc",q:"Welke rij is helemaal goed? Let op der, die of das.",opts:["die Freiheit, das Mädchen, der Montag", "der Freiheit, die Mädchen (enkelvoud), der Montag", "die Freiheit, die Mädchen (enkelvoud), das Montag", "das Freiheit, das Mädchen, der Montag"],a:0,uitleg:"-heit is die, -chen is das, en de dagen zijn der."},
- {id:'bij5',rtti:"T2",ld:"hoofdletters-umlaut",type:"mc",q:"Welke zin is goed geschreven? Let op de hoofdletters en de ß.",opts:["Die Straße ist lang.", "Die straße ist lang.", "Die Strasse ist Lang.", "die Straße ist lang."],a:0,uitleg:"Een zelfstandig naamwoord krijgt een hoofdletter. Na een lange klinker schrijf je ß."}
+ {id:'bij5',rtti:"T2",ld:"hoofdletters-umlaut",type:"mc",q:"Welke zin is goed geschreven? Let op de hoofdletters en de ß.",opts:["Die Straße ist lang.", "Die straße ist lang.", "Die Strasse ist Lang.", "die Straße ist lang."],a:0,uitleg:"Een zelfstandig naamwoord krijgt een hoofdletter. Na een lange klinker schrijf je ß."},
+ {id:'bij6',rtti:"I",ld:"kloktijden",type:"mc",q:"In het Engels is “half three” half vier. Amy uit Engeland hoort: “Wir treffen uns um halb drei.” Wat gaat er mis?",opts:["Ze komt een uur te laat.", "Ze komt een uur te vroeg.", "Ze komt een half uur te laat."],a:0,uitleg:"Halb drei is 2.30. Amy denkt aan 3.30 en komt dus een uur te laat."},
+ {id:'bij7',rtti:"I",ld:"getallen-en-data",type:"mc",q:"Een Engelse leerling hoort “dreiundvierzig” en schrijft 34 op. Hoe komt dat waarschijnlijk?",opts:["In het Engels hoor je eerst het tiental.", "In het Engels hoor je eerst de losse eenheid.", "In het Engels bestaat het getal 43 niet."],a:0,uitleg:"Forty-three begint met veertig. In het Duits hoor je eerst drei, net als in het Nederlands."},
+ {id:'bij8',rtti:"I",ld:"vraagwoorden",type:"mc",q:"Iemand vraagt: “Wie ist dein Bruder?” Welk antwoord past?",opts:["Er ist sehr nett.", "Das ist Paul.", "Er ist in Berlin."],a:0,uitleg:"Wie betekent hoe: er wordt gevraagd hoe je broer is. “Das ist Paul” past bij de vraag wer."},
+ {id:'bij9',rtti:"I",ld:"werden",type:"mc",q:"Je leest: “Mein Bruder wird Arzt.” Kan hij je vandaag al als arts helpen?",opts:["Nee, hij is het nog niet.", "Ja, hij is al arts.", "Nee, hij is ermee gestopt."],a:0,uitleg:"Wird betekent wordt: het moet nog gebeuren. Is hij al arts, dan zeg je: Er ist Arzt."},
+ {id:'bij10',rtti:"I",ld:"geslacht-regels",type:"mc",q:"Het is das Tennis en der Tisch. Toch is het das Tischtennis en der Tennistisch. Wat zie je hieraan?",opts:["Het laatste deel bepaalt het lidwoord.", "Het eerste deel bepaalt het lidwoord.", "Het langste deel bepaalt het lidwoord."],a:0,uitleg:"Tischtennis is een soort Tennis. Een Tennistisch is een soort Tisch."},
+ {id:'bij11',rtti:"I",ld:"hoofdletters-umlaut",type:"mc",q:"Vergelijk: “Ich habe Sie gesehen.” en “Ich habe sie gesehen.” Wat vertelt de hoofdletter?",opts:["De spreker praat tegen degene die hij zag.", "De spreker praat over een bekende vrouw.", "De spreker zag meer dan één persoon."],a:0,uitleg:"Sie met hoofdletter is u. Met een kleine letter is sie zij of hen."}
  ]
 });
 })();

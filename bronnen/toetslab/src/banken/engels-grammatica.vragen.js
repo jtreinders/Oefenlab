@@ -8,7 +8,7 @@ const W=(id,rtti,ld,q,a,uitleg)=>({id,rtti,ld,type:'woord',q,a:Array.isArray(a)?
 const K=(id,rtti,ld,q,opts,uitleg,extra)=>Object.assign({id,rtti,ld,type:'mc',q,opts,a:0,uitleg},extra||{});
 
 TOETSLAB.add({
- id:'engels-grammatica', vak:'engels', titel:'Engels: grammatica', jaren:[1,2], niveaus:['vmbo-bk','vmbo-gt','havo'],
+ id:'engels-grammatica', soorten:true, vak:'engels', titel:'Engels: grammatica', jaren:[1,2], niveaus:['vmbo-bk','vmbo-gt','havo'],
  omschrijving:'Werkwoorden (to be, present simple, past simple, present perfect, toekomst), woordsoorten en woordvolgorde in Engelse zinnen.',
  foutsoorten:{
   persoon:{t:'Je kijkt niet goed naar het onderwerp',tip:'Zoek eerst het onderwerp. Bij he, she en it (één persoon of ding) is de vorm vaak anders: is, has, -s, does.'},
@@ -37,9 +37,9 @@ TOETSLAB.add({
  ],
  vragen:[
  /* ---------- to be ---------- */
- W('eg01','T1','to-be','Vul de goede vorm van to be in: “My brother … fourteen.”','is','My brother is één persoon (he). Dan gebruik je is.'),
- W('eg02','T1','to-be','Vul de goede vorm van to be in: “We … in the same class.”','are','Bij we gebruik je are.'),
- K('eg03','T1','to-be','Welke vorm past? “I … not hungry.”',['am','is','are','be'],'Bij I hoort altijd am.',{ftag:{1:'persoon',2:'persoon'}}),
+ W('eg01','R','to-be','Vul de goede vorm van to be in: “My brother … fourteen.”','is','My brother is één persoon (he). Dan gebruik je is.'),
+ W('eg02','R','to-be','Vul de goede vorm van to be in: “We … in the same class.”','are','Bij we gebruik je are.'),
+ K('eg03','R','to-be','Welke vorm past? “I … not hungry.”',['am','is','are','be'],'Bij I hoort altijd am.',{ftag:{1:'persoon',2:'persoon'}}),
  {id:'eg04',rtti:'R',ld:'to-be',type:'koppel',q:'Koppel het onderwerp aan de goede vorm van to be.',paren:[['I','am'],['she','is'],['they','are']],p:2,uitleg:'I am, he/she/it is, you/we/they are.'},
 
  /* ---------- present simple + s ---------- */
@@ -70,7 +70,7 @@ TOETSLAB.add({
  K('eg21','T2','simple-of-continuous','Welke zin past? “Every Monday …”',['she plays tennis.','she is playing tennis.','she playing tennis.','she play tennis.'],'Every Monday is een gewoonte. Gebruik de present simple.',{ftag:{1:'tijd'}}),
  K('eg22','T2','simple-of-continuous','Welke zin past? “Be quiet! The baby …”',['is sleeping.','sleeps.','sleep.','sleeping.'],'Be quiet! wijst op nu. Gebruik de present continuous.',{ftag:{1:'tijd'}}),
  {id:'eg23',rtti:'R',ld:'simple-of-continuous',type:'koppel',q:'Koppel het signaalwoord aan de tijd die erbij past.',paren:[['usually','present simple'],['at the moment','present continuous']],extra:[],p:2,uitleg:'Usually, often, never en every day: gewoonte, dus present simple. Now, at the moment en look!: nu bezig, dus present continuous.'},
- W('eg24','I','simple-of-continuous','Vul de goede vorm van read in: “I usually read comics, but right now I … a book.”','am reading','Right now: nu bezig. Gebruik de present continuous: am reading.'),
+ W('eg24','T2','simple-of-continuous','Vul de goede vorm van read in: “I usually read comics, but right now I … a book.”','am reading','Right now: nu bezig. Gebruik de present continuous: am reading.'),
 
  /* ---------- past simple regelmatig ---------- */
  W('eg25','T1','past-simple-regelmatig','Zet in de past simple: “Yesterday we … (walk) to school.”','walked','Regelmatig werkwoord: -ed erachter. Dat geldt voor alle personen.'),
@@ -142,7 +142,7 @@ TOETSLAB.add({
  K('eg69','T1','woordvolgorde','Welke zin heeft de goede volgorde?',['She often plays tennis.','She plays often tennis.','Often she tennis plays.','She plays tennis often always.'],'Often staat vóór het werkwoord.'),
  K('eg70','T2','woordvolgorde','Welke zin heeft de goede volgorde?',['We go to the park on Sundays.','We go on Sundays to the park.','On Sundays go we to the park.','We on Sundays go to the park.'],'Eerst de plaats (to the park), dan de tijd (on Sundays).'),
  K('eg71','T2','woordvolgorde','Welke zin heeft de goede volgorde?',['He is always late.','He always is late.','Always he is late.','He is late always.'],'Always staat achter am, is en are.'),
- K('eg72','I','woordvolgorde','Welke zin is goed Engels?',['Yesterday I played football.','Yesterday played I football.','Yesterday football I played.','I yesterday played football.'],'In het Engels blijft de volgorde onderwerp – werkwoord, ook als de zin met een tijd begint.'),
+ K('eg72','T2','woordvolgorde','Welke zin is goed Engels?',['Yesterday I played football.','Yesterday played I football.','Yesterday football I played.','I yesterday played football.'],'In het Engels blijft de volgorde onderwerp – werkwoord, ook als de zin met een tijd begint.'),
  {id:'bij1',rtti:"T2",ld:"to-be",type:"mc",q:"Welke zin is goed? Let op am, is of are.",opts:["Are your parents at home?", "Is your parents at home?", "Am your parents at home?", "Be your parents at home?"],a:0,uitleg:"Your parents is meervoud (they). Daar hoort are bij."},
  {id:'bij2',rtti:"T2",ld:"present-simple-s",type:"mc",q:"Welke zin is goed? Let op de vorm van het werkwoord.",opts:["My sister goes to bed late.", "My sister go to bed late.", "My sister gos to bed late.", "My sister going to bed late."],a:0,uitleg:"My sister is één persoon (she). Na de o van go komt -es: goes."},
  {id:'bij3',rtti:"T2",ld:"have-got",type:"mc",q:"Welke zin is goed? Let op have got.",opts:["He hasn’t got a bike.", "He haven’t got a bike.", "He hasn’t gots a bike.", "He don’t has got a bike."],a:0,uitleg:"Bij he, she en it hoort has got. De ontkenning is hasn’t got."},
@@ -160,7 +160,15 @@ TOETSLAB.add({
  {id:'bij15',rtti:"T2",ld:"much-many",type:"mc",q:"Welke zin is goed? Let op much of many.",opts:["There are too many people here.", "There are too much people here.", "There is too many noise here.", "How much chairs are there?"],a:0,uitleg:"People en chairs kun je tellen: many. Noise kun je niet tellen: much."},
  {id:'bij16',rtti:"T2",ld:"voornaamwoorden",type:"mc",q:"Vul in: “This is not your pen. It is ….” (van haar)",opts:["hers", "her", "she", "she’s"],a:0,uitleg:"Staat er geen zelfstandig naamwoord achter, dan gebruik je hers. Het is wel: her pen."},
  {id:'bij17',rtti:"T2",ld:"trappen",type:"mc",q:"Welke zin is goed? Let op de vergelijking.",opts:["This film is worse than the last one.", "This film is badder than the last one.", "This film is more bad than the last one.", "This film is worst than the last one."],a:0,uitleg:"Bad is onregelmatig: bad – worse – worst."},
- {id:'bij18',rtti:"T2",ld:"woordvolgorde",type:"mc",q:"Welke zin is goed? Let op de woordvolgorde.",opts:["She always does her homework at school.", "She does always her homework at school.", "Always does she her homework at school.", "She does her homework always at school yesterday."],a:0,uitleg:"Een woord als always staat vóór het hoofdwerkwoord."}
+ {id:'bij18',rtti:"T2",ld:"woordvolgorde",type:"mc",q:"Welke zin is goed? Let op de woordvolgorde.",opts:["She always does her homework at school.", "She does always her homework at school.", "Always does she her homework at school.", "She does her homework always at school yesterday."],a:0,uitleg:"Een woord als always staat vóór het hoofdwerkwoord."},
+ {id:'bij19',rtti:"I",ld:"simple-of-continuous",type:"mc",q:"Tom slaapt. Welke zin kan op dit moment tóch waar zijn?",opts:["Tom plays the guitar.", "Tom is playing the guitar.", "Tom is talking to his mum."],a:0,uitleg:"Plays zegt dat hij het vaker doet of kan. Dat blijft waar als hij slaapt. Is playing zegt dat hij nu bezig is."},
+ {id:'bij20',rtti:"I",ld:"present-perfect",type:"mc",q:"Lees: “Lisa has lost her keys.” Wat weet je nu bijna zeker?",opts:["Lisa heeft haar sleutels nog steeds niet.", "Lisa heeft haar sleutels gisteren verloren.", "Lisa heeft haar sleutels alweer terug."],a:0,uitleg:"De present perfect vertelt dat iets van vroeger nu nog telt. Wanneer het gebeurde, staat er niet."},
+ {id:'bij21',rtti:"I",ld:"a-an",type:"mc",q:"MP3 spreek je in het Engels uit als “em-pee-three”. Wat schrijf je dan?",opts:["an MP3 file", "a MP3 file", "Allebei is goed."],a:0,uitleg:"Het gaat om de klank, niet om de letter. “Em” begint met een klinkerklank."},
+ {id:'bij22',rtti:"I",ld:"trappen",type:"mc",q:"Lees: “Ben is taller than Sam. Amy is shorter than Sam.” Welke zin klopt?",opts:["Ben is the tallest of the three.", "Sam is the shortest of the three.", "Amy is taller than Ben."],a:0,uitleg:"Ben is langer dan Sam en Sam is langer dan Amy. Ben is dus de langste van de drie."},
+ {id:'bij23',rtti:"I",ld:"much-many",type:"mc",q:"Vergelijk: “How much chicken did you buy?” en “How many chickens did you buy?” Wat is het verschil?",opts:["Bij much gaat het om vlees, bij many om dieren.", "Bij much gaat het om veel dieren, bij many om weinig.", "Er is geen verschil."],a:0,uitleg:"Vlees weeg je: much. Dieren tel je: many. Het woord verandert mee: chicken of chickens."},
+ {id:'bij24',rtti:"I",ld:"voornaamwoorden",type:"mc",q:"Lees: “Emma told Lisa that her bike was stolen.” Van wie is de fiets?",opts:["Dat kun je uit deze zin niet weten.", "De fiets is zeker van Emma.", "De fiets is zeker van Lisa."],a:0,uitleg:"Her past bij Emma én bij Lisa. Een schrijver moet hier dus een naam gebruiken."},
+ {id:'bij25',rtti:"I",ld:"past-simple-onregelmatig",type:"mc",q:"Lees: “They cut the grass.” Gebeurt dit nu of vroeger?",opts:["Dat zie je pas aan de zinnen eromheen.", "Dit is altijd de tegenwoordige tijd.", "Dit is altijd de verleden tijd."],a:0,uitleg:"Cut blijft in de past simple cut. Een woord als yesterday of every week maakt de tijd duidelijk."},
+ {id:'bij26',rtti:"I",ld:"present-simple-s",type:"mc",q:"Sheep betekent schaap én schapen. Kijk naar: “The sheep eats grass.” en “The sheep eat grass.” Hoeveel schapen zijn er?",opts:["In de eerste zin één, in de tweede zin meer.", "In de eerste zin meer, in de tweede zin één.", "In allebei de zinnen één."],a:0,uitleg:"Eats hoort bij it: één schaap. Eat hoort bij they: meer schapen. De -s vertelt je dus het aantal."}
  ]
 });
 })();
