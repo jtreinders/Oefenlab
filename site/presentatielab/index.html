@@ -11,7 +11,7 @@
 :root{--vak-scheikunde:#6d28d9;--vak-natuurkunde:#c2410c;--vak-biologie:#15803d;--vak-wiskunde:#1d4fd8;--vak-aardrijkskunde:#7a5a12;--vak-engels:#be185d}
 .logo{font-family:"Kalam",var(--ol-font);font-weight:700}
 .small{font-size:.9rem}
-#app{display:grid;gap:16px;min-width:0}
+#app{display:grid;grid-template-columns:minmax(0,1fr);gap:16px;min-width:0}
 .linkbtn{background:none;border:0;padding:6px 2px;min-height:44px;font:inherit;font-weight:700;color:var(--ol-ink);text-decoration:underline;text-underline-offset:3px;cursor:pointer}
 .crumbs{display:flex;flex-wrap:wrap;align-items:center;gap:4px 14px}
 .kaarten{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,290px),1fr));gap:14px}
@@ -23,7 +23,7 @@
 kbd{font:700 .85em var(--ol-mono);border:1px solid var(--ol-line);border-bottom-width:2px;border-radius:4px;padding:0 5px;background:var(--ol-bg)}
 
 /* ---------- presentatie ---------- */
-.deck{position:relative;background:var(--ol-surface);border:1px solid var(--ol-line);border-radius:10px;display:grid;grid-template-rows:auto auto minmax(0,1fr) auto;height:calc(100vh - 24px);height:calc(100dvh - 24px);min-height:480px;overflow:hidden}
+.deck{position:relative;background:var(--ol-surface);border:1px solid var(--ol-line);border-radius:10px;display:grid;grid-template-columns:minmax(0,1fr);grid-template-rows:auto auto minmax(0,1fr) auto;height:calc(100vh - 24px);height:calc(100dvh - 24px);min-height:480px;overflow:hidden}
 .deck:fullscreen{border:0;border-radius:0;height:100vh;min-height:0}
 .deck::backdrop{background:var(--ol-surface)}
 .deck-top{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:4px 16px;padding:8px 16px;font-size:.95rem;color:var(--ol-soft)}
@@ -156,6 +156,29 @@ window.PRESENTATIELAB = { reeksen: [], add: function (r) {
 <script src="dias/zuren-basen.dias.js"></script>
 <script src="dias/krachten.dias.js"></script>
 <script src="dias/warmte.dias.js"></script>
+<script src="dias/titreren.dias.js"></script>
+<script src="dias/periodiek-systeem.dias.js"></script>
+<script src="dias/isotopen.dias.js"></script>
+<script src="dias/reactiemechanismen-vwo.dias.js"></script>
+<script src="dias/polymeren.dias.js"></script>
+<script src="dias/organische-reacties.dias.js"></script>
+<script src="dias/naamgeving.dias.js"></script>
+<script src="dias/materialen.dias.js"></script>
+<script src="dias/industriele-chemie.dias.js"></script>
+<script src="dias/enzymen.dias.js"></script>
+<script src="dias/biochemie.dias.js"></script>
+<script src="dias/analyse.dias.js"></script>
+<script src="dias/chemisch-rekenen-vwo.dias.js"></script>
+<script src="dias/reactiesnelheid-vwo.dias.js"></script>
+<script src="dias/elektrochemie.dias.js"></script>
+<script src="dias/redox.dias.js"></script>
+<script src="dias/evenwicht.dias.js"></script>
+<script src="dias/energie-bij-reacties.dias.js"></script>
+<script src="dias/amfolyten.dias.js"></script>
+<script src="dias/buffers.dias.js"></script>
+<script src="dias/zuren-basen-vwo.dias.js"></script>
+<script src="dias/zouten-vwo.dias.js"></script>
+<script src="dias/bindingen.dias.js"></script>
 <script src="dias/scheidingsmethoden.dias.js"></script>
 <script src="dias/stoffen-en-deeltjes.dias.js"></script>
 <script src="dias/stoffen-onderbouw.dias.js"></script>
@@ -640,7 +663,7 @@ function maakDia(r, d) {
     const lds = r.leerdoelen.filter(l => P.dias.some(x => x.soort === 'doel' && x.ld === l.id));
     const lang = lds.reduce((n, l) => n + l.t.length, 0);
     return `<div class="dia-sectie dia-start"><p class="dia-ld">Presentatie · ${VAKNAAM[r.vak] || r.vak}${P.nivNaam ? ' · ' + esc(P.nivNaam) : ''}</p><h2>${esc(r.titel)}</h2>
-      <p>Na deze les kun je:</p><ol class="doelen${lang > 950 || (lang > 800 && lds.length > 11) ? ' veel heel alles' : lang > 600 || lds.length > 10 ? ' veel heel' : lang > 480 || lds.length > 6 ? ' veel' : ''}">${lds.map(l => `<li>${esc(l.t.replace(/^Je kunt /, '').replace(/^Je weet dat /, 'vertellen dat '))}</li>`).join('')}</ol></div>`;
+      <p>Na deze les kun je:</p><ol class="doelen${lang > 950 || (lang > 800 && lds.length > 11) ? ' veel heel alles' : lang > 600 || lds.length > 10 ? ' veel heel' : lang > 410 || lds.length > 6 ? ' veel' : ''}">${lds.map(l => `<li>${esc(l.t.replace(/^Je kunt /, '').replace(/^Je weet dat /, 'vertellen dat '))}</li>`).join('')}</ol></div>`;
   }
   if (d.soort === 'doel') {
     return `<div class="dia-sectie"><p class="dia-ld">Leerdoel ${d.nr} van ${d.van}</p><p class="groot">${esc(L.t)}</p></div>`;

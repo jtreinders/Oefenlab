@@ -1,0 +1,53 @@
+/* Presentatie Analysetechnieken (scheikunde). Leerdoelen en vragen komen uit de vragenbank, de bewegende beelden uit het lab.
+   Hier staat alleen de korte tekst voor op het bord. Uitleg over de opbouw: LEESMIJ.txt, onder "Uit het lab en de vragenbank". */
+(function () {
+var b = function (stap, alt, hulp) { return { lab: '../scheikunde/analyse/index.html', stap: stap, alt: alt, hulp: hulp, niveau: 'vwo' }; };
+PRESENTATIELAB.add({
+  id: 'analyse', vak: 'scheikunde', titel: 'Analysetechnieken', jaren: [5, 6], bank: 'analyse', toets: 'analyse',
+  lab: ['../scheikunde/analyse/index.html?tab=oefen', 'Oefen bij Analysetechnieken'],
+  omschrijving: 'Massaspectra, IR-spectra, een ijklijn, gehalte uit een titratie en chromatografie. Met de spectra uit het lab.',
+  niveaus: [['havo','havo','havo'],['vwo','vwo','havo']],
+  leerdoelen: [{ id: 'ms' }, { id: 'ir' }, { id: 'ijk' }, { id: 'tit' }, { id: 'chrom' }],
+  dias: [
+    { ld: 'ms', titel: 'De massaspectrometer', stap: true, punten: ['Elektronen botsen op de moleculen.', 'Er ontstaan <b>positieve ionen</b>.', 'Sommige breken in stukken: <b>fragmenten</b>.', 'Het spectrum sorteert op <b>m/z</b>.'],
+      beeld: b('ms-apparaat', 'Het massaspectrum van een stof: staven bij verschillende waarden van m/z.') },
+    { ld: 'ms', titel: 'Molecuulpiek en basispiek', stap: true, punten: ['<b>Molecuulpiek</b>: het hele molecuul min één elektron', 'Ethanol: m/z = 46', '<b>Basispiek</b>: de hoogste piek, 100 %', 'Ethanol: m/z = 31'],
+      beeld: b('ms-molecuulpiek', 'Het massaspectrum van ethanol met de molecuulpiek bij 46 en de basispiek bij 31.') },
+    { ld: 'ms', titel: 'Fragmenten verklaren', stap: true, punten: ['Propanon: molecuulpiek 58, sterke piek 43', '58 − 43 = <b>15</b>: er is CH₃ af.', 'Over blijft CH₃CO⁺.'],
+      beeld: b('ms-fragmenten', 'Het massaspectrum van propanon met pieken bij 58 en 43.') },
+    { ld: 'ms', titel: 'Chloor en broom', stap: true, punten: ['³⁵Cl : ³⁷Cl = <b>3 : 1</b>', '⁷⁹Br : ⁸¹Br ≈ <b>1 : 1</b>', 'Eén Cl of Br: twee pieken, <b>2 uit elkaar</b>'],
+      beeld: b('ms-halogenen', 'Een massaspectrum met twee molecuulpieken die twee uit elkaar liggen.') },
+    { ld: 'ms', bankvraag: 'an04' },
+    { ld: 'ir', titel: 'Bindingen trillen', stap: true, punten: ['Licht met de juiste energie wordt <b>geabsorbeerd</b>.', 'In het spectrum zie je een <b>dal</b>.', 'Elke soort binding heeft een eigen gebied.'],
+      beeld: b('ir-spectrum', 'Een IR-spectrum met dalen. Bij elk dal staat de soort binding.') },
+    { ld: 'ir', titel: 'Alcohol, keton of zuur?', stap: true, punten: ['C=O: smal en diep, rond <b>1700 cm⁻¹</b>', 'O–H: breed, rond <b>3300 cm⁻¹</b>', 'Carbonzuur: <b>allebei</b>'],
+      beeld: b('ir-groepen', 'Het IR-spectrum van ethaanzuur met een heel brede O–H-band en een diepe C=O-band.') },
+    { ld: 'ir', titel: 'Zo zoek je het uit', stap: true, tabel: { kop: ['Stof', 'O–H-band', 'C=O-band'], rijen: [['alkanol', 'ja, breed', 'nee'], ['keton of ester', 'nee', 'ja'], ['carbonzuur', 'ja, heel breed', 'ja']] } },
+    { ld: 'ir', bankvraag: 'an07' },
+    { ld: 'ijk', titel: 'Colorimetrie', stap: true, punten: ['Meer deeltjes: er wordt meer licht tegengehouden.', 'Extinctie <b>E</b> is recht evenredig met de concentratie.', 'Dat is de wet van Lambert-Beer.'],
+      beeld: b('colorimetrie', 'Een ijklijn door de oorsprong. Bij de gemeten extinctie is de concentratie afgelezen.') },
+    { ld: 'ijk', titel: 'Zo lees je af', stap: true, punten: ['1. Meet oplossingen met een <b>bekende</b> concentratie.', '2. Teken de ijklijn.', '3. Meet het monster.', '4. Lees de concentratie af, <b>binnen</b> de ijklijn.'] },
+    { ld: 'ijk', titel: 'Zo reken je', stap: true, tekst: 'Een monster is 10 keer verdund. E = 0,36 en E = 0,16 × c (c in mg/L). Bereken c in het monster.', som: [['c = 0,36 : 0,16 = 2,25 mg/L', '', 'In de verdunde oplossing.'], ['2,25 × 10 = 22,5 mg/L', '', 'Terug naar het monster.'], ['c ≈ 23 mg/L', '', 'Twee significante cijfers.']] },
+    { ld: 'ijk', bankvraag: 'bij5' },
+    { ld: 'tit', titel: 'Gehalte uit een titratie', stap: true, punten: ['mL × mol/L = <b>mmol</b> titrant', 'Molverhouding → mmol <b>stof</b>', '× molaire massa → <b>mg</b>', 'Deel door het monster.'],
+      beeld: b('titratie-gehalte', 'De titratiecurve met het equivalentiepunt en de berekening van het gehalte.') },
+    { ld: 'tit', titel: 'Zo reken je', stap: true, tekst: '10,00 mL azijn kost 15,20 mL natronloog van 0,1000 M. Bereken het gehalte ethaanzuur in g/L.', som: [['15,20 × 0,1000 = 1,520 mmol OH⁻', '', ''], ['verhouding 1 : 1 → 1,520 mmol CH₃COOH', '', ''], ['1,520 × 60,05 = 91,28 mg', '', 'In 10,00 mL.'], ['91,28 : 10,00 = 9,128 g/L', '', 'mg per mL is hetzelfde als g per L.']] },
+    { ld: 'tit', lv: ['vwo'], titel: 'Eerst verdunnen', stap: true, punten: ['10,00 mL azijn → aanvullen tot 100,0 mL', 'Je titreert er 25,00 mL van.', 'Dat is <b>een kwart</b> van het monster.', 'Aantal mmol dus × 4'],
+      beeld: b('verdunnen', 'De titratie van verdunde azijn.') },
+    { ld: 'tit', lv: ['vwo'], titel: 'Terugtitratie', stap: true, punten: ['Voor stoffen die slecht oplossen of traag reageren', 'Eerst een bekende <b>overmaat</b> toevoegen', 'Dan titreren wat er <b>over</b> is', 'Het verschil heeft gereageerd.'],
+      beeld: b('terugtitratie', 'Twee balken van twintig blokjes: de prijs en het wisselgeld, en het zuur dat reageert en het zuur dat over is.', 'wisselgeld') },
+    { ld: 'tit', bankvraag: 'bij6' },
+    { ld: 'chrom', titel: 'Chromatografie', stap: true, punten: ['<b>Mobiele fase</b>: loopmiddel', '<b>Stationaire fase</b>: papier', 'Sterk hechten: blijft achter'],
+      beeld: b('chromatografie', 'Links een groep in een winkelstraat, rechts loopmiddel in papier. Wie vaak blijft hangen, komt minder ver.', 'winkelstraat') },
+    { ld: 'chrom', titel: 'In het echt', stap: true, punten: ['Inkt is vaak een <b>mengsel</b>.', 'Het loopmiddel trekt omhoog.', 'De kleurstoffen komen los van elkaar.'],
+      foto: { src: '../scheikunde/analyse/beelden/papierchromatografie-inkt.webp', w: 1100, h: 825, alt: 'Chromatografiepapier waarop inkt is gescheiden in vlekken van verschillende kleuren.', bron: 'Foto: Mariano Avagliano, Wikimedia Commons (CC BY 4.0), verkleind' } },
+    { ld: 'chrom', titel: 'De Rf-waarde', stap: true, punten: ['<b>R<sub>f</sub> = afstand vlek : afstand front</b>', 'Meet vanaf de <b>startlijn</b>.', '5,4 cm : 7,5 cm = 0,72', 'Altijd tussen 0 en 1'],
+      beeld: b('rf-waarde', 'Een chromatogram waarin de afstand van de vlek en van het loopmiddelfront zijn aangegeven.') },
+    { ld: 'chrom', titel: 'Gaschromatografie', stap: true, punten: ['Een draaggas duwt het mengsel door een kolom.', 'Elke stof komt op een eigen tijd: <b>retentietijd</b>.', 'Vergelijk met een zuivere stof.'],
+      beeld: b('gc', 'Een gaschromatogram met vier pieken op verschillende tijden.') },
+    { ld: 'chrom', titel: 'Het piekoppervlak', stap: true, punten: ['Groter oppervlak: <b>meer</b> van die stof', 'Massa-% = oppervlak piek : totaal × 100 %', 'Propanon: 620 : 1000 = 62 %'],
+      beeld: b('gc-oppervlak', 'Een gaschromatogram met bij elke piek het oppervlak.') },
+    { ld: 'chrom', bankvraag: 'an19' },
+  ]
+});
+})();

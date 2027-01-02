@@ -85,6 +85,7 @@ Gebruik dit voor nieuwe presentaties; in het dia-bestand staat dan alleen de kor
 
   bank:'id'                  de vragenbank (toetslab/banken/<id>.vragen.js). Laadt pas als de presentatie opengaat.
   leerdoelen:[{id:'x'}]      alleen het id: de tekst komt uit de bank
+                             alleen:['vwo'] erbij = dit leerdoel staat alleen bij dat niveau
   lab:[pad, tekst]           (mag weg) één link naar het lab voor alle leerdoelen, voor de slotdia
   niveaus:[['kb','vmbo kader','vmbo-kgt']]   niveaucode van het lab, naam, niveaucode van de bank
   lv:['kb','gt']             (mag weg) alleen voor deze niveaus
