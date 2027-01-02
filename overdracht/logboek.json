@@ -18904,7 +18904,7 @@
     "id": "oefentoets-weten-toepassen-inzicht",
     "publicatiedatum": null,
     "titel": "Kies zelf: weten, toepassen of inzicht",
-    "omschrijving": "Bij vier oefentoetsen zie je nu wat voor vraag je krijgt: weten, toepassen of inzicht. Je kunt er ook op kiezen, op het scherm en in het oefenblad in Word. Het is een proef bij Elektriciteit in huis, Ademhaling en verbranding, Koude Oorlog en Procenten. Ook alle oefentoetsen van techniek zijn nu zo ingedeeld, met ruim 200 nieuwe vragen.",
+    "omschrijving": "Bij steeds meer oefentoetsen zie je wat voor vraag je krijgt: weten, toepassen of inzicht. Je kunt er ook op kiezen, op het scherm en in het oefenblad in Word. Het kan nu bij alle toetsen van geschiedenis, wiskunde, rekenen en techniek. Er zijn ook ruim 500 nieuwe vragen bij gekomen. Andere vakken volgen.",
     "vak": null,
     "lab": null,
     "onderdeel": "Oefentoetsen",
@@ -18914,6 +18914,7 @@
       3007,
       3011,
       3013,
+      3016,
       3018
     ],
     "status": "concept",

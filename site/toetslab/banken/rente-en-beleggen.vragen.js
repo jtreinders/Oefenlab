@@ -6,7 +6,7 @@
 (function(){
 const L=['../wiskunde/rente-en-beleggen.html?tab=oefen','Oefen dit bij Rente en beleggen'];
 TOETSLAB.add({
- id:'rente-en-beleggen', vak:'wiskunde', titel:"Rente en beleggen", jaren:[4,5,6], niveaus:['havo','vwo'],
+ id:'rente-en-beleggen', soorten:true, vak:'wiskunde', titel:"Rente en beleggen", jaren:[4,5,6], niveaus:['havo','vwo'],
  omschrijving:"Winst en verlies, enkelvoudige en samengestelde rente, afschrijving, contante waarde, vaste inleg en opties.",
  leerdoelen:[
   {id:'winst',t:'Je kunt winst, verlies en een oude prijs berekenen.',lab:L},
@@ -44,11 +44,11 @@ TOETSLAB.add({
   {ld:'samengesteld',type:'getal',q:'Je zet € 1500 op een rekening met 2% samengestelde rente per jaar. Hoeveel euro staat erop na 4 jaar? Rond af op centen.',a:1623.64824,tol:0.011,uitleg:'1500 × 1,02^4 ≈ 1.623,65.',rtti:'T1',fouten:[[1620.0,'Dat is enkelvoudige rente.']],id:'ren5-3',familie:'ren5'},
   {ld:'samengesteld',type:'getal',q:'Je zet € 1000 op een rekening met 2,5% samengestelde rente per jaar. Hoeveel euro staat erop na 4 jaar? Rond af op centen.',a:1103.812890625,tol:0.011,uitleg:'1000 × 1,025^4 ≈ 1.103,81.',rtti:'T1',fouten:[[1100.0,'Dat is enkelvoudige rente.']],id:'ren5-4',familie:'ren5'},
   {ld:'samengesteld',type:'getal',q:'Je zet € 1500 op een rekening met 2,5% samengestelde rente per jaar. Hoeveel euro staat erop na 4 jaar? Rond af op centen.',a:1655.7193359375,tol:0.011,uitleg:'1500 × 1,025^4 ≈ 1.655,72.',rtti:'T1',fouten:[[1650.0,'Dat is enkelvoudige rente.']],id:'ren5-5',familie:'ren5'},
-  {ld:'samengesteld',type:'mc',q:'Een bedrag daalt elk jaar 3%. Wat is de groeifactor?',opts:['0,03','0,7','0,97'],a:2,uitleg:'1 − 0,03 = 0,97.',rtti:'R',id:'ren6',familie:'ren6'},
-  {ld:'samengesteld',type:'mc',q:'Een bedrag daalt elk jaar 0,5%. Wat is de groeifactor?',opts:['0,995','0,95','0,005'],a:0,uitleg:'1 − 0,005 = 0,995.',rtti:'R',id:'ren6-2',familie:'ren6'},
-  {ld:'samengesteld',type:'mc',q:'Een bedrag daalt elk jaar 6%. Wat is de groeifactor?',opts:['0,94','0,06','0,4'],a:0,uitleg:'1 − 0,06 = 0,94.',rtti:'R',id:'ren6-3',familie:'ren6'},
-  {ld:'samengesteld',type:'mc',q:'Een bedrag stijgt elk jaar 3%. Wat is de groeifactor?',opts:['1,3','1,03','0,03'],a:1,uitleg:'1 + 0,03 = 1,03.',rtti:'R',id:'ren6-4',familie:'ren6'},
-  {ld:'samengesteld',type:'mc',q:'Een bedrag daalt elk jaar 4,5%. Wat is de groeifactor?',opts:['0,045','0,955','0,55'],a:1,uitleg:'1 − 0,045 = 0,955.',rtti:'R',id:'ren6-5',familie:'ren6'},
+  {ld:'samengesteld',type:'mc',q:'Een bedrag daalt elk jaar 3%. Wat is de groeifactor?',opts:['0,03','0,7','0,97'],a:2,uitleg:'1 − 0,03 = 0,97.',rtti:'T1',id:'ren6',familie:'ren6'},
+  {ld:'samengesteld',type:'mc',q:'Een bedrag daalt elk jaar 0,5%. Wat is de groeifactor?',opts:['0,995','0,95','0,005'],a:0,uitleg:'1 − 0,005 = 0,995.',rtti:'T1',id:'ren6-2',familie:'ren6'},
+  {ld:'samengesteld',type:'mc',q:'Een bedrag daalt elk jaar 6%. Wat is de groeifactor?',opts:['0,94','0,06','0,4'],a:0,uitleg:'1 − 0,06 = 0,94.',rtti:'T1',id:'ren6-3',familie:'ren6'},
+  {ld:'samengesteld',type:'mc',q:'Een bedrag stijgt elk jaar 3%. Wat is de groeifactor?',opts:['1,3','1,03','0,03'],a:1,uitleg:'1 + 0,03 = 1,03.',rtti:'T1',id:'ren6-4',familie:'ren6'},
+  {ld:'samengesteld',type:'mc',q:'Een bedrag daalt elk jaar 4,5%. Wat is de groeifactor?',opts:['0,045','0,955','0,55'],a:1,uitleg:'1 − 0,045 = 0,955.',rtti:'T1',id:'ren6-5',familie:'ren6'},
   {ld:'afschrijving',type:'getal',q:'Een machine kost € 9000. Na 4 jaar is de restwaarde € 1000. Je schrijft elk jaar evenveel af. Hoeveel euro per jaar?',a:2000.0,tol:0.01,uitleg:'(9000 − 1000) : 4 = 2000.',rtti:'T1',fouten:[[2250.0,'Trek eerst de restwaarde eraf.']],id:'ren7',familie:'ren7'},
   {ld:'afschrijving',type:'getal',q:'Een machine kost € 12000. Na 5 jaar is de restwaarde € 2000. Je schrijft elk jaar evenveel af. Hoeveel euro per jaar?',a:2000.0,tol:0.01,uitleg:'(12000 − 2000) : 5 = 2000.',rtti:'T1',fouten:[[2400.0,'Trek eerst de restwaarde eraf.']],id:'ren7-2',familie:'ren7'},
   {ld:'afschrijving',type:'getal',q:'Een machine kost € 24000. Na 8 jaar is de restwaarde € 4000. Je schrijft elk jaar evenveel af. Hoeveel euro per jaar?',a:2500.0,tol:0.01,uitleg:'(24000 − 4000) : 8 = 2500.',rtti:'T1',fouten:[[3000.0,'Trek eerst de restwaarde eraf.']],id:'ren7-3',familie:'ren7'},
@@ -111,7 +111,12 @@ TOETSLAB.add({
   {ld:'optie',type:'getal',q:'Een optie is over een jaar € 30 of € 0 waard. De rekenkans op € 30 is 0,4. De rente is 0%. Wat is de eerlijke prijs nu, in euro?',a:12.0,tol:0.01,uitleg:'(0,4 × 30 + 0,6 × 0) : 1 = 12.',rtti:'T2',id:'ren19-2',familie:'ren19'},
   {ld:'optie',type:'getal',q:'Een optie is over een jaar € 24 of € 4 waard. De rekenkans op € 24 is 0,5. De rente is 25%. Wat is de eerlijke prijs nu, in euro?',a:11.2,tol:0.01,uitleg:'(0,5 × 24 + 0,5 × 4) : 1,25 = 11,2.',rtti:'T2',fouten:[[14.0,'Deel nog door 1 + rente.']],id:'ren19-3',familie:'ren19'},
   {ld:'optie',type:'getal',q:'Een optie is over een jaar € 10 of € 0 waard. De rekenkans op € 10 is 0,6. De rente is 0%. Wat is de eerlijke prijs nu, in euro?',a:6.0,tol:0.01,uitleg:'(0,6 × 10 + 0,4 × 0) : 1 = 6.',rtti:'T2',id:'ren19-4',familie:'ren19'},
-  {ld:'optie',type:'getal',q:'Een optie is over een jaar € 20 of € 0 waard. De rekenkans op € 20 is 0,5. De rente is 0%. Wat is de eerlijke prijs nu, in euro?',a:10.0,tol:0.01,uitleg:'(0,5 × 20 + 0,5 × 0) : 1 = 10.',rtti:'T2',id:'ren19-5',familie:'ren19'}
+  {ld:'optie',type:'getal',q:'Een optie is over een jaar € 20 of € 0 waard. De rekenkans op € 20 is 0,5. De rente is 0%. Wat is de eerlijke prijs nu, in euro?',a:10.0,tol:0.01,uitleg:'(0,5 × 20 + 0,5 × 0) : 1 = 10.',rtti:'T2',id:'ren19-5',familie:'ren19'},
+ {id:'bij1',rtti:"I",ld:"samengesteld",type:"mc",q:"Bij bank A krijg je 4% samengestelde rente. Bij bank B krijg je 5% enkelvoudige rente. Je laat het geld heel lang staan. Waar heb je uiteindelijk het meest?",opts:["bij A, want daar groeit ook de rente mee", "bij B, want 5% is meer dan 4%", "bij allebei evenveel", "dat hangt af van het beginbedrag"],a:0,uitleg:"Bij B komt er elk jaar hetzelfde bij. Bij A groeit het steeds sneller. Na ongeveer 12 jaar heeft A de voorsprong van B ingehaald."},
+ {id:'bij2',rtti:"I",ld:"rendement",type:"mc",q:"Een belegging stijgt eerst 30% en daalt dan 10%. Maakt het uit als de daling eerst kwam?",opts:["Nee, 1,3 × 0,9 is hetzelfde als 0,9 × 1,3.", "Ja, eerst stijgen is beter.", "Ja, eerst dalen is beter.", "Nee, want je komt altijd terug bij het begin."],a:0,uitleg:"Je vermenigvuldigt de factoren. Bij vermenigvuldigen maakt de volgorde niet uit: 1,17, dus 17% winst."},
+ {id:'bij3',rtti:"I",ld:"afschrijving",type:"mc",q:"Je schrijft een auto af met elk jaar 20% van de waarde. Na hoeveel jaar is hij volgens dit model € 0 waard?",opts:["nooit", "na 5 jaar", "na 20 jaar", "na 10 jaar"],a:0,uitleg:"Je doet steeds keer 0,8. Er blijft altijd iets over. 5 × 20% = 100% zou alleen kloppen bij een vast bedrag per jaar."},
+ {id:'bij4',rtti:"I",ld:"winst",type:"mc",q:"Winkel A maakt € 10 winst op een trui van € 20. Winkel B maakt € 50 winst op een jas van € 200. De genoemde prijzen zijn de inkoopprijzen. Wie heeft de meeste winst in procenten?",opts:["A, met 50%", "B, want € 50 is meer dan € 10", "allebei 25%", "A, met 10%"],a:0,uitleg:"A: 10 : 20 = 50%. B: 50 : 200 = 25%. Een groter bedrag is niet altijd een groter percentage."},
+ {id:'bij5',rtti:"I",ld:"enkelvoudig",type:"mc",q:"Je zet € 1000 weg tegen 3% rente. Na het eerste jaar is enkelvoudige rente precies evenveel als samengestelde rente. Waarom?",opts:["Er is dan nog geen rente waarover je rente krijgt.", "In het eerste jaar krijg je nooit rente.", "3% is te weinig om verschil te maken.", "De groeifactor is het eerste jaar 1."],a:0,uitleg:"In jaar 1 krijg je in beide gevallen 3% van € 1000. Pas in jaar 2 telt bij samengestelde rente de eerste rente mee."}
  ]
 });
 })();

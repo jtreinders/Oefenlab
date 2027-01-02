@@ -315,6 +315,9 @@ def toepassen():
 
 def schrijf(meta, LD, F):
     regels = []
+    # Nagelopen codes per familie, zie wiskunde/soorten.json en voeg_vragen_toe.py.
+    soorten = json.loads((pathlib.Path(__file__).resolve().parents[1] / 'wiskunde/soorten.json').read_text(encoding='utf-8'))
+    codes = soorten.get(meta['id'], {})
     for ld, _, _, _ in LD:
         for f, fam in enumerate(F[ld], 1):
             assert len(fam) == 3, (ld, f)
@@ -323,23 +326,28 @@ def schrijf(meta, LD, F):
                 q['ld'] = ld
                 q['id'] = f"{meta['prefix']}-{ld}-{f}" + ('' if v == 1 else f'-{v}')
                 q['familie'] = f"{meta['prefix']}-{ld}-{f}"
-                regels.append('  ' + json.dumps(q, ensure_ascii=False) + ',')
+                q['rtti'] = codes.get(q['familie'], q['rtti'])
+                regels.append('  ' + json.dumps(q, ensure_ascii=False))
+    # Losse vragen (id bij1, bij2, ...) staan alleen in het bankbestand zelf. Neem ze over.
+    doel = UIT / f"{meta['id']}.vragen.js"
+    if doel.exists():
+        regels += [r.rstrip(',') for r in doel.read_text(encoding='utf-8').split('\n') if r.startswith(" {id:'bij")]
     lds = ',\n'.join(f"  {{id:{json.dumps(i)},t:{json.dumps(t, ensure_ascii=False)},lab:['../rekenen/{lab}.html','Oefen dit in Rekenen, {titel}']}}" for i, t, lab, titel in LD)
     js = f"""/* Vragenbank: {meta['titel']} (bij de rekenlabs "Rekenen, …" en Zo leer je dit).
    Gemaakt met bronnen/toetslab/rekenen/maak.py; pas daar aan en draai het opnieuw.
    Elke familie heeft drie versies met andere getallen. Velden: zie banken/LEESMIJ.txt. */
 TOETSLAB.add({{
- id:{json.dumps(meta['id'])}, vak:'wiskunde', titel:{json.dumps(meta['titel'])}, jaren:[1,2], niveaus:['vmbo-bk','vmbo-gt','havo'],
+ id:{json.dumps(meta['id'])},{' soorten:true,' if meta['id'] in soorten else ''} vak:'wiskunde', titel:{json.dumps(meta['titel'])}, jaren:[1,2], niveaus:['vmbo-bk','vmbo-gt','havo'],
  omschrijving:{json.dumps(meta['omschrijving'], ensure_ascii=False)},
  leerdoelen:[
 {lds}
  ],
  vragen:[
-{chr(10).join(regels)}
+{(',' + chr(10)).join(regels)}
  ]
 }});
 """
-    (UIT / f"{meta['id']}.vragen.js").write_text(js, encoding='utf-8')
+    doel.write_text(js, encoding='utf-8')
     print(meta['id'], len(regels), 'vragen')
 
 
