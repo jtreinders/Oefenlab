@@ -38,7 +38,7 @@ kbd{font:700 .85em var(--ol-mono);border:1px solid var(--ol-line);border-bottom-
 .dia-body{display:grid;gap:1em;min-width:0}
 .dia-body>div{min-width:0;display:grid;gap:.7em;align-content:start}
 @media (min-width:900px){.dia-body.twee{grid-template-columns:minmax(0,1fr) minmax(0,1.15fr);gap:1.5em;align-items:start}.dia-body.twee.met-lab{grid-template-columns:minmax(0,.75fr) minmax(0,1.6fr)}}
-.dia ul.punten{margin:0;padding-left:1.1em;display:grid;gap:.45em;max-width:34em}
+.dia .punten{margin:0;padding-left:1.1em;display:grid;gap:.45em;max-width:34em}
 .regel{background:var(--vak-soft);border-left:6px solid var(--vak);padding:.45em .8em;border-radius:8px;font-weight:700;max-width:34em}
 .verborgen{visibility:hidden}
 .antwoord.verborgen{display:none}
@@ -73,6 +73,9 @@ kbd{font:700 .85em var(--ol-mono);border:1px solid var(--ol-line);border-bottom-
 .figuur .klein{font-size:18px;font-weight:400}
 .live iframe{width:100%;height:520px;border:1px solid var(--ol-line);border-radius:8px;background:var(--ol-surface);display:block}
 .live a,.dia-lab a{font-size:17px}
+.labbeeld iframe{height:auto;aspect-ratio:16/10}
+/* het beeld past zonder scrollen op de dia, ook op een laag scherm */
+@media (min-width:900px){.labbeeld{width:min(100%,max(340px,(100dvh - 400px)*1.78))}}
 .dia-lab{margin:1em 0 0;font-size:17px}
 .dia-sectie{min-height:100%;display:grid;align-content:center;gap:.5em}
 .dia-sectie .groot{font-size:1.9em;line-height:1.15;margin:0;max-width:20em;text-wrap:balance}
@@ -94,7 +97,7 @@ kbd{font:700 .85em var(--ol-mono);border:1px solid var(--ol-line);border-bottom-
   .alleen-groot{display:none}
 }
 
-.klasopties{list-style:none;padding:0;display:grid;gap:.45rem}
+.klasopties{list-style:none;margin:0;padding:0;display:grid;gap:.45rem}
 .klasopties li{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:.35rem;border:1px solid var(--ol-line);padding:.45rem .7rem;border-radius:8px}
 .klasstem{font-size:.85em}
 .klasstem button{min-width:44px}
@@ -140,6 +143,7 @@ window.PRESENTATIELAB = { reeksen: [], add: function (r) { this.reeksen.push(r);
 <script src="dias/zouten.dias.js"></script>
 <script src="dias/zuren-basen.dias.js"></script>
 <script src="dias/krachten.dias.js"></script>
+<script src="dias/warmte.dias.js"></script>
 <script src="dias/parabolen.dias.js"></script>
 <script src="dias/pythagoras.dias.js"></script>
 <script src="dias/goniometrie.dias.js"></script>
@@ -184,6 +188,38 @@ const zetVak = v => { document.body.dataset.vak = VAKNAAM[v] ? v : 'wiskunde'; }
 const reeks = id => R.find(r => r.id === id);
 const meld = t => { $('#status').textContent = t; };
 
+/* ---------- leerdoelen en vragen uit de vragenbank (bank:'…') ----------
+   De bank laadt pas als de presentatie opengaat. Zo staat een leerdoel of vraag maar op één plek. */
+const banken = {};
+window.TOETSLAB = window.TOETSLAB || { add: b => { banken[b.id] = b; } };
+function metBank(r, verder) {
+  if (!r.bank || r.bankKlaar) return true;
+  const s = document.createElement('script');
+  s.src = `../toetslab/banken/${r.bank}.vragen.js`;
+  s.onload = () => { vulUitBank(r, banken[r.bank]); verder(); };
+  s.onerror = () => { s.remove(); app.innerHTML = '<section class="ol-card"><p>De leerdoelen konden niet worden geladen. Ververs de pagina.</p></section>'; };
+  document.head.appendChild(s);
+  return false;
+}
+function vulUitBank(r, bank) {
+  if (r.bankKlaar) return;
+  r.leerdoelen = r.leerdoelen.map(l => Object.assign({}, bank.leerdoelen.find(x => x.id === l.id), r.lab ? { lab: r.lab } : null, l));
+  r.dias = r.dias.map(d => d.bankvraag ? Object.assign({ titel: 'Vraag aan de klas' }, vraagUitBank(bank.vragen.find(q => q.id === d.bankvraag)), d) : d);
+  /* een getal en zijn eenheid blijven op één regel */
+  r.dias = JSON.parse(JSON.stringify(r.dias).replace(/(\d) (°C|K|J|m|mm)(?![\p{L}\d])/gu, '$1\u00a0$2'));
+  r.bankKlaar = true;
+}
+/* Een toetsvraag als klasvraag. Het goede antwoord staat in de bank vaak vooraan; de volgorde draait daarom mee met het id. */
+function vraagUitBank(q) {
+  if (q.type === 'mc') {
+    const n = q.opts.length, draai = q.vast ? 0 : [...q.id].reduce((t, c) => t * 7 + c.charCodeAt(0), 0) % n;
+    return { klasvraag: { html: true, vraag: q.q, opties: q.opts.map((_, i) => q.opts[(i + draai) % n]), juist: (q.a - draai + n) % n, uitleg: q.uitleg || '' } };
+  }
+  if (q.type === 'getal') return { vraag: [q.q, nl(q.a) + ' ' + (q.eenheid || '') + (q.uitleg ? '. ' + q.uitleg : '')] };
+  if (q.type === 'jo') return { punten: q.rij.map(x => x[0]), vraag: [q.q, q.rij.map((x, i) => (i + 1) + ' is ' + (x[1] ? 'juist' : 'onjuist')).join(', ') + '. ' + (q.uitleg || '')], genummerd: true };
+  throw new Error('Presentaties: soort vraag "' + q.type + '" kan niet op een dia');
+}
+
 /* ---------- startscherm ---------- */
 function home() {
   P = null; zetVak(SEL.vak);
@@ -218,6 +254,7 @@ function keuzeVan(r) {
 }
 function keuze(id) {
   const r = reeks(id); if (!r) return home();
+  if (!metBank(r, () => keuze(id))) return;
   P = null; zetVak(r.vak);
   history.replaceState(null, '', '#' + id);
   const k = keuzeVan(r);
@@ -327,6 +364,60 @@ function liveBlok(l) {
   return `<div class="live"><iframe title="${esc(l.titel || 'Lab')}" src="${esc(l.src)}" style="height:${l.h || 520}px"${l.kaal ? ` data-kaal="${esc(l.kaal)}"` : ''}${l.klik ? ` data-klik="${esc(l.klik)}"` : ''}></iframe>
     ${l.open ? `<a href="${esc(l.open)}">Open dit los in het lab</a>` : ''}</div>`;
 }
+/* Het bewegende beeld van één uitlegstap, rechtstreeks uit het lab. Het lab zelf verandert niet. */
+function beeldUrl(b) {
+  return b.lab + '?tab=uitleg&stap=' + encodeURIComponent(b.stap) + (P.k && P.k.niv ? '&niveau=' + P.k.niv : '');
+}
+function labBeeldBlok(b) {
+  const url = esc(beeldUrl(b));
+  return `<div class="live labbeeld"><iframe title="${esc(b.alt)}" src="${url}" data-beeld></iframe><a href="${url}">Open dit in het lab</a></div>`;
+}
+function alleenBeeld(f) {
+  try {
+    const d = f.contentDocument, kaart = d.querySelector('.viewer-card'), vak = kaart.querySelector('.stage');
+    for (let e = kaart; e !== d.body; e = e.parentElement) {
+      [...e.parentElement.children].forEach(x => { if (x !== e) x.style.setProperty('display', 'none', 'important'); });
+      if (e !== kaart) e.style.cssText += ';display:block!important;margin:0!important;padding:0!important;max-width:none!important;width:auto!important';
+    }
+    const st = d.createElement('style');
+    st.textContent = 'html,body{background:none!important;min-height:0!important;overflow:hidden!important}body{margin:0!important;padding:0!important}' +
+      '.viewer-card{position:static!important;margin:0!important;box-shadow:none!important}.viewer-card .caption{display:none!important}';
+    d.head.appendChild(st);
+    const svg = vak.querySelector('svg[viewBox]');
+    const maat = () => {
+      if (svg) { const v = svg.viewBox.baseVal; vak.style.cssText += ';min-height:0!important;max-height:none!important;height:' + Math.round(vak.clientWidth * v.height / v.width) + 'px!important'; }
+      f.style.height = Math.ceil(kaart.getBoundingClientRect().height) + 'px';
+    };
+    maat();
+    new ResizeObserver(maat).observe(kaart);
+    if (document.activeElement === f) $('#dia').focus({ preventScroll: true });
+    return svg;
+  } catch (e) { return null; /* dan blijft het lab zoals het is */ }
+}
+/* Een stilstaand plaatje van dat beeld, voor PowerPoint en HTML. Geeft een figuur, of null als het niet lukt. */
+async function momentopname(b, M) {
+  const f = document.createElement('iframe');
+  f.style.cssText = 'position:absolute;left:-20000px;top:0;width:900px;height:700px;border:0';
+  f.setAttribute('aria-hidden', 'true'); f.tabIndex = -1;
+  f.src = beeldUrl(b);
+  try {
+    await new Promise((ok, fout) => { f.onload = ok; f.onerror = fout; document.body.appendChild(f); });
+    const svg = alleenBeeld(f);
+    await new Promise(ok => setTimeout(ok, b.wacht || 900));   /* even laten bewegen */
+    const v = svg.viewBox.baseVal, png = await M.svgPng(svg, v.width, v.height, 'Arial,sans-serif');
+    return { viewBox: `0 0 ${v.width} ${v.height}`, svg: `<image href="${png}" width="${v.width}" height="${v.height}"/>`, alt: b.alt, groot: true };
+  } catch (e) { console.warn('Presentaties: beeld uit het lab niet gemaakt', e); return null; }
+  finally { f.remove(); }
+}
+/* De dia's klaar voor een bestand: elk beeld uit een lab wordt een plaatje met een link naar die stap. */
+async function voorBestand(dias, M) {
+  const uit = [];
+  for (const d of dias) {
+    if (!d.beeld) { uit.push(d); continue; }
+    uit.push(Object.assign({}, d, { beeld: null, figuur: await momentopname(d.beeld, M), lab: [beeldUrl(d.beeld), 'Bekijk dit bewegend in het lab'] }));
+  }
+  return uit;
+}
 function maakDia(r, d) {
   const L = r.leerdoelen.find(l => l.id === d.ld);
   if (d.soort === 'start') {
@@ -346,10 +437,10 @@ function maakDia(r, d) {
   }
   let s = 0;
   const stap = { attr: () => d.stap ? ` data-s="${s++}"` : '' };
-  const tekst = [];
+  const tekst = [], lt = d.genummerd ? 'ol' : 'ul';
   if (d.tekst) tekst.push(`<p>${d.tekst}</p>`);
   if (d.regel) tekst.push(`<p class="regel">${d.regel}</p>`);
-  if (d.punten) tekst.push(`<ul class="punten">${d.punten.map(p => `<li${stap.attr()}>${p}</li>`).join('')}</ul>`);
+  if (d.punten) tekst.push(`<${lt} class="punten">${d.punten.map(p => `<li${stap.attr()}>${p}</li>`).join('')}</${lt}>`);
   if (d.som) tekst.push(`<div class="som">${d.som.map(r => `<div class="som-rij"${stap.attr()}><span class="som-eq">${r[0]}</span><span class="som-bew">${r[1] || ''}</span><span class="som-uit">${r[2] || ''}</span></div>`).join('')}</div>`);
   if (d.tabel) tekst.push(tabel(d.tabel, stap));
   if (d.na) tekst.push(`<p${d.stap && s ? ` data-s="${s - 1}"` : ''}>${d.na}</p>`);
@@ -360,21 +451,22 @@ function maakDia(r, d) {
       <button class="ol-btn-ghost" type="button" id="antw">Toon het antwoord</button></div>`);
   }
   if (d.klasvraag) {
-    const { vraag, opties, juist, uitleg } = d.klasvraag;
-    tekst.push(`<div class="vraagbox"><p class="vraag-q">${esc(vraag)}</p>
-      <ol class="klasopties" data-juist="${juist}">${opties.map((optie, i) => `<li data-klasoptie="${i}"><span>${String.fromCharCode(65 + i)}. ${esc(optie)}</span></li>`).join('')}</ol>
-      <div data-s="${Math.max(s, 1)}" class="antwoord"><div class="ol-feedback is-goed"><span class="ol-fb-icon" aria-hidden="true">✓</span><p><b>Antwoord:</b> ${esc(opties[juist])}. ${esc(uitleg)}</p></div></div>
+    const { vraag, opties, juist, uitleg, html } = d.klasvraag, esc2 = html ? String : esc;
+    tekst.push(`<div class="vraagbox"><p class="vraag-q">${esc2(vraag)}</p>
+      <ol class="klasopties" data-juist="${juist}">${opties.map((optie, i) => `<li data-klasoptie="${i}"><span>${String.fromCharCode(65 + i)}. ${esc2(optie)}</span></li>`).join('')}</ol>
+      <div data-s="${Math.max(s, 1)}" class="antwoord"><div class="ol-feedback is-goed"><span class="ol-fb-icon" aria-hidden="true">✓</span><p><b>Antwoord:</b> ${tekstVan(d.klasvraag, opties[juist])} ${esc2(uitleg)}</p></div></div>
       <button class="ol-btn-ghost" type="button" id="antw">Toon het antwoord</button></div>`);
   }
-  const beeld = d.grafiek ? grafiek(d.grafiek) : d.figuur ? figuur(d.figuur) : d.live ? liveBlok(d.live) : '';
+  const beeld = d.grafiek ? grafiek(d.grafiek) : d.figuur ? figuur(d.figuur) : d.beeld ? labBeeldBlok(d.beeld) : d.live ? liveBlok(d.live) : '';
   const twee = beeld && !((d.live && d.live.breed) || (d.figuur && d.figuur.breed));
   return `<p class="dia-ld">${esc(L ? L.t : '')}</p><h2>${d.titel}</h2>
-    <div class="dia-body${twee ? ' twee' : ''}${d.live || (d.figuur && d.figuur.groot) ? ' met-lab' : ''}"><div>${tekst.join('')}</div>${beeld ? `<div>${beeld}</div>` : ''}</div>
+    <div class="dia-body${twee ? ' twee' : ''}${d.live || d.beeld || (d.figuur && d.figuur.groot) ? ' met-lab' : ''}"><div>${tekst.join('')}</div>${beeld ? `<div>${beeld}</div>` : ''}</div>
     ${d.lab ? `<p class="dia-lab"><a href="${esc(d.lab[0])}">${esc(d.lab[1])}</a></p>` : ''}`;
 }
 
 /* ---------- presentatie ---------- */
 function start(r, k, n) {
+  if (!metBank(r, () => start(r, k, n))) return;
   const dias = bouwDias(r, k);
   const niv = r.niveaus ? r.niveaus.find(x => x[0] === k.niv) : null;
   P = { r: r, k: k, dias: dias, i: Math.min(Math.max(0, n), dias.length - 1), s: 0, nivNaam: niv ? niv[1] : '', stemmen: new Map(), docent: false };
@@ -411,6 +503,7 @@ function toon() {
   $('#vorige').disabled = P.i === 0 && P.s === 0;
   if ($('#antw')) $('#antw').onclick = () => { const max = aantalStappen(d); P.s = P.s >= max ? max - 1 : max; onthul(); };
   $$('.live iframe[data-kaal]', $('#dia')).forEach(f => f.addEventListener('load', () => kaalMaken(f)));
+  $$('.live iframe[data-beeld]', $('#dia')).forEach(f => f.addEventListener('load', () => alleenBeeld(f)));
   onthul();
   tekenDocent();
   history.replaceState(null, '', '#' + P.r.id + '/' + (P.i + 1));
@@ -426,7 +519,7 @@ function onthul() {
     if (item) item.classList.toggle('klasgoed', P.s >= max);
   }
   const a = $('#antw');
-  if (a) { const zicht = P.s >= max; a.textContent = zicht ? 'Verberg het antwoord' : 'Toon het antwoord'; a.setAttribute('aria-expanded', String(zicht)); }
+  if (a) { const zicht = P.s >= max; a.textContent = zicht ? 'Verberg het antwoord' : 'Toon het antwoord'; a.setAttribute('aria-expanded', String(zicht)); if (zicht) $('#dia .antwoord').scrollIntoView({ block: 'nearest' }); }
   $('#volgende').disabled = P.i === P.dias.length - 1 && P.s >= max;
   $('#vorige').disabled = P.i === 0 && P.s === 0;
 }
@@ -517,15 +610,18 @@ function titelVan(d, r) {
   return d.titel.replace(/<[^>]+>/g, '');
 }
 
-function exporteer(r, k, antwoorden) {
+async function exporteer(r, k, antwoorden) {
   const huidig = P;
-  const dias = bouwDias(r, k);
+  const nummers = bouwDias(r, k);
+  P = { dias: nummers, k };
+  const M = nummers.some(d => d.beeld || d.figuur) ? await laadPptx() : null;
+  const dias = await voorBestand(nummers, M);
   const nivNaam = r.niveaus?.find(x => x[0] === k.niv)?.[1] || '';
   const stijl = document.querySelector('style').textContent;
   const kleur = getComputedStyle(document.body).getPropertyValue('--vak');
   const inhoud = document.createElement('main');
   try {
-    P = { dias, nivNaam };
+    P = { dias, nivNaam, k };
     dias.forEach((d, i) => {
       const sectie = document.createElement('article');
       sectie.className = 'dia';
@@ -542,6 +638,7 @@ function exporteer(r, k, antwoorden) {
       });
       inhoud.append(sectie);
     });
+    for (const im of inhoud.querySelectorAll('image[href]')) if (!im.getAttribute('href').startsWith('data:')) im.setAttribute('href', await M.dataUrl(im.getAttribute('href')));
   } finally { P = huidig; }
   const inhoudsopgave = dias.map((d, i) => `<li><a href="#dia-${i + 1}">${esc(titelVan(d, r))}</a></li>`).join('');
   const exportStijl = `
@@ -575,15 +672,18 @@ function laadPptx() {
   });
   return pptxLaden;
 }
-function pptxInvoer(r, k, antwoorden) {
+/* een antwoord zonder dubbele punt aan het eind */
+const tekstVan = (v, t) => { const x = v.html ? t : esc(t); return !x || /[.!?]$/.test(x) ? x : x + '.'; };
+async function pptxInvoer(r, k, antwoorden) {
   const huidig = P;
-  const dias = bouwDias(r, k);
+  P = { dias: bouwDias(r, k), k };
+  const dias = await voorBestand(P.dias, P.dias.some(d => d.beeld) ? await laadPptx() : null);
   const nivNaam = r.niveaus?.find(x => x[0] === k.niv)?.[1] || '';
   let lijst;
   try {
-    P = { dias, nivNaam };
+    P = { dias, nivNaam, k };
     lijst = dias.map(d => ({ html: maakDia(r, d.live ? { ...d, live: null } : d), titel: titelVan(d, r), live: d.live || null,
-      antwoord: d.vraag ? d.vraag[1] : d.klasvraag ? esc(d.klasvraag.opties[d.klasvraag.juist]) + '. ' + esc(d.klasvraag.uitleg || '') : '' }));
+      antwoord: d.vraag ? d.vraag[1] : d.klasvraag ? tekstVan(d.klasvraag, d.klasvraag.opties[d.klasvraag.juist]) + ' ' + tekstVan(d.klasvraag, d.klasvraag.uitleg || '') : '' }));
   } finally { P = huidig; }
   return { titel: r.titel, vak: r.vak, vakNaam: VAKNAAM[r.vak] || r.vak, nivNaam, antwoorden, dias: lijst };
 }
@@ -594,7 +694,7 @@ async function exporteerPptx(r, k, antwoorden) {
   zeg('De PowerPoint wordt gemaakt. Dit duurt even.');
   try {
     const M = await laadPptx();
-    const uit = await M.maak(pptxInvoer(r, k, antwoorden));
+    const uit = await M.maak(await pptxInvoer(r, k, antwoorden));
     M.download(uit);
     const n = uit.rapport.pastNiet.length + uit.rapport.beeldfouten;
     zeg('De PowerPoint is gedownload: ' + uit.rapport.dias + ' dia’s.' + (n ? ' Kijk ' + (n === 1 ? 'één dia' : n + ' dia’s') + ' na: daar past niet alles of ontbreekt een plaatje.' : ''));
@@ -603,7 +703,7 @@ async function exporteerPptx(r, k, antwoorden) {
     zeg('De PowerPoint maken is niet gelukt. Gebruik de download als HTML.');
   } finally { const b = $('#export-pptx'); if (b) b.disabled = false; }
 }
-window.PRESENTATIELAB.pptxInvoer = (id, niv, antwoorden) => { const r = reeks(id), k = standaardKeuze(r); if (niv) k.niv = niv; return pptxInvoer(r, k, antwoorden); };
+window.PRESENTATIELAB.pptxInvoer = async (id, niv, antwoorden) => { const r = reeks(id); await new Promise(ok => { if (metBank(r, ok)) ok(); }); const k = standaardKeuze(r); if (niv) k.niv = niv; return pptxInvoer(r, k, antwoorden); };
 
 function overzicht(open) {
   const o = $('#overzicht'), knop = $('#ov');

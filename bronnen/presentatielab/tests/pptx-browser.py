@@ -37,7 +37,7 @@ MAAK = '''async ([id, niv]) => {
   location.hash = '#' + id;                       // het keuzescherm zet ook de vakkleur
   await new Promise(ok => setTimeout(ok, 30));
   if (!window.PresentatiePptx) await new Promise((ok, fout) => { const s = document.createElement('script'); s.src = 'pptx.js'; s.onload = ok; s.onerror = fout; document.head.appendChild(s); });
-  const u = await PresentatiePptx.maak(PRESENTATIELAB.pptxInvoer(id, niv, true));
+  const u = await PresentatiePptx.maak(await PRESENTATIELAB.pptxInvoer(id, niv, true));
   const b = new Uint8Array(await u.blob.arrayBuffer()); let s = '';
   for (let i = 0; i < b.length; i += 32768) s += String.fromCharCode.apply(null, b.subarray(i, i + 32768));
   return { naam: u.naam, rapport: u.rapport, vak: r.vak, b64: btoa(s) };

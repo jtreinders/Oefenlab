@@ -18900,5 +18900,25 @@
       "toetslab/oefenblad.html",
       "gedeeld/meer-oefenen.js"
     ]
+  },
+  {
+    "id": "presentatie-warmte",
+    "publicatiedatum": null,
+    "titel": "Nieuwe presentatie: Warmte",
+    "omschrijving": "Loop alle leerdoelen van Warmte dia voor dia door, met de bewegende beelden uit het lab en vragen voor de klas. Je kunt de presentatie ook downloaden als PowerPoint.",
+    "vak": "presentatielab",
+    "lab": "presentatielab/index.html",
+    "onderdeel": null,
+    "url": null,
+    "type": "nieuw",
+    "prs": [
+      3008
+    ],
+    "status": "concept",
+    "publicatiebewijs": null,
+    "bewijsbestanden": [
+      "presentatielab/dias/warmte.dias.js",
+      "natuurkunde/warmtelab/index.html"
+    ]
   }
 ]
