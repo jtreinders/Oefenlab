@@ -8,7 +8,7 @@ const L=(bestand,naam)=>['../nederlands/spelling/'+bestand+'.html?tab=uitleg','O
 const W=(id,rtti,ld,q,a,uitleg,extra)=>({id,rtti,ld,type:'woord',q,a:Array.isArray(a)?a:[a],exact:'taal',taal:'nl',uitleg,...(extra||{})});
 
 TOETSLAB.add({
- id:'nederlands-spelling-2', vak:'nederlands', titel:'Nederlands: werkwoordspelling en spelling (leerjaar 2)', jaren:[2], niveaus:['vmbo-gt','havo'],
+ id:'nederlands-spelling-2', soorten:true, vak:'nederlands', titel:'Nederlands: werkwoordspelling en spelling (leerjaar 2)', jaren:[2], niveaus:['vmbo-gt','havo'],
  omschrijving:'Persoonsvorm in de bijzin, gebiedende wijs, Engelse werkwoorden, werkwoordstijden, homofone werkwoordsvormen, leestekens, leenwoorden, koppelteken, tussenletters en aan elkaar of los.',
  foutsoorten:{
   gehoor:{t:'Je schrijft wat je hoort',tip:'Aan het eind van een woord hoor je vaak een t. Maak het woord langer of gebruik het schema om te weten wat je schrijft.'},
@@ -88,7 +88,12 @@ TOETSLAB.add({
  {id:'bij17',rtti:"T1",ld:"tussenletters",type:"mc",q:"Welke schrijfwijze is goed? Let op de tussenletters.",opts:["zonneschijn", "zonnenschijn", "zonschijnen", "zonnesschijn"],a:0,uitleg:"Van de zon is er maar één. Dan schrijf je -e- en geen -en-."},
  {id:'bij18',rtti:"T2",ld:"tussenletters",type:"mc",q:"Welke schrijfwijze is goed? Let op de tussenletters.",opts:["stationschef", "stationchef", "stationechef", "stationenchef"],a:0,uitleg:"Je hoort een s in stationsplein. Die schrijf je dan ook bij stationschef."},
  {id:'bij19',rtti:"T1",ld:"aaneen",type:"mc",q:"Welke schrijfwijze is goed? Let op los of aan elkaar.",opts:["tweedehands fiets", "tweede hands fiets", "tweede-hands-fiets", "twee dehands fiets"],a:0,uitleg:"Tweedehands is één woord."},
- {id:'bij20',rtti:"T2",ld:"aaneen",type:"mc",q:"Welke zin is goed? Let op los of aan elkaar.",opts:["Daardoor kon ik er niet doorheen.", "Daar door kon ik er niet door heen.", "Daardoor kon ik er niet door heen.", "Daar door kon ik er niet doorheen."],a:0,uitleg:"Daardoor en doorheen zijn elk één woord."}
+ {id:'bij20',rtti:"T2",ld:"aaneen",type:"mc",q:"Welke zin is goed? Let op los of aan elkaar.",opts:["Daardoor kon ik er niet doorheen.", "Daar door kon ik er niet door heen.", "Daardoor kon ik er niet door heen.", "Daar door kon ik er niet doorheen."],a:0,uitleg:"Daardoor en doorheen zijn elk één woord."},
+ {id:'bij21',rtti:"I",ld:"leestekens",type:"mc",q:"Vergelijk: “De meester zegt: ‘Tim is lui.’” en “‘De meester’, zegt Tim, ‘is lui.’” Wie is er lui volgens de tweede zin?",opts:["de meester", "Tim", "allebei"],a:0,uitleg:"De woorden zijn bijna gelijk. De leestekens laten zien wie er praat."},
+ {id:'bij22',rtti:"I",ld:"aaneen",type:"mc",q:"Vergelijk: een langeafstandsloper en een lange afstandsloper. Wat weet je over de tweede?",opts:["Hij is zelf lang.", "Hij loopt alleen lange afstanden.", "Hij loopt langzaam."],a:0,uitleg:"Staat lange los, dan hoort het bij de loper. Zit het eraan vast, dan hoort het bij de afstand."},
+ {id:'bij23',rtti:"I",ld:"homofoon",type:"mc",q:"Gebeurt en gebeurd klinken hetzelfde. Waarom is het toch handig dat je ze verschillend schrijft?",opts:["De lezer ziet meteen of het een persoonsvorm of een voltooid deelwoord is.", "De lezer weet dan hoe hard je het woord uitspreekt.", "De lezer ziet dan dat het een leenwoord is."],a:0,uitleg:"Schrijven geeft soms meer informatie dan je hoort."},
+ {id:'bij24',rtti:"I",ld:"leenwoorden",type:"mc",q:"Kantoor komt van een Frans woord, maar ziet er Nederlands uit. Cadeau ziet er nog Frans uit. Wat is de beste verklaring?",opts:["Kantoor gebruiken we al veel langer, dus de spelling is aangepast.", "Kantoor is in Frankrijk bedacht door Nederlanders.", "Cadeau is eigenlijk geen leenwoord."],a:0,uitleg:"Hoe langer wij een woord gebruiken, hoe vaker het zich aanpast aan onze taal."},
+ {id:'bij25',rtti:"I",ld:"pv-bijzin",type:"mc",q:"Sem zegt: “Staat er jij in de zin, dan schrijf je geen t.” Welke zin laat zien dat dat niet klopt?",opts:["Ik hoor dat jij morgen komt.", "Kom jij morgen ook?", "Morgen kom jij toch?"],a:0,uitleg:"De t valt alleen weg als jij direct achter de persoonsvorm staat."}
  ]
 });
 })();
