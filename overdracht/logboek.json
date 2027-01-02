@@ -9182,6 +9182,26 @@
     ]
   },
   {
+    "id": "wolken-en-onweer-nieuw",
+    "publicatiedatum": null,
+    "titel": "Nieuw lab: Wolken en onweer",
+    "omschrijving": "Lees het dauwpunt af uit een grafiek, kijk hoe een wolk een onweersbui wordt en ontdek waarom het met wind kouder voelt. Er is ook een oefentoets.",
+    "vak": "natuurkunde",
+    "lab": "natuurkunde/wolken-en-onweer/index.html",
+    "onderdeel": null,
+    "url": null,
+    "type": "nieuw",
+    "prs": [
+      3009
+    ],
+    "status": "concept",
+    "publicatiebewijs": null,
+    "bewijsbestanden": [
+      "natuurkunde/wolken-en-onweer/index.html",
+      "natuurkunde/wolken-en-onweer/kern.js"
+    ]
+  },
+  {
     "id": "stoffen-om-je-heen-nieuw",
     "publicatiedatum": null,
     "titel": "Nieuw lab: Stoffen om je heen",

@@ -346,6 +346,8 @@ window.LEREN_LABS = [
     banken: [{ bank: 'sensoren-en-automaten', ld: ['onderdelen', 'kiezen', 'soorten', 'grens', 'dimmen', 'signaal', 'transistor', 'ijken', 'testen', 'digitaal'] }] },
   { id: 'luchtdruk', titel: 'Luchtdruk', vak: 'natuurkunde', bestand: '../natuurkunde/luchtdruk/index.html', oefen: 'tab',
     banken: [{ bank: 'luchtdruk', ld: ['overal', 'hoogte', 'barometer', 'eenheid', 'over', 'kracht', 'weer', 'vloeistof'] }] },
+  { id: 'wolken-en-onweer', titel: 'Wolken en onweer', vak: 'natuurkunde', bestand: '../natuurkunde/wolken-en-onweer/index.html', oefen: 'tab',
+    banken: [{ bank: 'wolken-en-onweer', ld: ['vocht', 'dauwpunt', 'condens', 'wolk', 'onweer', 'donder', 'veilig', 'gevoel'] }] },
   { id: 'energiebronnen', titel: 'Energiebronnen en opslag', vak: 'natuurkunde', bestand: '../natuurkunde/energiebronnen/index.html', oefen: 'tab',
     banken: [{ bank: 'energiebronnen', ld: ['soort', 'keten', 'brandstof', 'capaciteit', 'wattuur', 'dichtheid', 'opslag', 'kiezen', 'milieu', 'meer'] }] },
   { id: 'energiebanden', titel: 'Energiebanden en halfgeleiders', vak: 'natuurkunde', bestand: '../natuurkunde/energiebanden/index.html', oefen: 'tab',
