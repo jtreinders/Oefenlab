@@ -201,5 +201,35 @@
       -2500,
       -2500
     ]
+  },
+  "dam-bijenkorf-fallback-amsterdam": {
+    "slug": "amsterdam",
+    "kind": "dam-fallback",
+    "base_prefix": "amsterdam/",
+    "bounds": [
+      121390,
+      487345,
+      121475,
+      487475
+    ],
+    "before": {
+      "gebouwen.bin": "b0816f75c2057d8afc5955a9e1af25f56c8face06906877efcec284a1f59154d"
+    },
+    "after": {
+      "gebouwen.bin": "28b2df2840a86b95913a30064d8db3abb165152533d940facd66fec9b576cf1b"
+    },
+    "before_bytes": 2217826,
+    "after_bytes": 2127103,
+    "issue": 2979,
+    "source": "BGT/3DBAG CC BY 4.0 en PDOK/Beeldmateriaal CC BY 4.0; uitsluitend oorspronkelijk spelmesh herstellen",
+    "vrijgave": null,
+    "origin": [
+      121500,
+      487000
+    ],
+    "supporting": {
+      "kaart/2_2.bin": "46cf9880f6b9b9bb15c064aec7e551023472a81e700d86310e8c2c4e14b9a240",
+      "kaart/2_3.bin": "3cf8a4d8f107b2254b8142b091154637645952a9d24b8a973c8461d142e21edc"
+    }
   }
 }

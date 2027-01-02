@@ -5,6 +5,11 @@ export const SCENERY_COMPAT = 'scenery-v1';
 // Opt-in successor: only the reviewed Amsterdam column + shared owned atlas,
 // together with the previously reviewed tile. Legacy readers reject this
 // compat and continue with legacy data; old v1 profiles are unchanged.
+export const DAM_COMPAT='scenery-dam-v1';
+const DAM_ASSETS=Object.freeze({
+  'gebouwen.bin':Object.freeze({sha256:'28b2df2840a86b95913a30064d8db3abb165152533d940facd66fec9b576cf1b',bytes:2127103}),
+  'kaart/2_3.bin':Object.freeze({sha256:'0d87b318c5a9e8dbce5af6185ccdc343431bf721371fc4d0ad70187b295e4f41',bytes:3928584})
+});
 export const POSTER_COMPAT = 'scenery-poster-v1';
 export const POSTER_ATLAS = 'gebouwen/oefenlab-posters.webp';
 const POSTER_BASIS=Object.freeze({
@@ -33,11 +38,19 @@ function posterMarker(slug,m){
   const assets={};for(const [k,v] of Object.entries(POSTER_ASSETS)){const a=m.assets[k];if(!exact(a,['release_id','sha256','bytes'])||!hash(a.release_id)||a.sha256!==v.sha256||a.bytes!==v.bytes||((k==='kaart/2_3.bin')===(a.release_id===m.release_id)))return null;assets[k]=Object.freeze({...a});}
   return Object.freeze({...m,assets:Object.freeze(assets)});
 }
+function damMarker(slug,m){
+  if(slug!=='amsterdam'||m.status!=='actief'||!hash(m.release_id)||m.basis_net_sha256!==POSTER_BASIS.net||m.basis_wegdek_sha256!==POSTER_BASIS.wegdek||
+    !(exact(m.assets,['gebouwen.bin'])||exact(m.assets,Object.keys(DAM_ASSETS))))return null;
+  let current=0;const assets={};
+  for(const [k,a] of Object.entries(m.assets)){const v=DAM_ASSETS[k];if(!exact(a,['release_id','sha256','bytes'])||!hash(a.release_id)||a.sha256!==v.sha256||a.bytes!==v.bytes)return null;current+=+(a.release_id===m.release_id);assets[k]=Object.freeze({...a});}
+  return current===1?Object.freeze({...m,assets:Object.freeze(assets)}):null;
+}
 export function leesSceneryMarker(slug,m) {
   if(!supported(slug)||!exact(m,['schema','compat','status','slug','release_id','parent_marker_sha256','basis_net_sha256','basis_wegdek_sha256','assets'])||
-    m.schema!==SCENERY_SCHEMA||![SCENERY_COMPAT,POSTER_COMPAT].includes(m.compat)||m.slug!==slug||
+    m.schema!==SCENERY_SCHEMA||![SCENERY_COMPAT,POSTER_COMPAT,DAM_COMPAT].includes(m.compat)||m.slug!==slug||
     !(m.parent_marker_sha256===null||hash(m.parent_marker_sha256))||!object(m.assets))return null;
   if(m.compat===POSTER_COMPAT)return posterMarker(slug,m);
+  if(m.compat===DAM_COMPAT)return damMarker(slug,m);
   if(m.status==='basis')return m.release_id===null&&m.basis_net_sha256===null&&m.basis_wegdek_sha256===null&&Object.keys(m.assets).length===0?Object.freeze({...m,assets:Object.freeze({})}):null;
   if(m.status!=='actief'||!hash(m.release_id)||!hash(m.basis_net_sha256)||!hash(m.basis_wegdek_sha256))return null;
   const K=SCENERY_KEYS[slug],keys=Object.keys(K);if(!exact(m.assets,keys))return null;
@@ -53,7 +66,7 @@ export function leesSceneryMarker(slug,m) {
 // Derive every URL from an allowlisted slug/key and a lowercase hex release
 // digest. Never trust a marker-supplied path, protocol, host or query string.
 export function sceneryAssetURL(root,slug,key,id,compat=SCENERY_COMPAT){
-  const allowed=compat===POSTER_COMPAT?slug==='amsterdam'&&Object.hasOwn(POSTER_ASSETS,key):compat===SCENERY_COMPAT&&supported(slug)&&Object.hasOwn(SCENERY_KEYS[slug],key);
+  const allowed=compat===DAM_COMPAT?slug==='amsterdam'&&Object.hasOwn(DAM_ASSETS,key):compat===POSTER_COMPAT?slug==='amsterdam'&&Object.hasOwn(POSTER_ASSETS,key):compat===SCENERY_COMPAT&&supported(slug)&&Object.hasOwn(SCENERY_KEYS[slug],key);
   if(!allowed||!hash(id))throw Error('scenery-padafwijzing');
   return new URL('scenery/'+slug+'/releases/'+id+'/'+key,root).href;
 }
@@ -106,7 +119,8 @@ export function geldigSceneryPak(key,buffer){
   if(buffer.byteLength-end>3)return false;for(;end<buffer.byteLength;end++)if(B[end]!==0)return false;
   return true;
 }
-function geldigGebouwen(L,assets){
+function geldigGebouwen(L,assets,dam=false){
+  if(dam&&(!Array.isArray(L)||L.length!==36||L.some(b=>b.naam==='Koninklijk Paleis'||b.foto||b.posterFoto||Object.hasOwn(b.d||{},'posterfoto'))))return false;
   if(!Array.isArray(L)||L.length>6000)return false;let atlas=0;
   for(const b of L){
     if(!object(b)||typeof b.naam!=='string'||![b.x,b.y].every(Number.isFinite)||!Array.isArray(b.weg)||!object(b.d))return false;
@@ -122,7 +136,7 @@ function geldigGebouwen(L,assets){
         d.p.some(v=>!Number.isFinite(v))||d.u.some(v=>!Number.isFinite(v))||d.k.some(c=>typeof c!=='string'))return false;
     }
   }
-  return atlas>0;
+  return dam?atlas===0:atlas>0;
 }
 // The new payload's complete compressed SHA is pinned by the marker parser,
 // and the sole poster group is additionally constrained to the reviewed column.
@@ -186,7 +200,7 @@ export class SceneryPins {
       const bestanden=new Map(pairs),atlassen=new Map();let gebouwen=null;
       for(const [key,bytes] of bestanden){
         if(key.startsWith('kaart/')&&!geldigSceneryPak(key,bytes))throw Error('ongeldig scenery-pak');
-        if(key==='gebouwen.bin'){gebouwen=await gzipJson(bytes,32*MiB);if(!(m.compat===POSTER_COMPAT?geldigPosterGebouwen(gebouwen):geldigGebouwen(gebouwen,m.assets)))throw Error('ongeldige scenery-gebouwen');}
+        if(key==='gebouwen.bin'){gebouwen=await gzipJson(bytes,32*MiB);if(!(m.compat===POSTER_COMPAT?geldigPosterGebouwen(gebouwen):geldigGebouwen(gebouwen,m.assets,m.compat===DAM_COMPAT)))throw Error('ongeldige scenery-gebouwen');}
       }
       // Decode all optional images before activating the scene. The renderer
       // uses the exact verified bytes via local Blob URLs, never a second

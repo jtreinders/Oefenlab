@@ -225,3 +225,7 @@ actionlint 1.7.7/1.7.12. De drie exacte lokaal aangeleverde kandidaat-/
 rollbackpakketten zijn ook buiten Git volledig gemaakt en gevalideerd,
 géén productieverbinding of live release. Nieuwe runtime moet afzonderlijk
 echt native worden getest; artifact QA na actuele runtime/live basis.
+
+## Afzonderlijk Dam/Bijenkorf-noodherstel (#2979)
+
+`dam-bijenkorf-fallback-amsterdam`: exact 37→36 objecten; alleen de foutief op de Bijenkorf geplaatste custom-paleisvorm en zijn masker verdwijnen. De oorspronkelijke generieke Bijenkorfvorm wordt zichtbaar; geen nieuw detailmodel, geen legacy-write. SHA- en groottegebonden offline bouwer (Python 3.12 stdlib; geen pip). Gecontroleerd live basispack plus kaart/2_2.bin en kaart/2_3.bin, gewone runtime eerst. Markercompat `scenery-dam-v1` heeft uitsluitend de exacte gebouwenpayload, eventueel samen met de exact bekende Zilveren-payload; beide volgorden behouden de andere immutable asset-ID. Geen generieke padallowlist, geen postercombinatie (ander gebouwenbestand), geen release bij onbekende parent of afwijkende hash. Oude reader valt geheel terug op basis. Parent en rollback blijven byte-exact. Vrijgave blijft null tot het exacte nieuwe artifact én cumulatieve runtime op echte 390/1280 beelden onafhankelijke review krijgen; dit bronprofiel activeert niets.
