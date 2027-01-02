@@ -18904,7 +18904,7 @@
     "id": "oefentoets-weten-toepassen-inzicht",
     "publicatiedatum": null,
     "titel": "Kies zelf: weten, toepassen of inzicht",
-    "omschrijving": "Bij alle oefentoetsen natuurkunde zie je nu wat voor vraag je krijgt: weten, toepassen of inzicht. Je kunt er ook op kiezen, op het scherm en in het oefenblad in Word. Er zijn ruim 200 nieuwe vragen bij. Ook Ademhaling en verbranding, Koude Oorlog en Procenten hebben deze keuze. De andere vakken volgen.",
+    "omschrijving": "Bij alle oefentoetsen natuurkunde en geschiedenis zie je nu wat voor vraag je krijgt: weten, toepassen of inzicht. Je kunt er ook op kiezen, op het scherm en in het oefenblad in Word. Er zijn veel nieuwe vragen bij. Ook Ademhaling en verbranding en Procenten hebben deze keuze. De andere vakken volgen.",
     "vak": null,
     "lab": null,
     "onderdeel": "Oefentoetsen",
@@ -18913,6 +18913,7 @@
     "prs": [
       3007,
       3011,
+      3013,
       3017
     ],
     "status": "concept",
