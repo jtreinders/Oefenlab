@@ -502,6 +502,7 @@ const LABS = [
   koken('Rijzen', 'rijzen'),
   koken('Bruin bakken', 'bruin-bakken'),
   walk('Luchtdruk', 'luchtdruk/index.html', 'luchtdruk/uitleghulp.js', 'luchtdruk/uitleg.js'),
+  walk('Wolken en onweer', 'wolken-en-onweer/index.html', 'wolken-en-onweer/uitleghulp.js', 'wolken-en-onweer/uitleg.js'),
   walk('Energiebronnen en opslag', 'energiebronnen/index.html', 'energiebronnen/uitleghulp.js', 'energiebronnen/uitleg.js'),
   walk('Licht en schaduw', 'licht-en-schaduw/index.html', 'licht-en-schaduw/uitleghulp.js', 'licht-en-schaduw/uitleg.js'),
   walk('Elektriciteit in huis', 'elektriciteit-in-huis/index.html', 'elektriciteit-in-huis/uitleghulp.js', 'elektriciteit-in-huis/uitleg.js'),

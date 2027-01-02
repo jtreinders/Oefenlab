@@ -2670,6 +2670,14 @@ window.ONDERDELEN = [
   },
   {
     vak: "natuurkunde", onderwerp: "materie",
+    titel: "Wolken en onweer", schooltype: "vmbo", bouw: "bovenbouw", kwaliteitsstatus: "ontwikkeling",
+    soort: "Lab",
+    tekst: "Lees het dauwpunt af, laat een onweersbui groeien en ontdek waarom het met wind kouder voelt.", zoektekst: "Wolken en onweer: het weer, dauwpunt, luchtvochtigheid, waterdamp, condenseren, dauw, mist, rijp, stapelwolk, buienwolk, aambeeld, onweersbui, lading, bliksem, donder, afstand tot onweer, veilig bij onweer, kooi van Faraday, gevoelstemperatuur, windchill, hittekracht, benauwd, zweten, KNMI. Vmbo klas 3 en 4.",
+    plaatje: "img/wolken-en-onweer.jpg",
+    bestand: "natuurkunde/wolken-en-onweer/index.html"
+  },
+  {
+    vak: "natuurkunde", onderwerp: "materie",
     titel: "Materiaaleigenschappen",
     schooltype: "beide", bouw: "beide",
     soort: "Lab",

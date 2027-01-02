@@ -1,0 +1,135 @@
+<!DOCTYPE html>
+<html lang="nl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Wolken en onweer – dauwpunt, bliksem en gevoelstemperatuur | Oefenlab</title>
+<link rel="canonical" href="https://jtreinders.nl/natuurkunde/wolken-en-onweer/index.html">
+<meta name="description" content="Lees het dauwpunt af, laat een wolk groeien tot een onweersbui en ontdek waarom het met wind kouder voelt. Met oefenvragen voor vmbo.">
+<link rel="stylesheet" href="../../gedeeld/oefenlab.css">
+<link rel="stylesheet" href="../../gedeeld/lab.css">
+<link rel="stylesheet" href="../../gedeeld/stappenlab.css">
+<link rel="icon" href="data:,">
+<script src="../../gedeeld/vraag-in-beeld.js"></script>
+<script src="../../gedeeld/onderwijsvisie.js" defer></script>
+</head>
+<body data-vak="natuurkunde">
+<div class="wrap">
+  <header class="top">
+    <div style="min-width:0"><h1 class="logo">Wolken en onweer <small>dauwpunt, bliksem en kou</small></h1><oefenlab-visie></oefenlab-visie></div>
+    <span class="score" id="score" aria-live="polite"></span>
+    <div class="nivwrap"><span>niveau</span><div class="seg" id="niv" role="group" aria-label="Niveau"></div></div>
+    <nav class="tabs" role="tablist" aria-label="Werkvorm">
+      <button type="button" role="tab" data-tab="vrij" aria-selected="true">Vrij proberen</button>
+      <button type="button" role="tab" data-tab="uitleg" aria-selected="false">Uitleg</button>
+      <button type="button" role="tab" data-tab="oefen" aria-selected="false">Oefenen</button>
+    </nav>
+    <a class="leren-link" href="../../leren/index.html?lab=wolken-en-onweer">Zo leer je dit</a>
+  </header>
+
+  <div class="layout">
+    <main class="left" id="left"></main>
+    <aside class="viewer-card" aria-label="Beeld">
+      <div class="stage" id="stage"><svg id="beeld" viewBox="0 0 480 330" role="img" aria-label="Een grafiek met waterdamp en temperatuur"></svg></div>
+      <div class="vbar"><button type="button" class="chipbtn" id="pauze" aria-pressed="false">Pauzeren</button></div>
+      <div class="legend plegend" id="legenda"></div>
+      <div class="caption" id="caption" aria-live="polite"></div>
+    </aside>
+  </div>
+
+  <details class="card uitklap">
+    <summary>Bekijk twee echte foto’s</summary>
+    <p>Zoek op de foto van de wolk de platte bovenkant. Zoek op de foto van de bliksem de zijtakken.</p>
+    <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,260px),1fr));gap:18px">
+      <figure style="margin:0">
+        <img src="foto/aambeeld.webp" width="960" height="640" loading="lazy" alt="Een hoge wolk met een brede, platte bovenkant steekt boven veel lagere wolken uit." style="display:block;width:100%;height:auto;aspect-ratio:3/2;object-fit:cover;background:#fff;border:1px solid var(--ol-line);border-radius:8px">
+        <figcaption class="small"><b>Buienwolk met aambeeld.</b> De wolk kan niet hoger en spreidt zich bovenaan uit. Foto: Eulenjäger, <a href="https://creativecommons.org/licenses/by-sa/3.0/deed.nl">CC BY-SA 3.0</a>, via <a href="https://commons.wikimedia.org/wiki/File:Anvil_of_a_Thunderstorm_Cloud.jpg">Wikimedia Commons</a>. Verkleind.</figcaption>
+      </figure>
+      <figure style="margin:0">
+        <img src="foto/bliksem.webp" width="960" height="646" loading="lazy" alt="Een felle bliksem met veel zijtakken gaat ’s nachts van een wolk naar de grond." style="display:block;width:100%;height:auto;aspect-ratio:3/2;object-fit:cover;background:#fff;border:1px solid var(--ol-line);border-radius:8px">
+        <figcaption class="small"><b>Bliksem naar de grond.</b> De zijtakken zijn sporen die de grond niet bereikten. Rechts zie je ook bliksem in de lucht. Foto: C. Clark, NOAA, publiek domein, via <a href="https://commons.wikimedia.org/wiki/File:Lightning_NOAA.jpg">Wikimedia Commons</a>. Verkleind.</figcaption>
+      </figure>
+    </div>
+  </details>
+
+  <details class="card docent uitklap">
+    <summary>Voor de docent: model en bronnen</summary>
+    <p><b>Leerstof.</b> Het weer bij NaSk 1, vmbo klas 3 en 4. Dit is leerstof voor het schoolexamen. Luchtdruk, barometer en weerkaart staan bij <a href="../luchtdruk/index.html">Luchtdruk</a>.</p>
+    <p><b>Waterdamp.</b> De grafiek is berekend met de formule van Magnus. In het model blijft het aantal gram per m³ gelijk als lucht afkoelt, zoals in een dichte ruimte. Buiten krimpt afkoelende lucht ook iets. Dat verschil is klein. Zie ook het <a href="https://www.knmi.nl/kennis-en-datacentrum/uitleg/vochtigheid">KNMI over vochtigheid</a>.</p>
+    <p><b>Wolken.</b> De onderkant volgt uit een vuistregel: 125 m per graad verschil tussen temperatuur en dauwpunt. De lucht koelt 1 °C per 100 m af, in de wolk ongeveer 0,6 °C per 100 m. De regel geldt voor stapelwolken, niet voor bewolking bij een front.</p>
+    <p><b>Onweer.</b> De wolk is vereenvoudigd tot één plus boven en één min onder. Een echte wolk heeft vaak ook een kleine plus onderin. Hoe de lading bij een botsing overgaat, is nog niet helemaal bekend. Het KNMI noemt alleen wrijving tussen stijgende en dalende lucht; dit lab volgt de uitleg met botsend ijs van de <a href="https://www.weather.gov/media/safety/Dr_Lightning_Guide-science.pdf">Amerikaanse weerdienst</a>. De tijd is sterk vertraagd, afmetingen kloppen niet.</p>
+    <p><b>Afstand en veiligheid.</b> 3 seconden per kilometer is een afronding (<a href="https://www.knmi.nl/kennis-en-datacentrum/uitleg/bliksem">KNMI</a>). De adviezen komen van het <a href="https://www.meteo.be/nl/info/nieuwsoverzicht/hoe-bescherm-ik-me-tegen-bliksem">KMI</a>. Dat noemt het onweer bij 10 seconden of minder gevaarlijk dichtbij.</p>
+    <p><b>Gevoelstemperatuur.</b> Berekend met de JAG/TI-formule die het <a href="https://www.knmi.nl/kennis-en-datacentrum/uitleg/gevoelstemperatuur-windchill/">KNMI</a> gebruikt. Die geldt tot 10 °C en vanaf ongeveer 5 km/h. De getallen zijn afgerond op hele graden. De dikte van het warme laagje is getekend en niet gemeten. Bij hitte gebruikt het KNMI sinds 2026 de <a href="https://www.knmi.nl/wat-is-hittekracht">hittekracht</a>.</p>
+    <p><b>Nakijken.</b> Bij aflezen uit de grafiek mag een antwoord ongeveer 8 % afwijken, bij het dauwpunt 1 °C.</p>
+  </details>
+</div>
+
+
+
+<!-- over-dit-onderdeel: gemaakt door tools/over_onderdeel.py -->
+<details class="over-onderdeel" style="max-width:68ch;margin:32px auto 16px;padding:0 16px;font-size:15px;line-height:1.5;color:#4a5568">
+<summary style="cursor:pointer;padding:12px 0">Over dit onderdeel</summary>
+<p>Wolken en onweer: het weer, dauwpunt, luchtvochtigheid, waterdamp, condenseren, dauw, mist, rijp, stapelwolk, buienwolk, aambeeld, onweersbui, lading, bliksem, donder, afstand tot onweer, veilig bij onweer, kooi van Faraday, gevoelstemperatuur, windchill, hittekracht, benauwd, zweten, KNMI. Vmbo klas 3 en 4.</p>
+<p>Natuurkunde · Gassen en materialen · vmbo</p>
+<p>Wat je hier leert:</p>
+<ul><li>Je kunt uitleggen wat luchtvochtigheid is en die berekenen.</li><li>Je kunt het dauwpunt bepalen met een tabel of grafiek.</li><li>Je kunt uitleggen hoe dauw en mist ontstaan en berekenen hoeveel waterdamp condenseert.</li><li>Je kunt uitleggen hoe een stapelwolk ontstaat en hoe hoog hij begint.</li><li>Je kunt uitleggen hoe een onweerswolk lading krijgt en hoe bliksem ontstaat.</li><li>Je kunt de afstand tot het onweer berekenen.</li><li>Je kunt uitleggen waar je veilig bent bij onweer.</li><li>Je kunt uitleggen waardoor het kouder of warmer voelt dan de thermometer aanwijst.</li></ul>
+<p>Wat je ziet:</p>
+<ul><li>Een grafiek van waterdamp en temperatuur naast een blok lucht met stippen die druppels worden</li><li>Gras in een heldere nacht waarop dauw komt</li><li>Een luchtbel die stijgt, afkoelt en een wolk wordt</li><li>Een stapelwolk die groeit tot een buienwolk met een platte bovenkant</li><li>Een ijsdeeltje en een hagelkorrel die botsen en lading krijgen</li><li>Een onweerswolk met plus boven en min onder, en bliksem naar een boom</li><li>Iemand die het geluid van de donder hoort na de flits</li><li>Een huis, auto, boom, open veld en water bij onweer</li><li>Een arm met een warm laagje lucht dat door de wind dunner wordt</li><li>Zweetdruppels op de huid in droge en vochtige lucht</li><li>Foto van een buienwolk met een platte bovenkant</li><li>Foto van bliksem in de nacht</li></ul>
+<p>Verwante onderdelen:</p>
+<ul><li><a href="../../natuurkunde/warm-huis/index.html">Het warme huis</a></li><li><a href="../../natuurkunde/warmtelab/index.html">Warmte</a></li><li><a href="../../natuurkunde/gaslab.html">Gassen en druk</a></li><li><a href="../../natuurkunde/luchtdruk/index.html">Luchtdruk</a></li><li><a href="../../natuurkunde/materialenlab.html">Materiaaleigenschappen</a></li></ul>
+</details>
+<!-- /over-dit-onderdeel -->
+<script type="module">
+import * as K from './kern.js';
+import {startLab} from '../../gedeeld/stappenlab.js';
+import {teken} from './beeld.js';
+import {WALK, DELEN} from './uitleg.js';
+import {HULP} from './uitleghulp.js';
+const {komma: k, g0, PLEK} = K, schuif = (k, label, min, max, step, toon) => ({soort: 'schuif', k, label, min, max, step, toon}), d1 = x => k(+x.toFixed(1));
+startLab({
+  app: 'wolken-en-onweer', niveau: 'vmbo', kern: K, walk: WALK, delen: DELEN, hulp: HULP, teken,
+  uitlegKlik: naam => PLEK[naam] && [PLEK[naam].ok ? 'Veilig' : 'Gevaarlijk', PLEK[naam].t],
+  vrij: {
+    begin: {scene: 'koel', T: 22, a: 12, bT: 24, dp: 12, fa: 2, d: 3, plek: 'auto', wT: 0, W: 20, v: 40},
+    scenes: [
+      {id: 'koel', n: 'Koel de lucht af', t: 'Schuif de temperatuur omlaag. Wanneer komen de eerste druppels?'},
+      {id: 'nacht', n: 'Een heldere nacht', t: 'Kijk wanneer er dauw op het gras komt.'},
+      {id: 'bel', n: 'Laat een luchtbel stijgen', t: 'Voorspel eerst waar de wolk begint. Verander dan de temperatuur en het dauwpunt.'},
+      {id: 'groei', n: 'Van stapelwolk naar buienwolk', t: 'Volg de wolk tot hij niet verder kan.'},
+      {id: 'botsing', n: 'Inzoomen: botsend ijs', t: 'Wat wordt positief en wat wordt negatief?'},
+      {id: 'lading', n: 'De onweerswolk', t: 'Ga van wolk naar bliksem.'},
+      {id: 'donder', n: 'Hoe ver weg is het onweer?', t: 'Tel de seconden tussen flits en donder.'},
+      {id: 'veilig', n: 'Waar ben je veilig?', t: 'Klik een plek aan in het beeld, of kies hem hieronder.'},
+      {id: 'wind', n: 'Kou en wind', t: 'Verander de wind. Let op het warme laagje om de arm.'},
+      {id: 'zweet', n: 'Warm en vochtig', t: 'Maak de lucht vochtiger. Wat doet het zweet?'}
+    ],
+    klik: (naam, V) => { V.plek = naam; },
+    bediening: (V, nv, s) => ({
+      koel: [schuif('T', 'Temperatuur', 0, 35, 1, x => `${x} °C`), schuif('a', 'Waterdamp in de lucht', 5, 30, 1, x => `${x} gram per m³`)],
+      bel: [{...schuif('bT', 'Temperatuur bij de grond', 10, 32, 1, x => `${x} °C`), na: V => { V.dp = Math.min(V.dp, V.bT); }}, {...schuif('dp', 'Dauwpunt', 2, 24, 1, x => `${x} °C`), na: V => { V.bT = Math.max(V.dp, V.bT); }}],
+      lading: [{soort: 'knoppen', k: 'fa', label: 'Moment', opties: [[1, 'botsen'], [2, 'geladen'], [3, 'bliksem']]}],
+      donder: [schuif('d', 'Afstand', 1, 8, 1, x => `${x} km`)],
+      veilig: [{soort: 'lijst', k: 'plek', label: 'Plek', opties: Object.entries(PLEK).map(([i, p]) => [i, p.naam])}],
+      wind: [schuif('wT', 'Temperatuur van de lucht', -15, 10, 1, x => `${g0(x)} °C`), schuif('W', 'Wind', 0, 80, 5, x => `${x} km/h`)],
+      zweet: [schuif('v', 'Luchtvochtigheid', 20, 95, 5, x => `${x} %`)]
+    })[s.id] || [],
+    toestand: (V, nv, s) => {
+      if (s.id === 'koel') { const m = K.maxdamp(V.T), dr = K.druppels(V.a, V.T), dp = K.dauwpunt(V.a); return {beeld: {scene: 'grafiek', T: V.T, a: V.a}, rijen: [['er past hoogstens in', `${d1(m)} gram per m³`], ['luchtvochtigheid', `${Math.round(K.vocht(V.a, V.T))} %`], ['dauwpunt', `${g0(dp)} °C`], ['druppels', `${d1(dr)} gram per m³`]], titel: dr > .05 ? 'Er komen druppels' : 'Alles is nog waterdamp', tekst: dr > .05 ? 'De lucht is kouder dan het dauwpunt.' : 'De lucht is warmer dan het dauwpunt.', uit: dr > .05 ? `Er zat ${V.a} gram in. Er past nog ${d1(m)} gram in. De rest, ${d1(dr)} gram, wordt water.` : `Luchtvochtigheid = ${V.a}/${d1(m)} · 100 % = ${Math.round(K.vocht(V.a, V.T))} %.`}; }
+      if (s.id === 'nacht') return {beeld: {scene: 'nacht'}, titel: 'Dauw op het gras', tekst: 'Onder 9 °C komen er druppels op het gras.', uit: 'Het gras wordt kouder dan het dauwpunt. Waterdamp uit de lucht wordt dan water.'};
+      if (s.id === 'bel') { const h = K.wolkhoogte(V.bT, V.dp), droog = h > 2300; return {beeld: {scene: 'bel', T: V.bT, dp: V.dp}, rijen: [['verschil met het dauwpunt', `${V.bT - V.dp} °C`], ['onderkant van de wolk', h ? `${h} m` : 'bij de grond']], titel: h ? droog ? 'Erg droge lucht' : `De wolk begint op ${h} m` : 'Mist', tekst: droog ? 'Binnen dit beeld ontstaat geen wolk.' : 'Daar is de lucht afgekoeld tot het dauwpunt.', uit: `Onderkant = verschil · 125 m = ${V.bT - V.dp} · 125 = ${h} m.`}; }
+      if (s.id === 'groei') return {beeld: {scene: 'groei'}, titel: 'Steeds hoger', tekst: 'Zolang de lucht in de wolk warmer is dan erbuiten, groeit de wolk door.', uit: 'Bij het condenseren komt warmte vrij. Dat helpt de lucht om verder te stijgen.'};
+      if (s.id === 'botsing') return {beeld: {scene: 'botsing'}, titel: 'IJs plus, hagel min', tekst: 'Bij een botsing gaat er lading over.', uit: 'Het lichte ijs gaat mee omhoog. De zware hagel blijft lager. Zo komen plus en min ver uit elkaar.'};
+      if (s.id === 'lading') return {beeld: {scene: 'lading', fase: V.fa}, titel: ['', 'IJs en hagel botsen', 'Boven plus, onder min', 'De lading springt over'][V.fa], tekst: ['', 'De lading is nog niet verdeeld.', 'De grond onder de wolk wordt positief.', 'Eerst een zwak spoor omlaag, dan de felle bliksem.'][V.fa], uit: 'De wolk en de grond trekken elkaars lading aan. Wordt het verschil te groot, dan gaat er toch stroom door de lucht.'};
+      if (s.id === 'donder') return {beeld: {scene: 'donder', d: V.d}, rijen: [['tijd tussen flits en donder', `${3 * V.d} s`]], titel: `${V.d} km ver weg`, tekst: V.d <= 3 ? 'Dat is gevaarlijk dichtbij. Je moet al binnen zijn.' : 'Ga naar binnen zodra je donder hoort.', uit: `Afstand = seconden/3 = ${3 * V.d}/3 = ${V.d} km.`};
+      if (s.id === 'veilig') { const p = PLEK[V.plek]; return {beeld: {scene: 'veilig', plek: V.plek}, rijen: [['oordeel', p.ok ? '✓ veilig' : '✗ gevaarlijk']], titel: p.ok ? 'Veilig' : 'Gevaarlijk', tekst: p.t, uit: p.t}; }
+      if (s.id === 'wind') { const G = K.gevoel(V.wT, V.W); return {beeld: {scene: 'wind', T: V.wT, W: V.W}, rijen: [['gevoelstemperatuur', `${g0(G)} °C`]], titel: `Het voelt als ${g0(G)} °C`, tekst: V.W < 5 ? 'Zonder wind blijft het warme laagje zitten.' : 'De wind blaast het warme laagje weg.', uit: 'De lucht zelf wordt niet kouder. Jij raakt alleen sneller warmte kwijt.'}; }
+      return {beeld: {scene: 'zweet', v: V.v}, titel: V.v > 74 ? 'Benauwd' : V.v > 49 ? 'Je koelt minder goed af' : 'Je koelt goed af', tekst: V.v > 74 ? 'Het zweet blijft op je huid liggen.' : 'Zweet verdampt en neemt warmte mee.', uit: 'Verdampen kost warmte. Die komt uit je huid. In vochtige lucht verdampt zweet langzaam.'};
+    }
+  },
+  start: () => ({beeld: {scene: 'lading', fase: 2}, titel: 'Een onweerswolk', tekst: 'Boven zit plus, onder zit min.'})
+});
+</script>
+<script src="../../gedeeld/meer-oefenen.js" data-na=".layout" defer></script>
+<script src="../../terug.js" defer></script>
+</body>
+</html>
