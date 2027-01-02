@@ -18971,5 +18971,40 @@
       "presentatielab/dias/sensoren-en-automaten.dias.js",
       "presentatielab/dias/energiebronnen.dias.js"
     ]
+  },
+  {
+    "id": "presentaties-natuurkunde-vmbo-af",
+    "publicatiedatum": null,
+    "titel": "Presentaties voor heel natuurkunde vmbo",
+    "omschrijving": "Er zijn 17 presentaties bij gekomen, van Geluid en Lenzen tot Water, Radioactief verval en Het heelal. Samen zijn het er nu 25 voor natuurkunde op het vmbo. Je ziet bewegende beelden uit de labs, animaties en foto’s. Je kunt elke presentatie downloaden als PowerPoint.",
+    "vak": "presentatielab",
+    "lab": "presentatielab/index.html",
+    "onderdeel": null,
+    "url": null,
+    "type": "nieuw",
+    "prs": [
+      3021
+    ],
+    "status": "concept",
+    "publicatiebewijs": null,
+    "bewijsbestanden": [
+      "presentatielab/dias/geluid.dias.js",
+      "presentatielab/dias/licht-en-schaduw.dias.js",
+      "presentatielab/dias/lenzen.dias.js",
+      "presentatielab/dias/breking.dias.js",
+      "presentatielab/dias/kleur-en-spectrum.dias.js",
+      "presentatielab/dias/bewegingen.dias.js",
+      "presentatielab/dias/kracht-en-beweging.dias.js",
+      "presentatielab/dias/water.dias.js",
+      "presentatielab/dias/drijven-en-vloeistofdruk.dias.js",
+      "presentatielab/dias/luchtdruk.dias.js",
+      "presentatielab/dias/massa-per-kubieke-centimeter.dias.js",
+      "presentatielab/dias/constructies.dias.js",
+      "presentatielab/dias/radioactief-verval.dias.js",
+      "presentatielab/dias/kernsplijting.dias.js",
+      "presentatielab/dias/heelal.dias.js",
+      "presentatielab/dias/schaal-van-het-heelal.dias.js",
+      "presentatielab/dias/nask-start.dias.js"
+    ]
   }
 ]
