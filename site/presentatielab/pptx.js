@@ -119,7 +119,8 @@
     const g = c.getContext('2d');
     g.fillStyle = '#fff'; g.fillRect(0, 0, c.width, c.height);
     g.drawImage(beeld, 0, 0, c.width, c.height);
-    return c.toDataURL('image/png');
+    const png = c.toDataURL('image/png');   /* een foto wordt als jpeg veel kleiner */
+    return png.length > 600000 ? c.toDataURL('image/jpeg', .9) : png;
   }
 
   /* ---------- tekst met opmaak: van HTML naar stukjes voor PowerPoint ---------- */
