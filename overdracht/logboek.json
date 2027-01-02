@@ -19126,14 +19126,15 @@
     "id": "verkeersspel-startkeuze-cruisecontrol",
     "publicatiedatum": null,
     "titel": "Verkeersspel: duidelijker begin en cruisecontrol",
-    "omschrijving": "Je kiest nu eerst tussen een vaste route en vrij rijden. Stuur je zelf? Tik dan twee keer op Gas om je snelheid vast te houden. Remmen zet het weer uit.",
+    "omschrijving": "Je kiest nu eerst tussen een vaste route en vrij rijden. Stuur je zelf? Tik dan twee keer op Gas om je snelheid vast te houden. Remmen zet het weer uit. Je kunt ook vooraf een vaste snelheid kiezen voor fiets, auto of sloep.",
     "vak": null,
     "lab": null,
     "onderdeel": "Verkeersles",
     "url": "voorrang-in-de-stad/index.html",
     "type": "verbeterd",
     "prs": [
-      3029
+      3029,
+      3031
     ],
     "status": "concept",
     "publicatiebewijs": null,
