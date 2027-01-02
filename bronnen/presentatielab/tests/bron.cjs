@@ -4,19 +4,21 @@ const fs = require('node:fs'), path = require('node:path'), vm = require('node:v
 const site = path.resolve(__dirname, '../../../site'), map = path.join(site, 'presentatielab');
 const index = fs.readFileSync(path.join(map, 'index.html'), 'utf8');
 
-function laad(bestand, naam) {
-  const uit = [], ctx = { console, [naam]: { add: x => uit.push(x) } };
+function laad(bestand, naam, eerst = []) {
+  const uit = [], ctx = { console, [naam]: { banken: uit, add: x => uit.push(x) } };
   ctx.window = ctx;
-  vm.runInNewContext(fs.readFileSync(bestand, 'utf8'), ctx, { filename: bestand });
+  vm.createContext(ctx);
+  for (const b of [...eerst, bestand]) vm.runInContext(fs.readFileSync(b, 'utf8'), ctx, { filename: b });
   return uit;
 }
+const bankpad = b => path.join(site, 'toetslab/banken', b + '.vragen.js');
 let n = 0, vragen = 0, beelden = 0, fotos = 0;
 for (const naam of fs.readdirSync(path.join(map, 'dias')).filter(f => f.endsWith('.dias.js'))) {
   if (!/\bbank\s*:/.test(fs.readFileSync(path.join(map, 'dias', naam), 'utf8'))) continue;
   for (const r of laad(path.join(map, 'dias', naam), 'PRESENTATIELAB').filter(r => r.bank)) {
     n++;
     assert(index.includes(`dias/${naam}`), naam + ' staat niet in index.html');
-    const bank = laad(path.join(site, 'toetslab/banken', r.bank + '.vragen.js'), 'TOETSLAB').find(b => b.id === r.bank);
+    const bank = laad(bankpad(r.bankBestand || r.bank), 'TOETSLAB', (r.bankVoor || []).map(bankpad)).find(b => b.id === r.bank);
     assert(bank, r.id + ': vragenbank ' + r.bank + ' niet gevonden');
     for (const l of r.leerdoelen) {
       assert(bank.leerdoelen.some(x => x.id === l.id), `${r.id}: leerdoel ${l.id} staat niet in de bank`);

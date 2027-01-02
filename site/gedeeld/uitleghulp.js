@@ -192,14 +192,15 @@
   }
 
   /* Geeft de stap-ID terug waar de leerling was toen hij via een hulplink naar een ander lab ging (hoogstens een uur geleden). */
+  /* Anders de stap uit de link: ?tab=uitleg&stap=<stap-ID>. De presentaties openen zo een lab bij de goede stap. */
   function hervat() {
+    const q = new URLSearchParams(location.search).get('stap'), uitLink = q && /^[a-z][\w-]*$/i.test(q) ? q : null;
     try {
       const r = JSON.parse(sessionStorage.getItem(SLEUTEL) || 'null');
-      if (!r) return null;
-      if (r.pad !== location.pathname) return null;
+      if (!r || r.pad !== location.pathname) return uitLink;
       sessionStorage.removeItem(SLEUTEL);
-      return r.id && Date.now() - r.tijd < 36e5 ? r.id : null;
-    } catch (e) { return null; }
+      return r.id && Date.now() - r.tijd < 36e5 ? r.id : uitLink;
+    } catch (e) { return uitLink; }
   }
 
   /* Alles weer dicht: voor een pagina die een ander onderdeel laadt met dezelfde stap-ID's (Grammatica: alles). */
