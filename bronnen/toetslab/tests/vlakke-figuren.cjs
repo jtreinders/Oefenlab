@@ -46,10 +46,12 @@ function oracle(q){
   }
 }
 // Metadata en zelfstandige generatie voor elk aangeboden jaar/niveau.
-assert.equal(bank.vragen.length,36);
-assert.deepEqual(json(bank.vragen.reduce((s,q)=>(s[q.rtti]=(s[q.rtti]||0)+1,s),{})),{R:8,T1:16,T2:8,I:4});
+// Losse vragen (bij1, bij2, ...) hebben geen generator en vallen buiten het orakel.
+const families=bank.vragen.filter(q=>q.genereer);
+assert.equal(families.length,36);
+assert.deepEqual(json(families.reduce((s,q)=>(s[q.rtti]=(s[q.rtti]||0)+1,s),{})),{R:8,T1:16,T2:8,I:4});
 let generated=0,oracles=0,mutations=0;
-for(const t of bank.vragen){
+for(const t of families){
   assert.equal(t.niv[0],'vmbo-gt');assert([1,2,3].includes(t.moeilijkheid));assert(t.p>0&&t.vaard&&t.ftag);
   const variants=new Set();
   for(const jaar of t.jaren)for(const niv of t.niv)for(let i=0;i<1000;i++){
@@ -80,10 +82,10 @@ assert.equal(warnings.length,0);
 const rng=c.window.ToetslabMeetkunde.toeval;
 for(let mask=0;mask<64;mask++){
   c.window.ToetslabMeetkunde.toeval=()=>{let at=0;const r={int(a,b){return (mask>>((at++)%6))&1?b:a},kies(a){return a[this.int(0,a.length-1)]}};return r;};
-  for(const t of bank.vragen){const q=c.window.TOETSLAB.genereer(t,0);assert.equal(q.generatiePogingen,1,t.id);const expected=oracle(q);if(expected!=null)near(q.a,expected);}
+  for(const t of families){const q=c.window.TOETSLAB.genereer(t,0);assert.equal(q.generatiePogingen,1,t.id);const expected=oracle(q);if(expected!=null)near(q.a,expected);}
 }
 c.window.ToetslabMeetkunde.toeval=rng;
-for(const t of bank.vragen.filter(t=>t.type==='bereken')){
+for(const t of families.filter(t=>t.type==='bereken')){
   const q=c.window.TOETSLAB.genereer(t,1),bad=json(q);bad.formule[0]=[q.doel,'=','0'];assert.equal(t.valideer(bad),false);
   const badVars=json(q),k=Object.keys(badVars.vars)[0];badVars.vars[k]+=1;assert.equal(t.valideer(badVars),false);
 }
@@ -91,7 +93,7 @@ for(const t of bank.vragen.filter(t=>t.type==='bereken')){
 const t=bank.vragen.find(t=>t.id==='vf-o03'),a=c.window.TOETSLAB.genereer(t,42),b=c.window.TOETSLAB.genereer(t,42);
 a.geometrie.punten[0][0]=999;a.vars.l=999;assert.notEqual(b.geometrie.punten[0][0],999);assert.notEqual(b.vars.l,999);
 const score=run('score'),good=q=>q.type==='getal'?String(q.a):{f:q.formule[0],in:Object.fromEntries(Object.entries(q.vars).map(([k,v])=>[k,String(v)])),a:String(q.a),e:q.eenheid};
-for(const t of bank.vragen){
+for(const t of families){
   const q=c.window.TOETSLAB.genereer(t,12345);
   if(!['getal','bereken'].includes(q.type))continue;
   const v=good(q);assert.equal(score(q,v).pt,q.p,`${q.id}: eigen antwoord`);

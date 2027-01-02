@@ -6,7 +6,7 @@
 (function(){
 const L=['../wiskunde/getaltheorie.html?tab=oefen','Oefen dit bij Getaltheorie'];
 TOETSLAB.add({
- id:'getaltheorie', vak:'wiskunde', titel:"Getaltheorie", jaren:[5,6], niveaus:['vwo'],
+ id:'getaltheorie', soorten:true, vak:'wiskunde', titel:"Getaltheorie", jaren:[5,6], niveaus:['vwo'],
  omschrijving:"Talstelsels, modulorekenen, het algoritme van Euclides, ax + by = c, inversen, de Chinese reststelling en de stellingen van Fermat en Euler.",
  leerdoelen:[
   {id:'stelsels',t:'Je kunt een getal omzetten tussen grondtal 10 en een ander grondtal, zoals binair en hexadecimaal.',lab:L},
@@ -147,7 +147,13 @@ TOETSLAB.add({
   {ld:'fermat',type:'jo',q:'Juist of onjuist? 17 is een priemgetal, 25 niet.',rij:[['6¹⁶ ≡ 1 (mod 17)',true],['6¹⁷ ≡ 1 (mod 17)',false],['φ(25) = 24',false]],uitleg:'Bij een priemgetal p geldt a tot de macht p − 1 ≡ 1. Dan is 6¹⁷ ≡ 6. En φ(25) = 20, want 25 is geen priemgetal.',rtti:'R',id:'get26-2',familie:'get26'},
   {ld:'fermat',type:'jo',q:'Juist of onjuist? 13 is een priemgetal, 9 niet.',rij:[['3¹² ≡ 1 (mod 13)',true],['3¹³ ≡ 1 (mod 13)',false],['φ(9) = 8',false]],uitleg:'Bij een priemgetal p geldt a tot de macht p − 1 ≡ 1. Dan is 3¹³ ≡ 3. En φ(9) = 6, want 9 is geen priemgetal.',rtti:'R',id:'get26-3',familie:'get26'},
   {ld:'fermat',type:'jo',q:'Juist of onjuist? 11 is een priemgetal, 9 niet.',rij:[['6¹⁰ ≡ 1 (mod 11)',true],['6¹¹ ≡ 1 (mod 11)',false],['φ(9) = 8',false]],uitleg:'Bij een priemgetal p geldt a tot de macht p − 1 ≡ 1. Dan is 6¹¹ ≡ 6. En φ(9) = 6, want 9 is geen priemgetal.',rtti:'R',id:'get26-4',familie:'get26'},
-  {ld:'fermat',type:'jo',q:'Juist of onjuist? 7 is een priemgetal, 21 niet.',rij:[['4⁶ ≡ 1 (mod 7)',true],['4⁷ ≡ 1 (mod 7)',false],['φ(21) = 20',false]],uitleg:'Bij een priemgetal p geldt a tot de macht p − 1 ≡ 1. Dan is 4⁷ ≡ 4. En φ(21) = 12, want 21 is geen priemgetal.',rtti:'R',id:'get26-5',familie:'get26'}
+  {ld:'fermat',type:'jo',q:'Juist of onjuist? 7 is een priemgetal, 21 niet.',rij:[['4⁶ ≡ 1 (mod 7)',true],['4⁷ ≡ 1 (mod 7)',false],['φ(21) = 20',false]],uitleg:'Bij een priemgetal p geldt a tot de macht p − 1 ≡ 1. Dan is 4⁷ ≡ 4. En φ(21) = 12, want 21 is geen priemgetal.',rtti:'R',id:'get26-5',familie:'get26'},
+ {id:'bij1',rtti:"I",ld:"stelsels",type:"mc",q:"Hoe zie je aan een binair getal meteen of het even is?",opts:["Het laatste cijfer is 0.", "Het eerste cijfer is 1.", "Het heeft een even aantal cijfers.", "Het heeft een even aantal enen."],a:0,uitleg:"Alle plekken behalve de laatste zijn een veelvoud van 2 waard: 2, 4, 8, … Alleen de laatste plek is 1 waard."},
+ {id:'bij2',rtti:"I",ld:"modulo",type:"mc",q:"Een getal en de som van zijn cijfers hebben dezelfde rest bij delen door 9. Waarom?",opts:["10 ≡ 1 (mod 9), dus elke macht van 10 heeft rest 1", "9 is het grootste cijfer", "10 is relatief priem met 9 en dus een veelvoud", "dat klopt alleen bij getallen onder de 100"],a:0,uitleg:"347 = 3 · 100 + 4 · 10 + 7. Omdat 100 en 10 allebei rest 1 hebben, is dat ≡ 3 + 4 + 7 (mod 9)."},
+ {id:'bij3',rtti:"I",ld:"euclides",type:"mc",q:"Twee opeenvolgende gehele getallen hebben altijd ggd 1. Waarom?",opts:["Een deler van allebei deelt ook hun verschil, en dat is 1.", "Een van de twee is altijd een priemgetal.", "Een van de twee is altijd even.", "Hun product is altijd even."],a:0,uitleg:"Deelt d zowel n als n + 1, dan deelt d ook (n + 1) − n = 1. Dus d = 1."},
+ {id:'bij4',rtti:"I",ld:"dio",type:"mc",q:"Je hebt alleen munten van 6 en 9 euro. Je mag ook wisselgeld terugkrijgen in deze munten. Welke bedragen kun je betalen?",opts:["alle veelvouden van 3", "alle bedragen boven 15 euro", "alle veelvouden van 54", "alle hele bedragen"],a:0,uitleg:"Je zoekt 6x + 9y = c, en negatief mag (wisselgeld). Dat lukt precies als ggd(6, 9) = 3 een deler is van c."},
+ {id:'bij5',rtti:"I",ld:"inverse",type:"mc",q:"Je rekent modulo een priemgetal p. Welke getallen van 1 tot en met p − 1 hebben een inverse?",opts:["allemaal", "alleen de oneven getallen", "alleen 1 en p − 1", "alleen de priemgetallen"],a:0,uitleg:"Een priemgetal heeft alleen delers 1 en p. Elk getal onder p heeft dus ggd 1 met p, en daarom een inverse."},
+ {id:'bij6',rtti:"I",ld:"crt",type:"mc",q:"Waarom kun je niet altijd een getal vinden met een gegeven rest bij 4 én een gegeven rest bij 6?",opts:["4 en 6 hebben allebei deler 2, dus de resten kunnen elkaar tegenspreken.", "4 en 6 zijn te klein.", "6 is groter dan 4.", "4 · 6 = 24 is geen priemgetal."],a:0,uitleg:"De rest bij 4 vertelt of het getal even is, en de rest bij 6 ook. Zeggen ze iets anders, dan bestaat het getal niet."}
  ]
 });
 })();

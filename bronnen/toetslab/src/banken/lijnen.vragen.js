@@ -6,7 +6,7 @@
 (function(){
 const L=['../wiskunde/lijnenlab.html?tab=oefen','Oefen dit bij Lijnen en stelsels'];
 TOETSLAB.add({
- id:'lijnen', vak:'wiskunde', titel:"Lineaire functies", jaren:[3], niveaus:['havo'],
+ id:'lijnen', soorten:true, vak:'wiskunde', titel:"Lineaire functies", jaren:[3], niveaus:['havo'],
  omschrijving:"Functiewaarden, formule van een lijn, snijpunten, px + qy = r en stelsels.",
  leerdoelen:[
   {id:'fw',t:'Je kunt functiewaarden berekenen.',lab:L},
@@ -84,8 +84,13 @@ TOETSLAB.add({
   {ld:'stelsel',type:'getal',q:'Los op met vrijmaken en invullen: x + 2y = 5 en 3x + 4y = 11. Wat is y?',a:2,tol:0.05,uitleg:'Maak x vrij: x = 5 − 2y. Vul in en los op: y = 2, en dan x = 1.',rtti:'T1',fouten:[[1,'Dat is x.']],id:'lij13-5',familie:'lij13'},
  {id:'bij1',rtti:"T1",ld:"assen",type:"mc",q:"Waar snijdt de grafiek van f(x) = 4x − 7 de y-as?",opts:["in (0, −7)", "in (−7, 0)", "in (0, 4)", "in (1,75; 0)"],a:0,uitleg:"Vul x = 0 in: f(0) = −7."},
  {id:'bij2',rtti:"T2",ld:"assen",type:"getal",q:"De lijn y = −2x + 8 vormt met de assen een driehoek. Bereken de oppervlakte.",reken:true,a:16,tol:0.16,eenheid:"",uitleg:"De snijpunten zijn (4, 0) en (0, 8). De oppervlakte is ½ · 4 · 8 = 16."},
- {id:'bij3',rtti:"T1",ld:"snij",type:"mc",q:"Wat weet je van de lijnen y = 3x + 2 en y = 3x − 5?",opts:["Ze zijn evenwijdig en hebben geen snijpunt.", "Ze snijden elkaar op de y-as.", "Ze snijden elkaar in (3, 0).", "Ze vallen samen."],a:0,uitleg:"De hellingsgetallen zijn gelijk en de startgetallen niet."},
- {id:'bij4',rtti:"T2",ld:"snij",type:"getal",q:"Taxi A kost € 4 plus € 2 per km. Taxi B kost € 7 plus € 1,50 per km. Bij hoeveel km kosten ze evenveel?",reken:true,a:6,tol:0.06,eenheid:"km",uitleg:"4 + 2x = 7 + 1,5x geeft 0,5x = 3, dus x = 6 km."}
+ {id:'bij3',rtti:"I",ld:"snij",type:"mc",q:"Wat weet je van de lijnen y = 3x + 2 en y = 3x − 5?",opts:["Ze zijn evenwijdig en hebben geen snijpunt.", "Ze snijden elkaar op de y-as.", "Ze snijden elkaar in (3, 0).", "Ze vallen samen."],a:0,uitleg:"De hellingsgetallen zijn gelijk en de startgetallen niet."},
+ {id:'bij4',rtti:"T2",ld:"snij",type:"getal",q:"Taxi A kost € 4 plus € 2 per km. Taxi B kost € 7 plus € 1,50 per km. Bij hoeveel km kosten ze evenveel?",reken:true,a:6,tol:0.06,eenheid:"km",uitleg:"4 + 2x = 7 + 1,5x geeft 0,5x = 3, dus x = 6 km."},
+ {id:'bij5',rtti:"T2",ld:"form",type:"mc",q:"Ligt het punt (10, 32) op de lijn door (0, 2) en (4, 14)?",opts:["Ja, want de lijn is y = 3x + 2.", "Nee, want de lijn is y = 3x + 2.", "Nee, want 10 is geen veelvoud van 4.", "Dat kun je alleen zien in een tekening."],a:0,uitleg:"a = (14 − 2) : 4 = 3 en b = 2. Bij x = 10 hoort 3 · 10 + 2 = 32. Het punt ligt op de lijn."},
+ {id:'bij6',rtti:"I",ld:"stelsel",type:"mc",q:"Een stelsel bestaat uit 2x + y = 5 en 4x + 2y = 10. Hoeveel oplossingen zijn er?",opts:["oneindig veel", "geen", "precies één", "precies twee"],a:0,uitleg:"De tweede vergelijking is twee keer de eerste. Het is dus dezelfde lijn: elk punt op de lijn is een oplossing."},
+ {id:'bij7',rtti:"I",ld:"assen",type:"mc",q:"De lijn y = ax + b gaat door het tweede, derde en vierde kwadrant, dus niet rechtsboven. Wat weet je over a en b?",opts:["a < 0 en b < 0", "a > 0 en b < 0", "a < 0 en b > 0", "a > 0 en b > 0"],a:0,uitleg:"De lijn daalt, dus a is negatief. Hij snijdt de y-as onder de oorsprong, anders komt hij ook rechtsboven. Dus b is ook negatief."},
+ {id:'bij8',rtti:"I",ld:"fw",type:"mc",q:"Een kaars van 20 cm wordt elk uur 2,5 cm korter. Voor de lengte geldt L = 20 − 2,5t. Voor welke t kun je deze formule gebruiken?",opts:["van t = 0 tot en met t = 8", "voor elke t", "van t = 0 tot en met t = 20", "alleen voor hele uren"],a:0,uitleg:"Na 20 : 2,5 = 8 uur is de kaars op. Daarna geeft de formule een negatieve lengte, en dat kan niet."},
+ {id:'bij9',rtti:"I",ld:"pqr",type:"mc",q:"Voor een feest koop je x flessen van € 2 en y zakken van € 3. Je geeft precies € 30 uit: 2x + 3y = 30. Waarom kan y niet oneven zijn?",opts:["3y is dan oneven, en 30 − 3y kun je dan niet door 2 delen.", "Een oneven aantal zakken is altijd te duur.", "x moet groter zijn dan y.", "De lijn heeft alleen even punten."],a:0,uitleg:"Je koopt hele flessen. 30 − 3y moet dus even zijn, en dat kan alleen als y even is."}
  ]
 });
 })();

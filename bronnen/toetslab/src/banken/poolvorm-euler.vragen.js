@@ -6,7 +6,7 @@
 (function(){
 const L=['../wiskunde/poolvorm-euler.html?tab=oefen','Oefen dit bij Poolvorm en Euler'];
 TOETSLAB.add({
- id:'poolvorm-euler', vak:'wiskunde', titel:"Poolvorm en Euler", jaren:[5,6], niveaus:['vwo'],
+ id:'poolvorm-euler', soorten:true, vak:'wiskunde', titel:"Poolvorm en Euler", jaren:[5,6], niveaus:['vwo'],
  omschrijving:"Poolvorm r · e^(iφ), de formule van Euler, vermenigvuldigen en delen in poolvorm, De Moivre en n-de-machtswortels.",
  leerdoelen:[
   {id:'pool',t:'Je kunt een complex getal omzetten naar poolvorm r · e^(iφ) en terug naar a + bi.',lab:L},
@@ -67,7 +67,14 @@ TOETSLAB.add({
   {ld:'wortel',type:'getal',q:'De oplossingen van z⁴ = 1 liggen op een cirkel. Hoeveel graden liggen twee buren uit elkaar?',a:90.0,tol:0.06,uitleg:'Er zijn 4 oplossingen, gelijk verdeeld over 360°: 360° : 4 = 90°.',rtti:'T1',eenheid:'°',fouten:[[4,'Deel 360° door 4.']],id:'poo10-4',familie:'poo10'},
   {ld:'wortel',type:'getal',q:'De oplossingen van z⁶ = −1 liggen op een cirkel. Hoeveel graden liggen twee buren uit elkaar?',a:60.0,tol:0.06,uitleg:'Er zijn 6 oplossingen, gelijk verdeeld over 360°: 360° : 6 = 60°.',rtti:'T1',eenheid:'°',fouten:[[6,'Deel 360° door 6.']],id:'poo10-5',familie:'poo10'},
  {id:'bij1',rtti:"T1",ld:"maal",type:"mc",q:"Bereken 2e^(i·π/4) · 5e^(i·π/2).",opts:["10e^(i·3π/4)", "7e^(i·3π/4)", "10e^(i·π²/8)", "10e^(i·π/4)"],a:0,uitleg:"Vermenigvuldig de moduli: 2 · 5 = 10. Tel de argumenten op: π/4 + π/2 = 3π/4."},
- {id:'bij2',rtti:"T2",ld:"maal",type:"mc",q:"Wat gebeurt er met een punt z als je het deelt door e^(i·π/3)?",opts:["Het draait 60° rechtsom en de afstand tot 0 blijft gelijk.", "Het draait 60° linksom.", "De afstand tot 0 wordt 3 keer zo klein.", "Het wordt gespiegeld in de x-as."],a:0,uitleg:"De modulus van e^(i·π/3) is 1. Bij delen trek je het argument af."}
+ {id:'bij2',rtti:"T2",ld:"maal",type:"mc",q:"Wat gebeurt er met een punt z als je het deelt door e^(i·π/3)?",opts:["Het draait 60° rechtsom en de afstand tot 0 blijft gelijk.", "Het draait 60° linksom.", "De afstand tot 0 wordt 3 keer zo klein.", "Het wordt gespiegeld in de x-as."],a:0,uitleg:"De modulus van e^(i·π/3) is 1. Bij delen trek je het argument af."},
+ {id:'bij3',rtti:"I",ld:"euler",type:"mc",q:"Waarom geldt |e^(iφ)| = 1 voor elke hoek φ?",opts:["omdat cos²φ + sin²φ = 1", "omdat e⁰ = 1", "omdat φ altijd kleiner is dan 1", "omdat e^(iφ) een reëel getal is"],a:0,uitleg:"e^(iφ) = cos φ + i · sin φ. De modulus is √(cos²φ + sin²φ) = √1 = 1. Het punt ligt dus altijd op de eenheidscirkel."},
+ {id:'bij4',rtti:"I",ld:"wortel",type:"mc",q:"Je telt alle zes oplossingen van z⁶ = 1 bij elkaar op. Wat komt eruit?",opts:["0", "1", "6", "6i"],a:0,uitleg:"De punten liggen regelmatig op de eenheidscirkel. Bij elk punt hoort het punt er recht tegenover. Samen geeft elk paar 0."},
+ {id:'bij5',rtti:"I",ld:"macht",type:"mc",q:"Waarom kun je (1 + i)²⁰ beter in poolvorm uitrekenen dan met haakjes?",opts:["Je hoeft alleen de modulus tot de macht 20 te doen en de hoek keer 20.", "Met haakjes krijg je een ander antwoord.", "Haakjes uitwerken mag niet bij complexe getallen.", "In poolvorm valt de i altijd weg."],a:0,uitleg:"(√2)²⁰ = 1024 en 20 · 45° = 900°, dat is 180°. Dus (1 + i)²⁰ = −1024. Met haakjes vind je hetzelfde, maar met veel meer werk."},
+ {id:'bij6',rtti:"I",ld:"pool",type:"mc",q:"Hoeveel waarden van φ passen bij z = 2 in de vorm 2 · e^(iφ)?",opts:["oneindig veel", "één", "twee", "geen"],a:0,uitleg:"Bij φ = 0 klopt het. Maar elke hele ronde erbij geeft hetzelfde punt: 2π, 4π, −2π, enzovoort. Daardoor heeft een wortel ook meer uitkomsten."},
+ {id:'bij7',rtti:"I",ld:"maal",type:"mc",q:"z ligt op de eenheidscirkel. Wat is 1 : z?",opts:["het spiegelbeeld van z in de reële as", "het punt recht tegenover z", "hetzelfde punt als z", "een punt buiten de eenheidscirkel"],a:0,uitleg:"z = e^(iφ), dus 1 : z = e^(−iφ). De hoek krijgt een minteken en de afstand blijft 1. Dat is spiegelen in de reële as."},
+ {id:'bij8',rtti:"I",ld:"wortel",type:"mc",q:"Een van de oplossingen van z⁴ = w is 3i. Welke getallen horen er ook bij?",opts:["3, −3 en −3i", "alleen −3i", "3 en −3, maar niet −3i", "dat hangt af van w"],a:0,uitleg:"De vier oplossingen liggen 90° uit elkaar op dezelfde afstand tot 0. Draai 3i steeds 90°: −3, −3i en 3."},
+ {id:'bij9',rtti:"T2",ld:"macht",type:"mc",q:"(r · e^(i·20°))ⁿ ligt op de negatieve reële as. Wat is de kleinste positieve n?",opts:["9", "18", "4", "20"],a:0,uitleg:"De hoek wordt n · 20°. Die moet 180° zijn, dus n = 9."}
  ]
 });
 })();
