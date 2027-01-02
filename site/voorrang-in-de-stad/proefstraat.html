@@ -2,8 +2,8 @@
 <html lang="nl">
 <head>
 <meta charset="utf-8">
-<title>Proefstraat Mispellaan – het verkeersspel in een nieuwe stijl | Oefenlab</title>
-<meta name="description" content="Proef: fiets door de Mispellaan in Groningen en vergelijk de nieuwe tekenstijl met het gewone verkeersspel.">
+<title>Proefstraten – het verkeersspel in een nieuwe stijl | Oefenlab</title>
+<meta name="description" content="Proef: fiets door de Mispellaan of de Magnusstraat in Groningen en vergelijk de nieuwe tekenstijl met het gewone verkeersspel.">
 <meta name="robots" content="noindex, nofollow">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 </head>
@@ -17,7 +17,7 @@
     try {
       const r = await fetch('index.html'), t = r.ok ? await r.text() : '';
       if (t.includes('src="app.js')) {
-        const kop = '<title>Proefstraat Mispellaan | Oefenlab</title>';
+        const kop = '<title>Proefstraten | Oefenlab</title>';
         const uit = t.replace(/<title>[\s\S]*?<\/title>/, kop).replace('</body>', '<script type="module" src="proefstraat.js"><\/script></body>');
         document.open(); document.write(uit); document.close(); return;
       }
