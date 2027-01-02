@@ -211,3 +211,27 @@ OBIT wordt niet afgeleid uit RTTI en speelt geen rol bij leerlingselectie.
 Het werkblad onder toetslab/matrijs/ neemt vaste meerkeuzevragen en open
 vragen zonder figuren over en bewaart docentwijzigingen in een eigen
 werkdocument. Het bestaande bankformaat wordt niet omgezet.
+
+WETEN, TOEPASSEN OF INZICHT (proef, 2 januari 2027)
+---------------------------------------------------
+Leerlingen zien geen RTTI, maar drie woorden. Die volgen uit het veld rtti:
+R = Weten, T1 en T2 = Toepassen, I = Inzicht. Er is geen apart veld.
+
+Beantwoord deze vragen op volgorde en stop bij de eerste ja:
+1. Staat het antwoord in de uitleg van het lab?                     Weten (R)
+2. Is duidelijk welke regel, formule of begrip je moet gebruiken?   Toepassen (T1, of T2 bij een nieuwe situatie)
+3. Moet je zelf een verband leggen dat niet in de uitleg staat?     Inzicht (I)
+
+- De vraagvorm telt niet. Een meerkeuzevraag kan inzicht zijn, en een open vraag kan weten zijn.
+  "Leg uit waarom ..." is Weten als de uitleg die reden letterlijk geeft.
+- De soort zegt niet hoe moeilijk een vraag is. Een lastig feit blijft Weten.
+- Lees dus altijd eerst de uitleg van het lab, niet alleen de vraag.
+- Nieuwe getallen in dezelfde som maken er geen inzicht van.
+
+Voorbeelden:
+  Weten      Hoe zijn de apparaten in een groep aangesloten?
+  Toepassen  Een waterkoker van 2300 W staat aan op 230 V. Hoe groot is de stroomsterkte?
+  Inzicht    De automaat schakelt uit zodra je de mixer aanzet, ook als al het andere uit staat. Wat is er aan de hand?
+
+Alleen banken die zo zijn nagelopen staan in DENKBANKEN (src/engine.js). Alleen daar zien
+leerlingen de soort en kunnen ze erop kiezen, in de toets en in het oefenblad in Word.
