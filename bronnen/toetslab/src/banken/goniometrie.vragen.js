@@ -6,7 +6,7 @@
 (function(){
 const L=['../wiskunde/goniometrielab.html?tab=oefen','Oefen dit bij Sinus, cosinus, tangens'];
 TOETSLAB.add({
- id:'goniometrie', vak:'wiskunde', titel:"Goniometrie", jaren:[3], niveaus:['havo'],
+ id:'goniometrie', soorten:true, vak:'wiskunde', titel:"Goniometrie", jaren:[3], niveaus:['havo'],
  omschrijving:"Zijden benoemen, hellingen, tangens, sinus, cosinus en hoeken berekenen, ook in de ruimte.",
  leerdoelen:[
   {id:'zijden',t:'Je kunt overstaande en aanliggende rechthoekszijde en schuine zijde aanwijzen.',lab:L},
@@ -81,7 +81,13 @@ TOETSLAB.add({
   {ld:'sincos',type:'getal',q:'Driehoek ABC is gelijkbenig met AC = BC = 8 en ∠A = ∠B = 65°. Bereken AB op één decimaal.',a:6.8,tol:0.051,uitleg:'Teken de hoogtelijn CD. AD = cos 65° × 8 ≈ 3,38. AB = 2 × AD ≈ 6,8.',rtti:'T1',fouten:[[3.4,'Dat is AD, de helft van AB.']],id:'gon13-4',familie:'gon13'},
   {ld:'sincos',type:'getal',q:'Driehoek ABC is gelijkbenig met AC = BC = 8 en ∠A = ∠B = 35°. Bereken AB op één decimaal.',a:13.1,tol:0.051,uitleg:'Teken de hoogtelijn CD. AD = cos 35° × 8 ≈ 6,55. AB = 2 × AD ≈ 13,1.',rtti:'T1',fouten:[[6.6,'Dat is AD, de helft van AB.']],id:'gon13-5',familie:'gon13'},
  {id:'bij1',rtti:"T1",ld:"ruimte",type:"mc",q:"Balk ABCD.EFGH heeft grondvlak ABCD. Je wilt ∠GAC berekenen. Welke driehoek gebruik je?",opts:["driehoek ACG met een rechte hoek bij C", "driehoek ABG met een rechte hoek bij A", "driehoek ABC met een rechte hoek bij C", "driehoek AGE met een rechte hoek bij G"],a:0,uitleg:"CG staat loodrecht op het grondvlak, dus ook op AC."},
- {id:'bij2',rtti:"T2",ld:"ruimte",type:"getal",q:"In balk ABCD.EFGH is AB = 6 en BF = 6. Bereken ∠FAB.",reken:true,a:45,tol:0.45,eenheid:"°",uitleg:"In driehoek ABF is ∠B = 90°. tan ∠FAB = 6 : 6 = 1, dus de hoek is 45°."}
+ {id:'bij2',rtti:"T2",ld:"ruimte",type:"getal",q:"In balk ABCD.EFGH is AB = 6 en BF = 6. Bereken ∠FAB.",reken:true,a:45,tol:0.45,eenheid:"°",uitleg:"In driehoek ABF is ∠B = 90°. tan ∠FAB = 6 : 6 = 1, dus de hoek is 45°."},
+ {id:'bij3',rtti:"I",ld:"sincos",type:"mc",q:"Sara berekent sin A = 1,2. Hoe weet je meteen dat dit fout is?",opts:["De schuine zijde is het langst, dus de verhouding is kleiner dan 1.", "Een sinus is altijd een heel getal.", "Een sinus is altijd groter dan 2.", "Een sinus moet je in graden geven."],a:0,uitleg:"sin A = overstaand : schuin. Overstaand is korter dan schuin, dus de uitkomst blijft onder 1."},
+ {id:'bij4',rtti:"I",ld:"tan",type:"mc",q:"In een rechthoekige driehoek is tan A = 1. Wat weet je nu over de driehoek?",opts:["De twee rechthoekszijden zijn even lang.", "Alle zijden zijn even lang.", "Hoek A is 1°.", "De schuine zijde is 1 lang."],a:0,uitleg:"Overstaand : aanliggend = 1, dus die zijden zijn even lang. Hoek A is dan 45°."},
+ {id:'bij5',rtti:"I",ld:"helling",type:"mc",q:"Een weg heeft een helling van 100%. Hoe loopt die weg?",opts:["schuin omhoog onder een hoek van 45°", "recht omhoog, onder een hoek van 90°", "schuin omhoog onder een hoek van 100°", "vlak"],a:0,uitleg:"100% betekent: evenveel omhoog als opzij. Dan is tan α = 1 en α = 45°."},
+ {id:'bij6',rtti:"I",ld:"sincos",type:"mc",q:"In een rechthoekige driehoek is hoek C recht. Waarom is sin A altijd gelijk aan cos B?",opts:["De zijde tegenover A ligt tegen B aan.", "Hoek A en hoek B zijn altijd even groot.", "Sinus en cosinus zijn twee namen voor hetzelfde.", "De rechthoekszijden zijn altijd even lang."],a:0,uitleg:"BC is overstaand vanuit A en aanliggend vanuit B. In beide gevallen deel je BC door de schuine zijde AB."},
+ {id:'bij7',rtti:"I",ld:"hoek",type:"mc",q:"Een ladder staat tegen een muur. Je zet de voet dichter bij de muur. Wat gebeurt er met de hoek tussen ladder en grond, en met de cosinus van die hoek?",opts:["De hoek wordt groter en de cosinus kleiner.", "De hoek en de cosinus worden allebei groter.", "De hoek wordt kleiner en de cosinus groter.", "De hoek en de cosinus worden allebei kleiner."],a:0,uitleg:"De ladder staat steiler, dus de hoek wordt groter. De aanliggende zijde wordt korter en de ladder blijft even lang, dus de cosinus wordt kleiner."},
+ {id:'bij8',rtti:"I",ld:"ruimte",type:"mc",q:"In een kubus maakt de lichaamsdiagonaal een hoek met het grondvlak. Je neemt een kubus met ribben die twee keer zo lang zijn. Wat gebeurt er met de hoek?",opts:["Die blijft gelijk.", "Die wordt twee keer zo groot.", "Die wordt kleiner.", "Dat hangt af van de lengte van de ribben."],a:0,uitleg:"Alle lengtes worden twee keer zo groot. De verhouding overstaand : aanliggend blijft gelijk, dus de hoek ook."}
  ]
 });
 })();

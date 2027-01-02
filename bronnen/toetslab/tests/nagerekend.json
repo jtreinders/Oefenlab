@@ -331,7 +331,8 @@
   "bij1": "50 * 4.18 * 80 / 1000",
   "bij4": "40 * 1500 / 60 / 1000",
   "bij6": "-4 + 10",
-  "bij7": "15 / 5"
+  "bij7": "15 / 5",
+  "bij13": "0.3 / 0.12"
  },
  "lastechniek": {
   "bij4": "1.2 * 500",
@@ -631,7 +632,23 @@
  "koude-oorlog": {
   "bij4": "4500 / 9"
  },
+ "cellen": {
+  "bij6": "12 / (400 / 100)"
+ },
  "interbellum": {
   "bij2": "1000 / 250"
+ },
+ "wereldsteden-vs": {
+  "bij5": "12 - 1",
+  "bij7": "(30 / 5) ** 2"
+ },
+ "hoe-nederland-ontstond": {
+  "bij6": "2.5 * 1000"
+ },
+ "continenten-op-drift": {
+  "bij11": "45 / 1.5 / 10"
+ },
+ "gereedschap": {
+  "bij3": "4 * (200 + 2)"
  }
 }

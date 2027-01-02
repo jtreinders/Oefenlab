@@ -163,7 +163,9 @@ LABNAAM={'parabolenlab':'Parabolen','pythagoraslab':'Stelling van Pythagoras','g
  'eenhedenlab':'Afronden en omrekenen','oppervlaktelab':'Oppervlakte','procentenlab':'Procenten','kanslab':'Kans'}
 
 # Banken die zijn nagelopen op Weten, Toepassen en Inzicht (zie LEESMIJ.txt van de banken)
-SOORTEN={'procenten'}
+# Nagelopen banken met de verbeterde codes per familie: {bank: {familie: 'R'|'T1'|'T2'|'I'}}. Een bank in dit bestand krijgt soorten:true.
+# voeg_vragen_toe.py vult het met soort() en klaar(). De code geldt voor alle versies van de familie en gaat vóór de code in de generator.
+SOORTEN=json.loads((pathlib.Path(__file__).resolve().parent/'soorten.json').read_text(encoding='utf-8'))
 
 def schrijf(B,varianten=None,kop='',check=False,meta=None):
     """varianten: {(bank-id, vraagnummer): [vraag-dict, ...]} extra versies van dezelfde familie.
@@ -175,14 +177,16 @@ def schrijf(B,varianten=None,kop='',check=False,meta=None):
         pad=m.get('pad',f'../wiskunde/{lab}.html'); naam=m.get('naam',LABNAAM.get(lab,lab[0].upper()+lab[1:-3]+'lab')); oefen=m.get('oefen','?tab=oefen')
         LAB=f"['{pad}{oefen}','Oefen dit bij {naam}']"
         ld=',\n'.join(f"  {{id:'{i}',t:{js_(t)},lab:L}}" for i,t,_ in lds)
-        vs=[]
+        vs=[]; codes=SOORTEN.get(bid,{})
+        weg=set(codes)-{f'{bid[:3]}{k}' for k in range(1,len(vragen)+1)}
+        if weg: raise SystemExit(f'soorten.json: {bid} kent {sorted(weg)} niet')
         for k,v in enumerate(vragen,1):
             fam=f'{bid[:3]}{k}'; extra=varianten.get((bid,k),[])
-            v=dict(v); v['id']=fam
+            v=dict(v); v['id']=fam; v.update(rtti=codes[fam]) if fam in codes else None
             if extra: v['familie']=fam
             vs.append('  '+js_(v))
             for j,w in enumerate(extra,2):
-                w=dict(w); w['id']=f'{fam}-{j}'; w['familie']=fam
+                w=dict(w); w['id']=f'{fam}-{j}'; w['familie']=fam; w.update(rtti=codes[fam]) if fam in codes else None
                 vs.append('  '+js_(w))
         js=("/* Vragenbank: "+titel+" (wiskunde, "+m.get('doelgroep','havo/vwo leerjaar 3')+")\n"
             "   Eigen vragen bij "+m.get('naam',LABNAAM.get(lab,lab[0].upper()+lab[1:]))+". Velden: zie banken/LEESMIJ.txt. Geen hoofdstuknummers en geen tekst uit de methode.\n"

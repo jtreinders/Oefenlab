@@ -6,7 +6,7 @@ const src=path.resolve(__dirname,'../src'),warnings=[];
 const c=vm.createContext({window:{addEventListener(){}},document:{querySelector(){}},console:{warn(...x){warnings.push(x)},error(...x){throw Error(x.join(' '))}},localStorage:{getItem(){return null}}});
 for(const file of ['engine.js',...fs.readdirSync(src+'/modellen').sort().map(x=>'modellen/'+x),...fs.readdirSync(src+'/banken').filter(x=>x.endsWith('.js')).map(x=>'banken/'+x)])vm.runInContext(fs.readFileSync(path.join(src,file),'utf8'),c,{filename:file});
 const B=c.window.TOETSLAB.banken.find(b=>b.id==='krachten'),K=c.window.ToetslabKrachten,clone=x=>JSON.parse(JSON.stringify(x)),score=vm.runInContext('score',c),close=(a,b,t=1e-6)=>assert(Number.isFinite(a)&&Number.isFinite(b)&&Math.abs(a-b)<=t,`${a} != ${b}`);
-assert.equal(B.vragen.length,56);assert.deepEqual(clone(B.vragen.reduce((s,q)=>(s[q.rtti]=(s[q.rtti]||0)+1,s),{})),{R:12,I:8,T1:24,T2:12});
+assert.equal(B.vragen.length,56);assert.deepEqual(clone(B.vragen.reduce((s,q)=>(s[q.rtti]=(s[q.rtti]||0)+1,s),{})),{R:7,I:5,T1:30,T2:14});
 const numbers=s=>(s.replace(/−/g,'-').match(/[-+]?\d+(?:[.,]\d+)?/g)||[]).map(s=>Number(s.replace(',','.')));
 const vecSum=vs=>[vs.reduce((s,v)=>s+v[0],0),vs.reduce((s,v)=>s+v[1],0)];
 function drawnSupports(fig){
