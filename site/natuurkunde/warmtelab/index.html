@@ -74,6 +74,7 @@
 
   <details class="card docent uitklap">
     <summary>Voor de docent: model en bronnen</summary>
+    <p><b>Presentatie.</b> Bij dit lab hoort een <a href="../../presentatielab/index.html#warmte">presentatie voor het digibord</a>. Je kunt hem ook downloaden als PowerPoint.</p>
     <p><b>Leerstof.</b> Syllabus NaSk1 vmbo (warmte) en de Binas van elk niveau. Vmbo-basis heeft geen warmteformule: op basisniveau oefen je begrippen, warmtetransport, isoleren en smelten zonder te rekenen. Vmbo-kgt: tabel 10 nr. 1 (Q = m · c · (T<sub>e</sub> − T<sub>b</sub>)) en nr. 2 (Q<sub>op</sub> = Q<sub>af</sub>), c in J/(g·K) uit tabel 15 en 16. Havo/vwo: tabel 35C4 (Q = c · m · ΔT, warmtestroom P = λ · A · ΔT / d alleen havo, smeltwarmte in kolom <i>overige</i>), 35A4 (E<sub>ch</sub> = r<sub>V</sub> · V), c uit tabel 8 en 11, smeltwarmte van ijs 334 · 10³ J/kg (tabel 11), Gronings aardgas 32 · 10⁶ J/m³ (tabel 28B). Dezelfde waarden als in Rekenen met formules.</p>
     <p><b>Verdieping.</b> Soortelijke warmte (en dus Q = m · c · ΔT en Q<sub>op</sub> = Q<sub>af</sub>) is geen examenstof NaSk1 (besluit JT, 14-12-2026). Op vmbo staan de onderdelen <i>Opwarmen</i>, <i>Warmte berekenen</i>, <i>Terugrekenen</i> en <i>Warmte uitwisselen</i>, de rekenregels in Vrij proberen en de bijbehorende uitlegstappen er daarom met het label <i>Verdieping, geen examenstof NaSk1</i>.</p>
     <p><b>Model.</b> Opwarmen zonder warmteverlies: T = T<sub>b</sub> + P · t / (m · c). Water kookt bij 100 °C, alcohol bij 78 °C. Mengen zonder verlies. De warmtegeleidingscoëfficiënten (glas 0,93, baksteen 0,6, piepschuim 0,035 W/(m·K)) staan in de opgave, zoals in Rekenen met formules.</p>
@@ -729,8 +730,10 @@ const WALK=[
   {id:'debiet',t:'Debiet',min:'hv',p:'Het <b>debiet</b> is het volume dat per seconde langskomt: <b>Q = V / t</b>, in m³/s. In een buis met doorsnede A schuift het water elke seconde een stuk v op. Dan is <b>Q = A · v</b>. Let op: deze Q is geen warmte.',b:{scene:'leiding',dcm:8,v:.5}},
   {id:'debiet-smal',t:'Een smallere buis',min:'hv',p:'Wordt de buis smaller, dan blijft het debiet <b>gelijk</b>: er lekt niets weg. De doorsnede is kleiner, dus het water stroomt daar <b>sneller</b>. Half zo wijd is een 4 keer zo kleine doorsnede en een 4 keer zo grote snelheid.',b:{scene:'leiding',dcm:8,v:.4,smal:true}},
 ];
-let WS=Math.max(0,(+zoek.get('stap')||1)-1),SPEEL=null;
+let WS=0,SPEEL=null;
 const walk=()=>WALK.filter(w=>!w.min||K.vanaf(NIV,w.min));
+/* ?stap= is een nummer of het id van een stap (Presentaties gebruikt het id) */
+{const s=zoek.get('stap');WS=Math.max(0,+s?s-1:walk().findIndex(w=>w.id===s));}
 const UITZ_TEKST=()=>`Hoeveel langer iets wordt, hangt af van de stof, de lengte en de temperatuurstijging. ${isHV()?`<b>${K.formule('uitzetten',NIV)}</b>. Koper heeft α = 17 · 10⁻⁶ K⁻¹. Een leiding van 30 m die 50 K warmer wordt: ΔL = 17 · 10⁻⁶ · 30 · 50 = 0,0255 m = 25,5 mm.`:'Eén meter koper wordt 1,7 mm langer als het 100 °C warmer wordt. Een leiding van 30 m wordt dan 30 · 1,7 = 51 mm langer. Wordt hij maar 50 °C warmer, dan is het de helft: 25,5 mm.'}`;
 const pTekst=w=>w.id==='uitzetting-berekenen'?UITZ_TEKST():w.t==='Warmte berekenen'?`Hoeveel warmte nodig is, hangt af van de massa, de stof en de temperatuurstijging: <b>${K.formule('warmte',NIV)}</b> (Binas ${K.BINAS.warmte[NIV]}). Voorbeeld: ${isHV()?'0,5 kg water van 20 naar 60 °C: Q = 4,18 · 10³ · 0,5 · 40 = 83 600 J.':'500 g water van 20 naar 60 °C: Q = 500 · 4,18 · 40 = 83 600 J.'}`:w.id==='soortelijke-warmte'&&isHV()?w.p.replace('1 gram','1 kilogram'):w.p;
 function renderUitleg(){

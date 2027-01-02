@@ -4,7 +4,7 @@
    of plaatje in de dia gezet. Past een dia niet, dan wordt de letter kleiner.
    - titels, tekst, opsommingen, sommen en tabellen blijven tekst (met sub- en superscript);
    - grafieken en tekeningen worden een scherp plaatje met alternatieve tekst;
-   - een live lab wordt een link;
+   - een bewegend beeld uit een lab wordt een plaatje met een link; een heel live lab wordt een link;
    - stap voor stap tonen bestaat in PowerPoint niet: alles staat meteen op de dia. Het antwoord
      op een vraag komt op een eigen, volgende dia en in de notities, alleen als de gebruiker
      "Antwoorden opnemen" kiest.
@@ -60,6 +60,7 @@
 .pptx-host .dia-lab a,.pptx-host .live a{font-size:1em}
 .pptx-host .klasopties{margin:0;gap:.25em}
 .pptx-host .klasopties li{padding:.2em .6em}
+.pptx-host .klasopties li>span{flex:1}
 .pptx-host .dia ol.doelen{max-width:none;padding-left:2em}
 .pptx-host .pptx-tweekolom{display:grid;grid-template-columns:1fr 1fr;gap:0 2.5em;align-items:start}
 .pptx-host .klasgoed{border-color:var(--ol-good,#17703f);border-width:2px}
@@ -98,11 +99,11 @@
     return new Promise((ok, fout) => { const f = new FileReader(); f.onload = () => ok(f.result); f.onerror = fout; f.readAsDataURL(b); });
   };
   const laadBeeld = src => new Promise((ok, fout) => { const i = new Image(); i.onload = () => ok(i); i.onerror = () => fout(new Error('beeld')); i.src = src; });
-  async function svgPng(svg, w, h) {
+  async function svgPng(svg, w, h, letter) {   /* letter: lettertype in het plaatje (een eigen lettertype laadt daar niet) */
     const kopie = svg.cloneNode(true), van = [svg, ...svg.querySelectorAll('*')], naar = [kopie, ...kopie.querySelectorAll('*')];
     van.forEach((el, i) => {
       const cs = getComputedStyle(el);
-      naar[i].setAttribute('style', STIJL.map(p => p + ':' + cs.getPropertyValue(p)).join(';'));
+      naar[i].setAttribute('style', STIJL.map(p => p + ':' + (letter && p === 'font-family' ? letter : cs.getPropertyValue(p))).join(';'));
     });
     kopie.setAttribute('xmlns', 'http://www.w3.org/2000/svg');
     kopie.setAttribute('width', w); kopie.setAttribute('height', h);
@@ -431,5 +432,5 @@
     document.body.appendChild(a); a.click(); a.remove();
     setTimeout(() => URL.revokeObjectURL(a.href), 10000);
   }
-  window.PresentatiePptx = { maak, download };
+  window.PresentatiePptx = { maak, download, svgPng, dataUrl };
 })();

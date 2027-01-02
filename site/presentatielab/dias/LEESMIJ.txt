@@ -77,3 +77,22 @@ beide laden pas bij een klik). Zo komt een dia in PowerPoint terecht:
 Een dia die niet past, krijgt een kleinere letter. Houd een dia daarom kort: liever twee dia's
 dan één volle. Controleer na een nieuwe presentatie of een nieuwe dia-vorm:
   python3 bronnen/presentatielab/tests/pptx-browser.py --beeld <id>
+
+
+UIT HET LAB EN DE VRAGENBANK (sinds 2-1-2027, voorbeeld: warmte.dias.js)
+Zo staat leerstof maar op één plek. Verandert het lab of de vragenbank, dan verandert de presentatie mee.
+Gebruik dit voor nieuwe presentaties; in het dia-bestand staat dan alleen de korte tekst voor op het bord.
+
+  bank:'id'                  de vragenbank (toetslab/banken/<id>.vragen.js). Laadt pas als de presentatie opengaat.
+  leerdoelen:[{id:'x'}]      alleen het id: de tekst komt uit de bank
+  lab:[pad, tekst]           (mag weg) één link naar het lab voor alle leerdoelen, voor de slotdia
+  niveaus:[['kb','vmbo kader','vmbo-kgt']]   niveaucode van het lab, naam, niveaucode van de bank
+  lv:['kb','gt']             (mag weg) alleen voor deze niveaus
+  {ld:'x', bankvraag:'wt03'} een vraag uit de bank als klasvraag, met uitleg bij het antwoord. Soorten: mc, getal, jo.
+                             titel mag erbij, anders staat er "Vraag aan de klas".
+  beeld:{lab:'../map/index.html', stap:'id', alt:'wat je ziet'}
+                             het bewegende beeld van één uitlegstap uit een lab, naast de tekst. In PowerPoint en HTML
+                             wordt het een plaatje met een link. wacht:1500 = later het plaatje maken (in milliseconden).
+                             Het lab moet een .viewer-card met een .stage en een svg hebben (LABSTIJL.md) en bij ?stap=
+                             het id van een stap begrijpen; zie de regel met zoek.get('stap') in natuurkunde/warmtelab/index.html.
+Controle: node bronnen/presentatielab/tests/bron.cjs
