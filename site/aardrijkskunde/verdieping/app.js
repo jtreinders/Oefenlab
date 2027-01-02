@@ -19,7 +19,9 @@ const themas = {
   landschappen: ['Landschappen', 'Rivier, kust, gletsjer en bodem'], weer: ['Weer en klimaat', 'Weer en klimaatverandering'],
   bevolking: ['Bevolking', 'Bevolking en verhuizen'], handel: ['Wereldhandel', 'Grondstoffen en wereldhandel']
 };
-const gevraagd = Object.hasOwn(proeven, query.get('proef')) ? query.get('proef') : null;
+// ?stap=weer-druk (uit Presentaties) opent de proef waar die uitlegstap bij hoort.
+const uitStap = (query.get('stap') || '').split('-')[0];
+const gevraagd = [query.get('proef'), uitStap].find(id => Object.hasOwn(proeven, id)) || null;
 const thema = gevraagd ? Object.keys(themas).find(id => themas[id][0] === proeven[gevraagd].group)
   : Object.hasOwn(themas, query.get('thema')) ? query.get('thema') : 'landschappen';
 // Zo leer je dit: alleen de link van het gekozen thema blijft staan.

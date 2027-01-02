@@ -105,6 +105,7 @@ Gebruik dit voor nieuwe presentaties; in het dia-bestand staat dan alleen de kor
                              staven, een schema). Zonder deel komt alleen de eerste svg of canvas op de dia. Zie labdeel.js.
                              Een ouder lab zonder .viewer-card (zoals Cellen) heeft deel nodig, bijvoorbeeld '#u-fig>svg'.
                              Een foto uit het lab komt zo zonder bron op de dia: gebruik daarvoor liever foto.
+                             bron:'Kaart: maker (CC BY 4.0)' = bronvermelding naast de link, bijvoorbeeld bij een topografische kaart.
   foto:{src:'../map/foto.jpg', w:960, h:640, alt:'wat je ziet', bron:'Foto: maker, CC BY 4.0'}
                              een foto naast de tekst, met de bron eronder. Gebruik eerst de foto's die al op de site staan.
 Aantal klasvragen: niet meer dan bij warmte.dias.js. Liever een extra dia met een beeld (besluit JT 2-1-2027).
