@@ -1,0 +1,50 @@
+/* Presentatie Bevolking (aardrijkskunde). Leerdoelen en vragen komen uit de vragenbank, de bewegende beelden uit het lab.
+   Hier staat alleen de korte tekst voor op het bord. Uitleg over de opbouw: LEESMIJ.txt, onder "Uit het lab en de vragenbank". */
+(function () {
+var b = function (stap, alt, hulp, deel) { return { lab: '../aardrijkskunde/bevolkingslab/index.html', stap: stap, alt: alt, hulp: hulp, deel: deel }; };
+PRESENTATIELAB.add({
+  id: 'bevolking', vak: 'aardrijkskunde', titel: 'Bevolking', jaren: [2, 3, 4, 5], bank: 'bevolking', toets: 'bevolking',
+  lab: ['../aardrijkskunde/bevolkingslab/index.html?tab=oefen', 'Oefen bij Bevolking'],
+  omschrijving: 'Een bevolkingspiramide lezen, groei berekenen, vergrijzing en voorspellen. Met bewegende piramides uit het lab.',
+  niveaus: [['gt','vmbo gl/tl','vmbo-gt'],['hv','havo/vwo','havo']],
+  leerdoelen: [{ id: 'piramide' }, { id: 'natuurlijk' }, { id: 'migratie' }, { id: 'groei' }, { id: 'vergrijzing' }, { id: 'cohort' }, { id: 'voorspellen' }],
+  dias: [
+    { ld: 'piramide', titel: 'Een bevolkingspiramide', stap: true, punten: ['Links de <b>mannen</b>, rechts de <b>vrouwen</b>', 'Elke rij is een leeftijdsgroep.', 'De <b>jongsten</b> staan onderaan.'],
+      beeld: b('bv-piramide', 'Een bevolkingspiramide met een brede onderkant en een smalle top.', '', '#pyramid-view') },
+    { ld: 'piramide', titel: 'Lees een rij af', stap: true, punten: ['Kijk naar de groep <b>65–69 jaar</b>.', 'Tel mannen en vrouwen bij elkaar op.'],
+      beeld: b('bv-aflezen', 'Een bevolkingspiramide in procenten. De rij 65 tot 69 jaar is gemarkeerd.', '', '#pyramid-view') },
+    { ld: 'piramide', titel: 'Percentages', stap: true, punten: ['Denk aan 100 bolletjes: samen alle inwoners.', '3% mannen en 4% vrouwen is samen <b>7%</b>.'],
+      beeld: b('bv-aflezen', 'Honderd bolletjes zijn honderd inwoners. Drie mannen en vier vrouwen krijgen een kleur.', 'bevolking-honderd') },
+    { ld: 'piramide', bankvraag: 'bij1' },
+    { ld: 'natuurlijk', titel: 'Natuurlijke groei', stap: true, punten: ['<b>Geboorten min sterfgevallen</b>', 'Meer sterfte dan geboorten?', 'Dan is er een <b>sterfteoverschot</b>.'],
+      beeld: b('bv-natuurlijk', 'Een bevolkingspiramide met veel mensen van middelbare leeftijd en weinig kinderen.', '', '#pyramid-view') },
+    { ld: 'natuurlijk', titel: 'Zo reken je het uit', stap: true, tekst: '300 geboorten en 410 sterfgevallen', som: [['natuurlijke groei = 300 − 410', '', ''], ['= <b>−110</b>', '', 'Het minteken betekent: een afname.']] },
+    { ld: 'natuurlijk', titel: 'Waar komen de baby’s vandaan?', stap: true, punten: ['Twee dorpen met <b>evenveel</b> inwoners', 'In dorp A wonen meer jonge vrouwen.', 'Daar worden meer kinderen geboren.'],
+      beeld: b('bv-geboorte', 'Twee dorpen met evenveel inwoners. In dorp A wonen meer jonge vrouwen en worden meer baby’s geboren.', 'bevolking-dorpen') },
+    { ld: 'natuurlijk', bankvraag: 'bij9' },
+    { ld: 'migratie', titel: 'Migratie', stap: true, punten: ['<b>Immigratie</b>: mensen komen erbij.', '<b>Emigratie</b>: mensen vertrekken.', 'Vooral mensen van 20 tot 35 jaar verhuizen.'],
+      beeld: b('bv-migratie', 'Een bevolkingspiramide waarin de groep van 25 tot 29 jaar is gemarkeerd.', '', '#pyramid-view') },
+    { ld: 'migratie', titel: 'Het migratiesaldo', stap: true, tekst: 'Er komen 200 mensen en er vertrekken 340.', som: [['saldo = immigratie − emigratie', '', ''], ['= 200 − 340', '', ''], ['= <b>−140</b>', '', 'Er vertrekken meer mensen dan er komen.']] },
+    { ld: 'migratie', bankvraag: 'bv12' },
+    { ld: 'groei', titel: 'Vier stromen samen', stap: true, tabel: { kop: ['Erbij', 'Eraf'], rijen: [['geboorten', 'sterfgevallen'], ['immigranten', 'emigranten']] } },
+    { ld: 'groei', titel: 'Totale groei', stap: true, tekst: '400 geboorten, 350 sterfgevallen, 600 immigranten, 500 emigranten', som: [['natuurlijke groei = 400 − 350 = 50', '', ''], ['migratiesaldo = 600 − 500 = 100', '', ''], ['totale groei = 50 + 100 = <b>150</b>', '', '']] },
+    { ld: 'groei', bankvraag: 'bv16' },
+    { ld: 'vergrijzing', titel: 'Vergrijzing en ontgroening', stap: true, punten: ['<b>Vergrijzing</b>: het aandeel ouderen stijgt.', '<b>Ontgroening</b>: het aandeel jongeren daalt.', 'Vaak gebeurt het tegelijk.'],
+      beeld: b('bv-vergrijzing', 'Een bevolkingspiramide met een brede bovenkant. De rij 65 tot 69 jaar is gemarkeerd.', '', '#pyramid-view') },
+    { ld: 'vergrijzing', titel: 'Aantal of aandeel?', stap: true, punten: ['De klas groeit van 20 naar 30 leerlingen.', 'Er komt één leerling met een bril bij.', 'Het <b>aantal</b> stijgt, maar het <b>aandeel</b> daalt.'],
+      beeld: b('bv-vergrijzing', 'Een klas groeit van 20 naar 30 leerlingen. Er komt één leerling met een bril bij.', 'bevolking-klas') },
+    { ld: 'vergrijzing', titel: 'Een aandeel berekenen', stap: true, tekst: '5000 inwoners, 1250 zijn 65 jaar of ouder.', som: [['1250 : 5000 = 0,25', '', ''], ['0,25 × 100% = <b>25%</b>', '', '']] },
+    { ld: 'vergrijzing', bankvraag: 'bv20' },
+    { ld: 'cohort', titel: 'Een cohort', stap: true, punten: ['Een groep uit <b>dezelfde geboortetijd</b>', 'Elk jaar schuift de groep omhoog.'],
+      beeld: b('bv-cohort', 'Een bevolkingspiramide waarin de groep van 10 tot 14 jaar gekleurd is en omhoog schuift.', '', '#pyramid-view') },
+    { ld: 'cohort', titel: 'Dezelfde mensen', stap: true, punten: ['Iemand verhuist of overlijdt: de groep wordt <b>kleiner</b>.', 'Komt er een immigrant van die leeftijd bij?', 'Die hoort niet bij de groep van eerst.'],
+      beeld: b('bv-cohort', 'Een groep van acht leerlingen wordt een jaar ouder. Eén verhuist. Een nieuwe leerling telt niet mee in de groep.', 'bevolking-klasfoto') },
+    { ld: 'cohort', bankvraag: 'bv24' },
+    { ld: 'voorspellen', titel: 'Een prognose', stap: true, punten: ['Je kiest eerst <b>aannames</b>: geboorte, sterfte en migratie.', 'Andere aannames geven een andere uitkomst.'],
+      beeld: b('bv-prognose', 'Twee bevolkingspiramides op basis van verschillende aannames.', '', '#pyramid-view') },
+    { ld: 'voorspellen', titel: 'Waarom is het onzeker?', stap: true, punten: ['Spaar je 5 of 8 euro per week?', 'In het begin scheelt het weinig.', 'Hoe verder vooruit, hoe <b>groter</b> het verschil.'],
+      beeld: b('bv-prognose', 'Een grafiek met twee lijnen die uit elkaar lopen: 5 euro of 8 euro sparen per week.', 'bevolking-sparen') },
+    { ld: 'voorspellen', bankvraag: 'bij7' },
+  ]
+});
+})();

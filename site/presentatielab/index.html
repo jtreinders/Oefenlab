@@ -156,6 +156,34 @@ window.PRESENTATIELAB = { reeksen: [], add: function (r) {
 <script src="dias/zuren-basen.dias.js"></script>
 <script src="dias/krachten.dias.js"></script>
 <script src="dias/warmte.dias.js"></script>
+<script src="dias/zuid-amerika.dias.js"></script>
+<script src="dias/zeestromen.dias.js"></script>
+<script src="dias/wereldsteden-vs.dias.js"></script>
+<script src="dias/weer-en-klimaat.dias.js"></script>
+<script src="dias/waterbeheer.dias.js"></script>
+<script src="dias/waterbalans.dias.js"></script>
+<script src="dias/vulkanen.dias.js"></script>
+<script src="dias/voetafdruk.dias.js"></script>
+<script src="dias/van-berg-tot-zandkorrel.dias.js"></script>
+<script src="dias/randstad-en-wijk.dias.js"></script>
+<script src="dias/politiek-en-democratie.dias.js"></script>
+<script src="dias/platentektoniek.dias.js"></script>
+<script src="dias/nieuws-en-media.dias.js"></script>
+<script src="dias/landschapszones.dias.js"></script>
+<script src="dias/landschappen.dias.js"></script>
+<script src="dias/kaarten-lezen.dias.js"></script>
+<script src="dias/hoogwater.dias.js"></script>
+<script src="dias/hoe-nederland-ontstond.dias.js"></script>
+<script src="dias/grondstoffen-en-wereldhandel.dias.js"></script>
+<script src="dias/grondstof-tot-product.dias.js"></script>
+<script src="dias/globalisering.dias.js"></script>
+<script src="dias/gesteentekringloop.dias.js"></script>
+<script src="dias/fronten-en-klimaatverandering.dias.js"></script>
+<script src="dias/energietransitie.dias.js"></script>
+<script src="dias/demografische-transitie-en-verstedelijking.dias.js"></script>
+<script src="dias/de-stad.dias.js"></script>
+<script src="dias/continenten-op-drift.dias.js"></script>
+<script src="dias/bevolking.dias.js"></script>
 <script src="dias/verlichting-en-revolutie.dias.js"></script>
 <script src="dias/tweede-wereldoorlog.dias.js"></script>
 <script src="dias/tijdvakken.dias.js"></script>
@@ -310,7 +338,7 @@ const $ = (s, r = document) => r.querySelector(s);
 const $$ = (s, r = document) => Array.from(r.querySelectorAll(s));
 const esc = s => String(s == null ? '' : s).replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
 const nl = v => typeof v === 'number' ? v.toLocaleString('nl-NL', Math.abs(v) < 0.1 ? { maximumSignificantDigits: 3 } : {}) : v;
-const VAKNAAM = { wiskunde: 'Wiskunde', natuurkunde: 'Natuurkunde', scheikunde: 'Scheikunde', biologie: 'Biologie', aardrijkskunde: 'Aardrijkskunde', engels: 'Engels', geschiedenis: 'Geschiedenis' };
+const VAKNAAM = { wiskunde: 'Wiskunde', natuurkunde: 'Natuurkunde', scheikunde: 'Scheikunde', biologie: 'Biologie', aardrijkskunde: 'Aardrijkskunde', engels: 'Engels', geschiedenis: 'Geschiedenis', maatschappijleer: 'Maatschappijleer' };
 const R = window.PRESENTATIELAB.reeksen;
 const app = $('#app');
 
@@ -513,7 +541,7 @@ function beeldUrl(b) {
 }
 function labBeeldBlok(b) {
   const url = esc(beeldUrl(b));
-  return `<div class="live labbeeld"><iframe title="${esc(b.alt)}" src="${url}" data-beeld${b.hulp ? `="${esc(b.hulp)}"` : ''}${b.deel ? ` data-deel="${esc(b.deel)}"` : ''}></iframe><a href="${url}">Open dit in het lab</a></div>`;
+  return `<div class="live labbeeld"><iframe title="${esc(b.alt)}" src="${url}" data-beeld${b.hulp ? `="${esc(b.hulp)}"` : ''}${b.deel ? ` data-deel="${esc(b.deel)}"` : ''}></iframe>${b.bron ? '<p style="margin:0">' : ''}<a href="${url}">Open dit in het lab</a>${b.bron ? `<span class="fotobron"> · ${esc(b.bron)}</span></p>` : ''}</div>`;
 }
 /* Wat op de dia komt: de extra animatie uit een hulpknop (b.hulp), of het beeld van de uitlegstap. */
 function zoekBeeld(d, hulp) {
@@ -656,6 +684,7 @@ async function samenPlaat(f, z, M, tekeningen) {
   return [uit.join(''), Math.round(r.width), Math.round(r.height)];
 }
 /* Een stilstaand plaatje van dat beeld, voor PowerPoint en HTML. Geeft een figuur, of null als het niet lukt. */
+const metBron = (figuur, bron) => figuur && Object.assign(figuur, { bron });
 async function momentopname(b, M) {
   const f = document.createElement('iframe');
   f.style.cssText = 'position:absolute;left:-20000px;top:0;width:900px;height:700px;border:0';
@@ -682,6 +711,12 @@ async function momentopname(b, M) {
       /* een 3D-beeld kan er pas later zijn dan de rest van het lab */
       for (let n = 0; n < 50 && z.vak; n++) { z.beeld = zoekBeeld(f.contentDocument).beeld; if (z.beeld && z.beeld.getBoundingClientRect().width > 60) break; await new Promise(ok => setTimeout(ok, 100)); }
     }
+    /* Staat er een foto in het vak van de tekening en de tekening ernaast (film in de aardrijkskundelabs)? Neem dan de grootste tekening. */
+    if (!z.beeld) {
+      const breed = x => x.getBoundingClientRect().width;
+      z.beeld = [...z.kaart.querySelectorAll('svg[viewBox],canvas')].filter(x => !x.parentElement.closest('svg')).sort((x, y) => breed(y) - breed(x))[0];
+      z.vak = null;
+    }
     if (z.beeld.tagName.toLowerCase() === 'canvas') return await canvasPlaat(f, z, plaat);
     const naast = b.hulp || !z.vak ? [] : [...z.vak.querySelectorAll('svg[viewBox]')].filter(x => !x.parentElement.closest('svg') && x.getBoundingClientRect().width > 60);
     if (naast.length > 1) { const [svg, w, h] = await samenPlaat(f, z, M, naast); return { viewBox: `0 0 ${w} ${h}`, svg, alt: b.alt, groot: true }; }
@@ -699,7 +734,7 @@ async function voorBestand(dias, M) {
   const werk = async () => {   /* vier beelden tegelijk, anders duurt een lange presentatie te lang */
     while (volgende < dias.length) {
       const i = volgende++, d = dias[i];
-      if (d.beeld) uit[i] = Object.assign({}, d, { beeld: null, figuur: await momentopname(d.beeld, M), lab: [beeldUrl(d.beeld), 'Bekijk dit bewegend in het lab'] });
+      if (d.beeld) uit[i] = Object.assign({}, d, { beeld: null, figuur: metBron(await momentopname(d.beeld, M), d.beeld.bron), lab: [beeldUrl(d.beeld), 'Bekijk dit bewegend in het lab'] });
     }
   };
   await Promise.all([werk(), werk(), werk(), werk()]);

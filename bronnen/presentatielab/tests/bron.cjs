@@ -40,7 +40,7 @@ for (const naam of fs.readdirSync(path.join(map, 'dias')).filter(f => f.endsWith
       if (d.foto) {
         fotos++;
         assert(fs.existsSync(path.resolve(map, d.foto.src)), `${waar}: foto ${d.foto.src} bestaat niet`);
-        assert(d.foto.alt && /(CC|publiek domein|geen bekende beperkingen|afbeeldingenbank van Oefenlab)/.test(d.foto.bron || ''), waar + ': beschrijving of bron van de foto ontbreekt');
+        assert(d.foto.alt && /(CC|publiek domein|geen bekende beperkingen|vrij te gebruiken|afbeeldingenbank van Oefenlab)/.test(d.foto.bron || ''), waar + ': beschrijving of bron van de foto ontbreekt');
       }
       if (d.beeld) {
         beelden++;

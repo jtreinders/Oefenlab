@@ -1,0 +1,53 @@
+/* Presentatie Fronten en klimaatverandering (aardrijkskunde). Leerdoelen en vragen komen uit de vragenbank, de bewegende beelden uit het lab.
+   Hier staat alleen de korte tekst voor op het bord. Uitleg over de opbouw: LEESMIJ.txt, onder "Uit het lab en de vragenbank". */
+(function () {
+var b = function (stap, alt, hulp, deel) { return { lab: '../aardrijkskunde/verdieping/index.html', stap: stap, alt: alt, hulp: hulp, deel: deel || (hulp ? undefined : '#scene') }; };
+PRESENTATIELAB.add({
+  id: 'fronten-en-klimaatverandering', vak: 'aardrijkskunde', titel: 'Fronten en klimaatverandering', jaren: [2, 3, 4], bank: 'fronten-en-klimaatverandering', toets: 'fronten-en-klimaatverandering',
+  lab: ['../aardrijkskunde/verdieping/index.html?thema=weer&tab=oefen', 'Oefen bij Fronten en klimaatverandering'],
+  omschrijving: 'Wind, warmtefront en koufront, het broeikaseffect en de stijgende zee. Met de bewegende beelden uit het lab.',
+  niveaus: [['gt','vmbo gl/tl','vmbo-gt'],['hv','havo/vwo','havo']],
+  leerdoelen: [{ id: 'druk' }, { id: 'front' }, { id: 'broeikas' }, { id: 'zee' }],
+  dias: [
+    { ld: 'druk', titel: 'Druk zet lucht in beweging', stap: true, punten: ['Lucht stroomt van <b>hoge</b> naar <b>lage</b> druk.', 'Dat is wind.'],
+      beeld: b('weer-druk', 'Een ballon loopt leeg. De lucht gaat van hoge naar lage druk.', 'verdieping-ballon') },
+    { ld: 'druk', titel: 'Hoe groter het verschil, hoe harder', stap: true, punten: ['<b>Isobaren</b>: lijnen met gelijke druk', 'Dicht bij elkaar: veel wind'] },
+    { ld: 'druk', titel: 'De wind buigt af', stap: true, punten: ['De aarde <b>draait</b>.'],
+      beeld: b('weer-druk', 'Een draaiende schijf. Een bal die recht rolt, lijkt af te buigen.', 'verdieping-draaimolen') },
+    { ld: 'druk', titel: 'Hoog en laag', stap: true, tabel: { kop: ['Gebied', 'De lucht', 'Weer'], rijen: [['hoge druk', 'daalt', 'vaak droog en zonnig'], ['lage druk', 'stijgt', 'vaak wolken en regen']] } },
+    { ld: 'druk', titel: 'Hogedrukgebied', stap: true, punten: ['Lucht <b>daalt</b> en warmt op.', 'Wolken lossen op.'],
+      beeld: b('weer-druk', 'Dalende lucht boven een vlak landschap. Er zijn maar een paar kleine wolken.') },
+    { ld: 'druk', bankvraag: 'bij2' },
+    { ld: 'front', titel: 'Een front', stap: true, punten: ['De <b>grens</b> tussen warme en koude lucht'] },
+    { ld: 'front', titel: 'Warmtefront', stap: true, punten: ['Warme lucht schuift <b>langzaam</b> omhoog.', 'Breed wolkendek, lang zachte regen'],
+      beeld: b('weer-warmtefront', 'Warme lucht glijdt schuin omhoog over koude lucht. Er hangt een breed wolkendek.') },
+    { ld: 'front', titel: 'Koufront', stap: true, punten: ['Koude lucht schuift <b>onder</b> de warme lucht.', 'Hoge wolken, korte felle buien'],
+      beeld: b('weer-koufront', 'Koude lucht duwt warme lucht snel omhoog. Er ontstaat een hoge buienwolk.') },
+    { ld: 'front', titel: 'Naast elkaar', stap: true, tabel: { kop: ['Front', 'Regen', 'Daarna'], rijen: [['warmtefront', 'lang en zacht', 'zachter'], ['koufront', 'kort en fel', 'kouder en helder']] } },
+    { ld: 'front', titel: 'Een aambeeld', stap: true, punten: ['Zo hoog kan een <b>buienwolk</b> worden.'],
+      foto: { src: '../natuurkunde/wolken-en-onweer/foto/aambeeld.webp', w: 960, h: 640, alt: 'Een hoge buienwolk met een platte top, als een aambeeld.', bron: 'Foto: Eulenjäger (CC BY-SA 3.0)' } },
+    { ld: 'front', bankvraag: 'fk10' },
+    { ld: 'broeikas', titel: 'De aarde in evenwicht', stap: true, punten: ['Zon geeft <b>energie</b>.', 'De aarde straalt evenveel uit.'],
+      beeld: b('klimaat-evenwicht', 'Twee grafieken van temperatuur en zeeniveau. De lijnen blijven vlak.') },
+    { ld: 'broeikas', titel: 'Een deken om de aarde', stap: true, punten: ['<b>Natuurlijk</b> broeikaseffect: zonder is het hier veel te koud.', '<b>Versterkt</b>: meer CO₂, een dikkere deken'],
+      beeld: b('klimaat-broeikasgas', 'Iemand onder een deken krijgt een extra deken en wordt warmer tot er een nieuw evenwicht is.', 'verdieping-deken') },
+    { ld: 'broeikas', titel: 'Waar komt het CO₂ vandaan?', stap: true, punten: ['Kolen, olie en gas <b>verbranden</b>'],
+      foto: { src: '../aardrijkskunde/energietransitie/foto/foto-01.webp', w: 960, h: 687, alt: 'Een grote centrale met hoge schoorstenen en koeltorens.', bron: 'Beeld: Pibwl (CC BY-SA 3.0)' } },
+    { ld: 'broeikas', titel: 'Bos kappen', stap: true, punten: ['Bomen slaan CO₂ op.', 'Bij verbranden komt het <b>vrij</b>.'],
+      foto: { src: '../aardrijkskunde/landschapszones/foto/kap.webp', w: 960, h: 720, alt: 'Boomstronken en omgevallen stammen liggen op de grond, met daarachter hoog bos.', bron: 'Beeld: Matt Zimmerman (CC BY 2.0)' } },
+    { ld: 'broeikas', titel: 'De temperatuur loopt op', stap: true,
+      beeld: b('klimaat-broeikasgas', 'Grafieken met een verdubbeling van CO₂. De temperatuur en de zeespiegel stijgen.') },
+    { ld: 'broeikas', bankvraag: 'fk12' },
+    { ld: 'zee', titel: 'Waardoor stijgt de zee?', stap: true, punten: ['Warm water <b>zet uit</b>.', '<b>Landijs</b> smelt.'],
+      beeld: b('klimaat-zee', 'Een klein pannetje is snel warm, een grote pan pas veel later.', 'verdieping-pan') },
+    { ld: 'zee', titel: 'De zee reageert langzaam', stap: true, punten: ['De temperatuur vlakt af, de zee stijgt <b>door</b>.'],
+      beeld: b('klimaat-zee', 'Grafieken over honderd jaar. De temperatuur vlakt af, de zeespiegel blijft stijgen.') },
+    { ld: 'zee', titel: 'Zeeijs of landijs?', stap: true, punten: ['Drijvend ijs maakt de zee bijna <b>niet</b> hoger.', 'IJs van het land wel.'],
+      foto: { src: '../aardrijkskunde/weerlab/beeld/assets/impressie-groenland.webp', w: 763, h: 508, alt: 'Een eindeloze vlakte van sneeuw en ijs.', bron: 'Beeld: afbeeldingenbank van Oefenlab (gemaakt met AI)' } },
+    { ld: 'zee', titel: 'Hoeveel in vijftig jaar?', stap: true, tekst: 'De zee stijgt 4 mm per jaar.', som: [['50 × 4 mm = 200 mm', '', ''], ['= <b>20 cm</b>', '', '']] },
+    { ld: 'zee', titel: 'Wat doen we eraan?', stap: true, punten: ['<b>Minder</b> broeikasgas', '<b>Aanpassen</b>: dijken, duinen en ruimte voor water'],
+      foto: { src: '../aardrijkskunde/hoogwater/foto/foto-09.webp', w: 960, h: 720, alt: 'Een schip voor het strand spuit met een grote boog een mengsel van zand en water naar de kust.', bron: 'Beeld: Nesjo (CC BY-SA 3.0)' } },
+    { ld: 'zee', bankvraag: 'fk17' },
+  ]
+});
+})();
