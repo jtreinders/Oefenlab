@@ -245,5 +245,6 @@ bestand de verbeterde codes en de nieuwe vragen, en draai voeg_vragen_toe.py:
   soort('I', 'eh16')
   open_('kortsluiting', 'I', ...)  # nieuwe vragen
   klaar()                          # zet soorten:true
-Bij de wiskundebanken staan de codes in de generator en de nagelopen banken in SOORTEN
-(wiskunde/banken.py). Alleen de losse vragen bij1, bij2, ... wijzig je met soort().
+Bij de wiskundebanken uit de generator zet voeg_vragen_toe.py de codes per familie in
+wiskunde/soorten.json. Draai daarna wiskunde/varianten.py en rekenen/maak.py. Schrijf bij een familie het id zonder
+volgnummer: par5 geldt ook voor par5-2, par5-3, ...

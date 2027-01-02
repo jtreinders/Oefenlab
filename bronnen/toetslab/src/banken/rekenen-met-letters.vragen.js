@@ -5,7 +5,7 @@
 (function(){
 const L=['../wiskunde/letterslab.html?tab=uitleg','Oefen dit bij Rekenen met letters'];
 TOETSLAB.add({
- id:'rekenen-met-letters', vak:'wiskunde', titel:'Rekenen met letters', jaren:[2], niveaus:['havo'],
+ id:'rekenen-met-letters', soorten:true, vak:'wiskunde', titel:'Rekenen met letters', jaren:[2], niveaus:['havo'],
  omschrijving:'Gelijksoortige termen, termen vermenigvuldigen, haakjes wegwerken, machten, breuken met letters en de wetenschappelijke notatie.',
  foutsoorten:{
   exp:{t:'Je haalt de regels voor machten door elkaar',tip:'Bij keer tel je de exponenten op: a³ · a⁴ = a⁷. Bij een macht van een macht vermenigvuldig je ze: (a³)² = a⁶. Bij plus blijft de exponent gelijk.'},
@@ -23,30 +23,30 @@ TOETSLAB.add({
  ],
  vragen:[
   /* termen */
-  {id:'rml01',rtti:'R',ld:'termen',type:'mc',q:'4p + 7p − 3p = …',opts:['8p','14p','8p³','11p − 3p'],a:0,uitleg:'Alle termen hebben p: 4 + 7 − 3 = 8.'},
+  {id:'rml01',rtti:'T1',ld:'termen',type:'mc',q:'4p + 7p − 3p = …',opts:['8p','14p','8p³','11p − 3p'],a:0,uitleg:'Alle termen hebben p: 4 + 7 − 3 = 8.'},
   {id:'rml02',rtti:'T1',ld:'termen',type:'mc',q:'5a + 2b − 2a + 4b = …',opts:['3a + 6b','9ab','7a + 6b','3a + 2b'],a:0,ftag:{1:'soort'},uitleg:'a-termen: 5 − 2 = 3. b-termen: 2 + 4 = 6.'},
   {id:'rml03',rtti:'T1',ld:'termen',type:'mc',q:'Welke formule kun je niet korter schrijven?',opts:['3a² + 2a','3a + 2a','4b − b','2ab + 5ab'],a:0,ftag:{1:'soort',2:'soort',3:'soort'},uitleg:'a² en a zijn niet gelijksoortig.'},
   {id:'rml04',rtti:'T2',ld:'termen',type:'mc',q:'2x² + 3x − x² + 4x = …',opts:['x² + 7x','8x³','x² + 7x²','3x² + 7x'],a:0,ftag:{1:'soort',2:'soort'},uitleg:'x²-termen: 2 − 1 = 1. x-termen: 3 + 4 = 7.'},
   /* product */
-  {id:'rml05',rtti:'R',ld:'product',type:'mc',q:'3a · 5b = …',opts:['15ab','8ab','15a + b','35ab'],a:0,uitleg:'Getallen keer elkaar: 3 · 5 = 15. Letters erachter.'},
+  {id:'rml05',rtti:'T1',ld:'product',type:'mc',q:'3a · 5b = …',opts:['15ab','8ab','15a + b','35ab'],a:0,uitleg:'Getallen keer elkaar: 3 · 5 = 15. Letters erachter.'},
   {id:'rml06',rtti:'T1',ld:'product',type:'mc',q:'4x · 2x = …',opts:['8x²','8x','6x²','42x'],a:0,ftag:{1:'exp'},uitleg:'x · x = x². 4 · 2 = 8.'},
   {id:'rml07',rtti:'T1',ld:'product',type:'mc',q:'−2a · 3ab = …',opts:['−6a²b','6a²b','−6ab','1a²b'],a:0,uitleg:'−2 · 3 = −6 en a · a · b = a²b.'},
   /* haakjes */
-  {id:'rml08',rtti:'R',ld:'haakjes',type:'mc',q:'a(b + 4) = …',opts:['ab + 4a','ab + 4','a + b + 4','4ab'],a:0,uitleg:'a keer b en a keer 4.'},
+  {id:'rml08',rtti:'T1',ld:'haakjes',type:'mc',q:'a(b + 4) = …',opts:['ab + 4a','ab + 4','a + b + 4','4ab'],a:0,uitleg:'a keer b en a keer 4.'},
   {id:'rml09',rtti:'T1',ld:'haakjes',type:'mc',q:'−3(2p − 5) = …',opts:['−6p + 15','−6p − 15','6p − 15','−6p − 5'],a:0,uitleg:'−3 · −5 = +15.'},
   {id:'rml10',rtti:'T2',ld:'haakjes',type:'mc',q:'2(a + 3) − 4(a − 1) = …',opts:['−2a + 10','−2a + 2','6a + 10','−2a + 7'],a:0,uitleg:'2a + 6 − 4a + 4 = −2a + 10.'},
   {id:'rml11',rtti:'T1',ld:'haakjes',type:'mc',q:'2a(3a − b) = …',opts:['6a² − 2ab','6a − 2ab','5a² − 2ab','6a² − b'],a:0,ftag:{1:'exp'},uitleg:'2a · 3a = 6a² en 2a · −b = −2ab.'},
   /* machten */
-  {id:'rml12',rtti:'R',ld:'machten',type:'mc',q:'a⁵ · a² = …',opts:['a⁷','a¹⁰','2a⁷','a³'],a:0,ftag:{1:'exp'},uitleg:'Keer: exponenten optellen. 5 + 2 = 7.'},
+  {id:'rml12',rtti:'T1',ld:'machten',type:'mc',q:'a⁵ · a² = …',opts:['a⁷','a¹⁰','2a⁷','a³'],a:0,ftag:{1:'exp'},uitleg:'Keer: exponenten optellen. 5 + 2 = 7.'},
   {id:'rml13',rtti:'T1',ld:'machten',type:'mc',q:'(x⁴)³ = …',opts:['x¹²','x⁷','3x⁴','x⁶⁴'],a:0,ftag:{1:'exp'},uitleg:'Macht van een macht: 4 · 3 = 12.'},
   {id:'rml14',rtti:'T1',ld:'machten',type:'mc',q:'(3a)² = …',opts:['9a²','3a²','6a²','9a'],a:0,uitleg:'Ook 3 gaat tot de macht: 3² = 9.'},
   {id:'rml15',rtti:'T2',ld:'machten',type:'jo',q:'Juist of onjuist?',rij:[['b³ + b³ = 2b³',true],['b³ + b³ = b⁶',false],['b³ · b³ = b⁶',true],['b² + b³ = b⁵',false]],p:2,ftag:'exp',uitleg:'Bij plus blijft de exponent gelijk. b² + b³ kun je niet korter schrijven.'},
   /* breuken */
-  {id:'rml16',rtti:'R',ld:'breuken',type:'mc',q:'2a/7 + 3a/7 = …',opts:['5a/7','5a/14','6a/7','5a²/7'],a:0,uitleg:'Gelijknamig: tel de tellers op, de noemer blijft.'},
+  {id:'rml16',rtti:'T1',ld:'breuken',type:'mc',q:'2a/7 + 3a/7 = …',opts:['5a/7','5a/14','6a/7','5a²/7'],a:0,uitleg:'Gelijknamig: tel de tellers op, de noemer blijft.'},
   {id:'rml17',rtti:'T1',ld:'breuken',type:'mc',q:'a/4 + a/2 = …',opts:['3a/4','2a/6','a/6','2a/4'],a:0,uitleg:'a/2 = 2a/4. 2a/4 + a/4 = 3a/4.'},
   {id:'rml18',rtti:'T2',ld:'breuken',type:'mc',q:'3a/2 · 4/a = …',opts:['6','12a/2a','6a','7/2'],a:0,uitleg:'12a/2a: a valt weg, 12 : 2 = 6.'},
   /* wetenschappelijke notatie */
-  {id:'rml19',rtti:'R',ld:'wetnot',type:'mc',q:'Hoe schrijf je 3 200 000 in de wetenschappelijke notatie?',opts:['3,2 · 10⁶','32 · 10⁵','3,2 · 10⁵','0,32 · 10⁷'],a:0,uitleg:'Het getal voor de 10-macht ligt tussen 1 en 10. De komma schuift 6 plaatsen.'},
+  {id:'rml19',rtti:'T1',ld:'wetnot',type:'mc',q:'Hoe schrijf je 3 200 000 in de wetenschappelijke notatie?',opts:['3,2 · 10⁶','32 · 10⁵','3,2 · 10⁵','0,32 · 10⁷'],a:0,uitleg:'Het getal voor de 10-macht ligt tussen 1 en 10. De komma schuift 6 plaatsen.'},
   {id:'rml20',rtti:'T1',ld:'wetnot',type:'mc',q:'Hoe schrijf je 0,0006 in de wetenschappelijke notatie?',opts:['6 · 10⁻⁴','6 · 10⁴','6 · 10⁻³','0,6 · 10⁻³'],a:0,uitleg:'De komma schuift 4 plaatsen naar rechts: exponent −4.'},
   {id:'rml21',rtti:'T2',ld:'wetnot',type:'mc',q:'(5 · 10³) · (4 · 10⁵) = …',opts:['2 · 10⁹','20 · 10⁸','2 · 10⁸','9 · 10⁸'],a:0,uitleg:'5 · 4 = 20 en 10³ · 10⁵ = 10⁸. 20 · 10⁸ = 2 · 10⁹.'},
   /* machten delen en formule omschrijven: gemaakt met bronnen/toetslab/wiskunde/aanvullingen.py */
@@ -55,7 +55,7 @@ TOETSLAB.add({
   {id:'rml22-3',familie:'rml22',ld:'machtdeel',type:'mc',q:'Herleid: 6a⁷ : 2a²',opts:['3a⁵','4a⁵','3a⁹'],a:0,uitleg:'Deel de getallen: 6 : 2 = 3. Trek de exponenten af: 7 − 2 = 5.',rtti:'T1'},
   {id:'rml22-4',familie:'rml22',ld:'machtdeel',type:'mc',q:'Herleid: 8a⁹ : 2a⁴',opts:['4a⁵','6a⁵','4a¹³'],a:0,uitleg:'Deel de getallen: 8 : 2 = 4. Trek de exponenten af: 9 − 4 = 5.',rtti:'T1'},
   {id:'rml22-5',familie:'rml22',ld:'machtdeel',type:'mc',q:'Herleid: 9a⁶ : 3a⁴',opts:['3a²','6a²','3a¹⁰'],a:0,uitleg:'Deel de getallen: 9 : 3 = 3. Trek de exponenten af: 6 − 4 = 2.',rtti:'T1'},
-  {id:'rml23',familie:'rml23',ld:'machtdeel',type:'getal',q:'Bereken 7⁰ + 3.',a:4,tol:0,uitleg:'7⁰ = 1, dus 1 + 3 = 4.',rtti:'R',fouten:[[3,'Een macht met exponent 0 is 1, niet 0.'],[10,'7⁰ is 1, niet 7.']]},
+  {id:'rml23',familie:'rml23',ld:'machtdeel',type:'getal',q:'Bereken 7⁰ + 3.',a:4,tol:0,uitleg:'7⁰ = 1, dus 1 + 3 = 4.',rtti:'T1',fouten:[[3,'Een macht met exponent 0 is 1, niet 0.'],[10,'7⁰ is 1, niet 7.']]},
   {id:'rml23-2',familie:'rml23',ld:'machtdeel',type:'getal',q:'Bereken 9⁰ + 8.',a:9,tol:0,uitleg:'9⁰ = 1, dus 1 + 8 = 9.',rtti:'R',fouten:[[8,'Een macht met exponent 0 is 1, niet 0.'],[17,'9⁰ is 1, niet 9.']]},
   {id:'rml23-3',familie:'rml23',ld:'machtdeel',type:'getal',q:'Bereken 6⁰ + 3.',a:4,tol:0,uitleg:'6⁰ = 1, dus 1 + 3 = 4.',rtti:'R',fouten:[[3,'Een macht met exponent 0 is 1, niet 0.'],[9,'6⁰ is 1, niet 6.']]},
   {id:'rml23-4',familie:'rml23',ld:'machtdeel',type:'getal',q:'Bereken 4⁰ + 4.',a:5,tol:0,uitleg:'4⁰ = 1, dus 1 + 4 = 5.',rtti:'R',fouten:[[4,'Een macht met exponent 0 is 1, niet 0.'],[8,'4⁰ is 1, niet 4.']]},
@@ -83,7 +83,13 @@ TOETSLAB.add({
  {id:'bij6',rtti:"T1",ld:"breuken",type:"mc",q:"Vereenvoudig 6ab/2a (a ≠ 0).",opts:["3b", "3ab", "4b", "3a"],a:0,uitleg:"6 : 2 = 3 en de a valt weg."},
  {id:'bij7',rtti:"T2",ld:"breuken",type:"mc",q:"2/x + 3/(2x) = …",opts:["7/(2x)", "5/(3x)", "5/(2x)", "6/(2x²)"],a:0,uitleg:"2/x = 4/(2x). 4/(2x) + 3/(2x) = 7/(2x)."},
  {id:'bij8',rtti:"T1",ld:"wetnot",type:"mc",q:"Welk getal is het grootst?",opts:["2 · 10⁷", "9 · 10⁶", "8,5 · 10⁶", "99 · 10⁵"],a:0,uitleg:"2 · 10⁷ = 20 miljoen. De andere zijn kleiner dan 10 miljoen."},
- {id:'bij9',rtti:"T2",ld:"wetnot",type:"mc",q:"(6 · 10⁸) : (2 · 10⁻³) = …",opts:["3 · 10¹¹", "3 · 10⁵", "4 · 10¹¹", "3 · 10⁻²⁴"],a:0,uitleg:"6 : 2 = 3 en 8 − −3 = 11."}
+ {id:'bij9',rtti:"T2",ld:"wetnot",type:"mc",q:"(6 · 10⁸) : (2 · 10⁻³) = …",opts:["3 · 10¹¹", "3 · 10⁵", "4 · 10¹¹", "3 · 10⁻²⁴"],a:0,uitleg:"6 : 2 = 3 en 8 − −3 = 11."},
+ {id:'bij10',rtti:"I",ld:"termen",type:"mc",q:"Mila zegt: 2a + 3b = 5ab. Hoe laat je met getallen zien dat dit fout is?",opts:["Neem a = 1 en b = 2: links 8, rechts 10.", "Neem a = 1 en b = 1: links 5, rechts 5.", "Neem a = 0 en b = 0: links 0, rechts 0.", "Dat kan niet met getallen."],a:0,uitleg:"Eén paar getallen met verschillende uitkomsten is genoeg: 2 + 6 = 8 en 5 · 1 · 2 = 10. Soms komt er toevallig hetzelfde uit, zoals bij 1 en 1."},
+ {id:'bij11',rtti:"I",ld:"haakjes",type:"mc",q:"Denk aan een getal. Doe er 3 bij, maal 2, min 6, en deel door 2. Waarom krijg je altijd je eigen getal terug?",opts:["(2(a + 3) − 6) : 2 = a", "(2a + 3 − 6) : 2 = a", "2(a + 3 − 6) : 2 = a", "Dat is toeval: het werkt alleen bij even getallen."],a:0,uitleg:"2(a + 3) − 6 = 2a + 6 − 6 = 2a. Deel door 2 en er blijft a over, welk getal je ook koos."},
+ {id:'bij12',rtti:"I",ld:"haakjes",type:"mc",q:"Waarom is de som van drie opeenvolgende gehele getallen altijd deelbaar door 3?",opts:["n + (n + 1) + (n + 2) = 3(n + 1)", "n + (n + 1) + (n + 2) = 3n + 1", "n · (n + 1) · (n + 2) = 3n", "Omdat er altijd een 3 tussen zit."],a:0,uitleg:"Samen is het 3n + 3 = 3(n + 1). Dat is 3 keer een geheel getal."},
+ {id:'bij13',rtti:"I",ld:"machten",type:"mc",q:"Wat is groter: 2¹⁰ + 2¹⁰ of 2¹¹?",opts:["Ze zijn even groot.", "2¹⁰ + 2¹⁰", "2¹¹", "Dat kun je niet weten zonder rekenmachine."],a:0,uitleg:"2¹⁰ + 2¹⁰ = 2 · 2¹⁰ = 2¹¹. Een factor 2 erbij maakt de exponent 1 hoger."},
+ {id:'bij14',rtti:"I",ld:"machtdeel",type:"mc",q:"Je vouwt een blad papier steeds dubbel. Na n keer vouwen heb je 2ⁿ lagen. Wat betekent 2⁰ = 1 hier?",opts:["Als je niet vouwt, heb je één laag.", "Als je niet vouwt, heb je geen papier.", "Je kunt maar één keer vouwen.", "Na één keer vouwen heb je één laag."],a:0,uitleg:"n = 0 betekent: nul keer gevouwen. Er ligt dan gewoon één laag papier."},
+ {id:'bij15',rtti:"I",ld:"omschrijf",type:"mc",q:"Voor een rechthoek geldt A = l · b. De oppervlakte A blijft gelijk en je maakt l twee keer zo groot. Wat gebeurt er met b?",opts:["b wordt twee keer zo klein.", "b wordt twee keer zo groot.", "b blijft gelijk.", "b wordt 2 kleiner."],a:0,uitleg:"b = A : l. Deel je door een getal dat twee keer zo groot is, dan wordt de uitkomst de helft."}
  ]
 });
 })();

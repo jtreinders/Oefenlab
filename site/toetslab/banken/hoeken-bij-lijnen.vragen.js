@@ -6,7 +6,7 @@
 (function(){
 const L=['../wiskunde/vlakke-figuren/hoeken-lijnen.html','Oefen dit bij Hoeken bij lijnen'];
 TOETSLAB.add({
- id:'hoeken-bij-lijnen', vak:'wiskunde', titel:"Hoeken bij lijnen", jaren:[1,2,3], niveaus:['vmbo-gt','havo'],
+ id:'hoeken-bij-lijnen', soorten:true, vak:'wiskunde', titel:"Hoeken bij lijnen", jaren:[1,2,3], niveaus:['vmbo-gt','havo'],
  omschrijving:"Overstaande hoeken, gestrekte hoeken, F-hoeken en Z-hoeken, ook samen met de hoekensom van een driehoek.",
  leerdoelen:[
   {id:'snijden',t:'Je kunt hoeken berekenen bij twee snijdende lijnen.',lab:L},
@@ -14,11 +14,11 @@ TOETSLAB.add({
   {id:'combineren',t:'Je kunt hoeken bij lijnen combineren met de hoekensom van een driehoek.',lab:L}
  ],
  vragen:[
-  {ld:'snijden',type:'getal',q:'Twee lijnen snijden elkaar. Eén hoek is 36°. Hoe groot is de overstaande hoek?',a:36,tol:0.05,uitleg:'Overstaande hoeken zijn even groot: 36°.',rtti:'R',eenheid:'°',fouten:[[144,'Dat is de hoek ernaast.']],id:'hoe1',familie:'hoe1'},
+  {ld:'snijden',type:'getal',q:'Twee lijnen snijden elkaar. Eén hoek is 36°. Hoe groot is de overstaande hoek?',a:36,tol:0.05,uitleg:'Overstaande hoeken zijn even groot: 36°.',rtti:'T1',eenheid:'°',fouten:[[144,'Dat is de hoek ernaast.']],id:'hoe1',familie:'hoe1'},
   {ld:'snijden',type:'getal',q:'Twee lijnen snijden elkaar. Eén hoek is 43°. Hoe groot is de hoek ernaast?',a:137,tol:0.05,uitleg:'Samen zijn ze een gestrekte hoek: 180 − 43 = 137°.',rtti:'T1',eenheid:'°',fouten:[[43,'Dat is de overstaande hoek.']],id:'hoe1-2',familie:'hoe1'},
-  {ld:'snijden',type:'getal',q:'Twee lijnen snijden elkaar. Eén hoek is 63°. Hoe groot is de overstaande hoek?',a:63,tol:0.05,uitleg:'Overstaande hoeken zijn even groot: 63°.',rtti:'R',eenheid:'°',fouten:[[117,'Dat is de hoek ernaast.']],id:'hoe1-3',familie:'hoe1'},
+  {ld:'snijden',type:'getal',q:'Twee lijnen snijden elkaar. Eén hoek is 63°. Hoe groot is de overstaande hoek?',a:63,tol:0.05,uitleg:'Overstaande hoeken zijn even groot: 63°.',rtti:'T1',eenheid:'°',fouten:[[117,'Dat is de hoek ernaast.']],id:'hoe1-3',familie:'hoe1'},
   {ld:'snijden',type:'getal',q:'Twee lijnen snijden elkaar. Eén hoek is 70°. Hoe groot is de hoek ernaast?',a:110,tol:0.05,uitleg:'Samen zijn ze een gestrekte hoek: 180 − 70 = 110°.',rtti:'T1',eenheid:'°',fouten:[[70,'Dat is de overstaande hoek.']],id:'hoe1-4',familie:'hoe1'},
-  {ld:'snijden',type:'getal',q:'Twee lijnen snijden elkaar. Eén hoek is 35°. Hoe groot is de overstaande hoek?',a:35,tol:0.05,uitleg:'Overstaande hoeken zijn even groot: 35°.',rtti:'R',eenheid:'°',fouten:[[145,'Dat is de hoek ernaast.']],id:'hoe1-5',familie:'hoe1'},
+  {ld:'snijden',type:'getal',q:'Twee lijnen snijden elkaar. Eén hoek is 35°. Hoe groot is de overstaande hoek?',a:35,tol:0.05,uitleg:'Overstaande hoeken zijn even groot: 35°.',rtti:'T1',eenheid:'°',fouten:[[145,'Dat is de hoek ernaast.']],id:'hoe1-5',familie:'hoe1'},
   {ld:'lijnen',type:'mc',q:'Van twee hoeken weet je: ze liggen tussen de evenwijdige lijnen, elk aan een andere kant van de snijlijn, bij een ander snijpunt. Hoe heten ze?',opts:['overstaande hoeken','F-hoeken','Z-hoeken'],a:2,uitleg:'Overstaand: bij hetzelfde snijpunt. F: op dezelfde plek. Z: aan weerskanten van de snijlijn.',rtti:'R',id:'hoe2',familie:'hoe2'},
   {ld:'lijnen',type:'mc',q:'Van twee hoeken weet je: ze liggen tegenover elkaar bij hetzelfde snijpunt. Hoe heten ze?',opts:['overstaande hoeken','F-hoeken','Z-hoeken'],a:0,uitleg:'Overstaand: bij hetzelfde snijpunt. F: op dezelfde plek. Z: aan weerskanten van de snijlijn.',rtti:'R',id:'hoe2-2',familie:'hoe2'},
   {ld:'lijnen',type:'mc',q:'Van twee hoeken weet je: ze liggen op dezelfde plek, elk bij een ander snijpunt. Hoe heten ze?',opts:['overstaande hoeken','F-hoeken','Z-hoeken'],a:1,uitleg:'Overstaand: bij hetzelfde snijpunt. F: op dezelfde plek. Z: aan weerskanten van de snijlijn.',rtti:'R',id:'hoe2-3',familie:'hoe2'},
@@ -40,7 +40,12 @@ TOETSLAB.add({
  {id:'bij1',rtti:"T1",ld:"snijden",type:"getal",q:"Drie hoeken vormen samen een gestrekte hoek. Twee ervan zijn 50° en 70°. Hoe groot is de derde?",reken:true,a:60,tol:0.6,eenheid:"°",uitleg:"Een gestrekte hoek is 180°. 180 − 50 − 70 = 60°."},
  {id:'bij2',rtti:"T2",ld:"snijden",type:"getal",q:"Twee lijnen snijden elkaar. De ene hoek is 3 keer zo groot als de hoek ernaast. Hoe groot is de kleinste hoek?",reken:true,a:45,tol:0.45,eenheid:"°",uitleg:"Samen zijn ze 180°. Dat is 4 keer de kleinste hoek: 180 : 4 = 45°."},
  {id:'bij3',rtti:"T1",ld:"combineren",type:"getal",q:"In driehoek ABC is ∠A = 40° en ∠B = 75°. Je verlengt zijde BC voorbij C. Hoe groot is de buitenhoek bij C?",reken:true,a:115,tol:1.15,eenheid:"°",uitleg:"∠C = 180 − 40 − 75 = 65°. De buitenhoek is 180 − 65 = 115°."},
- {id:'bij4',rtti:"T2",ld:"combineren",type:"getal",q:"Een lijn door C loopt evenwijdig aan AB. De hoek tussen die lijn en CA is 52°, de hoek tussen die lijn en CB (aan de andere kant) is 61°. Hoe groot is ∠C van driehoek ABC?",reken:true,a:67,tol:0.67,eenheid:"°",uitleg:"De drie hoeken bij C vormen een gestrekte hoek: 180 − 52 − 61 = 67°."}
+ {id:'bij4',rtti:"T2",ld:"combineren",type:"getal",q:"Een lijn door C loopt evenwijdig aan AB. De hoek tussen die lijn en CA is 52°, de hoek tussen die lijn en CB (aan de andere kant) is 61°. Hoe groot is ∠C van driehoek ABC?",reken:true,a:67,tol:0.67,eenheid:"°",uitleg:"De drie hoeken bij C vormen een gestrekte hoek: 180 − 52 − 61 = 67°."},
+ {id:'bij5',rtti:"I",ld:"snijden",type:"mc",q:"Twee lijnen snijden elkaar. Hoeveel van de vier hoeken moet je meten om ze allemaal te weten?",opts:["één", "twee", "drie", "vier"],a:0,uitleg:"De overstaande hoek is gelijk. De twee hoeken ernaast zijn 180° min die hoek."},
+ {id:'bij6',rtti:"I",ld:"snijden",type:"mc",q:"Kunnen twee hoeken naast elkaar op een rechte lijn allebei stomp zijn?",opts:["Nee, samen zijn ze dan meer dan 180°.", "Ja, als de lijnen schuin lopen.", "Ja, als ze overstaand zijn.", "Nee, want één van de twee is altijd recht."],a:0,uitleg:"Een stompe hoek is groter dan 90°. Twee stompe hoeken zijn samen meer dan 180°, en dat past niet op een rechte lijn."},
+ {id:'bij7',rtti:"I",ld:"lijnen",type:"mc",q:"Je legt twee planken op de grond en een derde er schuin overheen. Je hebt alleen een hoekmeter. Hoe controleer je of de twee planken evenwijdig liggen?",opts:["Meet twee F-hoeken: die moeten gelijk zijn.", "Meet twee overstaande hoeken: die moeten gelijk zijn.", "Meet twee hoeken naast elkaar: die moeten samen 180° zijn.", "Meet of alle hoeken 90° zijn."],a:0,uitleg:"Overstaande hoeken zijn altijd gelijk en hoeken naast elkaar zijn altijd samen 180°. Daar leer je niets van. Alleen bij evenwijdige lijnen zijn F-hoeken gelijk."},
+ {id:'bij8',rtti:"I",ld:"combineren",type:"mc",q:"Waarom zijn de hoeken van elke driehoek samen 180°? Je tekent door C een lijn evenwijdig aan AB.",opts:["Bij C liggen dan een Z-hoek van A, hoek C en een Z-hoek van B op een rechte lijn.", "Bij C liggen dan drie overstaande hoeken.", "Bij C zijn dan alle hoeken 60°.", "De lijn door C maakt een rechte hoek met AC."],a:0,uitleg:"De Z-hoeken zijn even groot als hoek A en hoek B. Samen met hoek C vormen ze een gestrekte hoek: 180°."},
+ {id:'bij9',rtti:"I",ld:"combineren",type:"mc",q:"De buitenhoek bij C van driehoek ABC is 120°. Welke bewering is zeker waar?",opts:["∠A + ∠B = 120°", "∠A = 60° en ∠B = 60°", "∠A = ∠B", "∠A + ∠B = 60°"],a:0,uitleg:"∠C = 60°, dus voor ∠A en ∠B samen blijft 180 − 60 = 120° over. Hoe dat verdeeld is, weet je niet."}
  ]
 });
 })();
