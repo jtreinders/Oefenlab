@@ -19290,5 +19290,25 @@
       "voorrang-in-de-stad/index.html",
       "voorrang-in-de-stad/app.js"
     ]
+  },
+  {
+    "id": "verkeersspel-mooi-beeld",
+    "publicatiedatum": null,
+    "titel": "Verkeersspel: de stad ziet er echter uit",
+    "omschrijving": "Groningen, Utrecht en Amsterdam hebben nu straten van klinkers, daken met pannen, voortuinen, echte automodellen en mensen die lopen en fietsen. Hapert het spel? Kies dan in het menu bij Beeld voor Eenvoudig.",
+    "vak": null,
+    "lab": null,
+    "onderdeel": "Verkeersles",
+    "url": "voorrang-in-de-stad/index.html",
+    "type": "verbeterd",
+    "prs": [
+      3035
+    ],
+    "status": "concept",
+    "publicatiebewijs": null,
+    "bewijsbestanden": [
+      "voorrang-in-de-stad/stijl.js",
+      "voorrang-in-de-stad/app.js"
+    ]
   }
 ]

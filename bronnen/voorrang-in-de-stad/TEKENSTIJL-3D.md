@@ -2,7 +2,7 @@
 
 Versie 1, 30 december 2026, akkoord van JT. Voor elke assistent die het beeld van het verkeersspel verbetert. De [OMGEVINGSSTANDAARD](OMGEVINGSSTANDAARD.md) blijft leidend voor bronnen, vaste camera's, voor/na-vergelijking en vrijgave. Dit blad vult hem aan met de tekentechniek. De volgorde en de meetregels zijn ook bruikbaar bij 3D-labs.
 
-Dit blad kiest geen stijl. Of de stijl van de proefstraat naar alle steden gaat, beslist JT in [#2887](https://github.com/jtreinders/Oefenlab/issues/2887).
+Dit blad kiest geen stijl. JT koos op 2 januari 2027 de stijl van de proefstraten voor alle steden ([#2887](https://github.com/jtreinders/Oefenlab/issues/2887)).
 
 ## 1. Let op de versie van three.js
 

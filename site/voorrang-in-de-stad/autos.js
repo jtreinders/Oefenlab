@@ -1,4 +1,4 @@
-// Auto's van verschillende merken en modellen voor de proefstraten. Makers en licenties staan in autos/bronnen.csv en op de proefpagina.
+// Auto's van verschillende merken en modellen voor het mooie beeld (stijl.js). Makers en licenties staan in autos/bronnen.csv en in het menu bij Bronnen.
 // Elk model heeft twee detailniveaus en een plaatje. De doorzichtigheid in dat plaatje zegt welke delen gelakt zijn.
 import * as THREE from 'three';
 import { zetU } from './nacht.js';
