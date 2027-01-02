@@ -1,4 +1,4 @@
-// Voetgangers en fietsers voor de proefstraten. De lichamen komen van MakeHuman (CC0), zie mensen/bronnen.csv.
+// Voetgangers en fietsers voor het mooie beeld (stijl.js). De lichamen komen van MakeHuman (CC0), zie mensen/bronnen.csv.
 // Elk lichaam heeft zestien botten. Lopen, trappen en hand uitsteken wordt hier per beeld uitgerekend.
 import * as THREE from 'three';
 import { zetU } from './nacht.js';
