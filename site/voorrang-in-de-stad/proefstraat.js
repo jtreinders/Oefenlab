@@ -17,10 +17,13 @@ const V3 = (x, y, z) => new THREE.Vector3(x, y, z), F32 = (a, n) => new THREE.Fl
 const wacht = f => new Promise(k => { const t = setInterval(() => { const r = f(); if (r) { clearInterval(t); k(r); } }, 80); });
 
 /* ---------- plaatjes en reliëf ---------- */
-function doek(w, h, f, kleur = true) { const c = document.createElement('canvas'); c.width = w; c.height = h; f(c.getContext('2d'), w, h); const t = new THREE.CanvasTexture(c); t.wrapS = t.wrapT = THREE.RepeatWrapping; t.anisotropy = 8; if (kleur) t.colorSpace = THREE.SRGBColorSpace; return t; }
+// Het getekende plaatje gaat als gewone pixels naar de videokaart. Op een iPhone kon een canvas al leeg zijn voordat het werd gebruikt; de gevels werden dan zwart.
+function doek(w, h, f, kleur = true) {
+  let d; for (let i = 0; i < 3; i++) { const c = document.createElement('canvas'); c.width = w; c.height = h; const g = c.getContext('2d', { willReadFrequently: true }); f(g, w, h); g.setTransform(1, 0, 0, 1, 0, 0); d = g.getImageData(0, 0, w, h).data; c.width = c.height = 0; if (d.some(x => x)) break; }
+  const t = new THREE.DataTexture(new Uint8Array(d.buffer), w, h); t.flipY = true; t.wrapS = t.wrapT = THREE.RepeatWrapping; t.magFilter = THREE.LinearFilter; t.minFilter = THREE.LinearMipmapLinearFilter; t.generateMipmaps = true; t.anisotropy = 8; if (kleur) t.colorSpace = THREE.SRGBColorSpace; t.needsUpdate = true; return t; }
 // Hoogte = helderheid van een grijs plaatje; daaruit volgt de richting van het oppervlak.
 function relief(c, kracht) {
-  const w = c.width, h = c.height, d = c.getContext('2d').getImageData(0, 0, w, h).data, H = new Float32Array(w * h);
+  const w = c.width, h = c.height, d = c.data, H = new Float32Array(w * h);
   for (let i = 0; i < H.length; i++) H[i] = (d[4 * i] * .3 + d[4 * i + 1] * .59 + d[4 * i + 2] * .11) / 255;
   const p = (x, y) => H[((y + h) % h) * w + (x + w) % w];
   return doek(w, h, g => { const m = g.createImageData(w, h); for (let y = 0; y < h; y++) for (let x = 0; x < w; x++) {
@@ -80,7 +83,9 @@ vec3 pKamer(vec2 q, vec2 r, float br, float h, float zaad, out float dag) { // k
   if (t == ty) k = r.y > 0. ? vec3(.75) : vec3(.33, .24, .17); else if (t == D) { float x = e.x / br; k *= 1. - .55 * step(e.y, .85) * step(abs(x - .3 - .4 * fract(zaad * 31.)), .24); if (abs(x - .5) < .13 && abs(e.y - 1.6) < .26) k = mix(vec3(.25, .3, .35), vec3(.6, .35, .2), fract(zaad * 53.)); }
   dag = mix(1., .22, t / D); return k; }`);
     s.fragmentShader = s.fragmentShader.replace('void main() {', 'float pGlas = 0., pVlak = 0.; vec3 pLicht = vec3(0.);\nvoid main() {');
-    na(s, 'color_fragment', `{
+    // vangnet: valt het steenplaatje of de kleur van de gevel weg, dan blijft de muur baksteenkleurig in plaats van zwart
+    na(s, 'color_fragment', `if (!(dot(diffuseColor.rgb, vec3(1.)) > .002)) { vec3 st = sampledDiffuseColor.rgb; diffuseColor.rgb = dot(st, vec3(1.)) > .002 ? st * vec3(.5, .24, .16) : vec3(.25, .12, .08); }
+{
  vec3 pw = ${WERELD}; vec3 nw = normalize(cross(dFdx(pw), dFdy(pw))); vec3 zicht = normalize(pw - cameraPosition); if (dot(nw, zicht) > 0.) nw = -nw;
  vec3 langs = normalize(cross(vec3(0., 1., 0.), nw)); float bw = abs(vBaai.z), H = 2.9, baai = floor(vBaai.x), laag = floor(vBaai.y);
  // vBaai.w is de kant waarop de gevel naar buiten kijkt; zo klopt links en rechts ook als de driehoek andersom ligt
