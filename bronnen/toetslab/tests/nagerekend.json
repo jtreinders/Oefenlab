@@ -630,5 +630,15 @@
  },
  "koude-oorlog": {
   "bij4": "4500 / 9"
+ },
+ "wereldsteden-vs": {
+  "bij5": "12 - 1",
+  "bij7": "(30 / 5) ** 2"
+ },
+ "hoe-nederland-ontstond": {
+  "bij6": "2.5 * 1000"
+ },
+ "continenten-op-drift": {
+  "bij11": "45 / 1.5 / 10"
  }
 }
