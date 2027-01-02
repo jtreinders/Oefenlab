@@ -18941,5 +18941,31 @@
       "presentatielab/dias/warmte.dias.js",
       "natuurkunde/warmtelab/index.html"
     ]
+  },
+  {
+    "id": "presentaties-elektriciteit-en-energie",
+    "publicatiedatum": null,
+    "titel": "Acht nieuwe presentaties over elektriciteit en energie",
+    "omschrijving": "Nieuw bij Presentaties: Schakelingen, Schakelingen berekenen, Elektriciteit in huis, Energie en vermogen, Magnetisme, Stroomnet, Sensoren en automaten en Energiebronnen. Je ziet de bewegende beelden uit de labs en je kunt ze downloaden als PowerPoint. Warmte heeft meer beelden gekregen.",
+    "vak": "presentatielab",
+    "lab": "presentatielab/index.html",
+    "onderdeel": null,
+    "url": null,
+    "type": "nieuw",
+    "prs": [
+      3012
+    ],
+    "status": "concept",
+    "publicatiebewijs": null,
+    "bewijsbestanden": [
+      "presentatielab/dias/elektriciteit-in-huis.dias.js",
+      "presentatielab/dias/energie-en-vermogen.dias.js",
+      "presentatielab/dias/schakelingen.dias.js",
+      "presentatielab/dias/schakelingen-berekenen.dias.js",
+      "presentatielab/dias/magnetisme.dias.js",
+      "presentatielab/dias/stroomnet.dias.js",
+      "presentatielab/dias/sensoren-en-automaten.dias.js",
+      "presentatielab/dias/energiebronnen.dias.js"
+    ]
   }
 ]

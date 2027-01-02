@@ -93,6 +93,12 @@ Gebruik dit voor nieuwe presentaties; in het dia-bestand staat dan alleen de kor
   beeld:{lab:'../map/index.html', stap:'id', alt:'wat je ziet'}
                              het bewegende beeld van één uitlegstap uit een lab, naast de tekst. In PowerPoint en HTML
                              wordt het een plaatje met een link. wacht:1500 = later het plaatje maken (in milliseconden).
-                             Het lab moet een .viewer-card met een .stage en een svg hebben (LABSTIJL.md) en bij ?stap=
-                             het id van een stap begrijpen; zie de regel met zoek.get('stap') in natuurkunde/warmtelab/index.html.
+                             Het lab moet een .viewer-card met een svg of canvas hebben (LABSTIJL.md). ?stap=<id> werkt vanzelf in
+                             elk lab dat gedeeld/uitleghulp.js met koppel gebruikt.
+                             hulp:'naam' = de animatie achter een hulpknop (UitlegHulp.animaties) in plaats van het beeld van
+                             de stap; t:0.5 kiest het moment voor het plaatje in PowerPoint (0 tot 1, anders het eind).
+                             niveau:'kb' = altijd dit niveau van het lab, als het lab andere niveaus heeft dan de presentatie.
+  foto:{src:'../map/foto.jpg', w:960, h:640, alt:'wat je ziet', bron:'Foto: maker, CC BY 4.0'}
+                             een foto naast de tekst, met de bron eronder. Gebruik eerst de foto's die al op de site staan.
+Aantal klasvragen: niet meer dan bij warmte.dias.js. Liever een extra dia met een beeld (besluit JT 2-1-2027).
 Controle: node bronnen/presentatielab/tests/bron.cjs

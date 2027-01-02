@@ -2,6 +2,7 @@
 import * as K from './kern.js';
 import {teken} from './beeld.js';
 import {WALK} from './uitleg.js';
+import '../../gedeeld/uitleghulp.js';   // vóór de hulpteksten: die melden er hun animaties aan
 import {HULP} from './uitleghulp.js';
 import {FOTO} from './fotos.js';
 import {startRoute} from '../onderbouw/route.js';
