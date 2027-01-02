@@ -73,6 +73,18 @@ test('niveau, leerjaar, moeilijkheid, vraagtype en RTTI worden vóór familiekeu
   assert.deepEqual(ids(pick(b,instellingen(b,{niv:'vmbo-gt',jaar:1,moeilijkheid:3}))),[]);
 });
 
+test('Weten, Toepassen en Inzicht volgen uit RTTI en verdelen alle vragen',()=>{
+  const {pick,run}=laadMotor();
+  const b=bank([vraag('r','vorm'),vraag('t1','vorm',{rtti:'T1'}),vraag('t2','vorm',{rtti:'T2'}),vraag('i','vorm',{rtti:'I'})]);
+  const soort=denk=>ids(pick(b,instellingen(b,{denk}))).sort();
+  assert.deepEqual(soort('weten'),['r']);
+  assert.deepEqual(soort('toepassen'),['t1','t2']);
+  assert.deepEqual(soort('inzicht'),['i']);
+  assert.equal(soort('').length,4);
+  const banken=fs.readdirSync(path.join(src,'banken'));
+  for(const id of run('DENKBANKEN')) assert(banken.includes(id+'.vragen.js'),id);
+});
+
 test('gelijke verdeling blijft mogelijk met een scheve voorraad en een rekenreserve',()=>{
   const {pick}=laadMotor();
   const b=bank([

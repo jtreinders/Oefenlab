@@ -258,7 +258,7 @@
         }
         if (q.ctx) deel1.push(...await blokken(ctxNr ? 'Gebruik weer de gegevens boven vraag ' + ctxNr + '.' : papier(q.ctx), { alineaOpties: { keepNext: true, spacing: { before: 240, after: 60 } } }));
         const p = M.maxP(q);
-        deel1.push(...await blokken(papier(q.q), { inspring: IN, voor: [tekst((i + 1) + '\t', { bold: true }), tekst('(' + p + 'p)  ', { size: 18, color: GRIJS })],
+        deel1.push(...await blokken(papier(q.q), { inspring: IN, voor: [tekst((i + 1) + '\t', { bold: true }), tekst('(' + p + 'p' + (M.denk?.(q) ? ' · ' + M.denk(q) : '') + ')  ', { size: 18, color: GRIJS })],
           alineaOpties: { indent: { left: IN, hanging: IN }, tabStops: [{ type: D.TabStopType.LEFT, position: IN }], keepNext: true, spacing: { before: 240, after: 80 } } }));
         if (q.fig) deel1.push(...figNr ? [klein('Gebruik de afbeelding bij vraag ' + figNr + '.')] : await blokken(M.figHTML(q.fig), { inspring: IN, maxW: BREED - 40, alineaOpties: { keepNext: true } }));
         deel1.push(...await schrijfruimte(q, M));

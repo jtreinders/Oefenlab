@@ -135,12 +135,14 @@
     veld.append(...doelen.map(x => x.rij));
     const aantal = maakEl('select', { id: 'mo-n' }, ...PER_DOEL.map(n => maakEl('option', { value: n }, String(n))));
     aantal.value = PER_DOEL.includes(pref.n) ? pref.n : 5;
+    const soort = maakEl('select', { id: 'mo-soort' }, maakEl('option', { value: '' }, 'gemengd'), ...(I.soorten || []).map(x => maakEl('option', { value: x.id }, x.naam)));
     const antw = maakEl('input', { type: 'checkbox' }); antw.checked = pref.antwoorden !== false;
     const knop = maakEl('button', { type: 'button', class: 'mo-hoofd' }, 'Download in Word');
     const telling = maakEl('span', { class: 'mo-zacht' });
     meld.textContent = '';
 
-    const hoeveel = x => x.d.aantal[niv.value] ?? x.d.aantal[''], krijgt = x => x.d.oneindig && hoeveel(x) ? +aantal.value : Math.min(+aantal.value, hoeveel(x));
+    const aantallen = x => soort.value ? x.d.perSoort[soort.value] : x.d.aantal;
+    const hoeveel = x => aantallen(x)[niv.value] ?? aantallen(x)[''], krijgt = x => x.d.oneindig && hoeveel(x) ? +aantal.value : Math.min(+aantal.value, hoeveel(x));
     function tel() {
       let som = 0;
       for (const x of doelen) {
@@ -150,18 +152,18 @@
         if (h && x.c.checked) som += krijgt(x);
       }
       knop.disabled = !som;
-      telling.textContent = som ? 'Je blad krijgt ongeveer ' + som + ' vragen.' : 'Kies minstens één leerdoel.';
+      telling.textContent = som ? 'Je blad krijgt ongeveer ' + som + (som === 1 ? ' vraag.' : ' vragen.') : doelen.some(hoeveel) ? 'Kies minstens één leerdoel.' : 'Er zijn geen vragen van deze soort.';
     }
     doelen.forEach(x => { x.c.onchange = tel; });
     alles.onclick = () => { doelen.forEach(x => { x.c.checked = true; }); tel(); };
     niets.onclick = () => { doelen.forEach(x => { x.c.checked = false; }); tel(); };
-    niv.onchange = tel;
+    niv.onchange = tel; soort.onchange = tel;
     aantal.onchange = () => { bewaar({ n: +aantal.value }); tel(); };
     antw.onchange = () => bewaar({ antwoorden: antw.checked });
     knop.onclick = async () => {
       knop.disabled = true; meld.textContent = 'Je oefenblad wordt gemaakt …';
       try {
-        const w = await M.maak(lab.banken, { titel: lab.titel, niveau: niv.value, n: +aantal.value, antwoorden: antw.checked,
+        const w = await M.maak(lab.banken, { titel: lab.titel, niveau: niv.value, n: +aantal.value, denk: soort.value, antwoorden: antw.checked,
           doelen: doelen.filter(x => x.c.checked && hoeveel(x)).map(x => x.d.id) });
         const a = maakEl('a', { href: URL.createObjectURL(w.blob), download: w.naam });
         document.body.append(a); a.click(); a.remove(); setTimeout(() => URL.revokeObjectURL(a.href), 10000);
@@ -173,6 +175,7 @@
     const keus = maakEl('div', { class: 'mo-rij mo-keus' });
     if (toegestaan.length > 1) keus.append(maakEl('label', { for: 'mo-niv' }, 'Niveau', niv));
     keus.append(maakEl('label', { for: 'mo-n' }, 'Vragen per leerdoel', aantal));
+    if (I.soorten?.length) keus.append(maakEl('label', { for: 'mo-soort' }, 'Soort vraag', soort));
     binnen.replaceChildren(veld, keus, maakEl('label', {}, antw, maakEl('span', {}, 'Antwoorden en uitleg achteraan')),
       maakEl('div', { class: 'mo-rij' }, knop, telling), meld);
     tel();
