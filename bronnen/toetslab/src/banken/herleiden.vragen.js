@@ -6,7 +6,7 @@
 (function(){
 const L=['../wiskunde/herleidlab.html?tab=oefen','Oefen dit bij Herleiden'];
 TOETSLAB.add({
- id:'herleiden', vak:'wiskunde', titel:"Herleiden", jaren:[3], niveaus:['havo'],
+ id:'herleiden', soorten:true, vak:'wiskunde', titel:"Herleiden", jaren:[3], niveaus:['havo'],
  omschrijving:"Haakjes wegwerken, merkwaardige producten, breuken met letters, gebroken vergelijkingen, wortels en kwadraatafsplitsen.",
  leerdoelen:[
   {id:'haak',t:'Je kunt haakjes wegwerken.',lab:L},
@@ -69,11 +69,11 @@ TOETSLAB.add({
   {ld:'wvgl',type:'getal',q:'Los op: √(x − 1) = 2.',a:5,tol:0.05,uitleg:'x − 1 = 4, x = 5.',rtti:'T1',id:'her10-3',familie:'her10'},
   {ld:'wvgl',type:'getal',q:'Los op: √(x + 4) = 5.',a:21,tol:0.05,uitleg:'x + 4 = 25, x = 21.',rtti:'T1',id:'her10-4',familie:'her10'},
   {ld:'wvgl',type:'getal',q:'Los op: √(x + 8) = 3.',a:1,tol:0.05,uitleg:'x + 8 = 9, x = 1.',rtti:'T1',id:'her10-5',familie:'her10'},
-  {ld:'wvgl',type:'mc',q:'√(x + 1) = −4. Wat is de oplossing?',opts:['x = 15','x = 17','geen oplossing'],a:2,uitleg:'Een wortel is nooit negatief.',rtti:'I',id:'her11',familie:'her11'},
-  {ld:'wvgl',type:'mc',q:'√(x + 9) = −2. Wat is de oplossing?',opts:['x = −5','x = 13','geen oplossing'],a:2,uitleg:'Een wortel is nooit negatief.',rtti:'I',id:'her11-2',familie:'her11'},
-  {ld:'wvgl',type:'mc',q:'√(x + 3) = −5. Wat is de oplossing?',opts:['x = 22','x = 28','geen oplossing'],a:2,uitleg:'Een wortel is nooit negatief.',rtti:'I',id:'her11-3',familie:'her11'},
-  {ld:'wvgl',type:'mc',q:'√(x + 3) = −2. Wat is de oplossing?',opts:['x = 1','x = 7','geen oplossing'],a:2,uitleg:'Een wortel is nooit negatief.',rtti:'I',id:'her11-4',familie:'her11'},
-  {ld:'wvgl',type:'mc',q:'√(x + 5) = −6. Wat is de oplossing?',opts:['x = 31','x = 41','geen oplossing'],a:2,uitleg:'Een wortel is nooit negatief.',rtti:'I',id:'her11-5',familie:'her11'},
+  {ld:'wvgl',type:'mc',q:'√(x + 1) = −4. Wat is de oplossing?',opts:['x = 15','x = 17','geen oplossing'],a:2,uitleg:'Een wortel is nooit negatief.',rtti:'R',id:'her11',familie:'her11'},
+  {ld:'wvgl',type:'mc',q:'√(x + 9) = −2. Wat is de oplossing?',opts:['x = −5','x = 13','geen oplossing'],a:2,uitleg:'Een wortel is nooit negatief.',rtti:'R',id:'her11-2',familie:'her11'},
+  {ld:'wvgl',type:'mc',q:'√(x + 3) = −5. Wat is de oplossing?',opts:['x = 22','x = 28','geen oplossing'],a:2,uitleg:'Een wortel is nooit negatief.',rtti:'R',id:'her11-3',familie:'her11'},
+  {ld:'wvgl',type:'mc',q:'√(x + 3) = −2. Wat is de oplossing?',opts:['x = 1','x = 7','geen oplossing'],a:2,uitleg:'Een wortel is nooit negatief.',rtti:'R',id:'her11-4',familie:'her11'},
+  {ld:'wvgl',type:'mc',q:'√(x + 5) = −6. Wat is de oplossing?',opts:['x = 31','x = 41','geen oplossing'],a:2,uitleg:'Een wortel is nooit negatief.',rtti:'R',id:'her11-5',familie:'her11'},
   {ld:'afspl',type:'getal',q:'x² + 8x + 5 = (x + 4)² + q. Bereken q.',a:-11,tol:0.05,uitleg:'(x + 4)² = x² + 8x + 16; 5 − 16 = −11.',rtti:'T1',id:'her12',familie:'her12'},
   {ld:'afspl',type:'getal',q:'x² − 4x + 3 = (x − 2)² + q. Bereken q.',a:-1,tol:0.05,uitleg:'(x − 2)² = x² − 4x + 4; 3 − 4 = −1.',rtti:'T1',id:'her12-2',familie:'her12'},
   {ld:'afspl',type:'getal',q:'x² − 6x − 5 = (x − 3)² + q. Bereken q.',a:-14,tol:0.05,uitleg:'(x − 3)² = x² − 6x + 9; −5 − 9 = −14.',rtti:'T1',id:'her12-3',familie:'her12'},
@@ -94,7 +94,13 @@ TOETSLAB.add({
  {id:'bij3',rtti:"T1",ld:"twee",type:"mc",q:"(2x + 1)(x − 3) = …",opts:["2x² − 5x − 3", "2x² + 5x − 3", "2x² − 7x − 3", "2x² − 3"],a:0,uitleg:"2x² − 6x + x − 3 = 2x² − 5x − 3."},
  {id:'bij4',rtti:"T2",ld:"twee",type:"mc",q:"(x + a)(x + 4) = x² + 7x + 12. Wat is a?",opts:["3", "4", "7", "8"],a:0,uitleg:"a + 4 = 7 en 4a = 12, dus a = 3."},
  {id:'bij5',rtti:"T1",ld:"afspl",type:"mc",q:"Welk getal hoort op de puntjes? x² + 12x + … = (x + 6)²",opts:["36", "12", "144", "6"],a:0,uitleg:"De helft van 12 is 6, en 6² = 36."},
- {id:'bij6',rtti:"T2",ld:"afspl",type:"mc",q:"Schrijf x² − 10x + 30 als (x + p)² + q.",opts:["(x − 5)² + 5", "(x − 5)² + 30", "(x + 5)² + 5", "(x − 10)² − 70"],a:0,uitleg:"(x − 5)² = x² − 10x + 25. Er blijft 5 over."}
+ {id:'bij6',rtti:"T2",ld:"afspl",type:"mc",q:"Schrijf x² − 10x + 30 als (x + p)² + q.",opts:["(x − 5)² + 5", "(x − 5)² + 30", "(x + 5)² + 5", "(x − 10)² − 70"],a:0,uitleg:"(x − 5)² = x² − 10x + 25. Er blijft 5 over."},
+ {id:'bij7',rtti:"T2",ld:"merk",type:"mc",q:"Reken 103 × 97 uit zonder rekenmachine. Welke aanpak werkt en geeft het goede antwoord?",opts:["(100 + 3)(100 − 3) = 100² − 3² = 9991", "(100 + 3)(100 − 3) = 100² + 3² = 10 009", "(100 + 3)(100 − 3) = 100² = 10 000", "(100 + 3)(100 − 3) = 100² − 6² = 9964"],a:0,uitleg:"Dit is som keer verschil: a² − b² = 10 000 − 9 = 9991."},
+ {id:'bij8',rtti:"I",ld:"merk",type:"mc",q:"Voor welke waarden van x is (x + 3)² gelijk aan x² + 9?",opts:["alleen voor x = 0", "voor elke x", "voor geen enkele x", "alleen voor x = 3"],a:0,uitleg:"(x + 3)² = x² + 6x + 9. Dat is alleen gelijk aan x² + 9 als 6x = 0, dus x = 0."},
+ {id:'bij9',rtti:"I",ld:"breuk",type:"mc",q:"Iemand streept in (x + 4) / 4 de vieren weg en houdt x over. Hoe laat je snel zien dat dit fout is?",opts:["Vul x = 4 in: de breuk is 2, niet 4.", "Vul x = 4 in: de breuk is 8, niet 4.", "Vul x = 4 in: de breuk is 4, dus het klopt.", "Dat kan alleen met een grafiek."],a:0,uitleg:"(4 + 4) : 4 = 2, maar x is 4. Eén getal dat niet klopt is genoeg."},
+ {id:'bij10',rtti:"I",ld:"afspl",type:"mc",q:"x² + 8x + 20 = (x + 4)² + 4. Wat zie je nu meteen?",opts:["De uitdrukking is altijd minstens 4.", "De uitdrukking is 0 bij x = −4.", "De uitdrukking is altijd minstens 20.", "De uitdrukking kan elke waarde hebben."],a:0,uitleg:"(x + 4)² is nooit negatief. De kleinste waarde is dus 0 + 4 = 4, bij x = −4."},
+ {id:'bij11',rtti:"I",ld:"wortel",type:"mc",q:"Zonder rekenmachine: welk getal is het grootst?",opts:["4√2", "3√3", "5", "2√6"],a:0,uitleg:"Kwadrateer alles: (4√2)² = 32, (3√3)² = 27, 5² = 25 en (2√6)² = 24. Dus 4√2 is het grootst."},
+ {id:'bij12',rtti:"I",ld:"wvgl",type:"mc",q:"Los op: √(x + 6) = x. Kwadrateren geeft x = 3 of x = −2. Waarom is x = −2 geen oplossing?",opts:["Links staat dan 2 en rechts −2.", "Onder de wortel staat dan een negatief getal.", "Er mag maar één oplossing zijn.", "x mag nooit negatief zijn."],a:0,uitleg:"√(−2 + 6) = √4 = 2, en dat is niet −2. Door kwadrateren kan er een oplossing bij komen die niet klopt. Controleer dus altijd."}
  ]
 });
 })();

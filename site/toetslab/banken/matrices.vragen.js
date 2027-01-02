@@ -6,7 +6,7 @@
 (function(){
 const L=['../wiskunde/matrices.html?tab=oefen','Oefen dit bij Matrices en determinanten'];
 TOETSLAB.add({
- id:'matrices', vak:'wiskunde', titel:"Matrices en determinanten", jaren:[4,5,6], niveaus:['vwo'],
+ id:'matrices', soorten:true, vak:'wiskunde', titel:"Matrices en determinanten", jaren:[4,5,6], niveaus:['vwo'],
  omschrijving:"Rekenen met matrices, determinanten, de inverse, stelsels, de regel van Cramer en vegen.",
  leerdoelen:[
   {id:'optel',t:'Je kunt matrices optellen en met een getal vermenigvuldigen.',lab:L},
@@ -138,7 +138,14 @@ TOETSLAB.add({
   {ld:'vegen',type:'getal',q:'Na het vegen staat er: x + 2y + z = −10; y + 3z = −13; −2z = 8. Wat is z?',a:-4,tol:0.05,uitleg:'Werk van onder naar boven: z = −4, y = −1, x = −4.',rtti:'T2',id:'mat24-2',familie:'mat24'},
   {ld:'vegen',type:'getal',q:'Na het vegen staat er: x − 2y − z = −6; y + z = 3; 2z = 2. Wat is y?',a:2,tol:0.05,uitleg:'Werk van onder naar boven: z = 1, y = 2, x = −1.',rtti:'T2',id:'mat24-3',familie:'mat24'},
   {ld:'vegen',type:'getal',q:'Na het vegen staat er: x − y + 2z = 17; y − 2z = −13; z = 5. Wat is x?',a:4,tol:0.05,uitleg:'Werk van onder naar boven: z = 5, y = −3, x = 4.',rtti:'T2',id:'mat24-4',familie:'mat24'},
-  {ld:'vegen',type:'getal',q:'Na het vegen staat er: x + 2y − 2z = 9; y = 2; −z = 1. Wat is z?',a:-1,tol:0.05,uitleg:'Werk van onder naar boven: z = −1, y = 2, x = 3.',rtti:'T2',id:'mat24-5',familie:'mat24'}
+  {ld:'vegen',type:'getal',q:'Na het vegen staat er: x + 2y − 2z = 9; y = 2; −z = 1. Wat is z?',a:-1,tol:0.05,uitleg:'Werk van onder naar boven: z = −1, y = 2, x = 3.',rtti:'T2',id:'mat24-5',familie:'mat24'},
+ {id:'bij1',rtti:"I",ld:"det",type:"mc",q:"Een matrix heeft determinant −1. Wat gebeurt er met een figuur?",opts:["De oppervlakte blijft gelijk, maar de figuur wordt gespiegeld.", "De oppervlakte wordt negatief, dus de figuur verdwijnt.", "De figuur wordt platgedrukt op een lijn.", "Er verandert niets."],a:0,uitleg:"De oppervlakte wordt 1 keer zo groot. Het minteken betekent dat linksom en rechtsom wisselen, zoals bij een spiegeling."},
+ {id:'bij2',rtti:"I",ld:"maal",type:"mc",q:"A · B = O, de matrix met alleen nullen. Moet A of B dan zelf O zijn?",opts:["Nee, bijvoorbeeld [1 0 | 0 0] · [0 0 | 0 1] = O.", "Ja, net als bij gewone getallen.", "Ja, want de determinant van O is 0.", "Nee, maar dan moet A gelijk zijn aan B."],a:0,uitleg:"De eerste matrix gooit alle hoogte weg, de tweede alle breedte. Na elkaar blijft er niets over. Bij getallen kan dat niet."},
+ {id:'bij3',rtti:"I",ld:"vlak",type:"mc",q:"Je spiegelt eerst in de x-as en daarna in de y-as. Welke ene beweging is dat?",opts:["een halve slag draaien om O", "spiegelen in de lijn y = x", "niets doen", "een kwartslag draaien om O"],a:0,uitleg:"[−1 0 | 0 1] · [1 0 | 0 −1] = [−1 0 | 0 −1]. Elk punt (x, y) gaat naar (−x, −y): een halve slag."},
+ {id:'bij4',rtti:"I",ld:"inv",type:"mc",q:"Waarom heeft een matrix met determinant 0 geen inverse?",opts:["Verschillende punten komen op dezelfde plek, dus je kunt niet terug.", "De matrix bestaat dan alleen uit nullen.", "De matrix draait het vlak dan te ver.", "De inverse zou dan negatief zijn."],a:0,uitleg:"Het vlak wordt platgedrukt op een lijn of een punt. Aan het beeld zie je niet meer uit welk punt het kwam."},
+ {id:'bij5',rtti:"I",ld:"inv",type:"mc",q:"Je doet eerst B en dan A, dus samen A · B. Hoe maak je dat ongedaan?",opts:["eerst A⁻¹, dan B⁻¹", "eerst B⁻¹, dan A⁻¹", "met A⁻¹ alleen", "met B · A"],a:0,uitleg:"Net als bij sokken en schoenen: wat je als laatste deed, maak je als eerste ongedaan. Als matrix is dat B⁻¹ · A⁻¹."},
+ {id:'bij6',rtti:"I",ld:"stelsel",type:"mc",q:"Een stelsel met twee vergelijkingen heeft D = 0. Je verandert alleen de getallen rechts van het =-teken. Kan er dan precies één oplossing ontstaan?",opts:["Nee, de lijnen blijven dezelfde kant op lopen.", "Ja, als je de goede getallen kiest.", "Ja, als beide getallen 0 zijn.", "Nee, er zijn dan altijd oneindig veel oplossingen."],a:0,uitleg:"De getallen rechts verschuiven alleen de lijnen. Ze blijven evenwijdig of vallen samen: geen of oneindig veel oplossingen."},
+ {id:'bij7',rtti:"I",ld:"vegen",type:"mc",q:"Bij het vegen van drie vergelijkingen wordt één rij helemaal 0 0 0 0. Wat betekent dat?",opts:["Die vergelijking voegde niets nieuws toe.", "Alle onbekenden zijn 0.", "Je hebt een rekenfout gemaakt.", "Het stelsel heeft geen oplossing."],a:0,uitleg:"0 = 0 is altijd waar. De vergelijking volgde al uit de andere twee. Er is dus niet precies één oplossing."}
  ]
 });
 })();

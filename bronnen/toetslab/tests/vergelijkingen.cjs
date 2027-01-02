@@ -32,7 +32,9 @@ function evalText(raw,v,x){
 function externalSolve(eq,v){const [l,r]=eq.split('='),l0=evalText(l,v,Z),r0=evalText(r,v,Z),s=evalText(l,v,U).sub(l0).sub(evalText(r,v,U).sub(r0));return s.n===0n?{kind:l0.eq(r0)?'all':'none'}:{kind:'one',value:r0.sub(l0).div(s)};}
 function evalTree(t,x){if(t.op==='num')return F.literal(t.value);if(t.op==='var')return x;if(t.op==='neg')return evalTree(t.arg,x).neg();const a=evalTree(t.left,x),b=evalTree(t.right,x);return t.op==='add'?a.add(b):t.op==='sub'?a.sub(b):t.op==='mul'?a.mul(b):a.div(b);}
 const {c,warnings}=context(),A=c.window.ToetslabAlgebra,bank=c.window.TOETSLAB.banken.find(b=>b.id==='vergelijkingen'),score=vm.runInContext('score',c),clone=q=>JSON.parse(JSON.stringify(q));
-assert.equal(bank.vragen.length,40);assert.deepEqual(clone(bank.vragen.reduce((s,q)=>(s[q.rtti]=(s[q.rtti]||0)+1,s),{})),{R:4,T1:20,T2:10,I:6});
+// Losse vragen (bij1, bij2, ...) hebben geen generator en vallen buiten het orakel.
+const families=bank.vragen.filter(q=>q.genereer);
+assert.equal(families.length,40);assert.deepEqual(clone(families.reduce((s,q)=>(s[q.rtti]=(s[q.rtti]||0)+1,s),{})),{R:2,T1:24,T2:12,I:2});
 let count=0,mutations=0,oracles=0;
 function oracle(q){
  const v=q.variabele,id=q.id.slice(3);
@@ -64,7 +66,7 @@ function oracle(q){
  }
  oracles++;
 }
-for(const t of bank.vragen){const variants=new Set();for(const jaar of t.jaren)for(const niv of t.niv)for(let i=0;i<1000;i++){
+for(const t of families){const variants=new Set();for(const jaar of t.jaren)for(const niv of t.niv)for(let i=0;i<1000;i++){
  const seed=Math.imul(i,2654435761)>>>0,q=c.window.TOETSLAB.genereer(t,seed);count++;assert.equal(q.generatiePogingen,1,t.id+'/'+seed);assert.equal(q.reserve,false);oracle(q);variants.add(JSON.stringify([q.q,q.vergelijking,q.expressie]));
  if(i<20&&jaar===t.jaren[0]){
   const bad=clone(q);if(q.type==='mc')bad.a=(q.a+1)%q.opts.length;else if(Array.isArray(q.a)){if(Array.isArray(q.a[0]))bad.a[0][1]=F.literal(q.a[0][1]).add(U).str();else bad.a[0]=F.literal(q.a[0]).add(U).str();}else bad.a=F.literal(q.a).add(U).str();
@@ -74,7 +76,7 @@ for(const t of bank.vragen){const variants=new Set();for(const jaar of t.jaren)f
 }assert(variants.size>=20,t.id+': slechts '+variants.size+' varianten');console.log('PASS seeds '+t.id);}
 assert.equal(warnings.length,0);
 // Grenstoestanden uit minimum-/maximumkeuzes, zonder toevallig gunstige seeds.
-const rng=A.toeval;for(let mask=0;mask<64;mask++){A.toeval=()=>{let i=0;return{int(a,b){return mask>>(i++%6)&1?b:a},kies(a){return a[this.int(0,a.length-1)]}};};for(const t of bank.vragen){const q=c.window.TOETSLAB.genereer(t,0);assert.equal(q.generatiePogingen,1);oracle(q);}}A.toeval=rng;
+const rng=A.toeval;for(let mask=0;mask<64;mask++){A.toeval=()=>{let i=0;return{int(a,b){return mask>>(i++%6)&1?b:a},kies(a){return a[this.int(0,a.length-1)]}};};for(const t of families){const q=c.window.TOETSLAB.genereer(t,0);assert.equal(q.generatiePogingen,1);oracle(q);}}A.toeval=rng;
 function full(q){
  if(q.type==='mc')return q.a;if(q.type==='volgorde')return q.items.map((_,i)=>i);
  if(q.type==='getal-exact')return externalSolve(q.vergelijking,q.variabele).value.str();
@@ -85,7 +87,7 @@ function full(q){
  if(q.type==='inklemmen'){const x=externalSolve(q.vergelijking,q.variabele).value,w=F.literal(q.breedte),r=x.div(w);let k=r.n/r.d;if(r.n<0n&&r.n%r.d)k--;const lo=w.mul(new F(k)),hi=lo.add(w);return {onder:lo.str(),boven:hi.str(),proeven:[lo.str(),hi.str()]};}
  throw Error(q.type);
 }
-for(const t of bank.vragen){for(const seed of [0,1,12345,4294967295]){const q=c.window.TOETSLAB.genereer(t,seed),v=full(q);assert.equal(score(q,v).pt,q.p,q.id+' correcte invoer');assert.equal(score(q,null).pt,0);
+for(const t of families){for(const seed of [0,1,12345,4294967295]){const q=c.window.TOETSLAB.genereer(t,seed),v=full(q);assert.equal(score(q,v).pt,q.p,q.id+' correcte invoer');assert.equal(score(q,null).pt,0);
  if(q.type==='getal-exact'){for(const value of [q.a,A.fmt(A.number(q.a)),q.variabele+' = '+q.a])assert.equal(score(q,value).pt,q.p);assert.equal(score(q,'999999').pt,0);}
  if(q.type==='tabel'){const bad=clone(v);bad.cellen[0]='';assert.equal(score(q,bad).pt,3);}
  if(q.type==='grafiek'){assert.equal(score(q,{punten:[v.punten[0],v.punten[0]]}).pt,1);const wrong=clone(v);wrong.punten[1].y=F.literal(wrong.punten[1].y).add(new F(1)).str();assert.equal(score(q,wrong).pt,1);assert.equal(score(q,{punten:[{x:'999',y:'999'}]}).pt,0);}
