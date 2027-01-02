@@ -631,6 +631,9 @@
  "koude-oorlog": {
   "bij4": "4500 / 9"
  },
+ "cellen": {
+  "bij6": "12 / (400 / 100)"
+ },
  "interbellum": {
   "bij2": "1000 / 250"
  },
