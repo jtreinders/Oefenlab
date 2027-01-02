@@ -1,6 +1,7 @@
 // Auto's van verschillende merken en modellen voor de proefstraten. Makers en licenties staan in autos/bronnen.csv en op de proefpagina.
 // Elk model heeft twee detailniveaus en een plaatje. De doorzichtigheid in dat plaatje zegt welke delen gelakt zijn.
 import * as THREE from 'three';
+import { zetU } from './nacht.js';
 
 // naam, lakkleuren en hoe vaak het model voorkomt
 const KLEUR = ['#a9adb0', '#1b1d20', '#e9e9e6', '#5d6265', '#22395a', '#7c8286', '#701c1e', '#d9dadb', '#2b3033', '#3c5a78'];
@@ -9,6 +10,7 @@ export const SOORTEN = { hatchback: [4, KLEUR], 'peugeot-208': [4, [...KLEUR, '#
 export function autoMateriaal(map, kleur = '#fff') {
   const m = new THREE.MeshStandardMaterial({ map, color: kleur, roughness: .5, metalness: .05, side: THREE.DoubleSide });
   m.onBeforeCompile = s => {
+    zetU(s); // lantaarnlicht in de avond
     s.vertexShader = s.vertexShader.replace('#include <common>', '#include <common>\nattribute float aGlas; varying float vGlas;').replace('#include <begin_vertex>', '#include <begin_vertex>\nvGlas = aGlas;');
     s.fragmentShader = s.fragmentShader.replace('#include <common>', '#include <common>\nvarying float vGlas; float lak = 0.;')
       .replace('#include <map_fragment>', 'vec4 plaat = texture2D(map, vMapUv); lak = clamp((1. - plaat.a) * 7., 0., 1.); vec3 kl = diffuse;\n#if defined(USE_INSTANCING_COLOR) || defined(USE_COLOR)\nkl *= vColor;\n#endif\ndiffuseColor = vec4(mix(mix(plaat.rgb, plaat.rgb * 1.25 * kl, lak), vGlas > 1.5 ? vec3(.8, .55, .03) : vec3(.012, .016, .018), step(.5, vGlas)), 1.);')
