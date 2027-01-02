@@ -6,7 +6,7 @@
 (function(){
 const L=['../wiskunde/gelijkvormigheidslab.html?tab=oefen','Oefen dit bij Gelijkvormigheid'];
 TOETSLAB.add({
- id:'gelijkvormigheid', vak:'wiskunde', titel:"Gelijkvormigheid", jaren:[3], niveaus:['havo'],
+ id:'gelijkvormigheid', soorten:true, vak:'wiskunde', titel:"Gelijkvormigheid", jaren:[3], niveaus:['havo'],
  omschrijving:"Vergrotingsfactor, verhoudingstabel, gelijke hoeken, zandloper, snavel, x stellen en ruimtefiguren.",
  leerdoelen:[
   {id:'factor',t:'Je kunt de vergrotingsfactor berekenen en gebruiken.',lab:L},
@@ -41,7 +41,7 @@ TOETSLAB.add({
   {ld:'hoeken',type:'getal',q:'Bij twee evenwijdige lijnen is een hoek 140°. Hoe groot is de hoek ernaast op dezelfde lijn?',a:40,tol:0.05,uitleg:'Samen 180°: 180 − 140 = 40°.',rtti:'T1',eenheid:'°',id:'gel5-3',familie:'gel5'},
   {ld:'hoeken',type:'getal',q:'Bij twee evenwijdige lijnen is een hoek 104°. Hoe groot is de hoek ernaast op dezelfde lijn?',a:76,tol:0.05,uitleg:'Samen 180°: 180 − 104 = 76°.',rtti:'T1',eenheid:'°',id:'gel5-4',familie:'gel5'},
   {ld:'hoeken',type:'getal',q:'Bij twee evenwijdige lijnen is een hoek 35°. Hoe groot is de hoek ernaast op dezelfde lijn?',a:145,tol:0.05,uitleg:'Samen 180°: 180 − 35 = 145°.',rtti:'T1',eenheid:'°',id:'gel5-5',familie:'gel5'},
-  {ld:'zand',type:'mc',q:'AB ∥ CD en AC en BD snijden in S. Waarom zijn △SAB en △SCD gelijkvormig?',opts:['overstaande hoeken en Z-hoeken','twee gelijke zijden','F-hoeken bij A en B'],a:0,uitleg:'∠S overstaand, ∠A = ∠C (Z-hoeken).',rtti:'I',id:'gel6'},
+  {ld:'zand',type:'mc',q:'AB ∥ CD en AC en BD snijden in S. Waarom zijn △SAB en △SCD gelijkvormig?',opts:['overstaande hoeken en Z-hoeken','twee gelijke zijden','F-hoeken bij A en B'],a:0,uitleg:'∠S overstaand, ∠A = ∠C (Z-hoeken).',rtti:'R',id:'gel6'},
   {ld:'zand',type:'getal',q:'AC en BD snijden elkaar in S en AB ∥ CD (een zandloper). SA = 5, SC = 7,5 en AB = 6. Bereken CD.',a:9,tol:0.05,uitleg:'Factor 1,5: CD = 9.',rtti:'T1',id:'gel7',familie:'gel7'},
   {ld:'zand',type:'getal',q:'AC en BD snijden elkaar in S en AB ∥ CD (een zandloper). SA = 4, SC = 12 en AB = 3. Bereken CD.',a:9,tol:0.05,uitleg:'Factor 3: CD = 9.',rtti:'T1',id:'gel7-2',familie:'gel7'},
   {ld:'zand',type:'getal',q:'AC en BD snijden elkaar in S en AB ∥ CD (een zandloper). SA = 4, SC = 12 en AB = 5. Bereken CD.',a:15,tol:0.05,uitleg:'Factor 3: CD = 15.',rtti:'T1',id:'gel7-3',familie:'gel7'},
@@ -82,7 +82,13 @@ TOETSLAB.add({
  {id:'bij3',rtti:"T1",ld:"x",type:"mc",q:"AD = x en DB = 6, met D op AB. Hoe schrijf je AB?",opts:["x + 6", "6x", "6 − x", "x − 6"],a:0,uitleg:"AB bestaat uit de twee stukken AD en DB."},
  {id:'bij4',rtti:"T2",ld:"x",type:"getal",q:"Twee gelijkvormige driehoeken hebben zijden x en x + 5 die bij elkaar horen. De vergrotingsfactor is 1,5. Bereken x.",reken:true,a:10,tol:0.1,eenheid:"",uitleg:"1,5x = x + 5, dus 0,5x = 5 en x = 10."},
  {id:'bij5',rtti:"T2",ld:"ruimte",type:"getal",q:"Een kegel met hoogte 12 cm en straal 6 cm staat op zijn punt en is tot 4 cm hoogte gevuld met water. Hoe groot is de straal van het wateroppervlak?",reken:true,a:2,tol:0.02,eenheid:"cm",uitleg:"De waterkegel is gelijkvormig met factor 4 : 12. De straal is 6 · 4 : 12 = 2 cm."},
- {id:'bij6',rtti:"T2",ld:"ruimte",type:"getal",q:"Een lamp hangt 3 m boven de vloer. Een rond dienblad met straal 20 cm hangt 1 m onder de lamp, evenwijdig aan de vloer. Hoe groot is de straal van de schaduw?",reken:true,a:60,tol:0.6,eenheid:"cm",uitleg:"De factor is 3 : 1 = 3. De straal is 20 · 3 = 60 cm."}
+ {id:'bij6',rtti:"T2",ld:"ruimte",type:"getal",q:"Een lamp hangt 3 m boven de vloer. Een rond dienblad met straal 20 cm hangt 1 m onder de lamp, evenwijdig aan de vloer. Hoe groot is de straal van de schaduw?",reken:true,a:60,tol:0.6,eenheid:"cm",uitleg:"De factor is 3 : 1 = 3. De straal is 20 · 3 = 60 cm."},
+ {id:'bij7',rtti:"I",ld:"factor",type:"mc",q:"Een pizza met een diameter van 40 cm kost € 16. Een pizza met een diameter van 20 cm kost € 6. Waar krijg je de meeste pizza voor je geld?",opts:["bij de grote, want die is 4 keer zo groot", "bij de kleine, want twee kleine kosten € 12", "bij de kleine, want de grote is maar 2 keer zo groot", "bij allebei evenveel"],a:0,uitleg:"De factor is 2, dus de oppervlakte is 2² = 4 keer zo groot. Vier kleine pizza’s kosten € 24, de grote kost € 16."},
+ {id:'bij8',rtti:"I",ld:"hoeken",type:"mc",q:"Zijn twee rechthoeken altijd gelijkvormig? Alle hoeken zijn immers 90°.",opts:["Nee, de zijden hoeven niet dezelfde factor te hebben.", "Ja, want alle hoeken zijn gelijk.", "Ja, als de omtrek gelijk is.", "Nee, rechthoeken zijn nooit gelijkvormig."],a:0,uitleg:"Een rechthoek van 2 bij 3 en een van 2 bij 10 hebben gelijke hoeken, maar de een is geen vergroting van de ander. Alleen bij driehoeken zijn gelijke hoeken genoeg."},
+ {id:'bij9',rtti:"I",ld:"snavel",type:"mc",q:"In driehoek ABC ligt D op AB en E op AC, met DE ∥ BC. AD = 4, DB = 8 en DE = 5. Tom zegt: BC = 8 : 4 × 5 = 10. Wat gaat er mis?",opts:["Tom gebruikt DB, maar hij moet de hele zijde AB gebruiken.", "Tom moet delen door 2 in plaats van vermenigvuldigen.", "Tom moet DE bij DB optellen.", "Er gaat niets mis."],a:0,uitleg:"DB is geen zijde van de grote driehoek. AB = 4 + 8 = 12. De factor is 12 : 4 = 3, dus BC = 15."},
+ {id:'bij10',rtti:"I",ld:"zand",type:"mc",q:"AC en BD snijden elkaar in S en AB ∥ CD. S is precies het midden van AC. Wat weet je dan over AB en CD?",opts:["Ze zijn even lang.", "AB is twee keer zo lang als CD.", "AB is half zo lang als CD.", "Daar kun je niets over zeggen."],a:0,uitleg:"SA = SC, dus de factor is 1. Dan zijn AB en CD even lang."},
+ {id:'bij11',rtti:"I",ld:"ruimte",type:"mc",q:"Een kegelvormig glas is tot de helft van de hoogte gevuld. Welk deel van de inhoud is dat?",opts:["1/8", "1/2", "1/4", "1/3"],a:0,uitleg:"Het water is een verkleining van het glas met factor ½. De inhoud wordt dan (½)³ = 1/8."},
+ {id:'bij12',rtti:"I",ld:"tabel",type:"mc",q:"Op een foto van 10 bij 15 cm staat een boom van 6 cm. De foto wordt vergroot tot 20 bij 30 cm. Welk deel van de hoogte van de foto vult de boom daarna?",opts:["evenveel als eerst", "twee keer zoveel als eerst", "vier keer zoveel als eerst", "half zoveel als eerst"],a:0,uitleg:"Alles wordt met dezelfde factor vergroot. De verhouding tussen de boom en de foto blijft gelijk."}
  ]
 });
 })();

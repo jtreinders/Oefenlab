@@ -7,12 +7,14 @@ vragen.py is een kort Python-bestand met regels als:
 Het antwoord van getal is een berekening: het script rekent die uit en controleert of de uitkomst in de uitleg staat.
 De berekening zelf komt in tests/nagerekend.json, zodat de tests het antwoord opnieuw uitrekenen. Schrijf bij de technieklabs dus een som, geen los getal.
 soort('R','id1 id2') verbetert de code van bestaande vragen en klaar() zet soorten:true (zie LEESMIJ.txt, Weten, Toepassen of Inzicht).
+Bij de wiskundebanken uit de generator komen die twee in wiskunde/soorten.json; draai daarna wiskunde/varianten.py en rekenen/maak.py.
 Elke vraag krijgt een vrij id (bij1, bij2, ...). niv=['havo'] beperkt een vraag tot die niveaus.
 De drie onderbouwbanken voor talen hebben leerjaren: geef daar jaar=1 of jaar=2 mee."""
 import ast, json, re, sys
 from pathlib import Path
 BANKEN = Path(__file__).resolve().parent / 'src/banken'
 REKEN = Path(__file__).resolve().parent / 'tests/nagerekend.json'
+SOORTEN = Path(__file__).resolve().parent / 'wiskunde/soorten.json'  # codes van de banken uit de generator
 regels, huidig, sommen = {}, None, {}
 fouten = []
 def bank(naam):
@@ -53,7 +55,7 @@ def getal(ld, rtti, q, a, eenheid, uitleg, tol=None, fout=None, **k):
     voeg(ld, rtti, 'getal', q, dict(reken=True, a=schoon(a), tol=schoon(max(tol, abs(a) * 1e-6)), eenheid=eenheid,
          **(dict(fouten=[[schoon(f), t] for f, t in fout]) if fout else {})), uitleg, **k)
 
-codes, af = [], set()
+codes, af, gen_codes = [], set(), json.loads(SOORTEN.read_text(encoding='utf-8'))
 def soort(rtti, ids):
     """Verbetert de rtti-code van bestaande vragen: soort('R', 'eh04 eh05')."""
     if rtti not in ('R', 'T1', 'T2', 'I'): fouten.append(f'{huidig}: rtti {rtti}')
@@ -62,15 +64,18 @@ def klaar():
     """De bank is nagelopen op Weten, Toepassen en Inzicht."""
     af.add(huidig)
 def hercodeer(naam, t):
-    gemaakt = 'wiskunde/varianten.py' in t[:900]
+    gemaakt = 'wiskunde/varianten.py' in t[:900] or 'rekenen/maak.py' in t[:900]
     for b, i, rtti in codes:
         if b != naam: continue
-        if gemaakt and not i.startswith('bij'): fouten.append(f'{naam}: {i} komt uit de generator, wijzig hem daar'); continue
+        if gemaakt and not i.startswith('bij'):
+            if not re.search(r'''\bid['"]?: ?['"]''' + re.escape(i) + r'''['"]''', t): fouten.append(f'{naam}: vraag {i} niet gevonden')
+            if naam not in af and naam not in gen_codes: fouten.append(f'{naam}: soort() bij een bank uit de generator vraagt ook klaar()')
+            gen_codes.setdefault(naam, {})[i] = rtti; continue
         t, n = re.subn(r'''(?m)^(.*?\bid: ?(['"])''' + re.escape(i) + r'''\2.*?\brtti: ?(['"]))(?:R|T1|T2|I)(?=\3)''', lambda m: m[1] + rtti, t)
         if not n: t, n = re.subn(r'''(?m)^(\s*[A-Z]\w*\((['"])''' + re.escape(i) + r'''\2, ?(['"]))(?:R|T1|T2|I)(?=\3)''', lambda m: m[1] + rtti, t)  # korte vorm W('eg01','T1',...)
         if n != 1: fouten.append(f'{naam}: vraag {i} met rtti {n} keer gevonden')
     if naam in af and not re.search(r'\bsoorten: ?true', t):
-        if gemaakt: fouten.append(f'{naam}: zet deze bank in SOORTEN in wiskunde/banken.py')
+        if gemaakt: gen_codes.setdefault(naam, {})
         else:
             t, n = re.subn(r'''(\bid: ?(['"])''' + re.escape(naam) + r'''\2,)''', r'\1 soorten:true,', t, count=1)
             if n != 1: fouten.append(f'{naam}: id van de bank niet gevonden')
@@ -104,6 +109,7 @@ def main():
         nieuw[pad] = t[:i.start()] + ('\n' if t[:i.start()].endswith('[') else ',\n') + ',\n'.join(uit) + kern + t[i.end():]
     if fouten: print('\n'.join(fouten)); sys.exit(1)
     if '--proef' not in sys.argv:
+        SOORTEN.write_text('{\n' + ',\n'.join(f' {js(b)}:{js(c)}' for b, c in sorted(gen_codes.items())) + '\n}\n', encoding='utf-8')
         for pad, t in nieuw.items(): pad.write_text(t, encoding='utf-8')
         REKEN.write_text(json.dumps(reken, ensure_ascii=False, indent=1) + '\n', encoding='utf-8')
     print(sum(map(len, regels.values())), 'vragen in', len(regels), 'banken', '(proef)' if '--proef' in sys.argv else 'toegevoegd')

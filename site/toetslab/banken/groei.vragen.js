@@ -6,7 +6,7 @@
 (function(){
 const L=['../wiskunde/groeilab.html?tab=oefen','Oefen dit bij Groei'];
 TOETSLAB.add({
- id:'groei', vak:'wiskunde', titel:"Exponentiële groei", jaren:[3], niveaus:['havo'],
+ id:'groei', soorten:true, vak:'wiskunde', titel:"Exponentiële groei", jaren:[3], niveaus:['havo'],
  omschrijving:"Groeifactor en procent, formule N = b · g^t, andere tijdseenheid, lineair of exponentieel.",
  leerdoelen:[
   {id:'factor',t:'Je kunt bij een procentuele verandering de groeifactor bepalen.',lab:L},
@@ -70,7 +70,12 @@ TOETSLAB.add({
   {ld:'formule',type:'getal',q:'De hoeveelheid van een stof halveert elke 4 uur. Eerst is er 1600 mg. Hoeveel mg is er na 12 uur?',a:200.0,tol:0.05,uitleg:'12 uur = 3 halveringstijden: 1600 : 8 = 200 mg.',rtti:'T1',eenheid:'mg',fouten:[[266.6666666667,'Halveren: elke keer de helft van wat er nog is.']],id:'gro11-2',familie:'gro11'},
   {ld:'formule',type:'getal',q:'De hoeveelheid van een stof halveert elke 2 uur. Eerst is er 400 mg. Hoeveel mg is er na 8 uur?',a:25.0,tol:0.05,uitleg:'8 uur = 4 halveringstijden: 400 : 16 = 25 mg.',rtti:'T1',eenheid:'mg',fouten:[[50.0,'Halveren: elke keer de helft van wat er nog is.']],id:'gro11-3',familie:'gro11'},
   {ld:'formule',type:'getal',q:'De hoeveelheid van een stof halveert elke 2 uur. Eerst is er 960 mg. Hoeveel mg is er na 8 uur?',a:60.0,tol:0.05,uitleg:'8 uur = 4 halveringstijden: 960 : 16 = 60 mg.',rtti:'T1',eenheid:'mg',fouten:[[120.0,'Halveren: elke keer de helft van wat er nog is.']],id:'gro11-4',familie:'gro11'},
-  {ld:'formule',type:'getal',q:'De hoeveelheid van een stof halveert elke 2 uur. Eerst is er 1600 mg. Hoeveel mg is er na 4 uur?',a:400.0,tol:0.05,uitleg:'4 uur = 2 halveringstijden: 1600 : 4 = 400 mg.',rtti:'T1',eenheid:'mg',id:'gro11-5',familie:'gro11'}
+  {ld:'formule',type:'getal',q:'De hoeveelheid van een stof halveert elke 2 uur. Eerst is er 1600 mg. Hoeveel mg is er na 4 uur?',a:400.0,tol:0.05,uitleg:'4 uur = 2 halveringstijden: 1600 : 4 = 400 mg.',rtti:'T1',eenheid:'mg',id:'gro11-5',familie:'gro11'},
+ {id:'bij1',rtti:"I",ld:"factor",type:"mc",q:"Een prijs stijgt met 10% en daalt daarna met 10%. Wat is er met de prijs gebeurd?",opts:["Hij is 1% lager dan eerst.", "Hij is gelijk aan de oude prijs.", "Hij is 1% hoger dan eerst.", "Hij is 10% lager dan eerst."],a:0,uitleg:"1,1 × 0,9 = 0,99. Er blijft 99% over, dus de prijs is 1% lager."},
+ {id:'bij2',rtti:"I",ld:"formule",type:"mc",q:"Een medicijn halveert elke 6 uur. Is het na 12 uur helemaal uit je bloed?",opts:["Nee, er is dan nog een kwart over.", "Ja, want twee keer de helft is alles.", "Nee, er is dan nog de helft over.", "Ja, want na 12 uur is het 0."],a:0,uitleg:"Na 6 uur is er ½ over, na 12 uur de helft daarvan: ¼. Je halveert steeds wat er nog is."},
+ {id:'bij3',rtti:"I",ld:"tabel",type:"mc",q:"Baan A begint met € 10 per dag en er komt elke dag € 10 bij. Baan B begint met € 1 per dag en verdubbelt elke dag. Wat klopt?",opts:["Eerst verdient A meer per dag, maar later haalt B in.", "A verdient altijd meer per dag.", "B verdient altijd meer per dag.", "Ze verdienen op elke dag evenveel."],a:0,uitleg:"A groeit lineair, B exponentieel. Op dag 5 is het € 50 tegen € 16. Op dag 8 is het € 80 tegen € 128."},
+ {id:'bij4',rtti:"I",ld:"wanneer",type:"mc",q:"Waterplanten in een vijver verdubbelen elke dag. Na 20 dagen is de vijver vol. Wanneer was hij half vol?",opts:["na 19 dagen", "na 10 dagen", "na 15 dagen", "na 18 dagen"],a:0,uitleg:"Eén dag vóór vol was er de helft. Dat is dag 19."},
+ {id:'bij5',rtti:"I",ld:"eenheid",type:"mc",q:"Een bedrag groeit met 12% per jaar. Is dat hetzelfde als 1% per maand?",opts:["Nee, 1% per maand geeft na een jaar iets meer dan 12%.", "Ja, want 12 × 1% = 12%.", "Nee, 1% per maand geeft na een jaar iets minder dan 12%.", "Nee, 1% per maand geeft na een jaar 1% erbij."],a:0,uitleg:"1,01¹² ≈ 1,127, dus ongeveer 12,7% per jaar. Je krijgt ook rente over de rente."}
  ]
 });
 })();

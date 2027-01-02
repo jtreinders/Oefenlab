@@ -6,7 +6,7 @@
 (function(){
 const L=['../wiskunde/kwadratische-vergelijkingen/index.html','Oefen dit bij Kwadratische vergelijkingen'];
 TOETSLAB.add({
- id:'kwadratische-vergelijkingen', vak:'wiskunde', titel:"Kwadratische vergelijkingen", jaren:[3], niveaus:['havo'],
+ id:'kwadratische-vergelijkingen', soorten:true, vak:'wiskunde', titel:"Kwadratische vergelijkingen", jaren:[3], niveaus:['havo'],
  omschrijving:"Ontbinden, (x + p)² = c en kwadraatafsplitsen, abc-formule en discriminant, methode kiezen, grafieken en contextopgaven.",
  leerdoelen:[
   {id:'factoren',t:'Je kunt kwadratische vergelijkingen oplossen door te ontbinden in factoren.',lab:L},
@@ -77,7 +77,12 @@ TOETSLAB.add({
  {id:'bij3',rtti:"T1",ld:"methode",type:"mc",q:"Welke methode is het handigst voor 2x² − 8x = 0?",opts:["x buiten haakjes halen", "de abc-formule", "kwadraatafsplitsen", "beide kanten delen door x"],a:0,uitleg:"2x(x − 4) = 0 geeft x = 0 of x = 4. Delen door x kost je de oplossing x = 0."},
  {id:'bij4',rtti:"T2",ld:"methode",type:"mc",q:"Welke methode is het handigst voor (x − 3)² = 49?",opts:["direct de wortel nemen", "eerst de haakjes wegwerken", "de abc-formule", "ontbinden met de som-productmethode"],a:0,uitleg:"x − 3 = 7 of x − 3 = −7, dus x = 10 of x = −4."},
  {id:'bij5',rtti:"T1",ld:"grafiek",type:"mc",q:"Hoe bereken je waar y = x² − 5x + 6 de y-as snijdt?",opts:["Vul x = 0 in.", "Los x² − 5x + 6 = 0 op.", "Bereken de top.", "Bereken de discriminant."],a:0,uitleg:"Op de y-as is x = 0. Het snijpunt is (0, 6)."},
- {id:'bij6',rtti:"T2",ld:"grafiek",type:"getal",q:"De parabool y = x² − 4x − 12 snijdt de x-as in A en B. Hoe lang is AB?",reken:true,a:8,tol:0.08,eenheid:"",uitleg:"(x − 6)(x + 2) = 0 geeft x = 6 en x = −2. De afstand is 8."}
+ {id:'bij6',rtti:"T2",ld:"grafiek",type:"getal",q:"De parabool y = x² − 4x − 12 snijdt de x-as in A en B. Hoe lang is AB?",reken:true,a:8,tol:0.08,eenheid:"",uitleg:"(x − 6)(x + 2) = 0 geeft x = 6 en x = −2. De afstand is 8."},
+ {id:'bij7',rtti:"I",ld:"factoren",type:"mc",q:"Iemand lost (x − 2)(x − 3) = 6 zo op: x − 2 = 6 of x − 3 = 6. Waarom mag dat niet?",opts:["Alleen bij 0 weet je dat één van de factoren 0 is.", "Je moet eerst links en rechts delen door x.", "Er mag maar één oplossing zijn.", "Het mag wel, de oplossing klopt."],a:0,uitleg:"Een product kan op veel manieren 6 zijn: 1 · 6, 2 · 3, … Alleen bij 0 moet één factor 0 zijn. Werk dus eerst de haakjes weg en maak rechts 0."},
+ {id:'bij8',rtti:"I",ld:"discr",type:"mc",q:"In ax² + bx + c = 0 hebben a en c een verschillend teken. Wat weet je dan over het aantal oplossingen?",opts:["Er zijn er altijd twee.", "Er is er altijd één.", "Er zijn er nooit.", "Dat hangt af van b."],a:0,uitleg:"Dan is −4ac positief, en b² is nooit negatief. Dus b² − 4ac > 0 en er zijn twee oplossingen."},
+ {id:'bij9',rtti:"I",ld:"methode",type:"mc",q:"Iemand deelt in x² = 5x links en rechts door x en vindt x = 5. Wat gaat er mis?",opts:["De oplossing x = 0 raakt kwijt.", "De oplossing x = −5 raakt kwijt.", "x = 5 is geen oplossing.", "Er gaat niets mis."],a:0,uitleg:"Delen door x mag niet als x = 0 kan zijn. En 0² = 5 · 0 klopt. Maak rechts 0 en haal x buiten haakjes."},
+ {id:'bij10',rtti:"I",ld:"context",type:"mc",q:"Een tuin van x bij x + 3 meter is 40 m² groot. De vergelijking heeft twee oplossingen: x = 5 en x = −8. Waarom is het antwoord alleen 5?",opts:["Een lengte kan niet negatief zijn.", "−8 is geen oplossing van de vergelijking.", "Je neemt altijd de kleinste oplossing.", "5 is een priemgetal."],a:0,uitleg:"−8 klopt wel in de vergelijking: −8 · −5 = 40. Maar een zijde van −8 meter bestaat niet."},
+ {id:'bij11',rtti:"I",ld:"grafiek",type:"mc",q:"De vergelijking x² + bx + c = 0 heeft de oplossingen 2 en 6. Je schuift de parabool y = x² + bx + c vier omhoog. Hoeveel nulpunten heeft hij dan?",opts:["één", "twee", "geen", "dat kun je niet weten"],a:0,uitleg:"De top ligt bij x = 4: (4 − 2)(4 − 6) = −4. Vier omhoog komt de top precies op de x-as, dus er is één nulpunt."}
  ]
 });
 })();
