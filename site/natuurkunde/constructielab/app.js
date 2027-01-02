@@ -120,6 +120,13 @@ function vrachtwagen(x, ton, zak = 0, hoek = 0) {
     ${last}<text class="lastlabel" x="${X + (links ? -10 : 10)}" y="${Math.max(tot, Y0() + zak + 24)}" font-size="16" font-weight="700" text-anchor="${links ? 'end' : 'start'}" fill="${KL.inkt}" ${halo}>${nl(ton * G)} kN</text>`;
 }
 
+/** Is staaf n een van de twee schoren van een kruis? Dan valt zijn midden samen met dat van een andere staaf. */
+const KRUIS_LABEL = .75;
+function kruist(c, n) {
+  const midden = ([i, j]) => [c.knopen[i].x + c.knopen[j].x, c.knopen[i].y + c.knopen[j].y], [x, y] = midden(c.staven[n]);
+  return c.staven.some((s, m) => { const [u, v] = midden(s); return m !== n && u === x && v === y; });
+}
+
 /** Teken een vakwerk of tuibrug met de krachten. */
 function tekenConstructie() {
   const c = constructie(), res = los(c, lasten(c));
@@ -168,7 +175,9 @@ function tekenConstructie() {
       }
     }
     s += `<line ${lijn} stroke="${kleur}" stroke-width="${slag}" ${kapot ? 'stroke-dasharray="8 6"' : ''}/>`;
-    const mx = (a.x + b.x) / 2, my = (a.y + b.y) / 2;
+    // In een kruis delen beide schoren hun midden. Zet elk getal daarom in de bovenste helft van zijn eigen staaf: daar blijft het ook vrij van de wagen.
+    const deelB = !kruist(c, n) ? .5 : c.knopen[j].y > c.knopen[i].y ? KRUIS_LABEL : 1 - KRUIS_LABEL;
+    const mx = a.x + (b.x - a.x) * deelB, my = a.y + (b.y - a.y) * deelB;
     if (kapot) s += `<text x="${mx}" y="${my + 7}" font-size="22" font-weight="700" text-anchor="middle" fill="${KL.fout}" ${halo}>✗</text>`;
     if (S.markeer === n && S.vraagteken) s += `<text class="vraagteken" x="${mx}" y="${my + 8}" font-size="24" font-weight="700" text-anchor="middle" fill="${KL.inkt}" ${halo}>?</text>`;
     else if (S.getallen && !S.vraagteken && res.stabiel && soort !== 'geen') s += `<text x="${mx}" y="${my + 5}" font-size="14" font-weight="700" text-anchor="middle" fill="${KL[soort]}" ${halo}>${soort === 'trek' ? 'T' : 'D'} ${nl(Math.abs(f))}</text>`;
