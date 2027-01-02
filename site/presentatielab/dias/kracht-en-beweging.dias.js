@@ -15,7 +15,7 @@ PRESENTATIELAB.add({
     { ld: 'voortstuwen', titel: 'Luchtwrijving', stap: true, punten: ['Je duwt de lucht voor je opzij.', 'Sneller rijden: <b>meer</b> luchtwrijving.', 'Kleiner maken: <b>stroomlijnen</b>, diep zitten.'],
       beeld: b('luchtwrijving', 'Een fietser en de lucht die hij opzij duwt.') },
     { ld: 'voortstuwen', titel: 'Rolwrijving', stap: true, punten: ['De banden en de weg <b>vervormen</b> een beetje.', 'Kleiner maken: <b>harde banden</b> en een glad wegdek.'],
-      beeld: b('rolwrijving', 'Een fiets met zachte banden. De rolwrijving is groter.') },
+      beeld: b('rolwrijving', 'Een auto rijdt over de weg. De pijl van de rolwrijving wijst naar achteren.') },
     { ld: 'voortstuwen', titel: 'De nettokracht beslist', stap: true, punten: ['Nettokracht <b>vooruit</b>: je gaat sneller (versneld).', 'Nettokracht <b>0 N</b>: je snelheid blijft gelijk.', 'Nettokracht <b>tegen</b>: je gaat langzamer (vertraagd).'],
       beeld: b('nettokracht', 'Een winkelwagen. Duw je harder dan de wrijving, dan gaat hij sneller.', 'kb-kar') },
     { ld: 'voortstuwen', bankvraag: 'kb14' },

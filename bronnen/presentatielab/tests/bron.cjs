@@ -44,9 +44,13 @@ for (const naam of fs.readdirSync(path.join(map, 'dias')).filter(f => f.endsWith
         beelden++;
         /* de stappen en de extra animaties staan in de html of in een js-bestand van het lab */
         const pad = path.resolve(map, d.beeld.lab), los = path.basename(pad) !== 'index.html';
-        const bestanden = los
-          ? fs.readdirSync(path.dirname(pad)).filter(f => f.startsWith(path.basename(pad, '.html')) && /\.(html|js)$/.test(f)).map(f => path.join(path.dirname(pad), f))
-          : fs.readdirSync(path.dirname(pad)).filter(f => /\.(html|js)$/.test(f)).map(f => path.join(path.dirname(pad), f));
+        const dir = path.dirname(pad);
+        const bestanden = fs.readdirSync(dir).filter(f => (los ? f.startsWith(path.basename(pad, '.html')) : true) && /\.(html|js)$/.test(f)).map(f => path.join(dir, f));
+        /* een losse pagina: ook de js-bestanden die de pagina zelf laadt */
+        if (los) for (const f of bestanden) for (const m of fs.readFileSync(f, 'utf8').matchAll(/['"](?:\.\/)?((?:[\w-]+\/)*[\w-]+\.js)(?:\?[^'"]*)?['"]/g)) {
+          const g = path.join(path.dirname(f), m[1]);
+          if (!bestanden.includes(g) && fs.existsSync(g)) bestanden.push(g);
+        }
         const lab = bestanden.map(f => fs.readFileSync(f, 'utf8')).join('\n');
         assert(fs.existsSync(pad), `${waar}: lab ${d.beeld.lab} bestaat niet`);
         const staat = id => new RegExp(`['"\`]${id}['"\`]|(^|[\\s{,])${id}\\s*:`, 'm').test(lab);

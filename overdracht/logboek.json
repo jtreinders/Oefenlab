@@ -19010,5 +19010,43 @@
       "presentatielab/dias/schaal-van-het-heelal.dias.js",
       "presentatielab/dias/nask-start.dias.js"
     ]
+  },
+  {
+    "id": "presentaties-natuurkunde-havo-vwo",
+    "publicatiedatum": null,
+    "titel": "Presentaties voor natuurkunde havo en vwo",
+    "omschrijving": "Er zijn 20 presentaties bij gekomen. Voor havo en vwo van Trillingen en Golven tot Relativiteit en Quantummechanica. Ook nieuw: Wolken en onweer, Oefenen in Binas en Rekenen met formules. Je ziet bewegende beelden uit de labs en je kunt elke presentatie downloaden als PowerPoint.",
+    "vak": "presentatielab",
+    "lab": "presentatielab/index.html",
+    "onderdeel": null,
+    "url": null,
+    "type": "nieuw",
+    "prs": [
+      3027
+    ],
+    "status": "concept",
+    "publicatiebewijs": null,
+    "bewijsbestanden": [
+      "presentatielab/dias/trillingen.dias.js",
+      "presentatielab/dias/golven.dias.js",
+      "presentatielab/dias/arbeid-en-energie.dias.js",
+      "presentatielab/dias/elektrische-velden.dias.js",
+      "presentatielab/dias/magnetische-velden.dias.js",
+      "presentatielab/dias/medische-beeldvorming.dias.js",
+      "presentatielab/dias/sterrenlicht.dias.js",
+      "presentatielab/dias/raaklijn-en-oppervlakte.dias.js",
+      "presentatielab/dias/impuls-botsingen.dias.js",
+      "presentatielab/dias/gravitatie.dias.js",
+      "presentatielab/dias/krachten-vwo3.dias.js",
+      "presentatielab/dias/relativiteit.dias.js",
+      "presentatielab/dias/quantummechanica.dias.js",
+      "presentatielab/dias/spectrum.dias.js",
+      "presentatielab/dias/kern-deeltjesprocessen.dias.js",
+      "presentatielab/dias/energiebanden.dias.js",
+      "presentatielab/dias/natuurwetten-modellen.dias.js",
+      "presentatielab/dias/oefenen-in-binas.dias.js",
+      "presentatielab/dias/rekenen-met-formules.dias.js",
+      "presentatielab/dias/wolken-en-onweer.dias.js"
+    ]
   }
 ]
