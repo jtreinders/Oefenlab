@@ -5,7 +5,7 @@
 const LAB=['../biologie/dna-veranderen/index.html',"Oefen dit in DNA veranderen en veredelen"];
 
 TOETSLAB.add({
- id:'dna-veranderen', vak:'biologie', titel:"DNA veranderen en veredelen", jaren:[4,5,6], niveaus:['vwo'],
+ id:'dna-veranderen', soorten:true, vak:'biologie', titel:"DNA veranderen en veredelen", jaren:[4,5,6], niveaus:['vwo'],
  omschrijving:"Restrictie-enzymen, plasmiden, genetische modificatie, CRISPR-Cas, gentherapie en veredelen.",
  leerdoelen:[
   {id:'knippen',t:"Je kunt uitleggen hoe restrictie-enzymen en ligase werken en bepalen welke stukken ontstaan.",lab:LAB},
@@ -44,7 +44,7 @@ TOETSLAB.add({
  {id:'bij2',rtti:"T2",ld:"modificeren",type:"mc",q:"Een onderzoeker wil een menselijk gen door bacteriën laten aflezen. Waarom gebruikt hij cDNA?",opts:["Daar zitten geen introns in, en bacteriën kunnen niet splicen.", "cDNA is korter te bewaren.", "Bacteriën hebben geen ribosomen.", "cDNA bestaat uit eiwit."],a:0,uitleg:"cDNA wordt gemaakt van rijp mRNA."},
  {id:'bij3',rtti:"T2",ld:"crispr",type:"mc",q:"Een bacteriofaag krijgt een mutatie in het stuk DNA dat op een spacer lijkt. Wat is het gevolg voor de bacterie?",opts:["Het gids-RNA past niet goed meer en de faag kan besmetten.", "De bacterie is beter beschermd.", "Het Cas-eiwit knipt het eigen DNA.", "De spacer verandert vanzelf mee."],a:0,uitleg:"Zo kan een faag aan de afweer ontsnappen, tot de bacterie een nieuwe spacer opneemt."},
  {id:'bij4',rtti:"T2",ld:"aanpassen",type:"mc",q:"Artsen passen bij een patiënt met een bloedziekte stamcellen uit zijn beenmerg aan. Krijgen zijn kinderen de aanpassing ook?",opts:["Nee, want zijn geslachtscellen zijn niet veranderd.", "Ja, want alle cellen delen hetzelfde DNA.", "Ja, via het bloed.", "Alleen zijn zonen."],a:0,uitleg:"Dit heet somatische gentherapie."},
- {id:'bij5',rtti:"T2",ld:"voortplanting",type:"mc",q:"Waarom is een akker met klonen van één aardappelras kwetsbaar voor een nieuwe schimmel?",opts:["Alle planten hebben dezelfde genen, dus ze zijn allemaal even vatbaar.", "Klonen hebben geen DNA.", "Klonen hebben te veel variatie.", "Schimmels leven alleen op klonen."],a:0,uitleg:"Bij geslachtelijke voortplanting ontstaat variatie en overleeft vaak een deel."},
+ {id:'bij5',rtti:"R",ld:"voortplanting",type:"mc",q:"Waarom is een akker met klonen van één aardappelras kwetsbaar voor een nieuwe schimmel?",opts:["Alle planten hebben dezelfde genen, dus ze zijn allemaal even vatbaar.", "Klonen hebben geen DNA.", "Klonen hebben te veel variatie.", "Schimmels leven alleen op klonen."],a:0,uitleg:"Bij geslachtelijke voortplanting ontstaat variatie en overleeft vaak een deel."},
  {id:'bij6',rtti:"T2",ld:"vergelijken",type:"mc",q:"Een kweker wil één gen uit een wilde aardappel in een bestaand ras brengen. Wat is een voordeel van cisgenese boven klassiek kruisen?",opts:["Er komen geen andere genen van de wilde plant mee.", "Er is geen DNA nodig.", "Het gen komt uit een bacterie.", "De plant krijgt een heel nieuw genoom."],a:0,uitleg:"Bij kruisen moet je jarenlang terugkruisen om ongewenste genen kwijt te raken."}
  ]
 });
