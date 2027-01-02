@@ -103,6 +103,8 @@ Gebruik dit voor nieuwe presentaties; in het dia-bestand staat dan alleen de kor
                              niveau:'kb' = altijd dit niveau van het lab, als het lab andere niveaus heeft dan de presentatie.
                              deel:'.vgl,.vt' = alleen deze onderdelen uit de viewer-card, ook als het gewone html is (een tabel,
                              staven, een schema). Zonder deel komt alleen de eerste svg of canvas op de dia. Zie labdeel.js.
+                             Een ouder lab zonder .viewer-card (zoals Cellen) heeft deel nodig, bijvoorbeeld '#u-fig>svg'.
+                             Een foto uit het lab komt zo zonder bron op de dia: gebruik daarvoor liever foto.
   foto:{src:'../map/foto.jpg', w:960, h:640, alt:'wat je ziet', bron:'Foto: maker, CC BY 4.0'}
                              een foto naast de tekst, met de bron eronder. Gebruik eerst de foto's die al op de site staan.
 Aantal klasvragen: niet meer dan bij warmte.dias.js. Liever een extra dia met een beeld (besluit JT 2-1-2027).
