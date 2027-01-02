@@ -640,5 +640,8 @@
  },
  "continenten-op-drift": {
   "bij11": "45 / 1.5 / 10"
+  },
+ "interbellum": {
+  "bij2": "1000 / 250"
  }
 }
