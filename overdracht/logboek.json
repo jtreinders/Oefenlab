@@ -18904,13 +18904,14 @@
     "id": "oefentoets-weten-toepassen-inzicht",
     "publicatiedatum": null,
     "titel": "Kies zelf: weten, toepassen of inzicht",
-    "omschrijving": "Bij steeds meer oefentoetsen zie je wat voor vraag je krijgt: weten, toepassen of inzicht. Je kunt er ook op kiezen, op het scherm en in het oefenblad in Word. Het kan nu bij alle toetsen van geschiedenis, biologie, wiskunde, rekenen, Nederlands, Engels, Frans, Duits, sport, koken en maatschappijleer. Er zijn ook honderden nieuwe vragen bij gekomen. Andere vakken volgen.",
+    "omschrijving": "Bij steeds meer oefentoetsen zie je wat voor vraag je krijgt: weten, toepassen of inzicht. Je kunt er ook op kiezen, op het scherm en in het oefenblad in Word. Het kan nu bij alle toetsen van geschiedenis, biologie, wiskunde en rekenen. Bij wiskunde en rekenen zijn ook ruim 300 nieuwe vragen bij gekomen. Andere vakken volgen.",
     "vak": null,
     "lab": null,
     "onderdeel": "Oefentoetsen",
     "url": "toetslab/index.html",
     "type": "verbeterd",
     "prs": [
+      3020,
       3019,
       3018,
       3015,
@@ -18919,8 +18920,7 @@
       3011,
       3013,
       3016,
-      3014,
-      3020
+      3014
     ],
     "status": "concept",
     "publicatiebewijs": null,
