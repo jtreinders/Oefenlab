@@ -19193,6 +19193,38 @@
     ]
   },
   {
+    "id": "presentaties-geschiedenis",
+    "publicatiedatum": null,
+    "titel": "Presentaties voor geschiedenis",
+    "omschrijving": "Er zijn 14 presentaties voor geschiedenis bij gekomen, van Jagers en boeren tot de Koude Oorlog. Je ziet foto's en schilderijen uit die tijd, kaarten en bewegende beelden uit de labs. Je kunt elke presentatie downloaden als PowerPoint.",
+    "vak": "presentatielab",
+    "lab": "presentatielab/index.html",
+    "onderdeel": null,
+    "url": null,
+    "type": "nieuw",
+    "prs": [
+      3037
+    ],
+    "status": "concept",
+    "publicatiebewijs": null,
+    "bewijsbestanden": [
+      "presentatielab/dias/eerste-wereldoorlog.dias.js",
+      "presentatielab/dias/grenzen-door-de-tijd.dias.js",
+      "presentatielab/dias/handelsroutes.dias.js",
+      "presentatielab/dias/industriele-revolutie.dias.js",
+      "presentatielab/dias/interbellum.dias.js",
+      "presentatielab/dias/jagers-boeren-oudheid.dias.js",
+      "presentatielab/dias/koude-oorlog.dias.js",
+      "presentatielab/dias/middeleeuwen.dias.js",
+      "presentatielab/dias/opstand-en-republiek.dias.js",
+      "presentatielab/dias/slavernij-en-kolonisatie.dias.js",
+      "presentatielab/dias/stemrecht-en-grondwet.dias.js",
+      "presentatielab/dias/tijdvakken.dias.js",
+      "presentatielab/dias/tweede-wereldoorlog.dias.js",
+      "presentatielab/dias/verlichting-en-revolutie.dias.js"
+    ]
+  },
+  {
     "id": "verkeersspel-startkeuze-cruisecontrol",
     "publicatiedatum": null,
     "titel": "Verkeersspel: duidelijker begin en cruisecontrol",

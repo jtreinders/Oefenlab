@@ -1,0 +1,53 @@
+/* Presentatie Handelsroutes (geschiedenis). Leerdoelen en vragen komen uit de vragenbank, de bewegende beelden uit het lab.
+   Hier staat alleen de korte tekst voor op het bord. Uitleg over de opbouw: LEESMIJ.txt, onder "Uit het lab en de vragenbank". */
+(function () {
+var b = function (stap, alt, hulp) { return { lab: '../geschiedenis/handelslab/index.html', stap: stap, alt: alt, hulp: hulp }; };
+PRESENTATIELAB.add({
+  id: 'handelsroutes', vak: 'geschiedenis', titel: 'Handelsroutes', jaren: [1, 2, 3, 4], bank: 'handelsroutes', toets: 'handelsroutes',
+  lab: ['../geschiedenis/handelslab/index.html?tab=oefen', 'Oefen bij Handelsroutes'],
+  omschrijving: 'De Zijderoutes, de Hanze, de VOC, de slavenhandel en het Suezkanaal. Met de kaarten uit het lab en schilderijen uit die tijd.',
+  niveaus: [['vm','vmbo','vmbo-gt'],['hv','havo/vwo','havo']],
+  leerdoelen: [{ id: 'netwerk' }, { id: 'voc' }, { id: 'slavernij' }, { id: 'suez' }, { id: 'rekenen' }],
+  dias: [
+    { ld: 'netwerk', titel: 'De Zijderoutes', stap: true, punten: ['Over land door <b>Azië</b>', 'Karavanen met kamelen', 'Zijde, specerijen, maar ook ideeën en ziektes'],
+      beeld: b('hr-schakels', 'Een kaart van Azië met de Zijderoutes van Xi’an naar Tabriz.') },
+    { ld: 'netwerk', titel: 'Handel in schakels', stap: true, punten: ['Bijna niemand reisde de hele route.', 'Spullen wisselden steeds van <b>eigenaar</b>.', 'Zoals bij een estafette'],
+      beeld: b('hr-schakels', 'Een pakje gaat als een estafettestokje van de ene handelaar naar de andere.', 'hr-estafette') },
+    { ld: 'netwerk', titel: 'De Hanze', stap: true, punten: ['Handelssteden werken <b>samen</b>.', 'Rond de Noordzee en de Oostzee', 'Ook Kampen, Zwolle en Deventer'],
+      beeld: b('hr-netwerk', 'Een kaart van de Hanze met Kampen, Lübeck en Gdańsk.') },
+    { ld: 'netwerk', titel: 'Een knooppunt', stap: true, punten: ['Hier komen <b>meerdere routes</b> samen.', 'Je kunt er overstappen en handelen.', 'Zulke steden werden rijk.'],
+      beeld: b('hr-netwerk', 'Een station waar meerdere lijnen samenkomen.', 'hr-overstap') },
+    { ld: 'netwerk', bankvraag: 'bij2' },
+    { ld: 'voc', titel: 'De VOC', stap: true, punten: ['Opgericht in <b>1602</b>', 'Van Amsterdam om Afrika heen naar Azië', 'Onderweg stoppen bij Kaap de Goede Hoop'],
+      beeld: b('hr-monopolie', 'Een wereldkaart met de route van Amsterdam om Afrika heen naar Batavia.') },
+    { ld: 'voc', titel: 'Een monopolie', stap: true, punten: ['Maar <b>één</b> bedrijf mag iets verkopen.', 'Dan bepaalt dat bedrijf de prijs.'],
+      beeld: b('hr-monopolie', 'Eerst zijn er veel winkels, daarna nog maar één. De prijs stijgt.', 'hr-monopolie') },
+    { ld: 'voc', titel: 'Een bedrijf met een leger', stap: true, punten: ['De VOC mocht <b>oorlog voeren</b>.', 'Ook verdragen sluiten en forten bouwen', 'In Batavia had zij de macht.'],
+      foto: { src: '../geschiedenis/slavernij-en-kolonisatie/img/batavia.jpg', w: 900, h: 643, alt: 'Een drukke markt onder hoge palmen, met mensen uit allerlei landen. Op de achtergrond ligt een fort', bron: 'Beeld: Andries Beeckman, Rijksmuseum (publiek domein)' } },
+    { ld: 'voc', titel: 'Geweld op Banda', stap: true, punten: ['Alleen daar groeide <b>nootmuskaat</b>.', 'In <b>1621</b> doodde of verdreef de VOC bijna alle bewoners.', 'Daarna werkten er tot slaaf gemaakte mensen.'],
+      beeld: b('hr-banda', 'Een kaart met de Banda-eilanden en Batavia.') },
+    { ld: 'voc', bankvraag: 'bij5' },
+    { ld: 'slavernij', titel: 'Over de Atlantische Oceaan', stap: true, punten: ['Goederen naar West-Afrika', '<b>Mensen</b> met geweld naar Amerika', 'Suiker en koffie naar Europa'],
+      beeld: b('hr-atlantisch', 'Een kaart met de routes tussen Europa, West-Afrika en Amerika.') },
+    { ld: 'slavernij', titel: 'Fort Elmina', stap: true, punten: ['In het huidige Ghana', 'Hier sloten Nederlanders <b>gevangenen</b> op.', 'Daarna moesten zij op een schip.'],
+      foto: { src: '../geschiedenis/slavernij-en-kolonisatie/img/elmina.jpg', w: 900, h: 669, alt: 'Een groot wit fort op een landpunt aan zee, met struiken en hutten op de voorgrond', bron: 'Beeld: Willem Troost, Rijksmuseum (publiek domein)' } },
+    { ld: 'slavernij', titel: 'Kies je woorden', stap: true, punten: ['<b>Tot slaaf gemaakt</b>: anderen deden het hun aan.', '‘Driehoekshandel’ klopt niet goed.', 'Veel schepen voeren geen driehoek. Mensen zijn geen handelswaar.'],
+      beeld: b('hr-atlantisch', 'Schepen varen verschillende routes. Ze maken lang niet allemaal een driehoek.', 'hr-richtingen') },
+    { ld: 'slavernij', titel: 'Een plantage in Suriname', stap: true, punten: ['De eigenaar liet het mooi tekenen.', 'De mensen die er moesten werken, zie je <b>niet</b>.'],
+      foto: { src: '../geschiedenis/slavernij-en-kolonisatie/img/palmeneribo.jpg', w: 900, h: 508, alt: 'Een tekening van een groot bakstenen huis met twee verdiepingen, een schuur en rijen fruitbomen', bron: 'Beeld: Dirk Valkenburg, Rijksmuseum (publiek domein)' } },
+    { ld: 'slavernij', titel: 'Verzet en afschaffing', stap: true, punten: ['Verzet was er altijd.', '<b>Marrons</b> vluchtten het bos in.', 'Nederland schafte de slavernij in <b>1863</b> af.'],
+      beeld: b('hr-verzet', 'Een tijdlijn van 1863 tot 1873: vrij volgens de wet, maar nog tien jaar onder toezicht.', 'hr-tijdlijn') },
+    { ld: 'slavernij', bankvraag: 'bij6' },
+    { ld: 'suez', titel: 'Het Suezkanaal', stap: true, punten: ['Open in <b>1869</b>', 'Van de Middellandse Zee naar de Rode Zee', 'Schepen hoeven niet meer om Afrika heen.'],
+      beeld: b('hr-suez', 'Een kaart met de route door het Suezkanaal naar India.') },
+    { ld: 'suez', titel: 'Hoeveel korter?', stap: true, tabel: { kop: ['Londen naar Bombay', 'Afstand'], rijen: [['Om Afrika heen', 'Ongeveer 20.000 km'], ['Door het kanaal', 'Ongeveer 11.600 km']] } },
+    { ld: 'suez', titel: 'Stoom in plaats van wind', stap: true, punten: ['Een zeilschip wacht op de <b>wind</b>.', 'Een stoomschip vaart altijd door.', 'Het heeft wel onderweg <b>kolen</b> nodig.'] },
+    { ld: 'suez', bankvraag: 'hr20' },
+    { ld: 'rekenen', titel: 'Reistijd', stap: true, punten: ['<b>reistijd = afstand : snelheid</b>', 'Net als op de fiets'],
+      beeld: b('hr-suez', 'Iemand fietst een afstand met een vaste snelheid.', 'hr-fiets') },
+    { ld: 'rekenen', titel: 'Zo reken je', stap: true, tekst: '2.400 km met 100 km per dag', som: [['2.400 : 100 = 24', '', ''], ['= <b>24 dagen</b>', '', '']] },
+    { ld: 'rekenen', titel: 'Met oponthoud', stap: true, punten: ['Oponthoud: tijd die je onderweg <b>verliest</b>', 'Door storm, wachten of kolen laden'], tekst: 'Een reis van 40 dagen met 25% oponthoud', som: [['40 × 0,25 = 10 dagen erbij', '', ''], ['40 + 10 = <b>50 dagen</b>', '', '']] },
+    { ld: 'rekenen', bankvraag: 'hr23' },
+  ]
+});
+})();

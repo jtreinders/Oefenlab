@@ -33,7 +33,7 @@ export const WALK = [
 
   /* ---------- bezet ---------- */
   {deel: 'bezet', id: 'inval', t: '10 mei 1940: de Duitse inval', p: 'Nederland wilde <b>neutraal</b> blijven, net als in de Eerste Wereldoorlog. Neutraal betekent dat je geen kant kiest. Voor de zekerheid riep de regering in 1939 wel alle soldaten op. Dat heet <b>mobilisatie</b>. Op <b>10 mei 1940</b> viel Duitsland toch binnen, zonder waarschuwing. Het Nederlandse leger was veel zwakker, maar hield een paar dagen stand.',
-    b: kaartNL(0, ['Rotterdam', 'DenHaag', 'Amsterdam']), zie: 'Nederland werd in vijf dagen veroverd. Zeeland vocht nog iets langer door.'},
+    b: {...kaartNL(0, ['Rotterdam', 'DenHaag', 'Amsterdam']), stand: ['Eind mei 1940', 'Heel Nederland is bezet.', 'Het grootste deel van Nederland was na vijf dagen veroverd.']}, zie: 'Nederland werd in vijf dagen veroverd. Zeeland vocht nog iets langer door.'},
   {deel: 'bezet', id: 'rotterdam', t: '14 mei: Rotterdam', p: 'Op 14 mei 1940 bombardeerden Duitse vliegtuigen het centrum van <b>Rotterdam</b>. Meer dan duizend mensen stierven. Ongeveer 80.000 mensen hadden geen huis meer. Duitsland dreigde ook Utrecht te bombarderen. Daarom gaf het Nederlandse leger zich over. Zo’n overgave heet een <b>capitulatie</b>.',
     b: foto('rotterdam'), zie: 'De Laurenskerk in Rotterdam. Het puin is al opgeruimd.'},
   {deel: 'bezet', id: 'londen', t: 'De koningin in Londen', p: 'Koningin <b>Wilhelmina</b> en de regering waren op 13 mei naar Londen gegaan. Ze waren daar in <b>ballingschap</b>: ze konden niet terug naar hun eigen land. Vanuit Londen ging de regering door. Via <b>Radio Oranje</b> sprak Wilhelmina de mensen in Nederland toe. Luisteren naar die zender was verboden. Veel mensen deden het stiekem toch.',

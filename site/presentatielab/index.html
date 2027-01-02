@@ -156,6 +156,20 @@ window.PRESENTATIELAB = { reeksen: [], add: function (r) {
 <script src="dias/zuren-basen.dias.js"></script>
 <script src="dias/krachten.dias.js"></script>
 <script src="dias/warmte.dias.js"></script>
+<script src="dias/verlichting-en-revolutie.dias.js"></script>
+<script src="dias/tweede-wereldoorlog.dias.js"></script>
+<script src="dias/tijdvakken.dias.js"></script>
+<script src="dias/stemrecht-en-grondwet.dias.js"></script>
+<script src="dias/slavernij-en-kolonisatie.dias.js"></script>
+<script src="dias/opstand-en-republiek.dias.js"></script>
+<script src="dias/middeleeuwen.dias.js"></script>
+<script src="dias/koude-oorlog.dias.js"></script>
+<script src="dias/jagers-boeren-oudheid.dias.js"></script>
+<script src="dias/interbellum.dias.js"></script>
+<script src="dias/industriele-revolutie.dias.js"></script>
+<script src="dias/handelsroutes.dias.js"></script>
+<script src="dias/grenzen-door-de-tijd.dias.js"></script>
+<script src="dias/eerste-wereldoorlog.dias.js"></script>
 <script src="dias/transport-in-planten.dias.js"></script>
 <script src="dias/fotosynthese-vwo.dias.js"></script>
 <script src="dias/spieren.dias.js"></script>
@@ -296,7 +310,7 @@ const $ = (s, r = document) => r.querySelector(s);
 const $$ = (s, r = document) => Array.from(r.querySelectorAll(s));
 const esc = s => String(s == null ? '' : s).replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
 const nl = v => typeof v === 'number' ? v.toLocaleString('nl-NL', Math.abs(v) < 0.1 ? { maximumSignificantDigits: 3 } : {}) : v;
-const VAKNAAM = { wiskunde: 'Wiskunde', natuurkunde: 'Natuurkunde', scheikunde: 'Scheikunde', biologie: 'Biologie', aardrijkskunde: 'Aardrijkskunde', engels: 'Engels' };
+const VAKNAAM = { wiskunde: 'Wiskunde', natuurkunde: 'Natuurkunde', scheikunde: 'Scheikunde', biologie: 'Biologie', aardrijkskunde: 'Aardrijkskunde', engels: 'Engels', geschiedenis: 'Geschiedenis' };
 const R = window.PRESENTATIELAB.reeksen;
 const app = $('#app');
 
