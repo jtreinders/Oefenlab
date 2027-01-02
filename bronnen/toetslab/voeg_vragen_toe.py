@@ -6,6 +6,7 @@ vragen.py is een kort Python-bestand met regels als:
   getal('kelvin','T1','Vraag?', 22+273, 'K', 'K = °C + 273 = 22 + 273 = 295 K.', fout=[(-251,'Je trok 273 af.')])
 Het antwoord van getal is een berekening: het script rekent die uit en controleert of de uitkomst in de uitleg staat.
 De berekening zelf komt in tests/nagerekend.json, zodat de tests het antwoord opnieuw uitrekenen. Schrijf bij de technieklabs dus een som, geen los getal.
+soort('R','id1 id2') verbetert de code van bestaande vragen en klaar() zet soorten:true (zie LEESMIJ.txt, Weten, Toepassen of Inzicht).
 Elke vraag krijgt een vrij id (bij1, bij2, ...). niv=['havo'] beperkt een vraag tot die niveaus."""
 import ast, json, re, sys
 from pathlib import Path
@@ -50,6 +51,28 @@ def getal(ld, rtti, q, a, eenheid, uitleg, tol=None, fout=None, **k):
     voeg(ld, rtti, 'getal', q, dict(reken=True, a=schoon(a), tol=schoon(max(tol, abs(a) * 1e-6)), eenheid=eenheid,
          **(dict(fouten=[[schoon(f), t] for f, t in fout]) if fout else {})), uitleg, **k)
 
+codes, af = [], set()
+def soort(rtti, ids):
+    """Verbetert de rtti-code van bestaande vragen: soort('R', 'eh04 eh05')."""
+    if rtti not in ('R', 'T1', 'T2', 'I'): fouten.append(f'{huidig}: rtti {rtti}')
+    codes.extend((huidig, i, rtti) for i in ids.split())
+def klaar():
+    """De bank is nagelopen op Weten, Toepassen en Inzicht."""
+    af.add(huidig)
+def hercodeer(naam, t):
+    gemaakt = 'wiskunde/varianten.py' in t[:900]
+    for b, i, rtti in codes:
+        if b != naam: continue
+        if gemaakt and not i.startswith('bij'): fouten.append(f'{naam}: {i} komt uit de generator, wijzig hem daar'); continue
+        t, n = re.subn(r'''(?m)^(.*?\bid: ?(['"])''' + re.escape(i) + r'''\2.*?\brtti: ?(['"]))(?:R|T1|T2|I)(?=\3)''', lambda m: m[1] + rtti, t)
+        if n != 1: fouten.append(f'{naam}: vraag {i} met rtti {n} keer gevonden')
+    if naam in af and not re.search(r'\bsoorten: ?true', t):
+        if gemaakt: fouten.append(f'{naam}: zet deze bank in SOORTEN in wiskunde/banken.py')
+        else:
+            t, n = re.subn(r'''(\bid: ?(['"])''' + re.escape(naam) + r'''\2,)''', r'\1 soorten:true,', t, count=1)
+            if n != 1: fouten.append(f'{naam}: id van de bank niet gevonden')
+    return t
+
 def main():
     bron = Path(sys.argv[1]); tekst = bron.read_text(encoding='utf-8')
     for knoop in ast.walk(ast.parse(tekst)):
@@ -58,7 +81,8 @@ def main():
     exec(compile(tekst, str(bron), 'exec'), globals())
     nieuw, reken = {}, json.loads(REKEN.read_text(encoding='utf-8')) if REKEN.exists() else {}
     for naam, rij in regels.items():
-        pad = BANKEN / f'{naam}.vragen.js'; t = pad.read_text(encoding='utf-8')
+        pad = BANKEN / f'{naam}.vragen.js'; t = hercodeer(naam, pad.read_text(encoding='utf-8'))
+        if not rij: nieuw[pad] = t; continue
         einden = list(re.finditer(r',?\s*\n\s*\]\)?\s*,?\s*\n\s*\}\);', t))
         if len(einden) != 1: fouten.append(f'{naam}: einde van de vragenlijst niet gevonden'); continue
         n = max([int(x) for x in re.findall(r"id: ?['\"]bij(\d+)['\"]", t)] + [0]); uit = []

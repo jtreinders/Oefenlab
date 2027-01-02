@@ -212,8 +212,8 @@ Het werkblad onder toetslab/matrijs/ neemt vaste meerkeuzevragen en open
 vragen zonder figuren over en bewaart docentwijzigingen in een eigen
 werkdocument. Het bestaande bankformaat wordt niet omgezet.
 
-WETEN, TOEPASSEN OF INZICHT (proef, 2 januari 2027)
----------------------------------------------------
+WETEN, TOEPASSEN OF INZICHT (besluit JT, 2 januari 2027)
+----------------------------------------------------------
 Leerlingen zien geen RTTI, maar drie woorden. Die volgen uit het veld rtti:
 R = Weten, T1 en T2 = Toepassen, I = Inzicht. Er is geen apart veld.
 
@@ -233,5 +233,17 @@ Voorbeelden:
   Toepassen  Een waterkoker van 2300 W staat aan op 230 V. Hoe groot is de stroomsterkte?
   Inzicht    De automaat schakelt uit zodra je de mixer aanzet, ook als al het andere uit staat. Wat is er aan de hand?
 
-Alleen banken die zo zijn nagelopen staan in DENKBANKEN (src/engine.js). Alleen daar zien
-leerlingen de soort en kunnen ze erop kiezen, in de toets en in het oefenblad in Word.
+Een bank die zo is nagelopen krijgt soorten:true. Alleen dan zien leerlingen de soort en
+kunnen ze erop kiezen, in de toets en in het oefenblad in Word. Zo'n bank heeft op elk niveau
+minstens 5 verschillende vragen Toepassen en 5 vragen Inzicht (families tellen als één);
+tests/soorten.cjs bewaakt dat.
+
+Werkwijze per bank: lees de uitleg van het lab en alle vragen (nakijken/dump.cjs). Zet in één kort
+bestand de verbeterde codes en de nieuwe vragen, en draai voeg_vragen_toe.py:
+  bank('elektriciteit-in-huis')
+  soort('R', 'eh04 eh05 eh14')     # deze vragen worden Weten
+  soort('I', 'eh16')
+  open_('kortsluiting', 'I', ...)  # nieuwe vragen
+  klaar()                          # zet soorten:true
+Bij de wiskundebanken staan de codes in de generator en de nagelopen banken in SOORTEN
+(wiskunde/banken.py). Alleen de losse vragen bij1, bij2, ... wijzig je met soort().

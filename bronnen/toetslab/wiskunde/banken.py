@@ -162,6 +162,9 @@ LABNAAM={'parabolenlab':'Parabolen','pythagoraslab':'Stelling van Pythagoras','g
  'groeilab':'Groei','verbandenlab':'Periodieke functies en machten','statistieklab':'Statistiek','ruimtelab':'Ruimtefiguren',
  'eenhedenlab':'Afronden en omrekenen','oppervlaktelab':'Oppervlakte','procentenlab':'Procenten','kanslab':'Kans'}
 
+# Banken die zijn nagelopen op Weten, Toepassen en Inzicht (zie LEESMIJ.txt van de banken)
+SOORTEN={'procenten'}
+
 def schrijf(B,varianten=None,kop='',check=False,meta=None):
     """varianten: {(bank-id, vraagnummer): [vraag-dict, ...]} extra versies van dezelfde familie.
     meta: {bank-id: {pad, naam, oefen, jaren, niveaus, doelgroep}} voor banken die afwijken van de standaard."""
@@ -184,7 +187,7 @@ def schrijf(B,varianten=None,kop='',check=False,meta=None):
         js=("/* Vragenbank: "+titel+" (wiskunde, "+m.get('doelgroep','havo/vwo leerjaar 3')+")\n"
             "   Eigen vragen bij "+m.get('naam',LABNAAM.get(lab,lab[0].upper()+lab[1:]))+". Velden: zie banken/LEESMIJ.txt. Geen hoofdstuknummers en geen tekst uit de methode.\n"
             +kop+"*/\n(function(){\nconst L="+LAB+";\nTOETSLAB.add({\n"
-            " id:'"+bid+"', vak:'wiskunde', titel:"+json.dumps(titel,ensure_ascii=False)+", jaren:"+js_(m.get('jaren',[3]))+", niveaus:"+js_(m.get('niveaus',['havo']))+",\n"
+            " id:'"+bid+"',"+(" soorten:true," if bid in SOORTEN else "")+" vak:'wiskunde', titel:"+json.dumps(titel,ensure_ascii=False)+", jaren:"+js_(m.get('jaren',[3]))+", niveaus:"+js_(m.get('niveaus',['havo']))+",\n"
             " omschrijving:"+json.dumps(oms,ensure_ascii=False)+",\n leerdoelen:[\n"+ld+"\n ],\n vragen:[\n"+',\n'.join(vs)+"\n ]\n});\n})();\n")
         doel=ROOT/'bronnen/toetslab/src/banken'/f'{bid}.vragen.js'
         # Losse vragen (id bij1, bij2, ...) staan alleen in het bankbestand zelf: voeg_vragen_toe.py zet ze erin. Neem ze over.

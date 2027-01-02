@@ -6,7 +6,7 @@
 (function(){
 const L=['../wiskunde/procentenlab/index.html?tab=oefen','Oefen dit bij Procenten'];
 TOETSLAB.add({
- id:'procenten', vak:'wiskunde', titel:"Procenten", jaren:[2,3], niveaus:['vmbo-gt','havo'],
+ id:'procenten', soorten:true, vak:'wiskunde', titel:"Procenten", jaren:[2,3], niveaus:['vmbo-gt','havo'],
  omschrijving:"Deel en geheel, procentuele verandering, vermenigvuldigingsfactor, terugrekenen, procentpunt, interpoleren en misleidende gegevens.",
  leerdoelen:[
   {id:'deel',t:'Je kunt een deel als percentage van het geheel berekenen.',lab:L},
@@ -112,7 +112,12 @@ TOETSLAB.add({
  {id:'bij5',rtti:"R",ld:"inter",type:"mc",q:"Je hebt metingen van 2010 en 2020. Je schat de waarde in 2025. Hoe heet dat?",opts:["extrapoleren", "interpoleren", "afronden", "steekproef nemen"],a:0,uitleg:"2025 ligt buiten de metingen. Dat is onzekerder dan een schatting ertussen."},
  {id:'bij6',rtti:"T2",ld:"inter",type:"getal",q:"Een plant is op dag 4 14 cm en op dag 10 26 cm. Neem aan dat de groei lineair is. Hoe hoog is hij op dag 15?",reken:true,a:36,tol:0.36,eenheid:"cm",uitleg:"Per dag 12 : 6 = 2 cm. 26 + 5 · 2 = 36 cm."},
  {id:'bij7',rtti:"T1",ld:"artikel",type:"getal",q:"In de krant staat: \"Van de 8000 huizen in het dorp heeft 35% zonnepanelen.\" Hoeveel huizen zijn dat?",reken:true,a:2800,tol:28,eenheid:"",uitleg:"0,35 · 8000 = 2800 huizen."},
- {id:'bij8',rtti:"I",ld:"artikel",type:"mc",q:"Een kop luidt: \"Aantal ongelukken verdubbeld!\" In het artikel staat: van 1 naar 2 ongelukken. Waarom is de kop misleidend?",opts:["Bij zulke kleine aantallen kan dat toeval zijn.", "Van 1 naar 2 is geen verdubbeling.", "Ongelukken kun je niet tellen.", "Het is een daling."],a:0,uitleg:"De stijging is wel 100%, maar het gaat maar om één ongeluk meer."}
+ {id:'bij8',rtti:"I",ld:"artikel",type:"mc",q:"Een kop luidt: \"Aantal ongelukken verdubbeld!\" In het artikel staat: van 1 naar 2 ongelukken. Waarom is de kop misleidend?",opts:["Bij zulke kleine aantallen kan dat toeval zijn.", "Van 1 naar 2 is geen verdubbeling.", "Ongelukken kun je niet tellen.", "Het is een daling."],a:0,uitleg:"De stijging is wel 100%, maar het gaat maar om één ongeluk meer."},
+ {id:'bij9',rtti:"I",ld:"factor",type:"mc",q:"Een prijs stijgt eerst 20% en daalt daarna 20%. Waarom kom je niet terug op de oude prijs?",opts:["De daling neem je van een hoger bedrag dan de stijging.", "De stijging neem je van een hoger bedrag dan de daling.", "Bij procenten moet je altijd afronden."],a:0,uitleg:"Van € 100 naar € 120, en dan 20% van € 120 eraf: € 96. Die 20% is nu meer geld."},
+ {id:'bij10',rtti:"I",ld:"oud",type:"mc",q:"Winkel A geeft 50% korting en daarna nog eens 20% korting op de nieuwe prijs. Winkel B geeft in één keer 70% korting. Het artikel heeft dezelfde oude prijs. Waar ben je goedkoper uit?",opts:["bij winkel B", "bij winkel A", "bij beide evenveel"],a:0,uitleg:"A: 0,5 × 0,8 = 0,4, dus je betaalt 40%. B: je betaalt 30%."},
+ {id:'bij11',rtti:"I",ld:"verandering",type:"mc",q:"Een klein bedrijf groeit van 2 naar 4 werknemers. Een groot bedrijf groeit van 1000 naar 1100. Het kleine bedrijf noemt zich “de snelste groeier”. Wat klopt?",opts:["In procenten is dat waar, maar in aantal mensen groeit het grote bedrijf meer.", "Dat is niet waar, want 100 mensen erbij is altijd meer groei.", "In procenten groeien ze evenveel, dus geen van beide is de snelste."],a:0,uitleg:"Klein: 100% groei, 2 mensen. Groot: 10% groei, 100 mensen. Het hangt ervan af wat je vergelijkt."},
+ {id:'bij12',rtti:"I",ld:"punt",type:"mc",q:"Partij X stijgt van 2% naar 4% van de stemmen, partij Y van 30% naar 33%. Beide partijen zeggen: wij groeiden het meest. Hoe kan dat?",opts:["X kijkt naar procenten en Y naar procentpunten.", "X kijkt naar procentpunten en Y naar procenten.", "Een van de twee heeft verkeerd gerekend."],a:0,uitleg:"X verdubbelt (100%), maar wint 2 procentpunt. Y wint 3 procentpunt, en dat is 10% meer."},
+ {id:'bij13',rtti:"I",ld:"inter",type:"mc",q:"Een baby groeit in het eerste jaar 25 cm. Iemand berekent dat het kind op zijn tiende 3 meter lang is. Wat is er mis?",opts:["De groei blijft niet elk jaar even groot.", "Er is een rekenfout gemaakt: het moet 2 meter zijn.", "Je mag lengtes niet bij elkaar optellen."],a:0,uitleg:"De berekening klopt (50 + 10 × 25 = 300 cm), maar de aanname niet. Ver buiten je metingen is zo’n schatting onzeker."}
  ]
 });
 })();
