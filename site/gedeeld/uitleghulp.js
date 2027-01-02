@@ -155,8 +155,12 @@
 
   /* ---------- koppelen: één keer luisteren op de hele pagina ---------- */
   let geluisterd = false;
+  /* ?stap=<id> opent die uitlegstap (Presentaties gebruikt dit). Een nummer regelt het lab zelf. */
+  let linkStap = null;
+  try { linkStap = new URLSearchParams(location.search).get('stap'); if (/^\d*$/.test(linkStap || '')) linkStap = null; } catch (e) { /* geen link */ }
   function koppel(o) {
     if (o) opties = o;
+    if (linkStap && opties.gaNaar) { const id = linkStap; linkStap = null; setTimeout(() => opties.gaNaar(id), 0); }
     if (!geluisterd) {
       geluisterd = true;
       document.addEventListener('click', e => {
@@ -201,5 +205,5 @@
   /* Alles weer dicht: voor een pagina die een ander onderdeel laadt met dezelfde stap-ID's (Grammatica: alles). */
   function sluit() { stopAlle(); open = {}; terug = null; }
 
-  window.UitlegHulp = { html, koppel, hervat, sluit, animaties };
+  window.UitlegHulp = { html, koppel, hervat, sluit, animaties, start: vak => { stijl(); startIn(vak); } };
 })();

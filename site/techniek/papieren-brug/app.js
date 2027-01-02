@@ -3,6 +3,7 @@ import {FOTO} from './fotos.js';
 import * as K from './kern.js';
 import {teken, optie} from './beeld.js';
 import {WALK} from './uitleg.js';
+import '../../gedeeld/uitleghulp.js';   // vóór de hulpteksten: die melden er hun animaties aan
 import {HULP} from './uitleghulp.js';
 import {startRoute, esc} from '../onderbouw/route.js';
 import {leesGetal} from '../../gedeeld/nakijken.js';
