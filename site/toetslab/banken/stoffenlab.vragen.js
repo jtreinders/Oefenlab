@@ -91,7 +91,7 @@ onder('dicht',ALLE,[
   ['d4'],['e1'],['e2',{niv:KT,uitleg:'27,0 : 10 = 2,7 g/cm³ en 54,0 : 20 = 2,7 g/cm³. A en C hebben dezelfde dichtheid. Dat kan bij dezelfde stof, maar bewijst het niet.'}],
   ['e3',{niv:BK}],
   ['u1',{niv:KT,q:'Je verwarmt een ijzeren kogel. Er raakt geen materiaal kwijt. Wat gebeurt er?',p:3}],
-  ['u2',{niv:KB,q:'Waarom laat een bouwer ruimte tussen delen van een lange metalen brug?'}],
+  ['u2',{niv:KB,rtti:'R',q:'Waarom laat een bouwer ruimte tussen delen van een lange metalen brug?'}],
 ]);
 meng('dicht',ALLE,[
   ['r4'],['r2',{niv:KT,extra:['×','+','−']}],['r3',{niv:KT,extra:[':','+','−']}],
@@ -107,7 +107,7 @@ meng('fasen',ALLE,[
   ['tb2',{niv:TL}],
 ]);
 meng('deeltjes',ALLE,[
-  ['d4',{niv:KT,uitleg:'Bij het opwarmen bewegen de moleculen sterker. Tijdens het smelten raken ze los uit hun vaste plaatsen en kunnen ze langs elkaar bewegen. Het blijven watermoleculen.'}],
+  ['d4',{niv:KT,rtti:'R',uitleg:'Bij het opwarmen bewegen de moleculen sterker. Tijdens het smelten raken ze los uit hun vaste plaatsen en kunnen ze langs elkaar bewegen. Het blijven watermoleculen.'}],
   ['d5',{niv:TL}],
   ['pc20',{niv:TL}],
 ]);
@@ -218,7 +218,7 @@ open('gelijk-uitziend','zuiver',TL,'I','Een fles bevat gedestilleerd water. Een 
 kies('heldere-kleur','mengsels',ALLE,'T1','Een glas is gevuld met helder water waarin blauwe kleurstof is opgelost. Wat zie je?',
   'Helder betekent dat je erdoorheen kunt kijken. Ook een blauwe oplossing kan helder zijn.',
   ['Je kijkt door de blauwe vloeistof heen.','De kleurstof vormt een laag op de bodem.','De vloeistof is kleurloos doordat de kleurstof is opgelost.']);
-open('opgelost-nog-aanwezig','mengsels',ALLE,'I','Na roeren zie je de suikerkorrels niet meer. In het glas is niets gemorst. Waar is de suiker?',
+open('opgelost-nog-aanwezig','mengsels',ALLE,'T1','Na roeren zie je de suikerkorrels niet meer. In het glas is niets gemorst. Waar is de suiker?',
   'De suiker zit nog in het water. De suikerdeeltjes zijn verdeeld door het water. Daarom zie je de korrels niet meer.',
   ['de suiker is nog in het glas of in het water aanwezig','de suiker is opgelost of verdeeld door het water']);
 kies('rest-op-bodem','mengsels',ALLE,'T1','Na het roeren is een deel van het zout opgelost. Je ziet nog zoutkorrels op de bodem. In welke laag zit het opgeloste zout?',
@@ -354,7 +354,7 @@ kies('smelten-in-hand','fasen',ALLE,'T1','Een stukje ijs in je hand wordt een pl
 open('verdampen-vergelijking','fasen',ALLE,'T2','Op twee gelijke schoteltjes ligt evenveel water. Eén staat in de zon, het andere in de schaduw. Het water in de zon wordt warmer. Waar ligt na een tijdje waarschijnlijk minder water? Hoe komt dat?',
   'Op het schoteltje in de zon. Uit warmer water ontsnapt per seconde meer waterdamp naar de lucht, ook al kookt het water niet.',
   ['kiest het schoteltje in de zon','warmer water verdampt sneller']);
-open('smelten-geen-reactie','fasen',ALLE,'I','Na het smelten van een ijsblokje is er vloeibaar water. Een leerling zegt dat er een nieuwe stof is ontstaan. Hoe leg je uit dat het een faseovergang is?',
+open('smelten-geen-reactie','fasen',ALLE,'R','Na het smelten van een ijsblokje is er vloeibaar water. Een leerling zegt dat er een nieuwe stof is ontstaan. Hoe leg je uit dat het een faseovergang is?',
   'Voor en na het smelten bestaat het materiaal uit water. Alleen de fase verandert van vast naar vloeibaar.',
   ['voor en na de verandering is het dezelfde stof, water','alleen de fase is veranderd van vast naar vloeibaar']);
 kies('vriezen-verder-afkoelen','fasen',KT,'T2','Zuiver water wordt bij normale luchtdruk afgekoeld tot −8 °C. Het is dan helemaal bevroren. Welk schema past?',
@@ -438,8 +438,15 @@ open('kookvergelijking-druk','traject',TL,'I','Dezelfde zuivere vloeistof kookt 
   'Een kooktraject is een verandering van temperatuur tijdens één kookproef bij gelijke druk. Op de berg is de luchtdruk lager. Bij elke proef zie je één kookpunt.',
   ['binnen elke proef is de temperatuur constant tijdens het koken','de luchtdruk verschilt tussen de berg en beneden']);
 
+vragen.push(
+  {id:'bij1',niv:ALLE,familie:'bij1',rtti:"I",ld:"massa",type:"mc",q:"Je wilt weten hoeveel één rijstkorrel weegt. De weegschaal geeft hele grammen aan. Bij één korrel blijft hij op 0 g staan. Wat doe je?",opts:["Honderden korrels samen wegen en delen door het aantal korrels.", "De korrel tien keer na elkaar op de weegschaal leggen.", "De korrel in een zwaar glas leggen en alles wegen.", "Opschrijven dat een rijstkorrel geen massa heeft."],a:0,uitleg:"Eén korrel is te licht voor deze weegschaal. Veel korrels samen zijn wel te meten.",ftag:'redenering'},
+  {id:'bij2',niv:ALLE,familie:'bij2',rtti:"I",ld:"dicht",type:"mc",q:"Een sinaasappel met schil drijft in water. Dezelfde sinaasappel zonder schil zinkt. Wat is de beste verklaring?",opts:["In de schil zit veel lucht. Met schil is de dichtheid van het geheel kleiner dan die van water.", "Zonder schil is de sinaasappel zwaarder geworden.", "De schil heeft een grotere dichtheid dan water.", "Zonder schil is de sinaasappel kleiner, en kleine dingen zinken altijd."],a:0,uitleg:"Door het pellen wordt de massa juist kleiner. Het volume neemt naar verhouding nog meer af, dus de dichtheid wordt groter.",ftag:'redenering'},
+  {id:'bij3',niv:ALLE,familie:'bij3',rtti:"I",ld:"fasen",type:"mc",q:"Natte was droogt buiten bij 20 °C. Water kookt pas bij 100 °C. Wat kun je hieruit afleiden?",opts:["Water kan ook verdampen als het niet kookt.", "Het water in natte was kookt al bij 20 °C.", "Het water in de was wordt ijs en valt eraf.", "Water verdampt alleen als de zon schijnt."],a:0,uitleg:"Aan de buitenkant van het water ontsnappen steeds deeltjes naar de lucht. Bij koken ontstaat er ook damp in het water zelf: de belletjes.",ftag:'redenering'},
+  {id:'bij4',niv:ALLE,familie:'bij4',rtti:"I",ld:"mengsels",type:"mc",q:"Je hebt een volle kan limonade die overal even zoet is. Je schenkt er een klein glas van in. Waar is de limonade het zoetst?",opts:["In de kan en in het glas is hij even zoet.", "In de kan, want daar zit meer suiker in.", "In het glas, want daar zit minder water in.", "Dat hangt af van de vorm van het glas."],a:0,uitleg:"In de kan zit meer suiker, maar ook meer water. De suiker is overal goed verdeeld, dus elke slok is gelijk.",ftag:'redenering'},
+);
+
 TOETSLAB.add({
-  id:'stoffenlab',vak:'scheikunde',titel:'Stoffen',jaren:[2,3],niveaus:ALLE,
+  id:'stoffenlab',soorten:true,vak:'scheikunde',titel:'Stoffen',jaren:[2,3],niveaus:ALLE,
   omschrijving:'Herken stoffen en mengsels, lees metingen af en oefen met dichtheid, fasen en deeltjes.',
   niveauNamen:{'vmbo-bk':'vmbo BB','vmbo-kgt':'vmbo KB','vmbo-gt':'vmbo TL'},
   leerdoelen,vragen,
