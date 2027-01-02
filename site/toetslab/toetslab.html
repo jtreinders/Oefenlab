@@ -419,7 +419,7 @@ function renderQ(){ if(TOETSLAB.ruimInvoerOp)TOETSLAB.ruimInvoerOp(); const C=CU
   const done=C.res[C.i]!=null&&!toets;
   view.innerHTML=`<nav class="crumbs"><button class="linkbtn" type="button" id="stop">← Stoppen</button><span class="ol-muted">${esc(C.b.titel)}${C.st.titel?' · gericht oefenen':''} · vraag ${C.i+1} van ${n}</span></nav>
    <div class="voortgang" aria-hidden="true">${C.qs.map((_,k)=>`<i class="${k===C.i?'nu':''} ${C.res[k]!=null&&!toets?(C.res[k].pt>=maxP(C.qs[k])?'goed':C.res[k].pt>0?'half':'fout'):(C.ans[k]!=null?'gedaan':'')}"></i>`).join('')}</div>
-   <section class="ol-card vraag"><div class="qhead"><span class="ol-muted small">${esc(L?L.t:'')}${q.templateId?` · moeilijkheid ${q.moeilijkheid} · ${q.rtti}`:''}${heeftDenk(C.b)?' · '+DENK[denkOf(q)]:''}</span><span class="punten">${maxP(q)} ${maxP(q)===1?'punt':'punten'}</span></div>
+   <section class="ol-card vraag"><div class="qhead"><span class="ol-muted small">${esc(L?L.t:'')}${q.templateId?` · moeilijkheid ${q.moeilijkheid}${heeftDenk(C.b)?'':' · '+q.rtti}`:''}${heeftDenk(C.b)?' · '+DENK[denkOf(q)]:''}</span><span class="punten">${maxP(q)} ${maxP(q)===1?'punt':'punten'}</span></div>
     ${q.ctx?`<div class="ctx">${q.ctx}</div>`:''}${q.fig?`<div class="figwrap">${figHTML(q.fig)}</div>`:''}<div class="q">${q.q}</div>
     <div id="inv"></div><div id="fb"></div>
     <div class="ol-row knoppen" id="knoppen"></div></section>`;

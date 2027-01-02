@@ -137,7 +137,7 @@ const indampen=[
   open('indamp-deksel-druppels',ALLE,'T2','Boven verwarmd zout water hangt een koud deksel. Aan de onderkant verschijnen druppels. Hoe komen die druppels daar?',
     'Water verdampt uit de oplossing. De waterdamp koelt bij het deksel af en wordt weer vloeibaar.',
     ['Water verdampt uit de oplossing.','De waterdamp condenseert tegen het koude deksel.']),
-  open('indamp-zout-nieuw',ALLE,'I','Noor ziet zoutkorrels nadat al het water is verdampt. Ze zegt dat water in zout is veranderd. Leg uit waar het zout vandaan komt.',
+  open('indamp-zout-nieuw',ALLE,'R','Noor ziet zoutkorrels nadat al het water is verdampt. Ze zegt dat water in zout is veranderd. Leg uit waar het zout vandaan komt.',
     'Het zout zat al opgelost in het water. Toen het water verdampte, bleef het zout achter als vaste stof.',
     ['Het zout was vóór het indampen al aanwezig en opgelost.','Het water verdampte en het zout bleef achter.']),
   getal('indamp-massabalans',ALLE,'T1','Een fabriek laat 60 kg zout water indampen. Er blijft 4 kg vaste stof over. Alleen water is verdwenen. Hoeveel kg water is verdampt?',
@@ -277,7 +277,7 @@ const adsorptie=[
   mc('ads-kleur-zout',KT,'T2','Een oplossing met kleurstof en zout raakt door kool veel van haar kleur kwijt. Bij gelijk volume meet je evenveel zout per liter als ervoor. Wat volgt uit deze proef?',
     ['De kool verwijderde kleurstof veel beter dan zout.','Alle opgeloste stoffen zijn verdwenen.','De kleurstof is in zout veranderd.','De kool verwijderde uitsluitend water.'],0,
     'De kleur nam af terwijl de zoutconcentratie gelijk bleef. Stoffen kunnen verschillend sterk aan kool hechten.'),
-  open('ads-oppervlak-porien',KT,'I','Een koolkorrel heeft veel kleine gaatjes die voor kleurstof bereikbaar zijn. Waarom kan zo’n korrel meer kleurstof vasthouden dan een gladde korrel van dezelfde grootte?',
+  open('ads-oppervlak-porien',KT,'T2','Een koolkorrel heeft veel kleine gaatjes die voor kleurstof bereikbaar zijn. Waarom kan zo’n korrel meer kleurstof vasthouden dan een gladde korrel van dezelfde grootte?',
     'De wanden van de gaatjes geven extra oppervlak. Daardoor zijn er meer plaatsen waar kleurstof kan hechten.',
     ['De poriën geven extra bereikbaar oppervlak.','Meer oppervlak betekent meer mogelijke hechtplaatsen.']),
   getal('ads-verwijderd',KT,'T2','Voor een proef zit in 1 L water 40 mg kleurstof. Na behandeling met kool is het volume nog 1 L en meet je 6 mg kleurstof per liter. Hoeveel mg kleurstof is uit het water verdwenen?',
@@ -312,7 +312,7 @@ const kiezen=[
   open('kies-soep-twee-doelen',ALLE,'T2','In een afgekoelde soep zitten grove groentestukjes en bovenop drijft een laag vet. Je wilt alleen de groentestukjes eruit halen. Kies filteren met een grove zeef of de bovenste laag afscheppen. Leg uit.',
     'Gebruik een zeef met openingen kleiner dan de stukken. De groente blijft in de zeef. Afscheppen aan het oppervlak haalt vooral de vetlaag weg.',
     ['Kies een zeef die de groentestukjes tegenhoudt op basis van hun grootte.','Afscheppen haalt vooral de drijvende vetlaag weg en past dus bij een ander doel.']),
-  open('kies-opgelost-zout',ALLE,'I','Zout water laat geen korrels achter op filterpapier. Toch blijft er een vaste stof over als je het water laat verdampen. Wat zegt dat over de toestand van het zout vóór het verdampen?',
+  open('kies-opgelost-zout',ALLE,'T1','Zout water laat geen korrels achter op filterpapier. Toch blijft er een vaste stof over als je het water laat verdampen. Wat zegt dat over de toestand van het zout vóór het verdampen?',
     'Het zout was opgelost. Daarom ging het door het filter. Toen het water wegging, bleef het zout achter als vaste stof.',
     ['Het zout was opgelost en ging met water door het filter.','Bij het verdampen verdween het water en bleef het zout achter.']),
   mc('kies-olie-bovenlaag',KT,'T2','In een vat staan olie en water na rust in twee aparte lagen. Bovenop drijft de olie. Je wilt die olie winnen met zo weinig mogelijk verwarming. Wat past?',
@@ -349,7 +349,7 @@ const stappen=[
   open('stap-thee-afkoelen',ALLE,'T2','Je wilt heldere ijsthee met het aroma uit losse blaadjes. Het aroma lost snel op in heet water en langzaam in koud water. Gebruik heet water, een filter en afkoelen. Hoe pak je het aan?',
     'Laat het aroma in heet water oplossen. Filtreer de blaadjes eruit zodra de thee sterk genoeg is en laat het filtraat afkoelen.',
     ['Eerst het aroma uit de blaadjes halen met heet water.','De blaadjes eruit filtreren en de thee afkoelen.']),
-  open('stap-twee-producten',ALLE,'I','Een proefmengsel bevat zand en opgelost zout. Je wilt de zandkorrels meteen opvangen met filterpapier. Daarna wil je ook het water zonder het zout opvangen. Welke twee scheidingsmethoden gebruik je na elkaar?',
+  open('stap-twee-producten',ALLE,'T2','Een proefmengsel bevat zand en opgelost zout. Je wilt de zandkorrels meteen opvangen met filterpapier. Daarna wil je ook het water zonder het zout opvangen. Welke twee scheidingsmethoden gebruik je na elkaar?',
     'Filtreer eerst het zand uit het water. Destilleer daarna de zoutoplossing, zodat je het water opvangt en het zout achterlaat.',
     ['Eerst filtreren om zand apart te houden.','Daarna het filtraat destilleren om water op te vangen.']),
   mm('stap-extractie-proces',KT,'T2','Water haalt suiker uit versnipperde bieten. Het resultaat bevat natte stukjes biet en suiker opgelost in water. Welke twee handelingen brengen je verder als je droge suiker wilt winnen?',
@@ -407,8 +407,16 @@ const chromatografie=[
 
 const perLeerdoel={filter,dichtheid,indampen,destilleren,extractie,adsorptie,kiezen,stappen,chromatografie};
 const vragen=Object.entries(perLeerdoel).flatMap(([ld,vragen])=>vragen.map(q=>({...q,ld,familie:q.id})));
+vragen.push(
+  {id:'bij1',niv:ALLE,familie:'bij1',rtti:"I",ld:"filter",type:"mc",q:"Je giet modderwater door een filter. Eerst loopt het water er snel door. Na een tijdje druppelt het nog maar. Wat is de beste verklaring?",opts:["Het residu bedekt steeds meer openingen in het filter.", "Het filterpapier is opgelost in het water.", "De watermoleculen zijn groter geworden.", "Het water in het filter is op."],a:0,uitleg:"Het filter houdt de modder tegen, maar raakt daardoor zelf verstopt. Met schoon filterpapier gaat het weer sneller.",ftag:'redenering'},
+  {id:'bij2',niv:ALLE,familie:'bij2',rtti:"I",ld:"indampen",type:"mc",q:"Je wast twee gelijke ramen en laat ze vanzelf drogen. Op raam A (kraanwater) zie je witte vlekjes. Op raam B (gedestilleerd water) niet. Waar komen de vlekjes vandaan?",opts:["In kraanwater zijn stoffen opgelost, en die blijven achter als het water verdampt.", "Kraanwater verandert bij het drogen in kalk.", "Het glas lost op in kraanwater en wordt daarna weer vast.", "Gedestilleerd water haalt de witte kleur uit het glas."],a:0,uitleg:"Het raam werkt hier als een indampschaal. Je ziet dat helder kraanwater toch een mengsel is.",ftag:'redenering'},
+  {id:'bij3',niv:ALLE,familie:'bij3',rtti:"I",ld:"destilleren",type:"mc",q:"Op een eiland zet je een bak zeewater in de zon. Erboven ligt schuin een koele glasplaat. Aan de onderkant van het glas komen druppels, die in een beker lopen. Welke scheidingsmethode is dit, en wat zit er in de beker?",opts:["destilleren, met bijna zuiver water in de beker", "indampen, met zout in de beker", "filtreren, met zeewater in de beker", "bezinken, met bijna zuiver water in de beker"],a:0,uitleg:"Water verdampt en condenseert tegen het glas. Het glas doet het werk van de koeler. Het zout blijft in de bak.",ftag:'redenering'},
+  {id:'bij4',niv:ALLE,familie:'bij4',rtti:"I",ld:"adsorptie",type:"mc",q:"Iemand heeft een giftige stof ingeslikt. In het ziekenhuis kan die persoon actieve kool krijgen. Dat helpt vooral als het snel gebeurt. Waarom?",opts:["De kool werkt alleen zolang de stof nog in de maag en de darmen zit.", "De kool wordt na een paar minuten zelf giftig.", "De kool lost het gif op en brengt het naar het bloed.", "De kool werkt alleen als de maag helemaal leeg is."],a:0,uitleg:"De stof hecht aan de kool en verlaat zo het lichaam. Is de stof al in het bloed, dan komt de kool er niet meer bij. Bel bij een vergiftiging altijd 112 of de huisarts.",ftag:'redenering'},
+  {id:'bij5',niv:ALLE,familie:'bij5',rtti:"I",ld:"stappen",type:"mc",q:"Je hebt twee witte poeders door elkaar. Poeder X lost op in water en in alcohol. Poeder Y lost alleen op in water. Je wilt ze van elkaar scheiden. Wat doe je eerst?",opts:["Alcohol toevoegen, roeren en filtreren.", "Water toevoegen, roeren en filtreren.", "Water en alcohol samen toevoegen en indampen.", "Het mengsel droog door een filter gieten."],a:0,uitleg:"In alcohol lost alleen X op. Y blijft op het filter liggen. Als je daarna de alcohol laat verdampen, houd je X over. In water lossen ze allebei op en gaan ze samen door het filter.",ftag:'redenering'},
+  {id:'bij6',niv:ALLE,familie:'bij6',rtti:"I",ld:"dichtheid",type:"mc",q:"Een fabriek scheidt snippers van drie soorten plastic: P (0,95 g/cm³), Q (1,05 g/cm³) en R (1,38 g/cm³). In water (1,00 g/cm³) drijft alleen P. Hoe scheidt de fabriek daarna Q en R?",opts:["In zout water met een dichtheid van 1,20 g/cm³, want dan drijft alleen Q.", "In olie met een dichtheid van 0,90 g/cm³, want dan drijft alleen Q.", "In een grotere bak met water, want dan drijft alleen Q.", "In zout water met een dichtheid van 1,50 g/cm³, want dan zinkt alleen R."],a:0,uitleg:"Je zoekt een vloeistof met een dichtheid tussen die van Q en R. Q is dan lichter dan de vloeistof en R zwaarder.",ftag:'redenering'},
+);
 TOETSLAB.add({
-  id:'scheidingslab',vak:'scheikunde',titel:'Scheidingsmethoden',jaren:[2,3],
+  id:'scheidingslab',soorten:true,vak:'scheikunde',titel:'Scheidingsmethoden',jaren:[2,3],
   niveaus:ALLE,niveauNamen:{'vmbo-bk':'vmbo BB','vmbo-kgt':'vmbo KB','vmbo-gt':'vmbo TL'},
   omschrijving:'Kies een scheidingsmethode, lees een proefopstelling en leg uit waar de stoffen terechtkomen.',
   leerdoelen,vragen,

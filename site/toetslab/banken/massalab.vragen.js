@@ -471,7 +471,7 @@ const zoutVergelijken=[
 ];
 
 TOETSLAB.add({
-  id:'massalab',vak:'scheikunde',titel:'Massa en chemisch rekenen',
+  id:'massalab', soorten:true,vak:'scheikunde',titel:'Massa en chemisch rekenen',
   jaren,niveaus:tl,jaarKeuze:true,rekenminimum:true,
   omschrijving:'Reken met deeltjesmassa, massapercentage, massabehoud, reactievergelijkingen, massaverhoudingen en overmaat. Vergelijk meetresultaten met de samenstelling van zouten.',
   leerdoelen,
