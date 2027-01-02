@@ -43,3 +43,13 @@ Het menu begint met de keuze *Vaste route* of *Vrij rijden* (`S.keus` in `app.js
 Cruisecontrol werkt bij zelf sturen met fiets, e-bike, fatbike en auto: twee keer kort op Gas, twee keer pijl omhoog, toets V of de knop *Houd vast* naast de snelheid. Remmen, achteruit, een fout of een nieuwe rit zet het uit. Het spel remt dan niet zelf voor ander verkeer.
 
 **Vaste snelheid** is een keuze vooraf bij zelf sturen, per voertuig (`VAST` en `S.vast` in `app.js`). Het voertuig rijdt of vaart dan vanzelf; na het remmen gaat het weer door. Auto en sloep gaan niet harder dan de bekende limiet. Niet bij rijles, examen en zeilen.
+
+## Mooi en Eenvoudig beeld (2 januari 2027)
+
+- **Mooi** is de gewone keuze. `app.js` laadt dan `stijl.js`, dat de tekenstijl over `beeld.js` heen zet, en de modellen uit `autos.js` en `mensen.js`. `beeld.js` zelf blijft de eenvoudige tekenaar.
+- **Eenvoudig** laadt die bestanden niet. De keuze staat in het menu bij *Beeld* en wordt bewaard in `localStorage` (`voorrang_beeld`). Met `?beeld=eenvoudig` of `?beeld=mooi` achter het adres kies je rechtstreeks.
+- Lukt het laden van `stijl.js` niet, dan start het spel met het eenvoudige beeld. Komen alleen de modellen niet binnen, dan blijven de gewone auto's en mensen staan.
+- **Te traag?** Onder ongeveer 33 beelden per seconde gaan eerst de details dichtbij omlaag, daarna de scherpte. Helpt dat niet, dan verwijst een tip naar *Eenvoudig*. Op telefoons begint het mooie beeld met hoogstens 1,6 beeldpunt per schermpunt.
+- Daken en tuinen worden na het kaartvak gebouwd, een per beeld. Hooguit 16 geparkeerde auto's tegelijk hebben het gedetailleerde model.
+- Wie in `beeld.js` iets verandert aan `bouw`, `werk`, `teken`, `rond`, `zetUur`, `autos` of `maakTerreinActor`, controleert ook `stijl.js`.
+- `proefstraat.html` is alleen nog een vaste route met een meter voor de beelden per seconde.
