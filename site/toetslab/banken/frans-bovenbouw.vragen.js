@@ -11,7 +11,7 @@ const K=(id,rtti,ld,q,opts,uitleg,ftag)=>Object.assign({id,rtti,ld,type:'mc',q,o
 const P=(id,rtti,ld,q,paren,uitleg)=>({id,rtti,ld,type:'koppel',q,paren,p:3,uitleg});
 
 TOETSLAB.add({
- id:'frans-bovenbouw', vak:'frans', titel:'Frans: grammatica bovenbouw', jaren:[4,5], niveaus:['havo'],
+ id:'frans-bovenbouw', soorten:true, vak:'frans', titel:'Frans: grammatica bovenbouw', jaren:[4,5], niveaus:['havo'],
  omschrijving:'Tijden, onregelmatige werkwoorden, vergelijken, bijwoord, voornaamwoorden, y, landen, qui en que, wat vertalen en woordvolgorde.',
  foutsoorten:{
   tijd:{t:'Je kiest de verkeerde tijd',tip:'Vraag je af: is het een gebeurtenis, een gewoonte, de toekomst of iets wat zou kunnen? Kies dan pas de vorm.'},
@@ -156,7 +156,13 @@ TOETSLAB.add({
  {id:'bij14',rtti:"T2",ld:"voorzetsels-landen",type:"mc",q:"Welke zin is goed? Let op de voorzetsels.",opts:["Nous allons à Rome, en Italie.", "Nous allons en Rome, à l’Italie.", "Nous allons à Rome, au Italie.", "Nous allons au Rome, en Italie."],a:0,uitleg:"Bij een stad gebruik je à. Italie is vrouwelijk, dus en."},
  {id:'bij15',rtti:"T2",ld:"qui-que",type:"mc",q:"Welke past? “Les fleurs … sont sur la table sentent bon.”",opts:["qui", "que", "qu’", "quoi"],a:0,uitleg:"Er volgt meteen een werkwoord. Het woord is het onderwerp van de bijzin: qui."},
  {id:'bij16',rtti:"T2",ld:"wat-vertalen",type:"mc",q:"Welke past? “… film est-ce que tu préfères?” (Welke)",opts:["Quel", "Quelle", "Que", "Quoi"],a:0,uitleg:"Voor een zelfstandig naamwoord gebruik je quel. Film is mannelijk enkelvoud."},
- {id:'bij17',rtti:"T2",ld:"woordvolgorde",type:"mc",q:"Welke zin is goed? (Ik heb het altijd geweten.)",opts:["Je l’ai toujours su.", "J’ai toujours le su.", "Je toujours l’ai su.", "J’ai su le toujours."],a:0,uitleg:"Het voorwerp staat vóór het hulpwerkwoord. Toujours staat tussen het hulpwerkwoord en het deelwoord."}
+ {id:'bij17',rtti:"T2",ld:"woordvolgorde",type:"mc",q:"Welke zin is goed? (Ik heb het altijd geweten.)",opts:["Je l’ai toujours su.", "J’ai toujours le su.", "Je toujours l’ai su.", "J’ai su le toujours."],a:0,uitleg:"Het voorwerp staat vóór het hulpwerkwoord. Toujours staat tussen het hulpwerkwoord en het deelwoord."},
+ {id:'bij18',rtti:"I",ld:"passe-compose-imparfait",type:"mc",q:"Vergelijk: “Quand je suis arrivé, elle partait.” en “Quand je suis arrivé, elle est partie.” In welke zin ging ze pas weg nadat ik kwam?",opts:["In de tweede zin: haar vertrek volgt op mijn komst.", "In de eerste zin: haar vertrek volgt op mijn komst.", "In allebei de zinnen."],a:0,uitleg:"Partait: ze was al bezig met weggaan. Est partie: eerst kwam ik, en toen vertrok ze."},
+ {id:'bij19',rtti:"I",ld:"conditionnel",type:"mc",q:"Ali zegt: “Si j’ai le temps, je viendrai.” Eva zegt: “Si j’avais le temps, je viendrais.” Op wie kun je het best rekenen?",opts:["op Ali, want bij hem is het nog goed mogelijk", "op Eva, want bij haar is het nog goed mogelijk", "op allebei evenveel"],a:0,uitleg:"Eva zegt eigenlijk dat ze geen tijd heeft. Bij Ali kan het nog alle kanten op."},
+ {id:'bij20',rtti:"I",ld:"bijwoord",type:"mc",q:"Vergelijk: “Heureusement, il est parti.” en “Il est parti heureux.” Wie is er blij?",opts:["Eerst de spreker, dan de man die vertrok.", "Eerst de man die vertrok, dan de spreker.", "In allebei de zinnen de man die vertrok."],a:0,uitleg:"Heureusement (gelukkig) is de mening van de spreker. Heureux hoort bij il: hij was blij."},
+ {id:'bij21',rtti:"I",ld:"voorwerp",type:"mc",q:"Je leest: “Il les lui donne.” Bij welke situatie past deze zin?",opts:["Hij geeft de bloemen aan zijn zus.", "Hij geeft de bloem aan zijn zussen.", "Hij geeft de bloem aan zijn zus."],a:0,uitleg:"Les is meervoud: de bloemen. Lui is één persoon, een man of een vrouw: zijn zus."},
+ {id:'bij22',rtti:"I",ld:"qui-que",type:"mc",q:"Vergelijk: “l’homme qui regarde Marie” en “l’homme que regarde Marie”. Wie kijkt er?",opts:["Eerst de man, dan Marie.", "Eerst Marie, dan de man.", "In allebei de gevallen de man."],a:0,uitleg:"Qui is het onderwerp: de man kijkt. Bij que is de man het lijdend voorwerp: Marie kijkt naar hem."},
+ {id:'bij23',rtti:"I",ld:"vergelijken",type:"mc",q:"Nora zegt tegen Sam: “Je travaille autant que toi, mais je gagne moins.” Wie verdient het meest per uur?",opts:["Sam", "Nora", "Ze verdienen per uur evenveel."],a:0,uitleg:"Autant: ze werken evenveel. Moins: Nora verdient minder. Sam krijgt dus meer voor hetzelfde werk."}
  ]
 });
 })();

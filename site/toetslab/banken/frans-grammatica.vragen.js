@@ -10,7 +10,7 @@ const W=(id,rtti,ld,q,a,uitleg)=>({id,rtti,ld,type:'woord',q,a:Array.isArray(a)?
 const K=(id,rtti,ld,q,opts,uitleg,extra)=>Object.assign({id,rtti,ld,type:'mc',q,opts,a:0,uitleg},extra||{});
 
 TOETSLAB.add({
- id:'frans-grammatica', vak:'frans', titel:'Frans: grammatica', jaren:[1,2], niveaus:['vmbo-gt','havo'],
+ id:'frans-grammatica', soorten:true, vak:'frans', titel:'Frans: grammatica', jaren:[1,2], niveaus:['vmbo-gt','havo'],
  omschrijving:'Être, avoir, aller, faire, werkwoorden op -er, futur proche, passé composé, lidwoorden, bijvoeglijk naamwoord, ontkenning en vragen.',
  foutsoorten:{
   persoon:{t:'Je kijkt niet goed naar het onderwerp',tip:'Zoek eerst het onderwerp. Elke persoon (je, tu, il, nous, vous, ils) heeft een eigen vorm.'},
@@ -37,16 +37,16 @@ TOETSLAB.add({
  ],
  vragen:[
  /* ---------- être ---------- */
- W('fg01','T1','etre','Vul de goede vorm van être in: “Nous … en classe.”','sommes','Bij nous hoort sommes.'),
- W('fg02','T1','etre','Vul de goede vorm van être in: “Vous … très gentils.”','êtes','Bij vous hoort êtes, met een accent circonflexe op de e.'),
- K('fg03','T1','etre','Welke vorm past? “Mes parents … au travail.”',['sont','est','sommes','êtes'],'Mes parents = ils. Bij ils hoort sont.',{ftag:{1:'persoon'}}),
+ W('fg01','R','etre','Vul de goede vorm van être in: “Nous … en classe.”','sommes','Bij nous hoort sommes.'),
+ W('fg02','R','etre','Vul de goede vorm van être in: “Vous … très gentils.”','êtes','Bij vous hoort êtes, met een accent circonflexe op de e.'),
+ K('fg03','R','etre','Welke vorm past? “Mes parents … au travail.”',['sont','est','sommes','êtes'],'Mes parents = ils. Bij ils hoort sont.',{ftag:{1:'persoon'}}),
  {id:'fg04',rtti:'R',ld:'etre',type:'koppel',q:'Koppel het onderwerp aan de vorm van être.',paren:[['je','suis'],['tu','es'],['il','est'],['ils','sont']],p:3,uitleg:'Je suis, tu es, il est, nous sommes, vous êtes, ils sont.'},
 
  /* ---------- avoir ---------- */
- W('fg05','T1','avoir','Vul de goede vorm van avoir in: “Nous … un chien.”','avons','Bij nous hoort avons.'),
- W('fg06','T1','avoir','Vul de goede vorm van avoir in: “Ils … deux sœurs.”','ont','Bij ils hoort ont.'),
+ W('fg05','R','avoir','Vul de goede vorm van avoir in: “Nous … un chien.”','avons','Bij nous hoort avons.'),
+ W('fg06','R','avoir','Vul de goede vorm van avoir in: “Ils … deux sœurs.”','ont','Bij ils hoort ont.'),
  K('fg07','T2','avoir','Hoe zeg je: “Ik ben twaalf jaar.”',['J’ai douze ans.','Je suis douze ans.','Je ai douze ans.','J’ai douze années.'],'Leeftijd zeg je in het Frans met avoir. Voor ai wordt je: j’.',{ftag:{1:'persoon',2:'klinker'}}),
- W('fg08','T1','avoir','Vul de goede vorm van avoir in: “Tu … faim?”','as','Bij tu hoort as. Honger hebben = avoir faim.'),
+ W('fg08','R','avoir','Vul de goede vorm van avoir in: “Tu … faim?”','as','Bij tu hoort as. Honger hebben = avoir faim.'),
 
  /* ---------- werkwoorden op -er ---------- */
  W('fg09','T1','werkwoorden-er','Vul de goede vorm in: “Nous … (jouer) au foot.”','jouons','Stam jou- + -ons.'),
@@ -146,7 +146,14 @@ TOETSLAB.add({
  {id:'bij13',rtti:"T2",ld:"delend-lidwoord",type:"mc",q:"Vul in: “Je ne mange pas … viande.”",opts:["de", "de la", "du", "des"],a:0,uitleg:"Na een ontkenning wordt het delend lidwoord de."},
  {id:'bij14',rtti:"T2",ld:"a-de-lidwoord",type:"mc",q:"Vul in: “Le livre … professeur est sur la table.” (le professeur)",opts:["du", "de le", "des", "au"],a:0,uitleg:"De + le wordt altijd du."},
  {id:'bij15',rtti:"T2",ld:"ontkenning",type:"mc",q:"Welke zin is goed? Let op de ontkenning.",opts:["Elle n’a pas mangé.", "Elle n’a mangé pas.", "Elle ne pas a mangé.", "Elle pas n’a mangé."],a:0,uitleg:"In de passé composé staat ne … pas om het hulpwerkwoord heen."},
- {id:'bij16',rtti:"T2",ld:"vragen",type:"mc",q:"Welke vraag betekent: “Wanneer kom je?”",opts:["Quand est-ce que tu viens?", "Où est-ce que tu viens?", "Pourquoi est-ce que tu viens?", "Comment est-ce que tu viens?"],a:0,uitleg:"Quand is wanneer, où is waar, pourquoi is waarom en comment is hoe."}
+ {id:'bij16',rtti:"T2",ld:"vragen",type:"mc",q:"Welke vraag betekent: “Wanneer kom je?”",opts:["Quand est-ce que tu viens?", "Où est-ce que tu viens?", "Pourquoi est-ce que tu viens?", "Comment est-ce que tu viens?"],a:0,uitleg:"Quand is wanneer, où is waar, pourquoi is waarom en comment is hoe."},
+ {id:'bij17',rtti:"I",ld:"passe-compose-etre",type:"mc",q:"Je kent Dominique niet. Je leest: “Dominique est partie.” Wat weet je nu over Dominique?",opts:["Dominique is een meisje of een vrouw.", "Dominique is een jongen of een man.", "Er zijn meer mensen die Dominique heten."],a:0,uitleg:"Partie heeft een extra e. Die hoort bij een vrouwelijk onderwerp."},
+ {id:'bij18',rtti:"I",ld:"passe-compose-etre",type:"mc",q:"Léa schrijft: “Nous sommes arrivés à midi.” Wat weet je over haar groep?",opts:["Er is minstens één jongen of man bij.", "De groep bestaat alleen uit meisjes.", "Léa is alleen."],a:0,uitleg:"Bij alleen meisjes staat er arrivées. Is er één jongen bij, dan gebruik je de mannelijke vorm: arrivés."},
+ {id:'bij19',rtti:"I",ld:"bezittelijk",type:"mc",q:"Vergelijk: “Ils lavent leur voiture.” en “Ils lavent leurs voitures.” Wat is het verschil?",opts:["In de eerste zin is er één auto, in de tweede zijn er meer.", "In de eerste zin is er één eigenaar, in de tweede zijn er meer.", "Er is geen verschil."],a:0,uitleg:"De s van leurs hoort bij wat iemand heeft. Er zijn in allebei de zinnen meer eigenaars: ils."},
+ {id:'bij20',rtti:"I",ld:"delend-lidwoord",type:"mc",q:"Luc zegt: “Je mange du poulet.” Marc zegt: “Je mange un poulet.” Wie heeft de meeste honger?",opts:["Marc, want hij eet een hele kip.", "Luc, want hij eet een hele kip.", "Dat is gelijk: ze eten allebei een stukje kip."],a:0,uitleg:"Du poulet is een hoeveelheid kip. Un poulet is één hele kip."},
+ {id:'bij21',rtti:"I",ld:"futur-proche",type:"mc",q:"Vergelijk: “Il va à la cantine.” en “Il va manger.” In welke zin betekent va niet dat hij ergens heen loopt?",opts:["In “Il va manger.”: daar zegt va dat iets straks gebeurt.", "In “Il va à la cantine.”: daar zegt va dat iets straks gebeurt.", "In geen van beide zinnen."],a:0,uitleg:"Na va volgt manger, een heel werkwoord. Dan gaat het over de toekomst en niet over een plaats."},
+ {id:'bij22',rtti:"I",ld:"wederkerend",type:"mc",q:"Vergelijk: “Anna lave le chien.” en “Anna se lave.” Wie wordt er schoon?",opts:["Eerst de hond, dan Anna.", "Eerst Anna, dan de hond.", "Twee keer Anna."],a:0,uitleg:"Se wijst terug naar Anna zelf. Zonder se wast ze iets of iemand anders."},
+ {id:'bij23',rtti:"I",ld:"a-de-lidwoord",type:"mc",q:"Vergelijk: “Elle va au marché.” en “Elle vient du marché.” In welke zin heeft ze waarschijnlijk al boodschappen?",opts:["In de tweede zin, want ze komt ervandaan.", "In de eerste zin, want ze komt ervandaan.", "In allebei de zinnen."],a:0,uitleg:"Au geeft aan waar ze heen gaat. Du geeft aan waar ze vandaan komt."}
  ]
 });
 })();

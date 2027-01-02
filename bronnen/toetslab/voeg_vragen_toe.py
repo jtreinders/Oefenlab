@@ -7,7 +7,8 @@ vragen.py is een kort Python-bestand met regels als:
 Het antwoord van getal is een berekening: het script rekent die uit en controleert of de uitkomst in de uitleg staat.
 De berekening zelf komt in tests/nagerekend.json, zodat de tests het antwoord opnieuw uitrekenen. Schrijf bij de technieklabs dus een som, geen los getal.
 soort('R','id1 id2') verbetert de code van bestaande vragen en klaar() zet soorten:true (zie LEESMIJ.txt, Weten, Toepassen of Inzicht).
-Elke vraag krijgt een vrij id (bij1, bij2, ...). niv=['havo'] beperkt een vraag tot die niveaus."""
+Elke vraag krijgt een vrij id (bij1, bij2, ...). niv=['havo'] beperkt een vraag tot die niveaus.
+De drie onderbouwbanken voor talen hebben leerjaren: geef daar jaar=1 of jaar=2 mee."""
 import ast, json, re, sys
 from pathlib import Path
 BANKEN = Path(__file__).resolve().parent / 'src/banken'
@@ -17,11 +18,12 @@ fouten = []
 def bank(naam):
     global huidig; huidig = naam; regels.setdefault(naam, [])
 js = lambda x: json.dumps(x, ensure_ascii=False)
-def voeg(ld, rtti, type, q, rest, uitleg, niv=None, ctx=None):
+def voeg(ld, rtti, type, q, rest, uitleg, niv=None, ctx=None, jaar=None):
     if rtti not in ('R', 'T1', 'T2', 'I'): fouten.append(f'{huidig}: rtti {rtti}')
     d = dict(rtti=rtti, ld=ld, type=type, q=q, **rest)
     if niv: d['niv'] = niv
     if ctx: d['ctx'] = ctx
+    if jaar: d.update(jaren=[jaar], ftag=ld, vaard='kennen')
     d['uitleg'] = uitleg
     regels[huidig].append(d)
 def mc(ld, rtti, q, opts, uitleg, vast=None, **k):
@@ -65,6 +67,7 @@ def hercodeer(naam, t):
         if b != naam: continue
         if gemaakt and not i.startswith('bij'): fouten.append(f'{naam}: {i} komt uit de generator, wijzig hem daar'); continue
         t, n = re.subn(r'''(?m)^(.*?\bid: ?(['"])''' + re.escape(i) + r'''\2.*?\brtti: ?(['"]))(?:R|T1|T2|I)(?=\3)''', lambda m: m[1] + rtti, t)
+        if not n: t, n = re.subn(r'''(?m)^(\s*[A-Z]\w*\((['"])''' + re.escape(i) + r'''\2, ?(['"]))(?:R|T1|T2|I)(?=\3)''', lambda m: m[1] + rtti, t)  # korte vorm W('eg01','T1',...)
         if n != 1: fouten.append(f'{naam}: vraag {i} met rtti {n} keer gevonden')
     if naam in af and not re.search(r'\bsoorten: ?true', t):
         if gemaakt: fouten.append(f'{naam}: zet deze bank in SOORTEN in wiskunde/banken.py')
@@ -84,16 +87,19 @@ def main():
         pad = BANKEN / f'{naam}.vragen.js'; t = hercodeer(naam, pad.read_text(encoding='utf-8'))
         if not rij: nieuw[pad] = t; continue
         einden = list(re.finditer(r',?\s*\n\s*\]\)?\s*,?\s*\n\s*\}\);', t))
-        if len(einden) != 1: fouten.append(f'{naam}: einde van de vragenlijst niet gevonden'); continue
+        push = not einden and re.search(r'\n(?=(?:window\.)?TOETSLAB\.\w+\([\s\S]*,vragen\}\);)', t)  # banken met vragen.push(...) en leerjaren
+        if push and not all('jaren' in d for d in rij): fouten.append(f'{naam}: geef jaar=1 of jaar=2 mee'); continue
+        if len(einden) != 1 and not push: fouten.append(f'{naam}: einde van de vragenlijst niet gevonden'); continue
         n = max([int(x) for x in re.findall(r"id: ?['\"]bij(\d+)['\"]", t)] + [0]); uit = []
         zwaar = 'moeilijkheid:' in t
         for d in rij:
             if js(d['q'])[1:-1] in t and d['type'] != 'jo' and not d.get('ctx'): fouten.append(f"{naam}: vraag bestaat al: {d['q']}")
-            if not re.search(r"id: ?['\"]" + re.escape(d['ld']) + r"['\"]", t): fouten.append(f"{naam}: onbekend leerdoel {d['ld']}")
+            if not re.search(r"(?:id: ?|\[)['\"]" + re.escape(d['ld']) + r"['\"]", t): fouten.append(f"{naam}: onbekend leerdoel {d['ld']}")
             n += 1
             if zwaar: d = {'moeilijkheid': dict(R=1, T1=1, T2=2, I=3)[d['rtti']], **d}
             if d['type'] == 'getal' and re.search(r'[a-z*/+-]', sommen[d['q']].lstrip('-').replace('e', '')): reken.setdefault(naam, {})[f'bij{n}'] = sommen[d['q']]
             uit.append(f" {{id:'bij{n}'," + ','.join(f'{k}:{js(v)}' for k, v in d.items()) + '}')
+        if push: nieuw[pad] = t[:push.start()] + '\nvragen.push(\n' + ',\n'.join(uit) + '\n);' + t[push.start():]; continue
         i = einden[0]; kern = re.sub(r'^,?', '', i[0], count=1)
         nieuw[pad] = t[:i.start()] + ('\n' if t[:i.start()].endswith('[') else ',\n') + ',\n'.join(uit) + kern + t[i.end():]
     if fouten: print('\n'.join(fouten)); sys.exit(1)
