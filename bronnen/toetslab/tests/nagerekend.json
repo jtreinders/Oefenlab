@@ -632,6 +632,9 @@
  "koude-oorlog": {
   "bij4": "4500 / 9"
  },
+ "interbellum": {
+  "bij2": "1000 / 250"
+ },
  "gereedschap": {
   "bij3": "4 * (200 + 2)"
  }
