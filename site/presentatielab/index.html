@@ -62,7 +62,7 @@ kbd{font:700 .85em var(--ol-mono);border:1px solid var(--ol-line);border-bottom-
 .grafiek text{font-family:var(--ol-font)}
 .live{display:grid;gap:.4em}
 .figuur{width:100%;height:auto;max-height:48vh;display:block}
-.fotobron{font-size:.6em;margin:0}.dia ol.doelen.veel{font-size:.8em}.dia ol.doelen.heel{font-size:.66em}.dia ol.doelen.alles{font-size:.52em;line-height:1.18}.dia:focus{outline:none}
+.fotobron{font-size:.6em;margin:0}.dia ol.doelen.veel{font-size:.8em}.dia ol.doelen.heel{font-size:.66em}.dia ol.doelen.alles{font-size:.52em;line-height:1.18}.dia ol.doelen.alles:has(li:nth-child(17)){font-size:.46em}.dia:focus{outline:none}
 @media(max-width:600px){.dia ol.doelen.veel,.dia ol.doelen.heel,.dia ol.doelen.alles{font-size:.8em;line-height:1.45}}
 @media (min-width:900px){.dia ol.doelen.veel{columns:2;column-gap:2.5em;max-width:none;display:block}.dia ol.doelen.veel li{margin:0 0 .3em;break-inside:avoid}}
 .figuur.breed{max-height:34vh;margin:0 auto}
@@ -143,6 +143,7 @@ window.PRESENTATIELAB = { reeksen: [], add: function (r) {
   this.reeksen.push(r);
 } };
 </script>
+<script src="labdeel.js"></script>
 <script src="dias/vergelijkingen.dias.js"></script>
 <script src="dias/vlakke-figuren.dias.js"></script>
 <script src="dias/oppervlakte.dias.js"></script>
@@ -155,6 +156,20 @@ window.PRESENTATIELAB = { reeksen: [], add: function (r) {
 <script src="dias/zuren-basen.dias.js"></script>
 <script src="dias/krachten.dias.js"></script>
 <script src="dias/warmte.dias.js"></script>
+<script src="dias/scheidingsmethoden.dias.js"></script>
+<script src="dias/stoffen-en-deeltjes.dias.js"></script>
+<script src="dias/stoffen-onderbouw.dias.js"></script>
+<script src="dias/chemisch-rekenen.dias.js"></script>
+<script src="dias/massa-bij-reacties.dias.js"></script>
+<script src="dias/reactievergelijkingen.dias.js"></script>
+<script src="dias/stoffen-om-je-heen.dias.js"></script>
+<script src="dias/zuren-en-basen-3tl.dias.js"></script>
+<script src="dias/water-en-schoonmaken.dias.js"></script>
+<script src="dias/koolstofchemie.dias.js"></script>
+<script src="dias/verbrandingen.dias.js"></script>
+<script src="dias/broeikaseffect.dias.js"></script>
+<script src="dias/metalen.dias.js"></script>
+<script src="dias/ontleden.dias.js"></script>
 <script src="dias/natuurwetten-modellen.dias.js"></script>
 <script src="dias/energiebanden.dias.js"></script>
 <script src="dias/kern-deeltjesprocessen.dias.js"></script>
@@ -247,12 +262,13 @@ const meld = t => { $('#status').textContent = t; };
 /* ---------- leerdoelen en vragen uit de vragenbank (bank:'…') ----------
    De bank laadt pas als de presentatie opengaat. Zo staat een leerdoel of vraag maar op één plek. */
 const banken = {};
-window.TOETSLAB = window.TOETSLAB || { add: b => { banken[b.id] = b; } };
+window.TOETSLAB = window.TOETSLAB || { banken: [], add: b => { banken[b.id] = b; TOETSLAB.banken.push(b); } };
 function metBank(r, verder) {
   if (!r.bank || r.bankKlaar) return true;
-  const s = document.createElement('script');
-  s.src = `../toetslab/banken/${r.bank}.vragen.js`;
-  s.onload = () => { vulUitBank(r, banken[r.bank]); verder(); };
+  /* bankVoor: banken waar deze bank vragen uit overneemt, die moeten eerst geladen zijn. bankBestand: als het bestand anders heet dan de bank. */
+  const eerst = (r.bankVoor || []).find(b => !banken[b]), s = document.createElement('script');
+  s.src = `../toetslab/banken/${eerst || r.bankBestand || r.bank}.vragen.js`;
+  s.onload = () => { if (eerst) { if (metBank(r, verder)) verder(); return; } vulUitBank(r, banken[r.bank]); verder(); };
   s.onerror = () => { s.remove(); app.innerHTML = '<section class="ol-card"><p>De leerdoelen konden niet worden geladen. Ververs de pagina.</p></section>'; };
   document.head.appendChild(s);
   return false;
@@ -426,7 +442,7 @@ function beeldUrl(b) {
 }
 function labBeeldBlok(b) {
   const url = esc(beeldUrl(b));
-  return `<div class="live labbeeld"><iframe title="${esc(b.alt)}" src="${url}" data-beeld${b.hulp ? `="${esc(b.hulp)}"` : ''}></iframe><a href="${url}">Open dit in het lab</a></div>`;
+  return `<div class="live labbeeld"><iframe title="${esc(b.alt)}" src="${url}" data-beeld${b.hulp ? `="${esc(b.hulp)}"` : ''}${b.deel ? ` data-deel="${esc(b.deel)}"` : ''}></iframe><a href="${url}">Open dit in het lab</a></div>`;
 }
 /* Wat op de dia komt: de extra animatie uit een hulpknop (b.hulp), of het beeld van de uitlegstap. */
 function zoekBeeld(d, hulp) {
@@ -461,6 +477,14 @@ async function wachtOpLab(f, hulp) {
     await pauze(100);
   }
 }
+/* Alleen een deel van de viewer-card (b.deel), bijvoorbeeld een tabel: zie labdeel.js. */
+function deelBeeld(f, deel) {
+  const wrap = $('#diawrap');
+  try {
+    LabDeel.toon(f, deel, () => innerWidth >= 900 && f.isConnected && wrap && wrap.contains(f) ? wrap.clientHeight - (f.getBoundingClientRect().top - wrap.getBoundingClientRect().top + wrap.scrollTop) - 78 : 0);
+    if (document.activeElement === f && $('#dia')) $('#dia').focus({ preventScroll: true });
+  } catch (e) { /* dan blijft het lab zoals het is */ }
+}
 function alleenBeeld(f, hulp) {
   try {
     const d = f.contentDocument, z = zoekBeeld(d, hulp), kaart = z.kaart;
@@ -470,10 +494,10 @@ function alleenBeeld(f, hulp) {
     }
     const st = d.createElement('style');
     st.textContent = 'html,body{background:none!important;min-height:0!important;overflow:hidden!important}body{margin:0!important;padding:0!important;display:block!important}' +
-      '.viewer-card{position:static!important;margin:0!important;box-shadow:none!important}.viewer-card .caption,.viewer-card figure:has(img),.viewer-card h2,.viewer-card h3,.viewer-card>.small,.ol-ruimte-balk,#diagramvak,[data-dia-weg],.uh-anim figcaption{display:none!important}' +
+      '.viewer-card{position:static!important;margin:0!important;box-shadow:none!important}.viewer-card .caption,.viewer-card figure:has(img),.viewer-card h2,.viewer-card h3,.viewer-card>.small,.ol-ruimte-balk,.viewer-card .vseg,.viewer-card details,#diagramvak,[data-dia-weg],.uh-anim figcaption{display:none!important}' +
       '.uh-anim .uh-doek{max-width:none!important}' +
       /* In een 2D/3D-vak (gedeeld/ruimte-viewer.js) zit de tekening een laag dieper, soms pas even na het laden. */
-      '.stage>.ol-ruimte,.ol-ruimte>.ol-ruimte-content,.ol-ruimte-content>svg,.stage>svg{height:100%!important;width:100%!important;max-height:none!important}';
+      '.stage>.ol-ruimte,.ol-ruimte>.ol-ruimte-content,.ol-ruimte-content>svg,.stage>svg,.stage>#beeld:only-child,.stage>#beeld:only-child>svg:only-child,.stage>#glas,.stage>#glas>svg{height:100%!important;width:100%!important;max-height:none!important}';
     d.head.appendChild(st);
     if (hulp) d.defaultView.UitlegHulp.start(kaart);
     const svg = z.beeld && z.beeld.viewBox ? z.beeld : null;
@@ -481,7 +505,12 @@ function alleenBeeld(f, hulp) {
     /* Zo groot als kan, maar op een breed scherm niet hoger dan de ruimte op de dia. */
     const wrap = $('#diawrap');
     /* Staan onder de tekening nog knoppen of uitkomsten in hetzelfde vak? Houd dan alleen de bediening en geef de tekening zelf een hoogte. */
-    const bij = svg && vak ? [...vak.children].filter(x => !x.contains(svg) && d.defaultView.getComputedStyle(x).position === 'static' && x.offsetHeight !== 0) : [];
+    /* Zit de tekening in #beeld nog een laag dieper, met uitkomsten eronder? Neem dan die laag. */
+    let laag = vak && vak.querySelector(':scope>#beeld:only-child');
+    while (svg && laag && laag.children.length === 1 && laag.firstElementChild !== svg) laag = laag.firstElementChild;
+    const diep = svg && laag && laag.id !== 'beeld' && laag.contains(svg);
+    if (!diep) laag = vak;
+    const bij = svg && vak ? [...laag.children].filter(x => !x.contains(svg) && d.defaultView.getComputedStyle(x).position === 'static' && x.offsetHeight !== 0) : [];
     const weg = x => {
       if (!/Pauz|Opnieuw/.test(x.textContent)) x.dataset.diaWeg = 1;
       else if (x.querySelector('svg[viewBox],canvas,input[type=range]')) [...x.children].forEach(weg);
@@ -490,11 +519,11 @@ function alleenBeeld(f, hulp) {
     const maat = () => {
       const zet = (el, hoog) => { el.style.setProperty('height', hoog + 'px', 'important'); };
       const zetBeeld = hoog => {
-        if (!bij.length) return zet(vak, hoog);
+        if (!bij.length && !diep) return zet(vak, hoog);
         vak.style.setProperty('height', 'auto', 'important');
         for (let e = svg; e !== vak; e = e.parentElement) zet(e, hoog);
       };
-      const tekening = hulp ? kaart.querySelector('.uh-doek svg') : bij.length ? svg : vak, v = svg && svg.viewBox.baseVal;
+      const tekening = hulp ? kaart.querySelector('.uh-doek svg') : bij.length || diep ? svg : vak, v = svg && svg.viewBox.baseVal;
       if (vak) Object.entries({ 'min-height': '0', 'max-height': 'none', 'aspect-ratio': 'auto', width: '100%' }).forEach(([k, w]) => vak.style.setProperty(k, w, 'important'));
       if (svg && vak) { zetBeeld(Math.round(vak.clientWidth * v.height / v.width)); }
       let hoog = Math.ceil(kaart.getBoundingClientRect().height);
@@ -565,6 +594,11 @@ async function momentopname(b, M) {
   try {
     await new Promise((ok, fout) => { f.onload = ok; f.onerror = fout; document.body.appendChild(f); });
     await wachtOpLab(f, b.hulp);
+    if (b.deel) {
+      LabDeel.toon(f, b.deel);
+      await new Promise(ok => setTimeout(ok, b.wacht || 900));
+      return Object.assign(await LabDeel.plaat(f, M, esc), { alt: b.alt, groot: true });
+    }
     const z = alleenBeeld(f, b.hulp);
     if (z.vak && z.beeld && !z.beeld.viewBox) z.vak.style.setProperty('height', '520px', 'important');   /* een canvas heeft zelf geen hoogte */
     if (b.hulp) {   /* het eindbeeld van de animatie, of het moment t (0 tot 1) */
@@ -606,7 +640,7 @@ function maakDia(r, d) {
     const lds = r.leerdoelen.filter(l => P.dias.some(x => x.soort === 'doel' && x.ld === l.id));
     const lang = lds.reduce((n, l) => n + l.t.length, 0);
     return `<div class="dia-sectie dia-start"><p class="dia-ld">Presentatie · ${VAKNAAM[r.vak] || r.vak}${P.nivNaam ? ' · ' + esc(P.nivNaam) : ''}</p><h2>${esc(r.titel)}</h2>
-      <p>Na deze les kun je:</p><ol class="doelen${lang > 950 ? ' veel heel alles' : lang > 600 || lds.length > 10 ? ' veel heel' : lang > 480 || lds.length > 6 ? ' veel' : ''}">${lds.map(l => `<li>${esc(l.t.replace(/^Je kunt /, '').replace(/^Je weet dat /, 'vertellen dat '))}</li>`).join('')}</ol></div>`;
+      <p>Na deze les kun je:</p><ol class="doelen${lang > 950 || (lang > 800 && lds.length > 11) ? ' veel heel alles' : lang > 600 || lds.length > 10 ? ' veel heel' : lang > 480 || lds.length > 6 ? ' veel' : ''}">${lds.map(l => `<li>${esc(l.t.replace(/^Je kunt /, '').replace(/^Je weet dat /, 'vertellen dat '))}</li>`).join('')}</ol></div>`;
   }
   if (d.soort === 'doel') {
     return `<div class="dia-sectie"><p class="dia-ld">Leerdoel ${d.nr} van ${d.van}</p><p class="groot">${esc(L.t)}</p></div>`;
@@ -686,7 +720,7 @@ function toon() {
   $('#vorige').disabled = P.i === 0 && P.s === 0;
   if ($('#antw')) $('#antw').onclick = () => { const max = aantalStappen(d); P.s = P.s >= max ? max - 1 : max; onthul(); };
   $$('.live iframe[data-kaal]', $('#dia')).forEach(f => f.addEventListener('load', () => kaalMaken(f)));
-  $$('.live iframe[data-beeld]', $('#dia')).forEach(f => f.addEventListener('load', async () => { await wachtOpLab(f, f.dataset.beeld); if (f.isConnected) alleenBeeld(f, f.dataset.beeld); f.style.opacity = 1; }));
+  $$('.live iframe[data-beeld]', $('#dia')).forEach(f => f.addEventListener('load', async () => { await wachtOpLab(f, f.dataset.beeld); if (f.isConnected && f.dataset.deel) deelBeeld(f, f.dataset.deel); else if (f.isConnected) alleenBeeld(f, f.dataset.beeld); f.style.opacity = 1; }));
   onthul();
   tekenDocent();
   history.replaceState(null, '', '#' + P.r.id + '/' + (P.i + 1));

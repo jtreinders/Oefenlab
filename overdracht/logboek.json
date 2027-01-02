@@ -19048,5 +19048,37 @@
       "presentatielab/dias/rekenen-met-formules.dias.js",
       "presentatielab/dias/wolken-en-onweer.dias.js"
     ]
+  },
+  {
+    "id": "presentaties-scheikunde-vmbo",
+    "publicatiedatum": null,
+    "titel": "Presentaties voor scheikunde vmbo",
+    "omschrijving": "Er zijn 14 presentaties voor scheikunde bij gekomen, van Stoffen en deeltjes tot Reactievergelijkingen, Chemisch rekenen en Zuren en basen. Je ziet bewegende beelden, tabellen en schema's uit de labs. Je kunt elke presentatie downloaden als PowerPoint.",
+    "vak": "presentatielab",
+    "lab": "presentatielab/index.html",
+    "onderdeel": null,
+    "url": null,
+    "type": "nieuw",
+    "prs": [
+      0
+    ],
+    "status": "concept",
+    "publicatiebewijs": null,
+    "bewijsbestanden": [
+      "presentatielab/dias/broeikaseffect.dias.js",
+      "presentatielab/dias/chemisch-rekenen.dias.js",
+      "presentatielab/dias/koolstofchemie.dias.js",
+      "presentatielab/dias/massa-bij-reacties.dias.js",
+      "presentatielab/dias/metalen.dias.js",
+      "presentatielab/dias/ontleden.dias.js",
+      "presentatielab/dias/reactievergelijkingen.dias.js",
+      "presentatielab/dias/scheidingsmethoden.dias.js",
+      "presentatielab/dias/stoffen-en-deeltjes.dias.js",
+      "presentatielab/dias/stoffen-om-je-heen.dias.js",
+      "presentatielab/dias/stoffen-onderbouw.dias.js",
+      "presentatielab/dias/verbrandingen.dias.js",
+      "presentatielab/dias/water-en-schoonmaken.dias.js",
+      "presentatielab/dias/zuren-en-basen-3tl.dias.js"
+    ]
   }
 ]

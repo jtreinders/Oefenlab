@@ -88,6 +88,8 @@ Gebruik dit voor nieuwe presentaties; in het dia-bestand staat dan alleen de kor
   lab:[pad, tekst]           (mag weg) één link naar het lab voor alle leerdoelen, voor de slotdia
   niveaus:[['kb','vmbo kader','vmbo-kgt']]   niveaucode van het lab, naam, niveaucode van de bank
   lv:['kb','gt']             (mag weg) alleen voor deze niveaus
+  bankBestand:'vmbo-x', bankVoor:['a','b']   (mag weg, bij de presentatie zelf) het bestand van de bank heet anders dan de bank,
+                             en banken die eerst geladen moeten zijn omdat deze bank er vragen uit overneemt.
   {ld:'x', bankvraag:'wt03'} een vraag uit de bank als klasvraag, met uitleg bij het antwoord. Soorten: mc, getal, jo.
                              titel mag erbij, anders staat er "Vraag aan de klas".
   beeld:{lab:'../map/index.html', stap:'id', alt:'wat je ziet'}
@@ -98,6 +100,8 @@ Gebruik dit voor nieuwe presentaties; in het dia-bestand staat dan alleen de kor
                              hulp:'naam' = de animatie achter een hulpknop (UitlegHulp.animaties) in plaats van het beeld van
                              de stap; t:0.5 kiest het moment voor het plaatje in PowerPoint (0 tot 1, anders het eind).
                              niveau:'kb' = altijd dit niveau van het lab, als het lab andere niveaus heeft dan de presentatie.
+                             deel:'.vgl,.vt' = alleen deze onderdelen uit de viewer-card, ook als het gewone html is (een tabel,
+                             staven, een schema). Zonder deel komt alleen de eerste svg of canvas op de dia. Zie labdeel.js.
   foto:{src:'../map/foto.jpg', w:960, h:640, alt:'wat je ziet', bron:'Foto: maker, CC BY 4.0'}
                              een foto naast de tekst, met de bron eronder. Gebruik eerst de foto's die al op de site staan.
 Aantal klasvragen: niet meer dan bij warmte.dias.js. Liever een extra dia met een beeld (besluit JT 2-1-2027).
