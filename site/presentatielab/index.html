@@ -83,6 +83,7 @@ kbd{font:700 .85em var(--ol-mono);border:1px solid var(--ol-line);border-bottom-
 .dia-sectie{min-height:100%;display:grid;align-content:center;gap:.5em}
 .dia-sectie .groot{font-size:1.9em;line-height:1.15;margin:0;max-width:20em;text-wrap:balance}
 .dia-start h2{font-size:2em}
+@media (max-width:640px){.dia-start h2{font-size:1.6em;overflow-wrap:anywhere;hyphens:auto}}
 .dia ol.doelen{margin:0;padding-left:1.4em;display:grid;gap:.3em;max-width:34em;font-size:.85em}
 .deck-bar{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:8px;padding:10px 12px;border-top:1px solid var(--ol-line)}
 .teller{font-weight:700;font-variant-numeric:tabular-nums;min-width:5.5em}
@@ -156,6 +157,20 @@ window.PRESENTATIELAB = { reeksen: [], add: function (r) {
 <script src="dias/zuren-basen.dias.js"></script>
 <script src="dias/krachten.dias.js"></script>
 <script src="dias/warmte.dias.js"></script>
+<script src="dias/warmtepomp.dias.js"></script>
+<script src="dias/stoom-en-warmte.dias.js"></script>
+<script src="dias/logische-schakelingen.dias.js"></script>
+<script src="dias/plc.dias.js"></script>
+<script src="dias/lassen.dias.js"></script>
+<script src="dias/elektromotoren.dias.js"></script>
+<script src="dias/hydrauliek.dias.js"></script>
+<script src="dias/overbrengingen.dias.js"></script>
+<script src="dias/motoren.dias.js"></script>
+<script src="dias/technisch-tekenen.dias.js"></script>
+<script src="dias/gereedschap.dias.js"></script>
+<script src="dias/papieren-brug.dias.js"></script>
+<script src="dias/materialen-verbinden.dias.js"></script>
+<script src="dias/eerste-stroomkringen.dias.js"></script>
 <script src="dias/hoeken-bij-lijnen.dias.js"></script>
 <script src="dias/hoeken-meten.dias.js"></script>
 <script src="dias/logica-bewijzen.dias.js"></script>
@@ -367,7 +382,7 @@ const $ = (s, r = document) => r.querySelector(s);
 const $$ = (s, r = document) => Array.from(r.querySelectorAll(s));
 const esc = s => String(s == null ? '' : s).replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
 const nl = v => typeof v === 'number' ? v.toLocaleString('nl-NL', Math.abs(v) < 0.1 ? { maximumSignificantDigits: 3 } : {}) : v;
-const VAKNAAM = { wiskunde: 'Wiskunde', natuurkunde: 'Natuurkunde', scheikunde: 'Scheikunde', biologie: 'Biologie', aardrijkskunde: 'Aardrijkskunde', engels: 'Engels', geschiedenis: 'Geschiedenis', maatschappijleer: 'Maatschappijleer' };
+const VAKNAAM = { wiskunde: 'Wiskunde', natuurkunde: 'Natuurkunde', scheikunde: 'Scheikunde', biologie: 'Biologie', aardrijkskunde: 'Aardrijkskunde', engels: 'Engels', geschiedenis: 'Geschiedenis', maatschappijleer: 'Maatschappijleer', techniek: 'Techniek' };
 const R = window.PRESENTATIELAB.reeksen;
 const app = $('#app');
 

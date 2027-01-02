@@ -1,0 +1,53 @@
+/* Presentatie Besturen met een PLC (techniek). Leerdoelen en vragen komen uit de vragenbank, de bewegende beelden uit het lab.
+   Hier staat alleen de korte tekst voor op het bord. Uitleg over de opbouw: LEESMIJ.txt, onder "Uit het lab en de vragenbank". */
+(function () {
+var b = function (stap, alt, hulp, deel) { return { lab: '../techniek/plclab/index.html', stap: stap, alt: alt, hulp: hulp, deel: deel || (hulp ? undefined : '#beeld') }; };
+PRESENTATIELAB.add({
+  id: 'plc', vak: 'techniek', titel: 'Besturen met een PLC', jaren: [3, 4], bank: 'plc', toets: 'plc',
+  lab: ['../techniek/plclab/index.html?tab=oefen', 'Oefen bij Besturen met een PLC'],
+  omschrijving: 'Een kleine computer bestuurt een machine: ingangen, uitgangen, contactplan en timers.',
+  niveaus: [['gt','vmbo gl/tl','vmbo-gt'], ['hv','havo/vwo','havo']],
+  leerdoelen: [{ id: 'io' }, { id: 'contact' }, { id: 'logica' }, { id: 'zelfhouding' }, { id: 'timer' }, { id: 'lezen' }, { id: 'storing' }],
+  dias: [
+    { ld: 'io', titel: 'Wat is een PLC?', stap: true, punten: ['Een kleine computer die een <b>machine</b> bestuurt'],
+      beeld: b('wat-is-plc', 'Een transportband met een PLC, knoppen, een fotocel en een motor.') },
+    { ld: 'io', titel: 'In en uit', stap: true, punten: ['<b>I</b>: ingang, zoals een knop of sensor', '<b>Q</b>: uitgang, zoals een motor of lamp'],
+      beeld: b('ingangen-uitgangen', 'De PLC met ledjes bij de ingangen en uitgangen.') },
+    { ld: 'io', titel: 'Ingang of uitgang?', stap: true, tabel: { kop: ['Ingang: de PLC kijkt', 'Uitgang: de PLC doet'], rijen: [['startknop', 'motor'], ['fotocel', 'lamp'], ['niveausensor', 'klep']] } },
+    { ld: 'io', bankvraag: 'bij2' },
+    { ld: 'contact', titel: 'Deur dicht is een 1', stap: true, punten: ['Deur open: 0', 'Draad kapot: ook 0, dus <b>veilig</b>'],
+      beeld: b('maak-verbreek', 'Een machinedeur met een schakelaar. Deur dicht geeft een 1, deur open een 0, en een kapotte draad ook een 0. Dan stopt de machine.', 'plc-machinedeur') },
+    { ld: 'contact', titel: 'Geleidt het contact?', stap: true, tabel: { kop: ['Contact', 'Ingang 0', 'Ingang 1'], rijen: [['maakcontact | |', 'nee', 'ja'], ['verbreekcontact |/|', 'ja', 'nee']] } },
+    { ld: 'contact', titel: 'De stopknop', stap: true, punten: ['In rust een <b>1</b>', 'Draad kapot? De machine stopt.'],
+      beeld: b('aansluiten', 'De bedrading van de knoppen en de fotocel naar de PLC.') },
+    { ld: 'contact', bankvraag: 'pl05' },
+    { ld: 'logica', titel: 'Over de bruggen', stap: true, punten: ['Na elkaar: <b>allebei</b> dicht', 'Naast elkaar: <b>één</b> is genoeg'],
+      beeld: b('en-of', 'Iemand loopt over ophaalbruggen. Na elkaar moeten ze allebei dicht zijn. Naast elkaar is één dichte brug genoeg.', 'plc-bruggen') },
+    { ld: 'logica', titel: 'In het contactplan', stap: true, tabel: { kop: ['Zo staan ze', 'Dat betekent'], rijen: [['in serie', 'EN'], ['parallel', 'OF'], ['verbreekcontact', 'NIET']] } },
+    { ld: 'logica', titel: 'Het contactplan', stap: true, punten: ['Links de plus, rechts de <b>uitgang</b>', 'Groen: hier loopt stroom'],
+      beeld: b('contactplan', 'Het programma van een transportband als contactplan.', '', '#paneelLadder') },
+    { ld: 'logica', bankvraag: 'bij4' },
+    { ld: 'zelfhouding', titel: 'Loslaten mag', stap: true, punten: ['Het contact Q0.0 neemt het <b>over</b>.'],
+      beeld: b('zelfhouding', 'Twee contacten naast elkaar: start en Q0.0. Na het indrukken van start sluit contact Q0.0. Laat je start los, dan loopt de stroom via Q0.0.', 'plc-zelfhouding') },
+    { ld: 'zelfhouding', titel: 'Ook bij een tank', stap: true, punten: ['Pomp aan bij <b>laag</b> water', 'Blijft aan tot de <b>hoge</b> sensor'],
+      beeld: b('niveauregeling', 'Een watertank met pomp en twee sensoren.') },
+    { ld: 'zelfhouding', bankvraag: 'pl12' },
+    { ld: 'timer', titel: 'Een TON wacht eerst', stap: true, punten: ['Ingang moet een tijd <b>1 blijven</b>.', 'Dan pas gaat de uitgang aan.'] },
+    { ld: 'timer', titel: 'Te laat is geen start', stap: true, punten: ['Zo blijven <b>twee handen</b> bij de knoppen.'],
+      beeld: b('timers', 'Een pers met twee knoppen. Eén knop is met tape vastgezet. De tijd is al om als de tweede knop komt, dus de pers start niet.', 'plc-vastgezet') },
+    { ld: 'timer', titel: 'De pers', stap: true, punten: ['Beide knoppen binnen <b>0,5 s</b>'],
+      beeld: b('timers', 'Een pers met twee knoppen en een PLC.') },
+    { ld: 'timer', titel: 'De noodstop', stap: true, punten: ['Werkt ook als de PLC <b>vastloopt</b>', 'Is apart bedraad'],
+      beeld: b('noodstop', 'Een pers met de namen van de onderdelen.') },
+    { ld: 'timer', bankvraag: 'pl15' },
+    { ld: 'lezen', titel: 'Eerst kijken, dan rekenen, dan doen', stap: true, punten: ['1. Ingangen lezen', '2. Programma uitrekenen', '3. Uitgangen schrijven'],
+      beeld: b('scan', 'Een tijdlijn met elke 20 ms een foto van de ingang. Een kort signaal valt tussen twee foto’s, een lang signaal staat er wel op.', 'plc-fotos') },
+    { ld: 'lezen', titel: 'Lees een regel', stap: true, punten: ['Maakcontact I0.0 <b>in serie met</b> verbreekcontact I0.1'], tabel: { kop: ['I0.0', 'I0.1', 'Q0.0'], rijen: [['1', '0', '<b>1</b>'], ['1', '1', '0'], ['0', '0', '0']] } },
+    { ld: 'lezen', bankvraag: 'bij10' },
+    { ld: 'storing', titel: 'Kijk naar de ledjes', stap: true, punten: ['I0.2 brandt, maar er ligt <b>geen pakket</b>.', 'De fout zit vóór de PLC.'],
+      beeld: b('storing', 'Een stilstaande transportband. Het ledje van de fotocel brandt zonder pakket.') },
+    { ld: 'storing', titel: 'Waar zit de fout?', stap: true, tabel: { kop: ['Je ziet', 'Zoek bij'], rijen: [['knop in, led van de ingang uit', 'knop of draad'], ['led van de uitgang aan, motor stil', 'tussen PLC en motor'], ['alle ledjes uit', 'voeding']] } },
+    { ld: 'storing', bankvraag: 'pl21' },
+  ]
+});
+})();
