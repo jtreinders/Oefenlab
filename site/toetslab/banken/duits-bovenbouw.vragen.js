@@ -10,7 +10,7 @@ const K=(id,rtti,ld,q,opts,uitleg,ftag)=>Object.assign({id,rtti,ld,type:'mc',q,o
 const P=(id,rtti,ld,q,paren,uitleg)=>({id,rtti,ld,type:'koppel',q,paren,p:3,uitleg});
 
 TOETSLAB.add({
- id:'duits-bovenbouw', vak:'duits', titel:'Duits: grammatica bovenbouw', jaren:[3,4,5], niveaus:['havo','vwo'],
+ id:'duits-bovenbouw', soorten:true, vak:'duits', titel:'Duits: grammatica bovenbouw', jaren:[3,4,5], niveaus:['havo','vwo'],
  omschrijving:'Verleden tijd, sterke werkwoorden, würde en hätte, alle naamvallen, bijvoeglijk naamwoord, vergelijken en naar.',
  foutsoorten:{
   puntjes:{t:'Je zet puntjes waar ze niet horen, of je vergeet ze',tip:'Echt gebeurd: geen puntjes (konnte, wurde). Wens of beleefde vraag: wel puntjes (könnte, würde).'},
@@ -104,7 +104,14 @@ TOETSLAB.add({
  {id:'bij10',rtti:"T2",ld:"bijvoeglijk-na-der",type:"mc",q:"Vul in: “Wir helfen dem … Mann.”",opts:["alten", "alter", "altem", "alte"],a:0,uitleg:"Na dem krijgt het bijvoeglijk naamwoord altijd -en."},
  {id:'bij11',rtti:"T2",ld:"bijvoeglijk-na-ein",type:"mc",q:"Vul in: “Das ist ein … Kind.”",opts:["kleines", "kleine", "kleiner", "kleinen"],a:0,uitleg:"Aan ein zie je het geslacht niet. Het bijvoeglijk naamwoord laat het zien: das Kind, dus kleines."},
  {id:'bij12',rtti:"T2",ld:"vergelijken",type:"mc",q:"Vul in: “Heute ist es … als gestern.” (koud)",opts:["kälter", "kalter", "mehr kalt", "am kältesten"],a:0,uitleg:"Kalt krijgt een umlaut en -er. Daarna volgt als."},
- {id:'bij13',rtti:"T2",ld:"welk-voorzetsel",type:"mc",q:"Vul in: “Ich muss heute … Arzt.”",opts:["zum", "nach", "in den", "auf den"],a:0,uitleg:"Bij personen gebruik je zu. Zu + dem wordt zum."}
+ {id:'bij13',rtti:"T2",ld:"welk-voorzetsel",type:"mc",q:"Vul in: “Ich muss heute … Arzt.”",opts:["zum", "nach", "in den", "auf den"],a:0,uitleg:"Bij personen gebruik je zu. Zu + dem wordt zum."},
+ {id:'bij14',rtti:"I",ld:"naamval-kiezen",type:"mc",q:"Je leest: “Dem Jungen hat der Vater den Hund geschenkt.” Wie heeft nu een hond?",opts:["de jongen", "de vader", "Dat kun je niet weten."],a:0,uitleg:"Der Vater geeft, den Hund is het cadeau en dem Jungen krijgt het. De jongen staat vooraan, maar hij geeft niets."},
+ {id:'bij15',rtti:"I",ld:"genitiv",type:"mc",q:"Je leest: “der Hund des Nachbarn der Lehrerin”. Van wie is de hond?",opts:["van de buurman", "van de lerares", "van de lerares en de buurman samen"],a:0,uitleg:"Lees stap voor stap: de hond van de buurman, en dat is de buurman van de lerares."},
+ {id:'bij16',rtti:"I",ld:"bijvoeglijk-na-der",type:"mc",q:"Opa zegt: “Ich nehme den roten Apfel.” Lisa zegt: “Ich nehme einen roten Apfel.” Bij wie is er waarschijnlijk maar één rode appel?",opts:["bij opa", "bij Lisa", "bij allebei"],a:0,uitleg:"Den wijst één bepaalde appel aan. Einen is een van de rode appels: er kunnen er meer zijn."},
+ {id:'bij17',rtti:"I",ld:"bijvoeglijk-na-ein",type:"mc",q:"Het is das Wasser. Je leest: “Kaltes Wasser schmeckt gut.” Er staat geen lidwoord. Waar komt -es vandaan?",opts:["Het bijvoeglijk naamwoord neemt de uitgang van das over.", "Het woord Wasser staat in het meervoud.", "Het werkwoord schmeckt vraagt om -es."],a:0,uitleg:"Ook bij “ein kaltes Glas” laat -es het onzijdige woord zien. Iets in de woordgroep moet dat tonen."},
+ {id:'bij18',rtti:"I",ld:"praeteritum-modaal",type:"mc",q:"Iemand zegt: “Max musste um acht gehen.” Iemand anders zegt: “Max müsste jetzt gehen.” In welke zin is Max waarschijnlijk nog hier?",opts:["In de tweede zin: hij zou nu moeten gaan.", "In de eerste zin: hij zou nu moeten gaan.", "In allebei de zinnen."],a:0,uitleg:"Musste is verleden tijd. Müsste met umlaut betekent: zou moeten."},
+ {id:'bij19',rtti:"I",ld:"wuerde-haette",type:"mc",q:"Anna zegt: “Ich hatte ein Auto.” Ben zegt: “Ich hätte gern ein Auto.” Wie had er ooit een auto?",opts:["Anna zeker, van Ben weet je het niet", "Ben zeker, van Anna weet je het niet", "allebei zeker"],a:0,uitleg:"Hatte is verleden tijd. Hätte gern is een wens: Ben zou er graag een hebben."},
+ {id:'bij20',rtti:"I",ld:"vergelijken",type:"mc",q:"Je leest: “Tim ist nicht so groß wie Eva, aber größer als Jan.” Wie is het langst?",opts:["Eva", "Tim", "Jan"],a:0,uitleg:"Tim is minder lang dan Eva en langer dan Jan. Eva is dus het langst."}
  ]
 });
 })();

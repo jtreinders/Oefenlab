@@ -10,7 +10,7 @@ const W=(id,rtti,ld,q,a,uitleg)=>({id,rtti,ld,type:'woord',q,a:Array.isArray(a)?
 const K=(id,rtti,ld,q,opts,uitleg,extra)=>Object.assign({id,rtti,ld,type:'mc',q,opts,a:0,uitleg},extra||{});
 
 TOETSLAB.add({
- id:'duits-grammatica', vak:'duits', titel:'Duits: grammatica', jaren:[1,2], niveaus:['vmbo-gt','havo'],
+ id:'duits-grammatica', soorten:true, vak:'duits', titel:'Duits: grammatica', jaren:[1,2], niveaus:['vmbo-gt','havo'],
  omschrijving:'Sein en haben, Präsens, sterke en modale werkwoorden, Perfekt, lidwoorden, naamvallen, voorzetsels, meervoud en woordvolgorde.',
  foutsoorten:{
   persoon:{t:'Je kijkt niet goed naar het onderwerp',tip:'Zoek eerst het onderwerp. Elke persoon (ich, du, er/sie/es, wir, ihr, sie) heeft een eigen uitgang.'},
@@ -38,9 +38,9 @@ TOETSLAB.add({
  ],
  vragen:[
  /* ---------- sein en haben ---------- */
- W('dg01','T1','sein-haben','Vul de goede vorm van sein in: “Wir … in der Schule.”','sind','Bij wir: wir sind.'),
- W('dg02','T1','sein-haben','Vul de goede vorm van haben in: “Du … eine Katze.”','hast','Bij du: du hast.'),
- W('dg03','T2','sein-haben','Vul de goede vorm van sein in: “Ihr … sehr nett.”','seid','Bij ihr: ihr seid (met een d).'),
+ W('dg01','R','sein-haben','Vul de goede vorm van sein in: “Wir … in der Schule.”','sind','Bij wir: wir sind.'),
+ W('dg02','R','sein-haben','Vul de goede vorm van haben in: “Du … eine Katze.”','hast','Bij du: du hast.'),
+ W('dg03','R','sein-haben','Vul de goede vorm van sein in: “Ihr … sehr nett.”','seid','Bij ihr: ihr seid (met een d).'),
  {id:'dg04',rtti:'R',ld:'sein-haben',type:'koppel',q:'Koppel het onderwerp aan de vorm van haben.',paren:[['ich','habe'],['er','hat'],['ihr','habt'],['wir','haben']],p:3,uitleg:'Ich habe, du hast, er hat, wir haben, ihr habt, sie haben.'},
 
  /* ---------- Präsens ---------- */
@@ -71,10 +71,10 @@ TOETSLAB.add({
  K('dg20','T2','perfekt','Welke zin is goed?',['Sie hat einen Apfel gegessen.','Sie ist einen Apfel gegessen.','Sie hat gegessen einen Apfel.','Sie hat einen Apfel geesst.'],'Essen krijgt haben. Het voltooid deelwoord staat aan het einde: gegessen.'),
 
  /* ---------- Präteritum sein en haben ---------- */
- W('dg21','T1','praeteritum-sein-haben','Vul de verleden tijd van sein in: “Gestern … ich krank.”','war','Ich war.'),
- W('dg22','T1','praeteritum-sein-haben','Vul de verleden tijd van haben in: “Wir … keine Zeit.”','hatten','Wir hatten.'),
- W('dg23','T2','praeteritum-sein-haben','Vul de verleden tijd van sein in: “Du … nicht da.”','warst','Du warst.'),
- K('dg24','T2','praeteritum-sein-haben','Welke vorm past? “Ihr … (haben) Glück.”',['hattet','hattest','hatten','hatte'],'Ihr hattet.',{ftag:{1:'persoon',2:'persoon',3:'persoon'}}),
+ W('dg21','R','praeteritum-sein-haben','Vul de verleden tijd van sein in: “Gestern … ich krank.”','war','Ich war.'),
+ W('dg22','R','praeteritum-sein-haben','Vul de verleden tijd van haben in: “Wir … keine Zeit.”','hatten','Wir hatten.'),
+ W('dg23','R','praeteritum-sein-haben','Vul de verleden tijd van sein in: “Du … nicht da.”','warst','Du warst.'),
+ K('dg24','R','praeteritum-sein-haben','Welke vorm past? “Ihr … (haben) Glück.”',['hattet','hattest','hatten','hatte'],'Ihr hattet.',{ftag:{1:'persoon',2:'persoon',3:'persoon'}}),
 
  /* ---------- lidwoorden ---------- */
  W('dg25','T1','lidwoorden','Vul der, die of das in: “… Buch (o) ist neu.”','das','Buch is onzijdig: das.'),
@@ -86,7 +86,7 @@ TOETSLAB.add({
  W('dg29','T2','nominativ-akkusativ','Vul het lidwoord in: “Ich sehe … Hund (m).” (de)','den','Hund is lijdend voorwerp en mannelijk: der wordt den.'),
  W('dg30','T2','nominativ-akkusativ','Vul het lidwoord in: “Sie hat … Bruder (m).” (een)','einen','Lijdend voorwerp, mannelijk: ein wordt einen.'),
  W('dg31','T2','nominativ-akkusativ','Vul het lidwoord in: “Wir kaufen … Tasche (v).” (een)','eine','Lijdend voorwerp, maar vrouwelijk: het lidwoord verandert niet.'),
- K('dg32','I','nominativ-akkusativ','Welke zin is goed?',['Der Lehrer fragt den Schüler.','Der Lehrer fragt dem Schüler.','Der Lehrer fragt der Schüler.','Den Lehrer fragt den Schüler.'],'Der Lehrer is het onderwerp (Nominativ). Den Schüler is het lijdend voorwerp (Akkusativ).',{ftag:{2:'naamval',3:'naamval'}}),
+ K('dg32','T2','nominativ-akkusativ','Welke zin is goed?',['Der Lehrer fragt den Schüler.','Der Lehrer fragt dem Schüler.','Der Lehrer fragt der Schüler.','Den Lehrer fragt den Schüler.'],'Der Lehrer is het onderwerp (Nominativ). Den Schüler is het lijdend voorwerp (Akkusativ).',{ftag:{2:'naamval',3:'naamval'}}),
 
  /* ---------- Dativ ---------- */
  W('dg33','T2','dativ','Vul het lidwoord in: “Ich gebe … Mann (m) das Buch.” (de)','dem','Meewerkend voorwerp, mannelijk: dem.'),
@@ -105,7 +105,7 @@ TOETSLAB.add({
  W('dg41','T2','keuzevoorzetsels','Vul het lidwoord in: “Das Buch liegt auf … Tisch (m).” (de)','dem','Wo liegt das Buch? Geen verplaatsing: Dativ.'),
  W('dg42','T2','keuzevoorzetsels','Vul het lidwoord in: “Ich lege das Buch auf … Tisch (m).” (de)','den','Wohin lege ich das Buch? Een verplaatsing: Akkusativ.'),
  K('dg43','T2','keuzevoorzetsels','Welke is goed? “Wir gehen in … Kino (o).”',['das','dem','den','der'],'Wohin gehen wir? Een verplaatsing: Akkusativ. Onzijdig: das.',{ftag:{1:'naamval'}}),
- K('dg44','I','keuzevoorzetsels','Welke vraag hoort bij: “Die Katze schläft unter dem Bett.”?',['Wo?','Wohin?','Wann?','Wer?'],'De kat beweegt niet naar een plek. De vraag is Wo? Daarom staat er Dativ (dem).'),
+ K('dg44','T1','keuzevoorzetsels','Welke vraag hoort bij: “Die Katze schläft unter dem Bett.”?',['Wo?','Wohin?','Wann?','Wer?'],'De kat beweegt niet naar een plek. De vraag is Wo? Daarom staat er Dativ (dem).'),
 
  /* ---------- bezittelijk ---------- */
  W('dg45','T1','bezittelijk','Vul in (mijn): “Das ist … Schwester (v).”','meine','Vrouwelijk: er komt een -e achter: meine.'),
@@ -155,7 +155,14 @@ TOETSLAB.add({
  {id:'bij9',rtti:"T2",ld:"meervoud",type:"mc",q:"Welke rij is helemaal goed? Let op het meervoud.",opts:["die Häuser, die Kinder, die Äpfel", "die Hausen, die Kinder, die Apfels", "die Häuser, die Kinden, die Äpfel", "die Hauser, die Kinders, die Äpfeln"],a:0,uitleg:"Haus en Kind krijgen -er, Haus ook een umlaut. Bij Apfel komt er alleen een umlaut bij."},
  {id:'bij10',rtti:"T2",ld:"scheidbare-werkwoorden",type:"mc",q:"Welke zin is goed? (mitkommen)",opts:["Kommst du heute mit?", "Mitkommst du heute?", "Kommst mit du heute?", "Kommst du mit heute kommen?"],a:0,uitleg:"Het voorvoegsel mit staat achteraan, ook in een vraag."},
  {id:'bij11',rtti:"T2",ld:"woordvolgorde",type:"mc",q:"Welke zin is goed? Let op de woordvolgorde.",opts:["Ich bleibe zu Hause, weil ich krank bin.", "Ich bleibe zu Hause, weil ich bin krank.", "Ich bleibe zu Hause, weil bin ich krank.", "Zu Hause ich bleibe, weil ich krank bin."],a:0,uitleg:"Na weil staat het werkwoord achteraan."},
- {id:'bij12',rtti:"T2",ld:"nicht-kein",type:"mc",q:"Welke zin is goed? (Ik heb geen tijd.)",opts:["Ich habe keine Zeit.", "Ich habe nicht Zeit.", "Ich habe kein Zeit.", "Ich keine Zeit habe."],a:0,uitleg:"Bij een zelfstandig naamwoord zonder lidwoord gebruik je kein. Zeit is vrouwelijk: keine."}
+ {id:'bij12',rtti:"T2",ld:"nicht-kein",type:"mc",q:"Welke zin is goed? (Ik heb geen tijd.)",opts:["Ich habe keine Zeit.", "Ich habe nicht Zeit.", "Ich habe kein Zeit.", "Ich keine Zeit habe."],a:0,uitleg:"Bij een zelfstandig naamwoord zonder lidwoord gebruik je kein. Zeit is vrouwelijk: keine."},
+ {id:'bij13',rtti:"I",ld:"nominativ-akkusativ",type:"mc",q:"Je leest: “Den Lehrer fragt der Schüler.” Wie stelt er een vraag?",opts:["de leerling", "de leraar", "Dat kun je niet weten."],a:0,uitleg:"Der Schüler is het onderwerp, ook al staat hij achteraan. Den Lehrer is het lijdend voorwerp."},
+ {id:'bij14',rtti:"I",ld:"dativ",type:"mc",q:"Je leest: “Dem Hund schenkt Lena die Katze.” Wie krijgt een cadeau?",opts:["de hond", "de kat", "Lena"],a:0,uitleg:"Dem Hund staat in de Dativ: hij krijgt iets. Die Katze is het cadeau."},
+ {id:'bij15',rtti:"I",ld:"keuzevoorzetsels",type:"mc",q:"Je belt Max en Ida. Max zegt: “Ich laufe in den Park.” Ida zegt: “Ich laufe in dem Park.” Wie is al in het park?",opts:["Ida", "Max", "allebei"],a:0,uitleg:"In dem Park is Dativ: daar ís ze. In den Park is Akkusativ: daar gaat hij naartoe."},
+ {id:'bij16',rtti:"I",ld:"meervoud",type:"mc",q:"Der Lehrer wordt in het meervoud die Lehrer. Je leest: “Die Lehrer lachen.” Waaraan zie je dat het er meer zijn?",opts:["aan die en aan lachen", "aan het woord Lehrer", "aan de hoofdletter"],a:0,uitleg:"Lehrer verandert zelf niet. Het lidwoord en het werkwoord laten het aantal zien."},
+ {id:'bij17',rtti:"I",ld:"modale-werkwoorden",type:"mc",q:"De trainer zegt tegen Tim: “Du musst nicht kommen.” Tegen Lea zegt hij: “Du darfst nicht kommen.” Wie is nog wel welkom?",opts:["Tim", "Lea", "allebei niet"],a:0,uitleg:"Du musst nicht: je hoeft niet, maar het mag. Du darfst nicht: je mag niet."},
+ {id:'bij18',rtti:"I",ld:"nicht-kein",type:"mc",q:"Anna zegt: “Ich trinke keinen Kaffee.” Ben zegt: “Ich trinke den Kaffee nicht.” Wie drinkt misschien wel een andere kop koffie?",opts:["Ben", "Anna", "geen van beiden"],a:0,uitleg:"Ben heeft het over déze koffie: den Kaffee. Anna drinkt helemaal geen koffie."},
+ {id:'bij19',rtti:"I",ld:"persoonlijke-voornaamwoorden",type:"mc",q:"Je leest: “Kim ist neu. Alle helfen ihm.” Wat weet je nu over Kim?",opts:["Kim is een jongen of een man.", "Kim is een meisje of een vrouw.", "Dat kun je niet weten."],a:0,uitleg:"Ihm hoort bij er. Bij een meisje staat er ihr."}
  ]
 });
 })();

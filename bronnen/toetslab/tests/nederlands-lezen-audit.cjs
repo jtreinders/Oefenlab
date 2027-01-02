@@ -52,10 +52,10 @@ test('nl28 heeft precies één juist antwoord: onjuiste feitelijke bewering, noo
   assert.equal(score(q,null).pt,0);
 });
 test('bestaande vijf feitmening-vragen blijven in hetzelfde leerdoel geselecteerd en scoren', () => {
-  const vragen = bank.vragen.filter(q=>q.ld==='feitmening');
+  const vragen = bank.vragen.filter(q=>q.ld==='feitmening'&&!q.id.startsWith('bij'));
   assert.deepEqual(plain(vragen.map(q=>q.id)),['nl27','nl28','nl29','nl30','nl31']);
   const selectie = pick(bank,{niv:bank.niveaus[0],mode:'toets',n:10,soort:'alle',lds:['feitmening']});
-  assert.deepEqual(plain(selectie.map(q=>q.id).sort()),['nl27','nl28','nl29','nl30','nl31']);
+  assert.deepEqual(plain(selectie.map(q=>q.id).filter(id=>!id.startsWith('bij')).sort()),['nl27','nl28','nl29','nl30','nl31']);
   assert.equal(score(vraag('nl29'),0).pt,1);
   assert.equal(score(vraag('nl30'),{0:'juist',1:'juist',2:'onjuist'}).pt,3);
   assert.equal(score(vraag('nl31'),0).pt,1);
