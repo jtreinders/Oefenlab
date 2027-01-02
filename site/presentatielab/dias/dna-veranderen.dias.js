@@ -11,7 +11,7 @@ PRESENTATIELAB.add({
   dias: [
     { ld: 'knippen', titel: 'Een schaar voor DNA', stap: true, punten: ['<b>Restrictie-enzym</b>', 'Knipt bij een vaste volgorde van basen'],
       beeld: b('k-schaar', 'Een restrictie-enzym knipt DNA.') },
-    { ld: 'knippen', titel: 'Palindroom', stap: true, punten: ['Beide strengen hebben <b>dezelfde</b> volgorde,', 'gelezen van 5\' naar 3\'.'],
+    { ld: 'knippen', titel: 'Palindroom', stap: true, punten: ['Beide strengen hebben <b>dezelfde</b> volgorde, gelezen van 5\' naar 3\'.'],
       beeld: b('k-palindroom', 'Een herkenningsplaats die op beide strengen hetzelfde is.') },
     { ld: 'knippen', titel: 'Plakuiteinden', stap: true, punten: ['Veel enzymen knippen <b>schuin</b>.', 'Er blijft enkelstrengs DNA over.'],
       beeld: b('k-plak', 'Stukken DNA met plakuiteinden.') },

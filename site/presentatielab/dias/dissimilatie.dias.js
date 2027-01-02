@@ -52,7 +52,7 @@ PRESENTATIELAB.add({
     { ld: 'mitochondrium', titel: 'Alle koolstof is weg', stap: true, punten: ['Per glucose draait de cyclus <b>twee keer</b>.', 'Alle zes C-atomen zitten in CO₂.'],
       beeld: b('m-koolstof', 'De koolstofatomen van glucose zitten in CO₂.') },
     { ld: 'mitochondrium', bankvraag: 'bij4' },
-    { ld: 'keten', titel: 'Elektronen afgeven', stap: true, punten: ['<b>NADH en FADH₂</b> geven elektronen af', 'aan eiwitten in het binnenmembraan.'],
+    { ld: 'keten', titel: 'Elektronen afgeven', stap: true, punten: ['<b>NADH en FADH₂</b> geven elektronen af aan eiwitten in het binnenmembraan.'],
       beeld: b('k-afgeven', 'NADH en FADH₂ geven elektronen aan de keten.') },
     { ld: 'keten', titel: 'Pompen', stap: true, punten: ['De eiwitten pompen <b>H⁺</b> de matrix uit.', 'Zo ontstaat een gradiënt.'],
       beeld: b('k-pompen', 'Eiwitten pompen H⁺ door het membraan.') },

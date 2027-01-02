@@ -49,7 +49,7 @@ for (const naam of fs.readdirSync(path.join(map, 'dias')).filter(f => f.endsWith
         const dir = path.dirname(pad);
         const bestanden = fs.readdirSync(dir).filter(f => (los ? f.startsWith(path.basename(pad, '.html')) : true) && /\.(html|js)$/.test(f)).map(f => path.join(dir, f));
         /* een losse pagina: ook de js-bestanden die de pagina zelf laadt */
-        if (los) for (const f of bestanden) for (const m of fs.readFileSync(f, 'utf8').matchAll(/['"](?:\.\/)?((?:[\w-]+\/)*[\w-]+\.js)(?:\?[^'"]*)?['"]/g)) {
+        if (los) for (const f of bestanden) for (const m of fs.readFileSync(f, 'utf8').matchAll(/['"]((?:\.\.?\/)*(?:[\w-]+\/)*[\w-]+\.js)(?:\?[^'"]*)?['"]/g)) {
           const g = path.join(path.dirname(f), m[1]);
           if (!bestanden.includes(g) && fs.existsSync(g)) bestanden.push(g);
         }
