@@ -343,7 +343,7 @@ export function maakSterrenhemel(houder, opties = {}) {
     namen(aan) { S.namen = aan; S.vuil = true; },
     beelden(aan) { S.beelden = aan; S.vuil = true; },
     planeten(aan) { S.planeten = aan; S.vuil = true; },
-    kaart(o) { Object.assign(S.kaart, o); S.vuil = true; },
+    kaart(o) { Object.assign(S.kaart, o); S.kaart.dag = Math.max(0, Math.min(S.kaart.dagen, S.kaart.dag || 0)); S.vuil = true; },
     markeer(naam) { S.markeer = naam; S.vuil = true; },
     verberg(naam) { S.verberg = naam; S.vuil = true; },
     letters(l) { S.letters = l; S.vuil = true; },

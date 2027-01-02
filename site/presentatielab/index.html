@@ -61,8 +61,9 @@ kbd{font:700 .85em var(--ol-mono);border:1px solid var(--ol-line);border-bottom-
 .grafiek{width:100%;height:auto;max-height:62vh;display:block}
 .grafiek text{font-family:var(--ol-font)}
 .live{display:grid;gap:.4em}
-.figuur{width:100%;height:auto;max-height:50vh;display:block}
-.fotobron{font-size:.6em;margin:0}.dia ol.doelen.veel{font-size:.8em}.dia ol.doelen.heel{font-size:.66em}.dia:focus{outline:none}
+.figuur{width:100%;height:auto;max-height:48vh;display:block}
+.fotobron{font-size:.6em;margin:0}.dia ol.doelen.veel{font-size:.8em}.dia ol.doelen.heel{font-size:.66em}.dia ol.doelen.alles{font-size:.52em;line-height:1.3}.dia:focus{outline:none}
+@media(max-width:600px){.dia ol.doelen.veel,.dia ol.doelen.heel,.dia ol.doelen.alles{font-size:.8em;line-height:1.45}}
 @media (min-width:900px){.dia ol.doelen.veel{columns:2;column-gap:2.5em;max-width:none;display:block}.dia ol.doelen.veel li{margin:0 0 .3em;break-inside:avoid}}
 .figuur.breed{max-height:34vh;margin:0 auto}
 .figuur text{font-family:var(--ol-font);font-size:22px;font-weight:700;fill:var(--ol-ink)}
@@ -154,6 +155,23 @@ window.PRESENTATIELAB = { reeksen: [], add: function (r) {
 <script src="dias/zuren-basen.dias.js"></script>
 <script src="dias/krachten.dias.js"></script>
 <script src="dias/warmte.dias.js"></script>
+<script src="dias/nask-start.dias.js"></script>
+<script src="dias/schaal-van-het-heelal.dias.js"></script>
+<script src="dias/heelal.dias.js"></script>
+<script src="dias/kernsplijting.dias.js"></script>
+<script src="dias/radioactief-verval.dias.js"></script>
+<script src="dias/constructies.dias.js"></script>
+<script src="dias/massa-per-kubieke-centimeter.dias.js"></script>
+<script src="dias/luchtdruk.dias.js"></script>
+<script src="dias/drijven-en-vloeistofdruk.dias.js"></script>
+<script src="dias/water.dias.js"></script>
+<script src="dias/kracht-en-beweging.dias.js"></script>
+<script src="dias/bewegingen.dias.js"></script>
+<script src="dias/kleur-en-spectrum.dias.js"></script>
+<script src="dias/breking.dias.js"></script>
+<script src="dias/lenzen.dias.js"></script>
+<script src="dias/licht-en-schaduw.dias.js"></script>
+<script src="dias/geluid.dias.js"></script>
 <script src="dias/schakelingen.dias.js"></script>
 <script src="dias/energiebronnen.dias.js"></script>
 <script src="dias/sensoren-en-automaten.dias.js"></script>
@@ -185,7 +203,7 @@ window.PRESENTATIELAB = { reeksen: [], add: function (r) {
 const $ = (s, r = document) => r.querySelector(s);
 const $$ = (s, r = document) => Array.from(r.querySelectorAll(s));
 const esc = s => String(s == null ? '' : s).replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
-const nl = v => typeof v === 'number' ? v.toLocaleString('nl-NL') : v;
+const nl = v => typeof v === 'number' ? v.toLocaleString('nl-NL', Math.abs(v) < 0.1 ? { maximumSignificantDigits: 3 } : {}) : v;
 const VAKNAAM = { wiskunde: 'Wiskunde', natuurkunde: 'Natuurkunde', scheikunde: 'Scheikunde', biologie: 'Biologie', aardrijkskunde: 'Aardrijkskunde', engels: 'Engels' };
 const R = window.PRESENTATIELAB.reeksen;
 const app = $('#app');
@@ -233,7 +251,7 @@ function vraagUitBank(q) {
     const n = q.opts.length, draai = q.vast ? 0 : [...q.id].reduce((t, c) => t * 7 + c.charCodeAt(0), 0) % n;
     return { klasvraag: { html: true, vraag: q.q, opties: q.opts.map((_, i) => q.opts[(i + draai) % n]), juist: (q.a - draai + n) % n, uitleg: q.uitleg || '' } };
   }
-  if (q.type === 'getal') return { vraag: [q.q, nl(q.a) + ' ' + (q.eenheid || '') + (q.uitleg ? '. ' + q.uitleg : '')] };
+  if (q.type === 'getal') return { vraag: [q.q, nl(q.a) + (q.eenheid ? (q.eenheid[0] === '°' && q.eenheid.length === 1 ? '' : ' ') + q.eenheid : '') + (q.uitleg ? '. ' + q.uitleg : '')] };
   if (q.type === 'jo') return { punten: q.rij.map(x => x[0]), vraag: [q.q, q.rij.map((x, i) => (i + 1) + ' is ' + (x[1] ? 'juist' : 'onjuist')).join(', ') + '. ' + (q.uitleg || '')], genummerd: true };
   throw new Error('Presentaties: soort vraag "' + q.type + '" kan niet op een dia');
 }
@@ -400,7 +418,10 @@ function zoekBeeld(d, hulp) {
     kaart.appendChild(vak); d.body.appendChild(kaart);
     return { kaart, vak };
   }
-  const heel = d.querySelector('.viewer-card'), vak = heel.querySelector('.stage'), beeld = (vak || heel).querySelector('svg[viewBox],canvas');
+  const heel = d.querySelector('.viewer-card'), vak = heel.querySelector('.stage'), beelden = [...(vak || heel).querySelectorAll('svg[viewBox],canvas')].filter(x => !x.parentElement.closest('svg'));
+  /* Soms liggen er lagen over elkaar of staan er verborgen lagen klaar: neem een zichtbare tekening die het vak vult, en anders de eerste die te zien is. */
+  const breed = x => x.getBoundingClientRect().width, groot = Math.max(...beelden.map(breed));
+  const zicht = beelden.filter(x => breed(x) > 0.6 * groot && groot > 0), beeld = zicht.find(x => x.viewBox) || zicht[0] || beelden[0];
   return { kaart: vak ? heel : beeld.parentElement, vak, beeld };
 }
 /* Sommige labs openen de gevraagde stap pas net na het laden. */
@@ -422,31 +443,47 @@ async function wachtOpLab(f, hulp) {
 }
 function alleenBeeld(f, hulp) {
   try {
-    const d = f.contentDocument, z = zoekBeeld(d, hulp), kaart = z.kaart, vak = z.vak;
+    const d = f.contentDocument, z = zoekBeeld(d, hulp), kaart = z.kaart;
     for (let e = kaart; e !== d.body; e = e.parentElement) {
       [...e.parentElement.children].forEach(x => { if (x !== e) x.style.setProperty('display', 'none', 'important'); });
       if (e !== kaart) e.style.cssText += ';display:block!important;margin:0!important;padding:0!important;max-width:none!important;width:auto!important';
     }
     const st = d.createElement('style');
     st.textContent = 'html,body{background:none!important;min-height:0!important;overflow:hidden!important}body{margin:0!important;padding:0!important;display:block!important}' +
-      '.viewer-card{position:static!important;margin:0!important;box-shadow:none!important}.viewer-card .caption,.viewer-card figure:has(img),.viewer-card h2,.viewer-card h3,.uh-anim figcaption{display:none!important}' +
-      '.uh-anim .uh-doek{max-width:none!important}';
+      '.viewer-card{position:static!important;margin:0!important;box-shadow:none!important}.viewer-card .caption,.viewer-card figure:has(img),.viewer-card h2,.viewer-card h3,.viewer-card>.small,.ol-ruimte-balk,#diagramvak,[data-dia-weg],.uh-anim figcaption{display:none!important}' +
+      '.uh-anim .uh-doek{max-width:none!important}' +
+      /* In een 2D/3D-vak (gedeeld/ruimte-viewer.js) zit de tekening een laag dieper, soms pas even na het laden. */
+      '.stage>.ol-ruimte,.ol-ruimte>.ol-ruimte-content,.ol-ruimte-content>svg,.stage>svg{height:100%!important;width:100%!important;max-height:none!important}';
     d.head.appendChild(st);
     if (hulp) d.defaultView.UitlegHulp.start(kaart);
     const svg = z.beeld && z.beeld.viewBox ? z.beeld : null;
+    const vak = z.vak;
     /* Zo groot als kan, maar op een breed scherm niet hoger dan de ruimte op de dia. */
     const wrap = $('#diawrap');
+    /* Staan onder de tekening nog knoppen of uitkomsten in hetzelfde vak? Houd dan alleen de bediening en geef de tekening zelf een hoogte. */
+    const bij = svg && vak ? [...vak.children].filter(x => !x.contains(svg) && d.defaultView.getComputedStyle(x).position === 'static' && x.offsetHeight !== 0) : [];
+    const weg = x => {
+      if (!/Pauz|Opnieuw/.test(x.textContent)) x.dataset.diaWeg = 1;
+      else if (x.querySelector('svg[viewBox],canvas,input[type=range]')) [...x.children].forEach(weg);
+    };
+    bij.forEach(weg);
     const maat = () => {
       const zet = (el, hoog) => { el.style.setProperty('height', hoog + 'px', 'important'); };
-      const tekening = hulp ? kaart.querySelector('.uh-doek svg') : vak, v = svg && svg.viewBox.baseVal;
-      if (svg && vak) { vak.style.setProperty('min-height', '0', 'important'); vak.style.setProperty('max-height', 'none', 'important'); zet(vak, Math.round(vak.clientWidth * v.height / v.width)); }
+      const zetBeeld = hoog => {
+        if (!bij.length) return zet(vak, hoog);
+        vak.style.setProperty('height', 'auto', 'important');
+        for (let e = svg; e !== vak; e = e.parentElement) zet(e, hoog);
+      };
+      const tekening = hulp ? kaart.querySelector('.uh-doek svg') : bij.length ? svg : vak, v = svg && svg.viewBox.baseVal;
+      if (vak) Object.entries({ 'min-height': '0', 'max-height': 'none', 'aspect-ratio': 'auto', width: '100%' }).forEach(([k, w]) => vak.style.setProperty(k, w, 'important'));
+      if (svg && vak) { zetBeeld(Math.round(vak.clientWidth * v.height / v.width)); }
       let hoog = Math.ceil(kaart.getBoundingClientRect().height);
       if (tekening && !f.dataset.hoog && innerWidth >= 900 && f.isConnected && wrap && wrap.contains(f)) {
         const over = hoog - (wrap.clientHeight - (f.getBoundingClientRect().top - wrap.getBoundingClientRect().top + wrap.scrollTop) - 78);
         const nu = tekening.getBoundingClientRect().height;
         if (over > 0 && nu - over > 120) {
           if (hulp) { const r = d.createElement('style'); r.textContent = '.uh-anim .uh-doek svg{height:' + Math.round(nu - over) + 'px!important}'; d.head.appendChild(r); f.dataset.hoog = 1; }
-          else zet(vak, Math.round(nu - over));
+          else zetBeeld(Math.round(nu - over));
           hoog = Math.ceil(kaart.getBoundingClientRect().height);
         }
       }
@@ -457,6 +494,46 @@ function alleenBeeld(f, hulp) {
     if (document.activeElement === f && $('#dia')) $('#dia').focus({ preventScroll: true });
     return z;
   } catch (e) { return null; /* dan blijft het lab zoals het is */ }
+}
+/* Een canvas als plaatje, met de namen en het kleine kader die er in het lab als losse laag overheen liggen.
+   Een 3D-canvas is alleen te lezen in dezelfde beeldverversing als waarin het lab tekent; vandaar requestAnimationFrame. */
+async function canvasPlaat(f, z, plaat) {
+  const w = f.contentWindow, beeldje = () => new Promise(ok => w.requestAnimationFrame(ok));
+  const r0 = z.beeld.getBoundingClientRect(), k = Math.max(1, z.beeld.width / r0.width), c = document.createElement('canvas'), x = c.getContext('2d', { willReadFrequently: true });
+  c.width = Math.round(r0.width * k); c.height = Math.round(r0.height * k);
+  for (let n = 0; n < 40; n++) {
+    await beeldje();
+    x.setTransform(1, 0, 0, 1, 0, 0); x.clearRect(0, 0, c.width, c.height);
+    x.drawImage(z.beeld, 0, 0, c.width, c.height);
+    if (x.getImageData(c.width >> 1, c.height >> 1, 1, 1).data[3]) break;
+    w.dispatchEvent(new Event('resize'));   /* stond het beeld stil? Dan tekent het lab het nu opnieuw. */
+  }
+  const r = z.beeld.getBoundingClientRect(), laag = z.beeld.parentElement;
+  x.scale(k, k);
+  if (z.vak && laag !== z.vak) laag.querySelectorAll('*').forEach(e => {
+    const q = e.getBoundingClientRect(), s = w.getComputedStyle(e);
+    if (e === z.beeld || !q.width || s.visibility === 'hidden' || +s.opacity < 0.1) return;
+    if (e.tagName === 'CANVAS') return x.drawImage(e, q.left - r.left, q.top - r.top, q.width, q.height);
+    if (e.children.length || !e.textContent.trim()) return;
+    if (s.backgroundColor !== 'rgba(0, 0, 0, 0)') { x.fillStyle = s.backgroundColor; x.fillRect(q.left - r.left, q.top - r.top, q.width, q.height); }
+    x.fillStyle = s.color; x.font = `${s.fontWeight} ${s.fontSize} ${s.fontFamily}`; x.textAlign = 'center'; x.textBaseline = 'middle';
+    x.fillText(e.textContent.trim(), q.left - r.left + q.width / 2, q.top - r.top + q.height / 2);
+  });
+  return plaat(c.toDataURL('image/png'), c.width, c.height);
+}
+/* Staan er meer losse tekeningen naast elkaar (zoals vier soorten glaswerk), dan komen ze samen in één plaatje, met hun namen. */
+async function samenPlaat(f, z, M, tekeningen) {
+  const w = f.contentWindow, r = z.vak.getBoundingClientRect(), uit = [];
+  for (const t of tekeningen) {
+    const q = t.getBoundingClientRect(), v = t.viewBox.baseVal;
+    uit.push(`<image href="${await M.svgPng(t, v.width, v.height, 'Arial,sans-serif')}" x="${q.left - r.left}" y="${q.top - r.top}" width="${q.width}" height="${q.height}"/>`);
+  }
+  z.vak.querySelectorAll('*').forEach(e => {
+    if (e.closest('svg') || e.children.length || !e.textContent.trim()) return;
+    const q = e.getBoundingClientRect(), s = w.getComputedStyle(e);
+    if (q.width) uit.push(`<text x="${q.left - r.left + q.width / 2}" y="${q.top - r.top + q.height / 2}" text-anchor="middle" dominant-baseline="middle" font-size="${parseFloat(s.fontSize)}" font-weight="${s.fontWeight}" fill="#16233b">${esc(e.textContent.trim())}</text>`);
+  });
+  return [uit.join(''), Math.round(r.width), Math.round(r.height)];
 }
 /* Een stilstaand plaatje van dat beeld, voor PowerPoint en HTML. Geeft een figuur, of null als het niet lukt. */
 async function momentopname(b, M) {
@@ -469,13 +546,22 @@ async function momentopname(b, M) {
     await new Promise((ok, fout) => { f.onload = ok; f.onerror = fout; document.body.appendChild(f); });
     await wachtOpLab(f, b.hulp);
     const z = alleenBeeld(f, b.hulp);
+    if (z.vak && z.beeld && !z.beeld.viewBox) z.vak.style.setProperty('height', '520px', 'important');   /* een canvas heeft zelf geen hoogte */
     if (b.hulp) {   /* het eindbeeld van de animatie, of het moment t (0 tot 1) */
       const w = f.contentWindow;
       w.UitlegHulp.sluit();
       z.vak.innerHTML = `<div class="uh-doek">${w.UitlegHulp.animaties[b.hulp].teken(b.t == null ? 1 : b.t).svg}</div>`;
       z.beeld = z.vak.querySelector('svg');
-    } else await new Promise(ok => setTimeout(ok, b.wacht || 900));   /* even laten bewegen */
-    if (z.beeld.tagName.toLowerCase() === 'canvas') return plaat(z.beeld.toDataURL('image/png'), z.beeld.width, z.beeld.height);
+    } else {
+      await new Promise(ok => setTimeout(ok, b.wacht || 900));   /* even laten bewegen */
+      /* een 3D-beeld kan er pas later zijn dan de rest van het lab */
+      for (let n = 0; n < 50 && z.vak; n++) { z.beeld = zoekBeeld(f.contentDocument).beeld; if (z.beeld && z.beeld.getBoundingClientRect().width > 60) break; await new Promise(ok => setTimeout(ok, 100)); }
+    }
+    if (z.beeld.tagName.toLowerCase() === 'canvas') return await canvasPlaat(f, z, plaat);
+    const naast = b.hulp || !z.vak ? [] : [...z.vak.querySelectorAll('svg[viewBox]')].filter(x => !x.parentElement.closest('svg') && x.getBoundingClientRect().width > 60);
+    if (naast.length > 1) { const [svg, w, h] = await samenPlaat(f, z, M, naast); return { viewBox: `0 0 ${w} ${h}`, svg, alt: b.alt, groot: true }; }
+    /* Een foto in de tekening staat naast het lab, niet naast deze pagina. */
+    z.beeld.querySelectorAll('image').forEach(i => { const h = i.getAttribute('href') || i.getAttribute('xlink:href'); if (h) i.setAttribute('href', new URL(h, f.contentDocument.baseURI).href); });
     const v = z.beeld.viewBox.baseVal;
     return plaat(await M.svgPng(z.beeld, v.width, v.height, 'Arial,sans-serif'), v.width, v.height);
   } catch (e) { console.warn('Presentaties: beeld niet gemaakt: ' + b.lab + ' ' + (b.hulp || b.stap), e); return null; }
@@ -483,19 +569,24 @@ async function momentopname(b, M) {
 }
 /* De dia's klaar voor een bestand: elk beeld uit een lab wordt een plaatje met een link naar die stap. */
 async function voorBestand(dias, M) {
-  const uit = [];
-  for (const d of dias) {
-    if (!d.beeld) { uit.push(d); continue; }
-    uit.push(Object.assign({}, d, { beeld: null, figuur: await momentopname(d.beeld, M), lab: [beeldUrl(d.beeld), 'Bekijk dit bewegend in het lab'] }));
-  }
+  const uit = dias.slice();
+  let volgende = 0;
+  const werk = async () => {   /* vier beelden tegelijk, anders duurt een lange presentatie te lang */
+    while (volgende < dias.length) {
+      const i = volgende++, d = dias[i];
+      if (d.beeld) uit[i] = Object.assign({}, d, { beeld: null, figuur: await momentopname(d.beeld, M), lab: [beeldUrl(d.beeld), 'Bekijk dit bewegend in het lab'] });
+    }
+  };
+  await Promise.all([werk(), werk(), werk(), werk()]);
   return uit;
 }
 function maakDia(r, d) {
   const L = r.leerdoelen.find(l => l.id === d.ld);
   if (d.soort === 'start') {
     const lds = r.leerdoelen.filter(l => P.dias.some(x => x.soort === 'doel' && x.ld === l.id));
+    const lang = lds.reduce((n, l) => n + l.t.length, 0);
     return `<div class="dia-sectie dia-start"><p class="dia-ld">Presentatie · ${VAKNAAM[r.vak] || r.vak}${P.nivNaam ? ' · ' + esc(P.nivNaam) : ''}</p><h2>${esc(r.titel)}</h2>
-      <p>Na deze les kun je:</p><ol class="doelen${lds.length > 10 ? ' veel heel' : lds.length > 7 ? ' veel' : ''}">${lds.map(l => `<li>${esc(l.t.replace(/^Je kunt /, ''))}</li>`).join('')}</ol></div>`;
+      <p>Na deze les kun je:</p><ol class="doelen${lang > 950 ? ' veel heel alles' : lang > 600 || lds.length > 10 ? ' veel heel' : lang > 480 || lds.length > 7 ? ' veel' : ''}">${lds.map(l => `<li>${esc(l.t.replace(/^Je kunt /, '').replace(/^Je weet dat /, 'vertellen dat '))}</li>`).join('')}</ol></div>`;
   }
   if (d.soort === 'doel') {
     return `<div class="dia-sectie"><p class="dia-ld">Leerdoel ${d.nr} van ${d.van}</p><p class="groot">${esc(L.t)}</p></div>`;
