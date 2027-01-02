@@ -6,7 +6,7 @@
 (function(){
 const L=['../wiskunde/kegelsneden.html?tab=oefen','Oefen dit bij Kegelsneden'];
 TOETSLAB.add({
- id:'kegelsneden', vak:'wiskunde', titel:"Kegelsneden", jaren:[4,5,6], niveaus:['vwo'],
+ id:'kegelsneden', soorten:true, vak:'wiskunde', titel:"Kegelsneden", jaren:[4,5,6], niveaus:['vwo'],
  omschrijving:"Parabool, ellips en hyperbool: brandpunten, asymptoten, excentriciteit, parametervoorstellingen en raaklijnen.",
  leerdoelen:[
   {id:'herken',t:'Je kunt een kegelsnede herkennen aan de vergelijking.',lab:L},
@@ -138,7 +138,13 @@ TOETSLAB.add({
   {ld:'lijn',type:'mc',q:'Hoeveel punten hebben de parabool y² = 4x en de lijn y = x + 1 samen?',opts:['geen','één','twee'],a:1,uitleg:'Invullen geeft y² − 4y + 4 = 0. De discriminant is 0.',rtti:'T2',id:'keg24-2',familie:'keg24'},
   {ld:'lijn',type:'mc',q:'Hoeveel punten hebben de parabool y² = 20x en de lijn y = x + 5 samen?',opts:['geen','één','twee'],a:1,uitleg:'Invullen geeft y² − 20y + 100 = 0. De discriminant is 0.',rtti:'T2',id:'keg24-3',familie:'keg24'},
   {ld:'lijn',type:'mc',q:'Hoeveel punten hebben de parabool y² = 12x en de lijn y = x − 3 samen?',opts:['geen','één','twee'],a:2,uitleg:'Invullen geeft y² − 12y − 36 = 0. De discriminant is 288.',rtti:'T2',id:'keg24-4',familie:'keg24'},
-  {ld:'lijn',type:'mc',q:'Hoeveel punten hebben de parabool y² = 8x en de lijn y = x + 3 samen?',opts:['geen','één','twee'],a:0,uitleg:'Invullen geeft y² − 8y + 24 = 0. De discriminant is −32.',rtti:'T2',id:'keg24-5',familie:'keg24'}
+  {ld:'lijn',type:'mc',q:'Hoeveel punten hebben de parabool y² = 8x en de lijn y = x + 3 samen?',opts:['geen','één','twee'],a:0,uitleg:'Invullen geeft y² − 8y + 24 = 0. De discriminant is −32.',rtti:'T2',id:'keg24-5',familie:'keg24'},
+ {id:'bij1',rtti:"I",ld:"stel",type:"mc",q:"Je schuift de twee spelden van een ellips naar elkaar toe. Het touwtje blijft even lang. Wat gebeurt er?",opts:["De ellips wordt ronder.", "De ellips wordt platter.", "De ellips wordt een parabool.", "De ellips verandert niet."],a:0,uitleg:"De som 2a blijft gelijk en c wordt kleiner. Dus e = c/a gaat naar 0. Vallen de spelden samen, dan heb je een cirkel."},
+ {id:'bij2',rtti:"I",ld:"herken",type:"mc",q:"Welke punten voldoen aan x² + 4y² = 0?",opts:["alleen (0, 0)", "een ellips", "een cirkel", "geen enkel punt"],a:0,uitleg:"Twee kwadraten zijn samen alleen 0 als ze allebei 0 zijn. Het lijkt een ellips, maar er blijft één punt over."},
+ {id:'bij3',rtti:"I",ld:"hyp",type:"mc",q:"Waarom snijdt de hyperbool x²/9 − y²/16 = 1 de y-as niet?",opts:["Bij x = 0 zou y² negatief zijn.", "Bij x = 0 is y = 4.", "De y-as is een asymptoot.", "De hyperbool ligt alleen rechts van de y-as."],a:0,uitleg:"Vul x = 0 in: −y²/16 = 1, dus y² = −16. Dat kan niet met gewone getallen. Er is een gat tussen de twee takken."},
+ {id:'bij4',rtti:"I",ld:"par",type:"mc",q:"Lichtstralen evenwijdig aan de as van een parabolische spiegel komen allemaal samen in het brandpunt. Hoe maak je daarmee een zaklamp met een rechte bundel?",opts:["Zet het lampje in het brandpunt.", "Zet het lampje in de top.", "Zet het lampje op de richtlijn.", "Zet het lampje zo ver mogelijk van de spiegel."],a:0,uitleg:"De weg van het licht is om te keren. Licht dat in het brandpunt begint, gaat dus evenwijdig aan de as weg."},
+ {id:'bij5',rtti:"I",ld:"param",type:"mc",q:"x = cos t en y = cos² t. Welke figuur krijg je als t alle waarden doorloopt?",opts:["een stuk van een parabool", "een hele parabool", "een cirkel", "een ellips"],a:0,uitleg:"y = x², dus de punten liggen op een parabool. Maar cos t ligt tussen −1 en 1. Je krijgt dus alleen het stuk met −1 ≤ x ≤ 1."},
+ {id:'bij6',rtti:"I",ld:"lijn",type:"mc",q:"Kan een lijn een ellips in precies drie punten snijden?",opts:["Nee, invullen geeft een kwadratische vergelijking met hoogstens twee oplossingen.", "Ja, als de ellips erg plat is.", "Ja, als de lijn door een brandpunt gaat.", "Nee, want een lijn snijdt een ellips altijd in precies twee punten."],a:0,uitleg:"Vul y = ax + b in de ellips in. Je krijgt een vergelijking met x². Die heeft 0, 1 of 2 oplossingen."}
  ]
 });
 })();

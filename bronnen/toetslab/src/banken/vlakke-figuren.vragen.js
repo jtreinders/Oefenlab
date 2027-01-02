@@ -49,7 +49,7 @@ const vragen=spec.map(([id,ld,type,p,moeilijkheid,rtti,jaren])=>({
   ftag:ld==='hoeken'?'meetkunde':ld==='schaal'?'schaalfactor':ld==='namen'?'eigenschappen':'oppervlakte-omtrek',
   genereer:seed=>M.maak(id,seed),valideer:M.controleer
 }));
-TOETSLAB.add({id:'vlakke-figuren',vak:'wiskunde',titel:'Vlakke figuren',jaren:[2,3,4],niveaus:['vmbo-gt'],generatief:true,
+TOETSLAB.add({id:'vlakke-figuren', soorten:true,vak:'wiskunde',titel:'Vlakke figuren',jaren:[2,3,4],niveaus:['vmbo-gt'],generatief:true,
   omschrijving:'Herken figuren en reken met hoeken, omtrek, oppervlakte en schaal. Elke nieuwe toets heeft nieuwe gegevens. Gebruik de gegeven maten; meet niet op het scherm.',
   foutsoorten:{
     meetkunde:{t:'Hoeken en symmetrie vragen nog oefening',tip:'Zoek eerst de bekende hoeken en eigenschappen. Een driehoek heeft samen 180°, een vierhoek 360°.'},
@@ -64,6 +64,14 @@ TOETSLAB.add({id:'vlakke-figuren',vak:'wiskunde',titel:'Vlakke figuren',jaren:[2
     {id:'samen',t:'Je kunt rekenen met samengestelde figuren.'},
     {id:'ontbreekt',t:'Je kunt ontbrekende afmetingen berekenen.'},
     {id:'schaal',t:'Je kunt rekenen met schaal en vergrotingsfactor.'}
-  ],vragen
+  ],
+  // De families hierboven en losse vragen zonder generator.
+  vragen:[...vragen,
+ {id:'bij1',rtti:"I",ld:"maten",type:"mc",q:"Een rechthoek en een parallellogram hebben dezelfde basis en dezelfde loodrechte hoogte. Het parallellogram staat schuin. Wat klopt?",opts:["De oppervlakte is gelijk, maar de omtrek van het parallellogram is groter.", "De oppervlakte en de omtrek zijn allebei gelijk.", "De omtrek is gelijk, maar de oppervlakte van het parallellogram is kleiner.", "Het parallellogram is in alles groter."],a:0,uitleg:"Oppervlakte is basis × hoogte, dus die is gelijk. De schuine zijden zijn langer dan de hoogte, dus de omtrek is groter."},
+ {id:'bij2',rtti:"I",ld:"hoeken",type:"mc",q:"Waarom kan een driehoek nooit twee stompe hoeken hebben?",opts:["Twee stompe hoeken zijn samen al meer dan 180°.", "Een driehoek heeft altijd een rechte hoek.", "Een stompe hoek past alleen in een vierhoek.", "Dan zouden twee zijden even lang zijn."],a:0,uitleg:"Een stompe hoek is groter dan 90°. Twee ervan zijn samen meer dan 180°. Alle drie de hoeken samen zijn precies 180°."},
+ {id:'bij3',rtti:"I",ld:"samen",type:"mc",q:"Je knipt een driehoek af van een vel papier en legt hem aan de andere kant weer vast. Wat blijft zeker gelijk?",opts:["de oppervlakte", "de omtrek", "de omtrek en de oppervlakte", "geen van beide"],a:0,uitleg:"Er komt geen papier bij en er gaat niets af. De rand kan wel langer of korter worden."},
+ {id:'bij4',rtti:"I",ld:"namen",type:"mc",q:"Is elk vierkant ook een ruit?",opts:["Ja, want een vierkant heeft vier even lange zijden.", "Nee, want een vierkant heeft rechte hoeken.", "Nee, want een ruit staat altijd schuin.", "Ja, want een ruit heeft vier rechte hoeken."],a:0,uitleg:"Een ruit is een vierhoek met vier even lange zijden. Een vierkant voldoet daaraan. De rechte hoeken zijn een extra eigenschap."},
+ {id:'bij5',rtti:"I",ld:"schaal",type:"mc",q:"Een pizza met een diameter van 20 cm kost € 6. Een pizza met een diameter van 40 cm kost € 15. Waar krijg je het meeste pizza voor je geld?",opts:["bij de grote, want die heeft 4 keer zo veel oppervlakte", "bij de kleine, want 15 is meer dan 2 keer 6", "bij allebei evenveel", "bij de kleine, want die is goedkoper"],a:0,uitleg:"De diameter is 2 keer zo groot, dus de oppervlakte is 2 × 2 = 4 keer zo groot. Vier kleine pizza’s kosten € 24. De grote kost maar € 15."}
+ ]
 });
 })();

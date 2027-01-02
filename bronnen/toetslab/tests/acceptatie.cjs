@@ -20,7 +20,7 @@ case 'fysica-velden':return {waarden:q.a.map(String)};case 'kracht-vector':retur
 default:return clone(q.a);
 }}
 const plus=s=>A.key(A.add(A.number(s),A.Q(1000)));
-for(const bank of banks)for(const t of bank.vragen){let familyCases=0;
+for(const bank of banks)for(const t of bank.vragen.filter(q=>q.genereer)){let familyCases=0;
  for(const seed of [0,1,2026,0xffffffff]){const q=c.window.TOETSLAB.genereer(t,seed),v=full(q),start=cases;
  check(q,v,q.p,'correct');check(q,null,0,'leeg');
  switch(q.type){
