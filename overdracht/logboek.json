@@ -19154,6 +19154,45 @@
     ]
   },
   {
+    "id": "presentaties-biologie-havo-vwo",
+    "publicatiedatum": null,
+    "titel": "Presentaties voor biologie havo en vwo",
+    "omschrijving": "Er zijn 21 presentaties voor de bovenbouw van havo en vwo bij gekomen, van Hormonen en Nieren tot Dissimilatie en DNA. Je ziet microscoopfoto's en bewegende beelden uit de labs. Je kunt elke presentatie downloaden als PowerPoint.",
+    "vak": "presentatielab",
+    "lab": "presentatielab/index.html",
+    "onderdeel": null,
+    "url": null,
+    "type": "nieuw",
+    "prs": [
+      9999
+    ],
+    "status": "concept",
+    "publicatiebewijs": null,
+    "bewijsbestanden": [
+      "presentatielab/dias/afweer.dias.js",
+      "presentatielab/dias/bloedgroepen.dias.js",
+      "presentatielab/dias/dissimilatie.dias.js",
+      "presentatielab/dias/dna-kopieren.dias.js",
+      "presentatielab/dias/dna-naar-eiwit.dias.js",
+      "presentatielab/dias/dna-veranderen.dias.js",
+      "presentatielab/dias/eiwitten-in-de-cel.dias.js",
+      "presentatielab/dias/fotosynthese-vwo.dias.js",
+      "presentatielab/dias/gaswisseling.dias.js",
+      "presentatielab/dias/genen-aan-uit.dias.js",
+      "presentatielab/dias/haarvaten.dias.js",
+      "presentatielab/dias/hart-en-bloeddruk.dias.js",
+      "presentatielab/dias/hormonen.dias.js",
+      "presentatielab/dias/kringlopen.dias.js",
+      "presentatielab/dias/nieren.dias.js",
+      "presentatielab/dias/spieren.dias.js",
+      "presentatielab/dias/transport-in-planten.dias.js",
+      "presentatielab/dias/vertering.dias.js",
+      "presentatielab/dias/zenuwcellen.dias.js",
+      "presentatielab/dias/zenuwstelsel.dias.js",
+      "presentatielab/dias/zintuigen.dias.js"
+    ]
+  },
+  {
     "id": "verkeersspel-startkeuze-cruisecontrol",
     "publicatiedatum": null,
     "titel": "Verkeersspel: duidelijker begin en cruisecontrol",
