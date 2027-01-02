@@ -5,7 +5,7 @@
 const LAB=['../biologie/dna-kopieren/index.html',"Oefen dit in DNA kopiëren en lezen"];
 
 TOETSLAB.add({
- id:'dna-kopieren', vak:'biologie', titel:"DNA kopiëren en lezen", jaren:[4,5,6], niveaus:['vwo'],
+ id:'dna-kopieren', soorten:true, vak:'biologie', titel:"DNA kopiëren en lezen", jaren:[4,5,6], niveaus:['vwo'],
  omschrijving:"Bouw van DNA en chromosomen, replicatie, mtDNA, PCR en elektroforese, DNA-profielen en sequencen.",
  leerdoelen:[
   {id:'bouw',t:"Je kunt de bouw van DNA en chromosomen beschrijven en rekenen met basenparen.",lab:LAB},
@@ -43,8 +43,8 @@ TOETSLAB.add({
  {id:'bij1',rtti:"T1",ld:"bouw",type:"getal",q:"Een stuk dubbelstrengs DNA bevat 400 basenparen. Daarvan zijn er 150 A–T-paren. Hoeveel waterstofbruggen zitten er tussen de strengen?",reken:true,a:1050,tol:0.00105,eenheid:"",fouten:[[800, "G–C-paren hebben 3 waterstofbruggen."]],uitleg:"A–T heeft 2 waterstofbruggen en G–C heeft er 3: 150 × 2 + 250 × 3 = 1050."},
  {id:'bij2',rtti:"T2",ld:"replicatie",type:"mc",q:"Een cel mist het enzym ligase. Wat zie je na de replicatie?",opts:["De volgende streng bestaat uit losse stukken.", "De strengen zijn niet uit elkaar gegaan.", "Er zijn geen primers gemaakt.", "De leidende streng is dubbel zo lang."],a:0,uitleg:"Ligase verbindt de Okazaki-fragmenten."},
  {id:'bij3',rtti:"T2",ld:"mtdna",type:"mc",q:"Een man wil via zijn mtDNA onderzoeken van wie hij afstamt. Van wie heeft hij zijn mtDNA?",opts:["van de moeder van zijn moeder", "van de vader van zijn vader", "van de moeder van zijn vader", "van alle grootouders evenveel"],a:0,uitleg:"mtDNA gaat via de eicel, dus alleen via de moederlijn."},
- {id:'bij4',rtti:"T2",ld:"pcr",type:"mc",q:"Waarom gebruikt men bij PCR polymerase uit bacteriën van hete bronnen?",opts:["Het blijft werken na verhitting tot ongeveer 95 °C.", "Het heeft geen primers nodig.", "Het maakt RNA in plaats van DNA.", "Het werkt alleen bij 95 °C."],a:0,uitleg:"Gewoon polymerase zou in elke ronde denatureren."},
- {id:'bij5',rtti:"T2",ld:"profiel",type:"mc",q:"Van een spoor zijn drie STR’s gelijk aan die van een verdachte. Waarom onderzoekt men meestal veel meer STR’s?",opts:["Bij meer STR’s is de kans op een toevallige gelijkenis kleiner.", "Dan is het DNA beter te knippen.", "Dan vind je ook ziekten.", "Dan heb je geen PCR nodig."],a:0,uitleg:"De kansen per plek vermenigvuldig je met elkaar."},
+ {id:'bij4',rtti:"R",ld:"pcr",type:"mc",q:"Waarom gebruikt men bij PCR polymerase uit bacteriën van hete bronnen?",opts:["Het blijft werken na verhitting tot ongeveer 95 °C.", "Het heeft geen primers nodig.", "Het maakt RNA in plaats van DNA.", "Het werkt alleen bij 95 °C."],a:0,uitleg:"Gewoon polymerase zou in elke ronde denatureren."},
+ {id:'bij5',rtti:"R",ld:"profiel",type:"mc",q:"Van een spoor zijn drie STR’s gelijk aan die van een verdachte. Waarom onderzoekt men meestal veel meer STR’s?",opts:["Bij meer STR’s is de kans op een toevallige gelijkenis kleiner.", "Dan is het DNA beter te knippen.", "Dan vind je ook ziekten.", "Dan heb je geen PCR nodig."],a:0,uitleg:"De kansen per plek vermenigvuldig je met elkaar."},
  {id:'bij6',rtti:"T2",ld:"sequencen",type:"mc",q:"Bij een Sanger-reactie vergeet een laborant de gewone nucleotiden en voegt alleen ddNTP’s toe. Wat ontstaat er?",opts:["alleen primers met één extra nucleotide", "stukken van alle lengtes", "één lange streng", "dubbelstrengs RNA"],a:0,uitleg:"Na de eerste ddNTP stopt de keten meteen. De mix met gewone nucleotiden geeft juist alle lengtes."}
  ]
 });
