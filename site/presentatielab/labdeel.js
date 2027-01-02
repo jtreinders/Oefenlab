@@ -7,7 +7,10 @@
 
   /* Laat alleen de gekozen onderdelen staan en schaal ze naar de dia. hoogte() geeft de ruimte op de dia, of 0 als die vrij is. */
   function toon(f, deel, hoogte) {
-    const d = f.contentDocument, kaart = d.querySelector('.viewer-card'), els = [...kaart.querySelectorAll(deel)];
+    const d = f.contentDocument, eerste = d.querySelector(deel);
+    if (!eerste) return null;
+    /* oudere labs, zoals Cellen, hebben geen viewer-card: neem dan het vak om het beeld */
+    const kaart = d.querySelector('.viewer-card') || eerste.parentElement, els = [...kaart.querySelectorAll(deel)];
     if (!els.length) return null;
     for (let e = kaart; e !== d.body; e = e.parentElement) {
       [...e.parentElement.children].forEach(x => { if (x !== e) x.style.setProperty('display', 'none', 'important'); });
@@ -24,6 +27,7 @@
     })(kaart);
     /* Een tekening die in het lab een vast vak vult, krijgt hier de hoogte die bij de tekening past. */
     els.forEach((e, i) => {
+      if (e.matches('svg')) e.style.setProperty('min-width', '0', 'important');
       if (i) e.style.setProperty('margin-top', '10px', 'important');
       const t = [...e.querySelectorAll('svg[viewBox]')].filter(x => !x.parentElement.closest('svg')), v = t.length === 1 && t[0].viewBox.baseVal;
       if (v && !e.textContent.replace(t[0].textContent, '').trim()) e.style.setProperty('height', Math.min(230, Math.round(BREED * v.height / v.width)) + 'px', 'important');
@@ -58,7 +62,12 @@
     async function teken(e) {
       const s = w.getComputedStyle(e), q = e.getBoundingClientRect();
       if (s.display === 'none' || s.visibility === 'hidden' || +s.opacity < 0.1) return;
-      if (e.tagName.toLowerCase() === 'svg') { if (q.width) beeld(await M.svgPng(e, q.width, q.height, 'Arial,sans-serif'), q); return; }
+      if (e.tagName.toLowerCase() === 'svg') {
+        /* een foto in de tekening staat naast het lab, niet naast de presentatie */
+        e.querySelectorAll('image').forEach(i => { const h = i.getAttribute('href') || i.getAttribute('xlink:href'); if (h) i.setAttribute('href', new URL(h, d.baseURI).href); });
+        if (q.width) beeld(await M.svgPng(e, q.width, q.height, 'Arial,sans-serif'), q);
+        return;
+      }
       if (e.tagName === 'CANVAS') { if (q.width) beeld(e.toDataURL('image/png'), q); return; }
       if (e.tagName === 'IMG') {
         const c = document.createElement('canvas'); c.width = e.naturalWidth; c.height = e.naturalHeight;

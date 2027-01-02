@@ -113,7 +113,7 @@ window.ECO_HULP = (function () {
   function gaNaar(id) {
     window.ECO_APP.tab('uitleg');
     const keten = /^keten-(\d)$/.exec(id); if (keten) { stapKnop(+keten[1]).click(); stapKnop(+keten[1]).focus(); return; }
-    const kop = document.querySelector(`#uitleg [data-hulp="${id}"]`)?.closest('section').querySelector('h3'); if (kop) { kop.tabIndex = -1; kop.focus(); kop.scrollIntoView({ block: 'start' }); }
+    const kop = document.querySelector(`#uitleg [data-hulp="${id}"]`)?.closest('section').querySelector('h3'); if (kop) { kop.tabIndex = -1; const los = window.parent === window; /* op een dia niet de hele presentatie meeschuiven */ kop.focus({ preventScroll: !los }); if (los) kop.scrollIntoView({ block: 'start' }); }
   }
   blokken.forEach((b, i) => toon(b, b.dataset.hulp, b.dataset.hulp, b.closest('section').querySelector('h3').textContent, i === blokken.length - 1));
   return { toon, gaNaar };

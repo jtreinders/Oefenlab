@@ -156,6 +156,19 @@ window.PRESENTATIELAB = { reeksen: [], add: function (r) {
 <script src="dias/zuren-basen.dias.js"></script>
 <script src="dias/krachten.dias.js"></script>
 <script src="dias/warmte.dias.js"></script>
+<script src="dias/zintuigen-vmbo.dias.js"></script>
+<script src="dias/zenuwstelsel-vmbo.dias.js"></script>
+<script src="dias/temperatuurregeling.dias.js"></script>
+<script src="dias/planten.dias.js"></script>
+<script src="dias/osmose.dias.js"></script>
+<script src="dias/ordening.dias.js"></script>
+<script src="dias/hormonen-vmbo.dias.js"></script>
+<script src="dias/fotosynthese.dias.js"></script>
+<script src="dias/evolutie.dias.js"></script>
+<script src="dias/erfelijkheid.dias.js"></script>
+<script src="dias/ecosystemen.dias.js"></script>
+<script src="dias/cellen.dias.js"></script>
+<script src="dias/ademhaling-en-verbranding.dias.js"></script>
 <script src="dias/titreren.dias.js"></script>
 <script src="dias/periodiek-systeem.dias.js"></script>
 <script src="dias/isotopen.dias.js"></script>
@@ -484,7 +497,7 @@ function zoekBeeld(d, hulp) {
   return { kaart: vak ? heel : beeld.parentElement, vak, beeld };
 }
 /* Sommige labs openen de gevraagde stap pas net na het laden. */
-async function wachtOpLab(f, hulp) {
+async function wachtOpLab(f, hulp, deel) {
   const pauze = ms => new Promise(ok => setTimeout(ok, ms));
   /* kies zelf het tabblad Uitleg als de link dat binnen een dia niet doet; het lab kan nog bezig zijn met laden */
   for (let i = 0; i < 20; i++) {
@@ -496,7 +509,7 @@ async function wachtOpLab(f, hulp) {
   }
   await pauze(150);
   for (let i = 0; i < 20; i++) {
-    try { const w = f.contentWindow; if (hulp ? w.UitlegHulp.animaties[hulp] : w.document.querySelector('.viewer-card')) return; } catch (e) { /* nog niet klaar */ }
+    try { const w = f.contentWindow; if (hulp ? w.UitlegHulp.animaties[hulp] : w.document.querySelector('.viewer-card' + (deel ? ',' + deel : ''))) return; } catch (e) { /* nog niet klaar */ }
     await pauze(100);
   }
 }
@@ -616,7 +629,7 @@ async function momentopname(b, M) {
   const plaat = (png, w, h) => ({ viewBox: `0 0 ${w} ${h}`, svg: `<image href="${png}" width="${w}" height="${h}"/>`, alt: b.alt, groot: true });
   try {
     await new Promise((ok, fout) => { f.onload = ok; f.onerror = fout; document.body.appendChild(f); });
-    await wachtOpLab(f, b.hulp);
+    await wachtOpLab(f, b.hulp, b.deel);
     if (b.deel) {
       LabDeel.toon(f, b.deel);
       await new Promise(ok => setTimeout(ok, b.wacht || 900));
@@ -743,7 +756,7 @@ function toon() {
   $('#vorige').disabled = P.i === 0 && P.s === 0;
   if ($('#antw')) $('#antw').onclick = () => { const max = aantalStappen(d); P.s = P.s >= max ? max - 1 : max; onthul(); };
   $$('.live iframe[data-kaal]', $('#dia')).forEach(f => f.addEventListener('load', () => kaalMaken(f)));
-  $$('.live iframe[data-beeld]', $('#dia')).forEach(f => f.addEventListener('load', async () => { await wachtOpLab(f, f.dataset.beeld); if (f.isConnected && f.dataset.deel) deelBeeld(f, f.dataset.deel); else if (f.isConnected) alleenBeeld(f, f.dataset.beeld); f.style.opacity = 1; }));
+  $$('.live iframe[data-beeld]', $('#dia')).forEach(f => f.addEventListener('load', async () => { await wachtOpLab(f, f.dataset.beeld, f.dataset.deel); if (f.isConnected && f.dataset.deel) deelBeeld(f, f.dataset.deel); else if (f.isConnected) alleenBeeld(f, f.dataset.beeld); f.style.opacity = 1; }));
   onthul();
   tekenDocent();
   history.replaceState(null, '', '#' + P.r.id + '/' + (P.i + 1));

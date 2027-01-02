@@ -19123,6 +19123,37 @@
     ]
   },
   {
+    "id": "presentaties-biologie-vmbo",
+    "publicatiedatum": null,
+    "titel": "Presentaties voor biologie vmbo",
+    "omschrijving": "Er zijn 13 presentaties voor biologie bij gekomen, van Cellen en Planten tot Ecosystemen, Erfelijkheid en Zintuigen. Je ziet foto's, tekeningen en bewegende beelden uit de labs. Je kunt elke presentatie downloaden als PowerPoint.",
+    "vak": "presentatielab",
+    "lab": "presentatielab/index.html",
+    "onderdeel": null,
+    "url": null,
+    "type": "nieuw",
+    "prs": [
+      3033
+    ],
+    "status": "concept",
+    "publicatiebewijs": null,
+    "bewijsbestanden": [
+      "presentatielab/dias/ademhaling-en-verbranding.dias.js",
+      "presentatielab/dias/cellen.dias.js",
+      "presentatielab/dias/ecosystemen.dias.js",
+      "presentatielab/dias/erfelijkheid.dias.js",
+      "presentatielab/dias/evolutie.dias.js",
+      "presentatielab/dias/fotosynthese.dias.js",
+      "presentatielab/dias/hormonen-vmbo.dias.js",
+      "presentatielab/dias/ordening.dias.js",
+      "presentatielab/dias/osmose.dias.js",
+      "presentatielab/dias/planten.dias.js",
+      "presentatielab/dias/temperatuurregeling.dias.js",
+      "presentatielab/dias/zenuwstelsel-vmbo.dias.js",
+      "presentatielab/dias/zintuigen-vmbo.dias.js"
+    ]
+  },
+  {
     "id": "verkeersspel-startkeuze-cruisecontrol",
     "publicatiedatum": null,
     "titel": "Verkeersspel: duidelijker begin en cruisecontrol",
