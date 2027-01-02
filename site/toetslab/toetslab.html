@@ -245,12 +245,11 @@ function setVak(v){ document.body.dataset.vak=v||''; }
 
 /* ---------- vragen kiezen ---------- */
 const forNiv=(q,niv)=>!q.niv||!niv||q.niv.includes(niv);
-/* ---------- soort vraag voor leerlingen (proef, 2 januari 2027) ----------
+/* ---------- soort vraag voor leerlingen (besluit JT, 2 januari 2027) ----------
    Weten, Toepassen of Inzicht volgt uit het RTTI-label van de vraag; er is dus geen tweede label om bij te houden.
-   De regel voor het indelen staat in banken/LEESMIJ.txt. Alleen banken die daarmee zijn nagelopen staan in DENKBANKEN. */
+   De regel voor het indelen staat in banken/LEESMIJ.txt. Alleen banken die daarmee zijn nagelopen hebben soorten:true. */
 const DENK={weten:'Weten',toepassen:'Toepassen',inzicht:'Inzicht'};
-const DENKBANKEN=['elektriciteit-in-huis','ademhaling-en-verbranding','koude-oorlog','procenten'];
-const heeftDenk=b=>DENKBANKEN.includes(b.id);
+const heeftDenk=b=>b.soorten===true;
 const denkOf=q=>({R:'weten',I:'inzicht'})[rttiOf(q)]||'toepassen';
 const forKeuze=(q,st)=>forNiv(q,st.niv)&&(!st.denk||denkOf(q)===st.denk)&&(!q.jaren||!st.jaar||q.jaren.includes(st.jaar))&&(!st.moeilijkheid||!q.moeilijkheid||q.moeilijkheid===st.moeilijkheid);
 const OPENTYPES=['open','getal','woord','getal-exact','vergelijking-stappen','tabel','grafiek','puntpaar','inklemmen','fysica-getal','fysica-velden','kracht-vector','kracht-punt','kracht-pijl'];
