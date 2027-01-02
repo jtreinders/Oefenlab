@@ -5,6 +5,7 @@ import {SOORTEN, stippen} from './soorten.js';
 import {WALK, VB} from './uitleg.js';
 import {startRoute} from '../onderbouw/route.js';
 import {komma} from '../onderbouw/vraag.js';
+import '../../gedeeld/uitleghulp.js';   // vóór de hulpteksten: die melden er hun animaties aan
 import {HULP} from './uitleghulp.js';
 
 const VOORBEELD = {trap: ['Trap', [[1, 1, 1], [2, 2, 2], [3, 3, 3]]], brug: ['Toren en muur', [[3, 1, 1], [0, 0, 1], [0, 0, 2]]], bank: ['Bank', [[1, 1, 1], [2, 2, 2], [0, 0, 0]]], vb: ['Uit de uitleg', [...VB, [0, 0, 0]]], leeg: ['Leeg', [[0, 0, 0], [0, 0, 0], [0, 0, 0]]]};
