@@ -18859,5 +18859,26 @@
       "gedeeld/stappenlab.js",
       "natuurkunde/warmtelab/index.html"
     ]
+  },
+  {
+    "id": "oefentoets-weten-toepassen-inzicht",
+    "publicatiedatum": null,
+    "titel": "Kies zelf: weten, toepassen of inzicht",
+    "omschrijving": "Bij vier oefentoetsen zie je nu wat voor vraag je krijgt: weten, toepassen of inzicht. Je kunt er ook op kiezen, op het scherm en in het oefenblad in Word. Het is een proef bij Elektriciteit in huis, Ademhaling en verbranding, Koude Oorlog en Procenten.",
+    "vak": null,
+    "lab": null,
+    "onderdeel": "Oefentoetsen",
+    "url": "toetslab/index.html",
+    "type": "verbeterd",
+    "prs": [
+      3007
+    ],
+    "status": "concept",
+    "publicatiebewijs": null,
+    "bewijsbestanden": [
+      "toetslab/toetslab.html",
+      "toetslab/oefenblad.html",
+      "gedeeld/meer-oefenen.js"
+    ]
   }
 ]
