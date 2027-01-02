@@ -83,7 +83,14 @@ function setVak(v){ document.body.dataset.vak=v||''; }
 
 /* ---------- vragen kiezen ---------- */
 const forNiv=(q,niv)=>!q.niv||!niv||q.niv.includes(niv);
-const forKeuze=(q,st)=>forNiv(q,st.niv)&&(!q.jaren||!st.jaar||q.jaren.includes(st.jaar))&&(!st.moeilijkheid||!q.moeilijkheid||q.moeilijkheid===st.moeilijkheid);
+/* ---------- soort vraag voor leerlingen (proef, 2 januari 2027) ----------
+   Weten, Toepassen of Inzicht volgt uit het RTTI-label van de vraag; er is dus geen tweede label om bij te houden.
+   De regel voor het indelen staat in banken/LEESMIJ.txt. Alleen banken die daarmee zijn nagelopen staan in DENKBANKEN. */
+const DENK={weten:'Weten',toepassen:'Toepassen',inzicht:'Inzicht'};
+const DENKBANKEN=['elektriciteit-in-huis','ademhaling-en-verbranding','koude-oorlog','procenten'];
+const heeftDenk=b=>DENKBANKEN.includes(b.id);
+const denkOf=q=>({R:'weten',I:'inzicht'})[rttiOf(q)]||'toepassen';
+const forKeuze=(q,st)=>forNiv(q,st.niv)&&(!st.denk||denkOf(q)===st.denk)&&(!q.jaren||!st.jaar||q.jaren.includes(st.jaar))&&(!st.moeilijkheid||!q.moeilijkheid||q.moeilijkheid===st.moeilijkheid);
 const OPENTYPES=['open','getal','woord','getal-exact','vergelijking-stappen','tabel','grafiek','puntpaar','inklemmen','fysica-getal','fysica-velden','kracht-vector','kracht-punt','kracht-pijl'];
 const isReken=q=>q.type==='bereken'||q.reken===true;
 const forSoort=(q,soort)=>!soort||soort==='alle'||q.type==='bereken'||(soort==='open'?OPENTYPES.includes(q.type):!OPENTYPES.includes(q.type));
@@ -163,7 +170,7 @@ function renderToets(id,filter,doelen){ if(TOETSLAB.ruimInvoerOp)TOETSLAB.ruimIn
   const pref=loadJ('toetslab-pref-'+id,{}); const gekozen=filterNiveau(b,filter);
   const niv=gekozen|| (b.niveaus.includes(pref.niv)?pref.niv:b.niveaus[0]);
   if(gekozen && gekozen!==pref.niv) delete pref.lds;
-  const st={niv,mode:pref.mode||'oefen',n:[0,10,15,25].includes(pref.n)?pref.n:15,soort:pref.soort||'alle',wordAntw:pref.wordAntw!==false,lds:pref.lds&&pref.lds.length?pref.lds:b.leerdoelen.map(l=>l.id)};
+  const st={niv,mode:pref.mode||'oefen',n:[0,10,15,25].includes(pref.n)?pref.n:15,soort:pref.soort||'alle',wordAntw:pref.wordAntw!==false,lds:pref.lds&&pref.lds.length?pref.lds:b.leerdoelen.map(l=>l.id),denk:heeftDenk(b)&&DENK[pref.denk]?pref.denk:''};
   if(b.generatief||b.jaarKeuze){
     st.jaar=b.jaren.includes(SEL.jaar)?SEL.jaar:(b.jaren.includes(pref.jaar)?pref.jaar:0);
     if(b.generatief) st.moeilijkheid=[1,2,3].includes(pref.moeilijkheid)?pref.moeilijkheid:0;
@@ -183,6 +190,8 @@ function renderToets(id,filter,doelen){ if(TOETSLAB.ruimInvoerOp)TOETSLAB.ruimIn
       ${b.generatief?`<div><span class="ol-label">Moeilijkheid</span><div class="ol-seg" id="tmoeilijk">${[[0,'gemengd'],[1,'1 · basis'],[2,'2 · oefenen'],[3,'3 · uitdaging']].map(([m,t])=>`<button type="button" data-v="${m}" aria-pressed="${m===st.moeilijkheid}">${t}</button>`).join('')}</div></div>`:''}
       <div><span class="ol-label">Soort</span><div class="ol-seg" id="tmode"><button type="button" data-v="oefen" aria-pressed="${st.mode==='oefen'}">Oefentoets: na elke vraag nakijken</button><button type="button" data-v="toets" aria-pressed="${st.mode==='toets'}">Toets: alles aan het eind nakijken</button></div></div>
       <div><span class="ol-label">Vragen</span><div class="ol-seg" id="tsoort"><button type="button" data-v="alle" aria-pressed="${st.soort==='alle'}">open en gesloten</button><button type="button" data-v="gesloten" aria-pressed="${st.soort==='gesloten'}">alleen gesloten (kiezen)</button><button type="button" data-v="open" aria-pressed="${st.soort==='open'}">alleen open (schrijven en rekenen)</button></div></div>
+      ${heeftDenk(b)?`<div><span class="ol-label">Weten, toepassen of inzicht</span><div class="ol-seg" id="tdenk">${[['','gemengd'],...Object.entries(DENK)].map(([k,t])=>{ const n=k?aantalFamilies(beschikbareVragen(b,{...st,denk:k})):1; return `<button type="button" data-v="${k}" aria-pressed="${k===st.denk}" ${n||k===st.denk?'':'disabled'}>${k?`${t} (${n})`:t}</button>`; }).join('')}</div>
+        <p class="ol-muted small">Weten: het antwoord staat in de uitleg. Toepassen: je gebruikt wat je weet, bijvoorbeeld in een som. Inzicht: je bedenkt zelf het verband.</p></div>`:''}
       <div><span class="ol-label">Aantal vragen</span><div class="ol-seg" id="tn">${[10,15,25,0].map(n=>`<button type="button" data-v="${n}" aria-pressed="${n===st.n}">${n||'alle ('+avail+')'}</button>`).join('')}</div></div>
       <fieldset class="ldset"><legend class="ol-label">Wat wil je oefenen?</legend>
         <div class="ol-row" style="margin-bottom:6px"><button class="linkbtn" type="button" id="ldall">alles aan</button><button class="linkbtn" type="button" id="ldnone">alles uit</button></div>
@@ -195,7 +204,7 @@ function renderToets(id,filter,doelen){ if(TOETSLAB.ruimInvoerOp)TOETSLAB.ruimIn
     ${H.length?`<section class="ol-card"><h3 class="ol-h2">Eerdere pogingen</h3><div class="hist">${H.slice(-8).map(h=>`<div title="${esc(h.datum)}"><i style="height:${Math.max(4,h.pct)}%"></i><span>${nl(h.cijfer)}</span></div>`).join('')}</div><button class="linkbtn" type="button" id="wis">Wis mijn scores van deze toets</button></section>`:''}`;
     $('#home').onclick=renderHome;
     const seg=(id,key,cast)=>view.querySelectorAll('#'+id+' button').forEach(x=>x.onclick=()=>{ st[key]=cast(x.dataset.v); if(key==='niv') st.lds=b.leerdoelen.map(l=>l.id); draw(); });
-    seg('tniv','niv',String); seg('tmode','mode',String); seg('tn','n',Number); seg('tsoort','soort',String);
+    seg('tniv','niv',String); seg('tmode','mode',String); seg('tn','n',Number); seg('tsoort','soort',String); seg('tdenk','denk',String);
     if(b.generatief||b.jaarKeuze) seg('tjaar','jaar',Number);
     if(b.generatief) seg('tmoeilijk','moeilijkheid',Number);
     view.querySelectorAll('[data-ld]').forEach(c=>c.onchange=()=>{ st.lds=[...view.querySelectorAll('[data-ld]:checked')].map(x=>x.dataset.ld); draw(); });
@@ -218,12 +227,14 @@ const maakInstanties=qs=>qs.map(q=>prepare(q.genereer?genereerVraag(q,Math.floor
 let wordLaden=null;
 const laadWord=()=>window.ToetslabWord?Promise.resolve():(wordLaden??=new Promise((ok,fout)=>{ const s=document.createElement('script'); s.src='word.js'; s.onload=ok; s.onerror=()=>{ wordLaden=null; s.remove(); fout(Error('word.js niet geladen')); }; document.head.append(s); }));
 function maakWord(b,st,antwoorden){
-  return wordVan({bank:b,vak:VAKKEN[b.vak]||b.vak,niveau:niveauNaam(b,st.niv),vragen:maakInstanties(pickQuestions(b,st)),antwoorden});
+  return wordVan({bank:b,vak:VAKKEN[b.vak]||b.vak,niveau:niveauNaam(b,st.niv),vragen:maakInstanties(pickQuestions(b,st)).map(q=>metDenk(b,q)),antwoorden});
 }
+/* het woord dat in Word achter de punten staat */
+const metDenk=(b,q)=>heeftDenk(b)?{...q,denk:DENK[denkOf(q)]}:q;
 async function wordVan(gegevens){
   await laadWord();
   const A=window.ToetslabAlgebra, K=window.ToetslabKrachten;
-  return window.ToetslabWord.maak({...gegevens,maxP,isReken,figHTML,goodAnswer,
+  return window.ToetslabWord.maak({...gegevens,denk:q=>q.denk||'',maxP,isReken,figHTML,goodAnswer,
     breuk:x=>A.fmt(A.number(String(x))),
     leegWerkvlak:q=>(q.type==='grafiek'?A.plot(q.grenzen,{labelX:q.variabele,labelY:q.labelY||'y'}):K.plot(q)).slice(4)});
 }
@@ -247,7 +258,7 @@ function renderQ(){ if(TOETSLAB.ruimInvoerOp)TOETSLAB.ruimInvoerOp(); const C=CU
   const done=C.res[C.i]!=null&&!toets;
   view.innerHTML=`<nav class="crumbs"><button class="linkbtn" type="button" id="stop">← Stoppen</button><span class="ol-muted">${esc(C.b.titel)}${C.st.titel?' · gericht oefenen':''} · vraag ${C.i+1} van ${n}</span></nav>
    <div class="voortgang" aria-hidden="true">${C.qs.map((_,k)=>`<i class="${k===C.i?'nu':''} ${C.res[k]!=null&&!toets?(C.res[k].pt>=maxP(C.qs[k])?'goed':C.res[k].pt>0?'half':'fout'):(C.ans[k]!=null?'gedaan':'')}"></i>`).join('')}</div>
-   <section class="ol-card vraag"><div class="qhead"><span class="ol-muted small">${esc(L?L.t:'')}${q.templateId?` · moeilijkheid ${q.moeilijkheid} · ${q.rtti}`:''}</span><span class="punten">${maxP(q)} ${maxP(q)===1?'punt':'punten'}</span></div>
+   <section class="ol-card vraag"><div class="qhead"><span class="ol-muted small">${esc(L?L.t:'')}${q.templateId?` · moeilijkheid ${q.moeilijkheid} · ${q.rtti}`:''}${heeftDenk(C.b)?' · '+DENK[denkOf(q)]:''}</span><span class="punten">${maxP(q)} ${maxP(q)===1?'punt':'punten'}</span></div>
     ${q.ctx?`<div class="ctx">${q.ctx}</div>`:''}${q.fig?`<div class="figwrap">${figHTML(q.fig)}</div>`:''}<div class="q">${q.q}</div>
     <div id="inv"></div><div id="fb"></div>
     <div class="ol-row knoppen" id="knoppen"></div></section>`;
@@ -516,14 +527,14 @@ const matchFilter=(q,f)=>!f||(f.rtti?rttiOf(q)===f.rtti:f.vaard?vaardOf(q)===f.v
 function renderAnalyse(){ const C=CUR,b=C.b, box=$('#analyse'); if(!box) return;
   const T=totals(); if(T.openLeft){ box.innerHTML='<h3 class="ol-h2">Wat kun je verbeteren?</h3><p class="ol-muted">Kijk eerst de open vragen na. Daarna krijg je hier advies.</p>'; return; }
   const A=analyse(), adv=adviezen(A), tot=pct(T.pt,T.mx);
-  const oefen={...C.st,mode:'oefen',n:5,soort:'alle',lds:b.leerdoelen.map(l=>l.id)};
+  const oefen={...C.st,mode:'oefen',n:5,soort:'alle',denk:'',lds:b.leerdoelen.map(l=>l.id)};
   const kansen=adv.map(a=>{ const st={...oefen,filter:a.filter,titel:a.kop};
     return {a,st,n:Math.min(st.n,aantalFamilies(beschikbareVragen(b,st)))}; });
   const balk=(g,naam)=>{ const p=pct(g.p,g.mx)*100, cls=p>=80?'goed':p>=55?'half':'fout'; return `<div class="ldrij"><div><span>${naam}</span><span class="ol-muted small">${nl(g.p)} van ${g.mx} · ${g.n} ${g.n===1?'vraag':'vragen'}</span></div><div class="balk ${cls}"><i style="width:${p}%"></i></div></div>`; };
   box.innerHTML=`<h3 class="ol-h2">Wat kun je verbeteren?</h3>
    ${adv.length?`<div class="advies">${kansen.map(({a,n},i)=>`<div class="ol-feedback is-hint adv"><span class="ol-fb-icon">${i+1}</span><div><p><b>${esc(a.kop)}.</b>${a.eerder?' <span class="eerder">Dit zag je ook bij een vorige toets.</span>':''}</p>${a.waar?`<p class="small">Vooral bij: ${esc(a.waar)}</p>`:''}<p>${esc(a.tip)}</p>${n>=3?`<p><button class="ol-btn-ghost" type="button" data-oefen="${i}">Oefen ${n} vragen hierover</button></p>`:''}</div></div>`).join('')}</div>`
      :`<div class="ol-feedback is-${tot>=.8?'goed':'info'}"><span class="ol-fb-icon">${tot>=.8?'✓':'i'}</span><p>${tot>=.8?'<b>Sterk gedaan!</b> Er is geen duidelijk zwak punt. Probeer een hoger niveau of meer inzichtvragen.':'<b>Geen duidelijk patroon.</b> Je fouten zijn verspreid. Begin bij het onderwerp met de laagste score hierboven.'}</p></div>`}
-   <details class="profiel"><summary>Per soort vraag</summary><div class="perld">${['R','T1','T2','I'].filter(k=>A.rt[k]).map(k=>balk(A.rt[k],RTTI[k])).join('')}</div>
+   <details class="profiel"><summary>Per soort vraag</summary><div class="perld">${heeftDenk(b)?Object.keys(DENK).map(k=>{ const g=A.rows.filter(x=>denkOf(x.q)===k); return g.length?balk({n:g.length,p:g.reduce((s,x)=>s+x.p,0),mx:g.reduce((s,x)=>s+x.mx,0)},DENK[k]):''; }).join(''):['R','T1','T2','I'].filter(k=>A.rt[k]).map(k=>balk(A.rt[k],RTTI[k])).join('')}</div>
      <div class="perld" style="margin-top:10px">${Object.keys(VAARD).filter(k=>A.va[k]).map(k=>balk(A.va[k],VAARD[k])).join('')}</div>
      <p class="ol-muted small">Advies krijg je pas als iets bij meerdere vragen misgaat. Eén fout zegt nog niet zoveel.</p></details>`;
   box.querySelectorAll('[data-oefen]').forEach(x=>x.onclick=()=>startToets(b,kansen[+x.dataset.oefen].st));

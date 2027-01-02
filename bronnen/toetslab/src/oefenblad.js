@@ -16,7 +16,8 @@ window.Oefenblad=(()=>{
   const nivVoor=(bank,niveau)=>bank.niveaus.includes(niveau)?niveau:bank.niveaus[0];
   /* Zelfde opgave met dezelfde getallen? Dan telt hij niet nog een keer mee. */
   const inhoud=q=>JSON.stringify([q.templateId||q.id,q.q,q.ctx,q.fig,q.a,q.opts]);
-  const instelling=(bank,niveau,ld,n)=>({niv:nivVoor(bank,niveau),soort:'alle',n,lds:[ld]});
+  const instelling=(bank,niveau,ld,n,denk='')=>({niv:nivVoor(bank,niveau),soort:'alle',n,lds:[ld],denk});
+  const tel=(bank,ld,denk)=>Object.fromEntries([...bank.niveaus,''].map(n=>[n,new Set(beschikbareVragen(bank,instelling(bank,n,ld,0,denk)).map(inhoud)).size]));
 
   async function info(koppeling){
     const delen=await laad(koppeling);
@@ -24,10 +25,12 @@ window.Oefenblad=(()=>{
       toetsen:delen.map(d=>({id:d.bank.id,titel:d.bank.titel})),
       /* per niveau het aantal verschillende vragen; een bank die opgaven maakt, raakt niet op */
       doelen:delen.flatMap(({bank,ld})=>bank.leerdoelen.filter(l=>ld.includes(l.id)).map(l=>({id:bank.id+SLEUTEL+l.id,t:l.t,
-        oneindig:!!bank.generatief, aantal:Object.fromEntries([...bank.niveaus,''].map(n=>[n,new Set(beschikbareVragen(bank,instelling(bank,n,l.id,0)).map(inhoud)).size]))})))};
+        oneindig:!!bank.generatief, aantal:tel(bank,l.id), perSoort:Object.fromEntries(Object.keys(DENK).map(k=>[k,tel(bank,l.id,k)]))}))),
+      /* keuze Weten, Toepassen of Inzicht: alleen als elke bank van het lab daarop is nagelopen */
+      soorten:delen.every(d=>heeftDenk(d.bank))?Object.entries(DENK).map(([id,naam])=>({id,naam})):[]};
   }
-  function kies(bank,niveau,ld,n){
-    const st=instelling(bank,niveau,ld,n), uit=[], gezien=new Set();
+  function kies(bank,niveau,ld,n,denk){
+    const st=instelling(bank,niveau,ld,n,denk), uit=[], gezien=new Set();
     for(let ronde=0;ronde<(bank.generatief?12:1)&&uit.length<n;ronde++)
       for(const q of maakInstanties(pickQuestions(bank,st))){
         const k=inhoud(q); if(uit.length>=n||gezien.has(k)) continue;
@@ -41,14 +44,14 @@ window.Oefenblad=(()=>{
       uit.push(...maakInstanties([...rijen.values()].filter(r=>r[i]).map(r=>r[i]).slice(0,n-uit.length)));
     return uit;
   }
-  /* keuze: {titel, niveau, doelen:['krachten|pijlen'], n: vragen per leerdoel, antwoorden} */
+  /* keuze: {titel, niveau, doelen:['krachten|pijlen'], n: vragen per leerdoel, denk: '' of 'weten'|'toepassen'|'inzicht', antwoorden} */
   async function maak(koppeling,keuze){
     const delen=await laad(koppeling), leerdoelen=[], vragen=[];
     for(const {bank,ld} of delen) for(const l of bank.leerdoelen){
       const id=bank.id+SLEUTEL+l.id;
       if(!ld.includes(l.id)||!keuze.doelen.includes(id)) continue;
       leerdoelen.push({id,t:l.t});
-      vragen.push(...kies(bank,keuze.niveau,l.id,keuze.n).map(q=>({...q,ld:id})));
+      vragen.push(...kies(bank,keuze.niveau,l.id,keuze.n,keuze.denk).map(q=>({...metDenk(bank,q),ld:id})));
     }
     if(!vragen.length) throw Error('geen vragen');
     const eerste=delen[0].bank, niv=gedeeld(delen).length?nivVoor(eerste,keuze.niveau):'';

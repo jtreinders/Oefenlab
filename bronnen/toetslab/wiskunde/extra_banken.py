@@ -171,7 +171,7 @@ def pc_totaal(R):
 def pc_punt(R):
     a = R.choice([10, 20, 25, 40, 8]); b = a + R.choice([2, 5, 10])
     if R.random() < .5:
-        return gt('punt', f'Het percentage stemmers stijgt van {a}% naar {b}%. Met hoeveel procentpunt stijgt het?', b-a, f'{b} − {a} = {b-a} procentpunt.', rtti='R')
+        return gt('punt', f'Het percentage stemmers stijgt van {a}% naar {b}%. Met hoeveel procentpunt stijgt het?', b-a, f'{b} − {a} = {b-a} procentpunt.', rtti='T1')
     return gt('punt', f'Het percentage stemmers stijgt van {a}% naar {b}%. Met hoeveel procent stijgt het? Rond af op één decimaal.', pr((b-a)/a*100),
               f'({b} − {a}) : {a} × 100% {ca((b-a)/a*100, 1)}%.', eenheid='%', fouten=[[b-a, 'Dat is het aantal procentpunten.']])
 def pc_inter(R):
@@ -189,7 +189,7 @@ def pc_misleid_diagram(R):
     a = R.choice([180, 200, 240, 300]); d = R.choice([5, 10]); b = a + d; start = a - d
     return mc('misleid', f'Een staafdiagram toont {a} en {b} leden. De tweede staaf lijkt twee keer zo hoog als de eerste. De verticale as begint bij {start}. Wat is er aan de hand?',
               [f'de as begint niet bij 0, dus het verschil lijkt groter dan het is', 'het aantal leden is echt verdubbeld', 'de staven zijn verkeerd gekleurd'], 0,
-              f'De groei is maar {nl(b-a)} leden ({nl((b-a)/a*100, 1)}%). Omdat de as bij {start} begint, lijkt het verschil groot.', 'I')
+              f'De groei is maar {nl(b-a)} leden ({nl((b-a)/a*100, 1)}%). Omdat de as bij {start} begint, lijkt het verschil groot.', 'T2')
 def pc_artikel(R):
     o, n = R.choice([(2.4, 3), (1.6, 2), (5, 4), (8, 6.8), (12.5, 15)])
     v = (n-o)/o*100
